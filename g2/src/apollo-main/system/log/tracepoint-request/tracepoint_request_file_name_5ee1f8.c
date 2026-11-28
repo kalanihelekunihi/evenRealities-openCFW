@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 extern uint8_t audio_tracepoint_reply_buffer[0x206];
-extern uint8_t audio_tracepoint_file_inventory[0x88];
+extern uint8_t audio_tracepoint_file_inventory[0x88]; /* stock 0x2037cd24: 0x5ee324 ldr r7 (literal 0x5ee794), count at [r7,#0x80] */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern uint32_t audio_tracepoint_role_char_5edadc(void);
 extern void audio_tracepoint_reset_pull_478110(uint8_t);

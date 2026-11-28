@@ -56,8 +56,7 @@ extern void lv_obj_set_style_text_align(lv_obj_t *obj, uint32_t v, uint32_t sel)
 extern void lv_obj_set_style_radius(lv_obj_t *obj, int32_t v, uint32_t sel); /* 0x44146a */
 extern void lv_obj_set_style_opa(lv_obj_t *obj, uint8_t v, uint32_t sel); /* 0x441488 */
 extern void lv_obj_set_flex_flow(lv_obj_t *obj, uint32_t flow);           /* 0x48ba78 */
-extern void lv_obj_set_flex_align(lv_obj_t *obj, uint32_t main_place, uint32_t cross_place,
-                                  uint32_t track_cross_place);            /* 0x48ba92 */
+extern void lv_obj_set_flex_align(lv_obj_t *obj, uint32_t main_place, uint32_t cross_place, uint32_t track_cross_place); /* 0x48ba92 */
 extern lv_obj_t *lv_label_create(lv_obj_t *parent);                       /* 0x499416 */
 extern void lv_label_set_text(lv_obj_t *obj, const char *text);           /* 0x49942e */
 extern void lv_label_set_long_mode(lv_obj_t *obj, uint32_t long_mode);    /* 0x499678 */

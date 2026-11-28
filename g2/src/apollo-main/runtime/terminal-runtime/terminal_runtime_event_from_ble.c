@@ -3,7 +3,7 @@
 
 extern uint8_t *audio_td_state_ptr_alias1(void);
 extern uint8_t *audio_td_session_struct_ptr(void);
-extern uint32_t audio_terminal_candidate_session_for_runtime(void);
+extern uint32_t audio_terminal_candidate_session_for_runtime(void); /* 0x5e505a (bl 0x5e513a) */
 extern uint8_t audio_td_record_status_read(void);
 extern uint32_t audio_terminal_runtime_saved_session;
 

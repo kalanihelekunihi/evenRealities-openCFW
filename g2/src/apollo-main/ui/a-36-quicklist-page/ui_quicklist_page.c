@@ -282,7 +282,7 @@ extern void quicklist_hide_loading_with_fade_ready_cb_to_new_item_4f7408(void *a
 extern void quicklist_hide_loading_with_fade_ready_cb_4f7480(void *anim);
 extern int32_t Quicklist_ext_WidgetPage_Create_4fac74(void *parent);
 extern void quicklist_ext_widget_deinit_4faf20(void);
-extern void quicklist_page_clean_4fb1a4(void *obj, uint8_t stop_loading);
+extern void quicklist_page_clean_4fb1a4(void *obj, uint32_t stop_loading);
 extern void Dashboard_Fadeout_Anim_Start_4e8a90(void);
 extern void dashboard_main_screen_data_event_4e8970(const uint8_t *data, uint32_t len);
 

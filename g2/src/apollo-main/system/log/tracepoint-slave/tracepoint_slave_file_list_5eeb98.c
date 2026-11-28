@@ -11,7 +11,7 @@ _Static_assert(sizeof(struct tracepoint_slave_stream_5eeb98) == 16u,
                "nanopb stream ABI");
 
 extern uint8_t audio_tracepoint_reply_buffer[0x206];
-extern uint8_t audio_tracepoint_local_file_list_ready;
+extern uint8_t audio_tracepoint_local_file_list_ready; /* stock 0x20074ae4: literal 0x5eefac in 0x5eeb98; tail bytes 0x20074ae5.. */
 extern uint8_t audio_tracepoint_file_list_ready_extent_tail_20074ae5[3];
 extern const uint8_t audio_tracepoint_message_descriptor[];
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);

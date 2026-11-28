@@ -3,18 +3,18 @@
 
 extern uint32_t audio_td_counter_b_get(void);
 extern uint8_t audio_td_flag_b_get(void);
-extern uint32_t audio_td_state_sync(const void *);
+extern uint32_t audio_td_state_sync(const void *); /* 0x5977ce: bl 0x5e9c98, between counter_b_get 0x5973dc calls */
 extern uint8_t *audio_td_state_ptr_alias1(void);
 extern uint8_t audio_ux_get_system_ble_status(void);
 extern uint8_t audio_td_has_active_session(void);
 extern uint8_t audio_terminal_state_is_processing(uint32_t);
 extern uint8_t audio_terminal_ui_mode;
-extern uint32_t audio_td_bind_temp_session_response_timer(uint32_t);
+extern uint32_t audio_td_bind_temp_session_response_timer(uint32_t); /* 0x5978ee: bl 0x5e9d2e before apply_session_id_changed 0x5e8346 */
 extern void audio_terminal_apply_session_id_changed(uint32_t,uint8_t);
 extern uint8_t audio_terminal_refresh_session_list_if_visible(void);
 extern uint16_t audio_td_current_session_index(void);
 extern uint32_t audio_terminal_request_display(uint8_t,uint32_t);
-extern void audio_terminal_log_session_list_items(const void *);
+extern void audio_terminal_log_session_list_items(const void *); /* 0x5e9b84: bl 0x5e9da0 after the bound-path log */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);

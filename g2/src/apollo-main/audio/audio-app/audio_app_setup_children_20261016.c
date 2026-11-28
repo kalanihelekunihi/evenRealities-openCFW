@@ -4,8 +4,6 @@
 extern void audio_app_control_packet_53c638(const void *);
 extern void *lc3_setup_encoder(int dt_us, int sr_hz, int sr_pcm_hz, void *mem); /* liblc3 0x591374 */
 
-/* Stock context begins at 0x20108948; observed direct access ends at +0x1f. */
-uint8_t g2_audio_first_hardware_context_20108948[0x20];
 
 void audio_app_stream_enable_53ca10(uint32_t enabled) {
     uint32_t packet[3] = {0u, 1u, (uint8_t)enabled};

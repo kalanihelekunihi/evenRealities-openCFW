@@ -6,10 +6,9 @@ extern unsigned char g2ref_g2_stock_ram_20074b08[] __asm__("g2_stock_ram_20074b0
 #define W(a) (*(volatile uint32_t *)(uintptr_t)(a))
 extern void uart_thread_handler(void *argument);
 extern void *osThreadNew(void (*function)(void *),void *argument,const void *attributes);
-extern uint32_t platform_log_flags(void);
-extern void platform_log_error(uint32_t level,const void *module,const void *file,
-                               const void *format,uint32_t line,const void *function);
-extern void compressed_log_output(uint32_t mask,const void *message,const void *message_copy);
+extern uint32_t platform_log_flags(void); /* 0x43d0ce (bl 0x541a44) */
+extern void platform_log_error(uint32_t level,const void *module,const void *file, const void *format,uint32_t line,const void *function); /* 0x43d574 (bl 0x541a5c) */
+extern void compressed_log_output(uint32_t mask,const void *message,const void *message_copy); /* 0x43ce9e (bl 0x541a78) */
 /* Stock 0x75c1ec osThreadAttr_t (read from bin/stk12.bin, sim15):
  * {name=0x7846a8 "uart_sync_thread", attr_bits=0, cb_mem=0x20072530, cb_size=0x70,
  *  stack_mem=0x20370e40, stack_size=0x1000, priority=0x2a, tz=0, reserved=0}.

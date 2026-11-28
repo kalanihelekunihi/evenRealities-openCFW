@@ -2,7 +2,7 @@
  * The stock 0x4738f4 literal references area [0,0,575,287]. */
 #include <stdint.h>
 
-extern void *audio_uart_display_instance;
+extern void *audio_uart_display_instance; /* 0x200746b8 (pool 0x4738f8) */
 extern void *audio_uart_display_area_copy_439c04(void *, const void *, uint32_t);
 extern int32_t audio_uart_lv_area_width_451598(const void *);
 extern int32_t audio_uart_lv_area_height_4515a4(const void *);

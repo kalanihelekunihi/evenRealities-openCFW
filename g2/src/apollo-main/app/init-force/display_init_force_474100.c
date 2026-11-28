@@ -24,13 +24,13 @@ static const char stopped_message[] = "display is not running, skip init";
 static const char start_message[] = "Async_GraphicsDev_Init_Force";
 static const char power_error[] = "Error - Failed to send ASYNC_DISPLAY_DEVICE_POWER_UP_COMMAND\r\n";
 static const char init_error[] = "Error - Failed to send ASYNC_DISPLAY_DEVICE_INIT_COMMAND.\r\n";
-static const char reflash_error[] = "Error - Failed to send ASYNC_REFLASH_COMMAND.\r\n";
+static const char reflash_error[] = "Error - Failed to send ASYNC_REFLASH_COMMAND\r\n";
 static const char already_short[] = "[task.displaydrvmgr]hardware is already initialized, no need to initialize";
 static const char stopped_short[] = "[task.displaydrvmgr]display is not running, skip init";
 static const char start_short[] = "[task.displaydrvmgr]Async_GraphicsDev_Init_Force";
 static const char power_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_DISPLAY_DEVICE_POWER_UP_COMMAND\r\n";
 static const char init_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_DISPLAY_DEVICE_INIT_COMMAND.\r\n";
-static const char reflash_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_REFLASH_COMMAND.\r\n";
+static const char reflash_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_REFLASH_COMMAND\r\n";
 
 static void log_branch(uint8_t severity, uint32_t line, const char *message,
                        uint32_t compressed_level, const char *short_message)

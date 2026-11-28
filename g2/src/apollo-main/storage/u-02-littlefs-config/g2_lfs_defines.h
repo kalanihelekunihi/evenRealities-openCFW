@@ -50,7 +50,11 @@ extern void __aeabi_assert(const char *expression, const char *file,
     printf("%s:%d:error: " fmt "%s\n", G2_LFS_SOURCE_PATH, __LINE__, __VA_ARGS__)
 #define LFS_ERROR(...) LFS_ERROR_(__VA_ARGS__, "")
 
-#define LFS_ASSERT(test) \
+/* Stock assert strings are the macro-expanded test: "pcache->block == ((lfs_block_t)-1)" at 0x754E30,
+ * "sp < 3" at 0x78D79C, "...name_max <= 255" at 0x76BF8A, while enum names stay (LFS_O_RDONLY at
+ * 0x7348D5). So stringify one macro level down, after the argument has been expanded. */
+#define G2_LFS_ASSERT_(test) \
     ((test) ? (void)0 : __aeabi_assert(#test, G2_LFS_SOURCE_PATH, __LINE__))
+#define LFS_ASSERT(test) G2_LFS_ASSERT_(test)
 
 #endif /* G2_LFS_DEFINES_H */

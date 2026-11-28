@@ -13,7 +13,7 @@ extern uint32_t audio_terminal_request_display(uint8_t,uint32_t);
 extern uint32_t audio_terminal_session_switch_request_5cee8c(uint32_t,uint32_t);
 extern void audio_uart_page_43ded4(void *,uint32_t);
 extern void audio_terminal_session_pending_prompt_5ece4c(const char *);
-extern uint8_t audio_td_has_active_session(void);
+extern uint8_t audio_td_has_active_session(void); /* 0x5973b2: bl at 0x5ed672, cbz-tested before host_counter_get 0x5973d4 */
 extern uint32_t audio_td_host_counter_get_5973d4(void);
 extern uint32_t audio_terminal_new_session_request_5cef14(uint32_t);
 extern uint32_t audio_log_flags(void);

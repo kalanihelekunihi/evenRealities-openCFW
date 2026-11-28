@@ -185,8 +185,9 @@ static void create_phase(void *parent, uint32_t index)
     cfg.period_ms = p->period_ms == 0u ? 50u : p->period_ms;
     cfg.width = p->width;
     cfg.height = p->height;
-    (void)audio_queue_copy_bytes(cfg.color_a, p->color, 3u);
-    cfg.opa_a = p->opa;
+    /* stock 0x55351A/0x553522: copy to cfg+0x1C and strb at cfg+0x1F (background color/opa) */
+    (void)audio_queue_copy_bytes(cfg.bg_color, p->color, 3u);
+    cfg.bg_opa = p->opa;
     g2_even_ai_anims_20073e44[index] = generic_animation_create_463c68(parent, &cfg);
     if (g2_even_ai_anims_20073e44[index] == NULL)
         return;

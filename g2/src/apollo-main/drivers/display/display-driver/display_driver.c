@@ -2,16 +2,14 @@
  * allocators and platform callbacks remain actual typed code imports. */
 #include <stdint.h>
 
-extern void *audio_uart_display_instance; /* *DAT_004738f8 */
-extern void *audio_uart_display_surface; /* *DAT_004738fc */
-extern const void *audio_uart_display_flush_callback; /* DAT_00473908 */
-extern const char *audio_uart_display_source_path; /* DAT_004738f0 */
-extern const char audio_uart_display_create_error[]; /* DAT_00473904 */
+extern void *audio_uart_display_instance; /* 0x200746b8 (pool 0x4738f8) */
+extern void *audio_uart_display_surface; /* 0x200746b4 (pool 0x4738fc) */
+extern const void *audio_uart_display_flush_callback; /* 0x473908 */
+extern const char *audio_uart_display_source_path; /* 0x4738f0 */
+extern const char audio_uart_display_create_error[]; /* 0x77f950 (pool 0x473904) */
 extern void *audio_uart_lv_malloc(uint32_t); /* same native 0x44f718, full selected C body */
 extern uint32_t audio_uart_display_pixel_format(void); /* 0x46ca6e */
-extern uint8_t audio_uart_display_platform_bind(void *,uint32_t,uint32_t,
-                                                uint32_t,uint32_t,uint32_t,
-                                                uint32_t); /* 0x48aef8 */
+extern uint8_t audio_uart_display_platform_bind(void *,uint32_t,uint32_t, uint32_t,uint32_t,uint32_t, uint32_t); /* 0x48aef8 */
 extern void *audio_uart_display_draw_buffer(uint32_t,uint32_t); /* 0x44f7c0 */
 extern void audio_uart_display_flush_bind(void *,const void *); /* 0x44fc2e */
 extern void *audio_uart_display_surface_alloc(uint32_t,uint32_t,

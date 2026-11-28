@@ -9,7 +9,7 @@ extern unsigned char g2ref_audio_ble_hci_le_supported_features[] __asm__("audio_
 extern unsigned char g2ref_g2_stock_ram_20074150[] __asm__("g2_stock_ram_20074150");
 extern void *audio_ble_hci_cmd_alloc_52ae38(uint16_t,uint16_t);
 extern void audio_ble_hci_cmd_send(void *);
-extern void audio_ble_hci_vendor_specific_cmd(uint16_t opcode,uint8_t length, const void *payload); /* opencfw U5: now provided by the Cordio unit */
+extern void audio_ble_hci_vendor_specific_cmd(uint16_t opcode,uint8_t length, const void *payload); /* 0x52b84c: bl 0x4b4cac/0x4b4cc6; opencfw U5 Cordio unit provides it */
 extern void HciLeRandCmd(void); /* opencfw U5: now provided by the Cordio unit */
 /* 0x52b304 */
 /* 0x52b31e */

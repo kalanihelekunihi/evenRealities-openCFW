@@ -9,7 +9,7 @@ extern unsigned char g2ref_g2_flashdb_print_buffer[] __asm__("g2_flashdb_print_b
 extern uint32_t audio_heap_formatter(char *,const char *,va_list);
 /* audio_heap_log is an alias of audio_sdk_printf (am_util_stdio_printf) in
  * system/log/main-formatter/format.c. */
-extern uint32_t audio_heap_log(const char *format,...);
+extern uint32_t audio_heap_log(const char *format,...); /* stock 0x4733ee (am_util_stdio_printf): bl at 0x46d862 */
 __attribute__((noreturn)) void audio_heap_malloc_failed(void){
  audio_heap_log("MallocFailed: cannot malloc memory\n" /* stock 0x758f70 */);
  for(;;){}

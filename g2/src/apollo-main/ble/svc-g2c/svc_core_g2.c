@@ -18,9 +18,27 @@
 #include <stdint.h>
 static void g2cAttsRemoveGroupAbsent(uint16_t startHandle) { (void)startHandle; }
 #define AttsRemoveGroup g2cAttsRemoveGroupAbsent
+/* Stock sizes the Device Name value gapValDn (RAM 0x20003B60) at 27 bytes, not
+ * ATT_DEFAULT_PAYLOAD_LEN (20): the GAP attribute table at ROM 0x6D3F30 has
+ * entry 2 = {uuid 0x78F542, value 0x20003B60, len 0x20004532, maxLen 27}, and
+ * svcGapGroup's next object starts at 0x20003B7C. Only svc_core.c's gapValDn
+ * uses the macro, so it is widened just for that include. */
+#include "att_api.h"
+#undef ATT_DEFAULT_PAYLOAD_LEN
+#define ATT_DEFAULT_PAYLOAD_LEN 27
+/* Stock Appearance value gapValAp (RAM 0x20004534, stock .data image) is
+ * c0 01 = 0x01C0 (448), not CH_APPEAR_UNKNOWN (0); svc_core.c uses the macro
+ * only for that initialiser. */
+#include "svc_ch.h"
+#undef CH_APPEAR_UNKNOWN
+#define CH_APPEAR_UNKNOWN 0x01C0
 #define SvcCoreAddGroup svcCoreAddGroupUpstream
 #include "svc_core.c"
 #undef SvcCoreAddGroup
+#undef ATT_DEFAULT_PAYLOAD_LEN
+#define ATT_DEFAULT_PAYLOAD_LEN 20
+#undef CH_APPEAR_UNKNOWN
+#define CH_APPEAR_UNKNOWN 0
 #include <stddef.h>
 
 extern char *APP_BleNameGet(void);

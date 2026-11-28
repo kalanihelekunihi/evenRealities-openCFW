@@ -2818,7 +2818,7 @@ const struct legal_regulatory_image audio_legal_asset_76bea0 = {
     legal_pixels_64aa90, 0u, 0u
 };
 
-const void *const audio_legal_asset_slots[38] = {
+const void *const audio_legal_asset_slots[38] = { /* stock ROM 0x5bf8ac */
     audio_legal_asset_77f860, /* 0x5bf8ac */
     audio_legal_asset_754da0, /* 0x5bf8b0 */
     audio_legal_asset_734814, /* 0x5bf8b4 */

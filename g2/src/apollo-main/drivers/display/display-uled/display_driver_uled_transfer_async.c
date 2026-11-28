@@ -1,6 +1,6 @@
 /* Apollo S200 MSPI transfer-async wrapper at 0x4c2208. */
 #include <stdint.h>
-extern void mspi_dummy_callback(void *context, uint32_t status);
+extern void mspi_dummy_callback(void *context, uint32_t status); /* 0x4c072c: literal 0x4c072d */
 
 extern uint32_t display_driver_uled_mspi_queue_prepare_4bfcc0(
     uint32_t, const void *, uint32_t, uint32_t, uint32_t);

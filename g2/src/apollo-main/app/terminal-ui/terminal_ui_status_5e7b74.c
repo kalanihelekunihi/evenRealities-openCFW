@@ -8,7 +8,7 @@ struct audio_terminal_ui_fsm_cell {
 _Static_assert(sizeof(struct audio_terminal_ui_fsm_cell) == 8u,
                "stock Terminal FSM cell ABI");
 
-extern const struct audio_terminal_ui_fsm_cell audio_terminal_ui_fsm_table[13][40];
+extern const struct audio_terminal_ui_fsm_cell audio_terminal_ui_fsm_table[13][40]; /* stock ROM 0x650430: lit 0x5e7e80, row stride 0x140, cell 8 at 0x5e7c1a */
 extern uint8_t audio_terminal_ui_mode; /* stock 0x2006e345 */
 extern const char *audio_terminal_ui_state_name_5e7b10(uint32_t);
 extern const char *audio_terminal_ui_event_name_5e7b2a(uint32_t);

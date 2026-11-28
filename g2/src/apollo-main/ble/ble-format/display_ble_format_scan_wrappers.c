@@ -5,10 +5,8 @@
 #include <stdarg.h>
 
 typedef void *(*format_put_fn)(void *, uint32_t);
-extern int32_t g2_iar_general_format(format_put_fn, void *, const char *,
-                                     uint32_t **, uint32_t);
-extern int32_t audio_ble_scan_core(int32_t (*)(void *,uint32_t,uint32_t),
-                                   void *,const char *,uint32_t **,uint32_t);
+extern int32_t g2_iar_general_format(format_put_fn, void *, const char *, uint32_t **, uint32_t); /* 0x481836 (bl 0x4b4746) */
+extern int32_t audio_ble_scan_core(int32_t (*)(void *,uint32_t,uint32_t), void *,const char *,uint32_t **,uint32_t); /* 0x4d1638 (bl 0x475fd8) */
 
 static void *format_put(void *context,uint32_t character) {
     char **cursor=(char **)context;

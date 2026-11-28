@@ -28,6 +28,23 @@ static void g2cAttsRemoveGroupAbsent(uint16_t startHandle) { (void)startHandle; 
  * characteristic declarations at 0x78e95c..0x78e97c are
  * 02 3200 292a / 02 3400 242a / 02 3600 252a / 02 3800 262a / 02 3a00 272a.
  * There is no System ID, SW rev, 11073 cert or PnP ID. */
+/* Stock DIS value buffers and power-on lengths (stock .data image, RAM
+ * 0x20000000 dump .waves/init_20000000.bin): 0x20003A94[20] "Even Realities Ltd.",
+ * 0x20003AA8[25] "S200", 0x20003AC4[25] "S200LDBE210001", 0x20003AE0[21]
+ * "2.2.6.10", 0x20003AF8[21] "2.2.6.10"; uint16 lengths at 0x20004528..0x20004530
+ * = 19, 4, 14, 8, 8. The maxLens 20/25/25/21/21 match the ROM table 0x6D271C.
+ * The upstream "Arm Ltd." / "Packetcraft ..." defaults are not used by stock. */
+static uint8_t g2DisValMfr[20] = "Even Realities Ltd.";
+static uint8_t g2DisValMn[25] = "S200";
+static uint8_t g2DisValSn[25] = "S200LDBE210001";
+static uint8_t g2DisValFwr[21] = "2.2.6.10";
+static uint8_t g2DisValHwr[21] = "2.2.6.10";
+static uint16_t g2DisLenMfr = 19;
+static uint16_t g2DisLenMn = 4;
+static uint16_t g2DisLenSn = 14;
+static uint16_t g2DisLenFwr = 8;
+static uint16_t g2DisLenHwr = 8;
+
 static const uint8_t g2DisValMfrCh[] = {ATT_PROP_READ, UINT16_TO_BYTES(0x32), UINT16_TO_BYTES(ATT_UUID_MANUFACTURER_NAME)};
 static const uint8_t g2DisValMnCh[]  = {ATT_PROP_READ, UINT16_TO_BYTES(0x34), UINT16_TO_BYTES(ATT_UUID_MODEL_NUMBER)};
 static const uint8_t g2DisValSnCh[]  = {ATT_PROP_READ, UINT16_TO_BYTES(0x36), UINT16_TO_BYTES(ATT_UUID_SERIAL_NUMBER)};
@@ -39,15 +56,15 @@ static const attsAttr_t g2DisList[] =
 {
   { attPrimSvcUuid, (uint8_t *)disValSvc, (uint16_t *)&disLenSvc, sizeof(disValSvc), 0, ATTS_PERMIT_READ },
   G2_DIS_CH(g2DisValMfrCh),
-  { disUuMfr, (uint8_t *)disValMfr, (uint16_t *)&disLenMfr, sizeof(disValMfr), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
+  { disUuMfr, g2DisValMfr, &g2DisLenMfr, sizeof(g2DisValMfr), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
   G2_DIS_CH(g2DisValMnCh), 
-  { disUuMn, (uint8_t *)disValMn, (uint16_t *)&disLenMn, sizeof(disValMn), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
+  { disUuMn, g2DisValMn, &g2DisLenMn, sizeof(g2DisValMn), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
   G2_DIS_CH(g2DisValSnCh), 
-  { disUuSn, (uint8_t *)disValSn, (uint16_t *)&disLenSn, sizeof(disValSn), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
+  { disUuSn, g2DisValSn, &g2DisLenSn, sizeof(g2DisValSn), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
   G2_DIS_CH(g2DisValFwrCh),
-  { disUuFwr, (uint8_t *)disValFwr, (uint16_t *)&disLenFwr, sizeof(disValFwr), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
+  { disUuFwr, g2DisValFwr, &g2DisLenFwr, sizeof(g2DisValFwr), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
   G2_DIS_CH(g2DisValHwrCh),
-  { disUuHwr, (uint8_t *)disValHwr, (uint16_t *)&disLenHwr, sizeof(disValHwr), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
+  { disUuHwr, g2DisValHwr, &g2DisLenHwr, sizeof(g2DisValHwr), ATTS_SET_VARIABLE_LEN, DIS_SEC_PERMIT_READ },
 };
 
 extern uint8_t audio_ble_adv_config_state[];
@@ -57,7 +74,7 @@ extern void *memcpy(void *, const void *, size_t);
 void SvcDisAddGroup(void)
 {
   const char *src = *(char *const *)(void *)(audio_ble_adv_config_state + 4) + 1;
-  memcpy(disValSn, src, strlen(src));
+  memcpy(g2DisValSn, src, strlen(src));
   svcDisGroup.pAttr = (attsAttr_t *)g2DisList;
   svcDisGroup.endHandle = (uint16_t)(DIS_START_HDL + 10u);
   AttsAddGroup(&svcDisGroup);

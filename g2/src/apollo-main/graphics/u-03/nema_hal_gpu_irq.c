@@ -25,7 +25,8 @@ extern volatile uint32_t audio_uart_nema_last_submission;
 /* Binary semaphore given from the GPU ISR, RAM 0x20074814. */
 extern void *volatile g2_nema_irq_semaphore;
 /* Optional completion callback taking last_cl_id, RAM 0x20074818. */
-extern void (*volatile g2_nema_irq_callback)(uint32_t cl_id);
+typedef void (*g2_nema_irq_callback_t)(uint32_t cl_id);
+extern g2_nema_irq_callback_t volatile g2_nema_irq_callback; /* 0x20074818 (pool 0x514258) */
 
 extern uint32_t audio_uart_nema_reg_read_51403c(uint32_t offset);             /* nema_reg_read */
 extern void audio_uart_nema_reg_write_514046(uint32_t offset, uint32_t value); /* nema_reg_write */
@@ -36,7 +37,7 @@ extern void *audio_uart_display_area_copy_439c04(void *dst, const void *src,
                                                  uint32_t len);               /* memcpy */
 extern uint32_t audio_os_mutex_dynamic_core_441636(uint32_t length, uint32_t item_size,
                                                    uint32_t type);            /* xQueueGenericCreate */
-extern int32_t xQueueGiveFromISR(void *queue, int32_t *woken);
+extern int32_t xQueueGiveFromISR(void *queue, int32_t *woken); /* 0x441a42: bl 0x513f6c */
 
 #define G2_NVIC_ISER ((volatile uint32_t *)0xe000e100u)
 #define G2_NVIC_ICPR ((volatile uint32_t *)0xe000e280u)

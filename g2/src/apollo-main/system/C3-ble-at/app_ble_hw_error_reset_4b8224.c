@@ -21,8 +21,7 @@ extern uint8_t audio_ble_comm_state[0x57];   /* RAM 0x200727f0, +0x56 WSF handle
 extern void *WsfMsgAlloc(uint16_t len);       /* 0x4bf99e */
 extern void WsfMsgSend(uint8_t handler_id, void *msg); /* 0x4bf9ba */
 extern uint32_t audio_log_flags(void);        /* 0x43d0ce */
-extern void elog_output(uint8_t level, const char *tag, const char *file, const char *func,
-                        const long line, const char *format, ...); /* 0x43d574 */
+extern void elog_output(uint8_t level, const char *tag, const char *file, const char *func, const long line, const char *format, ...); /* 0x43d574 */
 extern uint32_t compressed_log_output(uint32_t code, const char *fmt, const char *text,
                                       ...);   /* 0x43ce9e */
 

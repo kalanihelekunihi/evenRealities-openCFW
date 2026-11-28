@@ -35,9 +35,10 @@ static const char new_low_short[] = "[setting]dominant_hand ring_mac changed, re
 static const char policy[] = "dominant_hand policy: cur=%u new=%u role=%s";
 static const char policy_short[] = "[setting]dominant_hand policy: cur=%u new=%u role=%s";
 /* Evidence: stock PTR_s_dominant_hand__ring_mac_recovere_00467f6c @ FUN_00467540
- * (corpus apollo-main/ghidra/open-2026-09-29/decomp/00467540.c); short form matches. */
-static const char recovered[] = "dominant_hand: ring_mac recovered from factory default, delay connect %ums";
-static const char recovered_short[] = "[setting]dominant_hand: ring_mac recovered from factory default, delay connect %ums";
+ * (corpus apollo-main/ghidra/open-2026-09-29/decomp/00467540.c). Text verified against the stock
+ * image bytes: "factory placeholder" (strings at stock lines 1748/2274), not "default". */
+static const char recovered[] = "dominant_hand: ring_mac recovered from factory placeholder, delay connect %ums";
+static const char recovered_short[] = "[setting]dominant_hand: ring_mac recovered from factory placeholder, delay connect %ums";
 static const char updated[] = "Updated ring_mac=%02X:%02X:%02X:%02X:%02X:%02X";
 static const char updated_short[] = "[setting]Updated ring_mac=%02X:%02X:%02X:%02X:%02X:%02X";
 static const char absent[] = "ring_mac not provided by APP, keep local value";
@@ -117,12 +118,12 @@ static void log_mac_changed(const uint8_t *old_address, const uint8_t *new_addre
     log3(3u, 0x271u, new_low, 0x0cc00000u, new_low_short,
          new_address[2], new_address[1], new_address[0]);
 }
-static void log_mac_size(uint32_t line, int16_t size)
+static void log_mac_size(uint32_t line, uint16_t size)
 {
     if (size == 0)
         log0(4u, line, absent, 0x10000000u, absent_short);
     else
-        log1(2u, line, bad_size, 0x08400000u, bad_size_short, (uint32_t)(int32_t)size);
+        log1(2u, line, bad_size, 0x08400000u, bad_size_short, (uint32_t)size);
 }
 
 void audio_setting_dispatch_type11_467540(const uint8_t *data)
@@ -133,10 +134,11 @@ void audio_setting_dispatch_type11_467540(const uint8_t *data)
     }
     uint8_t *record = audio_setting_unit_record_get_466010();
     const uint8_t desired = data[0];
-    const int16_t mac_size = (int16_t)(data[4] | (uint16_t)(data[5] << 8));
+    /* stock 0x4675a2/0x4675de/0x4675f6/0x4679ac: ldrh [r4,#4] (zero-extended, never sxth) */
+    const uint16_t mac_size = (uint16_t)(data[4] | (uint16_t)(data[5] << 8));
     const uint8_t *new_address = data + 6u;
     log2(3u, 0x23cu, received, 0x0c800000u, received_short,
-         desired, (uint32_t)(int32_t)mac_size);
+         desired, (uint32_t)mac_size);
     const uint8_t previous = record[11];
     uint32_t mac_changed = 0u;
     if (mac_size == 6)

@@ -4,7 +4,7 @@
 extern uint32_t audio_terminal_display_queue_handle; /* native RAM 0x20074a90 */
 extern uint8_t audio_terminal_ui_mode; /* native RAM 0x2006e345 */
 extern uint32_t audio_terminal_message_session_matches(uint32_t,const char *);
-extern uint32_t audio_td_session_struct_copy_out(const void *);
+extern uint32_t audio_td_session_struct_copy_out(const void *); /* 0x597be4: bl 0x5e99be after session_matches */
 extern uint32_t audio_terminal_request_display(uint8_t,uint32_t);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,

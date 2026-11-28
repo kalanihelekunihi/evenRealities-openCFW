@@ -1,7 +1,7 @@
 /* Apollo current-record pointer lookup, native 0x597188. */
 #include <stdint.h>
 extern uint8_t audio_td_state[0xa1dc];
-extern uint32_t audio_td_find_record_index(uint32_t,uint32_t *);
+extern uint32_t audio_td_find_record_index(uint32_t,uint32_t *); /* 0x597138 (bl 0x5971aa) */
 
 static uint32_t load_u32(const uint8_t *p) {
     return (uint32_t)p[0]|((uint32_t)p[1]<<8)|

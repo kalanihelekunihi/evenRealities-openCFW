@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 extern uint8_t *audio_ble_slave_mode_context; /* live pointer cell 0x20074330 */
-extern uint8_t *audio_ble_att_ccb_by_conn_id(uint8_t);
+extern uint8_t *audio_ble_att_ccb_by_conn_id(uint8_t); /* 0x4b4eee: bl 0x4b5208 in AttGetMtu 0x4b5204 */
 extern uint8_t *attMsgAlloc(uint16_t);
 extern void *audio_ble_attc_send_message_4b5640(uint8_t,uint16_t,uint8_t,void *,uint8_t);
 extern uint32_t audio_log_level(void);
@@ -24,7 +24,7 @@ uint32_t audio_ble_att_get_mtu_body(uint8_t connection)
     return (uint32_t)ccb[0] | ((uint32_t)ccb[1]<<8);
 }
 
-extern uint64_t audio_ble_att_get_mtu(uint8_t connection ); /* opencfw U5: now provided by the Cordio unit */
+extern uint64_t audio_ble_att_get_mtu(uint8_t connection ); /* 0x4b5204: first bl 0x46dee4; opencfw U5 Cordio unit provides it */
 
 void audio_ble_attc_mtu_request_body(uint32_t connection,uint32_t mtu,uint32_t *saved)
 {
@@ -38,7 +38,7 @@ void audio_ble_attc_mtu_request_body(uint32_t connection,uint32_t mtu,uint32_t *
     (void)audio_ble_attc_send_message_4b5640((uint8_t)connection,0u,1u,packet,0u);
 }
 
-extern uint32_t audio_ble_attc_mtu_request( uint8_t connection ,uint16_t mtu , uint32_t unused ,uint32_t inherited ); /* opencfw U5: now provided by the Cordio unit */
+extern uint32_t audio_ble_attc_mtu_request( uint8_t connection ,uint16_t mtu , uint32_t unused ,uint32_t inherited ); /* 0x4b57fa: bl 0x46df78 with r1=0xf7; opencfw U5 Cordio unit provides it */
 
 /* Stock 0x46DEDC (_bleSlaveRequestMtuExchange). The stock epilogue popped
  * spilled argument words (or their log-argument overwrites) into R0:R1; the

@@ -9,18 +9,18 @@ struct quicklist_pb_stream {
 };
 _Static_assert(sizeof(struct quicklist_pb_stream) == 16u, "nanopb stream ABI");
 
-extern uint8_t audio_quicklist_rx_state[0x1238];
+extern uint8_t audio_quicklist_rx_state[0x1238]; /* 0x200f624c: pool 0x5591a4, zeroed 0x1238 at 0x5589fa */
 extern const uint8_t audio_quicklist_pb_descriptor[];
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
 extern void audio_uart_pb_stream_init(struct quicklist_pb_stream *, const void *, uint32_t);
 extern void audio_uart_checksum_copy(void *, const void *, uint32_t);
 extern uint32_t audio_uart_pb_decode(void *, const void *, void *);
-extern uint32_t audio_quicklist_one_validate(uint32_t, const void *);
-extern uint32_t audio_quicklist_one_dispatch(uint32_t, const void *);
-extern uint32_t audio_quicklist_many_validate(uint32_t, const void *);
-extern uint32_t audio_quicklist_many_dispatch(uint32_t, const void *);
-extern uint32_t audio_quicklist_event_validate(uint32_t, const void *);
-extern uint32_t audio_quicklist_event_dispatch(uint32_t, const void *);
+extern uint32_t audio_quicklist_one_validate(uint32_t, const void *); /* 0x558cb0: cmd 1 bl 0x558aea */
+extern uint32_t audio_quicklist_one_dispatch(uint32_t, const void *); /* 0x558d9e: cmd 1 bl 0x558af6 */
+extern uint32_t audio_quicklist_many_validate(uint32_t, const void *); /* 0x558f34: cmd 2 bl 0x558b06 */
+extern uint32_t audio_quicklist_many_dispatch(uint32_t, const void *); /* 0x558ffe: cmd 2 bl 0x558b12 */
+extern uint32_t audio_quicklist_event_validate(uint32_t, const void *); /* 0x559378: cmd 3 bl 0x558b22 */
+extern uint32_t audio_quicklist_event_dispatch(uint32_t, const void *); /* 0x559470: cmd 3 bl 0x558b2e */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);

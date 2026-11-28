@@ -9,7 +9,7 @@ uint32_t audio_uart_nema_matrix_finalize_561b38(float *matrix) {
     const float q3=f*g-d*i;
     const float q6=d*h-e*g;
     const float determinant=(q0*a+q3*b)+q6*c;
-    if (!(__builtin_fabsf(determinant)>=0x1.4f8b5ap-17f))
+    if (__builtin_fabsf(determinant)<0x1.4f8b5ap-17f) /* 0x561b88 vcmp; 0x561b90 bpl: NaN determinant falls through and inverts */
         return 0xffffffffu;
     const float q1=c*h-b*i;
     const float q2=b*f-c*e;

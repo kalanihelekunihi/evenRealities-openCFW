@@ -12,8 +12,7 @@
  * dst_cap and a trailing odd byte is ignored. */
 #include <stdint.h>
 
-extern int LZ4_decompress_safe(const char *src, char *dst, int compressedSize,
-                               int dstCapacity); /* 0x54f338 */
+extern int LZ4_decompress_safe(const char *src, char *dst, int compressedSize, int dstCapacity); /* 0x54f338 */
 
 /* Stock 0x004E0C0C (evenhub_lz4_decompress_4e0c0c) */
 uint32_t evenhub_lz4_decompress_4e0c0c(const void *src, uint32_t src_len, void *dst,

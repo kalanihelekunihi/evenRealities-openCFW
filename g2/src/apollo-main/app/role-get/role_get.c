@@ -4,8 +4,8 @@
  * audio_uart_pin_read name is a payload defsym alias of it. */
 #include <stdint.h>
 
-extern const uint32_t audio_uart_role_pin_config; /* *DAT_0045ade0 */
-extern volatile uint8_t audio_uart_device_role_cell; /* *DAT_0045b0f4 */
+extern const uint32_t audio_uart_role_pin_config; /* 0x78ee44: pool 0x45ade0 */
+extern volatile uint8_t audio_uart_device_role_cell; /* 0x20075024: pool 0x45b0f4 */
 extern uint32_t g2_codec_pin_function(uint32_t,uint32_t); /* selected 0x480f0c */
 extern uint32_t audio_uart_pin_read(uint32_t pin,uint32_t mode,uint32_t *value); /* 0x480f8a am_hal_gpio_state_read */
 extern void audio_delay_us_selected(uint32_t); /* selected 0x4807a0 */
@@ -13,15 +13,19 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
-extern const char audio_uart_role_module[],audio_uart_role_source[],
-                  audio_uart_role_function[];
-extern const char audio_uart_role_e_read[],audio_uart_role_c_read[];
-extern const char audio_uart_role_e_unstable[],audio_uart_role_c_unstable[];
-extern const char audio_uart_role_e_stable[],audio_uart_role_c_stable[];
+extern const char audio_uart_role_module[]; /* 0x77c07c */
+extern const char audio_uart_role_source[]; /* 0x705fb8 */
+extern const char audio_uart_role_function[]; /* 0x765790 */
+extern const char audio_uart_role_e_read[]; /* 0x75a5a8 */
+extern const char audio_uart_role_c_read[]; /* 0x718e8c */
+extern const char audio_uart_role_e_unstable[]; /* 0x74e9ac */
+extern const char audio_uart_role_c_unstable[]; /* 0x70f4e4 */
+extern const char audio_uart_role_e_stable[]; /* 0x74e9d4 */
+extern const char audio_uart_role_c_stable[]; /* 0x718ec8 */
 
 /* Millisecond wait 0x4910f4: audio_uart_wait_ms is an alias of
  * audio_ble_hci_radio_reset_4910f4 (ble/ble-hci/display_ble_hci_radio_context_children.c). */
-void audio_uart_wait_ms(uint32_t milliseconds);
+void audio_uart_wait_ms(uint32_t milliseconds); /* 0x4910f4 */
 
 /* Stock 0x45A578 (role strap sampling, audio_uart_role_get) */
 uint8_t audio_uart_role_get(void) {

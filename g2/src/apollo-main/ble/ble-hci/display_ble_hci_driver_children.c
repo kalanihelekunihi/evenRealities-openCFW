@@ -4,9 +4,9 @@
 extern uint8_t audio_wsf_task_state[]; /* live 0x20073230, ROM slot 0x52bac4 */
 extern volatile uint32_t audio_ble_hci_error_value_20074648; /* 0x4b4d3c */
 extern uint32_t audio_ble_hci_error_callback_20074644; /* 0x4b4d40 */
-extern void audio_wsf_cs_enter(void);
-extern void audio_wsf_cs_exit(void);
-extern void audio_wsf_set_os_event(void);
+extern void audio_wsf_cs_enter(void); /* 0x52b8a4: bl 0x52b924 */
+extern void audio_wsf_cs_exit(void); /* 0x52b8b6: bl 0x52b954 */
+extern void audio_wsf_set_os_event(void); /* 0x52b8d8: bl 0x52b958 */
 
 __attribute__((noinline)) uint32_t g2_power_critical_save(void) {
     uint32_t primask;

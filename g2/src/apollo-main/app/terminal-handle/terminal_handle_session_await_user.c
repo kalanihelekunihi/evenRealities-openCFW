@@ -3,15 +3,15 @@
 extern uint8_t audio_terminal_ui_mode;
 extern uint32_t audio_terminal_display_queue_handle;
 extern uint32_t audio_terminal_runtime_saved_session;
-extern uint8_t audio_terminal_runtime_flag_277;
-extern uint8_t audio_terminal_runtime_flag_27f;
+extern uint8_t audio_terminal_runtime_flag_277; /* 0x2006e347 = base 0x2006e0d0 (lit 0x5e8c04) + 0x277, strb at 0x5e866a */
+extern uint8_t audio_terminal_runtime_flag_27f; /* 0x2006e34f = base 0x2006e0d0 + 0x27f, strb at 0x5e8670 */
 extern uint32_t audio_td_counter_b_get(void);
-extern void audio_td_dismiss_query_notification(uint32_t);
-extern uint8_t audio_td_session_marked(uint32_t);
-extern uint8_t audio_terminal_refresh_session_list_if_visible(void);
+extern void audio_td_dismiss_query_notification(uint32_t); /* 0x5974d4: bl at 0x5e850e, 0x5e8564, 0x5e86e8 (3 C calls) */
+extern uint8_t audio_td_session_marked(uint32_t); /* 0x597544: bl at 0x5e8602 */
+extern uint8_t audio_terminal_refresh_session_list_if_visible(void); /* 0x5e8208: bl at 0x5e8568 after the second dismiss */
 extern uint8_t audio_uart_device_role_get(void);
 extern uint32_t audio_system_alert_command_45a8ee(uint32_t,uint32_t,uint32_t,uint32_t);
-extern uint8_t audio_terminal_state_allows_runtime_event(uint32_t);
+extern uint8_t audio_terminal_state_allows_runtime_event(uint32_t); /* 0x5e8276: bl at 0x5e86d4 before request_display 0x5e43d2 */
 extern uint32_t audio_terminal_request_display(uint8_t,uint32_t);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,

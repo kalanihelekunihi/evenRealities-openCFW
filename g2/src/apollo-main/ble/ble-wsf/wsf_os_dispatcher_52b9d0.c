@@ -23,7 +23,7 @@ extern void WsfMsgFree(void *msg);
 extern void *WsfTimerServiceExpired(uint8_t task_id);
 extern void WsfCsEnter(void);
 extern void WsfCsExit(void);
-extern uint32_t xEventGroupWaitBits(void *group, uint32_t bits, int clear, int all, uint32_t ticks);
+extern uint32_t xEventGroupWaitBits(void *group, uint32_t bits, int clear, int all, uint32_t ticks); /* 0x47ebf8: bl 0x52bab2, args (group,1,1,0,-1) */
 
 #define WSF_HANDLER(i)    (((wsf_handler_t *)(void *)audio_wsf_task_state)[(i)])
 #define WSF_HANDLER_EV(i) (audio_wsf_task_state[0x28u + (i)])

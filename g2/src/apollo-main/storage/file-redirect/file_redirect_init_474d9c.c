@@ -1,7 +1,7 @@
 /* Stock redirect mutex initialization, Apollo 0x474d9c. */
 #include <stdint.h>
 
-extern void *g2_codec_redirect_mutex;
+extern void *g2_codec_redirect_mutex; /* 0x200748f4 (pool 0x474e48) */
 extern void *g2_codec_heap_mutex;
 extern uint32_t audio_even_ai_mutex_create_44971c(const void *);
 extern uint32_t audio_log_flags(void);

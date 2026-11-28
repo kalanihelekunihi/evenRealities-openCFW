@@ -1,9 +1,9 @@
 /* Apollo terminal_apply_session_id_changed, native 0x5e8346. */
 #include <stdint.h>
 
-extern void audio_td_session_bind_store(uint32_t);
-extern uint8_t audio_terminal_cached_session_status(uint32_t);
-extern void audio_td_flag_set_with_reset(uint8_t);
+extern void audio_td_session_bind_store(uint32_t); /* 0x5979b2: bl 0x5e8350 */
+extern uint8_t audio_terminal_cached_session_status(uint32_t); /* 0x5e830c: bl 0x5e8356 */
+extern void audio_td_flag_set_with_reset(uint8_t); /* 0x597572: bl 0x5e835e, r0=0 */
 extern void audio_terminal_reset_output_tracking(void);
 extern void audio_td_ring_reset_wrapper(void);
 extern void audio_td_notify_state_clear(void);

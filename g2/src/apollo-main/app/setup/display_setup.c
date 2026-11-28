@@ -5,26 +5,26 @@
 extern void audio_uart_display_clock_prepare(void); /* 0x473548 */
 extern void audio_uart_display_board_config(const void *); /* 0x44d254 */
 extern void audio_uart_display_clock_finish(void); /* 0x473928 */
-extern const void *audio_uart_display_board_data; /* DAT_004448bc */
+extern const void *audio_uart_display_board_data; /* 0x4448bc */
 
-extern uint8_t audio_uart_display_control[]; /* DAT_004448c0, at least 24 bytes */
+extern uint8_t audio_uart_display_control[]; /* 0x20073b48 (pool 0x4448c0) */
 /* AmbiqSuite 5.1.0 am_hal_timer.c (upstream unit), stock 0x471cae/0x471c9a/
  * 0x471dac/0x471e92/0x471d58. The config is am_hal_timer_config_t (24 bytes
  * with one-byte enums). */
-extern uint32_t am_hal_timer_default_config_set(void *);
-extern uint32_t am_hal_timer_config(uint32_t,void *);
-extern uint32_t am_hal_timer_clear_stop(uint32_t);
-extern uint32_t am_hal_timer_interrupt_enable(uint32_t);
+extern uint32_t am_hal_timer_default_config_set(void *); /* 0x471cae (bl 0x4446ba) */
+extern uint32_t am_hal_timer_config(uint32_t,void *); /* 0x471c9a (bl 0x4446d4) */
+extern uint32_t am_hal_timer_clear_stop(uint32_t); /* 0x471dac (bl 0x4446da) */
+extern uint32_t am_hal_timer_interrupt_enable(uint32_t); /* 0x471e92 (bl 0x4446e0) */
 extern void audio_uart_display_pin_config(uint32_t,uint32_t); /* 0x442256 */
 extern void audio_uart_display_pin_enable(uint32_t); /* 0x442238 */
 extern uint32_t g2_codec_global_irq_enable(void); /* selected exact 0x473934 */
-extern uint32_t am_hal_timer_disable(uint32_t);
+extern uint32_t am_hal_timer_disable(uint32_t); /* 0x471d58 (bl 0x4446f8) */
 
 /* Native MMIO and RAM children. Base addresses are product-owned data. */
-extern volatile uint8_t *const audio_uart_display_board_mmio; /* DAT_0044d320 */
-extern volatile uint8_t *const audio_uart_display_pin_low; /* DAT_00442cd0 */
-extern volatile uint8_t *const audio_uart_display_pin_high; /* DAT_00442ccc */
-extern volatile uint32_t *const audio_uart_display_pin_set; /* DAT_00442cc8 */
+extern volatile uint8_t *const audio_uart_display_board_mmio; /* 0x44d320 */
+extern volatile uint8_t *const audio_uart_display_pin_low; /* 0x442cd0 */
+extern volatile uint8_t *const audio_uart_display_pin_high; /* 0x442ccc */
+extern volatile uint32_t *const audio_uart_display_pin_set; /* 0x442cc8 */
 
 /* Stock 0x444694 (display_thread.c LVGL startup) */
 void audio_uart_display_setup0(void) {

@@ -831,7 +831,9 @@ const float *semantic_get_orientation_vector(void)
             semantic_transform_vector(r->accel, g2_imu_mount_matrix);
             norm = audio_uart_float_sqrt_4397a8(r->accel[1] * r->accel[1] +
                                                 r->accel[2] * r->accel[2]);
-            pitch = audio_uart_float_two_input_angle_50969c(r->accel[0] * -1.0f, norm);
+            float neg_one = -1.0f; /* stock 0x4A5DB8 is vmul.f32 by -1.0: keeps a NaN's sign, which vneg would flip */
+            __asm__("" : "+t"(neg_one));
+            pitch = audio_uart_float_two_input_angle_50969c(r->accel[0] * neg_one, norm);
             roll = audio_uart_float_two_input_angle_50969c(r->accel[1], r->accel[2]);
             g2_imu_orientation[0] = 0.0f;
             g2_imu_orientation[1] = (float)((double)pitch * IMU_RAD_TO_DEG_D);

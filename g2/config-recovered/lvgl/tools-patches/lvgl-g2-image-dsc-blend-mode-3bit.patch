@@ -1,0 +1,16 @@
+G2 stock ABI: lv_draw_image_dsc_t.blend_mode is a 3-bit field (LVGL 344c7c31 declares 4 bits).
+Evidence (ws-app-20261122 image, apollo_main.tsv): lv_obj_init_draw_image_dsc 0x452a34 stores it with
+`bfi r1, r0, #0, #3` into byte +0x51 (0x452b00-0x452b08); the Ambiq draw unit dispatch 0x4c7548 reads it with
+`ldrb [r5,#0x51]; ands #7` (0x4c764e, 0x4c765a) before comparing with SUBTRACTIVE/MULTIPLY.
+Found by spec lvdraw-a (2026-11-27): C left bit 3 of +0x51 clear where stock kept the caller's bit.
+--- a/src/draw/lv_draw_image.h
++++ b/src/draw/lv_draw_image.h
+@@ -71,7 +71,7 @@
+     /**Describes how to blend the pixels of the image to the background.
+      * See `lv_blend_mode_t` for more details.
+      */
+-    lv_blend_mode_t blend_mode : 4;
++    lv_blend_mode_t blend_mode : 3;
+ 
+     /**1: perform the transformation with anti-alaising */
+     uint16_t antialias          : 1;

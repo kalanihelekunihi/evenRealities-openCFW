@@ -2,8 +2,8 @@
 
 /* Stock codec.host wrapper contracts, with driver and log providers explicit. */
 extern uint32_t audio_log_flags(void);
-extern int32_t audio_dmic_request(uint32_t enable, uint16_t *response, uint32_t timeout);
-extern int32_t audio_i2s_output_request(uint32_t enable, uint8_t *response, uint32_t timeout);
+extern int32_t audio_dmic_request(uint32_t enable, uint16_t *response, uint32_t timeout); /* 0x57ce78: bl at 0x57d6ca (1,&resp,200) and 0x57d7aa */
+extern int32_t audio_i2s_output_request(uint32_t enable, uint8_t *response, uint32_t timeout); /* 0x57d024: bl at 0x57d956 in audio_dsp_gate */
 extern void audio_log_extended(uint32_t level, const char *module, const char *file,
                                const char *function, uint32_t line,
                                const char *format, ...);

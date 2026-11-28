@@ -4,7 +4,7 @@ extern uint32_t audio_wsf_timer_list[2]; /* live WSF timer queue 0x200741b0 */
 extern void audio_wsf_cs_enter(void);
 extern void audio_wsf_cs_exit(void);
 
-extern void audio_wsf_queue_remove(void **queue,void *element,void *previous); /* opencfw U5: now provided by the Cordio unit */
+extern void audio_wsf_queue_remove(void **queue,void *element,void *previous); /* 0x538cc8: bl 0x52a41a; opencfw U5 Cordio unit provides it */
 
 /* Stock 0x0052A3FC (wsfTimerRemove) */
 void audio_wsf_timer_remove(void *timer) {

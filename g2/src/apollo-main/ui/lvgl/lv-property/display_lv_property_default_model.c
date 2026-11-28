@@ -4,7 +4,7 @@
  * ABI model. The public entry bridge below preserves incoming R1 before any C
  * prologue can overwrite the high byte; all property logic remains C. */
 #include <stdint.h>
-extern const unsigned char lv_font_montserrat_14[]; /* Fix 50 */
+extern const unsigned char lv_font_montserrat_14[]; /* Fix 50; stock 0x755610 */
 
 __attribute__((used))
 static uint32_t audio_uart_lv_property_default_model(uint32_t property,

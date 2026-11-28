@@ -1,19 +1,19 @@
 /* Apollo terminal_action_mode_sync, native 0x5e8846. */
 #include <stdint.h>
 extern uint32_t audio_settings_terminal_mode(void);
-extern void audio_settings_terminal_mode_set(uint32_t);
+extern void audio_settings_terminal_mode_set(uint32_t); /* 0x46c63c: stock bl at 0x5e8aba after os_delay */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern uint32_t audio_terminal_send_status_reply(const void *);
-extern void audio_input_message_send_id4(uint32_t);
-extern uint32_t audio_get_running_app_ids(uint32_t *,uint32_t *);
+extern void audio_input_message_send_id4(uint32_t); /* 0x5130c0: stock bl at 0x5e895e */
+extern uint32_t audio_get_running_app_ids(uint32_t *,uint32_t *); /* 0x443504: stock bl at 0x5e8974 */
 extern uint8_t audio_uart_device_role_get(void);
 extern void audio_uart_master_display_stop(uint32_t,const void *,uint16_t,uint32_t);
 extern void audio_td_state_reset(void);
-extern void audio_terminal_reset_output_tracking(void);
-extern void audio_terminal_runtime_event_callback_1(uint32_t,const void *);
+extern void audio_terminal_reset_output_tracking(void); /* 0x5e8178: stock bl at 0x5e8a50 after td_state_reset */
+extern void audio_terminal_runtime_event_callback_1(uint32_t,const void *); /* 0x5e8814: literal 0x5e9348 = 0x5e8815 passed to 0x4abcc6 at 0x5e8a58 */
 extern void audio_ble_status_register_callback(void (*)(uint32_t,const void *));
 extern void audio_ble_status_unregister_callback(void (*)(uint32_t,const void *));
-extern void audio_os_delay(uint32_t);
+extern void audio_os_delay(uint32_t); /* 0x449376: stock bl at 0x5e8ab4 */
 extern void audio_uart_ring_wear_persist_48eb32(uint32_t,uint32_t,const void *);
 extern uint32_t audio_system_alert_command_45a8ee(uint32_t,uint32_t,uint32_t,uint32_t);
 extern uint32_t g2_flashdb_candidate_tick(void);

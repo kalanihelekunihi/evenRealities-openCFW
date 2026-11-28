@@ -12,7 +12,10 @@ extern unsigned char g2ref_g2_stock_ram_20074f30[] __asm__("g2_stock_ram_20074f3
 #define B(a) (*(volatile uint8_t *)(a))
 #define STABILIZING B(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074f30+0x26u))
 #define COUNTER_PTR W(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074228+0x38u))
-extern uint32_t stock_save_irq(void),stock_oscillator(uint32_t,const void *);
+extern uint32_t stock_save_irq(void); /* 0x473940 (bl 0x4c38fa) */
+extern uint32_t stock_oscillator(uint32_t,const void *); /* 0x4809c4 (bls 0x4c3e30, 0x4c3e3a) */
+extern uint32_t audio_clock_count(uint32_t); /* 0x4c37ca (bl 0x4c3902) */
+extern uint32_t audio_xtal_status(uint8_t *); /* 0x480c56 (bl 0x4c3dfe) */
 extern void stock_delay(uint32_t);
 static void restore(uint32_t mask){__asm volatile("msr primask, %0"::"r"(mask):"memory");}
 /* Stock 0x4C45E2 (am_hal_clkmgr_board_info_set) */
@@ -38,7 +41,9 @@ uint32_t audio_xtal_request(uint32_t user){
  if(STABILIZING)COUNTER_PTR=(uint32_t)&counter;
  restore(mask);audio_xtal_wait(&counter);return status;
 }
-extern uint32_t stock_hfrc_target(uint32_t,uint32_t,uint32_t *),stock_hfrc_apply(uint32_t),stock_hfrc_disable(void);
+extern uint32_t stock_hfrc_target(uint32_t,uint32_t,uint32_t *); /* 0x4d3914 (bl 0x4c38e4) */
+extern uint32_t stock_hfrc_apply(uint32_t); /* 0x4d3938 (bls 0x4c393a, 0x4c394a) */
+extern uint32_t stock_hfrc_disable(void); /* 0x4d3944 (bls 0x4c3930, 0x4c395a) */
 /* Stock 0x4C38A0 (am_hal_clkmgr HFRC config) */
 uint32_t audio_hfrc_config(uint32_t requested,const uint32_t *config){
  uint32_t status=0;uint32_t generated[3]={0x0025b800,0,0};

@@ -15,13 +15,20 @@
  * The register and spot-manager global addresses are the stock ones below. */
 #include <stdint.h>
 #include <stdbool.h>
-extern unsigned char g2ref_g2_pwrctrl_trim_version[] __asm__("g2_pwrctrl_trim_version"); /* Fix 45: stock owner (owner.py) */
+extern unsigned char g2ref_g2_pwrctrl_trim_version[] __asm__("g2_pwrctrl_trim_version"); /* 0x200001e8: lit 0x44b514, compared >=2 for rev 0x22 at 0x44ac2a */
 /* SPOT-manager state shared with this sleep path: the upstream SDK 5.0.0 +
  * 66185cb am_hal_spotmgr*.c globals (stock RAM 0x2005665c, 0x20074f64..6d),
  * and g_bFrcBuckAct (am_hal_sysctrl.c, stock 0x20074f7b). */
-extern bool g_bFrcBuckAct, g_bIsPCM2p1, g_bIsPCM2p2OrNewer;
-extern bool g_bVddcaorVddcpuOverride, g_bHpToDeepSleep, g_bVddfLpMinusForLp, g_bSwitchingToHp;
-extern unsigned char g_sSpotMgrINFO1regs[];
+/* Per-object stock addresses: literal-pool words 0x44b4fc..0x44b548 in the order the
+ * 0x44ac2a..0x44ad56 sleep path loads them against the C use order below. */
+extern bool g_bFrcBuckAct; /* 0x20074f7b (lit 0x44b520, ldrb at 0x44ac7a after the app flag 0x20074f7c) */
+extern bool g_bIsPCM2p1; /* 0x20074f64 (lit 0x44b540) */
+extern bool g_bIsPCM2p2OrNewer; /* 0x20074f68 (lit 0x44b53c) */
+extern bool g_bVddcaorVddcpuOverride; /* 0x20074f6a (lit 0x44b534) */
+extern bool g_bHpToDeepSleep; /* 0x20074f6b (lit 0x44b528) */
+extern bool g_bVddfLpMinusForLp; /* 0x20074f6c (lit 0x44b548) */
+extern bool g_bSwitchingToHp; /* 0x20074f6d (lit 0x44b544) */
+extern unsigned char g_sSpotMgrINFO1regs[]; /* 0x2005665c (lit 0x44b530, [+0x68] at 0x44acd2) */
 extern unsigned char g2ref_g2_stock_ram_20074f30[] __asm__("g2_stock_ram_20074f30"); /* Fix 45: stock owner (owner.py) */
 
 #define REG(a) (*(volatile uint32_t *)(uintptr_t)(a))

@@ -12,16 +12,24 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern uint32_t audio_uart_timeout_submit(uart_timeout_dispatch,uint32_t,
                                            void *,uint32_t,
                                            uint32_t); /* 0x491184 */
-extern const char audio_uart_timeout_module[],audio_uart_timeout_source[];
-extern const char audio_uart_timeout_module_peer[],audio_uart_timeout_source_peer[];
-extern const char audio_uart_timeout_module_display[],audio_uart_timeout_source_display[];
-extern const char audio_uart_timeout_name_peer[],audio_uart_timeout_name_user[];
-extern const char audio_uart_timeout_name_slave[],audio_uart_timeout_name_input[];
-extern const char audio_uart_timeout_name_display[];
-extern const char audio_uart_timeout_running_text[],audio_uart_timeout_compact[];
-extern const char audio_uart_timeout_compact_peer[],audio_uart_timeout_compact_display[];
-extern const char audio_uart_timeout_submit_failed[],audio_uart_timeout_submit_compact[];
-extern const char audio_uart_timeout_submit_compact_peer[];
+extern const char audio_uart_timeout_module[]; /* 0x77c07c */
+extern const char audio_uart_timeout_source[]; /* 0x705fb8 */
+extern const char audio_uart_timeout_module_peer[]; /* 0x77c07c */
+extern const char audio_uart_timeout_source_peer[]; /* 0x705fb8 */
+extern const char audio_uart_timeout_module_display[]; /* 0x77c07c */
+extern const char audio_uart_timeout_source_display[]; /* 0x705fb8 */
+extern const char audio_uart_timeout_name_peer[]; /* 0x772714 */
+extern const char audio_uart_timeout_name_user[]; /* 0x7658b0 */
+extern const char audio_uart_timeout_name_slave[]; /* 0x7441a4 */
+extern const char audio_uart_timeout_name_input[]; /* 0x7441d0 */
+extern const char audio_uart_timeout_name_display[]; /* 0x75a7e8 */
+extern const char audio_uart_timeout_running_text[]; /* 0x783c80 */
+extern const char audio_uart_timeout_compact[]; /* 0x74414c */
+extern const char audio_uart_timeout_compact_peer[]; /* 0x74414c */
+extern const char audio_uart_timeout_compact_display[]; /* 0x74414c */
+extern const char audio_uart_timeout_submit_failed[]; /* 0x783c6c */
+extern const char audio_uart_timeout_submit_compact[]; /* 0x744120 */
+extern const char audio_uart_timeout_submit_compact_peer[]; /* 0x744120 */
 
 /* Native scheduler callback 0x45ade8. Its only defined effect is the
  * callback invocation; decompilation does not establish a return value. */

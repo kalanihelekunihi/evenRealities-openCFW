@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 extern const uint8_t g2_ring_service_uuid[16]; /* ROM 0x7880b0 */
-extern void *g2_ring_disc_char_list[3]; /* RAM 0x200030d8 attcDiscChar_t *[3] */
+extern void *g2_ring_disc_char_list[3]; /* 0x200030d8 (pool 0x4c4ca0) attcDiscChar_t pointer[3] */
 
 extern void audio_dump_hex(const char *label, uint32_t width, const uint8_t *data, uint32_t length); /* 0x43dacc elog hexdump */
 extern void app_disc_find_service_5332b4(uint8_t connection, uint8_t uuid_length,

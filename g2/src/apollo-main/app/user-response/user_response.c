@@ -18,14 +18,21 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern volatile uint32_t audio_uart_user_registry_count; /* *DAT_00442cd4 */
 extern uint8_t audio_uart_user_registry_rows[]; /* RAM0x20066230, DAT_00442cd8 */
-extern const char audio_uart_user_module[],audio_uart_user_source[],
-                  audio_uart_user_function[];
-extern const char audio_uart_user_missing_module[],audio_uart_user_missing_source[],
-                  audio_uart_user_missing_function[],audio_uart_user_dispatch_function[];
-extern const char audio_uart_user_e_alloc[],audio_uart_user_c_alloc[];
-extern const char audio_uart_user_e_enqueue[],audio_uart_user_c_enqueue[];
-extern const char audio_uart_user_e_null[],audio_uart_user_c_null[];
-extern const char audio_uart_user_e_missing[],audio_uart_user_c_missing[];
+extern const char audio_uart_user_module[]; /* 0x77c07c */
+extern const char audio_uart_user_source[]; /* 0x705fb8 */
+extern const char audio_uart_user_function[]; /* 0x772634 */
+extern const char audio_uart_user_missing_module[]; /* 0x785aa0 */
+extern const char audio_uart_user_missing_source[]; /* 0x701fb4 */
+extern const char audio_uart_user_missing_function[]; /* 0x76ad04 */
+extern const char audio_uart_user_dispatch_function[]; /* 0x783b90 */
+extern const char audio_uart_user_e_alloc[]; /* 0x74e9fc */
+extern const char audio_uart_user_c_alloc[]; /* 0x70f524 */
+extern const char audio_uart_user_e_enqueue[]; /* 0x783ba4 */
+extern const char audio_uart_user_c_enqueue[]; /* 0x743e34 */
+extern const char audio_uart_user_e_null[]; /* 0x772618 */
+extern const char audio_uart_user_c_null[]; /* 0x738bf4 */
+extern const char audio_uart_user_e_missing[]; /* 0x74913c */
+extern const char audio_uart_user_c_missing[]; /* 0x71dc70 */
 
 static void log0(uint8_t level,uint32_t line,uint32_t compact,
                  const char *module,const char *source,const char *function,

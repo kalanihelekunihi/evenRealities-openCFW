@@ -23,18 +23,18 @@ extern void *audio_uart_display_application_init(void); /* 0x44ff38 */
 extern uint32_t audio_uart_display_audio_new(void *); /* 0x45f15a */
 extern void audio_uart_display_audio_release(uint32_t); /* 0x45f7be */
 extern void audio_uart_display_audio_stop(uint32_t,uint32_t,uint32_t); /* 0x45faa8 */
-extern int32_t audio_uart_display_context_set(const void *); /* 0x60090 */
-extern int32_t audio_uart_display_context_commit(const char *); /* 0x600b4 */
-extern const char *audio_uart_display_layer_init(void); /* 0x71164 */
-extern void audio_uart_display_layer_prepare(uint32_t); /* 0x71cd6 */
+extern int32_t audio_uart_display_context_set(const void *); /* 0x460090 */
+extern int32_t audio_uart_display_context_commit(const char *); /* 0x4600b4 */
+extern const char *audio_uart_display_layer_init(void); /* 0x471164 */
+extern void audio_uart_display_layer_prepare(uint32_t); /* 0x471cd6 */
 extern uint32_t audio_uart_display_start(uint32_t); /* 0x471d58 */
 extern void audio_uart_display_service_sync(void); /* 0x4228a */
-extern void audio_uart_display_current_set(uint32_t,uint32_t); /* 0x42456 */
-extern void audio_uart_display_channel_set(uint32_t); /* 0x65d7c */
-extern uint32_t audio_uart_display_process(void); /* 0x64344 */
+extern void audio_uart_display_current_set(uint32_t,uint32_t); /* 0x442456 */
+extern void audio_uart_display_channel_set(uint32_t); /* 0x465d7c */
+extern uint32_t audio_uart_display_process(void); /* 0x464344 */
 extern uint32_t audio_uart_display_sync_info(void); /* native 0x471fa4 */
-extern int32_t audio_uart_display_housekeep(void); /* 0x7243a */
-extern void audio_uart_display_notify(uint32_t,uint32_t,const void *,uint32_t); /* 0x4228a */
+extern int32_t audio_uart_display_housekeep(void); /* 0x47243a */
+extern void audio_uart_display_notify(uint32_t,uint32_t,const void *,uint32_t); /* 0x44228a */
 extern void audio_uart_display_quiesce(void); /* 0x65b10 */
 extern uint32_t ReStartCommandDataHandler_44264e(uint32_t,const void *,uint32_t); /* 0x44264e */
 extern uint32_t inputEventDataHandler_442d86(const uint8_t *); /* 0x442d86; stock ignores the length in r1 */
@@ -52,7 +52,7 @@ extern uint32_t audio_uart_display_active; /* RAM0x200744d8 */
 extern uint32_t audio_uart_display_mode; /* RAM0x200744dc */
 extern uint32_t audio_uart_display_background; /* RAM0x200744e0 */
 extern uint32_t audio_uart_display_audio_handle; /* RAM0x200744d0 */
-extern const void *const audio_uart_display_context[]; /* DAT_004444b4 */
+extern const void *const audio_uart_display_context[]; /* DAT_004444b4 = 0x4444b4 */
 
 static const char module[]="display_thread";
 static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\display_thread.c";

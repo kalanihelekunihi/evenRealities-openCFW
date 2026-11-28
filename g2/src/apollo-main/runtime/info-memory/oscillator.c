@@ -5,8 +5,11 @@
 extern unsigned char g2ref_g2_stock_ram_200001c8[] __asm__("g2_stock_ram_200001c8");
 #define W(a) (*(volatile uint32_t *)(a))
 #define B(a) (*(volatile uint8_t *)(a))
-extern void stock_delay(uint32_t);
-extern uint32_t stock_clock_request(uint32_t,uint32_t),stock_clock_release(uint32_t,uint32_t);
+/* Stock 0x4809c4..0x480c7a (uxtb action dispatch at 0x4809c8; literals 0x480eb0..0x480ed4). */
+uint32_t audio_oscillator_control(uint32_t action,const void *arguments); /* 0x4809c4 */
+extern void stock_delay(uint32_t); /* 0x4807a0: bl at 0x480aa2 with r0=5 */
+extern uint32_t stock_clock_request(uint32_t,uint32_t); /* 0x4c44bc: bl at 0x480bc6 with (2,52) */
+extern uint32_t stock_clock_release(uint32_t,uint32_t); /* 0x4c4530: bl at 0x480c46 with (2,52) */
 static uint32_t caps(void){return (B(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_200001c8+0x18u))&63)|((W(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_200001c8+0x1cu))<<6)&960);}
 uint32_t audio_oscillator_control(uint32_t action,const void *arguments){
  uint32_t external=0;

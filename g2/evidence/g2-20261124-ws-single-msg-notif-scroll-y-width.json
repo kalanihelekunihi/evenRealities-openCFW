@@ -1,0 +1,20 @@
+{
+ "id": "g2-20261124-ws-single-msg-notif-scroll-y-width",
+ "date": "2026-11-24",
+ "workstream": "ws-single",
+ "unit": "g2/src/apollo-main/ui/a-53-msg-notif-list/ui_msg_notif_list.c",
+ "function": "message_notify_ui_reflash_551ed8 (scroll_to_selected), reached from message_notify_page_init_55225c",
+ "bug": "C narrowed the scroll target to int16_t ((int16_t)(tile * 0xd6)) before calling lv_obj_scroll_to_y 0x44ea04; stock (0x552162/0x5521a0/0x5521d8/0x552208 smulbb r1,r0,#0xd6) passes the full 32-bit signed product with no sxth.",
+ "fix": "Pass (int32_t)tile * MSG_NOTIF_TILE_H.",
+ "verification": {
+  "pre-fix (ag72)": "17/30 equal; 13 diffs in scroll_to_y y argument (stock 0x00355e90 vs C 0x00005e90)",
+  "function-level (ag72, 2026-11-24 17:45 CST)": "24/30 equal; remaining 6 = harness stub returns non-sign-extended int16 from msg_tile_index_find_by_msg_index_550170 (stock re-sxth's at the call site, C relies on AAPCS-extended return; real callee is C and extends)",
+  "paired": "PASS on s7 (sha256 b28c8cf319d672316526bb8aa13cc5f40c9a37dca9eb04a9fa3ca1ba32280e1c): DFU_SAME, 924 HCI, OTAP 0xAFD1363A->0, CHIPREV 0x22, HOST 0x3A, unsupported 0, adv 1, display 2, faults 0",
+  "sources_check": "g2: 4880 units, 4542 source files, 2 not built (unchanged)"
+ },
+ "artifacts": [
+  "build/ws-single-20261123/ag72-rs.out",
+  "build/ws-single-20261123/s7.status",
+  "build/ws-single-20261123/paired-s7.log"
+ ]
+}

@@ -1,7 +1,6 @@
 /* Native Cordio WsfTimerInit 0x52a474 and timer callback 0x52a468. */
 #include <stdint.h>
-extern void *audio_freertos_timer_create_dynamic(const char *,uint32_t,uint32_t,
-                                                uintptr_t,void (*)(void *)); /* 0x47e6dc */
+extern void *audio_freertos_timer_create_dynamic(const char *,uint32_t,uint32_t, uintptr_t,void (*)(void *)); /* 0x47e6dc */
 extern uint32_t audio_tick(void); /* selected xTaskGetTickCount 0x454efe */
 extern void audio_wsf_task_set_ready(uint8_t,uint8_t); /* selected 0x52b95e */
 extern uint32_t audio_wsf_interrupt_mask_set(void); /* native ulSetInterruptMask 0x5fa0a4 */

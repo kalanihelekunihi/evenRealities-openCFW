@@ -3,7 +3,8 @@
 extern uint8_t audio_ble_privacy_nvm_records[10u*256u]; /* NVM 0x7ff000 */
 extern void audio_ble_privacy_cache_maintenance(const uint32_t *,uint8_t);
 extern uint32_t audio_ble_nvm_write_words(uint32_t,const uint8_t *,uint8_t *,uint32_t); /* 0x4d0a2c am_hal_mram_main_program (defsym) */
-extern uint32_t g2_log_exception_number(void);
+/* Stock reads IPSR inline (mrs r0, IPSR at 0x4799e0); no call. */
+static inline uint32_t privacy_nvm_ipsr(void){uint32_t v;__asm__ volatile("mrs %0, ipsr":"=r"(v));return v;}
 extern int32_t audio_ble_thread_yield(void); /* native osThreadYield */
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -25,7 +26,7 @@ void audio_ble_privacy_nvm_write_record(const uint8_t *record,uint8_t index) {
     uint8_t *slot=audio_ble_privacy_nvm_records+(uint32_t)index*256u;
     audio_ble_privacy_cache_maintenance(0,1u);
     uint32_t first=audio_ble_nvm_write_words(0x12344321u,record,slot,0x20u);
-    if(g2_log_exception_number()==0u)
+    if(privacy_nvm_ipsr()==0u)
         (void)audio_ble_thread_yield();
     uint32_t second=audio_ble_nvm_write_words(0x12344321u,record+0x80u,slot+0x80u,0x20u);
     if(first==0u && second==0u) {

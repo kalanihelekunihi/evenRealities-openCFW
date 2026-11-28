@@ -6,7 +6,7 @@ extern volatile uint8_t audio_ble_master_failure_count; /* 0x20074f83 */
 extern volatile uint8_t audio_ble_ring_link_state; /* 0x20074f85 */
 extern volatile uint8_t audio_ble_master_link_ready; /* 0x20074f89 */
 extern uint8_t *audio_ble_master_context; /* 0x200742fc */
-extern const uint8_t *audio_dm_conn_peer_address(uint8_t);
+extern const uint8_t *audio_dm_conn_peer_address(uint8_t); /* 0x4b6eea: bl 0x4a28aa in 0x4a2864 */
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);

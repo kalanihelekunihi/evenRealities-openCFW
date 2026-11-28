@@ -3,8 +3,7 @@
 typedef void (*uart_timeout_callback)(uint32_t);
 typedef void (*uart_timeout_dispatch)(uint32_t,void *,uint32_t,uint32_t);
 extern void audio_uart_timeout_dispatch(uint32_t,void *,uint32_t,uint32_t); /* 0x45ade8 */
-extern uint32_t audio_uart_timeout_submit(uart_timeout_dispatch,uint32_t,
-                                           void *,uint32_t,uint32_t); /* 0x491184 */
+extern uint32_t audio_uart_timeout_submit(uart_timeout_dispatch,uint32_t,void *,uint32_t,uint32_t); /* 0x491184: bl at 0x45e1a4 when word 20 != 0 */
 extern int32_t audio_uart_slave_display_start(uint32_t,const void *,uint32_t); /* 0x4441ec */
 extern int32_t audio_uart_slave_display_refresh(uint32_t,const void *,uint32_t); /* 0x4442d0 */
 extern int32_t audio_uart_slave_display_stop(uint32_t,const void *,uint32_t); /* 0x4443cc */

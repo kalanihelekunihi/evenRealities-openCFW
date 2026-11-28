@@ -3,7 +3,7 @@
 extern uint8_t audio_ble_privacy_nvm_records[10u*256u];
 extern void audio_ble_privacy_cache_maintenance(const void *,uint8_t);
 extern uint32_t audio_ble_privacy_compare_address(const uint8_t *,const uint8_t *);
-extern void audio_ble_privacy_nvm_write_record(const uint8_t *,uint8_t);
+extern void audio_ble_privacy_nvm_write_record(const uint8_t *,uint8_t); /* _updateOneRecordToNVM 0x4799a8 */
 extern void audio_ble_privacy_dump_row(uint8_t *,uint8_t);
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);

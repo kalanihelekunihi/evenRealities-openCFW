@@ -2,13 +2,11 @@
  * native Main 0x4b446a, 0x4b33d2 and 0x4b467c. */
 #include <stdint.h>
 extern uint8_t audio_ble_subsystem_link_state_200719c8[];
-extern uint8_t AppDbCheckBonded(void);
-extern void appAdvStart(uint8_t count,const uint8_t *handles,
-                        const uint16_t *interval,const uint16_t *duration,
-                        const uint8_t *maximum_events,uint8_t configure);
+extern uint8_t AppDbCheckBonded(void); /* 0x47a600: first bl 0x4b448a in 0x4b446a */
+extern void appAdvStart(uint8_t count,const uint8_t *handles,const uint16_t *interval,const uint16_t *duration,const uint8_t *maximum_events,uint8_t configure); /* 0x4b42f0: final bl 0x4b44fa in 0x4b446a */
 static void set16(uint8_t *p,uint16_t v) { p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8u); }
 
-extern void AppSetBondable(uint8_t bondable); /* opencfw U5: now provided by the Cordio unit */
+extern void AppSetBondable(uint8_t bondable); /* 0x4b467c: bl 0x4b4494/0x4b44a2/0x4b44b0; opencfw U5 Cordio unit provides it */
 
 /* Existing product callers name the same native 0x4b467c entry by role.
  * AppSetBondable is defined in the upstream Cordio unit, so this is a C tail

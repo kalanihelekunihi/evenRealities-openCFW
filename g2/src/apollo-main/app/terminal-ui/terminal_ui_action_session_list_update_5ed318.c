@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 extern uint8_t audio_terminal_ui_state_base[0x2a0];
-extern int32_t audio_td_current_session_index_signed(void);
+extern int32_t audio_td_current_session_index_signed(void); /* 0x5ecaac */
 extern void audio_terminal_ui_stop_service_b_5ec268(void);
 extern void audio_terminal_ui_stop_service_c_5ebbc6(void);
 extern void audio_terminal_ui_stop_service_d_5ec770(void);

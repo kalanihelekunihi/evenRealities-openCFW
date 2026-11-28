@@ -147,7 +147,7 @@ static void scroll_to_selected(g2_msg_notif_ui_t *ui)
 {
     int16_t tile = msg_tile_index_find_by_msg_index_550170((uint8_t)g2_msg_notif_current_index_20074cd0);
     if (tile >= 0)
-        audio_uart_lv_scroll_to_y_44ea04(ui->tileview, (int16_t)(tile * MSG_NOTIF_TILE_H), 0u);
+        audio_uart_lv_scroll_to_y_44ea04(ui->tileview, (int32_t)tile * MSG_NOTIF_TILE_H, 0u); /* stock 0x552162 smulbb: full 32-bit product, no sxth */
 }
 
 /* Rebinds the three item slots to the messages around the selection and

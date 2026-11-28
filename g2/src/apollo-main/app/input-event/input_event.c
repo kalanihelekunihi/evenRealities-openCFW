@@ -2,8 +2,8 @@
  * protected ring write, then 12-byte display-queue notice. */
 #include <stdint.h>
 
-extern void *audio_uart_input_mutex; /* *DAT_004448a0 */
-extern void *audio_uart_input_queue; /* *DAT_004448a4 */
+extern void *audio_uart_input_mutex; /* 0x200744e8 (pool 0x4448a0) */
+extern void *audio_uart_input_queue; /* 0x200744e4 (pool 0x4448a4) */
 extern uint32_t g2_display_ring[5]; /* direct RAM 0x20073b60, DAT_004448b0 */
 extern const char audio_uart_input_queue_failure_context[]; /* ROM 0x7536fc */
 extern int32_t audio_file_mutex_acquire(void *,uint32_t); /* selected 0x4497b6 */

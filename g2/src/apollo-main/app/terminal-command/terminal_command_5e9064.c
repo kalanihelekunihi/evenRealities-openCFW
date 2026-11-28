@@ -7,19 +7,19 @@ struct audio_terminal_output_tracking {
     uint8_t reserved[3];
     uint32_t count;
 };
-extern struct audio_terminal_output_tracking audio_terminal_output_tracking;
+extern struct audio_terminal_output_tracking audio_terminal_output_tracking; /* 0x2006e364 = base 0x2006e0d0 + 0x294 (ldrb at 0x5e9294; reset 0x5e8178 clears +0x294/+0x298) */
 extern uint32_t audio_terminal_session_switch_tick; /* native RAM 0x2006e36c */
-extern uint32_t audio_terminal_message_session_matches(uint32_t,const char *);
-extern const char *audio_terminal_session_status_name(uint32_t);
-extern void audio_td_record_status_set(uint32_t,uint8_t);
-extern void audio_terminal_handle_session_await_user(uint32_t);
+extern uint32_t audio_terminal_message_session_matches(uint32_t,const char *); /* 0x5e818a: bl at 0x5e90de */
+extern const char *audio_terminal_session_status_name(uint32_t); /* 0x5e82a4: bl at 0x5e907e, 0x5e90b8, ... (one per C log call) */
+extern void audio_td_record_status_set(uint32_t,uint8_t); /* 0x597464: bl at 0x5e913c */
+extern void audio_terminal_handle_session_await_user(uint32_t); /* 0x5e84a8: bl at 0x5e9148 */
 extern uint32_t audio_td_counter_b_get(void);
 extern void audio_terminal_reset_output_tracking(void);
-extern void audio_td_record_timer_clear(uint32_t);
-extern void audio_td_ring_reset_wrapper(void);
-extern void audio_td_notify_state_clear(void);
-extern void audio_td_session_struct_clear(void);
-extern uint8_t audio_terminal_refresh_session_list_if_visible(void);
+extern void audio_td_record_timer_clear(uint32_t); /* 0x597652: bl at 0x5e9248 after reset_output_tracking */
+extern void audio_td_ring_reset_wrapper(void); /* 0x597108: bl at 0x5e924c */
+extern void audio_td_notify_state_clear(void); /* 0x597110: bl at 0x5e9250 */
+extern void audio_td_session_struct_clear(void); /* 0x597124: bl at 0x5e9254 */
+extern uint8_t audio_terminal_refresh_session_list_if_visible(void); /* 0x5e8208: bl at 0x5e91ce, 0x5e9258 */
 extern uint32_t audio_terminal_request_display(uint8_t,uint32_t);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,

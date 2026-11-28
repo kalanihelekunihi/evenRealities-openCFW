@@ -43,7 +43,9 @@ static inline int SBORROW4(int a, int b){return ((a^b)&(a^(a-b)))<0;}
 static inline float VectorSignedToFloat(int v, int r){(void)r;return (float)v;}
 static inline float VectorUnsignedToFloat(uint v, int r){(void)r;return (float)v;}
 static inline uint VectorFloatToUnsigned(float v, int r){(void)r;return (uint)v;}
-static inline float VectorSignedFixedToFloat(int v, int bits, int r){(void)r;return (float)v/(float)(1u<<(bits&31));}
+/* Ghidra VectorSignedFixedToFloat(value, esize, fbits): stock vcvt.f32.s32 Sd, Sd, #fbits (e.g. #1 at
+ * 0x5178a2 in near2 0x51785c), i.e. value / 2^fbits; esize (0x20) is the operand width. Verified by vg-a. */
+static inline float VectorSignedFixedToFloat(int v, int bits, int r){(void)bits;return (float)v/(float)(1u<<(r&31));}
 static inline float g2c_bits_to_float(uint u){union{uint u;float f;}x;x.u=u;return x.f;}
 static inline uint g2c_float_to_bits(float f){union{uint u;float f;}x;x.f=f;return x.u;}
 /* Float<->pointer punning at bad decomp sites (documented residual). */
@@ -71,8 +73,8 @@ extern volatile uint audio_uart_nema_vg_framebuffer_context_cell_20074f08;
 void *memcpy(void *, const void *, uint);
 void *memset(void *, int, uint);
 void lv_log_add(int, char *, int, char *, char *, ...);
-void *lv_malloc(uint);
-void lv_free(void *);
+void *lv_malloc(uint); /* 0x44f718: stock bl at 0x54017e; size 0 -> sentinel 0x44f7a4 */
+void lv_free(void *); /* 0x44f758: stock bl at 0x5401f8; skips NULL and the 0x44f7a4 sentinel */
 static void g2c_nemavg_area_copy_540024(int *dst, int *src){dst[0]=src[0];dst[1]=src[1];dst[2]=src[2];dst[3]=src[3];}
 static const float g2c_nvg_zero_pair_0[2]={0.f,0.f};
 static const float g2c_nvg_zero_pair_1[2]={0.f,0.f};

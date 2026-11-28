@@ -15,10 +15,15 @@
 
 #define LV_USE_OS LV_OS_FREERTOS
 
+/* lv_display_create (mov r1,#16 @0x44F8F2) and lv_anim_core_init (movs r1,#16 @0x4503B6)
+ * both pass a 16 ms period to lv_timer_create 0x464466. */
+#define LV_DEF_REFR_PERIOD 16
+
 #define LV_USE_FREETYPE 1
 #define LV_USE_FLEX 1
 #define LV_USE_GRID 1
 #define LV_USE_FS_LITTLEFS 1
+#define LV_FS_LITTLEFS_LETTER 'L' /* stock lv_littlefs_set_handler 0x4C8EFC: lv_fs_get_drv(76 = 'L') */
 #define LV_USE_BMP 1
 #define LV_USE_SPAN 1
 #define LV_USE_OBJ_ID_BUILTIN 1
@@ -32,6 +37,10 @@
 #define NEMAGFX_POWER_SAVE 1
 
 #define LV_DRAW_SW_COMPLEX 0
+/* Recovered 2026-11-27: stock buf_align 0x48B81E rounds to 8 ((p+7)&~7) and buf_malloc
+ * 0x48B80C requests size+7, so LV_DRAW_BUF_ALIGN is 8 (lvgl default is 4).
+ * width_to_stride 0x48B82A has no extra rounding, so LV_DRAW_BUF_STRIDE_ALIGN stays 1. */
+#define LV_DRAW_BUF_ALIGN 8
 #define LV_USE_STDLIB_MALLOC LV_STDLIB_CUSTOM
 
 #define LV_USE_LOG 1

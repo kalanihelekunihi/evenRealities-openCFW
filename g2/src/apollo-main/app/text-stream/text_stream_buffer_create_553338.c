@@ -1,7 +1,7 @@
 /* Stock ensure_text_capacity at 0x553338. */
 #include <stdint.h>
 
-extern void *audio_file_heap_realloc(void *, uint32_t);
+extern void *audio_file_heap_realloc(void *, uint32_t); /* 0x474d54: bl 0x55335e */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);

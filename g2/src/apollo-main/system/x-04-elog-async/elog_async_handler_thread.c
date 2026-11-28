@@ -17,8 +17,7 @@ extern uint32_t osEventFlagsWait(void *ef, uint32_t flags, uint32_t options, uin
 extern uint32_t osEventFlagsClear(void *ef, uint32_t flags);                                   /* 0x449642 */
 extern int32_t g2_log_transport_queue_failure(const char *fmt, ...); /* 0x4733ee raw printf */
 extern uint32_t audio_log_flags(void);                               /* 0x43d0ce */
-extern void elog_output(uint8_t level, const char *tag, const char *file, const char *func,
-                        const long line, const char *format, ...);  /* 0x43d574 */
+extern void elog_output(uint8_t level, const char *tag, const char *file, const char *func, const long line, const char *format, ...); /* 0x43d574 */
 extern uint32_t compress_log_output(uint32_t mask, const char *message,
                                     const char *message_copy, ...);  /* 0x43ce9e */
 

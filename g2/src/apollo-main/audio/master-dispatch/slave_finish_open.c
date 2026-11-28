@@ -9,7 +9,7 @@ extern void audio_ble_slave_apply_record_52c244(uint32_t, const void *);
 extern void audio_ble_pair_record_flags_47b40c(uint32_t, void *, uint32_t *);
 extern void audio_ble_slave_apply_flags_52d370(uint32_t, uint32_t, uint32_t);
 extern uint32_t AppDbCheckBonded(void);
-extern uint32_t audio_ble_dm_sec_slave_req(uint8_t, uint8_t);
+extern uint32_t audio_ble_dm_sec_slave_req(uint8_t, uint8_t); /* 0x52bb00 (bl 0x4b39d8) */
 
 /* Native 0x4b3944. The record and policy providers retain separate contracts. */
 void audio_ble_slave_finish_4b3944(const void *message, void *record)

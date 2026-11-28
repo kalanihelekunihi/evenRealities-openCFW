@@ -1,0 +1,21 @@
+{
+ "id": "g2-20261125-ws-single-lc3-encoder-record-init",
+ "date": "2026-11-25",
+ "workstream": "ws-single",
+ "unit": "g2/src/apollo-main/app/S3-app-data/pt_production_data.c",
+ "function": "LC3 encoder records (left/right/pdm, g2_audio_first_hardware_context_20108948) used by lc3_setup_encoder",
+ "bug": "The four 0xa44-byte LC3 encoder records were zero-initialised in C; stock .data init sets frame duration 10000 us, sample rate 16000, bitrate 32000 and channel/selector bytes, and nothing writes dt/sr at runtime, so encoder setup would fail for mic and Even AI capture. g2_audio_first_hardware_context_20108948 was also declared as 0x20 bytes, letting lc3_setup_encoder write encoder memory past the object.",
+ "fix": "G2_LC3_RECORD_INIT(ch,sel) initialiser for all four records; 0x20108948 defined as uint8_t[0xa44] = INIT(1,0) in pt_production_data.c, old 0x20-byte definition removed from audio_app_setup_children_20261016.c, extern in even_ai_app_acquire_54f380.c updated to an array.",
+ "verification": {
+  "pre-fix": "raminit_cmp on s9 flagged the records against .waves/init_20000000.bin / init_20080000.bin",
+  "function-level": "raminit_cmp s10: 883 cells, 1 mismatch (g2_pb_time_sync_info_20004394 +5..7 overlapping unused stock string '2.2.6.10' at 0x20004399, no stock reference); raminit_map 4 heuristic mis-pairs only; nm shows four 0xa44 records in .data",
+  "paired": "PASS on s10 (g2-apollo-main.bin sha256 347c34bcafc53fef29bc232008a171cd4fab7e25e35fd3826bcce8affaa7fa71, 2026-11-24 22:27 CST): DFU_SAME, 924 HCI, OTAP 0xAFD1363A->0, CHIPREV 0x22, HOST 0x3A, unsupported 0, adv 1, display 2, faults 0",
+  "sources_check": "g2: 4880 units, 4542 source files, 2 not built (unchanged)"
+ },
+ "artifacts": [
+  "build/ws-single-20261123/rs4.log",
+  "build/ws-single-20261123/s10-build.log",
+  "build/ws-single-20261123/s10-link.log",
+  "build/ws-ramlayout-20261122-1230/fnh/raminit-cmp-s10-link.json"
+ ]
+}

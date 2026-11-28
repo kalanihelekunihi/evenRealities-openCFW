@@ -6,8 +6,7 @@
 extern void *g2_uart_send_queue; /* RAM0x200749cc */
 extern void *g2_uart_tinyframe; /* RAM0x200749c4 */
 extern int32_t audio_uart_queue_receive(void *,void *,uint32_t,uint32_t); /* 0x449b3c */
-extern uint32_t audio_uart_module_multipart_begin(void *,void *,void *,void *,
-                                                 uint32_t); /* 0x492266 -> 0x49224c */
+extern uint32_t audio_uart_module_multipart_begin(void *,void *,void *,void *,uint32_t); /* 0x492266 -> 0x49224c */
 extern void audio_uart_module_multipart_payload(void *,const void *,uint32_t); /* 0x492278 */
 extern void audio_uart_module_multipart_close(void *); /* 0x492280 */
 extern void audio_file_heap_free(void *); /* selected 0x474d16 */
@@ -16,11 +15,16 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
-extern void audio_uart_send_begin0(void),audio_uart_send_end0(void); /* 0x45daa0/0x45dc84 */
-extern void audio_uart_send_begin_type2(void),audio_uart_send_end_type2(void); /* 0x45e024/0x45e5a4 */
-extern void audio_uart_send_begin_type1(void),audio_uart_send_end_type1(void); /* 0x45d7e4/0x45d9cc */
-extern void audio_uart_send_begin3(void),audio_uart_send_end3(void); /* 0x45dd68/0x45df24 */
-extern void audio_uart_send_begin4(void),audio_uart_send_end4(void); /* 0x45d554/0x45d710 */
+extern void audio_uart_send_begin0(void); /* 0x45daa0 */
+extern void audio_uart_send_end0(void); /* 0x45dc84 */
+extern void audio_uart_send_begin_type2(void); /* 0x45e024 */
+extern void audio_uart_send_end_type2(void); /* 0x45e5a4 */
+extern void audio_uart_send_begin_type1(void); /* 0x45d7e4 */
+extern void audio_uart_send_end_type1(void); /* 0x45d9cc */
+extern void audio_uart_send_begin3(void); /* 0x45dd68 */
+extern void audio_uart_send_end3(void); /* 0x45df24 */
+extern void audio_uart_send_begin4(void); /* 0x45d554 */
+extern void audio_uart_send_end4(void); /* 0x45d710 */
 
 static const char module[]="sync.module.framework";
 static const char source_file[]=
@@ -67,6 +71,8 @@ void audio_uart_process_event2(void) {
             continue;
         }
         log_send(4u,0x5e5u,receive_message,receive_short,node->size,1u);
+        /* Stock zeroes the 24-byte frame twice: memclr 0x48949c(&f,24), then
+         * TF_ClearMsg 0x45a558 (memset 0x43c0e4(&f,24,0)). */
         frame f={0};
         f.node=node;
         f.id=node->id;

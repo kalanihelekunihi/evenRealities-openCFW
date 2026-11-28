@@ -57,7 +57,7 @@ extern uint8_t teleprompt_file_request_busy_5897e0(void);
 extern uint32_t audio_terminal_query_hit_count_5eb576(uint32_t threshold, int32_t y);
 extern int16_t terminal_session_list_step_5ed0b8(int16_t row, uint32_t input); /* x-03 */
 extern uint8_t terminal_session_row_kind_5ed152(int16_t row); /* x-03 */
-extern uint32_t terminal_session_select_pack_5eca32(uint8_t kind, int16_t index);
+extern uint32_t terminal_session_select_pack_5eca32(uint32_t kind, uint32_t index);
 extern uint8_t audio_terminal_output_active_2007502c; /* RAM 0x2007502c */
 extern uint8_t audio_terminal_output_mode_2007502d;   /* RAM 0x2007502d */
 

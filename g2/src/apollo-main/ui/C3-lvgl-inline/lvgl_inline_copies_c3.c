@@ -21,7 +21,7 @@
 #include <stdint.h>
 
 /* lv_style_value_t is a 4-byte union returned in r0. */
-extern uint32_t lv_obj_get_style_prop(const void *obj, uint32_t part, uint32_t prop);
+extern uint32_t lv_obj_get_style_prop(const void *obj, uint32_t part, uint32_t prop); /* 0x44bdea */
 extern void lv_obj_set_style_pad_left(void *obj, int32_t value, uint32_t selector);
 extern void lv_obj_set_style_pad_right(void *obj, int32_t value, uint32_t selector);
 extern void lv_obj_set_style_pad_top(void *obj, int32_t value, uint32_t selector);

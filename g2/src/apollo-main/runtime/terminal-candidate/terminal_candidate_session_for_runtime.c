@@ -1,6 +1,6 @@
 /* Apollo terminal candidate-session selector, native 0x5e505a. */
 #include <stdint.h>
-extern uint8_t *audio_td_active_records_ptr(void);
+extern uint8_t *audio_td_active_records_ptr(void); /* 0x59732a (bl 0x5e505c) */
 extern uint32_t audio_terminal_runtime_saved_session;
 extern uint32_t audio_td_counter_b_get(void);
 extern uint8_t audio_td_record_status_for_session(uint32_t);

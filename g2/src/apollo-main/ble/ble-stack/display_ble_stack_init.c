@@ -2,8 +2,8 @@
  * Every still-unrecovered vendor child is an explicit function import. */
 #include <stdint.h>
 struct wsf_pool_config {uint16_t size;uint8_t count;uint8_t reserved;};
-extern uint8_t audio_wsf_product_pool_arena[0x2940u];
-extern const struct wsf_pool_config audio_wsf_product_pool_config[4];
+extern uint8_t audio_wsf_product_pool_arena[0x2940u]; /* 0x2004fa98: pool 0x4b876c, r1 of WsfBufInit 0x530364 at 0x4b7f7c */
+extern const struct wsf_pool_config audio_wsf_product_pool_config[4]; /* 0x200003b0: pool 0x4b8768, r3 of WsfBufInit */
 extern void audio_wsf_os_initialize(void); /* WsfOsInit 0x52b9b2 */
 extern void WsfTimerInit(void); /* 0x52a474 */
 extern uint16_t audio_wsf_buffer_init(uint16_t,void *,uint8_t,const struct wsf_pool_config *); /* 0x530364 */
@@ -18,8 +18,8 @@ extern uint8_t WsfOsSetNextHandler(void (*)(void));
 extern void audio_ble_stack_lower_5367f8(uint8_t);
 extern void audio_ble_stack_lower_5369ea(void);
 extern void audio_ble_stack_lower_4bae6c(uint8_t);
-extern void audio_ble_comm_handler_init(uint8_t);
-extern void audio_ble_hci_driver_handler_init(uint8_t);
+extern void audio_ble_comm_handler_init(uint8_t); /* 0x4b7e74: bl 0x4b80aa */
+extern void audio_ble_hci_driver_handler_init(uint8_t); /* 0x4b4a7c: bl 0x4b80b8 */
 extern void audio_ble_handler_536814(void);
 extern void audio_ble_handler_4d2a5c(void);
 extern void audio_ble_handler_536fa4(void);

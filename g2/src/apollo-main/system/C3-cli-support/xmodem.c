@@ -38,8 +38,7 @@ extern unsigned char g2ref_g2_stock_ram_2006b528[] __asm__("g2_stock_ram_2006b52
 
 #define MAXRETRANS 25
 
-extern size_t xStreamBufferReceive(void *xStreamBuffer, void *pvRxData, size_t xBufferLengthBytes,
-                                   uint32_t xTicksToWait);                          /* 0x57e136 */
+extern size_t xStreamBufferReceive(void *xStreamBuffer, void *pvRxData, size_t xBufferLengthBytes, uint32_t xTicksToWait); /* 0x57e136 (bl 0x595abc) */
 extern void *g2_shell_rx_stream;                                                    /* RAM 0x200748bc */
 extern void cli_putchar_5415d8(int32_t c);                                          /* 0x5415d8 */
 extern void *audio_file_open(const char *path, const char *mode);                   /* 0x474550 fopen */

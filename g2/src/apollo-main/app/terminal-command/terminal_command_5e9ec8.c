@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 extern void audio_terminal_reset_output_tracking(void);
-extern void audio_td_record_flags_clear_all(void);
+extern void audio_td_record_flags_clear_all(void); /* 0x597664: bl 0x5e9ee0 */
 extern void audio_td_ring_reset_wrapper(void);
 extern void audio_td_notify_state_clear(void);
 extern void audio_td_session_struct_clear(void);

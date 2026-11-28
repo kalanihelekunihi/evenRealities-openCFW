@@ -3,7 +3,7 @@
 
 extern uint8_t audio_terminal_ui_state_base[0x2a0];
 extern uint8_t audio_ux_get_system_ble_status(void);
-extern uint32_t audio_terminal_runtime_event_from_ble(uint32_t);
+extern uint32_t audio_terminal_runtime_event_from_ble(uint32_t); /* 0x5e50ea: stock bl at 0x5e558c on get_system_ble_status result */
 extern void audio_terminal_ui_stop_service_a_5eceb2(void);
 extern void audio_terminal_ui_stop_service_b_5ec268(void);
 extern void audio_terminal_ui_stop_service_c_5ebbc6(void);

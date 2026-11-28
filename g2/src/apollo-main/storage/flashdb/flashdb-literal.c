@@ -1,7 +1,9 @@
 #include <stdint.h>
 
 /* The database object and its 256 row initializers are a separate source
- * contract. Only these five diagnostic strings are owned in this unit. */
+ * contract. Only these five diagnostic strings are owned in this unit.
+ * ws-single 2026-11-26: blob_read.c (SVC_FlashDBBlobRead 0x54116e) now names its pool
+ * strings and g2_flashdb_db_rows directly; this table has no remaining reader. */
 extern unsigned char g2_flashdb_db_rows[];
 
 static const char module_name[] = "db.api";

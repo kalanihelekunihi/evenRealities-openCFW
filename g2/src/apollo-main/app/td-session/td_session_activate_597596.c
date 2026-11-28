@@ -1,7 +1,7 @@
 /* Start response timer for a TD session, stock 0x597596..0x597651. */
 #include <stdint.h>
 
-extern uint8_t *audio_td_current_record(uint32_t);
+extern uint8_t *audio_td_current_record(uint32_t); /* 0x597188: bl 0x59759e */
 extern uint32_t audio_uart_ring_rtc_refresh(void);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);

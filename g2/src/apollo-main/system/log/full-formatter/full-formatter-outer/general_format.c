@@ -9,6 +9,16 @@ extern int32_t g2_iar_main_float_format(g2_format_part *,uint32_t,uint32_t,
                                          uint32_t,int32_t,int32_t,uint8_t,
                                          uint32_t **);
 
+/* Stock 0x4d40a0 (constraint violation): handler word at 0x20074f10 (literal 0x4d40bc);
+ * if set it is called (msg,0,34), else 0x541b74 -> 0x585120 semihosting exit. The formatter
+ * reaches it via bl 0x481a4e with r4=-1, then r4-=34 (nonzero) -> 0x4824e4 returns -1. */
+extern unsigned char g2ref_g2_iar_constraint_handler[] __asm__("g2_iar_constraint_handler");
+extern void g2_main_formatter_abort(void);
+static void constraint(const char *message) {
+    typedef void (*handler)(const char *,void *,unsigned);
+    handler fn=*(handler volatile *)(uintptr_t)g2ref_g2_iar_constraint_handler;
+    if(fn)fn(message,0,34);else g2_main_formatter_abort();
+}
 static int32_t emit(g2_put_fn put,void **context,int32_t *count,uint8_t ch) {
     void *next=put(*context,ch);
     if(!next)return -1;
@@ -80,23 +90,32 @@ int32_t g2_iar_general_format(g2_put_fn put,void *context,const char *format,
             else if(length=='l'&&*p=='l'){length='q';p++;}
         }
         uint8_t conv=(uint8_t)*p;
+        /* Stock vsnprintf 0x44b76c: a '%' spec that reaches the terminating NUL takes the
+         * byte after the NUL as its conversion and keeps formatting from there (reads past
+         * the string; ivf-a/ivf-probe2 2026-11-27, lone trailing '%' over a stale buffer). */
+        if(!conv&&p[1]){p++;conv=(uint8_t)*p;}
         format=p+(*p!=0);
         g2_format_part part={0};
         if(conv=='n') {
-            if(mode)return -1;
+            /* 0x481bdc..0x481bea: "printf_s: %n disallowed" (0x4826b4). */
+            if(mode){constraint("printf_s: %n disallowed");return -1;}
             uintptr_t target=argument(cursor);
-            if(!target)return -1;
+            /* 0x481c0e..0x481cea: NULL target -> "printf: bad %n argument" (0x4826cc). */
+            if(!target){constraint("printf: bad %n argument");return -1;}
             if(length=='b')*(uint8_t *)target=(uint8_t)written;
             else if(length=='h')*(uint16_t *)target=(uint16_t)written;
             else if(length=='j'||length=='q') {((uint32_t *)target)[0]=(uint32_t)written;((uint32_t *)target)[1]=(uint32_t)(written>>31);}
             else *(uint32_t *)target=(uint32_t)written;
+            /* Stock vsnprintf 0x44b76c still pads an empty %n field to its width
+             * (ivf-a 2026-11-27: "%-8.7lln" emitted 8 spaces, "%-010.lln" 10). */
+            if(repeat(put,&context,&written,' ',width))return -1;
             continue;
         }
         if(conv=='%'){part.prefix[0]='%';part.prefix_len=1;}
         else if(conv=='c'){part.prefix[0]=(uint8_t)argument(cursor);part.prefix_len=1;}
         else if(conv=='s'){
             const uint8_t *str=(const uint8_t *)(uintptr_t)argument(cursor);
-            if(!str){if(mode)return -1;str=(const uint8_t *)"";}
+            if(!str){if(mode){constraint("printf_s: bad %s argument");return -1;}str=(const uint8_t *)"";}/* 0x481a3c..0x481a4e, msg 0x4824fc */
             uint32_t n=0;
             while(str[n]&&(precision<0||n<(uint32_t)precision))n++;
             part.body_len=n;
@@ -109,7 +128,10 @@ int32_t g2_iar_general_format(g2_put_fn put,void *context,const char *format,
         }
         else if(conv=='d'||conv=='i'||conv=='u'||conv=='o'||conv=='x'||conv=='X'||conv=='p'){
             uint32_t low,high=0;uint32_t sign=(conv=='d'||conv=='i');
-            if(length=='j'||length=='q')wide_argument(cursor,&low,&high);
+            /* Stock 0x481bb8 ('p'): always one 32-bit word, zero-extended, printed as 'x' with no
+             * prefix; h/hh/l/ll/j are ignored (ivf-a 2026-11-27: "%.10hp" of 0xfffffc77 -> "00fffffc77"). */
+            if(conv=='p')low=argument(cursor);
+            else if(length=='j'||length=='q')wide_argument(cursor,&low,&high);
             else {
                 low=argument(cursor);
                 if(length=='b')low=sign?(uint32_t)(int32_t)(int8_t)low:(low&0xffu);
@@ -128,6 +150,8 @@ int32_t g2_iar_general_format(g2_put_fn put,void *context,const char *format,
             part.body_len=number(part.body,low,high,base,conv=='X');
             if(precision==0&&low==0u&&high==0u)part.body_len=0;
             if(precision>(int32_t)part.body_len)part.lead_zero=(uint32_t)(precision-(int32_t)part.body_len);
+            /* '#' with 'o' forces a leading 0 digit (stock vsnprintf 0x44b76c; ivf-probe 2026-11-27). */
+            if((flags&8u)&&conv=='o'&&!part.lead_zero&&(!part.body_len||part.body[0]!='0'))part.lead_zero=1u;
             if((flags&16u)&&!(flags&4u)&&precision<0) {
                 int32_t zeros=width-(int32_t)(part.prefix_len+part.body_len+part.mid_zero);
                 if(zeros>0)part.lead_zero=(uint32_t)zeros;

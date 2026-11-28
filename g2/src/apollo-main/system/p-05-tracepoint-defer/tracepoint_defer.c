@@ -22,8 +22,7 @@ extern uint32_t audio_uart_ring_persist_wait_event_47e7b0(uint32_t timer, uint32
                                                           uint32_t value, void *isr_woken,
                                                           uint32_t wait_ticks); /* 0x47e7b0 xTimerGenericCommand */
 extern uint32_t crc32_4d34c4(const void *data, uint32_t length, const uint32_t *seed); /* 0x4d34c4 */
-extern void *audio_freertos_timer_create_static(const char *, uint32_t, uint32_t, uintptr_t,
-                                                void (*)(void *), void *); /* 0x47e712 */
+extern void *audio_freertos_timer_create_static(const char *, uint32_t, uint32_t, uintptr_t, void (*)(void *), void *); /* 0x47e712 */
 extern uint32_t audio_wsf_interrupt_mask_set(void);              /* 0x5fa0a4 ulSetInterruptMask */
 extern void audio_uart_ring_persist_initialize_48eac8(void);     /* 0x48eac8 */
 extern void audio_uart_ring_persist_notify_47dd92(void);         /* 0x47dd92 */

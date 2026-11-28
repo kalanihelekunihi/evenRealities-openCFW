@@ -1821,6 +1821,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -1901,6 +1902,7 @@
    "-mcpu=cortex-m0plus",
    "-mthumb",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-ffunction-sections",
    "-fdata-sections",
@@ -1921,6 +1923,7 @@
    "-std=c11",
    "-Oz",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-ffunction-sections",
    "-fdata-sections",
@@ -1941,6 +1944,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -1973,6 +1977,7 @@
    "-std=c11",
    "-Os",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-Wall",
    "-Wextra",
@@ -2013,6 +2018,7 @@
    "-mthumb",
    "-Og",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-ffunction-sections",
    "-fdata-sections",
@@ -2138,6 +2144,7 @@
    "-std=c11",
    "-Os",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-ffunction-sections",
    "-fdata-sections",
@@ -2149,7 +2156,8 @@
    "-mcpu=cortex-m55",
    "-mthumb",
    "-mfpu=fpv5-sp-d16",
-   "-mfloat-abi=softfp"
+   "-mfloat-abi=softfp",
+   "-fwrapv"
   ],
   "g2-apollo-main-5": [
    "-DG2_STOCK_PWRCTRL_ORDER",
@@ -2162,6 +2170,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2219,6 +2228,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2253,6 +2263,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2308,6 +2319,7 @@
    "-std=c11",
    "-Werror",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2359,6 +2371,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2424,6 +2437,7 @@
    "-mthumb",
    "-Og",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-ffunction-sections",
    "-fdata-sections",
@@ -2577,6 +2591,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2598,6 +2613,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2649,6 +2665,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2677,6 +2694,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -2706,6 +2724,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2732,6 +2751,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2758,6 +2778,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2784,6 +2805,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2807,6 +2829,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2835,6 +2858,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2858,6 +2882,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2880,6 +2905,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2903,6 +2929,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2923,6 +2950,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2949,6 +2977,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -2974,6 +3003,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3003,6 +3033,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3031,6 +3062,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3060,6 +3092,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3088,6 +3121,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3117,6 +3151,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3145,6 +3180,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3176,6 +3212,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3213,6 +3250,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3243,6 +3281,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3273,6 +3312,7 @@
    "-std=c11",
    "-Oz",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-ffunction-sections",
    "-fdata-sections",
@@ -3298,6 +3338,7 @@
    "-std=c11",
    "-Oz",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-ffunction-sections",
    "-fdata-sections",
@@ -3322,6 +3363,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-fno-inline",
@@ -3351,6 +3393,7 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
@@ -3437,6 +3480,7 @@
    "-std=c11",
    "-Oz",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-ffunction-sections",
    "-fdata-sections",
@@ -3461,12 +3505,43 @@
    "-ffp-contract=off",
    "-std=c11",
    "-ffreestanding",
+   "-fwrapv",
    "-fno-builtin",
    "-O2",
    "-ffunction-sections",
    "-fdata-sections",
    "-I{root}/g2/src/apollo-main/include",
    "-fshort-enums"
+  ],
+  "g2-apollo-main-109": [
+   "-DG2_STOCK_PWRCTRL_ORDER",
+   "-DG2_STOCK_TF_TIMEOUT_ARG",
+   "--target=arm-none-eabi",
+   "-mcpu=cortex-m55+nomve",
+   "-mthumb",
+   "-mfpu=fpv5-d16",
+   "-mfloat-abi=hard",
+   "-ffp-contract=off",
+   "-std=c11",
+   "-ffreestanding",
+   "-fwrapv",
+   "-fno-builtin",
+   "-O2",
+   "-fno-inline",
+   "-ffunction-sections",
+   "-fdata-sections",
+   "-DLV_CONF_PATH=\"{root}/g2/config-recovered/lvgl/g2-config/lv_conf_recovered.h\"",
+   "-DLV_DRAW_THREAD_STACK_SIZE=32768",
+   "-DLV_USE_STDLIB_STRING=LV_STDLIB_CLIB",
+   "-Wno-#warnings",
+   "-I{root}/third-party/upstream/lvgl",
+   "-include{gen}/lvgl-g2/lv_draw_buf_private_g2.h",
+   "-I{root}/g2/config-recovered/lvgl/g2-config/include",
+   "-I{root}/g2/src/include/freestanding",
+   "-I{root}/third-party/upstream/freertos-kernel/include",
+   "-I{root}/third-party/upstream/freertos-kernel/portable/GCC/ARM_CM55_NTZ/non_secure",
+   "-fshort-enums",
+   "-I{root}/third-party/upstream/lvgl/src/misc"
   ]
  },
  "not_built": {
@@ -38108,7 +38183,10 @@
    "toolchain": "clang",
    "profile": "g2-apollo-main-84",
    "role": "candidate",
-   "origin": "third-party/upstream/tinyframe/TinyFrame.c"
+   "origin": "third-party/upstream/tinyframe/TinyFrame.c",
+   "flags": [
+    "-ffile-prefix-map={gen}/U7/tinyframe/TinyFrame.c=D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\TinyFrame\\TinyFrame.c"
+   ]
   },
   {
    "source": "third-party/upstream/ring-buffer/ringbuffer.c",
@@ -38511,12 +38589,15 @@
    "origin": "third-party/upstream/lvgl/src/misc/lv_anim_timeline.c"
   },
   {
-   "source": "third-party/upstream/lvgl/src/misc/lv_area.c",
+   "source": "{gen}/U2/lvgl/lv_area.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
    "profile": "g2-apollo-main-52",
    "role": "candidate",
-   "origin": "third-party/upstream/lvgl/src/misc/lv_area.c"
+   "origin": "third-party/upstream/lvgl/src/misc/lv_area.c @344c7c31 (generated: stock lv_area_diff side-rectangle conditions predate #7907)",
+   "flags": [
+    "-ffile-prefix-map={gen}/U2/lvgl/lv_area.c=D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_area.c"
+   ]
   },
   {
    "source": "third-party/upstream/lvgl/src/misc/lv_array.c",
@@ -38559,12 +38640,15 @@
    "origin": "third-party/upstream/lvgl/src/misc/lv_color.c"
   },
   {
-   "source": "third-party/upstream/lvgl/src/misc/lv_color_op.c",
+   "source": "{gen}/U2/lvgl/lv_color_op.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
-   "profile": "g2-apollo-main-50",
+   "profile": "g2-apollo-main-109",
    "role": "candidate",
-   "origin": "third-party/upstream/lvgl/src/misc/lv_color_op.c"
+   "origin": "third-party/upstream/lvgl/src/misc/lv_color_op.c @344c7c31 (generated: stock lv_color_mix32 >>8 channel divide)",
+   "flags": [
+    "-ffile-prefix-map={gen}/U2/lvgl/lv_color_op.c=D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_color_op.c"
+   ]
   },
   {
    "source": "third-party/upstream/lvgl/src/misc/lv_event.c",
@@ -44036,6 +44120,40 @@
     ]
    ],
    "note": "stock lv_chart.c predates LVGL #8024 (d6f147fe, lvgl@6e522e7579 form): draw_series_line 0x5c5f38 keeps the raw_end setting"
+  },
+  {
+   "output": "U2/lvgl/lv_area.c",
+   "from": "third-party/upstream/lvgl/src/misc/lv_area.c",
+   "replace": [
+    [
+     "    if(lw > 0 && sh >= 0) {\n",
+     "    if(lw > 0 && sh > 0) {\n"
+    ],
+    [
+     "    if(rw > 0 && sh >= 0) {\n",
+     "    if(rw > 0) {\n"
+    ]
+   ],
+   "note": "stock lv_area_diff 0x450c2a: left rectangle needs lw >= 1 and sh >= 1 (cmp r1,#1 @0x450d18; cmp sl,#1 @0x450d1c), right rectangle only rw >= 1 (cmp r7,#1 @0x450d54, no sh test); upstream #7907 (344c7c31) changed both to sh >= 0. Found by difftest lva-a (6/2000 diffs)."
+  },
+  {
+   "output": "U2/lvgl/lv_color_op.c",
+   "from": "third-party/upstream/lvgl/src/misc/lv_color_op.c",
+   "replace": [
+    [
+     "    bg.red = LV_UDIV255((uint32_t)((uint32_t)fg.red * fg.alpha + (uint32_t)bg.red * (255 - fg.alpha)));\n",
+     "    bg.red = (uint8_t)(((uint32_t)fg.red * fg.alpha + (uint32_t)bg.red * (255 - fg.alpha)) >> 8);\n"
+    ],
+    [
+     "    bg.green = LV_UDIV255((uint32_t)((uint32_t)fg.green * fg.alpha + (uint32_t)bg.green * (255 - fg.alpha)));\n",
+     "    bg.green = (uint8_t)(((uint32_t)fg.green * fg.alpha + (uint32_t)bg.green * (255 - fg.alpha)) >> 8);\n"
+    ],
+    [
+     "    bg.blue = LV_UDIV255((uint32_t)((uint32_t)fg.blue * fg.alpha + (uint32_t)bg.blue * (255 - fg.alpha)));\n",
+     "    bg.blue = (uint8_t)(((uint32_t)fg.blue * fg.alpha + (uint32_t)bg.blue * (255 - fg.alpha)) >> 8);\n"
+    ]
+   ],
+   "note": "stock lv_color_mix32 0x482e4c ends each channel with lsrs #8 (0x482e88, 0x482ea8, 0x482ec8), not LV_UDIV255; lv_color_mix 0x482dd8 keeps the 0x8081>>23 form"
   },
   {
    "output": "ambiqhal-apollo510/am_hal_global.c",

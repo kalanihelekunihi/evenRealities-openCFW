@@ -5,7 +5,7 @@
 extern uint8_t audio_ble_dm_adv_control[];
 extern uint8_t audio_ble_dm_handler_state[];
 extern void WsfTimerStop(void *timer);
-extern void audio_ble_dm_adv_lower(void);
+extern void audio_ble_dm_adv_lower(void); /* 0x4b30e4 (bl 0x4ba48a) */
 typedef void (*audio_ble_dm_event_callback)(void *);
 
 void audio_ble_dm_adv_reset_4ba45c(void)

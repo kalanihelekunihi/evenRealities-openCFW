@@ -3,9 +3,9 @@
  * product-data contracts. */
 #include <stdint.h>
 
-extern const uint8_t audio_uart_ring_status_template[8]; /* PTR_DAT_0047d904 */
-extern const uint8_t audio_uart_ring_query_template[8]; /* PTR_DAT_0047d908 */
-extern const volatile uint8_t *const audio_uart_ring_status_word; /* DAT_0047d900 */
+extern const uint8_t audio_uart_ring_status_template[8]; /* 0x78ede4 (pool 0x47d904) */
+extern const uint8_t audio_uart_ring_query_template[8]; /* 0x78edec (pool 0x47d908) */
+extern const volatile uint8_t *const audio_uart_ring_status_word; /* 0x47d900 */
 extern uint8_t audio_uart_device_role_get(void); /* 0x45a568 */
 extern uint32_t audio_uart_request_send(uint32_t,const void *,uint32_t,uint32_t);
 

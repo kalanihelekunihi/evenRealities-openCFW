@@ -1,0 +1,21 @@
+{
+ "id": "g2-20261125-ws-single-dominant-hand-mac-size-unsigned",
+ "date": "2026-11-25",
+ "workstream": "ws-single",
+ "unit": "g2/src/apollo-main/app/setting-dominant/setting_dominant_hand_467540.c",
+ "function": "audio_setting_dispatch_type11_467540",
+ "bug": "C read the ring MAC size as int16_t and sign-extended it into the log arguments; stock 0x4675a2/0x4675de/0x4675f6/0x4679ac use ldrh (zero-extended, no sxth). The recovery log string also said 'factory default' where the stock image says 'factory placeholder'.",
+ "fix": "mac_size and log_mac_size take uint16_t; log args passed zero-extended; string text corrected to 'factory placeholder' (both long and [setting] forms).",
+ "verification": {
+  "pre-fix": "found by static comparison against stock image strings and disassembly (strchk-near.txt, dis.sh 0x467540)",
+  "function-level (sdh-a, 2026-11-25 06:32 CST)": "700/700 equal, 0 differ; mutants 17/18 killed. Survivor #7 ('outcome >= 2u' -> '>= 3u') is equivalent: outcome==2 already returns on the preceding branch. Spec mutant pattern updated from int16_t to uint16_t to follow the fix.",
+  "paired": "PASS on s10 (g2-apollo-main.bin sha256 347c34bcafc53fef29bc232008a171cd4fab7e25e35fd3826bcce8affaa7fa71, 2026-11-24 22:27 CST): DFU_SAME, 924 HCI, OTAP 0xAFD1363A->0, CHIPREV 0x22, HOST 0x3A, unsupported 0, adv 1, display 2, faults 0",
+  "sources_check": "g2: 4880 units, 4542 source files, 2 not built (unchanged)"
+ },
+ "artifacts": [
+  "build/ws-single-20261123/rs4.log",
+  "build/ws-single-20261123/s10-build.log",
+  "build/ws-single-20261123/s10-link.log",
+  "build/ws-app-20261122/specs/sdh-a/report.json"
+ ]
+}

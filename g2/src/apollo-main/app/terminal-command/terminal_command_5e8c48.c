@@ -2,18 +2,18 @@
 #include <stdint.h>
 
 extern uint8_t audio_terminal_ui_mode; /* native RAM 0x2006e345 */
-extern const char *audio_terminal_host_status_name(uint32_t);
-extern uint8_t *audio_td_state_ptr_alias2(void);
+extern const char *audio_terminal_host_status_name(uint32_t); /* 0x5e82e6: bl 0x5e8c62/0x5e8c9c */
+extern uint8_t *audio_td_state_ptr_alias2(void); /* 0x59734a: bl 0x5e8cb2 */
 extern void audio_td_notify_state_clear(void);
 extern void audio_td_session_struct_clear(void);
 extern uint8_t audio_td_has_active_session(void);
 extern uint32_t audio_td_counter_b_get(void);
-extern uint8_t audio_terminal_state_is_processing(uint32_t);
-extern void audio_terminal_apply_session_id_changed(uint32_t,uint8_t);
-extern uint16_t audio_td_current_session_index(void);
+extern uint8_t audio_terminal_state_is_processing(uint32_t); /* 0x5e8294: bl 0x5e8d24 after counter_b_get */
+extern void audio_terminal_apply_session_id_changed(uint32_t,uint8_t); /* 0x5e8346: bl 0x5e8d38 */
+extern uint16_t audio_td_current_session_index(void); /* 0x5ecafa: bl 0x5e8d88, result is request_display r1 */
 extern uint32_t audio_terminal_request_display(uint8_t,uint32_t);
 extern uint8_t audio_ux_get_system_ble_status(void);
-extern void audio_terminal_request_runtime_event_if_allowed(uint32_t);
+extern void audio_terminal_request_runtime_event_if_allowed(uint32_t); /* 0x5e873e: bl 0x5e8e2a on get_system_ble_status result */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);

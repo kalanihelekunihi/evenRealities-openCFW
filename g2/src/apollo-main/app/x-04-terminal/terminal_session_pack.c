@@ -7,7 +7,8 @@
  * 0x5ed208) unpack it: bits 16..23 = row kind, bits 0..15 = signed row index. */
 #include <stdint.h>
 
-uint32_t terminal_session_select_pack_5eca32(uint8_t kind, int16_t index)
+/* Stock narrows both arguments itself (uxtb r0, uxth r1), so take full words. */
+uint32_t terminal_session_select_pack_5eca32(uint32_t kind, uint32_t index)
 {
-    return ((uint32_t)kind << 16) | (uint16_t)index;
+    return ((uint32_t)(uint8_t)kind << 16) | (uint16_t)index;
 }

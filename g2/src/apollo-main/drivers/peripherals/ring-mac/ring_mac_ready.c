@@ -2,16 +2,20 @@
  * begins at hand context +12; all-FF is the absent sentinel. */
 #include <stdint.h>
 
-extern const volatile uint8_t *const audio_uart_hand_context; /* DAT_004667ec */
+extern const volatile uint8_t *const audio_uart_hand_context; /* 0x4667ec: literal cell holding 0x200736d4, returned by getter 0x466010 */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
-extern const char audio_uart_mac_module[],audio_uart_mac_source[],
-                  audio_uart_mac_function[];
-extern const char audio_uart_mac_e_hi[],audio_uart_mac_c_hi[];
-extern const char audio_uart_mac_e_lo[],audio_uart_mac_c_lo[];
-extern const char audio_uart_mac_e_absent[],audio_uart_mac_c_absent[];
+extern const char audio_uart_mac_module[]; /* 0x78a028: pool 0x4a315c, r1 of 0x43d574 in 0x4a2fdc */
+extern const char audio_uart_mac_source[]; /* 0x6ff9b8 */
+extern const char audio_uart_mac_function[]; /* 0x774e94 */
+extern const char audio_uart_mac_e_hi[]; /* 0x768f0c */
+extern const char audio_uart_mac_c_hi[]; /* 0x74724c */
+extern const char audio_uart_mac_e_lo[]; /* 0x768f28 */
+extern const char audio_uart_mac_c_lo[]; /* 0x747274 */
+extern const char audio_uart_mac_e_absent[]; /* 0x74729c */
+extern const char audio_uart_mac_c_absent[]; /* 0x7268a8 */
 
 static void log3(uint32_t line,const char *extended,const char *short_text,
                  uint32_t a,uint32_t b,uint32_t c) {

@@ -6,7 +6,7 @@
  * the layout-4 watchface helpers) pass x in s0, so this entry is
  * pcs("aapcs-vfp") (the hard-float payload default). Compilation is not byte identity. */
 
-extern __attribute__((pcs("aapcs"))) float audio_roundf(float input); /* Stock 0x00577D18 (roundf bit core) */
+extern float audio_roundf(float input) __attribute__((pcs("aapcs"))); /* 0x577d18 (bl 0x577d0e) roundf bit core */
 
 /* Stock 0x00577D08 (roundf VFP entry) */
 __attribute__((pcs("aapcs-vfp"))) float roundf_577d08(float value)

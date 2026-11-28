@@ -11,7 +11,7 @@
 
 extern uint8_t audio_ble_ancc_cache[]; /* RAM 0x2006ddd4, current ANCS notification */
 extern const uint8_t g2_ancs_service_uuid[16]; /* ROM 0x787fc0 */
-extern void *g2_ancc_disc_char_list[5]; /* RAM 0x200030bc attcDiscChar_t *[5] */
+extern void *g2_ancc_disc_char_list[5]; /* 0x200030bc (pool 0x4bf988), attcDiscChar_t pointer array */
 
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */

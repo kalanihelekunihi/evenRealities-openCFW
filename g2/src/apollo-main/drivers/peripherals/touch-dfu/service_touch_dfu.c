@@ -403,7 +403,7 @@ uint32_t semantic_TouchCrc32(const uint8_t *data, uint32_t len)
 uint32_t semantic_TouchBuildAndSendFrame(const g2_touch_ops_t *ops, uint8_t cmd,
                                          const void *payload, uint16_t payload_len)
 {
-    uint8_t frame[40];
+    uint8_t frame[40] __attribute__((aligned(4))); /* stock 0x55FE74 keeps the frame at sp */
 
     semantic_TouchFrameInit(frame);
     semantic_TouchFrameSetCommand(frame, cmd);

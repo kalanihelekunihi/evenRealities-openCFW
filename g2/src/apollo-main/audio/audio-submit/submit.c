@@ -5,7 +5,7 @@
 extern uint8_t g2_audio_dispatch_state[];
 extern int32_t audio_cmsis_queue_put(void *queue, const void *message,
                                      uint8_t priority, uint32_t timeout);
-extern uint32_t audio_flags_set(void *task, uint32_t flags);
+extern uint32_t audio_flags_set(void *task, uint32_t flags); /* 0x449238: bl 0x53c6ac */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint32_t level, const char *module,
                                const char *file, const char *function,

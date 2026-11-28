@@ -33,7 +33,7 @@ extern uint8_t audio_ble_dm_conn_address_type(const uint8_t *); /* 0x47aec8 */
 extern void audio_ble_remove_pair(uint8_t,const uint8_t *); /* 0x47b59c */
 extern void audio_ble_slave_event_state(uint8_t); /* 0x4bd054 */
 extern void audio_ble_slave_disconnect_event(uint8_t); /* 0x4bb04a */
-extern void audio_ble_slave_security_request(uint8_t); /* _bleSlaveSecReq */
+extern void audio_ble_slave_security_request(uint8_t); /* _bleSlaveSecReq 0x46df7e */
 extern uint8_t audio_ble_app_adv_state(void); /* 0x4b46a8 */
 extern uint8_t audio_ble_dm_adv_state(uint8_t); /* 0x4bac4e */
 extern void audio_ble_app_adv_set_state(uint8_t); /* 0x4b467c */

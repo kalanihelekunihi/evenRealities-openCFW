@@ -13,7 +13,7 @@ struct display_driver_manager {
 };
 _Static_assert(sizeof(struct display_driver_manager)==16u,"display driver manager ABI");
 
-extern void audio_display_driver_thread_entry(void *);
+extern void audio_display_driver_thread_entry(void *); /* 0x473c44: addw r0,pc at 0x47395e in Disp_ThreadInit */
 extern void *audio_thread_new(void (*)(void *),void *,const void *);
 extern void *audio_queue_new(uint32_t,uint32_t,const void *);
 extern uint32_t audio_log_flags(void);

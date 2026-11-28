@@ -10,8 +10,8 @@ extern void audio_settings_terminal_mode_set(uint32_t);
 extern void SVC_Settings_DumpSettingConfig(void);
 extern void audio_settings_apply_display_levels(void);
 extern void audio_settings_send_config_to_peer(void);
-extern void audio_settings_update_left_version(const uint8_t *);
-extern void audio_settings_sync_version_only_send(void);
+extern void audio_settings_update_left_version(const uint8_t *); /* 0x46baec: bl at 0x46bcfa and 0x46bdaa, each after device_role_get 0x45a568 */
+extern void audio_settings_sync_version_only_send(void); /* 0x46b988: bl at 0x46bce2, after apply_display_levels 0x46b912 */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
                                const char *, uint32_t, const char *, ...);

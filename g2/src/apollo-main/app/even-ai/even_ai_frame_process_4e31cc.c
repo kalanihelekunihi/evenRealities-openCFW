@@ -13,31 +13,31 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
 extern const pb_msgdesc_t audio_even_ai_decode_fields;
-extern uint8_t audio_even_ai_last_frame[2];
-extern const uint8_t audio_even_ai_duplicate_status;
-extern const uint8_t audio_even_ai_generic_status;
+extern uint8_t audio_even_ai_last_frame[2]; /* 0x20074f36 (pool 0x4e3d1c) */
+extern const uint8_t audio_even_ai_duplicate_status; /* 0x78f6e7 (pool 0x4e3d28) */
+extern const uint8_t audio_even_ai_generic_status; /* 0x78f6e8 (pool 0x4e4108) */
 
-extern uint32_t audio_even_ai_encode_common(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_ctrl(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_ctrl(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_vad(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_vad(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_ask(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_ask(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_analyse(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_analyse(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_reply(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_reply(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_skill(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_skill(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_prompt(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_prompt(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_event(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_event(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_heartbeat(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_heartbeat(uint8_t, const void *);
-extern uint32_t audio_even_ai_rx_config(uint8_t, const void *);
-extern uint32_t audio_even_ai_tx_config(uint8_t, const void *);
+extern uint32_t audio_even_ai_encode_common(uint8_t, const void *); /* 0x4e5338 (bls 0x4e3372, 0x4e352a) */
+extern uint32_t audio_even_ai_rx_ctrl(uint8_t, const void *); /* 0x4e3530 (bl 0x4e3402, command 1) */
+extern uint32_t audio_even_ai_tx_ctrl(uint8_t, const void *); /* 0x4e35fc (bl 0x4e3410, command 1) */
+extern uint32_t audio_even_ai_rx_vad(uint8_t, const void *); /* 0x4e391a (bl 0x4e3424, command 2) */
+extern uint32_t audio_even_ai_tx_vad(uint8_t, const void *); /* 0x4e39ea (bl 0x4e3432, command 2) */
+extern uint32_t audio_even_ai_rx_ask(uint8_t, const void *); /* 0x4e3d34 (bl 0x4e3440, command 3) */
+extern uint32_t audio_even_ai_tx_ask(uint8_t, const void *); /* 0x4e3ea4 (bl 0x4e344e, command 3) */
+extern uint32_t audio_even_ai_rx_analyse(uint8_t, const void *); /* 0x4e403c (bl 0x4e345c, command 4) */
+extern uint32_t audio_even_ai_tx_analyse(uint8_t, const void *); /* 0x4e412c (bl 0x4e346a, command 4) */
+extern uint32_t audio_even_ai_rx_reply(uint8_t, const void *); /* 0x4e42b4 (bl 0x4e3478, command 5) */
+extern uint32_t audio_even_ai_tx_reply(uint8_t, const void *); /* 0x4e43a0 (bl 0x4e3486, command 5) */
+extern uint32_t audio_even_ai_rx_skill(uint8_t, const void *); /* 0x4e4538 (bl 0x4e3494, command 6) */
+extern uint32_t audio_even_ai_tx_skill(uint8_t, const void *); /* 0x4e4608 (bl 0x4e34a2, command 6) */
+extern uint32_t audio_even_ai_rx_prompt(uint8_t, const void *); /* 0x4e47a0 (bl 0x4e34b0, command 7) */
+extern uint32_t audio_even_ai_tx_prompt(uint8_t, const void *); /* 0x4e4888 (bl 0x4e34be, command 7) */
+extern uint32_t audio_even_ai_rx_event(uint8_t, const void *); /* 0x4e4a34 (bl 0x4e34cc, command 8) */
+extern uint32_t audio_even_ai_tx_event(uint8_t, const void *); /* 0x4e4b20 (bl 0x4e34da, command 8) */
+extern uint32_t audio_even_ai_rx_heartbeat(uint8_t, const void *); /* 0x4e4e5c (bl 0x4e34e8, command 9) */
+extern uint32_t audio_even_ai_tx_heartbeat(uint8_t, const void *); /* 0x4e4f30 (bl 0x4e34f6, command 9) */
+extern uint32_t audio_even_ai_rx_config(uint8_t, const void *); /* 0x4e50d8 (bl 0x4e3504, command 10) */
+extern uint32_t audio_even_ai_tx_config(uint8_t, const void *); /* 0x4e51c0 (bl 0x4e3512, command 10) */
 
 struct even_ai_frame {
     uint8_t command;

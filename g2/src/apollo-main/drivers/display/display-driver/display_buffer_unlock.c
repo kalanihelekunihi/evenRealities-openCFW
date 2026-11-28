@@ -1,7 +1,7 @@
 /* Apollo display buffer unlock, native 0x47386a..0x4738a7. Candidate. */
 #include <stdint.h>
 /* display_buffer_semaphore: stock 0x200746bc is one cell; defined as an alias of audio_uart_display_lock (Fix 31). */
-extern void * volatile display_buffer_semaphore;
+extern void * volatile display_buffer_semaphore; /* 0x200746bc */
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 extern int32_t xQueueGiveFromISR(void *,int32_t *);
 extern int32_t audio_uart_queue_send(void *,const void *,uint32_t,uint32_t);

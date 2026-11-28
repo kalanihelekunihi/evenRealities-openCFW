@@ -35,7 +35,7 @@ extern void audio_ble_hci_boot_delay_491102(uint32_t);
 extern void audio_ble_hci_driver_radio_shutdown(void);
 extern void audio_ble_hci_driver_radio_boot(uint8_t);
 extern void audio_ble_hci_driver_empty_queue_4b4d18(void);
-extern void audio_ble_dm_device_reset(void);
+extern void audio_ble_dm_device_reset(void); /* 0x4b3026: stock bl at 0x4b4c24 after empty_queue */
 #define W(a) (*(volatile uint32_t *)(uintptr_t)(a))
 #define B(a) (*(volatile uint8_t *)(uintptr_t)(a))
 static uint32_t get32(const volatile uint8_t *p) {

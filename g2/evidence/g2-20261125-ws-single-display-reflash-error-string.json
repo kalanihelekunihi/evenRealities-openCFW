@@ -1,0 +1,21 @@
+{
+ "id": "g2-20261125-ws-single-display-reflash-error-string",
+ "date": "2026-11-25",
+ "workstream": "ws-single",
+ "unit": "g2/src/apollo-main/app/init-force/display_init_force_474100.c",
+ "function": "display_init_force_474100",
+ "bug": "Both ASYNC_REFLASH_COMMAND error strings carried a trailing '.' absent in stock (0x733194, 0x70214c).",
+ "fix": "Removed the trailing period from both strings.",
+ "verification": {
+  "pre-fix": "strchk-near.txt string comparison against stock image",
+  "function-level": "string bytes now identical to stock 0x733194 / 0x70214c",
+  "paired": "PASS on s10 (g2-apollo-main.bin sha256 347c34bcafc53fef29bc232008a171cd4fab7e25e35fd3826bcce8affaa7fa71, 2026-11-24 22:27 CST): DFU_SAME, 924 HCI, OTAP 0xAFD1363A->0, CHIPREV 0x22, HOST 0x3A, unsupported 0, adv 1, display 2, faults 0",
+  "sources_check": "g2: 4880 units, 4542 source files, 2 not built (unchanged)"
+ },
+ "artifacts": [
+  "build/ws-single-20261123/rs4.log",
+  "build/ws-single-20261123/s10-build.log",
+  "build/ws-single-20261123/s10-link.log",
+  "build/ws-single-20261123/strchk-near.txt"
+ ]
+}

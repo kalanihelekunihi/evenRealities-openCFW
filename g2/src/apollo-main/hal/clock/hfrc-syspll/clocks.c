@@ -10,9 +10,23 @@ extern unsigned char g2ref_g2_stock_ram_20074228[] __asm__("g2_stock_ram_2007422
 extern unsigned char g2ref_g2_stock_ram_20074f30[] __asm__("g2_stock_ram_20074f30");
 #define W(a) (*(volatile uint32_t *)(a))
 #define B(a) (*(volatile uint8_t *)(a))
-extern uint32_t stock_save_irq(void),stock_hfrc_force(uint32_t),stock_hfrc_apply(uint32_t),stock_hfrc2_force(uint32_t),stock_hfrc2_apply(const void *),stock_hfrc2_disable(void);
-extern uint32_t stock_ext_request(uint32_t),stock_ext_release(uint32_t);
-extern uint32_t stock_pll_init(uint32_t,void *),stock_pll_config(uint32_t,const void *),stock_pll_enable(uint32_t),stock_pll_deinit(uint32_t),stock_pll_disable(uint32_t),stock_pll_wait(uint32_t);
+extern uint32_t stock_save_irq(void); /* 0x473940 (bl 0x4c3f44) */
+extern uint32_t stock_hfrc_force(uint32_t); /* 0x4d391e (bls 0x4c3fae, 0x4c404a) */
+extern uint32_t stock_hfrc_apply(uint32_t); /* 0x4d3938 (bl 0x4c3fc2) */
+extern uint32_t stock_hfrc2_force(uint32_t); /* 0x4d3952 (bls 0x4c4180, 0x4c4270) */
+extern uint32_t stock_hfrc2_apply(const void *); /* 0x4d3992 (bl 0x4c4192) */
+extern uint32_t stock_hfrc2_disable(void); /* 0x4d39e4 (bl 0x4c424e) */
+extern uint32_t stock_ext_request(uint32_t); /* 0x4c3cd4 (bl 0x4c4124) */
+extern uint32_t stock_ext_release(uint32_t); /* 0x4c3d28 (bl 0x4c41fc) */
+extern uint32_t stock_pll_init(uint32_t,void *); /* 0x5398e0 (bl 0x4c432a) */
+extern uint32_t stock_pll_config(uint32_t,const void *); /* 0x539a40 (bl 0x4c433c) */
+extern uint32_t stock_pll_enable(uint32_t); /* 0x539994 (bl 0x4c434a) */
+extern uint32_t stock_pll_deinit(uint32_t); /* 0x539944 (bl 0x4c4364) */
+extern uint32_t stock_pll_disable(uint32_t); /* 0x539a10 (bl 0x4c442c) */
+extern uint32_t stock_pll_wait(uint32_t); /* 0x539b56 (bl 0x4c43ce) */
+extern uint32_t audio_clock_any(uint32_t); /* 0x4c377a (bl 0x4c4040) */
+extern uint32_t audio_clock_count(uint32_t); /* 0x4c37ca (bl 0x4c3fa2) */
+extern void audio_clock_counter_wait(volatile uint8_t *,volatile uint32_t *); /* 0x4c387e (bl 0x4c4068) */
 static void restore(uint32_t m){__asm volatile("msr primask, %0"::"r"(m):"memory");}
 void audio_hfrc_wait(volatile uint32_t *c){if(B(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074f30+0x27u))){audio_clock_counter_wait((volatile uint8_t*)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074f30+0x27u),c);uint32_t m=stock_save_irq();B(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074f30+0x29u))=1;B(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074f30+0x27u))=0;W(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074228+0x3cu))=0;restore(m);}}
 /* Stock 0x4C4058: second HFRC wait and counter-pointer release. */

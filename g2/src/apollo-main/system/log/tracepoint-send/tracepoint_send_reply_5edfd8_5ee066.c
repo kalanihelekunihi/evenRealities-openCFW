@@ -5,7 +5,7 @@ extern uint32_t audio_tracepoint_encode_response_5eded0(const uint8_t *, uint16_
 extern uint32_t audio_ring_pb_tx_ble_475b14(uint32_t, uint32_t, const uint8_t *, uint32_t);
 extern uint32_t audio_settings_send_peer_packet(uint32_t, const uint8_t *,
                                                          uint32_t, uint32_t, uint32_t);
-extern uint8_t audio_tracepoint_encoded_buffer[];
+extern uint8_t audio_tracepoint_encoded_buffer[]; /* 0x2037b6c0: pool 0x5ee898, r2 of 0x475b14 at 0x5ee002 */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);

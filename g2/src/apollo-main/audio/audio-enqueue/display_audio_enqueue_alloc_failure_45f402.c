@@ -2,7 +2,8 @@
 #include <stdint.h>
 
 extern const uint8_t g2_audio_page_registration_template_45f678[];
-extern void (*g2_extended_log_fatal_callback)(const void *, const char *, uint32_t);
+typedef void (*g2_extended_log_fatal_callback_t)(const void *, const char *, uint32_t);
+extern g2_extended_log_fatal_callback_t g2_extended_log_fatal_callback; /* 0x2007456c (pool 0x45fa88) */
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
                                const char *, uint32_t, const char *, ...);

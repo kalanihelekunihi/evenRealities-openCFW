@@ -160,11 +160,12 @@ void dashboard_watchface_manager_call_10(uint32_t weekday, uint32_t month, uint3
         g2_watchface_active_ops->fn_10(weekday, month, day, date_format);
 }
 
-VFP void dashboard_watchface_manager_call_14(uint16_t weather_icon, uint32_t weather_valid, uint32_t fahrenheit,
+/* Stock 0x50067A narrows the icon itself (UXTH) rather than trusting the caller's extension. */
+VFP void dashboard_watchface_manager_call_14(uint32_t weather_icon, uint32_t weather_valid, uint32_t fahrenheit,
                                              float temperature)
 {
     if (g2_watchface_active_ops != NULL && g2_watchface_active_ops->fn_14 != NULL)
-        g2_watchface_active_ops->fn_14(weather_icon, weather_valid, fahrenheit, temperature);
+        g2_watchface_active_ops->fn_14((uint16_t)weather_icon, weather_valid, fahrenheit, temperature);
 }
 
 void dashboard_watchface_manager_set_battery(uint8_t level)

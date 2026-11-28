@@ -1,7 +1,7 @@
 #include <stdint.h>
 extern unsigned char g2ref_g2_stock_ram_20073320[] __asm__("g2_stock_ram_20073320");
 /* stock 0x20073324 (g_ui32ClkMgrClkSrcBm, pool 0x4c43dc) = g2_stock_ram_20073320+4 */
-extern uint32_t audio_clock_save_disable_irq(void);
+extern uint32_t audio_clock_save_disable_irq(void); /* 0x473940 */
 uint32_t audio_i2s_power_command(uint32_t enabled){
  volatile uint32_t *reg=(void*)0x40004044u;
  *reg=(*reg&~1u)|((uint8_t)enabled!=0);return 0;

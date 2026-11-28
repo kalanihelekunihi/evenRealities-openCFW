@@ -11,7 +11,7 @@ extern void audio_wsf_queue_enqueue(void *,void *); /* selected 0x538c24 */
 
 static uint32_t word(const void *p) {uint32_t v;__builtin_memcpy(&v,p,4u);return v;}
 static void put(void *p,uint32_t v) {__builtin_memcpy(p,&v,4u);}
-extern void audio_wsf_queue_insert(void *queue,void *element,void *previous); /* opencfw U5: now provided by the Cordio unit */
+extern void audio_wsf_queue_insert(void *queue,void *element,void *previous); /* 0x538c8c: bl 0x52a45e; opencfw U5 Cordio unit provides it */
 /* Stock 0x0052A424 (wsfTimerInsert) */
 void audio_ble_wsf_timer_insert(void *timer,uint32_t ticks) {
     uint8_t *t=(uint8_t *)timer;

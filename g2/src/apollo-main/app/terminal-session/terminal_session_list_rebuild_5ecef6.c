@@ -25,7 +25,7 @@ extern void *audio_terminal_session_row_factory_5ecd06(void *,const char *,
                                                         uint32_t,uint32_t);
 extern void audio_terminal_session_row_text_5ecc74(char *,uint32_t,const uint8_t *);
 extern uint32_t audio_terminal_session_valid_5eca64(int32_t);
-extern int32_t audio_td_current_session_index_signed(void);
+extern int32_t audio_td_current_session_index_signed(void); /* 0x5ecaac */
 extern void audio_terminal_session_apply_5ecb88(int32_t);
 extern void audio_terminal_ui_scroll_to_view_44ea2e(void *,uint32_t);
 

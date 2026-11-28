@@ -11,10 +11,10 @@
 #include <stddef.h>
 
 /* EasyLogger (upstream elog.c @a596b264). */
-extern int elog_init(void); /* ElogErrCode, result ignored */
-extern void elog_set_fmt(uint8_t level, size_t set);
-extern void elog_set_filter_lvl(uint8_t level);
-extern void elog_start(void);
+extern int elog_init(void); /* 0x43d144 (bl 0x5bf9f8) */
+extern void elog_set_fmt(uint8_t level, size_t set); /* 0x43d33c (bl 0x5bfa00) */
+extern void elog_set_filter_lvl(uint8_t level); /* 0x43d3a6 (bl 0x5bfa50) */
+extern void elog_start(void); /* 0x43d19a (bl 0x5bfa54) */
 
 /* elog_async_api.c glue. */
 extern void elog_async_thread_init_448f44(void);

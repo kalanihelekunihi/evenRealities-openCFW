@@ -18,8 +18,7 @@
 
 extern volatile uint32_t g2_norflash_controller_handle_20074544; /* RAM 0x20074544, MSPI1 HAL handle */
 
-extern uint32_t am_hal_mspi_interrupt_status_get(void *handle, uint32_t *status,
-                                                 bool enabled_only); /* 0x4c2392 */
+extern uint32_t am_hal_mspi_interrupt_status_get(void *handle, uint32_t *status, bool enabled_only); /* 0x4c2392 */
 extern uint32_t am_hal_mspi_interrupt_clear(void *handle, uint32_t mask); /* 0x4c23de */
 extern uint32_t am_hal_mspi_interrupt_service(void *handle, uint32_t status); /* 0x4c240e */
 

@@ -5,7 +5,7 @@ extern uint32_t audio_ble_pair_timestamp_counter_20074344;
 extern uint8_t audio_ble_pair_count(uint8_t);
 extern uint8_t DmHostAddrType(uint8_t);
 extern void DmPrivRemDevFromResList(uint8_t,const uint8_t *,uint16_t);
-extern void audio_ble_pair_record_clear_full(uint8_t *);
+extern void audio_ble_pair_record_clear_full(uint8_t *); /* 0x47a47c: bl at 0x47a7b2, after DmPrivRemDevFromResList 0x47a7ac and before the zero fill 0x47a7d6 */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t);
 extern uint32_t audio_log_flags(void);

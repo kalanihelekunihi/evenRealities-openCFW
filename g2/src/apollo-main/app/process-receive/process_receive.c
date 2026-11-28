@@ -4,8 +4,11 @@ extern void *g2_uart_sync_module; /* pointer cell 0x200749c4 */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
-extern const char g2_uart_sync_module_name[],g2_uart_sync_source_file[],g2_uart_sync_receive_function[];
-extern const char g2_uart_sync_uninit_message[],g2_uart_sync_uninit_short[];
+extern const char g2_uart_sync_module_name[]; /* 0x77c07c */
+extern const char g2_uart_sync_source_file[]; /* 0x705fb8 */
+extern const char g2_uart_sync_receive_function[]; /* 0x765890 */
+extern const char g2_uart_sync_uninit_message[]; /* 0x783c30 */
+extern const char g2_uart_sync_uninit_short[]; /* 0x7440c8 */
 extern void audio_uart_module_receive(void *,const void *,uint32_t); /* 0x491b9a */
 /* Stock 0x45D4DC (SyncModuleReceivedDataHandler) */
 void audio_uart_process_receive(const void *bytes,uint32_t length)

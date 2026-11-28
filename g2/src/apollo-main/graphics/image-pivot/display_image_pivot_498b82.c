@@ -15,7 +15,7 @@ static void put32(uint8_t *p, uint32_t value) {
 }
 
 /* 0x451600 is upstream lv_pct_to_px (third-party/upstream/lvgl/src/misc/lv_area.c). */
-extern int32_t lv_pct_to_px(int32_t v, int32_t base);
+extern int32_t lv_pct_to_px(int32_t v, int32_t base); /* 0x451600 (bl 0x498bb8) */
 
 void audio_uart_lv_image_get_pivot_498b82(void *object, void *output) {
     if (object == 0) {

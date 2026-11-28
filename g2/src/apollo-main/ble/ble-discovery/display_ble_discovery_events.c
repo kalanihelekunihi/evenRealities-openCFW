@@ -8,14 +8,14 @@ extern const void *audio_ble_profile_dispatch_slot; /* selected producer 0x53548
 extern uint8_t *audio_ble_pair_record(uint8_t);
 extern void audio_ble_service_discovery_start(uint8_t);
 extern void audio_ble_service_discovery_followup_5336e0(uint8_t);
-extern void audio_ble_discovery_config_resume(uint8_t,uint32_t);
+extern void audio_ble_discovery_config_resume(uint8_t,uint32_t); /* 0x56c3a6: the one non-start bl in resume 0x53223c (0x532284) and complete 0x532174 (0x532216) */
 extern void audio_ble_dm_conn_set_idle(uint8_t,uint8_t,uint8_t);
 extern void audio_ble_pair_record_clear_a(uint8_t *,uint8_t);
 extern void audio_ble_pair_record_clear_b(uint8_t *,uint8_t);
 extern void audio_ble_pair_record_attach(uint8_t *,uint32_t);
 extern uint8_t audio_ble_connection_is_active_4bad26(uint8_t);
 extern uint8_t audio_ble_discovery_connection_records_200717b0[];
-extern void g2_wsf_candidate_buffer_free_word(uint32_t);
+extern void g2_wsf_candidate_buffer_free_word(uint32_t); /* 0x5304d4: bl at 0x532164 in idle 0x532124, after pair_record_clear_a */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 
 static uint32_t row_word(const uint8_t *p) {

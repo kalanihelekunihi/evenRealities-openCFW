@@ -6,7 +6,7 @@ extern void audio_text_stream_pause_552d40(void *);
 extern uint32_t strlen(const char *);
 extern uint32_t audio_text_stream_buffer_create_553338(void *, void *, void *, uint32_t);
 extern void audio_text_stream_restart_552db2(void *);
-extern char *strcat(char *, const char *);
+extern char *strcat(char *, const char *); /* 0x567c80: bl 0x552c8e (strcpy path uses 0x48d540) */
 extern char *strcpy(char *, const char *);
 extern void audio_text_stream_dispatch_552df0(void *, uint32_t, uint32_t);
 extern uint32_t audio_text_stream_next_interval_5532f8(void *);

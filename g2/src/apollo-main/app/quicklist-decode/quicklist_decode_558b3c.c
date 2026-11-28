@@ -2,8 +2,8 @@
  * two storage operations remain explicit until their product layout is known. */
 #include <stdint.h>
 
-extern uint32_t audio_quicklist_store_one(const void *item);
-extern uint32_t audio_quicklist_store_many(const void *items);
+extern uint32_t audio_quicklist_store_one(const void *item); /* 0x58d51c (bl 0x558b5c) */
+extern uint32_t audio_quicklist_store_many(const void *items); /* 0x58d668 (bl 0x558bb2) */
 
 /* Native command byte is 0x200f624c; item/command payload starts at +8.
  * Its 0x1238-byte decode buffer is cleared by the native frame parser. */

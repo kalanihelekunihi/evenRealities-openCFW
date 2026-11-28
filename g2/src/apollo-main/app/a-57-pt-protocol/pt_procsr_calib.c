@@ -25,7 +25,9 @@
 #define PT_LUX_A2_REFERENCE 4210.7      /* ROM 0x573c44 */
 #define PT_LUX_BASE_SCALE 1000000.0f    /* ROM 0x573c4c */
 #define PT_LUX_LIMIT 80001u             /* ROM 0x574788, readings >= this fail */
-#define PT_IMU_MATRIX_EPSILON 1e-5f     /* ROM 0x574570, compared in double */
+/* ROM 0x574570 holds the double 0x3EE4F8B580000001: (double)1e-5f plus one ulp, so a
+ * difference of exactly 1e-5f still counts as "equal" (stock 0x57432a vcmp.f64 + blt). */
+#define PT_IMU_MATRIX_EPSILON 0x1.4f8b580000001p-17
 
 extern uint8_t display_driver_ratio_cells_20003994[0xac]; /* RAM 0x20003994 nvSysDt */
 #define SYS_DT ((g2_nvdb_sys_dt_t *)(void *)display_driver_ratio_cells_20003994)
@@ -204,7 +206,7 @@ uint32_t pt_cmd_43_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     (void)aeabi_memcpy4_439c04(reference, imu_default_matrix, sizeof(reference));
     bool is_default = true;
     for (int i = 0; i < 9; i++) {
-        if (__builtin_fabs((double)(matrix[i] - reference[i])) >= (double)PT_IMU_MATRIX_EPSILON) {
+        if (__builtin_fabs((double)(matrix[i] - reference[i])) >= PT_IMU_MATRIX_EPSILON) {
             is_default = false;
             break;
         }

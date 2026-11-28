@@ -1,0 +1,21 @@
+{
+ "id": "g2-20261125-ws-single-pt-imu-matrix-epsilon",
+ "date": "2026-11-25",
+ "workstream": "ws-single",
+ "unit": "g2/src/apollo-main/app/a-57-pt-protocol/pt_procsr_calib.c",
+ "function": "pt_cmd_43_handler",
+ "bug": "IMU default-matrix comparison used (double)1e-5f; stock ROM 0x574570 holds double 0x3EE4F8B580000001 ((double)1e-5f plus one ulp), compared at 0x57432a vcmp.f64 + blt, so a difference of exactly 1e-5f counts as default in stock but not in C.",
+ "fix": "PT_IMU_MATRIX_EPSILON = 0x1.4f8b580000001p-17 (double), compared with >=.",
+ "verification": {
+  "pre-fix": "found by reading ROM literal 0x574570 against the C constant",
+  "function-level (ptc-a, 2026-11-25 06:35 CST)": "600/600 equal, 0 differ; mutants 17/18 killed. Survivor #12 ('>=' -> '>') is equivalent: the float difference widened to double can never equal a constant with a nonzero bit below float precision. Spec mutant pattern updated to the new constant form.",
+  "paired": "PASS on s10 (g2-apollo-main.bin sha256 347c34bcafc53fef29bc232008a171cd4fab7e25e35fd3826bcce8affaa7fa71, 2026-11-24 22:27 CST): DFU_SAME, 924 HCI, OTAP 0xAFD1363A->0, CHIPREV 0x22, HOST 0x3A, unsupported 0, adv 1, display 2, faults 0",
+  "sources_check": "g2: 4880 units, 4542 source files, 2 not built (unchanged)"
+ },
+ "artifacts": [
+  "build/ws-single-20261123/rs4.log",
+  "build/ws-single-20261123/s10-build.log",
+  "build/ws-single-20261123/s10-link.log",
+  "build/ws-app-20261122/specs/ptc-a/report.json"
+ ]
+}

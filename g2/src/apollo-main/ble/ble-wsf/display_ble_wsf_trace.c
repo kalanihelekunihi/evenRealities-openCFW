@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <stdarg.h>
 
-extern int32_t g2_log_transport_vformat_unbounded(char *,const char *,va_list);
+extern int32_t g2_log_transport_vformat_unbounded(char *,const char *,va_list); /* 0x473036: bl 0x52a64c */
 extern int32_t g2_log_transport_queue_failure(const char *,...); /* 0x4733ee */
 extern void audio_ble_wsf_assert(const char *,uint32_t); /* 0x569a44 */
 

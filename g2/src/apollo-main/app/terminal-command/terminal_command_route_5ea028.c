@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 typedef uint32_t (*audio_terminal_command_handler)(const void *,uint32_t);
-extern const audio_terminal_command_handler audio_terminal_command_handlers[13];
+extern const audio_terminal_command_handler audio_terminal_command_handlers[13]; /* 0x72eb78: pool 0x5ea218; entry0 NULL, entries 1-12 = 0x5e8847..0x5e9f75 */
 extern const char *audio_terminal_event_name_5ea004(uint32_t);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,

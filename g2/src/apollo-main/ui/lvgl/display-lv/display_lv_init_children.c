@@ -5,6 +5,7 @@
 /* Native LV startup children from pinned LVGL v9.3 root layout. Every
  * address below is an authenticated offset within RAM0x2006f548. */
 #include <stdint.h>
+extern void audio_uart_display_area_copy_439c04(void *,const void *,uint32_t); /* ws-single 2026-11-25: stock 0x439c04 copy (distinct from 0x439be4) */
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -330,7 +331,7 @@ uint32_t audio_uart_lv_bin_decoder_open_4c7b24(void *decoder,void *descriptor)
             else {
                 decoded=(void *)(data+36u);
                 if((uint16_t)image[2]==0u) {
-                    uint32_t tmp[7];audio_uart_checksum_copy(tmp,(const void *)image,28u);
+                    uint32_t tmp[7];audio_uart_display_area_copy_439c04(tmp,(const void *)image,28u);
                     uint32_t bits=(uint8_t)audio_uart_lv_color_bpp_440f44(cf);
                     uint32_t stride=(uint32_t)((int32_t)(bits*(uint16_t)tmp[1]+7u)>>3);
                     tmp[2]=(tmp[2]&0xffff0000u)|(uint16_t)stride;
@@ -408,7 +409,7 @@ uint32_t audio_uart_lv_bin_decoder_get_area_4c7e4c(void *decoder,void *descripto
             if(decoded==0) return 0u;
             data[16]=(uint32_t)(uintptr_t)decoded;
         }
-        audio_uart_checksum_copy(decoded_area,full_area,16u);a[3]=a[1];
+        audio_uart_display_area_copy_439c04(decoded_area,full_area,16u);a[3]=a[1];
     } else {
         a[1]=a[1]+1u;a[3]=a[3]+1u;decoded=(void *)(uintptr_t)data[16];
     }
@@ -1230,7 +1231,7 @@ uint32_t audio_uart_lv_bmp_get_area_4c93a0(void *decoder,void *descriptor,const 
     volatile uint32_t *state=(void *)(uintptr_t)d[18];
     void *decoded=(void *)(uintptr_t)d[11];
     if(area[1]==0xe0000001u) {
-        audio_uart_checksum_copy(decoded_area,full_area,16u);
+        audio_uart_display_area_copy_439c04(decoded_area,full_area,16u);
         area[3]=area[1];
         uint32_t width=audio_uart_lv_area_width_451598(full_area);
         void *reshaped=audio_uart_lv_draw_buf_reshape_48b196(decoded,(uint8_t)(d[8]>>8),width,1u,0u);
@@ -1305,6 +1306,7 @@ static volatile uint32_t *ambiq_unit(void) {
     return (volatile uint32_t *)(uintptr_t)audio_uart_ambiq_unit_cell[0];
 }
 /* Full native4c73d6..4c74ee; legacy group name retained for existing caller. */
+extern void audio_uart_display_area_copy_439c04(void *,const void *,uint32_t);
 void audio_uart_lv_init_group_4c73d6(void) {
     audio_uart_ambiq_buffer_handlers_53d5da();
     audio_uart_ambiq_unit_cell[0]=(uint32_t)(uintptr_t)audio_uart_lv_draw_unit_create_484398(228u);
@@ -1326,7 +1328,7 @@ void audio_uart_lv_init_group_4c73d6(void) {
     audio_uart_lv_basic_box_clear_454746((uint8_t *)ambiq_unit()+116u,0u,16u);
     uint32_t command_list[15];
     audio_uart_nema_cl_create_sized_514278(command_list,102400u);
-    audio_uart_checksum_copy((uint8_t *)ambiq_unit()+144u,command_list,60u);
+    audio_uart_display_area_copy_439c04((uint8_t *)ambiq_unit()+144u,command_list,60u); /* stock 0x4c747e: bl 0x439c04 */
     if(ambiq_unit()[38]==0u) {
         lv_log_add(3u,ambiq_path,87u,ambiq_function,ambiq_format,ambiq_expression,ambiq_reason);
         for(;;)*(volatile uint32_t *)(uintptr_t)UINT32_MAX=0u;
@@ -1432,11 +1434,12 @@ int audio_uart_nema_cl_node_release_514178(void *node) {
     audio_uart_lv_pool_free_48429e((void *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20000338),node);
     return 0;
 }
-/* Native4b127c..4b128a; native scratch return ignored by void API. */
+/* Native4b127c..4b128a; void API, but stock leaves r0 = error|context[8] (orrs r0,r2 at 0x4b1284). */
 int audio_uart_nema_error_set_4b127c(uint32_t error) {
     volatile uint32_t *context=(void *)(uintptr_t)audio_uart_nema_context_cell[0];
-    context[8]=context[8]|error;
-  return 0;
+    uint32_t value=error|context[8];
+    context[8]=value;
+    return (int)value;
 }
 
 #include <stdint.h>
@@ -1789,7 +1792,7 @@ uint32_t audio_uart_ambiq_bind_buffer_4b092a(void *buffer,const void *raw_clip,u
        ||(uint8_t)(b[0]>>8)!=(uint8_t)(old[0]>>8)||(uint16_t)b[2]!=(uint16_t)old[2]) {
         uint32_t stride=(uint16_t)b[2],height=b[1]>>16,width=(uint16_t)b[1];
         audio_uart_nema_bind_tex_4b1298(0u,data,width,height,format,stride,0u);
-        audio_uart_checksum_copy(unit+88u,buffer,28u);
+        audio_uart_display_area_copy_439c04(unit+88u,buffer,28u); /* stock 0x4b0b1a */
     }
     audio_uart_ambiq_clip_change_4b077e(unit,clip,0u);
     return 1u;
@@ -2309,6 +2312,7 @@ extern void *audio_uart_nema_pool_select_514050(uint32_t);
 extern void *audio_uart_lv_pool_allocate_484180(void *,uint32_t);
 extern void *audio_uart_lv_pool_aligned_allocate_4841d8(void *,uint32_t,uint32_t);
 extern void audio_uart_checksum_copy(void *,const void *,uint32_t);
+extern void audio_uart_display_area_copy_439c04(void *,const void *,uint32_t);
 /* Native514070..5140c6: hidden descriptor output, original full-width pool ID. */
 void audio_uart_nema_buffer_create_514070(uint32_t *out,uint32_t id,uint32_t size) {
     void *pool=audio_uart_nema_pool_select_514050(id);
@@ -2319,7 +2323,7 @@ void audio_uart_nema_buffer_create_514070(uint32_t *out,uint32_t id,uint32_t siz
     } else if(id<=2u) pointer=audio_uart_lv_pool_aligned_allocate_4841d8(pool,size,8u);
     else pointer=audio_uart_lv_pool_allocate_484180(pool,size);
     uint32_t descriptor[4]={size,id,(uint32_t)(uintptr_t)pointer,(uint32_t)(uintptr_t)pointer};
-    audio_uart_checksum_copy(out,descriptor,16u);
+    audio_uart_display_area_copy_439c04(out,descriptor,16u); /* stock 0x5140c0: bl 0x439c04 */
 }
 
 #include <stdint.h>
@@ -6403,9 +6407,10 @@ void audio_uart_ft_sort_swap_5677a8(uint8_t *a, uint8_t *b, uint32_t width)
     do {
         uint32_t length = width > 128u ? 128u : width;
         uint8_t scratch[128];
-        for (uint32_t i = 0; i < length; ++i) scratch[i] = a[i];
-        for (uint32_t i = 0; i < length; ++i) a[i] = b[i];
-        for (uint32_t i = 0; i < length; ++i) b[i] = scratch[i];
+        /* stock 0x5677d4..0x5677ee: three memcpy (0x439be4) calls through the stack scratch */
+        audio_queue_copy_bytes(scratch, a, length);
+        audio_queue_copy_bytes(a, b, length);
+        audio_queue_copy_bytes(b, scratch, length);
         a += length;
         b += length;
         width -= length;
@@ -6426,10 +6431,11 @@ void audio_uart_ft_sort_rotate_5677fe(uint8_t *a, uint8_t *b, uint8_t *c, uint32
     do {
         uint32_t length = width > 128u ? 128u : width;
         uint8_t scratch[128];
-        for (uint32_t i = 0; i < length; ++i) scratch[i] = a[i];
-        for (uint32_t i = 0; i < length; ++i) a[i] = c[i];
-        for (uint32_t i = 0; i < length; ++i) c[i] = b[i];
-        for (uint32_t i = 0; i < length; ++i) b[i] = scratch[i];
+        /* stock 0x567834..0x567858: four memcpy (0x439be4) calls */
+        audio_queue_copy_bytes(scratch, a, length);
+        audio_queue_copy_bytes(a, c, length);
+        audio_queue_copy_bytes(c, b, length);
+        audio_queue_copy_bytes(b, scratch, length);
         a += length;
         b += length;
         c += length;
@@ -6443,10 +6449,10 @@ void audio_uart_ft_sort_insert_56786c(uint8_t *a, uint8_t *b, uint32_t width)
     while (remaining != 0u) {
         uint32_t length = remaining > 128u ? 128u : remaining;
         uint8_t scratch[128];
-        for (uint32_t i = 0; i < length; ++i) scratch[i] = b[width - length + i];
-        uint32_t move = (uint32_t)(b - a) + width - length;
-        for (uint32_t i = move; i != 0u; --i) a[length + i - 1u] = a[i - 1u];
-        for (uint32_t i = 0; i < length; ++i) a[i] = scratch[i];
+        /* stock 0x56788a..0x5678a8: memcpy, memmove (0x439710), memcpy */
+        audio_queue_copy_bytes(scratch, b + width - length, length);
+        audio_uart_compiler_move_439710(a + length, a, (uint32_t)(b - a) + width - length);
+        audio_queue_copy_bytes(a, scratch, length);
         remaining -= length;
     }
 }

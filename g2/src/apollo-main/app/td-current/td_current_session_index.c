@@ -12,7 +12,7 @@ static uint32_t load_u32(const uint8_t *p) {
 /* Stock 0x5ECA48 (active record count, capped at 10): single body
  * audio_terminal_session_count_5eca48 in
  * app/terminal-session/terminal_session_select_5ecc1a.c, aliased there. */
-extern uint32_t audio_td_active_record_count(void);
+extern uint32_t audio_td_active_record_count(void); /* 0x5eca48 */
 
 /* Stock 0x5ECAAC (current_session_index_signed) */
 int32_t audio_td_current_session_index_signed(void) {

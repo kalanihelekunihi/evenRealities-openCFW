@@ -28,7 +28,7 @@ void audio_ble_dm_sec_slave_req_body(uint32_t connection,uint32_t policy)
 }
 
 
-extern void audio_ble_slave_security_apply(uint8_t connection); /* opencfw U5: now provided by the Cordio unit */
+extern void audio_ble_slave_security_apply(uint8_t connection); /* 0x4b4684: bl 0x46dfca; opencfw U5 Cordio unit provides it */
 
 /* Stock 0x46DF7E (_bleSlaveSecReq). The stock epilogue popped spilled
  * argument words (or their log-argument overwrites) into R0:R1; the only

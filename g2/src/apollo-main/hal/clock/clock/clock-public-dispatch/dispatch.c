@@ -7,7 +7,28 @@
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
 extern unsigned char g2ref_g2_stock_ram_200001c8[] __asm__("g2_stock_ram_200001c8");
-extern uint32_t stock_save_irq(void);
+extern uint32_t stock_save_irq(void); /* 0x473940: bl at 0x4c3c12, result restored via msr PRIMASK */
+/* Stock addresses from the uxtb/cmp #57 dispatchers 0x4c44bc (request) and 0x4c4530 (release):
+ * per-clock bl targets in case order 0..6. LFRC children 0x4c3bfc/0x4c3c2e call
+ * audio_clock_user 0x4c37a8 and audio_clock_set 0x4c37fe with clock 0. */
+uint32_t audio_clock_user(uint32_t clock, uint32_t user); /* 0x4c37a8 */
+uint32_t audio_clock_set(uint32_t clock, uint32_t user, uint32_t requested); /* 0x4c37fe */
+uint32_t audio_lfrc_request(uint32_t user); /* 0x4c3bfc */
+uint32_t audio_lfrc_release(uint32_t user); /* 0x4c3c2e */
+uint32_t audio_xtal_ls_request(uint32_t user); /* 0x4c3c60 */
+uint32_t audio_xtal_ls_release(uint32_t user); /* 0x4c3ca2 */
+uint32_t audio_xtal_request(uint32_t user); /* 0x4c3d9e */
+uint32_t audio_xtal_release(uint32_t user); /* 0x4c3e9a */
+uint32_t audio_ext_request(uint32_t user); /* 0x4c3cd4 */
+uint32_t audio_ext_release(uint32_t user); /* 0x4c3d28 */
+uint32_t audio_hfrc_request(uint32_t user); /* 0x4c3f2a */
+uint32_t audio_hfrc_release(uint32_t user); /* 0x4c4016 */
+uint32_t audio_hfrc2_request(uint32_t user); /* 0x4c4086 */
+uint32_t audio_hfrc2_release(uint32_t user); /* 0x4c420c */
+uint32_t audio_syspll_request(uint32_t user); /* 0x4c427e */
+uint32_t audio_syspll_release(uint32_t user); /* 0x4c43ec */
+uint32_t audio_clock_request(uint32_t clock, uint32_t user); /* 0x4c44bc */
+uint32_t audio_clock_release(uint32_t clock, uint32_t user); /* 0x4c4530 */
 static void restore_irq(uint32_t saved) {
     __asm__ volatile("msr primask, %0" :: "r"(saved) : "memory");
 }

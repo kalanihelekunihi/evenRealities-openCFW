@@ -21,6 +21,6 @@ struct display_driver_queue_attrs {
     void *mq_mem;
     uint32_t mq_size;
 };
-extern const struct display_driver_thread_attrs audio_display_driver_thread_attrs;
-extern struct display_driver_queue_attrs audio_display_driver_queue_attrs;
+extern const struct display_driver_thread_attrs audio_display_driver_thread_attrs; /* 0x75381c: pool 0x4742fc, r2 of thread create 0x4490e2 */
+extern struct display_driver_queue_attrs audio_display_driver_queue_attrs; /* 0x2000067c: pool 0x474318, r2 of queue create 0x449a32 */
 #endif

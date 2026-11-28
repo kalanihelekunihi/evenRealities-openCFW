@@ -4,10 +4,10 @@
 /* codec.porting uart_init/uart_close, native 0x58fb52..0x58fca7.
  * Selected lifecycle children implement ring, callback and channel
  * power/config operations; product state remains typed external RAM. */
-extern uart3_ring_t g2_audio_uart_ring_state;
-extern uint8_t g2_audio_uart_storage[];
-extern volatile uint8_t g2_audio_uart_initialized;
-extern volatile uint8_t g2_audio_uart_resumed;
+extern uart3_ring_t g2_audio_uart_ring_state; /* 0x20073ed4: pool 0x58fcac, ring_buffer_init r0 in uart_init */
+extern uint8_t g2_audio_uart_storage[]; /* 0x200731b0: pool 0x58fcb4 */
+extern volatile uint8_t g2_audio_uart_initialized; /* 0x20075014: pool 0x58fcb0 */
+extern volatile uint8_t g2_audio_uart_resumed; /* 0x20075015: pool 0x58fcbc */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint32_t level, const char *module,
                                const char *file, const char *function,

@@ -17,7 +17,7 @@ extern void WsfTaskLock(void); /* native 0x52b8c8 */
 extern void WsfTaskUnlock(void); /* native 0x52b8d0 */
 extern void audio_ble_dm_adv_lower(void); /* native dmAdvInit */
 extern void HciSetLeSupFeat(uint32_t,uint32_t,uint32_t);
-extern uint32_t audio_ble_dm_adv_ready_cell; /* opencfw U5: now provided by the Cordio unit */
+extern uint32_t audio_ble_dm_adv_ready_cell; /* 0x200744f4 (pool 0x4bacc4); opencfw U5 Cordio unit provides it */
 /* RAM 0x200744f4 */
 uint8_t audio_ble_dm_master_state_a[12u]; /* RAM 0x20073fe4 */
 extern uint8_t audio_ble_dm_master_state_b[12u]; /* opencfw U5: now provided by the Cordio unit */

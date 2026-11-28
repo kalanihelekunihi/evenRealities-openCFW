@@ -24,6 +24,13 @@ void *memset(void *dst, int c, size_t n);
 #include "g2c_fuel_gauge_leaves.h"
 
 extern float logf(float x);
+#ifdef FG_PROBE /* difft fgp-probe only: mirrors the harness stub record (addr, float args, return 0) at stock helper call sites */
+extern void hrt_rec(uint32_t v);
+static uint32_t fg_probe_bits(float f) { union { float f; uint32_t u; } x; x.f = f; return x.u; }
+#define FG_PROBE2(addr, a, b) do { hrt_rec(addr); hrt_rec(fg_probe_bits(a)); hrt_rec(fg_probe_bits(b)); hrt_rec(0u); } while (0)
+#else
+#define FG_PROBE2(addr, a, b) do { } while (0)
+#endif
 
 static uint32_t f32_bits(float x)
 {
@@ -1439,7 +1446,9 @@ void nrf_model_process_43a698(float v, float i, float T, float dt,
     uint8_t count = st[0xB4];
     float s16 = i, s17, s18, s19 = dt, s20, s21 = T;
     float s0, s1, s11, s12, s13, s14, s15, s24, s25, s26, s27, s28;
-    int32_t n8, n3, n_ba6c[2], n_bb[2];
+    int32_t n8, n3, n_ba6c[2];
+    /* 2026-11-27: 0x43bb14 writes its counts through r3 = r9 = sp+0x118 (0x43a782, 0x43ab10, 0x43aba0, 0x43ac62),
+     * the same buffer 0x439ce0 fills and 0x43bc58 reads as r1 (0x43abc4); a separate local made 0x43bc58 see stale counts. */
     int32_t idxs[8];
     uint8_t flags[4];
     f32x4 q5v;
@@ -1653,7 +1662,7 @@ L03da:
 
 L0470:
     fg_43bb14((const float *)(uintptr_t)fg_load_u32(sp + 0x64),
-              (int)n8, f150, n_bb, s20);
+              (int)n8, f150, (int32_t *)(sp + 0x118), s20);
     {
         int32_t i0 = fg_vcvt_s32(fg_load_f32(st + 0));
         int32_t i1 = fg_vcvt_s32(fg_load_f32(st + 4));
@@ -1680,7 +1689,7 @@ L0470:
         s0 = fg_vmul(s0, s19);
     }
     fg_43bb14((const float *)(uintptr_t)fg_load_u32(sp + 0x64),
-              (int)n8, f150, n_bb, s0);
+              (int)n8, f150, (int32_t *)(sp + 0x118), s0);
     fg_43bc58(f150, (const int32_t *)(sp + 0x118), (float *)(sp + 0x120), n_ba6c);
     fg_store_u32_at(sp + 0x110, (uint32_t)n_ba6c[0]);
     fg_store_u32_at(sp + 0x114, (uint32_t)n_ba6c[1]);
@@ -1727,7 +1736,7 @@ L05b6:
     s0 = zero;
     s0 = fg_vmul(s19, s0);
     fg_43bb14((const float *)(uintptr_t)fg_load_u32(sp + 0x64),
-              (int)n8, f150, n_bb, s0);
+              (int)n8, f150, (int32_t *)(sp + 0x118), s0);
     fg_43bc58(f150, (const int32_t *)(sp + 0x118),
               (float *)(uintptr_t)fg_load_u32(sp + 0x68), n_ba6c);
     fg_store_u32_at(sp + 0x110, (uint32_t)n_ba6c[0]);
@@ -1867,6 +1876,7 @@ L05b6:
      *         x=model (param start?), y1=model+0x518, y2=model+0x83c) */
     {
         ia = fg_vcvt_s32(fg_load_f32(st + 0xBC));
+        FG_PROBE2(0x43bc84u, fg_state_tab(st, ia), s17);
         s0 = fg_43bc84(fg_state_tab(st, ia), s17,
                        (const float *)mod,
                        (const float *)(mod + 0x518),
@@ -1890,19 +1900,24 @@ L05b6:
     {
         ia = fg_vcvt_s32(fg_load_f32(st + 0xBC));
         q_store(sp + 0x168, q_dup(zero));
+        FG_PROBE2(0x43be18u, fg_state_tab(st, ia), s17);
         s0 = fg_43be18(fg_state_tab(st, ia), s17,
                        (const float *)mod,
                        (const float *)(mod + 0xB60),
                        (const float *)(mod + 0xE84));
         /* 0xa06.. stores into f168-indexed slots, then a reduction + loop
          * writing sl and 43bfac. */
+        /* 2026-11-27, stock 0x43b04a..0x43b0c8: r5 = (int)state[0xBC] (0x43b052), r1 = (int)state[0xB8],
+         * r2 = (int)state[0], r3 = (int)state[4]; stores in order f168[r5-1] = s0, f168[r1-1] = 0.0f
+         * (literal 0x43b3c8), f168[r2-1] = -f1c8[0], f168[r3-1] = -s18. */
+        int32_t id_bc = fg_vcvt_s32(fg_load_f32(st + 0xBC));
+        ia = fg_vcvt_s32(fg_load_f32(st + 0xB8));
         ib = fg_vcvt_s32(fg_load_f32(st + 0));
         ic = fg_vcvt_s32(fg_load_f32(st + 4));
-        ia = fg_vcvt_s32(fg_load_f32(st + 0xB8));
-        fg_store_f32_at(sp + 0x168 + ((uint32_t)(ia - 1) << 2), s0);
-        fg_store_f32_at(sp + 0x168 + ((uint32_t)ib << 2) - 4, zero);
-        fg_store_f32_at(sp + 0x168 + ((uint32_t)ic << 2) - 4, fg_vneg(f1c8[0]));
-        fg_store_f32_at(sp + 0x168 + ((uint32_t)ia << 2) - 4, fg_vneg(s18));
+        fg_store_f32_at(sp + 0x168 + ((uint32_t)(id_bc - 1) << 2), s0);
+        fg_store_f32_at(sp + 0x168 + ((uint32_t)ia << 2) - 4, zero);
+        fg_store_f32_at(sp + 0x168 + ((uint32_t)ib << 2) - 4, fg_vneg(f1c8[0]));
+        fg_store_f32_at(sp + 0x168 + ((uint32_t)ic << 2) - 4, fg_vneg(s18));
     }
 
     /* Reduce f168 and mix with state+8 via vld4, then 43bfac. */
@@ -1940,10 +1955,11 @@ L05b6:
         }
         /* typographic 0xb2e: s15 = w1*b; vfma(w0,a); vfma(w2,c); vfma(w3,d) */
         for (k = 0; k < 4; k++) {
-            float a = fg_load_f32(st + 8 + k);
-            float b = fg_load_f32(st + 8 + 16 + k);
-            float c = fg_load_f32(st + 8 + 32 + k);
-            float d = fg_load_f32(st + 8 + 48 + k);
+            /* stock 0x43b1c6: vldmia r7!,{s12} then [r7,#12]/#28/#44 -> floats k, k+4, k+8, k+12 */
+            float a = fg_load_f32(st + 8 + 4u * k);
+            float b = fg_load_f32(st + 8 + 16 + 4u * k);
+            float c = fg_load_f32(st + 8 + 32 + 4u * k);
+            float d = fg_load_f32(st + 8 + 48 + 4u * k);
             s15 = fg_vmul(w1, b);
             s15 = fg_vfma(s15, w0, a);
             s15 = fg_vfma(s15, w2, c);
@@ -2034,8 +2050,9 @@ L0d4e:
     s15 = fg_state_tab(st, fg_vcvt_s32(fg_load_f32(st + 0xBC)));
     s1 = fg_load_f32(st + 0x90);
     s15 = fg_vsub(s15, s1);
-    /* delayed flags: vcmpe i,0 issued before the sub is used at 0xd74 ble */
-    if (!(s16 <= 0)) {
+    /* delayed flags: vcmpe i,0 issued before the sub is used at 0xd74 ble.
+     * 0x43b40c ble is also taken when s16 is NaN (unordered), so test s16 > 0. */
+    if (s16 > 0) {
         if (s15 > 0)
             fg_store_f32_at(st + 0xBC + ((uint32_t)fg_vcvt_s32(fg_load_f32(st + 0xBC)) << 2), s1);
     }
@@ -2084,9 +2101,11 @@ L0dfe:
     fg_store_u32_at(st + 0x98, 0);
     st[0x94] = 0;
     s0 = s16;
+    /* stock 0x43b4ac/0x43b4ae load s18 = *[sp,#0x88] (fg_aux[0]) before the
+     * beq at 0x43b4b4, so the L0efe -> L0f08 path also stores it at 0xA0..0xA8. */
+    s18 = bits_f32(fg_aux[0]); /* r3 at 0x88 is fg_aux */
     if (fg_43a0f4(s0) == 0)
         goto L0efe;
-    s18 = bits_f32(fg_aux[0]); /* r3 at 0x88 is fg_aux */
     if (s18 != mone)
         goto L0f08;
     goto L0e2c;
@@ -2137,8 +2156,8 @@ L0e86:
     s15 = fg_load_f32(st + 0x98); /* typographic uses the s15 already in the reg at 0xe88 vcmpe s15,0 — that's the value just stored */
     ia = fg_vcvt_s32(fg_load_f32(st + 0xBC));
     s14 = fg_state_tab(st, ia);
-    /* delayed ble on s15 ? 0  (s15 is dt or dt+old) */
-    if (!(s15 <= 0)) {
+    /* delayed ble on s15 ? 0  (s15 is dt or dt+old); stock 0x43b53c ble is taken on NaN too */
+    if (s15 > 0) {
         if (s19 > 0)
             goto L10ae;
     }
@@ -2176,7 +2195,7 @@ L1218:
 
 L109c:
     s15 = fg_load_f32(st + 0x98);
-    if (s15 <= 0)
+    if (!(s15 > 0)) /* stock 0x43b742 ble: taken on NaN */
         goto L0eb2;
 L10ae:
     s13 = fg_load_f32(st + 0x68);
@@ -2193,14 +2212,14 @@ L12a8:
     if (fg_43a0f4(s18) != 0)
         goto L10dc;
     s0 = fg_vabs(fg_vdiv(s18, s20));
-    if (s0 < fg_load_f32(st + 0x6C))
+    if (!(s0 >= fg_load_f32(st + 0x6C))) /* stock 0x43b964 blt: taken on NaN */
         goto L13b8;
     st[0x94] = 1;
     goto L10dc;
 
 L13b8:
     s0 = fg_vabs(fg_vdiv(s20, s18));
-    if (!(s0 < fg_load_f32(st + 0x6C)))
+    if (s0 >= fg_load_f32(st + 0x6C)) /* stock 0x43ba66 bge: not taken on NaN */
         st[0x94] = 1;
     goto L10dc;
 
@@ -2224,9 +2243,11 @@ L12f8:
     s15 = fg_vsub(one, s12);
     s15 = fg_vmul(s15, s11);
     s15 = fg_vfma(s15, s18, s12);
+    /* stock 0x43b9de stores the unclamped value to state+0xA4; only the
+     * state+0x84 copy is clamped at 0 (0x43b9e2 it mi / 0x43b9ec). */
+    fg_store_f32_at(st + 0xA4, s15);
     if (s15 < zero)
         s15 = zero;
-    fg_store_f32_at(st + 0xA4, s15);
     ia = fg_vcvt_s32(fg_load_f32(st + 0xBC));
     fg_store_f32_at(st + 0x84, s15);
     s14 = fg_state_tab(st, ia);
@@ -2262,7 +2283,7 @@ L11fe:
     s15 = fg_load_f32(st + 0x88);
     if (s15 < 0)
         goto L127a;
-    if (s15 <= 0) {
+    if (!(s15 > 0)) { /* stock 0x43b8a6 ble: taken on NaN too */
         s20 = zero;
         goto L11a8;
     }

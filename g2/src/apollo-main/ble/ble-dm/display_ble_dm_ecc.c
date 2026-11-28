@@ -9,7 +9,7 @@ extern void WsfMsgEnq(void *,uint8_t,void *);
 extern void *audio_ble_hci_cmd_alloc_52ae38(uint16_t,uint16_t); /* selected hciCmdAlloc */
 extern void audio_ble_hci_cmd_send(void *); /* selected hciCmdSend */
 
-extern uint32_t audio_ble_dm_ecc_request(uint8_t handler,uint16_t conn,uint8_t event); /* opencfw U5: now provided by the Cordio unit */
+extern uint32_t audio_ble_dm_ecc_request(uint8_t handler,uint16_t conn,uint8_t event); /* 0x53673e (bl 0x5348f6); opencfw U5: provided by the Cordio unit */
 void DmSecGenerateEccKeyReq(void) {
     (void)audio_ble_dm_ecc_request(audio_ble_dm_handler_state[0x0cu],0u,0x41u);
 }

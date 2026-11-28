@@ -6,10 +6,11 @@
 extern unsigned char g2ref_g2_lc3_encoder_codec_left[] __asm__("g2_lc3_encoder_codec_left");
 extern unsigned char g2ref_g2_lc3_encoder_codec_right[] __asm__("g2_lc3_encoder_codec_right");
 extern unsigned char g2ref_g2_lc3_encoder_pdm[] __asm__("g2_lc3_encoder_pdm");
-extern void audio_codec_control(uint32_t),audio_pdm_control(uint32_t);
+extern void audio_codec_control(uint32_t); /* 0x53ca10 (bl 0x58f74e) */
+extern void audio_pdm_control(uint32_t); /* 0x53ca32 (bl 0x58f80a) */
 extern int32_t audio_unregister(uint32_t,uint32_t);
 extern int32_t audio_file_close(void*);
-extern void audio_encoder_setup(void*);
+extern void audio_encoder_setup(void*); /* 0x57a926 (bl 0x58f7a2) */
 extern uint8_t g2_audio_recording_rows_20073c08[]; /* stock 0x20073c08 (pool 0x57b40c), audio_data.c */
 /* Stock 0x0057B312 (service_audio_recording_stop) */
 void audio_recording_stop_selected(uint32_t mode){

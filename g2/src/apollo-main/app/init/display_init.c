@@ -2,9 +2,9 @@
  * The display object allocator/driver body 0x473782 remains a real child. */
 #include <stdint.h>
 
-extern void *audio_uart_display_lock; /* *DAT_0047390c */
-extern const char *audio_uart_display_source_path; /* DAT_004738f0 */
-extern const char audio_uart_display_lock_function[]; /* PTR_s_display_buffer_lock_init_00473924 */
+extern void *audio_uart_display_lock; /* 0x200746bc (pool 0x47390c) */
+extern const char *audio_uart_display_source_path; /* 0x4738f0 */
+extern const char audio_uart_display_lock_function[]; /* 0x76c514 (pool 0x473924) */
 extern void *audio_queue_create_dynamic(uint32_t,uint32_t,uint32_t); /* selected 0x441636 */
 extern uint32_t audio_uart_queue_send(void *,const void *,uint32_t,uint32_t); /* 0x4417ee */
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,...); /* 0x44d25c */

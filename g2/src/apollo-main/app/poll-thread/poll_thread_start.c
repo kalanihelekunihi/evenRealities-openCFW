@@ -4,7 +4,7 @@
 extern void *audio_uart_mutex_new(const void *);
 extern int32_t audio_uart_mutex_delete(void *); /* osMutexDelete 0x44986e */
 extern void *audio_queue_new(uint32_t,uint32_t,const void *);
-extern int32_t audio_queue_delete(void *);
+extern int32_t audio_queue_delete(void *); /* 0x449bec: bl at 0x4915fa (count==0 path), before mutex_delete 0x44986e at 0x491604 */
 extern void *audio_thread_new(void (*)(void *),void *,const void *);
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t);
 extern int32_t g2_audio_dump_snprintf(char *,uint32_t,const char *,...); /* 0x44b728 */

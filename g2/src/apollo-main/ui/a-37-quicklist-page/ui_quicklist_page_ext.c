@@ -144,7 +144,7 @@ extern int32_t page_state_sync_quicklist_expanded_5001d2(uint32_t count, const u
 extern void *ui_common_api_fn_00509c1c(void);       /* fifo create */
 extern void ui_common_api_fn_00509c96(void *fifo);  /* fifo destroy */
 
-void quicklist_page_clean_4fb1a4(void *obj, uint8_t stop_loading);
+void quicklist_page_clean_4fb1a4(void *obj, uint32_t stop_loading);
 
 static const char tag[] = "quicklist.page"; /* ROM 0x789e40 */
 static const char src[] =
@@ -785,9 +785,10 @@ int32_t quicklist_widget_deinit_4fb08c(void)
     return 0;
 }
 
-void quicklist_page_clean_4fb1a4(void *obj, uint8_t stop_loading)
+/* Stock narrows stop_loading itself (uxtb r1 at 0x4fb1a8), so take a full word. */
+void quicklist_page_clean_4fb1a4(void *obj, uint32_t stop_loading)
 {
-    if (stop_loading == 1u)
+    if ((uint8_t)stop_loading == 1u)
         quicklist_loading_anim_destroy_4f8298();
     if (obj != NULL)
         audio_uart_page_44d878(obj);

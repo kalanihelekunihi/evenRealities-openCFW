@@ -2,7 +2,7 @@
  * Stock literal 0x473908 is Thumb pointer 0x4736f5. */
 #include <stdint.h>
 
-extern void *audio_uart_display_surface;
+extern void *audio_uart_display_surface; /* 0x200746b4 (pool 0x4738fc) */
 extern void *audio_uart_display_area_copy_439c04(void *, const void *, uint32_t);
 extern int32_t audio_uart_display_area_x_44fb4e(void *);
 extern int32_t audio_uart_display_area_y_44fb9a(void *);

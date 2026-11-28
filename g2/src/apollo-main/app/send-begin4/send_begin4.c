@@ -12,13 +12,19 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
-extern const char audio_uart_begin4_module[],audio_uart_begin4_source[],
-                  audio_uart_begin4_function[];
-extern const char audio_uart_begin_e_null[],audio_uart_begin_c_null[];
-extern const char audio_uart_begin_e_event[],audio_uart_begin_c_event[];
-extern const char audio_uart_begin_e_userdata[],audio_uart_begin_c_userdata[];
-extern const char audio_uart_begin_e_submit[],audio_uart_begin_c_submit[];
-extern const char audio_uart_begin4_e_received[],audio_uart_begin4_c_received[];
+extern const char audio_uart_begin4_module[]; /* 0x77c07c */
+extern const char audio_uart_begin4_source[]; /* 0x705fb8 */
+extern const char audio_uart_begin4_function[]; /* 0x783c44 */
+extern const char audio_uart_begin_e_null[]; /* 0x7440f4 */
+extern const char audio_uart_begin_c_null[]; /* 0x706370 */
+extern const char audio_uart_begin_e_event[]; /* 0x783be0 */
+extern const char audio_uart_begin_c_event[]; /* 0x743f94 */
+extern const char audio_uart_begin_e_userdata[]; /* 0x783c58 */
+extern const char audio_uart_begin_c_userdata[]; /* 0x74ecf4 */
+extern const char audio_uart_begin_e_submit[]; /* 0x783c6c */
+extern const char audio_uart_begin_c_submit[]; /* 0x744120 */
+extern const char audio_uart_begin4_e_received[]; /* 0x7726f8 */
+extern const char audio_uart_begin4_c_received[]; /* 0x72e1b8 */
 
 static uint32_t word(const void *p,uint32_t offset) {
     return *(const uint32_t *)(const void *)((const uint8_t *)p+offset);

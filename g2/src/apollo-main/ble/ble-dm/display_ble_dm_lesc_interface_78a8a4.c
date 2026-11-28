@@ -6,7 +6,7 @@ extern void audio_ble_dm_empty_reset_4d29be(void);
 extern void audio_ble_dm_empty_handler_4d29c0(void *);
 extern uint8_t audio_ble_dm_handler_state[]; /* native dmCb 0x20073b78 */
 extern void WsfBufFree(void *);
-extern void Calc128Cpy(void *, const void *);
+extern void Calc128Cpy(void *, const void *); /* 0x542a44 (bls 0x5348cc, 0x5348d6) */
 
 uint8_t *audio_ble_dm_lesc_oob_rand;
 

@@ -4,7 +4,7 @@
 extern uint8_t audio_terminal_ui_state_base[0x2a0];
 extern uint8_t audio_terminal_output_style_20003f80[];
 extern uint32_t audio_terminal_counter_b_get_5973dc(void);
-extern uint32_t audio_td_record_status_for_session(uint32_t);
+extern uint32_t audio_td_record_status_for_session(uint32_t); /* 0x5973e4: stock bl at 0x5e6094 */
 extern void audio_terminal_ui_stop_service_c_5ebbc6(void);
 extern void audio_td_session_struct_clear(void);
 extern void audio_uart_page_43dfa4(void *,uint32_t);

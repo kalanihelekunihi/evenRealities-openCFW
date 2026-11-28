@@ -4,11 +4,11 @@
 extern uint8_t audio_ble_subsystem_link_state_200719c8[];
 extern const uint8_t *audio_ble_slave_profile_slot; /* native pointer cell 0x20074350 */
 extern int ble_ota_mode_get(void);
-extern uint8_t appSlaveConnectableAdv(uint8_t count,const uint8_t *handles);
-extern uint8_t appNumConns(uint8_t role);
+extern uint8_t appSlaveConnectableAdv(uint8_t count,const uint8_t *handles); /* 0x4b32e2: bl 0x4b430a */
+extern uint8_t appNumConns(uint8_t role); /* 0x4bacf0: bl 0x4b4312 */
 extern void DmAdvSetInterval(uint8_t handle,uint16_t minimum,uint16_t maximum);
 extern void DmAdvConfig(uint8_t handle,uint8_t type,uint8_t peer_type,const uint8_t *peer);
-extern void appSetAdvScanData(uint8_t handle,uint8_t mode);
+extern void appSetAdvScanData(uint8_t handle,uint8_t mode); /* 0x4b3514: bl 0x4b43ac */
 extern void DmAdvStart(uint8_t count,const uint8_t *handles,const uint16_t *duration,
                        const uint8_t *maximum_events);
 

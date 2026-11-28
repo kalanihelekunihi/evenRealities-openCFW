@@ -78,7 +78,7 @@ filled from the next best source for the same address.
 
 | Payload | Rows | Named | Proven | Strong | Inferred | Unverified | Unnamed / placeholder | Conflict addresses |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| apollo_main | 8,844 | 3,323 | 679 | 1,334 | 1,256 | 54 | 5,521 | 0 |
+| apollo_main | 8,864 | 3,776 | 681 | 1,709 | 1,326 | 60 | 5,088 | 0 |
 | bootloader | 292 | 292 | 0 | 62 | 230 | 0 | 0 | 106 |
 | ble_em9305 | 1,835 | 1,695 | 1,444 | 206 | 12 | 33 | 140 | 48 |
 | codec | 778 | 778 | 0 | 98 | 676 | 4 | 0 | 59 |

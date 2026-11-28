@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 extern uint8_t audio_terminal_ui_mode; /* native RAM 0x2006e345 */
-extern uint32_t audio_td_ring_write(const void *);
+extern uint32_t audio_td_ring_write(const void *); /* 0x5976d8: bl 0x5e8f84 */
 extern const uint8_t *audio_td_state_ptr(void);
 extern void audio_td_notify_state_clear(void);
 extern uint32_t audio_terminal_request_display(uint8_t,uint32_t);

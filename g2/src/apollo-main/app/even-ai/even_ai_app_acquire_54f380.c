@@ -9,7 +9,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 extern void audio_app_first_hardware_prepare_57a926(const void *);
 extern void audio_app_codec_enable_53ca32(uint32_t);
 extern void audio_app_stream_enable_53ca10(uint32_t);
-extern uint8_t g2_audio_first_hardware_context_20108948;
+extern uint8_t g2_audio_first_hardware_context_20108948[]; /* RAM 0x20108948 LC3 encoder record */
 
 /* Eight stock byte slots begin at 0x20074180; final placement remains gated. */
 uint8_t g2_audio_app_acquired[8];
@@ -67,7 +67,7 @@ uint32_t audio_even_ai_app_acquire_54f380(uint32_t app, uint32_t unused2,
                                     acquired_short, app,
                                     audio_even_ai_app_count_54f364());
     if (audio_even_ai_app_count_54f364() == 1u) {
-        audio_app_first_hardware_prepare_57a926(&g2_audio_first_hardware_context_20108948);
+        audio_app_first_hardware_prepare_57a926(g2_audio_first_hardware_context_20108948);
         audio_app_codec_enable_53ca32(1u);
         audio_app_stream_enable_53ca10(1u);
         if (audio_log_flags() & 2u)

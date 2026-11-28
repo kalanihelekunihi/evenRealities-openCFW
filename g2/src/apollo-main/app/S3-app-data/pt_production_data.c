@@ -66,10 +66,21 @@ volatile uint32_t g2_production_codec_mic_state; /* RAM 0x20074890 */
 /* RAM 0x20004557 (.data): 55. */
 uint8_t g2_production_sync_recv_data = 0x55u;
 /* RAM 0x20106a7c / 0x201074c0 / 0x20107f04 (SSRAM): LC3 encoder records
- * (0x1c-byte header + encoder memory), stride 0xa44 each. */
-__attribute__((aligned(4))) uint8_t g2_lc3_encoder_codec_left[0xa44];
-__attribute__((aligned(4))) uint8_t g2_lc3_encoder_codec_right[0xa44];
-__attribute__((aligned(4))) uint8_t g2_lc3_encoder_pdm[0xa44];
+ * (0x1c-byte header + encoder memory), stride 0xa44 each.  Stock .data init
+ * (.waves/init_20080000.bin) seeds each header: pcm_format 0, dt_us 10000,
+ * sr_hz 16000, channels, channel, bitrate 32000; memory after +0x1c is zero.
+ * Nothing writes dt_us/sr_hz at runtime, so audio_app_first_hardware_prepare
+ * (stock 0x57a926) depends on these values for lc3_setup_encoder. */
+#define G2_LC3_RECORD_INIT(ch, sel)                                          \
+    { [0x04] = 0x10u, [0x05] = 0x27u, [0x08] = 0x80u, [0x09] = 0x3eu,        \
+      [0x0c] = (ch), [0x10] = (sel), [0x15] = 0x7du }
+__attribute__((aligned(4))) uint8_t g2_lc3_encoder_codec_left[0xa44] = G2_LC3_RECORD_INIT(2u, 0u);
+__attribute__((aligned(4))) uint8_t g2_lc3_encoder_codec_right[0xa44] = G2_LC3_RECORD_INIT(2u, 1u);
+__attribute__((aligned(4))) uint8_t g2_lc3_encoder_pdm[0xa44] = G2_LC3_RECORD_INIT(1u, 0u);
+/* RAM 0x20108948: fourth record of the same 0xa44 stride (Even AI capture).
+ * Previously defined as 0x20 bytes in audio_app_setup_children, which let
+ * lc3_setup_encoder write its encoder memory past the end of the object. */
+__attribute__((aligned(4))) uint8_t g2_audio_first_hardware_context_20108948[0xa44] = G2_LC3_RECORD_INIT(1u, 0u);
 
 /* ---- p-02-aging-test ---------------------------------------------------- */
 

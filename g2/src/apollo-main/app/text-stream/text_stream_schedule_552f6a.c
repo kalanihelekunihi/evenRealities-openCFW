@@ -1,14 +1,14 @@
 /* Stock text-stream completion and timer scheduling, 0x552f6a. */
 #include <stdint.h>
 
-extern char *strcpy(char *, const char *);
+extern char *strcpy(char *, const char *); /* 0x48d540: bl 0x552f96 */
 extern uint32_t audio_text_stream_buffer_create_553338(void *, void **, uint32_t *, uint32_t);
 extern int32_t audio_file_mutex_acquire(void *, uint32_t);
 extern int32_t audio_file_mutex_release(void *);
 extern void *audio_uart_timer_new(void (*)(void *), uint32_t, void *, const void *);
 extern int32_t audio_timer_stop(void *);
 extern int32_t audio_timer_start(void *, uint32_t);
-extern int32_t audio_timer_delete(void *);
+extern int32_t audio_timer_delete(void *); /* 0x44953e: bl 0x553040 */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);

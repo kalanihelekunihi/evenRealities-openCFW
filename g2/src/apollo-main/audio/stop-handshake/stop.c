@@ -14,8 +14,10 @@ extern unsigned char g2ref_g2_input_thread_desc[] __asm__("g2_input_thread_desc"
 extern unsigned char g2ref_g2_notif_thread_context[] __asm__("g2_notif_thread_context"); /* Fix 45: stock owner (owner.py) */
 extern unsigned char g2ref_audio_uart_thread_manager_state[] __asm__("audio_uart_thread_manager_state");
 extern unsigned char g2ref_g2_audio_dispatch_state[] __asm__("g2_audio_dispatch_state");
-extern uint32_t audio_flags_set(void*,uint32_t);
-extern void audio_ack_index(uint32_t),audio_queue_delete_peer(void*),audio_delay(uint32_t);
+extern uint32_t audio_flags_set(void*,uint32_t); /* 0x449238 (bl 0x4c96ca) */
+extern void audio_ack_index(uint32_t); /* 0x4c9c3c */
+extern void audio_queue_delete_peer(void*);
+extern void audio_delay(uint32_t);
 extern uint32_t audio_event_wait(void*,uint32_t,uint32_t,uint32_t);
 /* Stock 0x004C96B6 (thread_manager_stop_fanout) */
 uint32_t audio_stop_fanout(uint32_t reason){
