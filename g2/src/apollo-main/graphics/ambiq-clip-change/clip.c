@@ -30,7 +30,8 @@ void audio_uart_ambiq_clip_change_4b077e(uint32_t unit,
     if (unit == 0u) unit = audio_uart_ambiq_default_unit_4c791a();
     const int32_t *const previous =
         (const int32_t *)(uintptr_t)(unit + 0x74u);
-    if (force != 0u || clip[0] != previous[0] || clip[1] != previous[1] ||
+    /* stock 0x4b0790: uxtb r6 - force is a bool byte, upper bits ignored */
+    if ((force & 0xffu) != 0u || clip[0] != previous[0] || clip[1] != previous[1] ||
         clip[2] != previous[2] || clip[3] != previous[3]) {
         audio_uart_ambiq_scissor_4b1488(
             clip[0], clip[1], clip[2] - clip[0] + 1,

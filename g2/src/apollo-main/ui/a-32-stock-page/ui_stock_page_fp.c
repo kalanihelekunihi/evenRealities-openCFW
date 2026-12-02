@@ -97,8 +97,7 @@ int32_t stock_format_placeholder_4ecec4(char *buffer, size_t buffer_size)
 }
 
 /* A price of exactly 0 means "no quote" and prints "-". */
-__attribute__((pcs("aapcs-vfp"))) int32_t stock_format_price_4ecee8(char *buffer, size_t buffer_size,
-                                                                    double price)
+__attribute__((pcs("aapcs-vfp"))) int32_t stock_format_price_4ecee8(char *buffer, size_t buffer_size, double price)
 {
     if (!is_stock_format_buffer_valid_4ece5c(buffer, buffer_size))
         return -1;
@@ -107,8 +106,7 @@ __attribute__((pcs("aapcs-vfp"))) int32_t stock_format_price_4ecee8(char *buffer
     return g2_audio_dump_snprintf(buffer, (uint32_t)buffer_size, fmt_price, price);
 }
 
-__attribute__((pcs("aapcs-vfp"))) int32_t stock_format_change_percent_4ecf3c(char *buffer, size_t buffer_size,
-                                                                             double price, double change_percent)
+__attribute__((pcs("aapcs-vfp"))) int32_t stock_format_change_percent_4ecf3c(char *buffer, size_t buffer_size, double price, double change_percent)
 {
     if (!is_stock_format_buffer_valid_4ece5c(buffer, buffer_size))
         return -1;

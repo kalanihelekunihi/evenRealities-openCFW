@@ -29,7 +29,8 @@ uint32_t fg_aux[16] = {
 uint32_t fg_iar_err[8];
 
 /* Model state: 0xE8 bytes, TTE at +0x84, model pointer at +0xE0, magic at +0xE4. */
-static uint8_t model_state[0xE8];
+/* Stock RAM 0x20070ce0 (first arg of nrf_model_tte_params 0x58eab0) */
+uint8_t fg_model_state[0xE8];
 static uint8_t ext_block[0x14]; /* charge_state, vbus, factors, limits */
 
 #define EXT_CHARGE_STATE  ((uint8_t *)ext_block)[0]
@@ -98,14 +99,14 @@ int nrf_fuel_gauge_init(const struct nrf_fuel_gauge_init_parameters *parameters,
 
     if (parameters->state != 0) {
         if (!valid_saved_state(parameters->state)) return -22;
-        __builtin_memcpy(model_state, parameters->state, 0xE8);
+        __builtin_memcpy(fg_model_state, parameters->state, 0xE8);
         return 0;
     }
 
-    __builtin_memset(model_state, 0, sizeof model_state);
+    __builtin_memset(fg_model_state, 0, sizeof fg_model_state);
     uint8_t opt[0x70];
     __builtin_memcpy(opt, fg_default_opt, 0x6C);
-    __builtin_memcpy(model_state + 0xE0, &parameters->model, 4);
+    __builtin_memcpy(fg_model_state + 0xE0, &parameters->model, 4);
     if (parameters->opt_params != 0) {
         const struct nrf_fuel_gauge_config_parameters *o = parameters->opt_params;
         /* Stock copies a subset of fields onto the default opt image. */
@@ -137,9 +138,9 @@ int nrf_fuel_gauge_init(const struct nrf_fuel_gauge_init_parameters *parameters,
 
     float adj = 0.0f;
     nrf_model_init_43a1b0(parameters->v0, parameters->i0, parameters->t0,
-                          opt, parameters->model, model_state, &adj);
+                          opt, parameters->model, fg_model_state, &adj);
     if (adjusted_voltage) *adjusted_voltage = adj;
-    set_saved_magic(model_state);
+    set_saved_magic(fg_model_state);
     return 0;
 }
 
@@ -225,36 +226,35 @@ float nrf_fuel_gauge_process(float voltage, float current, float temperature,
         pair[0] = bits_float(fg_aux[2]); /* 0x20004518 */
         pair[1] = bits_float(fg_aux[4]); /* 0x20004520 */
     }
-    nrf_model_tte_params_58eab0(model_state, pair);
+    nrf_model_tte_params_58eab0(fg_model_state, pair);
 
     uint8_t opt[0x70];
+    /* Stock 0x55f8ae/0x55f950: init and process share one r3 scratch (sp+36).
+     * Stock leaves it (and the soc word at sp+32) unset; the cores write them. */
+    float scratch_out;
     if (EXT_CHARGE_STATE == NRF_FUEL_GAUGE_CHARGE_STATE_COMPLETE) {
         __builtin_memcpy(opt, fg_default_opt, 0x6C);
-        /* Preserve a window of model state, memset 0xE0, re-init. */
-        uint8_t saved[0x28];
-        __builtin_memcpy(saved, model_state + 0x54, 0x20);
-        __builtin_memcpy(saved + 0x20, model_state + 0x74, 4);
+        /* Stock 0x55f926..0x55f93e: state+0x54..0x77 (two 16-byte vector
+         * loads and one word) land at sp+120/136/152, i.e. opt+0x48..0x6b,
+         * overwriting the tail of the default options before init. */
+        __builtin_memcpy(opt + 0x48, fg_model_state + 0x54, 0x20);
+        __builtin_memcpy(opt + 0x68, fg_model_state + 0x74, 4);
         void *modelptr;
-        __builtin_memcpy(&modelptr, model_state + 0xE0, 4);
-        __builtin_memset(model_state, 0, 0xE0);
-        /* The stock path kept 0x54..0x74 on its stack and then called init;
-         * it did not write those bytes back first. The init function
-         * rebuilds the state. */
-        float adj = 0.0f;
-        nrf_model_init_43a1b0(voltage, i_corr, temperature, opt, modelptr, model_state, &adj);
-        (void)saved;
+        __builtin_memcpy(&modelptr, fg_model_state + 0xE0, 4);
+        __builtin_memset(fg_model_state, 0, 0xE0);
+        nrf_model_init_43a1b0(voltage, i_corr, temperature, opt, modelptr, fg_model_state, &scratch_out);
         EXT_CHARGE_STATE = 0;
-        __builtin_memcpy(model_state + 0xE0, &modelptr, 4);
+        __builtin_memcpy(fg_model_state + 0xE0, &modelptr, 4);
     }
 
-    float soc_frac = 0.0f;
-    uint8_t scratch[8];
-    /* 5th argument is also the first core-output window (yhat, r0, ?, T). */
-    __builtin_memset(opt, 0, sizeof opt);
+    float soc_frac;
+    /* 5th argument is also the first core-output window (yhat, r0, ?, T).
+     * Stock 0x55f8a8..0x55f8ca passes sp+48 as-is: after the COMPLETE path it
+     * still holds the default options copied for init, so do not clear it. */
     void *modelptr;
-    __builtin_memcpy(&modelptr, model_state + 0xE0, 4);
+    __builtin_memcpy(&modelptr, fg_model_state + 0xE0, 4);
     nrf_model_process_43a698(voltage, i_corr, temperature, seconds,
-                               model_state, modelptr, &soc_frac, scratch, opt);
+                               fg_model_state, modelptr, &soc_frac, &scratch_out, opt);
     float soc = soc_frac * 100.0f;
     if (state != 0) {
         /* Stock copies four floats from the process scratch window and soc_raw. */
@@ -284,7 +284,7 @@ float nrf_fuel_gauge_process(float voltage, float current, float temperature,
 
 float nrf_fuel_gauge_tte_get(void)
 {
-    return nrf_model_tte_cached_58eabc((const struct nrf_model_state_tte_view *)model_state);
+    return nrf_model_tte_cached_58eabc((const struct nrf_model_state_tte_view *)fg_model_state);
 }
 
 float nrf_fuel_gauge_ttf_get(void)
@@ -298,13 +298,13 @@ float nrf_fuel_gauge_ttf_get(void)
     if (cs <= 1u) return __builtin_nanf("");
     if (cs == 4u) {
         void *modelptr;
-        __builtin_memcpy(&modelptr, model_state + 0xE0, 4);
-        return nrf_model_ttf_58eac4(model_state, 0, modelptr, term);
+        __builtin_memcpy(&modelptr, fg_model_state + 0xE0, 4);
+        return nrf_model_ttf_58eac4(fg_model_state, 0, modelptr, term);
     }
     if (cs == 2u || cs == 3u) {
         void *modelptr;
-        __builtin_memcpy(&modelptr, model_state + 0xE0, 4);
-        return nrf_model_ttf_58eac4(model_state, 1, modelptr, term);
+        __builtin_memcpy(&modelptr, fg_model_state + 0xE0, 4);
+        return nrf_model_ttf_58eac4(fg_model_state, 1, modelptr, term);
     }
     return __builtin_nanf("");
 }

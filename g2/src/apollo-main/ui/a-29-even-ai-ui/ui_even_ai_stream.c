@@ -57,7 +57,7 @@ extern void audio_even_ai_state_lock_4e1fa6(void);
 extern void audio_even_ai_state_unlock_4e1fbe(void);
 extern uint8_t audio_uart_device_role_get(void);                          /* 0x45a568 */
 extern void service_even_ai_fn_00498310(uint8_t value);
-extern uint32_t audio_even_ai_common_timer_start_4e2e62(uint32_t duration); /* even_ai_common_timer_mgr_start */
+extern void audio_even_ai_common_timer_start_4e2e62(uint32_t duration); /* even_ai_common_timer_mgr_start */
 extern void audio_uart_master_display_refresh(uint32_t app, const void *payload,
                                               uint16_t length, uint32_t extra); /* 0x464bb2 sync send */
 extern void audio_system_alert_close_464c36(uint32_t app, uint32_t payload, uint32_t len,

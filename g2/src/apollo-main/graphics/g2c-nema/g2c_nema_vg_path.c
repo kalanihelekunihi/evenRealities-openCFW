@@ -108,7 +108,7 @@ extern void audio_uart_ambiq_image_alpha_513e2e(uint alpha);
 extern uint audio_uart_nema_reg_read_51403c(uint offset);
 extern void audio_uart_nema_buffer_create_514070(uint out,uint id,uint size);
 extern uint audio_uart_nema_node_allocate_51416c(uint size);
-extern int audio_uart_nema_cl_node_release_514178(void *node); /* Proven: returns 0 after pool_free (0x514178) */
+extern void audio_uart_nema_cl_node_release_514178(void *node); /* 0x514178: void; pop {r0,pc} returns the caller r7 slot, not a result */
 extern void audio_uart_nema_cl_rewind_514384(uint cell);
 extern void audio_uart_nema_cl_unbind_5144ba(void);
 extern uint audio_uart_nema_cl_get_bound_5144fa(void);
@@ -11853,7 +11853,8 @@ uint g2c_nema_vg_path_bounds_5639e8(float a,float b,float c,float d)
       fVar29 = (float)VectorUnsignedToFloat(*(int *)(iVar9 + 0x2f8),G2C_FPSCR_RMODE_RN) /* vcvt.f32.u32 @0x563e1a; RMode RN, see G2C_FPSCR_RMODE_RN */;
       uVar15 = -(uint)(*(char *)(iVar9 + 0x2e8) == '\0') >> 0x1f;
     }
-    if (0.0f <= fVar22 - fVar29) {
+    /* Stock 0x563a74 vsub s0,s16,s22 / vcmp #0 / bpl 0x563ab6: taken when >= 0 or unordered. */
+    if (!(fVar22 - fVar29 < 0.0f)) {
       uVar12 = 1;
       uVar11 = *(int *)(iVar9 + 0x2fc) + 1;
       if (uVar11 < *(uint *)(iVar9 + 0x2f0)) {
@@ -11864,7 +11865,10 @@ uint g2c_nema_vg_path_bounds_5639e8(float a,float b,float c,float d)
       }
     }
     else {
-      fVar23 = (float)VectorFloatToUnsigned(fVar29 - fVar22,3);
+      /* Stock 0x563a82 vsub s0,s22,s16 / 0x563a86 vcvt.u32.f32 s0 / 0x563a90 vstr s0,[r6,#20]: the
+       * dash remainder is stored to ctx+0x2f8 as raw u32 bits (re-read as int, vcvt.f32.u32 @0x563e1a),
+       * not as a float value. */
+      fVar23 = g2c_bits_to_float(VectorFloatToUnsigned(fVar29 - fVar22,3));
       uVar12 = 0;
       fVar29 = fVar22;
     }
@@ -11946,8 +11950,13 @@ uint g2c_nema_vg_path_bounds_5639e8(float a,float b,float c,float d)
           fVar26 = fVar29 - a;
           fVar25 = fVar24 - b;
           fVar23 = audio_uart_float_sqrt_4397a8(fVar26 * fVar26 + fVar25 * fVar25);
-          fVar25 = *(float *)(iVar10 + 0x130) * 0.5f * fVar25 * (1.0f / fVar23);
-          fVar23 = *(float *)(iVar10 + 0x134) * 0.5f * fVar26 * (1.0f / fVar23);
+          /* Stock 0x563c60 vdiv s0=1/len, 0x563c6c/0x563c7c scale dx,dy by it first, then 0x563c88/0x563c8c
+           * multiply by ([0x130]*0.5) and ([0x134]*0.5): (w*0.5)*(d*inv), not ((w*0.5)*d)*inv. */
+          {
+            float inv_len = 1.0f / fVar23;
+            fVar25 = (*(float *)(iVar10 + 0x130) * 0.5f) * (fVar25 * inv_len);
+            fVar23 = (*(float *)(iVar10 + 0x134) * 0.5f) * (fVar26 * inv_len);
+          }
           *(float *)(iVar10 + 0x308) = a - fVar25;
           *(float *)(iVar10 + 0x30c) = fVar23 + b;
           *(float *)(iVar10 + 0x310) = fVar29 - fVar25;

@@ -250,7 +250,7 @@ int32_t cli_cmd_gpio_58402a(char *write_buffer, size_t write_buffer_len, const c
         audio_ble_hci_boot_log_4733ee(s_gpio_bad_level);
         return 0;
     }
-    (void)aeabi_memset_43c0e4(&row, sizeof(row), 0);
+    row = (g2_gpio_row_t){0}; /* stock 0x584080: inline stmia zero of the 12-byte row, no memset call */
     row.pin = pin;
     row.mode = G2_GPIO_MODE_OUTPUT;
     row.level = level;

@@ -5,7 +5,7 @@
 
 extern uint64_t audio_ble_radio_exchange_52e612(void *,const void *,uint32_t,
                                                  void *,uint32_t *);
-extern uint32_t codec_crc32(const uint8_t *,uint32_t,const uint32_t *);
+extern uint32_t audio_ble_radio_crc_local_4d34f8(const void *,uint32_t,const uint32_t *);
 
 static uint32_t exchange(void *context,const uint8_t *command,uint32_t length,
                          uint8_t *response) {
@@ -42,7 +42,8 @@ uint32_t audio_ble_radio_recover_commit_52efec(void *context,const uint8_t *mode
     command[0]=1u;command[1]=3u;command[2]=0xfdu;command[3]=0x14u;
     command[4]=0x80u;command[5]=0x5cu;command[6]=0x40u;
     command[8]=2u;
-    uint32_t checksum=codec_crc32(mode,8u,0);
+    /* stock 0x52f00e: bl 0x4d34f8 (unit-local CRC32 copy), not codec_crc32 0x4d34c4 */
+    uint32_t checksum=audio_ble_radio_crc_local_4d34f8(mode,8u,0);
     __builtin_memcpy(command+12u,&checksum,4u);
     __builtin_memcpy(command+16u,mode,8u);
     uint8_t response[16];

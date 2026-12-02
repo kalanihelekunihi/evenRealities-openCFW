@@ -37,7 +37,8 @@ void audio_terminal_row_bind_5ea564(uint32_t parent, uint32_t item, uint32_t ind
         audio_lv_style_font_44143e(label, audio_uart_ring_primary_head_cell, 0u);
         audio_lv_style_spacing_44144c(label, (uint32_t)audio_terminal_item_spacing_5ea2c2(), 0u);
     }
-    uint32_t colored = audio_terminal_row_color_5ea2f2(item);
+    /* bool result: stock tests only the low byte (uxtb at 0x5ea5e2 and 0x5ea654). */
+    uint8_t colored = (uint8_t)audio_terminal_row_color_5ea2f2(item);
     audio_lv_label_text_49942e(label, item + 2u);
     uint32_t rgb = colored != 0u ? 0x00333333u : 0x00ffffffu;
     audio_lv_style_color_44140e(label, audio_lv_color_44104c(rgb), 0u);

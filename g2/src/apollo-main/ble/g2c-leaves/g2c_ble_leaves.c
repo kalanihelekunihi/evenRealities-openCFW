@@ -45,7 +45,8 @@ __typeof__(app_db_paired_count_47a676) audio_ble_pair_count
 
 /* Stock 0x00532e7c AppDiscRegister: stores the callback at RAM 0x20074348. */
 extern uintptr_t audio_ble_service_dispatch_20074348;
-void app_disc_register_532e7c(void (*cback)(uint8_t, uint8_t))
+typedef void (*app_disc_cback_t)(uint8_t, uint8_t); /* upstream appDiscCback_t */
+void app_disc_register_532e7c(app_disc_cback_t cback)
 {
     audio_ble_service_dispatch_20074348 = (uintptr_t)cback;
 }

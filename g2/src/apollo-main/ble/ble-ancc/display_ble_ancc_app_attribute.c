@@ -11,23 +11,24 @@ static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\
 static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 
 /* Stock 0x4BEBC4 (AncsGetAppAttribute): command byte, NUL-terminated app ID
- * and a trailing zero attribute ID in a 64-byte stack frame, sent with
- * AttcWriteReq (which copies it). For an ID of 62 or more characters the stock
- * skipped the copy but still stored the trailing zero at packet[length+1] and
- * sent length+2 bytes, overrunning the 64-byte frame into its saved registers;
- * that case is not reproduced and sends nothing. */
+ * and a trailing zero attribute ID, sent with AttcWriteReq (which copies it).
+ * Stock uses a 64-byte stack frame (0x4bebc6); for an ID length (u8, counting
+ * the NUL) of 63 or more it skips the copy (0x4bebe8 bge) but still stores
+ * the trailing zero at packet[length+1] (0x4bec04) and sends length+2 bytes
+ * (0x4bec0a). The same control flow is kept here, with a frame large enough
+ * for any u8 length so the store stays in bounds. */
 void audio_ble_ancc_get_app_attribute_4bebc4(uint32_t handle_list,const char *app_id){
     const uint8_t *handles=(const uint8_t *)(uintptr_t)handle_list;
-    uint8_t packet[64];
+    uint8_t packet[258];
     uint16_t control=rd16(handles+4u);
     if(control==0u)return;
     uint8_t length=0u;
-    do {length=(uint8_t)(length+1u);} while(app_id[(uint8_t)(length-1u)]!='\0');
-    if(length>=63u)return;
     packet[0]=1u;
-    (void)audio_queue_copy_bytes(packet+1u,app_id,length);
+    do {length=(uint8_t)(length+1u);} while(app_id[(uint8_t)(length-1u)]!='\0');
+    if(length<63u)
+        (void)audio_queue_copy_bytes(packet+1u,app_id,length);
     packet[(uint32_t)length+1u]=0u;
-    audio_ble_attc_write_request(audio_ble_ancc_state[0],control,(uint16_t)length+2u,packet);
+    audio_ble_attc_write_request(audio_ble_ancc_state[0],rd16(handles+4u),(uint16_t)(length+2u),packet);
 }
 
 uint32_t audio_ble_ancc_rx_sync_callback_4bed0e(uint32_t status){

@@ -69,16 +69,16 @@ extern const char *g2_onboarding_weekday_keys[];       /* RAM 0x20004294 (.data)
 extern uint32_t audio_uart_ring_secondary_head_cell;   /* RAM 0x200746e0, current lv_font_t * */
 
 /* ROM objects. */
-extern const g2_lv_image_dsc_t g2_onboarding_welcome_img_76b6dc;
-extern const g2_lv_image_dsc_t g2_onboarding_weather_img_7748e0;
-extern const g2_lv_image_dsc_t g2_onboarding_battery_img_769e24; /* > 80 % */
-extern const g2_lv_image_dsc_t g2_onboarding_status_img_76e7f8;
-extern const uint8_t g2_onboarding_time_font_754824[];  /* lv_font_t */
+extern const g2_lv_image_dsc_t g2_onboarding_welcome_img_76b6dc;   /* ROM 0x76b6dc */
+extern const g2_lv_image_dsc_t g2_onboarding_weather_img_7748e0;   /* ROM 0x7748e0 */
+extern const g2_lv_image_dsc_t g2_onboarding_battery_img_769e24; /* ROM 0x769e24, battery > 80 percent */
+extern const g2_lv_image_dsc_t g2_onboarding_status_img_76e7f8;    /* ROM 0x76e7f8 */
+extern const uint8_t g2_onboarding_time_font_754824[];  /* ROM 0x754824 lv_font_t */
 extern const uint8_t g2_translate_lang_pair_font[];     /* ROM 0x7547b8 lv_font_t */
-extern const int32_t g2_onboarding_indicator_x_78f504;      /* 206 */
-extern const int32_t g2_onboarding_indicator_y0_78f508;     /* 114 */
-extern const int32_t g2_onboarding_indicator_size_78f50c;   /* 6 */
-extern const int32_t g2_onboarding_indicator_pitch_78f510;  /* 16 */
+extern const int32_t g2_onboarding_indicator_x_78f504;      /* ROM 0x78f504 = 206 */
+extern const int32_t g2_onboarding_indicator_y0_78f508;     /* ROM 0x78f508 = 114 */
+extern const int32_t g2_onboarding_indicator_size_78f50c;   /* ROM 0x78f50c = 6 */
+extern const int32_t g2_onboarding_indicator_pitch_78f510;  /* ROM 0x78f510 = 16 */
 
 /* LVGL. */
 extern void *audio_uart_page_43de82(void *parent);                      /* lv_obj_create */
@@ -132,7 +132,7 @@ extern int32_t ui_common_api_fn_00509f7a(int32_t *x, int32_t *y);               
 extern void ui_onboarding_main_sub_004A9D70(void);                              /* tile list from columns */
 extern void onboarding_news_data_reset_50a07e(void);                            /* clears 0xa8-byte news state */
 extern int32_t onboarding_news_page_show_50a47e(uint32_t index);
-extern void ui_onboarding_stock_sub_0050DCBC(uint32_t first);
+extern void ui_onboarding_stock_sub_0050DCBC(uint32_t first); /* stock 0x50dcbc Onboarding_StockWidget_MainPage_init */
 
 static const char s_setting_up[] = "ID_ONBOARDING_SETTING_UP"; /* ROM 0x774138 */
 static const char s_welcome_lines[] = /* ROM 0x6d0df4 */

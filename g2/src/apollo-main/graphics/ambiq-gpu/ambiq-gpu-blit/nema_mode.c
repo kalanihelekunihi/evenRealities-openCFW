@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 extern volatile uint8_t audio_uart_nema_boot_state_200043a8[];
-extern volatile uint32_t audio_uart_ambiq_unit_cell[1];
+extern volatile uint32_t audio_uart_nema_context_cell[1]; /* RAM 0x20074efc: stock literal 0x513e74 (not 0x200746c0) */
 extern void display_driver_nema_select_522a16(uint32_t);
 extern void display_driver_nema_cache_4b1588(uint32_t);
 extern uint32_t audio_uart_nema_child_514846(uint32_t, uint32_t);
@@ -26,7 +26,7 @@ static uint32_t state_word(unsigned offset)
 static uint8_t unit_byte(unsigned offset)
 {
     volatile const uint8_t *unit =
-        (volatile const uint8_t *)(uintptr_t)audio_uart_ambiq_unit_cell[0];
+        (volatile const uint8_t *)(uintptr_t)audio_uart_nema_context_cell[0];
     return unit[offset];
 }
 

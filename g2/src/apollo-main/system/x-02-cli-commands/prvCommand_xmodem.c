@@ -34,14 +34,16 @@ static const char s_send[] = "-s";    /* ROM 0x58184c */
 
 int32_t cli_cmd_xmodem_581774(char *write_buffer, size_t write_buffer_len, const char *command_string);
 
-static void xmodem_build_path(const char *name)
+/* Returns the last strcat result: stock passes that r0 straight to the xmodem call (0x5817d4 -> 0x5817da,
+ * 0x581828 -> 0x58182e). */
+static const char *xmodem_build_path(const char *name)
 {
     char *path = g2_cli_xmodem_path_200707ec;
 
     (void)aeabi_memset_43c0e4(path, XMODEM_PATH_BYTES, 0);
     if (path[g2_log_module_length(g2_strcpy_48d540(path, g2_cli_cwd)) - 1u] != '/')
         (void)g2_strcat((uint8_t *)path, (const uint8_t *)s_slash);
-    (void)g2_strcat((uint8_t *)path, (const uint8_t *)name);
+    return (const char *)g2_strcat((uint8_t *)path, (const uint8_t *)name);
 }
 
 int32_t cli_cmd_xmodem_581774(char *write_buffer, size_t write_buffer_len, const char *command_string)
@@ -56,13 +58,11 @@ int32_t cli_cmd_xmodem_581774(char *write_buffer, size_t write_buffer_len, const
     name = freertos_cli_get_parameter_5848fc(command_string, 2u, &length);
     if (g2_lfs_memcmp(option, s_receive, 2u) == 0) {
         elog_stop_43d1fc();
-        xmodem_build_path(name);
-        (void)xmodem_receive_file_595af2(g2_cli_xmodem_path_200707ec, 0);
+        (void)xmodem_receive_file_595af2(xmodem_build_path(name), 0);
         elog_start_43d19a();
     } else if (g2_lfs_memcmp(option, s_send, 2u) == 0) {
         elog_stop_43d1fc();
-        xmodem_build_path(name);
-        (void)xmodem_transmit_file_595cda(g2_cli_xmodem_path_200707ec, 0);
+        (void)xmodem_transmit_file_595cda(xmodem_build_path(name), 0);
         elog_start_43d19a();
     }
     return 0;

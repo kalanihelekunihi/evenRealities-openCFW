@@ -21,7 +21,10 @@ static void store32(uint8_t *p, uint32_t v) {
 }
 
 /* Stock 0x5979CE (td_session_ring_append) */
-uint8_t *audio_td_session_ring_append(uint8_t continue_last, uint8_t *kind) {
+/* continue_last is taken as a full register and narrowed here: stock
+ * 0x5979e8 does uxtb before the zero test at 0x5979ea. */
+uint8_t *audio_td_session_ring_append(uint32_t continue_last_arg, uint8_t *kind) {
+    uint8_t continue_last=(uint8_t)continue_last_arg;
     uint8_t *ring=audio_td_state+0x1054u; /* native RAM 0x20110d74 */
     if (load32(ring+0x8504u)==0u) audio_td_session_ring_reset();
     uint16_t count=load16(ring+0x8500u);

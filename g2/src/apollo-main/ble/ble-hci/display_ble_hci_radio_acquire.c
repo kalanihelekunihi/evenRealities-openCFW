@@ -17,7 +17,7 @@ extern int32_t audio_ble_radio_stack_config_55ca94(uint32_t,const void *);
 extern int32_t audio_ble_radio_stack_start_55c32e(uint32_t);
 extern void audio_ble_radio_context_init_52e0a2(void *);
 extern int32_t audio_ble_radio_context_check_52e4b4(void *);
-extern void audio_ble_radio_context_recover_52f0f8(void *,uint32_t,uint32_t);
+extern uint32_t am_devices_em9305_crystal_trim_set(void *pHandle, uint8_t trimValue, _Bool force_update); /* 0x52f0f8 */
 extern int32_t audio_ble_radio_read_revision_52eeea(void *,volatile uint32_t *);
 extern void audio_ble_radio_dispatch_set_52edd8(uint32_t);
 static uint32_t word(const uint8_t *p) {uint32_t v;__builtin_memcpy(&v,p,4u);return v;}
@@ -46,7 +46,7 @@ uint32_t audio_ble_hci_radio_acquire_52dd94(uint32_t kind,const uint32_t *config
     audio_ble_hci_boot_log_4733ee(audio_ble_hci_radio_resource_log_768a90,check);
     if(check==5||check==0) {
         if(check==5)audio_ble_hci_boot_log_4733ee(audio_ble_hci_radio_resource_log5_77d90c);
-        audio_ble_radio_context_recover_52f0f8(state,7u,check==5);
+        am_devices_em9305_crystal_trim_set(state,7u,check==5);
     }
     int32_t result=audio_ble_radio_read_revision_52eeea(
         state,&audio_ble_hci_radio_revision_word_20074224);

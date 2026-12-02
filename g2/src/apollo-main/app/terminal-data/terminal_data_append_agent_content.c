@@ -6,7 +6,7 @@ extern void audio_td_session_ring_reset(void); /* 0x5970c0: bl 0x597ac6 */
 extern uint32_t audio_td_session_find_by_id(uint8_t *, uint32_t, uint16_t *); /* 0x59726e: bl 0x597afc */
 extern uint32_t audio_td_ring_index_wrap(uint8_t *, uint16_t); /* 0x5970a8: bl 0x597b4c */
 extern uint32_t audio_td_record_build_from_event(uint8_t *, const uint8_t *, uint32_t, uint32_t); /* 0x5972ce: bl 0x597b82/0x597bb6 */
-extern uint8_t *audio_td_session_ring_append(uint8_t, uint8_t *); /* 0x5979ce: bl 0x597ba6 */
+extern uint8_t *audio_td_session_ring_append(uint32_t, uint8_t *); /* 0x5979ce: bl 0x597ba6 */
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,

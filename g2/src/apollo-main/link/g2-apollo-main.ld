@@ -43,6 +43,12 @@ SECTIONS
      * must run while MRAM is busy or powered down. */
     *(.text .text.* .opencfw.* .g2_rom_* .g2.rom.*)
     *(.rodata .rodata.* .g2_rom* )
+    /* Read-only named const objects (.g2_locale_text_*, .g2_conversate_*,
+     * .g2_flash_*): stock keeps them in MRAM (e.g. "Elapsed" 0x78d99c). As
+     * orphans GNU ld put them after .itcm_text at ITCM VMA 0x70.., which the
+     * region-table copy (__itcm_text_start..end) never loads, so locale labels
+     * and conversate icons read as zero (2026-11-29 t1 teleprompter diff). */
+    INPUT_SECTION_FLAGS (!SHF_WRITE) *(.g2_*)
     . = ALIGN(4);
     __start_kvdb_migration = .;
     KEEP(*(kvdb_migration))

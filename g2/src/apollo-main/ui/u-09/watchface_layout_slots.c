@@ -62,10 +62,11 @@ extern void lv_obj_set_style_pad_all_5b8dd0(uint32_t obj, uint32_t value, uint32
 extern const void *dashboard_icon_src_by_code_50f810(uint32_t code);
 extern const void *layout2_slot_icon_src_5b89f0(uint8_t kind);
 extern void layout2_slot_text_5b8bc8(uint8_t kind, char *buf, uint32_t size);
-extern uint8_t layout2_align_from_setting_5b8e02(uint8_t setting);
+/* Stock re-narrows these results at the call site (uxtb r1 at 0x5b8e30 and 0x5bab8c), so take a full word and cast. */
+extern uint32_t layout2_align_from_setting_5b8e02(uint8_t setting);
 extern int32_t layout2_slot_y_5b8e4a(int32_t row);
 extern int32_t layout2_slot_row_5b8e5e(uint32_t slot, int32_t count);
-extern uint8_t layout4_align_from_setting_5bab5e(uint8_t setting);
+extern uint32_t layout4_align_from_setting_5bab5e(uint8_t setting);
 
 #define LV_SIZE_CONTENT 0x3fffffffu
 #define LV_OBJ_FLAG_SCROLLABLE 0x10u
@@ -95,7 +96,7 @@ void layout2_place_5b8e1a(void *obj, int32_t y)
 {
     if (obj != NULL) {
         uint32_t o = (uint32_t)(uintptr_t)obj;
-        audio_uart_page_43f6ac(o, layout2_align_from_setting_5b8e02(g2_layout2_align_setting));
+        audio_uart_page_43f6ac(o, (uint8_t)layout2_align_from_setting_5b8e02(g2_layout2_align_setting));
         audio_uart_page_43f0e0(o, 0u);
         audio_uart_page_43f142(o, (uint32_t)y);
     }
@@ -159,7 +160,7 @@ void layout4_place_5bab76(void *obj, int32_t y)
 {
     if (obj != NULL) {
         uint32_t o = (uint32_t)(uintptr_t)obj;
-        audio_uart_page_43f6ac(o, layout4_align_from_setting_5bab5e(g2_layout4_align_setting));
+        audio_uart_page_43f6ac(o, (uint8_t)layout4_align_from_setting_5bab5e(g2_layout4_align_setting));
         audio_uart_page_43f0e0(o, 0u);
         audio_uart_page_43f142(o, (uint32_t)y);
     }

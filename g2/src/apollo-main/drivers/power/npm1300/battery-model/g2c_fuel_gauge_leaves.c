@@ -663,7 +663,11 @@ void fg_43bb14(const float *src, int count, float *dst, int32_t out[2], float sc
  * fg_439fe4 when t sits strictly between knots. count==3 copies six
  * packed y words; other small counts use the typographic split layout
  * (first half at mid[0], second half at mid[3]).
- * ABI: r0=count, r1=xwin[3], s0=t, r2=ysrc, r3=out_buf, [sp]=out_pair. */
+ * ABI: r0=count, r1=xwin[3], s0=t, r2=ysrc, r3=out_buf, [sp]=out_pair.
+ * Defined domain is count == 3 (difft accg1118-a). For other counts stock copies
+ * ((count << 1) & 0xff) * 4 bytes (0x3fc when bit 7 is set, 0x439e70) to sp+48 of a
+ * 76-byte frame, overrunning the saved registers once count >= 4, and counts 1..2
+ * leave mid[2] (sp+32) uninitialised; the C keeps those paths bounded instead. */
 void fg_439ce0(int count, const float *xwin, const float *ysrc,
                float *out_buf, int32_t *out_pair, float t_in)
 {

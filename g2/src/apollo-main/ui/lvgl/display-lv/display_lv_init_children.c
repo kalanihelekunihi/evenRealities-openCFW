@@ -509,7 +509,7 @@ uint32_t audio_uart_lv_fs_read_at_4c8d3c(void *file,uint32_t position,void *buff
     return (uint8_t)result;
 }
 
-extern uint32_t audio_uart_font_bitmap_stride(uint32_t,uint8_t);
+extern uint32_t audio_uart_font_bitmap_stride(uint32_t,uint8_t); /* 0x48aad8 lv_draw_buf_width_to_stride (bl at 0x489190) */
 
 /* Retired: stock 0x4d5104 is upstream lv_cache_is_enabled (lvgl/src/misc/cache/lv_cache.c); this name is a link alias. */
 uint32_t audio_uart_lv_cache_enabled_4d5104(void *cache);
@@ -951,7 +951,7 @@ uint32_t audio_uart_lv_color_has_alpha_440fc4(uint32_t format);
 
 #include <stdint.h>
 extern uint8_t audio_uart_display_lv_root[];
-extern uint32_t audio_uart_font_bitmap_stride(uint32_t,uint8_t);
+extern uint32_t audio_uart_font_bitmap_stride(uint32_t,uint8_t); /* 0x48aad8 lv_draw_buf_width_to_stride (bl at 0x489190) */
 extern uint32_t audio_uart_lv_draw_buf_adjust_stride_48b34e(void *,uint32_t);
 extern void *audio_uart_lv_draw_buf_create_ex_48b010(void *,uint32_t,uint32_t,uint32_t,uint32_t);
 extern void audio_uart_lv_draw_buf_copy_48ad42(void *,const void *,const void *,const void *);
@@ -992,7 +992,7 @@ extern void *audio_uart_lv_grid_copy_454738(void *,const void *,uint32_t);
 
 #include <stdint.h>
 extern uint32_t audio_uart_lv_draw_buf_has_flag_48b73c(const void *,uint32_t);
-extern uint32_t audio_uart_font_bitmap_stride(uint32_t,uint8_t);
+extern uint32_t audio_uart_font_bitmap_stride(uint32_t,uint8_t); /* 0x48aad8 lv_draw_buf_width_to_stride (bl at 0x489190) */
 extern uint32_t audio_uart_lv_color_bpp_440f44(uint32_t);
 extern uint32_t audio_uart_lv_draw_buf_size_48b86c(uint32_t,uint32_t,uint32_t,uint32_t);
 extern void *audio_uart_lv_grid_move_45475a(void *,const void *,uint32_t);
@@ -1284,7 +1284,7 @@ extern int32_t audio_uart_ambiq_dispatch_4c76a8(void *,void *);
 extern int32_t audio_uart_ambiq_evaluate_4c7548(void *,void *);
 extern int32_t audio_uart_ambiq_delete_4c74f0(void *);
 extern void audio_uart_ambiq_render_thread_4c7700(void *);
-extern void *audio_uart_display_surface_alloc(uint32_t,uint32_t,uint32_t,uint32_t);
+extern void *audio_uart_display_surface_alloc(uint32_t,uint32_t,uint32_t,uint32_t); /* 0x48affa lv_draw_buf_create (bl at 0x4c7412) */
 extern void *audio_uart_nema_vg_path_create_514ebc(void);
 extern void *audio_uart_nema_vg_paint_create_515096(void);
 extern void *audio_uart_nema_vg_grad_create_51510e(void);
@@ -1381,7 +1381,7 @@ uint32_t audio_uart_lv_thread_sync_signal_4d4724(void *cell);
 extern volatile uint32_t audio_uart_nema_context_cell[]; /* RAM20074efc */
 extern int audio_uart_nema_error_set_4b127c(uint32_t);
 extern void audio_uart_nema_cl_buffer_destroy_5140c6(void *);
-extern int audio_uart_nema_cl_node_release_514178(void *);
+extern void audio_uart_nema_cl_node_release_514178(void *);
 /* Native5142f0..514382; command words are data for the GPU command buffer. */
 void audio_uart_nema_cl_destroy_5142f0(void *command_list) {
     volatile uint32_t *cl=command_list;
@@ -1429,10 +1429,9 @@ void audio_uart_nema_cl_buffer_destroy_5140c6(void *buffer) {
     audio_uart_lv_pool_free_48429e(pool,data);
     b[2]=0u;b[3]=0u;b[0]=0u;b[1]=UINT32_MAX;
 }
-/* Evidence: stock 0x514178..0x514184 — return 0 after pool_free (r0); ambient r7 unused. */
-int audio_uart_nema_cl_node_release_514178(void *node) {
+/* Evidence: stock 0x514178..0x514182 — pool_free(pool, node); void: pop {r0,pc} at 0x514182 only restores the pushed r7 slot into r0. */
+void audio_uart_nema_cl_node_release_514178(void *node) {
     audio_uart_lv_pool_free_48429e((void *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20000338),node);
-    return 0;
 }
 /* Native4b127c..4b128a; void API, but stock leaves r0 = error|context[8] (orrs r0,r2 at 0x4b1284). */
 int audio_uart_nema_error_set_4b127c(uint32_t error) {
@@ -2118,7 +2117,7 @@ extern void audio_uart_nema_sector_rollover_5147b0(void *);
 extern int audio_uart_nema_error_set_4b127c(uint32_t);
 extern void *audio_uart_nema_node_allocate_51416c(uint32_t);
 extern void audio_uart_nema_buffer_create_514070(uint32_t *,uint32_t,uint32_t);
-extern int audio_uart_nema_cl_node_release_514178(void *);
+extern void audio_uart_nema_cl_node_release_514178(void *);
 extern void audio_uart_nema_cl_unbind_5144ba(void);
 static int32_t emit_signed_div(int32_t x,int32_t y) {
     if(y==0) return 0;
@@ -2931,7 +2930,7 @@ extern volatile uint32_t audio_uart_nema_context_cell[];
 extern int audio_uart_nema_error_set_4b127c(uint32_t);
 extern void *audio_uart_nema_node_allocate_51416c(uint32_t);
 extern void audio_uart_nema_buffer_create_514070(uint32_t *,uint32_t,uint32_t);
-extern int audio_uart_nema_cl_node_release_514178(void *);
+extern void audio_uart_nema_cl_node_release_514178(void *);
 /* SDIV: a zero divisor gives 0 (DIV_0_TRP is never set) and INT32_MIN/-1 gives INT32_MIN. */
 static int32_t ext247_div(uint32_t a,uint32_t b) {
  const int32_t n=(int32_t)a,d=(int32_t)b;
@@ -3032,7 +3031,7 @@ void audio_uart_nema_vg_state_reset_515676(void) {
 
 #include <stdint.h>
 extern void *audio_uart_ambiq_default_unit_4c791a(void);
-extern void *audio_uart_display_surface_alloc(uint32_t,uint32_t,uint32_t,uint32_t);
+extern void *audio_uart_display_surface_alloc(uint32_t,uint32_t,uint32_t,uint32_t); /* 0x48affa lv_draw_buf_create (bl at 0x4c7412) */
 extern void *audio_uart_lv_draw_buf_reshape_48b196(void *,uint32_t,uint32_t,uint32_t,uint32_t);
 extern void audio_uart_font_bitmap_release(void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
@@ -3207,7 +3206,7 @@ void audio_uart_ambiq_get_path_buffers_5fa21c(void *path,uint32_t *segment_size,
 #include <stdint.h>
 extern void audio_uart_nema_matrix_identity_561810(void *);
 extern void audio_uart_nema_vg_set_error_51565c(uint32_t);
-extern int audio_uart_nema_cl_node_release_514178(void *);
+extern void audio_uart_nema_cl_node_release_514178(void *);
 /* Native514d98..514e0a: reset then release; NULL error bypasses both. */
 void audio_uart_nema_vg_path_destroy_514d98(void *cell) {
  if(!cell){audio_uart_nema_vg_set_error_51565c(1u);return;}
@@ -6285,7 +6284,7 @@ uint32_t audio_uart_lv_draw_task_independent_4848b2(void *layer,void *check)
 /* Whole lv_draw_layer_alloc_buf484836..4848b1124bytes andcreatewrapper48affa..48b00f22bytes. */
 extern int32_t audio_uart_lv_area_width_451598(const int32_t *);
 extern int32_t audio_uart_lv_area_height_4515a4(const int32_t *);
-extern uint32_t audio_uart_font_bitmap_stride(uint32_t,uint8_t);
+extern uint32_t audio_uart_font_bitmap_stride(uint32_t,uint8_t); /* 0x48aad8 lv_draw_buf_width_to_stride (bl at 0x489190) */
 extern void *audio_uart_font_bitmap_allocate(void *,uint32_t,uint32_t,uint8_t,uint32_t);
 extern void audio_uart_lv_draw_buf_clear_48ac40(void *,const void *);
 /* lv_draw_buf_create 0x48affa (audio_uart_display_surface_alloc) is compiled from

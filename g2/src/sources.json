@@ -86,6 +86,14 @@
      "hciCoreConnClose": "audio_ble_hci_conn_close",
      "hciCoreConnOpen": "audio_ble_hci_conn_open",
      "__aeabi_memcpy4": "__aeabi_memcpy",
+     "__aeabi_memset": "audio_uart_buffer_zero",
+     "am_util_stdio_printf": "audio_ble_hci_boot_log_4733ee",
+     "am_devices_em9305_reset": "audio_ble_radio_context_check_52e4b4",
+     "am_util_ble_update_info_page2_reg_rf_xo": "audio_ble_radio_recover_commit_52efec",
+     "am_util_ble_erase_info_page_2": "audio_ble_radio_recover_special_52efba",
+     "am_util_ble_read_seq_dig": "audio_ble_radio_recover_set_52ef74",
+     "am_util_ble_read_trim_reg": "audio_ble_radio_recover_read_52f094",
+     "enter_cm_mode": "audio_ble_radio_recover_stop_52e8be",
      "qsort": "audio_uart_ft_qsort_567c4c",
      "strcat": "g2_strcat",
      "strlen": "g2_log_module_length",
@@ -36281,6 +36289,14 @@
    "origin": "reconstructed 2026-10-21 from 2.2.6.10 pseudocode + disassembly"
   },
   {
+   "source": "g2/src/apollo-main/runtime/a-24-iar-dlib/iar_ldivmod_a24.c",
+   "profile": "g2-apollo-main-20",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "role": "candidate",
+   "origin": "reconstructed 2026-11-29 from 2.2.6.10 disassembly (0x47cc1c __aeabi_ldivmod, 0x47cc60 __aeabi_uldivmod)"
+  },
+  {
    "source": "g2/src/apollo-main/ui/a-27-evenhub-common-containers/common_list_container_core.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
@@ -38596,6 +38612,7 @@
    "role": "candidate",
    "origin": "third-party/upstream/lvgl/src/misc/lv_area.c @344c7c31 (generated: stock lv_area_diff side-rectangle conditions predate #7907)",
    "flags": [
+    "-I{root}/third-party/upstream/lvgl/src/misc",
     "-ffile-prefix-map={gen}/U2/lvgl/lv_area.c=D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_area.c"
    ]
   },
@@ -45978,6 +45995,18 @@
     [
      "static void appSlaveLegAdvStop(dmEvt_t *pMsg)\n{",
      "void appSlaveLegAdvStop(dmEvt_t *pMsg);\n#if 0 /* opencfw G2: keep - appSlaveLegAdvStop is provided by the product/hand copy, not this pinned body */\nstatic void appSlaveLegAdvStop(dmEvt_t *pMsg)\n{"
+    ],
+    [
+     "static void appSlaveLegAdvRestart(dmEvt_t *pMsg)\n{",
+     "/* opencfw G2: exported for the product appSlaveAdvMode (native 0x4b2b90) */\nvoid appSlaveLegAdvRestart(dmEvt_t *pMsg);\nvoid appSlaveLegAdvRestart(dmEvt_t *pMsg)\n{"
+    ],
+    [
+     "mode configured as extended\");\n\n  return FALSE;\n}",
+     "mode configured as extended\");\n\n  return FALSE;\n}\n#endif /* opencfw G2: end of excluded appSlaveAdvMode */"
+    ],
+    [
+     "static bool_t appSlaveAdvMode(void)\n{",
+     "bool_t appSlaveAdvMode(void);\n#if 0 /* opencfw G2: keep - appSlaveAdvMode is provided by the product/hand copy, not this pinned body */\nstatic bool_t appSlaveAdvMode(void)\n{"
     ],
     [
      "dvertising */\n  appSlaveLegAdvStart();\n}",

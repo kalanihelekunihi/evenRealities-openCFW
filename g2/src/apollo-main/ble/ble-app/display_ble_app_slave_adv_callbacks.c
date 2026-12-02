@@ -11,6 +11,12 @@ extern void WsfTimerStop(void *timer);
 extern void appSlaveLegAdvTypeChanged(void *event);
 extern void appSlaveNextLegAdvState(void *event);
 extern void appSlaveLegAdvStart(void);
+extern void appSlaveLegAdvRestart(const uint8_t *pMsg); /* native 0x4b2b90 */
+extern void WsfTrace(const char *level, const char *format, ...);      /* 0x52a63c */
+extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
+extern int32_t audio_l2c_strncmp(const char *a, const char *b, uint32_t n); /* strncmp 0x44b610 */
+extern uint32_t audio_log_flags(void); /* 0x43d0ce */
+extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
 
 void appSlaveLegAdvStop(void *message)
 {
@@ -39,3 +45,47 @@ void appSlaveLegAdvStop(void *message)
         appSlaveNextLegAdvState(message);
 }
 
+/* Native 0x4b2bde appSlaveAdvMode (Cordio app_slave_leg.c). appSlaveCb is RAM
+ * 0x200719c8 (pool 0x4b2dc8): advStopCback +0x78, advRestartCback +0x7c. */
+static const char s_adv_err[] = "ERR";   /* ROM 0x4b2dbc */
+static const char s_adv_app[] = "APP";   /* ROM 0x4b2dc0 */
+static const char s_adv_hci[] = "HCI";   /* ROM 0x4b2dc4 */
+static const char s_adv_warn[] = "WARN"; /* ROM 0x78cb64 (pool 0x4b2de4) */
+static const char s_adv_info[] = "INFO"; /* ROM 0x78cb6c (pool 0x4b2df4) */
+static const char s_adv_msg[] =
+    "Invalid DM advertising mode; mode configured as extended"; /* ROM 0x712a00 (pool 0x4b2de8) */
+static const char s_adv_func[] = "appSlaveAdvMode"; /* ROM 0x7850c0 (pool 0x4b2dec) */
+static const char s_adv_path[] =
+    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave_leg.c"; /* ROM 0x6d865c (pool 0x4b2df0) */
+
+uint32_t appSlaveAdvMode(void)
+{
+    void **const cb = (void **)(void *)(audio_ble_subsystem_link_state_200719c8 + 0x78u);
+    uint8_t lvl = 0u;
+
+    if (cb[0] == (void *)0) {
+        cb[0] = (void *)appSlaveLegAdvStop;   /* pool 0x4b2ddc */
+        cb[1] = (void *)appSlaveLegAdvRestart; /* pool 0x4b2de0 */
+        return 1u;
+    }
+    if (cb[0] == (void *)appSlaveLegAdvStop)
+        return 1u;
+
+    /* APP_TRACE_WARN0 expansion, line 322 */
+    if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_adv_warn, s_adv_err, 3u) == 0)
+        lvl = 1u;
+    else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_adv_warn, s_adv_warn, 4u) == 0)
+        lvl = 2u;
+    else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_adv_warn, s_adv_info, 4u) == 0)
+        lvl = 3u;
+    else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u)
+        lvl = 4u;
+    if (lvl != 0u) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(lvl, s_adv_app, s_adv_path, s_adv_func, 322u, s_adv_msg);
+    } else if (audio_ble_hci_vendor_log_enabled_4c9c50() == 0u ||
+               audio_l2c_strncmp(s_adv_app, s_adv_hci, 3u) != 0) {
+        WsfTrace(s_adv_warn, s_adv_msg);
+    }
+    return 0u;
+}

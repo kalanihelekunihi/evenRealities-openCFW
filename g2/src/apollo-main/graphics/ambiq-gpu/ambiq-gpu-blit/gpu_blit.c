@@ -1,7 +1,7 @@
 /* Apollo GPU image binding and format stride, native 0x4b1608..0x4b178b. */
 #include <stdint.h>
 
-extern volatile uint32_t audio_uart_ambiq_unit_cell[1];
+extern volatile uint32_t audio_uart_nema_context_cell[1]; /* RAM 0x20074efc: stock literal 0x4b178c (not 0x200746c0) */
 extern void *audio_uart_nema_cl_get_space_514aec(uint32_t words);
 
 static uint32_t align_four_native(uint32_t value)
@@ -75,7 +75,7 @@ void display_driver_gpu_blit_4b1608(void *pixels, uint32_t width,
 {
     if (stride == UINT32_MAX) stride = format_stride(width, format, flags);
     volatile uint8_t *const state =
-        (volatile uint8_t *)(uintptr_t)audio_uart_ambiq_unit_cell[0];
+        (volatile uint8_t *)(uintptr_t)audio_uart_nema_context_cell[0];
     uint32_t const descriptor = (stride & 0xffffu) | (flags << 16) | (format << 24);
     *(volatile uint32_t *)(void *)(state + 0x5cu) = descriptor;
     *(volatile uint32_t *)(void *)(state + 0x50u) = (uint32_t)(uintptr_t)pixels;
@@ -89,7 +89,10 @@ void display_driver_gpu_blit_4b1608(void *pixels, uint32_t width,
     command[0] = 0x10u;
     command[1] = (uint32_t)(uintptr_t)pixels;
     command[2] = 0x14u;
-    command[3] = *(volatile uint32_t *)(void *)(state + 0x5cu);
+    /* stock 0x4b1778 reloads the unit cell (literal 0x4b178c) after storing command[0..2]: the command
+     * space may alias it, so the descriptor is read through the fresh pointer. */
+    command[3] = *(volatile uint32_t *)(void *)((volatile uint8_t *)(uintptr_t)
+                     *(volatile uint32_t *)(void *)&audio_uart_nema_context_cell[0] + 0x5cu);
     command[4] = 0x18u;
     command[5] = width | (height << 16);
 }

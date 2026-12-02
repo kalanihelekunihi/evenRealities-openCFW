@@ -31,7 +31,7 @@ void audio_terminal_query_indicator_5eb322(uint32_t state_address) {
     if (indicator == 0u || list == 0u)
         return;
     if (state[0x27cu] != 0u ||
-        state[0x279u] >= audio_terminal_query_count_5eb30c()) {
+        state[0x279u] >= (uint8_t)audio_terminal_query_count_5eb30c()) { /* stock 0x5eb358 uxtb */
         audio_lv_object_flag_43ded4(indicator, 1u);
         return;
     }

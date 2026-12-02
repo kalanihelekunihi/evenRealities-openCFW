@@ -24,9 +24,11 @@ uint32_t audio_uart_display_audio_dequeue_45fc5a(void *state, void *output) {
     if (audio_uart_display_audio_ring_empty_45fbba(ring) != 0u) return 0u;
     uint8_t *slot = ring + (uint32_t)ring[192] * 12u;
     uint8_t *out = (uint8_t *)output;
-    put32(out, get32(slot));
-    put32(out + 4u, get32(slot + 4u));
-    put32(out + 8u, get32(slot + 8u));
+    /* stock 0x45fc88 ldmia/stmia: all three words are read before any store */
+    const uint32_t w0 = get32(slot), w1 = get32(slot + 4u), w2 = get32(slot + 8u);
+    put32(out, w0);
+    put32(out + 4u, w1);
+    put32(out + 8u, w2);
     ring[192] = (uint8_t)((ring[192] + 1u) % 16u);
     ring[194] = (uint8_t)(ring[194] - 1u);
     return 1u;

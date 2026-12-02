@@ -5,8 +5,12 @@
  *   0x4d4138 frexp (hard-float: x in d0, int * in r0)
  *   0x4d4150 frexp (soft-float: x in r0:r1, int * in r2)
  *   0x4d415c frexp core on the bit pattern
- *   (0x4d41c0, the IAR flag-returning __aeabi_cdcmple, is not built: nothing
- *   in the rebuilt image calls it; libgcc's __aeabi_cdcmple covers any use.)
+ *   0x4d41c0 __aeabi_cdcmple (flag-returning compare, r0..r3 preserved), built as
+ *   aeabi_cdcmple_4d41c0: nothing in the rebuilt image calls it; libgcc's
+ *   __aeabi_cdcmple covers compiler-generated uses.
+ *   0x43c0b0 (the same compare with the operands swapped, __aeabi_cdrcmple) is
+ *   built as aeabi_cdrcmple_43c0b0 on the same core; the fuel-gauge predicate
+ *   fg_43baf4 keeps its own inlined copy.
  *   0x4d41f4 ldexp (soft-float) -> 0x4d4208
  *   0x4d4208 ldexp/scalbn core (hard-float: x in d0, n in r0)
  *   0x4d42f8 d2iz, 0x4d4306 i2d, 0x4d4314 dsub, 0x4d4326 ddiv, 0x4d4338 d2uiz,
@@ -214,4 +218,55 @@ __attribute__((pcs("aapcs"))) double aeabi_ui2d_4d4346(uint32_t value)
 __attribute__((pcs("aapcs"))) double aeabi_dmul_4d4354(double a, double b)
 {
     return a * b;
+}
+
+/* 0x4d41c0 __aeabi_cdcmple core on the bit patterns (a = hi_a:lo_a, b = hi_b:lo_b).
+ * Returns 0 when a < b, 1 when a == b (+0 == -0), 2 when a > b or either is a NaN;
+ * the entry turns that into the AEABI flags with cmp #1: C clear (lo) for less,
+ * Z and C set for equal, C set and Z clear (hi) for greater or unordered. */
+uint32_t aeabi_cdcmple_core_4d41c0(uint32_t lo_a, uint32_t hi_a, uint32_t lo_b, uint32_t hi_b)
+{
+    uint32_t mag_a = hi_a & 0x7fffffffu, mag_b = hi_b & 0x7fffffffu;
+    uint64_t ua = ((uint64_t)hi_a << 32) | lo_a, ub = ((uint64_t)hi_b << 32) | lo_b;
+
+    /* stock tests NaN on the high word only (cmn ip=0x200000, hi << 1), so a NaN whose
+     * payload is only in the low word orders like an infinity, by its bits. */
+    if (mag_a > 0x7ff00000u || mag_b > 0x7ff00000u)
+        return 2u;
+    if ((mag_a | mag_b | lo_a | lo_b) == 0u)
+        return 1u;
+    if (ua == ub)
+        return 1u;
+    if ((hi_a ^ hi_b) & 0x80000000u)
+        return (hi_a & 0x80000000u) ? 0u : 2u;
+    if (hi_a & 0x80000000u)
+        return (ua > ub) ? 0u : 2u;
+    return (ua < ub) ? 0u : 2u;
+}
+
+/* Flag-returning entry: r0:r1 = a, r2:r3 = b; only the flags change. */
+__attribute__((naked)) void aeabi_cdcmple_4d41c0(void)
+{
+    __asm volatile(
+        "push {r0, r1, r2, r3, r4, lr}\n"
+        "bl aeabi_cdcmple_core_4d41c0\n"
+        "cmp r0, #1\n"
+        "pop {r0, r1, r2, r3, r4, pc}\n");
+}
+
+/* 0x43c0b0 __aeabi_cdrcmple: 0x4d41c0 with r0:r1 and r2:r3 exchanged (stock cmn on
+ * r1 before r3, cmp r3,r1 / r2,r0), so it compares b against a. */
+__attribute__((naked)) void aeabi_cdrcmple_43c0b0(void)
+{
+    __asm volatile(
+        "push {r0, r1, r2, r3, r4, lr}\n"
+        "mov r4, r0\n"
+        "mov r0, r2\n"
+        "mov r2, r4\n"
+        "mov r4, r1\n"
+        "mov r1, r3\n"
+        "mov r3, r4\n"
+        "bl aeabi_cdcmple_core_4d41c0\n"
+        "cmp r0, #1\n"
+        "pop {r0, r1, r2, r3, r4, pc}\n");
 }

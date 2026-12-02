@@ -34,8 +34,7 @@
 extern void *file_heap_allocate(size_t size); /* 0x474CD2 */
 extern void file_heap_free(void *buffer);     /* 0x474D16 */
 extern int printf(const char *format, ...);   /* 0x4733EE */
-extern void __aeabi_assert(const char *expression, const char *file,
-                           int line);         /* 0x4D09B4 */
+extern void __aeabi_assert(const char *expression, const char *file, int line); /* 0x4D09B4 */
 
 #define LFS_MALLOC(size) file_heap_allocate(size)
 #define LFS_FREE(pointer) file_heap_free(pointer)

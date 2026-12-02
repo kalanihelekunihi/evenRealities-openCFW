@@ -12,5 +12,5 @@ struct legal_regulatory_image {
     uint32_t reserved_0;
     uint32_t reserved_1;
 };
-extern const void *const audio_legal_asset_slots[38];
+extern const void *const audio_legal_asset_slots[38]; /* stock ROM 0x5bf8ac (literal pool of 0x5bf332, ldr 0x5bf3fe) */
 #endif

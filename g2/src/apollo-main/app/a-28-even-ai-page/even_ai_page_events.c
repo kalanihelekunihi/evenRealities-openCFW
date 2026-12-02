@@ -45,7 +45,7 @@ extern void audio_even_ai_prepare_4e1f7c(void);
 extern void audio_even_ai_state_lock_4e1fa6(void);
 extern void audio_even_ai_state_unlock_4e1fbe(void);
 extern void audio_even_ai_stop_current_streaming_4e557c(uint32_t mode);
-extern uint32_t audio_even_ai_timer_start_all_4e31a0(uint32_t duration); /* even_ai_timer_start_all */
+extern void audio_even_ai_timer_start_all_4e31a0(uint32_t duration); /* even_ai_timer_start_all */
 extern void even_ai_timer_process_all(void);                             /* 0x4e31b0 */
 extern void even_ai_timer_deinit_all(void);                              /* 0x4e3194 */
 extern void service_even_ai_fn_004982d4(uint8_t value);                  /* 0x4982d4 */

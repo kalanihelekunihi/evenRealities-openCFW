@@ -9,7 +9,7 @@ extern uint8_t *audio_ble_pair_record(uint8_t);
 extern void audio_ble_service_discovery_start(uint8_t);
 extern void audio_ble_service_discovery_followup_5336e0(uint8_t);
 extern void audio_ble_discovery_config_resume(uint8_t,uint32_t); /* 0x56c3a6: the one non-start bl in resume 0x53223c (0x532284) and complete 0x532174 (0x532216) */
-extern void audio_ble_dm_conn_set_idle(uint8_t,uint8_t,uint8_t);
+extern void audio_ble_dm_conn_set_idle(uint8_t,uint8_t,uint8_t); /* 0x4b71dc DmConnSetIdle: bl at 0x532142 in idle 0x532124 */
 extern void audio_ble_pair_record_clear_a(uint8_t *,uint8_t);
 extern void audio_ble_pair_record_clear_b(uint8_t *,uint8_t);
 extern void audio_ble_pair_record_attach(uint8_t *,uint32_t);

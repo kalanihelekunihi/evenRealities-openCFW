@@ -22,7 +22,8 @@ uint64_t audio_ble_hci_radio_stack_reset_55c286(uint32_t pointer) __attribute__(
 
 void audio_ble_hci_radio_mask_4c2e30(uint32_t index,uint32_t selector) {
     if(index>=8u)return;
-    uint32_t code=index*4u+(uint8_t)selector;
+    /* Stock 0x4c2e38 uxtb r1 / 0x4c2e3a orrs.w r1,r1,r0,lsl #2: OR, not add (selector>3 differs). */
+    uint32_t code=(index<<2)|(uint8_t)selector;
     uint32_t a,b,c=0u,d=0u,count=0u;
     switch(code) {
     case 0u:a=5;b=7;c=6;d=0x32;count=4;break;

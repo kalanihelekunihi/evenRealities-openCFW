@@ -87,8 +87,9 @@ BaseType_t freertos_cli_process_command_5847fe(const char *const pcCommandInput,
         for (pxCommand = &xRegisteredCommands; pxCommand != NULL; pxCommand = pxCommand->pxNext) {
             pcRegisteredCommandString = pxCommand->pxCommandLineDefinition->pcCommand;
             xCommandStringLength = strlen(pcRegisteredCommandString);
-            if ((pcCommandInput[xCommandStringLength] == ' ') || (pcCommandInput[xCommandStringLength] == 0x00)) {
-                if (strncmp(pcCommandInput, pcRegisteredCommandString, xCommandStringLength) == 0) {
+            /* Stock 0x584848 calls strncmp before testing the delimiter byte (0x584850). */
+            if (strncmp(pcCommandInput, pcRegisteredCommandString, xCommandStringLength) == 0) {
+                if ((pcCommandInput[xCommandStringLength] == ' ') || (pcCommandInput[xCommandStringLength] == 0x00)) {
                     if (pxCommand->pxCommandLineDefinition->cExpectedNumberOfParameters >= 0) {
                         if (prvGetNumberOfParameters(pcCommandInput) != pxCommand->pxCommandLineDefinition->cExpectedNumberOfParameters)
                             xReturn = pdFALSE;

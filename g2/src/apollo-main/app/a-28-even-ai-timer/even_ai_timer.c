@@ -30,7 +30,7 @@ extern uint32_t audio_sync_send_to_both_ext_464f76(uint32_t app, const void *byt
                                                    uint32_t id, uint32_t event);
 extern void service_even_ai_fn_0049832e(uint32_t event, uint32_t arg); /* 0x49832e */
 extern void service_even_ai_fn_00498528(uint32_t vad);                 /* 0x498528 */
-extern uint32_t audio_even_ai_common_timer_start_4e2e62(uint32_t duration);
+extern void audio_even_ai_common_timer_start_4e2e62(uint32_t duration);
 extern void audio_even_ai_common_timer_stop_4e2e86(void);
 
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
