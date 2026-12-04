@@ -1,0 +1,60 @@
+{
+ "tests": 3540,
+ "equal": 3540,
+ "differ": 0,
+ "differing_ids": [],
+ "first_diffs": [],
+ "done": true,
+ "overflow": false,
+ "mutants": 6,
+ "killed": 6,
+ "surviving_mutants": [],
+ "verdict": "EQUIVALENT",
+ "spec": "build/ws-app-20261122/specs/v22714-b",
+ "stubs": {
+  "0x45520e": [
+   "xTaskGetTickCount"
+  ],
+  "0x455216": [
+   "xTaskGetTickCountFromISR"
+  ],
+  "0x475012": [
+   "audio_uart_ring_wear_persist_48eb32"
+  ],
+  "0x475070": [
+   "ring_persist_flush_request"
+  ],
+  "0x47773e": [
+   "fw_event_loop_push_delayed"
+  ],
+  "0x47788e": [
+   "fw_event_loop_remove_delayed"
+  ],
+  "0x47ea64": [
+   "g2_irq_save_47dce4"
+  ]
+ },
+ "calls": {
+  "memcpy": "0x439be4",
+  "memset": "0x43bb00"
+ },
+ "data": {
+  "ble_diag_link": "0x200722d8",
+  "ble_diag_role": "0x20073b44",
+  "ble_diag_gatt": "0x20073b74",
+  "ble_diag_sec": "0x20073ee8",
+  "ble_diag_rssi": "0x20074150",
+  "ble_diag_session": "0x20004190",
+  "ble_diag_stall": "0x20073878",
+  "ble_diag_hci": "0x200746cc",
+  "ble_diag_buf": "0x200746dc",
+  "ble_diag_conn_params": "0x200746ec",
+  "ble_diag_watch": "0x200746fc",
+  "ble_diag_last_flush": "0x20075358",
+  "ble_diag_scan_empty": "0x200757ee",
+  "ble_diag_started": "0x200758e9",
+  "ble_diag_stall_mask": "0x200758ea"
+ },
+ "harness_sha256": "948d5538092ba311f8b6eae4c0f7a7d11e3ad1d3ec86e6e714344d24f062acd1",
+ "stock_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6"
+}

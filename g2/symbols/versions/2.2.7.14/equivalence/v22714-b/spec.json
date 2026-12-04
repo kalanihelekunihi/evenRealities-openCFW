@@ -1,0 +1,107 @@
+{
+ "sources": [
+  "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 1500,
+ "data": {
+  "ble_diag_link": "0x200722d8",
+  "ble_diag_role": "0x20073b44",
+  "ble_diag_gatt": "0x20073b74",
+  "ble_diag_sec": "0x20073ee8",
+  "ble_diag_rssi": "0x20074150",
+  "ble_diag_session": "0x20004190",
+  "ble_diag_stall": "0x20073878",
+  "ble_diag_hci": "0x200746cc",
+  "ble_diag_buf": "0x200746dc",
+  "ble_diag_conn_params": "0x200746ec",
+  "ble_diag_watch": "0x200746fc",
+  "ble_diag_last_flush": "0x20075358",
+  "ble_diag_scan_empty": "0x200757ee",
+  "ble_diag_started": "0x200758e9",
+  "ble_diag_stall_mask": "0x200758ea"
+ },
+ "stubs": {
+  "0x45520e": [
+   "xTaskGetTickCount"
+  ],
+  "0x455216": [
+   "xTaskGetTickCountFromISR"
+  ],
+  "0x475070": [
+   "ring_persist_flush_request"
+  ],
+  "0x47773e": [
+   "fw_event_loop_push_delayed"
+  ],
+  "0x47788e": [
+   "fw_event_loop_remove_delayed"
+  ]
+ },
+ "arity": {
+  "0x45520e": 0,
+  "0x455216": 0,
+  "0x475070": 0,
+  "0x47ea64": 0,
+  "0x475012": 3,
+  "0x47773e": 3,
+  "0x47788e": 1
+ },
+ "fnalias": {
+  "ble_diag_watch_fire": "0x4ba2c2",
+  "ble_diag_flush": "0x4bac6c"
+ },
+ "mutants": [
+  {
+   "src": 0,
+   "from": "    if (link == 2u) return 1;",
+   "to": "    if (link == 2u) return 0;",
+   "sym": "ble_diag_role_of",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "    case 0x3du: return 1u;",
+   "to": "    case 0x3du: return 2u;",
+   "sym": "ble_diag_close_class",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "        if (age >= 0x10000u) age = 0xffffu;",
+   "to": "        if (age >= 0x10000u) age = 0xfffeu;",
+   "sym": "ble_diag_link_close",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "        rr[3] = rssi[i].samples;",
+   "to": "        rr[3] = rssi[i].seq;",
+   "sym": "ble_diag_flush",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "(uint8_t)((again != 0u ? 8u : 0u) | 1u)",
+   "to": "(uint8_t)((again != 0u ? 8u : 0u) | 3u)",
+   "sym": "ble_diag_stall_begin",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "    if (state == 0xffu) state = l->state;",
+   "to": "    if (state == 0xfeu) state = l->state;",
+   "sym": "ble_diag_connect_fail_state",
+   "nth": 0
+  }
+ ],
+ "calls": {
+  "memcpy": "0x439be4",
+  "memset": "0x43bb00"
+ },
+ "timeout": 2400
+}
