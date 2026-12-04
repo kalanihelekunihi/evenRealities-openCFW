@@ -49,6 +49,57 @@ void audio_ble_ancc_remove_callback_4bee0a(const uint8_t *item){
         (void)compressed_log_output(0x10400000u,compact,compact,item[2u]);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t audio_event_loop_remove_delayed(void (*)(void));
+/* 2.2.7.14 0x4c3062 _anccNtfValueUpdate: null/short notification source checks, the
+ * pending next-notification timer is restarted, data source goes to 0x4c3844. */
+void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint8_t *event){
+    if(event==0||rd32(event+4u)==0u)return;
+    uint16_t handle=rd16(event+10u);
+    const uint8_t *data=(const uint8_t *)(uintptr_t)rd32(event+4u);
+    if(handle==rd16(handles)){
+        if(rd16(event+8u)<8u){
+            static const char msg[]="ANCS notification source too short: %u";
+            static const char msg_short[]="[ble.ancc]ANCS notification source too short: %u";
+            if(audio_log_level()&2u)
+                audio_log_extended(2u,module,path,"_anccNtfValueUpdate",426u,msg,rd16(event+8u));
+            if((audio_log_level()&1u)||(audio_log_level()&4u))
+                (void)compressed_log_output(0x08400000u,msg_short,msg_short,rd16(event+8u));
+            return;
+        }
+        uint8_t item[8];for(uint32_t i=0;i<8u;++i)item[i]=data[i];
+        if(item[0]==2u){audio_ble_ancc_remove_callback_4bee0a(item);return;}
+        if(audio_ble_ancc_action_push_4bec20(item)==0u){
+            static const char full[]="action list full...";
+            static const char compact[]="[ble.ancc]action list full...";
+            if(audio_log_level()&2u)
+                audio_log_extended(2u,module,path,"_anccNtfValueUpdate",445u,full);
+            if((audio_log_level()&1u)||(audio_log_level()&4u))
+                (void)compressed_log_output(0x08000000u,compact);
+        }else{
+            static const char message[]="added to action list, notification_uid: %lu, event_id: %d";
+            static const char compact[]="[ble.ancc]added to action list, notification_uid: %lu, event_id: %d";
+            if(audio_ble_ancc_no_connection_active_4bea24()==0u){
+                (void)audio_event_loop_remove_delayed((void (*)(void))audio_ble_ancc_get_next_delayed_4bea7a);
+                audio_event_loop_push_delayed((void (*)(void))audio_ble_ancc_get_next_delayed_4bea7a,0xa2u,200u);
+            }
+            if(audio_log_level()&2u)
+                audio_log_extended(4u,module,path,"_anccNtfValueUpdate",459u,message,rd32(item+4u),item[0]);
+            if((audio_log_level()&1u)||(audio_log_level()&4u))
+                (void)compressed_log_output(0x10800000u,compact,compact,rd32(item+4u),item[0]);
+        }
+    }else if(handle==rd16(handles+6u)){
+        static const char message[]="Processing data source, current attrState: %d, attrCount: %d";
+        static const char compact[]="[ble.ancc]Processing data source, current attrState: %d, attrCount: %d";
+        uint16_t count=rd16(audio_ble_ancc_state+0x14u);
+        if(audio_log_level()&2u)
+            audio_log_extended(4u,module,path,"_anccNtfValueUpdate",465u,message,audio_ble_ancc_state[10u],count);
+        if((audio_log_level()&1u)||(audio_log_level()&4u))
+            (void)compressed_log_output(0x10800000u,compact,compact,audio_ble_ancc_state[10u],count);
+        do {} while(audio_ble_ancc_attr_handler_4bf228(data,rd16(event+8u))!=0u);
+    }
+}
+#else
 void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint8_t *event){
     uint16_t handle=rd16(event+10u);
     uint32_t data_address=rd32(event+4u);
@@ -84,3 +135,4 @@ void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint
         do {} while(audio_ble_ancc_attr_handler_4bf228(data,rd16(event+8u))!=0u);
     }
 }
+#endif

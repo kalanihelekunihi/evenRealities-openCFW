@@ -1,6 +1,7 @@
 /* Native Cordio profileAnccProcMsg 0x4bf780. The ANCC action list and
  * callback pointer are live product RAM; their producer remains separate. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t DmConnRole(uint8_t);
 extern void audio_ble_ancc_value_update_4befce(const void *);
 extern void audio_ble_ancc_conn_open_4bea04(uint8_t,uint32_t);
@@ -39,7 +40,12 @@ void audio_ble_ancc_message(uint8_t handler,void *message){
         audio_ble_ancc_get_notification_attribute_4beae8(
             rd32(audio_ble_ancc_state+4u),
             rd32(audio_ble_ancc_state+0x20u+(uint32_t)index*12u));
-        if(audio_ble_ancc_no_connection_active_4bea24()==0u)
+        if(audio_ble_ancc_no_connection_active_4bea24()==0u){
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+            /* 2.2.7.14 0x4c3c7e: restart rather than stack the next-notification timer */
+            (void)audio_event_loop_remove_delayed(audio_ble_ancc_get_next_delayed_4bea7a);
+#endif
             audio_event_loop_push_delayed(audio_ble_ancc_get_next_delayed_4bea7a,0xa2u,200u);
+        }
     }else (void)audio_event_loop_remove_delayed(audio_ble_ancc_get_next_delayed_4bea7a);
 }

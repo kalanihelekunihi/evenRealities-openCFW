@@ -34,7 +34,12 @@ void audio_ble_ancc_get_notification_attribute_4beae8(uint32_t handle_list,uint3
     if(control==0u)return;
     uint8_t packet[19]={
         0u,(uint8_t)uid,(uint8_t)(uid>>8),(uint8_t)(uid>>16),(uint8_t)(uid>>24),
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 0x4c2ca8: title/subtitle capped at 63 bytes, message 256 */
+        0u,1u,63u,0u,2u,63u,0u,3u,0u,1u,4u,5u,6u,7u
+#else
         0u,1u,0u,1u,2u,0u,1u,3u,0u,1u,4u,5u,6u,7u
+#endif
     };
     audio_ble_attc_write_request(audio_ble_ancc_state[0],control,19u,packet);
 }
