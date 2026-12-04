@@ -55,3 +55,17 @@
   other objects identical; 2.2.6.10 identical except g2c.
 - Sim v22922d: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Tracker: changed-done 71, changed-todo 359, changed-noC 118, const-done 337, const-todo 26.
+
+## 2026-12-04 04:17 CST
+- Resumed after interruption (tree clean at 1909d8a90). Line constants: _evenEraseAllBondInfo and
+  AppDbDeleteAllRecords (erase_all.c, duplicated entry/log literals), _thread_notify_event_handler
+  (+11), ring_task_msg_send (+5), BrightnessLevelToLumAndCurrent (+10), _rxSyncEventCallback (+4),
+  SyncScheduleManagerInit (-9), conversate_heartbeat_check (report code 19 -> 21),
+  svc_universal_setting_get_gesture_apptype (moved to 0x486b3e, line 0x11e). PB_TxEncode* third
+  line is length_line+3 (const_derived.tsv).
+- Not ported (layout): terminal_ui_stop moved to 0x5fe884 and its state block grew 0x2a0 -> 0x2a4
+  (RAM struct size); getRunningAppID and EvenAI_common_data_handler grew (code change, not lines).
+- Build 04:13; ident2 04:14: only the intended send_begin_type2.c DIFF on 2.2.7.14/2.2.8.4, g2c on
+  2.2.6.10. Sim v22922e: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Tracker: changed-done 72, changed-todo 358, changed-noC 118, const-done 347/364, const-todo 16,
+  removed-handled 26, removed-todo 132, removed-noC 121; added 35/233.

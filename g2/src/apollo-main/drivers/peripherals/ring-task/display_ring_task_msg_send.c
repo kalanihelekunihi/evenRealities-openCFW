@@ -32,16 +32,16 @@ static void log_error(uint32_t line,const char *message,const char *compact) {
 int32_t audio_uart_ring_task_msg_send(uint32_t id,const void *data,uint32_t length) {
     uint32_t size=(uint16_t)length;
     if(data==0 && size!=0u) {
-        log_error(0x182u,null_data,null_data_short);
+        log_error(G2_FW_SINCE(2, 2, 9, 22, 0x187u, 0x182u),null_data,null_data_short);
         return -1;
     }
     if(audio_uart_ring_thread_manager.queue==0) {
-        log_error(0x187u,no_queue,no_queue_short);
+        log_error(G2_FW_SINCE(2, 2, 9, 22, 0x18cu, 0x187u),no_queue,no_queue_short);
         return -1;
     }
     uint8_t *node=(uint8_t *)file_heap_allocate(size+8u);
     if(node==0) {
-        log_error(399u,no_memory,no_memory_short);
+        log_error(G2_FW_SINCE(2, 2, 9, 22, 404u, 399u),no_memory,no_memory_short);
         return -1;
     }
     audio_uart_buffer_zero(node,8u,0u);
@@ -53,7 +53,7 @@ int32_t audio_uart_ring_task_msg_send(uint32_t id,const void *data,uint32_t leng
         (void)audio_thread_flags_set(audio_uart_ring_thread_manager.thread,0x400000u);
         return 0;
     }
-    log_error(0x19cu,put_failed,put_failed_short);
+    log_error(G2_FW_SINCE(2, 2, 9, 22, 0x1a1u, 0x19cu),put_failed,put_failed_short);
     audio_file_heap_free(node);
     return -1;
 }

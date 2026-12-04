@@ -1,1 +1,4 @@
 name	old	new	reason
+PB_TxEncodeUnpairInfo	733	753	length_line + 3u in pair_tx_encode (pb_service_pair_mgr.c), length_line already G2_FW_SINCE(2,2,9,22,0x2eeu,0x2dau)
+PB_TxEncodeBleConnectParams	529	549	length_line + 3u in pair_tx_encode, length_line G2_FW_SINCE(2,2,9,22,0x222u,0x20eu)
+PB_TxEncodeDisconnectInfo	641	661	length_line + 3u in pair_tx_encode, length_line G2_FW_SINCE(2,2,9,22,0x292u,0x27eu)

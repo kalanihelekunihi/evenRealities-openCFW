@@ -39,18 +39,18 @@ uint32_t audio_uart_master_prepare(void) {
     audio_uart_master_schedule_queue=audio_queue_new(0x96u,4u,
                                                      audio_uart_master_queue_attrs);
     if(audio_uart_master_schedule_queue==0) {
-        log0(1u,G2_FW_SINCE(2, 2, 7, 14, 1078u, 1074u),0x4000000u,audio_uart_master_e_queue,
+        log0(1u,G2_FW_SINCE(2, 2, 9, 22, 1069u, G2_FW_SINCE(2, 2, 7, 14, 1078u, 1074u)),0x4000000u,audio_uart_master_e_queue,
              audio_uart_master_c_queue);
         return UINT32_MAX;
     }
     uint32_t attrs[9];
     (void)audio_queue_copy_bytes(attrs,audio_uart_master_thread_attrs,36u);
     if(audio_thread_new(audio_uart_master_scheduler_thread,0,attrs)==0) {
-        log0(1u,G2_FW_SINCE(2, 2, 7, 14, 1092u, 1088u),0x4000000u,audio_uart_master_e_thread,
+        log0(1u,G2_FW_SINCE(2, 2, 9, 22, 1083u, G2_FW_SINCE(2, 2, 7, 14, 1092u, 1088u)),0x4000000u,audio_uart_master_e_thread,
              audio_uart_master_c_thread);
         return UINT32_MAX;
     }
-    log0(4u,G2_FW_SINCE(2, 2, 7, 14, 1096u, 1092u),0x10000000u,audio_uart_master_e_ready,
+    log0(4u,G2_FW_SINCE(2, 2, 9, 22, 1087u, G2_FW_SINCE(2, 2, 7, 14, 1096u, 1092u)),0x10000000u,audio_uart_master_e_ready,
          audio_uart_master_c_ready);
     return 0u;
 }

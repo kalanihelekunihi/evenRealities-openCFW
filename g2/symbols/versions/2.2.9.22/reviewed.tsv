@@ -72,3 +72,6 @@ new_address	name	verdict
 0x004608F4	_MasterInputEventDataCmd_TimeoutListener	log-line constants only: base line -9 (to 0x54c; submit-failed line base+3), rest maps; ported in g2/src/apollo-main/app/send-timeout/send_timeout_end.c
 0x00460F74	_MasterDisplayCmd_TimeoutListener	log-line constants only: base line -9 (to 0x5ce; submit-failed line base+3), rest maps; ported in g2/src/apollo-main/app/send-timeout/send_timeout_end.c
 0x004609F4	_MasterDisplayCmd_Listener	log-line constants only: all 15 line numbers -9, rest maps; ported in g2/src/apollo-main/app/send-begin/send_begin_type2.c (also fixes the 2.2.7.14+ exit/unknown lines 0x5b7/0x5ba/0x5c4, which the 2.2.7.14 port had left at 2.2.6.10 values)
+0x00482B8C	AppDbDeleteAllRecords	log-line constant only: movw 0x5c6->0x743 (rest maps, pool tail); ported in g2/src/apollo-main/ble/ble-privacy/display_ble_privacy_erase_all.c
+0x00466ABA	svc_universal_setting_get_gesture_apptype	removed row: moved to 0x486b3e (added span), log line 0x11d->0x11e only, rest maps; ported in g2/src/apollo-main/app/a-10-universal-setting/service_universal_setting.c
+0x00486B3E	svc_universal_setting_get_gesture_apptype	added span: moved body of 0x466aba (see removed row)

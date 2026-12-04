@@ -21,7 +21,7 @@ uint32_t display_driver_case4_read(uint32_t brightness,uint32_t *current,uint32_
         uint32_t lum=numerator/28u+333u;
         *luminance=lum;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,0x223u,lum_text,level,lum,max_lum);
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x22du, 0x223u),lum_text,level,lum,max_lum);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0cc00000u,lum_compact,lum_compact,level,lum,max_lum);
     } else {
@@ -29,7 +29,7 @@ uint32_t display_driver_case4_read(uint32_t brightness,uint32_t *current,uint32_
         *current=amperage;
         *luminance=max_lum;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,0x22du,current_text,level,amperage,max_lum);
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x237u, 0x22du),current_text,level,amperage,max_lum);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0cc00000u,current_compact,current_compact,level,amperage,max_lum);
     }

@@ -36,5 +36,5 @@ void audio_conversate_ui_stop_5b03d8(void) {
     audio_conversate_success_5b03c2();
     uint32_t descriptor[2] = {1u, 3u};
     audio_uart_ring_wear_persist_48eb32(0x40102u, 2u, descriptor);
-    audio_conversate_report_5b02e4(19u, 1u);
+    audio_conversate_report_5b02e4(G2_FW_SINCE(2, 2, 9, 22, 21u, 19u), 1u);
 }

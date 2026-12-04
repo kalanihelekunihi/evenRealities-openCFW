@@ -129,7 +129,7 @@ uint8_t universal_setting_startup_apptype_46651e(uint8_t screen_on, uint8_t oper
 {
     if (operation_type >= 3u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, get_gesture_fn, 0x11du, invalid_op,
+            audio_log_extended(2u, module_tag, source_file, get_gesture_fn, G2_FW_SINCE(2, 2, 9, 22, 0x11eu, 0x11du), invalid_op,
                                (uint32_t)operation_type);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08400000u, invalid_op_short, invalid_op_short,

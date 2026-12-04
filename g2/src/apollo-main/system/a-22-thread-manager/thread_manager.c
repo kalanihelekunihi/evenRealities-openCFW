@@ -306,7 +306,7 @@ void thread_manager_task_4c98c2(void *argument)
 void thread_notify_event_handler_4c995e(uint32_t flags)
 {
     if (flags & SYS_MODE_OTA) {
-        LOG_EXT(3u, fn_notify, 0x13cu, mode_ota);
+        LOG_EXT(3u, fn_notify, G2_FW_SINCE(2, 2, 9, 22, 0x147u, 0x13cu), mode_ota);
         if (LOG_ON())
             (void)compress_log_output(0x0c000000u, mode_ota_short, mode_ota_short);
         if (g2_tm_ota_exit_started == 0u) {
@@ -315,31 +315,31 @@ void thread_notify_event_handler_4c995e(uint32_t flags)
         }
     }
     if (flags & SYS_MODE_POWEROFF) {
-        LOG_EXT(4u, fn_notify, 0x146u, mode_poweroff);
+        LOG_EXT(4u, fn_notify, G2_FW_SINCE(2, 2, 9, 22, 0x151u, 0x146u), mode_poweroff);
         if (LOG_ON())
             (void)compress_log_output(0x10000000u, mode_poweroff_short, mode_poweroff_short);
         thread_task_exit_4c9778(flags);
     }
     if (flags & SYS_MODE_REBOOT) {
-        LOG_EXT(4u, fn_notify, 0x14eu, mode_reboot);
+        LOG_EXT(4u, fn_notify, G2_FW_SINCE(2, 2, 9, 22, 0x159u, 0x14eu), mode_reboot);
         if (LOG_ON())
             (void)compress_log_output(0x10000000u, mode_reboot_short, mode_reboot_short);
         thread_task_exit_4c9778(flags);
     }
     if (flags & SYS_MODE_SHIPMODE) {
-        LOG_EXT(4u, fn_notify, 0x156u, mode_shipmode);
+        LOG_EXT(4u, fn_notify, G2_FW_SINCE(2, 2, 9, 22, 0x161u, 0x156u), mode_shipmode);
         if (LOG_ON())
             (void)compress_log_output(0x10000000u, mode_shipmode_short, mode_shipmode_short);
         thread_task_exit_4c9778(flags);
     }
     if (flags & SYS_MODE_LOWPOWER) {
-        LOG_EXT(4u, fn_notify, 0x15du, mode_lowpower);
+        LOG_EXT(4u, fn_notify, G2_FW_SINCE(2, 2, 9, 22, 0x168u, 0x15du), mode_lowpower);
         if (LOG_ON())
             (void)compress_log_output(0x10000000u, mode_lowpower_short, mode_lowpower_short);
         thread_task_exit_4c9778(flags);
     }
     if (flags & SYS_MODE_TEMP) {
-        LOG_EXT(4u, fn_notify, 0x164u, mode_temp);
+        LOG_EXT(4u, fn_notify, G2_FW_SINCE(2, 2, 9, 22, 0x16fu, 0x164u), mode_temp);
         if (LOG_ON())
             (void)compress_log_output(0x10000000u, mode_temp_short, mode_temp_short);
         thread_task_exit_4c9778(flags);
