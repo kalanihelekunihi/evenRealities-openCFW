@@ -15,13 +15,23 @@ extern void audio_ble_service_discovery_followup_5336e0(uint8_t);
 /* audio_ble_hci_vendor_compare_44b610 (strncmp 0x44b610) is an alias of
  * audio_l2c_strncmp in ble/l2c-log/l2c_log_helpers.c. */
 int32_t audio_ble_hci_vendor_compare_44b610(const void *left,const void *right,uint32_t size);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22: the level-1 arm also emits a rate-limited compact record (message as both strings). */
+extern uint8_t compress_log_rate_allow_43d760(void);
+extern uint32_t compress_log_output(uint32_t,const char *,const char *,...);
+#endif
 static void discovery_log(uint8_t level) {
     static const char module[]="APP";
     static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
     static const char name[]="appDiscStart";
     static const char message[]="Invalid connId in appDiscStart: %d";
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(level,module,source,name,0x7cu,message,0u);
+        audio_log_extended(level,module,source,name,G2_FW_SINCE(2, 2, 9, 22, 0x7du, 0x7cu),message,0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if(level==1u && ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u) &&
+       compress_log_rate_allow_43d760()!=0u)
+        (void)compress_log_output(0x04400000u,message,message,0u);
+#endif
 }
 /* Stock 0x531D60 (appDiscStart) */
 void audio_ble_service_discovery_start(uint8_t connection) {

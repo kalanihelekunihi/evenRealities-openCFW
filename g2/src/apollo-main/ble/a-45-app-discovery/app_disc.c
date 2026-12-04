@@ -105,12 +105,16 @@ static const char c_complete[] = "[app.disc]AppDiscComplete connId:%d status:0x%
 
 /* 2.2.9.22: the level-1 arm also emits a rate-limited compact record (msg as both strings). */
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* compact header 0x04000000 | nargs << 22 (1 arg 0x04400000, 2 args 0x04800000) */
+#define APP_NARGS(...) APP_NARGS_(__VA_ARGS__, 2u, 1u)
+#define APP_NARGS_(a, b, n, ...) n
 extern uint8_t compress_log_rate_allow_43d760(void);
 #define APP_TRACE_WARN_COMPACT(level, msg, ...)                                              \
     do {                                                                                     \
         if ((level) == 1u && ((audio_log_flags() & 1u) || (audio_log_flags() & 4u)) &&      \
             compress_log_rate_allow_43d760() != 0u)                                          \
-            (void)compress_log_output(0x04400000u, msg, msg, __VA_ARGS__);                   \
+            (void)compress_log_output(0x04000000u | (APP_NARGS(__VA_ARGS__) << 22), msg, msg,  \
+                                      __VA_ARGS__);                                  \
     } while (0)
 #else
 #define APP_TRACE_WARN_COMPACT(level, msg, ...) do { } while (0)

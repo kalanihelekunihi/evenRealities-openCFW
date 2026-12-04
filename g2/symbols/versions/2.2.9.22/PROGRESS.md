@@ -210,3 +210,14 @@ added covered 37 of 233 uncovered 196 bytes 108614
   start, restart, print*) also gains a connId-valid helper 0x5492ca and a 0x79 check.
 - Build 05:27; ident2 unchanged (audit objects + g2c). Sim v22922n: DFU_SAME, HCI 924, adv 1,
   display 2, faults 0.
+
+## 05:34 app_disc start/cfgStart/restart (2.2.9.22)
+- appDiscStart (0x7c->0x7d), appDiscCfgStart (0x5d->0x5e), appDiscRestartDiscovery (0xc3->0xc4):
+  level-1 arm adds rate-limited compact record (0x04400000 / 0x04800000 for cfgStart's 2 args).
+  Checked against ndiff 0x5371ec..0x5376da vs 0x548508..0x548a82.
+- Fix to the 05:30 app_disc.c macro: compact header follows the arg count (AppDiscComplete has
+  2 args -> 0x04800000, stock 0x549cfe).
+- Still to do in app_disc: AppDiscProcAttMsg (0x549350) gains DmConnRole + new hook 0x4c8404
+  (disc-fail report, 7 args), "[DISC] fail norm/raw" logs (0x30d, 0x35b) and a reworked
+  config-complete branch; print char/desc info; PairCmpl/Init/Register/ReadDatabaseHash.
+- Build 05:31; ident2 unchanged. Sim v22922o: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
