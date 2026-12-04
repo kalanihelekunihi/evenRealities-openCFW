@@ -43,12 +43,14 @@ typedef struct {
     uint32_t display_width;     /* +0x14 px, default 567 */
     uint32_t scroll_interval_ms;/* +0x18 >= 800 */
     uint32_t countdown_seconds; /* +0x1c */
-    uint32_t use_audio;         /* +0x20 acquire the audio path */
-    uint32_t display_lines;     /* +0x24 5..9 */
-    uint8_t scroll_mode;        /* +0x28 0..2 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t use_audio;         /* +0x20 acquire the audio path (dropped in 2.2.9.22) */
+#endif
+    uint32_t display_lines;     /* +0x24 5..9 (2.2.9.22 +0x20) */
+    uint8_t scroll_mode;        /* +0x28 0..2 (2.2.9.22 +0x24) */
     uint8_t reserved_29[3];
 } g2_teleprompt_config_t;
-_Static_assert(sizeof(g2_teleprompt_config_t) == 0x2c, "stock config copy is 0x2c bytes");
+_Static_assert(sizeof(g2_teleprompt_config_t) == G2_FW_SINCE(2, 2, 9, 22, 0x28, 0x2c), "stock config copy (2.2.9.22 0x5a5bb8: 0x28)");
 
 /* Decoded APP_START control payload. */
 typedef struct {
@@ -56,6 +58,9 @@ typedef struct {
     uint8_t has_config;         /* +0x01 */
     uint8_t reserved_02[2];
     g2_teleprompt_config_t config; /* +0x04 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t field3;             /* +0x2c pb tag 3 (descriptor 0x7ad508); not read by the FSM */
+#endif
 } g2_teleprompt_app_start_t;
 
 /* FSM control block (RAM 0x20109390, 0x44 bytes; cleared on APP_EXIT). */
@@ -69,9 +74,9 @@ typedef struct {
     uint8_t reserved_3e[2];
     uint32_t jump_page;         /* +0x40 */
 } g2_teleprompt_fsm_ctrl_t;
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, config.scroll_mode) == 0x2c, "scroll_mode at +0x2c");
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, jump_page) == 0x40, "jump_page at +0x40");
-_Static_assert(sizeof(g2_teleprompt_fsm_ctrl_t) == 0x44, "stock memset size");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, config.scroll_mode) == G2_FW_SINCE(2, 2, 9, 22, 0x28, 0x2c), "scroll_mode at +0x2c");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, jump_page) == G2_FW_SINCE(2, 2, 9, 22, 0x3c, 0x40), "jump_page at +0x40 (2.2.9.22 jump_set 0x5a5954: +0x3c)");
+_Static_assert(sizeof(g2_teleprompt_fsm_ctrl_t) == G2_FW_SINCE(2, 2, 9, 22, 0x40, 0x44), "stock memset size");
 
 typedef int32_t (*teleprompt_action_t)(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len);
 
@@ -83,7 +88,7 @@ extern uint32_t teleprompt_controller_post_589b68(uint8_t event, uint32_t arg);
 extern uint32_t display_driver_uled_mode_45a568(void);        /* device role, 1 = master */
 extern uint32_t audio_system_alert_command_45a8ee(uint32_t target, uint32_t payload, uint32_t length, uint32_t value);
 extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* event report */
-extern int32_t AUDM_appAcquire(uint32_t user);                /* 0x54f380 */
+extern int32_t AUDM_appAcquire(uint32_t user);                /* 0x54f380 */ extern uint32_t audio_terminal_reset_mode_notice_54f50e(uint32_t app); /* AUDM_appRelease */
 extern void *aeabi_memset_43c0e4(void *dst, uint32_t len, int32_t value);
 extern void *audio_queue_copy_bytes(void *dst, const void *src, uint32_t len); /* 0x439be4 memcpy */
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
@@ -160,8 +165,13 @@ static const char st_running[] = "teleprompt already running (MAIN), treat dupli
 static const char st_running_c[] = "[teleprompt.fsm]teleprompt already running (MAIN), treat duplicate START as success"; /* ROM 0x6ea27c */
 static const char st_bad_state[] = "teleprompt ui state is invalid, no need to start: [%d|%s]"; /* ROM 0x7193f0 */
 static const char st_bad_state_c[] = "[teleprompt.fsm]teleprompt ui state is invalid, no need to start: [%d|%s]"; /* ROM 0x6f67dc */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char st_config[] = "mode = %d, start_page = %d, start_line = %d,total_pages = %d, total_lines = %d, display_width = %d,scroll_interval_ms = %d, countdown_seconds = %d,display_lines = %d, scroll_mode = %d";
+static const char st_config_c[] = "[teleprompt.fsm]mode = %d, start_page = %d, start_line = %d,total_pages = %d, total_lines = %d, display_width = %d,scroll_interval_ms = %d, countdown_seconds = %d,display_lines = %d, scroll_mode = %d";
+#else
 static const char st_config[] = "mode = %d, start_page = %d, start_line = %d,total_pages = %d, total_lines = %d, display_width = %d,scroll_interval_ms = %d, countdown_seconds = %d, use_audio = %d,display_lines = %d, scroll_mode = %d"; /* ROM 0x6d1540 */
 static const char st_config_c[] = "[teleprompt.fsm]mode = %d, start_page = %d, start_line = %d,total_pages = %d, total_lines = %d, display_width = %d,scroll_interval_ms = %d, countdown_seconds = %d, use_audio = %d,display_lines = %d, scroll_mode = %d"; /* ROM 0x6d0d1c */
+#endif
 static const char st_mode[] = "mode is invalid, set to %d"; /* ROM 0x772b74 */
 static const char st_mode_c[] = "[teleprompt.fsm]mode is invalid, set to %d"; /* ROM 0x744514 */
 static const char st_page[] = "start_page_id is invalid, set to %d"; /* ROM 0x75ac44 */
@@ -257,7 +267,7 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     (void)len;
 
     if (start == NULL) {
-        TP_LOG(1u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0x86u, 0x85u), st_null, 0x04000000u, st_null_c);
+        TP_LOG(1u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0x88u, G2_FW_SINCE(2, 2, 7, 14, 0x86u, 0x85u)), st_null, 0x04000000u, st_null_c);
         return -1;
     }
 
@@ -272,11 +282,11 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     } else if (state == TELEPROMPT_UI_MENU) {
         (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_SHOW_MAIN, 0u);
     } else if (state == TELEPROMPT_UI_MAIN) {
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0x97u, 0x96u), st_running, 0x08000000u, st_running_c);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0x99u, G2_FW_SINCE(2, 2, 7, 14, 0x97u, 0x96u)), st_running, 0x08000000u, st_running_c);
         return 0;
     } else {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0x9au, 0x99u), st_bad_state, state,
+            audio_log_extended(1u, module_tag, source_file, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0x9cu, G2_FW_SINCE(2, 2, 7, 14, 0x9au, 0x99u)), st_bad_state, state,
                                teleprompt_ui_state_name_5540bc(state));
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04800000u, st_bad_state_c, st_bad_state_c, state,
@@ -290,6 +300,20 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     g2_teleprompt_config_t *cfg = &ctrl->config;
     if (start != NULL && start->has_config != 0u) {
         (void)audio_queue_copy_bytes(cfg, &start->config, sizeof *cfg);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 2.2.9.22 0x5a5bc4..0x5a5c58: ten arguments, count 10 in the compressed header. */
+        if (audio_log_flags() & 2u)
+            audio_log_extended(3u, module_tag, source_file, fn_app_start, 0xadu, st_config, cfg->mode,
+                               cfg->start_page, cfg->start_line, cfg->total_pages, cfg->total_lines,
+                               cfg->display_width, cfg->scroll_interval_ms, cfg->countdown_seconds,
+                               cfg->display_lines, cfg->scroll_mode);
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            (void)compress_log_output(0x0e800000u, st_config_c,
+                                      st_config_c, cfg->mode, cfg->start_page, cfg->start_line,
+                                      cfg->total_pages, cfg->total_lines, cfg->display_width,
+                                      cfg->scroll_interval_ms, cfg->countdown_seconds,
+                                      cfg->display_lines, cfg->scroll_mode);
+#else
         if (audio_log_flags() & 2u)
             audio_log_extended(3u, module_tag, source_file, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xabu, 0xaau), st_config, cfg->mode,
                                cfg->start_page, cfg->start_line, cfg->total_pages, cfg->total_lines,
@@ -303,48 +327,57 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
                                       cfg->total_pages, cfg->total_lines, cfg->display_width,
                                       cfg->scroll_interval_ms, cfg->countdown_seconds, cfg->use_audio,
                                       cfg->display_lines, cfg->scroll_mode);
+#endif
     }
 
     if (cfg->mode > 2u) {
         cfg->mode = 1u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xb1u, 0xb0u), st_mode, 0x08400000u, st_mode_c, cfg->mode);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xb3u, G2_FW_SINCE(2, 2, 7, 14, 0xb1u, 0xb0u)), st_mode, 0x08400000u, st_mode_c, cfg->mode);
     }
     if (cfg->start_page > cfg->total_pages - 1u) {
         cfg->start_page = 0u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xb6u, 0xb5u), st_page, 0x08400000u, st_page_c, cfg->start_page);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xb8u, G2_FW_SINCE(2, 2, 7, 14, 0xb6u, 0xb5u)), st_page, 0x08400000u, st_page_c, cfg->start_page);
     }
     if (cfg->start_line > G2_FW_SINCE(2, 2, 7, 14, 9u, 30u)) {
         cfg->start_line = 0u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xbbu, 0xbau), st_line, 0x08400000u, st_line_c, cfg->start_line);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xbdu, G2_FW_SINCE(2, 2, 7, 14, 0xbbu, 0xbau)), st_line, 0x08400000u, st_line_c, cfg->start_line);
     }
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     if (cfg->total_lines == 0u || cfg->total_pages * 10u < cfg->total_lines) {
         cfg->total_lines = cfg->total_pages * 10u;
-        TP_LOG(2u, fn_app_start, 0xc2u, st_total, 0x08400000u, st_total_c, cfg->total_lines);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xc4u, 0xc2u), st_total, 0x08400000u, st_total_c, cfg->total_lines);
     }
     if (cfg->total_lines > 0xffffu) {
         cfg->total_lines = 0xffffu;
-        TP_LOG(2u, fn_app_start, 0xc6u, st_total_max, 0x08400000u, st_total_max_c, cfg->total_lines);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xc8u, 0xc6u), st_total_max, 0x08400000u, st_total_max_c, cfg->total_lines);
     }
 #endif
     if (cfg->display_width == 0u) {
         cfg->display_width = 567u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xbfu), st_width, 0x08400000u, st_width_c, cfg->display_width);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xcdu, G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xbfu)), st_width, 0x08400000u, st_width_c, cfg->display_width);
     }
     if (cfg->display_lines - 5u > 4u) {
         cfg->display_lines = 5u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xd1u, 0xc5u), st_lines, 0x08400000u, st_lines_c, cfg->display_lines);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xd3u, G2_FW_SINCE(2, 2, 7, 14, 0xd1u, 0xc5u)), st_lines, 0x08400000u, st_lines_c, cfg->display_lines);
     }
     if (cfg->scroll_mode > 2u) {
         cfg->scroll_mode = 0u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xd7u, 0xcbu), st_scroll, 0x08400000u, st_scroll_c, cfg->scroll_mode);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xd9u, G2_FW_SINCE(2, 2, 7, 14, 0xd7u, 0xcbu)), st_scroll, 0x08400000u, st_scroll_c, cfg->scroll_mode);
     }
     if (cfg->scroll_interval_ms < 800u) {
         cfg->scroll_interval_ms = 800u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xdcu, 0xd0u), st_interval, 0x08400000u, st_interval_c, cfg->scroll_interval_ms);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xdeu, G2_FW_SINCE(2, 2, 7, 14, 0xdcu, 0xd0u)), st_interval, 0x08400000u, st_interval_c, cfg->scroll_interval_ms);
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x5a5f62: AI mode takes the audio path, every other mode releases it. */
+    if (cfg->mode == 0u)
+        (void)AUDM_appAcquire(AUDIO_USER_TELEPROMPT);
+    else
+        (void)audio_terminal_reset_mode_notice_54f50e(AUDIO_USER_TELEPROMPT);
+#else
     if (cfg->use_audio != 0u)
         (void)AUDM_appAcquire(AUDIO_USER_TELEPROMPT);
+#endif
     return 0;
 }
 

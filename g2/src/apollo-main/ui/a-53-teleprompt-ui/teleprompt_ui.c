@@ -64,8 +64,8 @@ typedef struct {
     uint8_t reserved_05[0x0b];
     uint32_t total_pages;       /* +0x10 */
     uint32_t total_lines;       /* +0x14 */
-    uint8_t reserved_18[0x10];
-    uint32_t visible_lines;     /* +0x28 */
+    uint8_t reserved_18[G2_FW_SINCE(2, 2, 9, 22, 0x0c, 0x10)];
+    uint32_t visible_lines;     /* +0x28 (2.2.9.22 +0x24; fields below -4) */
     uint8_t scroll_mode;        /* +0x2c 1 = page step, 2 = locked */
     uint8_t reserved_2d[3];
     uint32_t ai_page_id;        /* +0x30 */
@@ -73,8 +73,8 @@ typedef struct {
     uint32_t ai_char_id;        /* +0x38 */
 } g2_teleprompt_fsm_ctrl_t;
 _Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, total_pages) == 0x10, "total_pages at +0x10");
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, scroll_mode) == 0x2c, "scroll_mode at +0x2c");
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_char_id) == 0x38, "ai_char_id at +0x38");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, scroll_mode) == G2_FW_SINCE(2, 2, 9, 22, 0x28, 0x2c), "scroll_mode at +0x2c");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_char_id) == G2_FW_SINCE(2, 2, 9, 22, 0x34, 0x38), "ai_char_id at +0x38");
 
 /* Teleprompt UI/page-window state (RAM 0x20073068, 0x48 bytes); field names
  * follow ui/a-54-teleprompt-ui/teleprompt_ui_internal.h. */

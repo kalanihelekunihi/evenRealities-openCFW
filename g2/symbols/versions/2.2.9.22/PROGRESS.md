@@ -164,3 +164,27 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - Build 04:56, ident2: 2.2.7.14/2.2.8.4 DIFF only in the 9 fixed objects; 2.2.6.10 unchanged
   (g2c DIFF is the uncommitted working-tree change). Sim v22922k: DFU_SAME, HCI 924, adv 1,
   display 2, faults 0.
+
+## 2026-12-04 05:11 CST - teleprompt struct
+- 2.2.9.22 drops use_audio from the teleprompt document config (0x2c -> 0x28 bytes): display_lines
+  +0x20, scroll_mode +0x24 in the config; FSM control block 0x44 -> 0x40 (ai_sync 0x2c, jump
+  0x39/0x3c, page_covered 0x38). Checked in stock: app_start 0x5a5b0a (memcpy 0x28, ldr [r5,#36],
+  ldrb [r5,#40]), jump_set/clear 0x5a5954/0x5a5962 (+0x39/+0x3c), page_data 0x5a624a,
+  visible_lines 0x56d2a0, ai_sync 0x5a6344 (+0x2c), timer auto_reflash 0x5a25ae and
+  ui_main_input 0x56deb6 (+0x28), heartbeat/event handlers 0x5a194e/0x5a1c28 (+0x38), memset 0x40
+  at 0x5a1f92. Gated in all seven struct copies (teleprompt_fsm.c, teleprompt.c,
+  teleprompt_timer_mgr.c, teleprompt_line_view.c, teleprompt_fsm_actions.c, teleprompt_ui.c,
+  teleprompt_ui_internal.h).
+- nanopb: config descriptor (2.2.9.22 ROM 0x76a70c / desc 0x7a5338) 11 -> 10 fields; APP_START
+  control descriptor (0x7ad508 / 0x7a5350) config size 0x28 plus a new u8 tag 3 at +0x2c (not
+  read by the FSM; field3 in g2_teleprompt_app_start_t).
+- teleprompt_action_app_start: config log without use_audio (header 0x0e800000, 10 args); at the
+  end AI mode (mode 0) acquires audio, other modes call AUDM_appRelease; all its log lines +2.
+- teleprompt_timer_mgr_process_auto_reflash countdown-end line 0x146.
+- Not yet: the file list grew 0xf52 -> 0xf54 (two new bytes read at +0xf52/+0xf53 by
+  teleprompt_action_file_list 0x5a612c and teleprompt_ui_action_file_list_update 0x56e808);
+  prvCommand_teleprompt (CLI start payload with the old layout) is gone in 2.2.9.22 - still built.
+- audit922.py (audit-lines/) runs the same log-line audit against stock 2.2.9.22: 136 functions
+  still carry a 2.2.6.10 value that 2.2.9.22 changed (to-do list, overlaps the tracker).
+- Build 05:08, ident2 unchanged (only the audit objects + g2c). Sim v22922l: DFU_SAME, HCI 924,
+  adv 1, display 2, faults 0.

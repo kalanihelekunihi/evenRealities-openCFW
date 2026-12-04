@@ -68,8 +68,8 @@ typedef struct {
     uint8_t reserved_05[0x0f];
     uint32_t total_lines;       /* +0x14 */
     int32_t display_width;      /* +0x18 */
-    uint8_t reserved_1c[0x0c];
-    uint32_t display_lines;     /* +0x28 */
+    uint8_t reserved_1c[G2_FW_SINCE(2, 2, 9, 22, 0x08, 0x0c)];
+    uint32_t display_lines;     /* +0x28 (2.2.9.22 +0x24; fields below -4) */
     uint8_t scroll_mode;        /* +0x2c 1 = page step */
     uint8_t reserved_2d[3];
     uint32_t ai_page_id;        /* +0x30 */
@@ -77,8 +77,8 @@ typedef struct {
     uint32_t ai_char_id;        /* +0x38 */
 } g2_teleprompt_fsm_ctrl_t;
 _Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, total_lines) == 0x14, "total_lines at +0x14");
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, display_lines) == 0x28, "display_lines at +0x28");
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_char_id) == 0x38, "ai_char_id at +0x38");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, display_lines) == G2_FW_SINCE(2, 2, 9, 22, 0x24, 0x28), "display_lines at +0x28");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_char_id) == G2_FW_SINCE(2, 2, 9, 22, 0x34, 0x38), "ai_char_id at +0x38");
 
 extern g2_teleprompt_ui_t g2_teleprompt_ui_window;       /* RAM 0x2006fb1c */
 extern g2_teleprompt_fsm_ctrl_t g2_teleprompt_fsm_ctrl;  /* RAM 0x20109390 */

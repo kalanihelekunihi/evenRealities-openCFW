@@ -17,8 +17,8 @@ typedef struct {
     uint8_t reserved_05[0x0b];
     uint32_t total_pages;       /* +0x10 */
     uint32_t total_lines;       /* +0x14 (2.2.7.14) */
-    uint8_t reserved_18[0x10];
-    uint32_t display_lines;     /* +0x28 (2.2.7.14) */
+    uint8_t reserved_18[G2_FW_SINCE(2, 2, 9, 22, 0x0c, 0x10)];
+    uint32_t display_lines;     /* +0x28 (2.2.7.14; 2.2.9.22 +0x24, fields below -4) */
     uint8_t reserved_2c[4];
     uint32_t ai_sync[3];        /* +0x30 last page/line/char from the app */
     uint8_t reserved_3c;
@@ -26,9 +26,9 @@ typedef struct {
     uint8_t reserved_3e[2];
     uint32_t jump_page;         /* +0x40 */
 } g2_teleprompt_fsm_ctrl_t;
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, display_lines) == 0x28, "display_lines at +0x28");
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_sync) == 0x30, "ai_sync at +0x30");
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, jump_page) == 0x40, "jump_page at +0x40");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, display_lines) == G2_FW_SINCE(2, 2, 9, 22, 0x24, 0x28), "display_lines at +0x28");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_sync) == G2_FW_SINCE(2, 2, 9, 22, 0x2c, 0x30), "ai_sync at +0x30");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, jump_page) == G2_FW_SINCE(2, 2, 9, 22, 0x3c, 0x40), "jump_page at +0x40");
 
 /* Teleprompt UI/page-window state (RAM 0x20073068; 2.2.7.14 0x2006fb1c). */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

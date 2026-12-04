@@ -57,12 +57,12 @@ enum {
 /* Teleprompt FSM control block (RAM 0x20109390, cleared as 0x44 bytes on exit). */
 typedef struct {
     uint8_t state;              /* +0x00 0 idle, 1 running (app connected) */
-    uint8_t reserved_01[0x3b];
-    uint8_t page_covered;       /* +0x3c another page is in front, heartbeat paused */
+    uint8_t reserved_01[G2_FW_SINCE(2, 2, 9, 22, 0x37, 0x3b)];
+    uint8_t page_covered;       /* +0x3c another page is in front, heartbeat paused (2.2.9.22 +0x38) */
     uint8_t reserved_3d[7];
 } g2_teleprompt_fsm_ctrl_t;
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, page_covered) == 0x3c, "covered at +0x3c");
-_Static_assert(sizeof(g2_teleprompt_fsm_ctrl_t) == 0x44, "stock memset size");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, page_covered) == G2_FW_SINCE(2, 2, 9, 22, 0x38, 0x3c), "covered at +0x3c");
+_Static_assert(sizeof(g2_teleprompt_fsm_ctrl_t) == G2_FW_SINCE(2, 2, 9, 22, 0x40, 0x44), "stock memset size (2.2.9.22 0x5a1f92: 0x40)");
 
 /* Display request to app 6 (8 bytes). */
 typedef struct {

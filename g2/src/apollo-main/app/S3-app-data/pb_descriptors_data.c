@@ -329,15 +329,31 @@ static const uint32_t field_info_76e168[6] = {
     0x20013811u, 0x00040004u,
 };
 /* ROM 0x7390d4 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x76a70c: use_audio (tag 9 @0x20) dropped; display_lines tag 9 @0x20, scroll_mode tag 10 @0x24. */
+static const uint32_t field_info_7390d4[10] = {
+    0x10001204u, 0x40041208u, 0x4008120cu, 0x400c1210u,
+    0x40101214u, 0x40141218u, 0x4018121cu, 0x401c1220u,
+    0x40201224u, 0x10241228u,
+};
+#else
 static const uint32_t field_info_7390d4[11] = {
     0x10001204u, 0x40041208u, 0x4008120cu, 0x400c1210u,
     0x40101214u, 0x40141218u, 0x4018121cu, 0x401c1220u,
     0x40201224u, 0x40241228u, 0x1028122cu,
 };
+#endif
 /* ROM 0x7896f0 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x7ad508: config submessage 0x28 bytes, new u8 field tag 3 @0x2c. */
+static const uint32_t field_info_7896f0[4] = {
+    0x10001204u, 0x30011809u, 0x00280004u, 0x102c120cu,
+};
+#else
 static const uint32_t field_info_7896f0[3] = {
     0x10001204u, 0x30011809u, 0x002c0004u,
 };
+#endif
 /* ROM 0x783dd4 */
 static const uint32_t field_info_783dd4[4] = {
     0x00011605u, 0x00420000u, 0x00011609u, 0x00820042u,
@@ -867,10 +883,10 @@ const pb_msgdesc_t g2_module_configure_pb_fields = {
     field_info_76e168, submsg_info_78b5c4, NULL, NULL, 4u, 0u, 4u};
 /* ROM 0x77c334 */
 static const pb_msgdesc_t g2_pb_msgdesc_77c334 = {
-    field_info_7390d4, submsg_info_78f424, NULL, NULL, 11u, 0u, 11u};
+    field_info_7390d4, submsg_info_78f424, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 10u, 11u), 0u, G2_FW_SINCE(2, 2, 9, 22, 10u, 11u)}; /* 2.2.9.22 ROM 0x7a5338 */
 /* ROM 0x77c34c */
 static const pb_msgdesc_t g2_pb_msgdesc_77c34c = {
-    field_info_7896f0, submsg_info_78eac4, NULL, NULL, 2u, 0u, 2u};
+    field_info_7896f0, submsg_info_78eac4, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 3u, 2u), 0u, G2_FW_SINCE(2, 2, 9, 22, 3u, 2u)}; /* 2.2.9.22 ROM 0x7a5350 */
 /* ROM 0x77c31c */
 static const pb_msgdesc_t g2_pb_msgdesc_77c31c = {
     field_info_783dd4, submsg_info_78f420, NULL, NULL, 2u, 0u, 2u};

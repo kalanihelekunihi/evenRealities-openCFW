@@ -87,11 +87,11 @@ typedef struct {
     uint8_t reserved_05[0x17];
     uint32_t auto_scroll_ms;    /* +0x1c */
     uint32_t countdown_sec;     /* +0x20 */
-    uint8_t reserved_24[8];
-    uint8_t scroll_mode;        /* +0x2c 2 = locked */
+    uint8_t reserved_24[G2_FW_SINCE(2, 2, 9, 22, 4, 8)];
+    uint8_t scroll_mode;        /* +0x2c 2 = locked (2.2.9.22 +0x28) */
 } g2_teleprompt_fsm_ctrl_t;
 _Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, auto_scroll_ms) == 0x1c, "interval at +0x1c");
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, scroll_mode) == 0x2c, "scroll_mode at +0x2c");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, scroll_mode) == G2_FW_SINCE(2, 2, 9, 22, 0x28, 0x2c), "scroll_mode at +0x2c");
 
 extern g2_teleprompt_ui_t g2_teleprompt_ui_window;               /* RAM 0x20073068 */
 extern g2_teleprompt_fsm_ctrl_t g2_teleprompt_fsm_ctrl;          /* RAM 0x20109390 */
@@ -308,7 +308,7 @@ void teleprompt_timer_mgr_process_auto_reflash_58922c(void)
         g2_teleprompt_countdown_running_2007502b = 0u;
         g2_teleprompt_countdown_done_2007502a = 1u;
         ui->start_timestamp = service_time_rtc_refresh();
-        TIMER_LOG(3u, fn_process, 0x138u, 0x0c400000u, msg_countdown_end, ui->start_timestamp);
+        TIMER_LOG(3u, fn_process, G2_FW_SINCE(2, 2, 9, 22, 0x146u, 0x138u), 0x0c400000u, msg_countdown_end, ui->start_timestamp);
         teleprompt_timer_start_by_config_588f1a(TP_TIMER_AUTO_SCROLL);
     }
     if (g2_teleprompt_auto_scroll_running_20075029 != 0u && ui->state == TP_UI_STATE_MAIN &&

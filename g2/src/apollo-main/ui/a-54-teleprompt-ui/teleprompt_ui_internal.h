@@ -95,11 +95,11 @@ typedef struct {
     uint32_t total_pages;       /* +0x0c */
     uint32_t total_lines;       /* +0x10 */
     int32_t display_width;      /* +0x14 */
-    uint8_t reserved_18[0x0c];
-    uint32_t display_lines;     /* +0x24 */
+    uint8_t reserved_18[G2_FW_SINCE(2, 2, 9, 22, 0x08, 0x0c)];
+    uint32_t display_lines;     /* +0x24 (2.2.9.22 +0x20: use_audio dropped) */
 } g2_teleprompt_doc_t;
 _Static_assert(offsetof(g2_teleprompt_doc_t, display_width) == 0x14, "width at +0x14");
-_Static_assert(offsetof(g2_teleprompt_doc_t, display_lines) == 0x24, "lines at +0x24");
+_Static_assert(offsetof(g2_teleprompt_doc_t, display_lines) == G2_FW_SINCE(2, 2, 9, 22, 0x20, 0x24), "lines at +0x24");
 
 /* Teleprompt FSM control block (RAM 0x20109390). */
 typedef struct {
@@ -109,7 +109,7 @@ typedef struct {
     uint8_t reserved_2d[3];
     uint32_t ai_sync[3];        /* +0x30 page, line, char from the last AI sync */
 } g2_teleprompt_fsm_ctrl_t;
-_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_sync) == 0x30, "ai_sync at +0x30");
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_sync) == G2_FW_SINCE(2, 2, 9, 22, 0x2c, 0x30), "ai_sync at +0x30");
 
 /* File list from the phone (teleprompt_file_list_get). */
 typedef struct {
