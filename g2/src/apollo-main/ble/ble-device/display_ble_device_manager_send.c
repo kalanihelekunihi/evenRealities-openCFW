@@ -1,5 +1,6 @@
 /* Native DEV_SendMessage 0x4c659a, queue error counter and diagnostics. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern uint8_t audio_ble_device_manager_state[]; /* RAM 0x2000060c, queue at +12 */
 extern volatile uint8_t audio_ble_device_manager_queue_errors; /* RAM 0x20074fb2 */
 extern int32_t audio_cmsis_queue_put(void *,const void *,uint8_t,uint32_t); /* 0x449abe */
@@ -19,7 +20,7 @@ void audio_ble_device_manager_send(const uint8_t *message) {
     audio_ble_device_manager_queue_errors=(uint8_t)(audio_ble_device_manager_queue_errors+1u);
     if(audio_ble_device_manager_queue_errors==0u) return;
     if(audio_log_level()&2u)
-        audio_log_extended(2u,module,source,function,0x10cu,
+        audio_log_extended(2u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 274u, 268u),
             "[DEV_SendMessage]osMessageQueuePut error:0x%x",status);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x08400000u,

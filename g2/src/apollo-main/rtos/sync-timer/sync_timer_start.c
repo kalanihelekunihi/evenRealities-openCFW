@@ -1,6 +1,7 @@
 /* Native SyncTimeoutDetectionThreadStartup 0x45d34c and timer callback
  * 0x45d302. Timer constructor 0x4493b0 remains a true CMSIS child. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern void *audio_uart_sync_timer_sem; /* *DAT_0045dd38 */
 extern void *audio_uart_sync_timer_handle; /* *DAT_0045dd48 */
@@ -44,23 +45,23 @@ void audio_uart_sync_timer_callback(void *unused) {
 uint32_t audio_uart_sync_timer_start(void) {
     audio_uart_sync_timer_sem=audio_uart_sync_sem_new(0xffffu,0u,0);
     if(audio_uart_sync_timer_sem==0) {
-        log0(1u,0x459u,0x4000000u,audio_uart_timer_e_sem,
+        log0(1u,G2_FW_SINCE(2, 2, 7, 14, 1117u, 1113u),0x4000000u,audio_uart_timer_e_sem,
              audio_uart_timer_c_sem);
         return UINT32_MAX;
     }
     audio_uart_sync_timer_handle=audio_uart_timer_new(
         audio_uart_sync_timer_callback,1u,0,0);
     if(audio_uart_sync_timer_handle==0) {
-        log0(1u,0x45fu,0x4000000u,audio_uart_timer_e_create,
+        log0(1u,G2_FW_SINCE(2, 2, 7, 14, 1123u, 1119u),0x4000000u,audio_uart_timer_e_create,
              audio_uart_timer_c_create);
         return UINT32_MAX;
     }
     if(audio_timer_start(audio_uart_sync_timer_handle,100u)!=0) {
-        log0(1u,0x465u,0x4000000u,audio_uart_timer_e_start,
+        log0(1u,G2_FW_SINCE(2, 2, 7, 14, 1129u, 1125u),0x4000000u,audio_uart_timer_e_start,
              audio_uart_timer_c_start);
         return UINT32_MAX;
     }
-    log0(4u,0x468u,0x10000000u,audio_uart_timer_e_ok,
+    log0(4u,G2_FW_SINCE(2, 2, 7, 14, 1132u, 1128u),0x10000000u,audio_uart_timer_e_ok,
          audio_uart_timer_c_ok);
     return 0u;
 }

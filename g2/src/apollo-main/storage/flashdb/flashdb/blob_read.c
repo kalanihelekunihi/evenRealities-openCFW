@@ -1,4 +1,5 @@
 #include "blob_read.h"
+#include "g2_fw_version.h"
 _Static_assert(sizeof(g2_blob)==20,"ARM blob size");
 _Static_assert(__builtin_offsetof(g2_blob,saved_len)==16,"saved length offset");
 /* Stock pool 0x5412c8 = 0x2005dffc: two fdb_kvdb objects, stride 0x8ac (movw 2220 at 0x541192). */
@@ -26,7 +27,7 @@ uint32_t g2_flashdb_candidate_blob_read(uint32_t index,uint32_t key,uint32_t buf
     uint32_t result=g2_flashdb_candidate_get_blob((uint32_t)(uintptr_t)g2_flashdb_db_rows+(index&255u)*2220u,key,&blob);
     if (blob.saved_len==0) {
         if (g2_flashdb_candidate_flags() & 2u)
-            g2_flashdb_candidate_log(1,(uint32_t)(uintptr_t)blob_read_module,(uint32_t)(uintptr_t)blob_read_source,(uint32_t)(uintptr_t)blob_read_function,241,(uint32_t)(uintptr_t)blob_read_fail,key,result);
+            g2_flashdb_candidate_log(1,(uint32_t)(uintptr_t)blob_read_module,(uint32_t)(uintptr_t)blob_read_source,(uint32_t)(uintptr_t)blob_read_function,G2_FW_SINCE(2, 2, 7, 14, 268u, 241),(uint32_t)(uintptr_t)blob_read_fail,key,result);
         if ((g2_flashdb_candidate_flags() & 1u) || (g2_flashdb_candidate_flags() & 4u))
             g2_flashdb_candidate_compress(0x4800000,(uint32_t)(uintptr_t)blob_read_fail_short,(uint32_t)(uintptr_t)blob_read_fail_short,key,result);
     }

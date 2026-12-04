@@ -1,6 +1,7 @@
 /* Native PeerData listener 0x45d554. Event byte 0x0d and message
  * offsets +8/+16/+20 are authenticated by the native callback body. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 typedef void (*uart_timeout_callback)(uint32_t);
 typedef void (*uart_timeout_dispatch)(uint32_t,void *,uint32_t,uint32_t);
@@ -54,12 +55,12 @@ uint32_t audio_uart_send_begin4(uint32_t unused,void *message,
     (void)unused;(void)unused2;(void)unused3;
     uint32_t data_word=word(message,8u);
     if(data_word==0u) {
-        log0(4u,0x483u,0x10000000u,audio_uart_begin_e_null,
+        log0(4u,G2_FW_SINCE(2, 2, 7, 14, 1159u, 1155u),0x10000000u,audio_uart_begin_e_null,
              audio_uart_begin_c_null);
         uint32_t node_word=word(message,16u);
         if(node_word!=0u) {
             void *node=(void *)(uintptr_t)node_word;
-            log_event(0x486u,*(uint16_t *)(void *)((uint8_t *)node+4u));
+            log_event(G2_FW_SINCE(2, 2, 7, 14, 1162u, 1158u),*(uint16_t *)(void *)((uint8_t *)node+4u));
             audio_file_heap_free((void *)(uintptr_t)word(node,8u));
             audio_file_heap_free(node);
         }
@@ -68,18 +69,18 @@ uint32_t audio_uart_send_begin4(uint32_t unused,void *message,
     if(*(const uint8_t *)(uintptr_t)data_word!=0x0du) return 3u;
     uint32_t node_word=word(message,16u);
     if(node_word==0u) {
-        log0(2u,0x491u,0x8000000u,audio_uart_begin_e_userdata,
+        log0(2u,G2_FW_SINCE(2, 2, 7, 14, 1173u, 1169u),0x8000000u,audio_uart_begin_e_userdata,
              audio_uart_begin_c_userdata);
         return 3u;
     }
-    log0(4u,0x497u,0x10000000u,audio_uart_begin4_e_received,
+    log0(4u,G2_FW_SINCE(2, 2, 7, 14, 1179u, 1175u),0x10000000u,audio_uart_begin4_e_received,
          audio_uart_begin4_c_received);
     uint32_t callback_word=word(message,20u);
     if(callback_word!=0u) {
         uart_timeout_callback callback=(uart_timeout_callback)(uintptr_t)callback_word;
         if(audio_uart_timeout_submit(audio_uart_timeout_dispatch,0u,(void *)callback,
                                       0u,0u)!=0u) {
-            log0(1u,0x49au,0x4000000u,audio_uart_begin_e_submit,
+            log0(1u,G2_FW_SINCE(2, 2, 7, 14, 1182u, 1178u),0x4000000u,audio_uart_begin_e_submit,
                  audio_uart_begin_c_submit);
             callback(0u);
         }

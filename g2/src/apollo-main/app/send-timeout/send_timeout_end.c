@@ -1,7 +1,9 @@
 /* Five native timeout-listener bodies: 0x45d710, 0x45d9cc,
  * 0x45dc84, 0x45df24, and 0x45e5a4. All enqueue the received
- * callback with status -2, then invoke it directly if enqueue fails. */
+ * callback with status -2, then invoke it directly if enqueue fails.
+ * 2.2.7.14: sync_framework.c log lines shift by +4 (submit-failed line = base+3). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 typedef void (*uart_timeout_callback)(uint32_t status);
 typedef void (*uart_timeout_dispatch)(uint32_t,void *,uint32_t,uint32_t);
@@ -77,7 +79,7 @@ uint32_t audio_uart_send_end4(uint32_t unused,uart_timeout_callback callback,
                        audio_uart_timeout_name_peer,
                        audio_uart_timeout_compact_peer,
                        audio_uart_timeout_submit_compact_peer,
-                       4u,0x4acu,callback);
+                       4u,G2_FW_SINCE(2, 2, 7, 14, 0x4b0u, 0x4acu),callback);
 }
 /* Stock 0x45D9CC (UserDataCmd timeout listener) */
 uint32_t audio_uart_send_end_type1(uint32_t unused,uart_timeout_callback callback,
@@ -85,7 +87,7 @@ uint32_t audio_uart_send_end_type1(uint32_t unused,uart_timeout_callback callbac
     (void)unused;(void)unused2;(void)unused3;
     return timeout_end(audio_uart_timeout_module,audio_uart_timeout_source,
                        audio_uart_timeout_name_user,audio_uart_timeout_compact,
-                       audio_uart_timeout_submit_compact,4u,0x4e5u,callback);
+                       audio_uart_timeout_submit_compact,4u,G2_FW_SINCE(2, 2, 7, 14, 0x4e9u, 0x4e5u),callback);
 }
 /* Stock 0x45DC84 (SlaveScheduleModuleDataCmd timeout listener) */
 uint32_t audio_uart_send_end0(uint32_t unused,uart_timeout_callback callback,
@@ -93,7 +95,7 @@ uint32_t audio_uart_send_end0(uint32_t unused,uart_timeout_callback callback,
     (void)unused;(void)unused2;(void)unused3;
     return timeout_end(audio_uart_timeout_module,audio_uart_timeout_source,
                        audio_uart_timeout_name_slave,audio_uart_timeout_compact,
-                       audio_uart_timeout_submit_compact,4u,0x519u,callback);
+                       audio_uart_timeout_submit_compact,4u,G2_FW_SINCE(2, 2, 7, 14, 0x51du, 0x519u),callback);
 }
 /* Stock 0x45DF24 (MasterInputEventDataCmd timeout listener) */
 uint32_t audio_uart_send_end3(uint32_t unused,uart_timeout_callback callback,
@@ -101,7 +103,7 @@ uint32_t audio_uart_send_end3(uint32_t unused,uart_timeout_callback callback,
     (void)unused;(void)unused2;(void)unused3;
     return timeout_end(audio_uart_timeout_module,audio_uart_timeout_source,
                        audio_uart_timeout_name_input,audio_uart_timeout_compact,
-                       audio_uart_timeout_submit_compact,4u,0x551u,callback);
+                       audio_uart_timeout_submit_compact,4u,G2_FW_SINCE(2, 2, 7, 14, 0x555u, 0x551u),callback);
 }
 /* Stock 0x45E5A4 (MasterDisplayCmd timeout listener) */
 uint32_t audio_uart_send_end_type2(uint32_t unused,uart_timeout_callback callback,
@@ -111,5 +113,5 @@ uint32_t audio_uart_send_end_type2(uint32_t unused,uart_timeout_callback callbac
                        audio_uart_timeout_source_display,
                        audio_uart_timeout_name_display,
                        audio_uart_timeout_compact_display,
-                       audio_uart_timeout_submit_compact,3u,0x5d3u,callback);
+                       audio_uart_timeout_submit_compact,3u,G2_FW_SINCE(2, 2, 7, 14, 0x5d7u, 0x5d3u),callback);
 }

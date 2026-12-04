@@ -8,14 +8,16 @@
  * of the device being unpaired plus its device type at +6 (0xff = none). */
 #include <stdint.h>
 #include <stddef.h>
+#include "g2_fw_version.h"
 
-/* Application connection control blocks at RAM 0x200717b0 (three 0x30-byte rows). */
+/* Application connection control blocks appConnCb[3] (RAM 0x200717b0; three
+ * 0x30-byte rows, 0x44 from 2.2.7.14: findConnIdByAddr 0x4dd9c0 "movs r1, #68"). */
 typedef struct {
     uint8_t reserved0[4];
     uint8_t conn_id;        /* +4, 0 = slot free */
-    uint8_t reserved5[0x2b];
+    uint8_t reserved5[G2_FW_SINCE(2, 2, 7, 14, 0x3fu, 0x2bu)];
 } g2_app_conn_cb_t;
-_Static_assert(sizeof(g2_app_conn_cb_t) == 0x30u, "app connection block");
+_Static_assert(sizeof(g2_app_conn_cb_t) == G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u), "app connection block");
 #define PEER_MGR_CONN_SLOTS 3
 
 typedef struct {

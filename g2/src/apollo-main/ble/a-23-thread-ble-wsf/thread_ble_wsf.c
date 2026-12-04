@@ -12,6 +12,7 @@
  * before each notification and released from the TX-complete event. */
 #include <stdint.h>
 #include <stddef.h>
+#include "g2_fw_version.h"
 
 /* CMSIS-RTOS2 osThreadAttr_t. */
 typedef struct {
@@ -149,7 +150,7 @@ static __attribute__((noinline)) void _thread_resource_init(void)
 
     ctx->tx_semaphore = osSemaphoreNew(1u, 1u, NULL);
     WSF_ASSERT_NOT_NULL(ctx->tx_semaphore);
-    WSF_LOG(4u, 0x10800000u, fn_resource_init, 108u, sem_ready, sem_ready_s, 1, 1);
+    WSF_LOG(4u, 0x10800000u, fn_resource_init, G2_FW_SINCE(2, 2, 7, 14, 109u, 108u), sem_ready, sem_ready_s, 1, 1);
     cb_ble_status_init_4abcb0();
 }
 

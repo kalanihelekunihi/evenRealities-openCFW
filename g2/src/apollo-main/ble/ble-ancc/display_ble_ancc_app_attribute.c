@@ -63,14 +63,14 @@ uint32_t audio_ble_ancc_rx_sync_callback_4bed0e(uint32_t status){
     static const char status_msg[]="SyncStatus = %d";
     static const char status_short[]="[ble.ancc]SyncStatus = %d";
     if(audio_log_level()&2u)
-        audio_log_extended(4u,module,path,"_rxSyncEventCallback",0x174u,status_msg,status);
+        audio_log_extended(4u,module,path,"_rxSyncEventCallback",G2_FW_SINCE(2, 2, 7, 14, 0x17cu, 0x174u),status_msg,status);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10400000u,status_short,status_short,status);
     if(status!=0u){
         static const char error[]="!!!!!!!!!!!!!!!Dual-Glasses Communication ERROR = %d!!!!!!!!!!!!!!!";
         static const char error_short[]="[ble.ancc]!!!!!!!!!!!!!!!Dual-Glasses Communication ERROR = %d!!!!!!!!!!!!!!!";
         if(audio_log_level()&2u)
-            audio_log_extended(1u,module,path,"_rxSyncEventCallback",0x176u,error,status);
+            audio_log_extended(1u,module,path,"_rxSyncEventCallback",G2_FW_SINCE(2, 2, 7, 14, 0x17eu, 0x176u),error,status);
         if((audio_log_level()&1u)||(audio_log_level()&4u))
             (void)compressed_log_output(0x04400000u,error_short,error_short,status);
     }

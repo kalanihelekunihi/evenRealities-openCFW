@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 /* AUD_SendMessage, native 0x53c638..0x53c6b1. Product dispatch
  * state at 0x20003f98 owns queue at +12 and task at +8. */
@@ -34,7 +35,7 @@ void stock_audio_submit(const void *message) {
         return;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, file, function, 281u,
+        audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 283u, 281u),
                            failed, status);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x04400000u, simple_failed,

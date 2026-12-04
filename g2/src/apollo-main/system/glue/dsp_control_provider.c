@@ -37,7 +37,7 @@ static int32_t dmic_control(uint32_t enable, uint32_t failure_line,
 
 /* Stock 0x57D6B4 (SVC_CodecDMICOpen) */
 int32_t audio_dsp_enable(void) {
-    return dmic_control(1, G2_FW_SINCE(2, 2, 7, 14, 850u, 811), 814, "SVC_CodecDMICOpen",
+    return dmic_control(1, G2_FW_SINCE(2, 2, 7, 14, 850u, 811), G2_FW_SINCE(2, 2, 7, 14, 853u, 814), "SVC_CodecDMICOpen",
                         "DMICOpen failed: %d, rsp=0x%04X", "DMICOpen success",
                         "[codec.host]DMICOpen failed: %d, rsp=0x%04X",
                         "[codec.host]DMICOpen success");
@@ -45,7 +45,7 @@ int32_t audio_dsp_enable(void) {
 
 /* Stock 0x57D794 (SVC_CodecDMICClose) */
 int32_t audio_dsp_disable(void) {
-    return dmic_control(0, G2_FW_SINCE(2, 2, 7, 14, 862u, 823), 826, "SVC_CodecDMICClose",
+    return dmic_control(0, G2_FW_SINCE(2, 2, 7, 14, 862u, 823), G2_FW_SINCE(2, 2, 7, 14, 865u, 826), "SVC_CodecDMICClose",
                         "DMICClose failed: %d, rsp=0x%04X", "DMICClose success",
                         "[codec.host]DMICClose failed: %d, rsp=0x%04X",
                         "[codec.host]DMICClose success");

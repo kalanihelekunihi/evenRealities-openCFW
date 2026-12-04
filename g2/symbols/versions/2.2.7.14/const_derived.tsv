@@ -1,0 +1,28 @@
+name	old	new	reason
+teleprompt_ui_init	72	444	memset size is sizeof(g2_teleprompt_ui_t), asserted 0x1bc for 2.2.7.14 in teleprompt_ui.c
+teleprompt_ui_deinit	72	444	memset size is sizeof(g2_teleprompt_ui_t), asserted 0x1bc for 2.2.7.14 in teleprompt_ui.c
+am_devices_mspi_jbd4010_configure	267	268	canvas_x out-of-range log in a dead branch: canvas_x is the constant 12, so C omits the clamp
+am_devices_mspi_jbd4010_configure	273	274	canvas_y out-of-range log in a dead branch: canvas_y is the constant 10, so C omits the clamp
+PeerDataReplyListener	571	575	unknown-command line is base+0x13; base is G2_FW_SINCE(0x22c,0x228) in listener_common.c
+UserDataReplyListener	542	546	unknown-command line is base+0x13; base is G2_FW_SINCE(0x20f,0x20b) in listener_common.c
+_MasterInputEventDataCmd_TimeoutListener	1364	1368	submit-failed line is base+3 in send_timeout_end.c timeout_end()
+_SlaveScheduleModuleDataCmd_TimeoutListener	1308	1312	submit-failed line is base+3 in send_timeout_end.c timeout_end()
+_PeerData_TimeoutListener	1199	1203	submit-failed line is base+3 in send_timeout_end.c timeout_end()
+_UserDataCmd_TimeoutListener	1256	1260	submit-failed line is base+3 in send_timeout_end.c timeout_end()
+_MasterDisplayCmd_TimeoutListener	1494	1498	submit-failed line is base+3 in send_timeout_end.c timeout_end()
+_isConnParamsFast	201	202	lines are base+N in display_ble_conn_classify.c; base is G2_FW_SINCE(0xc7,0xc6)
+_isConnParamsFast	202	203	base+N (see above)
+_isConnParamsFast	203	204	base+N (see above)
+_isConnParamsFast	206	207	base+N (see above)
+_isConnParamsFast	209	210	base+N (see above)
+_isConnParamsFast	198	199	base+N (see above)
+_isConnParamsSlow	215	216	lines are base+N in display_ble_conn_classify.c; base is G2_FW_SINCE(0xd8,0xd7)
+_isConnParamsSlow	218	219	base+N (see above)
+_isConnParamsSlow	219	220	base+N (see above)
+_isConnParamsSlow	220	221	base+N (see above)
+_isConnParamsSlow	223	224	base+N (see above)
+_isConnParamsSlow	226	227	base+N (see above)
+PeerDataReplyListener	556	560	app-id line is base+4 in listener_common.c listener()
+UserDataReplyListener	527	531	app-id line is base+4 in listener_common.c listener()
+PeerDataReplyListener	552	556	base line passed as G2_FW_SINCE(0x22c,0x228)
+UserDataReplyListener	523	527	base line passed as G2_FW_SINCE(0x20f,0x20b)

@@ -1,5 +1,6 @@
 /* Native connected children 0x4bb07c and 0x4b82e8. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern uint8_t audio_ble_atts_connection_rows[]; /* live RAM 0x200717b0 */
 extern const uint8_t audio_ble_comm_profile_table[]; /* immutable ROM 0x78c9a4 */
 extern uint32_t audio_log_flags(void);
@@ -15,7 +16,7 @@ void audio_ble_slave_security_state(uint8_t state) {
     static const char message[]="RPC_SystemBleStatusSync state = %d";
     static const char short_message[]="[ble.comm]RPC_SystemBleStatusSync state = %d";
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,path,function,0x3b8u,message,state);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 1118u, 952u),message,state);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,short_message,short_message,state);
     uint8_t payload[8];

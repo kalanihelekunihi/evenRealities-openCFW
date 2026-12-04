@@ -15,6 +15,12 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "../uled_mspi_request.h"
+#include "g2_fw_version.h"
+
+/* 2.2.7.14 status_check_and_recovery 0x5c3390: the four value logs drop from
+ * level 3 (mask 0x0c400000) to level 4 (mask 0x10400000). */
+#define HONGSHI_CHECK_LEVEL G2_FW_SINCE(2, 2, 7, 14, 4u, 3u)
+#define HONGSHI_CHECK_MASK G2_FW_SINCE(2, 2, 7, 14, 272629760u, 205520896u)
 
 extern uint8_t g2_a6ng_status_frame[8]; /* RAM 0x20074130, DMA-able copy of the column-window frame */
 
@@ -190,7 +196,7 @@ uint32_t am_devices_hongshi_status_check_and_recovery(void)
     }
 
     value = (uint8_t)display_driver_uled_type1_read_bank_5bbe80(A6NG_ASIC_ID_REG, 0u);
-    log1(3u, check_fn, 0x41au, 0x0c400000u, asic_value, asic_value_short, value);
+    log1(HONGSHI_CHECK_LEVEL, check_fn, 0x41au, HONGSHI_CHECK_MASK, asic_value, asic_value_short, value);
     if (value != A6NG_ASIC_ID) {
         log1(1u, check_fn, 0x41cu, 0x04400000u, asic_bad, asic_bad_short, value);
         am_devices_hongshi_status_recovery();
@@ -198,7 +204,7 @@ uint32_t am_devices_hongshi_status_check_and_recovery(void)
     }
 
     value = (uint8_t)display_driver_uled_type1_read_bank_5bbe80(A6NG_PANEL_ID_REG, 0u);
-    log1(3u, check_fn, 0x423u, 0x0c400000u, panel_value, panel_value_short, value);
+    log1(HONGSHI_CHECK_LEVEL, check_fn, 0x423u, HONGSHI_CHECK_MASK, panel_value, panel_value_short, value);
     if (value != A6NG_PANEL_ID_A && value != A6NG_PANEL_ID_B) {
         log1(1u, check_fn, 0x425u, 0x04400000u, panel_bad, panel_bad_short, value);
         am_devices_hongshi_status_recovery();
@@ -206,12 +212,12 @@ uint32_t am_devices_hongshi_status_check_and_recovery(void)
     }
 
     value = (uint8_t)hongshi_read_panel_mirror();
-    log1(3u, check_fn, 0x42fu, 0x0c400000u, mirror_value, mirror_value_short, value);
+    log1(HONGSHI_CHECK_LEVEL, check_fn, 0x42fu, HONGSHI_CHECK_MASK, mirror_value, mirror_value_short, value);
     if ((value & A6NG_MIRROR_OK_BIT) == 0u) {
         log1(1u, check_fn, 0x432u, 0x04400000u, mirror_bad, mirror_bad_short, value);
         am_devices_hongshi_status_recovery();
         return 0u;
     }
-    log1(3u, check_fn, 0x436u, 0x0c400000u, mirror_ok, mirror_ok_short, value);
+    log1(HONGSHI_CHECK_LEVEL, check_fn, 0x436u, HONGSHI_CHECK_MASK, mirror_ok, mirror_ok_short, value);
     return 1u;
 }

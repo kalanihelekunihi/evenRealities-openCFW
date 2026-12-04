@@ -1,5 +1,6 @@
 /* Native target setter 0x4a2068, auth-mode setter 0x4a2168, scheduler 0x4a2618. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern uint8_t audio_ble_master_target_address[6]; /* RAM 0x200003c0 */
 extern char audio_ble_master_target_name[15]; /* RAM 0x200003c8 */
 extern volatile uint8_t audio_ble_master_auth_mode; /* RAM 0x20074f80 */
@@ -24,7 +25,7 @@ void audio_ble_master_set_target(const uint8_t *address,const char *name,uint32_
     if(address!=0) {
         (void)audio_queue_copy_bytes(audio_ble_master_target_address,address,6u);
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,0x478u,
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x51au, 0x478u),
                 "_g_targetAddr = %02x:%02x:%02x:%02x:%02x:%02x",
                 audio_ble_master_target_address[5],audio_ble_master_target_address[4],
                 audio_ble_master_target_address[3],audio_ble_master_target_address[2],
@@ -41,7 +42,7 @@ void audio_ble_master_set_target(const uint8_t *address,const char *name,uint32_
         audio_uart_buffer_zero(audio_ble_master_target_name,15u,0u);
         (void)audio_queue_copy_bytes(audio_ble_master_target_name,name,name_length);
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,0x47eu,
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x520u, 0x47eu),
                 "_g_targetName : %s",audio_ble_master_target_name);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10400000u,

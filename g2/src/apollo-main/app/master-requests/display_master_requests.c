@@ -49,7 +49,7 @@ void audio_uart_master_display_refresh(uint32_t id,const void *payload,
     id=(uint16_t)id;
     static const char extended[]="REQUEST_DISPLAY_REFLASH applictionID = %d,length = %d";
     static const char compact[]="[sync.module.api]REQUEST_DISPLAY_REFLASH applictionID = %d,length = %d";
-    request_log("RequestDisplayReflash",0x79u,extended,compact,id,length,0u);
+    request_log("RequestDisplayReflash",G2_FW_SINCE(2, 2, 7, 14, 124u, 121u),extended,compact,id,length,0u);
     (void)audio_uart_master_request_core_464772(id,payload,length,extra,3u,2u,0u);
 }
 

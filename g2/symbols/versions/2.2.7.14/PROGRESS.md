@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 21:58 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 22:12 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -10,7 +10,7 @@ Last update 2026-12-03 21:58 CST. Tag `v2.2.7.14` is not reached.
 ## Tracker
 Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `v2.2.6.10-link` and `v2.2.7.14-link` ELFs).
 - changed: done when a 2.2.7.14-guarded file cites the new address.
-- changed-const: done when a file citing the address or the stock name has every `old->new` pair from the note as `G2_FW_SINCE(2, 2, 7, 14, new, old)`.
+- changed-const: done when a file citing the address or the stock name has every `old->new` pair from the note as `G2_FW_SINCE(2, 2, 7, 14, new, old)`. Pairs listed in `const_derived.tsv` (computed in C as base+N, sizeof, or a dead branch) count as done.
 - removed: handled when the symbol is linked in the 2.2.6.10 image but not in the 2.2.7.14 one (or a guarded file cites it).
 
 | Category | Count |
@@ -18,13 +18,13 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | changed-done | 72 |
 | changed-todo | 143 |
 | changed-noC | 36 |
-| const-done | 292 |
-| const-todo | 35 |
+| const-done | 327 |
+| const-todo | 0 |
 | removed-handled | 38 |
 | removed-todo | 29 |
 | removed-noC | 10 |
 
-Added spans: 78 of 110 are uncovered (12,940 bytes).
+Added spans: 77 of 110 are uncovered (12,880 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -66,8 +66,12 @@ Added spans: 78 of 110 are uncovered (12,940 bytes).
   - `mkui.py SPEC`: generic UI difft spec generator; add a CFG entry
   - `ann2.py`, `cl2.py`, `logargs.py`: listings
 
-## Next (teleprompt)
-Teleprompt is done except the changed-const leftovers in the tracker (teleprompt_ui_init/deinit 72->444 etc. are the memset size and log lines; check them).
+## Done (changed-const, 22:12 CST)
+All 35 leftovers are versioned; 2.2.6.10 objects SAME for all 22 touched files. Each new value was checked against the stock listing (`fdiff.py`):
+- sync_framework.c +4 lines: the four DataCmd listeners, five timeout listeners, reply listeners (base only), SyncScheduleManagerInit, SyncTimeoutDetectionThreadStartup, SyncModuleReceivedDataHandler.
+- _fileCaculateCRC (ota_service_file_parse.c, +127 lines), app_db.c (_evenEraseAllBondInfo 142/144→176/178, AppDbDeleteAllRecords 1114→1478), APP_MasterSetTargetAddrName 1144/1150→1306/1312, SVC_FlashDBBlobRead 241→268, AUD_SendMessage 281→283, ancc _rxSyncEventCallback 372/374→380/382, BLE WSF _thread_resource_init 108→109 (thread_ble_wsf.c; the g2c_untested_leaves copy is the production thread), SVC_CodecDMICOpen/Close second line, APP_MasterRingMacIsSet, RPC_SystemBleStatusSync, RequestDisplayReflash, DEV_SendMessage.
+- am_devices_hongshi_status_check_and_recovery: the four value logs move from level 3 (mask 0x0c400000) to level 4 (0x10400000); the 676→904 size is literal pool only.
+- findConnIdByAddr: **appConnCb_t grows 0x30→0x44** in 2.2.7.14 (array 0x200717b0→0x20071680). Versioned in app_ble_peer_mgr.c only; every other user of the array still assumes 0x30 (see Next).
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
@@ -80,7 +84,7 @@ Teleprompt is done except the changed-const leftovers in the tracker (teleprompt
 - _bleSlaveProcMsg
 - even_ai_async_update_data (timer stop removed)
 - npmx_application_configure / initialize_fuel_gauge
-- AppDiscProcAttMsg (record stride 48→68)
+- **appConnCb_t 0x30→0x44**: find the inserted fields from the 2.2.7.14 listings, then version every 0x200717b0 user (display_ble_comm_proc_children.c, display_ble_master_dispatch_a.c, display_ble_master_remote_feat_timer.c, display_ble_app_adv_capacity.c, display_ble_app_slave_conn_open.c, display_ble_discovery_events/conn_state/process.c, app_connect_params.c, app_ble_central_proc_msg.c, app_master_conn.c, display_ble_dm_short.c, display_ble_atts_csf_callback.c, app_slave_product.c, g2c_untested_leaves.c, slave_open_fallback.c). Includes AppDiscProcAttMsg.
 
 See `build/vdiff/2.2.7.14/track.out` for the full list.
 
