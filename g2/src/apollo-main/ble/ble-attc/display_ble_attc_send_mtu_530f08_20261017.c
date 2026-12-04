@@ -1,5 +1,6 @@
 /* Cordio attcSendMtuReq; stock Main 0x530f08 including warning trace. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern void audio_ble_attc_free_pkt_531ac0(uint8_t *);
 extern void audio_ble_attc_send_simple_530e30(uint8_t *);
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
@@ -48,4 +49,6 @@ void audio_ble_attc_send_mtu_530f08(uint8_t *ccb)
     }
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(level, module, source, function, 0x13cu, message);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message);
 }

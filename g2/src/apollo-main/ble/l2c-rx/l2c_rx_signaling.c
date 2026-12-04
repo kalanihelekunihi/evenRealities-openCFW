@@ -1,5 +1,6 @@
 /* Native Cordio l2cRxSignalingPkt 0x53076e, including role failure logging. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern uint8_t audio_ble_l2c_state[0x30u];
 extern uint8_t DmConnIdByHandle(uint16_t);
 extern uint8_t DmConnRole(uint8_t);
@@ -25,6 +26,7 @@ static void invalid_role(uint8_t role) {
         return;
     }
     if((audio_log_flags()&2u)!=0u)audio_log_extended(level,module,source,function,0x80u,message,role);
+    if(level==1u)G2_TRACE_COMPACT_L1(message,role);
 }
 void audio_ble_l2c_rx_signaling_53076e(uint16_t handle,uint32_t length,uint8_t *packet) {
     if((length&0xffffu)<=3u)return;

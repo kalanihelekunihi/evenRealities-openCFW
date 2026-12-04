@@ -1,6 +1,7 @@
 /* Native Cordio attcCcbByConnId 0x531820.  Its connected result is a
  * 0x2c-byte slot in each 0x84-byte client connection record. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern volatile uint8_t audio_ble_trace_level_cell; /* selected RAM 0x2007502f */
 extern uint8_t audio_ble_connection_record_active(uint8_t); /* selected 0x4b6ec6 */
 extern uint8_t audio_ble_attc_state[]; /* selected AttcInit producer, RAM 0x2006f904 */
@@ -15,6 +16,10 @@ static void ccb_log(uint8_t level,uint32_t line,const char *message,uint8_t conn
     if((audio_log_flags()&2u)!=0u) {
         if(line==0x2f9u)audio_log_extended(level,module,source,name,line,message,connection);
         else audio_log_extended(level,module,source,name,line,message,connection,slot);
+    }
+    if(level==1u) {
+        if(line==0x2f9u)G2_TRACE_COMPACT_L1(message,connection);
+        else G2_TRACE_COMPACT_L1(message,connection,slot);
     }
 }
 static void ccb_invalid_log(uint8_t connection,uint8_t slot,uint8_t inactive) {

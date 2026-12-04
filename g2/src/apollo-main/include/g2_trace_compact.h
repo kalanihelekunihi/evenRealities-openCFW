@@ -2,7 +2,7 @@
  * emits a compact record through the new rate limiter 0x43d760 (127 call sites in stock):
  *   if ((flags & 1 || flags & 4) && compress_log_rate_allow_43d760())
  *       compress_log_output(0x04000000 | nargs << 22, fmt, fmt, args...);
- * Expands to nothing before 2.2.9.22. The including file must declare audio_log_flags(). */
+ * Expands to nothing before 2.2.9.22. */
 #ifndef G2_TRACE_COMPACT_H
 #define G2_TRACE_COMPACT_H
 #include <stdint.h>
@@ -10,6 +10,7 @@
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern uint8_t compress_log_rate_allow_43d760(void);
+extern uint32_t audio_log_flags(void); /* log-output flag byte getter */
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 #define G2_TRACE_NARGS_(f, a, b, c, n, ...) n
 /* number of arguments after the format string (0..3) */

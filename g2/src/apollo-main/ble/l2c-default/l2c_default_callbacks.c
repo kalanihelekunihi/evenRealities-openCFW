@@ -2,6 +2,7 @@
  * repeated log-enabled reads and category comparisons are retained: the
  * live enable byte can change between calls. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void); /* native 0x4c9c50 */
 extern int32_t audio_l2c_strncmp(const char*,const char*,uint32_t); /* 0x44b610 */
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
@@ -16,6 +17,10 @@ static void log_default(uint32_t cid,uint32_t is_cid,uint8_t level) {
     if(audio_log_flags()&2u) {
         if(is_cid) audio_log_extended(level,module,source,cid_fn,0x4bu,cid_msg,cid&0xffffu);
         else audio_log_extended(level,module,source,data_fn,0x3au,data_msg);
+    }
+    if(level==1u) {
+        if(is_cid) G2_TRACE_COMPACT_L1(cid_msg,cid&0xffffu);
+        else G2_TRACE_COMPACT_L1(data_msg);
     }
 }
 static void default_callback(uint32_t cid,uint32_t is_cid) {

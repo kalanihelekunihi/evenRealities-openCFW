@@ -1,6 +1,7 @@
 /* Native Cordio l2cHciAclCback at 0x5308e6. The HCI buffer is owned by this
  * callback and is freed on every return path. The table is installed by L2cInit. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint8_t audio_ble_l2c_state[0x30u];
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
@@ -30,6 +31,7 @@ static void l2c_length_error(uint32_t payload,uint32_t hci_length) {
     }
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(level,module,source,function,0xc0u,mismatch,payload&0xffffu,hci_length&0xffffu);
+    if(level==1u)G2_TRACE_COMPACT_L1(mismatch,payload&0xffffu,hci_length&0xffffu);
 }
 void audio_ble_l2c_hci_acl_5308e6(uint8_t *packet) {
     uint32_t handle=rd16(packet)&0xfffu;

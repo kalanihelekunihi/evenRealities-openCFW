@@ -1,5 +1,6 @@
 /* Native Cordio L2cSlaveHandler 0x536fa4 and l2cSlaveReqTimeout 0x536b40. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
 extern int32_t audio_l2c_strncmp(const char *,const char *,uint32_t);
 extern uint32_t audio_log_level(void);
@@ -21,6 +22,7 @@ void audio_ble_l2c_slave_req_timeout_536b40(const uint8_t *event){
         audio_ble_wsf_trace(warn,message);
     if(level!=0u&&(audio_log_level()&2u)!=0u)
         audio_log_extended(level,module,path,function_name,0x4au,message);
+    if(level==1u)G2_TRACE_COMPACT_L1(message);
     audio_ble_dm_l2c_conn_update_cnf_56e580((uint16_t)event[0]|((uint16_t)event[1]<<8),1u);
 }
 

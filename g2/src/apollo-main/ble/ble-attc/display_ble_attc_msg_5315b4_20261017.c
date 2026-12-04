@@ -1,5 +1,6 @@
 /* Cordio attcMsgCback; stock Main 0x5315b4. Stock omits upstream timeout branch. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern uint8_t audio_ble_attc_state[];
 extern uint8_t *audio_ble_attc_ccb_by_conn_id_531820(uint8_t, uint8_t);
 extern void audio_ble_attc_free_pkt_531ac0(uint8_t *);
@@ -49,6 +50,8 @@ static void trace_message(uint8_t event, uint8_t slot)
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(level, module, source, function, 0x28bu,
                            message, event, slot);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message, event, slot);
 }
 void audio_ble_attc_msg_5315b4(uint8_t *msg)
 {

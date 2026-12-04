@@ -1,5 +1,6 @@
 /* Cordio attcDataCback at stock Main 0x53119c. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint8_t *audio_ble_attc_ccb_by_handle_531a7c(uint16_t, uint8_t);
 extern void audio_ble_attc_proc_rsp_4b5448(uint8_t *, uint16_t, const uint8_t *);
@@ -47,6 +48,8 @@ static void trace_unknown(uint8_t opcode)
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(level, module, source, function, 0x20cu,
                            message, opcode);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message, opcode);
 }
 
 void audio_ble_attc_data_53119c(uint16_t handle, uint16_t length,

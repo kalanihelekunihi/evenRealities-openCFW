@@ -259,3 +259,12 @@ added covered 37 of 233 uncovered 196 bytes 108614
   l2c* (7), attc send/data/conn/msg/ccb, hciEvt* (4), APP_BleHwErrorReset, smpDbGetRecord path
   is done; ProcAttMsg pending its hook.
 - Build 05:49; ident2 unchanged. Sim v22922r: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## 05:57 compact-WARN: l2c + attc handwritten sites
+- g2_trace_compact.h now declares audio_log_flags() itself.
+- l2c: log_default (cid 0x04400000 / data 0x04000000), rx signaling (0x04400000), hci acl (0x04800000),
+  slave timeout (0x04000000), signaling role handlers (0x04c00000).
+- attc: SendMtuReq 0x13c (0), DataCback 0x20c (1), MsgCback 0x28b (2), CcbByConnId 0x2f0 (2) / 0x2f9 (1).
+- Each site checked with fdn.py (COMPACT only, no line changes) and object header immediates verified.
+  Limiter callers in link: 75. ident 19 DIFF + g2c; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0.
+- Gap noted: attcConnCback "attcReqClear" trace has no handwritten counterpart in our tree (pre-existing).

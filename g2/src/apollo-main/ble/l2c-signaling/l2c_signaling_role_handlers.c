@@ -2,6 +2,7 @@
  * Connection state is live RAM at 0x20073bd8; no product initializer is
  * inferred here. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern uint8_t audio_ble_l2c_slave_state[];
 extern uint8_t DmConnIdByHandle(uint16_t);
 extern void WsfTimerStop(void *);
@@ -37,6 +38,7 @@ static void invalid(uint8_t master,uint8_t code,uint16_t cmd_len,uint16_t l2c_le
         audio_log_extended(level,module,master?master_source:slave_source,
                            master?master_fn:slave_fn,master?0x46u:0x9eu,
                            message,code,cmd_len,l2c_len);
+    if(level==1u)G2_TRACE_COMPACT_L1(message,code,cmd_len,l2c_len);
 }
 void audio_ble_l2c_master_rx_536fbc(uint16_t handle,uint16_t l2c_len,uint8_t *packet){
     uint8_t code=packet[8],id=packet[9];
