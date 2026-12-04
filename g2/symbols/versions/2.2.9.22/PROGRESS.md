@@ -964,3 +964,10 @@ Still unwired before the sim (do not tag):
   - menu_report_result_468720(req, done, value, failed): rejects at log lines 3252 and 3287. Finds the loading sub-state by req and sends a 10-byte msg {2, req LE32, done, value, failed, node_index, child} through RequestDisplayReflash(3, msg, 10, 0).
   - Wrappers 0x46888c, 0x46889a and 0x4688aa. The names report_done/value/failed are inferred.
 - 13:06 CST: M4d verified on build `ba`. ident shows 22 DIFF, the same list. Sim `ba`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- M4e (2.2.9.22 gated):
+  - menu_sub_state_revert_4685ac: loading=0, sel[0]=sel[2], switch_mask=orig, sel[1]=-1, deadline=0, render, apply_pending.
+  - menu_check_deadlines_468a68: a sub-state times out once (int)(now-deadline)>=0.
+    - If loading==1, it logs at line 3396 (level 2, mask 0x08400000) and clears req_id. If the node is the open sub-menu (aux 0x200769f8) and view_mode==1, it sets loading=2 and deadline=now+1000 and renders. Otherwise it reverts inline. Then it calls the aux2 callback (0x200769f4), if set, with req.
+    - If loading==2, it calls revert. At the end it calls apply_pending.
+- 13:12 CST: M4e verified on build `bb`. ident shows 22 DIFF, the same list. Sim `bb`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- Order note: 0x468cc0 (leave the sub-state view and rebuild) and 0x468d8c/0x468d84 (menu refresh tick) call the unported 0x467fb4, 0x4678d4 and 0x467b34. They also use new cells 0x2007738a..0x2007738d, 0x20077394, 0x200769c4, 0x200769e8, 0x200769ec, 0x200769f0, 0x20076a00, 0x20076a08, 0x20076a0c and 0x20076768. They are deferred until the anim-done and level-builder functions are ported.

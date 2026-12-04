@@ -1605,4 +1605,58 @@ void menu_report_result_468720(uint32_t req, uint8_t done, uint8_t value, uint8_
 void menu_item_report_done_46888c(uint32_t req) { menu_report_result_468720(req, 1u, 0u, 0u); }
 void menu_item_report_value_46889a(uint32_t req, uint8_t value) { menu_report_result_468720(req, 0u, value, 0u); }
 void menu_item_report_failed_4688aa(uint32_t req, uint8_t failed) { menu_report_result_468720(req, 1u, 0u, failed); }
+
+/* ---- 2.2.9.22 stage M4e: request deadlines ---- */
+static const char fn_check_deadlines[] = "menu_check_deadlines"; /* 2.2.9.22 ROM 0x7a25f0 */
+
+/* 2.2.9.22 0x4685ac: revert a sub-state to its pre-request selection and redraw. */
+void menu_sub_state_revert_4685ac(g2_menu_sub_state_922_t *st)
+{
+    st->loading = 0u;
+    st->sel[0] = st->sel[2];
+    st->switch_mask = st->switch_mask_orig;
+    st->sel[1] = -1;
+    st->deadline = 0u;
+    menu_render_sub_states_466ac4();
+    menu_apply_pending_custom_463104();
+}
+
+/* 2.2.9.22 0x468a68: time out loading requests. A timed-out request on the open sub-menu
+ * shows state 2 for 1 s, then reverts. Elsewhere it reverts at once. The aux2 callback
+ * (RAM 0x200769f4) gets the request id. */
+void menu_check_deadlines_468a68(void)
+{
+    uint32_t now = lv_tick_get();
+    for (int32_t i = 0; i < G2_MENU_SUB_STATES_922; i++) {
+        g2_menu_sub_state_922_t *st = &g2_menu_sub_states_922[i];
+        uint32_t req;
+        if (st->node == NULL || st->deadline == 0u)
+            continue;
+        if ((int32_t)(now - st->deadline) < 0)
+            continue;
+        if (st->loading != 1u) {
+            if (st->loading == 2u)
+                menu_sub_state_revert_4685ac(st);
+            continue;
+        }
+        req = st->req_id;
+        /* 2.2.9.22 ROM 0x78a348 / 0x772308 */
+        MENU_LOG(fn_check_deadlines, 2u, 3396u, 0x08400000u, "menu loading timeout: req=%u", req);
+        st->req_id = 0u;
+        if ((uint32_t)(uintptr_t)st->node == g2_menu_sub_state_aux_922 && g2_menu_view_mode_922 == 1u) {
+            st->loading = 2u;
+            st->deadline = now + 1000u;
+            menu_render_sub_states_466ac4();
+        } else {
+            st->loading = 0u;
+            st->sel[0] = st->sel[2];
+            st->switch_mask = st->switch_mask_orig;
+            st->sel[1] = -1;
+            st->deadline = 0u;
+        }
+        if (g2_menu_custom_aux2_922 != 0u)
+            ((void (*)(uint32_t))(uintptr_t)g2_menu_custom_aux2_922)(req);
+    }
+    menu_apply_pending_custom_463104();
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
