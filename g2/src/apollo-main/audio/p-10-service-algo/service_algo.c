@@ -105,18 +105,76 @@ int32_t algo_front_data_preprocess(const int16_t *pcm, uint32_t bytes)
 }
 
 /* Sound-strength ratio of this block against the ISR energy window. */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+extern uint32_t audio_uart_ring_persist_clock_snapshot_47dc74(void);                              /* 2.2.7.14 0x47e9f4 */
+
+#define SSR_ENERGY_HIGH 900000000u /* ROM 0x597f14 */
+#define SSR_STUCK_BLOCKS 50u
+
+typedef struct {
+    uint32_t last;  /* +0 */
+    uint32_t count; /* +4 */
+    uint8_t armed;  /* +8 */
+} ssr_trace_window_t;
+static ssr_trace_window_t ssr_trace_window;  /* RAM 0x200748ac */
+static uint32_t ssr_high_energy_blocks;      /* RAM 0x200751a4 */
+static uint32_t ssr_zero_baseline_blocks;    /* RAM 0x200751a8 */
+
+/* 2.2.7.14 0x597774 (new): 0 inside the window, else the events since the last report. */
+static uint32_t ssr_trace_window_hit_597774(ssr_trace_window_t *w, uint32_t window)
+{
+    uint32_t now = audio_uart_ring_persist_clock_snapshot_47dc74();
+    if (w->armed != 0u && now - w->last < window) {
+        w->count = w->count + 1u;
+        return 0u;
+    }
+    uint32_t n = w->count + 1u;
+    w->count = 0u;
+    w->last = now;
+    w->armed = 1u;
+    return n;
+}
+
+/* 2.2.7.14 0x5977a8 (new): microphone health. 50 blocks in a row with the current or baseline
+ * energy at or above 9e8 (kind 1), or with a zero baseline (kind 2), trace 0x50405
+ * {5, 0, 0, 0, 0, 0, 0, kind} (template ROM 0x76c5ec), at most once per 60 clock units. */
+static void ssr_health_check_5977a8(uint64_t current, uint64_t baseline)
+{
+    uint32_t kind = 0u;
+    if (current >= SSR_ENERGY_HIGH || baseline >= SSR_ENERGY_HIGH)
+        ssr_high_energy_blocks++;
+    else
+        ssr_high_energy_blocks = 0u;
+    if (baseline == 0u)
+        ssr_zero_baseline_blocks++;
+    else
+        ssr_zero_baseline_blocks = 0u;
+    if (ssr_high_energy_blocks >= SSR_STUCK_BLOCKS)
+        kind = 1u;
+    else if (ssr_zero_baseline_blocks >= SSR_STUCK_BLOCKS)
+        kind = 2u;
+    if (kind != 0u && ssr_trace_window_hit_597774(&ssr_trace_window, 60u) != 0u) {
+        uint32_t p[8] = {5u, 0u, 0u, 0u, 0u, 0u, 0u, 0u};
+        p[7] = kind;
+        audio_uart_ring_wear_persist_48eb32(0x50405u, 8u, p);
+    }
+}
+#endif
+
+/* 2.2.7.14 0x5979a6: also runs the microphone health check (0x5977a8); 2 log lines move. */
 uint16_t SVC_SSRProcess(const int16_t *pcm, uint32_t bytes)
 {
     if (pcm == NULL || bytes == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, ssr_fn, 99u, bad_params, pcm, bytes);
+            audio_log_extended(1u, module_tag, source_file, ssr_fn, G2_FW_SINCE(2, 2, 7, 14, 136u, 99u), bad_params, pcm, bytes);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04800000u, bad_params_short, bad_params_short, pcm, bytes);
         return 0u;
     }
     if (g2_algo_left_energy == 0u || g2_algo_right_energy == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, ssr_fn, 105u, wait_window,
+            audio_log_extended(4u, module_tag, source_file, ssr_fn, G2_FW_SINCE(2, 2, 7, 14, 142u, 105u), wait_window,
                                g2_algo_left_energy, g2_algo_right_energy);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10800000u, wait_window_short, wait_window_short,
@@ -128,7 +186,13 @@ uint16_t SVC_SSRProcess(const int16_t *pcm, uint32_t bytes)
     for (int32_t i = 0; i < (int32_t)ALGO_WINDOW; i++)
         sum += g2_algo_energy_window[i];
     uint64_t baseline = sum / ALGO_WINDOW;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    uint64_t ratio = (current + 1u) / (baseline + 1u);
+    ssr_health_check_5977a8(current, baseline);
+    return (uint16_t)ratio;
+#else
     return (uint16_t)((current + 1u) / (baseline + 1u));
+#endif
 }
 
 IAR_VFP double service_algo_quiet_nan(void)

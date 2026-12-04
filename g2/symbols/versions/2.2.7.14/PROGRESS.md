@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:54 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:58 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 232 |
-| changed-todo | 12 |
-| changed-noC | 8 |
+| changed-done | 245 |
+| changed-todo | 4 |
+| changed-noC | 3 |
 | const-done | 327 |
 | const-todo | 0 |
-| removed-handled | 58 |
-| removed-todo | 6 |
-| removed-noC | 10 |
+| removed-handled | 64 |
+| removed-todo | 0 |
+| removed-noC | 10 (5 teleprompt page-data functions guarded out) |
 
-Added spans: 42 of 102 are uncovered (8,782 bytes).
+Added spans: 35 of 102 are uncovered (7,382 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -374,6 +374,16 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
   window (RAM 0x2007484c); 9 lines versioned.
 - DRV_IMUSetSensorParameters (0x4a54d4): magnetometer init failure traces 0x60305 {1, rc, 0}; 23 lines versioned.
 - 2.2.6.10 objects SAME.
+
+### 2026-12-04 01:58 CST: SSR microphone health check
+
+- SVC_SSRProcess (0x5979a6): after the ratio, calls new 0x5977a8 (current, baseline): 50 blocks in a row
+  with either energy >= 9e8 (kind 1) or a zero baseline (kind 2) trace 0x50405 {5, 0, 0, 0, 0, 0, 0, kind}
+  through a 60-unit window (new 0x597774, RAM 0x200748ac); lines 0x63/0x69 -> 0x88/0x8e.
+- 2.2.6.10 objects SAME.
+- Still noC: npmx_get_adc_measurements (needs the new NTC fault code, added span 0x5160c2..0x516498 with
+  0x516248/0x5162e4 and npmx lib additions 0x563ff0/0x564112/0x564336/0x56438a/0x564940),
+  npmx_application_configure (1344->2100), unnamed 0x580056->0x5854aa.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
