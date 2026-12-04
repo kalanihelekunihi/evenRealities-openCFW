@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 02:05 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 02:11 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 247 |
-| changed-todo | 4 |
-| changed-noC | 1 |
+| changed-done | 249 |
+| changed-todo | 3 |
+| changed-noC | 0 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 64 |
 | removed-todo | 0 |
 | removed-noC | 10 (5 teleprompt page-data functions guarded out) |
 
-Added spans: 33 of 102 are uncovered (6,186 bytes).
+Added spans: 31 of 102 are uncovered (5,186 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -399,6 +399,19 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - 0x51613c traces 0x205 {1, code} per distinct error (16-entry ring, once a minute); 0x5161fa traces
   0x205 {2, new bits}; npmx_get_adc_measurements (0x516dd4) runs the cold/hot recovery poll (0x516248)
   and npmx_ntc_fault_recovery_poll (0x5162e4) after a good read; 4 lines versioned.
+- 2.2.6.10 objects SAME.
+
+- Sim v22714n1 on 12036b42b: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+### 2026-12-04 02:11 CST: _bleSlaveProcMsg link diagnostics; unnamed 0x5854aa reviewed
+
+- _bleSlaveProcMsg really starts at 0x46e748 in 2.2.7.14 (functions.tsv splits it at 0x46eb06; the
+  "added" 0x46e748 span is its head). New: adv set-start/set-stop/start/stop with a non-zero status
+  report ble_diag_slave_event; conn open runs ble_diag_connect_start(1, paired?), link_open and
+  conn_params_set before appSlaveConnOpen; disconnect runs ble_diag_link_close(1, reason, stage, params)
+  with stage 4 on unpair else new 0x46e188 (0x3e->3, 0x3d/5/6->5, else 7); adv-again with DM idle
+  reports slave_event(4, 0, 3, 5). All 30 log lines versioned.
+- 0x580056 -> 0x5854aa is a literal pool, not code: in reviewed.tsv.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)

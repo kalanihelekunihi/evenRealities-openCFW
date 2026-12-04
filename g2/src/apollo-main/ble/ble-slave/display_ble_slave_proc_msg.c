@@ -1,5 +1,10 @@
-/* Native _bleSlaveProcMsg, 0x46e098. Product RAM and descendants are explicit. */
+/* Native _bleSlaveProcMsg, 0x46e098 (2.2.7.14 0x46e748: BLE link diagnostics on connect,
+ * disconnect and advertising status, all log lines move). Product RAM and descendants are explicit. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../ble-diag/ble_diag_stats.h"
+#endif
 
 extern uint8_t *audio_ble_profile_connection_context; /* 0x2007432c */
 extern uint8_t *audio_ble_slave_mode_context; /* 0x20074330 */
@@ -61,7 +66,19 @@ static void retry_adv(uint32_t ms) {
  audio_event_loop_remove_delayed(audio_ble_phone_advertising_restart);
  audio_event_loop_push_delayed(audio_ble_phone_advertising_restart,0u,ms);
 }
-/* Stock 0x0046E098 (_bleSlaveProcMsg) */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x46e188 (new): close stage for the link diagnostics from the HCI reason:
+ * 0x3e (failed to establish) 3; 0x3d (MIC failure), 5 (auth failure), 6 (key missing) 5; else 7. */
+static uint8_t ble_slave_close_stage_46e188(uint8_t reason)
+{
+    if (reason == 0x3eu)
+        return 3u;
+    if (reason == 0x3du || reason == 5u || reason == 6u)
+        return 5u;
+    return 7u;
+}
+#endif
+/* Stock 0x0046E098 (_bleSlaveProcMsg); 2.2.7.14 0x46e748 (functions.tsv lists it from 0x46eb06) */
 void audio_ble_adv_message_preprocess(void *raw) {
  uint8_t *m=(uint8_t *)raw;
  uint8_t event=m[2u],emit=0u,dm,app,id;
@@ -72,26 +89,32 @@ void audio_ble_adv_message_preprocess(void *raw) {
   if(DmConnRole(m[0])==1u)dmSlaveAdvStopOnDisconnect(raw);
   break;
  case 9u:case 10u:
-  if(DmConnRole(m[0])==1u)LOG(4u,0x170u,0x10000000u,
+  if(DmConnRole(m[0])==1u)LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x171u, 0x170u),0x10000000u,
    "DM_ROLE_SLAVE ATTC_WRITE_RSP","[ble.Slave]DM_ROLE_SLAVE ATTC_WRITE_RSP");
   break;
  case 0x15u:audio_ble_adv_init(raw);break;
  case 0x16u:
   if(DmConnRole(m[0])==1u) {
    put_half(audio_ble_slave_mode_context+0x22u,half(m+14u));
-   LOG(3u,0x193u,0x0c400000u,"slave Negotiated MTU = %d",
+   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x193u),0x0c400000u,"slave Negotiated MTU = %d",
        "[ble.Slave]slave Negotiated MTU = %d",half(audio_ble_slave_mode_context+0x22u));
   }
   break;
  case 0x21u:
   emit=3u;
-  LOG(3u,0x183u,0x0c000000u,"DM_ADV_START_IND","[ble.Slave]DM_ADV_START_IND");
+  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x191u, 0x183u),0x0c000000u,"DM_ADV_START_IND","[ble.Slave]DM_ADV_START_IND");
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+  if(m[3u])ble_diag_slave_event(1u,m[3u],3u,0u);
+#endif
   break;
  case 0x22u:
   emit=4u;
-  LOG(3u,0x188u,0x0c000000u,"DM_ADV_STOP_IND","[ble.Slave]DM_ADV_STOP_IND");
+  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x19au, 0x188u),0x0c000000u,"DM_ADV_STOP_IND","[ble.Slave]DM_ADV_STOP_IND");
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+  if(m[3u])ble_diag_slave_event(2u,m[3u],1u,audio_ble_slave_adv_stop_flag_20074f8d?1u:0u);
+#endif
   if(audio_ble_slave_adv_stop_flag_20074f8d) {
-   LOG(3u,0x18bu,0x0c000000u,
+   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1a4u, 0x18bu),0x0c000000u,
     "[Ring Connection] DM_ADV_STOP_IND received, flag was set, will restart after delay",
     "[ble.Slave][Ring Connection] DM_ADV_STOP_IND received, flag was set, will restart after delay");
    audio_ble_slave_adv_stop_flag_20074f8d=0u;
@@ -101,6 +124,11 @@ void audio_ble_adv_message_preprocess(void *raw) {
   if(DmConnRole(m[0])==1u) {
    audio_ble_slave_unpair_flag_20074f8b=0u;
    audio_ble_slave_mode_context[0x20u]=0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+   ble_diag_connect_start(1u,audio_ble_pair_count(0u)?1u:0u);
+   ble_diag_link_open(1u);
+   ble_diag_conn_params_set(1u,half(m+16u),half(m+18u),half(m+20u));
+#endif
    appSlaveConnOpen(raw);
    audio_ble_slave_request_mtu(raw);
    audio_event_loop_remove_delayed(audio_ble_slave_open_followup);
@@ -108,10 +136,10 @@ void audio_ble_adv_message_preprocess(void *raw) {
     audio_event_loop_push_delayed(audio_ble_slave_open_followup,0u,30000u);
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_open_watchdog);
    audio_event_loop_push_delayed((void (*)(void))audio_ble_slave_open_watchdog,1u,3000u);
-   LOG(3u,0x1a2u,0x0c400000u,"DM_CONN_OPEN_IND connect connId = %d",
+   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1cau, 0x1a2u),0x0c400000u,"DM_CONN_OPEN_IND connect connId = %d",
     "[ble.Slave]DM_CONN_OPEN_IND connect connId = %d",half(m));
    id=audio_ble_pair_count(0u);
-   LOG(3u,0x1abu,0x0c400000u,"Current paired devices: Slaves=%d",
+   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1d3u, 0x1abu),0x0c400000u,"Current paired devices: Slaves=%d",
     "[ble.Slave]Current paired devices: Slaves=%d",id);
   }
   break;
@@ -121,10 +149,17 @@ void audio_ble_adv_message_preprocess(void *raw) {
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_open_watchdog);
    audio_ble_slave_mode_context[0x20u]=0u;
    audio_ble_slave_link_flags_20074f8c&=0x80u;
-   LOG(3u,0x1c0u,0x0c800000u,
+   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1e8u, 0x1c0u),0x0c800000u,
     ">>> DM_ROLE_SLAVE disconnect connId = %d, Connection closed reason 0x%x <<<",
     "[ble.Slave]>>> DM_ROLE_SLAVE disconnect connId = %d, Connection closed reason 0x%x <<<",
     conn_id(),m[8u]);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+   {
+    uint32_t params=ble_diag_conn_params_get(1u);
+    uint8_t stage=audio_ble_slave_unpair_flag_20074f8b?4u:ble_slave_close_stage_46e188(m[8u]);
+    ble_diag_link_close(1u,m[8u],stage,params);
+   }
+#endif
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_disconnect_followup);
    audio_ble_slave_security_state(0u);
    audio_ble_profile_connection_context[0x54u]=0u;
@@ -134,7 +169,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
    if(audio_ble_slave_unpair_flag_20074f8b==0u) {
     audio_ble_slave_unpair_flag_20074f8b=0u;
     retry_adv(1000u);
-    LOG(3u,0x1d7u,0x0c400000u,
+    LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x208u, 0x1d7u),0x0c400000u,
      "DM_ROLE_SLAVE disconnect start adv after 1s _g_unpairGlassesFlag = %d",
      "[ble.Slave]DM_ROLE_SLAVE disconnect start adv after 1s _g_unpairGlassesFlag = %d",
      audio_ble_slave_unpair_flag_20074f8b);
@@ -143,7 +178,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
     type=audio_ble_dm_conn_address_type((const uint8_t *)(uintptr_t)word(audio_ble_dm_conn_cell));
     audio_ble_remove_pair(type,peer);
     audio_ble_slave_unpair_flag_20074f8b=0u;
-    LOG(3u,0x1cdu,0x0dc00000u,
+    LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1feu, 0x1cdu),0x0dc00000u,
      "slave unpair, addrType = %d,  peerAddr = %02X:%02X:%02X:%02X:%02X:%02X",
      "[ble.Slave]slave unpair, addrType = %d,  peerAddr = %02X:%02X:%02X:%02X:%02X:%02X",
      type,peer[5],peer[4],peer[3],peer[2],peer[1],peer[0]);
@@ -152,32 +187,40 @@ void audio_ble_adv_message_preprocess(void *raw) {
   }
   break;
  case 0x37u:
-  LOG(4u,0x1b0u,0x10000000u,"DM_PRIV_RESOLVED_ADDR_IND",
+  LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x1d8u, 0x1b0u),0x10000000u,"DM_PRIV_RESOLVED_ADDR_IND",
    "[ble.Slave]DM_PRIV_RESOLVED_ADDR_IND");
   put_word(audio_ble_slave_mode_context+4u,word(audio_ble_dm_conn_cell));
-  LOG(3u,0x1b3u,0x0c400000u,"Current paired devices dbHdl = %p",
+  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1dbu, 0x1b3u),0x0c400000u,"Current paired devices dbHdl = %p",
    "[ble.Slave]Current paired devices dbHdl = %p",(void *)(uintptr_t)word(audio_ble_slave_mode_context+4u));
   break;
- case 0x47u:emit=0x15u;break;
+ case 0x47u:
+  emit=0x15u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+  if(m[3u])ble_diag_slave_event(3u,m[3u],3u,0u);
+#endif
+  break;
  case 0x48u:
   emit=0x16u;
-  LOG(3u,0x17eu,0x0c000000u,"DM_ADV_SET_STOP_IND","[ble.Slave]DM_ADV_SET_STOP_IND");
+  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x187u, 0x17eu),0x0c000000u,"DM_ADV_SET_STOP_IND","[ble.Slave]DM_ADV_SET_STOP_IND");
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+  if(m[3u])ble_diag_slave_event(2u,m[3u],1u,0u);
+#endif
   break;
  case 0xadu:
-  LOG(4u,0x218u,0x10000000u,"EVEN_SLAVE_DISCONNECT_EVT",
+  LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x24eu, 0x218u),0x10000000u,"EVEN_SLAVE_DISCONNECT_EVT",
    "[ble.Slave]EVEN_SLAVE_DISCONNECT_EVT");
   if(!audio_ble_profile_connection_context || !conn_id())
-   LOG(2u,0x21au,0x08000000u,"EVEN_SLAVE_DISCONNECT_EVT: connId is 0, return",
+   LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x250u, 0x21au),0x08000000u,"EVEN_SLAVE_DISCONNECT_EVT: connId is 0, return",
     "[ble.Slave]EVEN_SLAVE_DISCONNECT_EVT: connId is 0, return");
   else audio_ble_slave_disconnect_event(conn_id());
   break;
  case 0xb5u:
   if(!audio_ble_profile_connection_context || !conn_id())
-   LOG(2u,0x20au,0x08000000u,"EVEN_SLAVE_SECURITY_REQUEST_EVT: connId is 0, return",
+   LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x240u, 0x20au),0x08000000u,"EVEN_SLAVE_SECURITY_REQUEST_EVT: connId is 0, return",
     "[ble.Slave]EVEN_SLAVE_SECURITY_REQUEST_EVT: connId is 0, return");
   else {
    id=m[8u];
-   LOG(4u,0x20eu,0x10400000u,"EVEN_SLAVE_SECURITY_REQUEST_EVT state = %d",
+   LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x244u, 0x20eu),0x10400000u,"EVEN_SLAVE_SECURITY_REQUEST_EVT state = %d",
     "[ble.Slave]EVEN_SLAVE_SECURITY_REQUEST_EVT state = %d",id);
    if(id) {audio_ble_slave_security_request(conn_id());audio_ble_slave_security_state(1u);}
   }
@@ -185,44 +228,47 @@ void audio_ble_adv_message_preprocess(void *raw) {
  case 0xb6u:
   app=audio_ble_app_adv_state();dm=audio_ble_dm_adv_state(0u);
   audio_ble_slave_unpair_flag_20074f8b=0u;
-  LOG(3u,0x1dfu,0x0c800000u,"EVEN_SLAVE_ADV_AGAIN_EVT, AppState=%d, DmState=%d",
+  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x210u, 0x1dfu),0x0c800000u,"EVEN_SLAVE_ADV_AGAIN_EVT, AppState=%d, DmState=%d",
    "[ble.Slave]EVEN_SLAVE_ADV_AGAIN_EVT, AppState=%d, DmState=%d",app,dm);
   audio_ble_slave_adv_stop_flag_20074f8d=0u;
   if(dm==0u) {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+   ble_diag_slave_event(4u,0u,3u,5u);
+#endif
    if(audio_ble_subsystem_link_state_200719c8[0x57u]==0u ||
       audio_ble_subsystem_link_state_200719c8[0x57u]>2u) {
     audio_ble_subsystem_link_state_200719c8[0x57u]=0u;
-    LOG(3u,0x1e9u,0x0c000000u,"[Auto Restart] Reset advState to APP_ADV_STATE1",
+    LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x21fu, 0x1e9u),0x0c000000u,"[Auto Restart] Reset advState to APP_ADV_STATE1",
      "[ble.Slave][Auto Restart] Reset advState to APP_ADV_STATE1");
    }
    audio_ble_app_adv_set_state(1u);AppSetAdvType(0u);AppAdvStart(1u);
-   LOG(3u,0x1eeu,0x0c000000u,"[Auto Restart] Stack did not auto restart, manually starting advertising",
+   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x224u, 0x1eeu),0x0c000000u,"[Auto Restart] Stack did not auto restart, manually starting advertising",
     "[ble.Slave][Auto Restart] Stack did not auto restart, manually starting advertising");
   } else if(dm==5u) {
-   LOG(2u,0x1f0u,0x08400000u,"[Auto Restart] DM state is STOPPING (%d), will restart after stop complete",
+   LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x226u, 0x1f0u),0x08400000u,"[Auto Restart] DM state is STOPPING (%d), will restart after stop complete",
     "[ble.Slave][Auto Restart] DM state is STOPPING (%d), will restart after stop complete",5u);
    retry_adv(200u);
   } else if(dm==1u || dm==3u) {
-   LOG(3u,500u,0x0c400000u,"[Auto Restart] Stack already restarted advertising (dmState=%d), skip manual start",
+   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x22au, 0x1f4u),0x0c400000u,"[Auto Restart] Stack already restarted advertising (dmState=%d), skip manual start",
     "[ble.Slave][Auto Restart] Stack already restarted advertising (dmState=%d), skip manual start",dm);
   } else {
-   LOG(2u,0x1f7u,0x08400000u,"[Auto Restart] Unknown DM state (%d), delay retry",
+   LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x22du, 0x1f7u),0x08400000u,"[Auto Restart] Unknown DM state (%d), delay retry",
     "[ble.Slave][Auto Restart] Unknown DM state (%d), delay retry",dm);
    retry_adv(200u);
   }
   break;
  case 0xb7u:
   app=audio_ble_app_adv_state();
-  LOG(3u,0x200u,0x0c400000u,"EVEN_SLAVE_ADV_STOP_EVT, IsAdvertising %d",
+  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x236u, 0x200u),0x0c400000u,"EVEN_SLAVE_ADV_STOP_EVT, IsAdvertising %d",
    "[ble.Slave]EVEN_SLAVE_ADV_STOP_EVT, IsAdvertising %d",app);
   if(app) {
-   LOG(4u,0x202u,0x10000000u,"AppAdvStop","[ble.Slave]AppAdvStop");
+   LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x238u, 0x202u),0x10000000u,"AppAdvStop","[ble.Slave]AppAdvStop");
    AppAdvStop();
   }
   break;
  case 0xb8u:
   if(word(m+4u)==0u || half(m+8u)!=3u)
-   LOG(1u,0x22au,0x04800000u,
+   LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0x260u, 0x22au),0x04800000u,
     "EVEN_SLAVE_TPL_RX_TIMEOUT: invalid message format, pValue=%p, valueLen=%d",
     "[ble.Slave]EVEN_SLAVE_TPL_RX_TIMEOUT: invalid message format, pValue=%p, valueLen=%d",
     (void *)(uintptr_t)word(m+4u),half(m+8u));
@@ -231,19 +277,19 @@ void audio_ble_adv_message_preprocess(void *raw) {
  case 0xbau:case 0xbbu:
   if(!audio_ble_profile_connection_context || !conn_id()) {
    if(event==0xbau)
-    LOG(2u,0x231u,0x08000000u,"EVEN_SLAVE_NOTIFY_SEC_AUTH: connId is 0, return",
+    LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x267u, 0x231u),0x08000000u,"EVEN_SLAVE_NOTIFY_SEC_AUTH: connId is 0, return",
      "[ble.Slave]EVEN_SLAVE_NOTIFY_SEC_AUTH: connId is 0, return");
    else
-    LOG(2u,0x23du,0x08000000u,"EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO: connId is 0, return",
+    LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x273u, 0x23du),0x08000000u,"EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO: connId is 0, return",
      "[ble.Slave]EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO: connId is 0, return");
   } else {
    id=m[8u];
    if(event==0xbau) {
-    LOG(4u,0x235u,0x10400000u,"EVEN_SLAVE_NOTIFY_SEC_AUTH pairRet = %d",
+    LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x26bu, 0x235u),0x10400000u,"EVEN_SLAVE_NOTIFY_SEC_AUTH pairRet = %d",
      "[ble.Slave]EVEN_SLAVE_NOTIFY_SEC_AUTH pairRet = %d",id);
     audio_ble_slave_security_state(1u);PB_TxEncodeNotifySecAuthImpl(id);
    } else {
-    LOG(4u,0x241u,0x10400000u,"EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",
+    LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x277u, 0x241u),0x10400000u,"EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",
      "[ble.Slave]EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",id);
     PB_TxEncodeNotifyRingConnectInfoImpl(id);
    }

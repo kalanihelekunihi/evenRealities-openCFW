@@ -35,3 +35,4 @@ new_address	name	verdict
 0x004AD8B8	ui_onboarding_main_destroy	removed row (Strong, left as is) but the function is at 0x4ad8b8; same code up to its pop at 0x4ad906, only literal-pool values differ
 0x005A4D90	translate_data_get_dst_text	removed row (Strong, left as is) but the function is at 0x5a4d90 (beside get_src_text 0x5a4d8c); same code: returns the destination text buffer
 0x004B57D4	appSlaveProcConnClose	generated Cordio app_slave.c: 2.2.7.14 adds WsfTimerStop(&pCb->g2DleTimer) and clears g2DlePending after appConnUpdateTimerStop (sources.json hunk); rest unchanged
+0x005854AA	(unnamed)	not code: the literal pool after the function ending at 0x5854a8 (old 0x580056 likewise); string/RAM pointer words only, no calls or logs; grows with its owner's literals
