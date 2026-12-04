@@ -58,7 +58,7 @@ uint8_t task_vote_blocks_deep_sleep(void)
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 /* 2.2.7.14 0x46de36..0x46de9c (literal pool 0x46defc..0x46df13): a test switch, driven by the
- * prvCommand_AT_LOGTYPE CLI (2.2.7.14 0x5858f6; calls at 0x585d46 and 0x585dbe), that keeps the idle
+ * AT^BTDBG CLI handler (2.2.7.14 0x585cec, prvCommand_log.c; calls at 0x585d46 and 0x585dbe), that keeps the idle
  * hook out of deep sleep. Flag byte RAM 0x200758c3. */
 uint8_t task_deepsleep_disabled; /* 2.2.7.14 RAM 0x200758c3 */
 static const char deepsleep_set_fn[] = "task_deepsleep_disable_set"; /* 2.2.7.14 ROM 0x778b08 */

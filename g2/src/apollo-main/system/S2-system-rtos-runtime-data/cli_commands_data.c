@@ -12,6 +12,7 @@
  * Strings are placed by the compiler; only the descriptor contents match. */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 typedef int32_t (*g2_cli_handler_t)(char *write_buffer, size_t write_buffer_len,
                                     const char *command_string);
@@ -450,6 +451,18 @@ g2_cli_command_t g2_cli_cmd_at_logtype_20003448 __attribute__((aligned(4))) = {
     "AT^LOGTYPE [STORE -d/UART -d/BLE -d/STORE_UART -d]:\r\n"
     " Set compress log type\r\n",
     cli_cmd_at_logtype_580518, 2};
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 RAM 0x20003458 (the later descriptors move up 0x10: SetLanguage is
+ * 0x20003468, AT^psn 0x20003478); help ROM 0x6d99f4. The parameter count 2 is
+ * inferred: the handler requires both the switch and the value. */
+int32_t cli_cmd_at_btdbg_585cec(char *, size_t, const char *); /* 2.2.7.14 0x585cec */
+g2_cli_command_t g2_cli_cmd_at_btdbg_20003458 __attribute__((aligned(4))) = {
+    "AT^BTDBG",
+    "\r\n"
+    "AT^BTDBG [DSLEEP|DBNVM|STAT] [0|1]:\r\n"
+    " BLE reconnect debug switches: DSLEEP 0=disable deep sleep, DBNVM 0=skip conn-flags NVM write, STAT x=show states\r\n",
+    cli_cmd_at_btdbg_585cec, 2};
+#endif
 /* RAM 0x20003458; command ROM 0x78b9b4, help ROM 0x72c16c */
 g2_cli_command_t g2_cli_cmd_set_language_20003458 __attribute__((aligned(4))) = {
     "SetLanguage",

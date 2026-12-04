@@ -13,6 +13,7 @@
  *   touch    0x581d60..0x581d6f (pool 0x581d78, 0x581ddc), handlers 0x581a40, 0x581d08
  * Registration order is the stock call order. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include "cli_commands.h"
 
 extern g2_cli_command_t g2_cli_cmd_sync_test_20003578;        /* "syncTest", 1 param */
@@ -42,6 +43,10 @@ extern g2_cli_command_t g2_cli_cmd_alert_20003408;            /* "alert", 1 (hel
 extern g2_cli_command_t g2_cli_cmd_dashboard_layout_20003418; /* "dashboard_layout", variable */
 extern g2_cli_command_t g2_cli_cmd_tp_20003634;               /* "tp", variable */
 extern g2_cli_command_t g2_cli_cmd_weardetect_20003644;       /* "weardetect", variable */
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern g2_cli_command_t g2_cli_cmd_at_btdbg_20003458;          /* "AT^BTDBG", 2 */
+#endif
 
 void cli_register_display_commands_580392(void);
 void cli_register_log_commands_5807c0(void);
@@ -76,6 +81,10 @@ void cli_register_log_commands_5807c0(void)
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_logcat_20003428);
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_logf_20003438);
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_at_logtype_20003448);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 log registrar 0x585de0 adds AT^BTDBG (handler 0x585cec). */
+    (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_at_btdbg_20003458);
+#endif
 }
 
 void cli_register_imu_command_580c04(void)

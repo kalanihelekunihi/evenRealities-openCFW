@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:13 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:19 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -20,11 +20,11 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
-| removed-handled | 51 |
-| removed-todo | 13 |
+| removed-handled | 54 |
+| removed-todo | 10 |
 | removed-noC | 10 |
 
-Added spans: 44 of 102 are uncovered (9,198 bytes).
+Added spans: 43 of 102 are uncovered (9,066 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -285,6 +285,20 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
   parse_file_entry 0x47ebb6, write_state 0x47ecc6, read_state 0x47ed2a, pull_backend_init 0x47ed92,
   close_active_file 0x47ee12, storage_lock 0x47ee30, open_new_file 0x47ee76, reopen 0x47eef0.
   track2.py counts a removed row as handled when reviewed.tsv has such an entry for its name.
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 01:19 CST: AT^BTDBG CLI command, log CLI rows
+
+- The 2.2.7.14 log registrar (0x585de0) registers a fourth command, AT^BTDBG [DSLEEP|DBNVM|STAT] [0|1]
+  (handler 0x585cec, descriptor RAM 0x20003458; SetLanguage and later descriptors move up 0x10).
+  Ported: handler in prvCommand_log.c, descriptor in cli_commands_data.c (parameter count 2 inferred),
+  registration in prvCommand_registrars.c, and AppDbConnFlagsNvmSkipSet 0x4795d0 (flag RAM 0x2007583a)
+  in display_ble_privacy_dump.c. DSLEEP uses the existing task_deepsleep_disable_set/get.
+  The DBNVM state byte (RAM 0x2000456e, .data) defaults to 1, inferred from the help text.
+- logcat (0x58593c) and logf (0x5859cc) are listed removed but are unchanged at their new addresses
+  (literal-pool reach only); AT^LOGTYPE is unchanged at 0x585a28 (its TSV row 0x5858f6 spans logcat..AT^LOGTYPE).
+- Still open: the readers of the two test flags in the AppDb NVM cluster (AppDbSetCacheByHash).
+- Fixed the rtos_config.c comment that named AT_LOGTYPE as the deep-sleep switch's caller.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)

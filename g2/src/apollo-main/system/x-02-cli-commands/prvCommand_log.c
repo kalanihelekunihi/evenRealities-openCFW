@@ -12,6 +12,7 @@
  * level; STORE_UART and UART also set the EasyLogger filter level. */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include "../a-59-cli-commands/cli_commands.h"
 
 #define LOG_OUT_STORE 1u
@@ -49,6 +50,57 @@ int32_t cli_cmd_logcat_580430(char *write_buffer, size_t write_buffer_len, const
 int32_t cli_cmd_logf_5804c0(char *write_buffer, size_t write_buffer_len, const char *command_string);
 int32_t cli_cmd_at_logtype_580518(char *write_buffer, size_t write_buffer_len,
                                   const char *command_string);
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* AT^BTDBG [DSLEEP|DBNVM|STAT] [0|1] (2.2.7.14 0x585cec..0x585ddf, after
+ * AT^LOGTYPE 0x585a28; registered by the log registrar 0x585de0). BLE
+ * reconnect test switches: DSLEEP 0 keeps the idle hook out of deep sleep,
+ * DBNVM 0 skips the conn-flags NVM write, STAT prints both. */
+extern void task_deepsleep_disable_set(uint8_t disable); /* 2.2.7.14 0x46de36 */
+extern uint8_t task_deepsleep_disable_get(void);         /* 2.2.7.14 0x46de96 */
+extern void AppDbConnFlagsNvmSkipSet(uint8_t skip);      /* 2.2.7.14 0x4795d0 */
+/* DBNVM state as last set by the command, 1 = NVM write on (RAM 0x2000456e,
+ * .data; the default 1 is inferred from the help text "enabled(default)"). */
+uint8_t g2_btdbg_nvm_write_on = 1u;
+int32_t cli_cmd_at_btdbg_585cec(char *write_buffer, size_t write_buffer_len,
+                                const char *command_string);
+int32_t cli_cmd_at_btdbg_585cec(char *write_buffer, size_t write_buffer_len,
+                                const char *command_string)
+{
+    int32_t switch_length = 0;
+    int32_t value_length = 0;
+    const char *name;
+    const char *value;
+
+    (void)write_buffer;
+    (void)write_buffer_len;
+    name = freertos_cli_get_parameter_5848fc(command_string, 1u, &switch_length);
+    value = freertos_cli_get_parameter_5848fc(command_string, 2u, &value_length);
+    if (name == NULL || value == NULL) {
+        audio_ble_hci_boot_log_4733ee("BTDBG: missing parameter\r\n"); /* ROM 0x778130 */
+        return 0;
+    }
+    if (audio_ble_hci_vendor_compare_44b610(name, "DSLEEP", 6u) == 0) {
+        uint8_t allowed = value[0] != '0' ? 1u : 0u;
+        task_deepsleep_disable_set((uint8_t)(allowed ^ 1u));
+        audio_ble_hci_boot_log_4733ee("BTDBG: deep sleep %s\r\n", /* ROM 0x782c54 */
+                                      allowed != 0u ? "enabled(default)" : "DISABLED(test)");
+    } else if (audio_ble_hci_vendor_compare_44b610(name, "DBNVM", 5u) == 0) {
+        g2_btdbg_nvm_write_on = value[0] != '0' ? 1u : 0u;
+        AppDbConnFlagsNvmSkipSet((uint8_t)(g2_btdbg_nvm_write_on ^ 1u));
+        audio_ble_hci_boot_log_4733ee("BTDBG: conn-flags NVM write %s\r\n", /* ROM 0x760388 */
+                                      g2_btdbg_nvm_write_on != 0u ? "enabled(default)" : "SKIPPED(test)");
+    } else if (audio_ble_hci_vendor_compare_44b610(name, "STAT", 4u) == 0) {
+        uint32_t nvm = g2_btdbg_nvm_write_on != 0u ? 1u : 0u;
+        audio_ble_hci_boot_log_4733ee( /* ROM 0x70be08 */
+            "BTDBG: DSLEEP=%d(1=deep sleep allowed) DBNVM=%d(1=nvm write on)\r\n",
+            task_deepsleep_disable_get() != 0u ? 0 : 1, nvm);
+    } else {
+        audio_ble_hci_boot_log_4733ee("BTDBG: unknown switch, use DSLEEP/DBNVM/STAT\r\n"); /* ROM 0x73ebb8 */
+    }
+    return 0;
+}
+#endif
 
 /* "-v".."-a" -> 5..0, anything else -> -1 (ignored). */
 static int32_t log_flag_level(const char *flag)
