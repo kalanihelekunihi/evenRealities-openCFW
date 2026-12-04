@@ -885,3 +885,33 @@ Still unwired before the sim (do not tag):
   changes. Then menu_fill_items_from_nodes 0x46347c (line 750, capacity 40), menu_fill_custom_top_level 0x4635ec,
   menu_process_pending_fifo 0x4639bc, then the menu_page.c / navigation / ui rewrites (Menu_common_data_handler,
   menu_inject_event, Menu_ui_event_handler, submenu/loading/result flow 0x467f8c..0x4694a4).
+
+## 11:38 CST: .data start values confirmed
+- The values come from the stock 922 IAR init table (ROM 0x784CE0), decoded with the same lz77 scheme the startup code uses (gitignored tool v22922/iarinit922.py, output under v22922/tp/raminit922_*.bin). Results: g2_menu_req_922 (0x200032d8) = 1 and g2_menu_timeout_ms_922 (0x200032dc) = 6000. Both match the M1 assumption. The menu_page.c comments now cite this decode.
+
+## 11:44 CST: stage M3a: 0x48 menu item and 40-row capacity (2.2.9.22 layout only, gated)
+- g2_menu_page_item_t (menu_page.c, menu_page_private.h, service_kvdb_module_configure.c) gets the 922 tail fields: +0x34 node+16, +0x38 node+20, +0x3c children, +0x40 u8 count, +0x44 node ptr. The size assert is G2_FW_SINCE(...,0x48,0x34).
+- Capacities are 40 under the gate (MENU_ITEM_MAX, G2_MENU_ITEM_MAX, G2_KVDB_MENU_ITEM_MAX). The pb message stays at 20 (new MENU_PB_ITEM_MAX).
+- Sizes in the link: display/page arrays 0xb40, item_objs 0xa0, kv record 0x6e8, builtin table 0x240. Each one was checked against stock:
+  - memset 0xb40 and pointer 0x20063da0 at 0x46414a, with stride-72 muls following.
+  - kv record 0x6e8 at 0x49fdf0.
+  - fill_items 0x46347c uses display 0x20063260.
+  - row objects 0x20073290 are bounded by `cmp #40` at 0x4669e8.
+  - Builtin ROM table 0x6d7890 has 8 x 0x48 rows with a zero tail (dumped).
+- Logic is not changed yet: Menu_common_data_handler's new 922 calls (0x462a7c, 0x4629f6) and the kv read rewrite (922 size 600) are still pending in M3b and later.
+- 11:48 CST: M3a verified on build `as`. ident shows 22 DIFF, the same list as ident-ao. Sim `as`: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## 11:53 CST: stage M3b: menu_fill_items_from_nodes 0x46347c + menu_fill_custom_top_level 0x4635ec (2.2.9.22), gated, NOT CALLED YET
+- New 922-only icon g2_img_dsc_922_792260 ("back" row, 24x24 L8). Its pixels were copied from ROM 0x6c4450, and a check script confirmed the generated array matches the ROM bytes. It lives in ui_image_assets_data.c, gated.
+- g2_menu_node_922_t now names +0 icon, +4 name, +16/+20 words and +29 position. Both fill functions write the 922 item tail (+0x34..+0x44) and set g2_menu_item_count (the 922 cell 0x200769e0, used by menu_update_item_styles).
+- fill_items:
+  - Optional back row (text_res 0xff1, app_type 3).
+  - Truncation log line 750, mask 0x04800000.
+  - Node rows have app_type 2 and text_res 0xff0.
+- fill_custom_top_level:
+  - Truncation log line 795.
+  - Position validation log line 811, falling back to default order.
+  - Fixed rows: display off (0xff2, omitted when flags bit 0 is set), brightness (0xff4), close (0xff3). Each fixed row has icon NULL and app_type 3, and its text is the translated key (strncpy 31).
+- Callers come in later stages: menu_process_pending_fifo 0x4639bc, Menu_common_data_handler and the UI handler.
+- KNOWN GAP (found here): 922 grows the i18n key table to 174 keys (lookup 0x462a7c: count 0xae, table 0x20002f14). The C lookup audio_uart_page_460084 still searches the 157-key stock blob g2_stock_ram_20002928 (count 0x9d) in every build. So keys new in 922 fall back to the raw key text until the i18n tables are ported (separate item). The three keys used here are already in the 8.4 ROM strings, so this function is unaffected.
+- 12:03 CST: the M3a+M3b sources are not committed yet. ident `au` (M3a + both fill functions) shows 22 DIFF, the same list. Sim `au` is still running under load ~950. The source commit waits for a full verification cycle.
