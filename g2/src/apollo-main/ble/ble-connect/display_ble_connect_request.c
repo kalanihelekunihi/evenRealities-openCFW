@@ -29,15 +29,15 @@ static void log_skip(uint8_t severity,uint32_t line,uint32_t compressed,
 void audio_ble_connect_param_request(uint8_t mode) {
     uint8_t *controller=audio_ble_controller;
     if(controller==0||controller[0x56u]==0u) {
-        log_skip(1u,G2_FW_SINCE(2, 2, 7, 14, 289u, 288u),0x04000000u,no_handler,no_handler_short);
+        log_skip(1u,G2_FW_SINCE(2, 2, 9, 22, 504u, G2_FW_SINCE(2, 2, 7, 14, 289u, 288u)),0x04000000u,no_handler,no_handler_short);
         return;
     }
     if(audio_ble_dm_conn_params()==0) {
-        log_skip(2u,G2_FW_SINCE(2, 2, 7, 14, 294u, 293u),0x08000000u,no_conn,no_conn_short);
+        log_skip(2u,G2_FW_SINCE(2, 2, 9, 22, 509u, G2_FW_SINCE(2, 2, 7, 14, 294u, 293u)),0x08000000u,no_conn,no_conn_short);
         return;
     }
     if(audio_settings_terminal_mode()==1u&&mode==0xa4u) {
-        log_skip(2u,G2_FW_SINCE(2, 2, 7, 14, 299u, 298u),0x08000000u,terminal,terminal_short);
+        log_skip(2u,G2_FW_SINCE(2, 2, 9, 22, 514u, G2_FW_SINCE(2, 2, 7, 14, 299u, 298u)),0x08000000u,terminal,terminal_short);
         return;
     }
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);

@@ -709,3 +709,10 @@ Still unwired before the sim (do not tag):
 1. _connectParamReq 0x47b474 (remap-todo).
 2. APP_ConnectParamSetSlowMode 0x47c2fc, with the OTA predicate 0x4464e0 and the 8 callers.
 3. _otaAcceptedRxMark.
+
+## 09:54 CST: stage 2g: _connectParamReq 0x47b474 wired, STILL PARTIAL
+
+- ndiff 8.4 0x47842c -> 922 0x47b474: the only change is the log line numbers, 0x121/0x126/0x12b -> 0x1f8/0x1fd/0x202.
+- display_ble_connect_request.c: the three log_skip lines are now nested `G2_FW_SINCE(2, 2, 9, 22, 504u/509u/514u, <old>)`. The 922 object has #0x1f8/#0x1fd/#0x202. Build rc=0 on all four versions; ident 22 DIFF (unchanged).
+- difft cp1 200-case batch (HRT_STOCK_HI fix): op0 and op1 are EQUIVALENT 200/200; op2..op7 are still running.
+- Still unwired: OTA predicate 0x4464e0, APP_ConnectParamSetSlowMode 0x47c2fc and its 8 callers, _otaAcceptedRxMark (calls 0x47c362/0x47c378). No sim run yet, no tag.
