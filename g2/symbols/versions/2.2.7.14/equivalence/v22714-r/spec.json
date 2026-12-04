@@ -1,0 +1,147 @@
+{
+ "sources": [
+  "g2/src/apollo-main/ui/a-53-teleprompt-ui/teleprompt_ui.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 900,
+ "data": {
+  "g2_teleprompt_ui_window": "0x2006fb1c",
+  "g2_teleprompt_fsm_ctrl": "0x20109390",
+  "audio_uart_ring_primary_head_cell": "0x20074f5c",
+  "g2_teleprompt_root_20074a7c": "0x20075314",
+  "g2_teleprompt_elapsed_20074a80": "0x20075318",
+  "g2_teleprompt_ui_state_names_20003dec": "0x20003dfc",
+  "g2_teleprompt_ui_event_names_20003e00": "0x20003e10",
+  "g2_teleprompt_ui_fsm_table_6a9cf4": "0x6c5068",
+  "APP_PbTxEncodeScrollSync": "0x7fff01",
+  "g2_log_module_length": "0x7fff01",
+  "lv_obj_set_style_border_width": "0x7fff01",
+  "lv_obj_set_style_pad_bottom": "0x7fff01",
+  "lv_obj_set_style_pad_left": "0x7fff01",
+  "lv_obj_set_style_pad_right": "0x7fff01",
+  "lv_obj_set_style_pad_top": "0x7fff01",
+  "lv_obj_set_style_radius": "0x7fff01",
+  "teleprompt_line_view_rebalance": "0x7fff01",
+  "teleprompt_ui_pause_notify_send_554102": "0x7fff01"
+ },
+ "stubs": {
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x55ae3c": [
+   "teleprompt_ui_action_display_menu_page_555758"
+  ],
+  "0x55afd0": [
+   "teleprompt_ui_action_main_page_create_5558d4"
+  ],
+  "0x55b378": [
+   "teleprompt_ui_action_file_list_update_555d18"
+  ],
+  "0x55b668": [
+   "teleprompt_ui_action_file_select_556010"
+  ],
+  "0x55bf98": [
+   "teleprompt_ui_action_exit_556b78"
+  ],
+  "0x55b74c": [
+   "teleprompt_ui_action_menu_scroll_up_556134"
+  ],
+  "0x55b898": [
+   "teleprompt_ui_action_menu_scroll_down_556284"
+  ],
+  "0x55b2b8": [
+   "teleprompt_ui_action_display_main_page_555c04"
+  ],
+  "0x55b71c": [
+   "teleprompt_ui_action_page_data_5560d0"
+  ],
+  "0x55bf40": [
+   "teleprompt_ui_action_pause_556b2c"
+  ],
+  "0x55bf6a": [
+   "teleprompt_ui_action_resume_556b52"
+  ],
+  "0x55c028": [
+   "teleprompt_ui_action_exit_animated_556bfe"
+  ],
+  "0x55c070": [
+   "teleprompt_ui_action_gif_complete_556c44"
+  ],
+  "0x55b9f0": [
+   "teleprompt_ui_action_main_scroll_up_5563c0"
+  ],
+  "0x55ba5c": [
+   "teleprompt_ui_action_main_scroll_down_556428"
+  ],
+  "0x55bac0": [
+   "teleprompt_ui_action_ai_sync_5564a8"
+  ],
+  "0x55bbb0": [
+   "teleprompt_ui_action_scroll_sync_556688"
+  ],
+  "0x55c268": [
+   "teleprompt_ui_action_update_elapsed_time_557280"
+  ],
+  "0x44a4fa": [
+   "service_time_rtc_refresh"
+  ]
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 261,
+  "0x43ce9e": 258,
+  "0x55ae3c": 2,
+  "0x55afd0": 2,
+  "0x55b378": 2,
+  "0x55b668": 2,
+  "0x55bf98": 2,
+  "0x55b74c": 2,
+  "0x55b898": 2,
+  "0x55b2b8": 2,
+  "0x55b71c": 2,
+  "0x55bf40": 2,
+  "0x55bf6a": 2,
+  "0x55c028": 2,
+  "0x55c070": 2,
+  "0x55b9f0": 2,
+  "0x55ba5c": 2,
+  "0x55bac0": 2,
+  "0x55bbb0": 2,
+  "0x55c268": 2,
+  "0x44a4fa": 0
+ },
+ "weaken": [],
+ "mutants": [
+  {
+   "src": 0,
+   "from": "G2_FW_SINCE(2, 2, 7, 14, 0xeau, 0x102u)",
+   "to": "G2_FW_SINCE(2, 2, 7, 14, 0xebu, 0x102u)",
+   "sym": "teleprompt_ui_fsm_handler_554170",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "TP_UI_EV_ELAPSED = G2_FW_SINCE(2, 2, 7, 14, 0x10u, 0x12u),",
+   "to": "TP_UI_EV_ELAPSED = G2_FW_SINCE(2, 2, 7, 14, 0x0fu, 0x12u),",
+   "sym": "teleprompt_ui_fsm_handler_554170",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "    ui->state = entry->next_state;\n",
+   "to": "    ui->state = entry->next_state ^ 1u;\n",
+   "sym": "teleprompt_ui_fsm_handler_554170",
+   "nth": 0
+  }
+ ]
+}

@@ -114,7 +114,11 @@ extern void ble_state_skip_manual_start(uint8_t value);                         
 extern void audio_ble_param_reset_delayed_event(uint32_t delay);                /* ble_param_reset_delayed_event 0x478252 */
 extern uint32_t audio_terminal_reset_mode_notice_54f50e(uint32_t app);          /* AUDM_appRelease */
 extern void teleprompt_file_list_reset(void);                                   /* 0x58bd74 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void teleprompt_line_cache_deinit(void);                                /* 2.2.7.14 0x591d8c */
+#else
 extern void teleprompt_page_data_deinit(void);                                  /* 0x58b370 */
+#endif
 extern uint8_t teleprompt_ui_state_get_5540b2(void);
 extern const char *teleprompt_ui_event_name_5540d6(uint8_t event);
 extern void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg);
@@ -374,7 +378,8 @@ uint32_t teleprompt_page_event_handler_589eb6(void *ctx, uint32_t arg, uint32_t 
     return 1u;
 }
 
-/* Stock Teleprompt_common_data_handler (registry data callback). */
+/* Stock Teleprompt_common_data_handler (registry data callback; 2.2.7.14
+ * 0x58f852, log lines only; functions.tsv's 0x58f8de start is wrong). */
 uint32_t audio_uart_registry_callback_589fe6(uint32_t event, const uint8_t *data, uint32_t len)
 {
     uint8_t *result = &g2_teleprompt_rx_result_2010938c;
@@ -386,7 +391,7 @@ uint32_t audio_uart_registry_callback_589fe6(uint32_t event, const uint8_t *data
         *result = (uint8_t)APP_PbRxTelepromptFrameDataProcess(data, (uint16_t)len,
                                                               g2_teleprompt_pb_rx_msg_20060154);
         if (*result == TP_RX_DUPLICATE) {
-            TP_LOG(2u, fn_common_data, 0x12au, 0x08000000u, msg_duplicate);
+            TP_LOG(2u, fn_common_data, G2_FW_SINCE(2, 2, 7, 14, 0x12bu, 0x12au), 0x08000000u, msg_duplicate);
             *result = 0u;
             (void)APP_PbTelepromptTxEncodeCommResp(msg[1], result);
         } else if (*result == 0u) {
@@ -396,12 +401,12 @@ uint32_t audio_uart_registry_callback_589fe6(uint32_t event, const uint8_t *data
                 (void)APP_PbTelepromptTxEncodeCommResp(msg[1], result);
                 teleprompt_activity_tick_update_589cb4();
             } else {
-                TP_LOG(2u, fn_common_data, 0x137u, 0x08400000u, msg_recv_failed, ret);
+                TP_LOG(2u, fn_common_data, G2_FW_SINCE(2, 2, 7, 14, 0x138u, 0x137u), 0x08400000u, msg_recv_failed, ret);
                 *result = 1u;
                 (void)APP_PbTelepromptTxEncodeCommResp(msg[1], result);
             }
         } else {
-            TP_LOG(2u, fn_common_data, 0x130u, 0x08400000u, msg_rx_error, *result);
+            TP_LOG(2u, fn_common_data, G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x130u), 0x08400000u, msg_rx_error, *result);
             *result = 1u;
             (void)APP_PbTelepromptTxEncodeCommResp(msg[1], result);
         }
@@ -410,7 +415,8 @@ uint32_t audio_uart_registry_callback_589fe6(uint32_t event, const uint8_t *data
     return 0u;
 }
 
-/* Stock Teleprompt_ui_event_handler (registry UI callback). */
+/* Stock Teleprompt_ui_event_handler (registry UI callback; 2.2.7.14 0x58f99c:
+ * the exit path frees the line cache instead of the page window). */
 uint32_t audio_uart_registry_callback_58a130(uint32_t event, const void *payload, uint32_t length,
                                              void *parent)
 {
@@ -449,7 +455,11 @@ uint32_t audio_uart_registry_callback_58a130(uint32_t event, const void *payload
     case TP_UI_EVT_EXIT:
         TP_LOG(3u, fn_ui_event, G2_FW_SINCE(2, 2, 7, 14, 0x165u, 0x164u), 0x0c000000u, msg_exit);
         teleprompt_file_list_reset();
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        teleprompt_line_cache_deinit(); /* 2.2.7.14 0x58faaa */
+#else
         teleprompt_page_data_deinit();
+#endif
         teleprompt_ui_deinit_55462e();
         audio_ble_param_reset_delayed_event(10000u);
         (void)audio_terminal_reset_mode_notice_54f50e(2u);

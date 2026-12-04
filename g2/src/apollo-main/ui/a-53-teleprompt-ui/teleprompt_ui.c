@@ -20,7 +20,8 @@ enum {
     TP_PAGE_H = 0x118,
     TP_WINDOW_PAGES = 4u,
     TP_UI_STATES = 4u,
-    TP_UI_EVENTS = 0x13u,
+    TP_UI_EVENTS = G2_FW_SINCE(2, 2, 7, 14, 0x11u, 0x13u), /* 2.2.7.14: PAGE_SWITCH_PREV/NEXT removed */
+    TP_UI_EV_ELAPSED = G2_FW_SINCE(2, 2, 7, 14, 0x10u, 0x12u),
 };
 
 enum { TP_UI_STATE_FILE_LIST = 1u, TP_UI_STATE_MAIN = 2u };
@@ -337,7 +338,8 @@ const char *teleprompt_ui_event_name_5540d6(uint8_t event)
     return unknown_event;
 }
 
-/* Runs the table action for (state, event); on success the state moves to
+/* 2.2.7.14 0x559de0 (17 events, log lines moved).
+ * Runs the table action for (state, event); on success the state moves to
  * the entry's next state and the timer manager is told about the change. */
 void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
 {
@@ -345,21 +347,21 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
 
     if (event >= TP_UI_EVENTS) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_fsm, 0xf6u, ev_invalid, event);
+            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 7, 14, 0xdeu, 0xf6u), ev_invalid, event);
         if (log_compressed_on())
             (void)compress_log_output(0x04400000u, ev_invalid_short, ev_invalid_short, event);
         return;
     }
-    if (event == 0x12u) {
+    if (event == TP_UI_EV_ELAPSED) {
         if (log_extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_fsm, 0xfbu, ev_fmt, 0x12u,
-                               teleprompt_ui_event_name_5540d6(0x12u));
+            audio_log_extended(4u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 7, 14, 0xe3u, 0xfbu), ev_fmt, TP_UI_EV_ELAPSED,
+                               teleprompt_ui_event_name_5540d6(TP_UI_EV_ELAPSED));
         if (log_compressed_on())
-            (void)compress_log_output(0x10800000u, ev_fmt_short, ev_fmt_short, 0x12u,
-                                      teleprompt_ui_event_name_5540d6(0x12u));
+            (void)compress_log_output(0x10800000u, ev_fmt_short, ev_fmt_short, TP_UI_EV_ELAPSED,
+                                      teleprompt_ui_event_name_5540d6(TP_UI_EV_ELAPSED));
     } else {
         if (log_extended_on())
-            audio_log_extended(3u, module_tag, source_file, fn_fsm, 0xfdu, ev_fmt, event,
+            audio_log_extended(3u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 7, 14, 0xe5u, 0xfdu), ev_fmt, event,
                                teleprompt_ui_event_name_5540d6(event));
         if (log_compressed_on())
             (void)compress_log_output(0x0c800000u, ev_fmt_short, ev_fmt_short, event,
@@ -367,7 +369,7 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
     }
     if (ui->state >= TP_UI_STATES) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_fsm, 0x102u, st_invalid, ui->state);
+            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 7, 14, 0xeau, 0x102u), st_invalid, ui->state);
         if (log_compressed_on())
             (void)compress_log_output(0x04400000u, st_invalid_short, st_invalid_short, ui->state);
         return;
@@ -375,7 +377,7 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
     const g2_teleprompt_ui_transition_t *entry = &g2_teleprompt_ui_fsm_table_6a9cf4[ui->state][event];
     if (entry->action == NULL) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_fsm, 0x10cu, no_action, ui->state,
+            audio_log_extended(2u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 7, 14, 0xf4u, 0x10cu), no_action, ui->state,
                                teleprompt_ui_state_name_5540bc(ui->state), event,
                                teleprompt_ui_event_name_5540d6(event));
         if (log_compressed_on())
@@ -386,7 +388,7 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
     }
     if (entry->action(ui->state, arg) != 0) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_fsm, 0x121u, act_fail);
+            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 7, 14, 0x109u, 0x121u), act_fail);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, act_fail_short, act_fail_short);
         return;
@@ -394,7 +396,7 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
     uint8_t from = ui->state;
     if (from != entry->next_state) {
         if (log_extended_on())
-            audio_log_extended(3u, module_tag, source_file, fn_fsm, 0x11au, st_change, ui->state,
+            audio_log_extended(3u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 7, 14, 0x102u, 0x11au), st_change, ui->state,
                                teleprompt_ui_state_name_5540bc(ui->state), entry->next_state,
                                teleprompt_ui_state_name_5540bc(entry->next_state));
         if (log_compressed_on())

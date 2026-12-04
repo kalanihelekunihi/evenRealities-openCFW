@@ -44,7 +44,9 @@ Added spans: 80 of 110 are uncovered (13,026 bytes).
   - verified by difft v22714-o: action_page_data 0x55b71c, action_ai_sync 0x55bac0 (the added span; same C name ..._5564a8), action_scroll_sync 0x55bbb0
   - verified by difft v22714-p: get_scroll_y_by_offset 0x55a538 (new; functions.tsv wrongly pairs it with ai_mode_page_process), main_input 0x55a972. mkui.py now has a0/a1/a2_override and hrt_script for per-call stub values.
   - verified by difft v22714-q: action_display_menu_page 0x55ae3c, action_update_elapsed_time 0x55c268 (log lines only)
-  - IN PROGRESS (uncommitted if you see it in the tree): fsm_handler 0x559de0 / event_name 0x559d46 (17 events) and the 2.2.7.14 tables in S5-ui-b-data/teleprompt_data.c (event names RAM 0x20003e10; FSM table ROM 0x6c5068, checked byte by byte); difft spec v22714-r.
+  - verified by difft v22714-r: fsm_handler 0x559de0 and event_name 0x559d46 (17 events; tables in S5-ui-b-data/teleprompt_data.c: event names RAM 0x20003e10, FSM table ROM 0x6c5068 checked byte by byte). Note: a mutant that changes TP_UI_EVENTS makes the harness lock up (bad table pointer -> PC 0xeffffffe), so use log-line mutants instead.
+  - static check (stock listing): teleprompt.c common_data_handler 0x58f852 (log lines) and ui_event_handler 0x58f99c (exit calls teleprompt_line_cache_deinit 0x591d8c)
+  - 2.2.6.10 objects SAME for teleprompt_ui.c, teleprompt_ui_actions.c, teleprompt_data.c, teleprompt.c (21:36 CST)
   - The line cache and line view are now linked into the 2.2.7.14 image, via the exit paths and the ready callback.
 - **Helpers** in build/ws-app-20261122/v22714/ (untracked):
   - `fdiff.py NAME`: old/new diff

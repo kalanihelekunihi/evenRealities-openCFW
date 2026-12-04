@@ -28,6 +28,63 @@ const char *const g2_teleprompt_ui_state_names_20003dec[4] = {
     "TELEPROMPT_UI_STATE_CLOSING", /* ROM 0x772ddc */
 };
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 RAM 0x20003e10 (.data): TP_UI_EVENTS = 17 (PAGE_SWITCH_PREV/NEXT
+ * gone; their name strings are no longer in the image). */
+const char *const g2_teleprompt_ui_event_names_20003e00[17] = {
+    "TELEPROMPT_UI_EVENT_NONE", /* 2.2.7.14 ROM 0x77ae40 */
+    "TELEPROMPT_UI_EVENT_MENU_START", /* 2.2.7.14 ROM 0x76de8c */
+    "TELEPROMPT_UI_EVENT_APP_START", /* 2.2.7.14 ROM 0x76deac */
+    "TELEPROMPT_UI_EVENT_FILE_LIST_UPDATE", /* 2.2.7.14 ROM 0x756eb8 */
+    "TELEPROMPT_UI_EVENT_MENU_SELECT", /* 2.2.7.14 ROM 0x76decc */
+    "TELEPROMPT_UI_EVENT_LOADING_DONE", /* 2.2.7.14 ROM 0x762c98 */
+    "TELEPROMPT_UI_EVENT_PAGE_DATA_READY", /* 2.2.7.14 ROM 0x762cbc */
+    "TELEPROMPT_UI_EVENT_PAUSE", /* 2.2.7.14 ROM 0x77ae5c */
+    "TELEPROMPT_UI_EVENT_RESUME", /* 2.2.7.14 ROM 0x77ae78 */
+    "TELEPROMPT_UI_EVENT_MENU_EXIT", /* 2.2.7.14 ROM 0x76deec */
+    "TELEPROMPT_UI_EVENT_APP_EXIT", /* 2.2.7.14 ROM 0x76df0c */
+    "TELEPROMPT_UI_EVENT_GIF_COMPLETE", /* 2.2.7.14 ROM 0x762ce0 */
+    "TELEPROMPT_UI_EVENT_SCROLL_UP", /* 2.2.7.14 ROM 0x76df2c */
+    "TELEPROMPT_UI_EVENT_SCROLL_DOWN", /* 2.2.7.14 ROM 0x76df4c */
+    "TELEPROMPT_UI_EVENT_AI_SYNC", /* 2.2.7.14 ROM 0x77ae94 */
+    "TELEPROMPT_UI_EVENT_SCROLL_SYNC", /* 2.2.7.14 ROM 0x76df6c */
+    "TELEPROMPT_UI_EVENT_UPDATE_ELAPSED_TIME", /* 2.2.7.14 ROM 0x756ee0 */
+};
+
+/* 2.2.7.14 ROM 0x6c5068: [4][17] transitions (0x220 bytes); empty cells are
+ * {0, NULL}. Checked against the image: same actions, events 14..16 are
+ * AI_SYNC (0x55bac0), SCROLL_SYNC (0x55bbb0), UPDATE_ELAPSED_TIME (0x55c268). */
+const g2_teleprompt_ui_transition_data_t g2_teleprompt_ui_fsm_table_6a9cf4[4][17] = {
+    { /* TELEPROMPT_UI_STATE_CLOSED */
+        [1] = {1u, {0u, 0u, 0u}, teleprompt_ui_action_display_menu_page_555758}, /* MENU_START */
+        [2] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_main_page_create_5558d4}, /* APP_START */
+    },
+    { /* TELEPROMPT_UI_STATE_MENU */
+        [2] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_main_page_create_5558d4}, /* APP_START */
+        [3] = {1u, {0u, 0u, 0u}, teleprompt_ui_action_file_list_update_555d18}, /* FILE_LIST_UPDATE */
+        [4] = {1u, {0u, 0u, 0u}, teleprompt_ui_action_file_select_556010}, /* MENU_SELECT */
+        [9] = {3u, {0u, 0u, 0u}, teleprompt_ui_action_exit_556b78}, /* MENU_EXIT */
+        [12] = {1u, {0u, 0u, 0u}, teleprompt_ui_action_menu_scroll_up_556134}, /* SCROLL_UP */
+        [13] = {1u, {0u, 0u, 0u}, teleprompt_ui_action_menu_scroll_down_556284}, /* SCROLL_DOWN */
+    },
+    { /* TELEPROMPT_UI_STATE_MAIN */
+        [5] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_display_main_page_555c04}, /* LOADING_DONE */
+        [6] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_page_data_5560d0}, /* PAGE_DATA_READY */
+        [7] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_pause_556b2c}, /* PAUSE */
+        [8] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_resume_556b52}, /* RESUME */
+        [9] = {3u, {0u, 0u, 0u}, teleprompt_ui_action_exit_556b78}, /* MENU_EXIT */
+        [10] = {3u, {0u, 0u, 0u}, teleprompt_ui_action_exit_animated_556bfe}, /* APP_EXIT */
+        [11] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_gif_complete_556c44}, /* GIF_COMPLETE */
+        [12] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_main_scroll_up_5563c0}, /* SCROLL_UP */
+        [13] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_main_scroll_down_556428}, /* SCROLL_DOWN */
+        [14] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_ai_sync_5564a8}, /* AI_SYNC */
+        [15] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_scroll_sync_556688}, /* SCROLL_SYNC */
+        [16] = {2u, {0u, 0u, 0u}, teleprompt_ui_action_update_elapsed_time_557280}, /* UPDATE_ELAPSED_TIME */
+    },
+    { /* TELEPROMPT_UI_STATE_CLOSING */
+    },
+};
+#else
 /* RAM 0x20003e00 (.data): TP_UI_EVENTS = 19. */
 const char *const g2_teleprompt_ui_event_names_20003e00[19] = {
     "TELEPROMPT_UI_EVENT_NONE", /* ROM 0x772df8 */
@@ -85,6 +142,7 @@ const g2_teleprompt_ui_transition_data_t g2_teleprompt_ui_fsm_table_6a9cf4[4][19
     { /* TELEPROMPT_UI_STATE_CLOSING */
     },
 };
+#endif
 
 /* ROM 0x78f6c0: 2-byte status notify template {0, 0}. */
 const uint16_t g2_teleprompt_status_notify_init_78f6c0 = 0u;
