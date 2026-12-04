@@ -123,6 +123,18 @@ extern void menu_trigger_rubber_band_effect_46137c(bool at_top);
 extern void style_pad_all_460128(void *obj, int32_t value, uint32_t selector);
 extern void menu_obj_set_style_transform_scale_46015a(void *obj, int32_t value, uint32_t selector);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 per-row objects (40 x 4 bytes each), cleared by menu_build_level_objects 0x4673ca. */
+extern void *g2_menu_row_slot_objs_922[G2_MENU_ITEM_MAX];   /* RAM 0x20073330 right-hand slot (0x4668ec) */
+extern void *g2_menu_row_extra_imgs_922[G2_MENU_ITEM_MAX];  /* RAM 0x200733d0 extra row image (opa 80/255) */
+extern void *g2_menu_row_status_objs_922[G2_MENU_ITEM_MAX]; /* RAM 0x20073470 (../a-08-menu-page/menu_page.c) */
+extern void *g2_menu_row_status_imgs_922[G2_MENU_ITEM_MAX]; /* RAM 0x20073510 (../a-08-menu-page/menu_page.c) */
+extern int32_t g2_menu_box_width_922;                       /* RAM 0x20076a18 list box width */
+extern uint32_t audio_terminal_ui_object_valid_43e2ea(void *obj); /* lv_obj_is_valid */
+void *menu_row_slot_create_4668ec(void *row, int32_t x, int32_t width);
+void menu_build_level_objects_4673ca(void *parent);
+#endif
+
 /* Functions in this directory. */
 void menu_inject_event_461620(uint8_t event);
 void menu_inject_event_absolute_462594(int32_t index);

@@ -408,6 +408,164 @@ static void menu_page_init(void *parent)
     *(void **)(void *)(audio_uart_registry_context_20002ca8 + 4u) = g2_menu_focus_anim_obj;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22 stage M5a: level builder (split out of Menu_ui_event_handler) ---- */
+extern void lv_obj_set_style_outline_width(void *obj, int32_t v, uint32_t selector); /* 922 0x441a7e */
+extern void lv_obj_set_style_shadow_width(void *obj, int32_t v, uint32_t selector);  /* 922 0x441aca */
+
+void *g2_menu_row_slot_objs_922[G2_MENU_ITEM_MAX];  /* RAM 0x20073330 */
+void *g2_menu_row_extra_imgs_922[G2_MENU_ITEM_MAX]; /* RAM 0x200733d0 */
+int32_t g2_menu_box_width_922;                      /* RAM 0x20076a18 */
+
+static const char build_fn[] = "menu_build_level_objects"; /* 2.2.9.22 ROM 0x79687c */
+static const char build_msg[] =
+    "menu_build_level_objects: items=%d, box_w=%d, sel=%d, off=%d"; /* 2.2.9.22 ROM 0x72d1d0 */
+static const char build_msg_s[] =
+    "[menu.page]menu_build_level_objects: items=%d, box_w=%d, sel=%d, off=%d"; /* 2.2.9.22 ROM 0x719c04 */
+
+/* 2.2.9.22 0x4668ec: a 40 x row-height slot at the row's right edge (x + width - 40). */
+void *menu_row_slot_create_4668ec(void *row, int32_t x, int32_t width)
+{
+    void *obj = audio_uart_page_43de82(row);
+    audio_uart_page_43f4c0(obj, 40, g2_menu_item_height);
+    audio_uart_page_43f0e0(obj, width + x - 40);
+    audio_uart_page_43f142(obj, 0);
+    audio_uart_page_44129e(obj, 0u, 0u);
+    lv_obj_set_style_border_width(obj, 0, 0u);
+    lv_obj_set_style_outline_width(obj, 0, 0u);
+    lv_obj_set_style_shadow_width(obj, 0, 0u);
+    style_pad_all_460128(obj, 0, 0u);
+    lv_obj_set_style_radius(obj, 0, 0u);
+    audio_uart_page_43dfa4(obj, LV_OBJ_FLAG_SCROLLABLE);
+    audio_uart_page_43dfa4(obj, 2u); /* LV_OBJ_FLAG_CLICKABLE */
+    return obj;
+}
+
+/* 2.2.9.22 0x4673ca: frame, viewport, content and rows of the current level under parent
+ * (the root 0x200769bc). Same layout as the 2.2.8.4 init, except:
+ * - the box width is rounded up to even and kept in 0x20076a18;
+ * - the frame has clip_corner 0;
+ * - the content logs are gone;
+ * - a row without an icon gets a hidden 0x0 placeholder (so the label stays child 1), and
+ *   its label sits at x=16;
+ * - every row gets a right-hand slot (0x4668ec).
+ * The caller sets the current index and scroll offset. */
+void menu_build_level_objects_4673ca(void *parent)
+{
+    int32_t width = 0;
+    for (int32_t i = 0; i < g2_menu_item_count; i++) {
+        const char *text = menu_item_text(i);
+        const int32_t w = audio_uart_text_line_width_489934(
+            text, g2_log_module_length(text),
+            (const void *)(uintptr_t)audio_uart_ring_secondary_head_cell, 0);
+        if (width < w)
+            width = w;
+    }
+    width += 0x60;
+    if (width >= 0x111)
+        width = 0x110;
+    width = (width + 1) & ~1;
+    const int32_t label_width = width - 0x60;
+    g2_menu_box_width_922 = width;
+
+    g2_menu_frame_obj = audio_uart_page_43de82(parent);
+    audio_uart_page_43f506(g2_menu_frame_obj, width - 0x10);
+    audio_uart_page_43f568(g2_menu_frame_obj, 0x120);
+    if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER)
+        audio_uart_page_43f0e0(g2_menu_frame_obj, 0);
+    else if (display_driver_uled_mode_45a568() == DEVICE_ROLE_SLAVE)
+        audio_uart_page_43f0e0(g2_menu_frame_obj, 0x10);
+    audio_uart_page_43f142(g2_menu_frame_obj, 0);
+    (void)audio_uart_page_44e368(g2_menu_frame_obj, LV_SCROLLBAR_MODE_OFF);
+    audio_uart_page_43dfa4(g2_menu_frame_obj, LV_OBJ_FLAG_SCROLLABLE);
+    audio_uart_page_44129e(g2_menu_frame_obj, 0u, 0u);
+    lv_obj_set_style_radius(g2_menu_frame_obj, 6, 0u);
+    audio_uart_page_4412ec(g2_menu_frame_obj, audio_uart_page_44104c(0xffffffu), 0u);
+    lv_obj_set_style_border_width(g2_menu_frame_obj, 1, 0u);
+    audio_uart_page_44130c(g2_menu_frame_obj, 0xffu, 0u);
+    style_prop_2d_441478(g2_menu_frame_obj, 0u, 0u);
+    lv_obj_set_style_pad_top(g2_menu_frame_obj, 0x13, 0u);
+    lv_obj_set_style_pad_bottom(g2_menu_frame_obj, 0x13, 0u);
+    lv_obj_set_style_pad_left(g2_menu_frame_obj, 0, 0u);
+    lv_obj_set_style_pad_right(g2_menu_frame_obj, 0, 0u);
+
+    g2_menu_list_obj = audio_uart_page_43de82(g2_menu_frame_obj);
+    audio_uart_page_43f506(g2_menu_list_obj, width - 0x10);
+    audio_uart_page_43f568(g2_menu_list_obj, 0xfa);
+    audio_uart_page_43f09a(g2_menu_list_obj, 0, 0);
+    (void)audio_uart_page_44e3ca(g2_menu_list_obj, LV_DIR_VER);
+    (void)audio_uart_page_44e368(g2_menu_list_obj, LV_SCROLLBAR_MODE_OFF);
+    audio_uart_page_44129e(g2_menu_list_obj, 0u, 0u);
+    lv_obj_set_style_border_width(g2_menu_list_obj, 0, 0u);
+    style_pad_all_460128(g2_menu_list_obj, 0, 0u);
+    style_prop_2d_441478(g2_menu_list_obj, 1u, 0u);
+
+    g2_menu_content_container = audio_uart_page_43de82(g2_menu_list_obj);
+    const int32_t content_height = g2_menu_item_height * g2_menu_item_count + 0x1e;
+    audio_uart_page_43f506(g2_menu_content_container, width - 0x10);
+    audio_uart_page_43f568(g2_menu_content_container, content_height);
+    audio_uart_page_43f0e0(g2_menu_content_container, 0);
+    audio_uart_page_43f142(g2_menu_content_container, 0);
+    audio_uart_page_44129e(g2_menu_content_container, 0u, 0u);
+    lv_obj_set_style_border_width(g2_menu_content_container, 0, 0u);
+    style_pad_all_460128(g2_menu_content_container, 0, 0u);
+    audio_uart_page_43dfa4(g2_menu_content_container, LV_OBJ_FLAG_SCROLLABLE);
+    (void)audio_uart_lv_style_unlink_450500(g2_menu_content_container, NULL);
+
+    audio_uart_buffer_zero(g2_menu_row_slot_objs_922, sizeof g2_menu_row_slot_objs_922, 0u);
+    audio_uart_buffer_zero(g2_menu_row_status_objs_922, sizeof g2_menu_row_status_objs_922, 0u);
+    audio_uart_buffer_zero(g2_menu_row_status_imgs_922, sizeof g2_menu_row_status_imgs_922, 0u);
+    audio_uart_buffer_zero(g2_menu_row_extra_imgs_922, sizeof g2_menu_row_extra_imgs_922, 0u);
+
+    for (int32_t i = 0; i < g2_menu_item_count; i++) {
+        g2_menu_item_objs[i] = audio_uart_page_43de82(g2_menu_content_container);
+        style_pad_all_460128(g2_menu_item_objs[i], 0, 0u);
+        audio_uart_page_43f4c0(g2_menu_item_objs[i], LV_SIZE_CONTENT, g2_menu_item_height);
+        audio_uart_page_43f0e0(g2_menu_item_objs[i], 10);
+        audio_uart_page_43f142(g2_menu_item_objs[i], g2_menu_item_height * i);
+        audio_uart_page_44127e(g2_menu_item_objs[i], audio_uart_page_44104c(0u), 0u);
+        audio_uart_page_44129e(g2_menu_item_objs[i], 0u, 0u);
+        lv_obj_set_style_border_width(g2_menu_item_objs[i], 0, 0u);
+        audio_uart_page_43dfa4(g2_menu_item_objs[i], LV_OBJ_FLAG_SCROLLABLE);
+
+        void *row = g2_menu_item_objs[i];
+        const bool has_icon = g2_menu_display_items[i].icon != NULL;
+        if (has_icon) {
+            (void)menu_item_icon_create_462ea8(row, i);
+        } else {
+            void *placeholder = audio_uart_page_43de82(row);
+            audio_uart_page_43f4c0(placeholder, 0, 0);
+            audio_uart_page_43ded4(placeholder, 1u); /* LV_OBJ_FLAG_HIDDEN */
+            lv_obj_set_style_border_width(placeholder, 0, 0u);
+            audio_uart_page_44129e(placeholder, 0u, 0u);
+            style_pad_all_460128(placeholder, 0, 0u);
+        }
+        void *label = audio_uart_page_499416(row);
+        audio_uart_page_43f506(label, label_width);
+        audio_uart_page_43f568(label, *(const int32_t *)(const void *)((const uint8_t *)(uintptr_t)
+                                                                       audio_uart_ring_secondary_head_cell + 0xc));
+        audio_uart_page_43f0e0(label, has_icon ? 0x34 : 0x10);
+        audio_uart_page_43f142(label, 10);
+        if (g2_menu_display_items[i].app_type == 0u)
+            (void)audio_uart_page_49942e(label, MENU_ITEM_TR(i));
+        else
+            (void)audio_uart_page_49942e(label, g2_menu_display_items[i].text);
+        (void)audio_uart_page_layout_499678(label, LV_LABEL_LONG_DOT);
+        audio_uart_page_44143e(label, audio_uart_ring_secondary_head_cell, 0u);
+        audio_uart_page_44140e(label, audio_uart_page_44104c(0x444444u), 0u);
+        g2_menu_row_slot_objs_922[i] = menu_row_slot_create_4668ec(row, has_icon ? 0x34 : 0x10, label_width);
+    }
+
+    audio_uart_page_43f66c(g2_menu_focus_anim_obj);
+    audio_uart_lv_scroll_to_y_44ea04(g2_menu_list_obj,
+                                     menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index), 0u);
+    menu_update_item_styles_462db6();
+    menu_item_styles_hook_462db4();
+    MENU_LOG(4u, build_fn, 2783u, 0x11000000u, build_msg, build_msg_s, g2_menu_item_count, width,
+             g2_menu_current_index, g2_menu_scroll_offset);
+}
+#endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
+
 static void menu_page_exit(void)
 {
     MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 7, 14, 0x735u, 0x734u), 0x10000000u, exit_msg, exit_msg_s);

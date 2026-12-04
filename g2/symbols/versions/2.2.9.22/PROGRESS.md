@@ -981,3 +981,18 @@ Still unwired before the sim (do not tag):
   - 0x468c8a returns display_off. 0x468c92 force-inits the display and clears the flag. 0x468cac clears the flag. These names are inferred.
 - 13:18 CST: M4f verified on build `bc`. ident shows 22 DIFF, the same list. Sim `bc`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
 - Note: v2.2.9.22 menu_page_data.c.o.log shows stale "missing node_fields" errors from an earlier compile, and its mtime keeps getting bumped. The .o is current: g2_menu_builtin_apps is 0x240 = 8 x 0x48 in both the object and the ELF.
+- Correction: 0x4693ac is a literal pool, not a function. The real Menu_ui_event_handler is 0x468f2c (__func__ 0x7a2620). The TSV's "Menu_ui_event_handler" at 0x4673ca (Inferred) is menu_build_level_objects.
+- M5a (2.2.9.22 gated; nothing calls the builder yet):
+  - menu_update_item_styles 0x466716 (in menu_page_navigation.c): the guard is now the content container (0x200769d4), not the frame. It also fades the row's extra image 0x200733d0 (opa 255/80) and its status image 0x20073510 (255/32, only if lv_obj_is_valid).
+  - New cells: g2_menu_row_slot_objs_922 (0x20073330), g2_menu_row_extra_imgs_922 (0x200733d0), g2_menu_box_width_922 (0x20076a18).
+  - menu_row_slot_create_4668ec(row, x, w): a 40 x item_h slot at x+w-40 with styles zeroed, not scrollable and not clickable.
+  - menu_build_level_objects_4673ca(parent): the 8.4 init layout with these changes:
+    - The width is rounded up to even and stored in 0x20076a18. The 211 special case is gone.
+    - The frame has clip_corner 0. The content logs are gone.
+    - The 4 row arrays are memset.
+    - A row with no icon gets a hidden 0x0 placeholder and its label at x=16.
+    - Every row gets a slot.
+    - It logs at line 2783 (level 4, mask 0x11000000).
+    - It does not call locale_language_index.
+  - Unchanged apart from row stride or log line, so already covered in C: icon_create 0x466868 (stride only) and calc_scroll 0x464594 (line 1183 was already gated).
+- 13:26 CST: M5a verified on build `bd`. ident shows 22 DIFF, the same list. Sim `bd`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.

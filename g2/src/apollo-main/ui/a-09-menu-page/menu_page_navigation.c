@@ -562,17 +562,34 @@ void menu_item_styles_hook_462db4(void)
  * transparent background, grey 0x444444 label, 32/255 icon. Scale reset to 100 %. */
 void menu_update_item_styles_462db6(void)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x466716: guards on the content container (0x200769d4) and also fades the
+     * row's extra image (0x200733d0, opa 255/80) and status image (0x20073510, 255/32). */
+    if (g2_menu_content_container == NULL)
+        return;
+#else
     if (g2_menu_frame_obj == NULL)
         return;
+#endif
     for (int32_t i = 0; i < g2_menu_item_count; i++) {
         if (g2_menu_item_objs[i] == NULL)
             continue;
         void *icon = audio_uart_lv_child_get_44dce2(g2_menu_item_objs[i], 0);
         void *label = audio_uart_lv_child_get_44dce2(g2_menu_item_objs[i], 1);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        void *extra = g2_menu_row_extra_imgs_922[i];
+        void *status = g2_menu_row_status_imgs_922[i];
+#endif
         if (i == g2_menu_current_index) {
             audio_uart_page_44129e(g2_menu_item_objs[i], 0x32u, 0u);
             if (label != NULL)
                 audio_uart_page_44140e(label, audio_uart_page_44104c(0xffffffu), 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            if (extra != NULL)
+                audio_uart_page_4413ce(extra, 0xffu, 0u);
+            if (status != NULL && audio_terminal_ui_object_valid_43e2ea(status) != 0u)
+                audio_uart_page_4413ce(status, 0xffu, 0u);
+#endif
             if (icon != NULL)
                 audio_uart_page_4413ce(icon, 0xffu, 0u);
         } else {
@@ -581,6 +598,12 @@ void menu_update_item_styles_462db6(void)
                 audio_uart_page_44140e(label, audio_uart_page_44104c(0x444444u), 0u);
                 menu_obj_set_style_transform_scale_46015a(label, 0x100, 0u);
             }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            if (extra != NULL)
+                audio_uart_page_4413ce(extra, 0x50u, 0u);
+            if (status != NULL && audio_terminal_ui_object_valid_43e2ea(status) != 0u)
+                audio_uart_page_4413ce(status, 0x20u, 0u);
+#endif
             if (icon != NULL) {
                 audio_uart_page_4413ce(icon, 0x20u, 0u);
                 menu_obj_set_style_transform_scale_46015a(icon, 0x100, 0u);
