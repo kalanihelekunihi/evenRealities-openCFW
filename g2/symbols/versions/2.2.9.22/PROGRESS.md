@@ -42,3 +42,16 @@
   addresses). Our image has other addresses and still runs 2.2.8.4-era code for most functions, so
   the fixture comparison is not meaningful yet; it needs symbol-based re-pinning in an overlay root
   under build/ (emulator stays read-only). Not run.
+
+## 2026-12-04 04:06 CST
+- movw-only rows (build/ws-app-20261122/v22922/movwbatch.py + movwapply.py): SyncModuleInit
+  (ready.c), _MasterInputEventDataCmd_Listener (send_begin3.c), DRV_TouchReadGestureCfg, the four
+  sync timeout listeners (send_timeout_end.c, base -9), _MasterDisplayCmd_Listener
+  (send_begin_type2.c, 15 lines -9). 8 rows reviewed.
+- FIX for the tagged 2.2.7.14/2.2.8.4 builds: send_begin_type2.c had the exit/unknown lines at
+  2.2.6.10 values (0x5b3/0x5b6/0x5c0); stock 2.2.7.14 uses 0x5b7/0x5ba/0x5c4 (checked in the
+  2.2.7.14 image). Now G2_FW_SINCE(2, 2, 7, 14, ...). ident2 04:04: that object DIFFs vs the
+  v2.2.7.14 and v2.2.8.4 references (intended; checked by disassembly: 1463/1466/1476); all
+  other objects identical; 2.2.6.10 identical except g2c.
+- Sim v22922d: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Tracker: changed-done 71, changed-todo 359, changed-noC 118, const-done 337, const-todo 26.

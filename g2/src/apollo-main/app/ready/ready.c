@@ -59,10 +59,10 @@ static void log_state(uint8_t level,uint32_t line,const char *message,
 uint32_t audio_uart_ready(void) {
     uint8_t role=audio_uart_role_get();
     if(role==1u) {
-        log_state(3u,G2_FW_SINCE(2, 2, 7, 14, 0x630u, 0x62cu),m_start,m_start_short);
+        log_state(3u,G2_FW_SINCE(2, 2, 9, 22, 0x627u, G2_FW_SINCE(2, 2, 7, 14, 0x630u, 0x62cu)),m_start,m_start_short);
         g2_uart_tinyframe=audio_uart_module_new(1u);
         if(g2_uart_tinyframe==0) {
-            log_state(2u,G2_FW_SINCE(2, 2, 7, 14, 0x633u, 0x62fu),m_fail,m_fail_short);
+            log_state(2u,G2_FW_SINCE(2, 2, 9, 22, 0x62au, G2_FW_SINCE(2, 2, 7, 14, 0x633u, 0x62fu)),m_fail,m_fail_short);
             return UINT32_MAX;
         }
         (void)audio_uart_master_prepare();
@@ -73,10 +73,10 @@ uint32_t audio_uart_ready(void) {
         audio_uart_module_listener(g2_uart_tinyframe,4u,
                                    audio_uart_listener_common4);
     } else if(role==2u) {
-        log_state(3u,G2_FW_SINCE(2, 2, 7, 14, 0x63cu, 0x638u),s_start,s_start_short);
+        log_state(3u,G2_FW_SINCE(2, 2, 9, 22, 0x633u, G2_FW_SINCE(2, 2, 7, 14, 0x63cu, 0x638u)),s_start,s_start_short);
         g2_uart_tinyframe=audio_uart_module_new(0u);
         if(g2_uart_tinyframe==0) {
-            log_state(2u,G2_FW_SINCE(2, 2, 7, 14, 0x63fu, 0x63bu),s_fail,s_fail_short);
+            log_state(2u,G2_FW_SINCE(2, 2, 9, 22, 0x636u, G2_FW_SINCE(2, 2, 7, 14, 0x63fu, 0x63bu)),s_fail,s_fail_short);
             return UINT32_MAX;
         }
         audio_uart_module_listener(g2_uart_tinyframe,2u,
@@ -88,22 +88,22 @@ uint32_t audio_uart_ready(void) {
         audio_uart_module_listener(g2_uart_tinyframe,4u,
                                    audio_uart_listener_common4);
     } else {
-        log_state(2u,G2_FW_SINCE(2, 2, 7, 14, 0x64au, 0x646u),unknown,unknown_short);
+        log_state(2u,G2_FW_SINCE(2, 2, 9, 22, 0x641u, G2_FW_SINCE(2, 2, 7, 14, 0x64au, 0x646u)),unknown,unknown_short);
         return UINT32_MAX;
     }
     queue_attr qa={queue_name,0u,g2_uart_send_queue_control,0x50u,
                    g2_uart_send_queue_storage,0x258u};
     g2_uart_send_queue=audio_queue_new(0x96u,4u,&qa);
     if(g2_uart_send_queue==0) {
-        log_state(1u,G2_FW_SINCE(2, 2, 7, 14, 0x652u, 0x64eu),queue_fail,queue_fail_short);
+        log_state(1u,G2_FW_SINCE(2, 2, 9, 22, 0x649u, G2_FW_SINCE(2, 2, 7, 14, 0x652u, 0x64eu)),queue_fail,queue_fail_short);
         return UINT32_MAX;
     }
     if(audio_uart_poll_thread_start()!=0u) {
-        log_state(1u,G2_FW_SINCE(2, 2, 7, 14, 0x657u, 0x653u),poll_fail,poll_fail_short);
+        log_state(1u,G2_FW_SINCE(2, 2, 9, 22, 0x64eu, G2_FW_SINCE(2, 2, 7, 14, 0x657u, 0x653u)),poll_fail,poll_fail_short);
         return UINT32_MAX;
     }
     if(audio_uart_sync_timer_start()!=0u) {
-        log_state(1u,G2_FW_SINCE(2, 2, 7, 14, 0x65cu, 0x658u),timer_fail,timer_fail_short);
+        log_state(1u,G2_FW_SINCE(2, 2, 9, 22, 0x653u, G2_FW_SINCE(2, 2, 7, 14, 0x65cu, 0x658u)),timer_fail,timer_fail_short);
         return UINT32_MAX;
     }
     return 0u;

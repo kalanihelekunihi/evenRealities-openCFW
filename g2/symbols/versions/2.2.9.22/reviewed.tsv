@@ -64,3 +64,11 @@ new_address	name	verdict
 0x00445E74	display_close	log-line constant only: line 0x3ab->0x3e2, rest maps; ported in app/slave-send/display_slave_send.c
 0x00521834	onboarding_news_container_switch_anim_ready_cb	log-line constant only: movw 0x7f3->0x7ff, rest maps; ported in ui/a-42-onboarding-news-scroll/ui_onboarding_news_scroll.c
 0x005219D4	onboarding_news_scroll_anim_exec_cb	log-line constant only: movw 0x82c->0x838, rest maps; ported in ui/a-42-onboarding-news-scroll/ui_onboarding_news_scroll.c
+0x004612A0	SyncModuleInit	log-line constants only: every residual byte is a mov-immediate line number, rest maps; ported in g2/src/apollo-main/app/ready/ready.c
+0x00460738	_MasterInputEventDataCmd_Listener	log-line constants only: every residual byte is a mov-immediate line number, rest maps; ported in g2/src/apollo-main/app/send-begin3/send_begin3.c
+0x00573984	DRV_TouchReadGestureCfg	log-line constants only: every residual byte is a mov-immediate line number, rest maps; ported in g2/src/apollo-main/drivers/peripherals/touch-cy8c4046/drv_cy8c4046fni.c
+0x0046039C	_UserDataCmd_TimeoutListener	log-line constants only: base line -9 (to 0x4e0; submit-failed line base+3), rest maps; ported in g2/src/apollo-main/app/send-timeout/send_timeout_end.c
+0x00460654	_SlaveScheduleModuleDataCmd_TimeoutListener	log-line constants only: base line -9 (to 0x514; submit-failed line base+3), rest maps; ported in g2/src/apollo-main/app/send-timeout/send_timeout_end.c
+0x004608F4	_MasterInputEventDataCmd_TimeoutListener	log-line constants only: base line -9 (to 0x54c; submit-failed line base+3), rest maps; ported in g2/src/apollo-main/app/send-timeout/send_timeout_end.c
+0x00460F74	_MasterDisplayCmd_TimeoutListener	log-line constants only: base line -9 (to 0x5ce; submit-failed line base+3), rest maps; ported in g2/src/apollo-main/app/send-timeout/send_timeout_end.c
+0x004609F4	_MasterDisplayCmd_Listener	log-line constants only: all 15 line numbers -9, rest maps; ported in g2/src/apollo-main/app/send-begin/send_begin_type2.c (also fixes the 2.2.7.14+ exit/unknown lines 0x5b7/0x5ba/0x5c4, which the 2.2.7.14 port had left at 2.2.6.10 values)

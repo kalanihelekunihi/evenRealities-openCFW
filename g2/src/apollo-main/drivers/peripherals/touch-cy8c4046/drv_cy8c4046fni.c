@@ -283,11 +283,11 @@ int32_t DRV_TouchReadGestureCfg_55b92a(uint16_t *threshold)
     int32_t ret = cy8c4046fni_read_gesture_cfg_55b530(&g2_touch_ops, threshold);
 
     if (ret == 0) {
-        TOUCH_LOG(3u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x19au), fn_drv_read_gesture_cfg, read_cfg_ok, read_cfg_ok_short,
+        TOUCH_LOG(3u, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x1b0u, G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x19au)), fn_drv_read_gesture_cfg, read_cfg_ok, read_cfg_ok_short,
                   *threshold);
         return 0;
     }
-    TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x1a7u, 0x196u), fn_drv_read_gesture_cfg, read_cfg_failed, read_cfg_failed_short,
+    TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x1abu, G2_FW_SINCE(2, 2, 7, 14, 0x1a7u, 0x196u)), fn_drv_read_gesture_cfg, read_cfg_failed, read_cfg_failed_short,
               ret);
     TOUCH_TRACE_ERROR(4u, ret); /* 2.2.7.14 0x560998 */
     return -1;
