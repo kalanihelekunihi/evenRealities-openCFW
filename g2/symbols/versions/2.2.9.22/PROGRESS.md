@@ -519,8 +519,22 @@ functions.tsv (Strong rows untouched) listed 279 functions as removed; many only
   - Score: normalised Thumb tokens (BL/B/literal/branch offsets masked; a body ends at the next prologue) via difflib, near the address predicted from neighbouring mapped rows.
   - Accept: similarity >= 0.80 with a 0.10 margin over the runner-up. Small functions (< 32 B) must be token-identical. An address already held by a moved/changed-const row, or by a row within 0.10 of our score, goes to review.
   - Contiguity rule: a review row is accepted when its 2.2.8.4 neighbour is accepted and the block moved together.
-  - Result: 131 accepted (16 token-identical "moved", 115 changed), 63 review, 94 with no candidate (genuinely gone or rewritten past recognition).
+  - Result: 111 accepted (16 token-identical "moved", 95 changed), 67 review, 94 with no candidate (genuinely gone or rewritten past recognition). Corrected at 08:33; the first count was wrong.
   - Spot checks agree with every address verified by hand earlier: osMessageQueueGet, AppDbSetKey, Thread_MsgRxFromBle, HUB_ParameterConfig, file_*, APP_BleConnectPhoneTypeSet, svc_universal_setting_*, teleprompt_request_display, ble_state_skip_manual_start.
 - **new_functions.tsv**: the connection-parameter new-body spans (0x47a2e2..0x47c16c, 0x47c18c..0x47c66c) split into real functions. Boundaries come from the push/pop pairs in the disassembly. It includes conn_param_pending_mode_set 0x47a686, the two mode setters 0x47c2fc/0x47c378 and the reader 0x47a6a4, which sits where _bleSlaveConnUpdate was and grew from 252 to 694 B.
 - **track4.py**: accepted remap rows are classified as remap-moved / remap-done / remap-todo / remap-noC. Added spans covered by remapped bodies no longer count as added; spans containing new_functions rows are replaced by those rows.
 Tracker now: changed-done 136/548, const-done 344/364, removed-handled 52 + remap-moved 16 + remap-done 15. The rest are remap-todo 44, remap-noC 36, removed-todo 43 and removed-noC 73. Added covered 10/213, with 30 spans excluded as remapped old bodies. The earlier "removed-handled 83" counted some rows by name only; those now show up as remap-done or remap-todo at their real address.
+
+## 08:33 CST: pending-mode feature semantics (analysis for the one-unit port)
+
+The 2.2.9.22 disassembly shows a "retry the latest request" mechanism:
+- conn_param_pending_mode_set(mode) (0x47a686): in a critical section, pending_mode (0x20004d83) = mode and ++request_gen (0x20076578).
+- The request sender (0x47a6a4, the grown _bleSlaveConnUpdate): when it sends, sets in-flight mode 0x20004d82, timestamp 0x20076574 and sent_gen (0x2007657c) = request_gen, then arms the _connectParamReq timer (0x47b475) at 46000 ms.
+- _connUpdateFinishInd (0x47b96c) retry paths (0x47bdf8 explicit reject, 30000 ms; 0x47be20, 10000 ms then 0x47a528(0); 0x47c070, 2000 ms for 0xa3 and 4000 ms otherwise): retry mode = (request_gen != sent_gen) ? pending_mode : in-flight mode. A request made while one is in flight therefore wins at the retry.
+- Callers of the setter: ble_state_skip_manual_start (0xa3), APP_ConnectParamESSSetFastMode (0xa3), APP_ConnectParamOTASetFastMode (0xa3), 0x47c2fc (0xa4), 0x47c378 (0xa3).
+Port as one unit:
+- the setter, the three RAM cells (pending_mode, request_gen, sent_gen);
+- the sender rewrite (0x47a6a4, 694 B; needs its own diff against 8.4 _bleSlaveConnUpdate 0x477aca);
+- the three retry sites in _connUpdateFinishInd;
+- the five call sites, two of which are in new functions with no C yet.
+Not started in C: it does not fit a verified port in this window.
