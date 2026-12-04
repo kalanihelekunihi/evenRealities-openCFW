@@ -285,10 +285,10 @@ uint32_t pt_cmd_1C_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char test_fmt[] = "9%s"; /* ROM 0x570768 (literal pool) */
     static const char ver_fmt[] = "%d.%d.%d.%d"; /* ROM 0x78bd14 */
     /* 2.2.8.4 get_version 0x575960: "2.2.8.4" fits 8 bytes, so stock copies 8 (ldrd/strd) instead of 12. */
-    static const char version_init[G2_FW_SINCE(2, 2, 8, 4, 8u, 12u)] = G2_FW_VERSION_STR; /* ROM 0x78bd44 */
+    static const char version_init[G2_FW_SINCE(2, 2, 9, 22, 12u, G2_FW_SINCE(2, 2, 8, 4, 8u, 12u))] = G2_FW_VERSION_STR; /* ROM 0x78bd44 */
     int32_t v0, v1, v2, v3;
     char text[20];
-    char version[G2_FW_SINCE(2, 2, 8, 4, 8u, 12u)];
+    char version[G2_FW_SINCE(2, 2, 9, 22, 12u, G2_FW_SINCE(2, 2, 8, 4, 8u, 12u))];
 
     PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x498u, 0x49du), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {

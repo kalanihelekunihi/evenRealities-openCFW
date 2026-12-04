@@ -149,14 +149,14 @@ def fw_version_code():
     return a * 1000000 + b * 10000 + c * 100 + d
 
 
-# Stock 2.2.8.4 and later were built from D:\01_workspace\s200_ap510b_iar instead of ..._iar_git, so
+# Stock 2.2.8.4 (only; 2.2.9.22 is back on _iar_git) was built from D:\01_workspace\s200_ap510b_iar instead of ..._iar_git, so
 # every source path stock embeds (__FILE__, assert/elog file arguments) lost the "_git". C files spell
 # the prefix as G2_STOCK_ROOT (g2_fw_version.h); flags and generated vendor copies are rewritten here.
 STOCK_ROOT_OLD, STOCK_ROOT_NEW = "s200_ap510b_iar_git", "s200_ap510b_iar"
 
 
 def stock_root_renamed():
-    return fw_version_code() >= 2020804
+    return 2020804 <= fw_version_code() < 2020922
 
 
 def unit_argv(manifest, unit, ctx, normal_svc=False, cordio_rtc0=False):

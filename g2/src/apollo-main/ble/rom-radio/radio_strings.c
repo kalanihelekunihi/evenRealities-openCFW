@@ -27,7 +27,7 @@ _Static_assert(sizeof(audio_ble_hci_radio_resource_revision_log_768aac) == 26u, 
 
 /* Stock 0x6e0518; 92 bytes including NUL. */
 const uint8_t audio_ble_hci_vendor_file_6e0518[] = G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\hci\\ambiq\\hci_evt.c";
-_Static_assert(sizeof(audio_ble_hci_vendor_file_6e0518) == G2_FW_SINCE(2, 2, 8, 4, 88u, 92u), "audio_ble_hci_vendor_file_6e0518 size");
+_Static_assert(sizeof(audio_ble_hci_vendor_file_6e0518) == G2_FW_SINCE(2, 2, 9, 22, 92u, G2_FW_SINCE(2, 2, 8, 4, 88u, 92u)), "audio_ble_hci_vendor_file_6e0518 size");
 
 /* Stock 0x77f70c; 17 bytes including NUL. */
 const uint8_t audio_ble_hci_vendor_file_77f70c[] = "hciEvtProcessMsg";

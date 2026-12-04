@@ -1,0 +1,38 @@
+{
+ "bootloader": {
+  "2.2.8.4_sha256": "89689821273fcea31659d0b38983be78ffd7b7877bbe651a3722656d55d934aa",
+  "2.2.9.22_sha256": "0d6837c3eb3153303e408ec02bc7f67ecbe77095c4f12e80bf9b45cabd3cf11e",
+  "2.2.8.4_size": 148547,
+  "2.2.9.22_size": 149746,
+  "change": "rebuilt (not reduced here; carried as the official blob, see g2/manifests/g2-2.2.9.22.json)"
+ },
+ "codec": {
+  "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+  "change": "identical"
+ },
+ "touch": {
+  "2.2.8.4_sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+  "2.2.9.22_sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+  "2.2.8.4_size": 34464,
+  "2.2.9.22_size": 34720,
+  "change": "new touch-controller firmware. FWPK header version bytes 01 00 02 02 -> 00 09 02 02, application 34432 -> 34688 bytes. Same blob as 2.2.10.10. Carried the way the repo carries touch: an official_blob provider (g2/blobs/official/g2-2.2.9.22/firmware_touch.bin, SHA256SUMS) in g2/manifests/g2-2.2.9.22.json; assemble_evenota over the six official blobs reproduces the stock bundle (4,476,518 bytes, sha256 a03fbea9...). The g2/src/touch C reconstruction targets the 2.2.6.10 touch image and is not re-targeted here; no touch bytes are written as C."
+ },
+ "box": {
+  "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+  "change": "identical"
+ },
+ "ble_em9305": {
+  "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+  "change": "identical"
+ },
+ "apollo_main": {
+  "2.2.8.4_installed": {
+   "size": 3564696
+  },
+  "2.2.9.22_installed": {
+   "size": 3697252,
+   "end": "0x007BEA64"
+  },
+  "see": "summary.json, functions.tsv, added.tsv, strings.tsv, addrmap.tsv"
+ }
+}
