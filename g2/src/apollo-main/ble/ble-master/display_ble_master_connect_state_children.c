@@ -13,6 +13,24 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.master";
 static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t ble_storm_note_suppressed_4ad1c0(void); /* 2.2.9.22 0x4ad1c0 */
+extern void APP_BleReconnRetryReset(void);             /* 2.2.9.22 0x4b2328 */
+extern uint32_t audio_log_flags(void);                 /* 2.2.9.22 0x43d74e */
+/* 2.2.9.22 0x4B21E0: log (unless a storm is active) and reset through APP_BleReconnRetryReset. */
+void audio_ble_master_reset_retry_count(void) {
+    if(ble_storm_note_suppressed_4ad1c0()==0u) {
+        if(audio_log_flags()&2u) audio_log_extended(3u,module,source,"APP_MasterResetRetryConnectCnt",2991u,
+            "APP_MasterResetRetryConnectCnt: reset retry count from %d to 0",(uint32_t)audio_ble_master_connect_wait);
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
+            (void)compressed_log_output(0x0c400000u,
+              "[ble.master]APP_MasterResetRetryConnectCnt: reset retry count from %d to 0",
+              "[ble.master]APP_MasterResetRetryConnectCnt: reset retry count from %d to 0",
+              (uint32_t)audio_ble_master_connect_wait);
+    }
+    APP_BleReconnRetryReset();
+}
+#else
 /* Stock 0x004A2300 (APP_MasterResetRetryConnectCnt) */
 void audio_ble_master_reset_retry_count(void) {
     uint32_t previous=audio_ble_master_connect_wait;
@@ -24,6 +42,7 @@ void audio_ble_master_reset_retry_count(void) {
           "[ble.master]APP_MasterResetRetryConnectCnt: reset retry count from %d to 0",previous);
     audio_ble_master_connect_wait=0u;
 }
+#endif
 /* Stock 0x004A15C0 (APP_MasterClearRingConnectFailureNotifyAfterRetry) */
 void audio_ble_master_clear_failure_notify(void) {
     if(audio_ble_master_failure_notify!=0u || audio_ble_master_failure_count!=0u) {

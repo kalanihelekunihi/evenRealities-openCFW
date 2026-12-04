@@ -1302,3 +1302,15 @@ Still unwired before the sim (do not tag):
   0x4af996, 0x4b0196/0x4b0210/0x4b02a0/0x4b031c, 0x4b223e, APP_MasterSysStartTryConnectRing 0x4b2c38) still zero the
   count directly in C.
 - Bar (cg): ident-cg SAME 22; sim cg DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).
+
+### 2026-12-04 17:03 CST — APP_MasterResetRetryConnectCnt 922 (build ch)
+- display_ble_master_connect_state_children.c: 922 0x4b21e0 logs line 2991 only when no storm is active (counted as
+  suppressed otherwise) and resets through APP_BleReconnRetryReset (which logs line 3013 itself). Uses
+  audio_log_flags (stock 0x43d74e). Link checked.
+- Finding (not changed, older versions): this file tests audio_log_level() (policy byte) where stock tests the log
+  flags; ident accepts it, so it needs a look at what audio_log_level resolves to before touching it.
+- Remaining retry-reset sites are inside unported 922 code: close paths unpair/local/switch/retarget (each now
+  0x4b131c handoff reset, retry reset, 0x4b2598 "[RECONN] stop -> idle (by)" which ends with ble_storm_exit),
+  DM_CONN_OPEN_IND 0x4af996 (+ APP_BleSceneRetryReset 0x4b23b8, line 3023), _masterConnect 0x4af220 (+0x4b2420),
+  APP_MasterSysStartTryConnectRing 0x4b2c38. They go with the _masterProcMsg / _masterConnect stages.
+- Bar (ch): ident-ch SAME 22; sim ch DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).
