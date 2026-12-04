@@ -495,9 +495,13 @@ Tracker: changed-done 136/548, const-done 344/364, removed-handled 81/279, added
 Each was read from dlit/dlito and checked in the built 922 objects. Build rc=0 for all four versions, ident2 20 DIFF, sim aj DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 Tracker: changed-done 136/548, const-done 344/364, removed-handled 82/279, added 18/233. The heap/write rows land in removed-noC because their C sits under alias names; reviewed.tsv records them.
 
-## 08:20 CST: connect-param "pending mode" feature (scoped, not ported)
+## 08:13 CST: connect-param "pending mode" feature (scoped, not ported)
 
 ble_state_skip_manual_start (8.4 0x478f64 -> 922 0x47c18c; C is tracepoint_reset_pull_478110.c) gains one call: `bl 0x47a686` with the mode (0xa3) before the delayed-request timers. 0x47a686 is new in 922 and has no functions.tsv row. Under a critical section (0x443ce0/0x443cf8) it stores the mode byte at 0x20004d83 (conn_mode 0x20004d80 + 3) and increments a counter at 0x20076578.
 - Callers (5), all in the connect-param cluster: 0x47c1a4 (skip_manual_start, 0xa3), 0x47c256 (fn 0x47c1dc, 0xa3), 0x47c2d2 (fn 0x47c27c, 0xa3), 0x47c34a (fn 0x47c2fc, 0xa4), 0x47c3ce (fn 0x47c378, 0xa3).
 - Readers of 0x20004d83/0x20076578: 0x47a8a0, 0x47bdf8/0x47be08/0x47be20/0x47be30, 0x47c070/0x47c080. These look like a generation check that drops stale connection-parameter requests.
 None of these 922 addresses are in functions.tsv yet (stale mapping), so this needs the fresh vdiff mapping first. Port it as one unit: the helper, the five call sites, the readers, and two new RAM cells. A partial port would change behaviour, so nothing was gated yet.
+
+## 08:17 CST: svc_universal_setting_sync_handler body change
+
+922 0x486a2e (8.4 0x4669ae, C registry_child_466412.c): after the three hand-record copies, the slave branch now calls ring_unpair_commit_hand (922 0x486632, byte-identical to 8.4 0x4665b2 per ndiff; C audio_uart_ring_unpair_commit_hand_466016). Ported under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`. Log lines 0xef/0xf2 -> 0xf0/0xf3. The object shows a tail call to the commit after the copies; the stock return value is unused. Build rc=0 for all four versions, ident2 20 DIFF, sim ak DFU_SAME, HCI 924, adv 1, display 2, faults 0.

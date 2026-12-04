@@ -1,11 +1,13 @@
-/* Stock Apollo 0x466412: universal setting sync receive handler. */
+/* Stock Apollo 0x466412: universal setting sync receive handler (2.2.9.22 0x486a2e). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern uint8_t audio_uart_hand_record[0x30u]; /* 0x4667ec -> 0x200736d4 */
 extern uint8_t audio_uart_device_role_get(void); /* selected 0x45a568 */
 extern void *audio_queue_copy_bytes(void *, const void *, uint32_t); /* selected 0x439be4 */
 extern uint32_t audio_uart_registry_hand_compare_46636c(const uint8_t *);
 extern void audio_uart_ring_unpair_publish_hand_4661a6(void);
+extern void audio_uart_ring_unpair_commit_hand_466016(void); /* 2.2.9.22 0x486632 */
 extern uint32_t audio_log_flags(void); /* selected 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...); /* selected 0x43d574 */
@@ -33,13 +35,17 @@ void audio_uart_registry_child_466412(uint32_t payload, uint32_t length) {
         (void)audio_queue_copy_bytes(audio_uart_hand_record, record + 2u, 20u);
         (void)audio_queue_copy_bytes(audio_uart_hand_record + 20u, record + 24u, 12u);
         (void)audio_queue_copy_bytes(audio_uart_hand_record + 32u, record + 36u, 12u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 2.2.9.22 0x486a70: the slave commits the received hand record at once. */
+        audio_uart_ring_unpair_commit_hand_466016();
+#endif
         return;
     }
     if(record[0] != 1u || audio_uart_device_role_get() != 1u) return;
     if(audio_uart_registry_hand_compare_46636c(record) != 0u) {
-        log_result(0xefu, same, same_short);
+        log_result(G2_FW_SINCE(2, 2, 9, 22, 0xf0u, 0xefu), same, same_short);
         return;
     }
-    log_result(0xf2u, different, different_short);
+    log_result(G2_FW_SINCE(2, 2, 9, 22, 0xf3u, 0xf2u), different, different_short);
     audio_uart_ring_unpair_publish_hand_4661a6();
 }
