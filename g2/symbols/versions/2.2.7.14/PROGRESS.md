@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:27 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:36 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -317,6 +317,17 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - reviewed.tsv: prvCommand_AT_LOGTYPE same code (AT^BTDBG ported separately); Strong removed rows found moved with same code: ble_appdb_print_all -> 0x47e604, ui_onboarding_main_destroy -> 0x4ad8b8, translate_data_get_dst_text -> 0x5a4d90.
 - Counts: changed-todo 12, changed-noC 8, removed-todo 6, removed-noC 10; added covered 60/102 (42 uncovered, 8782 bytes).
 - Left: BLE security (AppMaster/SlaveSecProcDmMsg, appSecEncryptInd, appSecPairCmpl, appMasterSecPairCmpl), DLE/watchdog in AppSlaveProcDmMsg, AppDb NVM (SetKey, SetCacheByHash, CheckValidRecord, _AppDbPersistRecord), ring CCCD, large BLE rows, _Scanf library change, appSlaveProcConnOpen/appSlaveProcMsg.
+
+### 2026-12-04 01:36 CST: bond-not-persisted rollback in the pair-complete handlers
+
+- child_pair_complete.c appMasterSecPairCmpl (0x5083ee) and slave_finish_pairing.c appSecPairCmpl
+  (0x4b5bc4): when AppDbValidateRecord (0x47bc04, C pair_state.c) reports the bond did not reach NVM,
+  log "bond NOT persisted to NVM - bonding rolled back" (lines 0x1f5 / 0x421, HCI vendor level
+  ladder then WsfTrace fallback), clear the record pointer and row+5 (slave also row+7), and skip
+  the pair-event callback. Checked against the stock listings.
+- dispatch_b.c AppMasterSecProcDmMsg (0x508880): same dispatch, cited.
+- get_silent_mode_ui_showing comment cites both addresses.
+- 2.2.6.10 objects SAME; 2.2.7.14 links (01:32).
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

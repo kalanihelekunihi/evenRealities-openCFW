@@ -306,7 +306,7 @@ uint32_t silent_mode_ui_event_handler(uint32_t event, const uint8_t *data, uint3
 uint8_t get_silent_mode_ui_showing(void)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, showing_fn, G2_FW_SINCE(2, 2, 7, 14, 0x19fu, 0x18bu), /* 2.2.7.14 0x46a0d4, same body */ showing_msg,
+        audio_log_extended(4u, module_tag, source_file, showing_fn, G2_FW_SINCE(2, 2, 7, 14, 0x19fu, 0x18bu), /* stock 0x469ae2 -> 2.2.7.14 0x46a0d4, same body */ showing_msg,
                            audio_silent_mode_showing_ui_2007501f);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, showing_short, showing_short,
