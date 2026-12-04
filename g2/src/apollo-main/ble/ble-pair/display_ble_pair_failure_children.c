@@ -37,6 +37,42 @@ void audio_ble_pair_failure_prepare(void) {
     LOG(fn,4u,G2_FW_SINCE(2, 2, 7, 14, 0xa08u, 0x862u),0x10800000u,"Record Size: %d bytes (%d words)","[ble.smpdb]Record Size: %d bytes (%d words)",256u,64u);
     LOG(fn,4u,G2_FW_SINCE(2, 2, 7, 14, 0xa09u, 0x863u),0x10000000u,"=== End AppDbShowNvmStatus ===","[ble.smpdb]=== End AppDbShowNvmStatus ===");
 }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x47e424: returns whether the record was cleared; any key bit (0x0f) counts as a pairing. */
+uint8_t audio_ble_pair_failure_clear(uint8_t conn) {
+    static const char fn[]="AppDbClearRecordByConnId";
+    uint8_t *record=audio_ble_pair_record(conn);
+    if(!record) {
+        LOG(fn,4u,2695u,0x10400000u,
+            "DM_SEC_PAIR_FAIL_IND: No database handle found for connection %d - no action needed",
+            "[ble.smpdb]DM_SEC_PAIR_FAIL_IND: No database handle found for connection %d - no action needed",conn);
+        return 0u;
+    }
+    if(!record[0x30u]||(record[0x2eu]&15u)==0u) {
+        LOG(fn,4u,2687u,0x10c00000u,
+            "DM_SEC_PAIR_FAIL_IND: Connection %d has no valid pairing record to clear (valid=%d, keyMask=0x%02x)",
+            "[ble.smpdb]DM_SEC_PAIR_FAIL_IND: Connection %d has no valid pairing record to clear (valid=%d, keyMask=0x%02x)",
+            conn,record[0x30u],record[0x2eu]);
+        record[0x30u]=0;record[0x2fu]=0;
+        return 0u;
+    }
+    LOG(fn,2u,2669u,0x09800000u,
+        "DM_SEC_PAIR_FAIL_IND: Clearing valid pairing record for device %02X:%02X:%02X:%02X:%02X:%02X",
+        "[ble.smpdb]DM_SEC_PAIR_FAIL_IND: Clearing valid pairing record for device %02X:%02X:%02X:%02X:%02X:%02X",
+        record[5],record[4],record[3],record[2],record[1],record[0]);
+    uint8_t cleared=audio_ble_remove_pair(record[6],record);
+    if(!cleared)
+        LOG(fn,1u,2676u,0x04000000u,
+            "DM_SEC_PAIR_FAIL_IND: Failed to clear storage info for the device",
+            "[ble.smpdb]DM_SEC_PAIR_FAIL_IND: Failed to clear storage info for the device");
+    else
+        LOG(fn,4u,2674u,0x10000000u,
+            "DM_SEC_PAIR_FAIL_IND: Successfully cleared all storage info for the device",
+            "[ble.smpdb]DM_SEC_PAIR_FAIL_IND: Successfully cleared all storage info for the device");
+    audio_ble_pair_storage_refresh();
+    return cleared;
+}
+#else
 /* Stock 0x47C8CC (FUN_0047c8cc, AppDbClearRecordByConnId) */
 void audio_ble_pair_failure_clear(uint8_t conn) {
     static const char fn[]="AppDbClearRecordByConnId";
@@ -69,3 +105,4 @@ void audio_ble_pair_failure_clear(uint8_t conn) {
             "[ble.smpdb]DM_SEC_PAIR_FAIL_IND: Successfully cleared all storage info for the device");
     audio_ble_pair_storage_refresh();
 }
+#endif
