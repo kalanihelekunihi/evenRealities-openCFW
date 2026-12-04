@@ -171,6 +171,48 @@ int32_t APP_RingConnResultOnRelay(const uint8_t *record) {
     }
     return ring_conn_result_relay_deliver_4d1830(record[1]);
 }
+
+extern uint8_t profile_get_conn_state_byte(void);                       /* 2.2.9.22 0x4745c4 */
+extern uint32_t PB_TxEncodeNotifyRingConnectInfoImpl(uint8_t code);     /* 2.2.9.22 0x4d1528 */
+extern uint8_t audio_uart_device_role_get(void);                        /* 2.2.9.22 0x45cfdc */
+extern uint32_t audio_uart_request_send(uint32_t,const void *,uint32_t,uint32_t); /* 2.2.9.22 0x46aac8 */
+volatile uint16_t ux_ring_relay_tx_seq_922;     /* 2.2.9.22 RAM 0x200772b8 */
+/* 2.2.9.22 ROM 0x7ae32c: id 7 (SYSTEM_RING_CONN_RESULT_RELAY_ID), hdr 0c 00, rest filled in. */
+static const uint8_t ring_relay_template[20]={0x07u,0x00u,0x0cu,0x00u};
+static const char ring_notify_fn[]="APP_RingConnResultNotify";
+static const char ring_via_peer[]="[RINGNOTI] relay via peer leg (type=%d code=%d seq=%d)";
+static const char ring_via_peer_short[]="[ux.setting][RINGNOTI] relay via peer leg (type=%d code=%d seq=%d)";
+static const char ring_send_failed[]="[RINGNOTI] relay send FAILED ret=%d (type=%d code=%d) - result lost";
+static const char ring_send_failed_short[]="[ux.setting][RINGNOTI] relay send FAILED ret=%d (type=%d code=%d) - result lost";
+
+/* 2.2.9.22 0x47DFE4 (APP_RingConnResultNotify): report a ring connect result record (+0 type,
+ * +1 code, +2 ringId[6], +8, +10 seq). With a phone on this leg it goes straight to the phone;
+ * otherwise it gets the next tx seq and is relayed to the peer arm (id 7 over 0x103, 18 bytes). */
+int32_t APP_RingConnResultNotify(uint8_t *record) {
+    if(record==NULL) return -1;
+    if(profile_get_conn_state_byte()!=0u)
+        return (int32_t)PB_TxEncodeNotifyRingConnectInfoImpl(record[1]);
+    ux_ring_relay_tx_seq_922++;
+    *(uint16_t *)(void *)(record+10u)=ux_ring_relay_tx_seq_922;
+    uint8_t packet[20];
+    __builtin_memcpy(packet,ring_relay_template,sizeof packet);
+    packet[4]=audio_uart_device_role_get();
+    packet[5]=audio_uart_device_role_get()==1u?2u:1u;
+    __builtin_memcpy(packet+6u,record,12u);
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(3u,module,path,ring_notify_fn,205u,ring_via_peer,record[0],record[1],
+                           *(const uint16_t *)(const void *)(record+10u));
+    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x0cc00000u,ring_via_peer_short,ring_via_peer_short,record[0],record[1],
+                                    *(const uint16_t *)(const void *)(record+10u));
+    uint32_t ret=audio_uart_request_send(0x103u,packet,18u,0u);
+    if(ret==0u) return 0;
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(1u,module,path,ring_notify_fn,221u,ring_send_failed,ret,record[0],record[1]);
+    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x04c00000u,ring_send_failed_short,ring_send_failed_short,ret,record[0],record[1]);
+    return -1;
+}
 #else
 extern volatile uint8_t audio_ota_packed_status; /* RAM 0x20075043 */
 /* Stock 0x47D8B8 (UX_GetSelfOTAStatus) */
