@@ -241,6 +241,7 @@ void teleprompt_fsm_jump_set_58c874(uint32_t page)
     g2_teleprompt_fsm_ctrl.jump_page = page;
 }
 
+/* 2.2.9.22 0x5a5962: same code, fields at +0x39/+0x3c through the 0x28-byte config. */
 void teleprompt_fsm_jump_clear_58c882(void)
 {
     g2_teleprompt_fsm_ctrl.jump_pending = 0u;

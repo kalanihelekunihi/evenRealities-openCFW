@@ -404,3 +404,12 @@ added covered 37 of 233 uncovered 196 bytes 108614
   Result: added covered 10 / 233 (uncovered 223 spans, 158,538 bytes), not 69. The whole-module teleprompt.c
   span 0x5A161C (2760 B) is not counted: only its 0xa9 dispatch case cites 2.2.9.22; needs a full check.
   removed-handled 75 / 279.
+- 07:48 changed-done audit: two rows were counted through coincidental old addresses (0x4BB3AC, 0x4BBF44;
+  FALSEDONE in track4.py). Cited 2.2.9.22 addresses for three rows whose C was already right (am_freertos_sleep
+  0x4716de, teleprompt_fsm_jump_clear 0x5a5962 via the struct, appSlaveLegAdvRestart 0x4c4066 via +0x7a).
+  Row 0x47F518 "FUN_004795d0" is a misalignment: stock 2.2.9.22 code there is a new _dbNextTimestamp (app_db
+  timestamp counter, part of the new app_db span 0x47A2E2), not AppDbConnFlagsNvmSkipSet; still todo.
+- Terminal pb handler (terminal_command_5e9f74.c) analysed: 2.2.9.22 adds a session-switch byte flag at ui +0x29c
+  (sync_tick moves to +0x2a0, state 0x2a4), a clear helper 0x5ff802 (flag=0, tick=0) called next to 0x5ff7f0 at
+  6 sites, session_id_changed sets the flag when session != 0, agent_content tests it, and every log line in
+  terminal_pb_msg_handler.c moves (+9..+12). Not ported yet.

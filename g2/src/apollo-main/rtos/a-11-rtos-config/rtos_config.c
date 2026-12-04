@@ -84,7 +84,7 @@ uint8_t task_deepsleep_disable_get(void) /* 2.2.7.14 0x46de96 */
 }
 #endif
 
-uint32_t am_freertos_sleep(uint32_t idle_time) /* 2.2.6.10 0x46d836; 2.2.7.14 0x46de9c */
+uint32_t am_freertos_sleep(uint32_t idle_time) /* 2.2.6.10 0x46d836; 2.2.7.14 0x46de9c; 2.2.9.22 0x4716de (2.2.6.10 shape) */
 {
     (void)idle_time;
     watchdog_feed_4b29f8();
