@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 21:19 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 21:30 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -12,8 +12,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root. It counts a 
 
 | Category | Count |
 |---|---|
-| changed-done | 66 |
-| changed-todo | 149 |
+| changed-done | 69 |
+| changed-todo | 146 |
 | changed-noC | 39 |
 | removed-handled | 24 |
 | removed-todo | 30 |
@@ -43,6 +43,8 @@ Added spans: 80 of 110 are uncovered (13,026 bytes).
   - verified by difft v22714-n: action_display_main_page 0x55b2b8
   - verified by difft v22714-o: action_page_data 0x55b71c, action_ai_sync 0x55bac0 (the added span; same C name ..._5564a8), action_scroll_sync 0x55bbb0
   - verified by difft v22714-p: get_scroll_y_by_offset 0x55a538 (new; functions.tsv wrongly pairs it with ai_mode_page_process), main_input 0x55a972. mkui.py now has a0/a1/a2_override and hrt_script for per-call stub values.
+  - verified by difft v22714-q: action_display_menu_page 0x55ae3c, action_update_elapsed_time 0x55c268 (log lines only)
+  - IN PROGRESS (uncommitted if you see it in the tree): fsm_handler 0x559de0 / event_name 0x559d46 (17 events) and the 2.2.7.14 tables in S5-ui-b-data/teleprompt_data.c (event names RAM 0x20003e10; FSM table ROM 0x6c5068, checked byte by byte); difft spec v22714-r.
   - The line cache and line view are now linked into the 2.2.7.14 image, via the exit paths and the ready callback.
 - **Helpers** in build/ws-app-20261122/v22714/ (untracked):
   - `fdiff.py NAME`: old/new diff
@@ -55,7 +57,6 @@ Added spans: 80 of 110 are uncovered (13,026 bytes).
 ## Next (teleprompt, in order)
 1. Done: scroll_event_cb 0x55ac28 (v22714-k), scroll_sync_send 0x55ab88 (v22714-l), main_page_create 0x55afd0 (v22714-m), display_main_page 0x55b2b8 (v22714-n), page_data/ai_sync/scroll_sync (v22714-o), get_scroll_y_by_offset/main_input (v22714-p).
 2. **UI rewrites onto the line view:**
-   - update_elapsed_time 0x55c268
    - UI FSM table 0x6a9cf4: page_switch_prev/next were removed; ai_sync stays (now 0x55bac0)
    Then drop the transitional fields.
 3. **Removed in 2.2.7.14:**

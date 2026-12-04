@@ -498,7 +498,7 @@ void teleprompt_ui_menu_list_event_cb_55571a(void *e)
         g2_teleprompt_ui_window.busy = 0u;
 }
 
-/* Stock 0x555758: show the file-list page and ask the phone for the list;
+/* Stock 0x555758 (2.2.7.14 0x55ae3c, log lines only): show the file-list page and ask the phone for the list;
  * without BLE persist the exit record and show the disconnect prompt. */
 int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t arg)
 {
@@ -508,7 +508,7 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
 
     if (UX_GetSystemBLEStatus() == 0u) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_display_menu, 0x4bfu, m_ble_lost);
+            audio_log_extended(1u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 2, 7, 14, 0x38du, 0x4bfu), m_ble_lost);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, s_ble_lost, s_ble_lost);
         ui->start_timestamp = 0u;
@@ -526,7 +526,7 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
     ui->menu_list = 0;
     audio_uart_page_58c238(g2_teleprompt_root_20074a7c, 250u, 0u);
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_display_menu, 0x4ccu, m_menu_loading);
+        audio_log_extended(4u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x4ccu), m_menu_loading);
     if (log_compressed_on())
         (void)compress_log_output(0x10000000u, s_menu_loading, s_menu_loading);
 
@@ -535,7 +535,7 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
     if (display_driver_uled_mode_45a568() == 1u) {
         (void)APP_PbTxEncodeFileListRequest(request);
         if (log_extended_on())
-            audio_log_extended(3u, module_tag, source_file, fn_display_menu, 0x4d2u, m_request_list);
+            audio_log_extended(3u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 2, 7, 14, 0x3a0u, 0x4d2u), m_request_list);
         if (log_compressed_on())
             (void)compress_log_output(0x0c000000u, s_request_list, s_request_list);
     }
@@ -1624,7 +1624,7 @@ void teleprompt_ui_collapse_animate_5571a8(uint8_t collapse)
     (void)audio_uart_lv_anim_start_450408(&anim);
 }
 
-/* Stock 0x557280: title-bar clock "<elapsed> h:mm:ss". */
+/* Stock 0x557280 (2.2.7.14 0x55c268, log lines only): title-bar clock "<elapsed> h:mm:ss". */
 int32_t teleprompt_ui_action_update_elapsed_time_557280(uint8_t state, uint32_t elapsed_sec)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1632,7 +1632,7 @@ int32_t teleprompt_ui_action_update_elapsed_time_557280(uint8_t state, uint32_t 
 
     if (ui->title_bar == 0) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_elapsed, 0x88bu, m_title_null);
+            audio_log_extended(2u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 2, 7, 14, 0x69fu, 0x88bu), m_title_null);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_title_null, s_title_null);
         return 0;
@@ -1640,7 +1640,7 @@ int32_t teleprompt_ui_action_update_elapsed_time_557280(uint8_t state, uint32_t 
     void *time_label = audio_uart_lv_child_get_44dce2(ui->title_bar, 0);
     if (time_label == 0) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_elapsed, 0x892u, m_time_null);
+            audio_log_extended(2u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 2, 7, 14, 0x6a6u, 0x892u), m_time_null);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_time_null, s_time_null);
         return 0;
@@ -1650,7 +1650,7 @@ int32_t teleprompt_ui_action_update_elapsed_time_557280(uint8_t state, uint32_t 
     uint32_t seconds = elapsed_sec % 60u;
     audio_lv_label_set_text_fmt_49954c(time_label, elapsed_fmt, localized(id_elapsed), hours, minutes, seconds);
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_elapsed, 0x8a1u, m_elapsed, localized(id_elapsed),
+        audio_log_extended(4u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 2, 7, 14, 0x6b5u, 0x8a1u), m_elapsed, localized(id_elapsed),
                            hours, minutes, seconds, ui->start_timestamp, elapsed_sec);
     if (log_compressed_on())
         (void)compress_log_output(0x11800000u, s_elapsed, s_elapsed, localized(id_elapsed), hours, minutes,
