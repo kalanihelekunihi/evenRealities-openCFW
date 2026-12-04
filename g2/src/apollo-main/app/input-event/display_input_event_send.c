@@ -1,5 +1,7 @@
+/* 2.2.7.14 row 0x4650e0 (SendDataToBoth): log lines and the 0x705 allocation tracepoint. */
 /* Native SendDataToBoth 0x464d1c, reached from INPM_EventSend 0x4c5916. */
 #include <stdint.h>
+#include "g2_sync_trace.h"
 extern void *audio_uart_sync_schedule_queue; /* pointer cell RAM 0x200749cc */
 extern void *audio_uart_input_event_flags; /* pointer cell RAM 0x20074b10 */
 extern void *audio_uart_alloc_retry(uint32_t); /* selected 0x4646f0 */
@@ -21,14 +23,15 @@ static const char function[]="SendDataToBoth";
 } while(0)
 int32_t audio_uart_input_event_send_464d1c(uint16_t type,const void *payload,uint32_t length,uint32_t context) {
     if(audio_uart_sync_schedule_queue==0) {
-        LOG(1u,0x8du,0x04000000u,"uart send queue is NULL !!!",
+        LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0x90u, 0x8du),0x04000000u,"uart send queue is NULL !!!",
             "[sync.module.api]uart send queue is NULL !!!");
         return -1;
     }
     uint8_t *node=(uint8_t *)audio_uart_alloc_retry(12u);
     if(node==0) {
-        LOG(1u,0x95u,0x04000000u,"malloc failed after retries!",
+        LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0x98u, 0x95u),0x04000000u,"malloc failed after retries!",
             "[sync.module.api]malloc failed after retries!");
+        G2_SYNC_TRACE_ALLOC(153u);
         return -1;
     }
     audio_uart_buffer_zero(node,12u,0u);
@@ -36,8 +39,9 @@ int32_t audio_uart_input_event_send_464d1c(uint16_t type,const void *payload,uin
     uint8_t *packet=(uint8_t *)audio_uart_alloc_retry((uint32_t)n+8u);
     *(uint8_t **)(void *)(node+8u)=packet;
     if(packet==0) {
-        LOG(1u,0x9bu,0x04000000u,"malloc failed after retries!",
+        LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0x9fu, 0x9bu),0x04000000u,"malloc failed after retries!",
             "[sync.module.api]malloc failed after retries!");
+        G2_SYNC_TRACE_ALLOC(160u);
         audio_file_heap_free(node);
         return -1;
     }
@@ -49,14 +53,14 @@ int32_t audio_uart_input_event_send_464d1c(uint16_t type,const void *payload,uin
     packet[6]=(uint8_t)n;packet[7]=(uint8_t)(n>>8);
     (void)audio_queue_copy_bytes(packet+8u,payload,n);
     *(uint16_t *)(void *)(node+4u)=1u;
-    LOG(4u,0xaeu,0x10400000u,"_pSyncPacketStruct = %p",
+    LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0xb3u, 0xaeu),0x10400000u,"_pSyncPacketStruct = %p",
         "[sync.module.api]_pSyncPacketStruct = %p",node);
     int32_t status=audio_cmsis_queue_put(audio_uart_sync_schedule_queue,&node,0u,2000u);
     if(status==0) {
         (void)osEventFlagsSet(audio_uart_input_event_flags,2u);
         return 0;
     }
-    LOG(2u,0xb1u,0x08400000u,"send msg to g_syncScheduleMgr_queue failed,errno = %d",
+    LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0xb6u, 0xb1u),0x08400000u,"send msg to g_syncScheduleMgr_queue failed,errno = %d",
         "[sync.module.api]send msg to g_syncScheduleMgr_queue failed,errno = %d",status);
     audio_file_heap_free(packet);
     audio_file_heap_free(node);

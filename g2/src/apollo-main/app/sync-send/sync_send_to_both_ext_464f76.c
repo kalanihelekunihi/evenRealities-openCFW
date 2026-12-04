@@ -1,5 +1,7 @@
+/* 2.2.7.14 row 0x46536e (SendDataToBothExt): log lines and the 0x705 allocation tracepoint. */
 /* Stock SendDataToBothExt, 0x464f76..0x4651aa. */
 #include <stdint.h>
+#include "g2_sync_trace.h"
 
 extern void *g2_uart_send_queue; /* 0x200749cc */
 extern void *g2_uart_thread_event; /* 0x20074b10 */
@@ -47,19 +49,21 @@ uint32_t audio_sync_send_to_both_ext_464f76(uint32_t app, const void *bytes,
                                              uint32_t event)
 {
     if (g2_uart_send_queue == 0) {
-        log_error(0xc0u, queue_missing, queue_missing_short);
+        log_error(G2_FW_SINCE(2, 2, 7, 14, 0xc5u, 0xc0u), queue_missing, queue_missing_short);
         return UINT32_MAX;
     }
     both_node *node = audio_uart_alloc_retry(12u);
     if (node == 0) {
-        log_error(0xc8u, alloc_failure, alloc_failure_short);
+        log_error(G2_FW_SINCE(2, 2, 7, 14, 0xcdu, 0xc8u), alloc_failure, alloc_failure_short);
+        G2_SYNC_TRACE_ALLOC(206u);
         return UINT32_MAX;
     }
     audio_uart_buffer_zero(node, 12u, 0u);
     const uint16_t n = (uint16_t)length;
     node->payload = audio_uart_alloc_retry((uint32_t)n + 8u);
     if (node->payload == 0) {
-        log_error(0xceu, alloc_failure, alloc_failure_short);
+        log_error(G2_FW_SINCE(2, 2, 7, 14, 0xd4u, 0xceu), alloc_failure, alloc_failure_short);
+        G2_SYNC_TRACE_ALLOC(213u);
         audio_file_heap_free(node);
         return UINT32_MAX;
     }
@@ -77,13 +81,13 @@ uint32_t audio_sync_send_to_both_ext_464f76(uint32_t app, const void *bytes,
     packet[7] = (uint8_t)(n >> 8);
     (void)audio_queue_copy_bytes(packet + 8u, bytes, n);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, 0xe1u, queued, node);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0xe8u, 0xe1u), queued, node);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, queued_short, queued_short, node);
     int32_t status = audio_cmsis_queue_put(g2_uart_send_queue, &node, 0u, 2000u);
     if (status != 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, 0xe4u,
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0xebu, 0xe4u),
                                enqueue_failure, status);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08400000u, enqueue_failure_short,

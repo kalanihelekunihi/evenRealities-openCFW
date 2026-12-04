@@ -1,6 +1,8 @@
+/* 2.2.7.14 rows 0x46561c (SendDataToPeer) and 0x4658fc (SendDataToPeerExt): log lines and the 0x705 allocation tracepoint. */
 /* SendDataToPeer 0x4651e0 and SendDataToPeerExt 0x465480. Both allocate a
  * 12-byte scheduler node and a length+8 protocol packet, then enqueue it. */
 #include <stdint.h>
+#include "g2_sync_trace.h"
 extern void *g2_uart_send_queue; /* RAM0x200749cc */
 extern void *g2_uart_thread_event; /* RAM0x20074b10 */
 extern void *audio_uart_alloc_retry(uint32_t); /* 0x4646f0 */
@@ -76,22 +78,24 @@ static uint32_t send_core(uint16_t app,const void *bytes,uint32_t length,
                           uint32_t id,uint16_t event,uint32_t extended) {
     const char *function=extended?extended_function:request_function;
     if(g2_uart_send_queue==0) {
-        log_plain(1u,extended?0x124u:0xf2u,function,
+        log_plain(1u,extended?G2_FW_SINCE(2, 2, 7, 14, 0x12du, 0x124u):G2_FW_SINCE(2, 2, 7, 14, 0xf9u, 0xf2u),function,
                   queue_missing,queue_missing_short);
         return UINT32_MAX;
     }
     send_node *node=audio_uart_alloc_retry(12u);
     if(node==0) {
-        log_plain(1u,extended?300u:0xfau,function,
+        log_plain(1u,extended?G2_FW_SINCE(2, 2, 7, 14, 309u, 300u):G2_FW_SINCE(2, 2, 7, 14, 0x101u, 0xfau),function,
                   alloc_failed,alloc_failed_short);
+        G2_SYNC_TRACE_ALLOC(extended?310u:258u);
         return UINT32_MAX;
     }
     node->id=0u;node->type=0u;node->size=0u;node->payload=0;
     uint16_t n=(uint16_t)length;
     node->payload=audio_uart_alloc_retry((uint32_t)n+8u);
     if(node->payload==0) {
-        log_plain(1u,extended?0x132u:0x100u,function,
+        log_plain(1u,extended?G2_FW_SINCE(2, 2, 7, 14, 0x13cu, 0x132u):G2_FW_SINCE(2, 2, 7, 14, 0x108u, 0x100u),function,
                   alloc_failed,alloc_failed_short);
+        G2_SYNC_TRACE_ALLOC(extended?317u:265u);
         audio_file_heap_free(node);
         return UINT32_MAX;
     }
@@ -104,13 +108,13 @@ static uint32_t send_core(uint16_t app,const void *bytes,uint32_t length,
     packet[4]=(uint8_t)event;packet[5]=(uint8_t)(event>>8);
     packet[6]=(uint8_t)n;packet[7]=(uint8_t)(n>>8);
     (void)audio_queue_copy_bytes(packet+8u,bytes,n);
-    log_enqueued(function,extended?0x145u:0x113u,node,app,n,event,extended);
+    log_enqueued(function,extended?G2_FW_SINCE(2, 2, 7, 14, 0x150u, 0x145u):G2_FW_SINCE(2, 2, 7, 14, 0x11cu, 0x113u),node,app,n,event,extended);
     int32_t status=audio_cmsis_queue_put(g2_uart_send_queue,&node,0u,2000u);
     if(status==0) {
         (void)g2_log_event_set_task((uint32_t)(uintptr_t)g2_uart_thread_event,2u);
         return 0u;
     }
-    log_enqueue_failure(function,extended?0x148u:0x116u,status);
+    log_enqueue_failure(function,extended?G2_FW_SINCE(2, 2, 7, 14, 0x153u, 0x148u):G2_FW_SINCE(2, 2, 7, 14, 0x11fu, 0x116u),status);
     audio_file_heap_free(node->payload);
     audio_file_heap_free(node);
     return UINT32_MAX;

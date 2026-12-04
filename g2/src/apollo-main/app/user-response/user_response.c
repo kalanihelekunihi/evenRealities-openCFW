@@ -1,7 +1,9 @@
+/* 2.2.7.14 row 0x45aa3c (SendUserDataToThreadPool): 0x705 allocation tracepoint, submit log line 0xb7->0xb8. */
 /* Native user-response enqueue 0x45a72c, worker 0x45a6d0, and
  * registered-listener dispatch 0x442524. Queue payload ownership is
  * transferred on success and released on failure or after dispatch. */
 #include <stdint.h>
+#include "g2_sync_trace.h"
 
 typedef void (*uart_timeout_dispatch)(uint32_t,void *,uint32_t,uint32_t);
 /* Stock 0x44254e..0x44255a: r0=uxth(flags), r1=payload, r2=length kept
@@ -93,13 +95,14 @@ uint32_t audio_uart_user_response(uint32_t id,const void *bytes,
              audio_uart_user_source,audio_uart_user_function,
              audio_uart_user_e_alloc,
              audio_uart_user_c_alloc,length);
+        G2_SYNC_TRACE_ALLOC(178u);
         return UINT32_MAX;
     }
     (void)audio_queue_copy_bytes(owned,bytes,length);
     if(audio_uart_timeout_submit(audio_uart_user_dispatch,id,owned,length,
                                   flags&0xffffu)==0u)
         return 0u;
-    log0(2u,0xb7u,0x8000000u,audio_uart_user_module,
+    log0(2u,G2_FW_SINCE(2, 2, 7, 14, 0xb8u, 0xb7u),0x8000000u,audio_uart_user_module,
          audio_uart_user_source,audio_uart_user_function,
          audio_uart_user_e_enqueue,
          audio_uart_user_c_enqueue);

@@ -1,5 +1,7 @@
+/* 2.2.7.14 row 0x45ac1c (AsyncRequestDisplayStartUp): 0x705 allocation tracepoint and log lines. */
 /* Stock Apollo AsyncRequestDisplayStartUp submitter 0x45a8ee. */
 #include <stdint.h>
+#include "g2_sync_trace.h"
 
 typedef void (*audio_async_callback)(uint32_t, void *, uint32_t, uint32_t);
 extern void audio_system_alert_async_callback_45a80a(uint32_t, void *, uint32_t, uint32_t);
@@ -26,9 +28,10 @@ uint32_t audio_system_alert_command_45a8ee(uint32_t target, uint32_t payload,
     uint8_t *packet = codec_allocate(length + 4u);
     if(packet == 0) {
         if((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, 212u, alloc_error, length);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 213u, 212u), alloc_error, length);
         if((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08400000u, alloc_compact, alloc_compact, length);
+        G2_SYNC_TRACE_ALLOC(214u);
         return UINT32_MAX;
     }
     for(uint32_t i = 0; i < 4u; ++i) packet[i] = (uint8_t)(value >> (8u * i));
@@ -36,7 +39,7 @@ uint32_t audio_system_alert_command_45a8ee(uint32_t target, uint32_t payload,
     if(audio_uart_timeout_submit(audio_system_alert_async_callback_45a80a,
                                   target, packet, length + 4u, 0u) != 0u) {
         if((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, 222u, submit_error);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 224u, 222u), submit_error);
         if((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08000000u, submit_compact, submit_compact);
         audio_file_heap_free(packet);

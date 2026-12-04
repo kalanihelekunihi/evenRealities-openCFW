@@ -14,6 +14,7 @@
  * callback sleeps for the delay (0x454b4c), forwards to the sync-interface
  * API and frees the packet. */
 #include <stdint.h>
+#include "g2_sync_trace.h"
 #include "../../include/g2_fw_version.h"
 
 typedef void (*sync_async_work_fn)(uint32_t, void *, uint32_t, uint32_t);
@@ -106,9 +107,10 @@ int32_t async_request_display_reflash_45aaca(uint32_t application,
     uint8_t *packet = file_heap_allocate(length + 4u);
     if (packet == 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_reflash, 251u, e_alloc, length);
+            audio_log_extended(2u, module, path, fn_reflash, G2_FW_SINCE(2, 2, 7, 14, 253u, 251u), e_alloc, length);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08400000u, c_alloc, c_alloc, length);
+        G2_SYNC_TRACE_ALLOC(254u); /* 2.2.7.14 row 0x45ae14 */
         return -1;
     }
     write_le32(packet, delay);
@@ -117,7 +119,7 @@ int32_t async_request_display_reflash_45aaca(uint32_t application,
                                   application, packet, length + 4u, 0u) == 0u)
         return 0;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, fn_reflash, 261u, e_submit);
+        audio_log_extended(2u, module, path, fn_reflash, G2_FW_SINCE(2, 2, 7, 14, 264u, 261u), e_submit);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x08000000u, c_submit, c_submit);
     file_heap_free(packet);
@@ -161,9 +163,10 @@ int32_t async_send_input_event_to_peers_45accc(uint16_t event, uint32_t arg0,
     uint8_t *packet = file_heap_allocate(14u);
     if (packet == 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_input, 290u, e_alloc14);
+            audio_log_extended(2u, module, path, fn_input, G2_FW_SINCE(2, 2, 7, 14, 293u, 290u), e_alloc14);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, c_alloc14, c_alloc14);
+        G2_SYNC_TRACE_ALLOC(294u); /* 2.2.7.14 row 0x45b022 */
         return -1;
     }
     write_le32(packet, delay);
@@ -175,7 +178,7 @@ int32_t async_send_input_event_to_peers_45accc(uint16_t event, uint32_t arg0,
                                   0u, packet, 14u, 0u) == 0u)
         return 0;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, fn_input, 310u, e_submit);
+        audio_log_extended(2u, module, path, fn_input, G2_FW_SINCE(2, 2, 7, 14, 314u, 310u), e_submit);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x08000000u, c_submit, c_submit);
     file_heap_free(packet);

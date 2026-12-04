@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 22:56 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 23:01 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 121 |
-| changed-todo | 105 |
+| changed-done | 132 |
+| changed-todo | 94 |
 | changed-noC | 26 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -97,6 +97,10 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - Citations: AppDiscProcAttMsg 0x537f18, appDiscPairCmpl 0x537768 (stride only). reviewed.tsv: ui_onboarding_menu_create, central_cancel_connect_retry_work, am_util_stdio_snprintf, ft_lv_fs_stream_close.
 - functions.tsv: SendDataToBothExt starts at 0x46536e (0x465444 is mid-body); span dropped from added.tsv.
 - Found: the 2.2.7.14 tracepoint 0x705 also fires on sync-module allocation failure (SendDataToBothExt and siblings, CommonEventDataPacket); port with the Send* rows.
+
+## Done (23:01 CST)
+- **Sync-module allocation tracepoint** (new `include/g2_sync_trace.h`, `G2_SYNC_TRACE_ALLOC(line)` = tracepoint 0x705 {1, line}, a no-op before 2.2.7.14): SendDataToBoth, SendDataToBothExt, SendDataToPeer/PeerExt (send_core.c), SendInputEventToPeers, SendIdle/SendStartUpCommandtoScheduleManager, SendUserDataToThreadPool (user_response.c), AsyncRequestDisplayStartUp/Reflash, AsyncSendInputEventToPeers; all their log lines versioned. 2.2.6.10 objects SAME.
+- Still to do in this family: CommonEventDataPacket (restructured, two 0x705 sites at lines 58/65), system_monitor_common_data_handler (0x705 kind 6).
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
