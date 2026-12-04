@@ -414,4 +414,152 @@ void APP_BleReconnRetryReset(void) {
                    audio_ble_master_connect_wait);
     audio_ble_master_connect_wait=0u;
 }
+/* ---- 2.2.9.22 reconnect unit (app_ble_central.c 0x4b2254..0x4b29b2), retry rework R2 ----
+ * Reconnect mode (RAM 0x20077307): 0 idle, 1 dense (fast scan, 120 s), 2 guard (low-duty scan).
+ * Not called from the old connect path yet; the writers/callers (_masterConnect, _ringConnOpenCommon,
+ * DM_CONN_OPEN_IND, close paths, scan stop/report) come in R3/R4. */
+extern uint8_t audio_ble_master_registration_table[8];   /* 922 RAM 0x200003e0 appMasterCfg_t */
+extern uint8_t *audio_ble_master_mode_slot;              /* 922 0x20076518 */
+extern volatile uint8_t audio_ble_master_open_connection; /* 922 0x20077300 */
+extern uint8_t audio_ble_profile_get_connection_state(void); /* 922 0x4745c4 */
+extern void audio_ble_master_cancel_retry(void);         /* 922 0x4b1564 */
+extern void AppScanStart(uint8_t mode, uint8_t scan_type, uint16_t duration); /* 922 0x517904 */
+extern int32_t APP_BleAdvUnsuppress(uint8_t reason);     /* 922 0x47408c */
+extern int32_t APP_BleAdvRecover(void);                  /* 922 0x474424 */
+#define BLE_ADV_SUPPRESS_SCAN_WINDOW 1u
+#define RECONN_DENSE_TIMEOUT_MS 120000u
+#define EVEN_MASTER_RECONN_DENSE_TIMEOUT_EVT 0xc1u
+
+volatile uint8_t g2_reconn_mode;          /* RAM 0x20077307 */
+volatile uint16_t g2_ble_scan_retry;      /* RAM 0x20077268 */
+volatile uint16_t g2_ble_scene_retry;     /* RAM 0x2007726c */
+static const char fn_scan_retry_reset[] = "APP_BleScanRetryReset";   /* ROM 0x79d778 */
+static const char fn_scan_retry_inc[] = "APP_BleScanRetryInc";       /* ROM 0x7a6e9c */
+static const char fn_scene_retry_reset[] = "APP_BleSceneRetryReset"; /* ROM 0x79d7a8 */
+static const char fn_enter_dense[] = "_reconnEnterDense";            /* ROM 0x7a6eb0 */
+static const char fn_enter_guard[] = "_reconnEnterGuard";            /* ROM 0x7a6ec4 */
+static const char fn_reconn_stop[] = "_reconnStop";                  /* ROM 0x7b3d94 */
+static const char fn_dense_timeout[] = "_reconnDenseTimeoutEvt";     /* ROM 0x79d7c0 */
+static const char fn_restore_adv[] = "APP_BleScanRestoreAdvIfNeeded"; /* ROM 0x785428 */
+
+static uint8_t *master_ctx_bytes(void) { return (uint8_t *)(void *)audio_ble_master_context; }
+
+/* 0x4AE0F0: scan interval/window in appMasterCfg_t: low duty 1600/96 (1000/60 ms), dense 160/128. */
+void ble_scan_duty_set_4ae0f0(uint8_t low_duty) {
+    uint16_t *cfg=(uint16_t *)(void *)audio_ble_master_registration_table;
+    if(low_duty!=0u) { cfg[0]=1600u; cfg[1]=96u; }
+    else { cfg[0]=160u; cfg[1]=128u; }
+}
+
+/* 0x4B2254 */
+void APP_BleScanRetryReset(void) {
+    if(g2_ble_scan_retry!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_scan_retry_reset, 2999u, 0x0c400000u, "[SCAN] retry reset (was %d)", g2_ble_scan_retry);
+    g2_ble_scan_retry=0u;
+}
+/* 0x4B22B8 */
+void APP_BleScanRetryInc(void) {
+    g2_ble_scan_retry++;
+    if(ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_scan_retry_inc, 3006u, 0x0c400000u, "[SCAN] retry=%d", g2_ble_scan_retry);
+}
+uint16_t APP_BleScanRetryGet(void) { return g2_ble_scan_retry; }            /* 0x4B2318 */
+void APP_BleReconnRetryInc(void) { audio_ble_master_connect_wait++; }       /* 0x4B238C */
+uint16_t APP_BleReconnRetryGet(void) { return audio_ble_master_connect_wait; } /* 0x4B23A0 */
+/* 0x4B23B8 */
+void APP_BleSceneRetryReset(void) {
+    if(g2_ble_scene_retry!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_scene_retry_reset, 3023u, 0x0c400000u, "[SCENE] retry reset (was %d)", g2_ble_scene_retry);
+    g2_ble_scene_retry=0u;
+}
+void APP_BleSceneRetryInc(void) { g2_ble_scene_retry++; }                 /* 0x4B2420 */
+uint16_t APP_BleSceneRetryGet(void) { return g2_ble_scene_retry; }         /* 0x4B242C */
+uint8_t ble_master_conn_id_get_4b21bc(void) { return master_ctx_bytes()[0x55u]; } /* 0x4B21BC */
+
+void _reconnDenseTimeoutEvt(void);
+
+/* 0x4B2448: dense reconnect for 120 s (fast scan). */
+void _reconnEnterDense(void) {
+    if(g2_reconn_mode!=1u && ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_enter_dense, 3034u, 0x0c400000u, "[RECONN] enter dense (from %d)", g2_reconn_mode);
+    g2_reconn_mode=1u;
+    ble_scan_duty_set_4ae0f0(0u);
+    (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
+    fw_event_loop_push_delayed(_reconnDenseTimeoutEvt,0u,RECONN_DENSE_TIMEOUT_MS);
+}
+
+/* 0x4B24D8: dense -> guard: low-duty scan (started here if not scanning), then let ADV back. */
+void _reconnEnterGuard(void) {
+    if(ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_enter_guard, 3055u, 0x0c800000u, "[RECONN] dense->guard (low duty %d/%dms)", 60, 1000);
+    g2_reconn_mode=2u;
+    (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
+    audio_ble_master_cancel_retry();
+    uint8_t *ctx=master_ctx_bytes();
+    if(ctx[0x58u]==0u) {
+        ble_scan_duty_set_4ae0f0(1u);
+        audio_ble_master_mode_slot[0x15u]=0u;
+        ctx[0x59u]=1u;
+        ctx[0x58u]=1u;
+        AppScanStart(audio_ble_master_registration_table[6], audio_ble_master_registration_table[7], 0u);
+    }
+    (void)APP_BleAdvUnsuppress(BLE_ADV_SUPPRESS_SCAN_WINDOW);
+    (void)APP_BleAdvRecover();
+}
+
+/* 0x4B2598: leave the reconnect mode (logged only if it was active) and end any storm. */
+void _reconnStop(const char *by) {
+    uint8_t was=g2_reconn_mode!=0u ? 1u : 0u;
+    g2_reconn_mode=0u;
+    (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
+    if(was!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_reconn_stop, 3092u, 0x0c400000u, "[RECONN] stop -> idle (%s)", by);
+    ble_storm_exit_4ad4a8(by);
+}
+
+void APP_BleScanRestoreAdvIfNeeded(void);
+
+/* 0x4B2618: in guard mode with no link, open or opening: restart the guard scan; else restore ADV. */
+void ble_reconn_guard_or_restore_4b2618(void) {
+    if(g2_reconn_mode==2u &&
+       (uint8_t)(master_ctx_bytes()[0x55u] | audio_ble_master_open_connection)==0u &&
+       audio_ble_ring_link_state!=1u && audio_ble_ring_link_state!=5u)
+        _reconnEnterGuard();
+    else
+        APP_BleScanRestoreAdvIfNeeded();
+}
+
+/* 0x4B2664: dense window over: post 0xc1 (param 0xfe) to the master handler; re-arm 1 s if no buffer. */
+void _reconnDenseTimeoutEvt(void) {
+    if(audio_ble_master_context!=NULL) {
+        g2_even_master_msg_t *msg=(g2_even_master_msg_t *)WsfMsgAlloc(12u);
+        if(msg!=NULL) {
+            msg->event=EVEN_MASTER_RECONN_DENSE_TIMEOUT_EVT;
+            msg->param=0xfeu;
+            WsfMsgSend(audio_ble_master_context->handler_id,msg);
+            return;
+        }
+    }
+    if(ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(2u, fn_dense_timeout, 3127u, 0x08000000u, "[RECONN] dense timeout msg alloc failed, re-arm 1s");
+    (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
+    fw_event_loop_push_delayed(_reconnDenseTimeoutEvt,0u,1000u);
+}
+
+/* 0x4B28B4: with no phone link and the central idle (not scanning outside guard, nothing opening),
+ * lift the scan_window ADV suppress and recover ADV. */
+void APP_BleScanRestoreAdvIfNeeded(void) {
+    if(audio_ble_profile_get_connection_state()!=0u) return;
+    uint8_t *ctx=master_ctx_bytes();
+    if((ctx[0x58u]!=0u && g2_reconn_mode!=2u) || audio_ble_master_open_connection!=0u ||
+       audio_ble_ring_link_state==1u || audio_ble_ring_link_state==5u) {
+        MASTER_LOG(4u, fn_restore_adv, 3246u, 0x10800000u, "[LE] restore skip (central busy: scan=%d, link=%s)",
+                   ctx[0x58u], _ringLinkStateName(audio_ble_ring_link_state));
+        return;
+    }
+    (void)APP_BleAdvUnsuppress(BLE_ADV_SUPPRESS_SCAN_WINDOW);
+    if(ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_restore_adv, 3250u, 0x0c000000u, "[LE] scan->adv restore");
+    (void)APP_BleAdvRecover();
+}
 #endif

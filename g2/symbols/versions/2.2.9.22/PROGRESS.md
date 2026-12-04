@@ -1366,3 +1366,25 @@ R1 in app_ble_peripheral_a12.c (922 block), read against stock per function:
 APP_BleSlaveAdvStartEvent 922 0x473ea4: body unchanged, line 0x2c2 -> 0x493 now gated (was missing).
 Build ck ok; ident ck 25 SAME as the 17:11 baseline; sim ck DFU_SAME, HCI 924, adv 1, display 2, faults 0; bin = link.
 Note: display_ble_slave_advertising_restart.c also tests audio_log_level() (same wider finding as 17:11; not changed).
+
+## 17:30 CST: retry rework R2: reconnect unit leaves (no callers yet) + appMasterCfg_t in RAM for 922
+app_ble_central_events.c (922 block), each read against stock:
+- 0x4ae0f0 ble_scan_duty_set_4ae0f0(low): appMasterCfg interval/window 1600/96 (low duty) or 160/128 (dense).
+- 0x4b2254 APP_BleScanRetryReset (2999), 0x4b22b8 APP_BleScanRetryInc (3006, inc then log), 0x4b2318 get
+  (cell 0x20077268); 0x4b238c/0x4b23a0 reconnect retry inc/get (C audio_ble_master_connect_wait = 922 0x2007726a);
+  0x4b23b8 APP_BleSceneRetryReset (3023), 0x4b2420/0x4b242c scene inc/get (cell 0x2007726c); 0x4b21bc conn-id getter.
+- Reconnect mode cell 0x20077307 (0 idle, 1 dense, 2 guard):
+  0x4b2448 _reconnEnterDense (3034 unless already dense; duty dense; dense timeout 120 s);
+  0x4b24d8 _reconnEnterGuard (3055, 0x0c800000 args 60/1000; mode 2; cancel retry work; if not scanning: low duty,
+  conn cfg +0x15=0, ctx +0x59=1, +0x58=1, AppScanStart(cfg[6], cfg[7], 0); then ADV unsuppress scan_window + APP_BleAdvRecover);
+  0x4b2598 _reconnStop(by) (3092 only if a mode was active; then ble_storm_exit_4ad4a8(by));
+  0x4b2618 guard-or-restore; 0x4b2664 _reconnDenseTimeoutEvt (event 0xc1 param 0xfe; alloc fail/no ctx: log 3127, re-arm 1 s);
+  0x4b28b4 APP_BleScanRestoreAdvIfNeeded (skip log 3246 is not storm-gated; restore log 3250; unsuppress + recover).
+- Not yet: 0x4b26f8 (ring MAC from 0x48662c -> target "EVEN R1"), 0x4b2774/0x4b2800/0x4b285c (0xc1/0xc0 posts,
+  30 s timer), getter 0x20077301. They go with R3/R4 where their callers are.
+- appMasterCfg_t: 922 keeps it in .data (0x200003e0, written by the duty setter), so for 922 the table is a
+  non-const initialized array (elf: D 0x20002b08); earlier versions keep the ROM record. The 922 init bytes are
+  assumed unchanged {a0 00 80 00 10 27 00 01}: the IAR-packed .data image is not byte-searchable, and the dense
+  values 160/128 written by 0x4ae0f0 match.
+- R1/R2 functions are not referenced yet, so --gc-sections drops them from the 922 image until R3/R4 wire them.
+Build cl ok; ident cl 25 SAME; sim cl DFU_SAME, HCI 924, adv 1, display 2, faults 0; bin = link.
