@@ -315,6 +315,66 @@ static const float fuel_gauge_term_current = 0.0096f;        /* ROM 0x78f320, am
             (void)compress_log_output(((uint32_t)(level) << 26) | (1u << 22), (compact), (compact), (value)); \
     } while (0)
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t osKernelGetTickCount(void); /* 2.2.7.14 0x4493dc */
+extern void *aeabi_memset_43c0e4(void *dst, uint32_t len, int32_t value); /* 2.2.7.14 0x43c0e4 */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+
+/* 2.2.7.14 I2C error window (RAM 0x2007448c, 20 bytes): the first backend
+ * read/write failure traces 0x305 {1, 1, reg, err, 1} at once; later ones
+ * are counted and keep the last reg/err. DEV_CheckBatInfo closes the window
+ * after 600 s, tracing {1, 1, reg, err, count} when more than one failed. */
+static struct {
+    uint8_t armed;
+    uint32_t start;
+    uint32_t reg;
+    uint32_t err;
+    uint32_t count;
+} npmx_i2c_error_window;
+
+/* 2.2.7.14 0x515c66 (added). */
+static void npmx_i2c_error_trace_515c66(uint32_t reg, uint32_t err)
+{
+    uint32_t now = osKernelGetTickCount();
+    if (npmx_i2c_error_window.armed == 0u) {
+        npmx_i2c_error_window.armed = 1u;
+        npmx_i2c_error_window.start = now;
+        npmx_i2c_error_window.reg = reg;
+        npmx_i2c_error_window.err = err;
+        npmx_i2c_error_window.count = 1u;
+        uint32_t trace[5] = { 1u, 1u, 0u, 0u, 1u }; /* 2.2.7.14 ROM 0x789850 */
+        trace[2] = reg;
+        trace[3] = err;
+        audio_uart_ring_wear_persist_48eb32(0x305u, 5u, trace);
+        return;
+    }
+    if (npmx_i2c_error_window.count != 0xffffffffu)
+        npmx_i2c_error_window.count++;
+    npmx_i2c_error_window.reg = reg;
+    npmx_i2c_error_window.err = err;
+}
+
+/* 2.2.7.14 0x515cc2 (added), called from DEV_CheckBatInfo 0x4caf38. */
+void npmx_i2c_error_window_flush_515cc2(void)
+{
+    if (npmx_i2c_error_window.armed == 0u)
+        return;
+    if (osKernelGetTickCount() - npmx_i2c_error_window.start < 600000u)
+        return;
+    if (npmx_i2c_error_window.count >= 2u) {
+        uint32_t trace[5] = { 1u, 1u, 0u, 0u, 0u }; /* 2.2.7.14 ROM 0x789864 */
+        trace[2] = npmx_i2c_error_window.reg;
+        trace[3] = npmx_i2c_error_window.err;
+        trace[4] = npmx_i2c_error_window.count;
+        audio_uart_ring_wear_persist_48eb32(0x305u, 5u, trace);
+    }
+    (void)aeabi_memset_43c0e4(&npmx_i2c_error_window, sizeof(npmx_i2c_error_window), 0);
+}
+#define NPMX_I2C_TRACE(reg, err) npmx_i2c_error_trace_515c66((reg), (err))
+#else
+#define NPMX_I2C_TRACE(reg, err) ((void)0)
+#endif
+
 /* npmx backend read callback: two-byte big-endian register address, then a
  * repeated-start read of len bytes. */
 uint32_t npmx_backend_i2c_read_511002(void *p_context, uint32_t register_address,
@@ -326,7 +386,8 @@ uint32_t npmx_backend_i2c_read_511002(void *p_context, uint32_t register_address
     uint32_t status = hal_i2c_transfer_full(G2_NPM1300_I2C_BUS, G2_NPM1300_I2C_ADDR, addr, 2u, p_data, len);
     if (status == 0u)
         return NPMX_SUCCESS;
-    NPMX_LOG1(1u, fn_i2c_read, 0xf1u, s_i2c_read, c_i2c_read, status);
+    NPMX_LOG1(1u, fn_i2c_read, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0xf1u), s_i2c_read, c_i2c_read, status);
+    NPMX_I2C_TRACE(register_address, status); /* 2.2.7.14 0x515d46 */
     return NPMX_ERROR_IO;
 }
 
@@ -340,7 +401,8 @@ uint32_t npmx_backend_i2c_write_511084(void *p_context, uint32_t register_addres
     uint32_t status = hal_i2c_transfer_joined(G2_NPM1300_I2C_BUS, G2_NPM1300_I2C_ADDR, addr, 2u, p_data, len);
     if (status == 0u)
         return NPMX_SUCCESS;
-    NPMX_LOG1(1u, fn_i2c_write, 0x130u, s_i2c_write, c_i2c_write, status);
+    NPMX_LOG1(1u, fn_i2c_write, G2_FW_SINCE(2, 2, 7, 14, 0x187u, 0x130u), s_i2c_write, c_i2c_write, status);
+    NPMX_I2C_TRACE(register_address, status); /* 2.2.7.14 0x515dd8 */
     return NPMX_ERROR_IO;
 }
 

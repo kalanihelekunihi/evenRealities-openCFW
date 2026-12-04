@@ -140,6 +140,14 @@ extern int32_t SVC_NvdbWriteSysData(uint8_t data_index, const void *value);
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t audio_uart_case_status(void);              /* 2.2.7.14 0x4ae8ac */
+extern void npmx_i2c_error_window_flush_515cc2(void);      /* 2.2.7.14 0x515cc2 */
+extern void box_uart_error_window_flush_53f896(void);      /* 2.2.7.14 0x53f896 */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+static uint8_t dev_batinfo_trace_discharging; /* 2.2.7.14 RAM 0x2007585d */
+static uint32_t dev_batinfo_trace_ticks;      /* 2.2.7.14 RAM 0x20074d24 */
+#endif
 
 void device_mgr_fn_004c64c8(void *argument);
 void device_mgr_fn_004c6510(const g2_dev_msg_t *msg);
@@ -372,14 +380,18 @@ void device_mgr_fn_004c67dc(void)
 }
 
 /* DEV_CheckBatInfo: service the charger/gauge, notify level changes and log
- * the telemetry every 10 s. */
+ * the telemetry every 10 s.
+ * 2.2.7.14 0x4cae14: also traces the telemetry as 0x106 {soc, mV, mA, T,
+ * charge status, case flags} every 300 ticks while discharging (1800 while
+ * charging; a change restarts the count), then closes the nPM1300 I2C and box
+ * UART error windows. */
 void device_mgr_fn_004c6810(void)
 {
     const uint8_t *board = audio_ble_hci_radio_mode_state_50938e(0u);
     if (*board == BOARD_CHARGER_NPM1300) {
         uint32_t err = npmx_interrupt_handler_510fe2(&g2_npmx_instance);
         if (err != NPMX_SUCCESS) {
-            LOG_EXT(1u, fn_bat_info, 0x195u, npmx_fail, err);
+            LOG_EXT(1u, fn_bat_info, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x195u), npmx_fail, err);
             if (LOG_ON())
                 (void)compress_log_output(0x04400000u, npmx_fail_short, npmx_fail_short, err);
         }
@@ -390,10 +402,40 @@ void device_mgr_fn_004c6810(void)
     }
     if (productModeGet() != 1u)
         CHG_OnBatteryLevelChanged();
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    {
+        uint8_t discharging = g2_charger_telemetry.current_ma < 0 ? 1u : 0u;
+        uint32_t period = discharging != 0u ? 300u : 1800u;
+        if (discharging != dev_batinfo_trace_discharging) {
+            dev_batinfo_trace_discharging = discharging;
+            dev_batinfo_trace_ticks = 0u;
+        } else if (dev_batinfo_trace_ticks != 0xffffffffu) {
+            dev_batinfo_trace_ticks++;
+        }
+        if (dev_batinfo_trace_ticks >= period) {
+            uint32_t flags = 0u;
+            if (box_detect_local_case_status_4ac75a() != 0u)
+                flags |= 1u;
+            if (audio_uart_case_status() != 0u)
+                flags |= 2u;
+            uint32_t trace[6];
+            trace[0] = (uint32_t)g2_charger_telemetry.soc;
+            trace[1] = (uint32_t)g2_charger_telemetry.voltage_mv;
+            trace[2] = (uint32_t)g2_charger_telemetry.current_ma;
+            trace[3] = (uint32_t)g2_charger_telemetry.temperature;
+            trace[4] = g2_charger_telemetry.charge_status;
+            trace[5] = flags;
+            audio_uart_ring_wear_persist_48eb32(0x106u, 6u, trace);
+            dev_batinfo_trace_ticks = 0u;
+        }
+    }
+    npmx_i2c_error_window_flush_515cc2();
+    box_uart_error_window_flush_53f896();
+#endif
     g2_dev_batinfo_log_ticks++;
     if (g2_dev_batinfo_log_ticks >= 10u) {
         g2_dev_batinfo_log_ticks = 0u;
-        LOG_EXT(3u, fn_bat_info, 0x1abu, bat_info, g2_charger_telemetry.soc,
+        LOG_EXT(3u, fn_bat_info, G2_FW_SINCE(2, 2, 7, 14, 0x1d4u, 0x1abu), bat_info, g2_charger_telemetry.soc,
                 g2_charger_telemetry.voltage_mv, g2_charger_telemetry.current_ma,
                 g2_charger_telemetry.temperature);
         if (LOG_ON())

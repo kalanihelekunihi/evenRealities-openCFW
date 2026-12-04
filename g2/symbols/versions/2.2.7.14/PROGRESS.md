@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 23:33 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 23:41 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 172 |
-| changed-todo | 59 |
-| changed-noC | 21 |
+| changed-done | 177 |
+| changed-todo | 55 |
+| changed-noC | 20 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 39 |
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 58 of 103 are uncovered (11,076 bytes).
+Added spans: 56 of 103 are uncovered (10,714 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -125,6 +125,13 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - **ALS read status** (static check against the stock listing): opt3007_register_read 0x518c70 now stores through a pointer and returns the I2C status; the value-only form is the added wrapper 0x518ca8 (field helpers, production test). DRV_ALSReadData 0x4affb2 returns the status; Start 0x4b0214 logs "ALS start read i2c error" (line 0x216), Polling 0x4b04b0 traces once per kind via the added `als_trace_error_once_4af8a8` (0x60405 {2}, mask RAM 0x200757f4, cleared by Open 0x4b0050 / Close 0x4b0164). All ALS log lines versioned. functions.tsv: Adjust is 0x4b0374, Handler 0x4b0690, Polling 0x4b04b0 (476), ReadData 158 bytes; bogus spans 0x4b0036/0x4b0374 dropped.
 - **Touch driver traces**: Save/ReadProximityBaseline, Write/ReadGestureCfg emit 0x30105 {1, kind 1..4, ret, count, 0} through the added rate window 0x5602d0 / tracer 0x5606f4 (RAM 0x200747f8, period 60); log lines versioned. ReadGestureCfg is 164 bytes.
 - **GX8002 requests**: a failure on the third attempt traces 0x50405 {3,0,0,0,cmd,status,0,0} (added 0x580ea8 window, 0x581a74 tracer, RAM 0x200748b8) in ReadVersion, SwitchBFMode, SwitchWakeupMode, QueryMicState, SetMicGain, DMICCtrl, I2SOutputCtrl, MicDelay1Bit, GetVoiceEvent (cmd 0xffff); all their log lines versioned.
+- 2.2.6.10 objects SAME for every touched unit.
+
+## Done (23:41 CST)
+- **Gesture slider error**: after the SLIDER_EVENT_ERROR reset and version read, 0x5079f0 traces 0x30105 {3,0,0,0,0} (template ROM 0x78b63c); log lines versioned.
+- **Box UART errors**: added 60000-tick error window (`box_uart_error_trace_53f844`, flush 0x53f896, tracepoint 0x805, RAM 0x20075840/0x20074bc8/0x20074bcc); DEV_BoxRevcMsgProcess 0x53fb0c traces stop/clear/unpack/send/tx-flush/start failures; log lines versioned.
+- **npmx I2C errors**: added 600000-tick window (`npmx_i2c_error_trace_515c66`, flush 0x515cc2, tracepoint 0x305 from ROM 0x789850/0x789864); i2c_read 0x515d46 and i2c_write 0x515dd8 trace failures; log lines versioned.
+- **DEV_CheckBatInfo 0x4cae14**: 0x106 battery trace every 300 ticks while discharging / 1800 while charging (count resets on a state change), then flushes the npmx and box windows; log lines versioned.
 - 2.2.6.10 objects SAME for every touched unit.
 
 ## Next (rest, biggest first)

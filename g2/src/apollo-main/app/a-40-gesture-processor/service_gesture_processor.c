@@ -77,6 +77,9 @@ extern int32_t cy8c4046fni_read_version_55b6dc(uint32_t *version); /* cmd 1 */
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+#endif
 
 static const char module_tag[] = "touch.ges"; /* ROM 0x78bf24 */
 static const char source_file[] =
@@ -179,7 +182,8 @@ static void post_input(uint32_t event, uint8_t a, uint8_t b)
     audio_uart_ring_touch_event_4c5916((uint16_t)input_local_source_4c5874(), event, a, b);
 }
 
-/* Stock process_gesture_data. */
+/* Stock process_gesture_data (2.2.7.14 0x5079f0: log lines move, and the
+ * SLIDER_EVENT_ERROR reset is traced as 0x30105 {3, 0, 0, 0, 0}). */
 void gesture_touch_event_process_502ef4(void)
 {
     uint8_t report[REPORT_SIZE];
@@ -201,7 +205,7 @@ void gesture_touch_event_process_502ef4(void)
 
     if (LOG_EXT_ON()) {
         const char *names = gesture_slider_mask_string_502dc2(slider);
-        audio_log_extended(3u, module_tag, source_file, process_fn, 0x70u, data_format, prox, bsln,
+        audio_log_extended(3u, module_tag, source_file, process_fn, G2_FW_SINCE(2, 2, 7, 14, 0x71u, 0x70u), data_format, prox, bsln,
                            kv_bsln, raw, diff, diffx, speed, slider, names);
     }
     if (LOG_CMP_ON()) {
@@ -212,7 +216,7 @@ void gesture_touch_event_process_502ef4(void)
 
     if (prox != 0u) {
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, process_fn, 0x74u, prox_format,
+            audio_log_extended(3u, module_tag, source_file, process_fn, G2_FW_SINCE(2, 2, 7, 14, 0x75u, 0x74u), prox_format,
                                gesture_prox_name_502db6(prox), prox);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c800000u, prox_format_short, prox_format_short,
@@ -230,7 +234,7 @@ void gesture_touch_event_process_502ef4(void)
 
     if (LOG_EXT_ON()) {
         const char *names = gesture_slider_mask_string_502dc2(slider);
-        audio_log_extended(4u, module_tag, source_file, process_fn, 0x82u, slider_format, slider,
+        audio_log_extended(4u, module_tag, source_file, process_fn, G2_FW_SINCE(2, 2, 7, 14, 0x83u, 0x82u), slider_format, slider,
                            names, diffx, speed);
     }
     if (LOG_CMP_ON()) {
@@ -242,12 +246,18 @@ void gesture_touch_event_process_502ef4(void)
     if (slider & SLIDER_ERROR) {
         uint32_t version;
         if (LOG_EXT_ON())
-            audio_log_extended(1u, module_tag, source_file, process_fn, 0x85u, error_reset);
+            audio_log_extended(1u, module_tag, source_file, process_fn, G2_FW_SINCE(2, 2, 7, 14, 0x86u, 0x85u), error_reset);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x04000000u, error_reset_short, error_reset_short);
         cy8c4046fni_reset_55b64a();
         version = 0u;
         (void)cy8c4046fni_read_version_55b6dc(&version);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        {
+            uint32_t trace[5] = { 3u, 0u, 0u, 0u, 0u }; /* 2.2.7.14 ROM 0x78b63c */
+            audio_uart_ring_wear_persist_48eb32(0x30105u, 5u, trace);
+        }
+#endif
         return;
     }
 

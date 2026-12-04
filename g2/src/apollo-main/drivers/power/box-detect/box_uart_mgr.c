@@ -84,6 +84,52 @@ static const char c_pt[] = "[box_uart_mgr]pt cmd execute err:%d\n"; /* ROM 0x747
 
 static const g2_box_uart_msg_t box_msg_template = {0u, 0u, NULL}; /* ROM 0x78d10c */
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t osKernelGetTickCount(void); /* 2.2.7.14 0x4493dc */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+
+/* 2.2.7.14: box UART failures in DEV_BoxRevcMsgProcess open a 60 s window.
+ * The first failure is traced at once (0x805 {1, 1, 0}); later ones are only
+ * counted, and DEV_CheckBatInfo closes the window, tracing the count
+ * (0x805 {1, count, 0}) when more than one failure happened. */
+static uint8_t box_uart_error_armed;       /* 2.2.7.14 RAM 0x20075840 */
+static uint32_t box_uart_error_start_tick; /* 2.2.7.14 RAM 0x20074bc8 */
+static uint32_t box_uart_error_count;      /* 2.2.7.14 RAM 0x20074bcc */
+
+/* 2.2.7.14 0x53f844 (added). */
+static void box_uart_error_trace_53f844(void)
+{
+    if (box_uart_error_armed == 0u) {
+        box_uart_error_armed = 1u;
+        box_uart_error_start_tick = osKernelGetTickCount();
+        box_uart_error_count = 1u;
+        uint32_t trace[3] = { 1u, 1u, 0u }; /* 2.2.7.14 ROM 0x792a84 */
+        audio_uart_ring_wear_persist_48eb32(0x805u, 3u, trace);
+    } else if (box_uart_error_count != 0xffffffffu) {
+        box_uart_error_count++;
+    }
+}
+
+/* 2.2.7.14 0x53f896 (added), called from DEV_CheckBatInfo 0x4caf3c. */
+void box_uart_error_window_flush_53f896(void)
+{
+    if (box_uart_error_armed == 0u)
+        return;
+    if (osKernelGetTickCount() - box_uart_error_start_tick < 60000u)
+        return;
+    if (box_uart_error_count >= 2u) {
+        uint32_t trace[3] = { 1u, 0u, 0u }; /* 2.2.7.14 ROM 0x792a90 */
+        trace[1] = box_uart_error_count;
+        audio_uart_ring_wear_persist_48eb32(0x805u, 3u, trace);
+    }
+    box_uart_error_armed = 0u;
+    box_uart_error_count = 0u;
+}
+#define BOX_UART_TRACE() box_uart_error_trace_53f844()
+#else
+#define BOX_UART_TRACE() ((void)0)
+#endif
+
 #define BOX_UART_ERR(fn, line, plain, compact, value)                                         \
     do {                                                                                      \
         if (audio_log_flags() & 2u)                                                           \
@@ -158,11 +204,13 @@ void box_uart_init_53a09c(void) {
 }
 
 /* The UART is stopped while the frame is handled and always restarted; the
- * production-mode step only runs when the restart succeeded. */
+ * production-mode step only runs when the restart succeeded.
+ * 2.2.7.14 0x53fb0c: log lines move; stop, clear, unpack, send, tx flush and
+ * start failures also feed the error window (box_uart_error_trace_53f844). */
 void DEV_BoxRevcMsgProcess_53a0b6(const g2_box_uart_msg_t *msg) {
     if (msg == NULL || msg->length == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_process, 0x7cu, s_msg_err);
+            audio_log_extended(1u, module_tag, source_file, fn_process, G2_FW_SINCE(2, 2, 7, 14, 0x9cu, 0x7cu), s_msg_err);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, c_msg_err, c_msg_err);
         return;
@@ -180,8 +228,10 @@ void DEV_BoxRevcMsgProcess_53a0b6(const g2_box_uart_msg_t *msg) {
     err = hal_uart_stop_55e75a(BOX_UART);
     if (err == 0u) {
         uint32_t flush = uart_channel_rx_flush_55e90c(BOX_UART);
-        if (flush != 0u)
-            BOX_UART_ERR(fn_process, 0x92u, s_clear, c_clear, flush);
+        if (flush != 0u) {
+            BOX_UART_ERR(fn_process, G2_FW_SINCE(2, 2, 7, 14, 0xb3u, 0x92u), s_clear, c_clear, flush);
+            BOX_UART_TRACE();
+        }
         int32_t read = comm_read_539e92(msg, rx, &rx_len);
         if (read == 0) {
             err = pt_protocol_dispatch(rx, rx_len, rsp, &rsp_len);
@@ -191,26 +241,33 @@ void DEV_BoxRevcMsgProcess_53a0b6(const g2_box_uart_msg_t *msg) {
                 if (err == 0u) {
                     g2_recovery_disarm_healthy(); /* answered the case: healthy */
                     err = hal_uart_tx_flush_55e956(BOX_UART);
-                    if (err != 0u)
-                        BOX_UART_ERR(fn_process, 0xb1u, s_flush, c_flush, err);
+                    if (err != 0u) {
+                        BOX_UART_ERR(fn_process, G2_FW_SINCE(2, 2, 7, 14, 0xd5u, 0xb1u), s_flush, c_flush, err);
+                        BOX_UART_TRACE();
+                    }
                 } else {
-                    BOX_UART_ERR(fn_process, 0xa9u, s_send, c_send, err);
+                    BOX_UART_ERR(fn_process, G2_FW_SINCE(2, 2, 7, 14, 0xccu, 0xa9u), s_send, c_send, err);
+                    BOX_UART_TRACE();
                 }
             } else {
-                BOX_UART_ERR(fn_process, 0x9fu, s_pack, c_pack, err);
+                BOX_UART_ERR(fn_process, G2_FW_SINCE(2, 2, 7, 14, 0xc2u, 0x9fu), s_pack, c_pack, err);
             }
         } else {
-            BOX_UART_ERR(fn_process, 0x98u, s_unpack, c_unpack, read);
+            BOX_UART_ERR(fn_process, G2_FW_SINCE(2, 2, 7, 14, 0xbau, 0x98u), s_unpack, c_unpack, read);
+            BOX_UART_TRACE();
         }
     } else {
-        BOX_UART_ERR(fn_process, 0x8au, s_stop, c_stop, err);
+        BOX_UART_ERR(fn_process, G2_FW_SINCE(2, 2, 7, 14, 0xaau, 0x8au), s_stop, c_stop, err);
+        BOX_UART_TRACE();
     }
     err = hal_uart_start_55e68e(BOX_UART);
-    if (err != 0u)
-        BOX_UART_ERR(fn_process, 0xbau, s_start, c_start, err);
+    if (err != 0u) {
+        BOX_UART_ERR(fn_process, G2_FW_SINCE(2, 2, 7, 14, 0xdfu, 0xbau), s_start, c_start, err);
+        BOX_UART_TRACE();
+    }
     if (err == 0u) {
         err = pt_production_mode_orchestrate(rx, rx_len, rsp, rsp_len);
         if (err != 0u)
-            BOX_UART_ERR(fn_process, 0xc3u, s_pt, c_pt, err);
+            BOX_UART_ERR(fn_process, G2_FW_SINCE(2, 2, 7, 14, 0xe9u, 0xc3u), s_pt, c_pt, err);
     }
 }
