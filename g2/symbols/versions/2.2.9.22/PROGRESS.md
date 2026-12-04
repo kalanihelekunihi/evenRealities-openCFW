@@ -926,3 +926,19 @@ Still unwired before the sim (do not tag):
 - An earlier scripted pass wrongly applied +672 to all 13 lines. The per-site check against the ndiff caught it and fixed the six later lines before any commit. I stopped my own stale `av` ident/sim runs.
 - menu_process_pending_fifo_4639bc added (gated, not called): if the FIFO is not empty, pop 5 into a zeroed 10-byte event, log line 895 level 4 mask 0x10400000, and run the shared menu_execute_fifo_event.
 - 12:28 CST: stage M3a+M3b+M3c verified on build `aw`. ident shows 22 DIFF, the same list. Sim `aw`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+
+## 12:35 CST: kv menu read/write covered, handler citation, stage M4a loading-anim helpers (gated, not called)
+- ndiff on SVC_KvdbReadMenuConfigureValue (8.4 0x493c7c..0x4940a2 against 922 0x49fdf0..0x4a0216) differs only in 0x378->0x6e8 (x2) and stride 52->72 (x2). SVC_KvdbWriteMenuConfigureValue (0x4940a2..0x49430a against 0x4a0216..0x4a047e) differs only in 0x378->0x6e8 (x3) and stride 52->72 (x2). M3a covers both, so these are citation comments only. The earlier note "922 size 600" was a tracker size error; the real 922 read size is 0x426.
+- Menu_common_data_handler: added a 2.2.9.22 0x463e04 citation line.
+- M4a, in menu_page.c:
+  - New cells: g2_menu_view_flag_922 (0x20077391, byte), g2_menu_view_mode_922 (0x20076a04, word), g2_menu_loading_anim_922 (0x200769fc), g2_menu_loading_anim_busy_922 (0x20077395).
+  - menu_loading_anim_ready_cb_466970: destroy(anim, 0) under the busy guard.
+  - menu_loading_anim_stop_4669a0: destroy(anim, image valid ? 1 : 0).
+  - menu_sub_state_loading_466e1a: flag && mode==1 && sub_state_get(aux,0)->loading==1. I checked its object code against stock.
+- NEXT (mapped, not ported): menu_render_sub_states 0x466ac4 (854 B), with its row helpers 0x4669e4 (status obj per row, 24x24 at x = [0x200769c8]-58, y = (ROM 0x7b9644 = 0x32 - 24)/2) and 0x4668ec.
+  - Callees, with C names: lv_image_create 0x4a60a8 = audio_uart_page_498668; lv_image_set_src 0x4a60c0 = audio_uart_page_498680; lv_obj_center 0x44113e = lv_obj_center_4409fa; set_style_image_opa 0x441b12 = audio_uart_page_4413ce; lv_obj_clean 0x450184 = audio_uart_page_44d878; lv_obj_get_child 0x4505ee = audio_uart_lv_child_get_44dce2; lv_label_set_text 0x4a6e6e = audio_uart_page_49942e; lv_obj_is_valid = audio_terminal_ui_object_valid_43e2ea; add_event_cb 0x4529a8 = audio_uart_page_451740; generic_animation_create/start 0x4694a4/0x4696e2 = _463c68/_463ea6.
+  - New 40-entry arrays: 0x20073470 (status objs) and 0x20073510 (status images).
+  - New 922 images: 0x79b004, 0x79d080, 0x79c0dc (switch on), 0x79c0c0 (switch off).
+  - .data anim descriptor at 0x200032e0.
+  - OPEN: the 922 meaning of 0x200769c8 (an int used as width; at 0x467fb8 it is also used for the rubber band), The C comments give 8.4/7.14 addresses, and rammap returned no votes, so this must be confirmed before porting. CONFIRMED from menu_jump_to_item_instant 0x4663c4: 0x200769bc is the menu root ('Menu page not initialized'), 0x200769e0 is item_count, and 0x200769e4 is current_index ('Already at target item'). Root-to-current spans 0x28 in 922 against 0x1c in the C layout, so 922 inserts three words; 0x200769c8 is one of them. At 0x4679fe: 0x200769cc = text width (at least 205) and 0x200769c8 = row width (text width + 84). Both are new 922 cells set by the level builder; 0x200769c4 is also read there.
+- 12:42 CST: M4a and the citations verified on build `ax`. ident shows 22 DIFF, the same list. Sim `ax`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.

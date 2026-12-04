@@ -179,6 +179,7 @@ int32_t SVC_KvdbWriteDashboardAutoCloseValue(uint32_t value) {
 /* Rebuild the menu page from the stored layout: built-in apps (type 0) take
  * icon and text from the built-in table, others get the custom icon. Copied
  * text is not NUL-terminated beyond the zeroed destination. */
+/* 2.2.9.22 0x49fdf0: same code; ndiff vs 8.4 is only the record size 0x6e8 and item stride 0x48 (M3a layout). */
 int32_t SVC_KvdbReadMenuConfigureValue(void) {
     g2_kvdb_menu_configure_t *record = &g2_kvdb_menu_configure_record;
     audio_uart_buffer_zero(record, sizeof(*record), 0u);
@@ -228,6 +229,7 @@ int32_t SVC_KvdbReadMenuConfigureValue(void) {
 /* SVC_KvdbReadMenuConfigureValue: migration slot 1 of the stock-ordered table in service_kvdb.c (ROM 0x746d20). */
 
 /* Persist the menu page layout unless the stored copy already matches it. */
+/* 2.2.9.22 0x4a0216: same code; ndiff vs 8.4 is only the record size 0x6e8 and item stride 0x48 (M3a layout). */
 int32_t SVC_KvdbWriteMenuConfigureValue(void) {
     g2_kvdb_menu_configure_t *record = &g2_kvdb_menu_configure_record;
     if (g2_menu_use_ext_items != 1 || g2_menu_ext_item_count < 1) {

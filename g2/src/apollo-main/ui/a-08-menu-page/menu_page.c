@@ -401,6 +401,7 @@ void menu_configure_value_save_to_flash_460580(void)
 }
 
 /* Menu_common_data_handler: returns 0, or 0xffffffff (-1) when a phone request is rejected. */
+/* 2.2.9.22 0x463e04: log lines +672/+678, item_count == 0 reject, 40 x 0x48 rows (stage M3c). */
 uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data, uint32_t len)
 {
     /* ROM 0x762290 / 0x74b2ac */
@@ -1209,5 +1210,55 @@ void menu_process_pending_fifo_4639bc(void)
         /* 2.2.9.22 ROM 0x765ca0 / 0x74eda4 */
         MENU_POP_AND_EXECUTE(fn_pending_fifo, 895u, event);
     }
+}
+
+/* ---- 2.2.9.22 stage M4a: sub-menu loading animation helpers (gated, not called yet) ----
+ * 0x466970 anim-ready cb, 0x4669a0 stop, 0x466e1a "current switch request loading".
+ * Callers come later: menu_render_sub_states 0x466ac4 and the Menu_ui_event_handler 0x4673ca region. */
+typedef struct {
+    void *image; /* +0x00 lv_image (generic_animation) */
+} g2_menu_generic_anim_922_t;
+extern void generic_animation_destroy_463e1c(void *anim, uint8_t delete_image);
+extern uint32_t audio_terminal_ui_object_valid_43e2ea(void *obj); /* lv_obj_is_valid */
+
+uint8_t g2_menu_view_flag_922;                  /* RAM 0x20077391 (byte; must be set for sub-state views) */
+uint32_t g2_menu_view_mode_922;                 /* RAM 0x20076a04 (word; 1 = sub-state view) */
+g2_menu_generic_anim_922_t *g2_menu_loading_anim_922; /* RAM 0x200769fc */
+uint8_t g2_menu_loading_anim_busy_922;          /* RAM 0x20077395 */
+
+/* 2.2.9.22 0x466970: lv anim-ready callback; drop the loading animation, keep its image. */
+void menu_loading_anim_ready_cb_466970(void *arg)
+{
+    (void)arg;
+    if (g2_menu_loading_anim_busy_922 == 0u && g2_menu_loading_anim_922 != NULL) {
+        g2_menu_loading_anim_busy_922 = 1u;
+        generic_animation_destroy_463e1c(g2_menu_loading_anim_922, 0u);
+        g2_menu_loading_anim_922 = NULL;
+        g2_menu_loading_anim_busy_922 = 0u;
+    }
+}
+
+/* 2.2.9.22 0x4669a0: stop the loading animation, deleting its image while it is still valid. */
+void menu_loading_anim_stop_4669a0(void)
+{
+    if (g2_menu_loading_anim_922 != NULL) {
+        uint8_t delete_image;
+        g2_menu_loading_anim_busy_922 = 1u;
+        delete_image = (g2_menu_loading_anim_922->image != NULL &&
+                        audio_terminal_ui_object_valid_43e2ea(g2_menu_loading_anim_922->image) != 0u) ? 1u : 0u;
+        generic_animation_destroy_463e1c(g2_menu_loading_anim_922, delete_image);
+        g2_menu_loading_anim_922 = NULL;
+        g2_menu_loading_anim_busy_922 = 0u;
+    }
+}
+
+/* 2.2.9.22 0x466e1a: 1 when the sub-state view is up and its switch request is in flight. */
+uint8_t menu_sub_state_loading_466e1a(void)
+{
+    const g2_menu_sub_state_922_t *st;
+    if (g2_menu_view_flag_922 == 0u || g2_menu_view_mode_922 != 1u)
+        return 0u;
+    st = menu_sub_state_get_462dd2((const g2_menu_node_922_t *)(uintptr_t)g2_menu_sub_state_aux_922, 0u);
+    return (st != NULL && st->loading == 1u) ? 1u : 0u;
 }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
