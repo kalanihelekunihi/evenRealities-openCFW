@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 22:45 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 22:56 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 108 |
-| changed-todo | 115 |
-| changed-noC | 29 |
+| changed-done | 121 |
+| changed-todo | 105 |
+| changed-noC | 26 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 39 |
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 70 of 108 are uncovered (12,228 bytes).
+Added spans: 68 of 107 are uncovered (11,830 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -88,6 +88,15 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - **Log lines**: thread_audio.c 252→254 (row 0x541fe6), service_gesture_processor.c 0x25→0x26 (0x507854), box_uart_mgr.c comm_read 0x1a/0x40→0x3a/0x60 (0x53f8ea).
 - **Box detect case state** (2.2.7.14 local record RAM 0x200751bc): new tracepoint `box_detect_trace_case_state_4adbdc` (event 0x208, 7 words); set_in_case 0x4add10 and set_lid_open 0x4ae4f8 now store/check/trace only on change; set_soc/set_charging are replaced by the combined `box_detect_set_case_info_4ae490` (trace only when charging or lid changed), called from get_battery_status 0x575184 (a 6-byte frame keeps the current lid; log lines 0x418/0x41f→0x413/0x41a); BoxDetect_ReceiveCaseInfoFromPeer traces when the peer in-case byte changes (call 0x4ae7ee; log lines 0x267/0x26c/0x29e→0x299/0x29e/0x2d1). 2.2.6.10 objects SAME.
 - functions.tsv: box_detect_get_soc is 0x4ae4e8 (0x4ae3e2 is BoxDetect_GetForceOutBox); case_soc/case_charge are not removed (0x4ae884/0x4ae894, same bodies; span dropped from added.tsv).
+
+## Done (22:56 CST)
+- even_ai_common_timer_mgr_process_timeout: both retry timers use even_ai_action7_timeout_ms (0x4e78a8); log line 0x55→0x5a.
+- IMU_AIDStateUpdate log lines 0x39c/0x39e→0x3b3/0x3b5 (rest is register allocation).
+- jbd4010 failure tracepoint 0x20305 {kind,0,0,0,0}: PartialReflash (kind 3, line 0x1cc→0x1cd), read_chipId (kind 4, lines 0x256/0x259→0x258/0x25c), read_dieId (kind 5, lines 0x268/0x26e→0x26b/0x272).
+- UART sync errors: UART0_IRQHandler counts overrun (bit 10, new counter); new uart_sync_error_stats_trace 0x58a1ac (tracepoint 0x705 per moved counter) called by uart_thread_handler after each wait; log line 0x9f→0xa3.
+- Citations: AppDiscProcAttMsg 0x537f18, appDiscPairCmpl 0x537768 (stride only). reviewed.tsv: ui_onboarding_menu_create, central_cancel_connect_retry_work, am_util_stdio_snprintf, ft_lv_fs_stream_close.
+- functions.tsv: SendDataToBothExt starts at 0x46536e (0x465444 is mid-body); span dropped from added.tsv.
+- Found: the 2.2.7.14 tracepoint 0x705 also fires on sync-module allocation failure (SendDataToBothExt and siblings, CommonEventDataPacket); port with the Send* rows.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

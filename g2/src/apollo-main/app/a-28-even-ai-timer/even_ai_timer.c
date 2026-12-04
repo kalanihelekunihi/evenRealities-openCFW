@@ -70,7 +70,13 @@ static const char hb_timeout_short[] =
 
 enum { TIMER_RUNNING = 1u, TIMER_EXPIRED = 2u };
 enum { EVEN_AI_SYNC_APP = 7u, EVEN_AI_CTRL_LEN = 3u, EVEN_AI_SYNC_EVENT = 5u };
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 row 0x4e79ac: both retries call 0x4e78a8 (10 s when ready state +9 is 1). */
+extern uint32_t even_ai_action7_timeout_ms(void);
+#define EVEN_AI_RETRY_MS even_ai_action7_timeout_ms()
+#else
 #define EVEN_AI_RETRY_MS 3000u
+#endif
 
 void even_ai_common_timer_mgr_deinit(void) {
     g2_even_ai_timer_t *t = COMMON_TIMER;
@@ -97,7 +103,7 @@ void even_ai_common_timer_mgr_process_timeout(void) {
 
     if (COMMON_TIMER->state != TIMER_EXPIRED)
         return;
-    TIMER_LOG(3u, common_timeout_fn, 0x55u, common_timeout_msg, 0x0c000000u, common_timeout_short);
+    TIMER_LOG(3u, common_timeout_fn, G2_FW_SINCE(2, 2, 7, 14, 0x5au, 0x55u), common_timeout_msg, 0x0c000000u, common_timeout_short);
     audio_even_ai_common_timer_stop_4e2e86();
 
     const uint8_t *ready = audio_even_ai_ready_state_2006f138;

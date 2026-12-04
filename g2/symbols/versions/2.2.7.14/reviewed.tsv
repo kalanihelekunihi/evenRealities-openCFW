@@ -16,3 +16,7 @@ new_address	name	verdict
 0x004BEEC8	appNumConns	stride 0x30->0x44 only; generated Cordio app_main.c gets it from the generated app_main.h (sources.json appConnCb_t g2Tail)
 0x004BF232	AppConnIsOpen	stride 0x30->0x44 only; generated Cordio app_main.c gets it from the generated app_main.h (sources.json appConnCb_t g2Tail)
 0x00559D46	teleprompt_ui_event_name	event count 19->17; ported with the UI FSM tables (difft v22714-r, teleprompt_ui event_name)
+0x004AD3F8	ui_onboarding_menu_create	same code: only RAM/ROM literal addresses differ (fdiff checked)
+0x004A3310	central_cancel_connect_retry_work_004a17f4	same code: RAM flag 0x20074f87->0x2007582f and the callback address formation (addw -> ldr.w pool); tsv size includes the pool
+0x00473BAE	am_util_stdio_snprintf	same code: vendored AmbiqSuite; only the trailing words in the tsv size differ
+0x0056CAC6	ft_lv_fs_stream_close	same code: vendored lvgl freetype; only the trailing words in the tsv size differ

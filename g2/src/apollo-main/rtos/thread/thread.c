@@ -4,6 +4,7 @@
  * an infinite event loop require separate execution qualification. */
 #include <stdint.h>
 #include <stddef.h>
+#include "g2_fw_version.h"
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -56,6 +57,9 @@ static void failure_log(uint32_t line,const char *long_message,const char *short
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         compressed_log_output(0x04000000u,short_message,short_message);
 }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void uart_sync_error_stats_trace_58a1ac(void); /* 2.2.7.14 0x58a1ac */
+#endif
 void uart_thread_handler(void *argument)
 {
     (void)argument;
@@ -74,13 +78,16 @@ void uart_thread_handler(void *argument)
     (void)audio_uart_service_prepare8();audio_uart_service_prepare9(1u);
     for (;;) {
         uint32_t bits=audio_event_wait(g2_uart_thread_event,7u,2u,UINT32_MAX);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        uart_sync_error_stats_trace_58a1ac(); /* 2.2.7.14 row 0x547442, call 0x547616 */
+#endif
         if (bits&1u) {
             audio_uart_event_clear(g2_uart_thread_event,1u);
             if (audio_uart_command_pending()==1u && g2_uart_command[0]==1u) {
                 g2_uart_command[0]=0;
                 (void)audio_uart_transport_receive(g2_uart_thread_transport,g2_uart_command+1u,10u,0u);
                 if (audio_log_flags()&2u)
-                    audio_log_extended(3,g2_uart_log_module,g2_uart_log_file,g2_uart_log_function,0x9fu,g2_uart_command_log,g2_uart_command+1u);
+                    audio_log_extended(3,g2_uart_log_module,g2_uart_log_file,g2_uart_log_function,G2_FW_SINCE(2, 2, 7, 14, 0xa3u, 0x9fu),g2_uart_command_log,g2_uart_command+1u);
                 if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
                     compressed_log_output(0x0c400000u,g2_uart_command_log_short,g2_uart_command_log_short,g2_uart_command+1u);
                 continue;

@@ -1179,7 +1179,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00464C36	132	0x00464FFA	132	changed-const	1.0	RequestDisplayStop	g2-sync-interface-api	Strong	consts 127->130
 0x00464CBA	98	0x0046507E	98	changed-const	1.0	RequestDisplayExit	g2-sync-interface-api	Strong	consts 133->136
 0x00464D1C	602	0x004650E0	654	changed	0.966	SendDataToBoth	g2-sync-interface-api	Strong	
-0x00464F76	566	0x00465444	472	changed	0.723	SendDataToBothExt	g2-sync-interface-api	Strong	
+0x00464F76	566	0x0046536E	686	changed		SendDataToBothExt	g2-sync-interface-api	Strong	pairing fix: entry is 0x46536e (prologue stmdb r3-r9,lr; 18 callers incl. even_ai_common_timer_mgr_process_timeout); 0x465444 is mid-body
 0x004651E0	636	0x0046561C	736	changed	0.913	SendDataToPeer	g2-sync-interface-api	Strong	
 0x00465480	662	0x004658FC	764	changed	0.908	SendDataToPeerExt	g2-sync-interface-api	Strong	
 0x00465748	962	0x00465BF8	1032	changed	0.916	SendInputEventToPeers	g2-sync-interface-api	Strong	

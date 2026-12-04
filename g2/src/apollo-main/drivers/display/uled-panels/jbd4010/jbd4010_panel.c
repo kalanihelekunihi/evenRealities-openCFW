@@ -29,6 +29,20 @@ extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14: driver failures emit tracepoint 0x20305 with five words, the
+ * first naming the failure (3 partial reflash, 4 chip id, 5 die id; the
+ * stock copies them from ROM 0x7872d0/0x7872e4/0x7872f8). */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 0x475012 */
+#define JBD4010_TRACE_ERROR 0x20305u
+static void jbd4010_trace_error(uint32_t kind)
+{
+    const uint32_t trace[5] = { kind, 0u, 0u, 0u, 0u };
+
+    audio_uart_ring_wear_persist_48eb32(JBD4010_TRACE_ERROR, 5u, trace);
+}
+#endif
+
 #define JBD_CMD_COMMIT     0x97u
 #define JBD_CMD_WRITE_DATA 0x62u
 #define JBD_CMD_DIE_ID     0x81u
@@ -129,9 +143,12 @@ uint32_t am_devices_jbd4010_QSPI_PartialReflash(int32_t x_off, int32_t y_off, in
         return 0u;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module_tag, source_file, reflash_fn, 0x1ccu, reflash_fail);
+        audio_log_extended(1u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 2, 7, 14, 0x1cdu, 0x1ccu), reflash_fail);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x04000000u, reflash_fail_short, reflash_fail_short);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    jbd4010_trace_error(3u); /* 2.2.7.14 row 0x598f50 */
+#endif
     g2_delay_ms_4910f4(1u);
     return 1u;
 }
@@ -146,13 +163,16 @@ uint32_t am_devices_mspi_jbd4010_read_dieId(uint8_t *out)
     status = jbd4010_read_die_response(JBD_CMD_DIE_ID, id, sizeof id, JBD_DIE_ID_ADDR);
     if (status != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, die_fn, 0x268u, die_fail, status);
+            audio_log_extended(2u, module_tag, source_file, die_fn, G2_FW_SINCE(2, 2, 7, 14, 0x26bu, 0x268u), die_fail, status);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08400000u, die_fail_short, die_fail_short, status);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        jbd4010_trace_error(5u); /* 2.2.7.14 row 0x599358 */
+#endif
         return UINT32_MAX;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, die_fn, 0x26eu, die_ok,
+        audio_log_extended(3u, module_tag, source_file, die_fn, G2_FW_SINCE(2, 2, 7, 14, 0x272u, 0x26eu), die_ok,
                            id[0], id[1], id[2], id[3], id[4], id[5],
                            id[6], id[7], id[8], id[9], id[10], id[11]);
     /* Stock builds the compact-log argument field from id[10], not from the

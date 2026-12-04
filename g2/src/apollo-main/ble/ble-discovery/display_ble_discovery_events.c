@@ -82,6 +82,7 @@ void audio_ble_discovery_complete_532174(const uint8_t *message) {
     if(row[12]!=0)return;
     uint8_t *record=audio_ble_pair_record(connection);
     if(record!=0 && audio_ble_connection_is_active_4bad26(connection)!=0 && record[0x86]!=0){
+        /* 2.2.7.14 row 0x537768 (appDiscPairCmpl): only the stride changes. */
         const uint32_t offset=((uint32_t)((uint16_t)message[0]|((uint16_t)message[1]<<8))-1u)*APP_CONN_CB_STRIDE;
         const uint32_t linked=row_word(audio_ble_discovery_connection_records_200717b0+offset);
         audio_ble_pair_record_clear_b((uint8_t *)(uintptr_t)linked,0);

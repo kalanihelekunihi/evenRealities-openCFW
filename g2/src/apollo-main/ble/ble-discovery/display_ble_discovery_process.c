@@ -1,4 +1,5 @@
-/* Native Cordio AppDiscProcAttMsg 0x532924. Runtime rows/callback remain external. */
+/* Native Cordio AppDiscProcAttMsg 0x532924 (2.2.7.14 row 0x537f18: only the appConnCb_t stride
+ * changes). Runtime rows/callback remain external. */
 #include <stdint.h>
 #include "g2_fw_version.h"
 /* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;

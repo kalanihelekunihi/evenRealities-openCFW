@@ -297,11 +297,11 @@ int IMU_AIDStateUpdate(uint8_t device_state, uint8_t human_state)
     }
     rc = inv_imu_flush_fifo_5062c8(&g2_imu_device);
     if (rc != 0) {
-        IMU_ERROR(fn_aid_update, 0x39cu);
+        IMU_ERROR(fn_aid_update, G2_FW_SINCE(2, 2, 7, 14, 0x3b3u, 0x39cu)); /* 2.2.7.14 row 0x4a6502 */
     } else {
         rc = inv_imu_set_config_int_50637c(&g2_imu_device, 0u, &it);
         if (rc != 0)
-            IMU_ERROR(fn_aid_update, 0x39eu);
+            IMU_ERROR(fn_aid_update, G2_FW_SINCE(2, 2, 7, 14, 0x3b5u, 0x39eu));
     }
     return rc;
 }
