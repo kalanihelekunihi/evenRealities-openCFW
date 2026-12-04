@@ -1169,3 +1169,8 @@ Still unwired before the sim (do not tag):
 - Then retry rework (TryReconnectRingByScene, _masterConnectEventRetry, APP_BleSceneRetryReset 0x4b23b8,
   0x200772fa), peer ids 8/9 + master receivers, switch/handoff + 0x20077301 writers, _ringConnOpenCommon,
   _bleRingReceiveData, then the remaining _masterProcMsg events.
+- S1 detail: reason codes 0 connect-open, 1 connect-open-fail, 2 conn-open-ind, 3 unpair-close, 4 local-disconnect-close,
+  5 switch-disconnect-close, 6 cancel-close, 7 abnormal-close, 8 evt-unpair, 9 evt-by-local, 10 evt-connect-cancel,
+  11 handler-init, 12 dominant-disconnect, 13 dominant-idle, 14 unpair-cleanup-disc, 15 unpair-cleanup-idle,
+  16 retarget-close. Stock 922 has 17 call sites of 0x4ad0a4; C has 5 callers of audio_ble_set_ring_link_state
+  (the other sites are in unported 922 code: switch/unpair cleanup/dominant/retarget).
