@@ -1,6 +1,7 @@
 /* Product Cordio legacy callbacks, native 0x4b2afe and 0x4b2b90.
  * The timeout flag/timer/handler are live product RAM with separate owners. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern uint8_t audio_ble_subsystem_link_state_200719c8[];
 extern uint8_t audio_ble_adv_transition_pending_20074f94;
 extern uint8_t audio_ble_adv_timer_20073df4[];
@@ -83,6 +84,8 @@ uint32_t appSlaveAdvMode(void)
     if (lvl != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(lvl, s_adv_app, s_adv_path, s_adv_func, 322u, s_adv_msg);
+        if (lvl == 1u)
+            G2_TRACE_COMPACT_L1(s_adv_msg);
     } else if (audio_ble_hci_vendor_log_enabled_4c9c50() == 0u ||
                audio_l2c_strncmp(s_adv_app, s_adv_hci, 3u) != 0) {
         WsfTrace(s_adv_warn, s_adv_msg);

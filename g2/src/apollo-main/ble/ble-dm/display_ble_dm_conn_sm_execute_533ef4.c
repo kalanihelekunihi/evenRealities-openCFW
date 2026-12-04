@@ -2,6 +2,7 @@
  * table is pinned at 0x6ecc58; product traces around the Cordio transition
  * are preserved as separate INFO/ERR calls. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint8_t audio_ble_dm_master_state_a[]; /* stock RAM 0x20073fe4 */
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
@@ -68,6 +69,8 @@ static void trace1(const char *tag, uint32_t line, const char *message,
     } else if ((audio_log_flags() & 2u) != 0u) {
         audio_log_extended(level, module, source, function, line, message, a);
     }
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message, a);
 }
 
 static void trace2(const char *tag, uint32_t line, const char *message,
@@ -79,6 +82,8 @@ static void trace2(const char *tag, uint32_t line, const char *message,
     } else if ((audio_log_flags() & 2u) != 0u) {
         audio_log_extended(level, module, source, function, line, message, a, b);
     }
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message, a, b);
 }
 
 static void trace3(const char *tag, uint32_t line, const char *message,
@@ -90,6 +95,8 @@ static void trace3(const char *tag, uint32_t line, const char *message,
     } else if ((audio_log_flags() & 2u) != 0u) {
         audio_log_extended(level, module, source, function, line, message, a, b, c);
     }
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message, a, b, c);
 }
 
 void audio_ble_dm_conn_sm_execute_533ef4(void *ccb, void *message)

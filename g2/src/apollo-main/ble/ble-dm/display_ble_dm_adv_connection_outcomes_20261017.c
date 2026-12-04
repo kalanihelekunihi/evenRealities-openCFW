@@ -1,6 +1,7 @@
 /* Cordio dmAdvConnected/dmAdvConnectFailed at stock Main
  * 0x4ba9d4/0x4bab04. Product logging follows the selected DM_TRACE form. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint8_t audio_ble_dm_adv_control[];
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
@@ -50,6 +51,8 @@ static void trace_state(const char *function, uint32_t line,
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(level, module, source, function, line,
                            message, state);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message, state);
 }
 
 static void finish_directed_connection(void)

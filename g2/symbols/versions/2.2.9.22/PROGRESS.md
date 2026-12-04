@@ -282,3 +282,19 @@ added covered 37 of 233 uncovered 196 bytes 108614
   appSecPairCmpl NVM rollback (line 0x421 -> 0x48c, 0 args), AppMasterSecurityReq (0x3ad -> 0x3be, 1 arg),
   appConnOpen line 0x386 -> 0x397 (its invalid-connId branch is unreachable and is folded away, as before).
 - fdn checked per site; object immediates verified. Limiter callers 83. ident 19 DIFF; sim DFU_SAME/924/adv 1/display 2/faults 0.
+
+## 06:14 compact-WARN: dmConnSmExecute, dmAdvConnected/ConnectFailed, appSlaveAdvMode
+- dmConnSmExecute: all five traces (0x8d trace2, 0x98 trace3, 0x9a/0x9b/0xa0 trace1) get the compact in the
+  level-1 arm (stock 0x54ed96/0x54ef1c/0x54f09e/0x54f1fa/0x54f34c; functions.tsv mislabels them smprStateStr).
+- dmAdvConnected (0x1ef) / dmAdvConnectFailed (0x203): 1-arg compact (stock 0x4ce916 / 0x4cea6c).
+- appSlaveAdvMode (322): 0-arg compact. Its appSlaveCb offsets are NOT yet shifted (see below).
+- Limiter callers 88 (stock 127). ident 19 DIFF; sim DFU_SAME/924/adv 1/display 2/faults 0.
+- Tools: tp/ourcompact.py (our link) and tp/stockcompact.py (stock) list compact sites by message.
+- FOUND, deferred: appSlaveCb grows 0x80 -> 0x84 in 2.2.9.22. New u16 +0x76 and u8 +0x78/+0x79,
+  old +0x75 -> +0x7a, advStopCback/advRestartCback +0x78/+0x7c -> +0x7c/+0x80 (AppSlaveInit 0x4c573c,
+  appSlaveAdvModeInit 0x4c4808, appSlaveLegAdvRestart 0x4c4066, appSecFindLtk 0x4c5534, AppSlaveIsAdvertising
+  0x4c62dc). The struct comes from the vendored appSlaveCb_t in generated app_slave.c, so this needs a
+  generator-side 2.2.9.22 patch plus the DLE-deferral logic in AppSlaveProcDmMsg/appSecFindLtk. Do it together.
+- Remaining compact gaps are in rewritten bodies (AppSlaveProcDmMsg x3, smpLogByteArray x3,
+  APP_BleHwErrorReset, dmConnUpdExecute "Invalid action set ID", attcConnCback) or generated HCI units whose
+  traces are absent in every version (hciEvtProcessLeConnIQReport x2, ConlessIQReport, hciEvtProcessMsg).
