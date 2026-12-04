@@ -25,3 +25,12 @@ Tracker: `python3 build/vdiff/2.2.8.4/track3.py [-v]` (guard `G2_FW_AT_LEAST(2,2
 - Not converted: g2c_nema_vg_path.c (one lv_log_add path at line 11354) because that file is off
   limits (uncommitted work of someone else); its 2.2.8.4 string still has `_git`.
 - Build: 2.2.8.4 links; ident2: 2.2.6.10 and 2.2.7.14 objects identical (only the g2c working-copy DIFF).
+
+## 03:05 CST
+- 83 of 116 changed rows are the same code after relocation (bdiff.py: every differing byte is a BL
+  to a mapped callee or a pool word that maps; string pointers compared by content with the
+  workspace rename) -> reviewed.tsv. Sim v2284a (workspace rename) pending.
+- Tracker: changed-done 83, changed-todo 13, changed-noC 20; const-todo 4, const-noC 7;
+  removed-noC 20, removed-todo 1; added 0/18 covered (1496 bytes).
+- Themes in what is left: language selection (display_language_index, general_configure_language_*,
+  _kvdbUpdataLanguage, prvCommand_SetLanguage, lv_i18n), display thread, npmx, AppDb NVM writes.
