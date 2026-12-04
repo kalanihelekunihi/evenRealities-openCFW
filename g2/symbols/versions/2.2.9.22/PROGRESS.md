@@ -1043,3 +1043,17 @@ Still unwired before the sim (do not tag):
   - menu_page_navigation.c, menu_inject_event_absolute (922 0x465eb0): log lines 1772/1778/1784/1790/1814. New tail after the scroll anim starts: if view_flag && view_mode==0, return_row(0x20076a00) = cur. Early returns skip it.
   - menu_page_ui.c, menu_key_event_send (922 0x466e58): when the open sub-state is loading, keys 0x44/0x45/0x46/0x0a are dropped (log line 2339, level 4, mask 0x10400000) and return 0. Down/up/unknown keys return 0 (8.4 left r0 undefined). Verified in `bj` and committed with M6c, because menu_page_ui.c already held the M6c draft.
   - Note: 0x467350 is the key callback (menu_key_handler_463204 analog), not part of reflash. Its logic is unchanged from 8.4: master-only, keys 44/45/0a/48.
+- M6c (build `bk`, 14:10 CST; ident 22 DIFF, same list; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0). menu_page_ui.c. LIVE in the 922 build, because the existing 8.4-shaped page callback already calls reflash:
+  - menu_key_event_send: see the M6b note.
+  - Menu_ReflashEventHandler 0x466fcc..0x467318, full 922 body (#else keeps the 8.4 body). Changes:
+    - NULL/len guard.
+    - Type 0: needs len>=6 (log line 2510). If animating: fifo, log line 2516. Codes 0a/44/45/46/48 as before, but EXIT leaves the sub-menu when view_flag && view_mode==1 (0x468cc0); otherwise a master sends RequestDisplayStop. Unknown code: log line 2548.
+    - Type 1: needs len>=6 (log line 2555). index = le32 data[2..5]; 0xf0 → log line 2566, refresh_custom 0x468d8c, and jump_instant only when view_flag==0.
+    - Type 2 (MENU_PKT_ITEM_RESULT): needs len>=7 (log line 2478). apply_result(le32 data[1..4], data[5]!=0, data[6], len>=8&&data[7], len>=10?data[8]:0xff, len>=10?data[9]:0xff).
+    - Type 3: needs len>=2. A non-master with a valid loading anim sets the frame to data[1] if it differs.
+  - Checked against the 922 listing: compiled .o branch-for-branch vs reflash_922.s. The le32 reads compile to unaligned LDR; CCR.UNALIGN_TRP is clear on this core.
+- TSV boundary finding: 922 menu_inject_event starts at 0x464b9c (Reflash and anim-done callbacks BL it) and runs to 0x465eb0 (4884 B). The TSV rows "menu_inject_event 0x464e48" and "FUN_00465444" are mid-function splits with no callers. FUN_004649d0 (0x4649d0..0x464b9c) is a new helper called from inject_event +0x78/+0x2ec, at the up/down wrap sites. ndiff vs 8.4 0x4619c4: v22922/tp/inject_ndiff.txt. Changes seen so far:
+  - Up at the first row / down at the last row now wrap (log text "wrap to last/first", level 4, mask 0x10000000) instead of the rubber band.
+  - Select switch has extra app-type cases (0xfe8..0xfed range).
+  - A page id changed from 3 to 17.
+  - Log lines shifted. Not ported yet.

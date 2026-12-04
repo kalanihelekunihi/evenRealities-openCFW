@@ -151,12 +151,28 @@ void *menu_item_icon_create_462ea8(void *parent, int32_t index)
 /* Turns a navigation key into a 6-byte menu event for page 3 (delivered back through
  * UI_EVENT_TYPE_DATA). Byte 2 carries +1/-1 for down/up. Stock also loads
  * context->+0x10 at 0x462f80 and discards it. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t menu_sub_state_loading_466e1a(void);
+static const char key_fn[] = "MenuEventHandler"; /* 2.2.9.22 ROM 0x7aa830 */
+#endif
+
 int32_t menu_key_event_send_462f38(uint32_t key, const void *context)
 {
     uint8_t event[6];
 
     if (g2_menu_anim_in_progress != 0u)
         return 0;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x466e58: navigation keys are dropped while the open sub-menu row is loading,
+     * and down/up/unknown keys return 0. */
+    if (menu_sub_state_loading_466e1a() != 0u &&
+        (key == MENU_KEY_DOWN || key == MENU_KEY_UP || key == MENU_KEY_ABSOLUTE || key == MENU_KEY_SELECT)) {
+        /* 2.2.9.22 ROM 0x74ef78 / 0x737f7c */
+        MENU_LOG(4u, key_fn, 2339u, 0x10400000u, "menu input dropped: loading in progress, code=%d",
+                 "[menu.page]menu input dropped: loading in progress, code=%d", key);
+        return 0;
+    }
+#endif
     if (key == MENU_KEY_DOWN) {
         event[0] = 0u;
         event[1] = MENU_KEY_DOWN;
@@ -165,7 +181,7 @@ int32_t menu_key_event_send_462f38(uint32_t key, const void *context)
         event[4] = 0u;
         event[5] = 0u;
         audio_uart_master_display_refresh(MENU_PAGE_ID, event, sizeof event, 0u);
-        return (int32_t)key; /* stock returns the callee's undefined r0 */
+        return G2_FW_SINCE(2, 2, 9, 22, 0, (int32_t)key); /* before 922: the callee's undefined r0 */
     }
     if (key == MENU_KEY_UP) {
         (void)*(const volatile uint32_t *)(const void *)((const uint8_t *)context + 0x10u);
@@ -176,7 +192,7 @@ int32_t menu_key_event_send_462f38(uint32_t key, const void *context)
         event[4] = 0u;
         event[5] = 0u;
         audio_uart_master_display_refresh(MENU_PAGE_ID, event, sizeof event, 0u);
-        return (int32_t)key;
+        return G2_FW_SINCE(2, 2, 9, 22, 0, (int32_t)key);
     }
     if (key == MENU_KEY_SELECT) {
         event[0] = 0u;
@@ -198,7 +214,7 @@ int32_t menu_key_event_send_462f38(uint32_t key, const void *context)
         audio_uart_master_display_refresh(MENU_PAGE_ID, event, sizeof event, 0u);
         return 1;
     }
-    return (int32_t)key;
+    return G2_FW_SINCE(2, 2, 9, 22, 0, (int32_t)key);
 }
 
 /* Native 0x463204..0x46327d: key callback with no TSV row and no direct reference found
@@ -216,6 +232,119 @@ uint32_t menu_key_handler_463204(uint32_t unused0, uint32_t unused1, uint32_t ke
     return 1u;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22 Menu_ReflashEventHandler 0x466fcc..0x467318 ---- */
+typedef struct {
+    void *image; /* +0x00 lv_image (generic_animation) */
+} g2_menu_generic_anim_922_t;
+extern g2_menu_generic_anim_922_t *g2_menu_loading_anim_922; /* RAM 0x200769fc */
+extern uint8_t g2_menu_view_flag_922;                        /* RAM 0x20077391 */
+extern uint32_t g2_menu_view_mode_922;                       /* RAM 0x20076a04 */
+extern uint32_t generic_animation_get_frame_463fa4(const void *anim);       /* 922 0x4697e0 */
+extern void generic_animation_set_frame_463f5c(void *anim, uint32_t frame); /* 922 0x469798 */
+extern void menu_apply_result_4682bc(uint32_t req, uint8_t done, uint8_t err_index, uint8_t on,
+                                     uint8_t parent, uint8_t child);
+extern void menu_leave_submenu_468cc0(void);
+extern void menu_refresh_custom_468d8c(void);
+extern uint32_t audio_terminal_ui_object_valid_43e2ea(void *obj); /* lv_obj_is_valid */
+
+static const char result_len_msg[] = "MENU_PKT_ITEM_RESULT: bad len %d"; /* 922 ROM 0x77e194 */
+static const char result_len_msg_s[] = "[menu.page]MENU_PKT_ITEM_RESULT: bad len %d"; /* 922 ROM 0x765f34 */
+static const char case0_len_msg[] = "menu reflash case0: bad len %d"; /* 922 ROM 0x78a2c8 */
+static const char case0_len_msg_s[] = "[menu.page]menu reflash case0: bad len %d"; /* 922 ROM 0x765f60 */
+static const char case1_len_msg[] = "menu reflash case1: bad len %d"; /* 922 ROM 0x78a2e8 */
+static const char case1_len_msg_s[] = "[menu.page]menu reflash case1: bad len %d"; /* 922 ROM 0x765f8c */
+
+/* Packet types: 0 = key {0, code, arg, ...} (6+ bytes), 1 = jump {1, 0xf0, le32 index},
+ * 2 = sub-menu item result {2, le32 req, done, err_index, [on], [parent, child]} (7+ bytes),
+ * 3 = loading-animation frame sync {3, frame} from the master. */
+int32_t menu_reflash_event_handler_46302c(const uint8_t *data, uint32_t len)
+{
+    if (data == NULL || len == 0u)
+        return 0;
+    switch (data[0]) {
+    case 2u: {
+        if (len < 7u) {
+            MENU_LOG(1u, reflash_fn, 2478u, 0x4400000u, result_len_msg, result_len_msg_s, len);
+            return 0;
+        }
+        const uint32_t req = (uint32_t)data[1] | ((uint32_t)data[2] << 8) | ((uint32_t)data[3] << 16) |
+                             ((uint32_t)data[4] << 24);
+        const uint8_t on = (len >= 8u && data[7] != 0u) ? 1u : 0u;
+        const uint8_t parent = len >= 10u ? data[8] : 0xffu;
+        const uint8_t child = len >= 10u ? data[9] : 0xffu;
+        const uint8_t done = data[5] != 0u ? 1u : 0u;
+        menu_apply_result_4682bc(req, done, data[6], on, parent, child);
+        return 0;
+    }
+    case 3u:
+        if (len < 2u)
+            return 0;
+        if (display_driver_uled_mode_45a568() != DEVICE_ROLE_MASTER && g2_menu_loading_anim_922 != NULL &&
+            audio_terminal_ui_object_valid_43e2ea(g2_menu_loading_anim_922->image) != 0u) {
+            const uint8_t frame = data[1];
+            if (generic_animation_get_frame_463fa4(g2_menu_loading_anim_922) != frame)
+                generic_animation_set_frame_463f5c(g2_menu_loading_anim_922, frame);
+        }
+        return 0;
+    case 0u: {
+        if (len < 6u) {
+            MENU_LOG(2u, reflash_fn, 2510u, 0x8400000u, case0_len_msg, case0_len_msg_s, len);
+            return 0;
+        }
+        const uint8_t code = data[1];
+        const uint8_t arg = data[2];
+        if (g2_menu_anim_in_progress != 0u) {
+            MENU_LOG(3u, reflash_fn, 2516u, 0xc400000u, animating_msg, animating_msg_s, code);
+            (void)menu_event_fifo_push_460242(data + 1, 5u);
+            return 0;
+        }
+        switch (code) {
+        case MENU_KEY_SELECT:
+            menu_inject_event_461620(2u);
+            break;
+        case MENU_KEY_DOWN:
+            menu_inject_event_461620(1u);
+            break;
+        case MENU_KEY_UP:
+            menu_inject_event_461620(0u);
+            break;
+        case MENU_KEY_ABSOLUTE:
+            menu_inject_event_absolute_462594(arg);
+            break;
+        case MENU_KEY_EXIT:
+            if (g2_menu_view_flag_922 != 0u && g2_menu_view_mode_922 == 1u)
+                menu_leave_submenu_468cc0();
+            else if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER)
+                audio_system_alert_close_464c36(MENU_PAGE_ID, 0u, 0u, 0u);
+            break;
+        default:
+            MENU_LOG(2u, reflash_fn, 2548u, 0x8400000u, unknown_msg, unknown_msg_s, code);
+            break;
+        }
+        break;
+    }
+    case 1u: {
+        if (len < 6u) {
+            MENU_LOG(2u, reflash_fn, 2555u, 0x8400000u, case1_len_msg, case1_len_msg_s, len);
+            return 0;
+        }
+        const uint32_t index = (uint32_t)data[2] | ((uint32_t)data[3] << 8) | ((uint32_t)data[4] << 16) |
+                               ((uint32_t)data[5] << 24);
+        if (data[1] == MENU_INDEX_JUMP_EVENT) {
+            MENU_LOG(4u, reflash_fn, 2566u, 0x10400000u, jump_msg, jump_msg_s, index);
+            menu_refresh_custom_468d8c();
+            if (g2_menu_view_flag_922 == 0u)
+                menu_jump_to_item_instant_462a7c((int32_t)index);
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    return 0;
+}
+#else
 /* Data event: {0, code, arg, ...} key codes, or {1, 0xf0, index} jump requests. While an
  * animation runs the 5 bytes after the type byte are queued in the menu FIFO. */
 int32_t menu_reflash_event_handler_46302c(const uint8_t *data, uint32_t len)
@@ -260,6 +389,7 @@ int32_t menu_reflash_event_handler_46302c(const uint8_t *data, uint32_t len)
     }
     return 0;
 }
+#endif
 
 static void menu_page_init(void *parent)
 {
