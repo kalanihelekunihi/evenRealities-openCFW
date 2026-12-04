@@ -958,3 +958,9 @@ Still unwired before the sim (do not tag):
   - menu_submenu_set_switch_4688ee and get_switch_4689bc: same argument checks (switch group, 0 <= idx < child_count, idx < 8), bad-args logs at lines 3324/3354 (level 2, mask 0x08400000), set/clear the bit, switch_mask_orig = mask.
   - Sub-state +12/+16 are now named words.
 - 12:59 CST: M4b+M4c verified on build `az`. ident shows 22 DIFF, the same list. Sim `az`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- M4d (menu request begin/report, 2.2.9.22 gated):
+  - Sub-state +12 is req_id and +16 is deadline (lv_tick ms).
+  - menu_cb_begin_loading_4685ce: rejects at log lines 3219 and 3224. req counter g2_menu_req_922 wraps 0 to 1. It saves sel/switch, sets loading=1 and deadline=tick+timeout, logs at line 3242 (level 3, mask 0x0c800000), renders and returns req.
+  - menu_report_result_468720(req, done, value, failed): rejects at log lines 3252 and 3287. Finds the loading sub-state by req and sends a 10-byte msg {2, req LE32, done, value, failed, node_index, child} through RequestDisplayReflash(3, msg, 10, 0).
+  - Wrappers 0x46888c, 0x46889a and 0x4688aa. The names report_done/value/failed are inferred.
+- 13:06 CST: M4d verified on build `ba`. ident shows 22 DIFF, the same list. Sim `ba`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.

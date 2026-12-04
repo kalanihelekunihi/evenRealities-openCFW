@@ -776,8 +776,8 @@ typedef struct {
     uint8_t switch_mask;            /* +9 */
     uint8_t switch_mask_orig;       /* +10 */
     uint8_t pad11;                  /* +11 */
-    uint32_t req_word12;            /* +12 cleared when a pending request is dropped (0x4688ba) */
-    uint32_t req_word16;            /* +16 cleared with it */
+    uint32_t req_id;                /* +12 request id from menu_cb_begin_loading 0x4685ce */
+    uint32_t deadline;              /* +16 lv_tick_get() + g2_menu_timeout_ms_922 */
 } g2_menu_sub_state_922_t;
 _Static_assert(sizeof(g2_menu_sub_state_922_t) == 20u, "sub state 20 bytes");
 
@@ -1459,8 +1459,8 @@ static void menu_sub_state_drop_request_922(g2_menu_sub_state_922_t *st)
 {
     if (st->loading != 0u) {
         st->loading = 0u;
-        st->req_word12 = 0u;
-        st->req_word16 = 0u;
+        st->req_id = 0u;
+        st->deadline = 0u;
         st->sel[1] = -1;
     }
 }
@@ -1514,4 +1514,95 @@ uint8_t menu_submenu_get_switch_4689bc(const g2_menu_node_922_t *node, int32_t i
         return 0u;
     return (uint8_t)((st->switch_mask >> idx) & 1u);
 }
+
+/* ---- 2.2.9.22 stage M4d: switch request begin / result report ---- */
+extern uint32_t lv_tick_get(void); /* 2.2.9.22 0x4790e6 */
+extern int32_t audio_uart_master_display_refresh(uint32_t app_id, const void *payload,
+                                                 uint16_t length, uint32_t extra); /* RequestDisplayReflash, 2.2.9.22 0x46a422 */
+static const char fn_begin_loading[] = "menu_cb_begin_loading"; /* 2.2.9.22 ROM 0x7a25a8 */
+static const char fn_report_result[] = "menu_report_result";    /* 2.2.9.22 ROM 0x7aa86c */
+
+/* 2.2.9.22 0x4685ce: start a request on the focused child of the open sub-menu; returns its id (0 = none). */
+uint32_t menu_cb_begin_loading_4685ce(void)
+{
+    int32_t child;
+    g2_menu_sub_state_922_t *st;
+    uint32_t req;
+
+    if (g2_menu_view_flag_922 == 0u || g2_menu_view_mode_922 != 1u) {
+        /* 2.2.9.22 ROM 0x74357c / 0x723244 */
+        MENU_LOG(fn_begin_loading, 2u, 3219u, 0x08000000u, "menu_cb_begin_loading ignored: not in a custom submenu");
+        return 0u;
+    }
+    child = g2_menu_current_index - 1;
+    if (child < 0) {
+        /* 2.2.9.22 ROM 0x7722b8 / 0x74efe0 */
+        MENU_LOG(fn_begin_loading, 2u, 3224u, 0x08000000u, "menu_cb_begin_loading ignored: Back row");
+        return 0u;
+    }
+    st = menu_sub_state_get_462dd2((const g2_menu_node_922_t *)(uintptr_t)g2_menu_sub_state_aux_922, 1u);
+    if (st == NULL)
+        return 0u;
+    req = g2_menu_req_922;
+    g2_menu_req_922++;
+    if (g2_menu_req_922 == 0u)
+        g2_menu_req_922 = 1u;
+    st->sel[2] = st->sel[0];
+    st->switch_mask_orig = st->switch_mask;
+    st->sel[1] = (int8_t)child;
+    st->loading = 1u;
+    st->req_id = req;
+    st->deadline = lv_tick_get() + g2_menu_timeout_ms_922;
+    /* 2.2.9.22 ROM 0x7722e0 / 0x75a728 */
+    MENU_LOG(fn_begin_loading, 3u, 3242u, 0x0c800000u, "menu begin loading: child=%d, req=%u", child, req);
+    menu_render_sub_states_466ac4();
+    return req;
+}
+
+/* 2.2.9.22 0x468720: report the result of request `req` to the phone (master only).
+ * Payload (10 bytes, app 3): {2, req LE32, done, value, failed, node index, child}. */
+void menu_report_result_468720(uint32_t req, uint8_t done, uint8_t value, uint8_t failed)
+{
+    uint8_t node_index = 0xffu;
+    uint8_t child = 0xffu;
+    uint8_t msg[10];
+
+    if (req == 0u) {
+        /* 2.2.9.22 ROM 0x78a328 / 0x76603c */
+        MENU_LOG(fn_report_result, 2u, 3252u, 0x08000000u, "menu_item_report_*: invalid req");
+        return;
+    }
+    if (audio_uart_device_role_get() != 1u) {
+        /* 2.2.9.22 ROM 0x723288 / 0x70b458 */
+        MENU_LOG(fn_report_result, 2u, 3287u, 0x08000000u,
+                 "menu_item_report_* called on slave; ignored. Master-gate the call.");
+        return;
+    }
+    for (int32_t i = 0; i < G2_MENU_SUB_STATES_922; i++) {
+        const g2_menu_sub_state_922_t *st = &g2_menu_sub_states_922[i];
+        if (st->node != NULL && st->req_id == req && st->loading == 1u) {
+            node_index = menu_custom_index_of_462f58(st->node);
+            if (st->sel[1] >= 0)
+                child = (uint8_t)st->sel[1];
+            break;
+        }
+    }
+    audio_uart_buffer_zero(msg, sizeof msg, 0u);
+    msg[0] = 2u;
+    msg[1] = (uint8_t)req;
+    msg[2] = (uint8_t)(req >> 8);
+    msg[3] = (uint8_t)(req >> 16);
+    msg[4] = (uint8_t)(req >> 24);
+    msg[5] = (done != 0u) ? 1u : 0u;
+    msg[6] = value;
+    msg[7] = (failed != 0u) ? 1u : 0u;
+    msg[8] = node_index;
+    msg[9] = child;
+    (void)audio_uart_master_display_refresh(3u, msg, 10u, 0u);
+}
+
+/* 2.2.9.22 0x46888c / 0x46889a / 0x4688aa: report wrappers. */
+void menu_item_report_done_46888c(uint32_t req) { menu_report_result_468720(req, 1u, 0u, 0u); }
+void menu_item_report_value_46889a(uint32_t req, uint8_t value) { menu_report_result_468720(req, 0u, value, 0u); }
+void menu_item_report_failed_4688aa(uint32_t req, uint8_t failed) { menu_report_result_468720(req, 1u, 0u, failed); }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
