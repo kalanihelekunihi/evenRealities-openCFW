@@ -6,7 +6,13 @@
  * (ROM 0x6a46e0, app id 5); they keep the names already used by
  * system/ui-registry/ui_registry_table.c. translate_page_event_handler 0x59efe0
  * is referenced from ROM 0x794174. Every entry point except the mutex helpers
- * is serialised by the "TranslateActionMutex". */
+ * is serialised by the "TranslateActionMutex".
+ *
+ * 2.2.9.22 (stock translate.c, partly ported; the span is not cited here on purpose so the
+ * tracker keeps it open): every log line moves (G2_FW_SINCE below). Not yet ported, they
+ * belong with the translate FSM/UI rewrite: ctrl payload 0x14 -> 0x398 bytes, command 0xa5
+ * (FSM event 7, lang switch response), response status 1 instead of 7, the page handler's
+ * popup/menu checks and the 44-byte session clear. */
 #include <stdint.h>
 #include <stddef.h>
 
@@ -203,10 +209,10 @@ int32_t translate_action_mutex_init_internal_59ea64(void)
     if (g2_translate_action_mutex == NULL) {
         g2_translate_action_mutex = osMutexNew(&translate_mutex_attr);
         if (g2_translate_action_mutex == NULL) {
-            LOG0(1u, fn_mutex_init, 0x4au, msg_mutex_fail, 0x4000000u, short_mutex_fail);
+            LOG0(1u, fn_mutex_init, G2_FW_SINCE(2, 2, 9, 22, 0x4cu, 0x4au), msg_mutex_fail, 0x4000000u, short_mutex_fail);
             return -1;
         }
-        LOG0(4u, fn_mutex_init, 0x4du, msg_mutex_ok, 0x10000000u, short_mutex_ok);
+        LOG0(4u, fn_mutex_init, G2_FW_SINCE(2, 2, 9, 22, 0x4fu, 0x4du), msg_mutex_ok, 0x10000000u, short_mutex_ok);
     }
     return 0;
 }
@@ -215,13 +221,13 @@ int32_t translate_action_mutex_init_internal_59ea64(void)
 uint32_t translate_action_lock_59eb0e(void)
 {
     if (g2_translate_action_mutex == NULL && translate_action_mutex_init_internal_59ea64() != 0) {
-        LOG0(1u, fn_lock, 0x5cu, msg_lock_init, 0x4000000u, short_lock_init);
+        LOG0(1u, fn_lock, G2_FW_SINCE(2, 2, 9, 22, 0x5eu, 0x5cu), msg_lock_init, 0x4000000u, short_lock_init);
         return 0u;
     }
     int32_t status = osMutexAcquire(g2_translate_action_mutex, 0xffffffffu);
     if (status == 0)
         return 1u;
-    LOGN(1u, fn_lock, 99u, msg_lock_fail, 0x4400000u, short_lock_fail, status);
+    LOGN(1u, fn_lock, G2_FW_SINCE(2, 2, 9, 22, 101u, 99u), msg_lock_fail, 0x4400000u, short_lock_fail, status);
     return 0u;
 }
 
@@ -231,7 +237,7 @@ void translate_action_unlock_59ebc8(void)
         return;
     int32_t status = osMutexRelease(g2_translate_action_mutex);
     if (status != 0)
-        LOGN(1u, fn_unlock, 0x71u, msg_unlock_fail, 0x4400000u, short_unlock_fail, status);
+        LOGN(1u, fn_unlock, G2_FW_SINCE(2, 2, 9, 22, 0x73u, 0x71u), msg_unlock_fail, 0x4400000u, short_unlock_fail, status);
 }
 
 /* Master only: forwards a display event to the peer if the translate app runs. */
@@ -243,11 +249,11 @@ uint32_t translate_request_display_59ec28(uint8_t event, uint32_t value)
     req.event = event;
     req.value = value;
     if (audio_quicklist_refresh_enabled_4434d0(TRANSLATE_APP_ID) != 1u) {
-        LOG0(2u, fn_request, 0x86u, msg_not_running, 0x8000000u, short_not_running);
+        LOG0(2u, fn_request, G2_FW_SINCE(2, 2, 9, 22, 0x88u, 0x86u), msg_not_running, 0x8000000u, short_not_running);
         return 0u;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_request, 0x82u, msg_request, event,
+        audio_log_extended(3u, module, path, fn_request, G2_FW_SINCE(2, 2, 9, 22, 0x84u, 0x82u), msg_request, event,
                            translate_ui_0059db80(event), value);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0xcc00000u, short_request, short_request, event,
@@ -268,7 +274,7 @@ void translate_heartbeat_check_59ed1c(void)
     uint32_t diff = osKernelGetTickCount() - g2_translate_heartbeat_tick;
     if (diff <= TRANSLATE_HEARTBEAT_TIMEOUT_MS)
         return;
-    LOGN(1u, fn_heartbeat, 0xa4u, msg_heartbeat, 0x4800000u, short_heartbeat, diff,
+    LOGN(1u, fn_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 0xa6u, 0xa4u), msg_heartbeat, 0x4800000u, short_heartbeat, diff,
          TRANSLATE_HEARTBEAT_TIMEOUT_MS);
     translate_heartbeat_refresh_59ed06();
     uint32_t report[2] = { heartbeat_timeout_report[0], heartbeat_timeout_report[1] };
@@ -280,10 +286,10 @@ void translate_heartbeat_check_59ed1c(void)
  * (ctrl 1/2/3/4 -> 1/4/2/3, result -> 5, heartbeat -> 6). */
 int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
 {
-    LOGN(4u, fn_recv, 0xb3u, msg_recv, 0x10400000u, short_recv, msg->command_id);
+    LOGN(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xb5u, 0xb3u), msg_recv, 0x10400000u, short_recv, msg->command_id);
     switch (msg->command_id) {
     case 1u:
-        LOGN(4u, fn_recv, 0xb6u, msg_ctrl, 0x10400000u, short_ctrl, msg->payload[0]);
+        LOGN(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xb8u, 0xb6u), msg_ctrl, 0x10400000u, short_ctrl, msg->payload[0]);
         switch (msg->payload[0]) {
         case 1u:
             return translate_machine_handler_596b0c(1u, msg->payload, 0x14u);
@@ -296,17 +302,17 @@ int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
         default:
             break;
         }
-        LOGN(2u, fn_recv, 0xc1u, msg_ctrl_unknown, 0x8400000u, short_ctrl_unknown,
+        LOGN(2u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xc3u, 0xc1u), msg_ctrl_unknown, 0x8400000u, short_ctrl_unknown,
              msg->payload[0]);
         return -1;
     case 2u:
-        LOG0(4u, fn_recv, 0xc5u, msg_result, 0x10000000u, short_result);
+        LOG0(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xc7u, 0xc5u), msg_result, 0x10000000u, short_result);
         return translate_machine_handler_596b0c(5u, msg->payload, 0x850u);
     case 0xffu:
-        LOG0(4u, fn_recv, 200u, msg_hb_rx, 0x10000000u, short_hb_rx);
+        LOG0(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 202u, 200u), msg_hb_rx, 0x10000000u, short_hb_rx);
         return translate_machine_handler_596b0c(6u, NULL, 0u);
     default:
-        LOGN(2u, fn_recv, 0xcbu, msg_cmd_unknown, 0x8400000u, short_cmd_unknown,
+        LOGN(2u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xcfu, 0xcbu), msg_cmd_unknown, 0x8400000u, short_cmd_unknown,
              msg->command_id);
         return -1;
     }
@@ -335,7 +341,7 @@ uint32_t translate_page_event_handler_59efe0(uint32_t unused0, uint32_t unused1,
             uint32_t foreground = 0u;
             if (param != NULL)
                 foreground = *param;
-            LOGN(3u, fn_page, 0xe4u, msg_foreground, 0xc400000u, short_foreground, foreground);
+            LOGN(3u, fn_page, G2_FW_SINCE(2, 2, 9, 22, 0xf1u, 0xe4u), msg_foreground, 0xc400000u, short_foreground, foreground);
             if (g2_translate_root_object != NULL && foreground != 0u && foreground != 0x21u)
                 audio_uart_display_audio_reset_441488(g2_translate_root_object,
                                                       0x7fu, 0u);
@@ -369,11 +375,11 @@ uint32_t audio_uart_registry_callback_59f0ea(uint32_t type, const uint8_t *data,
         g2_translate_pb_status =
             (uint8_t)APP_PbTranslateRxFrameDataProcess(data, (uint16_t)length, msg);
         if (g2_translate_pb_status == 13u) {
-            LOG0(2u, fn_common, 0x107u, msg_duplicate, 0x8000000u, short_duplicate);
+            LOG0(2u, fn_common, G2_FW_SINCE(2, 2, 9, 22, 0x11cu, 0x107u), msg_duplicate, 0x8000000u, short_duplicate);
             g2_translate_pb_status = 0u;
             (void)APP_PbTranslateTxEncodeCommResp(&g2_translate_pb_status, msg->magic_random);
         } else if (g2_translate_pb_status != 0u) {
-            LOGN(2u, fn_common, 0x10du, msg_error, 0x8400000u, short_error,
+            LOGN(2u, fn_common, G2_FW_SINCE(2, 2, 9, 22, 0x122u, 0x10du), msg_error, 0x8400000u, short_error,
                  g2_translate_pb_status);
             g2_translate_pb_status = 7u;
             (void)APP_PbTranslateTxEncodeCommResp(&g2_translate_pb_status, msg->magic_random);
@@ -384,7 +390,7 @@ uint32_t audio_uart_registry_callback_59f0ea(uint32_t type, const uint8_t *data,
                 (void)APP_PbTranslateTxEncodeCommResp(&g2_translate_pb_status, msg->magic_random);
                 translate_heartbeat_refresh_59ed06();
             } else {
-                LOGN(2u, fn_common, 0x114u, msg_recv_fail, 0x8400000u, short_recv_fail, ret);
+                LOGN(2u, fn_common, G2_FW_SINCE(2, 2, 9, 22, 0x129u, 0x114u), msg_recv_fail, 0x8400000u, short_recv_fail, ret);
                 g2_translate_pb_status = 7u;
                 (void)APP_PbTranslateTxEncodeCommResp(&g2_translate_pb_status, msg->magic_random);
             }
@@ -404,7 +410,7 @@ uint32_t audio_uart_registry_callback_59f236(uint32_t event, const void *data, u
     (void)translate_action_lock_59eb0e();
     switch (event) {
     case 2u:
-        LOG0(3u, fn_ui, 0x12au, msg_startup, 0xc000000u, short_startup);
+        LOG0(3u, fn_ui, G2_FW_SINCE(2, 2, 9, 22, 0x140u, 0x12au), msg_startup, 0xc000000u, short_startup);
         g2_translate_display_start_tick = osKernelGetTickCount();
         ui.event = (g2_translate_session[0] == 0u) ? 3u : 4u;
         audio_tracepoint_reset_pull_478110(0u);
@@ -422,12 +428,12 @@ uint32_t audio_uart_registry_callback_59f236(uint32_t event, const void *data, u
         translate_ui_0059df04();
         break;
     case 5u: {
-        LOG0(3u, fn_ui, 0x141u, msg_exit, 0xc000000u, short_exit);
+        LOG0(3u, fn_ui, G2_FW_SINCE(2, 2, 9, 22, 0x157u, 0x141u), msg_exit, 0xc000000u, short_exit);
         translate_ui_0059d9d4();
         audio_ble_param_reset_delayed_event(10000u);
         (void)audio_terminal_reset_mode_notice_54f50e(1u);
         if (g2_translate_session[0] == 1u) {
-            LOG0(3u, fn_ui, 0x146u, msg_close, 0xc000000u, short_close);
+            LOG0(3u, fn_ui, G2_FW_SINCE(2, 2, 9, 22, 0x15eu, 0x146u), msg_close, 0xc000000u, short_close);
             uint16_t notify = close_notify;
             (void)APP_PbTranslateTxEncodeNotify(&notify);
         }

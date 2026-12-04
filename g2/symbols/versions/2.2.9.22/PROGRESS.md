@@ -325,3 +325,13 @@ added covered 37 of 233 uncovered 196 bytes 108614
   when they belong to the closing connection.
 - Checked in the link disassembly (seq csinc, strh +0x76, lines 709/725/735/899, compact headers, cmp #55 cb path).
   ident 19 DIFF; sim DFU_SAME/924/adv 1/display 2/faults 0. The sim does not exercise private-address resolution.
+
+## 06:40 translate.c log lines (2.2.9.22)
+- Resumed after interruption (tree clean at 721b432f2). Audit (1) and teleprompt struct (2) already done above.
+- translate.c: 21 log lines under G2_FW_SINCE(2, 2, 9, 22) (mutex init 0x4c/0x4f, lock 0x5e/101, unlock 0x73,
+  request 0x84/0x88, heartbeat 0xa6, recv 0xb5/0xb8/0xc3/0xc7/202/0xcf, page 0xf1, common 0x11c/0x122/0x129,
+  ui 0x140/0x157/0x15e). Checked: the line immediates in our 922 link (0x4cc0e8..) are exactly the stock set
+  in 0x606758..0x607158 (76 79 94 101 115 132 136 166 181 184 195 199 202 207 241 284 290 297 320 343 350).
+- The translate.c added span stays open on purpose (span address not cited): the rest of the file belongs with
+  the translate FSM/UI rewrite (language switch feature), see the next entry.
+- Build 06:36; ident2 unchanged (19 audit DIFFs + g2c). Sim v22922z: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
