@@ -10,7 +10,7 @@ extern uint32_t audio_settings_notify_common(uint8_t *);
 
 static const char module[] = "pb_service_setting";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_setting\\pb_service_setting.c";
+    G2_STOCK_ROOT "\\platform\\protocols\\pb_service_setting\\pb_service_setting.c";
 static const char function[] = "setting_notify_recalibration_status_to_app";
 static const char message[] = "[Notify Recalibration Status] status = %d";
 static const char compact[] =

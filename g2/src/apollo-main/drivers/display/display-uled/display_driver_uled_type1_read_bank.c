@@ -19,7 +19,7 @@ uint32_t display_driver_uled_type1_read_bank_5bbe80(uint32_t bank,
         attempts=(uint8_t)(attempts+1u);
         if ((g2_flashdb_candidate_flags()&2u)!=0u)
             g2_flashdb_candidate_log(2u,"driver.a6n-g" /* stock 0x785c80 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+                G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
                 "am_devices_mspi_hongshi_read_bank" /* stock 0x753b34 */,0x140u,
                 "Error - Failed to read bank, resend times %d  ui32Status %d \r\n" /* stock 0x70af64 */,attempts,result);
         if ((g2_flashdb_candidate_flags()&1u)!=0u ||
@@ -32,7 +32,7 @@ uint32_t display_driver_uled_type1_read_bank_5bbe80(uint32_t bank,
     if (attempts==3u) {
         if ((g2_flashdb_candidate_flags()&2u)!=0u)
             g2_flashdb_candidate_log(1u,"driver.a6n-g" /* stock 0x785c80 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+                G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
                 "am_devices_mspi_hongshi_read_bank" /* stock 0x753b34 */,0x148u,
                 "Error - Failed to read bank resending exceeds %d times \r\n" /* stock 0x71465c */,attempts);
         if ((g2_flashdb_candidate_flags()&1u)!=0u ||
@@ -44,7 +44,7 @@ uint32_t display_driver_uled_type1_read_bank_5bbe80(uint32_t bank,
     }
     if ((g2_flashdb_candidate_flags()&2u)!=0u)
         g2_flashdb_candidate_log(4u,"driver.a6n-g" /* stock 0x785c80 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+            G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
             "am_devices_mspi_hongshi_read_bank" /* stock 0x753b34 */,0x150u,
             "am_devices_mspi_hongshi_read ui32Status: 0x%04x  %02x %02x %02x %02x \r\n" /* stock 0x6f9ddc */,result,
             (word>>24)&0xffu,(word>>16)&0xffu,(word>>8)&0xffu,word&0xffu);

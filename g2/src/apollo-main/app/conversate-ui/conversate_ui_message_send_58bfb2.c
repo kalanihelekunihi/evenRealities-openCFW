@@ -20,7 +20,7 @@ uint32_t audio_conversate_exit_prompt_hold_20000be4 = 750u; /* stock .data init 
 
 static const char module[] = "exit_prompt";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\exit_prompt.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\exit_prompt.c";
 static const char function[] = "common_exit_prompt_show";
 static const char invalid[] = "obj is not valid";
 static const char invalid_short[] = "[exit_prompt]obj is not valid";

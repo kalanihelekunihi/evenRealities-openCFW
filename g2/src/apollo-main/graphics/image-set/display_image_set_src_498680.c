@@ -21,7 +21,7 @@ extern void lv_log_add(uint32_t, const char *, uint32_t,
 extern int32_t audio_uart_lv_snprintf_483fd0(char *, uint32_t, const char *, ...);
 
 static const char source_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c";
 static const char function[] = "lv_image_set_src";
 
 static uint32_t get32(const uint8_t *p) {

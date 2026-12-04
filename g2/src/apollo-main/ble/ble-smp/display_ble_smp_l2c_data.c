@@ -11,7 +11,7 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern void audio_ble_wsf_trace(const char *,const char *,...);
 static const char warn[]="WARN",err[]="ERR",info[]="INFO",smp[]="SMP",hci[]="HCI";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_main.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_main.c";
 static const char fn[]="smpL2cDataCback";
 static const char unexpected[]="unexpected packet cmd:%d len:%d, expected:%d";
 static uint32_t cmp(const char *a,const char *b,uint32_t n){

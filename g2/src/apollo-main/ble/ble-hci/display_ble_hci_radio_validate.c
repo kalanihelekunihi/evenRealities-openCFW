@@ -15,7 +15,7 @@ extern void *audio_file_open(const char *,const char *);
 extern uint32_t audio_file_read(void *,uint32_t,uint32_t,void *);
 extern int32_t audio_file_close(void *);
 static const char module[]="srv.em9305";
-static const char source_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\DFU\\service_em9305_dfu.c";
+static const char source_path[]=G2_STOCK_ROOT "\\platform\\service\\DFU\\service_em9305_dfu.c";
 static const char function[]="SVC_Em9305FwReadVersion";
 static const char firmware_path[]="firmware/ble_em9305.bin";
 static const char null_message[]="Invalid parameter: version is NULL";

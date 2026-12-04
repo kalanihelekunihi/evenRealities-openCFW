@@ -35,7 +35,7 @@ void *WsfBufAlloc(uint16_t length) {
     }
     if(audio_log_flags()&2u)
         audio_log_extended(1u,"wsf.buf",
-            "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\wsf\\sources\\port\\freertos\\wsf_buf.c",
+            G2_STOCK_ROOT "\\third_party\\cordio\\wsf\\sources\\port\\freertos\\wsf_buf.c",
             "WsfBufAlloc",G2_FW_SINCE(2, 2, 7, 14, 0x149u, 0x141u),"WsfBufAlloc failed len:%u",length);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x04400000u,

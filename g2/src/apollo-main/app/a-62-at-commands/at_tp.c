@@ -29,7 +29,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "at.tp"; /* ROM 0x78cc2c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\eAT\\at_tp.c"; /* ROM 0x700898 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\service\\eAT\\at_tp.c"; /* ROM 0x700898 */
 static const char fn_test[] = "_atTpTest"; /* ROM 0x78a418 */
 static const char o_gesture_cfg[] = "Gesture cfg: long_press_threshold_ms=%u\r\n"; /* ROM 0x73c560 */
 static const char s_para1[] = "para1: %s"; /* ROM 0x78a424 */

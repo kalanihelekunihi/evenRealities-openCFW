@@ -167,7 +167,7 @@ void device_mgr_fn_004c6a9e(void);
 void device_mgr_fn_004c6ad8(void);
 
 static const char module_tag[] = "device_mgr"; /* ROM 0x78a7f0, also the thread name */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\device_mgr\\device_mgr.c"; /* ROM 0x6f9c74 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\device_mgr\\device_mgr.c"; /* ROM 0x6f9c74 */
 static const char fn_thread_init[] = "DEV_ThreadInit"; /* ROM 0x785a40 */
 static const char thread_init_msg[] = "DEV_ThreadInit\n"; /* ROM 0x785a50 */
 static const char thread_init_short[] = "[device_mgr]DEV_ThreadInit\n"; /* ROM 0x76ac78 */

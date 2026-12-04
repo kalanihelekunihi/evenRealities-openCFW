@@ -5,7 +5,7 @@
 extern uint8_t audio_uart_display_lv_root[]; /* selected RAM0x2006f548 */
 extern void *memset(void *,int,size_t);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,...);
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\lv_init.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\lv_init.c";
 static const char function[]="lv_global_init";
 static const char format[]="Asserted at expression: %s (%s)";
 static const char expression[]="global != NULL";

@@ -9,7 +9,7 @@ extern uint32_t g2_flashdb_candidate_tick(void); /* selected osKernelGetTickCoun
 extern uint32_t PB_TxEncodeNotifyRingConnectInfo(uint32_t);
 uint32_t audio_ble_ring_policy_tick_now(void);
 static const char module[]="ring.policy";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ring_service\\ring_connect_policy.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\ring_service\\ring_connect_policy.c";
 /* Stock 0x49F0DA (_EnterState) */
 void audio_ble_ring_policy_enter_state(uint8_t state) {
     static const char function[]="_EnterState";

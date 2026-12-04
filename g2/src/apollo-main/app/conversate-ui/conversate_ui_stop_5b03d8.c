@@ -14,7 +14,7 @@ extern void audio_conversate_report_5b02e4(uint32_t, uint32_t);
 
 static const char module[] = "conversate";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate.c";
 static const char function[] = "conversate_heartbeat_check";
 static const char message[] = "Heartbeat timeout! Time diff: %u ms, timeout: %u ms";
 static const char short_message[] =

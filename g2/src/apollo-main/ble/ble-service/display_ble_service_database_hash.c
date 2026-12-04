@@ -10,7 +10,7 @@ extern void audio_ble_attc_read_by_type_56c4ee(uint8_t,uint16_t,uint16_t,uint8_t
                                                   const uint8_t *,uint32_t);
 static void database_hash_log(uint8_t level,uint8_t connection) {
     static const char module[]="APP";
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
     static const char name[]="AppDiscReadDatabaseHash";
     static const char message[]="Invalid connId in AppDiscReadDatabaseHash: %d";
     if((audio_log_flags()&2u)!=0u)

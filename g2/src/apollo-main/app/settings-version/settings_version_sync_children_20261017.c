@@ -16,7 +16,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "service.settings";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\settings\\service_settings.c";
+    G2_STOCK_ROOT "\\platform\\service\\settings\\service_settings.c";
 static const char update_function[] = "SVC_Settings_UpdateLeftVersion";
 static const char update_message[] = "recv left version: %s";
 static const char update_short[] = "[service.settings]recv left version: %s";

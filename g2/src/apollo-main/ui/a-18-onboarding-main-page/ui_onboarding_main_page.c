@@ -257,7 +257,7 @@ void ui_onboarding_main_sub_004AAB4C(void);
 /* Stock strings. */
 static const char module_tag[] = "onboarding.ui"; /* ROM 0x789de0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\ui_onboarding_main_page.c"; /* ROM 0x6eaab0 */
+    G2_STOCK_ROOT "\\app\\gui\\onboarding\\ui_onboarding_main_page.c"; /* ROM 0x6eaab0 */
 static const char menu_show_fn[] = "onboarding_menu_show_with_animation"; /* ROM 0x75c570 */
 static const char menu_hide_fn[] = "onboarding_menu_hide_with_animation"; /* ROM 0x75c5b8 */
 static const char menu_null[] = "onboarding_menu_container is NULL"; /* ROM 0x75c594 */

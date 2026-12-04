@@ -170,7 +170,7 @@ extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length,
 
 static const char module_tag[] = "ota.service"; /* ROM 0x78b660 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ota_service\\ota_service.c"; /* ROM 0x6e8f74 */
+    G2_STOCK_ROOT "\\platform\\protocols\\ota_service\\ota_service.c"; /* ROM 0x6e8f74 */
 static const char cmd_parse_fn[] = "_fileCmdParse";      /* ROM 0x787bb0 */
 static const char raw_parse_fn[] = "_fileRawDataParse";  /* ROM 0x7816c4 */
 static const char crc_fn[] = "_fileCaculateCRC";         /* ROM 0x7816d8 */

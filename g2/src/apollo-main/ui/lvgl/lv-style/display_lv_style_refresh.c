@@ -14,4 +14,4 @@ extern void *audio_uart_lv_obj_has_parent_44dca2(void *);
 extern void audio_uart_lv_update_layer_44c50e(void *);
 extern void audio_uart_lv_refresh_draw_452d42(void *);
 extern void audio_uart_lv_refresh_children_44c9dc(void *);
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_style.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_style.c";

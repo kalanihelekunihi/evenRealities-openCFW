@@ -83,7 +83,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "page_state_sync"; /* ROM 0x787c60 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\page_state_sync.c"; /* ROM 0x6fbccc */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\page_state_sync.c"; /* ROM 0x6fbccc */
 static const char init_fn[] = "page_state_sync_init";                        /* ROM 0x779f34 */
 static const char send_fn[] = "send_page_state_to_app";                      /* ROM 0x779f4c */
 static const char main_fn[] = "page_state_sync_dashboard_main";              /* ROM 0x762ef0 */

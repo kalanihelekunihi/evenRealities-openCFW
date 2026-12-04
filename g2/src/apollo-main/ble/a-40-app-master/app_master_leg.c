@@ -39,7 +39,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module_tag[] = "master.leg"; /* ROM 0x78a2c8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_master_leg.c"; /* ROM 0x6d85f4 */
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_master_leg.c"; /* ROM 0x6d85f4 */
 static const char scan_mode_fn[] = "appMasterScanMode"; /* ROM 0x77e0f0 */
 static const char scan_mode_text[] = "appMasterCb.scanMode = %d"; /* ROM 0x769794 */
 static const char scan_mode_short[] = "[master.leg]appMasterCb.scanMode = %d"; /* ROM 0x747a44 */

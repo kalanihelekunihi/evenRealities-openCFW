@@ -288,7 +288,7 @@ void widget_news_end_item_show_no_updates_4f2b30(void *end_item);
 
 static const char module_tag[] = "dashborad.news.widget"; /* ROM 0x77d624 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_widget_news_page.c"; /* ROM 0x6eae4c */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_widget_news_page.c"; /* ROM 0x6eae4c */
 
 static const char load_fn[] = "widget_news_detail_load_content"; /* ROM 0x767e90 */
 static const char expand_null[] = "Expand container is NULL"; /* ROM 0x774528 */

@@ -38,7 +38,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module_tag[] = "prod.pcm"; /* ROM 0x78b7d4 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\product_test\\production_mic_func.c"; /* ROM 0x6eee18 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\product_test\\production_mic_func.c"; /* ROM 0x6eee18 */
 static const char cb_fmt[] = "Production test PCM callback: source=%d, size=%d"; /* ROM 0x72be94 */
 static const char cb_fmt_short[] = "[prod.pcm]Production test PCM callback: source=%d, size=%d"; /* ROM 0x717a64 */
 static const char fn_stereo[] = "production_pcm_callback_stereo"; /* ROM 0x7639d0 */

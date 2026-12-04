@@ -12,7 +12,7 @@ extern void audio_uart_master_display_stop(uint32_t,const void *,uint16_t,uint32
 extern void audio_uart_master_input_event(uint32_t,uint32_t,uint32_t,uint32_t); /* 0x465748 */
 extern void audio_uart_master_control(uint32_t); /* 0x464cba */
 static const char module[]="sync.module.framework";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 static const char fn[]="MasterScheduleModuleDataReplyListener";
 static const char e_length[]="Received slave send sync  data,length = %d";
 static const char c_length[]="[sync.module.framework]Received slave send sync  data,length = %d";

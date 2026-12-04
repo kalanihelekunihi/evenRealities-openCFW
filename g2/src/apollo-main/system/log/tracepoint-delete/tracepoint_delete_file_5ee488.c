@@ -15,7 +15,7 @@ extern void audio_tracepoint_reply_result_5ee134(const uint8_t *);
 extern uint8_t audio_tracepoint_reply_buffer[];
 
 static const char module[]="tp.setting";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\tracepoint\\tracepoint_setting.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\tracepoint\\tracepoint_setting.c";
 static const char function[]="tracepoint_handle_delete_file";
 static const char null_text[]="null";
 static const char request[]="tracepoint delete request magic=%u role=%c file=%s";

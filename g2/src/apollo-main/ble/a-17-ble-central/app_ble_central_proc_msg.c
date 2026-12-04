@@ -197,7 +197,7 @@ extern void DmConnSetScanInterval(uint16_t scan_interval, uint16_t scan_window);
 extern uint8_t GattValueUpdate(const g2_ble_master_ctx_t *ctx, const g2_master_msg_t *msg);
 
 static const char module_tag[] = "ble.master"; /* ROM 0x78a028 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_central.c"; /* ROM 0x6ff9b8 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c"; /* ROM 0x6ff9b8 */
 static const char fn_connect[] = "_masterConnect";                       /* ROM 0x784d10 */
 static const char fn_get_cb[] = "_bleMasterGetCB";                       /* ROM 0x784d20 */
 static const char fn_proc_msg[] = "_masterProcMsg";                       /* ROM 0x784d30 */

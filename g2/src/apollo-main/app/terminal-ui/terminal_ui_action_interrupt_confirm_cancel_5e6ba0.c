@@ -11,7 +11,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "terminal.ui";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_ui.c";
+    G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_ui.c";
 static const char function[] = "terminal_ui_action_interrupt_confirm_cancel";
 static const char cancel_message[] =
     "interrupt confirm cancel: deferred=%d refresh=%lu";

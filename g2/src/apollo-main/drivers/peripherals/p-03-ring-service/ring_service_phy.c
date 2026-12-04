@@ -24,7 +24,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "ring.proto"; /* ROM 0x78bdb0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ring_service\\ring_service.c"; /* ROM 0x6e99a0 */
+    G2_STOCK_ROOT "\\platform\\protocols\\ring_service\\ring_service.c"; /* ROM 0x6e99a0 */
 static const char set_phy_fn[] = "RING_SetPhyProcess"; /* ROM 0x782d80 */
 static const char set_phy_msg[] = "RING_SetPhyProcess connId: %d, txPhys: %d, rxPhys: %d, phyOptions: %d"; /* ROM 0x6fc8e4 */
 static const char set_phy_short[] =

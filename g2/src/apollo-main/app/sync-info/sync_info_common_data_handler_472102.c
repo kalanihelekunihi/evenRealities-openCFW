@@ -23,7 +23,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "sync_info.main";
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\sync_info\\sync_info.c";
+    G2_STOCK_ROOT "\\app\\gui\\sync_info\\sync_info.c";
 static const char function[] = "SyncInfoService_common_data_handler";
 static const char none[] = "(none)";
 static const char decode_failed[] = "sync_info_data_handler protobuf decode failed: %s\n";

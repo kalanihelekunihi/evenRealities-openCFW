@@ -66,7 +66,7 @@ extern void service_even_ai_fn_0049832e(uint32_t event, uint32_t arg);
 
 static const char menu_module_tag[] = "menu.page"; /* ROM 0x78b5b8 */
 static const char menu_source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\menu\\menu_page.c"; /* ROM 0x70ca64 */
+    G2_STOCK_ROOT "\\app\\gui\\menu\\menu_page.c"; /* ROM 0x70ca64 */
 static const char inject_fn[] = "menu_inject_event"; /* ROM 0x781264 */
 static const char absolute_fn[] = "menu_inject_event_absolute"; /* ROM 0x76e0f8 */
 static const char find_fn[] = "menu_find_item_by_name"; /* ROM 0x7796f4 */

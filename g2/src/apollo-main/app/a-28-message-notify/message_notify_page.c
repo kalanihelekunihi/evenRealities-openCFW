@@ -73,7 +73,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char page_tag[] = "message_notify.page"; /* ROM 0x7812c8 */
 static const char page_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\MessageNotify\\message_notify.c"; /* ROM 0x6f45b8 */
+    G2_STOCK_ROOT "\\app\\gui\\MessageNotify\\message_notify.c"; /* ROM 0x6f45b8 */
 static const char reflash_fn[] = "MessageNotify_ReflashEventHandler"; /* ROM 0x756b4c */
 static const char basicinfo_msg[] = "MSG_NOTIF_EVENT_BASICINFO_UPDATE, update_type = %d"; /* ROM 0x72ae20 */
 static const char basicinfo_short[] =

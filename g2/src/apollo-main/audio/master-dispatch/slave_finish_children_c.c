@@ -13,7 +13,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 #define SLAVE_LOG(level, line, fn, fmt, cflags, ...) do { \
     if (audio_log_flags() & 2u) \
         audio_log_extended(level, "app_slave", \
-            "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c", \
+            G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c", \
             fn, line, fmt, __VA_ARGS__); \
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u)) \
         (void)compress_log_output(cflags, "[app_slave]" fmt, "[app_slave]" fmt, __VA_ARGS__); \

@@ -39,7 +39,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module_tag[] = "driver.uled"; /* ROM 0x78a8ec */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\drv_mspi_uled.c"; /* ROM 0x70b064 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled.c"; /* ROM 0x70b064 */
 static const char term_fn[] = "am_mspi0_isr"; /* ROM 0x785ca0, stock reuses the ISR name in uled_mspi_term */
 static const char chip_id_fn[] = "uled_safe_get_chip_id"; /* ROM 0x776db4 */
 static const char offset_fn[] = "uled_set_display_offset"; /* ROM 0x776e14 */

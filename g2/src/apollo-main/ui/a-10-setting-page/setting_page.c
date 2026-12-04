@@ -30,7 +30,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "setting"; /* ROM 0x78e67c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\setting\\setting.c"; /* ROM 0x70f3a4 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\setting\\setting.c"; /* ROM 0x70f3a4 */
 static const char page_fn[] = "setting_page_event_handler"; /* ROM 0x771c78 */
 static const char clicked_fmt[] = "LV_EVENT_CLICKED head_up_angle_calibration:%d"; /* ROM 0x738ad4 */
 static const char clicked_short[] = "[setting]LV_EVENT_CLICKED head_up_angle_calibration:%d"; /* ROM 0x723540 */

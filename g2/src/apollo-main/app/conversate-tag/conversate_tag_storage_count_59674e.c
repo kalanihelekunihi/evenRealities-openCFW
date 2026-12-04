@@ -9,7 +9,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "conversate.tag";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_tag_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_tag_data.c";
 static const char function[] = "conversate_get_tag_storage_count";
 static const char uninitialized[] = "Storage not initialized";
 static const char uninitialized_short[] =

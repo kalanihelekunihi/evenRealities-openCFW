@@ -55,7 +55,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "svc.audio.algo"; /* ROM 0x788670 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_algo.c"; /* ROM 0x7052b4 */
+    G2_STOCK_ROOT "\\platform\\audio\\service_algo.c"; /* ROM 0x7052b4 */
 static const char preprocess_fn[] = "algo_front_data_preprocess"; /* ROM 0x770b14 */
 static const char bad_size[] = "Invalid front pcm data size: %d"; /* ROM 0x764850 */
 static const char bad_size_short[] = "[svc.audio.algo]Invalid front pcm data size: %d"; /* ROM 0x737b74 */

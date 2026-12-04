@@ -129,7 +129,7 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
 int32_t audio_uart_registry_callback_58607a(int32_t event, const uint8_t *payload, uint32_t length, void *context);
 
 static const char module_tag[] = "navigation.main"; /* ROM 0x787a90 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\navigation\\navigation.c"; /* ROM 0x703c64 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\navigation\\navigation.c"; /* ROM 0x703c64 */
 static const char page_event_fn[] = "navigation_page_event_handler"; /* ROM 0x762510 */
 static const char ui_event_fn[] = "navigation_ui_event_handler"; /* ROM 0x76e6a8 */
 static const char fg_id_fmt[] = "foregroundID = %d"; /* ROM 0x781304 */

@@ -19,7 +19,7 @@ extern void g2_flashdb_candidate_log(uint8_t, const char *, const char *,
 extern uint32_t audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "drv.norflash";
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\flash\\drv_mx25u25643g.c";
+static const char file[] = G2_STOCK_ROOT "\\driver\\flash\\drv_mx25u25643g.c";
 static const char function[] = "mx25u25643g_read_data";
 static const char busy[] = "Device is busy\n";
 static const char read_failed[] = "Read data failed\n";

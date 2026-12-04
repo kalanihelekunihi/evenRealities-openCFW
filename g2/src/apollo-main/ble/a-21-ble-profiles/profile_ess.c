@@ -35,7 +35,7 @@ extern void WsfMsgSend(uint8_t handler, void *message); /* 0x4bf9ba */
 static const char dump_label[] = "ESS"; /* ROM 0x4be388 */
 static const char module_tag[] = "profile.ess"; /* ROM 0x78b7f8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ess\\profile_ess.c"; /* ROM 0x6f5444 */
+    G2_STOCK_ROOT "\\platform\\ble\\profiles\\ess\\profile_ess.c"; /* ROM 0x6f5444 */
 static const char send_fn[] = "APP_BleEssSendDataMsg"; /* ROM 0x77a7a4 */
 static const char alloc_fail[] = "APP_BleEssSendDataMsg WsfMsgAlloc failed"; /* ROM 0x741998 */
 static const char alloc_fail_short[] = "[profile.ess]APP_BleEssSendDataMsg WsfMsgAlloc failed"; /* ROM 0x721710 */

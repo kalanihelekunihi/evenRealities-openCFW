@@ -141,7 +141,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char img_tag[] = "common_image_container"; /* ROM 0x775a04 */
 static const char img_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\common_image_container.c"; /* ROM 0x6eba88 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\common_image_container.c"; /* ROM 0x6eba88 */
 static const char fn_create[] = "common_image_create";    /* ROM 0x77e8fc */
 static const char fn_set_data[] = "common_image_set_data"; /* ROM 0x775a1c */
 static const char fn_destroy[] = "common_image_destroy";   /* ROM 0x775a34 */

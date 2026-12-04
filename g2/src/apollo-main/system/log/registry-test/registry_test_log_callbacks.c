@@ -9,7 +9,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 const char audio_uart_registry_distortion_extended[]="PdtDistortionTest recv data len = %d";
 const char audio_uart_registry_distortion_function[]="PdtDistortionTest_common_data_handler";
 const char audio_uart_registry_distortion_source[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\PdtDistortionTest\\pdt_distortion_test.c";
+    G2_STOCK_ROOT "\\app\\gui\\PdtDistortionTest\\pdt_distortion_test.c";
 const char audio_uart_registry_distortion_module[]="pdt_distortion_test";
 const char audio_uart_registry_distortion_compact[]=
     "[pdt_distortion_test]PdtDistortionTest recv data len = %d";
@@ -17,7 +17,7 @@ const char audio_uart_registry_distortion_compact[]=
 const char audio_uart_registry_gray_extended[]="PdtGrayScreen recv data len = %d";
 const char audio_uart_registry_gray_function[]="PdtGrayScreen_common_data_handler";
 const char audio_uart_registry_gray_source[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\PdtGrayScreen\\pdt_gray_screen.c";
+    G2_STOCK_ROOT "\\app\\gui\\PdtGrayScreen\\pdt_gray_screen.c";
 const char audio_uart_registry_gray_module[]="pdt_gray_screen";
 const char audio_uart_registry_gray_compact[]=
     "[pdt_gray_screen]PdtGrayScreen recv data len = %d";
@@ -25,7 +25,7 @@ const char audio_uart_registry_gray_compact[]=
 const char audio_uart_registry_production_extended[]="ProductionTest recv data len = %d";
 const char audio_uart_registry_production_function[]="ProductionTest_common_data_handler";
 const char audio_uart_registry_production_source[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\ProductionTest\\production_test.c";
+    G2_STOCK_ROOT "\\app\\gui\\ProductionTest\\production_test.c";
 const char audio_uart_registry_production_module[]="production_test";
 const char audio_uart_registry_production_compact[]=
     "[production_test]ProductionTest recv data len = %d";

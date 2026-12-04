@@ -48,7 +48,7 @@ extern uint32_t osKernelGetTickCount(void);                                  /* 
 
 static const char module[] = "system_alert"; /* ROM 0x789660 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\SystemAlert\\systemAlert.c"; /* ROM 0x6fd85c */
+    G2_STOCK_ROOT "\\app\\gui\\SystemAlert\\systemAlert.c"; /* ROM 0x6fd85c */
 static const char function[] = "system_alert_page_event_handler"; /* ROM 0x7659d0 */
 static const char clicked[] = "LV_EVENT_CLICKED";                  /* ROM 0x783cf8 */
 static const char clicked_c[] = "[system_alert]LV_EVENT_CLICKED";   /* ROM 0x7659f0 */

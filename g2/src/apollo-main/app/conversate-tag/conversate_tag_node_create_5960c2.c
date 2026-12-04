@@ -20,7 +20,7 @@ typedef struct TagNode {
 
 static const char module[] = "conversate.tag";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_tag_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_tag_data.c";
 static const char function[] = "create_tag_node";
 static const char allocation_failed[] = "Failed to allocate memory for tag node";
 static const char allocation_failed_short[] =

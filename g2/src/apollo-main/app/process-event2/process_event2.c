@@ -29,7 +29,7 @@ extern void audio_uart_send_end4(void); /* 0x45d710 */
 
 static const char module[]="sync.module.framework";
 static const char source_file[]=
- "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+ G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 static const char function_name[]="SyncModuleSendDataHandler";
 static const char null_message[]="sync data is null,ignore it...";
 static const char null_short[]="[sync.module.framework]sync data is null,ignore it...";

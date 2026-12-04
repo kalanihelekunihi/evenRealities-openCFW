@@ -36,7 +36,7 @@ uint32_t display_driver_uled_type0_step_5927ca(void) {
     (void)display_driver_uled_type0_frame_start_5931c0();
     if ((g2_flashdb_candidate_flags()&2u)!=0u)
         g2_flashdb_candidate_log(3u,"driver.jbd4010" /* stock 0x785c90 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+            G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
             "am_devices_mspi_jbd4010_configure" /* stock 0x753c78 */,G2_FW_SINCE(2, 2, 7, 14, 0x115u, 0x114u),
             "canvas_x = %d, canvas_y = %d" /* stock 0x75f7f0 */,12u,10u);
     if ((g2_flashdb_candidate_flags()&1u)!=0u ||

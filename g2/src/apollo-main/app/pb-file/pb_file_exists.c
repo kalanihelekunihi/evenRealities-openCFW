@@ -11,7 +11,7 @@ static const char path[]="/configure/dashboard_ext.proto";
 static const char mode[]="rb";
 static const char module[]="dashboard.layout";
 static const char source_file[]=
- "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_layout.c";
+ G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_layout.c";
 static const char function_name[]="dashboard_layout_pb_file_exists";
 static const char absent[]="layout pb file not found: %s";
 static const char absent_short[]="[dashboard.layout]layout pb file not found: %s";

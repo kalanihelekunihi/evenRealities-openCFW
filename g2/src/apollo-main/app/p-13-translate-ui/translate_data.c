@@ -61,7 +61,7 @@ extern uint32_t g2_translate_dst_display_len;          /* RAM 0x20074af8 */
 
 static const char module[] = "translate.data"; /* ROM 0x789c40 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\translate\\translate_data.c"; /* ROM 0x6fe594 */
+    G2_STOCK_ROOT "\\app\\gui\\translate\\translate_data.c"; /* ROM 0x6fe594 */
 static const char function[] = "translate_data_update"; /* ROM 0x77cf1c */
 static const char m_null[] = "translate_data is NULL"; /* ROM 0x77cf34 */
 static const char s_null[] = "[translate.data]translate_data is NULL"; /* ROM 0x7503c4 */

@@ -9,7 +9,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const uint8_t *const options[2]={display_driver_uled_option_type1,display_driver_uled_option_type0};
 static const char module[]="driver.uled";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\drv_mspi_uled.c";
+static const char path[]=G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled.c";
 static const char function[]="uled_driver_identify";
 static const char no_match[]=" Error - Failed to find uled_driver_opt.\r\n";
 static const char no_match_compact[]="[driver.uled] Error - Failed to find uled_driver_opt.\r\n";

@@ -78,7 +78,7 @@ extern void audio_system_alert_close_464c36(uint32_t app, uint32_t payload, uint
 
 static const char menu_module_tag[] = "menu.page"; /* ROM 0x78b5b8 */
 static const char menu_source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\menu\\menu_page.c"; /* ROM 0x70ca64 */
+    G2_STOCK_ROOT "\\app\\gui\\menu\\menu_page.c"; /* ROM 0x70ca64 */
 static const char reflash_fn[] = "Menu_ReflashEventHandler"; /* ROM 0x76e130 */
 static const char ui_fn[] = "Menu_ui_event_handler"; /* ROM 0x779724 */
 

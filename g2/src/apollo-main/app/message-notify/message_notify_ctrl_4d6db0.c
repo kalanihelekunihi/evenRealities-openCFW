@@ -29,7 +29,7 @@ void pb_notif_settings_trace_4db538(uint8_t reason);
 
 static const char module[] = "pb.notif";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_notification\\pb_service_notification.c";
+    G2_STOCK_ROOT "\\platform\\protocols\\pb_service_notification\\pb_service_notification.c";
 static const char function[] = "PB_RxNotifCtrl";
 static const char null_message[] = "PORINT NULL";
 static const char null_compact[] = "[pb.notif]PORINT NULL";

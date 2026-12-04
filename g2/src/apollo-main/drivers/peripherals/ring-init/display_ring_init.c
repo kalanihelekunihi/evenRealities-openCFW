@@ -13,7 +13,7 @@ extern uint32_t audio_uart_ring_secondary_head_cell; /* RAM0x200746e0 via DAT_00
 extern const uint8_t audio_uart_ring_primary_descriptors[]; /* RAM0x20002c48 via DAT_0046d64c */
 extern const uint8_t audio_uart_ring_secondary_descriptors[]; /* RAM0x20002c78 via DAT_0046d664 */
 static const char audio_uart_ring_init_module[]="font_manager"; /* ROM0x00787a50 */
-static const char audio_uart_ring_init_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\common\\lvgl_font_manager.c"; /* ROM0x006fb45c */
+static const char audio_uart_ring_init_source[]=G2_STOCK_ROOT "\\app\\gui\\common\\lvgl_font_manager.c"; /* ROM0x006fb45c */
 static const char audio_uart_ring_init_function[]="font_manager_init"; /* ROM0x00781228 */
 static const char audio_uart_ring_init_primary_error[]="Failed to create background font manager"; /* ROM0x0073fd94 */
 static const char audio_uart_ring_init_primary_short[]="[font_manager]Failed to create background font manager"; /* ROM0x007202b8 */

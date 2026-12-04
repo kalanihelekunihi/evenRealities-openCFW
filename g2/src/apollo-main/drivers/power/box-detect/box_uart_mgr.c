@@ -58,7 +58,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 extern void g2_recovery_disarm_healthy(void);
 
 static const char module_tag[] = "box_uart_mgr"; /* ROM 0x7856a0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\device_mgr\\box_uart_mgr.c"; /* ROM 0x6f890c */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\device_mgr\\box_uart_mgr.c"; /* ROM 0x6f890c */
 static const char fn_comm_read[] = "comm_read"; /* ROM 0x78a55c */
 static const char fn_process[] = "DEV_BoxRevcMsgProcess"; /* ROM 0x77586c */
 static const char s_msg_err[] = "box rcv msg err\n"; /* ROM 0x77e7e4 */

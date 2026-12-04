@@ -16,7 +16,7 @@ extern uint8_t audio_uart_ring_config_name[16]; /* RAM0x20073e94 */
 extern uint8_t audio_uart_ring_config_idle; /* RAM0x20074fe3, byte access native */
 extern uint32_t audio_uart_font_glyph_cache_callback(void *,void *,uint32_t,uint32_t); /* Thumb callback0x46d239 */
 static const char audio_uart_ring_config_module[]="font_manager"; /* ROM0x00787a50 */
-static const char audio_uart_ring_config_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\common\\lvgl_font_manager.c"; /* ROM0x006fb45c */
+static const char audio_uart_ring_config_source[]=G2_STOCK_ROOT "\\app\\gui\\common\\lvgl_font_manager.c"; /* ROM0x006fb45c */
 static const char audio_uart_ring_config_fn[]="_xip_font_configure"; /* ROM0x00781214 */
 static const char audio_uart_ring_config_hit[]="XIP font load from flash, Name = %s"; /* ROM0x007568a0 */
 static const char audio_uart_ring_config_miss[]="XIP font load error!"; /* ROM0x007795d4 */

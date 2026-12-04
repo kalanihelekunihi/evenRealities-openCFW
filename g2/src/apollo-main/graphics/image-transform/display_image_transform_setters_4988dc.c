@@ -16,7 +16,7 @@ extern void lv_log_add(uint32_t, const char *, uint32_t,
     const char *, const char *, ...);
 
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c";
 static uint32_t get32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8u) |
            ((uint32_t)p[2] << 16u) | ((uint32_t)p[3] << 24u);

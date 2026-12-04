@@ -257,7 +257,7 @@ extern void navigation_update_mode_item_styles_54db30(void);
 
 static const char module_tag[] = "navigation.ui"; /* ROM 0x787ab0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
+    G2_STOCK_ROOT "\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
 static const char title_key[] = "ID_NAVIGATE_SELECT"; /* ROM 0x7813cc */
 static const char layout_top_aligned[] = "top-aligned"; /* ROM 0x78b5e8 */
 static const char layout_normal[] = "normal"; /* ROM 0x78dd54 */

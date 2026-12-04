@@ -7,7 +7,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern void audio_dump_hex(const char *,uint32_t,const uint8_t *,uint32_t);
 static const char module[]="ble.smpdb";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function[]="PrintSmpDbRecord";
 #define E0(level,line,msg) do { if(audio_log_level()&2u) audio_log_extended(level,module,source,function,line,msg); } while(0)
 #define E(level,line,msg,...) do { if(audio_log_level()&2u) audio_log_extended(level,module,source,function,line,msg,__VA_ARGS__); } while(0)

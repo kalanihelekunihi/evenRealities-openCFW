@@ -29,7 +29,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "terminal.ui"; /* ROM 0x78c59c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_query_panel_ui.c"; /* ROM 0x6f0448 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_query_panel_ui.c"; /* ROM 0x6f0448 */
 static const char target_fn[] = "terminal_ui_query_panel_get_selected_target_y"; /* ROM 0x7397f4 */
 static const char clamp_fmt[] = "query align before clamp: idx=%u keep2=%d panel_h=%d view_h=%d pad_t=%d pad_b=%d gap_b=%d safe=%d options_top=%d sel_bottom=%d anchor_bottom=%d target_y=%d max_y=%d browsing=%d"; /* ROM 0x6d2248 */
 static const char clamp_fmt_short[] = "[terminal.ui]query align before clamp: idx=%u keep2=%d panel_h=%d view_h=%d pad_t=%d pad_b=%d gap_b=%d safe=%d options_top=%d sel_bottom=%d anchor_bottom=%d target_y=%d max_y=%d browsing=%d"; /* ROM 0x6d1788 */

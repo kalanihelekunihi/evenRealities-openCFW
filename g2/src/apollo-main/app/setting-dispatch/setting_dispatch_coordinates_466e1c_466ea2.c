@@ -10,7 +10,7 @@ extern void audio_setting_display_start_466890(void);
 extern void audio_dashboard_auto_close_reset_49c0dc(void);
 extern void audio_uart_master_input_event(uint32_t,uint32_t,uint32_t,uint32_t);
 static const char module[]="setting";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\setting\\setting.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\setting\\setting.c";
 static const char y_function[]="setting_handle_y_coordinate_setting";
 static const char x_function[]="setting_handle_x_coordinate_setting";
 static const char y_message[]="set y_coordinate_level = %d";

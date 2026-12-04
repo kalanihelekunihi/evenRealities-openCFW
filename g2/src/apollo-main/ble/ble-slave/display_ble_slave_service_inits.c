@@ -38,7 +38,7 @@ void symbol(uint8_t handler) { \
 }
 /* Stock 0x4BDF98 (APP_BleEusHandlerInit) */
 PROFILE_INIT(audio_ble_eus_handler_init,audio_ble_eus_handler_state,"profile.eus",
- "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\eus\\profile_eus.c",
+ G2_STOCK_ROOT "\\platform\\ble\\profiles\\eus\\profile_eus.c",
  "APP_BleEusHandlerInit","EusHandlerInit",0xa7u,"[profile.eus]EusHandlerInit")
 /* Stock 0x4BE2D6 (APP_BleEssHandlerInit) */
 void audio_ble_ess_handler_init(uint8_t handler) {
@@ -49,9 +49,9 @@ void audio_ble_ess_handler_init(uint8_t handler) {
 }
 /* Stock 0x4BE524 (APP_BleEfsHandlerInit) */
 PROFILE_INIT(audio_ble_efs_handler_init,audio_ble_efs_handler_state,"profile.efs",
- "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\efs\\profile_efs.c",
+ G2_STOCK_ROOT "\\platform\\ble\\profiles\\efs\\profile_efs.c",
  "APP_BleEfsHandlerInit","EfsHandlerInit",0xadu,"[profile.efs]EfsHandlerInit")
 /* Stock 0x4BE7FA (APP_BleNusHandlerInit) */
 PROFILE_INIT(audio_ble_nus_handler_init,audio_ble_nus_handler_state,"profile.nus",
- "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\nus\\profile_nus.c",
+ G2_STOCK_ROOT "\\platform\\ble\\profiles\\nus\\profile_nus.c",
  "APP_BleNusHandlerInit","NusHandlerInit",0xa6u,"[profile.nus]NusHandlerInit")

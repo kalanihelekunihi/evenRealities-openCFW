@@ -9,7 +9,7 @@ extern void audio_td_notify_state_clear(void);
 extern uint32_t audio_terminal_request_display(uint8_t,uint32_t);
 
 static const char module[]="terminal.pb";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_pb_msg_handler.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_pb_msg_handler.c";
 static const char function[]="terminal_action_error_msg";
 static const char message[]="recv terminal error msg: err_code=%d";
 static const char short_message[]="[terminal.pb]recv terminal error msg: err_code=%d";

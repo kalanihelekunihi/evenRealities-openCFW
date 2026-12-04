@@ -12,7 +12,7 @@ extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.master";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_central.c";
+static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
 /* Stock 0x004A2300 (APP_MasterResetRetryConnectCnt) */
 void audio_ble_master_reset_retry_count(void) {
     uint32_t previous=audio_ble_master_connect_wait;

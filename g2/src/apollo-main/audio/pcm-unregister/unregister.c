@@ -17,7 +17,7 @@ extern void audio_log_simple(uint32_t mask, const char *format,
 
 static const char module[] = "svc.audio";
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_audio.c";
+    G2_STOCK_ROOT "\\platform\\audio\\service_audio.c";
 static const char function[] = "SVC_PcmAppUnregister";
 static const char none[] = "No PCM app registered";
 static const char simple_none[] = "[svc.audio]No PCM app registered";

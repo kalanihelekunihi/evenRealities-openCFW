@@ -44,7 +44,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "ble.ring";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ring\\profile_ring.c";
+    G2_STOCK_ROOT "\\platform\\ble\\profiles\\ring\\profile_ring.c";
 static const char enable_fn[] = "_ringEnableCccd";
 static const char proc_fn[] = "APP_BleRingProcMsg";
 static const char receive_fn[] = "_bleRingReceiveData";

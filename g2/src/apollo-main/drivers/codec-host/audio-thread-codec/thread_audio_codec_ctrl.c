@@ -75,7 +75,7 @@ extern int32_t osDelay(uint32_t ticks);                                       /*
 extern uint32_t osKernelGetTickCount(void);                                   /* 0x4490cc */
 
 static const char module[] = "thread.audio"; /* ROM 0x7899a0 */
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_audio.c"; /* ROM 0x706fec */
+static const char file[] = G2_STOCK_ROOT "\\platform\\threads\\thread_audio.c"; /* ROM 0x706fec */
 
 static const char fn_init[] = "AUD_ThreadInit"; /* ROM 0x7899b0 */
 static const char thread_fail[] = "osThreadNew fail"; /* ROM 0x784130 */

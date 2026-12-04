@@ -16,7 +16,7 @@ extern uint8_t audio_uart_registry_context_20003a40[];
 
 static const char module[] = "setting";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\setting\\setting.c";
+    G2_STOCK_ROOT "\\app\\gui\\setting\\setting.c";
 static const char function[] = "Setting_ui_event_handler";
 static const char start_message[] = "setting DISPLAY_STARTUP";
 static const char start_short[] = "[setting]setting DISPLAY_STARTUP";

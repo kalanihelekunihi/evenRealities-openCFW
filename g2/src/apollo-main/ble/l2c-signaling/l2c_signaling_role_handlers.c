@@ -19,8 +19,8 @@ extern void audio_ble_dm_l2c_cmd_rej_ind_56e5a4(uint16_t,uint16_t);
 static const char err[]="ERR",warn[]="WARN",info[]="INFO",module[]="L2C",hci[]="HCI";
 static const char message[]="invalid msg code:%d len:%d l2cLen:%d";
 static const char master_fn[]="l2cMasterRxSignalingPkt",slave_fn[]="l2cSlaveRxSignalingPkt";
-static const char master_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_master.c";
-static const char slave_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_slave.c";
+static const char master_source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_master.c";
+static const char slave_source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_slave.c";
 static uint16_t rd16(const uint8_t *p){return (uint16_t)((uint32_t)p[0]|((uint32_t)p[1]<<8));}
 static void invalid(uint8_t master,uint8_t code,uint16_t cmd_len,uint16_t l2c_len){
     uint8_t level;

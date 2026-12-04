@@ -11,7 +11,7 @@ extern uint32_t g2_flashdb_candidate_flags(void);
 extern void g2_flashdb_candidate_log(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t audio_log_simple(uint32_t,const char *,const char *,...);
 static const char blob_module[]="db.api";
-static const char blob_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\db_api\\service_db_api.c";
+static const char blob_file[]=G2_STOCK_ROOT "\\platform\\service\\flashDB\\db_api\\service_db_api.c";
 static const char blob_function[]="SVC_FlashDBBlobWrite";
 static const char blob_fail[]="set the %s value fail, ret = %d\n";              /* 2.2.7.14 ROM 0x761714 */
 static const char blob_fail_short[]="[db.api]set the %s value fail, ret = %d\n";   /* 2.2.7.14 ROM 0x74ae98 */

@@ -135,7 +135,7 @@ extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length,
 
 static const char ota_tag[] = "ota.service"; /* ROM 0x78b660 */
 static const char ota_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ota_service\\ota_service.c"; /* ROM 0x6e8f74 */
+    G2_STOCK_ROOT "\\platform\\protocols\\ota_service\\ota_service.c"; /* ROM 0x6e8f74 */
 static const char fn_set_fw_addr[] = "_evenOtaSetFwAddr"; /* ROM 0x781584 */
 static const char fn_verify[] = "_verifyFlashContent"; /* ROM 0x781598 */
 static const char fn_reply[] = "_evenOtaReplyToAPP"; /* ROM 0x7815ac */

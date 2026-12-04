@@ -11,7 +11,7 @@ extern void audio_uart_frame_respond(void *,void *); /* native 0x49225a */
 extern uint32_t audio_uart_user_response(uint32_t,const void *,uint32_t,uint32_t);
 
 static const char module[]="sync.module.framework";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 static const char user[]="UserDataReplyListener";
 static const char peer[]="PeerDataReplyListener";
 static const char length_text[]="Received user data command,length = %d";

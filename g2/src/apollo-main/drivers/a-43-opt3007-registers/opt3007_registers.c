@@ -26,7 +26,7 @@ void opt3007_register_write_513780(uint8_t reg, uint16_t value);
 
 static const char s_module[] = "drv.opt.r"; /* ROM 0x78b654 */
 static const char s_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\sensor\\als\\opt3007\\opt3007_registers.c"; /* ROM 0x6e8f20 */
+    G2_STOCK_ROOT "\\driver\\sensor\\als\\opt3007\\opt3007_registers.c"; /* ROM 0x6e8f20 */
 static const char s_assign_fn[] = "ti_opt3007_assignRegistermap"; /* ROM 0x762bd0 */
 static const char s_assigning[] = "Assigning register map\n\n"; /* ROM 0x76ee6c */
 static const char s_assigning_short[] = "[drv.opt.r]Assigning register map\n\n"; /* ROM 0x757350 */

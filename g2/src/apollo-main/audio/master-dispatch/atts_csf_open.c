@@ -17,7 +17,7 @@ static const char hci_label[] = "HCI";
 static const char invalid[] = "Invalid connId in AttsCsfConnOpen: %d";
 static const char function_name[] = "AttsCsfConnOpen";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c";
 
 /* Native 0x52d370. The first CSF row starts at RAM 0x20073e04. */
 void audio_ble_slave_apply_flags_52d370(uint32_t connection, uint32_t flag,

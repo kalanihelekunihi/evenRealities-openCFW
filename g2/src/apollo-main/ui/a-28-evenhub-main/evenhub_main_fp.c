@@ -42,7 +42,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char eh_tag[] = "evenhub.main"; /* ROM 0x785e70 */
 static const char eh_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\evenhub_main.c"; /* ROM 0x702988 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_main.c"; /* ROM 0x702988 */
 static const char fn_data[] = "evenhub_common_data_handler"; /* ROM 0x76b848 */
 static const char cd_type[] = "evenhub_common_data_handler eventType = %d"; /* ROM 0x73ed40 */
 static const char cd_type_s[] = "[evenhub.main]evenhub_common_data_handler eventType = %d"; /* ROM 0x7150ac */

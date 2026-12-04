@@ -36,7 +36,7 @@ void display_driver_uled_type1_set_brightness_5bc6ae(int32_t level,
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(4u,
             "driver.a6n-g" /* stock 0x785c80 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+            G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
             "am_devices_mspi_hongshi_setBrightness" /* stock 0x749754 */,0x271u,
             "hongshi Brightness level %d, reg val %d\r\n" /* stock 0x73e3cc */,level,current);
     if ((g2_flashdb_candidate_flags() & 1u) ||

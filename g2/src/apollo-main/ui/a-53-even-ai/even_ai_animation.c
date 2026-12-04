@@ -125,7 +125,7 @@ extern void audio_uart_master_display_refresh(uint32_t app, const void *data, ui
                                               uint32_t flags); /* 0x464bb2 inter-eye sync send */
 
 static const char module_tag[] = "even_ai.animation"; /* ROM 0x77f360 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\even_ai_animation.c"; /* ROM 0x6fa25c */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\EvenAI\\even_ai_animation.c"; /* ROM 0x6fa25c */
 static const char fn_show_phase[] = "even_ai_animation_show_phase"; /* ROM 0x75fdd0 */
 static const char fn_update[] = "even_ai_animation_update"; /* ROM 0x76b6c0 */
 static const char fn_apply_sync[] = "even_ai_animation_apply_sync"; /* ROM 0x75fdf0 */

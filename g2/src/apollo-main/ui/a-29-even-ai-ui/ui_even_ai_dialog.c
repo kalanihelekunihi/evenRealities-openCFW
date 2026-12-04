@@ -45,7 +45,7 @@ extern void audio_lv_object_position_43f09a(void *obj, int32_t x, int32_t y);
 
 static const char module_tag[] = "even_ai.ui"; /* ROM 0x78c824 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\ui_even_ai.c"; /* ROM 0x710f64 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenAI\\ui_even_ai.c"; /* ROM 0x710f64 */
 static const char window_fn[] = "even_ai_manage_char_window"; /* ROM 0x773e7c */
 static const char window_msg[] =
     "Even AI: Character window management completed, removed %d dialogs, total chars: %d"; /* ROM 0x6eaa5c */

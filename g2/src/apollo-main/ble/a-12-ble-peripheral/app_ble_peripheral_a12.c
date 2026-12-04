@@ -36,7 +36,7 @@ extern uint32_t compress_log_output(uint32_t mask, const char *format,
 
 static const char module[] = "ble.Slave"; /* ROM 0x78a070 */
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_peripheral.c"; /* ROM 0x6f809c */
+    G2_STOCK_ROOT "\\platform\\ble\\app_ble_peripheral.c"; /* ROM 0x6f809c */
 
 static const char fn_name_get[] = "APP_BleNameGet";                 /* ROM 0x784e40 */
 static const char adv_name[] = "adv name = %s";                     /* ROM 0x784e50 */

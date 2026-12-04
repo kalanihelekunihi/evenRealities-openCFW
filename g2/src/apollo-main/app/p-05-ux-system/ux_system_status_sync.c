@@ -56,7 +56,7 @@ extern uint32_t audio_ble_peer_ring_status_47d8f0(void);  /* 0x47d8f0 UX_GetPeer
 
 static const char module[] = "ux.setting"; /* ROM 0x78c908 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\ux\\ux_system\\ux_system.c"; /* ROM 0x70874c */
+    G2_STOCK_ROOT "\\app\\ux\\ux_system\\ux_system.c"; /* ROM 0x70874c */
 static const char function[] = "UX_LocalSystemStatusSyncHandler"; /* ROM 0x768170 */
 
 static const char s_raw[] = "raw_data = 0x%x,len = %d"; /* ROM 0x774758 */

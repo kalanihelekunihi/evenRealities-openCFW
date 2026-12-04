@@ -130,7 +130,7 @@ int32_t SVC_CodecDfu(uint32_t reserved);
 int32_t SVC_CodecCheckAndUpgrade(uint8_t force);
 
 static const char module[] = "codec.dfu"; /* ROM 0x78be70 */
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_dfu.c"; /* ROM 0x6fcbb4 */
+static const char file[] = G2_STOCK_ROOT "\\platform\\audio\\service_codec_dfu.c"; /* ROM 0x6fcbb4 */
 static const char package_path[] = "/firmware/codec.bin"; /* ROM 0x782e84 */
 static const char load_mode[] = "r+";    /* ROM 0x5780dc (inline) */
 static const char version_mode[] = "r+"; /* ROM 0x5787d4 (inline) */

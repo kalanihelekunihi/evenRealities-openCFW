@@ -9,7 +9,7 @@ extern void audio_ble_dm_l2c_conn_update_cnf_56e580(uint16_t,uint16_t);
 static const char warn[]="WARN",err[]="ERR",info[]="INFO",hci[]="HCI",module[]="L2C";
 static const char message[]="conn update req timeout";
 static const char function_name[]="l2cSlaveReqTimeout";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_slave.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_slave.c";
 
 void audio_ble_l2c_slave_req_timeout_536b40(const uint8_t *event){
     uint8_t level=0u;

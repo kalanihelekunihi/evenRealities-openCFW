@@ -21,7 +21,7 @@ int32_t _nvdbCheckSensorCaldata(void);
 
 static const char module_tag[] = "nv.s.cald"; /* ROM 0x78c014 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\NV\\service_nvdb_sensor_caldata.c"; /* ROM 0x6de7f4 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\NV\\service_nvdb_sensor_caldata.c"; /* ROM 0x6de7f4 */
 static const char key_scald[] = "nvSCald"; /* ROM 0x78e634 */
 static const char key_scald_ag[] = "nvSCaldAG"; /* ROM 0x78c020 */
 static const char update_fn[] = "_nvdbUpdataSensorCaldata"; /* ROM 0x77140c */

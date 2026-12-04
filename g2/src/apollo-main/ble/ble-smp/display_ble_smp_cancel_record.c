@@ -14,8 +14,8 @@ extern uint8_t *smpDbGetRecord(uint8_t); /* native 0x541fb8 */
 
 static const char err[]="ERR", warn[]="WARN", info[]="INFO";
 static const char smp[]="SMP", hci[]="HCI";
-static const char sc_main[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_sc_main.c";
-static const char db_main[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_db.c";
+static const char sc_main[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_sc_main.c";
+static const char db_main[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_db.c";
 static const char ccb_name[]="smpCcbByConnId", cancel_name[]="SmpScGetCancelMsgWithReattempt", fail_name[]="SmpDbPairingFailed";
 static const char cancel_msg[]="SmpScGetCancelMsgWithReattempt: %d";
 static const char fail_msg[]="SmpDbPairingFailed: connId: %d";

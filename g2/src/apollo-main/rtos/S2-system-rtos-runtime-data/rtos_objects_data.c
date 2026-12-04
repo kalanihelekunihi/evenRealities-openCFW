@@ -33,4 +33,4 @@ volatile uint32_t g2_uart_sync_break_errors;   /* RAM 0x2007462c */
  * strings of that function are in system/log/sync-timer. */
 const char audio_uart_timer_module[] = "sync.module.framework"; /* ROM 0x77c07c */
 const char audio_uart_timer_source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c"; /* ROM 0x705fb8 */
+    G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c"; /* ROM 0x705fb8 */

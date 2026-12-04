@@ -46,7 +46,7 @@ uint32_t even_ai_action7_timeout_ms(void)
 #endif
 
 static const char log_module[] = "even_ai.page";
-static const char log_path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\even_ai.c";
+static const char log_path[] = G2_STOCK_ROOT "\\app\\gui\\EvenAI\\even_ai.c";
 static const char log_function[] = "even_ai_async_update_data";
 static const char action_text[] = "[even ai]action_id = %d, action_type = %d";
 static const char action_short[] = "[even_ai.page][even ai]action_id = %d, action_type = %d";

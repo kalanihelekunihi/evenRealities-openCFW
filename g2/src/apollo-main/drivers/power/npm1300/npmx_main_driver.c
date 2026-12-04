@@ -172,7 +172,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "npmx_driver"; /* ROM 0x78b618 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\npmx_driver_transplant\\src\\npmx_main_driver.c"; /* ROM 0x6e103c */
+    G2_STOCK_ROOT "\\driver\\npmx_driver_transplant\\src\\npmx_main_driver.c"; /* ROM 0x6e103c */
 
 static const char fn_i2c_read[] = "npmx_backend_i2c_read"; /* ROM 0x779ab4 */
 static const char fn_i2c_write[] = "npmx_backend_i2c_write"; /* ROM 0x779acc */

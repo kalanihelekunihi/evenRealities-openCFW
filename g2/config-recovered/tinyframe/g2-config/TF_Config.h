@@ -43,7 +43,7 @@ void elog_output(uint8_t level, const char *tag, const char *file,
 uint32_t compressed_log_output(uint32_t flags, const char *format,
                                const char *text, ...);
 #define G2_TF_SOURCE_PATH \
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\TinyFrame\\TinyFrame.c"
+    G2_STOCK_ROOT "\\third_party\\TinyFrame\\TinyFrame.c"
 /* Every TF_Error in TinyFrame.c passes at most one argument. */
 #define TF_Error(format, ...)                                                 \
     do {                                                                      \

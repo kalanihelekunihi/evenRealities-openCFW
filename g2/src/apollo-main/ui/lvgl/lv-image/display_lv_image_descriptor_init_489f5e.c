@@ -16,7 +16,7 @@ const uint8_t audio_uart_lv_palette_table_716330[57] = {
 };
 
 static const char palette_source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_palette.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_palette.c";
 static const char palette_function[] = "lv_palette_main";
 static const char palette_error[] = "Invalid palette: %d";
 

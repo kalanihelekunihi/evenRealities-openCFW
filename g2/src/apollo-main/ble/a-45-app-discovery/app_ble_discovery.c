@@ -51,7 +51,7 @@ extern uint8_t APP_BleAnccSvcDiscover(uint8_t conn_id, uint16_t *handles); /* 0x
 extern uint32_t Thread_SendEvtToRingTask(uint32_t flags); /* 0x4c543e */
 
 static const char module_tag[] = "ble.disc"; /* ROM 0x78a058 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_discovery.c"; /* ROM 0x6f7fc4 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\ble\\app_ble_discovery.c"; /* ROM 0x6f7fc4 */
 static const char fn_name[] = "APP_BleServerDiscCback"; /* ROM 0x774eac */
 static const char s_init[] = "APP_DISC_INIT DmConnRole(connId) = %d"; /* ROM 0x74733c */
 static const char c_init[] = "[ble.disc]APP_DISC_INIT DmConnRole(connId) = %d"; /* ROM 0x731394 */

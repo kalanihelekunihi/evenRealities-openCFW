@@ -67,7 +67,7 @@ void evenhub_lock_data_4d9b4a(void);
 void evenhub_unlock_data_4d9ba6(void);
 
 #define EVENHUB_PARSER_MODULE "evenhub.data_parser" /* ROM 0x77f3b0 */
-#define EVENHUB_PARSER_SOURCE "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\evenhub_data_parser.c" /* ROM 0x6f3434 */
+#define EVENHUB_PARSER_SOURCE G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_data_parser.c" /* ROM 0x6f3434 */
 
 #define EH_DP_LOG(level, fn, line, mask, fmt, ...) do { \
     if (audio_log_flags() & 2u) \

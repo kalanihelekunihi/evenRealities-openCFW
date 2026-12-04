@@ -201,7 +201,7 @@ extern evenhub_node_t *evenhub_container_find_node_by_id_4e0cce(uint32_t id);
 
 static const char dp_tag[] = "evenhub.data_parser"; /* ROM 0x77f3b0 */
 static const char dp_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\evenhub_data_parser.c"; /* ROM 0x6f3434 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_data_parser.c"; /* ROM 0x6f3434 */
 static const char dp_fn[] = "evenhub_data_parser"; /* ROM 0x77f3d8 */
 static const char dp_none[] = "(none)"; /* ROM 0x78d59c */
 

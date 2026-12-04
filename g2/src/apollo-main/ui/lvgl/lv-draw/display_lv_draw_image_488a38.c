@@ -22,7 +22,7 @@ extern uint32_t audio_uart_lv_area_intersect_450bcc(void *, const void *,
                                                      const void *);
 
 static const char source_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw_image.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw_image.c";
 static const char source_func[] = "lv_draw_image";
 static const char null_src[] = "Image draw: src is NULL";
 static const char info_failed[] = "Couldn't get info about the image";

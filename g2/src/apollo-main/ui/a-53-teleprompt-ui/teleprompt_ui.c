@@ -228,7 +228,7 @@ extern void lv_label_set_recolor_499790(void *label, uint8_t enable);
 extern const char *audio_uart_page_text_pointer_4997f8(const void *label);      /* lv_label_get_text */
 
 static const char module_tag[] = "teleprompt.ui"; /* ROM 0x7897d0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt_ui.c"; /* ROM 0x6fd97c */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\teleprompt\\teleprompt_ui.c"; /* ROM 0x6fd97c */
 static const char unknown_state[] = "UNKNOWN_STATE"; /* ROM 0x7897b0 */
 static const char unknown_event[] = "UNKNOWN_EVENT"; /* ROM 0x7897c0 */
 

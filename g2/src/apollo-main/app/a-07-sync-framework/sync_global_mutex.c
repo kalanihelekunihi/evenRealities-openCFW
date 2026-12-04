@@ -27,7 +27,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "sync.module.framework"; /* ROM 0x77c07c */
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c"; /* ROM 0x705fb8 */
+    G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c"; /* ROM 0x705fb8 */
 static const char function_name[] = "initGlobalVariableMutex"; /* ROM 0x77c0c4 */
 static const char mutex_name[] = "GlobalVarMutex"; /* ROM 0x789590 */
 static const char e_failed[] = "创建全局变量互斥锁失败"; /* ROM 0x75a614 */

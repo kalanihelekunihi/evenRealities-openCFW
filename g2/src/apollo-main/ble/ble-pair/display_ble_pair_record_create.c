@@ -28,7 +28,7 @@ uint8_t *audio_ble_pair_oldest_for_role_47a6b4(uint8_t role){
     return oldest;
 }
 static const char module[]="ble.smpdb";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function_name[]="AppDbNewRecord";
 static void full_log(uint8_t role){
     static const char plain[]="Database full for role: %s. Deleting the oldest record.";

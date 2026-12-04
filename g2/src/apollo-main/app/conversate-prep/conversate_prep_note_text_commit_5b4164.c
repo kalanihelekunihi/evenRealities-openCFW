@@ -9,7 +9,7 @@ extern void audio_conversate_prep_note_layout_parse_5b4000(const void *, uint32_
 
 static const char module[] = "conversate.data";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_comm_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_comm_data.c";
 static const char function[] = "conversate_prep_note_layout_rebuild";
 static const char message[] = "prep note layout rebuild skipped, empty input";
 static const char short_message[] =

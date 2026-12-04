@@ -25,7 +25,7 @@ static uint32_t get32(const uint8_t *p) {
 static void gate_warn(uint32_t code) {
     static const char module[] = "page.mgr";
     static const char path[] =
-        "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\page_manager\\page_manager.c";
+        G2_STOCK_ROOT "\\framework\\page_manager\\page_manager.c";
     static const char function[] = "page_manager_container_event_cb";
     static const char message[] = "enqueue page event failed, code=0x%X";
     static const char compact[] = "[page.mgr]enqueue page event failed, code=0x%X";

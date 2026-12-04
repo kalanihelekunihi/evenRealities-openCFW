@@ -16,7 +16,7 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ring.proto";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ring_service\\ring_service.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\ring_service\\ring_service.c";
 static const char touch_fn[]="RING_CmdTouchUpdata";
 static const char touch_fmt[]="RING_CmdTouchUpdata tick = %d, type = %d";
 static const char touch_short[]="[ring.proto]RING_CmdTouchUpdata tick = %d, type = %d";
@@ -119,7 +119,7 @@ void audio_uart_ring_wear_report_4728b2(const uint8_t *packet) {
 }
 void audio_uart_ring_disable_touch_4c4fe4(void) {
     static const char task_module[]="task.ring";
-    static const char task_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ring.c";
+    static const char task_path[]=G2_STOCK_ROOT "\\platform\\threads\\thread_ring.c";
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(4u,task_module,task_path,disable_fn,0x103u,disable_text);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)

@@ -1,7 +1,7 @@
 /* Native null branch inside lv_timer_pause 0x464512. */
 #include <stdint.h>
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_timer.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_timer.c";
 static const char function[]="lv_timer_pause";
 static const char format[]="Asserted at expression: %s (%s)";
 static const char condition[]="timer != NULL";

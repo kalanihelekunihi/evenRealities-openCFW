@@ -51,7 +51,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "wear.detect"; /* ROM 0x78c914 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\ux\\ux_wear_detect\\ux_wear_detect.c"; /* ROM 0x6f7cf0 */
+    G2_STOCK_ROOT "\\app\\ux\\ux_wear_detect\\ux_wear_detect.c"; /* ROM 0x6f7cf0 */
 static const char handler_fn[] = "WearDetect_DataHandler"; /* ROM 0x77d864 */
 static const char invalid_data[] = "Invalid wear detect data"; /* ROM 0x774790 */
 static const char invalid_data_short[] = "[wear.detect]Invalid wear detect data"; /* ROM 0x7514a4 */

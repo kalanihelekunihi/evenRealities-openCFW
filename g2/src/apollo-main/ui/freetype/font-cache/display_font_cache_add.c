@@ -7,7 +7,7 @@ extern void *audio_uart_font_cache_acquire_data(void *);
 extern void *lv_cache_entry_get_data(void *);
 extern void audio_uart_font_cache_entry_delete(void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\cache\\lv_cache.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\cache\\lv_cache.c";
 typedef void *(*lookup_fn)(void *,const void *,uint32_t);
 typedef void (*remove_fn)(void *,void *,uint32_t);
 typedef void *(*create_fn)(void *,const void *,uint32_t);

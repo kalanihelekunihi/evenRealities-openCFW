@@ -6,7 +6,7 @@ extern void *audio_uart_lv_realloc_44f76a(void *,uint32_t);
 extern void *audio_uart_lv_heap_alloc(uint32_t);
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char style_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_style.c";
-static const char misc_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_style.c";
+static const char style_path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_style.c";
+static const char misc_path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_style.c";
 
 

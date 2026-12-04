@@ -99,7 +99,7 @@ extern uint32_t audio_quicklist_refresh_enabled_4434d0(uint32_t app_id);
 extern uint32_t audio_uart_lcd_status(void);                     /* 0x49eb8e: RAM 0x20074edc */
 
 static const char module_tag[] = "pb.onboarding"; /* ROM 0x787e20 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_onboarding\\pb_service_onboarding.c"; /* ROM 0x6d95cc */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_onboarding\\pb_service_onboarding.c"; /* ROM 0x6d95cc */
 static const char fn_frame[] = "APP_PbRxOnboardingFrameDataProcess";      /* ROM 0x757ae8 */
 static const char fn_rx_config[] = "PB_RxOnboardingConfig";               /* ROM 0x77a48c */
 static const char fn_tx_config[] = "APP_PbTxEncodeOnboardingConfig";      /* ROM 0x7635d0 */

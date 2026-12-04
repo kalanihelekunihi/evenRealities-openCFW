@@ -10,7 +10,7 @@ extern uint32_t audio_uart_lv_allocation_size_4d05e4(void *);
 extern void audio_uart_lv_heap_free(void *); /* selected 0x44f758 */
 extern void *audio_uart_lv_malloc(uint32_t); /* selected 0x44f718 */
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\stdlib\\lv_mem.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\stdlib\\lv_mem.c";
 void *audio_uart_lv_pool_realloc_484234(void *pool_cell,void *ptr,uint32_t size) {
     volatile uint32_t *pool=(volatile uint32_t *)pool_cell;
     if(xQueueSemaphoreTake((void *)(uintptr_t)pool[0],UINT32_MAX)!=1)return 0;

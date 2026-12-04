@@ -102,7 +102,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "dashboard"; /* ROM 0x78a6b8 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard.c"; /* ROM 0x701624 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard.c"; /* ROM 0x701624 */
 static const char send_fn[] = "dashboard_send_notification_status_to_app"; /* ROM 0x73d3fc */
 static const char send_msg[] = "dashboard send notification to app, unread_count=%d"; /* ROM 0x7281a4 */
 static const char send_msg_short[] = "[dashboard]dashboard send notification to app, unread_count=%d"; /* ROM 0x70a5e4 */

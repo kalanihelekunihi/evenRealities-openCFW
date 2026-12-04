@@ -14,7 +14,7 @@ extern void lv_log_add(uint32_t level, const char *file, uint32_t line,
                                 const char *function, const char *format, ...); /* 0x44d25c */
 
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c"; /* ROM 0x6e09c4 */
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c"; /* ROM 0x6e09c4 */
 static const char function_name[] = "lv_image_get_src"; /* ROM 0x780d00 */
 static const char assert_format[] = "Asserted at expression: %s (%s)"; /* ROM 0x761a90 */
 static const char null_expression[] = "obj != NULL"; /* ROM 0x78b348 */

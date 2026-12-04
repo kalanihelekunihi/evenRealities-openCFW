@@ -10,7 +10,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern void audio_ble_hci_wsf_trace(const char *,const char *,...);
 typedef void (*l2c_rx_cb)(uint32_t,uint32_t,uint8_t *);
 static const char err[]="ERR",warn[]="WARN",info[]="INFO",module[]="L2C",hci[]="HCI";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_main.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_main.c";
 static const char function[]="l2cRxSignalingPkt";
 static const char message[]="Invalid role configuration: role=%d";
 static void invalid_role(uint8_t role) {

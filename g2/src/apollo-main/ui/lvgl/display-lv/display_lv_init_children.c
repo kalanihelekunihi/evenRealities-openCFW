@@ -55,7 +55,7 @@ extern void *audio_uart_lv_malloc(uint32_t);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 void audio_uart_lv_span_stack_init_4c6d04(void)
 {
-    static const char source[] = "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\span\\lv_span.c";
+    static const char source[] = G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\span\\lv_span.c";
     static const char function[] = "lv_span_stack_init";
     void *stack = audio_uart_lv_malloc(1796u);
     *(volatile uint32_t *)(void *)(audio_uart_display_lv_root+452u) = (uint32_t)(uintptr_t)stack;
@@ -77,7 +77,7 @@ void audio_uart_lv_image_memzero_488f40(void *object,uint32_t size)
 extern void *audio_uart_lv_list_prepend_482b12(uint32_t *);
 void *audio_uart_lv_image_decoder_create_4890c8(void)
 {
-    static const char source[] = "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_image_decoder.c";
+    static const char source[] = G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_image_decoder.c";
     void *decoder = audio_uart_lv_list_prepend_482b12(
         (uint32_t *)(void *)(audio_uart_display_lv_root+0x128u));
     if(decoder == 0) {
@@ -97,7 +97,7 @@ void audio_uart_lv_bin_decoder_close_4c7e28(void *,void *);
 /* Full native4c794c..4c79ce: lv_bin_decoder_init, not filesystem init. */
 void audio_uart_lv_bin_decoder_init_4c794c(void)
 {
-    static const char source[] = "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[] = G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     static const char function[] = "lv_bin_decoder_init";
     static const char name[] = "BIN";
     uint8_t *decoder = audio_uart_lv_image_decoder_create_4890c8();
@@ -173,7 +173,7 @@ uint32_t audio_uart_lv_bin_decoder_info_4c79d0(void *decoder,void *descriptor,vo
     volatile uint32_t *h=header;
     const char *src=(void *)(uintptr_t)*(volatile uint32_t *)(dsc+12u);
     uint8_t type=dsc[16];
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     static const char function[]="lv_bin_decoder_info";
     if(type==0u) {
         audio_uart_lv_grid_copy_454738(header,src,12u);
@@ -249,7 +249,7 @@ void *audio_uart_lv_bin_decoder_data_get_4c81a2(void *descriptor)
 {
     volatile uint32_t *dsc=descriptor;
     void *data=(void *)(uintptr_t)dsc[18];
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     if(data==0) {
         data=audio_uart_lv_heap_alloc(68u);
         if(data==0) {
@@ -302,7 +302,7 @@ uint32_t audio_uart_lv_bin_decoder_open_4c7b24(void *decoder,void *descriptor)
         if(file==0) {audio_uart_lv_bin_decoder_data_free_4c8210(descriptor);return 0u;}
         uint32_t fs=audio_uart_lv_fs_file_open_4c6d9a(file,(void *)(uintptr_t)d[3],2u);
         if((uint8_t)fs!=0u) {
-            lv_log_add(2u,"D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c",213u,"lv_bin_decoder_open","Open file failed: %d",(uint8_t)fs);
+            lv_log_add(2u,G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c",213u,"lv_bin_decoder_open","Open file failed: %d",(uint8_t)fs);
             audio_uart_lv_heap_free(file);audio_uart_lv_bin_decoder_data_free_4c8210(descriptor);return 0u;
         }
         data[0]=(uint32_t)(uintptr_t)file;
@@ -389,7 +389,7 @@ uint32_t audio_uart_lv_bin_decoder_get_area_4c7e4c(void *decoder,void *descripto
     const volatile uint32_t *full=full_area;
     volatile uint8_t *db=descriptor;
     uint32_t cf=(uint8_t)(d[8]>>8);
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     if(!(cf-7u<4u||cf==16u||cf==17u||cf==15u||cf==18u||cf==19u||cf==20u)) {
         lv_log_add(2u,source,405u,"lv_bin_decoder_get_area","CF: %d is not supported",cf);return 0u;
     }
@@ -562,7 +562,7 @@ uint32_t audio_uart_lv_bin_decode_rgb_4c8780(void *decoder,void *descriptor)
     uint32_t stride=(uint16_t)d[10];
     void *decoded=audio_uart_lv_draw_buf_create_ex_48b010(audio_uart_display_lv_root+0x108u,
         (uint16_t)d[9],d[9]>>16u,(uint8_t)cf,stride);
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     if(decoded==0) {
         lv_log_add(3u,source,800u,"decode_rgb","No memory for rgb file read");
         return 0u;
@@ -611,7 +611,7 @@ uint32_t audio_uart_lv_bin_decode_alpha_4c887c(void *decoder,void *descriptor)
     volatile uint32_t *d=descriptor;
     volatile uint32_t *data=(volatile uint32_t *)(uintptr_t)d[18];
     uint32_t bits=audio_uart_lv_color_bpp_440f44((uint8_t)(d[8]>>8u));
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     if((uint8_t)bits==0u) {
         lv_log_add(3u,source,846u,"decode_alpha_only","Error color format: %d",(uint32_t)(uint8_t)(d[8]>>8u));
         return 0u;
@@ -679,7 +679,7 @@ uint32_t audio_uart_lv_bin_load_indexed_4c8570(void *decoder,void *descriptor)
     (void)decoder;
     volatile uint32_t *d=descriptor;
     volatile uint32_t *data=(volatile uint32_t *)(uintptr_t)d[18];
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     if((d[8]&0x00080000u)!=0u) {
         d[11]=data[8];data[7]=data[8];data[8]=0u;return 1u;
     }
@@ -758,7 +758,7 @@ uint32_t audio_uart_lv_bin_decode_indexed_4c8256(void *decoder,void *descriptor)
     void *indexed=0,*palette;
     uintptr_t input;
     uint32_t compressed=(d[8]>>19u)&1u;
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     static const char function[]="decode_indexed";
     if(compressed!=0u) {
         void *decompressed=(void *)(uintptr_t)data[8];
@@ -831,7 +831,7 @@ uint32_t audio_uart_lv_bin_decompress_image_4c8d8c(void *descriptor,void *compre
     uint32_t out_len=c[2],input_len=c[1];
     uint32_t stride=(uint16_t)d[10];
     void *decoded=audio_uart_lv_draw_buf_create_ex_48b010(audio_uart_display_lv_root+0x108u,(uint16_t)d[9],d[9]>>16u,(uint8_t)(d[8]>>8u),stride);
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     static const char function[]="decompress_image";
     if(decoded==0) {
         lv_log_add(2u,source,1117u,function,"No memory for decompressed image, input: %u, output: %u",input_len,out_len);return 0u;
@@ -876,7 +876,7 @@ uint32_t audio_uart_lv_bin_decode_compressed_4c8a2c(void *decoder,void *descript
     volatile uint32_t *data=audio_uart_lv_bin_decoder_data_get_4c81a2(descriptor);
     volatile uint32_t *compressed=(volatile uint32_t *)((uintptr_t)data+12u);
     void *file_buffer=0;
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bin_decoder\\lv_bin_decoder.c";
     static const char function[]="decode_compressed";
     audio_uart_lv_bin_memzero_4c7940((void *)compressed,16u);
     if(((volatile uint8_t *)descriptor)[16]==1u) {
@@ -966,7 +966,7 @@ void *audio_uart_lv_decoder_postprocess_489168(void *descriptor,void *decoded)
     if(decoded==0) return 0;
     volatile uint8_t *args=(volatile uint8_t *)descriptor+4u;
     volatile uint32_t *buf=decoded;
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_image_decoder.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_image_decoder.c";
     static const char function[]="lv_image_decoder_post_process";
     if(args[0]!=0u && (uint8_t)(buf[0]>>8u)!=20u) {
         uint32_t expected=audio_uart_font_bitmap_stride((uint16_t)buf[1],(uint8_t)(buf[0]>>8u));
@@ -1142,7 +1142,7 @@ extern uint32_t audio_uart_lv_fs_file_read_4c6f46(void *,void *,uint32_t,uint32_
 extern void *audio_uart_lv_grid_copy_454738(void *,const void *,uint32_t);
 static const char bmp_format[]="Not supported bpp: %d";
 static const char bmp_function[]="decoder_info";
-static const char bmp_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bmp\\lv_bmp.c";
+static const char bmp_path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bmp\\lv_bmp.c";
 /* Native4c91e0..4c92a8; file type1, packed16-bit dimensions and byte8cf. */
 uint32_t audio_uart_lv_bmp_info_4c91e0(void *decoder,void *descriptor,void *header) {
     (void)decoder;
@@ -1184,7 +1184,7 @@ static const char bmp_open_reason[]="Out of memory";
 static const char bmp_open_expression[]="dsc->user_data != NULL";
 static const char bmp_open_format[]="Asserted at expression: %s (%s)";
 static const char bmp_open_function[]="decoder_open";
-static const char bmp_open_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bmp\\lv_bmp.c";
+static const char bmp_open_path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\bmp\\lv_bmp.c";
 /* Native4c92a8..4c93a0; unsigned wrapped row-size arithmetic. */
 uint32_t audio_uart_lv_bmp_open_4c92a8(void *decoder,void *descriptor) {
     (void)decoder;volatile uint8_t *d=descriptor;
@@ -1266,7 +1266,7 @@ extern void *audio_uart_lv_heap_alloc(uint32_t);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 static const char fs_open_null[]="Can't open file: path is NULL";
 static const char fs_open_function[]="lv_fs_open";
-static const char fs_open_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_fs.c";
+static const char fs_open_path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_fs.c";
 static const char fs_open_unknown[]="Can't open file (%s): unknown driver letter";
 static const char fs_open_ready[]="Can't open file (%s): driver not ready";
 static const char fs_open_missing[]="Can't open file (%s): open function not exists";
@@ -1300,7 +1300,7 @@ static const char ambiq_reason[]="NULL pointer";
 static const char ambiq_expression[]="draw_ambiq_unit->cl.bo.base_virt != NULL";
 static const char ambiq_format[]="Asserted at expression: %s (%s)";
 static const char ambiq_function[]="lv_draw_ambiq_init";
-static const char ambiq_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq.c";
+static const char ambiq_path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq.c";
 static const char ambiq_thread[]="ambiqdraw";
 static volatile uint32_t *ambiq_unit(void) {
     return (volatile uint32_t *)(uintptr_t)audio_uart_ambiq_unit_cell[0];
@@ -1346,7 +1346,7 @@ extern void audio_task_delete(void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 static const char lv_thread_message[]="xTaskCreate failed!";
 static const char lv_thread_function[]="lv_thread_init";
-static const char lv_thread_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\osal\\lv_freertos.c";
+static const char lv_thread_path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\osal\\lv_freertos.c";
 /* Retired: stock 0x4d4610 is upstream lv_thread_init (lvgl/src/osal/lv_freertos.c); this name is a link alias. */
 uint32_t audio_uart_lv_thread_init_4d4610(void *cell,const char *name,uint32_t priority,void (*callback)(void),uint32_t stackbytes,void *argument);
 
@@ -1654,7 +1654,7 @@ void *audio_uart_ambiq_default_unit_4c791a(void) {
 }
 /* Native4b0c8a..4b0d38. Native power failure returns0 before unlock/errors. */
 uint32_t audio_uart_ambiq_submit_4b0c8a(uint32_t sync) {
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
     static const char name[]="lv_draw_ambiq_common_end";
     uint8_t *unit=audio_uart_ambiq_default_unit_4c791a();
     if((uint8_t)sync) {
@@ -1696,7 +1696,7 @@ extern uint32_t lv_mutex_unlock(void *); /* native4d4696 selected */
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 /* Native4b0886..4b092a. Decrement/assert BEFORE unlocking, unlike provider. */
 uint32_t audio_uart_ambiq_context_unlock_4b0886(void *unit) {
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
     static const char name[]="lv_draw_ambiq_nema_context_unlock";
     if(!unit) {
         lv_log_add(3u,source,295u,name,"Asserted at expression: %s (%s)","unit != NULL","Ambiq GPU draw unit is not initialized!");
@@ -1736,7 +1736,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,
 /* Native4b092a..4b0b5a; unit cached once, all source/header reads volatile.
  * Null buffer is dereferenced before the later validation, as in native. */
 uint32_t audio_uart_ambiq_bind_buffer_4b092a(void *buffer,const void *raw_clip,uint32_t extend) {
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
     static const char name[]="lv_draw_ambiq_common_start";
     volatile uint32_t *b=buffer;
     uint8_t *unit=audio_uart_ambiq_default_unit_4c791a();
@@ -1857,7 +1857,7 @@ extern uint32_t lv_mutex_lock(void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 /* Native4b07de..4b0886. Only lowbyte success1 increments the lock count. */
 uint32_t audio_uart_ambiq_context_lock_4b07de(void *unit) {
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
     static const char name[]="lv_draw_ambiq_nema_context_lock";
     if(!unit) {
         lv_log_add(3u,source,273u,name,"Asserted at expression: %s (%s)","unit != NULL","Ambiq GPU draw unit is not initialized!");
@@ -3035,7 +3035,7 @@ extern void *audio_uart_display_surface_alloc(uint32_t,uint32_t,uint32_t,uint32_
 extern void *audio_uart_lv_draw_buf_reshape_48b196(void *,uint32_t,uint32_t,uint32_t,uint32_t);
 extern void audio_uart_font_bitmap_release(void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char stencil263_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
+static const char stencil263_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
 static const char stencil263_message[]="Failed to create stencil buffer!";
 static const char stencil263_function[]="lv_draw_ambiq_stencil_buffer_adjust";
 /* Native4b0b5a..4b0bea: cached unit, fresh framebuffer loads after children. */
@@ -3071,7 +3071,7 @@ extern void audio_uart_lv_memzero_48949c(void *,uint32_t);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 typedef struct {uint32_t words[4];} audio_uart_vg_framebuffer_264;
 extern void audio_uart_nema_vg_set_framebuffer_5223a2(uint32_t,uint32_t,audio_uart_vg_framebuffer_264);
-static const char resolution264_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
+static const char resolution264_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
 static const char resolution264_message[]="Failed to adjust stencil buffer!";
 static const char resolution264_function[]="lv_draw_ambiq_vg_start";
 /* Native4b0bea..4b0c8a: cached unit, wrapped alignment and by-value descriptor. */
@@ -3140,7 +3140,7 @@ extern void audio_uart_ambiq_vector_font_release_53db3c(void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 static const char vector270_message[]="unknown event code: %d";
 static const char vector270_function[]="lv_draw_ambiq_vector_font_ft_cb";
-static const char vector270_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
+static const char vector270_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
 /* Native53d82c..53d87c: event-code accessor masks bit15; event parameter always loaded. */
 void audio_uart_ambiq_vector_font_callback_53d82c(void *event) {
  const volatile uint32_t *e=event;
@@ -3167,7 +3167,7 @@ static const char release272_null[]="NULL pointer";
 static const char release272_expression[]="outline != NULL";
 static const char release272_message[]="Asserted at expression: %s (%s)";
 static const char release272_function[]="lv_ambiq_ft_outline_destroy";
-static const char release272_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
+static const char release272_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
 /* Native53db3c..53dbd8: fresh glyph loads bracket buffer and path release calls. */
 void audio_uart_ambiq_vector_font_release_53db3c(void *cell) {
  volatile uint32_t *glyph=cell;
@@ -3229,7 +3229,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,
 extern volatile uint32_t audio_uart_ambiq_vector_current_path_200746c4;
 extern uint8_t audio_uart_ambiq_vector_path_data_20073cd4[];
 extern uint8_t audio_uart_ambiq_vector_path_segments_20073cc0[];
-static const char alloc277_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
+static const char alloc277_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
 static const char alloc277_function[]="lv_ambiq_ft_outline_alloc";
 static const char alloc277_format[]="Asserted at expression: %s (%s)";
 static const char alloc277_memory[]="Out of memory";
@@ -3263,7 +3263,7 @@ void audio_uart_ambiq_vector_font_allocate_53da54(void *parameter) {
 
 #include <stdint.h>
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char array278_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_array.c";
+static const char array278_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_array.c";
 static const char array278_function[]="lv_array_init_from_buf";
 static const char array278_format[]="Asserted at expression: %s (%s)";
 static const char array278_expression[]="buf != NULL";
@@ -3282,7 +3282,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,
 extern volatile uint32_t audio_uart_ambiq_vector_current_path_200746c4;
 extern uint8_t audio_uart_ambiq_vector_path_data_20073cd4[];
 extern uint8_t audio_uart_ambiq_vector_path_segments_20073cc0[];
-static const char push281_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
+static const char push281_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
 static const char push281_function[]="lv_ambiq_ft_outline_push";
 static const char push281_null[]="NULL pointer";
 static const char push281_outline[]="outline != NULL";
@@ -3334,7 +3334,7 @@ void audio_uart_ambiq_vector_font_push_53d8fc(void *parameter) {
 
 #include <stdint.h>
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char access282_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_array.c";
+static const char access282_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_array.c";
 static const char access282_function[]="lv_array_at";
 static const char access282_format[]="Asserted at expression: %s (%s)";
 static const char access282_expression[]="array->data != NULL";
@@ -3355,7 +3355,7 @@ extern uint32_t audio_uart_lv_array_resize_48849c(void *,uint32_t);
 extern void *audio_uart_lv_grid_copy_454738(void *,const void *,uint32_t);
 extern void audio_uart_lv_basic_box_clear_454746(void *,uint32_t,uint32_t);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char append284_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_array.c";
+static const char append284_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_array.c";
 static const char append284_function[]="lv_array_push_back";
 static const char append284_format[]="Asserted at expression: %s (%s)";
 static const char append284_expression[]="array->data != NULL";
@@ -3379,7 +3379,7 @@ void audio_uart_nema_vg_path_shape_514f3c(void *path,uint32_t segment_count,void
 extern uint32_t audio_uart_lv_array_push_488506(void *,const void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 extern uint8_t audio_uart_ambiq_vector_path_data_20073cd4[];
-static const char pair288_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
+static const char pair288_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_vector_font.c";
 static const char pair288_function[]="lv_ambiq_ft_data_array_push";
 static const char pair288_format[]="Asserted at expression: %s";
 static const char pair288_expression[]="res == LV_RESULT_OK";
@@ -5247,9 +5247,9 @@ extern int32_t audio_uart_lv_style_pad_bottom_43f050(void *,uint32_t);
 static const char lv321_format[]="Asserted at expression: %s (%s)";
 static const char lv321_expression[]="obj != NULL";
 static const char lv321_message[]="NULL pointer";
-static const char lv321_coords_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_pos.c";
+static const char lv321_coords_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_pos.c";
 static const char lv321_coords_function[]="lv_obj_get_coords";
-static const char lv321_content_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_pos.c";
+static const char lv321_content_file[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_pos.c";
 static const char lv321_content_function[]="lv_obj_get_content_coords";
 
 /* Complete native content-sizing helper bodies, source-backed lv_obj_pos.c/lv_style.h. */
@@ -5467,7 +5467,7 @@ static void *lv344_filesystem(const void *driver)
 {return (void *)(uintptr_t)*(const volatile uint32_t *)((const uint8_t *)driver+48u);}
 static _Noreturn void lv344_oom(uint32_t line,const char *function,const char *expression)
 {
- lv_log_add(3u,"D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\fsdrv\\lv_fs_littlefs.c",
+ lv_log_add(3u,G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\libs\\fsdrv\\lv_fs_littlefs.c",
   line,function,"Asserted at expression: %s (%s)",expression,"Out of memory");
  for(;;)*(volatile uint32_t *)(uintptr_t)UINT32_MAX=0u;
 }
@@ -6222,7 +6222,7 @@ void *audio_uart_lv_draw_unit_create_484398(uint32_t size)
 {
  void *unit=audio_uart_lv_heap_alloc(size);
  if(unit==0){
-  lv_log_add(3u,"D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c",84u,"lv_draw_create_unit","Asserted at expression: %s (%s)","new_unit != NULL","Out of memory");
+  lv_log_add(3u,G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c",84u,"lv_draw_create_unit","Asserted at expression: %s (%s)","new_unit != NULL","Out of memory");
   for(;;)*(volatile uint32_t *)(uintptr_t)UINT32_MAX=0u;
  }
  draw360_store(unit,0u,draw360_word(audio_uart_display_lv_root,316u));
@@ -6299,7 +6299,7 @@ void *audio_uart_lv_draw_layer_alloc_buf_484836(void *layer)
  void *buffer=audio_uart_display_surface_alloc(width,height,*(const volatile uint8_t *)((const uint8_t *)layer+20u),0u);
  draw360_store(layer,0u,(uint32_t)(uintptr_t)buffer);
  if(draw360_word(layer,0u)==0u){
-  lv_log_add(2u,"D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c",471u,"lv_draw_layer_alloc_buf","Allocating layer buffer failed. Try later");return 0;
+  lv_log_add(2u,G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c",471u,"lv_draw_layer_alloc_buf","Allocating layer buffer failed. Try later");return 0;
  }
  draw360_store(audio_uart_display_lv_root,324u,bytes+draw360_word(audio_uart_display_lv_root,324u));
  if(audio_uart_lv_color_has_alpha_440fc4(*(const volatile uint8_t *)((const uint8_t *)layer+20u))!=0u)
@@ -6372,7 +6372,7 @@ uint32_t audio_uart_ft_stream_open_path_5675e8(void *stream,const char *pathname
  (void)audio_uart_lv_fs_file_seek_4c6fba(file,0u,0u);
  void *file_p=audio_uart_lv_pool_allocate_484180((void *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20000338+0x1cu),12u);
  if(file_p==0){
-  lv_log_add(3u,"D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\lvgl_ambiq_demo\\lvgl_ttf\\src\\am_ftsystem.c",129u,"FT_Stream_Open","Asserted at expression: %s (%s)","file_p != NULL","Out of memory");
+  lv_log_add(3u,G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\lvgl_ambiq_demo\\lvgl_ttf\\src\\am_ftsystem.c",129u,"FT_Stream_Open","Asserted at expression: %s (%s)","file_p != NULL","Out of memory");
   for(;;){}
  }
  if(file_p==0){(void)audio_uart_lv_fs_file_close_4c6ee0(file);return 81u;}

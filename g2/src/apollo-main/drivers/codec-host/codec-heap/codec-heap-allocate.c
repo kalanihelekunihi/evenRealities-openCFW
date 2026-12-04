@@ -19,7 +19,7 @@ void *codec_allocate(uint32_t bytes) {
     } else {
         g2_file_heap_error_log("get malloc semaphore failed.\r\n" /* stock 0x7646f0 */);
         g2_file_close_error("0" /* stock 0x474e40 */,
-                            "D:\\01_workspace\\s200_ap510b_iar_git\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */, 1074u);
+                            G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */, 1074u);
     }
     return allocated;
 }

@@ -84,7 +84,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module_tag[] = "teleprompt.fsm"; /* ROM 0x789730 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt_fsm.c"; /* ROM 0x6fd8ec */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\teleprompt\\teleprompt_fsm.c"; /* ROM 0x6fd8ec */
 
 static const char fn_page_data[] = "teleprompt_action_page_data"; /* ROM 0x772bc8 */
 static const char page_data_null[] = "page_data is NULL"; /* ROM 0x783e4c */

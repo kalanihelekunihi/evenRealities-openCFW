@@ -12,7 +12,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,
                                 const char *,const char *,...);
 
 static const char mask_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_private.c";
 static const char mask_function[]="lv_draw_ambiq_bind_mask_texture";
 static const char mask_message[]="Asserted at expression: %s";
 static const char mask_expression[]="(nema_cf == NEMA_A8) || (nema_cf == NEMA_L8)";

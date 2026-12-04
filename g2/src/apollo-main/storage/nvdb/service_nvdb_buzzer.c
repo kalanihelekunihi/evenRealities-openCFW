@@ -11,7 +11,7 @@ extern g2_nvdb_buzzer_t g2_nvdb_buzzer_record; /* RAM 0x200038d8 */
 
 static const char module_tag[] = "nv.buzzer"; /* ROM 0x78bff0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\NV\\service_nvdb_buzzer.c"; /* ROM 0x6e4f88 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\NV\\service_nvdb_buzzer.c"; /* ROM 0x6e4f88 */
 static const char key_buzzer[] = "nvBuzzer"; /* ROM 0x78bffc */
 static const char update_fn[] = "_nvdbUpdataBuzzer"; /* ROM 0x78344c */
 static const char debug_only[] = "!!This is only for program debugging"; /* ROM 0x74e04c */

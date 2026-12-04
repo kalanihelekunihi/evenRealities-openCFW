@@ -11,7 +11,7 @@ g2_kvdb_word_record_t g2_kvdb_temperature_unit_record = { 1u, { 0u, 0u, 0u }, 0u
 static const char key[] = "kvTemperatureUnit"; /* ROM 0x7833d4 */
 static const char module_tag[] = "kv.tu"; /* ROM 0x78e5c4 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_temperature_unit.c"; /* ROM 0x6de734 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_temperature_unit.c"; /* ROM 0x6de734 */
 static const char update_fn[] = "_kvdbUpdataTemperatureUnit"; /* ROM 0x771380 */
 static const char version_msg[] = "version %d(%d)"; /* ROM 0x788b00 */
 static const char version_msg_short[] = "[kv.tu]version %d(%d)"; /* ROM 0x77b9ec */

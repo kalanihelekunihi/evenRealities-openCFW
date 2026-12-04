@@ -17,7 +17,7 @@ static const char hci_label[]="HCI";
 static const char message_text[]="Scan results: %d";
 static const char function_name[]="appMasterScanStop";
 static const char source_path[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_master.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_master.c";
 
 extern uint8_t audio_ble_master_scan_count_503d14(void); /* opencfw U5: now provided by the Cordio unit */
 

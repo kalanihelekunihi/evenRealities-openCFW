@@ -6,7 +6,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,
 extern void audio_uart_ambiq_draw_image_core_53f548(void *,const void *,void *);
 
 static const char image_source_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_img.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_img.c";
 static const char image_function_name[] = "lv_draw_ambiq_image";
 static const char image_blend_error[] =
     "GPU failed, not supported blend mode!";

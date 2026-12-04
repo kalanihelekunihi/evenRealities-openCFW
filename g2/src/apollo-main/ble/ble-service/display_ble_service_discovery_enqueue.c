@@ -19,7 +19,7 @@ void audio_ble_comm_disconnect_delayed(uint8_t connection)
 {
     const uint32_t unallocated_message=0u;
     static const char module[]="ble.disc";
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_discovery.c";
+    static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_discovery.c";
     static const char function[]="APP_StartServiceDiscovery";
     static const char format[]="connId = %d, pMsg = 0x%x handlerId = 0x%x";
     static const char compact[]="[ble.disc]connId = %d, pMsg = 0x%x handlerId = 0x%x";

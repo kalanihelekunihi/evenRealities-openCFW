@@ -10,7 +10,7 @@ extern void DmPrivAddDevToResList(uint8_t,const uint8_t *,const uint8_t *,const 
 extern void DmPrivSetAddrResEnable(uint8_t); /* 0x4d28cc */
 static const uint8_t empty_irk[16]={0}; /* exact source literal at 0x784f90 */
 static const char module[]="ble.smpdb"; /* 0x78a0d0 */
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function[]="AppLoadResList"; /* 0x784f60 */
 static const char total_message[]="AppLoadResList totalValidRecords = %d"; /* 0x7477c4 */
 static const char total_short[]="[ble.smpdb]AppLoadResList totalValidRecords = %d"; /* 0x726d20 */

@@ -121,7 +121,7 @@ extern void audio_ble_param_reset_delayed_event(uint32_t delay);          /* ble
 extern void ble_state_skip_manual_start(uint8_t value);                   /* 0x478110 */
 
 static const char module_tag[] = "pb.devc"; /* ROM 0x78defc */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c"; /* ROM 0x6db290 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c"; /* ROM 0x6db290 */
 static const char fn_rx_sec_auth[] = "PB_RxSecAuth";                 /* ROM 0x787e50 */
 static const char fn_tx_sec_auth[] = "PB_TxEncodeSecAuth";           /* ROM 0x7820b0 */
 static const char fn_rx_role[] = "PB_RxPipeRoleChange";              /* ROM 0x7820d8 */

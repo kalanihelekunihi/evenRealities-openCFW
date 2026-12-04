@@ -35,7 +35,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "pb.terminal";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_terminal\\pb_service_terminal.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_terminal\\pb_service_terminal.c";
 static const char function[] = "terminal_encode_and_send";
 static const char unsupported[] = "unsupported terminal tx tag=%d";
 static const char unsupported_short[] = "[pb.terminal]unsupported terminal tx tag=%d";

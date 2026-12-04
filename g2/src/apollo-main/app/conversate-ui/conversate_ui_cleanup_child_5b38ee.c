@@ -16,7 +16,7 @@ extern void audio_conversate_timer_1_start_5b3766(void);
 
 static const char module[] = "conversate.timer";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_timer_mgr.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_timer_mgr.c";
 static const char function[] = "conversate_timer_process_loading_timeout";
 static const char entered[] = "Loading timeout, enter main";
 static const char entered_short[] = "[conversate.timer]Loading timeout, enter main";

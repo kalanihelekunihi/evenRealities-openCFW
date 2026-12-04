@@ -28,7 +28,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "tp.setting";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\tracepoint\\tracepoint_setting.c";
+    G2_STOCK_ROOT "\\app\\gui\\tracepoint\\tracepoint_setting.c";
 static const char function[] = "tracepoint_handle_slave_file_list";
 static const char none[] = "(none)";
 static const char recv_message[] = "tracepoint recv slave file list len=%u";

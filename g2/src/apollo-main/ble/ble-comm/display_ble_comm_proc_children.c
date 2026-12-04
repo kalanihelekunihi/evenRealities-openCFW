@@ -11,7 +11,7 @@ extern int32_t audio_ble_send_status_message(uint32_t,const uint8_t *,uint32_t,u
 /* Stock 0x4B82E8 (RPC_SystemBleStatusSync) */
 void audio_ble_slave_security_state(uint8_t state) {
     static const char module[]="ble.comm";
-    static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble.c";
+    static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble.c";
     static const char function[]="RPC_SystemBleStatusSync";
     static const char message[]="RPC_SystemBleStatusSync state = %d";
     static const char short_message[]="[ble.comm]RPC_SystemBleStatusSync state = %d";

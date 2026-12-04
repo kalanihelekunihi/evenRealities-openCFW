@@ -10,7 +10,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="logger.setting";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\logger\\logger_setting.c";
+static const char source[]=G2_STOCK_ROOT "\\app\\gui\\logger\\logger_setting.c";
 static const char function[]="loggerSetting_cancel_ble_transmit";
 static const char message[]="loggerSetting cancel ble transmit: app startup, cancel ble log transmit";
 static const char short_message[]="[logger.setting]loggerSetting cancel ble transmit: app startup, cancel ble log transmit";

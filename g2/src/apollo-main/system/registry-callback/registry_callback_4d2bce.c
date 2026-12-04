@@ -13,7 +13,7 @@ extern uint32_t audio_system_alert_command_45a8ee(uint32_t, uint32_t,
                                                     uint32_t, uint32_t);
 
 static const char module[] = "system_alert";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\SystemAlert\\systemAlert.c";
+static const char path[] = G2_STOCK_ROOT "\\app\\gui\\SystemAlert\\systemAlert.c";
 static const char function[] = "system_alert_common_data_handler";
 static const char message[] = "MessageNotify recv data len = %d";
 static const char compact[] = "[system_alert]MessageNotify recv data len = %d";

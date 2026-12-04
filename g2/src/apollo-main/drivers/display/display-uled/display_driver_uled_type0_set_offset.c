@@ -18,7 +18,7 @@ extern uint32_t audio_log_simple(uint32_t,const char *,const char *,...);
 static void log_failure(uint32_t line,uint32_t detail,uint32_t short_detail) {
     if ((g2_flashdb_candidate_flags()&2u)!=0u)
         g2_flashdb_candidate_log(1u,"driver.jbd4010" /* stock 0x785c90 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+            G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
             "am_devices_jbd4010_set_display_offset" /* stock 0x74981c */,line,
             (const char *)(uintptr_t)detail);
     if ((g2_flashdb_candidate_flags()&1u)!=0u ||
@@ -56,7 +56,7 @@ uint32_t display_driver_uled_type0_set_offset_592aa8(uint32_t horizontal,
     audio_ble_hci_radio_reset_4910f4(1u);
     if ((g2_flashdb_candidate_flags()&2u)!=0u)
         g2_flashdb_candidate_log(3u,"driver.jbd4010" /* stock 0x785c90 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+            G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
             "am_devices_jbd4010_set_display_offset" /* stock 0x74981c */,G2_FW_SINCE(2, 2, 7, 14, 0x18du, 0x18cu),
             "Display offset set successfully: x=%d, y=%d" /* stock 0x73e4d4 */,x,y);
     if ((g2_flashdb_candidate_flags()&1u)!=0u ||

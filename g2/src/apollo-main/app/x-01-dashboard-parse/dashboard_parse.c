@@ -120,7 +120,7 @@ uint32_t load_news_cache_data_to_disp_buffer_4fdf74(uint8_t *news_widget_data);
 
 static const char tag[] = "dashboard_data_process"; /* ROM 0x776424 */
 static const char src[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\dashboard_service\\dashboard_data_process.c"; /* ROM 0x6da4e4 */
+    G2_STOCK_ROOT "\\platform\\protocols\\dashboard_service\\dashboard_data_process.c"; /* ROM 0x6da4e4 */
 static const char fn_clear[] = "clear_news_cache_data_to_disp_buffer"; /* ROM 0x748cdc */
 static const char m_clear[] = "clear news cache data to disp buffer"; /* ROM 0x748d04 */
 static const char t_clear[] = "[dashboard_data_process]clear news cache data to disp buffer"; /* ROM 0x70a724 */

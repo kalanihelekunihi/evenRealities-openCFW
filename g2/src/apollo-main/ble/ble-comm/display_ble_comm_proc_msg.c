@@ -61,7 +61,7 @@ void app_disc_watch_close_53adf0(uint8_t conn); /* app_ble_discovery.c */
 #define MIC_FAIL_LIMIT 5u
 #endif
 static const char module[]="ble.comm";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble.c";
 static const char function[]="_bleCommProcMsg";
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 static uint16_t half(const uint8_t *p) {return (uint16_t)(p[0]|((uint16_t)p[1]<<8));}

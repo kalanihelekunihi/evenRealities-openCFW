@@ -144,7 +144,7 @@ extern const uint8_t g2_translate_pause_image[];           /* ROM 0x76f438 lv_im
 
 static const char module[] = "translate.ui"; /* ROM 0x789c70 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\translate\\translate_ui.c"; /* ROM 0x6fe6fc */
+    G2_STOCK_ROOT "\\app\\gui\\translate\\translate_ui.c"; /* ROM 0x6fe6fc */
 static const char blank_text[] = " "; /* ROM 0x59d8ec */
 
 static const char fn_gif_cb[] = "translate_ui_gif_animation_complete_callback"; /* ROM 0x73a3c4 */

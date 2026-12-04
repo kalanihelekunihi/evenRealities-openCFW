@@ -61,7 +61,7 @@ extern int32_t audio_uart_master_input_event(uint32_t device, uint32_t event, ui
 
 static const char module_tag[] = "input.manager"; /* ROM 0x7889e0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\input\\service_input_manager.c"; /* ROM 0x6f5e5c */
+    G2_STOCK_ROOT "\\platform\\input\\service_input_manager.c"; /* ROM 0x6f5e5c */
 static const char name_press[] = "PRESS"; /* ROM 0x78e554 */
 static const char name_release[] = "RELEASE"; /* ROM 0x78e55c */
 static const char name_single[] = "SINGLE_CLICK"; /* ROM 0x788990 */

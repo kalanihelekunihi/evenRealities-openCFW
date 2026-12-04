@@ -11,7 +11,7 @@ extern uint32_t audio_setting_serialize_local_response_49ba58(void);
 
 static const char module[] = "setting";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\setting\\setting.c";
+    G2_STOCK_ROOT "\\app\\gui\\setting\\setting.c";
 static const char function[] = "setting_data_recv_handler";
 static const char null_message[] = "pMessage is NULL";
 static const char null_short[] = "[setting]pMessage is NULL";

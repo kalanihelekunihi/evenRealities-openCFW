@@ -11,7 +11,7 @@ extern uint32_t audio_ble_master_resolution_check_47ab6c(const uint8_t *,uint16_
 
 static const char module[]="ble.master";
 static const char source[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_master.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_master.c";
 static const char function[]="appMasterResolvedAddrInd";
 static const char idle[]="appMasterResolvedAddrInd: Address resolution not in progress, ignoring result";
 static const char idle_short[]="[ble.master]appMasterResolvedAddrInd: Address resolution not in progress, ignoring result";

@@ -8,7 +8,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 extern int32_t audio_uart_thread_msg_rx_from_ble_48f12c(uint32_t, const void *, uint32_t);
 
 static const char module[] = "ux.setting";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\ux\\ux_settings\\ux_settings.c";
+static const char path[] = G2_STOCK_ROOT "\\app\\ux\\ux_settings\\ux_settings.c";
 static const char function[] = "UX_SettingsCommonDataHandler";
 static const char message[] = "SID_UX_DEVICE_SETTINGS_APP_ID = %d";
 static const char compact[] = "[ux.setting]SID_UX_DEVICE_SETTINGS_APP_ID = %d";

@@ -24,7 +24,7 @@ extern void app_disc_find_service_5332b4(uint8_t connection, uint8_t uuid_length
 
 static const char module_tag[] = "ble.ancc"; /* ROM 0x78b7e0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ancc\\profile_ancc.c"; /* ROM 0x6eeeb8 */
+    G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c"; /* ROM 0x6eeeb8 */
 static const char discover_fn[] = "APP_BleAnccSvcDiscover"; /* ROM 0x77a75c */
 static const char discover_text[] =
     "[ANCS] Starting service discovery: connId=%d, deviceRole=%d (MASTER_ROLE)"; /* ROM 0x6f53ac */

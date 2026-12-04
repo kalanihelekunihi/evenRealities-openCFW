@@ -128,7 +128,7 @@ void semantic_forward_periodic_sample(void);
 G2_IMU_VFP void semantic_set_heading(float pitch);
 
 static const char imu_module[] = "sensor_imu"; /* ROM 0x78ab44 */
-static const char imu_path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\sensor\\imu\\imu_icm45608.c"; /* ROM 0x6fade4 */
+static const char imu_path[] = G2_STOCK_ROOT "\\driver\\sensor\\imu\\imu_icm45608.c"; /* ROM 0x6fade4 */
 static const char imu_error_text[] = "IMU Error: At %s (line %d)"; /* ROM 0x76be14 */
 static const char imu_error_short[] = "[sensor_imu]IMU Error: At %s (line %d)"; /* ROM 0x74a514 */
 

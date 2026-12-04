@@ -21,6 +21,6 @@ extern void audio_uart_lv_transition_ready_44cc8c(void *);
 extern void audio_uart_lv_transition_delete_44ccd8(void *);
 
 static const char style_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_style.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_style.c";
 
 

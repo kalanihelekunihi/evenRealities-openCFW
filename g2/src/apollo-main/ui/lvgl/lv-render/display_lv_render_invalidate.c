@@ -11,5 +11,5 @@ extern uint32_t audio_uart_lv_area_contains_450f28(const int32_t *,const int32_t
 extern void audio_uart_lv_area_copy_4530fc(int32_t *,const int32_t *);
 extern uint32_t audio_uart_lv_display_event_44fdbe(void *,uint32_t,void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_refr.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_refr.c";
 

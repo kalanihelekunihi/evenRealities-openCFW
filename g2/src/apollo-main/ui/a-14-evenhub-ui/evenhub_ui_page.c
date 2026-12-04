@@ -117,7 +117,7 @@ extern const evenhub_exit_record_t g2_evenhub_exit_record_init; /* ROM 0x78d5e4 
 
 static const char evenhub_ui_tag[] = "evenhub.ui"; /* ROM 0x78aa24 */
 static const char evenhub_ui_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\evenhub_ui.c"; /* ROM 0x702a54 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_ui.c"; /* ROM 0x702a54 */
 
 static const char root_fn[] = "evenhub_ui_create_root_container"; /* ROM 0x754698 */
 static const char root_null[] =

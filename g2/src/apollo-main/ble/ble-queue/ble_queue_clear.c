@@ -12,8 +12,8 @@ extern void audio_log_extended(uint8_t,const char*,const char*,const char*,uint3
 extern uint32_t compressed_log_output(uint32_t,const char*,const char*,...);
 
 static const char rx_module[]="ble.msgrx",tx_module[]="ble.msgtx";
-static const char rx_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_msgrx.c";
-static const char tx_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_msgtx.c";
+static const char rx_source[]=G2_STOCK_ROOT "\\platform\\threads\\thread_ble_msgrx.c";
+static const char tx_source[]=G2_STOCK_ROOT "\\platform\\threads\\thread_ble_msgtx.c";
 static const char rx_func[]="Thread_BleMsgrxQueueClear",tx_func[]="Thread_BleMsgtxQueueClear";
 static const char *const extended[2][3]={
  {"Thread_BleMsgrxQueueClear: queue is NULL",

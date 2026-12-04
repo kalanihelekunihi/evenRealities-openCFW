@@ -78,7 +78,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 #define SILENT_MODE_APP_ID 0x10au
 
 static const char module_tag[] = "silent_mode"; /* ROM 0x78c128 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\Silent_Mode\\silent_mode.c"; /* ROM 0x6fd394 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\Silent_Mode\\silent_mode.c"; /* ROM 0x6fd394 */
 static const char toggle_fn[] = "SilentMode_ToggleByLocalLongPress"; /* ROM 0x75a464 */
 static const char ui_fn[] = "silent_mode_ui_event_handler"; /* ROM 0x7656d0 */
 static const char showing_fn[] = "get_silent_mode_ui_showing"; /* ROM 0x771d20 */

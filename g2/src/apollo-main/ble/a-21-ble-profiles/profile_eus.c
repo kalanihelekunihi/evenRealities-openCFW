@@ -38,7 +38,7 @@ extern void WsfMsgSend(uint8_t handler, void *message); /* 0x4bf9ba */
 
 static const char module_tag[] = "profile.eus"; /* ROM 0x78b804 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\eus\\profile_eus.c"; /* ROM 0x6f5490 */
+    G2_STOCK_ROOT "\\platform\\ble\\profiles\\eus\\profile_eus.c"; /* ROM 0x6f5490 */
 static const char write_fn[] = "APP_BleEusWriteCb"; /* ROM 0x7825ec */
 static const char rx_state[] = "eus rx state = %d"; /* ROM 0x782600 */
 static const char rx_state_short[] = "[profile.eus]eus rx state = %d"; /* ROM 0x763b10 */

@@ -13,7 +13,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 void audio_ble_ancc_reset_state_machine(void) {
     if(audio_log_level()&2u)
       audio_log_extended(4u,"ble.ancc",
-        "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ancc\\profile_ancc.c",
+        G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c",
         "_anccResetStateMachine",G2_FW_SINCE(2, 2, 7, 14, 0x359u, 0x2ecu),"Resetting ANCS state machine");
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x10000000u,

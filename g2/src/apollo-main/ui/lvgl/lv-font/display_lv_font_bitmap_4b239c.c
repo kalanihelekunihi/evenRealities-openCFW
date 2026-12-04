@@ -38,7 +38,7 @@ void *audio_uart_lv_font_glyph_bitmap_4b239c(const void *glyph_descriptor,
     uint16_t flags = get16(state + 0x12u);
     uint32_t packing = flags >> 14u;
     if (packing != 0u && packing != 3u) {
-        lv_log_add(2u, "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\font\\lv_font_fmt_txt.c" /* stock 0x6e0740 */,
+        lv_log_add(2u, G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\font\\lv_font_fmt_txt.c" /* stock 0x6e0740 */,
                            0xc1u, "lv_font_get_bitmap_fmt_txt" /* stock 0x76cb6c */,
                            "Compressed fonts is used but LV_USE_FONT_COMPRESSED is not enabled in lv_conf.h" /* stock 0x6edd88 */);
         return 0;

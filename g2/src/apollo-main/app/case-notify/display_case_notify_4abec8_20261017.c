@@ -13,7 +13,7 @@ extern uint32_t audio_ota_transfer_active(void); /* 0x4487ac */
 extern void audio_uart_case_send_status_510dec(uint32_t,const uint8_t *);
 
 static const char module[]="box.detect";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\box_detect\\service_box_detect.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\service\\box_detect\\service_box_detect.c";
 static const char function_name[]="_box_detect_notify_status_change";
 static const char message[]="Notify glasses case status change: soc=%d, charge=%d, lid=%d, in_case=%d";
 static const char compact[]="[box.detect]Notify glasses case status change: soc=%d, charge=%d, lid=%d, in_case=%d";

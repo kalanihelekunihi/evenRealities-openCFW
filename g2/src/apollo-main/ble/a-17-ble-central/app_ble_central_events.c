@@ -51,7 +51,7 @@ extern void APP_MasterResetSceneConnectPending(void);
 extern uint8_t auth_mode_set(uint8_t mode);
 
 static const char module_tag[] = "ble.master"; /* ROM 0x78a028 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_central.c"; /* ROM 0x6ff9b8 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c"; /* ROM 0x6ff9b8 */
 static const char fn_unpair_dev[] = "APP_MasterUnpairDevEvent";            /* ROM 0x768e2c */
 static const char fn_unpair_conn[] = "APP_MasterUnpairConnIdEvent";        /* ROM 0x768e64 */
 static const char fn_scan[] = "APP_MasterScanEvent";                       /* ROM 0x77dba0 */

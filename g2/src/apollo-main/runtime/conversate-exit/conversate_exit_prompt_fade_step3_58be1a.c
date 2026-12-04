@@ -17,7 +17,7 @@ extern uint32_t audio_conversate_exit_prompt_state_200745d0[3];
 
 static const char module[] = "exit_prompt";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\exit_prompt.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\exit_prompt.c";
 static const char function[] = "common_exit_prompt_fade_cb_step4";
 static const char step[] = "step 4";
 static const char step_short[] = "[exit_prompt]step 4";

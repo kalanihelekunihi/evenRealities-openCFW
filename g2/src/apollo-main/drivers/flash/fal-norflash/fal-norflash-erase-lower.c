@@ -24,7 +24,7 @@ extern void g2_flashdb_candidate_log(uint8_t, const char *, const char *,
 extern uint32_t audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "drv.norflash";
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\flash\\drv_mx25u25643g.c";
+static const char file[] = G2_STOCK_ROOT "\\driver\\flash\\drv_mx25u25643g.c";
 static const char function[] = "mx25u25643g_sector_erase";
 static const char alignment[] = "Error: Address must be 4KB aligned\n";
 static const char alignment_short[] = "[drv.norflash]Error: Address must be 4KB aligned\n";

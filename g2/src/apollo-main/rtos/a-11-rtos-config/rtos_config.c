@@ -21,7 +21,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "rtos"; /* ROM 0x78e46c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\product\\s200\\app\\config\\rtos.c"; /* ROM 0x70522c */
+static const char source_file[] = G2_STOCK_ROOT "\\product\\s200\\app\\config\\rtos.c"; /* ROM 0x70522c */
 static const char vote_init_fn[] = "task_vote_init"; /* ROM 0x788630 */
 static const char vote_init_msg[] = "Task vote system initialized"; /* ROM 0x764810 */
 static const char vote_init_short[] = "[rtos]Task vote system initialized"; /* ROM 0x758f4c */

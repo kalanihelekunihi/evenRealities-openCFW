@@ -122,7 +122,7 @@ void thread_task_exit_4c9778(uint32_t flags);
 void thread_notify_event_handler_4c995e(uint32_t flags);
 
 static const char module_tag[] = "task.manager"; /* ROM 0x789b10 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_manager.c"; /* ROM 0x6fe42c */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\threads\\thread_manager.c"; /* ROM 0x6fe42c */
 static const char thread_name[] = "manager"; /* ROM 0x78eb9c */
 static const char fn_sync[] = "_thread_sync"; /* ROM 0x789b00 */
 static const char sync_failed[] = "thread sync failed:0x%x, task:%d"; /* ROM 0x75bb98 */

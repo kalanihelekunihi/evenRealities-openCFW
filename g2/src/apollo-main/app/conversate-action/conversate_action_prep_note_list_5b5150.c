@@ -15,7 +15,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "conversate";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_pb_msg_handler.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_pb_msg_handler.c";
 static const char function[] = "conversate_action_prep_note_list_update";
 static const char null_message[] = "conversate prep note list data is NULL";
 static const char null_short[] = "[conversate]conversate prep note list data is NULL";

@@ -8,7 +8,7 @@ extern void g2_log_fatal_idle(void) __attribute__((noreturn)); /* selected 0x44a
 extern uintptr_t audio_ble_wsf_assert_hook; /* live 0x2007456c */
 
 static const char module[]="wsf.assert";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\wsf\\sources\\port\\freertos\\wsf_assert.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\wsf\\sources\\port\\freertos\\wsf_assert.c";
 static const char name[]="WsfAssert";
 static const char message[]="%s, line = %d";
 static const char compact[]="[wsf.assert]%s, line = %d";

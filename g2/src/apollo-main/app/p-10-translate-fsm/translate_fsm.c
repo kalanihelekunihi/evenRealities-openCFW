@@ -76,7 +76,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "translate.fsm"; /* ROM 0x789c50 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\translate\\translate_fsm.c"; /* ROM 0x6fe5dc */
+    G2_STOCK_ROOT "\\app\\gui\\translate\\translate_fsm.c"; /* ROM 0x6fe5dc */
 static const char handler_fn[] = "translate_machine_handler"; /* ROM 0x773b34 */
 static const char invalid_event[] = "event is invalid"; /* ROM 0x784568 */
 static const char invalid_event_short[] = "[translate.fsm]event is invalid"; /* ROM 0x766f10 */

@@ -46,7 +46,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char wsf_tag[] = "wsf_timer"; /* ROM 0x78c968 */
 static const char wsf_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\wsf\\sources\\port\\freertos\\wsf_timer.c"; /* ROM 0x6df034 */
+    G2_STOCK_ROOT "\\third_party\\cordio\\wsf\\sources\\port\\freertos\\wsf_timer.c"; /* ROM 0x6df034 */
 static const char update_ticks_fn[] = "WsfTimerUpdateTicks"; /* ROM 0x784b6c */
 static const char change_failed[] = "--->xTimerChangePeriod failed"; /* ROM 0x768250 */
 static const char change_failed_short[] = "[wsf_timer]--->xTimerChangePeriod failed"; /* ROM 0x746cf4 */

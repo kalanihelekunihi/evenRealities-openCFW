@@ -10,7 +10,7 @@ extern volatile uint8_t g2_onboarding_flag; /* RAM 0x20000040 */
 static const char key[] = "kvOnboardingConfig"; /* ROM 0x783370 */
 static const char module_tag[] = "kv.onboarding_config"; /* ROM 0x77b95c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_onboarding_config.c"; /* ROM 0x6db934 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_onboarding_config.c"; /* ROM 0x6db934 */
 static const char set_fn[] = "SVC_SetKvdbOnboardingConfig"; /* ROM 0x771348 */
 static const char set_msg[] = "Unknown kv dataIdx\n"; /* ROM 0x78335c */
 static const char set_msg_short[] = "[kv.onboarding_config]Unknown kv dataIdx\n"; /* ROM 0x743360 */

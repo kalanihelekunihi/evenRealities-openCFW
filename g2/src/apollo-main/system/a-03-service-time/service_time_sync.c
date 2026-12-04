@@ -69,7 +69,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "srv.time"; /* ROM 0x78c080 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\time\\service_time.c"; /* ROM 0x6f6024 */
+    G2_STOCK_ROOT "\\platform\\service\\time\\service_time.c"; /* ROM 0x6f6024 */
 static const char svc_fn[] = "SVC_SystemTimeSync"; /* ROM 0x78362c */
 static const char rpc_fn[] = "RPC_SystemTimeSync"; /* ROM 0x783640 */
 static const char svc_message[] =

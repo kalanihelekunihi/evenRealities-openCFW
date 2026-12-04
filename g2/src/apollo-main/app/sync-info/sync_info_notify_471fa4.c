@@ -26,7 +26,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "sync_info.main";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\sync_info\\sync_info.c";
+    G2_STOCK_ROOT "\\app\\gui\\sync_info\\sync_info.c";
 static const char function[] = "syncInfoService_Notify";
 static const char nav_failed[] = "syncInfoService  malloc failed for nav_msg_ptr";
 static const char nav_short[] =

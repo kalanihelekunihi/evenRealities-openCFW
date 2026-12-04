@@ -43,7 +43,7 @@ static void dispatch(uint8_t connection,uint8_t status){
     ((void (*)(uint8_t,uint8_t))audio_ble_service_dispatch_20074348)(connection,status);
 }
 static const char module[]="app.disc";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
 static const char function_name[]="AppDiscProcAttMsg";
 #define STATUS_LOG(line,mask,plain,short_text,value) do { \
     if((audio_log_flags()&2u)!=0u) audio_log_extended(4,module,source,function_name,line,plain,value); \

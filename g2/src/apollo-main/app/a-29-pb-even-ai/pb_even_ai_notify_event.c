@@ -55,7 +55,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "pb.evenai"; /* ROM 0x78b6f0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_even_ai\\pb_service_even_ai.c"; /* ROM 0x6de0d4 */
+    G2_STOCK_ROOT "\\platform\\protocols\\pb_service_even_ai\\pb_service_even_ai.c"; /* ROM 0x6de0d4 */
 static const char notify_event_fn[] = "APP_PbNotifyEncodeEvenAIEvent"; /* ROM 0x763370 */
 static const char null_msg[] = "PORINT NULL"; /* ROM 0x78b6fc */
 static const char null_short[] = "[pb.evenai]PORINT NULL"; /* ROM 0x77a18c */

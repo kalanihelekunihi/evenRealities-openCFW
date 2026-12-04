@@ -56,7 +56,7 @@ void service_nvdb_defaults_validate(void);
 
 static const char module_tag[] = "nvdb"; /* ROM 0x78e604 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\NV\\service_nvdb.c"; /* ROM 0x6efa98 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\NV\\service_nvdb.c"; /* ROM 0x6efa98 */
 static const char validate_fn[] = "SVC_NvdbUpdataAll"; /* ROM 0x783438 */
 static const char init_fn[] = "SVC_NvdbInit"; /* ROM 0x788bd0 */
 static const char db_name[] = "factory"; /* ROM 0x78e60c */

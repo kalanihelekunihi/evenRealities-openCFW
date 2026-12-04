@@ -20,7 +20,7 @@ void display_driver_uled_buck0_enable_512410(void) {
     if (buck == 0u) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"npmx_driver" /* stock 0x78b618 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\npmx_driver_transplant\\src\\npmx_main_driver.c" /* stock 0x6e103c */,
+                G2_STOCK_ROOT "\\driver\\npmx_driver_transplant\\src\\npmx_main_driver.c" /* stock 0x6e103c */,
                 "disable_buck1_voltage" /* stock 0x779bbc */,G2_FW_SINCE(2, 2, 7, 14, 0x4eau, 0x3bfu),
                 "p_buck1 is null!\n" /* stock 0x7814bc */);
         if ((g2_flashdb_candidate_flags() & 1u) ||

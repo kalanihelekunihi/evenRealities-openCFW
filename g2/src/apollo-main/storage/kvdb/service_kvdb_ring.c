@@ -19,7 +19,7 @@ g2_kvdb_ring_t g2_kvdb_ring_record = { /* RAM 0x200037c8, stock default */
 static const char key[] = "kvRing"; /* ROM 0x78e5a4 */
 static const char module_tag[] = "kv.ring"; /* ROM 0x78e5ac */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_ring.c"; /* ROM 0x6e9d90 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_ring.c"; /* ROM 0x6e9d90 */
 static const char update_fn[] = "_kvdbUpdataRing"; /* ROM 0x788ab0 */
 static const char version_msg[] = "version %d(%d)"; /* ROM 0x788ac0 */
 static const char version_msg_short[] = "[kv.ring]version %d(%d)"; /* ROM 0x77b974 */

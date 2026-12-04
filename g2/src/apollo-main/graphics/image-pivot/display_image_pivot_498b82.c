@@ -20,7 +20,7 @@ extern int32_t lv_pct_to_px(int32_t v, int32_t base); /* 0x451600 (bl 0x498bb8) 
 void audio_uart_lv_image_get_pivot_498b82(void *object, void *output) {
     if (object == 0) {
         lv_log_add(3u,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c",
+            G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c",
             0x1fcu, "lv_image_get_pivot",
             "Asserted at expression: %s (%s)", "obj != NULL", "NULL pointer");
         for (;;) *(volatile uint32_t *)(uintptr_t)UINT32_MAX = 0u;

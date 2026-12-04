@@ -14,7 +14,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, ...);
 
 static const char module[] = "sync.module.framework";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+    G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 static const char lock_name[] = "lockGlobalVariable";
 static const char unlock_name[] = "unlockGlobalVariable";
 static const char lock_error[] = "获取全局变量互斥锁失败，错误码: %d";

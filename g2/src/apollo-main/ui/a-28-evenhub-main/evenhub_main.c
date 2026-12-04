@@ -113,7 +113,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char eh_tag[] = "evenhub.main"; /* ROM 0x785e70 */
 static const char eh_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\evenhub_main.c"; /* ROM 0x702988 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_main.c"; /* ROM 0x702988 */
 
 static const char fn_find[] = "evenhub_container_find_node_by_id"; /* ROM 0x75462c */
 static const char fd_null[] = "evenhub_container_find_node_by_id: manager_ctx is NULL or container_list_head is NULL or evenhub_page_root_obj is NULL"; /* ROM 0x6d6128 */

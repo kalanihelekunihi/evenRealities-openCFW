@@ -11,7 +11,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="dashboard.ext";
 static const char source_file[]=
- "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_ext.c";
+ G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_ext.c";
 static const char function_name[]="dashboard_ext_report_pb_state_to_peer";
 static const char message[]=
  "dashboard_ext: slave report pb file state to peer, exists=%d";

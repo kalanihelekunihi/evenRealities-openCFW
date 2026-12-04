@@ -27,7 +27,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "sync_info.main";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\sync_info\\sync_info.c";
+    G2_STOCK_ROOT "\\app\\gui\\sync_info\\sync_info.c";
 static const char function[] = "syncInfoService_response_inquiry_cmd";
 static const char failed[] = "syncInfoService: pb_encode failed";
 static const char short_failed[] = "[sync_info.main]syncInfoService: pb_encode failed";

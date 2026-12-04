@@ -187,7 +187,7 @@ extern const uint8_t g2_onboarding_stock_chart_voo[];        /* ROM 0x76ec20 lv_
 
 static const char module_tag[] = "onboarding.stock"; /* ROM 0x78498c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\ui_onboarding_stock_page.c"; /* ROM 0x6eab58 */
+    G2_STOCK_ROOT "\\app\\gui\\onboarding\\ui_onboarding_stock_page.c"; /* ROM 0x6eab58 */
 static const char empty_text[] = ""; /* inline 0x50cc8c / 0x50e71c */
 
 static const char key_dow[] = "ID_ONBOARDING_STOCK_DOW_JONES"; /* ROM 0x767890 */

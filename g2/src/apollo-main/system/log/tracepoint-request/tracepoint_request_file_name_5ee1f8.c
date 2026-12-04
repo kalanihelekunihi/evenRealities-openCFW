@@ -19,7 +19,7 @@ uint8_t audio_tracepoint_local_file_list_ready
     __attribute__((section(".bss.opencfw.tracepoint.file_list_ready"),used));
 
 static const char module[]="tp.setting";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\tracepoint\\tracepoint_setting.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\tracepoint\\tracepoint_setting.c";
 static const char function[]="tracepoint_handle_request_file_name";
 static const char req[]="tracepoint request file list magic=%u role=%c";
 static const char req_short[]="[tp.setting]tracepoint request file list magic=%u role=%c";

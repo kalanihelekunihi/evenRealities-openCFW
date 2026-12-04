@@ -5,4 +5,4 @@ extern uint8_t audio_uart_display_lv_root[];
 extern void *audio_uart_lv_list_first(void *); /* selected 0x482cd8 */
 extern void audio_uart_lv_timer_pause(void *); /* selected 0x46450c */
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_timer.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_timer.c";

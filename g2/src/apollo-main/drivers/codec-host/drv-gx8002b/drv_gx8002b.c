@@ -99,7 +99,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);   /* 0x43ce9e */
 
 static const char module_tag[] = "drv.audio.codec"; /* ROM 0x785c70 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\codec\\drv_gx8002b.c"; /* ROM 0x70af24 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\codec\\drv_gx8002b.c"; /* ROM 0x70af24 */
 static const char power_on_fn[] = "DRV_Gx8002_PowerOn";     /* ROM 0x77efb4 */
 static const char power_off_fn[] = "DRV_Gx8002_PowerOff";   /* ROM 0x77efdc */
 static const char i2s_init_fn[] = "DRV_Gx8002_I2SInit";     /* ROM 0x77f004 */

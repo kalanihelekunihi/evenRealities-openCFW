@@ -11,7 +11,7 @@ extern void audio_conversate_prep_note_text_commit_5b4164(const void *, uint32_t
 
 static const char module[] = "conversate.data";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_comm_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_comm_data.c";
 static const char function[] = "conversate_prep_note_packet_update";
 static const char null_message[] = "prep_note_packet is NULL";
 static const char null_short[] = "[conversate.data]prep_note_packet is NULL";

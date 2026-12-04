@@ -22,7 +22,7 @@ extern void *g2_gatt_disc_char_list[];        /* gattDiscCharList, RAM 0x200030D
 
 static const char gatt_module[] = "ble.gatt"; /* ROM 0x78B810 */
 static const char gatt_source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\gatt\\profile_gatt.c"; /* ROM 0x6EF048 */
+    G2_STOCK_ROOT "\\platform\\ble\\profiles\\gatt\\profile_gatt.c"; /* ROM 0x6EF048 */
 static const char gatt_discover_fn[] = "GattDiscover"; /* ROM 0x788040 */
 static const char disc_service_text[] =
     " -appDiscPrint Dis Service, UUID :0x%04X"; /* ROM 0x7419F0 */

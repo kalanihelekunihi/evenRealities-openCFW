@@ -16,7 +16,7 @@ char audio_conversate_clock_label_buffer_20073cac[20];
 
 static const char module[] = "conversate.ui";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui_main_page.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui_main_page.c";
 static const char function[] = "conversate_ui_update_real_time_label";
 static const char message[] = "update real time label: %s";
 static const char short_message[] =

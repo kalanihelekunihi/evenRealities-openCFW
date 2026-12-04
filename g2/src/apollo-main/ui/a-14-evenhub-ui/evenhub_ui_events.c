@@ -16,7 +16,7 @@
 
 static const char evenhub_ui_tag[] = "evenhub.ui"; /* ROM 0x78aa24 */
 static const char evenhub_ui_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\evenhub_ui.c"; /* ROM 0x702a54 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_ui.c"; /* ROM 0x702a54 */
 
 static const char inject_fn[] = "evenhub_inject_event_to_container"; /* ROM 0x754674 */
 static const char inject_null[] = "evenhub_inject_event_to_container: manager_ctx is NULL"; /* ROM 0x71ef40 */

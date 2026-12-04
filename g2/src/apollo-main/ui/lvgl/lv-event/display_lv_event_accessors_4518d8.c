@@ -7,7 +7,7 @@ extern void lv_log_add(uint32_t level, const char *source,
                                const char *message);
 
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_event.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_obj_event.c";
 static const char invalid_code[] = "Not interpreted with this event code";
 static const char indev_function[] = "lv_event_get_indev";
 static const char key_function[] = "lv_event_get_key";

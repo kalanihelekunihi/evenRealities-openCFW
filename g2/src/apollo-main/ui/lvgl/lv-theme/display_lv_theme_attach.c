@@ -5,6 +5,6 @@ extern void *audio_uart_display_default_get(void); /* selected 0x44fa1a */
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,...);
 extern uint32_t audio_uart_lv_theme_check_44ddea(void *);
 extern void audio_uart_lv_theme_apply_482f8a(void *);
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\display\\lv_display.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\display\\lv_display.c";
 static const char name[]="lv_display_set_theme";
 static const char missing[]="no display registered";

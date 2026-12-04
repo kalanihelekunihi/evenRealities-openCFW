@@ -41,7 +41,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char timer_tag[] = "even_ai.timer"; /* ROM 0x785df0 */
 static const char timer_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\even_ai_timer.c"; /* ROM 0x7026e0 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenAI\\even_ai_timer.c"; /* ROM 0x7026e0 */
 static const char common_deinit_fn[] = "even_ai_common_timer_mgr_deinit";  /* ROM 0x75fe10 */
 static const char common_deinit_msg[] = "even_ai_common_timer_mgr_deinit"; /* ROM 0x75fe30 */
 static const char common_deinit_short[] = "[even_ai.timer]even_ai_common_timer_mgr_deinit"; /* ROM 0x733ee4 */

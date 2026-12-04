@@ -137,7 +137,7 @@ extern const char *audio_uart_page_45fffe(const char *fallback, uint32_t index);
 
 static const char module[] = "conversate.ui"; /* ROM 0x7858a0 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui_tag_page.c"; /* ROM 0x6ec708 */
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui_tag_page.c"; /* ROM 0x6ec708 */
 static const char duration_fn[] = "conversate_calculate_auto_duration_by_label"; /* ROM 0x73d320 */
 static const char input_fn[] = "conversate_tag_extend_page_input_event_handler"; /* ROM 0x732924 */
 static const char show_fn[] = "conversate_ui_action_tag_show"; /* ROM 0x75edd0 */

@@ -47,7 +47,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "S200"; /* ROM 0x78d1ec */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\compress_log\\core\\compress_log.c"; /* ROM 0x6e2b18 */
+    G2_STOCK_ROOT "\\platform\\service\\compress_log\\core\\compress_log.c"; /* ROM 0x6e2b18 */
 static const char get_all_fn[] = "_log_get_all_buffer"; /* ROM 0x77e988 */
 static const char get_all_state[] =
     "_log get all buffer: read=%u, write=%u, capacity=%u, length=%u"; /* ROM 0x709f64 */

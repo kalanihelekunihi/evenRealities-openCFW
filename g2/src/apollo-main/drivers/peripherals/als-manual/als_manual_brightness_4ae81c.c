@@ -20,7 +20,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "sensor_als";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\sensor\\als\\als.c";
+static const char path[] = G2_STOCK_ROOT "\\driver\\sensor\\als\\als.c";
 static const char function[] = "DRV_ALSManualSetBrightness";
 static const char format[] = "manual brightness learn, brightness:%d, scale_q10:%d, target:%d";
 static const char short_format[] = "[sensor_als]manual brightness learn, brightness:%d, scale_q10:%d, target:%d";

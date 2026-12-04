@@ -28,7 +28,7 @@ static void alloc_fail_trace(uint32_t tag)
 #endif
 
 static const char module[]="sync.module.api";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_interface_api.c";
+static const char path[]=G2_STOCK_ROOT "\\framework\\sync\\sync_interface_api.c";
 static const char function[]="CommonEventDataPacket";
 #define LOG(level,line,mask,plain,compact,...) do { \
     uint32_t flags=audio_log_level(); \

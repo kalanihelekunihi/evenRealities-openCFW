@@ -36,7 +36,7 @@ extern uint32_t Thread_MsgPbNotifyByBle(uint8_t type, uint8_t command, const voi
 
 static const char module[] = "pb.conversate"; /* ROM 0x787d00 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_conversate\\pb_service_conversate.c"; /* ROM 0x6d942c */
+    G2_STOCK_ROOT "\\platform\\protocols\\pb_service_conversate\\pb_service_conversate.c"; /* ROM 0x6d942c */
 static const char function[] = "APP_PbConversateTxEncodeTagTrackingData"; /* ROM 0x74c184 */
 static const char null_message[] = "pTagTrackingData is NULL"; /* ROM 0x76f4a8 */
 static const char null_short[] = "[pb.conversate]pTagTrackingData is NULL"; /* ROM 0x74c1ac */

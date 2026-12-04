@@ -9,7 +9,7 @@ extern uint32_t audio_terminal_send_message_5ce7c4(uint32_t,uint32_t,const void 
                                                      uint32_t,uint32_t);
 
 static const char module[]="pb.terminal";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_terminal\\pb_service_terminal.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\pb_service_terminal\\pb_service_terminal.c";
 static const char function[]="APP_PbTerminalTxEncodeCommResp";
 static const char null_message[]="terminal comm resp is null";
 static const char null_short[]="[pb.terminal]terminal comm resp is null";

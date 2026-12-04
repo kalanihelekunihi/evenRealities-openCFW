@@ -5,7 +5,7 @@ extern void * volatile display_buffer_semaphore; /* 0x200746bc */
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
 extern int32_t xQueueGiveFromISR(void *,int32_t *);
 extern int32_t audio_uart_queue_send(void *,const void *,uint32_t,uint32_t);
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\lvgl_ambiq_porting\\lv_ambiq_display.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\lvgl_ambiq_porting\\lv_ambiq_display.c";
 static const char function[]="display_buffer_unlock";
 static const char missing[]="display buffer semaphore is not initialized!\n";
 void display_driver_case3_sync(void) {

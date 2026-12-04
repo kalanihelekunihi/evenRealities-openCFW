@@ -18,7 +18,7 @@ uint32_t g2_audio_ancc_sequence_20074918;
 
 static const char module[] = "svc.ancc";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\message_notify\\service_ancc.c";
+    G2_STOCK_ROOT "\\platform\\service\\message_notify\\service_ancc.c";
 static const char function[] = "SVC_ANCC_Clear";
 static const char no_mutex[] = "ANCC message mutex not initialized";
 static const char no_mutex_short[] =

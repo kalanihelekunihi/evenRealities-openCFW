@@ -79,7 +79,7 @@ g2_kvdb_migration_fn g2_kvdb_migration_list[KVDB_MIGRATION_MAX];      /* RAM 0x2
 
 static const char module_tag[] = "kvdb"; /* ROM 0x78e58c; also the partition name */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb.c"; /* ROM 0x6ef9f8 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb.c"; /* ROM 0x6ef9f8 */
 static const char db_name[] = "sysenv";             /* ROM 0x78e594 */
 static const char key_string[] = "kvString";        /* ROM 0x78bf60 */
 static const char key_magic[] = "kvMagic";          /* ROM 0x78e574 */

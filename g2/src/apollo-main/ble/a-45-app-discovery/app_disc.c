@@ -67,7 +67,7 @@ static const char t_info[] = "INFO"; /* ROM 0x78ca74 */
 static const char t_app[] = "APP";   /* inline pools 0x533004/0x533288/0x533460/0x5336c4 */
 static const char t_hci[] = "HCI";   /* inline pools 0x533020/0x533294/0x533628 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c"; /* ROM 0x6dc694 */
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c"; /* ROM 0x6dc694 */
 static const char fn_set_hdl[] = "AppDiscSetHdlList"; /* ROM 0x77de84 */
 static const char fn_complete[] = "AppDiscComplete"; /* ROM 0x784fe0 */
 static const char fn_find[] = "AppDiscFindService"; /* ROM 0x77de98 */

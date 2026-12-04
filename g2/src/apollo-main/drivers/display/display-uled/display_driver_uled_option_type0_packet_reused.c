@@ -32,7 +32,7 @@ uint32_t display_driver_uled_type0_packet_59cc40(void *packet) {
     if (result != 0u) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"driver.uled_common" /* stock 0x77f0a4 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
+                G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
                 "am_devices_mspi_read" /* stock 0x776e44 */,0xc0u,
                 "MSPI read transfer failed, status: 0x%08X\r\n" /* stock 0x73e68c */,result);
         if ((g2_flashdb_candidate_flags() & 1u) ||

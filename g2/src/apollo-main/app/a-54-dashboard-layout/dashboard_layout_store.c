@@ -27,7 +27,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module_tag[] = "dashboard.layout"; /* ROM 0x77ec1c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_layout.c"; /* ROM 0x6f2cc8 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_layout.c"; /* ROM 0x6f2cc8 */
 
 static const char configure_dir[] = "/configure"; /* ROM 0x78a76c */
 static const char fn_ensure_dir[] = "dashboard_layout_ensure_configure_dir"; /* ROM 0x748f5c */

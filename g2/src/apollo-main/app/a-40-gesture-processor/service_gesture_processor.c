@@ -83,7 +83,7 @@ extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, c
 
 static const char module_tag[] = "touch.ges"; /* ROM 0x78bf24 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\input\\service_gesture_processor.c"; /* ROM 0x6ef958 */
+    G2_STOCK_ROOT "\\platform\\input\\service_gesture_processor.c"; /* ROM 0x6ef958 */
 static const char production_fn[] = "production_test_gesture_process"; /* ROM 0x764e90 */
 static const char process_fn[] = "process_gesture_data"; /* ROM 0x77b83c */
 static const char single_click[] = "EVENT_SLIDER_SINGLE_CLICK"; /* ROM 0x77124c */

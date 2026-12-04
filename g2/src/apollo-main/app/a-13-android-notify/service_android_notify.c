@@ -64,7 +64,7 @@ void SVC_ANDROID_ParseNotification(const char *json);
 
 static const char module_tag[] = "svc.android_notify"; /* ROM 0x782e0c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\message_notify\\service_android_notify.c"; /* ROM 0x6de554 */
+    G2_STOCK_ROOT "\\platform\\service\\message_notify\\service_android_notify.c"; /* ROM 0x6de554 */
 static const char sync_fn[] = "_rxSyncEventCallback"; /* ROM 0x77b2b4 */
 static const char sync_status[] = "SyncStatus = %d"; /* ROM 0x7886c0 */
 static const char sync_status_short[] = "[svc.android_notify]SyncStatus = %d"; /* ROM 0x7590fc */

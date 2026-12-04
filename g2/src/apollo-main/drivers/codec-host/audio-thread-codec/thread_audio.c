@@ -49,7 +49,7 @@ extern uint32_t osThreadFlagsWait(uint32_t flags, uint32_t options, uint32_t tim
 extern int32_t osMessageQueueGet(void *queue, void *msg, uint8_t *prio, uint32_t timeout); /* 0x449b3c */
 
 static const char module[] = "thread.audio"; /* ROM 0x7899a0 */
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_audio.c"; /* ROM 0x706fec */
+static const char file[] = G2_STOCK_ROOT "\\platform\\threads\\thread_audio.c"; /* ROM 0x706fec */
 
 static const char fn_handler[] = "AUD_ThreadHandler"; /* ROM 0x784158 */
 static const char notify_error[] = "Notify error!"; /* ROM 0x7899c0 */

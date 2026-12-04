@@ -77,7 +77,7 @@ static const char hw_version[] = "V1.0.0"; /* ROM 0x78dc9c */
 static const char app_name[] = "product/s200/app/Release/Exe/s200_app"; /* ROM 0x74b194 */
 
 static const char module_tag[] = "mainThread"; /* ROM 0x78b588 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\product\\s200\\app\\config\\main.c"; /* ROM 0x703acc */
+static const char source_file[] = G2_STOCK_ROOT "\\product\\s200\\app\\config\\main.c"; /* ROM 0x703acc */
 static const char startup_fn[] = "startup_reason_printf"; /* ROM 0x7795ec */
 static const char main_fn[] = "main"; /* ROM 0x78dca4 */
 

@@ -10,6 +10,6 @@ extern void audio_uart_page_notify_44d5f8(void *);
 extern void lv_log_add(uint32_t, const char *, uint32_t, const char *, ...);
 
 static const char page_source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_group.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\core\\lv_group.c";
 static const char assertion[] = "Asserted at expression: %s (%s)";
 

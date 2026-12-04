@@ -172,7 +172,7 @@ void mode_inject_event_54e1a8(uint8_t event);
 
 static const char module_tag[] = "navigation.ui"; /* ROM 0x787ab0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
+    G2_STOCK_ROOT "\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
 
 #define NAV_LOG(level, fn, line, cflags, msg, msg_short, ...)                                        \
     do {                                                                                            \

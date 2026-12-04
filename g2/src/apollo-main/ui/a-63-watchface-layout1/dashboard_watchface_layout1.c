@@ -147,7 +147,7 @@ extern const char *audio_uart_page_45fffe(const char *fallback, uint32_t index);
 
 static const char module[] = "dashboard.wf.l1"; /* ROM 0x785940 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_watchface_layout1.c"; /* ROM 0x6e72e8 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_watchface_layout1.c"; /* ROM 0x6e72e8 */
 static const char pick_fn[] = "layout1_pick_g_battery_dsc"; /* ROM 0x76ab28 */
 static const char pick_msg[] = "layout1_pick_g_battery_dsc: level=%d"; /* ROM 0x748fac */
 static const char pick_c[] = "[dashboard.wf.l1]layout1_pick_g_battery_dsc: level=%d"; /* ROM 0x71da78 */

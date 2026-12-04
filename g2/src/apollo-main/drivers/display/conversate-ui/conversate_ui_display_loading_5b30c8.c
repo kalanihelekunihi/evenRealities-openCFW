@@ -40,7 +40,7 @@ static const char prep_name_key[] = "ID_CONVERSATE_PREP_NOTES_NAME";
 static const char format[] = "%s";
 static const char module[] = "conversate.ui";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui_main_page.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui_main_page.c";
 static const char function[] = "conversate_ui_action_display_loading_page";
 static const char already[] = "already in loading, return";
 static const char already_short[] =

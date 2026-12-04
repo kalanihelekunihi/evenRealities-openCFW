@@ -18,7 +18,7 @@ extern uint32_t audio_td_record_elapsed_get_59769c(uint32_t, uint32_t *);
 
 static const char module[] = "terminal.timer";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_timer.c";
+    G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_timer.c";
 static const char function[] = "terminal_timer_process_auto_reflash";
 static const char voice_message[] = "voice recording 60s timeout";
 static const char voice_short[] = "[terminal.timer]voice recording 60s timeout";

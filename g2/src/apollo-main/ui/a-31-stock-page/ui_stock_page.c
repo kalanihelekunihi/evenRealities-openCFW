@@ -232,7 +232,7 @@ extern const uint8_t g2_stock_icon_no_data[];             /* ROM 0x772570 lv_ima
 
 static const char module_tag[] = "dashboard.stock"; /* ROM 0x789e80 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_stock_page.c"; /* ROM 0x6f0e98 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_stock_page.c"; /* ROM 0x6f0e98 */
 static const char empty_text[] = ""; /* inline 0x4ea254 */
 
 static const char push_fn[] = "stock_page_push_data"; /* ROM 0x77d51c */

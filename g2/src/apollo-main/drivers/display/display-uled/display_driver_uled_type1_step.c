@@ -41,7 +41,7 @@ static void log_bank(uint32_t value, uint32_t line, uint32_t detail,
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(level,
             "driver.a6n-g" /* stock 0x785c80 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+            G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
             "am_devices_mspi_hongshi_configure" /* stock 0x753b58 */,line,
             (const char *)(uintptr_t)detail,value);
     if ((g2_flashdb_candidate_flags() & 1u) ||
@@ -112,7 +112,7 @@ uint32_t display_driver_uled_type1_step_5bbff2(void) {
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(3u,
             "driver.a6n-g" /* stock 0x785c80 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+            G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
             "am_devices_mspi_hongshi_configure" /* stock 0x753b58 */,0x1e6u,
             "canvas_x = %d, canvas_y = %d" /* stock 0x75f750 */,8u,8u);
     if ((g2_flashdb_candidate_flags() & 1u) ||

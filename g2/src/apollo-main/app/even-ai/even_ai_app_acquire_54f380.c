@@ -15,7 +15,7 @@ extern uint8_t g2_audio_first_hardware_context_20108948[]; /* RAM 0x20108948 LC3
 uint8_t g2_audio_app_acquired[8];
 static const char module[] = "service.audio.manager";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_audio_manager.c";
+    G2_STOCK_ROOT "\\platform\\audio\\service_audio_manager.c";
 static const char function[] = "AUDM_appAcquire";
 static const char invalid[] = "invalid parameters";
 static const char invalid_short[] = "[service.audio.manager]invalid parameters";

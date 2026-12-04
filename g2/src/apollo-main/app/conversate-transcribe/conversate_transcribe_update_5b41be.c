@@ -18,7 +18,7 @@ uint8_t audio_conversate_transcribe_flag_20074fa2;
 
 static const char module[] = "conversate.data";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_comm_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_comm_data.c";
 static const char function[] = "conversate_transcribe_data_update";
 static const char null_message[] = "transcribe_data is NULL";
 static const char null_short[] = "[conversate.data]transcribe_data is NULL";

@@ -15,7 +15,7 @@
 #include "common_containers_private.h"
 
 static const char cc_tag[] = "common_text_container"; /* ROM 0x775a7c */
-static const char cc_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\common_text_container.c"; /* ROM 0x6f22fc */
+static const char cc_file[] = G2_STOCK_ROOT "\\app\\gui\\EvenHub\\common_text_container.c"; /* ROM 0x6f22fc */
 static const char fn_create[] = "common_text_create"; /* ROM 0x77e960 */
 static const char fn_destroy[] = "common_text_destroy"; /* ROM 0x77e974 */
 static const char fn_color[] = "get_color_from_index"; /* ROM 0x775a94 */

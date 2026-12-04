@@ -12,7 +12,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...); /* selected 0x43ce9e */
 
 static const char module[] = "sync.module.framework";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+static const char path[] = G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 static const char function[] = "_AsyncStartUPApplicationDataHandlerCb";
 static const char null_message[] = "user data packet is null";
 static const char null_compact[] = "[sync.module.framework]user data packet is null";

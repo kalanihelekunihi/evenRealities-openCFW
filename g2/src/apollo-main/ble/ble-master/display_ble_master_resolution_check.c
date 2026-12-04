@@ -10,7 +10,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="ble.smpdb";
 static const char source[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function[]="AppDbHandleResolvedAddr";
 static const char invalid[]="AppDbHandleResolvedAddr: Invalid record index or record";
 static const char invalid_short[]="[ble.smpdb]AppDbHandleResolvedAddr: Invalid record index or record";

@@ -22,7 +22,7 @@ extern void audio_log_simple(uint32_t mask, const char *format,
 
 static const char module[] = "codec.host";
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_host.c";
+    G2_STOCK_ROOT "\\platform\\audio\\service_codec_host.c";
 static const char function[] = "gx8002_send_and_wait_response";
 static const char response_format[] =
     "Response received: cmd=0x%04X(NR=0x%02X, TYPE=0x%02X), seq=0x%02X, flags=0x%02X";

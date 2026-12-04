@@ -38,7 +38,7 @@ extern void WsfMsgSend(uint8_t handler, void *message); /* 0x4bf9ba */
 static const char dump_label[] = "Nus"; /* ROM 0x4be9b4 */
 static const char module_tag[] = "profile.nus"; /* ROM 0x78b81c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\nus\\profile_nus.c"; /* ROM 0x6f54dc */
+    G2_STOCK_ROOT "\\platform\\ble\\profiles\\nus\\profile_nus.c"; /* ROM 0x6f54dc */
 static const char send_fn[] = "APP_BleNusSendDataMsg"; /* ROM 0x77a804 */
 static const char ota_busy[] = "OTA is going, nus send data msg failed"; /* ROM 0x74c9f4 */
 static const char ota_busy_short[] = "[profile.nus]OTA is going, nus send data msg failed"; /* ROM 0x72c000 */

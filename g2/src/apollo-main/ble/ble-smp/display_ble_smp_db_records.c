@@ -14,7 +14,7 @@ extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t); /* selected 0x43c0
 extern int32_t g2_lfs_memcmp(const void *,const void *,uint32_t); /* selected 0x4751c8 */
 
 static const char info[]="INFO",err[]="ERR",warn[]="WARN",smp[]="SMP",hci[]="HCI";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_db.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_db.c";
 static const char get_name[]="smpDbGetRecord",add_name[]="smpDbAddDevice";
 static const char get_msg[]="smpDbGetRecord: connId: %d type: %d";
 static const char common_msg[]="smpDbGetRecord: common record";

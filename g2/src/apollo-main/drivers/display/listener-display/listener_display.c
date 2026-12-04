@@ -11,7 +11,7 @@ extern int32_t audio_uart_slave_display_refresh(uint32_t,const void *,uint32_t);
 extern int32_t audio_uart_slave_display_stop(uint32_t,const void *,uint32_t); /* 0x4443cc */
 extern int32_t audio_uart_slave_display_control(const void *,uint32_t); /* 0x4444b8 */
 static const char module[]="sync.module.framework";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 static const char fn[]="SlaveDispalyCommandReplyListener";
 static const char length_text[]="Received display command,length = %d";
 static const char length_short[]="[sync.module.framework]Received display command,length = %d";

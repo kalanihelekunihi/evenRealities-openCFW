@@ -16,7 +16,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 static const char directory[] = "/log/tp";
 static const char module[] = "tp.setting";
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\tracepoint\\tracepoint_setting.c";
+    G2_STOCK_ROOT "\\app\\gui\\tracepoint\\tracepoint_setting.c";
 static const char function_name[] = "tracepoint_delete_all_files";
 static const char open_failed[] = "open tracepoint dir failed for delete all: %s";
 static const char open_failed_short[] =

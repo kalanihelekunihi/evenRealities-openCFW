@@ -100,7 +100,7 @@ uint32_t evenhub_loading_page_ui_event_handler_492fdc(uint32_t event, const uint
 
 static const char tag[] = "evenhub.loading_page"; /* ROM 0x777594 */
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\evenhub_loading_Page.c"; /* ROM 0x6f3564 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_loading_Page.c"; /* ROM 0x6f3564 */
 static const char page_fn[] = "evenhub_loading_page_event_handler"; /* ROM 0x7545e4 */
 static const char ui_fn[] = "evenhub_loading_page_ui_event_handler"; /* ROM 0x749f9c */
 static const char foreground[] = "foregroundID = %d"; /* ROM 0x77f3ec */

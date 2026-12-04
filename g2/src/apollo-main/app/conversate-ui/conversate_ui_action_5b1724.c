@@ -21,7 +21,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 _Static_assert(sizeof(audio_conversate_ui_route) == 8u, "stock route width");
 static const char module[] = "conversate.ui";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui.c";
 static const char function[] = "conversate_ui_fsm_handler";
 static const char bad_event[] = "UI event is invalid: %d";
 static const char bad_event_short[] = "[conversate.ui]UI event is invalid: %d";

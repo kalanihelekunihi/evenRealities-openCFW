@@ -90,7 +90,7 @@ extern void pb_notif_settings_trace_4db538(uint8_t reason); /* 2.2.7.14 0x4db538
 
 static const char module[] = "task.notif"; /* ROM 0x78c680 */
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_notification.c"; /* ROM 0x6f6e64 */
+    G2_STOCK_ROOT "\\platform\\threads\\thread_notification.c"; /* ROM 0x6f6e64 */
 static const char thread_name[] = "msg_notif"; /* ROM 0x78c608 */
 
 static const char fn_task[] = "thread_notif"; /* ROM 0x789b30 */

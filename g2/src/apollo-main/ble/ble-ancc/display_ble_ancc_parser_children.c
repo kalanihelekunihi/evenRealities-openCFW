@@ -13,7 +13,7 @@ extern void audio_ble_ancc_rx_sync_callback_4bed0e(uint32_t);
 extern void audio_ble_ancc_get_app_attribute_4bebc4(uint32_t,const char *);
 extern void audio_ble_attc_write_request(uint8_t,uint16_t,uint16_t,const uint8_t *); /* native 0x4b579c */
 static const char module[]="ble.ancc";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
 static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 static uint32_t rd32(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|
     ((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}

@@ -142,7 +142,7 @@ extern uint32_t pt_cmd_F3_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *
 extern uint32_t pt_cmd_60_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *); /* 0x576714, command 0xf3 */
 
 static const char module_tag[] = "pt_protocol_procsr"; /* ROM 0x7829fc */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\product_test\\pt_protocol_procsr.c"; /* ROM 0x6ef458 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\product_test\\pt_protocol_procsr.c"; /* ROM 0x6ef458 */
 static const char fn_time_diff[] = "calculate_rtc_time_diff_seconds"; /* ROM 0x7642b0 */
 static const char fn_file_size[] = "get_file_size_by_fp";             /* ROM 0x782a10 */
 static const char fn_process[] = "process_pt_protocol";               /* ROM 0x782a38 */

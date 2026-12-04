@@ -24,7 +24,7 @@ extern void conversate_timer_mgr_reset_select_timeout_5b3c70(void);
 
 static const char module[] = "conversate.ui"; /* ROM 0x785840 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui_main_page.c"; /* ROM 0x6e6ea4 */
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui_main_page.c"; /* ROM 0x6e6ea4 */
 static const char up_fn[] = "conversate_list_scroll_up_value_get";       /* ROM 0x752ef8 */
 static const char down_fn[] = "conversate_list_scroll_down_value_get";   /* ROM 0x7488f4 */
 static const char input_fn[] = "conversate_main_page_input_event_handler"; /* ROM 0x73d0e4 */

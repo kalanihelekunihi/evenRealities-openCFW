@@ -36,7 +36,7 @@ static const char info_label[] = "INFO"; /* ROM 0x78cc9c */
 static const char att_label[] = "ATT";   /* inline pool 0x52d7bc / 0x52da10 */
 static const char hci_label[] = "HCI";   /* inline pool 0x52d7c0 / 0x52da14 */
 static const char atts_csf_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c"; /* ROM 0x6dc934 */
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c"; /* ROM 0x6dc934 */
 static const char write_name[] = "AttsCsfWriteFeatures";                      /* ROM 0x7756a4 */
 static const char write_invalid[] = "Invalid connId in AttsCsfWriteFeatures: %d"; /* ROM 0x73c610 */
 static const char write_updated[] = "connId %d updated csf to 0x%02x";       /* ROM 0x75e2d0 */

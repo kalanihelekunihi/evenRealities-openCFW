@@ -14,7 +14,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "conversate.data";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_comm_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_comm_data.c";
 static const char function[] = "conversate_transcribe_data_deinit";
 static const char message[] = "Transcribe data deinitialized successfully";
 static const char short_message[] =

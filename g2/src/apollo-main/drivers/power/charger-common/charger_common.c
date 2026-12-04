@@ -84,7 +84,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "charger_common"; /* ROM 0x785720 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\charger\\charger_common.c"; /* ROM 0x6eb9e8 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\service\\charger\\charger_common.c"; /* ROM 0x6eb9e8 */
 
 static const char fn_init_sync[] = "_CHG_HandleInitSync"; /* ROM 0x77e884 */
 static const char sync_done_stop[] = "init sync done: sync soc valid, stop startup timeout retry"; /* ROM 0x712ab4 */

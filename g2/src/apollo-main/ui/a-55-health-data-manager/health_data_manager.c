@@ -67,7 +67,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "health.data_mgr"; /* ROM 0x7860c0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\health\\health_data_manager.c"; /* ROM 0x6f3e00 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\health\\health_data_manager.c"; /* ROM 0x6f3e00 */
 static const char fn_save_single[] = "health_data_save_single";                 /* ROM 0x777aa4 */
 static const char fn_save_mult[] = "health_data_save_mult";                     /* ROM 0x777ad4 */
 static const char fn_convert[] = "health_data_convert_from_pb";                 /* ROM 0x76bd6c */

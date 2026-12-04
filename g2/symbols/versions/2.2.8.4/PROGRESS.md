@@ -14,3 +14,14 @@ Tracker: `python3 build/vdiff/2.2.8.4/track3.py [-v]` (guard `G2_FW_AT_LEAST(2,2
 - Diff generated (functions/added/strings/addrmap/summary), g2_fw_version.h has the 2.2.8.4 identity
   strings; first 2.2.8.4 build links; ident2 clean (only the uncommitted g2c working-copy DIFF).
 - Biggest win first: the workspace path rename (see README) behind G2_FW_AT_LEAST(2,2,8,4).
+
+## 03:00 CST
+- Workspace rename done. g2_fw_version.h defines G2_STOCK_ROOT (`..._iar` from 2.2.8.4, `..._iar_git`
+  before); 1033 path literals in 969 apollo-main files plus TF_Config.h now read
+  `G2_STOCK_ROOT "\\dir\\file.c"`. tools/build/sources.py force-includes g2_fw_version.h in every
+  apollo-main unit (`-include`, so no `__LINE__` moves) and, for 2.2.8.4+, rewrites the stock root in
+  apollo-main flags (`-DG2_ASSERT_FILE`, `-ffile-prefix-map`) and in generated vendor copies (elog, tlsf).
+- radio_strings.c: hci_evt.c path array is 88 bytes from 2.2.8.4 (static assert versioned).
+- Not converted: g2c_nema_vg_path.c (one lv_log_add path at line 11354) because that file is off
+  limits (uncommitted work of someone else); its 2.2.8.4 string still has `_git`.
+- Build: 2.2.8.4 links; ident2: 2.2.6.10 and 2.2.7.14 objects identical (only the g2c working-copy DIFF).

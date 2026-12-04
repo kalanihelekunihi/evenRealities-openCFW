@@ -18,7 +18,7 @@ void display_driver_uled_type0_aux_config_592e9c(uint32_t first,
                      mode==2u ? "L" /* stock 0x593084 */ : "?" /* stock 0x593088 */;
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(3u,"driver.jbd4010" /* stock 0x785c90 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+            G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
             "am_devices_mspi_jbd4010_setBrightness" /* stock 0x74986c */,G2_FW_SINCE(2, 2, 7, 14, 0x23eu, 0x23cu),
             "jbd setBright: eye=%s level=%d lum=%d current=%d" /* stock 0x728f74 */,kind,first,second,third);
     if ((g2_flashdb_candidate_flags() & 1u) ||

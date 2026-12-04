@@ -33,7 +33,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 #define MSPI_BLOCKING_TIMEOUT 1000000u
 
 static const char module_tag[] = "driver.uled_common"; /* ROM 0x77f0a4 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\drv_mspi_uled_common.c"; /* ROM 0x6f9fd4 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled_common.c"; /* ROM 0x6f9fd4 */
 static const char qspi_write_fn[] = "am_devices_mspi_qspi_write"; /* ROM 0x76b308 */
 static const char blocking_failed[] = "blocking transfer failed.\n"; /* ROM 0x76b324 */
 static const char blocking_failed_short[] = "[driver.uled_common]blocking transfer failed.\n"; /* ROM 0x733824 */

@@ -29,7 +29,7 @@ extern void audio_callback_mgr_delete_node(void *node); /* callback_mgr_delete_n
 
 static const char s_module[] = "callback.mgr"; /* ROM 0x7856c0 */
 static const char s_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\callback_mgr\\callback_manager.c"; /* ROM 0x6e26f8 */
+    G2_STOCK_ROOT "\\platform\\service\\callback_mgr\\callback_manager.c"; /* ROM 0x6e26f8 */
 static const char s_function[] = "CALLBACK_MGR_Deinit"; /* ROM 0x77e80c */
 static const char s_deinit[] = "[%s] Callback manager deinitialized"; /* ROM 0x7526ac */
 static const char s_deinit_short[] = "[callback.mgr][%s] Callback manager deinitialized"; /* ROM 0x7273a0 */

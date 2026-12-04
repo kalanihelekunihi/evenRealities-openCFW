@@ -17,7 +17,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="sync.module.api";
 static const char source_file[]=
- "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_interface_api.c";
+ G2_STOCK_ROOT "\\framework\\sync\\sync_interface_api.c";
 static const char request_function[]="SendDataToPeer";
 static const char extended_function[]="SendDataToPeerExt";
 static const char queue_missing[]="uart send queue is NULL !!!";

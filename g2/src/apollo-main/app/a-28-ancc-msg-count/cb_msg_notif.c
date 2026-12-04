@@ -25,7 +25,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 static const char list_name[] = "MSG_COUNT";    /* ROM 0x78a58c */
 static const char module_tag[] = "cb.msg_notif"; /* ROM 0x7856e0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\callback_mgr\\cb_msg_notif.c"; /* ROM 0x6e66c4 */
+    G2_STOCK_ROOT "\\platform\\service\\callback_mgr\\cb_msg_notif.c"; /* ROM 0x6e66c4 */
 static const char register_fn[] = "CB_ANCC_RegisterMsgCountCallback";     /* ROM 0x752760 */
 static const char unregister_fn[] = "CB_ANCC_UnregisterMsgCountCallback"; /* ROM 0x752784 */
 static const char invalid_cb[] = "Invalid callback function";             /* ROM 0x76a000 */

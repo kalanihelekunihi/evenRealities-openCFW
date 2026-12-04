@@ -42,7 +42,7 @@ extern int32_t audio_uart_master_display_refresh(uint32_t app, const void *data,
 
 static const char module_tag[] = "quicklist.page"; /* ROM 0x789e40 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\quicklist\\ui_quicklist_page.c"; /* ROM 0x6f7538 */
+    G2_STOCK_ROOT "\\app\\gui\\quicklist\\ui_quicklist_page.c"; /* ROM 0x6f7538 */
 
 static const char fn_send_request[] = "quicklist_send_data_request_event"; /* ROM 0x75c984 */
 static const char no_data[] = "No quicklist data available, cannot send data request event"; /* ROM 0x71acc8 */

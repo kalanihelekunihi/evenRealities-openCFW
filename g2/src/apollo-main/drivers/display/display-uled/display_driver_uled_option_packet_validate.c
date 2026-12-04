@@ -24,7 +24,7 @@ uint32_t display_driver_uled_packet_validate_59cb42(const void *packet,
     }
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(1u,"driver.uled_common" /* stock 0x77f0a4 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
+            G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
             "uled_rw_param_validate" /* stock 0x776e2c */,line,detail,caller);
     if ((g2_flashdb_candidate_flags() & 1u) ||
         (g2_flashdb_candidate_flags() & 4u)) {

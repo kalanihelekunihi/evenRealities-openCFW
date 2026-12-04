@@ -26,7 +26,7 @@ static const char app[] = "APP";
 static const char hci[] = "HCI";
 static const char message_text[] = "Invalid connId in AppAddDevToResList: %d";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_main.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_main.c";
 static const char function[] = "AppAddDevToResList";
 
 /* Native 0x4bb098 (2.2.7.14 0x4bf270: stride only). The record table uses

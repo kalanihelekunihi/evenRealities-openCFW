@@ -8,7 +8,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 extern void audio_aud_send_message_type8_53cd40(uint8_t); /* 0x53cd40 */
 
 static const char module[] = "service.audio.manager";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_audio_manager.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\audio\\service_audio_manager.c";
 static const char function[] = "AUDM_common_data_handler";
 static const char message[] = "invalid audio sync data: raw_data=%p, len=%d";
 static const char compact[] = "[service.audio.manager]invalid audio sync data: raw_data=%p, len=%d";

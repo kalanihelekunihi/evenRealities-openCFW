@@ -37,7 +37,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "profile.ota"; /* ROM 0x78b828 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ota\\profile_ota.c"; /* ROM 0x6f5528 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\ble\\profiles\\ota\\profile_ota.c"; /* ROM 0x6f5528 */
 static const char fn_write[] = "APP_EvenOtaWriteCback";        /* ROM 0x77a834 */
 static const char fn_disconnect[] = "APP_EvenOtaDisconnect";   /* ROM 0x77a84c */
 static const char fn_send[] = "APP_EvenOtaSendDataMsg";        /* ROM 0x77a864 */

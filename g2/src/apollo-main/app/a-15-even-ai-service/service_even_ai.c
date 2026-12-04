@@ -67,7 +67,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "service.evenAI"; /* ROM 0x788940 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\evenAI\\service_even_ai.c"; /* ROM 0x6ef8b8 */
+    G2_STOCK_ROOT "\\platform\\service\\evenAI\\service_even_ai.c"; /* ROM 0x6ef8b8 */
 static const char sync_cb_fn[] = "_evenaiSyncEventCallback"; /* ROM 0x7711dc */
 static const char ctrl_fn[] = "SVC_EvenAICtrl"; /* ROM 0x788960 */
 static const char vad_fn[] = "SVC_EvenAIVADInfo"; /* ROM 0x78321c */

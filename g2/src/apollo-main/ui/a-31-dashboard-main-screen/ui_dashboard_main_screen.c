@@ -175,7 +175,7 @@ extern const int32_t g2_dashboard_indicator_pitch;               /* ROM 0x78f500
 
 static const char module_tag[] = "dashborad.ui"; /* ROM 0x789d20 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_DashBaord_Main_Screen.c"; /* ROM 0x6e1d2c */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_DashBaord_Main_Screen.c"; /* ROM 0x6e1d2c */
 static const char init_fn[] = "ui_Screen1_screen_init"; /* ROM 0x77d204 */
 static const char layout_changed[] = "dashboard layout changed, reset last_saved_tile_index=%d -> 0"; /* ROM 0x710ee4 */
 static const char layout_changed_short[] =

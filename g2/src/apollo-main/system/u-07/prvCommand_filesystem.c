@@ -104,7 +104,7 @@ static const char s_mkdir_failed[] = "Directory creation failed\r\n"; /* ROM 0x7
 
 static const char s_tag[] = "prvCommand_filesystem";    /* ROM 0x77aa14 */
 static const char s_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\kernel\\FreeRTOS-Plus-CLI\\prvCommand\\prvCommand_filesystem.c"; /* ROM 0x6de434 */
+    G2_STOCK_ROOT "\\kernel\\FreeRTOS-Plus-CLI\\prvCommand\\prvCommand_filesystem.c"; /* ROM 0x6de434 */
 static const char s_fn_mv[] = "prvCommand_mv";          /* ROM 0x788140 */
 static const char s_fn_df[] = "prvCommand_df";          /* ROM 0x788170 */
 

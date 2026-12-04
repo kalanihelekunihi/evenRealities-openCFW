@@ -42,7 +42,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
     } while (0)
 
 static const char module_tag[] = "health.page"; /* ROM 0x78ab14 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\health\\health.c"; /* ROM 0x7158e0 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\health\\health.c"; /* ROM 0x7158e0 */
 static const char init_fn[] = "health_data_mutex_init";        /* ROM 0x7779cc */
 static const char lock_fn[] = "health_lock_storage";           /* ROM 0x77f734 */
 static const char handler_fn[] = "Health_common_data_handler"; /* ROM 0x76bcfc */

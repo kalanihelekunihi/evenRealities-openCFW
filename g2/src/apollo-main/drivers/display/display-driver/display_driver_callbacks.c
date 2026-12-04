@@ -28,7 +28,7 @@ void audio_display_driver_queue_init(void);
 extern struct display_driver_manager audio_display_driver_manager;
 
 static const char module[]="task.displaydrvmgr";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\display_mgr\\displaydrv_manager.c";
+static const char source[]=G2_STOCK_ROOT "\\platform\\display_mgr\\displaydrv_manager.c";
 static const char thread_function[]="Disp_ThreadInit";
 static const char queue_function[]="DISP_MessageQueueInit";
 static const char thread_fail[]="[DISP_ThreadInit]osThreadNew fail";

@@ -13,7 +13,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "conversate.ui";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui.c";
 static const char function[] = "conversate_ui_tag_data_delete";
 static const char count_message[] =
     "UI button count: %d, delete oldest button when exceed max";

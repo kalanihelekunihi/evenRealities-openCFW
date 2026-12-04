@@ -27,7 +27,7 @@ uint8_t audio_quicklist_tx_packet[0x400];
 uint8_t audio_quicklist_tx_state[0x1238];
 
 static const char module[] = "pb.quicklist";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_quicklist\\pb_service_quicklist.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_quicklist\\pb_service_quicklist.c";
 static const char none[] = "(none)";
 static const uint8_t item_fault[20] = {
     0,0,0,0,0,0,0,0,0x58,0xb3,0x6d,0,0x94,0xf9,0x76,0,0xa5,0,0,0};

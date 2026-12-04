@@ -25,7 +25,7 @@ extern void audio_uart_checksum_copy(void *dst, const void *src, uint32_t length
 extern int32_t audio_uart_send_bytes(const void *wire, uint32_t count); /* 0x58fb38, UART ch3 TX */
 
 static const char module[] = "codec.host"; /* ROM 0x78bed0 */
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_host.c"; /* ROM 0x6fccd4 */
+static const char file[] = G2_STOCK_ROOT "\\platform\\audio\\service_codec_host.c"; /* ROM 0x6fccd4 */
 
 static const char magic_word[4] = {'B', 'U', 'X', 'X'}; /* ROM 0x78f3b8 */
 

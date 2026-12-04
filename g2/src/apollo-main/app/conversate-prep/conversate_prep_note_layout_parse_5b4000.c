@@ -12,7 +12,7 @@ extern uint32_t audio_conversate_prep_note_measure_line_5b3f94(
 
 static const char module[] = "conversate.data";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_comm_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_comm_data.c";
 static const char function[] = "conversate_prep_note_line_layout_rebuild";
 static const char empty_message[] = "prep note line layout skipped, empty input";
 static const char empty_short[] =

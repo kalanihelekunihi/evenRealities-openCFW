@@ -19,7 +19,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "conversate.ui"; /* ROM 0x7857f0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui.c"; /* ROM 0x6f956c */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui.c"; /* ROM 0x6f956c */
 static const char fn_name[] = "conversate_input_event_handler"; /* ROM 0x75eb70 */
 static const char not_master[] = "conversate input event handler, but role is not master"; /* ROM 0x71d110 */
 static const char not_master_c[] = "[conversate.ui]conversate input event handler, but role is not master"; /* ROM 0x6f95b4 */

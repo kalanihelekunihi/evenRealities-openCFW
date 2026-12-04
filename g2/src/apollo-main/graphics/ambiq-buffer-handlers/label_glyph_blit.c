@@ -15,7 +15,7 @@ extern void audio_uart_nema_matrix_upload_5226e8(const float *);
 extern void display_driver_nema_clear_522ae0(uint32_t,uint32_t,uint32_t,
                                              uint32_t);
 static const char glyph_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_letter.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_letter.c";
 static const char glyph_function[]="draw_raw_bitmap_internal";
 static const char glyph_bad_format[]="Unsupported format!";
 static const char glyph_null[]="NULL pointer";

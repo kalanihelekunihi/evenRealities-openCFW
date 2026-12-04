@@ -99,7 +99,7 @@ void generic_animation_next_frame_464008(g2_generic_animation_t *anim);
 
 static const char module_tag[] = "generic.animation"; /* ROM 0x77f6d0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\common\\generic_animation.c"; /* ROM 0x6fad0c */
+    G2_STOCK_ROOT "\\app\\gui\\common\\generic_animation.c"; /* ROM 0x6fad0c */
 static const char create_fn[] = "generic_animation_create";   /* ROM 0x76bbac */
 static const char destroy_fn[] = "generic_animation_destroy"; /* ROM 0x76bbc8 */
 static const char fade_in_fn[] = "fade_in_anim_ready_cb";     /* ROM 0x77790c */

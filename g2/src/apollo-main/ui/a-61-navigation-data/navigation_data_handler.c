@@ -327,7 +327,7 @@ extern int32_t navigation_send_type_8_shared(uint8_t magic, uint8_t status, uint
 
 /* ---- strings ---- */
 static const char module_tag[] = "navigation.datahandler"; /* ROM 0x7798bc */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\navigation\\navigation_data_handler.c"; /* ROM 0x6e8b84 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\navigation\\navigation_data_handler.c"; /* ROM 0x6e8b84 */
 static const char fn_handler[] = "navigation_data_handler"; /* ROM 0x7798d4 */
 static const char none_text[] = "(none)"; /* ROM 0x78dd44 */
 

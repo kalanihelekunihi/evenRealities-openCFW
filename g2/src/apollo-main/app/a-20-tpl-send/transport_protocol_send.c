@@ -44,7 +44,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "prot.tran"; /* ROM 0x78c7ac */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\transport_protocol\\transport_protocol.c"; /* ROM 0x6dec74 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\protocols\\transport_protocol\\transport_protocol.c"; /* ROM 0x6dec74 */
 static const char fn_send[] = "TPL_SendPacket"; /* ROM 0x789cc0 */
 static const char too_long[] = "Data length %d exceeds static buffer size %d"; /* ROM 0x73a574 */
 static const char too_long_short[] = "[prot.tran]Data length %d exceeds static buffer size %d"; /* ROM 0x724ff0 */

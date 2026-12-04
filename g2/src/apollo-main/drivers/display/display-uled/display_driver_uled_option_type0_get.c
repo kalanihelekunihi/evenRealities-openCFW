@@ -19,7 +19,7 @@ uint32_t display_driver_uled_type0_get_592f9a(uint16_t *value) {
     if (status != 0u) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(2u,"driver.jbd4010" /* stock 0x785c90 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+                G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
                 "am_devices_mspi_jbd4010_read_chipId" /* stock 0x753c9c */,G2_FW_SINCE(2, 2, 7, 14, 0x258u, 0x256u),
                 "read chip id failed,errno number = %d\r\n" /* stock 0x749894 */,status);
         if ((g2_flashdb_candidate_flags() & 1u) ||
@@ -39,7 +39,7 @@ uint32_t display_driver_uled_type0_get_592f9a(uint16_t *value) {
     uint32_t result=((uint32_t)reply[1]<<8) | reply[2];
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(3u,"driver.jbd4010" /* stock 0x785c90 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+            G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
             "am_devices_mspi_jbd4010_read_chipId" /* stock 0x753c9c */,G2_FW_SINCE(2, 2, 7, 14, 0x25cu, 0x259u),
             "jbd panel devicve id:  %04x" /* stock 0x76b1d4 */,result);
     if ((g2_flashdb_candidate_flags() & 1u) ||

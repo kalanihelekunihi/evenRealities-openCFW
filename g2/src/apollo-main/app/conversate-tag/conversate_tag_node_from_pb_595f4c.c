@@ -28,7 +28,7 @@ _Static_assert(__builtin_offsetof(TagNode, metadata) == 16, "tag metadata offset
 
 static const char module[] = "conversate.tag";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_tag_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_tag_data.c";
 static const char function[] = "convert_pb_to_internal";
 static const char text_failed[] =
     "Failed to allocate memory for tag_text, size: %d";

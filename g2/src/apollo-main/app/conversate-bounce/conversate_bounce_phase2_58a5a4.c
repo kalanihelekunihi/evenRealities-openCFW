@@ -10,7 +10,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "bounce.anim";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\bounce_anim.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\bounce_anim.c";
 static const char function[] = "bounce_anim_phase2_ready_cb";
 static const char invalid[] = "phase2_ready_cb: invalid context";
 static const char invalid_compact[] =

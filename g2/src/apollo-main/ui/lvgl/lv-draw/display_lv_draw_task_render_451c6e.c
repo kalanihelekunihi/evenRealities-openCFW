@@ -33,7 +33,7 @@ static void zero(uint8_t *to, unsigned count) {
     for (unsigned i = 0; i < count; ++i) to[i] = 0u;
 }
 static const char draw_rect_source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw_rect.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw_rect.c";
 static const char draw_rect_function[] = "lv_draw_rect";
 static const char draw_rect_assert[] = "Asserted at expression: %s (%s)";
 static const char draw_rect_oom[] = "Out of memory";

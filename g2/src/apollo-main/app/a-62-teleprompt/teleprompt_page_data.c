@@ -94,7 +94,7 @@ void teleprompt_preload_timer_callback(void *argument);
 void teleprompt_page_data_set_window(uint32_t window_start);
 
 static const char module_tag[] = "teleprompt.page"; /* ROM 0x789780 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt_page_data.c"; /* ROM 0x6f0128 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\teleprompt\\teleprompt_page_data.c"; /* ROM 0x6f0128 */
 
 static const char fn_lock[] = "page_data_lock"; /* ROM 0x789770 */
 static const char lock_failed[] = "page_data_lock failed"; /* ROM 0x77c49c */

@@ -4,7 +4,7 @@
 #include <stdint.h>
 const uint8_t audio_dashboard_layout_default[128]={0,5,0,1,2,4,3,0,1,0,0,0,0,1,4};
 const char audio_dashboard_layout_module[]="dashboard.layout"; /* stock 0x77ec1c */
-const char audio_dashboard_layout_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_layout.c"; /* stock 0x6f2cc8 */
+const char audio_dashboard_layout_source[]=G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_layout.c"; /* stock 0x6f2cc8 */
 const char audio_dashboard_layout_set_function[]="dashboard_layout_set"; /* stock 0x77667c */
 const char audio_dashboard_layout_reset_function[]="dashboard_layout_reset_default"; /* stock 0x75f190 */
 const char audio_dashboard_layout_e_reset[]="dashboard layout reset to default"; /* stock 0x753474 */

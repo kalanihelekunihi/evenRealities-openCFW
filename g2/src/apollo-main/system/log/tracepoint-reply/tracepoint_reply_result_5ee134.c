@@ -10,7 +10,7 @@ extern uint32_t audio_tracepoint_send_to_master_5ee066(uint32_t, const uint8_t *
 extern uint32_t audio_tracepoint_send_to_phone_5edfd8(const uint8_t *);
 
 static const char module[] = "tp.setting";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\tracepoint\\tracepoint_setting.c";
+static const char path[] = G2_STOCK_ROOT "\\app\\gui\\tracepoint\\tracepoint_setting.c";
 static const char function[] = "tracepoint_reply_result";
 static const char master_message[] = "tracepoint reply slave result to master cmd=%d result=%u";
 static const char master_short[] = "[tp.setting]tracepoint reply slave result to master cmd=%d result=%u";

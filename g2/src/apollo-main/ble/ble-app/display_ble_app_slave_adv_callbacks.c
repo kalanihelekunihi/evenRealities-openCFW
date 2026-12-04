@@ -56,7 +56,7 @@ static const char s_adv_msg[] =
     "Invalid DM advertising mode; mode configured as extended"; /* ROM 0x712a00 (pool 0x4b2de8) */
 static const char s_adv_func[] = "appSlaveAdvMode"; /* ROM 0x7850c0 (pool 0x4b2dec) */
 static const char s_adv_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave_leg.c"; /* ROM 0x6d865c (pool 0x4b2df0) */
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave_leg.c"; /* ROM 0x6d865c (pool 0x4b2df0) */
 
 uint32_t appSlaveAdvMode(void)
 {

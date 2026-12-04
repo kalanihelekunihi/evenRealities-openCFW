@@ -23,7 +23,7 @@ extern void gx8002_trace_request_failed_581a74(uint16_t cmd, int32_t status); /*
 #endif
 
 static const char module[] = "codec.host";
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_host.c";
+static const char file[] = G2_STOCK_ROOT "\\platform\\audio\\service_codec_host.c";
 static const char function[] = "GX8002_I2SOutputCtrl";
 
 /* Stock 0x57D024 (GX8002_I2SOutputCtrl) */

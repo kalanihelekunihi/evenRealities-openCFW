@@ -14,7 +14,7 @@ extern void audio_setting_head_up_configure_46c524(void);
 extern uint8_t audio_uart_calibration_status_2007501c;
 
 static const char module[] = "setting";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\setting\\setting.c";
+static const char path[] = G2_STOCK_ROOT "\\app\\gui\\setting\\setting.c";
 static const char function[] = "setting_handle_head_up_setting";
 static const char null_format[] = "head_up_data is NULL";
 static const char null_short[] = "[setting]head_up_data is NULL";

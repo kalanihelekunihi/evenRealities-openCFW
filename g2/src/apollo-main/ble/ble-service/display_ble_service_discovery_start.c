@@ -17,7 +17,7 @@ extern void audio_ble_service_discovery_followup_5336e0(uint8_t);
 int32_t audio_ble_hci_vendor_compare_44b610(const void *left,const void *right,uint32_t size);
 static void discovery_log(uint8_t level) {
     static const char module[]="APP";
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
     static const char name[]="appDiscStart";
     static const char message[]="Invalid connId in appDiscStart: %d";
     if((audio_log_flags()&2u)!=0u)

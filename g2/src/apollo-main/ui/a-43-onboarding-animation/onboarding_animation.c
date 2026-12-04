@@ -91,7 +91,7 @@ static const g2_generic_animation_config_t s_phase3_template = {.period_ms = 40u
 
 static const char s_module[] = "onboarding.animation"; /* ROM 0x779cf4 */
 static const char s_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\onboarding_animation.c"; /* ROM 0x6eebe8 */
+    G2_STOCK_ROOT "\\app\\gui\\onboarding\\onboarding_animation.c"; /* ROM 0x6eebe8 */
 static const char s_init_fn[] = "onboarding_animation_init";       /* ROM 0x76e8f4 */
 static const char s_deinit_fn[] = "onboarding_animation_deinit";   /* ROM 0x76e910 */
 static const char s_substep_fn[] = "onboarding_animation_show_for_substep"; /* ROM 0x74bd24 */

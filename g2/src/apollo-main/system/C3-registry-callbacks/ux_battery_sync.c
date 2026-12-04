@@ -21,7 +21,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char tag[] = "ux.battery_sync"; /* ROM 0x789f00 */
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\ux\\ux_battery_sync\\ux_battery_sync.c"; /* ROM 0x6f1168 */
+    G2_STOCK_ROOT "\\app\\ux\\ux_battery_sync\\ux_battery_sync.c"; /* ROM 0x6f1168 */
 static const char fn[] = "UX_BatterySyncHandler"; /* ROM 0x77d7bc */
 static const char invalid[] = "Invalid battery sync data: raw_data=%p, len=%d"; /* ROM 0x73b4d4 */
 static const char invalid_s[] = "[ux.battery_sync]Invalid battery sync data: raw_data=%p, len=%d"; /* ROM 0x711be4 */

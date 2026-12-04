@@ -10,7 +10,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "conversate";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate.c";
 static const char function[] = "conversate_data_recv_handler";
 static const char unknown_ctrl[] = "unknown ctrl cmd=%d";
 static const char unknown_ctrl_short[] = "[conversate]unknown ctrl cmd=%d";

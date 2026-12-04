@@ -21,7 +21,7 @@ static const struct {const char *name;uint32_t attr_bits;void *cb_mem;uint32_t c
  g2_uart_sync_attr={"uart_sync_thread",0,g2_uart_sync_cb,0x70,g2_uart_sync_stack,0x1000,0x2a,0,0};
 /* Stock strings 0x7846d0/0x710b64/0x7846e4/0x75c1c8/0x72fa80 (bin/stk12.bin). */
 static const char g2_ui_mod[]="sync.module.uart";
-static const char g2_ui_file[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\uart_sync.c";
+static const char g2_ui_file[]=G2_STOCK_ROOT "\\framework\\sync\\uart_sync.c";
 static const char g2_ui_fn[]="uart_instance_init";
 static const char g2_ui_msg[]="Failed to create uart sync thread";
 static const char g2_ui_short[]="[sync.module.uart]Failed to create uart sync thread";

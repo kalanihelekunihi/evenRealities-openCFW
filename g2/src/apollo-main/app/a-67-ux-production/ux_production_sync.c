@@ -48,7 +48,7 @@ static const g2_production_msg_t sync_recv_reply = {
     PRODUCTION_DEVICE_SYNC_TEST, 1u, 0u, 0u, {0u, 0u}, &g2_production_sync_recv_data};
 
 static const char module_tag[] = "ux.production"; /* ROM 0x789f10 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\ux\\ux_production\\ux_production.c"; /* ROM 0x6f7ca4 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\ux\\ux_production\\ux_production.c"; /* ROM 0x6f7ca4 */
 static const char handler_fn[] = "UX_LocalProductionSyncHandler"; /* ROM 0x7680b0 */
 static const char raw_fmt[] = "raw_data = 0x%x,len = %d"; /* ROM 0x774704 */
 static const char raw_fmt_short[] = "[ux.production]raw_data = 0x%x,len = %d"; /* ROM 0x751364 */

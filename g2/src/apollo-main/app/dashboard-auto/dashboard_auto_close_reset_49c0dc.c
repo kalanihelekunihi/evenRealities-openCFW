@@ -16,7 +16,7 @@ volatile uint32_t audio_dashboard_auto_close_current_200743d0;
 __attribute__((aligned(4)))
 volatile uint32_t audio_dashboard_auto_close_default_200743d4;
 static const char module[]="dashboard";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard.c";
 static const char function[]="dashboard_reset_auto_close_timeout";
 static const char message[]="dashboard reset auto close timeout to %d";
 static const char compact[]="[dashboard]dashboard reset auto close timeout to %d";

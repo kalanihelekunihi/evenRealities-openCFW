@@ -7,4 +7,4 @@ extern uint32_t audio_uart_lv_event_descriptor_invalid_45037e(void *);
 extern void audio_uart_lv_heap_free(void *); /* selected 0x44f758 */
 extern void *audio_uart_lv_realloc_44f76a(void *,uint32_t);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_array.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_array.c";

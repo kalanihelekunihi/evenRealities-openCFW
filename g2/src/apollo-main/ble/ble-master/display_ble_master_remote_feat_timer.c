@@ -25,7 +25,7 @@ static const char info_label[]="INFO";
 static const char message_text[]="Invalid connId in appConnReadRemoteFeatTimerStart: %d";
 static const char function_name[]="appConnReadRemoteFeatTimerStart";
 static const char source_path[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_main.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_main.c";
 
 void audio_ble_master_child_4bb25c(uint32_t connection)
 {

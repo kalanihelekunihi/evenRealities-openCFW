@@ -20,6 +20,14 @@
 /* Value that changed in release a.b.c.d (log line numbers, layout offsets, ...): constant-folded. */
 #define G2_FW_SINCE(a, b, c, d, since, before) (G2_FW_AT_LEAST(a, b, c, d) ? (since) : (before))
 
+/* Stock build workspace: renamed from s200_ap510b_iar_git for 2.2.8.4 (every embedded source path).
+ * Source path literals are written G2_STOCK_ROOT "\\dir\\file.c". */
+#if G2_FW_AT_LEAST(2, 2, 8, 4)
+#define G2_STOCK_ROOT "D:\\01_workspace\\s200_ap510b_iar"
+#else
+#define G2_STOCK_ROOT "D:\\01_workspace\\s200_ap510b_iar_git"
+#endif
+
 #if G2_FW_VERSION == G2_FW_CODE(2, 2, 6, 10)
 #define G2_FW_VERSION_STR "2.2.6.10"                                   /* 0x78A088, 0x78B57C, ... */
 #define G2_FW_GIT_DESCRIBE "master:v2.2.6.10-0-gb79923a139f5"          /* 0x756930, 0x758598 */

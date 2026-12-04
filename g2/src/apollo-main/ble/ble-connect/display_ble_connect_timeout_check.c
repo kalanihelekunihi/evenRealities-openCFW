@@ -7,7 +7,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,...);
 void audio_ble_comm_link_delayed(void)
 {
     static const char module[]="ble.comm";
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble.c";
+    static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble.c";
     static const char function[]="APP_BleConnectTimeoutCheckEvt";
     static const char message[]="APP_BleConnectTimeoutCheckEvt failed disconnect";
     static const char compact[]="[ble.comm]APP_BleConnectTimeoutCheckEvt failed disconnect";

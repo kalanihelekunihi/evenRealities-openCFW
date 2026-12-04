@@ -18,7 +18,7 @@ extern uint32_t npmx_timer_task_trigger(void *p_timer, uint32_t task);    /* sto
 
 static const char npmx_module[] = "npmx_driver";
 static const char npmx_source_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\npmx_driver_transplant\\src\\npmx_main_driver.c";
+    G2_STOCK_ROOT "\\driver\\npmx_driver_transplant\\src\\npmx_main_driver.c";
 static const char npmx_function[] = "npmx_watchdog_kick";
 static const char npmx_error[] =
     "ERROR:kick npmx watchdog task_trigger=%d\n";

@@ -152,7 +152,7 @@ void system_close_process_next_event_0046a4e2(void);
 void sc_selection_change_anim_ready_cb(void *anim);
 
 static const char module_tag[] = "system_close"; /* ROM 0x789680 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\SystemClose\\systemClose.c"; /* ROM 0x6fd8a4 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\SystemClose\\systemClose.c"; /* ROM 0x6fd8a4 */
 static const char page_event_fn[] = "system_close_page_event_handler"; /* ROM 0x765a70 */
 static const char event_msg[] = "received event: %d"; /* ROM 0x783d48 */
 static const char event_short[] = "[system_close]received event: %d"; /* ROM 0x75aa94 */

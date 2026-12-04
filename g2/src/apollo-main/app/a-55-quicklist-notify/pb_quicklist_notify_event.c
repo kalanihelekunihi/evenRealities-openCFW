@@ -63,7 +63,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "pb.quicklist"; /* ROM 0x787ea0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_quicklist\\pb_service_quicklist.c"; /* ROM 0x6db358 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_quicklist\\pb_service_quicklist.c"; /* ROM 0x6db358 */
 static const char fn_notify_event[] = "APP_PbNotifyEncodeQuicklistEvent"; /* ROM 0x757d4c */
 static const char null_text[] = "PORINT NULL";                       /* ROM 0x78b798 */
 static const char null_short[] = "[pb.quicklist]PORINT NULL";        /* ROM 0x76f9b0 */

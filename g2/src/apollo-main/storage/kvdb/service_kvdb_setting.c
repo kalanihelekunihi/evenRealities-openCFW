@@ -12,7 +12,7 @@ g2_kvdb_setting_t g2_kvdb_setting_record = { 1u, { 0x64u, 0x01u, 0u, 0u, 0u, 0u,
 static const char key[] = "kvSetting"; /* ROM 0x78bf9c */
 static const char module_tag[] = "kv.tz"; /* ROM 0x78e5bc */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_setting.c"; /* ROM 0x6e4f30 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_setting.c"; /* ROM 0x6e4f30 */
 static const char update_fn[] = "_kvdbUpdataSetting"; /* ROM 0x7833c0 */
 static const char version_msg[] = "version %d(%d)"; /* ROM 0x788ae0 */
 static const char version_msg_short[] = "[kv.tz]version %d(%d)"; /* ROM 0x77b9a4 */

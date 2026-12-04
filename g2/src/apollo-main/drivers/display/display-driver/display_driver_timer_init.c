@@ -19,7 +19,7 @@ static const char timer_name[]="display_device_timer";
 static const struct display_driver_timer_attributes timer_attrs={
     timer_name,0u,display_driver_timer_control_block,44u};
 static const char module[]="task.displaydrvmgr";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\display_mgr\\displaydrv_manager.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\display_mgr\\displaydrv_manager.c";
 static const char function[]="display_device_resource_init";
 static const char text[]="display_device_timer_id create failed..\r\n";
 static const char compact[]="[task.displaydrvmgr]display_device_timer_id create failed..\r\n";

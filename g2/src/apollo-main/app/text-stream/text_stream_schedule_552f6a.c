@@ -17,7 +17,7 @@ extern void audio_text_stream_tick_553054(void *);
 
 static const char module[] = "text_stream_service";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\text_stream_service.c";
+    G2_STOCK_ROOT "\\app\\gui\\EvenAI\\text_stream_service.c";
 static const char function[] = "animate_text";
 static const char timer_error[] = "create animation timer failed";
 static const char timer_error_short[] =

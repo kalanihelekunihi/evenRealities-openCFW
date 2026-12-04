@@ -12,7 +12,7 @@ extern void audio_ble_radio_ready_44b0ae(void);
 
 static const char module[] = "page.mgr";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\page_manager\\page_manager.c";
+    G2_STOCK_ROOT "\\framework\\page_manager\\page_manager.c";
 static const char function[] = "page_manager_register";
 static const char message[] = "page manager register failed, malloc failed";
 static const char compact[] =

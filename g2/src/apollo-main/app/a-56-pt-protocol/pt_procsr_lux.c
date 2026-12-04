@@ -26,7 +26,7 @@ extern IAR_VFP double pt_als_raw_lux_get_58f8e4(void);
 extern IAR_VFP double iar_round_58f970(double x);
 
 static const char module_tag[] = "pt_protocol_procsr"; /* ROM 0x7829fc */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\product_test\\pt_protocol_procsr.c"; /* ROM 0x6ef458 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\product_test\\pt_protocol_procsr.c"; /* ROM 0x6ef458 */
 static const char para_null[] = "%s para is NULL\n"; /* ROM 0x782a74 */
 static const char para_null_c[] = "[pt_protocol_procsr]%s para is NULL\n"; /* ROM 0x74d304 */
 

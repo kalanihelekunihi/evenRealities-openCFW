@@ -19,7 +19,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="terminal.pb";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_pb_msg_handler.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_pb_msg_handler.c";
 static const char function[]="terminal_handle_session_await_user";
 static const char no_session[]="drop await-user notification without session id";
 static const char no_session_short[]="[terminal.pb]drop await-user notification without session id";

@@ -50,7 +50,7 @@ extern uint32_t osKernelGetTickCount(void); /* 2.2.7.14 0x4493dc */
 static uint32_t display_driver_on_tick; /* 2.2.7.14 RAM 0x20074d5c */
 #endif
 static const char display_driver_task[] = "task.displaydrvmgr";
-static const char display_driver_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\display_mgr\\displaydrv_manager.c";
+static const char display_driver_file[] = G2_STOCK_ROOT "\\platform\\display_mgr\\displaydrv_manager.c";
 static const char display_driver_function[] = "Disp_Mgr_ThreadHandler";
 static const char display_driver_recovery[] = "uled recovery and reflash ok\r\n";
 static const char display_driver_unknown[] = "unknow async command type = %d\r\n";

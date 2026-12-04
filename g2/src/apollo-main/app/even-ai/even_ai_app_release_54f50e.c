@@ -12,7 +12,7 @@ extern void audio_app_codec_enable_53ca32(uint32_t enabled);
 extern void audio_app_stream_enable_53ca10(uint32_t enabled);
 
 static const char module[] = "service.audio.manager";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_audio_manager.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\audio\\service_audio_manager.c";
 static const char function[] = "AUDM_appRelease";
 static const char invalid[] = "invalid app_id";
 static const char invalid_short[] = "[service.audio.manager]invalid app_id";

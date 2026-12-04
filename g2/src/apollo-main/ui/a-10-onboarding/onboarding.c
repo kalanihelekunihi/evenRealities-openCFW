@@ -98,7 +98,7 @@ extern void ui_onboarding_main_destroy_4abba4(void);
 
 static const char module_tag[] = "onboarding"; /* ROM 0x78b630 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\onboarding.c"; /* ROM 0x704390 */
+    G2_STOCK_ROOT "\\app\\gui\\onboarding\\onboarding.c"; /* ROM 0x704390 */
 static const char darken_fn[] = "onboarding_darken_widget_colors_recursive"; /* ROM 0x740ad0 */
 static const char resume_fn[] = "onboarding_resume_widget_colors_recursive"; /* ROM 0x740b54 */
 static const char data_fn[] = "Onboarding_common_data_handler";             /* ROM 0x762a10 */

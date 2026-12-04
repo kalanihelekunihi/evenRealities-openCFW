@@ -90,7 +90,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char s_module[] = "prot.tran"; /* ROM 0x78c7ac */
 static const char s_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\transport_protocol\\transport_protocol.c"; /* ROM 0x6dec74 */
+    G2_STOCK_ROOT "\\platform\\protocols\\transport_protocol\\transport_protocol.c"; /* ROM 0x6dec74 */
 static const char s_get_ctx[] = "_getOrCreateContext"; /* ROM 0x78461c */
 static const char s_malloc[] = "Malloc failed! expectedPackets = %d maxDataPerPkt = %d Size needed:%d"; /* ROM 0x6fe78c */
 static const char s_malloc_short[] =

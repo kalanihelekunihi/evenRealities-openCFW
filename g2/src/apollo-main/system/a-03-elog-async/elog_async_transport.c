@@ -70,7 +70,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "elog.async"; /* ROM 0x78a994 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\EasyLogger-master\\easylogger\\src\\elog_async_api.c"; /* ROM 0x6da73c */
+    G2_STOCK_ROOT "\\third_party\\EasyLogger-master\\easylogger\\src\\elog_async_api.c"; /* ROM 0x6da73c */
 static const char file_store_init_fn[] = "elog_async_ext_flieStore_Init"; /* ROM 0x75fd50 */
 static const char crash_recovered[] = "Crash info recovered from previous reset"; /* ROM 0x73ea28 */
 static const char crash_recovered_short[] = "[elog.async]Crash info recovered from previous reset"; /* ROM 0x71e9c8 */

@@ -64,7 +64,7 @@ static const char s_info[] = "INFO"; /* ROM 0x78ccd4 */
 static const char s_att[] = "ATT";   /* ROM 0x56c928 */
 static const char s_hci[] = "HCI";   /* ROM 0x56c92c */
 static const char s_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_proc.c"; /* ROM 0x6dca54 */
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_proc.c"; /* ROM 0x6dca54 */
 static const char s_function[] = "attsProcMtuReq";                          /* ROM 0x785300 */
 static const char s_features[] = "attsProcMtuReq features 0x%02x";          /* ROM 0x75e2f0 */
 static const char s_proc_tag[] = "atts.proc";                               /* ROM 0x78a460 */

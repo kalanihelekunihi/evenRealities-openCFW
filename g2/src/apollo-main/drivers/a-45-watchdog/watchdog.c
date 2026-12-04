@@ -17,7 +17,7 @@ extern const uint8_t *audio_ble_hci_radio_mode_state_50938e(uint32_t index);
 #define BOARD_CHARGER_NPM1300 1u
 
 static const char module_tag[] = "watchdog"; /* ROM 0x78c92c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\wdt\\watchdog.c"; /* ROM 0x71b5ec */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\wdt\\watchdog.c"; /* ROM 0x71b5ec */
 static const char init_fn[] = "watchdog_init"; /* ROM 0x789f20 */
 static const char init_msg[] = "watchdog_init"; /* ROM 0x789f30 */
 static const char init_short[] = "[watchdog]watchdog_init"; /* ROM 0x77d87c */

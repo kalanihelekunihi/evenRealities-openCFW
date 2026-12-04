@@ -94,7 +94,7 @@ extern void lv_obj_set_style_pad_right(void *obj, int32_t v, uint32_t sel); /* p
 
 static const char tag[] = "dashboard.wf.l4";                                         /* ROM 0x7859a0 */
 static const char src[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_watchface_layout4.c"; /* ROM 0x6e73e4 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_watchface_layout4.c"; /* ROM 0x6e73e4 */
 static const char fn_pick[] = "layout4_pick_g_battery_dsc";                          /* ROM 0x76abd0 */
 static const char m_pick[] = "layout4_pick_g_battery_dsc: level=%d";                 /* ROM 0x748fd4 */
 static const char t_pick[] = "[dashboard.wf.l4]layout4_pick_g_battery_dsc: level=%d"; /* ROM 0x71dae8 */

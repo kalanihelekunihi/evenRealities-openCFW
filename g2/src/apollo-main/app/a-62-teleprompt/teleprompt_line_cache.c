@@ -108,7 +108,7 @@ void line_cache_preload_timer_callback(void *argument);
 int32_t teleprompt_request_page_data(uint32_t page, uint8_t start_timer);
 
 static const char module_tag[] = "teleprompt.lcache"; /* ROM 0x78c2e4 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt_line_cache.c"; /* ROM 0x6f7328 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\teleprompt\\teleprompt_line_cache.c"; /* ROM 0x6f7328 */
 
 static const char fn_lock[] = "line_cache_lock"; /* ROM 0x791cac */
 static const char lock_failed[] = "line_cache_lock failed"; /* ROM 0x78464c */

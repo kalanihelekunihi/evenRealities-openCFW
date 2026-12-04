@@ -152,7 +152,7 @@ extern void lv_bar_set_value_557536(void *bar, int32_t value, uint32_t anim);
 
 static const char module_tag[] = "even_ai.ui"; /* ROM 0x78c824 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\ui_even_ai.c"; /* ROM 0x710f64 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenAI\\ui_even_ai.c"; /* ROM 0x710f64 */
 static const char empty_text[] = ""; /* ROM 0x4e6c20 / 0x4e6fd0 inline literals */
 
 static const char add_answer_fn[] = "even_ai_add_answer"; /* ROM 0x7847d4 */

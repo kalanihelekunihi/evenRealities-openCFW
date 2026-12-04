@@ -31,7 +31,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "ring.policy"; /* ROM 0x78bd98 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ring_service\\ring_connect_policy.c"; /* ROM 0x6e15fc */
+    G2_STOCK_ROOT "\\platform\\protocols\\ring_service\\ring_connect_policy.c"; /* ROM 0x6e15fc */
 static const char should_block_fn[] = "RING_ConnectPolicyShouldBlockRingConnectInfo"; /* ROM 0x7379f4 */
 static const char allow_first[] = "[RingPolicy] allow first RING_CONNECT_INFO in switch window"; /* ROM 0x7180b8 */
 static const char allow_first_short[] =

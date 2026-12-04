@@ -19,7 +19,7 @@ static const char info_tag[] = "INFO";
 static const char module[] = "ATT";
 static const char hci_tag[] = "HCI";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\attc_main.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\attc_main.c";
 static const char function[] = "attcMsgCback";
 static const char message[] = "attcMsgCback: msg: %#x slot: %#x";
 static uint16_t read16(const uint8_t *p)

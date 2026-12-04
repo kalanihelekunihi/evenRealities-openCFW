@@ -15,7 +15,7 @@ uint8_t pairMgrSecAuthFlagGet(void) {return audio_ble_pair_auth_flag_20074ffc;}
 void PB_LastTxEncodeRingConnectInfoTimeSet(uint32_t value) {
     if(value!=0u)return;
     static const char module[]="pb.devc";
-    static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c";
+    static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c";
     static const char function[]="PB_LastTxEncodeRingConnectInfoTimeSet";
     static const char message[]="PB_LastTxEncodeRingConnectInfoTimeSet(0): reset ring connect policy";
     static const char compact[]="[pb.devc]PB_LastTxEncodeRingConnectInfoTimeSet(0): reset ring connect policy";
@@ -28,7 +28,7 @@ void PB_LastTxEncodeRingConnectInfoTimeSet(uint32_t value) {
 /* Stock 0x49F6AE (RING_ConnectPolicyReset) */
 void audio_ble_ring_connect_policy_reset(void) {
     static const char module[]="ring.policy";
-    static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ring_service\\ring_connect_policy.c";
+    static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\ring_service\\ring_connect_policy.c";
     static const char function[]="RING_ConnectPolicyReset";
     static const char message[]="[RingPolicy] reset all policy state";
     static const char compact[]="[ring.policy][RingPolicy] reset all policy state";

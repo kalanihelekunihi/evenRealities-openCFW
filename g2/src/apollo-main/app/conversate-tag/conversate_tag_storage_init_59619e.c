@@ -12,7 +12,7 @@ uint8_t audio_conversate_tag_storage_state_200e3af4[12];
 
 static const char module[] = "conversate.tag";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_tag_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_tag_data.c";
 static const char function[] = "conversate_tag_storage_init";
 static const char already[] = "Storage already initialized";
 static const char already_short[] = "[conversate.tag]Storage already initialized";

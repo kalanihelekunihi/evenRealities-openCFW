@@ -16,7 +16,7 @@ extern void audio_conversate_exit_prompt_fade_schedule_58c516(
 
 static const char module[] = "exit_prompt";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\exit_prompt.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\exit_prompt.c";
 static const char function[] = "common_exit_prompt_fade_cb_step2";
 static const char message[] = "step 2: hold %u ms then fade out";
 static const char compact[] =

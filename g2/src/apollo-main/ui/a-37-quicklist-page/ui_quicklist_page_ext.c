@@ -148,7 +148,7 @@ void quicklist_page_clean_4fb1a4(void *obj, uint32_t stop_loading);
 
 static const char tag[] = "quicklist.page"; /* ROM 0x789e40 */
 static const char src[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\quicklist\\ui_quicklist_page.c"; /* ROM 0x6f7538 */
+    G2_STOCK_ROOT "\\app\\gui\\quicklist\\ui_quicklist_page.c"; /* ROM 0x6f7538 */
 
 static const char fn_border[] = "quicklist_update_and_show_border_to_item"; /* ROM 0x7464b4 */
 static const char m_border[] = "Updated border to item %d: pos(%d,%d) size(%dx%d)"; /* ROM 0x730474 */

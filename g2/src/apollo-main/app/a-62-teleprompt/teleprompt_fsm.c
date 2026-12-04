@@ -141,7 +141,7 @@ static const uint32_t teleprompt_report_start[2] = { 3u, 2u }; /* ROM 0x78eae4 *
 static const uint32_t teleprompt_report_exit[2] = { 3u, 2u };  /* ROM 0x78eaec */
 
 static const char module_tag[] = "teleprompt.fsm"; /* ROM 0x789730 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt_fsm.c"; /* ROM 0x6fd8ec */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\teleprompt\\teleprompt_fsm.c"; /* ROM 0x6fd8ec */
 
 static const char fn_handler[] = "teleprompt_machine_handler"; /* ROM 0x772b3c */
 static const char ev_invalid[] = "event is invalid"; /* ROM 0x783e10 */

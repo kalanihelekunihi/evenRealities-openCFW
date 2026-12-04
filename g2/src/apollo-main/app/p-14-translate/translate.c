@@ -99,7 +99,7 @@ static const uint16_t close_notify = 2u;                        /* ROM 0x78f6c2 
 
 static const char module[] = "translate"; /* ROM 0x78c77c */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\translate\\translate.c"; /* ROM 0x70764c */
+    G2_STOCK_ROOT "\\app\\gui\\translate\\translate.c"; /* ROM 0x70764c */
 
 static const char fn_mutex_init[] = "translate_action_mutex_init_internal"; /* ROM 0x7502d4 */
 static const char msg_mutex_fail[] = "Failed to create translate action mutex"; /* ROM 0x7502fc */

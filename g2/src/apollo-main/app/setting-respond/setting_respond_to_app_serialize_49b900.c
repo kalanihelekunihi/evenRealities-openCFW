@@ -11,7 +11,7 @@ extern uint8_t audio_settings_notify_encode_buffer[256];
 extern uint32_t audio_settings_response_command_id_20074860;
 
 static const char module[]="pb_service_setting";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_setting\\pb_service_setting.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\pb_service_setting\\pb_service_setting.c";
 static const char function[]="setting_respond_to_app_serialize";
 static const char not_master[]="not master role, not send";
 static const char not_master_short[]="[pb_service_setting]not master role, not send";

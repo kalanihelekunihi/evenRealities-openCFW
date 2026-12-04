@@ -4,7 +4,7 @@ const char audio_uart_dashboard_path[]="/configure/dashboard_ext.proto"; /* stoc
 const char audio_uart_dashboard_mode[]="rb";
 const char audio_uart_dashboard_module[]="dashboard.ext"; /* stock 0x785900 */
 const char audio_uart_dashboard_source[]= /* stock 0x6f9914 (cell 0x502628) */
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_ext.c";
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_ext.c";
 const char audio_uart_dashboard_function[]="dashboard_ext_load_layout_pb_file"; /* stock 0x7533e4 */
 const char audio_uart_dashboard_none[]="(none)"; /* stock 0x78d2c4 (cell 0x5025e8) */
 

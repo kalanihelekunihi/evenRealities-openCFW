@@ -25,7 +25,7 @@ extern uint32_t audio_ble_privacy_compare_address(const uint8_t *, const uint8_t
 
 static const char module[] = "ble.smpdb"; /* ROM 0x78a0d0 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c"; /* ROM 0x6d84bc */
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c"; /* ROM 0x6d84bc */
 static const char function[] = "AppDbResolveAndConnectByAddr"; /* ROM 0x75de50 */
 static const char s_invalid[] =
     "AppDbResolveAndConnectByAddr: Invalid MAC address pointer"; /* ROM 0x7126b8 */

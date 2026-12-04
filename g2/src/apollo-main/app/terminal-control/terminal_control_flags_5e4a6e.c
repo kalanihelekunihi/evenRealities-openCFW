@@ -10,7 +10,7 @@ extern void audio_terminal_set_output_5e49b0(uint32_t, uint32_t, uint32_t);
 
 static const char module[] = "terminal.ui";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_ui.c";
+    G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_ui.c";
 static const char function[] = "terminal_ui_consume_content_update_trigger";
 static const char start_message[] =
     "consume trigger output_start: trigger=0x%lx";

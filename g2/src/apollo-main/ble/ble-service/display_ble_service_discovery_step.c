@@ -9,7 +9,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern void audio_ble_wsf_trace(const char *,const char *,...);
 static void step_log(uint8_t level,uint8_t status) {
     static const char module[]="APP";
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
     static const char name[]="appDiscCfgStart";
     static const char message[]="Invalid connId in appDiscCfgStart: %d, status: %d";
     if((audio_log_flags()&2u)!=0u)

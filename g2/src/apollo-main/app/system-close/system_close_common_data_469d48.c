@@ -14,7 +14,7 @@ volatile uint8_t audio_system_close_selected_20075026;
 volatile uint32_t audio_system_close_payload_20074a04;
 
 static const char module[] = "system_close";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\SystemClose\\systemClose.c";
+static const char path[] = G2_STOCK_ROOT "\\app\\gui\\SystemClose\\systemClose.c";
 static const char function[] = "system_close_common_data_handler";
 static const char length_message[] = "system_close_common_data_handler: len = %d";
 static const char length_short[] = "[system_close]system_close_common_data_handler: len = %d";

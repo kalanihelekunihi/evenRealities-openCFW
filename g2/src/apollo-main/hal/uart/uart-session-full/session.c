@@ -17,7 +17,7 @@ extern void audio_log_simple(uint32_t mask, const char *format,
 
 static const char module[] = "codec.porting";
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_porting.c";
+    G2_STOCK_ROOT "\\platform\\audio\\service_codec_porting.c";
 static const char init_function[] = "uart_init";
 static const char close_function[] = "uart_close";
 static const char already[] = "UART already resumed";

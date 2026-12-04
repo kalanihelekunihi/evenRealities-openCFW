@@ -27,7 +27,7 @@ extern uint32_t compress_log_output(uint32_t mask, const char *message,
                                     const char *message_copy, ...); /* 0x43ce9e */
 
 static const char module[] = "drv.rtc"; /* ROM 0x78d4a4 */
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\rtc\\drv_rtc.c"; /* ROM 0x7149a4 */
+static const char path[] = G2_STOCK_ROOT "\\driver\\rtc\\drv_rtc.c"; /* ROM 0x7149a4 */
 static const char function[] = "DRV_RtcSetTime"; /* ROM 0x785d30 */
 static const char invalid_message[] = "Invalid Input Value"; /* ROM 0x77f180 */
 static const char invalid_short[] = "[drv.rtc]Invalid Input Value"; /* ROM 0x75fa90 */

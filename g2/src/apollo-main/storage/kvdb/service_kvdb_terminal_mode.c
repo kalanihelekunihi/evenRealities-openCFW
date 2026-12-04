@@ -16,7 +16,7 @@ extern uint32_t audio_settings_persist_record(const void *source); /* 0x4b04c4 *
 static const char key[] = "kvTerminalMode"; /* ROM 0x788b20 */
 static const char module_tag[] = "kv.terminal_mode"; /* ROM 0x7833e8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_terminal_mode.c"; /* ROM 0x6de794 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_terminal_mode.c"; /* ROM 0x6de794 */
 static const char update_fn[] = "_kvdbUpdataTerminalMode"; /* ROM 0x77ba1c */
 static const char version_msg[] = "version %d(%d)"; /* ROM 0x788b30 */
 static const char version_msg_short[] = "[kv.terminal_mode]version %d(%d)"; /* ROM 0x759bac */

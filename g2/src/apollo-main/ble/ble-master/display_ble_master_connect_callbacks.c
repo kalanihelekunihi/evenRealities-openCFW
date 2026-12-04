@@ -9,7 +9,7 @@ extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char master_module[]="ble.master";
-static const char master_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_central.c";
+static const char master_source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
 /* Stock 0x4A01FC (_masterConnectCancel) */
 void audio_ble_master_disconnect_delayed(uint32_t connection) {
     if(audio_log_level()&2u)
@@ -36,7 +36,7 @@ uint32_t audio_ble_master_success_delayed(uint32_t notification) {
     if(controller==0 || controller[0x56u]==0u) {
       if(audio_log_level()&2u)
         audio_log_extended(1u,"pb.devc",
-          "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c",
+          G2_STOCK_ROOT "\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c",
           "PB_TxEncodeNotifyRingConnectInfo",0x1d4u,
           "PB_TxEncodeNotifyRingConnectInfo: pBleCb or handlerId is NULL");
       if((audio_log_level()&1u)||(audio_log_level()&4u))

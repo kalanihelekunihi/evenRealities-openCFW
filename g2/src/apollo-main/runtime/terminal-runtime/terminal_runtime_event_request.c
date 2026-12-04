@@ -18,7 +18,7 @@ extern uint8_t audio_terminal_runtime_flag_27f; /* state-base +0x27f */
 extern uint32_t audio_terminal_runtime_saved_session; /* state-base +0x288 */
 
 static const char module[]="terminal.pb";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_pb_msg_handler.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_pb_msg_handler.c";
 static const char function[]="terminal_request_runtime_event_if_allowed";
 static const char dropped[]="drop runtime query notification in state=%d session=%lu";
 static const char dropped_short[]="[terminal.pb]drop runtime query notification in state=%d session=%lu";

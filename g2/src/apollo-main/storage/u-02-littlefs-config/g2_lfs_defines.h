@@ -29,7 +29,7 @@
 #include <stddef.h>
 
 #define G2_LFS_SOURCE_PATH \
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\littlefs\\lfs.c"
+    G2_STOCK_ROOT "\\third_party\\littlefs\\lfs.c"
 
 extern void *file_heap_allocate(size_t size); /* 0x474CD2 */
 extern void file_heap_free(void *buffer);     /* 0x474D16 */

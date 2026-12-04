@@ -16,7 +16,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="sync.module.api";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_interface_api.c";
+static const char path[]=G2_STOCK_ROOT "\\framework\\sync\\sync_interface_api.c";
 static const char function[]="SendStartUpCommandtoScheduleManager";
 #define LOG(level,line,mask,plain,compact,...) do { \
     uint32_t flags=audio_log_level(); \

@@ -22,7 +22,7 @@ extern void audio_terminal_ui_notification_restore_5ebfae(uint32_t);
 extern void audio_terminal_ui_processing_label_5ebfe0(void);
 
 static const char module[]="terminal.ui";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_ui.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_ui.c";
 static const char function[]="terminal_ui_action_voice_stop";
 static const char message[]="voice stop manual";
 static const char short_message[]="[terminal.ui]voice stop manual";

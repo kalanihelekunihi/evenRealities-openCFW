@@ -15,7 +15,7 @@ static const char info_label[]="INFO";
 static const char att_label[]="ATT";
 static const char hci_label[]="HCI";
 static const char source_path[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c";
 static const char function_name[]="AttsCsfSetClientChangeAwareState";
 static const char changed[]="ConnId %d change aware state is %d";
 

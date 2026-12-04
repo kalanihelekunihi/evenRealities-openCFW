@@ -8,7 +8,7 @@ extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t,const char*,const char*,const char*,uint32_t,const char*,...);
 extern void audio_ble_hci_wsf_trace(const char*,const char*,...); /* native 0x52a63c */
 static const char warn[]="WARN",err[]="ERR",info[]="INFO",module[]="L2C",hci[]="HCI";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_main.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_main.c";
 static const char data_fn[]="l2cDefaultDataCback",cid_fn[]="l2cDefaultDataCidCback";
 static const char data_msg[]="rcvd data on uregistered cid";
 static const char cid_msg[]="unknown cid=0x%04x";

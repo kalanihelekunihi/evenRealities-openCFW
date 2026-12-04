@@ -39,7 +39,7 @@ extern uint32_t audio_uart_lv_obj_has_flag_43e0e0(uint32_t, uint32_t);
 
 static const char module[] = "conversate.prep";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui_prep_note_page.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui_prep_note_page.c";
 static const char function[] = "conversate_ui_prep_note_sync_content";
 static const char not_ready[] =
     "prep note content not ready, keep expand page empty";

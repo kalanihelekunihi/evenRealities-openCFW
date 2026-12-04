@@ -13,7 +13,7 @@ static const float ratios[11]={
  0x1.db4b52p-1f,0x1.ecf776p-1f,0x1.000000p+0f};
 _Static_assert(sizeof ratios==44u,"ROM ratio table size");
 static const char module[]="service.settings";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\settings\\service_settings.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\service\\settings\\service_settings.c";
 static const char function[]="SVC_Settings_GetMaxLum";
 static const char index_text[]="brightness_ratio_index: %d";
 static const char index_compact[]="[service.settings]brightness_ratio_index: %d";

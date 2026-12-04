@@ -45,7 +45,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "srv_universal_setting"; /* ROM 0x77bd04 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\service_universal_setting\\service_universal_setting.c"; /* ROM 0x6d7e10 */
+    G2_STOCK_ROOT "\\platform\\service\\service_universal_setting\\service_universal_setting.c"; /* ROM 0x6d7e10 */
 static const char save_fn[] = "svc_universal_setting_save_to_kv"; /* ROM 0x759fc0 */
 static const char save_setting[] = "save universal setting to kv"; /* ROM 0x765450 */
 static const char save_setting_short[] = "[srv_universal_setting]save universal setting to kv"; /* ROM 0x72db04 */

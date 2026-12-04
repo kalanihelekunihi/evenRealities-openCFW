@@ -26,7 +26,7 @@ uint32_t display_driver_uled_type1_frame_lower_5bcd44(
     if (handle==0u) {
         if ((g2_flashdb_candidate_flags()&2u)!=0u)
             g2_flashdb_candidate_log(1u,"driver.a6n-g" /* stock 0x785c80 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+                G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
                 "am_devices_hongshi_QSPI_PartialReflash_async" /* stock 0x733614 */,0x339u,
                 "Error - pMspiHandle is NULL\r\n" /* stock 0x75f7d0 */);
         if ((g2_flashdb_candidate_flags()&1u)!=0u ||

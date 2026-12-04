@@ -39,7 +39,7 @@ static const char info_tag[] = "INFO";
 static const char module[] = "DM";
 static const char hci_tag[] = "HCI";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\dm\\dm_dev.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\dm\\dm_dev.c";
 static const char function[] = "dmDevPassEvtToDevPriv";
 static const char message[] =
     "dmDevPassEvtToDevPriv: event: %d, param: %d, advHandle: %d";

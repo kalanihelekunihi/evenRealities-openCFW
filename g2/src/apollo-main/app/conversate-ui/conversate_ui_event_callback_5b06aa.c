@@ -35,7 +35,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "conversate";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate.c";
 static const char function[] = "Conversate_ui_event_handler";
 static const char startup[] = "Conversate display startup";
 static const char startup_short[] = "[conversate]Conversate display startup";

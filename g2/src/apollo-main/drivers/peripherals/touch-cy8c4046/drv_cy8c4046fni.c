@@ -35,7 +35,7 @@ extern void audio_uart_buffer_zero(void *dst, uint32_t len, uint32_t fill);     
 extern void *audio_queue_copy_bytes(void *dst, const void *src, uint32_t len);   /* 0x439be4 memcpy */
 
 static const char module_tag[] = "drv.touch"; /* ROM 0x78a8e0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\touch\\drv_cy8c4046fni.c"; /* ROM 0x702328 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\touch\\drv_cy8c4046fni.c"; /* ROM 0x702328 */
 static const char fn_write_gesture_cfg[] = "_cy8c4046fniWriteGestureCfg"; /* ROM 0x76b04c */
 static const char fn_read_gesture_cfg[] = "_cy8c4046fniReadGestureCfg"; /* ROM 0x76b068 */
 static const char fn_switch2dfu[] = "DRV_TouchSwitch2Dfu"; /* ROM 0x77efa0 */

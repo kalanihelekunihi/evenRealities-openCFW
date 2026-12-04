@@ -100,7 +100,7 @@ extern const char *audio_uart_page_45fffe(const char *fallback, uint32_t index);
 
 static const char module[] = "conversate.prep"; /* ROM 0x785890 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui_prep_note_page.c"; /* ROM 0x6e2c78 */
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui_prep_note_page.c"; /* ROM 0x6e2c78 */
 static const char scroll_fn[] = "conversate_ui_prep_note_scroll_event_cb"; /* ROM 0x748a5c */
 static const char input_fn[] = "conversate_prep_note_extend_page_input_event_handler"; /* ROM 0x71d298 */
 static const char scroll_end[] = "prep scroll end y=%d"; /* ROM 0x775fa4 */

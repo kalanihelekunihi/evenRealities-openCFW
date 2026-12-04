@@ -10,7 +10,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="onboarding.data_mgr";
 static const char source_file[]=
- "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\onboarding_data_manager.c";
+ G2_STOCK_ROOT "\\app\\gui\\onboarding\\onboarding_data_manager.c";
 static const char function_name[]="RPC_OnboardingFlagSendToPeer";
 static const char message[]="send flag=%d to peer";
 static const char short_message[]="[onboarding.data_mgr]send flag=%d to peer";

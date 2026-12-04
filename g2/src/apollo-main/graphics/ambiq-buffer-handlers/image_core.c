@@ -42,7 +42,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,
                                 const char *,const char *,...);
 
 static const char image_core_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_img.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_img.c";
 static const char image_core_name[] = "lv_draw_ambiq_image_core";
 static const char image_core_open_failed[] = "Failed to open image";
 static const char image_core_mask_failed[] =

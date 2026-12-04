@@ -20,7 +20,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "app_slave";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c";
 static const char function[] = "appSlaveResolveAddr";
 static const char busy[] = "appSlaveResolveAddr: Address resolution already in progress, ignoring";
 static const char compact[] =

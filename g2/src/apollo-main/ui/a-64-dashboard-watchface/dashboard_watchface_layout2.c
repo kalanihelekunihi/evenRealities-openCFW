@@ -193,7 +193,7 @@ extern VFP void watchface_health_value_format_5b8a9c(float value, uint8_t kind, 
 
 static const char tag[] = "dashboard.wf.l2";                                         /* ROM 0x785970 */
 static const char src[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_watchface_layout2.c"; /* ROM 0x6e733c */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_watchface_layout2.c"; /* ROM 0x6e733c */
 static const char fn_create[] = "layout2_create";                                    /* ROM 0x785960 */
 static const char m_parent_null[] = "layout2 create: parent NULL";                   /* ROM 0x76ab60 */
 static const char t_parent_null[] = "[dashboard.wf.l2]layout2 create: parent NULL";  /* ROM 0x732dd4 */

@@ -45,7 +45,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char list_tag[] = "common_list_container"; /* ROM 0x775a64 */
 static const char list_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\common_list_container.c"; /* ROM 0x6f1fb8 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\common_list_container.c"; /* ROM 0x6f1fb8 */
 static const char fn_color[] = "get_color_from_index"; /* ROM 0x775a4c */
 static const char s_bad_color[] =
     "get_color_from_index: invalid color_index %d, using white"; /* ROM 0x712c58 */

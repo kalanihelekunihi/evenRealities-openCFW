@@ -53,7 +53,7 @@ _Static_assert(sizeof(struct even_ai_decode_context) == sizeof(pb_istream_t),
                "pinned nanopb stream ABI");
 
 static const char module[] = "pb.evenai";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_even_ai\\pb_service_even_ai.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_even_ai\\pb_service_even_ai.c";
 static const char function[] = "APP_PbRxEvenAIFrameDataProcess";
 static const char none[] = "(none)";
 static const char decode_error[] = "Decoding failed: %s";

@@ -13,7 +13,7 @@ extern void audio_uart_master_display_refresh(uint32_t, const void *,
 
 static const char module[] = "conversate";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate.c";
 static const char function[] = "conversate_request_display";
 static const char sent[] = "conversate request reflash, event: %d|%s, value: %d";
 static const char sent_short[] =

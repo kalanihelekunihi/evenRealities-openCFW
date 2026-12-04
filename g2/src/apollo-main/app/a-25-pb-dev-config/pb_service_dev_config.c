@@ -133,7 +133,7 @@ extern uint32_t PB_RxAudControl(uint8_t magic, const void *payload);           /
 extern uint32_t PB_TxEncodeAudControl(uint8_t magic, uint8_t *buffer, uint16_t size, void *msg, const void *payload); /* 0x5439e4 */
 
 static const char module_tag[] = "pb.ser"; /* ROM 0x78de8c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_dev_config\\pb_service_dev_config.c"; /* ROM 0x6d9494 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_dev_config\\pb_service_dev_config.c"; /* ROM 0x6d9494 */
 static const char fn_frame[] = "APP_PbRxDevCfgFrameDataProcess"; /* ROM 0x762fb0 */
 static const char fn_rx_error[] = "APP_PbRxErrorCode";           /* ROM 0x781958 */
 static const char fn_tx_error[] = "APP_PbTxEncodeErrorCode";     /* ROM 0x77a054 */

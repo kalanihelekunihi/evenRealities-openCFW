@@ -25,7 +25,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "cb.charge"; /* ROM 0x78a580 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\callback_mgr\\cb_charge.c"; /* ROM 0x6eb998 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\service\\callback_mgr\\cb_charge.c"; /* ROM 0x6eb998 */
 static const char unregister_fn[] = "CB_CHG_UnregisterBatInfoCallback"; /* ROM 0x75273c */
 static const char invalid_cb[] = "Invalid callback function"; /* ROM 0x769fe4 */
 static const char invalid_cb_short[] = "[cb.charge]Invalid callback function"; /* ROM 0x74800c */

@@ -164,7 +164,7 @@ extern void onboarding_news_scroll_update_content_state_50b5f4(g2_onboarding_new
 
 static const char module_tag[] = "onboarding.news"; /* ROM 0x789df0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\ui_onboarding_news_page.c"; /* ROM 0x6eab04 */
+    G2_STOCK_ROOT "\\app\\gui\\onboarding\\ui_onboarding_news_page.c"; /* ROM 0x6eab04 */
 static const char empty_text[] = ""; /* inline 0x50c7a4 */
 static const int32_t preload_positions[3] = {NEWS_POS_CUR, NEWS_POS_NEXT, NEWS_POS_NEXT2}; /* ROM 0x78c89c */
 

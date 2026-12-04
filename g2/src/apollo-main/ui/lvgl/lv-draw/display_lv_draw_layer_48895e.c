@@ -17,7 +17,7 @@ extern void lv_log_add(uint32_t, const char *, uint32_t,
                                 const char *, const char *, ...);
 
 static const char source_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw_image.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw_image.c";
 static const char source_func[] = "lv_draw_layer";
 static const char alloc_assert[] = "new_image_dsc != NULL";
 static const char assert_format[] = "Asserted at expression: %s (%s)";

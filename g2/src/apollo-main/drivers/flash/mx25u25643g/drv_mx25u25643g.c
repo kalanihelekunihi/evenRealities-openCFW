@@ -82,7 +82,7 @@ void mspi_flash_mutex_init_46f546(void);
 
 static const char module_tag[] = "drv.norflash"; /* ROM 0x785cd0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\flash\\drv_mx25u25643g.c"; /* ROM 0x70258c */
+    G2_STOCK_ROOT "\\driver\\flash\\drv_mx25u25643g.c"; /* ROM 0x70258c */
 static const char mutex_name[] = "flash_mutex"; /* ROM 0x78a8f8 */
 static const char mutex_init_fn[] = "mspi_flash_mutex_init"; /* ROM 0x776e8c */
 static const char timing_check_fn[] = "mspi_timing_check"; /* ROM 0x77f0b8 */

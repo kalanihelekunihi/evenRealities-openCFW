@@ -6,7 +6,7 @@ _Static_assert(__builtin_offsetof(g2_blob,saved_len)==16,"saved length offset");
 extern uint8_t g2_flashdb_db_rows[]; /* RAM 0x2005dffc: pool 0x5412c8 in SVC_FlashDBBlobRead */
 static const char blob_read_module[] = "db.api"; /* ROM 0x78e54c: pool 0x541268 */
 static const char blob_read_source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\db_api\\service_db_api.c"; /* ROM 0x6e4cc8: pool 0x541264 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\db_api\\service_db_api.c"; /* ROM 0x6e4cc8: pool 0x541264 */
 static const char blob_read_function[] = "SVC_FlashDBBlobRead"; /* ROM 0x783190: pool 0x5412d0 */
 static const char blob_read_fail[] = "get the %s value fail, len = %d\n"; /* ROM 0x75996c: pool 0x5412cc */
 static const char blob_read_fail_short[] = "[db.api]get the %s value fail, len = %d\n"; /* ROM 0x743150: pool 0x5412d4 */

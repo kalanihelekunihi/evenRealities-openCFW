@@ -8,7 +8,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="cb.charge";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\callback_mgr\\cb_charge.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\service\\callback_mgr\\cb_charge.c";
 static const char function[]="CB_CHG_RegisterBatInfoCallback";
 static const char message[]="Invalid callback function";
 static const char short_message[]="[cb.charge]Invalid callback function";

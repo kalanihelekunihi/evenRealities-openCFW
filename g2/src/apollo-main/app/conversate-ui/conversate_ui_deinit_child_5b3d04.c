@@ -11,7 +11,7 @@ extern void audio_conversate_timer_clear_5b38cc(void);
 
 static const char module[] = "conversate.timer";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_timer_mgr.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_timer_mgr.c";
 static const char function[] = "conversate_timer_mgr_deinit";
 static const char message[] = "Timer manager deinitialized";
 static const char short_message[] =

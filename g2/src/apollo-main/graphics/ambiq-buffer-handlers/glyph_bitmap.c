@@ -6,7 +6,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,
 extern void g2_norflash_lock_46f65e(void);
 extern void g2_norflash_unlock_46f674(void);
 static const char bitmap_path[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\font\\lv_font.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\font\\lv_font.c";
 static const char bitmap_function[]="lv_font_get_glyph_bitmap";
 static const char bitmap_assert[]="Asserted at expression: %s (%s)";
 static const char bitmap_expression[]="font_p != NULL";

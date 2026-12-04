@@ -22,7 +22,7 @@ static const struct conversate_mutex_attr attr = {
 };
 static const char module[] = "conversate";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate.c";
 static const char function[] = "conversate_action_mutex_init_internal";
 static const char failed[] = "Failed to create conversate action mutex";
 static const char failed_short[] =

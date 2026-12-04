@@ -237,7 +237,7 @@ void dashboard_tile_pairs_export_4e9280(void);
 
 static const char module_tag[] = "dashborad.ui"; /* ROM 0x789d20 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_DashBaord_Main_Screen.c"; /* ROM 0x6e1d2c */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_DashBaord_Main_Screen.c"; /* ROM 0x6e1d2c */
 
 static const char indicators_fn[] = "update_tile_indicators"; /* ROM 0x77d18c */
 static const char sync_failed[] =

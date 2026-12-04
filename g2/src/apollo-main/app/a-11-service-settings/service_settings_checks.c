@@ -23,7 +23,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "service.settings"; /* ROM 0x7835b4 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\settings\\service_settings.c"; /* ROM 0x6e9ee0 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\service\\settings\\service_settings.c"; /* ROM 0x6e9ee0 */
 static const char launch_fn[] = "SVC_Settings_AppLaunchCheck"; /* ROM 0x7715cc */
 static const char launch_ota_msg[] = "OTA is going, app launch not allowed"; /* ROM 0x74e254 */
 static const char launch_ota_short[] = "[service.settings]OTA is going, app launch not allowed"; /* ROM 0x722f58 */

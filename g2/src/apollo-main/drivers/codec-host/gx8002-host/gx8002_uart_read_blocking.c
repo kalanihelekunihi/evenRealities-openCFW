@@ -23,7 +23,7 @@ extern uint32_t codec_uart_read(uint8_t *dst, uint32_t capacity); /* 0x58fb2a, d
 extern int32_t osDelay(uint32_t ticks);                   /* 0x449376 */
 
 static const char module[] = "codec.host"; /* ROM 0x78bed0 */
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_host.c"; /* ROM 0x6fccd4 */
+static const char file[] = G2_STOCK_ROOT "\\platform\\audio\\service_codec_host.c"; /* ROM 0x6fccd4 */
 static const char function[] = "gx8002_uart_read_blocking"; /* ROM 0x771054 */
 static const char header_short[] = "Failed to read message header: %d/%d bytes"; /* ROM 0x742f40 */
 static const char header_short_s[] = "[codec.host]Failed to read message header: %d/%d bytes"; /* ROM 0x7229e0 */

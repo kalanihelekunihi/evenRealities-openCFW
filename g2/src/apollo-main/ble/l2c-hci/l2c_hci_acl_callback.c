@@ -13,7 +13,7 @@ extern void WsfMsgFree(void *);
 typedef void (*l2c_data_cb)(uint32_t,uint32_t,uint8_t *);
 typedef void (*l2c_cid_cb)(uint32_t,uint32_t,uint32_t,uint8_t *);
 static const char warn[]="WARN",err[]="ERR",info[]="INFO",module[]="L2C",hci[]="HCI";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_main.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\l2c\\l2c_main.c";
 static const char function[]="l2cHciAclCback";
 static const char mismatch[]="length mismatch: l2c=%u hci=%u";
 static uint16_t rd16(const uint8_t *p) {return (uint16_t)((uint32_t)p[0]|((uint32_t)p[1]<<8));}

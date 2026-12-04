@@ -148,7 +148,7 @@ int32_t bq27427_change_chemistry_profile(void);
 void bq27427_settings(void);
 
 static const char module_tag[] = "charge"; /* ROM 0x78d46c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\chg\\drv_bq27427.c"; /* ROM 0x70ade4 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\chg\\drv_bq27427.c"; /* ROM 0x70ade4 */
 static const char fn_write_block[] = "bq27427_i2c_write_block"; /* ROM 0x776afc */
 static const char fn_read_flags[] = "bq27427_read_flags"; /* ROM 0x77eed8 */
 static const char fn_read_soc[] = "bq27427_read_soc"; /* ROM 0x77eeec */

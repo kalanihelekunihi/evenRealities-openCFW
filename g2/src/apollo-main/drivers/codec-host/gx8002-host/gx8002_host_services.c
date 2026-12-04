@@ -13,7 +13,7 @@
 #include "gx8002_host.h"
 
 static const char module[] = "codec.host"; /* ROM 0x78bed0 */
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_host.c"; /* ROM 0x6fccd4 */
+static const char file[] = G2_STOCK_ROOT "\\platform\\audio\\service_codec_host.c"; /* ROM 0x6fccd4 */
 
 static const char fn_bf[] = "SVC_SwitchBFMode"; /* ROM 0x7830b4 */
 static const char bf_fail[] = "SwitchBFMode failed: %d, response status: 0x%02X"; /* ROM 0x72d248 */

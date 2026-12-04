@@ -12,7 +12,7 @@ extern void *audio_file_api_mutex;
 
 static const char module[] = "redirect";
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\product\\s200\\app\\config\\redirect.c";
+    G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c";
 static const char function_name[] = "_fwrite";
 static const char null_text[] = "fwrite: stream is NULL";
 static const char null_short[] = "[redirect]fwrite: stream is NULL";

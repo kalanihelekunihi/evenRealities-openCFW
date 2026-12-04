@@ -92,7 +92,7 @@ extern void *audio_hub_timer_handle;               /* RAM 0x20074908 */
 extern uint8_t audio_hub_timer_control_block[44];  /* RAM 0x20073650 */
 
 static const char hub_module[] = "sensor_hub"; /* ROM 0x78bde0, also the thread name */
-static const char hub_path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\sensor_hub\\sensor_hub.c"; /* ROM 0x6fc974 */
+static const char hub_path[] = G2_STOCK_ROOT "\\platform\\sensor_hub\\sensor_hub.c"; /* ROM 0x6fc974 */
 static const char fn_thread_init[] = "HUB_ThreadInit"; /* ROM 0x788640 */
 static const char thread_fail[] = "[HUB_ThreadInit]osThreadNew fail"; /* ROM 0x758f94 */
 static const char thread_fail_short[] = "[sensor_hub][HUB_ThreadInit]osThreadNew fail"; /* ROM 0x737ab4 */

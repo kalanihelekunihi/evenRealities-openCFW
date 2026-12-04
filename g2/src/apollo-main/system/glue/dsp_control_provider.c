@@ -11,7 +11,7 @@ extern void audio_log_extended(uint32_t level, const char *module, const char *f
 extern void audio_log_simple(uint32_t mask, const char *format, const char *copy, ...);
 
 static const char module[] = "codec.host";
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_host.c";
+static const char file[] = G2_STOCK_ROOT "\\platform\\audio\\service_codec_host.c";
 
 static int32_t dmic_control(uint32_t enable, uint32_t failure_line,
                             uint32_t success_line, const char *function,

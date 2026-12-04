@@ -77,7 +77,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 #define DEVICE_ROLE_MASTER        1u
 
 static const char module_tag[] = "display_thread"; /* ROM 0x785aa0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\display_thread.c"; /* ROM 0x701fb4 */
+static const char source_file[] = G2_STOCK_ROOT "\\framework\\sync\\display_thread.c"; /* ROM 0x701fb4 */
 
 static const char restart_fn[] = "ReStartCommandDataHandler"; /* ROM 0x76ad20 */
 static const char rs_terminal[] = "terminal mode,drop it,restart app id = %d"; /* ROM 0x73dcc0 */

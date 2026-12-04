@@ -29,7 +29,7 @@ static void report(uint32_t line,const char *detail,const char *short_detail,
                    uint32_t value) {
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(2u,"driver.jbd4010" /* stock 0x785c90 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+            G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
             "jdb4010_status_check" /* stock 0x776d24 */,line,detail,value);
     if ((g2_flashdb_candidate_flags() & 1u) ||
         (g2_flashdb_candidate_flags() & 4u))

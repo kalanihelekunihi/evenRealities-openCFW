@@ -27,7 +27,7 @@ static void update(uint8_t *state,const uint8_t *message,uint8_t index,
     if(value==1u) {state[0]=message[0];state[2]=1u;}
     else {state[0]=0u;state[2]=0u;}
 }
-#define PATH(profile) "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\" profile "\\profile_" profile ".c"
+#define PATH(profile) G2_STOCK_ROOT "\\platform\\ble\\profiles\\" profile "\\profile_" profile ".c"
 /* Stock 0x004BDB90 (_evenOtaProcCccState) */
 void audio_ble_ota_update(void *raw) {
     update(audio_ble_ota_handler_state,(const uint8_t *)raw,1u,

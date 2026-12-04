@@ -89,7 +89,7 @@ extern int32_t SVC_KvdbWriteTime(uint32_t timestamp, int8_t timezone); /* 0x5857
 extern uint32_t audio_ble_comm_recovery_delayed(uint16_t notification); /* PB_TxEncodeNotifySecAuth 0x4bb92c */
 
 static const char module_tag[] = "pb.devc"; /* ROM 0x78de9c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_dev_config\\pb_service_dev_setting.c"; /* ROM 0x6d94fc */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_dev_config\\pb_service_dev_setting.c"; /* ROM 0x6d94fc */
 static const char fn_rx_restore[] = "PB_RxRestoreFactory";            /* ROM 0x781980 */
 static const char fn_tx_restore[] = "PB_TxEncodeRestoreFactory";      /* ROM 0x76f534 */
 static const char fn_rx_restart[] = "PB_RxQuickRestart";              /* ROM 0x7819a8 */

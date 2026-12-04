@@ -11,7 +11,7 @@ extern void WsfMsgSend(uint8_t,void *);
 extern void audio_ble_attc_write_request(uint8_t,uint16_t,uint16_t,const uint8_t *); /* native 0x4b579c */
 
 void audio_ble_ancc_get_next_delayed_4bea7a(uint32_t event) {
-    static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
+    static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
     static const char fn[]="_anccGetNextNotificationHandler";
     static const char message[]="_anccGetNextNotificationHandler %d";
     static const char compact[]="[ble.ancc]_anccGetNextNotificationHandler %d";

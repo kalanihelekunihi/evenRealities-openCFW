@@ -133,7 +133,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "efs.service"; /* ROM 0x78a94c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\efs_service\\efs_service.c"; /* ROM 0x6e772c */
+    G2_STOCK_ROOT "\\platform\\protocols\\efs_service\\efs_service.c"; /* ROM 0x6e772c */
 static const char fn_cmd[] = "_efsFileCmdParse";         /* ROM 0x77f1f8 */
 static const char fn_raw[] = "_efsFileRawDataParse";     /* ROM 0x77703c */
 static const char fn_export[] = "_efsExportFileParse";   /* ROM 0x77f248 */

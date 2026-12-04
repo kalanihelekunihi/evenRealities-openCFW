@@ -166,7 +166,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "ble.param"; /* ROM 0x78a0b8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_connect_params.c"; /* ROM 0x6f81bc */
+    G2_STOCK_ROOT "\\platform\\ble\\app_connect_params.c"; /* ROM 0x6f81bc */
 static const char slave_update_fn[] = "_bleSlaveConnUpdate";        /* ROM 0x77dce0 */
 static const char connect_evt_fn[] = "_bleConnParaConnectEvt";      /* ROM 0x774fcc */
 static const char update_finish_fn[] = "_connUpdateFinishInd";      /* ROM 0x774ffc */

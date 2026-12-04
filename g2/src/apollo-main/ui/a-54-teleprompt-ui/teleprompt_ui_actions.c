@@ -214,7 +214,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "teleprompt.ui"; /* ROM 0x7897d0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt_ui.c"; /* ROM 0x6fd97c */
+    G2_STOCK_ROOT "\\app\\gui\\teleprompt\\teleprompt_ui.c"; /* ROM 0x6fd97c */
 #if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char empty_text[] = ""; /* ROM 0x555748 / 0x555c00 */
 #endif

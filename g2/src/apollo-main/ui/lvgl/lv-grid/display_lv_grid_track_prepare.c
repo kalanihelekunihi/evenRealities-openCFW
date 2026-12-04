@@ -23,7 +23,7 @@ extern int32_t audio_uart_lv_basic_horizontal_48c860(void *,uint32_t);
 extern int32_t audio_uart_lv_basic_vertical_48c856(void *,uint32_t);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,...);
 
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\layouts\\grid\\lv_grid.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\layouts\\grid\\lv_grid.c";
 static const char col_function[]="calc_cols";
 static const char row_function[]="calc_rows";
 static const char no_col[]="No col descriptor found even on the parent";

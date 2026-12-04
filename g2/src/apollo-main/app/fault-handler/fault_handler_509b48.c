@@ -22,7 +22,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern const char *audio_fault_code_message(uint16_t);
 
 static const char module[]="assert";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\utils\\assert\\util_error_check.c";
+static const char path[]=G2_STOCK_ROOT "\\utils\\assert\\util_error_check.c";
 static const char function[]="APP_errorFaultHandler";
 static const char message[]="%s, %s %d, %s";
 static const char short_message[]="[assert]%s, %s %d, %s";

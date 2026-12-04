@@ -10,7 +10,7 @@ extern void audio_ble_slave_security_state(uint8_t); /* 0x4b82e8 */
 extern void *audio_wsf_msg_alloc(uint16_t);
 extern void audio_wsf_msg_send(uint8_t,void *);
 static const char module[]="ble.Slave";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_peripheral.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_peripheral.c";
 #define LOG(level,function,line,mask,plain,short_text,...) do { \
  if(audio_log_flags()&2u) audio_log_extended(level,module,path,function,line,plain,##__VA_ARGS__); \
  if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \

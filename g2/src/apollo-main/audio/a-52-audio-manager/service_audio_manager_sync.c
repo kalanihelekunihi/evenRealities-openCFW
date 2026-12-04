@@ -51,7 +51,7 @@ extern uint32_t g2_codec_gpio_write(uint32_t line, uint32_t value);             
 
 static const char module[] = "service.audio.manager"; /* ROM 0x77b38c */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_audio_manager.c"; /* ROM 0x6f5bfc */
+    G2_STOCK_ROOT "\\platform\\audio\\service_audio_manager.c"; /* ROM 0x6f5bfc */
 
 static const char send_function[] = "AUDM_SendSyncMsgToPeer"; /* ROM 0x77b3d4 */
 static const char send_msg[] = "sending audio sync msg to peer: msg_id=%d"; /* ROM 0x742b4c */

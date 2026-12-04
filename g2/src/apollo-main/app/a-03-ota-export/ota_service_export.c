@@ -108,7 +108,7 @@ void ota_trace_elapsed_444976(void);
 
 static const char module_tag[] = "ota.service"; /* ROM 0x78b660 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ota_service\\ota_service.c"; /* ROM 0x6e8f74 */
+    G2_STOCK_ROOT "\\platform\\protocols\\ota_service\\ota_service.c"; /* ROM 0x6e8f74 */
 static const char export_fn[] = "_exportFileParse";   /* ROM 0x781700 */
 static const char set_interface_fn[] = "OTA_SetInterface"; /* ROM 0x78173c */
 static const char name_uart[] = "UART";               /* ROM 0x78de4c */

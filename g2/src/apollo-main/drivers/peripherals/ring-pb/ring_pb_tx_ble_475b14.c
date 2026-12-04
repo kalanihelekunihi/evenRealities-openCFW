@@ -11,7 +11,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...); /* selected 0x43ce9e */
 
 static const char module[]="ble.msgtx";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_msgtx.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\threads\\thread_ble_msgtx.c";
 static const char function[]="Thread_MsgPbTxByBle";
 static const char ota_message[]="OTA is going, pb tx failed";
 static const char ota_short[]="[ble.msgtx]OTA is going, pb tx failed";

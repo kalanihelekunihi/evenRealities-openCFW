@@ -64,7 +64,7 @@ extern uint32_t compress_log_output(uint32_t mask, const char *format,
 
 static const char module[] = "efs.tran"; /* ROM 0x78a964 */
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\efs_service\\efs_transport.c"; /* ROM 0x6e78d0 */
+    G2_STOCK_ROOT "\\platform\\protocols\\efs_service\\efs_transport.c"; /* ROM 0x6e78d0 */
 
 static const char fn_timeout[] = "_efsRxNextPacketTimeout"; /* ROM 0x777054 */
 static const char reply_timeout[] = "EFS_ReplyTimeoutToAPP"; /* ROM 0x77706c */

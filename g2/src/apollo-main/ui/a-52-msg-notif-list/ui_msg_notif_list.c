@@ -283,7 +283,7 @@ void msg_notif_hide_message_55131c(g2_ancc_record_t *msg);
 
 static const char module[] = "message_notify_list.ui"; /* ROM 0x77d36c */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\MessageNotify\\ui_msg_notif_list.c"; /* ROM 0x6f0ad8 */
+    G2_STOCK_ROOT "\\app\\gui\\MessageNotify\\ui_msg_notif_list.c"; /* ROM 0x6f0ad8 */
 
 static const char fmt_s[] = "%s";                       /* ROM 0x54fe80 / 0x55016c (code literal) */
 static const char am_text[] = "AM";                     /* ROM 0x54ff5c */

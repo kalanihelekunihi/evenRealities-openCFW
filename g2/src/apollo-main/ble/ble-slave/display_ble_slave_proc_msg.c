@@ -50,7 +50,7 @@ extern void PB_TxEncodeNotifySecAuthImpl(uint8_t);
 extern void PB_TxEncodeNotifyRingConnectInfoImpl(uint8_t);
 
 static const char module[]="ble.Slave";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_peripheral.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_peripheral.c";
 static const char function[]="_bleSlaveProcMsg";
 #define LOG(level,line,mask,plain,short_text,...) do { \
  if (audio_log_flags()&2u) audio_log_extended(level,module,path,function,line,plain,##__VA_ARGS__); \

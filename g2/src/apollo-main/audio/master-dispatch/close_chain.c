@@ -23,7 +23,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char check_module[] = "ble.smpdb";                 /* ROM 0x7925ec */
 static const char check_source[] =                              /* ROM 0x6df274 */
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char check_function[] = "AppDbCheckValidRecord";   /* ROM 0x77d194 */
 static const char check_parked[] =                              /* ROM 0x6dd41c */
     "AppDbCheckValidRecord: NVM invalidation of unvalidated record not confirmed - slot parked for boot-time recycle";

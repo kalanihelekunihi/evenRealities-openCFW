@@ -15,7 +15,7 @@ extern void *audio_uart_lv_list_prepend_482b12(uint32_t *);
 extern uint32_t audio_uart_lv_tick(void);
 extern void audio_uart_lv_timer_update_464696(void);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char timer_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_timer.c";
+static const char timer_path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_timer.c";
 static const char timer_function[]="lv_timer_create";
 static const char timer_format[]="Asserted at expression: %s (%s)";
 static const char timer_expression[]="new_timer != NULL";

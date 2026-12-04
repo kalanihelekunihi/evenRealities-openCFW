@@ -8,7 +8,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 const char audio_uart_registry_aging_module[]="aging_test";
 const char audio_uart_registry_aging_source[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\AgingTest\\aging_test.c";
+    G2_STOCK_ROOT "\\app\\gui\\AgingTest\\aging_test.c";
 const char audio_uart_registry_aging_function[]="AgingTest_common_data_handler";
 const char audio_uart_registry_aging_extended[]="AgingTest recv data len = %d";
 const char audio_uart_registry_aging_compact[]="[aging_test]AgingTest recv data len = %d";

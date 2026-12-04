@@ -35,7 +35,7 @@ extern const struct pool_queue_attrs audio_uart_pool_queue_attrs; /* native 0x77
 extern const struct pool_thread_attrs audio_uart_pool_thread_attrs; /* native 0x75bd00 */
 
 static const char module[]="thread_pool";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\thread_pool.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\thread_pool.c";
 static const char fn[]="init_thread_pool";
 static const char name_format[]="worker_thread_%d";
 static const char e_already[]="init_thread_pool: thread pool already initialized";

@@ -19,7 +19,7 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 static const char module[]="pb.devc";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c";
+static const char source[]=G2_STOCK_ROOT "\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c";
 static const char function[]="PB_TxEncodeNotifySecAuthImpl";
 static const char alloc_fail[]="PB_TxEncodeNotifySecAuth alloc fail";
 static const char alloc_fail_compact[]="[pb.devc]PB_TxEncodeNotifySecAuth alloc fail";

@@ -105,7 +105,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char ct_tag[] = "common_text_container"; /* ROM 0x775a7c */
 static const char ct_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\common_text_container.c"; /* ROM 0x6f22fc */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\common_text_container.c"; /* ROM 0x6f22fc */
 
 static const char fn_exec[] = "common_text_scroll_anim_exec_cb"; /* ROM 0x75e790 */
 static const char ex_invalid[] = "common_text_scroll_anim_exec_cb: Invalid object, animation stopped"; /* ROM 0x700da4 */

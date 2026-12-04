@@ -13,7 +13,7 @@ extern int32_t HUB_Close(uint8_t func_type); /* 0x4a6dca */
 extern uint32_t audio_hub_parameter_config_4a6e3c(uint32_t, const int32_t *);
 
 static const char module[] = "service.settings";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\settings\\service_settings.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\service\\settings\\service_settings.c";
 static const char function[] = "SVC_Settings_HeadUpConfig";
 static const char open_format[] = "head up switch open, open head up display";
 static const char close_format[] = "head up switch close, close head up display";

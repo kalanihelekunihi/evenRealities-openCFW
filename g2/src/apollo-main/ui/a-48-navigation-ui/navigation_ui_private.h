@@ -397,7 +397,7 @@ extern const g2_generic_animation_config_t g2_navigation_calibrate_anim_config_7
 
 static const char nav_tag[] = "navigation.ui"; /* ROM 0x787ab0 */
 static const char nav_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
+    G2_STOCK_ROOT "\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
 
 #define NAV_LOG(level, func, line, cflags, text, short_text, ...)                             \
     do {                                                                                      \

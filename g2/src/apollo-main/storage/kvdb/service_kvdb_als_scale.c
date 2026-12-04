@@ -11,7 +11,7 @@ g2_kvdb_word_record_t g2_kvdb_als_scale_record = { 1u, { 0u, 0u, 0u }, 0x400u, 0
 static const char key[] = "kvAlsScale"; /* ROM 0x78bf90 */
 static const char module_tag[] = "kv.als_scale"; /* ROM 0x788a70 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_als_scale.c"; /* ROM 0x6e1824 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_als_scale.c"; /* ROM 0x6e1824 */
 static const char update_fn[] = "_kvdbUpdataAlsScale"; /* ROM 0x783320 */
 static const char version_msg[] = "version %d(%d)"; /* ROM 0x788a80 */
 static const char version_msg_short[] = "[kv.als_scale]version %d(%d)"; /* ROM 0x764f90 */

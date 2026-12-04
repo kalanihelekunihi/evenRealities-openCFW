@@ -36,7 +36,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module[] = "sync.module.framework"; /* ROM 0x77c07c */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c"; /* ROM 0x705fb8 */
+    G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c"; /* ROM 0x705fb8 */
 static const char fn_reflash_cb[] = "_AsyncReflashApplicationDataHandlerCb"; /* ROM 0x74ea4c */
 static const char fn_reflash[] = "AsyncRequestDisplayReflash";               /* ROM 0x77266c */
 static const char fn_input_cb[] = "_AsyncSendInputEventToPeersDataHandlerCb"; /* ROM 0x743e60 */

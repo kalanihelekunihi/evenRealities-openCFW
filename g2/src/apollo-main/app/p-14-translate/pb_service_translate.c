@@ -66,7 +66,7 @@ extern uint32_t audio_ring_pb_tx_ble_475c1a(uint32_t, uint32_t, const void *, ui
 
 static const char module[] = "pb.translate"; /* ROM 0x787f20 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_translate\\pb_service_translate.c"; /* ROM 0x6db4e8 */
+    G2_STOCK_ROOT "\\platform\\protocols\\pb_service_translate\\pb_service_translate.c"; /* ROM 0x6db4e8 */
 static const char none[] = "(none)"; /* ROM 0x78df84 */
 
 static const char fn_rx[] = "APP_PbTranslateRxFrameDataProcess"; /* ROM 0x757ff8 */

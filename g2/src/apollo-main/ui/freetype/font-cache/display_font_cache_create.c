@@ -4,5 +4,5 @@
 extern uint32_t audio_uart_lv_async_init_4d465c(void *);
 extern void audio_uart_lv_heap_free(void *);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,const char *,...);
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\cache\\lv_cache.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\cache\\lv_cache.c";
 static const char function[]="lv_cache_create";

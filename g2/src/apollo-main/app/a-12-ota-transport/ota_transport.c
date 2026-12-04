@@ -68,7 +68,7 @@ extern uint32_t compress_log_output(uint32_t mask, const char *format,
 
 static const char module[] = "ota.tran"; /* ROM 0x78b678 */
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ota_service\\ota_transport.c"; /* ROM 0x6e9070 */
+    G2_STOCK_ROOT "\\platform\\protocols\\ota_service\\ota_transport.c"; /* ROM 0x6e9070 */
 
 static const char fn_timeout[] = "_otaRxNextPacketTimeout"; /* ROM 0x779ea4 */
 static const char reply_timeout[] = "OTA_ReplyTimeoutToAPP"; /* ROM 0x779ebc */

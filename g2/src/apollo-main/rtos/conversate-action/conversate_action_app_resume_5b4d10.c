@@ -10,7 +10,7 @@ extern void audio_conversate_page_hide_54f50e(uint32_t);
 
 static const char module[] = "conversate";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_pb_msg_handler.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_pb_msg_handler.c";
 static const char function[] = "conversate_action_app_resume";
 static const char message[] = "conversate app resume";
 static const char short_message[] = "[conversate]conversate app resume";

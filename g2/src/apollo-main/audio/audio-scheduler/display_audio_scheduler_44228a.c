@@ -17,7 +17,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char log_module[] = "display_thread";
 static const char log_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\display_thread.c";
+    G2_STOCK_ROOT "\\framework\\sync\\display_thread.c";
 static const char log_function[] = "call_ui_event_callback_by_id";
 static const char mode_message[] = "set %d animation mode to alt";
 static const char mode_compact[] = "[display_thread]set %d animation mode to alt";

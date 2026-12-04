@@ -15,7 +15,7 @@ extern int32_t semantic_set_orientation_matrix(const float accel[3], const float
                                                const float matrix[9]);
 
 static const char hub_module[] = "sensor_hub"; /* ROM 0x78bde0 */
-static const char hub_path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\sensor_hub\\sensor_hub.c"; /* ROM 0x6fc974 */
+static const char hub_path[] = G2_STOCK_ROOT "\\platform\\sensor_hub\\sensor_hub.c"; /* ROM 0x6fc974 */
 static const char fn_calib[] = "HUB_IMUCalibParaInit"; /* ROM 0x77b224 */
 static const char calib_text[] = "IMU Calib Para Init: calibMatrix = %f, %f, %f, %f, %f, %f, %f, %f, %f"; /* ROM 0x6fc9bc */
 static const char calib_short[] = "[sensor_hub]IMU Calib Para Init: calibMatrix = %f, %f, %f, %f, %f, %f, %f, %f, %f"; /* ROM 0x6e9a48 */

@@ -5,7 +5,7 @@ extern void lv_log_add(uint32_t level, const char *module,
                                 uint32_t line, const char *format, ...);
 
 static const char source_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\animimage\\lv_animimage.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\animimage\\lv_animimage.c";
 static const char getter_name[] = "lv_animimg_get_anim";
 static const char assertion[] = "Asserted at expression: %s (%s)";
 static const char object_not_null[] = "obj != NULL";

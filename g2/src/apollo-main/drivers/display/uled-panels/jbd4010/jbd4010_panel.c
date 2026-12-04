@@ -59,7 +59,7 @@ static const g2_uled_mspi_request_t die_read_template = {                    /* 
 };
 
 static const char module_tag[] = "driver.jbd4010"; /* ROM 0x785c90 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c"; /* ROM 0x6f313c */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c"; /* ROM 0x6f313c */
 static const char reflash_fn[] = "am_devices_jbd4010_QSPI_PartialReflash"; /* ROM 0x749844 */
 static const char reflash_fail[] = "\r\nam_devices_mspi_jbd4010_QSPI_PartialReflash fail\r\n"; /* ROM 0x71e300 */
 static const char reflash_fail_short[] = "[driver.jbd4010]\r\nam_devices_mspi_jbd4010_QSPI_PartialReflash fail\r\n"; /* ROM 0x6f9f44 */

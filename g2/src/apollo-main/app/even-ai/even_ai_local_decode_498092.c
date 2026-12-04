@@ -16,7 +16,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "service.evenAI";
-static const char source[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\evenAI\\service_even_ai.c";
+static const char source[] = G2_STOCK_ROOT "\\platform\\service\\evenAI\\service_even_ai.c";
 static const char function[] = "SVC_DecodeLocalEvenAIInfo";
 static const char invalid[] = "raw_data is NULL or len is 0";
 static const char invalid_short[] = "[service.evenAI]raw_data is NULL or len is 0";

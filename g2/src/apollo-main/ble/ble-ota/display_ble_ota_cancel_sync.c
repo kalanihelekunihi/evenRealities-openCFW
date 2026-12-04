@@ -20,7 +20,7 @@ extern void audio_uart_ring_wear_persist_48eb32(uint32_t,uint32_t,const void *);
 #endif
 
 static const char module[]="ota.service";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ota_service\\ota_service.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\ota_service\\ota_service.c";
 static const char name[]="_RPC_SystemOtaStatusSync";
 static const char format[]="RPC_SystemOtaStatusSync state = %d";
 static const char compact[]="[ota.service]RPC_SystemOtaStatusSync state = %d";

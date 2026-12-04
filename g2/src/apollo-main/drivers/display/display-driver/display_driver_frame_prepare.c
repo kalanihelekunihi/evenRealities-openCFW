@@ -14,7 +14,7 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const uint32_t template_words[7]={0x619u,0u,0u,0u,0u,0u,0u};
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\display_preprocess.c";
+static const char path[]=G2_STOCK_ROOT "\\driver\\uled\\display_preprocess.c";
 static const char function[]="buffer_sync_to_fb";
 static const char assertion[]="Asserted at expression: %s";
 static const char *const conditions[]={

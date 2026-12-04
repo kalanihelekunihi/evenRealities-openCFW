@@ -111,7 +111,7 @@ int32_t board_power_init_5093d4(void);
 
 static const char module_tag[] = "BSP"; /* ROM 0x509468 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\product\\s200\\app\\config\\board_config.c"; /* ROM 0x6f1bdc */
+    G2_STOCK_ROOT "\\product\\s200\\app\\config\\board_config.c"; /* ROM 0x6f1bdc */
 static const char fn_power_init[] = "power_init"; /* ROM 0x78a538 */
 static const char hw_version_fmt[] = "hw_version: %d, hw_adc_val: %d"; /* ROM 0x75e4b0 */
 static const char hw_version_short[] = "[BSP]hw_version: %d, hw_adc_val: %d"; /* ROM 0x752568 */

@@ -75,7 +75,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "svc.ancc"; /* ROM 0x78be04 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\message_notify\\service_ancc.c"; /* ROM 0x6e9a9c */
+    G2_STOCK_ROOT "\\platform\\service\\message_notify\\service_ancc.c"; /* ROM 0x6e9a9c */
 static const char init_fn[] = "SVC_ANCC_Init"; /* ROM 0x788690 */
 static const char find_fn[] = "SVC_ANCC_FindNotification"; /* ROM 0x770b30 */
 static const char add_fn[] = "SVC_ANCC_AddNotification"; /* ROM 0x770b4c */

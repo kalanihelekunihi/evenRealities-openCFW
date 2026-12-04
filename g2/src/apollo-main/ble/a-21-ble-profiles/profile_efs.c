@@ -35,7 +35,7 @@ extern void WsfMsgSend(uint8_t handler, void *message); /* 0x4bf9ba */
 
 static const char module_tag[] = "profile.efs"; /* ROM 0x78b7ec */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\efs\\profile_efs.c"; /* ROM 0x6f53f8 */
+    G2_STOCK_ROOT "\\platform\\ble\\profiles\\efs\\profile_efs.c"; /* ROM 0x6f53f8 */
 static const char write_fn[] = "APP_BleEfsWriteCb"; /* ROM 0x7825c4 */
 static const char ota_busy[] = "OTA is going, efs write cb failed"; /* ROM 0x7581f0 */
 static const char ota_busy_short[] = "[profile.efs]OTA is going, efs write cb failed"; /* ROM 0x736c74 */

@@ -20,7 +20,7 @@ extern void audio_uart_master_display_refresh(uint32_t, const void *, uint16_t,
 extern void audio_quicklist_refresh_pending_4f5596(void);
 
 static const char module[] = "quicklist.page";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\quicklist\\ui_quicklist_page.c";
+static const char path[] = G2_STOCK_ROOT "\\app\\gui\\quicklist\\ui_quicklist_page.c";
 static const char function[] = "quicklist_ui_data_update";
 static const char lock_message[] = "Failed to lock storage";
 static const char ready_message[] = "Failed to sync data from storage to UI";

@@ -12,7 +12,7 @@ extern void audio_uart_display_housekeep(void); /* 0x47243a */
 extern void audio_uart_case_force_out_finish_4ac19c(uint32_t);
 
 static const char module[]="box.detect";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\box_detect\\service_box_detect.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\service\\box_detect\\service_box_detect.c";
 static const char function_name[]="BoxDetect_SetForceOutBox";
 static void log_flag(const char *message,const char *compact,uint32_t line,uint8_t flag)
 {

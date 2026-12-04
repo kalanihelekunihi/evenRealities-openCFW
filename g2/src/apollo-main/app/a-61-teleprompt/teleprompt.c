@@ -135,7 +135,7 @@ extern uint32_t APP_PbTelepromptTxEncodeCommResp(uint8_t magic, const uint8_t *s
 extern uint32_t APP_PbTxEncodeStatusNotify(const uint16_t *status);                               /* 0x58887a */
 
 static const char module_tag[] = "teleprompt"; /* ROM 0x78c4d0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt.c"; /* ROM 0x70665c */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\teleprompt\\teleprompt.c"; /* ROM 0x70665c */
 
 static const char fn_mutex_init[] = "teleprompt_action_mutex_init_internal"; /* ROM 0x74eed4 */
 static const char fn_lock[] = "teleprompt_action_lock"; /* ROM 0x77c2bc */

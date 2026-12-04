@@ -14,7 +14,7 @@ extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.master";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_central.c";
+static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
 static const char function[]="APP_MasterSysStartTryConnectRing";
 static const char name_seed[14]={'E','V','E','N',' ','R','1','\0','r','i','n','g','M','a'};
 /* Stock 0x004A23AC (APP_MasterSysStartTryConnectRing) */

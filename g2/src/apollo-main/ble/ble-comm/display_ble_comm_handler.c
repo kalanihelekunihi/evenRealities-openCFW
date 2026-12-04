@@ -21,7 +21,7 @@ extern uint32_t audio_ble_comm_forward_a(uint8_t,void *,uint32_t,uint32_t);/* 0x
 extern uint32_t audio_ble_comm_forward_b(uint8_t,void *,uint32_t,uint32_t);/* 0x4a19c0 */
 
 static const char module[]="ble.comm";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble.c";
+static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble.c";
 static const char function[]="_bleCommHandler";
 static const char dm_message[]="DM messages ble connId %d, role %d";
 static const char dm_message_short[]="[ble.comm]DM messages ble connId %d, role %d";

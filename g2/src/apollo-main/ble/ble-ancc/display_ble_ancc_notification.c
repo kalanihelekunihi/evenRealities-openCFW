@@ -11,7 +11,7 @@ extern void audio_ble_ancc_get_next_delayed_4bea7a(uint32_t);
 extern void audio_event_loop_push_delayed(void (*)(void),uint32_t,uint32_t);
 extern uint32_t audio_ble_ancc_attr_handler_4bf228(const uint8_t *,uint16_t);
 static const char module[]="ble.ancc";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
 static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 static uint32_t rd32(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|
     ((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}

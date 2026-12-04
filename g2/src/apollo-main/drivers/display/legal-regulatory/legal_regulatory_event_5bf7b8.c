@@ -15,7 +15,7 @@ extern uint32_t audio_uart_registry_context_200014cc[];
 
 static const char module[] = "legal_regulatory";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\LegalRegulatory\\legal_regulatory.c";
+    G2_STOCK_ROOT "\\app\\gui\\LegalRegulatory\\legal_regulatory.c";
 static const char function[] = "legal_regulatory_ui_event_handler";
 static const char start_plain[] = "LegalRegulatory display startup";
 static const char exit_plain[] = "LegalRegulatory display exit";

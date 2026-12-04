@@ -28,7 +28,7 @@ extern uint32_t compressed_log_output(uint32_t code, const char *fmt, const char
 
 static const char module_tag[] = "ble.comm"; /* ROM 0x789ff8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble.c"; /* ROM 0x711d94 */
+    G2_STOCK_ROOT "\\platform\\ble\\app_ble.c"; /* ROM 0x711d94 */
 static const char function_name[] = "APP_BleHwErrorReset"; /* ROM 0x77d948 */
 static const char sent_msg[] = "APP_BleHwErrorReset: EVEN_HW_ERROR_IND_EVT sent"; /* ROM 0x731094 */
 static const char sent_short[] =

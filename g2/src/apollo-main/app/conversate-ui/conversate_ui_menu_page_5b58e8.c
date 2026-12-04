@@ -25,7 +25,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "conversate.ui";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui_menu_page.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui_menu_page.c";
 static const char function[] = "conversate_ui_action_display_menu_page";
 static const char disconnected[] = "BLE disconnected, show exit prompt";
 static const char disconnected_short[] =

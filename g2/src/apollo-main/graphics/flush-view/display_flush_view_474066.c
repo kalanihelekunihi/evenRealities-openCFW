@@ -21,7 +21,7 @@ extern unsigned char g2ref_audio_display_driver_manager[] __asm__("audio_display
     (*(volatile uint32_t *)(void *)(g2ref_audio_display_driver_manager + 0xcu)) /* RAM 0x20000664 */
 
 static const char module[] = "task.displaydrvmgr";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\display_mgr\\displaydrv_manager.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\display_mgr\\displaydrv_manager.c";
 static const char name[] = "send_async_reflash_msg";
 static const char plain[] = "Error - Failed to send ASYNC_REFLASH_COMMAND\r\n";
 static const char compact[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_REFLASH_COMMAND\r\n";

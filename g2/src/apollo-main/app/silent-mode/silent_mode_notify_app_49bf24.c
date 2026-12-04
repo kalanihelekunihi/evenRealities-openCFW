@@ -7,7 +7,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="pb_service_setting";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_setting\\pb_service_setting.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\pb_service_setting\\pb_service_setting.c";
 static const char function[]="notify_silent_mode_to_app";
 static const char message[]="just notify silent mode to app = %d";
 static const char compact[]="[pb_service_setting]just notify silent mode to app = %d";

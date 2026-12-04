@@ -15,7 +15,7 @@ extern void audio_log_simple(uint32_t mask, const char *format,
 
 static const char module[] = "codec.host";
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_host.c";
+    G2_STOCK_ROOT "\\platform\\audio\\service_codec_host.c";
 static const char function[] = "gx8002_host_init";
 static const char failed[] = "Failed to initialize UART: %d";
 static const char simple_failed[] =

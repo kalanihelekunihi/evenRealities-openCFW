@@ -17,7 +17,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "at.codec"; /* ROM 0x78a340 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\eAT\\at_codec.c"; /* ROM 0x700810 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\service\\eAT\\at_codec.c"; /* ROM 0x700810 */
 static const char fn_audio_ctrl[] = "_atAudioCtrl"; /* ROM 0x785120 */
 static const char s_set_audio[] = "set audio %s"; /* ROM 0x785130 */
 static const char c_set_audio[] = "[at.codec]set audio %s"; /* ROM 0x7755b4 */

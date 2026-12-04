@@ -112,7 +112,7 @@ extern uint32_t audio_uart_page_460084(const char *key);                        
 extern const char *audio_uart_page_45fffe(const char *key, uint32_t index);     /* localized text */
 
 static const char module_tag[] = "message_notify_list.ui"; /* ROM 0x77d36c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\MessageNotify\\ui_msg_notif_list.c"; /* ROM 0x6f0ad8 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\MessageNotify\\ui_msg_notif_list.c"; /* ROM 0x6f0ad8 */
 static const char fn_reflash[] = "message_notify_ui_reflash"; /* ROM 0x774100 */
 static const char fn_page_init[] = "message_notify_page_init"; /* ROM 0x77411c */
 static const char fifo_fail[] = "failed to create FIFO instance"; /* ROM 0x7676f0 */

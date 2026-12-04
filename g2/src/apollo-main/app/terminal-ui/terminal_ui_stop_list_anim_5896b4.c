@@ -15,7 +15,7 @@ _Static_assert(sizeof audio_terminal_list_anim_state_base == 0xd0u,
 
 static const char module[] = "list_anim";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\list_anim.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\list_anim.c";
 static const char function[] = "list_anim_deinit";
 static const char message[] = "List animation manager deinitialized";
 static const char short_message[] =

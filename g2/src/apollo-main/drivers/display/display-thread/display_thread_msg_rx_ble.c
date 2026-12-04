@@ -16,7 +16,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="ble.msgrx";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_msgrx.c";
+static const char source[]=G2_STOCK_ROOT "\\platform\\threads\\thread_ble_msgrx.c";
 static const char function[]="Thread_MsgRxFromBle";
 static const char no_buffer[]="ble msg msg buffer is null";
 static const char no_queue[]="Thread_MsgRxFromBle queue null";

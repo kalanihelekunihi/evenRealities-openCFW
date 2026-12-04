@@ -15,7 +15,7 @@ extern void flashdb_trace_op_error_546a2c(uint32_t op, uint32_t error); /* 2.2.7
 #endif
 
 static const char module[] = "db.api";
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\db_api\\service_db_api.c";
+static const char file[] = G2_STOCK_ROOT "\\platform\\service\\flashDB\\db_api\\service_db_api.c";
 static const char function[] = "_flashDBWrite";
 static const char message[] = "write failed";
 static const char short_message[] = "[db.api]write failed";

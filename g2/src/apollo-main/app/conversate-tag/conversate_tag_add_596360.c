@@ -19,7 +19,7 @@ extern TagNode *audio_conversate_tag_node_create_5960c2(const void *);
 
 static const char module[] = "conversate.tag";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_tag_data.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_tag_data.c";
 static const char function[] = "conversate_tag_add";
 static const char null_message[] = "Tag data is NULL";
 static const char null_short[] = "[conversate.tag]Tag data is NULL";

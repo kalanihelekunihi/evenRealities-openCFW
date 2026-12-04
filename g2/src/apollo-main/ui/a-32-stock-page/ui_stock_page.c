@@ -26,7 +26,7 @@
 
 static const char stock_module_tag[] = "dashboard.stock"; /* ROM 0x789e80 */
 static const char stock_source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_stock_page.c"; /* ROM 0x6f0e98 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_stock_page.c"; /* ROM 0x6f0e98 */
 
 static const char fn_reflash[] = "Stock_Page_Reflash"; /* ROM 0x784aa4 */
 static const char reflash_count[] = "Refreshing UI with %d stocks"; /* ROM 0x767d30 */

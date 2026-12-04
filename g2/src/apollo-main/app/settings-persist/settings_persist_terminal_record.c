@@ -11,7 +11,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char key[]="kvTerminalMode";
 static const char module[]="kv.terminal_mode";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_terminal_mode.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_terminal_mode.c";
 static const char function[]="SVC_KvdbWriteTerminalMode";
 static const char message[]="write terminal mode failed, ret = %d";
 static const char short_message[]="[kv.terminal_mode]write terminal mode failed, ret = %d";

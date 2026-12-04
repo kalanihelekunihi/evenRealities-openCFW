@@ -22,7 +22,7 @@ void audio_ble_adv_init(void *event)
 {
     (void)event;
     static const char module[]="ble.Slave";
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_peripheral.c";
+    static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_peripheral.c";
     static const char function[]="_bleAdvInit";
     static const char test_message[]="Product test mode: Keep fast advertising without timeout";
     static const char test_compact[]="[ble.Slave]Product test mode: Keep fast advertising without timeout";

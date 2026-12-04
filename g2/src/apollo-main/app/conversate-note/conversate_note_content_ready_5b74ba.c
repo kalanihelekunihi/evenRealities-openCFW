@@ -10,7 +10,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "conversate.prep";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui_prep_note_page.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui_prep_note_page.c";
 static const char function[] = "conversate_ui_action_prep_note_content_ready";
 static const char message[] =
     "prep note content ready while animating, defer refresh until animation end";

@@ -174,7 +174,7 @@ uint32_t dashboard_send_to_app_serialize_4ff09c(const g2_dashboard_app_msg_t *ms
 
 static const char tag[] = "dashboard_data_process"; /* ROM 0x776424 */
 static const char src[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\dashboard_service\\dashboard_data_process.c"; /* ROM 0x6da4e4 */
+    G2_STOCK_ROOT "\\platform\\protocols\\dashboard_service\\dashboard_data_process.c"; /* ROM 0x6da4e4 */
 static const char none_text[] = "(none)"; /* ROM 0x78d2bc */
 static const char fn_upgrade[] = "requesetAppUpgradeNewsInfo"; /* ROM 0x76aa10 */
 static const char fn_status[] = "notifyAppNewsStatus"; /* ROM 0x77eba4 */

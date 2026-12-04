@@ -28,7 +28,7 @@ extern void audio_uart_nema_cl_wait_514d00(uint32_t);
 extern void audio_uart_nema_cl_rewind_514384(uint32_t);
 
 static const char pixel_path[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_letter.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_letter.c";
 static const char pixel_function[]="draw_letter_cb";
 static const char pixel_both[]=
     "Both fill and glyph draw descriptors are not NULL, use the glyph draw descriptor";

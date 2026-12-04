@@ -86,7 +86,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "file_system"; /* ROM 0x78abc8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\littlefs\\port\\littlefs_mx25u25643g_porting.c"; /* ROM 0x6dd654 */
+    G2_STOCK_ROOT "\\third_party\\littlefs\\port\\littlefs_mx25u25643g_porting.c"; /* ROM 0x6dd654 */
 static const char check_fn[] = "check_and_create_directories"; /* ROM 0x760530 */
 static const char format_fn[] = "littlefs_format";               /* ROM 0x7861d0 */
 static const char init_fn[] = "littlefs_init";                   /* ROM 0x7861e0 */

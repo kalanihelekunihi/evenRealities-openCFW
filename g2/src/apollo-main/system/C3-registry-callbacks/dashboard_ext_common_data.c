@@ -82,7 +82,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char tag[] = "dashboard.ext"; /* ROM 0x785900 */
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_ext.c"; /* ROM 0x6f9914 */
+static const char file[] = G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_ext.c"; /* ROM 0x6f9914 */
 static const char fn[] = "dashboard_ext_common_data_handler"; /* ROM 0x753330 */
 static const char bad_params[] = "invalid params: raw_data=%p, len=%u"; /* ROM 0x753354 */
 static const char bad_params_s[] = "[dashboard.ext]invalid params: raw_data=%p, len=%u"; /* ROM 0x72861c */

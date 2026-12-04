@@ -77,7 +77,7 @@ static void _thread_exit(void);
 
 static const char module_tag[] = "ble.msgrx"; /* ROM 0x78c638 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_msgrx.c"; /* ROM 0x6fe234 */
+    G2_STOCK_ROOT "\\platform\\threads\\thread_ble_msgrx.c"; /* ROM 0x6fe234 */
 static const char task_fn[] = "thread_ble_msgrx"; /* ROM 0x7841a8 */
 static const char notify_error[] = "Notify error!"; /* ROM 0x789a50 */
 static const char notify_error_short[] = "[ble.msgrx]Notify error!"; /* ROM 0x7734f8 */

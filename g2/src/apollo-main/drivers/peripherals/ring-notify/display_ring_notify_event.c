@@ -20,7 +20,7 @@ extern void audio_uart_ring_heartbeat_472244(void);
 extern void audio_uart_ring_pair_mode_472546(void);
 
 static const char module[]="task.ring";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ring.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\threads\\thread_ring.c";
 static const char fn[]="_thread_notify_event_handler";
 static const char notify[]="notifyValue = 0x%x";
 static const char notify_short[]="[task.ring]notifyValue = 0x%x";

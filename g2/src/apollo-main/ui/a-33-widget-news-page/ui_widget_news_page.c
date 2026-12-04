@@ -229,7 +229,7 @@ void widget_news_start_collapse_4f18ac(void);
 
 static const char module_tag[] = "dashborad.news.widget"; /* ROM 0x77d624 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_widget_news_page.c"; /* ROM 0x6eae4c */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_widget_news_page.c"; /* ROM 0x6eae4c */
 static const char fn_reflash[] = "News_Widget_init_Reflash"; /* ROM 0x77442c */
 static const char no_news[] = "No valid news data, create no available news label"; /* ROM 0x7307b4 */
 static const char no_news_short[] =

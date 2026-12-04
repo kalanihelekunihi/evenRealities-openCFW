@@ -18,4 +18,4 @@ g2_opt3007_regmap_t g2_als_opt3007_regmap; /* 0x20073134..0x2007316c */
 
 const char g2_als_log_module[] = "sensor_als"; /* ROM 0x789f8c */
 const char g2_als_log_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\sensor\\als\\als.c"; /* ROM 0x711ce0 */
+    G2_STOCK_ROOT "\\driver\\sensor\\als\\als.c"; /* ROM 0x711ce0 */

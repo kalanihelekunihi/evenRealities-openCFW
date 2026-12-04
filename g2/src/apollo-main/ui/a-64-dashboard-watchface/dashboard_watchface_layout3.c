@@ -175,7 +175,7 @@ extern const char *audio_uart_page_49942e(void *label, const char *text);     /*
 
 static const char tag[] = "dashboard.wf.l3";                                         /* ROM 0x785990 */
 static const char src[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_watchface_layout3.c"; /* ROM 0x6e7390 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_watchface_layout3.c"; /* ROM 0x6e7390 */
 static const char fn_create[] = "layout3_create";                                    /* ROM 0x785980 */
 static const char m_parent_null[] = "layout3 create: parent NULL";                   /* ROM 0x76ab98 */
 static const char t_parent_null[] = "[dashboard.wf.l3]layout3 create: parent NULL";  /* ROM 0x732e34 */

@@ -51,7 +51,7 @@ extern void g2_norflash_lock_46f65e(void);
 extern void g2_norflash_unlock_46f674(void);
 
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\font\\lv_font.c"; /* ROM 0x6e8698 */
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\font\\lv_font.c"; /* ROM 0x6e8698 */
 static const char function[] = "lv_font_glyph_release_draw_data"; /* ROM 0x760e90 */
 static const char assertion[] = "Asserted at expression: %s (%s)"; /* ROM 0x760e70 */
 static const char expression[] = "g_dsc != NULL";                  /* ROM 0x786920 */

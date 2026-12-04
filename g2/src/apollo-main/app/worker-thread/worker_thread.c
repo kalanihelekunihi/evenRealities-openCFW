@@ -9,7 +9,7 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char*,const char*,const char*,uint32_t,const char*,...);
 extern uint32_t compressed_log_output(uint32_t,const char*,const char*,...);
 static const char module[]="thread_pool";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\thread_pool.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\thread_pool.c";
 static const char fn[]="worker_thread";
 static const char extended[]="worker_thread app ID: %d running.";
 static const char compact[]="[thread_pool]worker_thread app ID: %d running.";

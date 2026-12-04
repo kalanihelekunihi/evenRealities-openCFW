@@ -3,7 +3,7 @@
 extern void lv_log_add(uint32_t,const char *,uint32_t,
                                  const char *,...);
 extern void audio_uart_page_498680(void *,const void *);
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\animimage\\lv_animimage.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\animimage\\lv_animimage.c";
 static const char function[]="index_change";
 static const char message[]="dsc is null";
 static uint32_t load_u32(const uint8_t *p) {

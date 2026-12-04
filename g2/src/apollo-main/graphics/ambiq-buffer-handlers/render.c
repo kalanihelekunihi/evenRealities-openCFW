@@ -22,7 +22,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,
                                 const char *,const char *,...);
 
 static const char render_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_buffer.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_buffer.c";
 static const char render_function[] = "lv_draw_ambiq_buffer_copy";
 static const char format_expression[] =
     "dest->header.cf == src->header.cf";

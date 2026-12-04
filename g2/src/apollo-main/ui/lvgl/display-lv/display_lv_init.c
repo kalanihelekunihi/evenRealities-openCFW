@@ -23,7 +23,7 @@ extern void audio_uart_lv_init_global_bind_4c8efc(void *);
 extern void audio_uart_lv_init_assert_4c91a8(void);
 extern void lv_log_add(uint32_t,const char *,uint32_t,const char *,...);
 
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\lv_init.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\lv_init.c";
 static const char function[]="lv_init";
 static const char already[]="lv_init: already initialized";
 static const char bad_encoding[]="The strings have no UTF-8 encoding. Non-ASCII characters won't be displayed.";

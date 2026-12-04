@@ -11,7 +11,7 @@ extern uint8_t *audio_settings_get_config_46b44c(void);
 extern uint32_t audio_setting_brightness_refresh_46c18c(void);
 
 static const char module[] = "setting";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\setting\\setting.c";
+static const char path[] = G2_STOCK_ROOT "\\app\\gui\\setting\\setting.c";
 static const char function[] = "setting_handle_brightness_setting";
 static const char null_format[] = "bri_data is NULL";
 static const char null_short[] = "[setting]bri_data is NULL";

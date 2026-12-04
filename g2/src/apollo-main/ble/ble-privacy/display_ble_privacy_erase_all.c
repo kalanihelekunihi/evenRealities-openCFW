@@ -16,7 +16,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "ble.smpdb";
-static const char source[] = "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
+static const char source[] = G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char erase_function[] = "_evenEraseAllBondInfo";
 static const char erase_fail[] = "Flash program failed: return code = 0x%x";
 static const char erase_success[] = "Flash program success: return code = 0x%x";

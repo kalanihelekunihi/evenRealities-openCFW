@@ -13,7 +13,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "list_anim";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\list_anim.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\list_anim.c";
 static const char recover_function[] = "list_anim_try_recover_timeout";
 static const char add_function[] = "list_anim_add";
 static const char timeout_message[] =

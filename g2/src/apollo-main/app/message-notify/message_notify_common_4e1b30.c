@@ -17,7 +17,7 @@ extern uint32_t audio_message_notify_frame_process_4d6ba8(const void *,
 
 static const char module[] = "message_notify.page";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\MessageNotify\\message_notify.c";
+    G2_STOCK_ROOT "\\app\\gui\\MessageNotify\\message_notify.c";
 static const char function[] = "MessageNotify_common_data_handler";
 static const char length_message[] = "MessageNotify recv data len = %d";
 static const char length_compact[] =

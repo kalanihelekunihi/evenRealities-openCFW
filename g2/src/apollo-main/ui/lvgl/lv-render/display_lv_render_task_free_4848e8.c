@@ -27,7 +27,7 @@ void audio_uart_lv_render_task_free_4848e8(void *task, void *display) {
             volatile uint32_t *account = (volatile uint32_t *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_audio_uart_lv_tick_state+0x8cu);
             if (*account < used) {
                 *account = 0u;
-                lv_log_add(2u, "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c" /* stock 0x6e859c */, 0x230u,
+                lv_log_add(2u, G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c" /* stock 0x6e859c */, 0x230u,
                                     "cleanup_task" /* stock 0x786640 */,
                                     "More layers were freed than allocated" /* stock 0x74a834 */);
             } else {

@@ -76,7 +76,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "general_configure"; /* ROM 0x77f6bc */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\module_configure\\general_configure.c"; /* ROM 0x6e8158 */
+    G2_STOCK_ROOT "\\app\\gui\\module_configure\\general_configure.c"; /* ROM 0x6e8158 */
 static const char set_language_fn[] = "set_general_configure_language"; /* ROM 0x760270 */
 static const char bad_language[] = "set_general_configure_language: language %d not supported, set to %d"; /* ROM 0x6facc4 */
 static const char bad_language_short[] =

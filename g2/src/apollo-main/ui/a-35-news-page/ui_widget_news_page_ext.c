@@ -141,7 +141,7 @@ void news_page_reset_4f4f3c(void);
 
 static const char module_tag[] = "dashborad.news.widget"; /* ROM 0x77d624 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_widget_news_page.c"; /* ROM 0x6eae4c */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_widget_news_page.c"; /* ROM 0x6eae4c */
 static const char fn_ext_init[] = "News_Widget_ext_init"; /* ROM 0x77d6cc */
 static const char parent_null[] = "parent_obj is NULL"; /* ROM 0x784b1c */
 static const char parent_null_short[] = "[dashborad.news.widget]parent_obj is NULL"; /* ROM 0x746a34 */

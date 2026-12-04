@@ -76,7 +76,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "dashboard_data_process"; /* ROM 0x776424 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\dashboard_service\\dashboard_data_process.c"; /* ROM 0x6da4e4 */
+    G2_STOCK_ROOT "\\platform\\protocols\\dashboard_service\\dashboard_data_process.c"; /* ROM 0x6da4e4 */
 static const char validate_fn[] = "validate_stock_data_points"; /* ROM 0x76aa2c */
 static const char draw_fn[] = "draw_stock_bmp_by_index";       /* ROM 0x776454 */
 static const char send_fn[] = "dashboard_send_page_state_to_app"; /* ROM 0x7532c4 */

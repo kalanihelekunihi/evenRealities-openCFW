@@ -8,7 +8,7 @@ extern unsigned char g2_flashdb_db_rows[];
 
 static const char module_name[] = "db.api";
 static const char source_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\db_api\\service_db_api.c";
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\db_api\\service_db_api.c";
 static const char function_name[] = "SVC_FlashDBBlobRead";
 static const char error_format[] = "get the %s value fail, len = %d\n";
 static const char short_error_format[] = "[db.api]get the %s value fail, len = %d\n";

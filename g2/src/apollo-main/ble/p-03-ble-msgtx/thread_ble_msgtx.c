@@ -80,7 +80,7 @@ void threadBleMsgTxExit(void);
 
 static const char module_tag[] = "ble.msgtx"; /* ROM 0x78c644 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_msgtx.c"; /* ROM 0x6fe2c4 */
+    G2_STOCK_ROOT "\\platform\\threads\\thread_ble_msgtx.c"; /* ROM 0x6fe2c4 */
 static const char task_fn[] = "thread_ble_msgtx"; /* ROM 0x7841d0 */
 static const char notify_error[] = "Notify error!"; /* ROM 0x789a70 */
 static const char notify_error_short[] = "[ble.msgtx]Notify error!"; /* ROM 0x77354c */

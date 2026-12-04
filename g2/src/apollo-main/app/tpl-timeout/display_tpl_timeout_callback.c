@@ -9,7 +9,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "prot.tran";
-static const char source[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\transport_protocol\\transport_protocol.c";
+static const char source[] = G2_STOCK_ROOT "\\platform\\protocols\\transport_protocol\\transport_protocol.c";
 static const char function[] = "_rxNextPacketTimeout";
 static const char missing[] = "_rxNextPacketTimeout: pBleCb or handlerId is NULL";
 static const char missing_short[] = "[prot.tran]_rxNextPacketTimeout: pBleCb or handlerId is NULL";

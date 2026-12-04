@@ -16,7 +16,7 @@ extern const uint8_t audio_uart_image_class_756108[];
 
 static const char module[] = "list_anim";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\list_anim.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\list_anim.c";
 static const char invalid[] = "obj is NULL";
 static const char invalid_short[] = "[list_anim]obj is NULL";
 

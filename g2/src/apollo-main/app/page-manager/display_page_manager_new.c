@@ -34,7 +34,7 @@ extern void audio_uart_page_451740(void *,void (*)(void),uint32_t,void *);
 extern void audio_uart_page_event_45f914(void); /* native callback Thumb 0x45f915 */
 
 static const char module[]="page.mgr";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\page_manager\\page_manager.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\page_manager\\page_manager.c";
 static const char name[]="page_manager_init";
 static const char failure[]="page manager init failed, malloc failed";
 static const char compact[]="[page.mgr]page manager init failed, malloc failed";

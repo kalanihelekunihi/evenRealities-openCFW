@@ -19,7 +19,7 @@ static const char info_tag[] = "INFO";
 static const char module[] = "DM";
 static const char hci_tag[] = "HCI";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\dm\\dm_adv_leg.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\dm\\dm_adv_leg.c";
 static const char function[] = "dmAdvStartDirected";
 static const char message[] = "dmAdvStartDirected: state: %d";
 

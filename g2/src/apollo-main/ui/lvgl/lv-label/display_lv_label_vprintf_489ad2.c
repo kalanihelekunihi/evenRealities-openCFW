@@ -7,7 +7,7 @@ extern void *audio_uart_lv_malloc(uint32_t);
 extern void lv_log_add(uint32_t, const char *, uint32_t,
                                 const char *, const char *, ...);
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_text.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\misc\\lv_text.c";
 static const char function[] = "lv_text_set_text_vfmt";
 static const char assertion[] = "Asserted at expression: %s (%s)";
 static const char allocation_expression[] = "text != NULL";

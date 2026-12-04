@@ -70,7 +70,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module_tag[] = "hal.i2c"; /* ROM 0x78d6d4 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\hal\\src\\hal_i2c.c"; /* ROM 0x70c124 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\hal\\src\\hal_i2c.c"; /* ROM 0x70c124 */
 static const char init_fn[] = "HAL_I2CInit"; /* ROM 0x78ab08 */
 static const char sem_error[] = "Error - Failed to create semaphore for I2C4."; /* ROM 0x734544 */
 static const char sem_error_short[] = "[hal.i2c]Error - Failed to create semaphore for I2C4."; /* ROM 0x71f598 */

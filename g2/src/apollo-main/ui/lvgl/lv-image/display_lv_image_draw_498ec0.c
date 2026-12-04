@@ -32,7 +32,7 @@ extern void lv_log_add(uint32_t, const char *, uint32_t,
                                 const char *, const char *, ...);
 
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\widgets\\image\\lv_image.c";
 static const char function[] = "draw_image";
 static const char null_source[] = "image source is NULL";
 static const char invalid_source[] = "image source type is unknown";

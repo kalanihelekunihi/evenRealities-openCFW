@@ -323,7 +323,7 @@ extern const g2_quicklist_request_msg_t g2_quicklist_request_msg; /* ROM 0x78ed9
 
 static const char ql_tag[] = "quicklist.page"; /* ROM 0x789e40 */
 static const char ql_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\quicklist\\ui_quicklist_page.c"; /* ROM 0x6f7538 */
+    G2_STOCK_ROOT "\\app\\gui\\quicklist\\ui_quicklist_page.c"; /* ROM 0x6f7538 */
 
 static const char id_default_1[] = "ID_DASHBOARD_QUICKLIST_DEFAULT_1"; /* ROM 0x75caec */
 static const char id_default_2[] = "ID_DASHBOARD_QUICKLIST_DEFAULT_2"; /* ROM 0x75cb10 */

@@ -68,7 +68,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "pb.health"; /* ROM 0x78b720 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_health\\pb_service_health.c"; /* ROM 0x6de134 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_health\\pb_service_health.c"; /* ROM 0x6de134 */
 static const char fn_rx_single[] = "PB_RxHealthSingleData";                    /* ROM 0x77a324 */
 static const char fn_tx_single[] = "APP_PbTxEncodeHealthSingleData";           /* ROM 0x763490 */
 static const char fn_rx_mult[] = "PB_RxHealthMultData";                        /* ROM 0x781e6c */

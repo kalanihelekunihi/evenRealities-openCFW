@@ -22,7 +22,7 @@ extern uint32_t audio_log_simple(uint32_t,const char *,const char *,...);
 static void stage_log(uint32_t line,const char *detail,const char *short_detail) {
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(3u,"driver.jbd4010" /* stock 0x785c90 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+            G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
             "jdb4010_status_recovery" /* stock 0x776d3c */,line,detail);
     if ((g2_flashdb_candidate_flags() & 1u) ||
         (g2_flashdb_candidate_flags() & 4u))

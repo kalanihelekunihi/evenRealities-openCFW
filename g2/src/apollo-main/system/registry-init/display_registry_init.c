@@ -11,7 +11,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="display_thread";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\display_thread.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\display_thread.c";
 static const char fn[]="init_ui_modules";
 static const char extended[]="ui modules count = %d";
 static const char compact[]="[display_thread]ui modules count = %d";

@@ -104,7 +104,7 @@ void service_audio_recording_directory_prepare(void);
 void service_audio_recording_start(uint8_t source);
 
 static const char module_tag[] = "svc.audio"; /* ROM 0x78be1c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_audio.c"; /* ROM 0x7053c4 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\audio\\service_audio.c"; /* ROM 0x7053c4 */
 static const char audio_dir[] = "/audio/"; /* ROM 0x78e4ec */
 
 static int log_extended_on(void) { return (audio_log_flags() & 2u) != 0u; }

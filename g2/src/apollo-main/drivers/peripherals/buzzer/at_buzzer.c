@@ -22,7 +22,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "at.buzzer"; /* ROM 0x78a304 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\eAT\\at_buzzer.c"; /* ROM 0x6f87ec */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\service\\eAT\\at_buzzer.c"; /* ROM 0x6f87ec */
 static const char fn_test[] = "_atBuzzerTest"; /* ROM 0x7850f0 */
 static const char s_null[] = "NULL"; /* ROM 0x78cb8c */
 static const char s_para1[] = "AT^BUZZER: para1=%s"; /* ROM 0x77e190 */

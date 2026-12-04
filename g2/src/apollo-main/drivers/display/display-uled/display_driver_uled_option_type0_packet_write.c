@@ -35,7 +35,7 @@ uint32_t display_driver_uled_type0_packet_write_59ccdc(void *packet) {
     if (result != 0u) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"driver.uled_common" /* stock 0x77f0a4 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
+                G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
                 "am_devices_mspi_write" /* stock 0x776e5c */,0xe3u,
                 "MSPI write transfer failed, status: 0x%08X\r\n" /* stock 0x7337f4 */,result);
         if ((g2_flashdb_candidate_flags() & 1u) ||

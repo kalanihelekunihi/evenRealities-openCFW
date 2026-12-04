@@ -20,7 +20,7 @@ extern const char *audio_uart_page_49942e(uint8_t *,const char *);
 extern void audio_terminal_elapsed_clear_5e4894(void);
 
 static const char module[]="terminal.ui";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_ui.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_ui.c";
 static const char function[]="terminal_ui_action_asr_final";
 static const char forced[]="ASR final received while capturing, force release audio";
 static const char forced_short[]="[terminal.ui]ASR final received while capturing, force release audio";

@@ -58,7 +58,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "dashboard.wf.mgr"; /* ROM 0x77ec30 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_watchface_manager.c"; /* ROM 0x6e748c */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_watchface_manager.c"; /* ROM 0x6e748c */
 static const char try_create_fn[] = "try_create";                          /* ROM 0x78a7c0 */
 static const char init_fn[] = "dashboard_watchface_manager_init";          /* ROM 0x7534e0 */
 static const char battery_fn[] = "dashboard_watchface_manager_set_battery"; /* ROM 0x749024 */

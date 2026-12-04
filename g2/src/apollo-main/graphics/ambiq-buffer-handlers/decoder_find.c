@@ -20,7 +20,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,
                                 const char *,const char *,...);
 
 static const char decoder_find_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_image_decoder.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_image_decoder.c";
 static const char decoder_find_name[] = "image_decoder_get_info";
 static const char decoder_find_open_error[] = "File open failed: %u";
 

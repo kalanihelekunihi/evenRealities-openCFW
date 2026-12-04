@@ -38,7 +38,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 #define DISP_MSG_SET_MODE 8u
 
 static const char module_tag[] = "task.displaydrvmgr"; /* ROM 0x77edc0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\display_mgr\\displaydrv_manager.c"; /* ROM 0x6ecb68 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\display_mgr\\displaydrv_manager.c"; /* ROM 0x6ecb68 */
 static const char mode_set_fn[] = "display_device_mode_set"; /* ROM 0x7769dc */
 static const char send_failed[] = "async_reflash_xQueue1 send failed..\r\n"; /* ROM 0x7492cc */
 static const char send_failed_short[] = "[task.displaydrvmgr]async_reflash_xQueue1 send failed..\r\n"; /* ROM 0x71438c */

@@ -175,7 +175,7 @@ void calendar_widget_deinit_4efeb0(void);
 
 static const char module_tag[] = "dashborad.calendar"; /* ROM 0x7846f8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_calendar_page.c"; /* ROM 0x6ea7bc */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_calendar_page.c"; /* ROM 0x6ea7bc */
 static const char fn_handler[] = "calendar_extWidget_ReflashEvent_handler"; /* ROM 0x7505f4 */
 static const char not_init[] = "calendar_ext_widget_init_flag == 0, return"; /* ROM 0x745ccc */
 static const char not_init_short[] = "[dashborad.calendar]calendar_ext_widget_init_flag == 0, return"; /* ROM 0x710be4 */

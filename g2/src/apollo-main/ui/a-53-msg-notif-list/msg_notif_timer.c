@@ -35,7 +35,7 @@ extern void audio_system_alert_close_464c36(uint32_t application_id, uint32_t pa
                                             uint32_t length, uint32_t flags);
 
 static const char module_tag[] = "message_notify.timer"; /* ROM 0x7797b4 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\MessageNotify\\msg_notif_timer.c"; /* ROM 0x6f4604 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\MessageNotify\\msg_notif_timer.c"; /* ROM 0x6f4604 */
 
 static const char fn_init[] = "msg_notif_timer_mgr_init"; /* ROM 0x76e184 */
 static const char msg_init[] = "msg_notif_timer_mgr_init"; /* ROM 0x76e1a0 */

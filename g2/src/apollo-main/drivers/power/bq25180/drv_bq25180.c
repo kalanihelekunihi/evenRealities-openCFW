@@ -74,7 +74,7 @@ int32_t bq25180_apply_defaults(void);
 
 static const char module_tag[] = "bp25180"; /* ROM 0x78d464 (stock spelling) */
 static const char elog_tag[] = "elog"; /* ROM 0x78d45c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\chg\\drv_bq25180.c"; /* ROM 0x70ad24 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\chg\\drv_bq25180.c"; /* ROM 0x70ad24 */
 static const char assert_format[] = "(%s) has assert failed at %s:%ld."; /* ROM 0x7538ac */
 static const char cond_not_null[] = "p != NULL"; /* ROM 0x78a8b0 */
 static const char cond_bat_reg[] = "millivoltage >= MIN_BAT_REG_mV && millivoltage <= MAX_BAT_REG_mV"; /* ROM 0x7021d4 */

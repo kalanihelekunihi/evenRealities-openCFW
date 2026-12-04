@@ -15,7 +15,7 @@ extern void g2_flashdb_candidate_log(uint8_t, const char *, const char *,
 extern uint32_t audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "drv.norflash";
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\flash\\drv_mx25u25643g.c";
+static const char file[] = G2_STOCK_ROOT "\\driver\\flash\\drv_mx25u25643g.c";
 static const char enable_function[] = "mx25u25643g_enable_write_enable";
 static const char disable_function[] = "mx25u25643g_enable_write_disable";
 static const char failed[] = "Write enable failed before sector erase\n";

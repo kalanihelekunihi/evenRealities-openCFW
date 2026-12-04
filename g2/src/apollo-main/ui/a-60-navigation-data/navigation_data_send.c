@@ -102,7 +102,7 @@ int32_t navigation_send_type_15_allocating(uint32_t heading);
 
 static const char module_tag[] = "navigation.datahandler"; /* ROM 0x7798bc */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\navigation\\navigation_data_handler.c"; /* ROM 0x6e8b84 */
+    G2_STOCK_ROOT "\\app\\gui\\navigation\\navigation_data_handler.c"; /* ROM 0x6e8b84 */
 static const char msg_alloc_failed[] =
     "navigation_ui_request_location_list: malloc failed for nav_msg_ptr"; /* ROM 0x703ca8 */
 static const char msg_alloc_failed_short[] =

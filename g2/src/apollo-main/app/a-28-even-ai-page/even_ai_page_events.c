@@ -74,7 +74,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char page_tag[] = "even_ai.page"; /* ROM 0x785de0 */
 static const char page_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\even_ai.c"; /* ROM 0x70b3a4 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenAI\\even_ai.c"; /* ROM 0x70b3a4 */
 static const char ui_event_fn[] = "EvenAI_ui_event_handler";    /* ROM 0x77712c */
 static const char init_msg[] = "UI_EVENT_TYPE_INIT";            /* ROM 0x77f324 */
 static const char init_short[] = "[even_ai.page]UI_EVENT_TYPE_INIT"; /* ROM 0x7543a4 */

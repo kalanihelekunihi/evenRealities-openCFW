@@ -14,7 +14,7 @@ static const char info_tag[] = "INFO";
 static const char module[] = "ATT";
 static const char hci_tag[] = "HCI";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\attc_main.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\attc_main.c";
 static const char function[] = "attcSendMtuReq";
 static const char message[] = "MTU req discarded";
 void audio_ble_attc_send_mtu_530f08(uint8_t *ccb)

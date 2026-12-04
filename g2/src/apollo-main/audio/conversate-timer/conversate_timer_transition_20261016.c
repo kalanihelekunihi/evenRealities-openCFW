@@ -51,7 +51,7 @@ uint32_t audio_conversate_timer_change_5b3718(uint32_t old_state,
 
 static const char module[] = "conversate.timer";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_timer_mgr.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_timer_mgr.c";
 static const char function[] = "conversate_timer_mgr_handle_state_transition";
 static const char missing[] = "No timer rule found for state transition: %s -> %s";
 static const char missing_short[] =

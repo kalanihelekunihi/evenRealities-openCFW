@@ -116,7 +116,7 @@ void INP_SetTerminalMode(const g2_input_msg_t *msg);
 
 static const char module_tag[] = "thread.input"; /* ROM 0x789ad0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_input.c"; /* ROM 0x7072d8 */
+    G2_STOCK_ROOT "\\platform\\threads\\thread_input.c"; /* ROM 0x7072d8 */
 static const char thread_name[] = "input"; /* ROM 0x78ebbc */
 static const char fn_thread_init[] = "INP_ThreadInit";             /* ROM 0x789ac0 */
 static const char fn_resource_init[] = "INP_ResourceInit";         /* ROM 0x784284 */

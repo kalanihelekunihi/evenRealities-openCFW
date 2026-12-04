@@ -15,7 +15,7 @@ extern void audio_conversate_report_5b02e4(uint32_t, uint32_t);
 
 static const char module[] = "conversate.timer";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_timer_mgr.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_timer_mgr.c";
 static const char function[] = "conversate_timer_process_select_timeout";
 static const char message[] = "Select timeout, switch to unselect";
 static const char short_message[] =

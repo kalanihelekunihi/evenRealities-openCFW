@@ -13,7 +13,7 @@ extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.ring";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ring\\profile_ring.c";
+static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ring\\profile_ring.c";
 static const char function[]="APP_BleRingHandlerInit";
 static const char short_text[]="[ble.ring]APP_BleRingHandlerInit";
 /* Stock 0x4C4810 (APP_BleRingHandlerInit) */

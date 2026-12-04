@@ -25,7 +25,7 @@ extern uint32_t audio_uart_page_event_code_450286(const void *);
 extern void audio_uart_lv_timer_resume_46453e(void *);
 
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\display\\lv_display.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\display\\lv_display.c";
 static const char function[] = "lv_display_create";
 static const char format[] = "Asserted at expression: %s (%s)";
 

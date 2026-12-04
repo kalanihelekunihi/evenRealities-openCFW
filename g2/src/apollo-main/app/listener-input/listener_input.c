@@ -8,7 +8,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern void audio_uart_frame_respond(void *,void *); /* native 0x49225a */
 extern uint32_t audio_uart_input_event(uint32_t,uint32_t,uint32_t); /* 0x4445a4 */
 static const char module[]="sync.module.framework";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 static const char fn[]="SlaveInputEventReplyListener";
 static const char length_text[]="Received input event command,length = %d";
 static const char length_short[]="[sync.module.framework]Received input event command,length = %d";

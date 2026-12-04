@@ -10,7 +10,7 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ring.policy";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\ring_service\\ring_connect_policy.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\ring_service\\ring_connect_policy.c";
 static const char function[]="RING_ConnectPolicyNotifyConnectSuccessSoon";
 static const char message[]="[RingPolicy] schedule connect success notify in %ums";
 static const char compact[]="[ring.policy][RingPolicy] schedule connect success notify in %ums";

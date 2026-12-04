@@ -40,7 +40,7 @@ uint32_t audio_uart_lv_render_task_queue_484476(void *descriptor, void *task,
     }
     if (busy == 0u) {
         if (t[0x58u] == 0u) {
-            lv_log_add(2u, "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c" /* stock 0x6e859c */, 0x9fu,
+            lv_log_add(2u, G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c" /* stock 0x6e859c */, 0x9fu,
                                 "lv_draw_finalize_task_creation" /* stock 0x760a90 */,
                                 g2_draw_task_not_taken /* stock 0x73f4d0 */);
             *(uint32_t *)(void *)(t + 0x50u) = 3u;

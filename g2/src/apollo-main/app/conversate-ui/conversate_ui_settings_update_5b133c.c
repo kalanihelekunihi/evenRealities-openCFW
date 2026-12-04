@@ -16,7 +16,7 @@ uint8_t audio_conversate_ui_settings_extension_20071369[0x94];
 
 static const char module[] = "conversate.ui";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_ui.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui.c";
 static const char function[] = "conversate_ui_settings_update";
 static const char message[] =
     "ai_cue_display:%d, transcribe_display:%d, tag_display_height:%d, auto_pop_en:%d, cue_duration:%d";

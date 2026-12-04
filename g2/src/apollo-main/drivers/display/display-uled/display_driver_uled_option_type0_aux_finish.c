@@ -16,7 +16,7 @@ uint32_t display_driver_uled_type0_aux_finish_5936a4(void) {
     if (status != 0u) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"driver.jbd4010" /* stock 0x785c90 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+                G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
                 "am_devices_jbd4010_status_check_and_recovery" /* stock 0x733734 */,G2_FW_SINCE(2, 2, 7, 14, 0x33au, 0x332u),
                 "jdb4010 status is abnormal, recovery" /* stock 0x74995c */);
         if ((g2_flashdb_candidate_flags() & 1u) ||
@@ -29,7 +29,7 @@ uint32_t display_driver_uled_type0_aux_finish_5936a4(void) {
     } else {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(4u,"driver.jbd4010" /* stock 0x785c90 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+                G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
                 "am_devices_jbd4010_status_check_and_recovery" /* stock 0x733734 */,G2_FW_SINCE(2, 2, 7, 14, 0x33eu, 0x336u),
                 "jdb4010 status is normal" /* stock 0x76b1f0 */);
         if ((g2_flashdb_candidate_flags() & 1u) ||

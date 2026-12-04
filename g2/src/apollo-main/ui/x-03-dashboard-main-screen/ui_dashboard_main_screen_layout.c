@@ -57,7 +57,7 @@ void dashboard_main_screen_reset_4e7712(void);
 
 static const char module_tag[] = "dashborad.ui"; /* ROM 0x789d20 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_DashBaord_Main_Screen.c"; /* ROM 0x6e1d2c */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_DashBaord_Main_Screen.c"; /* ROM 0x6e1d2c */
 static const char fn_apply_geo[] = "dashboard_layout_apply_geo"; /* ROM 0x773dd4 */
 static const char geo_text[] =
     "apply geo: base_pos=%d widget_count=%u has_widget=%d watchface_x=%d widget_col_x=%d"; /* ROM 0x6ea8b8 */

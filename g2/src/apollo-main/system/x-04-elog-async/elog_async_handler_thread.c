@@ -42,7 +42,7 @@ extern void menu_configure_value_save_to_flash_460580(void);
 
 static const char module_tag[] = "elog.async"; /* ROM 0x78a994 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\EasyLogger-master\\easylogger\\src\\elog_async_api.c"; /* ROM 0x6da73c */
+    G2_STOCK_ROOT "\\third_party\\EasyLogger-master\\easylogger\\src\\elog_async_api.c"; /* ROM 0x6da73c */
 static const char thread_fn[] = "elog_async_handler_thread_handler"; /* ROM 0x7542cc */
 static const char thread_start[] = "elog_async_handler_thread_handler start\n"; /* ROM 0x73ea54 */
 static const char kv_write[] = "KV_WRITE_EVENT_FLAG"; /* ROM 0x77f2fc */

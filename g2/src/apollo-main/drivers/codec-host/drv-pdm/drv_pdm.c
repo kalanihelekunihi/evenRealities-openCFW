@@ -95,7 +95,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 static uint8_t pdm_pcm_block[PDM_PCM_BLOCK_BYTES] __attribute__((aligned(4)));
 
 static const char module_tag[] = "drv.audio.pdm"; /* ROM 0x785d10 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\pdm\\drv_pdm.c"; /* ROM 0x714968 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\pdm\\drv_pdm.c"; /* ROM 0x714968 */
 static const char init_fn[] = "DRV_PdmInit";     /* ROM 0x78a904 */
 static const char deinit_fn[] = "DRV_PdmDeinit"; /* ROM 0x785d20 */
 static const char already_init[] = "pdm already init."; /* ROM 0x77f130 */

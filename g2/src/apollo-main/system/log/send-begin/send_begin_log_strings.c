@@ -2,7 +2,7 @@
  * _*DataCmd_Listener bodies at 0x45daa0, 0x45d7e4, 0x45dd68, 0x45d554. */
 const char audio_uart_begin0_module[]="sync.module.framework";
 const char audio_uart_begin0_source[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+    G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 extern const char audio_uart_begin1_module[sizeof(audio_uart_begin0_module)]
     __attribute__((alias("audio_uart_begin0_module")));
 extern const char audio_uart_begin3_module[sizeof(audio_uart_begin0_module)]

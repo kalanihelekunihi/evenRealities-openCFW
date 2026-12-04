@@ -9,7 +9,7 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "conversate.timer";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_timer_mgr.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_timer_mgr.c";
 static const char function[] = "conversate_deadline_timer_start";
 static const char message[] = "%s timer start";
 static const char short_message[] = "[conversate.timer]%s timer start";

@@ -11,7 +11,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "redirect";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\product\\s200\\app\\config\\redirect.c";
+    G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c";
 static const char function[] = "redirect_init";
 static const char failure[] = "Failed to create redirect mutex for IAR.";
 static const char success[] = "redirect init with mutex protection.";

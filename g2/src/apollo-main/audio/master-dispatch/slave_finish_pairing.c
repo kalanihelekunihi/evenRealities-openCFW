@@ -23,7 +23,7 @@ static const char not_persisted_msg[] =
     "appSecPairCmpl: bond NOT persisted to NVM - bonding rolled back"; /* ROM 0x710af4 */
 static const char function_name[] = "appSecPairCmpl"; /* ROM 0x78d56c */
 static const char source_path[] =                      /* ROM 0x6e10b0 */
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c";
 
 static void log_not_persisted(void)
 {

@@ -71,7 +71,7 @@ extern void audio_uart_lv_scroll_to_y_44ea04(void *obj, int32_t y, uint32_t anim
 
 static const char module_tag[] = "even_ai.ui"; /* ROM 0x78c824 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\ui_even_ai.c"; /* ROM 0x710f64 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenAI\\ui_even_ai.c"; /* ROM 0x710f64 */
 static const char deinit_fn[] = "even_ai_deinit_text_stream_service"; /* ROM 0x75c2e8 */
 static const char deinit_msg[] = "Even AI text stream service destroyed"; /* ROM 0x75075c */
 static const char deinit_short[] =

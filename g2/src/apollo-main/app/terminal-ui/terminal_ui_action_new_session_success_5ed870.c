@@ -13,7 +13,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "terminal.ui";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_session_list_ui.c";
+    G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_session_list_ui.c";
 static const char function[] = "terminal_ui_action_new_session_result_success";
 static const char message[] = "new session allowed, waiting first prompt";
 static const char short_message[] =

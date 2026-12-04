@@ -20,7 +20,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="terminal.ui";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_ui.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_ui.c";
 static const char function[]="terminal_ui_action_input_confirm";
 static const char message[]="input confirmed, entering agent processing";
 static const char short_message[]="[terminal.ui]input confirmed, entering agent processing";

@@ -109,7 +109,7 @@ uint32_t mx25u25643g_mspi_init_46fb0c(uint32_t module, const void *devcfg, void 
 
 static const char module_tag[] = "drv.norflash"; /* ROM 0x785cd0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\flash\\drv_mx25u25643g.c"; /* ROM 0x70258c */
+    G2_STOCK_ROOT "\\driver\\flash\\drv_mx25u25643g.c"; /* ROM 0x70258c */
 static const char init_fn[] = "am_devices_norflash_qspi_init"; /* ROM 0x75f930 */
 static const char power_fail[] = "Error - Failed to power on MSPI.\n"; /* ROM 0x753e4c */
 static const char power_fail_short[] = "[drv.norflash]Error - Failed to power on MSPI.\n"; /* ROM 0x733884 */

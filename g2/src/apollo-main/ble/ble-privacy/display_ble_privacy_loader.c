@@ -11,7 +11,7 @@ extern uint32_t audio_ble_privacy_rewrite_record(uint8_t *); /* 0x479b74 */
 extern void audio_dump_hex(const char *,uint32_t,const uint8_t *,uint32_t);
 static const uint8_t zero_irk[16]={0}; /* ROM 0x784fa0 */
 static const char module[]="ble.smpdb";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
+static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function[]="_CopyRecListFromNvmToRam";
 static const char start[]="_CopyRecListFromNvmToRam: Starting to load records from Flash";
 static const char start_short[]="[ble.smpdb]_CopyRecListFromNvmToRam: Starting to load records from Flash";

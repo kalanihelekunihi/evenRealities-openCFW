@@ -130,7 +130,7 @@ void evenhub_unbind_event_container_494484(evenhub_manager_t *mgr);
 
 static const char evenhub_ui_tag[] = "evenhub.ui"; /* ROM 0x78aa24 */
 static const char evenhub_ui_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\evenhub_ui.c"; /* ROM 0x702a54 */
+    G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_ui.c"; /* ROM 0x702a54 */
 
 static const char create_fn[] = "evenhub_create_container_node"; /* ROM 0x75ff90 */
 static const char create_invalid[] = "evenhub_create_container_node: invalid parameters"; /* ROM 0x729794 */

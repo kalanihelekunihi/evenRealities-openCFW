@@ -15,7 +15,7 @@ extern uint32_t audio_uart_lv_obj_event_451670(void *, uint32_t, void *);
 extern uint32_t audio_uart_lv_render_task_queue_484476(void *, void *, uint32_t);
 
 static const char source_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw_mask.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw_mask.c";
 static const char function_name[] = "lv_draw_mask_rect";
 static const char no_alpha[] = "Only layers with alpha channel can be masked";
 static const char alloc_assert[] = "t->draw_dsc != NULL";

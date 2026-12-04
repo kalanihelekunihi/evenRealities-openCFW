@@ -125,7 +125,7 @@ static const char s_info[] = "INFO"; /* ROM 0x78cb54 */
 static const char s_warn[] = "WARN"; /* ROM 0x78cb5c */
 static const char s_module[] = "app_slave"; /* ROM 0x78a2ec */
 static const char s_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c"; /* ROM 0x6da160 */
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c"; /* ROM 0x6da160 */
 static const char s_resolved[] = "appSlaveResolvedAddrInd"; /* ROM 0x7754f4 */
 static const char s_not_in_progress[] =
     "appSlaveResolvedAddrInd: Address resolution not in progress, ignoring result"; /* ROM 0x6eb8f8 */

@@ -222,7 +222,7 @@ void calendar_forward_ui_event_4eeadc(uint32_t code, const g2_lv_event_t *event)
 
 static const char cal_module_tag[] = "dashborad.calendar"; /* ROM 0x7846f8 (sic) */
 static const char cal_source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\screens\\ui_calendar_page.c"; /* ROM 0x6ea7bc */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\screens\\ui_calendar_page.c"; /* ROM 0x6ea7bc */
 static const char fn_scroll_by[] = "calendar_ext_scroll_by"; /* ROM 0x77d114 */
 static const char scroll_msg[] = "calendar_ext_scroll_by: from=%d to=%d, speed=%d, offset=%d"; /* ROM 0x71a6b0 */
 static const char scroll_msg_short[] =

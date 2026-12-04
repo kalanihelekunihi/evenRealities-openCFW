@@ -101,7 +101,7 @@ extern uint32_t Thread_MsgPbNotifyByBle(uint8_t type, uint8_t command, const voi
                                         uint16_t length);                       /* 0x475c1a */
 
 static const char module_tag[] = "pb.teleprompt"; /* ROM 0x787f10 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_teleprompt\\pb_service_teleprompt.c"; /* ROM 0x6d9634 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_teleprompt\\pb_service_teleprompt.c"; /* ROM 0x6d9634 */
 static const char none_text[] = "(none)"; /* ROM 0x78df74 */
 
 static const char fn_rx[] = "APP_PbRxTelepromptFrameDataProcess"; /* ROM 0x757e90 */

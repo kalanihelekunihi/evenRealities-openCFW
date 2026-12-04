@@ -12,7 +12,7 @@ extern void * volatile audio_uart_font_flash_mutex; /* RAM0x20074548 */
 extern uint8_t audio_uart_font_flash_sleep; /* RAM0x20074fb9 */
 extern uint8_t audio_uart_font_flash_mode; /* RAM0x20074fb8 */
 static const char module[]="drv.norflash"; /* ROM0x785cd0 */
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\driver\\flash\\drv_mx25u25643g.c"; /* ROM0x70258c */
+static const char source[]=G2_STOCK_ROOT "\\driver\\flash\\drv_mx25u25643g.c"; /* ROM0x70258c */
 static const char lock_fn[]="mspi_flash_mutex_lock"; /* ROM0x776ea4 */
 static const char unlock_fn[]="mspi_flash_mutex_unlock"; /* ROM0x776ebc */
 static const char lock_error[]="[mspi_flash_mutex_id] lock timeout"; /* ROM0x753e28 */

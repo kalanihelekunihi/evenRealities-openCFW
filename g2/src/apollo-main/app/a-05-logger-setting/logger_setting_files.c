@@ -45,7 +45,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "logger.setting"; /* ROM 0x786220 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\logger\\logger_setting.c"; /* ROM 0x7034f4 */
+    G2_STOCK_ROOT "\\app\\gui\\logger\\logger_setting.c"; /* ROM 0x7034f4 */
 static const char fn_delete[] = "delete_all_files_in_dir"; /* ROM 0x777dbc */
 static const char fn_scan[] = "scan_log_files";            /* ROM 0x786230 */
 static const char mode_read[] = "r";                       /* ROM 0x45904c */

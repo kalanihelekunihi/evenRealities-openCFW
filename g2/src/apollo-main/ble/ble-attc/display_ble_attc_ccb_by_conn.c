@@ -10,7 +10,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern void audio_ble_wsf_trace(const char *,const char *,...);
 static void ccb_log(uint8_t level,uint32_t line,const char *message,uint8_t connection,uint8_t slot) {
     static const char module[]="ATT";
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\attc_main.c";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\attc_main.c";
     static const char name[]="attcCcbByConnId";
     if((audio_log_flags()&2u)!=0u) {
         if(line==0x2f9u)audio_log_extended(level,module,source,name,line,message,connection);

@@ -13,7 +13,7 @@ static const char info_tag[] = "INFO";
 static const char module[] = "ATT";
 static const char hci_tag[] = "HCI";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c";
 static const char function[] = "attsCsfActClientState";
 static const char change_message[] = "ConnId %d change aware state is %d";
 static const char sync_message[] = "ConnId %d out of sync, PDU with opcode 0x%02x ignored!";

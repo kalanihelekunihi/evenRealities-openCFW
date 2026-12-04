@@ -15,7 +15,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="terminal.ui";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal_session_list_ui.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_session_list_ui.c";
 static const char function[]="terminal_ui_action_session_list_update";
 static const char deferred[]="session list update deferred while loading: selected=%d clear=%d keep=%d";
 static const char deferred_short[]="[terminal.ui]session list update deferred while loading: selected=%d clear=%d keep=%d";

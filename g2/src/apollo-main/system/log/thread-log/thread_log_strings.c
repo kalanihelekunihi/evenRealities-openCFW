@@ -1,7 +1,7 @@
 /* UART service thread log operands from the native literal pool. */
 const char g2_uart_log_module[] = "sync.module.uart";
 const char g2_uart_log_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\uart_sync.c";
+    G2_STOCK_ROOT "\\framework\\sync\\uart_sync.c";
 const char g2_uart_log_function[] = "uart_thread_handler";
 const char g2_uart_mutex_error[] = "Failed to create uart sender mutex";
 const char g2_uart_mutex_error_short[] =

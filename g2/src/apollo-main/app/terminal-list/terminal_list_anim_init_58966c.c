@@ -10,7 +10,7 @@ extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...)
 
 static const char module[] = "list_anim";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\list_anim.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\list_anim.c";
 static const char function[] = "list_anim_init";
 static const char message[] = "List animation manager initialized";
 static const char short_message[] =

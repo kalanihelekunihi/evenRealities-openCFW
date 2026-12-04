@@ -18,7 +18,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char s_module[] = "ble.comm"; /* ROM 0x789ff8 */
-static const char s_path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble.c"; /* ROM 0x711d94 */
+static const char s_path[] = G2_STOCK_ROOT "\\platform\\ble\\app_ble.c"; /* ROM 0x711d94 */
 static const char s_phone_type_set[] = "APP_BleConnectPhoneTypeSet"; /* ROM 0x768bfc */
 static const char s_phone_type_msg[] = "APP_BleConnectPhoneTypeSet phoneType = %s"; /* ROM 0x73ba60 */
 static const char s_phone_type_short[] = "[ble.comm]APP_BleConnectPhoneTypeSet phoneType = %s"; /* ROM 0x726464 */

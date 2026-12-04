@@ -56,7 +56,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "clog.port"; /* ROM 0x78a64c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\compress_log\\port\\compress_log_port.c"; /* ROM 0x6dfcd4 */
+    G2_STOCK_ROOT "\\platform\\service\\compress_log\\port\\compress_log_port.c"; /* ROM 0x6dfcd4 */
 static const char path_format[] = "/log/compress_log_%d.bin";    /* ROM 0x76a134 */
 static const char manager_path[] = "/log/compress_manager.bin";  /* ROM 0x76a150 */
 static const char version_format[] = "Software_Version: %s\n";  /* ROM 0x775aac */

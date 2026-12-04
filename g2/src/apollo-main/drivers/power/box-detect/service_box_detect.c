@@ -64,7 +64,7 @@ void BoxDetect_SyncForceOutBox_4ac672(uint8_t force_out);
 
 static const char module_tag[] = "box.detect"; /* ROM 0x78be64 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\box_detect\\service_box_detect.c"; /* ROM 0x6e4b68 */
+    G2_STOCK_ROOT "\\platform\\service\\box_detect\\service_box_detect.c"; /* ROM 0x6e4b68 */
 static const char fn_clear_force[] = "_BoxDetect_ClearForceOutBoxOnRealOut"; /* ROM 0x74d91c */
 static const char fn_msg[] = "DEV_BoxDetectMsgProcess"; /* ROM 0x77b434 */
 static const char fn_sync[] = "BoxDetect_SyncForceOutBox"; /* ROM 0x770c9c */

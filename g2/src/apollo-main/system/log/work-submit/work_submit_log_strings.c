@@ -1,7 +1,7 @@
 /* Native thread-pool submit_work 0x491184 ROM diagnostics. */
 const char audio_uart_work_module[]="thread_pool";
 const char audio_uart_work_source[]=
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\thread_pool.c";
+    G2_STOCK_ROOT "\\framework\\sync\\thread_pool.c";
 const char audio_uart_work_function[]="submit_work";
 const char audio_uart_work_e_unready[]="submit_work: thread pool not initialized";
 const char audio_uart_work_c_unready[]="[thread_pool]submit_work: thread pool not initialized";

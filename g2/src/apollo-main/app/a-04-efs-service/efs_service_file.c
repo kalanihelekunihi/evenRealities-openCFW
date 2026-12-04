@@ -42,7 +42,7 @@ extern uint8_t g2_efs_crc_buffer[EFS_CRC_CHUNK];                 /* RAM 0x2035be
 
 static const char module_tag[] = "efs.service";                  /* ROM 0x78a94c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\efs_service\\efs_service.c"; /* ROM 0x6e772c */
+    G2_STOCK_ROOT "\\platform\\protocols\\efs_service\\efs_service.c"; /* ROM 0x6e772c */
 static const char reply_fn[] = "_evenEfsReplyToAPP";             /* ROM 0x77f1bc */
 static const char crc_fn[] = "_fileCaculateCRC";                 /* ROM 0x77f1d0 */
 static const char tp_prefix[] = "/log/tp/tp_";                   /* ROM 0x78a940 */

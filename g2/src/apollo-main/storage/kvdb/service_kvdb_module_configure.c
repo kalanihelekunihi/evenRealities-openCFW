@@ -52,7 +52,7 @@ extern void menu_page_mutex_unlock_4601ea(void);
 
 static const char module_tag[] = "kv.module_cfg"; /* ROM 0x788aa0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_module_configure.c"; /* ROM 0x6de674 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_module_configure.c"; /* ROM 0x6de674 */
 
 static const char key_language[] = "kvSystemLanguage"; /* ROM 0x783348 */
 static const char language_fn[] = "_kvdbUpdataLanguage"; /* ROM 0x783334 */

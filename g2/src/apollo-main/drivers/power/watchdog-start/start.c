@@ -15,7 +15,7 @@ extern void audio_log_simple(uint32_t mask, const char *format,
 
 static const char module[] = "thread.audio";
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_audio.c";
+    G2_STOCK_ROOT "\\platform\\threads\\thread_audio.c";
 static const char function[] = "AUD_CodecAudioCheckTimerStart";
 static const char failure[] = "codec audio check timer start failed";
 static const char simple_failure[] =

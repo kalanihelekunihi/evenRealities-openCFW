@@ -8,7 +8,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern void *audio_uart_font_create(const char *,uint8_t,uint32_t,uint8_t); /* 0x4b1c9c */
 extern void audio_uart_font_delete(void *); /* 0x4b1ef6 */
 static const char audio_uart_ring_module[]="font_manager"; /* ROM0x00787a50 */
-static const char audio_uart_ring_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\common\\lvgl_font_manager.c"; /* ROM0x006fb45c */
+static const char audio_uart_ring_source[]=G2_STOCK_ROOT "\\app\\gui\\common\\lvgl_font_manager.c"; /* ROM0x006fb45c */
 static const char audio_uart_ring_ctor_fn[]="font_manager_create_chain"; /* ROM0x0076df8c */
 static const char audio_uart_ring_element_fn[]="create_single_font"; /* ROM0x007811c4 */
 static const char audio_uart_ring_add_fn[]="add_font_to_manager"; /* ROM0x007811ec, DAT_0046d5f8 */

@@ -18,7 +18,7 @@ static uint32_t get32(const uint8_t *p) {
 static void missing_owner_warning(void) {
     static const char module[] = "page.mgr";
     static const char path[] =
-        "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\page_manager\\page_manager.c";
+        G2_STOCK_ROOT "\\framework\\page_manager\\page_manager.c";
     static const char function[] = "page_anim_ready_cb";
     static const char message[] =
         "Cannot get manager pointer in animation complete callback";

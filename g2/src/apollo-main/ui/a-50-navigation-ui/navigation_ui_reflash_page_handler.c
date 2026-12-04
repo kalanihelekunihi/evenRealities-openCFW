@@ -327,7 +327,7 @@ static const char msg_update_compass_value[] = "navigation_ui_reflash_page_handl
 static const char msg_update_compass_value_s[] = "[navigation.ui]navigation_ui_reflash_page_handler: update compass value: %d"; /* ROM 0x6f4b5c */
 static const char msg_update_rotated_img[] = "navigation_ui_reflash_page_handler: update rotated img"; /* ROM 0x7207c0 */
 static const char msg_update_rotated_img_s[] = "[navigation.ui]navigation_ui_reflash_page_handler: update rotated img"; /* ROM 0x6fb96c */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
 
 /* Stock log macro expansion: full record when flag bit 1 is set, compressed
  * record (the "[navigation.ui]" twin, `name##_s`) when bit 0 or bit 2 is set. */

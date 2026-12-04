@@ -19,7 +19,7 @@ extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.master";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_central.c";
+static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
 static const char function[]="APP_MasterHanderInit";
 static const char connected[]="APP_MasterHanderInit: ring owner side, ringMac is set, start try connect ring after 15 seconds";
 static const char connected_short[]="[ble.master]APP_MasterHanderInit: ring owner side, ringMac is set, start try connect ring after 15 seconds";

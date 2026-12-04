@@ -26,7 +26,7 @@ extern uint32_t audio_log_simple(uint32_t,const char *,const char *,...);
 static uint32_t mspi_init_failed(uint32_t line,uint32_t detail,uint32_t short_detail) {
     if ((g2_flashdb_candidate_flags()&2u)!=0u)
         g2_flashdb_candidate_log(1u,"driver.uled_common" /* stock 0x77f0a4 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
+            G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
             "am_devices_mspi_init" /* stock 0x776e74 */,line,
             (const char *)(uintptr_t)detail);
     if ((g2_flashdb_candidate_flags()&1u)!=0u ||

@@ -37,7 +37,7 @@ uint32_t display_driver_uled_type0_frame_lower_592dea(uint32_t ignored0,
     if (result!=0u) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"driver.jbd4010" /* stock 0x785c90 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
+                G2_STOCK_ROOT "\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
                 "am_devices_jbd4010_QSPI_PartialReflash_async" /* stock 0x733704 */,0x217u,
                 "\r\nam_devices_mspi_jbd4010_QSPI_PartialReflash fail\r\n" /* stock 0x71e300 */);
         if ((g2_flashdb_candidate_flags() & 1u) ||

@@ -70,7 +70,7 @@ extern void quicklist_page_delete_4fb1a4(void *page, uint8_t stop_timer);
 
 static const char module_tag[] = "quicklist.page"; /* ROM 0x789e40 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\quicklist\\ui_quicklist_page.c"; /* ROM 0x6f7538 */
+    G2_STOCK_ROOT "\\app\\gui\\quicklist\\ui_quicklist_page.c"; /* ROM 0x6f7538 */
 
 static const char fn_ready[] = "scroll_container_anim_ready_cb"; /* ROM 0x767990 */
 static const char no_focus[] = "No focused item to toggle, border_state: %d, focus_item: %d"; /* ROM 0x71ad7c */

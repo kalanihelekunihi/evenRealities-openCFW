@@ -17,7 +17,7 @@ void *audio_als_callback_context_47394c(void)
 extern uint32_t audio_settings_notify_device_status(void);
 
 static const char module[] = "sensor_als";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\sensor\\als\\als.c";
+static const char path[] = G2_STOCK_ROOT "\\driver\\sensor\\als\\als.c";
 static const char function[] = "ALSSyncHandler";
 static const char received[] = "ALSSyncHandler, recv brightness_level:%d, notify_app:%d";
 static const char received_short[] = "[sensor_als]ALSSyncHandler, recv brightness_level:%d, notify_app:%d";

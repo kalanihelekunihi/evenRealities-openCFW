@@ -32,7 +32,7 @@ extern uint32_t compress_log_output(uint32_t mask, const char *message,
 
 static const char module[] = "onboarding.data_mgr"; /* ROM 0x781570 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\onboarding_data_manager.c"; /* ROM 0x6e8ecc */
+    G2_STOCK_ROOT "\\app\\gui\\onboarding\\onboarding_data_manager.c"; /* ROM 0x6e8ecc */
 static const char save_function[] = "OnboardingFlagSaveToFlash";        /* ROM 0x76e964 */
 static const char save_message[] = "OnboardingFlagSaveToFlash";         /* ROM 0x76e980 */
 static const char save_short[] = "[onboarding.data_mgr]OnboardingFlagSaveToFlash"; /* ROM 0x7361c4 */

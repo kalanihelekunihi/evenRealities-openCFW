@@ -138,7 +138,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "dashboard.ext"; /* ROM 0x785900 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_ext.c"; /* ROM 0x6f9914 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_ext.c"; /* ROM 0x6f9914 */
 static const char tx_fn[] = "dashboard_ext_pb_tx_dispatch";              /* ROM 0x75f0b0 */
 static const char info_fn[] = "handle_request_pb_file_info";             /* ROM 0x76aa48 */
 static const char upgrade_fn[] = "handle_request_upgrade_pb_file";       /* ROM 0x75f0d0 */

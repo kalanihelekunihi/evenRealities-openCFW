@@ -136,7 +136,7 @@ extern uint32_t layout4_cfg_valid_5bafc4(const g2_layout4_cfg_t *cfg);
 
 static const char module_tag[] = "dashboard.wf.l4"; /* ROM 0x7859a0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard_watchface_layout4.c"; /* ROM 0x6e73e4 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard_watchface_layout4.c"; /* ROM 0x6e73e4 */
 static const char create_fn[] = "layout4_create"; /* ROM 0x7859c0 */
 static const char parent_null[] = "layout4 create: parent NULL"; /* ROM 0x76abec */
 static const char parent_null_short[] = "[dashboard.wf.l4]layout4 create: parent NULL"; /* ROM 0x732ec4 */

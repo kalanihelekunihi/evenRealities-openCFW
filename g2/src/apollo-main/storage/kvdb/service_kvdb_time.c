@@ -13,7 +13,7 @@ g2_kvdb_time_t g2_kvdb_time_record = { 1u, { 0u, 0u, 0u }, 0x68372d2bu, 32, 0u, 
 static const char key[] = "kvTime"; /* ROM 0x78e5cc */
 static const char module_tag[] = "kv.tz"; /* ROM 0x78e5d4 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_time.c"; /* ROM 0x6e9de4 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_time.c"; /* ROM 0x6e9de4 */
 static const char update_fn[] = "_kvdbUpdataTime"; /* ROM 0x788b50 */
 static const char version_msg[] = "version %d(%d)"; /* ROM 0x788b60 */
 static const char version_msg_short[] = "[kv.tz]version %d(%d)"; /* ROM 0x77ba34 */

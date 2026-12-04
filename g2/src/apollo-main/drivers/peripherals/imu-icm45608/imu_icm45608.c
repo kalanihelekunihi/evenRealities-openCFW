@@ -61,7 +61,7 @@ extern int32_t file_close(void *file);                                         /
 extern uint32_t file_write(const void *buf, uint32_t size, uint32_t count, void *file); /* 0x474682 */
 
 static const char imu_module[] = "sensor_imu"; /* ROM 0x78ab44 */
-static const char imu_path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\sensor\\imu\\imu_icm45608.c"; /* ROM 0x6fade4 */
+static const char imu_path[] = G2_STOCK_ROOT "\\driver\\sensor\\imu\\imu_icm45608.c"; /* ROM 0x6fade4 */
 static const char imu_error_text[] = "IMU Error: At %s (line %d)"; /* ROM 0x76be14 */
 static const char imu_error_short[] = "[sensor_imu]IMU Error: At %s (line %d)"; /* ROM 0x74a514 */
 

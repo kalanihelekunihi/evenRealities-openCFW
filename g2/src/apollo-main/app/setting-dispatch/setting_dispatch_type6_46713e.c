@@ -5,7 +5,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern void audio_silent_mode_set_from_app_46921c(uint32_t);
 static const char module[]="setting";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\setting\\setting.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\setting\\setting.c";
 static const char function[]="setting_handle_silent_mode_setting";
 static const char message[]="[Setting] Handle silent mode from APP: %s";
 static const char short_message[]="[setting][Setting] Handle silent mode from APP: %s";

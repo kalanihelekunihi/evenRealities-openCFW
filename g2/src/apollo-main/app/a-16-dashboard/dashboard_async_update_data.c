@@ -109,7 +109,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "dashboard"; /* ROM 0x78a6b8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard.c"; /* ROM 0x701624 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard.c"; /* ROM 0x701624 */
 static const char fn[] = "dashboard_async_update_data"; /* ROM 0x76a8f8 */
 static const char off_news_v2[] = "\n\ndashboard_update_data_screen_off: news_protocol_v2\n\n"; /* ROM 0x71d420 */
 static const char off_news_v2_short[] =

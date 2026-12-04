@@ -46,7 +46,7 @@ extern void fw_event_loop_push_delayed(void (*callback)(void), uint32_t argument
 
 static const char tag[] = "ux.setting"; /* ROM 0x78c8fc */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\ux\\ux_settings\\ux_settings.c"; /* ROM 0x6ff674 */
+    G2_STOCK_ROOT "\\app\\ux\\ux_settings\\ux_settings.c"; /* ROM 0x6ff674 */
 static const char function[] = "UX_LocalSettingsSyncHandler"; /* ROM 0x774720 */
 static const char msg_production[] = "In production test mode, skip time sync"; /* ROM 0x751404 */
 static const char cmp_production[] =

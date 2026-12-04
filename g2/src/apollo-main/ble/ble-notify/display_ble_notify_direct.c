@@ -8,7 +8,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,...);
 uint32_t audio_ble_notify_direct_475aa6(uint8_t type,uint8_t command,const void *payload,uint16_t length)
 {
     static const char module[]="ble.msgtx";
-    static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_msgtx.c";
+    static const char source[]=G2_STOCK_ROOT "\\platform\\threads\\thread_ble_msgtx.c";
     static const char function[]="Thread_MsgPbNotifyDirectByBle";
     static const char message[]="OTA is going, pb notify direct failed";
     static const char compact[]="[ble.msgtx]OTA is going, pb notify direct failed";

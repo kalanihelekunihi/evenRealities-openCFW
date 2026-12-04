@@ -11,7 +11,7 @@ extern uint32_t audio_hub_semantic_motion_period_4a4ec0(uint32_t, uint32_t);
 extern uint32_t audio_hub_imu_accel_config_4a52a2(uint32_t);
 
 static const char module[] = "sensor_hub";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\sensor_hub\\sensor_hub.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\sensor_hub\\sensor_hub.c";
 static const char function[] = "HUB_ParameterConfig";
 static const char denied[] = "IMU open role type is left, cannot config";
 static const char denied_short[] = "[sensor_hub]IMU open role type is left, cannot config";

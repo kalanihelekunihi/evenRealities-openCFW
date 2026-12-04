@@ -45,7 +45,7 @@ extern int32_t isdigit_5137b8(int32_t c);
 
 static const char module_tag[] = "nv.sysDt"; /* ROM 0x78c02c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\NV\\service_nvdb_sys_dt.c"; /* ROM 0x6e4fe0 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\NV\\service_nvdb_sys_dt.c"; /* ROM 0x6e4fe0 */
 static const char key_sys_dt[] = "nvSysDt"; /* ROM 0x78e63c */
 static const char update_fn[] = "_nvdbUpdataSysDt"; /* ROM 0x783488 */
 static const char write_fn[] = "SVC_NvdbWriteSysData"; /* ROM 0x77bb6c */

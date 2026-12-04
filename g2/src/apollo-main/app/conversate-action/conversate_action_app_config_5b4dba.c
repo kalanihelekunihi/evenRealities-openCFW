@@ -11,7 +11,7 @@ extern void audio_conversate_report_5b02e4(uint32_t, uint32_t);
 
 static const char module[] = "conversate";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_pb_msg_handler.c";
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_pb_msg_handler.c";
 static const char function[] = "conversate_action_app_config";
 static const char null_message[] = "pData is NULL";
 static const char null_short[] = "[conversate]pData is NULL";

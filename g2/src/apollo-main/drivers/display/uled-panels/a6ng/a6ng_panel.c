@@ -51,7 +51,7 @@ static const g2_uled_mspi_request_t status_write_template = {                   
 };
 
 static const char module_tag[] = "driver.a6n-g"; /* ROM 0x785c80 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c"; /* ROM 0x6ecca8 */
+static const char source_file[] = G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c"; /* ROM 0x6ecca8 */
 static const char reflash_fn[] = "am_devices_hongshi_QSPI_PartialReflash"; /* ROM 0x74977c */
 static const char null_handle[] = "Error - pMspiHandle is NULL\r\n"; /* ROM 0x75f7d0 */
 static const char null_handle_short[] = "[driver.a6n-g]Error - pMspiHandle is NULL\r\n"; /* ROM 0x73e424 */

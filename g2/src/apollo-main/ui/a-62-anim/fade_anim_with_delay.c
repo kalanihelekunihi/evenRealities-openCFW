@@ -30,7 +30,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "fade.anim"; /* ROM 0x78aa60 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\fade_anim.c"; /* ROM 0x70bf64 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\anim\\fade_anim.c"; /* ROM 0x70bf64 */
 static const char fn_name[] = "common_fade_in_animation_with_delay"; /* ROM 0x7548fc */
 static const char obj_invalid[] = "obj is not valid"; /* ROM 0x77f568 */
 static const char obj_invalid_c[] = "[fade.anim]obj is not valid"; /* ROM 0x76b960 */

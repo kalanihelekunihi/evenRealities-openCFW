@@ -12,7 +12,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "srv_universal_setting";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\service_universal_setting\\service_universal_setting.c";
+static const char path[] = G2_STOCK_ROOT "\\platform\\service\\service_universal_setting\\service_universal_setting.c";
 static const char function[] = "svc_universal_setting_sync_handler";
 static const char same[] = "universal_setting all values match, not send";
 static const char same_short[] = "[srv_universal_setting]universal_setting all values match, not send";

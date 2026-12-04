@@ -9,7 +9,7 @@ extern int32_t audio_uart_master_request_core_464772(uint32_t,const void *,uint3
                                                       uint32_t,uint32_t,uint32_t,uint32_t);
 
 static const char module[]="sync.module.api";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_interface_api.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\sync_interface_api.c";
 
 static void request_log(const char *function,uint32_t line,
                         const char *extended,const char *compact,

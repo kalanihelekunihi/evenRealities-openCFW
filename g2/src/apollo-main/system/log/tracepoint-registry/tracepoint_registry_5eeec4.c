@@ -12,7 +12,7 @@ extern uint32_t audio_tracepoint_handle_slave_file_list_5eeb98(const void *, uin
 extern uint32_t audio_ring_pb_tx_ble_475b14(uint32_t, uint32_t, const void *, uint32_t);
 
 static const char module[] = "tp.setting";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\tracepoint\\tracepoint_setting.c";
+static const char path[] = G2_STOCK_ROOT "\\app\\gui\\tracepoint\\tracepoint_setting.c";
 static const char function[] = "tracepoint_setting_common_data_handler";
 static const char event_message[] = "tracepoint handler event=%d len=%u role=%c";
 static const char event_short[] = "[tp.setting]tracepoint handler event=%d len=%u role=%c";

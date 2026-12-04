@@ -18,7 +18,7 @@ void *audio_file_heap_realloc(void *old_buffer, uint32_t bytes) {
     } else {
         g2_file_heap_error_log("get realloc semaphore failed.\r\n" /* stock 0x764730 */);
         g2_file_close_error("0" /* stock 0x474e40 */,
-                            "D:\\01_workspace\\s200_ap510b_iar_git\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */, 0x449u);
+                            G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */, 0x449u);
     }
     return result;
 }

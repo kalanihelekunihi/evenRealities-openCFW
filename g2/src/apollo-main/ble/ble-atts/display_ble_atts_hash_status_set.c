@@ -9,7 +9,7 @@ extern void audio_ble_wsf_trace(const char *,const char *,...);
 extern void attsCheckPendDbHashReadRsp(void);
 static const char info[]="INFO",error[]="ERR",warn[]="WARN";
 static const char att[]="ATT",hci[]="HCI";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_csf.c";
 static const char name[]="attsCsfSetHashUpdateStatus";
 static const char complete[]="Database hash calculation complete";
 static const char calculating[]="Calculating database hash";

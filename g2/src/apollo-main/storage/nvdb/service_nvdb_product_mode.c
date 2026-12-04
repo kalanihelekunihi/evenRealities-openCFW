@@ -14,7 +14,7 @@ extern volatile uint8_t g2_uart_product_mode_state[]; /* RAM 0x200038f0 */
 
 static const char module_tag[] = "nv.productMode"; /* ROM 0x788c10 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\NV\\service_nvdb_product_mode.c"; /* ROM 0x6e18dc */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\NV\\service_nvdb_product_mode.c"; /* ROM 0x6e18dc */
 static const char key_prod_mode[] = "nvProdMode"; /* ROM 0x78c008 */
 static const char update_fn[] = "_nvdbUpdataProdMd"; /* ROM 0x783460 */
 static const char set_fn[] = "set_product_mode"; /* ROM 0x783474 */

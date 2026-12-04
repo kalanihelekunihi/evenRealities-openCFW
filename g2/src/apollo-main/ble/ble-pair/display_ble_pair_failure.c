@@ -12,7 +12,7 @@ extern uint8_t audio_ble_pair_failure_clear(uint8_t); /* AppDbClearRecordByConnI
 extern void audio_ble_pair_failure_clear(uint8_t); /* 0x47c8cc */
 #endif
 static const char module[]="ble.smpdb";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
+static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function[]="AppDbHandlePairingFailure";
 #define LOG(level,line,mask,plain,compact,...) do { \
  if(audio_log_flags()&2u)audio_log_extended(level,module,path,function,line,plain,##__VA_ARGS__); \

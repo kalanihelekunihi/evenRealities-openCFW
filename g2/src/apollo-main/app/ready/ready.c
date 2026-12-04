@@ -25,7 +25,7 @@ extern uint32_t audio_uart_listener_slave3(void *,const void *,uint32_t,uint32_t
 
 static const char module[]="sync.module.framework";
 static const char source_file[]=
- "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c";
+ G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c";
 static const char function_name[]="SyncModuleInit";
 static const char queue_name[]="sync_data_queue"; /* ROM0x7895a0 */
 static const char m_start[]="Sync module start up as Master";

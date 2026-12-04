@@ -30,7 +30,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module_tag[] = "product_common"; /* ROM 0x787f80 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\product_test\\product_common.c"; /* ROM 0x6f5360 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\product_test\\product_common.c"; /* ROM 0x6f5360 */
 static const char fn_name[] = "checkFontCrc16"; /* ROM 0x787f70 */
 static const char bad_base[] = "font crc: invalid base addr 0x%08x"; /* ROM 0x7580f4 */
 static const char bad_base_short[] = "[product_common]font crc: invalid base addr 0x%08x"; /* ROM 0x72be60 */

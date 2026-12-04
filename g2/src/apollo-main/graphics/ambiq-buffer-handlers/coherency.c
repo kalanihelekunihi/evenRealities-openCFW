@@ -10,7 +10,7 @@ extern void lv_log_add(uint32_t,const char *,uint32_t,
                                 const char *,const char *,...);
 
 static const char buffer_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_buffer.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_buffer.c";
 static const char asserted[] = "Asserted at expression: %s (%s)";
 static const char outside_pool[] = "Buffer is not within the pool";
 static const char free_expression[] =

@@ -25,7 +25,7 @@ typedef struct {
 _Static_assert(sizeof(both_node) == 12u, "native sync send node size");
 
 static const char module[] = "sync.module.api";
-static const char path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_interface_api.c";
+static const char path[] = G2_STOCK_ROOT "\\framework\\sync\\sync_interface_api.c";
 static const char function[] = "SendDataToBothExt";
 static const char queue_missing[] = "uart send queue is NULL !!!";
 static const char alloc_failure[] = "malloc failed after retries!";

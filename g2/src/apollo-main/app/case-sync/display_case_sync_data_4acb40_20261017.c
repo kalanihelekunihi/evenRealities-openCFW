@@ -11,7 +11,7 @@ extern void audio_uart_case_sync_response_4ac890(const uint8_t *);
 extern void audio_uart_case_force_out_4ac5a2(uint8_t);
 
 static const char module[]="box.detect";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\box_detect\\service_box_detect.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\service\\box_detect\\service_box_detect.c";
 static const char function_name[]="BoxDetect_common_data_handler";
 
 static void log0(uint8_t level,uint32_t line,const char *message,uint32_t code,const char *compact)

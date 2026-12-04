@@ -41,7 +41,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char module_tag[] = "at.fs"; /* ROM 0x78cbd4 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\eAT\\at_fs.c"; /* ROM 0x700854 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\service\\eAT\\at_fs.c"; /* ROM 0x700854 */
 static const char fn_rm[] = "_atRM"; /* ROM 0x78cbcc */
 static const char s_rm[] = "RM %s"; /* ROM 0x78cbdc */
 static const char c_rm[] = "[at.fs]RM %s"; /* ROM 0x785160 */

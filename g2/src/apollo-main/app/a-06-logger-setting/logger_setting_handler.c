@@ -91,7 +91,7 @@ int32_t simplify_log_filename(const char *filename, uint8_t role, char *out, uin
 
 static const char module_tag[] = "logger.setting"; /* ROM 0x786220 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\logger\\logger_setting.c"; /* ROM 0x7034f4 */
+    G2_STOCK_ROOT "\\app\\gui\\logger\\logger_setting.c"; /* ROM 0x7034f4 */
 static const char fn_handler[] = "loggerSetting_common_data_handler"; /* ROM 0x755070 */
 static const char fn_simplify[] = "simplify_log_filename";             /* ROM 0x777dec */
 static const char none_text[] = "(none)";                               /* ROM 0x78d82c */

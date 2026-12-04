@@ -5,7 +5,7 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char audio_uart_ring_head_module[]="font_manager"; /* ROM0x00787a50 */
-static const char audio_uart_ring_head_source[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\common\\lvgl_font_manager.c"; /* ROM0x006fb45c */
+static const char audio_uart_ring_head_source[]=G2_STOCK_ROOT "\\app\\gui\\common\\lvgl_font_manager.c"; /* ROM0x006fb45c */
 static const char audio_uart_ring_head_function[]="font_manager_get_font"; /* ROM0x0077958c */
 static const char audio_uart_ring_head_error[]="Invalid manager handle"; /* ROM0x007795a4 */
 static const char audio_uart_ring_head_short[]="[font_manager]Invalid manager handle"; /* ROM0x0074b16c */

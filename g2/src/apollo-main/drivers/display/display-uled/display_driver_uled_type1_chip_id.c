@@ -13,7 +13,7 @@ uint32_t display_driver_uled_type1_get_5bc76e(uint16_t *chip_id) {
     uint32_t value=display_driver_uled_type1_read_bank_5bbe80(6u,0u)&0xffu;
     if ((g2_flashdb_candidate_flags()&2u)!=0u)
         g2_flashdb_candidate_log(3u,"driver.a6n-g" /* stock 0x785c80 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+            G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
             "am_devices_mspi_hongshi_read_chipId" /* stock 0x753bc4 */,0x27cu,
             "read bank0 chip id : %02X \r\n" /* stock 0x75f770 */,value);
     if ((g2_flashdb_candidate_flags()&1u)!=0u ||
@@ -24,7 +24,7 @@ uint32_t display_driver_uled_type1_get_5bc76e(uint16_t *chip_id) {
     if (value!=1u) {
         if ((g2_flashdb_candidate_flags()&2u)!=0u)
             g2_flashdb_candidate_log(1u,"driver.a6n-g" /* stock 0x785c80 */,
-                "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+                G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
                 "am_devices_mspi_hongshi_read_chipId" /* stock 0x753bc4 */,0x27fu,
                 "Error - Failed to read chip id ,Erro number = %d\r\n" /* stock 0x728e3c */,value);
         if ((g2_flashdb_candidate_flags()&1u)!=0u ||
@@ -38,7 +38,7 @@ uint32_t display_driver_uled_type1_get_5bc76e(uint16_t *chip_id) {
     if (chip_id!=0) *chip_id=1u;
     if ((g2_flashdb_candidate_flags()&2u)!=0u)
         g2_flashdb_candidate_log(4u,"driver.a6n-g" /* stock 0x785c80 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+            G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
             "am_devices_mspi_hongshi_read_chipId" /* stock 0x753bc4 */,0x289u,
             "hongshi panel devicve id:  %04x" /* stock 0x75f790 */,*chip_id);
     if ((g2_flashdb_candidate_flags()&1u)!=0u ||

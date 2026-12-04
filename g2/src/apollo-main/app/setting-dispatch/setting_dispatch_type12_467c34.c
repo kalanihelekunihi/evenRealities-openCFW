@@ -7,7 +7,7 @@ extern uint32_t audio_log_wake_allowed(void);
 extern uint32_t audio_uart_service_mode(void);
 extern void audio_setting_display_start_466890(void);
 static const char module[]="setting";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\setting\\setting.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\setting\\setting.c";
 static const char function[]="setting_handle_app_control_device";
 static const char null_message[]="control_data is NULL";
 static const char null_compact[]="[setting]control_data is NULL";

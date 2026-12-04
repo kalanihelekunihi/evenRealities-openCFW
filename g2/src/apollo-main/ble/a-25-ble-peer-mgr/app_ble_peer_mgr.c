@@ -44,7 +44,7 @@ extern void APP_MasterUnpairConnIdEvent(uint8_t conn_id);                      /
 extern uint32_t fw_event_loop_remove_delayed(void (*callback)(void));          /* 0x476ace */
 
 static const char module_tag[] = "ble.mgr"; /* ROM 0x78c9ec */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_peer_mgr.c"; /* ROM 0x6fff4c */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\ble\\app_ble_peer_mgr.c"; /* ROM 0x6fff4c */
 static const char fn_find[] = "findConnIdByAddr";               /* ROM 0x77dc2c */
 static const char fn_unpair[] = "AppBleMasterPeerMgrUnpairDev"; /* ROM 0x75db10 */
 static const char empty_name[] = "";                            /* literal-pool zero word 0x4d910c */

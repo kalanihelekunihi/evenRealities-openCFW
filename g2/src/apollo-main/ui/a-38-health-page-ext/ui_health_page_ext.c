@@ -236,7 +236,7 @@ int32_t health_ext_widget_state_reset_4fd840(void);
 
 static const char tag[] = "health.page"; /* ROM 0x78c830 */
 static const char src[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\health\\ui_health_page.c"; /* ROM 0x707b9c */
+    G2_STOCK_ROOT "\\app\\gui\\health\\ui_health_page.c"; /* ROM 0x707b9c */
 static const char fn_input[] = "HealthInputEventHandler"; /* ROM 0x77d2f4 */
 static const char m_animating[] = "health_is_animating == 1, return"; /* ROM 0x75c408 */
 static const char t_animating[] = "[health.page]health_is_animating == 1, return"; /* ROM 0x73a814 */

@@ -32,7 +32,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 
 static const char module[] = "sync.module.framework"; /* ROM 0x77c07c */
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_framework.c"; /* ROM 0x705fb8 */
+    G2_STOCK_ROOT "\\framework\\sync\\sync_framework.c"; /* ROM 0x705fb8 */
 static const char fn_timer_cb[] = "DispStartBlocking_TimerCb"; /* ROM 0x7726c0 */
 static const char fn_enable[] = "DispStartBlockingEn"; /* ROM 0x783bcc */
 static const char fn_cancel[] = "DispStartBlockingCancel"; /* ROM 0x77c0f4 */

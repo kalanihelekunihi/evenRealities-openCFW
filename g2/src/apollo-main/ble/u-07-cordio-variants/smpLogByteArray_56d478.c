@@ -25,7 +25,7 @@ static const char s_info[] = "INFO"; /* ROM 0x78e70c */
 static const char s_smp[] = "SMP";   /* ROM 0x56d6c8 (a second copy at 0x56d818 feeds one level-3 call) */
 static const char s_hci[] = "HCI";   /* ROM 0x56d814 */
 static const char s_path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_sc_main.c"; /* ROM 0x6de8b4 */
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\smp\\smp_sc_main.c"; /* ROM 0x6de8b4 */
 static const char s_function[] = "smpLogByteArray"; /* ROM 0x789190 */
 
 /* SMP_TRACE_INFO0(text): the text itself is the format string. */

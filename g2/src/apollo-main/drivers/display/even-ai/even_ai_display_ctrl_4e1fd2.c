@@ -20,7 +20,7 @@ extern void audio_uart_master_display_stop(uint32_t, const void *, uint16_t,
 
 static const char module[] = "even_ai.page";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\even_ai.c";
+    G2_STOCK_ROOT "\\app\\gui\\EvenAI\\even_ai.c";
 static const char function[] = "even_ai_display_ctrl";
 static const char start_message[] = "try to start evenai";
 static const char start_short[] = "[even_ai.page]try to start evenai";

@@ -80,7 +80,7 @@ extern g2_cjson_t *cJSON_GetArrayItem(const g2_cjson_t *array, int32_t index); /
 
 static const char module[] = "svc.whitelist"; /* ROM 0x788f90 */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\message_notify\\service_whitelist.c"; /* ROM 0x6e51f0 */
+    G2_STOCK_ROOT "\\platform\\service\\message_notify\\service_whitelist.c"; /* ROM 0x6e51f0 */
 static const char fn_parse_json[] = "_parseJsonWhitelistToStruct"; /* ROM 0x7719f4 */
 static const char fn_print[] = "_printAppWhiteListInfo";          /* ROM 0x77bd4c */
 static const char fn_parse_fs[] = "_parseWhiteListFromFS";         /* ROM 0x77bd94 */

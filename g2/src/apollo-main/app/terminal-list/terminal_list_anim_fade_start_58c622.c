@@ -14,7 +14,7 @@ extern void lv_anim_path_ease_in_out(void);
 
 static const char module[] = "fade.anim";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\anim\\fade_anim.c";
+    G2_STOCK_ROOT "\\app\\gui\\anim\\fade_anim.c";
 static const char function[] = "common_button_fade_in_animation";
 static const char invalid[] =
     "common_button_fade_in_animation: obj is not valid";

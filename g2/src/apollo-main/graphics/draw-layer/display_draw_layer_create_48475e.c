@@ -9,7 +9,7 @@ extern void lv_log_add(uint32_t, const char *, uint32_t,
                                 const char *, const char *, ...);
 
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c";
+    G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\lv_draw.c";
 static const char function[] = "lv_draw_layer_create";
 static const char format[] = "Asserted at expression: %s (%s)";
 static const char expression[] = "new_layer != NULL";

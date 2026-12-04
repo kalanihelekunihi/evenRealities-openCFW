@@ -55,7 +55,7 @@ extern uint32_t audio_uart_display_audio_handle; /* RAM0x200744d0 */
 extern const void *const audio_uart_display_context[]; /* DAT_004444b4 = 0x4444b4 */
 
 static const char module[]="display_thread";
-static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\display_thread.c";
+static const char source[]=G2_STOCK_ROOT "\\framework\\sync\\display_thread.c";
 static const char fn[]="ui_display_thread_handler";
 static void log0(uint8_t level,uint32_t line,const char *e,const char *c) {
     if(audio_log_flags()&2u) audio_log_extended(level,module,source,fn,line,e);

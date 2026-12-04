@@ -24,7 +24,7 @@ extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 static const char module[]="pb.notif";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_notification\\pb_service_notification.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\pb_service_notification\\pb_service_notification.c";
 static const char fn[]="APP_PbTxEncodeNotifAppIDNotInWhitelist";
 static void log0(uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact){
     if(audio_log_level()&2u)audio_log_extended(level,module,path,fn,line,plain);

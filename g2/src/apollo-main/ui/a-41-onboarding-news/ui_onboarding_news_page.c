@@ -321,7 +321,7 @@ void onboarding_news_scroll_switch_to_next_news_50ba64(void);
 
 static const char module_tag[] = "onboarding.news"; /* ROM 0x789df0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\ui_onboarding_news_page.c"; /* ROM 0x6eab04 */
+    G2_STOCK_ROOT "\\app\\gui\\onboarding\\ui_onboarding_news_page.c"; /* ROM 0x6eab04 */
 static const char fn_reflash[] = "Onboarding_NewsWidget_init_Reflash"; /* ROM 0x75c690 */
 static const char tile_null[] =
     "onboarding_tile_list[%d][1] is NULL, cannot create news widgets. This may happen if indicator_count is less than %d"; /* ROM 0x6a534c */

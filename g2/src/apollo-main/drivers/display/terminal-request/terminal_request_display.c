@@ -11,12 +11,12 @@ extern int32_t audio_uart_master_request_core_464772(uint32_t,const void *,uint3
                                                       uint32_t,uint32_t,uint32_t,uint32_t);
 
 static const char terminal_module[]="terminal";
-static const char terminal_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\terminal\\terminal.c";
+static const char terminal_path[]=G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal.c";
 static const char terminal_function[]="terminal_request_display";
 static const char missing_message[]="terminal is not initialized, ignore display request";
 static const char missing_short[]="[terminal]terminal is not initialized, ignore display request";
 static const char sync_module[]="sync.module.api";
-static const char sync_path[]="D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\sync_interface_api.c";
+static const char sync_path[]=G2_STOCK_ROOT "\\framework\\sync\\sync_interface_api.c";
 static const char sync_function[]="RequestDisplayReflash";
 static const char refresh_message[]="REQUEST_DISPLAY_REFLASH applictionID = %d,length = %d";
 static const char refresh_short[]="[sync.module.api]REQUEST_DISPLAY_REFLASH applictionID = %d,length = %d";

@@ -96,7 +96,7 @@ extern int32_t pt_handler_result(uint8_t rsp_cmd, uint8_t status, uint8_t type,
                                  uint8_t *rsp, uint8_t *rsp_len);               /* 0x575428 */
 
 static const char module_tag[] = "pt_protocol_procsr"; /* ROM 0x7829fc */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\product_test\\pt_protocol_procsr.c"; /* ROM 0x6ef458 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\product_test\\pt_protocol_procsr.c"; /* ROM 0x6ef458 */
 static const char para_null[] = "%s para is NULL\n"; /* ROM 0x782a74 */
 static const char para_null_c[] = "[pt_protocol_procsr]%s para is NULL\n"; /* ROM 0x74d304 */
 static const char denied[] = "permission denied current mode is not product test mode"; /* ROM 0x721c18 */

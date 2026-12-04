@@ -21,7 +21,7 @@ void audio_ble_ancc_value_update_4befce(const void *raw) {
     if(audio_ble_ancc_service_state[0]!=1u || audio_ota_transfer_active()!=0u ||
        audio_efs_transfer_state[0x75u]==1u)return;
     if((uint32_t)(g2_flashdb_candidate_tick()-audio_ble_ancc_connection_tick)<5000u){
-        static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
+        static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
         static const char message[]="connect time is less than 5000ms, can't rx msg";
         static const char compact[]="[ble.ancc]connect time is less than 5000ms, can't rx msg";
         if(audio_log_level()&2u)

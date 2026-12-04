@@ -73,7 +73,7 @@ extern uint32_t audio_ble_take_tx_ready(uint32_t timeout_ticks); /* threadBleWsf
 
 static const char module[] = "task.ble.wsf"; /* ROM 0x789ab0 */
 static const char file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_wsf.c"; /* ROM 0x6fe39c */
+    G2_STOCK_ROOT "\\platform\\threads\\thread_ble_wsf.c"; /* ROM 0x6fe39c */
 static const char fn_resource_init[] = "_thread_resource_init"; /* ROM 0x77cc1c */
 static const char sem_ready[] =
     "BLE WSF semaphore initialized: max_count=%d, initial_count=%d"; /* ROM 0x7104a4 */

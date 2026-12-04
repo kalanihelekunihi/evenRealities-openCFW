@@ -36,7 +36,7 @@ static const g2_os_mutex_attr_t flashdb_mutex_attr = { /* ROM 0x788920 */
 
 static const char module_tag[] = "db.api"; /* ROM 0x78e54c */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\db_api\\service_db_api.c"; /* ROM 0x6e4cc8 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\db_api\\service_db_api.c"; /* ROM 0x6e4cc8 */
 static const char init_fn[] = "_flashDBMutexInit"; /* ROM 0x783154 */
 static const char init_msg[] = "Warning: failed to Create flashDBMutexId"; /* ROM 0x743124 */
 static const char init_msg_short[] = "[db.api]Warning: failed to Create flashDBMutexId"; /* ROM 0x72d318 */

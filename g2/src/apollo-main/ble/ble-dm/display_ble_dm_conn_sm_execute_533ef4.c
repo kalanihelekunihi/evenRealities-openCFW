@@ -30,7 +30,7 @@ static const char info_tag[] = "INFO";
 static const char module[] = "DM";
 static const char hci_tag[] = "HCI";
 static const char source[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-host\\sources\\stack\\dm\\dm_conn_sm.c";
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\dm\\dm_conn_sm.c";
 static const char function[] = "dmConnSmExecute";
 static const char entry_message[] = "dmConnSmExecute pMsg->hdr.event=%d state=%d";
 static const char transition_message[] =

@@ -143,6 +143,22 @@ def render(args, ctx):
     return [a.format(**ctx) for a in args]
 
 
+def fw_version_code():
+    """G2_FW_VERSION as MAJOR*1000000 + MINOR*10000 + PATCH*100 + BUILD (default 2.2.6.10)."""
+    a, b, c, d = (int(x) for x in os.environ.get("G2_FW_VERSION", "2.2.6.10").split("."))
+    return a * 1000000 + b * 10000 + c * 100 + d
+
+
+# Stock 2.2.8.4 and later were built from D:\01_workspace\s200_ap510b_iar instead of ..._iar_git, so
+# every source path stock embeds (__FILE__, assert/elog file arguments) lost the "_git". C files spell
+# the prefix as G2_STOCK_ROOT (g2_fw_version.h); flags and generated vendor copies are rewritten here.
+STOCK_ROOT_OLD, STOCK_ROOT_NEW = "s200_ap510b_iar_git", "s200_ap510b_iar"
+
+
+def stock_root_renamed():
+    return fw_version_code() >= 2020804
+
+
 def unit_argv(manifest, unit, ctx, normal_svc=False, cordio_rtc0=False):
     profile = manifest["profiles"][unit["profile"]]
     extra = []
@@ -153,6 +169,10 @@ def unit_argv(manifest, unit, ctx, normal_svc=False, cordio_rtc0=False):
     if unit.get("payload") == "g2-apollo-main" and os.environ.get("G2_FW_VERSION", "2.2.6.10") != "2.2.6.10":
         a, b, c, d = (int(x) for x in os.environ["G2_FW_VERSION"].split("."))
         extra = extra + [f"-DG2_FW_VERSION={a * 1000000 + b * 10000 + c * 100 + d}"]
+    # G2_STOCK_ROOT and the version macros are visible in every apollo-main unit without an
+    # #include line (which would move __LINE__).
+    if unit.get("payload") == "g2-apollo-main":
+        extra = extra + ["-Wno-nonportable-include-path", "-include", "{root}/g2/src/apollo-main/include/g2_fw_version.h"]
     if normal_svc and unit["payload"].startswith("r1-"):
         extra.append("-DSVCALL_AS_NORMAL_FUNCTION")
     if cordio_rtc0 and unit["payload"] == "r1-application":
@@ -162,7 +182,10 @@ def unit_argv(manifest, unit, ctx, normal_svc=False, cordio_rtc0=False):
         # nrfx must keep the clock interrupt and direct HFCLK path.
         if unit["source"] == "vendor-cache/r1/nRF5_SDK_17.1.0_ddde560/integration/nrfx/legacy/nrf_drv_clock.c":
             extra.append("-USOFTDEVICE_PRESENT")
-    return render(profile + unit.get("flags", []) + extra, ctx)
+    argv = render(profile + unit.get("flags", []) + extra, ctx)
+    if unit.get("payload") == "g2-apollo-main" and stock_root_renamed():
+        argv = [a.replace(STOCK_ROOT_OLD, STOCK_ROOT_NEW) for a in argv]
+    return argv
 
 
 # --- generated inputs ------------------------------------------------------
@@ -180,6 +203,8 @@ def generate(manifest, gen):
             if text.count(old) != 1:
                 raise RuntimeError(f"{item['output']}: expected exactly one {old!r} in {source}")
             text = text.replace(old, new)
+        if stock_root_renamed():
+            text = text.replace(STOCK_ROOT_OLD, STOCK_ROOT_NEW)
         target = gen / item["output"]
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text)

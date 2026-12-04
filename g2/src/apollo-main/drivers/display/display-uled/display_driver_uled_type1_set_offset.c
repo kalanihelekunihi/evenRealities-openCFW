@@ -22,7 +22,7 @@ static void log_offset(uint32_t value,uint32_t line,uint32_t detail,
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(3u,
             "driver.a6n-g" /* stock 0x785c80 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+            G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
             "am_devices_hongshi_set_display_offset" /* stock 0x7496dc */,line,
             (const char *)(uintptr_t)detail,value);
     if ((g2_flashdb_candidate_flags() & 1u) ||
@@ -69,7 +69,7 @@ uint32_t display_driver_uled_type1_set_offset_5bc4c0(uint32_t x,
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(3u,
             "driver.a6n-g" /* stock 0x785c80 */,
-            "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
+            G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
             "am_devices_hongshi_set_display_offset" /* stock 0x7496dc */,0x235u,
             "Display offset set successfully: x=%d, y=%d" /* stock 0x73e3a0 */,horizontal,vertical);
     if ((g2_flashdb_candidate_flags() & 1u) ||

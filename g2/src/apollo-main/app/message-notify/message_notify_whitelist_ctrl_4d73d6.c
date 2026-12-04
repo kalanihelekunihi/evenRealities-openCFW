@@ -26,7 +26,7 @@ extern void pb_notif_settings_trace_4db538(uint8_t reason); /* 2.2.7.14 0x4db538
 
 static const char module[] = "pb.notif";
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\protocols\\pb_service_notification\\pb_service_notification.c";
+    G2_STOCK_ROOT "\\platform\\protocols\\pb_service_notification\\pb_service_notification.c";
 static const char function[] = "PB_RxNotifWhitelistCtrl";
 static const char null_message[] = "POINT NULL";
 static const char null_compact[] = "[pb.notif]POINT NULL";

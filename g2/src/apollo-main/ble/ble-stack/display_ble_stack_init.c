@@ -54,7 +54,7 @@ extern void SmprInit(void);
 extern void SmprScInit(void);
 extern void HciSetMaxRxAclLen(uint16_t);
 static const char module[]="ble.comm";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble.c";
 static const char function[]="_bleExactleStackInit";
 static const char error[]="Memory pool is too small by %d\r\n";
 static const char compact_error[]="[ble.comm]Memory pool is too small by %d\r\n";

@@ -104,7 +104,7 @@ int32_t navigation_update_rotated_img_54e660(void *img, const uint8_t *bmp, int3
 
 static const char module_tag[] = "navigation.ui"; /* ROM 0x787ab0 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
+    G2_STOCK_ROOT "\\app\\gui\\navigation\\navigation_ui.c"; /* ROM 0x6fb6e4 */
 
 #define NAV_LOG(level, fn, line, cflags, msg, msg_short, ...)                                        \
     do {                                                                                            \

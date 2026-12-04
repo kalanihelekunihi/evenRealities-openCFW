@@ -106,7 +106,7 @@ extern uint32_t pt_protocol_dispatch(const uint8_t *payload, uint8_t length,
 extern uint32_t APP_BleNusSendDataMsg(const uint8_t *data, uint16_t length);           /* 0x4be856 */
 
 static const char module[] = "task.ble_production"; /* ROM 0x784220 */
-static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\threads\\thread_ble_production.c"; /* ROM 0x6f06c8 */
+static const char file[] = G2_STOCK_ROOT "\\platform\\threads\\thread_ble_production.c"; /* ROM 0x6f06c8 */
 static const char thread_name[] = "ble_production"; /* ROM 0x789990 */
 
 static const char fn_task[] = "thread_ble_production"; /* ROM 0x77cbec */

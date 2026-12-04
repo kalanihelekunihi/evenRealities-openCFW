@@ -110,7 +110,7 @@ static const uint32_t crc32c_nibble_table[16] = { /* ROM 0x70f2a4 */
 static const char open_mode[] = "r+"; /* ROM 0x560a64 */
 
 static const char module_tag[] = "drv.touchdfu"; /* ROM 0x788f30 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\input\\touchDFU\\service_touch_dfu.c"; /* ROM 0x6efae8 */
+static const char source_file[] = G2_STOCK_ROOT "\\platform\\input\\touchDFU\\service_touch_dfu.c"; /* ROM 0x6efae8 */
 static const char fn_enter_dfu[] = "TouchEnterDFU"; /* ROM 0x788f20 */
 static const char fn_set_app_meta[] = "TouchSetAppMeta"; /* ROM 0x788f40 */
 static const char fn_send_one_packet[] = "TouchSendOnePacket"; /* ROM 0x783668 */

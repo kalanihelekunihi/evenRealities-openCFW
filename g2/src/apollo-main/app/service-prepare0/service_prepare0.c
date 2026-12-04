@@ -23,7 +23,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
 static const char module[]="display_thread";
 static const char source_file[]=
- "D:\\01_workspace\\s200_ap510b_iar_git\\framework\\sync\\display_thread.c";
+ G2_STOCK_ROOT "\\framework\\sync\\display_thread.c";
 static const char function_name[]="ui_display_thread_startup";
 static const char queue_message[]="dispThread_xQueue1 create failed..";
 static const char queue_short[]="[display_thread]dispThread_xQueue1 create failed..";

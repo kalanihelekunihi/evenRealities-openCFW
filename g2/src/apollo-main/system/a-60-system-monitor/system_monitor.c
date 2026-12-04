@@ -43,7 +43,7 @@ extern void audio_uart_service_prepare6(void);                 /* 0x47d818 RPC_S
 void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *data, uint32_t len);
 
 static const char module_tag[] = "system_monitor"; /* ROM 0x789650 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\system\\system_monitor.c"; /* ROM 0x706590 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\system\\system_monitor.c"; /* ROM 0x706590 */
 static const char handler_fn[] = "system_monitor_common_data_handler"; /* ROM 0x75a950 */
 static const char event_fmt[] = "system_monitor_common_data_handler: eventType = %d, len = %d"; /* ROM 0x70fa24 */
 static const char event_fmt_short[] = "[system_monitor]system_monitor_common_data_handler: eventType = %d, len = %d"; /* ROM 0x6efea8 */

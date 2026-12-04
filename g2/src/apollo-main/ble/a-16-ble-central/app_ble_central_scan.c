@@ -123,7 +123,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "ble.master"; /* ROM 0x78a028 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_central.c"; /* ROM 0x6ff9b8 */
+    G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c"; /* ROM 0x6ff9b8 */
 static const char scan_stop_fn[] = "_bleMasterScanStop"; /* ROM 0x77db14 */
 static const char do_connect[] = "pEvenMasterConnInfo->doConnect true"; /* ROM 0x7518e4 */
 static const char do_connect_short[] = "[ble.master]pEvenMasterConnInfo->doConnect true"; /* ROM 0x731124 */

@@ -13,7 +13,7 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="system_alert";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\SystemAlert\\systemAlert.c";
+static const char path[]=G2_STOCK_ROOT "\\app\\gui\\SystemAlert\\systemAlert.c";
 static const char function[]="system_alert_ui_event_handler";
 static const char start[]="system_alert_MainPage_init";
 static const char start_compact[]="[system_alert]system_alert_MainPage_init";

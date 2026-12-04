@@ -17,7 +17,7 @@
 #include "common_containers_private.h"
 
 static const char cc_tag[] = "common_list_container"; /* ROM 0x775a64 */
-static const char cc_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenHub\\common_list_container.c"; /* ROM 0x6f1fb8 */
+static const char cc_file[] = G2_STOCK_ROOT "\\app\\gui\\EvenHub\\common_list_container.c"; /* ROM 0x6f1fb8 */
 static const char fn_scroll_done[] = "common_list_scroll_anim_complete_cb"; /* ROM 0x7528a4 */
 static const char fn_rubber_done[] = "common_list_rubber_band_anim_cb"; /* ROM 0x75e730 */
 static const char fn_rubber[] = "common_list_trigger_rubber_band"; /* ROM 0x75e750 */

@@ -12,7 +12,7 @@ g2_kvdb_universal_setting_t g2_kvdb_universal_setting_record = { 3u, { 0u, 0u, 0
 static const char key[] = "kvUniversalSetting"; /* ROM 0x783424 */
 static const char module_tag[] = "kvdb_universal_setting"; /* ROM 0x77bac4 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_universal_setting.c"; /* ROM 0x6db998 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_universal_setting.c"; /* ROM 0x6db998 */
 static const char update_fn[] = "_kvdbUpdataUniversalSetting"; /* ROM 0x7713d4 */
 static const char version_msg[] = "version %d(%d)"; /* ROM 0x788bb0 */
 static const char version_msg_short[] = "[kvdb_universal_setting]version %d(%d)"; /* ROM 0x74dfd4 */

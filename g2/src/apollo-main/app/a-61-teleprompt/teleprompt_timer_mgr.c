@@ -120,7 +120,7 @@ extern int32_t teleprompt_ui_get_scroll_target_y_5548c4(void *obj, int32_t offse
 extern uint32_t teleprompt_controller_post_589b68(uint8_t event, uint32_t arg);
 
 static const char module_tag[] = "teleprompt.timer"; /* ROM 0x783eb0 */
-static const char source_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt_timer_mgr.c"; /* ROM 0x6f0218 */
+static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\teleprompt\\teleprompt_timer_mgr.c"; /* ROM 0x6f0218 */
 
 static const char fn_countdown_start[] = "teleprompt_timer_countdown_start"; /* ROM 0x75ae60 */
 static const char fn_countdown_stop[] = "teleprompt_timer_countdown_stop"; /* ROM 0x765f30 */

@@ -146,7 +146,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 static const char module_tag[] = "dashboard"; /* ROM 0x78a6b8 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\dashboard\\dashboard.c"; /* ROM 0x701624 */
+    G2_STOCK_ROOT "\\app\\gui\\dashboard\\dashboard.c"; /* ROM 0x701624 */
 static const char data_handler_fn[] = "Dashboard_common_data_handler"; /* ROM 0x75ef30 */
 static const char recv_data[] = "Dashboard recv data len = %d, raw_data=%p"; /* ROM 0x73d664 */
 static const char recv_data_short[] = "[dashboard]Dashboard recv data len = %d, raw_data=%p"; /* ROM 0x71d570 */

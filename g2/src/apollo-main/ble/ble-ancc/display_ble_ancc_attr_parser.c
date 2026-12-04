@@ -16,7 +16,7 @@ extern void audio_ble_ancc_reset_state_machine(void);
 extern void audio_ble_ancc_attr_callback_4bf06c(uint8_t *);
 extern void audio_ble_ancc_perform_action_4beb82(uint32_t,uint32_t,uint32_t);
 static const char module[]="ble.ancc";
-static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
+static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
 static const char fn[]="_anccAttrHandler";
 static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 static uint32_t rd32(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|

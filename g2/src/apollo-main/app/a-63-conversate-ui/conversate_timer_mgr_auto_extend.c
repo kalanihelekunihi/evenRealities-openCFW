@@ -20,7 +20,7 @@ extern void audio_conversate_timer_2_start_5b37d8(void);      /* select timeout 
 
 static const char module[] = "conversate.timer"; /* ROM 0x77ea8c */
 static const char path[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\conversate\\conversate_timer_mgr.c"; /* ROM 0x6ec668 */
+    G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_timer_mgr.c"; /* ROM 0x6ec668 */
 static const char reset_fn[] = "conversate_timer_mgr_set_auto_extend_countdown_reset"; /* ROM 0x71d0d8 */
 static const char reset_msg[] = "Set auto extend countdown reset"; /* ROM 0x75ea70 */
 static const char reset_c[] = "[conversate.timer]Set auto extend countdown reset"; /* ROM 0x727d60 */

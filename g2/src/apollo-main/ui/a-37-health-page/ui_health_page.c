@@ -218,7 +218,7 @@ void HealthWidget_MainPage_init_4fb760(uint32_t tile_index);
 
 static const char tag[] = "health.page"; /* ROM 0x78c830 */
 static const char src[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\health\\ui_health_page.c"; /* ROM 0x707b9c */
+    G2_STOCK_ROOT "\\app\\gui\\health\\ui_health_page.c"; /* ROM 0x707b9c */
 static const char fn_indicator[] = "health_update_page_indicator"; /* ROM 0x7674b0 */
 static const char m_bad_page[] = "health_update_page_indicator: invalid page_index %d"; /* ROM 0x72fd8c */
 static const char t_bad_page[] =

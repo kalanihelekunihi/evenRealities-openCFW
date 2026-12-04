@@ -19,7 +19,7 @@ extern uint32_t crc32_4d34c4(const void *data, uint32_t length, const uint32_t *
 
 static const char module_tag[] = "nv.mac"; /* ROM 0x78e624 */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\NV\\service_nvdb_mac.c"; /* ROM 0x6e9e38 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\NV\\service_nvdb_mac.c"; /* ROM 0x6e9e38 */
 static const char key_mac[] = "nvMAC"; /* ROM 0x78e62c */
 static const char update_fn[] = "_nvdbUpdataMac"; /* ROM 0x788c00 */
 static const char debug_only[] = "!!This is only for program debugging"; /* ROM 0x74e074 */

@@ -11,7 +11,7 @@ g2_kvdb_word_record_t g2_kvdb_time_format_record = { 1u, { 0u, 0u, 0u }, 0u, 0u,
 static const char key[] = "kvTimeFormat"; /* ROM 0x788b80 */
 static const char module_tag[] = "kv.tz"; /* ROM 0x78e5dc */
 static const char source_file[] =
-    "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\kv\\service_kvdb_time_format.c"; /* ROM 0x6e1880 */
+    G2_STOCK_ROOT "\\platform\\service\\flashDB\\kv\\service_kvdb_time_format.c"; /* ROM 0x6e1880 */
 static const char update_fn[] = "_kvdbUpdataTimeFormat"; /* ROM 0x77ba64 */
 static const char version_msg[] = "version %d(%d)"; /* ROM 0x788b90 */
 static const char version_msg_short[] = "[kv.tz]version %d(%d)"; /* ROM 0x77ba7c */
