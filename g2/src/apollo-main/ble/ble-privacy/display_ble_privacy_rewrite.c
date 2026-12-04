@@ -1,5 +1,6 @@
 /* Native _AppDbUpdateNVM 0x479b74: ten-row update and role-aware LRU. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_privacy_nvm_records[10u*256u];
 extern void audio_ble_privacy_cache_maintenance(const void *,uint8_t);
 extern uint32_t audio_ble_privacy_compare_address(const uint8_t *,const uint8_t *);
@@ -125,3 +126,25 @@ uint32_t audio_ble_privacy_rewrite_record(uint8_t *record) {
 /* Single implementation of stock _AppDbUpdateNVM 0x479b74. */
 __typeof__(audio_ble_privacy_rewrite_record) audio_ble_master_close_child_479b74
     __attribute__((alias("audio_ble_privacy_rewrite_record")));
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint8_t audio_ble_pair_record_validate(uint8_t *); /* AppDbVerifyMramWrite 0x47d0cc */
+/* 2.2.7.14 RAM 0x20074b98: NVM persist failures that survived the single rewrite. */
+uint32_t app_db_persist_failures;
+static const char persist_function[]="_AppDbPersistRecord";
+/* 2.2.7.14 0x47ba70 _AppDbPersistRecord: _AppDbUpdateNVM + AppDbVerifyMramWrite, retried once;
+ * replaces the bare update+verify pairs of the AppDbSet* setters. Returns 1 when persisted. */
+uint8_t app_db_persist_record(uint8_t *record) {
+    if(audio_ble_privacy_rewrite_record(record)==1u && audio_ble_pair_record_validate(record)!=0u) return 1u;
+    if(audio_log_level()&2u)
+        audio_log_extended(2u,module,source,persist_function,937u,"_AppDbPersistRecord: NVM write/verify failed, rewriting once");
+    C0(0x08000000u,"[ble.smpdb]_AppDbPersistRecord: NVM write/verify failed, rewriting once");
+    if(audio_ble_privacy_rewrite_record(record)==1u && audio_ble_pair_record_validate(record)!=0u) return 1u;
+    app_db_persist_failures++;
+    if(audio_log_level()&2u)
+        audio_log_extended(1u,module,source,persist_function,946u,
+            "_AppDbPersistRecord: rewrite failed, record may be stale in NVM, total failures=%lu",app_db_persist_failures);
+    C(0x04400000u,"[ble.smpdb]_AppDbPersistRecord: rewrite failed, record may be stale in NVM, total failures=%lu",app_db_persist_failures);
+    return 0u;
+}
+#endif

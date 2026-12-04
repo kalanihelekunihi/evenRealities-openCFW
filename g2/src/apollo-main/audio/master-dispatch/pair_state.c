@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_ble_pair_timestamp_counter_20074344;
 extern uint32_t audio_ble_privacy_rewrite_record(uint8_t *);
@@ -20,9 +21,11 @@ static const char validated[] =
     "AppDbValidateRecord: Record validated successfully, valid=TRUE, keyMask=0x%02x";
 static const char validated_compact[] =
     "[ble.smpdb]AppDbValidateRecord: Record validated successfully, valid=TRUE, keyMask=0x%02x";
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char saved[] = "AppDbValidateRecord: Record successfully saved to Flash";
 static const char saved_compact[] =
     "[ble.smpdb]AppDbValidateRecord: Record successfully saved to Flash";
+#endif
 
 static uint32_t compact_enabled(void)
 {
@@ -31,6 +34,67 @@ static uint32_t compact_enabled(void)
     return (audio_log_flags() & 4u) != 0u;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint8_t audio_ble_dm_conn_state_table_20067a30[];
+extern uint32_t app_db_persist_failures;                    /* RAM 0x20074b98 */
+extern uint8_t app_db_persist_record(uint8_t *);            /* _AppDbPersistRecord 0x47ba70 */
+extern uint32_t audio_ble_privacy_compare_address(const uint8_t *, const uint8_t *); /* BdaCmp */
+extern void DmPrivRemDevFromResList(uint8_t addr_type, const uint8_t *identity_addr, uint16_t param);
+/* 2.2.7.14 0x47bc04 AppDbValidateRecord: the new bond is only kept when it reaches NVM (else it is
+ * discarded and the old record and resolving list are left alone); once persisted, other in-use
+ * rows with the same identity address are dropped from the resolving list and freed. */
+uint8_t audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
+{
+    uint8_t *record = (uint8_t *)(uintptr_t)address;
+    uint8_t *row = audio_ble_dm_conn_state_table_20067a30;
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(4u, module, path, function, 1018u, validating, mode);
+    if (compact_enabled() != 0u)
+        (void)compressed_log_output(0x10400000u, validating_compact, validating_compact, mode);
+    record[0x30u] = 1u;
+    record[0x2fu] = 1u;
+    record[0x2eu] = mode;
+    uint32_t stamp = ++audio_ble_pair_timestamp_counter_20074344;
+    *(volatile uint32_t *)(void *)(record + 0xc4u) = stamp;
+    if (app_db_persist_record(record) == 0u) {
+        record[0x30u] = 0u;
+        record[0x2fu] = 0u;
+        (void)app_db_persist_record(record);
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(1u, module, path, function, 1046u,
+                "AppDbValidateRecord: FAILED to persist new bond (keyMask=0x%02x) - record discarded, old record & resolving list untouched, total persist failures=%lu",
+                mode, app_db_persist_failures);
+        if (compact_enabled() != 0u)
+            (void)compressed_log_output(0x04800000u,
+                "[ble.smpdb]AppDbValidateRecord: FAILED to persist new bond (keyMask=0x%02x) - record discarded, old record & resolving list untouched, total persist failures=%lu",
+                "[ble.smpdb]AppDbValidateRecord: FAILED to persist new bond (keyMask=0x%02x) - record discarded, old record & resolving list untouched, total persist failures=%lu",
+                mode, app_db_persist_failures);
+        return 0u;
+    }
+    for (uint8_t i = 0u; i < 10u; i++, row += 200u) {
+        if (row == record || row[0x2fu] == 0u || row[6] != record[6] ||
+            audio_ble_privacy_compare_address(row, record) == 0u)
+            continue;
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(2u, module, path, function, 1062u,
+                "AppDbValidateRecord: Removing duplicate record for identity %02X:%02X:%02X:%02X:%02X:%02X (old keyMask=0x%02x)",
+                row[5], row[4], row[3], row[2], row[1], row[0], row[0x2eu]);
+        if (compact_enabled() != 0u)
+            (void)compressed_log_output(0x09c00000u,
+                "[ble.smpdb]AppDbValidateRecord: Removing duplicate record for identity %02X:%02X:%02X:%02X:%02X:%02X (old keyMask=0x%02x)",
+                "[ble.smpdb]AppDbValidateRecord: Removing duplicate record for identity %02X:%02X:%02X:%02X:%02X:%02X (old keyMask=0x%02x)",
+                row[5], row[4], row[3], row[2], row[1], row[0], row[0x2eu]);
+        DmPrivRemDevFromResList(row[6], row, 0u);
+        row[0x30u] = 0u;
+        row[0x2fu] = 0u;
+    }
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(4u, module, path, function, 1069u, validated, mode);
+    if (compact_enabled() != 0u)
+        (void)compressed_log_output(0x10400000u, validated_compact, validated_compact, mode);
+    return 1u;
+}
+#else
 /* Native 0x47a49c, including its three diagnostic stages. */
 void audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
 {
@@ -59,3 +123,4 @@ void audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
             (void)compressed_log_output(0x10000000u, saved_compact, saved_compact);
     }
 }
+#endif

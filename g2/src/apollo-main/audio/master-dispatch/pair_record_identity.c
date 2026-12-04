@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint8_t audio_ble_dm_conn_state_table_20067a30[];
 extern uint32_t audio_ble_pair_timestamp_counter_20074344;
@@ -13,7 +14,13 @@ uint32_t audio_ble_pair_record_find_47add4(uint32_t type, const void *address)
         uint8_t *row = audio_ble_dm_conn_state_table_20067a30 + index * 200u;
         uint16_t row_type = (uint16_t)row[0x4cu]
                           | ((uint16_t)row[0x4du] << 8u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 0x47c708: only valid rows (+0x30) holding a peer LTK (keyMask bit 0 at +0x2e). */
+        if (row[0x2fu] != 0u && row[0x30u] != 0u && (row[0x2eu] & 1u) != 0u &&
+            row_type == sought &&
+#else
         if (row[0x2fu] != 0u && row_type == sought &&
+#endif
             g2_lfs_memcmp(row + 0x44u, address, 8u) == 0) {
             uint32_t stamp = ++audio_ble_pair_timestamp_counter_20074344;
             *(uint32_t *)(void *)(row + 0xc4u) = stamp;

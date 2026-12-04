@@ -11,6 +11,8 @@
  * The G2 database holds 10 records of 200 bytes (base RAM 0x20067a30);
  * appDbRec_t.cccTbl starts at +0x6c (10 x uint16_t, APP_DB_NUM_CCCD = 10). */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+extern uint8_t app_db_persist_record(uint8_t *); /* _AppDbPersistRecord 0x47ba70 (2.2.7.14) */
 
 #define APP_DB_REC_CCC_TBL_OFFSET 0x6cu
 
@@ -28,7 +30,11 @@ void AppDbSetCccTblValue_47b3e2(uint8_t *hdl, uint16_t idx, uint16_t value)
 
     conn_id = app_conn_is_open_4bb05a();
     if (audio_ble_connection_is_active_4bad26(conn_id) != 0u) {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        (void)app_db_persist_record(hdl); /* 2.2.7.14 0x47cd28 */
+#else
         (void)audio_ble_privacy_rewrite_record(hdl);
         (void)audio_ble_pair_record_validate(hdl);
+#endif
     }
 }

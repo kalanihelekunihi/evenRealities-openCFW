@@ -1,6 +1,7 @@
 /* Apollo DM link notification chain 0x4bb21c, 0x47ae78, 0x47b4ce,
  * 0x4d28f0 and 0x4d293c. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint8_t audio_ble_dm_handler_state[];
 extern void *WsfMsgAlloc(uint16_t);
@@ -11,6 +12,9 @@ uint32_t audio_ble_link_mask_select_47ae78(uint32_t address,uint8_t mask,
                                            uint8_t *selected)
 {
     uint8_t *record=(uint8_t *)(uintptr_t)address;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (record[0x30u]==0u) return 0u; /* 2.2.7.14 0x47c7bc: no keys from a record not marked valid */
+#endif
     if ((record[0x2eu]&mask)==0u) return 0u;
     switch (mask) {
     case 1u:*selected=record[0x4eu];return address+0x34u;
