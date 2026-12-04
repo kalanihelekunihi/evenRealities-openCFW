@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 23:54 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:01 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 185 |
-| changed-todo | 47 |
+| changed-done | 187 |
+| changed-todo | 45 |
 | changed-noC | 20 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 54 of 103 are uncovered (10,542 bytes).
+Added spans: 54 of 102 are uncovered (10,542 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -142,6 +142,11 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - **OTA trace helpers** (added in 2.2.7.14, in ota_service_export.c): 0x4448f4 `ota_trace_event_4448f4` (tracepoint 0x70106 {type, kind, sub, offset}; subs 1..3 once per session via mask RAM 0x200750d8; sub 8/10 set the reported flag RAM 0x200758a9), 0x444964 file type of the active session (0xff idle), 0x444976 tracepoint 0x70107 {type, seconds since g2_ota_start_tick (RAM 0x200750cc)}. 0x444964/0x444976 have no callers wired yet beyond the status notifiers; the 30 call sites in _fileCmdParse/_fileRawDataParse/_verifyFlashContent etc. are still to do (list: v22714/otatr.callers).
 - semantic_OtaNotifyStatus4/3/5 (0x448978/0x4489b8/0x448a00) trace {type, 4/3/5, 2/1/3} first; semantic_OtaCancelExport 0x448a4c traces an unfinished transfer (0x70305 {offset, size}) unless a failure was reported, then clears the trace state. Built code checked against the stock listing.
 - Verification this session: ident.sh (23:52) only the expected g2c_nema_vg_path.c DIFF plus the 3 NEW 2.2.7.14-only units; sim v22714d1 (23:52) DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## Done (00:01 CST)
+- **_fileCmdParse 0x44577c / _fileRawDataParse 0x446f58 OTA tracepoints**: an event-stream diff of the stock bodies (calls + log lines; v22714/evstream.py, evmap.py) shows the only structural changes are the added trace calls. _fileCmdParse: trace(0xff,10,7) on START close failure, (0xff,1,4) header too short, (type,1,5) set-address failure, (type,6,7) open/close/open failures, (type,1,6) path error, (type,1,5) XIP address error; INFORMATION success clears the trace state and emits 0x70105 {type, storage, length, version}; RESULT_CHECK success paths emit the elapsed trace 0x70107 (external-flash second check only for non-zero types), failure paths trace (type,7,11/7/12/8). _fileRawDataParse: (type,6,12) session not ready, (6,8) buffered write failure, (6,9) after a write-verify failure, (6,10) for each external-flash erase/write/read/verify failure. All log lines in both functions versioned from the event map.
+- added.tsv: span 0x446a5a..0x446f58 dropped (it is the tail of _fileCmdParse; the Strong functions.tsv row size 4830 is left alone, the real body ends at 0x446f58).
+- 2.2.6.10 object SAME.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
