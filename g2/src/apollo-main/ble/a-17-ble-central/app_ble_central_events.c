@@ -562,4 +562,76 @@ void APP_BleScanRestoreAdvIfNeeded(void) {
         MASTER_LOG(3u, fn_restore_adv, 3250u, 0x0c000000u, "[LE] scan->adv restore");
     (void)APP_BleAdvRecover();
 }
+/* 0x4B26F8: load the stored ring MAC (hand record +12) as the connect target "EVEN R1";
+ * 0 when no ring MAC is stored (all 0xff). The 14-byte name copy includes the ROM bytes after
+ * the NUL, as in APP_MasterTryReconnectRingByScene. */
+extern uint8_t *audio_setting_unit_record_get_466010(void);  /* 922 0x48662c */
+extern void *audio_queue_copy_bytes(void *dst, const void *src, uint32_t len); /* 922 0x439be4 */
+extern void APP_MasterSetTargetAddrName(const uint8_t *address, const char *name, uint8_t name_length); /* 922 0x4b1e5c */
+static const char ring_target_name_seed[14] = {'E','V','E','N',' ','R','1','\0','r','i','n','g','M','a'}; /* ROM 0x7b6908 */
+uint8_t ble_reconn_load_ring_target_4b26f8(void) {
+    uint8_t mac[6];
+    char name[15];
+    (void)audio_queue_copy_bytes(mac, audio_setting_unit_record_get_466010() + 12u, 6u);
+    if(mac[5]==0xffu && mac[4]==0xffu && mac[3]==0xffu && mac[2]==0xffu && mac[1]==0xffu && mac[0]==0xffu)
+        return 0u;
+    (void)audio_queue_copy_bytes(name, ring_target_name_seed, 14u);
+    name[14]='\0';
+    APP_MasterSetTargetAddrName(mac, name, 15u);
+    return 1u;
+}
+
+/* 0x4B2774: post a reconnect kick (0xc1, reason 0 wear .. 4 wakeup) when this side owns the ring and
+ * no ring link is up. */
+extern uint32_t audio_uart_ring_active(void);                /* 922 0x4b2fec */
+int32_t ble_reconn_kick_post_4b2774(uint8_t reason) {
+    if(reason>=5u) return -2;
+    if(audio_ble_master_context==NULL || audio_uart_ring_active()==0u) return -1;
+    if(audio_ble_master_context->conn_id!=0u) return -1;
+    g2_even_master_msg_t *msg=(g2_even_master_msg_t *)WsfMsgAlloc(12u);
+    if(msg==NULL) return -3;
+    msg->event=EVEN_MASTER_RECONN_DENSE_TIMEOUT_EVT;
+    msg->param=reason;
+    WsfMsgSend(audio_ble_master_context->handler_id,msg);
+    return 0;
+}
+
+/* 922 _masterProcMsg case 0xc1 (0x4b0d50): dense timeout (param 0xfe) or reconnect kick. */
+extern uint8_t auth_mode_set(uint8_t mode);                  /* 922 0x4b1fb8 */
+extern void central_schedule_master_connect_004a2618(uint32_t delay_ms, uint8_t from_retry); /* 922 0x4b2c60 */
+extern void AppScanStop(void);                               /* 922 0x51793a */
+static const char fn_master_proc_msg[] = "_masterProcMsg";   /* ROM 0x7ae5f4 */
+static const char *const reconn_kick_reason_name[5] = {"wear", "box", "key", "touch", "wakeup"}; /* ROM 0x7a6eec */
+static const char *reconn_kick_name(uint16_t reason) { return reason<5u ? reconn_kick_reason_name[reason] : "unknown"; }
+void ble_master_reconn_evt_c1(uint16_t param) {
+    uint8_t *ctx=master_ctx_bytes();
+    if(param==0xfeu) {
+        if(ctx[0x55u]!=0u || (g2_reconn_mode!=1u && g2_reconn_mode!=2u)) return;
+        if(audio_ble_master_open_connection!=0u || audio_ble_ring_link_state==1u || audio_ble_ring_link_state==5u) {
+            (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
+            fw_event_loop_push_delayed(_reconnDenseTimeoutEvt,0u,2000u);
+            return;
+        }
+        _reconnEnterGuard();
+        return;
+    }
+    if(audio_uart_ring_active()==0u || ctx[0x55u]!=0u) return;
+    if(g2_reconn_mode==1u) {
+        MASTER_LOG(4u, fn_master_proc_msg, 2458u, 0x10400000u, "[RECONN] kick ignored (already dense), reason=%s",
+                   reconn_kick_name(param));
+        return;
+    }
+    if(ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_master_proc_msg, 2464u, 0x0c400000u, "[RECONN] event reset->dense reason=%s",
+                   reconn_kick_name(param));
+    if(g2_reconn_mode==2u && ctx[0x58u]!=0u) {
+        ctx[0x59u]=0u;
+        AppScanStop();
+    }
+    _reconnEnterDense();
+    if(audio_ble_ring_link_state==0u && ble_reconn_load_ring_target_4b26f8()!=0u) {
+        (void)auth_mode_set(1u);
+        central_schedule_master_connect_004a2618(500u, 0u);
+    }
+}
 #endif

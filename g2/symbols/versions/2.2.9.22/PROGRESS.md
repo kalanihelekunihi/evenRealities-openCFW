@@ -1441,3 +1441,15 @@ Build cn ok; ident cn 25 SAME; sim cn DFU_SAME, HCI 924, adv 1, display 2, fault
 Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), close path 40 (dense/guard entry at
 0x4b04ae/0x4b04ce, cancel intent, RETARGET, keep bond), 39 open (APP_BleSceneRetryReset, retry resets), 0xb0, 0xb1,
 41 CPARAM, then the rest; each case gated with the old body kept.
+
+### 17:58 — R4b-1: 922 _masterProcMsg case 0xc1 (dense timeout / reconnect kick)
+- app_ble_central_events.c (922 block): ble_reconn_load_ring_target_4b26f8 (hand record +12 MAC, all-0xff -> 0,
+  else APP_MasterSetTargetAddrName(mac,"EVEN R1"+ROM tail,15)), ble_reconn_kick_post_4b2774 (reason<5 else -2;
+  ctx/owner/conn_id -> -1; alloc -> -3; posts 0xc1 param=reason), ble_master_reconn_evt_c1 = case body 0x4b0d50:
+  0xfe: dense-timeout re-arm 2000 ms while open/link 1/5, else _reconnEnterGuard; kick: owner+no conn, mode 1 logs 2458
+  (not storm-gated) and returns, else 2464 (storm-gated), mode 2 + scanning -> autoConnect=0 + AppScanStop,
+  _reconnEnterDense, link 0 + target loaded -> auth_mode_set(1) + central_schedule_master_connect(500,0).
+- app_ble_central_proc_msg.c: EVEN_MASTER_RECONN_EVT=0xc1 case in the 922 block.
+- Kick post 0x4b2774 has no C caller yet (box detect / gesture callers are later stages) -> gc'd until wired.
+- Bar (label co): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+- Next: 0xc0 CPARAM (0x4b0f40, helpers 0x4b27ec/0x4b2800/0x4b285c), close 40, open 39, 0xb0, 0xb1, 41, rest; then D1.
