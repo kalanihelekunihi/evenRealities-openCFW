@@ -24,8 +24,8 @@ uint32_t audio_uart_display_audio_is_active_45fcb2(void *page) {
     if (page == 0) return 0u;
     uint8_t *entry = (uint8_t *)(uintptr_t)get32((const uint8_t *)page + 8u);
     while (entry != 0) {
-        if (entry[0x1cu] == 2u) return 1u;
-        entry = (uint8_t *)(uintptr_t)get32(entry + 0x20u);
+        if (entry[G2_FW_SINCE(2, 2, 9, 22, 0x20u, 0x1cu)] == 2u) return 1u;
+        entry = (uint8_t *)(uintptr_t)get32(entry + G2_FW_SINCE(2, 2, 9, 22, 0x24u, 0x20u));
     }
     return 0u;
 }

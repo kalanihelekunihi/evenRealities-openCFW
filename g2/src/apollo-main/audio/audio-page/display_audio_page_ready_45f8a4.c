@@ -9,5 +9,5 @@ void audio_uart_display_audio_ready_45f8a4(void *entry) {
     uint32_t page = (uint32_t)p[4] | ((uint32_t)p[5] << 8u) |
         ((uint32_t)p[6] << 16u) | ((uint32_t)p[7] << 24u);
     audio_uart_page_43dfa4(page, 1u);
-    p[28] = 1u;
+    p[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] = 1u;
 }

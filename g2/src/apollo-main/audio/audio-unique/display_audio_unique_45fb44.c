@@ -12,12 +12,12 @@ uint32_t audio_uart_display_audio_unique_45fb44(void *state, uint32_t id) {
     uint8_t *node = (uint8_t *)(uintptr_t)get32(s + 8u);
     while (node != 0) {
         if (get32(node) == id) return 0u;
-        node = (uint8_t *)(uintptr_t)get32(node + 32u);
+        node = (uint8_t *)(uintptr_t)get32(node + G2_FW_SINCE(2, 2, 9, 22, 36u, 32u));
     }
     node = (uint8_t *)(uintptr_t)get32(s + 12u);
     while (node != 0) {
         if (get32(node) == id) return 0u;
-        node = (uint8_t *)(uintptr_t)get32(node + 32u);
+        node = (uint8_t *)(uintptr_t)get32(node + G2_FW_SINCE(2, 2, 9, 22, 36u, 32u));
     }
     return 1u;
 }

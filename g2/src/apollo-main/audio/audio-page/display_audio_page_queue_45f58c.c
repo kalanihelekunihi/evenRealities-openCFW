@@ -20,7 +20,7 @@ void audio_uart_display_audio_queue_45f58c(void *state, uint32_t id) {
     if (state == 0 || id == 0u) return;
     uint8_t *s = (uint8_t *)state;
     uint8_t *entry = (uint8_t *)audio_uart_display_audio_find_45f840(state, id);
-    if (entry == 0 || entry[28] == 1u) return;
+    if (entry == 0 || entry[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] == 1u) return;
     if (entry[11] == 0u) {
         audio_uart_display_audio_ready_45f8a4(entry);
         if (get32(s) == 0u) put32(s + 4u, (uint32_t)(uintptr_t)entry);
@@ -36,7 +36,7 @@ void audio_uart_display_audio_queue_45f58c(void *state, uint32_t id) {
         put32(s + 4u, 0u);
     }
     audio_uart_display_audio_schedule_44228a(get32(entry), 3u, 0u, 0u);
-    entry[28] = 2u;
+    entry[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] = 2u;
     audio_uart_display_audio_start_45ef24(entry, 1u);
     put32(s, (uint32_t)(uintptr_t)entry);
 }

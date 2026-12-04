@@ -22,7 +22,7 @@ static void store32(uint8_t *p, uint32_t value) {
 void audio_uart_display_anim_finish_d_45ed91(void *descriptor) {
     uint8_t *page = (uint8_t *)(uintptr_t)load32((const uint8_t *)descriptor);
     uint8_t *entry = (uint8_t *)(uintptr_t)load32(page + 16u);
-    entry[28] = 0u;
+    entry[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] = 0u;
     audio_uart_display_audio_finalize();
 
     uint8_t *parent = (uint8_t *)audio_uart_lv_obj_parent_44dca2(page);
@@ -38,8 +38,8 @@ void audio_uart_display_anim_finish_d_45ed91(void *descriptor) {
     } else {
         owner[20] = 0u;
         uint8_t *current = (uint8_t *)(uintptr_t)load32(owner + 12u);
-        while (current != 0 && current[28] != 1u)
-            current = (uint8_t *)(uintptr_t)load32(current + 32u);
+        while (current != 0 && current[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] != 1u)
+            current = (uint8_t *)(uintptr_t)load32(current + G2_FW_SINCE(2, 2, 9, 22, 36u, 32u));
         if (current != 0) {
             uint32_t callback = load32(current + 24u);
             if (callback != 0u)

@@ -105,3 +105,13 @@
   send_begin_type2.c fix and g2c). Sim v22922g: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Tracker: {'changed-todo': 328, 'changed-noC': 118, 'removed-todo': 129, 'const-todo': 22, 'removed-noC': 121, 'changed-done': 102, 'const-done': 341, 'removed-handled': 29, 'const-noC': 1}
 added covered 37 of 233 uncovered 196 bytes 108614
+
+## 2026-12-04 04:34 CST
+- Page-manager entry layout ported (13 rows): entry 40 -> 44 bytes, config copy 28 -> 32, state
+  byte @28 -> @32, next/prev @32/@36 -> @36/@40, all as G2_FW_SINCE in audio/audio-* (register,
+  slide/close/ready/finish anim callbacks, queue, activate, release, unique, find, is_active,
+  ready, remove). The register copy now reads 32 config bytes; our callers' config rows are still
+  the 28-byte 2.2.6.10 layout (the extra word is unused by ported code).
+- Build 04:31; ident2: unchanged (only the intended send_begin_type2.c fix + g2c).
+  Sim v22922h: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Tracker: {'changed-todo': 315, 'changed-noC': 118, 'removed-todo': 129, 'const-todo': 22, 'removed-noC': 121, 'changed-done': 115, 'const-done': 341, 'removed-handled': 29, 'const-noC': 1} added covered 38 of 233 uncovered 195 bytes 107794 

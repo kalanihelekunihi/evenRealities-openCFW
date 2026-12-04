@@ -22,7 +22,7 @@ static void put32(uint8_t *p, uint32_t v) {
     p[2] = (uint8_t)(v >> 16u); p[3] = (uint8_t)(v >> 24u);
 }
 
-void *audio_uart_display_audio_enqueue_45f3c8(void *state, void *configuration) {
+void *audio_uart_display_audio_enqueue_45f3c8(void *state, void *configuration) { /* 2.2.9.22 0x461da4: entry 44 bytes, config 32, state @32, links @36/@40 */
     if (state == 0 || configuration == 0) return 0;
     uint8_t *s = (uint8_t *)state;
     uint8_t *config = (uint8_t *)configuration;
@@ -30,12 +30,12 @@ void *audio_uart_display_audio_enqueue_45f3c8(void *state, void *configuration) 
     if (id == 0u || audio_uart_display_audio_unique_45fb44(state, id) == 0u)
         return 0;
 
-    uint8_t *entry = (uint8_t *)codec_allocate(40u);
+    uint8_t *entry = (uint8_t *)codec_allocate(G2_FW_SINCE(2, 2, 9, 22, 44u, 40u));
     if (entry == 0) {
         audio_uart_display_audio_allocation_fatal_45f402();
         return 0;
     }
-    (void)audio_uart_display_area_copy_439c04(entry, config, 28u);
+    (void)audio_uart_display_area_copy_439c04(entry, config, G2_FW_SINCE(2, 2, 9, 22, 32u, 28u));
     if (get32(entry + 12u) == 0u) put32(entry + 12u, 300u);
     if (get32(entry + 16u) == 0u) put32(entry + 16u, 300u);
     if ((int16_t)(uint16_t)(entry[20] | ((uint16_t)entry[21] << 8u)) == 0) {
@@ -49,10 +49,10 @@ void *audio_uart_display_audio_enqueue_45f3c8(void *state, void *configuration) 
     audio_uart_lv_obj_set_parent_44d94c(object, parent);
     if (config[11] == 0u) {
         if (config[23] != 0u) {
-            entry[28] = 1u;
+            entry[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] = 1u;
         } else {
             audio_uart_page_43ded4(object, 1u);
-            entry[28] = 0u;
+            entry[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] = 0u;
         }
     } else {
         audio_uart_page_43f66c(parent);
@@ -62,18 +62,18 @@ void *audio_uart_display_audio_enqueue_45f3c8(void *state, void *configuration) 
             audio_uart_page_43f142(object, audio_uart_lv_obj_height_43fdda(parent));
         else
             audio_uart_page_43f142(object, -audio_uart_lv_obj_height_43fdda(object));
-        entry[28] = 0u;
+        entry[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] = 0u;
     }
     put32(object + 16u, (uint32_t)(uintptr_t)entry);
     audio_uart_page_43ded4(object, 0x4000u);
 
     uint32_t list_offset = config[11] == 0u ? 12u : 8u;
     uint8_t *old_head = (uint8_t *)(uintptr_t)get32(s + list_offset);
-    put32(entry + 32u, (uint32_t)(uintptr_t)old_head);
-    put32(entry + 36u, 0u);
-    if (old_head != 0) put32(old_head + 36u, (uint32_t)(uintptr_t)entry);
+    put32(entry + G2_FW_SINCE(2, 2, 9, 22, 36u, 32u), (uint32_t)(uintptr_t)old_head);
+    put32(entry + G2_FW_SINCE(2, 2, 9, 22, 40u, 36u), 0u);
+    if (old_head != 0) put32(old_head + G2_FW_SINCE(2, 2, 9, 22, 40u, 36u), (uint32_t)(uintptr_t)entry);
     put32(s + list_offset, (uint32_t)(uintptr_t)entry);
-    if (list_offset == 12u && entry[28] == 1u)
+    if (list_offset == 12u && entry[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] == 1u)
         put32(s + 4u, (uint32_t)(uintptr_t)entry);
     return entry;
 }

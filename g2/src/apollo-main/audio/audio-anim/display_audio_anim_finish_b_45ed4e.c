@@ -14,7 +14,7 @@ static uint32_t get32(const uint8_t *p) {
 void audio_uart_display_anim_finish_b_45ed4f(void *descriptor) {
     uint8_t *page = (uint8_t *)(uintptr_t)get32((const uint8_t *)descriptor);
     uint8_t *entry = (uint8_t *)(uintptr_t)get32(page + 16u);
-    entry[28] = 1u;
+    entry[G2_FW_SINCE(2, 2, 9, 22, 32u, 28u)] = 1u;
     uint8_t *owner = (uint8_t *)audio_uart_display_audio_find_owner_45fcd2(page);
     uint32_t callback = get32(entry + 24u);
     if (callback != 0u) {
