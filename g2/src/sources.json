@@ -45625,7 +45625,7 @@
    "replace": [
     [
      "  wsfTimer_t        readRemoteFeatTimer;                                    /*! Send HCI command of Read Remote Feature after connection after timer expires */\n} appConnCb_t;",
-     "  wsfTimer_t        readRemoteFeatTimer;                                    /*! Send HCI command of Read Remote Feature after connection after timer expires */\n#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020714L\n  uint8_t           g2Tail[0x14];                                           /* opencfw G2: 2.2.7.14 appConnCb_t is 0x44 bytes (stock 0x4dd9c0 findConnIdByAddr stride 68); the 0x00..0x2f fields keep their offsets */\n#endif\n} appConnCb_t;"
+     "  wsfTimer_t        readRemoteFeatTimer;                                    /*! Send HCI command of Read Remote Feature after connection after timer expires */\n#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020714L\n  bool_t            g2DlePending;                                           /* opencfw G2: 2.2.7.14 appConnCb_t is 0x44 bytes (stock 0x4dd9c0 findConnIdByAddr stride 68); the 0x00..0x2f fields keep their offsets. +0x30: DLE request deferred until encrypted (stock 0x4b638c) */\n  wsfTimer_t        g2DleTimer;                                             /* +0x34: deferred-DLE timer, event 0x11 (stock appSlaveProcConnOpen 0x4b57b4) */\n#endif\n} appConnCb_t;"
     ]
    ]
   },
@@ -45704,6 +45704,10 @@
    "output": "cordio/ble-profiles/sources/apps/app/app_slave.c",
    "from": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/apps/app/app_slave.c",
    "replace": [
+    [
+     "  /* stop connection update timer */\n  appConnUpdateTimerStop(pCb);\n\n  /* clear connection ID */",
+     "  /* stop connection update timer */\n  appConnUpdateTimerStop(pCb);\n#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020714L\n  /* opencfw G2: 2.2.7.14 appSlaveProcConnClose 0x4b57d4 also drops a deferred DLE request */\n  WsfTimerStop(&pCb->g2DleTimer);\n  pCb->g2DlePending = FALSE;\n#endif\n\n  /* clear connection ID */"
+    ],
     [
      "ce bondable */\n  AppSetBondable(TRUE);\n}",
      "ce bondable */\n  AppSetBondable(TRUE);\n}\n#endif /* opencfw G2: end of excluded AppSlaveClearAllBondingInfo */"

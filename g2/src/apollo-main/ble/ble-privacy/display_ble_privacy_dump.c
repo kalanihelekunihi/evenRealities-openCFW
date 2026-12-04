@@ -105,7 +105,7 @@ void audio_ble_privacy_dump_row(uint8_t *ignored,uint8_t index) {
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 /* 2.2.7.14 AppDbConnFlagsNvmSkipSet (0x4795d0..0x47963f, app_db.c line 0x81): test
  * switch behind AT^BTDBG DBNVM; while set, the conn-flags NVM write is skipped
- * (flag byte RAM 0x2007583a; its reader, the 2.2.7.14 AppDbSetCacheByHash, is not ported yet). */
+ * (flag byte RAM 0x2007583a; read by the 2.2.7.14 AppDbSetCacheByHash 0x47cd0c in display_ble_pair_record_clear.c). */
 uint8_t g2_appdb_conn_flags_nvm_skip; /* 2.2.7.14 RAM 0x2007583a */
 static const char skip_fn[]="AppDbConnFlagsNvmSkipSet"; /* ROM 0x771210 */
 void AppDbConnFlagsNvmSkipSet(uint8_t skip) {

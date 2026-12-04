@@ -11,11 +11,21 @@ extern uint8_t audio_ble_slave_open_flag_20074f93;
 extern uint8_t audio_ble_slave_ccc_count_52c664(void);
 extern void audio_ble_slave_ccc_set_52c60e(uint8_t, uint8_t, uint16_t);
 
-/* Native 0x4b3aec. CCC values start at offset 0x6c in the linked record. */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void app_slave_dle_flush_4b5828(uint8_t conn_id, uint8_t *conn_cb); /* appSlaveDleFlush */
+#endif
+
+/* Native 0x4b3aec (appSecEncryptInd). CCC values start at offset 0x6c in the linked record.
+ * 2.2.7.14 0x4b5d40: a successful encryption (status byte +3 == 0) first sends a DLE request
+ * deferred by AppSlaveProcDmMsg. */
 void audio_ble_slave_finish_4b3aec(const void *message, void *record)
 {
     const uint8_t *bytes = (const uint8_t *)message;
     volatile uint8_t *row = (volatile uint8_t *)record;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (bytes[3] == 0u)
+        app_slave_dle_flush_4b5828((uint8_t)*(const uint16_t *)message, (uint8_t *)record);
+#endif
     if (row[6] != 0u && bytes[4] != 0u) {
         row[5] = 1u;
         row[6] = 0u;

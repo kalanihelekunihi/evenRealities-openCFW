@@ -15,6 +15,11 @@
  *    LE Data Packet Length Extension, and reboots the EM9305 and resets DM on
  *    event 0x79 (hardware error in this stack's event numbering). The
  *    connection control block lookup also tests hdr.param against 0x20/0x79.
+ *  - 2.2.7.14 (AppSlaveProcDmMsg 0x4b604c..0x4b6663): DLE is requested only on an encrypted link,
+ *    else deferred (appConnCb_t +0x30/+0x34) until appSecEncryptInd 0x4b5d40 or the deferred-DLE
+ *    timer (appSlaveProcMsg 0x4b5eb0 -> appSlaveDleFlush 0x4b5828); the BLE diagnostics watchdog is
+ *    armed on each request (0x4ba334) and disarmed on the data-length change (0x4ba39a); a
+ *    hardware error first opens a stack-reset session (0x4b9bf4).
  * Other app_slave.c functions live in ble/ble-app and ble/u-02-cordio-variants. */
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
@@ -131,6 +136,35 @@ static const char s_data_len[] = "data length exchange, status= %d, maxRXLen= %d
 static const char s_remote_feat[] = "remote feature: 0x%x,  DLE:0x%x"; /* ROM 0x75e090 */
 static const char s_dle_yes[] = "Remote device support DLE"; /* ROM 0x769890 */
 static const char s_dle_no[] = "Remote device doesn't support DLE"; /* ROM 0x7520e8 */
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* Deferred LE data length request (2.2.7.14). appConnCb_t +0x30 g2DlePending, +0x34 g2DleTimer
+ * (wsfTimer_t; appSlaveProcConnOpen 0x4b57b4 sets handler appHandlerId, event 0x11, param connId). */
+#define APP_CONN_CB_DLE_PENDING 0x30u
+#define APP_CONN_CB_DLE_TIMER   0x34u
+#define APP_DLE_TIMER_EVENT     0x11u
+#define APP_DLE_RETRY_MS        1000u
+extern uint8_t DmConnSecLevel(uint8_t conn_id);                  /* 2.2.7.14 0x4b9672 */
+extern uint8_t DmConnCheckIdle(uint8_t conn_id);                 /* 2.2.7.14 0x4b9862 */
+extern void WsfTimerStartMs(void *timer, uint32_t ms);           /* 2.2.7.14 0x52fa00 */
+extern void WsfTimerStop(void *timer);                           /* 2.2.7.14 0x52fa0e */
+extern void ble_diag_watch_arm(uint8_t link, uint16_t a, uint16_t b); /* 0x4ba334 */
+extern void ble_diag_watch_disarm(uint8_t link);                 /* 0x4ba39a */
+extern void ble_diag_reset_begin(uint8_t reason);                /* 0x4b9bf4 */
+static const char s_dle_deferred[] =
+    "appSlaveDleDefer: connId=%d DLE deferred until encrypted";          /* ROM 0x71a100 */
+static const char s_dle_deferred_short[] =
+    "[app_slave]appSlaveDleDefer: connId=%d DLE deferred until encrypted"; /* ROM 0x707b5c */
+static const char s_dle_flush_fn[] = "appSlaveDleFlush";                 /* ROM 0x786344 */
+static const char s_dle_flush[] = "appSlaveDleFlush: connId=%d send deferred DLE"; /* ROM 0x739488 */
+static const char s_dle_flush_short[] =
+    "[app_slave]appSlaveDleFlush: connId=%d send deferred DLE";          /* ROM 0x71a088 */
+static const char s_proc_msg_fn[] = "appSlaveProcMsg";                   /* ROM 0x78d58c */
+static const char s_dle_busy[] =
+    "appSlaveDleDefer: connId=%d SMP/ENC busy at timeout, retry in %dms";  /* ROM 0x707b18 */
+static const char s_dle_busy_short[] =
+    "[app_slave]appSlaveDleDefer: connId=%d SMP/ENC busy at timeout, retry in %dms"; /* ROM 0x6f2a5c */
+#endif
 
 /* Cordio APP_TRACE_INFOn expansion of this build: the level string picks the
  * extended-log level (ERR 1, WARN 2, INFO 3, other 4) when vendor logging is
@@ -270,24 +304,48 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
     case DM_CONN_DATA_LEN_CHANGE_IND: {
         /* hciLeDataLenChangeEvt_t: +6 maxTxOctets, +10 maxRxOctets. */
         const uint16_t *f = (const uint16_t *)(const void *)msg;
-        APP_TRACE(0x574u, s_data_len, msg->status, f[5], f[3]);
+        APP_TRACE(G2_FW_SINCE(2, 2, 7, 14, 0x5dfu, 0x574u), s_data_len, msg->status, f[5], f[3]);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        ble_diag_watch_disarm(1u); /* 2.2.7.14 0x4b663a */
+#endif
         break;
     }
 
     case DM_REMOTE_FEATURES_IND: {
         const uint8_t *features = (const uint8_t *)(const void *)msg + 8u;
         uint8_t dle = features[0] & HCI_LE_SUP_FEAT_DATA_LEN_EXT;
-        APP_TRACE(0x55bu, s_remote_feat, features[0], dle);
+        APP_TRACE(G2_FW_SINCE(2, 2, 7, 14, 0x5b8u, 0x55bu), s_remote_feat, features[0], dle);
         if (dle == HCI_LE_SUP_FEAT_DATA_LEN_EXT) {
-            APP_TRACE(0x55eu, s_dle_yes);
+            APP_TRACE(G2_FW_SINCE(2, 2, 7, 14, 0x5bbu, 0x55eu), s_dle_yes);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+            /* 2.2.7.14 0x4b6360: request DLE only on an encrypted link; otherwise defer it until
+             * appSecEncryptInd, or the 5 s timer (appSlaveProcMsg event 0x11). */
+            if (DmConnSecLevel((uint8_t)msg->param) != 0u) {
+                DmConnSetDataLen((uint8_t)msg->param, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+                ble_diag_watch_arm(1u, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+            } else if (cb != NULL) {
+                uint8_t *row = (uint8_t *)cb;
+                row[APP_CONN_CB_DLE_PENDING] = 1u;
+                WsfTimerStartMs(row + APP_CONN_CB_DLE_TIMER, 5000u);
+                if ((audio_log_flags() & 2u) != 0u)
+                    audio_log_extended(3u, s_module, s_path, s_proc_dm, 0x5c9u, s_dle_deferred, msg->param);
+                if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+                    (void)compress_log_output(0x0c400000u, s_dle_deferred_short, s_dle_deferred_short,
+                                              msg->param);
+            }
+#else
             DmConnSetDataLen((uint8_t)msg->param, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+#endif
         } else {
-            APP_TRACE(0x563u, s_dle_no);
+            APP_TRACE(G2_FW_SINCE(2, 2, 7, 14, 0x5ceu, 0x563u), s_dle_no);
         }
         break;
     }
 
     case DM_HW_ERROR_IND:
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        ble_diag_reset_begin(((const uint8_t *)(const void *)msg)[4]); /* 2.2.7.14 0x4b6642 */
+#endif
         HciDrvRadioBoot(0u);
         DmDevReset();
         break;
@@ -296,3 +354,45 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
         break;
     }
 }
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 appSlaveDleFlush 0x4b5828 (new): send a deferred DLE request (appSecEncryptInd on
+ * success, or the deferred-DLE timer once SMP/encryption is idle). */
+void app_slave_dle_flush_4b5828(uint8_t conn_id, uint8_t *conn_cb)
+{
+    if (conn_cb[APP_CONN_CB_DLE_PENDING] == 0u)
+        return;
+    conn_cb[APP_CONN_CB_DLE_PENDING] = 0u;
+    WsfTimerStop(conn_cb + APP_CONN_CB_DLE_TIMER);
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(3u, s_module, s_path, s_dle_flush_fn, 0x253u, s_dle_flush, conn_id);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0x0c400000u, s_dle_flush_short, s_dle_flush_short, conn_id);
+    DmConnSetDataLen(conn_id, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+    ble_diag_watch_arm(1u, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+}
+
+/* 2.2.7.14 appSlaveProcMsg 0x4b5eb0 (was 0x4b3bec): event 0x11 is the deferred-DLE timer. While
+ * SMP pairing or encryption is still running (DmConnCheckIdle bits 0..1) it retries in 1 s,
+ * otherwise it flushes the request. */
+void app_slave_proc_msg_4b5eb0(const app_dm_hdr_t *msg)
+{
+    uint8_t *row = audio_ble_atts_connection_rows + (uint32_t)msg->param * APP_CONN_CB_STRIDE - APP_CONN_CB_STRIDE;
+    if (msg->event != APP_DLE_TIMER_EVENT)
+        return;
+    uint16_t conn = msg->param;
+    if (row[4] != (uint8_t)conn || row[APP_CONN_CB_DLE_PENDING] == 0u)
+        return;
+    if ((DmConnCheckIdle((uint8_t)conn) & 3u) != 0u) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(3u, s_module, s_path, s_proc_msg_fn, 0x537u, s_dle_busy,
+                               (uint8_t)conn, APP_DLE_RETRY_MS);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x0c800000u, s_dle_busy_short, s_dle_busy_short,
+                                      (uint8_t)conn, APP_DLE_RETRY_MS);
+        WsfTimerStartMs(row + APP_CONN_CB_DLE_TIMER, APP_DLE_RETRY_MS);
+    } else {
+        app_slave_dle_flush_4b5828((uint8_t)conn, row);
+    }
+}
+#endif

@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:36 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:47 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -328,6 +328,28 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - dispatch_b.c AppMasterSecProcDmMsg (0x508880): same dispatch, cited.
 - get_silent_mode_ui_showing comment cites both addresses.
 - 2.2.6.10 objects SAME; 2.2.7.14 links (01:32).
+
+### 2026-12-04 01:47 CST: deferred DLE cluster, AppDb cache/check-valid
+
+- Generated appConnCb_t (sources.json app_main.h hunk): the 2.2.7.14 tail is now named,
+  `g2DlePending` (+0x30) and `g2DleTimer` (+0x34, wsfTimer_t), still 0x44 bytes. Generated
+  app_slave.c appSlaveProcConnClose (0x4b57d4) stops that timer and clears the flag (reviewed.tsv).
+- appSlaveProcConnOpen (0x4b57b4, app_slave_variants.c): clears the flag and sets the timer
+  handler (appHandlerId, 2.2.7.14 RAM 0x2007583b), event 0x11, param connId.
+- AppSlaveProcDmMsg (0x4b604c, app_slave_product.c): DLE only when DmConnSecLevel != 0 (then
+  ble_diag_watch_arm(1, 251, 2120)), else deferred with a 5 s timer and log 0x5c9; data-length
+  change disarms the watchdog (link 1); hardware error calls ble_diag_reset_begin(msg[4]) first;
+  4 trace lines versioned (0x55b/0x55e/0x563/0x574 -> 0x5b8/0x5bb/0x5ce/0x5df).
+- New appSlaveDleFlush 0x4b5828 and appSlaveProcMsg 0x4b5eb0 (deferred-DLE timer; retries in 1 s
+  while DmConnCheckIdle & 3, log 0x537); appSecEncryptInd (0x4b5d40, slave_finish_ccc.c) flushes on
+  status 0. appSlaveProcMsg C entry stays audio_ble_subsystem_primary_handler_4b3bec.
+- AppSlaveSecProcDmMsg 0x4b69f0: stride only (cited).
+- AppDbSetCacheByHash 0x47cd0c (display_ble_pair_record_clear.c): stores +0x86, persists through
+  _AppDbPersistRecord unless the AT^BTDBG DBNVM switch (RAM 0x2007583a) is set.
+- AppDbCheckValidRecord 0x47be20 (close_chain.c): deletes an unvalidated record through
+  AppDbDeleteRecord and logs line 0x444 when the NVM invalidation is not confirmed.
+- 2.2.6.10 objects SAME (incl. the generated app_slave.c/app_main.c/app_master.c objects); 2.2.7.14 links.
+- Counts: changed-todo 7, changed-noC 7, removed-todo 0, removed-noC 10; added covered 66/102 (36 uncovered, 7594 bytes).
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

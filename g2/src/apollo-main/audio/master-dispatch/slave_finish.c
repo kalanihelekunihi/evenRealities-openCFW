@@ -19,7 +19,8 @@ extern void audio_ble_slave_finish_4b3bb4(const void *, void *);
 extern void audio_ble_slave_finish_4b3bd2(const void *, void *);
 extern void audio_ble_slave_finish_4b3ba0(const void *, void *);
 
-/* Native AppSlaveProcDmMsg 0x4b45b0 second-stage event switch. */
+/* Native AppSlaveProcDmMsg 0x4b45b0 second-stage event switch (AppSlaveSecProcDmMsg; 2.2.7.14
+ * 0x4b69f0: same dispatch, only the row stride and callee addresses change). */
 void audio_ble_comm_slave_finish(void *message)
 {
     const uint8_t *bytes = (const uint8_t *)message;
