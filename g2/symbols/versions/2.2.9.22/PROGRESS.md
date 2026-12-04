@@ -1284,3 +1284,21 @@ Still unwired before the sim (do not tag):
   0x20075264, 28 B) before the kick; that needs D1 (922 tp_bt_diag unit 0x4cba08..). master_gatt_value_rsp's other
   922 additions (0x4c846e, 0x4c831e/0x4c842e GATT rx tracepoints, 0x4cccb8 diag) are D1 too.
 - Bar (cf): ident-cf SAME 22; sim cf DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).
+
+### 2026-12-04 17:00 CST — W1b storm emitters + _masterConnectEventRetry rework (build cg)
+- Storm struct: +2 is fail_rounds (u16, was pad), +36 is the last summary tick (was pad36).
+- app_ble_central_events.c (922): ble_storm_note_failure_4adffc (fail_rounds++, last tick, retryCnt; 10 rounds
+  enter: first/summary tick, attempts/suppressed cleared; active: attempts++, reason counted, summary every 300 s;
+  logs only while the generation read under the lock is current — stock reads it on every path), ENTER 0x4ad29e
+  (level 2 line 525), summary 0x4ad304 (line 553; rv = reasons, rc = 8-bit saturated counts, slot 3 = 0xff when
+  reasons overflowed), _stormEmitExit 0x4ad432 (line 596, by=NULL -> ""), ble_storm_exit_4ad4a8 (take + exit),
+  APP_BleReconnRetryReset 0x4b2328 (line 3013 unless a storm is active).
+- _masterConnectEventRetry = 922 0x4b15a4: storm note first; 0x3e -> retry reset + line 2635 + 2 s; else
+  retryCnt++, "[RECONN] retry=%d" line 2642, "nextInterval = %u ms" line 2646 (now always 2000), each log skipped
+  (and counted) while a storm is active. Link checked (calls, lines, 2000, 300000, 10).
+- Not yet wired (callers in unported 922 code): ble_storm_exit_4ad4a8 ("[RECONN] stop -> idle" 0x4b260c),
+  _stormEmitExit "target-change" in APP_MasterSetTargetAddrName 0x4b1ecc, note_failure from _ringConnOpenCommon
+  0x4af126 and the abnormal-close tail 0x4b0454; the other 8 APP_BleReconnRetryReset callers (_masterConnect 0x4af220,
+  0x4af996, 0x4b0196/0x4b0210/0x4b02a0/0x4b031c, 0x4b223e, APP_MasterSysStartTryConnectRing 0x4b2c38) still zero the
+  count directly in C.
+- Bar (cg): ident-cg SAME 22; sim cg DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).

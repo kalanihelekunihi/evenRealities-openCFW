@@ -152,7 +152,8 @@ void APP_MasterReadRssiEvent(void)
  * up to four distinct failure reasons with counts, and prints one summary when it ends. */
 typedef struct {
     uint8_t active;        /* +0 */
-    uint8_t pad1[3];
+    uint8_t pad1;
+    uint16_t fail_rounds;  /* +2 failed connect rounds since the last take (saturating) */
     uint16_t attempts;     /* +4 */
     uint16_t suppressed;   /* +6 */
     uint8_t reason[4];     /* +8  (rv) */
@@ -163,7 +164,7 @@ typedef struct {
     uint16_t pad26;
     uint32_t first_tick;   /* +28 */
     uint32_t last_tick;    /* +32 */
-    uint32_t pad36;
+    uint32_t summary_tick; /* +36 last periodic summary */
 } g2_ble_storm_922_t;
 _Static_assert(sizeof(g2_ble_storm_922_t) == 40u, "storm state 40 B");
 
@@ -321,5 +322,96 @@ void _ringStallTick(void) {
         }
     }
     WsfTimerStartMs(g2_ring_stall_timer,RING_STALL_CHECK_MS);
+}
+
+/* Storm log emitters (app_ble_central.c _stormEmit*); each one ends with a compress-log flush kick. */
+#define STORM_SUMMARY_PERIOD_MS 300000u
+#define STORM_ENTER_ROUNDS 10u
+static const char fn_storm_enter[] = "_stormEmitAndFlush_enter"; /* ROM 0x7910e0 */
+static const char fn_storm_summary[] = "_stormEmitSummaryFrom";   /* ROM 0x79d640 */
+static const char fn_storm_exit[] = "_stormEmitExit";             /* ROM 0x7ae574 */
+static const char fn_retry_reset[] = "APP_BleReconnRetryReset";   /* ROM 0x79d790 */
+
+static uint8_t storm_sat8(uint16_t v) { return v >= 0x100u ? 0xffu : (uint8_t)v; }
+
+/* 0x4AD29E */
+static void _stormEmitAndFlush_enter(uint16_t fail_rounds, uint32_t tick) {
+    MASTER_LOG(2u, fn_storm_enter, 525u, 0x08800000u, "[STORM] ENTER fail-rounds=%u tick=%u", fail_rounds, tick);
+    (void)compress_log_flush_kick_43d2ca();
+}
+
+/* 0x4AD304: rv packs the four reasons, rc their counts (8-bit saturated; slot 3 reads 0xff once
+ * reasons overflowed). */
+static void _stormEmitSummaryFrom(const g2_ble_storm_922_t *st) {
+    uint32_t rv=(uint32_t)st->reason[0] | ((uint32_t)st->reason[1]<<8) |
+                ((uint32_t)st->reason[2]<<16) | ((uint32_t)st->reason[3]<<24);
+    uint32_t c3=st->overflow!=0u ? 0xffu : storm_sat8(st->count[3]);
+    uint32_t rc=(uint32_t)storm_sat8(st->count[0]) | ((uint32_t)storm_sat8(st->count[1])<<8) |
+                ((uint32_t)storm_sat8(st->count[2])<<16) | (c3<<24);
+    MASTER_LOG(2u, fn_storm_summary, 553u, 0x09c00000u,
+               "[STORM] attempts=%u suppressed=%u first=%u last=%u rv=%08x rc=%08x retryCnt=%u",
+               st->attempts, st->suppressed, st->first_tick, st->last_tick, rv, rc, st->retry_cnt);
+    (void)compress_log_flush_kick_43d2ca();
+}
+
+/* 0x4AD432 */
+void _stormEmitExit(const g2_ble_storm_922_t *st, const char *by) {
+    MASTER_LOG(2u, fn_storm_exit, 596u, 0x08800000u, "[STORM] EXIT by=%s at=%u",
+               by!=NULL ? by : "", osKernelGetTickCount());
+    _stormEmitSummaryFrom(st);
+}
+
+/* 0x4AD4A8: end the storm (if any) and print its summary. */
+void ble_storm_exit_4ad4a8(const char *by) {
+    g2_ble_storm_922_t st;
+    vPortEnterCritical();
+    uint8_t was=ble_storm_take_4ad3e6(&st);
+    vPortExitCritical();
+    if(was!=0u) _stormEmitExit(&st,by);
+}
+
+/* 0x4ADFFC: one failed connect round. Ten rounds enter the storm; while active, reasons are counted
+ * and a summary is printed every 5 min. The logs only go out while the storm generation read in the
+ * critical section is still current. */
+void ble_storm_note_failure_4adffc(uint8_t reason) {
+    g2_ble_storm_922_t copy;
+    uint32_t now=osKernelGetTickCount();
+    uint8_t enter=0u, summary=0u;
+    uint16_t enter_rounds=0u;
+    vPortEnterCritical();
+    if(g2_ble_storm_922.fail_rounds!=0xffffu) g2_ble_storm_922.fail_rounds++;
+    g2_ble_storm_922.last_tick=now;
+    g2_ble_storm_922.retry_cnt=audio_ble_master_connect_wait;
+    if(g2_ble_storm_922.active==0u && g2_ble_storm_922.fail_rounds>=STORM_ENTER_ROUNDS) {
+        g2_ble_storm_922.active=1u;
+        g2_ble_storm_922.first_tick=now;
+        g2_ble_storm_922.summary_tick=now;
+        g2_ble_storm_922.attempts=0u;
+        g2_ble_storm_922.suppressed=0u;
+        enter=1u;
+        enter_rounds=g2_ble_storm_922.fail_rounds;
+    }
+    if(g2_ble_storm_922.active!=0u) {
+        if(g2_ble_storm_922.attempts!=0xffffu) g2_ble_storm_922.attempts++;
+        ble_storm_record_reason_4ad1f6(reason);
+        if(now-g2_ble_storm_922.summary_tick>=STORM_SUMMARY_PERIOD_MS) {
+            g2_ble_storm_922.summary_tick=now;
+            __builtin_memcpy(&copy,&g2_ble_storm_922,sizeof copy);
+            summary=1u;
+        }
+    }
+    uint16_t generation=g2_ble_storm_922.generation;
+    vPortExitCritical();
+    if((enter|summary)!=0u && ble_storm_generation_is_4ad40e(generation)==0u) return;
+    if(enter!=0u) _stormEmitAndFlush_enter(enter_rounds,now);
+    if(summary!=0u) _stormEmitSummaryFrom(&copy);
+}
+
+/* 0x4B2328: reset the reconnect retry count (logged unless a storm is active). */
+void APP_BleReconnRetryReset(void) {
+    if(audio_ble_master_connect_wait!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
+        MASTER_LOG(3u, fn_retry_reset, 3013u, 0x0c400000u, "[RECONN] retry reset (was %d)",
+                   audio_ble_master_connect_wait);
+    audio_ble_master_connect_wait=0u;
 }
 #endif

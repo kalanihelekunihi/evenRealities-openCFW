@@ -177,6 +177,9 @@ extern void _ringStallArmOnBleTask(void);                                  /* 2.
 extern void _ringStallDisarm(void);                                        /* 2.2.9.22 0x4ade0e */
 extern void _ringStallOnRx(uint8_t status);                                /* 2.2.9.22 0x4ade8c */
 extern void _ringStallTick(void);                                          /* 2.2.9.22 0x4adf28 */
+extern void ble_storm_note_failure_4adffc(uint8_t reason);                 /* 2.2.9.22 0x4adffc */
+extern uint8_t ble_storm_note_suppressed_4ad1c0(void);                     /* 2.2.9.22 0x4ad1c0 */
+extern void APP_BleReconnRetryReset(void);                                 /* 2.2.9.22 0x4b2328 */
 #else
 extern void RING_ConnectPolicyResetRingConnectInfoThrottle(void);
 #endif
@@ -750,6 +753,30 @@ void _masterMaybeNotifyRingConnectFailure(uint8_t reason)
 
 /* Back-off: 2 s for the first 10 retries, then (n - 10) * 10 s, capped at 30 min
  * from retry 190 on. A 0x3e near miss resets the count and retries in 2 s. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x4B15A4: every failure feeds the storm tracker; the retry delay is a flat 2 s and the
+ * logs are suppressed (counted) while a storm is active. */
+void _masterConnectEventRetry(uint8_t reason)
+{
+    ble_storm_note_failure_4adffc(reason);
+    if (reason == HCI_ERR_CONN_FAIL) {
+        APP_BleReconnRetryReset();
+        if (ble_storm_note_suppressed_4ad1c0() == 0u)
+            MASTER_LOG(3u, fn_retry, 2635u, 0x0c400000u,
+                       "_masterConnectEventRetry: reason=0x%02x (conn-fail near miss), reset cnt, scheduleDelay = 2000 ms",
+                       reason);
+        central_schedule_master_connect_004a2618(2000u, 1u);
+        return;
+    }
+    audio_ble_master_connect_wait++;
+    if (ble_storm_note_suppressed_4ad1c0() == 0u)
+        MASTER_LOG(3u, fn_retry, 2642u, 0x0c400000u, "[RECONN] retry=%d", audio_ble_master_connect_wait);
+    if (ble_storm_note_suppressed_4ad1c0() == 0u)
+        MASTER_LOG(3u, fn_retry, 2646u, 0x0c800000u, "_masterConnectEventRetry: reason=0x%02x nextInterval = %u ms",
+                   reason, 2000u);
+    central_schedule_master_connect_004a2618(2000u, 1u);
+}
+#else
 void _masterConnectEventRetry(uint8_t reason)
 {
     if (reason == HCI_ERR_CONN_FAIL) {
@@ -775,3 +802,4 @@ void _masterConnectEventRetry(uint8_t reason)
                "_masterConnectEventRetry: reason=0x%02x nextInterval = %lu ms", reason, (unsigned long)interval);
     central_schedule_master_connect_004a2618(interval, 1u);
 }
+#endif
