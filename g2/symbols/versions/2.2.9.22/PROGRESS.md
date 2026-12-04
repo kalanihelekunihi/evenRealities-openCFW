@@ -1430,3 +1430,14 @@ Build cm ok; ident cm 25 SAME; sim cm DFU_SAME, HCI 924, adv 1, display 2, fault
   incl. CPARAM tracking, cancel intent, RETARGET, SEC encrypt-fail erase, RECONN dense/guard, DM_CONN_OPEN_IND
   rework). So R4b = full 922 _masterProcMsg, split per event into commits. Mode 1/2 writers stay unwired until then.
 Build cn ok; ident cn 25 SAME; sim cn DFU_SAME, HCI 924, adv 1, display 2, faults 0; bin = link.
+
+## 18:03 CST: R4b map: 922 _masterProcMsg 0x4af5f4 case entries (for per-event commits)
+5/13/14 -> 0x4af6aa (GATT value rsp via 0x4af3bc) | 9 -> 0x4af6c8 | 10 -> 0x4af78c | 21 -> 0x4af84e | 22 -> 0x4af89c |
+36 -> 0x4af7a8 | 37 -> 0x4af7f6 | 38 -> 0x4af844 | 39 DM_CONN_OPEN_IND -> 0x4af90c | 40 DM_CONN_CLOSE_IND -> 0x4afe6a |
+41 DM_CONN_UPDATE_IND -> 0x4afb98 (CPARAM) | 45 -> 0x4b05f4 | 57 -> 0x4b04e2 | 0xae -> 0x4b06c0 | 0xaf -> 0x4b084c |
+0xb0 CONNECT_CANCEL -> 0x4b09bc (intent) | 0xb1 UNPAIR_DEV -> 0x4b0b74 | 0xb2 SCAN -> 0x4b0cd8 | 0xb3 -> 0x4b116c |
+0xb4 -> 0x4b1204 | 0xc0 -> 0x4b0f40 | 0xc1 RECONN dense timeout/kick -> 0x4b0d50 | 0xc4 -> 0x4b06b8 | 0xc5 -> 0x4b06a0 |
+0xc7 -> 0x4b0c4c | 0xc8 -> 0x4b06a8 | 0xc9 -> 0x4b06b0 | default -> 0x4b127e.
+Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), close path 40 (dense/guard entry at
+0x4b04ae/0x4b04ce, cancel intent, RETARGET, keep bond), 39 open (APP_BleSceneRetryReset, retry resets), 0xb0, 0xb1,
+41 CPARAM, then the rest; each case gated with the old body kept.
