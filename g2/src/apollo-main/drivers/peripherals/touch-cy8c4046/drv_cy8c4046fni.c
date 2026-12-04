@@ -218,6 +218,23 @@ int32_t DRV_TouchSwitch2Dfu_55b5e4(void)
 /* Stock 0x55b676: command 3 (no-op on the touch side) followed by a 16-byte
  * read returns the last published event report. The transport status is
  * ignored; a failed read copies out zeros. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x57366e: returns -1 for a NULL buffer, passes a failed read through
+ * without copying, else copies the report and returns 0. */
+int32_t DRV_TouchReadReport_55b676(uint8_t report[16])
+{
+    uint8_t rx[16];
+
+    audio_uart_buffer_zero(rx, sizeof(rx), 0u);
+    if (report == NULL)
+        return -1;
+    int32_t ret = cy8c4046fni_read_report_55b35a(&g2_touch_ops, rx, 16u);
+    if (ret != 0)
+        return ret;
+    (void)audio_queue_copy_bytes(report, rx, 16u);
+    return 0;
+}
+#else
 void DRV_TouchReadReport_55b676(uint8_t report[16])
 {
     uint8_t rx[16];
@@ -228,6 +245,7 @@ void DRV_TouchReadReport_55b676(uint8_t report[16])
     (void)cy8c4046fni_read_report_55b35a(&g2_touch_ops, rx, 16u);
     (void)audio_queue_copy_bytes(report, rx, 16u);
 }
+#endif
 
 /* Stock 0x55b730: command 5. */
 int32_t DRV_TouchSaveProximityBaseline_55b730(void)

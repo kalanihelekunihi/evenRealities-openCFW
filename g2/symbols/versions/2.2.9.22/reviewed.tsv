@@ -115,3 +115,6 @@ new_address	name	verdict
 0x004626A2	display_audio_is_active	ported: page-manager entry grew 40 -> 44 bytes (config copy 28 -> 32, state byte @28 -> @32, next/prev links @32/@36 -> @36/@40); ndiff shows only these offsets; display_audio_page_selectors_45f66a.c
 0x00462290	display_audio_ready	ported: page-manager entry grew 40 -> 44 bytes (config copy 28 -> 32, state byte @28 -> @32, next/prev links @32/@36 -> @36/@40); ndiff shows only these offsets; display_audio_page_ready_45f8a4.c
 0x004622A8	display_audio_remove	ported: page-manager entry grew 40 -> 44 bytes (config copy 28 -> 32, state byte @28 -> @32, next/prev links @32/@36 -> @36/@40); ndiff shows only these offsets; display_audio_page_remove_45f8ba.c
+0x00474A9A	APP_BleSlaveSetKeepConnectFlag	log line 0x35d -> 0x638 only (rest is pool); ported in g2/src/apollo-main/ble/a-12-ble-peripheral/app_ble_peripheral_a12.c
+0x005223D4	onboarding_stock_scroll_create_container	log line 0xff -> 0x105 only (plus an alignment nop); ported in g2/src/apollo-main/ui/a-42-onboarding-stock-page/ui_onboarding_stock_page.c
+0x0057366E	DRV_TouchReadReport	ported: returns -1 for NULL, passes a read error through without copying, else copies and returns 0 (drv_cy8c4046fni.c, prototype in include/g2_touch_cy8c4046.h)

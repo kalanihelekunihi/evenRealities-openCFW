@@ -141,6 +141,6 @@ uint16_t slave_cmd_pipe_get_0046f2c6(void)
 void slave_adv_stop_flag_or_0046f2dc(uint8_t flag)
 {
     audio_ble_slave_link_flags_20074f8c |= flag;
-    SLAVE_LOG(4u, 0x10400000u, fn_keep, G2_FW_SINCE(2, 2, 7, 14, 0x35du, 0x327u), keep, keep_s,
+    SLAVE_LOG(4u, 0x10400000u, fn_keep, G2_FW_SINCE(2, 2, 9, 22, 0x638u, G2_FW_SINCE(2, 2, 7, 14, 0x35du, 0x327u)), keep, keep_s,
               audio_ble_slave_link_flags_20074f8c);
 }

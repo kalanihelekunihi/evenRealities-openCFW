@@ -50,7 +50,11 @@ uint32_t cy8c4046fni_i2c_read_55b32e(void *rx, uint16_t len);
 int32_t cy8c4046fni_write_gesture_cfg_55b400(const g2_touch_ops_t *ops, const uint16_t *threshold);
 int32_t cy8c4046fni_read_gesture_cfg_55b530(const g2_touch_ops_t *ops, uint16_t *threshold);
 int32_t DRV_TouchSwitch2Dfu_55b5e4(void);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+int32_t DRV_TouchReadReport_55b676(uint8_t report[16]); /* 2.2.9.22 0x57366e returns status */
+#else
 void DRV_TouchReadReport_55b676(uint8_t report[16]);
+#endif
 int32_t DRV_TouchSaveProximityBaseline_55b730(void);
 uint16_t DRV_TouchReadProximityBaseline_55b78a(void);
 int32_t DRV_TouchWriteGestureCfg_55b840(const uint16_t *threshold);

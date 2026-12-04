@@ -418,7 +418,7 @@ void ui_onboarding_stock_sub_0050CB30(g2_onboarding_stock_container_t *c, void *
     int32_t r;
 
     if (c == NULL || parent == NULL) {
-        log0(1u, create_fn, 0xffu, create_null, create_null_short);
+        log0(1u, create_fn, G2_FW_SINCE(2, 2, 9, 22, 0x105u, 0xffu), create_null, create_null_short);
         return;
     }
     c->array_index = array_index;

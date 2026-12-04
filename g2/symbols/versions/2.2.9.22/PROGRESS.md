@@ -115,3 +115,16 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - Build 04:31; ident2: unchanged (only the intended send_begin_type2.c fix + g2c).
   Sim v22922h: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Tracker: {'changed-todo': 315, 'changed-noC': 118, 'removed-todo': 129, 'const-todo': 22, 'removed-noC': 121, 'changed-done': 115, 'const-done': 341, 'removed-handled': 29, 'const-noC': 1} added covered 38 of 233 uncovered 195 bytes 107794 
+
+## 2026-12-04 04:41 CST
+- DRV_TouchReadReport (0x57366e) now returns a status in 2.2.9.22 (-1 NULL, read error passed
+  through, 0 ok); #if block in drv_cy8c4046fni.c + prototype in g2_touch_cy8c4046.h. Mid-file
+  #if blocks keep older objects identical (no debug line info in the objects).
+- Log lines: APP_BleSlaveSetKeepConnectFlag 0x638, onboarding_stock_scroll_create_container 0x105.
+- Needs new bodies first (not ported): hciCmdTimeout (wait helper 0x4cbc3a, 200 ms),
+  onboarding_saved_color_state_reset (0x485ff6), _RPC_SystemOtaStatusSync (0x47dcb4),
+  conversate_ui_list_view_refresh (0x5c71b0).
+- Build 04:36; ident2 unchanged (intended send_begin_type2.c + g2c). Sim v22922i: DFU_SAME,
+  HCI 924, adv 1, display 2, faults 0.
+- Tracker: changed-done 118, changed-todo 312, changed-noC 118, const-done 341, const-todo 22,
+  removed-handled 29, removed-todo 129, removed-noC 121; added 38/233.
