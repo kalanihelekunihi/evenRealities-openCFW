@@ -1,5 +1,7 @@
-/* APP_MasterCleanupRingUnpair, native 0x4a2c9c. Live cells retain product ownership. */
+/* APP_MasterCleanupRingUnpair, native 0x4a2c9c (2.2.7.14 0x4a484c). Live cells retain product ownership.
+ * 2.2.7.14: the security address is cleared only when the bond removal is confirmed. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 extern volatile uint8_t audio_ble_master_connect_state; /* 0x20074f87 */
 extern volatile uint8_t audio_ble_master_publish_flag; /* 0x20074f88 */
 extern volatile uint8_t audio_ble_master_link_ready; /* 0x20074f89 */
@@ -42,7 +44,7 @@ static const uint8_t no_address[8]={0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff};
   (void)compressed_log_output(mask,compact,compact,##__VA_ARGS__); \
 } while(0)
 void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {
-    LOG(2u,0x5b8u,0x08400000u,
+    LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x65du, 0x5b8u),0x08400000u,
         "[RingUnpair] cleanup: clear ring kv, stop all connect/retry state=%s",
         "[ble.master][RingUnpair] cleanup: clear ring kv, stop all connect/retry state=%s",
         audio_ble_ring_link_state_name(audio_ble_ring_link_state));
@@ -63,11 +65,23 @@ void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {
     audio_uart_ring_unpair_publish_hand_4661a6();
     audio_uart_ring_unpair_commit_hand_466016();
     if(audio_uart_device_role_get()==1u)audio_ble_status_reply(0u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 0x4a493e */
+    uint8_t removed=1u;
+    if(remove_record!=0)removed=audio_ble_remove_pair(1u,remove_record);
+    if(removed!=0u)
+        audio_ble_master_security_clear_address();
+    else
+        LOG(1u,0x67bu,0x04000000u,
+            "[RingUnpair] cleanup: bond clear FAILED (NVM not confirmed) - keeping unpair context for retry",
+            "[ble.master][RingUnpair] cleanup: bond clear FAILED (NVM not confirmed) - keeping unpair context for retry");
+#else
     if(remove_record!=0)(void)audio_ble_remove_pair(1u,remove_record);
     audio_ble_master_security_clear_address();
+#endif
     if(audio_ble_ring_link_state==1u && audio_ble_master_open_connection!=0u) {
         uint8_t connection=audio_ble_master_open_connection;
-        LOG(3u,0x5d3u,0x0c400000u,
+        LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x680u, 0x5d3u),0x0c400000u,
             "[RingUnpair] cleanup: cancel opening connId=%d",
             "[ble.master][RingUnpair] cleanup: cancel opening connId=%d",connection);
         audio_ble_master_disconnect_delayed(connection); /* _masterConnectCancel 0x4a01fc */
@@ -77,7 +91,7 @@ void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {
         audio_ble_set_ring_link_state(0u,"ring unpair cleanup idle");
     } else {
         uint8_t connection=audio_ble_master_context[0x55u];
-        LOG(3u,0x5d9u,0x0c400000u,
+        LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x686u, 0x5d9u),0x0c400000u,
             "[RingUnpair] cleanup: silent disconnect connId=%d",
             "[ble.master][RingUnpair] cleanup: silent disconnect connId=%d",connection);
         audio_ble_set_ring_link_state(4u,"ring unpair cleanup disconnect");

@@ -850,22 +850,45 @@ int32_t semantic_CodecFlashImage(void)
 /* 0x579cbc. The only caller passes 0; the argument is unused. Bring-up at
  * 230400 baud: power-cycle the codec, then send 0xEF every millisecond
  * (10001 tries) until the boot ROM answers 'M'. */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+/* 2.2.7.14 0x57f136 / 0x57f33e: codec DFU failure tracepoint 0x50405 {4, 0, 0, 0, 0, 0, stage, 0};
+ * stage 1 = package load (ROM 0x76c94c), 2 = UART config, 3 = no 'M', 4..7 = boot header,
+ * stage 1 download, stage 2 download, flash (ROM 0x76c96c with word 6 = stage). */
+static void codec_dfu_fail_trace(uint32_t stage)
+{
+    uint32_t p[8] = {4u, 0u, 0u, 0u, 0u, 0u, stage, 0u};
+    audio_uart_ring_wear_persist_48eb32(0x50405u, 8u, p);
+}
+#define DFU_STAGE(n) (stage = (n))
+#else
+#define DFU_STAGE(n) ((void)0)
+#endif
+
+/* 2.2.7.14 0x57f090 */
 int32_t SVC_CodecDfu(uint32_t reserved)
 {
     const uint32_t stage2_baud = CODEC_STAGE2_BAUD;
     int32_t result = -1;
     int32_t attempts;
     uint8_t sync[2];
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    uint32_t stage = 0u;
+#endif
 
     (void)reserved;
-    DFU_LOG(4u, 0x10400000u, fn_dfu, 667u, dfu_baud, dfu_baud_s, CODEC_STAGE1_BAUD);
+    DFU_LOG(4u, 0x10400000u, fn_dfu, G2_FW_SINCE(2, 2, 7, 14, 680u, 667u), dfu_baud, dfu_baud_s, CODEC_STAGE1_BAUD);
     if (semantic_CodecLoadFirmwarePackage() < 0) {
-        DFU_LOG(1u, 0x04000000u, fn_dfu, 671u, dfu_load_err, dfu_load_err_s);
+        DFU_LOG(1u, 0x04000000u, fn_dfu, G2_FW_SINCE(2, 2, 7, 14, 684u, 671u), dfu_load_err, dfu_load_err_s);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        codec_dfu_fail_trace(1u);
+#endif
         return -1;
     }
     (void)audio_uart_session_open();
     if (codec_porting_uart_set_baud_58fab6(CODEC_STAGE1_BAUD) != 0) {
-        DFU_LOG(2u, 0x08000000u, fn_dfu, 677u, uart_config_err, uart_config_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_dfu, G2_FW_SINCE(2, 2, 7, 14, 691u, 677u), uart_config_err, uart_config_err_s);
+        DFU_STAGE(2u);
         goto done;
     }
     DRV_Gx8002_Reboot(1u);
@@ -878,27 +901,39 @@ int32_t SVC_CodecDfu(uint32_t reserved)
         (void)audio_uart_send_bytes(&sync[0], 1u);
         g2_delay_ms_4910f4(1u);
         if (attempts < 1) {
-            DFU_LOG(2u, 0x08000000u, fn_dfu, 700u, dfu_m_timeout, dfu_m_timeout_s);
+            DFU_LOG(2u, 0x08000000u, fn_dfu, G2_FW_SINCE(2, 2, 7, 14, 715u, 700u), dfu_m_timeout, dfu_m_timeout_s);
+            DFU_STAGE(3u);
             goto done;
         }
         attempts--;
     }
-    DFU_LOG(4u, 0x10000000u, fn_dfu, 706u, dfu_m_ok, dfu_m_ok_s);
-    if (semantic_CodecReadBootHeader() < 0)
+    DFU_LOG(4u, 0x10000000u, fn_dfu, G2_FW_SINCE(2, 2, 7, 14, 722u, 706u), dfu_m_ok, dfu_m_ok_s);
+    if (semantic_CodecReadBootHeader() < 0) {
+        DFU_STAGE(4u);
         goto done;
-    if (semantic_CodecDownloadBootStage1(stage2_baud) < 0)
+    }
+    if (semantic_CodecDownloadBootStage1(stage2_baud) < 0) {
+        DFU_STAGE(5u);
         goto done;
-    if (semantic_CodecDownloadBootStage2() < 0)
+    }
+    if (semantic_CodecDownloadBootStage2() < 0) {
+        DFU_STAGE(6u);
         goto done;
-    if (semantic_CodecFlashImage() < 0)
+    }
+    if (semantic_CodecFlashImage() < 0) {
+        DFU_STAGE(7u);
         goto done;
+    }
     (void)audio_uart_session_close();
     result = 0;
-    DFU_LOG(3u, 0x0c000000u, fn_dfu, 723u, dfu_ok, dfu_ok_s);
+    DFU_LOG(3u, 0x0c000000u, fn_dfu, G2_FW_SINCE(2, 2, 7, 14, 743u, 723u), dfu_ok, dfu_ok_s);
 
 done:
     if (result != 0) {
-        DFU_LOG(1u, 0x04000000u, fn_dfu, 727u, dfu_failed, dfu_failed_s);
+        DFU_LOG(1u, 0x04000000u, fn_dfu, G2_FW_SINCE(2, 2, 7, 14, 747u, 727u), dfu_failed, dfu_failed_s);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        codec_dfu_fail_trace(stage);
+#endif
         (void)audio_uart_session_close();
     }
     DRV_Gx8002_Reboot(0u);

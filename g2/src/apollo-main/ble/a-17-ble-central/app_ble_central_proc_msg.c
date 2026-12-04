@@ -218,6 +218,7 @@ void _masterConnectEventRetry(uint8_t reason);
 
 #define EVT_CB(fn) ((void (*)(void))(fn))
 
+/* 2.2.7.14 0x4a1b58: adds the ble_diag connect start/fail records (0x4a1ce6, 0x4a1d8c). */
 void _masterConnect(uint8_t event)
 {
     if (!(event & 1u))

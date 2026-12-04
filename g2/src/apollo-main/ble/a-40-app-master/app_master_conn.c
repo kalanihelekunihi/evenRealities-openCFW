@@ -63,7 +63,7 @@ static const char app_label[] = "APP";    /* ROM 0x503ff0 */
 static const char hci_label[] = "HCI";    /* ROM 0x503ff8 */
 static const char source_file[] =
     "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_master.c"; /* ROM 0x6da098 */
-static const char conn_open_fn[] = "appConnOpen"; /* ROM 0x78a2bc */
+static const char conn_open_fn[] = "appConnOpen"; /* ROM 0x78a2bc; 2.2.7.14 appConnOpen 0x50896a: stride and line only */
 static const char security_req_fn[] = "AppMasterSecurityReq"; /* ROM 0x7754ac */
 static const char invalid_conn_id[] = "Invalid connId in AppMasterConnOpen: %d"; /* ROM 0x747a1c */
 
@@ -105,7 +105,7 @@ uint8_t appConnOpen_503d1e(uint8_t init_phys, uint8_t addr_type, uint8_t *addr, 
 
     if (conn_id != 0u) {
         if (conn_id == 0u) {
-            trace_invalid_conn_id(conn_open_fn, 0x37eu, conn_id);
+            trace_invalid_conn_id(conn_open_fn, G2_FW_SINCE(2, 2, 7, 14, 0x386u, 0x37eu), conn_id);
             return 0u;
         }
         g2_app_conn_cb_t *cb = conn_cb(conn_id);

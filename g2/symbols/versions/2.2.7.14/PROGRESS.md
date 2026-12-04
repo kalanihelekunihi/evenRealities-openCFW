@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:51 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:59 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 224 |
-| changed-todo | 20 |
+| changed-done | 229 |
+| changed-todo | 15 |
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -242,6 +242,19 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - reviewed.tsv: layout1_refresh_kind3_slots row (0x5bebfc) is two unchanged functions.
 - Deferred: _ringEnableCccd (0x4c8b6c) adds pending/enabled/attempt fields to the ring state
   (+10..+14) shared with APP_BleRingProcMsg (ring CCCD retry cluster).
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 00:59 CST: codec DFU, display power, ring-unpair bond check, master connect/appConnOpen
+
+- codec_dfu.c SVC_CodecDfu (0x57f090): failures emit 0x50405 {4,0,0,0,0,0,stage,0} (stage 1 load,
+  2 UART, 3 no 'M', 4..7 boot header / stage 1 / stage 2 / flash); 8 lines versioned.
+- display_driver_event_loop.c Disp_Mgr_ThreadHandler (0x4743a4, TSV row 0x474324): power on traces
+  0x20100 {0} and records the tick; power off traces 0x20101 {ms on}; 2 lines versioned.
+- display_ring_unpair_cleanup.c (0x4a484c): AppMasterSecClearAddr only after a confirmed bond
+  removal, else the new "bond clear FAILED" log (0x67b); 3 lines versioned.
+- _masterConnect (0x4a1b58) was already ported (ble_diag connect start/fail); cited.
+- app_master_conn.c appConnOpen (0x50896a): line 0x37e -> 0x386 (stride already guarded).
+- ident.sh at 00:59: only g2c_nema_vg_path.c DIFF (another agent's edit) plus the 3 NEW units.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)

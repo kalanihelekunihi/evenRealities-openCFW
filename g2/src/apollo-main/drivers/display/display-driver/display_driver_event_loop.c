@@ -2,6 +2,7 @@
  * Candidate only: native helper semantics and final linker layout remain gated.
  */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 typedef struct { uint32_t id, arg[8]; } display_driver_message;
 _Static_assert(sizeof(display_driver_message) == 0x24, "native message size");
@@ -43,6 +44,11 @@ extern uint32_t display_driver_case8(uint32_t); /* 0x4ca60e */
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint32_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
 extern void compressed_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+extern uint32_t osKernelGetTickCount(void); /* 2.2.7.14 0x4493dc */
+static uint32_t display_driver_on_tick; /* 2.2.7.14 RAM 0x20074d5c */
+#endif
 static const char display_driver_task[] = "task.displaydrvmgr";
 static const char display_driver_file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\display_mgr\\displaydrv_manager.c";
 static const char display_driver_function[] = "Disp_Mgr_ThreadHandler";
@@ -51,7 +57,8 @@ static const char display_driver_unknown[] = "unknow async command type = %d\r\n
 static const char display_driver_compact_recovery[] = "[task.displaydrvmgr]uled recovery and reflash ok\r\n";
 static const char display_driver_compact_unknown[] = "[task.displaydrvmgr]unknow async command type = %d\r\n";
 
-/* Stock 0x473C44 (Disp_Mgr_ThreadHandler) */
+/* Stock 0x473C44 (Disp_Mgr_ThreadHandler; 2.2.7.14 0x4743a4, TSV row 0x474324).
+ * 2.2.7.14: panel power on/off emit tracepoints 0x20100 {0} and 0x20101 {on-time ms}. */
 void display_driver_event_loop(void) {
     display_driver_message message;
     audio_display_driver_queue_init();
@@ -78,6 +85,14 @@ void display_driver_event_loop(void) {
             (void)display_driver_case1_a();
             display_driver_case1_b();
             display_driver_enabled = 1;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+            {
+                /* 2.2.7.14 0x474454 */
+                uint32_t zero = 0u;
+                display_driver_on_tick = osKernelGetTickCount();
+                audio_uart_ring_wear_persist_48eb32(0x20100u, 1u, &zero);
+            }
+#endif
             break;
         case 2:
             if (display_driver_enabled == 1) (void)display_driver_case2();
@@ -99,6 +114,16 @@ void display_driver_event_loop(void) {
                 display_driver_case5_a();
                 (void)display_driver_case5_b();
                 display_driver_enabled = 0;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+                {
+                    /* 2.2.7.14 0x474490: ticks since power-on (at least 1) to ms, 1000 Hz tick. */
+                    uint32_t elapsed = osKernelGetTickCount() - display_driver_on_tick;
+                    if (elapsed == 0u)
+                        elapsed = 1u;
+                    uint32_t ms = (uint32_t)(((uint64_t)elapsed * 1000u) / 1000u);
+                    audio_uart_ring_wear_persist_48eb32(0x20101u, 1u, &ms);
+                }
+#endif
             }
             break;
         case 6:
@@ -108,7 +133,7 @@ void display_driver_event_loop(void) {
                 (void)display_driver_case3(message.arg[0], message.arg[1], message.arg[2],
                                      message.arg[3], message.arg[4], message.arg[5]);
                 if (audio_log_flags() & 2) audio_log_extended(3, display_driver_task, display_driver_file,
-                                                                         display_driver_function, 0x10d, display_driver_recovery);
+                                                                         display_driver_function, G2_FW_SINCE(2, 2, 7, 14, 0x117, 0x10d), display_driver_recovery);
                 if (audio_log_flags() & 1 || audio_log_flags() & 4)
                     compressed_log_output(0x0c000000, display_driver_compact_recovery, display_driver_compact_recovery);
             }
@@ -118,7 +143,7 @@ void display_driver_event_loop(void) {
             break;
         default:
             if (audio_log_flags() & 2) audio_log_extended(2, display_driver_task, display_driver_file,
-                                                                 display_driver_function, 0x117, display_driver_unknown, message.id);
+                                                                 display_driver_function, G2_FW_SINCE(2, 2, 7, 14, 0x121, 0x117), display_driver_unknown, message.id);
             if (audio_log_flags() & 1 || audio_log_flags() & 4)
                 compressed_log_output(0x08400000, display_driver_compact_unknown,
                                            display_driver_compact_unknown, message.id);
