@@ -461,8 +461,13 @@ See `build/vdiff/2.2.7.14/track.out` for the full list.
 - functions.tsv corrections (2026-12-03): ai_mode_page_process is removed (0x55a538 is the new get_scroll_y_by_offset, now in added.tsv); common_data_handler starts 0x58f852; action_file_list starts 0x593008 (dropped from added.tsv); action_page_data is 226 bytes; prvCommand_teleprompt is 0x587a88..0x587e10; prvCommand_legalregulatory is not removed (moved to 0x587e10).
 - difft harness: a spec must stub every called function whose old-address suffix is not in addrmap (mkui maps those to data 0x7fff01 and the call locks the CPU at 0xeffffffe), and must not stub memcpy 0x439be4 (use `extra={'calls': {...}}`).
 
-## 02:35 CST
+## 02:19 CST
 - _Scanf (0x4d5e48 row) reviewed as unchanged: real 2.2.7.14 body is 0x4d5d90..0x4d686a, same 2778 bytes as 0x4d1638; only call displacements/literals differ (callee 0x541bc2->0x547832, identical body). reviewed.tsv row added.
 - Tracker: changed-done 252, changed-todo 0; removed-handled 64, removed-noC 10; const-done 327; added spans 73/102 covered, 29 uncovered (4352 bytes).
 - Sim v22714n3 (c368d67bd): DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Not tagged yet: 29 added spans still need C or a listed reason.
+
+## 02:31 CST
+- ident.sh (02:19 run): only the expected g2c_nema_vg_path DIFF plus NEW units; checked 2722.
+- named.tsv: 11 rows for the vendored npmx functions first linked in 2.2.7.14 (temperature_set, npmx_charger_task_trigger, cold/cool/warm/hot_temperature_set, ntc/die_temp_meas_interval_set, npmx_common_round/fabs/exp_get). Our build links the same vendored code.
+- Added spans now 78/102 covered, 24 uncovered (3762 bytes).
