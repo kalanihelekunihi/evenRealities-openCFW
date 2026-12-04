@@ -1242,3 +1242,16 @@ Still unwired before the sim (do not tag):
 - Bar (cc): ident-cc SAME 22; sim cc DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).
 - Still open (L1d): urgent entry 0x43d090 and its 12 sites, flush-and-wait callers 0x4c652a/0x4c6532/0x4cbc5e/0x559512,
   kicks 0x559506/0x4c8310, svc_compress_log_mark_rotate_after_ota 0x43c872 (OTA caller 0x44662e).
+
+### 2026-12-04 16:49 CST — L1d mark-rotate-after-OTA + urgent log entry (build cd)
+- compress_log_core.c: svc_compress_log_mark_rotate_after_ota 0x43c872 (level 1 lines 140 not ready / 147 mutex
+  timeout / 161 save failed, 3 attempts 50 ms apart, 0 / -1).
+- ota_service_export.c: ota_trace_elapsed_444976 = 922 _evenOtaTpSuccess 0x4465fe now marks the rotate after a
+  firmware OTA (file type 0) and logs level 1 line 460 on failure (compact 0x04000000).
+- compressed.c: compressed_log_output_urgent_43d090 (no draining-task check; a queued record requests an urgent flush,
+  returns its sequence). No C caller yet: all 12 stock sites are in 922-new code: the EM9305 DFU retry loop 0x4c6454
+  (success log then wait(seq, 200) or flush_and_wait(200), then reset) and the boot/shutdown trace block
+  0x4cba08..0x4cc214 (GPIO0_607F_IRQHandler, wait helper 0x4cbc3a on RAM 0x20076e10). Other flush users also live in
+  922-new code: APP_BootReplayBanner BOD replay 0x5594c0 (kick + wait 300) and a tracepoint path 0x4c8310 (kick).
+  These are their own feature stages (EM9305 DFU retry, power trace, BOD replay), not part of the log port.
+- Bar (cd): ident-cd SAME 22; sim cd DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).

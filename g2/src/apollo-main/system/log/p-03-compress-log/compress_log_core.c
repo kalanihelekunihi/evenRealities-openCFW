@@ -696,4 +696,57 @@ uint8_t svc_compress_log_force_sync_to_files(void)
     audio_log_unlock(g2_clog_consumer_mutex);
     return ok != 0u ? 0u : 2u;
 }
+
+/* 0x43C872: OTA finished, rotate the compress log on next boot. Up to 3 attempts 50 ms apart;
+ * 0 ok, -1 failed. */
+extern int32_t compress_log_manager_mark_rotate_4439ae(void);
+extern int32_t osDelay(uint32_t ticks);                      /* 0x442b2a */
+static const char mark_rotate_fn[] = "svc_compress_log_mark_rotate_after_ota";             /* ROM 0x76eb90 */
+static const char mark_not_ready[] = "mark ota log rotate failed: consumer mutex not ready"; /* ROM 0x73f5d4 */
+static const char mark_not_ready_short[] =
+    "[S200]mark ota log rotate failed: consumer mutex not ready";                         /* ROM 0x73455c */
+static const char mark_timeout[] =
+    "mark ota log rotate failed: consumer mutex timeout (attempt %d/%d)";                 /* ROM 0x71febc */
+static const char mark_timeout_short[] =
+    "[S200]mark ota log rotate failed: consumer mutex timeout (attempt %d/%d)";           /* ROM 0x70fcec */
+static const char mark_save_failed[] =
+    "mark ota log rotate failed: compress manager save failed (attempt %d/%d)";           /* ROM 0x70fd38 */
+static const char mark_save_failed_short[] =
+    "[S200]mark ota log rotate failed: compress manager save failed (attempt %d/%d)";     /* ROM 0x708dec */
+
+int32_t svc_compress_log_mark_rotate_after_ota(void)
+{
+    const int32_t attempts = 3;
+    if (g2_clog_consumer_mutex == NULL) {
+        if (audio_log_flags() & 2u)
+            audio_log_extended(1u, module_tag, source_file, mark_rotate_fn, 140u, mark_not_ready);
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            (void)compress_log_output(0x04000000u, mark_not_ready_short, mark_not_ready_short);
+        return -1;
+    }
+    for (int32_t attempt = 1; attempt <= attempts; attempt++) {
+        if (audio_log_lock(g2_clog_consumer_mutex, CLOG_LOCK_TIMEOUT) != 1) {
+            if (audio_log_flags() & 2u)
+                audio_log_extended(1u, module_tag, source_file, mark_rotate_fn, 147u, mark_timeout,
+                                   attempt, attempts);
+            if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+                (void)compress_log_output(0x04800000u, mark_timeout_short, mark_timeout_short,
+                                          attempt, attempts);
+        } else {
+            int32_t err = compress_log_manager_mark_rotate_4439ae();
+            audio_log_unlock(g2_clog_consumer_mutex);
+            if (err == 0)
+                return 0;
+            if (audio_log_flags() & 2u)
+                audio_log_extended(1u, module_tag, source_file, mark_rotate_fn, 161u, mark_save_failed,
+                                   attempt, attempts);
+            if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+                (void)compress_log_output(0x04800000u, mark_save_failed_short, mark_save_failed_short,
+                                          attempt, attempts);
+        }
+        if (attempt < attempts)
+            (void)osDelay(50u);
+    }
+    return -1;
+}
 #endif

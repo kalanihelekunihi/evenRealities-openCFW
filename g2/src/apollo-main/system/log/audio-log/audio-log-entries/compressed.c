@@ -61,4 +61,25 @@ uint32_t compressed_log_output(uint32_t mask, const char *format, const char *co
     }
     return 0;
 }
+
+/* 2.2.9.22 0x43D090: compact log that must reach flash (reset/shutdown paths). Unlike
+ * 0x43CFF4 it also logs from the draining task, and a queued record always requests an
+ * urgent flush; returns that request's sequence number (0 when nothing was queued). */
+uint32_t compressed_log_output_urgent_43d090(uint32_t mask, const char *format, const char *copy, ...) {
+    if (audio_log_policy(mask) != 0) return 0;
+    uint32_t ipsr;
+    __asm volatile("mrs %0, ipsr" : "=r"(ipsr));
+    if (ipsr || !audio_log_lock_state) return 0;
+    uint32_t token = (mask & 0xffc00000u) | ((uint32_t)(uintptr_t)format & 0x003fffffu);
+    uint8_t result = 0u;
+    if (audio_log_lock(audio_log_lock_state, 500) == 1) {
+        va_list args;
+        va_start(args, copy);
+        result = audio_log_format(token, copy, args);
+        va_end(args);
+        audio_log_unlock(audio_log_lock_state);
+    }
+    if ((result & 1u) == 0u) return 0;
+    return compress_log_flush_request_43d23a(1u);
+}
 #endif

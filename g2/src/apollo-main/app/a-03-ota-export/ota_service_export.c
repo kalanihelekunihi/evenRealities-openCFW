@@ -105,11 +105,17 @@ void ota_trace_event_4448f4(uint32_t file_type, uint8_t kind, uint8_t sub);
 uint32_t ota_trace_file_type_444964(void);
 void ota_trace_elapsed_444976(void);
 #endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t svc_compress_log_mark_rotate_after_ota(void);    /* 922 0x43c872 */
+#endif
 
 static const char module_tag[] = "ota.service"; /* ROM 0x78b660 */
 static const char source_file[] =
     G2_STOCK_ROOT "\\platform\\protocols\\ota_service\\ota_service.c"; /* ROM 0x6e8f74 */
 static const char export_fn[] = "_exportFileParse";   /* ROM 0x781700 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char tp_success_fn[] = "_evenOtaTpSuccess";  /* 922 ROM 0x7aac04 */
+#endif
 static const char set_interface_fn[] = "OTA_SetInterface"; /* ROM 0x78173c */
 static const char name_uart[] = "UART";               /* ROM 0x78de4c */
 static const char name_ble[] = "BLE";                 /* pool word 0x44884c */
@@ -369,6 +375,14 @@ void ota_trace_elapsed_444976(void)
     payload[0] = *(const uint32_t *)(const void *)(audio_ble_ota_export_state + 0x28u);
     payload[1] = (osKernelGetTickCount() - g2_ota_start_tick) / 1000u;
     audio_uart_ring_wear_persist_48eb32(0x70107u, 2u, payload);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 _evenOtaTpSuccess 0x4465fe: a finished firmware OTA (file type 0) also asks the
+     * compress log to rotate on the next boot. */
+    if (*(const uint32_t *)(const void *)(audio_ble_ota_export_state + 0x28u) == 0u &&
+        svc_compress_log_mark_rotate_after_ota() != 0)
+        OTA_LOG(tp_success_fn, 1u, 460u, 0x04000000u,
+                "mark compress log rotation after OTA failed after retries");
+#endif
 }
 #endif
 
