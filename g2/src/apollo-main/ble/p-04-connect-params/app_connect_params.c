@@ -525,3 +525,188 @@ void APP_ConnectParamHandler(uint8_t event, const g2_wsf_msg_hdr_t *msg)
         break;
     }
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22 connection-parameter state and helpers (stage 1 of the port) --------------------
+ * New in 2.2.9.22 (app_connect_params.c, 0x47a2e2..0x47a6a4). Stage 1 adds the state and the
+ * self-contained helpers only; the rewritten callers (_bleSlaveConnUpdate 0x47a6a4,
+ * _connUpdateFinishInd 0x47b96c, APP_ConnectParamHandler 0x47c418, the mode setters 0x47c1dc /
+ * 0x47c27c / 0x47c2fc / 0x47c378 and ble_state_skip_manual_start 0x47c18c) are not wired yet; see
+ * g2/symbols/versions/2.2.9.22/PROGRESS.md. */
+extern void vPortEnterCritical(void);                              /* 2.2.9.22 0x443ce0 */
+extern void vPortExitCritical(void);                               /* 2.2.9.22 0x443cf8 */
+extern uint32_t semantic_OtaTransferActive(void);                  /* 2.2.9.22 0x44ac94 */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length,
+                                                const void *payload); /* 2.2.9.22 0x47c8ca */
+
+/* RAM 0x20004d82: mode of the request on the air; 0x20004d83: newest requested mode. */
+volatile uint8_t audio_ble_inflight_conn_mode_922;
+volatile uint8_t audio_ble_pending_conn_mode_922;
+/* RAM 0x20076574: tick of the last sent request; 0x20076578: request generation (bumped by every
+ * pending-mode set); 0x2007657c: generation captured when the request was sent. */
+uint32_t audio_ble_inflight_tick_922;
+volatile uint32_t audio_ble_request_gen_922;
+uint32_t audio_ble_sent_gen_922;
+/* RAM 0x20077321: the link currently runs the fast profile (set by _connUpdateFinishInd). */
+volatile uint8_t audio_ble_link_fast_922;
+/* RAM 0x20077323: consecutive OTA fast-request rejects; 0x20077324: fast-budget holder bitmask. */
+uint8_t audio_ble_ota_fast_reject_count_922;
+volatile uint8_t audio_ble_fast_budget_mask_922;
+
+static const char phase_set_fn[] = "_firstConnectPhaseSet";
+static const char budget_acquire_fn[] = "APP_BleFastBudgetAcquire";
+static const char budget_release_fn[] = "APP_BleFastBudgetRelease";
+static const char cycle_finish_fn[] = "_firstConnectCycleFinish";
+static const char ota_reject_fn[] = "_otaFastRejectTrack";
+static const char phase_enter[] = "enter";
+static const char phase_exit[] = "exit";
+static const char phase_msg[] = "[CPARAM] first-connect phase %s (%s)";
+static const char phase_short[] = "[ble.param][CPARAM] first-connect phase %s (%s)";
+static const char capped_msg[] = "[CPARAM] fast capped, defer (link=%d, le=%d)";
+static const char capped_short[] = "[ble.param][CPARAM] fast capped, defer (link=%d, le=%d)";
+static const char granted_msg[] = "[CPARAM] fast le=%d (cap%d) link=%d";
+static const char granted_short[] = "[ble.param][CPARAM] fast le=%d (cap%d) link=%d";
+static const char release_msg[] = "[CPARAM] fast budget release link=%d, le=%d";
+static const char release_short[] = "[ble.param][CPARAM] fast budget release link=%d, le=%d";
+static const char cycle_msg[] = "--> sFirstConnectFlag sCurrentParamsHopeUpdataMode = %d";
+static const char cycle_short[] = "[ble.param]--> sFirstConnectFlag sCurrentParamsHopeUpdataMode = %d";
+static const char slow_cycle_done[] = "first-slow-cycle-done";
+static const char ota_reject_msg[] = "[CPARAM] OTA fast request rejected %d/%d";
+static const char ota_reject_short[] = "[ble.param][CPARAM] OTA fast request rejected %d/%d";
+/* ROM 0x785888: 32-byte record; the first 8 bytes (zero) are persisted under key 0x10107. */
+static const uint32_t ota_reject_record[8] = {0u, 0u, 0u, 0u, 0u, 1u, 1u, 3u};
+
+#define FAST_BUDGET_LINKS 3u
+#define FAST_BUDGET_CAP 2
+#define OTA_FAST_REJECT_LIMIT 3u
+
+/* 2.2.9.22 0x47a2e2 */
+void _firstConnectPhaseSet(uint8_t enter, const char *reason)
+{
+    if (audio_tracepoint_pull_connection_flag_20074f8f != enter) {
+        if (audio_log_flags() & 2u)
+            audio_log_extended(3u, module_tag, source_file, phase_set_fn, 0x81u, phase_msg,
+                               enter != 0u ? phase_enter : phase_exit, reason);
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            (void)compress_log_output(0x0c800000u, phase_short, phase_short,
+                                      enter != 0u ? phase_enter : phase_exit, reason);
+    }
+    audio_tracepoint_pull_connection_flag_20074f8f = enter;
+}
+
+/* 2.2.9.22 0x47a366 */
+static uint8_t popcount8(uint8_t bits)
+{
+    uint8_t count = 0u;
+    while (bits != 0u) {
+        count = (uint8_t)(count + (bits & 1u));
+        bits = (uint8_t)(bits >> 1);
+    }
+    return count;
+}
+
+/* 2.2.9.22 0x47a51a: links holding the fast budget. */
+uint8_t APP_BleFastBudgetCount(void)
+{
+    return popcount8(audio_ble_fast_budget_mask_922);
+}
+
+/* 2.2.9.22 0x47a382: 0 when granted (or already held), -3 when FAST_BUDGET_CAP links hold it,
+ * -2 for a bad link index. */
+int32_t APP_BleFastBudgetAcquire(uint8_t link)
+{
+    int32_t status;
+    if (link >= FAST_BUDGET_LINKS)
+        return -2;
+    vPortEnterCritical();
+    if ((audio_ble_fast_budget_mask_922 & (1u << link)) != 0u) {
+        status = 0;
+    } else if (popcount8(audio_ble_fast_budget_mask_922) >= FAST_BUDGET_CAP) {
+        status = -3;
+    } else {
+        audio_ble_fast_budget_mask_922 = (uint8_t)(audio_ble_fast_budget_mask_922 | (1u << link));
+        status = 0;
+    }
+    vPortExitCritical();
+    if (status == -3) {
+        PARAM_LOG(3u, 0x0c800000u, budget_acquire_fn, 0xa3u, capped_msg, capped_short, link,
+                  APP_BleFastBudgetCount());
+    } else {
+        PARAM_LOG(3u, 0x0cc00000u, budget_acquire_fn, 0xa5u, granted_msg, granted_short,
+                  APP_BleFastBudgetCount(), FAST_BUDGET_CAP, link);
+    }
+    return status;
+}
+
+/* 2.2.9.22 0x47a49a */
+void APP_BleFastBudgetRelease(uint8_t link)
+{
+    if (link >= FAST_BUDGET_LINKS)
+        return;
+    vPortEnterCritical();
+    audio_ble_fast_budget_mask_922 = (uint8_t)(audio_ble_fast_budget_mask_922 & ~(1u << link));
+    vPortExitCritical();
+    PARAM_LOG(4u, 0x10800000u, budget_release_fn, 0xb2u, release_msg, release_short, link,
+              APP_BleFastBudgetCount());
+}
+
+/* 2.2.9.22 0x47a528: end of a first-connect cycle. After the slow cycle the phase ends;
+ * otherwise schedule the 60 s slow request and, when the link is not already fast and a restart
+ * was asked for, an immediate fast request. */
+void _firstConnectCycleFinish(uint8_t restart)
+{
+    if (audio_tracepoint_pull_connection_flag_20074f8f == 0u)
+        return;
+    PARAM_LOG(4u, 0x10400000u, cycle_finish_fn, 0xc2u, cycle_msg, cycle_short,
+              audio_ble_requested_conn_mode);
+    if (audio_ble_requested_conn_mode == MODE_SLOW) {
+        _firstConnectPhaseSet(0u, slow_cycle_done);
+        return;
+    }
+    if (restart != 0u) {
+        (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_SLOW, 60000u);
+        if (audio_ble_link_fast_922 == 0u)
+            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_FAST, 0u);
+    } else {
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_SLOW, 60000u);
+    }
+}
+
+/* 2.2.9.22 0x47a5de: count OTA fast requests the central rejected; after three in a row
+ * persist a trace record (key 0x10107) and start over. */
+void _otaFastRejectTrack(uint8_t mode, uint8_t rejected)
+{
+    uint32_t record[8];
+    if (semantic_OtaTransferActive() == 0u || mode != MODE_FAST)
+        return;
+    if (rejected == 0u) {
+        audio_ble_ota_fast_reject_count_922 = 0u;
+        return;
+    }
+    audio_ble_ota_fast_reject_count_922++;
+    PARAM_LOG(1u, 0x04800000u, ota_reject_fn, 0xe0u, ota_reject_msg, ota_reject_short,
+              audio_ble_ota_fast_reject_count_922, OTA_FAST_REJECT_LIMIT);
+    if (audio_ble_ota_fast_reject_count_922 >= OTA_FAST_REJECT_LIMIT) {
+        __builtin_memcpy(record, ota_reject_record, sizeof(record));
+        audio_uart_ring_wear_persist_48eb32(0x10107u, 8u, record);
+        audio_ble_ota_fast_reject_count_922 = 0u;
+    }
+}
+
+/* 2.2.9.22 0x47a686: record the newest requested mode and bump the request generation, so a
+ * retry in _connUpdateFinishInd sends the newest request instead of the one in flight. */
+void app_connect_param_pending_mode_set(uint8_t mode)
+{
+    vPortEnterCritical();
+    audio_ble_pending_conn_mode_922 = mode;
+    audio_ble_request_gen_922++;
+    vPortExitCritical();
+}
+
+/* 2.2.9.22 0x47c362 */
+uint8_t app_connect_param_link_is_fast(void)
+{
+    return audio_ble_link_fast_922;
+}
+#endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

@@ -546,3 +546,18 @@ The function-name log strings in 2.2.9.22 name the new functions: 0x47a2e2 _firs
 - 0x47c418 is APP_ConnectParamHandler (8.4 0x479130), rewritten.
 new_functions.tsv is updated. So the 2.2.9.22 connection-parameter change is bigger than the pending-mode setter: it adds a fast-mode budget (acquire/release with cap and link/LE counts), a first-connect phase machine, OTA fast-request reject tracking, and deferral and stuck detection in _bleSlaveConnUpdate.
 Side-by-side disassembly and ndiffs are in build/ws-app-20261122/v22922/tp/connparam/ (gitignored). The C lives in ble/p-04-connect-params/app_connect_params.c, which has no 2.2.9.22 gates yet.
+
+## 08:41 CST: connection-parameter port, stage 1 (state + helpers), NOT WIRED
+
+**Do not tag 2.2.9.22 while this section lists unwired callers.**
+Added to ble/p-04-connect-params/app_connect_params.c under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`:
+- State: inflight mode (0x20004d82), pending mode (0x20004d83), inflight tick (0x20076574), request generation (0x20076578), sent generation (0x2007657c), link-is-fast (0x20077321), OTA fast-reject count (0x20077323), fast-budget mask (0x20077324). The first-connect phase flag (0x20077322) is the existing audio_tracepoint_pull_connection_flag_20074f8f (sFirstConnectFlag).
+- Helpers: _firstConnectPhaseSet 0x47a2e2, popcount8 0x47a366, APP_BleFastBudgetCount 0x47a51a, APP_BleFastBudgetAcquire 0x47a382, APP_BleFastBudgetRelease 0x47a49a, _firstConnectCycleFinish 0x47a528, _otaFastRejectTrack 0x47a5de, app_connect_param_pending_mode_set 0x47a686, app_connect_param_link_is_fast 0x47c362.
+Build rc=0 for all four versions; ident2 20 DIFF (baseline). Earlier versions are unaffected because everything is inside the #if.
+Still unwired, so nothing calls the helpers yet:
+1. _bleSlaveConnUpdate 0x47a6a4: deferral, stuck resync, sets inflight mode, tick and sent generation.
+2. _connUpdateFinishInd 0x47b96c: three retry sites use pending-vs-inflight; sets link-is-fast; calls _firstConnectCycleFinish.
+3. APP_ConnectParamHandler 0x47c418: clears link-is-fast and calls APP_BleFastBudgetRelease(0) on disconnect, among other changes.
+4. Mode setters: ESS 0x47c1dc, OTA 0x47c27c (fast budget + OTA reject), the new APP_ConnectParamSetSlowMode 0x47c2fc and 0x47c378.
+5. ble_state_skip_manual_start 0x47c18c: calls pending_mode_set(0xa3).
+6. The getter's caller at 0x44642e.
