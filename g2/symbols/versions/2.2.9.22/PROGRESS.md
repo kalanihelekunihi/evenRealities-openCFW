@@ -298,3 +298,15 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - Remaining compact gaps are in rewritten bodies (AppSlaveProcDmMsg x3, smpLogByteArray x3,
   APP_BleHwErrorReset, dmConnUpdExecute "Invalid action set ID", attcConnCback) or generated HCI units whose
   traces are absent in every version (hciEvtProcessLeConnIQReport x2, ConlessIQReport, hciEvtProcessMsg).
+
+## 06:22 appSlaveCb_t 0x80 -> 0x84 (layout only)
+- sources.json: generated app_main.h gains, under G2_FW_VERSION >= 2020922, g2ResolveConnId (u16 +0x76),
+  g2Rsv78 (+0x78), g2FindLtkConnId (+0x79) before advDirected; advDirected +0x7a, advStopCback/advRestartCback
+  +0x7c/+0x80. Link: appSlaveCb size 0x84.
+- Handwritten users gated with G2_FW_SINCE: subsystem children (cb clear +0x7c/+0x80, init clear 0x84 bytes, plus
+  zeroing of +0x76..+0x79 as in AppSlaveInit 0x4c57b6), app_slave_variants restart cb +0x80, app_slave_adv_callbacks
+  advStopCback +0x7c, app_slave_product adv-stop cb +0x7c, g2c_untested_leaves appSlaveLegAdvRestart advDirected 122.
+- Each checked in the link disassembly (#124/#128/#122/#118, memset loop 3x44=0x84) against stock 0x4c4808,
+  0x4c40b4, 0x4c4066, 0x4c573c. ident 19 DIFF; sim DFU_SAME/924/adv 1/display 2/faults 0.
+- Still to port: the logic that uses the new fields (appSecFindLtk 0x4c5534, the reset at 0x4c62dc,
+  AppSlaveProcDmMsg DLE deferral).

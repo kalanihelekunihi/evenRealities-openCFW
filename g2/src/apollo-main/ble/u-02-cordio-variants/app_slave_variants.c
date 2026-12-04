@@ -16,7 +16,7 @@ extern void app_conn_read_remote_feat_timer_start_4bb25c(uint8_t connection);
 extern void audio_ble_pair_storage_refresh(void); /* AppDbReloadResolvingList 0x47B4D4 */
 
 typedef void (*g2_app_adv_restart_cback_t)(void *event);
-#define G2_APP_SLAVE_ADV_RESTART_CBACK 0x7Cu /* appSlaveCb.advRestartCback */
+#define G2_APP_SLAVE_ADV_RESTART_CBACK G2_FW_SINCE(2, 2, 9, 22, 0x80u, 0x7Cu) /* appSlaveCb.advRestartCback (0x84-byte appSlaveCb_t from 2.2.9.22) */
 #define G2_APP_CONN_CB_CONN_ID 0x04u         /* appConnCb_t.connId */
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

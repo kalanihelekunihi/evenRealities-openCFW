@@ -18,12 +18,13 @@ void audio_ble_subsystem_child_532e52(void) {
     }
 }
 void audio_ble_subsystem_child_4b32d4(void) {
-    *(uint32_t *)(void *)(audio_ble_subsystem_link_state_200719c8+0x78u)=0u;
-    *(uint32_t *)(void *)(audio_ble_subsystem_link_state_200719c8+0x7cu)=0u;
+    /* appSlaveCb advStopCback/advRestartCback: +0x7c/+0x80 from 2.2.9.22 (appSlaveAdvModeInit 0x4c4808). */
+    *(uint32_t *)(void *)(audio_ble_subsystem_link_state_200719c8+G2_FW_SINCE(2,2,9,22,0x7cu,0x78u))=0u;
+    *(uint32_t *)(void *)(audio_ble_subsystem_link_state_200719c8+G2_FW_SINCE(2,2,9,22,0x80u,0x7cu))=0u;
 }
 void audio_ble_subsystem_child_4b3c02(void) {
     uint8_t *state=audio_ble_subsystem_link_state_200719c8;
-    for(uint32_t i=0;i<0x80u;i++) state[i]=0u;
+    for(uint32_t i=0;i<G2_FW_SINCE(2,2,9,22,0x84u,0x80u);i++) state[i]=0u; /* sizeof(appSlaveCb_t) */
     for(uint32_t i=0;i<2u;i++) {
         state[0x57u+i]=3u;
         state[0x59u+i]=0u;
@@ -34,6 +35,12 @@ void audio_ble_subsystem_child_4b3c02(void) {
     state[0x5du]=0xffu;
     audio_ble_subsystem_child_4b32d4();
     state[0x74u]=0u;
+#if G2_FW_AT_LEAST(2,2,9,22)
+    /* AppSlaveInit 0x4c57b6: new resolve connId (u16 +0x76), +0x78, find-LTK connId +0x79. */
+    *(uint16_t *)(void *)(state+0x76u)=0u;
+    state[0x78u]=0u;
+    state[0x79u]=0u;
+#endif
     audio_ble_subsystem_child_479418();
     audio_ble_subsystem_primary_callback_slot=audio_ble_subsystem_primary_handler_4b3bec;
 }

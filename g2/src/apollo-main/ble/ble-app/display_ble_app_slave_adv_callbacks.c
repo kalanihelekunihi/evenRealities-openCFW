@@ -61,7 +61,7 @@ static const char s_adv_path[] =
 
 uint32_t appSlaveAdvMode(void)
 {
-    void **const cb = (void **)(void *)(audio_ble_subsystem_link_state_200719c8 + 0x78u);
+    void **const cb = (void **)(void *)(audio_ble_subsystem_link_state_200719c8 + G2_FW_SINCE(2, 2, 9, 22, 0x7cu, 0x78u)); /* advStopCback */
     uint8_t lvl = 0u;
 
     if (cb[0] == (void *)0) {

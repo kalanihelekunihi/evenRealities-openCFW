@@ -78,7 +78,7 @@ typedef struct {
 #define APP_SLAVE_FIND_LTK     0x6cu
 #define APP_SLAVE_DB_HDL       0x70u
 #define APP_SLAVE_IN_PROGRESS  0x74u
-#define APP_SLAVE_ADV_STOP_CB  0x78u
+#define APP_SLAVE_ADV_STOP_CB  G2_FW_SINCE(2, 2, 9, 22, 0x7cu, 0x78u) /* 0x84-byte appSlaveCb_t from 2.2.9.22 */
 /* appDbRec_t fields used here. */
 #define APP_DB_CCC_TBL         0x6cu
 #define APP_DB_PEER_SIGN_CNT   0x80u

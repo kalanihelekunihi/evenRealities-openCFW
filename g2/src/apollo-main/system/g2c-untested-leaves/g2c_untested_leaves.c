@@ -1015,17 +1015,19 @@ const char *general_configure_language_code_get(void)
     }
 }
 
+/* appSlaveCb.advDirected: +0x75, +0x7a from 2.2.9.22 (appSlaveLegAdvRestart 0x4c4070). */
+#define G2_APP_SLAVE_ADV_DIRECTED G2_FW_SINCE(2, 2, 9, 22, 122u, 117u)
 void appSlaveLegAdvRestart(const uint8_t *pMsg)
 {
     uint8_t *cb = audio_ble_subsystem_link_state_200719c8;
     if (pMsg[2] == 40u) {
-        if (cb[117] != 0u) {
-            cb[117] = 0u;
+        if (cb[G2_APP_SLAVE_ADV_DIRECTED] != 0u) {
+            cb[G2_APP_SLAVE_ADV_DIRECTED] = 0u;
             return;
         }
     } else if (pMsg[2] == 39u) {
-        if (cb[117] != 0u) {
-            cb[117] = 0u;
+        if (cb[G2_APP_SLAVE_ADV_DIRECTED] != 0u) {
+            cb[G2_APP_SLAVE_ADV_DIRECTED] = 0u;
             return;
         }
         cb[87] = 3u;
