@@ -829,3 +829,20 @@ Still unwired before the sim (do not tag):
 - Largest added spans otherwise: _bleSlaveProcMsg (0x471F5E, 7634 B), _masterProcMsg (0x4AF5F4, 7340 B), ring
   touch/stall watchdog (0x4AD1C0, 3924 B), evenhub_data_parser (0x4EC2E0, 2910 B).
 - cp1 mutants: not run; load average about 1000.
+
+## 11:08 CST: self/peer OTA flag + peer OTA fuse (2.2.9.22), mapped, NOT ported
+- Stock 922 keeps self/peer OTA status as separate bytes: self 0x20077408, peer 0x20077407 (our C still derives
+  them from audio_ota_packed_status bits, display_ble_ota_status.c). Getters: 0x47ee84 self, 0x47ee8a peer.
+- Added span 0x47DCB4 (608 B, ux_system.c):
+  - 0x47dcb4 UX_SetSelfOtaStatusLocal(state), called only from _RPC_SystemOtaStatusSync (BLE interface only).
+  - 0x47dd2c peer set: generation++ (0x20077224), set tick (0x20077220), peer=1, then arms the _peerOtaFuseCb
+    timer for 3600000 ms. Called from UX_LocalSystemStatusSyncHandler 0x47e6f2.
+  - 0x47dd64 peer clear: returns 1 if it was set and writes the elapsed ms. Called from 0x47de74 (fuse) and 0x47e710.
+  - 0x47dda8 _peerOtaFuseCb(gen): when gen still matches and elapsed >= 1 h, force-clear and log
+    "[OTAFUSE] peer OTA flag stuck %u min, force clear" (line 128, compact 0x08400000).
+- Users: semantic_OtaTransferActive 0x44ac94 (self==1 || peer==1 || export_state==1), and the OTA abort
+  "self=%d" log (already ported, it calls audio_ota_self_status). UX_LocalSystemStatusSyncHandler 0x47E440
+  (remap-todo) case 1 logs "OTA status msg: from %s = %d (self=%d peer=%d)" (line 351) and sets/clears the peer flag.
+- Plan: one unit under G2_FW_AT_LEAST(2,2,9,22): the 922 byte cells, the setter/getters, the peer set/clear and
+  the fuse timer, the _RPC_SystemOtaStatusSync change (line 884 -> 1003, plus the setter call), and the
+  UX_LocalSystemStatusSyncHandler case-1 rewrite. Then build, ident and sim.
