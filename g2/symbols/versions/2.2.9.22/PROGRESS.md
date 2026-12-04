@@ -781,3 +781,18 @@ Still unwired before the sim (do not tag):
   - 82 more calls, with new log sites (transmit types AUDIO_BIN/BLE9305_BIN/BOX, EXTERNAL_FLASH crc verify, bootloader MRAM write failed, close failed, "transmit success", offset/recvTotalLen).
   - Needs a block-by-block port next.
 - op3 split: 0..49, 50..99 and 100..149 are each EQUIVALENT 50/50; 150..199 running.
+
+## 10:52 CST: stage 4c: _fileCmdParse 0x4474b8 entry + START watchdog arm + all log lines, STILL PARTIAL
+
+- ota_service_file_parse.c, 922 only:
+  - Entry: RESULT_CHECK (cid 3) calls ota_rx_arm_44639c and clears ota_accepted_rx_922; START/INFORMATION (cid 0/1) call ota_rx_disarm_4463b2.
+  - START on the BLE interface: epoch++, frame tick, rx disarm, re-arm the 10 s _otaWatchdogCheck(epoch), log "OTA watchdog armed" line 1272, compact 0x0cc00000 (epoch, 90, 300).
+  - After the START session reset on BLE: keep-fast cleared, then ota_accepted_rx_mark(0).
+- Log lines: 48 pairs from the ndiff (applylines922.py), plus 8 tail pairs 1408..1485 -> 1564..1642. The first ndiff range (8.4 size 4830) stopped short of the function's real end; those 8 I checked one by one against the 8.4 tail at 0x446a62..0x446e34. The set of line immediates in the C object equals stock's 57 values.
+- Build rc=0 on all four versions; ident 22 DIFF, same list.
+- STILL NOT WIRED in _fileCmdParse:
+  - ota_accepted_rx_mark(0) at +0xe14 (0x4482cc);
+  - the RESULT_CHECK success path at 0x448a36..0x448a94: clears byte 0x200773c6, BLE-only remove/push of 0x4d312d after 3 s, then _otaWatchdogDisarm("transmit success") before status sync(0). Its 8.4 counterpart still needs comparing;
+  - _otaWatchdogDisarm at +0x15d2;
+  - the rest of the ndiff blocks (mostly register allocation and literal pools) need one more pass.
+- difft cp1, 200 cases each: op0..op2 and op4..op7 are all EQUIVALENT 200/200. op3 split into 4x50 cases: all EQUIVALENT (200/200). No case loops. The single-run op3 stall (no END_PC, killed at about 14.5 min) did not reproduce with 50-case runs, so it was a Renode stall or the wall-clock cap under heavy load (build, ident, sim and the batch running together), not a C bug or an invalid-input stock loop.
