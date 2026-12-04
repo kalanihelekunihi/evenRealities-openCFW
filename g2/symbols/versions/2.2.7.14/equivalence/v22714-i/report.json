@@ -1,0 +1,164 @@
+{
+ "tests": 120,
+ "equal": 120,
+ "differ": 0,
+ "differing_ids": [],
+ "first_diffs": [],
+ "done": true,
+ "overflow": false,
+ "mutants": 2,
+ "killed": 2,
+ "surviving_mutants": [],
+ "verdict": "EQUIVALENT",
+ "spec": "build/ws-app-20261122/specs/v22714-i",
+ "stubs": {
+  "0x43c0e4": [
+   "aeabi_memset_43c0e4"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43de82": [
+   "audio_uart_page_43de82"
+  ],
+  "0x43dfa4": [
+   "audio_uart_page_43dfa4"
+  ],
+  "0x43f09a": [
+   "audio_uart_page_43f09a"
+  ],
+  "0x43f4c0": [
+   "audio_uart_page_43f4c0"
+  ],
+  "0x43f6b8": [
+   "audio_uart_page_43f6b8"
+  ],
+  "0x43fdda": [
+   "audio_uart_lv_obj_height_43fdda"
+  ],
+  "0x44104c": [
+   "audio_uart_page_44104c"
+  ],
+  "0x44127e": [
+   "audio_uart_page_44127e"
+  ],
+  "0x44129e": [
+   "audio_uart_page_44129e"
+  ],
+  "0x44140e": [
+   "audio_uart_page_44140e"
+  ],
+  "0x44143e": [
+   "audio_uart_page_44143e"
+  ],
+  "0x44144c": [
+   "audio_uart_page_44144c"
+  ],
+  "0x44145a": [
+   "audio_uart_page_44145a"
+  ],
+  "0x44a4fa": [
+   "service_time_rtc_refresh"
+  ],
+  "0x44dff2": [
+   "audio_uart_lv_child_get_44dce2"
+  ],
+  "0x44e7a8": [
+   "audio_uart_lv_obj_y_44e498"
+  ],
+  "0x44e7cc": [
+   "audio_uart_lv_scroll_bottom_44e4bc"
+  ],
+  "0x44ea6e": [
+   "lv_obj_get_scroll_end_44e75e"
+  ],
+  "0x450596": [
+   "audio_uart_page_event_code_450286"
+  ],
+  "0x45a878": [
+   "display_driver_uled_mode_45a568"
+  ],
+  "0x46b498": [
+   "system_close_page_factory_0046ae9c"
+  ],
+  "0x49ab66": [
+   "audio_uart_page_499416"
+  ],
+  "0x49ab7e": [
+   "audio_uart_page_49942e"
+  ],
+  "0x49ae66": [
+   "lv_label_set_text_selection_start_499716"
+  ],
+  "0x49aea2": [
+   "lv_label_set_text_selection_end_499752"
+  ],
+  "0x49aee0": [
+   "lv_label_set_recolor_499790"
+  ],
+  "0x49af48": [
+   "audio_uart_page_text_pointer_4997f8"
+  ],
+  "0x559d60": [
+   "teleprompt_ui_visible_lines_5540f0"
+  ],
+  "0x55ade4": [
+   "teleprompt_ui_file_count_555710"
+  ],
+  "0x58e9b6": [
+   "teleprompt_timer_mgr_init_589152"
+  ],
+  "0x58ea1a": [
+   "teleprompt_timer_mgr_deinit_5891b6"
+  ],
+  "0x58eb76": [
+   "teleprompt_timer_mgr_on_state_change_58930a"
+  ],
+  "0x58eed8": [
+   "audio_terminal_list_anim_init_58966c"
+  ],
+  "0x58ef20": [
+   "audio_terminal_ui_stop_voice_5896b4"
+  ],
+  "0x58f04c": [
+   "teleprompt_file_request_busy_5897e0"
+  ],
+  "0x58f3d4": [
+   "teleprompt_controller_post_589b68"
+  ],
+  "0x58f520": [
+   "teleprompt_activity_tick_update_589cb4"
+  ],
+  "0x5900aa": [
+   "teleprompt_is_current_file_58a83e"
+  ]
+ },
+ "calls": {},
+ "data": {
+  "g2_teleprompt_ui_window": "0x2006fb1c",
+  "g2_teleprompt_fsm_ctrl": "0x20109390",
+  "audio_uart_ring_primary_head_cell": "0x20074f5c",
+  "g2_teleprompt_root_20074a7c": "0x20075314",
+  "g2_teleprompt_elapsed_20074a80": "0x20075318",
+  "g2_teleprompt_ui_state_names_20003dec": "0x20003dfc",
+  "g2_teleprompt_ui_event_names_20003e00": "0x20003e10",
+  "APP_PbTxEncodeScrollSync": "0x7fff01",
+  "g2_log_module_length": "0x7fff01",
+  "g2_teleprompt_ui_fsm_table_6a9cf4": "0x7fff01",
+  "lv_obj_set_style_border_width": "0x7fff01",
+  "lv_obj_set_style_pad_bottom": "0x7fff01",
+  "lv_obj_set_style_pad_left": "0x7fff01",
+  "lv_obj_set_style_pad_right": "0x7fff01",
+  "lv_obj_set_style_pad_top": "0x7fff01",
+  "lv_obj_set_style_radius": "0x7fff01",
+  "teleprompt_ui_pause_notify_send_554102": "0x7fff01"
+ },
+ "harness_sha256": "05cd08425034742754b4175228663715a940bdd49cfa345360dd639fcde05677",
+ "stock_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6"
+}

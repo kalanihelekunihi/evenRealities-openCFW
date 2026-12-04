@@ -1,0 +1,52 @@
+{
+ "tests": 240,
+ "equal": 240,
+ "differ": 0,
+ "differing_ids": [],
+ "first_diffs": [],
+ "done": true,
+ "overflow": false,
+ "mutants": 2,
+ "killed": 2,
+ "surviving_mutants": [],
+ "verdict": "EQUIVALENT",
+ "spec": "build/ws-app-20261122/specs/v22714-j",
+ "stubs": {
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x4493dc": [
+   "osKernelGetTickCount"
+  ],
+  "0x58f3d4": [
+   "teleprompt_controller_post_589b68"
+  ],
+  "0x7846f4": [
+   "g2_teleprompt_timer_ops_77c52c"
+  ],
+  "0x78c348": [
+   "g2_teleprompt_timer_rules_783ec4"
+  ]
+ },
+ "calls": {},
+ "data": {
+  "g2_teleprompt_ui_window": "0x2006fb1c",
+  "g2_teleprompt_fsm_ctrl": "0x20109390",
+  "g2_teleprompt_countdown_deadline_20074a74": "0x2007530c",
+  "g2_teleprompt_auto_scroll_deadline_20074a78": "0x20075310",
+  "g2_teleprompt_auto_scroll_running_20075029": "0x200758e0",
+  "g2_teleprompt_countdown_done_2007502a": "0x200758e1",
+  "g2_teleprompt_countdown_running_2007502b": "0x200758e2",
+  "audio_uart_device_role_get": "0x7fff01",
+  "service_time_rtc_refresh": "0x7fff01",
+  "teleprompt_ui_get_scroll_target_y_5548c4": "0x7fff01"
+ },
+ "harness_sha256": "584c757207b85c9246a1448ceffceab1197f842a6419da785db7b67af1b547c7",
+ "stock_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6"
+}

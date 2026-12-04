@@ -1,0 +1,95 @@
+{
+ "sources": [
+  "g2/src/apollo-main/ui/a-54-teleprompt-ui/teleprompt_ui_actions.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 900,
+ "data": {
+  "g2_teleprompt_ui_window": "0x2006fb1c",
+  "g2_teleprompt_fsm_ctrl": "0x20109390",
+  "audio_uart_ring_primary_head_cell": "0x20074f5c",
+  "g2_teleprompt_root_20074a7c": "0x20075314",
+  "APP_PbTxEncodeFileListRequest": "0x7fff01",
+  "APP_PbTxEncodeFileSelect": "0x7fff01",
+  "UX_GetSystemBLEStatus": "0x7fff01",
+  "audio_queue_copy_bytes": "0x7fff01",
+  "g2_log_module_length": "0x7fff01",
+  "g2_teleprompt_file_icon_772a24": "0x7fff01",
+  "g2_translate_lang_pair_font": "0x7fff01",
+  "g2_translate_pause_image": "0x7fff01",
+  "lv_anim_path_linear": "0x7fff01",
+  "lv_obj_set_style_border_width": "0x7fff01",
+  "lv_obj_set_style_pad_bottom": "0x7fff01",
+  "lv_obj_set_style_pad_left": "0x7fff01",
+  "lv_obj_set_style_pad_right": "0x7fff01",
+  "lv_obj_set_style_pad_top": "0x7fff01",
+  "lv_obj_set_style_radius": "0x7fff01",
+  "lv_obj_set_style_shadow_width": "0x7fff01",
+  "semantic_page_in_ensure_window": "0x7fff01",
+  "teleprompt_file_list_get": "0x7fff01",
+  "teleprompt_file_list_reset": "0x7fff01",
+  "teleprompt_line_cache_deinit": "0x7fff01",
+  "teleprompt_page_data_get": "0x7fff01",
+  "teleprompt_page_data_init": "0x7fff01",
+  "teleprompt_page_data_set_window": "0x7fff01",
+  "teleprompt_ui_ai_mode_page_process_554b2c": "0x7fff01",
+  "teleprompt_ui_get_scroll_y_by_page_line_id_554a84": "0x7fff01",
+  "teleprompt_ui_line_in_window_5549e6": "0x7fff01",
+  "teleprompt_ui_page_label_create_555486": "0x7fff01",
+  "teleprompt_ui_scroll_bar_set_value_554d58": "0x7fff01",
+  "teleprompt_ui_scroll_container_scroll_end_check_555200": "0x7fff01",
+  "teleprompt_ui_scroll_event_cb_55545c": "0x7fff01",
+  "teleprompt_ui_window_first_page_for_554a16": "0x7fff01"
+ },
+ "stubs": {
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x5904e8": [
+   "teleprompt_line_view_rebalance"
+  ],
+  "0x559d60": [
+   "teleprompt_ui_visible_lines_5540f0"
+  ]
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 261,
+  "0x43ce9e": 258,
+  "0x559d60": 0,
+  "0x5904e8": 0,
+  "0x4509de": 3,
+  "0x450718": 1,
+  "0x4506e6": 1,
+  "0x450596": 1
+ },
+ "weaken": [
+  "teleprompt_ui_visible_lines_5540f0"
+ ],
+ "mutants": [
+  {
+   "src": 0,
+   "from": "    if (g2_teleprompt_ui_window.paused == 0u)\n        teleprompt_line_view_rebalance();",
+   "to": "    if (g2_teleprompt_ui_window.paused != 0u)\n        teleprompt_line_view_rebalance();",
+   "sym": "teleprompt_ui_collapse_anim_ready_cb_55718c",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "int32_t start = collapse != 0u ? full : 0;",
+   "to": "int32_t start = collapse != 0u ? full : 1;",
+   "sym": "teleprompt_ui_collapse_animate_5571a8",
+   "nth": 0
+  }
+ ]
+}

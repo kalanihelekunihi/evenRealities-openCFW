@@ -115,7 +115,7 @@ extern const char *audio_uart_page_text_pointer_4997f8(const void *label);  /* l
 extern uint32_t g2_log_module_length(const char *text);                     /* strlen */
 extern uint8_t teleprompt_line_cache_get_line(uint32_t gline, char *buf, uint32_t size); /* 0x592380 */
 extern void teleprompt_line_cache_set_focus(uint32_t top_gline);            /* 0x592490 */
-extern void teleprompt_ui_scroll_bar_set_value_55a734(uint32_t top_gline);  /* 2.2.7.14 0x55a734 */
+extern void teleprompt_ui_scroll_bar_set_value_55a734(int32_t top_gline);   /* 2.2.7.14 0x55a734, ui/a-53 */
 extern uint32_t audio_log_flags(void);                                      /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */

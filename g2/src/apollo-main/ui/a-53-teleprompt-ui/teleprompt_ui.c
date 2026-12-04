@@ -722,6 +722,48 @@ void teleprompt_ui_scroll_bar_set_value_554d58(void *bar, int32_t page, int32_t 
     audio_uart_page_43f6b8(thumb, LV_ALIGN_TOP_MID, 0, y);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static const char fn_bar_update[] = "teleprompt_ui_scroll_bar_update"; /* ROM 0x76e02c */
+static const char bar_update_fmt[] = "scrollbar update: top_gline=%d, total_lines=%u, visible_lines=%d, scrollable_lines=%d, y_pos=%d/%d"; /* ROM 0x6e2adc */
+static const char bar_update_fmt_short[] = "[teleprompt.ui]scrollbar update: top_gline=%d, total_lines=%u, visible_lines=%d, scrollable_lines=%d, y_pos=%d/%d"; /* ROM 0x6aca7c */
+
+/* 2.2.7.14 0x55a734 (teleprompt_ui_scroll_bar_update, difft v22714-i): thumb position from the
+ * top global line of the line view; replaces the page/line form above. */
+void teleprompt_ui_scroll_bar_set_value_55a734(int32_t top)
+{
+    const g2_teleprompt_fsm_ctrl_t *ctrl = &g2_teleprompt_fsm_ctrl;
+    const g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    void *thumb;
+
+    if (ui->scroll_bar == NULL || ui->content == NULL || ctrl->total_lines == 0u ||
+        (thumb = audio_uart_lv_child_get_44dce2(ui->scroll_bar, 0)) == NULL)
+        return;
+    int32_t visible = (int32_t)teleprompt_ui_visible_lines_5540f0();
+    int32_t travel = TP_LINE_H * visible - audio_uart_lv_obj_height_43fdda(thumb);
+    int32_t scrollable = (int32_t)ctrl->total_lines - visible;
+    if (top >= (int32_t)ctrl->total_lines)
+        top = (int32_t)ctrl->total_lines - 1;
+    if (scrollable < 1) {
+        scrollable = 1;
+        top = 0;
+    }
+    if (travel < 0)
+        travel = 0;
+    int32_t y = travel * top / scrollable;
+    if (travel < y)
+        y = travel;
+    if (y < 0)
+        y = 0;
+    if (log_extended_on())
+        audio_log_extended(4u, module_tag, source_file, fn_bar_update, 0x227u, bar_update_fmt, top,
+                           ctrl->total_lines, visible, scrollable, y, travel);
+    if (log_compressed_on())
+        (void)compress_log_output(0x11800000u, bar_update_fmt_short, bar_update_fmt_short, top,
+                                  ctrl->total_lines, visible, scrollable, y, travel);
+    audio_uart_page_43f6b8(thumb, LV_ALIGN_TOP_MID, 0, y);
+}
+#endif
+
 void teleprompt_ui_scroll_to_top_554e9c(void)
 {
     (void)teleprompt_controller_post_589b68(TP_REQ_SCROLL_TOP, 0u);

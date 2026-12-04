@@ -102,6 +102,7 @@ extern void *teleprompt_ui_page_label_create_555486(void *parent);
 extern void teleprompt_page_data_init(uint32_t start_page, uint32_t total_pages);   /* 0x58b1c0 */
 extern void teleprompt_page_data_deinit(void);                                      /* 0x58b370 */
 extern void teleprompt_line_cache_deinit(void);                 /* 2.2.7.14 0x591d8c */
+extern void teleprompt_line_view_rebalance(void);               /* 2.2.7.14 0x5904e8 */
 extern const uint8_t *teleprompt_page_data_get(uint32_t page);  /* 0x58b83c, text at +10 */
 extern uint8_t semantic_page_in_ensure_window(uint32_t page);   /* 0x58b8f0 */
 extern void teleprompt_page_data_set_window(uint32_t first_page); /* 0x58b980 */
@@ -460,7 +461,7 @@ uint16_t teleprompt_ui_file_count_555710(void)
     return teleprompt_file_list_get()->count;
 }
 
-/* Stock 0x55571a: menu list scroll begin/end toggles the busy flag. */
+/* Stock 0x55571a (2.2.7.14 0x55adee, difft v22714-h): menu list scroll begin/end toggles the busy flag. */
 void teleprompt_ui_menu_list_event_cb_55571a(void *e)
 {
     uint32_t code = audio_uart_page_event_code_450286(e);
@@ -1340,21 +1341,26 @@ void teleprompt_ui_height_anim_exec_cb_557104(void *obj, int32_t height)
         (void)compress_log_output(0x08000000u, s_anim_invalid, s_anim_invalid);
 }
 
-/* Stock 0x55718c: collapse/expand animation finished. */
+/* Stock 0x55718c (2.2.7.14 0x55c162, difft v22714-h): collapse/expand animation finished;
+ * 2.2.7.14 refills the line view unless paused. */
 void teleprompt_ui_collapse_anim_ready_cb_55718c(void *anim)
 {
     (void)anim;
     g2_teleprompt_ui_window.busy = 0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (g2_teleprompt_ui_window.paused == 0u)
+        teleprompt_line_view_rebalance();
+#endif
 }
 
-/* Stock 0x5571a8 (teleprompt_ui_collapse_animate): 300 ms linear height
+/* Stock 0x5571a8 (teleprompt_ui_collapse_animate; 2.2.7.14 0x55c190, difft v22714-h): 300 ms linear height
  * animation of the text area between 0 and display_lines * 28 px. */
 void teleprompt_ui_collapse_animate_5571a8(uint8_t collapse)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
     if (ui->content == 0) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_collapse, 0x869u, m_collapse_skip);
+            audio_log_extended(2u, module_tag, source_file, fn_collapse, G2_FW_SINCE(2, 2, 7, 14, 0x67du, 0x869u), m_collapse_skip);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_collapse_skip, s_collapse_skip);
         return;

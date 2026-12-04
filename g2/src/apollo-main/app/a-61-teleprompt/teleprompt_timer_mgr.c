@@ -156,7 +156,7 @@ static const char msg_countdown_end_s[] = "[teleprompt.timer]Countdown end, star
             (void)compress_log_output((cflags), name##_s, name##_s, ##__VA_ARGS__);              \
     } while (0)
 
-/* Only in the main page state. */
+/* Only in the main page state (2.2.7.14 0x58e5d8, difft v22714-j). */
 void teleprompt_timer_countdown_start_588d74(void)
 {
     uint32_t ms;
@@ -176,7 +176,8 @@ void teleprompt_timer_countdown_stop_588df4(void)
     g2_teleprompt_countdown_running_2007502b = 0u;
 }
 
-/* Auto mode in the main page, not yet running, interval set, countdown over. */
+/* Auto mode in the main page, not yet running, interval set, countdown over (2.2.7.14 0x58e6a6,
+ * difft v22714-j). */
 void teleprompt_timer_auto_scroll_start_588e42(void)
 {
     if (g2_teleprompt_ui_window.state != TP_UI_STATE_MAIN ||

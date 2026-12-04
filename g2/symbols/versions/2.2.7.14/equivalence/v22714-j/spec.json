@@ -1,0 +1,60 @@
+{
+ "sources": [
+  "g2/src/apollo-main/app/a-61-teleprompt/teleprompt_timer_mgr.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 900,
+ "data": {
+  "g2_teleprompt_ui_window": "0x2006fb1c",
+  "g2_teleprompt_fsm_ctrl": "0x20109390",
+  "g2_teleprompt_countdown_deadline_20074a74": "0x2007530c",
+  "g2_teleprompt_auto_scroll_deadline_20074a78": "0x20075310",
+  "g2_teleprompt_auto_scroll_running_20075029": "0x200758e0",
+  "g2_teleprompt_countdown_done_2007502a": "0x200758e1",
+  "g2_teleprompt_countdown_running_2007502b": "0x200758e2",
+  "audio_uart_device_role_get": "0x7fff01",
+  "service_time_rtc_refresh": "0x7fff01",
+  "teleprompt_ui_get_scroll_target_y_5548c4": "0x7fff01"
+ },
+ "stubs": {
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x4493dc": [
+   "osKernelGetTickCount"
+  ]
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 261,
+  "0x43ce9e": 258,
+  "0x4493dc": 0
+ },
+ "weaken": [],
+ "mutants": [
+  {
+   "src": 0,
+   "from": "    ms = g2_teleprompt_fsm_ctrl.countdown_sec * 1000u;",
+   "to": "    ms = g2_teleprompt_fsm_ctrl.countdown_sec * 999u;",
+   "sym": "teleprompt_timer_countdown_start_588d74",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "        g2_teleprompt_countdown_done_2007502a != 1u)",
+   "to": "        g2_teleprompt_countdown_done_2007502a != 0u)",
+   "sym": "teleprompt_timer_auto_scroll_start_588e42",
+   "nth": 0
+  }
+ ]
+}
