@@ -10,9 +10,9 @@
  *
  * 2.2.9.22 (stock translate.c, partly ported; the span is not cited here on purpose so the
  * tracker keeps it open): every log line moves (G2_FW_SINCE below). Not yet ported, they
- * belong with the translate FSM/UI rewrite: ctrl payload 0x14 -> 0x398 bytes, command 0xa5
- * (FSM event 7, lang switch response), response status 1 instead of 7, the page handler's
- * popup/menu checks and the 44-byte session clear. */
+ * belong with the translate FSM/UI rewrite: response status 1 instead of 7, the page handler's
+ * popup/menu checks and the exit path's new calls. Ported here: the 0x398-byte ctrl size passed
+ * to the FSM, command 0xa5 -> FSM event 7, and the 0x2c-byte session (cleared by sizeof). */
 #include <stdint.h>
 #include <stddef.h>
 
@@ -50,7 +50,7 @@ extern void *g2_translate_action_mutex;                 /* RAM 0x20074af0 */
 extern uint32_t g2_translate_heartbeat_tick;            /* RAM 0x20074aec */
 extern uint32_t g2_translate_display_start_tick;        /* RAM 0x20074ae8 */
 extern void *g2_translate_root_object;                  /* RAM 0x20074afc, LVGL page object */
-extern uint8_t g2_translate_session[16];                /* RAM 0x2011df24, byte 0 = phone app active */
+extern uint8_t g2_translate_session[G2_FW_SINCE(2, 2, 9, 22, 0x2c, 16)]; /* RAM 0x2011df24 (2.2.9.22 0x20117144, 0x2c bytes), byte 0 = phone app active */
 extern uint8_t g2_translate_ui_context[];                /* RAM 0x2000418c, +4 receives the page object */
 extern uint8_t g2_translate_pb_status;                  /* RAM 0x20119efc */
 extern g2_translate_pb_msg_t g2_translate_pb_rx_msg;    /* RAM 0x2006496c */
@@ -90,6 +90,8 @@ extern uint32_t APP_PbTranslateRxFrameDataProcess(const uint8_t *data, uint16_t 
                                                   g2_translate_pb_msg_t *msg);
 
 #define TRANSLATE_APP_ID 5u
+/* Ctrl submessage size passed to the FSM (2.2.9.22: 0x398, descriptor ROM 0x73c590). */
+#define TRANSLATE_CTRL_SIZE G2_FW_SINCE(2, 2, 9, 22, 0x398u, 0x14u)
 #define TRANSLATE_HEARTBEAT_TIMEOUT_MS 20000u
 #define TRANSLATE_EVENT_REPORT_KEY 0x40102u   /* ROM 0x59f46c */
 #define TRANSLATE_DURATION_REPORT_KEY 0x40103u /* ROM 0x59f50c */
@@ -292,13 +294,13 @@ int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
         LOGN(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xb8u, 0xb6u), msg_ctrl, 0x10400000u, short_ctrl, msg->payload[0]);
         switch (msg->payload[0]) {
         case 1u:
-            return translate_machine_handler_596b0c(1u, msg->payload, 0x14u);
+            return translate_machine_handler_596b0c(1u, msg->payload, TRANSLATE_CTRL_SIZE);
         case 2u:
-            return translate_machine_handler_596b0c(4u, msg->payload, 0x14u);
+            return translate_machine_handler_596b0c(4u, msg->payload, TRANSLATE_CTRL_SIZE);
         case 3u:
-            return translate_machine_handler_596b0c(2u, msg->payload, 0x14u);
+            return translate_machine_handler_596b0c(2u, msg->payload, TRANSLATE_CTRL_SIZE);
         case 4u:
-            return translate_machine_handler_596b0c(3u, msg->payload, 0x14u);
+            return translate_machine_handler_596b0c(3u, msg->payload, TRANSLATE_CTRL_SIZE);
         default:
             break;
         }
@@ -308,6 +310,10 @@ int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
     case 2u:
         LOG0(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xc7u, 0xc5u), msg_result, 0x10000000u, short_result);
         return translate_machine_handler_596b0c(5u, msg->payload, 0x850u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case 0xa5u: /* 2.2.9.22: language switch response -> FSM event 7 (1-byte err) */
+        return translate_machine_handler_596b0c(7u, msg->payload, 1u);
+#endif
     case 0xffu:
         LOG0(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 202u, 200u), msg_hb_rx, 0x10000000u, short_hb_rx);
         return translate_machine_handler_596b0c(6u, NULL, 0u);

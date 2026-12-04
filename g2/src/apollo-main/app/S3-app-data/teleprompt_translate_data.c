@@ -98,20 +98,41 @@ __attribute__((aligned(4))) char g2_translate_dst_display[0x1008];
 /* RAM 0x2011df24 (SSRAM): translate session context, 16 bytes. The language
  * pair text the UI shows starts at +1 (RAM 0x2011df25) and is an assembler
  * alias into this object. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 RAM 0x20117144: 0x2c bytes (keys +1/+0xa, "src>dst" label +0x13 as shown by the UI at
+ * 0x608644, use_audio +0x28); the UI label alias follows the label. */
+__attribute__((aligned(4))) uint8_t g2_translate_session[0x2c];
+__asm__(".globl g2_translate_lang_pair_text\n"
+        ".set g2_translate_lang_pair_text, g2_translate_session + 19\n"
+        ".type g2_translate_lang_pair_text, %object\n"
+        ".size g2_translate_lang_pair_text, 18\n");
+#else
 __attribute__((aligned(4))) uint8_t g2_translate_session[16];
 __asm__(".globl g2_translate_lang_pair_text\n"
         ".set g2_translate_lang_pair_text, g2_translate_session + 1\n"
         ".type g2_translate_lang_pair_text, %object\n"
         ".size g2_translate_lang_pair_text, 15\n");
+#endif
 
 /* RAM 0x200041a8 (.data): FSM event names, TRANSLATE_EVENT_COUNT (7) plus
  * the stock _NUM entry; ROM strings 0x77cf7c 0x77cf94 0x77cfac 0x77cfc4
  * 0x77cfdc 0x75bf40 0x773b18 0x784554. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 RAM 0x20004920: 8 events plus _NUM; LANG_SWITCH_RSP (ROM 0x78f148) is event 7 (action
+ * 0x60931c in table slot 7). The .data image is compressed in the stock app, so the order is
+ * taken from the enum use, not read back. */
+const char *g2_translate_event_names[9] = {
+    "TRANSLATE_EVENT_NONE", "TRANSLATE_EVENT_START", "TRANSLATE_EVENT_PAUSE",
+    "TRANSLATE_EVENT_RESUME", "TRANSLATE_EVENT_CLOSE", "TRANSLATE_EVENT_TRANSLATE_RESULT",
+    "TRANSLATE_EVENT_HEARTBEAT", "TRANSLATE_EVENT_LANG_SWITCH_RSP", "TRANSLATE_EVENT_NUM",
+};
+#else
 const char *g2_translate_event_names[8] = {
     "TRANSLATE_EVENT_NONE", "TRANSLATE_EVENT_START", "TRANSLATE_EVENT_PAUSE",
     "TRANSLATE_EVENT_RESUME", "TRANSLATE_EVENT_CLOSE", "TRANSLATE_EVENT_TRANSLATE_RESULT",
     "TRANSLATE_EVENT_HEARTBEAT", "TRANSLATE_EVENT_NUM",
 };
+#endif
 
 /* ---- translate_ui.c ----------------------------------------------------- */
 

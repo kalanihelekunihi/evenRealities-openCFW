@@ -430,10 +430,33 @@ static const uint32_t field_info_6d7ee8[26] = {
 #endif
 };
 /* ROM 0x77cebc */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x73c590: translate ctrl grows to 0x398 bytes: language list (20 x 0x2c items, count
+ * @0x12, items @0x14) plus source/target language bytes(8) @0x384/@0x38e. */
+static const uint32_t field_info_77cebc[14] = {
+    0x00011205u, 0x00010000u, 0x00011609u, 0x000a0002u,
+    0x0001120du, 0x0004000cu, 0x00011211u, 0x00010010u,
+    0x20142815u, 0x002c0014u, 0x00011619u, 0x000a0384u,
+    0x0001161du, 0x000a038eu,
+};
+/* 2.2.9.22 ROM 0x7adc9c: language list item {key bytes(8) @0, label bytes(32) @0xa}. */
+static const uint32_t field_info_7adc9c[4] = {
+    0x00011605u, 0x000a0000u, 0x00011609u, 0x0022000au,
+};
+/* 2.2.9.22 ROM 0x7b65c0: language switch request {key bytes(8)} (tag 9). */
+static const uint32_t field_info_7b65c0[2] = {
+    0x00011605u, 0x000a0000u,
+};
+/* 2.2.9.22 ROM 0x7b8ee0: language switch response {u8 err} (tag 10). */
+static const uint32_t field_info_7b8ee0[1] = {
+    0x10001204u,
+};
+#else
 static const uint32_t field_info_77cebc[5] = {
     0x10001204u, 0x00011609u, 0x000a0002u, 0x400c120cu,
     0x10101210u,
 };
+#endif
 /* ROM 0x745a0c */
 static const uint32_t field_info_745a0c[10] = {
     0x00011605u, 0x04020000u, 0x00011609u, 0x04020402u,
@@ -456,12 +479,23 @@ static const uint32_t field_info_78ec54[1] = {
 static const uint32_t field_info_78f4ec[0] = {
 };
 /* ROM 0x7076d4 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x706c5c: ctrl 0x398 bytes, new oneof tags 9 (lang switch request) and 10 (response). */
+static const uint32_t field_info_7076d4[20] = {
+    0x00011205u, 0x00010000u, 0x00011209u, 0x00010001u,
+    0x2001380du, 0x03980004u, 0x20013811u, 0x08500004u,
+    0x20013815u, 0x00020004u, 0x20013819u, 0x00040004u,
+    0x2001381du, 0x00010004u, 0x20013821u, 0x00010004u,
+    0x20013825u, 0x000a0004u, 0x20013829u, 0x00010004u,
+};
+#else
 static const uint32_t field_info_7076d4[16] = {
     0x00011205u, 0x00010000u, 0x00011209u, 0x00010001u,
     0x2001380du, 0x00140004u, 0x20013811u, 0x08500004u,
     0x20013815u, 0x00020004u, 0x20013819u, 0x00040004u,
     0x2001381du, 0x00010004u, 0x20013821u, 0x00010004u,
 };
+#endif
 static const pb_msgdesc_t g2_pb_msgdesc_77658c;
 static const pb_msgdesc_t g2_pb_msgdesc_7765bc;
 static const pb_msgdesc_t g2_pb_msgdesc_7765d4;
@@ -716,7 +750,23 @@ static const pb_msgdesc_t *const submsg_info_7390a4[13] = {&g2_pb_msgdesc_77c34c
 static const pb_msgdesc_t *const submsg_info_7390a4[12] = {&g2_pb_msgdesc_77c34c, &g2_pb_msgdesc_77c364, &g2_pb_msgdesc_77c37c, &g2_pb_msgdesc_77c394, &g2_pb_msgdesc_77c3ac, &g2_pb_msgdesc_77c3c4, &g2_pb_msgdesc_77c3dc, &g2_pb_msgdesc_77c3f4, &g2_pb_msgdesc_77c424, &g2_pb_msgdesc_77c40c, &g2_pb_msgdesc_77c43c, NULL};
 #endif
 /* ROM 0x78f4e4 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x7b9884 / 0x7a5fc8: language list item. */
+static const pb_msgdesc_t *const submsg_info_7b9884[1] = {NULL};
+static const pb_msgdesc_t g2_pb_msgdesc_7a5fc8 = {
+    field_info_7adc9c, submsg_info_7b9884, NULL, NULL, 2u, 0u, 2u};
+/* 2.2.9.22 ROM 0x7b9888 / 0x7a5fe0 and 0x7b988c / 0x7a5ff8: language switch request / response. */
+static const pb_msgdesc_t *const submsg_info_7b9888[1] = {NULL};
+static const pb_msgdesc_t g2_pb_msgdesc_7a5fe0 = {
+    field_info_7b65c0, submsg_info_7b9888, NULL, NULL, 1u, 0u, 1u};
+static const pb_msgdesc_t *const submsg_info_7b988c[1] = {NULL};
+static const pb_msgdesc_t g2_pb_msgdesc_7a5ff8 = {
+    field_info_7b8ee0, submsg_info_7b988c, NULL, NULL, 1u, 0u, 1u};
+/* 2.2.9.22 ROM 0x7b8ed8: ctrl submessages. */
+static const pb_msgdesc_t *const submsg_info_78f4e4[2] = {&g2_pb_msgdesc_7a5fc8, NULL};
+#else
 static const pb_msgdesc_t *const submsg_info_78f4e4[1] = {NULL};
+#endif
 /* ROM 0x78f4e8 */
 static const pb_msgdesc_t *const submsg_info_78f4e8[1] = {NULL};
 /* ROM 0x78f4d8 */
@@ -728,7 +778,12 @@ static const pb_msgdesc_t *const submsg_info_78f4e0[1] = {NULL};
 /* ROM 0x78f4f0 */
 static const pb_msgdesc_t *const submsg_info_78f4f0[1] = {NULL};
 /* ROM 0x773ae0 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x783780. */
+static const pb_msgdesc_t *const submsg_info_773ae0[9] = {&g2_pb_msgdesc_77ced4, &g2_pb_msgdesc_77ceec, &g2_pb_msgdesc_77ce74, &g2_pb_msgdesc_77ce8c, &g2_pb_msgdesc_77cea4, &g2_pb_msgdesc_77cf04, &g2_pb_msgdesc_7a5fe0, &g2_pb_msgdesc_7a5ff8, NULL};
+#else
 static const pb_msgdesc_t *const submsg_info_773ae0[7] = {&g2_pb_msgdesc_77ced4, &g2_pb_msgdesc_77ceec, &g2_pb_msgdesc_77ce74, &g2_pb_msgdesc_77ce8c, &g2_pb_msgdesc_77cea4, &g2_pb_msgdesc_77cf04, NULL};
+#endif
 /* ROM 0x77658c */
 static const pb_msgdesc_t g2_pb_msgdesc_77658c = {
     field_info_78d2ec, submsg_info_78ef88, NULL, NULL, 1u, 0u, 1u};
@@ -954,7 +1009,7 @@ const pb_msgdesc_t g2_teleprompt_pb_msgdesc_77c304 = {
     G2_FW_SINCE(2, 2, 9, 22, 17u, G2_FW_SINCE(2, 2, 7, 14, 14u, 13u))}; /* 2.2.7.14 ROM 0x78449c; 2.2.9.22 ROM 0x7a5308 */
 /* ROM 0x77ced4 */
 static const pb_msgdesc_t g2_pb_msgdesc_77ced4 = {
-    field_info_77cebc, submsg_info_78f4e4, NULL, NULL, 4u, 0u, 4u};
+    field_info_77cebc, submsg_info_78f4e4, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 7u, 4u), 0u, G2_FW_SINCE(2, 2, 9, 22, 7u, 4u)}; /* 2.2.9.22 ROM 0x7a5fb0 */
 /* ROM 0x77ceec */
 static const pb_msgdesc_t g2_pb_msgdesc_77ceec = {
     field_info_745a0c, submsg_info_78f4e8, NULL, NULL, 5u, 0u, 5u};
@@ -972,4 +1027,4 @@ static const pb_msgdesc_t g2_pb_msgdesc_77cf04 = {
     field_info_78f4ec, submsg_info_78f4f0, NULL, NULL, 0u, 0u, 0u};
 /* ROM 0x77ce5c, translate service (pb_service_translate.c) */
 const pb_msgdesc_t g2_translate_pb_msgdesc = {
-    field_info_7076d4, submsg_info_773ae0, NULL, NULL, 8u, 0u, 8u};
+    field_info_7076d4, submsg_info_773ae0, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 10u, 8u), 0u, G2_FW_SINCE(2, 2, 9, 22, 10u, 8u)}; /* 2.2.9.22 ROM 0x7a5f50 */

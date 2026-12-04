@@ -335,3 +335,31 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - The translate.c added span stays open on purpose (span address not cited): the rest of the file belongs with
   the translate FSM/UI rewrite (language switch feature), see the next entry.
 - Build 06:36; ident2 unchanged (19 audit DIFFs + g2c). Sim v22922z: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## 06:55 translate language switch: pb descriptors + FSM (2.2.9.22)
+- What changed in stock: the translate app gains a language-switch feature. translate.c, translate_fsm.c and
+  translate_ui.c were rebuilt (added spans 0x606758 translate.c, 0x6073F4 / 0x60797C UI, 0x6084A8 UI tail +
+  FSM 0x608d18..0x6093c8); the old functions are the "removed" rows of g2-translate*.
+- pb (pb_descriptors_data.c, whole tree compared word for word against stock ROM 0x7a5f50 with
+  v22922/pbdump.py: PB_SAME): top message 10 fields (new oneof tag 9 lang switch request bytes(8), tag 10
+  response u8); ctrl 0x14 -> 0x398 (language list count @0x12, 20 x 0x2c items @0x14 {key bytes(8), label
+  bytes(32)}, source/target key bytes(8) @0x384/@0x38e). Tags 2/@0xc/@0x10 keep their offsets, so the old
+  FSM still reads the same fields.
+- FSM (translate_fsm.c): 8 events (table ROM 0x78f208), context 0x10 -> 0x2c (src +1, dst +0xa, "src>dst"
+  label +0x13 via snprintf(18) 0x608d18, use_audio +0x28), bounded key copy 0x608d48, app_open per 0x608f0a
+  (unsupported status 3, passed to UI stop), close per 0x6091ca (errCode log 250, passed to UI stop),
+  lang_switch_rsp 0x60931c (UI event 10 applied / 11 failed), all log lines (107/111/118/125, 143/157/174/
+  181/193, 250, 270, 290, 305/310). Checked in the link disassembly (offsets 900/902/910/912, #44 clears,
+  str [r4,#40], 10+cinc, table 0x20, names 0x24).
+- translate.c: ctrl size 0x398 to the FSM, command 0xa5 -> event 7 (len 1); session extern 0x2c (exit clear).
+- Data: g2_translate_session 0x2c; the UI label alias now points at +0x13 (what the 2.2.9.22 UI shows,
+  0x608644); event names 9 (LANG_SWITCH_RSP at 7; order from the enum use, the .data image is compressed).
+- NOT yet ported (open): translate_ui_lang_list_load 0x607ac6 (menu items from the ctrl list, needs the menu
+  config at RAM 0x20004944) and the rest of the translate UI rewrite (0x6073F4, 0x60797C, 0x6084a8..0x608d18:
+  menu, lang applied/failed, mode change), translate.c common handler status 1 and new CommResp 0x5e6736,
+  page handler popup checks (0x468c8a/0x468c92), exit path calls (0x463388(5), 0x607c2c).
+- Tracker caveat: spans can be "covered" by a coincidental 2.2.6.10 address in a guarded file. Found two
+  (0x59e8b0 navigation end-session, hit by 0x59ec28/0x59e9e2; 0x4649d0 menu boundary wrap, hit by 0x464bb2
+  in ~20 files); track4.py now lists them as FALSEHIT. Every covered span needs a by-name check before the tag.
+- ident2: unchanged (only the 19 audit DIFFs + g2c). Sim v22922aa: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Tracker: changed-done 124/548, const-done 343/364, removed-handled 58/279, added 69/233 (FALSEHIT-corrected).
