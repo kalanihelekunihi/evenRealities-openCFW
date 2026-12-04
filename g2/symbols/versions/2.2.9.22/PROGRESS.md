@@ -1024,3 +1024,8 @@ Still unwired before the sim (do not tag):
     - The rebuild: clean the root, reset the slide and frame cells and view_mode/submenu_index, fill the top level, clear custom_active, select row 0x20076a00, then build_custom_frame and build_custom_level(0).
   - 0x468d84 is a wrapper for 0x468d8c.
 - 13:46 CST: M5d verified on build `bg`. ident shows 22 DIFF, the same list. Sim `bg`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- M5e (2.2.9.22 gated, not called yet): menu_consume_nav_intent_4681f8 takes the nav intent (0x2007738e) and clears it.
+  - 1 = leave the sub-menu if view_mode==1; otherwise log at line 3115 (level 2, mask 0x08000000).
+  - 2 = RequestDisplayStop(3,0,0,0), master only.
+- 13:55 CST: M5e verified on build `bh`. ident shows 22 DIFF, the same list. Sim `bh`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- Wiring status: the new Menu_ui_event_handler 0x468f2c can't be wired yet. Its DATA path is Menu_ReflashEventHandler 0x466fcc (changed), which calls menu_inject_event 0x464b9c (changed, 4884 B), menu_apply_result 0x4682bc, menu_key_event_send 0x466e58 (changed, no C), inject_absolute 0x465eb0 and jump_instant 0x4663c4. Its tick path (event 4) needs generic_animation update/get_frame. The plan is to port apply_result, then Reflash and inject_event in stages, and then swap the registry callback under the gate in a single verified stage.

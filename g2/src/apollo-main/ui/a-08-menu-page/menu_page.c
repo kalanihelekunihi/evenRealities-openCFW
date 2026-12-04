@@ -1901,4 +1901,27 @@ void menu_refresh_custom_468d84(void)
 {
     menu_refresh_custom_468d8c();
 }
+
+/* ---- 2.2.9.22 stage M5e: menu_consume_nav_intent ---- */
+static const char fn_consume_nav[] = "menu_consume_nav_intent"; /* 2.2.9.22 ROM 0x7a2590 */
+
+/* 2.2.9.22 0x4681f8: run the navigation intent left by menu_mode_set1/set2 (0x462d52/0x462d5c):
+ * 1 = back out of the open sub-menu, 2 = close the menu page (master only). */
+void menu_consume_nav_intent_4681f8(void)
+{
+    uint8_t mode = g2_menu_mode_922;
+    g2_menu_mode_922 = 0u;
+    if (mode == 1u) {
+        if (g2_menu_view_mode_922 == 1u) {
+            menu_leave_submenu_468cc0();
+        } else {
+            /* 2.2.9.22 ROM 0x74efac / 0x72d210 */
+            MENU_LOG(fn_consume_nav, 2u, 3115u, 0x08000000u,
+                     "menu_cb_request_back ignored: already at top level");
+        }
+    } else if (mode == 2u) {
+        if (audio_uart_device_role_get() == 1u)
+            audio_system_alert_close_464c36(3u, 0u, 0u, 0u);
+    }
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
