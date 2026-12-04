@@ -78,6 +78,7 @@ static uint32_t classify(const uint8_t *params,uint32_t threshold,uint32_t slow)
 uint32_t audio_ble_is_conn_params_fast(const void *params) {
     return classify((const uint8_t *)params,25u,0u);
 }
+/* 2.2.9.22: _isConnParamsSlow at 0x47AB90 (slow profile, see PROGRESS 09:42). */
 /* Stock 0x476FE2 (_isConnParamsSlow) */
 uint32_t audio_ble_is_conn_params_slow(const void *params) {
     return classify((const uint8_t *)params,G2_FW_SINCE(2, 2, 9, 22, 36u, 72u),1u);

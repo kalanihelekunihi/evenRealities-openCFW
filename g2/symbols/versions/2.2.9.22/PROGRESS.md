@@ -803,3 +803,29 @@ Still unwired before the sim (do not tag):
 - Final pass: the distinct stock 922 callees of _fileCmdParse (30) all map to C callees in the object, counting the outliner and indirect calls through the remove_delayed pointer: arm 1, rx-disarm 2, accepted-rx mark 2, watchdog disarm 1, trace_elapsed 4, status sync 2, tick 3, OTASetFastMode 1, export_mode_set 1, persist 1, fs heal 1. Line immediates were already equal (stage 4c).
 - Build rc=0 on all four versions; ident 22 DIFF, same list.
 - The OTA watchdog / accepted-rx / keep-fast / SetSlowMode feature has no remaining unwired caller.
+
+## 10:59 CST: sim an, tracker citations, next-target survey
+- Sim v22922an (after the _fileCmdParse finish 499112a3e): DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Tracker citations (comment lines only, no code change): _fileCmdParse 0x4474B8, _fileRawDataParse 0x448D8C,
+  _isConnParamsSlow 0x47AB90, _connectParamReq 0x47B474, _thread_pb_msg_handler 0x485638. Tracker:
+  changed-done 138 -> 140, remap-done 21 -> 24, changed-todo 294, remap-todo 36, remap-noC 35; added 24/213 covered.
+- OPEN (found while checking the OTA rows): _RPC_SystemOtaStatusSync 0x446C84 changed: log line 884 -> 1003, and on
+  BLE interface (0x200773ad == 0) it now calls the new UX_SetSelfOtaStatusLocal(state) 0x47dcb4 (RAM flag 0x20077408,
+  logs "[OTAFLAG] self OTA status %u -> %u" line 72 ux_system.c, compact 0x0c800000). The flag is read near
+  UX_SendRingStatusToPeer / UX_GetSelfRingStatus, so it is part of a self/peer OTA-flag feature: port it as one unit.
+- FUN_004448f4 row (922 0x44657e): ndiff shows the 922 body equal to the 8.4 prefix; the extra 8.4 bytes are the next
+  functions (TSV size overshoot). Not changed code; needs only a by-name check.
+- Translate UI survey (922 0x6073F4..0x608D18, 32 functions; new: translate_menu_cb, translate_menu_timeout_converge,
+  translate_ui_action_lang_applied/_failed, translate_ui_lang_list_load). Its external new callees are the rewritten
+  menu framework: 0x462d52/0x46319e (custom-menu span 0x462D52: menu_set_custom, menu_clear_custom,
+  menu_fill_custom_top_level, menu_apply_pending_custom, menu_process_pending_fifo, menu_session_realign,
+  menu_sub_state_get), 0x4685ce/0x46888c/0x46889a/0x4688ba/0x468a48 (span 0x467F8C: Menu_ui_event_handler,
+  menu_enter_submenu, menu_submenu_get/set_switch, menu_apply_result, menu_check_deadlines, ...), plus
+  0x5a3bf0 (7 calls), LangSwitchReq 0x5e6868, 0x5e6994, 0x60691c, 0x6097c0.
+- The same menu framework backs conversate (span 0x5C71B0: conversate_menu_cb, lang/interface applied/failed) and
+  evenhub_menu (0x4F2B78). Order: menu framework first (menu_inject_event 0x464E48, Menu_ui_event_handler
+  0x4673CA, Menu_common_data_handler 0x463E04, Menu_ReflashEventHandler 0x466FCC, menu_inject_event_absolute
+  0x465EB0 + spans 0x462D52/0x465444/0x467F8C), then translate UI, conversate UI and evenhub menu.
+- Largest added spans otherwise: _bleSlaveProcMsg (0x471F5E, 7634 B), _masterProcMsg (0x4AF5F4, 7340 B), ring
+  touch/stall watchdog (0x4AD1C0, 3924 B), evenhub_data_parser (0x4EC2E0, 2910 B).
+- cp1 mutants: not run; load average about 1000.

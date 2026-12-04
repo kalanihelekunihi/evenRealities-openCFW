@@ -172,6 +172,7 @@ void threadBleMsgRxDeinit(void)
 }
 
 /* Drain the queue without blocking; NULL entries are skipped, every node is freed. */
+/* 2.2.9.22: _thread_pb_msg_handler at 0x485638 (case 0x800 OTA inactivity abort, pair-erase line, unpair reason). */
 void _thread_pb_msg_handler(void)
 {
     msgrx_node_t *node = NULL;

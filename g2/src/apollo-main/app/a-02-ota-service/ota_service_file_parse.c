@@ -234,6 +234,7 @@ extern uint32_t ota_last_frame_tick_922;              /* RAM 0x20076b78 */
             (((xfer)->recv_total * 1000u) >> 10) / (g2_ota_last_tick - g2_ota_start_tick)); \
 } while (0)
 
+/* 2.2.9.22: _fileCmdParse at 0x4474B8 (OTA watchdog arm/disarm, accepted-rx mark, line set checked by ndiff). */
 void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
 {
     g2_ota_transfer_t *const xfer = &g2_ota_transfer;
@@ -701,6 +702,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
     _evenOtaReplyToAPP(OTA_CMD_CONTROL, 1u, 0u);
 }
 
+/* 2.2.9.22: _fileRawDataParse at 0x448D8C (accepted-rx mark, watchdog check, line set checked by ndiff). */
 void _fileRawDataParse(const uint8_t *data, uint16_t len)
 {
     g2_ota_transfer_t *const xfer = &g2_ota_transfer;

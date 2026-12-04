@@ -26,6 +26,7 @@ static void log_skip(uint8_t severity,uint32_t line,uint32_t compressed,
         (void)compressed_log_output(compressed,short_message,short_message);
 }
 /* Stock 0x47761C (_connectParamReq) */
+/* 2.2.9.22: _connectParamReq at 0x47B474 (see PROGRESS 09:54 stage 2g). */
 void audio_ble_connect_param_request(uint8_t mode) {
     uint8_t *controller=audio_ble_controller;
     if(controller==0||controller[0x56u]==0u) {
