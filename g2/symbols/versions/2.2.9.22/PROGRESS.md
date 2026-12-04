@@ -454,3 +454,13 @@ added covered 37 of 233 uncovered 196 bytes 108614
   Onboarding_NewsWidget_init (-> 0x51fc14), onboarding_news_scroll_load_news_data (-> 0x484c60),
   navigation_container_A_fade_in_complete_cb (-> 0x56057e), navigation_ui_exit_page_handler (-> 0x55db4c),
   teleprompt_action_app_resume (-> 0x5a17e0), am_devices_mspi_jbd4010_configure (0x598d7c -> 0x5ac1b4).
+- 07:41 follow-up on the swapped callees (normalised similarity, old body vs the address actually called):
+  functions.tsv has mis-mapped rows. Same function at a different 2.2.9.22 address than the row says:
+  SVC_Settings_GetMaxLum 0x4700a0 (row 0x4700C2, sim 0.95), app_ble_phone_type_get 0x4c9566 (row 0x4CE170, 1.00),
+  health_ext_widget_page_create 0x50f9e4 (row 0x5100EE, 0.95), navigation_hide_container_B_thunk 0x56057e (row
+  0x560576, 1.00). Rows marked removed that still exist: svc_universal_setting_init 0x486c80 (0.95),
+  navigation_free_max_map_buffer 0x55db4c (0.93), teleprompt_request_display 0x5a17e0 (0.98). Each needs its real
+  diff checked and ported, and the tracker needs a per-row override (reviewed.tsv) once done. Real rewrites
+  (sim < 0.5): onboarding_common_data_handler -> 0x48609e, FUN_004ae884 -> 0x4bdd64, FUN_004bc3f4 -> 0x4c9640,
+  Onboarding_NewsWidget_init_Reflash -> 0x51fc14. The vdiff address mapping should be re-run before trusting
+  tracker counts for the tag.
