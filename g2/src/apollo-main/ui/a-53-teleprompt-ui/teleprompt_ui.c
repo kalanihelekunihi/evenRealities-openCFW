@@ -272,6 +272,14 @@ static const char clamp_max[] = "Clamped target_y from %d to max %d"; /* ROM 0x7
 static const char clamp_max_short[] = "[teleprompt.ui]Clamped target_y from %d to max %d"; /* ROM 0x72e79c */
 
 static const char fn_by_page_line[] = "teleprompt_ui_get_scroll_y_by_page_line_id"; /* ROM 0x7448dc */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static const char fn_by_offset[] = "teleprompt_ui_get_scroll_y_by_offset"; /* 2.2.7.14 ROM 0x756f30 */
+static const char by_offset_null[] = "scroll_obj or line_content is NULL"; /* 2.2.7.14 ROM 0x762d94 */
+static const char by_offset_null_short[] = "[teleprompt.ui]scroll_obj or line_content is NULL"; /* 2.2.7.14 ROM 0x7361d8 */
+static const char by_offset_fmt[] = "scroll_offset=%d, speed=%d, base=%d, max=%d, target_y=%d"; /* 2.2.7.14 ROM 0x720f64 */
+static const char by_offset_fmt_short[] =
+    "[teleprompt.ui]scroll_offset=%d, speed=%d, base=%d, max=%d, target_y=%d"; /* 2.2.7.14 ROM 0x704c8c */
+#endif
 static const char fn_ai_page[] = "teleprompt_ui_ai_mode_page_process"; /* ROM 0x75afec */
 static const char label_null[] = "page_label is NULL"; /* ROM 0x783f28 */
 static const char label_null_short[] = "[teleprompt.ui]page_label is NULL"; /* ROM 0x75b010 */
@@ -814,6 +822,60 @@ void teleprompt_ui_file_list_input_554f4c(uint32_t code)
 
 void teleprompt_ui_scroll_container_scroll_end_check_555200(uint8_t force);
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x55a538 (teleprompt_ui_get_scroll_y_by_offset): line-aligned
+ * target y from the last synced scroll position, doubled above speed 100,
+ * rounded away from the base and clamped to the line box. The result becomes
+ * the new base. */
+int32_t teleprompt_ui_get_scroll_y_by_offset_55a538(void *obj, int32_t offset, int32_t speed)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+
+    if (obj == NULL || ui->line_box == NULL) {
+        if (log_extended_on())
+            audio_log_extended(1u, module_tag, source_file, fn_by_offset, 0x1b3u, by_offset_null);
+        if (log_compressed_on())
+            (void)compress_log_output(0x04000000u, by_offset_null_short, by_offset_null_short);
+        return 0;
+    }
+    int32_t view = audio_uart_lv_obj_height_43fdda(obj);
+    int32_t box = audio_uart_lv_obj_height_43fdda(ui->line_box);
+    int32_t max = view < box ? box - view : 0;
+    int32_t base = ui->last_scroll_y;
+    if (base < 0)
+        base = 0;
+    if (max < base)
+        base = max;
+    int32_t delta = speed > 100 ? offset << 1 : offset;
+    int32_t target;
+    if (delta >= 1)
+        target = TP_LINE_H * ((delta + base + (TP_LINE_H - 1)) / TP_LINE_H);
+    else if (delta < 0)
+        target = TP_LINE_H * ((delta + base) / TP_LINE_H);
+    else
+        target = base;
+    if (target < 0)
+        target = 0;
+    if (max < target)
+        target = max;
+    if (log_extended_on())
+        audio_log_extended(4u, module_tag, source_file, fn_by_offset, 0x1d7u, by_offset_fmt, offset, speed, base, max,
+                           target);
+    if (log_compressed_on())
+        (void)compress_log_output(0x11400000u, by_offset_fmt_short, by_offset_fmt_short, offset, speed, base, max,
+                                  target);
+    ui->last_scroll_y = target;
+    return target;
+}
+
+/* 2.2.7.14: no end check when the target is already reached. */
+static void scroll_or_request(g2_teleprompt_ui_t *ui, int32_t target, uint8_t request)
+{
+    if (target != audio_uart_lv_obj_y_44e498(ui->content))
+        (void)teleprompt_controller_post_589b68(request, (uint32_t)target);
+}
+#define TP_SCROLL_TARGET(obj, offset, speed) teleprompt_ui_get_scroll_y_by_offset_55a538((obj), (offset), (speed))
+#else
 static void scroll_or_request(g2_teleprompt_ui_t *ui, int32_t target, uint8_t request)
 {
     if (target == audio_uart_lv_obj_y_44e498(ui->content))
@@ -821,8 +883,11 @@ static void scroll_or_request(g2_teleprompt_ui_t *ui, int32_t target, uint8_t re
     else
         (void)teleprompt_controller_post_589b68(request, (uint32_t)target);
 }
+#define TP_SCROLL_TARGET(obj, offset, speed) teleprompt_ui_get_scroll_target_y_5548c4((obj), (offset), (speed))
+#endif
 
-/* Main reading screen input. event + 0x10 points at {speed, offset}. */
+/* Main reading screen input. event + 0x10 points at {speed, offset}.
+ * 2.2.7.14 0x55a972: targets come from get_scroll_y_by_offset. */
 void teleprompt_ui_main_input_554fae(uint32_t code, const uint8_t *event)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -848,7 +913,7 @@ void teleprompt_ui_main_input_554fae(uint32_t code, const uint8_t *event)
         } else if (ui->content != NULL && ui->busy == 0u) {
             const g2_teleprompt_scroll_input_t *in = *(const g2_teleprompt_scroll_input_t *const *)(event + 0x10);
             int32_t offset = code == INPUT_SCROLL_UP ? -in->offset : in->offset;
-            int32_t target = teleprompt_ui_get_scroll_target_y_5548c4(ui->content, offset, in->speed);
+            int32_t target = TP_SCROLL_TARGET(ui->content, offset, in->speed);
             scroll_or_request(ui, target, code == INPUT_SCROLL_UP ? TP_REQ_SCROLL_UP : TP_REQ_SCROLL_DOWN);
         }
     } else if (code == INPUT_CLOSE) {
@@ -863,7 +928,7 @@ void teleprompt_ui_main_input_554fae(uint32_t code, const uint8_t *event)
                 ui->flag_45 = 0u;
                 if (down == 0u)
                     offset = lines * -TP_LINE_H;
-                int32_t target = teleprompt_ui_get_scroll_target_y_5548c4(ui->content, offset, 0);
+                int32_t target = TP_SCROLL_TARGET(ui->content, offset, 0);
                 scroll_or_request(ui, target, down != 0u ? TP_REQ_SCROLL_DOWN : TP_REQ_SCROLL_UP);
             }
         } else {
