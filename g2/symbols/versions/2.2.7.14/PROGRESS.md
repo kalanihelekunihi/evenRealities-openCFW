@@ -57,17 +57,16 @@ Added spans: 80 of 110 are uncovered (13,026 bytes).
   - `ann2.py`, `cl2.py`, `logargs.py`: listings
 
 ## Next (teleprompt, in order)
-1. Done: scroll_event_cb 0x55ac28 (v22714-k), scroll_sync_send 0x55ab88 (v22714-l), main_page_create 0x55afd0 (v22714-m), display_main_page 0x55b2b8 (v22714-n), page_data/ai_sync/scroll_sync (v22714-o), get_scroll_y_by_offset/main_input (v22714-p).
+1. Done: scroll_event_cb 0x55ac28 (v22714-k), scroll_sync_send 0x55ab88 (v22714-l), main_page_create 0x55afd0 (v22714-m), display_main_page 0x55b2b8 (v22714-n), page_data/ai_sync/scroll_sync (v22714-o), get_scroll_y_by_offset/main_input (v22714-p), display_menu_page/update_elapsed_time (v22714-q), fsm_handler/event_name + tables (v22714-r).
 2. **UI rewrites onto the line view:**
-   - UI FSM table 0x6a9cf4: page_switch_prev/next were removed; ai_sync stays (now 0x55bac0)
-   Then drop the transitional fields.
+   - Done: UI FSM table (now 0x6c5068, 17 events).
+   - Left: drop the transitional UI struct fields (assert sizeof 0x1bc).
 3. **Removed in 2.2.7.14:**
    - get_scroll_target_y, window_scroll_max, line_in_window, window_first_page_for, get_scroll_y_by_page_line_id, scroll_end_check, page_label_create/set_text, window_labels_refresh
    - teleprompt_page_data.c (all of it)
    Guard them out for 2.2.7.14 once there are no callers.
 4. **Controller and FSM:**
-   - Teleprompt_common_data_handler 0x58f8de
-   - Teleprompt_ui_event_handler 0x58f99c (the event codes shifted: elapsed went 0x12→0x10)
+   - Done (static): Teleprompt_common_data_handler 0x58f852, Teleprompt_ui_event_handler 0x58f99c
    - teleprompt_action_app_start 0x592a2a
    - action_file_list 0x593056
    - action_page_data 0x5930b0 (calls on_page_data)
