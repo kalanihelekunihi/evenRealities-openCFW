@@ -942,3 +942,19 @@ Still unwired before the sim (do not tag):
   - .data anim descriptor at 0x200032e0.
   - OPEN: the 922 meaning of 0x200769c8 (an int used as width; at 0x467fb8 it is also used for the rubber band), The C comments give 8.4/7.14 addresses, and rammap returned no votes, so this must be confirmed before porting. CONFIRMED from menu_jump_to_item_instant 0x4663c4: 0x200769bc is the menu root ('Menu page not initialized'), 0x200769e0 is item_count, and 0x200769e4 is current_index ('Already at target item'). Root-to-current spans 0x28 in 922 against 0x1c in the C layout, so 922 inserts three words; 0x200769c8 is one of them. At 0x4679fe: 0x200769cc = text width (at least 205) and 0x200769c8 = row width (text width + 84). Both are new 922 cells set by the level builder; 0x200769c4 is also read there.
 - 12:42 CST: M4a and the citations verified on build `ax`. ident shows 22 DIFF, the same list. Sim `ax`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+
+## 12:55 CST: stages M4b + M4c (gated, not called yet)
+- M4b menu_render_sub_states 0x466ac4 and the row status helper 0x4669e4:
+  - Status slot: a 24x24 obj per row at x = row_width - 58, y = (50 - 24)/2, with no bg/border/outline/shadow/pad, and SCROLLABLE and CLICKABLE removed.
+  - Per row (child = row - 1): loading==1 on this child shows the 25-frame spinner (period 50, loop) with the delete-event cb 0x466970. loading==2 on this child shows the option icon (node +24 options[st+8], fallback 0x79d080) and sets the label to the translated option key. A switch group shows on 0x79c0dc / off 0x79c0c0. Otherwise the selected child gets the mark 0x79b004.
+  - Image opa is 255 on the current row and 32 elsewhere. Log line 2282 fires when creating the spinner fails.
+  - New cells: g2_menu_row_width_922 (0x200769c8), g2_menu_row_status_objs_922[40] (0x20073470), g2_menu_row_status_imgs_922[40] (0x20073510).
+  - The spinner frame table (stock .data 0x200032e0) is a const C table with the same 25 descriptors as g2_news_loading_frames_20004330. Each frame was matched by pixel content (v22922/imgmatch.py).
+  - Four new gated 922 icons were added to ui_image_assets_data.c, and their pixels match ROM.
+  - Node struct: +24 options (8-byte {key, icon}), +28 option_count. Sub-state +8 option_index.
+- 12:54 CST: M4b verified on build `ay`. ident shows 22 DIFF, the same list. Sim `ay`: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- M4c:
+  - menu_submenu_set_selected_4688ba(node, v): drop the in-flight request (loading=0, +12=+16=0, sel[1]=-1), sel[0]=sel[2]=v, render, apply_pending.
+  - menu_submenu_set_switch_4688ee and get_switch_4689bc: same argument checks (switch group, 0 <= idx < child_count, idx < 8), bad-args logs at lines 3324/3354 (level 2, mask 0x08400000), set/clear the bit, switch_mask_orig = mask.
+  - Sub-state +12/+16 are now named words.
+- 12:59 CST: M4b+M4c verified on build `az`. ident shows 22 DIFF, the same list. Sim `az`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.

@@ -745,6 +745,12 @@ void menu_trigger_rubber_band_effect_46137c(bool at_top)
  * Menu_ui_event_handler, the translate / conversate / evenhub menus) are ported in later stages.
  * Node: 32-byte entries; +8 children, +12 child count, +30 kind (1 = switch group),
  * +31 switch on. Sub-state table: 15 x 20 bytes at RAM 0x200712f4. */
+typedef struct g2_menu_option_922 {
+    const char *key;   /* +0 i18n key */
+    const void *icon;  /* +4 image, NULL = default icon */
+} g2_menu_option_922_t;
+_Static_assert(sizeof(g2_menu_option_922_t) == 8u, "menu option 8 bytes");
+
 typedef struct g2_menu_node_922 {
     const void *icon;                  /* +0 (copied to item +0x00 by 0x46347c) */
     const char *name;                  /* +4 (strncpy 31 to item +0x04) */
@@ -753,7 +759,8 @@ typedef struct g2_menu_node_922 {
     uint8_t  pad_13[3];
     uint32_t word16;                   /* +16 (item +0x34) */
     uint32_t word20;                   /* +20 (item +0x38) */
-    uint8_t  body_24[5];
+    const struct g2_menu_option_922 *options; /* +24 option list, 8-byte entries (0x466ac4) */
+    uint8_t  option_count;             /* +28 */
     uint8_t  position;                 /* +29 1-based top-level slot, 0 = default order (0x4635ec) */
     uint8_t  kind;                     /* +30 */
     uint8_t  switch_on;                /* +31 */
@@ -765,10 +772,12 @@ typedef struct {
     const g2_menu_node_922_t *node; /* +0 */
     int8_t  sel[3];                 /* +4..+6, -1 = none */
     uint8_t loading;                /* +7: 1 = switch request in flight */
-    uint8_t pad8;                   /* +8 */
+    uint8_t option_index;           /* +8 option shown on a failed row (0x466ac4) */
     uint8_t switch_mask;            /* +9 */
     uint8_t switch_mask_orig;       /* +10 */
-    uint8_t rest[9];                /* +11..+19 */
+    uint8_t pad11;                  /* +11 */
+    uint32_t req_word12;            /* +12 cleared when a pending request is dropped (0x4688ba) */
+    uint32_t req_word16;            /* +16 cleared with it */
 } g2_menu_sub_state_922_t;
 _Static_assert(sizeof(g2_menu_sub_state_922_t) == 20u, "sub state 20 bytes");
 
@@ -1260,5 +1269,249 @@ uint8_t menu_sub_state_loading_466e1a(void)
         return 0u;
     st = menu_sub_state_get_462dd2((const g2_menu_node_922_t *)(uintptr_t)g2_menu_sub_state_aux_922, 0u);
     return (st != NULL && st->loading == 1u) ? 1u : 0u;
+}
+
+/* ---- 2.2.9.22 stage M4b: row status objects + menu_render_sub_states 0x466ac4 (gated, not called yet) ----
+ * Row 0 of a sub-state view is the back row; row i shows child i-1 of the open node
+ * (g2_menu_sub_state_aux_922). Right-hand 24x24 status slot per row:
+ * loading (state 1 on this child) = spinner, state 2 on this child = option icon,
+ * switch groups = on/off icon from switch_mask, otherwise a mark on the selected child. */
+extern const struct g2_icon_descriptor g2_img_dsc_922_79b004; /* 2.2.9.22 ROM 0x79b004 selected mark */
+extern const struct g2_icon_descriptor g2_img_dsc_922_79d080; /* 2.2.9.22 ROM 0x79d080 option fallback */
+extern const struct g2_icon_descriptor g2_img_dsc_922_79c0dc; /* 2.2.9.22 ROM 0x79c0dc switch on */
+extern const struct g2_icon_descriptor g2_img_dsc_922_79c0c0; /* 2.2.9.22 ROM 0x79c0c0 switch off */
+extern const struct g2_icon_descriptor g2_img_dsc_76c1e8, g2_img_dsc_76c31c, g2_img_dsc_76c3e0,
+    g2_img_dsc_76c3fc, g2_img_dsc_76c418, g2_img_dsc_76c434, g2_img_dsc_76c450, g2_img_dsc_76c46c,
+    g2_img_dsc_76c488, g2_img_dsc_76c204, g2_img_dsc_76c220, g2_img_dsc_76c23c, g2_img_dsc_76c258,
+    g2_img_dsc_76c274, g2_img_dsc_76c290, g2_img_dsc_76c2ac, g2_img_dsc_76c2c8, g2_img_dsc_76c2e4,
+    g2_img_dsc_76c300, g2_img_dsc_76c338, g2_img_dsc_76c354, g2_img_dsc_76c370, g2_img_dsc_76c38c,
+    g2_img_dsc_76c3a8, g2_img_dsc_76c3c4;
+/* 2.2.9.22 RAM 0x200032e0 (.data, decoded by v22922/iarinit922.py): the 25 spinner frames. */
+static const void *const g2_menu_loading_frames_922[25] = {
+    &g2_img_dsc_76c1e8, &g2_img_dsc_76c31c, &g2_img_dsc_76c3e0,
+    &g2_img_dsc_76c3fc, &g2_img_dsc_76c418, &g2_img_dsc_76c434,
+    &g2_img_dsc_76c450, &g2_img_dsc_76c46c, &g2_img_dsc_76c488,
+    &g2_img_dsc_76c204, &g2_img_dsc_76c220, &g2_img_dsc_76c23c,
+    &g2_img_dsc_76c258, &g2_img_dsc_76c274, &g2_img_dsc_76c290,
+    &g2_img_dsc_76c2ac, &g2_img_dsc_76c2c8, &g2_img_dsc_76c2e4,
+    &g2_img_dsc_76c300, &g2_img_dsc_76c338, &g2_img_dsc_76c354,
+    &g2_img_dsc_76c370, &g2_img_dsc_76c38c, &g2_img_dsc_76c3a8,
+    &g2_img_dsc_76c3c4,
+};
+typedef struct {
+    const void *const *frames; /* +0x00 */
+    uint32_t frame_count;      /* +0x04 */
+    uint32_t period_ms;        /* +0x08 */
+    uint8_t mode;              /* +0x0c 0 loop */
+    uint8_t rest[19];          /* +0x0d..+0x1f zero */
+} g2_menu_anim_config_922_t;   /* g2_generic_animation_config_t, 32 bytes */
+_Static_assert(sizeof(g2_menu_anim_config_922_t) == 0x20u, "anim config 32 bytes");
+
+extern void *audio_uart_page_43de82(void *parent);                        /* lv_obj_create */
+extern void audio_uart_page_43dfa4(void *obj, uint32_t flag);             /* lv_obj_remove_flag */
+extern void audio_uart_page_43f0e0(void *obj, int32_t x);                 /* lv_obj_set_x */
+extern void audio_uart_page_43f4c0(void *obj, int32_t w, int32_t h);      /* lv_obj_set_size */
+extern void audio_uart_page_44129e(void *obj, uint32_t opa, uint32_t sel); /* bg_opa */
+extern void lv_obj_set_style_border_width(void *obj, int32_t v, uint32_t sel);
+extern void lv_obj_set_style_outline_width(void *obj, int32_t v, uint32_t sel);
+extern void lv_obj_set_style_shadow_width(void *obj, int32_t v, uint32_t sel);
+extern void style_pad_all_460128(void *obj, int32_t value, uint32_t selector);
+extern void *audio_uart_lv_child_get_44dce2(void *obj, int32_t index);    /* lv_obj_get_child */
+extern void audio_uart_page_49942e(void *label, const char *text);       /* lv_label_set_text */
+extern void audio_uart_page_44d878(void *obj);                            /* lv_obj_clean */
+extern void *audio_uart_page_498668(void *parent);                        /* lv_image_create */
+extern void audio_uart_page_498680(void *img, const void *src);          /* lv_image_set_src */
+extern void lv_obj_center_4409fa(void *obj);                              /* lv_obj_center */
+extern void audio_uart_page_4413ce(void *obj, uint32_t opa, uint32_t sel); /* image_opa */
+extern void *audio_uart_page_451740(void *obj, void (*cb)(void *), uint32_t filter, void *user_data); /* lv_obj_add_event_cb */
+extern void *generic_animation_create_463c68(void *parent, const g2_menu_anim_config_922_t *config);
+extern void generic_animation_start_463ea6(void *anim);
+extern const int32_t g2_menu_item_height; /* 50 (2.2.9.22 ROM 0x7b9644) */
+extern void *g2_menu_item_objs[MENU_ITEM_MAX];
+
+int32_t g2_menu_row_width_922;          /* RAM 0x200769c8: text width + 84, set by the level builder (later stage) */
+void *g2_menu_row_status_objs_922[40];  /* RAM 0x20073470 */
+void *g2_menu_row_status_imgs_922[40];  /* RAM 0x20073510 */
+static const char fn_render_sub[] = "menu_render_sub_states"; /* 2.2.9.22 ROM 0x7a2560 */
+
+/* 2.2.9.22 0x4669e4: the row's 24x24 status container, created on first use. */
+void *menu_row_status_obj_4669e4(uint32_t row)
+{
+    void *obj;
+    if (row >= 40u || g2_menu_item_objs[row] == NULL)
+        return NULL;
+    if (g2_menu_row_status_objs_922[row] != NULL &&
+        audio_terminal_ui_object_valid_43e2ea(g2_menu_row_status_objs_922[row]) != 0u)
+        return g2_menu_row_status_objs_922[row];
+    obj = audio_uart_page_43de82(g2_menu_item_objs[row]);
+    audio_uart_page_43f4c0(obj, 24, 24);
+    audio_uart_page_43f0e0(obj, g2_menu_row_width_922 - 58);
+    audio_uart_page_43f142(obj, (g2_menu_item_height - 24) / 2);
+    audio_uart_page_44129e(obj, 0u, 0u);
+    lv_obj_set_style_border_width(obj, 0, 0u);
+    lv_obj_set_style_outline_width(obj, 0, 0u);
+    lv_obj_set_style_shadow_width(obj, 0, 0u);
+    style_pad_all_460128(obj, 0, 0u);
+    audio_uart_page_43dfa4(obj, 16u);
+    audio_uart_page_43dfa4(obj, 2u);
+    g2_menu_row_status_objs_922[row] = obj;
+    return obj;
+}
+
+static void menu_row_status_image_922(void *parent, int32_t row, const void *src)
+{
+    void *img = audio_uart_page_498668(parent);
+    audio_uart_page_498680(img, src);
+    lv_obj_center_4409fa(img);
+    audio_uart_page_4413ce(img, (row == g2_menu_current_index) ? 0xffu : 0x20u, 0u);
+    g2_menu_row_status_imgs_922[row] = img;
+}
+
+void menu_render_sub_states_466ac4(void)
+{
+    const g2_menu_node_922_t *open_node;
+    g2_menu_sub_state_922_t *st;
+    uint8_t is_switch;
+
+    if (g2_menu_view_flag_922 == 0u || g2_menu_view_mode_922 != 1u)
+        return;
+    open_node = (const g2_menu_node_922_t *)(uintptr_t)g2_menu_sub_state_aux_922;
+    st = menu_sub_state_get_462dd2(open_node, menu_node_is_switch_group_462d66(open_node));
+    if (st == NULL)
+        return;
+    menu_loading_anim_stop_4669a0();
+    is_switch = menu_node_is_switch_group_462d66(open_node);
+
+    for (int32_t row = 0; row < g2_menu_item_count; row++) {
+        int32_t child = row - 1;
+        bool loading_here, state2_here, show_switch = false, show_mark = false;
+        const g2_menu_node_922_t *row_node;
+        const g2_menu_option_922_t *opt = NULL;
+        void *label;
+        void *slot;
+
+        if (child < 0)
+            continue;
+        loading_here = st->loading == 1u && st->sel[1] == child;
+        state2_here = st->loading == 2u && st->sel[1] == child;
+        if (is_switch != 0u)
+            show_switch = !(state2_here || loading_here);
+        else
+            show_mark = st->loading == 0u && st->sel[0] == child;
+
+        row_node = (const g2_menu_node_922_t *)g2_menu_display_items[row].node;
+        if (row_node != NULL && row_node->options != NULL && st->option_index < row_node->option_count)
+            opt = &row_node->options[st->option_index];
+
+        label = (g2_menu_item_objs[row] != NULL) ? audio_uart_lv_child_get_44dce2(g2_menu_item_objs[row], 1) : NULL;
+        if (label != NULL) {
+            const char *text = g2_menu_display_items[row].text;
+            if (state2_here && opt != NULL && opt->key != NULL)
+                text = audio_uart_page_45fffe(opt->key, audio_uart_page_460084(opt->key));
+            audio_uart_page_49942e(label, text);
+        }
+
+        if (!(show_switch || show_mark || state2_here || loading_here)) {
+            if (g2_menu_row_status_objs_922[row] != NULL &&
+                audio_terminal_ui_object_valid_43e2ea(g2_menu_row_status_objs_922[row]) != 0u)
+                audio_uart_page_44d878(g2_menu_row_status_objs_922[row]);
+            g2_menu_row_status_imgs_922[row] = NULL;
+            continue;
+        }
+        slot = menu_row_status_obj_4669e4((uint32_t)row);
+        if (slot == NULL)
+            continue;
+        audio_uart_page_44d878(slot);
+        g2_menu_row_status_imgs_922[row] = NULL;
+
+        if (loading_here) {
+            g2_menu_anim_config_922_t config;
+            audio_uart_buffer_zero(&config, sizeof config, 0u);
+            config.frames = g2_menu_loading_frames_922;
+            config.frame_count = 25u;
+            config.period_ms = 50u;
+            config.mode = 0u;
+            g2_menu_loading_anim_922 = generic_animation_create_463c68(slot, &config);
+            if (g2_menu_loading_anim_922 != NULL) {
+                (void)audio_uart_page_451740(g2_menu_loading_anim_922->image, menu_loading_anim_ready_cb_466970, 41u, NULL);
+                generic_animation_start_463ea6(g2_menu_loading_anim_922);
+            } else {
+                /* 2.2.9.22 ROM 0x75a698 / 0x737f40 */
+                MENU_LOG(fn_render_sub, 1u, 2282u, 0x04000000u, "menu: create loading animation failed (HEAP?)");
+            }
+        } else if (state2_here) {
+            menu_row_status_image_922(slot, row, (opt != NULL && opt->icon != NULL) ? opt->icon : (const void *)&g2_img_dsc_922_79d080);
+        } else if (show_switch) {
+            bool on = ((st->switch_mask >> child) & 1u) != 0u;
+            menu_row_status_image_922(slot, row, on ? (const void *)&g2_img_dsc_922_79c0dc : (const void *)&g2_img_dsc_922_79c0c0);
+        } else {
+            menu_row_status_image_922(slot, row, &g2_img_dsc_922_79b004);
+        }
+    }
+}
+
+/* ---- 2.2.9.22 stage M4c: sub-menu selection / switch setters ---- */
+static const char fn_set_switch[] = "menu_submenu_set_switch"; /* 2.2.9.22 ROM 0x7a25c0 */
+static const char fn_get_switch[] = "menu_submenu_get_switch"; /* 2.2.9.22 ROM 0x7a25d8 */
+
+/* Drop an in-flight switch request on this sub-state (shared by 0x4688ba and 0x4688ee). */
+static void menu_sub_state_drop_request_922(g2_menu_sub_state_922_t *st)
+{
+    if (st->loading != 0u) {
+        st->loading = 0u;
+        st->req_word12 = 0u;
+        st->req_word16 = 0u;
+        st->sel[1] = -1;
+    }
+}
+
+/* 2.2.9.22 0x4688ba: select child `value` of node (sel[0] and sel[2]), then redraw. */
+void menu_submenu_set_selected_4688ba(const g2_menu_node_922_t *node, int8_t value)
+{
+    g2_menu_sub_state_922_t *st = menu_sub_state_get_462dd2(node, 1u);
+    if (st == NULL)
+        return;
+    menu_sub_state_drop_request_922(st);
+    st->sel[0] = value;
+    st->sel[2] = value;
+    menu_render_sub_states_466ac4();
+    menu_apply_pending_custom_463104();
+}
+
+/* 2.2.9.22 0x4688ee */
+void menu_submenu_set_switch_4688ee(const g2_menu_node_922_t *node, int32_t idx, uint8_t on)
+{
+    g2_menu_sub_state_922_t *st;
+    if (menu_node_is_switch_group_462d66(node) == 0u || idx < 0 || idx >= (int32_t)node->child_count || idx >= 8) {
+        /* 2.2.9.22 ROM 0x766068 / 0x7435b4 */
+        MENU_LOG(fn_set_switch, 2u, 3324u, 0x08400000u, "menu_submenu_set_switch: bad args (idx=%d)", idx);
+        return;
+    }
+    st = menu_sub_state_get_462dd2(node, 1u);
+    if (st == NULL)
+        return;
+    menu_sub_state_drop_request_922(st);
+    if (on != 0u)
+        st->switch_mask = (uint8_t)(st->switch_mask | (1u << idx));
+    else
+        st->switch_mask = (uint8_t)(st->switch_mask & ~(1u << idx));
+    st->switch_mask_orig = st->switch_mask;
+    menu_render_sub_states_466ac4();
+    menu_apply_pending_custom_463104();
+}
+
+/* 2.2.9.22 0x4689bc */
+uint8_t menu_submenu_get_switch_4689bc(const g2_menu_node_922_t *node, int32_t idx)
+{
+    const g2_menu_sub_state_922_t *st;
+    if (menu_node_is_switch_group_462d66(node) == 0u || idx < 0 || idx >= (int32_t)node->child_count || idx >= 8) {
+        /* 2.2.9.22 ROM 0x766094 / 0x7435ec */
+        MENU_LOG(fn_get_switch, 2u, 3354u, 0x08400000u, "menu_submenu_get_switch: bad args (idx=%d)", idx);
+        return 0u;
+    }
+    st = menu_sub_state_get_462dd2(node, 1u);
+    if (st == NULL)
+        return 0u;
+    return (uint8_t)((st->switch_mask >> idx) & 1u);
 }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
