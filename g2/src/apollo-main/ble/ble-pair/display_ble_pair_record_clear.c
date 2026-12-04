@@ -11,7 +11,7 @@ extern uint8_t app_db_persist_record(uint8_t *);      /* _AppDbPersistRecord 0x4
  * unless the AT^BTDBG DBNVM test switch has turned conn-flags NVM writes off. */
 void audio_ble_pair_record_clear_b(uint8_t *record,uint8_t value) {
     record[0x86u]=value;
-    if(g2_appdb_conn_flags_nvm_skip==0u) (void)app_db_persist_record(record);
+    if(G2_FW_AT_LEAST(2, 2, 9, 22) || g2_appdb_conn_flags_nvm_skip==0u) (void)app_db_persist_record(record); /* 2.2.9.22 0x48326c: unconditional */
 }
 #else
 extern uint32_t audio_ble_privacy_rewrite_record(uint8_t *); /* selected 0x479b74 */

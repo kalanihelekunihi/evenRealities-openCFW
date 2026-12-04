@@ -128,3 +128,15 @@ added covered 37 of 233 uncovered 196 bytes 108614
   HCI 924, adv 1, display 2, faults 0.
 - Tracker: changed-done 118, changed-todo 312, changed-noC 118, const-done 341, const-todo 22,
   removed-handled 29, removed-todo 129, removed-noC 121; added 38/233.
+
+## 2026-12-04 04:45 CST
+- cli_register_ui_commands: dashboard_layout CLI command dropped (string gone). AppDbSetCacheByHash
+  (0x48326c): persists unconditionally.
+- Found, not yet ported (layout/new data): teleprompt FSM config lost a 4-byte field (config
+  0x2c -> 0x28; ctrl jump fields 0x3d/0x40 -> 0x39/0x3c; struct duplicated in 5 files);
+  cordio app-slave CB +5 (appSlaveLegAdvRestart 117 -> 122, appSlaveConnOpen 124 -> 128);
+  conversate UI event-name table 21 -> 27 (RAM table data); BoxDetect_SetForceOutBox and
+  hciCmdTimeout call new bodies.
+- Build 04:41; ident2 unchanged (intended send_begin_type2.c + g2c). Sim v22922j: DFU_SAME,
+  HCI 924, adv 1, display 2, faults 0.
+- Tracker: {'changed-todo': 310, 'changed-noC': 118, 'removed-todo': 126, 'const-todo': 22, 'removed-noC': 121, 'changed-done': 120, 'const-done': 341, 'removed-handled': 32, 'const-noC': 1} added covered 38 of 233 uncovered 195 bytes 107794 

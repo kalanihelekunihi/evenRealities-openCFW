@@ -116,7 +116,7 @@ void cli_register_xmodem_command_58183a(void)
 void cli_register_ui_commands_581960(void)
 {
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_alert_20003408);
-    (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_dashboard_layout_20003418);
+    if (!G2_FW_AT_LEAST(2, 2, 9, 22)) (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_dashboard_layout_20003418); /* 2.2.9.22 0x59a158 drops the "dashboard_layout" command */
 }
 
 void cli_register_touch_commands_581d60(void)
