@@ -505,3 +505,8 @@ None of these 922 addresses are in functions.tsv yet (stale mapping), so this ne
 ## 08:17 CST: svc_universal_setting_sync_handler body change
 
 922 0x486a2e (8.4 0x4669ae, C registry_child_466412.c): after the three hand-record copies, the slave branch now calls ring_unpair_commit_hand (922 0x486632, byte-identical to 8.4 0x4665b2 per ndiff; C audio_uart_ring_unpair_commit_hand_466016). Ported under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`. Log lines 0xef/0xf2 -> 0xf0/0xf3. The object shows a tail call to the commit after the copies; the stock return value is unused. Build rc=0 for all four versions, ident2 20 DIFF, sim ak DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## 08:21 CST: APP_BleConnectPhoneTypeSet
+
+922 0x4c957c (8.4 0x4bc354, C app_ble_accessors.c): ndiff shows only log line 0x432 -> 0x641 (1601); the other diffs are in the literal pool. Gated; the object shows #0x641. Build rc=0 for all four versions, ident2 20 DIFF, sim al DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+Still open from the removed-but-present list: compress_log_sync_to_files (rewrite), ble_state_skip_manual_start plus the pending-mode feature (08:13), APP_ConnectParamESSSetFastMode (same cluster), file_open, appDiscStart, osMessageQueueGet, teleprompt_timer_mgr_on_state_change, and health_data_save_single/mult.
