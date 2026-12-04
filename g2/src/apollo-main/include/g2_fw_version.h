@@ -7,7 +7,7 @@
  * single-version tree. Version-specific behaviour is selected with G2_FW_AT_LEAST(a, b, c, d).
  *
  * The identity strings below were read from each stock image at the address given (2.2.6.10 first,
- * then 2.2.7.14; mapped through g2/symbols/versions/2.2.7.14/addrmap.tsv). Stock compiled each
+ * then 2.2.7.14 and 2.2.8.4; mapped through each version's addrmap.tsv). Stock compiled each
  * translation unit separately, so __TIME__ differs per unit. */
 #ifndef G2_FW_VERSION_H
 #define G2_FW_VERSION_H
@@ -34,6 +34,13 @@
 #define G2_FW_BUILD_TIME_SENSOR_HUB "18:48:06"                         /* 0x7928D4 */
 #define G2_FW_BUILD_TIME_MAIN_CONFIG "18:48:10"                        /* 0x793AE0 */
 #define G2_FW_BUILD_TIME_CLI_SYSINFO "18:47:49"                        /* 0x793ED0 */
+#elif G2_FW_VERSION == G2_FW_CODE(2, 2, 8, 4)
+#define G2_FW_VERSION_STR "2.2.8.4"                                    /* 0x7964A4, 0x7966BC, ... */
+#define G2_FW_GIT_DESCRIBE "V2.2.8:v2.2.8.4-0-g43c04a89fe48"           /* 0x76AFC8, 0x76CC48 */
+#define G2_FW_BUILD_DATE "Aug  7 2026"                                 /* 0x793DCC, 0x79505C, 0x795434 */
+#define G2_FW_BUILD_TIME_SENSOR_HUB "11:38:44"                         /* 0x793DD8 */
+#define G2_FW_BUILD_TIME_MAIN_CONFIG "11:38:50"                        /* 0x795068 */
+#define G2_FW_BUILD_TIME_CLI_SYSINFO "11:38:25"                        /* 0x795440 */
 #else
 #error "G2_FW_VERSION names a stock release this tree does not reproduce yet"
 #endif
