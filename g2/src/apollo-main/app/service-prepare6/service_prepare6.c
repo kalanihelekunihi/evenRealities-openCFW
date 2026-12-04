@@ -1,5 +1,6 @@
 /* Native ring-status peer synchronization0x47d818. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint32_t audio_uart_ring_mac_ready(void); /* 0x4a2fdc */
 extern uint32_t audio_uart_ring_active(void); /* 0x4a2914 */
 extern void audio_uart_ring_sync_idle(void); /* 0x47cf28 */
@@ -20,7 +21,7 @@ static const char short_message[]=
 void audio_uart_service_prepare6(void) {
     if(audio_uart_ring_mac_ready()==0u) {
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source_file,function_name,0xfdu,
+            audio_log_extended(4u,module,source_file,function_name,G2_FW_SINCE(2, 2, 9, 22, 549u, 0xfdu),
                                message);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10000000u,short_message,

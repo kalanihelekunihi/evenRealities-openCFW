@@ -213,6 +213,57 @@ int32_t APP_RingConnResultNotify(uint8_t *record) {
         (void)compressed_log_output(0x04c00000u,ring_send_failed_short,ring_send_failed_short,ret,record[0],record[1]);
     return -1;
 }
+
+/* 2.2.9.22 ROM 0x7b3c24 / 0x7b3c34: peer message templates, id 8 (switch disc receipt) and id 9
+ * (ring unpair request, addressed to the master arm R = 1). */
+static const uint8_t ring_disc_receipt_template[16]={0x08u,0x00u,0x08u,0x00u};
+static const uint8_t ring_unpair_req_template[16]={0x09u,0x00u,0x08u,0x00u,0x00u,0x01u};
+static const char disc_receipt_fn[]="RPC_RingSwitchDiscReceiptToPeer";
+static const char disc_receipt_send[]="[SWITCH] send old-leg disc receipt txId=%u";
+static const char disc_receipt_send_short[]="[ux.setting][SWITCH] send old-leg disc receipt txId=%u";
+static const char disc_receipt_failed[]="[SWITCH] disc receipt send FAILED ret=%d txId=%u - peer may wait until timeout";
+static const char disc_receipt_failed_short[]=
+    "[ux.setting][SWITCH] disc receipt send FAILED ret=%d txId=%u - peer may wait until timeout";
+static const char unpair_req_fn[]="RPC_RingUnpairReqToMaster";
+static const char unpair_req_failed[]="[RingUnpair] req to MASTER send FAILED";
+static const char unpair_req_failed_short[]="[ux.setting][RingUnpair] req to MASTER send FAILED";
+
+/* 2.2.9.22 0x47E222 (RPC_RingSwitchDiscReceiptToPeer): tell the peer that the old ring leg
+ * disconnected for handoff txId (id 8: +6 txId, +8 ringId[6]; 14 bytes over 0x103). */
+void RPC_RingSwitchDiscReceiptToPeer(uint16_t tx_id,const uint8_t *ring_id) {
+    uint8_t packet[16];
+    __builtin_memcpy(packet,ring_disc_receipt_template,sizeof packet);
+    packet[4]=audio_uart_device_role_get();
+    packet[5]=audio_uart_device_role_get()==1u?2u:1u;
+    *(uint16_t *)(void *)(packet+6u)=tx_id;
+    __builtin_memcpy(packet+8u,ring_id,6u);
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(3u,module,path,disc_receipt_fn,302u,disc_receipt_send,(uint32_t)tx_id);
+    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x0c400000u,disc_receipt_send_short,disc_receipt_send_short,(uint32_t)tx_id);
+    uint32_t ret=audio_uart_request_send(0x103u,packet,14u,0u);
+    if(ret==0u) return;
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(1u,module,path,disc_receipt_fn,311u,disc_receipt_failed,ret,(uint32_t)tx_id);
+    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x04800000u,disc_receipt_failed_short,disc_receipt_failed_short,ret,(uint32_t)tx_id);
+}
+
+/* 2.2.9.22 0x47E308 (RPC_RingUnpairReqToMaster): a non-master arm asks the master to unpair
+ * ring ring_id (id 9: +6 ringId[6], +12 flag; 14 bytes over 0x103). */
+void RPC_RingUnpairReqToMaster(const uint8_t *ring_id,uint8_t flag) {
+    uint8_t packet[16];
+    __builtin_memcpy(packet,ring_unpair_req_template,sizeof packet);
+    packet[4]=audio_uart_device_role_get();
+    packet[12]=flag!=0u?1u:0u;
+    if(audio_uart_device_role_get()==1u || ring_id==NULL) return;
+    __builtin_memcpy(packet+6u,ring_id,6u);
+    if(audio_uart_request_send(0x103u,packet,14u,0u)==0u) return;
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(1u,module,path,unpair_req_fn,333u,unpair_req_failed);
+    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x04000000u,unpair_req_failed_short,unpair_req_failed_short);
+}
 #else
 extern volatile uint8_t audio_ota_packed_status; /* RAM 0x20075043 */
 /* Stock 0x47D8B8 (UX_GetSelfOTAStatus) */
