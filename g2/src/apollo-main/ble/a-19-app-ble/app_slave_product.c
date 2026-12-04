@@ -131,6 +131,28 @@ static const char s_not_in_progress[] =
     "appSlaveResolvedAddrInd: Address resolution not in progress, ignoring result"; /* ROM 0x6eb8f8 */
 static const char s_not_in_progress_short[] =
     "[app_slave]appSlaveResolvedAddrInd: Address resolution not in progress, ignoring result"; /* ROM 0x6e26a0 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 resolution token: appSlaveCb +0x76 = connId | seq << 8 (DmPrivResolveAddr param), +0x79 = connId
+ * of the LTK request waiting on the resolution. */
+#define APP_SLAVE_RESOLVE_TOKEN   0x76u
+#define APP_SLAVE_FIND_LTK_CONN   0x79u
+static const char s_token_drop[] =
+    "appSlaveResolvedAddrInd: token=%04x != owner=%04x, dropped";                  /* ROM 0x733b0c */
+static const char s_token_drop_short[] =
+    "[app_slave]appSlaveResolvedAddrInd: token=%04x != owner=%04x, dropped";       /* ROM 0x716b5c */
+static const char s_token_null[] =
+    "appSlaveResolvedAddrInd: token=%04x matched but pCb is NULL, abort";            /* ROM 0x71f63c */
+static const char s_token_null_short[] =
+    "[app_slave]appSlaveResolvedAddrInd: token=%04x matched but pCb is NULL, abort"; /* ROM 0x70820c */
+static const char s_exhausted[] =
+    "appSlaveResolvedAddrInd: resolution exhausted with LTK req pending, reply negative"; /* 0x4c581c */
+static const char s_exhausted_short[] =
+    "[app_slave]appSlaveResolvedAddrInd: resolution exhausted with LTK req pending, reply negative";
+static uint16_t rd16_token(const uint8_t *slave)
+{
+    return *(const uint16_t *)(const void *)(slave + APP_SLAVE_RESOLVE_TOKEN);
+}
+#endif
 static const char s_proc_dm[] = "AppSlaveProcDmMsg"; /* ROM 0x77e118 */
 static const char s_data_len[] = "data length exchange, status= %d, maxRXLen= %d, maxTXlen= %d"; /* ROM 0x7096a4 */
 static const char s_remote_feat[] = "remote feature: 0x%x,  DLE:0x%x"; /* ROM 0x75e090 */
@@ -209,11 +231,32 @@ void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
 
     if (slave[APP_SLAVE_IN_PROGRESS] == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, s_module, s_path, s_resolved, G2_FW_SINCE(2, 2, 7, 14, 0x29bu, 0x270u), s_not_in_progress);
+            audio_log_extended(2u, s_module, s_path, s_resolved, G2_FW_SINCE(2, 2, 9, 22, 0x2c5u, G2_FW_SINCE(2, 2, 7, 14, 0x29bu, 0x270u)), s_not_in_progress);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, s_not_in_progress_short, s_not_in_progress_short);
         return;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4c4efe: drop results for a superseded resolution, abort without a connection. */
+    if (msg->param != rd16_token(slave)) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(2u, s_module, s_path, s_resolved, 0x2d5u, s_token_drop, msg->param, rd16_token(slave));
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x08800000u, s_token_drop_short, s_token_drop_short, msg->param, rd16_token(slave));
+        return;
+    }
+    if (cb == NULL) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(1u, s_module, s_path, s_resolved, 0x2dfu, s_token_null, rd16_token(slave));
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x04400000u, s_token_null_short, s_token_null_short, rd16_token(slave));
+        slave[APP_SLAVE_IN_PROGRESS] = 0u;
+        *(uint16_t *)(void *)(slave + APP_SLAVE_RESOLVE_TOKEN) = 0u;
+        slave[APP_SLAVE_FIND_LTK] = 0u;
+        slave[APP_SLAVE_FIND_LTK_CONN] = 0u;
+        return;
+    }
+#endif
 
     if (msg->status == HCI_SUCCESS) {
         g2_app_slave_peer_resolved = 1u;
@@ -235,14 +278,37 @@ void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
             }
         }
         /* LTK was requested while the master's address was being resolved. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (slave[APP_SLAVE_FIND_LTK] != 0u && slave[APP_SLAVE_FIND_LTK_CONN] == cb->conn_id) {
+            audio_ble_slave_resolve_4b36b2(cb);
+            slave[APP_SLAVE_FIND_LTK] = 0u;
+            slave[APP_SLAVE_FIND_LTK_CONN] = 0u;
+        }
+#else
         if (slave[APP_SLAVE_FIND_LTK] != 0u) {
             audio_ble_slave_resolve_4b36b2(cb);
             slave[APP_SLAVE_FIND_LTK] = 0u;
         }
+#endif
     } else if (msg->status == HCI_ERR_AUTH_FAILURE && rd32(slave + APP_SLAVE_DB_HDL) != 0u) {
         /* Not resolved: try the IRK of the next bonded record. */
         if (audio_ble_link_mask_select_47ae78(rd32(slave + APP_SLAVE_DB_HDL), DM_KEY_IRK, NULL) != 0u)
             (void)DmConnPeerAddr(cb->conn_id);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x4c508e: skip records without an IRK; resolve again under the same token. */
+        uint32_t irk = 0u;
+        wr32(slave + APP_SLAVE_DB_HDL, audio_ble_pair_record_next_47a630(rd32(slave + APP_SLAVE_DB_HDL)));
+        while (rd32(slave + APP_SLAVE_DB_HDL) != 0u) {
+            irk = audio_ble_link_mask_select_47ae78(rd32(slave + APP_SLAVE_DB_HDL), DM_KEY_IRK, NULL);
+            if (irk != 0u)
+                break;
+            wr32(slave + APP_SLAVE_DB_HDL, audio_ble_pair_record_next_47a630(rd32(slave + APP_SLAVE_DB_HDL)));
+        }
+        if (rd32(slave + APP_SLAVE_DB_HDL) != 0u && irk != 0u) {
+            DmPrivResolveAddr(DmConnPeerAddr(cb->conn_id), (const uint8_t *)(uintptr_t)irk, rd16_token(slave));
+            return; /* not done yet */
+        }
+#else
         wr32(slave + APP_SLAVE_DB_HDL, audio_ble_pair_record_next_47a630(rd32(slave + APP_SLAVE_DB_HDL)));
         if (rd32(slave + APP_SLAVE_DB_HDL) != 0u) {
             uint32_t irk = audio_ble_link_mask_select_47ae78(rd32(slave + APP_SLAVE_DB_HDL), DM_KEY_IRK, NULL);
@@ -251,9 +317,22 @@ void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
                 return; /* not done yet */
             }
         }
+#endif
     }
 
     slave[APP_SLAVE_IN_PROGRESS] = 0u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    *(uint16_t *)(void *)(slave + APP_SLAVE_RESOLVE_TOKEN) = 0u;
+    if (slave[APP_SLAVE_FIND_LTK] != 0u && slave[APP_SLAVE_FIND_LTK_CONN] == cb->conn_id) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(2u, s_module, s_path, s_resolved, 0x383u, s_exhausted);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x08000000u, s_exhausted_short, s_exhausted_short);
+        audio_ble_slave_resolve_4b36b2(cb);
+        slave[APP_SLAVE_FIND_LTK] = 0u;
+        slave[APP_SLAVE_FIND_LTK_CONN] = 0u;
+    }
+#endif
     if (cb->db_hdl == NULL && audio_ble_comm_profile_slot->initiate_sec != 0u)
         DmSecSlaveReq(cb->conn_id, audio_ble_comm_profile_slot->auth);
 }
@@ -263,6 +342,13 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
     app_conn_cb_t *cb = NULL;
     uint8_t *const slave = audio_ble_subsystem_link_state_200719c8;
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 0x4c5834: a resolved-address event carries the token; its low byte is the connId. */
+    if (msg->event == DM_PRIV_RESOLVED_ADDR_IND) {
+        if ((uint8_t)msg->param != 0u && (uint8_t)msg->param < 4u)
+            cb = (app_conn_cb_t *)(void *)(audio_ble_atts_connection_rows + (uint32_t)(uint8_t)msg->param * APP_CONN_CB_STRIDE - APP_CONN_CB_STRIDE);
+    } else
+#endif
     if (msg->event != DM_ADV_STOP_IND && msg->event != DM_ADV_SET_STOP_IND &&
         msg->param != DM_RESET_CMPL_IND && msg->param != DM_HW_ERROR_IND &&
         msg->param != 0u && msg->param < 4u)

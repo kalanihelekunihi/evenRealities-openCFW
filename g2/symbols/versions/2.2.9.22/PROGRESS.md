@@ -310,3 +310,18 @@ added covered 37 of 233 uncovered 196 bytes 108614
   0x4c40b4, 0x4c4066, 0x4c573c. ident 19 DIFF; sim DFU_SAME/924/adv 1/display 2/faults 0.
 - Still to port: the logic that uses the new fields (appSecFindLtk 0x4c5534, the reset at 0x4c62dc,
   AppSlaveProcDmMsg DLE deferral).
+
+## 06:29 slave address-resolution token (uses the new appSlaveCb fields)
+- appSlaveCb +0x78 renamed g2ResolveSeq. appSlaveResolveAddr (0x4c4b3c): seq = seq==0xff ? 1 : seq+1, token
+  (+0x76) = connId | seq<<8, passed to DmPrivResolveAddr instead of the connId (slave_open_fallback.c).
+- AppSlaveProcDmMsg (0x4c5834): for DM_PRIV_RESOLVED_ADDR_IND the conn cb comes from the token's low byte.
+- appSlaveResolvedAddrInd (0x4c4ea6): not-in-progress line 0x2c5; token mismatch -> WARN 0x2d5 + compact 0x08800000,
+  drop; NULL cb -> ERR 0x2df + compact 0x04400000, clear state; pending LTK replied only for its own connId
+  (+0x79); the IRK search skips records without an IRK and re-resolves under the same token; on finish the token is
+  cleared and a pending LTK for this connection gets WARN 0x383 + compact and a negative reply.
+- appSecFindLtk (0x4c5534, slave_finish_children_c.c): line 1163 -> 1270; defers only for the resolving connId and
+  records +0x79; a found record cancels the resolution only if it is this connection's.
+- appSlaveProcConnClose (0x4c4d94, generated app_slave.c via sources.json): cancels resolution / pending LTK only
+  when they belong to the closing connection.
+- Checked in the link disassembly (seq csinc, strh +0x76, lines 709/725/735/899, compact headers, cmp #55 cb path).
+  ident 19 DIFF; sim DFU_SAME/924/adv 1/display 2/faults 0. The sim does not exercise private-address resolution.

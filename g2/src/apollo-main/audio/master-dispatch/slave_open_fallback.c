@@ -49,8 +49,17 @@ void audio_ble_slave_open_fallback_4b3606(const void *message)
                 (uintptr_t)audio_ble_discovery_connection_records_200717b0
                 + message_id * APP_CONN_CB_STRIDE - APP_CONN_CB_STRIDE;
             uint8_t connection = *(const volatile uint8_t *)(connection_row + 4u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            /* 2.2.9.22 0x4c4bd0: token = connId | seq << 8 at appSlaveCb +0x76, seq at +0x78 (1..0xff). */
+            uint8_t *const slave = audio_ble_subsystem_link_state_200719c8;
+            slave[0x78u] = slave[0x78u] == 0xffu ? 1u : (uint8_t)(slave[0x78u] + 1u);
+            *(uint16_t *)(void *)(slave + 0x76u) = (uint16_t)((message_id & 0xffu) | ((uint32_t)slave[0x78u] << 8));
+            uint32_t key = audio_ble_slave_record_key_4b6eea(connection);
+            audio_ble_slave_resolution_request_4d27f6(key, link, *(const uint16_t *)(const void *)(slave + 0x76u));
+#else
             uint32_t key = audio_ble_slave_record_key_4b6eea(connection);
             audio_ble_slave_resolution_request_4d27f6(key, link, message_id);
+#endif
             audio_ble_subsystem_link_state_200719c8[0x74u] = 1u;
             break;
         }
