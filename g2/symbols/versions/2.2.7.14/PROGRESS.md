@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:23 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:26 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,9 +15,9 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 205 |
+| changed-done | 208 |
 | changed-todo | 36 |
-| changed-noC | 11 |
+| changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 39 |
@@ -184,6 +184,17 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
   INPM_TouchTracepoint (0x4ca2de) only emits the glasses record; line 0x104 -> 0xfa.
 - APP_BleSlaveDisconnect (0x46f84c) line 0x304 -> 0x33a; APP_MasterResetSceneConnectPending
   (0x4a4204) line 0x503 -> 0x5a5. Both tsv sizes are short (Proven rows, left alone).
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 00:26 CST: fuel-gauge init failure trace
+
+- npmx_main_driver.c: initialize_fuel_gauge (0x517088) records the failing step and error through
+  new `fg_init_fail_record_515c58` (step 1 variant/ADC, 2 init, 3 ext state/inform; RAM
+  0x2007589e / 0x200750ac), now stops after a failed nrf_fuel_gauge_init, and clears the record on
+  success; 10 lines versioned (0x2a0.. -> 0x3c0..0x3f7). check_fuel_gauge_init (0x517cec) counts
+  attempts (0x2007589d, max 3) and after the third traces 0x105 {1, step, err, 0, 0, 0} once
+  (0x2007589f). npmx_backend_init (0x515e6a) traces a failed core init as 0x305 {2,1,0,err,0};
+  lines 0x169/0x171 -> 0x1c1/0x1cb.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)

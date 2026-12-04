@@ -413,12 +413,23 @@ void npmx_backend_init_511108(void) {
     g2_npmx_backend.write = npmx_backend_i2c_write_511084;
     g2_npmx_backend.p_context = g2_npmx_backend_context;
     uint32_t err = npmx_core_init(&g2_npmx_instance, &g2_npmx_backend, NULL, true);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 0x515e6a: a failed core init is traced as 0x305 {2, 1, 0, err, 0}
+     * (template ROM 0x789878). */
+    if (err != NPMX_SUCCESS) {
+        NPMX_LOG1(1u, fn_backend_init, 0x1c1u, s_core_init, c_core_init, err);
+        uint32_t p[5] = {2u, 1u, 0u, 0u, 0u};
+        p[3] = err;
+        audio_uart_ring_wear_persist_48eb32(0x305u, 5u, p);
+    }
+#else
     if (err != NPMX_SUCCESS)
         NPMX_LOG1(1u, fn_backend_init, 0x169u, s_core_init, c_core_init, err);
+#endif
     for (uint32_t group = 0; group < NPMX_EVENT_GROUP_COUNT; group++) {
         err = npmx_core_event_interrupt_disable(&g2_npmx_instance, group, 0xffu);
         if (err != NPMX_SUCCESS)
-            NPMX_LOG1(1u, fn_backend_init, 0x171u, s_irq_disable, c_irq_disable, err);
+            NPMX_LOG1(1u, fn_backend_init, G2_FW_SINCE(2, 2, 7, 14, 0x1cbu, 0x171u), s_irq_disable, c_irq_disable, err);
     }
 }
 
@@ -561,8 +572,26 @@ uint32_t npmx_get_adc_measurements_511990(float *voltage, float *current, float 
     return ret;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* Fuel-gauge init failure record (2.2.7.14 only). Cleared on success. */
+static uint8_t g2_fg_init_attempts;   /* RAM 0x2007589d, saturates at 3 */
+static uint8_t g2_fg_fail_step;       /* RAM 0x2007589e: 1 variant/ADC, 2 init, 3 ext state/inform */
+static uint8_t g2_fg_fail_reported;   /* RAM 0x2007589f */
+static uint32_t g2_fg_fail_err;       /* RAM 0x200750ac */
+
+/* 2.2.7.14 0x515c58 (new). */
+static void fg_init_fail_record_515c58(uint8_t step, uint32_t err) {
+    g2_fg_fail_step = step;
+    g2_fg_fail_err = err;
+}
+#define FG_FAIL(step, err) fg_init_fail_record_515c58((step), (uint32_t)(err))
+#else
+#define FG_FAIL(step, err) ((void)0)
+#endif
+
 /* Seed nrf_fuel_gauge with the first ADC sample. A failing
- * nrf_fuel_gauge_init is logged and initialisation continues. */
+ * nrf_fuel_gauge_init is logged and initialisation continues (2.2.7.14
+ * 0x517088 stops there instead, and every failure records its step). */
 void initialize_fuel_gauge_511c24(void) {
     nrf_fuel_gauge_init_parameters_t params;
     uint8_t charger_status;
@@ -570,47 +599,66 @@ void initialize_fuel_gauge_511c24(void) {
 
     (void)audio_uart_display_area_copy_439c04(&params, &fuel_gauge_init_template, sizeof(params));
     if (nrf_fuel_gauge_variant != 1u) {
-        NPMX_LOG0(1u, fn_fg_init, 0x2a0u, s_fg_variant, c_fg_variant);
+        NPMX_LOG0(1u, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3c0u, 0x2a0u), s_fg_variant, c_fg_variant);
+        FG_FAIL(1u, nrf_fuel_gauge_variant);
         return;
     }
     uint32_t err = npmx_get_adc_measurements_511990(&params.v0, &params.i0, &params.t0, &charger_status);
     if (err != NPMX_SUCCESS) {
-        NPMX_LOG1(1u, fn_fg_init, 0x2a6u, s_get_adc, c_get_adc, err);
+        NPMX_LOG1(1u, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3c7u, 0x2a6u), s_get_adc, c_get_adc, err);
+        FG_FAIL(1u, err);
         return;
     }
     ret = nrf_fuel_gauge_init_43c150(&params, NULL);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (ret != 0) {
+        NPMX_LOG1(1u, fn_fg_init, 0x3ceu, s_fg_init, c_fg_init, ret);
+        FG_FAIL(2u, ret);
+        return;
+    }
+#else
     if (ret != 0)
         NPMX_LOG1(1u, fn_fg_init, 0x2acu, s_fg_init, c_fg_init, ret);
+#endif
 
     float charge_current_limit = fuel_gauge_charge_current_limit;
     ret = nrf_fuel_gauge_ext_state_update_55f74c(FG_EXT_CHARGE_CURRENT_LIMIT, &charge_current_limit);
     if (ret != 0) {
-        NPMX_LOG1(1u, fn_fg_init, 0x2b3u, s_fg_ext, c_fg_ext, ret);
+        NPMX_LOG1(1u, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3d7u, 0x2b3u), s_fg_ext, c_fg_ext, ret);
+        FG_FAIL(3u, ret);
         return;
     }
     float term_current = fuel_gauge_term_current;
     ret = nrf_fuel_gauge_ext_state_update_55f74c(FG_EXT_TERM_CURRENT, &term_current);
     if (ret != 0) {
-        NPMX_LOG1(1u, fn_fg_init, 0x2bcu, s_fg_ext, c_fg_ext, ret);
+        NPMX_LOG1(1u, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3e1u, 0x2bcu), s_fg_ext, c_fg_ext, ret);
+        FG_FAIL(3u, ret);
         return;
     }
     ret = charge_status_inform_fuel_gauge_511b74(charger_status);
     if (ret != 0) {
-        NPMX_LOG1(1u, fn_fg_init, 0x2c2u, s_fg_inform, c_fg_inform, ret);
+        NPMX_LOG1(1u, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3e8u, 0x2c2u), s_fg_inform, c_fg_inform, ret);
+        FG_FAIL(3u, ret);
         return;
     }
     fuel_gauge_ref_time_update_512892();
     g2_fuel_gauge_initialized = 1u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    g2_fg_init_attempts = 0u;
+    g2_fg_fail_step = 0u;
+    g2_fg_fail_err = 0u;
+    g2_fg_fail_reported = 0u;
+#endif
 
-    NPMX_LOG0(4u, fn_fg_init, 0x2c9u, s_fg_done, c_fg_done);
+    NPMX_LOG0(4u, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3f4u, 0x2c9u), s_fg_done, c_fg_done);
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, fn_fg_init, 0x2cau, s_fg_v0,
+        audio_log_extended(4u, module_tag, source_file, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3f5u, 0x2cau), s_fg_v0,
                            (double)params.v0, (double)params.i0, (double)params.t0);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10c00000u, c_fg_v0, c_fg_v0,
                                   (double)params.v0, (double)params.i0, (double)params.t0);
-    NPMX_LOG1(4u, fn_fg_init, 0x2cbu, s_fg_version, c_fg_version, nrf_fuel_gauge_version);
-    NPMX_LOG1(4u, fn_fg_init, 0x2ccu, s_fg_date, c_fg_date, nrf_fuel_gauge_build_date);
+    NPMX_LOG1(4u, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3f6u, 0x2cbu), s_fg_version, c_fg_version, nrf_fuel_gauge_version);
+    NPMX_LOG1(4u, fn_fg_init, G2_FW_SINCE(2, 2, 7, 14, 0x3f7u, 0x2ccu), s_fg_date, c_fg_date, nrf_fuel_gauge_build_date);
 }
 
 /* Periodic gauge step. SoC outside [0, 150) reads as 0 and is capped at 100.
@@ -715,11 +763,24 @@ void npmx_main_driver_init_512644(void) {
         display_driver_uled_type0_mode4_finish_5125a8();
 }
 
+/* 2.2.7.14 0x517cec: after the third failed attempt, trace the failing step
+ * once as 0x105 {1, step, err, 0, 0, 0} (template ROM 0x781d84). */
 void check_fuel_gauge_init_51283c(void) {
     if (g2_fuel_gauge_initialized != 0u)
         return;
-    NPMX_LOG0(2u, fn_fg_check, 0x46fu, s_fg_not_init, c_fg_not_init);
+    NPMX_LOG0(2u, fn_fg_check, G2_FW_SINCE(2, 2, 7, 14, 0x59au, 0x46fu), s_fg_not_init, c_fg_not_init);
     initialize_fuel_gauge_511c24();
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (g2_fuel_gauge_initialized == 0u && g2_fg_init_attempts < 3u)
+        g2_fg_init_attempts++;
+    if (g2_fuel_gauge_initialized == 0u && g2_fg_init_attempts >= 3u && g2_fg_fail_reported == 0u) {
+        uint32_t p[6] = {1u, 0u, 0u, 0u, 0u, 0u};
+        g2_fg_fail_reported = 1u;
+        p[1] = g2_fg_fail_step;
+        p[2] = g2_fg_fail_err;
+        audio_uart_ring_wear_persist_48eb32(0x105u, 6u, p);
+    }
+#endif
 }
 
 void fuel_gauge_ref_time_update_512892(void) {
