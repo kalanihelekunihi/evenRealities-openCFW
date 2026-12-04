@@ -7227,7 +7227,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0059275E	52	0x005989FA	52	moved		jbd4010_read_response	g2-uled-jbd4010	Strong	callgraph 2 ok
 0x00592792	56	0x00598A2E	56	moved		jbd4010_read_die_response	g2-uled-jbd4010	Strong	callgraph 2 ok
 0x005927CA	734	0x00598A66	734	changed-const	0.989	am_devices_mspi_jbd4010_configure	g2-uled-jbd4010	Strong	consts 267->268,273->274,276->277
-0x00592AA8	464	0x00598DA4	368	changed	0.823	am_devices_jbd4010_set_display_offset	g2-uled-jbd4010	Proven	
+0x00592AA8	464	0x00598D44	464	changed	0.823	am_devices_jbd4010_set_display_offset	g2-uled-jbd4010	Proven	start fixed 2026-12-03 (0x598da4 is mid-body; configure 0x598a66+734 ends at 0x598d44); log lines 373/382/389/396 -> 374/383/390/397
 0x00592C78	60	0x00598F14	60	moved		jbd4010_configure_gpio_pins	g2-uled-jbd4010	Strong	callgraph 4 ok
 0x00592CB4	310	0x00598F50	334	changed	0.957	am_devices_jbd4010_QSPI_PartialReflash	g2-uled-jbd4010	Proven	
 0x00592DEA	178	0x0059909E	178	moved		am_devices_jbd4010_QSPI_PartialReflash_async	g2-uled-jbd4010	Proven	callgraph 9 ok
@@ -7239,7 +7239,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0059328C	108	0x00599584	108	moved		jbd4010_power_on_sequence	g2-uled-jbd4010	Strong	gap-match
 0x00593334	100	0x00599620	100	moved		jbd4010_set_current_6bit	g2-uled-jbd4010	Strong	callgraph 8 ok
 0x00593398	396	0x00599684	528	changed	0.506	jdb4010_status_check	g2-uled-jbd4010	Proven	
-0x00593528	290	0x00599894	100	changed	0.522	jdb4010_status_recovery	g2-uled-jbd4010	Proven	
+0x00593528	290	0x00599894	304	changed	0.522	jdb4010_status_recovery	g2-uled-jbd4010	Proven	size fixed 2026-12-03: body runs to 0x5999c4 (was split at 0x5998f8)
 0x00593660	68	0x005999C4	68	moved		jbd4010_standby_mode	g2-uled-jbd4010	Strong	callgraph 7 ok
 0x005936A4	148	0x00599A08	188	changed-const	0.857	am_devices_jbd4010_status_check_and_recovery	g2-uled-jbd4010	Proven	consts 818->826,822->830
 0x00593750	378	0x00599AC4	600	changed-const	0.742	am_devices_jbd4010_set_mode	g2-uled-jbd4010	Proven	consts 834->842,842->850,851->859

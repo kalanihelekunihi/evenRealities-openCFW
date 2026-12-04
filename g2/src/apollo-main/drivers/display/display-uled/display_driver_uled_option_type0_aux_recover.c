@@ -1,5 +1,7 @@
-/* Apollo S200 type-0 auxiliary recovery sequence at 0x593528. */
+/* Apollo S200 type-0 auxiliary recovery sequence at 0x593528 (2.2.7.14:
+ * 0x599894..0x5999c4, log lines only). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern uint32_t display_driver_uled_type0_context_46bfe8(void);
 extern void display_driver_uled_type0_context_snapshot_46c410(uint32_t,
@@ -32,14 +34,14 @@ void display_driver_uled_type0_aux_recover_593528(void) {
     uint32_t context=display_driver_uled_type0_context_46bfe8();
     display_driver_uled_type0_context_snapshot_46c410(context,&saved_a,&saved_b);
     (void)display_driver_uled_type0_finish_59328c();
-    stage_log(0x310u,"jdb4010 power down done" /* stock 0x776d54 */,
+    stage_log(G2_FW_SINCE(2, 2, 7, 14, 0x318u, 0x310u),"jdb4010 power down done" /* stock 0x776d54 */,
               "[driver.jbd4010]jdb4010 power down done" /* stock 0x7498e4 */);
     audio_ble_hci_radio_reset_4910f4(1u);
     (void)display_driver_uled_type0_pre_593200();
-    stage_log(0x314u,"jdb4010 power up done" /* stock 0x776d6c */,
+    stage_log(G2_FW_SINCE(2, 2, 7, 14, 0x31cu, 0x314u),"jdb4010 power up done" /* stock 0x776d6c */,
               "[driver.jbd4010]jdb4010 power up done" /* stock 0x74990c */);
     display_driver_uled_type0_step_5927ca();
-    stage_log(0x316u,"jdb4010 configure done" /* stock 0x776d84 */,
+    stage_log(G2_FW_SINCE(2, 2, 7, 14, 0x31eu, 0x316u),"jdb4010 configure done" /* stock 0x776d84 */,
               "[driver.jbd4010]jdb4010 configure done" /* stock 0x749934 */);
     audio_ble_hci_radio_reset_4910f4(1u);
     (void)display_driver_uled_type0_frame_lower_592dea(0u,0u,0u,0u,

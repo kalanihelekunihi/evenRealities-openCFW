@@ -18,6 +18,7 @@
 #include <stdint.h>
 #include "g2_als.h"
 #include "als_log.h"
+#include "g2_fw_version.h"
 
 #define SENSOR_POWER_CHANNEL 9u
 #define POWER_SETTLE_MS 5u
@@ -35,6 +36,9 @@ extern uint16_t opt3007_register_get_5135d2(const g2_opt3007_field_t *field);
 extern void opt3007_field_write_51357c(const g2_opt3007_field_t *field, uint32_t value);
 extern uint16_t opt3007_register_read_513748(uint8_t reg);
 extern uint8_t display_driver_ratio_cells_20003994[0xac]; /* RAM 0x20003994 factory record */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+#endif
 
 static const char init_function[] = "DRV_ALSInit"; /* ROM 0x789f98 */
 static const char id_error[] = "ALS device id error"; /* ROM 0x77d8a8 */
@@ -59,10 +63,17 @@ int32_t als_function_25(void)
     uint16_t device = opt3007_register_get_5135d2(&map->device_id);
     if (manufacturer != G2_ALS_OPT3007_MANUFACTURER_ID ||
         device != G2_ALS_OPT3007_DEVICE_ID) {
-        ALS_LOG(1u, init_function, 400u, 0x04000000u, id_error, id_error_short);
+        ALS_LOG(1u, init_function, G2_FW_SINCE(2, 2, 7, 14, 0x1a2u, 400u), 0x04000000u, id_error, id_error_short);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        {
+            /* 2.2.7.14 DRV_ALSInit 0x4afe8e: tracepoint 0x60405 {1} (ROM 0x7974a4). */
+            uint32_t trace[1] = { 1u };
+            audio_uart_ring_wear_persist_48eb32(0x60405u, 1u, trace);
+        }
+#endif
         return -1;
     }
-    ALS_LOG(3u, init_function, 0x193u, 0x0c800000u, id_ok, id_ok_short,
+    ALS_LOG(3u, init_function, G2_FW_SINCE(2, 2, 7, 14, 0x1a7u, 0x193u), 0x0c800000u, id_ok, id_ok_short,
             (uint32_t)manufacturer, (uint32_t)device);
     opt3007_field_write_51357c(&map->mode, OPT3007_MODE_CONTINUOUS);
     opt3007_field_write_51357c(&map->conversion_time, OPT3007_CONVERSION_100MS);

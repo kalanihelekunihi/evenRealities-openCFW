@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 145 |
-| changed-todo | 86 |
+| changed-done | 151 |
+| changed-todo | 80 |
 | changed-noC | 21 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 67 of 106 are uncovered (11,656 bytes).
+Added spans: 66 of 105 are uncovered (11,452 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -108,10 +108,18 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - Tracepoint survey: `v22714/tpsites.out` (untracked) lists every 2.2.7.14 call to 0x475012 by function, event id and word count.
 - Disp_Mgr_ThreadHandler: functions.tsv pairs it with a new `display_device_mode_set` (command 8) at 0x474324; the thread handler itself starts later (events 0x20100/0x20101). Still to port.
 
-## Done (23:15 CST)
+## Done (23:12 CST)
 - **flashDB error tracepoints** (added 0x5469f8..0x546aa5, now in fal-norflash-read.c): rate limiter `flashdb_trace_window_take` (12-byte window, clock 0x47e9f4, period 60), `flashdb_trace_op_error` (0x405 {3,0,op,err,count}) and `flashdb_trace_kv_error` (0x405 {4,0,0,err,count}). 0x546aa6 is the moved `_flashDBInit` (already paired).
 - _flashDBRead / _flashDBWrite / _flashDBErase: op 1/2/3 traces on failure; lines 75→99, 85→110, 98/105/114→124/131/140.
 - SVC_FlashDBBlobWrite 0x546df6: a failed store now logs "set the %s value fail, ret = %d" (line 284, db.api) and traces kv_error.
+
+## Done (23:18 CST)
+- system_monitor_common_data_handler 0x58a630: 0x705 {6,0} after "display is running"; lines 0x30/34/36/38/3d/4c -> 0x31/35/37/3a/3f/4e.
+- DRV_ALSInit 0x4afe8e: 0x60405 {1} on an ID mismatch; lines 400/0x193 -> 0x1a2/0x1a7.
+- silent_mode_common_data_handler 0x469a1c: on turning silent mode off, master traces 0x40402 {ticks since on} and clears the on-tick (RAM 0x20075258, new global `silent_mode_on_tick`). The on-side (silent_mode_ui_event_handler 0x46a0a8: 0x40401 {1|2}, then stores the tick) has no C yet, so the off trace reports 0 until that handler is ported. Line 0xbd -> 0xc5.
+- jdb4010_status_check 0x599684: 0x20305 {reg 1|2, status byte, 0,0,0} after each of the 4 failure logs; lines 0x2da/2dd/2e3/2e6 -> 0x2de/2e2/2e9/2ed.
+- jdb4010_status_recovery 0x599894 (lines 0x310/314/316 -> 0x318/31c/31e) and am_devices_jbd4010_set_display_offset 0x598d44 (lines 373/382/389/396 -> 374/383/390/397).
+- functions.tsv: status_recovery size 100 -> 304 (dropped bogus added span 0x5998f8); set_display_offset start 0x598da4 -> 0x598d44, size 464.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
