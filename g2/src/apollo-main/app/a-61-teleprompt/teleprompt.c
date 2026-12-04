@@ -249,14 +249,14 @@ uint32_t teleprompt_controller_post_589b68(uint8_t event, uint32_t arg)
     request.event = event;
     request.value = arg;
     if (audio_quicklist_refresh_enabled_4434d0(TP_APP_ID) != 1u) {
-        TP_LOG(2u, fn_request_display, 0x8eu, 0x08000000u, msg_not_running);
+        TP_LOG(2u, fn_request_display, G2_FW_SINCE(2, 2, 7, 14, 0x8fu, 0x8eu), 0x08000000u, msg_not_running);
         return 0u;
     }
     if (event == TP_REQ_ELAPSED)
-        TP_LOG(4u, fn_request_display, 0x87u, 0x10c00000u, msg_request, TP_REQ_ELAPSED,
+        TP_LOG(4u, fn_request_display, G2_FW_SINCE(2, 2, 7, 14, 0x88u, 0x87u), 0x10c00000u, msg_request, TP_REQ_ELAPSED,
                teleprompt_ui_event_name_5540d6(TP_REQ_ELAPSED), arg);
     else
-        TP_LOG(3u, fn_request_display, 0x89u, 0x0cc00000u, msg_request, event,
+        TP_LOG(3u, fn_request_display, G2_FW_SINCE(2, 2, 7, 14, 0x8au, 0x89u), 0x0cc00000u, msg_request, event,
                teleprompt_ui_event_name_5540d6(event), arg);
     return audio_uart_master_display_refresh(TP_APP_ID, &request, sizeof request, 0u);
 }

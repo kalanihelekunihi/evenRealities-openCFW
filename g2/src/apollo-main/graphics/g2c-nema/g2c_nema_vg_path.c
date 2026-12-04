@@ -11326,7 +11326,7 @@ void audio_uart_ambiq_draw_box_shadow_540036(int task,int dsc,int *coords,uint c
     uVar9 = iVar2 + *(int *)(dsc + 0x24);
     uStack_88 = lv_malloc(uVar9 * uVar9);
     if (uStack_88 == 0) {
-      lv_log_add(3,(("D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_box_shadow.c" /* stock 0x6cd24c */)),0x6f,(("lv_draw_ambiq_box_shadow" /* stock 0x76c85c */)),(("Asserted at expression: %s (%s)" /* stock 0x760ad0 */)));
+      lv_log_add(3,((G2_STOCK_ROOT "\\third_party\\lvgl_v9.3\\LVGL\\src\\draw\\ambiq\\lv_draw_ambiq_box_shadow.c" /* stock 0x6cd24c */)),0x6f,(("lv_draw_ambiq_box_shadow" /* stock 0x76c85c */)),(("Asserted at expression: %s (%s)" /* stock 0x760ad0 */)));
       do {
       } while( true );
     }

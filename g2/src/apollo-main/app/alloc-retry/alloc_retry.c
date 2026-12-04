@@ -22,7 +22,7 @@ void *audio_uart_alloc_retry(uint32_t bytes) {
         p=codec_allocate(bytes);
         if(p!=0) break;
         if(audio_log_flags()&2u)
-            audio_log_extended(2u,module,source_file,function_name,0x1eu,
+            audio_log_extended(2u,module,source_file,function_name,G2_FW_SINCE(2, 2, 7, 14, 0x1fu, 0x1eu),
                                message,attempt+1u,10u,delay);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x08c00000u,short_message,

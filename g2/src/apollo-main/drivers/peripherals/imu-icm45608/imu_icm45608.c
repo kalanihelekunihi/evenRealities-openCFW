@@ -665,7 +665,7 @@ int32_t DRV_IMUReadWhoAmI(uint32_t *id)
     rc = inv_imu_get_who_am_i_505fbe(&g2_imu_device, &who);
     if (rc != 0) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_imu_whoami, 0x6a8u, imu_whoami_fail,
+            audio_log_extended(1u, imu_module, imu_path, fn_imu_whoami, G2_FW_SINCE(2, 2, 7, 14, 0x6c6u, 0x6a8u), imu_whoami_fail,
                                rc);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04400000u, imu_whoami_fail_short, imu_whoami_fail_short,
@@ -687,7 +687,7 @@ int32_t DRV_MAGReadWhoAmI(uint32_t *id)
     rc = invn_mag_get_whoami_508a4e(&who);
     if (rc != 0) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_mag_whoami, 0x6b7u, mag_whoami_fail,
+            audio_log_extended(1u, imu_module, imu_path, fn_mag_whoami, G2_FW_SINCE(2, 2, 7, 14, 0x6d5u, 0x6b7u), mag_whoami_fail,
                                rc);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04400000u, mag_whoami_fail_short, mag_whoami_fail_short,

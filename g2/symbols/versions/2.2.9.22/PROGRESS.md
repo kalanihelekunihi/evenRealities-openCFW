@@ -140,3 +140,27 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - Build 04:41; ident2 unchanged (intended send_begin_type2.c + g2c). Sim v22922j: DFU_SAME,
   HCI 924, adv 1, display 2, faults 0.
 - Tracker: {'changed-todo': 310, 'changed-noC': 118, 'removed-todo': 126, 'const-todo': 22, 'removed-noC': 121, 'changed-done': 120, 'const-done': 341, 'removed-handled': 32, 'const-noC': 1} added covered 38 of 233 uncovered 195 bytes 107794 
+
+## 2026-12-04 04:58 CST - audit of the 2.2.7.14 / 2.2.8.4 builds (log lines, file paths)
+- Method (build/ws-app-20261122/audit-lines/audit3.py): for every function in our linked
+  2.2.7.14 / 2.2.8.4 ELF that maps to a stock function (address suffix, functions.tsv name, or a
+  Stock/Native 0x... comment), compare mov-immediates 16..4095 with the stock function; flag a value
+  only if ours still has the 2.2.6.10 stock value and stock V has a new one (both checked against
+  the stock 2.2.6.10 function too). File paths: every "\...\x.c" string in our ELF vs stock strings.
+- Found 11 more stale sites beyond send_begin_type2.c (all 2.2.7.14 changes carried into 2.2.8.4),
+  fixed with G2_FW_SINCE(2, 2, 7, 14, ...) after verify2.py per site against both stock functions:
+  _SyncScheduleManagerThreadHandler (31 lines, +4, sync_schedule_manager.c), AUD_MessageProcesser
+  269->271, AUD_PeerSyncMsg 539/546->554/561, TouchSetAppMeta 0x207/0x20d/0x20f -> +0x10,
+  load_touch_firmware_from_package 0x342->0x352, uled type0 frame_lower 0x217->0x219,
+  teleprompt_controller_post 0x87/0x89/0x8e -> +1, DRV_IMUReadWhoAmI 0x6a8->0x6c6,
+  DRV_MAGReadWhoAmI 0x6b7->0x6d5, _exportFileParse 0x72c/0x72f/0x740 -> +0x7f,
+  audio_uart_alloc_retry 0x1e->0x1f.
+- One file path: the 2.2.8.4 box_shadow assert path was a raw _iar_git literal in
+  g2c_nema_vg_path.c; now G2_STOCK_ROOT (only that line committed; the file's other working-tree
+  changes are not mine and stay unstaged).
+- Rejected flags (checked in stock): sync_send_to_both_ext 206 (trace array is in rodata, 206/213
+  correct), ancc get_notification_attribute, wear child 0x47432c, ble master child (struct stride).
+- Audit after the fix: 0 log-line/path mismatches left beyond those 4 known false positives.
+- Build 04:56, ident2: 2.2.7.14/2.2.8.4 DIFF only in the 9 fixed objects; 2.2.6.10 unchanged
+  (g2c DIFF is the uncommitted working-tree change). Sim v22922k: DFU_SAME, HCI 924, adv 1,
+  display 2, faults 0.

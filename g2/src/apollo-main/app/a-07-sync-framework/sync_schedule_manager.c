@@ -311,7 +311,7 @@ void audio_uart_master_scheduler_thread(void *argument)
                 }
             } else if (command == CMD_INPUT) {
                 if (SVC_Settings_AppLaunchCheck() != 1u) {
-                    log0(3u, 0x39au, e_launch_failed, c_launch_failed);
+                    log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x39eu, 0x39au), e_launch_failed, c_launch_failed);
                     packet_free(packet);
                     continue;
                 }
@@ -319,59 +319,59 @@ void audio_uart_master_scheduler_thread(void *argument)
                 const sync_payload_t *payload = (const sync_payload_t *)packet->payload;
                 if (audio_uart_display_audio_terminal_mode_45bbf4() == 1u) {
                     if (payload->event == INPUT_DOUBLE_CLICK) {
-                        log0(3u, 0x34eu, e_double_click, c_double_click);
+                        log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x352u, 0x34eu), e_double_click, c_double_click);
                         packet_free(packet);
                         audio_uart_master_display_start(APP_ID_TERMINAL, NULL, 0u, 0u);
                         current_app = APP_ID_TERMINAL;
                         pending = 0u;
                     } else {
-                        log1(3u, 0x356u, e_terminal_input, c_terminal_input, payload->event);
+                        log1(3u, G2_FW_SINCE(2, 2, 7, 14, 0x35au, 0x356u), e_terminal_input, c_terminal_input, payload->event);
                         packet_free(packet);
                     }
                 } else if (payload->event == INPUT_DOUBLE_CLICK) {
-                    log0(3u, 0x35du, e_double_click, c_double_click);
+                    log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x361u, 0x35du), e_double_click, c_double_click);
                     packet_free(packet);
                     audio_uart_master_display_start(APP_ID_DASHBOARD, NULL, 0u, 0u);
                     current_app = APP_ID_DASHBOARD;
                     pending = 0u;
                 } else if (payload->event == INPUT_IMU_LOOKUP) {
-                    log0(4u, 0x365u, e_imu_lookup, c_imu_lookup);
+                    log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x369u, 0x365u), e_imu_lookup, c_imu_lookup);
                     packet_free(packet);
                     if (imu_startup_enable_get_45ba3c() > 0u) {
                         if (display_input_gated_442d64() == 0u) {
-                            log0(4u, 0x36au, e_imu_dashboard, c_imu_dashboard);
+                            log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x36eu, 0x36au), e_imu_dashboard, c_imu_dashboard);
                             audio_uart_master_display_start(APP_ID_DASHBOARD, NULL, 0u, 0u);
                             current_app = APP_ID_DASHBOARD;
                             pending = 0u;
                         } else {
-                            log0(4u, 0x370u, e_onboarding, c_onboarding);
+                            log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x374u, 0x370u), e_onboarding, c_onboarding);
                         }
                     }
                 } else if (payload->event == INPUT_LONG_PRESS) {
-                    log0(4u, 0x376u, e_long_press, c_long_press);
+                    log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x37au, 0x376u), e_long_press, c_long_press);
                     uint16_t source_id = payload->app_id;
                     uint32_t event = payload->event;
                     packet_free(packet);
                     uint32_t app = getStartUpAppID_442ba8(0u, source_id, event);
-                    log1(4u, 0x37cu, e_startup_app, c_startup_app, app);
+                    log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x380u, 0x37cu), e_startup_app, c_startup_app, app);
                     if (app == 0u) {
-                        log0(4u, 0x37fu, e_startup_zero, c_startup_zero);
+                        log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x383u, 0x37fu), e_startup_zero, c_startup_zero);
                     } else if (app == START_UP_APP_MENU) {
-                        log0(4u, 0x383u, e_startup_menu, c_startup_menu);
+                        log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x387u, 0x383u), e_startup_menu, c_startup_menu);
                         sync_send_input_command_460424(0x1eu);
                         current_app = APP_ID_DASHBOARD;
                         audio_uart_master_display_start(APP_ID_DASHBOARD, NULL, 0u, 0u);
                         audio_uart_master_display_start(APP_ID_MENU, NULL, 0u, 0u);
                         pending = 0u;
                     } else {
-                        log1(2u, 0x38cu, e_startup_invalid, c_startup_invalid, app);
+                        log1(2u, G2_FW_SINCE(2, 2, 7, 14, 0x390u, 0x38cu), e_startup_invalid, c_startup_invalid, app);
                     }
                 } else {
                     packet_free(packet);
-                    log0(4u, 0x396u, e_idle_input_only, c_idle_input_only);
+                    log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x396u), e_idle_input_only, c_idle_input_only);
                 }
             } else if (command == CMD_PAGE_STARTUP) {
-                log0(3u, 0x3a1u, e_page_startup, c_page_startup);
+                log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x3a5u, 0x3a1u), e_page_startup, c_page_startup);
                 g2_sync_system_disp_status = 1u;
                 audio_uart_display_audio_finalize();
                 current_app = (uint16_t)(packet->payload[2] | (packet->payload[3] << 8));
@@ -379,7 +379,7 @@ void audio_uart_master_scheduler_thread(void *argument)
                 packet_free(packet);
                 g2_sync_schedule_startup_word = 0u;
             } else {
-                log1(2u, 0x3abu, e_idle_unsupported, c_idle_unsupported, command_word);
+                log1(2u, G2_FW_SINCE(2, 2, 7, 14, 0x3afu, 0x3abu), e_idle_unsupported, c_idle_unsupported, command_word);
                 packet_free(packet);
             }
         } else if (g2_sync_system_disp_status == 1u) {
@@ -387,44 +387,44 @@ void audio_uart_master_scheduler_thread(void *argument)
                 packet->type = SYNC_TYPE_DISPLAY;
                 const sync_payload_t *payload = (const sync_payload_t *)packet->payload;
                 if (payload->app_id == current_app) {
-                    log1(4u, 0x3b8u, e_start_app, c_start_app, current_app);
-                    log1(4u, 0x3b9u, e_same_app, c_same_app, payload->app_id);
+                    log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x3bcu, 0x3b8u), e_start_app, c_start_app, current_app);
+                    log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x3bdu, 0x3b9u), e_same_app, c_same_app, payload->app_id);
                     packet_free(packet);
                 } else if (audio_uart_display_audio_terminal_mode_45bbf4() == 1u) {
-                    log1(3u, 0x3bfu, e_terminal_app, c_terminal_app, payload->app_id);
+                    log1(3u, G2_FW_SINCE(2, 2, 7, 14, 0x3c3u, 0x3bfu), e_terminal_app, c_terminal_app, payload->app_id);
                     packet_free(packet);
                 } else {
                     int32_t status = osMessageQueuePut(g2_uart_send_queue, &packet, 0u, 2000u);
                     if (status != 0) {
-                        log1(2u, 0x3c6u, e_put_failed, c_put_failed, (uint32_t)status);
+                        log1(2u, G2_FW_SINCE(2, 2, 7, 14, 0x3cau, 0x3c6u), e_put_failed, c_put_failed, (uint32_t)status);
                         packet_free(packet);
                     } else {
                         if (pending == 0u)
                             pending++;
                         (void)osEventFlagsSet(g2_uart_thread_event, 2u);
-                        log1(4u, 0x3cfu, e_restart, c_restart, payload->app_id);
+                        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x3d3u, 0x3cfu), e_restart, c_restart, payload->app_id);
                     }
                 }
             } else if (command == CMD_REFRESH) {
                 packet->type = SYNC_TYPE_DISPLAY;
-                if (forward(&packet, 0x3d5u) == 0)
-                    log0(4u, 0x3dbu, e_refresh_done, c_refresh_done);
+                if (forward(&packet, G2_FW_SINCE(2, 2, 7, 14, 0x3d9u, 0x3d5u)) == 0)
+                    log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x3dfu, 0x3dbu), e_refresh_done, c_refresh_done);
             } else if (command == CMD_EXIT || command == CMD_EXIT_ALT) {
                 packet->type = SYNC_TYPE_DISPLAY;
                 const sync_payload_t *payload = (const sync_payload_t *)packet->payload;
-                if (forward(&packet, 0x3e1u) == 0) {
+                if (forward(&packet, G2_FW_SINCE(2, 2, 7, 14, 0x3e5u, 0x3e1u)) == 0) {
                     if (pending == 0u) {
-                        log1(4u, 0x3e9u, e_exit_cmd, c_exit_cmd, payload->app_id);
+                        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x3edu, 0x3e9u), e_exit_cmd, c_exit_cmd, payload->app_id);
                         if (current_app == payload->app_id || payload->app_id == 0u) {
                             g2_sync_system_disp_status = 0u;
                             current_app = 0u;
                         } else {
-                            log1(2u, 0x3efu, e_exit_error, c_exit_error, payload->app_id);
+                            log1(2u, G2_FW_SINCE(2, 2, 7, 14, 0x3f3u, 0x3efu), e_exit_error, c_exit_error, payload->app_id);
                         }
                     }
                     if (pending != 0u)
                         pending--;
-                    log0(4u, 0x3f6u, e_exit_done, c_exit_done);
+                    log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x3fau, 0x3f6u), e_exit_done, c_exit_done);
                 }
             } else if (command == CMD_INPUT) {
                 packet->type = SYNC_TYPE_INPUT;
@@ -432,14 +432,14 @@ void audio_uart_master_scheduler_thread(void *argument)
                 uint32_t input_closed = audio_uart_display_audio_flag_cell;
                 audio_uart_display_audio_release_45bb58();
                 if (input_closed == 1u) {
-                    log0(3u, 0x3ffu, e_input_closed, c_input_closed);
+                    log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x403u, 0x3ffu), e_input_closed, c_input_closed);
                     packet_free(packet);
-                } else if (forward(&packet, 0x406u) == 0) {
-                    log0(4u, 0x40cu, e_data_done, c_data_done);
+                } else if (forward(&packet, G2_FW_SINCE(2, 2, 7, 14, 0x40au, 0x406u)) == 0) {
+                    log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x410u, 0x40cu), e_data_done, c_data_done);
                     g2_sync_system_disp_status = 1u;
                 }
             } else if (command == CMD_PAGE_CLOSE) {
-                log0(3u, 0x410u, e_page_close, c_page_close);
+                log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x414u, 0x410u), e_page_close, c_page_close);
                 packet_free(packet);
                 g2_sync_system_disp_status = 0u;
                 current_app = 0u;
@@ -450,7 +450,7 @@ void audio_uart_master_scheduler_thread(void *argument)
             if (packet->payload != NULL)
                 file_heap_free(packet->payload);
             file_heap_free(packet);
-            log0(1u, 0x425u, e_status_invalid, c_status_invalid);
+            log0(1u, G2_FW_SINCE(2, 2, 7, 14, 0x429u, 0x425u), e_status_invalid, c_status_invalid);
         }
     }
 }

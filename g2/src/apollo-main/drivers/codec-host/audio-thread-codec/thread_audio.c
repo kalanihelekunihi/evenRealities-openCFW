@@ -142,7 +142,7 @@ void AUD_MessageProcesser(const g2_aud_msg_t *msg)
         }
     }
     if (row == 8u)
-        AUD_LOG(1u, 0x04400000u, fn_processer, 269u, bad_id, bad_id_s, (uint16_t)type);
+        AUD_LOG(1u, 0x04400000u, fn_processer, G2_FW_SINCE(2, 2, 7, 14, 271u, 269u), bad_id, bad_id_s, (uint16_t)type);
 }
 
 /* 0x53c6b2: called from the I2S ISR (0x57a4d8) on RX DMA completion. */
@@ -273,11 +273,11 @@ void AUD_PeerSyncMsg(const g2_aud_msg_t *msg)
     uint32_t value;
 
     if (msg == NULL) {
-        AUD_LOG(1u, 0x04000000u, fn_peer, 539u, peer_null, peer_null_s);
+        AUD_LOG(1u, 0x04000000u, fn_peer, G2_FW_SINCE(2, 2, 7, 14, 554u, 539u), peer_null, peer_null_s);
         return;
     }
     value = msg->value;
-    AUD_LOG(4u, 0x10400000u, fn_peer, 546u, peer_msg, peer_msg_s, (uint8_t)value);
+    AUD_LOG(4u, 0x10400000u, fn_peer, G2_FW_SINCE(2, 2, 7, 14, 561u, 546u), peer_msg, peer_msg_s, (uint8_t)value);
     AUDM_HandlePeerSyncMsg((uint8_t)value);
 }
 

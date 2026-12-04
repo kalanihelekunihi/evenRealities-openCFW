@@ -258,10 +258,10 @@ static void export_next_chunk(g2_ota_export_t *xfer)
         return;
 
     xfer->export_active = 0u;
-    OTA_LOG(export_fn, 3u, 0x72cu, 0x0c400000u, "file tx SUCCESS %s", xfer->path); /* ROM 0x781728 / 0x762df0 */
+    OTA_LOG(export_fn, 3u, G2_FW_SINCE(2, 2, 7, 14, 0x7abu, 0x72cu), 0x0c400000u, "file tx SUCCESS %s", xfer->path); /* ROM 0x781728 / 0x762df0 */
     int32_t err = close_export_file(xfer);
     if (err < 0) {
-        OTA_LOG(export_fn, 1u, 0x72fu, 0x04800000u,
+        OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x7aeu, 0x72fu), 0x04800000u,
                 "ERR-Close failed %s : %d", xfer->path, err); /* ROM 0x76f128 / 0x74bdc4 */
         _evenOtaReplyToAPP(OTA_CMD_EXPORT, 1u, 10u);
     } else {
@@ -297,7 +297,7 @@ void _exportFileParse(uint8_t cid, const uint8_t *data, uint32_t len)
         export_next_chunk(xfer);
         break;
     case OTA_EXPORT_RESULT_CHECK:
-        OTA_LOG(export_fn, 4u, 0x740u, 0x10000000u,
+        OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x7bfu, 0x740u), 0x10000000u,
                 "eOTAExportFileCID_OTA_FILE_EXPORT_CMD_RESULT_CHECK"); /* ROM 0x72ba84 / 0x70d824 */
         break;
     default:

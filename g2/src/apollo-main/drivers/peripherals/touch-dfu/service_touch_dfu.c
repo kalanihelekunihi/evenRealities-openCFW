@@ -449,14 +449,14 @@ int32_t TouchSetAppMeta(uint32_t length)
     meta.length = length;
     ret = (int32_t)semantic_TouchBuildAndSendFrame(ops, DFU_CMD_SET_APP_META, &meta, 9u);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x207u, fn_set_app_meta, meta_tx_error, meta_tx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x217u, 0x207u), fn_set_app_meta, meta_tx_error, meta_tx_error_short, ret);
         return ret;
     }
     ret = (int32_t)semantic_TouchSendCommandRetry(ops, reply, DFU_REPLY_LEN);
     if (ret != 0)
-        DFU_LOG(1u, 1u, 0x20du, fn_set_app_meta, meta_rx_error, meta_rx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x21du, 0x20du), fn_set_app_meta, meta_rx_error, meta_rx_error_short, ret);
     else
-        DFU_LOG(4u, 0u, 0x20fu, fn_set_app_meta, meta_ok, meta_ok_short);
+        DFU_LOG(4u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x21fu, 0x20fu), fn_set_app_meta, meta_ok, meta_ok_short);
     return ret;
 }
 
@@ -727,7 +727,7 @@ int32_t load_touch_firmware_from_package(void)
         return -1;
     }
     g2_touch_fw_image_length = record.size - 4u;
-    DFU_LOG(4u, 2u, 0x342u, fn_load_firmware, loaded_ok, loaded_ok_short,
+    DFU_LOG(4u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x352u, 0x342u), fn_load_firmware, loaded_ok, loaded_ok_short,
             record.size, g2_touch_fw_image_length);
     return 0;
 }
