@@ -670,3 +670,27 @@ So the C body was right for 2.2.6.10 and missing the call for 2.2.7.14 and 2.2.8
 Fix in app_connect_params.c: the old-body success path calls ble_diag_conn_params_set(1, ...) after the sup_timeout store, under `#if G2_FW_AT_LEAST(2, 2, 7, 14)`. The extern moved to the 2.2.7.14 block.
 Checked in the 2.2.8.4 object: the three strh are followed by `movs r0,#1; bl ble_diag_conn_params_set`, then the mode store, matching stock order.
 **Expected ident change: 20 -> 22 DIFF.** The new DIFFs are app_connect_params.c.o for 2.2.7.14 and 2.2.8.4 (reference objects predate the fix); 2.2.6.10 stays identical. ident2 09:34: 22, exactly those two. The new baseline is 22.
+
+## 09:38 CST: stage 2f: _connectParamReq_impl 0x47ae4c wired, STILL PARTIAL
+
+display_ble_connect_request_impl.c: the new body is under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`; the old body is kept under `#else`. Read against stock 0x47ae4c..0x47b450:
+- Invalid connection: logged at line 0x1a6. In 922 this path no longer clears the in-progress cell.
+- Logs at lines 0x1aa..0x1ad.
+- In-progress check:
+  - In flight for less than 45001 ticks: requested=mode, log 0x1bb "defer: ll procedure in flight (target, req)", re-arm (10 s if the mode equals inflight, else 2/4 s), return.
+  - Otherwise: log 0x1b5 "stuck" and clear the cell.
+- Slow request with slow already reached: current=0xa4 and APP_BleFastBudgetRelease(0).
+- Fast request with fast already reached: current=0xa3 and APP_BleFastBudgetAcquire(0).
+- A fast request over budget re-arms 2 s.
+- Log 0x1e1.
+- Profile: fast is always the 0x7ae7b4 profile (the Android branch is gone), slow is 0x7ae7a4. Logs 0x1e7/0x1ea.
+- Log 0x1ec "[CPARAM] req sent mode=%d connId=%d".
+- Then _bleSlaveConnUpdate(mode, conn) is called directly; the WSF 0xa3/0xa4 message is gone. Then requested=mode.
+- The "duplicate request" strings are not built on 922.
+Object checked: all line immediates present, 10000/2000/4000; two Acquire calls and one Release, as in stock.
+Build rc=0 for all four versions; ident2 22 DIFF (the new baseline).
+Still unwired or unchecked before the sim (do not tag):
+1. _isConnParamsFast 0x47a95a and _isConnParamsSlow 0x47ab90 (remap-todo, changed; impl calls them).
+2. _connectParamReq 0x47b474 (remap-todo).
+3. APP_ConnectParamSetSlowMode 0x47c2fc, with the OTA predicate 0x4464e0 and its 8 callers.
+4. _otaAcceptedRxMark.
