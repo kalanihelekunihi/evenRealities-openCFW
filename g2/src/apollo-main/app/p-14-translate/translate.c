@@ -10,9 +10,10 @@
  *
  * 2.2.9.22 (stock translate.c, partly ported; the span is not cited here on purpose so the
  * tracker keeps it open): every log line moves (G2_FW_SINCE below). Not yet ported, they
- * belong with the translate FSM/UI rewrite: response status 1 instead of 7, the page handler's
+ * belong with the translate FSM/UI rewrite: the page handler's
  * popup/menu checks and the exit path's new calls. Ported here: the 0x398-byte ctrl size passed
- * to the FSM, command 0xa5 -> FSM event 7, and the 0x2c-byte session (cleared by sizeof). */
+ * to the FSM, command 0xa5 -> FSM event 7, the 0x2c-byte session (cleared by sizeof) and the error
+ * response status 1. */
 #include <stdint.h>
 #include <stddef.h>
 
@@ -92,6 +93,10 @@ extern uint32_t APP_PbTranslateRxFrameDataProcess(const uint8_t *data, uint16_t 
 #define TRANSLATE_APP_ID 5u
 /* Ctrl submessage size passed to the FSM (2.2.9.22: 0x398, descriptor ROM 0x73c590). */
 #define TRANSLATE_CTRL_SIZE G2_FW_SINCE(2, 2, 9, 22, 0x398u, 0x14u)
+/* Error status in the command response: 7 before 2.2.9.22, 1 from 2.2.9.22 (both error stores in the
+ * 2.2.9.22 Translate_common_data_handler). 2.2.9.22 keeps the RX result in a register instead of the status byte; the status byte
+ * only ever holds what is sent, so the response is the same. */
+#define TRANSLATE_RESP_ERROR G2_FW_SINCE(2, 2, 9, 22, 1u, 7u)
 #define TRANSLATE_HEARTBEAT_TIMEOUT_MS 20000u
 #define TRANSLATE_EVENT_REPORT_KEY 0x40102u   /* ROM 0x59f46c */
 #define TRANSLATE_DURATION_REPORT_KEY 0x40103u /* ROM 0x59f50c */
@@ -387,7 +392,7 @@ uint32_t audio_uart_registry_callback_59f0ea(uint32_t type, const uint8_t *data,
         } else if (g2_translate_pb_status != 0u) {
             LOGN(2u, fn_common, G2_FW_SINCE(2, 2, 9, 22, 0x122u, 0x10du), msg_error, 0x8400000u, short_error,
                  g2_translate_pb_status);
-            g2_translate_pb_status = 7u;
+            g2_translate_pb_status = TRANSLATE_RESP_ERROR;
             (void)APP_PbTranslateTxEncodeCommResp(&g2_translate_pb_status, msg->magic_random);
         } else {
             int32_t ret = translate_data_recv_handler_59edba(msg);
@@ -397,7 +402,7 @@ uint32_t audio_uart_registry_callback_59f0ea(uint32_t type, const uint8_t *data,
                 translate_heartbeat_refresh_59ed06();
             } else {
                 LOGN(2u, fn_common, G2_FW_SINCE(2, 2, 9, 22, 0x129u, 0x114u), msg_recv_fail, 0x8400000u, short_recv_fail, ret);
-                g2_translate_pb_status = 7u;
+                g2_translate_pb_status = TRANSLATE_RESP_ERROR;
                 (void)APP_PbTranslateTxEncodeCommResp(&g2_translate_pb_status, msg->magic_random);
             }
         }

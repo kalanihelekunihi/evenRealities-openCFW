@@ -363,3 +363,15 @@ added covered 37 of 233 uncovered 196 bytes 108614
   in ~20 files); track4.py now lists them as FALSEHIT. Every covered span needs a by-name check before the tag.
 - ident2: unchanged (only the 19 audit DIFFs + g2c). Sim v22922aa: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Tracker: changed-done 124/548, const-done 343/364, removed-handled 58/279, added 69/233 (FALSEHIT-corrected).
+
+## 06:57 translate command response status (2.2.9.22)
+- Translate_common_data_handler: error responses carry status 1 instead of 7 (TRANSLATE_RESP_ERROR). The new
+  APP_PbTranslateTxEncodeCommResp body (0x5e6736) is the same code at a new address (checked by ndiff), so only
+  the caller changed. ModeSwitch (removed) / LangSwitchReq (0x5e6868, new) go with the translate UI port.
+- Page handler not ported: it needs the menu overlay state from menu_page.c (getter 0x468c8a, dismiss
+  0x468c92, RAM 0x20077390), part of the new in-app menu (also behind the translate lang list).
+- Build 06:54; ident2 unchanged. Sim v22922ab: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Looked at next: health_data_manager (added 0x5139B0, 3336 B) is a layout change too: the health store
+  (RAM 0x200f453c in 2.2.9.22) gains a status byte at +0x5cd and a 40-byte time snapshot at +0x5d0
+  (0x44b82e/0x44b768), plus health_data_clear_highlight (0x5139b0) and lock-failure paths; every log line
+  moves (+45). Needs the store struct extended under the gate and the health pages checked.
