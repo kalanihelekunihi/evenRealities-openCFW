@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 22:20 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 22:32 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -9,22 +9,22 @@ Last update 2026-12-03 22:20 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tracker
 Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `v2.2.6.10-link` and `v2.2.7.14-link` ELFs).
-- changed: done when a 2.2.7.14-guarded file cites the new address.
+- changed: done when a 2.2.7.14-guarded file cites the new address, or the new address is in `reviewed.tsv` (stock body checked: same code, or a change that lands without a citing file, such as the generated Cordio app_main.c).
 - changed-const: done when a file citing the address or the stock name has every `old->new` pair from the note as `G2_FW_SINCE(2, 2, 7, 14, new, old)`. Pairs listed in `const_derived.tsv` (computed in C as base+N, sizeof, or a dead branch) count as done.
 - removed: handled when the symbol is linked in the 2.2.6.10 image but not in the 2.2.7.14 one (or a guarded file cites it).
 
 | Category | Count |
 |---|---|
-| changed-done | 76 |
-| changed-todo | 139 |
-| changed-noC | 36 |
+| changed-done | 100 |
+| changed-todo | 123 |
+| changed-noC | 29 |
 | const-done | 327 |
 | const-todo | 0 |
-| removed-handled | 38 |
+| removed-handled | 37 |
 | removed-todo | 29 |
 | removed-noC | 10 |
 
-Added spans: 74 of 110 are uncovered (12,386 bytes).
+Added spans: 73 of 109 are uncovered (12,358 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -75,6 +75,13 @@ All 35 leftovers are versioned; 2.2.6.10 objects SAME for all 22 touched files. 
 
 ## Done (appConnCb_t stride, 22:20 CST)
 appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from 0x30 to 0x44 bytes in 2.2.7.14. The 12 stock load sites only change the stride, and `[row, #-63]` (= +5 with the new stride) shows the 0x00..0x2f fields keep their offsets, so the 20 bytes are appended. Every C user now uses `APP_CONN_CB_STRIDE` = `G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)`; the structs in app_connect_params.c, app_master_conn.c and app_slave_product.c size their tail from it. Log lines also moved for appSlaveConnOpen (0x129→0x12a), appSlaveResolveAddr (0x166→0x168), AppMasterSecurityReq (0x3a5→0x3ad). 2.2.6.10 objects SAME (g2c_untested_leaves.c is not built).
+
+## Done (22:32 CST)
+- **Generated Cordio appConnCb_t**: sources.json now generates `cordio/.../apps/app/app_main.h` with a 0x14-byte `g2Tail` when `G2_FW_VERSION >= 2020714`, so the generated app_main.c/app_master.c/app_slave.c (AppDbGetHdl, appNumConns, AppConnIsOpen, ...) index with stride 0x44. 2.2.6.10 generated objects SAME. Hand copies in master-dispatch (pair_event, dispatch_b, slave_finish, slave_finish_ccc) use APP_CONN_CB_STRIDE too.
+- Stride/log-only rows cited: _bleMasterGetCB, AppAddDevToResList, appConnReadRemoteFeatTimerStart, AppCheckBonded, AppMasterProcDmMsg, APP_BleHwErrorReset (942/946→1108/1112), APP_BleConnectTimeoutCheckEvt (914→1080).
+- `reviewed.tsv`: 13 "changed" rows whose body is identical after relocation (the tsv size includes the pool or trailing data), the 3 generated app_main.c rows, teleprompt_ui_event_name.
+- functions.tsv: AppDbSetCacheByHash is not removed; it is 0x47cd0c (same five callers), dropped from added.tsv.
+- Helper `v22714/cclass.py` (untracked): splits each changed row's stock diff into immediate-only and structural changes (`cclass.out`).
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

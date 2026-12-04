@@ -6,6 +6,7 @@
  * the byte at +0x56 of the comm state (RAM 0x200727f0). Called from the
  * "AT+BLE" CLI command (system/x-02-cli-commands/prvCommand_ble_at.c). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 #define EVEN_HW_ERROR_IND_EVT 0xa6u
 
@@ -36,7 +37,7 @@ static const char alloc_msg[] = "APP_BleHwErrorReset: Failed to allocate message
 static const char alloc_short[] =
     "[ble.comm]APP_BleHwErrorReset: Failed to allocate message"; /* ROM 0x711ec0 */
 
-/* Stock 0x004B8224 (APP_BleHwErrorReset) */
+/* Stock 0x004B8224 (APP_BleHwErrorReset; 2.2.7.14 0x4bc40c, log lines only) */
 void app_ble_hw_error_reset_4b8224(void)
 {
     wsf_msg_hdr_t *msg = (wsf_msg_hdr_t *)WsfMsgAlloc(12u);
@@ -47,12 +48,12 @@ void app_ble_hw_error_reset_4b8224(void)
         msg->status = 0u;
         WsfMsgSend(audio_ble_comm_state[0x56u], msg);
         if ((audio_log_flags() & 2u) != 0u)
-            elog_output(3u, module_tag, source_file, function_name, 0x3ae, sent_msg);
+            elog_output(3u, module_tag, source_file, function_name, G2_FW_SINCE(2, 2, 7, 14, 0x454u, 0x3aeu), sent_msg);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x0c000000u, sent_short, sent_short);
     } else {
         if ((audio_log_flags() & 2u) != 0u)
-            elog_output(1u, module_tag, source_file, function_name, 0x3b2, alloc_msg);
+            elog_output(1u, module_tag, source_file, function_name, G2_FW_SINCE(2, 2, 7, 14, 0x458u, 0x3b2u), alloc_msg);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04000000u, alloc_short, alloc_short);
     }

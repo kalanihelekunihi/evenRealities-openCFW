@@ -1,4 +1,10 @@
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 /* Apollo Main 0x503c32. The connection rows begin at native RAM
  * 0x200717b0 and are 0x30 bytes each. Storage ownership remains external. */
@@ -24,7 +30,7 @@ void audio_ble_comm_master_dispatch_b(void *message)
     uint8_t event = bytes[2];
     void *row = 0;
     if (event != 0x3fu && event != 0x79u && connection >= 1u && connection <= 3u)
-        row = &audio_ble_discovery_connection_records_200717b0[(connection - 1u) * 0x30u];
+        row = &audio_ble_discovery_connection_records_200717b0[(connection - 1u) * APP_CONN_CB_STRIDE];
 
     switch (event) {
     case 0x27u: if (row) audio_ble_master_event_5037ea(message, row); break;

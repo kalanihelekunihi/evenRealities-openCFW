@@ -1,0 +1,18 @@
+new_address	name	verdict
+0x0059C056	xmodem_transmit_file	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x004ACB4C	ui_onboarding_main_touch_tips_create	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x004AD76C	ui_onboarding_main_create	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x004B41D2	cache_node_cache_create_cb	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x00596DFA	am_hal_i2s_disable	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x005E5C78	tt_face_load_hhea	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x00455900	prvIdleTask	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x004C8B04	am_hal_clkmgr_private_clkgen_hf2adj_apply	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x005AB07C	am_hal_spotmgr_pcm2_2_simobuck_init_aft_enable	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x00538470	AppDiscRegister	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x005DFC9E	psnames_get_service	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x0050FBE6	onboarding_news_fifo_auto_init	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x005C5368	zcfree	same code: body identical after relocation; only the literal pool or trailing data in the tsv size differs
+0x004BF254	AppDbGetHdl	stride 0x30->0x44 only; generated Cordio app_main.c gets it from the generated app_main.h (sources.json appConnCb_t g2Tail)
+0x004BEEC8	appNumConns	stride 0x30->0x44 only; generated Cordio app_main.c gets it from the generated app_main.h (sources.json appConnCb_t g2Tail)
+0x004BF232	AppConnIsOpen	stride 0x30->0x44 only; generated Cordio app_main.c gets it from the generated app_main.h (sources.json appConnCb_t g2Tail)
+0x00559D46	teleprompt_ui_event_name	event count 19->17; ported with the UI FSM tables (difft v22714-r, teleprompt_ui event_name)

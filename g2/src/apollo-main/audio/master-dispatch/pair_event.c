@@ -1,4 +1,10 @@
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 extern uint8_t audio_ble_discovery_connection_records_200717b0[];
 extern volatile uint8_t audio_ble_hci_controller_state_20071478[];
@@ -23,7 +29,8 @@ static const char path[] =
     "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_main.c";
 static const char function[] = "AppAddDevToResList";
 
-/* Native 0x4bb098. The record table uses 48-byte connection rows. */
+/* Native 0x4bb098 (2.2.7.14 0x4bf270: stride only). The record table uses
+ * 48-byte connection rows (68 from 2.2.7.14). */
 void audio_ble_master_pair_event_4bb098(const void *message, uint8_t connection)
 {
     if (connection == 0u) {
@@ -49,7 +56,7 @@ void audio_ble_master_pair_event_4bb098(const void *message, uint8_t connection)
     }
     const uint8_t *table = audio_ble_discovery_connection_records_200717b0;
     uint32_t record = *(const uint32_t *)(const void *)(table +
-                        ((uint32_t)connection - 1u) * 0x30u);
+                        ((uint32_t)connection - 1u) * APP_CONN_CB_STRIDE);
     /* Native 0x20071509 is offset 0x91 within the 0x20071478 state block. */
     if (audio_ble_hci_controller_state_20071478[0x91u] == 0u)
         return;

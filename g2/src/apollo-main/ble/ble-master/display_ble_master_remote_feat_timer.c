@@ -1,4 +1,4 @@
-/* Apollo appConnReadRemoteFeatTimerStart, native 0x4bb25c. */
+/* Apollo appConnReadRemoteFeatTimerStart, native 0x4bb25c (2.2.7.14 0x4bf434: stride only). */
 #include <stdint.h>
 #include "g2_fw_version.h"
 /* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;

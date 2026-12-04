@@ -1,4 +1,10 @@
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 extern uint8_t audio_ble_discovery_connection_records_200717b0[];
 extern void audio_ble_slave_finish_4b3944(const void *, void *);
@@ -22,7 +28,7 @@ void audio_ble_comm_slave_finish(void *message)
     void *row = 0;
     if (event != 0x3fu && connection != 0u && connection < 4u)
         row = audio_ble_discovery_connection_records_200717b0 +
-              ((uint32_t)connection - 1u) * 0x30u;
+              ((uint32_t)connection - 1u) * APP_CONN_CB_STRIDE;
     switch (event) {
     case 0x27u: if (row) audio_ble_slave_finish_4b3944(message, row); break;
     case 0x28u: if (row) audio_ble_slave_finish_4b39de(message, row); break;

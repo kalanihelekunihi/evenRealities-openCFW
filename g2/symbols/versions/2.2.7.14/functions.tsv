@@ -1595,7 +1595,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0047AEC8	12	0x0047C814	12	moved		cordio_rec_byte6_or_ff_47aec8	cordio	Strong	
 0x0047AED4	1242	0x0047C820	740	changed	0.766	AppDbSetKey	first-party	Strong	
 0x0047B3AE	30	0x0047CCF4	24	changed	0.9	AppDbSetPeerDbHash	cordio/ble-profiles/sources/af/common/app_db.c	Strong	
-0x0047B3CC	22			removed		AppDbSetCacheByHash	cordio/ble-profiles/sources/af/common/app_db.c	Strong	
+0x0047B3CC	22	0x0047CD0C	22	changed		AppDbSetCacheByHash	cordio/ble-profiles/sources/af/common/app_db.c	Strong	manual 2026-12-03: same five callers (0x4b7752->0x4bb68e ... 0x53553c->0x53ad92); stores +0x86 then calls 0x47ba70 only when byte 0x2007583a is 0
 0x0047B3E2	42	0x0047CD28	36	changed	0.929	AppDbSetCccTblValue	cordio/ble-profiles/sources/af/common/app_db.c	Strong	
 0x0047B40C	12	0x0047CD4C	12	moved		AppDbGetCsfRecord	cordio/ble-profiles/sources/af/common/app_db.c	Strong	
 0x0047B418	32	0x0047CD58	32	moved		AppDbSetCsfRecord	cordio/ble-profiles/sources/af/common/app_db.c	Strong	callgraph 1 ok

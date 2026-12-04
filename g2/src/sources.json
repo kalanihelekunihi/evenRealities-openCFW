@@ -45619,6 +45619,17 @@
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"
   },
   {
+   "output": "cordio/ble-profiles/sources/apps/app/app_main.h",
+   "from": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/apps/app/app_main.h",
+   "note": "appConnCb_t grows 0x30 -> 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680); used by the sibling generated app_main.c/app_master.c/app_slave.c",
+   "replace": [
+    [
+     "  wsfTimer_t        readRemoteFeatTimer;                                    /*! Send HCI command of Read Remote Feature after connection after timer expires */\n} appConnCb_t;",
+     "  wsfTimer_t        readRemoteFeatTimer;                                    /*! Send HCI command of Read Remote Feature after connection after timer expires */\n#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020714L\n  uint8_t           g2Tail[0x14];                                           /* opencfw G2: 2.2.7.14 appConnCb_t is 0x44 bytes (stock 0x4dd9c0 findConnIdByAddr stride 68); the 0x00..0x2f fields keep their offsets */\n#endif\n} appConnCb_t;"
+    ]
+   ]
+  },
+  {
    "output": "cordio/ble-profiles/sources/apps/app/app_main.c",
    "from": "third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-profiles/sources/apps/app/app_main.c",
    "replace": [

@@ -1,7 +1,7 @@
 /* BLE central (ring master) message path, stock
  * D:\01_workspace\s200_ap510b_iar_git\platform\ble\app_ble_central.c.
  * Native 0x4a02e8..0x4a1518 and 0x4a1660..0x4a19ba:
- *   _masterConnect 0x4a02e8, dmDiscCancel 0x4a04fa, _bleMasterGetCB 0x4a0530,
+ *   _masterConnect 0x4a02e8, dmDiscCancel 0x4a04fa, _bleMasterGetCB 0x4a0530 (2.2.7.14 0x4a1df4: stride and log lines only),
  *   _masterProcMsg 0x4a06d4, _masterMaybeNotifyRingConnectFailure 0x4a1660,
  *   _masterConnectEventRetry 0x4a1840.
  *

@@ -1,4 +1,5 @@
-/* Apollo master communication event dispatcher 0x503b92. */
+/* Apollo master communication event dispatcher 0x503b92 (AppMasterProcDmMsg;
+ * 2.2.7.14 0x5087e2: stride only). */
 #include <stdint.h>
 #include "g2_fw_version.h"
 /* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
