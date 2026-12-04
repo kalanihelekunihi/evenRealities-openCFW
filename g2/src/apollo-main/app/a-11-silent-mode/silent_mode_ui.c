@@ -22,6 +22,11 @@ extern g2_silent_mode_ui_t g2_silent_mode_ui;              /* RAM 0x20073ae4 */
 extern void *g2_silent_mode_root_page;                     /* RAM 0x200749c0 */
 extern uint8_t audio_silent_mode_ui_status;                /* RAM 0x2007501d, need_turn_on */
 extern uint8_t audio_silent_mode_change_from_app;          /* RAM 0x2007501e */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t silent_mode_on_tick;                        /* 2.2.7.14 RAM 0x20075258 */
+extern uint32_t osKernelGetTickCount(void);                 /* 2.2.7.14 0x4493dc */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+#endif
 extern uint8_t audio_silent_mode_showing_ui_2007501f;      /* RAM 0x2007501f */
 extern uint32_t audio_uart_ring_secondary_head_cell;       /* RAM 0x200746e0, font manager current lv_font_t * */
 extern uint8_t audio_uart_registry_context_20003a5c;       /* RAM 0x20003a5c, +4 = root page */
@@ -186,7 +191,7 @@ static void *reminder_image(void *parent, int32_t x, int32_t y, const void *src)
 static void display_startup(void *parent)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, ui_fn, 0xd6u, startup_msg,
+        audio_log_extended(3u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 2, 7, 14, 0xe4u, 0xd6u), startup_msg,
                            audio_silent_mode_ui_status);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, startup_short, startup_short,
@@ -232,7 +237,7 @@ static void refresh_data(const uint8_t *data, uint32_t length)
     if (data == NULL || length == 0u || data[0] != 0xffu)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, ui_fn, 0x14fu, exit_refresh_msg);
+        audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 2, 7, 14, 0x15du, 0x14fu), exit_refresh_msg);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10000000u, exit_refresh_short, exit_refresh_short);
     if (g2_silent_mode_root_page == NULL)
@@ -250,7 +255,7 @@ static void periodic_tick(void)
 {
     if (g2_silent_mode_root_page == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, ui_fn, 0x161u, root_null_msg);
+            audio_log_extended(2u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x161u), root_null_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08000000u, root_null_short, root_null_short);
         return;
@@ -262,14 +267,14 @@ static void periodic_tick(void)
     if (audio_uart_device_role_get() != 1u)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, ui_fn, 0x16cu, timeout_msg);
+        audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 2, 7, 14, 0x17au, 0x16cu), timeout_msg);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10000000u, timeout_short, timeout_short);
     uint8_t exit_command = 0xffu;
     int32_t ret = audio_uart_master_display_refresh(SILENT_MODE_APP_ID, &exit_command, 1u, 0u);
     if (ret != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, ui_fn, 0x171u, exit_fail_msg, ret);
+            audio_log_extended(1u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 2, 7, 14, 0x17fu, 0x171u), exit_fail_msg, ret);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04400000u, exit_fail_short, exit_fail_short, ret);
     }
@@ -278,18 +283,30 @@ static void periodic_tick(void)
 static void display_exit(void)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, ui_fn, 0x17au, exit_msg);
+        audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 2, 7, 14, 0x188u, 0x17au), exit_msg);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10000000u, exit_short, exit_short);
     if (audio_silent_mode_ui_status != 0u) {
         SilentMode_SetStatus(1u);
         notify_silent_mode_to_app(1u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 0x46a084: tracepoint 0x40401 {2 if the app asked, else 1} (master only), then
+         * remember when silent mode went on (RAM 0x20075258, never 0) for the 0x40402 off-trace. */
+        if (audio_uart_device_role_get() == 1u) {
+            uint32_t source = audio_silent_mode_change_from_app != 0u ? 2u : 1u;
+            audio_uart_ring_wear_persist_48eb32(0x40401u, 1u, &source);
+        }
+        silent_mode_on_tick = osKernelGetTickCount();
+        if (silent_mode_on_tick == 0u)
+            silent_mode_on_tick = 1u;
+#endif
     }
     audio_silent_mode_showing_ui_2007501f = 0u;
     audio_silent_mode_change_from_app = 0u;
     silent_mode_noop_callback();
 }
 
+/* Native 0x469580; 2.2.7.14 0x469b34 (display_exit traces 0x40401, 6 log lines move). */
 uint32_t silent_mode_ui_event_handler(uint32_t event, const uint8_t *data, uint32_t length, void *parent)
 {
     if (event == 2u)

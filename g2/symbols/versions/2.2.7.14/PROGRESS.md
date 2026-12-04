@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:52 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:54 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -364,6 +364,16 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - AppDbSetKey 0x47c820: event-stream diff shows only log lines and _AppDbPersistRecord; cited.
 - Sim v22714d4 on a29a06a83 (deferred DLE): DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - 2.2.6.10 objects SAME. Counts: changed-todo 4, changed-noC 7, removed-todo 0, removed-noC 10.
+
+### 2026-12-04 01:54 CST: silent-mode exit trace, IMU traces
+
+- silent_mode_ui.c silent_mode_ui_event_handler (0x469b34): display exit (status on) traces 0x40401
+  {2 if app-originated else 1} on the master and stores the on-tick (RAM 0x20075258, never 0) read by
+  the 0x40402 off-trace; 6 lines versioned (0xd6/0x14f/0x161/0x16c/0x171/0x17a -> 0xe4/0x15d/0x16f/0x17a/0x17f/0x188).
+- DRV_IMUReadData (0x4a6670): FIFO parse failure traces 0x60205 {3, 0, rc, count} through a 60-unit
+  window (RAM 0x2007484c); 9 lines versioned.
+- DRV_IMUSetSensorParameters (0x4a54d4): magnetometer init failure traces 0x60305 {1, rc, 0}; 23 lines versioned.
+- 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

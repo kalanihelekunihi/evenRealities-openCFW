@@ -10,8 +10,8 @@ uint8_t audio_silent_mode_change_from_app
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 /* 2.2.7.14 RAM 0x20075258: tick when silent mode was turned on (0 = not
  * running). silent_mode_ui_event_handler 0x46a0a8 stores osKernelGetTickCount()
- * (forced to 1 if 0) after tracing 0x40401; that handler has no C yet, so the
- * value stays 0 here and the off-trace reports 0. */
+ * (forced to 1 if 0) after tracing 0x40401 (display_exit in
+ * a-11-silent-mode/silent_mode_ui.c). */
 uint32_t silent_mode_on_tick;
 extern uint32_t osKernelGetTickCount(void); /* 0x4493dc */
 extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */

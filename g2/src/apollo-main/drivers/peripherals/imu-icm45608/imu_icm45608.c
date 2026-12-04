@@ -141,6 +141,7 @@ typedef struct {
     uint8_t armed;       /* +8 */
 } imu_err_window_t;
 static imu_err_window_t imu_bus_err_window[2];
+static imu_err_window_t imu_fifo_err_window; /* RAM 0x2007484c, FIFO parse failures */
 
 /* 2.2.7.14 0x4a51b8 (new): 0 while inside the window, else the number of
  * errors this report stands for (suppressed + 1) and a new window starts. */
@@ -372,6 +373,7 @@ int IMU_AIDStateUpdate(uint8_t device_state, uint8_t human_state)
     return rc;
 }
 
+/* 2.2.7.14 0x4a6670: FIFO parse failures are traced; 9 log lines move. */
 uint32_t DRV_IMUReadData(uint32_t tick)
 {
     g2_inv_imu_device_t *s = &g2_imu_device;
@@ -385,7 +387,7 @@ uint32_t DRV_IMUReadData(uint32_t tick)
     aid_state = 0u;
     rc = inv_imu_get_int_status_5065cc(s, 0u, &it);
     if (rc != 0) {
-        IMU_ERROR(fn_read_data, 0x3aau);
+        IMU_ERROR(fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x3c1u, 0x3aau));
         return (uint32_t)rc;
     }
 
@@ -396,7 +398,7 @@ uint32_t DRV_IMUReadData(uint32_t tick)
 
         rc |= inv_imu_get_register_data_5061f8(s, d);
         if (rc != 0) {
-            IMU_ERROR(fn_read_data, 0x3b1u);
+            IMU_ERROR(fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x3c8u, 0x3b1u));
             return (uint32_t)rc;
         }
         inv_imu_remap_data_5066ee(d->accel, g2_imu_mount_q14);
@@ -421,13 +423,24 @@ uint32_t DRV_IMUReadData(uint32_t tick)
         g2_imu_samples.base_tick = tick;
         rc = inv_imu_adv_get_data_from_fifo_505888(s, g2_imu_fifo_mirror, &frame_count);
         if (rc != 0) {
-            IMU_ERROR(fn_read_data, 0x3cdu);
+            IMU_ERROR(fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x3e4u, 0x3cdu));
             return (uint32_t)rc;
         }
         g2_imu_samples.frame_count = frame_count;
         rc = inv_imu_adv_parse_fifo_data_5058b2(s, g2_imu_fifo_mirror, frame_count);
         if (rc != 0) {
-            IMU_ERROR(fn_read_data, 0x3d0u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+            /* 2.2.7.14 0x4a68a6: tracepoint 0x60205 {3, 0, rc, count} (template ROM 0x78e5fc), at
+             * most one per 60 clock units (window RAM 0x2007484c). */
+            uint32_t n = imu_err_window_hit_4a51b8(&imu_fifo_err_window, 60u);
+            if (n != 0u) {
+                uint32_t p[4] = {3u, 0u, 0u, 0u};
+                p[2] = (uint32_t)rc;
+                p[3] = n;
+                audio_uart_ring_wear_persist_48eb32(0x60205u, 4u, p);
+            }
+#endif
+            IMU_ERROR(fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x3eeu, 0x3d0u));
             return (uint32_t)rc;
         }
         (void)semantic_postprocess_samples();
@@ -441,12 +454,12 @@ uint32_t DRV_IMUReadData(uint32_t tick)
         audio_uart_buffer_zero(&apex, sizeof apex, 0u);
         rc = inv_imu_edmp_get_int_apex_status_507b00(s, &apex);
         if (rc != 0) {
-            IMU_ERROR(fn_read_data, 0x3d8u);
+            IMU_ERROR(fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x3f6u, 0x3d8u));
             return (uint32_t)rc;
         }
         if (g2_imu_tilt_enabled != 0u && apex.b2s != 0u) {
             if (IMU_LOG_ON())
-                audio_log_extended(2u, imu_module, imu_path, fn_read_data, 0x3dau, ev_tilt);
+                audio_log_extended(2u, imu_module, imu_path, fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x3f8u, 0x3dau), ev_tilt);
             if (IMU_CLOG_ON())
                 (void)compress_log_output(0x08000000u, ev_tilt_short, ev_tilt_short);
         }
@@ -465,19 +478,19 @@ uint32_t DRV_IMUReadData(uint32_t tick)
         if (g2_imu_tap_enabled != 0u && apex.tap != 0u) {
             rc |= inv_imu_edmp_get_tap_data_507ba2(s, &tap);
             if (rc != 0) {
-                IMU_ERROR(fn_read_data, 0x3f1u);
+                IMU_ERROR(fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x40fu, 0x3f1u));
                 return (uint32_t)rc;
             }
             if (tap.num == 2u) {
                 if (IMU_LOG_ON())
-                    audio_log_extended(2u, imu_module, imu_path, fn_read_data, 0x3f3u,
+                    audio_log_extended(2u, imu_module, imu_path, fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x411u, 0x3f3u),
                                        ev_tap_double);
                 if (IMU_CLOG_ON())
                     (void)compress_log_output(0x08000000u, ev_tap_double_short,
                                               ev_tap_double_short);
             } else {
                 if (IMU_LOG_ON())
-                    audio_log_extended(2u, imu_module, imu_path, fn_read_data, 0x3f5u,
+                    audio_log_extended(2u, imu_module, imu_path, fn_read_data, G2_FW_SINCE(2, 2, 7, 14, 0x413u, 0x3f5u),
                                        ev_tap_num, tap.num);
                 if (IMU_CLOG_ON())
                     (void)compress_log_output(0x08400000u, ev_tap_num_short, ev_tap_num_short,
