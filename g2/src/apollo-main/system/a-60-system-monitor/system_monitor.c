@@ -62,9 +62,9 @@ static const char idle_msg_short[] = "[system_monitor]system_monitor_common_data
 extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
 #endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-/* 2.2.9.22 system_monitor_common_data_handler 0x59BE20. Not ported yet: the
- * APP_RingConnResultResetRxSeq call (0x47e110) after the reboot log, part of the ring relay. */
+/* 2.2.9.22 system_monitor_common_data_handler 0x59BE20. */
 extern void UX_ClearPeerSystemOTAStatus(const char *by); /* 2.2.9.22 0x47de6c */
+extern void APP_RingConnResultResetRxSeq(void);          /* 2.2.9.22 0x47e110 */
 static const char peer_reboot_by[] = "peer-reboot";      /* 2.2.9.22 ROM 0x7b62cc */
 #endif
 static const uint8_t peer_reboot_magic[6] = {0x55u, 0x04u, 0x12u, 0x34u, 0x56u, 0x78u};
@@ -97,6 +97,9 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
     }
 
     log_line(4u, G2_FW_SINCE(2, 2, 9, 22, 59u, G2_FW_SINCE(2, 2, 7, 14, 0x35u, 0x34u)), 0x10000000u, reboot_msg, reboot_msg_short);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    APP_RingConnResultResetRxSeq(); /* 2.2.9.22 0x59bee0 */
+#endif
     if (ui_page_manager_ready_443484() == 1u) {
         log_line(4u, G2_FW_SINCE(2, 2, 9, 22, 69u, G2_FW_SINCE(2, 2, 7, 14, 0x37u, 0x36u)), 0x10000000u, display_msg, display_msg_short);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

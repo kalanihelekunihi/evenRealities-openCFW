@@ -114,6 +114,31 @@ void UX_ClearPeerSystemOTAStatus(const char *by) {
     payload[1]=elapsed/60000u;
     audio_uart_ring_wear_persist_48eb32(0x70505u,2u,payload);
 }
+
+/* 2.2.9.22 ring relay rx sequence (added span 0x47DFE4, ux_system.c). APP_RingConnResultOnRelay
+ * 0x47e176 keeps the last relayed seq and drops stale/duplicate ones (not ported yet); the peer
+ * reboot path resets it. */
+volatile uint8_t ux_ring_relay_seq_valid_922;   /* 2.2.9.22 RAM 0x20077409 */
+volatile uint16_t ux_ring_relay_last_seq_922;   /* 2.2.9.22 RAM 0x200772ba */
+static const char ring_reset_fn[]="APP_RingConnResultResetRxSeq";
+static const char ring_reset[]="[RINGNOTI] peer rebooted, reset rx seq (was %d)";
+static const char ring_reset_short[]="[ux.setting][RINGNOTI] peer rebooted, reset rx seq (was %d)";
+
+/* 2.2.9.22 0x47E110 (APP_RingConnResultResetRxSeq), called by system_monitor_common_data_handler
+ * after the peer-reboot log. */
+void APP_RingConnResultResetRxSeq(void) {
+    vPortEnterCritical();
+    uint8_t had=ux_ring_relay_seq_valid_922;
+    uint16_t last=ux_ring_relay_last_seq_922;
+    ux_ring_relay_seq_valid_922=0u;
+    ux_ring_relay_last_seq_922=0u;
+    vPortExitCritical();
+    if(had==0u) return;
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(3u,module,path,ring_reset_fn,250u,ring_reset,(uint32_t)last);
+    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x0c400000u,ring_reset_short,ring_reset_short,(uint32_t)last);
+}
 #else
 extern volatile uint8_t audio_ota_packed_status; /* RAM 0x20075043 */
 /* Stock 0x47D8B8 (UX_GetSelfOTAStatus) */
