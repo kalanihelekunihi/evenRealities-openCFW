@@ -436,3 +436,9 @@ added covered 37 of 233 uncovered 196 bytes 108614
   td_record_flags_clear_all). Compiled 922 objects read back: +0x2a0 tick in switch_sync_pending, flag store after
   apply, flag test in agent_content. Builds rc=0, ident2 20 DIFF (baseline), sim af DFU_SAME/HCI 924/adv 1/display
   2/faults 0. Tracker: changed-done 130, removed-handled 76, added 12 / 233 (0x5FE884 terminal_ui_stop, 0x5FF802).
+- 07:42 changed-const structure audit (v22922/tp/constaudit.txt): ndiff of all 364 const rows for inserted or
+  deleted instructions. 4 hits, all row-size artefacts (the 2.2.8.4 row ends before the function's tail or pool):
+  display_close_all, APP_BleSlaveDisconnect, APP_MasterResetSceneConnectPending (checked by hand, same code),
+  Conversate_common_data_handler (tail runs into the next function; not checked by hand). Limitation: ndiff
+  normalises call targets, so a swapped callee (as in new_session_result) is invisible to it; a callee-name diff
+  through the address chain is still needed before the tag.
