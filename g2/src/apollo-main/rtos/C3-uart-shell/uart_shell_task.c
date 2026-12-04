@@ -12,6 +12,7 @@
  * FreeRTOS-Plus-CLI is not integrated yet, so FreeRTOS_CLIProcessCommand
  * (0x5847fe) is called as freertos_cli_process_command_5847fe. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include <stddef.h>
 
 #define SHELL_LINE_SIZE 0x80u
@@ -89,8 +90,12 @@ void shell_task_541600(void *argument)
     cli_register_xmodem_command_58183a();
     cli_register_ui_commands_581960();
     cli_register_touch_commands_581d60();
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 (shell_task 0x558a80) drops the teleprompt/translate/conversate/legalregulatory
+     * and terminal CLI commands: the two calls are nop'd out at 0x558ab8..0x558abf. */
     cli_register_app_commands_5827d0();
     cli_register_terminal_command_5836b8();
+#endif
     cli_register_set_command_583cec();
     cli_register_buzzer_command_583f74();
     cli_register_gpio_command_5840f4();

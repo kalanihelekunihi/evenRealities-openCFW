@@ -385,3 +385,10 @@ added covered 37 of 233 uncovered 196 bytes 108614
   evenhub_data_parser (0x4EC2E0).
 - 07:03 idle stack 0x400 -> 0x1000 words (stock 0x4955d4 mov.w r0,#4096; ours emits the same stores, size store
   scheduled before the stack store). Builds rc=0, ident2 20 DIFF (baseline), sim ac DFU_SAME/HCI 924/adv 1/display 2/faults 0.
+- 07:12 CLI removal: stock shell_task 0x558a80 nops the cli_register_app_commands / cli_register_terminal_command
+  calls (0x558ab8..0x558abf), dropping the teleprompt/translate/conversate/legalregulatory and terminal CLI
+  commands. Ported as an `#if !922` around the two calls in uart_shell_task.c; the handlers and senders are
+  garbage-collected from the 922 link. Two literals from cli_commands_data.c ("legalregulatory", "legalregulatory
+  xxx:") still land in merged .rodata.str; harmless, gate the command records there if exact string parity is wanted.
+  track4.py now also matches removed rows against the 2.2.6.10-suffixed symbol name (11 CLI rows, all checked by
+  name: removed-handled 59 -> 70). Builds rc=0, ident2 20 DIFF (baseline), sim ad DFU_SAME/HCI 924/adv 1/display 2/faults 0.

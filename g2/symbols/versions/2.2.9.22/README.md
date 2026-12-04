@@ -43,8 +43,8 @@ Cross-cutting:
 
 ## Status (2026-12-04 07:04 CST; not tagged)
 
-Tracker (`build/vdiff/2.2.9.22/track4.py`): changed-done 124 / 548, const-done 343 / 364,
-removed-handled 58 / 279, added spans covered 69 / 233 (two coincidental-address hits excluded as
+Tracker (`build/vdiff/2.2.9.22/track4.py`): changed-done 124 / 548, const-done 344 / 364,
+removed-handled 70 / 279, added spans covered 69 / 233 (two coincidental-address hits excluded as
 FALSEHIT; each covered span still needs a by-name check before the tag). The 2.2.6.10, 2.2.7.14 and
 2.2.8.4 objects are unchanged apart from the documented log-line/path corrections (send_begin_type2.c
 and the 11-site audit, PROGRESS.md 04:58) and the uncommitted g2c working-copy change. The 2.2.9.22
@@ -55,7 +55,7 @@ page-manager entry layout (44-byte entry), the flash chip classifier used by msp
 ring touch type 9, DRV_TouchReadReport status, the even-AI empty answer label, removal of the
 dashboard_layout CLI command, unconditional AppDbSetCacheByHash persist, norflash wait 1000 ticks,
 the teleprompt config without use_audio and its protocol changes, the compact-WARN rate limiter and
-its Cordio trace sites, idle task stack 0x400 -> 0x1000 words, appSlaveCb_t 0x84 with the address-resolution token, and the translate
+its Cordio trace sites, idle task stack 0x400 -> 0x1000 words, removal of the app and terminal CLI commands, appSlaveCb_t 0x84 with the address-resolution token, and the translate
 language switch on the protocol side (pb descriptors, FSM with 8 events and the 0x2c context, 0xa5
 dispatch, error status 1).
 
