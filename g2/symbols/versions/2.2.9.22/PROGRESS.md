@@ -796,3 +796,10 @@ Still unwired before the sim (do not tag):
   - _otaWatchdogDisarm at +0x15d2;
   - the rest of the ndiff blocks (mostly register allocation and literal pools) need one more pass.
 - difft cp1, 200 cases each: op0..op2 and op4..op7 are all EQUIVALENT 200/200. op3 split into 4x50 cases: all EQUIVALENT (200/200). No case loops. The single-run op3 stall (no END_PC, killed at about 14.5 min) did not reproduce with 50-case runs, so it was a Renode stall or the wall-clock cap under heavy load (build, ident, sim and the batch running together), not a C bug or an invalid-input stock loop.
+
+## 10:56 CST: stage 4d: _fileCmdParse finished; OTA watchdog feature WIRED
+
+- ota_accepted_rx_mark(0) after `session->state = 1` on INFORMATION success (0x4482cc). _otaWatchdogDisarm("transmit success") before _RPC_SystemOtaStatusSync(0) on the glasses-firmware CRC-ok path of the result check (0x448a8a). The only change on that path against 8.4 0x446c1e..0x446c76 is this inserted disarm.
+- Final pass: the distinct stock 922 callees of _fileCmdParse (30) all map to C callees in the object, counting the outliner and indirect calls through the remove_delayed pointer: arm 1, rx-disarm 2, accepted-rx mark 2, watchdog disarm 1, trace_elapsed 4, status sync 2, tick 3, OTASetFastMode 1, export_mode_set 1, persist 1, fs heal 1. Line immediates were already equal (stage 4c).
+- Build rc=0 on all four versions; ident 22 DIFF, same list.
+- The OTA watchdog / accepted-rx / keep-fast / SetSlowMode feature has no remaining unwired caller.

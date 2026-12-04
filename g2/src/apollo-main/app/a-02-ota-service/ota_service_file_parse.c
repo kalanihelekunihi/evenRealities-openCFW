@@ -199,6 +199,7 @@ static const char path_box[] = "firmware/box.bin";                /* ROM 0x78167
 extern void ota_accepted_rx_mark(uint8_t in_session); /* 0x4463bc _otaAcceptedRxMark */
 extern void ota_rx_arm_44639c(void);                  /* 0x44639c */
 extern void ota_rx_disarm_4463b2(void);               /* 0x4463b2 */
+extern void ota_watchdog_disarm_44650e(const char *by); /* 0x44650e _otaWatchdogDisarm */
 extern void ota_watchdog_check_44a9ca(uint32_t epoch); /* 0x44a9ca _otaWatchdogCheck */
 extern volatile uint8_t ota_accepted_rx_922;          /* RAM 0x200773b0 */
 extern volatile uint8_t ota_keepfast_sent_922;        /* RAM 0x200773b1 */
@@ -466,6 +467,9 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
                     (void)audio_event_loop_remove_delayed(APP_EvenOtaDisconnect);
                     audio_event_loop_push_delayed(APP_EvenOtaDisconnect, 0u, 3000u);
                 }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+                ota_watchdog_disarm_44650e("transmit success"); /* 2.2.9.22 0x448a8a */
+#endif
                 _RPC_SystemOtaStatusSync(0u);
             } else if (session->fw_data_type == OTA_TYPE_BOOTLOADER) {
                 int32_t status = _evenOtaBootloaderWriteFile2MRAM(path, session->fw_addr);
@@ -675,6 +679,9 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
     }
 
     session->state = 1u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    ota_accepted_rx_mark(0u); /* 2.2.9.22 0x4482cc */
+#endif
     OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x5bdu, G2_FW_SINCE(2, 2, 7, 14, 0x521u, 0x4c2u)), 0x10000000u,
             "eOTATransmitCID_OTA_TRANSMIT_INFORMATION success"); /* ROM 0x72b9b4 / 0x70d6a4 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
