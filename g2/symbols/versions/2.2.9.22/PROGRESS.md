@@ -1388,3 +1388,28 @@ app_ble_central_events.c (922 block), each read against stock:
   values 160/128 written by 0x4ae0f0 match.
 - R1/R2 functions are not referenced yet, so --gc-sections drops them from the 922 image until R3/R4 wire them.
 Build cl ok; ident cl 25 SAME; sim cl DFU_SAME, HCI 924, adv 1, display 2, faults 0; bin = link.
+
+## 17:47 CST: 922 appMasterCfg_t startup values CONFIRMED (no longer an assumption)
+Decoded the 922 .data init: __iar_data_init3 0x5fb92c walks the table 0x784ce0..0x784d28 (zero-init pairs, then
+three lz77 entries for routine 0x43a11e: {src_rel, packed_len<<1, dst}). v22922/lz77init.py unpacks them
+(dst 0x40 len 0x18, 0x20000000 len 0x4d9d, 0x20080000 len 0xb50a8). 0x200003e0 = a0 00 80 00 10 27 00 01,
+i.e. {0xa0, 0x80, 10000, 0, 1}, the same as the C init. Cross-check: 0x20004d84 = 01 03 (log flags 1, policy 3).
+
+## 17:47 CST: retry rework R3: _masterConnect, _ringConnOpenCommon, TryReconnectRingByScene, _masterConnectCancel
+- app_ble_central_proc_msg.c, 922 block (old body kept under #else):
+  - _ringConnOpenCommon 0x4aed10(scan_hit): owner check (not owner: line 1414, cfg +0x15=0, ctx +0x59=0,
+    AppScanStop if scanning, _reconnStop("not-owner"), scan->adv restore, return 0); target all-zero (memcmp
+    vs ROM 0x7b6920): 1435, _reconnStop("target-cleared"); APP_BleAdvSuppress(scan_window, 15000); if advertising:
+    1452/1454 then AppAdvStop; OPENING unless already; ble_diag_connect_start(2, retry||autoRetry); AppConnOpen;
+    1488/1491 "addr=%08x%04x connId=%d src=%d" (hi = addr[5..2], lo = addr[1..0]); ctx +0x59=0, cfg +0x15=0;
+    success: open cell, 4 s cancel guard, return id; reject: ble_diag_connect_fail(2,7,0,retry,0), 1512/1514 level 1,
+    ble_storm_note_failure(0), IDLE (CONNECT_OPEN_FAIL), restore.
+  - _masterConnect 0x4af15c: 1533; not owner: 1537 + _reconnStop("not-owner"); takes scene flag 0x200772fa under
+    the critical section: retry >= 11 -> APP_BleReconnRetryReset, scene retry ++, "[SCENE] retry=%d" 1555;
+    already OPENING 1562; OPENING; paired-record log 1574; scan interval; publish/link-ready cleared; _ringConnOpenCommon(0).
+  - All logs except 1533 are storm-suppressed, as in stock.
+- ble_master_try_reconnect_4a316c_20261017.c: 9 lines (3787 .. 3858, each checked against the movw values in
+  0x4b3cfc..0x4b4134) and the 922 scene flag store (0x4b3f9e) instead of the connect_wait >= 11 reset.
+- display_ble_master_connect_callbacks.c _masterConnectCancel 922 0x4aebe4: lines 1383/1386; msg +8 = param bits 8..15.
+- Still dropped by gc: R2's dense/guard entry (no writer of mode 1/2 until R4).
+Build cm ok; ident cm 25 SAME; sim cm DFU_SAME, HCI 924, adv 1, display 2, faults 0; bin = link.

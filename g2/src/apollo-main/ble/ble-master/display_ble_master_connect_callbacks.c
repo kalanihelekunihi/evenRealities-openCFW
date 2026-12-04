@@ -10,16 +10,16 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char master_module[]="ble.master";
 static const char master_source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
-/* Stock 0x4A01FC (_masterConnectCancel) */
+/* Stock 0x4A01FC (_masterConnectCancel); 2.2.9.22 0x4AEBE4 */
 void audio_ble_master_disconnect_delayed(uint32_t connection) {
     if(audio_log_level()&2u)
-      audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 2, 7, 14, 0x1eeu, 0x1c1u),"_masterConnectCancel");
+      audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 2, 9, 22, 1383u, G2_FW_SINCE(2, 2, 7, 14, 0x1eeu, 0x1c1u)),"_masterConnectCancel");
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x10000000u,"[ble.master]_masterConnectCancel","[ble.master]_masterConnectCancel");
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(message!=0) {
       if(audio_log_level()&2u)
-        audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 2, 7, 14, 0x1f1u, 0x1c4u),
+        audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 2, 9, 22, 1386u, G2_FW_SINCE(2, 2, 7, 14, 0x1f1u, 0x1c4u)),
           "pMsg->hdr.event = EVEN_MASTER_CONNECT_CANCEL_EVT");
       if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10000000u,
@@ -27,7 +27,11 @@ void audio_ble_master_disconnect_delayed(uint32_t connection) {
           "[ble.master]pMsg->hdr.event = EVEN_MASTER_CONNECT_CANCEL_EVT");
       message[2]=0xb0u;
       *(uint16_t *)(void *)message=(uint16_t)((uint16_t)connection&0xffu);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+      *(uint16_t *)(void *)(message+8u)=(uint16_t)((connection>>8)&0xffu); /* 922 0x4aec88: close flags byte */
+#else
       *(uint16_t *)(void *)(message+8u)=0u;
+#endif
       audio_wsf_msg_send(audio_ble_master_context[0x56u],message);
     }
 }

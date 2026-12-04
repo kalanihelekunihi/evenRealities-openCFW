@@ -9,6 +9,9 @@ extern uint32_t audio_ble_master_is_connected_4a22c6(void);
 extern volatile uint8_t audio_ble_master_connect_state; /* 0x20074f87 */
 extern volatile uint8_t audio_ble_ring_link_state; /* 0x20074f85 */
 extern volatile uint16_t audio_ble_master_connect_wait; /* 0x20074f18 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern volatile uint8_t g2_ble_scene_connect_pending; /* 922 RAM 0x200772fa */
+#endif
 extern const char *audio_ble_ring_link_state_name(uint8_t);
 extern void audio_ble_master_cancel_retry(void);
 extern void audio_ble_master_set_target_hand_4a2068(const void *,const void *,uint32_t);
@@ -43,45 +46,45 @@ int32_t audio_uart_box_reconnect_attempt_4a316c(uint32_t scene_arg)
 {
     uint8_t scene=(uint8_t)scene_arg;
     if (!audio_uart_ring_active()) {
-        log_plain(G2_FW_SINCE(2, 2, 7, 14, 0x6b9u, 0x60cu),"[Ring] TryReconnectByScene: not ring owner role, skip",
+        log_plain(G2_FW_SINCE(2, 2, 9, 22, 3787u, G2_FW_SINCE(2, 2, 7, 14, 0x6b9u, 0x60cu)),"[Ring] TryReconnectByScene: not ring owner role, skip",
                   "[ble.master][Ring] TryReconnectByScene: not ring owner role, skip");
         return 0;
     }
     uint8_t address[6];
     (void)audio_queue_copy_bytes(address,audio_setting_unit_record_get_466010()+12u,6u);
-    log_scene(G2_FW_SINCE(2, 2, 7, 14, 0x6c0u, 0x613u),"[Ring] TryReconnectByScene: scene=%d",
+    log_scene(G2_FW_SINCE(2, 2, 9, 22, 3794u, G2_FW_SINCE(2, 2, 7, 14, 0x6c0u, 0x613u)),"[Ring] TryReconnectByScene: scene=%d",
               "[ble.master][Ring] TryReconnectByScene: scene=%d",scene);
     uint8_t unset=1u;
     for (uint32_t i=0;i<6u;i++) if (address[i]!=0xffu) unset=0u;
     if (unset) {
-        log_plain(G2_FW_SINCE(2, 2, 7, 14, 0x6c4u, 0x617u),"[Ring] Scene: ringMac not set, skip",
+        log_plain(G2_FW_SINCE(2, 2, 9, 22, 3798u, G2_FW_SINCE(2, 2, 7, 14, 0x6c4u, 0x617u)),"[Ring] Scene: ringMac not set, skip",
                   "[ble.master][Ring] Scene: ringMac not set, skip");
         return 0;
     }
     if (audio_ble_master_is_connected_4a22c6()) {
-        log_plain(G2_FW_SINCE(2, 2, 7, 14, 0x6c9u, 0x61cu),"[Ring] Scene: already connected, skip",
+        log_plain(G2_FW_SINCE(2, 2, 9, 22, 3803u, G2_FW_SINCE(2, 2, 7, 14, 0x6c9u, 0x61cu)),"[Ring] Scene: already connected, skip",
                   "[ble.master][Ring] Scene: already connected, skip");
         return 0;
     }
     if (audio_ble_master_connect_state==3u) {
-        log_plain(G2_FW_SINCE(2, 2, 7, 14, 0x6ceu, 0x621u),"[Ring] Scene: disconnect/unpair pending, skip",
+        log_plain(G2_FW_SINCE(2, 2, 9, 22, 3808u, G2_FW_SINCE(2, 2, 7, 14, 0x6ceu, 0x621u)),"[Ring] Scene: disconnect/unpair pending, skip",
                   "[ble.master][Ring] Scene: disconnect/unpair pending, skip");
         return 0;
     }
     uint8_t link=audio_ble_ring_link_state;
     if (link==1u) {
-        log_plain(G2_FW_SINCE(2, 2, 7, 14, 0x6d7u, 0x62au),"[Ring] Scene: OPENING in progress, skip",
+        log_plain(G2_FW_SINCE(2, 2, 9, 22, 3817u, G2_FW_SINCE(2, 2, 7, 14, 0x6d7u, 0x62au)),"[Ring] Scene: OPENING in progress, skip",
                   "[ble.master][Ring] Scene: OPENING in progress, skip");
         return 0;
     }
     if (link==6u) {
-        log_plain(G2_FW_SINCE(2, 2, 7, 14, 0x6dau, 0x62du),"[Ring] Scene: UNPAIRING in progress, skip",
+        log_plain(G2_FW_SINCE(2, 2, 9, 22, 3820u, G2_FW_SINCE(2, 2, 7, 14, 0x6dau, 0x62du)),"[Ring] Scene: UNPAIRING in progress, skip",
                   "[ble.master][Ring] Scene: UNPAIRING in progress, skip");
         return 0;
     }
     if (link>=3u && link<=5u) {
         if (audio_log_level() & 2u)
-            audio_log_extended(3u,module,path,function_name,G2_FW_SINCE(2, 2, 7, 14, 0x6dfu, 0x632u),
+            audio_log_extended(3u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 3825u, G2_FW_SINCE(2, 2, 7, 14, 0x6dfu, 0x632u)),
                                "[Ring] Scene: state=%s, skip",audio_ble_ring_link_state_name(link));
         if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
             (void)compressed_log_output(0x0c400000u,
@@ -91,7 +94,12 @@ int32_t audio_uart_box_reconnect_attempt_4a316c(uint32_t scene_arg)
         return 0;
     }
     uint32_t delay=scene==0u?1000u:500u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4b3f9e: the retry-count reset moved into _masterConnect, which takes this flag. */
+    g2_ble_scene_connect_pending=1u;
+#else
     if (audio_ble_master_connect_wait>=11u) audio_ble_master_connect_wait=0u;
+#endif
     audio_ble_master_cancel_retry();
     char name[15];
     (void)audio_queue_copy_bytes(name,name_seed,14u);
@@ -101,7 +109,7 @@ int32_t audio_uart_box_reconnect_attempt_4a316c(uint32_t scene_arg)
     audio_ble_master_connect_state=1u;
     audio_event_loop_push_delayed(audio_ble_master_connect_event,1u,delay);
     if (audio_log_level() & 2u)
-        audio_log_extended(3u,module,path,function_name,G2_FW_SINCE(2, 2, 7, 14, 0x700u, 0x653u),
+        audio_log_extended(3u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 3858u, G2_FW_SINCE(2, 2, 7, 14, 0x700u, 0x653u)),
                            "[Ring] Scene %d: connect queued, delay=%lu ms state=%s",
                            scene,delay,audio_ble_ring_link_state_name(audio_ble_ring_link_state));
     if ((audio_log_level() & 1u) || (audio_log_level() & 4u))

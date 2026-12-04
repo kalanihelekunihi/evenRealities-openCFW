@@ -232,6 +232,135 @@ void _masterConnectEventRetry(uint8_t reason);
 
 #define EVT_CB(fn) ((void (*)(void))(fn))
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 retry rework R3: _masterConnect 0x4af15c and _ringConnOpenCommon 0x4aed10. */
+extern uint32_t audio_uart_ring_active(void);              /* 922 0x4b2fec owner check */
+extern void vPortEnterCritical(void);                      /* 922 0x443ce0 */
+extern void vPortExitCritical(void);                       /* 922 0x443cf8 */
+extern void _reconnStop(const char *by);                   /* 922 0x4b2598 */
+extern void APP_BleScanRestoreAdvIfNeeded(void);           /* 922 0x4b28b4 */
+extern uint16_t APP_BleReconnRetryGet(void);               /* 922 0x4b23a0 */
+extern void APP_BleSceneRetryInc(void);                    /* 922 0x4b2420 */
+extern uint16_t APP_BleSceneRetryGet(void);                /* 922 0x4b242c */
+extern int32_t APP_BleAdvSuppress(uint8_t reason, uint32_t max_ms); /* 922 0x473fd8 */
+extern uint8_t audio_ble_app_adv_state(void);              /* 922 0x4c62dc AppSlaveIsAdvertising */
+extern void AppAdvStop(void);                              /* 922 0x4c425e */
+extern void AppScanStop(void);                             /* 922 0x51793a */
+extern int32_t g2_lfs_memcmp(const void *a, const void *b, uint32_t len); /* 922 0x47cebc memcmp */
+#define BLE_ADV_SUPPRESS_SCAN_WINDOW 1u
+/* Set by APP_MasterTryReconnectRingByScene, taken here under the critical section. */
+volatile uint8_t g2_ble_scene_connect_pending;             /* RAM 0x200772fa */
+static const char fn_conn_open[] = "_ringConnOpenCommon";  /* ROM 0x7a6dd4 */
+static const uint8_t ring_addr_none[6];                    /* ROM 0x7b6920 */
+#define MASTER_LOG_NS(...) do { if (ble_storm_note_suppressed_4ad1c0() == 0u) MASTER_LOG(__VA_ARGS__); } while (0)
+
+/* 0x4AED10: open the ring link (scan_hit: from a scan report). Returns the connection id or 0. */
+uint8_t _ringConnOpenCommon(uint8_t scan_hit)
+{
+    g2_ble_master_conn_t *conn = audio_ble_master_mode_slot;
+    uint8_t *ctx = (uint8_t *)(void *)audio_ble_master_context;
+    if (audio_uart_ring_active() == 0u) {
+        MASTER_LOG_NS(2u, fn_conn_open, 1414u, 0x08000000u, "[LE] connOpen: not owner anymore, stop");
+        conn->flag_15 = 0u;
+        audio_ble_master_context->flag_59 = 0u;
+        if (ctx[0x58u] != 0u)
+            AppScanStop();
+        _reconnStop("not-owner");
+        APP_BleScanRestoreAdvIfNeeded();
+        return 0u;
+    }
+    if (g2_lfs_memcmp(audio_ble_master_target_address, ring_addr_none, 6u) == 0) {
+        MASTER_LOG_NS(2u, fn_conn_open, 1435u, 0x08000000u, "[LE] connOpen skipped: target cleared (unpaired)");
+        conn->flag_15 = 0u;
+        audio_ble_master_context->flag_59 = 0u;
+        _reconnStop("target-cleared");
+        APP_BleScanRestoreAdvIfNeeded();
+        return 0u;
+    }
+    (void)APP_BleAdvSuppress(BLE_ADV_SUPPRESS_SCAN_WINDOW, 15000u);
+    if (audio_ble_app_adv_state() != 0u) {
+        if (scan_hit != 0u)
+            MASTER_LOG_NS(3u, fn_conn_open, 1452u, 0x0c000000u, "[LE] adv->initiate (scan hit)");
+        else
+            MASTER_LOG_NS(3u, fn_conn_open, 1454u, 0x0c000000u, "[LE] adv->initiate");
+        AppAdvStop();
+    }
+    if (audio_ble_ring_link_state != RING_LINK_OPENING)
+        _SetRingLinkState(RING_LINK_OPENING, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN, "_masterConnect: AppConnOpen"));
+    uint8_t src = (APP_BleReconnRetryGet() != 0u || audio_ble_master_connection_flag != 0u) ? 1u : 0u;
+    ble_diag_connect_start(2u, src);
+    uint8_t conn_id = AppConnOpen(conn->addr_type, conn->addr, conn->db_handle);
+    uint32_t addr_hi = ((uint32_t)conn->addr[5] << 24) | ((uint32_t)conn->addr[4] << 16) |
+                       ((uint32_t)conn->addr[3] << 8) | conn->addr[2];
+    uint32_t addr_lo = ((uint32_t)conn->addr[1] << 8) | conn->addr[0];
+    if (scan_hit != 0u)
+        MASTER_LOG_NS(3u, fn_conn_open, 1488u, 0x0d000000u, "[LE] AppConnOpen(scan-hit) addr=%08x%04x connId=%d src=%d",
+                      addr_hi, addr_lo, conn_id, src);
+    else
+        MASTER_LOG_NS(3u, fn_conn_open, 1491u, 0x0d000000u, "[LE] AppConnOpen(direct) addr=%08x%04x connId=%d src=%d",
+                      addr_hi, addr_lo, conn_id, src);
+    audio_ble_master_context->flag_59 = 0u;
+    conn->flag_15 = 0u;
+    if (conn_id != 0u) {
+        /* A 4 s guard cancels an OPEN that never completes. */
+        audio_ble_master_open_connection = conn_id;
+        (void)fw_event_loop_remove_delayed(EVT_CB(_masterConnectCancel));
+        fw_event_loop_push_delayed(EVT_CB(_masterConnectCancel), conn_id, 4000u);
+        return conn_id;
+    }
+    ble_diag_connect_fail(2u, 7u, 0u, APP_BleReconnRetryGet(), 0u);
+    if (scan_hit != 0u)
+        MASTER_LOG_NS(1u, fn_conn_open, 1512u, 0x04000000u, "[LE] AppConnOpen(scan-hit) rejected: connId=NONE");
+    else
+        MASTER_LOG_NS(1u, fn_conn_open, 1514u, 0x04000000u, "[LE] AppConnOpen(direct) rejected: connId=NONE");
+    ble_storm_note_failure_4adffc(0u);
+    _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN_FAIL, "_masterConnect: AppConnOpen failed"));
+    APP_BleScanRestoreAdvIfNeeded();
+    return 0u;
+}
+
+/* 0x4AF15C */
+void _masterConnect(uint8_t event)
+{
+    if (!(event & 1u))
+        return;
+    MASTER_LOG(4u, fn_connect, 1533u, 0x10000000u, "_masterConnect: APP_BLE_MASTER_CONNECT_EVT");
+    if (audio_uart_ring_active() == 0u) {
+        MASTER_LOG_NS(2u, fn_connect, 1537u, 0x08000000u, "[RECONN] _masterConnect: not owner anymore, stop");
+        _reconnStop("not-owner");
+        return;
+    }
+    vPortEnterCritical();
+    uint8_t scene = g2_ble_scene_connect_pending;
+    g2_ble_scene_connect_pending = 0u;
+    vPortExitCritical();
+    if (scene != 0u) {
+        if (APP_BleReconnRetryGet() >= 11u)
+            APP_BleReconnRetryReset();
+        APP_BleSceneRetryInc();
+        MASTER_LOG_NS(3u, fn_connect, 1555u, 0x0c400000u, "[SCENE] retry=%d", APP_BleSceneRetryGet());
+    }
+    if (audio_ble_ring_link_state == RING_LINK_OPENING) {
+        MASTER_LOG_NS(3u, fn_connect, 1562u, 0x0c000000u, "_masterConnect: already OPENING, return");
+        return;
+    }
+    _SetRingLinkState(RING_LINK_OPENING, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN, "_masterConnect: AppConnOpen"));
+    g2_ble_master_conn_t *conn = audio_ble_master_mode_slot;
+    conn->addr_type = 1u;
+    (void)audio_queue_copy_bytes(conn->addr, audio_ble_master_target_address, 6u);
+    void *db_handle = audio_ble_pair_record_find_47ad74(conn->addr_type, conn->addr);
+    if (db_handle != NULL)
+        MASTER_LOG_NS(3u, fn_connect, 1574u, 0x0d800000u,
+                      "_masterConnect: Found paired record, device address %02X:%02X:%02X:%02X:%02X:%02X",
+                      conn->addr[5], conn->addr[4], conn->addr[3], conn->addr[2], conn->addr[1], conn->addr[0]);
+    conn->db_handle = db_handle;
+    DmConnSetScanInterval(audio_ble_master_registration_table.scan_interval,
+                          audio_ble_master_registration_table.scan_window);
+    audio_ble_master_publish_flag = 0u;
+    audio_ble_master_link_ready = 0u;
+    (void)_ringConnOpenCommon(0u);
+}
+#else
 /* 2.2.7.14 0x4a1b58: adds the ble_diag connect start/fail records (0x4a1ce6, 0x4a1d8c). */
 void _masterConnect(uint8_t event)
 {
@@ -276,6 +405,7 @@ void _masterConnect(uint8_t event)
     (void)fw_event_loop_remove_delayed(EVT_CB(_masterConnectCancel));
     fw_event_loop_push_delayed(EVT_CB(_masterConnectCancel), conn_id, 4000u);
 }
+#endif
 
 /* Read/notification responses on the master link go to the GATT client cache.
  * The stock body tests the result and does nothing with it. */
