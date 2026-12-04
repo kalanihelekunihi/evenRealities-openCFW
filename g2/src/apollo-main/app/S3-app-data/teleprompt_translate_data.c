@@ -11,6 +11,7 @@
  * Several translate cells have two names in g2/src; one is defined here and
  * the other is a defsym alias (see the S3 manifest). */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* ---- a-61-teleprompt ---------------------------------------------------- */
 
@@ -62,9 +63,10 @@ uint32_t g2_teleprompt_auto_scroll_deadline_20074a78; /* RAM 0x20074a78 */
 uint8_t g2_teleprompt_auto_scroll_running_20075029;   /* RAM 0x20075029 */
 uint8_t g2_teleprompt_countdown_done_2007502a;        /* RAM 0x2007502a */
 uint8_t g2_teleprompt_countdown_running_2007502b;     /* RAM 0x2007502b */
-/* RAM 0x20073068: teleprompt UI window record. The referencing units
- * declare 0x40..0x48-byte views; the stock stride is 0x48. */
-__attribute__((aligned(4))) uint8_t g2_teleprompt_ui_window[0x48];
+/* RAM 0x20073068 (2.2.7.14: 0x2006fb1c): teleprompt UI window record. The referencing units
+ * declare views; the stock size is 0x48 (2.2.7.14: 0x1bc, plus 0x14 bytes of transitional
+ * 2.2.6.10 state until the page-window functions are ported). */
+__attribute__((aligned(4))) uint8_t g2_teleprompt_ui_window[G2_FW_SINCE(2, 2, 7, 14, 0x1d0, 0x48)];
 
 /* pb_service_teleprompt.c */
 uint32_t g2_teleprompt_pb_last_tick_20074870;  /* RAM 0x20074870 */

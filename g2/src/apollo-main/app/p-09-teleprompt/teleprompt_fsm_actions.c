@@ -26,7 +26,21 @@ typedef struct {
 _Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_sync) == 0x30, "ai_sync at +0x30");
 _Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, jump_page) == 0x40, "jump_page at +0x40");
 
-/* Teleprompt UI/page-window state (RAM 0x20073068). */
+/* Teleprompt UI/page-window state (RAM 0x20073068; 2.2.7.14 0x2006fb1c). */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+typedef struct {
+    uint8_t reserved_00[0x18];
+    uint32_t content;           /* +0x18 nonzero once a document is loaded */
+    uint8_t reserved_1c[0x191];
+    uint8_t busy;               /* +0x1ad */
+    uint8_t reserved_1ae[0x12];
+    uint32_t window_first_page; /* +0x1c0 transitional (2.2.6.10 only, see teleprompt_ui_internal.h) */
+    uint8_t reserved_1c4[8];
+    uint32_t request_pending;   /* +0x1cc transitional (2.2.6.10 only) */
+} g2_teleprompt_ui_window_t;
+_Static_assert(offsetof(g2_teleprompt_ui_window_t, busy) == 0x1ad, "busy at +0x1ad");
+_Static_assert(offsetof(g2_teleprompt_ui_window_t, request_pending) == 0x1cc, "pending matches switching");
+#else
 typedef struct {
     uint8_t reserved_00[0x18];
     uint32_t content;           /* +0x18 nonzero once a document is loaded */
@@ -38,6 +52,7 @@ typedef struct {
     uint32_t request_pending;   /* +0x3c */
 } g2_teleprompt_ui_window_t;
 _Static_assert(offsetof(g2_teleprompt_ui_window_t, request_pending) == 0x3c, "pending at +0x3c");
+#endif
 
 typedef struct { uint32_t page_id, line_id, char_id; } g2_teleprompt_ai_sync_t;
 typedef struct { uint32_t page_id, line_id; } g2_teleprompt_scroll_sync_t;

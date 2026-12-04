@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define TELEPROMPT_WINDOW_PAGES 4u     /* page labels kept in the scroll container */
 #define TELEPROMPT_LINE_HEIGHT 28      /* px per text line */
@@ -14,6 +15,54 @@
 #define TELEPROMPT_APP_ID 6u
 
 /* Page/window state (RAM 0x20073068, also seen by teleprompt_fsm.c). */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 (RAM 0x2006fb1c, stock memset 0x1bc): the four page labels gave way to the line view
+ * (app/a-62-teleprompt/teleprompt_line_view.c, line box +0x20 and a 32-label pool +0x24) and the
+ * scalar state moved behind it. The fields after +0x1bc are 2.2.6.10 state that 2.2.7.14 no
+ * longer has; they stay only until the window/page functions that use them are ported. */
+typedef struct {
+    void *obj;                  /* +0x0 */
+    uint32_t gline;             /* +0x4 */
+    uint8_t used;               /* +0x8 */
+    uint8_t loaded;             /* +0x9 */
+    uint8_t reserved_a[2];
+} g2_teleprompt_line_item_t;
+
+typedef struct {
+    void *menu_page;            /* +0x00 file-list page */
+    void *menu_list;            /* +0x04 */
+    void *menu_selected;        /* +0x08 */
+    int32_t menu_index;         /* +0x0c focused file index, -1 none */
+    void *root;                 /* +0x10 main page parent */
+    void *title_bar;            /* +0x14 */
+    void *content;              /* +0x18 scroll container */
+    void *scroll_bar;           /* +0x1c */
+    void *line_box;             /* +0x20 */
+    g2_teleprompt_line_item_t line_pool[32]; /* +0x24 */
+    uint32_t top_gline;         /* +0x1a4 */
+    int32_t last_scroll_y;      /* +0x1a8 */
+    uint8_t state;              /* +0x1ac */
+    uint8_t busy;               /* +0x1ad */
+    uint8_t reserved_1ae[2];
+    uint32_t start_timestamp;   /* +0x1b0 RTC seconds at open */
+    uint32_t paused;            /* +0x1b4 */
+    uint8_t pause_hint;         /* +0x1b8 */
+    uint8_t flag_45;            /* +0x1b9 queued page step: 0 none, 1 up, 2 down */
+    uint8_t reserved_1ba[2];
+    uint32_t sync_mode;         /* transitional, 2.2.6.10 only */
+    uint32_t window_first_page; /* transitional, 2.2.6.10 only */
+    uint32_t current_page;      /* transitional, 2.2.6.10 only */
+    uint32_t current_line;      /* transitional, 2.2.6.10 only */
+    uint32_t switching;         /* transitional, 2.2.6.10 only */
+} g2_teleprompt_ui_t;
+_Static_assert(offsetof(g2_teleprompt_ui_t, state) == 0x1ac, "state at +0x1ac");
+_Static_assert(offsetof(g2_teleprompt_ui_t, paused) == 0x1b4, "paused at +0x1b4");
+_Static_assert(offsetof(g2_teleprompt_ui_t, flag_45) == 0x1b9, "flag at +0x1b9");
+_Static_assert(offsetof(g2_teleprompt_ui_t, sync_mode) == 0x1bc, "stock part is 0x1bc bytes");
+_Static_assert(offsetof(g2_teleprompt_ui_t, window_first_page) == 0x1c0, "fsm_actions view");
+_Static_assert(offsetof(g2_teleprompt_ui_t, switching) == 0x1cc, "fsm_actions view");
+_Static_assert(sizeof(g2_teleprompt_ui_t) == 0x1d0, "teleprompt_translate_data.c size");
+#else
 typedef struct {
     void *menu_page;            /* +0x00 file-list page */
     void *menu_list;            /* +0x04 button column of the file list */
@@ -43,6 +92,7 @@ _Static_assert(offsetof(g2_teleprompt_ui_t, window_first_page) == 0x2c, "window 
 _Static_assert(offsetof(g2_teleprompt_ui_t, paused) == 0x40, "paused at +0x40");
 _Static_assert(offsetof(g2_teleprompt_ui_t, flag_45) == 0x45, "flag at +0x45");
 _Static_assert(sizeof(g2_teleprompt_ui_t) == 0x48, "stock memset size");
+#endif
 
 /* Document parameters inside the FSM control block (RAM 0x20109394). */
 typedef struct {

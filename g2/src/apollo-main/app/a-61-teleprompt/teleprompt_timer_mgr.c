@@ -18,6 +18,7 @@
  * {countdown start, stop}, {auto scroll start, stop}). */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define TP_TIMER_COUNTDOWN    1u
 #define TP_TIMER_AUTO_SCROLL  2u
@@ -49,7 +50,21 @@ typedef struct {
     void (*stop)(void);
 } g2_teleprompt_timer_ops_t;
 
-/* Teleprompt UI/page-window state (RAM 0x20073068). */
+/* Teleprompt UI/page-window state (RAM 0x20073068; 2.2.7.14 0x2006fb1c, fields from +0x1ac). */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+typedef struct {
+    uint8_t reserved_00[0x18];
+    void *content;              /* +0x18 page scroll container */
+    uint8_t reserved_1c[0x190];
+    uint8_t state;              /* +0x1ac */
+    uint8_t busy;               /* +0x1ad */
+    uint8_t reserved_1ae[2];
+    uint32_t start_timestamp;   /* +0x1b0 RTC seconds when the clock starts */
+    uint32_t paused;            /* +0x1b4 */
+} g2_teleprompt_ui_t;
+_Static_assert(offsetof(g2_teleprompt_ui_t, state) == 0x1ac, "state at +0x1ac");
+_Static_assert(offsetof(g2_teleprompt_ui_t, paused) == 0x1b4, "paused at +0x1b4");
+#else
 typedef struct {
     uint8_t reserved_00[0x18];
     void *content;              /* +0x18 page scroll container */
@@ -63,6 +78,7 @@ typedef struct {
 } g2_teleprompt_ui_t;
 _Static_assert(offsetof(g2_teleprompt_ui_t, state) == 0x20, "state at +0x20");
 _Static_assert(offsetof(g2_teleprompt_ui_t, paused) == 0x40, "paused at +0x40");
+#endif
 
 /* Teleprompt FSM control block (RAM 0x20109390). */
 typedef struct {

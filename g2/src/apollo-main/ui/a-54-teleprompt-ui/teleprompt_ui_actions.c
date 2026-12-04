@@ -101,6 +101,7 @@ extern void *teleprompt_ui_page_label_create_555486(void *parent);
 /* Teleprompt data/FSM/protocol. */
 extern void teleprompt_page_data_init(uint32_t start_page, uint32_t total_pages);   /* 0x58b1c0 */
 extern void teleprompt_page_data_deinit(void);                                      /* 0x58b370 */
+extern void teleprompt_line_cache_deinit(void);                 /* 2.2.7.14 0x591d8c */
 extern const uint8_t *teleprompt_page_data_get(uint32_t page);  /* 0x58b83c, text at +10 */
 extern uint8_t semantic_page_in_ensure_window(uint32_t page);   /* 0x58b8f0 */
 extern void teleprompt_page_data_set_window(uint32_t first_page); /* 0x58b980 */
@@ -1138,7 +1139,11 @@ int32_t teleprompt_ui_action_resume_556b52(uint8_t state, uint32_t arg)
 int32_t teleprompt_ui_action_exit_556b78(uint8_t state, uint32_t reason)
 {
     g2_teleprompt_ui_window.start_timestamp = 0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    teleprompt_line_cache_deinit();          /* 2.2.7.14 0x591d8c */
+#else
     teleprompt_page_data_deinit();
+#endif
     if (state == TELEPROMPT_STATE_MENU) {
         if (display_driver_uled_mode_45a568() == 1u)
             audio_system_alert_close_464c36(TELEPROMPT_APP_ID, 0u, 0u, 0u);
@@ -1159,7 +1164,11 @@ int32_t teleprompt_ui_action_exit_animated_556bfe(uint8_t state, uint32_t arg)
     (void)state;
     (void)arg;
     g2_teleprompt_ui_window.start_timestamp = 0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    teleprompt_line_cache_deinit();          /* 2.2.7.14 0x591d8c */
+#else
     teleprompt_page_data_deinit();
+#endif
     (void)audio_conversate_ui_message_send_58bfb2(g2_teleprompt_root_20074a7c, localized(id_closed),
                                                   TELEPROMPT_APP_ID, 1u, 0u);
     return 0;
@@ -1319,12 +1328,14 @@ void teleprompt_ui_height_anim_exec_cb_557104(void *obj, int32_t height)
         audio_terminal_ui_object_valid_43e2ea(ui->title_bar) != 0u) {
         audio_uart_page_43f568(obj, height);
         audio_uart_page_43f568(ui->scroll_bar, height);
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
         teleprompt_ui_scroll_container_scroll_end_check_555200(0u);
+#endif
         audio_uart_page_43f09a(ui->title_bar, 0, 0xfc - height);
         return;
     }
     if (log_extended_on())
-        audio_log_extended(2u, module_tag, source_file, fn_height_anim, 0x853u, m_anim_invalid);
+        audio_log_extended(2u, module_tag, source_file, fn_height_anim, G2_FW_SINCE(2, 2, 7, 14, 0x663u, 0x853u), m_anim_invalid);
     if (log_compressed_on())
         (void)compress_log_output(0x08000000u, s_anim_invalid, s_anim_invalid);
 }
