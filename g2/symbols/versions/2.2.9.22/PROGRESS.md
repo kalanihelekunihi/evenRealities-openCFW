@@ -487,3 +487,10 @@ Build rc=0 for all four versions, ident2 20 DIFF (baseline), sims ah/ai DFU_SAME
 
 Open: compress_log_sync_to_files (922 0x4439e4) is a real rewrite, not a line move. It adds a fallback open path and error checks, and drops the "[SYNC] <<< sync_to_files done" log. It is not ported yet. Also open: file_write and file_heap_* +8 lines, and the body changes listed at 07:47.
 Tracker: changed-done 136/548, const-done 344/364, removed-handled 81/279, added 16/233.
+
+## 08:11 CST: file_write and file_heap_* log lines
+
+- file_write 0x457d34 (tracepoint_file_write_474682.c): 566/572/586/590 -> 574/580/594/598.
+- file_heap_allocate 0x458382 (codec-heap-allocate.c) 1074 -> 1082; file_heap_free 0x4583c6 (file-heap-free.c) 1086 -> 1094; file_heap_reallocate 0x458404 (file_heap_realloc_474d54.c) 1097 -> 1105.
+Each was read from dlit/dlito and checked in the built 922 objects. Build rc=0 for all four versions, ident2 20 DIFF, sim aj DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+Tracker: changed-done 136/548, const-done 344/364, removed-handled 82/279, added 18/233. The heap/write rows land in removed-noC because their C sits under alias names; reviewed.tsv records them.

@@ -1,5 +1,7 @@
 /* Stock redirect _fwrite at 0x474682, used by the tracepoint writer. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* 2.2.9.22 file_write 0x457d34: log lines +8 */
 
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
@@ -25,14 +27,14 @@ static const char short_short[] = "[redirect]fwrite: short write, got=%d, want=%
 
 static void log_null(void) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, source_file, function_name, 0x236u,
+        audio_log_extended(1u, module, source_file, function_name, G2_FW_SINCE(2, 2, 9, 22, 0x23eu, 0x236u),
                            null_text);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x04000000u, null_short, null_short);
 }
 static void log_timeout(uint32_t bytes) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, source_file, function_name, 0x23cu,
+        audio_log_extended(1u, module, source_file, function_name, G2_FW_SINCE(2, 2, 9, 22, 0x244u, 0x23cu),
                            timeout_text, bytes);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x04400000u, timeout_short,
@@ -40,7 +42,7 @@ static void log_timeout(uint32_t bytes) {
 }
 static void log_error(int32_t result, uint32_t bytes) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, source_file, function_name, 0x24au,
+        audio_log_extended(1u, module, source_file, function_name, G2_FW_SINCE(2, 2, 9, 22, 0x252u, 0x24au),
                            error_text, result, bytes);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x04800000u, error_short, error_short,
@@ -48,7 +50,7 @@ static void log_error(int32_t result, uint32_t bytes) {
 }
 static void log_short(int32_t result, uint32_t bytes) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, source_file, function_name, 0x24eu,
+        audio_log_extended(2u, module, source_file, function_name, G2_FW_SINCE(2, 2, 9, 22, 0x256u, 0x24eu),
                            short_text, result, bytes);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x08800000u, short_short, short_short,

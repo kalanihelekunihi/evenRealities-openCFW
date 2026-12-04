@@ -1,5 +1,7 @@
 /* Mutex-owned TLSF realloc wrapper, stock Apollo 0x474d54. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* 2.2.9.22 file_heap_reallocate 0x458404: line 0x449 -> 0x451 */
 
 extern void *g2_codec_heap_mutex;
 extern void *g2_codec_heap_pool;
@@ -18,7 +20,7 @@ void *audio_file_heap_realloc(void *old_buffer, uint32_t bytes) {
     } else {
         g2_file_heap_error_log("get realloc semaphore failed.\r\n" /* stock 0x764730 */);
         g2_file_close_error("0" /* stock 0x474e40 */,
-                            G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */, 0x449u);
+                            G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */, G2_FW_SINCE(2, 2, 9, 22, 0x451u, 0x449u));
     }
     return result;
 }

@@ -133,3 +133,7 @@ new_address	name	verdict
 0x004858FC	Thread_MsgRxFromBle	removed row: found at 0x4858fc (similarity 0.94), all five log lines +15 only
 0x004B81D2	HUB_ParameterConfig	removed row: found at 0x4b81d2 (similarity 0.98), log line 417 -> 413 only
 0x00486BAE	svc_universal_setting_set_gesture_apptype	removed row: found at 0x486bae (similarity 0.96), log lines 299/309 -> 300/310 only
+0x00457D34	file_write	removed row: found at 0x457d34 (similarity 0.97), log lines 566/572/586/590 -> 574/580/594/598 only
+0x00458382	file_heap_allocate	removed row: found at 0x458382 (similarity 0.96), error line 1074 -> 1082 only
+0x004583C6	file_heap_free	removed row: found at 0x4583c6 (similarity 0.96), error line 1086 -> 1094 only
+0x00458404	file_heap_reallocate	removed row: found at 0x458404 (similarity 0.96), error line 1097 -> 1105 only

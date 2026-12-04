@@ -1,5 +1,7 @@
 /* Mutex-owned file/TLSF heap free, stock 0x474d16. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* 2.2.9.22 file_heap_free 0x4583c6: line 1086 -> 1094 */
 extern int32_t audio_file_mutex_acquire(void *mutex,uint32_t ticks);
 extern int32_t audio_file_mutex_release(void *mutex);
 extern void g2_file_pool_free(void *pool,void *buffer); /* stock 0x4d0808 */
@@ -22,7 +24,7 @@ void audio_file_heap_free(void *buffer) {
     } else {
         g2_file_heap_error_log("get free semaphore failed.\r\n" /* stock 0x764710 */);
         g2_file_close_error("0" /* stock 0x474e40 */,
-                            G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */,1086u);
+                            G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */,G2_FW_SINCE(2, 2, 9, 22, 1094u, 1086u));
     }
 }
 /* Stock file_heap_free entry: single implementation. */

@@ -1,4 +1,6 @@
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* 2.2.9.22 file_heap_allocate 0x458382: line 1074 -> 1082 */
 
 /* Native 0x474cd2..0x474d15. The mutex and TLSF pool cells at
  * 0x200748f8 and 0x20074abc are product RAM contracts. */
@@ -19,7 +21,7 @@ void *codec_allocate(uint32_t bytes) {
     } else {
         g2_file_heap_error_log("get malloc semaphore failed.\r\n" /* stock 0x7646f0 */);
         g2_file_close_error("0" /* stock 0x474e40 */,
-                            G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */, 1074u);
+                            G2_STOCK_ROOT "\\product\\s200\\app\\config\\redirect.c" /* stock 0x6fc7c4 */, G2_FW_SINCE(2, 2, 9, 22, 1082u, 1074u));
     }
     return allocated;
 }
