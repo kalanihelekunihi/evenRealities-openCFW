@@ -30,3 +30,7 @@ new_address	name	verdict
 0x0047EE30	tracepoint_storage_lock	removed row (Strong, left as is) but the function is at 0x47ee30; same code: tail call to 0x47ee12
 0x0047EE76	tracepoint_open_new_file	removed row (Strong, left as is) but the function is at 0x47ee76; same logic: trim (0x47ee38), take and bump the sequence, write state, open "wb", write the 32-byte header, record the pending file
 0x0047EEF0	tracepoint_reopen_pending_file	removed row (Strong, left as is) but the function is at 0x47eef0; same logic: reopen the pending file "ab", 0 or -5
+0x005858F6	prvCommand_AT_LOGTYPE	same code: the row spans a literal pool (0x5858f6..0x58593b), logcat 0x58593c, logf 0x5859cc and AT^LOGTYPE 0x585a28..0x585ccf, each identical to 2.2.6.10 after relocation; the new AT^BTDBG handler 0x585cec is ported in prvCommand_log.c
+0x0047E604	ble_appdb_print_all	removed row (Strong, left as is) but the function is at 0x47e604; same code: ten 200-byte records through the table pointer, PrintSmpDbRecord (now 0x479860) on each
+0x004AD8B8	ui_onboarding_main_destroy	removed row (Strong, left as is) but the function is at 0x4ad8b8; same code up to its pop at 0x4ad906, only literal-pool values differ
+0x005A4D90	translate_data_get_dst_text	removed row (Strong, left as is) but the function is at 0x5a4d90 (beside get_src_text 0x5a4d8c); same code: returns the destination text buffer

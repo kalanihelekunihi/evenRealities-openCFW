@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:22 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:27 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,13 +15,13 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 231 |
-| changed-todo | 13 |
+| changed-done | 232 |
+| changed-todo | 12 |
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
-| removed-handled | 55 |
-| removed-todo | 9 |
+| removed-handled | 58 |
+| removed-todo | 6 |
 | removed-noC | 10 |
 
 Added spans: 42 of 102 are uncovered (8,782 bytes).
@@ -311,6 +311,12 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
   invalidation is not confirmed; _AppDbPersistRecord 0x47ba70 rewrites once on a verify failure
   (lines 0x3a9/0x3b2, failure counter RAM 0x20074b98). Part of the AppDb NVM cluster.
 - 2.2.6.10 objects SAME.
+
+### 2.2.7.14 checkpoint (04 01:27 CST)
+- Verification on the f197f396a build: ident.sh rc=0, only g2c_nema_vg_path.c DIFF (another agent's uncommitted fix) plus 3 NEW units; sim v22714d3: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- reviewed.tsv: prvCommand_AT_LOGTYPE same code (AT^BTDBG ported separately); Strong removed rows found moved with same code: ble_appdb_print_all -> 0x47e604, ui_onboarding_main_destroy -> 0x4ad8b8, translate_data_get_dst_text -> 0x5a4d90.
+- Counts: changed-todo 12, changed-noC 8, removed-todo 6, removed-noC 10; added covered 60/102 (42 uncovered, 8782 bytes).
+- Left: BLE security (AppMaster/SlaveSecProcDmMsg, appSecEncryptInd, appSecPairCmpl, appMasterSecPairCmpl), DLE/watchdog in AppSlaveProcDmMsg, AppDb NVM (SetKey, SetCacheByHash, CheckValidRecord, _AppDbPersistRecord), ring CCCD, large BLE rows, _Scanf library change, appSlaveProcConnOpen/appSlaveProcMsg.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
