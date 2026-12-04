@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 02:15 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 02:18 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 249 |
-| changed-todo | 3 |
+| changed-done | 251 |
+| changed-todo | 1 |
 | changed-noC | 0 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 0 |
 | removed-noC | 10 (5 teleprompt page-data functions guarded out) |
 
-Added spans: 31 of 102 are uncovered (5,186 bytes).
+Added spans: 29 of 102 are uncovered (4,352 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -427,6 +427,16 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - Still missing: the new 0x53adf0 call in DM_CONN_CLOSE_IND (cancels a pending discovery timer and
   reports ble_diag_gatt_disc_fail); it belongs to the APP_BleServerDiscCback cluster (added 0x53aa7c),
   so the file does not cite 0x4bb4ac yet and the row stays todo.
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 02:18 CST: discovery watchdog; APP_BleServerDiscCback and _bleCommProcMsg done
+
+- New in app_ble_discovery.c (added 0x53aa7c..0x53acde, 0x53adf0): per-link 30 s discovery watchdog
+  (slot table RAM 0x20074274, generation-tagged timer, handlers in ROM table 0x794f44). APP_DISC_START
+  arms it (ble_diag_gatt_disc_start); APP_DISC_FAILED reports ble_diag_gatt_disc_fail (retry flag,
+  step, elapsed) and cancels; APP_DISC_CFG_CMPL cancels and, on the phone link, ble_diag_link_ready(1);
+  a timeout or DM_CONN_CLOSE_IND (0x53adf0, now called from _bleCommProcMsg) reports the failure.
+  26 log lines versioned.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)

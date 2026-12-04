@@ -57,6 +57,7 @@ uint8_t ble_comm_mic_fail_class(uint8_t reason);
 ble_comm_mic_fail_t *ble_comm_mic_fail_slot(uint32_t db_hdl,uint8_t alloc);
 void ble_comm_mic_fail_release(uint32_t db_hdl);
 uint8_t ble_comm_link_of_conn(uint8_t conn);
+void app_disc_watch_close_53adf0(uint8_t conn); /* app_ble_discovery.c */
 #define MIC_FAIL_LIMIT 5u
 #endif
 static const char module[]="ble.comm";
@@ -70,7 +71,8 @@ static uint16_t half(const uint8_t *p) {return (uint16_t)(p[0]|((uint16_t)p[1]<<
  if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
   (void)compressed_log_output(mask,short_text,short_text,##__VA_ARGS__); \
 } while(0)
-/* Stock 0x4B75CE (bleProcMsg) */
+/* Stock 0x4B75CE (bleProcMsg); 2.2.7.14 0x4bb4ac: link diagnostics, MIC-failure self-heal,
+ * discovery watchdog close on disconnect, lines move. */
 void audio_ble_comm_message_release(void *raw) {
  uint8_t *m=(uint8_t *)raw;
  uint8_t event=m[2u],conn=m[0u],emit=0u;
@@ -129,6 +131,9 @@ void audio_ble_comm_message_release(void *raw) {
   audio_ble_tx_complete_notify();
   audio_event_loop_remove_delayed((void (*)(void))audio_ble_comm_disconnect_delayed);
   audio_event_loop_remove_delayed(audio_ble_comm_link_delayed);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+  app_disc_watch_close_53adf0(conn);
+#endif
   if(DmConnRole(conn)==1u)pairMgrSecAuthFlagSet(0u);
   LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0x238u, 0x1dbu),0x04c00000u,
    "DM_CONN_CLOSE_IND disconnect connId = %d, Connection closed reason 0x%02x - %s",
