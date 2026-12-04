@@ -13,12 +13,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
-/* 2.2.7.14 replaced this unit with teleprompt_line_cache.c, which owns these two names. Until the
- * teleprompt UI moves to the line cache the old page cache stays linked under these names. */
-#define teleprompt_request_page_data teleprompt_request_page_data_page_cache
-#define request_page_data_locked request_page_data_locked_page_cache
-#endif
+/* 2.2.7.14 removed this unit (all of 0x58a8e0..0x58bc06); teleprompt_line_cache.c replaces it. */
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 #include "g2_teleprompt_page_data.h"
 
 #define PAGE_WINDOW_PAGES 4u
@@ -629,3 +625,4 @@ void teleprompt_page_data_set_window(uint32_t window_start)
     TP_LOG(3u, fn_set_window, 0x230u, win_done, 0x0c800000u, win_done_c, window_requests, preload_requests);
     semantic_page_data_unlock();
 }
+#endif /* !2.2.7.14 */

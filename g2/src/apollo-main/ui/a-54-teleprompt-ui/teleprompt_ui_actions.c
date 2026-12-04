@@ -215,7 +215,9 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 static const char module_tag[] = "teleprompt.ui"; /* ROM 0x7897d0 */
 static const char source_file[] =
     "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\teleprompt\\teleprompt_ui.c"; /* ROM 0x6fd97c */
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char empty_text[] = ""; /* ROM 0x555748 / 0x555c00 */
+#endif
 static const char mode_manual_text[] = "M"; /* ROM 0x555cf0 */
 static const char mode_auto_text[] = "A"; /* ROM 0x555cf4 */
 
@@ -332,6 +334,7 @@ static const char fn_gif_complete[] = "teleprompt_ui_action_gif_complete"; /* RO
 static const char m_gif_not_ai[] = "GIF animation complete, but mode is not AI"; /* ROM 0x7449e4 */
 static const char s_gif_not_ai[] = "[teleprompt.ui]GIF animation complete, but mode is not AI"; /* ROM 0x7198dc */
 
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char fn_switch_prev[] = "teleprompt_ui_action_main_page_switch_prev"; /* ROM 0x744a10 */
 static const char m_in_window[] = "switch page id is in window range, no need to switch"; /* ROM 0x723f50 */
 static const char s_in_window[] =
@@ -364,6 +367,7 @@ static const char s_next_start[] =
 static const char m_next_done[] = "switch complete(next): [window start=%d]"; /* ROM 0x744a94 */
 static const char s_next_done[] = "[teleprompt.ui]switch complete(next): [window start=%d]"; /* ROM 0x723fc0 */
 
+#endif
 static const char fn_height_anim[] = "teleprompt_ui_height_anim_exec_cb"; /* ROM 0x75b250 */
 static const char m_anim_invalid[] = "obj or scroll_bar or title_bar is not valid"; /* ROM 0x744ac0 */
 static const char s_anim_invalid[] = "[teleprompt.ui]obj or scroll_bar or title_bar is not valid"; /* ROM 0x719954 */
@@ -408,6 +412,7 @@ int32_t teleprompt_ui_title_bar_y_5540f8(uint32_t lines)
     return 0xfc - (int32_t)(lines * TELEPROMPT_LINE_HEIGHT);
 }
 
+#if !G2_FW_AT_LEAST(2, 2, 7, 14) /* removed in 2.2.7.14 (page window) */
 /* Stock 0x555514: page text into a page label, "" while the page has not
  * arrived. */
 void teleprompt_ui_page_label_set_text_555514(void *label, uint32_t page)
@@ -440,6 +445,8 @@ void teleprompt_ui_window_labels_refresh_55553c(g2_teleprompt_ui_t *ui, uint32_t
         }
     }
 }
+
+#endif
 
 /* Stock 0x5555a4 (teleprompt_ui_button_create): one file-list row, a dimmed
  * icon and a grey one-line title. */
@@ -1434,6 +1441,7 @@ int32_t teleprompt_ui_action_gif_complete_556c44(uint8_t state, uint32_t arg)
     return 0;
 }
 
+#if !G2_FW_AT_LEAST(2, 2, 7, 14) /* removed in 2.2.7.14 (page window) */
 /* Stock 0x556cd8: scrolled above the window. packed = (line << 16) | page;
  * when page - 1 is before the window and ready, recycle the last label as
  * the new first one and shift the window back by one page. */
@@ -1561,6 +1569,8 @@ int32_t teleprompt_ui_action_main_page_switch_next_556ed4(uint8_t state, uint32_
         (void)compress_log_output(0x0c400000u, s_next_done, s_next_done, ui->window_first_page);
     return 0;
 }
+
+#endif
 
 /* Stock 0x557104 (teleprompt_ui_height_anim_exec_cb; 2.2.7.14 0x55c0e0, difft v22714-f): text area and scroll
  * bar take the animated height, the title bar rides on top of them. */

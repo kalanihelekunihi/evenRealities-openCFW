@@ -66,7 +66,7 @@ uint8_t g2_teleprompt_countdown_running_2007502b;     /* RAM 0x2007502b */
 /* RAM 0x20073068 (2.2.7.14: 0x2006fb1c): teleprompt UI window record. The referencing units
  * declare views; the stock size is 0x48 (2.2.7.14: 0x1bc, plus 0x14 bytes of transitional
  * 2.2.6.10 state until the page-window functions are ported). */
-__attribute__((aligned(4))) uint8_t g2_teleprompt_ui_window[G2_FW_SINCE(2, 2, 7, 14, 0x1d0, 0x48)];
+__attribute__((aligned(4))) uint8_t g2_teleprompt_ui_window[G2_FW_SINCE(2, 2, 7, 14, 0x1bc, 0x48)];
 
 /* pb_service_teleprompt.c */
 uint32_t g2_teleprompt_pb_last_tick_20074870;  /* RAM 0x20074870 */

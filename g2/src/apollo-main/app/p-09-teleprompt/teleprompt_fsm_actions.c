@@ -16,13 +16,17 @@ typedef struct {
     uint8_t mode;               /* +0x04 0 = AI-driven scrolling */
     uint8_t reserved_05[0x0b];
     uint32_t total_pages;       /* +0x10 */
-    uint8_t reserved_14[0x1c];
+    uint32_t total_lines;       /* +0x14 (2.2.7.14) */
+    uint8_t reserved_18[0x10];
+    uint32_t display_lines;     /* +0x28 (2.2.7.14) */
+    uint8_t reserved_2c[4];
     uint32_t ai_sync[3];        /* +0x30 last page/line/char from the app */
     uint8_t reserved_3c;
     uint8_t jump_pending;       /* +0x3d cleared by 0x58c882 */
     uint8_t reserved_3e[2];
     uint32_t jump_page;         /* +0x40 */
 } g2_teleprompt_fsm_ctrl_t;
+_Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, display_lines) == 0x28, "display_lines at +0x28");
 _Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, ai_sync) == 0x30, "ai_sync at +0x30");
 _Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, jump_page) == 0x40, "jump_page at +0x40");
 
@@ -31,15 +35,13 @@ _Static_assert(offsetof(g2_teleprompt_fsm_ctrl_t, jump_page) == 0x40, "jump_page
 typedef struct {
     uint8_t reserved_00[0x18];
     uint32_t content;           /* +0x18 nonzero once a document is loaded */
-    uint8_t reserved_1c[0x191];
+    uint8_t reserved_1c[0x188];
+    uint32_t top_gline;         /* +0x1a4 top line of the line view */
+    uint8_t reserved_1a8[5];
     uint8_t busy;               /* +0x1ad */
-    uint8_t reserved_1ae[0x12];
-    uint32_t window_first_page; /* +0x1c0 transitional (2.2.6.10 only, see teleprompt_ui_internal.h) */
-    uint8_t reserved_1c4[8];
-    uint32_t request_pending;   /* +0x1cc transitional (2.2.6.10 only) */
 } g2_teleprompt_ui_window_t;
+_Static_assert(offsetof(g2_teleprompt_ui_window_t, top_gline) == 0x1a4, "top_gline at +0x1a4");
 _Static_assert(offsetof(g2_teleprompt_ui_window_t, busy) == 0x1ad, "busy at +0x1ad");
-_Static_assert(offsetof(g2_teleprompt_ui_window_t, request_pending) == 0x1cc, "pending matches switching");
 #else
 typedef struct {
     uint8_t reserved_00[0x18];
@@ -61,13 +63,17 @@ typedef struct { uint32_t app_page_id, app_line_id, os_page_id, os_line_id; } g2
 enum {
     TELEPROMPT_UI_MAIN = 2u,
     TELEPROMPT_EVT_PAGE_REQUEST = 6u,
-    TELEPROMPT_EVT_AI_SYNC = 0x10u,
-    TELEPROMPT_EVT_SCROLL_SYNC = 0x11u,
+    TELEPROMPT_EVT_AI_SYNC = G2_FW_SINCE(2, 2, 7, 14, 0x0eu, 0x10u),     /* 2.2.7.14: the UI event list lost the page switches */
+    TELEPROMPT_EVT_SCROLL_SYNC = G2_FW_SINCE(2, 2, 7, 14, 0x0fu, 0x11u),
 };
 
 extern g2_teleprompt_ui_window_t g2_teleprompt_ui_window; /* RAM 0x20073068 */
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint8_t teleprompt_line_cache_on_page_data(const void *page_data); /* 0x591f98 */
+#else
 extern void teleprompt_page_data_update(const void *page_data);
+#endif
 extern uint32_t teleprompt_controller_post_589b68(uint8_t event, uint32_t arg);
 extern uint8_t teleprompt_ui_state_get_5540b2(void);
 extern const char *teleprompt_ui_state_name_5540bc(uint8_t state);
@@ -113,17 +119,39 @@ static int log_compressed_on(void) { return (audio_log_flags() & 1u) || (audio_l
 
 /* After new page text arrives, request the next page when the UI is on the
  * main screen with a loaded, idle document and either the arrived page is
- * the pending jump target or lies inside the current 4-page window. */
+ * the pending jump target or lies inside the current 4-page window.
+ * 2.2.7.14 (0x5930b0..0x593192): the text goes to the line cache, and "in
+ * window" means the page's lines (page*10..page*10+9) overlap the visible
+ * lines widened by 10 on each side (top_gline-10 .. top_gline+display_lines+9). */
 int32_t teleprompt_action_page_data_58d000(g2_teleprompt_fsm_ctrl_t *ctrl, const uint32_t *page_data)
 {
     if (page_data == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_page_data, 0x127u, page_data_null);
+            audio_log_extended(1u, module_tag, source_file, fn_page_data, G2_FW_SINCE(2, 2, 7, 14, 0x133u, 0x127u), page_data_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, page_data_null_short, page_data_null_short);
         return -1;
     }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    (void)teleprompt_line_cache_on_page_data(page_data);
+    uint32_t page = page_data[0];
+
+    uint8_t ui_ready = 0u;
+    if (teleprompt_ui_state_get_5540b2() == TELEPROMPT_UI_MAIN && g2_teleprompt_ui_window.content != 0u &&
+        g2_teleprompt_ui_window.busy == 0u)
+        ui_ready = 1u;
+
+    uint8_t is_jump = (ctrl->jump_pending != 0u && ctrl->jump_page == page) ? 1u : 0u;
+
+    uint32_t top = g2_teleprompt_ui_window.top_gline;
+    uint32_t lo = top > 10u ? top - 10u : 0u;
+    uint32_t hi = ctrl->display_lines + top + 9u;
+    uint32_t first_line = page * 10u;
+    uint8_t in_window = 0u;
+    if (ctrl->total_lines != 0u && first_line <= hi && first_line + 9u >= lo)
+        in_window = 1u;
+#else
     teleprompt_page_data_update(page_data);
     uint32_t page = page_data[0];
 
@@ -138,6 +166,7 @@ int32_t teleprompt_action_page_data_58d000(g2_teleprompt_fsm_ctrl_t *ctrl, const
     uint8_t in_window = 0u;
     if (ctrl->total_pages != 0u && page < ctrl->total_pages && page >= first && page < first + 4u)
         in_window = 1u;
+#endif
 
     if (ui_ready & (in_window | is_jump)) {
         if (is_jump)

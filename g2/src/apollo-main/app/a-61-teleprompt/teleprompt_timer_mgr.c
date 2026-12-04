@@ -110,7 +110,13 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 extern uint32_t osKernelGetTickCount(void);                                     /* 0x4490cc */
 extern uint8_t audio_uart_device_role_get(void);                                /* 0x45a568, 1 = master */
 extern uint32_t service_time_rtc_refresh(void);                                 /* 0x44a1ea, epoch seconds */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern int32_t teleprompt_ui_get_scroll_y_by_offset_55a538(void *obj, int32_t offset, int32_t speed);
+#define TP_SCROLL_TARGET teleprompt_ui_get_scroll_y_by_offset_55a538
+#else
 extern int32_t teleprompt_ui_get_scroll_target_y_5548c4(void *obj, int32_t offset, int32_t speed);
+#define TP_SCROLL_TARGET teleprompt_ui_get_scroll_target_y_5548c4
+#endif
 extern uint32_t teleprompt_controller_post_589b68(uint8_t event, uint32_t arg);
 
 static const char module_tag[] = "teleprompt.timer"; /* ROM 0x783eb0 */
@@ -286,7 +292,8 @@ void teleprompt_timer_mgr_deinit_5891b6(void)
         teleprompt_timer_stop_by_config_588fe4((uint8_t)type);
 }
 
-/* Polled from the UI tick. Deadlines compare as signed tick differences. */
+/* Polled from the UI tick. Deadlines compare as signed tick differences.
+ * 2.2.7.14 0x58ea90: the auto-scroll target comes from get_scroll_y_by_offset. */
 void teleprompt_timer_mgr_process_auto_reflash_58922c(void)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -309,7 +316,7 @@ void teleprompt_timer_mgr_process_auto_reflash_58922c(void)
         g2_teleprompt_countdown_done_2007502a == 1u &&
         (int32_t)(now - g2_teleprompt_auto_scroll_deadline_20074a78) >= 0) {
         if (ui->paused == 0u && ui->busy == 0u && ctrl->scroll_mode != TP_SCROLL_LOCKED) {
-            int32_t y = teleprompt_ui_get_scroll_target_y_5548c4(ui->content, TP_LINE_H, 0);
+            int32_t y = TP_SCROLL_TARGET(ui->content, TP_LINE_H, 0);
             (void)teleprompt_controller_post_589b68(TP_REQ_SCROLL_DOWN, (uint32_t)y);
         }
         g2_teleprompt_auto_scroll_deadline_20074a78 = ctrl->auto_scroll_ms + now;

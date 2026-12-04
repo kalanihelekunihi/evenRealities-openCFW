@@ -176,6 +176,12 @@ static const char st_scroll[] = "scroll_mode is invalid, set to %d"; /* ROM 0x75
 static const char st_scroll_c[] = "[teleprompt.fsm]scroll_mode is invalid, set to %d"; /* ROM 0x72e664 */
 static const char st_interval[] = "scroll_interval_ms is invalid, set to %d"; /* ROM 0x744540 */
 static const char st_interval_c[] = "[teleprompt.fsm]scroll_interval_ms is invalid, set to %d"; /* ROM 0x71942c */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static const char st_total[] = "total_lines is invalid, set to %d"; /* 2.2.7.14 ROM 0x735f10 */
+static const char st_total_c[] = "[teleprompt.fsm]total_lines is invalid, set to %d"; /* 2.2.7.14 ROM 0x735f00 */
+static const char st_total_max[] = "total_lines too large, clamp to %d"; /* 2.2.7.14 ROM 0x735f44 */
+static const char st_total_max_c[] = "[teleprompt.fsm]total_lines too large, clamp to %d"; /* 2.2.7.14 ROM 0x735f34 */
+#endif
 
 static const char fn_app_resume[] = "teleprompt_action_app_resume"; /* ROM 0x765d90 */
 static const char resume_msg[] = "teleprompt_action_resume"; /* ROM 0x772b90 */
@@ -242,14 +248,16 @@ int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint3
 
 /* Starts the session from idle (report + system alert on the master arm) or
  * from the file menu (show the main page), copies and sanitises the
- * document parameters. A START while already on the main page succeeds. */
+ * document parameters. A START while already on the main page succeeds.
+ * 2.2.7.14 (0x592a2a..0x592f6c): start_line must be < 10, and total_lines is
+ * forced to total_pages * 10 when 0 or larger, then clamped to 0xffff. */
 int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len)
 {
     const g2_teleprompt_app_start_t *start = data;
     (void)len;
 
     if (start == NULL) {
-        TP_LOG(1u, fn_app_start, 0x85u, st_null, 0x04000000u, st_null_c);
+        TP_LOG(1u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0x86u, 0x85u), st_null, 0x04000000u, st_null_c);
         return -1;
     }
 
@@ -264,11 +272,11 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     } else if (state == TELEPROMPT_UI_MENU) {
         (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_SHOW_MAIN, 0u);
     } else if (state == TELEPROMPT_UI_MAIN) {
-        TP_LOG(2u, fn_app_start, 0x96u, st_running, 0x08000000u, st_running_c);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0x97u, 0x96u), st_running, 0x08000000u, st_running_c);
         return 0;
     } else {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_app_start, 0x99u, st_bad_state, state,
+            audio_log_extended(1u, module_tag, source_file, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0x9au, 0x99u), st_bad_state, state,
                                teleprompt_ui_state_name_5540bc(state));
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04800000u, st_bad_state_c, st_bad_state_c, state,
@@ -283,7 +291,7 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     if (start != NULL && start->has_config != 0u) {
         (void)audio_queue_copy_bytes(cfg, &start->config, sizeof *cfg);
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, fn_app_start, 0xaau, st_config, cfg->mode,
+            audio_log_extended(3u, module_tag, source_file, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xabu, 0xaau), st_config, cfg->mode,
                                cfg->start_page, cfg->start_line, cfg->total_pages, cfg->total_lines,
                                cfg->display_width, cfg->scroll_interval_ms, cfg->countdown_seconds,
                                cfg->use_audio, cfg->display_lines, cfg->scroll_mode);
@@ -299,31 +307,41 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
 
     if (cfg->mode > 2u) {
         cfg->mode = 1u;
-        TP_LOG(2u, fn_app_start, 0xb0u, st_mode, 0x08400000u, st_mode_c, cfg->mode);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xb1u, 0xb0u), st_mode, 0x08400000u, st_mode_c, cfg->mode);
     }
     if (cfg->start_page > cfg->total_pages - 1u) {
         cfg->start_page = 0u;
-        TP_LOG(2u, fn_app_start, 0xb5u, st_page, 0x08400000u, st_page_c, cfg->start_page);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xb6u, 0xb5u), st_page, 0x08400000u, st_page_c, cfg->start_page);
     }
-    if (cfg->start_line > 30u) {
+    if (cfg->start_line > G2_FW_SINCE(2, 2, 7, 14, 9u, 30u)) {
         cfg->start_line = 0u;
-        TP_LOG(2u, fn_app_start, 0xbau, st_line, 0x08400000u, st_line_c, cfg->start_line);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xbbu, 0xbau), st_line, 0x08400000u, st_line_c, cfg->start_line);
     }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (cfg->total_lines == 0u || cfg->total_pages * 10u < cfg->total_lines) {
+        cfg->total_lines = cfg->total_pages * 10u;
+        TP_LOG(2u, fn_app_start, 0xc2u, st_total, 0x08400000u, st_total_c, cfg->total_lines);
+    }
+    if (cfg->total_lines > 0xffffu) {
+        cfg->total_lines = 0xffffu;
+        TP_LOG(2u, fn_app_start, 0xc6u, st_total_max, 0x08400000u, st_total_max_c, cfg->total_lines);
+    }
+#endif
     if (cfg->display_width == 0u) {
         cfg->display_width = 567u;
-        TP_LOG(2u, fn_app_start, 0xbfu, st_width, 0x08400000u, st_width_c, cfg->display_width);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xbfu), st_width, 0x08400000u, st_width_c, cfg->display_width);
     }
     if (cfg->display_lines - 5u > 4u) {
         cfg->display_lines = 5u;
-        TP_LOG(2u, fn_app_start, 0xc5u, st_lines, 0x08400000u, st_lines_c, cfg->display_lines);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xd1u, 0xc5u), st_lines, 0x08400000u, st_lines_c, cfg->display_lines);
     }
     if (cfg->scroll_mode > 2u) {
         cfg->scroll_mode = 0u;
-        TP_LOG(2u, fn_app_start, 0xcbu, st_scroll, 0x08400000u, st_scroll_c, cfg->scroll_mode);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xd7u, 0xcbu), st_scroll, 0x08400000u, st_scroll_c, cfg->scroll_mode);
     }
     if (cfg->scroll_interval_ms < 800u) {
         cfg->scroll_interval_ms = 800u;
-        TP_LOG(2u, fn_app_start, 0xd0u, st_interval, 0x08400000u, st_interval_c, cfg->scroll_interval_ms);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 7, 14, 0xdcu, 0xd0u), st_interval, 0x08400000u, st_interval_c, cfg->scroll_interval_ms);
     }
     if (cfg->use_audio != 0u)
         (void)AUDM_appAcquire(AUDIO_USER_TELEPROMPT);
@@ -363,16 +381,17 @@ int32_t teleprompt_action_app_exit_58cf12(g2_teleprompt_fsm_ctrl_t *ctrl, const 
     return 0;
 }
 
+/* 2.2.7.14 0x593008..0x5930b0 (log lines only; functions.tsv's 0x593056 start is mid-function). */
 int32_t teleprompt_action_file_list_58cf50(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len)
 {
     (void)ctrl;
     (void)len;
     if (data == NULL) {
-        TP_LOG(1u, fn_file_list, 0x10fu, fl_null, 0x04000000u, fl_null_c);
+        TP_LOG(1u, fn_file_list, G2_FW_SINCE(2, 2, 7, 14, 0x11bu, 0x10fu), fl_null, 0x04000000u, fl_null_c);
         return -1;
     }
     uint32_t count = *(const uint16_t *)data;
-    TP_LOG(3u, fn_file_list, 0x113u, fl_count, 0x0c400000u, fl_count_c, count);
+    TP_LOG(3u, fn_file_list, G2_FW_SINCE(2, 2, 7, 14, 0x11fu, 0x113u), fl_count, 0x0c400000u, fl_count_c, count);
     teleprompt_file_list_update(data);
     (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_FILE_LIST, 0u);
     return 0;

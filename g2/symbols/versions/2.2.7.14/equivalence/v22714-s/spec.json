@@ -1,0 +1,68 @@
+{
+ "sources": [
+  "g2/src/apollo-main/app/p-09-teleprompt/teleprompt_fsm_actions.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 900,
+ "data": {
+  "g2_teleprompt_ui_window": "0x2006fb1c"
+ },
+ "stubs": {
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x591f98": [
+   "teleprompt_line_cache_on_page_data"
+  ],
+  "0x559d22": [
+   "teleprompt_ui_state_get_5540b2"
+  ]
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 261,
+  "0x43ce9e": 258,
+  "0x591f98": 1,
+  "0x58f3d4": 2,
+  "0x592882": 0,
+  "0x559d22": 0,
+  "0x559d2c": 1
+ },
+ "weaken": [],
+ "mutants": [
+  {
+   "src": 0,
+   "from": "first_line + 9u >= lo",
+   "to": "first_line + 8u >= lo",
+   "sym": "teleprompt_action_page_data_58d000",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "uint32_t lo = top > 10u ? top - 10u : 0u;",
+   "to": "uint32_t lo = top > 9u ? top - 9u : 0u;",
+   "sym": "teleprompt_action_page_data_58d000",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "TELEPROMPT_EVT_AI_SYNC = G2_FW_SINCE(2, 2, 7, 14, 0x0eu, 0x10u)",
+   "to": "TELEPROMPT_EVT_AI_SYNC = G2_FW_SINCE(2, 2, 7, 14, 0x10u, 0x10u)",
+   "sym": "teleprompt_action_ai_sync_58d0d0",
+   "nth": 0
+  }
+ ],
+ "calls": {
+  "audio_queue_copy_bytes": "0x439be4"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "sources": [
+  "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_fsm.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 900,
+ "data": {
+  "teleprompt_action_ai_sync_58d0d0": "0x7fff01",
+  "teleprompt_action_heartbeat_58d2f4": "0x7fff01",
+  "teleprompt_action_page_data_58d000": "0x7fff01",
+  "teleprompt_action_scroll_sync_58d228": "0x7fff01"
+ },
+ "stubs": {
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x554ff0": [
+   "AUDM_appAcquire"
+  ],
+  "0x59077c": [
+   "teleprompt_file_list_update"
+  ],
+  "0x559d22": [
+   "teleprompt_ui_state_get_5540b2"
+  ]
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 261,
+  "0x43ce9e": 258,
+  "0x554ff0": 1,
+  "0x59077c": 1,
+  "0x58f3d4": 2,
+  "0x45a878": 0,
+  "0x45ac1c": 4,
+  "0x475012": 2,
+  "0x592882": 0,
+  "0x559d22": 0,
+  "0x559d2c": 1
+ },
+ "weaken": [],
+ "mutants": [
+  {
+   "src": 0,
+   "from": "cfg->total_lines > 0xffffu",
+   "to": "cfg->total_lines > 0xfffeu",
+   "sym": "teleprompt_action_app_start_58ca2a",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "cfg->total_pages * 10u < cfg->total_lines",
+   "to": "cfg->total_pages * 10u <= cfg->total_lines",
+   "sym": "teleprompt_action_app_start_58ca2a",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "G2_FW_SINCE(2, 2, 7, 14, 9u, 30u)",
+   "to": "G2_FW_SINCE(2, 2, 7, 14, 10u, 30u)",
+   "sym": "teleprompt_action_app_start_58ca2a",
+   "nth": 0
+  }
+ ],
+ "calls": {
+  "audio_queue_copy_bytes": "0x439be4"
+ }
+}

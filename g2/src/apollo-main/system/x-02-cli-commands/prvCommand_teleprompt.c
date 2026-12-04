@@ -16,6 +16,7 @@
 #include <stdint.h>
 #include "g2_teleprompt_page_data.h"
 #include "../a-59-cli-commands/cli_commands.h"
+#include "../../include/g2_fw_version.h"
 
 #define TP_ACTION_START 1u
 #define TP_ACTION_PAUSE 2u
@@ -108,8 +109,15 @@ static const char s_pause[] = "pause";   /* ROM 0x78e31c */
 static const char s_resume[] = "resume"; /* ROM 0x78e324 */
 static const char s_aisync[] = "aisync"; /* ROM 0x78e32c */
 static const char s_page[] = "page";     /* ROM 0x78e334 */
-static const char s_page_missing[] = "Page id:%d not ready\r\n"; /* ROM 0x77abf4 */
+static const char s_page_missing[] = "Page id:%d not ready\r\n"; /* ROM 0x77abf4; 2.2.7.14 0x782d74 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x587a88: "page <id>" prints the page's ten lines from the line cache. */
+static const char s_page_line[] = "Page %u line %u: %s\r\n"; /* 2.2.7.14 ROM 0x782d5c */
+static char g2_teleprompt_cli_line_buf[0x401];                 /* 2.2.7.14 RAM 0x2006b744 */
+extern uint8_t teleprompt_line_cache_get_line(uint32_t gline, char *buf, uint32_t size); /* 2.2.7.14 0x592380 */
+#else
 static const char s_page_dump[] = "Page id:%d, line count:%d, text size:%d:\r\n%s"; /* ROM 0x7370c4 */
+#endif
 static const char s_fill[] = "fill";     /* ROM 0x78e33c */
 static const char s_fill_no_total[] =
     "teleprompt fill: run 'teleprompt start' first, or pass total_pages\r\n"; /* ROM 0x6fc2b4 */
@@ -243,7 +251,9 @@ int32_t cli_cmd_teleprompt_582448(char *write_buffer, size_t write_buffer_len, c
     int32_t length2 = 0;
     int32_t length3 = 0;
     int32_t length4 = 0;
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
     const g2_teleprompt_page_t *cached;
+#endif
     const char *sub;
     const char *arg2;
     const char *arg3;
@@ -272,6 +282,20 @@ int32_t cli_cmd_teleprompt_582448(char *write_buffer, size_t write_buffer_len, c
         tp_aisync(arg2, arg3, arg4);
     } else if (audio_ble_hci_vendor_compare_44b610(sub, s_page, 4u) == 0) {
         page_id = atoi_48d868(arg2);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        uint8_t any = 0u;
+        for (uint32_t line = 0u; line < 10u; line++) {
+            if (teleprompt_line_cache_get_line((uint32_t)page_id * 10u + line, g2_teleprompt_cli_line_buf,
+                                               sizeof g2_teleprompt_cli_line_buf) != 0u) {
+                audio_ble_hci_boot_log_4733ee(s_page_line, page_id, line, g2_teleprompt_cli_line_buf);
+                any = 1u;
+            }
+        }
+        if (any == 0u) {
+            audio_ble_hci_boot_log_4733ee(s_page_missing, page_id);
+            return 0;
+        }
+#else
         cached = teleprompt_page_data_get((uint32_t)page_id);
         if (cached == NULL) {
             audio_ble_hci_boot_log_4733ee(s_page_missing, page_id);
@@ -279,6 +303,7 @@ int32_t cli_cmd_teleprompt_582448(char *write_buffer, size_t write_buffer_len, c
         }
         audio_ble_hci_boot_log_4733ee(s_page_dump, cached->page_id, cached->field_04, cached->text_size,
                                       cached->text);
+#endif
     } else if (audio_ble_hci_vendor_compare_44b610(sub, s_fill, 4u) == 0) {
         tp_fill(arg2, length2, arg3, length3);
     } else {

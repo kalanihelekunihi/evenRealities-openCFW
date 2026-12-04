@@ -1,0 +1,63 @@
+{
+ "tests": 240,
+ "equal": 240,
+ "differ": 0,
+ "differing_ids": [],
+ "first_diffs": [],
+ "done": true,
+ "overflow": false,
+ "mutants": 3,
+ "killed": 3,
+ "surviving_mutants": [],
+ "verdict": "EQUIVALENT",
+ "spec": "build/ws-app-20261122/specs/v22714-t",
+ "stubs": {
+  "0x43c0e4": [
+   "aeabi_memset_43c0e4"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x45a878": [
+   "display_driver_uled_mode_45a568"
+  ],
+  "0x45ac1c": [
+   "audio_system_alert_command_45a8ee"
+  ],
+  "0x475012": [
+   "audio_uart_ring_wear_persist_48eb32"
+  ],
+  "0x554ff0": [
+   "AUDM_appAcquire"
+  ],
+  "0x559d22": [
+   "teleprompt_ui_state_get_5540b2"
+  ],
+  "0x559d2c": [
+   "teleprompt_ui_state_name_5540bc"
+  ],
+  "0x58f3d4": [
+   "teleprompt_controller_post_589b68"
+  ],
+  "0x59077c": [
+   "teleprompt_file_list_update"
+  ]
+ },
+ "calls": {
+  "audio_queue_copy_bytes": "0x439be4"
+ },
+ "data": {
+  "teleprompt_action_ai_sync_58d0d0": "0x7fff01",
+  "teleprompt_action_heartbeat_58d2f4": "0x7fff01",
+  "teleprompt_action_page_data_58d000": "0x7fff01",
+  "teleprompt_action_scroll_sync_58d228": "0x7fff01"
+ },
+ "harness_sha256": "9766ea64a568b170737f67f8776ec4f383ae9914ca69f70075fc6924237fb9a9",
+ "stock_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6"
+}

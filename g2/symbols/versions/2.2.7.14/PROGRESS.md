@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 21:30 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 21:58 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -8,18 +8,23 @@ Last update 2026-12-03 21:30 CST. Tag `v2.2.7.14` is not reached.
 3. The 2.2.6.10 per-file objects are unchanged (`v22714/ident.sh`). The only expected DIFF is the uncommitted g2c_nema_vg_path.c fix; NEW entries are the empty 2.2.7.14-only units.
 
 ## Tracker
-Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root. It counts a function as done when a 2.2.7.14-guarded file cites its new address.
+Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `v2.2.6.10-link` and `v2.2.7.14-link` ELFs).
+- changed: done when a 2.2.7.14-guarded file cites the new address.
+- changed-const: done when a file citing the address or the stock name has every `old->new` pair from the note as `G2_FW_SINCE(2, 2, 7, 14, new, old)`.
+- removed: handled when the symbol is linked in the 2.2.6.10 image but not in the 2.2.7.14 one (or a guarded file cites it).
 
 | Category | Count |
 |---|---|
-| changed-done | 69 |
-| changed-todo | 146 |
-| changed-noC | 39 |
-| removed-handled | 24 |
-| removed-todo | 30 |
-| removed-noC | 23 |
+| changed-done | 72 |
+| changed-todo | 143 |
+| changed-noC | 36 |
+| const-done | 292 |
+| const-todo | 35 |
+| removed-handled | 38 |
+| removed-todo | 29 |
+| removed-noC | 10 |
 
-Added spans: 80 of 110 are uncovered (13,026 bytes).
+Added spans: 78 of 110 are uncovered (12,940 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -48,6 +53,11 @@ Added spans: 80 of 110 are uncovered (13,026 bytes).
   - static check (stock listing): teleprompt.c common_data_handler 0x58f852 (log lines) and ui_event_handler 0x58f99c (exit calls teleprompt_line_cache_deinit 0x591d8c)
   - 2.2.6.10 objects SAME for teleprompt_ui.c, teleprompt_ui_actions.c, teleprompt_data.c, teleprompt.c (21:36 CST)
   - The line cache and line view are now linked into the 2.2.7.14 image, via the exit paths and the ready callback.
+- **Controller / FSM (2.2.7.14 only, 2.2.6.10 objects SAME):**
+  - verified by difft v22714-s: action_page_data 0x5930b0 (line cache; new window test), ai_sync 0x593192 / scroll_sync 0x593300 (events 0x0e/0x0f), heartbeat 0x5933cc
+  - verified by difft v22714-t: action_app_start 0x592a2a (start_line < 10; total_lines checks), action_file_list 0x593008
+  - static check: timer_mgr_process_auto_reflash 0x58ea90 (get_scroll_y_by_offset), prvCommand_teleprompt 0x587a88 (page dump from the line cache)
+- **Page window removed for 2.2.7.14:** the transitional UI fields are gone (sizeof 0x1bc asserted; teleprompt_translate_data.c sizes the array 0x1bc). get_scroll_target_y, window_scroll_max, line_in_window, window_first_page_for, get_scroll_y_by_page_line_id, ai_mode_page_process, scroll_bar_set_value (old), scroll_end_check, page_label_create/set_text, window_labels_refresh, main_page_switch_prev/next and all of teleprompt_page_data.c are now `#if !G2_FW_AT_LEAST(2, 2, 7, 14)`.
 - **Helpers** in build/ws-app-20261122/v22714/ (untracked):
   - `fdiff.py NAME`: old/new diff
   - `resid.py NAMES`: residual diff after relocation normalisation
@@ -56,23 +66,8 @@ Added spans: 80 of 110 are uncovered (13,026 bytes).
   - `mkui.py SPEC`: generic UI difft spec generator; add a CFG entry
   - `ann2.py`, `cl2.py`, `logargs.py`: listings
 
-## Next (teleprompt, in order)
-1. Done: scroll_event_cb 0x55ac28 (v22714-k), scroll_sync_send 0x55ab88 (v22714-l), main_page_create 0x55afd0 (v22714-m), display_main_page 0x55b2b8 (v22714-n), page_data/ai_sync/scroll_sync (v22714-o), get_scroll_y_by_offset/main_input (v22714-p), display_menu_page/update_elapsed_time (v22714-q), fsm_handler/event_name + tables (v22714-r).
-2. **UI rewrites onto the line view:**
-   - Done: UI FSM table (now 0x6c5068, 17 events).
-   - Left: drop the transitional UI struct fields (assert sizeof 0x1bc).
-3. **Removed in 2.2.7.14:**
-   - get_scroll_target_y, window_scroll_max, line_in_window, window_first_page_for, get_scroll_y_by_page_line_id, scroll_end_check, page_label_create/set_text, window_labels_refresh
-   - teleprompt_page_data.c (all of it)
-   Guard them out for 2.2.7.14 once there are no callers.
-4. **Controller and FSM:**
-   - Done (static): Teleprompt_common_data_handler 0x58f852, Teleprompt_ui_event_handler 0x58f99c
-   - teleprompt_action_app_start 0x592a2a
-   - action_file_list 0x593056
-   - action_page_data 0x5930b0 (calls on_page_data)
-   - action_heartbeat 0x5933cc
-   - timer_mgr_process_auto_reflash 0x58ea90
-   - prvCommand_teleprompt 0x587a82
+## Next (teleprompt)
+Teleprompt is done except the changed-const leftovers in the tracker (teleprompt_ui_init/deinit 72->444 etc. are the memset size and log lines; check them).
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
@@ -91,4 +86,6 @@ See `build/vdiff/2.2.7.14/track.out` for the full list.
 
 ## Open notes
 - Rodata and descriptor deltas (for example protobuf descriptors) are not tracked by functions.tsv; they need their own pass.
-- APP_PbTxEncodeFileSelect (234→244) and PageDataRequest (214→228) are classed "moved", but their sizes changed. Check them.
+- APP_PbTxEncodeFileSelect (234→244) and PageDataRequest (214→228): checked, only literal/branch encodings grew (ldr → ldr.w); "moved" is right.
+- functions.tsv corrections (2026-12-03): ai_mode_page_process is removed (0x55a538 is the new get_scroll_y_by_offset, now in added.tsv); common_data_handler starts 0x58f852; action_file_list starts 0x593008 (dropped from added.tsv); action_page_data is 226 bytes; prvCommand_teleprompt is 0x587a88..0x587e10; prvCommand_legalregulatory is not removed (moved to 0x587e10).
+- difft harness: a spec must stub every called function whose old-address suffix is not in addrmap (mkui maps those to data 0x7fff01 and the call locks the CPU at 0xeffffffe), and must not stub memcpy 0x439be4 (use `extra={'calls': {...}}`).

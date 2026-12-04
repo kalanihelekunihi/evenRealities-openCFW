@@ -112,16 +112,11 @@ typedef struct {
     uint8_t pause_hint;         /* +0x1b8 */
     uint8_t flag_45;            /* +0x1b9 queued page step: 0 none, 1 up, 2 down */
     uint8_t reserved_1ba[2];
-    uint32_t sync_mode;         /* transitional, 2.2.6.10 only */
-    uint32_t window_first_page; /* transitional, 2.2.6.10 only */
-    uint32_t current_page;      /* transitional, 2.2.6.10 only */
-    uint32_t current_line;      /* transitional, 2.2.6.10 only */
-    uint32_t switching;         /* transitional, 2.2.6.10 only */
 } g2_teleprompt_ui_t;
+_Static_assert(sizeof(g2_teleprompt_ui_t) == 0x1bc, "stock memset size");
 _Static_assert(offsetof(g2_teleprompt_ui_t, state) == 0x1ac, "state at +0x1ac");
 _Static_assert(offsetof(g2_teleprompt_ui_t, paused) == 0x1b4, "paused at +0x1b4");
 _Static_assert(offsetof(g2_teleprompt_ui_t, flag_45) == 0x1b9, "flag at +0x1b9");
-_Static_assert(offsetof(g2_teleprompt_ui_t, sync_mode) == 0x1bc, "stock part is 0x1bc bytes");
 #else
 typedef struct {
     void *menu_page;            /* +0x00 file-list page */
@@ -272,7 +267,9 @@ static const char clamp_min_short[] = "[teleprompt.ui]Clamped target_y from %d t
 static const char clamp_max[] = "Clamped target_y from %d to max %d"; /* ROM 0x75afc8 */
 static const char clamp_max_short[] = "[teleprompt.ui]Clamped target_y from %d to max %d"; /* ROM 0x72e79c */
 
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char fn_by_page_line[] = "teleprompt_ui_get_scroll_y_by_page_line_id"; /* ROM 0x7448dc */
+#endif
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char fn_by_offset[] = "teleprompt_ui_get_scroll_y_by_offset"; /* 2.2.7.14 ROM 0x756f30 */
 static const char by_offset_null[] = "scroll_obj or line_content is NULL"; /* 2.2.7.14 ROM 0x762d94 */
@@ -281,6 +278,7 @@ static const char by_offset_fmt[] = "scroll_offset=%d, speed=%d, base=%d, max=%d
 static const char by_offset_fmt_short[] =
     "[teleprompt.ui]scroll_offset=%d, speed=%d, base=%d, max=%d, target_y=%d"; /* 2.2.7.14 ROM 0x704c8c */
 #endif
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char fn_ai_page[] = "teleprompt_ui_ai_mode_page_process"; /* ROM 0x75afec */
 static const char label_null[] = "page_label is NULL"; /* ROM 0x783f28 */
 static const char label_null_short[] = "[teleprompt.ui]page_label is NULL"; /* ROM 0x75b010 */
@@ -299,12 +297,15 @@ static const char switching_short[] = "[teleprompt.ui]page switching is in progr
 static const char check_fmt[] = "scroll check: idx=%d page=%d line=%d y=%d"; /* ROM 0x744934 */
 static const char check_fmt_short[] = "[teleprompt.ui]scroll check: idx=%d page=%d line=%d y=%d"; /* ROM 0x7197ec */
 
+#endif
 static const char fn_sync_send[] = "teleprompt_ui_scroll_sync_send"; /* ROM 0x766110 */
 #if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char sync_fmt[] = "scroll sync send: page_id=%d, line_id=%d, mode=%d"; /* ROM 0x72e804 */
 static const char sync_fmt_short[] = "[teleprompt.ui]scroll sync send: page_id=%d, line_id=%d, mode=%d"; /* ROM 0x706904 */
 #endif
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char empty_text[] = ""; /* ROM 0x555748 */
+#endif
 
 static int log_extended_on(void) { return (audio_log_flags() & 2u) != 0u; }
 static int log_compressed_on(void) { return (audio_log_flags() & 1u) || (audio_log_flags() & 4u); }
@@ -537,6 +538,7 @@ int32_t common_ui_get_scroll_y_5546be(void *obj, int32_t offset, int32_t speed, 
     return target;
 }
 
+#if !G2_FW_AT_LEAST(2, 2, 7, 14) /* removed in 2.2.7.14 (page window) */
 /* Line-aligned target y, additionally limited to the document end (last
  * window) or to the last whole screen in page-step mode. */
 int32_t teleprompt_ui_get_scroll_target_y_5548c4(void *obj, int32_t offset, int32_t speed)
@@ -673,6 +675,8 @@ void teleprompt_ui_ai_mode_page_process_554b2c(void *label, uint32_t page)
     }
 }
 
+#endif
+
 /* 2 px wide track (one screen high) with a 20 px white thumb. */
 void *teleprompt_ui_scroll_bar_create_554c68(void *parent)
 {
@@ -697,6 +701,7 @@ void *teleprompt_ui_scroll_bar_create_554c68(void *parent)
     return bar;
 }
 
+#if !G2_FW_AT_LEAST(2, 2, 7, 14) /* removed in 2.2.7.14 (page window) */
 void teleprompt_ui_scroll_bar_set_value_554d58(void *bar, int32_t page, int32_t line)
 {
     const g2_teleprompt_fsm_ctrl_t *ctrl = &g2_teleprompt_fsm_ctrl;
@@ -733,6 +738,7 @@ void teleprompt_ui_scroll_bar_set_value_554d58(void *bar, int32_t page, int32_t 
                                   ctrl->total_lines, visible, scrollable, y, travel);
     audio_uart_page_43f6b8(thumb, LV_ALIGN_TOP_MID, 0, y);
 }
+#endif
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char fn_bar_update[] = "teleprompt_ui_scroll_bar_update"; /* ROM 0x76e02c */
@@ -956,6 +962,7 @@ void teleprompt_ui_input_handler_555178(uint32_t code, const uint8_t *event)
         (void)teleprompt_controller_post_589b68(TP_REQ_EXIT, 0u);
 }
 
+#if !G2_FW_AT_LEAST(2, 2, 7, 14) /* removed in 2.2.7.14 (page window) */
 /* Derives page/line from the content scroll position, updates the scrollbar
  * and, when forced, asks for the previous/next window near its edges. */
 void teleprompt_ui_scroll_container_scroll_end_check_555200(uint8_t force)
@@ -1001,6 +1008,7 @@ void teleprompt_ui_scroll_container_scroll_end_check_555200(uint8_t force)
             (void)teleprompt_controller_post_589b68(TP_REQ_NEXT_WINDOW, packed);
     }
 }
+#endif
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char sync2_fmt[] = "scroll sync send: page_id=%d, line_id=%d"; /* ROM 0x74c6a8 */
@@ -1081,6 +1089,7 @@ void teleprompt_ui_scroll_event_cb_55545c(const void *event)
 }
 #endif
 
+#if !G2_FW_AT_LEAST(2, 2, 7, 14) /* removed in 2.2.7.14 (page window) */
 /* One 280 px page label; read text is shown as a grey selection. */
 void *teleprompt_ui_page_label_create_555486(void *parent)
 {
@@ -1097,3 +1106,4 @@ void *teleprompt_ui_page_label_create_555486(void *parent)
     audio_uart_page_49942e(label, empty_text);
     return label;
 }
+#endif

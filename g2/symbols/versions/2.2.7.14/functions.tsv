@@ -6002,7 +6002,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x005549E6	48			removed		teleprompt_ui_line_in_window	g2/src/apollo-main/ui/a-53-teleprompt-ui/teleprompt_ui.c	Strong	
 0x00554A16	110			removed		teleprompt_ui_window_first_page_for	g2/src/apollo-main/ui/a-53-teleprompt-ui/teleprompt_ui.c	Strong	
 0x00554A84	148			removed		teleprompt_ui_get_scroll_y_by_page_line_id	g2-teleprompt-ui	Strong	
-0x00554B2C	304	0x0055A538	316	changed	0.478	teleprompt_ui_ai_mode_page_process	g2-teleprompt-ui	Strong	
+0x00554B2C	304			removed		teleprompt_ui_ai_mode_page_process	g2-teleprompt-ui	Strong	corrected: no 2.2.7.14 counterpart (log fn string gone); 0x55a538 is the new teleprompt_ui_get_scroll_y_by_offset (added.tsv)
 0x00554C68	192	0x0055A674	192	moved		teleprompt_ui_scroll_bar_create	g2/src/apollo-main/ui/a-53-teleprompt-ui/teleprompt_ui.c	Strong	gap-match
 0x00554D58	310	0x0055A734	264	changed	0.689	teleprompt_ui_scroll_bar_set_value	g2-teleprompt-ui	Strong	
 0x00554E9C	12	0x0055A83C	12	moved		teleprompt_ui_scroll_to_top	g2/src/apollo-main/ui/a-53-teleprompt-ui/teleprompt_ui.c	Strong	gap-match
@@ -6875,8 +6875,8 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x005822E6	148	0x00587926	148	moved		prvCommand_translate	g2-cli-commands	Strong	callgraph 7 ok
 0x0058237A	124	0x005879BA	124	moved		teleprompt_cli_pb_send	g2/src/apollo-main/system/a-59-cli-commands/prvCommand_app.c	Strong	callgraph 6 ok
 0x005823F6	76	0x00587A36	76	moved		teleprompt_cli_send_control	g2/src/apollo-main/system/a-59-cli-commands/prvCommand_app.c	Strong	callgraph 3 ok
-0x00582448	878	0x00587A82	936	changed	0.947	prvCommand_teleprompt	g2-cli-commands	Strong	
-0x005827B6	26			removed		prvCommand_legalregulatory	g2-cli-commands	Strong	
+0x00582448	878	0x00587A88	904	changed	0.947	prvCommand_teleprompt	g2-cli-commands	Strong	corrected start/size (0x587a82 is the previous literal pool; legalregulatory follows at 0x587e10)
+0x005827B6	26	0x00587E10	26	moved		prvCommand_legalregulatory	g2-cli-commands	Strong	corrected: was classed removed; same code at 0x587e10
 0x005827D0	28	0x00587E2A	28	moved		cli_register_app_commands	g2/src/apollo-main/system/a-59-cli-commands/prvCommand_app.c	Strong	gap-match
 0x005828F8	44	0x00587F58	44	moved		terminal_session_status_name	g2/src/apollo-main/system/a-59-cli-commands/terminal_cli.c	Strong	
 0x00582924	30	0x00587F84	30	moved		terminal_style_name	g2/src/apollo-main/system/a-59-cli-commands/terminal_cli.c	Strong	
@@ -7011,7 +7011,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00589CCA	170	0x0058F536	170	changed-const	1.0	teleprompt_heartbeat_check	g2-teleprompt-controller	Strong	consts 178->179
 0x00589D74	322	0x0058F5E0	322	changed-const	1.0	teleprompt_data_recv_handler	g2-teleprompt-controller	Strong	consts 205->206,219->220
 0x00589EB6	304	0x0058F722	304	changed-const	1.0	teleprompt_page_event_handler	g2-teleprompt-controller	Strong	consts 247->248
-0x00589FE6	330	0x0058F8DE	190	changed	0.72	Teleprompt_common_data_handler	g2-teleprompt-controller	Strong	
+0x00589FE6	330	0x0058F852	330	changed-const	1.0	Teleprompt_common_data_handler	g2-teleprompt-controller	Strong	consts 298->299,304->305,311->312; corrected start (was 0x58F8DE, mid-function)
 0x0058A130	476	0x0058F99C	716	changed-const	0.736	Teleprompt_ui_event_handler	g2-teleprompt-controller	Strong	consts 333->334,356->357,364->365
 0x0058A3FC	12	0x0058FC68	12	moved		conversate_bounce_y	g2/src/apollo-main/app/conversate-bounce/conversate_bounce_phase1_58a408.c	Inferred	callgraph 1 ok
 0x0058A408	398	0x0058FC74	398	moved		bounce_anim_phase1_ready_cb	g2-bounce-anim	Strong	callgraph 23 ok
@@ -7070,8 +7070,8 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0058CEB4	14	0x00592F6C	14	moved		teleprompt_action_app_pause	g2/src/apollo-main/app/a-62-teleprompt/teleprompt_fsm.c	Strong	
 0x0058CEC2	80	0x00592F7A	80	changed-const	1.0	teleprompt_action_app_resume	g2-teleprompt-fsm	Strong	consts 239->251
 0x0058CF12	62	0x00592FCA	62	moved		teleprompt_action_app_exit	g2/src/apollo-main/app/a-62-teleprompt/teleprompt_fsm.c	Strong	callgraph 3 ok
-0x0058CF50	176	0x00593056	90	changed	0.66	teleprompt_action_file_list	g2-teleprompt-fsm	Strong	
-0x0058D000	208	0x005930B0	166	changed	0.805	teleprompt_action_page_data	g2-teleprompt-fsm	Strong	
+0x0058CF50	176	0x00593008	168	changed-const	1.0	teleprompt_action_file_list	g2-teleprompt-fsm	Strong	consts 271->283,275->287; corrected start (was 0x593056, mid-function; 0x593008 was listed as added)
+0x0058D000	208	0x005930B0	226	changed	0.805	teleprompt_action_page_data	g2-teleprompt-fsm	Strong	corrected size (ends 0x593192)
 0x0058D0D0	344	0x00593192	366	changed-const	0.956	teleprompt_action_ai_sync	g2-teleprompt-fsm	Strong	consts 16->14,340->356,345->361,351->367,355->371
 0x0058D228	166	0x00593300	204	changed-const	0.874	teleprompt_action_scroll_sync	g2-teleprompt-fsm	Strong	consts 17->15,376->392,380->396
 0x0058D2F4	284	0x005933CC	548	changed-const	0.639	teleprompt_action_heartbeat	g2-teleprompt-fsm	Strong	consts 390->406,396->412,400->416
