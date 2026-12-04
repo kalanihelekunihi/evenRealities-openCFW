@@ -1,0 +1,96 @@
+# 2.2.7.14 port progress
+
+Last update 2026-12-03 20:45 CST. Tag `v2.2.7.14` is not reached.
+
+## Tag criteria
+1. Every changed or added function has C (untestable ones listed).
+2. The 2.2.7.14 build links and boots the same as stock in the sim (`v22714/simcur.sh`).
+3. The 2.2.6.10 per-file objects are unchanged (`v22714/ident.sh`). The only expected DIFF is the uncommitted g2c_nema_vg_path.c fix; NEW entries are the empty 2.2.7.14-only units.
+
+## Tracker
+Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root. It counts a function as done when a 2.2.7.14-guarded file cites its new address.
+
+| Category | Count |
+|---|---|
+| changed-done | 54 |
+| changed-todo | 157 |
+| changed-noC | 43 |
+| removed-handled | 24 |
+| removed-todo | 30 |
+| removed-noC | 23 |
+
+Added spans: 82 of 110 are uncovered (13,312 bytes).
+
+## Done (teleprompt rework)
+- **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
+- **APP_PbTxEncodePageLoadDone** (0x58e472): Inferred, not difft-tested.
+- **Descriptor 0x7845d4**: committed.
+- **teleprompt_line_view.c** (0x59014c–0x590727): difft v22714-e.
+- **UI state layout** (RAM 0x2006fb1c, 0x1bc bytes):
+  - Defined in teleprompt_ui_internal.h and teleprompt_ui.c.
+  - The views in teleprompt_timer_mgr.c and teleprompt_fsm_actions.c follow it.
+  - The size is set in teleprompt_translate_data.c.
+  - TRANSITIONAL: the 2.2.6.10-only fields (sync_mode, window_first_page, current_page, current_line, switching) sit after +0x1bc, so the array is 0x1d0 bytes. Remove them once the page-window functions are ported, then assert sizeof == 0x1bc.
+- **UI functions:**
+  - verified by difft v22714-f: pause_hint_show/hide, action_pause/resume/exit/exit_animated, height_anim_exec_cb
+  - verified by difft v22714-g: state_get, elapsed_time_update (event 0x12→0x10), input_handler
+- **Helpers** in build/ws-app-20261122/v22714/ (untracked):
+  - `fdiff.py NAME`: old/new diff
+  - `resid.py NAMES`: residual diff after relocation normalisation
+  - `reloc.py`: relocation-only classifier. None of the changed rows are relocation-only.
+  - `rammap.py OLDRAM...`: 2.2.6.10→2.2.7.14 RAM addresses
+  - `mkui.py SPEC`: generic UI difft spec generator; add a CFG entry
+  - `ann2.py`, `cl2.py`, `logargs.py`: listings
+
+## Next (teleprompt, in order)
+1. **Offset-only ports, then cite + difft:**
+   - teleprompt_timer_countdown_start 0x58e5d8 and auto_scroll_start 0x58e6a6 (state +0x1ac only)
+   - menu_list_event_cb 0x55adee
+   - collapse_animate 0x55c190
+   - scroll_event_cb 0x55ac28
+   Check each with `resid.py`.
+2. **UI rewrites onto the line view:**
+   - main_page_create 0x55afd0: calls line_cache_init 0x591ba4, set_focus, line_view_create/set_total/rebalance
+   - display_main_page 0x55b2b8
+   - action_page_data 0x55b71c
+   - scroll_bar_set_value 0x55a734 (one arg: top gline)
+   - ai_mode_page_process 0x55a538
+   - main_input 0x55a972
+   - scroll_sync_send 0x55ab88
+   - action_scroll_sync 0x55bbb0
+   - update_elapsed_time 0x55c268
+   - added functions 0x55bac0 and 0x55c162
+   - UI FSM table 0x6a9cf4: page_switch_prev/next and ai_sync were removed
+   Then drop the transitional fields.
+3. **Removed in 2.2.7.14:**
+   - get_scroll_target_y, window_scroll_max, line_in_window, window_first_page_for, get_scroll_y_by_page_line_id, scroll_end_check, page_label_create/set_text, window_labels_refresh
+   - teleprompt_page_data.c (all of it)
+   Guard them out for 2.2.7.14 once there are no callers.
+4. **Controller and FSM:**
+   - Teleprompt_common_data_handler 0x58f8de
+   - Teleprompt_ui_event_handler 0x58f99c (the event codes shifted: elapsed went 0x12→0x10)
+   - teleprompt_action_app_start 0x592a2a
+   - action_file_list 0x593056
+   - action_page_data 0x5930b0 (calls on_page_data)
+   - action_heartbeat 0x5933cc
+   - timer_mgr_process_auto_reflash 0x58ea90
+   - prvCommand_teleprompt 0x587a82
+
+## Next (rest, biggest first)
+- _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
+- navigation_data_handler
+- DRV_IMUSetSensorParameters / DRV_IMUReadData
+- APP_BleServerDiscCback
+- _bleCommProcMsg
+- _Scanf
+- Menu_ui_event_handler
+- _bleSlaveProcMsg
+- even_ai_async_update_data (timer stop removed)
+- npmx_application_configure / initialize_fuel_gauge
+- AppDiscProcAttMsg (record stride 48→68)
+
+See `build/vdiff/2.2.7.14/track.out` for the full list.
+
+## Open notes
+- Rodata and descriptor deltas (for example protobuf descriptors) are not tracked by functions.tsv; they need their own pass.
+- APP_PbTxEncodeFileSelect (234→244) and PageDataRequest (214→228) are classed "moved", but their sizes changed. Check them.

@@ -1084,7 +1084,7 @@ void teleprompt_ui_title_pause_show_556a28(uint8_t show, uint8_t paused)
         audio_uart_page_43ded4(text, LV_OBJ_FLAG_HIDDEN);
 }
 
-/* Stock 0x556ad4: show the pause icon alone as a hint while not paused. */
+/* Stock 0x556ad4 (2.2.7.14 0x55bee8, difft v22714-f): show the pause icon alone as a hint while not paused. */
 void teleprompt_ui_pause_hint_show_556ad4(void)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1094,7 +1094,7 @@ void teleprompt_ui_pause_hint_show_556ad4(void)
     }
 }
 
-/* Stock 0x556b00: drop the hint again (unless paused meanwhile). */
+/* Stock 0x556b00 (2.2.7.14 0x55bf16, difft v22714-f): drop the hint again (unless paused meanwhile). */
 void teleprompt_ui_pause_hint_hide_556b00(void)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1105,7 +1105,7 @@ void teleprompt_ui_pause_hint_hide_556b00(void)
     }
 }
 
-/* Stock 0x556b2c: pause: icon + text, collapse the text area. */
+/* Stock 0x556b2c (2.2.7.14 0x55bf40, difft v22714-f): pause: icon + text, collapse the text area. */
 int32_t teleprompt_ui_action_pause_556b2c(uint8_t state, uint32_t arg)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1119,7 +1119,7 @@ int32_t teleprompt_ui_action_pause_556b2c(uint8_t state, uint32_t arg)
     return 0;
 }
 
-/* Stock 0x556b52: resume: restore indicator and text area. */
+/* Stock 0x556b52 (2.2.7.14 0x55bf6a, difft v22714-f): resume: restore indicator and text area. */
 int32_t teleprompt_ui_action_resume_556b52(uint8_t state, uint32_t arg)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1133,7 +1133,7 @@ int32_t teleprompt_ui_action_resume_556b52(uint8_t state, uint32_t arg)
     return 0;
 }
 
-/* Stock 0x556b78: leave teleprompt. From the menu (state 1) only the master
+/* Stock 0x556b78 (2.2.7.14 0x55bf98, difft v22714-f): leave teleprompt. From the menu (state 1) only the master
  * closes the app; otherwise show "bluetooth disconnected" (reason 1, 5 s) or
  * "teleprompt closed". */
 int32_t teleprompt_ui_action_exit_556b78(uint8_t state, uint32_t reason)
@@ -1158,7 +1158,7 @@ int32_t teleprompt_ui_action_exit_556b78(uint8_t state, uint32_t reason)
     return 0;
 }
 
-/* Stock 0x556bfe: leave with the animated "teleprompt closed" prompt. */
+/* Stock 0x556bfe (2.2.7.14 0x55c028, difft v22714-f): leave with the animated "teleprompt closed" prompt. */
 int32_t teleprompt_ui_action_exit_animated_556bfe(uint8_t state, uint32_t arg)
 {
     (void)state;
@@ -1318,7 +1318,7 @@ int32_t teleprompt_ui_action_main_page_switch_next_556ed4(uint8_t state, uint32_
     return 0;
 }
 
-/* Stock 0x557104 (teleprompt_ui_height_anim_exec_cb): text area and scroll
+/* Stock 0x557104 (teleprompt_ui_height_anim_exec_cb; 2.2.7.14 0x55c0e0, difft v22714-f): text area and scroll
  * bar take the animated height, the title bar rides on top of them. */
 void teleprompt_ui_height_anim_exec_cb_557104(void *obj, int32_t height)
 {

@@ -307,6 +307,7 @@ void lv_obj_set_style_pad_all_554080(void *obj, int32_t value, uint32_t selector
     lv_obj_set_style_pad_bottom(obj, value, selector);
 }
 
+/* 2.2.7.14 0x559d22 (difft v22714-g). */
 uint8_t teleprompt_ui_state_get_5540b2(void)
 {
     return g2_teleprompt_ui_window.state;
@@ -452,7 +453,7 @@ void teleprompt_ui_deinit_55462e(void)
         (void)compress_log_output(0x0c000000u, deinit_done_short, deinit_done_short);
 }
 
-/* Master eye: reports elapsed reading time (s) whenever it changes. */
+/* Master eye: reports elapsed reading time (s) whenever it changes (2.2.7.14 0x55a2fc, difft v22714-g). */
 void teleprompt_ui_elapsed_time_update_55468c(void)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -827,7 +828,7 @@ void teleprompt_ui_main_input_554fae(uint32_t code, const uint8_t *event)
     }
 }
 
-/* Input entry point; only the master eye handles input. */
+/* Input entry point; only the master eye handles input (2.2.7.14 0x55ab2c, difft v22714-g). */
 void teleprompt_ui_input_handler_555178(uint32_t code, const uint8_t *event)
 {
     uint32_t scratch[2];
