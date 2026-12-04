@@ -39,4 +39,15 @@ void ring_persist_flush_request(void) {
     if(busy==0u)
         audio_uart_ring_persist_notify_47dd92();
 }
+
+extern int32_t audio_tracepoint_pull_ready_48eb90(void); /* 2.2.7.14 0x4750ba */
+
+/* 2.2.7.14 0x4751c8 (new): one-word record under key 0xffffff83 (literal 0x4752e4)
+ * marking an imminent power-off (1 = empty battery, 2 = ship-mode request), then
+ * a pull so it reaches the host before the rail drops. No init check, as stock. */
+void ring_persist_poweroff_mark_4751c8(uint32_t reason) {
+    uint32_t word=reason;
+    audio_uart_ring_persist_submit_48ea66(0xffffff83u,1u,&word);
+    (void)audio_tracepoint_pull_ready_48eb90();
+}
 #endif

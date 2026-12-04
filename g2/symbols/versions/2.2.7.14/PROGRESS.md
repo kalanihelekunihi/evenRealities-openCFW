@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:09 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:17 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 193 |
-| changed-todo | 41 |
-| changed-noC | 18 |
+| changed-done | 198 |
+| changed-todo | 39 |
+| changed-noC | 15 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 39 |
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 54 of 102 are uncovered (10,542 bytes).
+Added spans: 53 of 102 are uncovered (10,336 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -158,6 +158,21 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - DEV_CheckBoxOtaTimeout 0x4cafb6: line 0x1b8 -> 0x1e1 and tracepoint 0x805 {2, 0, elapsed seconds} (template ROM 0x792d24).
 - _thread_exit comment cites its functions.tsv row 0x48ffbc (real start 0x48ff7a).
 - 2.2.6.10 objects SAME.
+
+### 2026-12-04 00:17 CST: charger session traces
+
+- charger_common.c: new `chg_case_bits_4aebd8`, `chg_trace_session_start_4aebf8` (0x206) and
+  `chg_trace_session_end_4aec52` (0x207) with session id/active globals (stock RAM 0x20074bd4 /
+  0x20075844). CHG_OnBatteryLevelChanged (0x4af32a) opens/closes a session on an accepted
+  charging change. _CHG_HandleInitSync (0x4aecc2) traces the startup-sync timeout as 0x105
+  {3,0,0,0,0,retries}; lines 0x44/0x4f/0x5d/0x118 -> 0x81/0x8c/0x9c/0x15e.
+- CHG_InitBatterySync (0x4aee32): clears the session state; lines 0x68/0x6d -> 0xa7/0xac.
+- device_mgr.c: empty-battery poll (0x4cb04a) traces the first empty poll (0x105 {2,0,0,mV,soc,0}),
+  ends the session (reason 2) and marks the power-off; ship-mode request (0x4cac30) ends the
+  session (reason 4) and marks the power-off.
+- display_ring_wear_persist.c: new `ring_persist_poweroff_mark_4751c8` (key 0xffffff83, then pull).
+- 2.2.6.10 objects SAME. Still open in this area: added 0x4ae490 (box-detect triple-state
+  change notify) and 0x4af8a8 (once-per-bit trace).
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

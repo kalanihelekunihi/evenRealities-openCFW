@@ -150,6 +150,64 @@ static const char requesting_short[] = "[charger_common]Requesting battery info 
             (void)compress_log_output((mask), (short_text), (short_text), __VA_ARGS__);            \
     } while (0)
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+extern uint8_t box_detect_local_case_status_4ac75a(void); /* 2.2.7.14 0x4ae51e */
+extern uint32_t audio_uart_case_status(void);              /* box_detect_peer_in_case_or_lid, 2.2.7.14 0x4ae8ac */
+
+/* Charge-session trace state (2.2.7.14 only). Both cleared by CHG_InitBatterySync. */
+uint32_t chg_trace_session_id;    /* RAM 0x20074bd4, never 0 once a session started */
+uint8_t chg_trace_session_active; /* RAM 0x20075844 */
+
+/* 2.2.7.14 0x4aebd8 (new): bit0 this temple in the case, bit1 the peer in the case or lid open. */
+static uint32_t chg_case_bits_4aebd8(void) {
+    uint32_t bits = 0u;
+    if (box_detect_local_case_status_4ac75a() != 0u)
+        bits |= 1u;
+    if (audio_uart_case_status() != 0u)
+        bits |= 2u;
+    return bits;
+}
+
+/* 2.2.7.14 0x4aebf8 (new): charging started. Opens a session (id skips 0) and
+ * emits tracepoint 0x206 {id, soc, mV, mA, temperature, CHG_STAT, case bits}. */
+void chg_trace_session_start_4aebf8(void) {
+    uint32_t p[7];
+    if (chg_trace_session_active != 0u)
+        return;
+    chg_trace_session_id++;
+    if (chg_trace_session_id == 0u)
+        chg_trace_session_id = 1u;
+    chg_trace_session_active = 1u;
+    p[0] = chg_trace_session_id;
+    p[1] = (uint32_t)g2_charger_telemetry.soc;
+    p[2] = (uint32_t)g2_charger_telemetry.voltage_mv;
+    p[3] = (uint32_t)g2_charger_telemetry.current_ma;
+    p[4] = (uint32_t)g2_charger_telemetry.temperature;
+    p[5] = g2_charger_telemetry.charge_status;
+    p[6] = chg_case_bits_4aebd8();
+    audio_uart_ring_wear_persist_48eb32(0x206u, 7u, p);
+}
+
+/* 2.2.7.14 0x4aec52 (new): closes an open session with tracepoint 0x207; word 5
+ * is CHG_STAT low byte | reason << 8 (1 charging stopped, 2 empty battery,
+ * 4 ship mode). */
+void chg_trace_session_end_4aec52(uint8_t reason) {
+    uint32_t p[7];
+    if (chg_trace_session_active == 0u)
+        return;
+    p[0] = chg_trace_session_id;
+    p[1] = (uint32_t)g2_charger_telemetry.soc;
+    p[2] = (uint32_t)g2_charger_telemetry.voltage_mv;
+    p[3] = (uint32_t)g2_charger_telemetry.current_ma;
+    p[4] = (uint32_t)g2_charger_telemetry.temperature;
+    p[5] = (g2_charger_telemetry.charge_status & 0xffu) | ((uint32_t)reason << 8);
+    p[6] = chg_case_bits_4aebd8();
+    audio_uart_ring_wear_persist_48eb32(0x207u, 7u, p);
+    chg_trace_session_active = 0u;
+}
+#endif
+
 bool charger_soc_is_valid(uint32_t soc) {
     return soc < 101u;
 }
@@ -159,20 +217,28 @@ bool charger_aggregate_soc_is_valid(void) {
 }
 
 /* Startup retry step, run from CHG_OnBatteryLevelChanged when nothing changed.
- * Returns 1 when a resend is due now. */
+ * Returns 1 when a resend is due now. 2.2.7.14 0x4aecc2 also traces a timeout
+ * (0x105 {3, 0, 0, 0, 0, retries}, template ROM 0x77daac). */
 uint32_t _CHG_HandleInitSync(void) {
     if (INIT_PENDING == 0u)
         return 0u;
     if (charger_aggregate_soc_is_valid()) {
         INIT_PENDING = 0u;
-        LOG(3u, 0x44u, 0x0c000000u, fn_init_sync, sync_done_stop, sync_done_stop_short);
+        LOG(3u, G2_FW_SINCE(2, 2, 7, 14, 0x81u, 0x44u), 0x0c000000u, fn_init_sync, sync_done_stop, sync_done_stop_short);
         return 0u;
     }
     if (POLL_COUNT != 0xffffu)
         POLL_COUNT = (uint16_t)(POLL_COUNT + 1u);
     if (POLL_COUNT >= INIT_SYNC_MAX_POLLS) {
         INIT_PENDING = 0u;
-        LOG(2u, 0x4fu, 0x08000000u, fn_init_sync, sync_timeout, sync_timeout_short);
+        LOG(2u, G2_FW_SINCE(2, 2, 7, 14, 0x8cu, 0x4fu), 0x08000000u, fn_init_sync, sync_timeout, sync_timeout_short);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        {
+            uint32_t p[6] = {3u, 0u, 0u, 0u, 0u, 0u};
+            p[5] = RETRY_COUNT;
+            audio_uart_ring_wear_persist_48eb32(0x105u, 6u, p);
+        }
+#endif
         return 0u;
     }
     if (RETRY_COUNT >= INIT_SYNC_MAX_RETRIES)
@@ -181,7 +247,7 @@ uint32_t _CHG_HandleInitSync(void) {
         return 0u;
     RETRY_COUNT = (uint8_t)(RETRY_COUNT + 1u);
     NEXT_RETRY_POLL = (uint16_t)(POLL_COUNT + INIT_SYNC_RETRY_INTERVAL);
-    LOGF(3u, 0x5du, 0x0cc00000u, fn_init_sync, sync_retry, sync_retry_short,
+    LOGF(3u, G2_FW_SINCE(2, 2, 7, 14, 0x9cu, 0x5du), 0x0cc00000u, fn_init_sync, sync_retry, sync_retry_short,
          RETRY_COUNT, INIT_SYNC_MAX_RETRIES, INIT_SYNC_RETRY_INTERVAL);
     return 1u;
 }
@@ -282,13 +348,19 @@ void CHG_OnBatteryLevelChanged(void) {
             DEBOUNCE = 0u;
             local->is_charging = info.is_charging;
             charging_changed = true;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+            if (info.is_charging != 0) /* 2.2.7.14 0x4af32a */
+                chg_trace_session_start_4aebf8();
+            else
+                chg_trace_session_end_4aec52(1u);
+#endif
         }
     } else {
         DEBOUNCE = 0u;
     }
     if (!(soc_changed || charging_changed) && _CHG_HandleInitSync() != 1u)
         return;
-    LOGF(4u, 0x118u, 0x10400000u, fn_level_changed, level_changed, level_changed_short, role);
+    LOGF(4u, G2_FW_SINCE(2, 2, 7, 14, 0x15eu, 0x118u), 0x10400000u, fn_level_changed, level_changed, level_changed_short, role);
     if (role == ROLE_PRIMARY)
         CHG_SendBatteryInfoToPeer(G2_BAT_SYNC_NOTIFY);
     else

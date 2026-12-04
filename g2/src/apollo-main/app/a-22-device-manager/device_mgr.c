@@ -145,6 +145,8 @@ extern uint32_t audio_uart_case_status(void);              /* 2.2.7.14 0x4ae8ac 
 extern void npmx_i2c_error_window_flush_515cc2(void);      /* 2.2.7.14 0x515cc2 */
 extern void box_uart_error_window_flush_53f896(void);      /* 2.2.7.14 0x53f896 */
 extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+extern void chg_trace_session_end_4aec52(uint8_t reason);  /* 2.2.7.14 0x4aec52 */
+extern void ring_persist_poweroff_mark_4751c8(uint32_t reason); /* 2.2.7.14 0x4751c8 */
 static uint8_t dev_batinfo_trace_discharging; /* 2.2.7.14 RAM 0x2007585d */
 static uint32_t dev_batinfo_trace_ticks;      /* 2.2.7.14 RAM 0x20074d24 */
 #endif
@@ -319,8 +321,13 @@ void device_mgr_fn_004c6638(const g2_dev_msg_t *msg)
     if (g2_dev_shipmode_ticks >= 6u) {
         g2_dev_shipmode_pending = 0u;
         g2_dev_shipmode_ticks = 0u;
-        if (*board == BOARD_CHARGER_NPM1300)
+        if (*board == BOARD_CHARGER_NPM1300) {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+            chg_trace_session_end_4aec52(4u); /* 2.2.7.14 0x4cac30 */
+            ring_persist_poweroff_mark_4751c8(2u);
+#endif
             (void)npmx_enter_ship_mode_512a70();
+        }
     }
 }
 
@@ -470,13 +477,34 @@ void device_mgr_fn_004c691c(void)
     g2_dev_box_ota_start_s = 0u;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static uint8_t g2_dev_empty_traced; /* RAM 0x2007585e */
+#endif
+
 /* Empty battery while not charging: stop the master display apps, then enter
- * nPM1300 ship mode. */
+ * nPM1300 ship mode. 2.2.7.14 0x4cb04a traces the first empty poll
+ * (0x105 {2, 0, 0, mV, soc, 0}, template ROM 0x77e9c4), closes the charge
+ * session (reason 2) and marks the power-off before ship mode. */
 void device_mgr_fn_004c6990(void)
 {
     const uint8_t *board = audio_ble_hci_radio_mode_state_50938e(0u);
-    if (g2_charger_telemetry.soc >= 1 || g2_charger_telemetry.current_ma < 0)
+    if (g2_charger_telemetry.soc >= 1 || g2_charger_telemetry.current_ma < 0) {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        g2_dev_empty_traced = 0u;
+#endif
         return;
+    }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    uint8_t first = g2_dev_empty_traced == 0u ? 1u : 0u;
+    if (first != 0u) {
+        uint32_t p[6] = {2u, 0u, 0u, 0u, 0u, 0u};
+        g2_dev_empty_traced = 1u;
+        p[3] = (uint32_t)g2_charger_telemetry.voltage_mv;
+        p[4] = (uint32_t)g2_charger_telemetry.soc;
+        audio_uart_ring_wear_persist_48eb32(0x105u, 6u, p);
+        chg_trace_session_end_4aec52(2u);
+    }
+#endif
     if (audio_log_wake_allowed() == 1u) {
         if (display_background_app_running_44349c() == 1u) {
             audio_uart_master_display_stop(0u, NULL, 0u, 0u);
@@ -487,8 +515,13 @@ void device_mgr_fn_004c6990(void)
             (void)osDelay(500u);
         }
     }
-    if (*board == BOARD_CHARGER_NPM1300)
+    if (*board == BOARD_CHARGER_NPM1300) {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        if (first != 0u)
+            ring_persist_poweroff_mark_4751c8(1u);
+#endif
         (void)npmx_enter_ship_mode_512a70();
+    }
 }
 
 /* Battery-full debounce: five consecutive seconds above the threshold
