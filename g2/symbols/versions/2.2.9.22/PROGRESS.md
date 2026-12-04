@@ -1268,3 +1268,19 @@ Still unwired before the sim (do not tag):
   ("[bt.recov][RECOV] begin/secondary/done ...", src cmd_timeout / spi_err / hw_err / manual / radio_boot), in the
   relocated ble_diag unit 0x4cba08.. (inc32 0x4cba46, role_of 0x4cba56; role counters RAM 0x20075264 now 28 bytes per
   role). That unit is a separate stage (D1), needed by W1 too: the stall tick calls 0x4ccc38(2) (role counter +20).
+
+### 2026-12-04 16:56 CST — W1a ring stall watchdog, STILL PARTIAL (build cf)
+- app_ble_central_events.c (922): WSF timer 0x20075f14 (event 0xc4, handler from ctx +0x56), cells last-rx tick
+  0x2007652c, stalled-since 0x20076530, miss rounds 0x20076534, armed 0x20077308, stalled 0x20077309.
+  _ringStallArmOnBleTask 0x4ad4f8 (needs ctx conn and link state CONNECTED, else level 3 line 657 "arm skipped (stale)";
+  re-arm refreshes the rx tick; first arm: 10 s timer + line 681 "armed (thresh=45000 check=10000)"),
+  _ringStallDisarm 0x4ade0e (line 932), _ringStallOnRx 0x4ade8c (status 0x71 ignored; recovery line 950 + flush kick),
+  _ringStallTick 0x4adf28 (age >= 45 s: miss++, first one logs level 2 line 975 + flush kick; re-starts the timer).
+- Wired: _masterProcMsg cases 0xc4 -> tick, 0xc5 -> arm (stock 0x4af688/0x4af68e); master_gatt_value_rsp calls
+  _ringStallOnRx(status) first (0x4af3c2); DM_CONN_CLOSE_IND disarms after the throttle reset (0x4aff0c);
+  APP_MasterPublishRingLinkReady posts 0xc5 after the link event (0x4b2ea6).
+- Link checked: timer +10 = 0xc4, +12 = handler id, 45000/10000, lines, tail calls from _masterProcMsg.
+- Open (why PARTIAL): the stall tick also bumps the 922 bt-diag role counter (0x4ccc38(2), role struct RAM
+  0x20075264, 28 B) before the kick; that needs D1 (922 tp_bt_diag unit 0x4cba08..). master_gatt_value_rsp's other
+  922 additions (0x4c846e, 0x4c831e/0x4c842e GATT rx tracepoints, 0x4cccb8 diag) are D1 too.
+- Bar (cf): ident-cf SAME 22; sim cf DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).

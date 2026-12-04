@@ -17,6 +17,9 @@ extern void audio_ble_ring_policy_notify_success_49f646(void);
 extern void audio_ble_master_emit_ring_event(uint8_t); /* selected 0x4ac16c */
 extern const char *audio_ble_ring_link_state_name(uint8_t); /* selected 0x49f828 */
 extern uint32_t audio_log_flags(void);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void ble_master_post_evt_c5_4ad4d0(void); /* 2.2.9.22 0x4ad4d0: arm the stall watchdog */
+#endif
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 static const char module[]="ble.master";
@@ -59,6 +62,9 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     if(audio_uart_ring_active()!=0u)
         audio_ble_ring_policy_notify_success_49f646();
     audio_ble_central_emit_ring_link_event_4a153c(3u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    ble_master_post_evt_c5_4ad4d0(); /* 0x4b2ea6 */
+#endif
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 3375u, G2_FW_SINCE(2, 2, 7, 14, 0x5d6u, 0x531u)),published);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)

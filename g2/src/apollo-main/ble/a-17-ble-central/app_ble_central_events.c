@@ -233,4 +233,93 @@ void ble_master_post_evt_c5_4ad4d0(void) {
     msg[2]=0xc5u;
     WsfMsgSend(audio_ble_master_context->handler_id,msg);
 }
+
+/* 2.2.9.22 ring link stall watchdog (app_ble_central.c _ringStall*): armed on the BLE task once the
+ * link is published (event 0xc5), a 10 s WSF timer (event 0xc4) checks the age of the last GATT
+ * response/notification; 45 s without one marks the link stalled until the next one arrives. */
+#define RING_STALL_THRESH_MS 45000u
+#define RING_STALL_CHECK_MS  10000u
+#define RING_STALL_TIMER_EVT 0xc4u
+extern uint32_t osKernelGetTickCount(void);            /* 2.2.9.22 0x442880 */
+extern void WsfTimerStartMs(void *timer, uint32_t ms); /* 2.2.9.22 0x4d05e8 */
+extern void WsfTimerStop(void *timer);                 /* 2.2.9.22 0x4d05f6 */
+extern uint32_t compress_log_flush_kick_43d2ca(void);  /* 2.2.9.22 0x43d2ca */
+
+uint8_t g2_ring_stall_timer[16] __attribute__((aligned(4))); /* RAM 0x20075f14 wsfTimer_t */
+uint32_t g2_ring_stall_last_rx_tick;                     /* RAM 0x2007652c */
+uint32_t g2_ring_stall_since_tick;                       /* RAM 0x20076530 */
+uint32_t g2_ring_stall_miss_rounds;                      /* RAM 0x20076534 */
+uint8_t g2_ring_stall_armed;                             /* RAM 0x20077308 */
+uint8_t g2_ring_stall_stalled;                           /* RAM 0x20077309 */
+
+static const char fn_stall_arm[] = "_ringStallArmOnBleTask"; /* ROM 0x79d658 */
+static const char fn_stall_disarm[] = "_ringStallDisarm";    /* ROM 0x7a6d70 */
+static const char fn_stall_rx[] = "_ringStallOnRx";          /* ROM 0x7ae594 */
+static const char fn_stall_tick[] = "_ringStallTick";        /* ROM 0x7ae5a4 */
+
+/* 0x4AD4F8 (event 0xc5): arm only for a live CONNECTED link; re-arming just refreshes the rx tick. */
+void _ringStallArmOnBleTask(void) {
+    uint32_t now=osKernelGetTickCount();
+    if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id==0u || audio_ble_ring_link_state!=2u) {
+        MASTER_LOG(3u, fn_stall_arm, 657u, 0x0c400000u, "[STALL] arm skipped (stale): state=%s",
+                   _ringLinkStateName(audio_ble_ring_link_state));
+        return;
+    }
+    g2_ring_stall_timer[12]=audio_ble_master_context->handler_id;
+    g2_ring_stall_timer[10]=RING_STALL_TIMER_EVT;
+    if(g2_ring_stall_armed!=0u) {
+        g2_ring_stall_last_rx_tick=now;
+        return;
+    }
+    g2_ring_stall_last_rx_tick=now;
+    g2_ring_stall_stalled=0u;
+    g2_ring_stall_since_tick=0u;
+    g2_ring_stall_miss_rounds=0u;
+    g2_ring_stall_armed=1u;
+    WsfTimerStartMs(g2_ring_stall_timer,RING_STALL_CHECK_MS);
+    MASTER_LOG(3u, fn_stall_arm, 681u, 0x0c800000u, "[STALL] armed (thresh=%ums check=%ums)",
+               RING_STALL_THRESH_MS, RING_STALL_CHECK_MS);
+}
+
+/* 0x4ADE0E: stop the watchdog when the master link closes. */
+void _ringStallDisarm(void) {
+    if(g2_ring_stall_armed==0u) return;
+    WsfTimerStop(g2_ring_stall_timer);
+    g2_ring_stall_armed=0u;
+    g2_ring_stall_stalled=0u;
+    g2_ring_stall_miss_rounds=0u;
+    MASTER_LOG(3u, fn_stall_disarm, 932u, 0x0c000000u, "[STALL] disarmed");
+}
+
+/* 0x4ADE8C: a GATT read response / notification / indication arrived (status 0x71 does not count). */
+void _ringStallOnRx(uint8_t status) {
+    if(g2_ring_stall_armed==0u || status==0x71u) return;
+    g2_ring_stall_last_rx_tick=osKernelGetTickCount();
+    if(g2_ring_stall_stalled==0u) return;
+    uint32_t stalled_ms=g2_ring_stall_last_rx_tick-g2_ring_stall_since_tick;
+    g2_ring_stall_stalled=0u;
+    g2_ring_stall_miss_rounds=0u;
+    MASTER_LOG(3u, fn_stall_rx, 950u, 0x0c400000u, "[STALL] recovered after %ums", stalled_ms);
+    (void)compress_log_flush_kick_43d2ca();
+}
+
+/* 0x4ADF28 (timer event 0xc4): every check past the threshold counts a miss round; the first one
+ * marks the stall. TODO(D1): stock also counts the stall in the 922 bt diag role counters
+ * (0x4ccc38(2)) right before the flush kick; that unit is not ported yet. */
+void _ringStallTick(void) {
+    if(g2_ring_stall_armed==0u) return;
+    uint32_t now=osKernelGetTickCount();
+    uint32_t age=now-g2_ring_stall_last_rx_tick;
+    if(age>=RING_STALL_THRESH_MS) {
+        g2_ring_stall_miss_rounds++;
+        if(g2_ring_stall_stalled==0u) {
+            g2_ring_stall_stalled=1u;
+            g2_ring_stall_since_tick=now;
+            MASTER_LOG(2u, fn_stall_tick, 975u, 0x08800000u,
+                       "[STALL] link stalled: last_rx_age_s=%u miss_rounds=%u", age/1000u, g2_ring_stall_miss_rounds);
+            (void)compress_log_flush_kick_43d2ca();
+        }
+    }
+    WsfTimerStartMs(g2_ring_stall_timer,RING_STALL_CHECK_MS);
+}
 #endif

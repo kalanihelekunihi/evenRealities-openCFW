@@ -118,7 +118,8 @@ enum {
     EVEN_MASTER_CONNECT_EVT = 0xae, EVEN_MASTER_DISCONNECT_EVT = 0xaf,
     EVEN_MASTER_CONNECT_CANCEL_EVT = 0xb0, EVEN_MASTER_UNPAIR_DEV_EVT = 0xb1,
     EVEN_MASTER_SCAN_EVT = 0xb2, EVEN_MASTER_READ_RSSI_EVT = 0xb3,
-    EVEN_MASTER_SET_PHY_EVT = 0xb4
+    EVEN_MASTER_SET_PHY_EVT = 0xb4,
+    EVEN_MASTER_RING_STALL_TICK_EVT = 0xc4, EVEN_MASTER_RING_STALL_ARM_EVT = 0xc5 /* 2.2.9.22 */
 };
 enum { DM_ROLE_MASTER = 0u };
 enum { HCI_ERR_CONN_TIMEOUT = 0x08u, HCI_ERR_CONN_FAIL = 0x3eu };
@@ -172,6 +173,10 @@ extern uint32_t PB_TxEncodeNotifyRingConnectInfo(uint32_t reason);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern void RING_ConnectPolicyResetRingConnectInfoThrottle(uint8_t quiet); /* 2.2.9.22 0x4aceb6 */
 extern uint8_t ble_storm_active_4ad1ee(void);                             /* 2.2.9.22 0x4ad1ee */
+extern void _ringStallArmOnBleTask(void);                                  /* 2.2.9.22 0x4ad4f8 */
+extern void _ringStallDisarm(void);                                        /* 2.2.9.22 0x4ade0e */
+extern void _ringStallOnRx(uint8_t status);                                /* 2.2.9.22 0x4ade8c */
+extern void _ringStallTick(void);                                          /* 2.2.9.22 0x4adf28 */
 #else
 extern void RING_ConnectPolicyResetRingConnectInfoThrottle(void);
 #endif
@@ -282,6 +287,9 @@ void dmDiscCancel(const g2_master_msg_t *msg)
  * logged as a GATT error, a good one goes to the GATT client cache. */
 void master_gatt_value_rsp(const g2_master_msg_t *msg)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    _ringStallOnRx(msg->hdr.status); /* 922 0x4af3c2 */
+#endif
     if (msg->hdr.status != 0u)
         ble_diag_gatt_error(2u, msg->hdr.status, msg->hdr.event, msg->att.handle,
                             audio_ble_master_mode_slot->mtu);
@@ -335,6 +343,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
 #endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     RING_ConnectPolicyResetRingConnectInfoThrottle(ble_storm_active_4ad1ee()); /* 0x4afef0..0x4afef6 */
+    _ringStallDisarm(); /* 0x4aff0c */
 #else
     RING_ConnectPolicyResetRingConnectInfoThrottle();
 #endif
@@ -688,6 +697,14 @@ void _masterProcMsg(const g2_master_msg_t *msg)
 #endif
         break;
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case EVEN_MASTER_RING_STALL_TICK_EVT: /* 922 0x4af688 -> 0x4b06b8 */
+        _ringStallTick();
+        break;
+    case EVEN_MASTER_RING_STALL_ARM_EVT:  /* 922 0x4af68e -> 0x4b06a0 */
+        _ringStallArmOnBleTask();
+        break;
+#endif
     case EVEN_MASTER_SET_PHY_EVT:
         if (audio_ble_master_context->conn_id == 0u ||
             DmConnRole(audio_ble_master_context->conn_id) != DM_ROLE_MASTER)
