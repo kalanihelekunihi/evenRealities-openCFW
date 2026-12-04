@@ -741,3 +741,10 @@ Still unwired before the sim (do not tag):
   - _fileCmdParse grew from 4830 to 6356 bytes and needs a full ndiff port.
   - Until then the predicate is always 0 on 922, so SetSlowMode never drops.
 - difft cp1 200-case batch: op2 EQUIVALENT 200/200. Its 14 min run was Renode slow to quit after END_PC (harness RENODE_RC=-9) while builds/ident ran alongside, not a firmware hang.
+
+## 10:27 CST: stage 3b: semantic_OtaFrameDispatch 0x44a738 (922), STILL PARTIAL
+
+- ota_service_export.c, 922 only: control and raw frames (0xc0/0xc1) store osKernelGetTickCount() in ota_last_frame_tick_922 (RAM 0x20076b78). After _fileRawDataParse, if file_size (+0x58) != 0 and sent_total (+0x64) >= file_size, call ota_rx_arm_44639c. The object matches stock (c0/c1 tick store; 0x58/0x64 compare; arm call).
+- Build rc=0 on all four versions; ident 22 DIFF, the same list as before.
+- Sim `am`: the match half finished RC=0; the paired half was still running at 10:27.
+- difft cp1 200-case batch: op3 (_firstConnectCycleFinish 0x47a528) produced NO results. Renode never reached END_PC and was killed at about 14.5 min (rc=3). This is the likely source of the original 900 s cp1 hang. op3 passed 20/20 before, so one of the 200 random cases probably loops on one side. Next: split op3 by case range to find the case. ops 4..7 are running.

@@ -307,13 +307,26 @@ void _exportFileParse(uint8_t cid, const uint8_t *data, uint32_t len)
 
 /* Transport entry for 0xC0..0xC3 frames; payload byte 0 is the sub-command
  * except for raw data. Always returns 0. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+uint32_t ota_last_frame_tick_922;        /* RAM 0x20076b78 */
+extern void ota_rx_arm_44639c(void);     /* 0x44639c */
+#endif
 uint32_t semantic_OtaFrameDispatch(uint8_t command, const uint8_t *data, uint16_t len)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x44a738: stamp every control/raw frame; arm once the last raw block is in. */
+    if (command == OTA_CMD_CONTROL || command == OTA_CMD_RAW_DATA)
+        ota_last_frame_tick_922 = osKernelGetTickCount();
+#endif
     if (command == OTA_CMD_CONTROL)
         _fileCmdParse(data[0], data + 1, (uint32_t)len - 1u);
-    else if (command == OTA_CMD_RAW_DATA)
+    else if (command == OTA_CMD_RAW_DATA) {
         _fileRawDataParse(data, len);
-    else if (command == OTA_CMD_EXPORT || command == OTA_CMD_EXPORT_DATA)
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (g2_ota_transfer.file_size != 0u && g2_ota_transfer.sent_total >= g2_ota_transfer.file_size)
+            ota_rx_arm_44639c();
+#endif
+    } else if (command == OTA_CMD_EXPORT || command == OTA_CMD_EXPORT_DATA)
         _exportFileParse(data[0], data + 1, (uint32_t)len - 1u);
     return 0u;
 }
