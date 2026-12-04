@@ -848,3 +848,19 @@ Still unwired before the sim (do not tag):
   UX_LocalSystemStatusSyncHandler case-1 rewrite. Then build, ident and sim.
 - UX_LocalSystemStatusSyncHandler ndiff (8.4 0x47f194..0x47fa4c vs 922 0x47e440..0x47edda): 44 hunks, saved in
   build/ws-app-20261122/v22922/tp/uxsync_ndiff.txt (mostly line-number replaces; the case-1 block 0x47e570..0x47e710 is the real change).
+
+## 11:15 CST: self/peer OTA flag + peer OTA fuse WIRED (2.2.9.22)
+- display_ble_ota_status.c (922 block): self 0x20077408 / peer 0x20077407 cells, getters 0x47ee84/0x47ee8a,
+  UX_SetSelfOtaStatusLocal 0x47dcb4 (line 72), peer set 0x47dd2c (gen++, set tick, 1 h fuse push
+  (cb, gen, 3600000)), peer take 0x47dd64, _peerOtaFuseCb 0x47dda8 (line 128, trace 0x70505 {0,min}),
+  UX_ClearPeerSystemOTAStatus 0x47de6c (line 140, "?" default, trace 0x70505 {1,min}). Old packed-bit getters under #else.
+- _RPC_SystemOtaStatusSync 0x446C84: line 1003; BLE path calls UX_SetSelfOtaStatusLocal(status) before the peer packet.
+- UX_LocalSystemStatusSyncHandler 0x47E440: all 17 log lines gated (341..540); case 1: new line-351 level-3
+  "OTA status msg: from %s = %d (self=%d peer=%d)" (compact 0x0d000000) replaces the line-87 plain log (strings
+  gated out); self branch no longer touches the packed byte; peer 1 -> peer set + restart, else peer take(NULL).
+- system_monitor_common_data_handler 0x59BE20: len >= 6 check, lines 59/69/72/77/92, UX_ClearPeerSystemOTAStatus("peer-reboot") at the end.
+- NOT ported (ring features, separate units): handler ids 7/8/9 (7 len>=18 -> APP_RingConnResultOnRelay 0x47e176,
+  8 len>=14 -> APP_MasterSwitchOnOldLegDisc 0x4b3108(u16 +6, +8), 9 len>=14 and role 1 -> APP_MasterOnPeerRingUnpairReq
+  0x4b1c7c(+6, +12 != 0)); system_monitor's APP_RingConnResultResetRxSeq 0x47e110 call after the reboot log.
+- Checked in the link: new lines, callees, 0x36ee80 / 0xea60 constants, compact masks. Builds rc=0 (all four),
+  ident2 22 DIFF (same list as bd), sim ao: DFU_SAME, HCI 924, adv 1, display 2, faults 0.

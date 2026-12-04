@@ -61,6 +61,12 @@ static const char idle_msg_short[] = "[system_monitor]system_monitor_common_data
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
 #endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 system_monitor_common_data_handler 0x59BE20. Not ported yet: the
+ * APP_RingConnResultResetRxSeq call (0x47e110) after the reboot log, part of the ring relay. */
+extern void UX_ClearPeerSystemOTAStatus(const char *by); /* 2.2.9.22 0x47de6c */
+static const char peer_reboot_by[] = "peer-reboot";      /* 2.2.9.22 ROM 0x7b62cc */
+#endif
 static const uint8_t peer_reboot_magic[6] = {0x55u, 0x04u, 0x12u, 0x34u, 0x56u, 0x78u};
 
 static void log_line(uint8_t level, uint32_t line, uint32_t code, const char *msg, const char *msg_short)
@@ -80,15 +86,19 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
 
     if (event_type != SYSMON_EVENT_PEER_REBOOT)
         return;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (len < sizeof peer_reboot_magic) /* 2.2.9.22 0x59be70: short payloads are ignored */
+        return;
+#endif
     /* Byte-wise compare, stock exits at the first mismatch. */
     for (uint32_t i = 0; i < sizeof peer_reboot_magic; i++) {
         if (data[i] != peer_reboot_magic[i])
             return;
     }
 
-    log_line(4u, G2_FW_SINCE(2, 2, 7, 14, 0x35u, 0x34u), 0x10000000u, reboot_msg, reboot_msg_short);
+    log_line(4u, G2_FW_SINCE(2, 2, 9, 22, 59u, G2_FW_SINCE(2, 2, 7, 14, 0x35u, 0x34u)), 0x10000000u, reboot_msg, reboot_msg_short);
     if (ui_page_manager_ready_443484() == 1u) {
-        log_line(4u, G2_FW_SINCE(2, 2, 7, 14, 0x37u, 0x36u), 0x10000000u, display_msg, display_msg_short);
+        log_line(4u, G2_FW_SINCE(2, 2, 9, 22, 69u, G2_FW_SINCE(2, 2, 7, 14, 0x37u, 0x36u)), 0x10000000u, display_msg, display_msg_short);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         {
             /* 2.2.7.14 0x58a728: tracepoint 0x705 {6, 0} (ROM 0x797034). */
@@ -97,11 +107,11 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
         }
 #endif
         if (display_background_app_running_44349c() == 1u) {
-            log_line(4u, G2_FW_SINCE(2, 2, 7, 14, 0x3au, 0x38u), 0x10000000u, fg_msg, fg_msg_short);
+            log_line(4u, G2_FW_SINCE(2, 2, 9, 22, 72u, G2_FW_SINCE(2, 2, 7, 14, 0x3au, 0x38u)), 0x10000000u, fg_msg, fg_msg_short);
             (void)audio_uart_slave_display_stop(0u, NULL, 0u);
         }
         if (display_foreground_app_running_4434b4() == 1u) {
-            log_line(3u, G2_FW_SINCE(2, 2, 7, 14, 0x3fu, 0x3du), 0x0c000000u, bg_msg, bg_msg_short);
+            log_line(3u, G2_FW_SINCE(2, 2, 9, 22, 77u, G2_FW_SINCE(2, 2, 7, 14, 0x3fu, 0x3du)), 0x0c000000u, bg_msg, bg_msg_short);
             (void)audio_uart_slave_display_stop(0u, NULL, 0u);
         }
     }
@@ -113,7 +123,7 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
     }
 
     if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
-        log_line(3u, G2_FW_SINCE(2, 2, 7, 14, 0x4eu, 0x4cu), 0x0c000000u, idle_msg, idle_msg_short);
+        log_line(3u, G2_FW_SINCE(2, 2, 9, 22, 92u, G2_FW_SINCE(2, 2, 7, 14, 0x4eu, 0x4cu)), 0x0c000000u, idle_msg, idle_msg_short);
         (void)audio_uart_display_quiesce();
     }
     dashboard_data_reset_49c0b0();
@@ -121,4 +131,7 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
     onboarding_saved_color_state_reset();
     audio_td_state_reset();
     audio_uart_service_prepare6();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    UX_ClearPeerSystemOTAStatus(peer_reboot_by); /* 2.2.9.22 0x59c040 */
+#endif
 }

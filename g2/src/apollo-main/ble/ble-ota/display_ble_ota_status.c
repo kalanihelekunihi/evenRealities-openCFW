@@ -1,7 +1,123 @@
 /* Native UX_GetSelfOTAStatus/UX_GetPeerOTAStatus 0x47d8b8/0x47d8c2. */
 #include <stdint.h>
+#include <stddef.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ux_system.c: the self/peer OTA flags leave the packed status byte and become their own
+ * cells (self RAM 0x20077408, peer RAM 0x20077407). The peer flag carries a 1 h fuse
+ * (added span 0x47DCB4): a set arms _peerOtaFuseCb with the set generation, and a flag still set
+ * after an hour is force-cleared. */
+extern uint32_t audio_log_flags(void);
+extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
+extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
+extern void vPortEnterCritical(void);                                        /* 2.2.9.22 0x443ce0 */
+extern void vPortExitCritical(void);                                         /* 2.2.9.22 0x443cf8 */
+extern uint32_t osKernelGetTickCount(void);                                  /* 2.2.9.22 0x442880 */
+extern void audio_event_loop_push_delayed(void (*)(void),uint32_t,uint32_t); /* 2.2.9.22 0x458a02 */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t,uint32_t,const void *); /* 2.2.9.22 0x47c8ca tracepoint */
+
+volatile uint8_t ux_self_ota_922;       /* 2.2.9.22 RAM 0x20077408 */
+volatile uint8_t ux_peer_ota_922;       /* 2.2.9.22 RAM 0x20077407 */
+volatile uint32_t ux_peer_ota_set_tick_922; /* 2.2.9.22 RAM 0x20077220 */
+volatile uint32_t ux_peer_ota_gen_922;  /* 2.2.9.22 RAM 0x20077224 */
+
+static const char module[]="ux.setting";
+static const char path[]=G2_STOCK_ROOT "\\app\\ux\\ux_system\\ux_system.c";
+static const char set_self_fn[]="UX_SetSelfOtaStatusLocal";
+static const char set_self[]="[OTAFLAG] self OTA status %u -> %u";
+static const char set_self_short[]="[ux.setting][OTAFLAG] self OTA status %u -> %u";
+static const char fuse_fn[]="_peerOtaFuseCb";
+static const char fuse_stuck[]="[OTAFUSE] peer OTA flag stuck %u min, force clear";
+static const char fuse_stuck_short[]="[ux.setting][OTAFUSE] peer OTA flag stuck %u min, force clear";
+static const char clear_fn[]="UX_ClearPeerSystemOTAStatus";
+static const char clear_by[]="[OTAFUSE] clear peer OTA status by %s (was set %u min)";
+static const char clear_by_short[]="[ux.setting][OTAFUSE] clear peer OTA status by %s (was set %u min)";
+static const char unknown_by[]="?";
+
+/* 2.2.9.22 0x47EE84 (UX_GetSelfOTAStatus) */
+uint32_t audio_ota_self_status(void) {return ux_self_ota_922;}
+/* 2.2.9.22 0x47EE8A (UX_GetPeerOTAStatus) */
+uint32_t audio_ota_peer_status(void) {return ux_peer_ota_922;}
+
+/* 2.2.9.22 0x47DCB4 (UX_SetSelfOtaStatusLocal), called by _RPC_SystemOtaStatusSync on BLE. */
+void UX_SetSelfOtaStatusLocal(uint8_t state) {
+    uint8_t value=state!=0u?1u:0u;
+    if(ux_self_ota_922!=value) {
+        if((audio_log_flags()&2u)!=0u)
+            audio_log_extended(3u,module,path,set_self_fn,72u,set_self,ux_self_ota_922,value);
+        if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+            (void)compressed_log_output(0x0c800000u,set_self_short,set_self_short,ux_self_ota_922,value);
+    }
+    ux_self_ota_922=value;
+}
+
+/* 2.2.9.22 0x47DD64: clear the peer flag; returns 1 when it was set. Writes the time it was
+ * set (ms, 0 when it was not set) to *elapsed_ms. */
+uint8_t ux_peer_ota_status_take_47dd64(uint32_t *elapsed_ms) {
+    uint8_t was_set=0u;
+    uint32_t elapsed=0u;
+    vPortEnterCritical();
+    if(ux_peer_ota_922==1u) {
+        ux_peer_ota_gen_922++;
+        elapsed=osKernelGetTickCount()-ux_peer_ota_set_tick_922;
+        ux_peer_ota_922=0u;
+        was_set=1u;
+    }
+    vPortExitCritical();
+    if(elapsed_ms!=NULL) *elapsed_ms=elapsed;
+    return was_set;
+}
+
+/* 2.2.9.22 0x47DDA8 (_peerOtaFuseCb): fires 1 h after a peer set; clears a flag that is
+ * still the same set (generation) and traces 0x70505 {0, minutes}. */
+static void peer_ota_fuse_cb(uint32_t gen) {
+    uint8_t fired=0u;
+    vPortEnterCritical();
+    uint32_t elapsed=osKernelGetTickCount()-ux_peer_ota_set_tick_922;
+    if(ux_peer_ota_922==1u && gen==ux_peer_ota_gen_922 && elapsed>=3600000u) {
+        ux_peer_ota_gen_922++;
+        ux_peer_ota_922=0u;
+        fired=1u;
+    }
+    vPortExitCritical();
+    if(fired==0u) return;
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(2u,module,path,fuse_fn,128u,fuse_stuck,elapsed/60000u);
+    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x08400000u,fuse_stuck_short,fuse_stuck_short,elapsed/60000u);
+    uint32_t payload[2]={0u,0u};
+    payload[1]=elapsed/60000u;
+    audio_uart_ring_wear_persist_48eb32(0x70505u,2u,payload);
+}
+
+/* 2.2.9.22 0x47DD2C: peer reports OTA start; arm the 1 h fuse for this generation. */
+void ux_peer_ota_status_set_47dd2c(void) {
+    vPortEnterCritical();
+    ux_peer_ota_gen_922++;
+    uint32_t gen=ux_peer_ota_gen_922;
+    ux_peer_ota_set_tick_922=osKernelGetTickCount();
+    ux_peer_ota_922=1u;
+    vPortExitCritical();
+    audio_event_loop_push_delayed((void (*)(void))peer_ota_fuse_cb,gen,3600000u);
+}
+
+/* 2.2.9.22 0x47DE6C (UX_ClearPeerSystemOTAStatus), e.g. "peer-reboot" from
+ * system_monitor_common_data_handler; traces 0x70505 {1, minutes}. */
+void UX_ClearPeerSystemOTAStatus(const char *by) {
+    uint32_t elapsed;
+    if(ux_peer_ota_status_take_47dd64(&elapsed)==0u) return;
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(3u,module,path,clear_fn,140u,clear_by,by!=NULL?by:unknown_by,elapsed/60000u);
+    if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x0c800000u,clear_by_short,clear_by_short,by!=NULL?by:unknown_by,elapsed/60000u);
+    uint32_t payload[2]={1u,0u};
+    payload[1]=elapsed/60000u;
+    audio_uart_ring_wear_persist_48eb32(0x70505u,2u,payload);
+}
+#else
 extern volatile uint8_t audio_ota_packed_status; /* RAM 0x20075043 */
 /* Stock 0x47D8B8 (UX_GetSelfOTAStatus) */
 uint32_t audio_ota_self_status(void) {return audio_ota_packed_status&1u;}
 /* Stock 0x47D8C2 (UX_GetPeerOTAStatus) */
 uint32_t audio_ota_peer_status(void) {return (audio_ota_packed_status&3u)>>1u;}
+#endif

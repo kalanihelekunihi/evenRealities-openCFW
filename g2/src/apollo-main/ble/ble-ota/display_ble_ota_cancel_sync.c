@@ -44,6 +44,7 @@ extern uint32_t audio_event_loop_remove_delayed(void (*)(void));            /* 0
 extern void audio_event_loop_push_delayed(void (*)(void),uint32_t,uint32_t); /* 0x458a02 */
 extern int32_t Thread_MsgRxLocalPost(uint32_t id,const void *data,uint16_t len); /* 0x485af8 */
 extern uint32_t audio_ota_self_status(void);                                 /* 0x47ee84 */
+extern void UX_SetSelfOtaStatusLocal(uint8_t state);                         /* 0x47dcb4 */
 extern void audio_ble_param_reset_delayed_event(uint32_t delay);             /* 0x47c2fc */
 void ota_watchdog_check_44a9ca(uint32_t epoch);
 void ota_watchdog_disarm_44650e(const char *by);
@@ -137,11 +138,14 @@ uint8_t ota_ble_transfer_active_4464e0(void) {
 /* Stock 0x444E90 (_RPC_SystemOtaStatusSync) */
 void audio_ble_rpc_ota_status_sync(uint32_t status) {
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,name,G2_FW_SINCE(2, 2, 7, 14, 0x374u, 0x332u),format,status&0xffu);
+        audio_log_extended(4u,module,path,name,G2_FW_SINCE(2, 2, 9, 22, 1003u, G2_FW_SINCE(2, 2, 7, 14, 0x374u, 0x332u)),format,status&0xffu);
     uint32_t flags=audio_log_flags();
     if((flags&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,compact,compact,status&0xffu);
     if(audio_ble_ota_sync_enabled==0u) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        UX_SetSelfOtaStatusLocal((uint8_t)status); /* 2.2.9.22 _RPC_SystemOtaStatusSync 0x446C84 */
+#endif
         uint8_t packet[8]={1u,0u,1u,0u,0u,0u,0u,0u};
         packet[4]=audio_ble_ota_sync_status;
         packet[5]=audio_ble_ota_sync_status==1u?2u:1u;
