@@ -830,7 +830,7 @@ Still unwired before the sim (do not tag):
   touch/stall watchdog (0x4AD1C0, 3924 B), evenhub_data_parser (0x4EC2E0, 2910 B).
 - cp1 mutants: not run; load average about 1000.
 
-## 11:08 CST: self/peer OTA flag + peer OTA fuse (2.2.9.22), mapped, NOT ported
+## 11:00 CST: self/peer OTA flag + peer OTA fuse (2.2.9.22), mapped, NOT ported
 - Stock 922 keeps self/peer OTA status as separate bytes: self 0x20077408, peer 0x20077407 (our C still derives
   them from audio_ota_packed_status bits, display_ble_ota_status.c). Getters: 0x47ee84 self, 0x47ee8a peer.
 - Added span 0x47DCB4 (608 B, ux_system.c):
@@ -846,3 +846,5 @@ Still unwired before the sim (do not tag):
 - Plan: one unit under G2_FW_AT_LEAST(2,2,9,22): the 922 byte cells, the setter/getters, the peer set/clear and
   the fuse timer, the _RPC_SystemOtaStatusSync change (line 884 -> 1003, plus the setter call), and the
   UX_LocalSystemStatusSyncHandler case-1 rewrite. Then build, ident and sim.
+- UX_LocalSystemStatusSyncHandler ndiff (8.4 0x47f194..0x47fa4c vs 922 0x47e440..0x47edda): 44 hunks, saved in
+  build/ws-app-20261122/v22922/tp/uxsync_ndiff.txt (mostly line-number replaces; the case-1 block 0x47e570..0x47e710 is the real change).
