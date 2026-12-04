@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:40 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:51 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 218 |
-| changed-todo | 26 |
+| changed-done | 224 |
+| changed-todo | 20 |
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 50 of 102 are uncovered (10,092 bytes).
+Added spans: 48 of 102 are uncovered (9,836 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -225,6 +225,23 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - crash_record.c crash_record_recover_to_file (0x47fd12): the header now reads the RTC
   (service_time_current_calendar_get 0x44a4aa), prints "%04u/%02u/%02u %02u:%02u:%02u%s" with
   " (RTC unsynced?)" when year < 2020, and uses the "Time: %s" header (ROM 0x6d9bc0).
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 00:51 CST: codec health traces, sync/CEDP lines, whitelist encode, stock chart buckets
+
+- thread_audio_codec_ctrl.c: AUD_CodecDmaInt (0x5421ae; the TSV row pairs it with AUD_PdmCtr) and
+  AUD_CodecAudioCheck (0x542416) emit tracepoint 0x50405 (8 words) at most once per 60 clock units
+  via new `aud_trace_window_hit_541d2c`; PdmCtr/CodecCtr/AudioCheck lines versioned.
+- process_event2.c SyncModuleSendDataHandler (0x45e9ec): only log lines move (+4).
+- display_master_request_core.c CommonEventDataPacket (0x464b02): allocation failures emit 0x705
+  {1, 0x3a/0x41}; 8 lines versioned.
+- display_ble_ancc_not_whitelisted.c (0x4dbbdc): NULL args return 2, encode half 0x4c, strings
+  clamped to 31 characters plus NUL; lines versioned. Descriptor unchanged.
+- dashboard_data_process_stock.c draw_stock_bmp_by_index (0x503fe4): each column draws its bucket's
+  min..max (new `stock_bucket_range_503d7c`), joined to the previous close; lines versioned.
+- reviewed.tsv: layout1_refresh_kind3_slots row (0x5bebfc) is two unchanged functions.
+- Deferred: _ringEnableCccd (0x4c8b6c) adds pending/enabled/attempt fields to the ring state
+  (+10..+14) shared with APP_BleRingProcMsg (ring CCCD retry cluster).
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)

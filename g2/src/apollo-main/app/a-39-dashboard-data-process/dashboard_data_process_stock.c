@@ -146,6 +146,37 @@ VFP float stock_sample_price_4ff2b8(int32_t column, const float *points, uint32_
     return points[i];
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x503d7c: min, max and last price of the samples that fall in
+ * column's bucket [column*count/width, (column+1)*count/width), at least one. */
+VFP static void stock_bucket_range_503d7c(int32_t column, const float *points, uint32_t count, int32_t width,
+                                          float *min_out, float *max_out, float *last_out)
+{
+    int32_t start = (int32_t)(((float)column * (float)count) / (float)width);
+    int32_t end = (int32_t)(((float)(column + 1) * (float)count) / (float)width);
+    float lo, hi;
+    int32_t i;
+
+    if (start < 0)
+        start = 0;
+    if (start >= end)
+        end = start + 1;
+    if ((int32_t)count < end)
+        end = (int32_t)count;
+    lo = points[start];
+    hi = points[start];
+    for (i = start + 1; i < end; i++) {
+        if (points[i] < lo)
+            lo = points[i];
+        if (hi < points[i])
+            hi = points[i];
+    }
+    *min_out = lo;
+    *max_out = hi;
+    *last_out = points[end - 1];
+}
+#endif
+
 VFP bool validate_stock_data_points_4ff31c(const float *y_coords, uint32_t point_total, float high, float low)
 {
     uint32_t i;
@@ -182,7 +213,7 @@ static void stock_plot(uint8_t *bmp, uint32_t offset)
         bmp[offset] = 0xffu;
 }
 
-/* Stock draw_stock_bmp_by_index. reference is the previous close; the y range
+/* Stock draw_stock_bmp_by_index (2.2.7.14 0x503fe4). reference is the previous close; the y range
  * is widened to include it. Returns 1 when the bitmap was drawn. */
 VFP uint8_t stock_chart_render_4ff4c0(uint32_t index, const float *points, uint32_t count, float high,
                                       float low, float reference)
@@ -201,7 +232,7 @@ VFP uint8_t stock_chart_render_4ff4c0(uint32_t index, const float *points, uint3
     if (high <= 0.0f || low < 0.0f || high < low)
         return 0u;
     if (index >= STOCK_CHART_COUNT) {
-        LOG_E(1u, draw_fn, 0x690u, index_bad, index);
+        LOG_E(1u, draw_fn, G2_FW_SINCE(2, 2, 7, 14, 0x6a6u, 0x690u), index_bad, index);
         LOG_C(0x04400000u, index_bad_short, index_bad_short, index);
         return 0u;
     }
@@ -209,12 +240,12 @@ VFP uint8_t stock_chart_render_4ff4c0(uint32_t index, const float *points, uint3
     bmp = stock_bmp_buffer_by_index_4ff214(index);
     (void)aeabi_memset_43c0e4(bmp, STOCK_BMP_SIZE, 0);
     if (!validate_stock_data_points_4ff31c(points, count, high, low)) {
-        LOG_E(1u, draw_fn, 0x69cu, points_bad, index);
+        LOG_E(1u, draw_fn, G2_FW_SINCE(2, 2, 7, 14, 0x6b2u, 0x69cu), points_bad, index);
         LOG_C(0x04400000u, points_bad_short, points_bad_short, index);
         return 0u;
     }
     if (count == 0u || points == NULL) {
-        LOG_E(2u, draw_fn, 0x6a3u, no_points);
+        LOG_E(2u, draw_fn, G2_FW_SINCE(2, 2, 7, 14, 0x6b9u, 0x6a3u), no_points);
         LOG_C(0x08000000u, no_points_short, no_points_short);
         return 0u;
     }
@@ -247,6 +278,30 @@ VFP uint8_t stock_chart_render_4ff4c0(uint32_t index, const float *points, uint3
     /* Price polyline; vertical runs join consecutive columns. */
     first = true;
     prev = 0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 0x504202: each column spans its bucket's min..max rows, widened
+     * to reach the previous column's closing row; the close carries over. */
+    (void)j;
+    for (x = 0; x < (int32_t)width; x++) {
+        float lo_price, hi_price, last_price;
+        uint8_t lo, hi, last;
+        stock_bucket_range_503d7c(x, points, count, (int32_t)width, &lo_price, &hi_price, &last_price);
+        lo = stock_price_to_row_4ff280(lo_price, base, scale);
+        hi = stock_price_to_row_4ff280(hi_price, base, scale);
+        last = stock_price_to_row_4ff280(last_price, base, scale);
+        if (first) {
+            first = false;
+        } else {
+            if (!(lo < prev))
+                lo = prev;
+            if (!(prev < hi))
+                hi = prev;
+        }
+        for (; lo <= hi; lo++)
+            stock_plot(bmp, (uint32_t)((STOCK_ROW_MAX - (int32_t)lo) * (int32_t)STOCK_BMP_W + x));
+        prev = last;
+    }
+#else
     for (x = 0; x < (int32_t)width; x++) {
         row = stock_price_to_row_4ff280(stock_sample_price_4ff2b8(x, points, count, (int32_t)width), base, scale);
         if (first) {
@@ -263,6 +318,7 @@ VFP uint8_t stock_chart_render_4ff4c0(uint32_t index, const float *points, uint3
         }
         prev = row;
     }
+#endif
 
     (void)osKernelGetTickCount();
     range.start = bmp;

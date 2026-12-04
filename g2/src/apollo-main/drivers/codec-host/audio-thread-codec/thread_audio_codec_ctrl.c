@@ -3,6 +3,8 @@
  * Native AUD_ThreadInit 0x53c344, AUD_ResourceInit 0x53c3ee,
  * AUD_CodecDmaInt 0x53c6f2, AUD_PdmCtr 0x53c7b0, AUD_CodecCtr 0x53c860,
  * AUD_CodecAudioCheck 0x53c92e, AUD_ThreadExit 0x53cdc2.
+ * 2.2.7.14: AUD_CodecDmaInt 0x5421ae (TSV pairs it with AUD_PdmCtr), AUD_PdmCtr 0x542298,
+ * AUD_CodecCtr 0x542348, AUD_CodecAudioCheck 0x542416.
  *
  * Full versions including every log site. Each supersedes an existing
  * logger-disabled or prefix-only copy in g2/src (rtos/task-configuration/
@@ -113,6 +115,36 @@ static const char queue_deleted_s[] = "[thread.audio]audio message queue deleted
 static const char thread_exit[] = "thread audio exit"; /* ROM 0x784194 */
 static const char thread_exit_s[] = "[thread.audio]thread audio exit"; /* ROM 0x766830 */
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14: codec health traces 0x50405 (8 words), at most one per 60 units of
+ * the ring-persist clock; the count of suppressed events rides along. */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+extern uint32_t audio_uart_ring_persist_clock_snapshot_47dc74(void); /* 2.2.7.14 0x47e9f4 */
+typedef struct {
+    uint32_t last;  /* +0 */
+    uint32_t count; /* +4 events since the last report */
+    uint8_t armed;  /* +8 */
+} aud_trace_window_t;
+static aud_trace_window_t aud_dma_late_window;    /* 2.2.7.14 RAM 0x200748f4 */
+static aud_trace_window_t aud_check_fail_window;  /* 2.2.7.14 RAM 0x20074900 */
+
+/* 2.2.7.14 0x541d2c: 0 while inside the window, else the number of events
+ * (this one included) since the last report. */
+static uint32_t aud_trace_window_hit_541d2c(aud_trace_window_t *w, uint32_t window)
+{
+    uint32_t now = audio_uart_ring_persist_clock_snapshot_47dc74();
+    if (w->armed != 0u && now - w->last < window) {
+        w->count = w->count + 1u;
+        return 0u;
+    }
+    uint32_t n = w->count + 1u;
+    w->count = 0u;
+    w->last = now;
+    w->armed = 1u;
+    return n;
+}
+#endif
+
 void AUD_ThreadInit(void)
 {
     AUD_CONTEXT->thread = osThreadNew(AUD_ThreadHandler, NULL, &audio_thread_attr);
@@ -151,7 +183,15 @@ void AUD_CodecDmaInt(const g2_aud_msg_t *msg)
         g2_audio_codec_dma_count = g2_audio_codec_dma_count + 1u;
         (void)SVC_PcmAppProcessData(0u, buffer, length);
     } else {
-        AUD_LOG(2u, 0x08400000u, fn_dma, 313u, dma_late, dma_late_s, age);
+        AUD_LOG(2u, 0x08400000u, fn_dma, G2_FW_SINCE(2, 2, 7, 14, 315u, 313u), dma_late, dma_late_s, age);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 0x542210: payload template ROM 0x76e76c = {2, 0, ...}. */
+        uint32_t n = aud_trace_window_hit_541d2c(&aud_dma_late_window, 60u);
+        if (n != 0u) {
+            uint32_t p[8] = {2u, 0u, age, n, 0u, 0u, 0u, 0u};
+            audio_uart_ring_wear_persist_48eb32(0x50405u, 8u, p);
+        }
+#endif
     }
 }
 
@@ -160,7 +200,7 @@ void AUD_PdmCtr(const g2_aud_msg_t *msg)
 {
     uint32_t value = msg->value;
 
-    AUD_LOG(3u, 0x0c400000u, fn_pdm, 349u, pdm_ctr, pdm_ctr_s, (uint8_t)value);
+    AUD_LOG(3u, 0x0c400000u, fn_pdm, G2_FW_SINCE(2, 2, 7, 14, 357u, 349u), pdm_ctr, pdm_ctr_s, (uint8_t)value);
     if (audio_uart_command_pending() == 1u && g2_audio_pdm_variant == 0u) {
         if ((uint8_t)value != 0u)
             DRV_PdmProductionInit();
@@ -182,7 +222,7 @@ void AUD_CodecCtr(const g2_aud_msg_t *msg)
 {
     uint32_t value = msg->value;
 
-    AUD_LOG(3u, 0x0c400000u, fn_codec, 382u, codec_ctr, codec_ctr_s, (uint8_t)value);
+    AUD_LOG(3u, 0x0c400000u, fn_codec, G2_FW_SINCE(2, 2, 7, 14, 390u, 382u), codec_ctr, codec_ctr_s, (uint8_t)value);
     if (audio_uart_command_pending() == 1u) {
         aud_codec_route_control((uint8_t)value);
         return;
@@ -221,11 +261,19 @@ void AUD_CodecAudioCheck(const g2_aud_msg_t *msg)
     count = g2_audio_codec_dma_count;
     g2_audio_codec_dma_count = 0u;
     if (count < AUD_CODEC_CHECK_MIN_BLOCKS) {
-        AUD_LOG(2u, 0x08c00000u, fn_check, 429u, check_fail, check_fail_s, count,
+        AUD_LOG(2u, 0x08c00000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 437u, 429u), check_fail, check_fail_s, count,
                 AUD_CODEC_CHECK_MIN_BLOCKS, AUD_CODEC_CHECK_TICKS);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 0x54248e: payload template ROM 0x76e78c = {1, 0, ...}. */
+        uint32_t n = aud_trace_window_hit_541d2c(&aud_check_fail_window, 60u);
+        if (n != 0u) {
+            uint32_t p[8] = {1u, count, 0u, n, 0u, 0u, 0u, 0u};
+            audio_uart_ring_wear_persist_48eb32(0x50405u, 8u, p);
+        }
+#endif
         audio_watchdog_emit_type0(2u);
     } else {
-        AUD_LOG(3u, 0x0c400000u, fn_check, 432u, check_pass, check_pass_s, count);
+        AUD_LOG(3u, 0x0c400000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 447u, 432u), check_pass, check_pass_s, count);
     }
 }
 

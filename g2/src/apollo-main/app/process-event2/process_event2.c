@@ -3,6 +3,7 @@
  * listener-registration failure. Descendant TinyFrame operations remain
  * explicit code imports. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern void *g2_uart_send_queue; /* RAM0x200749cc */
 extern void *g2_uart_tinyframe; /* RAM0x200749c4 */
 extern int32_t audio_uart_queue_receive(void *,void *,uint32_t,uint32_t); /* 0x449b3c */
@@ -61,16 +62,16 @@ static void log_send(uint8_t level,uint32_t line,const char *long_message,
         else (void)compressed_log_output(category,short_message,short_message);
     }
 }
-/* Stock 0x45E664 (SyncModuleSendDataHandler) */
+/* Stock 0x45E664 (SyncModuleSendDataHandler; 2.2.7.14 0x45e9ec, only log lines move) */
 void audio_uart_process_event2(void) {
     send_node *node=0;
     for(;;) {
         if(audio_uart_queue_receive(g2_uart_send_queue,&node,0u,0u)!=0) return;
         if(node==0) {
-            log_send(2u,0x5e2u,null_message,null_short,0u,0u);
+            log_send(2u,G2_FW_SINCE(2, 2, 7, 14, 0x5e6u, 0x5e2u),null_message,null_short,0u,0u);
             continue;
         }
-        log_send(4u,0x5e5u,receive_message,receive_short,node->size,1u);
+        log_send(4u,G2_FW_SINCE(2, 2, 7, 14, 0x5e9u, 0x5e5u),receive_message,receive_short,node->size,1u);
         /* Stock zeroes the 24-byte frame twice: memclr 0x48949c(&f,24), then
          * TF_ClearMsg 0x45a558 (memset 0x43c0e4(&f,24,0)). */
         frame f={0};
@@ -93,15 +94,15 @@ void audio_uart_process_event2(void) {
         uint32_t added=audio_uart_module_multipart_begin(g2_uart_tinyframe,
                               &f,(void *)begin,(void *)end,0x32u);
         if((uint8_t)added==0u) {
-            log_send(2u,0x613u,listener_message,listener_short,0u,0u);
+            log_send(2u,G2_FW_SINCE(2, 2, 7, 14, 0x617u, 0x613u),listener_message,listener_short,0u,0u);
             audio_file_heap_free(node->payload);
             audio_file_heap_free(node);
         } else {
             audio_uart_module_multipart_payload(g2_uart_tinyframe,
                                                  node->payload,node->size);
-            log_send(4u,0x61cu,payload_message,payload_short,node->size,1u);
+            log_send(4u,G2_FW_SINCE(2, 2, 7, 14, 0x620u, 0x61cu),payload_message,payload_short,node->size,1u);
             audio_uart_module_multipart_close(g2_uart_tinyframe);
-            log_send(4u,0x61fu,close_message,close_short,0u,0u);
+            log_send(4u,G2_FW_SINCE(2, 2, 7, 14, 0x623u, 0x61fu),close_message,close_short,0u,0u);
         }
     }
 }

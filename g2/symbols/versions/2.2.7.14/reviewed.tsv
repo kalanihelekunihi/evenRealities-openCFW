@@ -21,3 +21,4 @@ new_address	name	verdict
 0x00473BAE	am_util_stdio_snprintf	same code: vendored AmbiqSuite; only the trailing words in the tsv size differ
 0x0056CAC6	ft_lv_fs_stream_close	same code: vendored lvgl freetype; only the trailing words in the tsv size differ
 0x0058CA5C	navigation_data_handler	same logic: event stream (calls, log lines) identical; only stack-slot allocation (a local at sp+0x88 now at sp+0xac) and literal-pool data differ
+0x005BEBFC	layout1_refresh_kind3_slots	same code: the row pairs layout1_refresh_kind3_slots (moved to 0x5bebce) with layout1_set_ble_connected (0x5bebfc); both bodies identical after relocation

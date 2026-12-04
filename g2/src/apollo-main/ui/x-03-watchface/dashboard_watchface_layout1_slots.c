@@ -74,6 +74,8 @@ void layout1_refresh_kind2_slots_5b8844(void)
 }
 
 /* ops +0x38 */
+/* 2.2.7.14: moved unchanged to 0x5bebce; the TSV row pairs it with
+ * layout1_set_ble_connected, which moved unchanged to 0x5bebfc. */
 void layout1_refresh_kind3_slots_5b8852(void)
 {
     layout1_slots_for_kind_5b845c(3u, layout1_slot_text_refresh_5b87ec, NULL);
