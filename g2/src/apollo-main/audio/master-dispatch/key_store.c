@@ -59,7 +59,8 @@ static void log_key_dump(const uint8_t *key, uint32_t line, const char *plain,
                                     compact, compact, KEY_VALUES(key));
 }
 
-/* Native AppDbSetKey 0x47aed4. */
+/* Native AppDbSetKey 0x47aed4; 2.2.7.14 0x47c820: same body, only log lines move and the NVM
+ * write goes through _AppDbPersistRecord (event-stream diff). */
 void audio_ble_master_child_47aed4(uint32_t address, const void *message)
 {
     uint8_t *record = (uint8_t *)(uintptr_t)address;

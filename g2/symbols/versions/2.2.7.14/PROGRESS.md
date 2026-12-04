@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:47 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:52 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -350,6 +350,20 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
   AppDbDeleteRecord and logs line 0x444 when the NVM invalidation is not confirmed.
 - 2.2.6.10 objects SAME (incl. the generated app_slave.c/app_main.c/app_master.c objects); 2.2.7.14 links.
 - Counts: changed-todo 7, changed-noC 7, removed-todo 0, removed-noC 10; added covered 66/102 (36 uncovered, 7594 bytes).
+
+### 2026-12-04 01:52 CST: ring CCCD retry cluster, AppDbSetKey cite
+
+- Ring state (ring_ui_state.c; 2.2.7.14 RAM 0x2007467c) grows 12 -> 16 bytes: +10 pending, +11
+  enabled, +12 attempts, +14 epoch of the outstanding write.
+- _ringEnableCccd 0x4c8b6c: skips the write (log 0x8c, level 4) when already enabled, pending, or 3
+  attempts sent; otherwise ble_diag_gatt_cccd_write(2, handle), pending=1, attempts++, epoch, write.
+  The flag-1 ring task event 4 still fires on the skip path. Lines 0x76/0x7e -> 0x83/0x92.
+- APP_BleRingProcMsg 0x4c8e3c: new event 9 (ATT write response) handler: confirms (enabled=1), or
+  retries after 200 ms (log 0x136) while attempts < 3 and the link is up, else gives up (0x13d);
+  connect/disconnect clear the retry state; 4 lines versioned (0x110/0xe7/0xf6/0xfa -> 0x150/0x103/0x112/0x116).
+- AppDbSetKey 0x47c820: event-stream diff shows only log lines and _AppDbPersistRecord; cited.
+- Sim v22714d4 on a29a06a83 (deferred DLE): DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- 2.2.6.10 objects SAME. Counts: changed-todo 4, changed-noC 7, removed-todo 0, removed-noC 10.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

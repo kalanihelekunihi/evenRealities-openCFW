@@ -1,5 +1,8 @@
 /* Native BLE ring client entries 0x4c46c0, 0x4c46d0, 0x4c48ac,
- * and APP_BleRingProcMsg 0x4c4910. */
+ * and APP_BleRingProcMsg 0x4c4910.
+ * 2.2.7.14 (_ringEnableCccd 0x4c8b6c, APP_BleRingProcMsg 0x4c8e3c): the CCCD write is sent at most
+ * once at a time and at most 3 times per connection; the ATT write response (event 9) marks it
+ * enabled, or retries after 200 ms while the link is up, else gives up. */
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 #include <stddef.h>
@@ -10,8 +13,15 @@ struct audio_ble_ring_handler_state {
     uint16_t reserved;
     uint16_t *service_handles;
     uint16_t initialized;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    uint8_t cccd_pending;    /* +10 */
+    uint8_t cccd_enabled;    /* +11 */
+    uint8_t cccd_attempts;   /* +12 */
+    uint8_t cccd_reserved;
+    uint16_t cccd_epoch;     /* +14 */
+#endif
 };
-_Static_assert(sizeof(struct audio_ble_ring_handler_state) == 12u,
+_Static_assert(sizeof(struct audio_ble_ring_handler_state) == G2_FW_SINCE(2, 2, 7, 14, 16u, 12u),
                "ring state ABI");
 _Static_assert(offsetof(struct audio_ble_ring_handler_state, initialized) == 8u,
                "ring epoch ABI");
@@ -57,6 +67,22 @@ static const char dropped_short[] =
     "[ble.ring]EVEN_RING_SEND dropped: sendId=%d, curId=%d, txHdl=0x%04X";
 static const char handle_text[] = "ringCb.pRingHdlList[%d] = 0x%04X";
 static const char handle_short[] = "[ble.ring]ringCb.pRingHdlList[%d] = 0x%04X";
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#define RING_CCCD_MAX_ATTEMPTS 3u
+extern uint8_t DmConnInUse(uint8_t);
+extern void ble_diag_gatt_cccd_write(uint8_t link, uint16_t handle); /* 0x4ba6e4 */
+static const char skip_write[] =
+    "_ringEnableCccd skip write: enabled=%d pending=%d attempts=%u flag=%d";            /* ROM 0x703264 */
+static const char skip_write_short[] =
+    "[ble.ring]_ringEnableCccd skip write: enabled=%d pending=%d attempts=%u flag=%d";  /* ROM 0x6f62e8 */
+static const char write_retry[] = "ring CCCD write failed: status=0x%02X, retry %u/%u";  /* ROM 0x733904 */
+static const char write_retry_short[] =
+    "[ble.ring]ring CCCD write failed: status=0x%02X, retry %u/%u";                     /* ROM 0x7153b4 */
+static const char write_give_up[] =
+    "ring CCCD write failed: status=0x%02X, give up (%u attempts)";                     /* ROM 0x7153f4 */
+static const char write_give_up_short[] =
+    "[ble.ring]ring CCCD write failed: status=0x%02X, give up (%u attempts)";           /* ROM 0x7032ac */
+#endif
 
 /* Stock 0x4C46C0 (ringPackCccdEpochValue) */
 uint32_t audio_ble_ring_cccd_epoch_token(uint8_t connection, uint8_t final,
@@ -78,7 +104,7 @@ void audio_ble_ring_cccd_enable(uint32_t token)
         handle = state->service_handles[2];
     if (handle == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, enable_fn, 0x76u, skipped,
+            audio_log_extended(2u, module, path, enable_fn, G2_FW_SINCE(2, 2, 7, 14, 0x83u, 0x76u), skipped,
                                connection, epoch, state->active,
                                state->initialized);
         if ((audio_log_flags() & 1u) != 0u ||
@@ -88,14 +114,35 @@ void audio_ble_ring_cccd_enable(uint32_t token)
                                         state->active, state->initialized);
         return;
     }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (state->cccd_enabled != 0u || state->cccd_pending != 0u ||
+        state->cccd_attempts >= RING_CCCD_MAX_ATTEMPTS) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(4u, module, path, enable_fn, 0x8cu, skip_write, state->cccd_enabled,
+                               state->cccd_pending, state->cccd_attempts, (token >> 8) & 0xffu);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compressed_log_output(0x11000000u, skip_write_short, skip_write_short,
+                                        state->cccd_enabled, state->cccd_pending,
+                                        state->cccd_attempts, (token >> 8) & 0xffu);
+        if (((token >> 8) & 0xffu) == 1u)
+            (void)Thread_SendEvtToRingTask(4u);
+        return;
+    }
+#endif
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, enable_fn, 0x7eu, enabling,
+        audio_log_extended(3u, module, path, enable_fn, G2_FW_SINCE(2, 2, 7, 14, 0x92u, 0x7eu), enabling,
                            connection, handle, (token >> 8) & 0xffu);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x0cc00000u, enabling_short,
                                     enabling_short, connection, handle,
                                     (token >> 8) & 0xffu);
     uint16_t value = 1u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    ble_diag_gatt_cccd_write(2u, handle);
+    state->cccd_pending = 1u;
+    state->cccd_attempts = (uint8_t)(state->cccd_attempts + 1u);
+    state->cccd_epoch = state->initialized;
+#endif
     audio_ble_attc_write_request(connection, handle, 2u,
                                   (const uint8_t *)(const void *)&value);
     if (((token >> 8) & 0xffu) == 1u)
@@ -133,17 +180,52 @@ void audio_ble_master_message(uint8_t handler, void *raw)
     if (event == 5u || event == 13u || event == 14u) {
         if (DmConnRole(state->active) == 0u)
             audio_ble_ring_receive_data_4c48ac(message);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    } else if (event == 9u) {
+        /* ATT write response for the CCCD write (2.2.7.14 0x4c8fca). */
+        uint16_t rsp_handle = (uint16_t)message[10] | ((uint16_t)message[11] << 8);
+        if (state->cccd_pending == 0u || connection != state->active ||
+            state->cccd_epoch != state->initialized || state->service_handles == 0 ||
+            rsp_handle != state->service_handles[2])
+            return;
+        state->cccd_pending = 0u;
+        if (message[3] == 0u) {
+            state->cccd_enabled = 1u;
+        } else if (state->cccd_attempts < RING_CCCD_MAX_ATTEMPTS &&
+                   DmConnInUse(state->active) != 0u) {
+            if ((audio_log_flags() & 2u) != 0u)
+                audio_log_extended(2u, module, path, proc_fn, 0x136u, write_retry, message[3],
+                                   state->cccd_attempts, RING_CCCD_MAX_ATTEMPTS);
+            if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+                (void)compressed_log_output(0x08c00000u, write_retry_short, write_retry_short,
+                                            message[3], state->cccd_attempts, RING_CCCD_MAX_ATTEMPTS);
+            audio_event_loop_push_delayed(audio_ble_ring_cccd_enable,
+                audio_ble_ring_cccd_epoch_token(state->active, 0u, state->initialized), 200u);
+        } else {
+            if ((audio_log_flags() & 2u) != 0u)
+                audio_log_extended(2u, module, path, proc_fn, 0x13du, write_give_up, message[3],
+                                   state->cccd_attempts);
+            if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+                (void)compressed_log_output(0x08800000u, write_give_up_short, write_give_up_short,
+                                            message[3], state->cccd_attempts);
+        }
+#endif
     } else if (event == 0x27u) {
         if (DmConnRole(connection) != 0u)
             return;
         state->active = connection;
         state->initialized = (uint16_t)(state->initialized + 1u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        state->cccd_pending = 0u;
+        state->cccd_enabled = 0u;
+        state->cccd_attempts = 0u;
+#endif
         uint16_t *handles = state->service_handles;
         handles[0] = 0x10u;
         handles[1] = 0x12u;
         handles[2] = 0x13u;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, proc_fn, 0x110u,
+            audio_log_extended(3u, module, path, proc_fn, G2_FW_SINCE(2, 2, 7, 14, 0x150u, 0x110u),
                                cccd_text, handles[2]);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
@@ -174,10 +256,15 @@ void audio_ble_master_message(uint8_t handler, void *raw)
             handles[2] = 0u;
         }
         (void)audio_event_loop_remove_delayed(audio_ble_ring_cccd_enable);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        state->cccd_pending = 0u;
+        state->cccd_enabled = 0u;
+        state->cccd_attempts = 0u;
+#endif
         (void)Thread_SendEvtToRingTask(8u);
     } else if (event == 0xacu) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, proc_fn, 0xe7u, sending);
+            audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 7, 14, 0x103u, 0xe7u), sending);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10000000u, sending_short,
@@ -186,7 +273,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
                           state->service_handles[0] : 0u;
         if (connection == 0u || connection != state->active || handle == 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(2u, module, path, proc_fn, 0xf6u,
+                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 7, 14, 0x112u, 0xf6u),
                                    dropped, connection, state->active, handle);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)
@@ -196,7 +283,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
             audio_ble_tx_complete_notify();
         } else {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(4u, module, path, proc_fn, 0xfau,
+                audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 7, 14, 0x116u, 0xfau),
                                    handle_text, 0u, handle);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)
