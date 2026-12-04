@@ -1709,4 +1709,109 @@ void menu_display_restore_468c92(void)
 
 /* 2.2.9.22 0x468cac */
 void menu_display_off_clear_468cac(void) { g2_menu_display_off_922 = 0u; }
+
+/* ---- 2.2.9.22 stage M5c: sub-menu slide transition and enter_submenu ---- */
+extern void lv_obj_delete(void *obj);
+extern void audio_uart_page_43f66c(void *obj);           /* lv_obj_update_layout */
+extern void menu_build_custom_level_467b34(int32_t x);
+
+void *g2_menu_slide_old_list_922;  /* RAM 0x20076a0c: outgoing viewport, deleted when the slide ends */
+uint8_t g2_menu_sliding_922;       /* RAM 0x2007738a */
+int32_t g2_menu_submenu_index_922; /* RAM 0x20076a08: top-level row of the open sub-menu */
+
+static const char fn_enter_submenu[] = "menu_enter_submenu"; /* 2.2.9.22 ROM 0x7aa844 */
+
+/* 2.2.9.22 0x467f84: slide anim exec cb. */
+void menu_slide_exec_cb_467f84(void *obj, int32_t x)
+{
+    audio_uart_page_43f0e0(obj, x);
+}
+
+/* 2.2.9.22 0x467f8c: slide anim completed cb. */
+void menu_slide_done_cb_467f8c(void *anim)
+{
+    (void)anim;
+    if (g2_menu_slide_old_list_922 != NULL) {
+        lv_obj_delete(g2_menu_slide_old_list_922);
+        g2_menu_slide_old_list_922 = NULL;
+    }
+    g2_menu_sliding_922 = 0u;
+    menu_process_pending_fifo_4639bc();
+}
+
+/* 2.2.9.22 0x467fb4: rebuild the custom level and slide it in over 250 ms. Going forward the
+ * new level comes in from the right and the old one leaves to the left. Going back, the
+ * directions are swapped. */
+void menu_slide_level_467fb4(uint8_t forward)
+{
+    int32_t distance = g2_menu_row_width_922;
+    int32_t in_from = (forward != 0u) ? distance : -distance;
+    int32_t out_to = (forward != 0u) ? -distance : distance;
+    void *old_list = g2_menu_list_obj;
+    void *new_list;
+    g2_lv_anim_t anim_out;
+    g2_lv_anim_t anim_in;
+
+    menu_build_custom_level_467b34(in_from);
+    new_list = g2_menu_list_obj;
+    audio_uart_page_43f66c(g2_menu_focus_anim_obj);
+    g2_menu_slide_old_list_922 = old_list;
+    g2_menu_sliding_922 = 1u;
+    if (old_list != NULL) {
+        audio_uart_lv_anim_init_4503d6(&anim_out);
+        anim_out.var = old_list;
+        audio_uart_lv_anim_values_4506ce(&anim_out, 0, out_to);
+        anim_out.duration = 250;
+        anim_out.exec_cb = menu_slide_exec_cb_467f84;
+        anim_out.path_cb = lv_anim_path_ease_in_out;
+        (void)audio_uart_lv_anim_start_450408(&anim_out);
+    }
+    audio_uart_lv_anim_init_4503d6(&anim_in);
+    anim_in.var = new_list;
+    audio_uart_lv_anim_values_4506ce(&anim_in, in_from, 0);
+    anim_in.duration = 250;
+    anim_in.exec_cb = menu_slide_exec_cb_467f84;
+    anim_in.path_cb = lv_anim_path_ease_in_out;
+    anim_in.completed_cb = menu_slide_done_cb_467f8c;
+    (void)audio_uart_lv_anim_start_450408(&anim_in);
+}
+
+/* 2.2.9.22 0x468094: open the children of row index as the current custom level.
+ * A switch group shows at most 8 children. */
+void menu_enter_submenu_468094(int32_t index)
+{
+    const g2_menu_page_item_t *item;
+    const g2_menu_node_922_t *children;
+    int32_t count;
+
+    if (g2_menu_view_flag_922 == 0u) {
+        /* 2.2.9.22 ROM 0x75a6f8 / 0x737ff4 */
+        MENU_LOG(fn_enter_submenu, 2u, 3066u, 0x08000000u, "menu_enter_submenu ignored: not in custom menu");
+        return;
+    }
+    if (index < 0 || index >= g2_menu_item_count)
+        return;
+    item = &g2_menu_display_items[index];
+    children = (const g2_menu_node_922_t *)item->children;
+    count = (int32_t)item->child_count;
+    if (children == NULL || count < 1)
+        return;
+    if (menu_node_is_switch_group_462d66((const g2_menu_node_922_t *)item->node) != 0u && count >= 9) {
+        /* 2.2.9.22 ROM 0x723200 / 0x712040 */
+        MENU_LOG(fn_enter_submenu, 1u, 3080u, 0x04800000u,
+                 "menu: switch submenu %d children exceed capacity, truncate to %d", count, 8);
+        count = 8;
+    }
+    g2_menu_submenu_index_922 = index;
+    g2_menu_view_mode_922 = 1u;
+    g2_menu_custom_pending_922 = (uint32_t)index; /* 0x20076a00: row to return to (0x468d8c) */
+    g2_menu_sub_state_aux_922 = (uint32_t)(uintptr_t)g2_menu_display_items[index].node;
+    menu_check_deadlines_468a68();
+    menu_page_mutex_lock_46018e();
+    menu_fill_items_from_nodes_46347c(children, count, 1u);
+    menu_page_mutex_unlock_4601ea();
+    g2_menu_current_index = (g2_menu_item_count >= 2) ? 1 : 0;
+    g2_menu_scroll_offset = 0;
+    menu_slide_level_467fb4(1u);
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

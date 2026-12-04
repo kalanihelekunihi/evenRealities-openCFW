@@ -1007,3 +1007,11 @@ Still unwired before the sim (do not tag):
     - Each row gets a slot. Then render_sub_states, layout, scroll, styles, and a log at line 3002 (level 4, mask 0x11800000).
   - New cells: g2_menu_text_width_922 (0x200769cc), g2_menu_custom_frame_922 (0x200769c4).
 - 13:33 CST: M5b verified on build `be`. ident shows 22 DIFF, the same list. Sim `be`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- M5c (2.2.9.22 gated, not called yet):
+  - New cells: g2_menu_slide_old_list_922 (0x20076a0c, the outgoing viewport, not a timer), g2_menu_sliding_922 (0x2007738a), g2_menu_submenu_index_922 (0x20076a08).
+  - 0x467f84 is the slide exec cb (set_x).
+  - 0x467f8c is the slide done cb: deletes the old viewport, clears sliding, then process_pending_fifo.
+  - menu_slide_level_467fb4(forward): builds the custom level at ±row_w, then runs two 250 ms ease_in_out x anims (the old viewport out to ∓row_w, the new one in to 0, with the done cb).
+  - menu_enter_submenu_468094(idx): rejects at log line 3066 if not in the custom view. A switch group with 9 or more children is truncated to 8 (log line 3080, level 1, mask 0x04800000). It sets the submenu index, view_mode=1, 0x20076a00=idx and aux=node, then check_deadlines, fill(children, n, back row), selects row 1 (or 0) and slides forward.
+  - Note: 0x20076a00 (C g2_menu_custom_pending_922) is really the top-level row to return to.
+- 13:40 CST: M5c verified on build `bf`. ident shows 22 DIFF, the same list. Sim `bf`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
