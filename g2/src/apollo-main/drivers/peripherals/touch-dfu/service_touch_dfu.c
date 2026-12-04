@@ -769,6 +769,22 @@ const char *semantic_TouchLogCurrentVersion(void)
     return g2_touch_version_string;
 }
 
+/* 2.2.7.14 TouchUpdateFirmwareCheck (0x56641c) records each failed stage
+ * through the wear-persist trace (0x475012): key 0x30105, five words
+ * {2, 0, ret, 0, stage} copied from the ROM templates 0x78baec..0x78bb64
+ * (stage 1 load package, 2 switch to DFU, 3 enter DFU, 4 set app meta,
+ * 5 send app file, 6 verify app, 7 exit DFU). */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+static void touch_dfu_fail_trace(uint32_t stage, int32_t ret)
+{
+    uint32_t p[5] = { 2u, 0u, (uint32_t)ret, 0u, stage };
+    audio_uart_ring_wear_persist_48eb32(0x30105u, 5u, p);
+}
+#else
+#define touch_dfu_fail_trace(stage, ret) ((void)0)
+#endif
+
 /* Compare the running touch firmware with /firmware/touch.bin and, when they
  * differ (or force is set, or the running version cannot be read), program
  * the package image through the resident bootloader. */
@@ -784,41 +800,42 @@ void TouchUpdateFirmwareCheck(uint8_t force)
 
     audio_uart_buffer_zero(package_str, sizeof(package_str), 0u);
     audio_uart_buffer_zero(current_str, sizeof(current_str), 0u);
-    DFU_LOG(3u, 0u, 0x377u, fn_update_check, mode_filesystem, mode_filesystem_short);
+    DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x387u, 0x377u), fn_update_check, mode_filesystem, mode_filesystem_short);
 
     cy8c4046fni_reset_55b64a();
     ret = cy8c4046fni_read_version_55b6dc(&current);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x37eu, fn_update_check, current_version_failed,
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x38eu, 0x37eu), fn_update_check, current_version_failed,
                 current_version_failed_short, ret);
         force = 1u;
     }
     semantic_TouchFormatVersion(current, current_str, sizeof(current_str));
-    DFU_LOG(3u, 2u, 0x382u, fn_update_check, current_version, current_version_short,
+    DFU_LOG(3u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x392u, 0x382u), fn_update_check, current_version, current_version_short,
             current_str, current);
 
     ret = get_touch_firmware_package_version(&package);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x387u, fn_update_check, package_version_failed,
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x398u, 0x387u), fn_update_check, package_version_failed,
                 package_version_failed_short, ret);
         return;
     }
     semantic_TouchFormatVersion(package, package_str, sizeof(package_str));
-    DFU_LOG(3u, 2u, 0x38bu, fn_update_check, package_version_str, package_version_str_short,
+    DFU_LOG(3u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x39cu, 0x38bu), fn_update_check, package_version_str, package_version_str_short,
             package_str, package);
 
     if (force == 0u) {
         if (isTouchNeedUpgrade(current, package) == 0u) {
-            DFU_LOG(3u, 0u, 0x390u, fn_update_check, check_passed, check_passed_short);
+            DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x3a1u, 0x390u), fn_update_check, check_passed, check_passed_short);
             return;
         }
     } else {
-        DFU_LOG(3u, 0u, 0x394u, fn_update_check, force_mode, force_mode_short);
+        DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x3a5u, 0x394u), fn_update_check, force_mode, force_mode_short);
     }
 
     ret = load_touch_firmware_from_package();
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x39au, fn_update_check, load_failed, load_failed_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x3abu, 0x39au), fn_update_check, load_failed, load_failed_short, ret);
+        touch_dfu_fail_trace(1u, ret);
         return;
     }
     image = g2_touch_fw_image;
@@ -826,7 +843,8 @@ void TouchUpdateFirmwareCheck(uint8_t force)
 
     ret = DRV_TouchSwitch2Dfu_55b5e4();
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x3a5u, fn_update_check, switch_failed, switch_failed_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x3b7u, 0x3a5u), fn_update_check, switch_failed, switch_failed_short, ret);
+        touch_dfu_fail_trace(2u, ret);
         free_touch_firmware_memory();
         return;
     }
@@ -834,44 +852,49 @@ void TouchUpdateFirmwareCheck(uint8_t force)
 
     ret = TouchEnterDFU();
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x3adu, fn_update_check, update_enter_error, update_enter_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x3c0u, 0x3adu), fn_update_check, update_enter_error, update_enter_error_short, ret);
+        touch_dfu_fail_trace(3u, ret);
         free_touch_firmware_memory();
         return;
     }
-    DFU_LOG(3u, 0u, 0x3b1u, fn_update_check, update_enter_ok, update_enter_ok_short);
+    DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x3c5u, 0x3b1u), fn_update_check, update_enter_ok, update_enter_ok_short);
 
     ret = TouchSetAppMeta(image_length);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x3b7u, fn_update_check, update_meta_error, update_meta_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x3cbu, 0x3b7u), fn_update_check, update_meta_error, update_meta_error_short, ret);
+        touch_dfu_fail_trace(4u, ret);
         free_touch_firmware_memory();
         return;
     }
-    DFU_LOG(3u, 0u, 0x3bbu, fn_update_check, update_meta_ok, update_meta_ok_short);
+    DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x3d0u, 0x3bbu), fn_update_check, update_meta_ok, update_meta_ok_short);
 
     ret = TouchSendAppFile(image, (int32_t)image_length);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x3c1u, fn_update_check, update_send_error, update_send_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x3d6u, 0x3c1u), fn_update_check, update_send_error, update_send_error_short, ret);
+        touch_dfu_fail_trace(5u, ret);
         free_touch_firmware_memory();
         return;
     }
-    DFU_LOG(3u, 0u, 0x3c5u, fn_update_check, update_send_ok, update_send_ok_short);
+    DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x3dbu, 0x3c5u), fn_update_check, update_send_ok, update_send_ok_short);
 
     ret = TouchVerifyApp();
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x3cbu, fn_update_check, update_verify_error, update_verify_error_short,
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x3e1u, 0x3cbu), fn_update_check, update_verify_error, update_verify_error_short,
                 ret);
+        touch_dfu_fail_trace(6u, ret);
         free_touch_firmware_memory();
         return;
     }
-    DFU_LOG(3u, 0u, 0x3cfu, fn_update_check, update_verify_ok, update_verify_ok_short);
+    DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x3e6u, 0x3cfu), fn_update_check, update_verify_ok, update_verify_ok_short);
 
     ret = TouchExitDFU();
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x3d5u, fn_update_check, update_exit_error, update_exit_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x3ecu, 0x3d5u), fn_update_check, update_exit_error, update_exit_error_short, ret);
+        touch_dfu_fail_trace(7u, ret);
         free_touch_firmware_memory();
         return;
     }
-    DFU_LOG(3u, 0u, 0x3d9u, fn_update_check, update_ok, update_ok_short);
+    DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x3f1u, 0x3d9u), fn_update_check, update_ok, update_ok_short);
     (void)osDelay(500u);
     {
         uint32_t reread = 0; /* result unused by the stock code */

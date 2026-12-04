@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:59 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:07 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 229 |
-| changed-todo | 15 |
+| changed-done | 232 |
+| changed-todo | 12 |
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -255,6 +255,20 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - _masterConnect (0x4a1b58) was already ported (ble_diag connect start/fail); cited.
 - app_master_conn.c appConnOpen (0x50896a): line 0x37e -> 0x386 (stride already guarded).
 - ident.sh at 00:59: only g2c_nema_vg_path.c DIFF (another agent's edit) plus the 3 NEW units.
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 01:07 CST: touch DFU traces, menu radius, SMP record dump lines; sim check
+
+- service_touch_dfu.c TouchUpdateFirmwareCheck (0x56641c): each failed stage emits tracepoint 0x30105
+  {2, 0, ret, 0, stage} (ROM templates 0x78baec..0x78bb64; 1 load, 2 switch, 3 enter, 4 meta,
+  5 send, 6 verify, 7 exit); 19 log lines versioned.
+- menu_page_ui.c Menu_ui_event_handler (0x463606): radius 0 on the focus object (0x463892); 9 log
+  lines +1.
+- display_ble_privacy_dump.c PrintSmpDbRecord (0x479860, TSV row 0x479aee): same body, 29 log lines +0x22.
+- Sim boot check v22714d2 on 8ffa25e31: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Still deferred: AppSlaveProcDmMsg is part of the DLE-flush cluster (DmConnSecLevel, 0x4ba334,
+  5 s WsfTimer, 0x4ba39a/0x4b9bf4).
+- Next: the tracepoint file backend (removed 0x47dd08..0x47e232, new bodies 0x47e604..0x47f0a0).
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)
