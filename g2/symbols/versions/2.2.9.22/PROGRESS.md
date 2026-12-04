@@ -1075,3 +1075,11 @@ Still unwired before the sim (do not tag):
     - 0xff2 display off / 0xff3 close app / 0xff4 brightness → pending_exit = 1/2/3 (log lines 1571/1592/1582); a master sends RequestDisplayStop(3).
     - Item +0x34/+0x38 (node_word16/20) are on_select/arg.
   - menu_inject_event 922 is now fully ported.
+- M8 (build `bp`, sims done 15:07 CST; ident 22 DIFF, same list; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0; display packets byte-identical to `bo`). Page callback wired to the 922 shape (0x468f2c). LIVE in the 922 build:
+  - menu_page.c: scroll_anim_complete_cb log lines gated (0x204→0x4aa, 0x20c→0x4b2).
+  - menu_page_ui.c: the 8.4 menu_page_init/exit/callback and their init-only strings are under #if !922. New 922 block:
+    - menu_page_init_922(parent): log line 3625; display_off=0; mutex lock; top_sid from page_stack_current_45f6b4(handle) (−1 if none); view_flag = owner && owner==top_sid. Custom items (log line 3645) → fill_custom_top_level(nodes, count, hide), custom_active=0; else default (3649, 8 builtin) or ext (3653). Unlock; reset view_mode/submenu/old_list/custom_frame/anim flag. Root 0x110×0x120, black, no border/pad/radius, scrollbar off, flags +0x50000 −0x2004. cur=off=0. view_flag → custom frame + custom_level(0); else build_level_objects(root) + set_width(box_w). ctx+4 = root.
+    - menu_page_tick_922 (event KEY=4): with a valid loading anim, if a sub-state is loading, update it; a master sends reflash {3, frame} when frame>=1 && (frame+1)&3==0; otherwise log line 3722 and stop the anim. Always check_deadlines.
+    - menu_page_exit_922: log line 3728; stop anim; aux=0; anim flag=0; content/list anim_delete + set_y 0 (log line 3740); fifo reset; resume anim time; clear view_mode/submenu/view_flag/custom_frame/old_list; run_pending_exit_action.
+    - Callback dispatch INIT/DATA/KEY/EXIT checked against v22922/tp/ui_468f2c.s.
+  - Sim note: the boot sims show no menu traffic, so they don't exercise the new init. A hook run (renode/bphook-match.resc: callback 0x4df854, build_level_objects 0x4deef4, reflash 0x4debc0) is in progress to confirm whether the menu page is reached at boot.

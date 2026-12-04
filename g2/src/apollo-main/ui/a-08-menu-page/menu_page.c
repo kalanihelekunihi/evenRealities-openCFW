@@ -575,7 +575,7 @@ void menu_scroll_anim_complete_cb_460e24(void)
     int32_t scroll = audio_uart_lv_scroll_top_44e4aa(g2_menu_list_obj);
     int32_t expected = menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index);
     /* ROM 0x7163e4 / 0x6fb4ec */
-    MENU_LOG(fn_scroll_done, 4u, 0x204u, 0x11000000u,
+    MENU_LOG(fn_scroll_done, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x4aau, 0x204u), 0x11000000u,
              "Animation complete: index=%d (%s), scroll=%d, expected=%d",
              g2_menu_current_index, ITEM_TEXT(&g2_menu_display_items[g2_menu_current_index]),
              scroll, expected);
@@ -585,7 +585,7 @@ void menu_scroll_anim_complete_cb_460e24(void)
     if (!menu_event_fifo_is_empty_4602b6()) {
         uint8_t event[10];
         audio_uart_buffer_zero(event, sizeof event, 0u);
-        MENU_POP_AND_EXECUTE(fn_scroll_done, 0x20cu, event);
+        MENU_POP_AND_EXECUTE(fn_scroll_done, G2_FW_SINCE(2, 2, 9, 22, 0x4b2u, 0x20cu), event);
     }
 }
 
