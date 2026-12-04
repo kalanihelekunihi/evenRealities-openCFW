@@ -648,3 +648,13 @@ Still unwired (do not tag):
 1. _connectParamReq_impl 0x47ae4c.
 2. APP_ConnectParamSetSlowMode 0x47c2fc, plus the OTA predicate 0x4464e0 and the 8 callers.
 3. _otaAcceptedRxMark (callers of 0x47c362 and 0x47c378).
+
+## 09:28 CST: difft cp1 bisect: no hang in any single helper
+
+specs/v22922-cp1-op0..op7 (gitignored): one op each, 20 cases, no mutants, 90 s cap. All eight finished in about 1.5 min each, with no Renode timeout.
+- EQUIVALENT: op5 pending_mode_set, op6 BudgetCount, op7 link_is_fast.
+- DIFFERENT: op0 PhaseSet 13/20, op1 Acquire 4/20, op2 Release 4/20, op3 CycleFinish 9/20, op4 OtaRejectTrack 2/20.
+- Every first-difference shown is a log string argument. The stock side records raw ROM pointers ('ble.param' 0x7b3e3c, '_otaFastRejectTrack' 0x7a707c, 'enter'/'exit' 0x7b6968/0x7b6970). Strings at 0x716454 and below are content-hashed on both sides, so the harness string hashing apparently stops below about 0x7a0000 on the 2.2.9.22 image.
+- Behaviour cells in those records match. This is not a verdict yet: run.log shows only the first difference per test.
+- The 900 s hang is therefore volume or the mutant loop (8x200x2 calls plus 6x120x2), not a stuck helper.
+Next: widen the harness string range for the 922 image (or add a strings map), then rerun ops 0-4 and the mutants in small batches.
