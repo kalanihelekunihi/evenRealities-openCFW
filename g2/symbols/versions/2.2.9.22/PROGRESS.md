@@ -578,3 +578,18 @@ Spec: build/ws-app-20261122/specs/v22922-cp1 (gitignored).
 - Build-only links (BUILD_OK).
 - The Renode run hit the 900 s limit with no results (RENODE_RC=-9, out/renode.log). Probably a stub or a stock-side hang; candidates are the ring_wear_persist stub with its stack record, or the critical-section stubs.
 Next step: bisect by op (NOP=1 per op, fewer cases) to find the hang, then rerun. Until then the helpers are verified by reading the disassembly only.
+
+## 09:05 CST: stage 2b: _bleSlaveConnUpdate 0x47a6a4 wired, STILL PARTIAL
+
+PID 28198 (my own hung `ps`) is stuck in state U (uninterruptible). kill had no effect, so it was left alone as instructed.
+The new body sits in app_connect_params.c under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`; the old body is kept verbatim under `#else`. New state: conn-update-in-progress 0x20077327 (audio_ble_conn_update_in_progress_922).
+Flow, read against stock 0x47a6a4..0x47a95a:
+- If an update is in flight and less than 45001 ticks have passed: re-arm retry (2000 ms if 0xa3, else 4000 ms) and log "defer_ll" (line 0x144, compact 0x0c800000).
+- If it has been 45001 ticks or more: log "stuck" (line 0x13e, level 1) and clear in-progress.
+- Idle-check log at line 0x14b.
+- Submit: in_progress=1, inflight mode/tick, sent_gen=request_gen, the cb+0xc counter++, push timeout 46000, then DmConnUpdate.
+- Otherwise: conn_was_idle=idle, re-arm 2000/4000, log "defer_idle" (line 0x168, compact 0x0c400000).
+The request_gen and inflight_mode definitions are now non-volatile, to match the shared externs.
+Build rc=0 for all four versions; ident2 20 DIFF. Object checked: immediates 0x13e/0x144/0x14b/0x168/0xb3b0/0xfa0/0x7d0 present, in stock call order.
+Still unwired (do not tag): _connUpdateFinishInd 0x47b96c (in-progress clear + retry sites + link_fast); APP_ConnectParamHandler 0x47c418; APP_ConnectParamSetSlowMode 0x47c2fc + 0x47c378 and their callers; the 0x47c362 getter caller 0x44642e.
+Note: until _connUpdateFinishInd clears in-progress, the 922 build relies on the 45 s stuck path. Do not sim-validate before stage 2c.

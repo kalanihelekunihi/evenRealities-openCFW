@@ -269,6 +269,65 @@ static const g2_conn_profile_t *selected_profile(void)
 /* Submits the selected profile once the link has been idle for two consecutive
  * checks; otherwise records the idle state and re-arms _connectParamReq after
  * 2 s (fast) or 4 s (slow). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 state, defined with the stage-1 helpers at the end of this file. */
+extern uint8_t audio_ble_inflight_conn_mode_922;
+extern uint32_t audio_ble_inflight_tick_922;
+extern uint32_t audio_ble_request_gen_922;
+extern uint32_t audio_ble_sent_gen_922;
+/* RAM 0x20077327: a connection update is on the air (set when DmConnUpdate is issued). */
+volatile uint8_t audio_ble_conn_update_in_progress_922;
+static const char stuck_msg[] = "[CPARAM] in-progress stuck >%dms (target=%d), resync";
+static const char stuck_short[] = "[ble.param][CPARAM] in-progress stuck >%dms (target=%d), resync";
+static const char defer_ll_msg[] = "[CPARAM] %s deferred: ll-in-progress (target=%d)";
+static const char defer_ll_short[] = "[ble.param][CPARAM] %s deferred: ll-in-progress (target=%d)";
+static const char defer_idle_msg[] = "[CPARAM] %s deferred: link-not-idle";
+static const char defer_idle_short[] = "[ble.param][CPARAM] %s deferred: link-not-idle";
+#define CONN_UPDATE_STUCK_MS 45000u
+
+/* 2.2.9.22 0x47a6a4: while an update is on the air (for less than 45 s) the request is deferred;
+ * a submitted update records its mode, tick and the request generation and arms a 46 s retry. */
+void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
+{
+    uint8_t idle;
+    if (audio_ble_conn_update_in_progress_922 != 0u) {
+        if (osKernelGetTickCount() - audio_ble_inflight_tick_922 < CONN_UPDATE_STUCK_MS + 1u) {
+            (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, mode, mode == MODE_FAST ? 2000u : 4000u);
+            PARAM_LOG(3u, 0x0c800000u, slave_update_fn, 0x144u, defer_ll_msg, defer_ll_short,
+                      MODE_NAME(mode), audio_ble_inflight_conn_mode_922);
+            return;
+        }
+        PARAM_LOG(1u, 0x04800000u, slave_update_fn, 0x13eu, stuck_msg, stuck_short,
+                  CONN_UPDATE_STUCK_MS, audio_ble_inflight_conn_mode_922);
+        audio_ble_conn_update_in_progress_922 = 0u;
+    }
+    idle = DmConnCheckIdle(cb->conn_id) == 0u;
+    PARAM_LOG(4u, 0x10c00000u, slave_update_fn, 0x14bu, check_idle, check_idle_short,
+              idle, cb->conn_was_idle, DmConnCheckIdle(cb->conn_id));
+    if (idle && cb->conn_was_idle) {
+        g2_hci_conn_spec_t spec;
+        cb->attempts++;
+        spec.conn_interval_min = selected_profile()->conn_interval_min;
+        spec.conn_interval_max = selected_profile()->conn_interval_max;
+        spec.conn_latency = selected_profile()->conn_latency;
+        spec.sup_timeout = selected_profile()->sup_timeout;
+        spec.min_ce_len = 0u;
+        spec.max_ce_len = 0xffffu;
+        audio_ble_conn_update_in_progress_922 = 1u;
+        audio_ble_inflight_conn_mode_922 = mode;
+        audio_ble_inflight_tick_922 = osKernelGetTickCount();
+        audio_ble_sent_gen_922 = audio_ble_request_gen_922;
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, mode, 46000u);
+        DmConnUpdate(cb->conn_id, &spec);
+    } else {
+        cb->conn_was_idle = idle;
+        (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, mode, mode == MODE_FAST ? 2000u : 4000u);
+        PARAM_LOG(3u, 0x0c400000u, slave_update_fn, 0x168u, defer_idle_msg, defer_idle_short, MODE_NAME(mode));
+    }
+}
+#else
 void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
 {
     uint8_t idle = DmConnCheckIdle(cb->conn_id) == 0u;
@@ -291,6 +350,7 @@ void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
         audio_event_loop_push_delayed(CONNECT_PARAM_REQ, mode, mode == MODE_FAST ? 2000u : 4000u);
     }
 }
+#endif
 
 /* DM_CONN_OPEN_IND as peripheral: cache the link parameters, classify them and
  * schedule the one-minute move to slow mode unless terminal mode is set. */
@@ -555,12 +615,12 @@ extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length,
                                                 const void *payload); /* 2.2.9.22 0x47c8ca */
 
 /* RAM 0x20004d82: mode of the request on the air; 0x20004d83: newest requested mode. */
-volatile uint8_t audio_ble_inflight_conn_mode_922;
+uint8_t audio_ble_inflight_conn_mode_922;
 volatile uint8_t audio_ble_pending_conn_mode_922;
 /* RAM 0x20076574: tick of the last sent request; 0x20076578: request generation (bumped by every
  * pending-mode set); 0x2007657c: generation captured when the request was sent. */
 uint32_t audio_ble_inflight_tick_922;
-volatile uint32_t audio_ble_request_gen_922;
+uint32_t audio_ble_request_gen_922;
 uint32_t audio_ble_sent_gen_922;
 /* RAM 0x20077321: the link currently runs the fast profile (set by _connUpdateFinishInd). */
 volatile uint8_t audio_ble_link_fast_922;
