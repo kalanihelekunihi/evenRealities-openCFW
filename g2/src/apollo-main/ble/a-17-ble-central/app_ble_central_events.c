@@ -84,7 +84,7 @@ void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
 {
     g2_even_master_msg_t *msg;
     if (conn_id != 0u && (msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg)) != NULL) {
-        MASTER_LOG(3u, fn_unpair_conn, G2_FW_SINCE(2, 2, 7, 14, 0x50cu, 0x46au), 0x0c400000u, "APP_MasterUnpairConnIdEvent: connId=%d", conn_id);
+        MASTER_LOG(3u, fn_unpair_conn, G2_FW_SINCE(2, 2, 9, 22, 2843u, G2_FW_SINCE(2, 2, 7, 14, 0x50cu, 0x46au)), 0x0c400000u, "APP_MasterUnpairConnIdEvent: connId=%d", conn_id);
         msg->event = EVEN_MASTER_DISCONNECT_EVT;
         msg->param = conn_id;
         msg->value = DISC_FLAGS_UNPAIR_LOCAL;
@@ -143,5 +143,94 @@ void APP_MasterReadRssiEvent(void)
         msg->value = 0u;
         WsfMsgSend(audio_ble_master_context->handler_id, msg);
     }
+}
+#endif
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 connect-failure STORM suppression state (added span 0x4AD1C0, RAM 0x20075790, 40 B).
+ * While a storm is active the master code counts suppressed logs instead of printing them, keeps
+ * up to four distinct failure reasons with counts, and prints one summary when it ends. */
+typedef struct {
+    uint8_t active;        /* +0 */
+    uint8_t pad1[3];
+    uint16_t attempts;     /* +4 */
+    uint16_t suppressed;   /* +6 */
+    uint8_t reason[4];     /* +8  (rv) */
+    uint16_t count[4];     /* +12 (rc) */
+    uint16_t overflow;     /* +20 reasons beyond four slots */
+    uint16_t retry_cnt;    /* +22 */
+    uint16_t generation;   /* +24 kept across a take */
+    uint16_t pad26;
+    uint32_t first_tick;   /* +28 */
+    uint32_t last_tick;    /* +32 */
+    uint32_t pad36;
+} g2_ble_storm_922_t;
+_Static_assert(sizeof(g2_ble_storm_922_t) == 40u, "storm state 40 B");
+
+extern void vPortEnterCritical(void);           /* 2.2.9.22 0x443ce0 */
+extern void vPortExitCritical(void);            /* 2.2.9.22 0x443cf8 */
+extern void *WsfMsgAlloc(uint16_t len);          /* 2.2.9.22 0x4d50b6 */
+extern void WsfMsgSend(uint8_t handler_id, void *msg); /* 2.2.9.22 0x4d50d2 */
+
+g2_ble_storm_922_t g2_ble_storm_922;            /* 2.2.9.22 RAM 0x20075790 */
+
+/* 2.2.9.22 0x4AD1C0: is a storm active? If so, count one more suppressed log (saturating). */
+uint8_t ble_storm_note_suppressed_4ad1c0(void) {
+    vPortEnterCritical();
+    uint8_t active=g2_ble_storm_922.active;
+    if(active!=0u && g2_ble_storm_922.suppressed!=0xffffu) g2_ble_storm_922.suppressed++;
+    vPortExitCritical();
+    return active;
+}
+
+/* 2.2.9.22 0x4AD1EE: public wrapper (box detect, server discovery, master message paths). */
+uint8_t ble_storm_active_4ad1ee(void) {
+    return ble_storm_note_suppressed_4ad1c0();
+}
+
+/* 2.2.9.22 0x4AD1F6: count a failure reason: same reason as a used slot → count++ (saturating);
+ * else the first free slot gets it with count 1; else overflow++ (saturating). */
+void ble_storm_record_reason_4ad1f6(uint8_t reason) {
+    for(uint8_t i=0u;i<4u;i++) {
+        if(g2_ble_storm_922.count[i]!=0u && g2_ble_storm_922.reason[i]==reason) {
+            if(g2_ble_storm_922.count[i]!=0xffffu) g2_ble_storm_922.count[i]++;
+            return;
+        }
+    }
+    for(uint8_t i=0u;i<4u;i++) {
+        if(g2_ble_storm_922.count[i]==0u) {
+            g2_ble_storm_922.reason[i]=reason;
+            g2_ble_storm_922.count[i]=1u;
+            return;
+        }
+    }
+    if(g2_ble_storm_922.overflow!=0xffffu) g2_ble_storm_922.overflow++;
+}
+
+/* 2.2.9.22 0x4AD3E6 (caller holds the critical section): copy the state out, clear it, bump the
+ * generation; returns whether a storm was active. */
+uint8_t ble_storm_take_4ad3e6(g2_ble_storm_922_t *out) {
+    uint16_t generation=(uint16_t)(g2_ble_storm_922.generation+1u);
+    __builtin_memcpy(out,&g2_ble_storm_922,sizeof *out);
+    __builtin_memset(&g2_ble_storm_922,0,sizeof g2_ble_storm_922);
+    g2_ble_storm_922.generation=generation;
+    return out->active;
+}
+
+/* 2.2.9.22 0x4AD40E: is the storm still the given generation? */
+uint8_t ble_storm_generation_is_4ad40e(uint16_t generation) {
+    vPortEnterCritical();
+    uint8_t same=g2_ble_storm_922.generation==generation?1u:0u;
+    vPortExitCritical();
+    return same;
+}
+
+/* 2.2.9.22 0x4AD4D0: post EVEN_MASTER event 0xc5 (storm/touch tick) to the master handler. */
+void ble_master_post_evt_c5_4ad4d0(void) {
+    if(audio_ble_master_context==NULL) return;
+    uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
+    if(msg==NULL) return;
+    msg[2]=0xc5u;
+    WsfMsgSend(audio_ble_master_context->handler_id,msg);
 }
 #endif

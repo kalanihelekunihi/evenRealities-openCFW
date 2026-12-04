@@ -29,7 +29,7 @@ void audio_ble_master_clear_failure_notify(void) {
     if(audio_ble_master_failure_notify!=0u || audio_ble_master_failure_count!=0u) {
       uint32_t count=audio_ble_master_failure_count;
       if(audio_log_level()&2u) audio_log_extended(3u,module,source,
-        "APP_MasterClearRingConnectFailureNotifyAfterRetry",G2_FW_SINCE(2, 2, 7, 14, 0x41cu, 0x37au),
+        "APP_MasterClearRingConnectFailureNotifyAfterRetry",G2_FW_SINCE(2, 2, 9, 22, 2568u, G2_FW_SINCE(2, 2, 7, 14, 0x41cu, 0x37au)),
         "Ring connect failure notify cleared, failedCount=%d",count);
       if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x0c400000u,

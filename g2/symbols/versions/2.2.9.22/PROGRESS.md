@@ -1115,3 +1115,21 @@ Still unwired before the sim (do not tag):
   - RPC_SyncRingStatusWithPeer (0x47edd0..0x47ee34, C audio_uart_service_prepare6): only the log line changed, 0xfd → 549 (gated). The functions.tsv row for it (new 0x485778) is a wrong match.
   - Both senders' .o checked instruction by instruction (templates fold into constant stores).
 - app_ble_central.c status: 32 changed functions in 0x4AC000..0x4B4000 plus _masterProcMsg (new body 0x4AF5F4) and the added spans listed above. ndiffs vs 8.4 in build/ws-app-20261122/v22922/tp/central/*.ndiff. The 922 ring link machinery adds state cells 0x200772ff (link state, names via 0x4ad038), 0x20077301 (switch state), 0x20077305/0x20077306, and _masterProcMsg events 0xc4/0xc5/0xc8/0xc9 (touch watchdog 0x4adf28/0x4ad4f8/0x4ad664/0x4ad918) and 0xc7 (peer unpair req: master role && ring mac set; ringId vs 0x48662c()+12, mismatch line 2404; then APP_MasterCleanupRingUnpair 0x4b3780(flag ? id : NULL)).
+
+### 2026-12-04 15:56 CST — R4 central line-only moves (build bv)
+- APP_MasterClearRingConnectFailureNotifyAfterRetry (922 line 2568), APP_MasterUnpairConnIdEvent (922 line 2843),
+  APP_MasterRingMacIsSet (922 lines 3770/3771/3776): pure line-constant hunks (tp/central/classes.txt), gated with
+  G2_FW_SINCE and checked in the link disassembly (0x474404, 0x4e422e, 0x48d56e/0x48d5d6/0x48d664).
+- Bar: ident-bv SAME 22; sim bv DFU_SAME, HCI 924, adv 1, display 2, faults 0. Earlier versions build rc=0.
+- Finding: 922 storm check 0x4AD1C0 is called from ~50 sites across app_ble_central.c (it counts suppressed logs while
+  a connect-failure storm is active), so most remaining "OTHER" central hunks are storm gates around logs. The storm
+  ENTER/summary/EXIT emitters call 0x43d2ca (= 0x43d23a(0), the 922 compress-log flush kick, 5000 ms rate limit),
+  which has no C yet; it is part of the open compress-log flush rework.
+
+### 2026-12-04 16:00 CST — R5a storm state core (build bw, same commit as R4)
+- app_ble_central_events.c (922 only): state struct g2_ble_storm_922 (RAM 0x20075790, 40 B, layout in source),
+  ble_storm_note_suppressed_4ad1c0, ble_storm_active_4ad1ee, ble_storm_record_reason_4ad1f6, ble_storm_take_4ad3e6,
+  ble_storm_generation_is_4ad40e, ble_master_post_evt_c5_4ad4d0. Each checked line by line against dlit 922.
+- No callers yet, so the linker drops them: bw link bin is byte-identical to bv (cmp), so the bv bar holds.
+- Open in the span: emitters 0x4ad29e/0x4ad304/0x4ad432/0x4ad4a8 (need the 0x43d2ca flush kick), 0x4ad4f8 (0xc5
+  handler), 0x4ad61c, 0x4ad808, 0x4ad918, 0x4add94, 0x4ade00, 0x4ade0e, 0x4ade8c, 0x4adf28; plus the ~50 caller sites.
