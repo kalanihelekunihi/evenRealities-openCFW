@@ -1,5 +1,7 @@
-/* Stock SilentMode_SetStatusFromApp, 0x46921c..0x469388. */
+/* Stock SilentMode_SetStatusFromApp, 0x46921c..0x469388. 2.2.7.14 0x46979c marks the
+ * change as app-originated (RAM 0x200758d5) only once the sync send succeeded. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 uint8_t audio_silent_mode_showing_ui_2007501f; /* stock RAM 0x2007501f */
 extern uint8_t audio_silent_mode_change_from_app; /* stock RAM 0x2007501e */
@@ -32,16 +34,18 @@ void audio_silent_mode_set_from_app_46921c(uint32_t value)
 {
     if (audio_silent_mode_showing_ui_2007501f != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, function, 0x58u, showing);
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x5du, 0x58u), showing);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10000000u, showing_short, showing_short);
         return;
     }
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
     audio_silent_mode_change_from_app = 1u;
+#endif
     const uint8_t current = audio_silent_mode_status_get();
     if ((uint8_t)value != 0u && audio_log_wake_allowed() != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, function, 0x63u, on);
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x67u, 0x63u), on);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x0c000000u, on_short, on_short);
         if (audio_uart_device_role_get() == 1u) {
@@ -60,11 +64,16 @@ void audio_silent_mode_set_from_app_46921c(uint32_t value)
                                                                1u, 0u, 4u);
         if (result != 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(1u, module, path, function, 0x7eu,
+                audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x82u, 0x7eu),
                                    send_failure, result);
             if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x04400000u, send_failure_short,
                                             send_failure_short, result);
         }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        else {
+            audio_silent_mode_change_from_app = 1u;
+        }
+#endif
     }
 }

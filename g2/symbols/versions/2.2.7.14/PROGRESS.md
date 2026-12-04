@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:26 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:32 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 208 |
-| changed-todo | 36 |
+| changed-done | 210 |
+| changed-todo | 34 |
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 52 of 102 are uncovered (10,230 bytes).
+Added spans: 51 of 102 are uncovered (10,188 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -195,6 +195,15 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
   attempts (0x2007589d, max 3) and after the third traces 0x105 {1, step, err, 0, 0, 0} once
   (0x2007589f). npmx_backend_init (0x515e6a) traces a failed core init as 0x305 {2,1,0,err,0};
   lines 0x169/0x171 -> 0x1c1/0x1cb.
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 00:32 CST: silent-mode app flag, conn-update link trace
+
+- silent_mode_set_from_app_46921c.c (0x46979c): the app-originated flag (RAM 0x200758d5) is set
+  only after a successful sync send; lines 0x58/0x63/0x7e -> 0x5d/0x67/0x82.
+- app_connect_params.c _connUpdateFinishInd (0x4788cc): a failed update emits
+  ble_diag_link_event(1, 2, class, status, mode) with new `conn_update_status_class_477a7c`;
+  13 lines versioned.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)

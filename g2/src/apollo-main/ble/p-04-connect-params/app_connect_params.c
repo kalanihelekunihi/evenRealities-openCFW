@@ -322,7 +322,23 @@ void _bleConnParaConnectEvt(const g2_hci_conn_cmpl_evt_t *evt)
         audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_SLOW, 60000u);
 }
 
-/* DM_CONN_UPDATE_IND. As peripheral: accept the update if it reached the
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void ble_diag_link_event(uint8_t link, uint8_t a, uint8_t b, uint8_t c, uint32_t d); /* 2.2.7.14 0x4ba288 */
+
+/* 2.2.7.14 0x477a7c (new): HCI status class for the link trace: 3 for
+ * 0x23/0x2a (LL procedure collision / different transaction collision),
+ * 2 for a peer rejection (0x0c/0x3b), else 0. */
+static uint8_t conn_update_status_class_477a7c(uint8_t status)
+{
+    if (status == 0x23u || status == 0x2au)
+        return 3u;
+    if (status == HCI_ERR_CMD_DISALLOWED || status == HCI_ERR_UNACCEPT_CONN_INTERVAL)
+        return 2u;
+    return 0u;
+}
+#endif
+
+/* DM_CONN_UPDATE_IND (2.2.7.14 0x4788cc). As peripheral: accept the update if it reached the
  * requested mode, otherwise retry (30 s after a peer rejection 0x0c/0x3b,
  * 10 s after another failure status, 2/4 s after a wrong-mode success). While
  * the first-connect flag is set, a reached fast mode re-arms the 60 s slow move. */
@@ -333,31 +349,41 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
     uint8_t reached;
 
     (void)dmGetConnParamPtr();
-    PARAM_LOG(4u, 0x10800000u, update_finish_fn, 0x161u, update_status, update_status_short,
+    PARAM_LOG(4u, 0x10800000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x162u, 0x161u), update_status, update_status_short,
               evt->status, DmConnRole(conn_id));
-    PARAM_LOG(4u, 0x10c00000u, update_finish_fn, 0x162u, new_params, new_params_short,
+    PARAM_LOG(4u, 0x10c00000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x163u, 0x162u), new_params, new_params_short,
               evt->conn_interval, evt->conn_interval, evt->conn_latency);
-    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x163u, interval_msg, interval_short,
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x164u, 0x163u), interval_msg, interval_short,
               evt->conn_interval * 1250 / 1000);
-    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x164u, latency_msg, latency_short, evt->conn_latency);
-    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x165u, timeout_msg, timeout_short,
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x165u, 0x164u), latency_msg, latency_short, evt->conn_latency);
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x166u, 0x165u), timeout_msg, timeout_short,
               evt->sup_timeout * 10000 / 1000);
     if (DmConnRole(conn_id) != DM_ROLE_SLAVE)
         return;
 
     const g2_conn_profile_t *slow = (const g2_conn_profile_t *)(const void *)audio_ble_conn_param_slow_profile_784ea0;
-    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x169u, hope_mode, hope_mode_short,
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x16au, 0x169u), hope_mode, hope_mode_short,
               MODE_NAME(audio_ble_requested_conn_mode));
-    PARAM_LOG(4u, 0x11800000u, update_finish_fn, 0x16au, new_vs_slow, new_vs_slow_short,
+    PARAM_LOG(4u, 0x11800000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x16bu, 0x16au), new_vs_slow, new_vs_slow_short,
               evt->conn_interval, evt->conn_interval, evt->conn_latency,
               slow->conn_interval_min, slow->conn_interval_max, slow->conn_latency);
 
     rejected = 0u;
     if (evt->status != 0u) {
         rejected = 1u;
-        PARAM_LOG(2u, 0x08400000u, update_finish_fn, 0x172u, update_failed, update_failed_short, evt->status);
+        PARAM_LOG(2u, 0x08400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x173u, 0x172u), update_failed, update_failed_short, evt->status);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        {
+            /* Link trace: link 1, kind 2, status class, status, requested mode
+             * (1 fast on phone type 3, 2 fast otherwise, 3 slow). */
+            uint32_t mode = 3u;
+            if (audio_ble_requested_conn_mode == MODE_FAST)
+                mode = app_ble_phone_type_get_4b8128() == 3u ? 1u : 2u;
+            ble_diag_link_event(1u, 2u, conn_update_status_class_477a7c(evt->status), evt->status, mode);
+        }
+#endif
         if (evt->status == HCI_ERR_CMD_DISALLOWED || evt->status == HCI_ERR_UNACCEPT_CONN_INTERVAL) {
-            PARAM_LOG(2u, 0x08400000u, update_finish_fn, 0x177u, peer_rejected, peer_rejected_short,
+            PARAM_LOG(2u, 0x08400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x186u, 0x177u), peer_rejected, peer_rejected_short,
                       evt->status);
             audio_ble_fast_mode_last_reject_tick = osKernelGetTickCount();
             audio_ble_fast_mode_throttle_enabled = 1u;
@@ -379,16 +405,16 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
         param_state()->sup_timeout = evt->sup_timeout;
         audio_ble_current_conn_mode = audio_ble_requested_conn_mode;
         param_state()->is_fast = audio_ble_requested_conn_mode == MODE_FAST;
-        PARAM_LOG(3u, 0x0c400000u, update_finish_fn, 0x1a5u, mode_ok, mode_ok_short,
+        PARAM_LOG(3u, 0x0c400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x1b7u, 0x1a5u), mode_ok, mode_ok_short,
                   MODE_NAME(audio_ble_requested_conn_mode));
         audio_ble_fast_mode_throttle_enabled = 0u;
         audio_ble_connect_request_pending = 0u;
     } else {
-        PARAM_LOG(1u, 0x04400000u, update_finish_fn, 0x18du, mode_fail, mode_fail_short,
+        PARAM_LOG(1u, 0x04400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x19cu, 0x18du), mode_fail, mode_fail_short,
                   MODE_NAME(audio_ble_requested_conn_mode));
         if (rejected) {
             /* The message says 30 s; the stock delay is 10 s. */
-            PARAM_LOG(2u, 0x08000000u, update_finish_fn, 0x191u, retry_30s, retry_30s_short);
+            PARAM_LOG(2u, 0x08000000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x1a0u, 0x191u), retry_30s, retry_30s_short);
             audio_ble_fast_mode_last_reject_tick = osKernelGetTickCount();
             audio_ble_fast_mode_throttle_enabled = 1u;
             audio_ble_connect_request_pending = 0u;
@@ -404,7 +430,7 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
     }
 
     if (audio_tracepoint_pull_connection_flag_20074f8f != 0u) {
-        PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x1adu, first_connect, first_connect_short,
+        PARAM_LOG(4u, 0x10400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x1bfu, 0x1adu), first_connect, first_connect_short,
                   audio_ble_requested_conn_mode);
         if (audio_ble_requested_conn_mode == MODE_SLOW) {
             audio_tracepoint_pull_connection_flag_20074f8f = 0u;
