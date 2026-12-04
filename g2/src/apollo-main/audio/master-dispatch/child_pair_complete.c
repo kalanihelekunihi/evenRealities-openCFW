@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "g2_trace_compact.h"
 #include "g2_fw_version.h"
 
 extern void audio_ble_master_pair_event_4bb098(const void *, uint8_t);
@@ -43,6 +44,8 @@ static void log_not_persisted(void)
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(level, app_label, source_path, function_name, 0x1f5u,
                                not_persisted_msg);
+        if (level == 1u)
+            G2_TRACE_COMPACT_L1(not_persisted_msg);
     } else if (audio_ble_hci_vendor_log_enabled_4c9c50() == 0u ||
                audio_l2c_strncmp(app_label, hci_label, 3u) != 0) {
         audio_ble_wsf_trace(warn_label, not_persisted_msg);

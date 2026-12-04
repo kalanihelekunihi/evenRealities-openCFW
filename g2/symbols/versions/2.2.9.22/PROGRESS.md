@@ -276,3 +276,9 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - Deferred (real body rewrites, not just compact): AppSlaveProcDmMsg (DLE rework, appSlaveCb +4 shift
   0x78->0x7c), appSlaveAdvMode (same appSlaveCb shift), APP_BleHwErrorReset, smpLogByteArray,
   appConnOpen/AppMasterSecurityReq/FUN_004b5bc4 (line shifts + compact).
+
+## 06:05 compact-WARN: app_master / pairing-complete sites
+- appMasterScanStop (0x112, 1 arg), appMasterSecPairCmpl NVM rollback (0x1f5, 0 args),
+  appSecPairCmpl NVM rollback (line 0x421 -> 0x48c, 0 args), AppMasterSecurityReq (0x3ad -> 0x3be, 1 arg),
+  appConnOpen line 0x386 -> 0x397 (its invalid-connId branch is unreachable and is folded away, as before).
+- fdn checked per site; object immediates verified. Limiter callers 83. ident 19 DIFF; sim DFU_SAME/924/adv 1/display 2/faults 0.

@@ -1,5 +1,6 @@
 /* Apollo appMasterScanStop diagnostic 0x50367c and count getter 0x503d14. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern volatile uint8_t audio_ble_subsystem_state_20071670[];
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
@@ -51,9 +52,11 @@ void audio_ble_master_event_50367c(void *event,void *record)
                                0x112u,message_text,
                                audio_ble_master_scan_count_503d14());
         }
-    } else if (audio_log_flags()&2u) {
-        audio_log_extended(1u,app_label,source_path,function_name,
-                           0x112u,message_text,
-                           audio_ble_master_scan_count_503d14());
+    } else {
+        if (audio_log_flags()&2u)
+            audio_log_extended(1u,app_label,source_path,function_name,
+                               0x112u,message_text,
+                               audio_ble_master_scan_count_503d14());
+        G2_TRACE_COMPACT_L1(message_text,audio_ble_master_scan_count_503d14());
     }
 }

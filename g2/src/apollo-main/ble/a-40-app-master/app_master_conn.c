@@ -11,6 +11,7 @@
  * set, WsfTrace otherwise) and returns. In appConnOpen the check sits behind
  * the connId != DM_CONN_ID_NONE test, so it cannot fire. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 #include "g2_fw_version.h"
 /* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
  * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
@@ -91,6 +92,8 @@ static void trace_invalid_conn_id(const char *fn, uint32_t line, uint8_t conn_id
     }
     if (audio_log_flags() & 2u)
         audio_log_extended(level, app_label, source_file, fn, line, invalid_conn_id, conn_id);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(invalid_conn_id, conn_id);
 }
 
 static g2_app_conn_cb_t *conn_cb(uint8_t conn_id)
@@ -105,7 +108,7 @@ uint8_t appConnOpen_503d1e(uint8_t init_phys, uint8_t addr_type, uint8_t *addr, 
 
     if (conn_id != 0u) {
         if (conn_id == 0u) {
-            trace_invalid_conn_id(conn_open_fn, G2_FW_SINCE(2, 2, 7, 14, 0x386u, 0x37eu), conn_id);
+            trace_invalid_conn_id(conn_open_fn, G2_FW_SINCE(2, 2, 9, 22, 0x397u, G2_FW_SINCE(2, 2, 7, 14, 0x386u, 0x37eu)), conn_id);
             return 0u;
         }
         g2_app_conn_cb_t *cb = conn_cb(conn_id);
@@ -122,7 +125,7 @@ uint8_t appConnOpen_503d1e(uint8_t init_phys, uint8_t addr_type, uint8_t *addr, 
 void AppMasterSecurityReq_503ea8(uint8_t conn_id)
 {
     if (conn_id == 0u) {
-        trace_invalid_conn_id(security_req_fn, G2_FW_SINCE(2, 2, 7, 14, 0x3adu, 0x3a5u), conn_id);
+        trace_invalid_conn_id(security_req_fn, G2_FW_SINCE(2, 2, 9, 22, 0x3beu, G2_FW_SINCE(2, 2, 7, 14, 0x3adu, 0x3a5u)), conn_id);
         return;
     }
     g2_app_conn_cb_t *cb = conn_cb(conn_id);

@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "g2_trace_compact.h"
 #include "g2_fw_version.h"
 
 extern uint8_t audio_ble_subsystem_link_state_200719c8[];
@@ -42,8 +43,10 @@ static void log_not_persisted(void)
 
     if (level != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(level, app_label, source_path, function_name, 0x421u,
+            audio_log_extended(level, app_label, source_path, function_name, G2_FW_SINCE(2, 2, 9, 22, 0x48cu, 0x421u),
                                not_persisted_msg);
+        if (level == 1u)
+            G2_TRACE_COMPACT_L1(not_persisted_msg);
     } else if (audio_ble_hci_vendor_log_enabled_4c9c50() == 0u ||
                audio_l2c_strncmp(app_label, hci_label, 3u) != 0) {
         audio_ble_wsf_trace(warn_label, not_persisted_msg);
