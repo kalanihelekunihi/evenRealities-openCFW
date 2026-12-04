@@ -100,7 +100,21 @@ static const char c_complete[] = "[app.disc]AppDiscComplete connId:%d status:0x%
         }                                                                                    \
         if (audio_log_flags() & 2u)                                                          \
             audio_log_extended(level_, t_app, source_file, fn, line, msg, __VA_ARGS__);      \
+        APP_TRACE_WARN_COMPACT(level_, msg, __VA_ARGS__);                                    \
     } while (0)
+
+/* 2.2.9.22: the level-1 arm also emits a rate-limited compact record (msg as both strings). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t compress_log_rate_allow_43d760(void);
+#define APP_TRACE_WARN_COMPACT(level, msg, ...)                                              \
+    do {                                                                                     \
+        if ((level) == 1u && ((audio_log_flags() & 1u) || (audio_log_flags() & 4u)) &&      \
+            compress_log_rate_allow_43d760() != 0u)                                          \
+            (void)compress_log_output(0x04400000u, msg, msg, __VA_ARGS__);                   \
+    } while (0)
+#else
+#define APP_TRACE_WARN_COMPACT(level, msg, ...) do { } while (0)
+#endif
 
 static app_disc_cb_t *disc_cb(uint8_t connId)
 {
@@ -116,7 +130,7 @@ static void put_word(uint8_t *p, uint32_t off, uint32_t v)
 void app_disc_set_hdl_list_532eb4(uint8_t connId, uint8_t hdlListLen, uint16_t *pHdlList)
 {
     if (connId == 0u) {
-        APP_TRACE_WARN(fn_set_hdl, 0x368u, s_bad_set_hdl, (uint32_t)connId);
+        APP_TRACE_WARN(fn_set_hdl, G2_FW_SINCE(2, 2, 9, 22, 0x3f1u, 0x368u), s_bad_set_hdl, (uint32_t)connId);
         return;
     }
     app_disc_cb_t *cb = disc_cb(connId);
@@ -128,7 +142,7 @@ void app_disc_set_hdl_list_532eb4(uint8_t connId, uint8_t hdlListLen, uint16_t *
 void app_disc_complete_53303c(uint8_t connId, uint8_t status)
 {
     if (connId == 0u) {
-        APP_TRACE_WARN(fn_complete, 0x37fu, s_bad_complete, (uint32_t)connId, (uint32_t)status);
+        APP_TRACE_WARN(fn_complete, G2_FW_SINCE(2, 2, 9, 22, 0x408u, 0x37fu), s_bad_complete, (uint32_t)connId, (uint32_t)status);
         return;
     }
     app_disc_cb_t *cb = disc_cb(connId);
@@ -153,7 +167,7 @@ void app_disc_complete_53303c(uint8_t connId, uint8_t status)
     if (status == APP_DISC_CFG_CMPL)
         cb->connCfgStatus = APP_DISC_CFG_CMPL;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, fn_complete, 0x3b3u, s_complete,
+        audio_log_extended(4u, module_tag, source_file, fn_complete, G2_FW_SINCE(2, 2, 9, 22, 0x43cu, 0x3b3u), s_complete,
                            (uint32_t)connId, (uint32_t)status);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10800000u, c_complete, c_complete, (uint32_t)connId, (uint32_t)status);
@@ -165,7 +179,7 @@ void app_disc_find_service_5332b4(uint8_t connection, uint8_t uuid_length,
                                   void *characteristics, uint16_t *handles)
 {
     if (connection == 0u) {
-        APP_TRACE_WARN(fn_find, 0x3c9u, s_bad_find, (uint32_t)connection);
+        APP_TRACE_WARN(fn_find, G2_FW_SINCE(2, 2, 9, 22, 0x452u, 0x3c9u), s_bad_find, (uint32_t)connection);
         return;
     }
     app_disc_cb_t *cb = disc_cb(connection);
@@ -186,7 +200,7 @@ void app_disc_configure_533474(uint8_t connId, uint8_t status, uint8_t cfgListLe
                                const void *pCfgList, uint8_t hdlListLen, uint16_t *pHdlList)
 {
     if (connId == 0u) {
-        APP_TRACE_WARN(fn_configure, 0x3f4u, s_bad_configure, (uint32_t)connId);
+        APP_TRACE_WARN(fn_configure, G2_FW_SINCE(2, 2, 9, 22, 0x47du, 0x3f4u), s_bad_configure, (uint32_t)connId);
         return;
     }
     app_disc_cb_t *cb = disc_cb(connId);

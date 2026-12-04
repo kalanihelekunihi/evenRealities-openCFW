@@ -197,3 +197,16 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - Log lines: data_recv 0xd0/0xe0, controller post 0x8a/0x8c/0x91, mode handler 0x63/0x67/0x6e/0x75, scroll_sync action 0x1a0/0x1a4.
 - Each site checked against 922 disasm; ident 2.2.6.10/2.2.7.14/2.2.8.4 unchanged (only audit objects + g2c foreign); sim v22922m DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Next: UI FSM grows 17 -> 20 events (MODE_APPLIED/MODE_FAILED/END_SESSION) with ~240 new lines in teleprompt_ui.c; then new function bodies largest first.
+
+## 05:30 compact-WARN rate limiter + app_disc.c (2.2.9.22)
+- New body 0x43d760 compress_log_rate_allow_43d760 (compress_log_flags.c): not in ISR, critical
+  section, max 2 compact records per 30 s sliding window, saturating drop counter (RAM 0x20075f74).
+  127 call sites in 2.2.9.22, all cordio WARN trace macros (level-1 arm only).
+- app_disc.c (AppDiscSetHdlList/Complete/FindService/Configure): APP_TRACE_WARN level-1 arm emits
+  compress_log_output(0x04400000, msg, msg, ...) when flags&1|4 and the limiter allows; log lines
+  0x3f1/0x408/0x43c/0x452/0x47d. Each checked against 922 0x549adc..0x54a2f4 ndiff.
+- The other ~30 cordio files with the same macro (dm adv/conn, smp, atts csf, app slave/server...)
+  still need the same per-file macro + line update; the rest of app_disc (ProcAttMsg, cfgStart,
+  start, restart, print*) also gains a connId-valid helper 0x5492ca and a 0x79 check.
+- Build 05:27; ident2 unchanged (audit objects + g2c). Sim v22922n: DFU_SAME, HCI 924, adv 1,
+  display 2, faults 0.
