@@ -261,8 +261,10 @@ uint32_t APP_PbTxEncodeScrollSync(const uint32_t *sync)
         tx_begin(TP_CMD_SCROLL_SYNC, (uint8_t)(g2_teleprompt_pb_last_magic_20074ffe + 1u), 11u);
     msg->u.scroll_sync[0] = sync[0];
     msg->u.scroll_sync[1] = sync[1];
-    msg->u.scroll_sync[2] = sync[2];
-    return tx_finish(fn_scroll_sync, 0xecu, dump_scroll_sync, 1u);
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
+    msg->u.scroll_sync[2] = sync[2]; /* 2.2.9.22 0x5a13f2 copies {page, line} only */
+#endif
+    return tx_finish(fn_scroll_sync, G2_FW_SINCE(2, 2, 9, 22, 0x11fu, 0xecu), dump_scroll_sync, 1u);
 }
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

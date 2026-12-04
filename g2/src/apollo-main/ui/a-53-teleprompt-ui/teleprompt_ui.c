@@ -157,7 +157,9 @@ _Static_assert(sizeof(g2_teleprompt_ui_transition_t) == 8, "stock entry is 8 byt
 typedef struct {
     uint32_t page_id;
     uint32_t line_id;
-    uint32_t mode;
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t mode;      /* dropped in 2.2.9.22 (8-byte ScrollSync) */
+#endif
 } g2_teleprompt_scroll_sync_t;
 
 typedef struct {
@@ -1025,9 +1027,11 @@ void teleprompt_ui_scroll_sync_send_5553c8(void)
     (void)aeabi_memset_43c0e4(&sync, sizeof(sync), 0);
     sync.page_id = g2_teleprompt_ui_window.top_gline / TP_PAGE_LINES;
     sync.line_id = g2_teleprompt_ui_window.top_gline % TP_PAGE_LINES;
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
     sync.mode = 0u;
+#endif
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_sync_send, 0x30fu, sync2_fmt, sync.page_id, sync.line_id);
+        audio_log_extended(3u, module_tag, source_file, fn_sync_send, G2_FW_SINCE(2, 2, 9, 22, 0x3fau, 0x30fu), sync2_fmt, sync.page_id, sync.line_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0c800000u, sync2_fmt_short, sync2_fmt_short, sync.page_id, sync.line_id);
     APP_PbTxEncodeScrollSync(&sync);

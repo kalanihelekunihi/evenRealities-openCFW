@@ -188,3 +188,12 @@ added covered 37 of 233 uncovered 196 bytes 108614
   still carry a 2.2.6.10 value that 2.2.9.22 changed (to-do list, overlaps the tracker).
 - Build 05:08, ident2 unchanged (only the audit objects + g2c). Sim v22922l: DFU_SAME, HCI 924,
   adv 1, display 2, faults 0.
+
+## 05:22 teleprompt protocol (2.2.9.22)
+- File list 0xf52 -> 0xf54 (menu config: has @0xf52, mode @0xf53); new file_list action body (0x5a612c) applies mode<3 when not running.
+- ScrollSync 3 -> 2 u32 (mode dropped): Tx encoder (log 0xec->0x11f), UI sync_send (memset 8, log 0x30f->0x3fa), pb field_info/desc counts.
+- New command 0xa9 -> controller event 10 (mode_switch_rsp, len 1), action teleprompt_action_mode_switch_rsp_5a66cc posts UI 18/19; EVENT_COUNT 10 -> 11.
+- pb descriptors: field_info_6d7ee8 [34], 78c4dc, submsg 78eacc/7390a4[16], new u8/empty msgdescs, main count 17.
+- Log lines: data_recv 0xd0/0xe0, controller post 0x8a/0x8c/0x91, mode handler 0x63/0x67/0x6e/0x75, scroll_sync action 0x1a0/0x1a4.
+- Each site checked against 922 disasm; ident 2.2.6.10/2.2.7.14/2.2.8.4 unchanged (only audit objects + g2c foreign); sim v22922m DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Next: UI FSM grows 17 -> 20 events (MODE_APPLIED/MODE_FAILED/END_SESSION) with ~240 new lines in teleprompt_ui.c; then new function bodies largest first.

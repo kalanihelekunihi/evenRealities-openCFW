@@ -359,9 +359,16 @@ static const uint32_t field_info_783dd4[4] = {
     0x00011605u, 0x00420000u, 0x00011609u, 0x00820042u,
 };
 /* ROM 0x78c4dc */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x7ad51c: optional menu config (has @0xf52, u8 mode @0xf53) after the 20 items. */
+static const uint32_t field_info_78c4dc[4] = {
+    0x20142805u, 0x00c40002u, 0x10011809u, 0x00010f53u,
+};
+#else
 static const uint32_t field_info_78c4dc[2] = {
     0x20142805u, 0x00c40002u,
 };
+#endif
 /* ROM 0x772a08 */
 static const uint32_t field_info_772a08[6] = {
     0x00011205u, 0x00040000u, 0x00011209u, 0x00040004u,
@@ -399,21 +406,27 @@ static const uint32_t field_info_783de8[4] = {
     0x40001204u, 0x40041208u, 0x4008120cu, 0x400c1210u,
 };
 /* ROM 0x6d7ee8 */
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const uint32_t field_info_6d7ee8[34] = {
+#elif G2_FW_AT_LEAST(2, 2, 7, 14)
 /* 2.2.7.14 ROM 0x6ac764: field 14 (PageLoadDone, 8-byte submessage) added */
 static const uint32_t field_info_6d7ee8[28] = {
 #else
 static const uint32_t field_info_6d7ee8[26] = {
 #endif
     0x00011205u, 0x00010000u, 0x00011209u, 0x00010001u,
-    0x2001380du, 0x00300004u, 0x20013811u, 0x0f520004u,
+    0x2001380du, 0x00300004u, 0x20013811u, G2_FW_SINCE(2, 2, 9, 22, 0x0f540004u, 0x0f520004u),
     0x20013815u, 0x040c0004u, 0x20013819u, 0x000c0004u,
     0x2001381du, 0x00020004u, 0x20013821u, 0x00010004u,
     0x20013825u, 0x00420004u, 0x20013829u, 0x00040004u,
-    0x2001382du, 0x000c0004u, 0x20013831u, 0x00010004u,
+    0x2001382du, G2_FW_SINCE(2, 2, 9, 22, 0x00080004u, 0x000c0004u), 0x20013831u, 0x00010004u,
     0x20013835u, 0x00100004u,
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     0x20013839u, 0x00080004u,
+#endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 ROM 0x6eda10: fields 15..17, one-byte submessages */
+    0x2001383du, 0x00010004u, 0x20013841u, 0x00010004u, 0x20013845u, 0x00010004u,
 #endif
 };
 /* ROM 0x77cebc */
@@ -652,7 +665,12 @@ static const pb_msgdesc_t *const submsg_info_78eac4[2] = {&g2_pb_msgdesc_77c334,
 /* ROM 0x78f420 */
 static const pb_msgdesc_t *const submsg_info_78f420[1] = {NULL};
 /* ROM 0x78eacc */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const pb_msgdesc_t g2_pb_msgdesc_922_u8;
+static const pb_msgdesc_t *const submsg_info_78eacc[3] = {&g2_pb_msgdesc_77c31c, &g2_pb_msgdesc_922_u8, NULL}; /* 2.2.9.22 ROM 0x7b62e4 */
+#else
 static const pb_msgdesc_t *const submsg_info_78eacc[2] = {&g2_pb_msgdesc_77c31c, NULL};
+#endif
 /* ROM 0x78f428 */
 static const pb_msgdesc_t *const submsg_info_78f428[1] = {NULL};
 /* ROM 0x78f42c */
@@ -682,8 +700,18 @@ static const pb_msgdesc_t *const submsg_info_797ae0[1] = {NULL};
 /* 2.2.7.14 ROM 0x7845d4 */
 static const pb_msgdesc_t g2_pb_msgdesc_7845d4 = {
     field_info_794a4c, submsg_info_797ae0, NULL, NULL, 2u, 0u, 2u};
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x7a5368 / 0x7a5470 / 0x7a5488: {uint8 = 1}; 0x7a54a0: empty message. */
+static const pb_msgdesc_t g2_pb_msgdesc_922_u8 = {
+    field_info_78eadc, submsg_info_797ae0, NULL, NULL, 1u, 0u, 1u};
+static const pb_msgdesc_t g2_pb_msgdesc_922_empty = {
+    field_info_78f434, submsg_info_797ae0, NULL, NULL, 0u, 0u, 0u};
+/* 2.2.9.22 ROM 0x730550 */
+static const pb_msgdesc_t *const submsg_info_7390a4[16] = {&g2_pb_msgdesc_77c34c, &g2_pb_msgdesc_77c364, &g2_pb_msgdesc_77c37c, &g2_pb_msgdesc_77c394, &g2_pb_msgdesc_77c3ac, &g2_pb_msgdesc_77c3c4, &g2_pb_msgdesc_77c3dc, &g2_pb_msgdesc_77c3f4, &g2_pb_msgdesc_77c424, &g2_pb_msgdesc_77c40c, &g2_pb_msgdesc_77c43c, &g2_pb_msgdesc_7845d4, &g2_pb_msgdesc_922_u8, &g2_pb_msgdesc_922_u8, &g2_pb_msgdesc_922_empty, NULL};
+#else
 /* 2.2.7.14 ROM 0x735e30 */
 static const pb_msgdesc_t *const submsg_info_7390a4[13] = {&g2_pb_msgdesc_77c34c, &g2_pb_msgdesc_77c364, &g2_pb_msgdesc_77c37c, &g2_pb_msgdesc_77c394, &g2_pb_msgdesc_77c3ac, &g2_pb_msgdesc_77c3c4, &g2_pb_msgdesc_77c3dc, &g2_pb_msgdesc_77c3f4, &g2_pb_msgdesc_77c424, &g2_pb_msgdesc_77c40c, &g2_pb_msgdesc_77c43c, &g2_pb_msgdesc_7845d4, NULL};
+#endif
 #else
 static const pb_msgdesc_t *const submsg_info_7390a4[12] = {&g2_pb_msgdesc_77c34c, &g2_pb_msgdesc_77c364, &g2_pb_msgdesc_77c37c, &g2_pb_msgdesc_77c394, &g2_pb_msgdesc_77c3ac, &g2_pb_msgdesc_77c3c4, &g2_pb_msgdesc_77c3dc, &g2_pb_msgdesc_77c3f4, &g2_pb_msgdesc_77c424, &g2_pb_msgdesc_77c40c, &g2_pb_msgdesc_77c43c, NULL};
 #endif
@@ -892,7 +920,7 @@ static const pb_msgdesc_t g2_pb_msgdesc_77c31c = {
     field_info_783dd4, submsg_info_78f420, NULL, NULL, 2u, 0u, 2u};
 /* ROM 0x77c364 */
 static const pb_msgdesc_t g2_pb_msgdesc_77c364 = {
-    field_info_78c4dc, submsg_info_78eacc, NULL, NULL, 1u, 0u, 1u};
+    field_info_78c4dc, submsg_info_78eacc, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 2u, 1u), 0u, G2_FW_SINCE(2, 2, 9, 22, 2u, 1u)}; /* 2.2.9.22 ROM 0x7a5380 */
 /* ROM 0x77c37c */
 static const pb_msgdesc_t g2_pb_msgdesc_77c37c = {
     field_info_772a08, submsg_info_78f428, NULL, NULL, 3u, 0u, 3u};
@@ -913,7 +941,7 @@ static const pb_msgdesc_t g2_pb_msgdesc_77c3f4 = {
     field_info_78ead4, submsg_info_78f440, NULL, NULL, 1u, 0u, 1u};
 /* ROM 0x77c424 */
 static const pb_msgdesc_t g2_pb_msgdesc_77c424 = {
-    field_info_789710, submsg_info_78f448, NULL, NULL, 3u, 0u, 3u};
+    field_info_789710, submsg_info_78f448, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 2u, 3u), 0u, G2_FW_SINCE(2, 2, 9, 22, 2u, 3u)}; /* 2.2.9.22 ROM 0x7a5440: ScrollSync {page, line} */
 /* ROM 0x77c40c */
 static const pb_msgdesc_t g2_pb_msgdesc_77c40c = {
     field_info_78eadc, submsg_info_78f444, NULL, NULL, 1u, 0u, 1u};
@@ -922,8 +950,8 @@ static const pb_msgdesc_t g2_pb_msgdesc_77c43c = {
     field_info_783de8, submsg_info_78f44c, NULL, NULL, 4u, 0u, 4u};
 /* ROM 0x77c304, teleprompt service (pb_service_teleprompt.c) */
 const pb_msgdesc_t g2_teleprompt_pb_msgdesc_77c304 = {
-    field_info_6d7ee8, submsg_info_7390a4, NULL, NULL, G2_FW_SINCE(2, 2, 7, 14, 14u, 13u), 0u,
-    G2_FW_SINCE(2, 2, 7, 14, 14u, 13u)}; /* 2.2.7.14 ROM 0x78449c */
+    field_info_6d7ee8, submsg_info_7390a4, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 17u, G2_FW_SINCE(2, 2, 7, 14, 14u, 13u)), 0u,
+    G2_FW_SINCE(2, 2, 9, 22, 17u, G2_FW_SINCE(2, 2, 7, 14, 14u, 13u))}; /* 2.2.7.14 ROM 0x78449c; 2.2.9.22 ROM 0x7a5308 */
 /* ROM 0x77ced4 */
 static const pb_msgdesc_t g2_pb_msgdesc_77ced4 = {
     field_info_77cebc, submsg_info_78f4e4, NULL, NULL, 4u, 0u, 4u};

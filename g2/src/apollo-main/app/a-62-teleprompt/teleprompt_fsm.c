@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include "g2_teleprompt_page_data.h"
 
-#define TELEPROMPT_EVENT_COUNT 10u
+#define TELEPROMPT_EVENT_COUNT G2_FW_SINCE(2, 2, 9, 22, 11u, 10u) /* 2.2.9.22: + MODE_SWITCH_RSP */
 #define DEVICE_ROLE_MASTER 1u
 #define AUDIO_USER_TELEPROMPT 2u
 
@@ -107,6 +107,9 @@ int32_t teleprompt_action_app_pause_58ceb4(g2_teleprompt_fsm_ctrl_t *ctrl, const
 int32_t teleprompt_action_app_resume_58cec2(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len);
 int32_t teleprompt_action_app_exit_58cf12(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len);
 int32_t teleprompt_action_file_list_58cf50(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+int32_t teleprompt_action_mode_switch_rsp_5a66cc(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len);
+#endif
 
 #define P09_ACTION(fn) ((teleprompt_action_t)(void (*)(void))(fn))
 
@@ -121,6 +124,9 @@ static const teleprompt_action_t teleprompt_actions[TELEPROMPT_EVENT_COUNT] = { 
     P09_ACTION(teleprompt_action_ai_sync_58d0d0),
     P09_ACTION(teleprompt_action_scroll_sync_58d228),
     P09_ACTION(teleprompt_action_heartbeat_58d2f4),
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    teleprompt_action_mode_switch_rsp_5a66cc, /* 2.2.9.22 table ROM 0x76a814 */
+#endif
 };
 
 static const char ev_none[] = "TELEPROMPT_EVENT_NONE"; /* ROM 0x77c454 */
@@ -133,10 +139,16 @@ static const char ev_page_data[] = "TELEPROMPT_EVENT_PAGE_DATA"; /* ROM 0x772ae8
 static const char ev_ai_sync[] = "TELEPROMPT_EVENT_AI_SYNC"; /* ROM 0x772b04 */
 static const char ev_scroll_sync[] = "TELEPROMPT_EVENT_SCROLL_SYNC"; /* ROM 0x765d30 */
 static const char ev_heartbeat[] = "TELEPROMPT_EVENT_HEARTBEAT"; /* ROM 0x772b20 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char ev_mode_switch_rsp[] = "TELEPROMPT_EVENT_MODE_SWITCH_RSP";
+#endif
 
 static const char *g2_teleprompt_event_names[TELEPROMPT_EVENT_COUNT] = { /* RAM 0x20003dc0 */
     ev_none, ev_app_start, ev_app_pause, ev_app_resume, ev_app_exit,
     ev_file_list, ev_page_data, ev_ai_sync, ev_scroll_sync, ev_heartbeat,
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    ev_mode_switch_rsp,
+#endif
 };
 
 /* Two-word event reports sent to the phone (ROM 0x78eae4 / 0x78eaec). */
@@ -200,8 +212,20 @@ static const char resume_msg_c[] = "[teleprompt.fsm]teleprompt_action_resume"; /
 static const char fn_file_list[] = "teleprompt_action_file_list"; /* ROM 0x772bac */
 static const char fl_null[] = "file_list is NULL"; /* ROM 0x783e38 */
 static const char fl_null_c[] = "[teleprompt.fsm]file_list is NULL"; /* ROM 0x75acf8 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char fl_count[] = "file_count=%d, has_menu_config=%d";
+static const char fl_count_c[] = "[teleprompt.fsm]file_count=%d, has_menu_config=%d";
+static const char fl_bad_mode[] = "ignore invalid file list menu mode=%d";
+static const char fl_bad_mode_c[] = "[teleprompt.fsm]ignore invalid file list menu mode=%d";
+static const char fn_mode_switch_rsp[] = "teleprompt_action_mode_switch_rsp";
+static const char msr_null[] = "mode switch rsp is NULL";
+static const char msr_null_c[] = "[teleprompt.fsm]mode switch rsp is NULL";
+static const char msr_rsp[] = "mode switch response: err=%d";
+static const char msr_rsp_c[] = "[teleprompt.fsm]mode switch response: err=%d";
+#else
 static const char fl_count[] = "file_count=%d"; /* ROM 0x789750 */
 static const char fl_count_c[] = "[teleprompt.fsm]file_count=%d"; /* ROM 0x765db0 */
+#endif
 
 #define TP_LOG(level, fn, line, msg, cflags, cmsg, ...)                                      \
     do {                                                                                     \
@@ -231,11 +255,11 @@ const char *teleprompt_event_name_58c892(uint8_t event)
 int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint32_t len)
 {
     if (event >= TELEPROMPT_EVENT_COUNT) {
-        TP_LOG(1u, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 0x61u, 0x60u), ev_invalid, 0x04000000u, ev_invalid_c);
+        TP_LOG(1u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x63u, G2_FW_SINCE(2, 2, 7, 14, 0x61u, 0x60u)), ev_invalid, 0x04000000u, ev_invalid_c);
         return -1;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 101u, 100u), ev_recv, event,
+        audio_log_extended(3u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 103u, G2_FW_SINCE(2, 2, 7, 14, 101u, 100u)), ev_recv, event,
                            teleprompt_event_name_58c892(event));
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c800000u, ev_recv_c, ev_recv_c, event, teleprompt_event_name_58c892(event));
@@ -243,7 +267,7 @@ int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint3
     teleprompt_action_t action = teleprompt_actions[event];
     if (action == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 0x6cu, 0x6bu), ev_no_action, event,
+            audio_log_extended(2u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x6eu, G2_FW_SINCE(2, 2, 7, 14, 0x6cu, 0x6bu)), ev_no_action, event,
                                teleprompt_event_name_58c892(event));
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08800000u, ev_no_action_c, ev_no_action_c, event,
@@ -252,7 +276,7 @@ int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint3
     }
     int32_t ret = action(&g2_teleprompt_fsm_ctrl, data, len);
     if (ret != 0)
-        TP_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 0x73u, 0x72u), ev_failed, 0x08000000u, ev_failed_c);
+        TP_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x75u, G2_FW_SINCE(2, 2, 7, 14, 0x73u, 0x72u)), ev_failed, 0x08000000u, ev_failed_c);
     return ret;
 }
 
@@ -420,12 +444,52 @@ int32_t teleprompt_action_file_list_58cf50(g2_teleprompt_fsm_ctrl_t *ctrl, const
     (void)ctrl;
     (void)len;
     if (data == NULL) {
-        TP_LOG(1u, fn_file_list, G2_FW_SINCE(2, 2, 7, 14, 0x11bu, 0x10fu), fl_null, 0x04000000u, fl_null_c);
+        TP_LOG(1u, fn_file_list, G2_FW_SINCE(2, 2, 9, 22, 0x128u, G2_FW_SINCE(2, 2, 7, 14, 0x11bu, 0x10fu)), fl_null, 0x04000000u, fl_null_c);
         return -1;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x5a612c: the list carries an optional menu config (has @0xf52, mode @0xf53);
+     * while no session runs it presets the document mode. */
+    const uint8_t *fl = data;
+    if (audio_log_flags() & 2u)
+        audio_log_extended(3u, module_tag, source_file, fn_file_list, 0x12cu, fl_count, *(const uint16_t *)data,
+                           fl[0xf52]);
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        (void)compress_log_output(0x0c800000u, fl_count_c, fl_count_c, *(const uint16_t *)data, fl[0xf52]);
+    if (ctrl->running == 0u && fl[0xf52] != 0u) {
+        uint8_t mode = fl[0xf53];
+        if (mode < 3u)
+            ctrl->config.mode = mode;
+        else
+            TP_LOG(2u, fn_file_list, 0x135u, fl_bad_mode, 0x08400000u, fl_bad_mode_c, mode);
+    }
+#else
     uint32_t count = *(const uint16_t *)data;
     TP_LOG(3u, fn_file_list, G2_FW_SINCE(2, 2, 7, 14, 0x11fu, 0x113u), fl_count, 0x0c400000u, fl_count_c, count);
+#endif
     teleprompt_file_list_update(data);
     (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_FILE_LIST, 0u);
     return 0;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x5a66cc (new): phone's answer to a mode switch (command 0xa9 -> event 10, one byte
+ * err). Posts controller/UI event 18 (TELEPROMPT_UI_EVENT_MODE_APPLIED) on err == 0, else 19
+ * (MODE_FAILED). */
+#define TELEPROMPT_CTRL_MODE_APPLIED 18u
+#define TELEPROMPT_CTRL_MODE_FAILED 19u
+int32_t teleprompt_action_mode_switch_rsp_5a66cc(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len)
+{
+    const uint8_t *rsp = data;
+    (void)ctrl;
+    (void)len;
+    if (rsp == NULL) {
+        TP_LOG(1u, fn_mode_switch_rsp, 0x1c4u, msr_null, 0x04000000u, msr_null_c);
+        return -1;
+    }
+    uint8_t ok = rsp[0] == 0u ? 1u : 0u;
+    TP_LOG(3u, fn_mode_switch_rsp, 0x1c9u, msr_rsp, 0x0c400000u, msr_rsp_c, rsp[0]);
+    (void)teleprompt_controller_post_589b68(ok != 0u ? TELEPROMPT_CTRL_MODE_APPLIED : TELEPROMPT_CTRL_MODE_FAILED, 0u);
+    return 0;
+}
+#endif

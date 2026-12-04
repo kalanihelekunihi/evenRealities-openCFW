@@ -215,13 +215,13 @@ int32_t teleprompt_action_scroll_sync_58d228(g2_teleprompt_fsm_ctrl_t *ctrl, con
     (void)ctrl;
     if (sync == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_scroll_sync, G2_FW_SINCE(2, 2, 7, 14, 0x188u, 0x178u), scroll_null);
+            audio_log_extended(1u, module_tag, source_file, fn_scroll_sync, G2_FW_SINCE(2, 2, 9, 22, 0x1a0u, G2_FW_SINCE(2, 2, 7, 14, 0x188u, 0x178u)), scroll_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, scroll_null_short, scroll_null_short);
         return -1;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_scroll_sync, G2_FW_SINCE(2, 2, 7, 14, 0x18cu, 0x17cu), scroll_fmt,
+        audio_log_extended(3u, module_tag, source_file, fn_scroll_sync, G2_FW_SINCE(2, 2, 9, 22, 0x1a4u, G2_FW_SINCE(2, 2, 7, 14, 0x18cu, 0x17cu)), scroll_fmt,
                            sync->page_id, sync->line_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0c800000u, scroll_fmt_short, scroll_fmt_short,

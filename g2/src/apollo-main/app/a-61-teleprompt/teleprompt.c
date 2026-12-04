@@ -249,14 +249,14 @@ uint32_t teleprompt_controller_post_589b68(uint8_t event, uint32_t arg)
     request.event = event;
     request.value = arg;
     if (audio_quicklist_refresh_enabled_4434d0(TP_APP_ID) != 1u) {
-        TP_LOG(2u, fn_request_display, G2_FW_SINCE(2, 2, 7, 14, 0x8fu, 0x8eu), 0x08000000u, msg_not_running);
+        TP_LOG(2u, fn_request_display, G2_FW_SINCE(2, 2, 9, 22, 0x91u, G2_FW_SINCE(2, 2, 7, 14, 0x8fu, 0x8eu)), 0x08000000u, msg_not_running);
         return 0u;
     }
     if (event == TP_REQ_ELAPSED)
-        TP_LOG(4u, fn_request_display, G2_FW_SINCE(2, 2, 7, 14, 0x88u, 0x87u), 0x10c00000u, msg_request, TP_REQ_ELAPSED,
+        TP_LOG(4u, fn_request_display, G2_FW_SINCE(2, 2, 9, 22, 0x8au, G2_FW_SINCE(2, 2, 7, 14, 0x88u, 0x87u)), 0x10c00000u, msg_request, TP_REQ_ELAPSED,
                teleprompt_ui_event_name_5540d6(TP_REQ_ELAPSED), arg);
     else
-        TP_LOG(3u, fn_request_display, G2_FW_SINCE(2, 2, 7, 14, 0x8au, 0x89u), 0x0cc00000u, msg_request, event,
+        TP_LOG(3u, fn_request_display, G2_FW_SINCE(2, 2, 9, 22, 0x8cu, G2_FW_SINCE(2, 2, 7, 14, 0x8au, 0x89u)), 0x0cc00000u, msg_request, event,
                teleprompt_ui_event_name_5540d6(event), arg);
     return audio_uart_master_display_refresh(TP_APP_ID, &request, sizeof request, 0u);
 }
@@ -304,16 +304,19 @@ int32_t teleprompt_data_recv_handler_589d74(const uint8_t *msg)
         case 3u: return teleprompt_machine_handler_58c89e(3u, payload, 0x30u);
         case 4u: return teleprompt_machine_handler_58c89e(4u, payload, 0x30u);
         default:
-            TP_LOG(2u, fn_data_recv, G2_FW_SINCE(2, 2, 7, 14, 0xceu, 0xcdu), 0x08400000u, msg_unknown_ctrl, payload[0]);
+            TP_LOG(2u, fn_data_recv, G2_FW_SINCE(2, 2, 9, 22, 0xd0u, G2_FW_SINCE(2, 2, 7, 14, 0xceu, 0xcdu)), 0x08400000u, msg_unknown_ctrl, payload[0]);
             return -1;
         }
-    case 0x02u: return teleprompt_machine_handler_58c89e(5u, payload, 0xf52u);
+    case 0x02u: return teleprompt_machine_handler_58c89e(5u, payload, G2_FW_SINCE(2, 2, 9, 22, 0xf54u, 0xf52u));
     case 0x03u: return teleprompt_machine_handler_58c89e(6u, payload, 0x40cu);
     case 0x04u: return teleprompt_machine_handler_58c89e(7u, payload, 0x0cu);
-    case 0xa5u: return teleprompt_machine_handler_58c89e(8u, payload, 0x0cu);
+    case 0xa5u: return teleprompt_machine_handler_58c89e(8u, payload, G2_FW_SINCE(2, 2, 9, 22, 0x08u, 0x0cu));
     case 0xffu: return teleprompt_machine_handler_58c89e(9u, payload, 0x10u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case 0xa9u: return teleprompt_machine_handler_58c89e(10u, payload, 0x01u); /* mode switch response (0x5a1ae2) */
+#endif
     default:
-        TP_LOG(2u, fn_data_recv, G2_FW_SINCE(2, 2, 7, 14, 0xdcu, 0xdbu), 0x08400000u, msg_unknown_command, msg[0]);
+        TP_LOG(2u, fn_data_recv, G2_FW_SINCE(2, 2, 9, 22, 0xe0u, G2_FW_SINCE(2, 2, 7, 14, 0xdcu, 0xdbu)), 0x08400000u, msg_unknown_command, msg[0]);
         return -1;
     }
 }

@@ -11,7 +11,7 @@
 
 #define G2_TELEPROMPT_PAGE_SLOTS 20u      /* page cache ring, slot = page % 20 */
 #define G2_TELEPROMPT_PAGE_SIZE 0x40cu    /* decoded PageData message */
-#define G2_TELEPROMPT_FILE_LIST_SIZE 0xf52u
+#define G2_TELEPROMPT_FILE_LIST_SIZE G2_FW_SINCE(2, 2, 9, 22, 0xf54u, 0xf52u) /* 2.2.9.22: + menu config has/mode */
 
 /* Decoded PageData payload as stored in a cache slot. */
 typedef struct {
