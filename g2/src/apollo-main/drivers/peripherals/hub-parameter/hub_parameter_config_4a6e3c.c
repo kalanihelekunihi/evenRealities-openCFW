@@ -1,5 +1,6 @@
 /* Native HUB_ParameterConfig, 0x4a6e3c..0x4a6eca. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern volatile uint16_t audio_uart_hub_role_cell; /* stock RAM 0x20004526 */
 extern uint32_t audio_log_flags(void);
@@ -21,7 +22,7 @@ uint32_t audio_hub_parameter_config_4a6e3c(uint32_t type,
 {
     if (audio_uart_hub_role_cell == 2u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, 0x1a1u, denied);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x19du, 0x1a1u), /* 2.2.9.22 0x4b81d2 */ denied);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04000000u, denied_short,

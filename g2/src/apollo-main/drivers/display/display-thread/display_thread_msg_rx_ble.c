@@ -1,6 +1,9 @@
 /* Full native Thread_MsgRxFromBle 0x48f12c. Manager RAM0x20003ffc is a
  * direct object, with thread at +8 and CMSIS queue at +12. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* 2.2.9.22 Thread_MsgRxFromBle 0x4858fc: every log line +15. */
+#define L(line) G2_FW_SINCE(2, 2, 9, 22, (line) + 15u, (line))
 #include <stddef.h>
 extern uint8_t audio_ble_rx_thread_state[]; /* selected RAM0x20003ffc */
 extern void *file_heap_allocate(uint32_t);
@@ -47,17 +50,17 @@ int32_t audio_uart_thread_msg_rx_from_ble_48f12c(uint32_t id,const void *bytes,u
     uint16_t size=(uint16_t)length;
     uint8_t *manager=audio_ble_rx_thread_state;
     if (bytes==0) {
-        log_error(0x13eu,no_buffer,no_buffer_short,0,0u);
+        log_error(L(0x13eu),no_buffer,no_buffer_short,0,0u);
         return -1;
     }
     void *queue=*(void **)(void *)(manager+12u);
     if (queue==0) {
-        log_error(0x143u,no_queue,no_queue_short,0,0u);
+        log_error(L(0x143u),no_queue,no_queue_short,0,0u);
         return -1;
     }
     uint8_t *node=file_heap_allocate(((uint32_t)size+11u)&~3u);
     if (node==0) {
-        log_error(0x14du,no_memory,no_memory_short,(int32_t)size,1u);
+        log_error(L(0x14du),no_memory,no_memory_short,(int32_t)size,1u);
         return -1;
     }
     (void)memset(node+8u,0,size);
@@ -67,7 +70,7 @@ int32_t audio_uart_thread_msg_rx_from_ble_48f12c(uint32_t id,const void *bytes,u
     uint32_t count=audio_cmsis_queue_get_count(queue);
     uint32_t capacity=audio_cmsis_queue_get_capacity(queue);
     if ((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,source,function,0x15du,occupancy,count,capacity);
+        audio_log_extended(4u,module,source,function,L(0x15du),occupancy,count,capacity);
     if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,occupancy_short,occupancy_short,count,capacity);
     int32_t status=audio_cmsis_queue_put(queue,&node,0u,500u);
@@ -75,7 +78,7 @@ int32_t audio_uart_thread_msg_rx_from_ble_48f12c(uint32_t id,const void *bytes,u
         (void)audio_thread_flags_set(*(void **)(void *)(manager+8u),0x400000u);
         return 0;
     }
-    log_error(0x160u,put_failed,put_failed_short,status,1u);
+    log_error(L(0x160u),put_failed,put_failed_short,status,1u);
     audio_file_heap_free(node);
     return -1;
 }

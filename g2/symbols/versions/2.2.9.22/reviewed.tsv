@@ -124,3 +124,12 @@ new_address	name	verdict
 0x00486C80	svc_universal_setting_init	removed row: found at 0x486c80 (added span 0x486b3e, similarity 0.95), log lines 0x143/0x14a/0x151/0x159 +1 only; ported in g2/src/apollo-main/drivers/peripherals/ring-hand/display_ring_hand_initialize.c
 0x0055DB4C	navigation_free_max_map_buffer	removed row: found at 0x55db4c (similarity 0.93), log line 0x206 -> 0x240 only; ported in g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_max_map.c
 0x004700C2	SVC_Settings_GetMaxLum	mis-mapped row: the body is at 0x4700a0 (similarity 0.95), log lines 0x1ec/0x1f8/0x204 +10 only; ported in g2/src/apollo-main/drivers/display/display-driver/display_driver_max_lum.c
+0x004CE170	app_ble_phone_type_get	mis-mapped row: 0x4ce170 is a 2-byte bx lr stub with no direct callers; app_ble_phone_type_get itself is unchanged at 0x4c9566 (same three instructions, only its RAM literal moves), so the C needs no change
+0x00443B84	compress_log_export_notify	removed row: found at 0x443b84 (similarity 0.97), log lines 0x15d/0x171 -> 0x1c5/0x1d9 only
+0x00443B3C	compress_log_export_timeout_callback	removed row: found at 0x443b3c, log line 0x157 -> 0x1bf only
+0x00461034	SyncModuleSendDataHandler	removed row: found at 0x461034 (similarity 0.97), log lines 1510/1513/1559/1568/1571 -> 1501/1504/1550/1559/1562 only
+0x0047F626	OTA_FileSystemSetBootloaderFlag	removed row: found at 0x47f626 (similarity 0.98), log lines 186/193/203 -> 212/219/229 only
+0x00482D80	AppDbSetKey	removed row: found at 0x482d80 (similarity 0.95), all ten log lines +381 only
+0x004858FC	Thread_MsgRxFromBle	removed row: found at 0x4858fc (similarity 0.94), all five log lines +15 only
+0x004B81D2	HUB_ParameterConfig	removed row: found at 0x4b81d2 (similarity 0.98), log line 417 -> 413 only
+0x00486BAE	svc_universal_setting_set_gesture_apptype	removed row: found at 0x486bae (similarity 0.96), log lines 299/309 -> 300/310 only

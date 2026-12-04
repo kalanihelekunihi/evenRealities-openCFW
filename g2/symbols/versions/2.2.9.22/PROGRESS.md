@@ -471,3 +471,19 @@ added covered 37 of 233 uncovered 196 bytes 108614
   health_ext_widget_page_create (real body 0x50f9e4) is part of the health highlight feature (+0x5cd status,
   LOOKING_GOOD / GATHERING_INSIGHTS labels); left with health_data_manager.
   Tracker now: changed-done 131 / 548, const-done 344 / 364, removed-handled 76 / 279, added 14 / 233.
+
+## 08:05 CST — log lines of still-present "removed" rows
+
+Ported the 922 log-line numbers for functions functions.tsv lists as removed but which still exist (tp/removedremap.txt). Each site was read from the 922 and 8.4 disassembly (dlit/dlito), and the built 922 objects were checked for the new immediates:
+- compress_log_export_notify 0x443b84: 0x15d/0x171 -> 0x1c5/0x1d9; compress_log_export_timeout_callback 0x443b3c: 0x157 -> 0x1bf.
+- SyncModuleSendDataHandler 0x461034 (process_event2.c): 1510/1513/1559/1568/1571 -> 1501/1504/1550/1559/1562.
+- svc_universal_setting_set_gesture_apptype 0x486bae: 299/309 -> 300/310.
+- OTA_FileSystemSetBootloaderFlag 0x47f626: 186/193/203 -> 212/219/229.
+- AppDbSetKey 0x482d80 (key_store.c): all ten lines +381 (1658..1712 -> 2039..2093).
+- Thread_MsgRxFromBle 0x4858fc: all five lines +15.
+- HUB_ParameterConfig 0x4b81d2: 417 -> 413.
+- app_ble_phone_type_get: reviewed as a mis-mapped row (no C change).
+Build rc=0 for all four versions, ident2 20 DIFF (baseline), sims ah/ai DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+Open: compress_log_sync_to_files (922 0x4439e4) is a real rewrite, not a line move. It adds a fallback open path and error checks, and drops the "[SYNC] <<< sync_to_files done" log. It is not ported yet. Also open: file_write and file_heap_* +8 lines, and the body changes listed at 07:47.
+Tracker: changed-done 136/548, const-done 344/364, removed-handled 81/279, added 16/233.

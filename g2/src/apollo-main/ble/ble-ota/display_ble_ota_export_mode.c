@@ -18,7 +18,7 @@ void audio_ble_ota_export_mode_set(uint32_t requested) {
     volatile uint32_t *flag=&audio_ble_bootloader_flag;
     uint32_t previous=*flag;
     if(audio_log_level()&2u)
-      audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xbau, 0x98u),
+      audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0xd4u, G2_FW_SINCE(2, 2, 7, 14, 0xbau, 0x98u)) /* 2.2.9.22 0x47f626 */,
         "OTA_FileSystemSetBootloaderFlag: 0x%x, 0x%x",previous,requested);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x10800000u,
@@ -30,7 +30,7 @@ void audio_ble_ota_export_mode_set(uint32_t requested) {
     (void)audio_queue_copy_bytes(page,audio_ble_ota_flag_seed,16u);
     page[0]=requested;
     if(audio_log_level()&2u)
-      audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xc1u, 0x9fu),
+      audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0xdbu, G2_FW_SINCE(2, 2, 7, 14, 0xc1u, 0x9fu)),
         "APP will write value at 0x%x: 0x%x",(uint32_t)(uintptr_t)flag,requested);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x10800000u,
@@ -41,7 +41,7 @@ void audio_ble_ota_export_mode_set(uint32_t requested) {
     __asm volatile("msr primask, %0" : : "r"(prior) : "memory");
     if(result!=0) {
       if(audio_log_level()&2u)
-        audio_log_extended(1u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xa9u),
+        audio_log_extended(1u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0xe5u, G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xa9u)),
           "Flash program failed: return code = 0x%x",result);
       if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x04400000u,
