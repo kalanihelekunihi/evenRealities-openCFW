@@ -510,3 +510,17 @@ None of these 922 addresses are in functions.tsv yet (stale mapping), so this ne
 
 922 0x4c957c (8.4 0x4bc354, C app_ble_accessors.c): ndiff shows only log line 0x432 -> 0x641 (1601); the other diffs are in the literal pool. Gated; the object shows #0x641. Build rc=0 for all four versions, ident2 20 DIFF, sim al DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 Still open from the removed-but-present list: compress_log_sync_to_files (rewrite), ble_state_skip_manual_start plus the pending-mode feature (08:13), APP_ConnectParamESSSetFastMode (same cluster), file_open, appDiscStart, osMessageQueueGet, teleprompt_timer_mgr_on_state_change, and health_data_save_single/mult.
+
+## 08:31 CST: fresh 2.2.8.4 -> 2.2.9.22 mapping for the "removed" rows
+
+functions.tsv (Strong rows untouched) listed 279 functions as removed; many only moved. New tracked overlay files:
+- **remap.tsv**, made by build/ws-app-20261122/v22922/remap/remap.py and finalize.py.
+  - Candidates: added.tsv spans, every BL target and every literal-pool function pointer in the 2.2.9.22 image.
+  - Score: normalised Thumb tokens (BL/B/literal/branch offsets masked; a body ends at the next prologue) via difflib, near the address predicted from neighbouring mapped rows.
+  - Accept: similarity >= 0.80 with a 0.10 margin over the runner-up. Small functions (< 32 B) must be token-identical. An address already held by a moved/changed-const row, or by a row within 0.10 of our score, goes to review.
+  - Contiguity rule: a review row is accepted when its 2.2.8.4 neighbour is accepted and the block moved together.
+  - Result: 131 accepted (16 token-identical "moved", 115 changed), 63 review, 94 with no candidate (genuinely gone or rewritten past recognition).
+  - Spot checks agree with every address verified by hand earlier: osMessageQueueGet, AppDbSetKey, Thread_MsgRxFromBle, HUB_ParameterConfig, file_*, APP_BleConnectPhoneTypeSet, svc_universal_setting_*, teleprompt_request_display, ble_state_skip_manual_start.
+- **new_functions.tsv**: the connection-parameter new-body spans (0x47a2e2..0x47c16c, 0x47c18c..0x47c66c) split into real functions. Boundaries come from the push/pop pairs in the disassembly. It includes conn_param_pending_mode_set 0x47a686, the two mode setters 0x47c2fc/0x47c378 and the reader 0x47a6a4, which sits where _bleSlaveConnUpdate was and grew from 252 to 694 B.
+- **track4.py**: accepted remap rows are classified as remap-moved / remap-done / remap-todo / remap-noC. Added spans covered by remapped bodies no longer count as added; spans containing new_functions rows are replaced by those rows.
+Tracker now: changed-done 136/548, const-done 344/364, removed-handled 52 + remap-moved 16 + remap-done 15. The rest are remap-todo 44, remap-noC 36, removed-todo 43 and removed-noC 73. Added covered 10/213, with 30 spans excluded as remapped old bodies. The earlier "removed-handled 83" counted some rows by name only; those now show up as remap-done or remap-todo at their real address.

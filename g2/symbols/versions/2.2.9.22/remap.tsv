@@ -1,0 +1,273 @@
+old_address	old_size	new_address	new_size	similarity	runner_up	class	status	name	claimed_by
+0x00442BA8	288			0	0	gone	gone?	getStartUpAppID	
+0x00443692	358			0	0	gone	gone?	display_language_index	
+0x00444144	196			0	0	gone	gone?	FUN_00444144	
+0x0044454A	114			0	0	gone	gone?	FUN_0044454a	
+0x00446BB8	78			0	0	gone	gone?	FUN_00446bb8	
+0x00446C06	874			0	0	gone	gone?	FUN_00446a5a	
+0x00448AFC	280			0	0	gone	gone?	OTA_SetInterface	
+0x00449E64	128	0x00443316	126	1.0	0.981	moved	review	osMessageQueueGet	
+0x0044A858	176	0x00443768	244	0.831	0	changed	accept	compress_log_manager_load	
+0x0044A94A	24	0x004438A2	24	1.0	0.741	moved	accept	compress_log_file_remove	
+0x0044A962	224			0	0	gone	gone?	_write_file_version_header	
+0x0044AA42	116			0	0	gone	gone?	compress_log_rotate_file	
+0x0044AAC0	286			0	0	gone	gone?	compress_log_sync_to_files	
+0x0044ABDE	68	0x00443B3C	72	0.963	0.852	changed	accept	compress_log_export_timeout_callback	
+0x0044AC2C	170	0x00443B84	170	0.971	0.707	changed	accept	compress_log_export_notify	
+0x0045EA04	276			0	0	gone	gone?	SyncModuleSendDataHandler	
+0x004604AA	18	0x00462056	62	0.8	0	changed	review:claimed	lv_i18n_get_current_locale	display_audio_handler_b:moved:
+0x004607C8	44			0	0	gone	gone?	menu_anim_time_sync_send	
+0x004613E8	364	0x0046484E	264	0.728	0.691	changed	review	rubber_band_anim_complete_cb	focus_change_anim_ready_cb:changed-const:0.913
+0x00461720	478			0	0	gone	gone?	trigger_rubber_band_effect	
+0x004669AE	232	0x00486A2E	236	0.97	0	changed	accept	svc_universal_setting_sync_handler	
+0x00466ABA	112	0x00486B3E	112	0.98	0	changed	accept	svc_universal_setting_get_gesture_apptype	
+0x00466B2A	210	0x00486BAE	210	0.978	0	changed	accept	svc_universal_setting_set_gesture_apptype	
+0x00466BFC	394	0x00486C80	540	0.975	0	changed	accept	svc_universal_setting_init	
+0x00468FDC	484	0x0046DC68	544	0.972	0	changed	accept:remaps-claimant	onboarding_ble_status_callback	onboarding_page_event_handler:changed:0.693
+0x0046DE52	96	0x0046C2EC	100	0.675	0	changed	review	task_deepsleep_disable_set	setting_handle_silent_mode_setting:moved:1.0
+0x0046DEB2	6	0x0047EE8A	18	1.0	1.0	moved	review	task_deepsleep_disable_get	
+0x0046E69A	24			0	0	gone	gone?	dmSlaveAdvStopOnDisconnect	
+0x0046E764	958			0	0	gone	gone?	FUN_0046e748	
+0x0046EB22	2422			0	0	gone	gone?	_bleSlaveProcMsg	
+0x00471144	170			0	0	gone	gone?	mx25u25643g_read_data	
+0x00475314	164	0x00457BF4	178	0.956	0	changed	accept	file_open	
+0x00475446	384	0x00457D34	400	0.971	0.717	changed	accept	file_write	
+0x00475A96	68	0x00458382	68	0.962	0	changed	accept	file_heap_allocate	
+0x00475ADA	62	0x004583C6	62	0.957	0	changed	accept	file_heap_free	
+0x00475B18	72	0x00458404	72	0.964	0	changed	accept	file_heap_reallocate	
+0x00475B60	160	0x0045844C	280	0.968	0.667	changed	accept	file_runtime_initialize	
+0x00477AA0	42	0x0047A2B8	42	1.0	0.571	moved	accept	FUN_00477a7c	
+0x00477ACA	252			0	0	gone	gone?	_bleSlaveConnUpdate	
+0x00477BC6	554	0x0047A95A	566	0.927	0.73	changed	accept	_isConnParamsFast	
+0x00477DF0	554	0x0047AB90	628	0.828	0.817	changed	accept:contiguous	_isConnParamsSlow	
+0x0047801A	1042	0x0047AE4C	1576	0.681	0	changed	accept:contiguous	_connectParamReq_impl	
+0x0047842C	344	0x0047B474	340	0.862	0.495	changed	accept	_connectParamReq	
+0x00478584	876	0x0047B5C8	932	0.833	0	changed	accept	_bleConnParaConnectEvt	
+0x004788F0	1596	0x0047B96C	2020	0.585	0	changed	accept:contiguous	_connUpdateFinishInd	
+0x00478F2C	28	0x0047C150	28	0.8	0	changed	review:small	ble_msgtx_set_config	
+0x00478F64	60	0x0047C18C	80	0.92	0	changed	accept	ble_state_skip_manual_start	
+0x00478FB0	148	0x0047C1DC	160	0.964	0	changed	accept	APP_ConnectParamESSSetFastMode	
+0x00479044	108	0x0047C27C	128	0.831	0.532	changed	accept	APP_ConnectParamOTASetFastMode	
+0x004790B0	26			0	0	gone	gone?	ble_param_reset_delayed_event	
+0x00479130	1220			0	0	gone	gone?	APP_ConnectParamHandler	
+0x00479720	106			0	0	gone	gone?	OTA_FileSystemSetBootloaderFlag	
+0x0047C844	740	0x00482D80	1236	0.76	0	changed	review	AppDbSetKey	FUN_0047cb04:changed:0.537
+0x0047D7B4	1072			0	0	gone	gone?	AppDbShowAllRecordsStatus	
+0x0047F194	2232	0x0047E440	2460	0.894	0	changed	accept	UX_LocalSystemStatusSyncHandler	
+0x0047FAEC	10	0x004ADE08	6	0.857	0.857	changed	review	UX_GetSelfOTAStatus	
+0x0047FAF6	12	0x0047EEBE	88	0.8	0.8	changed	review	UX_GetPeerOTAStatus	UX_GetPeerRingStatus:moved:
+0x00490524	120	0x0048553C	120	1.0	0.974	moved	review	thread_ble_msgrx	
+0x0049059E	40	0x004855B6	40	1.0	1.0	moved	review	threadBleMsgRxQueueInit	
+0x004905C8	10	0x004BD234	10	1.0	1.0	moved	review	threadBleMsgRxEnter	box_reconnect_timer_callback:moved:
+0x004905D2	10	0x004BD234	10	1.0	1.0	moved	review:dup	threadBleMsgRxReady	box_reconnect_timer_callback:moved:
+0x004905DC	44	0x0047D03C	44	1.0	0.97	moved	review	threadBleMsgRxInit	threadBleMsgTxInit:moved:
+0x00490608	24	0x004B79DC	24	1.0	1.0	moved	review	threadBleMsgRxDeinit	hub_thread_terminate:moved:
+0x00490620	256	0x00485638	298	0.882	0	changed	accept	_thread_pb_msg_handler	
+0x00490720	22	0x00485762	22	1.0	1.0	moved	accept:contiguous	threadBleMsgRxDispatchFlags	
+0x00490736	86	0x00485778	86	0.964	0.929	changed	accept:contiguous	_thread_exit	RPC_SyncRingStatusWithPeer:changed:0.645
+0x0049078C	270	0x004857CE	302	0.843	0.843	changed	accept:contiguous	Thread_BleMsgrxQueueClear	
+0x004908A0	504	0x004858FC	508	0.964	0	changed	accept	Thread_MsgRxFromBle	
+0x0049F8B8	710			0	0	gone	gone?	dashboard_page_event_handler	
+0x004A020C	64			0	0	gone	gone?	FUN_004a020c	
+0x004A0E76	66	0x004ACEB6	302	0.912	0.793	changed	accept	RING_ConnectPolicyResetRingConnectInfoThrottle	
+0x004A115C	68			0	0	gone	gone?	ring_master_scan_start	
+0x004A1FB0	4296			0	0	gone	gone?	_masterProcMsg	
+0x004A3EB8	10	0x004DD5EE	38	0.857	0.857	changed	review	auth_state_clear_wrapper	lv_draw_ambiq_get_default_unit:moved:
+0x004A4272	66			0	0	gone	gone?	FUN_004a424e	
+0x004A4424	8	0x004E2970	8	1.0	1.0	moved	review	central_publish_ring_link_ready_work_004a285c	dmPrivActClearResList:moved:
+0x004A6BB8	52			0	0	gone	gone?	semantic_set_motion_threshold	
+0x004A6C00	42			0	0	gone	gone?	semantic_emit_imu_event	
+0x004A6C2A	514			0	0	gone	gone?	DRV_IMUCheckHeadUpEvent	
+0x004A8098	36			0	0	gone	gone?	FUN_004a8098	
+0x004A828E	6	0x004B76F0	76	1.0	1.0	moved	review	semantic_set_state_20074678	semantic_set_state_20074674:moved:
+0x004A8294	6	0x004B76F0	76	1.0	1.0	moved	review:dup	semantic_set_state_2007467c	semantic_set_state_20074674:moved:
+0x004A829A	6	0x004DF92A	76	1.0	1.0	moved	review	semantic_get_flag_20074fdc	ble_hci_vendor_log_enabled:moved:
+0x004A82A0	6	0x004B76F0	76	1.0	1.0	moved	review:dup	semantic_set_state_20074680	semantic_set_state_20074674:moved:
+0x004A8B74	142	0x004B81D2	222	0.982	0	changed	accept:remaps-claimant	HUB_ParameterConfig	HUB_IMUFuncOpenHandler:changed:0.502
+0x004A8EA8	468	0x004BDDEC	700	0.382	0	changed	review	HUB_IMUFuncCloseHandler	BoxDetect_common_data_handler:changed:0.794
+0x004AA510	78	0x004B9E72	72	0.903	0	changed	review:claimed	ui_onboarding_main_sub_004A87D8	ui_onboarding_main_sub_004A86D2:changed:0.903
+0x004AA5E2	190			0	0	gone	gone?	onboarding_menu_show_with_animation	
+0x004AA6A0	188			0	0	gone	gone?	onboarding_menu_hide_with_animation	
+0x004ABFA8	2008			0	0	gone	gone?	Onboarding_ShowTouchTips	
+0x004AC784	80			0	0	gone	gone?	ui_onboarding_main_sub_004AAA4C	
+0x004ACD3C	94			0	0	gone	gone?	ui_onboarding_main_layout	
+0x004AD41C	884			0	0	gone	gone?	ui_onboarding_menu_create	
+0x004AE8A8	28			0	0	gone	gone?	FUN_004ae884	
+0x004AF8A0	44			0	0	gone	gone?	FUN_004af8a0	
+0x004B188C	48			0	0	gone	gone?		
+0x004B6B38	30			0	0	gone	gone?	AppSlaveClearAllBondingInfo	
+0x004B6C76	150			0	0	gone	gone?	em9305_update_image	
+0x004B6F48	26			0	0	gone	gone?	HciDrvIntService	
+0x004B995C	4040			0	0	gone	gone?	FUN_004b9938	
+0x004BA934	2608	0x004CCE50	14	1.0	0	moved	accept	FUN_004ba910	
+0x004BB4D0	2604	0x004C8530	2996	0.905	0	changed	accept	_bleCommProcMsg	
+0x004BBEFC	314	0x004C90E4	376	0.904	0	changed	accept	_bleCommHandler	
+0x004BC036	78	0x004C925C	116	0.862	0	changed	accept	bleCommHandlerInit	
+0x004BC094	156	0x004C92D0	160	1.0	0	moved	accept	bleStackRegister	
+0x004BC15C	356	0x004C9390	356	0.99	0	changed	accept	_bleExactleStackInit	
+0x004BC354	124	0x004C957C	124	0.932	0.714	changed	accept	APP_BleConnectPhoneTypeSet	
+0x004BC3D0	72	0x004C95F8	72	0.958	0.857	changed	accept	APP_BleConnectTimeoutCheckEvt	
+0x004BC418	24	0x004F3D66	8	1.0	1.0	moved	review	FUN_004bc3f4	evenhub_main_shutdown_state_get:moved:
+0x004BC4F0	164	0x004C9714	160	0.887	0	changed	accept	RPC_SystemBleStatusSync	
+0x004BDCBC	602	0x004CD7C4	696	0.932	0.881	changed	review	dmAdvActConfig	
+0x004BDF20	342	0x004CDA7C	400	0.928	0.803	changed	accept	dmAdvActSetData	
+0x004BE084	606	0x004CDC0C	700	0.932	0.881	changed	accept:contiguous	dmAdvActStart	
+0x004BE2F0	574	0x004CDEC8	678	0.897	0.801	changed	accept:contiguous	dmAdvActStop	
+0x004BE53E	276	0x004CE172	318	0.932	0.739	changed	accept:remaps-claimant	dmAdvActTimeout	APP_BleHwErrorReset:changed:0.489
+0x004BE658	52	0x004CE2B0	92	0.909	0	changed	accept	dmAdvReset	
+0x004BE6AC	508	0x004CE30C	558	0.94	0	changed	accept	dmAdvHciHandler	
+0x004BE8D0	372	0x004CE568	440	0.935	0.811	changed	accept	dmAdvStartDirected	
+0x004BEA60	356	0x004CE720	420	0.945	0.807	changed	accept	dmAdvStopDirected	
+0x004BEBD0	292	0x004CE8C4	348	0.919	0.911	changed	accept:contiguous	dmAdvConnected	
+0x004BED00	292	0x004CEA20	336	0.942	0.888	changed	accept:contiguous	dmAdvConnectFailed	
+0x004C2BF8	16	0x004CFF28	28	0.909	0.8	changed	review:claimed	profileAnccConnCloseAdapter	AppHandlerInit:moved:
+0x004C8DFC	100	0x004D12BC	120	0.75	0.716	changed	review	_bleRingReceiveData	PB_LastTxEncodeRingConnectInfoTimeSet:moved:
+0x004CA85C	236	0x004B77E4	170	0.8	0.776	changed	review	DEV_ThreadInit	HUB_ThreadInit:moved:
+0x004CE2A0	40	0x004DF7F4	46	0.667	0	changed	review	thread_manager_kernel_start	thread_manager_thread_init:moved:
+0x004D7FC4	16			0	0	gone	gone?	vApplicationGetTimerTaskMemory	
+0x004E575C	10	0x004F3D6E	8	0.857	0.75	changed	review:claimed	evenhub_main_exit_pending_set	evenhub_main_shutdown_state_set:moved:
+0x004E578A	108	0x004F3D8A	108	0.976	0.74	changed	accept:remaps-claimant	evenhub_container_find_node_by_id	evenhub_page_event_handler:changed:0.804
+0x004EDDC8	90	0x004EA676	88	0.778	0.711	changed	review	dashboard_focus_frame_shrink_anim	system_close_process_next_event_0046a4e2:moved:
+0x004EFDFC	6	0x004E733C	76	1.0	0	moved	accept	FUN_004efdfc	
+0x004EFE02	14			0	0	gone	gone?	FUN_004efdde	
+0x004F9114	14			0	0	gone	gone?	FUN_004f9114	
+0x004F9130	14			0	0	gone	gone?	FUN_004f9130	
+0x00506C10	18	0x005164C0	60	1.0	1.0	moved	review	dashboard_ext_layout_text0_get	
+0x00508986	8	0x0054721C	4	0.8	0.8	changed	review	AppScanGetNumResults	HciGetBdAddr:moved:
+0x00508AE2	62			0	0	gone	gone?	FUN_00508abe	
+0x0050ED18	1002			0	0	gone	gone?	Onboarding_NewsWidget_init_Reflash	
+0x00514550	746	0x0051E40C	760	0.971	0	changed	accept	onboarding_animation_init	
+0x0051483A	152	0x0051E704	168	0.939	0	changed	accept	onboarding_animation_deinit	
+0x0051490A	148	0x0051E7E4	168	0.803	0	changed	accept	onboarding_animation_show_for_substep	
+0x0051499E	244	0x0051E88C	282	0.833	0	changed	accept	onboarding_animation_show_phase	
+0x00514ADA	36			0	0	gone	gone?	onboarding_animation_tick	
+0x00514D0E	18			0	0	gone	gone?	heap_alloc_or_abort	
+0x00518422	24	0x005537C2	24	1.0	1.0	moved	review	thread_input_terminate	aud_thread_terminate:moved:
+0x00518628	90	0x005291B4	90	0.967	0.852	changed	accept:remaps-claimant	INP_BoxDetectInCase	INP_SetTerminalMode:changed:0.824
+0x00518682	8	0x0054CB52	8	1.0	1.0	moved	review	input_touch_gesture_apply	dmScanActTimeout:moved:
+0x0051868A	10	0x0054CB52	8	0.857	0.857	changed	review:dup	input_buzzer_start	dmScanActTimeout:moved:
+0x00518694	8	0x0054CB52	8	1.0	1.0	moved	review:dup	input_buzzer_stop	dmScanActTimeout:moved:
+0x005371EC	388	0x00548508	448	0.893	0.761	changed	accept	appDiscCfgStart	
+0x00537378	434	0x005486C8	492	0.911	0.675	changed	accept	appDiscStart	
+0x00537538	418	0x005488B4	462	0.907	0.708	changed	accept	appDiscRestartDiscovery	
+0x0053778C	200	0x00548B38	194	1.0	0	moved	accept	appDiscPairCmpl	
+0x0053790E	814	0x00548CB6	846	0.966	0	changed	accept	appDiscPrintCharInfo	
+0x00537C5C	710	0x00549004	710	0.973	0	changed	accept	appDiscPrintDescInfo	
+0x00537F3C	1326	0x00549350	1848	0.762	0	changed	review	AppDiscProcAttMsg	
+0x0053846A	42	0x00549A88	40	0.95	0	changed	accept	AppDiscInit	
+0x00538494	56			0	0	gone	gone?	AppDiscRegister	
+0x005384CC	314	0x00549ADC	420	0.882	0.835	changed	review	AppDiscSetHdlList	
+0x00538654	580	0x00549C80	664	0.874	0.619	changed	accept	AppDiscComplete	
+0x005388CC	414	0x00549F18	500	0.844	0.762	changed	review	AppDiscFindService	
+0x00538A8C	430	0x0054A10C	488	0.885	0.839	changed	review	AppDiscConfigure	
+0x00538CF8	358	0x0054A398	488	0.793	0.779	changed	review	AppDiscReadDatabaseHash	
+0x00539058	390	0x0054D73C	440	0.956	0.776	changed	accept	attsIndConnCback	
+0x0053950C	1598	0x0054ED3C	1900	0.902	0	changed	accept	dmConnSmExecute	
+0x0053AAA0	610	0x0054B1FC	22	1.0	0.667	moved	accept	FUN_0053aa7c	
+0x00547AC0	166	0x005599FC	8	1.0	1.0	moved	review	strtoll	
+0x00548714	416	0x0055B6D0	416	1.0	0	moved	accept	dtento	
+0x005488B4	292	0x0055B870	296	0.789	0	changed	accept:contiguous	_Stodx	
+0x0054B8EE	80	0x00570BC0	86	0.724	0.667	changed	review	navigation_free_max_map_buffer	dashboard_layout_reset_default:moved:
+0x0054C4B2	270			0	0	gone	gone?	FUN_0054c48e	
+0x0055376C	18			0	0	gone	gone?	navigation_mode_item_y	
+0x0055E85C	90	0x00513940	90	1.0	0	moved	accept	health_data_type_name	
+0x0055E8D4	518	0x00513A58	518	0.973	0	changed	accept	health_data_save_single	
+0x0055EADA	688	0x00513C5E	688	0.972	0.202	changed	accept	health_data_save_mult	
+0x0055ED8A	122	0x00513F0E	162	0.98	0	changed	accept	health_data_convert_from_pb	
+0x0055EE04	392	0x00513FB0	588	0.808	0.472	changed	accept	health_data_save_single_highlight	
+0x0055EFC0	584	0x00513C5E	688	0.696	0.222	changed	review:dup	health_data_save_mult_highlight	
+0x0055F20E	42			0	0	gone	gone?	FUN_0055f20e	
+0x0055F238	128			0	0	gone	gone?	health_data_convert_highlight_from_pb	
+0x00571AF0	552			0	0	gone	gone?	attsProcMtuReq	
+0x00583156	26			0	0	gone	gone?	FUN_00583156	
+0x005854CE	354			0	0	gone	gone?		
+0x00585E04	132			0	0	gone	gone?	FUN_00585de0	
+0x00586ED8	236			0	0	gone	gone?	prvCommand_dashboard_layout	
+0x0058736C	88			0	0	gone	gone?	prvCommand_weardetect	
+0x00587444	138			0	0	gone	gone?	conversate_cli_pb_send	
+0x005874CE	100			0	0	gone	gone?	conversate_cli_fill_pattern	
+0x00587534	1046			0	0	gone	gone?	prvCommand_conversate	
+0x0058794A	148			0	0	gone	gone?	prvCommand_translate	
+0x005879DE	124			0	0	gone	gone?	teleprompt_cli_pb_send	
+0x00587A5A	76			0	0	gone	gone?	teleprompt_cli_send_control	
+0x00587AA6	936			0	0	gone	gone?	prvCommand_teleprompt	
+0x00587E4E	28	0x005990A4	100	0.889	0.889	changed	review	cli_register_app_commands	
+0x00587F7C	44	0x0059CA48	108	0.727	0.667	changed	review	terminal_session_status_name	g2_task_state_to_str:moved:
+0x00587FE4	128			0	0	gone	gone?	terminal_cli_send	
+0x00588064	58			0	0	gone	gone?	terminal_text_copy	
+0x0058809E	46			0	0	gone	gone?	terminal_text_copy_string	
+0x005880CC	118			0	0	gone	gone?	terminal_session_list_fill	
+0x00588190	2980			0	0	gone	gone?	prvCommand_terminal	
+0x00588D3C	10	0x0054C4C0	10	1.0	1.0	moved	review	cli_register_terminal_command	svc_nus_add_group:moved:
+0x0058EBAE	68	0x005A2694	76	1.0	0	moved	accept	teleprompt_timer_mgr_on_state_change	
+0x0058F248	170	0x005C556C	170	0.966	0.966	changed	review	teleprompt_action_mutex_init_internal	conversate_action_mutex_init_internal:changed-const:1.0
+0x0058F2F2	186	0x005C5616	186	0.97	0.97	changed	review	teleprompt_action_lock	conversate_action_lock:changed-const:1.0
+0x0058F3AC	96	0x005C56D0	96	0.971	0.971	changed	review	teleprompt_action_unlock	conversate_action_unlock:changed-const:1.0
+0x0058F40C	332	0x005A17E0	332	0.976	0.75	changed	accept	teleprompt_request_display	
+0x0058F558	22	0x005C580E	22	1.0	1.0	moved	review	teleprompt_activity_tick_update	conversate_success:moved:
+0x0058F56E	170	0x005A1942	170	0.966	0.877	changed	review	teleprompt_heartbeat_check	
+0x0058F618	322	0x005A19EC	338	0.942	0	changed	accept	teleprompt_data_recv_handler	
+0x0058F75A	304			0	0	gone	gone?	teleprompt_page_event_handler	
+0x0058F8C4	8			0	0	gone	gone?	FUN_0058f88c	
+0x0058F916	190			0	0	gone	gone?	Teleprompt_common_data_handler	
+0x0058F9D4	716	0x005C5B8A	546	0.824	0.769	changed	review	Teleprompt_ui_event_handler	Conversate_ui_event_handler:changed:0.947
+0x0059010A	122			0	0	gone	gone?	FUN_0059010a	
+0x005901D0	1508	0x005A325C	60	0.735	0	changed	review	FUN_00590198	
+0x00593002	62			0	0	gone	gone?	teleprompt_action_app_exit	
+0x0059CEB4	12	0x005CBBB6	12	1.0	1.0	moved	review	translate_event_name_get	conversate_event_name:moved:
+0x0059CEC0	396	0x005CBBC2	396	0.966	0.966	changed	review	translate_machine_handler	conversate_machine_handler:changed:1.0
+0x0059D04C	604			0	0	gone	gone?	translate_action_app_open	
+0x0059D2A8	14	0x005E9644	12	0.909	0.833	changed	review	translate_action_ui_event5	t1_cmap_standard_init:moved:
+0x0059D2B6	14	0x005E9644	12	0.909	0.833	changed	review:dup	translate_action_ui_event6	t1_cmap_standard_init:moved:
+0x0059D2C4	56			0	0	gone	gone?	translate_action_app_close	
+0x0059D2FC	86	0x005A8DB8	86	0.716	0.677	changed	review	translate_action_result	production_pdm_mic_func_init:moved:
+0x0059D352	122	0x005CCA94	128	0.961	0	changed	review:claimed	translate_action_heartbeat	conversate_action_heartbeat:changed-const:0.962
+0x0059D75E	8	0x005C6C14	12	1.0	1.0	moved	review	td_flag_get	conversate_ui_state_get:moved:
+0x0059DA18	56			0	0	gone	gone?	td_record_flags_clear_all	
+0x005A3766	78	0x0060729A	78	0.963	0.8	changed	accept	translate_ui_gif_animation_complete_callback	
+0x005A382A	150			0	0	gone	gone?	translate_ui_create_gif_lang_pair_container	
+0x005A38C0	426	0x006073F4	426	0.987	0.765	changed	accept	translate_ui_create_src_container	
+0x005A3A6A	410	0x0060759E	410	0.987	0.765	changed	accept	translate_ui_create_dst_container	
+0x005A3C04	154	0x00607738	160	0.982	0.723	changed	accept	translate_ui_main_page_create	
+0x005A3CA4	228	0x006077D8	228	0.988	0	changed	accept	translate_ui_init	
+0x005A3D88	84	0x006078BC	84	0.966	0.778	changed	accept	translate_ui_deinit	
+0x005A3DDC	108	0x00607938	68	0.758	0	changed	accept:contiguous	translate_ui_main_page_input_event_handler	
+0x005A3E48	200	0x0060797C	196	0.941	0	changed	accept	translate_input_event_handler	
+0x005A3F10	10	0x00607E10	10	1.0	0	moved	accept	translate_ui_0059db5c	
+0x005A3F1A	26	0x00607E1A	30	1.0	0.9	moved	accept:contiguous	translate_ui_0059db66	
+0x005A3F34	26	0x00607E1A	30	0.9	0.9	changed	review:dup	translate_ui_0059db80	
+0x005A3F4E	656	0x00607E8C	692	0.912	0	changed	accept	translate_ui_fsm_handler	
+0x005A41DE	88	0x00608140	100	0.879	0.694	changed	accept	translate_ui_action_gif_complete	
+0x005A423C	106	0x006081A4	132	0.842	0.677	changed	accept	translate_ui_action_display_main_page	
+0x005A42B8	116	0x00608228	152	0.808	0	changed	accept	translate_ui_text_refresh_check	
+0x005A4354	368	0x006082C0	388	0.962	0	changed	accept	translate_ui_action_text_update	
+0x005A452A	90	0x00608444	100	0.943	0	changed	review:claimed	translate_ui_action_exit_reminder_59e176	translate_ui_action_exit_prompt_59e11c:moved:
+0x005A4584	26	0x006087FE	30	1.0	0	moved	accept	translate_ui_notify_mode_switch_59e1d0	
+0x005A459E	84	0x0060881C	88	0.893	0.873	changed	accept:contiguous	translate_ui_mode_change_animation_completed_cb	
+0x005A45FC	20	0x00608874	56	1.0	0	moved	accept	translate_ui_src_anim_exec_59e248	
+0x005A4624	318	0x006088AC	352	0.976	0	changed	accept	translate_ui_action_mode_change	
+0x005A4778	188	0x00608A0C	224	0.886	0	changed	accept	translate_ui_action_display_loading_page	
+0x005A484C	178	0x00608AEC	188	0.986	0.714	changed	accept	translate_ui_action_pause	
+0x005A4910	106	0x00608BA8	276	0.976	0.714	changed	accept	translate_ui_action_resume	
+0x005A4DC8	80			0	0	gone	gone?	FUN_005a4d90	
+0x005A4E18	170	0x00606758	170	0.966	0.75	changed	accept	translate_action_mutex_init_internal	
+0x005A4EC2	186	0x00606802	186	0.97	0.73	changed	accept	translate_action_lock	
+0x005A4F7C	96	0x006068BC	96	0.971	0	changed	accept	translate_action_unlock	
+0x005A4FDC	222	0x0060691C	222	0.976	0	changed	accept	translate_request_display	
+0x005A50BA	22	0x006069FA	22	1.0	0	moved	accept	translate_heartbeat_refresh	
+0x005A50D0	158	0x00606A10	158	0.982	0	changed	accept	translate_heartbeat_check	
+0x005A516E	550	0x00606AAE	576	0.933	0.34	changed	accept	translate_data_recv_handler	
+0x005A5394	266			0	0	gone	gone?	translate_page_event_handler	
+0x005A549E	332	0x00606E3A	332	0.768	0	changed	review	Translate_common_data_handler	
+0x005A55EA	456	0x00606F86	738	0.968	0	changed	accept	Translate_ui_event_handler	
+0x005A5BF6	286	0x005E6736	306	0.914	0.871	changed	review	APP_PbTranslateTxEncodeCommResp	
+0x005A5D14	264	0x005E6994	400	0.982	0.804	changed	accept	APP_PbTranslateTxEncodeModeSwitch	
+0x005A63B4	24			0	0	gone	gone?	am_hal_spotmgr_pcm0_7_init	
+0x005B6984	218			0	0	gone	gone?	conversate_page_event_handler	
+0x005BED5E	28			0	0	gone	gone?	FUN_005bed5e	
+0x005C0046	56			0	0	gone	gone?	FUN_005c0046	
+0x005D40C8	88			0	0	gone	gone?	s200_system_hw_init	
+0x005D4120	690			0	0	gone	gone?	startup_reason_printf	
+0x005D43D2	282	0x005CB848	372	0.646	0	changed	review	main	conversate_tag_auto_pop_check:moved:
+0x005ED3A4	54			0	0	gone	gone?	terminal_ui_stop	
+0x005EFDFC	20			0	0	gone	gone?	FUN_005efdfc	
