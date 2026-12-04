@@ -2703,14 +2703,14 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004ADF34	64	0x004AFE4E	64	moved		als_function_24	g2-als	Strong	callgraph 2 ok
 0x004ADF74	258	0x004AFE8E	280	changed	0.957	DRV_ALSInit	g2-als	Strong	
 0x004AE076	12	0x004AFFA6	12	moved		als_function_26	g2-als	Strong	gap-match
-0x004AE082	136	0x004AFFB2	132	changed	0.8	DRV_ALSReadData	g2-als	Strong	
+0x004AE082	136	0x004AFFB2	158	changed	0.8	DRV_ALSReadData	g2-als	Strong	
 0x004AE10A	270	0x004B0050	276	changed	0.984	DRV_ALSOpen	g2-als	Strong	
 0x004AE218	106	0x004B0164	124	changed	0.871	DRV_ALSClose	g2-als	Strong	
 0x004AE282	52	0x004B01E0	52	moved		als_function_30	g2-als	Strong	
 0x004AE2B6	252	0x004B0214	352	changed	0.769	DRV_ALSTimerHandlerStart	g2-als	Strong	
-0x004AE3C8	254	0x004B0398	280	changed	0.79	DRV_ALSTimerHandlerAdjust	g2-als	Strong	
-0x004AE4F8	460	0x004B04B0	316	changed	0.711	DRV_ALSTimerHandlerPolling	g2-als	Strong	
-0x004AE6D0	98	0x004B05EC	272	changed	0.543	DRV_ALSTimerHandler	g2-als	Strong	
+0x004AE3C8	254	0x004B0374	254	changed	0.79	DRV_ALSTimerHandlerAdjust	g2-als	Strong	
+0x004AE4F8	460	0x004B04B0	476	changed	0.711	DRV_ALSTimerHandlerPolling	g2-als	Strong	
+0x004AE6D0	98	0x004B0690	98	changed	0.543	DRV_ALSTimerHandler	g2-als	Strong	
 0x004AE73C	210	0x004B06FC	232	changed-const	0.93	ALSSyncHandler	g2-als	Strong	consts 620->657,625->662
 0x004AE81C	182	0x004B07E4	200	changed-const	0.947	DRV_ALSManualSetBrightness	g2-als	Strong	consts 661->698
 0x004AE8E8	94	0x004B08AC	94	moved		als_function_37	g2-als	Strong	callgraph 1 ok
@@ -6136,7 +6136,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0055B730	90	0x00560786	98	changed	0.96	DRV_TouchSaveProximityBaseline	g2-drv-cy8c4046fni	Strong	
 0x0055B78A	182	0x005607E8	190	changed	0.965	DRV_TouchReadProximityBaseline	g2-drv-cy8c4046fni	Strong	
 0x0055B840	234	0x005608A6	242	changed	0.974	DRV_TouchWriteGestureCfg	g2-drv-cy8c4046fni	Strong	
-0x0055B92A	156	0x00560998	332	changed	0.581	DRV_TouchReadGestureCfg	g2-drv-cy8c4046fni	Strong	
+0x0055B92A	156	0x00560998	164	changed	0.581	DRV_TouchReadGestureCfg	g2-drv-cy8c4046fni	Strong	
 0x0055BA64	12	0x00560AE4	12	moved		board_gpio27_touch_isr	g2/src/apollo-main/drivers/C1-board-isr/board_gpio_isr.c	Strong	callgraph 1 ok
 0x0055BA70	62	0x00560AF0	62	moved		dmScanInit	cordio/ble-host/sources/stack/dm/dm_scan.c	Strong	
 0x0055BAAE	112	0x00560B2E	112	moved		DmScanStart	cordio/ble-host/sources/stack/dm/dm_scan.c	Strong	callgraph 2 ok

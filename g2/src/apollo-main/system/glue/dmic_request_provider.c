@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* Local transaction protocol transcribed from stock 0x57ce78 (wave22 verified:
  * ghidra/open-2026-09-29 decomp/0057ce78.c: codes 0xc/0xd, family 0x100, 3 tries,
@@ -15,6 +16,10 @@ extern void audio_log_extended(uint32_t level, const char *module,
                                uint32_t line, const char *format, ...);
 extern void audio_log_simple(uint32_t mask, const char *format,
                              const char *copy, ...);
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void gx8002_trace_request_failed_581a74(uint16_t cmd, int32_t status); /* 2.2.7.14 0x581a74 */
+#endif
 
 static const char module[] = "codec.host";
 static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\audio\\service_codec_host.c";
@@ -33,7 +38,7 @@ int32_t audio_dmic_request(uint32_t enabled, uint16_t *response,
                                         transaction, timeout);
         if (!status) break;
         if (audio_log_flags() & 2u)
-            audio_log_extended(2, module, file, function, 617,
+            audio_log_extended(2, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 647, 617),
                                "DMICCtrl attempt %d failed: %d",
                                attempt + 1, status);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
@@ -41,6 +46,10 @@ int32_t audio_dmic_request(uint32_t enabled, uint16_t *response,
                              "[codec.host]DMICCtrl attempt %d failed: %d",
                              "[codec.host]DMICCtrl attempt %d failed: %d",
                              attempt + 1, status);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        if (attempt == 2u) /* 2.2.7.14 GX8002_DMICCtrl 0x58234c */
+            gx8002_trace_request_failed_581a74((uint16_t)code, status);
+#endif
         audio_release_transaction(transaction);
     }
     if (status) return status;
@@ -48,7 +57,7 @@ int32_t audio_dmic_request(uint32_t enabled, uint16_t *response,
                       ((uint32_t)transaction[19] << 8);
     if (length < 2) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1, module, file, function, 627,
+            audio_log_extended(1, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 660, 627),
                                "Invalid DMIC ctrl response length: %d", length);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04400000,
@@ -66,7 +75,7 @@ int32_t audio_dmic_request(uint32_t enabled, uint16_t *response,
     *response = (uint16_t)((uint16_t)packet[0] |
                            ((uint16_t)packet[1] << 8));
     if (audio_log_flags() & 2u)
-        audio_log_extended(4, module, file, function, 632,
+        audio_log_extended(4, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 665, 632),
                            "DMIC ctrl status: 0x%04X", (uint32_t)*response);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x10400000,

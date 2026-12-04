@@ -8,7 +8,12 @@
  * gx8002_send_and_wait_response (which opens and closes UART3 itself); a
  * failed attempt logs and frees the message. The response is not matched
  * against the request command or sequence. Return 0 ok, -1 bad argument or
- * short response, otherwise the transport/unpack status of the last try. */
+ * short response, otherwise the transport/unpack status of the last try.
+ *
+ * 2.2.7.14 (ReadVersion 0x581af0, SwitchBFMode 0x581cd0, SwitchWakeupMode
+ * 0x581e60, QueryMicState 0x58201c, SetMicGain 0x5821b8, MicDelay1Bit
+ * 0x5826c0, GetVoiceEvent 0x582f3c): a failure on the third attempt is also
+ * traced with the command id (0xffff for GetVoiceEvent); log lines move. */
 #include <stdint.h>
 #include <stddef.h>
 #include "gx8002_host.h"
@@ -89,6 +94,45 @@ static const char voice_attempt_s[] = "[codec.host]GetVoiceEvent: unpack message
 static const char voice_ok[] = "voice event: cmd_id=0x%04X, event_id=0x%04X"; /* ROM 0x7430cc */
 static const char voice_ok_s[] = "[codec.host]voice event: cmd_id=0x%04X, event_id=0x%04X"; /* ROM 0x722af8 */
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+typedef struct {
+    uint32_t start;
+    uint32_t suppressed;
+    uint8_t armed;
+} gx8002_trace_window_t;
+
+extern uint32_t audio_uart_ring_persist_clock_snapshot_47dc74(void); /* 2.2.7.14 0x47e9f4 */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+
+static gx8002_trace_window_t gx8002_trace_window; /* 2.2.7.14 RAM 0x200748b8 */
+
+/* 2.2.7.14 0x580ea8 (added). */
+static uint32_t gx8002_trace_window_take_580ea8(gx8002_trace_window_t *window, uint32_t period)
+{
+    uint32_t now = audio_uart_ring_persist_clock_snapshot_47dc74();
+
+    if (window->armed != 0u && now - window->start < period) {
+        window->suppressed++;
+        return 0u;
+    }
+    uint32_t count = window->suppressed + 1u;
+    window->suppressed = 0u;
+    window->start = now;
+    window->armed = 1u;
+    return count;
+}
+
+void gx8002_trace_request_failed_581a74(uint16_t cmd, int32_t status)
+{
+    if (gx8002_trace_window_take_580ea8(&gx8002_trace_window, 60u) != 0u) {
+        uint32_t trace[8] = { 3u, 0u, 0u, 0u, 0u, 0u, 0u, 0u }; /* 2.2.7.14 ROM 0x76cb4c */
+        trace[4] = (uint16_t)cmd;
+        trace[5] = (uint32_t)status;
+        audio_uart_ring_wear_persist_48eb32(0x50405u, 8u, trace);
+    }
+}
+#endif
+
 static uint16_t body_u16(const g2_gx8002_message_t *msg)
 {
     const uint8_t *body = msg->body;
@@ -122,14 +166,15 @@ int32_t GX8002_ReadVersion(uint8_t version[4], uint32_t timeout)
                                         NULL, 0u, 0u, &msg, timeout);
         if (status == 0)
             break;
-        GX8002_LOG(2u, 0x08800000u, fn_read_version, 382u, read_version_attempt,
+        GX8002_LOG(2u, 0x08800000u, fn_read_version, G2_FW_SINCE(2, 2, 7, 14, 394u, 382u), read_version_attempt,
                    read_version_attempt_s, attempt + 1, status);
+        GX8002_TRACE_LAST_ATTEMPT(attempt, GX8002_CMD_READ_VERSION, status);
         audio_release_transaction(&msg);
     }
     if (status != 0)
         return status;
     if (msg.body_length < 4u) {
-        GX8002_LOG(1u, 0x04400000u, fn_read_version, 401u, read_version_length,
+        GX8002_LOG(1u, 0x04400000u, fn_read_version, G2_FW_SINCE(2, 2, 7, 14, 416u, 401u), read_version_length,
                    read_version_length_s, msg.body_length);
         audio_release_transaction(&msg);
         return -1;
@@ -142,7 +187,7 @@ int32_t GX8002_ReadVersion(uint8_t version[4], uint32_t timeout)
     g2_gx8002_version[1] = version[1];
     g2_gx8002_version[2] = version[2];
     g2_gx8002_version[3] = version[3];
-    GX8002_LOG(4u, 0x11000000u, fn_read_version, 406u, read_version_ok, read_version_ok_s,
+    GX8002_LOG(4u, 0x11000000u, fn_read_version, G2_FW_SINCE(2, 2, 7, 14, 421u, 406u), read_version_ok, read_version_ok_s,
                version[0], version[1], version[2], version[3]);
     audio_release_transaction(&msg);
     return 0;
@@ -164,18 +209,19 @@ int32_t GX8002_SwitchBFMode(uint8_t *status_out, uint32_t timeout)
                                         NULL, 0u, 0u, &msg, timeout);
         if (status == 0)
             break;
-        GX8002_LOG(2u, 0x08800000u, fn_bf, 428u, bf_attempt, bf_attempt_s, attempt + 1, status);
+        GX8002_LOG(2u, 0x08800000u, fn_bf, G2_FW_SINCE(2, 2, 7, 14, 443u, 428u), bf_attempt, bf_attempt_s, attempt + 1, status);
+        GX8002_TRACE_LAST_ATTEMPT(attempt, GX8002_CMD_SWITCH_BF_MODE, status);
         audio_release_transaction(&msg);
     }
     if (status != 0)
         return status;
     if (msg.body_length == 0u) {
-        GX8002_LOG(1u, 0x04400000u, fn_bf, 439u, bf_length, bf_length_s, msg.body_length);
+        GX8002_LOG(1u, 0x04400000u, fn_bf, G2_FW_SINCE(2, 2, 7, 14, 457u, 439u), bf_length, bf_length_s, msg.body_length);
         audio_release_transaction(&msg);
         return -1;
     }
     *status_out = msg.body[0];
-    GX8002_LOG(4u, 0x10400000u, fn_bf, 444u, bf_ok, bf_ok_s, *status_out);
+    GX8002_LOG(4u, 0x10400000u, fn_bf, G2_FW_SINCE(2, 2, 7, 14, 462u, 444u), bf_ok, bf_ok_s, *status_out);
     audio_release_transaction(&msg);
     return 0;
 }
@@ -196,20 +242,21 @@ int32_t GX8002_SwitchWakeupMode(uint8_t *status_out, uint32_t timeout)
                                         NULL, 0u, 0u, &msg, timeout);
         if (status == 0)
             break;
-        GX8002_LOG(2u, 0x08800000u, fn_wakeup, 466u, wakeup_attempt, wakeup_attempt_s,
+        GX8002_LOG(2u, 0x08800000u, fn_wakeup, G2_FW_SINCE(2, 2, 7, 14, 484u, 466u), wakeup_attempt, wakeup_attempt_s,
                    attempt + 1, status);
+        GX8002_TRACE_LAST_ATTEMPT(attempt, GX8002_CMD_SWITCH_WAKEUP_MODE, status);
         audio_release_transaction(&msg);
     }
     if (status != 0)
         return status;
     if (msg.body_length == 0u) {
-        GX8002_LOG(1u, 0x04400000u, fn_wakeup, 477u, wakeup_length, wakeup_length_s,
+        GX8002_LOG(1u, 0x04400000u, fn_wakeup, G2_FW_SINCE(2, 2, 7, 14, 498u, 477u), wakeup_length, wakeup_length_s,
                    msg.body_length);
         audio_release_transaction(&msg);
         return -1;
     }
     *status_out = msg.body[0];
-    GX8002_LOG(4u, 0x10400000u, fn_wakeup, 482u, wakeup_ok, wakeup_ok_s, *status_out);
+    GX8002_LOG(4u, 0x10400000u, fn_wakeup, G2_FW_SINCE(2, 2, 7, 14, 503u, 482u), wakeup_ok, wakeup_ok_s, *status_out);
     audio_release_transaction(&msg);
     return 0;
 }
@@ -229,20 +276,21 @@ int32_t GX8002_QueryMicState(uint16_t *state, uint32_t timeout)
                                         NULL, 0u, 0u, &msg, timeout);
         if (status == 0)
             break;
-        GX8002_LOG(2u, 0x08800000u, fn_mic_state, 542u, mic_state_attempt,
+        GX8002_LOG(2u, 0x08800000u, fn_mic_state, G2_FW_SINCE(2, 2, 7, 14, 566u, 542u), mic_state_attempt,
                    mic_state_attempt_s, attempt + 1, status);
+        GX8002_TRACE_LAST_ATTEMPT(attempt, GX8002_CMD_QUERY_MIC_STATE, status);
         audio_release_transaction(&msg);
     }
     if (status != 0)
         return status;
     if (msg.body_length < 2u) {
-        GX8002_LOG(1u, 0x04400000u, fn_mic_state, 552u, mic_state_length,
+        GX8002_LOG(1u, 0x04400000u, fn_mic_state, G2_FW_SINCE(2, 2, 7, 14, 579u, 552u), mic_state_length,
                    mic_state_length_s, msg.body_length);
         audio_release_transaction(&msg);
         return -1;
     }
     *state = body_u16(&msg);
-    GX8002_LOG(4u, 0x10400000u, fn_mic_state, 556u, mic_state_ok, mic_state_ok_s, *state);
+    GX8002_LOG(4u, 0x10400000u, fn_mic_state, G2_FW_SINCE(2, 2, 7, 14, 583u, 556u), mic_state_ok, mic_state_ok_s, *state);
     audio_release_transaction(&msg);
     return 0;
 }
@@ -263,20 +311,21 @@ int32_t GX8002_SetMicGain(uint8_t gain, uint16_t *status_out, uint32_t timeout)
                                         &gain, 1u, 0u, &msg, timeout);
         if (status == 0)
             break;
-        GX8002_LOG(2u, 0x08800000u, fn_gain, 578u, gain_attempt, gain_attempt_s,
+        GX8002_LOG(2u, 0x08800000u, fn_gain, G2_FW_SINCE(2, 2, 7, 14, 605u, 578u), gain_attempt, gain_attempt_s,
                    attempt + 1, status);
+        GX8002_TRACE_LAST_ATTEMPT(attempt, GX8002_CMD_SET_MIC_GAIN, status);
         audio_release_transaction(&msg);
     }
     if (status != 0)
         return status;
     if (msg.body_length < 2u) {
-        GX8002_LOG(1u, 0x04400000u, fn_gain, 588u, gain_length, gain_length_s,
+        GX8002_LOG(1u, 0x04400000u, fn_gain, G2_FW_SINCE(2, 2, 7, 14, 618u, 588u), gain_length, gain_length_s,
                    msg.body_length);
         audio_release_transaction(&msg);
         return -1;
     }
     *status_out = body_u16(&msg);
-    GX8002_LOG(4u, 0x10400000u, fn_gain, 593u, gain_ok, gain_ok_s, *status_out);
+    GX8002_LOG(4u, 0x10400000u, fn_gain, G2_FW_SINCE(2, 2, 7, 14, 623u, 593u), gain_ok, gain_ok_s, *status_out);
     audio_release_transaction(&msg);
     return 0;
 }
@@ -301,7 +350,7 @@ int32_t GX8002_MicDelay1Bit(uint8_t *status_out, uint32_t timeout)
         audio_uart_checksum_copy(frame, mic_delay_frame, 16u);
         status = audio_uart_send_bytes(frame, (uint16_t)14u);
         if (status != 0) {
-            GX8002_LOG(1u, 0x04400000u, fn_delay, 703u, delay_send, delay_send_s, status);
+            GX8002_LOG(1u, 0x04400000u, fn_delay, G2_FW_SINCE(2, 2, 7, 14, 739u, 703u), delay_send, delay_send_s, status);
             audio_transaction_cleanup();
             continue;
         }
@@ -309,7 +358,7 @@ int32_t GX8002_MicDelay1Bit(uint8_t *status_out, uint32_t timeout)
         status = audio_transaction_exchange(g2_audio_transaction_transport,
                                             GX8002_RX_CAPACITY, &received, timeout);
         if (status != 0) {
-            GX8002_LOG(1u, 0x04400000u, fn_delay, 712u, delay_read, delay_read_s, status);
+            GX8002_LOG(1u, 0x04400000u, fn_delay, G2_FW_SINCE(2, 2, 7, 14, 748u, 712u), delay_read, delay_read_s, status);
             audio_transaction_cleanup();
             continue;
         }
@@ -317,20 +366,21 @@ int32_t GX8002_MicDelay1Bit(uint8_t *status_out, uint32_t timeout)
         status = audio_transaction_extract(g2_audio_transaction_transport, received, &msg);
         if (status == 0)
             break;
-        GX8002_LOG(2u, 0x08800000u, fn_delay, 725u, delay_attempt, delay_attempt_s,
+        GX8002_LOG(2u, 0x08800000u, fn_delay, G2_FW_SINCE(2, 2, 7, 14, 761u, 725u), delay_attempt, delay_attempt_s,
                    attempt + 1, status);
+        GX8002_TRACE_LAST_ATTEMPT(attempt, GX8002_CMD_MIC_DELAY_1BIT, status);
         audio_release_transaction(&msg);
     }
     if (status != 0)
         return status;
     if (msg.body_length == 0u) {
-        GX8002_LOG(1u, 0x04400000u, fn_delay, 737u, delay_length, delay_length_s,
+        GX8002_LOG(1u, 0x04400000u, fn_delay, G2_FW_SINCE(2, 2, 7, 14, 776u, 737u), delay_length, delay_length_s,
                    msg.body_length);
         audio_release_transaction(&msg);
         return -1;
     }
     *status_out = msg.body[0];
-    GX8002_LOG(4u, 0x10400000u, fn_delay, 742u, delay_ok, delay_ok_s, *status_out);
+    GX8002_LOG(4u, 0x10400000u, fn_delay, G2_FW_SINCE(2, 2, 7, 14, 781u, 742u), delay_ok, delay_ok_s, *status_out);
     audio_release_transaction(&msg);
     return 0;
 }
@@ -359,15 +409,16 @@ int32_t GX8002_GetVoiceEvent(g2_gx8002_voice_event_t *event)
         status = audio_transaction_extract(g2_audio_transaction_transport, received, &msg);
         if (status == 0)
             break;
-        GX8002_LOG(1u, 0x04800000u, fn_voice, 890u, voice_attempt, voice_attempt_s,
+        GX8002_LOG(1u, 0x04800000u, fn_voice, G2_FW_SINCE(2, 2, 7, 14, 929u, 890u), voice_attempt, voice_attempt_s,
                    attempt + 1, status);
+        GX8002_TRACE_LAST_ATTEMPT(attempt, 0xffffu, status);
         audio_release_transaction(&msg);
     }
     if (status != 0)
         return status;
     event->id = msg.type;
     event->value = body_u16(&msg);
-    GX8002_LOG(2u, 0x08800000u, fn_voice, 900u, voice_ok, voice_ok_s, event->id,
+    GX8002_LOG(2u, 0x08800000u, fn_voice, G2_FW_SINCE(2, 2, 7, 14, 942u, 900u), voice_ok, voice_ok_s, event->id,
                event->value);
     audio_release_transaction(&msg);
     return 0;

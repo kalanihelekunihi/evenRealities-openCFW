@@ -35,6 +35,9 @@ extern void ti_opt3007_assignRegistermap(g2_opt3007_regmap_t *map); /* 0x5135e0 
 extern uint16_t opt3007_register_get_5135d2(const g2_opt3007_field_t *field);
 extern void opt3007_field_write_51357c(const g2_opt3007_field_t *field, uint32_t value);
 extern uint16_t opt3007_register_read_513748(uint8_t reg);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t opt3007_register_read_status_513748(uint8_t reg, uint16_t *value); /* 2.2.7.14 0x518c70 */
+#endif
 extern uint8_t display_driver_ratio_cells_20003994[0xac]; /* RAM 0x20003994 factory record */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
@@ -85,19 +88,35 @@ void als_function_26(void)
     (void)g2_codec_gpio_write(SENSOR_POWER_CHANNEL, 0u);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x4affb2: a failed result-register read returns the I2C status and
+ * leaves *lux untouched; otherwise *lux gets the filtered value and 0 is returned. */
+uint32_t als_function_27(uint32_t *lux_out)
+{
+    uint16_t result = 0u;
+    uint32_t status = opt3007_register_read_status_513748(OPT3007_RESULT_REGISTER, &result);
+    if (status != 0u)
+        return status;
+#else
 uint32_t als_function_27(void)
 {
     uint16_t result = opt3007_register_read_513748(OPT3007_RESULT_REGISTER);
+#endif
     uint32_t raw = (result & 0xfffu) * (1u << (result >> 12));
     uint32_t calibration = *(const uint32_t *)(const void *)
         &display_driver_ratio_cells_20003994[FACTORY_LUX_CALIBRATION];
     uint32_t lux;
     if (calibration == 0u) {
-        ALS_LOG(4u, read_function, 0x1aau, 0x10000000u, no_calibration,
+        ALS_LOG(4u, read_function, G2_FW_SINCE(2, 2, 7, 14, 0x1c3u, 0x1aau), 0x10000000u, no_calibration,
                 no_calibration_short);
         lux = raw / UNCALIBRATED_DIVISOR;
     } else {
         lux = raw * calibration / CALIBRATION_ONE;
     }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    *lux_out = als_function_08(lux);
+    return 0u;
+#else
     return als_function_08(lux);
+#endif
 }

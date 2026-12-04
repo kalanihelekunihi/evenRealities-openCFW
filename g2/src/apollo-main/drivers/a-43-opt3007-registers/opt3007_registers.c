@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "g2_als.h"
 #include "g2_hal_i2c.h"
+#include "g2_fw_version.h"
 
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t level, const char *module, const char *file, const char *function,
@@ -80,6 +81,29 @@ void ti_opt3007_assignRegistermap(g2_opt3007_regmap_t *map)
     map->device_id.reg = 0x7fu;        map->device_id.msb = 15u;        map->device_id.lsb = 0u;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x518c70: the reader stores the value through r1 and returns the
+ * I2C status (a failed read still stores 0 from the cleared buffer). */
+uint32_t opt3007_register_read_status_513748(uint8_t reg, uint16_t *value)
+{
+    uint8_t data[2];
+
+    (void)aeabi_memset_43c0e4(data, sizeof(data), 0);
+    uint32_t status = hal_i2c_transfer_full(G2_ALS_I2C_BUS, G2_ALS_I2C_ADDR, &reg, 1u, data, 2u);
+    *value = (uint16_t)(((uint32_t)data[0] << 8) | data[1]);
+    return status;
+}
+
+/* 2.2.7.14 0x518ca8 (added): value-only wrapper kept for the field helpers and
+ * the production test; the status is dropped. */
+uint16_t opt3007_register_read_513748(uint8_t reg)
+{
+    uint16_t value = 0u;
+
+    (void)opt3007_register_read_status_513748(reg, &value);
+    return value;
+}
+#else
 /* Register pointer write + 2-byte read in one transfer; MSB first. The I2C
  * status is ignored (a failed read returns 0 from the cleared buffer). */
 uint16_t opt3007_register_read_513748(uint8_t reg)
@@ -90,6 +114,7 @@ uint16_t opt3007_register_read_513748(uint8_t reg)
     (void)hal_i2c_transfer_full(G2_ALS_I2C_BUS, G2_ALS_I2C_ADDR, &reg, 1u, data, 2u);
     return (uint16_t)(((uint32_t)data[0] << 8) | data[1]);
 }
+#endif
 
 /* Register pointer + 2 data bytes (MSB first) as one joined write. */
 void opt3007_register_write_513780(uint8_t reg, uint16_t value)

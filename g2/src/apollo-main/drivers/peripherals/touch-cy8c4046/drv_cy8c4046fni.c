@@ -83,6 +83,55 @@ static const char read_cfg_ok_short[] = "[drv.touch]DRV_TouchReadGestureCfg succ
                                       ##__VA_ARGS__);                                   \
     } while (0)
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14: driver failures emit tracepoint 0x30105 {1, kind, ret, count, 0}
+ * through a 60-unit rate window (RAM 0x200747f8; ring persist clock 0x47e9f4).
+ * Kinds: 1 save baseline, 2 read baseline, 3 write gesture cfg, 4 read
+ * gesture cfg. */
+typedef struct {
+    uint32_t start;
+    uint32_t suppressed;
+    uint8_t armed;
+} touch_trace_window_t;
+
+extern uint32_t audio_uart_ring_persist_clock_snapshot_47dc74(void); /* 2.2.7.14 0x47e9f4 */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+
+static touch_trace_window_t touch_trace_window;
+
+/* 2.2.7.14 0x5602d0 (added). */
+static uint32_t touch_trace_window_take_5602d0(touch_trace_window_t *window, uint32_t period)
+{
+    uint32_t now = audio_uart_ring_persist_clock_snapshot_47dc74();
+
+    if (window->armed != 0u && now - window->start < period) {
+        window->suppressed++;
+        return 0u;
+    }
+    uint32_t count = window->suppressed + 1u;
+    window->suppressed = 0u;
+    window->start = now;
+    window->armed = 1u;
+    return count;
+}
+
+/* 2.2.7.14 0x5606f4 (added). */
+static void touch_trace_error_5606f4(uint32_t kind, int32_t ret)
+{
+    uint32_t count = touch_trace_window_take_5602d0(&touch_trace_window, 60u);
+    if (count != 0u) {
+        uint32_t trace[5] = { 1u, 0u, 0u, 0u, 0u }; /* 2.2.7.14 ROM 0x787208 */
+        trace[1] = kind;
+        trace[2] = (uint32_t)ret;
+        trace[3] = count;
+        audio_uart_ring_wear_persist_48eb32(0x30105u, 5u, trace);
+    }
+}
+#define TOUCH_TRACE_ERROR(kind, ret) touch_trace_error_5606f4((kind), (ret))
+#else
+#define TOUCH_TRACE_ERROR(kind, ret) ((void)0)
+#endif
+
 /* Stock 0x55b31c: transport entry +0x8. */
 uint32_t cy8c4046fni_i2c_write_55b31c(const void *tx, uint16_t len)
 {
@@ -187,8 +236,9 @@ int32_t DRV_TouchSaveProximityBaseline_55b730(void)
 
     if (ret == 0)
         return 0;
-    TOUCH_LOG(1u, 1u, 0x165u, fn_save_baseline, save_baseline_failed,
+    TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x173u, 0x165u), fn_save_baseline, save_baseline_failed,
               save_baseline_failed_short, ret);
+    TOUCH_TRACE_ERROR(1u, ret); /* 2.2.7.14 0x560786 */
     return -1;
 }
 
@@ -199,11 +249,12 @@ uint16_t DRV_TouchReadProximityBaseline_55b78a(void)
     int32_t ret = cy8c4046fni_read_baseline_55b3a8(&g2_touch_ops, &baseline);
 
     if (ret != 0) {
-        TOUCH_LOG(1u, 1u, 0x175u, fn_read_baseline, read_baseline_failed,
+        TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x184u, 0x175u), fn_read_baseline, read_baseline_failed,
                   read_baseline_failed_short, ret);
+        TOUCH_TRACE_ERROR(2u, ret); /* 2.2.7.14 0x5607e8 */
         return 0xffffu;
     }
-    TOUCH_LOG(3u, 2u, 0x179u, fn_read_baseline, read_baseline_ok, read_baseline_ok_short,
+    TOUCH_LOG(3u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x189u, 0x179u), fn_read_baseline, read_baseline_ok, read_baseline_ok_short,
               baseline, baseline);
     return baseline;
 }
@@ -213,16 +264,17 @@ int32_t DRV_TouchWriteGestureCfg_55b840(const uint16_t *threshold)
     int32_t ret = cy8c4046fni_write_gesture_cfg_55b400(&g2_touch_ops, threshold);
 
     if (ret == 0) {
-        TOUCH_LOG(3u, 1u, 0x18cu, fn_drv_write_gesture_cfg, write_cfg_ok, write_cfg_ok_short,
+        TOUCH_LOG(3u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x18cu), fn_drv_write_gesture_cfg, write_cfg_ok, write_cfg_ok_short,
                   *threshold);
         return 0;
     }
     if (threshold != NULL)
-        TOUCH_LOG(1u, 2u, 0x185u, fn_drv_write_gesture_cfg, write_cfg_failed,
+        TOUCH_LOG(1u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x195u, 0x185u), fn_drv_write_gesture_cfg, write_cfg_failed,
                   write_cfg_failed_short, *threshold, ret);
     else
-        TOUCH_LOG(1u, 1u, 0x187u, fn_drv_write_gesture_cfg, write_cfg_null,
+        TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x197u, 0x187u), fn_drv_write_gesture_cfg, write_cfg_null,
                   write_cfg_null_short, ret);
+    TOUCH_TRACE_ERROR(3u, ret); /* 2.2.7.14 0x5608a6 */
     return -1;
 }
 
@@ -231,11 +283,12 @@ int32_t DRV_TouchReadGestureCfg_55b92a(uint16_t *threshold)
     int32_t ret = cy8c4046fni_read_gesture_cfg_55b530(&g2_touch_ops, threshold);
 
     if (ret == 0) {
-        TOUCH_LOG(3u, 1u, 0x19au, fn_drv_read_gesture_cfg, read_cfg_ok, read_cfg_ok_short,
+        TOUCH_LOG(3u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x19au), fn_drv_read_gesture_cfg, read_cfg_ok, read_cfg_ok_short,
                   *threshold);
         return 0;
     }
-    TOUCH_LOG(1u, 1u, 0x196u, fn_drv_read_gesture_cfg, read_cfg_failed, read_cfg_failed_short,
+    TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x1a7u, 0x196u), fn_drv_read_gesture_cfg, read_cfg_failed, read_cfg_failed_short,
               ret);
+    TOUCH_TRACE_ERROR(4u, ret); /* 2.2.7.14 0x560998 */
     return -1;
 }

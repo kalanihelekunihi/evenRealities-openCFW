@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 23:08 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 23:33 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 151 |
-| changed-todo | 80 |
+| changed-done | 172 |
+| changed-todo | 59 |
 | changed-noC | 21 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 66 of 105 are uncovered (11,452 bytes).
+Added spans: 58 of 103 are uncovered (11,076 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -120,6 +120,12 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - jdb4010_status_check 0x599684: 0x20305 {reg 1|2, status byte, 0,0,0} after each of the 4 failure logs; lines 0x2da/2dd/2e3/2e6 -> 0x2de/2e2/2e9/2ed.
 - jdb4010_status_recovery 0x599894 (lines 0x310/314/316 -> 0x318/31c/31e) and am_devices_jbd4010_set_display_offset 0x598d44 (lines 373/382/389/396 -> 374/383/390/397).
 - functions.tsv: status_recovery size 100 -> 304 (dropped bogus added span 0x5998f8); set_display_offset start 0x598da4 -> 0x598d44, size 464.
+
+## Done (23:33 CST)
+- **ALS read status** (static check against the stock listing): opt3007_register_read 0x518c70 now stores through a pointer and returns the I2C status; the value-only form is the added wrapper 0x518ca8 (field helpers, production test). DRV_ALSReadData 0x4affb2 returns the status; Start 0x4b0214 logs "ALS start read i2c error" (line 0x216), Polling 0x4b04b0 traces once per kind via the added `als_trace_error_once_4af8a8` (0x60405 {2}, mask RAM 0x200757f4, cleared by Open 0x4b0050 / Close 0x4b0164). All ALS log lines versioned. functions.tsv: Adjust is 0x4b0374, Handler 0x4b0690, Polling 0x4b04b0 (476), ReadData 158 bytes; bogus spans 0x4b0036/0x4b0374 dropped.
+- **Touch driver traces**: Save/ReadProximityBaseline, Write/ReadGestureCfg emit 0x30105 {1, kind 1..4, ret, count, 0} through the added rate window 0x5602d0 / tracer 0x5606f4 (RAM 0x200747f8, period 60); log lines versioned. ReadGestureCfg is 164 bytes.
+- **GX8002 requests**: a failure on the third attempt traces 0x50405 {3,0,0,0,cmd,status,0,0} (added 0x580ea8 window, 0x581a74 tracer, RAM 0x200748b8) in ReadVersion, SwitchBFMode, SwitchWakeupMode, QueryMicState, SetMicGain, DMICCtrl, I2SOutputCtrl, MicDelay1Bit, GetVoiceEvent (cmd 0xffff); all their log lines versioned.
+- 2.2.6.10 objects SAME for every touched unit.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

@@ -26,6 +26,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 #define G2_ALS_I2C_BUS 2u
 #define G2_ALS_I2C_ADDR 0x45u
@@ -134,7 +135,14 @@ void als_function_23(uint32_t level, uint8_t notify_app); /* set + sync brightne
 bool als_function_24(void);                   /* use the slow ramp step, 0x4adf34 */
 int32_t als_function_25(void);                /* DRV_ALSInit, 0x4adf74 */
 void als_function_26(void);                   /* sensor power off, 0x4ae076 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 DRV_ALSReadData 0x4affb2: lux through the pointer, returns the I2C status. */
+uint32_t als_function_27(uint32_t *lux);
+extern uint8_t als_error_trace_mask;          /* 2.2.7.14 RAM 0x200757f4 */
+void als_trace_error_once_4af8a8(uint32_t kind); /* 2.2.7.14 0x4af8a8 */
+#else
 uint32_t als_function_27(void);               /* DRV_ALSReadData, 0x4ae082 */
+#endif
 int32_t als_function_28(void);                /* DRV_ALSOpen, 0x4ae10a */
 int32_t als_function_29(void);                /* DRV_ALSClose, 0x4ae218 */
 uint32_t als_function_30(uint32_t target, uint32_t current, uint32_t step); /* ramp, 0x4ae282 */

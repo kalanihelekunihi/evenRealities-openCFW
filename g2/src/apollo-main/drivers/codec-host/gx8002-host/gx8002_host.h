@@ -122,4 +122,18 @@ extern uint32_t compress_log_output(uint32_t mask, const char *format,
                                       ##__VA_ARGS__);                           \
     } while (0)
 
+#include "../../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x581a74 (added): request failed on its last attempt; tracepoint
+ * 0x50405 {3, 0, 0, 0, cmd, status, 0, 0} through a 60-unit rate window. */
+void gx8002_trace_request_failed_581a74(uint16_t cmd, int32_t status);
+#define GX8002_TRACE_LAST_ATTEMPT(attempt, cmd, status)                          \
+    do {                                                                         \
+        if ((attempt) == GX8002_ATTEMPTS - 1)                                    \
+            gx8002_trace_request_failed_581a74((uint16_t)(cmd), (status));       \
+    } while (0)
+#else
+#define GX8002_TRACE_LAST_ATTEMPT(attempt, cmd, status) ((void)0)
+#endif
+
 #endif
