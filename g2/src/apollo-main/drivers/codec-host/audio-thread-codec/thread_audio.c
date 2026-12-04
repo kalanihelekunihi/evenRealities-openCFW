@@ -107,7 +107,7 @@ void aud_codec_mode_init(void)
         AUDM_Init();
 }
 
-/* 0x53c52c: thread entry. A zeroed 12-byte local message is unused. Any
+/* 0x53c52c (2.2.7.14 row 0x541fe6, log line only): thread entry. A zeroed 12-byte local message is unused. Any
  * wait result of 0 or an osError code is logged and the wait repeats. */
 void AUD_ThreadHandler(void *argument)
 {
@@ -124,7 +124,7 @@ void AUD_ThreadHandler(void *argument)
             aud_thread_flag_dispatch(flags);
             continue;
         }
-        AUD_LOG(1u, 0x04000000u, fn_handler, 252u, notify_error, notify_error_s);
+        AUD_LOG(1u, 0x04000000u, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 254u, 252u), notify_error, notify_error_s);
     }
 }
 

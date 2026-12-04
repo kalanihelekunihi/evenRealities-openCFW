@@ -2646,9 +2646,9 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004AC5A2	200	0x004AE31A	200	changed-const	1.0	BoxDetect_SetForceOutBox	g2-service-box-detect	Strong	consts 405->423,410->428
 0x004AC66A	8	0x004AE3E2	8	moved		BoxDetect_GetForceOutBox	g2/src/apollo-main/drivers/power/box-detect/service_box_detect.c	Strong	gap-match
 0x004AC672	166	0x004AE3EA	166	changed-const	1.0	BoxDetect_SyncForceOutBox	g2-service-box-detect	Strong	consts 438->456
-0x004AC718	14			removed		box_detect_set_soc	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	
-0x004AC726	8	0x004AE3E2	8	moved		box_detect_get_soc	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	gap-match
-0x004AC72E	14			removed		box_detect_set_charging	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	
+0x004AC718	14			removed		box_detect_set_soc	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	replaced by combined setter box_detect_set_case_info 0x4ae490 (soc, charging, lid)
+0x004AC726	8	0x004AE4E8	8	moved		box_detect_get_soc	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	gap-match fixed: 0x4ae3e2 is BoxDetect_GetForceOutBox (pool 0x4ae88c); get_soc is ldrb [0x200751bc,#0] at 0x4ae4e8
+0x004AC72E	14			removed		box_detect_set_charging	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	replaced by combined setter box_detect_set_case_info 0x4ae490 (soc, charging, lid)
 0x004AC73C	8	0x004AE4F0	8	moved		box_detect_get_charging	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	gap-match
 0x004AC744	14	0x004AE4F8	30	changed	0.588	box_detect_set_lid_open	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	
 0x004AC752	8	0x004AE516	8	moved		box_detect_get_lid_open	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	
@@ -2657,8 +2657,8 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004AC798	116	0x004AE55C	116	moved		case_force_out_apply	g2/src/apollo-main/app/case-nonce/display_case_nonce_change_4ac798_20261017.c	Inferred	callgraph 4 ok
 0x004AC828	104	0x004AE5F8	104	moved		box_detect_send_case_info_to_peer	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Inferred	callgraph 5 ok
 0x004AC890	520	0x004AE660	548	changed	0.966	BoxDetect_ReceiveCaseInfoFromPeer	g2-service-box-detect	Strong	
-0x004ACAA0	8			removed		case_soc	g2/src/apollo-main/app/case-status/display_case_status_getters_20261017.c	Strong	
-0x004ACAAC	8			removed		case_charge	g2/src/apollo-main/app/case-status/display_case_status_getters_20261017.c	Strong	
+0x004ACAA0	8	0x004AE884	8	moved		case_soc	g2/src/apollo-main/app/case-status/display_case_status_getters_20261017.c	Strong	pairing fix: same body (ldrb peer record +4, pool 0x4aeb94); called by _box_detect_notify_status_change 0x4adc3c
+0x004ACAAC	8	0x004AE894	8	moved		case_charge	g2/src/apollo-main/app/case-status/display_case_status_getters_20261017.c	Strong	pairing fix: same body (ldrb peer record +5, pool 0x4aeb94)
 0x004ACAB4	8	0x004AE8A0	6	moved	0.667	case_lid	g2/src/apollo-main/app/case-status/display_case_status_getters_20261017.c	Strong	normalized-equal
 0x004ACAC0	6	0x004AE8A6	6	moved		box_detect_peer_in_case	g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c	Strong	gap-match
 0x004ACAD0	40	0x004AE8AC	40	moved		box_detect_peer_in_case_or_lid	first-party	Strong	

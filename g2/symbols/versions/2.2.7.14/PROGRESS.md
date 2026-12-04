@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 22:32 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 22:45 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 100 |
-| changed-todo | 123 |
+| changed-done | 108 |
+| changed-todo | 115 |
 | changed-noC | 29 |
 | const-done | 327 |
 | const-todo | 0 |
-| removed-handled | 37 |
-| removed-todo | 29 |
+| removed-handled | 39 |
+| removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 73 of 109 are uncovered (12,358 bytes).
+Added spans: 70 of 108 are uncovered (12,228 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -82,6 +82,12 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - `reviewed.tsv`: 13 "changed" rows whose body is identical after relocation (the tsv size includes the pool or trailing data), the 3 generated app_main.c rows, teleprompt_ui_event_name.
 - functions.tsv: AppDbSetCacheByHash is not removed; it is 0x47cd0c (same five callers), dropped from added.tsv.
 - Helper `v22714/cclass.py` (untracked): splits each changed row's stock diff into immediate-only and structural changes (`cclass.out`).
+
+## Done (22:45 CST)
+- **even_ai action-7 timeout** (b7770be69): new `even_ai_action7_timeout_ms` 0x4e78a8 (10000 ms when ready state +9 is 1, else 3000).
+- **Log lines**: thread_audio.c 252→254 (row 0x541fe6), service_gesture_processor.c 0x25→0x26 (0x507854), box_uart_mgr.c comm_read 0x1a/0x40→0x3a/0x60 (0x53f8ea).
+- **Box detect case state** (2.2.7.14 local record RAM 0x200751bc): new tracepoint `box_detect_trace_case_state_4adbdc` (event 0x208, 7 words); set_in_case 0x4add10 and set_lid_open 0x4ae4f8 now store/check/trace only on change; set_soc/set_charging are replaced by the combined `box_detect_set_case_info_4ae490` (trace only when charging or lid changed), called from get_battery_status 0x575184 (a 6-byte frame keeps the current lid; log lines 0x418/0x41f→0x413/0x41a); BoxDetect_ReceiveCaseInfoFromPeer traces when the peer in-case byte changes (call 0x4ae7ee; log lines 0x267/0x26c/0x29e→0x299/0x29e/0x2d1). 2.2.6.10 objects SAME.
+- functions.tsv: box_detect_get_soc is 0x4ae4e8 (0x4ae3e2 is BoxDetect_GetForceOutBox); case_soc/case_charge are not removed (0x4ae884/0x4ae894, same bodies; span dropped from added.tsv).
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

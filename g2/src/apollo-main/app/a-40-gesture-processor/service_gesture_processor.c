@@ -15,6 +15,7 @@
  * In production mode the slider is only used for the factory single-click beep. */
 #include <stdint.h>
 #include <stddef.h>
+#include "g2_fw_version.h"
 #include "g2_touch_cy8c4046.h"
 
 /* PSoC 4000T event report (command 3), 16 bytes. The halfwords are copied out
@@ -107,14 +108,15 @@ static const char error_reset_short[] = "[touch.ges]SLIDER_EVENT_ERROR: reset to
 #define LOG_EXT_ON() ((audio_log_flags() & 2u) != 0u)
 #define LOG_CMP_ON() ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
 
-/* Stock production_test_gesture_process (row 0x502d56, code from 0x502d58). */
+/* Stock production_test_gesture_process (row 0x502d56, code from 0x502d58;
+ * 2.2.7.14 0x507854, log line only). */
 void production_test_gesture_process_502d56(uint8_t slider, uint8_t count)
 {
     if ((slider & SLIDER_SINGLE) == 0u || count != 1u)
         return;
     DRV_BuzzerPlay(BUZZER_FACTORY_CLICK);
     if (LOG_EXT_ON())
-        audio_log_extended(4u, module_tag, source_file, production_fn, 0x25u, single_click);
+        audio_log_extended(4u, module_tag, source_file, production_fn, G2_FW_SINCE(2, 2, 7, 14, 0x26u, 0x25u), single_click);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x10000000u, single_click_short, single_click_short);
 }

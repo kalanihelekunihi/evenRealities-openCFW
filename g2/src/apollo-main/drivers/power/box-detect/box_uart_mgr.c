@@ -14,6 +14,7 @@
  * (len + 0x7d + sum of the preceding bytes) & 0xff. */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 #define BOX_UART            2u
 #define BOX_RX_SLOTS        5u
@@ -93,10 +94,11 @@ static const g2_box_uart_msg_t box_msg_template = {0u, 0u, NULL}; /* ROM 0x78d10
 
 /* Returns 0 (frame copied, or nothing but padding), -1 bad message, -3
  * checksum mismatch. */
+/* 2.2.7.14 row 0x53f8ea: log lines 0x1a/0x40 -> 0x3a/0x60 only. */
 int32_t comm_read_539e92(const g2_box_uart_msg_t *msg, uint8_t *out, uint8_t *out_len) {
     if (msg == NULL || msg->length == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_comm_read, 0x1au, s_msg_err);
+            audio_log_extended(1u, module_tag, source_file, fn_comm_read, G2_FW_SINCE(2, 2, 7, 14, 0x3au, 0x1au), s_msg_err);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, c_msg_err, c_msg_err);
         return -1;
@@ -115,7 +117,7 @@ int32_t comm_read_539e92(const g2_box_uart_msg_t *msg, uint8_t *out, uint8_t *ou
                 crc = (uint16_t)(crc + buf[(uint16_t)(i + idx)]);
             if ((crc & 0xffu) != buf[(uint32_t)len + idx - 1u]) {
                 if (audio_log_flags() & 2u)
-                    audio_log_extended(1u, module_tag, source_file, fn_comm_read, 0x40u, s_crc,
+                    audio_log_extended(1u, module_tag, source_file, fn_comm_read, G2_FW_SINCE(2, 2, 7, 14, 0x60u, 0x40u), s_crc,
                                        len, crc & 0xffu, buf[(uint32_t)len + idx - 1u]);
                 if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                     (void)compress_log_output(0x04c00000u, c_crc, c_crc, len, crc & 0xffu,

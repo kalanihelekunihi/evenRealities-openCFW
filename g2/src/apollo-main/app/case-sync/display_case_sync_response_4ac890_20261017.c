@@ -1,5 +1,6 @@
 /* Stock Main BoxDetect_ReceiveCaseInfoFromPeer, 0x4ac890. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern uint8_t audio_uart_device_role_get(void);
 extern volatile uint8_t audio_uart_case_peer_raw_20074188[4];
 extern volatile uint8_t audio_uart_case_soc_cell_2007418c;
@@ -17,6 +18,9 @@ extern void audio_uart_case_in_case_side_effect_5130a6(void);
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void box_detect_trace_case_state_4adbdc(uint8_t reason); /* 2.2.7.14 0x4adbdc */
+#endif
 static const char module[]="box.detect";
 static const char path[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\box_detect\\service_box_detect.c";
 static const char function_name[]="BoxDetect_ReceiveCaseInfoFromPeer";
@@ -32,12 +36,12 @@ static void log_plain(uint8_t level,uint32_t line,const char *message,const char
 void audio_uart_case_sync_response_4ac890(const uint8_t *message)
 {
     if (message==0) {
-        log_plain(1u,0x267u,"Invalid case sync message",
+        log_plain(1u,G2_FW_SINCE(2, 2, 7, 14, 0x299u, 0x267u),"Invalid case sync message",
                   "[box.detect]Invalid case sync message");
         return;
     }
     if (audio_log_level() & 2u)
-        audio_log_extended(4u,module,path,function_name,0x26cu,
+        audio_log_extended(4u,module,path,function_name,G2_FW_SINCE(2, 2, 7, 14, 0x29eu, 0x26cu),
             "Receive case sync from peer: msg_id=%d, soc=%d, charging=%d, lid=%d, in_case=%d",
             message[0],message[4],message[5],message[6],message[7]);
     if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
@@ -66,12 +70,15 @@ void audio_uart_case_sync_response_4ac890(const uint8_t *message)
     }
     if (audio_uart_case_sensor_a!=state[3]) {
         audio_uart_case_sensor_a=state[3];changed=1u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        box_detect_trace_case_state_4adbdc(1u); /* 2.2.7.14 row 0x4ae660, call 0x4ae7ee */
+#endif
         if (audio_uart_case_status_disabled==0u) {
             audio_uart_case_display_refresh_4abf86();
             if (state[3]==1u) audio_uart_case_in_case_side_effect_5130a6();
             audio_uart_display_housekeep();
         } else {
-            log_plain(3u,0x29eu,"force out box enabled, skip in-case side effects",
+            log_plain(3u,G2_FW_SINCE(2, 2, 7, 14, 0x2d1u, 0x29eu),"force out box enabled, skip in-case side effects",
                       "[box.detect]force out box enabled, skip in-case side effects");
         }
     }

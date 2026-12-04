@@ -58,8 +58,13 @@ extern int32_t iar_abs_509694(int32_t v);
 extern uint8_t productModeGet(void);                                           /* 0x4abe60 */
 extern uint8_t *display_driver_brightness_ratio_cell_4af73a(uint32_t index);  /* SVC_NvdbGetSysData */
 extern const uint8_t *audio_ble_hci_radio_mode_state_50938e(uint32_t index);  /* 1 = hardware version byte */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void box_detect_set_case_info_4ae490(uint8_t soc, uint8_t charging, uint8_t lid_open); /* 2.2.7.14 0x4ae490 */
+extern uint8_t audio_uart_case_local_lid_4ac752(void);                                       /* 2.2.7.14 0x4ae516 */
+#else
 extern void box_detect_set_soc_4ac718(uint8_t soc);
 extern void box_detect_set_charging_4ac72e(uint8_t charging);
+#endif
 extern void box_detect_set_lid_open_4ac744(uint8_t lid_open);
 extern uint8_t *display_startup_state_get_44347a(void);
 extern int32_t audio_uart_slave_display_start(uint32_t, const void *, uint32_t); /* 0x4441ec */
@@ -132,10 +137,18 @@ uint32_t pt_cmd_11_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     }
     if (length >= 6u) {
         uint8_t box = payload[4];
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 row 0x575184: one combined set; a short frame keeps the current lid. */
+        uint8_t lid = audio_uart_case_local_lid_4ac752();
+        if (length >= 7u)
+            lid = payload[5] == 2u ? 1u : 0u;
+        box_detect_set_case_info_4ae490(box & 0x7fu, (uint8_t)(box >> 7), lid);
+#else
         box_detect_set_soc_4ac718(box & 0x7fu);
         box_detect_set_charging_4ac72e((uint8_t)(box >> 7));
         if (length >= 7u)
             box_detect_set_lid_open_4ac744(payload[5] == 2u ? 1u : 0u);
+#endif
     }
     uint8_t idx = 0;
     /* Stock 0x56fe7e: this reply carries 2 in header byte 2, not the usual 3. */
@@ -150,11 +163,11 @@ uint32_t pt_cmd_11_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     int32_t current = bat->avg_current_ma;
     if (bat->charge_status == 0u) {
         if (current < 0) {
-            PT_LOGN(4, 1, fn, 0x41fu, neg, neg_c, bat->avg_current_ma);
+            PT_LOGN(4, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x41au, 0x41fu), neg, neg_c, bat->avg_current_ma);
             current = -1;
         }
     } else if (current > 0) {
-        PT_LOGN(4, 1, fn, 0x418u, pos, pos_c, bat->avg_current_ma);
+        PT_LOGN(4, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x413u, 0x418u), pos, pos_c, bat->avg_current_ma);
         current = -1;
     }
     rsp[idx++] = current < 1 ? 1u : 0u; /* 1 = discharging */
