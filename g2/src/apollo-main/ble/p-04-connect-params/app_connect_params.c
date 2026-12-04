@@ -231,6 +231,7 @@ static const char first_connect_short[] =
 #endif
 static const char ota_fast_msg[] = "APP_ConnectParamOTASetFastMode"; /* ROM 0x75dd30 */
 static const char ota_fast_short[] = "[ble.param]APP_ConnectParamOTASetFastMode"; /* ROM 0x73bfe0 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* EVEN_CONN_PARAMS_FAST/SLOW handling; 2.2.9.22 moved it into _connectParamReq_impl */
 static const char fast_invalid[] = "EVEN_CONN_PARAMS_FAST: invalid connId %d, skip"; /* ROM 0x7316c4 */
 static const char fast_invalid_short[] = "[ble.param]EVEN_CONN_PARAMS_FAST: invalid connId %d, skip"; /* ROM 0x71249c */
 static const char fast_msg[] = "EVEN_CONN_PARAMS_FAST pMsg---->0x%x"; /* ROM 0x751d1c */
@@ -245,6 +246,7 @@ static const char slow_msg[] = "EVEN_CONN_PARAMS_SLOW pMsg---->0x%x"; /* ROM 0x7
 static const char slow_msg_short[] = "[ble.param]EVEN_CONN_PARAMS_SLOW pMsg---->0x%x"; /* ROM 0x731784 */
 static const char set_slow[] = "conn_params set slow %d %d @@@@@@@@@@@@@@@"; /* ROM 0x73c00c */
 static const char set_slow_short[] = "[ble.param]conn_params set slow %d %d @@@@@@@@@@@@@@@"; /* ROM 0x71be78 */
+#endif
 static const char peer_initiator[] = "connect params updata is peer initiator"; /* ROM 0x74760c */
 static const char peer_initiator_short[] = "[ble.param]connect params updata is peer initiator"; /* ROM 0x726c84 */
 static const char rem_param_req[] = "DM_REM_CONN_PARAM_REQ_IND, [Min Max] = [%d, %d] %d,%d"; /* ROM 0x71beb0 */
@@ -686,6 +688,51 @@ void APP_ConnectParamOTASetFastMode(void)
     audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_FAST, 0u);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x47c418. The EVEN_CONN_PARAMS_FAST/SLOW (0xa3/0xa4) events are gone: _connectParamReq_impl
+ * 0x47ae4c now picks the profile and calls _bleSlaveConnUpdate itself. A peripheral link close also
+ * drops the in-flight update, the fast-link flag and link 0's fast budget. (Stock still computes the
+ * appConnCb pointer, now 0x20072a40 + 0x44 * (id - 1), but no case uses it.) */
+void APP_ConnectParamHandler(uint8_t event, const g2_wsf_msg_hdr_t *msg)
+{
+    (void)event;
+    if (msg == NULL)
+        return;
+
+    switch (msg->event) {
+    case DM_CONN_OPEN_IND:
+        if (DmConnRole((uint8_t)msg->param) == DM_ROLE_SLAVE)
+            _bleConnParaConnectEvt((const g2_hci_conn_cmpl_evt_t *)(const void *)msg);
+        break;
+    case DM_CONN_CLOSE_IND:
+        if (DmConnRole((uint8_t)msg->param) == DM_ROLE_SLAVE) {
+            (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+            conn_update_in_progress = 0u;
+            audio_ble_link_fast_922 = 0u;
+            APP_BleFastBudgetRelease(0u);
+        }
+        break;
+    case DM_CONN_UPDATE_IND:
+        _connUpdateFinishInd((const g2_hci_conn_update_evt_t *)(const void *)msg);
+        break;
+    case DM_REM_CONN_PARAM_REQ_IND: {
+        const g2_hci_rem_conn_param_req_evt_t *req = (const g2_hci_rem_conn_param_req_evt_t *)(const void *)msg;
+        PARAM_LOG(4u, 0x10000000u, handler_fn, 0x35fu, peer_initiator, peer_initiator_short);
+        PARAM_LOG(4u, 0x11000000u, handler_fn, 0x364u, rem_param_req, rem_param_req_short,
+                  req->interval_min, req->interval_max, req->latency, req->timeout);
+        break;
+    }
+    case EVT_SLAVE_CONN_PARAM_REQ: {
+        uint8_t mode = (uint8_t)((const g2_conn_param_req_msg_t *)(const void *)msg)->mode;
+        PARAM_LOG(4u, 0x10400000u, handler_fn, 0x36au, slave_req, slave_req_short, mode);
+        audio_ble_connect_param_request_impl(mode);
+        break;
+    }
+    default:
+        break;
+    }
+}
+#else
 /* WSF handler for DM connection events and the EVEN_* parameter events. */
 /* 2.2.7.14 0x47910c: same logic, log lines moved. */
 void APP_ConnectParamHandler(uint8_t event, const g2_wsf_msg_hdr_t *msg)
@@ -760,6 +807,7 @@ void APP_ConnectParamHandler(uint8_t event, const g2_wsf_msg_hdr_t *msg)
         break;
     }
 }
+#endif
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* ---- 2.2.9.22 connection-parameter state and helpers (stage 1 of the port) --------------------
