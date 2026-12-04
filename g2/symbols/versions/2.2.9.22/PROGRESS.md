@@ -413,3 +413,18 @@ added covered 37 of 233 uncovered 196 bytes 108614
   (sync_tick moves to +0x2a0, state 0x2a4), a clear helper 0x5ff802 (flag=0, tick=0) called next to 0x5ff7f0 at
   6 sites, session_id_changed sets the flag when session != 0, agent_content tests it, and every log line in
   terminal_pb_msg_handler.c moves (+9..+12). Not ported yet.
+- 08:02 terminal session-switch port plan (not started in C; all sites checked against stock):
+  * RAM block 0x2a0 -> 0x2a4 (terminal_ui_stop 0x5fe884 memsets 0x2a4): terminal_ui_state_cluster_2006e0d0.c array +
+    `.set` names (new byte flag +0x29c, audio_terminal_session_switch_tick -> +0x2a0), terminal_ui_a67.h struct
+    (sync_tick +0x2a0, size 0x2a4), terminal_ui_stop_5e720c.c memset size.
+  * New helper 0x5ff802 (after semantic_terminal_reset_output_tracking 0x5ff7f0): flag = 0, tick = 0.
+  * terminal_action_mode_sync 0x5ffed0: bl 0x5ff802 added after each of its two 0x5ff7f0 calls (0x6000de, 0x600210).
+  * terminal_action_session_status 0x6006f8: "session sync end" path calls 0x5ff7f0 + 0x5ff802 instead of tick = 0;
+    log text becomes "session history sync end, reset content trigger and unblock input: session=%lu" (+ short form).
+  * terminal_action_new_session_result 0x601568: 0x5ff7f0 + 0x5ff802 at 0x60157c (row is counted const-done on its
+    line constant 778->790, but the body also changed: the td_* calls 0x59da18/0x59d4bc are gone; recheck in full).
+  * terminal_action_session_id_changed 0x601618: line 807; session == 0 -> bl 0x5ff802; after apply, session != 0 ->
+    flag = 1.
+  * terminal_action_agent_content 0x600a24: reads the flag (0x600bae) before the +0x20c == 3 test; lines +9/+10.
+  * terminal_ui_session_switch_sync_pending 0x5fe96c: tick at +0x2a0 (falls out of the struct change).
+  Lesson: changed-const rows are judged on constants only; new_session_result shows a const row can hide call changes.
