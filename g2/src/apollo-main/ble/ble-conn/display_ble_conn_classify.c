@@ -1,7 +1,12 @@
 /* Native _isConnParamsFast 0x476db8 and _isConnParamsSlow 0x476fe2. */
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const uint16_t slow_profile[6]={0u,0u,36u,72u,4u,600u}; /* 2.2.9.22 ROM 0x7ae7a4 */
+extern const uint8_t audio_ble_msgtx_table[16]; /* 2.2.9.22 ROM 0x7ae7b4 fast profile (latency at +8) */
+#else
 static const uint16_t slow_profile[6]={0u,0u,72u,84u,4u,600u}; /* ROM 0x784ea0 */
+#endif
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
@@ -35,7 +40,8 @@ static void log_plain(const char *function,uint32_t line,const char *text,const 
 }
 static uint32_t classify(const uint8_t *params,uint32_t threshold,uint32_t slow) {
     const char *function=slow?slow_function:fast_function;
-    uint32_t base=slow?G2_FW_SINCE(2, 2, 7, 14, 0xd8u, 0xd7u):G2_FW_SINCE(2, 2, 7, 14, 0xc7u, 0xc6u);
+    uint32_t base=slow?G2_FW_SINCE(2, 2, 9, 22, 0x190u, G2_FW_SINCE(2, 2, 7, 14, 0xd8u, 0xd7u))
+                      :G2_FW_SINCE(2, 2, 9, 22, 0x17cu, G2_FW_SINCE(2, 2, 7, 14, 0xc7u, 0xc6u));
     uint32_t interval_value=half(params,24u),latency_value=half(params,26u),timeout_value=half(params,28u);
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(4u,module,path,function,base,profile,interval_value,interval_value,
@@ -52,11 +58,20 @@ static uint32_t classify(const uint8_t *params,uint32_t threshold,uint32_t slow)
                                     (interval_value*1250u)/1000u,24u);
     log_one(function,base+4u,0x10400000u,latency,latency_short,latency_value);
     log_one(function,base+5u,0x10400000u,timeout,timeout_short,(timeout_value*10000u)/1000u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x47a95a: fast also needs the fast profile's latency. */
+    if(interval_value<threshold&&(slow||latency_value==half(audio_ble_msgtx_table,8u))) {
+        log_plain(function,slow?0x19bu:0x187u,is_fast,is_fast_short);
+        return 0xa3u;
+    }
+    log_plain(function,slow?0x198u:0x18au,is_slow,is_slow_short);
+#else
     if(interval_value<threshold) {
         log_plain(function,slow?G2_FW_SINCE(2, 2, 7, 14, 0xe3u, 0xe2u):G2_FW_SINCE(2, 2, 7, 14, 0xcfu, 0xceu),is_fast,is_fast_short);
         return 0xa3u;
     }
     log_plain(function,slow?G2_FW_SINCE(2, 2, 7, 14, 0xe0u, 0xdfu):G2_FW_SINCE(2, 2, 7, 14, 0xd2u, 0xd1u),is_slow,is_slow_short);
+#endif
     return 0xa4u;
 }
 /* Stock 0x476DB8 (_isConnParamsFast) */
@@ -65,5 +80,5 @@ uint32_t audio_ble_is_conn_params_fast(const void *params) {
 }
 /* Stock 0x476FE2 (_isConnParamsSlow) */
 uint32_t audio_ble_is_conn_params_slow(const void *params) {
-    return classify((const uint8_t *)params,72u,1u);
+    return classify((const uint8_t *)params,G2_FW_SINCE(2, 2, 9, 22, 36u, 72u),1u);
 }

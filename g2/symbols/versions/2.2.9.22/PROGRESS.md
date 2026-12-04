@@ -694,3 +694,18 @@ Still unwired or unchecked before the sim (do not tag):
 2. _connectParamReq 0x47b474 (remap-todo).
 3. APP_ConnectParamSetSlowMode 0x47c2fc, with the OTA predicate 0x4464e0 and its 8 callers.
 4. _otaAcceptedRxMark.
+
+## 09:42 CST: _isConnParamsFast 0x47a95a / _isConnParamsSlow 0x47ab90 and the 2.2.9.22 slow profile
+
+Read from ndiff against 2.2.8.4 0x477bc6/0x477df0 and checked in the 922 objects.
+- Fast: log base 0x17c (+3/+4/+5). Fast now also needs latency == the fast profile latency (ROM 0x7ae7b4+8). Line 0x187 for fast, 0x18a for slow.
+- Slow: base 0x190 (+3/+4/+5). Threshold 36 (was 72). Line 0x198 for slow, 0x19b for fast.
+- The slow profile in 2.2.9.22 ROM 0x7ae7a4 is interval 36..72, latency 4, timeout 600; it was 72..84.
+  - display_ble_conn_param_profile_records_20261017.c now uses those bytes on 922.
+  - The classify log's slow triple is {36, 72, 4} on 922.
+  - The 922 image has no Android fast profile after 0x7ae7b4 (0xffff…); impl already uses 0x7ae7b4 for every fast request.
+Build rc=0 for all four versions; ident2 22 DIFF (baseline, no new DIFFs).
+Still unwired before the sim (do not tag):
+1. _connectParamReq 0x47b474 (remap-todo).
+2. APP_ConnectParamSetSlowMode 0x47c2fc, with the OTA predicate 0x4464e0 and the 8 callers.
+3. _otaAcceptedRxMark.
