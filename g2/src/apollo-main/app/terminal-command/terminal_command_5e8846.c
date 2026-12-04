@@ -1,5 +1,10 @@
 /* Apollo terminal_action_mode_sync, native 0x5e8846. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+
+/* 2.2.9.22 terminal_action_mode_sync 0x5ffed0: log lines +6..+8 and the session-switch reset
+ * (0x5ff802) after both output-tracking resets (0x6000de, 0x600210). */
+#define L(old, new) G2_FW_SINCE(2, 2, 9, 22, new, old)
 extern uint32_t audio_settings_terminal_mode(void);
 extern void audio_settings_terminal_mode_set(uint32_t); /* 0x46c63c: stock bl at 0x5e8aba after os_delay */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
@@ -10,6 +15,7 @@ extern uint8_t audio_uart_device_role_get(void);
 extern void audio_uart_master_display_stop(uint32_t,const void *,uint16_t,uint32_t);
 extern void audio_td_state_reset(void);
 extern void audio_terminal_reset_output_tracking(void); /* 0x5e8178: stock bl at 0x5e8a50 after td_state_reset */
+extern void audio_terminal_reset_session_switch(void); /* 2.2.9.22 0x5ff802 */
 extern void audio_terminal_runtime_event_callback_1(uint32_t,const void *); /* 0x5e8814: literal 0x5e9348 = 0x5e8815 passed to 0x4abcc6 at 0x5e8a58 */
 extern void audio_ble_status_register_callback(void (*)(uint32_t,const void *));
 extern void audio_ble_status_unregister_callback(void (*)(uint32_t,const void *));
@@ -50,7 +56,7 @@ uint32_t audio_terminal_command_5e8846(const void *payload,uint32_t length) {
     audio_uart_buffer_zero(reply,2u,0u);
     if(payload==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,263u,null_message);
+            audio_log_extended(1u,module,path,function,L(263u, 269u),null_message);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,null_short,null_short);
         return UINT32_MAX;
@@ -59,13 +65,13 @@ uint32_t audio_terminal_command_5e8846(const void *payload,uint32_t length) {
     uint32_t target=incoming==2u?1u:0u;
     uint32_t current=audio_settings_terminal_mode();
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,269u,received,current,target);
+        audio_log_extended(3u,module,path,function,L(269u, 275u),received,current,target);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c800000u,received_short,received_short,current,target);
     reply[0]=incoming;reply[1]=0u;
     if(target==current) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,275u,unchanged);
+            audio_log_extended(3u,module,path,function,L(275u, 281u),unchanged);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0c000000u,unchanged_short,unchanged_short);
         (void)audio_terminal_send_status_reply(reply);
@@ -76,7 +82,7 @@ uint32_t audio_terminal_command_5e8846(const void *payload,uint32_t length) {
         uint32_t background=0u,foreground=0u,delay=0u;
         if(audio_get_running_app_ids(&background,&foreground)==0u) {
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(3u,module,path,function,287u,running,foreground,background);
+                audio_log_extended(3u,module,path,function,L(287u, 293u),running,foreground,background);
             if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x0c800000u,running_short,running_short,
                                             foreground,background);
@@ -92,17 +98,20 @@ uint32_t audio_terminal_command_5e8846(const void *payload,uint32_t length) {
             }
         } else {
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(2u,module,path,function,301u,running_failed);
+                audio_log_extended(2u,module,path,function,L(301u, 307u),running_failed);
             if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x08000000u,running_failed_short,running_failed_short);
         }
         audio_td_state_reset();
         audio_terminal_reset_output_tracking();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        audio_terminal_reset_session_switch();
+#endif
         audio_ble_status_register_callback(audio_terminal_runtime_event_callback_1);
         audio_terminal_mode_sync_pending=1u;
         if(delay==0u) delay=300u;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,309u,startup,delay);
+            audio_log_extended(3u,module,path,function,L(309u, 316u),startup,delay);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0c400000u,startup_short,startup_short,delay);
         audio_os_delay(delay);
@@ -130,11 +139,14 @@ uint32_t audio_terminal_command_5e8846(const void *payload,uint32_t length) {
         audio_settings_terminal_mode_set(0u);
         audio_td_state_reset();
         audio_terminal_reset_output_tracking();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        audio_terminal_reset_session_switch();
+#endif
         audio_ble_param_reset_delayed_event(10000u);
         audio_ble_status_unregister_callback(audio_terminal_runtime_event_callback_1);
         if(audio_terminal_ui_mode==0u) {
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(3u,module,path,function,335u,already_closed);
+                audio_log_extended(3u,module,path,function,L(335u, 343u),already_closed);
             if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x0c000000u,already_closed_short,already_closed_short);
             (void)audio_terminal_send_status_reply(reply);

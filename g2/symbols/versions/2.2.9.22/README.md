@@ -41,11 +41,11 @@ Cross-cutting:
 - This is a large functional release: most `changed` rows are real code changes (triage in
   PROGRESS.md), not relocation.
 
-## Status (2026-12-04 07:28 CST; not tagged)
+## Status (2026-12-04 07:21 CST; not tagged)
 
 Tracker (`build/vdiff/2.2.9.22/track4.py`): changed-done 124 / 548, const-done 344 / 364,
 removed-handled 75 / 279, added spans covered 10 / 233 (only addresses cited on a line naming 2.2.9.22 count;
-bare hex hits were mostly coincidental old addresses, see PROGRESS.md 07:27). The 2.2.6.10, 2.2.7.14 and
+bare hex hits were mostly coincidental old addresses, see PROGRESS.md 07:21). The 2.2.6.10, 2.2.7.14 and
 2.2.8.4 objects are unchanged apart from the documented log-line/path corrections (send_begin_type2.c
 and the 11-site audit, PROGRESS.md 04:58) and the uncommitted g2c working-copy change. The 2.2.9.22
 build links and boots in the sim like stock (DFU_SAME, HCI 924, adv 1, display 2, faults 0).

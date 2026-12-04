@@ -1,8 +1,15 @@
 /* Apollo terminal_action_new_session_result, native 0x5e9ec8. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern void audio_terminal_reset_output_tracking(void);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x601568: td_record_flags_clear_all is gone; the session-switch reset 0x5ff802 takes its
+ * place after the output-tracking reset (0x601580). */
+extern void audio_terminal_reset_session_switch(void);
+#else
 extern void audio_td_record_flags_clear_all(void); /* 0x597664: bl 0x5e9ee0 */
+#endif
 extern void audio_td_ring_reset_wrapper(void);
 extern void audio_td_notify_state_clear(void);
 extern void audio_td_session_struct_clear(void);
@@ -25,7 +32,11 @@ uint32_t audio_terminal_command_5e9ec8(const void *payload,uint32_t length) {
     uint8_t result=*(const uint8_t *)payload;
     if(result==0u) {
         audio_terminal_reset_output_tracking();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        audio_terminal_reset_session_switch();
+#else
         audio_td_record_flags_clear_all();
+#endif
         audio_td_ring_reset_wrapper();
         audio_td_notify_state_clear();
         audio_td_session_struct_clear();

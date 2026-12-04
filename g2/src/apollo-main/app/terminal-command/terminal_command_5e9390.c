@@ -1,5 +1,13 @@
 /* Native terminal_action_agent_content 0x5e9390. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+
+/* 2.2.9.22 terminal_action_agent_content 0x600a24: log lines +9/+10, and no content trigger while a
+ * session switch is pending (flag +0x29c read at 0x600bae). */
+#define L(old, new) G2_FW_SINCE(2, 2, 9, 22, new, old)
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t audio_terminal_session_switch_pending; /* state-base +0x29c */
+#endif
 
 extern uint32_t audio_terminal_message_session_matches(uint32_t, const char *);
 extern uint8_t audio_terminal_data_append_agent_content(const void *, uint16_t *);
@@ -72,7 +80,7 @@ uint32_t audio_terminal_command_5e9390(const void *payload, uint32_t length) {
             text_sent = 1u;
         } else {
             if (audio_log_flags() & 2u)
-                audio_log_extended(2u,module,path,function,0x215u,ignored,
+                audio_log_extended(2u,module,path,function,L(0x215u, 0x21eu),ignored,
                                    packet[0x204u],session,text_length);
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                 (void)compressed_log_output(0x8c00000u,ignored_short,ignored_short,
@@ -80,15 +88,21 @@ uint32_t audio_terminal_command_5e9390(const void *payload, uint32_t length) {
         }
     } else {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u,module,path,function,0x21du,skip,
+            audio_log_extended(4u,module,path,function,L(0x21du, 0x226u),skip,
                                packet[0x204u],session,opcode,event);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x11000000u,skip_short,skip_short,
                                         packet[0x204u],session,opcode,event);
     }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    const uint8_t trigger = event == 3u ||
+                            (audio_terminal_session_switch_pending == 0u && text_length != 0u &&
+                             opcode == 0u && event != 4u);
+#else
     const uint8_t trigger = event == 3u ||
                             (text_length != 0u && opcode == 0u && event != 4u);
+#endif
     const uint8_t in_processing=audio_terminal_ui_mode==7u;
     const uint8_t was_waiting=audio_terminal_output_tracking.active!=0u;
     uint32_t flags = 0u;
@@ -109,7 +123,7 @@ uint32_t audio_terminal_command_5e9390(const void *payload, uint32_t length) {
                 audio_terminal_output_tracking.active = 1u;
             else {
                 if (audio_log_flags() & 2u)
-                    audio_log_extended(4u,module,path,function,0x23du,replay,session);
+                    audio_log_extended(4u,module,path,function,L(0x23du, 0x247u),replay,session);
                 if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                     (void)compressed_log_output(0x10400000u,replay_short,replay_short,session);
             }
@@ -123,7 +137,7 @@ uint32_t audio_terminal_command_5e9390(const void *payload, uint32_t length) {
             } else {
                 uint32_t elapsed=now-previous;
                 if (audio_log_flags() & 2u)
-                    audio_log_extended(4u,module,path,function,0x24au,drop_start,
+                    audio_log_extended(4u,module,path,function,L(0x24au, 0x254u),drop_start,
                                        session,elapsed);
                 if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                     (void)compressed_log_output(0x10800000u,drop_start_short,
@@ -139,7 +153,7 @@ uint32_t audio_terminal_command_5e9390(const void *payload, uint32_t length) {
         }
     } else if (event != 0u || trigger) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u,module,path,function,599u,nonprocessing,
+            audio_log_extended(4u,module,path,function,L(599u, 609u),nonprocessing,
                                audio_terminal_ui_mode,event,opcode);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x10c00000u,nonprocessing_short,
@@ -148,7 +162,7 @@ uint32_t audio_terminal_command_5e9390(const void *payload, uint32_t length) {
     }
     uint8_t waiting_after=audio_terminal_output_tracking.active!=0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u,module,path,function,0x25eu,summary,
+        audio_log_extended(3u,module,path,function,L(0x25eu, 0x268u),summary,
                            packet[0x204u],session,append_result,appended_length,opcode,event,
                            in_processing,was_waiting,waiting_after,trigger,flags,token_tick,
                            text_length,text_sent,trigger_sent);
@@ -158,7 +172,7 @@ uint32_t audio_terminal_command_5e9390(const void *payload, uint32_t length) {
                                     opcode,event,in_processing,was_waiting,waiting_after,
                                     trigger,flags,token_tick,text_length,text_sent,trigger_sent);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u,module,path,function,0x25fu,text_line,
+        audio_log_extended(3u,module,path,function,L(0x25fu, 0x269u),text_line,
                            text_length,packet+4u);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0xc800000u,text_line_short,text_line_short,

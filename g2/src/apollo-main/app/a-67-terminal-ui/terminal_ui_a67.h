@@ -6,6 +6,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 typedef struct {
     uint8_t reserved_000[0x4];
@@ -27,7 +28,13 @@ typedef struct {
     uint8_t reserved_27e[0x12];
     uint32_t scroll_tick;       /* +0x290 last accepted throttled scroll */
     uint8_t reserved_294[0x8];
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t switch_pending;     /* +0x29c 2.2.9.22: set by session_id_changed 0x601618, cleared by 0x5ff802 */
+    uint8_t reserved_29d[0x3];
+    uint32_t sync_tick;         /* +0x2a0 session-switch content sync start (2.2.9.22 0x5fe96c) */
+#else
     uint32_t sync_tick;         /* +0x29c session-switch content sync start */
+#endif
 } g2_terminal_ui_t;
 _Static_assert(offsetof(g2_terminal_ui_t, confirm_content) == 0x1f4, "terminal ui +0x1f4");
 _Static_assert(offsetof(g2_terminal_ui_t, query_panel) == 0x214, "terminal ui +0x214");
@@ -35,9 +42,9 @@ _Static_assert(offsetof(g2_terminal_ui_t, query_options) == 0x21c, "terminal ui 
 _Static_assert(offsetof(g2_terminal_ui_t, state) == 0x275, "terminal ui +0x275");
 _Static_assert(offsetof(g2_terminal_ui_t, session_idx) == 0x27a, "terminal ui +0x27a");
 _Static_assert(offsetof(g2_terminal_ui_t, scroll_tick) == 0x290, "terminal ui +0x290");
-_Static_assert(sizeof(g2_terminal_ui_t) == 0x2a0, "terminal ui state is 0x2a0 bytes");
+_Static_assert(sizeof(g2_terminal_ui_t) == G2_FW_SINCE(2, 2, 9, 22, 0x2a4, 0x2a0), "terminal ui state is 0x2a0 bytes (2.2.9.22: 0x2a4)");
 
-extern uint8_t audio_terminal_ui_state_base[0x2a0]; /* RAM 0x2006e0d0 */
+extern uint8_t audio_terminal_ui_state_base[G2_FW_SINCE(2, 2, 9, 22, 0x2a4, 0x2a0)]; /* RAM 0x2006e0d0 */
 #define G2_TERMINAL_UI ((g2_terminal_ui_t *)(void *)audio_terminal_ui_state_base)
 
 /* Input codes delivered by the input manager. */

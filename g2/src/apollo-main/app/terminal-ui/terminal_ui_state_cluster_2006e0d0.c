@@ -1,7 +1,12 @@
 /* Stock Terminal RAM cluster at 0x2006e0d0, observed reset span 0x2a0. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
-uint8_t audio_terminal_ui_state_base[0x2a0]
+/* 2.2.9.22 grows the block to 0x2a4 (terminal_ui_stop 0x5fe884 clears 0x2a4): a session-switch
+ * byte flag at +0x29c, the switch tick moves to +0x2a0. */
+#define TERMINAL_UI_STATE_SIZE G2_FW_SINCE(2, 2, 9, 22, 0x2a4, 0x2a0)
+
+uint8_t audio_terminal_ui_state_base[TERMINAL_UI_STATE_SIZE]
     __attribute__((section(".bss.opencfw.terminal.ui_state"),used,aligned(4)));
 
 /* These separately named stock globals are fields in the same RAM block. */
@@ -33,9 +38,18 @@ __asm__(
     ".global audio_terminal_output_tracking\n"
     ".set audio_terminal_output_tracking,audio_terminal_ui_state_base+0x294\n"
     ".size audio_terminal_output_tracking,8\n"
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    ".global audio_terminal_session_switch_pending\n"
+    ".set audio_terminal_session_switch_pending,audio_terminal_ui_state_base+0x29c\n"
+    ".size audio_terminal_session_switch_pending,1\n"
+    ".global audio_terminal_session_switch_tick\n"
+    ".set audio_terminal_session_switch_tick,audio_terminal_ui_state_base+0x2a0\n"
+    ".size audio_terminal_session_switch_tick,4\n"
+#else
     ".global audio_terminal_session_switch_tick\n"
     ".set audio_terminal_session_switch_tick,audio_terminal_ui_state_base+0x29c\n"
     ".size audio_terminal_session_switch_tick,4\n"
+#endif
 );
 
-_Static_assert(sizeof audio_terminal_ui_state_base==0x2a0u,"stock reset span");
+_Static_assert(sizeof audio_terminal_ui_state_base==TERMINAL_UI_STATE_SIZE,"stock reset span");

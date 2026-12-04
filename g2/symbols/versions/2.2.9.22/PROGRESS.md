@@ -397,14 +397,14 @@ added covered 37 of 233 uncovered 196 bytes 108614
   record, handler, registration, task_deepsleep_disable_set/get + flag, AppDbConnFlagsNvmSkipSet + flag, and the
   skip test in AppDbSetCacheByHash. am_freertos_sleep returns to the 2.2.6.10 shape (stock 0x4716de: feed, vote,
   sleep(vote?0:1)). Builds rc=0, ident2 20 DIFF (baseline), sim ae DFU_SAME/HCI 924/adv 1/display 2/faults 0.
-- 07:27 TRACKER CORRECTION. Added-span coverage counted any hex address in a guarded file; a by-name audit
+- 07:21 TRACKER CORRECTION. Added-span coverage counted any hex address in a guarded file; a by-name audit
   (v22922/tp/covaudit.txt) showed nearly all of those hits were 2.2.6.10/2.2.7.14 addresses that happen to fall
   inside new 2.2.9.22 bodies. track4.py now counts an added span only when the citing line names 2.2.9.22.
   Reviewed spans with genuine ports got their comments tagged (0x4C504C slave token, 0x548CB6 app_disc lines).
   Result: added covered 10 / 233 (uncovered 223 spans, 158,538 bytes), not 69. The whole-module teleprompt.c
   span 0x5A161C (2760 B) is not counted: only its 0xa9 dispatch case cites 2.2.9.22; needs a full check.
   removed-handled 75 / 279.
-- 07:48 changed-done audit: two rows were counted through coincidental old addresses (0x4BB3AC, 0x4BBF44;
+- 07:25 changed-done audit: two rows were counted through coincidental old addresses (0x4BB3AC, 0x4BBF44;
   FALSEDONE in track4.py). Cited 2.2.9.22 addresses for three rows whose C was already right (am_freertos_sleep
   0x4716de, teleprompt_fsm_jump_clear 0x5a5962 via the struct, appSlaveLegAdvRestart 0x4c4066 via +0x7a).
   Row 0x47F518 "FUN_004795d0" is a misalignment: stock 2.2.9.22 code there is a new _dbNextTimestamp (app_db
@@ -413,7 +413,7 @@ added covered 37 of 233 uncovered 196 bytes 108614
   (sync_tick moves to +0x2a0, state 0x2a4), a clear helper 0x5ff802 (flag=0, tick=0) called next to 0x5ff7f0 at
   6 sites, session_id_changed sets the flag when session != 0, agent_content tests it, and every log line in
   terminal_pb_msg_handler.c moves (+9..+12). Not ported yet.
-- 08:02 terminal session-switch port plan (not started in C; all sites checked against stock):
+- 07:26 terminal session-switch port plan (not started in C; all sites checked against stock):
   * RAM block 0x2a0 -> 0x2a4 (terminal_ui_stop 0x5fe884 memsets 0x2a4): terminal_ui_state_cluster_2006e0d0.c array +
     `.set` names (new byte flag +0x29c, audio_terminal_session_switch_tick -> +0x2a0), terminal_ui_a67.h struct
     (sync_tick +0x2a0, size 0x2a4), terminal_ui_stop_5e720c.c memset size.
@@ -428,3 +428,11 @@ added covered 37 of 233 uncovered 196 bytes 108614
   * terminal_action_agent_content 0x600a24: reads the flag (0x600bae) before the +0x20c == 3 test; lines +9/+10.
   * terminal_ui_session_switch_sync_pending 0x5fe96c: tick at +0x2a0 (falls out of the struct change).
   Lesson: changed-const rows are judged on constants only; new_session_result shows a const row can hide call changes.
+- 07:33 terminal session switch ported (plan above, every site checked against stock): UI block 0x2a4 with the flag
+  at +0x29c and the tick at +0x2a0 (cluster, a67 header, terminal_ui_stop memset 0x5fe8a2); new
+  audio_terminal_reset_session_switch (0x5ff802); mode_sync (2 resets, 7 log lines), session_status (sync-end reset
+  pair, reworded message, 5 lines), agent_content (trigger needs the flag clear, 7 lines), session_id_changed
+  (line 807, reset on session 0, flag set after the apply), new_session_result (reset replaces
+  td_record_flags_clear_all). Compiled 922 objects read back: +0x2a0 tick in switch_sync_pending, flag store after
+  apply, flag test in agent_content. Builds rc=0, ident2 20 DIFF (baseline), sim af DFU_SAME/HCI 924/adv 1/display
+  2/faults 0. Tracker: changed-done 130, removed-handled 76, added 12 / 233 (0x5FE884 terminal_ui_stop, 0x5FF802).
