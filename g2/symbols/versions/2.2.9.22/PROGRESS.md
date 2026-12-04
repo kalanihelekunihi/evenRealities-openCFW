@@ -1064,3 +1064,14 @@ Still unwired before the sim (do not tag):
     - Nav log lines +600: 1344/1350/1361/1366/1378/1385/1393/1411/1416/1431/1438/1446. Cancel 1756, unknown 1759.
     - Common tail 0x465e16: return_row = cur if view_flag && view_mode==0, after every case. The not-init/busy early returns skip it. Checked in the compiled .o.
   - NOT YET (I2): the select half (0x465180..0x465d7c, C menu_select_current). Its log lines still carry 8.4 numbers in the 922 build. There is a new ~690 B block at 0x465550..0x465804 (evenhub main/loading page start with ext_app_id) and new app-type switch cases (0xfe8 base). A page id changed 3→17 at 0x465370. Draft input: v22922/tp/inject_922.s, inject_ndiff.txt.
+- M7b + M7c (select half of menu_inject_event; `bn` 14:24 CST verified S1 alone, `bo` 14:26 CST verified S1+S2; ident 22 DIFF, same list; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0). Committed together because the S2 draft was already in the file.
+  - M7b (S1), existing select paths:
+    - Log lines: select 1461; ext-app 1479/1497/1500/1502/1508/1511/1513; launch "already running" 1610/1631/1651/1672; dashboard 1712.
+    - All 9 menu-close input events pass 17 instead of 3 (MENU_CLOSE_ARG).
+    - ndiff shows no other changes in those paths (literal pools moved only).
+  - M7c (S2), new action ids:
+    - 0xff0 CUSTOM: children && child_count → enter_submenu(cur) (log line 1533). No on_select → log line 1557 (level 2). In a sub-state view on a non-switch node, if a sub-state exists, isn't loading, and sel[0]==cur-1 → "already checked" (log line 1545). Otherwise log "leaf select" (line 1550), nav-intent=0, on_select(+0x38 arg, row_slot_objs[cur]), consume_nav_intent.
+    - 0xff1 BACK → leave_submenu (log line 1563).
+    - 0xff2 display off / 0xff3 close app / 0xff4 brightness → pending_exit = 1/2/3 (log lines 1571/1592/1582); a master sends RequestDisplayStop(3).
+    - Item +0x34/+0x38 (node_word16/20) are on_select/arg.
+  - menu_inject_event 922 is now fully ported.
