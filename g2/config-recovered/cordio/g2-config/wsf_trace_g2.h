@@ -50,11 +50,33 @@ extern void audio_log_extended(uint8_t level, const char *module, const char *fi
       audio_log_extended((level), (subsys), G2_CORDIO_STOCK_FILE, __func__, __LINE__, __VA_ARGS__); \
   } while (0)
 
+/* 2.2.9.22: every stock trace site (127 WsfTrace calls, 127 calls to the new limiter 0x43d760)
+ * also emits, in the level-1 (ERR) arm after the elog line, a rate-limited compact record:
+ * compress_log_output(0x04000000 | nargs << 22, msg, msg, args...). */
+/* g2_fw_version.h is not force-included in the Cordio units; G2_FW_VERSION comes from -D. */
+#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L
+extern uint8_t compress_log_rate_allow_43d760(void);
+extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
+#define G2_WSF_NARGS_(f, a, b, c, n, ...) n
+#define G2_WSF_NARGS(...) G2_WSF_NARGS_(__VA_ARGS__, 3u, 2u, 1u, 0u, 0u)
+#define G2_WSF_COMPACT_FMT_(fmt, ...) (fmt), (fmt), ##__VA_ARGS__
+#define G2_WSF_TRACE_COMPACT(...)                                                                 \
+  do {                                                                                            \
+    if (((platform_log_flags() & 1u) != 0u || (platform_log_flags() & 4u) != 0u) &&               \
+        compress_log_rate_allow_43d760() != 0u)                                                   \
+      (void)compress_log_output(0x04000000u | (G2_WSF_NARGS(__VA_ARGS__) << 22),                  \
+                                G2_WSF_COMPACT_FMT_(__VA_ARGS__));                                \
+  } while (0)
+#else
+#define G2_WSF_TRACE_COMPACT(...) do { } while (0)
+#endif
+
 #define G2_WSF_TRACE(subsys, stat, ...)                                                           \
   do {                                                                                            \
-    if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp((stat), "ERR", 3u) == 0)  \
+    if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp((stat), "ERR", 3u) == 0) { \
       G2_WSF_TRACE_ELOG(1u, (subsys), __VA_ARGS__);                                               \
-    else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp((stat), "WARN", 4u) == 0) \
+      G2_WSF_TRACE_COMPACT(__VA_ARGS__);                                                          \
+    } else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp((stat), "WARN", 4u) == 0) \
       G2_WSF_TRACE_ELOG(2u, (subsys), __VA_ARGS__);                                               \
     else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp((stat), "INFO", 4u) == 0) \
       G2_WSF_TRACE_ELOG(3u, (subsys), __VA_ARGS__);                                               \

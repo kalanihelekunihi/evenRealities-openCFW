@@ -244,3 +244,18 @@ added covered 37 of 233 uncovered 196 bytes 108614
   AttsCsfWriteFeatures x2, AttsCsfGetFeatures, AttsCsfGetClientChangeAwareState.
   Object check: rate-limiter calls and headers per file match the stock arg counts.
 - Build 05:44; ident2 unchanged. Sim v22922q: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## 05:52 compact WARN in the generated Cordio units (2.2.9.22)
+- Stock check: 127 WsfTrace call sites and 127 limiter calls, every WsfTrace site has a limiter
+  call just before it in the same function, so the change is in the trace macro itself.
+- g2/config-recovered/cordio/g2-config/wsf_trace_g2.h: G2_WSF_TRACE level-1 arm adds
+  G2_WSF_TRACE_COMPACT (header 0x04000000 | nargs << 22). Gated on the -D G2_FW_VERSION
+  (g2_fw_version.h is not force-included in those units).
+- Our 922 image now has 64 limiter calls in 54 functions; every one of them is a stock 922
+  limiter caller (list in build/ws-app-20261122/v22922/tp/ours_rate.txt), headers spot-checked
+  (dmConnCcbAlloc, smpSmExecute, AttcDiscServiceCmpl) against fdn.py.
+- Still missing (hand-written files): dmAdv*, AppSlave*/appSlaveAdvMode, AppCheckBonded,
+  AppAddDevToResList, appConnReadRemoteFeatTimerStart, AppUiDisplay*, appMaster*/appConnOpen,
+  l2c* (7), attc send/data/conn/msg/ccb, hciEvt* (4), APP_BleHwErrorReset, smpDbGetRecord path
+  is done; ProcAttMsg pending its hook.
+- Build 05:49; ident2 unchanged. Sim v22922r: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
