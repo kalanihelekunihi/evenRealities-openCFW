@@ -446,15 +446,26 @@ void device_mgr_fn_004c6810(void)
 }
 
 /* DEV_CheckBoxOtaTimeout: clear box OTA mode after more than 180 s. */
+/* 2.2.7.14 0x4cafb6: also emits tracepoint 0x805 {2, 0, elapsed seconds}. */
 void device_mgr_fn_004c691c(void)
 {
+    uint32_t elapsed;
+
     if (g2_dev_box_ota_mode == 0u || g2_dev_box_ota_start_s == 0u)
         return;
-    if (xTaskGetTickCount() / 1000u - g2_dev_box_ota_start_s < 181u)
+    elapsed = xTaskGetTickCount() / 1000u - g2_dev_box_ota_start_s;
+    if (elapsed < 181u)
         return;
-    LOG_EXT(1u, fn_box_ota, 0x1b8u, box_ota_timeout);
+    LOG_EXT(1u, fn_box_ota, G2_FW_SINCE(2, 2, 7, 14, 0x1e1u, 0x1b8u), box_ota_timeout);
     if (LOG_ON())
         (void)compress_log_output(0x04000000u, box_ota_timeout_short, box_ota_timeout_short);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    {
+        uint32_t payload[3] = {2u, 0u, elapsed};
+
+        audio_uart_ring_wear_persist_48eb32(0x805u, 3u, payload);
+    }
+#endif
     g2_dev_box_ota_mode = 0u;
     g2_dev_box_ota_start_s = 0u;
 }

@@ -426,6 +426,7 @@ void APP_ConnectParamOTASetFastMode(void)
 }
 
 /* WSF handler for DM connection events and the EVEN_* parameter events. */
+/* 2.2.7.14 0x47910c: same logic, log lines moved. */
 void APP_ConnectParamHandler(uint8_t event, const g2_wsf_msg_hdr_t *msg)
 {
     (void)event;
@@ -450,26 +451,26 @@ void APP_ConnectParamHandler(uint8_t event, const g2_wsf_msg_hdr_t *msg)
         break;
     case DM_REM_CONN_PARAM_REQ_IND: {
         const g2_hci_rem_conn_param_req_evt_t *req = (const g2_hci_rem_conn_param_req_evt_t *)(const void *)msg;
-        PARAM_LOG(4u, 0x10000000u, handler_fn, 0x23eu, peer_initiator, peer_initiator_short);
-        PARAM_LOG(4u, 0x11000000u, handler_fn, 0x243u, rem_param_req, rem_param_req_short,
+        PARAM_LOG(4u, 0x10000000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x250u, 0x23eu), peer_initiator, peer_initiator_short);
+        PARAM_LOG(4u, 0x11000000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x255u, 0x243u), rem_param_req, rem_param_req_short,
                   req->interval_min, req->interval_max, req->latency, req->timeout);
         break;
     }
     case MODE_FAST:
         if (cb == NULL) {
-            PARAM_LOG(1u, 0x04400000u, handler_fn, 0x20eu, fast_invalid, fast_invalid_short, msg->param);
+            PARAM_LOG(1u, 0x04400000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x220u, 0x20eu), fast_invalid, fast_invalid_short, msg->param);
             audio_ble_connect_request_pending = 0u;
             break;
         }
-        PARAM_LOG(4u, 0x10400000u, handler_fn, 0x212u, fast_msg, fast_msg_short, msg);
+        PARAM_LOG(4u, 0x10400000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x224u, 0x212u), fast_msg, fast_msg_short, msg);
         if (app_ble_phone_type_get_4b8128() == PHONE_ANDROID) {
             audio_ble_msgtx_table_slot = audio_ble_conn_param_fast_profile_784ec0;
-            PARAM_LOG(4u, 0x10800000u, handler_fn, 0x215u, android_fast, android_fast_short,
+            PARAM_LOG(4u, 0x10800000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x227u, 0x215u), android_fast, android_fast_short,
                       selected_profile()->conn_interval_min, selected_profile()->conn_interval_max);
             _bleSlaveConnUpdate(MODE_FAST, cb);
         } else {
             audio_ble_msgtx_table_slot = audio_ble_msgtx_table;
-            PARAM_LOG(4u, 0x10800000u, handler_fn, 0x219u, ios_fast, ios_fast_short,
+            PARAM_LOG(4u, 0x10800000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x22bu, 0x219u), ios_fast, ios_fast_short,
                       selected_profile()->conn_interval_min, selected_profile()->conn_interval_max);
             _bleSlaveConnUpdate(MODE_FAST, cb);
         }
@@ -477,20 +478,20 @@ void APP_ConnectParamHandler(uint8_t event, const g2_wsf_msg_hdr_t *msg)
         break;
     case MODE_SLOW:
         if (cb == NULL) {
-            PARAM_LOG(1u, 0x04400000u, handler_fn, 0x222u, slow_invalid, slow_invalid_short, msg->param);
+            PARAM_LOG(1u, 0x04400000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x234u, 0x222u), slow_invalid, slow_invalid_short, msg->param);
             audio_ble_connect_request_pending = 0u;
             break;
         }
-        PARAM_LOG(4u, 0x10400000u, handler_fn, 0x226u, slow_msg, slow_msg_short, msg);
+        PARAM_LOG(4u, 0x10400000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x238u, 0x226u), slow_msg, slow_msg_short, msg);
         audio_ble_msgtx_table_slot = audio_ble_conn_param_slow_profile_784ea0;
-        PARAM_LOG(4u, 0x10800000u, handler_fn, 0x228u, set_slow, set_slow_short,
+        PARAM_LOG(4u, 0x10800000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x23au, 0x228u), set_slow, set_slow_short,
                   selected_profile()->conn_interval_min, selected_profile()->conn_interval_max);
         _bleSlaveConnUpdate(MODE_SLOW, cb);
         audio_ble_requested_conn_mode = MODE_SLOW;
         break;
     case EVT_SLAVE_CONN_PARAM_REQ: {
         uint8_t mode = (uint8_t)((const g2_conn_param_req_msg_t *)(const void *)msg)->mode;
-        PARAM_LOG(4u, 0x10400000u, handler_fn, 0x249u, slave_req, slave_req_short, mode);
+        PARAM_LOG(4u, 0x10400000u, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x25bu, 0x249u), slave_req, slave_req_short, mode);
         audio_ble_connect_param_request_impl(mode);
         break;
     }

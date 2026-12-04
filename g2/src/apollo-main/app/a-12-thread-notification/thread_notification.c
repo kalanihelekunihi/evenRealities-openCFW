@@ -271,7 +271,7 @@ static __attribute__((noinline)) void _thread_notify_event_handler(uint32_t noti
         _thread_exit();
 }
 
-/* 0x48e34e (2.2.7.14 0x48ff7a): acknowledge the stop, drop the queue and park forever. */
+/* 0x48e34e (2.2.7.14 0x48ff7a; functions.tsv row 0x48ffbc): acknowledge the stop, drop the queue and park forever. */
 static __attribute__((noinline)) void _thread_exit(void)
 {
     notif_context_t *ctx = &g2_notif_thread_context;
