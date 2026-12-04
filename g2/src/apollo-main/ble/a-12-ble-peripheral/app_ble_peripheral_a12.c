@@ -144,3 +144,110 @@ void slave_adv_stop_flag_or_0046f2dc(uint8_t flag)
     SLAVE_LOG(4u, 0x10400000u, fn_keep, G2_FW_SINCE(2, 2, 9, 22, 0x638u, G2_FW_SINCE(2, 2, 7, 14, 0x35du, 0x327u)), keep, keep_s,
               audio_ble_slave_link_flags_20074f8c);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ADV suppress unit (new, 0x473f82..0x474554). Six suppress reasons, each an
+ * {active, deadline tick} slot (RAM 0x20075304, 8 bytes per slot; deadline 0 = no limit).
+ * APP_BleAdvWatchdogCheck 0x474180 is not ported yet: its exhausted path escalates through
+ * the 922 BT recovery unit (0x4c9658, stage D1). Nothing calls this unit yet; the callers
+ * (_bleAdvInit, APP_SlaveHanderInit, master scan/connect, box detect, gesture) come with
+ * their stages. */
+extern uint32_t osKernelGetTickCount(void);                     /* 922 0x442880 */
+extern uint8_t audio_ble_dm_adv_state(uint8_t handle);          /* 922 0x4ceb92 */
+extern uint8_t audio_ble_app_adv_state(void);                   /* 922 0x4c62dc AppSlaveIsAdvertising */
+extern void audio_ble_phone_advertising_restart(void);          /* 922 0x473ea4 APP_BleSlaveAdvStartEvent */
+extern uint8_t audio_ble_subsystem_link_state_200719c8[];       /* 922 0x200736d8; +0x57 adv state */
+extern void fw_event_loop_push_delayed(void (*fn)(uint32_t), uint32_t param, uint32_t delay); /* 922 0x458a02 */
+
+#define BLE_ADV_SUPPRESS_COUNT 6u
+#define EVEN_SLAVE_ADV_WATCHDOG_EVT 0xc6u
+#define EVEN_SLAVE_EVT_BC 0xbcu
+#define EVEN_SLAVE_EVT_BD 0xbdu
+typedef struct { uint8_t active; uint8_t pad[3]; uint32_t deadline; } g2_ble_adv_suppress_t;
+g2_ble_adv_suppress_t g2_ble_adv_suppress[BLE_ADV_SUPPRESS_COUNT]; /* RAM 0x20075304 */
+static const char *const g2_ble_adv_suppress_name[BLE_ADV_SUPPRESS_COUNT] = { /* ROM 0x79d940 */
+    "phone_connected", "scan_window", "factory", "ring_link_window", "ble_not_ready", "ctrl_recovery"
+};
+static const char fn_adv_suppress[] = "APP_BleAdvSuppress";     /* ROM 0x7a7018 */
+static const char fn_adv_unsuppress[] = "APP_BleAdvUnsuppress"; /* ROM 0x79d880 */
+static const char fn_adv_recover[] = "APP_BleAdvRecover";       /* ROM 0x7a7040 */
+
+/* 0x473F82: post the ADV watchdog tick (0xc6) to the slave handler; re-arm 10 s if no buffer. */
+void ble_adv_watchdog_post_473f82(uint32_t unused) {
+    (void)unused;
+    uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
+    if(msg!=NULL) {
+        msg[2]=EVEN_SLAVE_ADV_WATCHDOG_EVT;
+        *(uint16_t *)(void *)msg=audio_ble_profile_connection_context[0x54u];
+        *(uint16_t *)(void *)(msg+8)=0u;
+        WsfMsgSend(audio_ble_profile_connection_context[0x56u],msg);
+    } else {
+        fw_event_loop_push_delayed(ble_adv_watchdog_post_473f82,0u,10000u);
+    }
+}
+
+/* 0x473FD8: set suppress reason (max_ms 0 = no deadline). */
+int32_t APP_BleAdvSuppress(uint8_t reason, uint32_t max_ms) {
+    if(reason>=BLE_ADV_SUPPRESS_COUNT) return -2;
+    g2_ble_adv_suppress[reason].active=1u;
+    g2_ble_adv_suppress[reason].deadline=max_ms!=0u ? osKernelGetTickCount()+max_ms : 0u;
+    SLAVE_LOG(4u, 0x10800000u, fn_adv_suppress, 1214u, "[ADV] suppress %s (max=%ums)",
+              "[ble.Slave][ADV] suppress %s (max=%ums)", g2_ble_adv_suppress_name[reason], max_ms);
+    return 0;
+}
+
+/* 0x47408C: clear suppress reason (logged only if it was set). */
+int32_t APP_BleAdvUnsuppress(uint8_t reason) {
+    if(reason>=BLE_ADV_SUPPRESS_COUNT) return -2;
+    if(g2_ble_adv_suppress[reason].active!=0u) {
+        g2_ble_adv_suppress[reason].active=0u;
+        SLAVE_LOG(4u, 0x10400000u, fn_adv_unsuppress, 1225u, "[ADV] unsuppress %s",
+                  "[ble.Slave][ADV] unsuppress %s", g2_ble_adv_suppress_name[reason]);
+    }
+    return 0;
+}
+
+/* 0x474124: 1 when no suppress reason is active. */
+uint8_t ble_adv_not_suppressed_474124(void) {
+    for(uint8_t i=0u;i<BLE_ADV_SUPPRESS_COUNT;i++)
+        if(g2_ble_adv_suppress[i].active!=0u) return 0u;
+    return 1u;
+}
+
+/* 0x474424: with no phone link, fix an app/DM adv state mismatch (app says advertising, DM idle)
+ * by forcing the app adv state to 3, then post EVEN_SLAVE_ADV_AGAIN_EVT. */
+int32_t APP_BleAdvRecover(void) {
+    if(audio_ble_profile_connection_context==NULL) return -1;
+    if(audio_ble_profile_connection_context[0x54u]!=0u) return -1;
+    if(audio_ble_dm_adv_state(0u)==0u && audio_ble_app_adv_state()!=0u) {
+        SLAVE_LOG(2u, 0x08400000u, fn_adv_recover, 1330u, "[ADV] recover: fix app/dm state mismatch (advState=%d)",
+                  "[ble.Slave][ADV] recover: fix app/dm state mismatch (advState=%d)",
+                  audio_ble_subsystem_link_state_200719c8[0x57u]);
+        audio_ble_subsystem_link_state_200719c8[0x57u]=3u;
+    }
+    audio_ble_phone_advertising_restart();
+    return 0;
+}
+
+/* 0x4744C8: post event 0xbc (param < 4) to the slave handler. */
+int32_t ble_slave_post_evt_bc_4744c8(uint8_t param) {
+    if(param>=4u) return -2;
+    if(audio_ble_profile_connection_context==NULL) return -1;
+    uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
+    if(msg==NULL) return -3;
+    msg[2]=EVEN_SLAVE_EVT_BC;
+    *(uint16_t *)(void *)msg=param;
+    WsfMsgSend(audio_ble_profile_connection_context[0x56u],msg);
+    return 0;
+}
+
+/* 0x474518: post event 0xbd with a 16-bit param to the slave handler. */
+void ble_slave_post_evt_bd_474518(uint16_t param) {
+    if(audio_ble_profile_connection_context==NULL) return;
+    uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
+    if(msg==NULL) return;
+    msg[2]=EVEN_SLAVE_EVT_BD;
+    *(uint16_t *)(void *)msg=param;
+    WsfMsgSend(audio_ble_profile_connection_context[0x56u],msg);
+}
+#endif

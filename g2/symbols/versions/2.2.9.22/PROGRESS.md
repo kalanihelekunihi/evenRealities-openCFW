@@ -1346,3 +1346,23 @@ Sim cj: DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin.
 Wider finding, NOT changed: ~280 other C sites call audio_log_level() as the flag test. Stock 2.2.6.10 and 2.2.8.4 call
 0x43d0ce ~17.7k times and 0x43d0da once, so most of those sites are probably the same bug. Left for a separate,
 reviewed change (it would move many ident objects).
+
+## 17:20 CST: retry rework R1: ADV suppress unit (leaf, no callers yet) + APP_BleSlaveAdvStartEvent line
+The retry rework is bigger than the 17:09 scope: _ringConnOpenCommon and the reconnect unit call the new
+922 ADV suppress unit (app_ble_peripheral.c 0x473f82..0x474554) and the scan-duty setter 0x4ae0f0, so the
+order is bottom-up: R1 ADV unit, R2 reconnect unit 0x4b2420..0x4b29dc (+0x4ae0f0, retry/scan/scene counters),
+R3 _masterConnect + _ringConnOpenCommon + TryReconnectRingByScene + _masterConnectCancel, R4 scan stop/report,
+close paths, ConnectEvent, SysStartTryConnectRing. Tag stays blocked until R4.
+R1 in app_ble_peripheral_a12.c (922 block), read against stock per function:
+- 0x473f82 ble_adv_watchdog_post_473f82: event 0xc6, param ctx+0x54, +8=0, to handler ctx+0x56; alloc fail re-arms 10 s.
+- 0x473fd8 APP_BleAdvSuppress(reason<6, max_ms): slot {active, deadline=max?tick+max:0} at RAM 0x20075304
+  (8 B/slot); log level 4 line 1214, compact 0x10800000; names ROM 0x79d940 (phone_connected, scan_window,
+  factory, ring_link_window, ble_not_ready, ctrl_recovery); -2 for a bad reason.
+- 0x47408c APP_BleAdvUnsuppress: clears and logs (line 1225, 0x10400000) only if active.
+- 0x474124 all-clear predicate; 0x474424 APP_BleAdvRecover (line 1330, level 2, 0x08400000; sets appSlaveCb+0x57=3
+  when DM idle but app advertising, then APP_BleSlaveAdvStartEvent; -1 with no ctx or a phone link).
+- 0x4744c8 post 0xbc (param<4; -2/-1/-3), 0x474518 post 0xbd.
+- NOT ported: APP_BleAdvWatchdogCheck 0x474180 (escalates via 922 BT recovery 0x4c9658, stage D1).
+APP_BleSlaveAdvStartEvent 922 0x473ea4: body unchanged, line 0x2c2 -> 0x493 now gated (was missing).
+Build ck ok; ident ck 25 SAME as the 17:11 baseline; sim ck DFU_SAME, HCI 924, adv 1, display 2, faults 0; bin = link.
+Note: display_ble_slave_advertising_restart.c also tests audio_log_level() (same wider finding as 17:11; not changed).
