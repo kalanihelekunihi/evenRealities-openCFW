@@ -90,8 +90,10 @@ static const char interval_short[] = "[input.manager]interval = %d"; /* ROM 0x76
 static const char start_check[] = "start both long press event check"; /* ROM 0x759ab0 */
 static const char start_check_short[] = "[input.manager]start both long press event check"; /* ROM 0x72d4b8 */
 static const char tracepoint_fn[] = "INPM_TouchTracepoint"; /* ROM 0x77b884 */
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char tp_ring[] = "[TP] ring_touch_release duration=%ums"; /* ROM 0x74debc */
 static const char tp_ring_short[] = "[input.manager][TP] ring_touch_release duration=%ums"; /* ROM 0x722c10 */
+#endif
 static const char tp_glasses[] = "[TP] glasses_touch_release duration=%ums temple=%u"; /* ROM 0x72d4ec */
 static const char tp_glasses_short[] =
     "[input.manager][TP] glasses_touch_release duration=%ums temple=%u"; /* ROM 0x705958 */
@@ -234,7 +236,9 @@ int32_t inpm_dev_type_index_4c5c4c(uint16_t dev_type)
     switch (dev_type) {
     case INPM_DEV_LEFT: return 0;
     case INPM_DEV_RIGHT: return 1;
+#if !G2_FW_AT_LEAST(2, 2, 7, 14) /* 2.2.7.14 0x4ca2c4: the ring has no slot */
     case INPM_DEV_RING: return 2;
+#endif
     default: return -1;
     }
 }
@@ -257,6 +261,21 @@ void INPM_TouchTracepoint_4c5c6e(uint16_t dev_type, uint32_t event_id, uint32_t 
         if (tick - g2_inpm_tp_release_tick[index] < 5001u)
             return;
         uint32_t duration = g2_inpm_tp_release_tick[index] + 5000u - g2_inpm_tp_press_tick[index];
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 0x4ca2de: ring presses never get here, only the glasses record. */
+        {
+            uint32_t record[2];
+            record[0] = duration;
+            record[1] = dev_type;
+            audio_uart_ring_wear_persist_48eb32(0x30101u, 2u, record);
+            if ((audio_log_flags() & 2u) != 0u)
+                audio_log_extended(3u, module_tag, source_file, tracepoint_fn, 0xfau, tp_glasses,
+                                   duration, (uint32_t)dev_type);
+            if (LOG_COMPACT_ON())
+                (void)compress_log_output(0x0c800000u, tp_glasses_short, tp_glasses_short,
+                                          duration, (uint32_t)dev_type);
+        }
+#else
         if (dev_type == INPM_DEV_RING) {
             uint32_t record[1];
             record[0] = duration;
@@ -277,6 +296,7 @@ void INPM_TouchTracepoint_4c5c6e(uint16_t dev_type, uint32_t event_id, uint32_t 
                 (void)compress_log_output(0x0c800000u, tp_glasses_short, tp_glasses_short,
                                           duration, (uint32_t)dev_type);
         }
+#endif
         g2_inpm_tp_press_tick[index] = tick;
         g2_inpm_tp_release_tick[index] = 0u;
     } else if (event_id == INPM_EVT_RELEASE) {

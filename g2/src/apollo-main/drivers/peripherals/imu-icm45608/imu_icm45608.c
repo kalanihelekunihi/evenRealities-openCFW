@@ -130,6 +130,49 @@ static const uint32_t imu_csv_time_limit_ms = 120000u; /* ROM 0x78f11c */
 /* AID states reported by the EDMP image. */
 enum { AID_ACTIVITY = 1u, AID_INACTIVITY = 2u, AID_SEDENTARY = 6u };
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
+extern uint32_t audio_uart_ring_persist_clock_snapshot_47dc74(void); /* 2.2.7.14 0x47e9f4 */
+
+/* Per-direction bus-error report window (0 read, 1 write), RAM 0x20074364. */
+typedef struct {
+    uint32_t start;      /* +0 clock of the last report */
+    uint32_t suppressed; /* +4 errors swallowed since */
+    uint8_t armed;       /* +8 */
+} imu_err_window_t;
+static imu_err_window_t imu_bus_err_window[2];
+
+/* 2.2.7.14 0x4a51b8 (new): 0 while inside the window, else the number of
+ * errors this report stands for (suppressed + 1) and a new window starts. */
+static uint32_t imu_err_window_hit_4a51b8(imu_err_window_t *w, uint32_t window)
+{
+    uint32_t now = audio_uart_ring_persist_clock_snapshot_47dc74();
+    uint32_t n;
+    if (w->armed != 0u && now - w->start < window) {
+        w->suppressed++;
+        return 0u;
+    }
+    n = w->suppressed + 1u;
+    w->suppressed = 0u;
+    w->start = now;
+    w->armed = 1u;
+    return n;
+}
+
+/* 2.2.7.14 0x4a51ec (new): tracepoint 0x60205 {2, 0, rc, count}, at most one
+ * per 60 clock units per direction (template ROM 0x78e5dc). */
+static void imu_bus_error_trace_4a51ec(uint32_t dir, uint32_t rc)
+{
+    uint32_t n = imu_err_window_hit_4a51b8(&imu_bus_err_window[dir], 60u);
+    if (n != 0u) {
+        uint32_t p[4] = {2u, 0u, 0u, 0u};
+        p[2] = rc;
+        p[3] = n;
+        audio_uart_ring_wear_persist_48eb32(0x60205u, 4u, p);
+    }
+}
+#endif
+
 /* TDK transport read. Both length paths are the same call in stock (the
  * long-read branch never got its chunked variant). */
 int semantic_bus_read(uint8_t reg, uint8_t *buf, uint32_t len)
@@ -139,14 +182,30 @@ int semantic_bus_read(uint8_t reg, uint8_t *buf, uint32_t len)
         rc = hal_i2c_transfer_full(IMU_I2C_BUS, IMU_I2C_ADDR, &reg, 1u, buf, len);
     else
         rc = hal_i2c_transfer_full(IMU_I2C_BUS, IMU_I2C_ADDR, &reg, 1u, buf, len);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (rc != 0u) { /* 2.2.7.14 0x4a5222 */
+        imu_bus_error_trace_4a51ec(0u, rc);
+        return -1;
+    }
+    return 0;
+#else
     return rc != 0u ? -1 : 0;
+#endif
 }
 
 /* TDK transport write: register byte and payload joined in one transaction. */
 int semantic_bus_write(uint8_t reg, const uint8_t *buf, uint32_t len)
 {
     uint32_t rc = hal_i2c_transfer_joined(IMU_I2C_BUS, IMU_I2C_ADDR, &reg, 1u, buf, len);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (rc != 0u) { /* 2.2.7.14 0x4a5266 */
+        imu_bus_error_trace_4a51ec(1u, rc);
+        return -1;
+    }
+    return 0;
+#else
     return rc != 0u ? -1 : 0;
+#endif
 }
 
 /* Fills the TDK device object, runs inv_imu_adv_init (3 ms wait, WHO_AM_I
@@ -169,6 +228,13 @@ int semantic_device_context_init(void)
     rc |= inv_imu_set_pin_config_int_50655c(s, 0u, &pin);
     s->sensor_event_cb = DRV_IMUDataParserCallback;
     semantic_filter_init(&g2_imu_headup_filter);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (rc != 0) { /* 2.2.7.14 0x4a5332: init failure, 0x60205 {1, 0, rc, 0} (ROM 0x78e5ec) */
+        uint32_t p[4] = {1u, 0u, 0u, 0u};
+        p[2] = (uint32_t)rc;
+        audio_uart_ring_wear_persist_48eb32(0x60205u, 4u, p);
+    }
+#endif
     return rc;
 }
 

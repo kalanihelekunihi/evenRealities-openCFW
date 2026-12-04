@@ -107,14 +107,14 @@ void ble_ota_mode_set(uint8_t value)
     audio_ble_slave_unpair_flag_20074f8b = value;
 }
 
-/* 0x46f0ec: post EVEN_SLAVE_DISCONNECT_EVT for the active connection. */
+/* 0x46f0ec (2.2.7.14 0x46f84c): post EVEN_SLAVE_DISCONNECT_EVT for the active connection. */
 void APP_BleSlaveDisconnect(void)
 {
     uint8_t *msg = (uint8_t *)WsfMsgAlloc(12u);
 
     if (msg == NULL)
         return;
-    SLAVE_LOG(4u, 0x10000000u, fn_disconnect, 0x304u, disconnect, disconnect_s);
+    SLAVE_LOG(4u, 0x10000000u, fn_disconnect, G2_FW_SINCE(2, 2, 7, 14, 0x33au, 0x304u), disconnect, disconnect_s);
     msg[2] = EVEN_SLAVE_DISCONNECT_EVT;
     put_u16(msg, audio_ble_profile_connection_context[0x54u]);
     put_u16(msg + 8, 0u);

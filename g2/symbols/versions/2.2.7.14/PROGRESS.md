@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:17 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:23 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 198 |
-| changed-todo | 39 |
-| changed-noC | 15 |
+| changed-done | 205 |
+| changed-todo | 36 |
+| changed-noC | 11 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 39 |
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 53 of 102 are uncovered (10,336 bytes).
+Added spans: 52 of 102 are uncovered (10,230 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -173,6 +173,18 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - display_ring_wear_persist.c: new `ring_persist_poweroff_mark_4751c8` (key 0xffffff83, then pull).
 - 2.2.6.10 objects SAME. Still open in this area: added 0x4ae490 (box-detect triple-state
   change notify) and 0x4af8a8 (once-per-bit trace).
+
+### 2026-12-04 00:23 CST: IMU bus-error traces, touch tracepoint, two log lines
+
+- imu_icm45608.c: semantic_bus_read/write (0x4a5222/0x4a5266) report I2C errors through new
+  `imu_bus_error_trace_4a51ec` (0x60205 {2,0,rc,count}, one per 60 clock units per direction via
+  `imu_err_window_hit_4a51b8`, window state RAM 0x20074364). semantic_device_context_init
+  (0x4a5332) reports a failed init as 0x60205 {1,0,rc,0}.
+- service_input_manager.c: inpm_dev_type_index (0x4ca2c4) drops the ring slot, so
+  INPM_TouchTracepoint (0x4ca2de) only emits the glasses record; line 0x104 -> 0xfa.
+- APP_BleSlaveDisconnect (0x46f84c) line 0x304 -> 0x33a; APP_MasterResetSceneConnectPending
+  (0x4a4204) line 0x503 -> 0x5a5. Both tsv sizes are short (Proven rows, left alone).
+- 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
