@@ -375,3 +375,11 @@ added covered 37 of 233 uncovered 196 bytes 108614
   (RAM 0x200f453c in 2.2.9.22) gains a status byte at +0x5cd and a 40-byte time snapshot at +0x5d0
   (0x44b82e/0x44b768), plus health_data_clear_highlight (0x5139b0) and lock-failure paths; every log line
   moves (+45). Needs the store struct extended under the gate and the health pages checked.
+
+## 07:05 status / next
+- Tracker: changed-done 124/548, const-done 343/364, removed-handled 58/279, added 69/233 (FALSEHIT-corrected).
+- Next, largest first: translate UI (0x6073F4 / 0x60797C / 0x6084a8..0x608d18; needs the menu_page.c overlay
+  state 0x468c8a/0x468c92 and the menu config at RAM 0x20004944, plus the translate.c page/exit paths and
+  LangSwitchReq 0x5e6868); evenhub_menu.c (0x4F2B78); conversate UI switch (0x5C71B0, event names 21 -> 27);
+  health highlight snapshot (0x5139B0 + health pages + PB_RxHealthMultHighlight/APP_PbTxEncodeHealthMultHighlight);
+  evenhub_data_parser (0x4EC2E0).

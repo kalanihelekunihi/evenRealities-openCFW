@@ -41,24 +41,30 @@ Cross-cutting:
 - This is a large functional release: most `changed` rows are real code changes (triage in
   PROGRESS.md), not relocation.
 
-## Status (2026-12-04 04:50 CST; not tagged)
+## Status (2026-12-04 07:05 CST; not tagged)
 
-Tracker (`build/vdiff/2.2.9.22/track4.py`): changed-done 120 / 548, const-done 341 / 364,
-removed-handled 32 / 279, added spans covered 38 / 233. The default build, 2.2.7.14 and 2.2.8.4
-objects stay identical except send_begin_type2.c, where the 2.2.7.14+ exit/unknown log lines are
-now correct (0x5b7/0x5ba/0x5c4). The 2.2.9.22 build links and boots in the sim like stock
-(DFU_SAME, HCI 924, adv 1, display 2, faults 0).
+Tracker (`build/vdiff/2.2.9.22/track4.py`): changed-done 124 / 548, const-done 343 / 364,
+removed-handled 58 / 279, added spans covered 69 / 233 (two coincidental-address hits excluded as
+FALSEHIT; each covered span still needs a by-name check before the tag). The 2.2.6.10, 2.2.7.14 and
+2.2.8.4 objects are unchanged apart from the documented log-line/path corrections (send_begin_type2.c
+and the 11-site audit, PROGRESS.md 04:58) and the uncommitted g2c working-copy change. The 2.2.9.22
+build links and boots in the sim like stock (DFU_SAME, HCI 924, adv 1, display 2, faults 0).
 
 Ported: log-line constants (most changed-const rows plus mov-immediate-only changed rows), the
 page-manager entry layout (44-byte entry), the flash chip classifier used by mspi_timing_check,
 ring touch type 9, DRV_TouchReadReport status, the even-AI empty answer label, removal of the
-dashboard_layout CLI command, unconditional AppDbSetCacheByHash persist, norflash wait 1000 ticks.
+dashboard_layout CLI command, unconditional AppDbSetCacheByHash persist, norflash wait 1000 ticks,
+the teleprompt config without use_audio and its protocol changes, the compact-WARN rate limiter and
+its Cordio trace sites, appSlaveCb_t 0x84 with the address-resolution token, and the translate
+language switch on the protocol side (pb descriptors, FSM with 8 events and the 0x2c context, 0xa5
+dispatch, error status 1).
 
-Blocked on RAM/struct layout or new bodies (need the 2.2.9.22 data layouts first): teleprompt
-subsystem (config struct lost a field; app_start/heartbeat rewritten), terminal UI state
-0x2a0 -> 0x2a4, cordio app-slave CB +5, conversate data/note-list sizes and event-name table,
-evenhub container offsets, idle task stack 1024 -> 4096 words, lv_i18n Korean + 174-id tables
-(C exists for the 2.2.6.10 layout), and every row that calls one of the 233 added bodies.
+Open, largest first (details in PROGRESS.md): the translate UI rewrite (language menu, lang list
+load, mode/lang applied states) and the in-app menu overlay it uses (menu_page.c); evenhub_menu.c;
+conversate UI language/interface switch and its event-name table (21 -> 27); health highlight
+snapshot (store status byte +0x5cd, 40-byte time snapshot, pb RX/TX, health pages); terminal UI
+state 0x2a0 -> 0x2a4; conversate data/note-list sizes; evenhub container offsets; idle task stack
+1024 -> 4096 words; lv_i18n Korean + 174-id tables; every row that calls one of the added bodies.
 
 Post-boot display fixtures (emulator `fixtures/gpu-first-*.json`,
 `firmware-display-ingress.json`) are pinned to the canonical patched 2.2.9.22 mainapp addresses;
