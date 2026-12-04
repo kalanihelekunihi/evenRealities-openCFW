@@ -462,7 +462,225 @@ void vbusin_voltage_callback_511294(struct npmx_instance *p_pm, uint32_t type, u
     }
 }
 
-/* Charger profile: 96 mA charge, 1000 mA discharge limit, 4.45 V normal and
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#define NPMX_CALLBACK_TYPE_BAT_CHAR_TEMP   1u /* also the event group */
+#define NPMX_CALLBACK_TYPE_BAT_CHAR_STATUS 2u
+#define NPMX_EVENT_BAT_CHAR_ERROR   0x20u
+#define NPMX_EVENT_TEMP_COLD        0x01u
+#define NPMX_EVENT_TEMP_HOT         0x08u
+#define NPMX_EVENT_TEMP_DIE_HIGH    0x10u
+#define NPMX_EVENT_TEMP_DIE_RESUME  0x20u
+#define NPM1300_BCHGERRREASON       0x0336u
+#define NPMX_CHARGER_TASK_RELEASE     0u
+#define NPMX_CHARGER_TASK_CLEAR_ERROR 1u
+#define NPMX_BCHGERR_NTC_SENSOR     0x01u
+
+extern uint32_t npmx_charger_task_trigger(void *p_charger, uint32_t task);
+extern uint32_t npmx_charger_cold_temperature_set(void *p_charger, int16_t temperature);
+extern uint32_t npmx_charger_cool_temperature_set(void *p_charger, int16_t temperature);
+extern uint32_t npmx_charger_warm_temperature_set(void *p_charger, int16_t temperature);
+extern uint32_t npmx_charger_hot_temperature_set(void *p_charger, int16_t temperature);
+extern uint32_t npmx_adc_ntc_meas_interval_set(void *p_adc, uint32_t interval);
+extern uint32_t npmx_adc_die_temp_meas_interval_set(void *p_adc, uint32_t interval);
+
+static const char fn_chg_event_cb[] = "charger_event_callback";       /* ROM 0x781c04 */
+static const char fn_ntc_poll[] = "npmx_ntc_fault_recovery_poll";     /* ROM 0x76a64c */
+static const char s_err_irq[] = "ERROR: enable charger error interrupt=%d\n"; /* ROM 0x74852c */
+static const char c_err_irq[] = "[npmx_driver]ERROR: enable charger error interrupt=%d\n"; /* ROM 0x728080 */
+static const char s_cold_set[] = "ERROR: npmx_charger_cold_temperature_set=%d\n"; /* ROM 0x73d9b8 */
+static const char c_cold_set[] = "[npmx_driver]ERROR: npmx_charger_cold_temperature_set=%d\n"; /* ROM 0x71e534 */
+static const char s_cool_set[] = "ERROR: npmx_charger_cool_temperature_set=%d\n"; /* ROM 0x73d9e8 */
+static const char c_cool_set[] = "[npmx_driver]ERROR: npmx_charger_cool_temperature_set=%d\n"; /* ROM 0x71e570 */
+static const char s_warm_set[] = "ERROR: npmx_charger_warm_temperature_set=%d\n"; /* ROM 0x73da18 */
+static const char c_warm_set[] = "[npmx_driver]ERROR: npmx_charger_warm_temperature_set=%d\n"; /* ROM 0x71e5ac */
+static const char s_hot_set[] = "ERROR: npmx_charger_hot_temperature_set=%d\n"; /* ROM 0x748584 */
+static const char c_hot_set[] = "[npmx_driver]ERROR: npmx_charger_hot_temperature_set=%d\n"; /* ROM 0x71e5e8 */
+static const char s_ntc_interval[] = "ERROR: npmx_adc_ntc_meas_interval_set=%d\n"; /* ROM 0x7485b0 */
+static const char c_ntc_interval[] = "[npmx_driver]ERROR: npmx_adc_ntc_meas_interval_set=%d\n"; /* ROM 0x728160 */
+static const char s_die_interval[] = "ERROR: npmx_adc_die_temp_meas_interval_set=%d\n"; /* ROM 0x73da48 */
+static const char c_die_interval[] = "[npmx_driver]ERROR: npmx_adc_die_temp_meas_interval_set=%d\n"; /* ROM 0x71e624 */
+static const char s_temp_irq[] = "ERROR: enable charger temperature interrupt=%d\n"; /* ROM 0x73da78 */
+static const char c_temp_irq[] = "[npmx_driver]ERROR: enable charger temperature interrupt=%d\n"; /* ROM 0x714974 */
+static const char s_errors_check[] = "ERROR: npmx_charger_errors_check=%d\n"; /* ROM 0x7538a8 */
+static const char c_errors_check[] = "[npmx_driver]ERROR: npmx_charger_errors_check=%d\n"; /* ROM 0x732ca0 */
+static const char s_ntc_recovered[] = "NTC sensor fault recovered, charger released"; /* ROM 0x73d898 */
+static const char c_ntc_recovered[] = "[npmx_driver]NTC sensor fault recovered, charger released"; /* ROM 0x71e444 */
+static const char s_ntc_recover_fail[] = "ERROR: failed to recover NTC sensor fault=%d\n"; /* ROM 0x73d8c8 */
+static const char c_ntc_recover_fail[] = "[npmx_driver]ERROR: failed to recover NTC sensor fault=%d\n"; /* ROM 0x71e480 */
+
+typedef struct {
+    uint8_t used;   /* +0x0 */
+    uint32_t kind;  /* +0x4 1 = charger error */
+    uint32_t code;  /* +0x8 */
+    uint32_t tick;  /* +0xc last trace */
+} npmx_charger_error_seen_t;
+static npmx_charger_error_seen_t npmx_charger_error_seen[16]; /* RAM 0x20070bc0 */
+static uint8_t npmx_charger_error_seen_next;                  /* RAM 0x200758a4 */
+static uint32_t npmx_charger_temp_flags;                      /* RAM 0x200750b0 */
+static uint8_t npmx_temp_cold_ok_count;                       /* RAM 0x200758a2 */
+static uint8_t npmx_temp_hot_ok_count;                        /* RAM 0x200758a3 */
+static uint8_t npmx_ntc_fault;                                /* RAM 0x200758a0 */
+static uint8_t npmx_ntc_ok_count;                             /* RAM 0x200758a1 */
+
+/* 2.2.7.14 0x56438a: G2 variant of npmx_charger_errors_check. Also returns the two
+ * BCHGERRREASON/BCHGERRSENSOR bytes, and keeps the charger in its error state (clear only,
+ * no release) while the NTC sensor error is set. The library then runs the
+ * CHARGER_ERROR/SENSOR_ERROR callbacks (types 9/10); G2 registers neither, so that loop is
+ * left out here. */
+static uint32_t npmx_charger_errors_check_56438a(void *charger, uint16_t *p_errors)
+{
+    uint8_t errors[2];
+    uint32_t err = npmx_backend_register_read(&g2_npmx_backend, NPM1300_BCHGERRREASON, errors, 2u);
+    if (err != NPMX_SUCCESS)
+        return err;
+    if (p_errors != NULL)
+        *p_errors = (uint16_t)(errors[0] | ((uint32_t)errors[1] << 8));
+    uint8_t ntc_fault = errors[0] & NPMX_BCHGERR_NTC_SENSOR;
+    for (uint8_t i = 0u; i < 2u; i++) {
+        if (errors[i] != 0u) {
+            err = npmx_charger_task_trigger(charger, NPMX_CHARGER_TASK_CLEAR_ERROR);
+            if (err != NPMX_SUCCESS)
+                return err;
+            if (ntc_fault == 0u) {
+                err = npmx_charger_task_trigger(charger, NPMX_CHARGER_TASK_RELEASE);
+                if (err != NPMX_SUCCESS)
+                    return err;
+            }
+            break;
+        }
+    }
+    return NPMX_SUCCESS;
+}
+
+/* 2.2.7.14 0x51613c (new): an NTC sensor error arms the recovery poll. Each distinct error
+ * code traces 0x205 {1, code} when first seen (16-entry ring) and again at most once a minute. */
+static void npmx_charger_error_trace_51613c(uint16_t errors)
+{
+    uint32_t now = osKernelGetTickCount();
+    if (errors & NPMX_BCHGERR_NTC_SENSOR) {
+        npmx_ntc_fault = 1u;
+        npmx_ntc_ok_count = 0u;
+    }
+    for (uint8_t i = 0u; i < 16u; i++) {
+        npmx_charger_error_seen_t *e = &npmx_charger_error_seen[i];
+        if (e->used != 0u && e->kind == 1u && e->code == errors) {
+            if (now - e->tick >= 60000u) {
+                e->tick = now;
+                uint32_t p[2] = {1u, 0u}; /* ROM 0x7963ac */
+                p[1] = errors;
+                audio_uart_ring_wear_persist_48eb32(0x205u, 2u, p);
+            }
+            return;
+        }
+    }
+    npmx_charger_error_seen_t *e = &npmx_charger_error_seen[npmx_charger_error_seen_next];
+    e->used = 1u;
+    e->kind = 1u;
+    e->code = errors;
+    e->tick = now;
+    npmx_charger_error_seen_next = (uint8_t)((npmx_charger_error_seen_next + 1u) & 15u);
+    uint32_t p[2] = {1u, 0u}; /* ROM 0x7963b4 */
+    p[1] = errors;
+    audio_uart_ring_wear_persist_48eb32(0x205u, 2u, p);
+}
+
+/* 2.2.7.14 0x5160c2 (new): BAT_CHAR_STATUS callback; on the charger error event, check,
+ * clear and release, and trace the reason. */
+static void charger_event_callback_5160c2(struct npmx_instance *p_pm, uint32_t type, uint8_t mask)
+{
+    (void)type;
+    uint16_t errors = 0u;
+    if (mask & NPMX_EVENT_BAT_CHAR_ERROR) {
+        uint32_t err = npmx_charger_errors_check_56438a(npmx_charger_get(p_pm, 0u), &errors);
+        if (err != NPMX_SUCCESS)
+            NPMX_LOG1(1u, fn_chg_event_cb, 0x1fbu, s_errors_check, c_errors_check, err);
+        else if (errors != 0u)
+            npmx_charger_error_trace_51613c(errors);
+    }
+}
+
+/* 2.2.7.14 0x5161fa (new): BAT_CHAR_TEMP callback. Latches cold/hot/die-high (die-resume
+ * clears die-high) and traces 0x205 {2, newly set bits}. */
+static void charger_temp_event_callback_5161fa(struct npmx_instance *p_pm, uint32_t type, uint8_t mask)
+{
+    (void)p_pm;
+    (void)type;
+    uint32_t bits = mask & (NPMX_EVENT_TEMP_COLD | NPMX_EVENT_TEMP_HOT | NPMX_EVENT_TEMP_DIE_HIGH);
+    if (mask & NPMX_EVENT_TEMP_DIE_RESUME)
+        npmx_charger_temp_flags &= ~NPMX_EVENT_TEMP_DIE_HIGH;
+    uint32_t fresh = bits & ~npmx_charger_temp_flags;
+    npmx_charger_temp_flags |= bits;
+    if (fresh != 0u) {
+        uint32_t p[2] = {2u, 0u}; /* ROM 0x7963bc */
+        p[1] = fresh;
+        audio_uart_ring_wear_persist_48eb32(0x205u, 2u, p);
+    }
+}
+
+/* 2.2.7.14 0x516248 (new): three readings in a row inside [10, 45] degC clear the latched
+ * cold or hot flag. */
+static void npmx_temp_event_recovery_poll_516248(float temp)
+{
+    uint8_t in_range = (temp >= 10.0f && temp < 45.000004f) ? 1u : 0u; /* ROM 0x5163e4 = 0x42340001 */
+    if (npmx_charger_temp_flags & NPMX_EVENT_TEMP_COLD) {
+        if (in_range) {
+            if (npmx_temp_cold_ok_count < 3u)
+                npmx_temp_cold_ok_count++;
+            if (npmx_temp_cold_ok_count >= 3u) {
+                npmx_charger_temp_flags &= ~NPMX_EVENT_TEMP_COLD;
+                npmx_temp_cold_ok_count = 0u;
+            }
+        } else {
+            npmx_temp_cold_ok_count = 0u;
+        }
+    }
+    if (npmx_charger_temp_flags & NPMX_EVENT_TEMP_HOT) {
+        if (in_range) {
+            if (npmx_temp_hot_ok_count < 3u)
+                npmx_temp_hot_ok_count++;
+            if (npmx_temp_hot_ok_count >= 3u) {
+                npmx_charger_temp_flags &= ~NPMX_EVENT_TEMP_HOT;
+                npmx_temp_hot_ok_count = 0u;
+            }
+        } else {
+            npmx_temp_hot_ok_count = 0u;
+        }
+    }
+}
+
+/* 2.2.7.14 0x5162e4 (new): after an NTC sensor error, three plausible readings in a row
+ * (0 < t < 60 degC; NaN counts as plausible, as in the stock compare) clear the error and
+ * release the charger. */
+static void npmx_ntc_fault_recovery_poll_5162e4(float temp)
+{
+    if (npmx_ntc_fault == 0u)
+        return;
+    if (temp <= 0.0f || temp >= 60.0f) {
+        npmx_ntc_ok_count = 0u;
+        return;
+    }
+    if (npmx_ntc_ok_count < 3u)
+        npmx_ntc_ok_count++;
+    if (npmx_ntc_ok_count < 3u)
+        return;
+    void *charger = npmx_charger_get(&g2_npmx_instance, 0u);
+    uint32_t err = npmx_charger_task_trigger(charger, NPMX_CHARGER_TASK_CLEAR_ERROR);
+    if (err == NPMX_SUCCESS)
+        err = npmx_charger_task_trigger(charger, NPMX_CHARGER_TASK_RELEASE);
+    if (err == NPMX_SUCCESS) {
+        NPMX_LOG0(3u, fn_ntc_poll, 0x277u, s_ntc_recovered, c_ntc_recovered);
+        npmx_ntc_fault = 0u;
+        npmx_ntc_ok_count = 0u;
+    } else {
+        NPMX_LOG1(1u, fn_ntc_poll, 0x27bu, s_ntc_recover_fail, c_ntc_recover_fail, err);
+        npmx_ntc_ok_count = 0u;
+    }
+}
+#endif
+
+/* 2.2.7.14 0x516498: also registers the charger error/temperature callbacks, sets the JEITA
+ * thresholds and NTC/die sampling, and enables the charger last.
+ * Charger profile: 96 mA charge, 1000 mA discharge limit, 4.45 V normal and
  * 4.00 V warm termination, VBUS limit 500 mA, 100 kOhm NTC (beta 4250), IBAT
  * measurement on; watchdog in reset mode with the warning event routed to
  * watchdog_timer_callback. */
@@ -477,56 +695,98 @@ void npmx_application_configure_511342(void) {
     err = npmx_core_event_interrupt_enable(&g2_npmx_instance, NPMX_EVENT_GROUP_SHIPHOLD,
                                                   NPMX_EVENT_SHIPHOLD_WATCHDOG_WARN);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1aau, s_irq_enable, c_irq_enable, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x294u, 0x1aau), s_irq_enable, c_irq_enable, err);
 
     npmx_timer_config_t timer_config = watchdog_timer_config;
     err = npmx_timer_config_set(timer, &timer_config);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1b8u, s_timer_cfg, c_timer_cfg, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2a2u, 0x1b8u), s_timer_cfg, c_timer_cfg, err);
 
     npmx_core_register_cb(&g2_npmx_instance, (void *)vbusin_voltage_callback_511294, NPMX_EVENT_GROUP_VBUSIN_VOLTAGE);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    npmx_core_register_cb(&g2_npmx_instance, (void *)charger_event_callback_5160c2, NPMX_CALLBACK_TYPE_BAT_CHAR_STATUS);
+    npmx_core_register_cb(&g2_npmx_instance, (void *)charger_temp_event_callback_5161fa, NPMX_CALLBACK_TYPE_BAT_CHAR_TEMP);
+#endif
     err = npmx_core_event_interrupt_enable(&g2_npmx_instance, NPMX_EVENT_GROUP_VBUSIN_VOLTAGE,
                                                   NPMX_EVENT_VBUSIN_DETECTED | NPMX_EVENT_VBUSIN_REMOVED);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1c9u, s_irq_enable, c_irq_enable, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2b8u, 0x1c9u), s_irq_enable, c_irq_enable, err);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    err = npmx_core_event_interrupt_enable(&g2_npmx_instance, NPMX_CALLBACK_TYPE_BAT_CHAR_STATUS,
+                                           NPMX_EVENT_BAT_CHAR_ERROR);
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x2bfu, s_err_irq, c_err_irq, err);
+#endif
 
     err = npmx_charger_charging_current_set(charger, 96u);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1cfu, s_chg_cur, c_chg_cur, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2c5u, 0x1cfu), s_chg_cur, c_chg_cur, err);
     err = npmx_charger_discharging_current_set(charger, 1000u);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1d5u, s_dischg_cur, c_dischg_cur, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2cbu, 0x1d5u), s_dischg_cur, c_dischg_cur, err);
     err = npmx_charger_termination_normal_voltage_set(charger, npmx_charger_voltage_convert(4450u));
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1dcu, s_term_normal, c_term_normal, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2d2u, 0x1dcu), s_term_normal, c_term_normal, err);
     err = npmx_charger_termination_warm_voltage_set(charger, npmx_charger_voltage_convert(4000u));
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1e3u, s_term_warm, c_term_warm, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2d9u, 0x1e3u), s_term_warm, c_term_warm, err);
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
     err = npmx_charger_module_enable_set(charger, 1u); /* NPMX_CHARGER_MODULE_CHARGER_MASK */
     if (err != NPMX_SUCCESS)
         NPMX_LOG1(1u, fn_app_cfg, 0x1eau, s_chg_enable, c_chg_enable, err);
+#endif
 
     err = npmx_vbusin_current_limit_set(vbusin, npmx_vbusin_current_convert(500u));
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1f4u, s_vbus_ilim, c_vbus_ilim, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2e2u, 0x1f4u), s_vbus_ilim, c_vbus_ilim, err);
     err = npmx_vbusin_task_trigger(vbusin, 0u); /* APPLY_CURRENT_LIMIT */
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x1fau, s_vbus_task, c_vbus_task, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2e8u, 0x1fau), s_vbus_task, c_vbus_task, err);
 
     npmx_adc_ntc_config_t ntc_config = ntc_config_template;
     ntc_config.type = npmx_adc_ntc_type_convert(100000u);
     err = npmx_adc_ntc_config_set(adc, &ntc_config);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x204u, s_ntc_cfg, c_ntc_cfg, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x2f2u, 0x204u), s_ntc_cfg, c_ntc_cfg, err);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* JEITA thresholds 0/10/45/60 degC, NTC sampled every 8 s (interval 3), die temperature
+     * on its fastest automatic interval (0), then temperature events and the charger. */
+    err = npmx_charger_cold_temperature_set(charger, 0);
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x2f7u, s_cold_set, c_cold_set, err);
+    err = npmx_charger_cool_temperature_set(charger, 10);
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x2fbu, s_cool_set, c_cool_set, err);
+    err = npmx_charger_warm_temperature_set(charger, 45);
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x2ffu, s_warm_set, c_warm_set, err);
+    err = npmx_charger_hot_temperature_set(charger, 60);
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x303u, s_hot_set, c_hot_set, err);
+    err = npmx_adc_ntc_meas_interval_set(adc, 3u);
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x309u, s_ntc_interval, c_ntc_interval, err);
+    err = npmx_adc_die_temp_meas_interval_set(adc, 0u);
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x30fu, s_die_interval, c_die_interval, err);
+    err = npmx_core_event_interrupt_enable(&g2_npmx_instance, NPMX_CALLBACK_TYPE_BAT_CHAR_TEMP,
+                                           NPMX_EVENT_TEMP_COLD | NPMX_EVENT_TEMP_HOT |
+                                               NPMX_EVENT_TEMP_DIE_HIGH | NPMX_EVENT_TEMP_DIE_RESUME);
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x31au, s_temp_irq, c_temp_irq, err);
+    err = npmx_charger_module_enable_set(charger, 1u); /* NPMX_CHARGER_MODULE_CHARGER_MASK */
+    if (err != NPMX_SUCCESS)
+        NPMX_LOG1(1u, fn_app_cfg, 0x321u, s_chg_enable, c_chg_enable, err);
+#endif
     err = npmx_adc_ibat_meas_enable_set(adc, true);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x20au, s_ibat_meas, c_ibat_meas, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x328u, 0x20au), s_ibat_meas, c_ibat_meas, err);
     err = npmx_adc_task_trigger(adc, 0u);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x212u, s_adc_task, c_adc_task, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x330u, 0x212u), s_adc_task, c_adc_task, err);
     err = npmx_adc_task_trigger(adc, 1u);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_app_cfg, 0x216u, s_adc_task, c_adc_task, err);
+        NPMX_LOG1(1u, fn_app_cfg, G2_FW_SINCE(2, 2, 7, 14, 0x334u, 0x216u), s_adc_task, c_adc_task, err);
 }
 
 /* Timer 0 task 0 (NPMX_TIMER_TASK_ENABLE) starts the PMIC watchdog. */
@@ -538,6 +798,7 @@ void npmx_watchdog_enable_511882(void) {
 
 /* Read all ADC channels (V, A, degC), the charger status byte, and re-arm the
  * single-shot VBAT and NTC conversions. Returns the first failing npmx code. */
+/* 2.2.7.14 0x516dd4: runs the temperature recovery polls after a good read. */
 uint32_t npmx_get_adc_measurements_511990(float *voltage, float *current, float *temp,
                                           uint8_t *charger_status) {
     void *adc = npmx_adc_get(&g2_npmx_instance, 0u);
@@ -552,21 +813,25 @@ uint32_t npmx_get_adc_measurements_511990(float *voltage, float *current, float 
         *voltage = (float)meas.values[0] / 1000.0f;
         err = npmx_charger_status_get(charger, charger_status);
         if (err != NPMX_SUCCESS) {
-            NPMX_LOG1(1u, fn_adc_meas, 0x262u, s_chg_status, c_chg_status, err);
+            NPMX_LOG1(1u, fn_adc_meas, G2_FW_SINCE(2, 2, 7, 14, 0x380u, 0x262u), s_chg_status, c_chg_status, err);
             return err;
         }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        npmx_temp_event_recovery_poll_516248(*temp);
+        npmx_ntc_fault_recovery_poll_5162e4(*temp);
+#endif
     } else {
-        NPMX_LOG1(2u, fn_adc_meas, 0x251u, s_meas_all, c_meas_all, err);
+        NPMX_LOG1(2u, fn_adc_meas, G2_FW_SINCE(2, 2, 7, 14, 0x36fu, 0x251u), s_meas_all, c_meas_all, err);
         ret = err;
     }
     err = npmx_adc_task_trigger(adc, 0u);
     if (err != NPMX_SUCCESS) {
-        NPMX_LOG1(1u, fn_adc_meas, 0x26au, s_adc_task, c_adc_task, err);
+        NPMX_LOG1(1u, fn_adc_meas, G2_FW_SINCE(2, 2, 7, 14, 0x38au, 0x26au), s_adc_task, c_adc_task, err);
         return err;
     }
     err = npmx_adc_task_trigger(adc, 1u);
     if (err != NPMX_SUCCESS) {
-        NPMX_LOG1(1u, fn_adc_meas, 0x270u, s_adc_task, c_adc_task, err);
+        NPMX_LOG1(1u, fn_adc_meas, G2_FW_SINCE(2, 2, 7, 14, 0x390u, 0x270u), s_adc_task, c_adc_task, err);
         return err;
     }
     return ret;

@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:58 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 02:05 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 245 |
+| changed-done | 247 |
 | changed-todo | 4 |
-| changed-noC | 3 |
+| changed-noC | 1 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 64 |
 | removed-todo | 0 |
 | removed-noC | 10 (5 teleprompt page-data functions guarded out) |
 
-Added spans: 35 of 102 are uncovered (7,382 bytes).
+Added spans: 33 of 102 are uncovered (6,186 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -384,6 +384,22 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - Still noC: npmx_get_adc_measurements (needs the new NTC fault code, added span 0x5160c2..0x516498 with
   0x516248/0x5162e4 and npmx lib additions 0x563ff0/0x564112/0x564336/0x56438a/0x564940),
   npmx_application_configure (1344->2100), unnamed 0x580056->0x5854aa.
+
+### 2026-12-04 02:05 CST: nPM1300 charger error and temperature handling
+
+- npmx_application_configure (0x516498): registers charger_event_callback (0x5160c2, BAT_CHAR_STATUS)
+  and a BAT_CHAR_TEMP callback (0x5161fa), enables the charger error event (log 0x2bf), sets JEITA
+  0/10/45/60 degC, NTC interval 3, die interval 0, enables cold/hot/die-high/die-resume events (0x31a),
+  then enables the charger (moved from before the VBUS setup). All lines versioned.
+- 0x56438a is a G2 variant of npmx_charger_errors_check (returns the error bytes; no release while the
+  NTC sensor error is set); ported as npmx_charger_errors_check_56438a in npmx_main_driver.c. Its callback
+  loop (types 9/10) is left out because G2 registers neither. The other new library bodies
+  (temperature_set 0x563ff0, *_temperature_set 0x564336.., meas_interval_set 0x564940/0x564994,
+  npmx_charger_task_trigger 0x564112) are the upstream npmx functions, now linked.
+- 0x51613c traces 0x205 {1, code} per distinct error (16-entry ring, once a minute); 0x5161fa traces
+  0x205 {2, new bits}; npmx_get_adc_measurements (0x516dd4) runs the cold/hot recovery poll (0x516248)
+  and npmx_ntc_fault_recovery_poll (0x5162e4) after a good read; 4 lines versioned.
+- 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
