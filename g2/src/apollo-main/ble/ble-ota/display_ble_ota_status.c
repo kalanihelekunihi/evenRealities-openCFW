@@ -139,6 +139,38 @@ void APP_RingConnResultResetRxSeq(void) {
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c400000u,ring_reset_short,ring_reset_short,(uint32_t)last);
 }
+
+extern int32_t ring_conn_result_relay_deliver_4d1830(uint8_t code); /* 2.2.9.22 0x4d1830 */
+static const char ring_relay_fn[]="APP_RingConnResultOnRelay";
+static const char ring_stale[]="[RINGNOTI] stale/dup relay seq=%d (last=%d), drop";
+static const char ring_stale_short[]="[ux.setting][RINGNOTI] stale/dup relay seq=%d (last=%d), drop";
+
+/* 2.2.9.22 0x47E176 (APP_RingConnResultOnRelay): the peer relayed a ring connect result record
+ * (+0 type, +1 code, +2 ringId[6], +10 seq). A seq not newer than the last one is dropped
+ * (returns 1); otherwise the code is delivered on this leg's phone link. */
+int32_t APP_RingConnResultOnRelay(const uint8_t *record) {
+    if(record==NULL) return -1;
+    const volatile int16_t *seq=(const volatile int16_t *)(const void *)(record+10u);
+    uint8_t accept;
+    vPortEnterCritical();
+    uint16_t last=ux_ring_relay_last_seq_922;
+    if(ux_ring_relay_seq_valid_922==0u) accept=1u;
+    else if((int16_t)(*seq-(int16_t)ux_ring_relay_last_seq_922)>=1) accept=1u;
+    else accept=0u;
+    if(accept!=0u) {
+        ux_ring_relay_seq_valid_922=1u;
+        ux_ring_relay_last_seq_922=(uint16_t)*seq;
+    }
+    vPortExitCritical();
+    if(accept==0u) {
+        if((audio_log_flags()&2u)!=0u)
+            audio_log_extended(2u,module,path,ring_relay_fn,284u,ring_stale,(uint32_t)(uint16_t)*seq,(uint32_t)last);
+        if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
+            (void)compressed_log_output(0x08800000u,ring_stale_short,ring_stale_short,(uint32_t)(uint16_t)*seq,(uint32_t)last);
+        return 1;
+    }
+    return ring_conn_result_relay_deliver_4d1830(record[1]);
+}
 #else
 extern volatile uint8_t audio_ota_packed_status; /* RAM 0x20075043 */
 /* Stock 0x47D8B8 (UX_GetSelfOTAStatus) */

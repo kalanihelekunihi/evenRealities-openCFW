@@ -29,6 +29,9 @@ enum {
     SYSTEM_BLE_STATUS_RING_MAC_SET_ID = 4u,
     SYSTEM_BLE_STATUS_RING_QUERY_ID = 5u,
     SYSTEM_BLE_STATUS_RING_REPLY_ID = 6u,
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    SYSTEM_RING_CONN_RESULT_RELAY_ID = 7u, /* 2.2.9.22: 12-byte ring result record at +6, len >= 18 */
+#endif
 };
 
 extern volatile uint8_t audio_ota_packed_status; /* RAM 0x20075043 */
@@ -54,6 +57,9 @@ extern void CB_BLE_STATUS_Notify(uint32_t, uint32_t);     /* 0x4abd60 */
 extern uint32_t system_alert_ring_event_4d306c(uint8_t);  /* 0x4d306c, alert 0x21, 10 s throttle */
 extern void dashboard_ring_status_post_49e448(uint8_t, uint8_t); /* 0x49e448, dashboard event 0x13 */
 extern uint32_t audio_ble_peer_ring_status_47d8f0(void);  /* 0x47d8f0 UX_GetPeerRingStatus */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t APP_RingConnResultOnRelay(const uint8_t *record); /* 2.2.9.22 0x47e176 */
+#endif
 
 static const char module[] = "ux.setting"; /* ROM 0x78c908 */
 static const char path[] =
@@ -76,7 +82,7 @@ static const char s_ota_peer[] = "SYSTEM_OTA_STATUS_ID state come from peer = %d
 static const char c_ota_peer[] = "[ux.setting]SYSTEM_OTA_STATUS_ID state come from peer = %d"; /* ROM 0x71b448 */
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 UX_LocalSystemStatusSyncHandler 0x47E440 (case 1 rewrite; ids 7..9 are the ring relay /
- * ring switch / peer ring unpair messages, not ported yet: see PROGRESS). */
+ * ring switch / peer ring unpair messages; id 7 is ported, 8/9 not yet: see PROGRESS). */
 static const char s_ota_msg[] = "OTA status msg: from %s = %d (self=%d peer=%d)"; /* 2.2.9.22 ROM 0x760ae8 */
 static const char c_ota_msg[] = "[ux.setting]OTA status msg: from %s = %d (self=%d peer=%d)"; /* 2.2.9.22 ROM 0x73d5bc */
 static const char s_from_self[] = "self"; /* 2.2.9.22 ROM 0x7b9088 */
@@ -304,6 +310,13 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
             }
         }
         break;
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case SYSTEM_RING_CONN_RESULT_RELAY_ID: /* 2.2.9.22 0x47ed06 */
+        if (len >= 18u && msg->peer_role == audio_uart_device_role_get())
+            (void)APP_RingConnResultOnRelay((const uint8_t *)msg + 6u);
+        break;
+#endif
 
     default:
         break;

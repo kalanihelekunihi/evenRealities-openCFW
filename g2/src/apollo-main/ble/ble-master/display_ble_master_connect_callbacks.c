@@ -60,3 +60,19 @@ __typeof__(audio_ble_master_success_delayed) audio_ble_comm_notify_ring_delayed
     __attribute__((alias("audio_ble_master_success_delayed")));
 __typeof__(audio_ble_master_success_delayed) PB_TxEncodeNotifyRingConnectInfo
     __attribute__((alias("audio_ble_master_success_delayed")));
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x4D1830 (pb_service_pair_mgr.c, no log): the peer-relayed ring connect result. Same
+ * EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO event 0xbb as above, but hdr.param 1 marks it as relayed,
+ * so _bleSlaveProcMsg delivers it on the phone leg. Called by APP_RingConnResultOnRelay 0x47e176. */
+int32_t ring_conn_result_relay_deliver_4d1830(uint8_t code) {
+    uint8_t *controller=audio_ble_controller;
+    if(controller==0 || controller[0x56u]==0u) return -1;
+    uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
+    if(message==0) return -1;
+    message[2]=0xbbu;
+    *(uint16_t *)(void *)message=1u;
+    *(uint16_t *)(void *)(message+8u)=(uint16_t)code;
+    audio_wsf_msg_send(controller[0x56u],message);
+    return 0;
+}
+#endif
