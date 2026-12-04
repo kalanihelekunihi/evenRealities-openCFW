@@ -1158,3 +1158,14 @@ Still unwired before the sim (do not tag):
   0x20076530/0x20076534, thresh 45000 ms, check 10000 ms). Posting it to the 8.4-based _masterProcMsg would be
   half-wired, so it lands with the stall-watchdog stage (W1).
 - Bar (by): ident-by SAME 22; sim by DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+### 2026-12-04 16:08 CST — next ring stages (plan, nothing half-wired in tree)
+- S1 link-state rework: 922 _SetRingLinkState 0x4AD0A4 takes a reason CODE (u8, names via table ROM 0x71eb9c, 17
+  entries, 0x4ad080) instead of a string; state names 0x4ad038 (IDLE, OPENING, CONNECTED, LOCAL_DISCONNECTING,
+  SWITCH_DISCONNECTING, CANCELLING, UNPAIRING); lines 282/312; going to 0/1 (or 5 when 0x200772f7==0) during a storm
+  sets the state silently. Every caller (C audio_ble_set_ring_link_state users) needs its 922 reason code.
+- L1 compress-log flush rework (scoped above), then W1 stall watchdog (0xc4/0xc5: 0x4ad4f8 arm, 0x4adf28 check,
+  0x4ade0e disarm at conn close) + storm ENTER/EXIT/summary emitters, then the 0xc5 post in link-ready.
+- Then retry rework (TryReconnectRingByScene, _masterConnectEventRetry, APP_BleSceneRetryReset 0x4b23b8,
+  0x200772fa), peer ids 8/9 + master receivers, switch/handoff + 0x20077301 writers, _ringConnOpenCommon,
+  _bleRingReceiveData, then the remaining _masterProcMsg events.
