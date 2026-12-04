@@ -3,12 +3,16 @@
  * 0x47075c remains an independent source body.
  */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern uint32_t g2_norflash_erase_lower_47075c(uint32_t offset);
 extern uint32_t g2_flashdb_candidate_flags(void);
 extern void g2_flashdb_candidate_log(uint8_t, const char *, const char *,
                                       const char *, uint32_t, const char *, ...);
 extern uint32_t audio_log_simple(uint32_t, const char *, const char *, ...);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void flashdb_trace_op_error_546a2c(uint32_t op, uint32_t error); /* 2.2.7.14 0x546a2c */
+#endif
 
 static const char module[] = "db.api";
 static const char file[] = "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\service\\flashDB\\db_api\\service_db_api.c";
@@ -23,7 +27,7 @@ static const char failed_short[] = "[db.api]Erase failed at address 0x%08lX";
 static void log_offset(int32_t offset)
 {
     if (g2_flashdb_candidate_flags() & 2u)
-        g2_flashdb_candidate_log(1u, module, file, function, 98u,
+        g2_flashdb_candidate_log(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 124u, 98u),
                                  bad_offset, (uint32_t)offset);
     if (g2_flashdb_candidate_flags() & 1u ||
         (g2_flashdb_candidate_flags() & 4u))
@@ -34,7 +38,7 @@ static void log_offset(int32_t offset)
 static void log_size(uint32_t size)
 {
     if (g2_flashdb_candidate_flags() & 2u)
-        g2_flashdb_candidate_log(1u, module, file, function, 105u,
+        g2_flashdb_candidate_log(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 131u, 105u),
                                  bad_size, size);
     if (g2_flashdb_candidate_flags() & 1u ||
         (g2_flashdb_candidate_flags() & 4u))
@@ -45,7 +49,7 @@ static void log_size(uint32_t size)
 static void log_failure(uint32_t offset)
 {
     if (g2_flashdb_candidate_flags() & 2u)
-        g2_flashdb_candidate_log(1u, module, file, function, 114u,
+        g2_flashdb_candidate_log(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 140u, 114u),
                                  failed, offset);
     if (g2_flashdb_candidate_flags() & 1u ||
         (g2_flashdb_candidate_flags() & 4u))
@@ -65,8 +69,12 @@ int g2_norflash_erase_540f84(int32_t offset, uint32_t size)
     }
     uint32_t current = (uint32_t)offset;
     while (size != 0u) {
-        if (g2_norflash_erase_lower_47075c(current) != 0u) {
+        uint32_t status = g2_norflash_erase_lower_47075c(current);
+        if (status != 0u) {
             log_failure(current);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+            flashdb_trace_op_error_546a2c(3u, status); /* 2.2.7.14 row 0x546b6e */
+#endif
             return 0;
         }
         if (size < 4097u) return (int)size;

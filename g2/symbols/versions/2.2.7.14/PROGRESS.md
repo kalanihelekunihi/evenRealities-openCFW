@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 141 |
-| changed-todo | 90 |
+| changed-done | 145 |
+| changed-todo | 86 |
 | changed-noC | 21 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 68 of 106 are uncovered (11,830 bytes).
+Added spans: 67 of 106 are uncovered (11,656 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -107,6 +107,11 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - Storage tracepoint 0x405: littlefs_init {1,1,0,first mount error,0} when the mount only works after the format; SVC_KvdbInit / SVC_NvdbInit {2,0,0,result,0} on fdb init failure; all log lines versioned.
 - Tracepoint survey: `v22714/tpsites.out` (untracked) lists every 2.2.7.14 call to 0x475012 by function, event id and word count.
 - Disp_Mgr_ThreadHandler: functions.tsv pairs it with a new `display_device_mode_set` (command 8) at 0x474324; the thread handler itself starts later (events 0x20100/0x20101). Still to port.
+
+## Done (23:15 CST)
+- **flashDB error tracepoints** (added 0x5469f8..0x546aa5, now in fal-norflash-read.c): rate limiter `flashdb_trace_window_take` (12-byte window, clock 0x47e9f4, period 60), `flashdb_trace_op_error` (0x405 {3,0,op,err,count}) and `flashdb_trace_kv_error` (0x405 {4,0,0,err,count}). 0x546aa6 is the moved `_flashDBInit` (already paired).
+- _flashDBRead / _flashDBWrite / _flashDBErase: op 1/2/3 traces on failure; lines 75→99, 85→110, 98/105/114→124/131/140.
+- SVC_FlashDBBlobWrite 0x546df6: a failed store now logs "set the %s value fail, ret = %d" (line 284, db.api) and traces kv_error.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
