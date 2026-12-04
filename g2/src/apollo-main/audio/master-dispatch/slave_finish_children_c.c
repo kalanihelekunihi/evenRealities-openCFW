@@ -1,10 +1,24 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint8_t audio_ble_subsystem_link_state_200719c8[];
 extern void audio_ble_master_child_47a5c0(uint32_t);
 extern int32_t g2_lfs_memcmp(const void *, const void *, uint32_t);
 extern uint32_t audio_ble_pair_record_find_47add4(uint32_t, const void *);
 extern void audio_ble_slave_resolve_4b36b2(void *);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t audio_log_flags(void); /* 0x43d0ce */
+extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
+extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
+#define SLAVE_LOG(level, line, fn, fmt, cflags, ...) do { \
+    if (audio_log_flags() & 2u) \
+        audio_log_extended(level, "app_slave", \
+            "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c", \
+            fn, line, fmt, __VA_ARGS__); \
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u)) \
+        (void)compress_log_output(cflags, "[app_slave]" fmt, "[app_slave]" fmt, __VA_ARGS__); \
+} while (0)
+#endif
 
 static const uint8_t empty_address[8] = {0};
 extern uint8_t audio_ble_slave_open_flag_20074f93; /* opencfw U5: now provided by the Cordio unit */
@@ -24,6 +38,11 @@ void audio_ble_slave_finish_4b3b4c(const void *message, void *record)
 {
     const uint8_t *bytes = (const uint8_t *)message;
     uint32_t *handle = (uint32_t *)record;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 appSecFindLtk 0x4b5db2 */
+    SLAVE_LOG(3u, 1163u, "appSecFindLtk", "appSecFindLtk: LTK request received, connId=%d, ediv=0x%04x",
+              0x0c800000u, ((const uint8_t *)record)[4], (uint16_t)bytes[14] | ((uint16_t)bytes[15] << 8));
+#endif
     if (*handle == 0u) {
         uint16_t address_type = (uint16_t)bytes[14] | ((uint16_t)bytes[15] << 8);
         if (address_type == 0u &&

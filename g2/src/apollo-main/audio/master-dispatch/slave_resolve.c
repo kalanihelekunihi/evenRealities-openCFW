@@ -1,7 +1,21 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_ble_link_mask_select_47ae78(uint32_t, uint8_t, uint8_t *);
 extern void audio_ble_dm_sec_resolve_52bb20(uint32_t, uint32_t, uint32_t, uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t audio_log_flags(void); /* 0x43d0ce */
+extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
+extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
+#define SLAVE_LOG(level, line, fn, fmt, cflags, ...) do { \
+    if (audio_log_flags() & 2u) \
+        audio_log_extended(level, "app_slave", \
+            "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave.c", \
+            fn, line, fmt, __VA_ARGS__); \
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u)) \
+        (void)compress_log_output(cflags, "[app_slave]" fmt, "[app_slave]" fmt, __VA_ARGS__); \
+} while (0)
+#endif
 
 /* Native 0x4b36b2. The selected byte and link pointer are passed to
  * the downstream security request as separate arguments. */
@@ -14,9 +28,18 @@ void audio_ble_slave_resolve_4b36b2(void *record)
         audio_ble_link_mask_select_47ae78(handle, 1u, &selected);
     if (link == 0u) {
         row[6] = 0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 appSecRspLtk 0x4b567a */
+        SLAVE_LOG(2u, 440u, "appSecRspLtk", "appSecRspLtk: connId=%d LTK NOT FOUND, negative reply",
+                  0x08400000u, row[4]);
+#endif
         audio_ble_dm_sec_resolve_52bb20(row[4], 0u, 0u, 0u);
     } else {
         row[6] = row[5] == 0u ? 1u : 0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        SLAVE_LOG(3u, 431u, "appSecRspLtk", "appSecRspLtk: connId=%d LTK FOUND, secLevel=%d, reply to controller",
+                  0x0c800000u, row[4], selected);
+#endif
         audio_ble_dm_sec_resolve_52bb20(row[4], 1u, selected, link);
     }
 }
