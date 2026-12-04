@@ -69,3 +69,22 @@
   2.2.6.10. Sim v22922e: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Tracker: changed-done 72, changed-todo 358, changed-noC 118, const-done 347/364, const-todo 16,
   removed-handled 26, removed-todo 132, removed-noC 121; added 35/233.
+
+## 2026-12-04 04:24 CST
+- ncls.py (normalised-diff classifier over changed-todo): 29 rows differ only in mov-immediates
+  (+ pool tail); 19 ported via movwapply.py (reviewed.tsv: "pool tail not byte-checked"), e.g.
+  _fileCaculateCRC, BoxDetect_*, AppDbClearRecordByConnId/HandleResolvedAddr, APP_BleSlave*,
+  teleprompt UI, ANCC, IMU accel. FUN_004c3844 skipped (ambiguous literal); 9 pool-only rows
+  (pt_box_ota_*, exit_mic_recording_mode, ...) left for a byte check.
+- AUDIT of the 03:49 constbatch fallback: two comments had been rewritten (pb_service_onboarding.c,
+  teleprompt_file_list.c) - restored. Five non-line constants were RAM-layout sizes/offsets
+  (conversate app_close zero 6->16, conversate data reset 0xaa8->0xe28, note list 2728->3624,
+  evenhub container offsets 0x369c/0x36a0 -> 0x36dc/0x36e0): reverted, since applying them without
+  the 2.2.9.22 struct layouts could overrun 2.2.6.10-sized objects. Listed as layout work.
+  Also layout: teleprompt file list 0xf52 -> 0xf54, terminal UI state 0x2a0 -> 0x2a4, idle stack.
+- APP_PbTxEncodeOnboardingEvent null-check line 0x102. const_derived: ui_display_thread_startup
+  lwrb line 1094 -> 1149.
+- Build 04:18; ident2 04:20 (only the intended send_begin_type2.c DIFF; g2c). Sim v22922f:
+  DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Tracker: changed-done 91, changed-todo 339, changed-noC 118, const-done 341, const-todo 22,
+  removed-handled 29, removed-todo 129, removed-noC 121; added 37/233.

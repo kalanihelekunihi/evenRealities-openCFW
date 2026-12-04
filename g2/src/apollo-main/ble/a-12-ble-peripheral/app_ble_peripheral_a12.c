@@ -97,7 +97,7 @@ void APP_BleSlaveAdvStopEvent(void)
     msg[2] = EVEN_SLAVE_ADV_STOP_EVT;
     put_u16(msg, 0xffu);
     WsfMsgSend(audio_ble_profile_connection_context[0x56u], msg);
-    SLAVE_LOG(3u, 0x0c000000u, fn_adv_stop, G2_FW_SINCE(2, 2, 7, 14, 0x2cdu, 0x297u), adv_stop, adv_stop_s);
+    SLAVE_LOG(3u, 0x0c000000u, fn_adv_stop, G2_FW_SINCE(2, 2, 9, 22, 0x49eu, G2_FW_SINCE(2, 2, 7, 14, 0x2cdu, 0x297u)), adv_stop, adv_stop_s);
 }
 
 /* 0x46efe4: stores the shared 0x20074f8b byte, which _bleSlaveProcMsg reads
@@ -125,7 +125,7 @@ void APP_BleSlaveDisconnect(void)
 void APP_BleSlaveAsCmdRole(uint8_t cmd_pipe)
 {
     audio_ble_slave_mode_context[0x1fu] = cmd_pipe;
-    SLAVE_LOG(4u, 0x10800000u, fn_cmd_role, G2_FW_SINCE(2, 2, 7, 14, 0x345u, 0x30fu), cmd_pipe_fmt, cmd_pipe_s,
+    SLAVE_LOG(4u, 0x10800000u, fn_cmd_role, G2_FW_SINCE(2, 2, 9, 22, 0x620u, G2_FW_SINCE(2, 2, 7, 14, 0x345u, 0x30fu)), cmd_pipe_fmt, cmd_pipe_s,
               audio_ble_slave_mode_context[0x1fu], audio_uart_device_role_get());
 }
 

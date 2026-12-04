@@ -277,6 +277,6 @@ uint32_t APP_PbTxEncodePageLoadDone(const uint32_t *range)
         tx_begin(TP_CMD_PAGE_LOAD_DONE, (uint8_t)(g2_teleprompt_pb_last_magic_20074ffe + 1u), 14u);
     msg->u.load_done[0] = range[0];
     msg->u.load_done[1] = range[1];
-    return tx_finish(fn_page_load_done, 0x106u, dump_page_load_done, 1u);
+    return tx_finish(fn_page_load_done, G2_FW_SINCE(2, 2, 9, 22, 0x139u, 0x106u), dump_page_load_done, 1u);
 }
 #endif

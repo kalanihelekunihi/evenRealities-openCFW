@@ -3,7 +3,7 @@
  * Native 0x58bce0..0x58bd86; literal pool 0x58bd88..0x58bda7.
  *
  * Holds the last FileList message from the phone: u16 file_count followed
- * by 0xc4-byte items (u16 name_len, name[0x42], title[0x80]); G2_FW_SINCE(2, 2, 9, 22, 0xf54u, 0xf52) bytes
+ * by 0xc4-byte items (u16 name_len, name[0x42], title[0x80]); 0xf52 bytes
  * is room for 20 items. */
 #include <stddef.h>
 #include <stdint.h>

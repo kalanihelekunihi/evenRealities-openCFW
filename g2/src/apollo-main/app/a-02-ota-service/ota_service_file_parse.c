@@ -885,31 +885,31 @@ uint8_t ota_file_calculate_crc_447a60(void **file, const char *path, uint32_t *s
         g2_ota_transfer.is_open = 1u;
     }
     if (ret < 0) {
-        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x6f6u, 0x677u), 0x04800000u,
+        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x796u, G2_FW_SINCE(2, 2, 7, 14, 0x6f6u, 0x677u)), 0x04800000u,
                 "ERR-Open failed %s : %d", path, ret); /* ROM 0x779d3c / 0x74bd9c */
         return 0u;
     }
 
     length = semantic_OtaFileSize(*file);
     if (length < 0) {
-        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x6fcu, 0x67du), 0x04800000u,
+        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x79cu, G2_FW_SINCE(2, 2, 7, 14, 0x6fcu, 0x67du)), 0x04800000u,
                 "ERR-get size failed %s : %d", path, length); /* ROM 0x76f358 / 0x741024 */
         OTA_FILE_CLOSE(file, err);
         if (err < 0)
-            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x6ffu, 0x680u), 0x04800000u,
+            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x79fu, G2_FW_SINCE(2, 2, 7, 14, 0x6ffu, 0x680u)), 0x04800000u,
                     "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
         return 0u;
     }
     *size = (uint32_t)length;
-    OTA_LOG(crc_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x705u, 0x686u), 0x10400000u, "File size: %ld bytes\n", *size); /* ROM 0x779e74 / 0x757524 */
+    OTA_LOG(crc_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x7a5u, G2_FW_SINCE(2, 2, 7, 14, 0x705u, 0x686u)), 0x10400000u, "File size: %ld bytes\n", *size); /* ROM 0x779e74 / 0x757524 */
 
     for (uint32_t i = 0u; i < (*size >> 12); i++) {
         count = file_read(g2_ota_verify_buffer, 1u, OTA_CHUNK, *file);
         if (count != OTA_CHUNK) {
-            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x70au, 0x68bu), 0x04400000u, "read failed %d", count); /* ROM 0x787c20 / 0x76f374 */
+            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7aau, G2_FW_SINCE(2, 2, 7, 14, 0x70au, 0x68bu)), 0x04400000u, "read failed %d", count); /* ROM 0x787c20 / 0x76f374 */
             OTA_FILE_CLOSE(file, err);
             if (err < 0)
-                OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x70du, 0x68eu), 0x04800000u,
+                OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7adu, G2_FW_SINCE(2, 2, 7, 14, 0x70du, 0x68eu)), 0x04800000u,
                         "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
             return 0u;
         }
@@ -920,11 +920,11 @@ uint8_t ota_file_calculate_crc_447a60(void **file, const char *path, uint32_t *s
     if (rest != 0u) {
         count = file_read(g2_ota_verify_buffer, 1u, rest, *file);
         if (count != rest) {
-            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x718u, 0x699u), 0x04800000u,
+            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7b8u, G2_FW_SINCE(2, 2, 7, 14, 0x718u, 0x699u)), 0x04800000u,
                     "read failed %d(%d)", count, rest); /* ROM 0x7816ec / 0x762d90 */
             OTA_FILE_CLOSE(file, err);
             if (err < 0)
-                OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x71bu, 0x69cu), 0x04800000u,
+                OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7bbu, G2_FW_SINCE(2, 2, 7, 14, 0x71bu, 0x69cu)), 0x04800000u,
                         "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
             return 0u;
         }
@@ -933,9 +933,9 @@ uint8_t ota_file_calculate_crc_447a60(void **file, const char *path, uint32_t *s
 
     OTA_FILE_CLOSE(file, err);
     if (err < 0)
-        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x723u, 0x6a4u), 0x04800000u,
+        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7c3u, G2_FW_SINCE(2, 2, 7, 14, 0x723u, 0x6a4u)), 0x04800000u,
                 "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
-    OTA_LOG(crc_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x725u, 0x6a6u), 0x10c00000u,
+    OTA_LOG(crc_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x7c5u, G2_FW_SINCE(2, 2, 7, 14, 0x725u, 0x6a6u)), 0x10c00000u,
             "filePath = %s, fileSize = %d, calc CRC = 0x%x", path, *size, *crc); /* ROM 0x736524 / 0x71735c */
     return 1u;
 }

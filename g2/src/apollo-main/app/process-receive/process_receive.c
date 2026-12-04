@@ -18,7 +18,7 @@ void audio_uart_process_receive(const void *bytes,uint32_t length)
     if (module) {audio_uart_module_receive(module,bytes,length);return;}
     if (audio_log_flags()&2u)
         audio_log_extended(2,g2_uart_sync_module_name,g2_uart_sync_source_file,
-                           g2_uart_sync_receive_function,G2_FW_SINCE(2, 2, 7, 14, 1147u, 1143u),g2_uart_sync_uninit_message);
+                           g2_uart_sync_receive_function,G2_FW_SINCE(2, 2, 9, 22, 1138u, G2_FW_SINCE(2, 2, 7, 14, 1147u, 1143u)),g2_uart_sync_uninit_message);
     if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         compressed_log_output(0x08000000u,g2_uart_sync_uninit_short,g2_uart_sync_uninit_short);
 }

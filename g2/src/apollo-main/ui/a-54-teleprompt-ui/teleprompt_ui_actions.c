@@ -483,7 +483,7 @@ void *teleprompt_ui_button_create_5555a4(void *parent, const void *icon, const c
     audio_uart_page_44140e(label, audio_uart_page_44104c(0x444444u), 0u);
 
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_button_create, G2_FW_SINCE(2, 2, 7, 14, 0x356u, 0x488u), m_button_done, text);
+        audio_log_extended(4u, module_tag, source_file, fn_button_create, G2_FW_SINCE(2, 2, 9, 22, 0x441u, G2_FW_SINCE(2, 2, 7, 14, 0x356u, 0x488u)), m_button_done, text);
     if (log_compressed_on())
         (void)compress_log_output(0x10400000u, s_button_done, s_button_done, text);
     return button;
@@ -993,7 +993,7 @@ int32_t teleprompt_ui_action_menu_scroll_down_556284(uint8_t state, uint32_t cou
         return 0;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 7, 14, 0x4e1u, 0x635u), m_menu_down, count);
+        audio_log_extended(3u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 9, 22, 0x5c9u, G2_FW_SINCE(2, 2, 7, 14, 0x4e1u, 0x635u)), m_menu_down, count);
     if (log_compressed_on())
         (void)compress_log_output(0x0c400000u, s_menu_down, s_menu_down, count);
 
@@ -1002,7 +1002,7 @@ int32_t teleprompt_ui_action_menu_scroll_down_556284(uint8_t state, uint32_t cou
         g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
         if ((uint32_t)ui->menu_index >= files - 1u) {
             if (log_extended_on())
-                audio_log_extended(4u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 7, 14, 0x4e8u, 0x63cu), m_bottom, ui->menu_index);
+                audio_log_extended(4u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 9, 22, 0x5d0u, G2_FW_SINCE(2, 2, 7, 14, 0x4e8u, 0x63cu)), m_bottom, ui->menu_index);
             if (log_compressed_on())
                 (void)compress_log_output(0x10400000u, s_bottom, s_bottom, ui->menu_index);
             break;
@@ -1010,7 +1010,7 @@ int32_t teleprompt_ui_action_menu_scroll_down_556284(uint8_t state, uint32_t cou
         void *button = audio_uart_lv_child_get_44dce2(ui->menu_list, ui->menu_index + 1);
         if (button == 0) {
             if (log_extended_on())
-                audio_log_extended(2u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 7, 14, 0x4f0u, 0x644u), m_next_failed,
+                audio_log_extended(2u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 9, 22, 0x5d8u, G2_FW_SINCE(2, 2, 7, 14, 0x4f0u, 0x644u)), m_next_failed,
                                    ui->menu_index + 1);
             if (log_compressed_on())
                 (void)compress_log_output(0x08400000u, s_next_failed, s_next_failed, ui->menu_index + 1);

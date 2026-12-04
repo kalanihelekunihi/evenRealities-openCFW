@@ -195,7 +195,7 @@ uint32_t PB_RxOnboardingConfig(uint8_t magic, const g2_onboarding_config_t *conf
 }
 
 /* Shared tail of the encoders (inlined into each stock body): log the length,
- * report failure or hand the G2_FW_SINCE(2, 2, 9, 22, 258u, 256)-byte packet to the BLE thread as a response
+ * report failure or hand the 256-byte packet to the BLE thread as a response
  * (notify == 0) or notify. */
 static inline __attribute__((always_inline)) uint32_t
 onboarding_send(const char *fn, uint32_t line_len, uint32_t line_fail, uint32_t encoded,
@@ -292,7 +292,7 @@ uint32_t PB_RxOnboardingEvent(uint8_t magic, const g2_onboarding_event_t *event)
 /* Event 1 answers with 1 when the display status cell reads 2, else 0. */
 uint32_t APP_PbTxEncodeOnboardingEvent(uint8_t magic, const g2_onboarding_event_t *event)
 {
-    ONB_CHECK_NULL(event, fault_tx_event, fn_tx_event, 0x100u);
+    ONB_CHECK_NULL(event, fault_tx_event, fn_tx_event, G2_FW_SINCE(2, 2, 9, 22, 0x102u, 0x100u));
     g2_pb_ostream_t stream;
     onboarding_open_stream(&stream);
     g2_onboarding_msg_t *tx = &audio_onboarding_event_state_200f623c;
