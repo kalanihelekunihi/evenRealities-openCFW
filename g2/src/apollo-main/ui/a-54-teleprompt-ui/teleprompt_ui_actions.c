@@ -103,6 +103,12 @@ extern void teleprompt_page_data_init(uint32_t start_page, uint32_t total_pages)
 extern void teleprompt_page_data_deinit(void);                                      /* 0x58b370 */
 extern void teleprompt_line_cache_deinit(void);                 /* 2.2.7.14 0x591d8c */
 extern void teleprompt_line_view_rebalance(void);               /* 2.2.7.14 0x5904e8 */
+extern void teleprompt_line_cache_init(uint32_t total_pages, uint32_t total_lines, uint32_t display_lines,
+                                       uint32_t ready_start, uint32_t ready_end); /* 2.2.7.14 0x591ba4 */
+extern void teleprompt_line_cache_set_focus(uint32_t top_gline);  /* 2.2.7.14 0x592490 */
+extern void teleprompt_line_view_create(void);                  /* 2.2.7.14 0x5902b0 */
+extern void teleprompt_line_view_set_total(void);               /* 2.2.7.14 0x590454 */
+extern int32_t audio_uart_lv_obj_y_44e498(void *obj);           /* lv_obj_get_scroll_y */
 extern const uint8_t *teleprompt_page_data_get(uint32_t page);  /* 0x58b83c, text at +10 */
 extern uint8_t semantic_page_in_ensure_window(uint32_t page);   /* 0x58b8f0 */
 extern void teleprompt_page_data_set_window(uint32_t first_page); /* 0x58b980 */
@@ -234,14 +240,21 @@ static const char s_request_list[] = "[teleprompt.ui]Request file list"; /* ROM 
 static const char fn_main_create[] = "teleprompt_ui_action_main_page_create"; /* ROM 0x74f244 */
 static const char m_display_size[] = "display_width = %d, display_lines = %d"; /* ROM 0x74f26c */
 static const char s_display_size[] = "[teleprompt.ui]display_width = %d, display_lines = %d"; /* ROM 0x723e70 */
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char m_label_failed[] = "Failed to pre-create page label for index %d"; /* ROM 0x7394f4 */
 static const char s_label_failed[] = "[teleprompt.ui]Failed to pre-create page label for index %d"; /* ROM 0x719828 */
+#endif
 
 static const char fn_display_main[] = "teleprompt_ui_action_display_main_page"; /* ROM 0x74f294 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static const char m_start_gline[] = "display main page: start_gline=%u"; /* 2.2.7.14 ROM 0x762e00 */
+static const char s_start_gline[] = "[teleprompt.ui]display main page: start_gline=%u"; /* 2.2.7.14 ROM 0x736274 */
+#else
 static const char m_window[] =
     "window_start_page_id = %d, current_page_id = %d, current_line_id = %d"; /* ROM 0x6fda0c */
 static const char s_window[] =
     "[teleprompt.ui]window_start_page_id = %d, current_page_id = %d, current_line_id = %d"; /* ROM 0x6e54b0 */
+#endif
 
 static const char fn_list_update[] = "teleprompt_ui_action_file_list_update"; /* ROM 0x74f2bc */
 static const char m_menu_null[] = "Menu page is NULL"; /* ROM 0x783f50 */
@@ -515,6 +528,96 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
     return 0;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x55afd0: the page labels are gone. The line cache is primed
+ * around the start line (ready band: ten lines of look-behind, the screen plus
+ * nine lines ahead, clamped to the document), the scroll container gets the
+ * line view, and only SCROLL and SCROLL_END are hooked. */
+int32_t teleprompt_ui_action_main_page_create_5558d4(uint8_t state, uint32_t arg)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    const g2_teleprompt_doc_t *doc = &g2_teleprompt_fsm_ctrl.doc;
+    (void)arg;
+
+    ui->flag_45 = 0u;
+    uint32_t lines = teleprompt_ui_visible_lines_5540f0();
+    uint32_t gline = doc->start_page * 10u + doc->start_line;
+    if (gline >= doc->total_lines)
+        gline = 0u;
+    uint32_t ready_start = gline > 10u ? gline - 10u : 0u;
+    uint32_t ready_end = lines + gline + 9u;
+    if (ready_end >= doc->total_lines)
+        ready_end = doc->total_lines - 1u;
+    teleprompt_line_cache_init(doc->total_pages, doc->total_lines, lines, ready_start, ready_end);
+    teleprompt_line_cache_set_focus(gline);
+    if (state == TELEPROMPT_STATE_MENU && ui->menu_page != 0) {
+        audio_uart_page_delete_event_filter_44d7b8(ui->menu_page);
+        ui->menu_page = 0;
+    }
+
+    ui->content = audio_uart_page_43de82(ui->root);
+    if (log_extended_on())
+        audio_log_extended(4u, module_tag, source_file, fn_main_create, 0x3cau, m_display_size,
+                           doc->display_width, lines);
+    if (log_compressed_on())
+        (void)compress_log_output(0x10800000u, s_display_size, s_display_size, doc->display_width, lines);
+
+    audio_uart_page_43f4c0(ui->content, doc->display_width, (int32_t)(lines * TELEPROMPT_LINE_HEIGHT));
+    audio_uart_page_43f6b8(ui->content, LV_ALIGN_BOTTOM_MID, -4, 0);
+    audio_uart_page_44129e(ui->content, 0u, 0u);
+    lv_obj_set_style_border_width(ui->content, 0, 0u);
+    lv_obj_set_style_pad_all_554080(ui->content, 0, 0u);
+    lv_obj_set_style_radius(ui->content, 0, 0u);
+    audio_uart_page_44e368(ui->content, 0u);
+    audio_uart_page_43ded4(ui->content, LV_OBJ_FLAG_SCROLLABLE);
+    audio_uart_page_44e3ca(ui->content, LV_DIR_VER);
+    audio_uart_page_43dfa4(ui->content, LV_OBJ_FLAG_SCROLL_ELASTIC_MOMENTUM_CHAIN);
+    teleprompt_line_view_create();
+    (void)audio_uart_page_451740(ui->content, teleprompt_ui_scroll_event_cb_55545c, LV_EVENT_SCROLL, 0);
+    (void)audio_uart_page_451740(ui->content, teleprompt_ui_scroll_event_cb_55545c, LV_EVENT_SCROLL_END, 0);
+
+    ui->scroll_bar = teleprompt_ui_scroll_bar_create_554c68(ui->root);
+    audio_uart_page_43f6b8(ui->scroll_bar, LV_ALIGN_BOTTOM_RIGHT, 0, 0);
+
+    ui->title_bar = audio_uart_page_43de82(ui->root);
+    audio_uart_page_43f4c0(ui->title_bar, 0x240, TELEPROMPT_LINE_HEIGHT);
+    audio_uart_page_43f09a(ui->title_bar, 0, teleprompt_ui_title_bar_y_5540f8(lines));
+    audio_uart_page_44129e(ui->title_bar, 0u, 0u);
+    lv_obj_set_style_border_width(ui->title_bar, 0, 0u);
+    lv_obj_set_style_pad_all_554080(ui->title_bar, 0, 0u);
+    lv_obj_set_style_radius(ui->title_bar, 0, 0u);
+    audio_uart_page_43dfa4(ui->title_bar, LV_OBJ_FLAG_SCROLLABLE);
+
+    void *time_label = audio_uart_page_499416(ui->title_bar);
+    audio_uart_page_43f4c0(time_label, LV_SIZE_CONTENT, TELEPROMPT_LINE_HEIGHT);
+    audio_uart_page_43f6b8(time_label, LV_ALIGN_RIGHT_MID, 0, 0);
+    audio_lv_label_set_text_fmt_49954c(time_label, elapsed_zero_fmt, localized(id_elapsed));
+    audio_uart_page_44143e(time_label, ui_font(), 0u);
+    audio_uart_page_44140e(time_label, audio_uart_page_44104c(0xffffffu), 0u);
+    audio_uart_page_44145a(time_label, 3u, 0u);
+
+    void *mode_obj = 0;
+    if (doc->mode == TELEPROMPT_MODE_AI) {
+        mode_obj = audio_conversate_pre_notes_anim_create_58c7a0(ui->title_bar, teleprompt_ui_scroll_to_top_554e9c);
+    } else if (doc->mode == TELEPROMPT_MODE_MANUAL) {
+        mode_obj = audio_uart_page_499416(ui->title_bar);
+        audio_uart_page_44143e(mode_obj, g2_translate_lang_pair_font, 0u);
+        audio_uart_page_44140e(mode_obj, audio_uart_page_44104c(0xffffffu), 0u);
+        audio_uart_page_44145a(mode_obj, 3u, 0u);
+        (void)audio_uart_page_49942e(mode_obj, mode_manual_text);
+    } else if (doc->mode == TELEPROMPT_MODE_AUTO) {
+        mode_obj = audio_uart_page_499416(ui->title_bar);
+        audio_uart_page_44143e(mode_obj, g2_translate_lang_pair_font, 0u);
+        audio_uart_page_44140e(mode_obj, audio_uart_page_44104c(0xffffffu), 0u);
+        audio_uart_page_44145a(mode_obj, 3u, 0u);
+        (void)audio_uart_page_49942e(mode_obj, mode_auto_text);
+    }
+    audio_uart_page_43f4c0(mode_obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    audio_uart_page_43f6b8(mode_obj, LV_ALIGN_LEFT_MID, 0, 0);
+    audio_uart_page_43ded4(ui->root, LV_OBJ_FLAG_HIDDEN);
+    return 0;
+}
+#else
 /* Stock 0x5558d4: build the reading page: scroll container with 4 page
  * labels, scroll bar, title bar with elapsed time and mode indicator. Coming
  * from the menu (state 1) the file-list page is deleted first. The page stays
@@ -610,7 +713,36 @@ int32_t teleprompt_ui_action_main_page_create_5558d4(uint8_t state, uint32_t arg
     audio_uart_page_43ded4(ui->root, LV_OBJ_FLAG_HIDDEN);
     return 0;
 }
+#endif
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x55b2b8: unhide the page, size the line view to the document,
+ * scroll to the start line (global line, 0 when past the end) and let the
+ * line view fill the band around it; fade in when entered from the main
+ * state. */
+int32_t teleprompt_ui_action_display_main_page_555c04(uint8_t state, uint32_t arg)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    const g2_teleprompt_doc_t *doc = &g2_teleprompt_fsm_ctrl.doc;
+    (void)arg;
+
+    audio_uart_page_43dfa4(ui->root, LV_OBJ_FLAG_HIDDEN);
+    uint32_t gline = doc->start_page * 10u + doc->start_line;
+    if (gline >= doc->total_lines)
+        gline = 0u;
+    teleprompt_line_view_set_total();
+    audio_uart_lv_scroll_to_y_44ea04(ui->content, (int32_t)(gline * TELEPROMPT_LINE_HEIGHT), 0u);
+    ui->last_scroll_y = audio_uart_lv_obj_y_44e498(ui->content);
+    teleprompt_line_view_rebalance();
+    if (log_extended_on())
+        audio_log_extended(3u, module_tag, source_file, fn_display_main, 0x423u, m_start_gline, gline);
+    if (log_compressed_on())
+        (void)compress_log_output(0x0c400000u, s_start_gline, s_start_gline, gline);
+    if (state == TELEPROMPT_STATE_MAIN)
+        audio_uart_page_58c238(g2_teleprompt_root_20074a7c, 250u, 0u);
+    return 0;
+}
+#else
 /* Stock 0x555c04: unhide the page, choose the 4-page window around the start
  * page (one page of look-behind, clamped to the end), fill it and scroll to
  * the start line; fade in when entered from the main state. */
@@ -652,6 +784,7 @@ int32_t teleprompt_ui_action_display_main_page_555c04(uint8_t state, uint32_t ar
         audio_uart_page_58c238(g2_teleprompt_root_20074a7c, 250u, 0u);
     return 0;
 }
+#endif
 
 /* Stock 0x555d18: rebuild the file-list page from the received list; the
  * first button gets the focus frame. */

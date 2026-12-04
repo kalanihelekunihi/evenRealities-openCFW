@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 21:00 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 21:06 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -12,8 +12,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root. It counts a 
 
 | Category | Count |
 |---|---|
-| changed-done | 60 |
-| changed-todo | 153 |
+| changed-done | 62 |
+| changed-todo | 151 |
 | changed-noC | 41 |
 | removed-handled | 24 |
 | removed-todo | 30 |
@@ -39,6 +39,8 @@ Added spans: 81 of 110 are uncovered (13,266 bytes).
   - verified by difft v22714-j: teleprompt_timer_countdown_start and auto_scroll_start
   - verified by difft v22714-k: scroll_event_cb
   - verified by difft v22714-l: scroll_sync_send 0x55ab88 (struct passed to APP_PbTxEncodeScrollSync recorded via `hookrec` in mkui.py)
+  - verified by difft v22714-m: action_main_page_create 0x55afd0 (page labels gone; line cache init/focus, line view create)
+  - verified by difft v22714-n: action_display_main_page 0x55b2b8
   - The line cache and line view are now linked into the 2.2.7.14 image, via the exit paths and the ready callback.
 - **Helpers** in build/ws-app-20261122/v22714/ (untracked):
   - `fdiff.py NAME`: old/new diff
@@ -49,10 +51,8 @@ Added spans: 81 of 110 are uncovered (13,266 bytes).
   - `ann2.py`, `cl2.py`, `logargs.py`: listings
 
 ## Next (teleprompt, in order)
-1. Done: scroll_event_cb 0x55ac28 (v22714-k), scroll_sync_send 0x55ab88 (v22714-l).
+1. Done: scroll_event_cb 0x55ac28 (v22714-k), scroll_sync_send 0x55ab88 (v22714-l), main_page_create 0x55afd0 (v22714-m), display_main_page 0x55b2b8 (v22714-n).
 2. **UI rewrites onto the line view:**
-   - main_page_create 0x55afd0: calls line_cache_init 0x591ba4, set_focus, line_view_create/set_total/rebalance
-   - display_main_page 0x55b2b8
    - action_page_data 0x55b71c
    - ai_mode_page_process 0x55a538
    - main_input 0x55a972
