@@ -392,3 +392,15 @@ added covered 37 of 233 uncovered 196 bytes 108614
   xxx:") still land in merged .rodata.str; harmless, gate the command records there if exact string parity is wanted.
   track4.py now also matches removed rows against the 2.2.6.10-suffixed symbol name (11 CLI rows, all checked by
   name: removed-handled 59 -> 70). Builds rc=0, ident2 20 DIFF (baseline), sim ad DFU_SAME/HCI 924/adv 1/display 2/faults 0.
+- 07:15 AT^BTDBG removed in 2.2.9.22 (log registrar 0x5990a4 registers only logcat/logf/AT^LOGTYPE; strings
+  "BTDBG:", "AppDbConnFlagsNvmSkipSet", "task_deepsleep_disable_set" gone). Gated to 2.2.7.14..2.2.8.4: the command
+  record, handler, registration, task_deepsleep_disable_set/get + flag, AppDbConnFlagsNvmSkipSet + flag, and the
+  skip test in AppDbSetCacheByHash. am_freertos_sleep returns to the 2.2.6.10 shape (stock 0x4716de: feed, vote,
+  sleep(vote?0:1)). Builds rc=0, ident2 20 DIFF (baseline), sim ae DFU_SAME/HCI 924/adv 1/display 2/faults 0.
+- 07:27 TRACKER CORRECTION. Added-span coverage counted any hex address in a guarded file; a by-name audit
+  (v22922/tp/covaudit.txt) showed nearly all of those hits were 2.2.6.10/2.2.7.14 addresses that happen to fall
+  inside new 2.2.9.22 bodies. track4.py now counts an added span only when the citing line names 2.2.9.22.
+  Reviewed spans with genuine ports got their comments tagged (0x4C504C slave token, 0x548CB6 app_disc lines).
+  Result: added covered 10 / 233 (uncovered 223 spans, 158,538 bytes), not 69. The whole-module teleprompt.c
+  span 0x5A161C (2760 B) is not counted: only its 0xa9 dispatch case cites 2.2.9.22; needs a full check.
+  removed-handled 75 / 279.

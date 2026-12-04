@@ -295,7 +295,7 @@ void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
         if (audio_ble_link_mask_select_47ae78(rd32(slave + APP_SLAVE_DB_HDL), DM_KEY_IRK, NULL) != 0u)
             (void)DmConnPeerAddr(cb->conn_id);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-        /* 0x4c508e: skip records without an IRK; resolve again under the same token. */
+        /* 2.2.9.22 0x4c508e: skip records without an IRK; resolve again under the same token. */
         uint32_t irk = 0u;
         wr32(slave + APP_SLAVE_DB_HDL, audio_ble_pair_record_next_47a630(rd32(slave + APP_SLAVE_DB_HDL)));
         while (rd32(slave + APP_SLAVE_DB_HDL) != 0u) {

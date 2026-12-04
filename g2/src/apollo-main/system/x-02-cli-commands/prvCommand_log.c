@@ -51,7 +51,7 @@ int32_t cli_cmd_logf_5804c0(char *write_buffer, size_t write_buffer_len, const c
 int32_t cli_cmd_at_logtype_580518(char *write_buffer, size_t write_buffer_len,
                                   const char *command_string);
 
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22) /* AT^BTDBG test switches: 2.2.7.14..2.2.8.4 only */
 /* AT^BTDBG [DSLEEP|DBNVM|STAT] [0|1] (2.2.7.14 0x585cec..0x585ddf, after
  * AT^LOGTYPE 0x585a28; registered by the log registrar 0x585de0). BLE
  * reconnect test switches: DSLEEP 0 keeps the idle hook out of deep sleep,

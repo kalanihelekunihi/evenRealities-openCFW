@@ -451,7 +451,7 @@ g2_cli_command_t g2_cli_cmd_at_logtype_20003448 __attribute__((aligned(4))) = {
     "AT^LOGTYPE [STORE -d/UART -d/BLE -d/STORE_UART -d]:\r\n"
     " Set compress log type\r\n",
     cli_cmd_at_logtype_580518, 2};
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22) /* AT^BTDBG test switches: 2.2.7.14..2.2.8.4 only */
 /* 2.2.7.14 RAM 0x20003458 (the later descriptors move up 0x10: SetLanguage is
  * 0x20003468, AT^psn 0x20003478); help ROM 0x6d99f4. The parameter count 2 is
  * inferred: the handler requires both the switch and the value. */

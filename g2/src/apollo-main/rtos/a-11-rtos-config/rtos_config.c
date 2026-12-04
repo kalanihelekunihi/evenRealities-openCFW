@@ -56,7 +56,7 @@ uint8_t task_vote_blocks_deep_sleep(void)
     return blocked;
 }
 
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22) /* AT^BTDBG test switches: 2.2.7.14..2.2.8.4 only */
 /* 2.2.7.14 0x46de36..0x46de9c (literal pool 0x46defc..0x46df13): a test switch, driven by the
  * AT^BTDBG CLI handler (2.2.7.14 0x585cec, prvCommand_log.c; calls at 0x585d46 and 0x585dbe), that keeps the idle
  * hook out of deep sleep. Flag byte RAM 0x200758c3. */
@@ -88,7 +88,7 @@ uint32_t am_freertos_sleep(uint32_t idle_time) /* 2.2.6.10 0x46d836; 2.2.7.14 0x
 {
     (void)idle_time;
     watchdog_feed_4b29f8();
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22) /* AT^BTDBG test switches: 2.2.7.14..2.2.8.4 only */
     if (task_deepsleep_disabled != 0u || task_vote_blocks_deep_sleep() != 0u)
 #else
     if (task_vote_blocks_deep_sleep() != 0u)

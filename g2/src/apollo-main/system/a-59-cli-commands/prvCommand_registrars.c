@@ -44,7 +44,7 @@ extern g2_cli_command_t g2_cli_cmd_dashboard_layout_20003418; /* "dashboard_layo
 extern g2_cli_command_t g2_cli_cmd_tp_20003634;               /* "tp", variable */
 extern g2_cli_command_t g2_cli_cmd_weardetect_20003644;       /* "weardetect", variable */
 
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22) /* AT^BTDBG test switches: 2.2.7.14..2.2.8.4 only */
 extern g2_cli_command_t g2_cli_cmd_at_btdbg_20003458;          /* "AT^BTDBG", 2 */
 #endif
 
@@ -81,7 +81,7 @@ void cli_register_log_commands_5807c0(void)
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_logcat_20003428);
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_logf_20003438);
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_at_logtype_20003448);
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22) /* AT^BTDBG test switches: 2.2.7.14..2.2.8.4 only */
     /* 2.2.7.14 log registrar 0x585de0 adds AT^BTDBG (handler 0x585cec). */
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_at_btdbg_20003458);
 #endif

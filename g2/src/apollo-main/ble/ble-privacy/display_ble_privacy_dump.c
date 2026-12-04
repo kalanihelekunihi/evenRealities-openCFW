@@ -102,7 +102,7 @@ void audio_ble_privacy_dump_row(uint8_t *ignored,uint8_t index) {
     C0(0x10000000u,"[ble.smpdb]===============================");
 }
 
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22) /* AT^BTDBG test switches: 2.2.7.14..2.2.8.4 only */
 /* 2.2.7.14 AppDbConnFlagsNvmSkipSet (0x4795d0..0x47963f, app_db.c line 0x81): test
  * switch behind AT^BTDBG DBNVM; while set, the conn-flags NVM write is skipped
  * (flag byte RAM 0x2007583a; read by the 2.2.7.14 AppDbSetCacheByHash 0x47cd0c in display_ble_pair_record_clear.c). */

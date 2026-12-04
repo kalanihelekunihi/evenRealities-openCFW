@@ -11,7 +11,7 @@ static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\s
 static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 static uint32_t rd32(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}
 /* 2.2.9.22: every log line in appDiscPrintCharInfo/appDiscPrintDescInfo moved down by one
- * (stock 0x548cb6..0x5492ca vs 2.2.8.4 0x53790e..0x537f22). */
+ * (2.2.9.22 0x548cb6..0x5492ca vs 2.2.8.4 0x53790e..0x537f22). */
 #define PL(line) G2_FW_SINCE(2, 2, 9, 22, (line) + 1u, (line))
 static void simple(uint32_t line,const char *fn,const char *plain,const char *short_text){
     if((audio_log_flags()&2u)!=0u)audio_log_extended(4,module,source,fn,line,plain);
