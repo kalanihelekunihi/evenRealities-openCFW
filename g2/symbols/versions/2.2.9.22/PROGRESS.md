@@ -1188,3 +1188,21 @@ Still unwired before the sim (do not tag):
   DISCONNECT_EVT unpair 8 / by-local 9, CONNECT_CANCEL 10, handler init 11, dominant hand 12/13, unpair cleanup 14/15.
   Code 16 (retarget-close, 0x4b032c) has no C caller yet. Link checked: r1 values at the call sites, #282/#312, storm call.
 - Bar (bz): ident-bz SAME 22; sim bz DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+### 2026-12-04 16:19 CST — L1a compress-log flush helpers (build ca)
+- compress_log_core.c (922 only), checked function by function against dlit 922: cells for the flush pipeline
+  (request/synced/urgent seq 0x200765f4/f8/fc, last flush tick 0x20076600, failed seq 0x20076604, synced semaphore
+  0x20076608, one-shot timer 0x2007660c, owner/tail-log task 0x20076610/14, periodic tick 0x20076618, pending/fail
+  count/latched 0x2007733a/3b/3c); ring_distance 0x43c9a8, consume 0x43c9b6, peek 0x43ca02, peek_any 0x43cac2,
+  timer kick 0x43d20c, timer callback 0x43d228, request 0x43d23a, kick 0x43d2ca, urgent kick 0x43d2d4,
+  wait 0x43d2de, flush-and-wait 0x43d360. Not wired yet, so the linker drops the functions (the cells remain in .bss).
+- Bar (ca): ident-ca SAME 22; sim ca DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- L1b (wiring) scope, all 922-gated: init 0x43c7cc (log mutex + consumer mutex 0x200765f0, binary semaphore,
+  timer with callback 0x43d228; failures trap), drain 0x43d0f6/drain_owned 0x43d1da, commit 0x43d370 (latch log
+  "[CLOG] flush tail write failed, latched: target=%u flushed=%u", compact 0x04800000), step 0x43d45c,
+  svc sync 0x43d534 (consumer mutex, line 1056 "synced %u bytes"), force sync 0x43d63e (returns 0/1/2; lines
+  1079/1083/1088), compress_log_sync_to_files 0x4439e4 returning bytes written, ring write returns 1 when written and
+  wakes the log task only when both 0x444ff8 and 0x44ac94 are 0 (8.4 woke when either was 0), encoder returns
+  bit0 written | bit1 (category < 2 && flags & 1), compressed_log_output = 0x43cff4 (drop logs from the draining task
+  0x20076610; kick normal when result == 3 and the caller is not 0x20076614), urgent entry 0x43d090 (kick urgent when
+  written), elog thread 0x44b3aa (clear each flag before its handler; KV-write runs a pending sync first; line 1058).

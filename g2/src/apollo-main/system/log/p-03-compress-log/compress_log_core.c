@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include "../../../include/g2_fw_version.h"
 
 typedef struct {
     uint32_t base;     /* +0x0 ring storage address */
@@ -245,3 +246,186 @@ void svc_compress_log_force_sync_to_files(void)
         (void)compress_log_output(0x0cc00000u, force_done_short, force_done_short,
                                   (uint32_t)blocks, remaining, total);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22 compress-log flush pipeline (L1a: ring peek/consume and flush requests) ----
+ * 2.2.9.22 splits reading from consuming: the consumer copies blocks out (peek), writes them
+ * to flash, and only then advances `read` by the bytes actually written. Producers ask for a
+ * flush by sequence number (request 0x43d23a): urgent requests run at once, normal ones at
+ * most every 5000 ms (re-armed by a one-shot timer); the consumer publishes the last synced
+ * sequence and gives a binary semaphore that waiters (0x43d2de) block on. */
+extern void compress_log_flush_event_set(void);                                    /* 0x44b4b4 */
+extern void *xTaskGetCurrentTaskHandle(void);                                     /* 0x44cb58 */
+extern int32_t osTimerStart(void *timer, uint32_t ticks);                         /* 0x442c4c */
+extern int32_t xQueueSemaphoreTake(void *queue, uint32_t ticks);                  /* 0x442388 */
+
+#define CLOG_FLUSH_MIN_INTERVAL_MS 5000u
+
+volatile uint32_t g2_clog_request_seq;      /* RAM 0x200765f4 last requested flush */
+volatile uint32_t g2_clog_synced_seq;       /* RAM 0x200765f8 last flush the consumer finished */
+volatile uint32_t g2_clog_urgent_seq;       /* RAM 0x200765fc last urgent request */
+volatile uint32_t g2_clog_last_flush_tick;  /* RAM 0x20076600 (0 = never; a real 0 is stored as 1) */
+volatile uint32_t g2_clog_failed_seq;       /* RAM 0x20076604 target when the tail write latched */
+void *g2_clog_synced_sem;                   /* RAM 0x20076608 binary semaphore */
+void *g2_clog_flush_timer;                  /* RAM 0x2007660c one-shot re-arm timer */
+void *volatile g2_clog_owner_task;          /* RAM 0x20076610 task draining (its logs are dropped) */
+void *volatile g2_clog_tail_log_task;       /* RAM 0x20076614 task logging the latch */
+volatile uint32_t g2_clog_last_periodic_tick; /* RAM 0x20076618 */
+volatile uint8_t g2_clog_flush_pending;     /* RAM 0x2007733a */
+volatile uint8_t g2_clog_fail_count;        /* RAM 0x2007733b (saturates at 3) */
+volatile uint8_t g2_clog_fail_latched;      /* RAM 0x2007733c */
+
+/* 0x43C9A8: bytes queued from `read` to `write` in a ring of `capacity`. */
+uint32_t compress_log_ring_distance_43c9a8(uint32_t read, uint32_t write, uint32_t capacity)
+{
+    if (write >= read)
+        return write - read;
+    return capacity - read + write;
+}
+
+/* 0x43C9B6: advance `read` by len after the bytes reached flash. */
+uint8_t compress_log_ring_consume_43c9b6(uint16_t len)
+{
+    if (audio_log_lock_state == NULL)
+        return 0u;
+    if (audio_log_lock(audio_log_lock_state, CLOG_LOCK_TIMEOUT) != 1)
+        return 0u;
+    g2_compress_log_ring_t *r = ring();
+    uint32_t read = r->read;
+    uint32_t until_end = r->capacity - read;
+    r->read = ((uint32_t)len >= until_end) ? (uint32_t)len - until_end : read + len;
+    audio_log_unlock(audio_log_lock_state);
+    return 1u;
+}
+
+/* 0x43CA02: thread-mode copy of len queued bytes without consuming them. */
+uint8_t compress_log_ring_peek_43ca02(uint8_t *dst, uint16_t len)
+{
+    g2_compress_log_ring_t *r = ring();
+    uint32_t base = r->base;
+    uint32_t capacity = r->capacity;
+    if (current_ipsr() != 0u || audio_log_lock_state == NULL)
+        return 0u;
+    if (audio_log_lock(audio_log_lock_state, CLOG_LOCK_TIMEOUT) != 1)
+        return 0u;
+    uint32_t read = r->read;
+    uint32_t write = r->write;
+    if (capacity < read || capacity < write ||
+        compress_log_ring_distance_43c9a8(read, write, capacity) < (uint32_t)len) {
+        audio_log_unlock(audio_log_lock_state);
+        return 0u;
+    }
+    (void)ring_copy_out(dst, base, capacity, read, len);
+    audio_log_unlock(audio_log_lock_state);
+    return 1u;
+}
+
+/* 0x43CAC2: copy without consuming from thread or exception context (critical section or
+ * BASEPRI mask); the 2.2.9.22 _log_get_all_buffer body. */
+uint8_t compress_log_ring_peek_any_43cac2(uint8_t *dst, uint16_t len)
+{
+    g2_compress_log_ring_t *r = ring();
+    uint32_t base = r->base;
+    uint32_t capacity = r->capacity;
+    uint32_t read = r->read;
+    uint32_t write = r->write;
+    uint32_t mask = 0u;
+    if (capacity < read || capacity < write)
+        return 0u;
+    if (compress_log_ring_distance_43c9a8(read, write, capacity) < (uint32_t)len)
+        return 0u;
+    if (current_ipsr() != 0u)
+        mask = ulSetInterruptMask();
+    else
+        stock_enter_critical();
+    (void)ring_copy_out(dst, base, capacity, read, len);
+    if (current_ipsr() != 0u)
+        vClearInterruptMask(mask);
+    else
+        stock_exit_critical();
+    return 1u;
+}
+
+/* 0x43D20C: (re)arm the one-shot flush timer; without a timer, or if it cannot start, flush now. */
+void compress_log_flush_timer_kick_43d20c(uint32_t delay_ms)
+{
+    if (g2_clog_flush_timer != NULL && osTimerStart(g2_clog_flush_timer, delay_ms) == 0)
+        return;
+    compress_log_flush_event_set();
+}
+
+/* 0x43D228: flush timer callback. */
+void compress_log_flush_timer_cb_43d228(void *argument)
+{
+    (void)argument;
+    if (g2_clog_flush_pending != 0u)
+        compress_log_flush_event_set();
+}
+
+/* 0x43D23A: request a flush; returns its sequence number (0 before the log mutex exists). */
+uint32_t compress_log_flush_request_43d23a(uint8_t urgent)
+{
+    if (audio_log_lock_state == NULL)
+        return 0u;
+    uint32_t now = osKernelGetTickCount();
+    uint8_t run_now;
+    stock_enter_critical();
+    uint32_t seq = ++g2_clog_request_seq;
+    if (urgent != 0u) {
+        g2_clog_urgent_seq = seq;
+        run_now = 1u;
+    } else {
+        run_now = (g2_clog_last_flush_tick == 0u ||
+                   now - g2_clog_last_flush_tick >= CLOG_FLUSH_MIN_INTERVAL_MS) ? 1u : 0u;
+        if (run_now == 0u)
+            g2_clog_flush_pending = 1u;
+    }
+    stock_exit_critical();
+    if (run_now != 0u) {
+        compress_log_flush_event_set();
+    } else {
+        uint32_t since = now - g2_clog_last_flush_tick;
+        compress_log_flush_timer_kick_43d20c(since < CLOG_FLUSH_MIN_INTERVAL_MS ?
+                                             CLOG_FLUSH_MIN_INTERVAL_MS - since : 1u);
+    }
+    return seq;
+}
+
+/* 0x43D2CA / 0x43D2D4: normal and urgent flush kicks. */
+uint32_t compress_log_flush_kick_43d2ca(void)
+{
+    return compress_log_flush_request_43d23a(0u);
+}
+
+uint32_t compress_log_flush_kick_urgent_43d2d4(void)
+{
+    return compress_log_flush_request_43d23a(1u);
+}
+
+/* 0x43D2DE: wait until flush `seq` is synced, polling the semaphore in slices of at most 5 ms. */
+uint8_t compress_log_flush_wait_43d2de(uint32_t seq, uint32_t timeout_ms)
+{
+    if (seq == 0u || g2_clog_synced_sem == NULL)
+        return 0u;
+    if (current_ipsr() != 0u)
+        return 0u;
+    uint32_t start = osKernelGetTickCount();
+    while (g2_clog_synced_seq < seq) {
+        uint32_t elapsed = osKernelGetTickCount() - start;
+        if (elapsed >= timeout_ms)
+            return 0u;
+        uint32_t slice = timeout_ms - elapsed;
+        if (slice >= 6u)
+            slice = 5u;
+        (void)xQueueSemaphoreTake(g2_clog_synced_sem, slice * 1000u / 1000u);
+    }
+    return 1u;
+}
+
+/* 0x43D360: urgent flush and wait. */
+uint8_t compress_log_flush_and_wait_43d360(uint32_t timeout_ms)
+{
+    uint32_t seq = compress_log_flush_kick_urgent_43d2d4();
+    return compress_log_flush_wait_43d2de(seq, timeout_ms);
+}
+#endif
