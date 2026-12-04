@@ -35,7 +35,7 @@ void SVC_Settings_SaveSettingConfigToKVCheck(void) {
     uint16_t old=(uint16_t)previous[24]|((uint16_t)previous[25]<<8);
     if(old!=crc) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,341u,message);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 343u, 341u),message);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,short_message,short_message);
         audio_settings_signal_save();

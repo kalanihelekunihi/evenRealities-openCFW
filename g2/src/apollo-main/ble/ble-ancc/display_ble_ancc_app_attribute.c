@@ -32,7 +32,7 @@ void audio_ble_ancc_get_app_attribute_4bebc4(uint32_t handle_list,const char *ap
         static const char msg[]="ANCS app identifier missing terminator";
         static const char msg_short[]="[ble.ancc]ANCS app identifier missing terminator";
         if(audio_log_level()&2u)
-            audio_log_extended(2u,module,path,"_ancsGetAppAttribute",322u,msg);
+            audio_log_extended(2u,module,path,"_ancsGetAppAttribute",G2_FW_SINCE(2, 2, 9, 22, 326u, 322u),msg);
         if((audio_log_level()&1u)||(audio_log_level()&4u))
             (void)compressed_log_output(0x08000000u,msg_short,msg_short);
         return;

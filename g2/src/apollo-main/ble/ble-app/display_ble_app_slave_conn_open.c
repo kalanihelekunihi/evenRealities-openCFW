@@ -26,7 +26,7 @@ void appSlaveConnOpen(void *message)
                            ((uint32_t)connection-1u)*APP_CONN_CB_STRIDE;
     audio_ble_profile_connection_context[0x54u]=(uint8_t)connection;
     if (audio_log_flags()&2u)
-        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x12au, 0x129u),format,audio_ble_dm_conn_cell);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0x177u, G2_FW_SINCE(2, 2, 7, 14, 0x12au, 0x129u)),format,audio_ble_dm_conn_cell);
     if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,compact,compact,audio_ble_dm_conn_cell);
 }

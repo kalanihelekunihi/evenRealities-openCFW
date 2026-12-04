@@ -183,7 +183,7 @@ uint32_t audio_uart_registry_callback_4e2c40(uint32_t event, const uint8_t *data
                                              void *parent) {
     if (event == UI_EVENT_TYPE_INIT) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, page_tag, page_file, ui_event_fn, 0x353u, init_msg);
+            audio_log_extended(4u, page_tag, page_file, ui_event_fn, G2_FW_SINCE(2, 2, 9, 22, 0x360u, 0x353u), init_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, init_short, init_short);
         audio_even_ai_prepare_4e1f7c();
@@ -204,7 +204,7 @@ uint32_t audio_uart_registry_callback_4e2c40(uint32_t event, const uint8_t *data
             service_even_ai_fn_004982d4(3u);
         (void)audio_terminal_reset_mode_notice_54f50e(AUDM_APP_EVEN_AI);
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, page_tag, page_file, ui_event_fn, 0x376u, exit_msg);
+            audio_log_extended(3u, page_tag, page_file, ui_event_fn, G2_FW_SINCE(2, 2, 9, 22, 0x383u, 0x376u), exit_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x0c000000u, exit_short, exit_short);
         audio_even_ai_state_lock_4e1fa6();

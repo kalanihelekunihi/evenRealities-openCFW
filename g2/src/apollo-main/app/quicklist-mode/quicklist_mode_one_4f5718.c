@@ -38,7 +38,7 @@ uint32_t audio_quicklist_mode_one_4f5718(uint32_t direction) {
     if (g2_quicklist_completed_201303cc.count != 0u)
         (void)audio_quicklist_aux_update_4f6328();
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, 681u, message, (uint32_t)count);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 683u, 681u), message, (uint32_t)count);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, compact, compact, (uint32_t)count);
     return 0u;

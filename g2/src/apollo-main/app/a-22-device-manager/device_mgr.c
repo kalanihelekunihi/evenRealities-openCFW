@@ -279,7 +279,7 @@ void device_mgr_fn_004c6510(const g2_dev_msg_t *msg)
         }
     }
     if (i == DEV_MSG_ROUTES) {
-        LOG_EXT(1u, fn_processer, G2_FW_SINCE(2, 2, 7, 14, 0xfeu, 0xf8u), bad_msg, id);
+        LOG_EXT(1u, fn_processer, G2_FW_SINCE(2, 2, 9, 22, 0x119u, G2_FW_SINCE(2, 2, 7, 14, 0xfeu, 0xf8u)), bad_msg, id);
         if (LOG_ON())
             (void)compress_log_output(0x04400000u, bad_msg_short, bad_msg_short, id);
     }
@@ -335,7 +335,7 @@ void device_mgr_fn_004c6638(const g2_dev_msg_t *msg)
 void device_mgr_fn_004c66f0(const g2_dev_msg_t *msg)
 {
     if (msg == NULL || msg->length < 2u) {
-        LOG_EXT(2u, fn_ring_bat, G2_FW_SINCE(2, 2, 7, 14, 0x159u, 0x151u), ring_bat_bad);
+        LOG_EXT(2u, fn_ring_bat, G2_FW_SINCE(2, 2, 9, 22, 0x174u, G2_FW_SINCE(2, 2, 7, 14, 0x159u, 0x151u)), ring_bat_bad);
         if (LOG_ON())
             (void)compress_log_output(0x08000000u, ring_bat_bad_short, ring_bat_bad_short);
         return;
@@ -463,7 +463,7 @@ void device_mgr_fn_004c691c(void)
     elapsed = xTaskGetTickCount() / 1000u - g2_dev_box_ota_start_s;
     if (elapsed < 181u)
         return;
-    LOG_EXT(1u, fn_box_ota, G2_FW_SINCE(2, 2, 7, 14, 0x1e1u, 0x1b8u), box_ota_timeout);
+    LOG_EXT(1u, fn_box_ota, G2_FW_SINCE(2, 2, 9, 22, 0x253u, G2_FW_SINCE(2, 2, 7, 14, 0x1e1u, 0x1b8u)), box_ota_timeout);
     if (LOG_ON())
         (void)compress_log_output(0x04000000u, box_ota_timeout_short, box_ota_timeout_short);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

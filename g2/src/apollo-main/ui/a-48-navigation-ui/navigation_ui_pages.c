@@ -358,7 +358,7 @@ int32_t navigation_ui_create_calibrate_compass_page_546620(void)
     int32_t x;
     int32_t y;
 
-    NAV_LOG(4, s_calib_fn, 0x31c, 0x10000000u, s_calib_msg, s_calib_msg_s);
+    NAV_LOG(4, s_calib_fn, G2_FW_SINCE(2, 2, 9, 22, 0x357u, 0x31c), 0x10000000u, s_calib_msg, s_calib_msg_s);
     if (g2_navigation_page_root_20074718 != NULL)
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
 
@@ -386,7 +386,7 @@ int32_t navigation_ui_create_calibrate_compass_page_546620(void)
     (void)audio_queue_copy_bytes(config.bg_color, &color, 3u);
     g2_nav_calibrate_anim_20074750 = generic_animation_create_463c68(g2_navigation_calibrate_page_20074800, &config);
     if (g2_nav_calibrate_anim_20074750 == NULL) {
-        NAV_LOG(1, s_calib_fn, 0x362, 0x4000000u, s_calib_anim_fail, s_calib_anim_fail_s);
+        NAV_LOG(1, s_calib_fn, G2_FW_SINCE(2, 2, 9, 22, 0x39du, 0x362), 0x4000000u, s_calib_anim_fail, s_calib_anim_fail_s);
     } else {
         audio_uart_page_43f09a(g2_nav_calibrate_anim_20074750->image, 0x110, 0x6d);
         generic_animation_start_463ea6(g2_nav_calibrate_anim_20074750);
@@ -669,7 +669,7 @@ void navigation_ui_create_break_exit_page_5476e4(void)
 {
     void *label;
 
-    NAV_LOG(4, s_break_fn, 0x4fb, 0x10000000u, s_break_msg, s_break_msg_s);
+    NAV_LOG(4, s_break_fn, G2_FW_SINCE(2, 2, 9, 22, 0x54cu, 0x4fb), 0x10000000u, s_break_msg, s_break_msg_s);
     label = status_label();
     audio_uart_page_49942e(label, localized(key_timeout));
     label_font_white(label);
@@ -679,7 +679,7 @@ void navigation_ui_create_none_location_list_page_5477ac(void)
 {
     void *label;
 
-    NAV_LOG(4, s_none_fn, 0x507, 0x10000000u, s_none_msg, s_none_msg_s);
+    NAV_LOG(4, s_none_fn, G2_FW_SINCE(2, 2, 9, 22, 0x558u, 0x507), 0x10000000u, s_none_msg, s_none_msg_s);
     if (g2_navigation_page_root_20074718 != NULL)
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
     label = audio_uart_page_499416(g2_navigation_page_root_20074718);
@@ -724,7 +724,7 @@ void navigation_ui_completed_exit_page_5479c8(void)
 {
     void *label;
 
-    NAV_LOG(4, s_completed_fn, 0x536, 0x10000000u, s_completed_msg, s_completed_msg_s);
+    NAV_LOG(4, s_completed_fn, G2_FW_SINCE(2, 2, 9, 22, 0x58au, 0x536), 0x10000000u, s_completed_msg, s_completed_msg_s);
     label = status_label();
     audio_uart_page_49942e(label, localized(key_complete));
     label_font_white(label);

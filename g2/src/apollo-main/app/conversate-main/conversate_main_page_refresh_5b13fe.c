@@ -41,7 +41,7 @@ void audio_conversate_ui_main_page_refresh_5b13fe(void) {
     volatile uint8_t *const ui = ui_state();
     uint32_t count = audio_conversate_ui_list_count_5b0c18();
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0x18bu,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x18du, 0x18bu),
                            count_message, count);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10400000u, count_compact, count_compact, count);
@@ -49,7 +49,7 @@ void audio_conversate_ui_main_page_refresh_5b13fe(void) {
     if (list == 0u || audio_terminal_ui_object_valid_43e2ea(list) == 0u) return;
     if (ui[0x96u] != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module, path, function, 0x192u, skip_message);
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x194u, 0x192u), skip_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x10000000u, skip_compact, skip_compact);
         return;

@@ -25,17 +25,17 @@ uint32_t audio_conversate_action_5b4e98(void *context, const void *arg1,
     (void)arg2;
     if (!arg1) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 237u, null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 259u, 237u), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return UINT32_MAX;
     }
     const uint8_t error = ((const uint8_t *)arg1)[0x90];
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 241u, close_message, error);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 263u, 241u), close_message, error);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c400000u, close_short, close_short, error);
-    audio_uart_buffer_zero(context, 6u, 0u);
+    audio_uart_buffer_zero(context, G2_FW_SINCE(2, 2, 9, 22, 16u, 6u), 0u);
     if (audio_uart_device_role_get() == 1u)
         audio_uart_ring_wear_persist_48eb32(0x40102u, 2u, wear_descriptor);
     audio_conversate_report_5b02e4(20u, error);

@@ -90,29 +90,29 @@ void navigation_show_container_B_with_animation_547ad2(void)
 
     if (g2_nav_animation_running_20074fec != 0u || g2_navigation_container_a_200747c0 == NULL ||
         g2_navigation_container_b_200747c4 == NULL) {
-        NAV_LOG(2, s_show_fn, 0x54b, 0x8000000u, s_busy, s_busy_s);
-        NAV_LOG(2, s_show_fn, 0x54d, 0x8c00000u, s_busy_state, s_busy_state_s,
+        NAV_LOG(2, s_show_fn, G2_FW_SINCE(2, 2, 9, 22, 0x59fu, 0x54b), 0x8000000u, s_busy, s_busy_s);
+        NAV_LOG(2, s_show_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5a1u, 0x54d), 0x8c00000u, s_busy_state, s_busy_state_s,
                 (uint32_t)g2_nav_animation_running_20074fec, g2_navigation_container_a_200747c0,
                 g2_navigation_container_b_200747c4);
         return;
     }
-    NAV_LOG(4, s_show_fn, 0x552, 0x10000000u, s_show_start, s_show_start_s);
+    NAV_LOG(4, s_show_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5a6u, 0x552), 0x10000000u, s_show_start, s_show_start_s);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4, nav_tag, nav_file, s_show_fn, 0x553, s_a_visible, visible(a));
+        audio_log_extended(4, nav_tag, nav_file, s_show_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5a7u, 0x553), s_a_visible, visible(a));
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, s_a_visible_s, s_a_visible_s, visible(a));
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4, nav_tag, nav_file, s_show_fn, 0x554, s_b_visible, visible(b));
+        audio_log_extended(4, nav_tag, nav_file, s_show_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5a8u, 0x554), s_b_visible, visible(b));
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, s_b_visible_s, s_b_visible_s, visible(b));
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4, nav_tag, nav_file, s_show_fn, 0x555, s_a_opa,
+        audio_log_extended(4, nav_tag, nav_file, s_show_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5a9u, 0x555), s_a_opa,
                            (uint32_t)lv_obj_get_style_opa_545588(a, LV_PART_MAIN));
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, s_a_opa_s, s_a_opa_s,
                                   (uint32_t)lv_obj_get_style_opa_545588(a, LV_PART_MAIN));
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4, nav_tag, nav_file, s_show_fn, 0x556, s_b_opa,
+        audio_log_extended(4, nav_tag, nav_file, s_show_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5aau, 0x556), s_b_opa,
                            (uint32_t)lv_obj_get_style_opa_545588(b, LV_PART_MAIN));
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, s_b_opa_s, s_b_opa_s,
@@ -128,11 +128,11 @@ void navigation_hide_container_B_with_animation_547dcc(void)
 {
     if (g2_nav_animation_running_20074fec != 0u || g2_navigation_container_a_200747c0 == NULL ||
         g2_navigation_container_b_200747c4 == NULL) {
-        NAV_LOG(2, s_hide_fn, 0x56d, 0x8000000u, s_busy, s_busy_s);
+        NAV_LOG(2, s_hide_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5c1u, 0x56d), 0x8000000u, s_busy, s_busy_s);
         return;
     }
     g2_nav_animation_running_20074fec = 1u;
-    NAV_LOG(4, s_hide_fn, 0x572, 0x10000000u, s_hide_start, s_hide_start_s);
+    NAV_LOG(4, s_hide_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5c6u, 0x572), 0x10000000u, s_hide_start, s_hide_start_s);
     start_fade(g2_navigation_container_b_200747c4, LV_OPA_COVER, LV_OPA_TRANSP,
                navigation_container_B_fade_out_complete_cb_548484);
 }
@@ -142,14 +142,14 @@ void navigation_container_A_fade_out_complete_cb_547ec8(void *anim)
     void *b = g2_navigation_container_b_200747c4;
 
     (void)anim;
-    NAV_LOG(4, s_a_out_fn, 0x582, 0x10000000u, s_a_out, s_a_out_s);
+    NAV_LOG(4, s_a_out_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5d6u, 0x582), 0x10000000u, s_a_out, s_a_out_s);
     audio_uart_page_43dfa4(b, LV_OBJ_FLAG_HIDDEN);
     audio_uart_display_audio_reset_441488(b, LV_OPA_TRANSP, LV_PART_MAIN);
     audio_uart_page_43ded4(g2_navigation_container_a_200747c0, LV_OBJ_FLAG_HIDDEN);
     audio_uart_page_invalidate_440656(g2_navigation_container_a_200747c0);
     audio_uart_page_invalidate_440656(b);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4, nav_tag, nav_file, s_a_out_fn, 0x58e, s_b_before,
+        audio_log_extended(4, nav_tag, nav_file, s_a_out_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5e2u, 0x58e), s_b_before,
                            (uint32_t)lv_obj_get_style_opa_545588(b, LV_PART_MAIN));
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, s_b_before_s, s_b_before_s,
@@ -208,6 +208,6 @@ void navigation_container_B_fade_in_complete_cb_548014(void *anim)
 void navigation_container_A_fade_in_complete_cb_5482c4(void *anim)
 {
     (void)anim;
-    NAV_LOG(4, s_a_in_fn, 0x5ba, 0x10000000u, s_a_in, s_a_in_s);
-    replay_queued_event(s_a_in_fn, 0x5be, 0x5c4, 0x5c7, 0x5cb);
+    NAV_LOG(4, s_a_in_fn, G2_FW_SINCE(2, 2, 9, 22, 0x60eu, 0x5ba), 0x10000000u, s_a_in, s_a_in_s);
+    replay_queued_event(s_a_in_fn, G2_FW_SINCE(2, 2, 9, 22, 0x612u, 0x5be), G2_FW_SINCE(2, 2, 9, 22, 0x618u, 0x5c4), G2_FW_SINCE(2, 2, 9, 22, 0x61bu, 0x5c7), G2_FW_SINCE(2, 2, 9, 22, 0x61fu, 0x5cb));
 }

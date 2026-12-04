@@ -76,7 +76,7 @@ uint32_t SVC_Settings_SaveSettingConfigToKV(void)
         return 0u;
     (void)SVC_KvdbWriteSetting(audio_settings_config_live);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, save_fn, 0x163u, save_msg);
+        audio_log_extended(3u, module_tag, source_file, save_fn, G2_FW_SINCE(2, 2, 9, 22, 0x165u, 0x163u), save_msg);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c000000u, save_short, save_short);
     SVC_Settings_DumpSettingConfig();
@@ -91,7 +91,7 @@ uint32_t SVC_Settings_SaveAlsScaleToKV(void)
     (void)SVC_KvdbWriteAlsScale(live + 0x20);
     live[0x2c] = 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, als_fn, 0x170u, als_msg,
+        audio_log_extended(3u, module_tag, source_file, als_fn, G2_FW_SINCE(2, 2, 9, 22, 0x172u, 0x170u), als_msg,
                            *(const int32_t *)(const void *)(live + 0x24));
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, als_short, als_short,

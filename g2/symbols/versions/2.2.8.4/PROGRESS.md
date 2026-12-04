@@ -71,3 +71,9 @@ Tracker: `python3 build/vdiff/2.2.8.4/track3.py [-v]` (guard `G2_FW_AT_LEAST(2,2
 - Untestable/not ported: lv_i18n tables (no C); lwrb-init log line in ui_display_thread_startup
   (const_derived.tsv); g2c_nema_vg_path.c keeps the `_git` path (file off limits).
 - Bar met -> tag v2.2.8.4.
+
+## 2026-12-04 03:55 CST correction (after the v2.2.8.4 tag)
+- Entries above say "lv_i18n has no C in this tree". Wrong: display_context_registry.c,
+  page_locale_lookup_460050.c and display_locale_data_20001588.c hold it (2.2.6.10 layout). The
+  2.2.8.4 Korean record/tables are NOT ported; see README. ko_plural_fn is 0x460396 (named.tsv
+  fixed; it said 0x46039e, which is zh-HK's). The tag was not moved.

@@ -45,21 +45,21 @@ void audio_terminal_apply_session_id_changed(uint32_t session,uint8_t reset_ring
         if(audio_terminal_ui_mode==11u) {
             (void)audio_terminal_request_display(28u,0x40000000u);
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(3u,module,path,function,153u,update);
+                audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 159u, 153u),update);
             if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x0c000000u,update_short,update_short);
         } else {
             uint16_t index=audio_td_current_session_index();
             (void)audio_terminal_request_display(27u,index);
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(3u,module,path,function,156u,show);
+                audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 162u, 156u),show);
             if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x0c000000u,show_short,show_short);
         }
     } else {
         (void)audio_terminal_request_display(35u,session);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,162u,changed,
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 168u, 162u),changed,
                                session,status,audio_terminal_session_status_name(status));
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0cc00000u,changed_short,changed_short,

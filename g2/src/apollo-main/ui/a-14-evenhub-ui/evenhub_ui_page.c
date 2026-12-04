@@ -290,12 +290,12 @@ void *evenhub_ui_create_root_container_494834(void *parent)
     void *obj;
 
     if (parent == NULL) {
-        EH_LOG(1, root_fn, 0x2ec, 0x4000000u, root_null, root_null_s);
+        EH_LOG(1, root_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2f1u, 0x2ec), 0x4000000u, root_null, root_null_s);
         return NULL;
     }
     obj = audio_uart_page_43de82(parent);
     if (obj == NULL) {
-        EH_LOG(1, root_fn, 0x2f1, 0x4000000u, root_fail, root_fail_s);
+        EH_LOG(1, root_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2f6u, 0x2f1), 0x4000000u, root_fail, root_fail_s);
         return NULL;
     }
     audio_uart_page_43dfa4(obj, LV_OBJ_FLAG_SCROLLABLE);
@@ -650,7 +650,7 @@ void evenhub_ui_create_timeout_exit_page_496430(void *parent)
 {
     void *label;
 
-    EH_LOG(4, tmo_fn, 0x5b9, 0x10000000u, tmo_msg, tmo_msg_s);
+    EH_LOG(4, tmo_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5cdu, 0x5b9), 0x10000000u, tmo_msg, tmo_msg_s);
     label = audio_uart_page_499416(parent);
     audio_uart_page_43f506(label, LV_SIZE_CONTENT);
     audio_uart_page_43f568(label, LV_SIZE_CONTENT);

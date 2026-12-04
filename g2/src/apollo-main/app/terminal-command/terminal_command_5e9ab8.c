@@ -16,7 +16,7 @@ uint32_t audio_terminal_command_5e9ab8(const void *payload,uint32_t length) {
     (void)payload;
     (void)length;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,649u,message);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 659u, 649u),message);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c000000u,short_message,short_message);
     return 0;

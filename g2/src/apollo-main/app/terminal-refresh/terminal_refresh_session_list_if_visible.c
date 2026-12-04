@@ -19,7 +19,7 @@ uint8_t audio_terminal_refresh_session_list_if_visible(void) {
     if(audio_terminal_ui_mode!=11u) return 0u;
     if(audio_terminal_selector_loading!=0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,55u,loading);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 61u, 55u),loading);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08000000u,loading_short,loading_short);
         return 0u;

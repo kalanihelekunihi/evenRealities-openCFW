@@ -898,7 +898,7 @@ int32_t teleprompt_ui_action_file_select_556010(uint8_t state, uint32_t arg)
 
     if (list == 0 || list->count == 0u) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_file_select, G2_FW_SINCE(2, 2, 7, 14, 0x48au, 0x5d0u), m_list_empty);
+            audio_log_extended(1u, module_tag, source_file, fn_file_select, G2_FW_SINCE(2, 2, 9, 22, 0x572u, G2_FW_SINCE(2, 2, 7, 14, 0x48au, 0x5d0u)), m_list_empty);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, s_list_empty, s_list_empty);
         return -1;
@@ -1589,7 +1589,7 @@ void teleprompt_ui_height_anim_exec_cb_557104(void *obj, int32_t height)
         return;
     }
     if (log_extended_on())
-        audio_log_extended(2u, module_tag, source_file, fn_height_anim, G2_FW_SINCE(2, 2, 7, 14, 0x663u, 0x853u), m_anim_invalid);
+        audio_log_extended(2u, module_tag, source_file, fn_height_anim, G2_FW_SINCE(2, 2, 9, 22, 0x82bu, G2_FW_SINCE(2, 2, 7, 14, 0x663u, 0x853u)), m_anim_invalid);
     if (log_compressed_on())
         (void)compress_log_output(0x08000000u, s_anim_invalid, s_anim_invalid);
 }

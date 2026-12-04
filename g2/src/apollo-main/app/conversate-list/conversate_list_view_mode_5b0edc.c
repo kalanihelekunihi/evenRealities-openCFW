@@ -58,7 +58,7 @@ void audio_conversate_ui_list_view_mode_set_5b0edc(
     const uint8_t next = (uint8_t)mode;
     if (next >= 3u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 0x100u, invalid, next);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x102u, 0x100u), invalid, next);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x08400000u,
                                         invalid_compact, invalid_compact, next);
@@ -84,7 +84,7 @@ void audio_conversate_ui_list_view_mode_set_5b0edc(
     state[0x97u] = next;
     const char *const why = reason != 0 ? reason : default_reason;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 0x11bu, success, next, why);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x11du, 0x11bu), success, next, why);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x0c800000u,
                                     success_compact, success_compact, next, why);

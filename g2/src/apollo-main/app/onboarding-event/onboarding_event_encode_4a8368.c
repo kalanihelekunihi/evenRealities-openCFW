@@ -46,7 +46,7 @@ uint32_t audio_onboarding_event_encode_4a8368(uint32_t unused, const void *messa
         const struct audio_fault_record fault = { 0u, 1u, path, function, 294u };
         audio_ring_pb_assert_509b48(&fault);
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, 0x128u, "POINTER NULL");
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x12au, 0x128u), "POINTER NULL");
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04000000u, "[pb.onboarding]POINTER NULL",
                                         "[pb.onboarding]POINTER NULL");
@@ -69,14 +69,14 @@ uint32_t audio_onboarding_event_encode_4a8368(uint32_t unused, const void *messa
                                             audio_onboarding_event_state_200f623c);
     const uint32_t written = (uint16_t)stream.bytes_written;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, 0x13cu, "txLen = %d", written);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x13eu, 0x13cu), "txLen = %d", written);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, "[pb.onboarding]txLen = %d",
                                     "[pb.onboarding]txLen = %d", written);
     if (encoded == 0u) {
         const char *error = stream.errmsg ? stream.errmsg : none;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, 0x140u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x142u, 0x140u),
                                "Encoding failed: %s\n", error);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04400000u,

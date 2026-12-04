@@ -339,7 +339,7 @@ int32_t Calendar_Page_Reflash_4ed9b6(const void *data)
 {
     (void)data;
     if (g2_calendar_widget_init_flag_20074b1c == 0u) {
-        CAL_LOG(2u, 0x08000000u, 0x104u, fn_reflash, reflash_uninit);
+        CAL_LOG(2u, 0x08000000u, G2_FW_SINCE(2, 2, 9, 22, 0x10cu, 0x104u), fn_reflash, reflash_uninit);
         return 0;
     }
 

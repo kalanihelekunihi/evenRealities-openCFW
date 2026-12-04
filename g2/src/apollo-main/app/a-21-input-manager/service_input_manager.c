@@ -159,13 +159,13 @@ void INPM_BothLongPressEventCheck_4c59aa(void)
     uint32_t now = osKernelGetTickCount();
     if (now - g2_inpm_left_press_tick < 1000u || now - g2_inpm_right_press_tick < 1000u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module_tag, source_file, check_fn, 0x71u, not_both);
+            audio_log_extended(2u, module_tag, source_file, check_fn, G2_FW_SINCE(2, 2, 9, 22, 0x73u, 0x71u), not_both);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x08000000u, not_both_short, not_both_short);
         return;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module_tag, source_file, check_fn, 0x76u, both);
+        audio_log_extended(2u, module_tag, source_file, check_fn, G2_FW_SINCE(2, 2, 9, 22, 0x78u, 0x76u), both);
     if (LOG_COMPACT_ON())
         (void)compress_log_output(0x08000000u, both_short, both_short);
     SilentMode_ToggleByLocalLongPress();
@@ -175,7 +175,7 @@ void INPM_BothLongPressEventProcess_4c5a58(uint16_t dev_type, uint32_t event_id,
 {
     if (onboarding_should_run() == 1u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module_tag, source_file, process_fn, 0x7fu, onboarding);
+            audio_log_extended(2u, module_tag, source_file, process_fn, G2_FW_SINCE(2, 2, 9, 22, 0x81u, 0x7fu), onboarding);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x08000000u, onboarding_short, onboarding_short);
         return;
@@ -200,7 +200,7 @@ void INPM_BothLongPressEventProcess_4c5a58(uint16_t dev_type, uint32_t event_id,
         return;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module_tag, source_file, process_fn, 0xabu, ticks,
+        audio_log_extended(4u, module_tag, source_file, process_fn, G2_FW_SINCE(2, 2, 9, 22, 0xadu, 0xabu), ticks,
                            g2_inpm_left_press_tick, g2_inpm_right_press_tick);
     if (LOG_COMPACT_ON())
         (void)compress_log_output(0x10800000u, ticks_short, ticks_short,
@@ -212,7 +212,7 @@ void INPM_BothLongPressEventProcess_4c5a58(uint16_t dev_type, uint32_t event_id,
     uint32_t interval = (uint32_t)iar_abs_509694(
         (int32_t)(g2_inpm_left_press_tick - g2_inpm_right_press_tick));
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module_tag, source_file, process_fn, 0xb4u, interval_text, interval);
+        audio_log_extended(4u, module_tag, source_file, process_fn, G2_FW_SINCE(2, 2, 9, 22, 0xb6u, 0xb4u), interval_text, interval);
     if (LOG_COMPACT_ON())
         (void)compress_log_output(0x10400000u, interval_short, interval_short, interval);
     if (interval >= 2001u) {
@@ -220,7 +220,7 @@ void INPM_BothLongPressEventProcess_4c5a58(uint16_t dev_type, uint32_t event_id,
         return;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module_tag, source_file, process_fn, 0xbau, start_check);
+        audio_log_extended(3u, module_tag, source_file, process_fn, G2_FW_SINCE(2, 2, 9, 22, 0xbcu, 0xbau), start_check);
     if (LOG_COMPACT_ON())
         (void)compress_log_output(0x0c000000u, start_check_short, start_check_short);
     fw_event_loop_push_delayed(INPM_BothLongPressEventCheck_4c59aa, 0u, 1000u);
@@ -269,7 +269,7 @@ void INPM_TouchTracepoint_4c5c6e(uint16_t dev_type, uint32_t event_id, uint32_t 
             record[1] = dev_type;
             audio_uart_ring_wear_persist_48eb32(0x30101u, 2u, record);
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(3u, module_tag, source_file, tracepoint_fn, 0xfau, tp_glasses,
+                audio_log_extended(3u, module_tag, source_file, tracepoint_fn, G2_FW_SINCE(2, 2, 9, 22, 0xfcu, 0xfau), tp_glasses,
                                    duration, (uint32_t)dev_type);
             if (LOG_COMPACT_ON())
                 (void)compress_log_output(0x0c800000u, tp_glasses_short, tp_glasses_short,

@@ -231,7 +231,7 @@ void thread_sync_4c95bc(void *thread, uint8_t index)
     (void)osThreadFlagsSet(thread, TM_FLAG_EXIT);
     flags = osEventFlagsWait(audio_uart_thread_manager_state.event_flags, mask, TM_FLAGS_WAIT_ALL, TM_SYNC_TIMEOUT);
     if ((mask & flags) != mask) {
-        LOG_EXT(1u, fn_sync, 0xb1u, sync_failed, flags, index);
+        LOG_EXT(1u, fn_sync, G2_FW_SINCE(2, 2, 9, 22, 0xb5u, 0xb1u), sync_failed, flags, index);
         if (LOG_ON())
             (void)compress_log_output(0x04800000u, sync_failed_short, sync_failed_short, flags, index);
     }
@@ -258,20 +258,20 @@ void thread_task_exit_4c9778(uint32_t flags)
 {
     uint32_t want;
     uint32_t got;
-    LOG_EXT(3u, fn_exit, 0xffu, exit_start);
+    LOG_EXT(3u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0x103u, 0xffu), exit_start);
     if (LOG_ON())
         (void)compress_log_output(0x0c000000u, exit_start_short, exit_start_short);
     want = audio_stop_fanout(flags);
     got = osEventFlagsWait(audio_uart_thread_manager_state.event_flags, want, TM_FLAGS_WAIT_ALL, TM_EXIT_TIMEOUT);
-    LOG_EXT(3u, fn_exit, 0x103u, exit_sync, got, want);
+    LOG_EXT(3u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0x107u, 0x103u), exit_sync, got, want);
     if (LOG_ON())
         (void)compress_log_output(0x0c800000u, exit_sync_short, exit_sync_short, got, want);
     if (got != want) {
-        LOG_EXT(1u, fn_exit, 0x106u, exit_failed, got, want);
+        LOG_EXT(1u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0x10au, 0x106u), exit_failed, got, want);
         if (LOG_ON())
             (void)compress_log_output(0x04800000u, exit_failed_short, exit_failed_short, got, want);
     }
-    LOG_EXT(3u, fn_exit, 0x109u, exit_end);
+    LOG_EXT(3u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0x10du, 0x109u), exit_end);
     if (LOG_ON())
         (void)compress_log_output(0x0c000000u, exit_end_short, exit_end_short);
 }

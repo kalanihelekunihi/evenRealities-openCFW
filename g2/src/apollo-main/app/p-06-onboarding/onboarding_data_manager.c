@@ -77,7 +77,7 @@ void OnboardingFlagSaveToFlash(void)
     if (g2_onboarding_flag_dirty != 1u)
         return;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, save_function, 0x5cu, save_message);
+        audio_log_extended(4u, module, path, save_function, G2_FW_SINCE(2, 2, 9, 22, 0x145u, 0x5cu), save_message);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10000000u, save_short, save_short);
     if (SVC_KvdbBlobWriteOnboardingConfig() == 0) {
@@ -85,7 +85,7 @@ void OnboardingFlagSaveToFlash(void)
         return;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(1u, module, path, save_function, 0x61u, save_failed);
+        audio_log_extended(1u, module, path, save_function, G2_FW_SINCE(2, 2, 9, 22, 0x14au, 0x61u), save_failed);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x04000000u, save_failed_short, save_failed_short);
 }
@@ -114,7 +114,7 @@ void RPC_OnboardingFlagReplyToPeer(uint8_t flag)
     (void)audio_uart_handshake_send(ONBOARDING_RPC_CHANNEL, packet, sizeof packet, 0u,
                                     ONBOARDING_RPC_TIMEOUT);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, reply_function, 0x8cu, reply_message,
+        audio_log_extended(4u, module, path, reply_function, G2_FW_SINCE(2, 2, 9, 22, 0x175u, 0x8cu), reply_message,
                            (uint32_t)flag);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, reply_short, reply_short, (uint32_t)flag);
@@ -130,7 +130,7 @@ void RPC_OnboardingProcessSyncToPeer(void)
     (void)audio_uart_handshake_send(ONBOARDING_RPC_CHANNEL, packet, sizeof packet, 0u,
                                     ONBOARDING_RPC_TIMEOUT);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, sync_function, 0x9au, sync_message,
+        audio_log_extended(4u, module, path, sync_function, G2_FW_SINCE(2, 2, 9, 22, 0x183u, 0x9au), sync_message,
                            (uint32_t)g2_onboarding_process.process_id,
                            (uint32_t)g2_onboarding_process.substep);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)

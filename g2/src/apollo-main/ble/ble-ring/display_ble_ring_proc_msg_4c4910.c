@@ -104,7 +104,7 @@ void audio_ble_ring_cccd_enable(uint32_t token)
         handle = state->service_handles[2];
     if (handle == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, enable_fn, G2_FW_SINCE(2, 2, 7, 14, 0x83u, 0x76u), skipped,
+            audio_log_extended(2u, module, path, enable_fn, G2_FW_SINCE(2, 2, 9, 22, 0x85u, G2_FW_SINCE(2, 2, 7, 14, 0x83u, 0x76u)), skipped,
                                connection, epoch, state->active,
                                state->initialized);
         if ((audio_log_flags() & 1u) != 0u ||
@@ -118,7 +118,7 @@ void audio_ble_ring_cccd_enable(uint32_t token)
     if (state->cccd_enabled != 0u || state->cccd_pending != 0u ||
         state->cccd_attempts >= RING_CCCD_MAX_ATTEMPTS) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, enable_fn, 0x8cu, skip_write, state->cccd_enabled,
+            audio_log_extended(4u, module, path, enable_fn, G2_FW_SINCE(2, 2, 9, 22, 0x8eu, 0x8cu), skip_write, state->cccd_enabled,
                                state->cccd_pending, state->cccd_attempts, (token >> 8) & 0xffu);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x11000000u, skip_write_short, skip_write_short,
@@ -130,7 +130,7 @@ void audio_ble_ring_cccd_enable(uint32_t token)
     }
 #endif
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, enable_fn, G2_FW_SINCE(2, 2, 7, 14, 0x92u, 0x7eu), enabling,
+        audio_log_extended(3u, module, path, enable_fn, G2_FW_SINCE(2, 2, 9, 22, 0x94u, G2_FW_SINCE(2, 2, 7, 14, 0x92u, 0x7eu)), enabling,
                            connection, handle, (token >> 8) & 0xffu);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x0cc00000u, enabling_short,

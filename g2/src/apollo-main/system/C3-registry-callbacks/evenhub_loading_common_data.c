@@ -31,7 +31,7 @@ uint32_t audio_uart_registry_callback_492f8c(uint32_t event, const uint8_t *data
     (void)data;
     (void)length;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, tag, file, data_fn, 0x8cu, data_type, event);
+        audio_log_extended(4u, tag, file, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x8eu, 0x8cu), data_type, event);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, data_type_s, data_type_s, event);
     return 0u;

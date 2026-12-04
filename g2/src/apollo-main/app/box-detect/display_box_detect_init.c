@@ -29,14 +29,14 @@ void audio_box_detect_init_4ac02a(void) {
         audio_box_detect_timer=audio_uart_timer_new(audio_box_detect_timer_callback_4ac016,
                                                     0u,0,&first_attrs);
         if(audio_box_detect_timer==0)
-            failure(G2_FW_SINCE(2, 2, 7, 14, 0xcdu, 0xbbu),"Failed to create box detect timer",
+            failure(G2_FW_SINCE(2, 2, 9, 22, 0xceu, G2_FW_SINCE(2, 2, 7, 14, 0xcdu, 0xbbu)),"Failed to create box detect timer",
                     "[box.detect]Failed to create box detect timer");
     }
     if(audio_box_reconnect_timer==0) {
         audio_box_reconnect_timer=audio_uart_timer_new(audio_box_reconnect_timer_callback_4ac020,
                                                        0u,0,&second_attrs);
         if(audio_box_reconnect_timer==0)
-            failure(G2_FW_SINCE(2, 2, 7, 14, 0xd7u, 0xc5u),"Failed to create ring reconnect timer",
+            failure(G2_FW_SINCE(2, 2, 9, 22, 0xd8u, G2_FW_SINCE(2, 2, 7, 14, 0xd7u, 0xc5u)),"Failed to create ring reconnect timer",
                     "[box.detect]Failed to create ring reconnect timer");
     }
 }

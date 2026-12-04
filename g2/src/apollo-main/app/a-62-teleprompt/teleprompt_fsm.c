@@ -362,7 +362,7 @@ int32_t teleprompt_action_app_resume_58cec2(g2_teleprompt_fsm_ctrl_t *ctrl, cons
     (void)ctrl;
     (void)data;
     (void)len;
-    TP_LOG(4u, fn_app_resume, G2_FW_SINCE(2, 2, 7, 14, 0xfbu, 0xefu), resume_msg, 0x10000000u, resume_msg_c);
+    TP_LOG(4u, fn_app_resume, G2_FW_SINCE(2, 2, 9, 22, 0x100u, G2_FW_SINCE(2, 2, 7, 14, 0xfbu, 0xefu)), resume_msg, 0x10000000u, resume_msg_c);
     (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_RESUME, 0u);
     return 0;
 }

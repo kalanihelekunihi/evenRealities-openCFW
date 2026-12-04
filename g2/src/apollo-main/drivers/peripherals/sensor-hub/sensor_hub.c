@@ -389,7 +389,7 @@ uint16_t hub_role_get(void) {
 int32_t HUB_Open(uint8_t func_type) {
     g2_hub_msg_t msg = {0}; /* ROM image 0x78e4a4 */
     if (hub_role_get() == G2_HUB_ROLE_LEFT) {
-        HUB_LOG0(1u, 0x04000000u, fn_open, 391u, open_left, open_left_short);
+        HUB_LOG0(1u, 0x04000000u, fn_open, G2_FW_SINCE(2, 2, 9, 22, 387u, 391u), open_left, open_left_short);
         return -1;
     }
     msg.id = G2_HUB_MSG_FUNC_OPEN;
@@ -401,7 +401,7 @@ int32_t HUB_Open(uint8_t func_type) {
 int32_t HUB_Close(uint8_t func_type) {
     g2_hub_msg_t msg = {0}; /* ROM image 0x78e4ac */
     if (hub_role_get() == G2_HUB_ROLE_LEFT) {
-        HUB_LOG0(1u, 0x04000000u, fn_close, 404u, close_left, close_left_short);
+        HUB_LOG0(1u, 0x04000000u, fn_close, G2_FW_SINCE(2, 2, 9, 22, 400u, 404u), close_left, close_left_short);
         return -1;
     }
     msg.id = G2_HUB_MSG_FUNC_CLOSE;

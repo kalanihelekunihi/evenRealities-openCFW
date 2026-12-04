@@ -35,7 +35,7 @@ void audio_settings_update_left_version(const uint8_t *version)
     (void)audio_settings_copy_text(left_version, version, 9u);
     audio_settings_config_live[0x4du] = 0u;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, update_function, 0x103u,
+        audio_log_extended(4u, module, path, update_function, G2_FW_SINCE(2, 2, 9, 22, 0x105u, 0x103u),
                            update_message, left_version);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, update_short, update_short,
@@ -53,7 +53,7 @@ void audio_settings_sync_version_only_send(void)
     (void)audio_settings_copy_text(packet + 36u, audio_settings_version_text, 9u);
     (void)audio_settings_send_peer_packet(9u, packet, 48u, 0u, 5u);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, send_function, 0xd9u,
+        audio_log_extended(4u, module, path, send_function, G2_FW_SINCE(2, 2, 9, 22, 0xdbu, 0xd9u),
                            send_message, audio_settings_version_text);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, send_short, send_short,

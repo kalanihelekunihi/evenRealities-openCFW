@@ -114,7 +114,7 @@ void APP_BleSlaveDisconnect(void)
 
     if (msg == NULL)
         return;
-    SLAVE_LOG(4u, 0x10000000u, fn_disconnect, G2_FW_SINCE(2, 2, 7, 14, 0x33au, 0x304u), disconnect, disconnect_s);
+    SLAVE_LOG(4u, 0x10000000u, fn_disconnect, G2_FW_SINCE(2, 2, 9, 22, 0x615u, G2_FW_SINCE(2, 2, 7, 14, 0x33au, 0x304u)), disconnect, disconnect_s);
     msg[2] = EVEN_SLAVE_DISCONNECT_EVT;
     put_u16(msg, audio_ble_profile_connection_context[0x54u]);
     put_u16(msg + 8, 0u);

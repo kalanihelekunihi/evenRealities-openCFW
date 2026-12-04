@@ -156,7 +156,7 @@ uint32_t mx25u25643g_mspi_init_46fb0c(uint32_t module, const void *devcfg, void 
         return status;
 
     if (am_hal_mspi_power_control(*handle, 0u, false) != 0u) {
-        log_line(1u, 0x22au, power_fail, 0x04000000u, power_fail_short);
+        log_line(1u, G2_FW_SINCE(2, 2, 9, 22, 0x265u, 0x22au), power_fail, 0x04000000u, power_fail_short);
         return 1u;
     }
 
@@ -165,7 +165,7 @@ uint32_t mx25u25643g_mspi_init_46fb0c(uint32_t module, const void *devcfg, void 
     cfg.clk_on_d4 = false;
     status = am_hal_mspi_configure(*handle, &cfg);
     if (status != 0u) {
-        log_line(1u, 0x233u, config_fail, 0x04000000u, config_fail_short);
+        log_line(1u, G2_FW_SINCE(2, 2, 9, 22, 0x26eu, 0x233u), config_fail, 0x04000000u, config_fail_short);
         (void)am_hal_mspi_deinitialize(*handle);
         return status;
     }
@@ -175,14 +175,14 @@ uint32_t mx25u25643g_mspi_init_46fb0c(uint32_t module, const void *devcfg, void 
     else
         status = am_hal_mspi_device_configure(*handle, g2_norflash_quad_devcfg_20000808);
     if (status != 0u) {
-        log_line(1u, 0x23fu, device_fail, 0x04000000u, device_fail_short);
+        log_line(1u, G2_FW_SINCE(2, 2, 9, 22, 0x27au, 0x23fu), device_fail, 0x04000000u, device_fail_short);
         (void)am_hal_mspi_deinitialize(*handle);
         return status;
     }
 
     status = am_hal_mspi_enable(*handle);
     if (status != 0u) {
-        log_line(1u, 0x246u, enable_fail, 0x04000000u, enable_fail_short);
+        log_line(1u, G2_FW_SINCE(2, 2, 9, 22, 0x281u, 0x246u), enable_fail, 0x04000000u, enable_fail_short);
         (void)am_hal_mspi_deinitialize(*handle);
         return status;
     }
@@ -202,7 +202,7 @@ uint32_t mx25u25643g_mspi_init_46fb0c(uint32_t module, const void *devcfg, void 
     if (am_hal_mspi_interrupt_clear(*handle, MSPI_INT_MASK) != 0u)
         return 1u;
     if (am_hal_mspi_interrupt_enable(*handle, MSPI_INT_MASK) != 0u) {
-        log_line(1u, 0x269u, irq_fail, 0x04000000u, irq_fail_short);
+        log_line(1u, G2_FW_SINCE(2, 2, 9, 22, 0x2a4u, 0x269u), irq_fail, 0x04000000u, irq_fail_short);
         return 1u;
     }
 
@@ -220,6 +220,6 @@ uint32_t mx25u25643g_mspi_init_46fb0c(uint32_t module, const void *devcfg, void 
     d->occupied = 1u;
     *context = d;
 
-    log_line(3u, 0x27au, init_ok, 0x0c000000u, init_ok_short);
+    log_line(3u, G2_FW_SINCE(2, 2, 9, 22, 0x2b5u, 0x27au), init_ok, 0x0c000000u, init_ok_short);
     return 0u;
 }

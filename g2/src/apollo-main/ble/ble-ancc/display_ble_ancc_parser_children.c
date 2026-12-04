@@ -22,7 +22,7 @@ void audio_ble_ancc_send_complete_4bedac(const uint8_t *payload,uint32_t length)
     static const char msg[]="Send Complete Notification Msg";
     static const char compact[]="[ble.ancc]Send Complete Notification Msg";
     if(audio_log_level()&2u)
-        audio_log_extended(4u,module,path,"_anccSendCompleteNotificationMsg",G2_FW_SINCE(2, 2, 7, 14, 0x186u, 0x17eu),msg);
+        audio_log_extended(4u,module,path,"_anccSendCompleteNotificationMsg",G2_FW_SINCE(2, 2, 9, 22, 0x18au, G2_FW_SINCE(2, 2, 7, 14, 0x186u, 0x17eu)),msg);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10000000u,compact,compact); /* stock 0x4bedec: r1 = r2 = 0x7418e8 */
     (void)audio_ble_send_status_message(0x101u,payload,length&0xffffu,

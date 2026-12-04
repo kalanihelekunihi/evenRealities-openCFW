@@ -412,7 +412,7 @@ void even_ai_gray_question(uint8_t index) {
 
     if (index >= d->count) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, gray_fn, 0x62bu, gray_msg, index,
+            audio_log_extended(2u, module_tag, source_file, gray_fn, G2_FW_SINCE(2, 2, 9, 22, 0x62cu, 0x62bu), gray_msg, index,
                                d->count);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x08800000u, gray_short, gray_short, index, d->count);

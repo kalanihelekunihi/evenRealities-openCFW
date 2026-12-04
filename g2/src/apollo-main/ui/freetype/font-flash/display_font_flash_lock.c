@@ -23,7 +23,7 @@ void audio_uart_brightness_stage_46f5a6(void) {
     if(audio_uart_font_flash_mutex==0) return;
     if(audio_file_mutex_acquire(audio_uart_font_flash_mutex,UINT32_MAX)==0) return;
     if(audio_log_flags()&2u)
-        audio_log_extended(1u,module,source,lock_fn,0xc3u,lock_error);
+        audio_log_extended(1u,module,source,lock_fn,G2_FW_SINCE(2, 2, 9, 22, 0xfeu, 0xc3u),lock_error);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x04000000u,lock_short,lock_short);
 }

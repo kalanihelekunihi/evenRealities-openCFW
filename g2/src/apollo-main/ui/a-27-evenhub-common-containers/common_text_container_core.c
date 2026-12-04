@@ -235,10 +235,10 @@ common_text_t *common_text_container_create_4dee96(void *parent, const common_te
 void common_text_destroy_4df6ee(common_text_t *text)
 {
     if (text == NULL) {
-        CC_LOG(2, fn_destroy, 0x129u, 0x8000000u, de_null, de_null_s);
+        CC_LOG(2, fn_destroy, G2_FW_SINCE(2, 2, 9, 22, 0x134u, 0x129u), 0x8000000u, de_null, de_null_s);
         return;
     }
-    CC_LOG(4, fn_destroy, 0x12du, 0x10000000u, de_destroying, de_destroying_s);
+    CC_LOG(4, fn_destroy, G2_FW_SINCE(2, 2, 9, 22, 0x138u, 0x12du), 0x10000000u, de_destroying, de_destroying_s);
     if (text->scroll_container != NULL) {
         audio_uart_page_delete_event_filter_44d7b8(text->scroll_container);
         text->scroll_container = NULL;
@@ -249,7 +249,7 @@ void common_text_destroy_4df6ee(common_text_t *text)
         text->fifo = NULL;
     }
     file_heap_free(text);
-    CC_LOG(3, fn_destroy, 0x13fu, 0xc000000u, de_done, de_done_s);
+    CC_LOG(3, fn_destroy, G2_FW_SINCE(2, 2, 9, 22, 0x14au, 0x13fu), 0xc000000u, de_done, de_done_s);
 }
 
 /* get_color_from_index: grey level 0..15, anything else (including 16) is white. */
@@ -257,7 +257,7 @@ uint32_t common_text_get_color_from_index_4df7f2(uint32_t color_index)
 {
     if (color_index < 16u)
         return text_color_table[color_index];
-    CC_LOG(2, fn_color, 0x176u, 0x8400000u, co_invalid, co_invalid_s, color_index);
+    CC_LOG(2, fn_color, G2_FW_SINCE(2, 2, 9, 22, 0x193u, 0x176u), 0x8400000u, co_invalid, co_invalid_s, color_index);
     return 0xffffffu;
 }
 
@@ -271,7 +271,7 @@ void common_text_update_scroll_state_4df858(common_text_t *text)
     if (text == NULL || text->scroll_container == NULL)
         return;
     if (audio_terminal_ui_object_valid_43e2ea(text->scroll_container) == 0u) {
-        CC_LOG(2, fn_update, 0x184u, 0x8000000u, us_invalid, us_invalid_s);
+        CC_LOG(2, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x1bbu, 0x184u), 0x8000000u, us_invalid, us_invalid_s);
         return;
     }
     audio_uart_page_43f66c(text->scroll_container);
@@ -282,6 +282,6 @@ void common_text_update_scroll_state_4df858(common_text_t *text)
     text->max_scroll_y = scroll_bottom + scroll_top;
     text->at_top = audio_uart_lv_obj_y_44e498(text->scroll_container) < 3;
     text->at_bottom = scroll_bottom < 3;
-    CC_LOG(4, fn_update, 0x19fu, 0x11000000u, us_state, us_state_s, text->scrollable,
+    CC_LOG(4, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x1d6u, 0x19fu), 0x11000000u, us_state, us_state_s, text->scrollable,
            text->max_scroll_y, text->at_top, text->at_bottom);
 }

@@ -21,12 +21,12 @@ uint32_t audio_conversate_action_5b4d10(void *context, const void *arg1, void *a
     (void)context;
     (void)arg2;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 182u, message);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 204u, 182u), message);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c000000u, short_message, short_message);
     if (!arg1) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 185u, null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 207u, 185u), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return UINT32_MAX;

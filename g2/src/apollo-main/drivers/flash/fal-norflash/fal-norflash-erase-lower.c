@@ -39,7 +39,7 @@ uint32_t g2_norflash_erase_lower_47075c(uint32_t address)
     if (g2_norflash_controller_handle_20074544 == 0u) return 2u;
     if ((address & 0xfffu) != 0u) {
         if (g2_flashdb_candidate_flags() & 2u)
-            g2_flashdb_candidate_log(2u, module, file, function, 1038u,
+            g2_flashdb_candidate_log(2u, module, file, function, G2_FW_SINCE(2, 2, 9, 22, 1131u, 1038u),
                                      alignment);
         if (g2_flashdb_candidate_flags() & 1u ||
             (g2_flashdb_candidate_flags() & 4u))

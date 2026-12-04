@@ -36,7 +36,7 @@ void audio_conversate_apply_config_5b133c(void) {
     ui[0x8d] = (settings[2] != 0u && settings[0] != 0u) ? 1u : 0u;
     ui[0x93] = settings[4];
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 388u, message,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 390u, 388u), message,
                            ui[0x8b], ui[0x8c], height, ui[0x8d], ui[0x93]);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0d400000u, short_message, short_message,

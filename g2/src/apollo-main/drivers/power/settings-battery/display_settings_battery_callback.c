@@ -16,7 +16,7 @@ static const char short_message[]="[service.settings]battery callback: data is N
 void SVC_Settings_BatteryCallback(uint32_t event,void *data) {
     if(data==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,116u,message);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 118u, 116u),message);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,short_message,short_message);
     } else if(event<=1u) {

@@ -19,7 +19,7 @@ uint32_t audio_terminal_command_5e9b08(const void *payload,uint32_t length) {
     if(payload==0) return UINT32_MAX;
     uint8_t code=*(const uint8_t *)payload;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(1u,module,path,function,661u,message,code);
+        audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 671u, 661u),message,code);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x04400000u,short_message,short_message,code);
     if(code==2u) {

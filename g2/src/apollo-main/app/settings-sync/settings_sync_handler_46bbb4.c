@@ -47,7 +47,7 @@ uint32_t audio_setting_handle_command5_46bbb4(const uint8_t *payload, uint32_t l
 {
     if (payload == 0 || length < 48u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, 0x10du,
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x10fu, 0x10du),
                                invalid, length);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08400000u, invalid_short,
@@ -60,7 +60,7 @@ uint32_t audio_setting_handle_command5_46bbb4(const uint8_t *payload, uint32_t l
         uint8_t new_mode = payload[0x21u];
         if (audio_settings_terminal_mode() != new_mode) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(3u, module, path, function, 0x114u,
+                audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x116u, 0x114u),
                                    terminal, audio_settings_terminal_mode(), new_mode);
             if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x0c800000u, terminal_short,
@@ -68,7 +68,7 @@ uint32_t audio_setting_handle_command5_46bbb4(const uint8_t *payload, uint32_t l
                                             audio_settings_terminal_mode(), new_mode);
             audio_settings_terminal_mode_set(new_mode);
         }
-        sync_log(3u, 0x118u, master, 0x0c000000u, master_short);
+        sync_log(3u, G2_FW_SINCE(2, 2, 9, 22, 0x11au, 0x118u), master, 0x0c000000u, master_short);
         SVC_Settings_DumpSettingConfig();
         audio_settings_apply_display_levels();
         audio_settings_sync_version_only_send();
@@ -79,16 +79,16 @@ uint32_t audio_setting_handle_command5_46bbb4(const uint8_t *payload, uint32_t l
         uint16_t local_crc = (uint16_t)audio_settings_config_live[0x18u] |
                              (uint16_t)((uint16_t)audio_settings_config_live[0x19u] << 8);
         if (packet_crc == local_crc)
-            sync_log(3u, 0x125u, same_crc, 0x0c000000u, same_crc_short);
+            sync_log(3u, G2_FW_SINCE(2, 2, 9, 22, 0x127u, 0x125u), same_crc, 0x0c000000u, same_crc_short);
         else {
-            sync_log(3u, 0x128u, different_crc, 0x0c000000u,
+            sync_log(3u, G2_FW_SINCE(2, 2, 9, 22, 0x12au, 0x128u), different_crc, 0x0c000000u,
                      different_crc_short);
             audio_settings_send_config_to_peer();
         }
     } else if (payload[0] == 2u && audio_uart_device_role_get() == 1u) {
         audio_settings_update_left_version(payload + 0x24u);
     } else if (payload[0] == 3u && audio_uart_device_role_get() == 2u) {
-        sync_log(3u, 0x12fu, version_request, 0x0c000000u,
+        sync_log(3u, G2_FW_SINCE(2, 2, 9, 22, 0x131u, 0x12fu), version_request, 0x0c000000u,
                  version_request_short);
         audio_settings_sync_version_only_send();
     }

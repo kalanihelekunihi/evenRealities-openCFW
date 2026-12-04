@@ -268,11 +268,11 @@ static void calendar_ext_exit(void)
 int32_t calendar_extWidget_ReflashEvent_handler_4eebdc(const uint8_t *data, uint32_t len)
 {
     if (g2_calendar_ext_active_20074b90 == 0) {
-        CAL_LOG(2u, fn_handler, 0x34au, 0x08000000u, not_init, not_init_short);
+        CAL_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x352u, 0x34au), 0x08000000u, not_init, not_init_short);
         return 0;
     }
     if (len == 0u) {
-        CAL_LOG(2u, fn_handler, 0x34eu, 0x08000000u, len_zero, len_zero_short);
+        CAL_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x356u, 0x34eu), 0x08000000u, len_zero, len_zero_short);
         return 0;
     }
     switch (data[0]) {
@@ -285,7 +285,7 @@ int32_t calendar_extWidget_ReflashEvent_handler_4eebdc(const uint8_t *data, uint
         } else if (key == KEY_SCROLL_DOWN || key == KEY_SCROLL_UP) {
             if (g2_calendar_ext_content_20074b70 == NULL ||
                 audio_terminal_ui_object_valid_43e2ea(g2_calendar_ext_content_20074b70) == 0u) {
-                CAL_LOG(2u, fn_handler, 0x35bu, 0x08000000u, no_content, no_content_short);
+                CAL_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x363u, 0x35bu), 0x08000000u, no_content, no_content_short);
                 return 0;
             }
             calendar_ext_scroll_by_4ed882(key == KEY_SCROLL_DOWN ? 1 : -1, value >> 16, value & 0xffffu);
@@ -294,7 +294,7 @@ int32_t calendar_extWidget_ReflashEvent_handler_4eebdc(const uint8_t *data, uint
         } else if (key == KEY_REFRESH) {
             if (g2_calendar_ext_content_20074b70 == NULL ||
                 audio_terminal_ui_object_valid_43e2ea(g2_calendar_ext_content_20074b70) == 0u) {
-                CAL_LOG(2u, fn_handler, 0x3a0u, 0x08000000u, no_content, no_content_short);
+                CAL_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x3a8u, 0x3a0u), 0x08000000u, no_content, no_content_short);
                 return 0;
             }
             (void)audio_uart_anim_delete_450500(g2_calendar_ext_content_20074b70,
@@ -309,7 +309,7 @@ int32_t calendar_extWidget_ReflashEvent_handler_4eebdc(const uint8_t *data, uint
         } else if (key == KEY_DOUBLE_TAP) {
             calendar_ext_exit();
         } else {
-            CAL_LOG(2u, fn_handler, 0x3b0u, 0x08400000u, unknown_event, unknown_event_short, key);
+            CAL_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x3b8u, 0x3b0u), 0x08400000u, unknown_event, unknown_event_short, key);
         }
         break;
     }
@@ -540,16 +540,16 @@ void Calendar_expire_check_4efa78(void)
     if (g2_calendar_state_20074b84++ <= 3600u)
         return;
     g2_calendar_state_20074b84 = 0u;
-    CAL_LOG(4u, fn_check, 0x4fdu, 0x10000000u, check_begin, check_begin_short);
+    CAL_LOG(4u, fn_check, G2_FW_SINCE(2, 2, 9, 22, 0x505u, 0x4fdu), 0x10000000u, check_begin, check_begin_short);
     if (CAL_UI->count == 0u)
         return;
 
     uint32_t mask = 0u;
     for (int32_t i = 0; i < (int32_t)CAL_UI->count; i++) {
         uint32_t now = service_time_rtc_refresh();
-        CAL_LOG(4u, fn_check, 0x509u, 0x10400000u, check_now, check_now_short, now);
+        CAL_LOG(4u, fn_check, G2_FW_SINCE(2, 2, 9, 22, 0x511u, 0x509u), 0x10400000u, check_now, check_now_short, now);
         if (CAL_UI->events[i].end_timestamp < now && now - CAL_UI->events[i].end_timestamp > 900u) {
-            CAL_LOG(4u, fn_check, 0x50bu, 0x10c00000u, check_expired, check_expired_short, i, now,
+            CAL_LOG(4u, fn_check, G2_FW_SINCE(2, 2, 9, 22, 0x513u, 0x50bu), 0x10c00000u, check_expired, check_expired_short, i, now,
                     CAL_UI->events[i].end_timestamp);
             mask |= 1u << (uint32_t)i;
         }
@@ -557,7 +557,7 @@ void Calendar_expire_check_4efa78(void)
     uint8_t mode = (uint8_t)audio_uart_service_mode();
     if (mask == 0u || mode != 1u)
         return;
-    CAL_LOG(4u, fn_check, 0x512u, 0x10400000u, check_mask, check_mask_short, mask);
+    CAL_LOG(4u, fn_check, G2_FW_SINCE(2, 2, 9, 22, 0x51au, 0x512u), 0x10400000u, check_mask, check_mask_short, mask);
     uint8_t msg[5];
     audio_uart_buffer_zero(msg, sizeof msg, 0u);
     msg[0] = 10u;
@@ -566,7 +566,7 @@ void Calendar_expire_check_4efa78(void)
     msg[3] = (uint8_t)((int32_t)mask >> 16);
     msg[4] = (uint8_t)((int32_t)mask >> 24);
     audio_uart_master_display_refresh(1u, msg, 5u, 0u);
-    CAL_LOG(4u, fn_check, 0x51au, 0x10000000u, check_send, check_send_short);
+    CAL_LOG(4u, fn_check, G2_FW_SINCE(2, 2, 9, 22, 0x522u, 0x51au), 0x10000000u, check_send, check_send_short);
 }
 
 /* Removes the events selected by mask_value bits 0..7 and compacts the rest
@@ -574,12 +574,12 @@ void Calendar_expire_check_4efa78(void)
 void Calendar_expire_update_4efcb8(uint32_t mask_value)
 {
     if (g2_calendar_widget_init_flag_20074b1c == 0) {
-        CAL_LOG(2u, fn_update, 0x522u, 0x08000000u, widget_not_init, widget_not_init_short);
+        CAL_LOG(2u, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x52au, 0x522u), 0x08000000u, widget_not_init, widget_not_init_short);
         return;
     }
     if (CAL_UI->count == 0u)
         return;
-    CAL_LOG(4u, fn_update, 0x528u, 0x10400000u, update_value, update_value_short, mask_value);
+    CAL_LOG(4u, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x530u, 0x528u), 0x10400000u, update_value, update_value_short, mask_value);
 
     g2_calendar_ui_t *scratch = (g2_calendar_ui_t *)(void *)g2_calendar_expire_scratch_2011f0ac;
     audio_uart_buffer_zero(scratch, CAL_UI_SIZE, 0u);
@@ -602,12 +602,12 @@ void Calendar_expire_update_4efcb8(uint32_t mask_value)
 
     if ((uint8_t)audio_uart_service_mode() != 1u)
         return;
-    CAL_LOG(3u, fn_update, 0x543u, 0x0c400000u, update_mask, update_mask_short, (uint8_t)mask_value);
+    CAL_LOG(3u, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x54bu, 0x543u), 0x0c400000u, update_mask, update_mask_short, (uint8_t)mask_value);
     uint8_t msg[5];
     audio_uart_buffer_zero(msg, sizeof msg, 0u);
     msg[0] = 2u;
     audio_uart_master_display_refresh(1u, msg, 1u, 0u);
-    CAL_LOG(4u, fn_update, 0x547u, 0x10000000u, update_send, update_send_short);
+    CAL_LOG(4u, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x54fu, 0x547u), 0x10000000u, update_send, update_send_short);
 }
 
 void calendar_widget_deinit_4efeb0(void)

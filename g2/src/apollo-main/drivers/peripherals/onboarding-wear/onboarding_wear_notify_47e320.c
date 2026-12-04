@@ -28,14 +28,14 @@ void audio_wear_child_47e320(uint8_t status)
     uint32_t result = audio_onboarding_event_encode_4a8368(0u, event);
     if (result == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, function, 0x51u,
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x13au, 0x51u),
                                success_message, (uint32_t)status);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10400000u, success_short,
                                         success_short, (uint32_t)status);
     } else {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, 0x53u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x13cu, 0x53u),
                                failure_message, result);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04400000u, failure_short,

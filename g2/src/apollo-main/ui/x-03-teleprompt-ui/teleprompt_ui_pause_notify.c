@@ -42,7 +42,7 @@ void teleprompt_ui_pause_notify_send_554102(uint8_t cmd)
     status.word = g2_teleprompt_status_notify_init_78f6c0;
     status.bytes[0] = cmd;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module_tag, source_file, fn_pause_notify, G2_FW_SINCE(2, 2, 7, 14, 211u, 235u), notify_text,
+        audio_log_extended(3u, module_tag, source_file, fn_pause_notify, G2_FW_SINCE(2, 2, 9, 22, 452u, G2_FW_SINCE(2, 2, 7, 14, 211u, 235u)), notify_text,
                            (uint32_t)cmd);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c400000u, notify_short, notify_short, (uint32_t)cmd);

@@ -31,18 +31,18 @@ uint32_t audio_terminal_command_5e8e6c(const void *payload,uint32_t length) {
     uint32_t sentence_final=data[0x202u];
     uint32_t all_final=data[0x203u];
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,401u,result_message,
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 409u, 401u),result_message,
                            text_length,sentence_final,all_final);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0cc00000u,result_short,result_short,
                                     text_length,sentence_final,all_final);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,402u,text_message,data+2u);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 410u, 402u),text_message,data+2u);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c400000u,text_short,text_short,data+2u);
     if(all_final!=0u && audio_terminal_ui_mode==4u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,405u,invalid_message);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 413u, 405u),invalid_message);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,invalid_short,invalid_short);
         return 0;
@@ -53,7 +53,7 @@ uint32_t audio_terminal_command_5e8e6c(const void *payload,uint32_t length) {
                         ((uint32_t)state[0x802u]|((uint32_t)state[0x803u]<<8))!=0u;
     if(all_final!=0u && has_cached==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,416u,empty_message);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 424u, 416u),empty_message);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08000000u,empty_short,empty_short);
         audio_td_notify_state_clear();

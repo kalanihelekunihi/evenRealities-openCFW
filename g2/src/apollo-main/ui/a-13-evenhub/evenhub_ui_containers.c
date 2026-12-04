@@ -22,8 +22,8 @@
 #define EVENHUB_PB_LISTS 0x0008u       /* 4 x 0x554 */
 #define EVENHUB_PB_TEXT_COUNT 0x1558u  /* uint16_t */
 #define EVENHUB_PB_TEXTS 0x155cu       /* 8 x 0x428 */
-#define EVENHUB_PB_IMAGE_COUNT 0x369cu /* uint16_t */
-#define EVENHUB_PB_IMAGES 0x36a0u      /* 4 x 0x2c */
+#define EVENHUB_PB_IMAGE_COUNT G2_FW_SINCE(2, 2, 9, 22, 0x36dcu, 0x369cu) /* uint16_t */
+#define EVENHUB_PB_IMAGES G2_FW_SINCE(2, 2, 9, 22, 0x36e0u, 0x36a0u)      /* 4 x 0x2c */
 
 /* Container protobuf records: size, has-z-order flag and z-order index offsets. */
 #define EVENHUB_PB_LIST_SIZE 0x554u
@@ -291,18 +291,18 @@ uint32_t evenhub_main_widget_id_4935fe(void)
 evenhub_container_node_t *evenhub_create_container_node_493606(uint8_t type, const void *src, uint32_t size)
 {
     if (src == NULL || size == 0u) {
-        EH_LOG(1u, create_fn, 0x49u, 0x04000000u, create_invalid, create_invalid_s);
+        EH_LOG(1u, create_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4eu, 0x49u), 0x04000000u, create_invalid, create_invalid_s);
         return NULL;
     }
     void *data = file_heap_allocate(size);
     if (data == NULL) {
-        EH_LOG(1u, create_fn, 0x50u, 0x04000000u, create_nodata, create_nodata_s);
+        EH_LOG(1u, create_fn, G2_FW_SINCE(2, 2, 9, 22, 0x55u, 0x50u), 0x04000000u, create_nodata, create_nodata_s);
         return NULL;
     }
     (void)audio_queue_copy_bytes(data, src, size);
     evenhub_container_node_t *node = file_heap_allocate(sizeof(*node));
     if (node == NULL) {
-        EH_LOG(1u, create_fn, 0x5au, 0x04000000u, create_nonode, create_nonode_s);
+        EH_LOG(1u, create_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5fu, 0x5au), 0x04000000u, create_nonode, create_nonode_s);
         file_heap_free(data);
         return NULL;
     }
@@ -352,7 +352,7 @@ int32_t evenhub_build_container_list_493722(evenhub_manager_t *mgr, const uint8_
     }
 
     if (all_have_z != 0u && total >= 2u) {
-        EH_LOG(3u, build_fn, 0xa4u, 0x0c400000u, build_sorted, build_sorted_s, total);
+        EH_LOG(3u, build_fn, G2_FW_SINCE(2, 2, 9, 22, 0xa9u, 0xa4u), 0x0c400000u, build_sorted, build_sorted_s, total);
         /* Stable insertion sort, ascending z_order. */
         for (i = 1u; i < total; i++) {
             int32_t j;
@@ -362,23 +362,23 @@ int32_t evenhub_build_container_list_493722(evenhub_manager_t *mgr, const uint8_
             (void)aeabi_memcpy4_439c04(&entries[j + 1], &key, sizeof(key));
         }
     } else {
-        EH_LOG(3u, build_fn, 0xb0u, 0x0c800000u, build_legacy, build_legacy_s, all_have_z, total);
+        EH_LOG(3u, build_fn, G2_FW_SINCE(2, 2, 9, 22, 0xb5u, 0xb0u), 0x0c800000u, build_legacy, build_legacy_s, all_have_z, total);
     }
 
     for (i = 0u; i < total; i++) {
         evenhub_container_node_t *node =
             evenhub_create_container_node_493606(entries[i].type, entries[i].src, entries[i].size);
         if (node == NULL) {
-            EH_LOG(1u, build_fn, 0xb8u, 0x04400000u, build_create_failed, build_create_failed_s, i);
+            EH_LOG(1u, build_fn, G2_FW_SINCE(2, 2, 9, 22, 0xbdu, 0xb8u), 0x04400000u, build_create_failed, build_create_failed_s, i);
             return -1;
         }
         if (evenhub_container_list_append_494030(mgr, node) != 0) {
-            EH_LOG(1u, build_fn, 0xbcu, 0x04400000u, build_append_failed, build_append_failed_s, i);
+            EH_LOG(1u, build_fn, G2_FW_SINCE(2, 2, 9, 22, 0xc1u, 0xbcu), 0x04400000u, build_append_failed, build_append_failed_s, i);
             file_heap_free(node->pb);
             file_heap_free(node);
             return -1;
         }
-        EH_LOG(4u, build_fn, 0xc2u, 0x10c00000u, build_created, build_created_s, i, entries[i].type,
+        EH_LOG(4u, build_fn, G2_FW_SINCE(2, 2, 9, 22, 0xc7u, 0xc2u), 0x10c00000u, build_created, build_created_s, i, entries[i].type,
                entries[i].z_order);
     }
     return 0;
@@ -395,32 +395,32 @@ static int32_t build_from_pb(evenhub_manager_t *mgr, const uint8_t *pb)
 int32_t evenhub_container_list_rebuild_from_pb_493ab6(evenhub_manager_t *mgr, const void *pb)
 {
     if (mgr == NULL || pb == NULL) {
-        EH_LOG(1u, rebuild_fn, 0xcbu, 0x04000000u, rebuild_invalid, rebuild_invalid_s);
+        EH_LOG(1u, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 0xd0u, 0xcbu), 0x04000000u, rebuild_invalid, rebuild_invalid_s);
         return -1;
     }
     evenhub_container_list_destroy_493d02(mgr);
     if (build_from_pb(mgr, pb) != 0) {
-        EH_LOG(1u, rebuild_fn, 0xd6u, 0x04000000u, rebuild_failed, rebuild_failed_s);
+        EH_LOG(1u, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 0xdbu, 0xd6u), 0x04000000u, rebuild_failed, rebuild_failed_s);
         evenhub_container_list_destroy_493d02(mgr);
         return -1;
     }
-    EH_LOG(3u, rebuild_fn, 0xdbu, 0x0c400000u, rebuild_ok, rebuild_ok_s, mgr->count);
+    EH_LOG(3u, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 0xe0u, 0xdbu), 0x0c400000u, rebuild_ok, rebuild_ok_s, mgr->count);
     return 0;
 }
 
 int32_t evenhub_container_list_create_from_pb_493bdc(evenhub_manager_t *mgr, const void *pb)
 {
     if (mgr == NULL || pb == NULL) {
-        EH_LOG(1u, cfp_fn, 0xe7u, 0x04000000u, cfp_invalid, cfp_invalid_s);
+        EH_LOG(1u, cfp_fn, G2_FW_SINCE(2, 2, 9, 22, 0xecu, 0xe7u), 0x04000000u, cfp_invalid, cfp_invalid_s);
         return -1;
     }
     evenhub_container_list_destroy_493d02(mgr);
     if (build_from_pb(mgr, pb) != 0) {
-        EH_LOG(1u, cfp_fn, 0xf2u, 0x04000000u, cfp_failed, cfp_failed_s);
+        EH_LOG(1u, cfp_fn, G2_FW_SINCE(2, 2, 9, 22, 0xf7u, 0xf2u), 0x04000000u, cfp_failed, cfp_failed_s);
         evenhub_container_list_destroy_493d02(mgr);
         return -1;
     }
-    EH_LOG(3u, cfp_fn, 0xf7u, 0x0c400000u, cfp_ok, cfp_ok_s, mgr->count);
+    EH_LOG(3u, cfp_fn, G2_FW_SINCE(2, 2, 9, 22, 0xfcu, 0xf7u), 0x0c400000u, cfp_ok, cfp_ok_s, mgr->count);
     return 0;
 }
 
@@ -436,22 +436,22 @@ void evenhub_container_list_destroy_493d02(evenhub_manager_t *mgr)
         if (node->ui != NULL) {
             switch (node->type) {
             case EVENHUB_CONTAINER_LIST:
-                EH_LOG(4u, destroy_fn, 0x10eu, 0x10400000u, destroy_list, destroy_list_s, node->ui);
+                EH_LOG(4u, destroy_fn, G2_FW_SINCE(2, 2, 9, 22, 0x113u, 0x10eu), 0x10400000u, destroy_list, destroy_list_s, node->ui);
                 common_list_destroy_4de17c(node->ui);
                 destroyed++;
                 break;
             case EVENHUB_CONTAINER_TEXT:
-                EH_LOG(4u, destroy_fn, 0x113u, 0x10400000u, destroy_text, destroy_text_s, node->ui);
+                EH_LOG(4u, destroy_fn, G2_FW_SINCE(2, 2, 9, 22, 0x118u, 0x113u), 0x10400000u, destroy_text, destroy_text_s, node->ui);
                 common_text_destroy_4df6ee(node->ui);
                 destroyed++;
                 break;
             case EVENHUB_CONTAINER_IMAGE:
-                EH_LOG(4u, destroy_fn, 0x118u, 0x10400000u, destroy_image, destroy_image_s, node->ui);
+                EH_LOG(4u, destroy_fn, G2_FW_SINCE(2, 2, 9, 22, 0x11du, 0x118u), 0x10400000u, destroy_image, destroy_image_s, node->ui);
                 common_image_destroy_4dca3c(node->ui);
                 destroyed++;
                 break;
             default:
-                EH_LOG(2u, destroy_fn, 0x11du, 0x08400000u, destroy_unknown, destroy_unknown_s, node->type);
+                EH_LOG(2u, destroy_fn, G2_FW_SINCE(2, 2, 9, 22, 0x122u, 0x11du), 0x08400000u, destroy_unknown, destroy_unknown_s, node->type);
                 break;
             }
             node->ui = NULL;
@@ -466,7 +466,7 @@ void evenhub_container_list_destroy_493d02(evenhub_manager_t *mgr)
     mgr->head = NULL;
     mgr->tail = NULL;
     mgr->count = 0u;
-    EH_LOG(4u, destroy_fn, 0x132u, 0x10400000u, destroy_done, destroy_done_s, destroyed);
+    EH_LOG(4u, destroy_fn, G2_FW_SINCE(2, 2, 9, 22, 0x137u, 0x132u), 0x10400000u, destroy_done, destroy_done_s, destroyed);
 }
 
 /* Returns the number of nodes visited before the callback asked to stop (or all), -1 on bad args. */
@@ -474,14 +474,14 @@ int32_t evenhub_container_list_traverse_493ee6(evenhub_manager_t *mgr,
                                                int32_t (*cb)(evenhub_container_node_t *, void *), void *arg)
 {
     if (mgr == NULL || cb == NULL) {
-        EH_LOG(1u, traverse_fn, 0x13cu, 0x04000000u, traverse_invalid, traverse_invalid_s);
+        EH_LOG(1u, traverse_fn, G2_FW_SINCE(2, 2, 9, 22, 0x141u, 0x13cu), 0x04000000u, traverse_invalid, traverse_invalid_s);
         return -1;
     }
     int32_t visited = 0;
     for (evenhub_container_node_t *node = mgr->head; node != NULL; node = node->next) {
         int32_t ret = cb(node, arg);
         if (ret != 0) {
-            EH_LOG(4u, traverse_fn, 0x146u, 0x10400000u, traverse_stop, traverse_stop_s, ret);
+            EH_LOG(4u, traverse_fn, G2_FW_SINCE(2, 2, 9, 22, 0x14bu, 0x146u), 0x10400000u, traverse_stop, traverse_stop_s, ret);
             return visited;
         }
         visited++;
@@ -492,7 +492,7 @@ int32_t evenhub_container_list_traverse_493ee6(evenhub_manager_t *mgr,
 evenhub_container_node_t *evenhub_container_list_find_by_id_493fa8(evenhub_manager_t *mgr, uint32_t id)
 {
     if (mgr == NULL) {
-        EH_LOG(1u, find_fn, 0x156u, 0x04000000u, find_invalid, find_invalid_s);
+        EH_LOG(1u, find_fn, G2_FW_SINCE(2, 2, 9, 22, 0x15bu, 0x156u), 0x04000000u, find_invalid, find_invalid_s);
         return NULL;
     }
     for (evenhub_container_node_t *node = mgr->head; node != NULL; node = node->next) {
@@ -519,7 +519,7 @@ evenhub_container_node_t *evenhub_container_list_find_by_id_493fa8(evenhub_manag
 int32_t evenhub_container_list_append_494030(evenhub_manager_t *mgr, evenhub_container_node_t *node)
 {
     if (mgr == NULL || node == NULL) {
-        EH_LOG(1u, append_fn, 0x1a6u, 0x04000000u, append_invalid, append_invalid_s);
+        EH_LOG(1u, append_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1abu, 0x1a6u), 0x04000000u, append_invalid, append_invalid_s);
         return -1;
     }
     node->prev = NULL;
@@ -545,19 +545,19 @@ int32_t evenhub_print_container_info_callback_4940e8(evenhub_container_node_t *n
     switch (node->type) {
     case EVENHUB_CONTAINER_LIST: {
         const evenhub_pb_box_t *pb = node->pb;
-        EH_LOG(4u, print_fn, 0x233u, 0x11c00000u, print_info, print_info_s, type_list, pb->id, pb->name, pb->x,
+        EH_LOG(4u, print_fn, G2_FW_SINCE(2, 2, 9, 22, 0x238u, 0x233u), 0x11c00000u, print_info, print_info_s, type_list, pb->id, pb->name, pb->x,
                pb->y, pb->width, pb->height);
         break;
     }
     case EVENHUB_CONTAINER_TEXT: {
         const evenhub_pb_box_t *pb = node->pb;
-        EH_LOG(4u, print_fn, 0x23eu, 0x11c00000u, print_info, print_info_s, type_text, pb->id, pb->name, pb->x,
+        EH_LOG(4u, print_fn, G2_FW_SINCE(2, 2, 9, 22, 0x243u, 0x23eu), 0x11c00000u, print_info, print_info_s, type_text, pb->id, pb->name, pb->x,
                pb->y, pb->width, pb->height);
         break;
     }
     case EVENHUB_CONTAINER_IMAGE: {
         const evenhub_pb_image_head_t *pb = node->pb;
-        EH_LOG(4u, print_fn, 0x249u, 0x11c00000u, print_info, print_info_s, type_image, pb->id, pb->name, pb->x,
+        EH_LOG(4u, print_fn, G2_FW_SINCE(2, 2, 9, 22, 0x24eu, 0x249u), 0x11c00000u, print_info, print_info_s, type_image, pb->id, pb->name, pb->x,
                pb->y, pb->width, pb->height);
         break;
     }
@@ -572,15 +572,15 @@ int32_t evenhub_bind_event_container_4942a4(evenhub_manager_t *mgr, void *handle
                                             uint32_t id, const char *name, uint8_t type, void *user)
 {
     if (mgr == NULL) {
-        EH_LOG(1u, bind_fn, 0x270u, 0x04000000u, bind_nomgr, bind_nomgr_s);
+        EH_LOG(1u, bind_fn, G2_FW_SINCE(2, 2, 9, 22, 0x275u, 0x270u), 0x04000000u, bind_nomgr, bind_nomgr_s);
         return -1;
     }
     if (handle == NULL || cb == NULL) {
-        EH_LOG(1u, bind_fn, 0x276u, 0x04800000u, bind_invalid, bind_invalid_s, handle, cb);
+        EH_LOG(1u, bind_fn, G2_FW_SINCE(2, 2, 9, 22, 0x27bu, 0x276u), 0x04800000u, bind_invalid, bind_invalid_s, handle, cb);
         return -1;
     }
     if (mgr->bound != 0u) {
-        EH_LOG(2u, bind_fn, 0x27eu, 0x08800000u, bind_busy, bind_busy_s, mgr->bound_id, mgr->bound_name);
+        EH_LOG(2u, bind_fn, G2_FW_SINCE(2, 2, 9, 22, 0x283u, 0x27eu), 0x08800000u, bind_busy, bind_busy_s, mgr->bound_id, mgr->bound_name);
         return -1;
     }
     mgr->bound_handle = handle;
@@ -595,24 +595,24 @@ int32_t evenhub_bind_event_container_4942a4(evenhub_manager_t *mgr, void *handle
         mgr->bound_name[0] = '\0';
     }
     mgr->bound = 1u;
-    EH_LOG(3u, bind_fn, 0x295u, 0x0cc00000u, bind_ok, bind_ok_s, id, mgr->bound_name, type);
+    EH_LOG(3u, bind_fn, G2_FW_SINCE(2, 2, 9, 22, 0x29au, 0x295u), 0x0cc00000u, bind_ok, bind_ok_s, id, mgr->bound_name, type);
     return 0;
 }
 
 void evenhub_unbind_event_container_494484(evenhub_manager_t *mgr)
 {
     if (mgr == NULL) {
-        EH_LOG(2u, unbind_fn, 0x29fu, 0x08000000u, unbind_nomgr, unbind_nomgr_s);
+        EH_LOG(2u, unbind_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2a4u, 0x29fu), 0x08000000u, unbind_nomgr, unbind_nomgr_s);
         return;
     }
     if (mgr->bound == 0u) {
-        EH_LOG(4u, unbind_fn, 0x2a4u, 0x10000000u, unbind_none, unbind_none_s);
+        EH_LOG(4u, unbind_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2a9u, 0x2a4u), 0x10000000u, unbind_none, unbind_none_s);
         return;
     }
-    EH_LOG(3u, unbind_fn, 0x2abu, 0x0cc00000u, unbind_start, unbind_start_s, mgr->bound_id, mgr->bound_name,
+    EH_LOG(3u, unbind_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2b0u, 0x2abu), 0x0cc00000u, unbind_start, unbind_start_s, mgr->bound_id, mgr->bound_name,
            mgr->bound_type);
     /* Clears bound_handle..bound_type (+0x10..+0x33). */
     (void)aeabi_memset_43c0e4(&mgr->bound_handle, 0x24u, 0);
     mgr->bound = 0u;
-    EH_LOG(4u, unbind_fn, 0x2b1u, 0x10000000u, unbind_done, unbind_done_s);
+    EH_LOG(4u, unbind_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2b6u, 0x2b1u), 0x10000000u, unbind_done, unbind_done_s);
 }

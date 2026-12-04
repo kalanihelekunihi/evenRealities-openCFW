@@ -96,7 +96,7 @@ void quicklist_send_data_request_event_4f5fd0(uint8_t event_type)
     int32_t result;
 
     if (ui->count == 0u) {
-        QL_LOG(2u, fn_send_request, 1106u, 0x08000000u, no_data, no_data_short);
+        QL_LOG(2u, fn_send_request, G2_FW_SINCE(2, 2, 9, 22, 1108u, 1106u), 0x08000000u, no_data, no_data_short);
         return;
     }
     (void)audio_quicklist_refresh_lock_4ffac8();
@@ -108,18 +108,18 @@ void quicklist_send_data_request_event_4f5fd0(uint8_t event_type)
     event.flag = 0u;
     if (event_type == QL_REQUEST_UP) {
         event.uid = ui->items[0].uid;
-        QL_LOG(4u, fn_send_request, 1124u, 0x10400000u, send_up, send_up_short, event.uid);
+        QL_LOG(4u, fn_send_request, G2_FW_SINCE(2, 2, 9, 22, 1126u, 1124u), 0x10400000u, send_up, send_up_short, event.uid);
     } else if (event_type == QL_REQUEST_DOWN) {
         event.uid = ui->items[ui->count - 1u].uid;
-        QL_LOG(4u, fn_send_request, 1129u, 0x10400000u, send_down, send_down_short, event.uid);
+        QL_LOG(4u, fn_send_request, G2_FW_SINCE(2, 2, 9, 22, 1131u, 1129u), 0x10400000u, send_down, send_down_short, event.uid);
     } else {
-        QL_LOG(1u, fn_send_request, 1131u, 0x04400000u, bad_type, bad_type_short, event_type);
+        QL_LOG(1u, fn_send_request, G2_FW_SINCE(2, 2, 9, 22, 1133u, 1131u), 0x04400000u, bad_type, bad_type_short, event_type);
         return;
     }
 
     result = APP_PbNotifyEncodeQuicklistEvent(0u, &event);
     if (result != 0)
-        QL_LOG(1u, fn_send_request, 1138u, 0x04400000u, send_failed, send_failed_short, result);
+        QL_LOG(1u, fn_send_request, G2_FW_SINCE(2, 2, 9, 22, 1140u, 1138u), 0x04400000u, send_failed, send_failed_short, result);
 }
 
 /* True when a full page is loaded and the focus is within five rows of the
@@ -145,7 +145,7 @@ uint8_t quicklist_can_send_data_request_4f61f4(void)
     if (g2_quicklist_request_tick_200741a8 != 0u) {
         const uint64_t diff = now - g2_quicklist_request_tick_200741a8;
         if (diff < QL_REQUEST_DEBOUNCE_MS) {
-            QL_LOG(4u, fn_can_send, 1185u, 0x10800000u, too_frequent, too_frequent_short, diff,
+            QL_LOG(4u, fn_can_send, G2_FW_SINCE(2, 2, 9, 22, 1187u, 1185u), 0x10800000u, too_frequent, too_frequent_short, diff,
                    (int32_t)QL_REQUEST_DEBOUNCE_MS);
             return 0u;
         }
@@ -158,7 +158,7 @@ void quicklist_request_data_with_debounce_4f6282(uint8_t event_type)
     if (quicklist_can_send_data_request_4f61f4() == 0u)
         return;
     g2_quicklist_request_tick_200741a8 = osKernelGetTickCount();
-    QL_LOG(4u, fn_debounce, 1206u, 0x10400000u, debounce, debounce_short, event_type);
+    QL_LOG(4u, fn_debounce, G2_FW_SINCE(2, 2, 9, 22, 1208u, 1206u), 0x10400000u, debounce, debounce_short, event_type);
     quicklist_send_data_request_event_4f5fd0(event_type);
 }
 
@@ -168,13 +168,13 @@ int32_t quicklist_add_completed_uid_to_temp_cache_4f658c(uint32_t uid, uint64_t 
     g2_quicklist_uid_cache_t *const cache = &g2_quicklist_temp_cache_20130654;
 
     if (cache->count >= QL_MAX_ITEMS) {
-        QL_LOG(2u, fn_add_temp, 1326u, 0x08400000u, temp_full, temp_full_short, uid);
+        QL_LOG(2u, fn_add_temp, G2_FW_SINCE(2, 2, 9, 22, 1328u, 1326u), 0x08400000u, temp_full, temp_full_short, uid);
         return -1;
     }
     cache->entries[cache->count].uid = uid;
     cache->entries[cache->count].stamp = stamp;
     ++cache->count;
-    QL_LOG(4u, fn_add_temp, 1346u, 0x10800000u, temp_added, temp_added_short, uid, cache->count);
+    QL_LOG(4u, fn_add_temp, G2_FW_SINCE(2, 2, 9, 22, 1348u, 1346u), 0x10800000u, temp_added, temp_added_short, uid, cache->count);
     return 0;
 }
 
@@ -188,7 +188,7 @@ int32_t quicklist_remove_completed_uid_from_temp_cache_4f6664(uint32_t uid)
             break;
     }
     if (index >= (int32_t)cache->count) {
-        QL_LOG(4u, fn_remove_temp, 1368u, 0x10400000u, temp_missing, temp_missing_short, uid);
+        QL_LOG(4u, fn_remove_temp, G2_FW_SINCE(2, 2, 9, 22, 1370u, 1368u), 0x10400000u, temp_missing, temp_missing_short, uid);
         return -1;
     }
     for (; index < (int32_t)cache->count - 1; ++index) {
@@ -198,7 +198,7 @@ int32_t quicklist_remove_completed_uid_from_temp_cache_4f6664(uint32_t uid)
             dst[i] = src[i];
     }
     --cache->count;
-    QL_LOG(4u, fn_remove_temp, 1364u, 0x10800000u, temp_removed, temp_removed_short, uid, cache->count);
+    QL_LOG(4u, fn_remove_temp, G2_FW_SINCE(2, 2, 9, 22, 1366u, 1364u), 0x10800000u, temp_removed, temp_removed_short, uid, cache->count);
     return 0;
 }
 
@@ -229,7 +229,7 @@ int32_t quicklist_merge_temp_cache_to_completed_items_4f6770(void)
         }
     }
     audio_uart_buffer_zero(temp, sizeof *temp, 0u);
-    QL_LOG(4u, fn_merge, 1408u, 0x10800000u, merged, merged_short, added, done->count);
+    QL_LOG(4u, fn_merge, G2_FW_SINCE(2, 2, 9, 22, 1410u, 1408u), 0x10800000u, merged, merged_short, added, done->count);
     return added;
 }
 
@@ -241,7 +241,7 @@ int32_t QuicklistInputEventHandler_4f6880(int32_t code, const void *e)
     uint8_t frame[6];
 
     if (g2_quicklist_anim_state_20074e20 != 0) {
-        QL_LOG(3u, fn_input, 1418u, 0x0c400000u, animating, animating_short,
+        QL_LOG(3u, fn_input, G2_FW_SINCE(2, 2, 9, 22, 1420u, 1418u), 0x0c400000u, animating, animating_short,
                g2_quicklist_anim_state_20074e20);
         return 0;
     }

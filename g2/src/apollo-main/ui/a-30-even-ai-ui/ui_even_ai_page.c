@@ -386,7 +386,7 @@ g2_even_ai_dialog_node_t *even_ai_create_dialog_node(void)
             return node;
         }
     }
-    EVEN_AI_LOG(1u, create_node_fn, 0x741u, 0x04000000u, pool_exhausted, pool_exhausted_short);
+    EVEN_AI_LOG(1u, create_node_fn, G2_FW_SINCE(2, 2, 9, 22, 0x743u, 0x741u), 0x04000000u, pool_exhausted, pool_exhausted_short);
     return NULL;
 }
 
@@ -464,7 +464,7 @@ void even_ai_answer_text_reflash(void)
     aeabi_memset_43c0e4(text, TEXT_BUF_LEN, 0);
     audio_queue_copy_bytes(text, SERVICE_TEXT, SERVICE_TEXT_LEN);
     if (SERVICE_DIRECT != 0u) {
-        EVEN_AI_LOG(3u, answer_reflash_fn, 0x7e8u, 0x0c000000u, reply_direct, reply_direct_short);
+        EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7eau, 0x7e8u), 0x0c000000u, reply_direct, reply_direct_short);
         audio_even_ai_state_lock_4e1fa6();
         if (even_ai_add_answer(audio_text_stream_pending_text_552ce8(
                                    audio_even_ai_text_stream_handle_20074c04),
@@ -474,7 +474,7 @@ void even_ai_answer_text_reflash(void)
         even_ai_layout_refresh();
         return;
     }
-    EVEN_AI_LOG(3u, answer_reflash_fn, 0x7d9u, 0x0c000000u, reply_stream, reply_stream_short);
+    EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7dbu, 0x7d9u), 0x0c000000u, reply_stream, reply_stream_short);
     if (even_ai_add_answer(empty_text, NULL, 0xffu, 0u, 0u) != 0u)
         (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_REPLY);
     g2_even_ai_current_streaming_node = g2_even_ai_dialogs.tail;
@@ -733,7 +733,7 @@ void even_ai_page_init(void *page)
 
     if (text_stream_animation_presets_init(root, 1u) != 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module_tag, source_file, page_init_fn, 0x9dau, anim_init_failed);
+            audio_log_extended(2u, module_tag, source_file, page_init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x9e9u, 0x9dau), anim_init_failed);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, anim_init_failed_short, anim_init_failed_short);
         return;

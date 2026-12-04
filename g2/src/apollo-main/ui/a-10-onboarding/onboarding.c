@@ -259,13 +259,13 @@ void onboarding_darken_widget_colors_recursive(void *object)
                 if (is_indexed(image_cf(&header))) {
                     lv_obj_set_style_image_recolor_4413de(object, audio_uart_page_441068(0x33u, 0x33u, 0x33u), 0u);
                     lv_obj_set_style_image_recolor_opa_4413fe(object, 0xffu, 0u);
-                    log_one(4u, 0x10400000u, darken_fn, 0xa9u, indexed_dark, indexed_dark_short, image_cf(&header));
+                    log_one(4u, 0x10400000u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 0xabu, 0xa9u), indexed_dark, indexed_dark_short, image_cf(&header));
                 } else if (image_cf(&header) == LV_CF_L8) {
                     audio_uart_page_4413ce(object, 0x20u, 0u);
-                    log_one(4u, 0x10400000u, darken_fn, 0xadu, l8_dark, l8_dark_short, image_cf(&header));
+                    log_one(4u, 0x10400000u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 0xafu, 0xadu), l8_dark, l8_dark_short, image_cf(&header));
                 }
             } else {
-                log_plain(2u, 0x08000000u, darken_fn, 0xb2u, no_info, no_info_short);
+                log_plain(2u, 0x08000000u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 0xb4u, 0xb2u), no_info, no_info_short);
             }
         }
     }
@@ -291,13 +291,13 @@ void onboarding_resume_widget_colors_recursive(void *object)
                 if (is_indexed(image_cf(&header))) {
                     lv_obj_set_style_image_recolor_4413de(object, audio_uart_page_441068(0xffu, 0xffu, 0xffu), 0u);
                     lv_obj_set_style_image_recolor_opa_4413fe(object, 0xffu, 0u);
-                    log_one(4u, 0x10400000u, resume_fn, 0xdcu, indexed_resume, indexed_resume_short, image_cf(&header));
+                    log_one(4u, 0x10400000u, resume_fn, G2_FW_SINCE(2, 2, 9, 22, 0xdeu, 0xdcu), indexed_resume, indexed_resume_short, image_cf(&header));
                 } else if (image_cf(&header) == LV_CF_L8) {
                     audio_uart_page_4413ce(object, 0xffu, 0u);
-                    log_one(4u, 0x10400000u, resume_fn, 0xe0u, l8_resume, l8_resume_short, image_cf(&header));
+                    log_one(4u, 0x10400000u, resume_fn, G2_FW_SINCE(2, 2, 9, 22, 0xe2u, 0xe0u), l8_resume, l8_resume_short, image_cf(&header));
                 }
             } else {
-                log_plain(2u, 0x08000000u, resume_fn, 0xe5u, no_info, no_info_short);
+                log_plain(2u, 0x08000000u, resume_fn, G2_FW_SINCE(2, 2, 9, 22, 0xe7u, 0xe5u), no_info, no_info_short);
             }
         }
     }

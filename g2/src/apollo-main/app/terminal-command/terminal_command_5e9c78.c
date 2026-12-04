@@ -59,7 +59,7 @@ uint32_t audio_terminal_command_5e9c78(const void *payload,uint32_t length) {
         if(changed_bound!=0u) (void)audio_td_bind_temp_session_response_timer(current);
         audio_terminal_apply_session_id_changed(current,1u);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,722u,changed,
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 732u, 722u),changed,
                                host,listed_current,count,changed_bound);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0d000000u,changed_short,changed_short,
@@ -76,7 +76,7 @@ uint32_t audio_terminal_command_5e9c78(const void *payload,uint32_t length) {
         update_selector=audio_terminal_refresh_session_list_if_visible();
     }
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,736u,stable,
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 746u, 736u),stable,
                            host,listed_current,count,show_selector,update_selector!=0u);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0d400000u,stable_short,stable_short,

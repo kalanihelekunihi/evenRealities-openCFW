@@ -38,7 +38,7 @@ uint32_t audio_terminal_command_5e9900(const void *payload,uint32_t length) {
     if(audio_terminal_display_queue_handle==0u || audio_terminal_ui_mode!=7u) {
         uint32_t has_queue=audio_terminal_display_queue_handle!=0u;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,628u,ignored,
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 638u, 628u),ignored,
                                has_queue,audio_terminal_ui_mode,session);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08c00000u,ignored_short,ignored_short,
@@ -49,7 +49,7 @@ uint32_t audio_terminal_command_5e9900(const void *payload,uint32_t length) {
     (void)audio_td_session_struct_copy_out(payload);
     uint32_t query_id=load_u32(p);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,636u,received,query_id,p+6u);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 646u, 636u),received,query_id,p+6u);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c800000u,received_short,received_short,
                                     query_id,p+6u);
@@ -58,7 +58,7 @@ uint32_t audio_terminal_command_5e9900(const void *payload,uint32_t length) {
         const uint8_t *row=p+i*0x88u;
         uint32_t option_id=load_u32(row+0x408u);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,638u,option,
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 648u, 638u),option,
                                i,option_id,row+0x40eu);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0cc00000u,option_short,option_short,

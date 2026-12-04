@@ -237,7 +237,7 @@ void common_text_scroll_anim_exec_cb_4df9a2(void *obj, int32_t value)
         audio_uart_lv_scroll_to_y_44ea04(obj, value, 0u);
         return;
     }
-    TC_LOG(2u, fn_exec, 0x1c7u, 0x08000000u, ex_invalid, ex_invalid_s);
+    TC_LOG(2u, fn_exec, G2_FW_SINCE(2, 2, 9, 22, 0x1feu, 0x1c7u), 0x08000000u, ex_invalid, ex_invalid_s);
 }
 
 /* common_text_scroll_anim_complete_cb */
@@ -246,19 +246,19 @@ void common_text_scroll_anim_complete_cb_4dfa2c(g2_lv_anim_t *anim)
     common_text_t *text = (common_text_t *)anim->user_data;
     uint8_t rec[FIFO_RECORD_LEN];
 
-    TC_LOG(4u, fn_scroll_done, 0x1d1u, 0x10000000u, sd_done, sd_done_s);
+    TC_LOG(4u, fn_scroll_done, G2_FW_SINCE(2, 2, 9, 22, 0x208u, 0x1d1u), 0x10000000u, sd_done, sd_done_s);
     text->anim_busy = 0u;
     text->anim_target = NULL;
     common_text_update_scroll_state_4df858(text);
     if (ui_common_api_fn_00509dfa(text->fifo) != 0)
         return;
-    TC_LOG(4u, fn_scroll_done, 0x1dcu, 0x10000000u, sd_cached, sd_cached_s);
+    TC_LOG(4u, fn_scroll_done, G2_FW_SINCE(2, 2, 9, 22, 0x213u, 0x1dcu), 0x10000000u, sd_cached, sd_cached_s);
     if (ui_common_api_fn_00509e14(text->fifo, rec, FIFO_RECORD_LEN) != (int32_t)FIFO_RECORD_LEN)
         return;
     uint8_t event = rec[0];
     uint16_t a = (uint16_t)(rec[1] | (rec[2] << 8));
     uint16_t b = (uint16_t)(rec[3] | (rec[4] << 8));
-    TC_LOG(4u, fn_scroll_done, 0x1e2u, 0x10400000u, sd_reinject, sd_reinject_s, event);
+    TC_LOG(4u, fn_scroll_done, G2_FW_SINCE(2, 2, 9, 22, 0x219u, 0x1e2u), 0x10400000u, sd_reinject, sd_reinject_s, event);
     (void)common_text_container_inject_event_4e033c(text, event, a, b);
 }
 
@@ -270,7 +270,7 @@ void common_text_scroll_with_anim_4dfb78(common_text_t *text, int32_t target_y, 
     if (text == NULL || text->scroll_container == NULL)
         return;
     if (audio_terminal_ui_object_valid_43e2ea(text->scroll_container) == 0u) {
-        TC_LOG(2u, fn_scroll, 0x1f2u, 0x08000000u, sw_invalid, sw_invalid_s);
+        TC_LOG(2u, fn_scroll, G2_FW_SINCE(2, 2, 9, 22, 0x229u, 0x1f2u), 0x08000000u, sw_invalid, sw_invalid_s);
         return;
     }
     text->anim_target = text->scroll_container;
@@ -285,7 +285,7 @@ void common_text_scroll_with_anim_4dfb78(common_text_t *text, int32_t target_y, 
     a.completed_cb = common_text_scroll_anim_complete_cb_4dfa2c;
     a.user_data = text;
     (void)audio_uart_lv_anim_start_450408(&a);
-    TC_LOG(4u, fn_scroll, 0x206u, 0x10c00000u, sw_started, sw_started_s,
+    TC_LOG(4u, fn_scroll, G2_FW_SINCE(2, 2, 9, 22, 0x23du, 0x206u), 0x10c00000u, sw_started, sw_started_s,
            audio_uart_lv_obj_y_44e498(text->scroll_container), target_y, duration);
 }
 
@@ -302,23 +302,23 @@ void common_text_rubber_band_anim_complete_cb_4dfcc0(g2_lv_anim_t *anim)
     uint8_t rec[FIFO_RECORD_LEN];
     int32_t y;
 
-    TC_LOG(4u, fn_rubber_done, 0x216u, 0x10000000u, rb_done, rb_done_s);
+    TC_LOG(4u, fn_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0x24du, 0x216u), 0x10000000u, rb_done, rb_done_s);
     if (text->content_container != NULL &&
         (y = audio_uart_lv_obj_y_43fce0(text->content_container)) != 0) {
-        TC_LOG(4u, fn_rubber_done, 0x21cu, 0x10400000u, rb_reset, rb_reset_s, y);
+        TC_LOG(4u, fn_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0x253u, 0x21cu), 0x10400000u, rb_reset, rb_reset_s, y);
         audio_uart_page_43f142((uint32_t)(uintptr_t)text->content_container, 0u);
     }
     text->anim_busy = 0u;
     text->anim_target = NULL;
     if (ui_common_api_fn_00509dfa(text->fifo) != 0)
         return;
-    TC_LOG(4u, fn_rubber_done, 0x227u, 0x10000000u, rb_cached, rb_cached_s);
+    TC_LOG(4u, fn_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0x25eu, 0x227u), 0x10000000u, rb_cached, rb_cached_s);
     if (ui_common_api_fn_00509e14(text->fifo, rec, FIFO_RECORD_LEN) != (int32_t)FIFO_RECORD_LEN)
         return;
     uint8_t event = rec[0];
     uint16_t a = (uint16_t)(rec[1] | (rec[2] << 8));
     uint16_t b = (uint16_t)(rec[3] | (rec[4] << 8));
-    TC_LOG(4u, fn_rubber_done, 0x22du, 0x10400000u, rb_reinject, rb_reinject_s, event);
+    TC_LOG(4u, fn_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0x264u, 0x22du), 0x10400000u, rb_reinject, rb_reinject_s, event);
     (void)common_text_container_inject_event_4e033c(text, event, a, b);
 }
 
@@ -333,15 +333,15 @@ void common_text_trigger_rubber_band_4dfe50(common_text_t *text, uint8_t is_top)
     if (text == NULL || text->scroll_container == NULL || text->content_container == NULL)
         return;
     if ((y = audio_uart_lv_obj_y_43fce0(text->content_container)) != 0) {
-        TC_LOG(2u, fn_trigger, 0x23eu, 0x08400000u, tr_not_zero, tr_not_zero_s, y);
+        TC_LOG(2u, fn_trigger, G2_FW_SINCE(2, 2, 9, 22, 0x275u, 0x23eu), 0x08400000u, tr_not_zero, tr_not_zero_s, y);
         audio_uart_page_43f142((uint32_t)(uintptr_t)text->content_container, 0u);
     }
     if (is_top == 0u) {
         stretch_y = -RUBBER_BAND_PX;
-        TC_LOG(4u, fn_trigger, 0x24cu, 0x10800000u, tr_bottom, tr_bottom_s, 0, -RUBBER_BAND_PX);
+        TC_LOG(4u, fn_trigger, G2_FW_SINCE(2, 2, 9, 22, 0x283u, 0x24cu), 0x10800000u, tr_bottom, tr_bottom_s, 0, -RUBBER_BAND_PX);
     } else {
         stretch_y = RUBBER_BAND_PX;
-        TC_LOG(4u, fn_trigger, 0x248u, 0x10800000u, tr_top, tr_top_s, 0, RUBBER_BAND_PX);
+        TC_LOG(4u, fn_trigger, G2_FW_SINCE(2, 2, 9, 22, 0x27fu, 0x248u), 0x10800000u, tr_top, tr_top_s, 0, RUBBER_BAND_PX);
     }
     audio_uart_lv_anim_init_4503d6(&a);
     a.var = text->content_container;
@@ -364,14 +364,14 @@ bool common_text_try_extend_animation_4dfff8(common_text_t *text, uint8_t event,
 {
     if (text->anim_target == NULL ||
         audio_terminal_ui_object_valid_43e2ea(text->anim_target) == 0u) {
-        TC_LOG(2u, fn_extend, 0x26bu, 0x08000000u, te_invalid, te_invalid_s);
+        TC_LOG(2u, fn_extend, G2_FW_SINCE(2, 2, 9, 22, 0x2a2u, 0x26bu), 0x08000000u, te_invalid, te_invalid_s);
         text->anim_target = NULL;
         return false;
     }
     g2_lv_anim_t *anim = (g2_lv_anim_t *)audio_uart_page_lv_anim_lookup_450566(
         text->anim_target, (void *)common_text_scroll_anim_exec_cb_4df9a2);
     if (anim == NULL) {
-        TC_LOG(2u, fn_extend, 0x273u, 0x08000000u, te_no_anim, te_no_anim_s);
+        TC_LOG(2u, fn_extend, G2_FW_SINCE(2, 2, 9, 22, 0x2aau, 0x273u), 0x08000000u, te_no_anim, te_no_anim_s);
         return false;
     }
     int32_t original_target = anim->end_value;
@@ -380,16 +380,16 @@ bool common_text_try_extend_animation_4dfff8(common_text_t *text, uint8_t event,
     int32_t max_scroll = audio_uart_lv_scroll_bottom_44e4bc(text->anim_target) + scroll_top;
     int32_t dist_to_bottom = max_scroll - original_target;
     int32_t dist_to_top = original_target;
-    TC_LOG(4u, fn_extend, 0x282u, 0x11400000u, te_state, te_state_s, event, original_target,
+    TC_LOG(4u, fn_extend, G2_FW_SINCE(2, 2, 9, 22, 0x2b9u, 0x282u), 0x11400000u, te_state, te_state_s, event, original_target,
            max_scroll, dist_to_bottom, dist_to_top);
 
     int32_t direction = (event == 0u) ? -1 : 1;
     if (direction >= 1 && dist_to_bottom < 3) {
-        TC_LOG(4u, fn_extend, 0x289u, 0x10000000u, te_bottom, te_bottom_s);
+        TC_LOG(4u, fn_extend, G2_FW_SINCE(2, 2, 9, 22, 0x2c0u, 0x289u), 0x10000000u, te_bottom, te_bottom_s);
         return false;
     }
     if (direction < 0 && dist_to_top < 3) {
-        TC_LOG(4u, fn_extend, 0x28fu, 0x10000000u, te_top, te_top_s);
+        TC_LOG(4u, fn_extend, G2_FW_SINCE(2, 2, 9, 22, 0x2c6u, 0x28fu), 0x10000000u, te_top, te_top_s);
         return false;
     }
     int32_t step = common_text_calc_scroll_step_4df97c((int32_t)a, (int32_t)b);
@@ -398,7 +398,7 @@ bool common_text_try_extend_animation_4dfff8(common_text_t *text, uint8_t event,
         target = 0;
     else if (max_scroll < target)
         target = max_scroll;
-    TC_LOG(4u, fn_extend, 0x2a1u, 0x10c00000u, te_extend, te_extend_s, original_target, target,
+    TC_LOG(4u, fn_extend, G2_FW_SINCE(2, 2, 9, 22, 0x2d8u, 0x2a1u), 0x10c00000u, te_extend, te_extend_s, original_target, target,
            step * direction);
     (void)audio_uart_lv_style_unlink_450500(text->anim_target,
                                             (void *)common_text_scroll_anim_exec_cb_4df9a2);
@@ -430,37 +430,37 @@ int32_t common_text_container_inject_event_4e033c(common_text_t *text, uint8_t e
     int32_t result;
 
     if (text == NULL) {
-        TC_LOG(1u, fn_inject, 0x2bau, 0x04000000u, ie_null, ie_null_s);
+        TC_LOG(1u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x2f1u, 0x2bau), 0x04000000u, ie_null, ie_null_s);
         return -1;
     }
     if (text->scroll_container == NULL || text->content_container == NULL) {
-        TC_LOG(2u, fn_inject, 0x2bfu, 0x08000000u, ie_not_init, ie_not_init_s);
+        TC_LOG(2u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x2f6u, 0x2bfu), 0x08000000u, ie_not_init, ie_not_init_s);
         return -1;
     }
     if (event != COMMON_TEXT_EVENT_DOWN && event != COMMON_TEXT_EVENT_UP &&
         event != COMMON_TEXT_EVENT_UPDATE) {
-        TC_LOG(4u, fn_inject, 0x2c7u, 0x10400000u, ie_unknown, ie_unknown_s, event);
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x2feu, 0x2c7u), 0x10400000u, ie_unknown, ie_unknown_s, event);
         return 1;
     }
 
     if (text->anim_busy != 0u) {
-        TC_LOG(4u, fn_inject, 0x2cdu, 0x10000000u, ie_busy, ie_busy_s);
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x304u, 0x2cdu), 0x10000000u, ie_busy, ie_busy_s);
         if (event == COMMON_TEXT_EVENT_DOWN || event == COMMON_TEXT_EVENT_UP) {
             if (common_text_try_extend_animation_4dfff8(text, event, a, b)) {
-                TC_LOG(4u, fn_inject, 0x2d2u, 0x10000000u, ie_extended, ie_extended_s);
+                TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x309u, 0x2d2u), 0x10000000u, ie_extended, ie_extended_s);
                 return 0;
             }
-            TC_LOG(4u, fn_inject, 0x2d6u, 0x10000000u, ie_cannot, ie_cannot_s);
-            TC_FIFO_PUSH(0x2deu, result);
+            TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x30du, 0x2d6u), 0x10000000u, ie_cannot, ie_cannot_s);
+            TC_FIFO_PUSH(G2_FW_SINCE(2, 2, 9, 22, 0x315u, 0x2deu), result);
             return result;
         }
-        TC_LOG(4u, fn_inject, 0x2e5u, 0x10000000u, ie_nonscroll, ie_nonscroll_s);
-        TC_FIFO_PUSH(0x2edu, result);
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x31cu, 0x2e5u), 0x10000000u, ie_nonscroll, ie_nonscroll_s);
+        TC_FIFO_PUSH(G2_FW_SINCE(2, 2, 9, 22, 0x324u, 0x2edu), result);
         return result;
     }
 
     common_text_update_scroll_state_4df858(text);
-    TC_LOG(4u, fn_inject, 0x2fau, 0x11000000u, ie_state, ie_state_s, event, text->scrollable,
+    TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x331u, 0x2fau), 0x11000000u, ie_state, ie_state_s, event, text->scrollable,
            text->at_top, text->at_bottom);
 
     if (event == COMMON_TEXT_EVENT_DOWN) {
@@ -504,7 +504,7 @@ int32_t common_text_container_inject_event_4e033c(common_text_t *text, uint8_t e
         TC_LOG(2u, fn_inject, 0x374u, 0x08400000u, ie_unknown2, ie_unknown2_s, event);
         return -1;
     } else if (text->scrollable == 0u) {
-        TC_LOG(4u, fn_inject, 0x301u, 0x10000000u, up_flat, up_flat_s);
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x338u, 0x301u), 0x10000000u, up_flat, up_flat_s);
         if (text->event_cb != NULL)
             (void)text->event_cb(1u, text->user_data);
         common_text_trigger_rubber_band_4dfe50(text, 1u);
@@ -517,7 +517,7 @@ int32_t common_text_container_inject_event_4e033c(common_text_t *text, uint8_t e
         TC_LOG(4u, fn_inject, 0x323u, 0x10800000u, up_scroll, up_scroll_s, from, to);
         common_text_scroll_with_anim_4dfb78(text, to, SCROLL_ANIM_MS);
     } else {
-        TC_LOG(4u, fn_inject, 0x30eu, 0x10000000u, up_top, up_top_s);
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x345u, 0x30eu), 0x10000000u, up_top, up_top_s);
         if (text->event_cb != NULL)
             (void)text->event_cb(1u, text->user_data);
         common_text_trigger_rubber_band_4dfe50(text, 1u);

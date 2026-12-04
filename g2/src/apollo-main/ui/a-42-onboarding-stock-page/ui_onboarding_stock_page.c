@@ -350,11 +350,11 @@ void ui_onboarding_stock_sub_0050E870(void);
 uint32_t ui_onboarding_stock_sub_0050CA56(g2_onboarding_stock_record_t *out, uint16_t index)
 {
     if (out == NULL) {
-        log0(1u, peek_fn, 0xbbu, peek_null, peek_null_short);
+        log0(1u, peek_fn, G2_FW_SINCE(2, 2, 9, 22, 0xc1u, 0xbbu), peek_null, peek_null_short);
         return 0u;
     }
     if (index >= g2_onboarding_stock_count_2012a020) {
-        log2(2u, peek_fn, 0xc0u, peek_range, peek_range_short, index, g2_onboarding_stock_count_2012a020);
+        log2(2u, peek_fn, G2_FW_SINCE(2, 2, 9, 22, 0xc6u, 0xc0u), peek_range, peek_range_short, index, g2_onboarding_stock_count_2012a020);
         return 0u;
     }
     (void)audio_queue_copy_bytes(out, &g2_onboarding_stock_data_201280a0[index], sizeof(*out));
@@ -485,7 +485,7 @@ void ui_onboarding_stock_sub_0050D35A(g2_onboarding_stock_container_t *c, int32_
     int32_t r;
 
     if (c == NULL) {
-        log0(1u, load_fn, 0x21au, load_null, load_null_short);
+        log0(1u, load_fn, G2_FW_SINCE(2, 2, 9, 22, 0x220u, 0x21au), load_null, load_null_short);
         return;
     }
     for (r = 0; r < STOCK_ROWS; r++) {
@@ -582,7 +582,7 @@ int32_t ui_onboarding_stock_sub_0050D894(void *parent)
     int32_t base;
 
     if (parent == NULL) {
-        log0(1u, init_fn, 0x522u, init_null, init_null_short);
+        log0(1u, init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x524u, 0x522u), init_null, init_null_short);
         return -1;
     }
     if (g2_onboarding_stock_ext_fifo_20074dc4 != NULL) {
@@ -591,12 +591,12 @@ int32_t ui_onboarding_stock_sub_0050D894(void *parent)
     }
     g2_onboarding_stock_ext_fifo_20074dc4 = ui_common_api_fn_00509c1c();
     if (g2_onboarding_stock_ext_fifo_20074dc4 == NULL) {
-        log0(1u, init_fn, 0x52du, init_fifo_failed, init_fifo_failed_short);
+        log0(1u, init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x52fu, 0x52du), init_fifo_failed, init_fifo_failed_short);
         return -1;
     }
     g2_onboarding_stock_expanded_frame_20074dd4 = audio_uart_page_43de82(parent);
     if (g2_onboarding_stock_expanded_frame_20074dd4 == NULL) {
-        log0(1u, init_fn, 0x534u, init_frame_failed, init_frame_failed_short);
+        log0(1u, init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x536u, 0x534u), init_frame_failed, init_frame_failed_short);
         return -1;
     }
     frame = g2_onboarding_stock_expanded_frame_20074dd4;
@@ -617,7 +617,7 @@ int32_t ui_onboarding_stock_sub_0050D894(void *parent)
     ui_onboarding_stock_sub_0050D35A(&m->container[0], 0);
     g2_onboarding_stock_ext_widget_init_flag_20074dbc = 1;
     ui_onboarding_stock_sub_0050E7F0();
-    log1(3u, init_fn, 0x579u, init_ok, init_ok_short, ui_onboarding_stock_sub_0050CB28());
+    log1(3u, init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x57bu, 0x579u), init_ok, init_ok_short, ui_onboarding_stock_sub_0050CB28());
     return 0;
 }
 
@@ -908,7 +908,7 @@ void ui_onboarding_stock_sub_0050E7F0(void)
     for (i = 0; i < 4; i++)
         g2_onboarding_stock_widget_objs_20074dd8[i] = NULL;
     if (g2_onboarding_stock_expanded_frame_20074dd4 == NULL)
-        log0(2u, expanded_fn, 0x978u, expanded_null, expanded_null_short);
+        log0(2u, expanded_fn, G2_FW_SINCE(2, 2, 9, 22, 0x976u, 0x978u), expanded_null, expanded_null_short);
 }
 
 /* onboarding_stock_switch_to_widget_container: forgets the expanded page. */
@@ -921,5 +921,5 @@ void ui_onboarding_stock_sub_0050E870(void)
     for (i = 0; i < 4; i++)
         g2_onboarding_stock_expanded_objs_20074de8[i] = NULL;
     if (g2_onboarding_stock_widget_frame_20074dd0 == NULL)
-        log0(2u, widget_fn, 0x994u, widget_null, widget_null_short);
+        log0(2u, widget_fn, G2_FW_SINCE(2, 2, 9, 22, 0x992u, 0x994u), widget_null, widget_null_short);
 }

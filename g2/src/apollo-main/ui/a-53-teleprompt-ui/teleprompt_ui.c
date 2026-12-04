@@ -488,7 +488,7 @@ int32_t common_ui_get_scroll_y_5546be(void *obj, int32_t offset, int32_t speed, 
 
     if (obj == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x187u), scroll_null);
+            audio_log_extended(1u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x25bu, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x187u)), scroll_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, scroll_null_short, scroll_null_short);
         return 0;
@@ -509,28 +509,28 @@ int32_t common_ui_get_scroll_y_5546be(void *obj, int32_t offset, int32_t speed, 
         target = current;
 
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 7, 14, 0x190u, 0x1a8u), scroll_fmt, offset, speed, current,
+        audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x27cu, G2_FW_SINCE(2, 2, 7, 14, 0x190u, 0x1a8u)), scroll_fmt, offset, speed, current,
                            max, target);
     if (log_compressed_on())
         (void)compress_log_output(0x11400000u, scroll_fmt_short, scroll_fmt_short, offset, speed, current, max,
                                   target);
     if (max < 1) {
         if (log_extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 7, 14, 0x192u, 0x1aau), no_scroll);
+            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x27eu, G2_FW_SINCE(2, 2, 7, 14, 0x192u, 0x1aau)), no_scroll);
         if (log_compressed_on())
             (void)compress_log_output(0x10000000u, no_scroll_short, no_scroll_short);
         return 0;
     }
     if (target < 0) {
         if (log_extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 7, 14, 0x198u, 0x1b0u), clamp_min, target);
+            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x284u, G2_FW_SINCE(2, 2, 7, 14, 0x198u, 0x1b0u)), clamp_min, target);
         if (log_compressed_on())
             (void)compress_log_output(0x10400000u, clamp_min_short, clamp_min_short, target);
         return 0;
     }
     if (max < target) {
         if (log_extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x1b5u), clamp_max, target, max);
+            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x289u, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x1b5u)), clamp_max, target, max);
         if (log_compressed_on())
             (void)compress_log_output(0x10800000u, clamp_max_short, clamp_max_short, target, max);
         return max;
@@ -841,7 +841,7 @@ int32_t teleprompt_ui_get_scroll_y_by_offset_55a538(void *obj, int32_t offset, i
 
     if (obj == NULL || ui->line_box == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_by_offset, 0x1b3u, by_offset_null);
+            audio_log_extended(1u, module_tag, source_file, fn_by_offset, G2_FW_SINCE(2, 2, 9, 22, 0x29fu, 0x1b3u), by_offset_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, by_offset_null_short, by_offset_null_short);
         return 0;
@@ -867,7 +867,7 @@ int32_t teleprompt_ui_get_scroll_y_by_offset_55a538(void *obj, int32_t offset, i
     if (max < target)
         target = max;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_by_offset, 0x1d7u, by_offset_fmt, offset, speed, base, max,
+        audio_log_extended(4u, module_tag, source_file, fn_by_offset, G2_FW_SINCE(2, 2, 9, 22, 0x2c3u, 0x1d7u), by_offset_fmt, offset, speed, base, max,
                            target);
     if (log_compressed_on())
         (void)compress_log_output(0x11400000u, by_offset_fmt_short, by_offset_fmt_short, offset, speed, base, max,

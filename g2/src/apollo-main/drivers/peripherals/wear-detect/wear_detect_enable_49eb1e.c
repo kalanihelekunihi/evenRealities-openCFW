@@ -17,7 +17,7 @@ uint32_t audio_wear_detect_get_enable_49ead8(void) {
 void audio_wear_detect_set_enable_49eb1e(uint32_t requested) {
     uint32_t enable=(uint8_t)requested;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,0x42u,message,enable);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x44u, 0x42u),message,enable);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c400000u,short_message,short_message,enable);
     if(enable!=audio_wear_detect_get_enable_49ead8()) {

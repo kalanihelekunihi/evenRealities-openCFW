@@ -35,7 +35,7 @@ uint32_t audio_terminal_command_5e9ec8(const void *payload,uint32_t length) {
     }
     (void)audio_terminal_request_display(result==0u?32u:33u,0u);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,778u,message,result);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 790u, 778u),message,result);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c400000u,short_message,short_message,result);
     return 0;

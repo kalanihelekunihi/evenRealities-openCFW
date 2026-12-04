@@ -25,13 +25,13 @@ uint32_t audio_terminal_command_route_5ea028(uint32_t event,
     uint32_t id=(uint8_t)event;
     if(id>=13u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,835u,invalid_message,id);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 850u, 835u),invalid_message,id);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,invalid_short,invalid_short,id);
         return UINT32_MAX;
     }
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,839u,received_message,
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 854u, 839u),received_message,
                            id,audio_terminal_event_name_5ea004(id));
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c800000u,received_short,received_short,
@@ -39,7 +39,7 @@ uint32_t audio_terminal_command_route_5ea028(uint32_t event,
     audio_terminal_command_handler handler=audio_terminal_command_handlers[id];
     if(handler==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,843u,unsupported_message,
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 858u, 843u),unsupported_message,
                                id,audio_terminal_event_name_5ea004(id));
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08800000u,unsupported_short,

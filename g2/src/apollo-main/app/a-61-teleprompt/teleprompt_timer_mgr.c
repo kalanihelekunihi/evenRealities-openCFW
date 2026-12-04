@@ -207,11 +207,11 @@ void teleprompt_timer_auto_scroll_stop_588ecc(void)
 void teleprompt_timer_start_by_config_588f1a(uint8_t type)
 {
     if (type >= TP_TIMER_TYPES || type == 0u) {
-        TIMER_LOG(1u, fn_start_by_config, 0x9bu, 0x04400000u, msg_invalid_type, type);
+        TIMER_LOG(1u, fn_start_by_config, G2_FW_SINCE(2, 2, 9, 22, 0xa9u, 0x9bu), 0x04400000u, msg_invalid_type, type);
         return;
     }
     if (g2_teleprompt_timer_ops_77c52c[type].start == NULL) {
-        TIMER_LOG(1u, fn_start_by_config, 0xa2u, 0x04400000u, msg_no_start, type);
+        TIMER_LOG(1u, fn_start_by_config, G2_FW_SINCE(2, 2, 9, 22, 0xb0u, 0xa2u), 0x04400000u, msg_no_start, type);
         return;
     }
     g2_teleprompt_timer_ops_77c52c[type].start();
@@ -220,11 +220,11 @@ void teleprompt_timer_start_by_config_588f1a(uint8_t type)
 void teleprompt_timer_stop_by_config_588fe4(uint8_t type)
 {
     if (type >= TP_TIMER_TYPES || type == 0u) {
-        TIMER_LOG(1u, fn_stop_by_config, 0xadu, 0x04400000u, msg_invalid_type, type);
+        TIMER_LOG(1u, fn_stop_by_config, G2_FW_SINCE(2, 2, 9, 22, 0xbbu, 0xadu), 0x04400000u, msg_invalid_type, type);
         return;
     }
     if (g2_teleprompt_timer_ops_77c52c[type].stop == NULL) {
-        TIMER_LOG(1u, fn_stop_by_config, 0xb4u, 0x04400000u, msg_no_stop, type);
+        TIMER_LOG(1u, fn_stop_by_config, G2_FW_SINCE(2, 2, 9, 22, 0xc2u, 0xb4u), 0x04400000u, msg_no_stop, type);
         return;
     }
     g2_teleprompt_timer_ops_77c52c[type].stop();
@@ -275,7 +275,7 @@ void teleprompt_timer_mgr_init_589152(void)
     g2_teleprompt_countdown_running_2007502b = 0u;
     g2_teleprompt_countdown_deadline_20074a74 = 0u;
     g2_teleprompt_auto_scroll_deadline_20074a78 = 0u;
-    TIMER_LOG(4u, fn_init, 0x110u, 0x10000000u, msg_init);
+    TIMER_LOG(4u, fn_init, G2_FW_SINCE(2, 2, 9, 22, 0x11eu, 0x110u), 0x10000000u, msg_init);
 }
 
 void teleprompt_timer_mgr_deinit_5891b6(void)
@@ -287,7 +287,7 @@ void teleprompt_timer_mgr_deinit_5891b6(void)
     g2_teleprompt_countdown_running_2007502b = 0u;
     g2_teleprompt_countdown_deadline_20074a74 = 0u;
     g2_teleprompt_auto_scroll_deadline_20074a78 = 0u;
-    TIMER_LOG(4u, fn_deinit, 0x120u, 0x10000000u, msg_deinit);
+    TIMER_LOG(4u, fn_deinit, G2_FW_SINCE(2, 2, 9, 22, 0x12eu, 0x120u), 0x10000000u, msg_deinit);
     for (int32_t type = TP_TIMER_COUNTDOWN; type < (int32_t)TP_TIMER_TYPES; type++)
         teleprompt_timer_stop_by_config_588fe4((uint8_t)type);
 }

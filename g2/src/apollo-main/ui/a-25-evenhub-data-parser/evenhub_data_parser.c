@@ -54,7 +54,7 @@ void evenhub_data_mutex_init_4d9b34(void)
 void evenhub_lock_data_4d9b4a(void)
 {
     if (g2_evenhub_data_mutex_2007458c == NULL) {
-        EH_DP_LOG(1u, fn_lock, 0x48u, 0x04000000u, "evenhub_lock_data: mutex is NULL");
+        EH_DP_LOG(1u, fn_lock, G2_FW_SINCE(2, 2, 9, 22, 0x4du, 0x48u), 0x04000000u, "evenhub_lock_data: mutex is NULL");
         return;
     }
     (void)osMutexAcquire(g2_evenhub_data_mutex_2007458c, 0xffffffffu);
@@ -63,7 +63,7 @@ void evenhub_lock_data_4d9b4a(void)
 void evenhub_unlock_data_4d9ba6(void)
 {
     if (g2_evenhub_data_mutex_2007458c == NULL) {
-        EH_DP_LOG(1u, fn_unlock, 0x51u, 0x04000000u, "evenhub_unlock_data: mutex is NULL");
+        EH_DP_LOG(1u, fn_unlock, G2_FW_SINCE(2, 2, 9, 22, 0x56u, 0x51u), 0x04000000u, "evenhub_unlock_data: mutex is NULL");
         return;
     }
     (void)osMutexRelease(g2_evenhub_data_mutex_2007458c);
@@ -334,11 +334,11 @@ int32_t common_imu_setting_4da720(uint32_t enable, int32_t report_freq)
         (void)HUB_Open(EVENHUB_HUB_IMU);
         int32_t param = report_freq;
         (void)audio_hub_parameter_config_4a6e3c(EVENHUB_HUB_IMU, &param);
-        EH_DP_LOG(2u, fn_imu_setting, 0x202u, 0x08400000u,
+        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 2, 9, 22, 0x25cu, 0x202u), 0x08400000u,
                   "common_imu_setting_cmd imu_report_en = 1, report_frq = %d", report_freq);
     } else {
         (void)HUB_Close(EVENHUB_HUB_IMU);
-        EH_DP_LOG(2u, fn_imu_setting, 0x205u, 0x08000000u, "common_imu_setting_cmd imu_report_en = 0");
+        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 2, 9, 22, 0x25fu, 0x205u), 0x08000000u, "common_imu_setting_cmd imu_report_en = 0");
     }
     return 0;
 }

@@ -382,14 +382,14 @@ void BleConnectStatusNotifyCallback_49e486(uint32_t event, const void *payload)
 {
     const uint8_t *data = payload;
     if (LOG_EXT_ON())
-        audio_log_extended(3u, module_tag, source_file, ble_cb_fn, 0x422u, ble_event, event);
+        audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 2, 9, 22, 0x44eu, 0x422u), ble_event, event);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x0c400000u, ble_event_short, ble_event_short, event);
     if (event == 0u) {
         uint8_t state = data[0];
         uint8_t msg[2];
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, ble_cb_fn, 0x425u, ble_data, state);
+            audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 2, 9, 22, 0x451u, 0x425u), ble_data, state);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c400000u, ble_data_short, ble_data_short, state);
         audio_uart_buffer_zero(msg, sizeof msg, 0u);
@@ -401,7 +401,7 @@ void BleConnectStatusNotifyCallback_49e486(uint32_t event, const void *payload)
         uint8_t state = data[0];
         uint8_t msg[3];
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, ble_cb_fn, 0x42du, ble_data, state);
+            audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 2, 9, 22, 0x459u, 0x42du), ble_data, state);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c400000u, ble_data_short, ble_data_short, state);
         audio_uart_buffer_zero(msg, sizeof msg, 0u);
@@ -413,7 +413,7 @@ void BleConnectStatusNotifyCallback_49e486(uint32_t event, const void *payload)
             msg[1] = 1u;
         } else {
             if (LOG_EXT_ON())
-                audio_log_extended(2u, module_tag, source_file, ble_cb_fn, 0x436u, ble_unsupported, state);
+                audio_log_extended(2u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 2, 9, 22, 0x462u, 0x436u), ble_unsupported, state);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x08400000u, ble_unsupported_short, ble_unsupported_short, state);
             return;

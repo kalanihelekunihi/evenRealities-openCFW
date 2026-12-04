@@ -26,7 +26,7 @@ static const char unknown_short[] =
 void audio_conversate_ui_slot_fade_5b1072(uint32_t object, uint32_t mode) {
     if (object == 0u || audio_terminal_ui_object_valid_43e2ea(object) == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, source, function, 0x122u,
+            audio_log_extended(2u, module, source, function, G2_FW_SINCE(2, 2, 9, 22, 0x124u, 0x122u),
                                invalid);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x08000000u, invalid_short,
@@ -44,7 +44,7 @@ void audio_conversate_ui_slot_fade_5b1072(uint32_t object, uint32_t mode) {
         return;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, source, function, 0x132u,
+        audio_log_extended(2u, module, source, function, G2_FW_SINCE(2, 2, 9, 22, 0x134u, 0x132u),
                            unknown, (uint8_t)mode);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x08400000u, unknown_short,

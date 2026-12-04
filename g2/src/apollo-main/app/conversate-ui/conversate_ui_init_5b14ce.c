@@ -37,7 +37,7 @@ void audio_conversate_ui_start_5b14ce(uint32_t parent) {
     audio_conversate_timer_init_5b3cba();
     audio_terminal_list_anim_init_58966c();
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 429u, message);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 431u, 429u), message);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x10000000u, short_message, short_message);
 }

@@ -234,7 +234,7 @@ uint32_t APP_PbTxEncodeFileListRequest(const uint8_t *request)
     g2_teleprompt_pb_msg_t *msg =
         tx_begin(TP_CMD_FILE_LIST_REQUEST, (uint8_t)(g2_teleprompt_pb_last_magic_20074ffe + 1u), 8u);
     msg->u.u8 = *request;
-    return tx_finish(fn_file_list_request, 0x9eu, dump_file_list_request, 1u);
+    return tx_finish(fn_file_list_request, G2_FW_SINCE(2, 2, 9, 22, 0xd1u, 0x9eu), dump_file_list_request, 1u);
 }
 
 /* request: {u16 name_len; char name[0x40]} (66 bytes). */
@@ -243,7 +243,7 @@ uint32_t APP_PbTxEncodeFileSelect(const void *request)
     g2_teleprompt_pb_msg_t *msg =
         tx_begin(TP_CMD_FILE_SELECT, (uint8_t)(g2_teleprompt_pb_last_magic_20074ffe + 1u), 9u);
     (void)audio_queue_copy_bytes(msg->u.file_select, request, sizeof msg->u.file_select);
-    return tx_finish(fn_file_select, 0xb8u, dump_file_select, 1u);
+    return tx_finish(fn_file_select, G2_FW_SINCE(2, 2, 9, 22, 0xebu, 0xb8u), dump_file_select, 1u);
 }
 
 uint32_t APP_PbTxEncodePageDataRequest(const uint32_t *page)
@@ -251,7 +251,7 @@ uint32_t APP_PbTxEncodePageDataRequest(const uint32_t *page)
     g2_teleprompt_pb_msg_t *msg =
         tx_begin(TP_CMD_PAGE_DATA_REQUEST, (uint8_t)(g2_teleprompt_pb_last_magic_20074ffe + 1u), 10u);
     msg->u.u32 = *page;
-    return tx_finish(fn_page_data_request, 0xd2u, dump_page_data_request, 1u);
+    return tx_finish(fn_page_data_request, G2_FW_SINCE(2, 2, 9, 22, 0x105u, 0xd2u), dump_page_data_request, 1u);
 }
 
 /* sync: {page_id, line_id, mode}. */

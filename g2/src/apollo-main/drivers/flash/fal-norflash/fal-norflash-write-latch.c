@@ -38,7 +38,7 @@ uint32_t g2_norflash_write_enable_470670(void)
     uint32_t result = g2_norflash_erase_command_47021c(6u, 0u, 0u,
                                                          0u, 0u);
     if (result != 0u)
-        report_failure(1u, enable_function, 1010u, 0x04000000u);
+        report_failure(1u, enable_function, G2_FW_SINCE(2, 2, 9, 22, 1103u, 1010u), 0x04000000u);
     return result;
 }
 
@@ -47,6 +47,6 @@ uint32_t g2_norflash_write_disable_4706e0(void)
     uint32_t result = g2_norflash_erase_command_47021c(4u, 0u, 0u,
                                                          0u, 0u);
     if (result != 0u)
-        report_failure(2u, disable_function, 1022u, 0x08000000u);
+        report_failure(2u, disable_function, G2_FW_SINCE(2, 2, 9, 22, 1115u, 1022u), 0x08000000u);
     return result;
 }

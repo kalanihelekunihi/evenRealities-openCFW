@@ -19,7 +19,7 @@ void audio_wear_child_46805a(uint32_t unused) {
     if(audio_log_wake_allowed()!=0u &&
        audio_quicklist_refresh_enabled_4434d0(0x10u)==1u)return;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,0x83u,message);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x85u, 0x83u),message);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c000000u,short_message,short_message);
     audio_uart_master_display_start(0x10u,0,0u,0u);

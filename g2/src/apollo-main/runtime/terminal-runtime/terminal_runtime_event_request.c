@@ -44,7 +44,7 @@ void audio_terminal_request_runtime_event_if_allowed(uint32_t ble_status) {
         return;
     }
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(2u,module,path,function,236u,dropped,
+        audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 242u, 236u),dropped,
                            mode,audio_terminal_runtime_saved_session);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x08800000u,dropped_short,dropped_short,

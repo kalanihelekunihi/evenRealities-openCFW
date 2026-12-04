@@ -15,7 +15,7 @@ static const char message[]="InputDevType = %d, eventID = %d, diffx = %d, speed 
 static const char compact[]="[input.manager]InputDevType = %d, eventID = %d, diffx = %d, speed = %d";
 void audio_uart_ring_touch_event_4c5916(uint16_t type,uint32_t event_id,uint8_t dx,uint8_t speed) {
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x61u,message,type,event_id,dx,speed);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x63u, 0x61u),message,type,event_id,dx,speed);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x11000000u,compact,compact,type,event_id,dx,speed);
     uint8_t event[12];

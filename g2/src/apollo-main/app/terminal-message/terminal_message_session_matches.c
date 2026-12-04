@@ -19,7 +19,7 @@ uint32_t audio_terminal_message_session_matches(uint32_t session,const char *kin
     if(session==current) return 1u;
     const char *label=kind!=0 ? kind : fallback;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(2u,module,path,function,45u,stale,
+        audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 51u, 45u),stale,
                            label,session,current);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x08c00000u,stale_short,stale_short,

@@ -44,17 +44,17 @@ uint32_t g2_norflash_set_serial_470d7c(const void *configuration)
 {
     uint32_t controller = g2_norflash_controller_handle_20074544;
     if (g2_norflash_disable_mspi_4c0ea8(controller) != 0u) {
-        report(1418u, disable_error, disable_error_short);
+        report(G2_FW_SINCE(2, 2, 9, 22, 1588u, 1418u), disable_error, disable_error_short);
         return 1u;
     }
     controller = g2_norflash_controller_handle_20074544;
     if (g2_norflash_configure_mspi_4c099c(controller, configuration) != 0u) {
-        report(1426u, configure_error, configure_error_short);
+        report(G2_FW_SINCE(2, 2, 9, 22, 1596u, 1426u), configure_error, configure_error_short);
         return 1u;
     }
     controller = g2_norflash_controller_handle_20074544;
     if (g2_norflash_enable_mspi_4c0e1e(controller) != 0u) {
-        report(1434u, configure_error, configure_error_short);
+        report(G2_FW_SINCE(2, 2, 9, 22, 1604u, 1434u), configure_error, configure_error_short);
         return 1u;
     }
     uint32_t clock_context = *(volatile uint32_t *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_g2_norflash_device_context_20074540);

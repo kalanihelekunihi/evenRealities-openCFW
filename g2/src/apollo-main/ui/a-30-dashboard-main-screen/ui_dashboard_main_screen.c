@@ -401,7 +401,7 @@ void update_tile_indicators_4e772c(int32_t tile)
     if (g2_dashboard_tile_indicator_count > 0) {
         uint8_t type = dashboard_tile_widget_type_4ffeb4((uint32_t)tile);
         if (page_state_sync_dashboard_main_5000cc((uint32_t)tile, type) != 0)
-            DASH_LOG(2u, indicators_fn, 0x153u, 0x08800000u, sync_failed, sync_failed_short,
+            DASH_LOG(2u, indicators_fn, G2_FW_SINCE(2, 2, 9, 22, 0x15au, 0x153u), 0x08800000u, sync_failed, sync_failed_short,
                      tile, type);
     }
 }
@@ -424,7 +424,7 @@ static void replay_queued_input(void)
 void scroll_anim_ready_cb_4e7802(void *anim)
 {
     (void)anim;
-    DASH_LOG(4u, scroll_ready_fn, 0x17fu, 0x10000000u, scroll_ready, scroll_ready_short);
+    DASH_LOG(4u, scroll_ready_fn, G2_FW_SINCE(2, 2, 9, 22, 0x186u, 0x17fu), 0x10000000u, scroll_ready, scroll_ready_short);
     g2_dashboard_animating_20074bc0 = 0u;
     replay_queued_input();
 }
@@ -436,14 +436,14 @@ void scroll_anim_exec_cb_4e78a0(void *obj, int32_t y)
 
 void bounce_transform_anim_exec_cb_4e78aa(void *obj, int32_t y)
 {
-    DASH_LOG(4u, bounce_exec_fn, 0x197u, 0x10400000u, bounce_exec, bounce_exec_short, y);
+    DASH_LOG(4u, bounce_exec_fn, G2_FW_SINCE(2, 2, 9, 22, 0x19eu, 0x197u), 0x10400000u, bounce_exec, bounce_exec_short, y);
     audio_uart_page_43f142(obj, y);
 }
 
 void bounce_restore_anim_ready_cb_4e7902(void *anim)
 {
     (void)anim;
-    DASH_LOG(4u, restore_ready_fn, 0x1a2u, 0x10000000u, restore_ready, restore_ready_short);
+    DASH_LOG(4u, restore_ready_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1a9u, 0x1a2u), 0x10000000u, restore_ready, restore_ready_short);
     g2_dashboard_animating_20074bc0 = 0u;
     g2_dashboard_scroll_accum_20074bcc = 0;
     replay_queued_input();
@@ -458,7 +458,7 @@ void page_fade_in_anim_ready_cb_4e79b4(void *anim)
 {
     (void)anim;
     g2_dashboard_animating_20074bc0 = 0u;
-    DASH_LOG(4u, fade_in_fn, 0x1beu, 0x10000000u, fade_in, fade_in_short);
+    DASH_LOG(4u, fade_in_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1c5u, 0x1beu), 0x10000000u, fade_in, fade_in_short);
 }
 
 void page_fade_out_anim_exec_cb_4e7a04(void *obj, int32_t opa)
@@ -471,7 +471,7 @@ void page_fade_out_anim_ready_cb_4e7a10(void *anim)
 {
     (void)anim;
     g2_dashboard_animating_20074bc0 = 0u;
-    DASH_LOG(4u, fade_out_fn, 0x1ceu, 0x10000000u, fade_out, fade_out_short);
+    DASH_LOG(4u, fade_out_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1d5u, 0x1ceu), 0x10000000u, fade_out, fade_out_short);
     if (audio_uart_device_role_get() == 1u)
         audio_system_alert_close_464c36(1u, 0u, 0u, 0u);
 }
@@ -482,7 +482,7 @@ void bounce_transform_anim_ready_cb_4e7a74(void *anim)
     g2_lv_anim_t a;
 
     (void)anim;
-    DASH_LOG(4u, transform_ready_fn, 0x1d8u, 0x10000000u, transform_ready,
+    DASH_LOG(4u, transform_ready_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1dfu, 0x1d8u), 0x10000000u, transform_ready,
              transform_ready_short);
     audio_uart_lv_anim_init_4503d6(&a);
     a.var = g2_dashboard_tileview_20074ba8;
@@ -508,16 +508,16 @@ void execute_bounce_effect_4e7b16(int32_t direction)
     g2_dashboard_bounce_origin_y_20074bbc = audio_uart_lv_obj_y_43fce0(g2_dashboard_tileview_20074ba8);
     if (direction == 1 && g2_dashboard_tile_indicator_count - 1 <= g2_dashboard_tile_index_20074bac) {
         target = g2_dashboard_bounce_origin_y_20074bbc - g2_dashboard_bounce_px_20004230;
-        DASH_LOG(4u, bounce_fn, 499u, 0x10800000u, bottom_bounce, bottom_bounce_short,
+        DASH_LOG(4u, bounce_fn, G2_FW_SINCE(2, 2, 9, 22, 506u, 499u), 0x10800000u, bottom_bounce, bottom_bounce_short,
                  g2_dashboard_bounce_origin_y_20074bbc, target);
     } else if (direction == -1 && g2_dashboard_tile_index_20074bac <= 0) {
         target = g2_dashboard_bounce_px_20004230 + g2_dashboard_bounce_origin_y_20074bbc;
-        DASH_LOG(4u, bounce_fn, 0x1f7u, 0x10800000u, top_bounce, top_bounce_short,
+        DASH_LOG(4u, bounce_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1feu, 0x1f7u), 0x10800000u, top_bounce, top_bounce_short,
                  g2_dashboard_bounce_origin_y_20074bbc, target);
     } else {
         return;
     }
-    DASH_LOG(4u, bounce_fn, 0x1fdu, 0x10c00000u, bounce_start, bounce_start_short, direction,
+    DASH_LOG(4u, bounce_fn, G2_FW_SINCE(2, 2, 9, 22, 0x204u, 0x1fdu), 0x10c00000u, bounce_start, bounce_start_short, direction,
              g2_dashboard_bounce_origin_y_20074bbc, target);
     audio_uart_lv_anim_init_4503d6(&a);
     a.var = g2_dashboard_tileview_20074ba8;
@@ -554,7 +554,7 @@ void virtual_scroll_tileview_4e7d20(int32_t direction)
     if (tv == NULL || audio_terminal_ui_object_valid_43e2ea(tv) == 0u)
         return;
     if (g2_dashboard_animating_20074bc0 != 0u) {
-        DASH_LOG(4u, virtual_fn, 0x224u, 0x10400000u, virtual_busy, virtual_busy_short,
+        DASH_LOG(4u, virtual_fn, G2_FW_SINCE(2, 2, 9, 22, 0x22bu, 0x224u), 0x10400000u, virtual_busy, virtual_busy_short,
                  g2_dashboard_animating_20074bc0);
         return;
     }
@@ -580,19 +580,19 @@ void jump_to_tile_absolute_4e7dfa(int32_t target)
     if (g2_dashboard_tileview_20074ba8 == NULL)
         return;
     if (g2_dashboard_animating_20074bc0 != 0u) {
-        DASH_LOG(3u, jump_fn, 0x253u, 0x0c400000u, jump_busy, jump_busy_short,
+        DASH_LOG(3u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x25au, 0x253u), 0x0c400000u, jump_busy, jump_busy_short,
                  g2_dashboard_animating_20074bc0);
         return;
     }
     if (target < 0 || g2_dashboard_tile_indicator_count - 1 < target) {
-        DASH_LOG(2u, jump_fn, 0x259u, 0x08400000u, jump_invalid, jump_invalid_short, target);
+        DASH_LOG(2u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x260u, 0x259u), 0x08400000u, jump_invalid, jump_invalid_short, target);
         return;
     }
     if (target == g2_dashboard_tile_index_20074bac) {
-        DASH_LOG(3u, jump_fn, 0x25fu, 0x0c400000u, jump_same, jump_same_short, target);
+        DASH_LOG(3u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x266u, 0x25fu), 0x0c400000u, jump_same, jump_same_short, target);
         return;
     }
-    DASH_LOG(4u, jump_fn, 0x263u, 0x10800000u, jump_go, jump_go_short,
+    DASH_LOG(4u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x26au, 0x263u), 0x10800000u, jump_go, jump_go_short,
              g2_dashboard_tile_index_20074bac, target);
     int32_t target_y = target * DASH_TILE_HEIGHT;
     int32_t duration = (iar_abs_509694(target - g2_dashboard_tile_index_20074bac) - 1) * 50 +
@@ -601,7 +601,7 @@ void jump_to_tile_absolute_4e7dfa(int32_t target)
     g2_dashboard_animating_20074bc0 = 1u;
     tileview_scroll_anim_start_4e7cc0(g2_dashboard_tileview_20074ba8, target_y, duration);
     update_tile_indicators_4e772c(g2_dashboard_tile_index_20074bac);
-    DASH_LOG(4u, jump_fn, 0x279u, 0x10800000u, jump_started, jump_started_short, target_y,
+    DASH_LOG(4u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x280u, 0x279u), 0x10800000u, jump_started, jump_started_short, target_y,
              duration);
 }
 
@@ -610,7 +610,7 @@ void jump_to_tile_absolute_4e7dfa(int32_t target)
 void ui_Screen1_Deinit_4e8000(void)
 {
     g2_dashboard_saved_tile_index_20074bb4 = g2_dashboard_tile_index_20074bac;
-    DASH_LOG(3u, deinit_fn, 0x35bu, 0x0c400000u, deinit_save, deinit_save_short,
+    DASH_LOG(3u, deinit_fn, G2_FW_SINCE(2, 2, 9, 22, 0x362u, 0x35bu), 0x0c400000u, deinit_save, deinit_save_short,
              g2_dashboard_saved_tile_index_20074bb4);
     const uint8_t *layout = dashboard_layout_get_current_558142();
     if (layout != NULL) {
@@ -801,7 +801,7 @@ static void time_display_event(const uint8_t *data, uint32_t len, const char *fu
 void tileview_ext_event_handler_4e84b0(const uint8_t *data, uint32_t len)
 {
     if (len == 0u || data == NULL) {
-        DASH_LOG(1u, ext_fn, 0x455u, 0x04800000u, ext_bad_args, ext_bad_args_short, len, data);
+        DASH_LOG(1u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x463u, 0x455u), 0x04800000u, ext_bad_args, ext_bad_args_short, len, data);
         return;
     }
     switch (data[0]) {
@@ -847,44 +847,44 @@ void tileview_ext_event_handler_4e84b0(const uint8_t *data, uint32_t len)
         dashboard_watchface_manager_call_30();
         return;
     case 7u:
-        time_display_event(data, len, ext_fn, 0x4c0u);
+        time_display_event(data, len, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4ceu, 0x4c0u));
         return;
     case 8u:
-        DASH_LOG(3u, ext_fn, 0x4abu, 0x0c000000u, timeout_exit, timeout_exit_short);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4b9u, 0x4abu), 0x0c000000u, timeout_exit, timeout_exit_short);
         Dashboard_Fadeout_Anim_Start_4e8a90();
         return;
     case 9u: {
-        DASH_LOG(4u, ext_fn, 0x4b0u, 0x10000000u, ble_change, ble_change_short);
+        DASH_LOG(4u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4beu, 0x4b0u), 0x10000000u, ble_change, ble_change_short);
         uint8_t v = data[1];
-        DASH_LOG(3u, ext_fn, 0x4b2u, 0x0c400000u, ble_data, ble_data_short, v);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4c0u, 0x4b2u), 0x0c400000u, ble_data, ble_data_short, v);
         dashboard_watchface_manager_call_20(v);
         return;
     }
     case 10u: {
-        DASH_LOG(4u, ext_fn, 0x4b7u, 0x10000000u, calendar_expire, calendar_expire_short);
+        DASH_LOG(4u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4c5u, 0x4b7u), 0x10000000u, calendar_expire, calendar_expire_short);
         uint8_t v = data[1];
-        DASH_LOG(3u, ext_fn, 0x4b9u, 0x0c400000u, calendar_mask, calendar_mask_short, v);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4c7u, 0x4b9u), 0x0c400000u, calendar_mask, calendar_mask_short, v);
         Calendar_expire_update_4efcb8(v);
         return;
     }
     case 0x0cu:
-        DASH_LOG(3u, ext_fn, 0x472u, 0x0c000000u, news_timeout, news_timeout_short);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x480u, 0x472u), 0x0c000000u, news_timeout, news_timeout_short);
         NewsWidget_UpdateTimeout_Handler_4f3084();
         return;
     case 0x0du:
-        DASH_LOG(3u, ext_fn, 0x477u, 0x0c000000u, news_no_sources, news_no_sources_short);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x485u, 0x477u), 0x0c000000u, news_no_sources, news_no_sources_short);
         NewsWidget_NoSources_Handler_4f3128();
         return;
     case 0x0eu:
-        DASH_LOG(3u, ext_fn, 0x47cu, 0x0c000000u, news_resume, news_resume_short);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x48au, 0x47cu), 0x0c000000u, news_resume, news_resume_short);
         NewsWidget_ScrollLableResume_Handler_4f2ec0();
         return;
     case 0x0fu:
-        DASH_LOG(3u, ext_fn, 0x481u, 0x0c000000u, news_load, news_load_short);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x48fu, 0x481u), 0x0c000000u, news_load, news_load_short);
         NewsWidget_LoadContent_Handler_4f31c8();
         return;
     case 0x12u:
-        DASH_LOG(3u, ext_fn, 0x486u, 0x0c000000u, news_clear, news_clear_short);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x494u, 0x486u), 0x0c000000u, news_clear, news_clear_short);
         NewsWidget_ClearContent_Handler_4f326c();
         return;
     default:
@@ -898,7 +898,7 @@ void Dashboard_Fadeout_Anim_Start_4e8a90(void)
 {
     g2_lv_anim_t a;
 
-    DASH_LOG(4u, fadeout_fn, 0x505u, 0x10000000u, fadeout_start, fadeout_start_short);
+    DASH_LOG(4u, fadeout_fn, G2_FW_SINCE(2, 2, 9, 22, 0x513u, 0x505u), 0x10000000u, fadeout_start, fadeout_start_short);
     audio_uart_lv_anim_init_4503d6(&a);
     if (g2_dashboard_auto_close_hold_20074ba0 == 1u) {
         audio_lv_object_flag_43ded4(g2_dashboard_obj_20074ba4, LV_OBJ_FLAG_HIDDEN);
@@ -917,7 +917,7 @@ void Dashboard_Fadeout_Anim_Start_4e8a90(void)
     a.completed_cb = page_fade_out_anim_ready_cb_4e7a10;
     g2_dashboard_animating_20074bc0 = 1u;
     (void)audio_uart_lv_anim_start_450408(&a);
-    DASH_LOG(4u, fadeout_fn, 0x52bu, 0x10000000u, fadeout_started, fadeout_started_short);
+    DASH_LOG(4u, fadeout_fn, G2_FW_SINCE(2, 2, 9, 22, 0x539u, 0x52bu), 0x10000000u, fadeout_started, fadeout_started_short);
 }
 
 /* Apply one input record (from the peer echo or the replay FIFO). */
@@ -961,12 +961,12 @@ void Dashboard_InputEventWarp_4e8bcc(uint8_t code, uint32_t value)
             Dashboard_Fadeout_Anim_Start_4e8a90();
         return;
     case DASH_KEY_SCROLL_RELEASE:
-        DASH_LOG(3u, warp_fn, 0x559u, 0x0cc00000u, scroll_release, scroll_release_short,
+        DASH_LOG(3u, warp_fn, G2_FW_SINCE(2, 2, 9, 22, 0x567u, 0x559u), 0x0cc00000u, scroll_release, scroll_release_short,
                  g2_dashboard_auto_close_hold_20074ba0, g2_dashboard_scroll_accum_20074bcc,
                  g2_dashboard_animating_20074bc0);
         return;
     default:
-        DASH_LOG(2u, warp_fn, 0x590u, 0x08400000u, warp_unknown, warp_unknown_short, code);
+        DASH_LOG(2u, warp_fn, G2_FW_SINCE(2, 2, 9, 22, 0x59eu, 0x590u), 0x08400000u, warp_unknown, warp_unknown_short, code);
         return;
     }
 }
@@ -1007,33 +1007,33 @@ int32_t Dashboard_ReflashEventHandler_4e8dec(const uint8_t *data, uint32_t len)
         dashboard_watchface_manager_call_30();
         break;
     case 7u:
-        time_display_event(data, len, reflash_fn, 0x5d9u);
+        time_display_event(data, len, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5e7u, 0x5d9u));
         break;
     case 8u:
-        DASH_LOG(3u, reflash_fn, 0x5deu, 0x0c000000u, timeout_exit, timeout_exit_short);
+        DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5ecu, 0x5deu), 0x0c000000u, timeout_exit, timeout_exit_short);
         Dashboard_Fadeout_Anim_Start_4e8a90();
         break;
     case 9u: {
-        DASH_LOG(4u, reflash_fn, 0x5e3u, 0x10000000u, ble_change, ble_change_short);
+        DASH_LOG(4u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5f1u, 0x5e3u), 0x10000000u, ble_change, ble_change_short);
         uint8_t v = data[1];
-        DASH_LOG(3u, reflash_fn, 0x5e5u, 0x0c400000u, ble_data, ble_data_short, v);
+        DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5f3u, 0x5e5u), 0x0c400000u, ble_data, ble_data_short, v);
         dashboard_watchface_manager_call_20(v);
         break;
     }
     case 10u: {
-        DASH_LOG(4u, reflash_fn, 0x5eau, 0x10000000u, calendar_expire, calendar_expire_short);
+        DASH_LOG(4u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5f8u, 0x5eau), 0x10000000u, calendar_expire, calendar_expire_short);
         uint8_t v = data[1];
-        DASH_LOG(3u, reflash_fn, 0x5ecu, 0x0c400000u, calendar_mask, calendar_mask_short, v);
+        DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5fau, 0x5ecu), 0x0c400000u, calendar_mask, calendar_mask_short, v);
         Calendar_expire_update_4efcb8(v);
         break;
     }
     case 0x0fu:
-        DASH_LOG(3u, reflash_fn, 0x59fu, 0x0c000000u, reflash_load, reflash_load_short);
+        DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5adu, 0x59fu), 0x0c000000u, reflash_load, reflash_load_short);
         if (g2_dashboard_news_ready_20074e60 == 1u)
             News_Widget_init_Reflash_4efffc();
         break;
     case 0x12u:
-        DASH_LOG(3u, reflash_fn, 0x5a7u, 0x0c000000u, news_clear, news_clear_short);
+        DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5b5u, 0x5a7u), 0x0c000000u, news_clear, news_clear_short);
         if (g2_dashboard_news_ready_20074e60 == 1u)
             News_Widget_init_Reflash_4efffc();
         break;
@@ -1042,7 +1042,7 @@ int32_t Dashboard_ReflashEventHandler_4e8dec(const uint8_t *data, uint32_t len)
          * 2/3 charging off/on, 4 value update. */
         uint8_t sub = data[1];
         uint8_t v = data[2];
-        DASH_LOG(3u, reflash_fn, 0x5feu, 0x0c800000u, ring_change, ring_change_short, sub, v);
+        DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x60cu, 0x5feu), 0x0c800000u, ring_change, ring_change_short, sub, v);
         switch (sub) {
         case 0u:
             dashboard_watchface_manager_call_24(0u, 0u);
@@ -1060,7 +1060,7 @@ int32_t Dashboard_ReflashEventHandler_4e8dec(const uint8_t *data, uint32_t len)
             dashboard_watchface_manager_call_2c(v);
             break;
         default:
-            DASH_LOG(2u, reflash_fn, 0x611u, 0x08400000u, ring_unknown, ring_unknown_short, sub);
+            DASH_LOG(2u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x61fu, 0x611u), 0x08400000u, ring_unknown, ring_unknown_short, sub);
             break;
         }
         break;

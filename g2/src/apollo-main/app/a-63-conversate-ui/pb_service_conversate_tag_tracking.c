@@ -48,7 +48,7 @@ uint32_t APP_PbConversateTxEncodeTagTrackingData(const g2_conversate_tag_trackin
 {
     if (tracking == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0xefu, null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x145u, 0xefu), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, null_short, null_short);
         return 6u;
@@ -66,7 +66,7 @@ uint32_t APP_PbConversateTxEncodeTagTrackingData(const g2_conversate_tag_trackin
     aeabi_memcpy4_439c04(&out, &stream, sizeof(out));
     if ((uint8_t)audio_pb_encode(&out, audio_conversate_response_descriptor_775b24, frame) == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0xfcu, encode_message,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x152u, 0xfcu), encode_message,
                                out.errmsg != NULL ? out.errmsg : none);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04400000u, encode_short, encode_short,

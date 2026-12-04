@@ -70,5 +70,5 @@ int32_t audio_uart_slave_display_stop(uint32_t id,const void *payload,uint32_t b
 /* Stock 0x4444B8 (display_close_all) */
 int32_t audio_uart_slave_display_control(const void *payload,uint32_t bytes)
 {
-    return send_display(8u,0u,payload,bytes,"display_close_all",G2_FW_SINCE(2, 2, 8, 4, 0x3c7u, 0x3c5u),close_failure);
+    return send_display(8u,0u,payload,bytes,"display_close_all",G2_FW_SINCE(2, 2, 9, 22, 0x3feu, G2_FW_SINCE(2, 2, 8, 4, 0x3c7u, 0x3c5u)),close_failure);
 }

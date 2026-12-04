@@ -381,10 +381,10 @@ uint32_t PB_RxBleConnectParams(uint8_t magic, const g2_pair_conn_params_t *param
     (void)magic;
     if (params == NULL) {
         raise_fault(&fault_rx_params);
-        PAIR_LOG(1u, fn_rx_params, 0x1e7u, 0x04000000u, "PORINT NULL");
+        PAIR_LOG(1u, fn_rx_params, G2_FW_SINCE(2, 2, 9, 22, 0x1fbu, 0x1e7u), 0x04000000u, "PORINT NULL");
         return 2u;
     }
-    PAIR_LOG(4u, fn_rx_params, 0x1ebu, 0x10400000u, "pConnParams->setSpeed = eConnParamState_%s",
+    PAIR_LOG(4u, fn_rx_params, G2_FW_SINCE(2, 2, 9, 22, 0x1ffu, 0x1ebu), 0x10400000u, "pConnParams->setSpeed = eConnParamState_%s",
              params->set_speed != 0u ? text_fast : text_slow);
     if (params->set_speed == 0u)
         audio_ble_param_reset_delayed_event(0u);
@@ -397,7 +397,7 @@ uint32_t PB_TxEncodeBleConnectParams(uint8_t magic, uint8_t *buffer, uint16_t si
                                      g2_pair_mgr_msg_t *msg, const void *payload)
 {
     return pair_tx_encode(magic, buffer, size, msg, payload, fault_tx_params, fn_tx_params,
-                          0x1feu, 7u, 6u, 14u, 0x20eu, false);
+                          G2_FW_SINCE(2, 2, 9, 22, 0x212u, 0x1feu), 7u, 6u, 14u, G2_FW_SINCE(2, 2, 9, 22, 0x222u, 0x20eu), false);
 }
 
 /* The ring-connect throttle is reset even for a NULL message. */
@@ -426,7 +426,7 @@ uint32_t PB_TxEncodeDisconnectInfo(uint8_t magic, uint8_t *buffer, uint16_t size
                                    g2_pair_mgr_msg_t *msg, const void *payload)
 {
     return pair_tx_encode(magic, buffer, size, msg, payload, fault_tx_disconnect, fn_tx_disconnect,
-                          0x26eu, 8u, 7u, 18u, 0x27eu, false);
+                          G2_FW_SINCE(2, 2, 9, 22, 0x282u, 0x26eu), 8u, 7u, 18u, G2_FW_SINCE(2, 2, 9, 22, 0x292u, 0x27eu), false);
 }
 
 uint32_t PB_RxUnpairInfo(uint8_t magic, const g2_pair_device_info_t *info)
@@ -434,12 +434,12 @@ uint32_t PB_RxUnpairInfo(uint8_t magic, const g2_pair_device_info_t *info)
     (void)magic;
     if (info == NULL) {
         raise_fault(&fault_rx_unpair);
-        PAIR_LOG(1u, fn_rx_unpair, 0x29bu, 0x04000000u, "POINTER NULL");
+        PAIR_LOG(1u, fn_rx_unpair, G2_FW_SINCE(2, 2, 9, 22, 0x2afu, 0x29bu), 0x04000000u, "POINTER NULL");
         return 2u;
     }
     if (audio_log_flags() & 2u) {
         uint8_t owner = (uint8_t)audio_uart_ring_active();
-        audio_log_extended(4u, module_tag, source_file, fn_rx_unpair, 0x2a1u,
+        audio_log_extended(4u, module_tag, source_file, fn_rx_unpair, G2_FW_SINCE(2, 2, 9, 22, 0x2b5u, 0x2a1u),
                            "PB_RxUnpairInfo: dev=%d role=%s owner=%d", info->dev, role_text(), owner);
     }
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u)) {
@@ -449,26 +449,26 @@ uint32_t PB_RxUnpairInfo(uint8_t magic, const g2_pair_device_info_t *info)
     }
     if (info->dev == 0u || info->dev == 2u) {
         /* The MAC is printed most-significant byte first (wire bytes 9..4). */
-        PAIR_LOG(4u, fn_rx_unpair, 0x2a7u, 0x11800000u,
+        PAIR_LOG(4u, fn_rx_unpair, G2_FW_SINCE(2, 2, 9, 22, 0x2bbu, 0x2a7u), 0x11800000u,
                  "unpair ringAddr = %02X:%02X:%02X:%02X:%02X:%02X",
                  info->mac[5], info->mac[4], info->mac[3], info->mac[2], info->mac[1], info->mac[0]);
         if (info->mac_size == 6u) {
             audio_dump_hex(label_unpair_mac, 16u, info->mac, info->mac_size);
-            PAIR_LOG(2u, fn_rx_unpair, 0x2abu, 0x08000000u,
+            PAIR_LOG(2u, fn_rx_unpair, G2_FW_SINCE(2, 2, 9, 22, 0x2bfu, 0x2abu), 0x08000000u,
                      "PB_RxUnpairInfo: global ring cleanup, ignore owner/window state");
             audio_ble_master_cleanup_ring_unpair_4a2c9c(info->mac);
         } else {
-            PAIR_LOG(2u, fn_rx_unpair, 0x2afu, 0x08400000u,
+            PAIR_LOG(2u, fn_rx_unpair, G2_FW_SINCE(2, 2, 9, 22, 0x2c3u, 0x2afu), 0x08400000u,
                      "PB_RxUnpairInfo: invalid ring mac size=%d, cleanup ring binding anyway",
                      info->mac_size);
             audio_ble_master_cleanup_ring_unpair_4a2c9c(NULL);
         }
     }
     if (info->dev == 2u) {
-        PAIR_LOG(4u, fn_rx_unpair, 0x2b4u, 0x10000000u, "unpair glasses");
+        PAIR_LOG(4u, fn_rx_unpair, G2_FW_SINCE(2, 2, 9, 22, 0x2c8u, 0x2b4u), 0x10000000u, "unpair glasses");
         ble_ota_mode_set(1u);
         if (app_ble_phone_type_get_4b8128() == 3u) {
-            PAIR_LOG(4u, fn_rx_unpair, 0x2b7u, 0x10000000u,
+            PAIR_LOG(4u, fn_rx_unpair, G2_FW_SINCE(2, 2, 9, 22, 0x2cbu, 0x2b7u), 0x10000000u,
                      "APP_BleConnectPhoneTypeGet() == eDevice_PHONE_IOS");
             APP_BleSlaveDisconnect();
         }
@@ -481,5 +481,5 @@ uint32_t PB_TxEncodeUnpairInfo(uint8_t magic, uint8_t *buffer, uint16_t size,
                                g2_pair_mgr_msg_t *msg, const void *payload)
 {
     return pair_tx_encode(magic, buffer, size, msg, payload, fault_tx_unpair, fn_tx_unpair,
-                          0x2cau, 9u, 8u, 18u, 0x2dau, false);
+                          G2_FW_SINCE(2, 2, 9, 22, 0x2deu, 0x2cau), 9u, 8u, 18u, G2_FW_SINCE(2, 2, 9, 22, 0x2eeu, 0x2dau), false);
 }

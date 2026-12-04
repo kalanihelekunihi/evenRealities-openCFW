@@ -218,11 +218,11 @@ void INP_ThreadInit(void)
 {
     g2_input_thread_desc.thread = osThreadNew(INP_ThreadHandler, NULL, &input_thread_attr);
     if (g2_input_thread_desc.thread == NULL) {
-        LOG_EXT(1u, fn_thread_init, 0x71u, thread_fail);
+        LOG_EXT(1u, fn_thread_init, G2_FW_SINCE(2, 2, 9, 22, 0x75u, 0x71u), thread_fail);
         if (LOG_ON())
             (void)compress_log_output(0x04000000u, thread_fail_short, thread_fail_short);
     } else {
-        LOG_EXT(4u, fn_thread_init, 0x73u, thread_ok, g2_input_thread_desc.thread);
+        LOG_EXT(4u, fn_thread_init, G2_FW_SINCE(2, 2, 9, 22, 0x77u, 0x73u), thread_ok, g2_input_thread_desc.thread);
         if (LOG_ON())
             (void)compress_log_output(0x10400000u, thread_ok_short, thread_ok_short,
                                       g2_input_thread_desc.thread);
@@ -233,11 +233,11 @@ void INP_ResourceInit(void)
 {
     g2_input_thread_desc.queue = osMessageQueueNew(INPUT_QUEUE_DEPTH, sizeof(g2_input_msg_t), NULL);
     if (g2_input_thread_desc.queue == NULL) {
-        LOG_EXT(1u, fn_resource_init, 0x7bu, queue_fail);
+        LOG_EXT(1u, fn_resource_init, G2_FW_SINCE(2, 2, 9, 22, 0x7fu, 0x7bu), queue_fail);
         if (LOG_ON())
             (void)compress_log_output(0x04000000u, queue_fail_short, queue_fail_short);
     } else {
-        LOG_EXT(4u, fn_resource_init, 0x7du, queue_ok, g2_input_thread_desc.queue);
+        LOG_EXT(4u, fn_resource_init, G2_FW_SINCE(2, 2, 9, 22, 0x81u, 0x7du), queue_ok, g2_input_thread_desc.queue);
         if (LOG_ON())
             (void)compress_log_output(0x10400000u, queue_ok_short, queue_ok_short,
                                       g2_input_thread_desc.queue);
@@ -316,7 +316,7 @@ void INP_MessageProcesser(const g2_input_msg_t *msg)
         }
     }
     if (i == INPUT_ROUTE_COUNT) {
-        LOG_EXT(1u, fn_message_processer, 0xc6u, bad_message, (uint32_t)(uint16_t)id);
+        LOG_EXT(1u, fn_message_processer, G2_FW_SINCE(2, 2, 9, 22, 0xf3u, 0xc6u), bad_message, (uint32_t)(uint16_t)id);
         if (LOG_ON())
             (void)compress_log_output(0x04400000u, bad_message_short, bad_message_short,
                                       (uint32_t)(uint16_t)id);
@@ -451,11 +451,11 @@ void INP_ThreadExit(void)
     if (g2_input_thread_desc.queue != NULL) {
         (void)osMessageQueueDelete(g2_input_thread_desc.queue);
         g2_input_thread_desc.queue = NULL;
-        LOG_EXT(4u, fn_thread_exit, 0x166u, queue_deleted);
+        LOG_EXT(4u, fn_thread_exit, G2_FW_SINCE(2, 2, 9, 22, 0x1a3u, 0x166u), queue_deleted);
         if (LOG_ON())
             (void)compress_log_output(0x10000000u, queue_deleted_short, queue_deleted_short);
     }
-    LOG_EXT(4u, fn_thread_exit, 0x168u, thread_exit);
+    LOG_EXT(4u, fn_thread_exit, G2_FW_SINCE(2, 2, 9, 22, 0x1a5u, 0x168u), thread_exit);
     if (LOG_ON())
         (void)compress_log_output(0x10000000u, thread_exit_short, thread_exit_short);
     for (;;)

@@ -28,5 +28,5 @@ void audio_conversate_prep_note_list_update_5b4378(const void *input) {
         return;
     }
     (void)audio_queue_copy_bytes(audio_conversate_reply_status_200d6b84 + 4u,
-                                 input, 2728u);
+                                 input, G2_FW_SINCE(2, 2, 9, 22, 3624u, 2728u));
 }

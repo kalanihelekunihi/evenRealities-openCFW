@@ -503,7 +503,7 @@ void menu_inject_event_absolute_462594(int32_t index)
 int32_t menu_find_item_by_name_4628c4(const char *item_name)
 {
     if (item_name == NULL) {
-        MENU_LOG(2u, find_fn, 0x49eu, 0x8000000u, find_null, find_null_s);
+        MENU_LOG(2u, find_fn, G2_FW_SINCE(2, 2, 9, 22, 0x748u, 0x49eu), 0x8000000u, find_null, find_null_s);
         return -1;
     }
     menu_page_mutex_lock_46018e();
@@ -511,14 +511,14 @@ int32_t menu_find_item_by_name_4628c4(const char *item_name)
         const char *wanted = MENU_TR(item_name);
         const char *text = MENU_ITEM_TR(i);
         if (audio_uart_font_path_compare(text, wanted) == 0) {
-            MENU_LOG(4u, find_fn, 0x4a5u, 0x10c00000u, find_hit, find_hit_s, item_name,
+            MENU_LOG(4u, find_fn, G2_FW_SINCE(2, 2, 9, 22, 0x74fu, 0x4a5u), 0x10c00000u, find_hit, find_hit_s, item_name,
                      g2_menu_display_items[i].text_res, i);
             menu_page_mutex_unlock_4601ea();
             return i;
         }
     }
     menu_page_mutex_unlock_4601ea();
-    MENU_LOG(2u, find_fn, 0x4acu, 0x8400000u, find_miss, find_miss_s, item_name);
+    MENU_LOG(2u, find_fn, G2_FW_SINCE(2, 2, 9, 22, 0x756u, 0x4acu), 0x8400000u, find_miss, find_miss_s, item_name);
     return -1;
 }
 

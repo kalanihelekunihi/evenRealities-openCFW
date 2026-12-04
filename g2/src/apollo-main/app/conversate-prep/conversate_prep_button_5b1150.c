@@ -74,7 +74,7 @@ uint32_t audio_conversate_prep_button_create_5b1150(uint32_t parent,
     audio_uart_page_44145a(label, 1u, 0u);
     audio_uart_page_44140e(label, audio_uart_page_44104c(0x444444u), 0u);
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0x15bu, message, label_text);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x15du, 0x15bu), message, label_text);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10400000u, compact, compact, label_text);
     return button;

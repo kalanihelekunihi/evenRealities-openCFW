@@ -178,7 +178,7 @@ void mspi_flash_mutex_init_46f546(void)
         return;
     audio_uart_font_flash_mutex = osMutexNew(&flash_mutex_attr);
     if (audio_uart_font_flash_mutex == NULL)
-        LOG(1u, mutex_init_fn, 0xbau, 0x04000000u, mutex_fail, mutex_fail_short);
+        LOG(1u, mutex_init_fn, G2_FW_SINCE(2, 2, 9, 22, 0xf5u, 0xbau), 0x04000000u, mutex_fail, mutex_fail_short);
 }
 
 /* For each of the 36 base settings, sweeps RxDQSDelay 0..31 with turnaround 8
@@ -240,12 +240,12 @@ void mspi_timing_auto_check_46f9f6(void)
     (void)memset_43bb00(scan, 0, 6u);
     if (mspi_timing_check_46f788((g2_mspi_timing_t *)(void *)scan) == 0u) {
         audio_uart_checksum_copy(config, scan, 8u);
-        LOG(2u, timing_auto_fn, 499u, 0x09800000u, scan_ok, scan_ok_short,
+        LOG(2u, timing_auto_fn, G2_FW_SINCE(2, 2, 9, 22, 558u, 499u), 0x09800000u, scan_ok, scan_ok_short,
             (uint32_t)config->tx_neg, (uint32_t)config->rx_neg, (uint32_t)config->rx_cap,
             (uint32_t)config->tx_dqs_delay, (uint32_t)config->rx_dqs_delay,
             (uint32_t)config->turnaround);
     } else {
-        LOG(1u, timing_auto_fn, 0x1fbu, 0x05800000u, scan_fail, scan_fail_short,
+        LOG(1u, timing_auto_fn, G2_FW_SINCE(2, 2, 9, 22, 0x236u, 0x1fbu), 0x05800000u, scan_fail, scan_fail_short,
             (uint32_t)config->tx_neg, (uint32_t)config->rx_neg, (uint32_t)config->rx_cap,
             (uint32_t)config->tx_dqs_delay, (uint32_t)config->rx_dqs_delay,
             (uint32_t)config->turnaround);
@@ -283,10 +283,10 @@ uint32_t DRV_Mx25u25643g_init_46fe38(void)
 void DRV_Mx25u25643g_SoftReset_46ff5c(void)
 {
     if (g2_norflash_erase_command_47021c(0x66u, 0u, 0u, 0u, 0u) != 0u)
-        LOG(1u, reset_fn, 0x2c4u, 0x04000000u, rsten_fail, rsten_fail_short);
+        LOG(1u, reset_fn, G2_FW_SINCE(2, 2, 9, 22, 0x30au, 0x2c4u), 0x04000000u, rsten_fail, rsten_fail_short);
     g2_delay_ms_4910f4(1u);
     if (g2_norflash_erase_command_47021c(0x99u, 0u, 0u, 0u, 0u) != 0u)
-        LOG(1u, reset_fn, 0x2c9u, 0x04000000u, rst_fail, rst_fail_short);
+        LOG(1u, reset_fn, G2_FW_SINCE(2, 2, 9, 22, 0x30fu, 0x2c9u), 0x04000000u, rst_fail, rst_fail_short);
     g2_delay_ms_4910f4(50u);
 }
 
@@ -296,7 +296,7 @@ uint32_t DRV_Mx25u25643g_read_id_470028(uint32_t *id)
     uint8_t response[4];
     uint32_t result = g2_norflash_command_470168(0x9fu, 0u, 0u, response, 3u);
     if (result != 0u) {
-        LOG(1u, read_id_fn, 0x2d8u, 0x04000000u, read_fail, read_fail_short);
+        LOG(1u, read_id_fn, G2_FW_SINCE(2, 2, 9, 22, 0x31eu, 0x2d8u), 0x04000000u, read_fail, read_fail_short);
         return result;
     }
     *id = (uint32_t)response[1] << 8 | (uint32_t)response[0] << 16 | (uint32_t)response[2];
@@ -313,7 +313,7 @@ int32_t mx25u25643g_get_device_id_4700b4(uint32_t *id)
     if (g2_norflash_controller_handle_20074544 == 0u) {
         uint32_t result = DRV_Mx25u25643g_init_46fe38();
         if (result != 0u) {
-            LOG(1u, device_id_fn, 0x2edu, 0x04400000u, device_id_fail, device_id_fail_short, result);
+            LOG(1u, device_id_fn, G2_FW_SINCE(2, 2, 9, 22, 0x333u, 0x2edu), 0x04400000u, device_id_fail, device_id_fail_short, result);
             return -3;
         }
     }
@@ -337,12 +337,12 @@ uint32_t mx25u25643g_is_4byte_mode_4703c6(void)
     (void)memset_43bb00(config, 0, sizeof config);
     uint32_t result = g2_norflash_command_470168(0x15u, 0u, 0u, config, 1u);
     if (result != 0u) {
-        LOG(2u, is_4byte_fn, 0x3b0u, 0x08000000u, read4_fail, read4_fail_short);
+        LOG(2u, is_4byte_fn, G2_FW_SINCE(2, 2, 9, 22, 0x3f8u, 0x3b0u), 0x08000000u, read4_fail, read4_fail_short);
         return result;
     }
     if ((config[0] & 0x20u) != 0u)
         return 1u;
-    LOG(2u, is_4byte_fn, 0x3b8u, 0x08000000u, addr3_fmt, addr3_short);
+    LOG(2u, is_4byte_fn, G2_FW_SINCE(2, 2, 9, 22, 0x400u, 0x3b8u), 0x08000000u, addr3_fmt, addr3_short);
     return 0u;
 }
 
@@ -391,16 +391,16 @@ uint32_t mx25u25643g_quad_enable_470aac(uint8_t enable)
     (void)g2_norflash_wait_idle_4703ba();
     result = g2_norflash_command_470168(0x05u, 0u, 0u, status, 1u);
     if (result != 0u) {
-        LOG(2u, quad_fn, 0x521u, 0x08000000u, rdsr_fail, rdsr_fail_short);
+        LOG(2u, quad_fn, G2_FW_SINCE(2, 2, 9, 22, 0x57fu, 0x521u), 0x08000000u, rdsr_fail, rdsr_fail_short);
         return result;
     }
     if (((status[0] >> 6) & 1u) == enable && (status[0] & 0x3cu) == 0u) {
-        LOG(2u, quad_fn, 0x52au, 0x08000000u, qe_same, qe_same_short);
+        LOG(2u, quad_fn, G2_FW_SINCE(2, 2, 9, 22, 0x588u, 0x52au), 0x08000000u, qe_same, qe_same_short);
         return 0u;
     }
     result = g2_norflash_write_enable_470670();
     if (result != 0u) {
-        LOG(2u, quad_fn, 0x531u, 0x08000000u, wren_qe_fail, wren_qe_fail_short);
+        LOG(2u, quad_fn, G2_FW_SINCE(2, 2, 9, 22, 0x58fu, 0x531u), 0x08000000u, wren_qe_fail, wren_qe_fail_short);
         return result;
     }
     if (enable == 0u)
@@ -410,18 +410,18 @@ uint32_t mx25u25643g_quad_enable_470aac(uint8_t enable)
     status[0] &= 0xc3u;
     result = g2_norflash_erase_command_47021c(0x01u, 0u, 0u, (uint32_t)(uintptr_t)status, 1u);
     if (result != 0u) {
-        LOG(2u, quad_fn, 0x540u, 0x08000000u, wrsr_fail, wrsr_fail_short);
+        LOG(2u, quad_fn, G2_FW_SINCE(2, 2, 9, 22, 0x59eu, 0x540u), 0x08000000u, wrsr_fail, wrsr_fail_short);
         return result;
     }
     (void)g2_norflash_wait_idle_4703ba();
     result = g2_norflash_command_470168(0x05u, 0u, 0u, status, 1u);
     if (result != 0u) {
-        LOG(2u, quad_fn, 0x54au, 0x08000000u, qe_verify_fail, qe_verify_fail_short);
+        LOG(2u, quad_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5a8u, 0x54au), 0x08000000u, qe_verify_fail, qe_verify_fail_short);
         return result;
     }
     if (((status[0] >> 6) & 1u) == enable)
         return 0u;
-    LOG(2u, quad_fn, 0x550u, 0x08400000u, qe_fail_fmt, qe_fail_short,
+    LOG(2u, quad_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5aeu, 0x550u), 0x08400000u, qe_fail_fmt, qe_fail_short,
         enable != 0u ? word_set : word_clear);
     return 1u;
 }

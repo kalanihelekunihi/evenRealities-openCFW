@@ -554,7 +554,7 @@ int32_t onboarding_news_page_show_50a47e(uint32_t index)
         (void)onboarding_news_page_refresh_50a094();
         return 0;
     }
-    NEWS_LOG(1u, fn_init, 300u, 0x04400000u, bad_index, bad_index_short, g2_onboarding_news_tile_index_200042b8);
+    NEWS_LOG(1u, fn_init, G2_FW_SINCE(2, 2, 9, 22, 316u, 300u), 0x04400000u, bad_index, bad_index_short, g2_onboarding_news_tile_index_200042b8);
     return -1;
 }
 
@@ -682,7 +682,7 @@ int32_t onboarding_news_page_create_50ac5c(void *parent)
     if (g2_onboarding_news_ext_fifo_20074db0 == NULL) {
         g2_onboarding_news_ext_fifo_20074db0 = ui_common_api_fn_00509c1c();
         if (g2_onboarding_news_ext_fifo_20074db0 == NULL) {
-            NEWS_LOG(1u, fn_ext_init, 0x2e6u, 0x04000000u, fifo_failed, fifo_failed_short);
+            NEWS_LOG(1u, fn_ext_init, G2_FW_SINCE(2, 2, 9, 22, 0x2f2u, 0x2e6u), 0x04000000u, fifo_failed, fifo_failed_short);
             return -1;
         }
     }
@@ -762,7 +762,7 @@ int32_t onboarding_news_page_create_50ac5c(void *parent)
 uint8_t onboarding_news_page_fifo_pop_50afa4(g2_onboarding_news_fifo_t *fifo, g2_onboarding_news_record_t *out)
 {
     if (fifo == NULL || out == NULL) {
-        NEWS_LOG(2u, fn_pop, 0x3bcu, 0x08000000u, bad_params, bad_params_short);
+        NEWS_LOG(2u, fn_pop, G2_FW_SINCE(2, 2, 9, 22, 0x3c8u, 0x3bcu), 0x08000000u, bad_params, bad_params_short);
         return 0u;
     }
     if (onboarding_news_page_fifo_is_empty_50b168(fifo))
@@ -778,13 +778,13 @@ uint8_t onboarding_news_page_fifo_peek_at_50b054(g2_onboarding_news_fifo_t *fifo
                                                  uint16_t index)
 {
     if (fifo == NULL || out == NULL) {
-        NEWS_LOG(2u, fn_peek, 0x3e5u, 0x08000000u, bad_params, bad_params_short);
+        NEWS_LOG(2u, fn_peek, G2_FW_SINCE(2, 2, 9, 22, 0x3f1u, 0x3e5u), 0x08000000u, bad_params, bad_params_short);
         return 0u;
     }
     if (onboarding_news_page_fifo_is_empty_50b168(fifo))
         return 0u;
     if (index >= fifo->count) {
-        NEWS_LOG(2u, fn_peek, 0x3efu, 0x08800000u, out_of_range, out_of_range_short, (uint32_t)index,
+        NEWS_LOG(2u, fn_peek, G2_FW_SINCE(2, 2, 9, 22, 0x3fbu, 0x3efu), 0x08800000u, out_of_range, out_of_range_short, (uint32_t)index,
                  (uint32_t)fifo->count);
         return 0u;
     }
@@ -910,7 +910,7 @@ void onboarding_news_scroll_load_news_data_50b438(g2_onboarding_news_container_t
     uint8_t ok = onboarding_news_fifo_peek_50b19a(&g2_onboarding_news_record_20061110, (uint16_t)index);
     (void)osMutexRelease(g2_onboarding_mutex);
     if (ok == 0u) {
-        NEWS_LOG(1u, fn_load, 0x532u, 0x04400000u, load_failed, load_failed_short, index);
+        NEWS_LOG(1u, fn_load, G2_FW_SINCE(2, 2, 9, 22, 0x53eu, 0x532u), 0x04400000u, load_failed, load_failed_short, index);
         return;
     }
 
@@ -948,13 +948,13 @@ void onboarding_news_scroll_update_content_state_50b5f4(g2_onboarding_news_conta
     if (c == NULL || c->content_scroll == NULL)
         return;
     if (audio_terminal_ui_object_valid_43e2ea(c->content_scroll) == 0u) {
-        NEWS_LOG(2u, fn_state, 0x570u, 0x08000000u, content_invalid, content_invalid_short);
+        NEWS_LOG(2u, fn_state, G2_FW_SINCE(2, 2, 9, 22, 0x57cu, 0x570u), 0x08000000u, content_invalid, content_invalid_short);
         c->content_scroll = NULL;
         return;
     }
     void *parent = audio_uart_lv_obj_parent_44dca2(c->content_scroll);
     if (parent != NULL && audio_terminal_ui_object_valid_43e2ea(parent) == 0u) {
-        NEWS_LOG(2u, fn_state, 0x579u, 0x08000000u, parent_invalid, parent_invalid_short);
+        NEWS_LOG(2u, fn_state, G2_FW_SINCE(2, 2, 9, 22, 0x585u, 0x579u), 0x08000000u, parent_invalid, parent_invalid_short);
         return;
     }
     audio_uart_page_43f66c(c->content_scroll);
@@ -992,11 +992,11 @@ static int32_t scroll_step(int32_t speed, int32_t distance)
 void onboarding_news_scroll_handle_vertical_scroll_50b744(int32_t direction, int32_t speed, int32_t distance)
 {
     if (g2_onboarding_news_animating_20074d94 != 0) {
-        NEWS_LOG(2u, fn_vertical, 0x5bdu, 0x08000000u, anim_busy, anim_busy_short);
+        NEWS_LOG(2u, fn_vertical, G2_FW_SINCE(2, 2, 9, 22, 0x5c9u, 0x5bdu), 0x08000000u, anim_busy, anim_busy_short);
         return;
     }
     if (audio_uart_lv_child_count_44ddea(g2_onboarding_main_obj_20074ce8) == 0u) {
-        NEWS_LOG(2u, fn_vertical, 0x5c3u, 0x08000000u, no_child, no_child_short);
+        NEWS_LOG(2u, fn_vertical, G2_FW_SINCE(2, 2, 9, 22, 0x5cfu, 0x5c3u), 0x08000000u, no_child, no_child_short);
         return;
     }
     (void)osMutexAcquire(g2_onboarding_mutex, WAIT_FOREVER);
@@ -1014,7 +1014,7 @@ void onboarding_news_scroll_handle_vertical_scroll_50b744(int32_t direction, int
         }
     }
     if (cur == NULL) {
-        NEWS_LOG(1u, fn_vertical, 0x5e5u, 0x04000000u, no_container, no_container_short);
+        NEWS_LOG(1u, fn_vertical, G2_FW_SINCE(2, 2, 9, 22, 0x5f1u, 0x5e5u), 0x04000000u, no_container, no_container_short);
         return;
     }
     onboarding_news_scroll_update_content_state_50b5f4(cur);
@@ -1025,7 +1025,7 @@ void onboarding_news_scroll_handle_vertical_scroll_50b744(int32_t direction, int
             return;
         }
         if (audio_terminal_ui_object_valid_43e2ea(cur->content_scroll) == 0u) {
-            NEWS_LOG(2u, fn_vertical, 0x5f6u, 0x08000000u, down_invalid, down_invalid_short);
+            NEWS_LOG(2u, fn_vertical, G2_FW_SINCE(2, 2, 9, 22, 0x602u, 0x5f6u), 0x08000000u, down_invalid, down_invalid_short);
             return;
         }
         audio_uart_page_43f66c(cur->content_scroll);
@@ -1040,7 +1040,7 @@ void onboarding_news_scroll_handle_vertical_scroll_50b744(int32_t direction, int
             return;
         }
         if (audio_terminal_ui_object_valid_43e2ea(cur->content_scroll) == 0u) {
-            NEWS_LOG(2u, fn_vertical, 0x61au, 0x08000000u, up_invalid, up_invalid_short);
+            NEWS_LOG(2u, fn_vertical, G2_FW_SINCE(2, 2, 9, 22, 0x626u, 0x61au), 0x08000000u, up_invalid, up_invalid_short);
             return;
         }
         audio_uart_page_43f66c(cur->content_scroll);
@@ -1049,7 +1049,7 @@ void onboarding_news_scroll_handle_vertical_scroll_50b744(int32_t direction, int
         int32_t target = onboarding_news_scroll_clamp_target_y_50c3f4(cur->content_scroll, y - speed);
         (void)onboarding_news_scroll_calc_anim_time_50a010(speed, distance); /* result unused */
         onboarding_news_scroll_content_with_anim_50c1c0(cur->content_scroll, target, NEWS_SCROLL_ANIM_MS);
-        NEWS_LOG(3u, fn_vertical, 0x634u, 0x0cc00000u, scrolling_up, scrolling_up_short, y, target,
+        NEWS_LOG(3u, fn_vertical, G2_FW_SINCE(2, 2, 9, 22, 0x640u, 0x634u), 0x0cc00000u, scrolling_up, scrolling_up_short, y, target,
                  NEWS_SCROLL_ANIM_MS);
     }
 }
@@ -1080,11 +1080,11 @@ void onboarding_news_scroll_switch_to_next_news_50ba64(void)
     int32_t idx;
     if (c != NULL && c->data_loaded == 0u && (idx = onboarding_news_scroll_find_next_unloaded_50c8cc()) >= 0 &&
         onboarding_news_scroll_load_next_available_news_50c314(c, idx) == 0u)
-        NEWS_LOG(2u, fn_next, 0x6beu, 0x08400000u, preload_288, preload_288_short, idx);
+        NEWS_LOG(2u, fn_next, G2_FW_SINCE(2, 2, 9, 22, 0x6cau, 0x6beu), 0x08400000u, preload_288, preload_288_short, idx);
     c = onboarding_news_find_container_at_50c476(NEWS_POS_NEXT2);
     if (c != NULL && c->data_loaded == 0u && (idx = onboarding_news_scroll_find_next_unloaded_50c8cc()) >= 0 &&
         onboarding_news_scroll_load_next_available_news_50c314(c, idx) == 0u)
-        NEWS_LOG(2u, fn_next, 0x6cdu, 0x08400000u, preload_576, preload_576_short, idx);
+        NEWS_LOG(2u, fn_next, G2_FW_SINCE(2, 2, 9, 22, 0x6d9u, 0x6cdu), 0x08400000u, preload_576, preload_576_short, idx);
 
     PAGE->is_switching = 1u;
     g2_onboarding_news_pending_t *p = &g2_onboarding_news_pending_20073c80;
@@ -1116,7 +1116,7 @@ void onboarding_news_scroll_switch_to_next_news_50ba64(void)
             }
             idx = onboarding_news_scroll_find_next_unloaded_50c8cc();
             if (idx >= 0 && onboarding_news_scroll_load_next_available_news_50c314(slot, idx) == 0u)
-                NEWS_LOG(2u, fn_next, 0x715u, 0x08400000u, load_576, load_576_short, idx);
+                NEWS_LOG(2u, fn_next, G2_FW_SINCE(2, 2, 9, 22, 0x721u, 0x715u), 0x08400000u, load_576, load_576_short, idx);
         }
     }
     onboarding_news_container_move_with_anim_50c7a8(1, NEWS_SWITCH_ANIM_MS);

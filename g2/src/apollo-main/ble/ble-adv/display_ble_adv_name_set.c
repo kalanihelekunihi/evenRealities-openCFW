@@ -37,13 +37,13 @@ void audio_ble_adv_name_set(void) {
     uint8_t *ctx=audio_ble_slave_mode_context;
     (void)audio_queue_copy_bytes(ctx+15u,number,6u);
     if(audio_log_level()&2u)
-      audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x11eu, 0x11du),
+      audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0x16bu, G2_FW_SINCE(2, 2, 7, 14, 0x11eu, 0x11du)),
         "ble name = %s",audio_ble_adv_name_buffer);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x0c400000u,
         "[ble.Slave]ble name = %s","[ble.Slave]ble name = %s",audio_ble_adv_name_buffer);
     if(audio_log_level()&2u)
-      audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x11fu, 0x11eu),
+      audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0x16cu, G2_FW_SINCE(2, 2, 7, 14, 0x11fu, 0x11eu)),
         "ble addr %02X:%02X:%02X:%02X:%02X:%02X",
         ctx[20],ctx[19],ctx[18],ctx[17],ctx[16],ctx[15]);
     if((audio_log_level()&1u)||(audio_log_level()&4u))

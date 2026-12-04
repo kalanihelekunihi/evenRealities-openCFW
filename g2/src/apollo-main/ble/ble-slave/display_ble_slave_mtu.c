@@ -52,12 +52,12 @@ void audio_ble_slave_request_mtu(const uint8_t *event)
     row[0x22u]=(uint8_t)mtu;
     row[0x23u]=(uint8_t)(mtu>>8);
     if (audio_log_level()&2u) {
-        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x130u),have,mtu);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0x17eu, G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x130u)),have,mtu);
     }
     if ((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10400000u,have_short,have_short,mtu);
     if (audio_log_level()&2u) {
-        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x132u, 0x131u),want,0xf7u);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0x17fu, G2_FW_SINCE(2, 2, 7, 14, 0x132u, 0x131u)),want,0xf7u);
     }
     if ((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10400000u,want_short,want_short,0xf7u);

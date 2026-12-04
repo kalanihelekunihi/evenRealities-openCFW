@@ -130,7 +130,7 @@ int32_t navigation_send_type_1_allocating(void)
     g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
     if (msg == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_location_list, 0x4cu, msg_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_location_list, G2_FW_SINCE(2, 2, 9, 22, 0x4du, 0x4cu), msg_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, msg_alloc_failed_short, msg_alloc_failed_short);
         return -1;
@@ -138,7 +138,7 @@ int32_t navigation_send_type_1_allocating(void)
     uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
     if (buf == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_location_list, 0x53u, buf_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_location_list, G2_FW_SINCE(2, 2, 9, 22, 0x54u, 0x53u), buf_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, buf_alloc_failed_short, buf_alloc_failed_short);
         file_heap_free(msg);
@@ -168,7 +168,7 @@ int32_t navigation_send_type_13_allocating(void)
     g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
     if (msg == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_exit, 0x80u, msg_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0x81u, 0x80u), msg_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, msg_alloc_failed_short, msg_alloc_failed_short);
         return -1;
@@ -176,7 +176,7 @@ int32_t navigation_send_type_13_allocating(void)
     uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
     if (buf == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_exit, 0x87u, buf_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0x88u, 0x87u), buf_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, buf_alloc_failed_short, buf_alloc_failed_short);
         file_heap_free(msg);
@@ -206,7 +206,7 @@ int32_t navigation_send_type_17_allocating(void)
     g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
     if (msg == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_calib_complete, 0xafu, msg_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_calib_complete, G2_FW_SINCE(2, 2, 9, 22, 0xb0u, 0xafu), msg_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, msg_alloc_failed_short, msg_alloc_failed_short);
         return -1;
@@ -214,7 +214,7 @@ int32_t navigation_send_type_17_allocating(void)
     uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
     if (buf == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_calib_complete, 0xb6u, buf_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_calib_complete, G2_FW_SINCE(2, 2, 9, 22, 0xb7u, 0xb6u), buf_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, buf_alloc_failed_short, buf_alloc_failed_short);
         file_heap_free(msg);
@@ -244,7 +244,7 @@ int32_t navigation_send_type_16_allocating(void)
     g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
     if (msg == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_calib_start, 0xdfu, msg_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_calib_start, G2_FW_SINCE(2, 2, 9, 22, 0xe0u, 0xdfu), msg_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, msg_alloc_failed_short, msg_alloc_failed_short);
         return -1;
@@ -252,7 +252,7 @@ int32_t navigation_send_type_16_allocating(void)
     uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
     if (buf == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_calib_start, 0xe6u, buf_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_calib_start, G2_FW_SINCE(2, 2, 9, 22, 0xe7u, 0xe6u), buf_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, buf_alloc_failed_short, buf_alloc_failed_short);
         file_heap_free(msg);
@@ -425,7 +425,7 @@ int32_t navigation_send_type_4_allocating(uint8_t input, const char *name, uint3
     g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
     if (msg == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_select_index, 0x1e7u, msg_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_select_index, G2_FW_SINCE(2, 2, 9, 22, 0x262u, 0x1e7u), msg_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, msg_alloc_failed_short, msg_alloc_failed_short);
         return -1;
@@ -433,7 +433,7 @@ int32_t navigation_send_type_4_allocating(uint8_t input, const char *name, uint3
     uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
     if (buf == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_select_index, 0x1eeu, buf_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_select_index, G2_FW_SINCE(2, 2, 9, 22, 0x269u, 0x1eeu), buf_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, buf_alloc_failed_short, buf_alloc_failed_short);
         file_heap_free(msg);
@@ -442,7 +442,7 @@ int32_t navigation_send_type_4_allocating(uint8_t input, const char *name, uint3
     aeabi_memset_43c0e4(msg, NAV_MSG_SIZE, 0);
     aeabi_memset_43c0e4(buf, NAV_TX_BUF_SIZE, 0);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, fn_select_index, 0x1f5u, select_index_fmt,
+        audio_log_extended(3u, module_tag, source_file, fn_select_index, G2_FW_SINCE(2, 2, 9, 22, 0x270u, 0x1f5u), select_index_fmt,
                            name, location_index, mode);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0cc00000u, select_index_fmt_short, select_index_fmt_short,
@@ -472,7 +472,7 @@ int32_t navigation_send_type_14_allocating(uint32_t view)
     g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
     if (msg == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_view_changed, 0x219u, msg_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_view_changed, G2_FW_SINCE(2, 2, 9, 22, 0x294u, 0x219u), msg_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, msg_alloc_failed_short, msg_alloc_failed_short);
         return -1;
@@ -480,7 +480,7 @@ int32_t navigation_send_type_14_allocating(uint32_t view)
     uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
     if (buf == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_view_changed, 0x220u, buf_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_view_changed, G2_FW_SINCE(2, 2, 9, 22, 0x29bu, 0x220u), buf_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, buf_alloc_failed_short, buf_alloc_failed_short);
         file_heap_free(msg);
@@ -511,7 +511,7 @@ int32_t navigation_send_type_15_allocating(uint32_t heading)
     g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
     if (msg == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_compass_changed, 0x248u, msg_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_compass_changed, G2_FW_SINCE(2, 2, 9, 22, 0x2c3u, 0x248u), msg_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, msg_alloc_failed_short, msg_alloc_failed_short);
         return -1;
@@ -519,7 +519,7 @@ int32_t navigation_send_type_15_allocating(uint32_t heading)
     uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
     if (buf == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_compass_changed, 0x24fu, buf_alloc_failed);
+            audio_log_extended(1u, module_tag, source_file, fn_compass_changed, G2_FW_SINCE(2, 2, 9, 22, 0x2cau, 0x24fu), buf_alloc_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, buf_alloc_failed_short, buf_alloc_failed_short);
         file_heap_free(msg);

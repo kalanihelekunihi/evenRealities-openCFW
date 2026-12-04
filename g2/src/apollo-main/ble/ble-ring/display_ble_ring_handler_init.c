@@ -19,7 +19,7 @@ static const char short_text[]="[ble.ring]APP_BleRingHandlerInit";
 /* Stock 0x4C4810 (APP_BleRingHandlerInit) */
 void audio_ble_ring_handler_init(uint8_t handler,uint8_t *storage) {
     if(audio_log_level()&2u)
-        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xb4u, 0x98u),function);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0xb6u, G2_FW_SINCE(2, 2, 7, 14, 0xb4u, 0x98u)),function);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10000000u,short_text,short_text);
     audio_ble_ring_handler_state.handler=handler;

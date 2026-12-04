@@ -36,13 +36,13 @@ static void log_message(const char *function,uint32_t line,
 uint32_t SVC_Settings_AutoBrightnessOpen(void) {
     if(audio_uart_command_pending()==1u) return 0;
     if(audio_uart_auto_brightness_enabled_cell==0u) {
-        log_message(open_function,390u,disabled,disabled_short);
+        log_message(open_function,G2_FW_SINCE(2, 2, 9, 22, 392u, 390u),disabled,disabled_short);
         return 0;
     }
     if(audio_uart_device_role_get()==1u) {
         (void)HUB_Open(4u);
     } else {
-        log_message(open_function,395u,open_wrong_role,open_wrong_role_short);
+        log_message(open_function,G2_FW_SINCE(2, 2, 9, 22, 397u, 395u),open_wrong_role,open_wrong_role_short);
     }
     return 0;
 }
@@ -51,7 +51,7 @@ uint32_t SVC_Settings_AutoBrightnessClose(void) {
     if(audio_uart_device_role_get()==1u) {
         (void)HUB_Close(4u);
     } else {
-        log_message(close_function,410u,close_wrong_role,close_wrong_role_short);
+        log_message(close_function,G2_FW_SINCE(2, 2, 9, 22, 412u, 410u),close_wrong_role,close_wrong_role_short);
     }
     return 0;
 }

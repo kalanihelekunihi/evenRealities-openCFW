@@ -21,7 +21,7 @@ void audio_uart_service_prepare5(void) {
     uint8_t packet[2]={0x0du,flag};
     (void)audio_uart_handshake_send(0x10u,packet,2u,0u,5u);
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,source_file,function_name,0x7fu,
+        audio_log_extended(4u,module,source_file,function_name,G2_FW_SINCE(2, 2, 9, 22, 0x168u, 0x7fu),
                            message,flag);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,short_message,

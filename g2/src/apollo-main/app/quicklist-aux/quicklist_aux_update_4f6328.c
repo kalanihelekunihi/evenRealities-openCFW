@@ -30,14 +30,14 @@ uint32_t audio_quicklist_aux_update_4f6328(void) {
     g2_quicklist_uid_cache_t *const done = &g2_quicklist_completed_201303cc;
     if (done->count == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, function, 1218u, empty_message);
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1220u, 1218u), empty_message);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10000000u, empty_compact, empty_compact);
         return 0u;
     }
     const int32_t batches = ((int32_t)done->count + (int32_t)QL_CACHE_RECORDS - 1) / (int32_t)QL_CACHE_RECORDS;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, 1234u, start_message,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1236u, 1234u), start_message,
                            (uint32_t)done->count, batches);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10800000u, start_compact, start_compact,
@@ -66,7 +66,7 @@ uint32_t audio_quicklist_aux_update_4f6328(void) {
         const uint32_t result = audio_quicklist_send_completed_5591b0(0u, &message);
         if (result != 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(1u, module, path, function, 1265u, fail_message,
+                audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1267u, 1265u), fail_message,
                                    batch, result);
             if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x04800000u, fail_compact, fail_compact,
@@ -74,7 +74,7 @@ uint32_t audio_quicklist_aux_update_4f6328(void) {
             return UINT32_MAX;
         }
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, function, 1269u, done_message,
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1271u, 1269u), done_message,
                                batch, items);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10800000u, done_compact, done_compact,

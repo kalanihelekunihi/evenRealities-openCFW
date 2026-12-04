@@ -25,7 +25,7 @@ void audio_dashboard_auto_close_reset_49c0dc(void) {
         return;
     audio_dashboard_auto_close_current_200743d0=audio_dashboard_auto_close_default_200743d4;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x7eu,message,
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x9fu, 0x7eu),message,
                            audio_dashboard_auto_close_default_200743d4);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,compact,compact,

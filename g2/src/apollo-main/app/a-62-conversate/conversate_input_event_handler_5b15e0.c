@@ -30,7 +30,7 @@ void conversate_input_event_handler_5b15e0(uint32_t event, const void *param)
 {
     if (display_driver_uled_mode_45a568() != 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, fn_name, 0x1bbu, not_master);
+            audio_log_extended(4u, module_tag, source_file, fn_name, G2_FW_SINCE(2, 2, 9, 22, 0x1beu, 0x1bbu), not_master);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, not_master_c, not_master_c);
         return;
@@ -55,7 +55,7 @@ void conversate_input_event_handler_5b15e0(uint32_t event, const void *param)
         break;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module_tag, source_file, fn_name, 0x1d1u, no_handler,
+        audio_log_extended(2u, module_tag, source_file, fn_name, G2_FW_SINCE(2, 2, 9, 22, 0x1d4u, 0x1d1u), no_handler,
                            (uint32_t)audio_conversate_ui_state_20071368);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x08400000u, no_handler_c, no_handler_c, (uint32_t)audio_conversate_ui_state_20071368);

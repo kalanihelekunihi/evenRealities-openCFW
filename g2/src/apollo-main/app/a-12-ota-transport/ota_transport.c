@@ -271,7 +271,7 @@ uint32_t ota_transport_send_48de40(uint8_t notify, uint8_t type, uint8_t command
     if (payload == NULL || length == 0u)
         return 11u;
     if (!authenticated) {
-        TRAN_LOG(4u, 0x10000000u, fn_tx, 0xf5u, not_auth, not_auth_s);
+        TRAN_LOG(4u, 0x10000000u, fn_tx, G2_FW_SINCE(2, 2, 9, 22, 0x100u, 0xf5u), not_auth, not_auth_s);
         return 8u;
     }
     chunk = (uint16_t)(slave_cmd_pipe_get_0046f2c6() - 11u);
@@ -309,7 +309,7 @@ uint32_t ota_transport_send_48de40(uint8_t notify, uint8_t type, uint8_t command
             status = g2_ota_transport_callbacks_20003058.tx(
                 frame, (uint16_t)(header[3] + OTA_FRAME_HEADER_LEN));
         if (status != 0u) {
-            TRAN_LOG(1u, 0x04400000u, fn_tx, 0x13fu, tx_error, tx_error_s, status);
+            TRAN_LOG(1u, 0x04400000u, fn_tx, G2_FW_SINCE(2, 2, 9, 22, 0x14au, 0x13fu), tx_error, tx_error_s, status);
             if (data != g2_ota_tx_data_buf_20003050)
                 file_heap_free(data);
             if (frame != g2_ota_tx_frame_buf_20003054)

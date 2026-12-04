@@ -26,7 +26,7 @@ uint32_t audio_conversate_ui_route_5b32b4(void) {
     const uint32_t label = audio_lv_child_44dce2(parent, 0u);
     if (label == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x208u, missing);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x20du, 0x208u), missing);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, compact, compact);
         return 0u;

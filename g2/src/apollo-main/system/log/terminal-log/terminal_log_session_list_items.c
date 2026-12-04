@@ -31,7 +31,7 @@ void audio_terminal_log_session_list_items(const void *payload) {
         uint32_t session=load_u32(row+0xcu);
         uint8_t status=row[0x92u];
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,687u,item,
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 697u, 687u),item,
                                i,session,status,
                                audio_terminal_session_status_name(status),row+0x12u);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)

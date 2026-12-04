@@ -25,7 +25,7 @@ uint32_t audio_conversate_action_5b55b4(void *context, void *arg1, void *arg2) {
     if (state != 0u && state != 6u)
         return 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, path, function, 408u, message,
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 455u, 408u), message,
                            state, audio_conversate_ui_state_name_5b16dc(state));
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x08800000u, short_message, short_message,

@@ -36,7 +36,7 @@ uint32_t audio_terminal_command_5e8c48(const void *payload,uint32_t length) {
     if(payload==0) return UINT32_MAX;
     uint8_t next=*(const uint8_t *)payload;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,351u,received,
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 359u, 351u),received,
                            next,audio_terminal_host_status_name(next));
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c800000u,received_short,received_short,
@@ -55,7 +55,7 @@ uint32_t audio_terminal_command_5e8c48(const void *payload,uint32_t length) {
     }
     if(audio_td_has_active_session()==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,385u,no_host);
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 393u, 385u),no_host);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0c000000u,no_host_short,no_host_short);
         return 0;
@@ -65,7 +65,7 @@ uint32_t audio_terminal_command_5e8c48(const void *payload,uint32_t length) {
     if(session!=0u) {
         audio_terminal_apply_session_id_changed(session,1u);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,378u,restore,session);
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 386u, 378u),restore,session);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0c400000u,restore_short,restore_short,session);
         return 0;
@@ -73,7 +73,7 @@ uint32_t audio_terminal_command_5e8c48(const void *payload,uint32_t length) {
     uint16_t index=audio_td_current_session_index();
     (void)audio_terminal_request_display(27u,index);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,382u,cached);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 390u, 382u),cached);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c000000u,cached_short,cached_short);
     return 0;

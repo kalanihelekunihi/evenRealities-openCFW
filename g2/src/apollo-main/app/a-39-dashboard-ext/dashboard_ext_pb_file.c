@@ -464,7 +464,7 @@ void handle_send_pb_file_data_5011d0(uint32_t magic, const g2_dash_ext_fragment_
     g2_dash_ext_recv_t *ctx;
 
     if (frag == NULL) {
-        LOG_E(1u, data_fn, 0x20fu, s4_null);
+        LOG_E(1u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x217u, 0x20fu), s4_null);
         LOG_C(0x04000000u, s4_null_short, s4_null_short);
         return;
     }
@@ -474,18 +474,18 @@ void handle_send_pb_file_data_5011d0(uint32_t magic, const g2_dash_ext_fragment_
     frag_idx = frag->frag_idx;
     frag_pkt_size = frag->frag_pkt_size;
     raw = frag->raw_len;
-    LOG_E(4u, data_fn, 0x21du, s4_hdr, session, total, compress, frag_idx, frag_pkt_size, raw);
+    LOG_E(4u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x225u, 0x21du), s4_hdr, session, total, compress, frag_idx, frag_pkt_size, raw);
     LOG_C(0x11800000u, s4_hdr_short, s4_hdr_short, session, total, compress, frag_idx, frag_pkt_size, raw);
 
     if (raw == 0u) {
-        LOG_E(2u, data_fn, 0x221u, s4_empty, frag_idx);
+        LOG_E(2u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x229u, 0x221u), s4_empty, frag_idx);
         LOG_C(0x08400000u, s4_empty_short, s4_empty_short, frag_idx);
         dashboard_ext_recv_ctx_reset_500824();
         dashboard_ext_send_pb_file_data_ack_501108(magic, session, total, compress, frag_idx, frag_pkt_size, 1u);
         return;
     }
     if (total == 0u || total > DASH_EXT_FILE_MAX) {
-        LOG_E(1u, data_fn, 0x22bu, s4_range, total, DASH_EXT_FILE_MAX);
+        LOG_E(1u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x233u, 0x22bu), s4_range, total, DASH_EXT_FILE_MAX);
         LOG_C(0x04800000u, s4_range_short, s4_range_short, total, DASH_EXT_FILE_MAX);
         dashboard_ext_recv_ctx_reset_500824();
         dashboard_ext_send_pb_file_data_ack_501108(magic, session, total, compress, frag_idx, frag_pkt_size, 1u);
@@ -495,7 +495,7 @@ void handle_send_pb_file_data_5011d0(uint32_t magic, const g2_dash_ext_fragment_
     ctx = &g2_dash_ext_recv;
     if (!ctx->active) {
         if (frag_idx != 0u) {
-            LOG_E(2u, data_fn, 0x236u, s4_first_idx, frag_idx);
+            LOG_E(2u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x23eu, 0x236u), s4_first_idx, frag_idx);
             LOG_C(0x08400000u, s4_first_idx_short, s4_first_idx_short, frag_idx);
             dashboard_ext_recv_ctx_reset_500824();
             dashboard_ext_send_pb_file_data_ack_501108(magic, session, total, compress, frag_idx, frag_pkt_size,
@@ -503,7 +503,7 @@ void handle_send_pb_file_data_5011d0(uint32_t magic, const g2_dash_ext_fragment_
             return;
         }
         if (total < raw) {
-            LOG_E(1u, data_fn, 0x23fu, s4_first_raw, raw, total);
+            LOG_E(1u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x247u, 0x23fu), s4_first_raw, raw, total);
             LOG_C(0x04800000u, s4_first_raw_short, s4_first_raw_short, raw, total);
             dashboard_ext_recv_ctx_reset_500824();
             dashboard_ext_send_pb_file_data_ack_501108(magic, session, total, compress, frag_idx, frag_pkt_size,
@@ -519,7 +519,7 @@ void handle_send_pb_file_data_5011d0(uint32_t magic, const g2_dash_ext_fragment_
         ctx->frags = 1u;
         (void)audio_queue_copy_bytes(ctx->data, frag->data, raw);
         ctx->received = raw;
-        LOG_E(3u, data_fn, 0x253u, s4_start, session, raw, total);
+        LOG_E(3u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x25bu, 0x253u), s4_start, session, raw, total);
         LOG_C(0x0cc00000u, s4_start_short, s4_start_short, session, raw, total);
         dashboard_ext_send_pb_file_data_ack_501108(magic, session, total, compress, frag_idx, frag_pkt_size, 0u);
         check_layout_pb_recv_complete_500f00();
@@ -528,19 +528,19 @@ void handle_send_pb_file_data_5011d0(uint32_t magic, const g2_dash_ext_fragment_
 
     if (ctx->session != session || ctx->total != total || ctx->compress != compress ||
         ctx->last_idx + 1u != frag_idx) {
-        LOG_E(2u, data_fn, 0x262u, s4_mismatch);
+        LOG_E(2u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x26au, 0x262u), s4_mismatch);
         LOG_C(0x08000000u, s4_mismatch_short, s4_mismatch_short);
-        LOG_E(2u, data_fn, 0x267u, s4_cached, ctx->session, ctx->total, ctx->compress, ctx->last_idx);
+        LOG_E(2u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x26fu, 0x267u), s4_cached, ctx->session, ctx->total, ctx->compress, ctx->last_idx);
         LOG_C(0x09000000u, s4_cached_short, s4_cached_short, ctx->session, ctx->total, ctx->compress,
               ctx->last_idx);
-        LOG_E(2u, data_fn, 0x26au, s4_incoming, session, total, compress, frag_idx);
+        LOG_E(2u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x272u, 0x26au), s4_incoming, session, total, compress, frag_idx);
         LOG_C(0x09000000u, s4_incoming_short, s4_incoming_short, session, total, compress, frag_idx);
         dashboard_ext_recv_ctx_reset_500824();
         dashboard_ext_send_pb_file_data_ack_501108(magic, session, total, compress, frag_idx, frag_pkt_size, 1u);
         return;
     }
     if (total < raw + ctx->received) {
-        LOG_E(1u, data_fn, 0x276u, s4_overflow, ctx->received, raw, total, DASH_EXT_FILE_MAX);
+        LOG_E(1u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x27eu, 0x276u), s4_overflow, ctx->received, raw, total, DASH_EXT_FILE_MAX);
         LOG_C(0x05000000u, s4_overflow_short, s4_overflow_short, ctx->received, raw, total, DASH_EXT_FILE_MAX);
         dashboard_ext_recv_ctx_reset_500824();
         dashboard_ext_send_pb_file_data_ack_501108(magic, session, total, compress, frag_idx, frag_pkt_size, 1u);
@@ -550,7 +550,7 @@ void handle_send_pb_file_data_5011d0(uint32_t magic, const g2_dash_ext_fragment_
     ctx->received = raw + ctx->received;
     ctx->last_idx = frag_idx;
     ctx->frags++;
-    LOG_E(4u, data_fn, 0x289u, s4_ok, ctx->session, frag_idx, ctx->received, ctx->total, ctx->frags);
+    LOG_E(4u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x291u, 0x289u), s4_ok, ctx->session, frag_idx, ctx->received, ctx->total, ctx->frags);
     LOG_C(0x11400000u, s4_ok_short, s4_ok_short, ctx->session, frag_idx, ctx->received, ctx->total, ctx->frags);
     dashboard_ext_send_pb_file_data_ack_501108(magic, session, total, compress, frag_idx, frag_pkt_size, 0u);
     check_layout_pb_recv_complete_500f00();

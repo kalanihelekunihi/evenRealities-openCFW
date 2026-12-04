@@ -49,5 +49,10 @@ Cross-cutting: stock was built from a renamed workspace. Every source path strin
 - Everything else in `changed` is relocation-only (reviewed.tsv). Many rows were mis-paired or
   under-sized by functions.tsv (row starts inside a BL, or a tail became an "added" span); the
   true ranges are in named.tsv.
-- Not ported (no C in this tree): lv_i18n (message-id count 157 -> 165, ko_plural_fn 0x46039e and
-  the new translation tables are generated data).
+- Not ported: lv_i18n Korean. CORRECTION (2026-12-04): this README first said lv_i18n has no C in
+  this tree. It does: system/context-registry/display_context_registry.c (locale records, plural
+  fns), app/page-locale/page_locale_lookup_460050.c (lv_i18n_get_singular_id, count 157) and
+  app/locale-data/display_locale_data_20001588.c (the 8 x 157 translation tables at RAM 0x20001588).
+  2.2.8.4 inserts a ko record between ja and zh-CN (records at 0x75ed28; ko_plural_fn 0x460396),
+  raises the id count 157 -> 165 and rebuilds all 9 tables (stride 0x294). The v2.2.8.4 tag keeps
+  the 2.2.6.10 tables; porting needs regenerated table data, not a count change alone.

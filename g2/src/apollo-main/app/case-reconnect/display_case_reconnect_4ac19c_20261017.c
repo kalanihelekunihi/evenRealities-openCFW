@@ -31,10 +31,10 @@ void audio_uart_case_force_out_finish_4ac19c(uint32_t scene_arg)
         audio_box_reconnect_pending_20075011=1u;
         if (audio_box_reconnect_timer)
             (void)audio_timer_start(audio_box_reconnect_timer,60000u);
-        log_scene(scene,G2_FW_SINCE(2, 2, 7, 14, 0x12fu, 0x11du),"[Box] Scene %d: reconnect queued, 60s timeout started",
+        log_scene(scene,G2_FW_SINCE(2, 2, 9, 22, 0x130u, G2_FW_SINCE(2, 2, 7, 14, 0x12fu, 0x11du)),"[Box] Scene %d: reconnect queued, 60s timeout started",
                   "[box.detect][Box] Scene %d: reconnect queued, 60s timeout started");
     } else {
-        log_scene(scene,G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x11fu),"[Box] Scene %d: reconnect rejected",
+        log_scene(scene,G2_FW_SINCE(2, 2, 9, 22, 0x132u, G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x11fu)),"[Box] Scene %d: reconnect rejected",
                   "[box.detect][Box] Scene %d: reconnect rejected");
     }
 }

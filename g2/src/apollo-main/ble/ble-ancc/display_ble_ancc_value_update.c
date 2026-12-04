@@ -25,7 +25,7 @@ void audio_ble_ancc_value_update_4befce(const void *raw) {
         static const char message[]="connect time is less than 5000ms, can't rx msg";
         static const char compact[]="[ble.ancc]connect time is less than 5000ms, can't rx msg";
         if(audio_log_level()&2u)
-            audio_log_extended(4u,"ble.ancc",path,"_ancsValueUpdate",G2_FW_SINCE(2, 2, 7, 14, 0x1e9u, 0x1d4u),message);
+            audio_log_extended(4u,"ble.ancc",path,"_ancsValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 0x1edu, G2_FW_SINCE(2, 2, 7, 14, 0x1e9u, 0x1d4u)),message);
         if((audio_log_level()&1u)||(audio_log_level()&4u))
             (void)compressed_log_output(0x10000000u,compact,compact);
     }else audio_ble_ancc_notification_value_update_4bee5a(audio_ble_ancc_service_context,event);

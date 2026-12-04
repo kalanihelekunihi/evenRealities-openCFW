@@ -36,11 +36,11 @@ void audio_device_manager_resource_init_4c632c(void) {
     void **queue=(void **)(void *)(audio_device_manager_state+0x0cu);
     *queue=audio_queue_new(50u,8u,0);
     if(*queue==0) {
-        LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0xadu, 0xa7u),0x04000000u,
+        LOG(1u,G2_FW_SINCE(2, 2, 9, 22, 0xc8u, G2_FW_SINCE(2, 2, 7, 14, 0xadu, 0xa7u)),0x04000000u,
             "[DEV_ResourceInit]osMessageQueueNew fail",
             "[device_mgr][DEV_ResourceInit]osMessageQueueNew fail");
     } else {
-        LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0xb1u, 0xabu),0x10400000u,
+        LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 0xccu, G2_FW_SINCE(2, 2, 7, 14, 0xb1u, 0xabu)),0x10400000u,
             "[DEV_ResourceInit]osMessageQueueNew:0x%x, success",
             "[device_mgr][DEV_ResourceInit]osMessageQueueNew:0x%x, success",*queue);
     }
@@ -48,11 +48,11 @@ void audio_device_manager_resource_init_4c632c(void) {
         audio_device_manager_timer=audio_uart_timer_new(audio_device_manager_timer_callback_4c661c,
                                                          1u,0,&timer_attrs);
         if(audio_device_manager_timer==0) {
-            LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0xbbu, 0xb5u),0x04000000u,
+            LOG(1u,G2_FW_SINCE(2, 2, 9, 22, 0xd6u, G2_FW_SINCE(2, 2, 7, 14, 0xbbu, 0xb5u)),0x04000000u,
                 "[DEV_ResourceInit]osTimerNew failed",
                 "[device_mgr][DEV_ResourceInit]osTimerNew failed");
         } else {
-            LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0xbfu, 0xb9u),0x10000000u,
+            LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 0xdau, G2_FW_SINCE(2, 2, 7, 14, 0xbfu, 0xb9u)),0x10000000u,
                 "[DEV_ResourceInit]osTimerNew success",
                 "[device_mgr][DEV_ResourceInit]osTimerNew success");
             (void)osTimerStart(audio_device_manager_timer,1000u);

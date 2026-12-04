@@ -34,7 +34,7 @@ void audio_conversate_report_5b02e4(uint32_t event, uint32_t value) {
     packet.value = value;
     if (audio_quicklist_refresh_enabled_4434d0(11u) == 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, 126u, sent,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 128u, 126u), sent,
                                (uint8_t)event,
                                audio_conversate_ui_event_name_5b16fc((uint8_t)event), value);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
@@ -45,7 +45,7 @@ void audio_conversate_report_5b02e4(uint32_t event, uint32_t value) {
         return;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, path, function, 130u, skipped);
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 132u, 130u), skipped);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x08000000u, skipped_short, skipped_short);
 }

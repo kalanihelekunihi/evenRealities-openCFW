@@ -102,7 +102,7 @@ static const char c_sync[] = "[box.detect]sync force out box flag to both: %d"; 
 void _BoxDetect_ClearForceOutBoxOnRealOut_4abfba(void) {
     if (audio_uart_case_status_disabled == 0u)
         return;
-    BOX_LOG0(3u, fn_clear_force, G2_FW_SINCE(2, 2, 7, 14, 0xabu, 0x99u), s_clear_force, c_clear_force);
+    BOX_LOG0(3u, fn_clear_force, G2_FW_SINCE(2, 2, 9, 22, 0xacu, G2_FW_SINCE(2, 2, 7, 14, 0xabu, 0x99u)), s_clear_force, c_clear_force);
     audio_uart_case_force_out_4ac5a2(0u);
     BoxDetect_SyncForceOutBox_4ac672(0u);
 }
@@ -194,7 +194,7 @@ void BoxDetect_SyncForceOutBox_4ac672(uint8_t force_out) {
     record[3] = role == 1u ? 2u : 1u;
     record[7] = force_out == 0u ? 1u : 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, fn_sync, G2_FW_SINCE(2, 2, 7, 14, 0x1c8u, 0x1b6u), s_sync, force_out);
+        audio_log_extended(3u, module_tag, source_file, fn_sync, G2_FW_SINCE(2, 2, 9, 22, 0x1d8u, G2_FW_SINCE(2, 2, 7, 14, 0x1c8u, 0x1b6u)), s_sync, force_out);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, c_sync, c_sync, force_out);
     (void)audio_sync_send_to_both_ext_464f76(0x81u, record, sizeof(record), 0u, 5u);

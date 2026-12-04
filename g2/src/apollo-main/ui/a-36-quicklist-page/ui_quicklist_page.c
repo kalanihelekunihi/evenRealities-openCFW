@@ -580,7 +580,7 @@ void quicklist_border_expand_ready_cb_4f770c(void *anim)
 {
     (void)anim;
     g2_quicklist_border_state_2007503f = QL_BORDER_FULL;
-    QL_LOG0(4u, fn_expand_ready, 0x94eu, m_expand_done, m_expand_done_s);
+    QL_LOG0(4u, fn_expand_ready, G2_FW_SINCE(2, 2, 9, 22, 0x950u, 0x94eu), m_expand_done, m_expand_done_s);
     quicklist_ext_widget_deinit_4faf20();
 }
 
@@ -615,7 +615,7 @@ void quicklist_border_move_ready_cb_4f7794(void *anim)
     audio_uart_page_43f09a(g2_quicklist_border, x + 12, y + 8);
     audio_uart_page_43f4c0(g2_quicklist_border, w, h);
     quicklist_border_fade_to_4f7634(LV_OPA_COVER, 100, quicklist_border_fade_in_ready_cb_4f78cc);
-    QL_LOG(4u, fn_move_ready, 0x983u, m_moved, m_moved_s, 1, focus);
+    QL_LOG(4u, fn_move_ready, G2_FW_SINCE(2, 2, 9, 22, 0x985u, 0x983u), m_moved, m_moved_s, 1, focus);
 }
 
 /* Completion of the scroll that brings the focused item into view (also reached after the
@@ -680,13 +680,13 @@ void quicklist_border_fade_out_move_ready_cb_4f7944(void *anim)
     if (h + y - scroll_y > 0x110) {
         target = h + y - 0x110;
         need_scroll = true;
-        QL_LOG(4u, fn_fade_out_move, 0x9d0u, m_height_limit, m_height_limit_s, 1, target);
+        QL_LOG(4u, fn_fade_out_move, G2_FW_SINCE(2, 2, 9, 22, 0x9d2u, 0x9d0u), m_height_limit, m_height_limit_s, 1, target);
     }
     if (need_scroll) {
         clamped = quicklist_scroll_clamp_target_y_4f6d84(g2_quicklist_container_20074e00, target);
         quicklist_scroll_content_with_anim_ready_cb_4f6e6c(g2_quicklist_container_20074e00, clamped, 100,
                                                   quicklist_hide_loading_finish_4f7860);
-        QL_LOG(4u, fn_fade_out_move, 0x9d9u, m_scroll_visible, m_scroll_visible_s, 3, focus, scroll_y,
+        QL_LOG(4u, fn_fade_out_move, G2_FW_SINCE(2, 2, 9, 22, 0x9dbu, 0x9d9u), m_scroll_visible, m_scroll_visible_s, 3, focus, scroll_y,
                clamped);
     } else {
         quicklist_border_move_ready_cb_4f7794(anim);
@@ -711,7 +711,7 @@ void quicklist_border_shrink_to_item_4f7ae4(int32_t index)
     if (g2_quicklist_border == NULL || g2_quicklist_anim_state_20074e20 != 0)
         return;
     if (index < 0 || index >= (int32_t)g2_quicklist_ui_data_2012a72c.count) {
-        QL_LOG(2u, fn_shrink, 0xa0au, m_shrink_bad, m_shrink_bad_s, 1, index);
+        QL_LOG(2u, fn_shrink, G2_FW_SINCE(2, 2, 9, 22, 0xa0cu, 0xa0au), m_shrink_bad, m_shrink_bad_s, 1, index);
         return;
     }
     g2_quicklist_border_state_2007503f = QL_BORDER_SHRINKING;
@@ -727,7 +727,7 @@ void quicklist_border_expand_to_full_4f7b84(void)
         return;
     g2_quicklist_border_state_2007503f = QL_BORDER_EXPANDING;
     g2_quicklist_anim_state_20074e20 = 1;
-    QL_LOG0(4u, fn_expand, 0xa4eu, m_expanding, m_expanding_s);
+    QL_LOG0(4u, fn_expand, G2_FW_SINCE(2, 2, 9, 22, 0xa50u, 0xa4eu), m_expanding, m_expanding_s);
     quicklist_border_fade_to_4f7634(LV_OPA_TRANSP, 100, quicklist_border_full_fade_out_ready_cb_4f7760);
     quicklist_scrollbar_fade_to_4f76b6(LV_OPA_TRANSP, 250);
 }
@@ -759,11 +759,11 @@ void quicklist_toggle_item_completion_4f7cb0(int32_t index)
     uint8_t completed;
 
     if (index < 0 || index >= (int32_t)g2_quicklist_ui_data_2012a72c.count) {
-        QL_LOG(2u, fn_toggle, 0xac1u, m_toggle_bad, m_toggle_bad_s, 1, index);
+        QL_LOG(2u, fn_toggle, G2_FW_SINCE(2, 2, 9, 22, 0xac3u, 0xac1u), m_toggle_bad, m_toggle_bad_s, 1, index);
         return;
     }
     if (g2_quicklist_rows_2006e370[index].container == NULL || g2_quicklist_rows_2006e370[index].icon == NULL) {
-        QL_LOG(2u, fn_toggle, 0xac7u, m_widgets_null, m_widgets_null_s, 1, index);
+        QL_LOG(2u, fn_toggle, G2_FW_SINCE(2, 2, 9, 22, 0xac9u, 0xac7u), m_widgets_null, m_widgets_null_s, 1, index);
         return;
     }
     item = &g2_quicklist_ui_data_2012a72c.item[index];
@@ -777,21 +777,21 @@ void quicklist_toggle_item_completion_4f7cb0(int32_t index)
                                               LV_PART_MAIN);
         uid = item->uid;
         (void)quicklist_add_completed_uid_to_temp_cache_4f658c(uid, audio_uart_ring_rtc_refresh());
-        QL_LOG(4u, fn_toggle, 0xadeu, m_completed, m_completed_s, 2, index, uid);
+        QL_LOG(4u, fn_toggle, G2_FW_SINCE(2, 2, 9, 22, 0xae0u, 0xadeu), m_completed, m_completed_s, 2, index, uid);
     } else {
         audio_uart_page_498680(g2_quicklist_rows_2006e370[index].icon, g2_img_quicklist_unchecked);
         audio_uart_display_audio_reset_441488(g2_quicklist_rows_2006e370[index].container, LV_OPA_COVER,
                                               LV_PART_MAIN);
         uid = item->uid;
         (void)quicklist_remove_completed_uid_from_temp_cache_4f6664(uid);
-        QL_LOG(4u, fn_toggle, 0xae8u, m_incomplete, m_incomplete_s, 2, index, uid);
+        QL_LOG(4u, fn_toggle, G2_FW_SINCE(2, 2, 9, 22, 0xaeau, 0xae8u), m_incomplete, m_incomplete_s, 2, index, uid);
     }
 }
 
 void quicklist_fade_in_anim_ready_cb_4f7eb0(void *anim)
 {
     g2_quicklist_anim_state_20074e20 = 0;
-    QL_LOG0(4u, fn_new_fade_ready, 0xaf4u, m_new_fade_done, m_new_fade_done_s);
+    QL_LOG0(4u, fn_new_fade_ready, G2_FW_SINCE(2, 2, 9, 22, 0xaf6u, 0xaf4u), m_new_fade_done, m_new_fade_done_s);
     quicklist_hide_loading_finish_4f7860(anim);
 }
 
@@ -801,7 +801,7 @@ void quicklist_offset_all_items_down_4f7f18(int32_t dy)
 
     if (dy == 0 || g2_quicklist_container_20074e00 == NULL)
         return;
-    QL_LOG(4u, fn_offset, 0xb03u, m_offset, m_offset_s, 1, dy);
+    QL_LOG(4u, fn_offset, G2_FW_SINCE(2, 2, 9, 22, 0xb05u, 0xb03u), m_offset, m_offset_s, 1, dy);
     for (i = 0; i < (int32_t)g2_quicklist_ui_data_2012a72c.count && i < QL_MAX_ITEMS; i++) {
         if (g2_quicklist_rows_2006e370[i].container != NULL)
             audio_uart_page_43f142(g2_quicklist_rows_2006e370[i].container,
@@ -821,7 +821,7 @@ void quicklist_animate_focus_items_fade_in_4f7fa8(void)
     if (g2_quicklist_focus_index_200042c0 < 0 || g2_quicklist_focus_index_200042c0 >= (int32_t)g2_quicklist_ui_data_2012a72c.count ||
         g2_quicklist_focus_index_200042c0 >= QL_MAX_ITEMS ||
         g2_quicklist_rows_2006e370[g2_quicklist_focus_index_200042c0].container == NULL) {
-        QL_LOG(2u, fn_focus_fade, 0xb27u, m_focus_bad, m_focus_bad_s, 1, g2_quicklist_focus_index_200042c0);
+        QL_LOG(2u, fn_focus_fade, G2_FW_SINCE(2, 2, 9, 22, 0xb29u, 0xb27u), m_focus_bad, m_focus_bad_s, 1, g2_quicklist_focus_index_200042c0);
         g2_quicklist_anim_state_20074e20 = 0;
         scroll_container_anim_ready_cb_4f6a10(NULL);
         return;
@@ -862,10 +862,10 @@ void quicklist_prepare_fade_animation_for_new_item_4f80a0(uint8_t is_last, uint8
         g2_quicklist_rows_2006e370[target].container != NULL) {
         audio_uart_display_audio_reset_441488(g2_quicklist_rows_2006e370[target].container, LV_OPA_TRANSP,
                                               LV_PART_MAIN);
-        QL_LOG(4u, fn_prepare, 0xb9eu, m_prepare, m_prepare_s, 4, target, operation, is_last,
+        QL_LOG(4u, fn_prepare, G2_FW_SINCE(2, 2, 9, 22, 0xba0u, 0xb9eu), m_prepare, m_prepare_s, 4, target, operation, is_last,
                added_count);
     } else {
-        QL_LOG(2u, fn_prepare, 0xba1u, m_prepare_bad, m_prepare_bad_s, 3, target, operation,
+        QL_LOG(2u, fn_prepare, G2_FW_SINCE(2, 2, 9, 22, 0xba3u, 0xba1u), m_prepare_bad, m_prepare_bad_s, 3, target, operation,
                added_count);
     }
     quicklist_loading_fade_4f74f8(LV_OPA_TRANSP, 100,
@@ -886,7 +886,7 @@ void quicklist_init_loading_animation_4f81f0(void)
     (void)audio_queue_copy_bytes(cfg.bg_color, &color, 3u);
     g2_quicklist_loading_anim = generic_animation_create_463c68(g2_quicklist_loading_20074e08, &cfg);
     if (g2_quicklist_loading_anim == NULL) {
-        QL_LOG0(1u, fn_loading_init, 0xbcau, m_loading_fail, m_loading_fail_s);
+        QL_LOG0(1u, fn_loading_init, G2_FW_SINCE(2, 2, 9, 22, 0xbccu, 0xbcau), m_loading_fail, m_loading_fail_s);
         return;
     }
     audio_uart_page_43f09a(g2_quicklist_loading_anim->image, 0, 2);
@@ -933,16 +933,16 @@ void quicklist_process_completed_items_on_exit_4f8348(void)
 
     if (g2_quicklist_completed_201303cc.count == 0u)
         return;
-    QL_LOG(4u, fn_exit, 0xc0du, m_exit, m_exit_s, 2, g2_quicklist_completed_201303cc.count, merged);
+    QL_LOG(4u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0xc0fu, 0xc0du), m_exit, m_exit_s, 2, g2_quicklist_completed_201303cc.count, merged);
     result = (int32_t)audio_quicklist_aux_update_4f6328();
     if (result == 0) {
-        QL_LOG(4u, fn_exit, 0xc13u, m_sent, m_sent_s, 1, g2_quicklist_completed_201303cc.count);
+        QL_LOG(4u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0xc15u, 0xc13u), m_sent, m_sent_s, 1, g2_quicklist_completed_201303cc.count);
         quicklist_remove_completed_items_from_ui_4f84cc();
     } else if (result == -2) {
-        QL_LOG(4u, fn_exit, 0xc18u, m_bt_down, m_bt_down_s, 1, g2_quicklist_completed_201303cc.count);
+        QL_LOG(4u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0xc1au, 0xc18u), m_bt_down, m_bt_down_s, 1, g2_quicklist_completed_201303cc.count);
         quicklist_remove_completed_items_from_ui_4f84cc();
     } else {
-        QL_LOG(1u, fn_exit, 0xc1eu, m_send_fail, m_send_fail_s, 1, result);
+        QL_LOG(1u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0xc20u, 0xc1eu), m_send_fail, m_send_fail_s, 1, result);
     }
 }
 
@@ -962,7 +962,7 @@ void quicklist_remove_completed_items_from_ui_4f84cc(void)
             kept++;
         } else {
             removed++;
-            QL_LOG(4u, fn_remove, 0xc3du, m_removed_one, m_removed_one_s, 2, s->item[i].uid,
+            QL_LOG(4u, fn_remove, G2_FW_SINCE(2, 2, 9, 22, 0xc3fu, 0xc3du), m_removed_one, m_removed_one_s, 2, s->item[i].uid,
                    s->item[i].title);
         }
     }
@@ -970,7 +970,7 @@ void quicklist_remove_completed_items_from_ui_4f84cc(void)
         (void)aeabi_memset_43c0e4(&s->item[i], sizeof s->item[0], 0);
     s->count = (uint16_t)kept;
     if (removed >= 1)
-        QL_LOG(4u, fn_remove, 0xc4bu, m_removed, m_removed_s, 2, removed, s->count);
+        QL_LOG(4u, fn_remove, G2_FW_SINCE(2, 2, 9, 22, 0xc4du, 0xc4bu), m_removed, m_removed_s, 2, removed, s->count);
     audio_quicklist_refresh_unlock_4ffb26();
 }
 
@@ -983,7 +983,7 @@ int32_t Quicklist_Page_Reflash_4f8644(const uint8_t *data, uint32_t len)
     g2_quicklist_storage_t *s = &g2_quicklist_ui_data_2012a72c;
 
     if (g2_quicklist_word_20074df8 == 0u) {
-        QL_LOG0(2u, fn_reflash, 0xc55u, m_widget_off, m_widget_off_s);
+        QL_LOG0(2u, fn_reflash, G2_FW_SINCE(2, 2, 9, 22, 0xc57u, 0xc55u), m_widget_off, m_widget_off_s);
         return 0;
     }
     if (data == NULL || len == 0u) {
@@ -1012,7 +1012,7 @@ int32_t Quicklist_Page_Reflash_4f8644(const uint8_t *data, uint32_t len)
                 rec[3] = (uint8_t)s->reflash_value;
                 rec[4] = (uint8_t)(s->reflash_value >> 8);
                 (void)ui_common_api_fn_00509ca2(g2_quicklist_event_fifo_20074e14, rec, 5u);
-                QL_LOG(3u, fn_reflash, 0xc7eu, m_fifo_push, m_fifo_push_s, 1, rec[0]);
+                QL_LOG(3u, fn_reflash, G2_FW_SINCE(2, 2, 9, 22, 0xc80u, 0xc7eu), m_fifo_push, m_fifo_push_s, 1, rec[0]);
             }
         } else {
             if (g2_dashboard_tiles[g2_quicklist_tile_index].frame != NULL)
@@ -1231,7 +1231,7 @@ int32_t QuicklistWidget_MainPage_init_4f891c(int32_t tile_index)
         y += 20;
         shown++;
     }
-    QL_LOG(4u, fn_main_init, 0xd7du, m_displayed, m_displayed_s, 1, shown);
+    QL_LOG(4u, fn_main_init, G2_FW_SINCE(2, 2, 9, 22, 0xd7fu, 0xd7du), m_displayed, m_displayed_s, 1, shown);
     return 0;
 }
 
@@ -1241,11 +1241,11 @@ int32_t quicklist_ext_event_handler_4f8ffc(const uint8_t *data, uint32_t len)
     uint8_t code;
 
     if (g2_quicklist_page_active_20074e1c == 0) {
-        QL_LOG0(2u, fn_ext_event, 0xd86u, m_ext_off, m_ext_off_s);
+        QL_LOG0(2u, fn_ext_event, G2_FW_SINCE(2, 2, 9, 22, 0xd88u, 0xd86u), m_ext_off, m_ext_off_s);
         return 0;
     }
     if (len == 0u) {
-        QL_LOG0(2u, fn_ext_event, 0xd8au, m_len0, m_len0_s);
+        QL_LOG0(2u, fn_ext_event, G2_FW_SINCE(2, 2, 9, 22, 0xd8cu, 0xd8au), m_len0, m_len0_s);
         return 0;
     }
     if (data[0] == QL_MSG_DASHBOARD) {
@@ -1272,7 +1272,7 @@ int32_t quicklist_ext_event_handler_4f8ffc(const uint8_t *data, uint32_t len)
         } else if (g2_quicklist_border_state_2007503f == QL_BORDER_ON_ITEM && g2_quicklist_focus_index_200042c0 >= 0) {
             quicklist_toggle_item_completion_4f7cb0(g2_quicklist_focus_index_200042c0);
         } else {
-            QL_LOG(4u, fn_ext_event, 0xe18u, m_no_focus, m_no_focus_s, 2, g2_quicklist_border_state_2007503f,
+            QL_LOG(4u, fn_ext_event, G2_FW_SINCE(2, 2, 9, 22, 0xe1au, 0xe18u), m_no_focus, m_no_focus_s, 2, g2_quicklist_border_state_2007503f,
                    g2_quicklist_focus_index_200042c0);
         }
         break;
@@ -1310,7 +1310,7 @@ int32_t quicklist_ext_event_handler_4f8ffc(const uint8_t *data, uint32_t len)
         g2_quicklist_anim_state_20074e20 = 0;
         break;
     default:
-        QL_LOG(2u, fn_ext_event, 0xe2du, m_unknown, m_unknown_s, 1, code);
+        QL_LOG(2u, fn_ext_event, G2_FW_SINCE(2, 2, 9, 22, 0xe2fu, 0xe2du), m_unknown, m_unknown_s, 1, code);
         break;
     }
     return 0;

@@ -61,7 +61,7 @@ uint32_t audio_quicklist_mode_three_4f5c4c(uint32_t direction) {
     else if (g2_quicklist_flag_20075041 == QL_CHANGE_ADD_UP)
         g2_quicklist_word_20074e28 = missing;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, 983u, message, (uint32_t)inserted);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 985u, 983u), message, (uint32_t)inserted);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, compact, compact, (uint32_t)inserted);
     return 0u;

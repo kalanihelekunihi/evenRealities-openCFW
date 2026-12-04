@@ -52,7 +52,7 @@ void g2_norflash_enter_470f68(void)
 {
     const void *const serial_configuration = (const void *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_g2_norflash_serial_devcfg_200007f0);
     if (g2_norflash_set_serial_470d7c(serial_configuration) != 0u) {
-        report(1472u, serial_function, serial_reconfigure,
+        report(G2_FW_SINCE(2, 2, 9, 22, 1642u, 1472u), serial_function, serial_reconfigure,
                serial_reconfigure_short);
         return;
     }
@@ -61,7 +61,7 @@ void g2_norflash_enter_470f68(void)
     if (g2_norflash_config_transfer_4c0f78(
             g2_norflash_controller_handle_20074544, 24u,
             &control) != 0u)
-        report(1479u, serial_function, serial_control,
+        report(G2_FW_SINCE(2, 2, 9, 22, 1649u, 1479u), serial_function, serial_control,
                serial_control_short);
 }
 
@@ -76,7 +76,7 @@ void g2_norflash_exit_470e90(void)
     configuration[0] = 8u;
     configuration[15] = 1u;
     if (g2_norflash_set_serial_470d7c(configuration) != 0u) {
-        report(1454u, quad_function, quad_reconfigure,
+        report(G2_FW_SINCE(2, 2, 9, 22, 1624u, 1454u), quad_function, quad_reconfigure,
                quad_reconfigure_short);
         return;
     }
@@ -85,6 +85,6 @@ void g2_norflash_exit_470e90(void)
     if (g2_norflash_config_transfer_4c0f78(
             g2_norflash_controller_handle_20074544, 24u,
             &control) != 0u)
-        report(1461u, quad_function, quad_control,
+        report(G2_FW_SINCE(2, 2, 9, 22, 1631u, 1461u), quad_function, quad_control,
                quad_control_short);
 }

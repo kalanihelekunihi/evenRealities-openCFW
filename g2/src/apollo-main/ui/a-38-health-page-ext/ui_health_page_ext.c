@@ -311,7 +311,7 @@ int32_t HealthInputEventHandler_4fc1dc(uint32_t code, const g2_health_input_even
     const int32_t *v;
 
     if (g2_health_is_animating == 1) {
-        HP_LOG0(3u, 0x397u, fn_input, m_animating, t_animating);
+        HP_LOG0(3u, G2_FW_SINCE(2, 2, 9, 22, 0x39du, 0x397u), fn_input, m_animating, t_animating);
         return 0;
     }
     if (code == HEALTH_EVT_TAP || code == HEALTH_EVT_DOUBLE_TAP || code == HEALTH_EVT_FADEOUT) {
@@ -866,7 +866,7 @@ int32_t Health_ext_Widget_init_4fd7b0(void *parent)
     }
     g2_health_ext_fifo = ui_common_api_fn_00509c1c();
     if (g2_health_ext_fifo == NULL) {
-        HP_LOG0(1u, 0x65fu, fn_init, m_fifo_failed, t_fifo_failed);
+        HP_LOG0(1u, G2_FW_SINCE(2, 2, 9, 22, 0x66cu, 0x65fu), fn_init, m_fifo_failed, t_fifo_failed);
         return -1;
     }
     g2_health_is_animating = 0;

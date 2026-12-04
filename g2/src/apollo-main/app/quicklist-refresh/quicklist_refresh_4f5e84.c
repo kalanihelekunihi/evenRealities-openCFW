@@ -30,14 +30,14 @@ static const char ready_compact[] = "[quicklist.page]Failed to sync data from st
 uint32_t audio_quicklist_refresh_4f5e84(void) {
     if (audio_quicklist_refresh_lock_4ffac8() == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, 1066u, lock_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1068u, 1066u), lock_message);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04000000u, lock_compact, lock_compact);
         return UINT32_MAX;
     }
     if (audio_quicklist_refresh_ready_4f5e18() != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, 1072u, ready_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1074u, 1072u), ready_message);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04000000u, ready_compact, ready_compact);
         audio_quicklist_refresh_unlock_4ffb26();

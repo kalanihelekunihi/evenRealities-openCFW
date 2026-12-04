@@ -27,7 +27,7 @@ uint32_t g2_norflash_status_busy_4702d8(void)
                                                    response, 1u);
     if (result != 0u) {
         if (g2_flashdb_candidate_flags() & 2u)
-            g2_flashdb_candidate_log(2u, module, file, function, 886u,
+            g2_flashdb_candidate_log(2u, module, file, function, G2_FW_SINCE(2, 2, 9, 22, 956u, 886u),
                                      failed);
         if (g2_flashdb_candidate_flags() & 1u ||
             (g2_flashdb_candidate_flags() & 4u))

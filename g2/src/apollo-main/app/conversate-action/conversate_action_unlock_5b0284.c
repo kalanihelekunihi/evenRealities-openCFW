@@ -22,7 +22,7 @@ void audio_conversate_leave_5b0284(void) {
         (void *)(uintptr_t)audio_conversate_action_mutex_20074398);
     if (status == 0) return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, path, function, 109u, failed, status);
+        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 111u, 109u), failed, status);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x04400000u, short_failed, short_failed, status);
 }

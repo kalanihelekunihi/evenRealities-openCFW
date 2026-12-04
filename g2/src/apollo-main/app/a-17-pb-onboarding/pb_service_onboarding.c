@@ -195,7 +195,7 @@ uint32_t PB_RxOnboardingConfig(uint8_t magic, const g2_onboarding_config_t *conf
 }
 
 /* Shared tail of the encoders (inlined into each stock body): log the length,
- * report failure or hand the 256-byte packet to the BLE thread as a response
+ * report failure or hand the G2_FW_SINCE(2, 2, 9, 22, 258u, 256)-byte packet to the BLE thread as a response
  * (notify == 0) or notify. */
 static inline __attribute__((always_inline)) uint32_t
 onboarding_send(const char *fn, uint32_t line_len, uint32_t line_fail, uint32_t encoded,
@@ -257,13 +257,13 @@ uint32_t APP_PbNotifyEncodeOnboardingConfig(uint32_t unused, const g2_onboarding
 uint32_t PB_RxOnboardingHeartbeat(uint8_t magic, const g2_onboarding_heartbeat_t *heartbeat)
 {
     (void)magic;
-    ONB_CHECK_NULL(heartbeat, fault_rx_heartbeat, fn_rx_heartbeat, 0xbeu);
+    ONB_CHECK_NULL(heartbeat, fault_rx_heartbeat, fn_rx_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 0xc0u, 0xbeu));
     return 0u;
 }
 
 uint32_t APP_PbTxEncodeOnboardingHeartbeat(uint8_t magic, const g2_onboarding_heartbeat_t *heartbeat)
 {
-    ONB_CHECK_NULL(heartbeat, fault_tx_heartbeat, fn_tx_heartbeat, 0xcbu);
+    ONB_CHECK_NULL(heartbeat, fault_tx_heartbeat, fn_tx_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 0xcdu, 0xcbu));
     g2_pb_ostream_t stream;
     onboarding_open_stream(&stream);
     g2_onboarding_msg_t *tx = &audio_onboarding_event_state_200f623c;
@@ -276,14 +276,14 @@ uint32_t APP_PbTxEncodeOnboardingHeartbeat(uint8_t magic, const g2_onboarding_he
     else
         tx->payload.heartbeat.status = 8u;
     uint32_t encoded = (uint8_t)audio_pb_encode(&stream, audio_onboarding_event_descriptor_779c94, tx);
-    return onboarding_send(fn_tx_heartbeat, 0xe2u, 0xe5u, encoded, &stream, 0u);
+    return onboarding_send(fn_tx_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 0xe4u, 0xe2u), G2_FW_SINCE(2, 2, 9, 22, 0xe7u, 0xe5u), encoded, &stream, 0u);
 }
 
 uint32_t PB_RxOnboardingEvent(uint8_t magic, const g2_onboarding_event_t *event)
 {
     (void)magic;
-    ONB_CHECK_NULL(event, fault_rx_event, fn_rx_event, 0xf2u);
-    ONB_LOG(4u, fn_rx_event, 0xf6u, 0x10800000u, "pEvent: event = %d, event_param = %d",
+    ONB_CHECK_NULL(event, fault_rx_event, fn_rx_event, G2_FW_SINCE(2, 2, 9, 22, 0xf4u, 0xf2u));
+    ONB_LOG(4u, fn_rx_event, G2_FW_SINCE(2, 2, 9, 22, 0xf8u, 0xf6u), 0x10800000u, "pEvent: event = %d, event_param = %d",
             event->event, event->param);
     (void)onboarding_common_data_handler(3u, event, sizeof *event);
     return 0u;
@@ -307,5 +307,5 @@ uint32_t APP_PbTxEncodeOnboardingEvent(uint8_t magic, const g2_onboarding_event_
         tx->payload.event.param = event->param;
     tx->payload.event.flag = 0u;
     uint32_t encoded = (uint8_t)audio_pb_encode(&stream, audio_onboarding_event_descriptor_779c94, tx);
-    return onboarding_send(fn_tx_event, 0x119u, 0x11cu, encoded, &stream, 0u);
+    return onboarding_send(fn_tx_event, G2_FW_SINCE(2, 2, 9, 22, 0x11bu, 0x119u), G2_FW_SINCE(2, 2, 9, 22, 0x11eu, 0x11cu), encoded, &stream, 0u);
 }
