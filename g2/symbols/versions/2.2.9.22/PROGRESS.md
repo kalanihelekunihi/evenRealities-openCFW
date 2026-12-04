@@ -1255,3 +1255,16 @@ Still unwired before the sim (do not tag):
   922-new code: APP_BootReplayBanner BOD replay 0x5594c0 (kick + wait 300) and a tracepoint path 0x4c8310 (kick).
   These are their own feature stages (EM9305 DFU retry, power trace, BOD replay), not part of the log port.
 - Bar (cd): ident-cd SAME 22; sim cd DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).
+
+### 2026-12-04 16:51 CST — logger handler line moves (build ce)
+- logger_setting_handler.c: 922 moved every log from logger_setting.c line 310 on by +24 (ndiff of
+  loggerSetting_common_data_handler 0x459604 -> 0x45bcc4: the force-sync retry insert plus 31 line literals,
+  nothing else apart from pools). LS_LINE(n) = G2_FW_SINCE(2, 2, 9, 22, n + 24, n) on those 31 sites (incl.
+  decode_request 0x1db -> 499 and simplify_log_filename 538 -> 562); lines up to 301 unchanged. Every site checked
+  against the stock literal; link: handler literals 301, 328, 334..551 = stock set, simplify 562.
+  Helper v22922/extlines.py pairs ext-log (format, line) between 2.2.8.4 and 922.
+- Bar (ce): ident-ce SAME 22; sim ce DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).
+- Correction to the L1d note: the 11 urgent-log sites 0x4cbdce..0x4cc11e are the 922 ble_diag BT recovery logs
+  ("[bt.recov][RECOV] begin/secondary/done ...", src cmd_timeout / spi_err / hw_err / manual / radio_boot), in the
+  relocated ble_diag unit 0x4cba08.. (inc32 0x4cba46, role_of 0x4cba56; role counters RAM 0x20075264 now 28 bytes per
+  role). That unit is a separate stage (D1), needed by W1 too: the stall tick calls 0x4ccc38(2) (role counter +20).

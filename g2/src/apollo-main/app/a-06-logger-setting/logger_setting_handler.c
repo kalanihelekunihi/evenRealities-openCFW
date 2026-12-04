@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include "g2_logger_setting.h"
 #include "../../include/g2_fw_version.h"
+/* 2.2.9.22 moved every log from logger_setting.c line 310 on down by 24 lines. */
+#define LS_LINE(n) G2_FW_SINCE(2, 2, 9, 22, (n) + 24u, (n))
 
 /* nanopb 0.4 stream ABI (32-bit). */
 typedef struct {
@@ -334,14 +336,14 @@ static int32_t app_file_list(uint8_t magic)
     svc_compress_log_force_sync_to_files();
 #endif
     if (scan_log_files() != 0) {
-        log0(1u, 0x170u, e_scan_fail, c_scan_fail);
+        log0(1u, LS_LINE(0x170u), e_scan_fail, c_scan_fail);
         return 0;
     }
-    log1(4u, 0x136u, e_scanned, c_scanned, list->count);
+    log1(4u, LS_LINE(0x136u), e_scanned, c_scanned, list->count);
     for (uint32_t i = 0; i < list->count; i++) {
         const g2_logger_file_entry_t *entry = &list->files[i];
         if (extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_handler, 0x13eu, e_entry,
+            audio_log_extended(4u, module_tag, source_file, fn_handler, LS_LINE(0x13eu), e_entry,
                                i, entry->name, entry->size, entry->type);
         if (compressed_on())
             (void)compress_log_output(0x11000000u, c_entry, c_entry, i, entry->name,
@@ -354,17 +356,17 @@ static int32_t app_file_list(uint8_t magic)
                                     tx->payload.file_list.names[i], LOGGER_NAME_LEN);
     if (audio_uart_device_role_get() == 2u) {
         if (reply_encode(&length) == 0u) {
-            log0(1u, 0x158u, e_encode_list, c_encode_list);
+            log0(1u, LS_LINE(0x158u), e_encode_list, c_encode_list);
             return 0;
         }
         audio_uart_task_delay(100u);
         (void)audio_uart_handshake_send(0x0fu, g2_logger_setting_tx_encoded,
                                         (uint16_t)length, 0u, 0x0bu);
-        log0(4u, 0x161u, e_list_sent, c_list_sent);
+        log0(4u, LS_LINE(0x161u), e_list_sent, c_list_sent);
         return 0;
     }
     g2_master_file_list_stored_flag = 1;
-    log1(4u, 0x164u, e_stored, c_stored, (uint32_t)g2_master_file_list_stored_flag);
+    log1(4u, LS_LINE(0x164u), e_stored, c_stored, (uint32_t)g2_master_file_list_stored_flag);
     return 0;
 }
 
@@ -378,40 +380,40 @@ static int32_t app_delete_file(uint8_t magic)
     uint32_t length;
     if (rx->which_payload != 7u)
         return 0;
-    log0(3u, 0x179u, e_del_req, c_del_req);
+    log0(3u, LS_LINE(0x179u), e_del_req, c_del_req);
     (void)audio_settings_copy_text(name, rx->payload.file_name, 0x1fu);
     name[0x1f] = 0;
     (void)g2_audio_dump_snprintf(path, sizeof path, fmt_s, name);
     if (audio_uart_device_role_get() == 2u) {
         if (audio_l2c_strncmp(path, prefix_l, 7u) != 0) {
-            log1(4u, 0x186u, e_not_slave, c_not_slave, (uintptr_t)path);
+            log1(4u, LS_LINE(0x186u), e_not_slave, c_not_slave, (uintptr_t)path);
             return 0;
         }
         target = path + 2;
     } else if (audio_uart_device_role_get() == 1u) {
         if (audio_l2c_strncmp(path, prefix_r, 7u) != 0) {
-            log1(4u, 0x18cu, e_not_master, c_not_master, (uintptr_t)path);
+            log1(4u, LS_LINE(0x18cu), e_not_master, c_not_master, (uintptr_t)path);
             return 0;
         }
         target = path + 2;
     }
-    log1(3u, 0x191u, e_del, c_del, (uintptr_t)target);
+    log1(3u, LS_LINE(0x191u), e_del, c_del, (uintptr_t)target);
     if (file_remove(target) != 0)
-        log1(1u, 0x194u, e_del_fail, c_del_fail, (uintptr_t)target);
+        log1(1u, LS_LINE(0x194u), e_del_fail, c_del_fail, (uintptr_t)target);
     else
-        log1(4u, 0x196u, e_del_ok, c_del_ok, (uintptr_t)target);
+        log1(4u, LS_LINE(0x196u), e_del_ok, c_del_ok, (uintptr_t)target);
     logger_setting_msg_t *tx = reply_begin(5u, magic, 7u);
     (void)audio_settings_copy_text(tx->payload.file_name, name, 0x1fu);
     tx->payload.file_name[0x1f] = 0;
     if (reply_encode(&length) == 0u)
         return 0;
     if (audio_uart_device_role_get() == 2u) {
-        log2(4u, 0x1a8u, e_del_fwd, c_del_fwd, (uintptr_t)name, length);
+        log2(4u, LS_LINE(0x1a8u), e_del_fwd, c_del_fwd, (uintptr_t)name, length);
         int32_t result = audio_uart_handshake_send(0x0fu, g2_logger_setting_tx_encoded,
                                                    (uint16_t)length, 0u, 0x0cu);
         if (result == 0)
             return 0;
-        log0(1u, 0x1acu, e_del_fwd_fail, c_del_fwd_fail);
+        log0(1u, LS_LINE(0x1acu), e_del_fwd_fail, c_del_fwd_fail);
         return result;
     }
     return reply_send_app(length);
@@ -420,12 +422,12 @@ static int32_t app_delete_file(uint8_t magic)
 static int32_t app_delete_all(uint8_t magic)
 {
     uint32_t length;
-    log0(3u, 0x1bau, e_del_all_req, c_del_all_req);
+    log0(3u, LS_LINE(0x1bau), e_del_all_req, c_del_all_req);
     int32_t deleted = delete_all_files_in_dir(dir_log);
     if (deleted < 0)
-        log0(1u, 0x1bdu, e_del_all_fail, c_del_all_fail);
+        log0(1u, LS_LINE(0x1bdu), e_del_all_fail, c_del_all_fail);
     else
-        log1(4u, 0x1bfu, e_del_all_ok, c_del_all_ok, (uint32_t)deleted);
+        log1(4u, LS_LINE(0x1bfu), e_del_all_ok, c_del_all_ok, (uint32_t)deleted);
     logger_setting_msg_t *tx = reply_begin(0u, magic, 0u);
     tx->cmd = 6u;
     if (reply_encode(&length) == 0u)
@@ -443,12 +445,12 @@ static int32_t peer_file_list(void)
     uint32_t length;
     if (g2_master_file_list_stored_flag != 1) {
         if (audio_uart_device_role_get() == 1u)
-            log0(2u, 0x1fdu, e_not_stored, c_not_stored);
+            log0(2u, LS_LINE(0x1fdu), e_not_stored, c_not_stored);
         return 0;
     }
-    log0(4u, 0x1e4u, e_peer_list, c_peer_list);
+    log0(4u, LS_LINE(0x1e4u), e_peer_list, c_peer_list);
     for (int32_t i = 0; i < (int32_t)rx->payload.file_list.count; i++) {
-        log1(4u, 0x1e6u, e_peer_name, c_peer_name,
+        log1(4u, LS_LINE(0x1e6u), e_peer_name, c_peer_name,
              (uintptr_t)rx->payload.file_list.names[i]);
         (void)audio_queue_copy_bytes(
             tx->payload.file_list.names[i + (int32_t)tx->payload.file_list.count],
@@ -457,15 +459,15 @@ static int32_t peer_file_list(void)
     tx->payload.file_list.count =
         (uint16_t)(rx->payload.file_list.count + tx->payload.file_list.count);
     if (reply_encode(&length) == 0u) {
-        log0(1u, 0x1edu, e_encode, c_encode);
+        log0(1u, LS_LINE(0x1edu), e_encode, c_encode);
         return 0;
     }
     int32_t result = reply_send_app(length);
     if (result != 0) {
-        log0(1u, 0x1f4u, e_to_master_fail, c_to_master_fail);
+        log0(1u, LS_LINE(0x1f4u), e_to_master_fail, c_to_master_fail);
         return result;
     }
-    log0(4u, 0x1f7u, e_to_master_ok, c_to_master_ok);
+    log0(4u, LS_LINE(0x1f7u), e_to_master_ok, c_to_master_ok);
     g2_master_file_list_stored_flag = 0;
     return 0;
 }
@@ -494,30 +496,30 @@ int32_t loggerSetting_common_data_handler(uint32_t source, const void *data, uin
         case 6:
             return app_delete_all(magic);
         default:
-            log1(2u, 0x1d2u, e_unknown_sync, c_unknown_sync, cmd);
+            log1(2u, LS_LINE(0x1d2u), e_unknown_sync, c_unknown_sync, cmd);
             return 0;
         }
     }
     if (source == 0x0bu) {
-        if (decode_request(data, length, 0x1dbu) == 0u)
+        if (decode_request(data, length, LS_LINE(0x1dbu)) == 0u)
             return 0;
         uint8_t cmd = g2_logger_setting_rx_msg.cmd;
         uint8_t magic = g2_logger_setting_rx_msg.magic_random;
-        log2(4u, 0x1e0u, e_cmd, c_cmd, cmd, magic);
+        log2(4u, LS_LINE(0x1e0u), e_cmd, c_cmd, cmd, magic);
         if (cmd == 4u)
             return peer_file_list();
-        log1(2u, 0x204u, e_unknown, c_unknown, cmd);
+        log1(2u, LS_LINE(0x204u), e_unknown, c_unknown, cmd);
         return 0;
     }
     if (source == 0x0cu) {
         /* The peer already encoded the delete reply; forward it unchanged. */
-        log1(3u, 0x209u, e_peer_del, c_peer_del, length);
+        log1(3u, LS_LINE(0x209u), e_peer_del, c_peer_del, length);
         int32_t result = Thread_MsgPbTxByBle(1u, 0x0fu, data, (uint16_t)length);
         if (result != 0) {
-            log0(1u, 0x20cu, e_fwd_fail, c_fwd_fail);
+            log0(1u, LS_LINE(0x20cu), e_fwd_fail, c_fwd_fail);
             return result;
         }
-        log0(3u, 0x20fu, e_fwd_ok, c_fwd_ok);
+        log0(3u, LS_LINE(0x20fu), e_fwd_ok, c_fwd_ok);
     }
     return 0;
 }
@@ -530,7 +532,7 @@ int32_t simplify_log_filename(const char *filename, uint8_t role, char *out, uin
     if (filename == 0 || out == 0 || out_size == 0u)
         return 0;
     if (extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_simplify, 0x21au, e_simplify,
+        audio_log_extended(4u, module_tag, source_file, fn_simplify, LS_LINE(0x21au), e_simplify,
                            filename, role);
     if (compressed_on())
         (void)compress_log_output(0x10800000u, c_simplify, c_simplify, filename, role);
