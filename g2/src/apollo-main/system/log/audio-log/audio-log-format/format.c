@@ -1,11 +1,16 @@
 #include <stdint.h>
+#include "../../../../include/g2_fw_version.h"
 
 extern uint32_t audio_log_flags(void);
 extern uint32_t audio_log_level(void);
 extern uint32_t audio_log_tick(void);
 extern uint32_t audio_log_context(void);
 extern uint32_t audio_string_length(const char *);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t audio_log_emit(const void *packet, uint32_t length);
+#else
 extern void audio_log_emit(const void *packet, uint32_t length);
+#endif
 extern volatile uint8_t audio_log_sequence;
 
 static uint32_t word(const void *p) {
@@ -19,14 +24,22 @@ static void put_word(void *p,uint32_t v) {
 
 /* Stock short formatter 0x43cb84. Encodes argument values in a 44-byte
  * event packet, rather than formatting them as printable text. */
+/* 2.2.9.22 0x43CCAA returns 0 when filtered or not queued, else bit0 queued | bit1 urgent
+ * (category < 2 while flags bit 0 is set). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+uint8_t audio_log_format(uint32_t token, const char *format, const void *raw_args) {
+#define FORMAT_RETURN(v) return (v)
+#else
 void audio_log_format(uint32_t token, const char *format, const void *raw_args) {
+#define FORMAT_RETURN(v) return
+#endif
     uint8_t packet[44];
     for (uint32_t i=0;i<44;i++) packet[i]=0;
     uint32_t category=(token>>26)&7u, limit=(token>>22)&15u;
     if (audio_log_flags()&4u) {
-        if (category>=6u) return;
+        if (category>=6u) FORMAT_RETURN(0u);
     } else if (audio_log_flags()&1u) {
-        if (audio_log_level()<category) return;
+        if (audio_log_level()<category) FORMAT_RETURN(0u);
     }
     uint32_t header=0x7bu;
     uint8_t seq=audio_log_sequence;
@@ -83,5 +96,11 @@ void audio_log_format(uint32_t token, const char *format, const void *raw_args) 
     }
     token=(token&~0x03c00000u)|((uint8_t)count<<22);
     put_word(packet+8,token);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (audio_log_emit(packet,(uint16_t)length)==0u) return 0u;
+    return (uint8_t)(((category<2u && (audio_log_flags()&1u)) ? 2u : 0u) | 1u);
+#else
     audio_log_emit(packet,(uint16_t)length);
+#endif
 }
+#undef FORMAT_RETURN

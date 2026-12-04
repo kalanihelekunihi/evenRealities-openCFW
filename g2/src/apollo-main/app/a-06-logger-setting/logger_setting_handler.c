@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "g2_logger_setting.h"
+#include "../../include/g2_fw_version.h"
 
 /* nanopb 0.4 stream ABI (32-bit). */
 typedef struct {
@@ -75,7 +76,16 @@ extern void loggerSetting_set_ble_transmit(uint32_t enabled); /* 0x458df0 */
 extern void elog_set_filter_lvl_43d3a6(uint8_t level);  /* 0x43d3a6 */
 extern void audio_log_policy_set_43d0d4(uint8_t level); /* 0x43d0d4, byte RAM 0x20004544 */
 extern void ble_state_skip_manual_start(uint32_t);      /* 0x478110 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t svc_compress_log_force_sync_to_files(void); /* 922 0x43d63e: 0 ok, 1 busy, 2 failed */
+extern int32_t osDelay(uint32_t ticks);                      /* 922 0x442b2a */
+static const char e_force_incomplete[] =
+    "[LOGGER] force sync incomplete (ret=%u), export may miss recent logs"; /* 922 0x71958c */
+static const char c_force_incomplete[] =
+    "[logger.setting][LOGGER] force sync incomplete (ret=%u), export may miss recent logs"; /* 922 0x6ff264 */
+#else
 extern void svc_compress_log_force_sync_to_files(void); /* 0x43cf8c */
+#endif
 extern int32_t file_remove(const char *path);           /* 0x47498c */
 extern void *audio_settings_copy_text(void *dst, const void *src, uint32_t len); /* 0x44b5a0 strncpy */
 extern int32_t g2_audio_dump_snprintf(char *dst, uint32_t size, const char *format, ...); /* 0x44b728 */
@@ -308,7 +318,21 @@ static int32_t app_file_list(uint8_t magic)
     uint32_t length;
     log0(4u, 0x12du, e_list_req, c_list_req);
     ble_state_skip_manual_start(0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    {
+        /* 922 0x45c12a: up to three attempts while the drain is busy, 200 ms apart. */
+        uint8_t ret = 1u;
+        for (uint8_t attempt = 0u; attempt < 3u; attempt++) {
+            ret = svc_compress_log_force_sync_to_files();
+            if (ret != 1u) break;
+            if (attempt < 2u) (void)osDelay(200u);
+        }
+        if (ret != 0u)
+            log1(2u, 328u, e_force_incomplete, c_force_incomplete, ret);
+    }
+#else
     svc_compress_log_force_sync_to_files();
+#endif
     if (scan_log_files() != 0) {
         log0(1u, 0x170u, e_scan_fail, c_scan_fail);
         return 0;

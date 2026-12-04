@@ -1220,3 +1220,25 @@ Still unwired before the sim (do not tag):
 - L1c also has to cover the flush-and-wait callers: 0x43d2de/0x43d360 from 0x4c652a/0x4c6532/0x4cbc5e/0x559512,
   the urgent entry 0x43d090 from 12 sites (0x4c6520, 0x4cbdce..0x4cc11e incl. GPIO0_607F_IRQHandler), kicks from
   0x559506/0x4c8310, and svc_compress_log_mark_rotate_after_ota 0x43c872 (caller 0x44662e, OTA path).
+
+### 2026-12-04 16:36 CST — L1c compress-log consumer + producers (build cc)
+- compress_log_core.c (922; the 2.2.8.4 init/read/get_all/sync/force bodies and their strings kept under #if !922):
+  compress_log_mutex_init 0x43c7cc (log mutex, consumer mutex 0x200765f0, binary semaphore, one-shot timer 0x43d228;
+  each failure traps), drain 0x43d0f6, drain_owned 0x43d1da (sets the owner task 0x20076610), commit 0x43d370 (8 KB
+  tail drain, synced seq + semaphore give, or the latched "[CLOG] flush tail write failed" log), step 0x43d45c,
+  svc_compress_log_sync_to_files 0x43d534 (line 1056; 10 s periodic step), svc_compress_log_force_sync_to_files 0x43d63e
+  (returns 0 ok / 1 busy / 2 failed; lines 1079/1083/1088).
+- emit.c: ring write 0x43cb64 returns 1 when queued; wakes the log task only when both 0x444ff8 and 0x44ac94 are 0.
+- format.c: encoder 0x43ccaa returns 0 (filtered / not queued) or 1 | 2 (category < 2 and flags bit 0).
+- compressed.c: compressed_log_output = 0x43cff4 (drops logs from the draining task; result 3 from a task other than
+  the tail-log task requests a normal flush).
+- elog_async_handler_thread.c: 0x44b3aa (each flag cleared before its handler; KV write serves a pending sync first;
+  line 1058).
+- logger_setting_handler.c app_file_list: up to 3 force-sync attempts 200 ms apart while busy, then level 2 line 328
+  "force sync incomplete (ret=%u)" (compact 0x08400000), as stock 0x45c12a. The other line numbers of
+  loggerSetting_common_data_handler are still the 2.2.8.4 values (handler line-move stage still open).
+- compress_log_core's 922 kicks call the existing audio_log_transport_wake (= 0x44b4b4, sets event flag 2).
+- Link checked: compressed_log_output, elog thread call order, flag constants, lines.
+- Bar (cc): ident-cc SAME 22; sim cc DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).
+- Still open (L1d): urgent entry 0x43d090 and its 12 sites, flush-and-wait callers 0x4c652a/0x4c6532/0x4cbc5e/0x559512,
+  kicks 0x559506/0x4c8310, svc_compress_log_mark_rotate_after_ota 0x43c872 (OTA caller 0x44662e).
