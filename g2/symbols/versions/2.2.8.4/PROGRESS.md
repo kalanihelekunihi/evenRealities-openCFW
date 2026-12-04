@@ -44,3 +44,17 @@ Tracker: `python3 build/vdiff/2.2.8.4/track3.py [-v]` (guard `G2_FW_AT_LEAST(2,2
 - 11 more relocation-only rows reviewed. Build links; ident2 clean (only the g2c working-copy DIFF).
 - Tracker: changed-done 101, changed-todo 3, changed-noC 12; const-done 9, const-todo 1,
   const-noC 1; removed-noC 20, removed-todo 1; added 2/18 covered.
+
+## 03:16 CST
+- functions.tsv mis-pairs or under-sizes several rows (row starts inside a BL, or the tail became an
+  "added" span). New tool bdiffat.py (explicit old/new/len) + align.py: _Scanf, FUN_00446a5a,
+  FUN_00479766, UX_LocalProductionSyncHandler, FUN_005160c2, FUN_00545844, lv_dropdown_event,
+  lv_spinbox_updatevalue, dashboard_send_page_state_to_app, FUN_005bec90,
+  DRV_IMUStopRawDataCollection, FUN_004a424e, FUN_00577b7c are relocation-only -> reviewed.tsv, with
+  named.tsv rows for the true ranges. FUN_004a020c is a literal pool.
+- get_version (pt_cmd_1C_handler): version buffer is 8 bytes from 2.2.8.4 ("2.2.8.4") ->
+  G2_FW_SINCE(2,2,8,4,8u,12u).
+- ui_display_thread_startup lwrb-init line 1092->1094 recorded in const_derived.tsv (not modelled).
+- Build links; ident2 clean (only the g2c working-copy DIFF).
+- Tracker: changed-done 116/116, const-done 10, const-noC 1 (lv_i18n 157->165); removed-noC 20,
+  removed-todo 1; added 7/18 covered (11 left, 618 bytes).

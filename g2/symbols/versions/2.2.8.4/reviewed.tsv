@@ -93,3 +93,23 @@ new_address	name	verdict
 0x005476C2	uart_instance_init	same code: only call displacements and relocated literals differ (RAM/ROM pointers into objects shifted with their neighbours, strings by content); source path strings follow the workspace rename
 0x00585E04	FUN_00585de0	same code: only call displacements and relocated literals differ (RAM/ROM pointers into objects shifted with their neighbours, strings by content); source path strings follow the workspace rename
 0x005C33C8	am_devices_hongshi_status_check_and_recovery	same code: only call displacements and relocated literals differ (RAM/ROM pointers into objects shifted with their neighbours, strings by content); source path strings follow the workspace rename
+0x0047978A	FUN_00479766	relocation-only: true 2.2.8.4 address of FUN_00479766 (functions.tsv paired it with 0x479884); bdiffat residual is only the low half of the BL at 0x479788 that straddles the row start (same target 0x43d0ce)
+0x00479884	FUN_00479766	mis-paired row: the real counterpart of old 0x479766 is 0x47978a (relocation-only, see that row)
+0x004A4272	FUN_004a424e	relocation-only: residual is the low half of the BL at 0x4a4270 that straddles the row start (same target 0x43ce9e)
+0x00577BA0	FUN_00577b7c	relocation-only: residual is the low half of the BL at 0x577b9e that straddles the row start (same target 0x43d0ce)
+0x00446A72	FUN_00446a5a	relocation-only: true 2.2.8.4 address of old 0x446a5a (functions.tsv paired 0x446c06); bdiffat 1278 bytes: residual is the low half of the BL at 0x446a70 that straddles the row start (same target 0x43d0ce)
+0x00446C06	FUN_00446a5a	mis-paired row: real counterpart of old 0x446a5a is 0x446a72 (relocation-only, see that row)
+0x005FFA68	UX_LocalProductionSyncHandler	relocation-only: true 2.2.8.4 address of old 0x5ffa30 (functions.tsv paired 0x5ffabc); bdiffat 854 bytes: bdiffat clean
+0x005FFABC	UX_LocalProductionSyncHandler	mis-paired row: real counterpart of old 0x5ffa30 is 0x5ffa68 (relocation-only, see that row)
+0x005160E6	FUN_005160c2	relocation-only: true 2.2.8.4 address of old 0x5160c2 (functions.tsv paired 0x516308); bdiffat 982 bytes: bdiffat clean
+0x00516308	FUN_005160c2	mis-paired row: real counterpart of old 0x5160c2 is 0x5160e6 (relocation-only, see that row)
+0x00545868	FUN_00545844	relocation-only: true 2.2.8.4 address of old 0x545844 (functions.tsv paired 0x545844); bdiffat 776 bytes: bdiffat clean
+0x00545844	FUN_00545844	mis-paired row: real counterpart of old 0x545844 is 0x545868 (relocation-only, see that row)
+0x005CB192	lv_dropdown_event	relocation-only: bdiffat over the old size 614 bytes (functions.tsv new size is short; the rest is an added span)
+0x005D285A	lv_spinbox_updatevalue	relocation-only: bdiffat over the old size 518 bytes (functions.tsv new size is short; the rest is an added span)
+0x005042FC	dashboard_send_page_state_to_app	relocation-only: bdiffat over the old size 176 bytes (functions.tsv new size is short; the rest is an added span)
+0x005BECC8	FUN_005bec90	relocation-only: bdiffat over the old size 220 bytes (functions.tsv new size is short; the rest is an added span)
+0x004A7FA8	DRV_IMUStopRawDataCollection	relocation-only: bdiffat over the old size 276 bytes (functions.tsv new size is short; the rest is an added span); the one residual pool word 0x20073258->0x20073618 has the +0x3c0 delta of its RAM neighbours 0x20073028/0x200732a8 (just outside the 512-byte rule)
+0x004D5E6C	_Scanf	relocation-only: true 2.2.8.4 address of old 0x4d5e48 (functions.tsv paired 0x4d5e80); bdiffat 2594 bytes, the one residual word at 0x4d6878 is a PC-relative offset to "scanf_s: bad floating-po..." (0x759208 -> 0x759ff0)
+0x004D5E80	_Scanf	mis-paired row: real counterpart of old 0x4d5e48 is 0x4d5e6c (relocation-only, see that row)
+0x004A020C	FUN_004a020c	not code: old 0x4a020c..0x4a0227 and new 0x4a020c..0x4a024b are the literal pool of the preceding function (RAM pointers and data words); the next real function moved 0x4a0228 -> 0x4a024c

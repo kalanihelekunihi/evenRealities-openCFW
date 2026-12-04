@@ -1,1 +1,2 @@
 name	old	new	reason
+ui_display_thread_startup	1092	1094	lwrb_init failure log (line 1092) is not modelled: service_prepare0.c initialises the ring inline with no failure path; stock only moved the line number (+2)
