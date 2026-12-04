@@ -538,3 +538,11 @@ Port as one unit:
 - the three retry sites in _connUpdateFinishInd;
 - the five call sites, two of which are in new functions with no C yet.
 Not started in C: it does not fit a verified port in this window.
+
+## 08:36 CST: connection-parameter names
+
+The function-name log strings in 2.2.9.22 name the new functions: 0x47a2e2 _firstConnectPhaseSet, 0x47a382 APP_BleFastBudgetAcquire, 0x47a49a APP_BleFastBudgetRelease, 0x47a528 _firstConnectCycleFinish, 0x47a5de _otaFastRejectTrack, 0x47c2fc APP_ConnectParamSetSlowMode (new). Two are existing 2.2.8.4 functions:
+- 0x47a6a4 is _bleSlaveConnUpdate (8.4 0x477aca), grown from 252 to 694 B with "[CPARAM] ... deferred: link-not-idle / ll-in-progress" and "in-progress stuck >%dms, resync" paths.
+- 0x47c418 is APP_ConnectParamHandler (8.4 0x479130), rewritten.
+new_functions.tsv is updated. So the 2.2.9.22 connection-parameter change is bigger than the pending-mode setter: it adds a fast-mode budget (acquire/release with cap and link/LE counts), a first-connect phase machine, OTA fast-request reject tracking, and deferral and stuck detection in _bleSlaveConnUpdate.
+Side-by-side disassembly and ndiffs are in build/ws-app-20261122/v22922/tp/connparam/ (gitignored). The C lives in ble/p-04-connect-params/app_connect_params.c, which has no 2.2.9.22 gates yet.

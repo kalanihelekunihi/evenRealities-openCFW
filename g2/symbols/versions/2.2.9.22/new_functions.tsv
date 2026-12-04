@@ -1,13 +1,13 @@
 new_address	new_end	size	name	evidence
-0x0047A2E2	0x0047A366	132	app_connect_params_47a2e2	push..pop at 0x47a364; called from the conn-param cluster (0x47c2c4); no 2.2.8.4 match in remap.tsv
-0x0047A382	0x0047A49A	280	conn_param_47a382	push..pop at 0x47a498; no 2.2.8.4 match
-0x0047A49A	0x0047A51A	128	conn_param_47a49a	push..pop at 0x47a518; called from 0x47c48c
+0x0047A2E2	0x0047A366	132	_firstConnectPhaseSet	push..pop at 0x47a364; called from the conn-param cluster (0x47c2c4); no 2.2.8.4 match in remap.tsv
+0x0047A382	0x0047A49A	280	APP_BleFastBudgetAcquire	push..pop at 0x47a498; no 2.2.8.4 match
+0x0047A49A	0x0047A51A	128	APP_BleFastBudgetRelease	push..pop at 0x47a518; called from 0x47c48c
 0x0047A51A	0x0047A528	14	conn_param_47a51a	push..pop at 0x47a526
-0x0047A528	0x0047A5DE	182	conn_param_47a528	push..pop at 0x47a5dc
-0x0047A5DE	0x0047A686	168	conn_param_47a5de	push..pop at 0x47a684
+0x0047A528	0x0047A5DE	182	_firstConnectCycleFinish	push..pop at 0x47a5dc
+0x0047A5DE	0x0047A686	168	_otaFastRejectTrack	push..pop at 0x47a684
 0x0047A686	0x0047A6A4	30	conn_param_pending_mode_set	critical section 0x443ce0/0x443cf8: strb mode -> 0x20004d83, ++0x20076578; 5 callers 0x47c1a4/0x47c256/0x47c2d2/0x47c34a/0x47c3ce
-0x0047A6A4	0x0047A95A	694	conn_param_slave_update_47a6a4	sits where 2.2.8.4 _bleSlaveConnUpdate (0x477aca, 252 B) sat, between FUN_00477a7c and _isConnParamsFast; reads 0x20076578 at 0x47a8a0; grew 252 -> 694, so not remapped automatically
-0x0047C2FC	0x0047C362	102	conn_param_set_mode_a4_47c2fc	push..pop at 0x47c360; pending_mode_set(0xa4) then timer push 0xa4
+0x0047A6A4	0x0047A95A	694	_bleSlaveConnUpdate	function-name string confirms; sits where 2.2.8.4 _bleSlaveConnUpdate (0x477aca, 252 B) sat, between FUN_00477a7c and _isConnParamsFast; reads 0x20076578 at 0x47a8a0; grew 252 -> 694, so not remapped automatically
+0x0047C2FC	0x0047C362	102	APP_ConnectParamSetSlowMode	push..pop at 0x47c360; pending_mode_set(0xa4) then timer push 0xa4
 0x0047C362	0x0047C368	6	conn_param_flag_get_47c362	ldrb 0x20077321; bx lr
 0x0047C378	0x0047C3E8	112	conn_param_set_mode_a3_47c378	push..pop at 0x47c3e6; checks conn mode 0x20004d81 == 0xa3, pending_mode_set(0xa3)
-0x0047C418	0x0047C582	362	conn_param_47c418	push..pop at 0x47c580; may be the 2.2.8.4 APP_ConnectParamHandler (0x479130, 1220 B) remnant, unconfirmed
+0x0047C418	0x0047C582	362	APP_ConnectParamHandler	push..pop at 0x47c580; 2.2.8.4 APP_ConnectParamHandler 0x479130 (1220 B) rewritten; function-name string confirms
