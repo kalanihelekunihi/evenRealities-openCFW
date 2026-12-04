@@ -570,3 +570,11 @@ Wired under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`, each read against the stock disas
 - APP_ConnectParamOTASetFastMode 0x47c27c: log line 517 -> 776; `flag = 0` becomes _firstConnectPhaseSet(0, "ota-fast"); OTA reject count = 0; pending_mode_set(0xa3).
 Build rc=0 for all four versions; ident2 20 DIFF. Harmless as committed: the generation and pending mode are written but not read yet.
 Still unwired (do not tag): _bleSlaveConnUpdate 0x47a6a4; _connUpdateFinishInd 0x47b96c; APP_ConnectParamHandler 0x47c418; the new APP_ConnectParamSetSlowMode 0x47c2fc and fn 0x47c378, plus their callers; the 0x47c362 getter caller 0x44642e. Sim to be run once these are wired.
+
+## 08:58 CST: difft on the stage-1 helpers: no verdict yet
+
+Spec: build/ws-app-20261122/specs/v22922-cp1 (gitignored).
+- Setup: DIFFT_STOCK=build/vdiff/2.2.9.22/new.app.bin, 8 ops x 200 cases, 6 mutants. State cells sit at the stock RAM addresses on the stock side and in the C globals on the C side.
+- Build-only links (BUILD_OK).
+- The Renode run hit the 900 s limit with no results (RENODE_RC=-9, out/renode.log). Probably a stub or a stock-side hang; candidates are the ring_wear_persist stub with its stack record, or the critical-section stubs.
+Next step: bisect by op (NOP=1 per op, fewer cases) to find the hang, then rerun. Until then the helpers are verified by reading the disassembly only.
