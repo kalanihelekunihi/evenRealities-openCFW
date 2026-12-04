@@ -37,3 +37,12 @@ new_address	name	verdict
 0x004B57D4	appSlaveProcConnClose	generated Cordio app_slave.c: 2.2.7.14 adds WsfTimerStop(&pCb->g2DleTimer) and clears g2DlePending after appConnUpdateTimerStop (sources.json hunk); rest unchanged
 0x005854AA	(unnamed)	not code: the literal pool after the function ending at 0x5854a8 (old 0x580056 likewise); string/RAM pointer words only, no calls or logs; grows with its owner's literals
 0x004D5E48	_Scanf	functions.tsv start is off: the 2.2.7.14 body is 0x4d5d90..0x4d686a (right after scan_unget_char 0x4d5d74), 2778 bytes like 0x4d1638; event streams match and the 40 differing bytes are call displacements (callee 0x541bc2 -> 0x547832) and literals; unchanged
+0x0054C48E	(literal pool)	not code: navigation UI literal pool 0x54c446..0x54c59c (RAM and string pointers only) before navigation_ui_create_map_page; grew with its users
+0x0057F880	(literal pool)	not code: 3 pool words (2 string pointers, RAM 0x200751d4) after SVC_CodecCheckAndUpgrade
+0x004EFDDE	(literal pool)	not code: string-pointer pool words after stock_container_move_with_anim
+0x005C0046	(literal pool)	not code: pool words (string pointers and a code pointer 0x5bfb77) after layout2_refresh_kind3
+0x004A020C	(literal pool)	not code: pool words (RAM 0x20074c20..0x20074c30 and string pointers) after Dashboard_ui_event_handler
+0x0050F89C	(literal pool)	not code: pool words (strings and RAM 0x2007563c..) after onboarding_news_ext_event_handler
+0x004F90F0	(literal pool)	not code: pool words (strings and RAM 0x20075700/0x20075704) after NewsWidgetInputEventHandler
+0x00494340	(literal pool)	not code: 48 of 49 words are string/RAM pointers; pool after SVC_KvdbWriteMenuConfigureValue
+0x004EBFFC	(literal pool)	not code: 25 string-pointer words; pool after even_ai_page_deinit

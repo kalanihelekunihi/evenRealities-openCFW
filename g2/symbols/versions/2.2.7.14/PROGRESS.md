@@ -467,7 +467,15 @@ See `build/vdiff/2.2.7.14/track.out` for the full list.
 - Sim v22714n3 (c368d67bd): DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Not tagged yet: 29 added spans still need C or a listed reason.
 
-## 02:31 CST
+## 02:24 CST
 - ident.sh (02:19 run): only the expected g2c_nema_vg_path DIFF plus NEW units; checked 2722.
 - named.tsv: 11 rows for the vendored npmx functions first linked in 2.2.7.14 (temperature_set, npmx_charger_task_trigger, cold/cool/warm/hot_temperature_set, ntc/die_temp_meas_interval_set, npmx_common_round/fabs/exp_get). Our build links the same vendored code.
 - Added spans now 78/102 covered, 24 uncovered (3762 bytes).
+
+## 02:31 CST
+- All 102 added spans now accounted for (track2: added covered 102/102). Of the 24 that were left:
+  - moved functions functions.tsv missed or mispaired, verified by event stream: draw_letter_cb, tracepoint_write/read_state + tracepoint_pull_backend_init, layout1_refresh_kind3_slots / layout1_set_ble_connected, ble_radio_crc_local, layout3_set_ring_battery, app_ble_comm_state_get, app_ble_connection_tick_get, translate_data_get_dst_text (named.tsv);
+  - tails of functions whose tsv size is short (C already ported): SyncModuleSendDataHandler, GX8002_GetVoiceEvent, CommonEventDataPacket, Thread_SendEvtToNotifTask, appConnOpen (named.tsv);
+  - _bleSlaveSyncConnectEvt 0x46fab0 (tsv says removed): log line 0x332 -> 0x368, now versioned in display_ble_slave_proc_callbacks.c;
+  - 9 literal-pool spans (not code) listed in reviewed.tsv; local track2.py now honours reviewed.tsv for added spans.
+- Build/ident/sim for the log-line change pending.
