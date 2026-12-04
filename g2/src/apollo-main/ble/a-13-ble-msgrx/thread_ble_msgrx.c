@@ -10,6 +10,7 @@
  * +4 deinit hook (threadBleMsgRxDeinit), +8 thread, +12 queue. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define MSGRX_THREAD_INDEX 7u
 #define MSGRX_QUEUE_DEPTH 150u
@@ -24,6 +25,7 @@
 #define MSGRX_ID_EFS_FIRST 0x0c4u         /* 0xc4..0xc7: EFS frame commands */
 #define MSGRX_ID_MASTER_PAIR_ERASE 0x200u /* EVENT_BLE_MSG_MASTER_PAIR_ERASE */
 #define MSGRX_ID_EFS_CANCEL_EXPORT 0x400u
+#define MSGRX_ID_OTA_INACTIVITY_ABORT 0x800u /* 2.2.9.22 */
 
 typedef struct {
     uint32_t id;       /* +0x0 */
@@ -88,6 +90,17 @@ static const char mac_label[] = "mac"; /* ROM 0x48f128 (literal pool, adr) */
 static const char exit_fn[] = "_thread_exit"; /* ROM 0x789a60 */
 static const char exit_msg[] = "thread ble msgrx exit"; /* ROM 0x77cb5c */
 static const char exit_short[] = "[ble.msgrx]thread ble msgrx exit"; /* ROM 0x75b9c4 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void *file_heap_allocate(uint32_t size);                                         /* 0x458382 */
+extern int32_t osMessageQueuePut(void *queue, const void *msg, uint8_t prio, uint32_t timeout); /* 0x443298 */
+extern uint32_t osThreadFlagsSet(void *thread, uint32_t flags);                         /* 0x4429ec */
+extern void OTA_InactivityAbortIfStillValid(uint32_t epoch);                            /* 0x44ab40 */
+static const char post_fn[] = "Thread_MsgRxLocalPost";
+static const char post_alloc[] = "Thread_MsgRxLocalPost alloc length = %d fail";
+static const char post_alloc_short[] = "[ble.msgrx]Thread_MsgRxLocalPost alloc length = %d fail";
+static const char post_full[] = "Thread_MsgRxLocalPost queue full, msgId=0x%x dropped";
+static const char post_full_short[] = "[ble.msgrx]Thread_MsgRxLocalPost queue full, msgId=0x%x dropped";
+#endif
 
 static void trap_forever(void)
 {
@@ -184,15 +197,24 @@ void _thread_pb_msg_handler(void)
             break;
         case MSGRX_ID_MASTER_PAIR_ERASE:
             if (audio_log_flags() & 2u)
-                audio_log_extended(4u, module_tag, source_file, handler_fn, 0xe9u, pair_erase);
+                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 9, 22, 0xf4u, 0xe9u), pair_erase);
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                 (void)compress_log_output(0x10000000u, pair_erase_short, pair_erase_short);
             audio_dump_hex(mac_label, 16u, node->payload, (uint16_t)node->length);
-            AppBleMasterPeerMgrUnpairDev(3u, node->payload);
+            AppBleMasterPeerMgrUnpairDev(G2_FW_SINCE(2, 2, 9, 22, 1u, 3u), node->payload);
             break;
         case MSGRX_ID_EFS_CANCEL_EXPORT:
             EFS_CancelExport();
             break;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        case MSGRX_ID_OTA_INACTIVITY_ABORT:
+            if (node->length == 4u) {
+                uint32_t epoch;
+                __builtin_memcpy(&epoch, node->payload, 4u);
+                OTA_InactivityAbortIfStillValid(epoch);
+            }
+            break;
+#endif
         default:
             break;
         }
@@ -200,6 +222,38 @@ void _thread_pb_msg_handler(void)
         node = NULL;
     }
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x485af8: copy a local message into a heap node and queue it for this thread. */
+int32_t Thread_MsgRxLocalPost(uint32_t id, const void *data, uint16_t len)
+{
+    msgrx_node_t *node;
+
+    if (data == NULL || MSGRX_MANAGER->queue == NULL)
+        return -1;
+    node = (msgrx_node_t *)file_heap_allocate((((uint32_t)len + 11u) >> 2) << 2);
+    if (node == NULL) {
+        if (audio_log_flags() & 2u)
+            audio_log_extended(1u, module_tag, source_file, post_fn, 387u, post_alloc, (uint32_t)len);
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            (void)compress_log_output(0x04400000u, post_alloc_short, post_alloc_short, (uint32_t)len);
+        return -1;
+    }
+    node->id = id;
+    node->length = len;
+    __builtin_memcpy(node->payload, data, len);
+    if (osMessageQueuePut(MSGRX_MANAGER->queue, &node, 0u, 0u) != 0) {
+        if (audio_log_flags() & 2u)
+            audio_log_extended(2u, module_tag, source_file, post_fn, 397u, post_full, id);
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            (void)compress_log_output(0x08400000u, post_full_short, post_full_short, id);
+        file_heap_free(node);
+        return -1;
+    }
+    (void)osThreadFlagsSet(MSGRX_MANAGER->thread, MSGRX_FLAG_QUEUE);
+    return 0;
+}
+#endif
 
 void threadBleMsgRxDispatchFlags(uint32_t flags)
 {

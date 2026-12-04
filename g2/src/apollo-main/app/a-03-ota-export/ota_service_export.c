@@ -408,7 +408,7 @@ void OTA_SetInterface(uint8_t interface)
 {
     audio_ble_ota_sync_enabled = interface;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, set_interface_fn, G2_FW_SINCE(2, 2, 7, 14, 0x85cu, 0x7c6u),
+        audio_log_extended(4u, module_tag, source_file, set_interface_fn, G2_FW_SINCE(2, 2, 9, 22, 0x96au, G2_FW_SINCE(2, 2, 7, 14, 0x85cu, 0x7c6u)),
                            "OTA interface set to: %s", /* ROM 0x76f3ac */
                            interface == OTA_INTERFACE_UART ? name_uart : name_ble);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))

@@ -748,3 +748,21 @@ Still unwired before the sim (do not tag):
 - Build rc=0 on all four versions; ident 22 DIFF, the same list as before.
 - Sim `am`: the match half finished RC=0; the paired half was still running at 10:27.
 - difft cp1 200-case batch: op3 (_firstConnectCycleFinish 0x47a528) produced NO results. Renode never reached END_PC and was killed at about 14.5 min (rc=3). This is the likely source of the original 900 s cp1 hang. op3 passed 20/20 before, so one of the 200 random cases probably loops on one side. Next: split op3 by case range to find the case. ops 4..7 are running.
+
+## 10:37 CST: sim `am` and stage 4a: OTA watchdog check/abort, CancelExport(reason), msgrx 0x800, STILL PARTIAL
+
+- Sim `am` (after 0e3b2039e): DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- display_ble_ota_cancel_sync.c (922):
+  - `audio_ble_ota_cancel_export_922(reason)` 0x44a8f8. Reason 1 always traces 0x70405 {offset, size}; otherwise the old 0x70305 rule. It then clears accepted-rx/keep-fast, calls _otaWatchdogDisarm("inactivity reset"/"conn close reset"), and on reason 1 calls SetSlowMode(0).
+  - `audio_ble_ota_disconnect` is the 0x44a9c0 wrapper (reason 0).
+  - `ota_watchdog_disarm_44650e`: line 420, compact 0x0c800000.
+  - `ota_watchdog_check_44a9ca`: tick log every 6th run, line 0x924, compact 0x0d800000. Limit 300 s when armed, 90 s otherwise. Over the limit it logs 0x92a, posts msgrx 0x800 {epoch}, and re-arms every 10 s.
+  - `OTA_InactivityAbortIfStillValid` 0x44ab40: lines 0x940/0x949/0x94e.
+  - New cells: ota_watchdog_epoch_922 0x20076b7c, ota_watchdog_ticks_922 0x200773b2.
+- thread_ble_msgrx.c (922):
+  - new Thread_MsgRxLocalPost 0x485af8 (lines 387/397);
+  - _thread_pb_msg_handler 0x485638: new case 0x800 (length 4, then OTA_InactivityAbortIfStillValid); pair-erase log line 0xe9 -> 0xf4; AppBleMasterPeerMgrUnpairDev reason 3 -> 1 (ndiff).
+- OTA_SetInterface log line 0x96a.
+- Objects: callees and immediates match stock. Build rc=0 on all four versions; ident 22 DIFF, same list.
+- NOT WIRED: nothing arms the watchdog yet. _fileCmdParse (arm, 10 s timer, epoch, the arm/disarm calls, accepted-rx marks) and _fileRawDataParse (3 accepted-rx marks) remain.
+- op3 split: 0..49 EQUIVALENT 50/50; 50..199 running.
