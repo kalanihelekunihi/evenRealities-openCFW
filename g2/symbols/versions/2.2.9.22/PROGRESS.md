@@ -658,3 +658,15 @@ specs/v22922-cp1-op0..op7 (gitignored): one op each, 20 cases, no mutants, 90 s 
 - Behaviour cells in those records match. This is not a verdict yet: run.log shows only the first difference per test.
 - The 900 s hang is therefore volume or the mutant loop (8x200x2 calls plus 6x120x2), not a stuck helper.
 Next: widen the harness string range for the 922 image (or add a strings map), then rerun ops 0-4 and the mutants in small batches.
+
+## 09:35 CST: correction toward stock for 2.2.7.14/2.2.8.4: ble_diag_conn_params_set in _connUpdateFinishInd
+
+This follows the send_begin_type2.c precedent; no tags were moved.
+Stock check:
+- **2.2.6.10 0x477adc** (vdiff/2.2.7.14/old.app.bin): no such call. Its callee set is only log, DmConnRole, dmGetConnParamPtr, tick and the event loop.
+- **2.2.7.14 0x478e12**: `bl 0x4ba1b6` (1, interval, latency, timeout), right after the cached-parameter stores in the reached-mode branch.
+- **2.2.8.4 0x478e36**: `bl 0x4ba1da`, same place.
+So the C body was right for 2.2.6.10 and missing the call for 2.2.7.14 and 2.2.8.4.
+Fix in app_connect_params.c: the old-body success path calls ble_diag_conn_params_set(1, ...) after the sup_timeout store, under `#if G2_FW_AT_LEAST(2, 2, 7, 14)`. The extern moved to the 2.2.7.14 block.
+Checked in the 2.2.8.4 object: the three strh are followed by `movs r0,#1; bl ble_diag_conn_params_set`, then the mode store, matching stock order.
+**Expected ident change: 20 -> 22 DIFF.** The new DIFFs are app_connect_params.c.o for 2.2.7.14 and 2.2.8.4 (reference objects predate the fix); 2.2.6.10 stays identical. ident2 09:34: 22, exactly those two. The new baseline is 22.

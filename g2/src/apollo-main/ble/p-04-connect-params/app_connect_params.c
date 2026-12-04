@@ -399,6 +399,8 @@ void _bleConnParaConnectEvt(const g2_hci_conn_cmpl_evt_t *evt)
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 extern void ble_diag_link_event(uint8_t link, uint8_t a, uint8_t b, uint8_t c, uint32_t d); /* 2.2.7.14 0x4ba288 */
+extern void ble_diag_conn_params_set(uint8_t link, uint16_t interval, uint16_t latency,
+                                     uint16_t timeout); /* 2.2.7.14 0x4ba1b6, 2.2.8.4 0x4ba1da, 2.2.9.22 0x4cc614 */
 
 /* 2.2.7.14 0x477a7c (new): HCI status class for the link trace: 3 for
  * 0x23/0x2a (LL procedure collision / different transaction collision),
@@ -414,7 +416,6 @@ static uint8_t conn_update_status_class_477a7c(uint8_t status)
 #endif
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-extern void ble_diag_conn_params_set(uint8_t link, uint16_t interval, uint16_t latency, uint16_t timeout); /* 0x4cc614 */
 extern volatile uint8_t audio_ble_pending_conn_mode_922;
 extern volatile uint8_t audio_ble_link_fast_922;
 void _otaFastRejectTrack(uint8_t mode, uint8_t rejected);
@@ -624,6 +625,11 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
         param_state()->conn_interval = evt->conn_interval;
         param_state()->conn_latency = evt->conn_latency;
         param_state()->sup_timeout = evt->sup_timeout;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* Correction toward stock (2026-12-04): 2.2.7.14 0x478e12 and 2.2.8.4 0x478e36 record the new
+         * parameters in the link diagnostics here; 2.2.6.10 (0x477adc) has no such call. */
+        ble_diag_conn_params_set(1u, evt->conn_interval, evt->conn_latency, evt->sup_timeout);
+#endif
         audio_ble_current_conn_mode = audio_ble_requested_conn_mode;
         param_state()->is_fast = audio_ble_requested_conn_mode == MODE_FAST;
         PARAM_LOG(3u, 0x0c400000u, update_finish_fn, G2_FW_SINCE(2, 2, 7, 14, 0x1b7u, 0x1a5u), mode_ok, mode_ok_short,
