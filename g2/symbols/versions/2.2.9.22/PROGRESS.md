@@ -1328,3 +1328,21 @@ Still unwired before the sim (do not tag):
   common), _masterConnect, 0x4afa14 (conn open), close paths unpair/local/switch (0x4b019e/0x4b0218/0x4b02a8),
   APP_MasterCleanupRingUnpair 0x4b37fa. Writers of 0x20077307 (=1/2) and 0x4b2664 still to map.
 - APP_BleSceneRetryReset 0x4b23b8 (line 3023, scene count 0x2007726c) from DM_CONN_OPEN_IND 0x4af99a.
+
+## 17:11 CST: intended correction (all versions): log flags vs policy byte in display_ble_master_connect_state_children.c
+
+Follows the ble_diag_conn_params_set / send_begin_type2.c precedent; no tags moved.
+Stock check at both log sites of APP_MasterResetRetryConnectCnt and APP_MasterClearRingConnectFailureNotifyAfterRetry:
+- **2.2.6.10** 0x4a2300 / 0x4a15c0 (vdiff/2.2.7.14/old.app.bin): `bl 0x43d0ce` before each `lsls #30/#31/#29` test.
+- **2.2.7.14** 0x4a3eac / 0x4a30c4: `bl 0x43d0ce`, same.
+- **2.2.8.4** 0x4a3ed0 / 0x4a30e8: `bl 0x43d0ce`, same.
+- **2.2.9.22** 0x4b21e0 / 0x4b131c: `bl 0x43d74e` (the same getter, moved).
+0x43d0ce is `ldrb [0x20004543]` (log flags, C audio_log_flags); 0x43d0da is `ldrb [0x20004544]` (policy byte, C audio_log_level).
+The C used audio_log_level() at all 7 calls, so it was wrong for every version (not a version difference, so no gate).
+Fix: the file now declares audio_log_flags() once at the top (comment cites this entry) and all 7 calls use it.
+**Expected ident change: 22 -> 25 DIFF.** New DIFFs: display_ble_master_connect_state_children.c.o for 2.2.6.10, 2.2.7.14
+and 2.2.8.4 (reference objects predate the fix). ident cj: 25, exactly those three on top of the old 22. New baseline 25.
+Sim cj: DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin.
+Wider finding, NOT changed: ~280 other C sites call audio_log_level() as the flag test. Stock 2.2.6.10 and 2.2.8.4 call
+0x43d0ce ~17.7k times and 0x43d0da once, so most of those sites are probably the same bug. Left for a separate,
+reviewed change (it would move many ident objects).
