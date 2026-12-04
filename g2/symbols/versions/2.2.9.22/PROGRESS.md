@@ -22,7 +22,7 @@
   2.2.6.10 address), changed-noC 118; added 33/233 covered.
 - Build 03:47: 2.2.9.22 links; ident2: 2.2.7.14 and 2.2.8.4 identical, 2.2.6.10 identical except
   the g2c working-copy DIFF (3 NEW units are absent from the b1 seed, not diffs).
-- Not ported, RAM-layout dependent: vApplicationGetIdleTaskMemory idle stack 1024 -> 4096 words.
+- vApplicationGetIdleTaskMemory idle stack 1024 -> 4096 words: ported 07:03 (G2_FW_SINCE in idle_task_memory.c and the stack array).
 - lv_i18n: C exists (display_context_registry.c, page_locale_lookup_460050.c,
   display_locale_data_20001588.c). 2.2.9.22 has 9 locales (ko between ja and zh-CN, records at
   0x77d69c) and 174 ids (tables stride 0x2b8 at RAM 0x2000169c..). A count-only change would
@@ -376,10 +376,12 @@ added covered 37 of 233 uncovered 196 bytes 108614
   (0x44b82e/0x44b768), plus health_data_clear_highlight (0x5139b0) and lock-failure paths; every log line
   moves (+45). Needs the store struct extended under the gate and the health pages checked.
 
-## 07:05 status / next
+## 06:57 status / next
 - Tracker: changed-done 124/548, const-done 343/364, removed-handled 58/279, added 69/233 (FALSEHIT-corrected).
 - Next, largest first: translate UI (0x6073F4 / 0x60797C / 0x6084a8..0x608d18; needs the menu_page.c overlay
   state 0x468c8a/0x468c92 and the menu config at RAM 0x20004944, plus the translate.c page/exit paths and
   LangSwitchReq 0x5e6868); evenhub_menu.c (0x4F2B78); conversate UI switch (0x5C71B0, event names 21 -> 27);
   health highlight snapshot (0x5139B0 + health pages + PB_RxHealthMultHighlight/APP_PbTxEncodeHealthMultHighlight);
   evenhub_data_parser (0x4EC2E0).
+- 07:03 idle stack 0x400 -> 0x1000 words (stock 0x4955d4 mov.w r0,#4096; ours emits the same stores, size store
+  scheduled before the stack store). Builds rc=0, ident2 20 DIFF (baseline), sim ac DFU_SAME/HCI 924/adv 1/display 2/faults 0.

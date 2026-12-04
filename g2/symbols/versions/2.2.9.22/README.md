@@ -41,7 +41,7 @@ Cross-cutting:
 - This is a large functional release: most `changed` rows are real code changes (triage in
   PROGRESS.md), not relocation.
 
-## Status (2026-12-04 07:05 CST; not tagged)
+## Status (2026-12-04 07:04 CST; not tagged)
 
 Tracker (`build/vdiff/2.2.9.22/track4.py`): changed-done 124 / 548, const-done 343 / 364,
 removed-handled 58 / 279, added spans covered 69 / 233 (two coincidental-address hits excluded as
@@ -55,7 +55,7 @@ page-manager entry layout (44-byte entry), the flash chip classifier used by msp
 ring touch type 9, DRV_TouchReadReport status, the even-AI empty answer label, removal of the
 dashboard_layout CLI command, unconditional AppDbSetCacheByHash persist, norflash wait 1000 ticks,
 the teleprompt config without use_audio and its protocol changes, the compact-WARN rate limiter and
-its Cordio trace sites, appSlaveCb_t 0x84 with the address-resolution token, and the translate
+its Cordio trace sites, idle task stack 0x400 -> 0x1000 words, appSlaveCb_t 0x84 with the address-resolution token, and the translate
 language switch on the protocol side (pb descriptors, FSM with 8 events and the 0x2c context, 0xa5
 dispatch, error status 1).
 
@@ -63,8 +63,8 @@ Open, largest first (details in PROGRESS.md): the translate UI rewrite (language
 load, mode/lang applied states) and the in-app menu overlay it uses (menu_page.c); evenhub_menu.c;
 conversate UI language/interface switch and its event-name table (21 -> 27); health highlight
 snapshot (store status byte +0x5cd, 40-byte time snapshot, pb RX/TX, health pages); terminal UI
-state 0x2a0 -> 0x2a4; conversate data/note-list sizes; evenhub container offsets; idle task stack
-1024 -> 4096 words; lv_i18n Korean + 174-id tables; every row that calls one of the added bodies.
+state 0x2a0 -> 0x2a4; conversate data/note-list sizes; evenhub container offsets;
+lv_i18n Korean + 174-id tables; every row that calls one of the added bodies.
 
 Post-boot display fixtures (emulator `fixtures/gpu-first-*.json`,
 `firmware-display-ingress.json`) are pinned to the canonical patched 2.2.9.22 mainapp addresses;
