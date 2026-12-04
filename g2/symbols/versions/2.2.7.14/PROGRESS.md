@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 23:41 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 23:55 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 177 |
-| changed-todo | 55 |
+| changed-done | 181 |
+| changed-todo | 51 |
 | changed-noC | 20 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 56 of 103 are uncovered (10,714 bytes).
+Added spans: 54 of 103 are uncovered (10,542 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -132,6 +132,10 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - **Box UART errors**: added 60000-tick error window (`box_uart_error_trace_53f844`, flush 0x53f896, tracepoint 0x805, RAM 0x20075840/0x20074bc8/0x20074bcc); DEV_BoxRevcMsgProcess 0x53fb0c traces stop/clear/unpack/send/tx-flush/start failures; log lines versioned.
 - **npmx I2C errors**: added 600000-tick window (`npmx_i2c_error_trace_515c66`, flush 0x515cc2, tracepoint 0x305 from ROM 0x789850/0x789864); i2c_read 0x515d46 and i2c_write 0x515dd8 trace failures; log lines versioned.
 - **DEV_CheckBatInfo 0x4cae14**: 0x106 battery trace every 300 ticks while discharging / 1800 while charging (count resets on a state change), then flushes the npmx and box windows; log lines versioned.
+- 2.2.6.10 objects SAME for every touched unit.
+
+## Done (23:55 CST)
+- **Notification-settings trace**: added 0x4db538 (`pb_notif_settings_trace_4db538`, tracepoint 0x40205 {flags, whitelist CRC, 0, reason}, role 1 only). PB_RxNotifCtrl 0x4db7aa traces reason 1 when a setting byte changes; PB_RxNotifWhitelistCtrl 0x4dbe1c reason 2 when the whitelist-disable byte changes; the notification thread handler 0x48feac reason 3 when a whitelist reload changes the cached CRC. Fault-template and log lines versioned (Ctrl 0x85/0x87/0x8c, WhitelistCtrl 0x12b/0x12d/0x131, handler 0xde, _thread_exit 0x48ff7a 0xf5/0xf7, Thread_SendEvtToNotifTask 0x100). Built code of 0x4db538 checked against the stock listing.
 - 2.2.6.10 objects SAME for every touched unit.
 
 ## Next (rest, biggest first)

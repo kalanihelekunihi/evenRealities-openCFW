@@ -12,6 +12,7 @@
  * and is released with file_heap_free after dispatch. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 /* CMSIS-RTOS2 osThreadAttr_t. */
 typedef struct {
@@ -81,6 +82,11 @@ extern void service_ancc_deinit_49739e(void);
 extern void service_ancc_notification_process(const uint8_t *data, uint16_t length); /* 0x497960 */
 extern uint32_t APP_PbRxNotificationFrameDataProcess(const uint8_t *data, uint16_t length); /* 0x4d6ba8 */
 extern void file_heap_free(void *buffer);                                      /* 0x474d16 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x4db3b0: nonzero when the whitelist file CRC is cached. */
+extern uint32_t audio_message_notify_cached_crc_get_4d6a20(uint32_t *out);
+extern void pb_notif_settings_trace_4db538(uint8_t reason); /* 2.2.7.14 0x4db538 */
+#endif
 
 static const char module[] = "task.notif"; /* ROM 0x78c680 */
 static const char file[] =
@@ -238,21 +244,34 @@ void thread_notification_drain_queue(void)
     }
 }
 
-/* 0x48e2b8 */
+/* 0x48e2b8; 2.2.7.14 0x48feac. Since 2.2.7.14 a whitelist reload whose
+ * CRC differs from the cached one (or with no CRC cached before) emits the
+ * notification-settings trace, reason 3. */
 static __attribute__((noinline)) void _thread_notify_event_handler(uint32_t notify_value)
 {
     NOTIF_LOG(4u, 0x10400000u, fn_notify, 0xd2u, notify_value_fmt, notify_value_s, notify_value);
     if ((notify_value & NOTIF_FLAG_MESSAGE) != 0u)
         thread_notification_drain_queue();
     if ((notify_value & NOTIF_FLAG_WHITELIST) != 0u) {
-        NOTIF_LOG(4u, 0x10000000u, fn_notify, 0xdau, whitelist, whitelist_s);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        uint32_t old_crc = 0u;
+        uint32_t new_crc = 0u;
+        uint8_t had_crc = (uint8_t)audio_message_notify_cached_crc_get_4d6a20(&old_crc);
+#endif
+        NOTIF_LOG(4u, 0x10000000u, fn_notify, G2_FW_SINCE(2, 2, 7, 14, 0xdeu, 0xdau),
+                  whitelist, whitelist_s);
         SVC_WhitelistManagerInit();
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        if ((uint8_t)audio_message_notify_cached_crc_get_4d6a20(&new_crc) != 0u &&
+            (had_crc == 0u || old_crc != new_crc))
+            pb_notif_settings_trace_4db538(3u);
+#endif
     }
     if ((notify_value & NOTIF_FLAG_EXIT) != 0u)
         _thread_exit();
 }
 
-/* 0x48e34e: acknowledge the stop, drop the queue and park forever. */
+/* 0x48e34e (2.2.7.14 0x48ff7a): acknowledge the stop, drop the queue and park forever. */
 static __attribute__((noinline)) void _thread_exit(void)
 {
     notif_context_t *ctx = &g2_notif_thread_context;
@@ -261,16 +280,16 @@ static __attribute__((noinline)) void _thread_exit(void)
     if (ctx->queue != NULL) {
         (void)osMessageQueueDelete(ctx->queue);
         ctx->queue = NULL;
-        NOTIF_LOG(4u, 0x10000000u, fn_exit, 0xedu, queue_deleted, queue_deleted_s);
+        NOTIF_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 2, 7, 14, 0xf5u, 0xedu), queue_deleted, queue_deleted_s);
     }
-    NOTIF_LOG(4u, 0x10000000u, fn_exit, 0xefu, thread_exit, thread_exit_s);
+    NOTIF_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 2, 7, 14, 0xf7u, 0xefu), thread_exit, thread_exit_s);
     for (;;)
         (void)osDelay(0xffffffffu);
 }
 
-/* 0x48e3e2 */
+/* 0x48e3e2; 2.2.7.14 0x49000e */
 void Thread_SendEvtToNotifTask(uint32_t event)
 {
-    NOTIF_LOG(4u, 0x10400000u, fn_send, 0xf8u, send_evt, send_evt_s, event);
+    NOTIF_LOG(4u, 0x10400000u, fn_send, G2_FW_SINCE(2, 2, 7, 14, 0x100u, 0xf8u), send_evt, send_evt_s, event);
     (void)osThreadFlagsSet(g2_notif_thread_context.thread, event);
 }
