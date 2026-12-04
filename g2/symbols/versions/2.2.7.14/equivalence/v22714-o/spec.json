@@ -1,0 +1,114 @@
+{
+ "sources": [
+  "g2/src/apollo-main/ui/a-54-teleprompt-ui/teleprompt_ui_actions.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 900,
+ "data": {
+  "g2_teleprompt_ui_window": "0x2006fb1c",
+  "g2_teleprompt_fsm_ctrl": "0x20109390",
+  "audio_uart_ring_primary_head_cell": "0x20074f5c",
+  "g2_teleprompt_root_20074a7c": "0x20075314",
+  "g2_translate_lang_pair_font": "0x75c518",
+  "APP_PbTxEncodeFileListRequest": "0x7fff01",
+  "APP_PbTxEncodeFileSelect": "0x7fff01",
+  "UX_GetSystemBLEStatus": "0x7fff01",
+  "audio_queue_copy_bytes": "0x7fff01",
+  "g2_teleprompt_file_icon_772a24": "0x7fff01",
+  "g2_translate_pause_image": "0x7fff01",
+  "lv_anim_path_linear": "0x7fff01",
+  "lv_obj_set_style_border_width": "0x7fff01",
+  "lv_obj_set_style_pad_bottom": "0x7fff01",
+  "lv_obj_set_style_pad_left": "0x7fff01",
+  "lv_obj_set_style_pad_right": "0x7fff01",
+  "lv_obj_set_style_pad_top": "0x7fff01",
+  "lv_obj_set_style_radius": "0x7fff01",
+  "lv_obj_set_style_shadow_width": "0x7fff01",
+  "teleprompt_file_list_get": "0x7fff01",
+  "teleprompt_file_list_reset": "0x7fff01",
+  "teleprompt_line_cache_deinit": "0x7fff01",
+  "teleprompt_line_cache_init": "0x7fff01",
+  "teleprompt_line_cache_set_focus": "0x7fff01",
+  "teleprompt_line_view_create": "0x7fff01",
+  "teleprompt_line_view_set_total": "0x7fff01",
+  "teleprompt_page_data_get": "0x7fff01",
+  "teleprompt_page_data_set_window": "0x7fff01",
+  "teleprompt_ui_ai_mode_page_process_554b2c": "0x7fff01",
+  "teleprompt_ui_scroll_event_cb_55545c": "0x7fff01"
+ },
+ "stubs": {
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x59068e": [
+   "teleprompt_line_view_on_page_loaded"
+  ],
+  "0x5906d4": [
+   "teleprompt_line_view_refresh_highlight"
+  ],
+  "0x590708": [
+   "teleprompt_line_view_is_near"
+  ],
+  "0x592428": [
+   "teleprompt_line_cache_page_loaded"
+  ],
+  "0x5904e8": [
+   "teleprompt_line_view_rebalance"
+  ]
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 261,
+  "0x43ce9e": 258,
+  "0x59068e": 1,
+  "0x5906d4": 0,
+  "0x590708": 1,
+  "0x592428": 1,
+  "0x5904e8": 0,
+  "0x44ed14": 3,
+  "0x43fdda": 1,
+  "0x592874": 1,
+  "0x592882": 0
+ },
+ "weaken": [],
+ "mutants": [
+  {
+   "src": 0,
+   "from": "gline != 0u ? gline - 1u : 0u",
+   "to": "gline != 0u ? gline - 2u : 0u",
+   "sym": "teleprompt_ui_action_ai_sync_5564a8",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "    uint32_t page = gline / 10u;\n    if (teleprompt_line_cache_page_loaded",
+   "to": "    uint32_t page = gline / 9u;\n    if (teleprompt_line_cache_page_loaded",
+   "sym": "teleprompt_ui_action_scroll_sync_556688",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "    if (ui->content == 0 || ui->busy != 0u)\n        return 0;\n    teleprompt_line_view_on_page_loaded",
+   "to": "    if (ui->content == 0 || ui->busy == 0u)\n        return 0;\n    teleprompt_line_view_on_page_loaded",
+   "sym": "teleprompt_ui_action_page_data_5560d0",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "(uint32_t)(y / (int32_t)TELEPROMPT_LINE_HEIGHT)",
+   "to": "(uint32_t)(y / 27)",
+   "sym": "teleprompt_ui_action_scroll_sync_556688",
+   "nth": 0
+  }
+ ]
+}

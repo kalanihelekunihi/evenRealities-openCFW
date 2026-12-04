@@ -108,6 +108,11 @@ extern void teleprompt_line_cache_init(uint32_t total_pages, uint32_t total_line
 extern void teleprompt_line_cache_set_focus(uint32_t top_gline);  /* 2.2.7.14 0x592490 */
 extern void teleprompt_line_view_create(void);                  /* 2.2.7.14 0x5902b0 */
 extern void teleprompt_line_view_set_total(void);               /* 2.2.7.14 0x590454 */
+extern void teleprompt_line_view_on_page_loaded(uint32_t page);  /* 2.2.7.14 0x59068e */
+extern void teleprompt_line_view_refresh_highlight(void);       /* 2.2.7.14 0x5906d4 */
+extern uint8_t teleprompt_line_view_is_near(uint32_t gline);    /* 2.2.7.14 0x590708 */
+extern uint8_t teleprompt_line_cache_page_loaded(uint32_t page); /* 2.2.7.14 0x592428 */
+extern int32_t audio_uart_lv_obj_height_43fdda(void *obj);      /* lv_obj_get_height */
 extern int32_t audio_uart_lv_obj_y_44e498(void *obj);           /* lv_obj_get_scroll_y */
 extern const uint8_t *teleprompt_page_data_get(uint32_t page);  /* 0x58b83c, text at +10 */
 extern uint8_t semantic_page_in_ensure_window(uint32_t page);   /* 0x58b8f0 */
@@ -290,6 +295,7 @@ static const char m_content_null[] = "scroll container is NULL"; /* ROM 0x772f48
 static const char s_content_null[] = "[teleprompt.ui]scroll container is NULL"; /* ROM 0x74f334 */
 
 static const char fn_ai_sync[] = "teleprompt_ui_action_ai_sync"; /* ROM 0x766190 */
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char m_ai_sync[] = "Main page AI sync"; /* ROM 0x783f64 */
 static const char s_ai_sync[] = "[teleprompt.ui]Main page AI sync"; /* ROM 0x75b19c */
 static const char m_label_null[] = "label is NULL"; /* ROM 0x7897e0 */
@@ -298,8 +304,15 @@ static const char m_ai_mismatch[] =
     "ai sync payload mismatch: encoded(page=%d,line=%d) context(page=%d,line=%d)"; /* ROM 0x6f68c0 */
 static const char s_ai_mismatch[] =
     "[teleprompt.ui]ai sync payload mismatch: encoded(page=%d,line=%d) context(page=%d,line=%d)"; /* ROM 0x6e1b60 */
+#endif
 
 static const char fn_scroll_sync[] = "teleprompt_ui_action_scroll_sync"; /* ROM 0x75b1c0 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static const char m_no_lines[] = "total_lines is 0, skip scroll sync"; /* 2.2.7.14 ROM 0x762f20 */
+static const char s_no_lines[] = "[teleprompt.ui]total_lines is 0, skip scroll sync"; /* 2.2.7.14 ROM 0x7362dc */
+static const char m_bad_gline[] = "scroll sync target gline invalid: %u"; /* 2.2.7.14 ROM 0x7570e8 */
+static const char s_bad_gline[] = "[teleprompt.ui]scroll sync target gline invalid: %u"; /* 2.2.7.14 ROM 0x736310 */
+#else
 static const char m_no_pages[] = "total_pages is 0, skip scroll sync"; /* ROM 0x75b1e4 */
 static const char s_no_pages[] = "[teleprompt.ui]total_pages is 0, skip scroll sync"; /* ROM 0x72e8d4 */
 static const char m_bad_page[] = "scroll sync target page invalid: %u"; /* ROM 0x75b208 */
@@ -310,6 +323,7 @@ static const char m_outside_band[] =
     "scroll_sync: page %u outside 13-page ensure band, set_window(%u)"; /* ROM 0x706948 */
 static const char s_outside_band[] =
     "[teleprompt.ui]scroll_sync: page %u outside 13-page ensure band, set_window(%u)"; /* ROM 0x6f02b8 */
+#endif
 static const char m_sync_not_ready[] = "scroll sync target page not ready: %u, wait page data"; /* ROM 0x723f18 */
 static const char s_sync_not_ready[] =
     "[teleprompt.ui]scroll sync target page not ready: %u, wait page data"; /* ROM 0x6fda9c */
@@ -904,6 +918,14 @@ int32_t teleprompt_ui_action_page_data_5560d0(uint8_t state, uint32_t page)
     const g2_teleprompt_doc_t *doc = &g2_teleprompt_fsm_ctrl.doc;
     (void)state;
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 0x55b71c: the line view places the page's lines. */
+    (void)doc;
+    if (ui->content == 0 || ui->busy != 0u)
+        return 0;
+    teleprompt_line_view_on_page_loaded(page);
+    return 0;
+#else
     if (ui->content == 0 || ui->busy != 0u || ui->switching != 0u)
         return 0;
     if (page >= ui->window_first_page && page < ui->window_first_page + TELEPROMPT_WINDOW_PAGES &&
@@ -914,6 +936,7 @@ int32_t teleprompt_ui_action_page_data_5560d0(uint8_t state, uint32_t page)
     }
     teleprompt_ui_scroll_container_scroll_end_check_555200(1u);
     return 0;
+#endif
 }
 
 /* Stock 0x556134: move the file focus up by count rows (0xaa = bounce). */
@@ -1023,6 +1046,92 @@ int32_t teleprompt_ui_action_main_scroll_down_556428(uint8_t state, uint32_t y)
     return 0;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x55bac0 / 0x55bbb0 tail: clamp y to the scrollable range of the
+ * whole document, remember it, and scroll (animated when the line view
+ * already covers the target, otherwise jump and rebalance). */
+static void teleprompt_ui_sync_scroll_to(g2_teleprompt_ui_t *ui, uint32_t total_lines, uint32_t gline)
+{
+    int32_t height = audio_uart_lv_obj_height_43fdda(ui->content);
+    int32_t doc_height = (int32_t)(total_lines * TELEPROMPT_LINE_HEIGHT);
+    int32_t max_y = height < doc_height ? doc_height - height : 0;
+    int32_t y = (int32_t)(gline * TELEPROMPT_LINE_HEIGHT);
+    if (max_y < y)
+        y = max_y;
+    ui->last_scroll_y = y;
+    if (teleprompt_line_view_is_near((uint32_t)(y / (int32_t)TELEPROMPT_LINE_HEIGHT)) != 0u) {
+        audio_uart_lv_scroll_to_y_44ea04(ui->content, y, 1u);
+    } else {
+        audio_uart_lv_scroll_to_y_44ea04(ui->content, y, 0u);
+        teleprompt_line_view_rebalance();
+    }
+}
+
+/* 2.2.7.14 0x55bac0: AI read-along. The line view redraws the highlight;
+ * the text scrolls so the line before the synced one is on top. */
+int32_t teleprompt_ui_action_ai_sync_5564a8(uint8_t state, uint32_t gline)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    const g2_teleprompt_doc_t *doc = &g2_teleprompt_fsm_ctrl.doc;
+    (void)state;
+
+    if (ui->content == 0 || ui->line_box == 0) {
+        if (log_extended_on())
+            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, 0x529u, m_content_null);
+        if (log_compressed_on())
+            (void)compress_log_output(0x04000000u, s_content_null, s_content_null);
+        return -1;
+    }
+    if (doc->total_lines == 0u)
+        return 0;
+    teleprompt_line_view_refresh_highlight();
+    teleprompt_ui_sync_scroll_to(ui, doc->total_lines, gline != 0u ? gline - 1u : 0u);
+    return 0;
+}
+
+/* 2.2.7.14 0x55bbb0: phone scroll sync to a global line. A page the line
+ * cache does not hold yet is requested through the FSM jump. */
+int32_t teleprompt_ui_action_scroll_sync_556688(uint8_t state, uint32_t gline)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    const g2_teleprompt_doc_t *doc = &g2_teleprompt_fsm_ctrl.doc;
+    (void)state;
+
+    if (ui->content == 0 || ui->line_box == 0) {
+        if (log_extended_on())
+            audio_log_extended(1u, module_tag, source_file, fn_scroll_sync, 0x552u, m_content_null);
+        if (log_compressed_on())
+            (void)compress_log_output(0x04000000u, s_content_null, s_content_null);
+        return 0;
+    }
+    if (doc->total_lines == 0u) {
+        if (log_extended_on())
+            audio_log_extended(2u, module_tag, source_file, fn_scroll_sync, 0x556u, m_no_lines);
+        if (log_compressed_on())
+            (void)compress_log_output(0x08000000u, s_no_lines, s_no_lines);
+        return 0;
+    }
+    if (gline >= doc->total_lines) {
+        if (log_extended_on())
+            audio_log_extended(2u, module_tag, source_file, fn_scroll_sync, 0x55cu, m_bad_gline, gline);
+        if (log_compressed_on())
+            (void)compress_log_output(0x08400000u, s_bad_gline, s_bad_gline, gline);
+        return 0;
+    }
+    uint32_t page = gline / 10u;
+    if (teleprompt_line_cache_page_loaded(page) == 0u) {
+        if (log_extended_on())
+            audio_log_extended(2u, module_tag, source_file, fn_scroll_sync, 0x563u, m_sync_not_ready, page);
+        if (log_compressed_on())
+            (void)compress_log_output(0x08400000u, s_sync_not_ready, s_sync_not_ready, page);
+        teleprompt_fsm_jump_set_58c874(page);
+    } else {
+        teleprompt_fsm_jump_clear_58c882();
+    }
+    teleprompt_ui_sync_scroll_to(ui, doc->total_lines, gline);
+    return 0;
+}
+#else
 /* Stock 0x5564a8: AI read-along. Pages before the synced page are fully
  * selected, the synced page up to the synced character, later pages not at
  * all; then scroll to page*10+line. */
@@ -1154,6 +1263,7 @@ int32_t teleprompt_ui_action_scroll_sync_556688(uint8_t state, uint32_t packed)
     audio_uart_lv_scroll_to_y_44ea04(ui->content, y, animate);
     return 0;
 }
+#endif
 
 /* Stock 0x556964: title-bar pause icon (child 2) with the localized "pause"
  * text (child 3) to its right, created on first use. */
