@@ -155,7 +155,8 @@ extern void elog_hexdump_43dacc(const char *name, uint32_t width, const uint8_t 
 extern uint32_t osKernelGetTickCount(void);
 extern void fw_event_loop_push_delayed(void (*callback)(void), uint32_t argument, uint32_t delay_ms);
 extern uint32_t fw_event_loop_remove_delayed(void (*callback)(void));
-extern void _SetRingLinkState(uint8_t state, const char *reason);
+#include "../ble-ring/ble_ring_link_reason.h"
+extern void _SetRingLinkState(uint8_t state, g2_ring_link_reason_t reason);
 extern const char *_ringLinkStateName(uint8_t state);
 extern void ring_master_reconnect(const g2_master_msg_t *msg);
 extern void ring_master_scan_start(const g2_master_msg_t *msg);
@@ -233,7 +234,7 @@ void _masterConnect(uint8_t event)
         MASTER_LOG(3u, fn_connect, G2_FW_SINCE(2, 2, 7, 14, 0x203u, 0x1d6u), 0x0c000000u, "_masterConnect: already OPENING, return");
         return;
     }
-    _SetRingLinkState(RING_LINK_OPENING, "_masterConnect: AppConnOpen");
+    _SetRingLinkState(RING_LINK_OPENING, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN, "_masterConnect: AppConnOpen"));
     g2_ble_master_conn_t *conn = audio_ble_master_mode_slot;
     conn->addr_type = 1u;
     (void)audio_queue_copy_bytes(conn->addr, audio_ble_master_target_address, 6u);
@@ -259,7 +260,7 @@ void _masterConnect(uint8_t event)
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         ble_diag_connect_fail(2u, 7u, 0u, audio_ble_master_connect_wait, 0u);
 #endif
-        _SetRingLinkState(RING_LINK_IDLE, "_masterConnect: AppConnOpen failed");
+        _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN_FAIL, "_masterConnect: AppConnOpen failed"));
         return;
     }
     /* A 4 s guard cancels an OPEN that never completes. */
@@ -391,7 +392,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
 #endif
         APP_MasterClearRingConnectFailureNotifyAfterRetry();
         audio_ble_master_connect_wait = 0u;
-        _SetRingLinkState(RING_LINK_IDLE, "unpair-close");
+        _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_UNPAIR_CLOSE, "unpair-close"));
         return;
     }
     _masterMaybeNotifyRingConnectFailure(reason);
@@ -401,7 +402,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         audio_ble_master_connect_wait = 0u;
         central_emit_ring_link_event_004a153c(4u);
         audio_ble_master_publish_flag = 0u;
-        _SetRingLinkState(RING_LINK_IDLE, "local-disconnect-close");
+        _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_LOCAL_DISCONNECT_CLOSE, "local-disconnect-close"));
         return;
     }
     if (previous == RING_LINK_SWITCH_DISCONNECTING) {
@@ -410,7 +411,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         APP_MasterClearRingConnectFailureNotifyAfterRetry();
         audio_ble_master_connect_wait = 0u;
         audio_ble_master_publish_flag = 0u;
-        _SetRingLinkState(RING_LINK_IDLE, "switch-disconnect-close");
+        _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_SWITCH_DISCONNECT_CLOSE, "switch-disconnect-close"));
         return;
     }
     if (previous == RING_LINK_OPEN_CANCELLED)
@@ -423,7 +424,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
     central_emit_ring_link_event_004a153c(audio_ble_master_publish_flag != 0u ? 4u : 5u);
     audio_ble_master_publish_flag = 0u;
     _SetRingLinkState(RING_LINK_IDLE,
-                      previous == RING_LINK_OPEN_CANCELLED ? "cancel-close" : "abnormal-close");
+                      previous == RING_LINK_OPEN_CANCELLED ? RING_LINK_REASON(RING_LINK_REASON_CANCEL_CLOSE, "cancel-close") : RING_LINK_REASON(RING_LINK_REASON_ABNORMAL_CLOSE, "abnormal-close"));
     _masterConnectEventRetry(reason);
 }
 
@@ -503,7 +504,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
             break;
         audio_ble_master_connect_wait = 0u;
         audio_ble_master_open_connection = 0u;
-        _SetRingLinkState(RING_LINK_CONNECTED, "DM_CONN_OPEN_IND");
+        _SetRingLinkState(RING_LINK_CONNECTED, RING_LINK_REASON(RING_LINK_REASON_CONN_OPEN_IND, "DM_CONN_OPEN_IND"));
         (void)fw_event_loop_remove_delayed(EVT_CB(_masterConnectCancel));
         _bleMasterGetCB(msg);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -625,9 +626,9 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         uint16_t flags = msg->even.value;
         MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 0x3b2u, 0x315u), 0x0c400000u, "EVEN_MASTER_DISCONNECT_EVT event = %d", flags);
         if (flags & DISC_FLAG_UNPAIR)
-            _SetRingLinkState(RING_LINK_UNPAIRING, "EVEN_MASTER_DISCONNECT_EVT(UNPAIR)");
+            _SetRingLinkState(RING_LINK_UNPAIRING, RING_LINK_REASON(RING_LINK_REASON_EVT_UNPAIR, "EVEN_MASTER_DISCONNECT_EVT(UNPAIR)"));
         else if ((flags & DISC_FLAG_DISCONNECT) && (flags & DISC_FLAG_BY_LOCAL))
-            _SetRingLinkState(RING_LINK_LOCAL_DISCONNECTING, "EVEN_MASTER_DISCONNECT_EVT(BY_LOCAL)");
+            _SetRingLinkState(RING_LINK_LOCAL_DISCONNECTING, RING_LINK_REASON(RING_LINK_REASON_EVT_BY_LOCAL, "EVEN_MASTER_DISCONNECT_EVT(BY_LOCAL)"));
         else if (flags & DISC_FLAG_DISCONNECT)
             MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 0x3c1u, 0x324u), 0x0c000000u,
                        "EVEN_MASTER_DISCONNECT_EVT: peer/remote initiated, no state change");
@@ -642,7 +643,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         if (conn_id == 0u)
             break;
         MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 0x3d1u, 0x334u), 0x10400000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d", conn_id);
-        _SetRingLinkState(RING_LINK_OPEN_CANCELLED, "EVEN_MASTER_CONNECT_CANCEL_EVT");
+        _SetRingLinkState(RING_LINK_OPEN_CANCELLED, RING_LINK_REASON(RING_LINK_REASON_EVT_CONNECT_CANCEL, "EVEN_MASTER_CONNECT_CANCEL_EVT"));
         app_conn_close_4bb04a(conn_id);
         break;
 

@@ -26,7 +26,7 @@ extern void audio_ble_ring_policy_schedule_connect_timeout_49f4a8(void);
 extern void audio_ble_ring_policy_schedule_reconnect_timeout_49f552(void);
 extern void audio_ble_ring_policy_cancel_connect_timeout_49f5f8(void);
 extern void audio_ble_ring_policy_notify_success_49f646(void);
-extern void audio_ble_set_ring_link_state(uint8_t, const char *);
+#include "../ble-ring/ble_ring_link_reason.h"
 extern void audio_event_loop_remove_delayed(void (*)(void));
 extern void audio_event_loop_push_delayed(void (*)(void), uint32_t, uint32_t);
 extern uint32_t audio_log_flags(void);
@@ -50,8 +50,10 @@ static const char cancel[] = "[RingSwitch] non-owner cancel opening connId=%d";
 static const char cancel_short[] = "[ble.master][RingSwitch] non-owner cancel opening connId=%d";
 static const char disconnect[] = "[RingSwitch] non-owner silent disconnect local ring";
 static const char disconnect_short[] = "[ble.master][RingSwitch] non-owner silent disconnect local ring";
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 static const char disconnect_reason[] = "dominant_hand non-owner disconnect";
 static const char idle_reason[] = "dominant_hand non-owner idle";
+#endif
 static const uint8_t target_name_prefix[14] = {
     'E', 'V', 'E', 'N', ' ', 'R', '1', 0, 'r', 'i', 'n', 'g', 'M', 'a'
 };
@@ -140,10 +142,10 @@ void audio_ble_master_hand_changed_4a2948(uint32_t desired,
         audio_ble_master_disconnect_delayed(audio_ble_master_open_connection);
     } else if (audio_ble_master_context == 0 ||
                audio_ble_master_context[0x55u] == 0u) {
-        audio_ble_set_ring_link_state(0u, idle_reason);
+        audio_ble_set_ring_link_state(0u, RING_LINK_REASON(RING_LINK_REASON_DOMINANT_IDLE, idle_reason));
     } else {
         log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x64cu, 0x5a7u), disconnect, 0x0c000000u, disconnect_short);
-        audio_ble_set_ring_link_state(4u, disconnect_reason);
+        audio_ble_set_ring_link_state(4u, RING_LINK_REASON(RING_LINK_REASON_DOMINANT_DISCONNECT, disconnect_reason));
         audio_event_loop_push_delayed(audio_ble_master_connect_event, 0x102u, 0u);
     }
 }

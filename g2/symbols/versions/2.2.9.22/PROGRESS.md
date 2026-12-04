@@ -1174,3 +1174,17 @@ Still unwired before the sim (do not tag):
   11 handler-init, 12 dominant-disconnect, 13 dominant-idle, 14 unpair-cleanup-disc, 15 unpair-cleanup-idle,
   16 retarget-close. Stock 922 has 17 call sites of 0x4ad0a4; C has 5 callers of audio_ble_set_ring_link_state
   (the other sites are in unported 922 code: switch/unpair cleanup/dominant/retarget).
+
+### 2026-12-04 16:12 CST — S1 link-state reason codes (build bz)
+- New header ble/ble-ring/ble_ring_link_reason.h: reason enum (17 codes, ROM table 0x71eb9c) and
+  RING_LINK_REASON(code, text), which gives the code in 2.2.9.22 and the old string before it.
+- display_ble_ring_link_state.c (922): _ringLinkReasonName 0x4AD080 ("?" fallback, ROM 0x4ad300) and _SetRingLinkState
+  0x4AD0A4: stay log level 4 line 282 "stay %s reason=%s" (compact 0x10800000); change log level 3 line 312
+  "%u -> %u reason=%u" (compact 0x0cc00000); going to IDLE/OPENING, or CANCELLING with cancel intent 0, while
+  ble_storm_note_suppressed_4ad1c0() is set stores the state silently. Cell ble_master_cancel_intent_922 (RAM 0x200772f7)
+  added; its writers (CONNECT_CANCEL intent, cleared on close) come with the _masterProcMsg port, so it reads 0 for now.
+- Callers switched to codes, each matched to the stock call site's r1: _masterConnect open 0 / open fail 1 (922 has these
+  in _ringConnOpenCommon 0x4aeeea/0x4af12e and _masterConnect 0x4af2ce), CONN_OPEN_IND 2, close paths 3/4/5/6/7,
+  DISCONNECT_EVT unpair 8 / by-local 9, CONNECT_CANCEL 10, handler init 11, dominant hand 12/13, unpair cleanup 14/15.
+  Code 16 (retarget-close, 0x4b032c) has no C caller yet. Link checked: r1 values at the call sites, #282/#312, storm call.
+- Bar (bz): ident-bz SAME 22; sim bz DFU_SAME, HCI 924, adv 1, display 2, faults 0.

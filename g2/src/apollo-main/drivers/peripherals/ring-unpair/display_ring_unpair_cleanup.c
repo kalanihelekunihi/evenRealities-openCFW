@@ -27,7 +27,7 @@ extern uint8_t audio_uart_device_role_get(void); /* native 0x45a568 */
 extern void audio_ble_status_reply(uint8_t);
 extern uint8_t audio_ble_remove_pair(uint8_t,const uint8_t *); /* 0x47b59c */
 extern void audio_ble_master_security_clear_address(void); /* AppMasterSecClearAddr */
-extern void audio_ble_set_ring_link_state(uint8_t,const char *);
+#include "../../../ble/ble-ring/ble_ring_link_reason.h"
 extern void audio_ble_ota_connection_changed(uint8_t); /* native 0x4bb04a */
 extern const char *audio_ble_ring_link_state_name(uint8_t);
 extern uint32_t audio_log_level(void);
@@ -88,13 +88,13 @@ void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {
         return;
     }
     if(audio_ble_master_context==0 || audio_ble_master_context[0x55u]==0u) {
-        audio_ble_set_ring_link_state(0u,"ring unpair cleanup idle");
+        audio_ble_set_ring_link_state(0u,RING_LINK_REASON(RING_LINK_REASON_UNPAIR_CLEANUP_IDLE, "ring unpair cleanup idle"));
     } else {
         uint8_t connection=audio_ble_master_context[0x55u];
         LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x686u, 0x5d9u),0x0c400000u,
             "[RingUnpair] cleanup: silent disconnect connId=%d",
             "[ble.master][RingUnpair] cleanup: silent disconnect connId=%d",connection);
-        audio_ble_set_ring_link_state(4u,"ring unpair cleanup disconnect");
+        audio_ble_set_ring_link_state(4u,RING_LINK_REASON(RING_LINK_REASON_UNPAIR_CLEANUP_DISC, "ring unpair cleanup disconnect"));
         audio_ble_ota_connection_changed(connection);
     }
 }
