@@ -992,4 +992,23 @@ uint8_t app_connect_param_link_is_fast(void)
 {
     return audio_ble_link_fast_922;
 }
+
+/* 2.2.9.22 0x47c378 (caller: _otaAcceptedRxMark 0x44645a, keep-fast during an OTA transfer).
+ * 1 "deferred:in-progress" while an update has been on the air for less than 45 s; 2
+ * "deferred:reject-backoff" within 30 s of an explicit peer reject of a fast request (while the
+ * throttle is on); otherwise records fast as the newest request and queues it now (0 "queued"). */
+uint8_t conn_param_set_mode_a3_47c378(void)
+{
+    if (conn_update_in_progress != 0u &&
+        osKernelGetTickCount() - audio_ble_inflight_tick_922 < CONN_UPDATE_STUCK_MS + 1u)
+        return 1u;
+    if (audio_ble_fast_mode_throttle_enabled != 0u && audio_ble_fast_mode_last_reject_tick != 0u &&
+        audio_ble_failed_conn_mode_922 == MODE_FAST && audio_ble_explicit_reject_922 != 0u &&
+        osKernelGetTickCount() - audio_ble_fast_mode_last_reject_tick < 30000u)
+        return 2u;
+    app_connect_param_pending_mode_set(MODE_FAST);
+    (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+    audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_FAST, 0u);
+    return 0u;
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

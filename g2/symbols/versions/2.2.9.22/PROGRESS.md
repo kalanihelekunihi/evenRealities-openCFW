@@ -625,3 +625,26 @@ Still unwired (do not tag):
 2. APP_ConnectParamHandler 0x47c418.
 3. APP_ConnectParamSetSlowMode 0x47c2fc + 0x47c378, and their callers.
 4. The 0x47c362 getter caller 0x44642e.
+
+## 09:22 CST: stage 2d/2e: APP_ConnectParamHandler wired (ea17f8532) + 0x47c378 added, STILL PARTIAL
+
+APP_ConnectParamHandler 0x47c418 is under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`, with the old body under `#else`.
+- Cases: 0x27 open (slave -> _bleConnParaConnectEvt); 0x28 close; 0x29 -> _connUpdateFinishInd; 0x40 (logs 0x35f, 0x364); 0xb9 (log 0x36a -> _connectParamReq_impl).
+- 0x28 close, now slave only: remove the retry, in-progress=0, link_fast=0, APP_BleFastBudgetRelease(0).
+- The 0xa3/0xa4 EVEN_CONN_PARAMS_FAST/SLOW cases are gone in 922. Their 14 strings are now under `#if !G2_FW_AT_LEAST(2,2,9,22)`.
+- Stock still computes an appConnCb pointer that no case uses. Base 0x20072a40, **stride 0x44 in 2.2.9.22, not 0x30**; that matters for the _connectParamReq_impl port.
+conn_param_set_mode_a3_47c378 (0x47c378), checked in the object against stock, returns:
+- 1 while an update has been in flight for less than 45001 ticks;
+- 2 if the throttle is on, the reject tick is non-zero, the failed mode is fast, the explicit-reject flag is set, and less than 30000 ticks have passed since the reject;
+- otherwise pending_mode_set(0xa3), remove, push(0xa3, 0), and returns 0.
+Its only caller, _otaAcceptedRxMark 0x44645a (ota_service.c), is not ported yet.
+Not done: APP_ConnectParamSetSlowMode 0x47c2fc.
+- It needs the OTA-service predicate 0x4464e0 (ota_service.c: cells 0x200773ad and 0x200773b0, tick 0x20076b84, 15000 ms), which has no C yet.
+- It has 8 callers in 922: _exportFileParse, semantic_OtaCancelExport, _efsFileCmdParse x2, _efsExportFileParse x2, EFS_CancelExport, PB_RxBleConnectParams.
+- The getter caller 0x44642e is the same OTA function, _otaAcceptedRxMark.
+Build rc=0 for all four versions; ident2 20 DIFF for each stage.
+**Interim 922 behaviour is broken until _connectParamReq_impl 0x47ae4c is ported.** The old impl sends 0xa3/0xa4 messages that the 922 handler now ignores, and sets the in-progress cell itself. Do not sim or tag before it is ported.
+Still unwired (do not tag):
+1. _connectParamReq_impl 0x47ae4c.
+2. APP_ConnectParamSetSlowMode 0x47c2fc, plus the OTA predicate 0x4464e0 and the 8 callers.
+3. _otaAcceptedRxMark (callers of 0x47c362 and 0x47c378).
