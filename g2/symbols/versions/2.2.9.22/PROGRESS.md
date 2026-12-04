@@ -996,3 +996,14 @@ Still unwired before the sim (do not tag):
     - It does not call locale_language_index.
   - Unchanged apart from row stride or log line, so already covered in C: icon_create 0x466868 (stride only) and calc_scroll 0x464594 (line 1183 was already gated).
 - 13:26 CST: M5a verified on build `bd`. ident shows 22 DIFF, the same list. Sim `bd`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- M5b (2.2.9.22 gated, not called yet):
+  - menu_build_custom_frame_4678d4:
+    - The text width is the max over the raw row names, every child name and every translated option key, clamped to 142..205 and stored in 0x200769cc.
+    - row_w = (w+84) rounded up to even, stored in 0x200769c8. The root width is row_w+18, also stored in 0x20076a18.
+    - It creates the bordered frame 0x200769c4 (x=16 only on the slave, clip_corner 1).
+  - menu_build_custom_level_467b34(x): the viewport at (x, 0) in the frame (no clip_corner), then the content, the 4 array memsets and loading_anim_stop.
+    - Each row's icon is moved to x=14. The label shows the raw name at x = lead-10 (lead is 60 with an icon, 24 without) with width row_w-60-lead (at least 0).
+    - A row with children, or action 0xff4, gets an arrow image (new gated g2_img_dsc_922_79acbc, 24x24 L8, pixels from ROM 0x6d29d0) at row_w-34-w, centred vertically, opa 80, stored in 0x200733d0.
+    - Each row gets a slot. Then render_sub_states, layout, scroll, styles, and a log at line 3002 (level 4, mask 0x11800000).
+  - New cells: g2_menu_text_width_922 (0x200769cc), g2_menu_custom_frame_922 (0x200769c4).
+- 13:33 CST: M5b verified on build `be`. ident shows 22 DIFF, the same list. Sim `be`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
