@@ -1037,3 +1037,9 @@ Still unwired before the sim (do not tag):
   - Then render and apply_pending.
 - 14:02 CST: M6a verified on build `bi`. ident shows 22 DIFF, the same list. Sim `bi`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed (menu_page.c only).
 - Correction (fix in M6b): 0x2007738a is the menu's existing anim-in-progress flag (C g2_menu_anim_in_progress). menu_focus_change_anim_start 0x464956 sets it, and key_event_send tests it in the same place 8.4 tested 0x20075c51. The separate g2_menu_sliding_922 cell from M5c/M5d is therefore wrong. It is unused so far, and M6b replaces it.
+- M6b (build `bj`, 14:07 CST; ident 22 DIFF, same list; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0):
+  - menu_page.c: removed the g2_menu_sliding_922 duplicate. slide_level/done_cb now write g2_menu_anim_in_progress (0x2007738a).
+  - menu_page_navigation.c, menu_jump_to_item_instant (922 0x4663c4): log lines 1911/1916/1924/1950/1961. Bound is index<0 || index>=count (8.4 rejected only index>count).
+  - menu_page_navigation.c, menu_inject_event_absolute (922 0x465eb0): log lines 1772/1778/1784/1790/1814. New tail after the scroll anim starts: if view_flag && view_mode==0, return_row(0x20076a00) = cur. Early returns skip it.
+  - menu_page_ui.c, menu_key_event_send (922 0x466e58): when the open sub-state is loading, keys 0x44/0x45/0x46/0x0a are dropped (log line 2339, level 4, mask 0x10400000) and return 0. Down/up/unknown keys return 0 (8.4 left r0 undefined). Verified in `bj` and committed with M6c, because menu_page_ui.c already held the M6c draft.
+  - Note: 0x467350 is the key callback (menu_key_handler_463204 analog), not part of reflash. Its logic is unchanged from 8.4: master-only, keys 44/45/0a/48.

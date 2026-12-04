@@ -467,24 +467,30 @@ void menu_inject_event_461620(uint8_t event)
     }
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t g2_menu_view_flag_922;      /* RAM 0x20077391 */
+extern uint32_t g2_menu_view_mode_922;     /* RAM 0x20076a04 */
+extern uint32_t g2_menu_custom_pending_922; /* RAM 0x20076a00: return row */
+#endif
+
 /* Animated jump to an absolute row (phone/ring "jump to index"). */
 void menu_inject_event_absolute_462594(int32_t index)
 {
     if (g2_menu_focus_anim_obj == NULL) {
-        MENU_LOG(2u, absolute_fn, 0x447u, 0x8000000u, not_init, not_init_s);
+        MENU_LOG(2u, absolute_fn, G2_FW_SINCE(2, 2, 9, 22, 0x6ecu, 0x447u), 0x8000000u, not_init, not_init_s);
         return;
     }
     if (g2_menu_anim_in_progress != 0u) {
-        MENU_LOG(4u, absolute_fn, 0x44du, 0x10000000u, abs_busy, abs_busy_s);
+        MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 2, 9, 22, 0x6f2u, 0x44du), 0x10000000u, abs_busy, abs_busy_s);
         return;
     }
     if (index < 0 || index >= g2_menu_item_count) {
-        MENU_LOG(2u, absolute_fn, 0x453u, 0x8800000u, abs_invalid, abs_invalid_s, index,
+        MENU_LOG(2u, absolute_fn, G2_FW_SINCE(2, 2, 9, 22, 0x6f8u, 0x453u), 0x8800000u, abs_invalid, abs_invalid_s, index,
                  g2_menu_item_count - 1);
         return;
     }
     if (index == g2_menu_current_index) {
-        MENU_LOG(4u, absolute_fn, 0x459u, 0x10800000u, abs_same, abs_same_s, index,
+        MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 2, 9, 22, 0x6feu, 0x459u), 0x10800000u, abs_same, abs_same_s, index,
                  MENU_ITEM_TR(index));
         return;
     }
@@ -494,9 +500,14 @@ void menu_inject_event_absolute_462594(int32_t index)
     menu_scroll_window_for(index);
     g2_menu_anim_in_progress = 1u;
     const int32_t target = menu_calculate_scroll_position_for_item_460d6c(index);
-    MENU_LOG(4u, absolute_fn, 0x471u, 0x11800000u, abs_jump, abs_jump_s, old, MENU_ITEM_TR(old),
+    MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 2, 9, 22, 0x716u, 0x471u), 0x11800000u, abs_jump, abs_jump_s, old, MENU_ITEM_TR(old),
              index, MENU_ITEM_TR(index), g2_menu_scroll_offset, target);
     menu_scroll_anim_start_460fc6(g2_menu_list_obj, target, 200);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x466196: on the custom top level, remember the row to come back to. */
+    if (g2_menu_view_flag_922 != 0u && g2_menu_view_mode_922 == 0u)
+        g2_menu_custom_pending_922 = (uint32_t)g2_menu_current_index;
+#endif
 }
 
 /* Returns the row whose localized text equals the localized item_name, or -1. */
@@ -526,15 +537,16 @@ int32_t menu_find_item_by_name_4628c4(const char *item_name)
 void menu_jump_to_item_instant_462a7c(int32_t index)
 {
     if (g2_menu_focus_anim_obj == NULL) {
-        MENU_LOG(2u, jump_fn, 0x4ccu, 0x8000000u, not_init, not_init_s);
+        MENU_LOG(2u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x777u, 0x4ccu), 0x8000000u, not_init, not_init_s);
         return;
     }
-    if (g2_menu_item_count < index) {
-        MENU_LOG(1u, jump_fn, 0x4d1u, 0x4400000u, jump_invalid, jump_invalid_s, index);
+    /* 2.2.9.22 0x466416: the bound became index < 0 || index >= count. */
+    if (G2_FW_SINCE(2, 2, 9, 22, index < 0 || index >= g2_menu_item_count, g2_menu_item_count < index)) {
+        MENU_LOG(1u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x77cu, 0x4d1u), 0x4400000u, jump_invalid, jump_invalid_s, index);
         return;
     }
     if (index == g2_menu_current_index) {
-        MENU_LOG(4u, jump_fn, 0x4d9u, 0x10800000u, jump_same, jump_same_s, MENU_ITEM_TR(index), index);
+        MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x784u, 0x4d9u), 0x10800000u, jump_same, jump_same_s, MENU_ITEM_TR(index), index);
         menu_update_item_styles_462db6();
         menu_item_styles_hook_462db4();
         return;
@@ -544,12 +556,12 @@ void menu_jump_to_item_instant_462a7c(int32_t index)
     g2_menu_current_index = index;
     menu_scroll_window_for(index);
     const int32_t target = menu_calculate_scroll_position_for_item_460d6c(index);
-    MENU_LOG(4u, jump_fn, 0x4f3u, 0x11800000u, jump_msg, jump_msg_s, old, MENU_ITEM_TR(old), index,
+    MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x79eu, 0x4f3u), 0x11800000u, jump_msg, jump_msg_s, old, MENU_ITEM_TR(old), index,
              MENU_ITEM_TR(index), g2_menu_scroll_offset, target);
     audio_uart_lv_scroll_to_y_44ea04(g2_menu_list_obj, target, 0u);
     menu_update_item_styles_462db6();
     menu_item_styles_hook_462db4();
-    MENU_LOG(4u, jump_fn, 0x4feu, 0x10800000u, jump_done, jump_done_s,
+    MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7a9u, 0x4feu), 0x10800000u, jump_done, jump_done_s,
              MENU_ITEM_TR(g2_menu_current_index), g2_menu_current_index);
 }
 

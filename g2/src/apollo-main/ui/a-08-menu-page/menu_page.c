@@ -1716,7 +1716,7 @@ extern void audio_uart_page_43f66c(void *obj);           /* lv_obj_update_layout
 extern void menu_build_custom_level_467b34(int32_t x);
 
 void *g2_menu_slide_old_list_922;  /* RAM 0x20076a0c: outgoing viewport, deleted when the slide ends */
-uint8_t g2_menu_sliding_922;       /* RAM 0x2007738a */
+/* 0x2007738a is g2_menu_anim_in_progress (shared with the focus-change animation). */
 int32_t g2_menu_submenu_index_922; /* RAM 0x20076a08: top-level row of the open sub-menu */
 
 static const char fn_enter_submenu[] = "menu_enter_submenu"; /* 2.2.9.22 ROM 0x7aa844 */
@@ -1735,7 +1735,7 @@ void menu_slide_done_cb_467f8c(void *anim)
         lv_obj_delete(g2_menu_slide_old_list_922);
         g2_menu_slide_old_list_922 = NULL;
     }
-    g2_menu_sliding_922 = 0u;
+    g2_menu_anim_in_progress = 0u;
     menu_process_pending_fifo_4639bc();
 }
 
@@ -1756,7 +1756,7 @@ void menu_slide_level_467fb4(uint8_t forward)
     new_list = g2_menu_list_obj;
     audio_uart_page_43f66c(g2_menu_focus_anim_obj);
     g2_menu_slide_old_list_922 = old_list;
-    g2_menu_sliding_922 = 1u;
+    g2_menu_anim_in_progress = 1u;
     if (old_list != NULL) {
         audio_uart_lv_anim_init_4503d6(&anim_out);
         anim_out.var = old_list;
@@ -1879,7 +1879,7 @@ void menu_refresh_custom_468d8c(void)
     g2_menu_view_flag_922 = 1u;
     if (rebuild == 0u)
         return;
-    g2_menu_sliding_922 = 0u;
+    g2_menu_anim_in_progress = 0u;
     menu_loading_anim_stop_4669a0();
     audio_uart_page_44d878(g2_menu_focus_anim_obj);
     g2_menu_slide_old_list_922 = NULL;
