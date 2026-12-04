@@ -1148,3 +1148,13 @@ Still unwired before the sim (do not tag):
   failed, latched"), 0x43d45c (sync worker step), 0x43d534; compressed_log_output 0x43cff4/0x43d090 changes (kick after
   write). Its own stage (L1) before the storm emitters.
 - Bar (bx): ident-bx SAME 22; sim bx DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+### 2026-12-04 16:05 CST — R5c link-ready line moves (build by)
+- APP_MasterPublishRingLinkReady (C audio_uart_ring_publish_link_ready_4a271e): ndiff vs 922 0x4b2dae shows only line
+  moves 0x5c3->3349, 0x5c7->3353, 0x5d6->3375 and one inserted `bl 0x4ad4d0` (post EVEN_MASTER 0xc5) after
+  0x4b12a0(3). Lines gated and found in the link (0x48e632/0x48e698/0x48e702).
+- The 0xc5 post is NOT wired yet: its handler is _ringStallArmOnBleTask 0x4ad4f8 (lines 657/681, needs link-state
+  names 0x4ad038, stall timer 0x20075f14 event 0xc4 -> check 0x4adf28, cells 0x2007652c/0x20077308/0x20077309/
+  0x20076530/0x20076534, thresh 45000 ms, check 10000 ms). Posting it to the 8.4-based _masterProcMsg would be
+  half-wired, so it lands with the stall-watchdog stage (W1).
+- Bar (by): ident-by SAME 22; sim by DFU_SAME, HCI 924, adv 1, display 2, faults 0.
