@@ -716,3 +716,8 @@ Still unwired before the sim (do not tag):
 - display_ble_connect_request.c: the three log_skip lines are now nested `G2_FW_SINCE(2, 2, 9, 22, 504u/509u/514u, <old>)`. The 922 object has #0x1f8/#0x1fd/#0x202. Build rc=0 on all four versions; ident 22 DIFF (unchanged).
 - difft cp1 200-case batch (HRT_STOCK_HI fix): op0 and op1 are EQUIVALENT 200/200; op2..op7 are still running.
 - Still unwired: OTA predicate 0x4464e0, APP_ConnectParamSetSlowMode 0x47c2fc and its 8 callers, _otaAcceptedRxMark (calls 0x47c362/0x47c378). No sim run yet, no tag.
+
+## 09:58 CST: notes for the OTA-service pieces (not started in C)
+
+- 0x4464e0 (in new body 0x44639c..0x44657e, next to _otaAcceptedRxMark) returns 1 iff byte[0x200773ad]==0 && byte[0x200773b0]!=0 && (tick 0x442880() - word[0x20076b84]) < 15000. The same three cells appear in the pool of 8.4 FUN_004448f4 (now 0x44657e, "changed 0.803, Unverified"), so the C names for them should come from ota_service_flash.c (native 0x4448f4..).
+- APP_ConnectParamSetSlowMode 0x47c2fc..0x47c362 is listed in new_functions.tsv:10. No C exists yet. Its 8 callers are in ota_service_file_parse.c / ota_service_export.c and PB_RxBleConnectParams.
