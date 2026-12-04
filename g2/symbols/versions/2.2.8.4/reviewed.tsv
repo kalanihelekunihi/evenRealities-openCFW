@@ -113,3 +113,35 @@ new_address	name	verdict
 0x004D5E6C	_Scanf	relocation-only: true 2.2.8.4 address of old 0x4d5e48 (functions.tsv paired 0x4d5e80); bdiffat 2594 bytes, the one residual word at 0x4d6878 is a PC-relative offset to "scanf_s: bad floating-po..." (0x759208 -> 0x759ff0)
 0x004D5E80	_Scanf	mis-paired row: real counterpart of old 0x4d5e48 is 0x4d5e6c (relocation-only, see that row)
 0x004A020C	FUN_004a020c	not code: old 0x4a020c..0x4a0227 and new 0x4a020c..0x4a024b are the literal pool of the preceding function (RAM pointers and data words); the next real function moved 0x4a0228 -> 0x4a024c
+0x0046A0F0	FUN_0046a0d4	removed row: moved, not removed. Code old 0x46a0d4..0x46a11f equals new 0x46a0f0.. after normalisation (same log line 0x19f); the rest of the 284-byte row is its literal pool
+0x006000AC	nema_interpolate_rect_colors	removed row: moved unchanged 0x600074 -> 0x6000ac (+0x38 in the RAM-code block); bdiffat 142 bytes relocation-only
+0x00600180	segger_rtt_iar_write	removed row: moved unchanged 0x600148 -> 0x600180 (+0x38 in the RAM-code block); bdiffat 16 bytes relocation-only
+0x00600190	ring_task_msg_send_cb	removed row: moved unchanged 0x600158 -> 0x600190 (+0x38 in the RAM-code block); bdiffat 16 bytes relocation-only
+0x00600260	PendSV_Handler	removed row: moved unchanged 0x600228 -> 0x600260 (+0x38 in the RAM-code block); bdiffat 88 bytes relocation-only
+0x006002B8	SVC_Handler	removed row: moved unchanged 0x600280 -> 0x6002b8 (+0x38 in the RAM-code block); bdiffat 18 bytes relocation-only
+0x006002D4	display_frame_transfer	removed row: moved unchanged 0x60029c -> 0x6002d4 (+0x38 in the RAM-code block); bdiffat 218 bytes relocation-only
+0x006003D0	lv_ambiq_gradient_create	removed row: moved unchanged 0x600398 -> 0x6003d0 (+0x38 in the RAM-code block); bdiffat 1416 bytes relocation-only
+0x00600958	lv_ambiq_dashline_create	removed row: moved unchanged 0x600920 -> 0x600958 (+0x38 in the RAM-code block); bdiffat 138 bytes relocation-only
+0x004771E4	FUN_004771e4	removed row: not code, old 0x4771e4..0x47729c is a literal pool (pointer/constant words); its function moved with it
+0x0048020C	FUN_0048020c	removed row: not code, old 0x48020c..0x480268 is a literal pool (pointer/constant words); its function moved with it
+0x00494340	FUN_00494340	removed row: not code, old 0x494340..0x494404 is a literal pool (pointer/constant words); its function moved with it
+0x004EBFFC	FUN_004ebffc	removed row: not code, old 0x4ebffc..0x4ec060 is a literal pool (pointer/constant words); its function moved with it
+0x004F90F0	FUN_004f90f0	removed row: not code, old 0x4f90f0..0x4f9120 is a literal pool (pointer/constant words); its function moved with it
+0x0050F89C	FUN_0050f89c	removed row: not code, old 0x50f89c..0x50f8bc is a literal pool (pointer/constant words); its function moved with it
+0x00583056	FUN_00583056	removed row: not code, old 0x583056..0x58314c is a literal pool (pointer/constant words); its function moved with it
+0x005C0046	FUN_005c0046	removed row: not code, old 0x5c0046..0x5c005a is a literal pool (pointer/constant words); its function moved with it
+0x00457D04		removed unnamed row 0x457d04 (96 bytes): literal pool, every word is a pointer/constant (tracker cannot match unnamed rows by name)
+0x00504388		removed unnamed row 0x504388 (72 bytes): literal pool, every word is a pointer/constant (tracker cannot match unnamed rows by name)
+0x00535628		removed unnamed row 0x535628 (28 bytes): literal pool, every word is a pointer/constant (tracker cannot match unnamed rows by name)
+0x00543718		removed unnamed row 0x543718 (52 bytes): literal pool, every word is a pointer/constant (tracker cannot match unnamed rows by name)
+0x005D002A		added span 0x5d002a (270 bytes): literal pool / data of the neighbouring function, not code
+0x0059010A		added span 0x59010a (122 bytes): literal pool / data of the neighbouring function, not code
+0x005C0046		added span 0x5c0046 (56 bytes): literal pool / data of the neighbouring function, not code
+0x004AF8A0		added span 0x4af8a0 (44 bytes): literal pool / data of the neighbouring function, not code
+0x0055F20E		added span 0x55f20e (42 bytes): literal pool / data of the neighbouring function, not code
+0x00583156		added span 0x583156 (26 bytes): literal pool / data of the neighbouring function, not code
+0x005EFDFC		added span 0x5efdfc (20 bytes): literal pool / data of the neighbouring function, not code
+0x004F9114		added span 0x4f9114 (14 bytes): literal pool / data of the neighbouring function, not code
+0x004F9130		added span 0x4f9130 (14 bytes): literal pool / data of the neighbouring function, not code
+0x004EFDFC		added span 0x4efdfc (6 bytes): literal pool / data of the neighbouring function, not code
+0x00460428	lv_i18n_get_singular_id	const only: message-id count 157 -> 165 (eight new ids, e.g. ID_TELEPROMPT_SWITCHING_MODE, ID_NAVIGATE_FAIL_LOCATION_TOO_CLOSE); lv_i18n is generated and has no C in this tree, so nothing to port (listed as untestable)

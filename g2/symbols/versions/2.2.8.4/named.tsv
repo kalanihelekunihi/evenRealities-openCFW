@@ -10,3 +10,4 @@ address	end	name	module	confidence	evidence
 0x005BECC8	0x005BEDA4	FUN_005bec90		Inferred	2.2.8.4 moved unchanged from 0x5bec90 (220 bytes); tsv new size was short, the tail showed up as an added span; only BL displacements and pool words differ (bdiffat)
 0x004A7FA8	0x004A80BC	DRV_IMUStopRawDataCollection	g2-imu-icm45608	Inferred	2.2.8.4 moved unchanged from 0x4a7f84 (276 bytes); tsv new size was short, the tail showed up as an added span; only BL displacements and pool words differ (bdiffat)
 0x004D5E6C	0x004D688E	_Scanf	iar-dlib	Inferred	2.2.8.4 moved unchanged from 0x4d5e48 (2594 bytes, +0x24); only BL displacements, pool words and one PC-relative string offset differ
+0x0046039E	0x004603A2	ko_plural_fn	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Inferred	2.2.8.4 added with the Korean language pack: movs r0,#5; bx lr (LV_I18N_PLURAL_TYPE_OTHER), after ja/zh_cn/zh_hk_plural_fn 0x460392/0x460396/0x46039a; lv_i18n has no C in this tree

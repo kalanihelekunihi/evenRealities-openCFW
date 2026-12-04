@@ -35,3 +35,19 @@ equivalent (or not code), `const_derived.tsv` immediates that follow from a layo
 Cross-cutting: stock was built from a renamed workspace. Every source path string (358 of them,
 `__FILE__` and elog file arguments) changed from `D:\01_workspace\s200_ap510b_iar_git\...` to
 `D:\01_workspace\s200_ap510b_iar\...`, which accounts for most `changed` rows by itself.
+
+## What 2.2.8.4 changes (ported behind `G2_FW_AT_LEAST(2, 2, 8, 4)`)
+
+- Workspace rename: `G2_STOCK_ROOT` (g2_fw_version.h) plus build-level rewriting in
+  tools/build/sources.py. Exception: g2c_nema_vg_path.c (off limits) still spells `_iar_git` in
+  one lv_log_add path (line 11354), so that one string differs from stock.
+- Korean, the ninth UI language (index 8, code "ko"): general_configure.c, kvdb LANGUAGE_COUNT,
+  display_language_index, general_configure_language_code_get, the SetLanguage CLI table.
+- Log line numbers +2 in display_thread.c (ui_display_thread_handler), display_slave_send.c,
+  service_prepare0.c and general_configure.c.
+- get_version: 8-byte version buffer ("2.2.8.4").
+- Everything else in `changed` is relocation-only (reviewed.tsv). Many rows were mis-paired or
+  under-sized by functions.tsv (row starts inside a BL, or a tail became an "added" span); the
+  true ranges are in named.tsv.
+- Not ported (no C in this tree): lv_i18n (message-id count 157 -> 165, ko_plural_fn 0x46039e and
+  the new translation tables are generated data).

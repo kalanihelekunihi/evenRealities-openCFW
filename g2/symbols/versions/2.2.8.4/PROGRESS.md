@@ -58,3 +58,16 @@ Tracker: `python3 build/vdiff/2.2.8.4/track3.py [-v]` (guard `G2_FW_AT_LEAST(2,2
 - Build links; ident2 clean (only the g2c working-copy DIFF).
 - Tracker: changed-done 116/116, const-done 10, const-noC 1 (lv_i18n 157->165); removed-noC 20,
   removed-todo 1; added 7/18 covered (11 left, 618 bytes).
+
+## 03:22 CST
+- Removed rows: the 0x600074.. RAM-code block moved +0x38 unchanged (8 functions, bdiffat clean);
+  FUN_0046a0d4 moved to 0x46a0f0 unchanged; the rest are literal pools. Added spans: 10 literal
+  pools, ko_plural_fn 0x46039e (named; lv_i18n has no C here), the rest are tails of mis-paired rows.
+- Tracker: changed-done 116/116, const-done 10, const-noC 1 (lv_i18n_get_singular_id, untestable:
+  no C), removed-handled 17, removed-noC 4 (unnamed pools, listed in reviewed.tsv); added 18/18.
+- Sim v2284b (all source changes): DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- ident2 (03:15, after the last source edit): 2.2.6.10 and 2.2.7.14 objects identical (only the g2c
+  working-copy DIFF).
+- Untestable/not ported: lv_i18n tables (no C); lwrb-init log line in ui_display_thread_startup
+  (const_derived.tsv); g2c_nema_vg_path.c keeps the `_git` path (file off limits).
+- Bar met -> tag v2.2.8.4.
