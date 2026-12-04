@@ -221,3 +221,14 @@ added covered 37 of 233 uncovered 196 bytes 108614
   (disc-fail report, 7 args), "[DISC] fail norm/raw" logs (0x30d, 0x35b) and a reworked
   config-complete branch; print char/desc info; PairCmpl/Init/Register/ReadDatabaseHash.
 - Build 05:31; ident2 unchanged. Sim v22922o: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## 05:41 app_disc print/ReadDatabaseHash (2.2.9.22)
+- appDiscPrintCharInfo/appDiscPrintDescInfo: every log line +1 (11 sites, PL() macro), nothing
+  else changed (ndiff 0x53790e..0x537f22 vs 0x548cb6..0x5492ca).
+- AppDiscReadDatabaseHash: line 0x46a -> 0x4f3 and the level-1 compact WARN (0x54a3e2); tail
+  unchanged. PairCmpl/Init/Register: no change beyond codegen.
+- Note: 2.2.9.22 carries both _iar and _iar_git path literals for app_disc.c / smp_db.c; the
+  922 path audit (G2_STOCK_ROOT per site) is still open.
+- Build 05:37; ident2 unchanged. Sim v22922p: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Next: compact-WARN sites outside app_disc (88 functions, 127 calls; list in
+  build/ws-app-20261122/v22922/tp/warn_sites.tsv, per-function check with v22922/fdn.py).

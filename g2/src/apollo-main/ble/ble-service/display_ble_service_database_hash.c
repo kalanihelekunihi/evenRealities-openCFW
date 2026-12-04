@@ -8,13 +8,23 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern void audio_ble_wsf_trace(const char *,const char *,...);
 extern void audio_ble_attc_read_by_type_56c4ee(uint8_t,uint16_t,uint16_t,uint8_t,
                                                   const uint8_t *,uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t compress_log_rate_allow_43d760(void);
+extern uint32_t compress_log_output(uint32_t,const char *,const char *,...);
+#endif
 static void database_hash_log(uint8_t level,uint8_t connection) {
     static const char module[]="APP";
     static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_disc.c";
     static const char name[]="AppDiscReadDatabaseHash";
     static const char message[]="Invalid connId in AppDiscReadDatabaseHash: %d";
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(level,module,source,name,0x46au,message,connection);
+        audio_log_extended(level,module,source,name,G2_FW_SINCE(2, 2, 9, 22, 0x4f3u, 0x46au),message,connection);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x54a3e2: level-1 arm adds a rate-limited compact record (message as both strings). */
+    if(level==1u && ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u) &&
+       compress_log_rate_allow_43d760()!=0u)
+        (void)compress_log_output(0x04400000u,message,message,connection);
+#endif
 }
 void audio_ble_service_discovery_followup_5336e0(uint8_t connection) {
     static const char warn[]="WARN",error[]="ERR",info[]="INFO",app[]="APP",hci[]="HCI";
