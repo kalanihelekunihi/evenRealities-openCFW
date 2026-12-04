@@ -20,6 +20,14 @@ static const char ccb_name[]="smpCcbByConnId", cancel_name[]="SmpScGetCancelMsgW
 static const char cancel_msg[]="SmpScGetCancelMsgWithReattempt: %d";
 static const char fail_msg[]="SmpDbPairingFailed: connId: %d";
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22: the level-1 trace arm also emits a rate-limited compact record (message as both
+ * strings, header 0x04000000 | nargs << 22). */
+extern uint8_t compress_log_rate_allow_43d760(void);
+extern uint32_t compress_log_output(uint32_t,const char *,const char *,...);
+#define SMP_COMPACT_OK(level) ((level)==1u && ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u) && \
+                               compress_log_rate_allow_43d760()!=0u)
+#endif
 static uint32_t cmp(const char *a,const char *b,uint32_t n) {
     return (uint32_t)audio_ble_hci_vendor_compare_44b610(a,b,n);
 }
@@ -34,6 +42,9 @@ static void diagnostic(uint8_t severity,const char *path,const char *name,
     if(level!=0u) {
         if(audio_log_flags()&2u)
             audio_log_extended(level,smp,path,name,line,msg,value);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if(SMP_COMPACT_OK(level))(void)compress_log_output(0x04400000u,msg,msg,value);
+#endif
     } else {
         /* Native disabled-policy branch tests SMP versus HCI before WsfTrace. */
         if(audio_ble_trace_level_cell==0u || cmp(smp,hci,3u)!=0u)

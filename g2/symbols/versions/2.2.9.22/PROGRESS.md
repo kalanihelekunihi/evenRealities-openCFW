@@ -232,3 +232,15 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - Build 05:37; ident2 unchanged. Sim v22922p: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Next: compact-WARN sites outside app_disc (88 functions, 127 calls; list in
   build/ws-app-20261122/v22922/tp/warn_sites.tsv, per-function check with v22922/fdn.py).
+
+## 05:47 compact WARN: SMP db + ATT/ATTS CSF (2.2.9.22)
+- New include/g2_trace_compact.h: G2_TRACE_COMPACT_L1(fmt, args...) = level-1 arm compact record
+  (header 0x04000000 | nargs << 22, rate limiter 0x43d760); no-op before 2.2.9.22.
+- Applied, each function checked with v22922/fdn.py (only COMPACT inserts, no line changes):
+  smp_db (smpDbAddDevice, smpDbGetRecord x2, SmpDbGetPairingDisabledTime, Set/GetFailureCount,
+  SmpDbMaxAttemptReached, SmpDbPairingFailed), SmpScGetCancelMsgWithReattempt, attCcbByConnId,
+  attsCcbByConnId x2, attsCsfIsClientChangeAware, attsCsfSetHashUpdateStatus x2,
+  attsCsfActClientState x4, AttsCsfSetClientChangeAwareState (reachable arm), AttsCsfConnOpen,
+  AttsCsfWriteFeatures x2, AttsCsfGetFeatures, AttsCsfGetClientChangeAwareState.
+  Object check: rate-limiter calls and headers per file match the stock arg counts.
+- Build 05:44; ident2 unchanged. Sim v22922q: DFU_SAME, HCI 924, adv 1, display 2, faults 0.

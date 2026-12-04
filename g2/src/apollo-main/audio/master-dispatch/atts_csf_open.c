@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint8_t audio_ble_connection_state_table[];
 extern void *audio_queue_copy_bytes(void *, const void *, uint32_t);
@@ -58,8 +59,10 @@ void audio_ble_slave_apply_flags_52d370(uint32_t connection, uint32_t flag,
             audio_log_extended(2u, att_label, path, function_name, 0x137u,
                                invalid, connection);
         }
-    } else if ((audio_log_flags() & 2u) != 0u) {
-        audio_log_extended(1u, att_label, path, function_name, 0x137u,
-                           invalid, connection);
+    } else {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(1u, att_label, path, function_name, 0x137u,
+                               invalid, connection);
+        G2_TRACE_COMPACT_L1(invalid, connection);
     }
 }

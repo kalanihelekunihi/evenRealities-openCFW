@@ -2,6 +2,7 @@
  * Diagnostic strings are authenticated native literals; the level cell is
  * live product RAM 0x2007502f. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern volatile uint8_t audio_ble_trace_level_cell;
 extern int32_t audio_ble_hci_vendor_compare_44b610(const void *,const void *,uint32_t); /* 0x44b610 bounded strncmp */
@@ -51,6 +52,9 @@ static void assert_path(const char *path,const char *name,
      * emitted by the native Cordio assertion macro. */
     if(audio_ble_trace_level_cell!=0u && cmp(warn_text,err_text,3u)==0u) {
         log_at(1u,path,name,line,message,mode,connection,registration);
+        if(mode==0u)G2_TRACE_COMPACT_L1(message,0u);
+        else if(mode==1u)G2_TRACE_COMPACT_L1(message,0u,registration);
+        else G2_TRACE_COMPACT_L1(message,connection);
         return;
     }
     if(audio_ble_trace_level_cell!=0u && cmp(warn_text,warn_text,4u)==0u) {

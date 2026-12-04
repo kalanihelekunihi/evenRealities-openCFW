@@ -1,5 +1,6 @@
 /* Apollo Cordio AttsCsfSetClientChangeAwareState 0x52d090. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern volatile uint8_t audio_ble_csf_state_20073e04[];
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
@@ -51,8 +52,10 @@ void audio_ble_dm_service_state_reset_52d090(uint8_t connection,uint8_t state)
             audio_log_extended(2u,att_label,source_path,function_name,
                                0x123u,changed,connection,state);
         }
-    } else if (audio_log_flags()&2u) {
-        audio_log_extended(1u,att_label,source_path,function_name,
-                           0x123u,changed,connection,state);
+    } else {
+        if (audio_log_flags()&2u)
+            audio_log_extended(1u,att_label,source_path,function_name,
+                               0x123u,changed,connection,state);
+        G2_TRACE_COMPACT_L1(changed,connection,state);
     }
 }

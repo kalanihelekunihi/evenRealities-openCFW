@@ -13,6 +13,14 @@ static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources
 static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 static uint32_t rd32(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}
 static void wr32(uint8_t *p,uint32_t v){p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8);p[2]=(uint8_t)(v>>16);p[3]=(uint8_t)(v>>24);}
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22: the level-1 trace arm also emits a rate-limited compact record (message as both
+ * strings, header 0x04000000 | nargs << 22). */
+extern uint8_t compress_log_rate_allow_43d760(void);
+extern uint32_t compress_log_output(uint32_t,const char *,const char *,...);
+#define SMP_COMPACT_OK(level) ((level)==1u && ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u) && \
+                               compress_log_rate_allow_43d760()!=0u)
+#endif
 static uint32_t cmp(const char *a,const char *b,uint32_t n){
     return (uint32_t)audio_ble_hci_vendor_compare_44b610(a,b,n);
 }
@@ -24,7 +32,11 @@ static void trace2(uint32_t line,const char *fn,const char *fmt,uint32_t a,uint3
         else if(cmp(info,info,4u)==0u)level=3u;
         else level=4u;
     }
-    if(level!=0u){if((audio_log_flags()&2u)!=0u)audio_log_extended(level,smp,path,fn,line,fmt,a,b);}
+    if(level!=0u){if((audio_log_flags()&2u)!=0u)audio_log_extended(level,smp,path,fn,line,fmt,a,b);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if(SMP_COMPACT_OK(level))(void)compress_log_output(0x04800000u,fmt,fmt,a,b);
+#endif
+    }
     else if(audio_ble_trace_level_cell==0u||cmp(smp,hci,3u)!=0u)
         audio_ble_wsf_trace(info,fmt,a,b);
 }
@@ -36,7 +48,11 @@ static void trace3(uint32_t line,const char *fn,const char *fmt,uint32_t a,uint3
         else if(cmp(info,info,4u)==0u)level=3u;
         else level=4u;
     }
-    if(level!=0u){if((audio_log_flags()&2u)!=0u)audio_log_extended(level,smp,path,fn,line,fmt,a,b,c);}
+    if(level!=0u){if((audio_log_flags()&2u)!=0u)audio_log_extended(level,smp,path,fn,line,fmt,a,b,c);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if(SMP_COMPACT_OK(level))(void)compress_log_output(0x04c00000u,fmt,fmt,a,b,c);
+#endif
+    }
     else if(audio_ble_trace_level_cell==0u||cmp(smp,hci,3u)!=0u)
         audio_ble_wsf_trace(info,fmt,a,b,c);
 }

@@ -1,5 +1,6 @@
 /* Native attsCsfSetHashUpdateStatus 0x52c6c0; pinned Cordio atts_csf.c. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern uint8_t audio_ble_connection_state_table[]; /* native attsCsfCb 0x20073e04 */
 extern volatile uint8_t audio_ble_trace_level_cell;
 extern int32_t audio_ble_hci_vendor_compare_44b610(const void *,const void *,uint32_t); /* 0x44b610 bounded strncmp */
@@ -27,6 +28,7 @@ static void diagnostic(const char *message,uint32_t line)
     if (level!=0u) {
         if (audio_log_flags()&2u)
             audio_log_extended(level,att,path,name,line,message);
+        if (level==1u) G2_TRACE_COMPACT_L1(message);
     } else if (audio_ble_trace_level_cell==0u || compare(att,hci,3u)!=0u) {
         audio_ble_wsf_trace(info,message);
     }

@@ -1,5 +1,6 @@
 /* Cordio attsCsfActClientState; stock Main 0x52caa8. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 extern uint8_t audio_ble_connection_state_table[];
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
 extern int32_t audio_ble_hci_vendor_compare_44b610(const void *, const void *, uint32_t);
@@ -41,6 +42,8 @@ static void trace_info(uint32_t line, const char *message, uint32_t connection,
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(level, module, source, function, line,
                            message, connection, value);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message, connection, value);
 }
 uint8_t audio_ble_atts_csf_act_client_state_52caa8(uint16_t handle,
                                                       uint8_t opcode,

@@ -19,6 +19,14 @@ static const char get_name[]="smpDbGetRecord",add_name[]="smpDbAddDevice";
 static const char get_msg[]="smpDbGetRecord: connId: %d type: %d";
 static const char common_msg[]="smpDbGetRecord: common record";
 static const char add_msg[]="smpDbAddDevice";
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22: the level-1 trace arm also emits a rate-limited compact record (message as both
+ * strings, header 0x04000000 | nargs << 22). */
+extern uint8_t compress_log_rate_allow_43d760(void);
+extern uint32_t compress_log_output(uint32_t,const char *,const char *,...);
+#define SMP_COMPACT_OK(level) ((level)==1u && ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u) && \
+                               compress_log_rate_allow_43d760()!=0u)
+#endif
 static uint32_t cmp(const char *a,const char *b,uint32_t n) {
     return (uint32_t)audio_ble_hci_vendor_compare_44b610(a,b,n);
 }
@@ -35,6 +43,13 @@ void audio_ble_smp_db_diagnostic(const char *name,uint32_t line,const char *mess
             else if(arity==1u)audio_log_extended(level,smp,path,name,line,message,first);
             else audio_log_extended(level,smp,path,name,line,message);
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if(SMP_COMPACT_OK(level)) {
+            if(arity==2u)(void)compress_log_output(0x04800000u,message,message,first,second);
+            else if(arity==1u)(void)compress_log_output(0x04400000u,message,message,first);
+            else (void)compress_log_output(0x04000000u,message,message);
+        }
+#endif
     } else if(audio_ble_trace_level_cell==0u || cmp(smp,hci,3u)!=0u) {
         if(arity==2u)audio_ble_wsf_trace(info,message,first,second);
         else if(arity==1u)audio_ble_wsf_trace(info,message,first);

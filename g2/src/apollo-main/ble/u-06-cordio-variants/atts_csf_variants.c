@@ -18,6 +18,8 @@
  * +0x08 attsCsfWriteCback_t writeCback. */
 extern uint8_t audio_ble_connection_state_table[];
 
+#include "g2_trace_compact.h"
+
 typedef void (*atts_csf_write_cback_t)(uint8_t connId, uint8_t changeAwareState,
                                        uint8_t *pCsf);
 
@@ -53,6 +55,7 @@ static const char state_invalid[] =
             audio_ble_hci_vendor_compare_44b610((stat), err_label, 3u) == 0) {           \
             if ((audio_log_flags() & 2u) != 0u)                                          \
                 audio_log_extended(1u, att_label, atts_csf_path, (func), (line), __VA_ARGS__); \
+            G2_TRACE_COMPACT_L1(__VA_ARGS__);                                            \
         } else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u &&                    \
                    audio_ble_hci_vendor_compare_44b610((stat), warn_label, 4u) == 0) {   \
             if ((audio_log_flags() & 2u) != 0u)                                          \
