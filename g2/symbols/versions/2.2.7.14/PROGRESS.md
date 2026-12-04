@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 23:01 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 23:08 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 132 |
-| changed-todo | 94 |
-| changed-noC | 26 |
+| changed-done | 141 |
+| changed-todo | 90 |
+| changed-noC | 21 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 39 |
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 68 of 107 are uncovered (11,830 bytes).
+Added spans: 68 of 106 are uncovered (11,830 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -101,6 +101,12 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 ## Done (23:01 CST)
 - **Sync-module allocation tracepoint** (new `include/g2_sync_trace.h`, `G2_SYNC_TRACE_ALLOC(line)` = tracepoint 0x705 {1, line}, a no-op before 2.2.7.14): SendDataToBoth, SendDataToBothExt, SendDataToPeer/PeerExt (send_core.c), SendInputEventToPeers, SendIdle/SendStartUpCommandtoScheduleManager, SendUserDataToThreadPool (user_response.c), AsyncRequestDisplayStartUp/Reflash, AsyncSendInputEventToPeers; all their log lines versioned. 2.2.6.10 objects SAME.
 - Still to do in this family: CommonEventDataPacket (restructured, two 0x705 sites at lines 58/65), system_monitor_common_data_handler (0x705 kind 6).
+
+## Done (23:08 CST)
+- Display manager queue failures emit tracepoint 0x20405 {1}: the five Async_GraphicsDev_* senders (display_manager_state_table_776a3c.c) and send_async_reflash_msg; log lines versioned. functions.tsv: Async_GraphicsDev_BrightCtrl runs to 0x47487e (0x474852 span dropped from added.tsv).
+- Storage tracepoint 0x405: littlefs_init {1,1,0,first mount error,0} when the mount only works after the format; SVC_KvdbInit / SVC_NvdbInit {2,0,0,result,0} on fdb init failure; all log lines versioned.
+- Tracepoint survey: `v22714/tpsites.out` (untracked) lists every 2.2.7.14 call to 0x475012 by function, event id and word count.
+- Disp_Mgr_ThreadHandler: functions.tsv pairs it with a new `display_device_mode_set` (command 8) at 0x474324; the thread handler itself starts later (events 0x20100/0x20101). Still to port.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

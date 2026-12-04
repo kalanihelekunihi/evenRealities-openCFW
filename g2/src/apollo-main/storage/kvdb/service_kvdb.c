@@ -24,6 +24,9 @@
  * DefaultInitialize functions (stock init table, level 75) before init. */
 #include "kvdb_private.h"
 #include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 0x475012 */
+#endif
 
 #define KVDB_DEFAULT_NODES 12u
 #define KVDB_MIGRATION_MAX 100u
@@ -188,7 +191,7 @@ uint8_t SVC_KvdbInit(g2_flashdb_lock_fn lock, g2_flashdb_lock_fn unlock) {
     g2_kvdb_default_t defaults;
     uint32_t length;
 
-    G2_KV_LOG(4u, module_tag, source_file, init_fn, 162u, init_msg, init_msg_short, 0x10000000u);
+    G2_KV_LOG(4u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 163u, 162u), init_msg, init_msg_short, 0x10000000u);
     if (lock != NULL && unlock != NULL) {
         fdb_kvdb_control(SVC_FlashDBGetObject(0u), FDB_KVDB_CTRL_SET_LOCK, (void *)lock);
         fdb_kvdb_control(SVC_FlashDBGetObject(0u), FDB_KVDB_CTRL_SET_UNLOCK, (void *)unlock);
@@ -196,49 +199,57 @@ uint8_t SVC_KvdbInit(g2_flashdb_lock_fn lock, g2_flashdb_lock_fn unlock) {
     SVC_KvdbDefaultDescriptor(&defaults);
     uint8_t result = fdb_kvdb_init(SVC_FlashDBGetObject(0u), db_name, module_tag, &defaults, NULL);
     if (result != 0u) {
-        G2_KV_LOG(1u, module_tag, source_file, init_fn, 174u, init_fail_msg, init_fail_msg_short,
+        G2_KV_LOG(1u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 175u, 174u), init_fail_msg, init_fail_msg_short,
                   0x04800000u, module_tag, (uint32_t)result);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        {
+            /* 2.2.7.14 row 0x4de14c: storage tracepoint 0x405 {2, 0, 0, result, 0} (ROM 0x78b6c8). */
+            uint32_t trace[5] = { 2u, 0u, 0u, 0u, 0u };
+            trace[3] = result;
+            audio_uart_ring_wear_persist_48eb32(0x405u, 5u, trace);
+        }
+#endif
         return FDB_INIT_FAILED;
     }
 
-    G2_KV_LOG(4u, module_tag, source_file, init_fn, 180u, pmagic_msg, pmagic_msg_short, 0x10400000u,
+    G2_KV_LOG(4u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 183u, 180u), pmagic_msg, pmagic_msg_short, 0x10400000u,
               key_magic);
     length = g2_flashdb_candidate_blob_read(0u, (uint32_t)(uintptr_t)key_magic,
                                             (uint32_t)(uintptr_t)&magic, 4u);
-    G2_KV_LOG(4u, module_tag, source_file, init_fn, 183u, magic_len_msg, magic_len_msg_short,
+    G2_KV_LOG(4u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 186u, 183u), magic_len_msg, magic_len_msg_short,
               0x10800000u, magic, length);
     if (length != 0u && magic == G2_KVDB_MAGIC) {
-        G2_KV_LOG(4u, module_tag, source_file, init_fn, 199u, magic_msg, magic_msg_short,
+        G2_KV_LOG(4u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 202u, 199u), magic_msg, magic_msg_short,
                   0x10400000u, magic);
     } else {
         if (length == 0u) {
-            G2_KV_LOG(2u, module_tag, source_file, init_fn, 186u, no_magic_msg, no_magic_msg_short,
+            G2_KV_LOG(2u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 189u, 186u), no_magic_msg, no_magic_msg_short,
                       0x08400000u, length);
         } else if (magic != G2_KVDB_MAGIC) {
-            G2_KV_LOG(2u, module_tag, source_file, init_fn, 188u, bad_magic_msg,
+            G2_KV_LOG(2u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 191u, 188u), bad_magic_msg,
                       bad_magic_msg_short, 0x08800000u, magic, G2_KVDB_MAGIC);
             (void)SVC_KvdbReadOnboardingConfig(1u);
         }
         magic = G2_KVDB_MAGIC;
         (void)fdb_kv_set_default(SVC_FlashDBGetObject(0u));
-        G2_KV_LOG(4u, module_tag, source_file, init_fn, 194u, set_default_msg,
+        G2_KV_LOG(4u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 197u, 194u), set_default_msg,
                   set_default_msg_short, 0x10000000u);
         (void)SVC_KvdbBlobWriteOnboardingConfig();
         length = g2_flashdb_candidate_blob_read(0u, (uint32_t)(uintptr_t)key_magic,
                                                 (uint32_t)(uintptr_t)&magic, 4u);
-        G2_KV_LOG(4u, module_tag, source_file, init_fn, 197u, reread_msg, reread_msg_short,
+        G2_KV_LOG(4u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 200u, 197u), reread_msg, reread_msg_short,
                   0x10800000u, magic, length);
     }
 
     (void)g2_flashdb_candidate_blob_read(0u, (uint32_t)(uintptr_t)key_boot_count,
                                          (uint32_t)(uintptr_t)&boot_count, 4u);
-    G2_KV_LOG(3u, module_tag, source_file, init_fn, 204u, boot_msg, boot_msg_short, 0x0c400000u,
+    G2_KV_LOG(3u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 207u, 204u), boot_msg, boot_msg_short, 0x0c400000u,
               boot_count);
     boot_count++;
     (void)audio_flashdb_blob_write(0u, key_boot_count, &boot_count, 4u);
     SVC_KvdbRunMigrations();
     SVC_KvdbReadAll();
-    G2_KV_LOG(3u, module_tag, source_file, init_fn, 212u, success_msg, success_msg_short, 0x0c000000u);
+    G2_KV_LOG(3u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 215u, 212u), success_msg, success_msg_short, 0x0c000000u);
     return result;
 }
 

@@ -244,21 +244,35 @@ int littlefs_format_4761d2(void)
     return 0;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 row 0x477020: a mount that only succeeds after the format emits
+ * storage tracepoint 0x405 {1, 1, 0, first mount error, 0} (ROM 0x787c1c). */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 0x475012 */
+#endif
+
 /* Mounts (formatting once on failure), ensures the directory set, marks the
  * filesystem ready and increments the persistent boot_count file. */
 int littlefs_init_47627e(void)
 {
-    if (lfs_mount_4cfa62(audio_file_lfs_context, &g2_littlefs_config) != 0) {
+    int32_t first = lfs_mount_4cfa62(audio_file_lfs_context, &g2_littlefs_config);
+    if (first != 0) {
         (void)lfs_format_4cfa58(audio_file_lfs_context, &g2_littlefs_config);
         int32_t err = lfs_mount_4cfa62(audio_file_lfs_context, &g2_littlefs_config);
         if (err != 0) {
             /* The stock message says lfs_format, but the value is the mount result. */
-            FS_LOG(2u, 0x08400000u, init_fn, 0x7fu, format_failed, format_failed_short, err);
+            FS_LOG(2u, 0x08400000u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0x82u, 0x7fu), format_failed, format_failed_short, err);
             return LITTLEFS_RESULT_FAILED;
         }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        {
+            uint32_t trace[5] = { 1u, 1u, 0u, 0u, 0u };
+            trace[3] = (uint32_t)first;
+            audio_uart_ring_wear_persist_48eb32(0x405u, 5u, trace);
+        }
+#endif
     }
     if (check_and_create_directories_475fe8() != 0) {
-        FS_LOG(2u, 0x08000000u, init_fn, 0x86u, dirs_reformat, dirs_reformat_short);
+        FS_LOG(2u, 0x08000000u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0x8fu, 0x86u), dirs_reformat, dirs_reformat_short);
         (void)littlefs_format_4761d2();
     }
     audio_file_ready_200746a8 = 1u;
@@ -271,6 +285,6 @@ int littlefs_init_47627e(void)
     (void)lfs_file_rewind_4cfc24(audio_file_lfs_context, g2_littlefs_boot_count_file);
     (void)audio_file_lfs_write_4cfb7c(audio_file_lfs_context, g2_littlefs_boot_count_file, &boot_count, 4u);
     (void)audio_file_lfs_close_4cfad0(audio_file_lfs_context, g2_littlefs_boot_count_file);
-    FS_LOG(4u, 0x10400000u, init_fn, 0x9au, boot_count_msg, boot_count_short, boot_count);
+    FS_LOG(4u, 0x10400000u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0xa3u, 0x9au), boot_count_msg, boot_count_short, boot_count);
     return 0;
 }

@@ -1,6 +1,7 @@
 /* Apollo display-manager interface 0x776a3c: one mode word and five
  * asynchronous queue callbacks. Native callback entries 0x473e2e..0x473ff6. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 /* Fix 59: stock reads the display-manager queue as [0x20000658,#12]
  * (0x473b74, 0x473bea, 0x4740a8, 0x4741fc, 0x4743ce ...); it is the .queue field
@@ -33,6 +34,14 @@ static const char power_down_short[] = "[task.displaydrvmgr]Error - Failed to se
 static const char bright_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_DISPLAY_DEVICE_BRIGHT_CTRL_COMMAND\r\n";
 static const char clear_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_DISPLAY_DEVICE_CLEAR_SCREEN_COMMAND.\r\n";
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 (rows 0x4745f0, 0x474672, 0x4746f4, 0x474776, 0x4747f8): a failed
+ * queue put also emits tracepoint 0x20405 with the single word 1 (ROM
+ * 0x797668..0x797678); send_async_reflash_msg does the same. */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 0x475012 */
+#define DISPLAY_MGR_TRACE_QUEUE_FAILED 0x20405u
+#endif
+
 static void send(uint32_t command, uint32_t brightness, const char *function,
                  uint32_t line, const char *message, const char *short_message)
 {
@@ -48,18 +57,24 @@ static void send(uint32_t command, uint32_t brightness, const char *function,
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08000000u, short_message, short_message);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    {
+        const uint32_t trace[1] = { 1u };
+        audio_uart_ring_wear_persist_48eb32(DISPLAY_MGR_TRACE_QUEUE_FAILED, 1u, trace);
+    }
+#endif
 }
 
 void audio_display_manager_clear_473e2e(void)
-{ send(2u, 0u, clear_fn, 0x127u, clear_error, clear_short); }
+{ send(2u, 0u, clear_fn, G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x127u), clear_error, clear_short); }
 void audio_display_manager_init_473ea0(void)
-{ send(1u, 0u, init_fn, 0x131u, init_error, init_short); }
+{ send(1u, 0u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0x13cu, 0x131u), init_error, init_short); }
 void audio_display_manager_power_up_473f12(void)
-{ send(0u, 0u, power_up_fn, 0x13bu, power_up_error, power_up_short); }
+{ send(0u, 0u, power_up_fn, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0x13bu), power_up_error, power_up_short); }
 void audio_display_manager_power_down_473f84(void)
-{ send(5u, 0u, power_down_fn, 0x145u, power_down_error, power_down_short); }
+{ send(5u, 0u, power_down_fn, G2_FW_SINCE(2, 2, 7, 14, 0x152u, 0x145u), power_down_error, power_down_short); }
 void audio_display_manager_brightness_473ff6(uint32_t brightness)
-{ send(4u, brightness, bright_fn, 0x150u, bright_error, bright_short); }
+{ send(4u, brightness, bright_fn, G2_FW_SINCE(2, 2, 7, 14, 0x15eu, 0x150u), bright_error, bright_short); }
 
 const uintptr_t g2_display_state_table[6] = {
     1u,

@@ -1490,7 +1490,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00473EA0	114	0x00474672	130	changed	0.822	Async_GraphicsDev_init	g2-displaydrv-manager	Strong	
 0x00473F12	114	0x004746F4	130	changed	0.844	Async_GraphicsDev_PowerUP	g2-displaydrv-manager	Strong	
 0x00473F84	114	0x00474776	130	changed	0.822	Async_GraphicsDev_PowerDown	g2-displaydrv-manager	Strong	
-0x00473FF6	112	0x004747F8	90	changed	0.897	Async_GraphicsDev_BrightCtrl	g2-displaydrv-manager	Strong	
+0x00473FF6	112	0x004747F8	134	changed	0.897	Async_GraphicsDev_BrightCtrl	g2-displaydrv-manager	Strong	size fix: body runs to 0x47487e (the 0x474852 tail with log line 350 and the 0x20405 tracepoint was listed as added)
 0x00474066	154	0x0047487E	210	changed	0.803	send_async_reflash_msg	g2-displaydrv-manager	Strong	
 0x00474100	504	0x00474950	552	changed-const	0.929	Async_GraphicsDev_Init_Force	g2-displaydrv-manager	Strong	consts 362->378,368->384,372->388,380->396,386->402,392->408
 0x0047432C	328	0x00474B78	572	changed-const	0.686	Async_GraphicsDev_Deinit_Force	g2-displaydrv-manager	Strong	consts 401->417,404->420,411->427,417->433

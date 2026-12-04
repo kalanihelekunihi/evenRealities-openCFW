@@ -13,6 +13,9 @@
 #include "../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "nvdb_internal.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 0x475012 */
+#endif
 
 /* FlashDB struct fdb_default_kv_node / struct fdb_default_kv (32-bit ABI). */
 typedef struct {
@@ -145,21 +148,29 @@ uint8_t SVC_NvdbInit(void (*lock)(void *), void (*unlock)(void *))
     uint8_t result = fdb_kvdb_init_5453fe(SVC_FlashDBGetObject(NVDB_DB_INDEX), db_name,
                                           db_partition, &defaults, NULL);
     if (result != 0u) {
-        LOG(1u, init_fn, 0xbfu, 0x04800000u, init_fail, init_fail_short, db_partition, (uint32_t)result);
+        LOG(1u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0xc0u, 0xbfu), 0x04800000u, init_fail, init_fail_short, db_partition, (uint32_t)result);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        {
+            /* 2.2.7.14 row 0x5153fc: storage tracepoint 0x405 {2, 0, 0, result, 0} (ROM 0x78b808). */
+            uint32_t trace[5] = { 2u, 0u, 0u, 0u, 0u };
+            trace[3] = (uint8_t)result;
+            audio_uart_ring_wear_persist_48eb32(0x405u, 5u, trace);
+        }
+#endif
         return 8u;
     }
     uint32_t length = SVC_FlashDBBlobRead(NVDB_DB_INDEX, key_magic, &magic, 4u);
-    LOG(3u, init_fn, 0xc8u, 0x0c800000u, magic_fmt, magic_short, magic, length);
+    LOG(3u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xc8u), 0x0c800000u, magic_fmt, magic_short, magic, length);
     if (length == 0u || magic != NVDB_MAGIC) {
         if (length == 0u)
-            LOG(2u, init_fn, 0xcbu, 0x08400000u, magic_missing, magic_missing_short, length);
+            LOG(2u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0xceu, 0xcbu), 0x08400000u, magic_missing, magic_missing_short, length);
         else if (magic != NVDB_MAGIC)
-            LOG(2u, init_fn, 0xcdu, 0x08800000u, magic_wrong, magic_wrong_short, magic, NVDB_MAGIC);
+            LOG(2u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0xd0u, 0xcdu), 0x08800000u, magic_wrong, magic_wrong_short, magic, NVDB_MAGIC);
         magic = NVDB_MAGIC;
         (void)fdb_kv_set_default_5450a4(SVC_FlashDBGetObject(NVDB_DB_INDEX));
         (void)SVC_FlashDBBlobRead(NVDB_DB_INDEX, key_magic, &magic, 4u);
     }
     service_nvdb_defaults_validate();
-    LOG(3u, init_fn, 0xdau, 0x0c000000u, success, success_short);
+    LOG(3u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0xddu, 0xdau), 0x0c000000u, success, success_short);
     return result;
 }
