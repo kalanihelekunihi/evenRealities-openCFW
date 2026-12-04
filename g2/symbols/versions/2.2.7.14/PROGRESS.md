@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:01 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:04 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,9 +15,9 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 187 |
-| changed-todo | 45 |
-| changed-noC | 20 |
+| changed-done | 189 |
+| changed-todo | 44 |
+| changed-noC | 19 |
 | const-done | 327 |
 | const-todo | 0 |
 | removed-handled | 39 |
@@ -147,6 +147,9 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - **_fileCmdParse 0x44577c / _fileRawDataParse 0x446f58 OTA tracepoints**: an event-stream diff of the stock bodies (calls + log lines; v22714/evstream.py, evmap.py) shows the only structural changes are the added trace calls. _fileCmdParse: trace(0xff,10,7) on START close failure, (0xff,1,4) header too short, (type,1,5) set-address failure, (type,6,7) open/close/open failures, (type,1,6) path error, (type,1,5) XIP address error; INFORMATION success clears the trace state and emits 0x70105 {type, storage, length, version}; RESULT_CHECK success paths emit the elapsed trace 0x70107 (external-flash second check only for non-zero types), failure paths trace (type,7,11/7/12/8). _fileRawDataParse: (type,6,12) session not ready, (6,8) buffered write failure, (6,9) after a write-verify failure, (6,10) for each external-flash erase/write/read/verify failure. All log lines in both functions versioned from the event map.
 - added.tsv: span 0x446a5a..0x446f58 dropped (it is the tail of _fileCmdParse; the Strong functions.tsv row size 4830 is left alone, the real body ends at 0x446f58).
 - 2.2.6.10 object SAME.
+
+## Done (00:04 CST)
+- **OTA FS self-repair**: _otaFsHealthProbe 0x4451d4 returns the failing step (1 alloc, 2 open-write, 3 short write, 4 open-read, 5 short read, 6 mismatch) instead of -1; _otaFsHealthCheckAndHeal 0x445534 emits tracepoint 0x70205 {first probe step, healed} on format failure, still-broken and healed (template ROM 0x796404 = {0, 1}). Log lines of both versioned. 2.2.6.10 object SAME.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

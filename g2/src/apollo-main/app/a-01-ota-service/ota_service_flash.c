@@ -128,6 +128,10 @@ extern uint32_t am_hal_ota_add_475230(uint32_t key, uint8_t magic, uint32_t *ima
 extern uint32_t Thread_MsgTransport3TxByBle(uint8_t type, uint8_t command, const void *payload, uint16_t length); /* 0x475de0 */
 extern int32_t audio_ble_parse_version(const char *s, const char *fmt, ...); /* 0x475fc0 sscanf */
 extern int littlefs_format_4761d2(void); /* 0x4761d2 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length,
+                                                const void *payload); /* 2.2.7.14 0x475012 */
+#endif
 
 static const char ota_tag[] = "ota.service"; /* ROM 0x78b660 */
 static const char ota_path[] =
@@ -478,7 +482,14 @@ int32_t _evenOtaBootloaderWriteFile2MRAM(const char *path, uint32_t address)
     return 0;
 }
 
-/* Write, read back and compare a 4 KiB pattern file; 0 = filesystem healthy. */
+/* Write, read back and compare a 4 KiB pattern file; 0 = filesystem healthy.
+ * 2.2.7.14 (0x4451d4) returns the failing step instead of -1: 1 allocation,
+ * 2 open for write, 3 short write, 4 open for read, 5 short read, 6 mismatch. */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#define OTA_PROBE_FAIL(step) do { rc = (step); goto out; } while (0)
+#else
+#define OTA_PROBE_FAIL(step) goto out
+#endif
 int32_t _otaFsHealthProbe(void)
 {
     int32_t rc = -1;
@@ -488,39 +499,39 @@ int32_t _otaFsHealthProbe(void)
     uint32_t n;
 
     if (pattern == NULL || readback == NULL) {
-        OTA_LOG(ELOG_E, fn_probe, 0x3a7u, s_probe_alloc, CLOG_E0, c_probe_alloc);
-        goto out;
+        OTA_LOG(ELOG_E, fn_probe, G2_FW_SINCE(2, 2, 7, 14, 0x3f4u, 0x3a7u), s_probe_alloc, CLOG_E0, c_probe_alloc);
+        OTA_PROBE_FAIL(1);
     }
     for (uint32_t i = 0u; i < OTA_CHUNK / 4u; i++)
         pattern[i] = i ^ OTA_PROBE_PATTERN;
     (void)file_remove(s_probe_path);
     file = file_open(s_probe_path, s_mode_wb);
     if (file == NULL) {
-        OTA_LOG(ELOG_E, fn_probe, 0x3b4u, s_probe_open_w, CLOG_E0, c_probe_open_w);
-        goto out;
+        OTA_LOG(ELOG_E, fn_probe, G2_FW_SINCE(2, 2, 7, 14, 0x402u, 0x3b4u), s_probe_open_w, CLOG_E0, c_probe_open_w);
+        OTA_PROBE_FAIL(2);
     }
     n = file_write(pattern, 1u, OTA_CHUNK, file);
     (void)file_close(file);
     file = NULL;
     if (n != OTA_CHUNK) {
-        OTA_LOG(ELOG_E, fn_probe, 0x3bbu, s_probe_write, CLOG_E2, c_probe_write, n, OTA_CHUNK);
-        goto out;
+        OTA_LOG(ELOG_E, fn_probe, G2_FW_SINCE(2, 2, 7, 14, 0x40au, 0x3bbu), s_probe_write, CLOG_E2, c_probe_write, n, OTA_CHUNK);
+        OTA_PROBE_FAIL(3);
     }
     file = file_open(s_probe_path, s_mode_rb);
     if (file == NULL) {
-        OTA_LOG(ELOG_E, fn_probe, 0x3c1u, s_probe_open_r, CLOG_E0, c_probe_open_r);
-        goto out;
+        OTA_LOG(ELOG_E, fn_probe, G2_FW_SINCE(2, 2, 7, 14, 0x411u, 0x3c1u), s_probe_open_r, CLOG_E0, c_probe_open_r);
+        OTA_PROBE_FAIL(4);
     }
     n = file_read(readback, 1u, OTA_CHUNK, file);
     (void)file_close(file);
     file = NULL;
     if (n != OTA_CHUNK) {
-        OTA_LOG(ELOG_E, fn_probe, 0x3c8u, s_probe_read, CLOG_E2, c_probe_read, n, OTA_CHUNK);
-        goto out;
+        OTA_LOG(ELOG_E, fn_probe, G2_FW_SINCE(2, 2, 7, 14, 0x419u, 0x3c8u), s_probe_read, CLOG_E2, c_probe_read, n, OTA_CHUNK);
+        OTA_PROBE_FAIL(5);
     }
     if (g2_lfs_memcmp(pattern, readback, OTA_CHUNK) != 0) {
-        OTA_LOG(ELOG_E, fn_probe, 0x3cdu, s_probe_mismatch, CLOG_E0, c_probe_mismatch);
-        goto out;
+        OTA_LOG(ELOG_E, fn_probe, G2_FW_SINCE(2, 2, 7, 14, 0x41fu, 0x3cdu), s_probe_mismatch, CLOG_E0, c_probe_mismatch);
+        OTA_PROBE_FAIL(6);
     }
     rc = 0;
 out:
@@ -532,29 +543,49 @@ out:
     if (readback != NULL)
         file_heap_free(readback);
     if (rc == 0)
-        OTA_LOG(ELOG_D, fn_probe, 0x3dcu, s_probe_pass, CLOG_D0, c_probe_pass);
+        OTA_LOG(ELOG_D, fn_probe, G2_FW_SINCE(2, 2, 7, 14, 0x42fu, 0x3dcu), s_probe_pass, CLOG_D0, c_probe_pass);
     else
-        OTA_LOG(ELOG_W, fn_probe, 0x3deu, s_probe_fail, CLOG_W0, c_probe_fail);
+        OTA_LOG(ELOG_W, fn_probe, G2_FW_SINCE(2, 2, 7, 14, 0x431u, 0x3deu), s_probe_fail, CLOG_W0, c_probe_fail);
     return rc;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x445534: each heal outcome emits tracepoint 0x70205
+ * {first probe step, healed}. */
+static void ota_fs_heal_trace(int32_t step, uint32_t healed)
+{
+    uint32_t payload[2];
+
+    payload[0] = (uint32_t)step;
+    payload[1] = healed;
+    audio_uart_ring_wear_persist_48eb32(0x70205u, 2u, payload);
+}
+#define OTA_HEAL_TRACE(step, healed) ota_fs_heal_trace((step), (healed))
+#else
+#define OTA_HEAL_TRACE(step, healed) ((void)(step))
+#endif
 
 /* Probe, and on failure format littlefs and probe again: 0 healthy, -1 not. */
 int32_t _otaFsHealthCheckAndHeal(void)
 {
     int rc;
+    int32_t step = _otaFsHealthProbe();
 
-    if (_otaFsHealthProbe() == 0)
+    if (step == 0)
         return 0;
-    OTA_LOG(ELOG_W, fn_heal, 0x3efu, s_fs_broken, CLOG_W0, c_fs_broken);
+    OTA_LOG(ELOG_W, fn_heal, G2_FW_SINCE(2, 2, 7, 14, 0x443u, 0x3efu), s_fs_broken, CLOG_W0, c_fs_broken);
     rc = littlefs_format_4761d2();
     if (rc != 0) {
-        OTA_LOG(ELOG_E, fn_heal, 0x3f2u, s_format_failed, CLOG_E1, c_format_failed, rc);
+        OTA_LOG(ELOG_E, fn_heal, G2_FW_SINCE(2, 2, 7, 14, 0x446u, 0x3f2u), s_format_failed, CLOG_E1, c_format_failed, rc);
+        OTA_HEAL_TRACE(step, 0u);
         return -1;
     }
     if (_otaFsHealthProbe() != 0) {
-        OTA_LOG(ELOG_E, fn_heal, 0x3f8u, s_still_broken, CLOG_E0, c_still_broken);
+        OTA_LOG(ELOG_E, fn_heal, G2_FW_SINCE(2, 2, 7, 14, 0x44du, 0x3f8u), s_still_broken, CLOG_E0, c_still_broken);
+        OTA_HEAL_TRACE(step, 0u);
         return -1;
     }
-    OTA_LOG(ELOG_W, fn_heal, 0x3fbu, s_heal_done, CLOG_W0, c_heal_done);
+    OTA_LOG(ELOG_W, fn_heal, G2_FW_SINCE(2, 2, 7, 14, 0x451u, 0x3fbu), s_heal_done, CLOG_W0, c_heal_done);
+    OTA_HEAL_TRACE(step, 1u);
     return 0;
 }
