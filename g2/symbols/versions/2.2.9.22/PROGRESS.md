@@ -971,3 +971,13 @@ Still unwired before the sim (do not tag):
     - If loading==2, it calls revert. At the end it calls apply_pending.
 - 13:12 CST: M4e verified on build `bb`. ident shows 22 DIFF, the same list. Sim `bb`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
 - Order note: 0x468cc0 (leave the sub-state view and rebuild) and 0x468d8c/0x468d84 (menu refresh tick) call the unported 0x467fb4, 0x4678d4 and 0x467b34. They also use new cells 0x2007738a..0x2007738d, 0x20077394, 0x200769c4, 0x200769e8, 0x200769ec, 0x200769f0, 0x20076a00, 0x20076a08, 0x20076a0c and 0x20076768. They are deferred until the anim-done and level-builder functions are ported.
+- M4f (2.2.9.22 gated, not called yet; callers are menu_inject_event, inputEventDataHandler, ui_display_thread_handler, WearDetect, evenhub/navigation/conversate handlers):
+  - Cells g2_menu_pending_exit_922 (0x2007738f) and g2_menu_display_off_922 (0x20077390).
+  - menu_run_pending_exit_action_468b64 takes the pending action and clears it.
+    - Action 1 logs at line 3431, force-deinits the display and sets display_off=1.
+    - Action 2 logs at line 3451. On the master it sends input event (6, 15, 0, 500) to peers.
+    - Action 3, on the master only, logs at line 3459 and calls AsyncRequestDisplayStartUp(0x111, 0, 0, 300).
+    - All three logs are level 3, mask 0x0c000000.
+  - 0x468c8a returns display_off. 0x468c92 force-inits the display and clears the flag. 0x468cac clears the flag. These names are inferred.
+- 13:18 CST: M4f verified on build `bc`. ident shows 22 DIFF, the same list. Sim `bc`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- Note: v2.2.9.22 menu_page_data.c.o.log shows stale "missing node_fields" errors from an earlier compile, and its mtime keeps getting bumped. The .o is current: g2_menu_builtin_apps is 0x240 = 8 x 0x48 in both the object and the ELF.

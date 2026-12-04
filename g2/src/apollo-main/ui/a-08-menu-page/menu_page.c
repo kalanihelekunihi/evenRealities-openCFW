@@ -1659,4 +1659,54 @@ void menu_check_deadlines_468a68(void)
     }
     menu_apply_pending_custom_463104();
 }
+
+/* ---- 2.2.9.22 stage M4f: deferred exit action and display-off flag ---- */
+extern uint32_t audio_wear_child_47432c(void);                 /* Async_GraphicsDev_Deinit_Force, 922 0x47a07c */
+extern uint32_t audio_wear_child_474100(void);                 /* Async_GraphicsDev_Init_Force, 922 0x479e54 */
+extern int32_t async_send_input_event_to_peers_45accc(uint16_t event, uint32_t arg0,
+                                                      uint32_t arg1, uint32_t delay); /* 922 0x45d786 */
+extern uint32_t audio_system_alert_command_45a8ee(uint32_t target, uint32_t payload,
+                                                  uint32_t length, uint32_t value); /* AsyncRequestDisplayStartUp, 922 0x45d380 */
+
+uint8_t g2_menu_pending_exit_922; /* RAM 0x2007738f: 1 display off, 2 system exit notify, 3 brightness app; set by menu_inject_event */
+uint8_t g2_menu_display_off_922;  /* RAM 0x20077390 */
+
+static const char fn_pending_exit[] = "menu_run_pending_exit_action"; /* 2.2.9.22 ROM 0x78a368 */
+
+/* 2.2.9.22 0x468b64: take and clear the pending exit action, then run it. */
+void menu_run_pending_exit_action_468b64(void)
+{
+    uint8_t action = g2_menu_pending_exit_922;
+    g2_menu_pending_exit_922 = 0u;
+    if (action == 1u) {
+        /* 2.2.9.22 ROM 0x7a2608 / 0x77e1dc */
+        MENU_LOG(fn_pending_exit, 3u, 3431u, 0x0c000000u, "MENU: display off now");
+        (void)audio_wear_child_47432c();
+        g2_menu_display_off_922 = 1u;
+    } else if (action == 2u) {
+        /* 2.2.9.22 ROM 0x78a388 / 0x7660c0 */
+        MENU_LOG(fn_pending_exit, 3u, 3451u, 0x0c000000u, "MENU: send system exit notify");
+        if (audio_uart_device_role_get() == 1u)
+            (void)async_send_input_event_to_peers_45accc(6u, 15u, 0u, 500u);
+    } else if (action == 3u) {
+        if (audio_uart_device_role_get() == 1u) {
+            /* 2.2.9.22 ROM 0x796898 / 0x772330 */
+            MENU_LOG(fn_pending_exit, 3u, 3459u, 0x0c000000u, "MENU: open brightness app");
+            (void)audio_system_alert_command_45a8ee(0x111u, 0u, 0u, 300u);
+        }
+    }
+}
+
+/* 2.2.9.22 0x468c8a */
+uint8_t menu_display_off_get_468c8a(void) { return g2_menu_display_off_922; }
+
+/* 2.2.9.22 0x468c92: power the display back up and clear the flag. */
+void menu_display_restore_468c92(void)
+{
+    (void)audio_wear_child_474100();
+    g2_menu_display_off_922 = 0u;
+}
+
+/* 2.2.9.22 0x468cac */
+void menu_display_off_clear_468cac(void) { g2_menu_display_off_922 = 0u; }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
