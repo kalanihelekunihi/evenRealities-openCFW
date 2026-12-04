@@ -55,6 +55,9 @@ static const char lang_es[] = "es"; /* ROM 0x443748 */
 static const char lang_ja[] = "ja"; /* ROM 0x44374c */
 static const char lang_zh_cn[] = "zh-CN"; /* ROM 0x78d3d4 */
 static const char lang_zh_hk[] = "zh-HK"; /* ROM 0x78d3dc */
+#if G2_FW_AT_LEAST(2, 2, 8, 4)
+static const char lang_ko[] = "ko"; /* 2.2.8.4 ROM 0x443764 */
+#endif
 
 /* Layer of a registered app id, 2 when the id is unknown or unregistered. */
 uint8_t display_registry_layer_get_442618(uint32_t id)
@@ -117,6 +120,11 @@ uint32_t display_language_index_44368e(void)
         return 6u;
     if (audio_uart_font_path_compare(code, lang_zh_hk) == 0)
         return 7u;
+#if G2_FW_AT_LEAST(2, 2, 8, 4)
+    /* 2.2.8.4 display_language_index 0x443692: Korean is index 8. */
+    if (audio_uart_font_path_compare(code, lang_ko) == 0)
+        return 8u;
+#endif
     return 0u;
 }
 

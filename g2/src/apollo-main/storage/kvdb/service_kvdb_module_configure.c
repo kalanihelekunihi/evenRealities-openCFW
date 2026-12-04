@@ -23,7 +23,7 @@ typedef struct {
 } g2_menu_page_item_t;
 _Static_assert(sizeof(g2_menu_page_item_t) == 0x34, "menu page item");
 
-#define LANGUAGE_COUNT 8u
+#define LANGUAGE_COUNT G2_FW_SINCE(2, 2, 8, 4, 9u, 8u) /* 2.2.8.4 _kvdbUpdataLanguage 0x493a6c: ninth language */
 #define DASHBOARD_AUTO_CLOSE_DEFAULT 10u
 #define SERVICE_MODE_FACTORY 2u
 #define CUSTOM_TEXT_RES 0xffeu

@@ -1008,6 +1008,9 @@ const char *general_configure_language_code_get(void)
     case 5u: return (const char *)0x471328u;
     case 6u: return (const char *)0x78d6acu;
     case 7u: return (const char *)0x78d6b4u;
+#if G2_FW_AT_LEAST(2, 2, 8, 4)
+    case 8u: return "ko"; /* 2.2.8.4 general_configure_language_code_get 0x4718e0: "ko" 0x471aac */
+#endif
     default: return (const char *)0x78d6a4u;
     }
 }

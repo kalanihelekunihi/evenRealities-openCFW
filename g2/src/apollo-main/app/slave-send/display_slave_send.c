@@ -1,5 +1,8 @@
 /* Apollo display sender wrappers 0x4441ec, 0x4442d0, 0x4443cc, 0x4444b8.
- * The queue, mutex, and ring cells are initialized by service_prepare0.c. */
+ * The queue, mutex, and ring cells are initialized by service_prepare0.c.
+ * 2.2.8.4: display_startup 0x444208, display_refresh 0x4442ec, display_close
+ * 0x4443e4, display_close_all 0x4444d0 (tail 0x44454a); only the log line
+ * numbers moved (+2). */
 #include <stdint.h>
 
 extern void *g2_display_queue;
@@ -52,20 +55,20 @@ static int32_t send_display(uint8_t kind,uint32_t id,const void *payload,
 /* Stock 0x4441EC (display_startup) */
 int32_t audio_uart_slave_display_start(uint32_t id,const void *payload,uint32_t bytes)
 {
-    return send_display(2u,id,payload,bytes,"display_startup",0x36du,start_failure);
+    return send_display(2u,id,payload,bytes,"display_startup",G2_FW_SINCE(2, 2, 8, 4, 0x36fu, 0x36du),start_failure);
 }
 /* Stock 0x4442D0 (display_refresh) */
 int32_t audio_uart_slave_display_refresh(uint32_t id,const void *payload,uint32_t bytes)
 {
-    return send_display(3u,id,payload,bytes,"display_refresh",0x38bu,refresh_failure);
+    return send_display(3u,id,payload,bytes,"display_refresh",G2_FW_SINCE(2, 2, 8, 4, 0x38du, 0x38bu),refresh_failure);
 }
 /* Stock 0x4443CC (display_close) */
 int32_t audio_uart_slave_display_stop(uint32_t id,const void *payload,uint32_t bytes)
 {
-    return send_display(5u,id,payload,bytes,"display_close",0x3a9u,close_failure);
+    return send_display(5u,id,payload,bytes,"display_close",G2_FW_SINCE(2, 2, 8, 4, 0x3abu, 0x3a9u),close_failure);
 }
 /* Stock 0x4444B8 (display_close_all) */
 int32_t audio_uart_slave_display_control(const void *payload,uint32_t bytes)
 {
-    return send_display(8u,0u,payload,bytes,"display_close_all",0x3c5u,close_failure);
+    return send_display(8u,0u,payload,bytes,"display_close_all",G2_FW_SINCE(2, 2, 8, 4, 0x3c7u, 0x3c5u),close_failure);
 }

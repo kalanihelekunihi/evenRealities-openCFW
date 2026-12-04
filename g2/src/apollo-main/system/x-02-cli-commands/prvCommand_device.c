@@ -37,7 +37,7 @@ typedef struct {
     uint8_t cmd;        /* +0x0 0 */
     uint8_t magic;      /* +0x1 0 */
     uint16_t which;     /* +0x2 3 = language */
-    uint32_t language;  /* +0x4 0 en-GB .. 7 zh-HK */
+    uint32_t language;  /* +0x4 0 en-GB .. 7 zh-HK (8 ko from 2.2.8.4) */
 } g2_language_cli_pkg_t;
 _Static_assert(sizeof(g2_language_cli_pkg_t) == 8u, "language package");
 
@@ -112,6 +112,9 @@ static const char *const s_languages[] = {
     "ja",    /* ROM 0x58433c */
     "zh-CN", /* ROM 0x78e224 */
     "zh-HK", /* ROM 0x78e22c */
+#if G2_FW_AT_LEAST(2, 2, 8, 4)
+    "ko",    /* 2.2.8.4 prvCommand_SetLanguage row 0x58987c (code 0x5898a0): inline 0x5899d4, index 8 */
+#endif
 };
 static const char s_onb_missing[] = "onboarding: missing parameters\r\n";    /* ROM 0x758628 */
 static const char s_onb_usage[] = "Usage: onboarding getFlag | onboarding setFlag <0|1>\r\n"; /* ROM 0x721a58 */

@@ -47,7 +47,8 @@ static void startup_failure(uint32_t line,const char *message,
                                     short_message);
 }
 
-/* Stock 0x444720 (ui_display_thread_startup) */
+/* Stock 0x444720 (ui_display_thread_startup); 2.2.8.4 0x444738, log lines +2
+ * (lwrb-init 1092->1094 is not modelled here). */
 uint32_t audio_uart_service_prepare0(void) {
     g2_display_state_cell=(uint32_t)(uintptr_t)g2_display_state_table;
     audio_uart_display_setup0();
@@ -56,7 +57,7 @@ uint32_t audio_uart_service_prepare0(void) {
                    g2_display_queue_storage,0x480u};
     g2_display_queue=audio_queue_new(0x60u,0xcu,&qa);
     if(g2_display_queue==0) {
-        startup_failure(0x43eu,queue_message,queue_short,2u);
+        startup_failure(G2_FW_SINCE(2, 2, 8, 4, 0x440u, 0x43eu),queue_message,queue_short,2u);
         return UINT32_MAX;
     }
     g2_display_ring[4]=0u;
@@ -66,7 +67,7 @@ uint32_t audio_uart_service_prepare0(void) {
     g2_display_ring[2]=0u;
     g2_display_sender_mutex=audio_uart_mutex_new(0u);
     if(g2_display_sender_mutex==0) {
-        startup_failure(0x44au,mutex_message,mutex_short,1u);
+        startup_failure(G2_FW_SINCE(2, 2, 8, 4, 0x44cu, 0x44au),mutex_message,mutex_short,1u);
         return UINT32_MAX;
     }
     task_attr ta={task_name,0u,0,0u,0,0xc000u,0x2cu,0u,0u};

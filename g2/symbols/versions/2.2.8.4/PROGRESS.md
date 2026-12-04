@@ -34,3 +34,13 @@ Tracker: `python3 build/vdiff/2.2.8.4/track3.py [-v]` (guard `G2_FW_AT_LEAST(2,2
   removed-noC 20, removed-todo 1; added 0/18 covered (1496 bytes).
 - Themes in what is left: language selection (display_language_index, general_configure_language_*,
   _kvdbUpdataLanguage, prvCommand_SetLanguage, lv_i18n), display thread, npmx, AppDb NVM writes.
+
+## 03:10 CST
+- Korean (ninth language, index 8, code "ko") behind G2_FW_AT_LEAST(2,2,8,4): general_configure.c
+  (GC_LANGUAGE_COUNT 9, every log line +2), _kvdbUpdataLanguage LANGUAGE_COUNT, display_language_index,
+  general_configure_language_code_get, prvCommand_SetLanguage table.
+- Display thread: ui_display_thread_handler, display_startup/refresh/close/close_all and
+  ui_display_thread_startup differ only in log line numbers (+2) -> G2_FW_SINCE literals.
+- 11 more relocation-only rows reviewed. Build links; ident2 clean (only the g2c working-copy DIFF).
+- Tracker: changed-done 101, changed-todo 3, changed-noC 12; const-done 9, const-todo 1,
+  const-noC 1; removed-noC 20, removed-todo 1; added 2/18 covered.

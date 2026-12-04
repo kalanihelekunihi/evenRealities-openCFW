@@ -11,7 +11,9 @@
 #include <stddef.h>
 #include "g2_kvdb.h"
 
-#define GC_LANGUAGE_COUNT 8u
+/* 2.2.8.4 (set_general_configure_language 0x471934) adds a ninth UI language; every log line of
+ * this unit moves down by 2. */
+#define GC_LANGUAGE_COUNT G2_FW_SINCE(2, 2, 8, 4, 9u, 8u)
 #define GC_RESPONSE_BYTES 13u
 #define GC_CHANNEL 0x20u
 #define GC_PERSIST_EVENT 4u
@@ -141,7 +143,7 @@ int32_t set_general_configure_language_4711b2(uint32_t language)
         return 0;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module_tag, source_file, set_language_fn, 0x55u, bad_language, language, 0u);
+        audio_log_extended(2u, module_tag, source_file, set_language_fn, G2_FW_SINCE(2, 2, 8, 4, 0x57u, 0x55u), bad_language, language, 0u);
     if (compact_enabled())
         (void)compress_log_output(0x08800000u, bad_language_short, bad_language_short, language, 0u);
     return -1;
@@ -188,17 +190,17 @@ static uint32_t send_response(const char *function, uint32_t log_line, uint32_t 
 
 uint32_t module_configure_response_inquiry_cmd_471224(uint8_t magic)
 {
-    return send_response(inquiry_fn, 0x6cu, 0x75u, GC_CMD_SYNC_INFO, magic, 0);
+    return send_response(inquiry_fn, G2_FW_SINCE(2, 2, 8, 4, 0x6eu, 0x6cu), G2_FW_SINCE(2, 2, 8, 4, 0x77u, 0x75u), GC_CMD_SYNC_INFO, magic, 0);
 }
 
 uint32_t module_dashboard_auto_close_response_inquiry_cmd_47132c(uint8_t magic)
 {
-    return send_response(auto_close_inquiry_fn, 0x86u, 0x91u, GC_CMD_AUTO_CLOSE_INQUIRY, magic, 1);
+    return send_response(auto_close_inquiry_fn, G2_FW_SINCE(2, 2, 8, 4, 0x88u, 0x86u), G2_FW_SINCE(2, 2, 8, 4, 0x93u, 0x91u), GC_CMD_AUTO_CLOSE_INQUIRY, magic, 1);
 }
 
 uint32_t module_dashboard_auto_close_response_set_cmd_47142a(uint8_t magic)
 {
-    return send_response(auto_close_set_fn, 0xa0u, 0xabu, GC_CMD_AUTO_CLOSE_SET, magic, 1);
+    return send_response(auto_close_set_fn, G2_FW_SINCE(2, 2, 8, 4, 0xa2u, 0xa0u), G2_FW_SINCE(2, 2, 8, 4, 0xadu, 0xabu), GC_CMD_AUTO_CLOSE_SET, magic, 1);
 }
 
 void system_language_save_to_flash_471554(void)
@@ -206,14 +208,14 @@ void system_language_save_to_flash_471554(void)
     if (g2_general_configure_language_dirty != 1u)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, language_save_fn, 0xc5u, language_save,
+        audio_log_extended(3u, module_tag, source_file, language_save_fn, G2_FW_SINCE(2, 2, 8, 4, 0xc7u, 0xc5u), language_save,
                            audio_uart_display_locale_index);
     if (compact_enabled())
         (void)compress_log_output(0x0c400000u, language_save_short, language_save_short,
                                   audio_uart_display_locale_index);
     if (SVC_KvdbWriteLanguage((uint8_t)audio_uart_display_locale_index) != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, language_save_fn, 0xc8u, language_save_failed);
+            audio_log_extended(1u, module_tag, source_file, language_save_fn, G2_FW_SINCE(2, 2, 8, 4, 0xcau, 0xc8u), language_save_failed);
         if (compact_enabled())
             (void)compress_log_output(0x04000000u, language_save_failed_short, language_save_failed_short);
     }
@@ -225,14 +227,14 @@ void dashboard_auto_close_value_save_to_flash_471608(void)
     if (g2_general_configure_auto_close_dirty != 1u)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, auto_close_save_fn, 0xd1u, auto_close_save,
+        audio_log_extended(3u, module_tag, source_file, auto_close_save_fn, G2_FW_SINCE(2, 2, 8, 4, 0xd3u, 0xd1u), auto_close_save,
                            g2_kvdb_dashboard_auto_close_value);
     if (compact_enabled())
         (void)compress_log_output(0x0c400000u, auto_close_save_short, auto_close_save_short,
                                   g2_kvdb_dashboard_auto_close_value);
     if (SVC_KvdbWriteDashboardAutoCloseValue(g2_kvdb_dashboard_auto_close_value) != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, auto_close_save_fn, 0xd4u, auto_close_save_failed);
+            audio_log_extended(1u, module_tag, source_file, auto_close_save_fn, G2_FW_SINCE(2, 2, 8, 4, 0xd6u, 0xd4u), auto_close_save_failed);
         if (compact_enabled())
             (void)compress_log_output(0x04000000u, auto_close_save_failed_short, auto_close_save_failed_short);
     }
@@ -248,7 +250,7 @@ static void request_persist(void)
 uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8_t *data, uint32_t length)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, handler_fn, 0xdcu, rx_len, length);
+        audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0xdeu, 0xdcu), rx_len, length);
     if (compact_enabled())
         (void)compress_log_output(0x10400000u, rx_len_short, rx_len_short, length);
 
@@ -262,7 +264,7 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
         (void)audio_uart_display_area_copy_439c04(&decoder, &stream, sizeof(decoder));
         if ((uint8_t)audio_uart_pb_decode(&decoder, g2_module_configure_pb_fields, message) == 0u) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(1u, module_tag, source_file, handler_fn, 0xe3u, decode_failed,
+                audio_log_extended(1u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0xe5u, 0xe3u), decode_failed,
                                    decoder.errmsg != NULL ? decoder.errmsg : none_text);
             if (compact_enabled())
                 (void)compress_log_output(0x04400000u, decode_failed_short, decode_failed_short,
@@ -273,13 +275,13 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
         uint8_t cmd = message->cmd;
         uint8_t magic = message->magic_random;
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, handler_fn, 0xe9u, rx_cmd, (uint32_t)cmd, (uint32_t)magic);
+            audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0xebu, 0xe9u), rx_cmd, (uint32_t)cmd, (uint32_t)magic);
         if (compact_enabled())
             (void)compress_log_output(0x10800000u, rx_cmd_short, rx_cmd_short, (uint32_t)cmd, (uint32_t)magic);
 
         if (cmd == GC_CMD_SYNC_INFO) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(4u, module_tag, source_file, handler_fn, 0xecu, rx_sync);
+                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0xeeu, 0xecu), rx_sync);
             if (compact_enabled())
                 (void)compress_log_output(0x10000000u, rx_sync_short, rx_sync_short);
             if (message->which == GC_PAYLOAD_LANGUAGE) {
@@ -290,7 +292,7 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
             }
         } else if (cmd == GC_CMD_AUTO_CLOSE_SET) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(4u, module_tag, source_file, handler_fn, 0xfbu, rx_ac_set);
+                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0xfdu, 0xfbu), rx_ac_set);
             if (compact_enabled())
                 (void)compress_log_output(0x10000000u, rx_ac_set_short, rx_ac_set_short);
             if (message->which == GC_PAYLOAD_AUTO_CLOSE) {
@@ -301,13 +303,13 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
             }
         } else if (cmd < GC_CMD_AUTO_CLOSE_SET) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(4u, module_tag, source_file, handler_fn, 0xf6u, rx_ac_inquiry);
+                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0xf8u, 0xf6u), rx_ac_inquiry);
             if (compact_enabled())
                 (void)compress_log_output(0x10000000u, rx_ac_inquiry_short, rx_ac_inquiry_short);
             (void)module_dashboard_auto_close_response_inquiry_cmd_47132c(magic);
         } else {
             if (audio_log_flags() & 2u)
-                audio_log_extended(2u, module_tag, source_file, handler_fn, 0x105u, rx_unknown, (uint32_t)cmd);
+                audio_log_extended(2u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0x107u, 0x105u), rx_unknown, (uint32_t)cmd);
             if (compact_enabled())
                 (void)compress_log_output(0x08400000u, rx_unknown_short, rx_unknown_short, (uint32_t)cmd);
         }
@@ -315,7 +317,7 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
         uint8_t cmd = data[0];
         if (cmd == GC_PEER_GENERAL_SETTING) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(3u, module_tag, source_file, handler_fn, 0x10du, rx_general);
+                audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0x10fu, 0x10du), rx_general);
             if (compact_enabled())
                 (void)compress_log_output(0x0c000000u, rx_general_short, rx_general_short);
             if ((uint32_t)data[1] != audio_uart_display_locale_index) {
@@ -323,7 +325,7 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
                 g2_general_configure_language_dirty = 1u;
                 request_persist();
                 if (audio_log_flags() & 2u)
-                    audio_log_extended(3u, module_tag, source_file, handler_fn, 0x112u, rx_set_language,
+                    audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0x114u, 0x112u), rx_set_language,
                                        (uint32_t)data[1]);
                 if (compact_enabled())
                     (void)compress_log_output(0x0c400000u, rx_set_language_short, rx_set_language_short,
@@ -332,7 +334,7 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
         } else if (cmd == GC_PEER_GENERAL_INQUIRY) {
             uint8_t reply[10];
             if (audio_log_flags() & 2u)
-                audio_log_extended(4u, module_tag, source_file, handler_fn, 0x117u, rx_general);
+                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0x119u, 0x117u), rx_general);
             if (compact_enabled())
                 (void)compress_log_output(0x10000000u, rx_general_short, rx_general_short);
             audio_uart_buffer_zero(reply, sizeof(reply), 0u);
@@ -341,7 +343,7 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
             (void)audio_uart_handshake_send(GC_CHANNEL, reply, 2u, 0u, 5u);
         } else {
             if (audio_log_flags() & 2u)
-                audio_log_extended(2u, module_tag, source_file, handler_fn, 0x120u, rx_unknown, (uint32_t)cmd);
+                audio_log_extended(2u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0x122u, 0x120u), rx_unknown, (uint32_t)cmd);
             if (compact_enabled())
                 (void)compress_log_output(0x08400000u, rx_unknown_short, rx_unknown_short, (uint32_t)cmd);
         }
