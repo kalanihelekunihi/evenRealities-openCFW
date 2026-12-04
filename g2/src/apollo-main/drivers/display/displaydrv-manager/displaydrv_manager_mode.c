@@ -10,6 +10,7 @@
  *   6 timer tick: status check / recovery then full reflash, 8 set mode (arg6).
  * arg7 != 0 bypasses the dispatch gate. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 typedef struct {
     uint32_t id;     /* +0x00 */
@@ -50,7 +51,9 @@ void display_driver_thread_terminate_473aa4(void)
     }
 }
 
-/* Queues a panel mode change (message 8, mode in arg[6]); 1 s put timeout. */
+/* Queues a panel mode change (message 8, mode in arg[6]); 1 s put timeout.
+ * 2.2.7.14: same body at 0x474324 (listed removed; the TSV pairs that address
+ * with Disp_Mgr_ThreadHandler), log line 0xc1 -> 0xc2. */
 uint32_t display_device_mode_set_473bc4(uint8_t mode)
 {
     g2_displaydrv_message_t message;
@@ -61,7 +64,7 @@ uint32_t display_device_mode_set_473bc4(uint8_t mode)
     if (osMessageQueuePut(audio_display_driver_manager.queue, &message, 0u, 1000u) == 0)
         return 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module_tag, source_file, mode_set_fn, 0xc1u, send_failed);
+        audio_log_extended(2u, module_tag, source_file, mode_set_fn, G2_FW_SINCE(2, 2, 7, 14, 0xc2u, 0xc1u), send_failed);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x08000000u, send_failed_short, send_failed_short);
     return UINT32_MAX;

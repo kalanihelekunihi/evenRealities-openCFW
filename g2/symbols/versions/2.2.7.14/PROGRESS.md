@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:19 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:22 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,16 +15,16 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 232 |
-| changed-todo | 12 |
+| changed-done | 231 |
+| changed-todo | 13 |
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
-| removed-handled | 54 |
-| removed-todo | 10 |
+| removed-handled | 55 |
+| removed-todo | 9 |
 | removed-noC | 10 |
 
-Added spans: 43 of 102 are uncovered (9,066 bytes).
+Added spans: 42 of 102 are uncovered (8,782 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -299,6 +299,17 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
   (literal-pool reach only); AT^LOGTYPE is unchanged at 0x585a28 (its TSV row 0x5858f6 spans logcat..AT^LOGTYPE).
 - Still open: the readers of the two test flags in the AppDb NVM cluster (AppDbSetCacheByHash).
 - Fixed the rtos_config.c comment that named AT_LOGTYPE as the deep-sleep switch's caller.
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 01:22 CST: two "removed" rows found at new addresses
+
+- get_silent_mode_ui_showing is at 0x46a0d4 (same body); log line 0x18b -> 0x19f.
+- display_device_mode_set is at 0x474324 (same body; this is the address the TSV gives to
+  Disp_Mgr_ThreadHandler, which really starts at 0x4743a4); log line 0xc1 -> 0xc2.
+- Found, not ported: AppDbCheckValidRecord is at 0x47be20 and now calls the new AppDbDeleteRecord
+  0x47bb48 (NVM invalidation with RAM rollback, line 0x3de) and logs line 0x444 when the
+  invalidation is not confirmed; _AppDbPersistRecord 0x47ba70 rewrites once on a verify failure
+  (lines 0x3a9/0x3b2, failure counter RAM 0x20074b98). Part of the AppDb NVM cluster.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)
