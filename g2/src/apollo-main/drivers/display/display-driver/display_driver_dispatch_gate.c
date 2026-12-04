@@ -26,13 +26,13 @@ static void denied(uint32_t line,const char *message,const char *short_message) 
 uint32_t display_driver_dispatch_gate(void) {
     if(audio_uart_command_pending()==1u) return 1u;
     if(audio_ota_transfer_active()!=0u) {
-        denied(0x45u,ota,ota_compact);return 0u;
+        denied(G2_FW_SINCE(2, 2, 9, 22, 0x46u, 0x45u),ota,ota_compact);return 0u;
     }
     if(display_driver_wear_detect_49eb96()==0u) {
-        denied(0x4bu,wear,wear_compact);return 0u;
+        denied(G2_FW_SINCE(2, 2, 9, 22, 0x4cu, 0x4bu),wear,wear_compact);return 0u;
     }
     if(audio_uart_case_status()==1u) {
-        denied(0x51u,boxed,boxed_compact);return 0u;
+        denied(G2_FW_SINCE(2, 2, 9, 22, 0x52u, 0x51u),boxed,boxed_compact);return 0u;
     }
     return 1u;
 }

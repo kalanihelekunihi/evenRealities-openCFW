@@ -16,8 +16,8 @@ static const char short_message[]="[task.ring]Thread_SendEvtToRingTask = 0x%x";
 uint32_t Thread_SendEvtToRingTask(uint32_t flags) {
     uint32_t result=flags;
     if((audio_log_flags()&2u)!=0u) {
-        audio_log_extended(4u,module,path,function,374u,message,flags);
-        result=374u; /* native overwrites saved R0 stack slot with line number */
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 379u, 374u),message,flags);
+        result=G2_FW_SINCE(2, 2, 9, 22, 379u, 374u); /* native overwrites saved R0 stack slot with line number */
     }
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,short_message,short_message,flags);

@@ -366,7 +366,7 @@ void onboarding_news_container_switch_anim_ready_cb_50bfb0(void *a)
     m->is_switching = 0u;
     g2_onboarding_news_animating_20074d94 = 0;
     if (g2_onboarding_stock_flag_20074db8 == 0) {
-        log0(2u, switch_ready_fn, 0x7f3u, widget_closed, widget_closed_short);
+        log0(2u, switch_ready_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7ffu, 0x7f3u), widget_closed, widget_closed_short);
         return;
     }
     for (i = 0; i < NEWS_CONTAINERS; i++) {
@@ -394,7 +394,7 @@ void onboarding_news_scroll_anim_exec_cb_50c150(void *obj, int32_t y)
         audio_uart_lv_scroll_to_y_44ea04(obj, y, 0u);
         return;
     }
-    log0(2u, exec_fn, 0x82cu, exec_invalid, exec_invalid_short);
+    log0(2u, exec_fn, G2_FW_SINCE(2, 2, 9, 22, 0x838u, 0x82cu), exec_invalid, exec_invalid_short);
     g2_onboarding_news_anim_obj_20074d8c = NULL;
 }
 

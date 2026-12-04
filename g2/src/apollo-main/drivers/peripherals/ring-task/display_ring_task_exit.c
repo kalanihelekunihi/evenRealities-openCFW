@@ -27,8 +27,8 @@ void audio_uart_ring_exit_4c53a6(void) {
     if(audio_uart_ring_thread_manager.queue!=0) {
         (void)audio_queue_delete_peer(audio_uart_ring_thread_manager.queue);
         audio_uart_ring_thread_manager.queue=0;
-        log_exit(362u,deleted,deleted_short);
+        log_exit(G2_FW_SINCE(2, 2, 9, 22, 367u, 362u),deleted,deleted_short);
     }
-    log_exit(364u,exiting,exiting_short);
+    log_exit(G2_FW_SINCE(2, 2, 9, 22, 369u, 364u),exiting,exiting_short);
     for(;;)audio_delay(UINT32_MAX);
 }

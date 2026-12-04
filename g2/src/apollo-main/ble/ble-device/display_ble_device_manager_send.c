@@ -20,7 +20,7 @@ void audio_ble_device_manager_send(const uint8_t *message) {
     audio_ble_device_manager_queue_errors=(uint8_t)(audio_ble_device_manager_queue_errors+1u);
     if(audio_ble_device_manager_queue_errors==0u) return;
     if(audio_log_level()&2u)
-        audio_log_extended(2u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 274u, 268u),
+        audio_log_extended(2u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 301u, G2_FW_SINCE(2, 2, 7, 14, 274u, 268u)),
             "[DEV_SendMessage]osMessageQueuePut error:0x%x",status);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x08400000u,

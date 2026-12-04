@@ -59,3 +59,8 @@ new_address	name	verdict
 0x005E3AEA	lv_spinbox_updatevalue	relocation-only (342 bytes): bdiff: every differing byte is a mapped BL or pool word
 0x005F6F06	tt_face_load_cmap	relocation-only (62 bytes): bdiff: every differing byte is a mapped BL or pool word
 0x005F716C	tt_face_load_hhea	relocation-only (132 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00445C98	display_startup	log-line constant only: bdiff residual is the movw line 0x36f->0x3a6 (pool strings map); ported in app/slave-send/display_slave_send.c
+0x00445D7C	display_refresh	log-line constant only: line 0x38d->0x3c4 (movw->mov.w encoding), rest maps; ported in app/slave-send/display_slave_send.c
+0x00445E74	display_close	log-line constant only: line 0x3ab->0x3e2, rest maps; ported in app/slave-send/display_slave_send.c
+0x00521834	onboarding_news_container_switch_anim_ready_cb	log-line constant only: movw 0x7f3->0x7ff, rest maps; ported in ui/a-42-onboarding-news-scroll/ui_onboarding_news_scroll.c
+0x005219D4	onboarding_news_scroll_anim_exec_cb	log-line constant only: movw 0x82c->0x838, rest maps; ported in ui/a-42-onboarding-news-scroll/ui_onboarding_news_scroll.c

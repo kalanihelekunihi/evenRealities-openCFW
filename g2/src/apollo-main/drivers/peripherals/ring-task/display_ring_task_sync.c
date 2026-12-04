@@ -28,7 +28,7 @@ uint32_t audio_uart_ring_state_transition_4c9b86(uint32_t index) {
 uint32_t audio_uart_ring_resource_transition_4c9be2(uint32_t index) {
     uint32_t result=index;
     if((audio_log_flags()&2u)!=0u) {
-        audio_log_extended(3u,module,path,end_fn,447u,end_fmt,(uint8_t)index);
+        audio_log_extended(3u,module,path,end_fn,G2_FW_SINCE(2, 2, 9, 22, 458u, 447u),end_fmt,(uint8_t)index);
         result=447u;
     }
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)

@@ -27,3 +27,18 @@
   display_locale_data_20001588.c). 2.2.9.22 has 9 locales (ko between ja and zh-CN, records at
   0x77d69c) and 174 ids (tables stride 0x2b8 at RAM 0x2000169c..). A count-only change would
   over-read the 157-entry tables; a correct port needs regenerated tables, so it is deferred.
+
+## 2026-12-04 04:00 CST
+- Hand-ported line constants: display_slave_send.c (display_startup/refresh/close 0x3a6/0x3c4/0x3e2),
+  ui_onboarding_news_scroll.c (0x7ff, 0x838), display_driver_dispatch_gate.c (UledCtrlCheck
+  0x46/0x4c/0x52), ring task sync/event/exit (458, 379, 367/369), DEV_SendMessage 301.
+  5 changed rows reviewed (movw/mov.w line number only, rest maps).
+- Build 03:56; ident2 03:58: 2.2.7.14 and 2.2.8.4 identical, 2.2.6.10 identical except g2c DIFF.
+- Sim v22922c: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Tracker: changed-done 63, changed-todo 367, changed-noC 118, const-done 337/364, const-todo 26,
+  removed-handled 22, removed-todo 136, removed-noC 121; added 33/233.
+- Post-boot fixtures (emulator fixtures/gpu-first-*.json, firmware-display-ingress.json) are
+  pinned to the canonical patched 2.2.9.22 mainapp (sha f0bf809a, 78 tracepoint pins at stock
+  addresses). Our image has other addresses and still runs 2.2.8.4-era code for most functions, so
+  the fixture comparison is not meaningful yet; it needs symbol-based re-pinning in an overlay root
+  under build/ (emulator stays read-only). Not run.
