@@ -915,3 +915,14 @@ Still unwired before the sim (do not tag):
 - Callers come in later stages: menu_process_pending_fifo 0x4639bc, Menu_common_data_handler and the UI handler.
 - KNOWN GAP (found here): 922 grows the i18n key table to 174 keys (lookup 0x462a7c: count 0xae, table 0x20002f14). The C lookup audio_uart_page_460084 still searches the 157-key stock blob g2_stock_ram_20002928 (count 0x9d) in every build. So keys new in 922 fall back to the raw key text until the i18n tables are ported (separate item). The three keys used here are already in the 8.4 ROM strings, so this function is unaffected.
 - 12:03 CST: the M3a+M3b sources are not committed yet. ident `au` (M3a + both fill functions) shows 22 DIFF, the same list. Sim `au` is still running under load ~950. The source commit waits for a full verification cycle.
+- 12:10 CST: sim `au` passed: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## 12:18 CST: stage M3c: Menu_common_data_handler 922 delta + menu_process_pending_fifo 0x4639bc
+- ndiff 8.4 0x4609dc..0x461110 against 922 0x463e04..0x464594 (v22922/tp/handler_ndiff.txt) shows only these changes:
+  - All 13 log lines move. The first seven get +672 (386->1058, 389->1061, 395->1067, 403->1075, 408->1080, 414->1086, 422->1094). The six after the new check get +678 (429->1107, 433->1111, 439->1117, 446->1124, 457->1135, 463->1141).
+  - New `item_count == 0` reject: level 1, line 1100, mask 0x04000000, response(magic,1), returns -1. It sits after the count!=total check and before the lock.
+  - memset 0xb40 and stride 72 come from M3a automatically.
+  All 13 are gated with G2_FW_SINCE, plus the gated reject. The line constants were checked in the 922 object (#1058..#1141 and #1100 present).
+- An earlier scripted pass wrongly applied +672 to all 13 lines. The per-site check against the ndiff caught it and fixed the six later lines before any commit. I stopped my own stale `av` ident/sim runs.
+- menu_process_pending_fifo_4639bc added (gated, not called): if the FIFO is not empty, pop 5 into a zeroed 10-byte event, log line 895 level 4 mask 0x10400000, and run the shared menu_execute_fifo_event.
+- 12:28 CST: stage M3a+M3b+M3c verified on build `aw`. ident shows 22 DIFF, the same list. Sim `aw`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.

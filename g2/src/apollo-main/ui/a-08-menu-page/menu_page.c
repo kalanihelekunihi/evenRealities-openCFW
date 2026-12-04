@@ -14,7 +14,9 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#define MENU_ITEM_MAX        20u
+/* 2.2.9.22: 40 display / configured rows; the phone message still carries 20 (pb 0x7aa790). */
+#define MENU_ITEM_MAX        G2_FW_SINCE(2, 2, 9, 22, 40u, 20u)
+#define MENU_PB_ITEM_MAX     20u
 #define MENU_BUILTIN_COUNT   8u
 #define MENU_VISIBLE_ITEMS   5
 #define MENU_ANIM_TIME_RESUME 250u
@@ -37,8 +39,17 @@ typedef struct {
     uint8_t reserved[3];
     int32_t icon_num;      /* +0x2c */
     int32_t app_id;        /* +0x30 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 (menu_fill_items_from_nodes 0x46347c): rows built from a custom node keep it. */
+    uint32_t node_word16;  /* +0x34 node +16 */
+    uint32_t node_word20;  /* +0x38 node +20 */
+    const void *children;  /* +0x3c node +8 */
+    uint8_t child_count;   /* +0x40 node +12 */
+    uint8_t reserved_41[3];
+    const void *node;      /* +0x44 */
+#endif
 } g2_menu_page_item_t;
-_Static_assert(sizeof(g2_menu_page_item_t) == 0x34, "menu page item");
+_Static_assert(sizeof(g2_menu_page_item_t) == G2_FW_SINCE(2, 2, 9, 22, 0x48, 0x34), "menu page item");
 
 /* Decoded phone item (nanopb), 44 bytes like the kvMenuConfigureValue record item. */
 typedef struct {
@@ -59,7 +70,7 @@ typedef struct {
             uint32_t item_total_num;              /* +0x04 */
             uint16_t item_count;                  /* +0x08 */
             uint8_t pad_0a[2];
-            g2_menu_pb_item_t items[MENU_ITEM_MAX]; /* +0x0c */
+            g2_menu_pb_item_t items[MENU_PB_ITEM_MAX]; /* +0x0c */
         } send_data;
         uint32_t response_status;                 /* +0x04 0 ok, 1 failed */
     } ctx;
@@ -393,17 +404,17 @@ void menu_configure_value_save_to_flash_460580(void)
 uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data, uint32_t len)
 {
     /* ROM 0x762290 / 0x74b2ac */
-    MENU_LOG(fn_handler, 4u, 0x182u, 0x10400000u, "menu page recv data len = %d", len);
+    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x422u, 0x182u), 0x10400000u, "menu page recv data len = %d", len);
     menu_page_mutex_init_460178();
 
     if (source == MENU_SRC_UI) {
         /* ROM 0x74b2d4 / 0x72ab48 */
-        MENU_LOG(fn_handler, 4u, 0x185u, 0x10400000u, "menu page recv data from UI, len = %d", len);
+        MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x425u, 0x185u), 0x10400000u, "menu page recv data from UI, len = %d", len);
         if (len == 2u) {
             uint8_t anim_time = data[1];
             if (data[0] == 0u) {
                 /* ROM 0x76e050 / 0x75699c */
-                MENU_LOG(fn_handler, 4u, 0x18bu, 0x10400000u, "set menu anim time to %d", anim_time);
+                MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x42bu, 0x18bu), 0x10400000u, "set menu anim time to %d", anim_time);
                 menu_set_anim_time_46036a(anim_time);
             }
         }
@@ -413,7 +424,7 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
         return 0u;
 
     /* ROM 0x74b2fc / 0x72ab7c */
-    MENU_LOG(fn_handler, 4u, 0x193u, 0x10400000u, "menu page recv data from BLE, len = %d", len);
+    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x433u, 0x193u), 0x10400000u, "menu page recv data from BLE, len = %d", len);
     g2_menu_pb_msg_t *msg = &g2_menu_decode_msg;
     g2_pb_istream_t tmp;
     g2_pb_istream_t stream;
@@ -422,7 +433,7 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
     (void)audio_uart_display_area_copy_439c04(&stream, &tmp, sizeof stream);
     if ((uint8_t)audio_uart_pb_decode(&stream, g2_menu_pb_msgdesc, msg) == 0u) {
         /* ROM 0x7569c0 / 0x73ffd0 */
-        MENU_LOG(fn_handler, 1u, 0x198u, 0x04400000u, "menu protobuf decode failed: %s\n",
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x438u, 0x198u), 0x04400000u, "menu protobuf decode failed: %s\n",
                  stream.errmsg != NULL ? stream.errmsg : str_none);
         return 0xffffffffu;
     }
@@ -431,18 +442,18 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
     uint8_t magic = msg->magic_random;
     uint16_t which = msg->which_msg_ctx;
     /* ROM 0x6ee418 / 0x6e4220 */
-    MENU_LOG(fn_handler, 4u, 0x19eu, 0x10c00000u,
+    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x43eu, 0x19eu), 0x10c00000u,
              "menu page recv data from BLE, cmd = %d, magicRandom = %d, which_Msg_Ctx = %d",
              cmd, magic, which);
     if (cmd != 0u) {
         /* ROM 0x7355f4 / 0x7163a8 */
-        MENU_LOG(fn_handler, 1u, 0x1cfu, 0x04400000u, "menu page recv data from BLE, unknown cmd = %d", cmd);
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x475u, 0x1cfu), 0x04400000u, "menu page recv data from BLE, unknown cmd = %d", cmd);
         return 0u;
     }
     if (which != MENU_CTX_SEND_DATA) {
         (void)menu_response_info_cmd_4604c2(magic, 1u);
         /* ROM 0x6e8a88 / 0x6ddc54 */
-        MENU_LOG(fn_handler, 1u, 0x1c9u, 0x04400000u,
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x46fu, 0x1c9u), 0x04400000u,
                  "menu page recv data from BLE, which_Msg_Ctx is not sendData_tag, which_Msg_Ctx = %d",
                  which);
         return 0xffffffffu;
@@ -450,12 +461,20 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
 
     if (msg->ctx.send_data.item_count != msg->ctx.send_data.item_total_num) {
         /* ROM 0x6db100 / 0x6d7a44 */
-        MENU_LOG(fn_handler, 1u, 0x1a6u, 0x04800000u,
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x446u, 0x1a6u), 0x04800000u,
                  "menu page recv data from BLE, item_count != item_total_num, item_count = %d, item_total_num = %d",
                  msg->ctx.send_data.item_count, msg->ctx.send_data.item_total_num);
         (void)menu_response_info_cmd_4604c2(magic, 1u);
         return 0xffffffffu;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (msg->ctx.send_data.item_count == 0u) {
+        /* 2.2.9.22 0x4640ec: ROM 'menu page recv data from BLE, item_count == 0, reject' */
+        MENU_LOG(fn_handler, 1u, 1100u, 0x04000000u, "menu page recv data from BLE, item_count == 0, reject");
+        (void)menu_response_info_cmd_4604c2(magic, 1u);
+        return 0xffffffffu;
+    }
+#endif
 
     menu_page_mutex_lock_46018e();
     audio_uart_buffer_zero(g2_menu_page_items, sizeof g2_menu_page_items, 0u);
@@ -463,13 +482,13 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
         const g2_menu_pb_item_t *src = &msg->ctx.send_data.items[i];
         g2_menu_page_item_t *dst = &g2_menu_page_items[i];
         /* ROM 0x7569e4 / 0x7355c4 (lines 0x1ad, 0x1b7, 0x1be) */
-        MENU_LOG(fn_handler, 3u, 0x1adu, 0x0cc00000u, "text = %s,app_id = %d,app_type = %d",
+        MENU_LOG(fn_handler, 3u, G2_FW_SINCE(2, 2, 9, 22, 0x453u, 0x1adu), 0x0cc00000u, "text = %s,app_id = %d,app_type = %d",
                  ITEM_TEXT(dst), dst->app_id, dst->app_type);
         if (src->app_type == 0u) {
             if (menu_builtin_app_info_get_460450(src->app_id, &dst->icon, dst->text,
                                                  &dst->text_res, &dst->app_type) != 0) {
                 /* ROM 0x6fb4a4 / 0x6e8a34 */
-                MENU_LOG(fn_handler, 1u, 0x1b1u, 0x04400000u,
+                MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x457u, 0x1b1u), 0x04400000u,
                          "menu page recv data from BLE, get builtin app info failed, app_id = %d",
                          src->app_id);
                 (void)menu_response_info_cmd_4604c2(magic, 1u);
@@ -477,7 +496,7 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
                 return 0xffffffffu;
             }
             dst->app_id = src->app_id;
-            MENU_LOG(fn_handler, 3u, 0x1b7u, 0x0cc00000u, "text = %s,app_id = %d,app_type = %d",
+            MENU_LOG(fn_handler, 3u, G2_FW_SINCE(2, 2, 9, 22, 0x45du, 0x1b7u), 0x0cc00000u, "text = %s,app_id = %d,app_type = %d",
                      ITEM_TEXT(dst), dst->app_id, dst->app_type);
         } else {
             dst->app_id = src->app_id;
@@ -485,7 +504,7 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
             dst->app_type = CUSTOM_APP_TYPE;
             dst->icon = g2_menu_custom_app_icon;
             (void)audio_queue_copy_bytes(dst->text, src->text_name, g2_log_module_length(src->text_name));
-            MENU_LOG(fn_handler, 3u, 0x1beu, 0x0cc00000u, "text = %s,app_id = %d,app_type = %d",
+            MENU_LOG(fn_handler, 3u, G2_FW_SINCE(2, 2, 9, 22, 0x464u, 0x1beu), 0x0cc00000u, "text = %s,app_id = %d,app_type = %d",
                      ITEM_TEXT(dst), dst->app_id, dst->app_type);
         }
     }
@@ -726,10 +745,15 @@ void menu_trigger_rubber_band_effect_46137c(bool at_top)
  * Node: 32-byte entries; +8 children, +12 child count, +30 kind (1 = switch group),
  * +31 switch on. Sub-state table: 15 x 20 bytes at RAM 0x200712f4. */
 typedef struct g2_menu_node_922 {
-    uint8_t  hdr[8];
+    const void *icon;                  /* +0 (copied to item +0x00 by 0x46347c) */
+    const char *name;                  /* +4 (strncpy 31 to item +0x04) */
     struct g2_menu_node_922 *children; /* +8 */
     uint8_t  child_count;              /* +12 */
-    uint8_t  body[17];
+    uint8_t  pad_13[3];
+    uint32_t word16;                   /* +16 (item +0x34) */
+    uint32_t word20;                   /* +20 (item +0x38) */
+    uint8_t  body_24[5];
+    uint8_t  position;                 /* +29 1-based top-level slot, 0 = default order (0x4635ec) */
     uint8_t  kind;                     /* +30 */
     uint8_t  switch_on;                /* +31 */
 } g2_menu_node_922_t;
@@ -761,13 +785,14 @@ const g2_menu_node_922_t *g2_menu_pending_nodes_922; /* RAM 0x20076a10 */
 uint8_t g2_menu_pending_count_922;            /* RAM 0x20077392 */
 uint32_t g2_menu_pending_owner_922;           /* RAM 0x20076a14 */
 uint8_t g2_menu_pending_hide_922;             /* RAM 0x20077393 */
-/* RAM 0x200032dc (.data): set to 6000 by menu_clear_custom; initial value assumed 6000. */
+/* RAM 0x200032dc (.data): set to 6000 by menu_clear_custom; initial value 0x1770 = 6000 (stock
+ * .data init image). */
 uint32_t g2_menu_timeout_ms_922 = 6000u;
 uint8_t g2_menu_custom_active_922;            /* RAM 0x2007738c */
 uint32_t g2_menu_custom_pending_922;          /* RAM 0x20076a00 */
 volatile uint8_t g2_menu_mode_922;            /* RAM 0x2007738e */
-/* RAM 0x200032d8 (.data). Initial value assumed 1 (realign only ever writes 1); the .data
- * image is compressed, check against a RAM dump before the tag. */
+/* RAM 0x200032d8 (.data), initial value 1 (stock .data init image, decoded with
+ * v22922/iarinit922.py from the __iar_data_init3 table 0x784CE0). */
 volatile uint32_t g2_menu_req_922 = 1u;
 
 static const char fn_sub_state_get[] = "menu_sub_state_get";     /* 2.2.9.22 ROM 0x7aa7b8 */
@@ -1006,5 +1031,183 @@ void menu_clear_custom_463388(uint32_t owner_sid)
                  owner_sid, g2_menu_custom_owner_922);
     }
     menu_page_mutex_unlock_4601ea();
+}
+
+/* ---- 2.2.9.22 stage M3b: menu_fill_items_from_nodes 0x46347c ----
+ * Rebuilds the 40-row display table from a node list, with an optional "back"
+ * row first (icon ROM 0x792260, text_res 0xff1, app_type 3). Node rows get
+ * app_type 2 / text_res 0xff0 and keep the node pointer and fields at +0x34..+0x44.
+ * The row count goes to g2_menu_item_count (922 RAM 0x200769e0). */
+extern char *strncpy(char *, const char *, size_t); /* IAR strncpy, 2.2.9.22 0x44deac */
+extern const struct g2_icon_descriptor g2_img_dsc_922_792260; /* 2.2.9.22 ROM 0x792260 */
+static const char fn_fill_items[] = "menu_fill_items_from_nodes"; /* 2.2.9.22 ROM 0x7966bc */
+
+void menu_fill_items_from_nodes_46347c(const g2_menu_node_922_t *nodes, int32_t count, uint8_t with_back)
+{
+    int32_t n = 0;
+    audio_uart_buffer_zero(g2_menu_display_items, sizeof g2_menu_display_items, 0u);
+    if (with_back != 0u) {
+        g2_menu_display_items[0].icon = &g2_img_dsc_922_792260;
+        g2_menu_display_items[0].text[0] = '\0';
+        g2_menu_display_items[0].app_type = 3u;
+        g2_menu_display_items[0].text_res = 0xff1u;
+        n = 1;
+    }
+    if ((int32_t)MENU_ITEM_MAX - n < count) {
+        /* 2.2.9.22 ROM 0x719a0c / 0x704e2c */
+        MENU_LOG(fn_fill_items, 1u, 750u, 0x04800000u,
+                 "menu_fill_items_from_nodes: count %d exceeds capacity, truncate to %d",
+                 count, (int32_t)MENU_ITEM_MAX - n);
+        count = (int32_t)MENU_ITEM_MAX - n;
+    }
+    for (int32_t i = 0; i < count; i++) {
+        const g2_menu_node_922_t *node = &nodes[i];
+        g2_menu_page_item_t *item = &g2_menu_display_items[n];
+        item->icon = node->icon;
+        if (node->name != NULL)
+            (void)strncpy(item->text, node->name, 31u);
+        item->app_type = 2u;
+        item->text_res = 0xff0u;
+        item->node_word16 = node->word16;
+        item->node_word20 = node->word20;
+        item->children = node->children;
+        item->child_count = node->child_count;
+        item->node = node;
+        n++;
+    }
+    g2_menu_item_count = n;
+}
+
+/* ---- 2.2.9.22 stage M3b: menu_fill_custom_top_level 0x4635ec ----
+ * Custom top level: the nodes (placed at their 1-based +29 position when every
+ * position is valid and unique, otherwise in order), plus fixed rows
+ * "display off" (kind 1, text_res 0xff2, omitted when bit 0 of flags is set),
+ * "brightness" (kind 2, 0xff4) and "close" (kind 3, 0xff3), filled into free slots. */
+static const char fn_fill_top[] = "menu_fill_custom_top_level"; /* 2.2.9.22 ROM 0x7966d8 */
+
+static void menu_fill_node_item_922(g2_menu_page_item_t *item, const g2_menu_node_922_t *node)
+{
+    item->icon = node->icon;
+    if (node->name != NULL)
+        (void)strncpy(item->text, node->name, 31u);
+    item->app_type = 2u;
+    item->text_res = 0xff0u;
+    item->node_word16 = node->word16;
+    item->node_word20 = node->word20;
+    item->children = node->children;
+    item->child_count = node->child_count;
+    item->node = node;
+}
+
+static void menu_fill_fixed_item_922(g2_menu_page_item_t *item, const char *key, uint32_t text_res)
+{
+    item->icon = NULL;
+    (void)strncpy(item->text, audio_uart_page_45fffe(key, audio_uart_page_460084(key)), 31u);
+    item->app_type = 3u;
+    item->text_res = text_res;
+}
+
+void menu_fill_custom_top_level_4635ec(const g2_menu_node_922_t *nodes, int32_t count, uint32_t flags)
+{
+    uint8_t used[40];
+    const g2_menu_node_922_t *slots[40];
+    uint8_t kinds[40];
+    bool no_display_off;
+    int32_t fixed;
+    int32_t n;
+    int32_t total;
+    bool use_pos = false;
+    bool bad = false;
+    int32_t cur;
+
+    audio_uart_buffer_zero(g2_menu_display_items, sizeof g2_menu_display_items, 0u);
+    no_display_off = (flags & 1u) != 0u;
+    fixed = no_display_off ? 2 : 3;
+    n = (nodes != NULL) ? count : 0;
+    if ((int32_t)MENU_ITEM_MAX - fixed < n) {
+        /* 2.2.9.22 ROM 0x723068 / 0x711ec4 */
+        MENU_LOG(fn_fill_top, 1u, 795u, 0x04800000u,
+                 "menu_fill_custom_top_level: middle count %d exceeds %d, truncate",
+                 count, (int32_t)MENU_ITEM_MAX - fixed);
+        n = (int32_t)MENU_ITEM_MAX - fixed;
+    }
+    total = n + fixed;
+
+    audio_uart_buffer_zero(used, sizeof used, 0u);
+    for (int32_t i = 0; i < n; i++) {
+        uint8_t pos = nodes[i].position;
+        if (pos == 0u)
+            continue;
+        if (total < (int32_t)pos || used[pos - 1u] != 0u) {
+            bad = true;
+            /* 2.2.9.22 ROM 0x6f1a60 / 0x6eff8c */
+            MENU_LOG(fn_fill_top, 1u, 811u, 0x04800000u,
+                     "menu_fill_custom_top_level: bad position %d on item %d (conflict/out-of-range), fallback to default order",
+                     pos, i);
+            break;
+        }
+        used[pos - 1u] = 1u;
+        use_pos = true;
+    }
+    if (bad)
+        use_pos = false;
+
+    for (int32_t i = 0; i < 40; i++)
+        slots[i] = NULL;
+    audio_uart_buffer_zero(kinds, sizeof kinds, 0u);
+    if (use_pos) {
+        for (int32_t i = 0; i < n; i++) {
+            if (nodes[i].position != 0u)
+                slots[nodes[i].position - 1u] = &nodes[i];
+        }
+    }
+    cur = 0;
+    if (!no_display_off) {
+        while (slots[cur] != NULL)
+            cur++;
+        kinds[cur++] = 1u;
+    }
+    for (int32_t i = 0; i < n; i++) {
+        if (use_pos && nodes[i].position != 0u)
+            continue;
+        while (slots[cur] != NULL)
+            cur++;
+        slots[cur++] = &nodes[i];
+    }
+    while (slots[cur] != NULL)
+        cur++;
+    kinds[cur++] = 2u;
+    while (slots[cur] != NULL)
+        cur++;
+    kinds[cur] = 3u;
+
+    for (int32_t j = 0; j < total; j++) {
+        g2_menu_page_item_t *item = &g2_menu_display_items[j];
+        if (kinds[j] == 1u)
+            menu_fill_fixed_item_922(item, "ID_GENERAL_DISPLAY_OFF", 0xff2u); /* 2.2.9.22 ROM 0x7a24b8 */
+        else if (kinds[j] == 2u)
+            menu_fill_fixed_item_922(item, "ID_GENERAL_BRIGHTNESS", 0xff4u);  /* 2.2.9.22 ROM 0x7a24d0 */
+        else if (kinds[j] == 3u)
+            menu_fill_fixed_item_922(item, "ID_GENERAL_CLOSE", 0xff3u);       /* 2.2.9.22 ROM 0x7aa7e0 */
+        else if (slots[j] != NULL)
+            menu_fill_node_item_922(item, slots[j]);
+    }
+    g2_menu_item_count = total;
+}
+
+/* ---- 2.2.9.22 stage M3b: menu_process_pending_fifo 0x4639bc ----
+ * 922 factors the "pop one queued event and run it" step out of the anim
+ * callbacks (log line 895). Only caller: the new anim-done handler 0x467f8c
+ * (later stage), which deletes the timer 0x20076a0c and clears 0x2007738a first. */
+static const char fn_pending_fifo[] = "menu_process_pending_fifo"; /* 2.2.9.22 ROM 0x7966f4 */
+
+void menu_process_pending_fifo_4639bc(void)
+{
+    if (!menu_event_fifo_is_empty_4602b6()) {
+        uint8_t event[10];
+        audio_uart_buffer_zero(event, sizeof event, 0u);
+        /* 2.2.9.22 ROM 0x765ca0 / 0x74eda4 */
+        MENU_POP_AND_EXECUTE(fn_pending_fifo, 895u, event);
+    }
 }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

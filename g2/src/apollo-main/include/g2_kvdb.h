@@ -31,7 +31,8 @@ typedef int32_t (*g2_kvdb_migration_fn)(void);
 
 #define G2_KVDB_MAGIC 0x5a000020u      /* "kvMagic" value */
 #define G2_KVDB_MENU_MAGIC 0x5555aaaau /* kvMenuConfigureValue header */
-#define G2_KVDB_MENU_ITEM_MAX 20u
+/* 2.2.9.22 SVC_KvdbReadMenuConfigureValue 0x49fdf0: record 0x6e8 = 40 items. */
+#define G2_KVDB_MENU_ITEM_MAX G2_FW_SINCE(2, 2, 9, 22, 40u, 20u)
 
 /* Generic 12-byte record: kvTimeFormat, kvTemperatureUnit, kvAlsScale.
  * Payload field names are not recoverable from the store code. */
@@ -104,7 +105,7 @@ typedef struct {
     uint8_t reserved[3];
     g2_kvdb_menu_item_t items[G2_KVDB_MENU_ITEM_MAX]; /* +0x008 */
 } g2_kvdb_menu_configure_t;
-_Static_assert(sizeof(g2_kvdb_menu_configure_t) == 0x378, "kvMenuConfigureValue");
+_Static_assert(sizeof(g2_kvdb_menu_configure_t) == G2_FW_SINCE(2, 2, 9, 22, 0x6e8, 0x378), "kvMenuConfigureValue");
 
 /* db_api */
 void _flashDBMutexInit(void);

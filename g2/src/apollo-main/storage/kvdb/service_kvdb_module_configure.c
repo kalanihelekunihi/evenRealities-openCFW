@@ -20,8 +20,17 @@ typedef struct {
     uint8_t reserved[3];
     int32_t icon_num;      /* +0x2c */
     int32_t app_id;        /* +0x30 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 (menu_fill_items_from_nodes 0x46347c): rows built from a custom node keep it. */
+    uint32_t node_word16;  /* +0x34 node +16 */
+    uint32_t node_word20;  /* +0x38 node +20 */
+    const void *children;  /* +0x3c node +8 */
+    uint8_t child_count;   /* +0x40 node +12 */
+    uint8_t reserved_41[3];
+    const void *node;      /* +0x44 */
+#endif
 } g2_menu_page_item_t;
-_Static_assert(sizeof(g2_menu_page_item_t) == 0x34, "menu page item");
+_Static_assert(sizeof(g2_menu_page_item_t) == G2_FW_SINCE(2, 2, 9, 22, 0x48, 0x34), "menu page item");
 
 #define LANGUAGE_COUNT G2_FW_SINCE(2, 2, 8, 4, 9u, 8u) /* 2.2.8.4 _kvdbUpdataLanguage 0x493a6c: ninth language */
 #define DASHBOARD_AUTO_CLOSE_DEFAULT 10u

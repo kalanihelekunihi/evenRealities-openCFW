@@ -27,15 +27,21 @@ const struct {
     uint8_t reserved[3];
     int32_t icon_num;
     int32_t app_id;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t node_fields[5]; /* 2.2.9.22 ROM 0x6d7890: rows are 0x48 bytes, the new tail is zero */
+#define G2_MENU_BUILTIN_TAIL , {0u, 0u, 0u, 0u, 0u}
+#else
+#define G2_MENU_BUILTIN_TAIL
+#endif
 } g2_menu_builtin_apps[8] = {
-    {&g2_img_dsc_76e7dc, "ID_MENU_NOTIFICATIONS", 1u, 0u, {0u, 0u, 0u}, 0, 4},
-    {&g2_img_dsc_76a24c, "ID_MENU_CONVERSATE", 2u, 0u, {0u, 0u, 0u}, 0, 11},
-    {&g2_img_dsc_772960, "ID_MENU_TELEPROMPT", 3u, 0u, {0u, 0u, 0u}, 0, 6},
-    {&g2_img_dsc_773a00, "ID_MENU_TRANSLATE", 4u, 0u, {0u, 0u, 0u}, 0, 5},
-    {&g2_img_dsc_76e638, "ID_MENU_NAVIGATE", 5u, 0u, {0u, 0u, 0u}, 0, 8},
-    {&g2_img_dsc_76b6f8, "ID_MENU_EVEN_AI", 6u, 0u, {0u, 0u, 0u}, 0, 7},
-    {&g2_img_dsc_76a94c, "ID_MENU_DASHBOARD", 7u, 0u, {0u, 0u, 0u}, 0, 1},
-    {&g2_img_dsc_771dac, "ID_MENU_SILENT_MODE", 8u, 0u, {0u, 0u, 0u}, 0, 266},
+    {&g2_img_dsc_76e7dc, "ID_MENU_NOTIFICATIONS", 1u, 0u, {0u, 0u, 0u}, 0, 4 G2_MENU_BUILTIN_TAIL},
+    {&g2_img_dsc_76a24c, "ID_MENU_CONVERSATE", 2u, 0u, {0u, 0u, 0u}, 0, 11 G2_MENU_BUILTIN_TAIL},
+    {&g2_img_dsc_772960, "ID_MENU_TELEPROMPT", 3u, 0u, {0u, 0u, 0u}, 0, 6 G2_MENU_BUILTIN_TAIL},
+    {&g2_img_dsc_773a00, "ID_MENU_TRANSLATE", 4u, 0u, {0u, 0u, 0u}, 0, 5 G2_MENU_BUILTIN_TAIL},
+    {&g2_img_dsc_76e638, "ID_MENU_NAVIGATE", 5u, 0u, {0u, 0u, 0u}, 0, 8 G2_MENU_BUILTIN_TAIL},
+    {&g2_img_dsc_76b6f8, "ID_MENU_EVEN_AI", 6u, 0u, {0u, 0u, 0u}, 0, 7 G2_MENU_BUILTIN_TAIL},
+    {&g2_img_dsc_76a94c, "ID_MENU_DASHBOARD", 7u, 0u, {0u, 0u, 0u}, 0, 1 G2_MENU_BUILTIN_TAIL},
+    {&g2_img_dsc_771dac, "ID_MENU_SILENT_MODE", 8u, 0u, {0u, 0u, 0u}, 0, 266 G2_MENU_BUILTIN_TAIL},
 };
 
 struct pb_msgdesc_candidate {
@@ -102,11 +108,11 @@ static const struct pb_msgdesc_candidate pb_desc_77967c = { /* ROM 0x77967c */
 
 const int32_t g2_menu_item_height = 50; /* ROM 0x78f2c8 */
 
-__attribute__((aligned(4))) uint8_t g2_menu_display_items[0x410]; /* RAM 0x2006a8fc; extern view: g2_menu_page_item_t g2_menu_display_items[MENU_ITEM_MAX]; */
+__attribute__((aligned(4))) uint8_t g2_menu_display_items[G2_FW_SINCE(2, 2, 9, 22, 0xb40, 0x410)]; /* RAM 0x2006a8fc (2.2.9.22 0x20063260, 40 x 0x48); extern view: g2_menu_page_item_t g2_menu_display_items[MENU_ITEM_MAX]; */
 
 __attribute__((aligned(4))) uint8_t g2_menu_event_fifo[0x106]; /* RAM 0x2006ffd8; extern view: g2_menu_event_fifo_t g2_menu_event_fifo; */
 
-void *g2_menu_item_objs[20]; /* RAM 0x20072c18 */
+void *g2_menu_item_objs[G2_FW_SINCE(2, 2, 9, 22, 40, 20)]; /* RAM 0x20072c18 (2.2.9.22 0x20073290, 40 rows) */
 
 int32_t g2_menu_configure_dirty; /* RAM 0x200746e8 */
 

@@ -17,10 +17,20 @@ typedef struct {
     uint8_t reserved[3];
     int32_t icon_num;      /* +0x2c */
     int32_t app_id;        /* +0x30 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 (menu_fill_items_from_nodes 0x46347c): rows built from a custom node keep it. */
+    uint32_t node_word16;  /* +0x34 node +16 */
+    uint32_t node_word20;  /* +0x38 node +20 */
+    const void *children;  /* +0x3c node +8 */
+    uint8_t child_count;   /* +0x40 node +12 */
+    uint8_t reserved_41[3];
+    const void *node;      /* +0x44 */
+#endif
 } g2_menu_page_item_t;
-_Static_assert(sizeof(g2_menu_page_item_t) == 0x34, "menu page item");
+_Static_assert(sizeof(g2_menu_page_item_t) == G2_FW_SINCE(2, 2, 9, 22, 0x48, 0x34), "menu page item");
 
-#define G2_MENU_ITEM_MAX 20
+/* 2.2.9.22: 40 rows (display 0x20063260 / configured 0x20063da0, 40 x 0x48). */
+#define G2_MENU_ITEM_MAX G2_FW_SINCE(2, 2, 9, 22, 40, 20)
 #define G2_MENU_DEFAULT_ITEM_COUNT 8
 #define G2_MENU_VISIBLE_ROWS 5
 

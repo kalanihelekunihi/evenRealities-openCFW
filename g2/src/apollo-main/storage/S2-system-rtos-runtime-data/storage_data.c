@@ -94,7 +94,7 @@ uint8_t g2_flashdb_print_buffer[1024] __attribute__((aligned(4)));
 uint8_t g2_littlefs_boot_count_file[0x54] __attribute__((aligned(4)));
 
 /* Menu configuration (menu_page.c / service_kvdb_module_configure.c). */
-uint8_t g2_menu_page_items[0x410] __attribute__((aligned(4))); /* RAM 0x2006ad0c, 20 rows */
+uint8_t g2_menu_page_items[G2_FW_SINCE(2, 2, 9, 22, 0xb40, 0x410)] __attribute__((aligned(4))); /* RAM 0x2006ad0c, 20 rows (2.2.9.22 0x20063da0, 40 x 0x48) */
 int32_t g2_menu_use_ext_items;                                 /* RAM 0x200746fc */
 int32_t g2_menu_ext_item_count;                                /* RAM 0x20074700 */
 
