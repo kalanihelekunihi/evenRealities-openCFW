@@ -593,3 +593,35 @@ The request_gen and inflight_mode definitions are now non-volatile, to match the
 Build rc=0 for all four versions; ident2 20 DIFF. Object checked: immediates 0x13e/0x144/0x14b/0x168/0xb3b0/0xfa0/0x7d0 present, in stock call order.
 Still unwired (do not tag): _connUpdateFinishInd 0x47b96c (in-progress clear + retry sites + link_fast); APP_ConnectParamHandler 0x47c418; APP_ConnectParamSetSlowMode 0x47c2fc + 0x47c378 and their callers; the 0x47c362 getter caller 0x44642e.
 Note: until _connUpdateFinishInd clears in-progress, the 922 build relies on the 45 s stuck path. Do not sim-validate before stage 2c.
+
+## 09:12 CST: stage 2c: _connUpdateFinishInd 0x47b96c wired, STILL PARTIAL
+
+(The 2b heading above says 09:05; it was committed at 09:03 Mac time.)
+The new body sits under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`; the old body is kept verbatim under `#else`. Read against stock 0x47b96c..0x47c13e:
+- Logs moved to lines 0x23c..0x240, 0x247 (now "target=%s hope=%s": inflight, then requested) and 0x248.
+- Failure with nothing in flight: "peer/stale ..." (0x254), then ignored.
+- Failure with a request in flight:
+  - 0x257 log, _otaFastRejectTrack(inflight, 1), link-event trace on the inflight mode, reject tick, throttle=1.
+  - New cells: failed mode 0x20004d81, explicit-reject flag 0x20077326. in-progress cleared.
+  - 0x0c/0x3b: log 0x26e, then retry in 30 s. Otherwise: retry in 10 s and _firstConnectCycleFinish(0).
+  - The retry mode is pending if the generation moved on, else inflight.
+- Success:
+  - Cache the parameters, plus ble_diag_conn_params_set(1, ...) (0x4cc614).
+  - link_fast = interval < 25 && latency == the iOS fast profile latency.
+  - Nothing in flight: peer-initiated reconcile (current mode, is_fast, budget acquire with the 0x290 log, or release; throttle clear when the failed mode matches; OTA reject reset; log 0x29d).
+  - Something in flight: target check (slow: interval >= 36; fast: link_fast rule).
+    - Fail: 0x2ad log, throttle=0, in-progress=0, retry 2/4 s, then cycle finish(0).
+    - Ok: current mode, is_fast, 0x2ba log, OTA reject reset, release on slow, throttle=0, in-progress=0, then cycle finish(1).
+- Strings 2.2.9.22 dropped (hope_mode, peer_rejected, retry_30s, the old first_connect pair) are now under `#if !G2_FW_AT_LEAST(2,2,9,22)`.
+Correction to 2b: stock 0x20077327 is the 2.2.9.22 home of audio_ble_connect_request_pending (0x20074f91 in 2.2.8.4).
+- The 922 _connectParamReq_impl (0x47ae4c) reads it for its own 45 s stuck check.
+- The 922 path now uses that cell (`#define conn_update_in_progress`), and the separate _922 variable is gone.
+- Consequence: **_connectParamReq_impl 0x47ae4c must be ported before the sim.** Its old body still sets pending=1 before sending the message and runs the "duplicate request" check, which in 922 became "defer: ll procedure in flight" plus the stuck resync.
+Object checked: all line immediates present; 30000/10000/2000/4000 present; tail-merged fail paths end in _firstConnectCycleFinish(0) and the ok path in _firstConnectCycleFinish(1); the callee set matches stock.
+Gap found, not fixed (pre-existing, outside 922): the 2.2.8.4 and earlier C bodies omit the stock call 0x4ba1da(1, interval, latency, timeout) (ble_diag_conn_params_set) on success. Fixing it would change ident, so it is left for a separate change.
+Build rc=0 for all four versions; ident2 20 DIFF.
+Still unwired (do not tag):
+1. _connectParamReq_impl 0x47ae4c (newly found; see above).
+2. APP_ConnectParamHandler 0x47c418.
+3. APP_ConnectParamSetSlowMode 0x47c2fc + 0x47c378, and their callers.
+4. The 0x47c362 getter caller 0x44642e.

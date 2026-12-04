@@ -199,28 +199,36 @@ static const char update_status_short[] =
     "[ble.param]connection update status = 0x%x role = %d(0=master)"; /* ROM 0x708f24 */
 static const char new_params[] = "new:%d,%d(%d)"; /* ROM 0x784e90 */
 static const char new_params_short[] = "[ble.param]new:%d,%d(%d)"; /* ROM 0x76921c */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 dropped this message */
 static const char hope_mode[] = "conn_params update_event sCurrentParamsHopeUpdataMode=%s"; /* ROM 0x712424 */
 static const char hope_mode_short[] =
     "[ble.param]conn_params update_event sCurrentParamsHopeUpdataMode=%s"; /* ROM 0x7000a0 */
+#endif
 static const char new_vs_slow[] = "  new:%d,%d(%d)  slow:%d,%d(%d)"; /* ROM 0x75dc70 */
 static const char new_vs_slow_short[] = "[ble.param]  new:%d,%d(%d)  slow:%d,%d(%d)"; /* ROM 0x73bf88 */
 static const char update_failed[] = "Connection parameter update failed/rejected with status 0x%02x"; /* ROM 0x708f64 */
 static const char update_failed_short[] =
     "[ble.param]Connection parameter update failed/rejected with status 0x%02x"; /* ROM 0x6f1684 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 dropped this message */
 static const char peer_rejected[] =
     "Connection parameter update rejected by peer (status=0x%02x), will retry after 30s"; /* ROM 0x6e6184 */
 static const char peer_rejected_short[] =
     "[ble.param]Connection parameter update rejected by peer (status=0x%02x), will retry after 30s"; /* ROM 0x6dc3f4 */
+#endif
 static const char mode_fail[] = "conn_params update %s fail xxxxxxxxxxx"; /* ROM 0x7475e4 */
 static const char mode_fail_short[] = "[ble.param]conn_params update %s fail xxxxxxxxxxx"; /* ROM 0x726c1c */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 dropped this message */
 static const char retry_30s[] = "Connection parameter update failed, will retry after 30s"; /* ROM 0x712460 */
 static const char retry_30s_short[] =
     "[ble.param]Connection parameter update failed, will retry after 30s"; /* ROM 0x7000e4 */
+#endif
 static const char mode_ok[] = "conn_params update %s ok *********"; /* ROM 0x751cf8 */
 static const char mode_ok_short[] = "[ble.param]conn_params update %s ok *********"; /* ROM 0x731694 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 dropped this message */
 static const char first_connect[] = "--> sFirstConnectFlag sCurrentParamsHopeUpdataMode = %d"; /* ROM 0x71be40 */
 static const char first_connect_short[] =
     "[ble.param]--> sFirstConnectFlag sCurrentParamsHopeUpdataMode = %d"; /* ROM 0x700128 */
+#endif
 static const char ota_fast_msg[] = "APP_ConnectParamOTASetFastMode"; /* ROM 0x75dd30 */
 static const char ota_fast_short[] = "[ble.param]APP_ConnectParamOTASetFastMode"; /* ROM 0x73bfe0 */
 static const char fast_invalid[] = "EVEN_CONN_PARAMS_FAST: invalid connId %d, skip"; /* ROM 0x7316c4 */
@@ -275,8 +283,13 @@ extern uint8_t audio_ble_inflight_conn_mode_922;
 extern uint32_t audio_ble_inflight_tick_922;
 extern uint32_t audio_ble_request_gen_922;
 extern uint32_t audio_ble_sent_gen_922;
-/* RAM 0x20077327: a connection update is on the air (set when DmConnUpdate is issued). */
-volatile uint8_t audio_ble_conn_update_in_progress_922;
+/* RAM 0x20077327 (2.2.9.22 home of audio_ble_connect_request_pending): a connection update is on
+ * the air; set when DmConnUpdate is issued, cleared by _connUpdateFinishInd or the 45 s resync. */
+#define conn_update_in_progress audio_ble_connect_request_pending
+/* RAM 0x20004d81: mode of the last failed attempt; 0x20077326: that failure was an explicit
+ * reject (0x0c/0x3b). Both feed the fast-mode throttle (0x47c378). */
+uint8_t audio_ble_failed_conn_mode_922;
+uint8_t audio_ble_explicit_reject_922;
 static const char stuck_msg[] = "[CPARAM] in-progress stuck >%dms (target=%d), resync";
 static const char stuck_short[] = "[ble.param][CPARAM] in-progress stuck >%dms (target=%d), resync";
 static const char defer_ll_msg[] = "[CPARAM] %s deferred: ll-in-progress (target=%d)";
@@ -290,7 +303,7 @@ static const char defer_idle_short[] = "[ble.param][CPARAM] %s deferred: link-no
 void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
 {
     uint8_t idle;
-    if (audio_ble_conn_update_in_progress_922 != 0u) {
+    if (conn_update_in_progress != 0u) {
         if (osKernelGetTickCount() - audio_ble_inflight_tick_922 < CONN_UPDATE_STUCK_MS + 1u) {
             (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
             audio_event_loop_push_delayed(CONNECT_PARAM_REQ, mode, mode == MODE_FAST ? 2000u : 4000u);
@@ -300,7 +313,7 @@ void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
         }
         PARAM_LOG(1u, 0x04800000u, slave_update_fn, 0x13eu, stuck_msg, stuck_short,
                   CONN_UPDATE_STUCK_MS, audio_ble_inflight_conn_mode_922);
-        audio_ble_conn_update_in_progress_922 = 0u;
+        conn_update_in_progress = 0u;
     }
     idle = DmConnCheckIdle(cb->conn_id) == 0u;
     PARAM_LOG(4u, 0x10c00000u, slave_update_fn, 0x14bu, check_idle, check_idle_short,
@@ -314,7 +327,7 @@ void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
         spec.sup_timeout = selected_profile()->sup_timeout;
         spec.min_ce_len = 0u;
         spec.max_ce_len = 0xffffu;
-        audio_ble_conn_update_in_progress_922 = 1u;
+        conn_update_in_progress = 1u;
         audio_ble_inflight_conn_mode_922 = mode;
         audio_ble_inflight_tick_922 = osKernelGetTickCount();
         audio_ble_sent_gen_922 = audio_ble_request_gen_922;
@@ -398,6 +411,152 @@ static uint8_t conn_update_status_class_477a7c(uint8_t status)
 }
 #endif
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void ble_diag_conn_params_set(uint8_t link, uint16_t interval, uint16_t latency, uint16_t timeout); /* 0x4cc614 */
+extern volatile uint8_t audio_ble_pending_conn_mode_922;
+extern volatile uint8_t audio_ble_link_fast_922;
+void _otaFastRejectTrack(uint8_t mode, uint8_t rejected);
+void _firstConnectCycleFinish(uint8_t restart);
+int32_t APP_BleFastBudgetAcquire(uint8_t link);
+void APP_BleFastBudgetRelease(uint8_t link);
+static const char target_hope[] = "conn_params update_event target=%s hope=%s";
+static const char target_hope_short[] = "[ble.param]conn_params update_event target=%s hope=%s";
+static const char stale_fail[] = "peer/stale conn update failed with status 0x%02x, ignore (no local procedure)";
+static const char stale_fail_short[] =
+    "[ble.param]peer/stale conn update failed with status 0x%02x, ignore (no local procedure)";
+static const char explicit_reject[] = "explicit reject, retry after %d ms";
+static const char explicit_reject_short[] = "[ble.param]explicit reject, retry after %d ms";
+static const char budget_exceeded[] = "[CPARAM] peer-initiated fast exceeds budget";
+static const char budget_exceeded_short[] = "[ble.param][CPARAM] peer-initiated fast exceeds budget";
+static const char reconciled[] = "[CPARAM] peer conn update reconciled: phys=%s";
+static const char reconciled_short[] = "[ble.param][CPARAM] peer conn update reconciled: phys=%s";
+
+/* Retry with the newest requested mode when a newer request arrived after the one in flight. */
+static uint8_t conn_retry_mode_922(void)
+{
+    return audio_ble_request_gen_922 != audio_ble_sent_gen_922 ? audio_ble_pending_conn_mode_922
+                                                               : audio_ble_inflight_conn_mode_922;
+}
+
+/* 2.2.9.22 0x47b96c. Peripheral only. A failure with no local procedure in flight is ignored;
+ * otherwise it is recorded for the fast throttle and retried (30 s after an explicit reject,
+ * else 10 s and the first-connect cycle restarts). A success with nothing in flight is a peer
+ * update: reconcile the fast budget and mode with what the link now runs. A success for our own
+ * request is checked against the target (slow: interval >= 36; fast: interval < 25 at the fast
+ * latency), then retried after 2/4 s or accepted. */
+void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
+{
+    uint8_t conn_id = (uint8_t)evt->hdr.param;
+    uint8_t in_progress;
+    uint8_t ok;
+
+    (void)dmGetConnParamPtr();
+    PARAM_LOG(4u, 0x10800000u, update_finish_fn, 0x23cu, update_status, update_status_short,
+              evt->status, DmConnRole(conn_id));
+    PARAM_LOG(4u, 0x10c00000u, update_finish_fn, 0x23du, new_params, new_params_short,
+              evt->conn_interval, evt->conn_interval, evt->conn_latency);
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x23eu, interval_msg, interval_short,
+              evt->conn_interval * 1250 / 1000);
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x23fu, latency_msg, latency_short, evt->conn_latency);
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x240u, timeout_msg, timeout_short,
+              evt->sup_timeout * 10000 / 1000);
+    if (DmConnRole(conn_id) != DM_ROLE_SLAVE)
+        return;
+
+    const g2_conn_profile_t *slow = (const g2_conn_profile_t *)(const void *)audio_ble_conn_param_slow_profile_784ea0;
+    const g2_conn_profile_t *fast = (const g2_conn_profile_t *)(const void *)audio_ble_msgtx_table;
+    PARAM_LOG(4u, 0x10800000u, update_finish_fn, 0x247u, target_hope, target_hope_short,
+              MODE_NAME(audio_ble_inflight_conn_mode_922), MODE_NAME(audio_ble_requested_conn_mode));
+    PARAM_LOG(4u, 0x11800000u, update_finish_fn, 0x248u, new_vs_slow, new_vs_slow_short,
+              evt->conn_interval, evt->conn_interval, evt->conn_latency,
+              slow->conn_interval_min, slow->conn_interval_max, slow->conn_latency);
+
+    in_progress = conn_update_in_progress;
+    if (evt->status != 0u) {
+        uint32_t mode;
+        if (in_progress == 0u) {
+            PARAM_LOG(2u, 0x08400000u, update_finish_fn, 0x254u, stale_fail, stale_fail_short, evt->status);
+            return;
+        }
+        PARAM_LOG(2u, 0x08400000u, update_finish_fn, 0x257u, update_failed, update_failed_short, evt->status);
+        _otaFastRejectTrack(audio_ble_inflight_conn_mode_922, 1u);
+        /* Link trace: link 1, kind 2, status class, status, attempted mode
+         * (1 fast on phone type 3, 2 fast otherwise, 3 slow). */
+        if (audio_ble_inflight_conn_mode_922 == MODE_FAST)
+            mode = app_ble_phone_type_get_4b8128() == 3u ? 1u : 2u;
+        else
+            mode = 3u;
+        ble_diag_link_event(1u, 2u, conn_update_status_class_477a7c(evt->status), evt->status, mode);
+        audio_ble_fast_mode_last_reject_tick = osKernelGetTickCount();
+        audio_ble_fast_mode_throttle_enabled = 1u;
+        audio_ble_failed_conn_mode_922 = audio_ble_inflight_conn_mode_922;
+        audio_ble_explicit_reject_922 =
+            evt->status == HCI_ERR_CMD_DISALLOWED || evt->status == HCI_ERR_UNACCEPT_CONN_INTERVAL;
+        conn_update_in_progress = 0u;
+        (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+        if (evt->status == HCI_ERR_CMD_DISALLOWED || evt->status == HCI_ERR_UNACCEPT_CONN_INTERVAL) {
+            PARAM_LOG(2u, 0x08400000u, update_finish_fn, 0x26eu, explicit_reject, explicit_reject_short, 30000);
+            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, conn_retry_mode_922(), 30000u);
+            return;
+        }
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, conn_retry_mode_922(), 10000u);
+        _firstConnectCycleFinish(0u);
+        return;
+    }
+
+    param_state()->conn_interval = evt->conn_interval;
+    param_state()->conn_latency = evt->conn_latency;
+    param_state()->sup_timeout = evt->sup_timeout;
+    ble_diag_conn_params_set(1u, evt->conn_interval, evt->conn_latency, evt->sup_timeout);
+    audio_ble_link_fast_922 = (int)evt->conn_interval < 25 && evt->conn_latency == fast->conn_latency;
+
+    if (in_progress == 0u) {
+        /* Peer-initiated update. */
+        audio_ble_current_conn_mode = audio_ble_link_fast_922 != 0u ? MODE_FAST : MODE_SLOW;
+        param_state()->is_fast = audio_ble_link_fast_922;
+        if (audio_ble_link_fast_922 != 0u) {
+            if (APP_BleFastBudgetAcquire(0u) != 0)
+                PARAM_LOG(2u, 0x08000000u, update_finish_fn, 0x290u, budget_exceeded, budget_exceeded_short);
+        } else {
+            APP_BleFastBudgetRelease(0u);
+        }
+        if (audio_ble_fast_mode_throttle_enabled != 0u &&
+            (uint8_t)(audio_ble_failed_conn_mode_922 == MODE_FAST) == (uint8_t)(audio_ble_link_fast_922 != 0u))
+            audio_ble_fast_mode_throttle_enabled = 0u;
+        if (audio_ble_link_fast_922 != 0u)
+            _otaFastRejectTrack(MODE_FAST, 0u);
+        PARAM_LOG(3u, 0x0c400000u, update_finish_fn, 0x29du, reconciled, reconciled_short,
+                  audio_ble_link_fast_922 != 0u ? mode_fast : mode_slow);
+        return;
+    }
+
+    if (audio_ble_inflight_conn_mode_922 == MODE_SLOW)
+        ok = (int)evt->conn_interval >= 36;
+    else
+        ok = (int)evt->conn_interval < 25 && evt->conn_latency == fast->conn_latency;
+    if (ok == 0u) {
+        uint8_t retry;
+        PARAM_LOG(1u, 0x04400000u, update_finish_fn, 0x2adu, mode_fail, mode_fail_short,
+                  MODE_NAME(audio_ble_inflight_conn_mode_922));
+        audio_ble_fast_mode_throttle_enabled = 0u;
+        conn_update_in_progress = 0u;
+        (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+        retry = conn_retry_mode_922();
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, retry, retry == MODE_FAST ? 2000u : 4000u);
+    } else {
+        audio_ble_current_conn_mode = audio_ble_inflight_conn_mode_922;
+        param_state()->is_fast = audio_ble_inflight_conn_mode_922 == MODE_FAST;
+        PARAM_LOG(3u, 0x0c400000u, update_finish_fn, 0x2bau, mode_ok, mode_ok_short,
+                  MODE_NAME(audio_ble_inflight_conn_mode_922));
+        _otaFastRejectTrack(audio_ble_inflight_conn_mode_922, 0u);
+        if (audio_ble_inflight_conn_mode_922 == MODE_SLOW)
+            APP_BleFastBudgetRelease(0u);
+        audio_ble_fast_mode_throttle_enabled = 0u;
+        conn_update_in_progress = 0u;
+    }
+    _firstConnectCycleFinish(ok);
+}
+#else
 /* DM_CONN_UPDATE_IND (2.2.7.14 0x4788cc). As peripheral: accept the update if it reached the
  * requested mode, otherwise retry (30 s after a peer rejection 0x0c/0x3b,
  * 10 s after another failure status, 2/4 s after a wrong-mode success). While
@@ -500,6 +659,7 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
         }
     }
 }
+#endif
 
 /* OTA start: clear the first-connect flag and request fast mode immediately
  * (no rejection throttle, unlike APP_ConnectParamESSSetFastMode). */
