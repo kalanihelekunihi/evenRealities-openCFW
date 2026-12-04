@@ -1413,3 +1413,20 @@ i.e. {0xa0, 0x80, 10000, 0, 1}, the same as the C init. Cross-check: 0x20004d84 
 - display_ble_master_connect_callbacks.c _masterConnectCancel 922 0x4aebe4: lines 1383/1386; msg +8 = param bits 8..15.
 - Still dropped by gc: R2's dense/guard entry (no writer of mode 1/2 until R4).
 Build cm ok; ident cm 25 SAME; sim cm DFU_SAME, HCI 924, adv 1, display 2, faults 0; bin = link.
+
+## 17:55 CST: retry rework R4a: scan start/stop and _masterScan (app_ble_central_scan.c)
+- _bleMasterScanStart 0x4ae154 (C ring_master_scan_start): failed start now also logs 1108 (level 1, 0x04400000,
+  storm-suppressed), clears scan state, then in guard mode with no link re-arms the dense timeout in 1 s, else
+  scan->adv restore. Success path unchanged.
+- _bleMasterScanStop 0x4ae254: failed stop logs 1173 "[SCAN] stop failed ..., force scanState reset" (storm-
+  suppressed), clears scan state, guard-or-restore. doConnect (1145) now opens through _ringConnOpenCommon(1).
+  No target: guard-or-restore (was AppAdvStart). autoConnect (1152): ADV suppress scan_window 15 s, schedule connect
+  1500 ms, scan retry ++, at 51: scan retry reset, cancel retry work, restore ADV (was connect_wait > 50).
+  The "master connId" strings are unused in 922 (gated out).
+- _masterScan 0x4ae418: lines 1181/1191/1200/1205; ADV suppress scan_window 15 s after doConnect=0; dense duty
+  before AppScanStart.
+- R4 scope check: the dense/guard entry callers (0x4b04ae/0x4b04ce/0x4b0db8/0x4b0f02) and the target load 0x4b26f8
+  are all inside the 922 _masterProcMsg (0x4af5f4, one 7340-byte function; ndiff vs 2.2.8.4 0x4a1fb0: 221 hunks,
+  incl. CPARAM tracking, cancel intent, RETARGET, SEC encrypt-fail erase, RECONN dense/guard, DM_CONN_OPEN_IND
+  rework). So R4b = full 922 _masterProcMsg, split per event into commits. Mode 1/2 writers stay unwired until then.
+Build cn ok; ident cn 25 SAME; sim cn DFU_SAME, HCI 924, adv 1, display 2, faults 0; bin = link.
