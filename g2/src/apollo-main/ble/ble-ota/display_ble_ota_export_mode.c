@@ -1,5 +1,6 @@
 /* Native OTA_FileSystemSetBootloaderFlag 0x478860. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern volatile uint32_t audio_ble_bootloader_flag; /* flash mapped 0x007fe000 */
 extern const uint8_t audio_ble_ota_flag_seed[16]; /* ROM 0x784ed0 */
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t); /* selected 0x439c04 */
@@ -12,12 +13,12 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.smpdb";
 static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function[]="OTA_FileSystemSetBootloaderFlag";
-/* Stock 0x478860 (OTA_FileSystemSetBootloaderFlag; TSV FUN_00478860) */
+/* Stock 0x478860 (OTA_FileSystemSetBootloaderFlag; TSV FUN_00478860; 2.2.7.14 0x4796fc, only log lines move) */
 void audio_ble_ota_export_mode_set(uint32_t requested) {
     volatile uint32_t *flag=&audio_ble_bootloader_flag;
     uint32_t previous=*flag;
     if(audio_log_level()&2u)
-      audio_log_extended(4u,module,source,function,0x98u,
+      audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xbau, 0x98u),
         "OTA_FileSystemSetBootloaderFlag: 0x%x, 0x%x",previous,requested);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x10800000u,
@@ -29,7 +30,7 @@ void audio_ble_ota_export_mode_set(uint32_t requested) {
     (void)audio_queue_copy_bytes(page,audio_ble_ota_flag_seed,16u);
     page[0]=requested;
     if(audio_log_level()&2u)
-      audio_log_extended(4u,module,source,function,0x9fu,
+      audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xc1u, 0x9fu),
         "APP will write value at 0x%x: 0x%x",(uint32_t)(uintptr_t)flag,requested);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x10800000u,
@@ -40,7 +41,7 @@ void audio_ble_ota_export_mode_set(uint32_t requested) {
     __asm volatile("msr primask, %0" : : "r"(prior) : "memory");
     if(result!=0) {
       if(audio_log_level()&2u)
-        audio_log_extended(1u,module,source,function,0xa9u,
+        audio_log_extended(1u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xa9u),
           "Flash program failed: return code = 0x%x",result);
       if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x04400000u,

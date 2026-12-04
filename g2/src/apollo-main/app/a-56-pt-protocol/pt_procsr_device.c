@@ -550,7 +550,7 @@ uint32_t pt_cmd_30_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     return 0;
 }
 
-/* Command 0x29 (TSV label pt_cmd_24_handler) set_board_sn_info: payload[4..] is the board SN string; it is written
+/* Command 0x29 (TSV label pt_cmd_24_handler) set_board_sn_info (2.2.7.14 0x577abc, only log lines move): payload[4..] is the board SN string; it is written
  * to nvSysDt and read back; data byte 1 means the 21-byte compare failed. */
 uint32_t pt_cmd_24_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, uint8_t *rsp_len)
 {
@@ -559,14 +559,14 @@ uint32_t pt_cmd_24_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char text_c[] = "[pt_protocol_procsr]The string is: %s\n"; /* ROM 0x74d46c */
 
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 5u)) {
-        PT_PARA_NULL(fn, 0x79eu);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x799u, 0x79eu));
         return 0xffffffffu; /* -1 */
     }
     const char *bsn = (const char *)(payload + 4);
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x29u, 1u);
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
-        PT_LOGN(3, 1, fn, 0x7adu, text, text_c, bsn);
+        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x7a8u, 0x7adu), text, text_c, bsn);
         (void)SVC_NvdbWriteSysData(G2_NVDB_SYSDT_BSN, bsn);
         const uint8_t *stored = SVC_NvdbReadSysData(G2_NVDB_SYSDT_BSN);
         if (g2_lfs_memcmp(bsn, stored, 0x15u) == 0)
@@ -574,7 +574,7 @@ uint32_t pt_cmd_24_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         else
             rsp[idx++] = 1u;
     } else {
-        PT_DENIED(fn, 0x7bbu);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0x7b6u, 0x7bbu));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;

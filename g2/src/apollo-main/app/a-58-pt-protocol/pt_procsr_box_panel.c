@@ -435,7 +435,7 @@ int32_t pt_cmd_63_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
 }
 
 /* cmd 0x63 set_buzzer_base: payload[4..7] = frequency, payload[8] = duty,
- * stored in NVDB. */
+ * stored in NVDB. 2.2.7.14: starts 0x57bfa0 (TSV row 0x57c000); only log lines move. */
 int32_t pt_cmd_64_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, uint8_t *rsp_len)
 {
     static const char fn[] = "set_buzzer_base"; /* ROM 0x788590 */
@@ -444,9 +444,9 @@ int32_t pt_cmd_64_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char set[] = "set_buzzer_base: buzzer_freq = %d, buzzer_duty = %d"; /* ROM 0x72ca5c */
     static const char set_c[] = "[pt_protocol_procsr]set_buzzer_base: buzzer_freq = %d, buzzer_duty = %d"; /* ROM 0x6fc734 */
 
-    PT_LOG0(3, fn, 0xd9cu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd97u, 0xd9cu), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 9u)) {
-        PT_PARA_NULL(fn, 0xd9fu);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0xd9au, 0xd9fu));
         return -1;
     }
     uint8_t idx = 0;
@@ -454,7 +454,7 @@ int32_t pt_cmd_64_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     uint32_t frequency = pt_le32(&payload[4]);
     uint8_t duty = payload[8];
     nvdbBuzzerUpdate(frequency, duty);
-    PT_LOGN(3, 2, fn, 0xdacu, set, set_c, frequency, duty);
+    PT_LOGN(3, 2, fn, G2_FW_SINCE(2, 2, 7, 14, 0xda7u, 0xdacu), set, set_c, frequency, duty);
     rsp[idx++] = PT_STATUS_OK;
     *rsp_len = idx;
     return 0;

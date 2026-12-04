@@ -10,6 +10,7 @@
  * crash_record_recover_to_file_47db02 and clears it, keeping the crash count. */
 #include <stdint.h>
 #include <stdarg.h>
+#include "../../include/g2_fw_version.h"
 
 #define CRASH_RECORD_MAGIC   0x43524153u /* 'CRAS' */
 #define CRASH_TEXT_CAPACITY  0x1194u
@@ -50,20 +51,38 @@ extern int32_t file_flush(void *file); /* 0x474910 */
 
 static const char mode_read[] = "r";     /* code literal 0x47dc24 */
 static const char mode_append[] = "a+";  /* code literal 0x47dc28 */
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char ts_none[] = "N/A";     /* code literal 0x47dc2c */
 static const char ts_available[] = "Available"; /* ROM 0x78a6ac */
+#endif
 static const char m_safe_mode[] = "[CRASH] Too many crashes (%u), entering safe mode\n"; /* ROM 0x72813c */
 static const char f_path[] = "%s/hardfault.txt"; /* ROM 0x77eb18 */
 static const char m_too_big[] =
     "[CRASH] hardfault.txt size exceeded 100KB, deleted and recreating\n"; /* ROM 0x7015e0 */
 static const char m_open_fail[] = "[CRASH] Failed to open %s\n"; /* ROM 0x76a850 */
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char f_header[] =
     "\n========================================\n===== CRASH #%u =====\nTimestamp: %s\n"
     "Data Length: %u bytes\nCRC32: 0x%08X\n----------------------------------------\n\n"; /* ROM 0x6d2ef8 */
+#endif
 static const char m_short_write[] = "[CRASH] Warning: only wrote %u/%u bytes\n"; /* ROM 0x73d3a4 */
 static const char f_footer[] =
     "\n========================================\n===== END CRASH #%u =====\n"
     "========================================\n\n"; /* ROM 0x6d6e10 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x47fd12: the header carries the RTC time read at recovery. */
+typedef struct {
+    uint32_t read_error, weekday, century, year, month, day, hour, minute, second, hundredths;
+} crash_calendar_t; /* am_hal_rtc_time_t words, 0x28 bytes (memset at 0x47fd9a) */
+_Static_assert(sizeof(crash_calendar_t) == 0x28u, "calendar");
+extern void service_time_current_calendar_get(crash_calendar_t *out); /* 2.2.7.14 0x44a4aa */
+static const char f_time[] = "%04u/%02u/%02u %02u:%02u:%02u%s"; /* 2.2.7.14 ROM 0x766b6c */
+static const char ts_unsynced[] = " (RTC unsynced?)";               /* 2.2.7.14 ROM 0x786d6c */
+static const char ts_synced[] = "";                                 /* 2.2.7.14 code literal 0x47fe78 */
+static const char f_header_time[] =
+    "\n========================================\n===== CRASH #%u =====\nTime: %s\n"
+    "Data Length: %u bytes\nCRC32: 0x%08X\n----------------------------------------\n\n"; /* 2.2.7.14 ROM 0x6d9bc0 */
+#endif
 static const char m_recovered[] = "[CRASH] Crash info #%u recovered to %s\n"; /* ROM 0x748b24 */
 
 /* 0x47d9fc: header CRC (first 0x14 bytes only), 0 for an oversized record. */
@@ -135,6 +154,7 @@ void crash_record_commit_47dac0(void)
     }
 }
 
+/* 2.2.7.14 0x47fd12: same flow; the header timestamp comes from the RTC. */
 uint32_t crash_record_recover_to_file_47db02(const char *log_dir)
 {
     g2_crash_record_t *record = &g2_crash_record;
@@ -164,11 +184,25 @@ uint32_t crash_record_recover_to_file_47db02(const char *log_dir)
     if (file == 0) {
         (void)audio_ble_hci_boot_log_4733ee(m_open_fail, path);
     } else {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        crash_calendar_t now;
+        char when[0x30];
+        audio_uart_buffer_zero(&now, sizeof now, 0u);
+        service_time_current_calendar_get(&now);
+        (void)g2_audio_dump_snprintf(when, sizeof when, f_time, now.year, now.month, now.day,
+                                     now.hour, now.minute, now.second,
+                                     now.year >= 2020u ? ts_synced : ts_unsynced);
+        uint32_t length = record->length;
+        uint32_t crc = record->crc;
+        int32_t n = g2_audio_dump_snprintf(g2_crash_header_buffer, 0x200u, f_header_time,
+                                           record->crash_count, when, length, crc);
+#else
         const char *timestamp = record->has_timestamp != 0u ? ts_available : ts_none;
         uint32_t length = record->length;
         uint32_t crc = record->crc;
         int32_t n = g2_audio_dump_snprintf(g2_crash_header_buffer, 0x200u, f_header,
                                            record->crash_count, timestamp, length, crc);
+#endif
         uint32_t written;
         if (n >= 1)
             (void)file_write(g2_crash_header_buffer, 1u, (uint32_t)n, file);

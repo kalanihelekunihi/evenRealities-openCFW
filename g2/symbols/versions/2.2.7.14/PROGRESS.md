@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:36 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:40 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 214 |
-| changed-todo | 30 |
+| changed-done | 218 |
+| changed-todo | 26 |
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 25 |
 | removed-noC | 10 |
 
-Added spans: 51 of 102 are uncovered (10,188 bytes).
+Added spans: 50 of 102 are uncovered (10,092 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -214,6 +214,17 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - display_ble_ancc_proc_msg.c: cite 2.2.7.14 0x4c3c30 (timer remove-before-push already guarded).
 - Deferred: appSecEncryptInd (0x4b5d40) calls new appSlaveDleFlush 0x4b5828 (DLE cluster, the
   +0x30 pending flag and +0x34 timer are set elsewhere).
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 00:40 CST: OTA bootloader flag lines, PT buzzer/SN lines, crash-record RTC time
+
+- display_ble_ota_export_mode.c OTA_FileSystemSetBootloaderFlag (0x4796fc): lines 0x98/0x9f/0xa9 ->
+  0xba/0xc1/0xcb; body unchanged.
+- pt_procsr_box_panel.c set_buzzer_base (starts 0x57bfa0, TSV row 0x57c000): 0xd9c/0xd9f/0xdac ->
+  0xd97/0xd9a/0xda7. pt_procsr_device.c set_board_sn_info (0x577abc): 0x79e/0x7ad/0x7bb -> 0x799/0x7a8/0x7b6.
+- crash_record.c crash_record_recover_to_file (0x47fd12): the header now reads the RTC
+  (service_time_current_calendar_get 0x44a4aa), prints "%04u/%02u/%02u %02u:%02u:%02u%s" with
+  " (RTC unsynced?)" when year < 2020, and uses the "Time: %s" header (ROM 0x6d9bc0).
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)
