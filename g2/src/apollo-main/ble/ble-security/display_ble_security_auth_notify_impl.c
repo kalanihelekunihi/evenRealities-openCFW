@@ -1,5 +1,8 @@
 /* Native PB_TxEncodeNotifySecAuthImpl 0x4bb73a, full allocation/encode/send body. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+/* Packet = nanopb scratch half + message half; 2.2.7.14 (PB_TxEncodeNotifySecAuthImpl 0x4bf912, PB_TxEncodeNotifyRingConnectInfoImpl 0x4c037c) uses 0xd0-byte halves. */
+#define PB_HALF G2_FW_SINCE(2, 2, 7, 14, 0xd0u, 0xd4u)
 struct pb_ostream_candidate {void *callback;void *state;uint32_t max_size;uint32_t bytes_written;const char *errmsg;};
 struct pb_msgdesc_candidate;
 extern const struct pb_msgdesc_candidate audio_ble_ring_connect_pb_descriptor; /* native 0x7766dc */
@@ -37,24 +40,24 @@ static void log_line(uint8_t level,uint32_t line,uint32_t mask,const char *messa
 uint32_t PB_TxEncodeNotifySecAuthImpl(uint8_t auth)
 {
     if (audio_ble_pair_auth_flag_20074ffc==0u) return 0u;
-    uint8_t *packet=file_heap_allocate(0x1a8u);
+    uint8_t *packet=file_heap_allocate((2u*PB_HALF));
     if (packet==0) {
         log_line(1u,0x8cu,0x04000000u,alloc_fail,alloc_fail_compact);
         return 2u;
     }
-    audio_uart_buffer_zero(packet,0x1a8u,0u);
+    audio_uart_buffer_zero(packet,(2u*PB_HALF),0u);
     struct pb_ostream_candidate temp;
-    audio_pb_ostream_from_buffer(&temp,packet,0xd4u);
+    audio_pb_ostream_from_buffer(&temp,packet,PB_HALF);
     struct pb_ostream_candidate stream;
     audio_uart_checksum_copy(&stream,&temp,0x14u);
-    packet[0xd4u]=4u;
+    packet[PB_HALF]=4u;
     uint32_t tick=g2_flashdb_candidate_tick();
-    packet[0xd6u]=(uint8_t)tick;
-    packet[0xd7u]=0u;
-    packet[0xd8u]=3u;packet[0xd9u]=0u;
-    packet[0xdcu]=(uint8_t)(auth!=0u);
-    packet[0xdeu]=0u;
-    uint32_t encoded=audio_pb_encode(&stream,&audio_ble_ring_connect_pb_descriptor,packet+0xd4u);
+    packet[PB_HALF+0x2u]=(uint8_t)tick;
+    packet[PB_HALF+0x3u]=0u;
+    packet[PB_HALF+0x4u]=3u;packet[PB_HALF+0x5u]=0u;
+    packet[PB_HALF+0x8u]=(uint8_t)(auth!=0u);
+    packet[PB_HALF+0xau]=0u;
+    uint32_t encoded=audio_pb_encode(&stream,&audio_ble_ring_connect_pb_descriptor,packet+PB_HALF);
     if (audio_log_flags()&2u)
         audio_log_extended(4u,module,source,function,0x9eu,length_msg,stream.bytes_written);
     uint32_t flags=audio_log_flags();

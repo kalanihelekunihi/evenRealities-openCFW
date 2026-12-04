@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 00:32 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 00:36 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 210 |
-| changed-todo | 34 |
+| changed-done | 214 |
+| changed-todo | 30 |
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -204,6 +204,16 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - app_connect_params.c _connUpdateFinishInd (0x4788cc): a failed update emits
   ble_diag_link_event(1, 2, class, status, mode) with new `conn_update_status_class_477a7c`;
   13 lines versioned.
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 00:36 CST: pairing protobuf half size, pair-record skip, ANCC timer restart
+
+- display_ble_security_auth_notify_impl.c / display_ble_ring_connect_notify_impl.c: the encode
+  buffer half shrinks 0xd4 -> 0xd0 (2.2.7.14 0x4bf912 / 0x4c037c); `PB_HALF` via G2_FW_SINCE.
+- pair_record_iter.c ble_pair_record_next (0x47bee0): also skips records whose byte +0x30 is 0.
+- display_ble_ancc_proc_msg.c: cite 2.2.7.14 0x4c3c30 (timer remove-before-push already guarded).
+- Deferred: appSecEncryptInd (0x4b5d40) calls new appSlaveDleFlush 0x4b5828 (DLE cluster, the
+  +0x30 pending flag and +0x34 timer are set elsewhere).
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)

@@ -1,6 +1,9 @@
 /* Product PB_TxEncodeNotifyRingConnectInfoImpl 0x4bc1b4.  Nanopb and BLE
  * transport remain genuine lower contracts, not substituted success paths. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+/* Packet = nanopb scratch half + message half; 2.2.7.14 (PB_TxEncodeNotifySecAuthImpl 0x4bf912, PB_TxEncodeNotifyRingConnectInfoImpl 0x4c037c) uses 0xd0-byte halves. */
+#define PB_HALF G2_FW_SINCE(2, 2, 7, 14, 0xd0u, 0xd4u)
 struct pb_ostream_candidate {void *callback;void *state;uint32_t max_size;uint32_t bytes_written;const char *errmsg;};
 _Static_assert(sizeof(struct pb_ostream_candidate)==20u,"nanopb ostream ABI");
 extern void *file_heap_allocate(uint32_t);
@@ -43,32 +46,32 @@ static void log_line(uint8_t level,uint32_t line,uint32_t mask,const char *messa
 }
 uint32_t PB_TxEncodeNotifyRingConnectInfoImpl(uint8_t connection_result)
 {
-    uint8_t *packet=(uint8_t *)file_heap_allocate(0x1a8u);
+    uint8_t *packet=(uint8_t *)file_heap_allocate((2u*PB_HALF));
     if (!packet) {
         log_line(1u,0x19cu,0x04000000u,alloc_fail,alloc_fail_compact);
         return 2u;
     }
-    audio_uart_buffer_zero(packet,0x1a8u,0u);
+    audio_uart_buffer_zero(packet,(2u*PB_HALF),0u);
     struct pb_ostream_candidate temp;
-    audio_pb_ostream_from_buffer(&temp,packet,0xd4u);
+    audio_pb_ostream_from_buffer(&temp,packet,PB_HALF);
     struct pb_ostream_candidate stream;
     audio_uart_checksum_copy(&stream,&temp,0x14u);
-    packet[0xd4u]=6u;
-    put16(packet+0xd6u,(uint8_t)g2_flashdb_candidate_tick());
-    put16(packet+0xd8u,5u);
-    audio_uart_ring_target_addr_copy_4a2190(packet+0xe0u,(uint32_t)(uintptr_t)(packet+0xe8u));
-    packet[0xdcu]=(uint8_t)audio_ble_master_auth_mode_set(0x5au);
+    packet[PB_HALF]=6u;
+    put16(packet+PB_HALF+0x2u,(uint8_t)g2_flashdb_candidate_tick());
+    put16(packet+PB_HALF+0x4u,5u);
+    audio_uart_ring_target_addr_copy_4a2190(packet+PB_HALF+0xcu,(uint32_t)(uintptr_t)(packet+PB_HALF+0x14u));
+    packet[PB_HALF+0x8u]=(uint8_t)audio_ble_master_auth_mode_set(0x5au);
     (void)audio_ble_master_auth_mode_set(0u);
-    packet[0xf8u]=connection_result;
-    if (packet[0xf8u]==0u) audio_ble_master_clear_failure_notify();
+    packet[PB_HALF+0x24u]=connection_result;
+    if (packet[PB_HALF+0x24u]==0u) audio_ble_master_clear_failure_notify();
     else audio_ble_slave_security_state(2u);
     if (audio_log_flags()&2u)
-        audio_log_extended(4u,module,source,function,0x1b5u,conn_ret,packet[0xf8u]);
+        audio_log_extended(4u,module,source,function,0x1b5u,conn_ret,packet[PB_HALF+0x24u]);
     uint32_t flags=audio_log_flags();
     if ((flags&1u)||((flags=audio_log_flags())&4u))
-        (void)compressed_log_output(0x10400000u,conn_ret_compact,conn_ret_compact,packet[0xf8u]);
-    packet[0xf9u]=0u;
-    uint32_t encoded=audio_pb_encode(&stream,&audio_ble_ring_connect_pb_descriptor,packet+0xd4u);
+        (void)compressed_log_output(0x10400000u,conn_ret_compact,conn_ret_compact,packet[PB_HALF+0x24u]);
+    packet[PB_HALF+0x25u]=0u;
+    uint32_t encoded=audio_pb_encode(&stream,&audio_ble_ring_connect_pb_descriptor,packet+PB_HALF);
     if (audio_log_flags()&2u)
         audio_log_extended(4u,module,source,function,0x1bbu,length_msg,stream.bytes_written);
     flags=audio_log_flags();
