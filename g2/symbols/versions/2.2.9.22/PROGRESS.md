@@ -864,3 +864,24 @@ Still unwired before the sim (do not tag):
   0x4b1c7c(+6, +12 != 0)); system_monitor's APP_RingConnResultResetRxSeq 0x47e110 call after the reboot log.
 - Checked in the link: new lines, callees, 0x36ee80 / 0xea60 constants, compact masks. Builds rc=0 (all four),
   ident2 22 DIFF (same list as bd), sim ao: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+## 11:26 CST: menu framework stage M1/M2 (2.2.9.22), gated, NOT CALLED YET
+- Function map of the 922 menu region (push-boundary + log-name scan): build/ws-app-20261122/v22922/tp/menu_map_922.txt
+  (73 entries 0x462b42..0x4694a4). The TSV sizes are wrong in this area (e.g. menu_inject_event really runs
+  0x464b9c..0x465eb0, 4884 B), so use the map, not functions.tsv, for ndiff ranges.
+- menu_page.c 922 block (appended, nothing calls it yet; the link keeps only the BSS cells):
+  - M1 custom tree state 0x462d52..0x463104: node (32 B: +8 children, +12 count, +30 kind 1 = switch group,
+    +31 switch on), sub-state table 15 x 20 B (RAM 0x200712f4: node, sel[3] = -1, +7 loading, +9/+10 switch mask),
+    menu_sub_state_get 0x462dd2 (line 456), table reset 0x462edc, busy/loading scans 0x462ef8/0x462f28,
+    custom index/node 0x462f58/0x462f8e, menu_session_realign 0x462fb4 (lines 600/604), install 0x463070.
+  - M2: menu_apply_pending_custom 0x463104 (656), menu_set_custom 0x46319e (665/684/696/702; args nodes, count,
+    owner_sid, fixed_hide), menu_clear_custom 0x463388 (724/726; also timeout cell 0x200032dc = 6000).
+  - Assumed .data initial values (check against a RAM dump before the tag): menu req 0x200032d8 = 1,
+    timeout 0x200032dc = 6000.
+  - Checked in the object: callee order, line numbers, masks, constants (#300 table, 6000, 0xfe). Builds rc=0 (all four),
+    ident2 22 DIFF (same list), sim aq: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Next stage M3 is the big one: the page item grows 0x34 -> 0x48 bytes in 922 (0x20063260 array 40 x 72:
+  +0x34/+0x38 node+16/+20, +0x3c children, +0x40 count, +0x44 node), so every menu function that indexes items
+  changes. Then menu_fill_items_from_nodes 0x46347c (line 750, capacity 40), menu_fill_custom_top_level 0x4635ec,
+  menu_process_pending_fifo 0x4639bc, then the menu_page.c / navigation / ui rewrites (Menu_common_data_handler,
+  menu_inject_event, Menu_ui_event_handler, submenu/loading/result flow 0x467f8c..0x4694a4).

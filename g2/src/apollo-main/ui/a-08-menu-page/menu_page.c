@@ -718,3 +718,293 @@ void menu_trigger_rubber_band_effect_46137c(bool at_top)
     g2_menu_anim_in_progress = 1u;
     (void)audio_uart_lv_anim_start_450408(&anim);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22 custom menu tree state (added span 0x462D52..0x463104), stage M1 ----
+ * Not called yet: the callers (menu_set_custom 0x46319e, menu_apply_pending_custom 0x463104,
+ * Menu_ui_event_handler, the translate / conversate / evenhub menus) are ported in later stages.
+ * Node: 32-byte entries; +8 children, +12 child count, +30 kind (1 = switch group),
+ * +31 switch on. Sub-state table: 15 x 20 bytes at RAM 0x200712f4. */
+typedef struct g2_menu_node_922 {
+    uint8_t  hdr[8];
+    struct g2_menu_node_922 *children; /* +8 */
+    uint8_t  child_count;              /* +12 */
+    uint8_t  body[17];
+    uint8_t  kind;                     /* +30 */
+    uint8_t  switch_on;                /* +31 */
+} g2_menu_node_922_t;
+_Static_assert(sizeof(g2_menu_node_922_t) == 32u, "menu node 32 bytes");
+_Static_assert(offsetof(g2_menu_node_922_t, kind) == 30u, "node kind at +30");
+
+typedef struct {
+    const g2_menu_node_922_t *node; /* +0 */
+    int8_t  sel[3];                 /* +4..+6, -1 = none */
+    uint8_t loading;                /* +7: 1 = switch request in flight */
+    uint8_t pad8;                   /* +8 */
+    uint8_t switch_mask;            /* +9 */
+    uint8_t switch_mask_orig;       /* +10 */
+    uint8_t rest[9];                /* +11..+19 */
+} g2_menu_sub_state_922_t;
+_Static_assert(sizeof(g2_menu_sub_state_922_t) == 20u, "sub state 20 bytes");
+
+#define G2_MENU_SUB_STATES_922 15
+g2_menu_sub_state_922_t g2_menu_sub_states_922[G2_MENU_SUB_STATES_922]; /* RAM 0x200712f4 */
+uint32_t g2_menu_sub_state_aux_922;           /* RAM 0x200769f8 */
+const g2_menu_node_922_t *g2_menu_custom_nodes_922; /* RAM 0x200769ec */
+uint8_t g2_menu_custom_count_922;             /* RAM 0x2007738b */
+uint32_t g2_menu_custom_owner_922;            /* RAM 0x200769f0 owner_sid */
+uint8_t g2_menu_custom_hide_922;              /* RAM 0x2007738d fixed_hide (bit 0) */
+uint32_t g2_menu_custom_aux2_922;             /* RAM 0x200769f4 */
+/* Deferred menu_set_custom while a switch request is loading. */
+uint8_t g2_menu_pending_set_922;              /* RAM 0x20077394 */
+const g2_menu_node_922_t *g2_menu_pending_nodes_922; /* RAM 0x20076a10 */
+uint8_t g2_menu_pending_count_922;            /* RAM 0x20077392 */
+uint32_t g2_menu_pending_owner_922;           /* RAM 0x20076a14 */
+uint8_t g2_menu_pending_hide_922;             /* RAM 0x20077393 */
+/* RAM 0x200032dc (.data): set to 6000 by menu_clear_custom; initial value assumed 6000. */
+uint32_t g2_menu_timeout_ms_922 = 6000u;
+uint8_t g2_menu_custom_active_922;            /* RAM 0x2007738c */
+uint32_t g2_menu_custom_pending_922;          /* RAM 0x20076a00 */
+volatile uint8_t g2_menu_mode_922;            /* RAM 0x2007738e */
+/* RAM 0x200032d8 (.data). Initial value assumed 1 (realign only ever writes 1); the .data
+ * image is compressed, check against a RAM dump before the tag. */
+volatile uint32_t g2_menu_req_922 = 1u;
+
+static const char fn_sub_state_get[] = "menu_sub_state_get";     /* 2.2.9.22 ROM 0x7aa7b8 */
+static const char fn_session_realign[] = "menu_session_realign"; /* 2.2.9.22 ROM 0x7a24a0 */
+
+/* 2.2.9.22 0x462D52 / 0x462D5C */
+void menu_mode_set1_462d52(void) { g2_menu_mode_922 = 1u; }
+void menu_mode_set2_462d5c(void) { g2_menu_mode_922 = 2u; }
+
+/* 2.2.9.22 0x462D66: node is a switch group. */
+uint8_t menu_node_is_switch_group_462d66(const g2_menu_node_922_t *node)
+{
+    return (node != NULL && node->kind == 1u) ? 1u : 0u;
+}
+
+/* 2.2.9.22 0x462D7A: seed the switch bitmask (first 8 children) from the node. */
+static void menu_sub_state_seed_462d7a(g2_menu_sub_state_922_t *st, const g2_menu_node_922_t *node)
+{
+    st->switch_mask = 0u;
+    if (menu_node_is_switch_group_462d66(node) != 0u && node->children != NULL) {
+        uint8_t n = node->child_count;
+        if (n >= 9u)
+            n = 8u;
+        for (uint8_t i = 0u; i < n; i++) {
+            if (node->children[i].switch_on != 0u)
+                st->switch_mask |= (uint8_t)(1u << i);
+        }
+    }
+    st->switch_mask_orig = st->switch_mask;
+}
+
+static void menu_sub_state_fresh(g2_menu_sub_state_922_t *st, const g2_menu_node_922_t *node)
+{
+    audio_uart_buffer_zero(st, sizeof *st, 0u);
+    st->node = node;
+    st->sel[0] = -1;
+    st->sel[1] = -1;
+    st->sel[2] = -1;
+    menu_sub_state_seed_462d7a(st, node);
+}
+
+/* 2.2.9.22 0x462DD2 (menu_sub_state_get): find the node's entry; with create != 0 take a free
+ * slot, or slot 0 when the table is full (line 456). */
+g2_menu_sub_state_922_t *menu_sub_state_get_462dd2(const g2_menu_node_922_t *node, uint8_t create)
+{
+    if (node == NULL)
+        return NULL;
+    for (int32_t i = 0; i < G2_MENU_SUB_STATES_922; i++) {
+        if (g2_menu_sub_states_922[i].node == node)
+            return &g2_menu_sub_states_922[i];
+    }
+    if (create == 0u)
+        return NULL;
+    for (int32_t i = 0; i < G2_MENU_SUB_STATES_922; i++) {
+        if (g2_menu_sub_states_922[i].node == NULL) {
+            menu_sub_state_fresh(&g2_menu_sub_states_922[i], node);
+            return &g2_menu_sub_states_922[i];
+        }
+    }
+    MENU_LOG(fn_sub_state_get, 2u, 456u, 0x08000000u, "menu_sub_state_get: table full, reuse slot 0");
+    menu_sub_state_fresh(&g2_menu_sub_states_922[0], node);
+    return &g2_menu_sub_states_922[0];
+}
+
+/* 2.2.9.22 0x462EDC */
+void menu_sub_states_reset_462edc(void)
+{
+    audio_uart_buffer_zero(g2_menu_sub_states_922, sizeof g2_menu_sub_states_922, 0u);
+    g2_menu_sub_state_aux_922 = 0u;
+}
+
+/* 2.2.9.22 0x462EF8: any switch request state set. */
+uint8_t menu_sub_states_any_busy_462ef8(void)
+{
+    for (int32_t i = 0; i < G2_MENU_SUB_STATES_922; i++) {
+        if (g2_menu_sub_states_922[i].node != NULL && g2_menu_sub_states_922[i].loading != 0u)
+            return 1u;
+    }
+    return 0u;
+}
+
+/* 2.2.9.22 0x462F28: any switch request in flight (state 1). */
+uint8_t menu_sub_states_any_loading_462f28(void)
+{
+    for (int32_t i = 0; i < G2_MENU_SUB_STATES_922; i++) {
+        if (g2_menu_sub_states_922[i].node != NULL && g2_menu_sub_states_922[i].loading == 1u)
+            return 1u;
+    }
+    return 0u;
+}
+
+/* 2.2.9.22 0x462F58: index of a top-level custom node, 0xff if not one. */
+uint8_t menu_custom_index_of_462f58(const g2_menu_node_922_t *node)
+{
+    if (g2_menu_custom_nodes_922 == NULL || node == NULL)
+        return 0xffu;
+    if (node < g2_menu_custom_nodes_922 ||
+        node >= g2_menu_custom_nodes_922 + g2_menu_custom_count_922)
+        return 0xffu;
+    return (uint8_t)(node - g2_menu_custom_nodes_922);
+}
+
+/* 2.2.9.22 0x462F8E */
+const g2_menu_node_922_t *menu_custom_node_at_462f8e(uint8_t index)
+{
+    if (g2_menu_custom_nodes_922 == NULL || index >= g2_menu_custom_count_922)
+        return NULL;
+    return &g2_menu_custom_nodes_922[index];
+}
+
+/* 2.2.9.22 0x462FB4 (menu_session_realign): reset the event FIFO; unless a switch request is in
+ * flight (line 600), move the menu request id back to 1 (line 604). */
+void menu_session_realign_462fb4(void)
+{
+    menu_event_fifo_reset_460344();
+    if (menu_sub_states_any_loading_462f28() != 0u) {
+        MENU_LOG(fn_session_realign, 2u, 600u, 0x08400000u,
+                 "menu req realign skipped: loading in flight (req=%u)", g2_menu_req_922);
+        return;
+    }
+    if (g2_menu_req_922 != 1u)
+        MENU_LOG(fn_session_realign, 3u, 604u, 0x0c400000u, "menu req realign: %u -> 1", g2_menu_req_922);
+    g2_menu_req_922 = 1u;
+}
+
+/* 2.2.9.22 0x463070: install a custom top level; drops sub states of nodes that are not in it. */
+void menu_custom_install_463070(const g2_menu_node_922_t *nodes, uint8_t count, uint32_t owner_sid,
+                                uint8_t hide)
+{
+    for (int32_t i = 0; i < G2_MENU_SUB_STATES_922; i++) {
+        const g2_menu_node_922_t *node = g2_menu_sub_states_922[i].node;
+        if (node == NULL)
+            continue;
+        uint8_t keep = 0u;
+        if (nodes != NULL) {
+            for (int32_t j = 0; j < count; j++) {
+                if (node == &nodes[j]) {
+                    keep = 1u;
+                    break;
+                }
+            }
+        }
+        if (keep == 0u)
+            audio_uart_buffer_zero(&g2_menu_sub_states_922[i], sizeof g2_menu_sub_states_922[i], 0u);
+    }
+    g2_menu_custom_pending_922 = 0u;
+    g2_menu_custom_active_922 = 1u;
+    g2_menu_custom_nodes_922 = nodes;
+    g2_menu_custom_count_922 = count;
+    g2_menu_custom_owner_922 = owner_sid;
+    g2_menu_custom_hide_922 = hide;
+}
+
+static const char fn_apply_pending[] = "menu_apply_pending_custom"; /* 2.2.9.22 ROM 0x7966a0 */
+static const char fn_set_custom[] = "menu_set_custom";              /* 2.2.9.22 ROM 0x7b1804 */
+static const char fn_clear_custom[] = "menu_clear_custom";          /* 2.2.9.22 ROM 0x7aa7cc */
+
+/* 2.2.9.22 0x463104 (menu_apply_pending_custom): install a deferred tree once no switch request
+ * is pending (line 656). */
+void menu_apply_pending_custom_463104(void)
+{
+    if (g2_menu_pending_set_922 == 0u || menu_sub_states_any_busy_462ef8() != 0u)
+        return;
+    menu_page_mutex_init_460178();
+    menu_page_mutex_lock_46018e();
+    g2_menu_pending_set_922 = 0u;
+    menu_custom_install_463070(g2_menu_pending_nodes_922, g2_menu_pending_count_922,
+                               g2_menu_pending_owner_922, g2_menu_pending_hide_922);
+    menu_page_mutex_unlock_4601ea();
+    MENU_LOG(fn_apply_pending, 3u, 656u, 0x0c800000u,
+             "menu_set_custom: pending tree applied (owner_sid=%d, count=%d)",
+             g2_menu_pending_owner_922, g2_menu_pending_count_922);
+}
+
+/* 2.2.9.22 0x46319E (menu_set_custom): register an app's custom top level. Only fixed_hide bit 0 is
+ * known (line 665). Same tree: refresh owner/hide (line 684); a switch request pending: defer
+ * (line 696); else install (line 702). */
+void menu_set_custom_46319e(const g2_menu_node_922_t *nodes, uint8_t count, uint32_t owner_sid,
+                            uint8_t hide)
+{
+    if ((hide & 0xfeu) != 0u) {
+        MENU_LOG(fn_set_custom, 2u, 665u, 0x08400000u,
+                 "menu_set_custom: unknown fixed_hide bits 0x%02X ignored", hide);
+        hide &= 1u;
+    }
+    menu_page_mutex_init_460178();
+    menu_page_mutex_lock_46018e();
+    if (g2_menu_custom_nodes_922 == nodes && g2_menu_custom_count_922 == count) {
+        g2_menu_custom_owner_922 = owner_sid;
+        g2_menu_pending_set_922 = 0u;
+        g2_menu_custom_active_922 = 1u;
+        g2_menu_custom_hide_922 = hide;
+        menu_page_mutex_unlock_4601ea();
+        MENU_LOG(fn_set_custom, 3u, 684u, 0x0cc00000u,
+                 "menu_set_custom: same tree re-register, owner_sid=%d, count=%d, hide=0x%02X",
+                 owner_sid, count, hide);
+        return;
+    }
+    if (menu_sub_states_any_busy_462ef8() != 0u) {
+        g2_menu_pending_nodes_922 = nodes;
+        g2_menu_pending_count_922 = count;
+        g2_menu_pending_owner_922 = owner_sid;
+        g2_menu_pending_hide_922 = hide;
+        g2_menu_pending_set_922 = 1u;
+        menu_page_mutex_unlock_4601ea();
+        MENU_LOG(fn_set_custom, 3u, 696u, 0x0c800000u,
+                 "menu_set_custom: deferred until loading done (owner_sid=%d, count=%d)", owner_sid, count);
+        return;
+    }
+    menu_custom_install_463070(nodes, count, owner_sid, hide);
+    menu_page_mutex_unlock_4601ea();
+    MENU_LOG(fn_set_custom, 3u, 702u, 0x0cc00000u,
+             "menu_set_custom: owner_sid=%d, count=%d, hide=0x%02X", owner_sid, count, hide);
+}
+
+/* 2.2.9.22 0x463388 (menu_clear_custom): only the owning app clears (line 724), others are
+ * ignored (line 726). */
+void menu_clear_custom_463388(uint32_t owner_sid)
+{
+    menu_page_mutex_init_460178();
+    menu_page_mutex_lock_46018e();
+    if (g2_menu_custom_owner_922 == owner_sid) {
+        g2_menu_custom_nodes_922 = NULL;
+        g2_menu_custom_count_922 = 0u;
+        g2_menu_custom_owner_922 = 0u;
+        g2_menu_custom_hide_922 = 0u;
+        g2_menu_custom_pending_922 = 0u;
+        g2_menu_pending_set_922 = 0u;
+        g2_menu_custom_aux2_922 = 0u;
+        g2_menu_timeout_ms_922 = 6000u;
+        menu_sub_states_reset_462edc();
+        MENU_LOG(fn_clear_custom, 3u, 724u, 0x0c400000u, "menu_clear_custom: owner_sid=%d cleared", owner_sid);
+    } else {
+        MENU_LOG(fn_clear_custom, 2u, 726u, 0x08800000u,
+                 "menu_clear_custom: owner_sid=%d mismatch (cur owner=%d), ignored",
+                 owner_sid, g2_menu_custom_owner_922);
+    }
+    menu_page_mutex_unlock_4601ea();
+}
+#endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
