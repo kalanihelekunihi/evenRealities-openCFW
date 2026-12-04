@@ -268,3 +268,11 @@ added covered 37 of 233 uncovered 196 bytes 108614
 - Each site checked with fdn.py (COMPACT only, no line changes) and object header immediates verified.
   Limiter callers in link: 75. ident 19 DIFF + g2c; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0.
 - Gap noted: attcConnCback "attcReqClear" trace has no handwritten counterpart in our tree (pre-existing).
+
+## 06:01 compact-WARN: app_main / app_ui invalid-connId sites
+- AppCheckBonded (0xb5), AppAddDevToResList (400), appConnReadRemoteFeatTimerStart (0x22c),
+  AppUiDisplayPasskey/ConfirmValue (shared helper): one-arg compact (0x04400000) in the level-1 arm.
+- fdn: COMPACT only, no line changes. Limiter callers 79. ident 19 DIFF; sim DFU_SAME/924/adv 1/display 2/faults 0.
+- Deferred (real body rewrites, not just compact): AppSlaveProcDmMsg (DLE rework, appSlaveCb +4 shift
+  0x78->0x7c), appSlaveAdvMode (same appSlaveCb shift), APP_BleHwErrorReset, smpLogByteArray,
+  appConnOpen/AppMasterSecurityReq/FUN_004b5bc4 (line shifts + compact).

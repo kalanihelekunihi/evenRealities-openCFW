@@ -1,5 +1,6 @@
 /* Native Cordio AppConnBonded query 0x4bad26 (AppCheckBonded; 2.2.7.14 0x4beefe, stride only) and DmConnSetIdle 0x4b71dc. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 #include "g2_fw_version.h"
 /* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
  * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
@@ -33,8 +34,11 @@ static void app_invalid_conn(void) {
                 audio_log_extended(3,app,source,name,0xb5u,message,0);
         }else if((audio_log_flags()&2u)!=0u)
             audio_log_extended(2,app,source,name,0xb5u,message,0);
-    }else if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(1,app,source,name,0xb5u,message,0);
+    }else{
+        if((audio_log_flags()&2u)!=0u)
+            audio_log_extended(1,app,source,name,0xb5u,message,0);
+        G2_TRACE_COMPACT_L1(message,0);
+    }
 }
 
 uint8_t audio_ble_connection_is_active_4bad26(uint8_t connection) {

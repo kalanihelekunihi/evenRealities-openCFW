@@ -1,5 +1,6 @@
 /* Apollo appConnReadRemoteFeatTimerStart, native 0x4bb25c (2.2.7.14 0x4bf434: stride only). */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 #include "g2_fw_version.h"
 /* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
  * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
@@ -62,8 +63,10 @@ void audio_ble_master_child_4bb25c(uint32_t connection)
             audio_log_extended(2u,app_label,source_path,function_name,
                                0x22cu,message_text,id);
         }
-    } else if (audio_log_flags()&2u) {
-        audio_log_extended(1u,app_label,source_path,function_name,
-                           0x22cu,message_text,id);
+    } else {
+        if (audio_log_flags()&2u)
+            audio_log_extended(1u,app_label,source_path,function_name,
+                               0x22cu,message_text,id);
+        G2_TRACE_COMPACT_L1(message_text,id);
     }
 }

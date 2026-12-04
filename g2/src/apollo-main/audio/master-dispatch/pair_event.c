@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "g2_trace_compact.h"
 #include "g2_fw_version.h"
 /* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
  * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
@@ -52,6 +53,8 @@ void audio_ble_master_pair_event_4bb098(const void *message, uint8_t connection)
         if (level != 0u && (audio_log_flags() & 2u) != 0u)
             audio_log_extended(level, app, path, function, 400u,
                                message_text, connection);
+        if (level == 1u)
+            G2_TRACE_COMPACT_L1(message_text, connection);
         return;
     }
     const uint8_t *table = audio_ble_discovery_connection_records_200717b0;

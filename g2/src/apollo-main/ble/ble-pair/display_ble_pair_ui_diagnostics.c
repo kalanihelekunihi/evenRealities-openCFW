@@ -1,5 +1,6 @@
 /* Native AppUiDisplayPasskey 0x4bd7fa and AppUiDisplayConfirmValue 0x4bd91e. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
 extern int32_t audio_l2c_strncmp(const char *, const char *, uint32_t);
@@ -38,6 +39,8 @@ static void pair_ui_diagnostic(uint32_t value, const char *message,
      * word that the one-%d format never reads; it is not passed here. */
     if (level != 0u && (audio_log_level() & 2u))
         audio_log_extended(level, app, path, function, line, message, value);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(message, value);
     const uintptr_t callback = audio_ble_ui_callback_cells[1];
     if (callback != 0u)
         ((void (*)(uint32_t, uint32_t))callback)(line == 0xb7u ? 15u : 16u, value);
