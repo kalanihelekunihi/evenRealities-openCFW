@@ -1924,4 +1924,72 @@ void menu_consume_nav_intent_4681f8(void)
             audio_system_alert_close_464c36(3u, 0u, 0u, 0u);
     }
 }
+
+/* ---- 2.2.9.22 stage M6a: menu_apply_result ---- */
+static const char fn_apply_result[] = "menu_apply_result"; /* 2.2.9.22 ROM 0x7aa858 */
+
+/* 2.2.9.22 0x4682bc: apply a request result. The sub-state is found by req, or else by
+ * (parent top-level index, child) when the ids are out of sync.
+ * done != 0: a switch group sets or clears the child's bit; any other node selects the child.
+ * done == 0: the row shows option err_index in state 2 for 1 s, then reverts. */
+void menu_apply_result_4682bc(uint32_t req, uint8_t done, uint8_t err_index, uint8_t on,
+                              uint8_t parent, uint8_t child)
+{
+    g2_menu_sub_state_922_t *st = NULL;
+
+    if (req == 0u)
+        return;
+    for (int32_t i = 0; i < G2_MENU_SUB_STATES_922; i++) {
+        if (g2_menu_sub_states_922[i].node != NULL && g2_menu_sub_states_922[i].req_id == req &&
+            g2_menu_sub_states_922[i].loading == 1u) {
+            st = &g2_menu_sub_states_922[i];
+            break;
+        }
+    }
+    if (st == NULL && parent != 0xffu && child != 0xffu) {
+        const g2_menu_node_922_t *node = menu_custom_node_at_462f8e(parent);
+        g2_menu_sub_state_922_t *cand = (node != NULL) ? menu_sub_state_get_462dd2(node, 0u) : NULL;
+        if (cand != NULL && cand->loading == 1u && cand->sel[1] == (int8_t)child) {
+            /* 2.2.9.22 ROM 0x6fffcc / 0x6f5b10 */
+            MENU_LOG(fn_apply_result, 1u, 3165u, 0x05000000u,
+                     "menu token desync: bcast req=%u, local req=%u (parent=%u child=%u), recovered by index",
+                     req, cand->req_id, parent, child);
+            st = cand;
+        }
+    }
+    if (st == NULL) {
+        /* 2.2.9.22 ROM 0x71208c / 0x700024 */
+        MENU_LOG(fn_apply_result, 1u, 3171u, 0x04c00000u,
+                 "menu result dropped: req=%u, no matching LOADING slot (parent=%u child=%u)", req, parent, child);
+        return;
+    }
+    if (done != 0u) {
+        if (menu_node_is_switch_group_462d66(st->node) != 0u) {
+            if (on != 0u)
+                st->switch_mask = (uint8_t)(st->switch_mask | (1u << st->sel[1]));
+            else
+                st->switch_mask = (uint8_t)(st->switch_mask & ~(1u << st->sel[1]));
+            /* 2.2.9.22 ROM 0x765fb8 / 0x743544 */
+            MENU_LOG(fn_apply_result, 3u, 3184u, 0x0c800000u, "menu result: switch success, child=%d on=%d",
+                     st->sel[1], on);
+        } else {
+            st->sel[0] = st->sel[1];
+            /* 2.2.9.22 ROM 0x77e1b8 / 0x765fe4 */
+            MENU_LOG(fn_apply_result, 3u, 3187u, 0x0c400000u, "menu result: success, checked=%d", st->sel[0]);
+        }
+        st->loading = 0u;
+        st->sel[1] = -1;
+        st->req_id = 0u;
+        st->deadline = 0u;
+    } else {
+        st->option_index = err_index;
+        st->loading = 2u;
+        st->deadline = lv_tick_get() + 1000u;
+        st->req_id = 0u;
+        /* 2.2.9.22 ROM 0x78a308 / 0x766010 */
+        MENU_LOG(fn_apply_result, 3u, 3198u, 0x0c400000u, "menu result: fail, err_index=%d", err_index);
+    }
+    menu_render_sub_states_466ac4();
+    menu_apply_pending_custom_463104();
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

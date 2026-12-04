@@ -1029,3 +1029,11 @@ Still unwired before the sim (do not tag):
   - 2 = RequestDisplayStop(3,0,0,0), master only.
 - 13:55 CST: M5e verified on build `bh`. ident shows 22 DIFF, the same list. Sim `bh`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
 - Wiring status: the new Menu_ui_event_handler 0x468f2c can't be wired yet. Its DATA path is Menu_ReflashEventHandler 0x466fcc (changed), which calls menu_inject_event 0x464b9c (changed, 4884 B), menu_apply_result 0x4682bc, menu_key_event_send 0x466e58 (changed, no C), inject_absolute 0x465eb0 and jump_instant 0x4663c4. Its tick path (event 4) needs generic_animation update/get_frame. The plan is to port apply_result, then Reflash and inject_event in stages, and then swap the registry callback under the gate in a single verified stage.
+- M6a (2.2.9.22 gated, not called yet; the caller is Menu_ReflashEventHandler): menu_apply_result_4682bc(req, done, err_index, on, parent, child).
+  - It finds the LOADING sub-state by req. Failing that, it looks up node_at(parent) → sub_state_get(node, 0) with loading==1 and sel[1]==child, and logs a desync at line 3165 (level 1, mask 0x05000000).
+  - If nothing matches it logs "dropped" at line 3171 (level 1, mask 0x04c00000) and returns.
+  - done: a switch group sets or clears bit sel[1] (log line 3184); any other node sets sel[0]=sel[1] (log line 3187). Then loading=0, sel[1]=-1, req_id=0, deadline=0.
+  - Not done: option_index=err_index, loading=2, deadline=tick+1000, req_id=0 (log line 3198).
+  - Then render and apply_pending.
+- 14:02 CST: M6a verified on build `bi`. ident shows 22 DIFF, the same list. Sim `bi`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed (menu_page.c only).
+- Correction (fix in M6b): 0x2007738a is the menu's existing anim-in-progress flag (C g2_menu_anim_in_progress). menu_focus_change_anim_start 0x464956 sets it, and key_event_send tests it in the same place 8.4 tested 0x20075c51. The separate g2_menu_sliding_922 cell from M5c/M5d is therefore wrong. It is unused so far, and M6b replaces it.
