@@ -766,3 +766,18 @@ Still unwired before the sim (do not tag):
 - Objects: callees and immediates match stock. Build rc=0 on all four versions; ident 22 DIFF, same list.
 - NOT WIRED: nothing arms the watchdog yet. _fileCmdParse (arm, 10 s timer, epoch, the arm/disarm calls, accepted-rx marks) and _fileRawDataParse (3 accepted-rx marks) remain.
 - op3 split: 0..49 EQUIVALENT 50/50; 50..199 running.
+
+## 10:42 CST: stage 4b: _fileRawDataParse 0x448d8c (922), STILL PARTIAL
+
+- ndiff 8.4 0x446f70 -> 922 0x448d8c: 28 log-line changes, plus `_otaAcceptedRxMark(1)` inserted after the recv counters at all 3 chunk-accept sites (0x448ef8/0x4492f8/0x449a04).
+- ota_service_file_parse.c: OTA_CHUNK_ACCEPT calls OTA_ACCEPTED_RX_MARK() (922: ota_accepted_rx_mark(1); otherwise empty). The 28 line literals are nested `G2_FW_SINCE(2, 2, 9, 22, new, ...)`, applied by build/.../v22922/applylines922.py, which only touches the unique G2_FW_SINCE(2,2,7,14,old,..) in the function.
+- Object check: the set of 922 line immediates in _fileRawDataParse equals stock's set (28 values). The mark sits in OUTLINED_FUNCTION_1 (3 call sites). Build rc=0 on all four versions; ident 22 DIFF, same list.
+- _fileCmdParse 0x4474b8 (4830 -> 6356 bytes) has not started. The ndiff shows:
+  - the entry arm/disarm;
+  - the START watchdog arm (epoch++, frame tick, 10 s timer, "OTA watchdog armed" line 1272, compact 0x0cc00000; plus remove_delayed(0x44b91b), bl 0x47c27c, remove_delayed(0x4c95f9) under the BLE interface);
+  - ota_accepted_rx_mark(0) at +0x2c8 (after the session reset, with keep-fast cleared) and at +0xe14;
+  - _otaWatchdogDisarm at +0x15d2;
+  - 48 log-line changes;
+  - 82 more calls, with new log sites (transmit types AUDIO_BIN/BLE9305_BIN/BOX, EXTERNAL_FLASH crc verify, bootloader MRAM write failed, close failed, "transmit success", offset/recvTotalLen).
+  - Needs a block-by-block port next.
+- op3 split: 0..49, 50..99 and 100..149 are each EQUIVALENT 50/50; 150..199 running.
