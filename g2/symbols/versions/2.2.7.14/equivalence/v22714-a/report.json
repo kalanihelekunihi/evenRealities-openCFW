@@ -1,0 +1,46 @@
+{
+ "tests": 360,
+ "equal": 360,
+ "differ": 0,
+ "differing_ids": [],
+ "first_diffs": [],
+ "done": true,
+ "overflow": false,
+ "mutants": 3,
+ "killed": 3,
+ "surviving_mutants": [],
+ "verdict": "EQUIVALENT",
+ "spec": "build/ws-app-20261122/specs/v22714-a",
+ "stubs": {
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x44ae52": [
+   "am_hal_sysctrl_sleep_44ab42"
+  ],
+  "0x473b4e": [
+   "audio_ble_hci_boot_log_4733ee"
+  ],
+  "0x4740a0": [
+   "g2_main_critical_save_473940"
+  ],
+  "0x4b49c0": [
+   "watchdog_feed_4b29f8"
+  ]
+ },
+ "calls": {
+  "audio_uart_buffer_zero": "0x43c0e4"
+ },
+ "data": {
+  "task_deepsleep_disabled": "0x200758c3",
+  "audio_task_vote_state_200700e0": "0x200704b4"
+ },
+ "harness_sha256": "0e4b0f82bf196a09bf786ba75cadb91b9cef3b3d689587f131008deacae9eebe",
+ "stock_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6"
+}

@@ -9,6 +9,7 @@
  * Handlers that answer through write_buffer use strncpy/snprintf with the
  * caller's buffer length; the rest print on the console. */
 #include <stddef.h>
+#include "g2_fw_version.h"
 #include <stdint.h>
 #include "../a-59-cli-commands/cli_commands.h"
 
@@ -70,14 +71,14 @@ static const char s_version_none[] = "0.0.0.0";    /* ROM 0x78e1d4 */
 static const char s_product[] = "S200";            /* ROM 0x78e1dc */
 static const char s_info_product[] = "Product name:       [%s]\r\n";  /* ROM 0x770024 */
 static const char s_info_hw[] = "#Hardware version:  [%s]\r\n";       /* ROM 0x770040 */
-static const char s_sw_version[] = "2.2.6.10";                         /* ROM 0x78b978 */
+static const char s_sw_version[] = G2_FW_VERSION_STR;                         /* ROM 0x78b978 */
 static const char s_info_sw[] = "#Software version:  [%s]\r\n";       /* ROM 0x77005c */
-static const char s_git[] = "master:v2.2.6.10-0-gb79923a139f5";       /* ROM 0x758598 */
+static const char s_git[] = G2_FW_GIT_DESCRIBE;       /* ROM 0x758598 */
 static const char s_info_git[] = "#Git describe full: [%s]\r\n";      /* ROM 0x770078 */
 static const char s_info_codec[] = "#Codec    version:  [%s]\r\n";    /* ROM 0x770094 */
 static const char s_info_touch[] = "#Touch    version:  [%s]\r\n";    /* ROM 0x7700b0 */
-static const char s_build_time[] = "21:37:30";                         /* ROM 0x78b990 (__TIME__) */
-static const char s_build_date[] = "Jul  6 2026";                      /* ROM 0x78b984 (__DATE__) */
+static const char s_build_time[] = G2_FW_BUILD_TIME_CLI_SYSINFO;                         /* ROM 0x78b990 (__TIME__) */
+static const char s_build_date[] = G2_FW_BUILD_DATE;                      /* ROM 0x78b984 (__DATE__) */
 static const char s_info_build[] = "#Build time:        [%s %s]\r\n"; /* ROM 0x763e50 */
 static const char s_info_sn[] = "#Product SN:        [%s]\r\n";       /* ROM 0x7700cc */
 static const char s_info_name[] = "#BLE NAME:          [%s]\r\n";     /* ROM 0x7700e8 */

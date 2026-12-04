@@ -1,0 +1,4 @@
+address	end	name	module	confidence	evidence
+0x0046DE36	0x0046DE96	task_deepsleep_disable_set	g2/src/apollo-main/rtos/a-11-rtos-config/rtos_config.c	Strong	2.2.7.14 added; strings 0x778B08/0x74A550/0x73F6C8 in its pool 0x46DF08..0x46DF13; difft v22714-a EQUIVALENT 360/360, 3/3 mutants
+0x0046DE96	0x0046DE9C	task_deepsleep_disable_get	g2/src/apollo-main/rtos/a-11-rtos-config/rtos_config.c	Strong	2.2.7.14 added; ldrb of flag 0x200758C3 (pool 0x46DEFC); called by prvCommand_AT_LOGTYPE 0x585DBE; difft v22714-a EQUIVALENT
+0x0046DE9C	0x0046DEC4	am_freertos_sleep	g2/src/apollo-main/rtos/a-11-rtos-config/rtos_config.c	Strong	2.2.7.14 changed from 2.2.6.10 0x0046D836: also stays out of deep sleep while task_deepsleep_disabled (0x200758C3) is set; C under G2_FW_AT_LEAST(2,2,7,14); difft v22714-a EQUIVALENT 360/360, 3/3 mutants

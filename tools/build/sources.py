@@ -149,6 +149,10 @@ def unit_argv(manifest, unit, ctx, normal_svc=False, cordio_rtc0=False):
     # Diagnostic sim builds only (unset by default): extra clang flags for apollo-main units.
     if unit.get("payload") == "g2-apollo-main" and os.environ.get("G2_SIM_EXTRA_CFLAGS"):
         extra = os.environ["G2_SIM_EXTRA_CFLAGS"].split()
+    # Stock release to reproduce (docs/multi-version.md). Unset or 2.2.6.10 leaves the argv unchanged.
+    if unit.get("payload") == "g2-apollo-main" and os.environ.get("G2_FW_VERSION", "2.2.6.10") != "2.2.6.10":
+        a, b, c, d = (int(x) for x in os.environ["G2_FW_VERSION"].split("."))
+        extra = extra + [f"-DG2_FW_VERSION={a * 1000000 + b * 10000 + c * 100 + d}"]
     if normal_svc and unit["payload"].startswith("r1-"):
         extra.append("-DSVCALL_AS_NORMAL_FUNCTION")
     if cordio_rtc0 and unit["payload"] == "r1-application":

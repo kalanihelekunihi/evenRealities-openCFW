@@ -8,6 +8,7 @@
  * idle hook in normal sleep instead of deep sleep. The FreeRTOS sleep, wakeup and idle
  * hooks each feed the MCU watchdog first (0x4b29f8 -> am_hal_wdt_restart, RSTRT = 0xB2). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern volatile uint8_t audio_task_vote_state_200700e0[]; /* RAM 0x200700e0, 0x108 bytes cleared */
 extern void audio_uart_buffer_zero(void *dst, uint32_t len, uint32_t value); /* 0x43c0e4 memset */
@@ -55,11 +56,43 @@ uint8_t task_vote_blocks_deep_sleep(void)
     return blocked;
 }
 
-uint32_t am_freertos_sleep(uint32_t idle_time)
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x46de36..0x46de9c (literal pool 0x46defc..0x46df13): a test switch, driven by the
+ * prvCommand_AT_LOGTYPE CLI (2.2.7.14 0x5858f6; calls at 0x585d46 and 0x585dbe), that keeps the idle
+ * hook out of deep sleep. Flag byte RAM 0x200758c3. */
+uint8_t task_deepsleep_disabled; /* 2.2.7.14 RAM 0x200758c3 */
+static const char deepsleep_set_fn[] = "task_deepsleep_disable_set"; /* 2.2.7.14 ROM 0x778b08 */
+static const char deepsleep_set_msg[] = "task_deepsleep_disable_set: deep sleep %s"; /* 2.2.7.14 ROM 0x74a550 */
+static const char deepsleep_set_short[] = "[rtos]task_deepsleep_disable_set: deep sleep %s"; /* 2.2.7.14 ROM 0x73f6c8 */
+static const char deepsleep_disabled_text[] = "DISABLED(test)"; /* 2.2.7.14 ROM 0x790b6c */
+static const char deepsleep_enabled_text[] = "enabled(default)"; /* 2.2.7.14 ROM 0x78b114 */
+
+void task_deepsleep_disable_set(uint8_t disable) /* 2.2.7.14 0x46de36 */
+{
+    task_deepsleep_disabled = disable;
+    if (audio_log_flags() & 2u)
+        audio_log_extended(3u, module_tag, source_file, deepsleep_set_fn, 0x13au, deepsleep_set_msg,
+                           disable != 0u ? deepsleep_disabled_text : deepsleep_enabled_text);
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        (void)compress_log_output(0x0c400000u, deepsleep_set_short, deepsleep_set_short,
+                                  disable != 0u ? deepsleep_disabled_text : deepsleep_enabled_text);
+}
+
+uint8_t task_deepsleep_disable_get(void) /* 2.2.7.14 0x46de96 */
+{
+    return task_deepsleep_disabled;
+}
+#endif
+
+uint32_t am_freertos_sleep(uint32_t idle_time) /* 2.2.6.10 0x46d836; 2.2.7.14 0x46de9c */
 {
     (void)idle_time;
     watchdog_feed_4b29f8();
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (task_deepsleep_disabled != 0u || task_vote_blocks_deep_sleep() != 0u)
+#else
     if (task_vote_blocks_deep_sleep() != 0u)
+#endif
         (void)am_hal_sysctrl_sleep_44ab42(0u);
     else
         (void)am_hal_sysctrl_sleep_44ab42(1u);

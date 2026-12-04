@@ -1,9 +1,10 @@
 /* Native 0x47dcec and 0x47dd08 persistence startup metadata readers. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t); /* selected 0x43c0e4 */
 extern uint32_t audio_uart_ring_rtc_snapshot_4d3554(void *);
 extern uint32_t audio_uart_ring_parse_uint_48d874(const char *,const char **,uint32_t);
-static const char product_version[]="2.2.6.10"; /* authenticated ROM 0x78c740 */
+static const char product_version[]=G2_FW_VERSION_STR; /* authenticated ROM 0x78c740 */
 uint32_t audio_uart_ring_persist_read_clock_47dcec(void) {
     uint8_t snapshot[16];
     audio_uart_buffer_zero(snapshot,sizeof(snapshot),0u);

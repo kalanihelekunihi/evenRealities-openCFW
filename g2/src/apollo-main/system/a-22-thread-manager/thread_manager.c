@@ -15,6 +15,7 @@
  * production 0x20004044, 12 display driver 0x20000658. The device manager
  * 0x2000060c is started but never synced. */
 #include <stddef.h>
+#include "g2_fw_version.h"
 #include <stdint.h>
 
 typedef struct {
@@ -138,7 +139,7 @@ static const char exit_end_short[] = "[task.manager]thread exit end."; /* ROM 0x
 static const char fn_manager[] = "_thread_manager"; /* ROM 0x789b20 */
 static const char sw_version[] = "software version: V%s"; /* ROM 0x77cc64 */
 static const char sw_version_short[] = "[task.manager]software version: V%s"; /* ROM 0x75bbe0 */
-static const char version_string[] = "2.2.6.10"; /* ROM 0x78c674 */
+static const char version_string[] = G2_FW_VERSION_STR; /* ROM 0x78c674 */
 static const char fn_notify[] = "_thread_notify_event_handler"; /* ROM 0x766af0 */
 static const char mode_ota[] = "[sys] enter mode: ota"; /* ROM 0x77cc7c */
 static const char mode_ota_short[] = "[task.manager][sys] enter mode: ota"; /* ROM 0x75bc04 */

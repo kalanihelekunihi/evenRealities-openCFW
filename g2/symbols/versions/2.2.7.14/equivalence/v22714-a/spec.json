@@ -1,0 +1,31 @@
+{
+ "sources": [
+  "g2/src/apollo-main/rtos/a-11-rtos-config/rtos_config.c"
+ ],
+ "opt": "-O2",
+ "cflags": ["-DG2_FW_VERSION=2020714", "-fwrapv"],
+ "run_seconds": 120,
+ "data": {
+  "task_deepsleep_disabled": "0x200758c3"
+ },
+ "stubs": {
+  "0x43d0ce": ["audio_log_flags"],
+  "0x43d574": ["audio_log_extended"],
+  "0x43ce9e": ["compress_log_output"]
+ },
+ "calls": {
+  "audio_uart_buffer_zero": "0x43c0e4"
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 261,
+  "0x43ce9e": 258,
+  "0x44ae52": 1,
+  "0x4b49c0": 0
+ },
+ "mutants": [
+  {"src": 0, "from": "    if (task_deepsleep_disabled != 0u || task_vote_blocks_deep_sleep() != 0u)", "to": "    if (task_vote_blocks_deep_sleep() != 0u)", "sym": "am_freertos_sleep", "nth": 0},
+  {"src": 0, "from": "0x13au", "to": "0x13bu", "sym": "task_deepsleep_disable_set", "nth": 0},
+  {"src": 0, "from": "disable != 0u ? deepsleep_disabled_text : deepsleep_enabled_text);\n}", "to": "disable == 0u ? deepsleep_disabled_text : deepsleep_enabled_text);\n}", "sym": "task_deepsleep_disable_set", "nth": 0}
+ ]
+}

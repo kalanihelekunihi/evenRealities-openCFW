@@ -1,5 +1,6 @@
 /* Native 0x46dc74/0x46dca4/0x46dc14/0x46dccc advertising data children. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern int32_t audio_ble_format_to_buffer(char *,const char *,...); /* native sprintf 0x4b4728 */
 extern uint32_t g2_log_module_length(const char *); /* selected strlen 0x44a43c */
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t); /* selected 0x439be4 */
@@ -37,7 +38,7 @@ void audio_ble_psn_into_advertisement(uint8_t *psn) {
 void audio_ble_slave_adv_handler_prepare(void) {
     if(audio_uart_command_pending()==1u) {
       uint32_t major=0u,minor=0u,patch=0u;
-      (void)audio_ble_parse_version("2.2.6.10","%d.%d.%d",&major,&minor,&patch);
+      (void)audio_ble_parse_version(G2_FW_VERSION_STR,"%d.%d.%d",&major,&minor,&patch);
       (void)audio_ble_format_to_buffer((char *)audio_ble_adv_name_buffer+19u,
         "_V%d%d%d",major,minor,patch);
       audio_ble_adv_name_buffer[56u]=(uint8_t)(g2_log_module_length((const char *)audio_ble_adv_name_buffer)+1u);

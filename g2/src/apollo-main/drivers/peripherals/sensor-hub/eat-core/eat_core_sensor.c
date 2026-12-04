@@ -9,6 +9,7 @@
  *   AT^SCRN_X 2, AT^SCRN_Y 2, AT^ALS_READ 0, AT^ALS 0, AT^BRIGHTNESS 2,
  *   AT^ALS_SCALE_READ 0, AT^BRIGHTNESS_READ 0 (row type as stored). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include "g2_als.h"
 #include "../sensor_hub.h"
 
@@ -37,12 +38,12 @@ extern uint8_t display_driver_ratio_cells_20003994[0xac]; /* RAM 0x20003994 NVDB
 static const char product_name[] = "S200"; /* ROM 0x78cc0c */
 static const char fmt_product[] = "Product name:     [%s]\r\n"; /* ROM 0x769b4c */
 static const char fmt_hardware[] = "Hardware version: [%s]\r\n"; /* ROM 0x769b68 */
-static const char software_version[] = "2.2.6.10"; /* ROM 0x78a3a0 */
+static const char software_version[] = G2_FW_VERSION_STR; /* ROM 0x78a3a0 */
 static const char fmt_software[] = "Software version: [%s]\r\n"; /* ROM 0x769b84 */
 static const char fmt_codec[] = "Codec version:    [%s]\r\n"; /* ROM 0x769ba0 */
 static const char fmt_touch[] = "Touch version:    [%s]\r\n"; /* ROM 0x769bbc */
-static const char build_date[] = "Jul  6 2026"; /* ROM 0x78a3ac, __DATE__ */
-static const char build_time[] = "21:37:47"; /* ROM 0x78a3b8, __TIME__ */
+static const char build_date[] = G2_FW_BUILD_DATE; /* ROM 0x78a3ac, __DATE__ */
+static const char build_time[] = G2_FW_BUILD_TIME_SENSOR_HUB; /* ROM 0x78a3b8, __TIME__ */
 static const char fmt_compile[] = "Compile time:     [%s %s]\r\n"; /* ROM 0x769bd8 */
 static const char fmt_sn[] = "Product SN:       [%s]\r\n"; /* ROM 0x769bf4 */
 static const char fmt_ble_name[] = "BLE NAME:         [%s]\r\n"; /* ROM 0x769c10 */

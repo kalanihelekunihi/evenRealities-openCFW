@@ -18,6 +18,7 @@
  * command-map.tsv pairing is shifted); comments give the real command from
  * the dispatcher compare chain, which the reply byte rsp[0] always echoes. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 #include "g2_nvdb.h"
@@ -270,7 +271,7 @@ uint32_t pt_cmd_1C_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char hw_c[] = "[pt_protocol_procsr]hw_version version is:%d"; /* ROM 0x737274 */
     static const char test_fmt[] = "9%s"; /* ROM 0x570768 (literal pool) */
     static const char ver_fmt[] = "%d.%d.%d.%d"; /* ROM 0x78bd14 */
-    static const char version_init[12] = "2.2.6.10"; /* ROM 0x78bd44 */
+    static const char version_init[12] = G2_FW_VERSION_STR; /* ROM 0x78bd44 */
     int32_t v0, v1, v2, v3;
     char text[20];
     char version[12];

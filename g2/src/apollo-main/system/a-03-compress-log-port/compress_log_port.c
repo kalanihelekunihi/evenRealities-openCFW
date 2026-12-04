@@ -10,6 +10,7 @@
  * 12-byte manager record mirrored to /log/compress_manager.bin.
  * compress_log_export_active 0x44a9ae is system/glue/log_policy_provider.c. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 
@@ -59,7 +60,7 @@ static const char source_file[] =
 static const char path_format[] = "/log/compress_log_%d.bin";    /* ROM 0x76a134 */
 static const char manager_path[] = "/log/compress_manager.bin";  /* ROM 0x76a150 */
 static const char version_format[] = "Software_Version: %s\n";  /* ROM 0x775aac */
-static const char software_version[] = "2.2.6.10";              /* ROM 0x78a640 */
+static const char software_version[] = G2_FW_VERSION_STR;              /* ROM 0x78a640 */
 static const char mode_read[] = "rb";        /* code 0x44a790 */
 static const char mode_write[] = "wb";       /* code 0x44a794 */
 static const char mode_update[] = "r+b";     /* code 0x44a8fc */

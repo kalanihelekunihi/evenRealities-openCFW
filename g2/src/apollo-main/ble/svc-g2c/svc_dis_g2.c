@@ -15,6 +15,7 @@
  * sources.json) and never calls Svc*RemoveGroup, so the upstream remove
  * functions are routed to a local no-op instead of the absent ATT API. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 static void g2cAttsRemoveGroupAbsent(uint16_t startHandle) { (void)startHandle; }
 #define AttsRemoveGroup g2cAttsRemoveGroupAbsent
 #define SvcDisAddGroup svcDisAddGroupUpstream
@@ -37,8 +38,8 @@ static void g2cAttsRemoveGroupAbsent(uint16_t startHandle) { (void)startHandle; 
 static uint8_t g2DisValMfr[20] = "Even Realities Ltd.";
 static uint8_t g2DisValMn[25] = "S200";
 static uint8_t g2DisValSn[25] = "S200LDBE210001";
-static uint8_t g2DisValFwr[21] = "2.2.6.10";
-static uint8_t g2DisValHwr[21] = "2.2.6.10";
+static uint8_t g2DisValFwr[21] = G2_FW_VERSION_STR;
+static uint8_t g2DisValHwr[21] = G2_FW_VERSION_STR;
 static uint16_t g2DisLenMfr = 19;
 static uint16_t g2DisLenMn = 4;
 static uint16_t g2DisLenSn = 14;

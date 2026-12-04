@@ -1,0 +1,49 @@
+{
+ "bootloader": {
+  "2.2.6.10_sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+  "2.2.7.14_sha256": "45e87ebf66f4836087e97a942f4e5e63be8378e78ad052fee6c7204db39ff633",
+  "size": 148599,
+  "change": "10 single-byte differences, all in check_and_create_directories (littlefs_mx25u25643g_porting.c; strings 0x433300/0x433934 in its pool 0x421378..0x421384): the __LINE__ immediates of its log calls at 0x4210E6, 0x42110A, 0x421154, 0x421172, 0x421194, 0x4211D8, 0x4211F8, 0x42123E, 0x42125E, 0x4212C2 moved by +3/+9 lines. No code or data change."
+ },
+ "codec": {
+  "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+  "change": "identical"
+ },
+ "touch": {
+  "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+  "change": "identical"
+ },
+ "box": {
+  "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+  "change": "identical"
+ },
+ "ble_em9305": {
+  "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+  "change": "identical"
+ },
+ "apollo_main": {
+  "2.2.6.10_installed": {
+   "size": 3523364,
+   "crc32": "c91081df"
+  },
+  "2.2.7.14_installed": {
+   "size": 3557852,
+   "crc32": "aa5bbf14",
+   "end": "0x0079C9DC"
+  },
+  "see": "summary.json, functions.tsv, added.tsv, strings.tsv, addrmap.tsv",
+  "rodata": {
+   "old_rodata": {
+    "start": "0x5fa850",
+    "size": 1678036
+   },
+   "new_rodata": {
+    "start": "0x6009aa",
+    "size": 1687602
+   },
+   "old_256B_chunks": 6554,
+   "found_verbatim_in_new": 5810,
+   "not_found": 744
+  }
+ }
+}

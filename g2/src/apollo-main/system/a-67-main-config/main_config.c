@@ -12,6 +12,7 @@
  * kernel is started through the first slot of the thread-manager record at
  * RAM 0x200040d8 (thread_manager_kernel_start_4c9b48), which never returns. */
 #include <stdbool.h>
+#include "g2_fw_version.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -71,7 +72,7 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 static const char hp_mode_error[] = "Error switching to high performance mode. error num = %d\r\n"; /* ROM 0x71636c */
-static const char sw_version[] = "2.2.6.10"; /* ROM 0x78b57c */
+static const char sw_version[] = G2_FW_VERSION_STR; /* ROM 0x78b57c */
 static const char hw_version[] = "V1.0.0"; /* ROM 0x78dc9c */
 static const char app_name[] = "product/s200/app/Release/Exe/s200_app"; /* ROM 0x74b194 */
 
@@ -105,11 +106,11 @@ static const char boot_start[] = ">>> SYSTEM BOOT START <<<"; /* ROM 0x76dfe0 */
 static const char boot_start_short[] = "[mainThread]>>> SYSTEM BOOT START <<<"; /* ROM 0x74b1e4 */
 static const char boot_project[] = "Start up S200 EVT Project."; /* ROM 0x76dffc */
 static const char boot_project_short[] = "[mainThread]Start up S200 EVT Project."; /* ROM 0x74b20c */
-static const char git_describe[] = "master:v2.2.6.10-0-gb79923a139f5"; /* ROM 0x756930 */
+static const char git_describe[] = G2_FW_GIT_DESCRIBE; /* ROM 0x756930 */
 static const char git_fmt[] = "Git Describe Full:[%s]."; /* ROM 0x77961c */
 static const char git_fmt_short[] = "[mainThread]Git Describe Full:[%s]."; /* ROM 0x756954 */
-static const char build_time[] = "21:37:52"; /* ROM 0x78b5a0, __TIME__ of the stock build */
-static const char build_date[] = "Jul  6 2026"; /* ROM 0x78b594, __DATE__ of the stock build */
+static const char build_time[] = G2_FW_BUILD_TIME_MAIN_CONFIG; /* ROM 0x78b5a0, __TIME__ of the stock build */
+static const char build_date[] = G2_FW_BUILD_DATE; /* ROM 0x78b594, __DATE__ of the stock build */
 static const char version_fmt[] = "Software Version:[%s],Build time:[%s-%s].\r\n"; /* ROM 0x73fef4 */
 static const char version_fmt_short[] = "[mainThread]Software Version:[%s],Build time:[%s-%s].\r\n"; /* ROM 0x720328 */
 
