@@ -1,1 +1,61 @@
 new_address	name	verdict
+0x004772B6	ModuleConfigureService_common_data_handler	relocation-only (1250 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004790B2	am_util_stdio_snprintf	relocation-only (38 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0049C7D2	FUN_00490046	relocation-only (106 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004A6610	lv_image_constructor	relocation-only (156 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004A7B00	lv_label_constructor	relocation-only (144 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004B9EDC	ui_onboarding_main_sub_004A87D0	relocation-only (8 bytes) at its true address (functions.tsv paired 0x4ba028): bdiff: every differing byte is a mapped BL or pool word
+0x004BA028	ui_onboarding_main_sub_004A87D0	mis-paired row: real counterpart of old 0x4aa508 is 0x4b9edc
+0x004BF634	DRV_ALSClose	relocation-only (124 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004BF6E4	DRV_ALSTimerHandlerStart	relocation-only (352 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004BF868	DRV_ALSTimerHandlerAdjust	relocation-only (280 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004BFABC	DRV_ALSTimerHandler	relocation-only (272 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004BFBCC	ALSSyncHandler	relocation-only (232 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004C36DA	cache_node_cache_create_cb	relocation-only (254 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004D891C	am_bsp_pdm_pins_disable	relocation-only (176 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004D9D14	am_hal_clkmgr_private_clkgen_hfadj_apply	relocation-only (96 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004D9D80	am_hal_clkmgr_private_clkgen_hf2adj_apply	relocation-only (76 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004E3234	FUN_004d7648	relocation-only (48 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004E59E0	image_cache_free_cb	relocation-only (56 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004E5AE8	image_header_cache_free_cb	relocation-only (32 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004E8438	APP_PbTxEncodeNotifWhitelistCtrl	relocation-only (404 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004E8674	APP_PbTxEncodeNotifWhitelistChk	relocation-only (700 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x004F62A2	even_ai_heartbeat_timer_mgr_process_timeout	relocation-only (182 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00525D9C	SVC_NvdbInit	relocation-only (656 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00554102	AUD_ThreadExit	relocation-only (434 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00558EB2	uart_instance_init	relocation-only (202 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00578A5A	get_touch_firmware_package_version	relocation-only (658 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058AF54	FUN_00577b7c	relocation-only (168 bytes): bdiff: every differing byte is a mapped BL or pool word; plus the low half of a BL that straddles the row start
+0x0058C074	set_lux_base	relocation-only (904 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058CD24	get_aging_result_info	relocation-only (648 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058CFAC	get_device_id	relocation-only (1880 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058DC14	pt_ota_transmit_start	relocation-only (216 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058DCEC	pt_ota_transmit_information	relocation-only (448 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058EEB8	pt_box_stree_test	relocation-only (236 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058EFA4	set_panel_current	relocation-only (200 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058F59C	set_onboarding_status	relocation-only (472 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058F774	restore_factory_settings	relocation-only (252 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x0058FE1C	panel_show_gray_screen	relocation-only (284 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005902A0	touch_set_base_line	relocation-only (312 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00591448	download_bootimg_stage1	relocation-only (1276 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00591944	download_bootimg_stage2	relocation-only (1320 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00592468	SVC_CodecDfu	relocation-only (844 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00594EC8	GX8002_ReadVersion	relocation-only (480 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00595238	GX8002_SwitchWakeupMode	relocation-only (444 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005953F4	GX8002_QueryMicState	relocation-only (412 bytes) at its true address (functions.tsv paired 0x595448): bdiff: every differing byte is a mapped BL or pool word
+0x00595448	GX8002_QueryMicState	mis-paired row: real counterpart of old 0x582040 is 0x5953f4
+0x00595590	GX8002_SetMicGain	relocation-only (404 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00595724	GX8002_DMICCtrl	relocation-only (448 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005958E4	GX8002_I2SOutputCtrl	relocation-only (436 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00595DB8	SVC_SwitchWakeupMode	relocation-only (228 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00596210	SVC_I2SOutputCtrl	relocation-only (260 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x00598590	prvCommand_xip2file	relocation-only (660 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005B9D40	ota_mram_erase	relocation-only (36 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005CFEF6	FUN_005bebce	relocation-only (46 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005D6690	zcfree	relocation-only (24 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005DC5D8	FUN_005cb348	relocation-only (176 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005E12BA	FUN_005d002a	relocation-only (270 bytes) at its true address (functions.tsv paired 0x5e1284): bdiff: every differing byte is a mapped BL or pool word; plus the low half of a BL that straddles the row start
+0x005E1284	FUN_005d002a	mis-paired row: real counterpart of old 0x5d002a is 0x5e12ba
+0x005E3AEA	lv_spinbox_updatevalue	relocation-only (342 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005F6F06	tt_face_load_cmap	relocation-only (62 bytes): bdiff: every differing byte is a mapped BL or pool word
+0x005F716C	tt_face_load_hhea	relocation-only (132 bytes): bdiff: every differing byte is a mapped BL or pool word

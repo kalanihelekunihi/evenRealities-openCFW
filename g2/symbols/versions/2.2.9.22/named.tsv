@@ -1,1 +1,5 @@
 address	end	name	module	confidence	evidence
+0x004B9EDC	0x004B9EE4	ui_onboarding_main_sub_004A87D0	g2-onboarding-main-page	Inferred	2.2.9.22 moved unchanged from 0x4aa508 (8 bytes); functions.tsv mis-paired it with 0x4ba028
+0x00594EC8	0x005950A8	GX8002_ReadVersion	g2-service-codec-host	Inferred	2.2.9.22 moved unchanged from 0x581b14 (480 bytes; tsv new size 386)
+0x005953F4	0x00595590	GX8002_QueryMicState	g2-service-codec-host	Inferred	2.2.9.22 moved unchanged from 0x582040 (412 bytes); functions.tsv mis-paired it with 0x595448
+0x005E12BA	0x005E13C8	FUN_005d002a		Inferred	2.2.9.22 moved unchanged from 0x5d002a (270 bytes); functions.tsv mis-paired it with 0x5e1284
