@@ -2,6 +2,12 @@
  * Each body follows the stock disassembly at the address in its name; the RAM cells
  * are the literal-pool values read from stock.app.bin (pool address in each comment). */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 extern volatile uint8_t g2_log_output_flags;               /* RAM 0x20004543 (pool 0x43d13c) */
 extern volatile uint8_t audio_log_policy_byte;             /* RAM 0x20004544 (pool 0x43d140) */
@@ -282,7 +288,7 @@ uint32_t settings_set_terminal_mode(uint8_t mode)
 uint32_t AppDbGetHdl(uint8_t connId)
 {
     uint32_t v;
-    __builtin_memcpy(&v, audio_ble_atts_connection_rows + (uint32_t)connId * 48u - 48u, 4);
+    __builtin_memcpy(&v, audio_ble_atts_connection_rows + (uint32_t)connId * APP_CONN_CB_STRIDE - APP_CONN_CB_STRIDE, 4);
     return v;
 }
 

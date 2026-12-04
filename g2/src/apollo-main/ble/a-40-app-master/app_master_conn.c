@@ -1,7 +1,7 @@
 /* Cordio master connection helpers, stock
  * D:\01_workspace\s200_ap510b_iar_git\third_party\cordio\ble-profiles\sources\apps\app\app_master.c.
  * appConnOpen native 0x503d1e..0x503ea1 ("ERR" literal 0x503ea4),
- * AppMasterSecurityReq native 0x503ea8..0x503fef ("APP"/"HCI" literals
+ * AppMasterSecurityReq native 0x503ea8..0x503fef (2.2.7.14 0x508afc) ("APP"/"HCI" literals
  * 0x503ff0/0x503ff8); shared literal pool 0x5040c0..0x50412b.
  *
  * Upstream Cordio (third-party/upstream/cordio ble-profiles/sources/af/app_master.c)
@@ -11,9 +11,15 @@
  * set, WsfTrace otherwise) and returns. In appConnOpen the check sits behind
  * the connId != DM_CONN_ID_NONE test, so it cannot fire. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 #define DM_CLIENT_ID_APP 3u
-#define APP_CONN_CB_SIZE 0x30u
+#define APP_CONN_CB_SIZE APP_CONN_CB_STRIDE
 
 /* appConnCb_t (48 bytes), array at RAM 0x200717b0. */
 typedef struct {
@@ -21,9 +27,9 @@ typedef struct {
     uint8_t conn_id;          /* +0x04 */
     uint8_t pad05[3];
     uint8_t initiating_sec;   /* +0x08 */
-    uint8_t rest[0x27];
+    uint8_t rest[APP_CONN_CB_SIZE - 9u];
 } g2_app_conn_cb_t;
-_Static_assert(sizeof(g2_app_conn_cb_t) == APP_CONN_CB_SIZE, "appConnCb_t is 48 bytes");
+_Static_assert(sizeof(g2_app_conn_cb_t) == APP_CONN_CB_SIZE, "appConnCb_t is 48 bytes (68 from 2.2.7.14)");
 
 /* appSecCfg_t: initiateSec at +4. */
 typedef struct {
@@ -116,7 +122,7 @@ uint8_t appConnOpen_503d1e(uint8_t init_phys, uint8_t addr_type, uint8_t *addr, 
 void AppMasterSecurityReq_503ea8(uint8_t conn_id)
 {
     if (conn_id == 0u) {
-        trace_invalid_conn_id(security_req_fn, 0x3a5u, conn_id);
+        trace_invalid_conn_id(security_req_fn, G2_FW_SINCE(2, 2, 7, 14, 0x3adu, 0x3a5u), conn_id);
         return;
     }
     g2_app_conn_cb_t *cb = conn_cb(conn_id);

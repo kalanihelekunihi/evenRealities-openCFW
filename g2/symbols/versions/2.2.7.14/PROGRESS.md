@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 22:12 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 22:20 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 72 |
-| changed-todo | 143 |
+| changed-done | 76 |
+| changed-todo | 139 |
 | changed-noC | 36 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -24,7 +24,7 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | removed-todo | 29 |
 | removed-noC | 10 |
 
-Added spans: 77 of 110 are uncovered (12,880 bytes).
+Added spans: 74 of 110 are uncovered (12,386 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -73,6 +73,9 @@ All 35 leftovers are versioned; 2.2.6.10 objects SAME for all 22 touched files. 
 - am_devices_hongshi_status_check_and_recovery: the four value logs move from level 3 (mask 0x0c400000) to level 4 (0x10400000); the 676→904 size is literal pool only.
 - findConnIdByAddr: **appConnCb_t grows 0x30→0x44** in 2.2.7.14 (array 0x200717b0→0x20071680). Versioned in app_ble_peer_mgr.c only; every other user of the array still assumes 0x30 (see Next).
 
+## Done (appConnCb_t stride, 22:20 CST)
+appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from 0x30 to 0x44 bytes in 2.2.7.14. The 12 stock load sites only change the stride, and `[row, #-63]` (= +5 with the new stride) shows the 0x00..0x2f fields keep their offsets, so the 20 bytes are appended. Every C user now uses `APP_CONN_CB_STRIDE` = `G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)`; the structs in app_connect_params.c, app_master_conn.c and app_slave_product.c size their tail from it. Log lines also moved for appSlaveConnOpen (0x129→0x12a), appSlaveResolveAddr (0x166→0x168), AppMasterSecurityReq (0x3a5→0x3ad). 2.2.6.10 objects SAME (g2c_untested_leaves.c is not built).
+
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)
 - navigation_data_handler
@@ -84,7 +87,8 @@ All 35 leftovers are versioned; 2.2.6.10 objects SAME for all 22 touched files. 
 - _bleSlaveProcMsg
 - even_ai_async_update_data (timer stop removed)
 - npmx_application_configure / initialize_fuel_gauge
-- **appConnCb_t 0x30→0x44**: find the inserted fields from the 2.2.7.14 listings, then version every 0x200717b0 user (display_ble_comm_proc_children.c, display_ble_master_dispatch_a.c, display_ble_master_remote_feat_timer.c, display_ble_app_adv_capacity.c, display_ble_app_slave_conn_open.c, display_ble_discovery_events/conn_state/process.c, app_connect_params.c, app_ble_central_proc_msg.c, app_master_conn.c, display_ble_dm_short.c, display_ble_atts_csf_callback.c, app_slave_product.c, g2c_untested_leaves.c, slave_open_fallback.c). Includes AppDiscProcAttMsg.
+- appConnCb_t users still to review for non-stride changes: _bleMasterGetCB (178→408), _masterConnect, AppSlaveProcDmMsg, _connUpdateFinishInd, appConnOpen, appConnReadRemoteFeatTimerStart, appDiscPairCmpl (see app_db cluster).
+- **app_db NVM cluster**: AppDbSetCacheByHash (0x47b3cc, C audio_ble_pair_record_clear_b) is "removed" but is really rewritten at 0x47cd0c: it stores +0x86, then calls new body 0x47ba70 only when flag byte 0x2007583a is 0. Goes with _AppDbUpdateNVM (changed), AppDbVerifyMramWrite (1224→1732) and the added span 0x47ba70..0x47bc04. Port as one unit.
 
 See `build/vdiff/2.2.7.14/track.out` for the full list.
 

@@ -1,6 +1,12 @@
 /* Cordio app discovery event children, native 0x5320c2/0x532124/0x53223c/0x53228e/0x5322bc.
  * The row base and callback are product runtime cells, initialized elsewhere. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 extern uint8_t audio_ble_subsystem_rows_200733fc[];
 extern uintptr_t audio_ble_service_dispatch_20074348;
@@ -76,7 +82,7 @@ void audio_ble_discovery_complete_532174(const uint8_t *message) {
     if(row[12]!=0)return;
     uint8_t *record=audio_ble_pair_record(connection);
     if(record!=0 && audio_ble_connection_is_active_4bad26(connection)!=0 && record[0x86]!=0){
-        const uint32_t offset=((uint32_t)((uint16_t)message[0]|((uint16_t)message[1]<<8))-1u)*0x30u;
+        const uint32_t offset=((uint32_t)((uint16_t)message[0]|((uint16_t)message[1]<<8))-1u)*APP_CONN_CB_STRIDE;
         const uint32_t linked=row_word(audio_ble_discovery_connection_records_200717b0+offset);
         audio_ble_pair_record_clear_b((uint8_t *)(uintptr_t)linked,0);
     }

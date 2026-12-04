@@ -1,5 +1,11 @@
 /* Apollo appConnReadRemoteFeatTimerStart, native 0x4bb25c. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 extern uint8_t audio_ble_discovery_connection_records_200717b0[];
 extern uint8_t audio_ble_adv_handler_id_20074f92;
@@ -26,7 +32,7 @@ void audio_ble_master_child_4bb25c(uint32_t connection)
     uint32_t id=connection&0xffu;
     if (id!=0u) {
         uint8_t *timer=audio_ble_discovery_connection_records_200717b0+
-            id*0x30u-0x10u;
+            id*APP_CONN_CB_STRIDE-(APP_CONN_CB_STRIDE-0x20u); /* readRemoteFeatTimer at row +0x20 */
         timer[12u]=audio_ble_adv_handler_id_20074f92;
         timer[10u]=2u;
         timer[8u]=(uint8_t)id;

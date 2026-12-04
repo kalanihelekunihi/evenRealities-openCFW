@@ -1,5 +1,11 @@
 /* Native Cordio AppDiscProcAttMsg 0x532924. Runtime rows/callback remain external. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 extern uint8_t audio_ble_subsystem_rows_200733fc[];
 extern uint8_t audio_ble_discovery_connection_records_200717b0[];
 extern uintptr_t audio_ble_service_dispatch_20074348;
@@ -73,7 +79,7 @@ void audio_ble_discovery_process_532924(const uint8_t *message){
             record=audio_ble_pair_record_create_47a71c(DmConnPeerAddrType(connection),
                                                         DmConnPeerAddr(connection),role==0u);
             wr32(audio_ble_discovery_connection_records_200717b0+
-                 ((uint32_t)connection-1u)*0x30u,(uint32_t)(uintptr_t)record);
+                 ((uint32_t)connection-1u)*APP_CONN_CB_STRIDE,(uint32_t)(uintptr_t)record);
         }
         const uint8_t *payload=(const uint8_t *)(uintptr_t)rd32(message+4);
         if(g2_lfs_memcmp(record+0x87u,payload+3u,16u)==0){

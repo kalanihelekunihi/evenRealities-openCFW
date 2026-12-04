@@ -19,6 +19,11 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 #include <stddef.h>
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 /* Cordio DM event ids as compared by the stock code. */
 #define DM_RESET_CMPL_IND           0x20u
@@ -53,9 +58,9 @@ typedef struct {
 typedef struct {
     void *db_hdl;     /* +0x00 */
     uint8_t conn_id;  /* +0x04 */
-    uint8_t rest[0x2b];
+    uint8_t rest[APP_CONN_CB_STRIDE - 5u];
 } app_conn_cb_t;
-_Static_assert(sizeof(app_conn_cb_t) == 0x30, "appConnCb_t row");
+_Static_assert(sizeof(app_conn_cb_t) == APP_CONN_CB_STRIDE, "appConnCb_t row");
 
 /* Cordio appSecCfg_t behind the pointer cell 0x20074358. */
 typedef struct {
@@ -227,7 +232,7 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
     if (msg->event != DM_ADV_STOP_IND && msg->event != DM_ADV_SET_STOP_IND &&
         msg->param != DM_RESET_CMPL_IND && msg->param != DM_HW_ERROR_IND &&
         msg->param != 0u && msg->param < 4u)
-        cb = (app_conn_cb_t *)(void *)(audio_ble_atts_connection_rows + (uint32_t)msg->param * 0x30u - 0x30u);
+        cb = (app_conn_cb_t *)(void *)(audio_ble_atts_connection_rows + (uint32_t)msg->param * APP_CONN_CB_STRIDE - APP_CONN_CB_STRIDE);
 
     switch (msg->event) {
     case DM_RESET_CMPL_IND:

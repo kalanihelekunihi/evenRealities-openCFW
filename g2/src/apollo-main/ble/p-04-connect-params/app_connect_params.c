@@ -15,6 +15,11 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 #include <stddef.h>
+/* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
+ * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
+#ifndef APP_CONN_CB_STRIDE
+#define APP_CONN_CB_STRIDE G2_FW_SINCE(2, 2, 7, 14, 0x44u, 0x30u)
+#endif
 
 enum {
     MODE_FAST = 0xa3u,                 /* EVEN_CONN_PARAMS_FAST */
@@ -106,9 +111,9 @@ typedef struct {
     uint8_t conn_was_idle;    /* +0x0a */
     uint8_t rcvd_keys;        /* +0x0b */
     uint8_t attempts;         /* +0x0c */
-    uint8_t rest[0x23];       /* +0x0d */
+    uint8_t rest[APP_CONN_CB_STRIDE - 0x0du]; /* +0x0d */
 } g2_app_conn_cb_t;
-_Static_assert(sizeof(g2_app_conn_cb_t) == 0x30, "appConnCb_t stride");
+_Static_assert(sizeof(g2_app_conn_cb_t) == APP_CONN_CB_STRIDE, "appConnCb_t stride");
 
 /* Live parameter record behind the pointer cell 0x2007433c. */
 typedef struct {
