@@ -478,4 +478,12 @@ See `build/vdiff/2.2.7.14/track.out` for the full list.
   - tails of functions whose tsv size is short (C already ported): SyncModuleSendDataHandler, GX8002_GetVoiceEvent, CommonEventDataPacket, Thread_SendEvtToNotifTask, appConnOpen (named.tsv);
   - _bleSlaveSyncConnectEvt 0x46fab0 (tsv says removed): log line 0x332 -> 0x368, now versioned in display_ble_slave_proc_callbacks.c;
   - 9 literal-pool spans (not code) listed in reviewed.tsv; local track2.py now honours reviewed.tsv for added spans.
-- Build/ident/sim for the log-line change pending.
+- Build/ident/sim for the log-line change: see 02:40.
+
+## 02:40 CST - tag bar met
+- Tracker: changed-done 252 (todo 0, noC 0); removed-handled 64, removed-noC 10 (5 teleprompt page-data functions guarded out, 5 unnamed bodies with no C); const-done 327; added 102/102 (9 of them literal pools listed in reviewed.tsv).
+- Build b69a4c91f: 2.2.7.14 links; display_ble_slave_proc_callbacks 2.2.6.10 object SAME.
+- Sim v22714n4 (b69a4c91f): DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- ident.sh 02:40: only g2c_nema_vg_path DIFF (uncommitted working-copy edit, not part of HEAD) plus 3 NEW units; checked 2722.
+- Ported but not exercised by the boot sim (no stimulus there): SSR health-check trace (SVC_SSRProcess), npmx charger error/NTC/temperature recovery and JEITA set-up error paths, ble_diag link/security/GATT stall counters, MIC-failure self-heal (reason 0x3d), GATT discovery watchdog, _bleSlaveProcMsg adv/disconnect diag calls.
+- Tagging v2.2.7.14 at this commit.
