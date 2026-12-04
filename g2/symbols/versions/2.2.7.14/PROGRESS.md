@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 20:50 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 21:00 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -12,14 +12,14 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root. It counts a 
 
 | Category | Count |
 |---|---|
-| changed-done | 58 |
+| changed-done | 60 |
 | changed-todo | 153 |
-| changed-noC | 43 |
+| changed-noC | 41 |
 | removed-handled | 24 |
 | removed-todo | 30 |
 | removed-noC | 23 |
 
-Added spans: 82 of 110 are uncovered (13,312 bytes).
+Added spans: 81 of 110 are uncovered (13,266 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -38,6 +38,7 @@ Added spans: 82 of 110 are uncovered (13,312 bytes).
   - verified by difft v22714-i: teleprompt_ui_scroll_bar_set_value_55a734 (stock teleprompt_ui_scroll_bar_update, one argument: top gline)
   - verified by difft v22714-j: teleprompt_timer_countdown_start and auto_scroll_start
   - verified by difft v22714-k: scroll_event_cb
+  - verified by difft v22714-l: scroll_sync_send 0x55ab88 (struct passed to APP_PbTxEncodeScrollSync recorded via `hookrec` in mkui.py)
   - The line cache and line view are now linked into the 2.2.7.14 image, via the exit paths and the ready callback.
 - **Helpers** in build/ws-app-20261122/v22714/ (untracked):
   - `fdiff.py NAME`: old/new diff
@@ -48,14 +49,13 @@ Added spans: 82 of 110 are uncovered (13,312 bytes).
   - `ann2.py`, `cl2.py`, `logargs.py`: listings
 
 ## Next (teleprompt, in order)
-1. Done: scroll_event_cb 0x55ac28, verified by difft v22714-k.
+1. Done: scroll_event_cb 0x55ac28 (v22714-k), scroll_sync_send 0x55ab88 (v22714-l).
 2. **UI rewrites onto the line view:**
    - main_page_create 0x55afd0: calls line_cache_init 0x591ba4, set_focus, line_view_create/set_total/rebalance
    - display_main_page 0x55b2b8
    - action_page_data 0x55b71c
    - ai_mode_page_process 0x55a538
    - main_input 0x55a972
-   - scroll_sync_send 0x55ab88
    - action_scroll_sync 0x55bbb0
    - update_elapsed_time 0x55c268
    - added functions 0x55bac0 and 0x55c162

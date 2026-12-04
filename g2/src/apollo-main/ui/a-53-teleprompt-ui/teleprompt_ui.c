@@ -291,8 +291,10 @@ static const char check_fmt[] = "scroll check: idx=%d page=%d line=%d y=%d"; /* 
 static const char check_fmt_short[] = "[teleprompt.ui]scroll check: idx=%d page=%d line=%d y=%d"; /* ROM 0x7197ec */
 
 static const char fn_sync_send[] = "teleprompt_ui_scroll_sync_send"; /* ROM 0x766110 */
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char sync_fmt[] = "scroll sync send: page_id=%d, line_id=%d, mode=%d"; /* ROM 0x72e804 */
 static const char sync_fmt_short[] = "[teleprompt.ui]scroll sync send: page_id=%d, line_id=%d, mode=%d"; /* ROM 0x706904 */
+#endif
 static const char empty_text[] = ""; /* ROM 0x555748 */
 
 static int log_extended_on(void) { return (audio_log_flags() & 2u) != 0u; }
@@ -933,6 +935,29 @@ void teleprompt_ui_scroll_container_scroll_end_check_555200(uint8_t force)
     }
 }
 
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static const char sync2_fmt[] = "scroll sync send: page_id=%d, line_id=%d"; /* ROM 0x74c6a8 */
+static const char sync2_fmt_short[] = "[teleprompt.ui]scroll sync send: page_id=%d, line_id=%d"; /* ROM 0x72b5a8 */
+
+/* 2.2.7.14 0x55ab88 (difft v22714-l): master sends the top line of the line view as
+ * page/line, mode 0. */
+void teleprompt_ui_scroll_sync_send_5553c8(void)
+{
+    g2_teleprompt_scroll_sync_t sync;
+
+    if (display_driver_uled_mode_45a568() != DEVICE_ROLE_MASTER)
+        return;
+    (void)aeabi_memset_43c0e4(&sync, sizeof(sync), 0);
+    sync.page_id = g2_teleprompt_ui_window.top_gline / TP_PAGE_LINES;
+    sync.line_id = g2_teleprompt_ui_window.top_gline % TP_PAGE_LINES;
+    sync.mode = 0u;
+    if (log_extended_on())
+        audio_log_extended(3u, module_tag, source_file, fn_sync_send, 0x30fu, sync2_fmt, sync.page_id, sync.line_id);
+    if (log_compressed_on())
+        (void)compress_log_output(0x0c800000u, sync2_fmt_short, sync2_fmt_short, sync.page_id, sync.line_id);
+    APP_PbTxEncodeScrollSync(&sync);
+}
+#else
 void teleprompt_ui_scroll_sync_send_5553c8(void)
 {
     const g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -952,6 +977,7 @@ void teleprompt_ui_scroll_sync_send_5553c8(void)
                                   sync.mode);
     APP_PbTxEncodeScrollSync(&sync);
 }
+#endif
 
 /* LVGL event callback of the content container (codes 0x0e / 0x0f). */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

@@ -118,3 +118,4 @@ address	end	name	module	confidence	evidence
 0x0058E5D8	0x0058E658	teleprompt_timer_countdown_start	g2/src/apollo-main/app/a-61-teleprompt/teleprompt_timer_mgr.c	Strong	2.2.7.14 changed (UI state at 0x2006fb1c); difft v22714-j EQUIVALENT 240/240, 2/2 mutants
 0x0058E6A6	0x0058E730	teleprompt_timer_auto_scroll_start	g2/src/apollo-main/app/a-61-teleprompt/teleprompt_timer_mgr.c	Strong	2.2.7.14 changed (UI state at 0x2006fb1c); difft v22714-j EQUIVALENT 240/240, 2/2 mutants
 0x0055AC28	0x0055AC60	teleprompt_ui_scroll_event_cb	g2/src/apollo-main/ui/a-53-teleprompt-ui/teleprompt_ui.c	Strong	2.2.7.14 changed (line view rebalance + scroll bar update); difft v22714-k EQUIVALENT 120/120, 2/2 mutants
+0x0055AB88	0x0055AC28	teleprompt_ui_scroll_sync_send	g2/src/apollo-main/ui/a-53-teleprompt-ui/teleprompt_ui.c	Strong	2.2.7.14 changed (page/line from line view top_gline, mode 0, log 0x30f); difft v22714-l EQUIVALENT 120/120, 2/2 mutants
