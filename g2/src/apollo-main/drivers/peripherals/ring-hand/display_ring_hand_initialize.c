@@ -1,5 +1,9 @@
 /* Native svc_universal_setting_init 0x466660: producer of RAM 0x200736d4. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* 2.2.9.22: the body moved to 0x486c80 (listed as removed in functions.tsv, normalised similarity 0.95);
+ * only the four log lines move down by one. */
+#define L(line) G2_FW_SINCE(2, 2, 9, 22, (line) + 1u, (line))
 extern uint8_t audio_uart_hand_record[0x30u]; /* RAM 0x200736d4 */
 extern uint8_t audio_uart_hand_snapshot_context[]; /* RAM struct base 0x200036fc */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
@@ -26,19 +30,19 @@ uint32_t audio_uart_hand_initialize_466660(void) {
          *(const uint8_t *const *)(const void *)(snapshot+0x0cu),0x0cu);
     (void)audio_queue_copy_bytes(record+0x20u,
          *(const uint8_t *const *)(const void *)(snapshot+0x10u),0x0cu);
-    LOG(0x143u,0x0c000000u,"***default universal_setting***",
+    LOG(L(0x143u),0x0c000000u,"***default universal_setting***",
         "[srv_universal_setting]***default universal_setting***");
-    LOG(0x14au,0x0d800000u,
+    LOG(L(0x14au),0x0d800000u,
         "metric_unit=%d, date_format=%d, distance_unit=%d, time_format=%d, temp_unit=%d, dominant_hand=%d",
         "[srv_universal_setting]metric_unit=%d, date_format=%d, distance_unit=%d, time_format=%d, temp_unit=%d, dominant_hand=%d",
         record[1],record[2],record[3],
         *(const uint32_t *)(const void *)(record+0x18u),
         *(const uint32_t *)(const void *)(record+0x24u),record[0x0bu]);
-    LOG(0x151u,0x0d800000u,
+    LOG(L(0x151u),0x0d800000u,
         "ring_mac=%02X:%02X:%02X:%02X:%02X:%02X",
         "[srv_universal_setting]ring_mac=%02X:%02X:%02X:%02X:%02X:%02X",
         record[0x11u],record[0x10u],record[0x0fu],record[0x0eu],record[0x0du],record[0x0cu]);
-    LOG(0x159u,0x0c000000u,"****************",
+    LOG(L(0x159u),0x0c000000u,"****************",
         "[srv_universal_setting]****************");
     audio_uart_ring_unpair_publish_hand_4661a6();
     return 0u;

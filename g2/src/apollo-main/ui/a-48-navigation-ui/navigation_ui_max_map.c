@@ -217,5 +217,5 @@ int32_t navigation_set_max_map_data_5458a2(void *img, const uint8_t *bmp_data)
 void navigation_free_max_map_buffer_545c5a(void)
 {
     audio_uart_buffer_zero(g2_navigation_max_map_buf_202a6670, NAV_MAX_MAP_L8_SIZE, 0u);
-    NAV_LOG(4, s_free_fn, 0x206, 0x10000000u, s_cleared, s_cleared_s);
+    NAV_LOG(4, s_free_fn, G2_FW_SINCE(2, 2, 9, 22, 0x240u, 0x206), 0x10000000u, s_cleared, s_cleared_s); /* 2.2.9.22 0x55db4c */
 }

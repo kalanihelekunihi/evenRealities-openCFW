@@ -464,3 +464,10 @@ added covered 37 of 233 uncovered 196 bytes 108614
   (sim < 0.5): onboarding_common_data_handler -> 0x48609e, FUN_004ae884 -> 0x4bdd64, FUN_004bc3f4 -> 0x4c9640,
   Onboarding_NewsWidget_init_Reflash -> 0x51fc14. The vdiff address mapping should be re-run before trusting
   tracker counts for the tag.
+- 07:47 three missed log-line ports found through the mis-mapped rows: svc_universal_setting_init (0x486c80, +1 x4),
+  navigation_free_max_map_buffer (0x55db4c, 0x206 -> 0x240), SVC_Settings_GetMaxLum (0x4700a0, +10 x3); plus
+  teleprompt_request_display confirmed already ported. reviewed.tsv rows added for all four. Immediates read back
+  from the 922 objects. Builds rc=0, ident2 20 DIFF (baseline), sim ag DFU_SAME/HCI 924/adv 1/display 2/faults 0.
+  health_ext_widget_page_create (real body 0x50f9e4) is part of the health highlight feature (+0x5cd status,
+  LOOKING_GOOD / GATHERING_INSIGHTS labels); left with health_data_manager.
+  Tracker now: changed-done 131 / 548, const-done 344 / 364, removed-handled 76 / 279, added 14 / 233.

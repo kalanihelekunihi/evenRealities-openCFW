@@ -1,5 +1,7 @@
 /* Apollo settings maximum luminance 0x46c23c..0x46c3ff. Candidate. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* 2.2.9.22 SVC_Settings_GetMaxLum is at 0x4700a0 (functions.tsv row says 0x4700C2): log lines +10. */
 extern void audio_uart_checksum_copy(void *,const void *,uint32_t); /* selected 0x439c04 */
 extern uint8_t *display_driver_brightness_ratio_cell_4af73a(uint32_t); /* getter pending */
 extern uint8_t audio_uart_device_role_get(void); /* selected 0x45a568 */
@@ -28,7 +30,7 @@ uint32_t display_driver_brightness_max_lum_46c23c(void) {
     uint32_t index=(uint8_t)(raw-5u);
     if(index>=11u) index=10u;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x1ecu,index_text,index);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x1f6u, 0x1ecu),index_text,index);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,index_compact,index_compact,index);
     uint8_t role=audio_uart_device_role_get();
@@ -38,7 +40,7 @@ uint32_t display_driver_brightness_max_lum_46c23c(void) {
     else if(role==2u) {cal=audio_settings_config_live[0x16u];eye="L";}
     else {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,0x1f8u,role_text,role);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x202u, 0x1f8u),role_text,role);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,role_compact,role_compact,role);
     }
@@ -47,7 +49,7 @@ uint32_t display_driver_brightness_max_lum_46c23c(void) {
     float adjusted=local[index]*7100.0f-(float)reduction;
     uint32_t max_lum=(uint32_t)adjusted;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,0x204u,final_text,eye,raw,index,cal,max_lum);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x20eu, 0x204u),final_text,eye,raw,index,cal,max_lum);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0d400000u,final_compact,final_compact,eye,raw,index,cal,max_lum);
     return max_lum;

@@ -120,3 +120,7 @@ new_address	name	verdict
 0x0057366E	DRV_TouchReadReport	ported: returns -1 for NULL, passes a read error through without copying, else copies and returns 0 (drv_cy8c4046fni.c, prototype in include/g2_touch_cy8c4046.h)
 0x0059A158	cli_register_ui_commands	ported: 2.2.9.22 no longer registers the dashboard_layout CLI command (its name string 0x78bd64 is gone); prvCommand_registrars.c
 0x0048326C	FUN_0047cd0c (AppDbSetCacheByHash)	ported: 2.2.9.22 persists unconditionally (the nvm-skip test is gone from the caller); display_ble_pair_record_clear.c
+0x005A17E0	teleprompt_request_display	removed row: found at 0x5a17e0 (teleprompt.c span 0x5a161c, normalised similarity 0.98), log lines 0x88/0x8a/0x8f -> 0x8a/0x8c/0x91 only; ported in g2/src/apollo-main/app/a-61-teleprompt/teleprompt.c
+0x00486C80	svc_universal_setting_init	removed row: found at 0x486c80 (added span 0x486b3e, similarity 0.95), log lines 0x143/0x14a/0x151/0x159 +1 only; ported in g2/src/apollo-main/drivers/peripherals/ring-hand/display_ring_hand_initialize.c
+0x0055DB4C	navigation_free_max_map_buffer	removed row: found at 0x55db4c (similarity 0.93), log line 0x206 -> 0x240 only; ported in g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_max_map.c
+0x004700C2	SVC_Settings_GetMaxLum	mis-mapped row: the body is at 0x4700a0 (similarity 0.95), log lines 0x1ec/0x1f8/0x204 +10 only; ported in g2/src/apollo-main/drivers/display/display-driver/display_driver_max_lum.c
