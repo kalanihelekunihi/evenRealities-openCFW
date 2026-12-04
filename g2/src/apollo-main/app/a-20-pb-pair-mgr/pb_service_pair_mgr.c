@@ -115,7 +115,11 @@ extern void RING_ConnectPolicyMarkRingConnectInfoProcessed(bool processed);     
 extern void audio_ble_ring_policy_schedule_connect_timeout_49f4a8(void);  /* RING_ConnectPolicyScheduleConnectTimeout */
 extern void audio_ble_ring_policy_cancel_connect_timeout_49f5f8(void);    /* RING_ConnectPolicyCancelConnectTimeout */
 extern void audio_ble_ring_policy_notify_success_49f646(void);            /* RING_ConnectPolicyNotifyConnectSuccessSoon */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void RING_ConnectPolicyResetRingConnectInfoThrottle(uint8_t quiet); /* 2.2.9.22 0x4aceb6 */
+#else
 extern void RING_ConnectPolicyResetRingConnectInfoThrottle(void);         /* 0x49f702 */
+#endif
 extern void audio_ble_ring_connect_policy_reset(void);                    /* RING_ConnectPolicyReset 0x49f6ae */
 extern void audio_ble_param_reset_delayed_event(uint32_t delay);          /* ble_param_reset_delayed_event 0x478252 */
 extern void ble_state_skip_manual_start(uint8_t value);                   /* 0x478110 */
@@ -406,7 +410,11 @@ uint32_t PB_RxDisconnectInfo(uint8_t magic, const g2_pair_device_info_t *info)
     (void)magic;
     if (info == NULL)
         raise_fault(&fault_rx_disconnect);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    RING_ConnectPolicyResetRingConnectInfoThrottle(0u); /* 0x4d1baa..0x4d1bac */
+#else
     RING_ConnectPolicyResetRingConnectInfoThrottle();
+#endif
     if (info == NULL) {
         PAIR_LOG(1u, fn_rx_disconnect, 0x253u, 0x04000000u, "PORINT NULL");
         return 2u;

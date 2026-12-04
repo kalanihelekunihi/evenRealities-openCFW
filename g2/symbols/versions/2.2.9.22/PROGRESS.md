@@ -1133,3 +1133,18 @@ Still unwired before the sim (do not tag):
 - No callers yet, so the linker drops them: bw link bin is byte-identical to bv (cmp), so the bv bar holds.
 - Open in the span: emitters 0x4ad29e/0x4ad304/0x4ad432/0x4ad4a8 (need the 0x43d2ca flush kick), 0x4ad4f8 (0xc5
   handler), 0x4ad61c, 0x4ad808, 0x4ad918, 0x4add94, 0x4ade00, 0x4ade0e, 0x4ade8c, 0x4adf28; plus the ~50 caller sites.
+
+### 2026-12-04 16:02 CST — R5b connect-info throttle reset (build bx)
+- RING_ConnectPolicyResetRingConnectInfoThrottle (922 0x4ACEB6) takes a uint8_t quiet flag in 2.2.9.22: when set,
+  both logs are skipped; the deadline cell is cleared either way; line 0xff -> 0x104 (level 3, compact 0x0c000000).
+- Callers wired per stock: PB_RxDisconnectInfo passes 0 (0x4d1baa..0x4d1bac, after the NULL fault as before);
+  _masterProcMsg DM_CONN_CLOSE_IND master path passes ble_storm_active_4ad1ee() (0x4afef0..0x4afef6, after the RSSI
+  timer removal, same spot as before). Earlier versions keep the (void) form. Link checked: cbnz r0 skip, #260, both call sites.
+- Storm state is never entered yet (ENTER path unported), so the quiet flag is 0 in practice, the same as stock with no storm.
+- Compress-log flush rework scoped (needed by the storm emitters): 922 0x43d1da, 0x43d20c (timer re-arm or flag-2 kick),
+  0x43d228, 0x43d23a (request seq 0x200765f4, urgent seq 0x200765fc, 5000 ms limit on 0x20076600, pending 0x2007733a),
+  0x43d2ca/0x43d2d4 (kick normal/urgent), 0x43d2de (wait for synced seq 0x200765f8 on semaphore 0x20076608),
+  0x43d360, 0x43d370 (sync-result bookkeeping, tail-write failure latch 0x2007733b/0x2007733c, "[CLOG] flush tail write
+  failed, latched"), 0x43d45c (sync worker step), 0x43d534; compressed_log_output 0x43cff4/0x43d090 changes (kick after
+  write). Its own stage (L1) before the storm emitters.
+- Bar (bx): ident-bx SAME 22; sim bx DFU_SAME, HCI 924, adv 1, display 2, faults 0.

@@ -168,7 +168,12 @@ extern void central_publish_ring_link_ready_work_004a285c(void);
 extern void central_schedule_master_connect_004a2618(uint32_t delay_ms, uint8_t from_retry);
 extern void APP_MasterClearRingConnectFailureNotifyAfterRetry(void);
 extern uint32_t PB_TxEncodeNotifyRingConnectInfo(uint32_t reason);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void RING_ConnectPolicyResetRingConnectInfoThrottle(uint8_t quiet); /* 2.2.9.22 0x4aceb6 */
+extern uint8_t ble_storm_active_4ad1ee(void);                             /* 2.2.9.22 0x4ad1ee */
+#else
 extern void RING_ConnectPolicyResetRingConnectInfoThrottle(void);
+#endif
 extern void thread_ble_wsf_tx_complete_notify(void);
 extern int32_t Thread_MsgRxFromBle(uint32_t id, const void *bytes, uint32_t length);
 extern void rpc_system_ble_status_sync_4b82e8(uint8_t state);
@@ -327,7 +332,11 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     (void)fw_event_loop_remove_delayed(APP_MasterReadRssiEvent);
 #endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    RING_ConnectPolicyResetRingConnectInfoThrottle(ble_storm_active_4ad1ee()); /* 0x4afef0..0x4afef6 */
+#else
     RING_ConnectPolicyResetRingConnectInfoThrottle();
+#endif
     uint8_t previous = audio_ble_ring_link_state;
     audio_ble_master_context->conn_id = 0u;
     audio_ble_master_open_connection = 0u;

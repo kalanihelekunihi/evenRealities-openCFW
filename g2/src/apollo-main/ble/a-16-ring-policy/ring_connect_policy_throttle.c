@@ -12,6 +12,7 @@
  * _ringReconnectTimeoutFire 0x49f500 and RING_ConnectPolicyReset 0x49f6ae are
  * implemented in ble/ble-ring, ble/ble-pair and drivers/peripherals/ring-policy. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stdbool.h>
 
 #define RING_POLICY_SWITCH_WINDOW_MS 20000u
@@ -120,6 +121,21 @@ void RING_ConnectPolicyMarkRingConnectInfoProcessed(bool processed)
                                   audio_ble_ring_policy_deadline_200748fc);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x4ACEB6 takes a quiet flag: the master close path passes the STORM state
+ * (0x4ad1ee) so the reset is not logged during a connect-failure storm; the deadline
+ * cell (RAM 0x20076c3c in 2.2.9.22) is cleared either way. */
+void RING_ConnectPolicyResetRingConnectInfoThrottle(uint8_t quiet)
+{
+    if (quiet == 0u) {
+        if (LOG_EXT_ON())
+            audio_log_extended(3u, module_tag, source_file, throttle_fn, 0x104u, throttle_message);
+        if (LOG_CMP_ON())
+            (void)compress_log_output(0x0c000000u, throttle_short, throttle_short);
+    }
+    audio_ble_ring_policy_deadline_200748fc = 0u;
+}
+#else
 void RING_ConnectPolicyResetRingConnectInfoThrottle(void)
 {
     if (LOG_EXT_ON())
@@ -128,3 +144,4 @@ void RING_ConnectPolicyResetRingConnectInfoThrottle(void)
         (void)compress_log_output(0x0c000000u, throttle_short, throttle_short);
     audio_ble_ring_policy_deadline_200748fc = 0u;
 }
+#endif
