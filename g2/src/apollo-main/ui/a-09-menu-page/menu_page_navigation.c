@@ -87,18 +87,22 @@ static const char scroll_msg_s[] =
     "[menu.page]  -> Scroll content: new index=%d, scroll_offset=%d, target_scroll=%d"; /* ROM 0x6e8b30 */
 static const char top_msg[] = "  -> At top, move focus: new index=%d"; /* ROM 0x74b374 */
 static const char top_msg_s[] = "[menu.page]  -> At top, move focus: new index=%d"; /* ROM 0x72ac18 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 922 wraps instead of the rubber band */
 static const char first_msg[] = "MENU_EVENT_UP: At first item, trigger rubber band"; /* ROM 0x72ac4c */
 static const char first_msg_s[] =
     "[menu.page]MENU_EVENT_UP: At first item, trigger rubber band"; /* ROM 0x70cb64 */
+#endif
 static const char down_msg[] =
     "MENU_EVENT_DOWN: current index=%d, focus_pos=%d, scroll_offset=%d"; /* ROM 0x703b10 */
 static const char down_msg_s[] =
     "[menu.page]MENU_EVENT_DOWN: current index=%d, focus_pos=%d, scroll_offset=%d"; /* ROM 0x6ee4b8 */
 static const char bottom_msg[] = "  -> At bottom, move focus: new index=%d"; /* ROM 0x740080 */
 static const char bottom_msg_s[] = "[menu.page]  -> At bottom, move focus: new index=%d"; /* ROM 0x72ac80 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 922 wraps instead of the rubber band */
 static const char last_msg[] = "MENU_EVENT_DOWN: At last item, trigger rubber band"; /* ROM 0x72acb4 */
 static const char last_msg_s[] =
     "[menu.page]MENU_EVENT_DOWN: At last item, trigger rubber band"; /* ROM 0x70cba4 */
+#endif
 static const char selected_msg[] = "Menu item selected: %s (ID: %d)"; /* ROM 0x762310 */
 static const char selected_msg_s[] = "[menu.page]Menu item selected: %s (ID: %d)"; /* ROM 0x7400ac */
 static const char ext_msg[] = "EXT_APP_ID_ACTION_ID: %d"; /* ROM 0x76e0c0 */
@@ -362,50 +366,69 @@ static void menu_select_current(void)
     }
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t g2_menu_view_flag_922;      /* RAM 0x20077391 */
+extern uint32_t g2_menu_view_mode_922;     /* RAM 0x20076a04 */
+extern uint32_t g2_menu_custom_pending_922; /* RAM 0x20076a00: return row */
+void menu_scroll_to_opposite_end_4649d0(uint8_t to_last);
+static const char wrap_last_msg[] = "MENU_EVENT_UP: at first item, wrap to last"; /* 922 ROM 0x765d7c */
+static const char wrap_last_msg_s[] =
+    "[menu.page]MENU_EVENT_UP: at first item, wrap to last"; /* 922 ROM 0x74342c */
+static const char wrap_first_msg[] = "MENU_EVENT_DOWN: at last item, wrap to first"; /* 922 ROM 0x75a578 */
+static const char wrap_first_msg_s[] =
+    "[menu.page]MENU_EVENT_DOWN: at last item, wrap to first"; /* 922 ROM 0x743464 */
+#endif
+
 void menu_inject_event_461620(uint8_t event)
 {
     if (g2_menu_focus_anim_obj == NULL) {
-        MENU_LOG(2u, inject_fn, 0x2e8u, 0x8000000u, not_init, not_init_s);
+        MENU_LOG(2u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1344u, 0x2e8u), 0x8000000u, not_init, not_init_s);
         return;
     }
     if (g2_menu_anim_in_progress != 0u) {
-        MENU_LOG(4u, inject_fn, 0x2eeu, 0x10000000u, busy, busy_s);
+        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1350u, 0x2eeu), 0x10000000u, busy, busy_s);
         return;
     }
 
     switch (event) {
     case MENU_EVENT_UP:
         if (g2_menu_current_index < 1) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            /* 2.2.9.22 0x464e7a: wrap to the last row instead of the rubber band. */
+            MENU_LOG(4u, inject_fn, 1400u, 0x10000000u, wrap_last_msg, wrap_last_msg_s);
+            menu_scroll_to_opposite_end_4649d0(1u);
+#else
             MENU_LOG(2u, inject_fn, 0x320u, 0x8000000u, first_msg, first_msg_s);
             menu_trigger_rubber_band_effect_46137c(true);
+#endif
             break;
         }
         {
             const int32_t focus = g2_menu_current_index - g2_menu_scroll_offset;
-            MENU_LOG(4u, inject_fn, 0x2f9u, 0x10c00000u, up_msg, up_msg_s, g2_menu_current_index,
+            MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1361u, 0x2f9u), 0x10c00000u, up_msg, up_msg_s, g2_menu_current_index,
                      focus, g2_menu_scroll_offset);
             if (focus >= 3) {
                 g2_menu_current_index--;
-                MENU_LOG(4u, inject_fn, 0x2feu, 0x10400000u, focus_msg, focus_msg_s,
+                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1366u, 0x2feu), 0x10400000u, focus_msg, focus_msg_s,
                          g2_menu_current_index);
                 menu_move_focus();
             } else if (focus == 2) {
                 if (g2_menu_scroll_offset < 1) {
                     g2_menu_current_index--;
-                    MENU_LOG(4u, inject_fn, 0x311u, 0x10400000u, top_msg, top_msg_s,
+                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1385u, 0x311u), 0x10400000u, top_msg, top_msg_s,
                              g2_menu_current_index);
                     menu_move_focus();
                 } else {
                     g2_menu_scroll_offset--;
                     g2_menu_current_index--;
                     const int32_t target = menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index);
-                    MENU_LOG(4u, inject_fn, 0x30au, 0x10c00000u, scroll_msg, scroll_msg_s,
+                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1378u, 0x30au), 0x10c00000u, scroll_msg, scroll_msg_s,
                              g2_menu_current_index, g2_menu_scroll_offset, target);
                     menu_scroll_content(target);
                 }
             } else {
                 g2_menu_current_index--;
-                MENU_LOG(4u, inject_fn, 0x319u, 0x10400000u, focus_msg, focus_msg_s,
+                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1393u, 0x319u), 0x10400000u, focus_msg, focus_msg_s,
                          g2_menu_current_index);
                 menu_move_focus();
             }
@@ -414,17 +437,23 @@ void menu_inject_event_461620(uint8_t event)
 
     case MENU_EVENT_DOWN:
         if (g2_menu_current_index >= g2_menu_item_count - 1) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            /* 2.2.9.22 0x4650ee: wrap to the first row instead of the rubber band. */
+            MENU_LOG(4u, inject_fn, 1453u, 0x10000000u, wrap_first_msg, wrap_first_msg_s);
+            menu_scroll_to_opposite_end_4649d0(0u);
+#else
             MENU_LOG(2u, inject_fn, 0x355u, 0x8000000u, last_msg, last_msg_s);
             menu_trigger_rubber_band_effect_46137c(false);
+#endif
             break;
         }
         {
             const int32_t focus = g2_menu_current_index - g2_menu_scroll_offset;
-            MENU_LOG(4u, inject_fn, 0x32bu, 0x10c00000u, down_msg, down_msg_s, g2_menu_current_index,
+            MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1411u, 0x32bu), 0x10c00000u, down_msg, down_msg_s, g2_menu_current_index,
                      focus, g2_menu_scroll_offset);
             if (focus < 2) {
                 g2_menu_current_index++;
-                MENU_LOG(4u, inject_fn, 0x330u, 0x10400000u, focus_msg, focus_msg_s,
+                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1416u, 0x330u), 0x10400000u, focus_msg, focus_msg_s,
                          g2_menu_current_index);
                 menu_move_focus();
             } else if (focus == 2) {
@@ -435,18 +464,18 @@ void menu_inject_event_461620(uint8_t event)
                     g2_menu_scroll_offset++;
                     g2_menu_current_index++;
                     const int32_t target = menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index);
-                    MENU_LOG(4u, inject_fn, 0x33fu, 0x10c00000u, scroll_msg, scroll_msg_s,
+                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1431u, 0x33fu), 0x10c00000u, scroll_msg, scroll_msg_s,
                              g2_menu_current_index, g2_menu_scroll_offset, target);
                     menu_scroll_content(target);
                 } else {
                     g2_menu_current_index++;
-                    MENU_LOG(4u, inject_fn, 0x346u, 0x10400000u, bottom_msg, bottom_msg_s,
+                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1438u, 0x346u), 0x10400000u, bottom_msg, bottom_msg_s,
                              g2_menu_current_index);
                     menu_move_focus();
                 }
             } else {
                 g2_menu_current_index++;
-                MENU_LOG(4u, inject_fn, 0x34eu, 0x10400000u, focus_msg, focus_msg_s,
+                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1446u, 0x34eu), 0x10400000u, focus_msg, focus_msg_s,
                          g2_menu_current_index);
                 menu_move_focus();
             }
@@ -458,20 +487,20 @@ void menu_inject_event_461620(uint8_t event)
         break;
 
     case MENU_EVENT_CANCEL:
-        MENU_LOG(4u, inject_fn, 0x43cu, 0x10000000u, cancel_msg, cancel_msg_s);
+        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1756u, 0x43cu), 0x10000000u, cancel_msg, cancel_msg_s);
         break;
 
     default:
-        MENU_LOG(2u, inject_fn, 0x43fu, 0x8400000u, unknown_msg, unknown_msg_s, event);
+        MENU_LOG(2u, inject_fn, G2_FW_SINCE(2, 2, 9, 22, 1759u, 0x43fu), 0x8400000u, unknown_msg, unknown_msg_s, event);
         break;
     }
-}
-
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-extern uint8_t g2_menu_view_flag_922;      /* RAM 0x20077391 */
-extern uint32_t g2_menu_view_mode_922;     /* RAM 0x20076a04 */
-extern uint32_t g2_menu_custom_pending_922; /* RAM 0x20076a00: return row */
+    /* 2.2.9.22 0x465e16: every handled event (not the two early returns) records the
+     * return row while on the custom top level. */
+    if (g2_menu_view_flag_922 != 0u && g2_menu_view_mode_922 == 0u)
+        g2_menu_custom_pending_922 = (uint32_t)g2_menu_current_index;
 #endif
+}
 
 /* Animated jump to an absolute row (phone/ring "jump to index"). */
 void menu_inject_event_absolute_462594(int32_t index)
@@ -509,6 +538,36 @@ void menu_inject_event_absolute_462594(int32_t index)
         g2_menu_custom_pending_922 = (uint32_t)g2_menu_current_index;
 #endif
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 menu_scroll_to_opposite_end 0x4649d0 (new): up on the first row / down on the last
+ * row wraps to the other end with a 200 ms scroll. It does not set g2_menu_anim_in_progress. */
+static const char wrap_fn[] = "menu_scroll_to_opposite_end"; /* 922 ROM 0x796780 */
+static const char wrap_msg[] = "menu boundary wrap: to %s, index=%d, scroll=%d"; /* 922 ROM 0x75a518 */
+static const char wrap_msg_s[] =
+    "[menu.page]menu boundary wrap: to %s, index=%d, scroll=%d"; /* 922 ROM 0x737dd8 */
+static const char wrap_last[] = "last";   /* 922 ROM 0x7b7e98 */
+static const char wrap_first[] = "first"; /* 922 ROM 0x7b7ea0 */
+
+void menu_scroll_to_opposite_end_4649d0(uint8_t to_last)
+{
+    if (g2_menu_list_obj == NULL)
+        return;
+    const int32_t index = to_last != 0u ? g2_menu_item_count - 1 : 0;
+    if (index == g2_menu_current_index)
+        return;
+    g2_menu_current_index = index;
+    menu_scroll_window_for(index);
+    const int32_t target = menu_calculate_scroll_position_for_item_460d6c(index);
+    MENU_LOG(4u, wrap_fn, 1332u, 0x10c00000u, wrap_msg, wrap_msg_s, to_last != 0u ? wrap_last : wrap_first,
+             index, target);
+    menu_scroll_anim_start_460fc6(g2_menu_list_obj, target, 200);
+    menu_update_item_styles_462db6();
+    menu_item_styles_hook_462db4();
+    if (g2_menu_view_flag_922 != 0u && g2_menu_view_mode_922 == 0u)
+        g2_menu_custom_pending_922 = (uint32_t)index;
+}
+#endif
 
 /* Returns the row whose localized text equals the localized item_name, or -1. */
 int32_t menu_find_item_by_name_4628c4(const char *item_name)

@@ -1057,3 +1057,10 @@ Still unwired before the sim (do not tag):
   - Select switch has extra app-type cases (0xfe8..0xfed range).
   - A page id changed from 3 to 17.
   - Log lines shifted. Not ported yet.
+- M7a (builds `bl` + `bm`, 14:19 CST; ident 22 DIFF, same list; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0). menu_page_navigation.c, LIVE in 922:
+  - New menu_scroll_to_opposite_end_4649d0(to_last): verified in `bl` on its own. idx = to_last ? count-1 : 0; returns if unchanged; same scroll-window rule. Log line 1332, level 4, mask 0x10c00000, "menu boundary wrap: to %s…" with last/first. 200 ms scroll anim, then restyle, then return_row if view_flag && view_mode==0. It does not set the anim flag (stock).
+  - menu_inject_event (922 0x464b9c), part I1 (navigation half):
+    - Up on row 0 / down on the last row log "at first item, wrap to last" (line 1400) / "at last item, wrap to first" (line 1453), level 4, mask 0x10000000. They call the wrap helper instead of the rubber band. The 8.4 strings are gated out for 922.
+    - Nav log lines +600: 1344/1350/1361/1366/1378/1385/1393/1411/1416/1431/1438/1446. Cancel 1756, unknown 1759.
+    - Common tail 0x465e16: return_row = cur if view_flag && view_mode==0, after every case. The not-init/busy early returns skip it. Checked in the compiled .o.
+  - NOT YET (I2): the select half (0x465180..0x465d7c, C menu_select_current). Its log lines still carry 8.4 numbers in the 922 build. There is a new ~690 B block at 0x465550..0x465804 (evenhub main/loading page start with ext_app_id) and new app-type switch cases (0xfe8 base). A page id changed 3→17 at 0x465370. Draft input: v22922/tp/inject_922.s, inject_ndiff.txt.
