@@ -1,8 +1,10 @@
-/* Candidate for native EvenAI async update 0x4e20f2.
+/* Candidate for native EvenAI async update 0x4e20f2 (2.2.7.14 0x4e6b8a: the
+ * action-7 timeout comes from even_ai_action7_timeout_ms 0x4e78a8).
  * The state transitions are source-translated. Enabled logging, descendant
  * callees, dynamic text lengths, and callback behavior need native oracles.
  */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint8_t audio_even_ai_service_state_2006ed10[0x218];
 extern uint8_t audio_even_ai_ready_state_2006f138[0x218];
@@ -32,6 +34,16 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x4e78a8..0x4e78bd (added): 10 s when ready-state byte +9
+ * (RAM 0x2006f350, 0x2006f138 in 2.2.6.10) is 1, else 3 s. */
+uint32_t even_ai_action7_timeout_ms(void);
+uint32_t even_ai_action7_timeout_ms(void)
+{
+    return audio_even_ai_ready_state_2006f138[9] == 1u ? 10000u : 3000u;
+}
+#endif
 
 static const char log_module[] = "even_ai.page";
 static const char log_path[] = "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\EvenAI\\even_ai.c";
@@ -299,7 +311,11 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
         }
     } else if (action == 7u) {
         audio_even_ai_state_lock_4e1fa6();
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        audio_even_ai_timer_start_all_4e31a0(even_ai_action7_timeout_ms());
+#else
         audio_even_ai_timer_start_all_4e31a0(3000u);
+#endif
         if (state[0] != 7u)
             clear_bytes(audio_even_ai_text_pending_200f39b4, 0x400u);
         state[0] = event[1];
