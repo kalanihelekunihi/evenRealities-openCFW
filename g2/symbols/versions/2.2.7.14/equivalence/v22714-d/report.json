@@ -1,0 +1,77 @@
+{
+ "tests": 2080,
+ "equal": 2080,
+ "differ": 0,
+ "differing_ids": [],
+ "first_diffs": [],
+ "done": true,
+ "overflow": false,
+ "mutants": 5,
+ "killed": 5,
+ "surviving_mutants": [],
+ "verdict": "EQUIVALENT",
+ "spec": "build/ws-app-20261122/specs/v22714-d",
+ "stubs": {
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x4493dc": [
+   "osKernelGetTickCount"
+  ],
+  "0x4496c0": [
+   "osTimerNew"
+  ],
+  "0x4497a8": [
+   "osTimerStart"
+  ],
+  "0x4497e8": [
+   "osTimerStop"
+  ],
+  "0x44984e": [
+   "osTimerDelete"
+  ],
+  "0x449a2c": [
+   "osMutexNew"
+  ],
+  "0x449ac6": [
+   "osMutexAcquire"
+  ],
+  "0x449b2c": [
+   "osMutexRelease"
+  ],
+  "0x449b7e": [
+   "osMutexDelete"
+  ],
+  "0x45a878": [
+   "display_driver_uled_mode_45a568"
+  ],
+  "0x58e2b2": [
+   "APP_PbTxEncodePageDataRequest"
+  ],
+  "0x58e472": [
+   "APP_PbTxEncodePageLoadDone"
+  ],
+  "0x58f3d4": [
+   "teleprompt_controller_post_589b68"
+  ]
+ },
+ "calls": {
+  "aeabi_memset_43c0e4": "0x43c0e4",
+  "audio_queue_copy_bytes": "0x439be4",
+  "audio_settings_copy_text": "0x44b8b0"
+ },
+ "data": {
+  "g2_teleprompt_line_ctx": "0x2010a328",
+  "g2_teleprompt_line_mutex": "0x20075304",
+  "g2_teleprompt_line_timer": "0x20075308",
+  "g2_teleprompt_line_timer_cb": "0x20073de8"
+ },
+ "harness_sha256": "c4355077dcb4ddabce0378ace1d910723d7c5d4c771e5bf0123e335a247e1a14",
+ "stock_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6"
+}

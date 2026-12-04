@@ -12,6 +12,13 @@
  * are debounced. Only the master (right) arm talks to the phone. */
 #include <stddef.h>
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 replaced this unit with teleprompt_line_cache.c, which owns these two names. Until the
+ * teleprompt UI moves to the line cache the old page cache stays linked under these names. */
+#define teleprompt_request_page_data teleprompt_request_page_data_page_cache
+#define request_page_data_locked request_page_data_locked_page_cache
+#endif
 #include "g2_teleprompt_page_data.h"
 
 #define PAGE_WINDOW_PAGES 4u

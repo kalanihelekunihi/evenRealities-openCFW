@@ -16,6 +16,7 @@
  * 0x2b encode failure. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define TP_SERVICE_ID      6u
 #define TP_PACKET_SIZE     0x100u
@@ -29,6 +30,7 @@ enum {
     TP_CMD_PAGE_DATA_REQUEST = 0xa4u,
     TP_CMD_SCROLL_SYNC = 0xa5u,
     TP_CMD_COMM_RESP = 0xa6u,
+    TP_CMD_PAGE_LOAD_DONE = 0xa7u, /* 2.2.7.14 */
 };
 
 enum {
@@ -48,6 +50,7 @@ typedef struct {
         uint16_t u16;     /* status notify */
         uint32_t u32;     /* page data request */
         uint32_t scroll_sync[3];
+        uint32_t load_done[2]; /* 2.2.7.14 PageLoadDone {first_page, last_page} */
         uint8_t file_select[0x42];
         uint8_t raw[TP_MSG_SIZE - 4u];
     } u;                  /* +0x04 */
@@ -261,3 +264,19 @@ uint32_t APP_PbTxEncodeScrollSync(const uint32_t *sync)
     msg->u.scroll_sync[2] = sync[2];
     return tx_finish(fn_scroll_sync, 0xecu, dump_scroll_sync, 1u);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static const char fn_page_load_done[] = "APP_PbTxEncodePageLoadDone"; /* 2.2.7.14 ROM 0x777b2c */
+static const char dump_page_load_done[] = "Teleprompt_pb_load_done";  /* 2.2.7.14 ROM 0x7827ec */
+
+/* 2.2.7.14 0x58e472: range {first_page, last_page} of the line cache's loaded ensure range
+ * (teleprompt_line_cache.c ready_range_notify_app). */
+uint32_t APP_PbTxEncodePageLoadDone(const uint32_t *range)
+{
+    g2_teleprompt_pb_msg_t *msg =
+        tx_begin(TP_CMD_PAGE_LOAD_DONE, (uint8_t)(g2_teleprompt_pb_last_magic_20074ffe + 1u), 14u);
+    msg->u.load_done[0] = range[0];
+    msg->u.load_done[1] = range[1];
+    return tx_finish(fn_page_load_done, 0x106u, dump_page_load_done, 1u);
+}
+#endif

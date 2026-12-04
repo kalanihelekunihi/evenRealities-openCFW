@@ -1,0 +1,142 @@
+{
+ "sources": [
+  "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 900,
+ "globalize": [
+  "g2_teleprompt_line_ctx",
+  "g2_teleprompt_line_mutex",
+  "g2_teleprompt_line_timer",
+  "g2_teleprompt_line_timer_cb",
+  "preload_timer_attr"
+ ],
+ "data": {
+  "g2_teleprompt_line_ctx": "0x2010a328",
+  "g2_teleprompt_line_mutex": "0x20075304",
+  "g2_teleprompt_line_timer": "0x20075308",
+  "g2_teleprompt_line_timer_cb": "0x20073de8"
+ },
+ "stubs": {
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43ce9e": [
+   "compress_log_output"
+  ],
+  "0x449a2c": [
+   "osMutexNew"
+  ],
+  "0x449ac6": [
+   "osMutexAcquire"
+  ],
+  "0x449b2c": [
+   "osMutexRelease"
+  ],
+  "0x449b7e": [
+   "osMutexDelete"
+  ],
+  "0x4496c0": [
+   "osTimerNew"
+  ],
+  "0x4497a8": [
+   "osTimerStart"
+  ],
+  "0x4497e8": [
+   "osTimerStop"
+  ],
+  "0x44984e": [
+   "osTimerDelete"
+  ],
+  "0x4493dc": [
+   "osKernelGetTickCount"
+  ],
+  "0x58e2b2": [
+   "APP_PbTxEncodePageDataRequest"
+  ],
+  "0x58e472": [
+   "APP_PbTxEncodePageLoadDone"
+  ],
+  "0x58f3d4": [
+   "teleprompt_controller_post_589b68"
+  ],
+  "0x45a878": [
+   "display_driver_uled_mode_45a568"
+  ]
+ },
+ "calls": {
+  "aeabi_memset_43c0e4": "0x43c0e4",
+  "audio_queue_copy_bytes": "0x439be4",
+  "audio_settings_copy_text": "0x44b8b0"
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 261,
+  "0x43ce9e": 258,
+  "0x449a2c": 1,
+  "0x449ac6": 2,
+  "0x449b2c": 1,
+  "0x449b7e": 1,
+  "0x4496c0": 4,
+  "0x4497a8": 2,
+  "0x4497e8": 1,
+  "0x44984e": 1,
+  "0x4493dc": 0,
+  "0x58e2b2": 1,
+  "0x58e472": 1,
+  "0x58f3d4": 2,
+  "0x45a878": 0
+ },
+ "inrec": {
+  "0x58e2b2": "0x00040001",
+  "0x58e472": "0x00080001"
+ },
+ "mutants": [
+  {
+   "src": 0,
+   "from": "if (s->text[i] == '\\n') {",
+   "to": "if (s->text[i] == '\\r') {",
+   "sym": "teleprompt_line_cache_on_page_data",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "if (page < view_first || page > view_last) {",
+   "to": "if (page < view_first || page >= view_last) {",
+   "sym": "teleprompt_line_cache_set_focus",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "*end = last_page + PRELOAD_PAGES;",
+   "to": "*end = last_page + PRELOAD_PAGES - 1u;",
+   "sym": "line_cache_ensure_range",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "uint32_t line = gline % LINES_PER_PAGE;",
+   "to": "uint32_t line = gline % 9u;",
+   "sym": "teleprompt_line_cache_get_line",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "TP_LOG(3u, fn_timer_cb, 0x151u, cb_retry, 0x0c400000u, cb_retry_c, page);\n        line_cache_unlock();\n        (void)teleprompt_request_page_data(page, 1u);",
+   "to": "TP_LOG(3u, fn_timer_cb, 0x151u, cb_retry, 0x0c400000u, cb_retry_c, page);\n        line_cache_unlock();\n        (void)teleprompt_request_page_data(page, 0u);",
+   "sym": "line_cache_preload_timer_callback",
+   "nth": 0
+  }
+ ],
+ "fnalias": {
+  "line_cache_preload_timer_callback": "0x591a08",
+  "preload_timer_attr": "0x791ccc"
+ }
+}

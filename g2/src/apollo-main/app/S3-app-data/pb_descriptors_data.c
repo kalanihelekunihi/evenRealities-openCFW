@@ -15,6 +15,7 @@
  * 0x777a14 health, 0x77979c module configure, 0x77c304 teleprompt,
  * 0x77ce5c translate. Nested descriptors are named by stock address. */
 #include "pb.h"
+#include "../../include/g2_fw_version.h"
 
 /* ROM 0x78d2ec */
 static const uint32_t field_info_78d2ec[1] = {
@@ -382,7 +383,12 @@ static const uint32_t field_info_783de8[4] = {
     0x40001204u, 0x40041208u, 0x4008120cu, 0x400c1210u,
 };
 /* ROM 0x6d7ee8 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 ROM 0x6ac764: field 14 (PageLoadDone, 8-byte submessage) added */
+static const uint32_t field_info_6d7ee8[28] = {
+#else
 static const uint32_t field_info_6d7ee8[26] = {
+#endif
     0x00011205u, 0x00010000u, 0x00011209u, 0x00010001u,
     0x2001380du, 0x00300004u, 0x20013811u, 0x0f520004u,
     0x20013815u, 0x040c0004u, 0x20013819u, 0x000c0004u,
@@ -390,6 +396,9 @@ static const uint32_t field_info_6d7ee8[26] = {
     0x20013825u, 0x00420004u, 0x20013829u, 0x00040004u,
     0x2001382du, 0x000c0004u, 0x20013831u, 0x00010004u,
     0x20013835u, 0x00100004u,
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    0x20013839u, 0x00080004u,
+#endif
 };
 /* ROM 0x77cebc */
 static const uint32_t field_info_77cebc[5] = {
@@ -647,7 +656,21 @@ static const pb_msgdesc_t *const submsg_info_78f444[1] = {NULL};
 /* ROM 0x78f44c */
 static const pb_msgdesc_t *const submsg_info_78f44c[1] = {NULL};
 /* ROM 0x7390a4 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 ROM 0x794a4c: PageLoadDone {uint32 first_page = 1; uint32 last_page = 2;} */
+static const uint32_t field_info_794a4c[2] = {
+    0x40001204u, 0x40041208u,
+};
+/* 2.2.7.14 ROM 0x797ae0 */
+static const pb_msgdesc_t *const submsg_info_797ae0[1] = {NULL};
+/* 2.2.7.14 ROM 0x7845d4 */
+static const pb_msgdesc_t g2_pb_msgdesc_7845d4 = {
+    field_info_794a4c, submsg_info_797ae0, NULL, NULL, 2u, 0u, 2u};
+/* 2.2.7.14 ROM 0x735e30 */
+static const pb_msgdesc_t *const submsg_info_7390a4[13] = {&g2_pb_msgdesc_77c34c, &g2_pb_msgdesc_77c364, &g2_pb_msgdesc_77c37c, &g2_pb_msgdesc_77c394, &g2_pb_msgdesc_77c3ac, &g2_pb_msgdesc_77c3c4, &g2_pb_msgdesc_77c3dc, &g2_pb_msgdesc_77c3f4, &g2_pb_msgdesc_77c424, &g2_pb_msgdesc_77c40c, &g2_pb_msgdesc_77c43c, &g2_pb_msgdesc_7845d4, NULL};
+#else
 static const pb_msgdesc_t *const submsg_info_7390a4[12] = {&g2_pb_msgdesc_77c34c, &g2_pb_msgdesc_77c364, &g2_pb_msgdesc_77c37c, &g2_pb_msgdesc_77c394, &g2_pb_msgdesc_77c3ac, &g2_pb_msgdesc_77c3c4, &g2_pb_msgdesc_77c3dc, &g2_pb_msgdesc_77c3f4, &g2_pb_msgdesc_77c424, &g2_pb_msgdesc_77c40c, &g2_pb_msgdesc_77c43c, NULL};
+#endif
 /* ROM 0x78f4e4 */
 static const pb_msgdesc_t *const submsg_info_78f4e4[1] = {NULL};
 /* ROM 0x78f4e8 */
@@ -883,7 +906,8 @@ static const pb_msgdesc_t g2_pb_msgdesc_77c43c = {
     field_info_783de8, submsg_info_78f44c, NULL, NULL, 4u, 0u, 4u};
 /* ROM 0x77c304, teleprompt service (pb_service_teleprompt.c) */
 const pb_msgdesc_t g2_teleprompt_pb_msgdesc_77c304 = {
-    field_info_6d7ee8, submsg_info_7390a4, NULL, NULL, 13u, 0u, 13u};
+    field_info_6d7ee8, submsg_info_7390a4, NULL, NULL, G2_FW_SINCE(2, 2, 7, 14, 14u, 13u), 0u,
+    G2_FW_SINCE(2, 2, 7, 14, 14u, 13u)}; /* 2.2.7.14 ROM 0x78449c */
 /* ROM 0x77ced4 */
 static const pb_msgdesc_t g2_pb_msgdesc_77ced4 = {
     field_info_77cebc, submsg_info_78f4e4, NULL, NULL, 4u, 0u, 4u};
