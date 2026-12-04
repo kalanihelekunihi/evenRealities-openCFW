@@ -443,10 +443,25 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
 
 /* OTA start: clear the first-connect flag and request fast mode immediately
  * (no rejection throttle, unlike APP_ConnectParamESSSetFastMode). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* Stage-1 helpers, defined at the end of this file. */
+void _firstConnectPhaseSet(uint8_t enter, const char *reason);
+void app_connect_param_pending_mode_set(uint8_t mode);
+extern uint8_t audio_ble_ota_fast_reject_count_922;
+static const char phase_ota_fast[] = "ota-fast";
+#endif
+/* 2.2.9.22 0x47c27c: the first-connect phase ends through _firstConnectPhaseSet, the OTA reject
+ * count restarts and the fast request is recorded as the newest one. */
 void APP_ConnectParamOTASetFastMode(void)
 {
-    PARAM_LOG(4u, 0x10000000u, ota_fast_fn, G2_FW_SINCE(2, 2, 7, 14, 517u, 499u), ota_fast_msg, ota_fast_short);
+    PARAM_LOG(4u, 0x10000000u, ota_fast_fn, G2_FW_SINCE(2, 2, 9, 22, 776u, G2_FW_SINCE(2, 2, 7, 14, 517u, 499u)), ota_fast_msg, ota_fast_short);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    _firstConnectPhaseSet(0u, phase_ota_fast);
+    audio_ble_ota_fast_reject_count_922 = 0u;
+    app_connect_param_pending_mode_set(MODE_FAST);
+#else
     audio_tracepoint_pull_connection_flag_20074f8f = 0u;
+#endif
     (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
     audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_FAST, 0u);
 }

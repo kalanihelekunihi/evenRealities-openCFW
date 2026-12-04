@@ -561,3 +561,12 @@ Still unwired, so nothing calls the helpers yet:
 4. Mode setters: ESS 0x47c1dc, OTA 0x47c27c (fast budget + OTA reject), the new APP_ConnectParamSetSlowMode 0x47c2fc and 0x47c378.
 5. ble_state_skip_manual_start 0x47c18c: calls pending_mode_set(0xa3).
 6. The getter's caller at 0x44642e.
+
+## 08:48 CST: connection-parameter stage 2a (simple callers wired), STILL PARTIAL
+
+Wired under `#if G2_FW_AT_LEAST(2, 2, 9, 22)`, each read against the stock disassembly and checked in the built 2.2.9.22 object:
+- ble_state_skip_manual_start 0x47c18c (tracepoint_reset_pull_478110.c): calls pending_mode_set(0xa3) after the conn-mode store.
+- APP_ConnectParamESSSetFastMode 0x47c1dc (display_ble_fast_mode.c): log line 506 -> 764; pending_mode_set(0xa3) before the timer reset. Cells check out: throttle_enabled = 0x20077325, last_reject_tick = 0x20076570.
+- APP_ConnectParamOTASetFastMode 0x47c27c: log line 517 -> 776; `flag = 0` becomes _firstConnectPhaseSet(0, "ota-fast"); OTA reject count = 0; pending_mode_set(0xa3).
+Build rc=0 for all four versions; ident2 20 DIFF. Harmless as committed: the generation and pending mode are written but not read yet.
+Still unwired (do not tag): _bleSlaveConnUpdate 0x47a6a4; _connUpdateFinishInd 0x47b96c; APP_ConnectParamHandler 0x47c418; the new APP_ConnectParamSetSlowMode 0x47c2fc and fn 0x47c378, plus their callers; the 0x47c362 getter caller 0x44642e. Sim to be run once these are wired.
