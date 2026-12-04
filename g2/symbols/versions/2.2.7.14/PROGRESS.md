@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 02:11 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 02:15 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -412,6 +412,21 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
   with stage 4 on unpair else new 0x46e188 (0x3e->3, 0x3d/5/6->5, else 7); adv-again with DM idle
   reports slave_event(4, 0, 3, 5). All 30 log lines versioned.
 - 0x580056 -> 0x5854aa is a literal pool, not code: in reviewed.tsv.
+- 2.2.6.10 objects SAME.
+
+- Sim v22714n2 on 2a7f12144: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+
+### 2026-12-04 02:15 CST: _bleCommProcMsg (0x4bb4ac) all but one call
+
+- ATTS_HANDLE_VALUE_CNF: gatt_rx / stall_end(2) on success, stall_begin(2, 0, 0xff) on overflow,
+  gatt_error on other failures (handle 0x12); hash-update start ends the diag session; DM_CONN_CLOSE_IND
+  MIC failure self-heal (5-strike streak per bond in the 0x4bb252 slots, then AppDbClearRecordByConnId,
+  logs 0x249/0x24c/0x254) and sec_mic_fail, other reasons release the slot; pair complete sec_start;
+  pair fail sec_fail(bonded); encrypt logs status (0x2b0), sec_encrypted, link state 4, releases the
+  slot; 0x2d sec_mic_fail(1, status); PHY failure link_event; radio reset reset_report. 15 lines versioned.
+- Still missing: the new 0x53adf0 call in DM_CONN_CLOSE_IND (cancels a pending discovery timer and
+  reports ble_diag_gatt_disc_fail); it belongs to the APP_BleServerDiscCback cluster (added 0x53aa7c),
+  so the file does not cite 0x4bb4ac yet and the row stays todo.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)
