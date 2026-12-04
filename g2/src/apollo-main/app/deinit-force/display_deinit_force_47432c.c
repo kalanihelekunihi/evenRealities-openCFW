@@ -1,5 +1,6 @@
 /* Stock Async_GraphicsDev_Deinit_Force, 0x47432c..0x474474. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* audio_display_hw_initialized_200744ec: stock 0x200744ec is one cell; defined as an alias of display_driver_enabled (Fix 31). */
 extern uint32_t audio_display_hw_initialized_200744ec;
@@ -40,22 +41,22 @@ static void log_branch(uint8_t severity, uint32_t line, const char *message,
 uint32_t audio_wear_child_47432c(void)
 {
     if (audio_display_hw_initialized_200744ec == 0u) {
-        log_branch(4u, 0x191u, idle_message, 0x10000000u, idle_short);
+        log_branch(4u, G2_FW_SINCE(2, 2, 7, 14, 0x1a1u, 0x191u), idle_message, 0x10000000u, idle_short);
         return 0u;
     }
-    log_branch(3u, 0x194u, start_message, 0x0c000000u, start_short);
+    log_branch(3u, G2_FW_SINCE(2, 2, 7, 14, 0x1a4u, 0x194u), start_message, 0x0c000000u, start_short);
     uint32_t packet[9];
     audio_uart_buffer_zero(packet, sizeof packet, 0u);
     packet[8] = 1u;
     packet[0] = 2u;
     void *queue = (void *)(uintptr_t)audio_uart_display_manager_queue_cell;
     if (audio_cmsis_queue_put(queue, packet, 0u, 1000u) != 0) {
-        log_branch(2u, 0x19bu, clear_error, 0x08000000u, clear_short);
+        log_branch(2u, G2_FW_SINCE(2, 2, 7, 14, 0x1abu, 0x19bu), clear_error, 0x08000000u, clear_short);
         return UINT32_MAX;
     }
     packet[0] = 5u;
     if (audio_cmsis_queue_put(queue, packet, 0u, 1000u) != 0) {
-        log_branch(2u, 0x1a1u, power_error, 0x08000000u, power_short);
+        log_branch(2u, G2_FW_SINCE(2, 2, 7, 14, 0x1b1u, 0x1a1u), power_error, 0x08000000u, power_short);
         return UINT32_MAX;
     }
     return 0u;

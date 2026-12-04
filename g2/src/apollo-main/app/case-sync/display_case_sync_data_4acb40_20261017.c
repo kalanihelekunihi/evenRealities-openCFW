@@ -1,5 +1,6 @@
 /* Stock Main BoxDetect_common_data_handler at 0x4acb40. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -33,7 +34,7 @@ static void log_bad(const uint8_t *raw,uint32_t length)
     static const char message[]="Invalid case sync data: raw_data=%p, len=%d";
     static const char compact[]="[box.detect]Invalid case sync data: raw_data=%p, len=%d";
     if (audio_log_level()&2u)
-        audio_log_extended(1u,module,path,function_name,0x2fcu,message,raw,length);
+        audio_log_extended(1u,module,path,function_name,G2_FW_SINCE(2, 2, 7, 14, 0x32fu, 0x2fcu),message,raw,length);
     if ((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x04800000u,compact,compact,raw,length);
 }
@@ -54,29 +55,29 @@ int32_t audio_uart_registry_callback_4acb40(uint32_t event,const uint8_t *raw,
     }
     switch (raw[0]) {
     case 1u:
-        log0(4u,0x305u,"Received case sync request",0x10000000u,
+        log0(4u,G2_FW_SINCE(2, 2, 7, 14, 0x338u, 0x305u),"Received case sync request",0x10000000u,
              "[box.detect]Received case sync request");
         audio_uart_service_prepare3(2u);
         return 0;
     case 2u:
-        log0(4u,0x30bu,"Received case sync response",0x10000000u,
+        log0(4u,G2_FW_SINCE(2, 2, 7, 14, 0x33eu, 0x30bu),"Received case sync response",0x10000000u,
              "[box.detect]Received case sync response");
         audio_uart_case_sync_response_4ac890(raw);
         return 0;
     case 3u:
-        log0(4u,0x311u,"Received case sync notification",0x10000000u,
+        log0(4u,G2_FW_SINCE(2, 2, 7, 14, 0x344u, 0x311u),"Received case sync notification",0x10000000u,
              "[box.detect]Received case sync notification");
         audio_uart_case_sync_response_4ac890(raw);
         return 0;
     case 4u: {
         uint8_t force=(uint8_t)(raw[7]==0u);
-        log1(3u,0x317u,"Received force out box sync: %d",0x0c400000u,
+        log1(3u,G2_FW_SINCE(2, 2, 7, 14, 0x34au, 0x317u),"Received force out box sync: %d",0x0c400000u,
              "[box.detect]Received force out box sync: %d",force);
         audio_uart_case_force_out_4ac5a2(force);
         return 0;
     }
     default:
-        log1(2u,0x31cu,"Unknown case sync message ID: %d",0x08400000u,
+        log1(2u,G2_FW_SINCE(2, 2, 7, 14, 0x34fu, 0x31cu),"Unknown case sync message ID: %d",0x08400000u,
              "[box.detect]Unknown case sync message ID: %d",raw[0]);
         return -1;
     }

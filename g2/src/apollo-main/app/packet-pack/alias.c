@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* Native packet constructor 0x57bb0a. Selected codec_pack supplies
  * the full payload/CRC algorithm; this wrapper supplies stock's
@@ -44,7 +45,7 @@ int32_t audio_packet_pack(uint32_t code, uint32_t family,
                                       wire, total);
     if (status == -2 && wire != 0 && total != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 87u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 89u, 87u),
                                too_large, declared);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04400000u, simple_too_large,
@@ -57,7 +58,7 @@ int32_t audio_packet_pack(uint32_t code, uint32_t family,
                                          ((uint16_t)wire[5] << 8));
     const uint32_t crc = packed_crc(wire);
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, file, function, 122u,
+        audio_log_extended(4u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 124u, 122u),
                            packed, *total, command, wire[5], wire[4],
                            wire[6], wire[7],
                            (uint16_t)((uint16_t)wire[8] |

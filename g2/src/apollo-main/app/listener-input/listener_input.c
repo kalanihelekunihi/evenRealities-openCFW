@@ -1,5 +1,6 @@
 /* SlaveInputEventReplyListener, native 0x45b850. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
@@ -40,14 +41,14 @@ uint32_t audio_uart_listener_slave3(void *tf,const void *message,
     uint16_t frame=*(const uint16_t *)(const void *)msg;
     uint16_t count=*(const uint16_t *)(const void *)(msg+12u);
     uint16_t command=*(const uint16_t *)(const void *)data;
-    log1(4u,0x245u,length_text,length_short,count);
+    log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x249u, 0x245u),length_text,length_short,count);
     if((command>>8u)==7u) {
         uint16_t device=*(const uint16_t *)(const void *)(data+2u);
         uint32_t event=*(const uint32_t *)(const void *)(data+4u);
         uint32_t value=*(const uint32_t *)(const void *)(data+8u);
-        log1(4u,0x24bu,type_text,type_short,device);
-        log1(4u,0x24cu,id_text,id_short,event);
-        log1(4u,0x24du,value_text,value_short,value);
+        log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x24fu, 0x24bu),type_text,type_short,device);
+        log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x250u, 0x24cu),id_text,id_short,event);
+        log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x251u, 0x24du),value_text,value_short,value);
         uint8_t answer=8u;
         response_record response;
         uint8_t *bytes=(uint8_t *)&response;
@@ -58,7 +59,7 @@ uint32_t audio_uart_listener_slave3(void *tf,const void *message,
         audio_uart_frame_respond(tf,&response);
         (void)audio_uart_input_event(device,event,value);
     } else {
-        log1(2u,0x259u,unknown_text,unknown_short,command);
+        log1(2u,G2_FW_SINCE(2, 2, 7, 14, 0x25du, 0x259u),unknown_text,unknown_short,command);
     }
     return 1u;
 }

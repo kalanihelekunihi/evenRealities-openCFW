@@ -1,6 +1,7 @@
 /* Native ALSSyncHandler 0x4ae73c and settings_set_auto_brightness 0x46bff4.
  * The settings byte is offset +1 in the live 0x20072da8 record. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 extern uint8_t audio_settings_config_live[];
 extern uint32_t audio_log_flags(void);
@@ -36,7 +37,7 @@ uint32_t audio_uart_registry_callback_4ae73c(uint32_t event,
     (void)event;
     if (length != 2u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, 0x26cu,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x291u, 0x26cu),
                                bad_length, length);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
@@ -47,7 +48,7 @@ uint32_t audio_uart_registry_callback_4ae73c(uint32_t event,
     uint32_t level = data[0];
     uint32_t notify = data[1] != 0u;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 0x271u,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x296u, 0x271u),
                            received, level, notify);
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)

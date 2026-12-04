@@ -1,5 +1,6 @@
 /* Native OTA cancel 0x448784 and RPC status sync 0x444e90. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern unsigned char g2ref_g2_ota_cache_buffer[] __asm__("g2_ota_cache_buffer"); /* Fix 45: stock owner (owner.py) */
 
 extern uint8_t audio_ble_ota_export_state[]; /* live 0x20072730 */
@@ -20,7 +21,7 @@ static const char compact[]="[ota.service]RPC_SystemOtaStatusSync state = %d";
 /* Stock 0x444E90 (_RPC_SystemOtaStatusSync) */
 void audio_ble_rpc_ota_status_sync(uint32_t status) {
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,name,0x332u,format,status&0xffu);
+        audio_log_extended(4u,module,path,name,G2_FW_SINCE(2, 2, 7, 14, 0x374u, 0x332u),format,status&0xffu);
     uint32_t flags=audio_log_flags();
     if((flags&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,compact,compact,status&0xffu);

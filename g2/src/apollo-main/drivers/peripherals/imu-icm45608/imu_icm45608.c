@@ -9,6 +9,7 @@
  * DRV_IMUReadData is the sensor-hub tick: register data on DRDY, FIFO drain
  * and parse on FIFO threshold, EDMP events (TILT/B2S, AID, tap). */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "g2_hal_i2c.h"
 #include "g2_imu.h"
@@ -246,21 +247,21 @@ void IMU_AIDStatePrint(uint8_t state, uint8_t is_device)
     uint32_t tick = osKernelGetTickCount();
     if (state == AID_ACTIVITY) {
         if (IMU_LOG_ON())
-            audio_log_extended(3u, imu_module, imu_path, fn_aid_print, 0x378u, aid_activity,
+            audio_log_extended(3u, imu_module, imu_path, fn_aid_print, G2_FW_SINCE(2, 2, 7, 14, 0x38fu, 0x378u), aid_activity,
                                tick, is_device != 0u ? aid_device : aid_human);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x0c800000u, aid_activity_short, aid_activity_short,
                                       tick, is_device != 0u ? aid_device : aid_human);
     } else if (state == AID_INACTIVITY) {
         if (IMU_LOG_ON())
-            audio_log_extended(3u, imu_module, imu_path, fn_aid_print, 0x37au, aid_inactivity,
+            audio_log_extended(3u, imu_module, imu_path, fn_aid_print, G2_FW_SINCE(2, 2, 7, 14, 0x391u, 0x37au), aid_inactivity,
                                tick, is_device != 0u ? aid_device : aid_human);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x0c800000u, aid_inactivity_short, aid_inactivity_short,
                                       tick, is_device != 0u ? aid_device : aid_human);
     } else if (state == AID_SEDENTARY) {
         if (IMU_LOG_ON())
-            audio_log_extended(3u, imu_module, imu_path, fn_aid_print, 0x37cu, aid_sedentary,
+            audio_log_extended(3u, imu_module, imu_path, fn_aid_print, G2_FW_SINCE(2, 2, 7, 14, 0x393u, 0x37cu), aid_sedentary,
                                tick, is_device != 0u ? aid_device : aid_human);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x0c800000u, aid_sedentary_short, aid_sedentary_short,
@@ -475,7 +476,7 @@ int32_t DRV_IMUWriteCSVHeader(void)
     if (written == g2_log_module_length(csv_header))
         return 0;
     if (IMU_LOG_ON())
-        audio_log_extended(1u, imu_module, imu_path, fn_csv_header, 0x60fu, csv_header_fail);
+        audio_log_extended(1u, imu_module, imu_path, fn_csv_header, G2_FW_SINCE(2, 2, 7, 14, 0x62du, 0x60fu), csv_header_fail);
     if (IMU_CLOG_ON())
         (void)compress_log_output(0x04000000u, csv_header_fail_short, csv_header_fail_short);
     return -1;
@@ -487,7 +488,7 @@ void DRV_IMUStartRawDataCollection(void)
 
     if (g2_imu_csv_active != 0u) {
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_csv_start, 0x64au, csv_already_open);
+            audio_log_extended(2u, imu_module, imu_path, fn_csv_start, G2_FW_SINCE(2, 2, 7, 14, 0x668u, 0x64au), csv_already_open);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x08000000u, csv_already_open_short,
                                       csv_already_open_short);
@@ -498,7 +499,7 @@ void DRV_IMUStartRawDataCollection(void)
     g2_imu_csv_file = file_open(path, csv_mode);
     if (g2_imu_csv_file == NULL) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_csv_start, 0x655u, csv_create_fail,
+            audio_log_extended(1u, imu_module, imu_path, fn_csv_start, G2_FW_SINCE(2, 2, 7, 14, 0x673u, 0x655u), csv_create_fail,
                                path);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04400000u, csv_create_fail_short, csv_create_fail_short,
@@ -507,7 +508,7 @@ void DRV_IMUStartRawDataCollection(void)
     }
     if (DRV_IMUWriteCSVHeader() != 0) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_csv_start, 0x65bu, csv_header_fail);
+            audio_log_extended(1u, imu_module, imu_path, fn_csv_start, G2_FW_SINCE(2, 2, 7, 14, 0x679u, 0x65bu), csv_header_fail);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, csv_header_fail_short, csv_header_fail_short);
         (void)file_close(g2_imu_csv_file);
@@ -517,7 +518,7 @@ void DRV_IMUStartRawDataCollection(void)
     g2_imu_csv_lines = 0u;
     g2_imu_csv_start_tick = osKernelGetTickCount();
     if (IMU_LOG_ON())
-        audio_log_extended(3u, imu_module, imu_path, fn_csv_start, 0x664u, csv_started, path);
+        audio_log_extended(3u, imu_module, imu_path, fn_csv_start, G2_FW_SINCE(2, 2, 7, 14, 0x682u, 0x664u), csv_started, path);
     if (IMU_CLOG_ON())
         (void)compress_log_output(0x0c400000u, csv_started_short, csv_started_short, path);
 }
@@ -526,7 +527,7 @@ void DRV_IMUStopRawDataCollection(void)
 {
     if (g2_imu_csv_active == 0u) {
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_csv_stop, 0x66du, csv_not_open);
+            audio_log_extended(2u, imu_module, imu_path, fn_csv_stop, G2_FW_SINCE(2, 2, 7, 14, 0x68bu, 0x66du), csv_not_open);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x08000000u, csv_not_open_short, csv_not_open_short);
         return;
@@ -534,12 +535,12 @@ void DRV_IMUStopRawDataCollection(void)
     g2_imu_csv_active = 0u;
     if (file_close(g2_imu_csv_file) != 0) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_csv_stop, 0x674u, csv_close_fail);
+            audio_log_extended(1u, imu_module, imu_path, fn_csv_stop, G2_FW_SINCE(2, 2, 7, 14, 0x692u, 0x674u), csv_close_fail);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, csv_close_fail_short, csv_close_fail_short);
     } else {
         if (IMU_LOG_ON())
-            audio_log_extended(3u, imu_module, imu_path, fn_csv_stop, 0x676u, csv_stopped,
+            audio_log_extended(3u, imu_module, imu_path, fn_csv_stop, G2_FW_SINCE(2, 2, 7, 14, 0x694u, 0x676u), csv_stopped,
                                g2_imu_csv_lines);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x0c400000u, csv_stopped_short, csv_stopped_short,
@@ -559,7 +560,7 @@ void DRV_IMUSaveRawDataToCSV(void)
         return;
     if (osKernelGetTickCount() - g2_imu_csv_start_tick >= imu_csv_time_limit_ms) {
         if (IMU_LOG_ON())
-            audio_log_extended(3u, imu_module, imu_path, fn_csv_save, 0x68du, csv_time_limit);
+            audio_log_extended(3u, imu_module, imu_path, fn_csv_save, G2_FW_SINCE(2, 2, 7, 14, 0x6abu, 0x68du), csv_time_limit);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x0c000000u, csv_time_limit_short, csv_time_limit_short);
         DRV_IMUStopRawDataCollection();

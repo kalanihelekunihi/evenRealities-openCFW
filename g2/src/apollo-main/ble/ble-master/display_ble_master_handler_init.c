@@ -1,5 +1,6 @@
 /* Native APP_MasterHanderInit 0x4a19f4, central profile bring-up. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern const uint8_t audio_ble_master_registration_table[]; /* ROM 0x78c9e4 */
 extern const uint8_t *audio_ble_master_registration_slot; /* RAM 0x20074354 */
 extern uint8_t *audio_ble_master_state_slot; /* RAM 0x200742fc */
@@ -38,13 +39,13 @@ void audio_ble_app_master_handler_init(uint8_t handler,uint8_t *state,uint8_t *m
     if(audio_uart_ring_active()!=0u) {
         if(audio_uart_ring_mac_ready()!=0u) {
             if(audio_log_level()&2u)
-                audio_log_extended(3u,module,source,function,0x3f1u,connected);
+                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x493u, 0x3f1u),connected);
             if((audio_log_level()&1u)||(audio_log_level()&4u))
                 (void)compressed_log_output(0x0c000000u,connected_short,connected_short);
             audio_event_loop_push_delayed(audio_ble_master_start_try_connect_ring,0u,15000u);
         } else {
             if(audio_log_level()&2u)
-                audio_log_extended(3u,module,source,function,0x3f4u,missing);
+                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x496u, 0x3f4u),missing);
             if((audio_log_level()&1u)||(audio_log_level()&4u))
                 (void)compressed_log_output(0x0c000000u,missing_short,missing_short);
         }

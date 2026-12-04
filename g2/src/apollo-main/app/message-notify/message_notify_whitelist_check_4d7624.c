@@ -1,5 +1,6 @@
 /* Stock Apollo PB_RxNotifWhitelistChk 0x4d7624. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 struct audio_message_notify_fault_4d7624 {
     uint32_t type;
@@ -38,7 +39,7 @@ uint32_t audio_message_notify_rx_whitelist_check_4d7624(uint32_t id,
     fault.detail = (fault.detail & 0xffff0000u) | 1u;
     audio_ring_pb_assert_509b48(&fault);
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, path, function, 0x12au, message);
+        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x166u, 0x12au), message);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x04000000u, compact, compact);
     return 2u;

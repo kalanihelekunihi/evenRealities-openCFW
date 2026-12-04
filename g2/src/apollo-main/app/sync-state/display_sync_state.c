@@ -1,5 +1,6 @@
 /* Apollo 0x49eb8e, 0x45baf0, 0x45bb58, 0x45bbd2. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern volatile uint32_t audio_uart_lcd_status_cell;
 extern volatile uint32_t audio_uart_display_audio_lock_cell;
@@ -36,7 +37,7 @@ void audio_uart_display_audio_acquire_45baf0(void)
     int32_t result = audio_file_mutex_acquire((void *)(uintptr_t)mutex, UINT32_MAX);
     if (result == 0) return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, path, lock_name, 0x279u, lock_error, result);
+        audio_log_extended(1u, module, path, lock_name, G2_FW_SINCE(2, 2, 7, 14, 0x27du, 0x279u), lock_error, result);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x04400000u, lock_short, lock_short, result);
 }
@@ -48,7 +49,7 @@ void audio_uart_display_audio_release_45bb58(void)
     int32_t result = audio_file_mutex_release((void *)(uintptr_t)mutex);
     if (result == 0) return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, path, unlock_name, 0x285u,
+        audio_log_extended(1u, module, path, unlock_name, G2_FW_SINCE(2, 2, 7, 14, 0x289u, 0x285u),
                            unlock_error, result);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x04400000u, unlock_short,

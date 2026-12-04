@@ -1,5 +1,6 @@
 /* Native _ringLinkStateName 0x49f828 and _SetRingLinkState 0x49f870. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern volatile uint8_t audio_ble_ring_link_state; /* RAM 0x20074f85 */
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -26,7 +27,7 @@ void audio_ble_set_ring_link_state(uint8_t next,const char *reason) {
     uint8_t previous=audio_ble_ring_link_state;
     if(next==previous) {
         if(audio_log_level()&2u)
-            audio_log_extended(4u,module,source,function,0x9cu,
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xa9u, 0x9cu),
                 "[RingLink] stay %s reason=\"%s\"",
                 audio_ble_ring_link_state_name(next),reason?reason:no_reason);
         if((audio_log_level()&1u)||(audio_log_level()&4u))
@@ -36,7 +37,7 @@ void audio_ble_set_ring_link_state(uint8_t next,const char *reason) {
                 audio_ble_ring_link_state_name(next),reason?reason:no_reason);
     } else {
         if(audio_log_level()&2u)
-            audio_log_extended(3u,module,source,function,0xa2u,
+            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xafu, 0xa2u),
                 "[RingLink] %s -> %s reason=\"%s\"",
                 audio_ble_ring_link_state_name(previous),
                 audio_ble_ring_link_state_name(next),reason?reason:no_reason);

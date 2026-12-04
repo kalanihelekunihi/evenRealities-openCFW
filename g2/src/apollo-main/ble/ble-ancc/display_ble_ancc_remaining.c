@@ -1,6 +1,7 @@
 /* ANCC delayed action and attribute write, native 0x4bea7a/0x4beae8.
  * Native IAR source strings and the Ambiq ANCC packet layout are retained. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_ancc_state[]; /* live 0x200695c8 */
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -15,7 +16,7 @@ void audio_ble_ancc_get_next_delayed_4bea7a(uint32_t event) {
     static const char message[]="_anccGetNextNotificationHandler %d";
     static const char compact[]="[ble.ancc]_anccGetNextNotificationHandler %d";
     if(audio_log_level()&2u)
-        audio_log_extended(4u,"ble.ancc",path,fn,0xd4u,message,event&0xffu);
+        audio_log_extended(4u,"ble.ancc",path,fn,G2_FW_SINCE(2, 2, 7, 14, 0xd9u, 0xd4u),message,event&0xffu);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10400000u,compact,compact,event&0xffu);
     uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);

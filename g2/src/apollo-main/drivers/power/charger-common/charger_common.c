@@ -14,6 +14,7 @@
  * 0x4ad900 (app/settings-charge) are already defined elsewhere and are not
  * repeated here. */
 #include <stdbool.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "g2_charger.h"
@@ -186,7 +187,7 @@ uint32_t _CHG_HandleInitSync(void) {
 }
 
 void CHG_DeinitBatterySync(void) {
-    LOG(4u, 0x84u, 0x10000000u, fn_deinit, deinit_text, deinit_short);
+    LOG(4u, G2_FW_SINCE(2, 2, 7, 14, 0xc5u, 0x84u), 0x10000000u, fn_deinit, deinit_text, deinit_short);
     if (audio_charge_sync_mutex != NULL) {
         (void)osMutexDelete(audio_charge_sync_mutex);
         audio_charge_sync_mutex = NULL;
@@ -200,25 +201,25 @@ void CHG_CompareAndUpdateSoc(void) {
     g2_battery_info_t info;
     audio_uart_buffer_zero(&info, sizeof info, 0u);
     if (charger_get_local_battery_info(&info) != 0) {
-        LOG(1u, 0x94u, 0x04000000u, fn_update_soc, local_fail, local_fail_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0xd5u, 0x94u), 0x04000000u, fn_update_soc, local_fail, local_fail_short);
         return;
     }
     if (audio_charge_sync_mutex == NULL) {
-        LOG(1u, 0x99u, 0x04000000u, fn_update_soc, no_mutex, no_mutex_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0xdau, 0x99u), 0x04000000u, fn_update_soc, no_mutex, no_mutex_short);
         return;
     }
     if (osMutexAcquire(audio_charge_sync_mutex, UINT32_MAX) != 0) {
-        LOG(1u, 0x9fu, 0x04000000u, fn_update_soc, lock_fail, lock_fail_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0xe0u, 0x9fu), 0x04000000u, fn_update_soc, lock_fail, lock_fail_short);
         return;
     }
     g2_charger_sync_state_t *state = STATE;
     int32_t soc = LOCAL->soc < state->peer.soc ? LOCAL->soc : state->peer.soc;
-    LOGF(3u, 0xacu, 0x0c800000u, fn_update_soc, soc_changed, soc_changed_short, state->soc, soc);
+    LOGF(3u, G2_FW_SINCE(2, 2, 7, 14, 0xedu, 0xacu), 0x0c800000u, fn_update_soc, soc_changed, soc_changed_short, state->soc, soc);
     state->soc = soc;
     (void)osMutexRelease(audio_charge_sync_mutex);
     if (INIT_PENDING != 0u && charger_aggregate_soc_is_valid()) {
         INIT_PENDING = 0u;
-        LOG(3u, 0xb7u, 0x0c000000u, fn_update_soc, sync_done, sync_done_short);
+        LOG(3u, G2_FW_SINCE(2, 2, 7, 14, 0xf8u, 0xb7u), 0x0c000000u, fn_update_soc, sync_done, sync_done_short);
     }
     (void)CB_CHG_NotifyBatInfo(G2_BAT_INFO_EVENT_SOC, (uint32_t)state->soc);
 }
@@ -228,15 +229,15 @@ void CHG_CompareAndUpdateIsCharging(void) {
     g2_battery_info_t info;
     audio_uart_buffer_zero(&info, sizeof info, 0u);
     if (charger_get_local_battery_info(&info) != 0) {
-        LOG(1u, 0xc5u, 0x04000000u, fn_update_charging, local_fail, local_fail_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0x106u, 0xc5u), 0x04000000u, fn_update_charging, local_fail, local_fail_short);
         return;
     }
     if (audio_charge_sync_mutex == NULL) {
-        LOG(1u, 0xcau, 0x04000000u, fn_update_charging, no_mutex, no_mutex_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0x10bu, 0xcau), 0x04000000u, fn_update_charging, no_mutex, no_mutex_short);
         return;
     }
     if (osMutexAcquire(audio_charge_sync_mutex, UINT32_MAX) != 0) {
-        LOG(1u, 0xd0u, 0x04000000u, fn_update_charging, lock_fail, lock_fail_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0x111u, 0xd0u), 0x04000000u, fn_update_charging, lock_fail, lock_fail_short);
         return;
     }
     g2_charger_sync_state_t *state = STATE;
@@ -250,7 +251,7 @@ void CHG_CompareAndUpdateIsCharging(void) {
             charging = 1;
     }
     if (charging != state->is_charging) {
-        LOGF(3u, 0xe9u, 0x0c800000u, fn_update_charging, charging_changed, charging_changed_short,
+        LOGF(3u, G2_FW_SINCE(2, 2, 7, 14, 0x12au, 0xe9u), 0x0c800000u, fn_update_charging, charging_changed, charging_changed_short,
              (int32_t)state->is_charging, (int32_t)charging);
         state->is_charging = charging;
         changed = true;
@@ -301,7 +302,7 @@ void CHG_SendBatteryInfoToPeer(uint8_t msg_id) {
     audio_uart_buffer_zero(&msg, sizeof msg, 0u);
     audio_uart_buffer_zero(&info, sizeof info, 0u);
     if (charger_get_local_battery_info(&info) != 0) {
-        LOG(1u, 300u, 0x04000000u, fn_send, local_fail, local_fail_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 370u, 300u), 0x04000000u, fn_send, local_fail, local_fail_short);
         return;
     }
     uint8_t role = audio_uart_device_role_get();
@@ -311,7 +312,7 @@ void CHG_SendBatteryInfoToPeer(uint8_t msg_id) {
     msg.dst_role = role == ROLE_PRIMARY ? 2u : 1u;
     const g2_battery_info_t *local = LOCAL;
     (void)audio_queue_copy_bytes(&msg.info, local, sizeof msg.info);
-    LOGF(4u, 0x13au, 0x10c00000u, fn_send, sending, sending_short,
+    LOGF(4u, G2_FW_SINCE(2, 2, 7, 14, 0x180u, 0x13au), 0x10c00000u, fn_send, sending, sending_short,
          msg_id, local->soc, (int32_t)local->is_charging);
     (void)audio_uart_request_send(G2_BAT_SYNC_SERVICE, &msg, sizeof msg, 0u);
 }
@@ -319,18 +320,18 @@ void CHG_SendBatteryInfoToPeer(uint8_t msg_id) {
 /* Called by UX_BatterySyncHandler 0x5f958c for msg_id 2 and 3. */
 void CHG_ReceiveBatteryInfoFromPeer(const g2_battery_sync_msg_t *msg) {
     if (msg == NULL) {
-        LOG(1u, 0x146u, 0x04000000u, fn_receive, invalid_msg, invalid_msg_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0x18cu, 0x146u), 0x04000000u, fn_receive, invalid_msg, invalid_msg_short);
         return;
     }
-    LOGF(4u, 0x14bu, 0x10c00000u, fn_receive, received, received_short,
+    LOGF(4u, G2_FW_SINCE(2, 2, 7, 14, 0x191u, 0x14bu), 0x10c00000u, fn_receive, received, received_short,
          msg->msg_id, msg->info.soc, (int32_t)msg->info.is_charging);
     (void)audio_uart_device_role_get();
     if (audio_charge_sync_mutex == NULL) {
-        LOG(1u, 0x151u, 0x04000000u, fn_receive, no_mutex, no_mutex_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0x197u, 0x151u), 0x04000000u, fn_receive, no_mutex, no_mutex_short);
         return;
     }
     if (osMutexAcquire(audio_charge_sync_mutex, UINT32_MAX) != 0) {
-        LOG(1u, 0x157u, 0x04000000u, fn_receive, lock_fail, lock_fail_short);
+        LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x157u), 0x04000000u, fn_receive, lock_fail, lock_fail_short);
         return;
     }
     g2_charger_sync_state_t *state = STATE;
@@ -355,7 +356,7 @@ void CHG_RequestNotifyBatteryInfoFromPeer(void) {
     msg.payload_len = 0u;
     msg.src_role = role;
     msg.dst_role = role == ROLE_PRIMARY ? 2u : 1u;
-    LOGF(4u, 0x18eu, 0x10400000u, fn_request, requesting, requesting_short, role);
+    LOGF(4u, G2_FW_SINCE(2, 2, 7, 14, 0x1d4u, 0x18eu), 0x10400000u, fn_request, requesting, requesting_short, role);
     (void)audio_uart_request_send(G2_BAT_SYNC_SERVICE, &msg, sizeof msg, 0u);
 }
 

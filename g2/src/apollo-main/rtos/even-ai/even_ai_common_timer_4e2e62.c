@@ -1,5 +1,6 @@
 /* Native EvenAI common timer start/stop and timer-start wrapper. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 #ifdef OPENCFW_TIMER_STOP_ONLY
 extern uint8_t audio_even_ai_common_timer_state_20074008[10];
@@ -47,7 +48,7 @@ void audio_even_ai_common_timer_stop_4e2e86(void) {
     audio_even_ai_common_timer_state_20074008[9] = 0u;
     audio_even_ai_common_timer_state_20074008[8] = 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0x39u, function);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x3eu, 0x39u), function);
     uint32_t flags = audio_log_flags();
     if ((flags & 1u) || (!(flags & 1u) && (audio_log_flags() & 4u)))
         (void)compressed_log_output(0x10000000u, short_message, short_message);

@@ -9,6 +9,7 @@
  * "sysenv" (SVC_KvdbInit), index 1 is "factory" (SVC_NvdbInit). One CMSIS mutex
  * with a static control block serialises both through FlashDB's lock hooks. */
 #include "kvdb_private.h"
+#include "../../include/g2_fw_version.h"
 
 typedef struct {
     const char *name;   /* +0x0 */
@@ -51,19 +52,19 @@ void _flashDBMutexInit(void) {
         return;
     g2_flashdb_mutex_id = osMutexNew(&flashdb_mutex_attr);
     if (g2_flashdb_mutex_id == NULL)
-        G2_KV_LOG(1u, module_tag, source_file, init_fn, 138u, init_msg, init_msg_short, 0x04000000u);
+        G2_KV_LOG(1u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 2, 7, 14, 165u, 138u), init_msg, init_msg_short, 0x04000000u);
 }
 
 void _flashDBMutexLock(void *db) {
     (void)db;
     if (osMutexAcquire(g2_flashdb_mutex_id, 0xffffffffu) != 0)
-        G2_KV_LOG(1u, module_tag, source_file, lock_fn, 148u, lock_msg, lock_msg_short, 0x04000000u);
+        G2_KV_LOG(1u, module_tag, source_file, lock_fn, G2_FW_SINCE(2, 2, 7, 14, 175u, 148u), lock_msg, lock_msg_short, 0x04000000u);
 }
 
 void _flashDBMutexUnlock(void *db) {
     (void)db;
     if (osMutexRelease(g2_flashdb_mutex_id) != 0)
-        G2_KV_LOG(1u, module_tag, source_file, unlock_fn, 155u, unlock_msg, unlock_msg_short, 0x04000000u);
+        G2_KV_LOG(1u, module_tag, source_file, unlock_fn, G2_FW_SINCE(2, 2, 7, 14, 182u, 155u), unlock_msg, unlock_msg_short, 0x04000000u);
 }
 
 void *SVC_FlashDBGetObject(uint8_t index) {

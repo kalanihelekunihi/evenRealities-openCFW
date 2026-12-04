@@ -1,4 +1,5 @@
 #include "instance.h"
+#include "../../../include/g2_fw_version.h"
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -31,7 +32,7 @@ int32_t uart_instance_init(void){
  if(platform_log_flags()&2u)
   platform_log_error(1,g2_ui_mod,
     g2_ui_file,g2_ui_fn,
-    197,g2_ui_msg);
+    G2_FW_SINCE(2, 2, 7, 14, 201u, 197),g2_ui_msg);
  if((platform_log_flags()&1u)||(platform_log_flags()&4u))
   compressed_log_output(0x04000000u,g2_ui_short,
     g2_ui_short);

@@ -1,5 +1,6 @@
 /* Stock Apollo Main DRV_ALSManualSetBrightness, 0x4ae81c..0x4ae8d2. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 /* Bounded stock RAM cells; final address placement is a linker gate. */
 uint32_t audio_als_manual_ready;      /* 0x200741c0 */
@@ -44,7 +45,7 @@ uint32_t audio_als_manual_set_brightness_4ae81c(uint32_t level)
     audio_als_manual_level_copy = level;
     audio_als_manual_pending = 1u;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 0x295u, format,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x2bau, 0x295u), format,
                            level, audio_als_scale_active, audio_als_curve_adjusted);
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)

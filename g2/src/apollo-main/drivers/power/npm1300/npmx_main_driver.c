@@ -21,6 +21,7 @@
  *
  * Uses single-precision FP: build with profile g2-apollo-main-3. */
 #include <stdbool.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "g2_hal_i2c.h"
@@ -363,14 +364,14 @@ void npmx_backend_init_511108(void) {
 void npmx_int_pin_configure_5111e6(void) {
     uint32_t err = npmx_gpio_mode_set(npmx_gpio_get(&g2_npmx_instance, 1u), 5u);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_int_pin, 0x17cu, s_gpio_mode, c_gpio_mode, err);
+        NPMX_LOG1(1u, fn_int_pin, G2_FW_SINCE(2, 2, 7, 14, 0x1d6u, 0x17cu), s_gpio_mode, c_gpio_mode, err);
 }
 
 void watchdog_timer_callback_51124c(struct npmx_instance *p_pm, uint32_t type, uint8_t mask) {
     (void)p_pm;
     (void)type;
     (void)mask;
-    NPMX_LOG0(3u, fn_wdt_cb, 0x182u, s_wdt_triggered, c_wdt_triggered);
+    NPMX_LOG0(3u, fn_wdt_cb, G2_FW_SINCE(2, 2, 7, 14, 0x1dcu, 0x182u), s_wdt_triggered, c_wdt_triggered);
 }
 
 /* VBUSIN voltage events: on attach re-apply the VBUS current limit and tell
@@ -378,12 +379,12 @@ void watchdog_timer_callback_51124c(struct npmx_instance *p_pm, uint32_t type, u
 void vbusin_voltage_callback_511294(struct npmx_instance *p_pm, uint32_t type, uint8_t mask) {
     (void)type;
     if (mask & NPMX_EVENT_VBUSIN_DETECTED) {
-        NPMX_LOG0(4u, fn_vbus_cb, 0x189u, s_vbus_on, c_vbus_on);
+        NPMX_LOG0(4u, fn_vbus_cb, G2_FW_SINCE(2, 2, 7, 14, 0x1e3u, 0x189u), s_vbus_on, c_vbus_on);
         (void)npmx_vbusin_task_trigger(npmx_vbusin_get(p_pm, 0u), 0u);
         box_detect_vbus_connected_4ac130();
     }
     if (mask & NPMX_EVENT_VBUSIN_REMOVED) {
-        NPMX_LOG0(4u, fn_vbus_cb, 0x190u, s_vbus_off, c_vbus_off);
+        NPMX_LOG0(4u, fn_vbus_cb, G2_FW_SINCE(2, 2, 7, 14, 0x1eau, 0x190u), s_vbus_off, c_vbus_off);
         box_detect_vbus_removed_4ac154();
     }
 }
@@ -459,7 +460,7 @@ void npmx_application_configure_511342(void) {
 void npmx_watchdog_enable_511882(void) {
     uint32_t err = npmx_timer_task_trigger(npmx_timer_get(&g2_npmx_instance, 0u), 0u);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_wdt_enable, 0x223u, s_wdt_enable, c_wdt_enable, err);
+        NPMX_LOG1(1u, fn_wdt_enable, G2_FW_SINCE(2, 2, 7, 14, 0x341u, 0x223u), s_wdt_enable, c_wdt_enable, err);
 }
 
 /* Read all ADC channels (V, A, degC), the charger status byte, and re-arm the
@@ -562,12 +563,12 @@ __attribute__((pcs("aapcs-vfp"))) void process_fuel_gauge_51201c(float t_delta) 
 
     uint32_t err = npmx_get_adc_measurements_511990(&voltage, &current, &temp, &charger_status);
     if (err != NPMX_SUCCESS) {
-        NPMX_LOG1(2u, fn_fg_process, 0x30cu, s_get_adc, c_get_adc, err);
+        NPMX_LOG1(2u, fn_fg_process, G2_FW_SINCE(2, 2, 7, 14, 0x437u, 0x30cu), s_get_adc, c_get_adc, err);
         return;
     }
     err = npmx_vbusin_vbus_status_get(vbusin, &vbus_status);
     if (err != NPMX_SUCCESS) {
-        NPMX_LOG1(1u, fn_fg_process, 0x312u, s_vbus_status, c_vbus_status, err);
+        NPMX_LOG1(1u, fn_fg_process, G2_FW_SINCE(2, 2, 7, 14, 0x43du, 0x312u), s_vbus_status, c_vbus_status, err);
         return;
     }
     if (vbus_status & 1u)
@@ -575,7 +576,7 @@ __attribute__((pcs("aapcs-vfp"))) void process_fuel_gauge_51201c(float t_delta) 
     else
         ret = nrf_fuel_gauge_ext_state_update_55f74c(FG_EXT_VBUS_DISCONNECTED, NULL);
     if (ret != 0)
-        NPMX_LOG1(1u, fn_fg_process, 0x31cu, s_fg_ext, c_fg_ext, ret);
+        NPMX_LOG1(1u, fn_fg_process, G2_FW_SINCE(2, 2, 7, 14, 0x447u, 0x31cu), s_fg_ext, c_fg_ext, ret);
 
     float soc = nrf_fuel_gauge_process_55f848(voltage, current, temp, t_delta, NULL);
     (void)nrf_fuel_gauge_tte_get_55f994();
@@ -598,7 +599,7 @@ __attribute__((pcs("aapcs-vfp"))) void process_fuel_gauge_51201c(float t_delta) 
     if (charger_status != g2_npmx_last_charger_status) {
         ret = charge_status_inform_fuel_gauge_511b74(charger_status);
         if (ret != 0)
-            NPMX_LOG1(1u, fn_fg_process, 0x374u, s_fg_inform, c_fg_inform, ret);
+            NPMX_LOG1(1u, fn_fg_process, G2_FW_SINCE(2, 2, 7, 14, 0x49fu, 0x374u), s_fg_inform, c_fg_inform, ret);
     }
     g2_npmx_last_charger_status = charger_status;
 }
@@ -607,7 +608,7 @@ __attribute__((pcs("aapcs-vfp"))) void process_fuel_gauge_51201c(float t_delta) 
 void configure_buck2_voltage_51238c(void) {
     void *buck = npmx_buck_get(&g2_npmx_instance, 1u);
     if (buck == NULL) {
-        NPMX_LOG0(1u, fn_buck2, 0x3abu, s_buck2_null, c_buck2_null);
+        NPMX_LOG0(1u, fn_buck2, G2_FW_SINCE(2, 2, 7, 14, 0x4d6u, 0x3abu), s_buck2_null, c_buck2_null);
         return;
     }
     (void)npmx_buck_vout_select_set(buck, 1u);
@@ -619,7 +620,7 @@ void configure_buck2_voltage_51238c(void) {
 void configure_lsdw1_voltage_51247c(void) {
     void *ldsw = npmx_ldsw_get(&g2_npmx_instance, 0u);
     if (ldsw == NULL) {
-        NPMX_LOG0(1u, fn_lsdw1, 0x3ddu, s_ldsw1_null, c_ldsw1_null);
+        NPMX_LOG0(1u, fn_lsdw1, G2_FW_SINCE(2, 2, 7, 14, 0x508u, 0x3ddu), s_ldsw1_null, c_ldsw1_null);
         return;
     }
     (void)npmx_ldsw_mode_set(ldsw, 1u);
@@ -631,19 +632,19 @@ void configure_lsdw1_voltage_51247c(void) {
  * Between the first log and backend init the stock keeps an empty inlined
  * call with arguments (7, 0) that compiled to two NOPs. */
 void npmx_main_driver_init_512644(void) {
-    NPMX_LOG0(4u, fn_main_init, 0x430u, s_init_start, c_init_start);
+    NPMX_LOG0(4u, fn_main_init, G2_FW_SINCE(2, 2, 7, 14, 0x55bu, 0x430u), s_init_start, c_init_start);
     const uint8_t *board = audio_ble_hci_radio_mode_state_50938e(1u);
-    NPMX_LOG0(4u, fn_main_init, 0x440u, s_init_backend, c_init_backend);
+    NPMX_LOG0(4u, fn_main_init, G2_FW_SINCE(2, 2, 7, 14, 0x56bu, 0x440u), s_init_backend, c_init_backend);
     npmx_backend_init_511108();
-    NPMX_LOG0(4u, fn_main_init, 0x442u, s_init_int_pin, c_init_int_pin);
+    NPMX_LOG0(4u, fn_main_init, G2_FW_SINCE(2, 2, 7, 14, 0x56du, 0x442u), s_init_int_pin, c_init_int_pin);
     npmx_int_pin_configure_5111e6();
-    NPMX_LOG0(4u, fn_main_init, 0x444u, s_init_bchg, c_init_bchg);
+    NPMX_LOG0(4u, fn_main_init, G2_FW_SINCE(2, 2, 7, 14, 0x56fu, 0x444u), s_init_bchg, c_init_bchg);
     npmx_bchg_vbat_low_charge_enable_512a34();
     npmx_bchg_ntc_enable_512a4c();
-    NPMX_LOG0(4u, fn_main_init, 0x447u, s_init_app, c_init_app);
+    NPMX_LOG0(4u, fn_main_init, G2_FW_SINCE(2, 2, 7, 14, 0x572u, 0x447u), s_init_app, c_init_app);
     npmx_application_configure_511342();
     g2_delay_ms_4910f4(1u);
-    NPMX_LOG0(4u, fn_main_init, 0x44du, s_init_done, c_init_done);
+    NPMX_LOG0(4u, fn_main_init, G2_FW_SINCE(2, 2, 7, 14, 0x578u, 0x44du), s_init_done, c_init_done);
     initialize_fuel_gauge_511c24();
     g2_delay_ms_4910f4(50u);
     configure_buck2_voltage_51238c();
@@ -667,23 +668,23 @@ void fuel_gauge_ref_time_update_512892(void) {
 void npmx_charger_disable_5128f8(void) {
     void *charger = npmx_charger_get(&g2_npmx_instance, 0u);
     if (charger == NULL) {
-        NPMX_LOG0(1u, fn_chg_disable, 0x4c7u, s_chg_null, c_chg_null);
+        NPMX_LOG0(1u, fn_chg_disable, G2_FW_SINCE(2, 2, 7, 14, 0x5fdu, 0x4c7u), s_chg_null, c_chg_null);
         return;
     }
     uint32_t err = npmx_charger_module_disable_set(charger, 0xfu);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_chg_disable, 0x4d3u, s_chg_disable, c_chg_disable, err);
+        NPMX_LOG1(1u, fn_chg_disable, G2_FW_SINCE(2, 2, 7, 14, 0x609u, 0x4d3u), s_chg_disable, c_chg_disable, err);
 }
 
 void npmx_charger_enable_51299c(void) {
     void *charger = npmx_charger_get(&g2_npmx_instance, 0u);
     if (charger == NULL) {
-        NPMX_LOG0(1u, fn_chg_enable, 0x4ddu, s_chg_null, c_chg_null);
+        NPMX_LOG0(1u, fn_chg_enable, G2_FW_SINCE(2, 2, 7, 14, 0x613u, 0x4ddu), s_chg_null, c_chg_null);
         return;
     }
     uint32_t err = npmx_charger_module_enable_set(charger, 0xfu);
     if (err != NPMX_SUCCESS)
-        NPMX_LOG1(1u, fn_chg_enable, 0x4e8u, s_chg_enable, c_chg_enable, err);
+        NPMX_LOG1(1u, fn_chg_enable, G2_FW_SINCE(2, 2, 7, 14, 0x61eu, 0x4e8u), s_chg_enable, c_chg_enable, err);
 }
 
 /* BCHGVBATLOWCHARGE = 1: allow charging from a deeply discharged battery. */
@@ -703,12 +704,12 @@ void npmx_bchg_ntc_enable_512a4c(void) {
 int32_t npmx_enter_ship_mode_512a70(void) {
     void *ship = npmx_ship_get(&g2_npmx_instance, 0u);
     if (ship == NULL) {
-        NPMX_LOG0(1u, fn_ship, 0x504u, s_ship_null, c_ship_null);
+        NPMX_LOG0(1u, fn_ship, G2_FW_SINCE(2, 2, 7, 14, 0x63au, 0x504u), s_ship_null, c_ship_null);
         return -1;
     }
     if (npmx_ship_task_trigger(ship, 2u) == NPMX_SUCCESS)
         return 0;
-    NPMX_LOG0(1u, fn_ship, 0x50au, s_ship_fail, c_ship_fail);
+    NPMX_LOG0(1u, fn_ship, G2_FW_SINCE(2, 2, 7, 14, 0x640u, 0x50au), s_ship_fail, c_ship_fail);
     return -2;
 }
 
@@ -720,7 +721,7 @@ int32_t npmx_get_device_id_512b20(uint32_t *device_id) {
     uint8_t label = 0u;
     uint32_t err = npmx_backend_register_read(&g2_npmx_backend, NPM1300_SYSLABEL, &label, 1u);
     if (err != NPMX_SUCCESS) {
-        NPMX_LOG1(1u, fn_device_id, 0x51du, s_syslabel, c_syslabel, err);
+        NPMX_LOG1(1u, fn_device_id, G2_FW_SINCE(2, 2, 7, 14, 0x653u, 0x51du), s_syslabel, c_syslabel, err);
         return -2;
     }
     if (label == 0u || label == 0xffu)

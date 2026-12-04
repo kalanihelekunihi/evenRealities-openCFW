@@ -1,5 +1,6 @@
 /* _MasterDisplayCmd_Listener, native 0x45e024. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 typedef void (*uart_timeout_callback)(uint32_t);
 typedef void (*uart_timeout_dispatch)(uint32_t,void *,uint32_t,uint32_t);
 extern void audio_uart_timeout_dispatch(uint32_t,void *,uint32_t,uint32_t); /* 0x45ade8 */
@@ -62,10 +63,10 @@ uint32_t audio_uart_send_begin_type2(uint32_t unused,void *message,
     uint32_t data_word=word(message,8u);
     uint32_t node_word=word(message,16u);
     if(data_word==0u) {
-        log0(4u,0x55fu,e_null,c_null);
+        log0(4u,G2_FW_SINCE(2, 2, 7, 14, 0x563u, 0x55fu),e_null,c_null);
         if(node_word!=0u) {
             void *node=(void *)(uintptr_t)node_word;
-            log1(4u,0x562u,e_event,c_event,
+            log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x566u, 0x562u),e_event,c_event,
                  *(const uint16_t *)(const void *)((const uint8_t *)node+4u));
             release_node(node);
         }
@@ -76,16 +77,16 @@ uint32_t audio_uart_send_begin_type2(uint32_t unused,void *message,
     uint32_t line_missing,line_received,line_failed;
     const char *e_received,*c_received;
     if(kind==2u) {
-        line_missing=0x56du;line_received=0x574u;line_failed=0x577u;
+        line_missing=G2_FW_SINCE(2, 2, 7, 14, 0x571u, 0x56du);line_received=G2_FW_SINCE(2, 2, 7, 14, 0x578u, 0x574u);line_failed=G2_FW_SINCE(2, 2, 7, 14, 0x57bu, 0x577u);
         e_received=e_start;c_received=c_start;
     } else if(kind==4u) {
-        line_missing=0x582u;line_received=0x589u;line_failed=0x58cu;
+        line_missing=G2_FW_SINCE(2, 2, 7, 14, 0x586u, 0x582u);line_received=G2_FW_SINCE(2, 2, 7, 14, 0x58du, 0x589u);line_failed=G2_FW_SINCE(2, 2, 7, 14, 0x590u, 0x58cu);
         e_received=e_refresh;c_received=c_refresh;
     } else if(kind==6u) {
-        line_missing=0x597u;line_received=0x59eu;line_failed=0x5a1u;
+        line_missing=G2_FW_SINCE(2, 2, 7, 14, 0x59bu, 0x597u);line_received=G2_FW_SINCE(2, 2, 7, 14, 0x5a2u, 0x59eu);line_failed=G2_FW_SINCE(2, 2, 7, 14, 0x5a5u, 0x5a1u);
         e_received=e_stop;c_received=c_stop;
     } else if(kind==17u) {
-        line_missing=0x5acu;line_received=0x5b3u;line_failed=0x5b6u;
+        line_missing=G2_FW_SINCE(2, 2, 7, 14, 0x5b0u, 0x5acu);line_received=0x5b3u;line_failed=0x5b6u;
         e_received=e_exit;c_received=c_exit;
     } else {
         log1(2u,0x5c0u,e_unknown,c_unknown,kind);

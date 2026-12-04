@@ -1,5 +1,6 @@
 /* Native 0x4a2300, 0x4a15c0, 0x4a2864; product cells remain imports. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern volatile uint16_t audio_ble_master_connect_wait; /* 0x20074f18 */
 extern volatile uint8_t audio_ble_master_failure_notify; /* 0x20074f82 */
 extern volatile uint8_t audio_ble_master_failure_count; /* 0x20074f83 */
@@ -15,7 +16,7 @@ static const char source[]="D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble
 /* Stock 0x004A2300 (APP_MasterResetRetryConnectCnt) */
 void audio_ble_master_reset_retry_count(void) {
     uint32_t previous=audio_ble_master_connect_wait;
-    if(audio_log_level()&2u) audio_log_extended(3u,module,source,"APP_MasterResetRetryConnectCnt",0x4d0u,
+    if(audio_log_level()&2u) audio_log_extended(3u,module,source,"APP_MasterResetRetryConnectCnt",G2_FW_SINCE(2, 2, 7, 14, 0x572u, 0x4d0u),
         "APP_MasterResetRetryConnectCnt: reset retry count from %d to 0",previous);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x0c400000u,
@@ -28,7 +29,7 @@ void audio_ble_master_clear_failure_notify(void) {
     if(audio_ble_master_failure_notify!=0u || audio_ble_master_failure_count!=0u) {
       uint32_t count=audio_ble_master_failure_count;
       if(audio_log_level()&2u) audio_log_extended(3u,module,source,
-        "APP_MasterClearRingConnectFailureNotifyAfterRetry",0x37au,
+        "APP_MasterClearRingConnectFailureNotifyAfterRetry",G2_FW_SINCE(2, 2, 7, 14, 0x41cu, 0x37au),
         "Ring connect failure notify cleared, failedCount=%d",count);
       if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x0c400000u,

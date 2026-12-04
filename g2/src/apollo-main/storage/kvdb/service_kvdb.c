@@ -23,6 +23,7 @@
  * CRC fields start at zero and are filled by the per-record
  * DefaultInitialize functions (stock init table, level 75) before init. */
 #include "kvdb_private.h"
+#include "../../include/g2_fw_version.h"
 
 #define KVDB_DEFAULT_NODES 12u
 #define KVDB_MIGRATION_MAX 100u
@@ -168,12 +169,12 @@ void SVC_KvdbReadAll(void) {
         g2_kvdb_default_node_t *node = &g2_kvdb_default_nodes[i];
         if (node->value_len == 0u)
             continue;
-        G2_KV_LOG(4u, module_tag, source_file, read_all_fn, 141u, read_all_msg, read_all_msg_short,
+        G2_KV_LOG(4u, module_tag, source_file, read_all_fn, G2_FW_SINCE(2, 2, 7, 14, 142u, 141u), read_all_msg, read_all_msg_short,
                   0x10c00000u, (int32_t)i, node->key, node->value_len);
         if (g2_flashdb_candidate_blob_read(0u, (uint32_t)(uintptr_t)node->key,
                                            (uint32_t)(uintptr_t)node->value,
                                            node->value_len & 0xffffu) == 0u)
-            G2_KV_LOG(1u, module_tag, source_file, read_all_fn, 144u, read_fail_msg,
+            G2_KV_LOG(1u, module_tag, source_file, read_all_fn, G2_FW_SINCE(2, 2, 7, 14, 145u, 144u), read_fail_msg,
                       read_fail_msg_short, 0x04800000u, (int32_t)i, node->key);
     }
 }

@@ -1,6 +1,7 @@
 /* Product _bleAdvInit 0x46db04, authenticated Main pseudocode/literals.
  * The advertising config/name RAM and context pointer remain live contracts. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_slave_registration_table[]; /* native RAM 0x200003e0 */
 extern uint8_t audio_ble_adv_name_buffer[]; /* native RAM 0x200003ec */
 extern uint8_t *audio_ble_slave_mode_context; /* native pointer cell 0x20074330 */
@@ -32,7 +33,7 @@ void audio_ble_adv_init(void *event)
         set16(config,0u);
         set16(config+6u,0xa0u);
         if (audio_log_flags()&2u)
-            audio_log_extended(3u,module,source,function,0xc1u,test_message);
+            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xc2u, 0xc1u),test_message);
         if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x0c000000u,test_compact,test_compact);
     } else {
@@ -40,7 +41,7 @@ void audio_ble_adv_init(void *event)
         set16(config+6u,0xa0u);
         set16(config+8u,0x640u);
         if (audio_log_flags()&2u)
-            audio_log_extended(3u,module,source,function,199u,normal_message);
+            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 200u, 199u),normal_message);
         if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x0c000000u,normal_compact,normal_compact);
     }

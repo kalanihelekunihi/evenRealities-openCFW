@@ -1,5 +1,6 @@
 /* Stock Apollo _AsyncStartUPApplicationDataHandlerCb 0x45a80a. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern void audio_uart_task_delay(uint32_t); /* selected 0x454b4c */
 extern void audio_uart_master_display_start(uint32_t, const void *, uint16_t,
@@ -25,7 +26,7 @@ void audio_system_alert_async_callback_45a80a(uint32_t application,
     (void)unused;
     if(packet == 0) {
         if((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, 194u, null_message);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 195u, 194u), null_message);
         if((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08000000u, null_compact, null_compact);
         return;
@@ -35,7 +36,7 @@ void audio_system_alert_async_callback_45a80a(uint32_t application,
                      ((uint32_t)bytes[2] << 16u) | ((uint32_t)bytes[3] << 24u);
     audio_uart_task_delay(delay);
     if((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 200u,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 201u, 200u),
                            delay_message, delay, application);
     if((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x0c800000u, delay_compact, delay_compact,

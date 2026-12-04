@@ -1,5 +1,6 @@
 /* Stock Apollo APP_PbTxEncodeNotifCommResp 0x4d7038. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 struct audio_message_notify_ostream_4d7038 {
     void *callback;
@@ -62,7 +63,7 @@ uint32_t audio_message_notify_tx_common_response_4d7038(uint32_t id,
         fault.detail = (fault.detail & 0xffff0000u) | 1u;
         audio_ring_pb_assert_509b48(&fault);
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0xa2u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0xc8u, 0xa2u),
                                null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, null_compact,
@@ -87,7 +88,7 @@ uint32_t audio_message_notify_tx_common_response_4d7038(uint32_t id,
     if (encoded == 0u) {
         const char *error = stream.errmsg ? stream.errmsg : none;
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0xb4u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0xdau, 0xb4u),
                                fail_message, error);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04400000u, fail_compact,
@@ -95,7 +96,7 @@ uint32_t audio_message_notify_tx_common_response_4d7038(uint32_t id,
         return 0x2bu;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0xb9u,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0xdfu, 0xb9u),
                            length_message, written);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10400000u, length_compact,

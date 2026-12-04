@@ -21,6 +21,7 @@
  * header + offset with an 8-bit sum, 0x5b closes it and reports the box CRC
  * verdict. Multi-byte arguments are little-endian and read byte by byte. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 #include "g2_bq27427.h"
@@ -159,23 +160,23 @@ int32_t pt_cmd_58_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char crc_c[] = "[pt_protocol_procsr]box file firmware crc: %x"; /* ROM 0x737724 */
     pt_box_header_t header;
 
-    PT_LOG0(3, fn, 0xc79u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc74u, 0xc79u), join, join_c);
     if (payload == NULL || rsp == NULL || rsp_len == NULL || length < 8u) {
-        PT_LOG0(1, fn, 0xc7bu, bad, bad_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc76u, 0xc7bu), bad, bad_c);
         return -1;
     }
-    PT_LOGN(2, 4, fn, 0xc7eu, cur, cur_c, payload[4], payload[5], payload[6], payload[7]);
+    PT_LOGN(2, 4, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc79u, 0xc7eu), cur, cur_c, payload[4], payload[5], payload[6], payload[7]);
     void *fp = file_open(box_path, read_mode);
     if (fp == NULL) {
-        PT_LOG0(1, fn, 0xc84u, not_exist, not_exist_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc7fu, 0xc84u), not_exist, not_exist_c);
         return pt_handler_result(0x58u, PT_STATUS_FAIL, PT_TYPE_BOX, rsp, rsp_len);
     }
     (void)file_read(&header, 1u, sizeof(header), fp);
     (void)file_close(fp);
-    PT_LOGN(2, 4, fn, 0xc8du, magic, magic_c, header.magic[0], header.magic[1], header.magic[2], header.magic[3]);
-    PT_LOGN(2, 4, fn, 0xc8eu, ver, ver_c, header.version[0], header.version[1], header.version[2], header.version[3]);
-    PT_LOGN(2, 1, fn, 0xc8fu, len, len_c, header.length);
-    PT_LOGN(2, 1, fn, 0xc90u, crc, crc_c, header.crc);
+    PT_LOGN(2, 4, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc88u, 0xc8du), magic, magic_c, header.magic[0], header.magic[1], header.magic[2], header.magic[3]);
+    PT_LOGN(2, 4, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc89u, 0xc8eu), ver, ver_c, header.version[0], header.version[1], header.version[2], header.version[3]);
+    PT_LOGN(2, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc8au, 0xc8fu), len, len_c, header.length);
+    PT_LOGN(2, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc8bu, 0xc90u), crc, crc_c, header.crc);
     g2_pt_box_ota_crc = header.crc;
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x58u, PT_TYPE_BOX, PT_BOX_HEADER_LEN);
@@ -201,29 +202,29 @@ int32_t pt_cmd_59_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char start[] = "pt_box_ota_begin: set g_is_box_ota_mode = true, start_time = %d"; /* ROM 0x70e4a4 */
     static const char start_c[] = "[pt_protocol_procsr]pt_box_ota_begin: set g_is_box_ota_mode = true, start_time = %d"; /* ROM 0x6e97fc */
 
-    PT_LOG0(3, fn, 0xca4u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xc9fu, 0xca4u), join, join_c);
     if (payload == NULL || rsp == NULL || rsp_len == NULL || length < 4u) {
-        PT_LOG0(1, fn, 0xca6u, bad, bad_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xca1u, 0xca6u), bad, bad_c);
         return -1;
     }
     if (g2_charger_telemetry.soc < PT_BOX_OTA_MIN_SOC) {
-        PT_LOG0(1, fn, 0xcacu, low, low_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xca7u, 0xcacu), low, low_c);
         return pt_handler_result(0x59u, PT_STATUS_FAIL, PT_TYPE_BOX, rsp, rsp_len);
     }
     if (g2_pt_box_ota_file != NULL) {
         (void)file_close(g2_pt_box_ota_file);
         g2_pt_box_ota_file = NULL;
-        PT_LOG0(2, fn, 0xcb4u, reopen, reopen_c);
+        PT_LOG0(2, fn, G2_FW_SINCE(2, 2, 7, 14, 0xcafu, 0xcb4u), reopen, reopen_c);
     }
     void *fp = file_open(box_path, read_mode);
     if (fp == NULL) {
-        PT_LOG0(1, fn, 0xcbbu, not_exist, not_exist_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xcb6u, 0xcbbu), not_exist, not_exist_c);
         return pt_handler_result(0x59u, PT_STATUS_FAIL, PT_TYPE_BOX, rsp, rsp_len);
     }
     g2_pt_box_ota_file = fp;
     g2_dev_box_ota_mode = 1u;
     g2_dev_box_ota_start_s = xTaskGetTickCount() / 1000u;
-    PT_LOGN(3, 1, fn, 0xcc5u, start, start_c, g2_dev_box_ota_start_s);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xcc0u, 0xcc5u), start, start_c, g2_dev_box_ota_start_s);
     return pt_handler_result(0x59u, PT_STATUS_OK, PT_TYPE_BOX, rsp, rsp_len);
 }
 
@@ -253,33 +254,33 @@ int32_t pt_cmd_5A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char got_c[] = "[pt_protocol_procsr]pt_box_ota_file_get: actual_read=%d"; /* ROM 0x721e80 */
     uint8_t chunk[PT_BOX_CHUNK_MAX];
 
-    PT_LOG0(3, fn, 0xcccu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xcc7u, 0xcccu), join, join_c);
     if (payload == NULL || rsp == NULL || rsp_len == NULL || length < 9u) {
-        PT_LOG0(1, fn, 0xcceu, bad, bad_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xcc9u, 0xcceu), bad, bad_c);
         return -1;
     }
     if (g2_pt_box_ota_file == NULL) {
-        PT_LOG0(1, fn, 0xcd4u, no_file, no_file_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xccfu, 0xcd4u), no_file, no_file_c);
         return pt_handler_result(0x5au, PT_STATUS_FAIL, PT_TYPE_BOX, rsp, rsp_len);
     }
     uint32_t offset = pt_le32(&payload[4]) + PT_BOX_HEADER_LEN;
     uint8_t read_len = payload[8];
-    PT_LOGN(3, 2, fn, 0xcdcu, req, req_c, offset, read_len);
+    PT_LOGN(3, 2, fn, G2_FW_SINCE(2, 2, 7, 14, 0xcd7u, 0xcdcu), req, req_c, offset, read_len);
     if (read_len > PT_BOX_CHUNK_MAX) {
-        PT_LOG0(1, fn, 0xcdfu, too_long, too_long_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xcdau, 0xcdfu), too_long, too_long_c);
         return pt_handler_result(0x5au, PT_STATUS_FAIL, PT_TYPE_BOX, rsp, rsp_len);
     }
     if (file_seek(g2_pt_box_ota_file, (int32_t)offset, 0) != 0) {
-        PT_LOG0(1, fn, 0xce5u, seek_fail, seek_fail_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xce0u, 0xce5u), seek_fail, seek_fail_c);
         return pt_handler_result(0x5au, PT_STATUS_FAIL, PT_TYPE_BOX, rsp, rsp_len);
     }
     int32_t position = file_tell(g2_pt_box_ota_file);
     if ((uint32_t)position != offset)
-        PT_LOGN(2, 2, fn, 0xcecu, mismatch, mismatch_c, offset, position);
+        PT_LOGN(2, 2, fn, G2_FW_SINCE(2, 2, 7, 14, 0xce7u, 0xcecu), mismatch, mismatch_c, offset, position);
     else
-        PT_LOGN(4, 1, fn, 0xceeu, positioned, positioned_c, offset);
+        PT_LOGN(4, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xce9u, 0xceeu), positioned, positioned_c, offset);
     uint32_t actual = file_read(chunk, 1u, read_len, g2_pt_box_ota_file);
-    PT_LOGN(3, 1, fn, 0xcf5u, got, got_c, actual);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xcf0u, 0xcf5u), got, got_c, actual);
 
     uint8_t sum = 0;
     uint32_t idx = 0;
@@ -312,21 +313,21 @@ int32_t pt_cmd_5B_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char result[] = "pt_box_ota_result_check: crc_result=%d, box_version=%d.%d.%d.%d"; /* ROM 0x70e564 */
     static const char result_c[] = "[pt_protocol_procsr]pt_box_ota_result_check: crc_result=%d, box_version=%d.%d.%d.%d"; /* ROM 0x6e9850 */
 
-    PT_LOG0(3, fn, 0xd13u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd0eu, 0xd13u), join, join_c);
     if (payload == NULL || rsp == NULL || rsp_len == NULL || length < 9u) {
-        PT_LOG0(1, fn, 0xd15u, bad, bad_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd10u, 0xd15u), bad, bad_c);
         return -1;
     }
     if (g2_pt_box_ota_file != NULL) {
         (void)file_close(g2_pt_box_ota_file);
         g2_pt_box_ota_file = NULL;
-        PT_LOG0(3, fn, 0xd1du, closed, closed_c);
+        PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd18u, 0xd1du), closed, closed_c);
     }
     g2_dev_box_ota_mode = 0u;
     g2_dev_box_ota_start_s = 0u;
-    PT_LOG0(3, fn, 0xd23u, cleared, cleared_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd1eu, 0xd23u), cleared, cleared_c);
     uint8_t crc_result = payload[4];
-    PT_LOGN(2, 5, fn, 0xd28u, result, result_c, crc_result, payload[5], payload[6], payload[7], payload[8]);
+    PT_LOGN(2, 5, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd23u, 0xd28u), result, result_c, crc_result, payload[5], payload[6], payload[7], payload[8]);
     if (crc_result == 0u)
         return pt_handler_result(0x5bu, PT_STATUS_OK, PT_TYPE_BOX, rsp, rsp_len);
     return pt_handler_result(0x5bu, PT_STATUS_FAIL, PT_TYPE_BOX, rsp, rsp_len);
@@ -343,10 +344,10 @@ int32_t pt_cmd_60_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char join_c[] = "[pt_protocol_procsr]join in pt_box_stree_test"; /* ROM 0x7377e4 */
 
     if (length < PT_STRESS_FRAME_MIN) {
-        PT_LOG0(1, fn, 0xd38u, short_frame, short_frame_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd33u, 0xd38u), short_frame, short_frame_c);
         return pt_handler_result(0xf3u, PT_STATUS_FAIL, PT_TYPE_BOX, rsp, rsp_len);
     }
-    PT_LOG0(3, fn, 0xd3cu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd37u, 0xd3cu), join, join_c);
     bool match = true;
     for (int32_t i = 0; i < (int32_t)PT_STRESS_PATTERN_LEN; i++) {
         if (payload[4 + i] != (uint32_t)i) {
@@ -372,9 +373,9 @@ int32_t pt_cmd_61_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     (void)rsp;
     (void)rsp_len;
 
-    PT_LOG0(3, fn, 0xd56u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd51u, 0xd56u), join, join_c);
     uint8_t current = payload[4];
-    PT_LOGN(3, 1, fn, 0xd58u, value, value_c, current);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd53u, 0xd58u), value, value_c, current);
     display_driver_ratio_cells_20003994[PT_NV_PANEL_CURRENT] = current;
     (void)SVC_NvdbWriteSysData(PT_NV_PANEL_CURRENT_ID, &display_driver_ratio_cells_20003994[PT_NV_PANEL_CURRENT]);
     return 0;
@@ -388,9 +389,9 @@ int32_t pt_cmd_62_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char join[] = "join in set_special_buzzer_status"; /* ROM 0x758d0c */
     static const char join_c[] = "[pt_protocol_procsr]join in set_special_buzzer_status"; /* ROM 0x721ef0 */
 
-    PT_LOG0(3, fn, 0xd60u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd5bu, 0xd60u), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 9u)) {
-        PT_PARA_NULL(fn, 0xd63u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0xd5eu, 0xd63u));
         return -1;
     }
     uint8_t idx = 0;
@@ -399,7 +400,7 @@ int32_t pt_cmd_62_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
         DRV_BuzzerStart(pt_le32(&payload[4]), payload[8]);
         rsp[idx++] = PT_STATUS_OK;
     } else {
-        PT_DENIED(fn, 0xd77u);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0xd72u, 0xd77u));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;
@@ -415,9 +416,9 @@ int32_t pt_cmd_63_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char got[] = "get_buzzer_base: buzzer_freq = %d, buzzer_duty = %d"; /* ROM 0x72ca28 */
     static const char got_c[] = "[pt_protocol_procsr]get_buzzer_base: buzzer_freq = %d, buzzer_duty = %d"; /* ROM 0x6fc6ec */
 
-    PT_LOG0(3, fn, 0xd82u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd7du, 0xd82u), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0xd85u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0xd80u, 0xd85u));
         return -1;
     }
     uint8_t idx = 0;
@@ -429,7 +430,7 @@ int32_t pt_cmd_63_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     uint8_t duty = nvdbBuzzerDutyGet();
     rsp[idx++] = duty;
     *rsp_len = idx;
-    PT_LOGN(3, 2, fn, 0xd96u, got, got_c, frequency, duty);
+    PT_LOGN(3, 2, fn, G2_FW_SINCE(2, 2, 7, 14, 0xd91u, 0xd96u), got, got_c, frequency, duty);
     return 0;
 }
 
@@ -468,7 +469,7 @@ int32_t pt_cmd_65_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     (void)payload;
     (void)length;
 
-    PT_LOG0(3, fn, 0xdb6u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xdb1u, 0xdb6u), join, join_c);
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x64u, 3u, 1u);
     rsp[idx++] = display_driver_ratio_cells_20003994[PT_NV_PANEL_CURRENT];
@@ -488,22 +489,22 @@ int32_t pt_cmd_66_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char bad[] = "onboarding status error, value: %d"; /* ROM 0x758d30 */
     static const char bad_c[] = "[pt_protocol_procsr]onboarding status error, value: %d"; /* ROM 0x721f28 */
 
-    PT_LOG0(3, fn, 0xdc4u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xdbfu, 0xdc4u), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 5u)) {
-        PT_PARA_NULL(fn, 0xdc7u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0xdc2u, 0xdc7u));
         return -1;
     }
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x65u, 3u, 1u);
     uint8_t status = payload[4];
     if (status == 0u || status == 1u) {
-        PT_LOGN(3, 1, fn, 0xdd6u, set, set_c, status);
+        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xdd1u, 0xdd6u), set, set_c, status);
         if (kvdbOnboardingConfigUpdateAndPersist(0u, &status) == 0)
             rsp[idx++] = PT_STATUS_OK;
         else
             rsp[idx++] = PT_STATUS_FAIL;
     } else {
-        PT_LOGN(1, 1, fn, 0xde0u, bad, bad_c, status);
+        PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0xddbu, 0xde0u), bad, bad_c, status);
         rsp[idx++] = PT_STATUS_INVALID;
     }
     *rsp_len = idx;
@@ -518,9 +519,9 @@ int32_t pt_cmd_67_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char join[] = "join in restore_factory_settings"; /* ROM 0x758d54 */
     static const char join_c[] = "[pt_protocol_procsr]join in restore_factory_settings"; /* ROM 0x721f60 */
 
-    PT_LOG0(3, fn, 0xdeau, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xde5u, 0xdeau), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0xdedu);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0xde8u, 0xdedu));
         return -1;
     }
     uint8_t idx = 0;
@@ -537,9 +538,9 @@ int32_t pt_cmd_69_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char join[] = "join in get_imu_calibration_matrix"; /* ROM 0x758d78 */
     static const char join_c[] = "[pt_protocol_procsr]join in get_imu_calibration_matrix"; /* ROM 0x721f98 */
 
-    PT_LOG0(3, fn, 0xdfdu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xdf8u, 0xdfdu), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0xe00u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0xdfbu, 0xe00u));
         return -1;
     }
     uint8_t idx = 0;
@@ -562,16 +563,16 @@ int32_t pt_cmd_6A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char on[] = "enable battery charger"; /* ROM 0x77af84 */
     static const char on_c[] = "[pt_protocol_procsr]enable battery charger"; /* ROM 0x7424c4 */
 
-    PT_LOG0(3, fn, 0xe14u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xe0fu, 0xe14u), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 5u)) {
-        PT_PARA_NULL(fn, 0xe17u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0xe12u, 0xe17u));
         return -1;
     }
     if (payload[4] == 0u) {
-        PT_LOG0(3, fn, 0xe1eu, off, off_c);
+        PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xe19u, 0xe1eu), off, off_c);
         npmx_charger_disable_5128f8();
     } else {
-        PT_LOG0(3, fn, 0xe24u, on, on_c);
+        PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xe1fu, 0xe24u), on, on_c);
         npmx_charger_enable_51299c();
     }
     uint8_t idx = 0;
@@ -656,7 +657,7 @@ int32_t pt_cmd_6E_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     (void)payload;
     (void)length;
 
-    PT_LOG0(3, fn, 0xe77u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xe72u, 0xe77u), join, join_c);
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x6du, 3u, 1u);
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
@@ -667,7 +668,7 @@ int32_t pt_cmd_6E_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
         (void)display_driver_set_offsets_46c9dc(0u, 0u);
         (void)display_driver_set_profile_46c9aa(0x20u);
     } else {
-        PT_DENIED(fn, 0xe8cu);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0xe87u, 0xe8cu));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;
@@ -712,7 +713,7 @@ int32_t pt_cmd_75_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     (void)payload;
     (void)length;
 
-    PT_LOG0(3, fn, 0xeb5u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xeb0u, 0xeb5u), join, join_c);
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x74u, 3u, 1u);
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
@@ -723,7 +724,7 @@ int32_t pt_cmd_75_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
         (void)display_driver_set_offsets_46c9dc(0u, 0u);
         (void)display_driver_set_profile_46c9aa(0x20u);
     } else {
-        PT_DENIED(fn, 0xec9u);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0xec4u, 0xec9u));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;
@@ -740,18 +741,18 @@ int32_t pt_cmd_77_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     (void)payload;
     (void)length;
 
-    PT_LOG0(3, fn, 0xed3u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xeceu, 0xed3u), join, join_c);
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x75u, 3u, 1u);
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
         const uint8_t *state = display_startup_state_get_44347a();
         if (state != NULL && *state == 1u) {
-            PT_LOG0(3, fn, 0xee0u, display_active, display_active_c);
+            PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xedbu, 0xee0u), display_active, display_active_c);
             (void)audio_uart_slave_display_stop(PT_DISTORTION_SCREEN_APP, NULL, 0u);
         }
         rsp[idx++] = PT_STATUS_OK;
     } else {
-        PT_DENIED(fn, 0xee7u);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0xee2u, 0xee7u));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;
@@ -768,7 +769,7 @@ int32_t pt_cmd_F3_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     (void)payload;
     (void)length;
 
-    PT_LOG0(3, fn, 0xef1u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0xeecu, 0xef1u), join, join_c);
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x77u, 3u, 1u);
     rsp[idx++] = PT_STATUS_OK;

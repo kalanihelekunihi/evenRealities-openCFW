@@ -1,5 +1,6 @@
 /* MasterScheduleModuleDataReplyListener, native 0x45b14c. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
@@ -48,27 +49,27 @@ uint32_t audio_uart_listener_master0(void *tf,const void *message,
     uint16_t frame=*(const uint16_t *)(const void *)msg;
     uint16_t count=*(const uint16_t *)(const void *)(msg+12u);
     uint8_t kind=data[1u];
-    log1(4u,0x19fu,e_length,c_length,count);
-    for(uint32_t i=0u;i<count;++i) log2(0x1a1u,i,data[i]);
+    log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x1a3u, 0x19fu),e_length,c_length,count);
+    for(uint32_t i=0u;i<count;++i) log2(G2_FW_SINCE(2, 2, 7, 14, 0x1a5u, 0x1a1u),i,data[i]);
     uint16_t id=*(const uint16_t *)(const void *)(data+2u);
     const void *payload=data+8u;
     uint16_t size=*(const uint16_t *)(const void *)(data+6u);
     uint32_t line;
     if(kind==1u) {
-        audio_uart_master_display_start(id,payload,size,0u);line=0x1dcu;
+        audio_uart_master_display_start(id,payload,size,0u);line=G2_FW_SINCE(2, 2, 7, 14, 0x1e0u, 0x1dcu);
     } else if(kind==3u) {
-        audio_uart_master_display_refresh(id,payload,size,0u);line=0x1a9u;
+        audio_uart_master_display_refresh(id,payload,size,0u);line=G2_FW_SINCE(2, 2, 7, 14, 0x1adu, 0x1a9u);
     } else if(kind==5u) {
-        audio_uart_master_display_stop(id,payload,size,0u);line=0x1bau;
+        audio_uart_master_display_stop(id,payload,size,0u);line=G2_FW_SINCE(2, 2, 7, 14, 0x1beu, 0x1bau);
     } else if(kind==7u) {
         uint32_t event=*(const uint32_t *)(const void *)(data+4u);
         uint32_t value=*(const uint32_t *)(const void *)(data+8u);
         audio_uart_master_input_event(id,event,value,0u);
-        line=0x1f0u;
+        line=G2_FW_SINCE(2, 2, 7, 14, 0x1f4u, 0x1f0u);
     } else if(kind==16u) {
-        audio_uart_master_control(0u);line=0x1cbu;
+        audio_uart_master_control(0u);line=G2_FW_SINCE(2, 2, 7, 14, 0x1cfu, 0x1cbu);
     } else {
-        log1(2u,0x1ffu,e_unknown,c_unknown,
+        log1(2u,G2_FW_SINCE(2, 2, 7, 14, 0x203u, 0x1ffu),e_unknown,c_unknown,
              *(const uint16_t *)(const void *)data);
         return 1u;
     }

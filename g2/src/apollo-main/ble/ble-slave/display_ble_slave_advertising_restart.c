@@ -1,5 +1,6 @@
 /* APP_BleSlaveAdvStartEvent native 0x46ee70. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t *audio_ble_profile_connection_context; /* pointer cell 0x2007432c */
 extern void *audio_wsf_msg_alloc(uint16_t);
 extern void audio_wsf_msg_send(uint8_t,void *);
@@ -16,7 +17,7 @@ void audio_ble_phone_advertising_restart(void) {
     if(audio_log_level()&2u)
       audio_log_extended(3u,"ble.Slave",
         "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_peripheral.c",
-        "APP_BleSlaveAdvStartEvent",0x28cu,"EVEN_SLAVE_ADV_AGAIN_EVT sent");
+        "APP_BleSlaveAdvStartEvent",G2_FW_SINCE(2, 2, 7, 14, 0x2c2u, 0x28cu),"EVEN_SLAVE_ADV_AGAIN_EVT sent");
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x0c000000u,
         "[ble.Slave]EVEN_SLAVE_ADV_AGAIN_EVT sent",

@@ -13,6 +13,7 @@
  * Case state record at RAM 0x20074928: +0 SoC, +1 charging, +2 lid open,
  * +3 in case (as printed by the case-status notify log). */
 #include <stddef.h>
+#include "../../../include/g2_fw_version.h"
 #include <stdint.h>
 
 /* Box-detect message as queued to DEV_BoxDetectMsgProcess. */
@@ -101,7 +102,7 @@ static const char c_sync[] = "[box.detect]sync force out box flag to both: %d"; 
 void _BoxDetect_ClearForceOutBoxOnRealOut_4abfba(void) {
     if (audio_uart_case_status_disabled == 0u)
         return;
-    BOX_LOG0(3u, fn_clear_force, 0x99u, s_clear_force, c_clear_force);
+    BOX_LOG0(3u, fn_clear_force, G2_FW_SINCE(2, 2, 7, 14, 0xabu, 0x99u), s_clear_force, c_clear_force);
     audio_uart_case_force_out_4ac5a2(0u);
     BoxDetect_SyncForceOutBox_4ac672(0u);
 }
@@ -124,7 +125,7 @@ void BoxDetect_Deinit_4ac0f8(void) {
  * the case scene queues. */
 void DEV_BoxDetectMsgProcess_4ac278(const g2_box_detect_msg_t *msg) {
     if (msg == NULL || msg->length == 0u) {
-        BOX_LOG0(1u, fn_msg, 299u, s_msg_err, c_msg_err);
+        BOX_LOG0(1u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 317u, 299u), s_msg_err, c_msg_err);
         return;
     }
     uint8_t event = msg->event;
@@ -134,13 +135,13 @@ void DEV_BoxDetectMsgProcess_4ac278(const g2_box_detect_msg_t *msg) {
             uint32_t err = npmx_interrupt_handler_510fe2(&g2_npmx_instance);
             if (err != NPMX_SUCCESS) {
                 if (audio_log_flags() & 2u)
-                    audio_log_extended(1u, module_tag, source_file, fn_msg, 0x13au, s_npmx_irq, err);
+                    audio_log_extended(1u, module_tag, source_file, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x14cu, 0x13au), s_npmx_irq, err);
                 if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                     (void)compress_log_output(0x04400000u, c_npmx_irq, c_npmx_irq, err);
             }
         }
     } else if (event == BOX_EVT_GLASSES_WEAR) {
-        BOX_LOG0(3u, fn_msg, 0x146u, s_wear, c_wear);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x158u, 0x146u), s_wear, c_wear);
         _BoxDetect_ClearForceOutBoxOnRealOut_4abfba();
         if (g2_box_case_state[3] != 0u)
             g2_box_case_state[3] = 0u;
@@ -153,26 +154,26 @@ void DEV_BoxDetectMsgProcess_4ac278(const g2_box_detect_msg_t *msg) {
         box_detect_set_in_case_4abfac(0u);
         audio_uart_case_force_out_finish_4ac19c(0u);
     } else if (event == BOX_EVT_RING_CLOSED) {
-        BOX_LOG0(3u, fn_msg, 0x160u, s_ring_closed, c_ring_closed);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x172u, 0x160u), s_ring_closed, c_ring_closed);
         audio_box_reconnect_suppressed_20075010 = 0u;
         audio_box_reconnect_pending_20075011 = 0u;
         if (audio_box_reconnect_timer != NULL)
             (void)osTimerStop(audio_box_reconnect_timer);
     } else if (event == BOX_EVT_RING_CONNECTED) {
-        BOX_LOG0(3u, fn_msg, 0x157u, s_ring_connected, c_ring_connected);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x169u, 0x157u), s_ring_connected, c_ring_connected);
         audio_box_reconnect_suppressed_20075010 = 1u;
         if (audio_box_reconnect_timer != NULL)
             (void)osTimerStop(audio_box_reconnect_timer);
     } else if (event == BOX_EVT_RING_CONNECT_CANCELLED) {
-        BOX_LOG0(3u, fn_msg, 0x16eu, s_ring_cancel, c_ring_cancel);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x180u, 0x16eu), s_ring_cancel, c_ring_cancel);
         audio_box_reconnect_pending_20075011 = 0u;
         if (audio_box_reconnect_timer != NULL)
             (void)osTimerStop(audio_box_reconnect_timer);
     } else if (event == BOX_EVT_RING_CONNECT_FAILED) {
-        BOX_LOG0(3u, fn_msg, 0x169u, s_ring_failed, c_ring_failed);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x17bu, 0x169u), s_ring_failed, c_ring_failed);
         audio_box_reconnect_suppressed_20075010 = 0u;
     } else if (event == BOX_EVT_RING_RECONNECT_TIMEOUT && audio_box_reconnect_pending_20075011 != 0u) {
-        BOX_LOG0(2u, fn_msg, 0x177u, s_ring_timeout, c_ring_timeout);
+        BOX_LOG0(2u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x189u, 0x177u), s_ring_timeout, c_ring_timeout);
         audio_box_reconnect_pending_20075011 = 0u;
         APP_MasterResetSceneConnectPending();
     }
@@ -193,7 +194,7 @@ void BoxDetect_SyncForceOutBox_4ac672(uint8_t force_out) {
     record[3] = role == 1u ? 2u : 1u;
     record[7] = force_out == 0u ? 1u : 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, fn_sync, 0x1b6u, s_sync, force_out);
+        audio_log_extended(3u, module_tag, source_file, fn_sync, G2_FW_SINCE(2, 2, 7, 14, 0x1c8u, 0x1b6u), s_sync, force_out);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, c_sync, c_sync, force_out);
     (void)audio_sync_send_to_both_ext_464f76(0x81u, record, sizeof(record), 0u, 5u);

@@ -13,6 +13,7 @@
  * _connectParamReq, ble_msgtx_*, APP_ConnectParamESSSetFastMode) are defined in
  * g2/src/apollo-main/ble/ble-conn, ble-connect, ble-slave, ble-connected and ble-fast. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 enum {
@@ -267,7 +268,7 @@ void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
 {
     uint8_t idle = DmConnCheckIdle(cb->conn_id) == 0u;
 
-    PARAM_LOG(4u, 0x10c00000u, slave_update_fn, 0xa0u, check_idle, check_idle_short,
+    PARAM_LOG(4u, 0x10c00000u, slave_update_fn, G2_FW_SINCE(2, 2, 7, 14, 0xa1u, 0xa0u), check_idle, check_idle_short,
               idle, cb->conn_was_idle, DmConnCheckIdle(cb->conn_id));
     if (idle && cb->conn_was_idle) {
         g2_hci_conn_spec_t spec;
@@ -290,16 +291,16 @@ void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
  * schedule the one-minute move to slow mode unless terminal mode is set. */
 void _bleConnParaConnectEvt(const g2_hci_conn_cmpl_evt_t *evt)
 {
-    PARAM_LOG(4u, 0x10000000u, connect_evt_fn, 0x141u, opened, opened_short);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, 0x142u, handle_msg, handle_short, evt->handle);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, 0x143u, role_msg, role_short, evt->role);
-    PARAM_LOG(4u, 0x11800000u, connect_evt_fn, 0x144u, peer_msg, peer_short,
+    PARAM_LOG(4u, 0x10000000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x142u, 0x141u), opened, opened_short);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x143u, 0x142u), handle_msg, handle_short, evt->handle);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x144u, 0x143u), role_msg, role_short, evt->role);
+    PARAM_LOG(4u, 0x11800000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x145u, 0x144u), peer_msg, peer_short,
               evt->peer_addr[5], evt->peer_addr[4], evt->peer_addr[3],
               evt->peer_addr[2], evt->peer_addr[1], evt->peer_addr[0]);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, 0x145u, interval_msg, interval_short,
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x146u, 0x145u), interval_msg, interval_short,
               evt->conn_interval * 1250 / 1000);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, 0x146u, latency_msg, latency_short, evt->conn_latency);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, 0x147u, timeout_msg, timeout_short,
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0x146u), latency_msg, latency_short, evt->conn_latency);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x148u, 0x147u), timeout_msg, timeout_short,
               evt->sup_timeout * 10000 / 1000);
 
     param_state()->conn_interval = evt->conn_interval;
@@ -309,7 +310,7 @@ void _bleConnParaConnectEvt(const g2_hci_conn_cmpl_evt_t *evt)
     audio_ble_requested_conn_mode = audio_ble_current_conn_mode;
     audio_tracepoint_pull_connection_flag_20074f8f = 1u;
 
-    PARAM_LOG(4u, 0x10800000u, connect_evt_fn, 0x14eu, opened_mode, opened_mode_short,
+    PARAM_LOG(4u, 0x10800000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x14fu, 0x14eu), opened_mode, opened_mode_short,
               evt->conn_interval, MODE_NAME(audio_ble_current_conn_mode));
     (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
     if (settings_get_terminal_mode() == 0u)
@@ -413,7 +414,7 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
  * (no rejection throttle, unlike APP_ConnectParamESSSetFastMode). */
 void APP_ConnectParamOTASetFastMode(void)
 {
-    PARAM_LOG(4u, 0x10000000u, ota_fast_fn, 499u, ota_fast_msg, ota_fast_short);
+    PARAM_LOG(4u, 0x10000000u, ota_fast_fn, G2_FW_SINCE(2, 2, 7, 14, 517u, 499u), ota_fast_msg, ota_fast_short);
     audio_tracepoint_pull_connection_flag_20074f8f = 0u;
     (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
     audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_FAST, 0u);

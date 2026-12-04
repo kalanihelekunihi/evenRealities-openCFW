@@ -1,5 +1,6 @@
 /* Native BoxDetect_Init 0x4ac02a: two one-shot timer lifecycles. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 struct timer_attributes {const char *name;uint32_t flags;void *control_block;uint32_t control_block_size;};
 extern void *audio_box_detect_timer; /* RAM 0x20074920 */
 extern void *audio_box_reconnect_timer; /* RAM 0x20074924 */
@@ -28,14 +29,14 @@ void audio_box_detect_init_4ac02a(void) {
         audio_box_detect_timer=audio_uart_timer_new(audio_box_detect_timer_callback_4ac016,
                                                     0u,0,&first_attrs);
         if(audio_box_detect_timer==0)
-            failure(0xbbu,"Failed to create box detect timer",
+            failure(G2_FW_SINCE(2, 2, 7, 14, 0xcdu, 0xbbu),"Failed to create box detect timer",
                     "[box.detect]Failed to create box detect timer");
     }
     if(audio_box_reconnect_timer==0) {
         audio_box_reconnect_timer=audio_uart_timer_new(audio_box_reconnect_timer_callback_4ac020,
                                                        0u,0,&second_attrs);
         if(audio_box_reconnect_timer==0)
-            failure(0xc5u,"Failed to create ring reconnect timer",
+            failure(G2_FW_SINCE(2, 2, 7, 14, 0xd7u, 0xc5u),"Failed to create ring reconnect timer",
                     "[box.detect]Failed to create ring reconnect timer");
     }
 }

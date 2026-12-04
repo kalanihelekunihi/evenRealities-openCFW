@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* gx8002_read_uart_data, native 0x57c442..0x57c511.
  * gx8002_uart_read_blocking (0x57c1fc) owns the blocking framing loop. */
@@ -34,7 +35,7 @@ int32_t audio_transaction_exchange(void *buffer, uint32_t capacity,
                                                 timeout);
     if (result < 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module, file, function, 299u,
+            audio_log_extended(4u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 301u, 299u),
                                failed, result);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x10400000u, simple_failed,
@@ -43,7 +44,7 @@ int32_t audio_transaction_exchange(void *buffer, uint32_t capacity,
     }
     *length = (uint16_t)result;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, file, function, 304u,
+        audio_log_extended(4u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 306u, 304u),
                            received, *length);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x10400000u, simple_received,

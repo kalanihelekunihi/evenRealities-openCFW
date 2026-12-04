@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 /* gx8002_send_message, native 0x57c0d6..0x57c1fb. */
 extern uint8_t g2_audio_tx_packet[];
@@ -42,7 +43,7 @@ int32_t audio_transaction_construct(uint32_t code, uint32_t family,
                                        &packed_length);
     if (status != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 218u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 220u, 218u),
                                pack_failed, status);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04400000u, simple_pack_failed,
@@ -53,7 +54,7 @@ int32_t audio_transaction_construct(uint32_t code, uint32_t family,
     status = audio_uart_send_bytes(g2_audio_tx_packet, packed_length);
     if (status != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 226u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 228u, 226u),
                                send_failed, status);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04400000u, simple_send_failed,
@@ -61,7 +62,7 @@ int32_t audio_transaction_construct(uint32_t code, uint32_t family,
         return status;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, file, function, 229u, sent);
+        audio_log_extended(4u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 231u, 229u), sent);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x10000000u, simple_sent, simple_sent);
     return 0;

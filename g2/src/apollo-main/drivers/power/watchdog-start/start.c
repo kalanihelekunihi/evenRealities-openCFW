@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 /* Stock Main 0x0053c2be..0x0053c31a. The timer pointer cell is at
  * 0x20074a98 in the official image; its declaration and placement are
@@ -26,7 +27,7 @@ void audio_watchdog_start(void) {
     if (timer == 0 || osTimerStart(timer, 2000u) == 0)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, file, function, 146u, failure);
+        audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 148u, 146u), failure);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x04000000u, simple_failure, simple_failure);
 }

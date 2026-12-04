@@ -1,6 +1,7 @@
 /* Native _bleExactleStackInit 0x4b7f64, source-order Cordio startup.
  * Every still-unrecovered vendor child is an explicit function import. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 struct wsf_pool_config {uint16_t size;uint8_t count;uint8_t reserved;};
 extern uint8_t audio_wsf_product_pool_arena[0x2940u]; /* 0x2004fa98: pool 0x4b876c, r1 of WsfBufInit 0x530364 at 0x4b7f7c */
 extern const struct wsf_pool_config audio_wsf_product_pool_config[4]; /* 0x200003b0: pool 0x4b8768, r3 of WsfBufInit */
@@ -66,7 +67,7 @@ void audio_ble_exactle_stack_initialize(void) {
     if(used>0x2940u) {
         uint32_t excess=(uint32_t)used-0x2940u;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,781u,error,excess);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 944u, 781u),error,excess);
         if((audio_log_flags()&5u)!=0u)
             (void)compressed_log_output(0x04400000u,compact_error,compact_error,excess);
     }

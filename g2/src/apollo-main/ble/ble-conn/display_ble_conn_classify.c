@@ -1,5 +1,6 @@
 /* Native _isConnParamsFast 0x476db8 and _isConnParamsSlow 0x476fe2. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 static const uint16_t slow_profile[6]={0u,0u,72u,84u,4u,600u}; /* ROM 0x784ea0 */
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -34,7 +35,7 @@ static void log_plain(const char *function,uint32_t line,const char *text,const 
 }
 static uint32_t classify(const uint8_t *params,uint32_t threshold,uint32_t slow) {
     const char *function=slow?slow_function:fast_function;
-    uint32_t base=slow?0xd7u:0xc6u;
+    uint32_t base=slow?G2_FW_SINCE(2, 2, 7, 14, 0xd8u, 0xd7u):G2_FW_SINCE(2, 2, 7, 14, 0xc7u, 0xc6u);
     uint32_t interval_value=half(params,24u),latency_value=half(params,26u),timeout_value=half(params,28u);
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(4u,module,path,function,base,profile,interval_value,interval_value,
@@ -52,10 +53,10 @@ static uint32_t classify(const uint8_t *params,uint32_t threshold,uint32_t slow)
     log_one(function,base+4u,0x10400000u,latency,latency_short,latency_value);
     log_one(function,base+5u,0x10400000u,timeout,timeout_short,(timeout_value*10000u)/1000u);
     if(interval_value<threshold) {
-        log_plain(function,slow?0xe2u:0xceu,is_fast,is_fast_short);
+        log_plain(function,slow?G2_FW_SINCE(2, 2, 7, 14, 0xe3u, 0xe2u):G2_FW_SINCE(2, 2, 7, 14, 0xcfu, 0xceu),is_fast,is_fast_short);
         return 0xa3u;
     }
-    log_plain(function,slow?0xdfu:0xd1u,is_slow,is_slow_short);
+    log_plain(function,slow?G2_FW_SINCE(2, 2, 7, 14, 0xe0u, 0xdfu):G2_FW_SINCE(2, 2, 7, 14, 0xd2u, 0xd1u),is_slow,is_slow_short);
     return 0xa4u;
 }
 /* Stock 0x476DB8 (_isConnParamsFast) */

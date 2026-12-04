@@ -7,6 +7,7 @@
  * faces the floor or body, so the new reading is dropped and the last
  * accepted reading (0x200741dc) is returned instead. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include "g2_als.h"
 #include "als_log.h"
 
@@ -24,7 +25,7 @@ uint32_t als_function_08(uint32_t lux)
     float pitch = semantic_get_heading_float();
     if (!(pitch < PITCH_IGNORE_BELOW))
         return lux;
-    ALS_LOG(3u, function, 0xadu, 0x0cc00000u, format, short_format,
+    ALS_LOG(3u, function, G2_FW_SINCE(2, 2, 7, 14, 0xbfu, 0xadu), 0x0cc00000u, format, short_format,
             (double)pitch, lux, audio_als_default_previous);
     return audio_als_default_previous;
 }

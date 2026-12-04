@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* gx8002_host_init/release, native 0x57ba88 and 0x57baec.
  * Lower UART session operations retain their own real hardware contracts. */
@@ -25,7 +26,7 @@ int32_t audio_transaction_init(void) {
     const int32_t status = audio_uart_session_open();
     if (status != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 45u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 47u, 45u),
                                failed, status);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04400000u, simple_failed,

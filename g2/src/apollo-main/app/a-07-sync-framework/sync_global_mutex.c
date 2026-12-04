@@ -6,6 +6,7 @@
  * The mutex cell at RAM 0x200749c8 is the one lockGlobalVariable (0x45baf0) and
  * unlockGlobalVariable (0x45bb58) take; see app/sync-state/display_sync_state.c. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 typedef struct {
@@ -61,7 +62,7 @@ void initGlobalVariableMutex_45ba46(uint32_t unused)
         return;
     audio_uart_display_audio_lock_cell = (uint32_t)(uintptr_t)osMutexNew(&global_mutex_attr);
     if (audio_uart_display_audio_lock_cell == 0u)
-        log0(1u, 0x26bu, e_failed, c_failed);
+        log0(1u, G2_FW_SINCE(2, 2, 7, 14, 0x26fu, 0x26bu), e_failed, c_failed);
     else
-        log0(4u, 0x26du, e_created, c_created);
+        log0(4u, G2_FW_SINCE(2, 2, 7, 14, 0x271u, 0x26du), e_created, c_created);
 }

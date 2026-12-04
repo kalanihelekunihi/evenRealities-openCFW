@@ -9,6 +9,7 @@
  * runs action[event](ctrl, data, len); the actions post follow-up work to
  * the teleprompt controller (0x589b68) as (event, arg). */
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 #include <stdint.h>
 #include "g2_teleprompt_page_data.h"
 
@@ -214,11 +215,11 @@ const char *teleprompt_event_name_58c892(uint8_t event)
 int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint32_t len)
 {
     if (event >= TELEPROMPT_EVENT_COUNT) {
-        TP_LOG(1u, fn_handler, 0x60u, ev_invalid, 0x04000000u, ev_invalid_c);
+        TP_LOG(1u, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 0x61u, 0x60u), ev_invalid, 0x04000000u, ev_invalid_c);
         return -1;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, fn_handler, 100u, ev_recv, event,
+        audio_log_extended(3u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 101u, 100u), ev_recv, event,
                            teleprompt_event_name_58c892(event));
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c800000u, ev_recv_c, ev_recv_c, event, teleprompt_event_name_58c892(event));
@@ -226,7 +227,7 @@ int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint3
     teleprompt_action_t action = teleprompt_actions[event];
     if (action == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, fn_handler, 0x6bu, ev_no_action, event,
+            audio_log_extended(2u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 0x6cu, 0x6bu), ev_no_action, event,
                                teleprompt_event_name_58c892(event));
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08800000u, ev_no_action_c, ev_no_action_c, event,
@@ -235,7 +236,7 @@ int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint3
     }
     int32_t ret = action(&g2_teleprompt_fsm_ctrl, data, len);
     if (ret != 0)
-        TP_LOG(2u, fn_handler, 0x72u, ev_failed, 0x08000000u, ev_failed_c);
+        TP_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 0x73u, 0x72u), ev_failed, 0x08000000u, ev_failed_c);
     return ret;
 }
 
@@ -343,7 +344,7 @@ int32_t teleprompt_action_app_resume_58cec2(g2_teleprompt_fsm_ctrl_t *ctrl, cons
     (void)ctrl;
     (void)data;
     (void)len;
-    TP_LOG(4u, fn_app_resume, 0xefu, resume_msg, 0x10000000u, resume_msg_c);
+    TP_LOG(4u, fn_app_resume, G2_FW_SINCE(2, 2, 7, 14, 0xfbu, 0xefu), resume_msg, 0x10000000u, resume_msg_c);
     (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_RESUME, 0u);
     return 0;
 }

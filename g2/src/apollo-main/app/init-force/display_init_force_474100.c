@@ -1,5 +1,6 @@
 /* Stock Async_GraphicsDev_Init_Force, 0x474100..0x4742f8. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_display_hw_initialized_200744ec; /* 0x200744ec */
 /* Fix 59: stock reads the display-manager queue as [0x20000658,#12]
@@ -44,20 +45,20 @@ static void log_branch(uint8_t severity, uint32_t line, const char *message,
 uint32_t audio_wear_child_474100(void)
 {
     if (audio_display_hw_initialized_200744ec != 0u) {
-        log_branch(4u, 0x16au, already_message, 0x10000000u, already_short);
+        log_branch(4u, G2_FW_SINCE(2, 2, 7, 14, 0x17au, 0x16au), already_message, 0x10000000u, already_short);
         return 0u;
     }
     if (audio_log_wake_allowed() == 0u) {
-        log_branch(3u, 0x170u, stopped_message, 0x0c000000u, stopped_short);
+        log_branch(3u, G2_FW_SINCE(2, 2, 7, 14, 0x180u, 0x170u), stopped_message, 0x0c000000u, stopped_short);
         return 0u;
     }
-    log_branch(3u, 0x174u, start_message, 0x0c000000u, start_short);
+    log_branch(3u, G2_FW_SINCE(2, 2, 7, 14, 0x184u, 0x174u), start_message, 0x0c000000u, start_short);
     uint32_t packet[9];
     audio_uart_buffer_zero(packet, sizeof packet, 0u);
     packet[8] = 1u;
     void *queue = (void *)(uintptr_t)audio_uart_display_manager_queue_cell;
     static const uint32_t commands[3] = {0u, 1u, 3u};
-    static const uint32_t lines[3] = {0x17cu, 0x182u, 0x188u};
+    static const uint32_t lines[3] = {G2_FW_SINCE(2, 2, 7, 14, 0x18cu, 0x17cu), G2_FW_SINCE(2, 2, 7, 14, 0x192u, 0x182u), G2_FW_SINCE(2, 2, 7, 14, 0x198u, 0x188u)};
     static const char *const messages[3] = {power_error, init_error, reflash_error};
     static const char *const short_messages[3] = {power_short, init_short, reflash_short};
     for (uint32_t i = 0u; i < 3u; ++i) {

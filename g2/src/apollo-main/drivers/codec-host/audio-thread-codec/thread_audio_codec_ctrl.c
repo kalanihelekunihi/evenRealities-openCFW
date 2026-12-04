@@ -10,6 +10,7 @@
  * control.c, drivers/power/watchdog-callback/watchdog.c, runtime/exit-cleanup/
  * exit.c); only one implementation per address may be linked. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "g2_drv_gx8002b.h" /* DRV_Gx8002_I2SInit/I2SDeinit/Reboot 0x57a65c/0x57a734/0x57a816, gx8002_i2s_rx_buffer_get 0x57a7e0 */
 #include "g2_drv_pdm.h"     /* DRV_Pdm[Production]Init/Deinit 0x57b770/0x57b86c/0x57b4a8/0x57b586 */
@@ -116,9 +117,9 @@ void AUD_ThreadInit(void)
 {
     AUD_CONTEXT->thread = osThreadNew(AUD_ThreadHandler, NULL, &audio_thread_attr);
     if (AUD_CONTEXT->thread == NULL)
-        AUD_LOG(1u, 0x04000000u, fn_init, 184u, thread_fail, thread_fail_s);
+        AUD_LOG(1u, 0x04000000u, fn_init, G2_FW_SINCE(2, 2, 7, 14, 186u, 184u), thread_fail, thread_fail_s);
     else
-        AUD_LOG(4u, 0x10400000u, fn_init, 186u, thread_ok, thread_ok_s, AUD_CONTEXT->thread);
+        AUD_LOG(4u, 0x10400000u, fn_init, G2_FW_SINCE(2, 2, 7, 14, 188u, 186u), thread_ok, thread_ok_s, AUD_CONTEXT->thread);
 }
 
 /* Queue 50 x 12 bytes (heap), one-shot 2000-tick codec check timer. */
@@ -126,13 +127,13 @@ void AUD_ResourceInit(void)
 {
     AUD_CONTEXT->queue = osMessageQueueNew(50u, sizeof(g2_aud_msg_t), NULL);
     if (AUD_CONTEXT->queue == NULL)
-        AUD_LOG(1u, 0x04000000u, fn_resource, 194u, queue_fail, queue_fail_s);
+        AUD_LOG(1u, 0x04000000u, fn_resource, G2_FW_SINCE(2, 2, 7, 14, 196u, 194u), queue_fail, queue_fail_s);
     else
-        AUD_LOG(4u, 0x10400000u, fn_resource, 196u, queue_ok, queue_ok_s, AUD_CONTEXT->queue);
+        AUD_LOG(4u, 0x10400000u, fn_resource, G2_FW_SINCE(2, 2, 7, 14, 198u, 196u), queue_ok, queue_ok_s, AUD_CONTEXT->queue);
     g2_audio_codec_check_timer = osTimerNew(audio_watchdog_tick, 0u /* osTimerOnce */, NULL,
                                             &codec_check_timer_attr);
     if (g2_audio_codec_check_timer == NULL)
-        AUD_LOG(1u, 0x04000000u, fn_resource, 201u, timer_fail, timer_fail_s);
+        AUD_LOG(1u, 0x04000000u, fn_resource, G2_FW_SINCE(2, 2, 7, 14, 203u, 201u), timer_fail, timer_fail_s);
 }
 
 /* Type-2 handler: msg->value is the tick at which the I2S ISR posted. Blocks
@@ -241,9 +242,9 @@ void AUD_ThreadExit(void)
     if (AUD_CONTEXT->queue != NULL) {
         (void)osMessageQueueDelete(AUD_CONTEXT->queue);
         AUD_CONTEXT->queue = NULL;
-        AUD_LOG(4u, 0x10000000u, fn_exit, 602u, queue_deleted, queue_deleted_s);
+        AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 2, 7, 14, 617u, 602u), queue_deleted, queue_deleted_s);
     }
-    AUD_LOG(4u, 0x10000000u, fn_exit, 605u, thread_exit, thread_exit_s);
+    AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 2, 7, 14, 620u, 605u), thread_exit, thread_exit_s);
     for (;;)
         (void)osDelay(0xffffffffu);
 }

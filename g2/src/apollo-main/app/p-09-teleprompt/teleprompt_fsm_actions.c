@@ -8,6 +8,7 @@
  * follow-up work to the teleprompt controller (0x589b68) as (event, arg).
  * Page/line pairs are packed as page * 10 + line for the controller. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 typedef struct {
@@ -135,27 +136,27 @@ int32_t teleprompt_action_ai_sync_58d0d0(g2_teleprompt_fsm_ctrl_t *ctrl, const g
 {
     if (sync == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, 0x154u, ai_sync_null);
+            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 7, 14, 0x164u, 0x154u), ai_sync_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, ai_sync_null_short, ai_sync_null_short);
         return -1;
     }
     if (ctrl->mode != 0u) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, 0x159u, ai_not_ai);
+            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 7, 14, 0x169u, 0x159u), ai_not_ai);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, ai_not_ai_short, ai_not_ai_short);
         return 0;
     }
     if (teleprompt_ui_state_get_5540b2() != TELEPROMPT_UI_MAIN) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_ai_sync, 0x15fu, ai_not_main);
+            audio_log_extended(2u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x15fu), ai_not_main);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, ai_not_main_short, ai_not_main_short);
         return 0;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_ai_sync, 0x163u, ai_sync_fmt,
+        audio_log_extended(3u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 7, 14, 0x173u, 0x163u), ai_sync_fmt,
                            sync->page_id, sync->line_id, sync->char_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0cc00000u, ai_sync_fmt_short, ai_sync_fmt_short,
@@ -170,13 +171,13 @@ int32_t teleprompt_action_scroll_sync_58d228(g2_teleprompt_fsm_ctrl_t *ctrl, con
     (void)ctrl;
     if (sync == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_scroll_sync, 0x178u, scroll_null);
+            audio_log_extended(1u, module_tag, source_file, fn_scroll_sync, G2_FW_SINCE(2, 2, 7, 14, 0x188u, 0x178u), scroll_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, scroll_null_short, scroll_null_short);
         return -1;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_scroll_sync, 0x17cu, scroll_fmt,
+        audio_log_extended(3u, module_tag, source_file, fn_scroll_sync, G2_FW_SINCE(2, 2, 7, 14, 0x18cu, 0x17cu), scroll_fmt,
                            sync->page_id, sync->line_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0c800000u, scroll_fmt_short, scroll_fmt_short,
@@ -191,7 +192,7 @@ int32_t teleprompt_action_heartbeat_58d2f4(g2_teleprompt_fsm_ctrl_t *ctrl, const
     (void)ctrl;
     if (hb == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_heartbeat, 0x186u, hb_null);
+            audio_log_extended(1u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 7, 14, 0x196u, 0x186u), hb_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, hb_null_short, hb_null_short);
         return -1;
@@ -199,7 +200,7 @@ int32_t teleprompt_action_heartbeat_58d2f4(g2_teleprompt_fsm_ctrl_t *ctrl, const
     uint8_t state = teleprompt_ui_state_get_5540b2();
     if (state == 0u || state == 3u) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_heartbeat, 0x18cu, hb_bad_state,
+            audio_log_extended(2u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 7, 14, 0x19cu, 0x18cu), hb_bad_state,
                                state, teleprompt_ui_state_name_5540bc(state));
         if (log_compressed_on())
             (void)compress_log_output(0x08800000u, hb_bad_state_short, hb_bad_state_short,
@@ -207,7 +208,7 @@ int32_t teleprompt_action_heartbeat_58d2f4(g2_teleprompt_fsm_ctrl_t *ctrl, const
         return -1;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_heartbeat, 400u, hb_fmt,
+        audio_log_extended(3u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 7, 14, 416u, 400u), hb_fmt,
                            hb->app_page_id, hb->app_line_id, hb->os_page_id, hb->os_line_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0d000000u, hb_fmt_short, hb_fmt_short,

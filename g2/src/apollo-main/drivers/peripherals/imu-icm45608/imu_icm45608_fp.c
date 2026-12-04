@@ -11,6 +11,7 @@
  * nearest repository profile; functions with float arguments or results are
  * marked aapcs-vfp to keep the stock register interface. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "g2_imu.h"
 #include "imu_icm45608_private.h"
@@ -493,7 +494,7 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
             g2_imu_head_up_state = 1u;
             (void)semantic_emit_imu_event(G2_IMU_EVENT_HEAD_UP, 0u);
             if (IMU_LOG_ON())
-                audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x438u, headup_text,
+                audio_log_extended(2u, imu_module, imu_path, fn_headup, G2_FW_SINCE(2, 2, 7, 14, 0x456u, 0x438u), headup_text,
                                    (double)r->euler[1], (int32_t)audio_hub_motion_threshold_cell);
             if (IMU_CLOG_ON())
                 (void)compress_log_output(0x08800000u, headup_short, headup_short,
@@ -508,7 +509,7 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
             g2_imu_head_down_state = 1u;
             (void)semantic_emit_imu_event(G2_IMU_EVENT_HEAD_DOWN, 0u);
             if (IMU_LOG_ON())
-                audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x43du, headdown_text,
+                audio_log_extended(2u, imu_module, imu_path, fn_headup, G2_FW_SINCE(2, 2, 7, 14, 0x45bu, 0x43du), headdown_text,
                                    (double)r->euler[1]);
             if (IMU_CLOG_ON())
                 (void)compress_log_output(0x08400000u, headdown_short, headdown_short,
@@ -529,13 +530,13 @@ void DRV_IMUCheckCompassEvent(void)
         g2_imu_compass_cal_reported = 1u;
         (void)semantic_emit_imu_event(G2_IMU_EVENT_COMPASS_CAL, 1u);
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_compass, 0x466u, compass_cal1);
+            audio_log_extended(2u, imu_module, imu_path, fn_compass, G2_FW_SINCE(2, 2, 7, 14, 0x484u, 0x466u), compass_cal1);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x08000000u, compass_cal1_short, compass_cal1_short);
     } else if (g2_imu_compass_cal_reported == 1u && g2_imu_compass_calibrated == 0u) {
         g2_imu_compass_cal_reported = 0u;
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_compass, 0x46au, compass_cal0);
+            audio_log_extended(2u, imu_module, imu_path, fn_compass, G2_FW_SINCE(2, 2, 7, 14, 0x488u, 0x46au), compass_cal0);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x08000000u, compass_cal0_short, compass_cal0_short);
     }
@@ -554,7 +555,7 @@ void DRV_IMUCheckCompassEvent(void)
             iar_abs_509694(angle - g2_imu_compass_last_angle)) {
             (void)semantic_emit_imu_event(G2_IMU_EVENT_COMPASS_ANGLE, (uint32_t)angle);
             if (IMU_LOG_ON())
-                audio_log_extended(2u, imu_module, imu_path, fn_compass, 0x478u, compass_event,
+                audio_log_extended(2u, imu_module, imu_path, fn_compass, G2_FW_SINCE(2, 2, 7, 14, 0x496u, 0x478u), compass_event,
                                    angle, g2_imu_compass_last_angle);
             if (IMU_CLOG_ON())
                 (void)compress_log_output(0x08800000u, compass_event_short, compass_event_short,
@@ -678,7 +679,7 @@ void DRV_IMUDataParserCallback(const g2_inv_imu_sensor_event_t *event)
 
     if (idx >= IMU_SAMPLE_SLOTS) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_parser, 0x51cu, parser_index);
+            audio_log_extended(1u, imu_module, imu_path, fn_parser, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x51cu), parser_index);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, parser_index_short, parser_index_short);
         return;
@@ -874,14 +875,14 @@ int32_t DRV_IMUWriteCSVDataLine(uint32_t tick, const float accel[3], const float
                                  (double)euler[1], (double)euler[2]);
     if (len >= (int32_t)sizeof line) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_csv_line, 0x635u, csv_overflow);
+            audio_log_extended(1u, imu_module, imu_path, fn_csv_line, G2_FW_SINCE(2, 2, 7, 14, 0x653u, 0x635u), csv_overflow);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, csv_overflow_short, csv_overflow_short);
         return -1;
     }
     if (file_write(line, 1u, (uint32_t)len, g2_imu_csv_file) != (uint32_t)len) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_csv_line, 0x63cu, csv_line_fail);
+            audio_log_extended(1u, imu_module, imu_path, fn_csv_line, G2_FW_SINCE(2, 2, 7, 14, 0x65au, 0x63cu), csv_line_fail);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, csv_line_fail_short, csv_line_fail_short);
         return -1;

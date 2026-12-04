@@ -1,6 +1,7 @@
 /* Native APP_BleRingSendDataMsg 0x4c4b7e, connection gate and Cordio
  * payload descriptor. The message's other allocated bytes remain untouched. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 struct audio_ble_ring_handler_state {uint8_t active;uint8_t handler;uint16_t reserved;
                                      uint16_t *service_handles;uint16_t initialized;};
 extern struct audio_ble_ring_handler_state audio_ble_ring_handler_state; /* RAM 0x20074074 */
@@ -23,7 +24,7 @@ uint32_t audio_uart_ring_ble_send_data_4c4b7e(const void *data,uint32_t length) 
     if(state->active==0u || state->service_handles==0 || state->service_handles[0]==0u) {
         uint32_t tx=state->service_handles==0?0u:state->service_handles[0];
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,fn,327u,skipped,state->active,tx);
+            audio_log_extended(2u,module,path,fn,G2_FW_SINCE(2, 2, 7, 14, 394u, 327u),skipped,state->active,tx);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08800000u,skipped_short,skipped_short,
                                         state->active,tx);
@@ -33,7 +34,7 @@ uint32_t audio_uart_ring_ble_send_data_4c4b7e(const void *data,uint32_t length) 
     uint8_t *msg=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(msg==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,fn,339u,alloc_failed);
+            audio_log_extended(1u,module,path,fn,G2_FW_SINCE(2, 2, 7, 14, 406u, 339u),alloc_failed);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,alloc_failed_short,alloc_failed_short);
         audio_ble_tx_complete_notify();

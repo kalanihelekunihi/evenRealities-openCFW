@@ -1,6 +1,7 @@
 /* Native radio context check 0x52e4b4. ROM 0x52f090 authenticates
  * expected response word 0x0101ff04; 0x52eba4 -> status 0x40010410. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern void audio_ble_radio_context_setup_52e49a(uint32_t);
 extern int32_t g2_gpio_hal_write(uint32_t,uint32_t);
@@ -46,7 +47,7 @@ int32_t audio_ble_radio_context_check_52e4b4(void *context) {
         return 0;
     }
     audio_ble_hci_radio_detect_word_20074228=word(response);
-    audio_ble_hci_boot_log_4733ee(audio_ble_hci_radio_detect_mismatch_log_7515cc,0x452u);
+    audio_ble_hci_boot_log_4733ee(audio_ble_hci_radio_detect_mismatch_log_7515cc,G2_FW_SINCE(2, 2, 7, 14, 0x488u, 0x452u));
     audio_ble_hci_boot_log_4733ee(audio_ble_hci_radio_detect_bytes_log_711d58,
                                   response[0],response[1],response[2],response[3],response[4]);
     return 5;

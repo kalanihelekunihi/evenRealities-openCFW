@@ -172,9 +172,9 @@ uint32_t pt_cmd_0B_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char join_c[] = "[pt_protocol_procsr]join in get_battery_info"; /* ROM 0x7371e4 */
     const pt_charger_telemetry_view_t *bat = &g2_charger_telemetry;
 
-    PT_LOG0(3, fn, 0x42cu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x427u, 0x42cu), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x42fu);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x42au, 0x42fu));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -203,9 +203,9 @@ uint32_t pt_cmd_2D_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char fail[] = "set canvas pos info failed, product mode is not test mode"; /* ROM 0x717e60 */
     static const char fail_c[] = "[pt_protocol_procsr]set canvas pos info failed, product mode is not test mode"; /* ROM 0x6ef4a8 */
 
-    PT_LOG0(3, fn, 0x44au, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x445u, 0x44au), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x44du);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x448u, 0x44du));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -213,7 +213,7 @@ uint32_t pt_cmd_2D_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
         uint8_t x = payload[6];
         uint8_t y = payload[8];
-        PT_LOGN(3, 2, fn, 0x45cu, ok, ok_c, x, y);
+        PT_LOGN(3, 2, fn, G2_FW_SINCE(2, 2, 7, 14, 0x457u, 0x45cu), ok, ok_c, x, y);
         SYS_DT->canvas_x = x;
         SYS_DT->canvas_y = y;
         rsp[idx++] = PT_STATUS_OK;
@@ -228,7 +228,7 @@ uint32_t pt_cmd_2D_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         }
         (void)uled_set_display_offset(x, y);
     } else {
-        PT_LOG0(1, fn, 0x47bu, fail, fail_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x476u, 0x47bu), fail, fail_c);
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;
@@ -242,9 +242,9 @@ uint32_t pt_cmd_45_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char join[] = "join in get_canvas_pos_info"; /* ROM 0x7704bc */
     static const char join_c[] = "[pt_protocol_procsr]join in get_canvas_pos_info"; /* ROM 0x737244 */
 
-    PT_LOG0(3, fn, 0x485u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x480u, 0x485u), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x488u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x483u, 0x488u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -276,9 +276,9 @@ uint32_t pt_cmd_1C_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     char text[20];
     char version[12];
 
-    PT_LOG0(3, fn, 0x49du, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x498u, 0x49du), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x4a0u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x49bu, 0x4a0u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -288,7 +288,7 @@ uint32_t pt_cmd_1C_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         (void)audio_ble_format_to_buffer(text, test_fmt, version);
     else
         (void)g2_strcpy_48d540(text, version);
-    PT_LOGN(3, 1, fn, 0x4c4u, soft, soft_c, text);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x4bfu, 0x4c4u), soft, soft_c, text);
     (void)audio_ble_parse_version(text, ver_fmt, &v0, &v1, &v2, &v3);
     rsp[idx++] = (uint8_t)v0;
     rsp[idx++] = (uint8_t)v1;
@@ -296,7 +296,7 @@ uint32_t pt_cmd_1C_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     rsp[idx++] = (uint8_t)v3;
     uint8_t hw_version = *audio_ble_hci_radio_mode_state_50938e(1u);
     rsp[idx++] = hw_version;
-    PT_LOGN(3, 1, fn, 0x4cfu, hw, hw_c, hw_version);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x4cau, 0x4cfu), hw, hw_c, hw_version);
     *rsp_len = idx;
     return 0;
 }
@@ -316,25 +316,25 @@ uint32_t pt_cmd_13_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char final[] = "Final send_len = %d (should be 40)"; /* ROM 0x758af0 */
     static const char final_c[] = "[pt_protocol_procsr]Final send_len = %d (should be 40)"; /* ROM 0x721be0 */
 
-    PT_LOG0(3, fn, 0x4d7u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x4d2u, 0x4d7u), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x4dau);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x4d5u, 0x4dau));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x17u, 0x24u);
     const uint8_t *sample = semantic_get_latest_complete_sample();
     if (sample == NULL) {
-        PT_LOG0(1, fn, 0x4eau, no_data, no_data_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x4e5u, 0x4eau), no_data, no_data_c);
         *rsp_len = 4u;
         return 0xffffffffu; /* -1 */
     }
-    PT_LOGN(4, 1, fn, 0x4efu, before, before_c, idx);
+    PT_LOGN(4, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x4eau, 0x4efu), before, before_c, idx);
     for (int i = 0; i < 0x24; i++)
         rsp[idx++] = sample[i];
-    PT_LOGN(4, 1, fn, 0x4f6u, after, after_c, idx);
+    PT_LOGN(4, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x4f1u, 0x4f6u), after, after_c, idx);
     *rsp_len = idx;
-    PT_LOGN(4, 1, fn, 0x4f9u, final, final_c, *rsp_len);
+    PT_LOGN(4, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x4f4u, 0x4f9u), final, final_c, *rsp_len);
     return 0;
 }
 
@@ -349,9 +349,9 @@ uint32_t pt_cmd_17_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char diff_c[] = "[pt_protocol_procsr]diff val is:%u,%u,%u,%u,%u"; /* ROM 0x7372d4 */
     uint16_t val[5];
 
-    PT_LOG0(3, fn, 0x501u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x4fcu, 0x501u), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x504u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x4ffu, 0x504u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -363,7 +363,7 @@ uint32_t pt_cmd_17_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         rsp[(uint8_t)(idx + 1u)] = (uint8_t)(val[i] >> 8);
         idx = (uint8_t)(idx + 2u);
     }
-    PT_LOGN(3, 5, fn, 0x517u, diff, diff_c, val[0], val[1], val[2], val[3], val[4]);
+    PT_LOGN(3, 5, fn, G2_FW_SINCE(2, 2, 7, 14, 0x512u, 0x517u), diff, diff_c, val[0], val[1], val[2], val[3], val[4]);
     *rsp_len = idx;
     return 0;
 }
@@ -377,9 +377,9 @@ uint32_t pt_cmd_2E_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char flag[] = "set mic nocompress flag = %d"; /* ROM 0x764350 */
     static const char flag_c[] = "[pt_protocol_procsr]set mic nocompress flag = %d"; /* ROM 0x72c478 */
 
-    PT_LOG0(3, fn, 0x520u, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x51bu, 0x520u), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 6u)) {
-        PT_PARA_NULL(fn, 0x523u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x51eu, 0x523u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -389,10 +389,10 @@ uint32_t pt_cmd_2E_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
             g2_production_lc3_enable = 0u;
         else
             g2_production_lc3_enable = 1u;
-        PT_LOGN(3, 1, fn, 0x532u, flag, flag_c, g2_production_lc3_enable);
+        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x52du, 0x532u), flag, flag_c, g2_production_lc3_enable);
         rsp[idx++] = PT_STATUS_OK;
     } else {
-        PT_DENIED(fn, 0x537u);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0x532u, 0x537u));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     rsp[idx++] = payload[4];
@@ -435,9 +435,9 @@ uint32_t pt_cmd_22_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char active[] = "Display is active, clearing screen before restart"; /* ROM 0x72c5e4 */
     static const char active_c[] = "[pt_protocol_procsr]Display is active, clearing screen before restart"; /* ROM 0x6fc4ac */
 
-    PT_LOG0(3, fn, 0x6eeu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x6e9u, 0x6eeu), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x6f1u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x6ecu, 0x6f1u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -445,12 +445,12 @@ uint32_t pt_cmd_22_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
         const uint8_t *started = display_startup_state_get_44347a();
         if (started != NULL && *started == 1u) {
-            PT_LOG0(3, fn, 0x701u, active, active_c);
+            PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x6fcu, 0x701u), active, active_c);
             (void)audio_uart_slave_display_stop(PT_DISPLAY_APP, NULL, 0u);
         }
         rsp[idx++] = PT_STATUS_OK;
     } else {
-        PT_DENIED(fn, 0x708u);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0x703u, 0x708u));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;
@@ -464,9 +464,9 @@ uint32_t pt_cmd_26_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char join[] = "join in power_on_lux"; /* ROM 0x77ad8c */
     static const char join_c[] = "[pt_protocol_procsr]join in power_on_lux"; /* ROM 0x742180 */
 
-    PT_LOG0(3, fn, 0x73eu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x739u, 0x73eu), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x741u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x73cu, 0x741u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -474,7 +474,7 @@ uint32_t pt_cmd_26_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
         rsp[idx++] = PT_STATUS_OK;
     } else {
-        PT_DENIED(fn, 0x754u);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0x74fu, 0x754u));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;
@@ -488,9 +488,9 @@ uint32_t pt_cmd_29_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char join[] = "join in power_off_lux"; /* ROM 0x77ada4 */
     static const char join_c[] = "[pt_protocol_procsr]join in power_off_lux"; /* ROM 0x7421ac */
 
-    PT_LOG0(3, fn, 0x75eu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x759u, 0x75eu), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x761u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x75cu, 0x761u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -499,7 +499,7 @@ uint32_t pt_cmd_29_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         rsp[idx++] = PT_STATUS_OK;
         pt_sensor_rail_power_off_58f950();
     } else {
-        PT_DENIED(fn, 0x773u);
+        PT_DENIED(fn, G2_FW_SINCE(2, 2, 7, 14, 0x76eu, 0x773u));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;
@@ -519,18 +519,18 @@ uint32_t pt_cmd_30_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char key_c[] = "[pt_protocol_procsr]key data: %u, %u, %u, %u, %u"; /* ROM 0x72c618 */
     uint16_t val[5];
 
-    PT_LOG0(3, fn, 0x77du, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x778u, 0x77du), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x780u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x77bu, 0x780u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x42u, 3u);
     rsp[idx++] = wear_detect_sensor_state_get_502dae();
-    PT_LOGN(3, 1, fn, 0x78cu, wear, wear_c, wear_detect_sensor_state_get_502dae());
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x787u, 0x78cu), wear, wear_c, wear_detect_sensor_state_get_502dae());
     (void)aeabi_memset_43c0e4(val, sizeof val, 0);
     (void)DRV_TouchReadSensorDiff_55b6a8(val);
-    PT_LOGN(3, 5, fn, 0x790u, key, key_c, val[0], val[1], val[2], val[3], val[4]);
+    PT_LOGN(3, 5, fn, G2_FW_SINCE(2, 2, 7, 14, 0x78bu, 0x790u), key, key_c, val[0], val[1], val[2], val[3], val[4]);
     rsp[idx++] = (uint8_t)val[4];
     rsp[idx++] = (uint8_t)(val[4] >> 8);
     *rsp_len = idx;
@@ -574,7 +574,7 @@ uint32_t pt_cmd_25_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char fn[] = "get_board_sn_info"; /* ROM 0x782bb4 */
 
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x7c8u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x7c3u, 0x7c8u));
         return 0xffffffffu; /* -1 */
     }
     const char *bsn = (const char *)display_driver_brightness_ratio_cell_4af73a(G2_NVDB_SYSDT_BSN);
@@ -597,9 +597,9 @@ uint32_t pt_cmd_05_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char join[] = "join in get_mac_info"; /* ROM 0x77add4 */
     static const char join_c[] = "[pt_protocol_procsr]join in get_mac_info"; /* ROM 0x742204 */
 
-    PT_LOG0(3, fn, 0x7deu, join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x7d9u, 0x7deu), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x7e1u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x7dcu, 0x7e1u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -616,7 +616,7 @@ uint32_t pt_cmd_06_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char fn[] = "case_lid_open"; /* ROM 0x7884f0 */
 
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x7f6u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x7f1u, 0x7f6u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -633,7 +633,7 @@ uint32_t pt_cmd_07_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char fn[] = "case_lid_close"; /* ROM 0x788500 */
 
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x80cu);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x807u, 0x80cu));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -650,7 +650,7 @@ uint32_t pt_cmd_08_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char fn[] = "set_restart_mode"; /* ROM 0x782bc8 */
 
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, 0x822u);
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 2, 7, 14, 0x81du, 0x822u));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;

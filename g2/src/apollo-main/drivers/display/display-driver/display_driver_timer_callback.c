@@ -1,5 +1,6 @@
 /* Apollo display-driver timer callback 0x473b54..0x473bc3. Candidate. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 struct display_driver_manager {
     void (*thread_init)(void);
     void (*queue_init)(void);
@@ -26,7 +27,7 @@ void display_driver_timer_callback_473b54(void *argument) {
     if(audio_cmsis_queue_put(audio_display_driver_manager.queue,message,0u,1000u)==0)
         return;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(2u,module,path,function,0xb5u,text);
+        audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 0xb6u, 0xb5u),text);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x08000000u,compact,compact);
 }

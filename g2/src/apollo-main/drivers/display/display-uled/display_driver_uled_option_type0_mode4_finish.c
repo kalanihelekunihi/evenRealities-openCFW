@@ -1,5 +1,6 @@
 /* Apollo S200 type-0 LDO mode-4 finish wrapper at 0x5125a8. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 /* Sim-test fix (2026-10-26): stock literal 0x20070f78 is the npmx_instance
  * that npmx_main_driver.c defines as g2_npmx_instance; our link places it
@@ -20,7 +21,7 @@ void display_driver_uled_type0_mode4_finish_5125a8(void) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"npmx_driver" /* stock 0x78b618 */,
                 "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\npmx_driver_transplant\\src\\npmx_main_driver.c" /* stock 0x6e103c */,
-                "disable_lsdw2_voltage" /* stock 0x779c04 */,0x41eu,
+                "disable_lsdw2_voltage" /* stock 0x779c04 */,G2_FW_SINCE(2, 2, 7, 14, 0x549u, 0x41eu),
                 "p_ldsw2 is null!\n" /* stock 0x7814f8 */);
         if ((g2_flashdb_candidate_flags() & 1u) ||
             (g2_flashdb_candidate_flags() & 4u))

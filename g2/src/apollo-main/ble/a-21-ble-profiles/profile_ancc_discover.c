@@ -8,6 +8,7 @@
  * 0x787fc0, little-endian) with the five-entry characteristic list in RAM
  * 0x200030bc. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint8_t audio_ble_ancc_cache[]; /* RAM 0x2006ddd4, current ANCS notification */
 extern const uint8_t g2_ancs_service_uuid[16]; /* ROM 0x787fc0 */
@@ -36,7 +37,7 @@ uint8_t APP_BleAnccSvcDiscover(uint8_t conn_id, uint16_t *handles)
     if (role != 1u)
         return 0u;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module_tag, source_file, discover_fn, 0x34fu, discover_text,
+        audio_log_extended(3u, module_tag, source_file, discover_fn, G2_FW_SINCE(2, 2, 7, 14, 0x3beu, 0x34fu), discover_text,
                            conn_id, role);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c800000u, discover_short, discover_short, conn_id, role);

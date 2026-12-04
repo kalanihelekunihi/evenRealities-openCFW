@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* Stock codec.host wrapper contracts, with driver and log providers explicit. */
 extern uint32_t audio_log_flags(void);
@@ -36,7 +37,7 @@ static int32_t dmic_control(uint32_t enable, uint32_t failure_line,
 
 /* Stock 0x57D6B4 (SVC_CodecDMICOpen) */
 int32_t audio_dsp_enable(void) {
-    return dmic_control(1, 811, 814, "SVC_CodecDMICOpen",
+    return dmic_control(1, G2_FW_SINCE(2, 2, 7, 14, 850u, 811), 814, "SVC_CodecDMICOpen",
                         "DMICOpen failed: %d, rsp=0x%04X", "DMICOpen success",
                         "[codec.host]DMICOpen failed: %d, rsp=0x%04X",
                         "[codec.host]DMICOpen success");
@@ -44,7 +45,7 @@ int32_t audio_dsp_enable(void) {
 
 /* Stock 0x57D794 (SVC_CodecDMICClose) */
 int32_t audio_dsp_disable(void) {
-    return dmic_control(0, 823, 826, "SVC_CodecDMICClose",
+    return dmic_control(0, G2_FW_SINCE(2, 2, 7, 14, 862u, 823), 826, "SVC_CodecDMICClose",
                         "DMICClose failed: %d, rsp=0x%04X", "DMICClose success",
                         "[codec.host]DMICClose failed: %d, rsp=0x%04X",
                         "[codec.host]DMICClose success");
@@ -57,7 +58,7 @@ int32_t audio_dsp_gate(uint32_t enable) {
     int32_t status = audio_i2s_output_request(selected, &response, 200);
     if (status != 0 || response != 1) {
         if (audio_log_flags() & 2)
-            audio_log_extended(1, module, file, "SVC_I2SOutputCtrl", 856,
+            audio_log_extended(1, module, file, "SVC_I2SOutputCtrl", G2_FW_SINCE(2, 2, 7, 14, 895u, 856),
                                "I2SOutputCtrl failed: %d, rsp=0x%02X",
                                status, (uint32_t)response);
         if ((audio_log_flags() & 1) || (audio_log_flags() & 4))
@@ -69,7 +70,7 @@ int32_t audio_dsp_gate(uint32_t enable) {
     }
     const char *state = selected ? "ON" : "OFF";
     if (audio_log_flags() & 2)
-        audio_log_extended(3, module, file, "SVC_I2SOutputCtrl", 859,
+        audio_log_extended(3, module, file, "SVC_I2SOutputCtrl", G2_FW_SINCE(2, 2, 7, 14, 898u, 859),
                            "I2SOutputCtrl success: %s", state);
     if ((audio_log_flags() & 1) || (audio_log_flags() & 4))
         audio_log_simple(0x0c400000, "[codec.host]I2SOutputCtrl success: %s",

@@ -1,5 +1,6 @@
 /* Apollo display-driver timer initializer 0x473ad0..0x473b33. Candidate. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 struct display_driver_timer_attributes {
     const char *name;
     uint32_t flags;
@@ -27,7 +28,7 @@ void display_driver_init_473ad0(void) {
                                                       1u,0,&timer_attrs);
     if(display_driver_timer_handle!=0) return;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(1u,module,path,function,0x9fu,text);
+        audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 0xa0u, 0x9fu),text);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         compressed_log_output(0x04000000u,compact,compact);
 }

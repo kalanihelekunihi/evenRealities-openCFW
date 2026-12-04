@@ -1,5 +1,6 @@
 /* Stock Apollo APP_PbRxNotificationFrameDataProcess 0x4d6ba8. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 struct pb_stream_4d6ba8 {
     void *callback;
@@ -36,14 +37,14 @@ uint32_t audio_message_notify_frame_process_4d6ba8(const void *data,
                                                      uint32_t raw_length) {
     uint32_t length = (uint16_t)raw_length;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0x2cu,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x47u, 0x2cu),
                            "len=%d:", length);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10400000u, "[pb.notif]len=%d:",
                                     "[pb.notif]len=%d:", length);
     if (data == 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x2eu,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x49u, 0x2eu),
                                "pData is NULL");
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u,
@@ -60,7 +61,7 @@ uint32_t audio_message_notify_frame_process_4d6ba8(const void *data,
                 audio_ble_ancc_not_whitelisted_pb_descriptor, decoded) == 0u) {
         const char *error = stream.errmsg ? stream.errmsg : none;
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x37u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x52u, 0x37u),
                                "Decoding failed: %s", error);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04400000u,
@@ -72,7 +73,7 @@ uint32_t audio_message_notify_frame_process_4d6ba8(const void *data,
     uint32_t id = decoded[1];
     const void *body = decoded + 4u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0x3bu,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x56u, 0x3bu),
                            "command_id: %d", command);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10400000u,

@@ -6,6 +6,7 @@
  * target is forced to 15% (index 0, nominal 15). Any filtered reading of 11
  * or more leaves the mode and recomputes the target from the curve. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include "g2_als.h"
 #include "als_log.h"
 
@@ -24,14 +25,14 @@ void als_function_11(uint32_t lux)
 {
     if (lux >= EXTREME_DARK_LUX_LIMIT) {
         if (g2_als_extreme_dark_active == 1u)
-            ALS_LOG(3u, function, 0xc9u, 0x0c400000u, exit_format, exit_short, lux);
+            ALS_LOG(3u, function, G2_FW_SINCE(2, 2, 7, 14, 0xdbu, 0xc9u), 0x0c400000u, exit_format, exit_short, lux);
         g2_als_extreme_dark_active = 0u;
         audio_als_apply_previous(lux);
         return;
     }
     if (g2_als_extreme_dark_active == 0u && als_function_07()) {
         g2_als_extreme_dark_active = 1u;
-        ALS_LOG(3u, function, 0xd2u, 0x0c400000u, enter_format, enter_short,
+        ALS_LOG(3u, function, G2_FW_SINCE(2, 2, 7, 14, 0xe4u, 0xd2u), 0x0c400000u, enter_format, enter_short,
                 EXTREME_DARK_PERCENT);
     }
     if (g2_als_extreme_dark_active == 1u) {

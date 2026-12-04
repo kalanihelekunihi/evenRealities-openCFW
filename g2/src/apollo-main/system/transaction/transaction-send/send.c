@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 /* gx8002_send_and_wait_response, native 0x57c512..0x57c60f.
  * Protocol packet construction and transport are real explicit lowers. */
@@ -60,7 +61,7 @@ int32_t audio_send_transaction(uint32_t code, uint32_t family,
     const uint16_t cmd = (uint16_t)((uint16_t)bytes[4] |
                                      ((uint16_t)bytes[5] << 8));
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, file, function, 344u,
+        audio_log_extended(4u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 346u, 344u),
                            response_format, cmd, bytes[5], bytes[4],
                            bytes[6], bytes[7]);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))

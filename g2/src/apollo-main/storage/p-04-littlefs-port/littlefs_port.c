@@ -10,6 +10,7 @@
  * plain printf-style transport (0x4733ee) and return LFS_ERR_IO. The prog,
  * erase and sync callbacks are not rows of g2/symbols/apollo_main.tsv. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 enum {
@@ -208,18 +209,18 @@ int check_and_create_directories_475fe8(void)
         if (err == LFS_ERR_NOENT) {
             err = audio_file_lfs_mkdir_4cfc5c(audio_file_lfs_context, directories[i]);
             if (err == 0) {
-                FS_LOG(4u, 0x10400000u, check_fn, 0x51u, created, created_short, directories[i]);
+                FS_LOG(4u, 0x10400000u, check_fn, G2_FW_SINCE(2, 2, 7, 14, 0x54u, 0x51u), created, created_short, directories[i]);
             } else if (err == LFS_ERR_EXIST) {
-                FS_LOG(4u, 0x10400000u, check_fn, 0x53u, already, already_short, directories[i]);
+                FS_LOG(4u, 0x10400000u, check_fn, G2_FW_SINCE(2, 2, 7, 14, 0x56u, 0x53u), already, already_short, directories[i]);
             } else {
-                FS_LOG(2u, 0x08800000u, check_fn, 0x55u, create_failed, create_failed_short,
+                FS_LOG(2u, 0x08800000u, check_fn, G2_FW_SINCE(2, 2, 7, 14, 0x58u, 0x55u), create_failed, create_failed_short,
                        directories[i], err);
             }
         } else if (err == 0) {
             (void)audio_file_lfs_dir_close_4cfcf8(audio_file_lfs_context, &dir);
-            FS_LOG(4u, 0x10400000u, check_fn, 0x5au, exists, exists_short, directories[i]);
+            FS_LOG(4u, 0x10400000u, check_fn, G2_FW_SINCE(2, 2, 7, 14, 0x5du, 0x5au), exists, exists_short, directories[i]);
         } else {
-            FS_LOG(2u, 0x08800000u, check_fn, 0x5cu, check_failed, check_failed_short,
+            FS_LOG(2u, 0x08800000u, check_fn, G2_FW_SINCE(2, 2, 7, 14, 0x5fu, 0x5cu), check_failed, check_failed_short,
                    directories[i], err);
             return -1;
         }
@@ -233,11 +234,11 @@ int littlefs_format_4761d2(void)
     (void)lfs_format_4cfa58(audio_file_lfs_context, &g2_littlefs_config);
     int32_t err = lfs_mount_4cfa62(audio_file_lfs_context, &g2_littlefs_config);
     if (err != 0) {
-        FS_LOG(2u, 0x08400000u, format_fn, 0x6bu, mount_failed, mount_failed_short, err);
+        FS_LOG(2u, 0x08400000u, format_fn, G2_FW_SINCE(2, 2, 7, 14, 0x6eu, 0x6bu), mount_failed, mount_failed_short, err);
         return LITTLEFS_RESULT_FAILED;
     }
     if (check_and_create_directories_475fe8() != 0) {
-        FS_LOG(2u, 0x08000000u, format_fn, 0x6fu, dirs_failed, dirs_failed_short);
+        FS_LOG(2u, 0x08000000u, format_fn, G2_FW_SINCE(2, 2, 7, 14, 0x72u, 0x6fu), dirs_failed, dirs_failed_short);
         return LITTLEFS_RESULT_FAILED;
     }
     return 0;

@@ -1,5 +1,6 @@
 /* Native AppLoadResList-like body 0x479418; ten 200-byte product rows. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_privacy_rows[10u*200u]; /* live/product RAM 0x20067a30; loader ownership unresolved */
 extern uint32_t audio_log_level(void); /* selected stock policy 0x43d0ce */
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -27,7 +28,7 @@ void audio_ble_subsystem_child_479418(void) {
             valid=(uint8_t)(valid+1u);
     }
     if((audio_log_level()&2u)!=0u)
-        audio_log_extended(4u,module,source,function,0x115u,total_message,valid);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x137u, 0x115u),total_message,valid);
     uint32_t policy=audio_log_level();
     if((policy&1u)!=0u || (audio_log_level()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,total_short,total_short,valid);
@@ -44,7 +45,7 @@ void audio_ble_subsystem_child_479418(void) {
     if(added!=0u) {
         DmPrivSetAddrResEnable(1u);
         if((audio_log_level()&2u)!=0u)
-            audio_log_extended(4u,module,source,function,0x130u,enable_message);
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x152u, 0x130u),enable_message);
         policy=audio_log_level();
         if((policy&1u)!=0u || (audio_log_level()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,enable_short,enable_short);

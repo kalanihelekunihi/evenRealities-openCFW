@@ -1,5 +1,6 @@
 /* Native APP_ConnectParamESSSetFastMode 0x478160. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern volatile uint8_t audio_ble_fast_mode_throttle_enabled; /* RAM 0x20074f90 */
 extern uint32_t audio_ble_fast_mode_last_reject_tick; /* RAM 0x20074340 */
 extern void audio_ble_connect_param_request(uint8_t); /* native callback ROM 0x47761d */
@@ -20,7 +21,7 @@ void audio_ble_set_fast_mode(void) {
         uint32_t elapsed=g2_flashdb_candidate_tick()-audio_ble_fast_mode_last_reject_tick;
         if(elapsed<30000u) {
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(4u,module,path,function,488u,message,elapsed,30000u-elapsed);
+                audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 506u, 488u),message,elapsed,30000u-elapsed);
             if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x10800000u,short_message,short_message,elapsed,30000u-elapsed);
             return;

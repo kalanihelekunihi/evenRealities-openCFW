@@ -17,6 +17,7 @@
  *    connection control block lookup also tests hdr.param against 0x20/0x79.
  * Other app_slave.c functions live in ble/ble-app and ble/u-02-cordio-variants. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 /* Cordio DM event ids as compared by the stock code. */
@@ -169,7 +170,7 @@ void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
 
     if (slave[APP_SLAVE_IN_PROGRESS] == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, s_module, s_path, s_resolved, 0x270u, s_not_in_progress);
+            audio_log_extended(2u, s_module, s_path, s_resolved, G2_FW_SINCE(2, 2, 7, 14, 0x29bu, 0x270u), s_not_in_progress);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, s_not_in_progress_short, s_not_in_progress_short);
         return;

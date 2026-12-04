@@ -1,5 +1,6 @@
 /* Apollo S200 JBD4010 configure command sequence at 0x5927ca. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -36,7 +37,7 @@ uint32_t display_driver_uled_type0_step_5927ca(void) {
     if ((g2_flashdb_candidate_flags()&2u)!=0u)
         g2_flashdb_candidate_log(3u,"driver.jbd4010" /* stock 0x785c90 */,
             "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
-            "am_devices_mspi_jbd4010_configure" /* stock 0x753c78 */,0x114u,
+            "am_devices_mspi_jbd4010_configure" /* stock 0x753c78 */,G2_FW_SINCE(2, 2, 7, 14, 0x115u, 0x114u),
             "canvas_x = %d, canvas_y = %d" /* stock 0x75f7f0 */,12u,10u);
     if ((g2_flashdb_candidate_flags()&1u)!=0u ||
         (g2_flashdb_candidate_flags()&4u)!=0u)

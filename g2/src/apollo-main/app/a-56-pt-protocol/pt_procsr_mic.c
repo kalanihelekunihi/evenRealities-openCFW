@@ -12,6 +12,7 @@
  * service_audio_current_recording_path into a heap cache (max 300 KB) and
  * returns it in 210-byte chunks (0x1B); payload[4] == 1 re-sends the previous chunk. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 
@@ -135,27 +136,27 @@ uint32_t pt_cmd_18_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char invalid_c[] = "[pt_protocol_procsr]%s para is invalid\n"; /* ROM 0x74d3cc */
 
     PT_CACHE_RESET();
-    PT_LOGN(3, 1, fn, 0x54fu, join, join_c, payload[4]);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x54au, 0x54fu), join, join_c, payload[4]);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 6u)) {
-        PT_LOGN(1, 1, fn, 0x552u, para_null, para_null_c, fn);
+        PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x54du, 0x552u), para_null, para_null_c, fn);
         return 0xffffffffu; /* -1 */
     }
     uint8_t mic = payload[4];
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x19u, 2u);
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
-        PT_LOG0(3, fn, 0x561u, begin, begin_c);
+        PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x55cu, 0x561u), begin, begin_c);
         if (mic == PT_MIC_CODEC) {
             (void)production_codec_mic_func_init(payload[5]);
         } else if (mic == PT_MIC_PDM) {
             (void)production_pdm_mic_func_init();
         } else if (mic == PT_MIC_GPIO) {
             (void)g2_codec_pin_write(PT_MIC_GPIO_PIN, 1u);
-            PT_LOGN(3, 1, fn, 0x56eu, high, high_c, PT_MIC_GPIO_PIN);
+            PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x569u, 0x56eu), high, high_c, PT_MIC_GPIO_PIN);
         } else if (mic == PT_MIC_PEER) {
             PT_MIC_PEER_FORWARD(peer_start);
         } else {
-            PT_LOGN(1, 1, fn, 0x57du, invalid, invalid_c, fn);
+            PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x578u, 0x57du), invalid, invalid_c, fn);
             rsp[idx++] = PT_STATUS_INVALID;
             rsp[idx++] = mic;
             *rsp_len = idx;
@@ -163,7 +164,7 @@ uint32_t pt_cmd_18_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         }
         rsp[idx++] = PT_STATUS_OK;
     } else {
-        PT_LOG0(1, fn, 0x588u, denied, denied_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x583u, 0x588u), denied, denied_c);
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     rsp[idx++] = mic;
@@ -183,27 +184,27 @@ uint32_t pt_cmd_19_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char low_c[] = "[pt_protocol_procsr]GPIO%d set to LOW"; /* ROM 0x74d41c */
 
     PT_CACHE_RESET();
-    PT_LOGN(3, 1, fn, 0x59fu, join, join_c, payload[4]);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x59au, 0x59fu), join, join_c, payload[4]);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 5u)) {
-        PT_LOGN(1, 1, fn, 0x5a2u, para_null, para_null_c, fn);
+        PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x59du, 0x5a2u), para_null, para_null_c, fn);
         return 0xffffffffu; /* -1 */
     }
     uint8_t mic = payload[4];
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x1au, 2u);
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
-        PT_LOG0(3, fn, 0x5b2u, done, done_c);
+        PT_LOG0(3, fn, G2_FW_SINCE(2, 2, 7, 14, 0x5adu, 0x5b2u), done, done_c);
         if (mic == PT_MIC_CODEC) {
             (void)production_codec_mic_func_deinit();
         } else if (mic == PT_MIC_PDM) {
             (void)production_pdm_mic_func_deinit();
         } else if (mic == PT_MIC_GPIO) {
             (void)g2_codec_pin_write(PT_MIC_GPIO_PIN, 0u);
-            PT_LOGN(3, 1, fn, 0x5bfu, low, low_c, PT_MIC_GPIO_PIN);
+            PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x5bau, 0x5bfu), low, low_c, PT_MIC_GPIO_PIN);
         } else if (mic == PT_MIC_PEER) {
             PT_MIC_PEER_FORWARD(peer_stop);
         } else {
-            PT_LOGN(1, 1, fn, 0x5ceu, para_null, para_null_c, fn);
+            PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x5c9u, 0x5ceu), para_null, para_null_c, fn);
             rsp[idx++] = PT_STATUS_INVALID;
             rsp[idx++] = mic;
             *rsp_len = idx;
@@ -211,7 +212,7 @@ uint32_t pt_cmd_19_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         }
         rsp[idx++] = PT_STATUS_OK;
     } else {
-        PT_LOG0(1, fn, 0x5d9u, denied, denied_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x5d4u, 0x5d9u), denied, denied_c);
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     rsp[idx++] = payload[4];
@@ -261,16 +262,16 @@ uint32_t pt_cmd_1A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     char path[PT_CACHE_PATH_SIZE];
     uint8_t chunk[PT_CHUNK_SIZE];
 
-    PT_LOGN(3, 1, fn, 0x5e6u, join, join_c, payload[5]);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x5e1u, 0x5e6u), join, join_c, payload[5]);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 6u)) {
-        PT_LOGN(1, 1, fn, 0x5e9u, para_null, para_null_c, fn);
+        PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x5e4u, 0x5e9u), para_null, para_null_c, fn);
         return 0xffffffffu; /* -1 */
     }
     (void)aeabi_memset_43c0e4(chunk, PT_CHUNK_SIZE, 0);
     uint32_t sum = 0;
     uint8_t mic = payload[5];
     if (productModeGet() != PT_PRODUCT_TEST_MODE) {
-        PT_LOG0(1, fn, 0x5f4u, not_prod, not_prod_c);
+        PT_LOG0(1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x5efu, 0x5f4u), not_prod, not_prod_c);
         rsp[0] = 0x1bu;
         rsp[1] = 1u;
         rsp[2] = 3u;
@@ -285,7 +286,7 @@ uint32_t pt_cmd_1A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     rsp[2] = 3u;
     rsp[3] = 0xd8u;
     rsp[4] = mic;
-    PT_LOGN(3, 1, fn, 0x605u, mic_index, mic_index_c, mic);
+    PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x600u, 0x605u), mic_index, mic_index_c, mic);
     (void)aeabi_memset_43c0e4(path, PT_CACHE_PATH_SIZE, 0);
     service_audio_current_recording_path(mic, path, PT_CACHE_PATH_SIZE);
 
@@ -299,33 +300,33 @@ uint32_t pt_cmd_1A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         g2_pt_audio_cache_size_200748d4 = 0u;
         void *file = file_open(path, read_mode);
         if (file == NULL) {
-            PT_LOGN(1, 1, fn, 0x61fu, open_fail, open_fail_c, path);
+            PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x61au, 0x61fu), open_fail, open_fail_c, path);
             goto fail;
         }
         int32_t size = get_file_size_by_fp_56f23a(file);
-        PT_LOGN(3, 2, fn, 0x62du, size_msg, size_msg_c, path, size);
+        PT_LOGN(3, 2, fn, G2_FW_SINCE(2, 2, 7, 14, 0x628u, 0x62du), size_msg, size_msg_c, path, size);
         if (size < 1) {
-            PT_LOGN(1, 2, fn, 0x630u, bad_size, bad_size_c, size, path);
+            PT_LOGN(1, 2, fn, G2_FW_SINCE(2, 2, 7, 14, 0x62bu, 0x630u), bad_size, bad_size_c, size, path);
             (void)file_close(file);
             goto fail;
         }
         if (size >= PT_CACHE_LIMIT + 1) {
-            PT_LOGN(1, 1, fn, 0x63fu, too_big, too_big_c, size);
+            PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x63au, 0x63fu), too_big, too_big_c, size);
             (void)file_close(file);
             goto fail;
         }
-        PT_LOGN(3, 1, fn, 0x64eu, alloc_msg, alloc_msg_c, (uint32_t)size);
+        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x649u, 0x64eu), alloc_msg, alloc_msg_c, (uint32_t)size);
         g2_pt_audio_file_cache_200748d0 = file_heap_allocate((uint32_t)size);
         if (g2_pt_audio_file_cache_200748d0 == NULL) {
-            PT_LOGN(1, 1, fn, 0x652u, alloc_fail, alloc_fail_c, size);
+            PT_LOGN(1, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x64du, 0x652u), alloc_fail, alloc_fail_c, size);
             (void)file_close(file);
             goto fail;
         }
         uint32_t got = file_read(g2_pt_audio_file_cache_200748d0, 1u, (uint32_t)size, file);
-        PT_LOGN(3, 1, fn, 0x661u, fread_msg, fread_msg_c, got);
+        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 2, 7, 14, 0x65cu, 0x661u), fread_msg, fread_msg_c, got);
         (void)file_close(file);
         if (got != (uint32_t)size) {
-            PT_LOGN(1, 2, fn, 0x665u, short_read, short_read_c, size, got);
+            PT_LOGN(1, 2, fn, G2_FW_SINCE(2, 2, 7, 14, 0x660u, 0x665u), short_read, short_read_c, size, got);
             file_heap_free(g2_pt_audio_file_cache_200748d0);
             g2_pt_audio_file_cache_200748d0 = NULL;
             goto fail;

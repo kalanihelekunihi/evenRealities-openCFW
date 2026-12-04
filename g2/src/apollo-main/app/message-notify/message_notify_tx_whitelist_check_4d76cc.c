@@ -1,5 +1,6 @@
 /* Stock Apollo APP_PbTxEncodeNotifWhitelistChk 0x4d76cc and CRC cache 0x4d6a20. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 struct audio_message_notify_ostream_4d76cc {
     void *callback;
@@ -77,7 +78,7 @@ uint32_t audio_message_notify_tx_whitelist_check_4d76cc(uint32_t id,
         fault.detail = (fault.detail & 0xffff0000u) | 1u;
         audio_ring_pb_assert_509b48(&fault);
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x13au,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x176u, 0x13au),
                                null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, null_compact,
@@ -102,7 +103,7 @@ uint32_t audio_message_notify_tx_whitelist_check_4d76cc(uint32_t id,
         state[8] = 1u;
         state[9] = 7u;
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 0x149u,
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x185u, 0x149u),
                                cache_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x08000000u, cache_compact,
@@ -115,7 +116,7 @@ uint32_t audio_message_notify_tx_whitelist_check_4d76cc(uint32_t id,
         state[8] = app_crc == cached_crc ? 2u : 3u;
         state[9] = 0u;
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, 0x14fu,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x18bu, 0x14fu),
                                crc_message, app_crc, cached_crc, state[8]);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x0cc00000u, crc_compact, crc_compact,
@@ -125,7 +126,7 @@ uint32_t audio_message_notify_tx_whitelist_check_4d76cc(uint32_t id,
         &stream, audio_ble_ancc_not_whitelisted_pb_descriptor, state);
     uint32_t written = (uint16_t)stream.bytes_written;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0x154u,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x190u, 0x154u),
                            length_message, written);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10400000u, length_compact,
@@ -133,7 +134,7 @@ uint32_t audio_message_notify_tx_whitelist_check_4d76cc(uint32_t id,
     if (encoded == 0u) {
         const char *error = stream.errmsg ? stream.errmsg : none;
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x156u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x192u, 0x156u),
                                fail_message, error);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04400000u, fail_compact,

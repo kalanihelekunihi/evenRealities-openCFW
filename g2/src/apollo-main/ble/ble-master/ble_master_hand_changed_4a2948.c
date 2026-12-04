@@ -1,5 +1,6 @@
 /* Stock APP_MasterOnDominantHandChangedEx, 0x4a2948..0x4a2c6a. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_uart_ring_active(void);
 extern uint32_t audio_ble_peer_ring_status_47d8f0(void);
@@ -82,7 +83,7 @@ void audio_ble_master_hand_changed_4a2948(uint32_t desired,
     if ((audio_log_flags() & 2u) != 0u) {
         const uint32_t peer = audio_ble_peer_ring_status_47d8f0();
         const char *state = audio_ble_ring_link_state_name(audio_ble_ring_link_state);
-        audio_log_extended(3u, module, path, function, 0x574u,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x619u, 0x574u),
                            status_message, (uint8_t)desired, owner, state, peer, delay);
     }
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u) {
@@ -96,11 +97,11 @@ void audio_ble_master_hand_changed_4a2948(uint32_t desired,
         (void)audio_queue_copy_bytes(address,
                                      audio_setting_unit_record_get_466010() + 12u, 6u);
         if (audio_ring_address_is_unset_4a26e8(address) != 0u) {
-            log0(2u, 0x579u, no_mac, 0x08000000u, no_mac_short);
+            log0(2u, G2_FW_SINCE(2, 2, 7, 14, 0x61eu, 0x579u), no_mac, 0x08000000u, no_mac_short);
             return;
         }
         if (audio_ble_master_link_matches_target(address) != 0u) {
-            log0(3u, 0x57eu, already, 0x0c000000u, already_short);
+            log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x623u, 0x57eu), already, 0x0c000000u, already_short);
             audio_ble_master_clear_failure_notify();
             audio_ble_ring_policy_notify_success_49f646();
             return;
@@ -119,7 +120,7 @@ void audio_ble_master_hand_changed_4a2948(uint32_t desired,
         }
         audio_ble_master_schedule_connect(delay, (uint8_t)silent);
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, function, 0x596u, start,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x63bu, 0x596u), start,
                                (uint8_t)silent == 0u ? "" : silent_suffix);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x0c400000u, start_short, start_short,
@@ -134,14 +135,14 @@ void audio_ble_master_hand_changed_4a2948(uint32_t desired,
     audio_ble_master_reset_scene_pending_4a2658();
     audio_ble_ring_policy_cancel_connect_timeout_49f5f8();
     if (audio_ble_ring_link_state == 1u && audio_ble_master_open_connection != 0u) {
-        log1(3u, 0x5a4u, cancel, 0x0c400000u, cancel_short,
+        log1(3u, G2_FW_SINCE(2, 2, 7, 14, 0x649u, 0x5a4u), cancel, 0x0c400000u, cancel_short,
              audio_ble_master_open_connection);
         audio_ble_master_disconnect_delayed(audio_ble_master_open_connection);
     } else if (audio_ble_master_context == 0 ||
                audio_ble_master_context[0x55u] == 0u) {
         audio_ble_set_ring_link_state(0u, idle_reason);
     } else {
-        log0(3u, 0x5a7u, disconnect, 0x0c000000u, disconnect_short);
+        log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x64cu, 0x5a7u), disconnect, 0x0c000000u, disconnect_short);
         audio_ble_set_ring_link_state(4u, disconnect_reason);
         audio_event_loop_push_delayed(audio_ble_master_connect_event, 0x102u, 0u);
     }

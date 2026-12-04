@@ -1,5 +1,6 @@
 /* Native DRV_IMUAccelConfig, 0x4a52a2..0x4a5308. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 uint32_t audio_hub_imu_report_interval_cell = 1000u; /* stock RAM 0x20000e60 (.data) = 1000, power-on default report interval (ms) */
 extern uint32_t audio_log_flags(void);
@@ -19,7 +20,7 @@ uint32_t audio_hub_imu_accel_config_4a52a2(uint32_t interval)
         return UINT32_MAX;
     audio_hub_imu_report_interval_cell = interval;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, function, 0x489u,
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 7, 14, 0x4a7u, 0x489u),
                            format, interval);
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)

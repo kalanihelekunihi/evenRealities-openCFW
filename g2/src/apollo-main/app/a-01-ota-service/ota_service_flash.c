@@ -12,6 +12,7 @@
  * MRAM backend 0x2000038c, external-flash backend 0x20003028. Every programmed
  * page is read back in 4 KiB chunks and compared (_verifyFlashContent). */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 
@@ -283,15 +284,15 @@ uint8_t _evenOtaSetFwAddr(void)
 
     if (g2_ota_session.storage_type == OTA_STORAGE_MRAM) {
         if (OTA_MRAM_AREA_SIZE < g2_ota_session.fw_length) {
-            OTA_LOG(ELOG_E, fn_set_fw_addr, 0x243u, s_no_space, CLOG_E2, c_no_space,
+            OTA_LOG(ELOG_E, fn_set_fw_addr, G2_FW_SINCE(2, 2, 7, 14, 0x285u, 0x243u), s_no_space, CLOG_E2, c_no_space,
                     OTA_MRAM_AREA_SIZE, g2_ota_session.fw_length);
             return 0u;
         }
         if (g2_ota_session.fw_length >= OTA_MAX_IMAGE_SIZE + 1u) {
-            OTA_LOG(ELOG_E, fn_set_fw_addr, 0x24au, s_overlap, CLOG_E0, c_overlap);
-            OTA_LOG(ELOG_E, fn_set_fw_addr, 0x24cu, s_max_size, CLOG_E2, c_max_size,
+            OTA_LOG(ELOG_E, fn_set_fw_addr, G2_FW_SINCE(2, 2, 7, 14, 0x28cu, 0x24au), s_overlap, CLOG_E0, c_overlap);
+            OTA_LOG(ELOG_E, fn_set_fw_addr, G2_FW_SINCE(2, 2, 7, 14, 0x28eu, 0x24cu), s_max_size, CLOG_E2, c_max_size,
                     OTA_MAX_IMAGE_SIZE, g2_ota_session.fw_length);
-            OTA_LOG(ELOG_E, fn_set_fw_addr, 0x24du, s_reconfigure, CLOG_E0, c_reconfigure);
+            OTA_LOG(ELOG_E, fn_set_fw_addr, G2_FW_SINCE(2, 2, 7, 14, 0x28fu, 0x24du), s_reconfigure, CLOG_E0, c_reconfigure);
             return 0u;
         }
         g2_ota_flash_ops = &g2_ota_mram_flash_ops;
@@ -341,7 +342,7 @@ int32_t _verifyFlashContent(uint32_t address, const uint8_t *expected, uint32_t 
         (void)ops->read(g2_ota_verify_buffer, address + done, chunk);
         rc = g2_lfs_memcmp(g2_ota_verify_buffer, expected + done, chunk);
         if (rc != 0) {
-            OTA_LOG(ELOG_E, fn_verify, 0x2acu, s_verify_fail, CLOG_E2, c_verify_fail, address, length);
+            OTA_LOG(ELOG_E, fn_verify, G2_FW_SINCE(2, 2, 7, 14, 0x2eeu, 0x2acu), s_verify_fail, CLOG_E2, c_verify_fail, address, length);
             break;
         }
         done += chunk;
@@ -413,7 +414,7 @@ void _evenOtaReplyToAPP(uint8_t cmd, uint8_t subcommand, uint8_t status)
     audio_uart_buffer_zero(payload, sizeof payload, 0u);
     payload[0] = subcommand;
     payload[1] = status;
-    OTA_LOG(ELOG_D, fn_reply, 0x328u, s_status, CLOG_D1, c_status, (uint32_t)status);
+    OTA_LOG(ELOG_D, fn_reply, G2_FW_SINCE(2, 2, 7, 14, 0x36au, 0x328u), s_status, CLOG_D1, c_status, (uint32_t)status);
     if (audio_ble_ota_sync_enabled == 0u)
         (void)Thread_MsgTransport3TxByBle(1u, cmd, payload, 2u);
 }
@@ -444,14 +445,14 @@ int32_t _evenOtaBootloaderWriteFile2MRAM(const char *path, uint32_t address)
     uint32_t started;
     int32_t size;
 
-    OTA_LOG(ELOG_I, fn_write_mram, 0x358u, s_mram_start, CLOG_I2, c_mram_start, path, address);
+    OTA_LOG(ELOG_I, fn_write_mram, G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x358u), s_mram_start, CLOG_I2, c_mram_start, path, address);
     started = osKernelGetTickCount();
     g2_ota_transfer.file = file_open(path, semantic_OtaSelectFlashOps(OTA_LFS_O_RDONLY));
     g2_ota_transfer.is_open = g2_ota_transfer.file != NULL ? 1u : 0u;
     size = semantic_OtaFileSize(g2_ota_transfer.file);
     if (size == 0) {
         int32_t rc = 0;
-        OTA_LOG(ELOG_E, fn_write_mram, 0x363u, s_size_zero, CLOG_E1, c_size_zero, path);
+        OTA_LOG(ELOG_E, fn_write_mram, G2_FW_SINCE(2, 2, 7, 14, 0x3a5u, 0x363u), s_size_zero, CLOG_E1, c_size_zero, path);
         if (g2_ota_transfer.file != NULL) {
             rc = file_close(g2_ota_transfer.file);
             g2_ota_transfer.file = NULL;
@@ -470,7 +471,7 @@ int32_t _evenOtaBootloaderWriteFile2MRAM(const char *path, uint32_t address)
         g2_ota_transfer.file = NULL;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(ELOG_I, ota_tag, ota_path, fn_write_mram, 0x381u, s_mram_done,
+        audio_log_extended(ELOG_I, ota_tag, ota_path, fn_write_mram, G2_FW_SINCE(2, 2, 7, 14, 0x3c3u, 0x381u), s_mram_done,
                            osKernelGetTickCount() - started);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(CLOG_I1, c_mram_done, c_mram_done, osKernelGetTickCount() - started);

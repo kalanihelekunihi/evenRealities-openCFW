@@ -1,5 +1,6 @@
 /* Apollo S200 buck-0 enable wrapper at 0x512410. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 /* Sim-test fix (2026-10-26): stock literal 0x20070f78 is the npmx_instance
  * that npmx_main_driver.c defines as g2_npmx_instance; our link places it
@@ -20,7 +21,7 @@ void display_driver_uled_buck0_enable_512410(void) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"npmx_driver" /* stock 0x78b618 */,
                 "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\npmx_driver_transplant\\src\\npmx_main_driver.c" /* stock 0x6e103c */,
-                "disable_buck1_voltage" /* stock 0x779bbc */,0x3bfu,
+                "disable_buck1_voltage" /* stock 0x779bbc */,G2_FW_SINCE(2, 2, 7, 14, 0x4eau, 0x3bfu),
                 "p_buck1 is null!\n" /* stock 0x7814bc */);
         if ((g2_flashdb_candidate_flags() & 1u) ||
             (g2_flashdb_candidate_flags() & 4u))

@@ -7,6 +7,7 @@
  * LVGL v9 callees are named after their existing g2/src externs; the LVGL v9 API
  * each one corresponds to is given in its comment. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 typedef struct {
@@ -115,7 +116,7 @@ void SilentMode_ToggleByLocalLongPress(void)
         return;
     uint8_t current = silent_mode_status_get();
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, toggle_fn, 0x8du, current_msg,
+        audio_log_extended(4u, module_tag, source_file, toggle_fn, G2_FW_SINCE(2, 2, 7, 14, 0x95u, 0x8du), current_msg,
                            current != 0u ? text_on : text_off);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, current_short, current_short,
@@ -124,7 +125,7 @@ void SilentMode_ToggleByLocalLongPress(void)
     int32_t ret = audio_sync_send_to_both_ext_464f76(SILENT_MODE_APP_ID, &target, 1u, 0u, 4u);
     if (ret != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, toggle_fn, 0x96u, send_fail_msg, ret);
+            audio_log_extended(1u, module_tag, source_file, toggle_fn, G2_FW_SINCE(2, 2, 7, 14, 0x9eu, 0x96u), send_fail_msg, ret);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04400000u, send_fail_short, send_fail_short, ret);
     }

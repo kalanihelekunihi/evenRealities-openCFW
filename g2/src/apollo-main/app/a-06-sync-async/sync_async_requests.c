@@ -14,6 +14,7 @@
  * callback sleeps for the delay (0x454b4c), forwards to the sync-interface
  * API and frees the packet. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 typedef void (*sync_async_work_fn)(uint32_t, void *, uint32_t, uint32_t);
 
@@ -76,7 +77,7 @@ void async_reflash_application_data_handler_cb_45a9e6(uint32_t application,
     (void)unused;
     if (packet == 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_reflash_cb, 233u, e_null);
+            audio_log_extended(2u, module, path, fn_reflash_cb, G2_FW_SINCE(2, 2, 7, 14, 235u, 233u), e_null);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, c_null, c_null);
         return;
@@ -85,7 +86,7 @@ void async_reflash_application_data_handler_cb_45a9e6(uint32_t application,
     uint32_t delay = read_le32(bytes);
     audio_uart_task_delay(delay);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_reflash_cb, 239u, e_delay, delay,
+        audio_log_extended(3u, module, path, fn_reflash_cb, G2_FW_SINCE(2, 2, 7, 14, 241u, 239u), e_delay, delay,
                            application);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c800000u, c_delay, c_delay, delay, application);
@@ -133,7 +134,7 @@ void async_send_input_event_to_peers_data_handler_cb_45abc4(uint32_t application
     (void)unused;
     if (packet == 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_input_cb, 274u, e_null);
+            audio_log_extended(2u, module, path, fn_input_cb, G2_FW_SINCE(2, 2, 7, 14, 277u, 274u), e_null);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, c_null, c_null);
         return;
@@ -145,7 +146,7 @@ void async_send_input_event_to_peers_data_handler_cb_45abc4(uint32_t application
     uint32_t arg1 = read_le32(bytes + 10u);
     audio_uart_task_delay(delay);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_input_cb, 282u, e_delay, delay,
+        audio_log_extended(3u, module, path, fn_input_cb, G2_FW_SINCE(2, 2, 7, 14, 285u, 282u), e_delay, delay,
                            application);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c800000u, c_delay, c_delay, delay, application);

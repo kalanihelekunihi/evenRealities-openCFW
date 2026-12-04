@@ -1,5 +1,6 @@
 /* Native AppDbResetAllTimestamps 0x47c164, called on LRU counter overflow. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint32_t audio_ble_pair_timestamp_counter_20074344; /* live RAM */
 extern uint8_t audio_ble_privacy_rows[10u*200u]; /* live RAM 0x20067a30 */
 extern uint32_t audio_ble_privacy_rewrite_record(uint8_t *); /* selected 0x479b74 */
@@ -16,7 +17,7 @@ static const char function[]="AppDbResetAllTimestamps";
 } while(0)
 /* Stock 0x47C164 (FUN_0047c164, AppDbResetAllTimestamps) */
 void audio_ble_pair_timestamp_reset_all(void) {
-    LOG(4u,0x82bu,0x10000000u,
+    LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x9d1u, 0x82bu),0x10000000u,
         "AppDbResetAllTimestamps: Resetting all record timestamps",
         "[ble.smpdb]AppDbResetAllTimestamps: Resetting all record timestamps");
     audio_ble_pair_timestamp_counter_20074344=0u;
@@ -25,13 +26,13 @@ void audio_ble_pair_timestamp_reset_all(void) {
         if(!row[0x2fu]||!row[0x30u])continue;
         uint32_t timestamp=++audio_ble_pair_timestamp_counter_20074344;
         for(uint32_t i=0u;i<4u;i++)row[0xc4u+i]=(uint8_t)(timestamp>>(8u*i));
-        LOG(4u,0x835u,0x10800000u,
+        LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x9dbu, 0x835u),0x10800000u,
             "AppDbResetAllTimestamps: Reset record[%d] timestamp to %lu",
             "[ble.smpdb]AppDbResetAllTimestamps: Reset record[%d] timestamp to %lu",
             index,timestamp);
         (void)audio_ble_privacy_rewrite_record(row);
     }
-    LOG(4u,0x83eu,0x10000000u,
+    LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x9e4u, 0x83eu),0x10000000u,
         "AppDbResetAllTimestamps: All timestamps reset successfully",
         "[ble.smpdb]AppDbResetAllTimestamps: All timestamps reset successfully");
 }

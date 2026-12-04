@@ -6,6 +6,7 @@
  * address type, +7 peer IRK, +0x2e key-valid mask, +0x2f in-use, +0x30 valid).
  * Returns 1 when a resolve was started or a bonded record matched. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 #define APP_DB_RECORDS      10u
@@ -64,23 +65,23 @@ uint32_t app_db_resolve_and_connect_by_addr_47a8c4(uint8_t addr_type, const uint
     uint8_t i;
 
     if (addr == NULL) {
-        DB_LOG(1u, 0x3e6u, 0x04000000u, s_invalid, c_invalid);
+        DB_LOG(1u, G2_FW_SINCE(2, 2, 7, 14, 0x552u, 0x3e6u), 0x04000000u, s_invalid, c_invalid);
         return 0u;
     }
 
     /* DM_ADDR_RANDOM with the resolvable-private-address marker (top bits 01). */
     if (addr_type == 1u && (addr[5] & 0xc0u) == 0x40u) {
-        DB_LOG(4u, 0x3eeu, 0x11800000u, s_rpa, c_rpa,
+        DB_LOG(4u, G2_FW_SINCE(2, 2, 7, 14, 0x55au, 0x3eeu), 0x11800000u, s_rpa, c_rpa,
                addr[5], addr[4], addr[3], addr[2], addr[1], addr[0]);
         for (i = 0u; i < APP_DB_RECORDS; i++, row += APP_DB_RECORD_SIZE) {
             if (row[0x2f] != 0u && row[0x30] != 0u && (row[0x2e] & APP_DB_KEY_IRK) != 0u) {
-                DB_LOG(4u, 0x3f8u, 0x10400000u, s_try, c_try, i);
+                DB_LOG(4u, G2_FW_SINCE(2, 2, 7, 14, 0x564u, 0x3f8u), 0x10400000u, s_try, c_try, i);
                 /* First record with an IRK starts the asynchronous resolve. */
                 DmPrivResolveAddr(addr, row + 7, (uint16_t)i);
                 return 1u;
             }
         }
-        DB_LOG(2u, 0x404u, 0x08000000u, s_no_irk, c_no_irk);
+        DB_LOG(2u, G2_FW_SINCE(2, 2, 7, 14, 0x570u, 0x404u), 0x08000000u, s_no_irk, c_no_irk);
         return 0u;
     }
 
@@ -95,9 +96,9 @@ uint32_t app_db_resolve_and_connect_by_addr_47a8c4(uint8_t addr_type, const uint
         }
     }
     if (found != 0u) {
-        DB_LOG(4u, 0x419u, 0x10000000u, s_found, c_found);
+        DB_LOG(4u, G2_FW_SINCE(2, 2, 7, 14, 0x585u, 0x419u), 0x10000000u, s_found, c_found);
         return 1u;
     }
-    DB_LOG(2u, 0x41fu, 0x08000000u, s_none, c_none);
+    DB_LOG(2u, G2_FW_SINCE(2, 2, 7, 14, 0x58bu, 0x41fu), 0x08000000u, s_none, c_none);
     return 0u;
 }

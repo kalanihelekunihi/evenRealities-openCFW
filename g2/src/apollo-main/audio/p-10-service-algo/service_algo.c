@@ -15,6 +15,7 @@
  * All doubles use the VFP calling convention (D0..D4), like the IAR build;
  * compile with a double-precision FPU (profile g2-apollo-main-20). */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 #pragma STDC FP_CONTRACT OFF
@@ -78,7 +79,7 @@ int32_t algo_front_data_preprocess(const int16_t *pcm, uint32_t bytes)
 {
     if (pcm == NULL || (bytes & 3u) != 0u || bytes > ALGO_BLOCK_BYTES) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, preprocess_fn, 43u, bad_size, bytes);
+            audio_log_extended(1u, module_tag, source_file, preprocess_fn, G2_FW_SINCE(2, 2, 7, 14, 80u, 43u), bad_size, bytes);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04400000u, bad_size_short, bad_size_short, bytes);
         return -1;

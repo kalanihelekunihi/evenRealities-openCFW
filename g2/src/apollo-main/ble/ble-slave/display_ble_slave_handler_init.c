@@ -1,5 +1,6 @@
 /* Native APP_SlaveHanderInit 0x46ed94, full ordered profile setup. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern const uint8_t audio_ble_slave_registration_table[]; /* live source table 0x200003e0 */
 extern const uint8_t audio_ble_slave_profile_table[]; /* ROM 0x78f6d2 */
 extern const uint8_t *audio_ble_slave_registration_slot; /* RAM 0x2007434c */
@@ -23,7 +24,7 @@ void audio_ble_app_slave_handler_init(uint8_t handler,uint8_t *state,uint8_t *mo
     if(audio_log_level()&2u)
       audio_log_extended(4u,"ble.Slave",
         "D:\\01_workspace\\s200_ap510b_iar_git\\platform\\ble\\app_ble_peripheral.c",
-        "APP_SlaveHanderInit",0x264u,"APP_SlaveHanderInit");
+        "APP_SlaveHanderInit",G2_FW_SINCE(2, 2, 7, 14, 0x29au, 0x264u),"APP_SlaveHanderInit");
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x10000000u,"[ble.Slave]APP_SlaveHanderInit","[ble.Slave]APP_SlaveHanderInit");
     audio_ble_slave_registration_slot=audio_ble_slave_registration_table;

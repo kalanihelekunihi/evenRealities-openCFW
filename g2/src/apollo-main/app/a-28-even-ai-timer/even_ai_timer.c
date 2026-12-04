@@ -7,6 +7,7 @@
  * state (+8: 1 armed, 2 expired) and armed flag (+9). Expiry is polled from the
  * EvenAI frame task via even_ai_timer_process_all. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stdbool.h>
 
 typedef struct {
@@ -75,7 +76,7 @@ void even_ai_common_timer_mgr_deinit(void) {
     g2_even_ai_timer_t *t = COMMON_TIMER;
     t->armed = 0u;
     t->state = 0u;
-    TIMER_LOG(4u, common_deinit_fn, 0x23u, common_deinit_msg, 0x10000000u, common_deinit_short);
+    TIMER_LOG(4u, common_deinit_fn, G2_FW_SINCE(2, 2, 7, 14, 0x28u, 0x23u), common_deinit_msg, 0x10000000u, common_deinit_short);
 }
 
 bool even_ai_common_timer_mgr_check_timeout(void) {
@@ -140,14 +141,14 @@ void even_ai_heartbeat_timer_mgr_deinit(void) {
     g2_even_ai_timer_t *t = HEARTBEAT_TIMER;
     t->armed = 0u;
     t->state = 0u;
-    TIMER_LOG(4u, hb_deinit_fn, 0xafu, hb_deinit_msg, 0x10000000u, hb_deinit_short);
+    TIMER_LOG(4u, hb_deinit_fn, G2_FW_SINCE(2, 2, 7, 14, 0xb4u, 0xafu), hb_deinit_msg, 0x10000000u, hb_deinit_short);
 }
 
 void even_ai_heartbeat_timer_mgr_stop(void) {
     g2_even_ai_timer_t *t = HEARTBEAT_TIMER;
     t->armed = 0u;
     t->state = 0u;
-    TIMER_LOG(4u, hb_stop_fn, 0xc5u, hb_stop_msg, 0x10000000u, hb_stop_short);
+    TIMER_LOG(4u, hb_stop_fn, G2_FW_SINCE(2, 2, 7, 14, 0xcau, 0xc5u), hb_stop_msg, 0x10000000u, hb_stop_short);
 }
 
 bool even_ai_heartbeat_timer_mgr_check_timeout(void) {
@@ -165,7 +166,7 @@ bool even_ai_heartbeat_timer_mgr_check_timeout(void) {
 void even_ai_heartbeat_timer_mgr_process_timeout(void) {
     if (HEARTBEAT_TIMER->state != TIMER_EXPIRED)
         return;
-    TIMER_LOG(3u, hb_timeout_fn, 0xe1u, hb_timeout_msg, 0x0c000000u, hb_timeout_short);
+    TIMER_LOG(3u, hb_timeout_fn, G2_FW_SINCE(2, 2, 7, 14, 0xe6u, 0xe1u), hb_timeout_msg, 0x0c000000u, hb_timeout_short);
     even_ai_heartbeat_timer_mgr_stop();
     service_even_ai_fn_0049832e(3u, 0u);
 }

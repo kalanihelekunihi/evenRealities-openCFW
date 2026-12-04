@@ -19,6 +19,7 @@
  * scroll container show pages [window_first_page, window_first_page + 4);
  * one page is 10 lines of 28 px (0x118 px). */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "teleprompt_ui_internal.h"
 
@@ -446,7 +447,7 @@ void *teleprompt_ui_button_create_5555a4(void *parent, const void *icon, const c
     audio_uart_page_44140e(label, audio_uart_page_44104c(0x444444u), 0u);
 
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_button_create, 0x488u, m_button_done, text);
+        audio_log_extended(4u, module_tag, source_file, fn_button_create, G2_FW_SINCE(2, 2, 7, 14, 0x356u, 0x488u), m_button_done, text);
     if (log_compressed_on())
         (void)compress_log_output(0x10400000u, s_button_done, s_button_done, text);
     return button;
@@ -661,7 +662,7 @@ int32_t teleprompt_ui_action_file_list_update_555d18(uint8_t state, uint32_t arg
 
     if (ui->menu_page == 0) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_list_update, 0x57cu, m_menu_null);
+            audio_log_extended(1u, module_tag, source_file, fn_list_update, G2_FW_SINCE(2, 2, 7, 14, 0x436u, 0x57cu), m_menu_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, s_menu_null, s_menu_null);
         return -1;
@@ -713,7 +714,7 @@ int32_t teleprompt_ui_action_file_list_update_555d18(uint8_t state, uint32_t arg
         void *button = teleprompt_ui_button_create_5555a4(ui->menu_list, g2_teleprompt_file_icon_772a24, title);
         if (button == 0) {
             if (log_extended_on())
-                audio_log_extended(1u, module_tag, source_file, fn_list_update, 0x5b5u, m_button_failed, title);
+                audio_log_extended(1u, module_tag, source_file, fn_list_update, G2_FW_SINCE(2, 2, 7, 14, 0x46fu, 0x5b5u), m_button_failed, title);
             if (log_compressed_on())
                 (void)compress_log_output(0x04400000u, s_button_failed, s_button_failed, title);
         } else if (i == 0) {
@@ -724,7 +725,7 @@ int32_t teleprompt_ui_action_file_list_update_555d18(uint8_t state, uint32_t arg
         }
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_list_update, 0x5c2u, m_list_updated, list->count);
+        audio_log_extended(3u, module_tag, source_file, fn_list_update, G2_FW_SINCE(2, 2, 7, 14, 0x47cu, 0x5c2u), m_list_updated, list->count);
     if (log_compressed_on())
         (void)compress_log_output(0x0c400000u, s_list_updated, s_list_updated, list->count);
     return 0;
@@ -741,7 +742,7 @@ int32_t teleprompt_ui_action_file_select_556010(uint8_t state, uint32_t arg)
 
     if (list == 0 || list->count == 0u) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_file_select, 0x5d0u, m_list_empty);
+            audio_log_extended(1u, module_tag, source_file, fn_file_select, G2_FW_SINCE(2, 2, 7, 14, 0x48au, 0x5d0u), m_list_empty);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, s_list_empty, s_list_empty);
         return -1;
@@ -789,7 +790,7 @@ int32_t teleprompt_ui_action_menu_scroll_up_556134(uint8_t state, uint32_t count
         return 0;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_menu_up, 0x60du, m_menu_up, count);
+        audio_log_extended(3u, module_tag, source_file, fn_menu_up, G2_FW_SINCE(2, 2, 7, 14, 0x4b9u, 0x60du), m_menu_up, count);
     if (log_compressed_on())
         (void)compress_log_output(0x0c400000u, s_menu_up, s_menu_up, count);
 
@@ -797,7 +798,7 @@ int32_t teleprompt_ui_action_menu_scroll_up_556134(uint8_t state, uint32_t count
         g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
         if (ui->menu_index < 1) {
             if (log_extended_on())
-                audio_log_extended(4u, module_tag, source_file, fn_menu_up, 0x612u, m_top, ui->menu_index);
+                audio_log_extended(4u, module_tag, source_file, fn_menu_up, G2_FW_SINCE(2, 2, 7, 14, 0x4beu, 0x612u), m_top, ui->menu_index);
             if (log_compressed_on())
                 (void)compress_log_output(0x10400000u, s_top, s_top, ui->menu_index);
             break;
@@ -805,7 +806,7 @@ int32_t teleprompt_ui_action_menu_scroll_up_556134(uint8_t state, uint32_t count
         void *button = audio_uart_lv_child_get_44dce2(ui->menu_list, ui->menu_index - 1);
         if (button == 0) {
             if (log_extended_on())
-                audio_log_extended(2u, module_tag, source_file, fn_menu_up, 0x61au, m_prev_failed,
+                audio_log_extended(2u, module_tag, source_file, fn_menu_up, G2_FW_SINCE(2, 2, 7, 14, 0x4c6u, 0x61au), m_prev_failed,
                                    ui->menu_index - 1);
             if (log_compressed_on())
                 (void)compress_log_output(0x08400000u, s_prev_failed, s_prev_failed, ui->menu_index - 1);
@@ -827,7 +828,7 @@ int32_t teleprompt_ui_action_menu_scroll_down_556284(uint8_t state, uint32_t cou
         return 0;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_menu_down, 0x635u, m_menu_down, count);
+        audio_log_extended(3u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 7, 14, 0x4e1u, 0x635u), m_menu_down, count);
     if (log_compressed_on())
         (void)compress_log_output(0x0c400000u, s_menu_down, s_menu_down, count);
 
@@ -836,7 +837,7 @@ int32_t teleprompt_ui_action_menu_scroll_down_556284(uint8_t state, uint32_t cou
         g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
         if ((uint32_t)ui->menu_index >= files - 1u) {
             if (log_extended_on())
-                audio_log_extended(4u, module_tag, source_file, fn_menu_down, 0x63cu, m_bottom, ui->menu_index);
+                audio_log_extended(4u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 7, 14, 0x4e8u, 0x63cu), m_bottom, ui->menu_index);
             if (log_compressed_on())
                 (void)compress_log_output(0x10400000u, s_bottom, s_bottom, ui->menu_index);
             break;
@@ -844,7 +845,7 @@ int32_t teleprompt_ui_action_menu_scroll_down_556284(uint8_t state, uint32_t cou
         void *button = audio_uart_lv_child_get_44dce2(ui->menu_list, ui->menu_index + 1);
         if (button == 0) {
             if (log_extended_on())
-                audio_log_extended(2u, module_tag, source_file, fn_menu_down, 0x644u, m_next_failed,
+                audio_log_extended(2u, module_tag, source_file, fn_menu_down, G2_FW_SINCE(2, 2, 7, 14, 0x4f0u, 0x644u), m_next_failed,
                                    ui->menu_index + 1);
             if (log_compressed_on())
                 (void)compress_log_output(0x08400000u, s_next_failed, s_next_failed, ui->menu_index + 1);
@@ -863,7 +864,7 @@ int32_t teleprompt_ui_action_main_scroll_up_5563c0(uint8_t state, uint32_t y)
     (void)state;
     if (g2_teleprompt_ui_window.content == 0) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_main_up, 0x65au, m_content_null);
+            audio_log_extended(1u, module_tag, source_file, fn_main_up, G2_FW_SINCE(2, 2, 7, 14, 0x506u, 0x65au), m_content_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, s_content_null, s_content_null);
         return 0;
@@ -878,7 +879,7 @@ int32_t teleprompt_ui_action_main_scroll_down_556428(uint8_t state, uint32_t y)
     (void)state;
     if (g2_teleprompt_ui_window.content == 0) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_main_down, 0x66bu, m_content_null);
+            audio_log_extended(1u, module_tag, source_file, fn_main_down, G2_FW_SINCE(2, 2, 7, 14, 0x517u, 0x66bu), m_content_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, s_content_null, s_content_null);
         return 0;
@@ -1171,7 +1172,7 @@ int32_t teleprompt_ui_action_gif_complete_556c44(uint8_t state, uint32_t arg)
     (void)arg;
     if (g2_teleprompt_fsm_ctrl.doc.mode != TELEPROMPT_MODE_AI) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_gif_complete, 0x7c0u, m_gif_not_ai);
+            audio_log_extended(2u, module_tag, source_file, fn_gif_complete, G2_FW_SINCE(2, 2, 7, 14, 0x64du, 0x7c0u), m_gif_not_ai);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_gif_not_ai, s_gif_not_ai);
         return 0;

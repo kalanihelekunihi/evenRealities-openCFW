@@ -6,6 +6,7 @@
  * Thread/resource init, the type 0/1/2/6 handlers and exit are in
  * thread_audio_codec_ctrl.c. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "g2_drv_gx8002b.h" /* gx8002_power_state_get 0x57a656, DRV_Gx8002_I2SInit/Deinit 0x57a65c/0x57a734 */
 #include "g2_drv_pdm.h"     /* drv_pdm_production_buffer_get 0x57b640, drv_pdm_buffer_get 0x57b9ba */
@@ -221,29 +222,29 @@ void AUD_CodecIntNotify(const g2_aud_msg_t *msg)
 
     (void)msg;
     if (gx8002_power_state_get() == 0u) {
-        AUD_LOG(2u, 0x08000000u, fn_int, 470u, int_power, int_power_s);
+        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 485u, 470u), int_power, int_power_s);
         return;
     }
     /* level is left unwritten (stale stack byte in stock) if the read fails. */
     (void)hal_gpio_input_get_53a590(AUD_CODEC_INT_PIN, &level);
     if (level != 0u) {
-        AUD_LOG(2u, 0x08000000u, fn_int, 477u, int_level, int_level_s);
+        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 492u, 477u), int_level, int_level_s);
         return;
     }
     (void)audio_transaction_init();
     audio_uart_buffer_zero(&event, sizeof event, 0u);
     status = GX8002_GetVoiceEvent(&event);
     if (status != 0) {
-        AUD_LOG(1u, 0x04400000u, fn_int, 487u, int_parse, int_parse_s, status);
+        AUD_LOG(1u, 0x04400000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 502u, 487u), int_parse, int_parse_s, status);
         return;
     }
     audio_transaction_cleanup();
     if (audio_wear_child_46b0ec() == 0u) {
-        AUD_LOG(2u, 0x08000000u, fn_int, 494u, int_input, int_input_s);
+        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 509u, 494u), int_input, int_input_s);
         return;
     }
     if (audio_settings_terminal_mode() != 0u) {
-        AUD_LOG(3u, 0x0c000000u, fn_int, 499u, int_terminal, int_terminal_s);
+        AUD_LOG(3u, 0x0c000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 514u, 499u), int_terminal, int_terminal_s);
         return;
     }
     if (event.id == 0x0cu) {
@@ -253,7 +254,7 @@ void AUD_CodecIntNotify(const g2_aud_msg_t *msg)
             service_even_ai_fn_00498528(1u);
         else if (event.value == 0u)
             service_even_ai_fn_00498528(2u);
-        AUD_LOG(2u, 0x08400000u, fn_int, 516u, int_vad, int_vad_s, event.value);
+        AUD_LOG(2u, 0x08400000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 531u, 516u), int_vad, int_vad_s, event.value);
     }
 }
 

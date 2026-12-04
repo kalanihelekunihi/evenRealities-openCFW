@@ -29,7 +29,7 @@ uint8_t audio_ble_adv_set_scan_response(uint8_t *address) {
 /* Stock 0x46DC14 (_blePsnIntoADV) */
 void audio_ble_psn_into_advertisement(uint8_t *psn) {
     if(audio_log_level()&2u)
-      audio_log_extended(4u,module,source,"_blePsnIntoADV",0xe3u,"PSN = %s",psn);
+      audio_log_extended(4u,module,source,"_blePsnIntoADV",G2_FW_SINCE(2, 2, 7, 14, 0xe4u, 0xe3u),"PSN = %s",psn);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
       (void)compressed_log_output(0x10400000u,"[ble.Slave]PSN = %s","[ble.Slave]PSN = %s",psn);
     (void)audio_queue_copy_bytes(audio_ble_adv_name_buffer+35u,psn,g2_log_module_length((const char *)psn));

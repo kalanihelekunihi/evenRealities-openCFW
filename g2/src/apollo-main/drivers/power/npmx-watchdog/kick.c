@@ -1,5 +1,6 @@
 /* Apollo S200 NPMX watchdog kick at 0x5118e8. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 /* Sim-test fix (2026-10-26): stock literal 0x20070f78 is the npmx_instance
  * that npmx_main_driver.c defines as g2_npmx_instance; our link places it
@@ -38,7 +39,7 @@ uint32_t audio_ble_npmx_kick_watchdog_5118e8(uint32_t arg0,
     if (result == 0x2bad0000u) return arg0;
     if (g2_flashdb_candidate_flags() & 2u) {
         g2_flashdb_candidate_log(1u,
-            npmx_module,npmx_source_path,npmx_function,0x242u,
+            npmx_module,npmx_source_path,npmx_function,G2_FW_SINCE(2, 2, 7, 14, 0x360u, 0x242u),
             npmx_error,result,arg3);
         arg0 = 0x242u;
         arg1 = (uint32_t)(uintptr_t)npmx_error;

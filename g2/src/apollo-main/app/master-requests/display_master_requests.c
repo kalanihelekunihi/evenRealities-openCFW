@@ -1,5 +1,6 @@
 /* Apollo master display request wrappers 0x464b2e-0x464d1b. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_log_flags(void); /* stock 0x43d0ce, as every wrapper here calls */
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -37,7 +38,7 @@ void audio_uart_master_display_start(uint32_t id,const void *payload,
     id=(uint16_t)id;
     static const char extended[]="REQUEST_DISPLAY_START_UP applictionID = %d,length = %d";
     static const char compact[]="[sync.module.api]REQUEST_DISPLAY_START_UP applictionID = %d,length = %d";
-    request_log("RequestDisplayStartUp",0x73u,extended,compact,id,length,0u);
+    request_log("RequestDisplayStartUp",G2_FW_SINCE(2, 2, 7, 14, 0x76u, 0x73u),extended,compact,id,length,0u);
     (void)audio_uart_master_request_core_464772(id,payload,length,extra,1u,2u,0u);
 }
 
@@ -60,6 +61,6 @@ void audio_uart_master_control(uint32_t extra)
 {
     static const char extended[]="REQUEST_DISPLAY_EXIT";
     static const char compact[]="[sync.module.api]REQUEST_DISPLAY_EXIT";
-    request_log("RequestDisplayExit",0x85u,extended,compact,0u,0u,1u);
+    request_log("RequestDisplayExit",G2_FW_SINCE(2, 2, 7, 14, 0x88u, 0x85u),extended,compact,0u,0u,1u);
     (void)audio_uart_master_request_core_464772(0u,0,0u,extra,0x10u,2u,0u);
 }

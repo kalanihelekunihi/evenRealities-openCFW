@@ -15,6 +15,7 @@
  * into nvSysDt.lux_base (dataIdx 2), the factor get_lux_info applies as
  * raw * lux_base / 1e6. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 #include "g2_nvdb.h"
@@ -108,9 +109,9 @@ static int log_compressed_on(void) { return (audio_log_flags() & 1u) || (audio_l
  * floats); stored with zero accel/gyro bias pointers (matrix only). */
 uint32_t pt_cmd_3A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, uint8_t *rsp_len)
 {
-    PT_LOG0(3, fn_imu_base, 0x938u, imu_base_join, imu_base_join_c);
+    PT_LOG0(3, fn_imu_base, G2_FW_SINCE(2, 2, 7, 14, 0x933u, 0x938u), imu_base_join, imu_base_join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 0x28u)) {
-        PT_PARA_NULL(fn_imu_base, 0x93bu);
+        PT_PARA_NULL(fn_imu_base, G2_FW_SINCE(2, 2, 7, 14, 0x936u, 0x93bu));
         return UINT32_MAX;
     }
     uint8_t idx = 0;
@@ -121,12 +122,12 @@ uint32_t pt_cmd_3A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         audio_uart_lv_memzero_48949c(m, sizeof(m));
         for (int i = 0; i < 9; i++)
             m[i] = src[i];
-        PT_LOGN(3, 9, fn_imu_base, 0x950u, imu_calib, imu_calib_c, (double)m[0], (double)m[1], (double)m[2],
+        PT_LOGN(3, 9, fn_imu_base, G2_FW_SINCE(2, 2, 7, 14, 0x94bu, 0x950u), imu_calib, imu_calib_c, (double)m[0], (double)m[1], (double)m[2],
                 (double)m[3], (double)m[4], (double)m[5], (double)m[6], (double)m[7], (double)m[8]);
         nvdbSensorCaldataAgUpdate(NULL, NULL, m);
         rsp[idx++] = 0u;
     } else {
-        PT_DENIED(fn_imu_base, 0x956u);
+        PT_DENIED(fn_imu_base, G2_FW_SINCE(2, 2, 7, 14, 0x951u, 0x956u));
         rsp[idx++] = 5u;
     }
     *rsp_len = idx;
@@ -139,9 +140,9 @@ uint32_t pt_cmd_3A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
  * product-mode result. Stock logs the set_imu_base join text here. */
 uint32_t pt_cmd_3D_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, uint8_t *rsp_len)
 {
-    PT_LOG0(3, fn_lux_base, 0x960u, imu_base_join, imu_base_join_c);
+    PT_LOG0(3, fn_lux_base, G2_FW_SINCE(2, 2, 7, 14, 0x95bu, 0x960u), imu_base_join, imu_base_join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 5u)) {
-        PT_PARA_NULL(fn_lux_base, 0x963u);
+        PT_PARA_NULL(fn_lux_base, G2_FW_SINCE(2, 2, 7, 14, 0x95eu, 0x963u));
         return UINT32_MAX;
     }
     uint8_t idx = 0;
@@ -149,7 +150,7 @@ uint32_t pt_cmd_3D_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     uint8_t gear = payload[4];
     double raw = pt_als_raw_lux_get_58f8e4();
     uint32_t lux = (uint32_t)iar_round_58f970(raw);
-    PT_LOGN(3, 2, fn_lux_base, 0x971u, lux_val, lux_val_c, gear, raw);
+    PT_LOGN(3, 2, fn_lux_base, G2_FW_SINCE(2, 2, 7, 14, 0x96cu, 0x971u), lux_val, lux_val_c, gear, raw);
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
         rsp[idx++] = 0u;
         if (gear == 4u) {
@@ -157,19 +158,19 @@ uint32_t pt_cmd_3D_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         } else if (gear == 1u) {
             g2_pt_lux_gear1_200748c4 = lux;
             if (g2_pt_lux_curve_a1_200748c8 == 0u) {
-                PT_LOG0(1, fn_lux_base, 0x980u, lux_a1_unset, lux_a1_unset_c);
+                PT_LOG0(1, fn_lux_base, G2_FW_SINCE(2, 2, 7, 14, 0x97bu, 0x980u), lux_a1_unset, lux_a1_unset_c);
             } else {
                 float a1 = (float)(PT_LUX_A1_REFERENCE / (double)g2_pt_lux_curve_a1_200748c8);
                 float a2 = (float)(PT_LUX_A2_REFERENCE / (double)g2_pt_lux_gear1_200748c4);
                 SYS_DT->lux_base = (uint32_t)(int32_t)(((a1 + a2) / 2.0f) * PT_LUX_BASE_SCALE);
                 (void)SVC_NvdbWriteSysData(G2_NVDB_SYSDT_LUX, &SYS_DT->lux_base);
-                PT_LOG0(4, fn_lux_base, 0x988u, lux_ok, lux_ok_c);
+                PT_LOG0(4, fn_lux_base, G2_FW_SINCE(2, 2, 7, 14, 0x983u, 0x988u), lux_ok, lux_ok_c);
             }
         } else {
-            PT_LOG0(1, fn_lux_base, 0x98du, lux_gear_err, lux_gear_err_c);
+            PT_LOG0(1, fn_lux_base, G2_FW_SINCE(2, 2, 7, 14, 0x988u, 0x98du), lux_gear_err, lux_gear_err_c);
         }
     } else {
-        PT_DENIED(fn_lux_base, 0x992u);
+        PT_DENIED(fn_lux_base, G2_FW_SINCE(2, 2, 7, 14, 0x98du, 0x992u));
         rsp[idx++] = 5u;
     }
     rsp[idx++] = gear;
@@ -189,9 +190,9 @@ uint32_t pt_cmd_3D_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
  * 1e-5), else 0; then the current orientation vector as 3 raw floats. */
 uint32_t pt_cmd_43_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, uint8_t *rsp_len)
 {
-    PT_LOG0(3, fn_imu_info, 0xa2du, imu_info_join, imu_info_join_c);
+    PT_LOG0(3, fn_imu_info, G2_FW_SINCE(2, 2, 7, 14, 0xa28u, 0xa2du), imu_info_join, imu_info_join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn_imu_info, 0xa30u);
+        PT_PARA_NULL(fn_imu_info, G2_FW_SINCE(2, 2, 7, 14, 0xa2bu, 0xa30u));
         return UINT32_MAX;
     }
     uint8_t idx = 0;
@@ -220,7 +221,7 @@ uint32_t pt_cmd_43_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         rsp[idx++] = bytes[4u + i];
     for (uint32_t i = 0; i < 4u; i++)
         rsp[idx++] = bytes[8u + i];
-    PT_LOGN(3, 4, fn_imu_info, 0xa75u, imu_info, imu_info_c, is_default ? text_no : text_yes,
+    PT_LOGN(3, 4, fn_imu_info, G2_FW_SINCE(2, 2, 7, 14, 0xa70u, 0xa75u), imu_info, imu_info_c, is_default ? text_no : text_yes,
             (double)euler[0], (double)euler[1], (double)euler[2]);
     *rsp_len = idx;
     return 0;

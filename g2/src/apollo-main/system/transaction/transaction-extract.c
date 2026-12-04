@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* gx8002_unpack_message, native 0x57bd06..0x57c0d5.
  * Based on selected codec_unpack's pinned packet/CRC algorithm;
@@ -121,13 +122,13 @@ int32_t audio_transaction_extract(const void *wire, uint32_t available,
     uint8_t *const output = message;
     if (status == -2) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 141u, magic);
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 143u, 141u), magic);
         if (simple_enabled())
             audio_log_simple(0x04000000u, simple_magic, simple_magic);
     } else if (status == -3) {
         const uint16_t expected = (uint16_t)(read16(output + 8) + 14u);
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 148u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 150u, 148u),
                                length_failed, expected, size);
         if (simple_enabled())
             audio_log_simple(0x04800000u, simple_length_failed,
@@ -136,7 +137,7 @@ int32_t audio_transaction_extract(const void *wire, uint32_t available,
         const uint32_t expected = read32(output + 10);
         const uint32_t calculated = codec_crc32(input, 10u, 0);
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 157u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 159u, 157u),
                                header_crc_failed, expected, calculated);
         if (simple_enabled())
             audio_log_simple(0x04800000u, simple_header_crc_failed,
@@ -145,14 +146,14 @@ int32_t audio_transaction_extract(const void *wire, uint32_t available,
         const uint16_t body = (uint16_t)(read16(output + 8) -
                                                ((output[7] & 1u) ? 4u : 0u));
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 170u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 172u, 170u),
                                content_large, body);
         if (simple_enabled())
             audio_log_simple(0x04400000u, simple_content_large,
                              simple_content_large, body);
     } else if (status == -6) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 177u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 179u, 177u),
                                alloc_failed);
         if (simple_enabled())
             audio_log_simple(0x04000000u, simple_alloc_failed,
@@ -162,7 +163,7 @@ int32_t audio_transaction_extract(const void *wire, uint32_t available,
         const uint32_t expected = read32(output + 20);
         const uint32_t calculated = codec_crc32(input + 14, body, 0);
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, 188u,
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 190u, 188u),
                                body_crc_failed, expected, calculated);
         if (simple_enabled())
             audio_log_simple(0x04800000u, simple_body_crc_failed,
@@ -174,7 +175,7 @@ int32_t audio_transaction_extract(const void *wire, uint32_t available,
         const uint16_t length = read16(output + 8);
         const uint32_t crc = read32(output + 10);
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module, file, function, 202u,
+            audio_log_extended(4u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 204u, 202u),
                                unpacked, command, output[5], output[4],
                                output[6], output[7], length, crc);
         if (simple_enabled())
@@ -184,7 +185,7 @@ int32_t audio_transaction_extract(const void *wire, uint32_t available,
         const uint16_t content = read16(output + 18);
         if (content != 0u) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(4u, module, file, function, 204u,
+                audio_log_extended(4u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 206u, 204u),
                                    body_length, content);
             if (simple_enabled())
                 audio_log_simple(0x10400000u, simple_body_length,

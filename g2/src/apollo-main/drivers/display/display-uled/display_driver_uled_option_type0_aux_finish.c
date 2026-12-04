@@ -1,5 +1,6 @@
 /* Apollo S200 type-0 option callback at 0x5936a4. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 extern uint32_t display_driver_uled_type0_aux_status_593398(uint32_t);
 extern void display_driver_uled_type0_aux_recover_593528(void);
@@ -16,7 +17,7 @@ uint32_t display_driver_uled_type0_aux_finish_5936a4(void) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"driver.jbd4010" /* stock 0x785c90 */,
                 "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
-                "am_devices_jbd4010_status_check_and_recovery" /* stock 0x733734 */,0x332u,
+                "am_devices_jbd4010_status_check_and_recovery" /* stock 0x733734 */,G2_FW_SINCE(2, 2, 7, 14, 0x33au, 0x332u),
                 "jdb4010 status is abnormal, recovery" /* stock 0x74995c */);
         if ((g2_flashdb_candidate_flags() & 1u) ||
             (g2_flashdb_candidate_flags() & 4u))
@@ -29,7 +30,7 @@ uint32_t display_driver_uled_type0_aux_finish_5936a4(void) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(4u,"driver.jbd4010" /* stock 0x785c90 */,
                 "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
-                "am_devices_jbd4010_status_check_and_recovery" /* stock 0x733734 */,0x336u,
+                "am_devices_jbd4010_status_check_and_recovery" /* stock 0x733734 */,G2_FW_SINCE(2, 2, 7, 14, 0x33eu, 0x336u),
                 "jdb4010 status is normal" /* stock 0x76b1f0 */);
         if ((g2_flashdb_candidate_flags() & 1u) ||
             (g2_flashdb_candidate_flags() & 4u))

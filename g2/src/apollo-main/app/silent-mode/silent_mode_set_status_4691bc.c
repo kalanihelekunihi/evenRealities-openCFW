@@ -1,5 +1,6 @@
 /* Native SilentMode_SetStatus 0x4691bc. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t *audio_settings_get_config_46b44c(void);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -15,7 +16,7 @@ void audio_silent_mode_set_status(uint32_t enabled) {
     uint8_t *config=audio_settings_get_config_46b44c();
     if(config==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,0x4cu,failure);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 0x51u, 0x4cu),failure);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,compact,compact);
         return;

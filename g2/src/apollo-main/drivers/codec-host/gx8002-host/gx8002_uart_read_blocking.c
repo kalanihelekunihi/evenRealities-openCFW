@@ -14,6 +14,7 @@
  * written to the buffer before the capacity is checked. Returns the frame
  * length, or -1. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "gx8002_host.h"
 
@@ -56,13 +57,13 @@ int32_t gx8002_uart_read_blocking(uint8_t *buffer, uint16_t capacity, uint32_t t
             count = (uint16_t)(count + got);
     }
     if (count < GX8002_HEADER_BYTES) {
-        GX8002_LOG(4u, 0x10800000u, function, 257u, header_short, header_short_s, count,
+        GX8002_LOG(4u, 0x10800000u, function, G2_FW_SINCE(2, 2, 7, 14, 259u, 257u), header_short, header_short_s, count,
                    GX8002_HEADER_BYTES);
         return -1;
     }
     total = (uint16_t)(*(const uint16_t *)(const void *)(buffer + 8) + GX8002_HEADER_BYTES);
     if (capacity < total) {
-        GX8002_LOG(1u, 0x04800000u, function, 267u, too_large, too_large_s, total, capacity);
+        GX8002_LOG(1u, 0x04800000u, function, G2_FW_SINCE(2, 2, 7, 14, 269u, 267u), too_large, too_large_s, total, capacity);
         return -1;
     }
     while (count < total) {
@@ -75,9 +76,9 @@ int32_t gx8002_uart_read_blocking(uint8_t *buffer, uint16_t capacity, uint32_t t
             count = (uint16_t)(count + got);
     }
     if (count < total) {
-        GX8002_LOG(1u, 0x04800000u, function, 282u, body_short, body_short_s, count, total);
+        GX8002_LOG(1u, 0x04800000u, function, G2_FW_SINCE(2, 2, 7, 14, 284u, 282u), body_short, body_short_s, count, total);
         return -1;
     }
-    GX8002_LOG(4u, 0x10400000u, function, 286u, read_ok, read_ok_s, count);
+    GX8002_LOG(4u, 0x10400000u, function, G2_FW_SINCE(2, 2, 7, 14, 288u, 286u), read_ok, read_ok_s, count);
     return count;
 }

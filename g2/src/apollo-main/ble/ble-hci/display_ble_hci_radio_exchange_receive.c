@@ -1,6 +1,7 @@
 /* Native radio exchange receive 0x52e1ea. Product busy cell at 0x20074f4f
  * and status MMIO at 0x40010410 are live runtime inputs. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern volatile uint8_t audio_ble_hci_radio_dispatch_cell_20074f4f;
 extern int32_t audio_ble_radio_begin_select_52e072(void *);
@@ -56,7 +57,7 @@ int32_t audio_ble_radio_exchange_receive_52e1ea(void *context,void *output,
             if(header[0]!=0xc0u||amount==0u) {
                 (void)g2_gpio_hal_write(0x95u,1u);
                 audio_ble_hci_boot_log_4733ee(audio_ble_radio_header_log_6f7d84,
-                                              0x3b4u,(int8_t)header[0],amount);
+                                              G2_FW_SINCE(2, 2, 7, 14, 0x3eau, 0x3b4u),(int8_t)header[0],amount);
                 result=6;
                 break;
             }
@@ -89,7 +90,7 @@ int32_t audio_ble_radio_exchange_receive_52e1ea(void *context,void *output,
             if(amount==0u||amount==0xffu) {
                 (void)g2_gpio_hal_write(0x95u,1u);
                 audio_ble_hci_boot_log_4733ee(audio_ble_radio_header_log_6f7d84,
-                                              0x35eu,0u,amount);
+                                              G2_FW_SINCE(2, 2, 7, 14, 0x394u, 0x35eu),0u,amount);
                 result=6;
                 break;
             }

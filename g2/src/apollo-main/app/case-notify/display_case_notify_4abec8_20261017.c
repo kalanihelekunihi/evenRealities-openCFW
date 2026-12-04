@@ -1,5 +1,6 @@
 /* Stock Main _box_detect_notify_status_change 0x4abec8. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t); /* 0x43c0e4 */
 extern uint8_t audio_uart_case_soc_4acaa0(void);
 extern uint8_t audio_uart_case_charge_4acaac(void);
@@ -26,7 +27,7 @@ void audio_uart_case_notify_4abec8(void)
     packet[2]=audio_uart_case_lid_4acab4();
     packet[3]=(uint8_t)(audio_uart_case_status()==1u);
     if (audio_log_level()&2u)
-        audio_log_extended(3u,module,path,function_name,0x6bu,message,
+        audio_log_extended(3u,module,path,function_name,G2_FW_SINCE(2, 2, 7, 14, 0x78u, 0x6bu),message,
                            packet[0],packet[1],packet[2],packet[3]);
     if ((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x0d000000u,compact,compact,

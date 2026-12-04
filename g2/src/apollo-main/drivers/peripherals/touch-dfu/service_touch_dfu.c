@@ -8,6 +8,7 @@
  * Host side of the Infineon cy_dfu bootloader protocol, described in
  * g2_touch_dfu.h. The FWPK container is described with the structs below. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 #include "g2_touch_cy8c4046.h"
@@ -427,14 +428,14 @@ int32_t TouchEnterDFU(void)
 
     ret = (int32_t)semantic_TouchBuildAndSendFrame(ops, DFU_CMD_ENTER, product_id, 4u);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x1edu, fn_enter_dfu, enter_tx_error, enter_tx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x1fdu, 0x1edu), fn_enter_dfu, enter_tx_error, enter_tx_error_short, ret);
         return ret;
     }
     ret = (int32_t)semantic_TouchSendCommandRetry(ops, reply, DFU_REPLY_LEN);
     if (ret != 0)
-        DFU_LOG(1u, 1u, 0x1f3u, fn_enter_dfu, enter_rx_error, enter_rx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x203u, 0x1f3u), fn_enter_dfu, enter_rx_error, enter_rx_error_short, ret);
     else
-        DFU_LOG(4u, 1u, 0x1f5u, fn_enter_dfu, enter_ok, enter_ok_short, ret);
+        DFU_LOG(4u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x205u, 0x1f5u), fn_enter_dfu, enter_ok, enter_ok_short, ret);
     return ret;
 }
 
@@ -466,18 +467,18 @@ int32_t TouchSendOnePacket(const void *data, uint16_t len)
     int32_t ret;
 
     if (len > DFU_MAX_PACKET_DATA) {
-        DFU_LOG(1u, 2u, 0x21cu, fn_send_one_packet, packet_too_long, packet_too_long_short,
+        DFU_LOG(1u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x22cu, 0x21cu), fn_send_one_packet, packet_too_long, packet_too_long_short,
                 len, DFU_MAX_PACKET_DATA);
         return DFU_ERROR_LENGTH;
     }
     ret = (int32_t)semantic_TouchBuildAndSendFrame(ops, DFU_CMD_SEND_DATA, data, len);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x221u, fn_send_one_packet, packet_tx_error, packet_tx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x231u, 0x221u), fn_send_one_packet, packet_tx_error, packet_tx_error_short, ret);
         return ret;
     }
     ret = (int32_t)semantic_TouchSendCommandRetry(ops, reply, DFU_REPLY_LEN);
     if (ret != 0)
-        DFU_LOG(1u, 1u, 0x228u, fn_send_one_packet, packet_rx_error, packet_rx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x238u, 0x228u), fn_send_one_packet, packet_rx_error, packet_rx_error_short, ret);
     return ret;
 }
 
@@ -492,12 +493,12 @@ int32_t TouchProgramData(uint32_t offset, uint32_t crc32c)
 
     ret = (int32_t)semantic_TouchBuildAndSendFrame(ops, DFU_CMD_PROGRAM_DATA, &cmd, 8u);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x237u, fn_program_data, program_tx_error, program_tx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x247u, 0x237u), fn_program_data, program_tx_error, program_tx_error_short, ret);
         return ret;
     }
     ret = (int32_t)semantic_TouchSendCommandRetry(ops, reply, DFU_REPLY_LEN);
     if (ret != 0)
-        DFU_LOG(1u, 1u, 0x23du, fn_program_data, program_rx_error, program_rx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x24du, 0x23du), fn_program_data, program_rx_error, program_rx_error_short, ret);
     return ret;
 }
 
@@ -510,14 +511,14 @@ int32_t TouchVerifyApp(void)
 
     ret = (int32_t)semantic_TouchBuildAndSendFrame(ops, DFU_CMD_VERIFY_APP, &app, 1u);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x249u, fn_verify_app, verify_tx_error, verify_tx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x259u, 0x249u), fn_verify_app, verify_tx_error, verify_tx_error_short, ret);
         return ret;
     }
     ret = (int32_t)semantic_TouchSendCommandRetry(ops, reply, DFU_REPLY_LEN);
     if (ret != 0)
-        DFU_LOG(1u, 1u, 0x24fu, fn_verify_app, verify_rx_error, verify_rx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x25fu, 0x24fu), fn_verify_app, verify_rx_error, verify_rx_error_short, ret);
     else
-        DFU_LOG(4u, 0u, 0x251u, fn_verify_app, verify_ok, verify_ok_short);
+        DFU_LOG(4u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x261u, 0x251u), fn_verify_app, verify_ok, verify_ok_short);
     return ret;
 }
 
@@ -527,9 +528,9 @@ int32_t TouchExitDFU(void)
     int32_t ret = (int32_t)semantic_TouchBuildAndSendFrame(&g2_touch_ops, DFU_CMD_EXIT, NULL, 0u);
 
     if (ret != 0)
-        DFU_LOG(1u, 1u, 0x25du, fn_exit_dfu, exit_tx_error, exit_tx_error_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x26du, 0x25du), fn_exit_dfu, exit_tx_error, exit_tx_error_short, ret);
     else
-        DFU_LOG(4u, 0u, 0x25fu, fn_exit_dfu, exit_ok, exit_ok_short);
+        DFU_LOG(4u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x26fu, 0x25fu), fn_exit_dfu, exit_ok, exit_ok_short);
     return ret;
 }
 
@@ -556,7 +557,7 @@ int32_t TouchSendAppFile(const uint8_t *image, int32_t length)
                                      (uint16_t)chunk);
         ret = TouchSendOnePacket(row + slot * DFU_MAX_PACKET_DATA, DFU_MAX_PACKET_DATA);
         if (ret != 0) {
-            DFU_LOG(1u, 1u, 0x27eu, fn_send_app_file, send_app_error, send_app_error_short, ret);
+            DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x28eu, 0x27eu), fn_send_app_file, send_app_error, send_app_error_short, ret);
             return ret;
         }
         remaining -= (uint16_t)chunk;
@@ -567,7 +568,7 @@ int32_t TouchSendAppFile(const uint8_t *image, int32_t length)
             ret = TouchProgramData((uint32_t)slot * rows_done * DFU_MAX_PACKET_DATA, crc);
             if (ret != 0) {
                 /* Stock reuses the send-one-packet message here. */
-                DFU_LOG(1u, 1u, 0x28au, fn_send_app_file, send_app_error, send_app_error_short,
+                DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x29au, 0x28au), fn_send_app_file, send_app_error, send_app_error_short,
                         ret);
                 return ret;
             }
@@ -589,7 +590,7 @@ void free_touch_firmware_memory(void)
     file_heap_free(g2_touch_fw_image);
     g2_touch_fw_image = NULL;
     g2_touch_fw_image_length = 0u;
-    DFU_LOG(4u, 0u, 0x2b3u, fn_free_memory, memory_freed, memory_freed_short);
+    DFU_LOG(4u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x2c3u, 0x2b3u), fn_free_memory, memory_freed, memory_freed_short);
 }
 
 int32_t get_touch_firmware_package_version(uint32_t *version)
@@ -599,21 +600,21 @@ int32_t get_touch_firmware_package_version(uint32_t *version)
     uint32_t n;
 
     if (version == NULL) {
-        DFU_LOG(1u, 0u, 0x2bdu, fn_get_package_version, version_param_null,
+        DFU_LOG(1u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x2cdu, 0x2bdu), fn_get_package_version, version_param_null,
                 version_param_null_short);
         return -1;
     }
-    DFU_LOG(4u, 1u, 0x2c1u, fn_get_package_version, get_version_from, get_version_from_short,
+    DFU_LOG(4u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2d1u, 0x2c1u), fn_get_package_version, get_version_from, get_version_from_short,
             firmware_path);
     file = file_open(firmware_path, open_mode);
     if (file == NULL) {
-        DFU_LOG(1u, 1u, 0x2c7u, fn_get_package_version, cannot_open, cannot_open_short,
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2d7u, 0x2c7u), fn_get_package_version, cannot_open, cannot_open_short,
                 firmware_path);
         return -1;
     }
     n = file_read(&header, 1u, sizeof(header), file);
     if (n != sizeof(header)) {
-        DFU_LOG(1u, 1u, 0x2ceu, fn_get_package_version, header_read_failed,
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2deu, 0x2ceu), fn_get_package_version, header_read_failed,
                 header_read_failed_short, n);
         if (file != NULL) {
             (void)file_close(file);
@@ -626,12 +627,12 @@ int32_t get_touch_firmware_package_version(uint32_t *version)
         file = NULL;
     }
     if (header.magic != FWPK_MAGIC) {
-        DFU_LOG(1u, 2u, 0x2d7u, fn_get_package_version, invalid_magic, invalid_magic_short,
+        DFU_LOG(1u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x2e7u, 0x2d7u), fn_get_package_version, invalid_magic, invalid_magic_short,
                 header.magic, FWPK_MAGIC);
         return -1;
     }
     *version = header.version;
-    DFU_LOG(4u, 1u, 0x2dcu, fn_get_package_version, package_version, package_version_short,
+    DFU_LOG(4u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2ecu, 0x2dcu), fn_get_package_version, package_version, package_version_short,
             *version);
     return 0;
 }
@@ -656,35 +657,35 @@ int32_t load_touch_firmware_from_package(void)
     int32_t ret;
 
     audio_uart_buffer_zero(&record, sizeof(record), 0u);
-    DFU_LOG(4u, 1u, 0x2e9u, fn_load_firmware, start_loading, start_loading_short, firmware_path);
+    DFU_LOG(4u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2f9u, 0x2e9u), fn_load_firmware, start_loading, start_loading_short, firmware_path);
     g2_touch_fw_package_file = file_open(firmware_path, open_mode);
     if (g2_touch_fw_package_file == NULL) {
-        DFU_LOG(1u, 1u, 0x2eeu, fn_load_firmware, cannot_open, cannot_open_short, firmware_path);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2feu, 0x2eeu), fn_load_firmware, cannot_open, cannot_open_short, firmware_path);
         return -1;
     }
     n = file_read(&header, 1u, sizeof(header), g2_touch_fw_package_file);
     if (n != sizeof(header)) {
-        DFU_LOG(1u, 1u, 0x2f5u, fn_load_firmware, header_read_failed, header_read_failed_short, n);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x305u, 0x2f5u), fn_load_firmware, header_read_failed, header_read_failed_short, n);
         CLOSE_PACKAGE_FILE();
         return -1;
     }
     if (header.magic != FWPK_MAGIC) {
-        DFU_LOG(1u, 2u, 0x2fcu, fn_load_firmware, invalid_magic, invalid_magic_short,
+        DFU_LOG(1u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x30cu, 0x2fcu), fn_load_firmware, invalid_magic, invalid_magic_short,
                 header.magic, FWPK_MAGIC);
         CLOSE_PACKAGE_FILE();
         return -1;
     }
-    DFU_LOG(4u, 2u, 0x301u, fn_load_firmware, package_info, package_info_short,
+    DFU_LOG(4u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x311u, 0x301u), fn_load_firmware, package_info, package_info_short,
             header.version, header.count);
     for (uint32_t i = 0; i < header.count; i++) {
         n = file_read(&record, 1u, sizeof(record), g2_touch_fw_package_file);
         if (n != sizeof(record)) {
-            DFU_LOG(1u, 2u, 0x307u, fn_load_firmware, record_read_failed,
+            DFU_LOG(1u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x317u, 0x307u), fn_load_firmware, record_read_failed,
                     record_read_failed_short, i, n);
             CLOSE_PACKAGE_FILE();
             return -1;
         }
-        DFU_LOG(4u, 5u, 0x30du, fn_load_firmware, record_info, record_info_short,
+        DFU_LOG(4u, 5u, G2_FW_SINCE(2, 2, 7, 14, 0x31du, 0x30du), fn_load_firmware, record_info, record_info_short,
                 i, record.type, record.size, record.offset, record.crc32);
         if (record.type == FWPK_TYPE_TOUCH) {
             found = true;
@@ -692,26 +693,26 @@ int32_t load_touch_firmware_from_package(void)
         }
     }
     if (!found) {
-        DFU_LOG(1u, 0u, 0x316u, fn_load_firmware, firmware_not_found, firmware_not_found_short);
+        DFU_LOG(1u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x326u, 0x316u), fn_load_firmware, firmware_not_found, firmware_not_found_short);
         CLOSE_PACKAGE_FILE();
         return -1;
     }
     g2_touch_fw_image = file_heap_allocate(record.size);
     if (g2_touch_fw_image == NULL) {
-        DFU_LOG(1u, 1u, 0x31eu, fn_load_firmware, alloc_failed, alloc_failed_short, record.size);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x32eu, 0x31eu), fn_load_firmware, alloc_failed, alloc_failed_short, record.size);
         CLOSE_PACKAGE_FILE();
         return -1;
     }
     ret = file_seek(g2_touch_fw_package_file, (int32_t)record.offset, 0);
     if (ret != 0) {
-        DFU_LOG(1u, 1u, 0x326u, fn_load_firmware, seek_failed, seek_failed_short, ret);
+        DFU_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x336u, 0x326u), fn_load_firmware, seek_failed, seek_failed_short, ret);
         free_touch_firmware_memory();
         CLOSE_PACKAGE_FILE();
         return -1;
     }
     n = file_read(g2_touch_fw_image, 1u, record.size, g2_touch_fw_package_file);
     if (n != record.size) {
-        DFU_LOG(1u, 2u, 0x32fu, fn_load_firmware, data_read_failed, data_read_failed_short,
+        DFU_LOG(1u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x33fu, 0x32fu), fn_load_firmware, data_read_failed, data_read_failed_short,
                 n, record.size);
         free_touch_firmware_memory();
         CLOSE_PACKAGE_FILE();
@@ -720,7 +721,7 @@ int32_t load_touch_firmware_from_package(void)
     CLOSE_PACKAGE_FILE();
     n = semantic_TouchCrc32(g2_touch_fw_image, record.size);
     if (n != record.crc32) {
-        DFU_LOG(1u, 2u, 0x33bu, fn_load_firmware, crc_mismatch, crc_mismatch_short,
+        DFU_LOG(1u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x34bu, 0x33bu), fn_load_firmware, crc_mismatch, crc_mismatch_short,
                 n, record.crc32);
         free_touch_firmware_memory();
         return -1;
@@ -742,13 +743,13 @@ void semantic_TouchFormatVersion(uint32_t version, char *buf, uint32_t size)
 
 uint32_t isTouchNeedUpgrade(uint32_t current, uint32_t package)
 {
-    DFU_LOG(3u, 2u, 0x354u, fn_need_upgrade, version_compare, version_compare_short,
+    DFU_LOG(3u, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x364u, 0x354u), fn_need_upgrade, version_compare, version_compare_short,
             current, package);
     if (current == package) {
-        DFU_LOG(3u, 0u, 0x357u, fn_need_upgrade, version_same, version_same_short);
+        DFU_LOG(3u, 0u, G2_FW_SINCE(2, 2, 7, 14, 0x367u, 0x357u), fn_need_upgrade, version_same, version_same_short);
         return 0u;
     }
-    DFU_LOG(3u, 8u, 0x35fu, fn_need_upgrade, upgrade_needed, upgrade_needed_short,
+    DFU_LOG(3u, 8u, G2_FW_SINCE(2, 2, 7, 14, 0x36fu, 0x35fu), fn_need_upgrade, upgrade_needed, upgrade_needed_short,
             current >> 24, (current & 0xffffffu) >> 16, (current & 0xffffu) >> 8, current & 0xffu,
             package >> 24, (package & 0xffffffu) >> 16, (package & 0xffffu) >> 8, package & 0xffu);
     return 1u;

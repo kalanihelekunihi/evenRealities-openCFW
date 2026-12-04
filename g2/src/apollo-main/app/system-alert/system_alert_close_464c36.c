@@ -1,5 +1,6 @@
 /* Native RequestDisplayStop 0x464c36. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern int32_t audio_uart_master_request_core_464772(uint32_t,const void *,uint32_t,
                                                       uint32_t,uint32_t,uint32_t,uint32_t);
 extern uint32_t audio_log_flags(void);
@@ -16,7 +17,7 @@ void audio_system_alert_close_464c36(uint32_t application_id,uint32_t payload,
     const uint16_t id=(uint16_t)application_id;
     const uint16_t bytes=(uint16_t)length;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x7fu,message,id,bytes);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 0x82u, 0x7fu),message,id,bytes);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,compact,compact,id,bytes);
     (void)audio_uart_master_request_core_464772(id,(const void *)(uintptr_t)payload,

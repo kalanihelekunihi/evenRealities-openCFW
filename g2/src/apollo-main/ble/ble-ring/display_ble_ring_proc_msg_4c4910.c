@@ -1,6 +1,7 @@
 /* Native BLE ring client entries 0x4c46c0, 0x4c46d0, 0x4c48ac,
  * and APP_BleRingProcMsg 0x4c4910. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 struct audio_ble_ring_handler_state {
@@ -110,7 +111,7 @@ void audio_ble_ring_receive_data_4c48ac(const uint8_t *message)
     if (handle != state->service_handles[1])
         return;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, receive_fn, 0xccu, receive_text);
+        audio_log_extended(3u, module, path, receive_fn, G2_FW_SINCE(2, 2, 7, 14, 0xe8u, 0xccu), receive_text);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x0c000000u, receive_short, receive_short);
     uint32_t data = (uint32_t)message[4] | ((uint32_t)message[5] << 8) |

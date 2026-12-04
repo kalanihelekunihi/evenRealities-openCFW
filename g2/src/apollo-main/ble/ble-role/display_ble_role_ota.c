@@ -1,5 +1,6 @@
 /* Native 0x4487ac, 0x46f258, and 0x46f1d0. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t *audio_ble_slave_connection_info; /* pointer cell RAM 0x20074330 */
 extern volatile uint8_t audio_ota_transfer_flag; /* RAM 0x20072730 */
 extern uint8_t audio_uart_device_role_get(void); /* selected 0x45a568 */
@@ -24,7 +25,7 @@ uint32_t audio_ota_transfer_active(void) {
 /* Stock 0x0046F258 (APP_IsLeftSlaveRole) */
 uint32_t audio_app_is_left_slave_role(void) {
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,left_function,795u,left_message,
+        audio_log_extended(4u,module,path,left_function,G2_FW_SINCE(2, 2, 7, 14, 849u, 795u),left_message,
                            audio_ble_slave_connection_info[31u],audio_uart_device_role_get());
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,left_short,left_short,
@@ -34,7 +35,7 @@ uint32_t audio_app_is_left_slave_role(void) {
 /* Stock 0x0046F1D0 (APP_IsLocalSlaveAsCmdRole) */
 uint32_t audio_app_is_local_slave_cmd_role(void) {
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,cmd_function,788u,cmd_message,
+        audio_log_extended(4u,module,path,cmd_function,G2_FW_SINCE(2, 2, 7, 14, 842u, 788u),cmd_message,
                            audio_ble_slave_connection_info[31u],audio_uart_device_role_get());
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,cmd_short,cmd_short,

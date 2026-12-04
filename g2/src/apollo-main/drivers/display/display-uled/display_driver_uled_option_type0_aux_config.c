@@ -1,5 +1,6 @@
 /* Apollo S200 JBD4010 brightness command sequence at 0x592e9c. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 
 extern uint32_t display_driver_uled_mode_45a568(void);
 extern uint32_t g2_flashdb_candidate_flags(void);
@@ -18,7 +19,7 @@ void display_driver_uled_type0_aux_config_592e9c(uint32_t first,
     if (g2_flashdb_candidate_flags() & 2u)
         g2_flashdb_candidate_log(3u,"driver.jbd4010" /* stock 0x785c90 */,
             "D:\\01_workspace\\s200_ap510b_iar_git\\driver\\uled\\jbd4010\\drv_mspi_jbd4010.c" /* stock 0x6f313c */,
-            "am_devices_mspi_jbd4010_setBrightness" /* stock 0x74986c */,0x23cu,
+            "am_devices_mspi_jbd4010_setBrightness" /* stock 0x74986c */,G2_FW_SINCE(2, 2, 7, 14, 0x23eu, 0x23cu),
             "jbd setBright: eye=%s level=%d lum=%d current=%d" /* stock 0x728f74 */,kind,first,second,third);
     if ((g2_flashdb_candidate_flags() & 1u) ||
         (g2_flashdb_candidate_flags() & 4u))

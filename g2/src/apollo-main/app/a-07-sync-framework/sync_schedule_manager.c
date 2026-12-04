@@ -12,6 +12,7 @@
  * event bit 2 (SyncModuleSendDataHandler 0x45e664). Idle input events start
  * apps locally through MasterDisplayStart (0x464b2e). */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 /* Sync packet node; same layout as the send-queue node consumed by 0x45e664. */
@@ -259,30 +260,30 @@ void audio_uart_master_scheduler_thread(void *argument)
     if (g2_disp_start_blocking_mutex == NULL) {
         g2_disp_start_blocking_mutex = osMutexNew(&disp_start_mutex_attr);
         if (g2_disp_start_blocking_mutex == NULL)
-            log0(1u, 0x307u, e_mutex_failed, c_mutex_failed);
+            log0(1u, G2_FW_SINCE(2, 2, 7, 14, 0x30bu, 0x307u), e_mutex_failed, c_mutex_failed);
     }
     if (g2_disp_start_blocking_timer == NULL) {
         g2_disp_start_blocking_timer = osTimerNew(DispStartBlocking_TimerCb_45bc06, 0u, NULL, NULL);
         if (g2_disp_start_blocking_timer == NULL)
-            log0(1u, 0x30du, e_timer_failed, c_timer_failed);
+            log0(1u, G2_FW_SINCE(2, 2, 7, 14, 0x311u, 0x30du), e_timer_failed, c_timer_failed);
     }
 
     for (;;) {
         packet = NULL;
         if (osMessageQueueGet(audio_uart_master_schedule_queue, &packet, NULL, UINT32_MAX) != 0)
             continue;
-        log1(4u, 0x314u, e_packet_ptr, c_packet_ptr, (uint32_t)(uintptr_t)packet);
+        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x318u, 0x314u), e_packet_ptr, c_packet_ptr, (uint32_t)(uintptr_t)packet);
         if (packet == NULL) {
-            log0(2u, 0x316u, e_null_data, c_null_data);
+            log0(2u, G2_FW_SINCE(2, 2, 7, 14, 0x31au, 0x316u), e_null_data, c_null_data);
             continue;
         }
-        log1(4u, 0x31bu, e_event_type, c_event_type, packet->type);
-        log1(4u, 0x31cu, e_length, c_length, packet->size);
+        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x31fu, 0x31bu), e_event_type, c_event_type, packet->type);
+        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x320u, 0x31cu), e_length, c_length, packet->size);
         for (int32_t i = 0; i < (int32_t)packet->size; i++) {
             /* per-byte dump compiled out in stock; the empty loop remains */
         }
         uint16_t command_word = (uint16_t)(packet->payload[0] | (packet->payload[1] << 8));
-        log1(4u, 0x322u, e_packet_cmd, c_packet_cmd, command_word);
+        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x326u, 0x322u), e_packet_cmd, c_packet_cmd, command_word);
         uint8_t command = (uint8_t)(command_word >> 8);
 
         if (g2_sync_system_disp_status == 0u) {
@@ -292,20 +293,20 @@ void audio_uart_master_scheduler_thread(void *argument)
                     const sync_payload_t *payload = (const sync_payload_t *)packet->payload;
                     if (audio_uart_display_audio_terminal_mode_45bbf4() == 1u &&
                         payload->app_id != APP_ID_TERMINAL) {
-                        log1(3u, 0x32cu, e_terminal_app, c_terminal_app, payload->app_id);
+                        log1(3u, G2_FW_SINCE(2, 2, 7, 14, 0x330u, 0x32cu), e_terminal_app, c_terminal_app, payload->app_id);
                         packet_free(packet);
-                    } else if (forward(&packet, 0x333u) == 0) {
+                    } else if (forward(&packet, G2_FW_SINCE(2, 2, 7, 14, 0x337u, 0x333u)) == 0) {
                         current_app = payload->app_id;
                         pending = 0u;
-                        log0(3u, 0x33bu, e_startup_done, c_startup_done);
+                        log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x33fu, 0x33bu), e_startup_done, c_startup_done);
                         g2_sync_system_disp_status = 1u;
                         audio_uart_display_audio_finalize();
                         g2_sync_schedule_startup_word = 0u;
                     }
                 } else {
-                    log0(3u, 0x340u, e_launch_failed, c_launch_failed);
+                    log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x344u, 0x340u), e_launch_failed, c_launch_failed);
                     if (g2_disp_start_blocking_flag == 1u)
-                        log0(3u, 0x342u, e_blocking_set, c_blocking_set);
+                        log0(3u, G2_FW_SINCE(2, 2, 7, 14, 0x346u, 0x342u), e_blocking_set, c_blocking_set);
                     packet_free(packet);
                 }
             } else if (command == CMD_INPUT) {

@@ -1,6 +1,7 @@
 /* Native ANCC notification update 0x4bee5a, list push 0x4bec20,
  * and remove callback 0x4bee0a. Live ANCC state is externally placed. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_ancc_state[]; /* RAM 0x200695c8 */
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -43,7 +44,7 @@ void audio_ble_ancc_remove_callback_4bee0a(const uint8_t *item){
     static const char message[]="Nofity removed, category_id = %d";
     static const char compact[]="[ble.ancc]Nofity removed, category_id = %d";
     if(audio_log_level()&2u)
-        audio_log_extended(4u,module,path,fn,0x185u,message,item[2u]);
+        audio_log_extended(4u,module,path,fn,G2_FW_SINCE(2, 2, 7, 14, 0x18du, 0x185u),message,item[2u]);
     if((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10400000u,compact,compact,item[2u]);
 }

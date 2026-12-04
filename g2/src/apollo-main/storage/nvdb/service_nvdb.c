@@ -10,6 +10,7 @@
  * The FlashDB calls are pinned upstream functions (fdb_kvdb_control,
  * fdb_kvdb_init, fdb_kv_set_default); only their stock addresses appear here. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "nvdb_internal.h"
 
@@ -110,18 +111,18 @@ void service_nvdb_defaults_validate(void)
             continue;
         if (SVC_FlashDBBlobRead(NVDB_DB_INDEX, node->key, node->value,
                                 (uint16_t)node->value_len) == 0u)
-            LOG(1u, validate_fn, 0x92u, 0x04800000u, read_fail, read_fail_short,
+            LOG(1u, validate_fn, G2_FW_SINCE(2, 2, 7, 14, 0x93u, 0x92u), 0x04800000u, read_fail, read_fail_short,
                 (int32_t)i, g2_nvdb_default_kvs[i].key);
         if (audio_uart_font_path_compare(g2_nvdb_default_kvs[i].key, key_sys_dt) != 0)
             continue;
         nvdbSysDtMarkLegacyPsn();
         if (SVC_ReadPSNFromOTP(g2_otp_psn, NULL) == 0) {
-            LOG(3u, validate_fn, 0x9au, 0x0c800000u, otp_ok, otp_ok_short,
+            LOG(3u, validate_fn, G2_FW_SINCE(2, 2, 7, 14, 0x9bu, 0x9au), 0x0c800000u, otp_ok, otp_ok_short,
                 g2_otp_psn, SYS_DT->psn);
             audio_uart_checksum_copy(SYS_DT->psn, g2_otp_psn, 14u);
             SYS_DT->psn[14] = '\0';
         } else {
-            LOG(1u, validate_fn, 0xa0u, 0x04000000u, otp_fail, otp_fail_short);
+            LOG(1u, validate_fn, G2_FW_SINCE(2, 2, 7, 14, 0xa1u, 0xa0u), 0x04000000u, otp_fail, otp_fail_short);
         }
     }
 }

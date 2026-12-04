@@ -1,5 +1,6 @@
 /* SlaveDispalyCommandReplyListener, native 0x45adf4. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
@@ -44,16 +45,16 @@ uint32_t audio_uart_listener_slave2(void *tf,const void *message,
     uint16_t count=*(const uint16_t *)(const void *)(msg+12u);
     uint16_t command=*(const uint16_t *)(const void *)data;
     uint8_t kind=data[1u];
-    log1(4u,0x149u,length_text,length_short,count);
+    log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x14du, 0x149u),length_text,length_short,count);
     uint32_t line;
     const char *full,*short_text;
-    if(kind==1u) {line=0x14du;full=start_text;short_text=start_short;}
-    else if(kind==3u) {line=0x15eu;full=refresh_text;short_text=refresh_short;}
+    if(kind==1u) {line=G2_FW_SINCE(2, 2, 7, 14, 0x151u, 0x14du);full=start_text;short_text=start_short;}
+    else if(kind==3u) {line=G2_FW_SINCE(2, 2, 7, 14, 0x162u, 0x15eu);full=refresh_text;short_text=refresh_short;}
     else if(kind==5u||kind==16u) {
-        line=kind==5u?0x16fu:0x181u;
+        line=kind==5u?G2_FW_SINCE(2, 2, 7, 14, 0x173u, 0x16fu):G2_FW_SINCE(2, 2, 7, 14, 0x185u, 0x181u);
         full=stop_text;short_text=stop_short;
     } else {
-        log1(2u,0x193u,unknown_text,unknown_short,command);
+        log1(2u,G2_FW_SINCE(2, 2, 7, 14, 0x197u, 0x193u),unknown_text,unknown_short,command);
         return 1u;
     }
     log1(4u,line,full,short_text,count);

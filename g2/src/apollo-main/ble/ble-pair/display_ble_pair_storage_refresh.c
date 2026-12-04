@@ -1,5 +1,6 @@
 /* Native 0x4b4720 tail wrapper and AppDbReloadResolvingList 0x47b4d4. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern void DmPrivClearResList(void);
 extern void audio_ble_subsystem_child_479418(void); /* selected AppLoadResList */
 extern uint32_t audio_log_flags(void);
@@ -15,12 +16,12 @@ static const char function[]="AppDbReloadResolvingList";
 } while(0)
 /* Stock 0x47B4D4 (FUN_0047b4d4, AppDbReloadResolvingList) */
 void audio_ble_pair_storage_refresh(void) {
-    LOG(0x706u,
+    LOG(G2_FW_SINCE(2, 2, 7, 14, 0x877u, 0x706u),
         "AppDbReloadResolvingList: Forcing reload of resolving list",
         "[ble.smpdb]AppDbReloadResolvingList: Forcing reload of resolving list");
     DmPrivClearResList();
     audio_ble_subsystem_child_479418();
-    LOG(0x70eu,
+    LOG(G2_FW_SINCE(2, 2, 7, 14, 0x87fu, 0x70eu),
         "AppDbReloadResolvingList: Resolving list reloaded",
         "[ble.smpdb]AppDbReloadResolvingList: Resolving list reloaded");
 }

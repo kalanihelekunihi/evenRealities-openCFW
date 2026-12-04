@@ -565,7 +565,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         /* 2.2.7.14 samples the RSSI and logs it at info level 4. */
         ble_diag_rssi_sample(2u, rssi);
-        MASTER_LOG(4u, fn_proc_msg, 911u, 0x11c00000u,
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 1073u, 911u), 0x11c00000u,
                    "Master connected to slave RSSI: %d dBm, Peer Address: %02X:%02X:%02X:%02X:%02X:%02X",
                    rssi, peer[5], peer[4], peer[3], peer[2], peer[1], peer[0]);
 #else

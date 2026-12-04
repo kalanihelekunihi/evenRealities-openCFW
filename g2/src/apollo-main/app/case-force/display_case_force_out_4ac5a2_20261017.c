@@ -1,5 +1,6 @@
 /* Stock Main BoxDetect_SetForceOutBox 0x4ac5a2. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include "../case-reconnect/case_reconnect_state.h"
 extern uint32_t audio_log_level(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
@@ -26,12 +27,12 @@ void audio_uart_case_force_out_4ac5a2(uint32_t value)
     uint8_t flag=(uint8_t)value;
     if (audio_uart_case_status_disabled==flag) {
         log_flag("force out box flag already %d",
-                 "[box.detect]force out box flag already %d",0x195u,flag);
+                 "[box.detect]force out box flag already %d",G2_FW_SINCE(2, 2, 7, 14, 0x1a7u, 0x195u),flag);
         return;
     }
     audio_uart_case_status_disabled=flag;
     log_flag("force out box flag set to %d",
-             "[box.detect]force out box flag set to %d",0x19au,flag);
+             "[box.detect]force out box flag set to %d",G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x19au),flag);
     audio_uart_case_force_out_apply_4ac798();
     audio_uart_case_display_refresh_4abf86();
     audio_uart_case_notify_4abec8();

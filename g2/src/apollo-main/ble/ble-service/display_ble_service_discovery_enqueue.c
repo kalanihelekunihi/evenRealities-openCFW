@@ -1,6 +1,7 @@
 /* Product APP_StartServiceDiscovery 0x5354c2, currently referenced by
  * audio_ble_comm_disconnect_delayed. Native diagnostics and message effects. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern void audio_event_loop_remove_delayed(void (*callback)(void));
 extern uint8_t *audio_ble_pair_record(uint8_t connection);
 extern void audio_ble_pair_record_clear_a(uint8_t *record,uint8_t flag);
@@ -26,7 +27,7 @@ void audio_ble_comm_disconnect_delayed(uint8_t connection)
     static const char reset_compact[]="[ble.disc][Service Discovery] Reset discovery status in APP_StartServiceDiscovery";
     audio_event_loop_remove_delayed((void (*)(void))audio_ble_comm_disconnect_delayed);
     if (audio_log_flags()&2u)
-        audio_log_extended(4u,module,source,function,0xd9u,format,connection,unallocated_message,audio_ble_discovery_handler_id_20074f8a);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x1a5u, 0xd9u),format,connection,unallocated_message,audio_ble_discovery_handler_id_20074f8a);
     uint32_t flags=audio_log_flags();
     if ((flags&1u)||((flags=audio_log_flags())&4u))
         (void)compressed_log_output(0x10c00000u,compact,compact,connection,unallocated_message,audio_ble_discovery_handler_id_20074f8a);
@@ -35,7 +36,7 @@ void audio_ble_comm_disconnect_delayed(uint8_t connection)
         audio_ble_pair_record_clear_a(record,0u);
         audio_ble_pair_record_clear_b(record,0u);
         if (audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,0xe1u,reset);
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x1adu, 0xe1u),reset);
         flags=audio_log_flags();
         if ((flags&1u)||((flags=audio_log_flags())&4u))
             (void)compressed_log_output(0x10000000u,reset_compact,reset_compact);

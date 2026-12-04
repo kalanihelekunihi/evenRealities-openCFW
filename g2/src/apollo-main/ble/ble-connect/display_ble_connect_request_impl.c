@@ -1,6 +1,7 @@
 /* Native _connectParamReq_impl 0x47720c: connection profile arbitration,
  * duplicate backoff and WSF event submission. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern void *audio_ble_dm_conn_params(void); /* native 0x46efcc */
 extern uint8_t *audio_ble_cached_conn_params; /* pointer cell RAM 0x2007433c */
 extern volatile uint8_t audio_ble_connect_request_pending; /* RAM 0x20074f91 */
@@ -53,25 +54,25 @@ static void log_three(uint32_t line,const char *text,const char *short_text,
 void audio_ble_connect_param_request_impl(uint8_t mode) {
     uint8_t *conn=(uint8_t *)audio_ble_dm_conn_params();
     if(conn==0||conn[4u]==0u||conn[4u]>3u) {
-        log_one(2u,237u,5u,0x08400000u,invalid,invalid_short,(uint32_t)(uintptr_t)conn);
+        log_one(2u,G2_FW_SINCE(2, 2, 7, 14, 238u, 237u),5u,0x08400000u,invalid,invalid_short,(uint32_t)(uintptr_t)conn);
         audio_ble_connect_request_pending=0u;
         return;
     }
     uint8_t *cached=audio_ble_cached_conn_params;
-    log_three(242u,mode_message,mode_short,mode,audio_ble_current_conn_mode,
+    log_three(G2_FW_SINCE(2, 2, 7, 14, 243u, 242u),mode_message,mode_short,mode,audio_ble_current_conn_mode,
               audio_ble_requested_conn_mode);
     uint32_t milliseconds=((uint32_t)half(cached,24u)*1250u)/1000u;
-    log_one(4u,243u,5u,0x10400000u,interval,interval_short,milliseconds);
-    log_one(4u,244u,5u,0x10400000u,latency,latency_short,half(cached,26u));
-    log_one(4u,245u,5u,0x10400000u,timeout,timeout_short,
+    log_one(4u,G2_FW_SINCE(2, 2, 7, 14, 244u, 243u),5u,0x10400000u,interval,interval_short,milliseconds);
+    log_one(4u,G2_FW_SINCE(2, 2, 7, 14, 245u, 244u),5u,0x10400000u,latency,latency_short,half(cached,26u));
+    log_one(4u,G2_FW_SINCE(2, 2, 7, 14, 246u, 245u),5u,0x10400000u,timeout,timeout_short,
             ((uint32_t)half(cached,28u)*10000u)/1000u);
     if(mode==0xa4u) {
         uint8_t status=(uint8_t)audio_ble_is_conn_params_slow(cached);
-        log_three(248u,slow_message,slow_short,mode,audio_ble_current_conn_mode,status);
+        log_three(G2_FW_SINCE(2, 2, 7, 14, 249u, 248u),slow_message,slow_short,mode,audio_ble_current_conn_mode,status);
         if(status==0xa4u) {audio_ble_current_conn_mode=0xa4u;return;}
     } else if(mode==0xa3u) {
         uint8_t status=(uint8_t)audio_ble_is_conn_params_fast(cached);
-        log_three(255u,fast_message,fast_short,mode,audio_ble_current_conn_mode,status);
+        log_three(G2_FW_SINCE(2, 2, 7, 14, 256u, 255u),fast_message,fast_short,mode,audio_ble_current_conn_mode,status);
         if(status==0xa3u) {
             audio_ble_current_conn_mode=0xa3u;
             audio_ble_connect_request_pending=0u;
@@ -79,13 +80,13 @@ void audio_ble_connect_param_request_impl(uint8_t mode) {
         }
     }
     if(audio_ble_connect_request_pending!=0u&&mode==audio_ble_requested_conn_mode) {
-        log_one(4u,265u,5u,0x10400000u,duplicate,duplicate_short,mode);
+        log_one(4u,G2_FW_SINCE(2, 2, 7, 14, 266u, 265u),5u,0x10400000u,duplicate,duplicate_short,mode);
         audio_ble_connect_request_pending=0u;
         (void)audio_event_loop_remove_delayed((void (*)(void))audio_ble_connect_param_request);
         audio_event_loop_push_delayed((void (*)(void))audio_ble_connect_param_request,mode,10000u);
         return;
     }
-    log_one(4u,272u,5u,0x10400000u,update,update_short,mode);
+    log_one(4u,G2_FW_SINCE(2, 2, 7, 14, 273u, 272u),5u,0x10400000u,update,update_short,mode);
     audio_ble_connect_request_pending=1u;
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(message!=0) {

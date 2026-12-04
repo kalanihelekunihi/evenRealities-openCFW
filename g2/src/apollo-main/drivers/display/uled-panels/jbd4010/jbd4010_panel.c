@@ -13,6 +13,7 @@
  * Pixel data goes out in quad mode with instruction 0x62 and a 32-bit address
  * word ((row << 10) & 0x7fc00 | column & 0x3ff) << 8 | 0xff, 640x480 at 4 bpp. */
 #include <stdint.h>
+#include "../../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "../uled_mspi_request.h"
 
@@ -194,7 +195,7 @@ uint32_t am_devices_jbd4010_set_mode(uint8_t mode)
     audio_uart_buffer_zero(scratch, sizeof scratch, 0u);
     if (mode == 0x71u || mode == 0x72u || mode == 0x73u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, mode_fn, 0x342u, mode_set, mode);
+            audio_log_extended(2u, module_tag, source_file, mode_fn, G2_FW_SINCE(2, 2, 7, 14, 0x34au, 0x342u), mode_set, mode);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08400000u, mode_set_short, mode_set_short, mode);
         (void)display_driver_uled_command_5926ee(mode, scratch, 0u);
@@ -206,7 +207,7 @@ uint32_t am_devices_jbd4010_set_mode(uint8_t mode)
     }
     if (mode == JBD_MODE_SEQUENCE) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, mode_fn, 0x34au, mode_set, mode);
+            audio_log_extended(2u, module_tag, source_file, mode_fn, G2_FW_SINCE(2, 2, 7, 14, 0x352u, 0x34au), mode_set, mode);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08400000u, mode_set_short, mode_set_short, mode);
         (void)display_driver_uled_command_5926ee(JBD_MODE_A, scratch, 0u);
@@ -218,7 +219,7 @@ uint32_t am_devices_jbd4010_set_mode(uint8_t mode)
         return 0u;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module_tag, source_file, mode_fn, 0x353u, mode_fail, mode);
+        audio_log_extended(1u, module_tag, source_file, mode_fn, G2_FW_SINCE(2, 2, 7, 14, 0x35bu, 0x353u), mode_fail, mode);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x04400000u, mode_fail_short, mode_fail_short, mode);
     return UINT32_MAX;

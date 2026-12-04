@@ -1,5 +1,6 @@
 /* Native DEV_ResourceInit 0x4c632c, the call edge into hand-record init. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 struct timer_attributes {const char *name;uint32_t flags;void *control_block;uint32_t control_block_size;};
 extern uint8_t audio_device_manager_state[]; /* RAM 0x2000060c */
 extern void *audio_device_manager_timer; /* RAM 0x200744c0 */
@@ -35,11 +36,11 @@ void audio_device_manager_resource_init_4c632c(void) {
     void **queue=(void **)(void *)(audio_device_manager_state+0x0cu);
     *queue=audio_queue_new(50u,8u,0);
     if(*queue==0) {
-        LOG(1u,0xa7u,0x04000000u,
+        LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0xadu, 0xa7u),0x04000000u,
             "[DEV_ResourceInit]osMessageQueueNew fail",
             "[device_mgr][DEV_ResourceInit]osMessageQueueNew fail");
     } else {
-        LOG(4u,0xabu,0x10400000u,
+        LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0xb1u, 0xabu),0x10400000u,
             "[DEV_ResourceInit]osMessageQueueNew:0x%x, success",
             "[device_mgr][DEV_ResourceInit]osMessageQueueNew:0x%x, success",*queue);
     }
@@ -47,11 +48,11 @@ void audio_device_manager_resource_init_4c632c(void) {
         audio_device_manager_timer=audio_uart_timer_new(audio_device_manager_timer_callback_4c661c,
                                                          1u,0,&timer_attrs);
         if(audio_device_manager_timer==0) {
-            LOG(1u,0xb5u,0x04000000u,
+            LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 0xbbu, 0xb5u),0x04000000u,
                 "[DEV_ResourceInit]osTimerNew failed",
                 "[device_mgr][DEV_ResourceInit]osTimerNew failed");
         } else {
-            LOG(4u,0xb9u,0x10000000u,
+            LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0xbfu, 0xb9u),0x10000000u,
                 "[DEV_ResourceInit]osTimerNew success",
                 "[device_mgr][DEV_ResourceInit]osTimerNew success");
             (void)osTimerStart(audio_device_manager_timer,1000u);

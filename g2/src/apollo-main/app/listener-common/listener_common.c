@@ -1,6 +1,7 @@
 /* Native UserDataReplyListener 0x45b588 and PeerDataReplyListener 0x45b6e4.
  * The 24-byte TinyFrame response record is handed to native 0x49225a. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
@@ -77,11 +78,11 @@ static uint32_t listener(void *tf,const void *message,uint8_t command,
 uint32_t audio_uart_listener_common1(void *tf,const void *message,
                                       uint32_t unused3,uint32_t unused4) {
     (void)unused3;(void)unused4;
-    return listener(tf,message,9u,10u,user,0x20bu);
+    return listener(tf,message,9u,10u,user,G2_FW_SINCE(2, 2, 7, 14, 0x20fu, 0x20bu));
 }
 /* Stock 0x45B6E4 (PeerDataReplyListener) */
 uint32_t audio_uart_listener_common4(void *tf,const void *message,
                                       uint32_t unused3,uint32_t unused4) {
     (void)unused3;(void)unused4;
-    return listener(tf,message,12u,13u,peer,0x228u);
+    return listener(tf,message,12u,13u,peer,G2_FW_SINCE(2, 2, 7, 14, 0x22cu, 0x228u));
 }

@@ -15,6 +15,7 @@
  * (teleprompt_request_display). While the page is in front, a 20 s phone
  * heartbeat watchdog closes it. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 
 #define WAIT_FOREVER 0xffffffffu
@@ -198,10 +199,10 @@ int32_t teleprompt_action_mutex_init_internal_5899a4(void)
     if (g2_teleprompt_action_mutex_20074a68 == NULL) {
         g2_teleprompt_action_mutex_20074a68 = osMutexNew(g2_teleprompt_action_mutex_attr_7896e0);
         if (g2_teleprompt_action_mutex_20074a68 == NULL) {
-            TP_LOG(1u, fn_mutex_init, 0x4eu, 0x04000000u, msg_mutex_failed);
+            TP_LOG(1u, fn_mutex_init, G2_FW_SINCE(2, 2, 7, 14, 0x4fu, 0x4eu), 0x04000000u, msg_mutex_failed);
             return -1;
         }
-        TP_LOG(4u, fn_mutex_init, 0x51u, 0x10000000u, msg_mutex_created);
+        TP_LOG(4u, fn_mutex_init, G2_FW_SINCE(2, 2, 7, 14, 0x52u, 0x51u), 0x10000000u, msg_mutex_created);
     }
     return 0;
 }
@@ -212,13 +213,13 @@ uint32_t teleprompt_action_lock_589a4e(void)
     int32_t status;
 
     if (g2_teleprompt_action_mutex_20074a68 == NULL && teleprompt_action_mutex_init_internal_5899a4() != 0) {
-        TP_LOG(1u, fn_lock, 0x60u, 0x04000000u, msg_lock_init_failed);
+        TP_LOG(1u, fn_lock, G2_FW_SINCE(2, 2, 7, 14, 0x61u, 0x60u), 0x04000000u, msg_lock_init_failed);
         return 0u;
     }
     status = osMutexAcquire(g2_teleprompt_action_mutex_20074a68, WAIT_FOREVER);
     if (status == 0)
         return 1u;
-    TP_LOG(1u, fn_lock, 0x67u, 0x04400000u, msg_acquire_failed, status);
+    TP_LOG(1u, fn_lock, G2_FW_SINCE(2, 2, 7, 14, 0x68u, 0x67u), 0x04400000u, msg_acquire_failed, status);
     return 0u;
 }
 
@@ -230,7 +231,7 @@ void teleprompt_action_unlock_589b08(void)
         return;
     status = osMutexRelease(g2_teleprompt_action_mutex_20074a68);
     if (status != 0)
-        TP_LOG(1u, fn_unlock, 0x75u, 0x04400000u, msg_release_failed, status);
+        TP_LOG(1u, fn_unlock, G2_FW_SINCE(2, 2, 7, 14, 0x76u, 0x75u), 0x04400000u, msg_release_failed, status);
 }
 
 /* Stock teleprompt_request_display: send {event, value} to the app 6 page
@@ -275,7 +276,7 @@ void teleprompt_heartbeat_check_589cca(void)
     diff = osKernelGetTickCount() - g2_teleprompt_heartbeat_tick_20074a64;
     if (diff <= TP_HEARTBEAT_TIMEOUT_MS)
         return;
-    TP_LOG(1u, fn_heartbeat, 0xb2u, 0x04800000u, msg_heartbeat_timeout, diff,
+    TP_LOG(1u, fn_heartbeat, G2_FW_SINCE(2, 2, 7, 14, 0xb3u, 0xb2u), 0x04800000u, msg_heartbeat_timeout, diff,
            TP_HEARTBEAT_TIMEOUT_MS);
     teleprompt_activity_tick_update_589cb4();
     record = heartbeat_exit_record;
@@ -299,7 +300,7 @@ int32_t teleprompt_data_recv_handler_589d74(const uint8_t *msg)
         case 3u: return teleprompt_machine_handler_58c89e(3u, payload, 0x30u);
         case 4u: return teleprompt_machine_handler_58c89e(4u, payload, 0x30u);
         default:
-            TP_LOG(2u, fn_data_recv, 0xcdu, 0x08400000u, msg_unknown_ctrl, payload[0]);
+            TP_LOG(2u, fn_data_recv, G2_FW_SINCE(2, 2, 7, 14, 0xceu, 0xcdu), 0x08400000u, msg_unknown_ctrl, payload[0]);
             return -1;
         }
     case 0x02u: return teleprompt_machine_handler_58c89e(5u, payload, 0xf52u);
@@ -308,7 +309,7 @@ int32_t teleprompt_data_recv_handler_589d74(const uint8_t *msg)
     case 0xa5u: return teleprompt_machine_handler_58c89e(8u, payload, 0x0cu);
     case 0xffu: return teleprompt_machine_handler_58c89e(9u, payload, 0x10u);
     default:
-        TP_LOG(2u, fn_data_recv, 0xdbu, 0x08400000u, msg_unknown_command, msg[0]);
+        TP_LOG(2u, fn_data_recv, G2_FW_SINCE(2, 2, 7, 14, 0xdcu, 0xdbu), 0x08400000u, msg_unknown_command, msg[0]);
         return -1;
     }
 }
@@ -342,7 +343,7 @@ uint32_t teleprompt_page_event_handler_589eb6(void *ctx, uint32_t arg, uint32_t 
         if (teleprompt_ui_state_get_5540b2() == TP_UI_STATE_3)
             break;
         foreground_id = event != NULL ? *event : 0u;
-        TP_LOG(3u, fn_page_event, 0xf7u, 0x0c400000u, msg_foreground, foreground_id);
+        TP_LOG(3u, fn_page_event, G2_FW_SINCE(2, 2, 7, 14, 0xf8u, 0xf7u), 0x0c400000u, msg_foreground, foreground_id);
         if (g2_teleprompt_root_20074a7c != NULL && foreground_id != 0u && foreground_id != 0x21u)
             audio_uart_display_audio_reset_441488(g2_teleprompt_root_20074a7c, 0x7fu, 0u);
         if (foreground_id == 0x22u)
@@ -424,7 +425,7 @@ uint32_t audio_uart_registry_callback_58a130(uint32_t event, const void *payload
     (void)teleprompt_action_lock_589a4e();
     switch (event) {
     case TP_UI_EVT_STARTUP:
-        TP_LOG(3u, fn_ui_event, 0x14du, 0x0c000000u, msg_startup);
+        TP_LOG(3u, fn_ui_event, G2_FW_SINCE(2, 2, 7, 14, 0x14eu, 0x14du), 0x0c000000u, msg_startup);
         g2_teleprompt_start_tick_20074a60 = osKernelGetTickCount();
         request.event = g2_teleprompt_fsm_ctrl.state == 0u ? 1u : 2u;
         ble_state_skip_manual_start(0u);
@@ -446,14 +447,14 @@ uint32_t audio_uart_registry_callback_58a130(uint32_t event, const void *payload
         break;
 
     case TP_UI_EVT_EXIT:
-        TP_LOG(3u, fn_ui_event, 0x164u, 0x0c000000u, msg_exit);
+        TP_LOG(3u, fn_ui_event, G2_FW_SINCE(2, 2, 7, 14, 0x165u, 0x164u), 0x0c000000u, msg_exit);
         teleprompt_file_list_reset();
         teleprompt_page_data_deinit();
         teleprompt_ui_deinit_55462e();
         audio_ble_param_reset_delayed_event(10000u);
         (void)audio_terminal_reset_mode_notice_54f50e(2u);
         if (g2_teleprompt_fsm_ctrl.state == 1u && audio_uart_device_role_get() == 1u) {
-            TP_LOG(3u, fn_ui_event, 0x16cu, 0x0c000000u, msg_notify_close);
+            TP_LOG(3u, fn_ui_event, G2_FW_SINCE(2, 2, 7, 14, 0x16du, 0x16cu), 0x0c000000u, msg_notify_close);
             status = close_status;
             (void)APP_PbTxEncodeStatusNotify(&status);
         }

@@ -5,6 +5,7 @@
  * 0x4b8730 and 0x4b87a4..0x4b87b3. APP_BleConnectTimeoutCheckEvt 0x4b81b8 is
  * in ble/ble-connect. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 #define APP_BLE_PHONE_IOS 3u
 
@@ -37,7 +38,7 @@ uint8_t app_ble_phone_type_get_4b8128(void)
 void app_ble_connect_phone_type_set_4b8140(uint8_t phone_type)
 {
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, s_module, s_path, s_phone_type_set, 0x38cu, s_phone_type_msg,
+        audio_log_extended(4u, s_module, s_path, s_phone_type_set, G2_FW_SINCE(2, 2, 7, 14, 0x432u, 0x38cu), s_phone_type_msg,
                            phone_type == APP_BLE_PHONE_IOS ? s_ios : s_android);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, s_phone_type_short, s_phone_type_short,

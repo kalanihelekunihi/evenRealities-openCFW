@@ -25,6 +25,7 @@
  *             finally wait "[Result]:" (3000) and "SUCC" (2000).
  * Every other wait uses 10000 ticks. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 #include "../gx8002-host/gx8002_host.h"
@@ -384,46 +385,46 @@ int32_t semantic_CodecLoadFirmwarePackage(void)
     boot_found = false;
     fw_found = false;
 
-    DFU_LOG(4u, 0x10400000u, fn_load, 85u, load_start, load_start_s, package_path);
+    DFU_LOG(4u, 0x10400000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 97u, 85u), load_start, load_start_s, package_path);
     g2_codec_dfu_package_file = file_open(package_path, load_mode);
     if (g2_codec_dfu_package_file == NULL) {
-        DFU_LOG(1u, 0x04800000u, fn_load, 91u, load_open, load_open_s, package_path, -1);
+        DFU_LOG(1u, 0x04800000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 103u, 91u), load_open, load_open_s, package_path, -1);
         return -1;
     }
     if (file_read(&header, 1u, sizeof(header), g2_codec_dfu_package_file) != sizeof(header)) {
-        DFU_LOG(1u, 0x04400000u, fn_load, 98u, load_header, load_header_s, ret);
+        DFU_LOG(1u, 0x04400000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 110u, 98u), load_header, load_header_s, ret);
         close_package();
         return -1;
     }
     if (header.magic != CODEC_FWPK_MAGIC) {
-        DFU_LOG(1u, 0x04800000u, fn_load, 105u, bad_magic, bad_magic_s, header.magic,
+        DFU_LOG(1u, 0x04800000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 117u, 105u), bad_magic, bad_magic_s, header.magic,
                 CODEC_FWPK_MAGIC);
         close_package();
         return -1;
     }
-    DFU_LOG(4u, 0x10800000u, fn_load, 110u, load_info, load_info_s, header.version, header.count);
+    DFU_LOG(4u, 0x10800000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 122u, 110u), load_info, load_info_s, header.version, header.count);
 
     for (uint32_t i = 0u; i < header.count; i++) {
         if (file_read(&info, 1u, sizeof(info), g2_codec_dfu_package_file) != sizeof(info)) {
-            DFU_LOG(1u, 0x04800000u, fn_load, 118u, load_record, load_record_s, i, ret);
+            DFU_LOG(1u, 0x04800000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 130u, 118u), load_record, load_record_s, i, ret);
             close_package();
             return -1;
         }
         if (info.type == CODEC_FW_TYPE_BOOT) {
             boot_info = info; /* stock: inline struct copy, no helper call */
             boot_found = true;
-            DFU_LOG(4u, 0x10c00000u, fn_load, 127u, found_boot, found_boot_s, info.size,
+            DFU_LOG(4u, 0x10c00000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 139u, 127u), found_boot, found_boot_s, info.size,
                     info.offset, info.crc32);
         } else if (info.type == CODEC_FW_TYPE_FLASH) {
             fw_info = info; /* stock: inline struct copy, no helper call */
             fw_found = true;
-            DFU_LOG(4u, 0x10c00000u, fn_load, 132u, found_fw, found_fw_s, info.size,
+            DFU_LOG(4u, 0x10c00000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 144u, 132u), found_fw, found_fw_s, info.size,
                     info.offset, info.crc32);
         }
     }
 
     if (!(boot_found && fw_found)) {
-        DFU_LOG(1u, 0x04800000u, fn_load, 138u, load_missing, load_missing_s,
+        DFU_LOG(1u, 0x04800000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 150u, 138u), load_missing, load_missing_s,
                 boot_found ? found_text : missing_text, fw_found ? found_text : missing_text);
         close_package();
         return -1;
@@ -432,14 +433,14 @@ int32_t semantic_CodecLoadFirmwarePackage(void)
     g2_codec_dfu_boot_size = boot_info.size;
     g2_codec_dfu_boot_image = file_heap_allocate(g2_codec_dfu_boot_size);
     if (g2_codec_dfu_boot_image == NULL) {
-        DFU_LOG(1u, 0x04400000u, fn_load, 147u, alloc_boot, alloc_boot_s, g2_codec_dfu_boot_size);
+        DFU_LOG(1u, 0x04400000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 159u, 147u), alloc_boot, alloc_boot_s, g2_codec_dfu_boot_size);
         close_package();
         return -1;
     }
     (void)file_seek(g2_codec_dfu_package_file, (int32_t)boot_info.offset, 0);
     if (file_read(g2_codec_dfu_boot_image, 1u, g2_codec_dfu_boot_size,
                   g2_codec_dfu_package_file) != g2_codec_dfu_boot_size) {
-        DFU_LOG(1u, 0x04800000u, fn_load, 155u, read_boot, read_boot_s, ret,
+        DFU_LOG(1u, 0x04800000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 167u, 155u), read_boot, read_boot_s, ret,
                 g2_codec_dfu_boot_size);
         file_heap_free(g2_codec_dfu_boot_image);
         g2_codec_dfu_boot_image = NULL;
@@ -448,7 +449,7 @@ int32_t semantic_CodecLoadFirmwarePackage(void)
     }
     crc = codec_dfu_crc32_58faac(g2_codec_dfu_boot_image, g2_codec_dfu_boot_size);
     if (crc != boot_info.crc32) {
-        DFU_LOG(1u, 0x04800000u, fn_load, 165u, crc_boot, crc_boot_s, crc, boot_info.crc32);
+        DFU_LOG(1u, 0x04800000u, fn_load, G2_FW_SINCE(2, 2, 7, 14, 177u, 165u), crc_boot, crc_boot_s, crc, boot_info.crc32);
         file_heap_free(g2_codec_dfu_boot_image);
         g2_codec_dfu_boot_image = NULL;
         close_package();
@@ -535,18 +536,18 @@ int32_t semantic_CodecGetPackageVersion(uint32_t *version)
     uint32_t got;
 
     if (version == NULL) {
-        DFU_LOG(1u, 0x04000000u, fn_version, 266u, version_null, version_null_s);
+        DFU_LOG(1u, 0x04000000u, fn_version, G2_FW_SINCE(2, 2, 7, 14, 278u, 266u), version_null, version_null_s);
         return -1;
     }
-    DFU_LOG(4u, 0x10400000u, fn_version, 270u, version_get, version_get_s, package_path);
+    DFU_LOG(4u, 0x10400000u, fn_version, G2_FW_SINCE(2, 2, 7, 14, 282u, 270u), version_get, version_get_s, package_path);
     handle = file_open(package_path, version_mode);
     if (handle == NULL) {
-        DFU_LOG(1u, 0x04400000u, fn_version, 275u, version_open, version_open_s, package_path);
+        DFU_LOG(1u, 0x04400000u, fn_version, G2_FW_SINCE(2, 2, 7, 14, 287u, 275u), version_open, version_open_s, package_path);
         return -1;
     }
     got = file_read(&header, 1u, sizeof(header), handle);
     if (got != sizeof(header)) {
-        DFU_LOG(1u, 0x04400000u, fn_version, 282u, version_header, version_header_s, got);
+        DFU_LOG(1u, 0x04400000u, fn_version, G2_FW_SINCE(2, 2, 7, 14, 294u, 282u), version_header, version_header_s, got);
         if (handle != NULL)
             (void)file_close(handle);
         return -1;
@@ -554,31 +555,31 @@ int32_t semantic_CodecGetPackageVersion(uint32_t *version)
     if (handle != NULL)
         (void)file_close(handle);
     if (header.magic != CODEC_FWPK_MAGIC) {
-        DFU_LOG(1u, 0x04800000u, fn_version, 291u, bad_magic, bad_magic_s, header.magic,
+        DFU_LOG(1u, 0x04800000u, fn_version, G2_FW_SINCE(2, 2, 7, 14, 303u, 291u), bad_magic, bad_magic_s, header.magic,
                 CODEC_FWPK_MAGIC);
         return -1;
     }
     *version = header.version;
-    DFU_LOG(4u, 0x10400000u, fn_version, 296u, version_ok, version_ok_s, *version);
+    DFU_LOG(4u, 0x10400000u, fn_version, G2_FW_SINCE(2, 2, 7, 14, 308u, 296u), version_ok, version_ok_s, *version);
     return 0;
 }
 
 /* 0x578810 (print_bootheader): logs only, nothing is validated. */
 void semantic_CodecValidateFirmwareHeader(const g2_codec_boot_header_t *header)
 {
-    DFU_LOG(4u, 0x10400000u, fn_print, 358u, hdr_chip_id, hdr_chip_id_s, header->chip_id);
-    DFU_LOG(4u, 0x10400000u, fn_print, 359u, hdr_chip_type, hdr_chip_type_s, header->chip_type);
-    DFU_LOG(4u, 0x10400000u, fn_print, 360u, hdr_chip_version, hdr_chip_version_s,
+    DFU_LOG(4u, 0x10400000u, fn_print, G2_FW_SINCE(2, 2, 7, 14, 370u, 358u), hdr_chip_id, hdr_chip_id_s, header->chip_id);
+    DFU_LOG(4u, 0x10400000u, fn_print, G2_FW_SINCE(2, 2, 7, 14, 371u, 359u), hdr_chip_type, hdr_chip_type_s, header->chip_type);
+    DFU_LOG(4u, 0x10400000u, fn_print, G2_FW_SINCE(2, 2, 7, 14, 372u, 360u), hdr_chip_version, hdr_chip_version_s,
             header->chip_version);
-    DFU_LOG(4u, 0x10400000u, fn_print, 361u, hdr_boot_delay, hdr_boot_delay_s,
+    DFU_LOG(4u, 0x10400000u, fn_print, G2_FW_SINCE(2, 2, 7, 14, 373u, 361u), hdr_boot_delay, hdr_boot_delay_s,
             header->boot_delay);
-    DFU_LOG(4u, 0x10400000u, fn_print, 362u, hdr_stage1_size, hdr_stage1_size_s,
+    DFU_LOG(4u, 0x10400000u, fn_print, G2_FW_SINCE(2, 2, 7, 14, 374u, 362u), hdr_stage1_size, hdr_stage1_size_s,
             header->stage1_size);
-    DFU_LOG(4u, 0x10400000u, fn_print, 363u, hdr_stage2_baud, hdr_stage2_baud_s,
+    DFU_LOG(4u, 0x10400000u, fn_print, G2_FW_SINCE(2, 2, 7, 14, 375u, 363u), hdr_stage2_baud, hdr_stage2_baud_s,
             header->stage2_baud_rate);
-    DFU_LOG(4u, 0x10400000u, fn_print, 364u, hdr_stage2_size, hdr_stage2_size_s,
+    DFU_LOG(4u, 0x10400000u, fn_print, G2_FW_SINCE(2, 2, 7, 14, 376u, 364u), hdr_stage2_size, hdr_stage2_size_s,
             header->stage2_size);
-    DFU_LOG(4u, 0x10400000u, fn_print, 365u, hdr_stage2_checksum, hdr_stage2_checksum_s,
+    DFU_LOG(4u, 0x10400000u, fn_print, G2_FW_SINCE(2, 2, 7, 14, 377u, 365u), hdr_stage2_checksum, hdr_stage2_checksum_s,
             header->stage2_checksum);
 }
 
@@ -642,9 +643,9 @@ int32_t semantic_CodecReadBootHeader(void)
 {
     g2_codec_boot_header_t *header = &g2_codec_dfu_boot_header;
 
-    DFU_LOG(4u, 0x10000000u, fn_parse, 421u, parse_start, parse_start_s);
+    DFU_LOG(4u, 0x10000000u, fn_parse, G2_FW_SINCE(2, 2, 7, 14, 433u, 421u), parse_start, parse_start_s);
     if (g2_codec_dfu_boot_image == NULL || g2_codec_dfu_boot_size < CODEC_BOOT_HEADER_SIZE) {
-        DFU_LOG(1u, 0x04000000u, fn_parse, 424u, parse_bad, parse_bad_s);
+        DFU_LOG(1u, 0x04000000u, fn_parse, G2_FW_SINCE(2, 2, 7, 14, 436u, 424u), parse_bad, parse_bad_s);
         return -1;
     }
     (void)audio_queue_copy_bytes(header, g2_codec_dfu_boot_image, CODEC_BOOT_HEADER_SIZE);
@@ -668,7 +669,7 @@ int32_t semantic_CodecDownloadBootStage1(uint32_t stage2_baud)
     int32_t sent = 0;
     int32_t length;
 
-    DFU_LOG(4u, 0x10000000u, fn_stage1, 447u, s1_start, s1_start_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 459u, 447u), s1_start, s1_start_s);
     length = header->stage1_size / 4;
     buffer[0] = 'Y';
     buffer[1] = (uint8_t)length;
@@ -679,22 +680,22 @@ int32_t semantic_CodecDownloadBootStage1(uint32_t stage2_baud)
     if (header->chip_type == 1u)
         length <<= 2;
 
-    DFU_LOG(4u, 0x10000000u, fn_stage1, 461u, s1_download, s1_download_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 473u, 461u), s1_download, s1_download_s);
     for (; sent < length; sent += (int32_t)CODEC_BOOT_CHUNK) {
         (void)audio_queue_copy_bytes(buffer, source, CODEC_BOOT_CHUNK);
         source += CODEC_BOOT_CHUNK;
         (void)audio_uart_send_bytes(buffer, CODEC_BOOT_CHUNK);
     }
-    DFU_LOG(4u, 0x10400000u, fn_stage1, 470u, s1_wait_f, s1_wait_f_s, sent);
+    DFU_LOG(4u, 0x10400000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 482u, 470u), s1_wait_f, s1_wait_f_s, sent);
 
     if (semantic_CodecWaitForUartToken(token_f, CODEC_TOKEN_TIMEOUT) < 0) {
-        DFU_LOG(2u, 0x08000000u, fn_stage1, 472u, s1_f_err, s1_f_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 484u, 472u), s1_f_err, s1_f_err_s);
         return -1;
     }
-    DFU_LOG(4u, 0x10000000u, fn_stage1, 475u, s1_f_ok, s1_f_ok_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 487u, 475u), s1_f_ok, s1_f_ok_s);
 
     if (semantic_CodecWaitForUartToken(token_wfb, CODEC_TOKEN_TIMEOUT) != 0) {
-        DFU_LOG(2u, 0x08000000u, fn_stage1, 478u, s1_wfb_err, s1_wfb_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 490u, 478u), s1_wfb_err, s1_wfb_err_s);
         return -1;
     }
     (void)audio_ble_format_to_buffer((char *)buffer, token_ok);
@@ -706,20 +707,20 @@ int32_t semantic_CodecDownloadBootStage1(uint32_t stage2_baud)
     (void)audio_uart_send_bytes(buffer, 4u);
 
     if (semantic_CodecWaitForUartToken(token_ok, CODEC_TOKEN_TIMEOUT) != 0) {
-        DFU_LOG(2u, 0x08000000u, fn_stage1, 494u, s1_ok_err, s1_ok_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 506u, 494u), s1_ok_err, s1_ok_err_s);
         return -1;
     }
-    DFU_LOG(4u, 0x10400000u, fn_stage1, 499u, s1_baud, s1_baud_s, stage2_baud);
+    DFU_LOG(4u, 0x10400000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 511u, 499u), s1_baud, s1_baud_s, stage2_baud);
     if (codec_porting_uart_set_baud_58fab6(stage2_baud) != 0) {
-        DFU_LOG(2u, 0x08000000u, fn_stage1, 501u, uart_config_err, uart_config_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 513u, 501u), uart_config_err, uart_config_err_s);
         return -1;
     }
-    DFU_LOG(4u, 0x10000000u, fn_stage1, 505u, s1_wait_get, s1_wait_get_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 517u, 505u), s1_wait_get, s1_wait_get_s);
     if (semantic_CodecWaitForUartToken(token_get, CODEC_TOKEN_TIMEOUT) < 0) {
-        DFU_LOG(2u, 0x08000000u, fn_stage1, 507u, s1_get_err, s1_get_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 519u, 507u), s1_get_err, s1_get_err_s);
         return -1;
     }
-    DFU_LOG(4u, 0x10000000u, fn_stage1, 510u, s1_get_ok, s1_get_ok_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage1, G2_FW_SINCE(2, 2, 7, 14, 522u, 510u), s1_get_ok, s1_get_ok_s);
     buffer[0] = 'O';
     buffer[1] = 'K';
     (void)audio_uart_send_bytes(buffer, 2u);
@@ -739,12 +740,12 @@ int32_t semantic_CodecDownloadBootStage2(void)
     uint32_t checksum = 0u;
     uint32_t sent = 0u;
 
-    DFU_LOG(4u, 0x10000000u, fn_stage2, 529u, s2_start, s2_start_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 541u, 529u), s2_start, s2_start_s);
     stage2_size = header->stage2_size;
     checksum = header->stage2_checksum;
-    DFU_LOG(4u, 0x10800000u, fn_stage2, 533u, s2_info, s2_info_s, stage2_size, checksum);
+    DFU_LOG(4u, 0x10800000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 545u, 533u), s2_info, s2_info_s, stage2_size, checksum);
     if (checksum == 0u || stage2_size == 0u) {
-        DFU_LOG(2u, 0x08000000u, fn_stage2, 536u, s2_info_err, s2_info_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 548u, 536u), s2_info_err, s2_info_err_s);
         return -1;
     }
     buffer[0] = 'S';
@@ -752,27 +753,27 @@ int32_t semantic_CodecDownloadBootStage2(void)
     (void)audio_uart_send_bytes(&checksum, 4u);
     (void)audio_uart_send_bytes(&stage2_size, 4u);
 
-    DFU_LOG(4u, 0x10000000u, fn_stage2, 545u, s2_wait_ready, s2_wait_ready_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 557u, 545u), s2_wait_ready, s2_wait_ready_s);
     if (semantic_CodecWaitForUartToken(token_ready, CODEC_TOKEN_TIMEOUT) < 0) {
-        DFU_LOG(2u, 0x08000000u, fn_stage2, 547u, s2_ready_err, s2_ready_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 559u, 547u), s2_ready_err, s2_ready_err_s);
         return -1;
     }
-    DFU_LOG(4u, 0x10000000u, fn_stage2, 550u, s2_ready_ok, s2_ready_ok_s);
-    DFU_LOG(4u, 0x10000000u, fn_stage2, 552u, s2_download, s2_download_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 562u, 550u), s2_ready_ok, s2_ready_ok_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 564u, 552u), s2_download, s2_download_s);
     for (; sent < stage2_size; sent += CODEC_BOOT_CHUNK) {
         (void)audio_queue_copy_bytes(buffer, source, CODEC_BOOT_CHUNK);
         source += CODEC_BOOT_CHUNK;
         (void)audio_uart_send_bytes(buffer, CODEC_BOOT_CHUNK);
     }
-    DFU_LOG(4u, 0x10400000u, fn_stage2, 562u, s2_wait_o, s2_wait_o_s, sent);
+    DFU_LOG(4u, 0x10400000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 574u, 562u), s2_wait_o, s2_wait_o_s, sent);
     if (semantic_CodecWaitForUartToken(token_o, CODEC_TOKEN_TIMEOUT) < 0) {
-        DFU_LOG(2u, 0x08000000u, fn_stage2, 564u, s2_o_err, s2_o_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 576u, 564u), s2_o_err, s2_o_err_s);
         return -1;
     }
-    DFU_LOG(4u, 0x10000000u, fn_stage2, 567u, s2_o_ok, s2_o_ok_s);
-    DFU_LOG(4u, 0x10000000u, fn_stage2, 569u, s2_wait_boot, s2_wait_boot_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 579u, 567u), s2_o_ok, s2_o_ok_s);
+    DFU_LOG(4u, 0x10000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 581u, 569u), s2_wait_boot, s2_wait_boot_s);
     if (semantic_CodecWaitForUartToken(token_boot, CODEC_TOKEN_TIMEOUT) != 0) {
-        DFU_LOG(2u, 0x08000000u, fn_stage2, 571u, s2_boot_err, s2_boot_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_stage2, G2_FW_SINCE(2, 2, 7, 14, 583u, 571u), s2_boot_err, s2_boot_err_s);
         return -1;
     }
     DFU_LOG(4u, 0x10000000u, fn_stage2, 574u, s2_boot_ok, s2_boot_ok_s);
@@ -792,40 +793,40 @@ int32_t semantic_CodecFlashImage(void)
     uint32_t crc;
 
     audio_uart_buffer_zero(&total, sizeof(total), 0u);
-    DFU_LOG(4u, 0x10000000u, fn_flash, 593u, fl_start, fl_start_s);
+    DFU_LOG(4u, 0x10000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 605u, 593u), fl_start, fl_start_s);
     total = (int32_t)g2_codec_dfu_flash_size;
-    DFU_LOG(4u, 0x10400000u, fn_flash, 596u, fl_size, fl_size_s, total);
+    DFU_LOG(4u, 0x10400000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 608u, 596u), fl_size, fl_size_s, total);
     if (total == 0) {
-        DFU_LOG(2u, 0x08000000u, fn_flash, 599u, fl_size_err, fl_size_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 611u, 599u), fl_size_err, fl_size_err_s);
         return -1;
     }
     audio_uart_buffer_zero(buffer, CODEC_FLASH_CHUNK, 0u);
     length = audio_ble_format_to_buffer(buffer, serialdown_format, 0, total, CODEC_FLASH_CHUNK);
-    DFU_LOG(4u, 0x10800000u, fn_flash, 605u, fl_command, fl_command_s, length, buffer);
+    DFU_LOG(4u, 0x10800000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 617u, 605u), fl_command, fl_command_s, length, buffer);
     (void)audio_uart_send_bytes(buffer, (uint32_t)length);
     crc = codec_dfu_crc32_update_58fcf0(0xffffffffu, g2_codec_dfu_flash_size,
                                         g2_codec_dfu_flash_image);
     (void)audio_uart_send_bytes(&crc, 4u);
 
-    DFU_LOG(4u, 0x10000000u, fn_flash, 611u, fl_wait_sta, fl_wait_sta_s);
+    DFU_LOG(4u, 0x10000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 623u, 611u), fl_wait_sta, fl_wait_sta_s);
     if (semantic_CodecWaitForUartToken(token_sta, CODEC_FLASH_START_TIMEOUT) < 0) {
-        DFU_LOG(2u, 0x08000000u, fn_flash, 613u, fl_sta_err, fl_sta_err_s);
+        DFU_LOG(2u, 0x08000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 625u, 613u), fl_sta_err, fl_sta_err_s);
         return -1;
     }
-    DFU_LOG(4u, 0x10000000u, fn_flash, 616u, fl_sta_ok, fl_sta_ok_s);
-    DFU_LOG(4u, 0x10000000u, fn_flash, 618u, fl_download, fl_download_s);
+    DFU_LOG(4u, 0x10000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 628u, 616u), fl_sta_ok, fl_sta_ok_s);
+    DFU_LOG(4u, 0x10000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 630u, 618u), fl_download, fl_download_s);
 
     offset = 0;
     while (total > 0) {
         chunk = total > CODEC_FLASH_CHUNK ? CODEC_FLASH_CHUNK : total;
-        DFU_LOG(4u, 0x10800000u, fn_flash, 626u, fl_chunk, fl_chunk_s, total, chunk);
+        DFU_LOG(4u, 0x10800000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 638u, 626u), fl_chunk, fl_chunk_s, total, chunk);
         (void)audio_uart_send_bytes(image + offset, (uint32_t)chunk);
-        DFU_LOG(4u, 0x10000000u, fn_flash, 630u, fl_wait_fin, fl_wait_fin_s);
+        DFU_LOG(4u, 0x10000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 642u, 630u), fl_wait_fin, fl_wait_fin_s);
         if (semantic_CodecWaitForUartToken(token_fin, CODEC_TOKEN_TIMEOUT) < 0) {
-            DFU_LOG(2u, 0x08000000u, fn_flash, 633u, fl_fin_err, fl_fin_err_s);
+            DFU_LOG(2u, 0x08000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 645u, 633u), fl_fin_err, fl_fin_err_s);
             return -1;
         }
-        DFU_LOG(4u, 0x10000000u, fn_flash, 636u, fl_fin_ok, fl_fin_ok_s);
+        DFU_LOG(4u, 0x10000000u, fn_flash, G2_FW_SINCE(2, 2, 7, 14, 648u, 636u), fl_fin_ok, fl_fin_ok_s);
         total -= chunk;
         offset += chunk;
         if (total > 0) {
@@ -922,15 +923,15 @@ int32_t SVC_CodecCheckAndUpgrade(uint8_t force)
     audio_uart_buffer_zero(package_text, sizeof(package_text), 0u);
     audio_uart_buffer_zero(codec_text, sizeof(codec_text), 0u);
     DRV_Gx8002_Reboot(0u);
-    DFU_LOG(3u, 0x0c000000u, fn_check, 751u, chk_start, chk_start_s);
+    DFU_LOG(3u, 0x0c000000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 772u, 751u), chk_start, chk_start_s);
 
     status = semantic_CodecGetPackageVersion(&package_version);
     if (status != 0) {
-        DFU_LOG(1u, 0x04400000u, fn_check, 757u, chk_pkg_err, chk_pkg_err_s, status);
+        DFU_LOG(1u, 0x04400000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 778u, 757u), chk_pkg_err, chk_pkg_err_s, status);
         return -1;
     }
     semantic_CodecFormatVersion(package_version, package_text, sizeof(package_text));
-    DFU_LOG(3u, 0x0c800000u, fn_check, 762u, chk_pkg, chk_pkg_s, package_text, package_version);
+    DFU_LOG(3u, 0x0c800000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 783u, 762u), chk_pkg, chk_pkg_s, package_text, package_version);
 
     if (force == 0u) {
         audio_uart_buffer_zero(version_bytes, sizeof(version_bytes), 0u);
@@ -938,34 +939,34 @@ int32_t SVC_CodecCheckAndUpgrade(uint8_t force)
         if (status == 0) {
             status = semantic_CodecParseVersionBytes(version_bytes, &codec_version);
             if (status != 0) {
-                DFU_LOG(1u, 0x04400000u, fn_check, 777u, chk_parse_err, chk_parse_err_s, status);
+                DFU_LOG(1u, 0x04400000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 798u, 777u), chk_parse_err, chk_parse_err_s, status);
                 return -1;
             }
             semantic_CodecFormatVersion(codec_version, codec_text, sizeof(codec_text));
-            DFU_LOG(3u, 0x0c800000u, fn_check, 782u, chk_current, chk_current_s, codec_text,
+            DFU_LOG(3u, 0x0c800000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 803u, 782u), chk_current, chk_current_s, codec_text,
                     codec_version);
             if (codec_version == package_version) {
-                DFU_LOG(3u, 0x0c000000u, fn_check, 786u, chk_same, chk_same_s);
+                DFU_LOG(3u, 0x0c000000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 807u, 786u), chk_same, chk_same_s);
                 return 1;
             }
-            DFU_LOG(3u, 0x0c000000u, fn_check, 790u, chk_diff, chk_diff_s);
+            DFU_LOG(3u, 0x0c000000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 811u, 790u), chk_diff, chk_diff_s);
         } else {
-            DFU_LOG(1u, 0x04400000u, fn_check, 770u, chk_query_err, chk_query_err_s, status);
+            DFU_LOG(1u, 0x04400000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 791u, 770u), chk_query_err, chk_query_err_s, status);
         }
     } else {
-        DFU_LOG(3u, 0x0c000000u, fn_check, 792u, chk_force, chk_force_s);
+        DFU_LOG(3u, 0x0c000000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 813u, 792u), chk_force, chk_force_s);
     }
 
     status = SVC_CodecDfu(0u);
     if (status != 0) {
-        DFU_LOG(1u, 0x04400000u, fn_check, 801u, chk_failed, chk_failed_s, status);
+        DFU_LOG(1u, 0x04400000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 822u, 801u), chk_failed, chk_failed_s, status);
         return status;
     }
     (void)audio_uart_session_open();
     while (codec_read_byte_deadline((uint8_t *)&sink, 100u) == 1u) {
     }
     (void)audio_uart_session_close();
-    DFU_LOG(3u, 0x0c400000u, fn_check, 814u, chk_ok, chk_ok_s, package_text);
+    DFU_LOG(3u, 0x0c400000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 835u, 814u), chk_ok, chk_ok_s, package_text);
     g2_gx8002_version[0] = (uint8_t)(package_version >> 24);
     g2_gx8002_version[1] = (uint8_t)(package_version >> 16);
     g2_gx8002_version[2] = (uint8_t)(package_version >> 8);

@@ -3,6 +3,7 @@
  * references. Thread entry, attribute objects, logging, and exact placement
  * must be qualified before selection into the firmware build. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include "display_driver_attributes.h"
 
 struct display_driver_manager {
@@ -45,12 +46,12 @@ void audio_display_driver_thread_init(void) {
                                                         &audio_display_driver_thread_attrs);
     if(audio_display_driver_manager.thread==0) {
         if(audio_log_flags()&2u)
-            audio_log_extended(1u,module,source,thread_function,0x64u,thread_fail);
+            audio_log_extended(1u,module,source,thread_function,G2_FW_SINCE(2, 2, 7, 14, 0x65u, 0x64u),thread_fail);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04000000u,thread_fail_short,thread_fail_short);
     } else {
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,thread_function,0x66u,thread_ok,
+            audio_log_extended(4u,module,source,thread_function,G2_FW_SINCE(2, 2, 7, 14, 0x67u, 0x66u),thread_ok,
                                audio_display_driver_manager.thread);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10400000u,thread_ok_short,thread_ok_short,
@@ -64,12 +65,12 @@ void audio_display_driver_queue_init(void) {
                                                       &audio_display_driver_queue_attrs);
     if(audio_display_driver_manager.queue==0) {
         if(audio_log_flags()&2u)
-            audio_log_extended(1u,module,source,queue_function,0x6eu,queue_fail);
+            audio_log_extended(1u,module,source,queue_function,G2_FW_SINCE(2, 2, 7, 14, 0x6fu, 0x6eu),queue_fail);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04000000u,queue_fail_short,queue_fail_short);
     } else {
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,queue_function,0x70u,queue_ok,
+            audio_log_extended(4u,module,source,queue_function,G2_FW_SINCE(2, 2, 7, 14, 0x71u, 0x70u),queue_ok,
                                audio_display_driver_manager.queue);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10400000u,queue_ok_short,queue_ok_short,

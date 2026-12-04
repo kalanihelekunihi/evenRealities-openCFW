@@ -9,6 +9,7 @@
  * Stock quirk: only SVC_SetMicGain maps "transport ok, bad status" to -1;
  * the other three return the transport status, i.e. 0, in that case. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include "gx8002_host.h"
 
 static const char module[] = "codec.host"; /* ROM 0x78bed0 */
@@ -47,10 +48,10 @@ int32_t SVC_SwitchBFMode(void)
     audio_uart_buffer_zero(&response, 1u, 0u);
     status = GX8002_SwitchBFMode(&response, GX8002_SVC_TIMEOUT);
     if (status == 0 && response == 1u) {
-        GX8002_LOG(3u, 0x0c000000u, fn_bf, 758u, bf_ok, bf_ok_s);
+        GX8002_LOG(3u, 0x0c000000u, fn_bf, G2_FW_SINCE(2, 2, 7, 14, 797u, 758u), bf_ok, bf_ok_s);
         return 0;
     }
-    GX8002_LOG(1u, 0x04800000u, fn_bf, 755u, bf_fail, bf_fail_s, status, response);
+    GX8002_LOG(1u, 0x04800000u, fn_bf, G2_FW_SINCE(2, 2, 7, 14, 794u, 755u), bf_fail, bf_fail_s, status, response);
     return status;
 }
 
@@ -63,10 +64,10 @@ int32_t SVC_SwitchWakeupMode(void)
     audio_uart_buffer_zero(&response, 1u, 0u);
     status = GX8002_SwitchWakeupMode(&response, GX8002_SVC_TIMEOUT);
     if (status == 0 && response == 0u) {
-        GX8002_LOG(3u, 0x0c000000u, fn_wakeup, 774u, wakeup_ok, wakeup_ok_s);
+        GX8002_LOG(3u, 0x0c000000u, fn_wakeup, G2_FW_SINCE(2, 2, 7, 14, 813u, 774u), wakeup_ok, wakeup_ok_s);
         return 0;
     }
-    GX8002_LOG(1u, 0x04800000u, fn_wakeup, 771u, wakeup_fail, wakeup_fail_s, status,
+    GX8002_LOG(1u, 0x04800000u, fn_wakeup, G2_FW_SINCE(2, 2, 7, 14, 810u, 771u), wakeup_fail, wakeup_fail_s, status,
                response);
     return status;
 }
@@ -79,10 +80,10 @@ int32_t SVC_SetMicGain(uint8_t gain)
     audio_uart_buffer_zero(&response, 2u, 0u);
     status = GX8002_SetMicGain(gain, &response, GX8002_SVC_TIMEOUT);
     if (status == 0 && response == 1u) {
-        GX8002_LOG(3u, 0x0c400000u, fn_gain, 802u, gain_ok, gain_ok_s, gain);
+        GX8002_LOG(3u, 0x0c400000u, fn_gain, G2_FW_SINCE(2, 2, 7, 14, 841u, 802u), gain_ok, gain_ok_s, gain);
         return 0;
     }
-    GX8002_LOG(1u, 0x04800000u, fn_gain, 799u, gain_fail, gain_fail_s, status, response);
+    GX8002_LOG(1u, 0x04800000u, fn_gain, G2_FW_SINCE(2, 2, 7, 14, 838u, 799u), gain_fail, gain_fail_s, status, response);
     if (status == 0)
         status = -1;
     return status;
@@ -96,10 +97,10 @@ int32_t SVC_CodecMicDelay1Bit(void)
     audio_uart_buffer_zero(&response, 1u, 0u);
     status = GX8002_MicDelay1Bit(&response, GX8002_SVC_TIMEOUT);
     if (status == 0 && response == 1u) {
-        GX8002_LOG(3u, 0x0c000000u, fn_delay, 842u, delay_ok, delay_ok_s);
+        GX8002_LOG(3u, 0x0c000000u, fn_delay, G2_FW_SINCE(2, 2, 7, 14, 881u, 842u), delay_ok, delay_ok_s);
         return 0;
     }
-    GX8002_LOG(1u, 0x04800000u, fn_delay, 839u, delay_fail, delay_fail_s, status,
+    GX8002_LOG(1u, 0x04800000u, fn_delay, G2_FW_SINCE(2, 2, 7, 14, 878u, 839u), delay_fail, delay_fail_s, status,
                response);
     return status;
 }

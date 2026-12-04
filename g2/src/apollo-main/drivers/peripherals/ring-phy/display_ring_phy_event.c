@@ -1,6 +1,7 @@
 /* Native APP_MasterSetPhyEvent 0x4a2254, Cordio message allocation
  * and master-context dispatch with authenticated log strings. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 extern uint8_t *audio_ble_master_context; /* live pointer cell RAM 0x200742fc */
 extern void *audio_wsf_msg_alloc(uint16_t); /* selected 0x4bf99e */
 extern void audio_wsf_msg_send(uint8_t,void *); /* selected 0x4bf9ba */
@@ -15,7 +16,7 @@ static const char short_message[]="[ble.master]APP_MasterSetPhyEvent triggered";
 void audio_uart_ring_master_set_phy_event_4a2254(uint32_t unused) {
     (void)unused;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,fn,1204u,message);
+        audio_log_extended(4u,module,path,fn,G2_FW_SINCE(2, 2, 7, 14, 1366u, 1204u),message);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10000000u,short_message,short_message);
     uint8_t *msg=(uint8_t *)audio_wsf_msg_alloc(12u);

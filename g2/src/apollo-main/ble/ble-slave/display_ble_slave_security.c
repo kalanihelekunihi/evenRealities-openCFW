@@ -1,6 +1,7 @@
 /* Native _bleSlaveSecReq 0x46df7e and connected Cordio 0x4b4684,
  * DmSecSlaveReq 0x52bb00. Live profile pointer cell is 0x20074358. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern const uint8_t *audio_ble_comm_profile_slot;
 extern uint8_t DmConnSecLevel(uint8_t);
@@ -36,7 +37,7 @@ extern void audio_ble_slave_security_apply(uint8_t connection); /* 0x4b4684: bl 
 void audio_ble_slave_security_request(uint8_t id)
 {
     if (audio_log_level()&2u) {
-        audio_log_extended(4u,module,source,function,0x138u,message,id);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x139u, 0x138u),message,id);
     }
     if ((audio_log_level()&1u)||(audio_log_level()&4u))
         (void)compressed_log_output(0x10400000u,message_short,message_short,id);

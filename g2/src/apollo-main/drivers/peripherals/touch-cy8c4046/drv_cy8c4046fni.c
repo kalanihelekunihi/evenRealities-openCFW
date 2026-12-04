@@ -11,6 +11,7 @@
  * Bus 5, address 0x0c; command IDs and the ACK format are documented in
  * g2_touch_cy8c4046.h. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include <stdbool.h>
 #include "g2_hal_i2c.h"
@@ -119,12 +120,12 @@ int32_t cy8c4046fni_write_gesture_cfg_55b400(const g2_touch_ops_t *ops, const ui
     if (ret != 0)
         return ret;
     if (ack[0] != GESTURE_ACK_ID || ack[2] != GESTURE_ACK_END) {
-        TOUCH_LOG(1u, 3u, 0xdcu, fn_write_gesture_cfg, ack_invalid, ack_invalid_short,
+        TOUCH_LOG(1u, 3u, G2_FW_SINCE(2, 2, 7, 14, 0xdeu, 0xdcu), fn_write_gesture_cfg, ack_invalid, ack_invalid_short,
                   ack[0], ack[1], ack[2]);
         return 0xff;
     }
     if (ack[1] != 0u) {
-        TOUCH_LOG(1u, 1u, 0xe1u, fn_write_gesture_cfg, write_rejected, write_rejected_short,
+        TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0xe3u, 0xe1u), fn_write_gesture_cfg, write_rejected, write_rejected_short,
                   ack[1]);
         return 0xff;
     }
@@ -146,7 +147,7 @@ int32_t cy8c4046fni_read_gesture_cfg_55b530(const g2_touch_ops_t *ops, uint16_t 
         return ret;
     *threshold = (uint16_t)(rx[0] | (rx[1] << 8));
     if (cy8c4046fni_gesture_cfg_valid_55b3ea(threshold) == 0u) {
-        TOUCH_LOG(1u, 1u, 0xf9u, fn_read_gesture_cfg, cfg_invalid, cfg_invalid_short,
+        TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0xfbu, 0xf9u), fn_read_gesture_cfg, cfg_invalid, cfg_invalid_short,
                   *threshold);
         return 0xff;
     }
@@ -161,7 +162,7 @@ int32_t DRV_TouchSwitch2Dfu_55b5e4(void)
 
     if (ret == 0)
         return 0;
-    TOUCH_LOG(1u, 1u, 0x10eu, fn_switch2dfu, switch2dfu_failed, switch2dfu_failed_short, ret);
+    TOUCH_LOG(1u, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x110u, 0x10eu), fn_switch2dfu, switch2dfu_failed, switch2dfu_failed_short, ret);
     return -1;
 }
 
