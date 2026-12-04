@@ -48,6 +48,14 @@ extern void AppAdvStop(void);
 extern void TPL_RxPacketTimeoutHandler(void *);
 extern void PB_TxEncodeNotifySecAuthImpl(uint8_t);
 extern void PB_TxEncodeNotifyRingConnectInfoImpl(uint8_t);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t APP_RingConnResultNotify(uint8_t *record);              /* 2.2.9.22 0x47dfe4 */
+extern void audio_uart_ring_target_addr_copy_4a2190(uint8_t *,uint32_t); /* 2.2.9.22 0x4b1fe4 */
+/* 2.2.9.22 RAM 0x20077301: master-side ring link/switch state byte, read by 0x4b27d6. Its
+ * writers (0x4b1890, 0x4b2cc4, 0x4b381e, ring switch code) are not ported yet, so it stays 0. */
+volatile uint8_t audio_ble_master_ring_link_state_922;
+static uint8_t audio_ble_master_ring_link_state_4b27d6(void) {return audio_ble_master_ring_link_state_922;}
+#endif
 
 static const char module[]="ble.Slave";
 static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_peripheral.c";
@@ -274,27 +282,62 @@ void audio_ble_adv_message_preprocess(void *raw) {
     (void *)(uintptr_t)word(m+4u),half(m+8u));
   else TPL_RxPacketTimeoutHandler((void *)(uintptr_t)word(m+4u));
   break;
- case 0xbau:case 0xbbu:
+ case 0xbau:
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
+ case 0xbbu:
+#endif
   if(!audio_ble_profile_connection_context || !conn_id()) {
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
    if(event==0xbau)
+#endif
     LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x267u, 0x231u),0x08000000u,"EVEN_SLAVE_NOTIFY_SEC_AUTH: connId is 0, return",
      "[ble.Slave]EVEN_SLAVE_NOTIFY_SEC_AUTH: connId is 0, return");
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
    else
     LOG(2u,G2_FW_SINCE(2, 2, 7, 14, 0x273u, 0x23du),0x08000000u,"EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO: connId is 0, return",
      "[ble.Slave]EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO: connId is 0, return");
+#endif
   } else {
    id=m[8u];
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
    if(event==0xbau) {
+#endif
     LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x26bu, 0x235u),0x10400000u,"EVEN_SLAVE_NOTIFY_SEC_AUTH pairRet = %d",
      "[ble.Slave]EVEN_SLAVE_NOTIFY_SEC_AUTH pairRet = %d",id);
     audio_ble_slave_security_state(1u);PB_TxEncodeNotifySecAuthImpl(id);
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
    } else {
     LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x277u, 0x241u),0x10400000u,"EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",
      "[ble.Slave]EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",id);
     PB_TxEncodeNotifyRingConnectInfoImpl(id);
    }
+#endif
   }
   break;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+ case 0xbbu: /* 2.2.9.22 0x473b9c: no connId gate; hdr.param 1 = result relayed from the peer arm */
+  id=m[8u];
+  LOG(4u,1066u,0x10400000u,"EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",
+   "[ble.Slave]EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",id);
+  if(half(m)==1u) {
+   if(conn_id()!=0u) {
+    LOG(3u,1070u,0x0c400000u,"[RINGNOTI] relay via phone-leg deliver (code=%d)",
+     "[ble.Slave][RINGNOTI] relay via phone-leg deliver (code=%d)",id);
+    PB_TxEncodeNotifyRingConnectInfoImpl(id);
+   } else
+    LOG(2u,1073u,0x08400000u,"[RINGNOTI] relay but no phone on this leg, drop (code=%d)",
+     "[ble.Slave][RINGNOTI] relay but no phone on this leg, drop (code=%d)",id);
+  } else {
+   /* Local result: record {type 0 ok / 2 code 90 / 1 other, code, ringId[6], link state, -, seq}. */
+   uint8_t record[12]={0u};
+   record[0]=id==0u?0u:(id==90u?2u:1u);
+   record[1]=id;
+   record[8]=audio_ble_master_ring_link_state_4b27d6();
+   audio_uart_ring_target_addr_copy_4a2190(record+2u,0u);
+   (void)APP_RingConnResultNotify(record);
+  }
+  break;
+#endif
  default:break;
  }
  if(emit)audio_ble_slave_event_state(emit);
