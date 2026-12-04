@@ -1,0 +1,51 @@
+{
+ "tests": 750,
+ "equal": 750,
+ "differ": 0,
+ "differing_ids": [],
+ "first_diffs": [],
+ "done": true,
+ "overflow": false,
+ "mutants": 5,
+ "killed": 5,
+ "surviving_mutants": [],
+ "verdict": "EQUIVALENT",
+ "spec": "build/ws-app-20261122/specs/v22714-c",
+ "stubs": {
+  "0x43ce9e": [
+   "compressed_log_output"
+  ],
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x474f46": [
+   "audio_uart_ring_persist_submit_48ea66"
+  ],
+  "0x474fa8": [
+   "audio_uart_ring_persist_initialize_48eac8"
+  ],
+  "0x47ea64": [
+   "g2_irq_save_47dce4"
+  ],
+  "0x47eb26": [
+   "audio_uart_ring_persist_notify_47dd92"
+  ],
+  "0x4b9884": [
+   "DmConnRole"
+  ]
+ },
+ "calls": {},
+ "data": {
+  "audio_uart_ring_persist_initialized": "0x200758eb",
+  "audio_uart_ring_persist_wake_pending": "0x200758f0",
+  "audio_uart_ring_persist_wake_blocked": "0x200758ef",
+  "audio_uart_ring_persist_queue_state": "0x20077aac",
+  "ble_comm_mic_fail_slots": "0x20074010",
+  "audio_ble_encrypt_tick_200742f4": "0x20040000"
+ },
+ "harness_sha256": "687ec2ddd91487fad5fc1307443ed75b55822d69127875774b74f391510385f7",
+ "stock_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6"
+}

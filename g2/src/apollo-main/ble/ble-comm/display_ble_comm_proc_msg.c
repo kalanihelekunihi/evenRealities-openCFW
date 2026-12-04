@@ -1,5 +1,6 @@
 /* Native bleProcMsg / _bleCommProcMsg 0x4b75ce, called by _bleCommHandler. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
@@ -199,3 +200,59 @@ void audio_ble_comm_message_release(void *raw) {
  }
  if(emit)audio_ble_slave_event_state(emit);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 app_ble.c additions (0x4bb228-0x4bb33e): MIC-failure tracking per bond record. */
+typedef struct {
+ uint32_t db_hdl;
+ uint8_t count;
+ uint8_t pad[3];
+} ble_comm_mic_fail_t;
+ble_comm_mic_fail_t ble_comm_mic_fail_slots[4]; /* RAM 0x20074010 */
+static const char mic_function[]="_micFailSlot";
+
+/* 2.2.7.14 0x4bb228: HCI disconnect reason -> MIC-failure class (0x3d MIC failure is not one). */
+uint8_t ble_comm_mic_fail_class(uint8_t reason) {
+ if(reason==0x23u||reason==0x2au)return 3u;
+ if(reason==0x0cu||reason==0x3bu)return 2u;
+ return 0u;
+}
+
+/* 2.2.7.14 0x4bb252 _micFailSlot: the slot tracking db_hdl; with alloc, a free slot (or the one with
+ * the lowest count, evicted) is claimed for it. */
+ble_comm_mic_fail_t *ble_comm_mic_fail_slot(uint32_t db_hdl,uint8_t alloc) {
+ ble_comm_mic_fail_t *free_slot=0,*min_slot=&ble_comm_mic_fail_slots[0];
+ for(uint8_t i=0u;i<4u;i++) {
+  if(ble_comm_mic_fail_slots[i].db_hdl==db_hdl)return &ble_comm_mic_fail_slots[i];
+  if(free_slot==0&&ble_comm_mic_fail_slots[i].db_hdl==0u)free_slot=&ble_comm_mic_fail_slots[i];
+  if(ble_comm_mic_fail_slots[i].count<min_slot->count)min_slot=&ble_comm_mic_fail_slots[i];
+ }
+ if(alloc==0u)return 0;
+ if(free_slot==0) {
+  free_slot=min_slot;
+  if(audio_log_flags()&2u)
+   audio_log_extended(2u,module,path,mic_function,0x9fu,"MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
+    free_slot->db_hdl,free_slot->count);
+  if((audio_log_flags()&1u)||(audio_log_flags()&4u))
+   (void)compressed_log_output(0x08800000u,"[ble.comm]MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
+    "[ble.comm]MIC fail track full - evicting slot (dbHdl %p, cnt %d)",free_slot->db_hdl,free_slot->count);
+ }
+ free_slot->db_hdl=db_hdl;
+ free_slot->count=0u;
+ return free_slot;
+}
+
+/* 2.2.7.14 0x4bb314 */
+void ble_comm_mic_fail_release(uint32_t db_hdl) {
+ ble_comm_mic_fail_t *slot=ble_comm_mic_fail_slot(db_hdl,0u);
+ if(slot!=0) {
+  slot->db_hdl=0u;
+  slot->count=0u;
+ }
+}
+
+/* 2.2.7.14 0x4bb32a: diagnostics link of a connection (master role = ring link 1, else phone link 2). */
+uint8_t ble_comm_link_of_conn(uint8_t conn) {
+ return DmConnRole(conn)==1u ? 1u : 2u;
+}
+#endif

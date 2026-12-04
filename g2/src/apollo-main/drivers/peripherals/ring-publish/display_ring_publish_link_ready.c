@@ -2,6 +2,10 @@
  * bridge central_emit_ring_link_event 0x4a153c. Product RAM is externally
  * placed; no startup value is assigned here. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../../../ble/ble-diag/ble_diag_stats.h"
+#endif
 extern volatile uint8_t audio_ble_ring_link_state; /* 0x20074f85 */
 extern volatile uint8_t audio_ble_master_link_ready; /* 0x20074f89 */
 extern volatile uint8_t audio_ble_master_connection_flag; /* 0x20074f84 */
@@ -31,7 +35,7 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     if(audio_ble_master_link_ready!=0u)return;
     if(audio_ble_ring_link_state!=2u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,0x521u,state_skipped,
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 0x5c3u, 0x521u),state_skipped,
                                audio_ble_ring_link_state_name(audio_ble_ring_link_state));
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,state_skipped_short,state_skipped_short,
@@ -40,7 +44,7 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     }
     if(audio_ble_master_context==0 || audio_ble_master_context[0x55u]==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,0x525u,no_connection);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 0x5c7u, 0x525u),no_connection);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08000000u,no_connection_short);
         return;
@@ -48,12 +52,15 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     audio_ble_master_link_ready=1u;
     audio_ble_master_connection_flag=0u;
     audio_ble_master_publish_flag=1u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    ble_diag_link_ready(2u); /* 2.2.7.14 0x4a42c6 */
+#endif
     audio_ble_slave_security_state(3u);
     if(audio_uart_ring_active()!=0u)
         audio_ble_ring_policy_notify_success_49f646();
     audio_ble_central_emit_ring_link_event_4a153c(3u);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,0x531u,published);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 7, 14, 0x5d6u, 0x531u),published);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c000000u,published_short,published_short);
 }

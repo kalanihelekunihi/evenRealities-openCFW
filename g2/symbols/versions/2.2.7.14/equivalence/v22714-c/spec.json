@@ -1,0 +1,80 @@
+{
+ "sources": [
+  "g2/src/apollo-main/drivers/peripherals/ring-wear/display_ring_wear_persist.c",
+  "g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c"
+ ],
+ "opt": "-O2",
+ "cflags": [
+  "-DG2_FW_VERSION=2020714",
+  "-fwrapv"
+ ],
+ "run_seconds": 400,
+ "data": {
+  "audio_uart_ring_persist_initialized": "0x200758eb",
+  "audio_uart_ring_persist_wake_pending": "0x200758f0",
+  "audio_uart_ring_persist_wake_blocked": "0x200758ef",
+  "audio_uart_ring_persist_queue_state": "0x20077aac",
+  "ble_comm_mic_fail_slots": "0x20074010",
+  "audio_ble_encrypt_tick_200742f4": "0x20040000"
+ },
+ "stubs": {
+  "0x43d0ce": [
+   "audio_log_flags"
+  ],
+  "0x43d574": [
+   "audio_log_extended"
+  ],
+  "0x43ce9e": [
+   "compressed_log_output"
+  ],
+  "0x4b9884": [
+   "DmConnRole"
+  ]
+ },
+ "arity": {
+  "0x43d0ce": 0,
+  "0x43d574": 263,
+  "0x43ce9e": 258,
+  "0x4b9884": 1,
+  "0x474fa8": 0,
+  "0x47eb26": 0,
+  "0x47ea64": 0
+ },
+ "mutants": [
+  {
+   "src": 1,
+   "from": "reason==0x2au",
+   "to": "reason==0x2bu",
+   "sym": "ble_comm_mic_fail_class",
+   "nth": 0
+  },
+  {
+   "src": 1,
+   "from": "if(ble_comm_mic_fail_slots[i].count<min_slot->count)",
+   "to": "if(ble_comm_mic_fail_slots[i].count<=min_slot->count)",
+   "sym": "ble_comm_mic_fail_slot",
+   "nth": 0
+  },
+  {
+   "src": 0,
+   "from": "        audio_uart_ring_persist_wake_pending=1u;\n    __asm__",
+   "to": "        audio_uart_ring_persist_wake_pending=2u;\n    __asm__",
+   "sym": "ring_persist_flush_request",
+   "nth": 0
+  },
+  {
+   "src": 1,
+   "from": "return DmConnRole(conn)==1u ? 1u : 2u;",
+   "to": "return DmConnRole(conn)==1u ? 2u : 1u;",
+   "sym": "ble_comm_link_of_conn",
+   "nth": 0
+  },
+  {
+   "src": 1,
+   "from": "  slot->count=0u;\n }\n}",
+   "to": "  slot->count=1u;\n }\n}",
+   "sym": "ble_comm_mic_fail_release",
+   "nth": 0
+  }
+ ]
+}

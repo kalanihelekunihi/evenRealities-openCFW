@@ -1,5 +1,10 @@
 /* Native HciDrvRadioBoot 0x4b48a6; product tables stay typed externs. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../ble-diag/ble_diag_stats.h"
+extern uint32_t em9305_init_fail_get(uint8_t *stage); /* 2.2.7.14 0x5334ce */
+#endif
 
 extern uint8_t audio_ble_hci_radio_boot_config[]; /* live 0x200703ec */
 extern volatile uint32_t audio_ble_hci_radio_context_ptr; /* live 0x20074630 */
@@ -42,6 +47,15 @@ uint32_t audio_ble_hci_driver_radio_boot(uint8_t with_identifier) {
     uint32_t radio=audio_ble_hci_radio_detect_52deee();
     audio_ble_hci_boot_log_4733ee(audio_ble_hci_boot_log_first,context,(uint8_t)radio);
     audio_ble_hci_boot_delay_491102(100u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 HciDrvRadioBoot 0x4b6d06: report em9305 init failure. */
+    {
+        uint8_t stage=0u;
+        uint32_t status=em9305_init_fail_get(&stage);
+        if(stage!=0u)ble_diag_radio_boot(stage,status);
+        else if(context!=0u)ble_diag_radio_boot(1u,context);
+    }
+#endif
     if(audio_ble_hci_radio_detect_52deee()!=0u) {
         audio_ble_hci_boot_log_4733ee(audio_ble_hci_boot_log_retry);
         audio_ble_hci_radio_boot_retry=1u;

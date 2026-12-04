@@ -8,6 +8,7 @@
  * (0x4a06d4) consumes on the BLE stack thread. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 typedef struct {
     uint16_t param;       /* +0 connection id */
@@ -55,6 +56,9 @@ static const char fn_unpair_dev[] = "APP_MasterUnpairDevEvent";            /* RO
 static const char fn_unpair_conn[] = "APP_MasterUnpairConnIdEvent";        /* ROM 0x768e64 */
 static const char fn_scan[] = "APP_MasterScanEvent";                       /* ROM 0x77dba0 */
 static const char fn_cancel[] = "APP_MasterCancelRingConnectRetry";        /* ROM 0x751b00 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+static const char fn_read_rssi[] = "APP_MasterReadRssiEvent";               /* 2.2.7.14 ROM 0x77cec4 */
+#endif
 
 #define MASTER_LOG(level, fn, line, mask, fmt, ...) do { \
     if (audio_log_flags() & 2u) \
@@ -65,7 +69,7 @@ static const char fn_cancel[] = "APP_MasterCancelRingConnectRetry";        /* RO
 
 void APP_MasterUnpairDevEvent(const void *device)
 {
-    MASTER_LOG(4u, fn_unpair_dev, 0x455u, 0x10400000u, "state = 0x%x", device);
+    MASTER_LOG(4u, fn_unpair_dev, G2_FW_SINCE(2, 2, 7, 14, 0x4f7u, 0x455u), 0x10400000u, "state = 0x%x", device);
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_UNPAIR_DEV_EVT;
@@ -80,7 +84,7 @@ void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
 {
     g2_even_master_msg_t *msg;
     if (conn_id != 0u && (msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg)) != NULL) {
-        MASTER_LOG(3u, fn_unpair_conn, 0x46au, 0x0c400000u, "APP_MasterUnpairConnIdEvent: connId=%d", conn_id);
+        MASTER_LOG(3u, fn_unpair_conn, G2_FW_SINCE(2, 2, 7, 14, 0x50cu, 0x46au), 0x0c400000u, "APP_MasterUnpairConnIdEvent: connId=%d", conn_id);
         msg->event = EVEN_MASTER_DISCONNECT_EVT;
         msg->param = conn_id;
         msg->value = DISC_FLAGS_UNPAIR_LOCAL;
@@ -90,7 +94,7 @@ void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
 
 void APP_MasterScanEvent(uint8_t state)
 {
-    MASTER_LOG(4u, fn_scan, 0x498u, 0x10400000u, "state = 0x%x", state);
+    MASTER_LOG(4u, fn_scan, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x498u), 0x10400000u, "state = 0x%x", state);
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_SCAN_EVT;
@@ -108,7 +112,7 @@ uint8_t auth_state_clear_wrapper(void)
 
 void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
 {
-    MASTER_LOG(3u, fn_cancel, 0x5e7u, 0x0d000000u,
+    MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 7, 14, 0x694u, 0x5e7u), 0x0d000000u,
                "APP_MasterCancelRingConnectRetry: disconnectIfConnected=%d, retryCnt=%d, MConnId=%d state=%s",
                disconnect_if_connected, audio_ble_master_connect_wait, audio_ble_master_context->conn_id,
                _ringLinkStateName(audio_ble_ring_link_state));
@@ -119,8 +123,25 @@ void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
     APP_MasterResetSceneConnectPending();
     if (disconnect_if_connected != 0u && audio_ble_master_context != NULL &&
         audio_ble_master_context->conn_id != 0u) {
-        MASTER_LOG(3u, fn_cancel, 0x5eeu, 0x0c000000u, "APP_MasterCancelRingConnectRetry: disconnect local ring");
+        MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 7, 14, 0x69bu, 0x5eeu), 0x0c000000u, "APP_MasterCancelRingConnectRetry: disconnect local ring");
         (void)auth_mode_set(0u);
         fw_event_loop_push_delayed((void (*)(void))APP_MasterConnectEvent, DISC_FLAGS_LOCAL, 0u);
     }
 }
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+enum { EVEN_MASTER_READ_RSSI_EVT = 0xb3 };
+/* 2.2.7.14 0x4a3d80: periodic RSSI read on the master link (armed 5 s after
+ * DM_CONN_OPEN_IND, then every 10 s from EVEN_MASTER_READ_RSSI_EVT). */
+void APP_MasterReadRssiEvent(void)
+{
+    MASTER_LOG(4u, fn_read_rssi, 1352u, 0x10000000u, "APP_MasterReadRssiEvent triggered");
+    g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
+    if (msg != NULL) {
+        msg->event = EVEN_MASTER_READ_RSSI_EVT;
+        msg->param = audio_ble_master_context->conn_id;
+        msg->value = 0u;
+        WsfMsgSend(audio_ble_master_context->handler_id, msg);
+    }
+}
+#endif

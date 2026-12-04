@@ -2,6 +2,11 @@
  * thread_ble_wsf_tx_complete_notify 0x4d0c36. The thread state is live
  * RAM 0x20004068, with the semaphore handle at offset 0x14. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../../../ble/ble-diag/ble_diag_stats.h"
+extern uint8_t ble_diag_stall_mask; /* 2.2.7.14 RAM 0x200758ea */
+#endif
 extern uint8_t audio_ble_wsf_thread_state[];
 extern uint32_t g2_flashdb_candidate_tick(void); /* selected osKernelGetTickCount */
 extern uint32_t audio_delay(uint32_t); /* selected osDelay */
@@ -46,14 +51,20 @@ void audio_ble_tx_ready_wait(void) {
         } while(count<20u);
         if(timed_out!=0u) {
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(2u,module,path,wait_fn,211u,timeout);
+                audio_log_extended(2u,module,path,wait_fn,G2_FW_SINCE(2, 2, 7, 14, 212u, 211u),timeout);
             if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x08000000u,timeout_short,timeout_short);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+            ble_diag_stall_begin(3u,0u,0xffu); /* 2.2.7.14 0x4d5298 */
+#endif
         }
     }
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if((uint8_t)acquired!=0u && (ble_diag_stall_mask&4u)!=0u)ble_diag_stall_end(3u);
+#endif
     uint32_t elapsed=g2_flashdb_candidate_tick()-start;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,wait_fn,217u,success,elapsed,count);
+        audio_log_extended(4u,module,path,wait_fn,G2_FW_SINCE(2, 2, 7, 14, 226u, 217u),success,elapsed,count);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,success_short,success_short,elapsed,count);
 }
@@ -66,13 +77,13 @@ void audio_ble_tx_complete_notify(void) {
         int32_t status=audio_semaphore_release(sem);
         if(status!=0) {
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(2u,module,path,notify_fn,242u,release_error,status,0);
+                audio_log_extended(2u,module,path,notify_fn,G2_FW_SINCE(2, 2, 7, 14, 251u, 242u),release_error,status,0);
             if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x08800000u,release_error_short,release_error_short,status,0);
         }
     } else {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,notify_fn,245u,already,count);
+            audio_log_extended(4u,module,path,notify_fn,G2_FW_SINCE(2, 2, 7, 14, 254u, 245u),already,count);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10400000u,already_short,already_short,count);
     }

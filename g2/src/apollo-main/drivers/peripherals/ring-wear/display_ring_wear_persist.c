@@ -1,5 +1,6 @@
 /* Native settings/event persistence gateway 0x48eb32, reached by ring wear. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 extern volatile uint8_t audio_uart_ring_persist_initialized; /* RAM 0x20075032 */
 extern volatile uint8_t audio_uart_ring_persist_wake_pending; /* RAM 0x20075037 */
 extern volatile uint8_t audio_uart_ring_persist_wake_blocked; /* RAM 0x20075036 */
@@ -21,3 +22,21 @@ void audio_uart_ring_wear_persist_48eb32(uint32_t key,uint32_t length,const void
         audio_uart_ring_persist_notify_47dd92();
     }
 }
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern uint32_t g2_irq_save_47dce4(void); /* 2.2.7.14 0x47ea64 */
+
+/* 2.2.7.14 0x475070 (new): ask the persist ring to drain now (BLE diagnostics records), unless a
+ * drain is already pending or blocked. Same flags as the 0xc00-byte threshold above, under PRIMASK. */
+void ring_persist_flush_request(void) {
+    if(audio_uart_ring_persist_initialized==0u)
+        audio_uart_ring_persist_initialize_48eac8();
+    uint32_t primask=g2_irq_save_47dce4();
+    uint8_t busy=(audio_uart_ring_persist_wake_pending!=0u || audio_uart_ring_persist_wake_blocked!=0u) ? 1u : 0u;
+    if(busy==0u)
+        audio_uart_ring_persist_wake_pending=1u;
+    __asm__ volatile("msr primask, %0" :: "r"(primask) : "memory");
+    if(busy==0u)
+        audio_uart_ring_persist_notify_47dd92();
+}
+#endif

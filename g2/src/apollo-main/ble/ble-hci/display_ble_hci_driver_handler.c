@@ -2,6 +2,15 @@
  * under the actual WSF timer/radio recovery state machine.  RAM/MMIO cells
  * below are native literals, not fabricated initial configuration. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../ble-diag/ble_diag_stats.h"
+/* 2.2.7.14 HciDrvHandler 0x4b6f3e brackets the fatal error_check with diagnostics. */
+#define HCI_DRV_FATAL(code) do { uint32_t c_ = (code); ble_diag_hci_recover(c_); \
+    audio_ble_hci_error_check_4b47ae(c_); ble_diag_session_report(3u, (uint8_t)c_); } while (0)
+#else
+#define HCI_DRV_FATAL(code) audio_ble_hci_error_check_4b47ae(code)
+#endif
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -100,7 +109,7 @@ uint32_t audio_ble_handler_4b4ab2(uint32_t ignored,const void *message,
                 W(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_active))=0u;W(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_pending))=0u;
                 received_blocks++;
             } else {
-                audio_ble_hci_error_check_4b47ae((uint32_t)result);
+                HCI_DRV_FATAL((uint32_t)result);
                 restart();
                 return high;
             }
@@ -131,7 +140,7 @@ uint32_t audio_ble_handler_4b4ab2(uint32_t ignored,const void *message,
         }
     }
     if(next==1000u) {
-        audio_ble_hci_error_check_4b47ae(0x09000006u);
+        HCI_DRV_FATAL(0x09000006u);
         restart();
     }
     return high;

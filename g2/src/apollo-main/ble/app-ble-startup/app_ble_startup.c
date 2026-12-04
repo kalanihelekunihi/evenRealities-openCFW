@@ -12,6 +12,10 @@
  * stock file live in ble/ble-comm, ble/ble-stack and ble/ble-subsystem. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../ble-diag/ble_diag_stats.h"
+#endif
 
 /* Cordio wsfMsgHdr_t. */
 typedef struct {
@@ -247,4 +251,7 @@ void appBleStart(void)
     bleStackRegister();
     DmDevReset();
     audio_event_loop_push_delayed(bleDelayedStartCback, 0u, 10000u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    ble_diag_init(); /* 2.2.7.14 appBleStart 0x4bc2d8 */
+#endif
 }

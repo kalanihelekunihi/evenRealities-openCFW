@@ -1,6 +1,10 @@
 /* Native HCI driver children: WsfSetEvent 0x52b91e,
  * error_check 0x4b47ae, and architectural IRQ pair 0x473940/0x5300d8. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../ble-diag/ble_diag_stats.h"
+#endif
 extern uint8_t audio_wsf_task_state[]; /* live 0x20073230, ROM slot 0x52bac4 */
 extern volatile uint32_t audio_ble_hci_error_value_20074648; /* 0x4b4d3c */
 extern uint32_t audio_ble_hci_error_callback_20074644; /* 0x4b4d40 */
@@ -35,6 +39,9 @@ uint32_t audio_ble_wsf_set_event(uint32_t handler,uint32_t mask) __attribute__((
 void audio_ble_hci_error_check_body(uint32_t code) {
     if(code!=0u) {
         audio_ble_hci_error_value_20074648=code;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        ble_diag_hci_error(code); /* 2.2.7.14 error_check 0x4b6bf2 */
+#endif
         uint32_t callback=audio_ble_hci_error_callback_20074644;
         if(callback!=0u)((void (*)(uint32_t))(uintptr_t)callback)(code);
     }

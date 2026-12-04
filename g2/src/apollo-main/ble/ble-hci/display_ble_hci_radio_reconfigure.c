@@ -1,6 +1,10 @@
 /* Native 0x4b480a retry/reconfigure parent. Product cells are live RAM
  * authenticated by literals 0x4b4d4c..0x4b4d60; no seed is invented. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../ble-diag/ble_diag_stats.h"
+#endif
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -29,12 +33,19 @@ uint32_t audio_ble_hci_radio_reconfigure_4b480a(void *context,uint32_t r1,
     (void)audio_ble_radio_tune_52e5f2(U32(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074948+0x24u)),U32(((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20074948+0x20u))&0xffu);
     uint8_t attempts=0u;
     int32_t result;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 em9305_update_image 0x4b6c52 reads the revision once, before the loop. */
+    uint32_t revision=U32(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_revision_cell));
+#define RECONF_REVISION revision
+#else
+#define RECONF_REVISION U32(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_revision_cell))
+#endif
     do {
         attempts++;
         result=audio_ble_radio_attempt_52edf0(context,1u);
         if(result==0) {
             audio_ble_hci_boot_log_4733ee(audio_ble_hci_radio_reconfigure_ok_log_777984);
-            audio_ble_radio_commit_52eefa(context,U32(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_revision_cell)));
+            audio_ble_radio_commit_52eefa(context,RECONF_REVISION);
             audio_ble_radio_ready_44b0ae();
             (void)audio_ble_radio_context_check_52e4b4(context);
         } else {
@@ -42,5 +53,9 @@ uint32_t audio_ble_hci_radio_reconfigure_4b480a(void *context,uint32_t r1,
             audio_ble_radio_dispatch_set_52edd8(1u);
         }
     } while(attempts<2u && result!=0);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    ble_diag_em9305_update((uint32_t)result,attempts,revision,1u);
+#endif
+#undef RECONF_REVISION
     return r3;
 }

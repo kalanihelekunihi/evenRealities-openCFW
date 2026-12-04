@@ -15,6 +15,16 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../ble-diag/ble_diag_stats.h"
+extern uint32_t osKernelGetTickCount(void);
+extern volatile uint8_t audio_ble_master_connection_flag; /* 2.2.6.10 0x20074f84, 2.2.7.14 0x2007582c */
+/* 2.2.7.14: scan reports seen since DM_SCAN_START_IND and the start tick, for
+ * the ring scan diagnostics reported at DM_SCAN_STOP_IND. */
+volatile uint16_t ring_scan_report_count; /* RAM 0x200757b6 */
+volatile uint32_t ring_scan_start_tick;   /* RAM 0x20074b58 */
+#endif
 
 /* Cordio hciConnSpec_t. */
 typedef struct {
@@ -175,10 +185,22 @@ void ring_master_reconnect(const void *msg)
 /* DM_SCAN_START_IND: mark scanning and reset the best-RSSI candidate. */
 void ring_master_scan_start(const g2_scan_report_t *msg)
 {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 0x4a1138 */
+    if (msg->status != 0u) {
+        ble_diag_ring_scan_start(msg->status);
+        return;
+    }
+    audio_ble_master_context[MASTER_SCAN_STATE] = 2u;
+    audio_ble_master_mode_slot[TARGET_BEST_RSSI] = (uint8_t)-128;
+    ring_scan_report_count = 0u;
+    ring_scan_start_tick = osKernelGetTickCount();
+#else
     if (msg->status != 0u)
         return;
     audio_ble_master_context[MASTER_SCAN_STATE] = 2u;
     audio_ble_master_mode_slot[TARGET_BEST_RSSI] = (uint8_t)-128;
+#endif
 }
 
 /* DM_SCAN_STOP_IND: connect to the chosen target, or rearm reconnect/advertising. */
@@ -187,18 +209,36 @@ void _bleMasterScanStop(const g2_scan_report_t *msg)
     if (msg->status != 0u)
         return;
     audio_ble_master_context[MASTER_SCAN_STATE] = 0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    {   /* 2.2.7.14 _bleMasterScanStop 0x4a117c */
+        uint8_t will_connect = (audio_ble_master_mode_slot[TARGET_DO_CONNECT] != 0u ||
+                                audio_ble_master_context[MASTER_AUTO_CONNECT] != 0u) ? 1u : 0u;
+        uint32_t now = osKernelGetTickCount();
+        ble_diag_ring_scan_stop(ring_scan_report_count,
+                                audio_ble_master_mode_slot[TARGET_DO_CONNECT] != 0u ? 1u : 0u,
+                                now - ring_scan_start_tick, 2u, will_connect, 1u);
+    }
+#endif
     if (audio_ble_master_mode_slot[TARGET_DO_CONNECT] != 0u) {
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, scan_stop_fn, 0xf4u, do_connect);
+            audio_log_extended(4u, module_tag, source_file, scan_stop_fn, G2_FW_SINCE(2, 2, 7, 14, 275u, 0xf4u), do_connect);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, do_connect_short, do_connect_short);
         audio_ble_master_context[MASTER_AUTO_CONNECT] = 0u;
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        ble_diag_connect_start(2u, (audio_ble_master_connect_wait != 0u ||
+                                    audio_ble_master_connection_flag != 0u) ? 1u : 0u);
+#endif
         uint8_t conn = AppConnOpen(audio_ble_master_mode_slot[TARGET_ADDR_TYPE], audio_ble_master_mode_slot + TARGET_ADDR,
                                    *(uint32_t *)(void *)(audio_ble_master_mode_slot + TARGET_DB_HDL));
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, scan_stop_fn, 0xf8u, conn_id, conn);
+            audio_log_extended(4u, module_tag, source_file, scan_stop_fn, G2_FW_SINCE(2, 2, 7, 14, 283u, 0xf8u), conn_id, conn);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10400000u, conn_id_short, conn_id_short, conn);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        if (conn == 0u)
+            ble_diag_connect_fail(2u, 7u, 0u, audio_ble_master_connect_wait, 0u);
+#endif
         audio_ble_master_mode_slot[TARGET_DO_CONNECT] = 0u;
         return;
     }
@@ -207,7 +247,7 @@ void _bleMasterScanStop(const g2_scan_report_t *msg)
         return;
     }
     if (LOG_EXT_ON())
-        audio_log_extended(4u, module_tag, source_file, scan_stop_fn, 0xfbu, auto_connect);
+        audio_log_extended(4u, module_tag, source_file, scan_stop_fn, G2_FW_SINCE(2, 2, 7, 14, 291u, 0xfbu), auto_connect);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x10000000u, auto_connect_short, auto_connect_short);
     audio_ble_master_context[MASTER_AUTO_CONNECT] = 0u;
@@ -224,7 +264,7 @@ void _bleMasterScanStop(const g2_scan_report_t *msg)
 void _masterScan(uint8_t flags)
 {
     if (LOG_EXT_ON())
-        audio_log_extended(4u, module_tag, source_file, master_scan_fn, 0x10bu, scan_start, (uint32_t)flags);
+        audio_log_extended(4u, module_tag, source_file, master_scan_fn, G2_FW_SINCE(2, 2, 7, 14, 307u, 0x10bu), scan_start, (uint32_t)flags);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x10400000u, scan_start_short, scan_start_short, (uint32_t)flags);
     g2_ble_master_scan_filter_20074f81 = 0u;
@@ -236,7 +276,7 @@ void _masterScan(uint8_t flags)
     }
     if ((flags & SCAN_FLAG_STOP) != 0u) {
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, master_scan_fn, 0x115u, stop_scan,
+            audio_log_extended(4u, module_tag, source_file, master_scan_fn, G2_FW_SINCE(2, 2, 7, 14, 317u, 0x115u), stop_scan,
                                audio_ble_master_context[MASTER_SCAN_STATE]);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10400000u, stop_scan_short, stop_scan_short,
@@ -248,7 +288,7 @@ void _masterScan(uint8_t flags)
     audio_ble_master_mode_slot[TARGET_DO_CONNECT] = 0u;
     if (audio_ble_app_adv_state() != 0u) {
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, master_scan_fn, 0x11cu, adv_stop_first);
+            audio_log_extended(4u, module_tag, source_file, master_scan_fn, G2_FW_SINCE(2, 2, 7, 14, 324u, 0x11cu), adv_stop_first);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, adv_stop_first_short, adv_stop_first_short);
         AppAdvStop();
@@ -261,7 +301,7 @@ void _masterScan(uint8_t flags)
         return;
     }
     if (LOG_EXT_ON())
-        audio_log_extended(4u, module_tag, source_file, master_scan_fn, 0x121u, scanning_stop);
+        audio_log_extended(4u, module_tag, source_file, master_scan_fn, G2_FW_SINCE(2, 2, 7, 14, 329u, 0x121u), scanning_stop);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x10000000u, scanning_stop_short, scanning_stop_short);
     AppScanStop();
@@ -310,6 +350,10 @@ void _bleMasterScanReport(g2_scan_report_t *msg)
     uint8_t *ad;
 
     audio_uart_buffer_zero(name, sizeof name, 0u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    if (ring_scan_report_count != 0xffffu) /* 2.2.7.14 0x4a1518 */
+        ring_scan_report_count++;
+#endif
     if (audio_ble_master_context[MASTER_SCAN_STATE] == 0u)
         return;
     ad = DmFindAdType(DM_ADV_TYPE_LOCAL_NAME, msg->len, msg->data);
@@ -321,42 +365,42 @@ void _bleMasterScanReport(g2_scan_report_t *msg)
             audio_uart_checksum_copy(name, ad + 2, (uint32_t)ad[0] - 1u);
     }
     if (g2_ble_master_scan_filter_20074f81 == SCAN_FILTER_LOG_ALL) {
-        log_found(msg, 0x162u, name);
+        log_found(msg, G2_FW_SINCE(2, 2, 7, 14, 399u, 0x162u), name);
         return;
     }
     if (g2_lfs_memcmp(msg->addr, audio_ble_master_target_address, 6u) == 0) {
         audio_dump_hex(scan_label, 16u, msg->data, msg->len);
-        log_found(msg, 0x170u, name);
+        log_found(msg, G2_FW_SINCE(2, 2, 7, 14, 413u, 0x170u), name);
         candidate = true;
     }
     if (g2_lfs_memcmp(msg->addr, audio_ble_master_target_address, 6u) != 0)
         return;
     db_hdl = audio_ble_pair_record_find_47ad74(msg->addr_type, msg->addr);
     if (db_hdl != 0u) {
-        log_addr(msg, 3u, 0x17bu, 0x0d800000u, paired, paired_short);
+        log_addr(msg, 3u, G2_FW_SINCE(2, 2, 7, 14, 424u, 0x17bu), 0x0d800000u, paired, paired_short);
         if (RPA_ADDR(msg->direct_addr_type, msg->direct_addr)) {
-            log_plain(4u, 0x180u, 0x10000000u, direct_rpa, direct_rpa_short);
+            log_plain(4u, G2_FW_SINCE(2, 2, 7, 14, 429u, 0x180u), 0x10000000u, direct_rpa, direct_rpa_short);
             app_master_resolve_addr_503ffc(msg, db_hdl, APP_RESOLVE_DIRECT_RPA);
         } else {
             candidate = true;
         }
     } else if (RPA_ADDR(msg->addr_type, msg->addr)) {
-        log_addr(msg, 3u, 0x18du, 0x0d800000u, rpa_detected, rpa_detected_short);
+        log_addr(msg, 3u, G2_FW_SINCE(2, 2, 7, 14, 442u, 0x18du), 0x0d800000u, rpa_detected, rpa_detected_short);
         if (app_db_resolve_and_connect_by_addr_47a8c4(msg->addr_type, msg->addr) != 0u) {
-            log_plain(4u, 0x192u, 0x10000000u, rpa_started, rpa_started_short);
+            log_plain(4u, G2_FW_SINCE(2, 2, 7, 14, 447u, 0x192u), 0x10000000u, rpa_started, rpa_started_short);
             return;
         }
-        log_plain(2u, 0x198u, 0x08000000u, rpa_failed, rpa_failed_short);
+        log_plain(2u, G2_FW_SINCE(2, 2, 7, 14, 453u, 0x198u), 0x08000000u, rpa_failed, rpa_failed_short);
     } else {
-        log_addr(msg, 4u, 0x1a0u, 0x11800000u, non_rpa, non_rpa_short);
+        log_addr(msg, 4u, G2_FW_SINCE(2, 2, 7, 14, 461u, 0x1a0u), 0x11800000u, non_rpa, non_rpa_short);
         if (app_db_resolve_and_connect_by_addr_47a8c4(msg->addr_type, msg->addr) != 0u)
-            log_plain(4u, 0x1a4u, 0x10000000u, matched, matched_short);
+            log_plain(4u, G2_FW_SINCE(2, 2, 7, 14, 465u, 0x1a4u), 0x10000000u, matched, matched_short);
         candidate = true;
     }
     if (!candidate)
         return;
     if (LOG_EXT_ON())
-        audio_log_extended(4u, module_tag, source_file, scan_report_fn, 0x1abu, report_rssi, (int32_t)msg->rssi);
+        audio_log_extended(4u, module_tag, source_file, scan_report_fn, G2_FW_SINCE(2, 2, 7, 14, 472u, 0x1abu), report_rssi, (int32_t)msg->rssi);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x10400000u, report_rssi_short, report_rssi_short, (int32_t)msg->rssi);
     if ((int8_t)audio_ble_master_mode_slot[TARGET_BEST_RSSI] >= msg->rssi)

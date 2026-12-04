@@ -17,6 +17,8 @@
 #define G2_FW_VERSION G2_FW_CODE(2, 2, 6, 10)
 #endif
 #define G2_FW_AT_LEAST(a, b, c, d) (G2_FW_VERSION >= G2_FW_CODE(a, b, c, d))
+/* Value that changed in release a.b.c.d (log line numbers, layout offsets, ...): constant-folded. */
+#define G2_FW_SINCE(a, b, c, d, since, before) (G2_FW_AT_LEAST(a, b, c, d) ? (since) : (before))
 
 #if G2_FW_VERSION == G2_FW_CODE(2, 2, 6, 10)
 #define G2_FW_VERSION_STR "2.2.6.10"                                   /* 0x78A088, 0x78B57C, ... */

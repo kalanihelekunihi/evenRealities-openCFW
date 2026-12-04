@@ -1,6 +1,10 @@
 /* g2c wave 2: small first-party BLE leaves decompiled from 2.2.6.10.
  * Profile g2-apollo-main-1. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#include "../ble-diag/ble_diag_stats.h"
+#endif
 
 /* App DB / privacy record table, RAM 0x20067a30 (literal at 0x47ae64):
  * 10 records x 200 bytes; +0x2f = inUse, +0x30 = valid (wave20 upstream match:
@@ -59,7 +63,14 @@ extern void audio_ble_hci_driver_empty_queue_4b4d18(void);
 extern void DmDevReset(void);                            /* 0x4b3026 */
 void ble_hci_radio_reset_4b4dc4(void)
 {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    /* 2.2.7.14 hci_drv_error_recover 0x4b7274 */
+    ble_diag_hci_recover(1u);
+#endif
     (void)audio_ble_hci_error_check_4b47ae(1u);
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+    ble_diag_session_report(3u, 1u);
+#endif
     audio_ble_hci_driver_radio_shutdown();
     audio_ble_hci_driver_radio_boot(0u);
     audio_ble_hci_driver_empty_queue_4b4d18();

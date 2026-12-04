@@ -11820,6 +11820,14 @@
    "origin": "g2/components/audio/uart_thread_source_candidate/display_ble_comm_proc_msg.c"
   },
   {
+   "source": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-2",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-03 from stock 2.2.7.14 disassembly 0x4b9938-0x4bb226 (empty below 2.2.7.14)"
+  },
+  {
    "source": "g2/src/apollo-main/ble/ble-comm/display_ble_comm_recovery_delayed.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
