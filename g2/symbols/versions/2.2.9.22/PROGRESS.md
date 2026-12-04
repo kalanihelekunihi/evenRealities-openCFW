@@ -721,3 +721,23 @@ Still unwired before the sim (do not tag):
 
 - 0x4464e0 (in new body 0x44639c..0x44657e, next to _otaAcceptedRxMark) returns 1 iff byte[0x200773ad]==0 && byte[0x200773b0]!=0 && (tick 0x442880() - word[0x20076b84]) < 15000. The same three cells appear in the pool of 8.4 FUN_004448f4 (now 0x44657e, "changed 0.803, Unverified"), so the C names for them should come from ota_service_flash.c (native 0x4448f4..).
 - APP_ConnectParamSetSlowMode 0x47c2fc..0x47c362 is listed in new_functions.tsv:10. No C exists yet. Its 8 callers are in ota_service_file_parse.c / ota_service_export.c and PB_RxBleConnectParams.
+
+## 10:08 CST: stage 3a: APP_ConnectParamSetSlowMode 0x47c2fc + OTA accepted-rx helpers, STILL PARTIAL
+
+- APP_ConnectParamSetSlowMode 0x47c2fc is the 922 body of 8.4 `ble_param_reset_delayed_event` 0x4790b0. The tracker marks 0x4790b0 "removed", but every 8.4 caller of it calls 0x47c2fc in 922, at the same offset in the "moved" EFS functions. So all 14 callers (EFS/OTA export/PB/EvenAI/navigation/teleprompt/Conversate/terminal/translate) are wired already through `audio_ble_param_reset_delayed_event`. 922 body (display_ble_param_reset_delayed.c): if 0x4464e0, log level 2, line 0x315 "[CPARAM] ota transfer active, drop slow request (timeout=%u)", compact 0x08400000, then return. Otherwise pending_mode_set(0xa4), remove, push(0xa4, delay).
+- display_ble_ota_cancel_sync.c (ota_service.c module), 922 only:
+  - ota_rx_arm_44639c / ota_rx_disarm_4463b2;
+  - ota_accepted_rx_mark 0x4463bc (_otaAcceptedRxMark: skip log line 376 / compact 0x08000000; keep-fast at most once per 5 s through 0x47c362 / 0x47c378, line 400, compact 0x08400000);
+  - ota_ble_transfer_active_4464e0.
+  - RAM cell names: 0x200773ad = audio_ble_ota_sync_enabled (the OTA interface, printed as "if=%d" in "OTA abort req rejected"); 0x200745c4 = audio_ble_ota_export_state[0]; new cells ota_rx_armed_tick_922 0x20076b80, ota_accepted_rx_tick_922 0x20076b84, ota_keepfast_tick_922 0x20076b88, ota_rx_armed_922 0x200773af, ota_accepted_rx_922 0x200773b0, ota_keepfast_sent_922 0x200773b1.
+- Object check: callees and immediates match stock (0x315/0xa4/0x8400000; 376/400/0x8000000/0x8400000/5000/15000).
+- Build rc=0 on all four versions; ident 22 DIFF (unchanged).
+- NOT WIRED (part of the bigger 922 "OTA watchdog" change to ota_service.c):
+  - callers of ota_accepted_rx_mark: _fileCmdParse+2c8/+e14, _fileRawDataParse+16c/+56c/+c78;
+  - arm/disarm: _fileCmdParse+2c/+4a/+f4, semantic_OtaFrameDispatch+5e;
+  - _otaWatchdogDisarm 0x44650e (epoch 0x20076b7c, timer callback 0x44a9cb) and the watchdog arm in _fileCmdParse (10 s timer, "OTA watchdog armed: epoch=%u, xfer=%us, localProc=%us");
+  - semantic_OtaCancelExport 0x44a8f8, which now takes a reason (1 = inactivity: persist 0x70405 and SetSlowMode(0); otherwise "conn close reset") and clears 0x200773b0/b1;
+  - the OTA abort request path around 0x44ab00.
+  - _fileCmdParse grew from 4830 to 6356 bytes and needs a full ndiff port.
+  - Until then the predicate is always 0 on 922, so SetSlowMode never drops.
+- difft cp1 200-case batch: op2 EQUIVALENT 200/200. Its 14 min run was Renode slow to quit after END_PC (harness RENODE_RC=-9) while builds/ident ran alongside, not a firmware hang.
