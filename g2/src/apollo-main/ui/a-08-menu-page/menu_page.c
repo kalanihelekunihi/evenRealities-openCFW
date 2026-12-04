@@ -1814,4 +1814,91 @@ void menu_enter_submenu_468094(int32_t index)
     g2_menu_scroll_offset = 0;
     menu_slide_level_467fb4(1u);
 }
+
+/* ---- 2.2.9.22 stage M5d: leave a sub-menu, rebuild the custom view ---- */
+extern void menu_build_custom_frame_4678d4(void);
+extern const int32_t *page_stack_current_45f6b4(uint32_t stack); /* NULL or app id record */
+extern void *g2_menu_custom_frame_922;                           /* RAM 0x200769c4 */
+
+/* Selected row index clamped to the list, and the first visible row for it (5 rows shown). */
+static void menu_select_row_922(int32_t index)
+{
+    if (index < 0 || index >= g2_menu_item_count)
+        index = 0;
+    g2_menu_current_index = index;
+    if (index < 2) {
+        g2_menu_scroll_offset = 0;
+    } else if (index >= g2_menu_item_count - 2) {
+        g2_menu_scroll_offset = g2_menu_item_count - 5;
+        if (g2_menu_scroll_offset < 0)
+            g2_menu_scroll_offset = 0;
+    } else {
+        g2_menu_scroll_offset = index - 2;
+    }
+}
+
+/* 2.2.9.22 0x468cc0: back from a sub-menu to the custom top level, reselect the row it was
+ * opened from and slide back. */
+void menu_leave_submenu_468cc0(void)
+{
+    if (g2_menu_view_flag_922 == 0u)
+        return;
+    g2_menu_view_mode_922 = 0u;
+    menu_loading_anim_stop_4669a0();
+    g2_menu_sub_state_aux_922 = 0u;
+    menu_page_mutex_lock_46018e();
+    menu_fill_custom_top_level_4635ec(g2_menu_custom_nodes_922, (int32_t)g2_menu_custom_count_922,
+                                      g2_menu_custom_hide_922);
+    menu_page_mutex_unlock_4601ea();
+    menu_select_row_922(g2_menu_submenu_index_922);
+    menu_slide_level_467fb4(0u);
+}
+
+/* 2.2.9.22 0x468d8c: show the custom tree if the owner's page is on top. The view is rebuilt
+ * only when the menu was not already in the custom top level or a new tree was set. */
+void menu_refresh_custom_468d8c(void)
+{
+    int32_t running = -1;
+    uint8_t rebuild;
+
+    menu_session_realign_462fb4();
+    if (g2_menu_focus_anim_obj == NULL)
+        return;
+    if (g2_menu_pending_set_922 != 0u) {
+        g2_menu_sub_state_aux_922 = 0u;
+        menu_check_deadlines_468a68();
+    }
+    if (audio_uart_display_audio_handle != 0u) {
+        const int32_t *top = page_stack_current_45f6b4(audio_uart_display_audio_handle);
+        if (top != NULL)
+            running = *top;
+    }
+    if (!(g2_menu_custom_owner_922 != 0u && g2_menu_custom_owner_922 == (uint32_t)running))
+        return;
+    rebuild = (g2_menu_view_flag_922 == 0u || g2_menu_view_mode_922 != 0u || g2_menu_custom_active_922 != 0u) ? 1u : 0u;
+    g2_menu_view_flag_922 = 1u;
+    if (rebuild == 0u)
+        return;
+    g2_menu_sliding_922 = 0u;
+    menu_loading_anim_stop_4669a0();
+    audio_uart_page_44d878(g2_menu_focus_anim_obj);
+    g2_menu_slide_old_list_922 = NULL;
+    g2_menu_custom_frame_922 = NULL;
+    g2_menu_view_mode_922 = 0u;
+    g2_menu_submenu_index_922 = 0;
+    menu_page_mutex_lock_46018e();
+    menu_fill_custom_top_level_4635ec(g2_menu_custom_nodes_922, (int32_t)g2_menu_custom_count_922,
+                                      g2_menu_custom_hide_922);
+    menu_page_mutex_unlock_4601ea();
+    g2_menu_custom_active_922 = 0u;
+    menu_select_row_922((int32_t)g2_menu_custom_pending_922);
+    menu_build_custom_frame_4678d4();
+    menu_build_custom_level_467b34(0);
+}
+
+/* 2.2.9.22 0x468d84 */
+void menu_refresh_custom_468d84(void)
+{
+    menu_refresh_custom_468d8c();
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

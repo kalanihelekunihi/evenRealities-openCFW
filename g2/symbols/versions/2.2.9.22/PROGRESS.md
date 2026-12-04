@@ -1015,3 +1015,12 @@ Still unwired before the sim (do not tag):
   - menu_enter_submenu_468094(idx): rejects at log line 3066 if not in the custom view. A switch group with 9 or more children is truncated to 8 (log line 3080, level 1, mask 0x04800000). It sets the submenu index, view_mode=1, 0x20076a00=idx and aux=node, then check_deadlines, fill(children, n, back row), selects row 1 (or 0) and slides forward.
   - Note: 0x20076a00 (C g2_menu_custom_pending_922) is really the top-level row to return to.
 - 13:40 CST: M5c verified on build `bf`. ident shows 22 DIFF, the same list. Sim `bf`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
+- M5d (2.2.9.22 gated; these were the deferred ones, not called yet):
+  - menu_leave_submenu_468cc0 (needs view_flag): view_mode=0, loading_anim_stop, aux=0, then fill_custom_top_level under the lock. It reselects the submenu index (clamped) with the 5-row offset rule (<2 → 0; >= count-2 → count-5, at least 0; else idx-2) and slides back.
+  - menu_refresh_custom_468d8c:
+    - It runs realign. If the root exists and a pending set is waiting, it clears aux and runs check_deadlines.
+    - It needs the owner_sid to match the running page id from the page stack.
+    - It sets view_flag=1 and rebuilds only if it was off, or view_mode != 0, or custom_active.
+    - The rebuild: clean the root, reset the slide and frame cells and view_mode/submenu_index, fill the top level, clear custom_active, select row 0x20076a00, then build_custom_frame and build_custom_level(0).
+  - 0x468d84 is a wrapper for 0x468d8c.
+- 13:46 CST: M5d verified on build `bg`. ident shows 22 DIFF, the same list. Sim `bg`: DFU_SAME, HCI 924, adv 1, display 2, faults 0. Committed.
