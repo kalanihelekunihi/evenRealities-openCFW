@@ -954,6 +954,26 @@ void teleprompt_ui_scroll_sync_send_5553c8(void)
 }
 
 /* LVGL event callback of the content container (codes 0x0e / 0x0f). */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void teleprompt_line_view_rebalance(void);            /* 2.2.7.14 0x5904e8 */
+void teleprompt_ui_scroll_bar_set_value_55a734(int32_t top);
+
+/* 2.2.7.14 0x55ac28 (difft v22714-k): scroll end refills the line view and syncs the phone;
+ * scrolling moves the scroll bar to the top line. */
+void teleprompt_ui_scroll_event_cb_55545c(const void *event)
+{
+    uint32_t code = audio_uart_page_event_code_450286(event);
+    if (code == 0x0eu) {
+        teleprompt_line_view_rebalance();
+        teleprompt_ui_scroll_sync_send_5553c8();
+    } else if (code == 0x0fu) {
+        int32_t y = audio_uart_lv_obj_y_44e498(g2_teleprompt_ui_window.content);
+        if (y < 0)
+            y = 0;
+        teleprompt_ui_scroll_bar_set_value_55a734(y / TP_LINE_H);
+    }
+}
+#else
 void teleprompt_ui_scroll_event_cb_55545c(const void *event)
 {
     uint32_t code = audio_uart_page_event_code_450286(event);
@@ -966,6 +986,7 @@ void teleprompt_ui_scroll_event_cb_55545c(const void *event)
         teleprompt_ui_scroll_container_scroll_end_check_555200(0u);
     }
 }
+#endif
 
 /* One 280 px page label; read text is shown as a grey selection. */
 void *teleprompt_ui_page_label_create_555486(void *parent)

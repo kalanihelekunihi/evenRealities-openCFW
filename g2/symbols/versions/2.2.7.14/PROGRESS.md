@@ -37,6 +37,7 @@ Added spans: 82 of 110 are uncovered (13,312 bytes).
   - verified by difft v22714-h: menu_list_event_cb, collapse_animate (log line 0x67d), collapse_anim_ready_cb (2.2.7.14 0x55c162 adds a line-view rebalance)
   - verified by difft v22714-i: teleprompt_ui_scroll_bar_set_value_55a734 (stock teleprompt_ui_scroll_bar_update, one argument: top gline)
   - verified by difft v22714-j: teleprompt_timer_countdown_start and auto_scroll_start
+  - verified by difft v22714-k: scroll_event_cb
   - The line cache and line view are now linked into the 2.2.7.14 image, via the exit paths and the ready callback.
 - **Helpers** in build/ws-app-20261122/v22714/ (untracked):
   - `fdiff.py NAME`: old/new diff
@@ -47,7 +48,7 @@ Added spans: 82 of 110 are uncovered (13,312 bytes).
   - `ann2.py`, `cl2.py`, `logargs.py`: listings
 
 ## Next (teleprompt, in order)
-1. **scroll_event_cb 0x55ac28:** it calls scroll_bar_set_value(scroll_y / 28) and the rebalance, and drops scroll_end_check. Check with `resid.py`.
+1. Done: scroll_event_cb 0x55ac28, verified by difft v22714-k.
 2. **UI rewrites onto the line view:**
    - main_page_create 0x55afd0: calls line_cache_init 0x591ba4, set_focus, line_view_create/set_total/rebalance
    - display_main_page 0x55b2b8
