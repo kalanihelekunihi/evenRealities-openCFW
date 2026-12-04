@@ -1314,3 +1314,17 @@ Still unwired before the sim (do not tag):
   DM_CONN_OPEN_IND 0x4af996 (+ APP_BleSceneRetryReset 0x4b23b8, line 3023), _masterConnect 0x4af220 (+0x4b2420),
   APP_MasterSysStartTryConnectRing 0x4b2c38. They go with the _masterProcMsg / _masterConnect stages.
 - Bar (ch): ident-ch SAME 22; sim ch DFU_SAME, HCI 924, adv 1, display 2, faults 0 (sim bin = link bin).
+
+### 2026-12-04 17:09 CST — next: reconnect/retry rework scope (plan only, nothing half-wired in tree)
+- APP_MasterTryReconnectRingByScene 0x4b3cfc: 9 log lines +2066 (1721->3787 .. 1792->3858) and the
+  "connect_wait >= 11 -> 0" moved out: it now sets scene flag 0x200772fa = 1. _masterConnect 0x4af15c consumes the
+  flag under the lock (0x4af200): if set, retryCnt >= 11 -> APP_BleReconnRetryReset, scene retry ++ (0x2007726c via
+  0x4b2420), "[SCENE] retry=%d" (getter 0x4b242c). So the scene change and the _masterConnect change go in one stage.
+- _masterConnect 922 also: owner check 0x4b2fec (C audio_uart_ring_active) -> "[RECONN] _masterConnect: not owner
+  anymore, stop" + _reconnStop("not-owner"); "already OPENING" now storm-suppressed; open via _ringConnOpenCommon
+  0x4aed10 (split out; also note_failure on AppConnOpen reject 0x4af126).
+- _reconnStop 0x4b2598(by): takes reconnect-active 0x20077307 (cleared), removes delayed cb 0x4b2664, logs
+  "[RECONN] stop -> idle (%s)" unless storm, then ble_storm_exit_4ad4a8(by). Callers: 0x4aed94, 0x4aee18 (open
+  common), _masterConnect, 0x4afa14 (conn open), close paths unpair/local/switch (0x4b019e/0x4b0218/0x4b02a8),
+  APP_MasterCleanupRingUnpair 0x4b37fa. Writers of 0x20077307 (=1/2) and 0x4b2664 still to map.
+- APP_BleSceneRetryReset 0x4b23b8 (line 3023, scene count 0x2007726c) from DM_CONN_OPEN_IND 0x4af99a.
