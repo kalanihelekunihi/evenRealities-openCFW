@@ -263,7 +263,7 @@ uint32_t even_ai_add_answer(const char *text, const void *icon, uint8_t bar_valu
         }
         node = even_ai_create_dialog_node();
         if (node == NULL) {
-            EVEN_AI_LOG(1u, add_answer_fn, 0x68du, 0x04000000u, create_failed, create_failed_short);
+            EVEN_AI_LOG(1u, add_answer_fn, G2_FW_SINCE(2, 2, 9, 22, 0x68eu, 0x68du), 0x04000000u, create_failed, create_failed_short);
             return 1u;
         }
         even_ai_dialog_index_set(node);
@@ -309,7 +309,7 @@ uint32_t even_ai_add_answer(const char *text, const void *icon, uint8_t bar_valu
         node->answer_extra1 = NULL;
     }
 
-    void *label = audio_lv_label_create_499416(cont);
+    void *label = audio_lv_label_create_499416(cont); if (G2_FW_AT_LEAST(2, 2, 9, 22)) audio_lv_label_text_49942e(label, empty_text); /* 2.2.9.22 0x4f9730: label starts empty */
     lv_obj_set_style_border_width(label, 0, 0u);
     even_ai_style_apply(label, 0, 0u);
     audio_lv_style_color_44140e(label, audio_lv_color_44104c(0xffffffu), 0u);

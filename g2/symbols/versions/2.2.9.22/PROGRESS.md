@@ -88,3 +88,20 @@
   DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Tracker: changed-done 91, changed-todo 339, changed-noC 118, const-done 341, const-todo 22,
   removed-handled 29, removed-todo 129, removed-noC 121; added 37/233.
+
+## 2026-12-04 04:30 CST
+- First real code changes for 2.2.9.22:
+  - RING_CmdTouchUpdata (0x47829a): ring touch type 9 -> event 17 (display_ring_send_packet_children.c).
+  - even_ai_add_answer (0x4f9730): the answer label is set to "" right after creation; log line 0x68e.
+  - mspi_timing_check (0x474f80): the RDID test uses the new chip classifier 0x474cae
+    (g2_norflash_chip_type_474cae: MX25U 0xc22539 / 0x2539xx -> 0, 0xc86019 / 0x6019xx -> 1, else 2)
+    instead of id == 0x2539c2; log lines 0x201/0x208/0x20e (drv_mx25u25643g.c).
+- 8 rows relocation-only with RAM pool words that move by a block delta (not in addrmap):
+  pt_box_ota_*, exit_mic_recording_mode, crash_record_recover_to_file, disable_lsdw2_voltage,
+  DEV_BoxRevcMsgProcess, FUN_005160c2.
+- Layout (not ported): page_manager_slide_event struct offsets +4; conversate_ui_list_view_refresh
+  calls a new 3388-byte body 0x5c71b0.
+- Build 04:25; ident2 04:26 (2.2.6.10/2.2.7.14/2.2.8.4 unchanged apart from the intended
+  send_begin_type2.c fix and g2c). Sim v22922g: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Tracker: {'changed-todo': 328, 'changed-noC': 118, 'removed-todo': 129, 'const-todo': 22, 'removed-noC': 121, 'changed-done': 102, 'const-done': 341, 'removed-handled': 29, 'const-noC': 1}
+added covered 37 of 233 uncovered 196 bytes 108614

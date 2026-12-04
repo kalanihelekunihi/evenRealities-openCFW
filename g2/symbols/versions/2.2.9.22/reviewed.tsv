@@ -94,3 +94,11 @@ new_address	name	verdict
 0x004B12AA	APP_MasterBeginRingConnectFailureNotifyAfterRetry	mov-immediate (line number) changes only in the normalised diff (ncls.py; pool tail not byte-checked); ported in g2/src/apollo-main/ble/ble-master/ble_master_begin_failure_notify_4a1546.c
 0x00474930	APP_BleSlaveAsCmdRole	mov-immediate (line number) changes only in the normalised diff (ncls.py; pool tail not byte-checked); ported in g2/src/apollo-main/ble/a-12-ble-peripheral/app_ble_peripheral_a12.c
 0x00473F18	APP_BleSlaveAdvStopEvent	mov-immediate (line number) changes only in the normalised diff (ncls.py; pool tail not byte-checked); ported in g2/src/apollo-main/ble/a-12-ble-peripheral/app_ble_peripheral_a12.c
+0x0058E29C	pt_box_ota_firmware_check	relocation-only: bdiffat residual is only RAM pool words (0x20075c7b/0x20075c80 -> 0x200773c4/0x200773c9, same-delta block moves not in addrmap); code identical
+0x00589808	exit_mic_recording_mode	relocation-only: bdiffat residual is only RAM pool words (0x20074921/0x20075c7c -> 0x20074d94/0x200773c5, same-delta block moves not in addrmap); code identical
+0x0058ECBC	pt_box_ota_result_check	relocation-only: bdiffat residual is only RAM pool words (0x20075c7d -> 0x200773c6, same-delta block moves not in addrmap); code identical
+0x00485D9A	crash_record_recover_to_file	relocation-only: bdiffat residual is only RAM pool words (0x200e3d80 -> 0x200e4108, same-delta block moves not in addrmap); code identical
+0x0058E1A0	pt_ota_transmit_result_check	relocation-only: bdiffat residual is only RAM pool words (0x20075c7a -> 0x200773c3, same-delta block moves not in addrmap); code identical
+0x005283EC	disable_lsdw2_voltage	relocation-only: bdiffat residual is only RAM pool words (0x20075c5c..5e -> 0x200773a1..a3, same-delta block moves not in addrmap); code identical
+0x00551320	DEV_BoxRevcMsgProcess	relocation-only: bdiff residual only RAM pool words (data block moves); code identical
+0x00526C84	FUN_005160c2	relocation-only: bdiff residual only RAM pool words (data block moves); code identical

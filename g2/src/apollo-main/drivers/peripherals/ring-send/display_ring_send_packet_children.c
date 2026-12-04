@@ -73,7 +73,7 @@ int32_t audio_uart_ring_touch_report_47269e(const uint8_t *packet,uint16_t lengt
         case 2u: audio_uart_ring_touch_event_4c5916(4u,1u,0u,0u);break;
         case 4u: audio_uart_ring_touch_event_4c5916(4u,5u,packet[5],packet[6]);break;
         case 5u: audio_uart_ring_touch_event_4c5916(4u,4u,packet[5],packet[6]);break;
-        case 8u: audio_uart_ring_touch_event_4c5916(4u,14u,0u,0u);break;
+        case 8u: audio_uart_ring_touch_event_4c5916(4u,14u,0u,0u);break; case 9u: if(G2_FW_AT_LEAST(2, 2, 9, 22)) audio_uart_ring_touch_event_4c5916(4u,17u,0u,0u);break; /* 2.2.9.22 0x47829a adds type 9 -> event 17 */
         default:break;
         }
     }

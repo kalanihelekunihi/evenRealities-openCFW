@@ -72,7 +72,7 @@ extern uint32_t g2_norflash_wait_idle_4703ba(void);
 extern uint32_t g2_norflash_write_enable_470670(void);
 extern uint32_t g2_norflash_write_disable_4706e0(void);
 
-uint32_t DRV_Mx25u25643g_read_id_470028(uint32_t *id);
+uint32_t DRV_Mx25u25643g_read_id_470028(uint32_t *id); uint32_t g2_norflash_chip_type_474cae(uint32_t id);
 void DRV_Mx25u25643g_SoftReset_46ff5c(void);
 uint32_t mx25u25643g_enter_4byte_mode_4704ac(void);
 uint32_t mx25u25643g_is_4byte_mode_4703c6(void);
@@ -202,7 +202,7 @@ uint32_t mspi_timing_check_46f788(g2_mspi_timing_t *result)
             probe.rx_dqs_delay = step;
             (void)g2_norflash_config_transfer_4c0f78(g2_norflash_controller_handle_20074544,
                                                      MSPI_SET_TIMING, &probe);
-            if (DRV_Mx25u25643g_read_id_470028(&id) == 0u && id == MX25U25643G_ID)
+            if (DRV_Mx25u25643g_read_id_470028(&id) == 0u && (G2_FW_AT_LEAST(2, 2, 9, 22) ? g2_norflash_chip_type_474cae(id) != 2u : id == MX25U25643G_ID)) /* 2.2.9.22 0x474f80 */
                 pass[setting] |= 1u << step;
         }
     }
@@ -216,12 +216,12 @@ uint32_t mspi_timing_check_46f788(g2_mspi_timing_t *result)
         }
     }
     const g2_mspi_timing_t *row = &g2_mspi_timing_table_20000828[best];
-    LOG(2u, timing_check_fn, 0x1c6u, 0x08800000u, window_fmt, window_short, widest, best);
-    LOG(2u, timing_check_fn, 0x1cdu, 0x09800000u, setting_fmt, setting_short,
+    LOG(2u, timing_check_fn, G2_FW_SINCE(2, 2, 9, 22, 0x201u, 0x1c6u), 0x08800000u, window_fmt, window_short, widest, best);
+    LOG(2u, timing_check_fn, G2_FW_SINCE(2, 2, 9, 22, 0x208u, 0x1cdu), 0x09800000u, setting_fmt, setting_short,
         (uint32_t)row->tx_neg, (uint32_t)row->rx_neg, (uint32_t)row->rx_cap,
         (uint32_t)row->tx_dqs_delay, (uint32_t)row->turnaround, pass[best]);
     uint32_t rx_dqs = timing_window_center_46f6fa(&pass[best]);
-    LOG(2u, timing_check_fn, 0x1d3u, 0x08400000u, rxdqs_fmt, rxdqs_short, rx_dqs);
+    LOG(2u, timing_check_fn, G2_FW_SINCE(2, 2, 9, 22, 0x20eu, 0x1d3u), 0x08400000u, rxdqs_fmt, rxdqs_short, rx_dqs);
     result->rx_dqs_delay = (uint8_t)rx_dqs;
     result->tx_neg = row->tx_neg;
     result->rx_neg = row->rx_neg;
@@ -425,3 +425,17 @@ uint32_t mx25u25643g_quad_enable_470aac(uint8_t enable)
         enable != 0u ? word_set : word_clear);
     return 1u;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 Main 0x474cae (new): classify the packed RDID value. Macronix MX25U
+ * (0xc22539, or 0x2539 in bits 8..23) -> 0, GigaDevice-style 0xc86019 / 0x6019 -> 1,
+ * anything else -> 2 (unsupported). mspi_timing_check now accepts any type but 2. */
+uint32_t g2_norflash_chip_type_474cae(uint32_t id)
+{
+    if (id == 0xc22539u || (id >> 8) == 0x2539u)
+        return 0u;
+    if (id == 0xc86019u || (id >> 8) == 0x6019u)
+        return 1u;
+    return 2u;
+}
+#endif
