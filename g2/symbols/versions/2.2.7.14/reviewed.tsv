@@ -22,3 +22,11 @@ new_address	name	verdict
 0x0056CAC6	ft_lv_fs_stream_close	same code: vendored lvgl freetype; only the trailing words in the tsv size differ
 0x0058CA5C	navigation_data_handler	same logic: event stream (calls, log lines) identical; only stack-slot allocation (a local at sp+0x88 now at sp+0xac) and literal-pool data differ
 0x005BEBFC	layout1_refresh_kind3_slots	same code: the row pairs layout1_refresh_kind3_slots (moved to 0x5bebce) with layout1_set_ble_connected (0x5bebfc); both bodies identical after relocation
+0x0047EBB6	tracepoint_parse_file_entry	removed row (Strong, left as is) but the function is at 0x47ebb6 (98 bytes); same logic: length >= 8, "tp_" prefix, ".bin" suffix, decimal sequence ending at the suffix
+0x0047ECC6	tracepoint_write_state	removed row (Strong, left as is) but the function is at 0x47ecc6; same logic: TPS1 record {generation, next sequence, CRC of 12 bytes} written to /log/tp/state.bin, 0 or -5
+0x0047ED2A	tracepoint_read_state	removed row (Strong, left as is) but the function is at 0x47ed2a; same logic: 16-byte read, TPS1 magic and CRC check, restores generation and next sequence (minimum 1)
+0x0047ED92	tracepoint_pull_backend_init	removed row (Strong, left as is) but the function is at 0x47ed92; same logic: mkdir /log/tp, read state, generation++, resume the highest file when 32 <= size < 0x8000, write state, set the enabled flag
+0x0047EE12	tracepoint_close_active_file	removed row (Strong, left as is) but the function is at 0x47ee12; same code: close and clear the active handle
+0x0047EE30	tracepoint_storage_lock	removed row (Strong, left as is) but the function is at 0x47ee30; same code: tail call to 0x47ee12
+0x0047EE76	tracepoint_open_new_file	removed row (Strong, left as is) but the function is at 0x47ee76; same logic: trim (0x47ee38), take and bump the sequence, write state, open "wb", write the 32-byte header, record the pending file
+0x0047EEF0	tracepoint_reopen_pending_file	removed row (Strong, left as is) but the function is at 0x47eef0; same logic: reopen the pending file "ab", 0 or -5

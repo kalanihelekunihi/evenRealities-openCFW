@@ -9,6 +9,7 @@
  * times (retry counter RAM 0x20074ad0, cleared by 0x47dd92). Existing g2/src
  * names for these RAM words and callees carry a legacy "ring_persist" label. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 #define TIMER_CMD_CHANGE_PERIOD 4u
 
@@ -27,6 +28,11 @@ extern uint32_t audio_wsf_interrupt_mask_set(void);              /* 0x5fa0a4 ulS
 extern void audio_uart_ring_persist_initialize_48eac8(void);     /* 0x48eac8 */
 extern void audio_uart_ring_persist_notify_47dd92(void);         /* 0x47dd92 */
 extern void audio_uart_ring_persist_event_set_47dd62(void);      /* 0x47dd62 */
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern volatile uint8_t g2_tracepoint_preinit_flush_200758f1;    /* RAM 0x200758f1 */
+extern uint32_t segger_rtt_write_string_4d7648(uint32_t channel, const char *s); /* 0x4d7648 */
+#endif
 
 static const char timer_name[] = "tracepoint_defer"; /* ROM 0x7844f0 */
 
@@ -82,6 +88,13 @@ void tracepoint_defer_init_47e232(void)
             }
         }
         audio_uart_ring_persist_initialize_48eac8();
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* 2.2.7.14 0x47efe4: replay a flush requested before the timer existed. */
+        if (g2_tracepoint_preinit_flush_200758f1 != 0u) {
+            (void)segger_rtt_write_string_4d7648(0u, "tp: replay pre-init flush request\r\n"); /* ROM 0x763acc */
+            g2_tracepoint_preinit_flush_200758f1 = 0u;
+        }
+#endif
         audio_uart_ring_persist_notify_47dd92();
     }
 }

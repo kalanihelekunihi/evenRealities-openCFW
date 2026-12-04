@@ -8,6 +8,7 @@
  * keyed on id[0] != 'S' (stock INIT() variant), not on id[0] == '\0'.
  * Lock = BASEPRI raised to 0x20 (SEGGER_RTT_MAX_INTERRUPT_PRIORITY). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include <stddef.h>
 #include "g2_segger_rtt.h"
 
@@ -176,3 +177,13 @@ uint32_t segger_rtt_write_5d9b28(uint32_t channel, const void *data, uint32_t le
     __asm__ volatile("msr BASEPRI, %0" : : "r"(saved) : "memory");
     return status;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* SEGGER_RTT_WriteString, added in 2.2.7.14 at 0x4d7648 (strlen 0x44a74c,
+ * SEGGER_RTT_Write 0x4d7618); used by tracepoint_defer_init. */
+extern uint32_t g2_log_module_length(const char *); /* strlen */
+uint32_t segger_rtt_write_string_4d7648(uint32_t channel, const char *s)
+{
+    return segger_rtt_write_5d9b28(channel, s, g2_log_module_length(s));
+}
+#endif

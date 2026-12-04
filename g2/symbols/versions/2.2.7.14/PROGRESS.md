@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-04 01:07 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-04 01:13 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -20,11 +20,11 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 | changed-noC | 8 |
 | const-done | 327 |
 | const-todo | 0 |
-| removed-handled | 39 |
-| removed-todo | 25 |
+| removed-handled | 51 |
+| removed-todo | 13 |
 | removed-noC | 10 |
 
-Added spans: 48 of 102 are uncovered (9,836 bytes).
+Added spans: 44 of 102 are uncovered (9,198 bytes).
 
 ## Done (teleprompt rework)
 - **teleprompt_line_cache.c** (0x59123c–0x5926dc): difft v22714-d.
@@ -269,6 +269,22 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 - Still deferred: AppSlaveProcDmMsg is part of the DLE-flush cluster (DmConnSecLevel, 0x4ba334,
   5 s WsfTimer, 0x4ba39a/0x4b9bf4).
 - Next: the tracepoint file backend (removed 0x47dd08..0x47e232, new bodies 0x47e604..0x47f0a0).
+- 2.2.6.10 objects SAME.
+
+### 2026-12-04 01:13 CST: tracepoint file backend (/log/tp)
+
+- The 13 "removed" tracepoint/ring-persist rows 0x47dd08..0x47e232 are the same unit moved to
+  0x47ea88..0x47f0a0 (rows are Strong, left as is).
+- Changed: read_version 0x47ea88 now packs four components, each clamped to 255, one per byte;
+  ring_persist_notify 0x47eb26 remembers a request made before the defer timer exists (RAM
+  0x200758f1) and tracepoint_defer_init 0x47efe4 replays it after setup, writing
+  "tp: replay pre-init flush request" to RTT (new SEGGER_RTT_WriteString 0x4d7648 in segger_rtt.c);
+  trim 0x47ee38 keeps up to 8 files (was 4) and counts each deletion with ble_diag_buf_class(0)
+  (0x4bac24); write_batch 0x47ef24 counts a failed write with ble_diag_buf_class(2).
+- Unchanged (checked against the 2.2.7.14 listing, entered in reviewed.tsv as "removed row ..."):
+  parse_file_entry 0x47ebb6, write_state 0x47ecc6, read_state 0x47ed2a, pull_backend_init 0x47ed92,
+  close_active_file 0x47ee12, storage_lock 0x47ee30, open_new_file 0x47ee76, reopen 0x47eef0.
+  track2.py counts a removed row as handled when reviewed.tsv has such an entry for its name.
 - 2.2.6.10 objects SAME.
 
 ## Next (rest, biggest first)
