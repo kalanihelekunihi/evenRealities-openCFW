@@ -436,9 +436,21 @@ added covered 37 of 233 uncovered 196 bytes 108614
   td_record_flags_clear_all). Compiled 922 objects read back: +0x2a0 tick in switch_sync_pending, flag store after
   apply, flag test in agent_content. Builds rc=0, ident2 20 DIFF (baseline), sim af DFU_SAME/HCI 924/adv 1/display
   2/faults 0. Tracker: changed-done 130, removed-handled 76, added 12 / 233 (0x5FE884 terminal_ui_stop, 0x5FF802).
-- 07:42 changed-const structure audit (v22922/tp/constaudit.txt): ndiff of all 364 const rows for inserted or
+- 07:35 changed-const structure audit (v22922/tp/constaudit.txt): ndiff of all 364 const rows for inserted or
   deleted instructions. 4 hits, all row-size artefacts (the 2.2.8.4 row ends before the function's tail or pool):
   display_close_all, APP_BleSlaveDisconnect, APP_MasterResetSceneConnectPending (checked by hand, same code),
   Conversate_common_data_handler (tail runs into the next function; not checked by hand). Limitation: ndiff
   normalises call targets, so a swapped callee (as in new_session_result) is invisible to it; a callee-name diff
   through the address chain is still needed before the tag.
+- 07:40 callee audit of the 364 changed-const rows (v22922/tp/calleeaudit.txt; old callees mapped through
+  functions.tsv plus aliases learned from consistent call pairs). 21 flagged: 4 are the row-size artefacts above;
+  terminal_action_new_session_result is the one already fixed; the other 16 call an address that falls in a 2.2.9.22
+  added span or an unmapped address, i.e. either the callee was rewritten in place (caller C unchanged) or the caller
+  really calls something new. To check one by one before the tag: SVC_Settings_BrightnessLevelToLumAndCurrent
+  (GetMaxLum -> 0x4700a0), FUN_0047be20 (0x47bb6c -> 0x482098), PB_RxOnboardingEvent (-> 0x48609e),
+  _box_detect_notify_status_change (-> 0x4bdd64/0x4bdd6a), PB_RxUnpairInfo (phone_type_get -> 0x4c9566),
+  _ancsValueUpdate (-> 0x4c9640), _ringEnableCccd (-> 0x4ccbfc), DEV_ResourceInit (svc_universal_setting_init ->
+  0x486c80), evenhub_common_data_handler (parser -> 0x4ec2e0), Health_ext_Widget_init (-> 0x50f9e4),
+  Onboarding_NewsWidget_init (-> 0x51fc14), onboarding_news_scroll_load_news_data (-> 0x484c60),
+  navigation_container_A_fade_in_complete_cb (-> 0x56057e), navigation_ui_exit_page_handler (-> 0x55db4c),
+  teleprompt_action_app_resume (-> 0x5a17e0), am_devices_mspi_jbd4010_configure (0x598d7c -> 0x5ac1b4).
