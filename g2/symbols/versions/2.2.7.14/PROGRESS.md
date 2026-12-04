@@ -1,6 +1,6 @@
 # 2.2.7.14 port progress
 
-Last update 2026-12-03 23:55 CST. Tag `v2.2.7.14` is not reached.
+Last update 2026-12-03 23:54 CST. Tag `v2.2.7.14` is not reached.
 
 ## Tag criteria
 1. Every changed or added function has C (untestable ones listed).
@@ -15,8 +15,8 @@ Run `python3 build/vdiff/2.2.7.14/track2.py -v` from the repo root (needs both `
 
 | Category | Count |
 |---|---|
-| changed-done | 181 |
-| changed-todo | 51 |
+| changed-done | 185 |
+| changed-todo | 47 |
 | changed-noC | 20 |
 | const-done | 327 |
 | const-todo | 0 |
@@ -137,6 +137,11 @@ appConnCb_t (Cordio app connection CB, RAM 0x200717b0 → 0x20071680) grows from
 ## Done (23:55 CST)
 - **Notification-settings trace**: added 0x4db538 (`pb_notif_settings_trace_4db538`, tracepoint 0x40205 {flags, whitelist CRC, 0, reason}, role 1 only). PB_RxNotifCtrl 0x4db7aa traces reason 1 when a setting byte changes; PB_RxNotifWhitelistCtrl 0x4dbe1c reason 2 when the whitelist-disable byte changes; the notification thread handler 0x48feac reason 3 when a whitelist reload changes the cached CRC. Fault-template and log lines versioned (Ctrl 0x85/0x87/0x8c, WhitelistCtrl 0x12b/0x12d/0x131, handler 0xde, _thread_exit 0x48ff7a 0xf5/0xf7, Thread_SendEvtToNotifTask 0x100). Built code of 0x4db538 checked against the stock listing.
 - 2.2.6.10 objects SAME for every touched unit.
+
+## Done (23:54 CST)
+- **OTA trace helpers** (added in 2.2.7.14, in ota_service_export.c): 0x4448f4 `ota_trace_event_4448f4` (tracepoint 0x70106 {type, kind, sub, offset}; subs 1..3 once per session via mask RAM 0x200750d8; sub 8/10 set the reported flag RAM 0x200758a9), 0x444964 file type of the active session (0xff idle), 0x444976 tracepoint 0x70107 {type, seconds since g2_ota_start_tick (RAM 0x200750cc)}. 0x444964/0x444976 have no callers wired yet beyond the status notifiers; the 30 call sites in _fileCmdParse/_fileRawDataParse/_verifyFlashContent etc. are still to do (list: v22714/otatr.callers).
+- semantic_OtaNotifyStatus4/3/5 (0x448978/0x4489b8/0x448a00) trace {type, 4/3/5, 2/1/3} first; semantic_OtaCancelExport 0x448a4c traces an unfinished transfer (0x70305 {offset, size}) unless a failure was reported, then clears the trace state. Built code checked against the stock listing.
+- Verification this session: ident.sh (23:52) only the expected g2c_nema_vg_path.c DIFF plus the 3 NEW 2.2.7.14-only units; sim v22714d1 (23:52) DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 
 ## Next (rest, biggest first)
 - _fileCmdParse, _fileRawDataParse, _otaFsHealthProbe (OTA FS self-repair)

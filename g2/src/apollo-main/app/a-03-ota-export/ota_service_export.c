@@ -93,6 +93,18 @@ extern uint32_t audio_log_flags(void);                                      /* 0
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t,
                                const char *, ...);                          /* 0x43d574 */
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length,
+                                                const void *payload); /* 2.2.7.14 0x475012 */
+
+/* Added in 2.2.7.14: OTA progress tracepoints. g2_ota_start_tick is RAM
+ * 0x200750cc there; the session byte at +0x28 is the file type. */
+uint8_t ota_trace_once_mask[3];  /* 2.2.7.14 RAM 0x200750d8: sub 1..3 traced */
+uint8_t ota_trace_fail_reported; /* 2.2.7.14 RAM 0x200758a9: sub 8/10 traced */
+void ota_trace_event_4448f4(uint32_t file_type, uint8_t kind, uint8_t sub);
+uint32_t ota_trace_file_type_444964(void);
+void ota_trace_elapsed_444976(void);
+#endif
 
 static const char module_tag[] = "ota.service"; /* ROM 0x78b660 */
 static const char source_file[] =
@@ -306,10 +318,56 @@ uint32_t semantic_OtaFrameDispatch(uint8_t command, const uint8_t *data, uint16_
     return 0u;
 }
 
-/* The three status notifiers differ only in the second payload byte. */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+/* 2.2.7.14 0x4448f4: tracepoint 0x70106 {file type, kind, sub, offset}.
+ * Subs 1..3 are traced once per session; 8 and 10 mark a failure as
+ * reported so semantic_OtaCancelExport does not trace it again. */
+void ota_trace_event_4448f4(uint32_t file_type, uint8_t kind, uint8_t sub)
+{
+    uint32_t payload[4];
+
+    if (sub != 0u && sub < 4u) {
+        if (ota_trace_once_mask[sub - 1u] != 0u)
+            return;
+        ota_trace_once_mask[sub - 1u] = 1u;
+    }
+    payload[0] = file_type;
+    payload[1] = kind;
+    payload[2] = sub;
+    payload[3] = g2_ota_transfer.sent_total;
+    audio_uart_ring_wear_persist_48eb32(0x70106u, 4u, payload);
+    if (sub == 8u || sub == 10u)
+        ota_trace_fail_reported = 1u;
+}
+
+/* 2.2.7.14 0x444964: file type of the active session, 0xff when idle. */
+uint32_t ota_trace_file_type_444964(void)
+{
+    if (audio_ble_ota_export_state[0] == 1u)
+        return *(const uint32_t *)(const void *)(audio_ble_ota_export_state + 0x28u);
+    return 0xffu;
+}
+
+/* 2.2.7.14 0x444976: tracepoint 0x70107 {file type, seconds since start}. */
+void ota_trace_elapsed_444976(void)
+{
+    uint32_t payload[2];
+
+    payload[0] = *(const uint32_t *)(const void *)(audio_ble_ota_export_state + 0x28u);
+    payload[1] = (osKernelGetTickCount() - g2_ota_start_tick) / 1000u;
+    audio_uart_ring_wear_persist_48eb32(0x70107u, 2u, payload);
+}
+#endif
+
+/* The three status notifiers differ only in the second payload byte. Since
+ * 2.2.7.14 (0x448978/0x4489b8/0x448a00) each first traces
+ * {type, status, status - 2}. */
 static void notify_status(uint8_t command, uint8_t status)
 {
     if (command == OTA_CMD_RAW_DATA) {
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        ota_trace_event_4448f4(ota_trace_file_type_444964(), status, (uint8_t)(status - 2u));
+#endif
         uint8_t payload[2];
         payload[0] = 2u;
         payload[1] = status;
