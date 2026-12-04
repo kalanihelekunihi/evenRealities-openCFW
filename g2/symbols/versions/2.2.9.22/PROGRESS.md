@@ -1206,3 +1206,17 @@ Still unwired before the sim (do not tag):
   bit0 written | bit1 (category < 2 && flags & 1), compressed_log_output = 0x43cff4 (drop logs from the draining task
   0x20076610; kick normal when result == 3 and the caller is not 0x20076614), urgent entry 0x43d090 (kick urgent when
   written), elog thread 0x44b3aa (clear each flag before its handler; KV-write runs a pending sync first; line 1058).
+
+### 2026-12-04 16:25 CST — L1b compress-log file port rewrite (build cb)
+- compress_log_port.c (922; the 2.2.8.4 bodies are kept under #if !922): manager_save 0x44385c (checks the close
+  result), manager_load 0x443768 (also clears the pad byte on a bad record; pad 0xA5 = rotate after OTA: with
+  no files just clear it, otherwise rotate and restore the record if that fails), header 0x4438ba (no logs any
+  more), rotate 0x443906 (returns 0/-1; removes the new file if its header or close fails), new
+  compress_log_manager_mark_rotate_4439ae, compress_log_sync_to_files 0x4439e4 (returns bytes committed; reopens
+  with w+b when the offset is 0; removes a freshly created file on seek/write/close failure; rolls the offset back if
+  the manager save fails; the "[SYNC] <<< sync_to_files done" log is gone). Each branch checked against dlit 922.
+- The 2.2.8.4-shaped consumer (svc_compress_log_sync_to_files) still calls it and ignores the return value until L1c.
+- Bar (cb): ident-cb SAME 22; sim cb DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- L1c also has to cover the flush-and-wait callers: 0x43d2de/0x43d360 from 0x4c652a/0x4c6532/0x4cbc5e/0x559512,
+  the urgent entry 0x43d090 from 12 sites (0x4c6520, 0x4cbdce..0x4cc11e incl. GPIO0_607F_IRQHandler), kicks from
+  0x559506/0x4c8310, and svc_compress_log_mark_rotate_after_ota 0x43c872 (caller 0x44662e, OTA path).
