@@ -2106,6 +2106,31 @@ Bar eb: DFU_SAME, HCI 924, adv 1, display 2, faults 0; ident 238 = base; sim bin
   APP_PbConversateTxEncodeEndSessionRequest_5c86fa (0xa8, field 18, line 308).
 - Note: fields 15 and 17 (phone -> glasses switch results?) are handled in data_recv_handler 0x5c5dac (C3).
 
+## 22:50 (Mac clock) conversate stage C2 prep (no C yet)
+Every span function has been read; the C2 template is translate_ui.c T2 (same find/utf8-copy/list-load/timer/
+converge/menu_cb shape). Facts pinned down for C2:
+- .data init (raminit922): interface nodes 0x2000060c = {name set at runtime, cb 0x5c7d35 interface_menu_cb,
+  arg 0 / 1, options 0x7b71b8, option_count 1}; top nodes 0x2000064c = [0] lang {children 0x2006f0a8, count at
+  runtime}, [1] interface {children 0x2000060c, count 2, kind(+30) 1}, [2] end session {cb 0x5c7d19,
+  position(+29) 5}. cur 0x20004d86 = 0xff. Option 0x7b71b8 = {0x792a5c ("ID_GENERAL_SWITCH_FAILED"?, check), NULL}.
+- lang items: 44 bytes {u16 key_len, key[8], u16 label_len, label[32]}, count capped at 20, labels 32 bytes,
+  keys 9 bytes; node {name, cb 0x5c7c31, arg i, options 0x7b71b8, option_count 1}; log 862 L3.
+- RAM growth that C2/C3 must gate: the conversate data block (stock 0x200e3e6c; C
+  audio_conversate_machine_context_200e3aec[8]) is read at [1] ai_cue, [2] transcribe, +6 lang key[8], [14]=0,
+  so it needs >= 15 bytes in 922; the UI ctx (stock 0x20072e2c; C audio_conversate_ui_state_20071368 +
+  ui_settings_extension[0x94]) gains +0xac req_lang, +0xb0 s8 pending_lang, +0xb4 req_if, +0xb8 s8 pending_if.
+  Plan: keep the four request cells and the two timers (0x20076630/34) as separate 922 globals, as T2 did, and
+  grow the machine-context array under the gate.
+- Callees: 0x5c687c = conversate_ui_settings_update (C conversate_ui_settings_update_5b133c.c), 0x5c9a74 =
+  conversate_ui_list_view_refresh (changed; C name still to be mapped), 0x5c5730 = conversate_request_display
+  (end-session cb sends (19, 0)), 0x462d5c = menu_mode_set2_462d5c, 0x4688aa = menu_item_report_failed_4688aa
+  (interface_applied passes the new switch state), 0x462a7c/0x4629f6 = audio_uart_page_460084/45fffe.
+- interface_applied(state, arg): bit0 transcribe, bit1 ai_cue; pending idx 0/1 picks the bit; master reports
+  4688aa(req, on); set_switch(0x2000066c, idx, on), then re-sync the other row; store data[2]=transcribe,
+  data[1]=ai_cue; log 1199 L3; if state != 3 -> settings_update() + list_view_refresh(state, 0).
+- menu_cb (0x5c7c30) log 1241; interface_menu_cb (0x5c7d34) toggles the chosen row, then calls
+  APP_PbConversateTxEncodeInterfaceSwitchReq_5c8620(transcribe, ai_cue), log 1293 L3 (0x0cc00000).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
