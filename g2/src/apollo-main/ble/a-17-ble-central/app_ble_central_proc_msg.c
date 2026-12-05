@@ -121,7 +121,8 @@ enum {
     EVEN_MASTER_SET_PHY_EVT = 0xb4,
     EVEN_MASTER_RING_STALL_TICK_EVT = 0xc4, EVEN_MASTER_RING_STALL_ARM_EVT = 0xc5, /* 2.2.9.22 */
     EVEN_MASTER_RING_CPARAM_EVT = 0xc0, /* 2.2.9.22 ring track/idle conn params */
-    EVEN_MASTER_RECONN_EVT = 0xc1 /* 2.2.9.22 dense timeout (0xfe) / reconnect kick */
+    EVEN_MASTER_RECONN_EVT = 0xc1, /* 2.2.9.22 dense timeout (0xfe) / reconnect kick */
+    EVEN_MASTER_PEER_RING_UNPAIR_REQ_EVT = 0xc7 /* 2.2.9.22 peer arm asks the master to unpair the ring */
 };
 enum { DM_ROLE_MASTER = 0u };
 enum { HCI_ERR_CONN_TIMEOUT = 0x08u, HCI_ERR_CONN_FAIL = 0x3eu };
@@ -252,6 +253,8 @@ extern uint8_t audio_ble_app_adv_state(void);              /* 922 0x4c62dc AppSl
 extern void AppAdvStop(void);                              /* 922 0x4c425e */
 extern void AppScanStop(void);                             /* 922 0x51793a */
 extern int32_t g2_lfs_memcmp(const void *a, const void *b, uint32_t len); /* 922 0x47cebc memcmp */
+extern uint32_t audio_uart_ring_mac_ready(void);                   /* 922 0x4b3b54 APP_MasterRingMacIsSet */
+extern void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record); /* 922 0x4b3780 */
 #define BLE_ADV_SUPPRESS_SCAN_WINDOW 1u
 /* Set by APP_MasterTryReconnectRingByScene, taken here under the critical section. */
 volatile uint8_t g2_ble_scene_connect_pending;             /* RAM 0x200772fa */
@@ -1158,6 +1161,17 @@ void _masterProcMsg(const g2_master_msg_t *msg)
     case EVEN_MASTER_RING_CPARAM_EVT:     /* 922 -> 0x4b0f40 */
         ble_master_ring_cparam_evt_c0(msg->hdr.param);
         break;
+    case EVEN_MASTER_PEER_RING_UNPAIR_REQ_EVT: { /* 922 0x4b0c4c: posted by APP_MasterOnPeerRingUnpairReq */
+        const uint8_t *ring_id = msg->even.addr;
+        if (audio_uart_device_role_get() != 1u || audio_uart_ring_mac_ready() == 0u)
+            break;
+        if (g2_lfs_memcmp(ring_id, audio_setting_unit_record_get_466010() + 12u, 6u) != 0) {
+            MASTER_LOG(2u, fn_proc_msg, 2404u, 0x08000000u, "[RingUnpair] peer req target mismatch, skip");
+            break;
+        }
+        audio_ble_master_cleanup_ring_unpair_4a2c9c(msg->hdr.status != 0u ? ring_id : NULL);
+        break;
+    }
 #endif
     case EVEN_MASTER_SET_PHY_EVT:
         if (audio_ble_master_context->conn_id == 0u ||

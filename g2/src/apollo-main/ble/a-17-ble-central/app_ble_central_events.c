@@ -805,4 +805,24 @@ void ble_master_target_addr_store_922(const uint8_t *address) {
     vPortExitCritical();
     if(was!=0u) _stormEmitExit(&st,by_target_change);
 }
+
+/* 922 0x4B1C7C (APP_MasterOnPeerRingUnpairReq, UX peer id 9 on the master arm): queue
+ * EVEN_MASTER 0xc7 with the 6-byte ring id copied into the message (+12), status = flag. */
+static const char fn_peer_unpair_req[] = "APP_MasterOnPeerRingUnpairReq";  /* ROM 0x785348 */
+void APP_MasterOnPeerRingUnpairReq(const uint8_t *ring_id, uint8_t flag) {
+    uint8_t *msg;
+    if(ring_id==NULL) return;
+    msg=(uint8_t *)WsfMsgAlloc(18u);
+    if(msg==NULL) {
+        MASTER_LOG(1u, fn_peer_unpair_req, 2808u, 0x04000000u, "[RingUnpair] peer req: WsfMsgAlloc failed, dropped");
+        return;
+    }
+    msg[2]=0xc7u;
+    *(uint16_t *)(void *)msg=0u;
+    msg[3]=flag!=0u?1u:0u;
+    *(uint8_t **)(void *)(msg+4)=msg+12;
+    *(uint16_t *)(void *)(msg+8)=6u;
+    (void)audio_queue_copy_bytes(msg+12,ring_id,6u);
+    WsfMsgSend(audio_ble_master_context->handler_id, msg);
+}
 #endif
