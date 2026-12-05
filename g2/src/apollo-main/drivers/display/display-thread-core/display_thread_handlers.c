@@ -19,7 +19,9 @@
  * (onboarding only), 7 ->0x49, 8 ->0x40, 9 IMU_COMPASS_DIRECTION->0x41,
  * 10 JBD_CHANGE_BRIGHTNESS (unused), 11 APP_CHANGE_Y_COORDINATE (display
  * brightness table), 12 APP_CHANGE_X_COORDINATE (role profile), 13 ignored,
- * 14 xy->0x4a, 15 SYSTEM_EXIT_NOTIFY->0x4f, 16 IMU_COMPASS_CAL_STATE->0x50. */
+ * 14 xy->0x4a, 15 SYSTEM_EXIT_NOTIFY->0x4f, 16 IMU_COMPASS_CAL_STATE->0x50.
+ * 2.2.9.22 (0x44495e): 3 is TOUCHBAR_LONG_PRESS (logged, key->0x08) and the
+ * long press moved to 17, which first wakes a display the menu turned off. */
 #include <stdint.h>
 #include <stddef.h>
 
@@ -128,6 +130,15 @@ static const char in_terminal_lp[] = "terminal mode,send long press event to ter
 static const char in_terminal_lp_s[] = "[display_thread]terminal mode,send long press event to terminal global id"; /* ROM 0x6f2e90 */
 static const char in_lp_disabled[] = "long press function is disabled!"; /* ROM 0x753624 */
 static const char in_lp_disabled_s[] = "[display_thread]long press function is disabled!"; /* ROM 0x728990 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char in_touchbar_lp[] = "TOUCHBAR_LONG_PRESS received, no action by design"; /* 2.2.9.22 ROM 0x74c7a8 */
+static const char in_touchbar_lp_s[] = "[display_thread]TOUCHBAR_LONG_PRESS received, no action by design"; /* 2.2.9.22 ROM 0x721044 */
+#endif
+/* inputEventDataHandler log line: 2.2.9.22 renumbered every site. */
+#define IN_L(l922, lold) G2_FW_SINCE(2, 2, 9, 22, (l922), (lold))
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void menu_refresh_custom_468d84(void);
+#endif
 static const char in_offset[] = "x_offset = %d,y_offset = %d"; /* ROM 0x76ad74 */
 static const char in_offset_s[] = "[display_thread]x_offset = %d,y_offset = %d"; /* ROM 0x73dd70 */
 static const char in_onboarding[] = "onboarding is running,send imu lookup event to onboarding"; /* ROM 0x714224 */
@@ -358,28 +369,45 @@ static void send_offset(uint32_t line, uint32_t code, const uint8_t *event)
 static uint32_t handle_long_press(const g2_ui_page_t *page, uint32_t *value)
 {
     if (display_input_gated_442d64() != 0u) {
-        log0(4u, input_fn, 0x1a4u, in_lp_disabled, in_lp_disabled_s);
-        (void)display_page_send_event_45f8fc(page_state(), 8u, value);
+        log0(4u, input_fn, IN_L(474u, 0x1a4u), in_lp_disabled, in_lp_disabled_s);
+        /* 2.2.9.22 0x444b90: forwarded as event 0x11 instead of 8. */
+        (void)display_page_send_event_45f8fc(page_state(), G2_FW_SINCE(2, 2, 9, 22, 0x11u, 8u), value);
         return 0u;
     }
     if (audio_uart_display_audio_terminal_mode_45bbf4() != 0u) {
-        log0(4u, input_fn, 0x19du, in_terminal, in_terminal_s);
+        log0(4u, input_fn, IN_L(465u, 0x19du), in_terminal, in_terminal_s);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x444b06: 2.2.9.22 only logs; the terminal page no longer gets the event. */
+        (void)in_terminal_lp;
+        (void)in_terminal_lp_s;
+        if (0) {
+#else
         if (page->id == APP_ID_TERMINAL_GLOBAL) {
+#endif
             log0(3u, input_fn, 0x19fu, in_terminal_lp, in_terminal_lp_s);
             (void)display_page_send_event_45f8fc(page_state(), 8u, value);
         }
         return 0u;
     }
     if (page->layer == LAYER_FOREGROUND) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x444a5c: no close-page special case any more. */
+        if (audio_uart_device_role_get() == DEVICE_ROLE_MASTER)
+            audio_uart_master_display_start(SID_UI_FOREGROUND_MENU_ID, NULL, 0u, 0u);
+#else
         if (page->id == APP_ID_CLOSE_PAGE)
             system_close_page_factory_0046ae9c(1u, APP_ID_CLOSE_PAGE);
         else if (audio_uart_device_role_get() == DEVICE_ROLE_MASTER)
             audio_uart_master_display_start(SID_UI_FOREGROUND_MENU_ID, NULL, 0u, 0u);
+#endif
     } else if (page->layer == LAYER_BACKGROUND) {
         if (page->id != SID_UI_FOREGROUND_MENU_ID) {
             if (audio_uart_display_audio_priority_45f706(page_state(),
                     audio_uart_display_audio_find_45f840(page_state(), SID_UI_FOREGROUND_MENU_ID)) == 1u)
                 audio_uart_display_audio_schedule_44228a(page->id, 5u, 0u, 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            menu_refresh_custom_468d84(); /* 0x444aa8 */
+#endif
             if ((uint8_t)audio_uart_display_audio_stop(page_state(), 2u, SID_UI_FOREGROUND_MENU_ID, 0u) == 1u &&
                 audio_uart_display_audio_priority_45f706(page_state(),
                     audio_uart_display_audio_find_45f840(page_state(), SID_UI_FOREGROUND_MENU_ID)) == 1u)
@@ -406,7 +434,7 @@ uint32_t inputEventDataHandler_442d86(const uint8_t *event)
     const g2_ui_page_t *page = audio_uart_display_audio_current_45f8e6(page_state());
 
     if (page == NULL) {
-        log0(2u, input_fn, 0x177u, in_no_page, in_no_page_s);
+        log0(2u, input_fn, IN_L(404u, 0x177u), in_no_page, in_no_page_s);
         return UINT32_MAX;
     }
     switch (type) {
@@ -420,16 +448,27 @@ uint32_t inputEventDataHandler_442d86(const uint8_t *event)
         (void)display_page_send_event_45f8fc(page_state(), 0x3fu, &value);
         break;
     case 3u:
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x4449f0: the touch-bar long press only reaches the page as event 8. */
+        log0(3u, input_fn, 411u, in_touchbar_lp, in_touchbar_lp_s);
+        (void)display_page_send_event_45f8fc(page_state(), 8u, &key);
+        break;
+    case 17u:
+        /* 0x444a40: the long press moved to type 17 and first wakes a display
+         * the menu turned off. */
+        if (menu_display_off_get_468c8a() != 0u)
+            menu_display_restore_468c92();
+#endif
         return handle_long_press(page, &value);
     case 4u:
-        send_offset(0x1bau, 0x44u, event);
+        send_offset(IN_L(496u, 0x1bau), 0x44u, event);
         break;
     case 5u:
-        send_offset(0x1c5u, 0x45u, event);
+        send_offset(IN_L(507u, 0x1c5u), 0x45u, event);
         break;
     case 6u:
         if (display_input_gated_442d64() == 1u) {
-            log0(4u, input_fn, 0x1dbu, in_onboarding, in_onboarding_s);
+            log0(4u, input_fn, IN_L(529u, 0x1dbu), in_onboarding, in_onboarding_s);
             (void)display_page_send_event_45f8fc(page_state(), 0x4bu, &value);
         }
         break;
@@ -440,35 +479,35 @@ uint32_t inputEventDataHandler_442d86(const uint8_t *event)
         (void)display_page_send_event_45f8fc(page_state(), 0x40u, &value);
         break;
     case 9u:
-        log1(3u, input_fn, 0x1e9u, in_compass, in_compass_s, value);
+        log1(3u, input_fn, IN_L(543u, 0x1e9u), in_compass, in_compass_s, value);
         (void)display_page_send_event_45f8fc(page_state(), 0x41u, &value);
         break;
     case 10u:
-        log0(2u, input_fn, 0x1f3u, in_jbd, in_jbd_s);
+        log0(2u, input_fn, IN_L(553u, 0x1f3u), in_jbd, in_jbd_s);
         break;
     case 11u:
-        log1(4u, input_fn, 0x1fcu, in_y, in_y_s, value);
+        log1(4u, input_fn, IN_L(562u, 0x1fcu), in_y, in_y_s, value);
         (void)display_driver_set_brightness_46c984(audio_settings_brightness_level((uint8_t)value));
         break;
     case 12u:
-        log1(4u, input_fn, 0x202u, in_x, in_x_s, value);
+        log1(4u, input_fn, IN_L(568u, 0x202u), in_x, in_x_s, value);
         (void)display_driver_set_profile_46c9aa(audio_settings_profile_for_role((uint8_t)value));
         break;
     case 13u:
         break;
     case 14u:
-        send_offset(0x1d3u, 0x4au, event);
+        send_offset(IN_L(521u, 0x1d3u), 0x4au, event);
         break;
     case 15u:
-        log1(3u, input_fn, 0x1f7u, in_exit, in_exit_s, value);
+        log1(3u, input_fn, IN_L(557u, 0x1f7u), in_exit, in_exit_s, value);
         (void)display_page_send_event_45f8fc(page_state(), 0x4fu, &value);
         break;
     case 16u:
-        log1(3u, input_fn, 0x1eeu, in_cal, in_cal_s, value);
+        log1(3u, input_fn, IN_L(548u, 0x1eeu), in_cal, in_cal_s, value);
         (void)display_page_send_event_45f8fc(page_state(), 0x50u, &value);
         break;
     default:
-        log1(2u, input_fn, 0x20bu, in_unknown, in_unknown_s, type);
+        log1(2u, input_fn, IN_L(577u, 0x20bu), in_unknown, in_unknown_s, type);
         break;
     }
     return 0u;

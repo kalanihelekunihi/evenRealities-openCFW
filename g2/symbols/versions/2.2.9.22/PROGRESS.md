@@ -2064,12 +2064,16 @@ live, but nothing called menu_display_restore_468c92. All 922-gated now:
 - evenhub_page_event_handler 0x4f40c8 and navigation_page_event_handler 0x59de2a: double click restores first.
 - ReStartCommandDataHandler 0x444698: after "page restart success" (menu-jump path), app 4 or 7 while off logs
   "display off: auto wake up for app %d" (L3, line 279) and restores (stock 0x44425e is the app 4/7 test).
-- NOT done: inputEventDataHandler 0x44495e. In 922 input type 3 is TOUCHBAR_LONG_PRESS "no action by design" (L3 411)
-  and the long press moved to new type 17, which first restores the display (0x444a40), then runs the long-press
-  logic with changes (gated -> send 0x11 not 0x08; terminal mode logs only; foreground -> RequestDisplayStartUp(3,0,0,0)
-  0x46a39e instead of master_display_start; new 0x468d84 call before the menu stop). Every log line moved too
-  (404/411/465/474/496/507/521/529/543/548/553/557/562/568/577). That's a whole-function port; disassembly in
-  build/ws-app-20261122/v22922/d1/ied922.dis. Next up.
+- 22:16 inputEventDataHandler 0x44495e ported (display_thread_handlers.c, bar ea: DFU_SAME, HCI 924, adv 1, display 2, faults 0; ident 238 = base): type 3 = TOUCHBAR_LONG_PRESS
+  (L3 411, key -> event 8); new type 17 = long press, restores the display first (0x444a40); gated long press logs
+  474 and sends 0x11; terminal mode logs 465 only; foreground has no close-page special case; background
+  non-menu calls menu_refresh_custom_468d84 before the stop; all 15 log lines use the 922 numbers (IN_L).
+  Callee mapping checked through functions.tsv (8.4 -> 922): 0x4448e0 display_input_gated, 0x45e6e8 terminal_mode,
+  0x46222c find, 0x4620f2 priority, 0x462498 stop, 0x443e9a schedule, 0x463aa4 resume_menu_anim_time,
+  0x46a39e RequestDisplayStartUp = C audio_uart_master_display_start (0x464b2e), 0x4704e4/0x470840 and
+  0x4704bc/0x470866 brightness/profile. The menu display-off unit is now fully wired.
+  Still open in this file: the ReStartCommandDataHandler line renumbering (e.g. terminal 0xbc -> 197) and the rest
+  of its 922 diff.
 - Can't test in the sim: no menu or key input at boot.
 
 ## Conversate UI 922 scope (no C yet)
