@@ -111,7 +111,8 @@ void common_text_set_style_pad_all_4dee64(void *obj, int32_t value, uint32_t sel
 }
 
 /* common_text_create: a scrollable window (scrollbar on demand, 4 px white scrollbar at 180 opa)
- * holding a content container with one wrapping label. */
+ * holding a content container with one wrapping label.
+ * 2.2.9.22 0x4f0ca2: 0x80e-byte config (text colour level byte via 0x4f1724), lines moved. */
 common_text_t *common_text_container_create_4dee96(void *parent, const common_text_config_t *config,
                                                    common_text_event_cb_t event_cb, void *user_data)
 {

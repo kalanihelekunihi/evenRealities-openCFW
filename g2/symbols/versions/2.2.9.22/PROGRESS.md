@@ -3234,6 +3234,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Already ported earlier (no change needed, tracker rows stale): common_text_create 0x80e config with colour level
   (common_containers_private.h, citation added for the next bar); health_ext_widget_page_create 0x50f9e4 (see bar gz/hi).
 
+## Bar hp (08:12 CST): ble_pair_record_next bounds, common_text citation
+- ble_pair_record_next (pair_record_iter.c), 2.2.9.22 0x482444: resolves current to its slot index first (pointer
+  not in the 10-slot table -> 0), then scans only the following slots for +0x2f/+0x30 set; 8.4 walked 9 rows past
+  current with no table-end clamp. Our compiler unrolls the index search (same behaviour).
+- common_text_create cited 2.2.9.22 0x4f0ca2 (config 0x80e and colour-level path were already ported).
+- Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
