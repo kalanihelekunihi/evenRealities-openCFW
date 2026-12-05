@@ -2374,10 +2374,18 @@ menu validate (0x4ec742 / 0x4ecc14), same/different widget id, page_create/rebui
   exit record, lines 282/288. find_node_by_id line 158. New RAM byte g2_evenhub_press_held (evenhub_data.c).
 - Reflash handler: timeout-page exit and phone shutdown exit call evenhub_request_exit (stock 0x4a4790 /
   0x4a4a2a); lines 1714/1722 and shutdown 1768/1775/1784/1789.
-Still open for the reflash handler: cmd 23 switch response, private event 0x51 menu timeout, list click code,
-text upgrade (type check, field 14 consumer 0x4f15fe, new not-found text), remaining lines (private 1556, found
-1563, not found 1678, shutdown-in-progress 1686, rebuild 1693/1695/1700, text 1729/1731/1748/1754/1759, audio
-1806, cmd 1816). evenhub_ui_event_handler 922 (menu tick 0x4f486a / exit 0x4f4996, lines) not done yet.
+
+### evenhub E3c: reflash handler menu hooks + lines (about 00:25 Mac clock; bar er)
+- cmd 0x17 / which 0x1a -> evenhub_menu_handle_switch_response_4f333c(msg + 4) (stock 0x4a40c4..0x4a40d6).
+- private event code 0x51 -> evenhub_menu_timeout_4f32ba(event data) before the container lookup (0x4a4130).
+- lines: private 1556, found 1563, not found 1678, shutdown in progress 1686, rebuild 1693/1695/1700, audio 1806,
+  unknown cmd 1816. List event codes unchanged (10 / 0x44 / 0x45).
+Still open in the reflash handler: text upgrade (node type 1 + ui check, new "not found or not a text container"
+text, lines 1729/1731/1748/1754/1759) and the text field 14 consumer = text color: new common_text_set_color
+0x4f15fe (lines 361/369, level -> color via new 0x4f1724, lv style text color on the label at handle +8), called
+with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_text_config_from_pb (changed,
+80 -> 106 bytes) likely carries field 14 at create. Then evenhub_ui_event_handler 922 (menu tick 0x4f486a / exit
+0x4f4996, lines), parser create/rebuild menu validate + widget-id check, page_create / rebuild menu apply.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
