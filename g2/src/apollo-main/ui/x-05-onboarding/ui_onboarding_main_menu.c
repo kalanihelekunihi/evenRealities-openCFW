@@ -910,4 +910,78 @@ void *onboarding_translate_root_51f922(void)
 {
     return g2_onboarding_translate_20075d68.root;
 }
+
+/* ---- 2.2.9.22 onboarding O2 piece H1: app process requests from the phone (handshake state), stock
+ * ui_onboarding_main_page.c 0x4B9C20..0x4B9D8B (v22922/d1/onbhs922.dis). Not wired yet. ---- */
+extern uint8_t g2_onboarding_process[8]; /* RAM 0x200f4800 (2.2.9.22 0x200f4bb0): +0 process_id, +1 substep */
+/* 2.2.9.22 RAM 0x200770d0: request saved by Onboarding_SaveAppProcessRequest, consumed by 0x4b9dd4. */
+typedef struct {
+    uint8_t pending;  /* +0 */
+    uint8_t process;  /* +1 */
+    uint8_t substep;  /* +2 */
+    uint8_t route;    /* +3 1..2 */
+} g2_onb_app_request_t;
+g2_onb_app_request_t g2_onboarding_app_request_200770d0;
+/* 2.2.9.22 RAM 0x200770d4: request being shown (3 bytes). */
+uint8_t g2_onboarding_app_current_200770d4[3];
+
+#define ONB_APP_PROCESS_CMD 21u
+static const char onbh_tag[] = "onboarding.ui"; /* 2.2.9.22 ROM 0x7b3ac4 */
+static const char onbh_file[] =
+    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\ui_onboarding_main_page.c"; /* ROM 0x7070f4 */
+static const char onbh_save_fn[] = "Onboarding_SaveAppProcessRequest"; /* ROM 0x783eac */
+static const char onbh_invalid[] = "invalid app process request: process=%d, route=%d"; /* ROM 0x7543c4 */
+static const char onbh_invalid_s[] = "[onboarding.ui]invalid app process request: process=%d, route=%d"; /* ROM 0x727688 */
+static const char onbh_saved[] = "saved app process request: substep=%d, route=%d"; /* ROM 0x75fc18 */
+static const char onbh_saved_s[] = "[onboarding.ui]saved app process request: substep=%d, route=%d"; /* ROM 0x731b90 */
+
+/* 0x4b9c20 (Onboarding_ui_event_handler 0x46e1a8, Onboarding_ReflashEventHandler 0x4bb0f8): message
+ * {21, process, substep, route}; only process 2 with route 1..2 is kept. Log lines 529 / 538. */
+void Onboarding_SaveAppProcessRequest_4b9c20(const uint8_t *data, uint32_t len)
+{
+    uint8_t route;
+
+    if (data == NULL || len < 4u || data[0] != ONB_APP_PROCESS_CMD)
+        return;
+    route = data[3];
+    if (data[1] != 2u || route == 0u || route >= 3u) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(2u, onbh_tag, onbh_file, onbh_save_fn, 529u, onbh_invalid, data[1], route);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x08800000u, onbh_invalid_s, onbh_invalid_s, data[1], route);
+        return;
+    }
+    g2_onboarding_app_request_200770d0.pending = 1u;
+    g2_onboarding_app_request_200770d0.process = data[1];
+    g2_onboarding_app_request_200770d0.substep = data[2];
+    g2_onboarding_app_request_200770d0.route = route;
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(3u, onbh_tag, onbh_file, onbh_save_fn, 538u, onbh_saved,
+                           g2_onboarding_app_request_200770d0.substep, route);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0x0c800000u, onbh_saved_s, onbh_saved_s, g2_onboarding_app_request_200770d0.substep,
+                                  route);
+}
+
+/* 0x4b9d44: forget the shown request. */
+void onboarding_app_current_clear_4b9d44(void)
+{
+    aeabi_memset_43c0e4(g2_onboarding_app_current_200770d4, sizeof(g2_onboarding_app_current_200770d4), 0);
+}
+
+/* 0x4b9d56 (Onboarding_ProcessNext 0x4bb824): substep 19, slot 0. */
+void onboarding_app_current_advance_4b9d56(void)
+{
+    g2_onboarding_app_current_200770d4[1] = 19u;
+    g2_onboarding_app_current_200770d4[2] = 0u;
+}
+
+/* 0x4b9d64 (0x4bbc14): a request is shown for the current substep and this slot. */
+uint8_t onboarding_app_current_is_4b9d64(uint8_t slot)
+{
+    if (g2_onboarding_app_current_200770d4[0] == 0u || g2_onboarding_app_current_200770d4[1] != g2_onboarding_process[1] ||
+        g2_onboarding_app_current_200770d4[2] != slot)
+        return 0u;
+    return 1u;
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

@@ -2607,6 +2607,22 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   faults 0; 922 sim image unchanged (unwired).
 - Note: compress-log rows 0x43cb64/0x43ccaa/0x43cff4 in the O2 closure are already in system/log/audio-log/audio-log-entries/compressed.c.
 
+### 2026-12-05 02:05 CST: O2 correction to A1 and piece H1, app process requests (bar ff, unwired)
+
+- Correction to A1: 922 RAM 0x200f4bb0 is not a new session id pair. ramrev.py maps it to 8.4 0x200f4800, the existing
+  g2_onboarding_process (+0 process_id, +1 substep; app/S3-app-data/service_data.c). The frame sync (tick_51e9ee bytes 2..3,
+  sync_rx_51eb14 compare) now uses g2_onboarding_process[0..1]; g2_onboarding_session_tag_200f4bb0 is removed from onboarding_data.c.
+- RAM map for the rest of O2 (922 -> 8.4 by ramrev, 8.4 -> 6.10 C names by the +0xc5c block shift): 0x20077038 event_fifo,
+  0x2007703c main_obj_20074ce0 (tile list), 0x20077040 feature_page_open, 0x20077044 main_obj_20074ce8, 0x20077048 main_obj_20074cec,
+  0x20077058 main_obj_20074cfc, 0x20077064 main_obj_20074d08, 0x20077068 main_obj_20074d0c, 0x200770bc tile_index, 0x200770c0
+  opened_page, 0x200770c4 state_20074d74, 0x200770c8 list_saved_y, 0x200770cc anim_busy, 0x200770d8/dc/e0 state_d80/state_d84/
+  main_flag_d88 (same destroy order); 0x200770d0 and 0x200770d4 are new.
+- H1 in ui/x-05-onboarding/ui_onboarding_main_menu.c (922 block, checked against v22922/d1/onbhs922.dis): Onboarding_SaveAppProcessRequest
+  0x4b9c20 ({21, process, substep, route}, only process 2 / route 1..2, log lines 529/538), 0x4b9d44 clear, 0x4b9d56 advance (substep 19),
+  0x4b9d64 is-current; new state g2_onboarding_app_request_200770d0 and g2_onboarding_app_current_200770d4[3].
+- Bar ff: build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim and 8.4/7.14/6.10 boot sims DFU_SAME, HCI 924, adv 1 display 2
+  faults 0.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

@@ -163,9 +163,7 @@ const void *const g2_onboarding_anim_frames_3[54] = {
 };
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-/* 2.2.9.22 onboarding_animation.c frame tables (v22922/animgen.py) and the onboarding session id pair that the frame
- * sync and the 922 handshake (0x4b9dd4) use. */
-uint8_t g2_onboarding_session_tag_200f4bb0[2]; /* 2.2.9.22 RAM 0x200f4bb0 */
+/* 2.2.9.22 onboarding_animation.c frame tables (v22922/animgen.py). */
 extern const uint8_t g2_onboarding_anim_frame_922_797158[]; /* 2.2.9.22 ROM 0x797158 lv_image_dsc_t */
 extern const uint8_t g2_onboarding_anim_frame_922_797174[]; /* 2.2.9.22 ROM 0x797174 lv_image_dsc_t */
 extern const uint8_t g2_onboarding_anim_frame_922_797190[]; /* 2.2.9.22 ROM 0x797190 lv_image_dsc_t */

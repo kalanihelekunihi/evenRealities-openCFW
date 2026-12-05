@@ -361,7 +361,7 @@ extern const void *const g2_onboarding_anim_frames_922_0[21]; /* 2.2.9.22 RAM 0x
 extern const void *const g2_onboarding_anim_frames_922_1[22]; /* 2.2.9.22 RAM 0x200035d0 */
 extern const void *const g2_onboarding_anim_frames_922_2[18]; /* 2.2.9.22 RAM 0x20003628 */
 extern const void *const g2_onboarding_anim_frames_922_3[47]; /* 2.2.9.22 RAM 0x20003670 */
-extern uint8_t g2_onboarding_session_tag_200f4bb0[2];         /* 2.2.9.22 RAM 0x200f4bb0: onboarding session id pair */
+extern uint8_t g2_onboarding_process[8]; /* RAM 0x200f4800 (2.2.9.22 0x200f4bb0): +0 process_id, +1 substep (ui/a-10-onboarding) */
 extern uint32_t display_driver_uled_mode_45a568(void);        /* device role: 1 master, 2 peer (922 0x45cfdc) */
 extern void audio_uart_master_display_refresh(uint32_t app, const void *data, uint16_t len, uint32_t flags); /* 922 0x46a422 */
 extern uint32_t audio_uart_lv_obj_has_flag_43e0e0(void *obj, uint32_t flag);
@@ -556,7 +556,7 @@ void onboarding_animation_stop_all_51e9a6(void)
 }
 
 /* 0x51e9ee (replaces tick 0x50fe56; called by 0x4bb3ac): advance the shown phase. On the master, send the frame to
- * the peer (8 bytes: 19, phase, session tag[2], frame LE32) on a wrap or every sixth frame. */
+ * the peer (8 bytes: 19, phase, process_id, substep, frame LE32) on a wrap or every sixth frame. */
 void onboarding_animation_tick_51e9ee(void)
 {
     struct g2_generic_animation *anim;
@@ -591,8 +591,8 @@ void onboarding_animation_tick_51e9ee(void)
         return;
     msg[0] = ONB_ANIM_SYNC_CMD;
     msg[1] = g2_onboarding_anim_current_phase;
-    msg[2] = g2_onboarding_session_tag_200f4bb0[0];
-    msg[3] = g2_onboarding_session_tag_200f4bb0[1];
+    msg[2] = g2_onboarding_process[0];
+    msg[3] = g2_onboarding_process[1];
     msg[4] = (uint8_t)after;
     msg[5] = (uint8_t)(after >> 8);
     msg[6] = (uint8_t)(after >> 16);
@@ -620,7 +620,7 @@ void onboarding_animation_sync_rx_51eb14(const uint8_t *data, uint32_t len)
 {
     if (data == 0 || len < 8u || data[0] != ONB_ANIM_SYNC_CMD)
         return;
-    if (data[2] != g2_onboarding_session_tag_200f4bb0[0] || data[3] != g2_onboarding_session_tag_200f4bb0[1])
+    if (data[2] != g2_onboarding_process[0] || data[3] != g2_onboarding_process[1]) /* same process and substep */
         return;
     onboarding_animation_peer_frame_51eac6(data[1], (uint32_t)data[4] | ((uint32_t)data[5] << 8) |
                                                         ((uint32_t)data[6] << 16) | ((uint32_t)data[7] << 24));
