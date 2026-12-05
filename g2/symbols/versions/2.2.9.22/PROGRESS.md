@@ -3169,6 +3169,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Deferred: navigation_ui_startup_page_create only adds the clear of a new map-cache-ready byte (RAM 0x20077398) owned by the new rebuild-map path (0x561e60) and navigation_ui_reflash_page_handler; it goes with that cluster. common_text_create: the config struct copy shrank 2068 -> 2062 bytes, so its layout changed; needs a field-offset pass first.
 - Bar hg: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 
+## 07:32 CST news list focus frame and OTA export lines (bar hh)
+- News_Widget_ext_init (0x507994, ui_widget_news_page_ext.c): border of the dashboard focus frame (RAM 0x20076ef8, g2_dashboard_focus_frame) set to 0 over the news list and 255 over the empty state; 7 lines moved (2270 sits in the never-taken restore branch the compiler drops, as before).
+- _exportFileParse (0x449fb8, ota_service_export.c): 15 log lines +160, nested over the 2.2.7.14 values.
+- Bar hh: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

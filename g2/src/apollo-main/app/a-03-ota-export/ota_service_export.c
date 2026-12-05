@@ -162,18 +162,18 @@ static void export_start(g2_ota_export_t *xfer, const uint8_t *data, uint32_t le
     int32_t err = -1;
 
     g2_ota_start_tick = osKernelGetTickCount();
-    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x739u, 0x6bau), 0x10400000u,
+    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x7d9u, G2_FW_SINCE(2, 2, 7, 14, 0x739u, 0x6bau)), 0x10400000u,
             "eOTATransmitCID_OTA_TRANSMIT_START = %d ms", g2_ota_start_tick); /* ROM 0x740d38 / 0x720e88 */
     if (audio_ble_ota_sync_enabled == 0u) {
         (void)audio_event_loop_remove_delayed(RPC_SystemTimeSync);
         APP_ConnectParamOTASetFastMode();
     }
     if (xfer->is_open == 1u) {
-        OTA_LOG(export_fn, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x741u, 0x6c2u), 0x08000000u,
+        OTA_LOG(export_fn, 2u, G2_FW_SINCE(2, 2, 9, 22, 0x7e1u, G2_FW_SINCE(2, 2, 7, 14, 0x741u, 0x6c2u)), 0x08000000u,
                 "file is open, close file first"); /* ROM 0x762c30 / 0x740d64 */
         int32_t close_err = close_export_file(xfer);
         if (close_err < 0) {
-            OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x744u, 0x6c5u), 0x04800000u,
+            OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7e4u, G2_FW_SINCE(2, 2, 7, 14, 0x744u, 0x6c5u)), 0x04800000u,
                     "ERR-Close failed %s : %d", xfer->path, close_err); /* ROM 0x76f128 / 0x74bdc4 */
             return;
         }
@@ -181,7 +181,7 @@ static void export_start(g2_ota_export_t *xfer, const uint8_t *data, uint32_t le
     audio_uart_buffer_zero(xfer, sizeof *xfer, 0u);
     reset_session();
     audio_uart_checksum_copy(xfer->path, data, len);
-    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x750u, 0x6d1u), 0x10400000u,
+    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x7f0u, G2_FW_SINCE(2, 2, 7, 14, 0x750u, 0x6d1u)), 0x10400000u,
             "export filePath = %s", xfer->path); /* ROM 0x779e8c / 0x757548 */
 
     if (ota_file_calculate_crc_447a60(&xfer->file, xfer->path, &xfer->file_size, &xfer->file_crc) == 0u) {
@@ -207,7 +207,7 @@ static void export_start(g2_ota_export_t *xfer, const uint8_t *data, uint32_t le
         xfer->is_open = 1u;
     }
     if (err < 0) {
-        OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x76cu, 0x6edu), 0x04800000u,
+        OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x80cu, G2_FW_SINCE(2, 2, 7, 14, 0x76cu, 0x6edu)), 0x04800000u,
                 "ERR-Open failed %s : %d", xfer->path, err); /* ROM 0x779d3c / 0x74bd9c */
     } else {
         xfer->export_active = 1u;
@@ -225,22 +225,22 @@ static void export_next_chunk(g2_ota_export_t *xfer)
     audio_uart_buffer_zero(g2_ota_cache_buffer, OTA_CHUNK, 0u);
     if (xfer->remain_len < OTA_CHUNK)
         want = xfer->remain_len;
-    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x78au, 0x70bu), 0x10800000u,
+    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x82au, G2_FW_SINCE(2, 2, 7, 14, 0x78au, 0x70bu)), 0x10800000u,
             "readLen = %d, _g_bleFileRecv.remainLen = %d", want, xfer->remain_len); /* ROM 0x741050 / 0x717398 */
 
     uint32_t got = file_read(g2_ota_cache_buffer, 1u, want, xfer->file);
     if (got != want) {
-        OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x78du, 0x70eu), 0x04400000u, "ERR-Read failed %d", got); /* ROM 0x781714 / 0x762db0 */
+        OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x82du, G2_FW_SINCE(2, 2, 7, 14, 0x78du, 0x70eu)), 0x04400000u, "ERR-Read failed %d", got); /* ROM 0x781714 / 0x762db0 */
         int32_t err = close_export_file(xfer);
         if (err < 0) {
-            OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x790u, 0x711u), 0x04800000u,
+            OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x830u, G2_FW_SINCE(2, 2, 7, 14, 0x790u, 0x711u)), 0x04800000u,
                     "ERR-Close failed %s : %d", xfer->path, err); /* ROM 0x76f128 / 0x74bdc4 */
             _evenOtaReplyToAPP(OTA_CMD_EXPORT, 1u, 10u);
         }
         return;
     }
 
-    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x795u, 0x716u), 0x10400000u, "readResult = %d", got); /* ROM 0x787c30 / 0x762dd0 */
+    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x835u, G2_FW_SINCE(2, 2, 7, 14, 0x795u, 0x716u)), 0x10400000u, "readResult = %d", got); /* ROM 0x787c30 / 0x762dd0 */
     xfer->sent_total += got;
     xfer->last_len = got;
     xfer->remain_len = xfer->file_size - xfer->sent_total;
@@ -252,11 +252,11 @@ static void export_next_chunk(g2_ota_export_t *xfer)
         xfer->progress = (uint8_t)(scaled / xfer->file_size);
     }
     g2_ota_last_tick = osKernelGetTickCount();
-    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x7a5u, 0x726u), 0x10c00000u,
+    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x845u, G2_FW_SINCE(2, 2, 7, 14, 0x7a5u, 0x726u)), 0x10c00000u,
             "export file %d%% eclipse time: %d ms speed : %d KB/S", /* ROM 0x721160 / 0x7045b0 */
             xfer->progress, g2_ota_last_tick - g2_ota_start_tick,
             ((xfer->sent_total * 1000u) >> 10) / (g2_ota_last_tick - g2_ota_start_tick));
-    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x7a8u, 0x729u), 0x10c00000u,
+    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x848u, G2_FW_SINCE(2, 2, 7, 14, 0x7a8u, 0x729u)), 0x10c00000u,
             "recvTotalLen = %d, fileSize = %d, crc = 0x%x", /* ROM 0x736554 / 0x7173d4 */
             xfer->sent_total, xfer->file_size, xfer->file_crc);
 
@@ -264,10 +264,10 @@ static void export_next_chunk(g2_ota_export_t *xfer)
         return;
 
     xfer->export_active = 0u;
-    OTA_LOG(export_fn, 3u, G2_FW_SINCE(2, 2, 7, 14, 0x7abu, 0x72cu), 0x0c400000u, "file tx SUCCESS %s", xfer->path); /* ROM 0x781728 / 0x762df0 */
+    OTA_LOG(export_fn, 3u, G2_FW_SINCE(2, 2, 9, 22, 0x84bu, G2_FW_SINCE(2, 2, 7, 14, 0x7abu, 0x72cu)), 0x0c400000u, "file tx SUCCESS %s", xfer->path); /* ROM 0x781728 / 0x762df0 */
     int32_t err = close_export_file(xfer);
     if (err < 0) {
-        OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x7aeu, 0x72fu), 0x04800000u,
+        OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x84eu, G2_FW_SINCE(2, 2, 7, 14, 0x7aeu, 0x72fu)), 0x04800000u,
                 "ERR-Close failed %s : %d", xfer->path, err); /* ROM 0x76f128 / 0x74bdc4 */
         _evenOtaReplyToAPP(OTA_CMD_EXPORT, 1u, 10u);
     } else {
@@ -279,6 +279,7 @@ static void export_next_chunk(g2_ota_export_t *xfer)
     }
 }
 
+/* 2.2.9.22 0x449fb8: only the log lines moved (+160). */
 void _exportFileParse(uint8_t cid, const uint8_t *data, uint32_t len)
 {
     g2_ota_export_t *const xfer = &g2_ota_transfer;
@@ -290,7 +291,7 @@ void _exportFileParse(uint8_t cid, const uint8_t *data, uint32_t len)
         export_start(xfer, data, len);
         break;
     case OTA_EXPORT_RETRY:
-        OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x774u, 0x6f5u), 0x10400000u,
+        OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x814u, G2_FW_SINCE(2, 2, 7, 14, 0x774u, 0x6f5u)), 0x10400000u,
                 "file export req retry:%d", xfer->sent_total); /* ROM 0x76f390 / 0x74c06c */
         if (xfer->sent_total < OTA_CHUNK)
             xfer->sent_total = 0u;
@@ -303,7 +304,7 @@ void _exportFileParse(uint8_t cid, const uint8_t *data, uint32_t len)
         export_next_chunk(xfer);
         break;
     case OTA_EXPORT_RESULT_CHECK:
-        OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x7bfu, 0x740u), 0x10000000u,
+        OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x85fu, G2_FW_SINCE(2, 2, 7, 14, 0x7bfu, 0x740u)), 0x10000000u,
                 "eOTAExportFileCID_OTA_FILE_EXPORT_CMD_RESULT_CHECK"); /* ROM 0x72ba84 / 0x70d824 */
         break;
     default:
