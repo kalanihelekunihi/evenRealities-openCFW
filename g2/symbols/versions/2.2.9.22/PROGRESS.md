@@ -3404,6 +3404,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - OTA_ReceivePacket (922 0x49bc40, tracker row 0x49BD66 is mid-body): on a 0xC1 data frame with frame number 1, stock now saves the sync id (RAM 0x200773b7); _otaRxNextPacketTimeout (922 0x49bbd8) copies it into the error sync id, so the rest of a timed-out transfer is dropped. Plus the log line moves (timeout 0x3c -> 0x40; receive +8/+11). Ported in ota_transport.c under 922 guards; checked in the built ELF. Untestable (OTA data-frame timeout).
 - Bar ic: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ib.
 
+### 2026-12-05 09:40 CST: bar id (_bleConnParaConnectEvt, APP_MasterTryReconnectRingByScene citation)
+
+- process_gesture_data (922 0x5172b0): already fully ported in service_gesture_processor.c; reviewed address-fix row only (tracker row 0x5173DA is mid-body), commit e9c588cf1.
+- APP_MasterTryReconnectRingByScene (922 0x4b3cfc): already ported (lines 3787..3858, connect-pending flag 0x4b3f9e); added the citation comment only.
+- _bleConnParaConnectEvt (remap row, 922 0x47b5c8): lines 537..553; the link-fast flag (RAM 0x20077321) is now also set on connection open (interval < 25 and latency == fast profile latency, 0x47b822); the old connection-flag store becomes _firstConnectPhaseSet(1, "conn-open") (0x47b856). Checked in the built ELF. Untestable (peripheral connection open with real params).
+- Translate_ui_event_handler (remap row): the exit path adds calls 0x463388(5) / 0x607c2c belonging to the translate FSM/UI rewrite; deferred with that rewrite as translate.c already notes.
+- Bar id: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ic.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

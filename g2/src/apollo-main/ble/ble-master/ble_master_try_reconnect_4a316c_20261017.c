@@ -42,6 +42,8 @@ static void log_scene(uint32_t line,const char *message,const char *compact,uint
         (void)compressed_log_output(0x0c400000u,compact,compact,scene);
 }
 
+/* APP_MasterTryReconnectRingByScene. 2.2.9.22 0x4b3cfc..0x4b4134 (ndiff vs 8.4 0x4a4d98, 2026-12-05 09:38 CST):
+ * log lines 3787..3858 and the connect-pending flag (0x4b3f9e) replacing the retry-count reset; all below. */
 int32_t audio_uart_box_reconnect_attempt_4a316c(uint32_t scene_arg)
 {
     uint8_t scene=(uint8_t)scene_arg;

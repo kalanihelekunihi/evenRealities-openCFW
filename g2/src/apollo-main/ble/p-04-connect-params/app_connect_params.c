@@ -367,30 +367,47 @@ void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
 }
 #endif
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* _bleConnParaConnectEvt 2.2.9.22 0x47b5c8..0x47b8e6 (ndiff vs 8.4 0x478584, 2026-12-05 09:40 CST): lines
+ * 537..553, the link-fast flag (RAM 0x20077321) and the first-connect phase entry ("conn-open", ROM 0x7b3e54). */
+extern volatile uint8_t audio_ble_link_fast_922;
+void _firstConnectPhaseSet(uint8_t enter, const char *reason);
+static const char phase_conn_open[] = "conn-open"; /* ROM 0x7b3e54 */
+#endif
 /* DM_CONN_OPEN_IND as peripheral: cache the link parameters, classify them and
  * schedule the one-minute move to slow mode unless terminal mode is set. */
 void _bleConnParaConnectEvt(const g2_hci_conn_cmpl_evt_t *evt)
 {
-    PARAM_LOG(4u, 0x10000000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x142u, 0x141u), opened, opened_short);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x143u, 0x142u), handle_msg, handle_short, evt->handle);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x144u, 0x143u), role_msg, role_short, evt->role);
-    PARAM_LOG(4u, 0x11800000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x145u, 0x144u), peer_msg, peer_short,
+    PARAM_LOG(4u, 0x10000000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 537u, G2_FW_SINCE(2, 2, 7, 14, 0x142u, 0x141u)), opened, opened_short);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 538u, G2_FW_SINCE(2, 2, 7, 14, 0x143u, 0x142u)), handle_msg, handle_short, evt->handle);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 539u, G2_FW_SINCE(2, 2, 7, 14, 0x144u, 0x143u)), role_msg, role_short, evt->role);
+    PARAM_LOG(4u, 0x11800000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 540u, G2_FW_SINCE(2, 2, 7, 14, 0x145u, 0x144u)), peer_msg, peer_short,
               evt->peer_addr[5], evt->peer_addr[4], evt->peer_addr[3],
               evt->peer_addr[2], evt->peer_addr[1], evt->peer_addr[0]);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x146u, 0x145u), interval_msg, interval_short,
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 541u, G2_FW_SINCE(2, 2, 7, 14, 0x146u, 0x145u)), interval_msg, interval_short,
               evt->conn_interval * 1250 / 1000);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0x146u), latency_msg, latency_short, evt->conn_latency);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x148u, 0x147u), timeout_msg, timeout_short,
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 542u, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0x146u)), latency_msg, latency_short, evt->conn_latency);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 543u, G2_FW_SINCE(2, 2, 7, 14, 0x148u, 0x147u)), timeout_msg, timeout_short,
               evt->sup_timeout * 10000 / 1000);
 
     param_state()->conn_interval = evt->conn_interval;
     param_state()->conn_latency = evt->conn_latency;
     param_state()->sup_timeout = evt->sup_timeout;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    { /* 2.2.9.22 0x47b822: classify the opened link against the fast profile, as _connUpdateFinishInd does */
+        const g2_conn_profile_t *fast = (const g2_conn_profile_t *)(const void *)audio_ble_msgtx_table;
+        audio_ble_link_fast_922 = (int)evt->conn_interval < 25 && evt->conn_latency == fast->conn_latency;
+    }
+#endif
     audio_ble_current_conn_mode = (uint8_t)audio_ble_is_conn_params_slow(param_state());
     audio_ble_requested_conn_mode = audio_ble_current_conn_mode;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    _firstConnectPhaseSet(1u, phase_conn_open); /* 2.2.9.22 0x47b856 (was the flag store) */
+#else
     audio_tracepoint_pull_connection_flag_20074f8f = 1u;
+#endif
 
-    PARAM_LOG(4u, 0x10800000u, connect_evt_fn, G2_FW_SINCE(2, 2, 7, 14, 0x14fu, 0x14eu), opened_mode, opened_mode_short,
+    PARAM_LOG(4u, 0x10800000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 553u, G2_FW_SINCE(2, 2, 7, 14, 0x14fu, 0x14eu)), opened_mode, opened_mode_short,
               evt->conn_interval, MODE_NAME(audio_ble_current_conn_mode));
     (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
     if (settings_get_terminal_mode() == 0u)
