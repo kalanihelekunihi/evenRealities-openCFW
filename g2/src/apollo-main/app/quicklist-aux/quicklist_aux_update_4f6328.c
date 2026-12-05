@@ -3,6 +3,8 @@
  * message (kind 3, records marked completed), then the list is cleared.
  * Verified against stock on Renode 1.17 M55 (build/ws-app-20261122/specs). */
 #include "../quicklist-common/quicklist_types.h"
+/* 2.2.9.22 0x509668 quicklist_send_completed_uids: batches of 10 UIDs (was 20); lines moved. */
+#define QL_COMPLETED_BATCH G2_FW_SINCE(2, 2, 9, 22, 10u, QL_CACHE_RECORDS)
 
 
 _Static_assert(sizeof(g2_quicklist_pb_items_t) == 0x1230u, "pb items frame");
@@ -35,7 +37,7 @@ uint32_t audio_quicklist_aux_update_4f6328(void) {
             (void)compressed_log_output(0x10000000u, empty_compact, empty_compact);
         return 0u;
     }
-    const int32_t batches = ((int32_t)done->count + (int32_t)QL_CACHE_RECORDS - 1) / (int32_t)QL_CACHE_RECORDS;
+    const int32_t batches = ((int32_t)done->count + (int32_t)QL_COMPLETED_BATCH - 1) / (int32_t)QL_COMPLETED_BATCH;
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1236u, 1234u), start_message,
                            (uint32_t)done->count, batches);
@@ -45,7 +47,7 @@ uint32_t audio_quicklist_aux_update_4f6328(void) {
     int32_t sent = 0;
     for (int32_t batch = 0; batch < batches; ++batch) {
         const int32_t remaining = (int32_t)done->count - sent;
-        const int32_t items = remaining > (int32_t)QL_CACHE_RECORDS ? (int32_t)QL_CACHE_RECORDS : remaining;
+        const int32_t items = remaining > (int32_t)QL_COMPLETED_BATCH ? (int32_t)QL_COMPLETED_BATCH : remaining;
         g2_quicklist_pb_items_t message;
         audio_uart_buffer_zero(&message, sizeof message, 0u);
         message.data_type = 3u;
