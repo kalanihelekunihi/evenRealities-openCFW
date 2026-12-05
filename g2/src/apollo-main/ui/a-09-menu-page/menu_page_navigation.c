@@ -487,6 +487,8 @@ static const char wrap_first_msg_s[] =
     "[menu.page]MENU_EVENT_DOWN: at last item, wrap to first"; /* 922 ROM 0x743464 */
 #endif
 
+/* 2.2.9.22 0x464e48 (tsv row; real body 0x464b9c..0x465eb0): up/down arms, select (anim, built-in apps, ext app,
+ * custom menu, back/display off/close/brightness), cancel/unknown and the return-row tail checked; all changes gated. */
 void menu_inject_event_461620(uint8_t event)
 {
     if (g2_menu_focus_anim_obj == NULL) {

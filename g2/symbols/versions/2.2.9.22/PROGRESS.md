@@ -2966,6 +2966,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   0x4649d0 is menu_scroll_to_opposite_end (already in C). All 37 log line numbers of the 922 body are in C
   (d1/mie922body.dis, d1/nd-mie.txt); the instruction pass of the select arm (0x465530..0x465e50) is next.
 
+## 05:13 CST: menu_inject_event cited (comment-only; build gl: 922 bin = gk bin, ident 246 identical)
+- Pass of 0x464b9c..0x465eb0 vs menu_inject_event_461620 + menu_select_current/menu_select_custom_922/
+  menu_select_exit_action_922: event dispatch (0/1/2/3), up/down focus/scroll arms incl. max_offset clamp and the
+  922 wraps (0x464e7a, 0x4650ee -> 0x4649d0), hook 0x466714 + styles 0x466716 before each animation, select
+  (scale anim 0x453202/0x4534fa/0x453234, built-in app arms with RequestDisplayStartUp + start record,
+  dashboard, silent mode 0x46a81a(0x10a), ext app/evenhub loading/main), custom menu (children +0x3c/+0x40,
+  on_select +0x34 with arg +0x38 and row slot, single-choice check via 0x462d66/0x462dd2), back/display off/close/
+  brightness (pending exit 0x2007738f = 1/2/3, master stop 3), cancel 1756, unknown 1759, return-row tail 0x465e16.
+  Cited 0x464e48. Untestable in sim (menu input).
+- Gated-but-uncited: none left. Next: changed-todo list, biggest first.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
