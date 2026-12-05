@@ -488,6 +488,29 @@ extern int32_t APP_BleAdvUnsuppress(uint8_t reason);                        /* 0
 extern int32_t APP_BleFastBudgetAcquire(uint8_t link);                      /* 0x47a382 */
 extern uint8_t g2_ring_cparam_current, g2_ring_cparam_inflight, g2_ring_cparam_queued; /* 0x200772fb/0x20004d7d/0x20004d7e */
 extern void _reconnEnterGuard(void);                                        /* 0x4b24d8 */
+extern void audio_uart_ring_unpair_commit_hand_466016(void);                /* 922 0x486632 */
+extern void audio_ble_status_reply(uint8_t status);                         /* 922 0x47ee3c UX_SendBLEStatusReply */
+extern uint32_t audio_ring_address_is_unset_4a26e8(const uint8_t *address); /* 922 0x4b2d78 */
+extern void RPC_RingUnpairReqToMaster(const uint8_t *ring_id, uint8_t flag); /* 922 0x47e308 */
+extern uint8_t audio_uart_device_role_get(void);                            /* 922 0x45cfdc */
+/* 922 0x4B3718: forget the stored ring MAC (hand record +12 -> all 0xff) and commit. The master arm
+ * publishes the setting and replies BLE status 0; the other arm asks the master to unpair ring_id
+ * (or the forgotten MAC when ring_id is NULL) unless that address is unset. */
+void ble_master_unpair_forget_ring_4b3718(const uint8_t *ring_id)
+{
+    uint8_t old_mac[6];
+    (void)audio_queue_copy_bytes(old_mac, audio_setting_unit_record_get_466010() + 12u, 6u);
+    audio_uart_buffer_zero(audio_setting_unit_record_get_466010() + 12u, 6u, 0xffu);
+    audio_uart_ring_unpair_commit_hand_466016();
+    if (audio_uart_device_role_get() == 1u) {
+        audio_uart_ring_unpair_publish_hand_4661a6();
+        audio_ble_status_reply(0u);
+        return;
+    }
+    const uint8_t *target = ring_id != NULL ? ring_id : old_mac;
+    if (audio_ring_address_is_unset_4a26e8(target) == 0u)
+        RPC_RingUnpairReqToMaster(target, ring_id != NULL ? 1u : 0u);
+}
 static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
 {
     MASTER_LOG(4u, fn_proc_msg, 1935u, 0x10800000u, "DM_CONN_CLOSE_IND connId = %d, role = %d",
@@ -995,6 +1018,37 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         break;
     }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case EVEN_MASTER_CONNECT_CANCEL_EVT: { /* 922 0x4b09bc: msg+8 = cancel intent (0 timeout, 1 unpair, 2 switch, 3 retarget) */
+        uint8_t intent = (uint8_t)msg->even.value;
+        uint8_t ok = 0u, promote = 0u;
+        if (conn_id != 0u) {
+            if (audio_ble_ring_link_state == RING_LINK_OPENING && audio_ble_master_open_connection == conn_id)
+                ok = 1u;
+            else if (intent != 0u && audio_ble_ring_link_state == RING_LINK_CONNECTED &&
+                     audio_ble_master_context != NULL && audio_ble_master_context->conn_id == conn_id)
+                ok = 1u;
+            else if (intent != 0u && audio_ble_ring_link_state == RING_LINK_OPEN_CANCELLED &&
+                     ble_master_cancel_intent_922 == 0u)
+                promote = 1u;
+        }
+        if (promote != 0u) {
+            MASTER_LOG(3u, fn_proc_msg, 2356u, 0x0c800000u, "[RingLink] cancel intent promote %u -> %u (close in flight)",
+                       ble_master_cancel_intent_922, intent);
+            ble_master_cancel_intent_922 = intent;
+        }
+        if (ok != 0u) {
+            MASTER_LOG(4u, fn_proc_msg, 2360u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d intent=%u", conn_id, intent);
+            ble_master_cancel_intent_922 = intent;
+            _SetRingLinkState(RING_LINK_OPEN_CANCELLED, RING_LINK_REASON(RING_LINK_REASON_EVT_CONNECT_CANCEL, "EVEN_MASTER_CONNECT_CANCEL_EVT"));
+            app_conn_close_4bb04a(conn_id);
+        } else {
+            MASTER_LOG(4u, fn_proc_msg, 2369u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT stale (connId=%d, state=%s), drop",
+                       conn_id, _ringLinkStateName(audio_ble_ring_link_state));
+        }
+        break;
+    }
+#else
     case EVEN_MASTER_CONNECT_CANCEL_EVT:
         if (conn_id == 0u)
             break;
@@ -1002,7 +1056,24 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         _SetRingLinkState(RING_LINK_OPEN_CANCELLED, RING_LINK_REASON(RING_LINK_REASON_EVT_CONNECT_CANCEL, "EVEN_MASTER_CONNECT_CANCEL_EVT"));
         app_conn_close_4bb04a(conn_id);
         break;
+#endif
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case EVEN_MASTER_UNPAIR_DEV_EVT: { /* 922 0x4b0b74 */
+        const uint8_t *addr = msg->even.addr;
+        uint8_t mac[6];
+        elog_hexdump_43dacc("EVEN_MASTER_UNPAIR_DEV_EVT", 16u, addr, 6u);
+        MASTER_LOG(4u, fn_proc_msg, 2378u, 0x10400000u, "EVEN_MASTER_UNPAIR_DEV_EVT addrType = %d", addr[6]);
+        (void)audio_queue_copy_bytes(mac, addr, 6u);
+        if (ble_pair_record_remove_47b59c(addr[6], addr) != 0u)
+            AppMasterSecClearAddr();
+        else
+            MASTER_LOG(1u, fn_proc_msg, 2387u, 0x04000000u,
+                       "EVEN_MASTER_UNPAIR_DEV_EVT: bond clear FAILED (NVM not confirmed) - keeping unpair context, bond may revive after reboot");
+        ble_master_unpair_forget_ring_4b3718(mac);
+        break;
+    }
+#else
     case EVEN_MASTER_UNPAIR_DEV_EVT: {
         const uint8_t *addr = msg->even.addr;
         elog_hexdump_43dacc("EVEN_MASTER_UNPAIR_DEV_EVT", 16u, addr, 6u);
@@ -1022,6 +1093,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         audio_uart_ring_unpair_publish_hand_4661a6();
         break;
     }
+#endif
 
     case EVEN_MASTER_SCAN_EVT: {
         if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)

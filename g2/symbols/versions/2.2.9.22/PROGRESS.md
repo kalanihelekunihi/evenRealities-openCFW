@@ -1503,3 +1503,12 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   storm-gated), CPARAM cells reset, _reconnStop("connected"), then the old sequence with lines 1831 (new open log with
   latency/supTimeout, compact 0x0d000000) and 1847. Old body kept under #else.
 - Bar (label ct): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:20 — R4b-7: 922 EVEN_MASTER_CONNECT_CANCEL_EVT (0xb0, 0x4b09bc) + UNPAIR_DEV (0xb1, 0x4b0b74)
+- 0xb0: intent = msg+8. Accepted when OPENING with open_conn==connId, or intent!=0 and CONNECTED on the ctx connId
+  (line 2360 level 4, intent stored, state 5 reason 10, AppConnClose); intent!=0 while a close is in flight (state 5,
+  stored intent 0) promotes the intent (2356 level 3); anything else logs "stale ... drop" (2369, also after a promote).
+- 0xb1: lines 2378/2387; the address is copied first, then the bond clear, then new 922 helper 0x4b3718
+  ble_master_unpair_forget_ring_4b3718(mac): forget hand-record MAC + commit; master arm publishes + UX BLE status 0,
+  other arm sends RPC_RingUnpairReqToMaster(mac, 1) unless the address is unset. Old bodies under #else.
+- Bar (label cu): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
