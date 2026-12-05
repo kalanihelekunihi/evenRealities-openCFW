@@ -37,6 +37,11 @@ static void *conversate_root(void)
     return *(void *const *)(const void *)((const uint8_t *)&audio_conversate_ui_state_20071368 + CONVERSATE_ROOT_OFFSET);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t menu_display_off_get_468c8a(void);
+extern void menu_display_restore_468c92(void);
+#endif
+
 uint32_t conversate_page_event_handler_5b05d0(uint32_t unused0, uint32_t unused1, uint32_t event,
                                               const uint32_t *param)
 {
@@ -48,11 +53,26 @@ uint32_t conversate_page_event_handler_5b05d0(uint32_t unused0, uint32_t unused1
     else if (event == 0x45u)
         mapped = 0x44u;
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 0x5c5a36: while the menu turned the display off, swallow click, long
+     * press and swipe/scroll keys (raw, unswapped code). */
+    if (menu_display_off_get_468c8a() != 0u &&
+        (event == 0x0au || event == 0x08u || event == 0x44u || event == 0x45u || event == 0x4au))
+        return 1u;
+#endif
+
     switch (event) {
     case 0x0au:
     case 0x44u:
     case 0x45u:
     case 0x48u:
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x5c5b38: a double click wakes the display instead. */
+        if (event == 0x48u && menu_display_off_get_468c8a() != 0u) {
+            menu_display_restore_468c92();
+            break;
+        }
+#endif
         conversate_input_event_handler_5b15e0(mapped, param);
         break;
     case 0x42u:

@@ -213,6 +213,11 @@ void *evenhub_container_find_node_by_id_4e0cce(uint32_t id)
     return evenhub_container_list_find_by_id_493fa8(g2_evenhub_manager, id);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t menu_display_off_get_468c8a(void);
+extern void menu_display_restore_468c92(void);
+#endif
+
 /* evenhub_page_event_handler: page-level input and focus events; always consumed. */
 uint32_t evenhub_page_event_handler_4e0d3a(void *obj, void *user, uint32_t code,
                                            evenhub_page_event_t *event)
@@ -278,6 +283,13 @@ uint32_t evenhub_page_event_handler_4e0d3a(void *obj, void *user, uint32_t code,
         return 1u;
     }
     if (code == PAGE_EVENT_DOUBLE_CLICK) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x4f40c8: a double click first wakes a display the menu turned off. */
+        if (menu_display_off_get_468c8a() != 0u) {
+            menu_display_restore_468c92();
+            return 1u;
+        }
+#endif
         if (g2_evenhub_manager != NULL && g2_evenhub_manager->parent != NULL) {
             EH_LOG(4u, fn_page, 0xb7u, 0x10000000u, pg_dbl, pg_dbl_s);
             uint16_t device = 0u;

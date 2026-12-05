@@ -2051,6 +2051,42 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   - the Strong rows below (Kalani).
 - Not started this session: conversate, evenhub_menu, i18n.
 
+## 22:10 (Mac clock) menu display-off unit, sites wired (bar dz: DFU_SAME, HCI 924, adv 1, display 2, faults 0; ident 238 = base; sim bin = link bin)
+The menu "display off" item (menu_page.c, g2_menu_display_off_922 RAM 0x20077390, set at line ~1687) was already
+live, but nothing called menu_display_restore_468c92. All 922-gated now:
+- translate_page_event_handler (translate.c): 0x606d06 swallows raw 0x0a/0x08/0x44/0x45/0x4a while off;
+  0x606dea double click (0x48) restores instead of dispatching; 0x606db2 foreground 0x111 (brightness) no longer dims.
+  This makes the C handler match the 922 body fully.
+- teleprompt_page_event_handler 0x5a1b56 swallow + 0x5a1c64 restore (teleprompt.c). The rest of the 922 body
+  (state==1 -> 0x5a192c before the input handler) is still todo.
+- conversate page handler 0x5c5a36 swallow + 0x5c5b3c restore (conversate_page_event_handler_5b05d0.c). Rest of 922
+  body (force-invalidate root after foreground hidden, 0x440d9a) still todo.
+- evenhub_page_event_handler 0x4f40c8 and navigation_page_event_handler 0x59de2a: double click restores first.
+- ReStartCommandDataHandler 0x444698: after "page restart success" (menu-jump path), app 4 or 7 while off logs
+  "display off: auto wake up for app %d" (L3, line 279) and restores (stock 0x44425e is the app 4/7 test).
+- NOT done: inputEventDataHandler 0x44495e. In 922 input type 3 is TOUCHBAR_LONG_PRESS "no action by design" (L3 411)
+  and the long press moved to new type 17, which first restores the display (0x444a40), then runs the long-press
+  logic with changes (gated -> send 0x11 not 0x08; terminal mode logs only; foreground -> RequestDisplayStartUp(3,0,0,0)
+  0x46a39e instead of master_display_start; new 0x468d84 call before the menu stop). Every log line moved too
+  (404/411/465/474/496/507/521/529/543/548/553/557/562/568/577). That's a whole-function port; disassembly in
+  build/ws-app-20261122/v22922/d1/ied922.dis. Next up.
+- Can't test in the sim: no menu or key input at boot.
+
+## Conversate UI 922 scope (no C yet)
+Span 0x5c71b0..0x5c7eec read in full (v22922/d1/conv922f.dis). It's a language-switch plus "interface" menu
+(transcription / AI cues switches, END SESSION) under the conversate page, same shape as translate T2. Wiring it needs:
+- UI ctx 0x20072e2c +0xac req_lang, +0xb0 s8 pending_lang, +0xb4 req_if, +0xb8 s8 pending_if; timers 0x20076630/34
+  (6600 ms, repeat 1); keys 0x20072ee8[20][9], count 0x20077340, cur 0x20004d86; nodes 0x2006f0a8 (20x32),
+  labels 0x2006f328; top cfg 0x2000064c (3 nodes) / interface 0x2000060c (2 nodes, child at 0x2000066c);
+  data 0x200e3e6c [1] ai_cue, [2] transcribe, +6 lang key[8], [14]=0.
+- New pb encoders 0x5c84e0 (lang switch req), 0x5c8620 (interface switch req(transcribe, ai_cue)), 0x5c86fa (end
+  session) and the pb RX 0x5c7eec, plus 0x5c5730, 0x5c687c and 0x4688aa (menu item report with a bool, not yet named).
+- Callers in changed functions: app_open (0x5c73c0 with payload+0x94/+0x92), prep_note_list_update (0x5c73dc),
+  display_main_page (0x5c74f8), menu_page_create (0x5c7502), list_view_refresh (0x5c7524 and is called back by
+  interface_applied), reset 0x5c7584 from ui_event_handler/deinit/network_error/0x5c706e/0x5c70f2, FSM 21 -> 27 events,
+  data reset 0xaa8 -> 0xe28, note list 2728 -> 3624.
+Plan: C1 data + pb encoders + RX; C2 the span; C3 callers + FSM; bar after each, no tag until C3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

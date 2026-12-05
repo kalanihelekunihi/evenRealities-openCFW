@@ -104,6 +104,12 @@ static const char rs_default[] = "jump to the default page"; /* ROM 0x76ad58 */
 static const char rs_default_s[] = "[display_thread]jump to the default page"; /* ROM 0x73dd44 */
 static const char rs_ok[] = "page restart success"; /* ROM 0x776964 */
 static const char rs_ok_s[] = "[display_thread]page restart success"; /* ROM 0x7491dc */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char rs_wake[] = "display off: auto wake up for app %d"; /* 2.2.9.22 ROM 0x76fa90 */
+static const char rs_wake_s[] = "[display_thread]display off: auto wake up for app %d"; /* 2.2.9.22 ROM 0x7406e4 */
+extern uint8_t menu_display_off_get_468c8a(void);
+extern void menu_display_restore_468c92(void);
+#endif
 static const char rs_received[] = "received ReStartAppID = %d ReStartAppLayer = %d"; /* ROM 0x733044 */
 static const char rs_received_s[] = "[display_thread]received ReStartAppID = %d ReStartAppLayer = %d"; /* ROM 0x70ab64 */
 
@@ -245,6 +251,14 @@ uint32_t ReStartCommandDataHandler_44264e(uint32_t app_id, const void *data, uin
             if ((uint8_t)audio_uart_display_audio_stop(page_state(), 1u, app_id, 0u) == 1u) {
                 log0(4u, restart_fn, 0x100u, rs_ok, rs_ok_s);
                 audio_uart_display_background = app_id;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+                /* 0x444698: re-opening app 4 or 7 wakes a display the menu
+                 * turned off. */
+                if (menu_display_off_get_468c8a() != 0u && (app_id == 4u || app_id == 7u)) {
+                    log1(3u, restart_fn, 279u, rs_wake, rs_wake_s, app_id);
+                    menu_display_restore_468c92();
+                }
+#endif
                 return 1u;
             }
         } else if (layer == LAYER_FOREGROUND) {

@@ -83,6 +83,8 @@ extern void translate_ui_0059d9d4(void);                                     /* 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern void menu_clear_custom_463388(uint32_t owner_sid);
 extern void translate_ui_menu_reset_607c2c(void);
+extern uint8_t menu_display_off_get_468c8a(void); /* 2.2.9.22 */
+extern void menu_display_restore_468c92(void);   /* 2.2.9.22 */
 #endif
 extern void translate_ui_0059da94(uint32_t event, const void *param);        /* translate_input_event_handler */
 extern uint8_t translate_ui_0059db5c(void);                                  /* UI state getter */
@@ -337,6 +339,8 @@ int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
 uint32_t translate_page_event_handler_59efe0(uint32_t unused0, uint32_t unused1,
                                              uint32_t event, const uint32_t *param)
 {
+    uint32_t raw = event;
+
     (void)unused0;
     (void)unused1;
     if (event == 0x44u)
@@ -344,11 +348,28 @@ uint32_t translate_page_event_handler_59efe0(uint32_t unused0, uint32_t unused1,
     else if (event == 0x45u)
         event = 0x44u;
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 0x606d06: while the menu turned the display off, swallow click,
+     * long press and swipe/scroll keys (tested on the raw, unswapped code). */
+    if (menu_display_off_get_468c8a() != 0u &&
+        (raw == 0x0au || raw == 0x08u || raw == 0x44u || raw == 0x45u || raw == 0x4au))
+        return 1u;
+#else
+    (void)raw;
+#endif
+
     switch (event) {
     case 0x0au:
     case 0x44u:
     case 0x45u:
     case 0x48u:
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x606de6: a double click wakes the display instead. */
+        if (event == 0x48u && menu_display_off_get_468c8a() != 0u) {
+            menu_display_restore_468c92();
+            break;
+        }
+#endif
         translate_ui_0059da94(event, param);
         break;
     case 0x42u:
@@ -357,7 +378,11 @@ uint32_t translate_page_event_handler_59efe0(uint32_t unused0, uint32_t unused1,
             if (param != NULL)
                 foreground = *param;
             LOGN(3u, fn_page, G2_FW_SINCE(2, 2, 9, 22, 0xf1u, 0xe4u), msg_foreground, 0xc400000u, short_foreground, foreground);
-            if (g2_translate_root_object != NULL && foreground != 0u && foreground != 0x21u)
+            if (g2_translate_root_object != NULL && foreground != 0u && foreground != 0x21u
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+                && foreground != 0x111u /* 0x606db2: brightness app keeps full opacity */
+#endif
+                )
                 audio_uart_display_audio_reset_441488(g2_translate_root_object,
                                                       0x7fu, 0u);
         }

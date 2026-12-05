@@ -178,6 +178,11 @@ uint8_t navigation_foreground_layer_active_585cc2(void)
  * 50% while another app (other than the system alert 0x21) is in front and
  * restores it on leave; input / IMU events go to the navigation UI unless the
  * device role is 2. Always returns 1. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t menu_display_off_get_468c8a(void);
+extern void menu_display_restore_468c92(void);
+#endif
+
 uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager, uint32_t event, const uint32_t *data)
 {
     (void)unused;
@@ -220,6 +225,13 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_INPUT_48) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x59de2a: a double click first wakes a display the menu turned off. */
+        if (menu_display_off_get_468c8a() != 0u) {
+            menu_display_restore_468c92();
+            return 1u;
+        }
+#endif
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_IMU_REFLASH) {

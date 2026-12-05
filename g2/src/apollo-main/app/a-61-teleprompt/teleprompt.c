@@ -323,6 +323,11 @@ int32_t teleprompt_data_recv_handler_589d74(const uint8_t *msg)
 
 /* Page input / foreground callback; scroll directions are swapped before
  * they reach the UI. Always returns 1 (handled). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t menu_display_off_get_468c8a(void);
+extern void menu_display_restore_468c92(void);
+#endif
+
 uint32_t teleprompt_page_event_handler_589eb6(void *ctx, uint32_t arg, uint32_t code,
                                               const uint32_t *event)
 {
@@ -337,12 +342,27 @@ uint32_t teleprompt_page_event_handler_589eb6(void *ctx, uint32_t arg, uint32_t 
     else if (code == TP_INPUT_SCROLL_DOWN)
         mapped = TP_INPUT_SCROLL_UP;
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 0x5a1b56: while the menu turned the display off, swallow click, long
+     * press and swipe/scroll keys (raw, unswapped code). */
+    if (menu_display_off_get_468c8a() != 0u &&
+        (code == 0x0au || code == 0x08u || code == 0x44u || code == 0x45u || code == 0x4au))
+        return 1u;
+#endif
+
     switch (code) {
     case TP_INPUT_CLICK:
     case TP_INPUT_SCROLL_UP:
     case TP_INPUT_SCROLL_DOWN:
     case TP_INPUT_CLOSE:
     case TP_INPUT_SCROLL_STOP:
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x5a1c60: a double click wakes the display instead. */
+        if (code == 0x48u && menu_display_off_get_468c8a() != 0u) {
+            menu_display_restore_468c92();
+            break;
+        }
+#endif
         teleprompt_ui_input_handler_555178(mapped, (const uint8_t *)event);
         break;
 
