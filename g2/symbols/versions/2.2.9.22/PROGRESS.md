@@ -1874,6 +1874,15 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   gesture + 0x4adc86 gatt_stall + 0x4ade00 hook, _bleRingReceiveData, AppDiscProcAttMsg, then translate/conversate/
   evenhub/i18n.
 
+### 20:33 — status: _bleSlaveProcMsg 922 complete; next stage = peer ids 8/9 + 0xc7 (nothing in tree yet)
+- Every 922 _bleSlaveProcMsg case (dispatch 0x472088..0x473d00, tail 0x473d00 emit unchanged) and the 0x471f5e wrapper
+  are ported (E1c-1..4). The ENC grace / ADV kick-confirm units are wired end to end except the 0xbe timer init and the
+  0xbc posters, which belong to APP_SlaveHanderInit / gesture / box / wear stages.
+- Next (peer-id stage): APP_MasterCleanupRingUnpair 922 0x4b3780 (660 B vs 612 B; C display_ring_unpair_cleanup.c;
+  20 hunks in v22922/tp/central/APP_MasterCleanupRingUnpair.ndiff), _masterProcMsg 0xc7 (0x4b0c4c, mismatch log 2404),
+  APP_MasterOnPeerRingUnpairReq 0x4b1c7c (UX id 9), APP_MasterSwitchOnOldLegDisc 0x4b3108 + _switchHandoffTimeoutEvt
+  0x4b3020 (UX id 8), 0x20077301 writers, RPC senders in 0x47dfe4. Land them together so 0xc7 has its poster.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
