@@ -14,8 +14,8 @@
  * switch. The context grows to 0x2c (source key +1, target key +0xa, "src>dst" label +0x13, use_audio
  * +0x28), the open payload is the 0x398-byte ctrl message (language list @0x14, keys @0x384/@0x38e),
  * close reports the payload error code, and event 7 (lang switch response, 0x60931c) posts UI event
- * 10 (applied) or 11 (failed). Not yet ported: translate_ui_lang_list_load, called by
- * app_open after the log; it belongs with the translate UI rewrite. */
+ * 10 (applied) or 11 (failed). app_open loads the language menu (translate_ui_lang_list_load) after
+ * the pair log. */
 #include <stdint.h>
 #include <stddef.h>
 
@@ -103,6 +103,9 @@ extern const char *g2_translate_event_names[TRANSLATE_EVENT_COUNT]; /* RAM 0x200
 extern uint8_t translate_ui_0059db5c(void);              /* UI state */
 extern const char *translate_ui_0059db66(uint8_t state); /* UI state name */
 extern void translate_ui_0059d9d4(void);                 /* force UI closed */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void translate_ui_lang_list_load_607ac6(const uint8_t *open); /* translate_ui.c */
+#endif
 extern void translate_ui_0059e6d0(const void *result);   /* show result */
 extern uint32_t translate_request_display_59ec28(uint8_t event, uint32_t value); /* post UI event to app 5 */
 extern void translate_buffers_reset_59e9e2(void);
@@ -257,13 +260,13 @@ int32_t translate_action_app_open_596c98(g2_translate_context_t *ctx, const void
     g2_translate_session.active = 1u;
     translate_buffers_reset_59e9e2();
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    /* 0x609034..0x6090b6: source/target keys, "src>dst" label, then the language list (translate_ui_lang_list_load,
-     * not yet ported, see the header). */
+    /* 0x609034..0x6090bc: source/target keys, "src>dst" label, then the language list. */
     translate_key_copy_608d48(ctx->src_key, LANGUAGE_KEY_SIZE, open->src_key, open->src_key_len);
     translate_key_copy_608d48(ctx->dst_key, LANGUAGE_KEY_SIZE, open->dst_key, open->dst_key_len);
     translate_label_update_608d18();
     FSM_LOG(4u, open_fn, 193u, 0x10c00000u, pair_log_922, pair_log_922_short, ctx->label, ctx->src_key,
             ctx->dst_key);
+    translate_ui_lang_list_load_607ac6((const uint8_t *)open); /* 0x6090bc */
 #else
     audio_uart_buffer_zero(ctx->language_pair, LANGUAGE_PAIR_SIZE, 0u);
     (void)audio_queue_copy_bytes(ctx->language_pair, open->language_pair, open->language_pair_len);

@@ -147,6 +147,17 @@ const char *g2_translate_ui_state_names[4] = {
 /* RAM 0x200041d8 (.data): UI event names, TRANSLATE_UI_EVENT_NUM (10) plus
  * the _NUM entry; ROM 0x77d054 0x767070 0x767090 0x7670b0 0x7670d0 0x773c30
  * 0x773c4c 0x7670f0 0x773c68 0x767110 0x77d06c. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 RAM 0x20004974 (.data init image): 12 events. */
+const char *g2_translate_ui_event_names[13] = {
+    "TRANSLATE_UI_EVENT_NONE", "TRANSLATE_UI_EVENT_MODE_CHANGE",
+    "TRANSLATE_UI_EVENT_TEXT_UPDATE", "TRANSLATE_UI_EVENT_MENU_START",
+    "TRANSLATE_UI_EVENT_APP_START", "TRANSLATE_UI_EVENT_PAUSE", "TRANSLATE_UI_EVENT_RESUME",
+    "TRANSLATE_UI_EVENT_MENU_EXIT", "TRANSLATE_UI_EVENT_APP_EXIT",
+    "TRANSLATE_UI_EVENT_GIF_COMPLETE", "TRANSLATE_UI_EVENT_LANG_APPLIED",
+    "TRANSLATE_UI_EVENT_LANG_FAILED", "TRANSLATE_UI_EVENT_NUM",
+};
+#else
 const char *g2_translate_ui_event_names[11] = {
     "TRANSLATE_UI_EVENT_NONE", "TRANSLATE_UI_EVENT_MODE_CHANGE",
     "TRANSLATE_UI_EVENT_TEXT_UPDATE", "TRANSLATE_UI_EVENT_MENU_START",
@@ -154,6 +165,7 @@ const char *g2_translate_ui_event_names[11] = {
     "TRANSLATE_UI_EVENT_MENU_EXIT", "TRANSLATE_UI_EVENT_APP_EXIT",
     "TRANSLATE_UI_EVENT_GIF_COMPLETE", "TRANSLATE_UI_EVENT_NUM",
 };
+#endif
 
 /* ---- pb_service_translate.c --------------------------------------------- */
 

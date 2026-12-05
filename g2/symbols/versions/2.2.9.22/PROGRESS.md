@@ -2013,6 +2013,30 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   - Largest changed-todo: navigation_ui_reflash_page_handler, loggerSetting_common_data_handler, evenhub_data_parser, APP_BleServerDiscCback, _SyncScheduleManagerThreadHandler, dashboard_async_update_data, evenhub_ui_*.
   - Largest added: evenhub_menu 0x4F2B78 (3996 B), conversate UI 0x5C71B0 (3388 B), evenhub_data_parser 0x4EC2E0 (2910 B), 0x51EC16 (2370 B), 0x59F744 (2294 B).
 
+### 21:54 — translate UI T2: language-switch menu, wired (build dy)
+- Correction: the "21:45" entry above was written at about 21:39 Mac time.
+- translate_ui.c (2.2.9.22 gated):
+  - UI FSM 12 events (table ROM 0x6e4e54: [1][8] exit_reminder_60874c, [1][10] lang_applied_608530, [1][11] lang_failed_6086d0), so translate_fsm's events 10/11 now reach real actions.
+  - Language-switch menu functions:
+    - list load 0x607ac6 and helpers 0x607a40/0x607a90 (nodes/labels/keys, count capped at 40, cur from the session src key, line 392);
+    - menu_cb 0x607d24, which needs master and a req before LangSwitchReq + line 476;
+    - one-shot 6600 ms timer 0x607ce8/0x607cba/0x607cd0;
+    - converge 0x607c46 (line 409);
+    - reset 0x607c2c;
+    - publish 0x6084a8 (ID_TRANSLATE_FROM node, set_custom(cfg,1,5,0), select cur, deadline cb 0x607cb2);
+    - lang_applied (759/766/800: report done/value, src key, label update, lang label text, select);
+    - lang_failed (810);
+    - exit_reminder 922 (arg 3/2/4/else).
+  - display_main calls reset first and publish last. The loading page calls set_custom(NULL,0,5,0).
+- Data: .data cells cfg node 0x20004944 (children = nodes), cur 0x20004d97 = -1 and pending 0x20004d98 = -1, from the stock 922 init image. Option ROM 0x7b8f08 = {"ID_GENERAL_SWITCH_FAILED", NULL}. Event names table: 12 + NUM.
+- menu_page.c: menu_set_deadline_cb_468a48 (stores aux2 0x200769f4, which check_deadlines already calls).
+- pb_service_translate.c: APP_PbTranslateTxEncodeLangSwitchReq 0x5e6868 (cmd 0xa4, tag 9, bytes(8), lines 191/208, hex dump, master notify). ModeSwitch lines are 227/240 (0x5e6994 is the same body).
+- translate_fsm app_open calls lang_list_load (0x6090bc). translate.c display exit calls menu_clear_custom(5) then reset before ui_deinit (0x60708c/0x607092).
+- Checked against stock disassembly: LVGL timer calls (0x469ca2 create, 0x469de8 lv_timer_set_repeat_count by its assert string, 0x469d2a delete); 0x4a6e6e lv_label_set_text; 0x44deac strncpy; on_select ABI (arg = node +20).
+- Bar dy: 2723/2723, 19 unresolved ok; ident = 238 baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0; cur-sim bin == link bin.
+- Can't be tested in the sim: the whole language-switch flow needs a phone ctrl message and menu input.
+- Still open in translate.c: the page handler's menu display-off checks (0x606d06 menu_display_off_get / 0x606df2 menu_display_restore, plus the 0x44/0x45 key swap at 0x606cf8). The same pattern exists in the evenhub, navigation and conversate handlers and in inputEventDataHandler, so port it as one cross-page unit.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

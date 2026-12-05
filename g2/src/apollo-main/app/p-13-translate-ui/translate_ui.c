@@ -16,6 +16,44 @@
 #include "g2_fw_version.h"
 /* 2.2.9.22 translate_ui.c line numbers (log line moves, checked by ndiff against 0x60729a..0x608c12). */
 #define TUI_L(l922, lold) G2_FW_SINCE(2, 2, 9, 22, l922, lold)
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 language-switch menu (translate_ui.c 0x607a40..0x607e0e, 0x6084a8..0x6087fe). */
+#define TRANSLATE_MENU_OWNER 5u   /* owner_sid passed to menu_set_custom / menu_clear_custom */
+#define TRANSLATE_LANG_MAX 40u
+#define TRANSLATE_LANG_KEY 9u     /* 8 + NUL */
+#define TRANSLATE_LANG_LABEL 32u
+typedef struct {                   /* g2_menu_node_922_t layout (menu_page.c) */
+    const void *icon;              /* +0 */
+    const char *name;              /* +4 */
+    void *children;                /* +8 */
+    uint8_t child_count;           /* +12 */
+    uint8_t pad13[3];
+    uint32_t cb;                   /* +16 select callback (thumb address) */
+    uint32_t arg;                  /* +20 */
+    const void *options;           /* +24 */
+    uint8_t option_count;          /* +28 */
+    uint8_t pad29[3];
+} translate_menu_node_t;
+_Static_assert(sizeof(translate_menu_node_t) == 32u, "menu node 32 bytes");
+extern void menu_set_custom_46319e(const void *nodes, uint8_t count, uint32_t owner_sid, uint8_t hide);
+extern void menu_submenu_set_selected_4688ba(const void *node, int8_t value);
+extern uint32_t menu_cb_begin_loading_4685ce(void);
+extern void menu_item_report_done_46888c(uint32_t req);
+extern void menu_item_report_value_46889a(uint32_t req, uint8_t value);
+extern void menu_mode_set1_462d52(void);
+extern void menu_set_deadline_cb_468a48(void (*cb)(uint32_t));
+extern void *lv_timer_create(void (*cb)(void *), uint32_t period, void *user);
+extern void lv_timer_set_repeat_count(void *timer, int32_t count);
+extern void lv_timer_delete(void *timer);
+extern _Bool lv_obj_is_valid(const void *obj);
+extern int strncmp(const char *, const char *, unsigned int);
+extern char *strncpy(char *, const char *, unsigned int);
+extern uint32_t strlen(const char *);
+extern void *audio_queue_copy_bytes(void *, const void *, uint32_t); /* memcpy 0x439be4 */
+extern uint32_t APP_PbTranslateTxEncodeLangSwitchReq(const char *key, uint32_t len); /* 0x5e6868 */
+extern void translate_label_update_608d18(void);
+extern uint8_t g2_translate_session[];  /* RAM 0x20117144: +1 src key[9], +0x13 "src>dst" label */
+#endif
 
 /* --- logging (0x43d0ce / 0x43d574 / 0x43ce9e) ------------------------- */
 extern uint32_t audio_log_flags(void);
@@ -97,7 +135,7 @@ extern void *aeabi_memset_43c0e4(void *dst, uint32_t len, int32_t value);
 #define LV_PCT_100 0x20000064
 #define TRANSLATE_APP_ID 5u
 #define TRANSLATE_UI_STATE_NUM 3u
-#define TRANSLATE_UI_EVENT_NUM 10u
+#define TRANSLATE_UI_EVENT_NUM G2_FW_SINCE(2, 2, 9, 22, 12u, 10u) /* 2.2.9.22: + LANG_APPLIED, LANG_FAILED */
 
 typedef struct {
     void *main_page;      /* +0x00 */
@@ -462,6 +500,13 @@ int32_t translate_ui_action_display_main_page_59de88(uint8_t state, uint32_t arg
 int32_t translate_ui_action_text_update_59dfa0(uint8_t state, uint32_t arg);
 int32_t translate_ui_action_exit_prompt_59e11c(uint8_t state, uint32_t arg);
 int32_t translate_ui_action_exit_reminder_59e176(uint8_t state, uint32_t arg);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+int32_t translate_ui_action_exit_reminder_60874c(uint8_t state, uint32_t arg);
+int32_t translate_ui_action_lang_applied_608530(uint8_t state, uint32_t arg);
+int32_t translate_ui_action_lang_failed_6086d0(uint8_t state, uint32_t arg);
+void translate_ui_menu_reset_607c2c(void);
+static void translate_ui_menu_publish_6084a8(void);
+#endif
 int32_t translate_ui_action_mode_change_59e270(uint8_t state, uint32_t arg);
 int32_t translate_ui_action_display_loading_page_59e3c4(uint8_t state, uint32_t arg);
 int32_t translate_ui_action_pause_59e498(uint8_t state, uint32_t arg);
@@ -482,8 +527,16 @@ static const translate_ui_transition_t translate_ui_fsm_table[TRANSLATE_UI_STATE
         [5] = {1u, translate_ui_action_pause_59e498},
         [6] = {1u, translate_ui_action_resume_59e55c},
         [7] = {2u, translate_ui_action_exit_prompt_59e11c},
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* ROM 0x6e4e54 (3 x 12) */
+        [8] = {2u, translate_ui_action_exit_reminder_60874c},
+        [9] = {1u, translate_ui_action_gif_complete_59de2a},
+        [10] = {1u, translate_ui_action_lang_applied_608530},
+        [11] = {1u, translate_ui_action_lang_failed_6086d0},
+#else
         [8] = {2u, translate_ui_action_exit_reminder_59e176},
         [9] = {1u, translate_ui_action_gif_complete_59de2a},
+#endif
     },
 };
 
@@ -543,11 +596,17 @@ int32_t translate_ui_action_display_main_page_59de88(uint8_t state, uint32_t arg
 
     (void)state;
     (void)arg;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    translate_ui_menu_reset_607c2c();
+#endif
     audio_uart_page_44d878(g2_translate_root_page);
     translate_ui_main_page_create_59d850(g2_translate_root_page);
     translate_ui_create_dst_container_59d6b6(ctx->main_page);
     translate_ui_create_src_container_59d50c(ctx->main_page);
     translate_ui_create_gif_lang_pair_container_59d400(ctx->main_page);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    translate_ui_menu_publish_6084a8();
+#endif
     TUI_LOG(4u, TUI_L(0x27cu, 0x1c2u), 0x10000000u, fn_show_main, m_show_main, s_show_main);
     return 0;
 }
@@ -721,6 +780,9 @@ int32_t translate_ui_action_display_loading_page_59e3c4(uint8_t state, uint32_t 
             g2_translate_root_page, translate_ui_text(id_ble_disconnect), TRANSLATE_APP_ID, 0u, 5000u);
         return -1;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    menu_set_custom_46319e(NULL, 0u, TRANSLATE_MENU_OWNER, 0u);
+#endif
     TUI_LOG(3u, TUI_L(0x3aau, 0x27eu), 0x0c000000u, fn_loading, m_notify, s_notify);
     (void)APP_PbTranslateTxEncodeNotify(notify);
     return 0;
@@ -771,3 +833,253 @@ int32_t translate_ui_action_resume_59e55c(uint8_t state, uint32_t arg)
         audio_uart_page_delete_event_filter_44d7b8(icon);
     return 0;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22 language-switch menu ------------------------------------- */
+translate_menu_node_t g2_translate_lang_nodes[TRANSLATE_LANG_MAX];          /* RAM 0x2006b304 (0x500) */
+char g2_translate_lang_labels[TRANSLATE_LANG_MAX][TRANSLATE_LANG_LABEL];    /* RAM 0x2006b804 */
+char g2_translate_lang_keys[TRANSLATE_LANG_MAX][TRANSLATE_LANG_KEY];        /* RAM 0x2007104c */
+uint8_t g2_translate_lang_count;                                            /* RAM 0x200773fc */
+/* RAM 0x20004944 (.data): top node "ID_TRANSLATE_FROM" whose children are the language nodes. */
+translate_menu_node_t g2_translate_lang_menu = { .children = g2_translate_lang_nodes };
+int8_t g2_translate_lang_cur = -1;                                          /* RAM 0x20004d97 (.data 0xff) */
+int8_t g2_translate_lang_pending = -1;                                      /* RAM 0x20004d98 (.data 0xff) */
+uint32_t g2_translate_lang_req;                                             /* RAM 0x20076e54 */
+void *g2_translate_lang_timer;                                              /* RAM 0x20076e58 */
+
+typedef struct { const char *name; const void *icon; } translate_menu_option_t;
+static const char id_switch_failed[] = "ID_GENERAL_SWITCH_FAILED";
+static const translate_menu_option_t translate_lang_option = { id_switch_failed, NULL }; /* ROM 0x7b8f08 */
+static const char id_translate_from[] = "ID_TRANSLATE_FROM";
+static const char id_network_error[] = "ID_EVEN_AI_NETWORK_ERROR";
+static const char id_something_wrong[] = "ID_TRANSLATE_SOMETHING_WRONG_CLOSE";
+
+static const char fn_list_load[] = "translate_ui_lang_list_load";
+static const char m_list_load[] = "translate lang list loaded: count=%d, cur_index=%d";
+static const char s_list_load[] = "[translate.ui]translate lang list loaded: count=%d, cur_index=%d";
+static const char fn_converge[] = "translate_menu_timeout_converge";
+static const char m_converge[] = "translate lang switch timeout, req=%u";
+static const char s_converge[] = "[translate.ui]translate lang switch timeout, req=%u";
+static const char fn_menu_cb[] = "translate_menu_cb";
+static const char m_menu_cb[] = "translate request lang switch: index=%d key=%s";
+static const char s_menu_cb[] = "[translate.ui]translate request lang switch: index=%d key=%s";
+static const char fn_applied[] = "translate_ui_action_lang_applied";
+static const char m_applied_none[] = "lang switch success arrived but no pending request, ignore";
+static const char s_applied_none[] = "[translate.ui]lang switch success arrived but no pending request, ignore";
+static const char m_applied_bad[] = "lang applied with invalid pending index=%d";
+static const char s_applied_bad[] = "[translate.ui]lang applied with invalid pending index=%d";
+static const char m_applied[] = "translate lang applied: index=%d, pair=%s";
+static const char s_applied[] = "[translate.ui]translate lang applied: index=%d, pair=%s";
+static const char fn_failed[] = "translate_ui_action_lang_failed";
+static const char m_failed_none[] = "lang switch failure arrived but no pending request, ignore";
+static const char s_failed_none[] = "[translate.ui]lang switch failure arrived but no pending request, ignore";
+
+/* 0x607a40: index of a language key in the loaded list, -1 if absent. */
+static int8_t translate_lang_find_607a40(const char *key)
+{
+    if (key == NULL || key[0] == '\0')
+        return -1;
+    for (uint8_t i = 0u; i < g2_translate_lang_count; i++)
+        if (strncmp(g2_translate_lang_keys[i], key, 8u) == 0)
+            return (int8_t)i;
+    return -1;
+}
+
+/* 0x607a90: copy at most cap-1 bytes without splitting a UTF-8 sequence, NUL-terminated. */
+static void translate_utf8_copy_607a90(char *dst, uint32_t cap, const uint8_t *src, uint32_t len)
+{
+    uint32_t n = len < cap - 1u ? len : cap - 1u;
+    while (n != 0u && (src[n] & 0xc0u) == 0x80u)
+        n--;
+    (void)audio_queue_copy_bytes(dst, src, n);
+    dst[n] = '\0';
+}
+
+static void translate_menu_cb_607d24(int32_t index, void *slot);
+
+/* 0x607ac6: called by the FSM app_open with the 0x398-byte ctrl message. Items are 0x2c bytes at +0x14:
+ * {u16 key_len, key[8], u16 label_len, label[32]}; the count is at +0x12 (capped at 40). */
+void translate_ui_lang_list_load_607ac6(const uint8_t *open)
+{
+    if (open == NULL)
+        return;
+    uint16_t count = *(const uint16_t *)(const void *)(open + 0x12);
+    g2_translate_lang_count = count < TRANSLATE_LANG_MAX ? (uint8_t)count : (uint8_t)TRANSLATE_LANG_MAX;
+    aeabi_memset_43c0e4(g2_translate_lang_nodes, sizeof g2_translate_lang_nodes, 0);
+    for (uint8_t i = 0u; i < g2_translate_lang_count; i++) {
+        const uint8_t *item = open + 0x14u + (uint32_t)i * 0x2cu;
+        translate_utf8_copy_607a90(g2_translate_lang_labels[i], TRANSLATE_LANG_LABEL, item + 12,
+                                   *(const uint16_t *)(const void *)(item + 10));
+        aeabi_memset_43c0e4(g2_translate_lang_keys[i], TRANSLATE_LANG_KEY, 0);
+        uint16_t key_len = *(const uint16_t *)(const void *)item;
+        (void)audio_queue_copy_bytes(g2_translate_lang_keys[i], item + 2, key_len >= 8u ? 8u : key_len);
+        translate_menu_node_t *node = &g2_translate_lang_nodes[i];
+        node->name = g2_translate_lang_labels[i];
+        node->cb = (uint32_t)(uintptr_t)translate_menu_cb_607d24;
+        node->arg = i;
+        node->options = &translate_lang_option;
+        node->option_count = 1u;
+    }
+    g2_translate_lang_menu.child_count = g2_translate_lang_count;
+    g2_translate_lang_cur = translate_lang_find_607a40((const char *)g2_translate_session + 1);
+    TUI_LOG(3u, 392u, 0x0c800000u, fn_list_load, m_list_load, s_list_load, (uint32_t)g2_translate_lang_count,
+            (int32_t)g2_translate_lang_cur);
+}
+
+/* 0x607cd0 */
+static void translate_lang_timer_stop_607cd0(void)
+{
+    if (g2_translate_lang_timer != NULL) {
+        lv_timer_delete(g2_translate_lang_timer);
+        g2_translate_lang_timer = NULL;
+    }
+}
+
+/* 0x607c2c: forget any request (display_main and the display exit). */
+void translate_ui_menu_reset_607c2c(void)
+{
+    g2_translate_lang_req = 0u;
+    g2_translate_lang_pending = -1;
+    translate_lang_timer_stop_607cd0();
+}
+
+/* 0x607c46 */
+static void translate_menu_timeout_converge_607c46(uint32_t req)
+{
+    if (req == 0u || req != g2_translate_lang_req)
+        return;
+    TUI_LOG(2u, 409u, 0x08400000u, fn_converge, m_converge, s_converge, req);
+    g2_translate_lang_req = 0u;
+    g2_translate_lang_pending = -1;
+    translate_lang_timer_stop_607cd0();
+}
+
+/* 0x607cb2: menu deadline callback. */
+static void translate_menu_deadline_607cb2(uint32_t req) { translate_menu_timeout_converge_607c46(req); }
+
+/* 0x607cba: one-shot timer callback (the timer deletes itself). */
+static void translate_lang_timer_cb_607cba(void *timer)
+{
+    (void)timer;
+    g2_translate_lang_timer = NULL;
+    translate_menu_timeout_converge_607c46(g2_translate_lang_req);
+}
+
+/* 0x607ce8 */
+static void translate_lang_timer_start_607ce8(void)
+{
+    translate_lang_timer_stop_607cd0();
+    g2_translate_lang_timer = lv_timer_create(translate_lang_timer_cb_607cba, 6600u, NULL);
+    if (g2_translate_lang_timer != NULL)
+        lv_timer_set_repeat_count(g2_translate_lang_timer, 1);
+}
+
+/* 0x607d24: a language row was selected. */
+/* menu on_select(arg = node +20, slot) */
+static void translate_menu_cb_607d24(int32_t index, void *slot)
+{
+    (void)slot;
+    uint8_t master = display_driver_uled_mode_45a568() == 1u ? 1u : 0u;
+    if (index < 0 || index >= (int32_t)g2_translate_lang_count || index == g2_translate_lang_cur) {
+        menu_mode_set1_462d52();
+        return;
+    }
+    g2_translate_lang_req = menu_cb_begin_loading_4685ce();
+    g2_translate_lang_pending = g2_translate_lang_req != 0u ? (int8_t)index : -1;
+    if (g2_translate_lang_req != 0u)
+        translate_lang_timer_start_607ce8();
+    if (master != 0u && g2_translate_lang_req != 0u) {
+        const char *key = g2_translate_lang_keys[index];
+        (void)APP_PbTranslateTxEncodeLangSwitchReq(key, strlen(key));
+        TUI_LOG(3u, 476u, 0x0c800000u, fn_menu_cb, m_menu_cb, s_menu_cb, index, key);
+    }
+}
+
+/* 0x6084a8: publish the language menu (or an empty custom menu when there is no list). */
+static void translate_ui_menu_publish_6084a8(void)
+{
+    if (g2_translate_lang_count == 0u) {
+        menu_set_custom_46319e(NULL, 0u, TRANSLATE_MENU_OWNER, 0u);
+        return;
+    }
+    g2_translate_lang_menu.name = translate_ui_text(id_translate_from);
+    menu_set_custom_46319e(&g2_translate_lang_menu, 1u, TRANSLATE_MENU_OWNER, 0u);
+    if (g2_translate_lang_cur >= 0)
+        menu_submenu_set_selected_4688ba(&g2_translate_lang_menu, g2_translate_lang_cur);
+    menu_set_deadline_cb_468a48(translate_menu_deadline_607cb2);
+}
+
+/* 0x608530 (event 10) */
+int32_t translate_ui_action_lang_applied_608530(uint8_t state, uint32_t arg)
+{
+    (void)state;
+    (void)arg;
+    if (g2_translate_lang_req == 0u) {
+        TUI_LOG(2u, 759u, 0x08000000u, fn_applied, m_applied_none, s_applied_none);
+        return -1;
+    }
+    uint32_t req = g2_translate_lang_req;
+    int8_t index = g2_translate_lang_pending;
+    if (index < 0 || index >= (int32_t)g2_translate_lang_count) {
+        TUI_LOG(2u, 766u, 0x08400000u, fn_applied, m_applied_bad, s_applied_bad, (int32_t)index);
+        if (display_driver_uled_mode_45a568() == 1u)
+            menu_item_report_value_46889a(req, 0u);
+        g2_translate_lang_req = 0u;
+        g2_translate_lang_pending = -1;
+        translate_lang_timer_stop_607cd0();
+        return -1;
+    }
+    if (display_driver_uled_mode_45a568() == 1u)
+        menu_item_report_done_46888c(req);
+    g2_translate_lang_cur = index;
+    (void)strncpy((char *)g2_translate_session + 1, g2_translate_lang_keys[index], 8u);
+    g2_translate_session[9] = 0u;
+    translate_label_update_608d18();
+    if (lv_obj_is_valid(g2_translate_ui_ctx.lang_label))
+        (void)audio_uart_page_49942e(g2_translate_ui_ctx.lang_label, (const char *)g2_translate_session + 0x13);
+    menu_submenu_set_selected_4688ba(&g2_translate_lang_menu, index);
+    g2_translate_lang_req = 0u;
+    g2_translate_lang_pending = -1;
+    translate_lang_timer_stop_607cd0();
+    TUI_LOG(3u, 800u, 0x0c800000u, fn_applied, m_applied, s_applied, (int32_t)index,
+            (const char *)g2_translate_session + 0x13);
+    return 0;
+}
+
+/* 0x6086d0 (event 11) */
+int32_t translate_ui_action_lang_failed_6086d0(uint8_t state, uint32_t arg)
+{
+    (void)state;
+    (void)arg;
+    if (g2_translate_lang_req == 0u) {
+        TUI_LOG(2u, 810u, 0x08000000u, fn_failed, m_failed_none, s_failed_none);
+        return -1;
+    }
+    if (display_driver_uled_mode_45a568() == 1u)
+        menu_item_report_value_46889a(g2_translate_lang_req, 0u);
+    g2_translate_lang_req = 0u;
+    g2_translate_lang_pending = -1;
+    translate_lang_timer_stop_607cd0();
+    return 0;
+}
+
+/* 0x60874c (event 8, to state 2): arg 3 unsupported language (5 s), 2 network error, 4 something went
+ * wrong, otherwise "translation saved"; the last three set the animated flag. */
+int32_t translate_ui_action_exit_reminder_60874c(uint8_t state, uint32_t arg)
+{
+    (void)state;
+    if (arg == 3u)
+        (void)audio_conversate_ui_message_send_58bfb2(
+            g2_translate_root_page, translate_ui_text(id_unsupported), TRANSLATE_APP_ID, 0u, 5000u);
+    else if (arg == 2u)
+        (void)audio_conversate_ui_message_send_58bfb2(
+            g2_translate_root_page, translate_ui_text(id_network_error), TRANSLATE_APP_ID, 1u, 0u);
+    else if (arg == 4u)
+        (void)audio_conversate_ui_message_send_58bfb2(
+            g2_translate_root_page, translate_ui_text(id_something_wrong), TRANSLATE_APP_ID, 1u, 0u);
+    else
+        (void)audio_conversate_ui_message_send_58bfb2(
+            g2_translate_root_page, translate_ui_text(id_end_saved), TRANSLATE_APP_ID, 1u, 0u);
+    return 0;
+}
+#endif

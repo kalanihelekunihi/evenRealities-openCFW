@@ -10,6 +10,7 @@
  * without storing it. RX rejects a repeated magic within 3000 ms (status 13). */
 #include <stdint.h>
 #include <stddef.h>
+#include "g2_fw_version.h"
 
 /* nanopb pb_istream_t (16 bytes). */
 typedef struct {
@@ -229,7 +230,7 @@ uint32_t APP_PbTranslateTxEncodeCommResp(const uint8_t *resp, uint8_t magic)
 uint32_t APP_PbTranslateTxEncodeModeSwitch(const uint32_t *mode_switch)
 {
     if (mode_switch == NULL) {
-        log_null(fn_mode, 0xbfu, msg_mode_null, short_mode_null);
+        log_null(fn_mode, G2_FW_SINCE(2, 2, 9, 22, 227u, 0xbfu), msg_mode_null, short_mode_null);
         return 6u;
     }
     g2_translate_pb_msg_t *tx = &g2_translate_pb_tx_msg;
@@ -241,7 +242,7 @@ uint32_t APP_PbTranslateTxEncodeModeSwitch(const uint32_t *mode_switch)
 
     g2_pb_ostream_t stream;
     if (encode_tx(&stream) == 0u) {
-        log_encode_failed(fn_mode, 0xccu, &stream);
+        log_encode_failed(fn_mode, G2_FW_SINCE(2, 2, 9, 22, 240u, 0xccu), &stream);
         return 5u;
     }
     if (audio_uart_device_role_get() == 1u)
@@ -249,3 +250,40 @@ uint32_t APP_PbTranslateTxEncodeModeSwitch(const uint32_t *mode_switch)
                                           (uint16_t)stream.bytes_written);
     return 0u;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 APP_PbTranslateTxEncodeLangSwitchReq 0x5e6868: command 0xa4, tag 9, bytes(8) language key
+ * (size u16 at +4, data at +6, length capped at 8), hex dump, notify to the phone by the master. */
+extern void *audio_queue_copy_bytes(void *, const void *, uint32_t); /* memcpy 0x439be4 */
+static const char fn_lang[] = "APP_PbTranslateTxEncodeLangSwitchReq";
+static const char msg_lang_null[] = "lang_key is NULL or empty";
+static const char short_lang_null[] = "[pb.translate]lang_key is NULL or empty";
+static const char hex_lang[] = "Translate_pb_lang_switch_req";
+uint32_t APP_PbTranslateTxEncodeLangSwitchReq(const char *key, uint32_t len)
+{
+    if (key == NULL || len == 0u) {
+        log_null(fn_lang, 191u, msg_lang_null, short_lang_null);
+        return 6u;
+    }
+    if (len >= 9u)
+        len = 8u;
+    g2_translate_pb_msg_t *tx = &g2_translate_pb_tx_msg;
+    audio_uart_buffer_zero(tx, sizeof *tx, 0u);
+    tx->command_id = 0xa4u;
+    tx->magic_random = (uint8_t)(g2_translate_pb_last_magic + 1u);
+    tx->which_payload = 9u;
+    (void)audio_queue_copy_bytes(tx->payload + 2, key, len);
+    *(uint16_t *)(void *)tx->payload = (uint16_t)len;
+
+    g2_pb_ostream_t stream;
+    if (encode_tx(&stream) == 0u) {
+        log_encode_failed(fn_lang, 208u, &stream);
+        return 5u;
+    }
+    audio_dump_hex(hex_lang, 16u, g2_translate_pb_tx_buffer, (uint16_t)stream.bytes_written);
+    if (audio_uart_device_role_get() == 1u)
+        (void)audio_ring_pb_tx_ble_475c1a(1u, TRANSLATE_PB_SERVICE, g2_translate_pb_tx_buffer,
+                                          (uint16_t)stream.bytes_written);
+    return 0u;
+}
+#endif

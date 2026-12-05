@@ -80,6 +80,10 @@ extern uint32_t audio_terminal_reset_mode_notice_54f50e(uint32_t);           /* 
 extern int32_t translate_machine_handler_596b0c(uint32_t event, const void *data, uint32_t length);
 extern void translate_ui_0059d8f0(uint32_t);                                 /* translate_ui_init */
 extern void translate_ui_0059d9d4(void);                                     /* translate_ui_deinit */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void menu_clear_custom_463388(uint32_t owner_sid);
+extern void translate_ui_menu_reset_607c2c(void);
+#endif
 extern void translate_ui_0059da94(uint32_t event, const void *param);        /* translate_input_event_handler */
 extern uint8_t translate_ui_0059db5c(void);                                  /* UI state getter */
 extern const char *translate_ui_0059db80(uint8_t event);                     /* display event name */
@@ -440,6 +444,10 @@ uint32_t audio_uart_registry_callback_59f236(uint32_t event, const void *data, u
         break;
     case 5u: {
         LOG0(3u, fn_ui, G2_FW_SINCE(2, 2, 9, 22, 0x157u, 0x141u), msg_exit, 0xc000000u, short_exit);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        menu_clear_custom_463388(5u);   /* 0x60708c */
+        translate_ui_menu_reset_607c2c(); /* 0x607092 */
+#endif
         translate_ui_0059d9d4();
         audio_ble_param_reset_delayed_event(10000u);
         (void)audio_terminal_reset_mode_notice_54f50e(1u);

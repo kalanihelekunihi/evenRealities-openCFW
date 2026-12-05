@@ -810,6 +810,8 @@ static const char fn_session_realign[] = "menu_session_realign"; /* 2.2.9.22 ROM
 
 /* 2.2.9.22 0x462D52 / 0x462D5C */
 void menu_mode_set1_462d52(void) { g2_menu_mode_922 = 1u; }
+/* 2.2.9.22 0x468a48: set the deadline callback that menu_check_deadlines calls with the timed-out req. */
+void menu_set_deadline_cb_468a48(void (*cb)(uint32_t)) { g2_menu_custom_aux2_922 = (uint32_t)(uintptr_t)cb; }
 void menu_mode_set2_462d5c(void) { g2_menu_mode_922 = 2u; }
 
 /* 2.2.9.22 0x462D66: node is a switch group. */
