@@ -3157,6 +3157,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - AppDbVerifyMramWrite (0x4836c8, display_ble_pair_record_validate.c): only log lines moved (+385), all 16 gated.
 - Bar he: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 
+## 07:24 CST keydb dump and lookup stamp (bar hf)
+- AppDbShowAllRecordsStatus (0x483d68, display_ble_pair_record_status.c): 922 rewrite as a keydb NVM dump: per-slot flags (occupied/valid/inUse/+0xc3), key mask, stamp and MAC (line 2860), census occupied/valid/zombie/free with the NVM-full note (2880), LRU ends (2886), end marker (2888).
+- AppDbFindByAddr (0x482c04, pair_record_lookup.c): stamp from _dbNextTimestamp.
+- The bond-DB cluster is complete: _dbNextTimestamp, timestamp update/reset, the 0x4803b8 heal, _CopyRecListFromNvmToRam, AppDbVerifyMramWrite and every _dbNextTimestamp caller (0x4821d0, 0x48267e, 0x482c48, 0x482cb6, 0x4840f2).
+- Bar hf: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
