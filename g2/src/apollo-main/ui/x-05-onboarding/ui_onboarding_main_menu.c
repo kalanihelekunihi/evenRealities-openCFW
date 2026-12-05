@@ -1017,4 +1017,313 @@ void onboarding_set_visible_4b99e8(void *obj, uint8_t show)
     else
         audio_uart_page_43ded4(obj, LV_OBJ_FLAG_HIDDEN);
 }
+
+/* ---- 2.2.9.22 O2 piece H3: busy check and request consume (0x4b9d0a, 0x4b9d8c, 0x4b9dd4). Try-start 0x4b9e52 and the
+ * completed callbacks 0x4b9eba/0x4b9ee4/0x4b9f10 follow with the 922 Onboarding_ProcessStart. ---- */
+extern int32_t g2_onboarding_opened_page;          /* RAM 0x20074d70 (922 0x200770c0) 0 news, 1 stock */
+extern void *g2_onboarding_main_obj_20074ce0;      /* RAM 0x20074ce0 (922 0x2007703c) tile list */
+extern void *g2_onboarding_mutex;                  /* RAM 0x20074830 (922 0x20076b50) */
+extern int32_t osMutexAcquire(void *mutex, uint32_t timeout);
+extern int32_t osMutexRelease(void *mutex);
+extern void ui_common_api_fn_00509f52(void *fifo); /* 922 0x524546 reset */
+extern void audio_uart_lv_scroll_to_y_44ea04(void *obj, int32_t y, uint32_t anim); /* 922 0x451310 */
+extern void ui_onboarding_main_sub_004A859E(int32_t index, uint8_t alt_shade);      /* 922 0x4b9976 indicator */
+extern void ui_onboarding_main_sub_004A9E48(void);  /* 922 0x4bb638 close the feature page */
+extern uint8_t onboarding_news_is_busy_51f98e(void);
+extern uint8_t onboarding_stock_is_busy_5222da(void);
+extern uint8_t onboarding_route_slot_48608a(uint8_t route);
+
+/* 0x4b9d0a: an animation runs on the main page or on the open news / stock page. */
+uint8_t onboarding_is_busy_4b9d0a(void)
+{
+    if (g2_onboarding_anim_busy != 0)
+        return 1u;
+    if (g2_onboarding_feature_page_open == 1) {
+        if (g2_onboarding_opened_page == 0)
+            return onboarding_news_is_busy_51f98e();
+        if (g2_onboarding_opened_page == 1)
+            return onboarding_stock_is_busy_5222da();
+    }
+    return 0u;
+}
+
+/* 0x4b9d8c: slot 1 (route 1) opens on the stock tile: close the feature page, select tile 1 and scroll to it. */
+void onboarding_app_apply_slot_4b9d8c(uint8_t slot)
+{
+    if (slot != 1u)
+        return;
+    if (g2_onboarding_feature_page_open == 1)
+        ui_onboarding_main_sub_004A9E48();
+    g2_onboarding_opened_page = 1;
+    g2_onboarding_tile_index = 1;
+    if (g2_onboarding_main_obj_20074ce0 != NULL)
+        audio_uart_lv_scroll_to_y_44ea04(g2_onboarding_main_obj_20074ce0, 304, 0u);
+    ui_onboarding_main_sub_004A859E(1, 0u);
+}
+
+/* 0x4b9dd4 (Onboarding_ProcessStart): take the saved request, drop queued keys, record it as current and move the
+ * process to it under the onboarding mutex. Returns 1 when a request was applied. */
+uint8_t onboarding_app_consume_request_4b9dd4(void)
+{
+    g2_onb_app_request_t req;
+
+    if (g2_onboarding_app_request_200770d0.pending == 0u || onboarding_is_busy_4b9d0a() != 0u)
+        return 0u;
+    req = g2_onboarding_app_request_200770d0;
+    aeabi_memset_43c0e4(&g2_onboarding_app_request_200770d0, 4u, 0);
+    if (g2_onboarding_event_fifo != NULL)
+        ui_common_api_fn_00509f52(g2_onboarding_event_fifo);
+    g2_onboarding_app_current_200770d4[0] = req.route;
+    g2_onboarding_app_current_200770d4[1] = req.substep;
+    g2_onboarding_app_current_200770d4[2] = onboarding_route_slot_48608a(req.route);
+    (void)osMutexAcquire(g2_onboarding_mutex, 0xffffffffu);
+    g2_onboarding_process[0] = req.process;
+    g2_onboarding_process[1] = req.substep;
+    (void)osMutexRelease(g2_onboarding_mutex);
+    onboarding_app_apply_slot_4b9d8c(g2_onboarding_app_current_200770d4[2]);
+    return 1u;
+}
+
+/* ---- 2.2.9.22 O2 piece H4: screen layout records (0x4b9a04). ---- */
+extern void *g2_onboarding_main_obj_20074ce8; /* RAM 0x20074ce8 (922 0x20077044) feature page container */
+extern void *g2_onboarding_main_obj_20074cec; /* RAM 0x20074cec (922 0x20077048) welcome container */
+extern void *g2_onboarding_main_obj_20074cfc; /* RAM 0x20074cfc (922 0x20077058) tip container */
+extern void *g2_onboarding_main_obj_20074d0c; /* RAM 0x20074d0c (922 0x20077068) main view container */
+extern void onboarding_animation_stop_all_51e9a6(void);
+
+/* Per-screen layout (ROM tables such as 0x7b66bc for process 3): which parts are shown and at what opacity. */
+typedef struct {
+    uint32_t show;           /* +0 b0 tip, b1 main view + tile list, b2 feature page, b3 side menu, b4 translate */
+    uint8_t main_opa;        /* +4 */
+    uint8_t feature_opa;     /* +5 */
+    uint8_t menu_panel_opa;  /* +6 */
+    uint8_t translate_opa;   /* +7 */
+    uint8_t menu_mode;       /* +8 */
+    uint8_t menu_at_origin;  /* +9 */
+    uint8_t indicator;       /* +10 refresh the page dots */
+    uint8_t indicator_alt;   /* +11 */
+} g2_onboarding_layout_t;
+_Static_assert(sizeof(g2_onboarding_layout_t) == 12u, "layout record");
+
+static void onboarding_layout_opa(void *obj, uint8_t show, uint8_t opa)
+{
+    if (obj != NULL)
+        audio_uart_display_audio_reset_441488(obj, show != 0u ? opa : 0u, 0u);
+}
+
+/* 2.2.9.22 layout records, ROM 0x7b66bc..0x7b6787 (17 x 12 bytes, read from the stock image). */
+static const g2_onboarding_layout_t onboarding_layouts_7b66bc[17] = {
+    {0x00u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u}, /* [0] 0x7b66bc */
+    {0x01u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u}, /* [1] 0x7b66c8 */
+    {0x02u, 0u, 0u, 0u, 0u, 0u, 0u, 1u, 0u}, /* [2] 0x7b66d4 */
+    {0x03u, 76u, 0u, 0u, 0u, 0u, 0u, 1u, 1u}, /* [3] 0x7b66e0 */
+    {0x02u, 255u, 0u, 0u, 0u, 0u, 0u, 1u, 0u}, /* [4] 0x7b66ec */
+    {0x04u, 0u, 255u, 0u, 0u, 0u, 0u, 1u, 0u}, /* [5] 0x7b66f8 */
+    {0x05u, 0u, 127u, 0u, 0u, 0u, 0u, 0u, 0u}, /* [6] 0x7b6704 */
+    {0x06u, 255u, 255u, 0u, 0u, 0u, 0u, 1u, 0u}, /* [7] 0x7b6710 */
+    {0x0au, 76u, 0u, 255u, 0u, 0u, 0u, 1u, 1u}, /* [8] 0x7b671c */
+    {0x0bu, 76u, 0u, 127u, 0u, 0u, 1u, 1u, 1u}, /* [9] 0x7b6728 */
+    {0x0au, 76u, 0u, 127u, 0u, 0u, 1u, 1u, 1u}, /* [10] 0x7b6734 */
+    {0x10u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u}, /* [11] 0x7b6740 */
+    {0x10u, 0u, 0u, 0u, 255u, 0u, 0u, 0u, 0u}, /* [12] 0x7b674c */
+    {0x11u, 0u, 0u, 0u, 76u, 0u, 0u, 0u, 0u}, /* [13] 0x7b6758 */
+    {0x18u, 0u, 0u, 255u, 76u, 1u, 0u, 0u, 0u}, /* [14] 0x7b6764 */
+    {0x18u, 0u, 0u, 255u, 76u, 1u, 1u, 0u, 0u}, /* [15] 0x7b6770 */
+    {0x19u, 0u, 0u, 255u, 76u, 1u, 1u, 0u, 0u}, /* [16] 0x7b677c */
+};
+
+/* 0x4b9a04: apply a layout record (process screens 0x4bbab8, 0x4bbe2e, ...). */
+void onboarding_apply_layout_4b9a04(const g2_onboarding_layout_t *cfg)
+{
+    uint8_t tip, main, feature, menu, translate;
+
+    if (cfg == NULL)
+        return;
+    g2_onboarding_anim_busy = 0;
+    tip = (uint8_t)(cfg->show & 1u);
+    main = (uint8_t)((cfg->show >> 1) & 1u);
+    feature = (uint8_t)((cfg->show >> 2) & 1u);
+    menu = (uint8_t)((cfg->show >> 3) & 1u);
+    translate = (uint8_t)((cfg->show >> 4) & 1u);
+    if (feature == 0u && g2_onboarding_feature_page_open == 1)
+        ui_onboarding_main_sub_004A9E48();
+    onboarding_set_visible_4b99e8(g2_onboarding_main_obj_20074cec, 0u);
+    onboarding_animation_stop_all_51e9a6();
+    onboarding_set_visible_4b99e8(g2_onboarding_main_obj_20074cfc, tip);
+    onboarding_layout_opa(g2_onboarding_main_obj_20074cfc, tip, 255u);
+    onboarding_set_visible_4b99e8(g2_onboarding_main_obj_20074d0c, main);
+    onboarding_set_visible_4b99e8(g2_onboarding_main_obj_20074ce0, main);
+    onboarding_layout_opa(g2_onboarding_main_obj_20074d0c, main, cfg->main_opa);
+    onboarding_layout_opa(g2_onboarding_main_obj_20074ce0, main, cfg->main_opa);
+    onboarding_set_visible_4b99e8(g2_onboarding_main_obj_20074ce8, feature);
+    onboarding_layout_opa(g2_onboarding_main_obj_20074ce8, feature, cfg->feature_opa);
+    onboarding_menu2_show_51f37c(cfg->menu_mode, menu, cfg->menu_panel_opa, cfg->menu_at_origin);
+    if (translate != 0u) {
+        void *root;
+
+        if (onboarding_translate_visible_51f8f8() == 0u)
+            onboarding_translate_show_51f872();
+        root = onboarding_translate_root_51f922();
+        if (root != NULL && audio_terminal_ui_object_valid_43e2ea(root) != 0u)
+            audio_uart_display_audio_reset_441488(root, cfg->translate_opa, 0u);
+    } else {
+        onboarding_translate_hide_51f8a2();
+    }
+    if (cfg->indicator != 0u)
+        ui_onboarding_main_sub_004A859E(g2_onboarding_tile_index, cfg->indicator_alt);
+}
+
+/* ---- 2.2.9.22 O2 piece H5: process 0 / 1 screens (0x4bb914, 0x4bb988; older 004AA048 / 004AA0C8). 922 hides the
+ * translate page first and hides the side menu through onboarding_menu2_hide_51f3d8 instead of 0x20074d60/0x20074d68. ---- */
+extern void *g2_onboarding_main_obj_20074cf4; /* RAM 0x20074cf4 (922 0x20077050) welcome lv_roller */
+extern void *g2_onboarding_main_obj_20074cf8; /* RAM 0x20074cf8 (922 0x20077054) status label */
+extern void lv_roller_set_selected_50ebe2(void *roller, uint32_t index, uint32_t anim); /* 922 0x524822 */
+static const char onbh_id_setting_up[] = "ID_ONBOARDING_SETTING_UP"; /* 2.2.9.22 ROM 0x79c910 */
+
+static void onboarding_hide_main_parts_922(void)
+{
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074cfc, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074d0c, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074ce0, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074ce8, LV_OBJ_FLAG_HIDDEN);
+    onboarding_menu2_hide_51f3d8();
+}
+
+/* 0x4bb914: process 0, welcome roller. */
+void onboarding_process0_show_4bb914(void)
+{
+    onboarding_translate_hide_51f8a2();
+    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074cec, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074cf4, LV_OBJ_FLAG_HIDDEN);
+    lv_roller_set_selected_50ebe2(g2_onboarding_main_obj_20074cf4, 0u, 0u);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074cf8, LV_OBJ_FLAG_HIDDEN);
+    onboarding_hide_main_parts_922();
+}
+
+/* 0x4bb988: process 1, "setting up" status text. */
+void onboarding_process1_show_4bb988(void)
+{
+    onboarding_translate_hide_51f8a2();
+    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074cec, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074cf4, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074cf8, LV_OBJ_FLAG_HIDDEN);
+    (void)audio_uart_page_49942e(g2_onboarding_main_obj_20074cf8,
+                                 audio_uart_page_45fffe(onbh_id_setting_up, audio_uart_page_460084(onbh_id_setting_up)));
+    onboarding_hide_main_parts_922();
+}
+
+/* 0x4bbe2e: process 3, everything hidden (layout 0x7b66bc). */
+void onboarding_process3_show_4bbe2e(void)
+{
+    onboarding_apply_layout_4b9a04(&onboarding_layouts_7b66bc[0]);
+}
+
+/* 0x4bbf3c: process 4 (new in 922): hide the translate page. */
+void onboarding_process4_show_4bbf3c(void)
+{
+    onboarding_translate_hide_51f8a2();
+}
+
+/* ---- 2.2.9.22 O2 piece H6: touch-tip label layout (0x4bc3ec, 922 form of ui_onboarding_main_layout_4ab004), tip text
+ * per substep (0x4b9b8e) and the closing "learned the basics" layout (0x4b9bb2). ---- */
+extern void *g2_onboarding_tip_frame_20074d00; /* RAM 0x20074d00 (922 0x2007705c) framed tip box */
+extern void *g2_onboarding_main_obj_20074d08;  /* RAM 0x20074d08 (922 0x20077064) tip label */
+extern void audio_uart_page_441180(void *obj, int32_t v, uint32_t sel);     /* 922 0x4418c4 max_width */
+extern void audio_lv_style_a_44145a(void *obj, uint32_t value, uint32_t sel); /* 922 0x441b9e text_align */
+extern int32_t onboarding_animation_show_for_substep_51e7e4(uint8_t substep);
+static const char onbh_id_learned_basics[] = "ID_ONBOARDING_LEARNED_BASICS"; /* 2.2.9.22 ROM 0x78fa48 */
+
+/* 0x4bc3ec: substeps 10 and 16 leave room for the side menu and pin the tip bottom-right. */
+void onboarding_tip_layout_4bc3ec(uint8_t substep)
+{
+    lv_obj_set_style_border_width(g2_onboarding_tip_frame_20074d00, 1, 0u);
+    ui_onboarding_main_sub_004A856C(g2_onboarding_tip_frame_20074d00, 12, 0u);
+    audio_uart_page_441180(g2_onboarding_main_obj_20074d08, 472, 0u);
+    audio_lv_style_a_44145a(g2_onboarding_main_obj_20074d08, 1u, 0u); /* LV_TEXT_ALIGN_LEFT */
+    lv_obj_align_43f6b8(g2_onboarding_main_obj_20074d08, 7u, 36, 0);
+    if (substep == 10u || substep == 16u) {
+        audio_uart_page_43f506(g2_onboarding_main_obj_20074d08, 471 - onboarding_menu2_width_51f504());
+        lv_obj_align_43f6b8(g2_onboarding_main_obj_20074cfc, 6u, -8, -16); /* LV_ALIGN_BOTTOM_RIGHT */
+    } else {
+        audio_uart_page_43f506(g2_onboarding_main_obj_20074d08, 0x3fffffff); /* LV_SIZE_CONTENT */
+        lv_obj_align_43f6b8(g2_onboarding_main_obj_20074cfc, 5u, 0, -16);   /* LV_ALIGN_BOTTOM_MID */
+    }
+}
+
+/* 0x4b9b8e: animation, layout and text of a touch tip. */
+void onboarding_tip_show_4b9b8e(uint8_t substep, const char *text)
+{
+    (void)onboarding_animation_show_for_substep_51e7e4(substep);
+    onboarding_tip_layout_4bc3ec(substep);
+    (void)audio_uart_page_49942e(g2_onboarding_main_obj_20074d08, text);
+}
+
+/* 0x4b9bb2: substep 19, centred "learned the basics" text without the frame. */
+void onboarding_tip_learned_basics_4b9bb2(void)
+{
+    onboarding_animation_stop_all_51e9a6();
+    lv_obj_set_style_border_width(g2_onboarding_tip_frame_20074d00, 0, 0u);
+    ui_onboarding_main_sub_004A856C(g2_onboarding_tip_frame_20074d00, 0, 0u);
+    audio_uart_page_43f506(g2_onboarding_main_obj_20074d08, 512);
+    audio_lv_style_a_44145a(g2_onboarding_main_obj_20074d08, 2u, 0u); /* LV_TEXT_ALIGN_CENTER */
+    lv_obj_align_43f6b8(g2_onboarding_main_obj_20074d08, 9u, 0, 0);   /* LV_ALIGN_CENTER */
+    lv_obj_align_43f6b8(g2_onboarding_main_obj_20074cfc, 9u, 0, 0);
+    (void)audio_uart_page_49942e(g2_onboarding_main_obj_20074d08,
+                                 audio_uart_page_45fffe(onbh_id_learned_basics, audio_uart_page_460084(onbh_id_learned_basics)));
+}
+
+/* ---- 2.2.9.22 O2 piece H7: fade helpers with a caller-chosen completed callback (0x4bad18, 0x4bad82, 0x4bad90; older
+ * 004A95E8 / 004A9648 had fixed callbacks) and their exec callbacks 0x4b9f04 / 0x4b9f28. 0x4bad82 follows with the
+ * completed callbacks. ---- */
+extern uint8_t ui_onboarding_main_sub_004A8560(void *obj, uint32_t part); /* 922 0x4b9938 lv_obj_get_style_opa */
+
+/* 0x4b9f04 */
+static void onboarding_fade_in_exec_4b9f04(void *obj, int32_t opa)
+{
+    audio_uart_display_audio_reset_441488(obj, (uint8_t)opa, 0u);
+}
+
+/* 0x4b9f28 */
+static void onboarding_fade_exec_4b9f28(void *obj, int32_t opa)
+{
+    audio_uart_display_audio_reset_441488(obj, (uint8_t)opa, 0u);
+}
+
+/* 0x4bad18: fade obj in to 255 over 250 ms (ease in); completed_cb only when given. */
+void onboarding_fade_in_4bad18(void *obj, void *completed_cb)
+{
+    g2_onb2_anim_t a;
+
+    if (obj == NULL)
+        return;
+    g2_onboarding_anim_busy = 1;
+    audio_uart_lv_anim_init_4503d6(&a);
+    a.var = obj;
+    audio_uart_lv_anim_values_4506ce(&a, ui_onboarding_main_sub_004A8560(obj, 0u), 255);
+    a.duration = 250;
+    a.exec_cb = (void *)onboarding_fade_in_exec_4b9f04;
+    a.path_cb = (void *)lv_anim_path_ease_in;
+    if (completed_cb != NULL)
+        a.completed_cb = completed_cb;
+    (void)audio_uart_lv_anim_start_450408(&a);
+}
+
+/* 0x4bad90: fade obj to target over 250 ms (ease out); completed_cb only when given. */
+void onboarding_fade_to_4bad90(void *obj, uint8_t target, void *completed_cb)
+{
+    g2_onb2_anim_t a;
+
+    if (obj == NULL)
+        return;
+    g2_onboarding_anim_busy = 1;
+    audio_uart_lv_anim_init_4503d6(&a);
+    a.var = obj;
+    audio_uart_lv_anim_values_4506ce(&a, ui_onboarding_main_sub_004A8560(obj, 0u), target);
+    a.duration = 250;
+    a.exec_cb = (void *)onboarding_fade_exec_4b9f28;
+    a.path_cb = (void *)lv_anim_path_ease_out;
+    if (completed_cb != NULL)
+        a.completed_cb = completed_cb;
+    (void)audio_uart_lv_anim_start_450408(&a);
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

@@ -2639,6 +2639,35 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bars fg (replay only) and fh: build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim and 8.4/7.14/6.10 boot sims DFU_SAME,
   HCI 924, adv 1 display 2 faults 0.
 
+### 2026-12-05 02:31 CST: O2 pieces H3..H7 (bars fi/fj/fk, unwired)
+
+- News / stock state growth: none. The 922 news page state at 0x20072b0c is still cleared as 0xcc bytes (0x520568) with
+  is_switching at +0xc4, and the stock scroll state at 0x20071420 keeps count +0x120 / is_animating +0x124 / frame +0x128 (the
+  "+0xc4 / +0x124" bytes in the 922 busy checks are those existing fields; the earlier note that pointed at the 0xa8-byte
+  news_state was a wrong mapping). No layout gating needed.
+- H3: onboarding_news_is_busy_51f98e (news page file), onboarding_stock_is_busy_5222da (stock page file), app process route table
+  0x7a2ce0 + onboarding_route_find_485f7a / onboarding_route_slot_48608a (app/p-06-onboarding/onboarding_data_manager.c, 922 block;
+  route 2 = substeps 0..19 slot 0, route 1 = substeps 7..19 slot 1), and in ui_onboarding_main_menu.c onboarding_is_busy_4b9d0a,
+  onboarding_app_apply_slot_4b9d8c, onboarding_app_consume_request_4b9dd4.
+- H4: g2_onboarding_layout_t + the 17 layout records ROM 0x7b66bc..0x7b6787 (read from the stock image), onboarding_apply_layout_4b9a04,
+  onboarding_process3_show_4bbe2e, onboarding_process4_show_4bbf3c.
+- H5: process 0 / 1 screens 0x4bb914 / 0x4bb988 (922: translate hidden first, side menu hidden by menu2_hide_51f3d8).
+- H6: onboarding_tip_layout_4bc3ec, onboarding_tip_show_4b9b8e, onboarding_tip_learned_basics_4b9bb2.
+- H7: onboarding_fade_in_4bad18 / onboarding_fade_to_4bad90 (completed callback passed by the caller) with exec callbacks 0x4b9f04 / 0x4b9f28.
+- Held back until the 922 Onboarding_ProcessStart exists (otherwise an unresolved symbol): try-start 0x4b9e52, completed callbacks
+  0x4b9eba/0x4b9ee4/0x4b9f10/0x4ba010/0x4ba028/0x4ba040/0x4ba08e/0x4b9f54, 0x4bad82, 0x4badfc. Drafts in v22922/h4-pending.c (untracked).
+- Remaining chain for ProcessStart 0x4bb6e0: Onboarding_ShowTouchTips 0x4bbab8 (20 substeps, analysed in v22922/d1/onbps922.dis),
+  0x4b9f54 (needs APP_PbNotifyEncodeOnboardingConfig 0x4b911c, 0x4bb8e8, 0x486076), 0x4ba08e.
+- Found: 0x4b9f54 (end of substep 19) sends APP_PbNotifyEncodeOnboardingConfig with ROM configs 0x7b9000 {4,0,..} / 0x7b9008 {3,0,..},
+  and 922 changed the onboarding protobuf: root descriptor 0x7a2c20 (C still uses the 6.10 graph 0x779c94 for every version), config
+  submessage 0x7a2c50 now {process_id u8, substep u8, oneof tag 3 (sub_process_type, pb_size_t at +2) -> submessage 0x7a2c38 {u8}},
+  6 bytes (was 2). PB_RxOnboardingConfig logs "pConfig: process_id=%d, sub_process_type=%d" (line 110, 0x10800000) and passes 6 bytes
+  to the new-body onboarding_common_data_handler 0x48609e (680 B, writes g2_onboarding_process); Tx/Notify config copy 6 bytes.
+  To port as one piece (descriptor graph gated, config struct gated, the three pb bodies and 0x48609e); 8.4 descriptor 0x782ff0 to be
+  checked against the 6.10 graph in the same pass.
+- Bars fi (H3), fj (H3..H5), fk (H3..H7): build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim and 8.4/7.14/6.10 boot sims
+  DFU_SAME, HCI 924, adv 1 display 2 faults 0.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

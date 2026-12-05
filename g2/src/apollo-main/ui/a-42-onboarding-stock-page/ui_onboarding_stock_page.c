@@ -923,3 +923,14 @@ void ui_onboarding_stock_sub_0050E870(void)
     if (g2_onboarding_stock_widget_frame_20074dd0 == NULL)
         log0(2u, widget_fn, G2_FW_SINCE(2, 2, 9, 22, 0x992u, 0x994u), widget_null, widget_null_short);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x5222da (new; onboarding busy check 0x4b9d0a): the stock page is animating (same two flags the
+ * ext handler tests; the scroll state keeps its layout in 922: count +0x120, is_animating +0x124, frame +0x128). */
+uint8_t onboarding_stock_is_busy_5222da(void)
+{
+    if (g2_onboarding_stock_is_animating_20074dc0 != 0 || g2_onboarding_stock_scroll_2006fd8c.is_animating != 0u)
+        return 1u;
+    return 0u;
+}
+#endif

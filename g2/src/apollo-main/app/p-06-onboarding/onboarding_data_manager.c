@@ -138,3 +138,40 @@ void RPC_OnboardingProcessSyncToPeer(void)
                                   (uint32_t)g2_onboarding_process.process_id,
                                   (uint32_t)g2_onboarding_process.substep);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 app process routes (ROM 0x7a2ce0, 2 x 12 bytes): which tutorial substeps a phone route covers and which
+ * onboarding page slot it opens. */
+typedef struct {
+    uint8_t kind;             /* +0 */
+    uint8_t route;            /* +1 */
+    uint8_t flag;             /* +2 */
+    uint8_t slot;             /* +3 */
+    const uint8_t *substeps;  /* +4 */
+    uint32_t substep_count;   /* +8 */
+} g2_onboarding_route_t;
+_Static_assert(sizeof(g2_onboarding_route_t) == 12u, "route record");
+static const uint8_t onboarding_route2_substeps[20] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19}; /* ROM 0x7aabc8 */
+static const uint8_t onboarding_route1_substeps[13] = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19};                   /* ROM 0x7b1924 */
+static const g2_onboarding_route_t onboarding_routes[2] = {
+    {9u, 2u, 1u, 0u, onboarding_route2_substeps, 20u},
+    {5u, 1u, 1u, 1u, onboarding_route1_substeps, 13u},
+};
+
+/* 0x485f7a */
+const g2_onboarding_route_t *onboarding_route_find_485f7a(uint8_t route)
+{
+    for (uint32_t i = 0u; i < 2u; i++)
+        if (onboarding_routes[i].route == route)
+            return &onboarding_routes[i];
+    return (const g2_onboarding_route_t *)0;
+}
+
+/* 0x48608a (onboarding consume request 0x4b9e1e): page slot for a route, 0 if unknown. */
+uint8_t onboarding_route_slot_48608a(uint8_t route)
+{
+    const g2_onboarding_route_t *r = onboarding_route_find_485f7a(route);
+
+    return r == (const g2_onboarding_route_t *)0 ? 0u : r->slot;
+}
+#endif

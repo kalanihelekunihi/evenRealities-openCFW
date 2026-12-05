@@ -1121,3 +1121,14 @@ void onboarding_news_scroll_switch_to_next_news_50ba64(void)
     }
     onboarding_news_container_move_with_anim_50c7a8(1, NEWS_SWITCH_ANIM_MS);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x51f98e (new; onboarding busy check 0x4b9d0a): the news page is animating or switching containers.
+ * The page state keeps its older layout in 922 (still cleared as 0xcc bytes at 0x520568; is_switching +0xc4). */
+uint8_t onboarding_news_is_busy_51f98e(void)
+{
+    if (g2_onboarding_news_animating_20074d94 != 0 || g2_onboarding_stock_page_20071048.is_switching != 0u)
+        return 1u;
+    return 0u;
+}
+#endif
