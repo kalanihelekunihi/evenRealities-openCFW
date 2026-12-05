@@ -410,6 +410,7 @@ static const char s_same_widget[] =
 static const char s_same_widget_s[] = "[evenhub.data_parser]evenhub_data_parser receive create startup page packet from "
                                       "APP, same widget_id = %d"; /* ROM 0x6f1550 */
 static const char s_do_nothing[] = "do nothing"; /* ROM 0x7b4820 */
+static const char s_do_nothing_s[] = "[evenhub.data_parser]do nothing"; /* ROM 0x787ba8 */
 static const char s_diff_widget[] =
     "evenhub_data_parser receive create startup page packet from APP, different widget_id = %d"; /* ROM 0x6fb4cc */
 static const char s_diff_widget_s[] = "[evenhub.data_parser]evenhub_data_parser receive create startup page packet from "
@@ -659,6 +660,8 @@ static int32_t evenhub_parse_image_raw(evenhub_parser_msg_t *msg, uint8_t seq)
 /* Returns 0 on success, -1 bad tag / unknown command, -2 empty input, -3 decode failure,
  * -4 rejected content. Paths that only forward to the UI fall out of the stock function without
  * an explicit return value (r0 is whatever the last call left); they return 0 here. */
+/* 2.2.9.22 0x4ece3e (tsv row; function entry 0x4ec2e0..0x4edcb8): every log line, string, callee and cmd arm
+ * checked against the stock body; all changes gated. */
 int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
 {
     evenhub_parser_msg_t *msg;
@@ -734,7 +737,7 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
 
             if (evenhub_main_widget_id_4935fe() == msg->startup_widget) {
                 DP_LOG(3, 701, 0xc400000u, s_same_widget, s_same_widget_s, msg->startup_widget);
-                DP_LOG(3, 702, 0xc000000u, s_do_nothing, s_do_nothing);
+                DP_LOG(3, 702, 0xc000000u, s_do_nothing, s_do_nothing_s);
             } else {
                 DP_LOG(3, 704, 0xc400000u, s_diff_widget, s_diff_widget_s, msg->startup_widget);
                 audio_uart_master_control(0u);

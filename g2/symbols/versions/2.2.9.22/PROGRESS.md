@@ -2950,6 +2950,19 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   audio ack/ctrl, unknown cmd 1816: all gated. Cited 0x4a424e. Untestable in sim (phone-app packets).
 - Gated-but-uncited left (2): evenhub_data_parser, menu_inject_event.
 
+## 05:09 CST: evenhub_data_parser cited (bar gk full)
+- evenhub_data_parser.c, checked against 922 0x4ec2e0..0x4edcb8 (d1/ehdp922.dis): every log line number (57) and every
+  string literal used in the body present in C; every callee mapped (incl. moved evenhub_response_imu_ctr_cmd at
+  0x4ebfb4, tsv row 0x4ebffc is wrong); create arm (menu validate 687, start/same widget 701/702/diff widget
+  704/707 with RequestDisplayExit(0) + AsyncRequestDisplayStartUp(0xe0, data, len, 800) + start record), image raw
+  fragment paths (final packet 0x4ec088 at all 3 sites, status-4 ack otherwise), IMU and menu-startup-failed arms read
+  instruction by instruction.
+- Fix (2.2.9.22 only): the 'do nothing' record (line 702) passed the plain string as its compact string; 922 uses
+  '[evenhub.data_parser]do nothing' (ROM 0x787ba8). Added s_do_nothing_s.
+- Cited 0x4ece3e. Bar gk: ident 246 identical, DFU_SAME/HCI 924/adv 1 display 2 faults 0, cur-sim cmp ok, oldsims 3/3.
+- Gated-but-uncited left (1): menu_inject_event (922 body 0x464b9c..0x465444 plus helpers 0x464594, 0x4647ea,
+  0x464956, 0x4649d0; needs a function-by-function mapping).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
