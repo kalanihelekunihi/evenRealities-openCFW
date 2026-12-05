@@ -143,9 +143,9 @@ void RPC_OnboardingProcessSyncToPeer(void)
 /* 2.2.9.22 app process routes (ROM 0x7a2ce0, 2 x 12 bytes): which tutorial substeps a phone route covers and which
  * onboarding page slot it opens. */
 typedef struct {
-    uint8_t kind;             /* +0 */
+    uint8_t touch_process;    /* +0 touch_sub_process_id sent by the phone */
     uint8_t route;            /* +1 */
-    uint8_t flag;             /* +2 */
+    uint8_t flag;             /* +2 (0x486076) */
     uint8_t slot;             /* +3 */
     const uint8_t *substeps;  /* +4 */
     uint32_t substep_count;   /* +8 */
@@ -173,5 +173,126 @@ uint8_t onboarding_route_slot_48608a(uint8_t route)
     const g2_onboarding_route_t *r = onboarding_route_find_485f7a(route);
 
     return r == (const g2_onboarding_route_t *)0 ? 0u : r->slot;
+}
+
+/* 0x486076: route flag byte. */
+uint8_t onboarding_route_flag_486076(uint8_t route)
+{
+    const g2_onboarding_route_t *r = onboarding_route_find_485f7a(route);
+
+    return r == (const g2_onboarding_route_t *)0 ? 0u : r->flag;
+}
+
+/* 0x485f4c: route record for a touch_sub_process_id. */
+const g2_onboarding_route_t *onboarding_route_by_touch_485f4c(uint8_t touch_process)
+{
+    for (uint32_t i = 0u; i < 2u; i++)
+        if (onboarding_routes[i].touch_process == touch_process)
+            return &onboarding_routes[i];
+    return (const g2_onboarding_route_t *)0;
+}
+
+/* 2.2.9.22 config submessage (pb 0x7a2c50, 6 bytes): oneof tag 3 = touch_process submessage {u8}. */
+typedef struct {
+    uint8_t process_id;         /* +0 */
+    uint8_t substep;            /* +1 */
+    uint16_t sub_process_type;  /* +2 which oneof (0 none, 3 touch_process) */
+    uint8_t touch_process;      /* +4 */
+    uint8_t pad5;
+} g2_onboarding_config_922_t;
+_Static_assert(sizeof(g2_onboarding_config_922_t) == 6u, "922 config submessage");
+
+/* 2.2.9.22 RAM 0x20076b64: request for the UI {pending 1, process 2, first substep, route}. */
+uint8_t g2_onboarding_touch_request_20076b64[4];
+
+static const char rx_info_fn[] = "APP_DecodePbRxOnboardingInfo"; /* 2.2.9.22 ROM 0x78aac8 */
+static const char rx_mismatch[] = "touch_process does not match process_id=%d"; /* ROM 0x766d20 */
+static const char rx_mismatch_short[] = "[onboarding.data_mgr]touch_process does not match process_id=%d"; /* ROM 0x72dd50 */
+static const char rx_unsupported[] = "Unsupported touch_process=%d"; /* ROM 0x78aae8 */
+static const char rx_unsupported_short[] = "[onboarding.data_mgr]Unsupported touch_process=%d"; /* ROM 0x74fa70 */
+static const char rx_bad_type[] = "Unsupported sub_process type=%d"; /* ROM 0x78ab08 */
+static const char rx_bad_type_short[] = "[onboarding.data_mgr]Unsupported sub_process type=%d"; /* ROM 0x744344 */
+static const char rx_config[] =
+    "pConfig: process_id=%d, sub_process_type=%d, touch_sub_process_id=%d, custom_route=%d"; /* ROM 0x7004f4 */
+static const char rx_config_short[] =
+    "[onboarding.data_mgr]pConfig: process_id=%d, sub_process_type=%d, touch_sub_process_id=%d, custom_route=%d"; /* ROM 0x6f1c10 */
+
+#define ONB_DM_LOG(level, line, mask, fmt, fmt_short, ...)                                         \
+    do {                                                                                           \
+        if ((audio_log_flags() & 2u) != 0u)                                                        \
+            audio_log_extended((level), module, path, rx_info_fn, (line), (fmt), __VA_ARGS__);     \
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)                      \
+            (void)compress_log_output((mask), (fmt_short), (fmt_short), __VA_ARGS__);              \
+    } while (0)
+
+/* 0x48609e (922 APP_DecodePbRxOnboardingInfo, replaces onboarding_common_data_handler; not wired yet). Type 1 = config:
+ * a touch_process for process 2 queues a UI request (custom route) instead of moving the process; otherwise the older
+ * process update. Types 2 and 3 are accepted without effect, 0 and > 3 rejected with 1. */
+uint32_t onboarding_decode_rx_info_48609e(uint8_t type, const void *data)
+{
+    const g2_onboarding_config_922_t *cfg = (const g2_onboarding_config_922_t *)data;
+    uint8_t queued = 0u;
+    uint32_t touch = 0u;
+
+    g2_onboarding_process.status = 0u;
+    if (type != 1u)
+        return (type == 0u || type > 3u) ? 1u : 0u;
+    (void)osMutexAcquire(g2_onboarding_mutex, 0xffffffffu);
+    audio_uart_buffer_zero(g2_onboarding_touch_request_20076b64, 4u, 0u);
+    if (cfg->sub_process_type == 3u) {
+        if (cfg->process_id != 2u) {
+            ONB_DM_LOG(2u, 225u, 0x08400000u, rx_mismatch, rx_mismatch_short, (uint32_t)cfg->process_id);
+        } else if (cfg->touch_process != 0u) {
+            const g2_onboarding_route_t *r = onboarding_route_by_touch_485f4c(cfg->touch_process);
+
+            if (r != (const g2_onboarding_route_t *)0) {
+                g2_onboarding_touch_request_20076b64[0] = 1u;
+                g2_onboarding_touch_request_20076b64[1] = 2u;
+                g2_onboarding_touch_request_20076b64[2] = r->substeps[0];
+                g2_onboarding_touch_request_20076b64[3] = r->route;
+                queued = 1u;
+            } else {
+                ONB_DM_LOG(2u, 245u, 0x08400000u, rx_unsupported, rx_unsupported_short, (uint32_t)cfg->touch_process);
+            }
+        }
+    } else if (cfg->sub_process_type != 0u) {
+        ONB_DM_LOG(2u, 252u, 0x08400000u, rx_bad_type, rx_bad_type_short, (uint32_t)cfg->sub_process_type);
+    }
+    if (queued == 0u) {
+        if (g2_onboarding_process.process_id != cfg->process_id)
+            g2_onboarding_process.substep = 0u;
+        g2_onboarding_process.process_id = cfg->process_id;
+    }
+    g2_onboarding_process.status = 2u;
+    if (cfg->sub_process_type == 3u)
+        touch = cfg->touch_process;
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(3u, module, path, rx_info_fn, 270u, rx_config, (uint32_t)cfg->process_id,
+                           (uint32_t)cfg->sub_process_type, touch, (uint32_t)queued);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0x0d000000u, rx_config_short, rx_config_short, (uint32_t)cfg->process_id,
+                                  (uint32_t)cfg->sub_process_type, touch, (uint32_t)queued);
+    (void)osMutexRelease(g2_onboarding_mutex);
+    return 0u;
+}
+
+/* 0x485faa (922): hand the queued UI request to the caller and clear it. Returns 1 when one was queued. */
+uint8_t onboarding_touch_request_take_485faa(uint8_t *out)
+{
+    uint8_t have;
+
+    if (out == (uint8_t *)0)
+        return 0u;
+    (void)osMutexAcquire(g2_onboarding_mutex, 0xffffffffu);
+    have = g2_onboarding_touch_request_20076b64[0] != 0u ? 1u : 0u;
+    if (have != 0u) {
+        out[0] = g2_onboarding_touch_request_20076b64[0];
+        out[1] = g2_onboarding_touch_request_20076b64[1];
+        out[2] = g2_onboarding_touch_request_20076b64[2];
+        out[3] = g2_onboarding_touch_request_20076b64[3];
+        audio_uart_buffer_zero(g2_onboarding_touch_request_20076b64, 4u, 0u);
+    }
+    (void)osMutexRelease(g2_onboarding_mutex);
+    return have;
 }
 #endif

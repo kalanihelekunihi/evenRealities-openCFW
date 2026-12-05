@@ -2668,6 +2668,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bars fi (H3), fj (H3..H5), fk (H3..H7): build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim and 8.4/7.14/6.10 boot sims
   DFU_SAME, HCI 924, adv 1 display 2 faults 0.
 
+### 2026-12-05 02:37 CST: O2 piece D1, 922 onboarding data manager receive path (bar fl, unwired)
+
+- app/p-06-onboarding/onboarding_data_manager.c 922 block: onboarding_route_flag_486076, onboarding_route_by_touch_485f4c (route
+  record field +0 is the phone's touch_sub_process_id: 9 -> route 2, 5 -> route 1), g2_onboarding_config_922_t (6-byte config
+  submessage), new RAM g2_onboarding_touch_request_20076b64[4], onboarding_decode_rx_info_48609e (922 APP_DecodePbRxOnboardingInfo:
+  touch_process for process 2 queues {1, 2, first substep, route} instead of moving the process; log lines 225/245/252/270) and
+  onboarding_touch_request_take_485faa. Checked per branch against v22922/d1/onbcdh922.dis.
+- TSV note: functions.tsv row 0x0047FEE8 -> 0x00485FAA "onboarding_common_data_handler" is really the request take; the 922
+  handler is the new body at 0x48609e. (Strong row not edited.)
+- Wiring stage must switch PB_RxOnboardingConfig / Tx / Notify to the 922 config struct and descriptor graph 0x7a2c20 together with this.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
