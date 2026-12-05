@@ -1940,6 +1940,19 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Next: gesture processor 922 rewrite (+ its 0xbc/kick posters), AppDiscProcAttMsg 0x549350 (ATT agg callers), the
   ring task msg handler 0x4da848 / exit 0x4dae0e line check, then translate, conversate, evenhub, i18n.
 
+### 21:15 — boot differences vs stock explained (no code change; v22922/otasim.sh, renode/ota-*.log)
+- One-off 2 s boots with write watchpoints on OTAPOINTER 0x40020264 and read watchpoints on pwrctrl 0x400211a0..bc,
+  for cur/stock 922 and cur/stock 8.4.
+- OTAPOINTER 0xAFD1363A at 0.01 s (ours only, 922 and 8.4 alike): written by g2_recovery_arm_early (922 pc 0x53ad20,
+  8.4 0x531a14) from low_level_init: the deliberate OpenCFW self-recovery arm (MRAM recovery key, self_recovery.c,
+  docs/reference/self-recovery-arming.md), not uninitialised RAM, not a sim artefact, not a port gap. It is cleared by
+  g2_recovery_disarm_on_advertising (pc 0x53ad8e, val 0) when advertising starts, so OTAPOINTER_AFTER_8S is 0 in
+  both. Not stock behaviour by design; leave as is.
+- 5 extra pwrctrl reads in stock: am_hal_spotmgr_pcm2_0_simobuck_lp_autosw_init (stock 922 0x5b5618, ours 0x5c52fc).
+  Both write the same values to 0x400211a0/a4/a8/ac/b4/bc (0, 800, 450, 600, 250, then clear bits 1 and 0); IAR
+  emits a dummy read before each full-width volatile bitfield store (a4/a8/ac/b4/bc), GCC stores directly. Same
+  register writes, no missing call. Same in 8.4 (stock 0x5a6c14 vs ours 0x5bc50e).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
