@@ -3058,6 +3058,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - FUN_004448f4 (922 0x44657e) is NOT line-only: new "mark compress log rotation after OTA failed after retries"
   retry path past the tsv size (112 B). Back on the todo list.
 
+### 06:24 CST: ui_display_thread_handler (bar gv full; gu discarded: one line was +54 instead of +55)
+- display_thread.c: 18 log sites per-site checked with logsites (8.4 vs 922): 17 are +54, "unknow display thread
+  command" is 859 -> 914 (+55). New call menu_display_off_clear_468cac() (menu_page.c, M4f) before
+  SVC_Settings_AutoBrightnessClose in shutdown_display (922 0x4458b4). Body checked to 0x445c92 (tsv size short).
+  Cited 0x445290. Built 922 ELF shows all 18 line values and the call order.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
