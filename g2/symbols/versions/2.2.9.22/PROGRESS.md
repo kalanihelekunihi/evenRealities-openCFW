@@ -2807,6 +2807,26 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   rows list); each needs a per-function check that every diff is covered before it gets a citation.
 - FUN_004bc314 (0x4bc338 -> 0x4ce16e) is a bad pairing: 922 0x4ce16e is a bare bx lr. Left as todo.
 
+### 2026-12-05 03:59 CST: navigation map-page menu helpers (bar fw), handler not wired yet
+- navigation_ui_reflash_page_handler (922 0x5623a0, changed-todo, biggest) depends on new code in added spans; ported
+  those first, 922-gated, each checked against the 922 disassembly:
+  - navigation_data_send.c: navigation_notify_request_end_session_59e8b0 (type 20),
+    navigation_notify_request_switch_transport_method_59ea82 (type 18, which 11, method word),
+    navigation_send_type_19_shared_59ed14 (type 19, switch answer ack). Encode failure logs and returns -1 in both
+    notify senders (older notify senders return 0 silently).
+  - navigation_ui_reflash_page_handler.c: map-page custom menu (owner 8) nodes from the 922 .data init (RAM 0x200034b0
+    walk/cycling, 0x200034f0 travel mode/end session; option "Switch failed" ROM 0x7b7f58), navigation_state_cb 0x561c24,
+    navigation_menu_req_get 0x561c0c, navigation_ui_rebuild_map_page_from_cache 0x561e60, nav_handle_menu_timeout
+    0x562014, navigation_menu_req_reset 0x56217a, navigation_menu_loading_timeout_cb 0x562190,
+    navigation_menu_loading_fallback_tick 0x5621e8 (7000 ms, sends 0xfb to the own UI).
+  - navigation_state_cb keeps the stock fall-through: after a failed begin_loading it still sends 0xf9 (slave) or, on
+    the master, the switch request only when a request id is held.
+- RAM pairing (ramrev over 922 nav code): 0x20077398 = g2_navigation_flag_20074fe6, 0x2007739e = animation_running,
+  0x200773a0 = g2_nav_compass_shown_20074fee, 0x20076a48 = container_b_shown, 0x20076a5c = calibrate_anim.
+- Not called yet: the handler 0xfa/0xfb branches (0x5624f4..0x562786) and the data handler callers 0x59dfdc/0x59e27c
+  (req reset) and 0x59e08a (fallback tick). No tag until the handler and those callers are switched over.
+- Untestable in sim: all of it (needs phone navigation session and menu input).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

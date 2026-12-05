@@ -400,6 +400,240 @@ static void nav_exit_page_state(uint8_t cmd, uint8_t input, uint32_t timeout_lin
     }
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22: map-page menu (travel mode switch / end session), new in navigation_ui.c ----
+ * Stock 0x561c0c..0x5622a8. The map page registers a custom menu (owner 8) with two top-level nodes:
+ * "travel mode" (children walk / cycling, one "Switch failed" option each) and "end session". A child
+ * select starts a menu request; the master forwards it to the phone, the slave to its own UI (0xf9),
+ * and the phone's answer comes back as page message 0xfa. */
+typedef struct nav_menu_node {
+    const void *icon;                   /* +0 */
+    const char *name;                   /* +4 localized text, set by the rebuild */
+    struct nav_menu_node *children;     /* +8 */
+    uint8_t child_count;                /* +12 */
+    uint8_t pad_13[3];
+    void (*cb)(int32_t arg);            /* +16 */
+    int32_t arg;                        /* +20 */
+    const void *options;                /* +24 */
+    uint8_t option_count;               /* +28 */
+    uint8_t position;                   /* +29 */
+    uint8_t kind;                       /* +30 */
+    uint8_t switch_on;                  /* +31 */
+} nav_menu_node_t;                      /* g2_menu_node_922_t (menu_page.c) */
+_Static_assert(sizeof(nav_menu_node_t) == 32u, "menu node");
+
+typedef struct {
+    const char *key;
+    const void *icon;
+} nav_menu_option_t;
+
+#define NAV_MENU_OWNER            8u
+#define NAV_MENU_FALLBACK_MS      7000u   /* NAV_MENU_LOADING_FALLBACK_MS */
+#define NAV_CMD_END_SESSION       0xf8u   /* to own UI: end session */
+#define NAV_CMD_MODE_CHANGE       0xf9u   /* to own UI: travel mode change */
+#define NAV_CMD_SWITCH_RESPONSE   0xfau   /* phone's switch answer {status} */
+#define NAV_CMD_SWITCH_FALLBACK   0xfbu   /* request timed out on the master */
+
+extern void menu_set_custom_46319e(const void *nodes, uint8_t count, uint32_t owner_sid, uint8_t hide);
+extern void menu_set_deadline_cb_468a48(void (*cb)(uint32_t));
+extern void menu_mode_set2_462d5c(void);
+extern uint32_t menu_cb_begin_loading_4685ce(void);
+extern uint32_t osKernelGetTickCount(void);                                   /* 922 0x442880 */
+extern uint8_t audio_uart_device_role_get(void);                              /* 922 0x45cfdc, 1 = master */
+extern int32_t navigation_notify_request_end_session_59e8b0(void);
+extern int32_t navigation_notify_request_switch_transport_method_59ea82(uint32_t method);
+extern uint8_t g2_navigation_flag_20074fe6;   /* 922 0x20077398: basic info received */
+
+static const char nav_menu_switch_failed[] = "Switch failed";             /* ROM 0x7b1834 */
+static const char nav_id_travel_mode[] = "ID_NAVIGATE_TRAVEL_MODE";       /* ROM 0x7a28a8 */
+static const char nav_id_end_session[] = "ID_NAVIGATE_END_SESSION";       /* ROM 0x7a28c0 */
+static const char nav_id_walk[] = "ID_NAVIGATE_WALK";                     /* ROM 0x7aa934 */
+static const char nav_id_cycling[] = "ID_NAVIGATE_CYCLING";               /* ROM 0x7aa948 */
+static const nav_menu_option_t nav_menu_options[1] = { { nav_menu_switch_failed, NULL } }; /* ROM 0x7b7f58 */
+
+static void navigation_state_cb_561c24(int32_t which);
+uint32_t navigation_menu_req_get_561c0c(void);
+int32_t navigation_ui_rebuild_map_page_from_cache_561e60(void);
+void nav_handle_menu_timeout_562014(uint32_t req);
+void navigation_menu_req_reset_56217a(void);
+void navigation_menu_loading_timeout_cb_562190(uint32_t req);
+void navigation_menu_loading_fallback_tick_5621e8(void);
+
+uint32_t g2_navigation_menu_req_20076b1c;         /* in-flight switch request id (0 = none) */
+uint32_t g2_navigation_pending_method_20076b20;   /* g_navigation_pending_method: 0 none, 1 walk, 2 cycling */
+uint32_t g2_navigation_menu_req_tick_20076b24;
+/* RAM 0x200034b0 (.data): travel mode children; arg = which (2 walk, 3 cycling). */
+nav_menu_node_t g2_navigation_menu_modes_200034b0[2] = {
+    { NULL, NULL, NULL, 0u, {0u}, navigation_state_cb_561c24, 2, nav_menu_options, 1u, 0u, 0u, 0u },
+    { NULL, NULL, NULL, 0u, {0u}, navigation_state_cb_561c24, 3, nav_menu_options, 1u, 0u, 0u, 0u },
+};
+/* RAM 0x200034f0 (.data): top level; "end session" is which 1, menu position 4. */
+nav_menu_node_t g2_navigation_menu_nodes_200034f0[2] = {
+    { NULL, NULL, g2_navigation_menu_modes_200034b0, 2u, {0u}, NULL, 0, NULL, 0u, 0u, 0u, 0u },
+    { NULL, NULL, NULL, 0u, {0u}, navigation_state_cb_561c24, 1, NULL, 0u, 4u, 0u, 0u },
+};
+
+#define NAV_FN_LOG(level, fn, line, mask, fmt, ...)                                                   \
+    do {                                                                                              \
+        if ((audio_log_flags() & 2u) != 0u)                                                           \
+            audio_log_extended((level), module_tag, source_file, (fn), (line), fmt, ##__VA_ARGS__);  \
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)                         \
+            (void)compress_log_output((mask), "[navigation.ui]" fmt, "[navigation.ui]" fmt,           \
+                                      ##__VA_ARGS__);                                                 \
+    } while (0)
+static const char fn_state_cb[] = "navigation_state_cb";                                   /* ROM 0x7aaa10 */
+static const char fn_rebuild[] = "navigation_ui_rebuild_map_page_from_cache";              /* ROM 0x766538 */
+static const char fn_menu_timeout[] = "nav_handle_menu_timeout";                           /* ROM 0x7a28d8 */
+static const char fn_timeout_cb[] = "navigation_menu_loading_timeout_cb";                  /* ROM 0x77e65c */
+static const char fn_fallback_tick[] = "navigation_menu_loading_fallback_tick";            /* ROM 0x772858 */
+
+/* 2.2.9.22 0x561c0c */
+uint32_t navigation_menu_req_get_561c0c(void)
+{
+    return g2_navigation_menu_req_20076b1c;
+}
+
+/* 2.2.9.22 0x561c24 navigation_state_cb: menu node callback. */
+static void navigation_state_cb_561c24(int32_t which)
+{
+    switch (which) {
+    case 1:
+        menu_mode_set2_462d5c();
+        if (audio_uart_device_role_get() == 1u) {
+            (void)navigation_notify_request_end_session_59e8b0();
+        } else {
+            uint8_t msg[10];
+            aeabi_memset_43c0e4(msg, sizeof msg, 0);
+            msg[0] = NAV_CMD_END_SESSION;
+            const uint32_t ret = audio_uart_master_display_refresh(NAV_APP_ID, msg, 6u, 0u);
+            NAV_FN_LOG(4u, fn_state_cb, 0x8bcu, 0x10400000u,
+                       "navigation_state_cb: send running end session to UI: ret = %d\n", ret);
+        }
+        break;
+    case 2:
+    case 3: {
+        const uint32_t req = menu_cb_begin_loading_4685ce();
+        if (req == 0u) {
+            NAV_FN_LOG(2u, fn_state_cb, 0x8c9u, 0x08000000u, "navigation_state_cb: begin_loading failed");
+        } else {
+            g2_navigation_menu_req_20076b1c = req;
+            g2_navigation_pending_method_20076b20 = (uint32_t)which - 1u;
+            NAV_FN_LOG(3u, fn_state_cb, 0x8cfu, 0x0c400000u, "navigation_state_cb: g_navigation_pending_method = %d",
+                       g2_navigation_pending_method_20076b20);
+            g2_navigation_menu_req_tick_20076b24 = osKernelGetTickCount();
+        }
+        /* Stock falls through to the send even when begin_loading failed. */
+        if (audio_uart_device_role_get() != 1u) {
+            uint8_t msg[10];
+            aeabi_memset_43c0e4(msg, sizeof msg, 0);
+            msg[0] = NAV_CMD_MODE_CHANGE;
+            const uint32_t ret = audio_uart_master_display_refresh(NAV_APP_ID, msg, 6u, 0u);
+            NAV_FN_LOG(4u, fn_state_cb, 0x8ddu, 0x10400000u,
+                       "navigation_state_cb: send running mode change to UI: ret = %d\n", ret);
+        } else if (g2_navigation_menu_req_20076b1c != 0u) {
+            (void)navigation_notify_request_switch_transport_method_59ea82((uint32_t)which - 1u);
+        }
+        break;
+    }
+    default:
+        NAV_FN_LOG(2u, fn_state_cb, 0x8e7u, 0x08400000u, "navigation_state_cb: unknown which: %d", which);
+        break;
+    }
+}
+
+/* 2.2.9.22 0x561e60 navigation_ui_rebuild_map_page_from_cache: 1 when the map page was rebuilt. */
+int32_t navigation_ui_rebuild_map_page_from_cache_561e60(void)
+{
+    g2_navigation_ui_data_t *const nav = &g2_navigation_ui_data_202c0d70;
+    if (g2_navigation_flag_20074fe6 == 0u || nav->info.valid != 1u) {
+        NAV_FN_LOG(2u, fn_rebuild, 0x920u, 0x08800000u,
+                   "rebuild map page: cache unavailable (ready=%d, basic_valid=%d)", g2_navigation_flag_20074fe6,
+                   nav->info.valid);
+        return 0;
+    }
+    if (g2_nav_calibrate_anim_20074750 != NULL) {
+        generic_animation_destroy_463e1c(g2_nav_calibrate_anim_20074750, 1u);
+        g2_nav_calibrate_anim_20074750 = NULL;
+    }
+    (void)navigation_ui_create_map_page_54692c();
+    g2_navigation_ui_state_20074fed = NAV_STATE_MAP;
+    g2_nav_container_b_shown_2007473c = 0u;
+    g2_nav_animation_running_20074fec = 0u;
+    g2_navigation_menu_nodes_200034f0[0].name =
+        audio_uart_page_45fffe(nav_id_travel_mode, audio_uart_page_460084(nav_id_travel_mode));
+    g2_navigation_menu_nodes_200034f0[1].name =
+        audio_uart_page_45fffe(nav_id_end_session, audio_uart_page_460084(nav_id_end_session));
+    g2_navigation_menu_modes_200034b0[0].name = audio_uart_page_45fffe(nav_id_walk, audio_uart_page_460084(nav_id_walk));
+    g2_navigation_menu_modes_200034b0[1].name =
+        audio_uart_page_45fffe(nav_id_cycling, audio_uart_page_460084(nav_id_cycling));
+    menu_set_custom_46319e(g2_navigation_menu_nodes_200034f0, 2u, NAV_MENU_OWNER, 0u);
+    menu_set_deadline_cb_468a48(navigation_menu_loading_timeout_cb_562190);
+    NAV_FN_LOG(3u, fn_rebuild, 0x943u, 0x0cc00000u,
+               "rebuild map page from cache: back to MAP_DISP (method=%u, mini=%d, max=%d)",
+               nav->info.navigate_work_method, nav->mini_map_ready, nav->max_map_ready);
+    return 1;
+}
+
+/* 2.2.9.22 0x562014 nav_handle_menu_timeout */
+void nav_handle_menu_timeout_562014(uint32_t req)
+{
+    if (req == 0u || req != g2_navigation_menu_req_20076b1c) {
+        NAV_FN_LOG(2u, fn_menu_timeout, 0x952u, 0x08800000u,
+                   "nav_handle_menu_timeout: already handled or stale (req=%u, cur=%u), skip", req,
+                   g2_navigation_menu_req_20076b1c);
+        return;
+    }
+    NAV_FN_LOG(2u, fn_menu_timeout, 0x955u, 0x08400000u, "navigation: menu loading timeout, req=%u", req);
+    g2_navigation_menu_req_20076b1c = 0u;
+    g2_navigation_pending_method_20076b20 = 0u;
+    NAV_FN_LOG(3u, fn_menu_timeout, 0x958u, 0x0c400000u, "nav_handle_menu_timeout: g_navigation_pending_method = %d",
+               g2_navigation_pending_method_20076b20);
+    if (g2_navigation_ui_state_20074fed == NAV_STATE_ROUTE_LOADING) {
+        NAV_FN_LOG(3u, fn_menu_timeout, 0x95au, 0x0c000000u, "nav_handle_menu_timeout: jump to error page");
+        audio_uart_page_44d878(g2_navigation_page_root_20074718);
+        g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
+        navigation_ui_create_break_exit_page_5476e4();
+        g2_nav_var_2007474c = 1u;
+        nav_write_exit_record(3u);   /* ROM 0x7b7f60 {4, 3} */
+        g2_nav_var_20074748 = NAV_EXIT_COUNTDOWN;
+    }
+}
+
+/* 2.2.9.22 0x56217a: drop the in-flight request (navigation data handler). */
+void navigation_menu_req_reset_56217a(void)
+{
+    g2_navigation_menu_req_20076b1c = 0u;
+    g2_navigation_pending_method_20076b20 = 0u;
+}
+
+/* 2.2.9.22 0x562190 navigation_menu_loading_timeout_cb: menu-framework deadline callback. */
+void navigation_menu_loading_timeout_cb_562190(uint32_t req)
+{
+    NAV_FN_LOG(3u, fn_timeout_cb, 0x971u, 0x0c000000u, "navigation_menu_loading_timeout_cb: nav_handle_menu_timeout");
+    nav_handle_menu_timeout_562014(req);
+}
+
+/* 2.2.9.22 0x5621e8 navigation_menu_loading_fallback_tick: after 7 s without a switch answer the master
+ * sends 0xfb to its own UI. */
+void navigation_menu_loading_fallback_tick_5621e8(void)
+{
+    if (g2_navigation_menu_req_20076b1c == 0u || audio_uart_device_role_get() != 1u)
+        return;
+    const uint32_t elapsed = osKernelGetTickCount() - g2_navigation_menu_req_tick_20076b24;
+    if (elapsed < NAV_MENU_FALLBACK_MS) {
+        NAV_FN_LOG(3u, fn_fallback_tick, 0x980u, 0x0c000000u,
+                   "navigation_menu_loading_fallback_tick: elapsed < NAV_MENU_LOADING_FALLBACK_MS");
+        return;
+    }
+    NAV_FN_LOG(2u, fn_fallback_tick, 0x983u, 0x08400000u,
+               "navigation: menu loading fallback timeout fired (elapsed=%u ms)", elapsed);
+    uint8_t msg[6];
+    aeabi_memset_43c0e4(msg, sizeof msg, 0);
+    msg[0] = NAV_CMD_SWITCH_FALLBACK;
+    (void)audio_uart_master_display_refresh(NAV_APP_ID, msg, 6u, 0u);
+}
+#endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
+
 int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t length);
 
 /* Returns -1 for an empty message. The stock function has no other return

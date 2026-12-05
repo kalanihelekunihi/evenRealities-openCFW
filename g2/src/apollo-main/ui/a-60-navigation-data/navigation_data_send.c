@@ -543,3 +543,118 @@ int32_t navigation_send_type_15_allocating(uint32_t heading)
     file_heap_free(buf);
     return result;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 navigation_data_handler.c request notifications (new in 2.2.9.22). Same allocating shape as the
+ * older notify senders, but an encode failure is logged and returns -1, and a non-zero BLE result is logged. */
+#define NDS_LOG(level, fn, line, mask, fmt, ...)                                                          \
+    do {                                                                                                  \
+        if ((audio_log_flags() & 2u) != 0u)                                                               \
+            audio_log_extended((level), module_tag, source_file, (fn), (line), fmt, ##__VA_ARGS__);      \
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)                             \
+            (void)compress_log_output((mask), "[navigation.datahandler]" fmt,                            \
+                                      "[navigation.datahandler]" fmt, ##__VA_ARGS__);                    \
+    } while (0)
+
+static const char fn_end_session[] = "navigation_ui_notify_request_end_session";                 /* ROM 0x766170 */
+static const char fn_switch_method[] = "navigation_ui_notify_request_switch_transport_method";    /* ROM 0x74373c */
+
+/* 2.2.9.22 0x59e8b0 navigation_ui_notify_request_end_session: type 20, which 3, value 0. */
+int32_t navigation_notify_request_end_session_59e8b0(void)
+{
+    g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
+    if (msg == NULL) {
+        NDS_LOG(1u, fn_end_session, 0x111u, 0x04000000u,
+                "navigation_ui_notify_request_end_session: malloc failed for nav_msg_ptr");
+        return -1;
+    }
+    uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
+    if (buf == NULL) {
+        NDS_LOG(1u, fn_end_session, 0x117u, 0x04000000u,
+                "navigation_ui_notify_request_end_session: malloc failed for resp_buf_ptr");
+        file_heap_free(msg);
+        return -1;
+    }
+    aeabi_memset_43c0e4(msg, NAV_MSG_SIZE, 0);
+    aeabi_memset_43c0e4(buf, NAV_TX_BUF_SIZE, 0);
+    msg->type = 20u;
+    msg->input = 0u;
+    msg->which = 3u;
+    msg->u.value = 0u;
+    g2_pb_ostream_t stream = pb_ostream_from_buffer(buf, NAV_TX_BUF_SIZE);
+    if (!pb_encode(&stream, g2_nav_msg_fields_7798a4, msg)) {
+        NDS_LOG(1u, fn_end_session, 0x126u, 0x04000000u, "navigation_ui_notify_request_end_session: encode failed");
+        file_heap_free(msg);
+        file_heap_free(buf);
+        return -1;
+    }
+    const int32_t result = (int32_t)Thread_MsgPbNotifyByBle(NAV_BLE_SERVICE, NAV_BLE_COMMAND, buf,
+                                                            (uint16_t)stream.bytes_written);
+    if (result != 0)
+        NDS_LOG(2u, fn_end_session, 0x12fu, 0x08400000u,
+                "navigation_ui_notify_request_end_session: BLE fail code = %d", result);
+    file_heap_free(msg);
+    file_heap_free(buf);
+    return result;
+}
+
+/* 2.2.9.22 0x59ea82 navigation_ui_notify_request_switch_transport_method: type 18, which 11, method word. */
+int32_t navigation_notify_request_switch_transport_method_59ea82(uint32_t method)
+{
+    g2_nav_msg_t *msg = file_heap_allocate(NAV_MSG_SIZE);
+    if (msg == NULL) {
+        NDS_LOG(1u, fn_switch_method, 0x141u, 0x04000000u,
+                "navigation_ui_notify_request_switch_transport_method: malloc failed for nav_msg_ptr");
+        return -1;
+    }
+    uint8_t *buf = file_heap_allocate(NAV_TX_BUF_SIZE);
+    if (buf == NULL) {
+        NDS_LOG(1u, fn_switch_method, 0x147u, 0x04000000u,
+                "navigation_ui_notify_request_switch_transport_method: malloc failed for resp_buf_ptr");
+        file_heap_free(msg);
+        return -1;
+    }
+    aeabi_memset_43c0e4(msg, NAV_MSG_SIZE, 0);
+    aeabi_memset_43c0e4(buf, NAV_TX_BUF_SIZE, 0);
+    NDS_LOG(3u, fn_switch_method, 0x14eu, 0x0c400000u,
+            "navigation_ui_notify_request_switch_transport_method: navigate_method=%d", method);
+    msg->type = 18u;
+    msg->input = 0u;
+    msg->which = 11u;
+    msg->u.value32 = method;
+    g2_pb_ostream_t stream = pb_ostream_from_buffer(buf, NAV_TX_BUF_SIZE);
+    if (!pb_encode(&stream, g2_nav_msg_fields_7798a4, msg)) {
+        NDS_LOG(1u, fn_switch_method, 0x158u, 0x04000000u,
+                "navigation_ui_notify_request_switch_transport_method: encode failed");
+        file_heap_free(msg);
+        file_heap_free(buf);
+        return -1;
+    }
+    const int32_t result = (int32_t)Thread_MsgPbNotifyByBle(NAV_BLE_SERVICE, NAV_BLE_COMMAND, buf,
+                                                            (uint16_t)stream.bytes_written);
+    if (result != 0)
+        NDS_LOG(2u, fn_switch_method, 0x161u, 0x08400000u,
+                "navigation_ui_notify_request_switch_transport_method: BLE fail code = %d", result);
+    file_heap_free(msg);
+    file_heap_free(buf);
+    return result;
+}
+
+/* 2.2.9.22 0x59ed14 (new): type 19, which 3, one value byte; the transport-method switch request / reply path of
+ * navigation_ui_reflash_page_handler 0x5623a0. Same shared message and buffer as the other shared senders. */
+int32_t navigation_send_type_19_shared_59ed14(uint8_t input, uint8_t value)
+{
+    g2_nav_msg_t *msg = &g2_nav_msg_shared_20358dd4;
+    aeabi_memset_43c0e4(msg, NAV_MSG_SIZE, 0);
+    aeabi_memset_43c0e4(g2_nav_tx_buf_20350430, NAV_TX_BUF_SIZE, 0);
+    msg->type = 19u;
+    msg->input = input;
+    msg->which = 3u;
+    msg->u.value = value;
+    g2_pb_ostream_t stream = pb_ostream_from_buffer(g2_nav_tx_buf_20350430, NAV_TX_BUF_SIZE);
+    if (!pb_encode(&stream, g2_nav_msg_fields_7798a4, msg))
+        return 0;
+    return (int32_t)Thread_MsgPbTxByBle(NAV_BLE_SERVICE, NAV_BLE_COMMAND, g2_nav_tx_buf_20350430,
+                                        (uint16_t)stream.bytes_written);
+}
+#endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
