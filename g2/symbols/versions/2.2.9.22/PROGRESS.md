@@ -2403,6 +2403,16 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
   evenhub_main_widget_id_clear_4a0f0a (startup widget id = 0).
 - With this every evenhub_menu entry point is wired (validate in the parser is next: E3f).
 
+### evenhub E3f: evenhub_data_parser 922 switch (real start 0x4ec2e0) (00:44 CST; bar eu: ident 238 DIFF = base, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+- all 922 lines 618..875 (create 639..707, rebuild 721..779, text 790..795, shutdown 803..808, hb 831/834, audio 840/843,
+  imu 849..857, menu failed 866/875); image/unknown lines were already done in E3a.
+- create: evenhub_menu_validate_4f2b92(msg+0x379c, has-menu msg+0x3798) after the capture check (line 687, reply 1/4/1, -4);
+  already running: same widget id -> lines 701/702 only; different -> line 704, RequestDisplayExit(0) (audio_uart_master_control),
+  AsyncRequestDisplayStartUp(0xe0, data, len, 800) (audio_system_alert_command_45a8ee), line 707, start record 0x40101.
+- rebuild: validate(msg+0x3798, has-menu msg+0x3794) (line 769, reply 8/8/7, -4).
+- new cmd 0x17 / which 0x1a (menu subitem switch response): lines 816/819/825, forwarded with RequestDisplayReflash.
+- Next E3g: evenhub_ui_page_create (0x4a24fc) / page_rebuild (0x4a2ee4) 922 line pass + evenhub_menu_apply_4f35ac(menu, has, 0/1).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

@@ -34,6 +34,10 @@
 #define EVENHUB_TAG_CREATE 3u
 #define EVENHUB_TAG_IMG_RAW 5u
 #define EVENHUB_TAG_REBUILD 7u
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#define EVENHUB_CMD_MENU_SWITCH_RES 0x17u
+#define EVENHUB_TAG_MENU_SWITCH_RES 0x1au
+#endif
 
 /* Image raw-data reply status (evenhub_send_image_raw_data_response_4da4a4). */
 #define EVENHUB_IMG_STATUS_OK 4u
@@ -398,6 +402,33 @@ static const char s_overflow_s[] =
     "[evenhub.data_parser]evenhub_data_parser receive update image raw data packet from APP, but "
     "Map_Fragment_Packet_Size is greater than Map_Total_Size. exit! Map_Fragment_Packet_Size = %d, "
     "Map_Total_Size = %d"; /* ROM 0x6d1074 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char s_menu_invalid[] = "evenhub_data_parser menu validate failed"; /* ROM 0x7645f0 */
+static const char s_menu_invalid_s[] = "[evenhub.data_parser]evenhub_data_parser menu validate failed"; /* ROM 0x72b750 */
+static const char s_same_widget[] =
+    "evenhub_data_parser receive create startup page packet from APP, same widget_id = %d"; /* ROM 0x6fead4 */
+static const char s_same_widget_s[] = "[evenhub.data_parser]evenhub_data_parser receive create startup page packet from "
+                                      "APP, same widget_id = %d"; /* ROM 0x6f1550 */
+static const char s_do_nothing[] = "do nothing"; /* ROM 0x7b4820 */
+static const char s_diff_widget[] =
+    "evenhub_data_parser receive create startup page packet from APP, different widget_id = %d"; /* ROM 0x6fb4cc */
+static const char s_diff_widget_s[] = "[evenhub.data_parser]evenhub_data_parser receive create startup page packet from "
+                                      "APP, different widget_id = %d"; /* ROM 0x6f0a6c */
+static const char s_menu_sw[] = "evenhub_data_parser receive menu subitem switch response from APP"; /* ROM 0x72194c */
+static const char s_menu_sw_s[] =
+    "[evenhub.data_parser]evenhub_data_parser receive menu subitem switch response from APP"; /* ROM 0x6feb84 */
+static const char s_not_menu_sw[] = "which_Msg_Ctx is not MenuSubRes_tag. exit! received msgTag is %d"; /* ROM 0x721990 */
+static const char s_not_menu_sw_s[] =
+    "[evenhub.data_parser]which_Msg_Ctx is not MenuSubRes_tag. exit! received msgTag is %d"; /* ROM 0x6febdc */
+static const char s_menu_sw_sent[] = "evenhub_data_parser send menu switch response to UI: ret = %d"; /* ROM 0x72b810 */
+static const char s_menu_sw_sent_s[] =
+    "[evenhub.data_parser]evenhub_data_parser send menu switch response to UI: ret = %d"; /* ROM 0x703c20 */
+extern int32_t evenhub_menu_validate_4f2b92(const void *menu, uint8_t present);
+extern uint32_t evenhub_main_widget_id_4935fe(void);
+extern void audio_uart_master_control(uint32_t extra); /* RequestDisplayExit, 922 0x46a52a */
+extern uint32_t audio_system_alert_command_45a8ee(uint32_t target, uint32_t payload, uint32_t length,
+                                                  uint32_t value); /* AsyncRequestDisplayStartUp, 922 0x45d380 */
+#endif
 static const char s_unknown[] =
     "evenhub_data_parser receive unknown command, exit. cmd = %d"; /* ROM 0x714ecc */
 static const char s_unknown_s[] =
@@ -639,9 +670,9 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
     uint32_t ret;
 
     evenhub_data_mutex_init_4d9b34();
-    DP_LOG(4, 0x210, 0x10400000u, s_enter, s_enter_s, len);
+    DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 618, 0x210), 0x10400000u, s_enter, s_enter_s, len);
     if (len == 0u) {
-        DP_LOG(1, 0x212, 0x4000000u, s_len0, s_len0_s);
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 620, 0x212), 0x4000000u, s_len0, s_len0_s);
         return -2;
     }
 
@@ -649,7 +680,7 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
     audio_uart_buffer_zero(msg, sizeof(*msg), 0u);
     stream = audio_uart_pb_stream_init(data, len);
     if ((uint8_t)audio_uart_pb_decode(&stream, g2_evenhub_pb_msg_fields_77754c, msg) == 0u) {
-        DP_LOG(1, 0x21a, 0x4400000u, s_decode, s_decode_s,
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 628, 0x21a), 0x4400000u, s_decode, s_decode_s,
                (stream.errmsg != NULL) ? stream.errmsg : dp_none);
         return -3;
     }
@@ -657,25 +688,34 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
     cmd = msg->cmd;
     seq = msg->seq;
     which = msg->which;
-    DP_LOG(4, 0x221, 0x10c00000u, s_cmd, s_cmd_s, (uint32_t)cmd, (uint32_t)seq, (uint32_t)which);
+    DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 635, 0x221), 0x10c00000u, s_cmd, s_cmd_s, (uint32_t)cmd, (uint32_t)seq, (uint32_t)which);
 
     switch (cmd) {
     case EVENHUB_CMD_CREATE:
-        DP_LOG(4, 0x225, 0x10000000u, s_create, s_create_s);
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 639, 0x225), 0x10000000u, s_create, s_create_s);
         if (which != EVENHUB_TAG_CREATE) {
-            DP_LOG(1, 0x228, 0x4400000u, s_not_create, s_not_create_s, (uint32_t)which);
+            DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 642, 0x228), 0x4400000u, s_not_create, s_not_create_s, (uint32_t)which);
             return -1;
         }
-        count = evenhub_count_event_capture(&msg->u.create, 0x22f, 0x237);
+        count = evenhub_count_event_capture(&msg->u.create, G2_FW_SINCE(2, 2, 9, 22, 649, 0x22f),
+                                            G2_FW_SINCE(2, 2, 9, 22, 657, 0x237));
         if (count < 0) {
             (void)evenhub_send_reply_4d9c86(1u, seq, 4u, 2u);
             return -4;
         }
         if ((uint32_t)count >= EVENHUB_MAX_EVENT_CAPTURE) {
-            DP_LOG(1, 0x24d, 0x4400000u, s_capture, s_capture_s, (uint32_t)count);
+            DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 679, 0x24d), 0x4400000u, s_capture, s_capture_s, (uint32_t)count);
             (void)evenhub_send_reply_4d9c86(1u, seq, 4u, 1u);
             return -4;
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x4ec736: has-menu at msg +0x3798, menu at +0x379c. */
+        if (evenhub_menu_validate_4f2b92(&msg->menu_area[4], msg->menu_area[0]) != 0) {
+            DP_LOG(1, 687, 0x4000000u, s_menu_invalid, s_menu_invalid_s);
+            (void)evenhub_send_reply_4d9c86(1u, seq, 4u, 1u);
+            return -4;
+        }
+#endif
         /* Only a master arm whose EvenHub app is not yet running starts it with this packet. */
         if (audio_uart_device_role_get() == 1u &&
             audio_quicklist_refresh_enabled_4434d0(EVENHUB_APP_ID) == 0u) {
@@ -685,90 +725,118 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
             record = g2_evenhub_start_record_init;
             record.widget = msg->startup_widget;
             audio_uart_ring_wear_persist_48eb32(EVENHUB_START_RECORD_KEY, 2u, &record);
-            DP_LOG(4, 0x256, 0x10400000u, s_create_sent, s_create_sent_s, ret);
+            DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 696, 0x256), 0x10400000u, s_create_sent, s_create_sent_s, ret);
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x4ec830: already running: same widget does nothing, another widget restarts the app. */
+        else if (evenhub_ui_running(EVENHUB_APP_ID)) {
+            evenhub_start_record_t record;
+
+            if (evenhub_main_widget_id_4935fe() == msg->startup_widget) {
+                DP_LOG(3, 701, 0xc400000u, s_same_widget, s_same_widget_s, msg->startup_widget);
+                DP_LOG(3, 702, 0xc000000u, s_do_nothing, s_do_nothing);
+            } else {
+                DP_LOG(3, 704, 0xc400000u, s_diff_widget, s_diff_widget_s, msg->startup_widget);
+                audio_uart_master_control(0u);
+                ret = audio_system_alert_command_45a8ee(EVENHUB_APP_ID, (uint32_t)(uintptr_t)data, (uint16_t)len, 800u);
+                DP_LOG(3, 707, 0xc400000u, s_create_sent, s_create_sent_s, ret);
+                record = g2_evenhub_start_record_init;
+                record.widget = msg->startup_widget;
+                audio_uart_ring_wear_persist_48eb32(EVENHUB_START_RECORD_KEY, 2u, &record);
+            }
+        }
+#endif
         return 0;
 
     case EVENHUB_CMD_REBUILD:
-        DP_LOG(4, 0x25e, 0x10000000u, s_rebuild, s_rebuild_s);
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 721, 0x25e), 0x10000000u, s_rebuild, s_rebuild_s);
         if (which != EVENHUB_TAG_REBUILD) {
-            DP_LOG(1, 0x261, 0x4400000u, s_not_rebuild, s_not_rebuild_s, (uint32_t)which);
+            DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 724, 0x261), 0x4400000u, s_not_rebuild, s_not_rebuild_s, (uint32_t)which);
             return -1;
         }
-        count = evenhub_count_event_capture(&msg->u.create, 0x268, 0x270);
+        count = evenhub_count_event_capture(&msg->u.create, G2_FW_SINCE(2, 2, 9, 22, 731, 0x268),
+                                            G2_FW_SINCE(2, 2, 9, 22, 739, 0x270));
         if (count < 0) {
             (void)evenhub_send_reply_4d9c86(8u, seq, 8u, 7u);
             return -4;
         }
         if ((uint32_t)count >= EVENHUB_MAX_EVENT_CAPTURE) {
-            DP_LOG(1, 0x286, 0x4400000u, s_capture, s_capture_s, (uint32_t)count);
+            DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 761, 0x286), 0x4400000u, s_capture, s_capture_s, (uint32_t)count);
             (void)evenhub_send_reply_4d9c86(8u, seq, 8u, 7u);
             return -4;
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x4ecc08: rebuild has-menu at msg +0x3794, menu at +0x3798. */
+        if (evenhub_menu_validate_4f2b92(msg->menu_area, (uint8_t)msg->startup_widget) != 0) {
+            DP_LOG(1, 769, 0x4000000u, s_menu_invalid, s_menu_invalid_s);
+            (void)evenhub_send_reply_4d9c86(8u, seq, 8u, 7u);
+            return -4;
+        }
+#endif
         if (evenhub_ui_running(EVENHUB_APP_ID)) {
             ret = audio_uart_master_display_refresh(EVENHUB_APP_ID, data, (uint16_t)len, 0u);
-            DP_LOG(4, 0x28e, 0x10400000u, s_rebuild_sent, s_rebuild_sent_s, ret);
+            DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 777, 0x28e), 0x10400000u, s_rebuild_sent, s_rebuild_sent_s, ret);
         } else {
-            DP_LOG(1, 0x290, 0x4000000u, s_rebuild_idle, s_rebuild_idle_s);
+            DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 779, 0x290), 0x4000000u, s_rebuild_idle, s_rebuild_idle_s);
             (void)evenhub_send_reply_4d9c86(8u, seq, 8u, 7u);
         }
         return 0;
 
     case EVENHUB_CMD_TEXT_UPGRADE:
-        DP_LOG(4, 0x29b, 0x10000000u, s_text, s_text_s);
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 790, 0x29b), 0x10000000u, s_text, s_text_s);
         if (evenhub_ui_running(EVENHUB_APP_ID)) {
             ret = audio_uart_master_display_refresh(EVENHUB_APP_ID, data, (uint16_t)len, 0u);
-            DP_LOG(4, 0x29e, 0x10400000u, s_rebuild_sent, s_rebuild_sent_s, ret);
+            DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 793, 0x29e), 0x10400000u, s_rebuild_sent, s_rebuild_sent_s, ret);
             return 0;
         }
         /* Stock reuses the rebuild "not running" message here. */
-        DP_LOG(1, 0x2a0, 0x4000000u, s_rebuild_idle, s_rebuild_idle_s);
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 795, 0x2a0), 0x4000000u, s_rebuild_idle, s_rebuild_idle_s);
         return evenhub_send_reply_4d9c86(6u, seq, 10u, 9u);
 
     case EVENHUB_CMD_SHUTDOWN:
-        DP_LOG(4, 0x2a8, 0x10000000u, s_shutdown, s_shutdown_s);
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 803, 0x2a8), 0x10000000u, s_shutdown, s_shutdown_s);
         if (evenhub_ui_running(EVENHUB_APP_ID)) {
             ret = audio_uart_master_display_refresh(EVENHUB_APP_ID, data, (uint16_t)len, 0u);
-            DP_LOG(4, 0x2ab, 0x10400000u, s_shutdown_sent, s_shutdown_sent_s, ret);
+            DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 806, 0x2ab), 0x10400000u, s_shutdown_sent, s_shutdown_sent_s, ret);
             return 0;
         }
-        DP_LOG(1, 0x2ad, 0x4000000u, s_shutdown_idle, s_shutdown_idle_s);
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 808, 0x2ad), 0x4000000u, s_shutdown_idle, s_shutdown_idle_s);
         return evenhub_send_reply_4d9c86(10u, seq, 0xcu, 0xbu);
 
     case EVENHUB_CMD_HEARTBEAT:
-        DP_LOG(4, 0x2b5, 0x10000000u, s_heartbeat, s_heartbeat_s);
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 831, 0x2b5), 0x10000000u, s_heartbeat, s_heartbeat_s);
         if (evenhub_ui_running(EVENHUB_APP_ID)) {
             ret = audio_uart_master_display_refresh(EVENHUB_APP_ID, data, (uint16_t)len, 0u);
-            DP_LOG(4, 0x2b8, 0x10400000u, s_heartbeat_sent, s_heartbeat_sent_s, ret);
+            DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 834, 0x2b8), 0x10400000u, s_heartbeat_sent, s_heartbeat_sent_s, ret);
         }
         return 0;
 
     case EVENHUB_CMD_AUDIO_CTRL:
-        DP_LOG(4, 0x2be, 0x10000000u, s_audio, s_audio_s);
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 840, 0x2be), 0x10000000u, s_audio, s_audio_s);
         if (evenhub_ui_running(EVENHUB_APP_ID)) {
             ret = audio_uart_master_display_refresh(EVENHUB_APP_ID, data, (uint16_t)len, 0u);
-            DP_LOG(4, 0x2c1, 0x10400000u, s_audio_sent, s_audio_sent_s, ret);
+            DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 843, 0x2c1), 0x10400000u, s_audio_sent, s_audio_sent_s, ret);
         }
         return 0;
 
     case EVENHUB_CMD_OPEN_IMU:
-        DP_LOG(4, 0x2c7, 0x10000000u, s_imu, s_imu_s);
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 849, 0x2c7), 0x10000000u, s_imu, s_imu_s);
         if (!evenhub_ui_running(EVENHUB_APP_ID))
             return 0;
-        DP_LOG(4, 0x2c9, 0x10800000u, s_imu_sent, s_imu_sent_s, msg->u.imu.enable,
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 851, 0x2c9), 0x10800000u, s_imu_sent, s_imu_sent_s, msg->u.imu.enable,
                msg->u.imu.report_frq);
         (void)common_imu_setting_4da720(msg->u.imu.enable, msg->u.imu.report_frq);
         if (msg->u.imu.enable == 1u) {
-            DP_LOG(3, 0x2cc, 0xc000000u, s_imu_open, s_imu_open_s);
+            DP_LOG(3, G2_FW_SINCE(2, 2, 9, 22, 854, 0x2cc), 0xc000000u, s_imu_open, s_imu_open_s);
             g2_evenhub_imu_enabled = 1u;
         } else {
-            DP_LOG(3, 0x2cf, 0xc000000u, s_imu_close, s_imu_close_s);
+            DP_LOG(3, G2_FW_SINCE(2, 2, 9, 22, 857, 0x2cf), 0xc000000u, s_imu_close, s_imu_close_s);
             g2_evenhub_imu_enabled = 0u;
         }
         return evenhub_response_imu_ctr_4da60c(seq, msg->u.imu.enable);
 
     case EVENHUB_CMD_MENU_STARTUP_FAILED:
-        DP_LOG(4, 0x2d8, 0x10000000u, s_menu_failed, s_menu_failed_s);
+        DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 866, 0x2d8), 0x10000000u, s_menu_failed, s_menu_failed_s);
         if (evenhub_ui_running(EVENHUB_LOADING_APP_ID)) {
             evenhub_loading_reflash_t pkt;
             const char *text = msg->u.menu_failed.text;
@@ -780,12 +848,27 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
             (void)audio_settings_copy_text(pkt.text, text, g2_log_module_length(text));
             ret = audio_uart_master_display_refresh(EVENHUB_LOADING_APP_ID, &pkt,
                                                     (uint16_t)(g2_log_module_length(text) + 2u), 0u);
-            DP_LOG(4, 0x2e1, 0x10400000u, s_loading_sent, s_loading_sent_s, ret);
+            DP_LOG(4, G2_FW_SINCE(2, 2, 9, 22, 875, 0x2e1), 0x10400000u, s_loading_sent, s_loading_sent_s, ret);
         }
         return 0;
 
     case EVENHUB_CMD_IMAGE_RAW:
         return evenhub_parse_image_raw(msg, seq);
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case EVENHUB_CMD_MENU_SWITCH_RES:
+        /* 0x4ecf12: forwarded to the UI (reflash cmd 0x17 -> evenhub_menu_handle_switch_response). */
+        DP_LOG(4, 816, 0x10000000u, s_menu_sw, s_menu_sw_s);
+        if (which != EVENHUB_TAG_MENU_SWITCH_RES) {
+            DP_LOG(1, 819, 0x4400000u, s_not_menu_sw, s_not_menu_sw_s, (uint32_t)which);
+            return -1;
+        }
+        if (evenhub_ui_running(EVENHUB_APP_ID)) {
+            ret = audio_uart_master_display_refresh(EVENHUB_APP_ID, data, (uint16_t)len, 0u);
+            DP_LOG(4, 825, 0x10400000u, s_menu_sw_sent, s_menu_sw_sent_s, ret);
+        }
+        return 0;
+#endif
 
     default:
         DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 1028, 0x37d), 0x4400000u, s_unknown, s_unknown_s, (uint32_t)cmd);
