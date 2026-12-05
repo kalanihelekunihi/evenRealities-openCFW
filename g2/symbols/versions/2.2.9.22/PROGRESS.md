@@ -2387,6 +2387,15 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
 80 -> 106 bytes) likely carries field 14 at create. Then evenhub_ui_event_handler 922 (menu tick 0x4f486a / exit
 0x4f4996, lines), parser create/rebuild menu validate + widget-id check, page_create / rebuild menu apply.
 
+### evenhub E3d: text colour level (pb text field 14), both ends (00:32 CST; bar es: ident 238 DIFF = base, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+- a-27 common_text_config_t 922 layout: text_color_level +0x0c, text_align +0x0d, content[0x800] +0x0e (size 0x80e; old 0x814 layout kept under #else).
+- a-27 core: get_text_color_from_level_4f1724 (levels 0..4 -> 0x333333/0x666666/0x999999/0xcccccc/0xffffff, >=5 logs line 426 and uses 4),
+  common_text_set_color_4f15fe (line 361 on a missing label, else colour + line 369); common_text_create uses the level (memcpy copy, 922 lines).
+- a-14 evenhub_text_config_t mirror + evenhub_text_config_from_pb: level = pb+0x428 ? min(u32 pb+0x42c, 4) : 4.
+- a-14 reflash TEXT_UPGRADE 922 (0x4a4796): lines 1729/1759/1731; not-a-text-container line 1754 (new string ROM 0x71137c/0x6fee9c) + reply 9;
+  copy, optional colour level from msg+0x7f0/+0x7f4 -> common_text_set_color + pb fields; line 1748; inject 2; reply 8.
+- Untestable in the sim (no phone): the colour path itself; checked by disassembly only.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

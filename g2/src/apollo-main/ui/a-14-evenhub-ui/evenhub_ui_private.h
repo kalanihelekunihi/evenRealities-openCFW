@@ -108,12 +108,23 @@ typedef struct {
     uint8_t border_color;                /* +0x09 */
     uint8_t border_radius;               /* +0x0a */
     uint8_t padding;                     /* +0x0b */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t text_color_level;            /* +0x0c pb field 14 (0..4), default 4 */
+    uint8_t flag_10;                     /* +0x0d always 1 from EvenHub (text align) */
+    char content[0x800];                 /* +0x0e */
+} evenhub_text_config_t;
+_Static_assert(sizeof(evenhub_text_config_t) == 0x80e, "text config");
+/* 2.2.9.22 pb text record field 14 (text colour level): has at +0x428, value at +0x42c. */
+#define EVENHUB_PB_TEXT_HAS_COLOR(pb) (*((const uint8_t *)(pb) + 0x428u))
+#define EVENHUB_PB_TEXT_COLOR(pb) (*(const uint32_t *)((const uint8_t *)(pb) + 0x42cu))
+#else
     uint32_t text_color;                 /* +0x0c */
     uint8_t flag_10;                     /* +0x10 always 1 from EvenHub */
     char content[0x800];                 /* +0x11 */
     uint8_t reserved[3];
 } evenhub_text_config_t;
 _Static_assert(sizeof(evenhub_text_config_t) == 0x814, "text config");
+#endif
 
 typedef struct {
     int16_t x, y, width, height;         /* +0x00 */

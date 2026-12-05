@@ -275,8 +275,16 @@ static const char rf_text_s[] =
     "[evenhub.ui]evenhub_ui_page_create: receive text upgrade packet from APP"; /* ROM 0x6f3a70 */
 static const char rf_text_ok[] = "evenhub_ui_page_create: update text content success"; /* ROM 0x729aa0 */
 static const char rf_text_ok_s[] = "[evenhub.ui]evenhub_ui_page_create: update text content success"; /* ROM 0x70bda4 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 static const char rf_text_missing[] = "evenhub_ui_page_create: container_id=%u not found"; /* ROM 0x729ad4 */
 static const char rf_text_missing_s[] = "[evenhub.ui]evenhub_ui_page_create: container_id=%u not found"; /* ROM 0x70bde4 */
+#else
+static const char rf_text_bad[] =
+    "evenhub_ui_page_create: container_id=%u not found or not a text container"; /* ROM 0x71137c */
+static const char rf_text_bad_s[] =
+    "[evenhub.ui]evenhub_ui_page_create: container_id=%u not found or not a text container"; /* ROM 0x6fee9c */
+extern int32_t common_text_set_color_4f15fe(void *text, uint8_t level);
+#endif
 static const char rf_which[] = "evenhub_ui_page_create: unknown which_Msg_Ctx=%d"; /* ROM 0x729b08 */
 static const char rf_which_s[] = "[evenhub.ui]evenhub_ui_page_create: unknown which_Msg_Ctx=%d"; /* ROM 0x70be24 */
 static const char rf_shut[] = "evenhub_ui_page_create: receive shutdown packet from APP"; /* ROM 0x71564c */
@@ -633,7 +641,14 @@ void evenhub_text_config_from_pb_495f1a(const evenhub_pb_text_t *pb, evenhub_tex
     cfg->border_color = (uint8_t)pb->border_color;
     cfg->border_radius = (uint8_t)pb->border_radius;
     cfg->padding = (uint8_t)pb->padding;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (EVENHUB_PB_TEXT_HAS_COLOR(pb) != 0u)
+        cfg->text_color_level = (uint8_t)(EVENHUB_PB_TEXT_COLOR(pb) >= 5u ? 4u : EVENHUB_PB_TEXT_COLOR(pb));
+    else
+        cfg->text_color_level = 4u;
+#else
     cfg->text_color = 0xffffffu;
+#endif
     cfg->flag_10 = 1u;
     (void)audio_settings_copy_text(cfg->content, pb->content, 0x7ffu);
     cfg->content[0x7ff] = '\0';
@@ -878,6 +893,42 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
         }
         break;
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case EVENHUB_CMD_TEXT_UPGRADE:
+        /* 0x4a4796: only a text container with a handle; optional colour level (pb field 14). */
+        EH_LOG(4, rf_fn, 1729, 0x10000000u, rf_text, rf_text_s);
+        if (which != EVENHUB_WHICH_TEXT_UPGRADE) {
+            EH_LOG(1, rf_fn, 1759, 0x4400000u, rf_which, rf_which_s, which);
+            (void)evenhub_send_reply_4d9c86(6u, msg->seq, 10u, 9u);
+            break;
+        }
+        EH_LOG(4, rf_fn, 1731, 0x10000000u, rf_text, rf_text_s);
+        node = evenhub_container_list_find_by_id_493fa8(mgr, msg->value);
+        if (node == NULL || node->type != EVENHUB_CONTAINER_TEXT || node->ui == NULL) {
+            EH_LOG(1, rf_fn, 1754, 0x4400000u, rf_text_bad, rf_text_bad_s, msg->value);
+            (void)evenhub_send_reply_4d9c86(6u, msg->seq, 10u, 9u);
+            break;
+        }
+        {
+            uint8_t *text = (uint8_t *)node->ui;
+
+            (void)audio_settings_copy_text(text + 0x20, EVENHUB_MSG_TEXT(msg), 0x7ffu);
+            text[0x81f] = 0u;
+            if (*((const uint8_t *)msg + 0x7f0u) != 0u) {
+                uint32_t level = *(const uint32_t *)((const uint8_t *)msg + 0x7f4u);
+
+                if (level >= 5u)
+                    level = 4u;
+                (void)common_text_set_color_4f15fe(text, (uint8_t)level);
+                *((uint8_t *)node->pb + 0x428u) = 1u;
+                *(uint32_t *)((uint8_t *)node->pb + 0x42cu) = level;
+            }
+            EH_LOG(4, rf_fn, 1748, 0x10000000u, rf_text_ok, rf_text_ok_s);
+            (void)common_text_container_inject_event_4e033c(text, 2u, 0u, 0u);
+            (void)evenhub_send_reply_4d9c86(6u, msg->seq, 10u, 8u);
+        }
+        break;
+#else
     case EVENHUB_CMD_TEXT_UPGRADE:
         EH_LOG(4, rf_fn, 0x681, 0x10000000u, rf_text, rf_text_s);
         if (which != EVENHUB_WHICH_TEXT_UPGRADE) {
@@ -902,6 +953,8 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
             (void)evenhub_send_reply_4d9c86(6u, msg->seq, 10u, 8u);
         }
         break;
+
+#endif
 
     case EVENHUB_CMD_SHUTDOWN:
         if (which != EVENHUB_WHICH_SHUTDOWN) {

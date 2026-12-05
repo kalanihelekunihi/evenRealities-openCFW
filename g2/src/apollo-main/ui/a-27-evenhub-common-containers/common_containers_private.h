@@ -112,12 +112,20 @@ typedef struct {
     uint8_t border_color;              /* +0x09 grey index */
     uint8_t border_radius;             /* +0x0a */
     uint8_t padding;                   /* +0x0b */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t text_color_level;          /* +0x0c 0..4, see get_text_color_from_level_4f1724 */
+    uint8_t text_align;                /* +0x0d lv_text_align_t */
+    char content[COMMON_TEXT_LEN];     /* +0x0e */
+} common_text_config_t;
+_Static_assert(sizeof(common_text_config_t) == 0x80e, "text config");
+#else
     uint32_t text_color;               /* +0x0c 0xRRGGBB */
     uint8_t text_align;                /* +0x10 lv_text_align_t */
     char content[COMMON_TEXT_LEN];     /* +0x11 */
     uint8_t reserved[3];
 } common_text_config_t;
 _Static_assert(sizeof(common_text_config_t) == 0x814, "text config");
+#endif
 
 typedef int32_t (*common_text_event_cb_t)(uint8_t is_top, void *user);
 
