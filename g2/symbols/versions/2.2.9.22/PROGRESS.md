@@ -2436,6 +2436,21 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
   calls at 0x4bcd02. C goes in a-19 onboarding (no new .c). After navigation.
 - Then i18n (174-key table, see KNOWN GAP above) and changed-todo.
 
+### navigation_data_handler 922 rewrite (0x59f744) (01:01 CST; bar ex: ident 238 DIFF = base, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+- navigation_pb_data.c: root field_info_6d2d10 sized G2_FW_SINCE(48,40) words; 922 adds tags 11/12 (0x0001382e,
+  0x00013832 ...), two new 1-field descriptors g2_pb_msgdesc_7a2788 / 7a27a0 (field 0x40001204), submsg_info_756c48[11];
+  root field_count / largest_tag G2_FW_SINCE(12,10). All other 922 sub-descriptors word-identical to the existing C.
+- navigation_data_handler.c (all 922-gated): lines remapped (0x2d3->846, 0x2db->854, 0x2f8->917, mini map 1045..1141,
+  max map 1203..1266; mini/max logic itself unchanged, checked); location list check (total 0 or >20, or != name_cnt /
+  icon_cnt -> log 908 level 1 + navigation_send_type_1_shared(magic,1)), list->count = in->total; basic-info log replaced
+  by "nav: road_name..." (line 1003); new type 19 NAV_RX_SWITCH_METHOD (lines 863 / 867 bad tag / 878; page
+  [0xfa][magic][(u8)method] len 6 through the sync gate + refresh).
+- FOR KALANI (older versions, not changed): the navigation start record is unconditional in stock 8.4 (0x58cda4) and
+  922, but the C puts it inside the master `if` for every version. Fixed only under the 922 gate so older builds stay
+  byte-identical; the older-version fix is an intended correction to decide on.
+- Untestable in the sim (needs the phone app's navigation stream): all of the above; checked site by site against
+  v22922/d1/nav922.dis / nav84.dis.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

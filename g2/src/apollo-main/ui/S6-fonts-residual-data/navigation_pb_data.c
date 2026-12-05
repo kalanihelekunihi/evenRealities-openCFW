@@ -70,7 +70,7 @@ static const uint32_t field_info_78dd3c[1] = {
     0x40001204u,
 };
 /* ROM 0x6d2d10 */
-static const uint32_t field_info_6d2d10[40] = {
+static const uint32_t field_info_6d2d10[G2_FW_SINCE(2, 2, 9, 22, 48, 40)] = {
     0x00011206u, 0x00000000u, 0x00000000u, 0x00000001u,
     0x0001120au, 0x00000000u, 0x00000001u, 0x00000001u,
     0x0001380eu, 0x00000002u, 0x00000004u, 0x00000048u,
@@ -81,6 +81,12 @@ static const uint32_t field_info_6d2d10[40] = {
     0x00013822u, 0x00000002u, 0x00000004u, 0x0000004cu,
     0x00013826u, 0x00000002u, 0x00000004u, 0x00000004u,
     0x0001382au, 0x00000002u, 0x00000004u, 0x00000004u,
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 root 0x7a27b8 / fields 0x6ea4a8: tags 11 and 12, one-u32 submessages 0x7a2788 / 0x7a27a0
+     * (tag 12 = switch transport method, msg.type 19). */
+    0x0001382eu, 0x00000002u, 0x00000004u, 0x00000004u,
+    0x00013832u, 0x00000002u, 0x00000004u, 0x00000004u,
+#endif
 };
 static const pb_msgdesc_t g2_pb_msgdesc_77985c;
 static const pb_msgdesc_t g2_pb_msgdesc_7797cc;
@@ -90,6 +96,10 @@ static const pb_msgdesc_t g2_pb_msgdesc_779844;
 static const pb_msgdesc_t g2_pb_msgdesc_7797fc;
 static const pb_msgdesc_t g2_pb_msgdesc_779874;
 static const pb_msgdesc_t g2_pb_msgdesc_77988c;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const pb_msgdesc_t g2_pb_msgdesc_7a2788;
+static const pb_msgdesc_t g2_pb_msgdesc_7a27a0;
+#endif
 
 /* ROM 0x78f2e8 */
 static const pb_msgdesc_t *const submsg_info_78f2e8[1] = {NULL};
@@ -107,8 +117,23 @@ static const pb_msgdesc_t *const submsg_info_78f2d8[1] = {NULL};
 static const pb_msgdesc_t *const submsg_info_78f2ec[1] = {NULL};
 /* ROM 0x78f2f0 */
 static const pb_msgdesc_t *const submsg_info_78f2f0[1] = {NULL};
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x7b9670 / 0x7b9674 */
+static const pb_msgdesc_t *const submsg_info_7b9670[1] = {NULL};
+static const pb_msgdesc_t *const submsg_info_7b9674[1] = {NULL};
+/* 2.2.9.22 ROM 0x7b7f28 / 0x7b7f30 */
+static const uint32_t field_info_7b7f28[1] = {
+    0x40001204u,
+};
+static const uint32_t field_info_7b7f30[1] = {
+    0x40001204u,
+};
+/* 2.2.9.22 ROM 0x766144 */
+static const pb_msgdesc_t *const submsg_info_756c48[11] = {&g2_pb_msgdesc_77985c, &g2_pb_msgdesc_7797cc, &g2_pb_msgdesc_779814, &g2_pb_msgdesc_77982c, &g2_pb_msgdesc_779844, &g2_pb_msgdesc_7797fc, &g2_pb_msgdesc_779874, &g2_pb_msgdesc_77988c, &g2_pb_msgdesc_7a2788, &g2_pb_msgdesc_7a27a0, NULL};
+#else
 /* ROM 0x756c48 */
 static const pb_msgdesc_t *const submsg_info_756c48[9] = {&g2_pb_msgdesc_77985c, &g2_pb_msgdesc_7797cc, &g2_pb_msgdesc_779814, &g2_pb_msgdesc_77982c, &g2_pb_msgdesc_779844, &g2_pb_msgdesc_7797fc, &g2_pb_msgdesc_779874, &g2_pb_msgdesc_77988c, NULL};
+#endif
 /* ROM 0x77985c */
 static const pb_msgdesc_t g2_pb_msgdesc_77985c = {
     field_info_781340, submsg_info_78f2e8, NULL, NULL, 3u, 0u, 3u};
@@ -133,6 +158,13 @@ static const pb_msgdesc_t g2_pb_msgdesc_779874 = {
 /* ROM 0x77988c */
 static const pb_msgdesc_t g2_pb_msgdesc_77988c = {
     field_info_78dd3c, submsg_info_78f2f0, NULL, NULL, 1u, 0u, 1u};
-/* ROM 0x7798a4, navigation message (a-60/a-61 navigation data) */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x7a2788 / 0x7a27a0 */
+static const pb_msgdesc_t g2_pb_msgdesc_7a2788 = {
+    field_info_7b7f28, submsg_info_7b9670, NULL, NULL, 1u, 0u, 1u};
+static const pb_msgdesc_t g2_pb_msgdesc_7a27a0 = {
+    field_info_7b7f30, submsg_info_7b9674, NULL, NULL, 1u, 0u, 1u};
+#endif
+/* ROM 0x7798a4 (2.2.9.22 0x7a27b8), navigation message (a-60/a-61 navigation data) */
 const pb_msgdesc_t g2_nav_msg_fields_7798a4 = {
-    field_info_6d2d10, submsg_info_756c48, NULL, NULL, 10u, 0u, 10u};
+    field_info_6d2d10, submsg_info_756c48, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 12u, 10u), 0u, G2_FW_SINCE(2, 2, 9, 22, 12u, 10u)};

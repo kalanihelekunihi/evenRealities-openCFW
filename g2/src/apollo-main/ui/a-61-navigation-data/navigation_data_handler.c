@@ -51,6 +51,9 @@ enum {
     NAV_RX_RECALCULATING = 10u,
     NAV_RX_COMPLETE = 11u,
     NAV_RX_EXIT = 12u,
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    NAV_RX_SWITCH_METHOD = 19u,
+#endif
 };
 
 /* ---- nanopb message (0x2024 bytes) ---- */
@@ -122,6 +125,11 @@ typedef struct {
         struct {
             uint8_t value;                /* +0x004 */
         } type1;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        struct {
+            uint32_t method;              /* +0x004 which 12 (pb tag 12) */
+        } switch_method;
+#endif
         uint8_t raw[NAV_MSG_SIZE - 4u];
     } u;                                  /* +0x004 */
 } g2_nav_pb_msg_t;
@@ -337,8 +345,10 @@ static const char msg_decode_failed[] = "navigation protobuf decode failed: %s\n
 static const char msg_decode_failed_s[] = "[navigation.datahandler]navigation protobuf decode failed: %s\n"; /* ROM 0x70cda4 */
 static const char msg_location[] = "location_name[%d] = %s,location_icon_index[%d] = %d"; /* ROM 0x72aebc */
 static const char msg_location_s[] = "[navigation.datahandler]location_name[%d] = %s,location_icon_index[%d] = %d"; /* ROM 0x6f46e8 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 static const char msg_basic_info[] = "distance = %s,road_name = %s,spend_time = %s,remain_distance = %s,eta_time = %s,speed = %s,navigate_work_method = %d"; /* ROM 0x6d6650 */
 static const char msg_basic_info_s[] = "[navigation.datahandler]distance = %s,road_name = %s,spend_time = %s,remain_distance = %s,eta_time = %s,speed = %s,navigate_work_method = %d"; /* ROM 0x6d3e10 */
+#endif
 static const char msg_mini_first_overflow[] = "first mini map fragment size overflow: %d > %d, clear cache"; /* ROM 0x716588 */
 static const char msg_mini_first_overflow_s[] = "[navigation.datahandler]first mini map fragment size overflow: %d > %d, clear cache"; /* ROM 0x6e8bd8 */
 static const char msg_mini_single[] = "mini map complete (single fragment), total_size=%d, compress_mode=%d"; /* ROM 0x6fb69c */
@@ -365,6 +375,25 @@ static const char msg_max_all[] = "received all map data!!!! ,total size = %d"; 
 static const char msg_max_all_s[] = "[navigation.datahandler]received all map data!!!! ,total size = %d"; /* ROM 0x703dfc */
 static const char msg_max_overflow[] = "over max map raw data size,clear cache data"; /* ROM 0x740314 */
 static const char msg_max_overflow_s[] = "[navigation.datahandler]over max map raw data size,clear cache data"; /* ROM 0x703e40 */
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char msg_road[] = "nav: road_name = %s,navigate_work_method = %d"; /* ROM 0x75a938 */
+static const char msg_road_s[] = "[navigation.datahandler]nav: road_name = %s,navigate_work_method = %d"; /* ROM 0x719d24 */
+static const char msg_loc_invalid[] =
+    "location list count invalid: list_num=%u, name_cnt=%d, icon_cnt=%d, reject"; /* ROM 0x712338 */
+static const char msg_loc_invalid_s[] =
+    "[navigation.datahandler]location list count invalid: list_num=%u, name_cnt=%d, icon_cnt=%d, reject"; /* ROM 0x6f5ca0 */
+static const char msg_switch[] = "navigation_data_handler receive switch transport method from APP"; /* ROM 0x723464 */
+static const char msg_switch_s[] =
+    "[navigation.datahandler]navigation_data_handler receive switch transport method from APP"; /* ROM 0x6fc160 */
+static const char msg_switch_tag[] = "switch method response: bad msg_ctx tag %d, drop"; /* ROM 0x74f0b0 */
+static const char msg_switch_tag_s[] =
+    "[navigation.datahandler]switch method response: bad msg_ctx tag %d, drop"; /* ROM 0x7122ec */
+static const char msg_switch_sent[] =
+    "navigation_data_handler send switch transport method to UI: ret = %d\n"; /* ROM 0x719cdc */
+static const char msg_switch_sent_s[] =
+    "[navigation.datahandler]navigation_data_handler send switch transport method to UI: ret = %d\n"; /* ROM 0x6f8bac */
+#endif
 
 /* Usage record written when navigation starts (ROM 0x78dd4c). */
 static const g2_nav_usage_record_t nav_start_record = {4u, 2u};
@@ -506,7 +535,7 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
     if (cache->received == 0u && cache->fragment_index == 0u) {
         if (in->fragment_index != 0u) {
-            NAV_LOG(2u, 0x393u, 0x08400000u, msg_mini_first_index, fragment_index);
+            NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 1084u, 0x393u), 0x08400000u, msg_mini_first_index, fragment_index);
             (void)navigation_send_type_8_shared(magic, NAV_STATUS_ERROR, session_id, total_size,
                                                 compress_mode, fragment_index, param);
         } else {
@@ -518,7 +547,7 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
             cache->fragment_index = fragment_index;
             cache->param_1c = param;
             if (size > NAV_MINI_MAP_SIZE) {
-                NAV_LOG(1u, 0x36cu, 0x04800000u, msg_mini_first_overflow, size, NAV_MINI_MAP_SIZE);
+                NAV_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 1045u, 0x36cu), 0x04800000u, msg_mini_first_overflow, size, NAV_MINI_MAP_SIZE);
                 (void)navigation_send_type_8_shared(magic, NAV_STATUS_ERROR, session_id, total_size,
                                                     compress_mode, fragment_index, param);
                 (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
@@ -531,7 +560,7 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
                                                 cache->fragment_index, cache->param_1c);
             if (cache->received == total_size) {
                 nav_mini_map_publish(cache);
-                NAV_LOG(3u, 0x386u, 0x0c800000u, msg_mini_single, cache->total_size,
+                NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 1071u, 0x386u), 0x0c800000u, msg_mini_single, cache->total_size,
                         cache->compress_mode);
                 (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
                 (void)nav_forward_reflash(NAV_RX_MINI_MAP, magic, 6u, 200u);
@@ -546,24 +575,24 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
             (void)navigation_send_type_8_shared(magic, NAV_STATUS_OK, cache->session_id,
                                                 cache->total_size, cache->compress_mode,
                                                 cache->fragment_index, param);
-            NAV_LOG(3u, 0x3b7u, 0x0cc00000u, msg_mini_fragment, cache->fragment_index,
+            NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 1120u, 0x3b7u), 0x0cc00000u, msg_mini_fragment, cache->fragment_index,
                     cache->total_size, cache->received);
             if (cache->received == cache->total_size) {
-                NAV_LOG(3u, 0x3b9u, 0x0c400000u, msg_mini_multi, cache->total_size);
+                NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 1122u, 0x3b9u), 0x0c400000u, msg_mini_multi, cache->total_size);
                 nav_mini_map_publish(cache);
                 (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
                 (void)nav_forward_reflash(NAV_RX_MINI_MAP, magic, 6u, 200u);
             }
         } else {
-            NAV_LOG(1u, 0x3ccu, 0x04000000u, msg_mini_overflow);
+            NAV_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 1141u, 0x3ccu), 0x04000000u, msg_mini_overflow);
             (void)navigation_send_type_8_shared(magic, NAV_STATUS_ERROR, cache->session_id,
                                                 cache->total_size, cache->compress_mode,
                                                 fragment_index, param);
             (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
         }
     } else {
-        NAV_LOG(2u, 0x39eu, 0x08000000u, msg_mini_mismatch);
-        NAV_LOG(2u, 0x3a0u, 0x09000000u, msg_mini_session, session_id, total_size, compress_mode,
+        NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 1095u, 0x39eu), 0x08000000u, msg_mini_mismatch);
+        NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 1097u, 0x3a0u), 0x09000000u, msg_mini_session, session_id, total_size, compress_mode,
                 fragment_index);
         (void)navigation_send_type_8_shared(magic, NAV_STATUS_ERROR, cache->session_id,
                                             cache->total_size, cache->compress_mode,
@@ -586,8 +615,8 @@ static int32_t nav_rx_max_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
     if (cache->received == 0u && cache->fragment_index == 0u) {
         if (in->fragment_index != 0u) {
-            NAV_LOG(2u, 0x40au, 0x08000000u, msg_max_error);
-            NAV_LOG(2u, 0x40cu, 0x09000000u, msg_max_session, session_id, total_size,
+            NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 1203u, 0x40au), 0x08000000u, msg_max_error);
+            NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 1205u, 0x40cu), 0x09000000u, msg_max_session, session_id, total_size,
                     compress_mode, fragment_index);
             (void)navigation_send_type_9_shared(magic, NAV_STATUS_ERROR, session_id, total_size,
                                                 compress_mode, fragment_index, param);
@@ -617,16 +646,16 @@ static int32_t nav_rx_max_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
             (void)navigation_send_type_9_shared(magic, NAV_STATUS_OK, cache->session_id,
                                                 cache->total_size, cache->compress_mode,
                                                 cache->fragment_index, param);
-            NAV_LOG(3u, 0x430u, 0x0c800000u, msg_max_fragment, cache->fragment_index,
+            NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 1241u, 0x430u), 0x0c800000u, msg_max_fragment, cache->fragment_index,
                     cache->total_size);
             if (cache->received == cache->total_size) {
-                NAV_LOG(3u, 0x433u, 0x0c400000u, msg_max_all, cache->total_size);
+                NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 1244u, 0x433u), 0x0c400000u, msg_max_all, cache->total_size);
                 nav_max_map_publish(cache);
                 (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
                 (void)nav_forward_reflash(NAV_RX_MAX_MAP, magic, 6u, 200u);
             }
         } else {
-            NAV_LOG(1u, 0x449u, 0x04000000u, msg_max_overflow);
+            NAV_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 1266u, 0x449u), 0x04000000u, msg_max_overflow);
             (void)navigation_send_type_9_shared(magic, NAV_STATUS_ERROR, cache->session_id,
                                                 cache->total_size, cache->compress_mode,
                                                 fragment_index, param);
@@ -636,7 +665,7 @@ static int32_t nav_rx_max_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
         /* Stock clears the cache before building the error ack, so the
          * session / size / mode sent back are zero. */
         (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
-        NAV_LOG(2u, 0x41bu, 0x08000000u, msg_max_error);
+        NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 1220u, 0x41bu), 0x08000000u, msg_max_error);
         (void)navigation_send_type_9_shared(magic, NAV_STATUS_ERROR, cache->session_id,
                                             cache->total_size, cache->compress_mode,
                                             fragment_index, param);
@@ -657,14 +686,14 @@ int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)
 
     navigation_mutex_init_585ca4();
     if (len == 0u) {
-        NAV_LOG(1u, 0x2d3u, 0x04000000u, msg_len_zero);
+        NAV_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 846u, 0x2d3u), 0x04000000u, msg_len_zero);
         return -1;
     }
     (void)aeabi_memset_43c0e4(msg, NAV_MSG_SIZE, 0);
     audio_uart_pb_stream_init(&tmp, data, len);
     (void)audio_uart_display_area_copy_439c04(&stream, &tmp, sizeof stream);
     if ((uint8_t)audio_uart_pb_decode(&stream, g2_nav_msg_fields_7798a4, msg) == 0u) {
-        NAV_LOG(1u, 0x2dbu, 0x04400000u, msg_decode_failed,
+        NAV_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 854u, 0x2dbu), 0x04400000u, msg_decode_failed,
                 stream.errmsg != NULL ? stream.errmsg : none_text);
         return 0;
     }
@@ -686,12 +715,26 @@ int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)
         ret = msg->which;
         if (msg->which != 4u)
             break;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x59f9f6: 1..20 entries and the name / icon counts must agree, else nack (send type 1, value 1). */
+        if (in->total == 0u || in->total > NAV_MAX_LOCATIONS || in->total != in->name_count ||
+            in->total != in->icon_count) {
+            NAV_LOG(1u, 908u, 0x04c00000u, msg_loc_invalid, in->total, (uint32_t)in->name_count,
+                    (uint32_t)in->icon_count);
+            ret = navigation_send_type_1_shared(magic, 1u);
+            break;
+        }
+#endif
         (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
         (void)aeabi_memset_43c0e4(list, sizeof *list, 0);
         g2_nav_var_20074758 = 1u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        list->count = in->total;
+#else
         list->count = in->name_count;
+#endif
         for (uint32_t i = 0u; i < in->total; i++) {
-            NAV_LOG(3u, 0x2f8u, 0x0d000000u, msg_location, i, in->name[i], i, in->icon_index[i]);
+            NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 917u, 0x2f8u), 0x0d000000u, msg_location, i, in->name[i], i, in->icon_index[i]);
             (void)audio_queue_copy_bytes(list->name[i], in->name[i], g2_log_module_length(in->name[i]));
             list->icon_type[i] = in->icon_index[i];
         }
@@ -703,14 +746,25 @@ int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)
     case NAV_RX_START:
         ret = audio_uart_service_mode();
         if (ret == 1) {
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
             g2_nav_usage_record_t record;
+#endif
             (void)aeabi_memset_43c0e4(&page, sizeof page, 0);
             page.cmd = NAV_RX_START;
             page.input = magic;
             audio_uart_master_display_start(NAV_APP_ID, &page, 6u, 0u);
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
             record = nav_start_record;
             audio_uart_ring_wear_persist_48eb32(NAV_START_RECORD_KEY, 2u, &record);
+#endif
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x59fc02 (also 8.4 0x58cda4): the start record is written on every arm. */
+        {
+            g2_nav_usage_record_t record = nav_start_record;
+            audio_uart_ring_wear_persist_48eb32(NAV_START_RECORD_KEY, 2u, &record);
+        }
+#endif
         break;
 
     case NAV_RX_ERROR_INFO:
@@ -741,9 +795,13 @@ int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)
         (void)audio_queue_copy_bytes(info->speed, in->speed, g2_log_module_length(in->speed));
         info->navigate_work_method = in->navigate_work_method;
         (void)osMutexRelease(g2_navigation_mutex);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        NAV_LOG(3u, 1003u, 0x0c800000u, msg_road, info->road_name, info->navigate_work_method);
+#else
         NAV_LOG(3u, 0x347u, 0x0dc00000u, msg_basic_info, info->distance, info->road_name,
                 info->spend_time, info->remain_distance, info->eta_time, info->speed,
                 info->navigate_work_method);
+#endif
         ret = nav_forward_reflash(NAV_RX_BASIC_INFO, magic, 6u, 500u);
         break;
     }
@@ -765,6 +823,26 @@ int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)
             ret = (int32_t)audio_uart_master_display_refresh(NAV_APP_ID, &page, 6u, 0u);
         }
         break;
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case NAV_RX_SWITCH_METHOD:
+        /* 0x59f88a: page [0xfa][magic][method] on refresh. */
+        NAV_LOG(3u, 863u, 0x0c000000u, msg_switch);
+        if (msg->which != 12u) {
+            NAV_LOG(1u, 867u, 0x04400000u, msg_switch_tag, (uint32_t)msg->which);
+            break;
+        }
+        ret = (int32_t)nav_master_sync_gate();
+        if (ret == 1) {
+            (void)aeabi_memset_43c0e4(&page, sizeof page, 0);
+            page.cmd = 0xfau;
+            page.input = magic;
+            page.value[0] = (uint8_t)msg->u.switch_method.method;
+            ret = (int32_t)audio_uart_master_display_refresh(NAV_APP_ID, &page, 6u, 0u);
+            NAV_LOG(3u, 878u, 0x0c400000u, msg_switch_sent, ret);
+        }
+        break;
+#endif
 
     default:
         break;
