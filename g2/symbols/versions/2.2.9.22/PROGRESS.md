@@ -2977,6 +2977,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   Cited 0x464e48. Untestable in sim (menu input).
 - Gated-but-uncited: none left. Next: changed-todo list, biggest first.
 
+## 05:16 CST: loggerSetting_common_data_handler cited (comment-only; build gm: 922 bin = gk bin, ident 246 identical)
+- d1/nd-logset.txt (8.4 0x459604 vs 922 0x45bcc4): only the force-sync retry (3 tries, 200 ms osDelay between busy
+  results, level-2 line 328 '[LOGGER] force sync incomplete') and the +24 line shift; rest is literal pools. Both already
+  in logger_setting_handler.c; all 43 922 line constants produced by C (228 = decode_request 0xe4). Cited 0x45bcc4.
+  Untestable in sim (phone logger packets).
+- Next changed-todo by size: APP_BleServerDiscCback (0x54b6dc, 3412 B), then ui_Screen1_screen_init,
+  News_Widget_ext_init, navigation_ui_create_map_page.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

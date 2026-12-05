@@ -472,6 +472,8 @@ static int32_t peer_file_list(void)
     return 0;
 }
 
+/* 2.2.9.22 0x45bcc4: normalized diff vs 8.4 0x459604 is the force-sync retry block (0x45c12a, line 328) and the
+ * +24 line shift (LS_LINE); every 922 log line is produced here; all changes gated. */
 int32_t loggerSetting_common_data_handler(uint32_t source, const void *data, uint32_t length)
 {
     log1(4u, 0xdeu, e_recv, c_recv, length);
