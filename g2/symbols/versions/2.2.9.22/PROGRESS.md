@@ -2899,7 +2899,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   trace_invalid_conn_id, the AppDbRecordInUse / record-find tail matches. ReStartCommandDataHandler shrank
   1370 -> 728 bytes in 922 (menu jump table removed): real work, next.
 - 04:45 (build-only check gf): _masterScan (0x4ae418) cited: lines 1181/1191/1200/1205, APP_BleAdvSuppress(1, 15000)
-  and ble_scan_duty_set(0) already gated; rest identical. Gated-but-uncited left: 9.
+  and ble_scan_duty_set(0) already gated; rest identical.
+- Reconciled (04:47): the "still open (10)" list above was written before _masterScan was cited; after gf the
+  gated-but-uncited set is 9: evenhub_data_parser, evenhub_ui_reflash_event_handler, AppSlaveProcDmMsg,
+  menu_inject_event, evenhub_page_event_handler, menu_inject_event_absolute, menu_jump_to_item_instant,
+  ReStartCommandDataHandler, appSlaveResolvedAddrInd. (The 04:46 report also listed _masterScan as open; it is cited.)
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
