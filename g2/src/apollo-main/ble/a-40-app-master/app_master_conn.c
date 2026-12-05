@@ -122,6 +122,7 @@ uint8_t appConnOpen_503d1e(uint8_t init_phys, uint8_t addr_type, uint8_t *addr, 
 }
 
 /* Starts pairing unless security is already configured to start, in progress, or present. */
+/* 2.2.9.22 0x518664 AppMasterSecurityReq: log line 0x3be and the rate-limited compact ERR record (trace_invalid_conn_id). */
 void AppMasterSecurityReq_503ea8(uint8_t conn_id)
 {
     if (conn_id == 0u) {

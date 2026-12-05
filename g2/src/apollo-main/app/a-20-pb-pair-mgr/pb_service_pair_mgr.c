@@ -412,6 +412,7 @@ uint32_t PB_TxEncodeBleConnectParams(uint8_t magic, uint8_t *buffer, uint16_t si
 }
 
 /* The ring-connect throttle is reset even for a NULL message. */
+/* 2.2.9.22 0x4d1b88 PB_RxDisconnectInfo: throttle reset takes an argument (0), log lines 0x267/0x26a/0x26e. */
 uint32_t PB_RxDisconnectInfo(uint8_t magic, const g2_pair_device_info_t *info)
 {
     (void)magic;
@@ -423,14 +424,14 @@ uint32_t PB_RxDisconnectInfo(uint8_t magic, const g2_pair_device_info_t *info)
     RING_ConnectPolicyResetRingConnectInfoThrottle();
 #endif
     if (info == NULL) {
-        PAIR_LOG(1u, fn_rx_disconnect, 0x253u, 0x04000000u, "PORINT NULL");
+        PAIR_LOG(1u, fn_rx_disconnect, G2_FW_SINCE(2, 2, 9, 22, 0x267u, 0x253u), 0x04000000u, "PORINT NULL");
         return 2u;
     }
-    PAIR_LOG(4u, fn_rx_disconnect, 0x256u, 0x10400000u, "pDisconnectInfo->dev = %d", info->dev);
+    PAIR_LOG(4u, fn_rx_disconnect, G2_FW_SINCE(2, 2, 9, 22, 0x26au, 0x256u), 0x10400000u, "pDisconnectInfo->dev = %d", info->dev);
     if (info->dev == 2u)
         audio_dump_hex(label_disconnect_mac, 16u, info->mac, info->mac_size);
     else if (info->dev == 1u)
-        PAIR_LOG(4u, fn_rx_disconnect, 0x25au, 0x10000000u, "disconnect glasses");
+        PAIR_LOG(4u, fn_rx_disconnect, G2_FW_SINCE(2, 2, 9, 22, 0x26eu, 0x25au), 0x10000000u, "disconnect glasses");
     audio_ble_master_reset_retry_count();
     (void)audio_event_loop_remove_delayed(audio_ble_master_connect_event);
     audio_event_loop_push_delayed(audio_ble_master_connect_event, 0x102u, 0u);

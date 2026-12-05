@@ -253,6 +253,7 @@ const char *teleprompt_event_name_58c892(uint8_t event)
     return g2_teleprompt_event_names[event];
 }
 
+/* 2.2.9.22 0x5a597e teleprompt_machine_handler: 11 events (MODE_SWITCH_RSP), log lines 0x63/0x67/0x6e/0x75. */
 int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint32_t len)
 {
     if (event >= TELEPROMPT_EVENT_COUNT) {

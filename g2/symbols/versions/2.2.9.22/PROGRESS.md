@@ -2883,6 +2883,20 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Comment-only; gc: 922 binary identical to bar ga, ident 246 DIFF identical set.
   Tracker (gc): changed 231 done / 230 todo / 87 noC; added 83 of 213 covered (130 uncovered, 44,210 bytes).
 
+### 2026-12-05 04:41 CST: gated-but-uncited review, three more (bar gd)
+- PB_RxDisconnectInfo (0x4d1b88): its three log lines were still the 8.4 numbers; now G2_FW_SINCE(2, 2, 9, 22, 0x267 /
+  0x26a / 0x26e, old). Rest (throttle reset with argument 0) was already gated. Cited.
+- AppMasterSecurityReq (0x518664): line 0x3be and the compact ERR record already covered by trace_invalid_conn_id.
+  Cited. teleprompt_machine_handler (0x5a597e): 11 events and lines 0x63/0x67/0x6e/0x75 already covered. Cited.
+- appSlaveResolvedAddrInd (0x4c4ea6) looks fully ported (token drop / NULL abort / IRK skip loop) but the
+  instruction-level check is not finished; not cited yet.
+- gd: ident 246 DIFF identical set; sims DFU_SAME, HCI 924, adv 1 display 2 faults 0; binary match; oldsims pass.
+  Tracker (gd): changed 234 done / 227 todo / 87 noC; added 83 of 213 covered (130 uncovered, 44,210 bytes).
+- Gated-but-uncited still open (12): evenhub_data_parser, evenhub_ui_reflash_event_handler, AppSlaveProcDmMsg,
+  menu_inject_event, evenhub_page_event_handler, menu_inject_event_absolute, menu_jump_to_item_instant,
+  ReStartCommandDataHandler, _masterScan, appConnOpen, appSlaveResolvedAddrInd (and navigation_page_event_handler is
+  now done).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
