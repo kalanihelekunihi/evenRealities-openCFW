@@ -2679,6 +2679,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   handler is the new body at 0x48609e. (Strong row not edited.)
 - Wiring stage must switch PB_RxOnboardingConfig / Tx / Notify to the 922 config struct and descriptor graph 0x7a2c20 together with this.
 
+### 2026-12-05 02:41 CST: O2 piece P1, 922 onboarding protobuf descriptor graph (bar fm, unused until wiring)
+
+- app/onboarding-event/onboarding_event_pb_descriptor_779c94.c: 922-gated audio_onboarding_event_descriptor_922_7a2c20 graph
+  (0x7a2c20 root, 0x7a2c50 config, 0x7a2c38 touch_process, 0x7a2c68 heartbeat, 0x7a2c80 event); every field word read from the
+  stock image and re-checked. Only change against the 6.10 graph: config size 6 (root word 0x60004) and the config oneof tag 3.
+- 8.4 graph 0x782ff0 checked: same words as the 6.10 graph (no older-version correction). Still open for the wiring stage: PB_RxOnboardingConfig / APP_PbTxEncodeOnboardingConfig /
+  APP_PbNotifyEncodeOnboardingConfig 922 bodies (6-byte copy, log line 110 with sub_process_type, encode with the 922 graph).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
