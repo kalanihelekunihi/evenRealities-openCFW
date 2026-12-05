@@ -231,6 +231,8 @@ static void wr32(uint8_t *p, uint32_t v)
     p[3] = (uint8_t)(v >> 24);
 }
 
+/* 2.2.9.22 0x4c4ea6 appSlaveResolvedAddrInd: token check / NULL abort, LTK-conn match, IRK skip loop, exhausted
+ * negative reply; checked instruction by instruction against 0x4c4ea6..0x4c5168. */
 void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
 {
     uint8_t *const slave = audio_ble_subsystem_link_state_200719c8;

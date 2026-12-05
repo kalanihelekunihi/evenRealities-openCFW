@@ -2905,6 +2905,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   menu_inject_event, evenhub_page_event_handler, menu_inject_event_absolute, menu_jump_to_item_instant,
   ReStartCommandDataHandler, appSlaveResolvedAddrInd. (The 04:46 report also listed _masterScan as open; it is cited.)
 
+### 2026-12-05 04:52 CST: appSlaveResolvedAddrInd, ReStartCommandDataHandler (bar gg)
+- appSlaveResolvedAddrInd (0x4c4ea6..0x4c5168, the functions.tsv size 422 stops mid-body): checked instruction by
+  instruction (token drop line 0x2d5, NULL abort 0x2df clearing +0x74/+0x76/+0x6c/+0x79, success path CCC/CSF/
+  service-changed/CSRK, LTK-conn match, IRK skip loop and re-resolve under the token, exhausted negative reply 0x383,
+  final DmSecSlaveReq). Already all in C; cited.
+- ReStartCommandDataHandler (0x444270..0x444834; tsv size 728 also short): its 11 log lines were still the old
+  numbers; now G2_FW_SINCE (0xc5, 0xca, 0xcc, 0xce, 0xd4, 0xd9, 0xdb, 0xf7, 0x103, 0x109, 0x12d). New 922 call:
+  resuming the menu (app 3) from a background page calls menu_refresh_custom (0x468d84) before the stop request
+  (0x444800). The display-off wake (0x444698, helper 0x44425e = app 4 or 7) was already gated. Cited.
+- gg: ident 246 DIFF identical set; sims DFU_SAME, HCI 924, adv 1 display 2 faults 0; binary match; oldsims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
