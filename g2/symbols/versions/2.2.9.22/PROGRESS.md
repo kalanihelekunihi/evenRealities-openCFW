@@ -1790,3 +1790,15 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - 0x28 ENC part touches cb/gen/0x2007731d/0x2007731c/0x2007731a/0x200762f8/0x2007731b (0x472a12..0x472c22).
 - Plan: port _bleSlaveProcMsg case by case (one commit per case group, R4b style), 0x27/0x28/0xc2 first; tag only when
   every case is in.
+- E1c 0x27 full decode (922 0x47268c..0x472934) vs 8.4 0x46ea4a (8.4 _bleSlaveProcMsg really starts at 0x46e764;
+  functions.tsv row starts mid-case at 0x46eb22, Inferred):
+  role==1: clear 0x20077312 (= 8.4 unpair flag 0x20075bf3; 922 0x28 loads it in the same slot, 0x472ae0 vs 0x46ecc6),
+  0x20077317, 0x20077316; remove_delayed(0x474519 = ble_slave_post_evt_bd_474518); APP_BleAdvSuppress(0,0)
+  ("phone_connected", no deadline); slave ctx +0x20 = 0; diag connect_start(1, app_db_paired_count(0)!=0),
+  link_open(1), conn_params_set(1, m+16, m+18, m+20); appSlaveConnOpen; _bleSlaveRequestMtuExchange; ENC block as above;
+  remove + push_delayed(0x474b1d = 922 _bleSlaveSyncConnectEvt, changed 0.534, also needs its 922 port, 1, 3000);
+  L3 646 open log; L4 655 "[CONN] connId=%d peer=%02X..(peer[5]..peer[0]) type=%d bonded=%d" (0x12400000);
+  L3 664 paired count; DmConnReadRssi(conn); remove + push_delayed(0x473f83 ble_adv_watchdog_post_473f82, 0, 5000).
+  C names: app_db_paired_count = audio_ble_pair_count, AppDbFindByAddr = audio_ble_pair_record_find_47ad74,
+  DmConnPeerAddr/DmConnPeerAddrType/DmConnReadRssi/AppConnClose as named; memcmp 922 0x47cebc, __aeabi_memcpy 0x439be4;
+  ble_diag 0x4cc9a4 = ble_diag_sec_mic_fail.
