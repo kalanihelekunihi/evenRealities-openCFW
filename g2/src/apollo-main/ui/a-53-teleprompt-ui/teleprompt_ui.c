@@ -430,6 +430,186 @@ static void *create_plain_cont(void *parent)
     return obj;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 scroll-mode menu (teleprompt_ui.c 0x56cfc4..0x56d262). Modelled on the translate
+ * language menu. Published by teleprompt_ui_mode_menu_publish_56d048 (main page) and
+ * teleprompt_ui_mode_menu_publish_list_56d074 (file list); wired with the 20-event UI table. */
+#define TELEPROMPT_MENU_OWNER 6u
+#define TELEPROMPT_MENU_END_SESSION 0xffu
+typedef struct teleprompt_menu_node { /* g2_menu_node_922_t layout (menu_page.c) */
+    const void *icon;                          /* +0 */
+    const char *name;                          /* +4 */
+    const struct teleprompt_menu_node *children; /* +8 */
+    uint8_t child_count;                       /* +12 */
+    uint8_t pad13[3];
+    void (*cb)(int32_t arg, void *slot);       /* +16 select callback */
+    int32_t arg;                               /* +20 */
+    const void *options;                       /* +24 */
+    uint8_t option_count;                      /* +28 */
+    uint8_t position;                          /* +29 */
+    uint8_t kind;                              /* +30 */
+    uint8_t switch_on;                         /* +31 */
+} teleprompt_menu_node_t;
+_Static_assert(sizeof(teleprompt_menu_node_t) == 32u, "menu node 32 bytes");
+typedef struct { const char *name; const void *icon; } teleprompt_menu_option_t;
+
+extern void menu_set_custom_46319e(const void *nodes, uint8_t count, uint32_t owner_sid, uint8_t hide);
+extern void menu_submenu_set_selected_4688ba(const void *node, int8_t value);
+extern uint32_t menu_cb_begin_loading_4685ce(void);
+extern void menu_mode_set1_462d52(void);
+extern void menu_mode_set2_462d5c(void);
+extern void menu_set_deadline_cb_468a48(void (*cb)(uint32_t));
+extern void *lv_timer_create(void (*cb)(void *), uint32_t period, void *user);
+extern void lv_timer_set_repeat_count(void *timer, int32_t count);
+extern void lv_timer_delete(void *timer);
+extern uint32_t audio_uart_page_460084(const char *key);
+extern const char *audio_uart_page_45fffe(const char *fallback, uint32_t index);
+extern uint32_t APP_PbTxEncodeModeSwitchRequest(uint8_t mode); /* 0x5a0f38 */
+extern uint32_t APP_PbTxEncodeEndSessionRequest(void);         /* 0x5a1024 */
+
+static const char id_mode_ai[] = "ID_TELEPROMPT_SCROLL_MODE_AI";         /* ROM 0x78e068 */
+static const char id_mode_manual[] = "ID_TELEPROMPT_SCROLL_MODE_MANUAL"; /* ROM 0x7826e8 */
+static const char id_mode_auto[] = "ID_TELEPROMPT_SCROLL_MODE_AUTO";     /* ROM 0x78e088 */
+static const char id_scroll_mode[] = "ID_TELEPROMPT_SCROLL_MODE";        /* ROM 0x79b4b8 */
+static const char id_end_session[] = "ID_NAVIGATE_END_SESSION";          /* ROM 0x7a55f0 */
+static const char id_mode_switch_failed[] = "ID_GENERAL_SWITCH_FAILED";  /* ROM 0x79b49c */
+static const teleprompt_menu_option_t mode_switch_option = { id_mode_switch_failed, NULL }; /* ROM 0x7b8d60 */
+static const char fn_converge[] = "teleprompt_menu_timeout_converge";    /* ROM 0x78270c */
+static const char m_converge[] = "teleprompt mode switch timeout, req=%u"; /* ROM 0x776098 */
+static const char s_converge[] = "[teleprompt.ui]teleprompt mode switch timeout, req=%u"; /* ROM 0x74747c */
+static const char fn_menu_cb[] = "teleprompt_menu_cb";                   /* ROM 0x7ad634 */
+static const char m_menu_cb[] = "teleprompt request mode switch: mode=%d"; /* ROM 0x7760c0 */
+static const char s_menu_cb[] = "[teleprompt.ui]teleprompt request mode switch: mode=%d"; /* ROM 0x7474b4 */
+
+void teleprompt_menu_cb_56d198(int32_t mode, void *slot);
+
+/* RAM 0x20004484: the three scroll modes (.data). */
+teleprompt_menu_node_t g2_teleprompt_mode_nodes[3] = {
+    { .cb = teleprompt_menu_cb_56d198, .arg = 0, .options = &mode_switch_option, .option_count = 1u },
+    { .cb = teleprompt_menu_cb_56d198, .arg = 1, .options = &mode_switch_option, .option_count = 1u },
+    { .cb = teleprompt_menu_cb_56d198, .arg = 2, .options = &mode_switch_option, .option_count = 1u },
+};
+/* RAM 0x200044e4: main-page menu, scroll mode plus end session (kind 4). */
+teleprompt_menu_node_t g2_teleprompt_main_menu[2] = {
+    { .children = g2_teleprompt_mode_nodes, .child_count = 3u },
+    { .cb = teleprompt_menu_cb_56d198, .arg = TELEPROMPT_MENU_END_SESSION, .kind = 4u },
+};
+/* RAM 0x20004524: file-list menu, scroll mode only. */
+teleprompt_menu_node_t g2_teleprompt_list_menu = { .children = g2_teleprompt_mode_nodes, .child_count = 3u };
+
+static const char *tp_text(const char *key) { return audio_uart_page_45fffe(key, audio_uart_page_460084(key)); }
+
+/* 0x56cfc4: localise the node names. */
+void teleprompt_ui_mode_menu_texts_56cfc4(void)
+{
+    g2_teleprompt_mode_nodes[0].name = tp_text(id_mode_ai);
+    g2_teleprompt_mode_nodes[1].name = tp_text(id_mode_manual);
+    g2_teleprompt_mode_nodes[2].name = tp_text(id_mode_auto);
+    g2_teleprompt_main_menu[0].name = tp_text(id_scroll_mode);
+    g2_teleprompt_main_menu[1].name = tp_text(id_end_session);
+    g2_teleprompt_list_menu.name = tp_text(id_scroll_mode);
+}
+
+/* 0x56d14a */
+void teleprompt_ui_mode_timer_stop_56d14a(void)
+{
+    if (g2_teleprompt_ui_window.mode_timer != NULL) {
+        lv_timer_delete(g2_teleprompt_ui_window.mode_timer);
+        g2_teleprompt_ui_window.mode_timer = NULL;
+    }
+}
+
+/* 0x56d0a0: forget any switch request. */
+void teleprompt_ui_mode_reset_56d0a0(void)
+{
+    g2_teleprompt_ui_window.mode_req = 0u;
+    g2_teleprompt_ui_window.mode_pending = -1;
+    teleprompt_ui_mode_timer_stop_56d14a();
+}
+
+/* 0x56d0ba */
+void teleprompt_menu_timeout_converge_56d0ba(uint32_t req)
+{
+    if (req == 0u || req != g2_teleprompt_ui_window.mode_req)
+        return;
+    if (log_extended_on())
+        audio_log_extended(2u, module_tag, source_file, fn_converge, 0xffu, m_converge, req);
+    if (log_compressed_on())
+        (void)compress_log_output(0x08400000u, s_converge, s_converge, req);
+    g2_teleprompt_ui_window.mode_req = 0u;
+    g2_teleprompt_ui_window.mode_pending = -1;
+    teleprompt_ui_mode_timer_stop_56d14a();
+}
+
+/* 0x56d12c: menu deadline callback. */
+void teleprompt_menu_deadline_56d12c(uint32_t req) { teleprompt_menu_timeout_converge_56d0ba(req); }
+
+/* 0x56d134: one-shot timer callback (the timer deletes itself). */
+void teleprompt_ui_mode_timer_cb_56d134(void *timer)
+{
+    (void)timer;
+    g2_teleprompt_ui_window.mode_timer = NULL;
+    teleprompt_menu_timeout_converge_56d0ba(g2_teleprompt_ui_window.mode_req);
+}
+
+/* 0x56d162 */
+void teleprompt_ui_mode_timer_start_56d162(void)
+{
+    teleprompt_ui_mode_timer_stop_56d14a();
+    g2_teleprompt_ui_window.mode_timer = lv_timer_create(teleprompt_ui_mode_timer_cb_56d134, 6600u, NULL);
+    if (g2_teleprompt_ui_window.mode_timer != NULL)
+        lv_timer_set_repeat_count(g2_teleprompt_ui_window.mode_timer, 1);
+}
+
+/* 0x56d048: publish the main-page menu (scroll mode + end session). */
+void teleprompt_ui_mode_menu_publish_56d048(void)
+{
+    teleprompt_ui_mode_menu_texts_56cfc4();
+    menu_set_custom_46319e(g2_teleprompt_main_menu, 2u, TELEPROMPT_MENU_OWNER, 0u);
+    menu_submenu_set_selected_4688ba(g2_teleprompt_main_menu, (int8_t)g2_teleprompt_fsm_ctrl.mode);
+    menu_set_deadline_cb_468a48(teleprompt_menu_deadline_56d12c);
+}
+
+/* 0x56d074: publish the file-list menu (scroll mode only, hidden flag 1). */
+void teleprompt_ui_mode_menu_publish_list_56d074(void)
+{
+    teleprompt_ui_mode_menu_texts_56cfc4();
+    menu_set_custom_46319e(&g2_teleprompt_list_menu, 1u, TELEPROMPT_MENU_OWNER, 1u);
+    menu_submenu_set_selected_4688ba(&g2_teleprompt_list_menu, (int8_t)g2_teleprompt_fsm_ctrl.mode);
+    menu_set_deadline_cb_468a48(teleprompt_menu_deadline_56d12c);
+}
+
+/* 0x56d198: a menu row was selected (node arg: mode 0..2, or 0xff end session). */
+void teleprompt_menu_cb_56d198(int32_t mode, void *slot)
+{
+    (void)slot;
+    uint8_t master = display_driver_uled_mode_45a568() == 1u ? 1u : 0u;
+    if (mode == (int32_t)TELEPROMPT_MENU_END_SESSION) {
+        menu_mode_set2_462d5c();
+        if (master != 0u) {
+            (void)APP_PbTxEncodeEndSessionRequest();
+            (void)teleprompt_controller_post_589b68(17u, 0u);
+        }
+        return;
+    }
+    if (mode == (int32_t)g2_teleprompt_fsm_ctrl.mode) {
+        menu_mode_set1_462d52();
+        return;
+    }
+    g2_teleprompt_ui_window.mode_req = menu_cb_begin_loading_4685ce();
+    g2_teleprompt_ui_window.mode_pending = g2_teleprompt_ui_window.mode_req != 0u ? (int16_t)mode : -1;
+    if (g2_teleprompt_ui_window.mode_req != 0u)
+        teleprompt_ui_mode_timer_start_56d162();
+    if (master != 0u && g2_teleprompt_ui_window.mode_req != 0u) {
+        (void)APP_PbTxEncodeModeSwitchRequest((uint8_t)mode);
+        if (log_extended_on())
+            audio_log_extended(3u, module_tag, source_file, fn_menu_cb, 0x14eu, m_menu_cb, mode);
+        if (log_compressed_on())
+            (void)compress_log_output(0x0c400000u, s_menu_cb, s_menu_cb, mode);
+    }
+}
+#endif
+
 void teleprompt_ui_init_55448e(void *parent)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;

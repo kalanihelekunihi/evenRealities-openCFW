@@ -3327,6 +3327,32 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
     - state 2: events 14-19
   - Template: the translate_ui.c language menu (same 6600 ms timer, begin_loading, deadline callback).
 
+## 2026-12-05 08:43 CST - teleprompt scroll-mode menu helpers, not wired yet (bar hu)
+- New in a-53 teleprompt_ui.c (922 only), each checked against the stock disassembly:
+  - menu nodes g2_teleprompt_mode_nodes[3] (RAM 0x20004484), g2_teleprompt_main_menu[2] (0x200044e4)
+    and g2_teleprompt_list_menu (0x20004524), with .data values from lz77init
+  - texts 0x56cfc4
+  - timer stop / reset / converge / deadline / timer cb / timer start: 0x56d14a / 0x56d0a0 / 0x56d0ba
+    (line 0xff, 0x08400000) / 0x56d12c / 0x56d134 / 0x56d162 (6600 ms, repeat 1)
+  - publish_main 0x56d048: (menu, 2, owner 6, 0)
+  - publish_list 0x56d074: (menu, 1, owner 6, 1)
+  - teleprompt_menu_cb 0x56d198: 0xff -> menu_mode_set2, then on master EndSessionRequest and controller
+    post 17; same mode -> menu_mode_set1; otherwise begin_loading -> req/pending, timer, ModeSwitchRequest,
+    log 0x14e / 0x0c400000
+- Not referenced yet. Next stage (one wired bar):
+  - cover create 0x56ceda and mode badge 0x56cf46
+  - init/deinit calls: reset 0x56d0a0 and cover at init; timer stop at deinit
+  - display_menu_page -> publish_list
+  - main_page_create -> badge
+  - file_list_update 0xf52/0xf53 block
+  - action_exit block
+  - four new actions 0x56f584..0x56fafa
+  - UI table 20 events (event names RAM table too)
+- Tracker (track-hu): changed done 300, todo 163, noC 85; const 363/0/1; remap 38 done / 31 todo; added
+  covered 109/213, uncovered 131 spans (40,280 B).
+- Bar hu: build 2723/2723, 19 unresolved ok; ident 3 checked, same DIFF set; DFU_SAME, HCI 924, adv 1,
+  display 2, faults 0; cmp ok; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
