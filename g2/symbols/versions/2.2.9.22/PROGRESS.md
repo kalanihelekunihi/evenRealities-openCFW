@@ -3204,6 +3204,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   (0x4a0c2c), exit ends with menu_clear_custom(0xffe) (0x4a0db4); 10 lines moved (+2/+5/+8). Object verified.
 - Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
 
+## Bar hm (08:00 CST): navigation map-cache-ready byte (live mismatch fixed)
+- The 922 rebuild path used g2_navigation_flag_20074fe6 (the foreground-layer flag; 922 0x20077397, set/cleared by
+  navigation_page_event_handler 0x59dc10, read by navigation_foreground_layer_active) as the map-cache-ready byte.
+  Stock 922 uses a separate new byte 0x20077398: written only by startup 0x55ddae (0), reflash 0x563dba (1, route map
+  shown) and 0x564354 (0, END_SESSION); read only by navigation_ui_rebuild_map_page_from_cache 0x561e60.
+- New g2_navigation_map_cache_ready_922 (navigation_data.c, 922 only); the rebuild check/log and the two reflash
+  stores now use it, so the foreground flag is no longer set by the route-ready path or cleared by END_SESSION.
+- navigation_ui_startup_page_create, 2.2.9.22 0x55dc40: clears the new byte after the 64-byte buffer (object order
+  verified); lines 0x251/0x29d/0x2de/0x2f6/0x30f (were 0x217/0x262/0x2a3/699/0x2d4).
+- Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

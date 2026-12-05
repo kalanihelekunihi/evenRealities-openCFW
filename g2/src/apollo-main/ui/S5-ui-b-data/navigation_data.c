@@ -18,6 +18,7 @@
  * navigation_image_assets_data.c. The nanopb descriptor
  * g2_nav_msg_fields_7798a4 is generated code and is not defined here. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include "../a-48-navigation-ui/navigation_ui_private.h"
 
 /* ---- navigation_ui.c: page objects and state (RAM 0x20074718..0x20074813) */
@@ -80,7 +81,12 @@ uint32_t g2_nav_compass_enabled_20074808;            /* RAM 0x20074808 */
 int32_t g2_nav_compass_heading_2007480c;             /* RAM 0x2007480c degrees */
 int32_t g2_nav_compass_heading_last_20074810;        /* RAM 0x20074810 */
 
-uint8_t g2_navigation_flag_20074fe6;                 /* RAM 0x20074fe6 */
+uint8_t g2_navigation_flag_20074fe6;                 /* RAM 0x20074fe6 (922 0x20077397) foreground layer active */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 RAM 0x20077398: map cache ready (set when the route map is shown, 0x563db8; cleared by
+ * startup 0x55ddae and end session 0x564354; read by rebuild_map_page_from_cache 0x561e60). */
+uint8_t g2_navigation_map_cache_ready_922;
+#endif
 uint8_t g2_nav_flag_20074fe7;                        /* RAM 0x20074fe7 mode 1 walk / 2 bike */
 uint8_t g2_navigation_location_animating_20074fe8;   /* RAM 0x20074fe8 */
 uint8_t g2_navigation_mode_animating_20074fe9;       /* RAM 0x20074fe9 */

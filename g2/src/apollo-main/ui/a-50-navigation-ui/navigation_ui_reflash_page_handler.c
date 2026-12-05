@@ -542,7 +542,7 @@ extern void audio_uart_page_43f66c(void *obj);                      /* lv_obj_up
 extern void audio_uart_lv_scroll_to_y_44ea04(void *obj, int32_t y, uint32_t anim); /* 922 0x451310 */
 extern int32_t navigation_calculate_scroll_position_for_item_54cc00(int32_t item_index); /* 922 0x565a14 */
 extern void navigation_update_location_item_styles_54d9a4(void);   /* 922 0x5667b4 */
-extern uint8_t g2_navigation_flag_20074fe6;   /* 922 0x20077398: basic info received */
+extern uint8_t g2_navigation_map_cache_ready_922; /* 922 0x20077398: map cache ready (not the foreground flag 0x20077397) */
 
 static const char nav_menu_switch_failed[] = "Switch failed";             /* ROM 0x7b1834 */
 static const char nav_id_travel_mode[] = "ID_NAVIGATE_TRAVEL_MODE";       /* ROM 0x7a28a8 */
@@ -662,9 +662,9 @@ static void navigation_state_cb_561c24(int32_t which)
 int32_t navigation_ui_rebuild_map_page_from_cache_561e60(void)
 {
     g2_navigation_ui_data_t *const nav = &g2_navigation_ui_data_202c0d70;
-    if (g2_navigation_flag_20074fe6 == 0u || nav->info.valid != 1u) {
+    if (g2_navigation_map_cache_ready_922 == 0u || nav->info.valid != 1u) {
         NAV_FN_LOG(2u, fn_rebuild, 0x920u, 0x08800000u,
-                   "rebuild map page: cache unavailable (ready=%d, basic_valid=%d)", g2_navigation_flag_20074fe6,
+                   "rebuild map page: cache unavailable (ready=%d, basic_valid=%d)", g2_navigation_map_cache_ready_922,
                    nav->info.valid);
         return 0;
     }
@@ -1173,7 +1173,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             g2_nav_compass_heading_last_20074810 = 0;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
             /* 2.2.9.22 0x563db8: cache valid, map menu, and the travel mode the route came back with. */
-            g2_navigation_flag_20074fe6 = 1u;
+            g2_navigation_map_cache_ready_922 = 1u;
             nav_map_menu_register();
             const uint32_t method = g2_navigation_ui_data_202c0d70.info.navigate_work_method;
             if (method == NAV_MODE_WALK || method == NAV_MODE_BIKE) {
@@ -1283,7 +1283,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             audio_uart_page_44143e(label, audio_uart_ring_primary_head_cell, 0u);
             if (cmd == NAV_CMD_END_SESSION) {
                 g2_navigation_ui_state_20074fed = NAV_STATE_IDLE;
-                g2_navigation_flag_20074fe6 = 0u;
+                g2_navigation_map_cache_ready_922 = 0u; /* 2.2.9.22 0x564354 */
             } else {
                 g2_navigation_ui_state_20074fed = NAV_STATE_ROUTE_LOADING;
             }

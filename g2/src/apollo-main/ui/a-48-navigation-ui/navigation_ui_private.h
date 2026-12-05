@@ -362,6 +362,9 @@ extern void *g2_navigation_calibrate_label_20074804;       /* RAM 0x20074804 */
 extern uint32_t g2_nav_compass_enabled_20074808;    /* RAM 0x20074808 */
 extern int32_t g2_nav_compass_heading_2007480c;     /* RAM 0x2007480c degrees */
 extern uint8_t g2_navigation_flag_20074fe6;                /* RAM 0x20074fe6 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t g2_navigation_map_cache_ready_922;          /* RAM 0x20077398 */
+#endif
 extern uint8_t g2_nav_flag_20074fe7;                /* RAM 0x20074fe7 */
 extern uint8_t g2_navigation_location_animating_20074fe8;                /* RAM 0x20074fe8 */
 extern uint8_t g2_navigation_mode_animating_20074fe9;                /* RAM 0x20074fe9 */
