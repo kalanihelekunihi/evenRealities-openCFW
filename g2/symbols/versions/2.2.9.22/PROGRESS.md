@@ -2332,6 +2332,35 @@ wired. 0x4ec184 (new FP helper),
 the a-26 parser 0x4ece3e changes (validate 0x4ec742/0x4ecc14), page_create/rebuild apply, menu tick/exit/switch/timeout
 call sites, and consumers of text field 14.
 
+### evenhub E3a: deferred image ack, both ends wired (00:10 Mac clock, runs slow; bar ep)
+922 no longer acks the last image fragment from the parser: it posts the image refresh and acks when the refresh
+is done. All gated; older versions byte-identical (ident).
+- common_image_handle_t (a-26-common-image-container) 0x48 -> 0x58 under 922 (922 common_image_create, real start
+  0x4EDCEA, allocates and zeroes 88 bytes; its 16 log lines are unchanged): ack_pending +0x48, ack_seq +0x49,
+  ack_session_id +0x4c, ack_fragment_index +0x50, ack_fragment_size +0x54. The a-26 parser's evenhub_image_rx_t
+  view of the handle has the same fields (asserted 0x48 / 0x58).
+- evenhub_image_final_packet_finish_4ec088 (a-26 parser, new): log 553 (total), session 0, store the ack, pending
+  1; if master + EvenHub app running, post private_event(id, name, 0x4c, 0) and return when that returns 0;
+  otherwise log 566 (on post failure), pending 0, ack status 4 at once.
+- Parser image path (real 922 parser start 0x4EC2E0): fragment 0 / session restart at fragment 0 / matched
+  fragment now store the data, then the last fragment goes to final_packet_finish and any other gets ack 4 (old:
+  ack first, then the refresh post; the restart path did not check completion). Lines 881, 883, 897, 901, 911,
+  924, 942, 953, 955, 972, 982, 993, 1002, unknown cmd 1028.
+- evenhub_ui_image_deferred_ack_4a3eb0 (a-14 evenhub_ui_page.c, new): if pending: clear; on the master send
+  image_raw_resp(seq, 4, id, name, session, handle total +0x14, compress +0x18, index, size). Called at the three
+  exits of the reflash handler's image refresh (decode buffer alloc failure, decompress failure, after set data /
+  free), with id = msg value and name = msg +8, exactly as 0x4a42be / 0x4a434c / 0x4a44ac.
+- Reflash handler lines (real 922 start 0x4A3EF8): enter 1522, NULL 1526, no data 1531, decode 1539, image branch
+  1600 / 1672 / 1615 / 1639 / 1647 / 1652 / 1657 / 1659.
+E3b next (reflash handler rest): cmd 23/which 26 -> evenhub_menu_handle_switch_response_4f333c(msg+4); private
+event code 0x51 -> evenhub_menu_timeout_4f32ba(data); list click code 10; text upgrade: node must be type 1 with
+ui, then text field 14 consumer 0x4f15fe(text, min(count,4)) and pb +0x428/+0x42c (new body), new "not found or
+not a text container" text; timeout-exit and shutdown-exit go through the new evenhub_request_exit 0x4F3BBA
+(evenhub_main: exiting flag 0x20076860, ctx 0x20076844, stops a foreground app first, then fade); remaining lines
+(private 1556, found 1563, not found 1678, shutdown 1686, rebuild 1693/1695/1700, timeout 1714/1722, text
+1729/1731/1748/1754/1759, shutdown 1768/1775/1784/1789, audio 1806, cmd 1816). Then the parser create/rebuild
+menu validate (0x4ec742 / 0x4ecc14), same/different widget id, page_create/rebuild apply.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
@@ -2358,3 +2387,8 @@ Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line num
 9. L3924 evenhub_SendMenuStartup_cmd 0x4DE944 -> 0x4EB6E4: should be 0x004EB5F2. 922 0x4eb6e4 loads the function
    string 'evenhub_SendMenuItemClick_cmd' (new; cmd 0x15, which 0x18, line 247); 0x4eb5f2 loads
    'evenhub_SendMenuStartup_cmd' (line 216, was 0xd2). Row is Strong, so not edited.
+10. (E3a) wrong 922 starts on Strong rows: L3934 evenhub_data_parser 0x004ECE3E -> 0x004EC2E0 (push at 0x4ec2e0, one
+  function to 0x4edcb8; 0x4ece3e is mid-function); L2266 evenhub_ui_reflash_event_handler 0x004A424E -> 0x004A3EF8
+  (0x4a3eb0 is the new deferred-ack helper); L3936 common_image_create 0x004EDEFC -> 0x004EDCEA; L3980
+  evenhub_container_find_node_by_id is not removed, it is at 0x004F3D8A (log "evenhub_container_find_node_by_id:
+  manager_ctx is NULL..." line 158), so L3981 evenhub_page_event_handler -> 0x004F3D8A is wrong too.

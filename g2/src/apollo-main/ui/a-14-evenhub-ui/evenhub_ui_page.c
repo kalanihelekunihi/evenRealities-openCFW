@@ -661,6 +661,35 @@ void evenhub_ui_create_timeout_exit_page_496430(void *parent)
     audio_uart_page_44140e(label, audio_uart_page_44104c(0xffffffu), 0u);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t evenhub_send_image_raw_data_response_4da4a4(uint8_t seq, uint8_t status, uint32_t id,
+                                                           const char *name, uint32_t session_id,
+                                                           uint32_t total_size, uint32_t compress_mode,
+                                                           uint32_t fragment_index, uint32_t fragment_size);
+
+/* 2.2.9.22 0x4a3eb0: send the image ack that evenhub_image_final_packet_finish (0x4ec088) deferred to
+ * the end of the image refresh: status 4 with the stored seq, session, fragment index and size and the
+ * handle's total size / compress mode. Clears the pending flag; only the master sends. */
+void evenhub_ui_image_deferred_ack_4a3eb0(uint8_t *image, uint32_t id, const char *name)
+{
+    if (image[0x48] == 0u)
+        return;
+    image[0x48] = 0u;
+    if (audio_uart_device_role_get() != EVENHUB_ROLE_MASTER)
+        return;
+    (void)evenhub_send_image_raw_data_response_4da4a4(image[0x49], 4u, id, name,
+                                                      *(const uint32_t *)(image + 0x4c),
+                                                      *(const uint32_t *)(image + 0x14),
+                                                      *(const uint32_t *)(image + 0x18),
+                                                      *(const uint32_t *)(image + 0x50),
+                                                      *(const uint32_t *)(image + 0x54));
+}
+#define EVENHUB_IMAGE_DEFERRED_ACK(image, msg) \
+    evenhub_ui_image_deferred_ack_4a3eb0((image), (msg)->value, (const char *)(msg) + 8u)
+#else
+#define EVENHUB_IMAGE_DEFERRED_ACK(image, msg) ((void)0)
+#endif
+
 /* Handles every message the phone sends to a running EvenHub page.
  * Explicit results: -1 bad args / decode / rebuild failure / unknown cmd, 0 rebuild done or
  * ignored during shutdown. Other paths leave r0 as the last callee's result in stock (no
@@ -675,19 +704,19 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
     uint8_t cmd;
     uint16_t which;
 
-    EH_LOG(4, rf_fn, 0x5c6, 0x10000000u, rf_enter, rf_enter_s);
+    EH_LOG(4, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1522, 0x5c6), 0x10000000u, rf_enter, rf_enter_s);
     if (mgr == NULL) {
-        EH_LOG(1, rf_fn, 0x5ca, 0x4000000u, pc_null, pc_null_s);
+        EH_LOG(1, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1526, 0x5ca), 0x4000000u, pc_null, pc_null_s);
         return -1;
     }
     if (data == NULL || len == 0) {
-        EH_LOG(1, rf_fn, 0x5cf, 0x4000000u, pc_nodata, pc_nodata_s);
+        EH_LOG(1, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1531, 0x5cf), 0x4000000u, pc_nodata, pc_nodata_s);
         return -1;
     }
     audio_uart_buffer_zero(msg, EVENHUB_MSG_SIZE, 0u);
     stream = audio_uart_pb_stream_init(data, (uint32_t)len);
     if ((uint8_t)audio_uart_pb_decode(&stream, g2_evenhub_pb_msg_fields_77754c, msg) == 0u) {
-        EH_LOG(1, rf_fn, 0x5d7, 0x4400000u, pc_decode, pc_decode_s,
+        EH_LOG(1, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1539, 0x5d7), 0x4400000u, pc_decode, pc_decode_s,
                (stream.errmsg != NULL) ? stream.errmsg : pc_none);
         return -1;
     }
@@ -734,9 +763,9 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
             void *decoded;
             int32_t ret;
 
-            EH_LOG(3, rf_fn, 0x609, 0xc000000u, rf_image, rf_image_s);
+            EH_LOG(3, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1600, 0x609), 0xc000000u, rf_image, rf_image_s);
             if (EVENHUB_MSG_EVENT_CODE(msg) != EVENHUB_EVENT_IMAGE_REFRESH) {
-                EH_LOG(1, rf_fn, 0x647, 0x4400000u, rf_bad_event, rf_bad_event_s,
+                EH_LOG(1, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1672, 0x647), 0x4400000u, rf_bad_event, rf_bad_event_s,
                        EVENHUB_MSG_EVENT_CODE(msg));
                 break;
             }
@@ -747,8 +776,9 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
                 *(const uint32_t *)(image + 0x18) == EVENHUB_COMPRESS_LZ4) {
                 decoded = file_heap_allocate(*(const uint32_t *)(image + 0x44));
                 if (decoded == NULL) {
-                    EH_LOG(1, rf_fn, 0x618, 0x4400000u, rf_alloc, rf_alloc_s,
+                    EH_LOG(1, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1615, 0x618), 0x4400000u, rf_alloc, rf_alloc_s,
                            *(const uint32_t *)(image + 0x44));
+                    EVENHUB_IMAGE_DEFERRED_ACK(image, msg);
                     break;
                 }
                 if (*(const uint32_t *)(image + 0x18) == EVENHUB_COMPRESS_LZ4)
@@ -762,26 +792,28 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
                                                            decoded,
                                                            *(const uint32_t *)(image + 0x44));
                 if (length == 0u) {
-                    EH_LOG(1, rf_fn, 0x62d, 0x4800000u, rf_unz_fail, rf_unz_fail_s,
+                    EH_LOG(1, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1639, 0x62d), 0x4800000u, rf_unz_fail, rf_unz_fail_s,
                            *(const uint32_t *)(image + 0x18), *(const uint32_t *)(image + 0x20));
                     file_heap_free(decoded);
+                    EVENHUB_IMAGE_DEFERRED_ACK(image, msg);
                     break;
                 }
-                EH_LOG(3, rf_fn, 0x632, 0xcc00000u, rf_unz_ok, rf_unz_ok_s,
+                EH_LOG(3, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1647, 0x632), 0xcc00000u, rf_unz_ok, rf_unz_ok_s,
                        *(const uint32_t *)(image + 0x18), *(const uint32_t *)(image + 0x20),
                        length);
                 pixels = decoded;
             } else if (*(const uint32_t *)(image + 0x18) != EVENHUB_COMPRESS_NONE) {
-                EH_LOG(2, rf_fn, 0x637, 0x8400000u, rf_unz_mode, rf_unz_mode_s,
+                EH_LOG(2, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1652, 0x637), 0x8400000u, rf_unz_mode, rf_unz_mode_s,
                        *(const uint32_t *)(image + 0x18));
             }
             ret = common_image_container_set_data_4dc5ae(image, pixels, length);
             if (ret == 0)
-                EH_LOG(3, rf_fn, 0x63c, 0xc000000u, rf_img_ok, rf_img_ok_s);
+                EH_LOG(3, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1657, 0x63c), 0xc000000u, rf_img_ok, rf_img_ok_s);
             else
-                EH_LOG(1, rf_fn, 0x63e, 0x4400000u, rf_img_fail, rf_img_fail_s, ret);
+                EH_LOG(1, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1659, 0x63e), 0x4400000u, rf_img_fail, rf_img_fail_s, ret);
             if (decoded != NULL)
                 file_heap_free(decoded);
+            EVENHUB_IMAGE_DEFERRED_ACK(image, msg);
         }
         break;
 

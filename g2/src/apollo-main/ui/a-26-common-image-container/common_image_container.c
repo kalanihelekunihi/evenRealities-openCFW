@@ -80,9 +80,19 @@ typedef struct {
     uint16_t width;                      /* +0x40 */
     uint16_t height;                     /* +0x42 */
     uint32_t buf_size;                   /* +0x44 width * height */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 deferred image ack (evenhub_image_final_packet_finish 0x4ec088 sets it, the image refresh
+     * in evenhub_ui_reflash_event_handler sends it through 0x4a3eb0). */
+    uint8_t ack_pending;                 /* +0x48 */
+    uint8_t ack_seq;                     /* +0x49 */
+    uint8_t reserved_4a[2];
+    uint32_t ack_session_id;             /* +0x4c */
+    uint32_t ack_fragment_index;         /* +0x50 */
+    uint32_t ack_fragment_size;          /* +0x54 */
+#endif
 } common_image_handle_t;
 _Static_assert(offsetof(common_image_handle_t, dsc) == 0x24, "image handle");
-_Static_assert(sizeof(common_image_handle_t) == 0x48, "image handle");
+_Static_assert(sizeof(common_image_handle_t) == G2_FW_SINCE(2, 2, 9, 22, 0x58, 0x48), "image handle");
 
 /* Windows BMP file + info header, 4-bit palette layout. */
 typedef struct __attribute__((packed)) {

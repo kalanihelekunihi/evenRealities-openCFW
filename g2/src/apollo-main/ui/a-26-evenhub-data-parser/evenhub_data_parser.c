@@ -129,7 +129,19 @@ typedef struct {
     uint32_t compress_mode;              /* +0x18 */
     uint32_t fragment_index;             /* +0x1c last accepted index */
     uint32_t received;                   /* +0x20 bytes received so far */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t handle_24[0x24];             /* +0x24 rest of common_image_handle_t (dsc, size, buf_size) */
+    uint8_t ack_pending;                 /* +0x48 deferred ack (see common_image_handle_t) */
+    uint8_t ack_seq;                     /* +0x49 */
+    uint8_t reserved_4a[2];
+    uint32_t ack_session_id;             /* +0x4c */
+    uint32_t ack_fragment_index;         /* +0x50 */
+    uint32_t ack_fragment_size;          /* +0x54 */
+#endif
 } evenhub_image_rx_t;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+_Static_assert(offsetof(evenhub_image_rx_t, ack_pending) == 0x48 && sizeof(evenhub_image_rx_t) == 0x58, "image rx");
+#endif
 
 /* EvenHub container list node (evenhub_ui.c). */
 typedef struct {
@@ -441,7 +453,8 @@ static void evenhub_img_reply(uint8_t seq, uint8_t status, const evenhub_pb_img_
                                               m->fragment_packet_size);
 }
 
-/* Start a new transfer from fragment 0 and acknowledge it. */
+/* Start a new transfer from fragment 0 and acknowledge it (2.2.9.22: the caller acknowledges, see
+ * evenhub_img_finish_or_ack). */
 static void evenhub_img_begin(evenhub_image_rx_t *rx, uint8_t seq, const evenhub_pb_img_raw_t *m)
 {
     rx->session_id = m->session_id;
@@ -450,9 +463,64 @@ static void evenhub_img_begin(evenhub_image_rx_t *rx, uint8_t seq, const evenhub
     rx->fragment_index = m->fragment_index;
     rx->received = m->fragment_packet_size;
     audio_uart_checksum_copy(rx->rev_buf, m->data, m->fragment_packet_size);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    (void)seq;
+#else
+    evenhub_img_reply(seq, EVENHUB_IMG_STATUS_OK, m);
+#endif
+}
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char fp_fn[] = "evenhub_image_final_packet_finish"; /* ROM 0x77b8cc */
+static const char s_xfer_done[] = "evenhub image transfer complete, total = %d"; /* ROM 0x764598 */
+static const char s_xfer_done_s[] =
+    "[evenhub.data_parser]evenhub image transfer complete, total = %d"; /* ROM 0x72183c */
+static const char s_post_fail[] = "evenhub image reflash event post failed, ack immediately"; /* ROM 0x7360c8 */
+static const char s_post_fail_s[] =
+    "[evenhub.data_parser]evenhub image reflash event post failed, ack immediately"; /* ROM 0x709a6c */
+
+/* 2.2.9.22 evenhub_image_final_packet_finish 0x4ec088: the last fragment is in. Close the session and
+ * keep the ack (seq, session, fragment index/size) in the handle; on the master with the EvenHub app
+ * running, post the image refresh event and let the refresh send the ack once the image is set
+ * (evenhub_ui_image_deferred_ack_4a3eb0). If the post fails, or nothing runs, ack at once. */
+void evenhub_image_final_packet_finish_4ec088(evenhub_image_rx_t *rx, uint8_t seq, uint32_t id,
+                                              const evenhub_pb_img_raw_t *m)
+{
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(3, dp_tag, dp_file, fp_fn, 553, s_xfer_done, rx->received);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0xc400000u, s_xfer_done_s, s_xfer_done_s, rx->received);
+    rx->session_id = 0u;
+    rx->ack_seq = seq;
+    rx->ack_session_id = m->session_id;
+    rx->ack_fragment_index = m->fragment_index;
+    rx->ack_fragment_size = m->fragment_packet_size;
+    rx->ack_pending = 1u;
+    if (evenhub_ui_running(EVENHUB_APP_ID)) {
+        if (evenhub_send_input_event_4da382(id, m->name, EVENHUB_EVENT_IMAGE_REFRESH, 0u) == 0)
+            return;
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(1, dp_tag, dp_file, fp_fn, 566, s_post_fail);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x4000000u, s_post_fail_s, s_post_fail_s);
+    }
+    rx->ack_pending = 0u;
     evenhub_img_reply(seq, EVENHUB_IMG_STATUS_OK, m);
 }
 
+/* 2.2.9.22: after fragment data is stored, the last fragment goes to the final-packet path (which may
+ * defer the ack), any other is acknowledged at once. */
+static void evenhub_img_finish_or_ack(evenhub_image_rx_t *rx, uint8_t seq, uint32_t id,
+                                      const evenhub_pb_img_raw_t *m)
+{
+    if (rx->received == rx->total_size)
+        evenhub_image_final_packet_finish_4ec088(rx, seq, id, m);
+    else
+        evenhub_img_reply(seq, EVENHUB_IMG_STATUS_OK, m);
+}
+#endif
+
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 /* Last fragment received: close the session and tell the UI to refresh the image. */
 static void evenhub_img_complete(evenhub_image_rx_t *rx, uint32_t line, uint32_t id,
                                  const evenhub_pb_img_raw_t *m)
@@ -462,6 +530,7 @@ static void evenhub_img_complete(evenhub_image_rx_t *rx, uint32_t line, uint32_t
     if (evenhub_ui_running(EVENHUB_APP_ID))
         (void)evenhub_send_input_event_4da382(id, m->name, EVENHUB_EVENT_IMAGE_REFRESH, 0u);
 }
+#endif
 
 static int32_t evenhub_parse_image_raw(evenhub_parser_msg_t *msg, uint8_t seq)
 {
@@ -470,23 +539,23 @@ static int32_t evenhub_parse_image_raw(evenhub_parser_msg_t *msg, uint8_t seq)
     evenhub_image_rx_t *rx;
     uint32_t id;
 
-    DP_LOG(3, 0x2e7, 0xc000000u, s_img, s_img_s);
+    DP_LOG(3, G2_FW_SINCE(2, 2, 9, 22, 881, 0x2e7), 0xc000000u, s_img, s_img_s);
     if (msg->which != EVENHUB_TAG_IMG_RAW) {
-        DP_LOG(1, 0x2e9, 0x4400000u, s_not_img, s_not_img_s, (uint32_t)msg->which);
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 883, 0x2e9), 0x4400000u, s_not_img, s_not_img_s, (uint32_t)msg->which);
         evenhub_img_reply(seq, EVENHUB_IMG_STATUS_FAIL, m);
         return -1;
     }
     id = m->container_id;
-    DP_LOG(3, 0x2f7, 0xdc00000u, s_img_info, s_img_info_s, id, m->name, m->session_id,
+    DP_LOG(3, G2_FW_SINCE(2, 2, 9, 22, 897, 0x2f7), 0xdc00000u, s_img_info, s_img_info_s, id, m->name, m->session_id,
            m->total_size, m->compress_mode, m->fragment_index, m->fragment_packet_size);
     node = evenhub_container_find_node_by_id_4e0cce(id);
     if (node == NULL) {
-        DP_LOG(1, 0x2fb, 0x4400000u, s_not_found, s_not_found_s, id);
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 901, 0x2fb), 0x4400000u, s_not_found, s_not_found_s, id);
         evenhub_img_reply(seq, EVENHUB_IMG_STATUS_FAIL, m);
         return -4;
     }
     if (node->type != EVENHUB_CONTAINER_IMAGE) {
-        DP_LOG(1, 0x305, 0x4400000u, s_not_image, s_not_image_s, id);
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 911, 0x305), 0x4400000u, s_not_image, s_not_image_s, id);
         evenhub_img_reply(seq, EVENHUB_IMG_STATUS_FAIL, m);
         return -4;
     }
@@ -495,26 +564,33 @@ static int32_t evenhub_parse_image_raw(evenhub_parser_msg_t *msg, uint8_t seq)
     if (rx->session_id == 0u) {
         /* No transfer in progress: only fragment 0 may open one. */
         if (m->fragment_index != 0u) {
-            DP_LOG(2, 0x328, 0x8400000u, s_idx_not0, s_idx_not0_s, m->fragment_index);
+            DP_LOG(2, G2_FW_SINCE(2, 2, 9, 22, 942, 0x328), 0x8400000u, s_idx_not0, s_idx_not0_s, m->fragment_index);
             rx->session_id = 0u;
             evenhub_img_reply(seq, EVENHUB_IMG_STATUS_FAIL, m);
             return 0; /* stock returns the reply result here */
         }
-        DP_LOG(3, 0x312, 0xc400000u, s_idx0, s_idx0_s, m->fragment_index);
+        DP_LOG(3, G2_FW_SINCE(2, 2, 9, 22, 924, 0x312), 0xc400000u, s_idx0, s_idx0_s, m->fragment_index);
         evenhub_img_begin(rx, seq, m);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        evenhub_img_finish_or_ack(rx, seq, id, m);
+#else
         if (rx->received == rx->total_size)
             evenhub_img_complete(rx, 0x31f, id, m);
+#endif
         return 0;
     }
 
     if (rx->session_id != m->session_id) {
-        DP_LOG(2, 0x333, 0x8800000u, s_session, s_session_s, rx->session_id, m->session_id);
+        DP_LOG(2, G2_FW_SINCE(2, 2, 9, 22, 953, 0x333), 0x8800000u, s_session, s_session_s, rx->session_id, m->session_id);
         if (m->fragment_index == 0u) {
             /* A new session restarting at fragment 0 replaces the old one. */
-            DP_LOG(3, 0x335, 0xc000000u, s_restart, s_restart_s);
+            DP_LOG(3, G2_FW_SINCE(2, 2, 9, 22, 955, 0x335), 0xc000000u, s_restart, s_restart_s);
             evenhub_img_begin(rx, seq, m);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            evenhub_img_finish_or_ack(rx, seq, id, m);
+#endif
         } else {
-            DP_LOG(2, 0x342, 0x8400000u, s_idx_not0, s_idx_not0_s, m->fragment_index);
+            DP_LOG(2, G2_FW_SINCE(2, 2, 9, 22, 972, 0x342), 0x8400000u, s_idx_not0, s_idx_not0_s, m->fragment_index);
             rx->session_id = 0u;
             evenhub_img_reply(seq, EVENHUB_IMG_STATUS_FAIL, m);
         }
@@ -523,25 +599,29 @@ static int32_t evenhub_parse_image_raw(evenhub_parser_msg_t *msg, uint8_t seq)
 
     if (rx->fragment_index != m->fragment_index - 1u || rx->total_size != m->total_size ||
         rx->compress_mode != m->compress_mode) {
-        DP_LOG(2, 0x34c, 0x8800000u, s_idx_mismatch, s_idx_mismatch_s, rx->fragment_index,
+        DP_LOG(2, G2_FW_SINCE(2, 2, 9, 22, 982, 0x34c), 0x8800000u, s_idx_mismatch, s_idx_mismatch_s, rx->fragment_index,
                m->fragment_index);
         rx->session_id = 0u;
         evenhub_img_reply(seq, EVENHUB_IMG_STATUS_FAIL, m);
         return -4;
     }
     if (rx->total_size < m->fragment_packet_size + rx->received) {
-        DP_LOG(1, 0x357, 0x4800000u, s_overflow, s_overflow_s, rx->received, rx->total_size);
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 993, 0x357), 0x4800000u, s_overflow, s_overflow_s, rx->received, rx->total_size);
         rx->session_id = 0u;
         evenhub_img_reply(seq, EVENHUB_IMG_STATUS_FAIL, m);
         return -4;
     }
-    DP_LOG(3, 0x360, 0xc400000u, s_idx_match, s_idx_match_s, m->fragment_index);
+    DP_LOG(3, G2_FW_SINCE(2, 2, 9, 22, 1002, 0x360), 0xc400000u, s_idx_match, s_idx_match_s, m->fragment_index);
     rx->fragment_index = m->fragment_index;
     audio_uart_checksum_copy(rx->rev_buf + rx->received, m->data, m->fragment_packet_size);
     rx->received = m->fragment_packet_size + rx->received;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    evenhub_img_finish_or_ack(rx, seq, id, m);
+#else
     evenhub_img_reply(seq, EVENHUB_IMG_STATUS_OK, m);
     if (rx->received == rx->total_size)
         evenhub_img_complete(rx, 0x36a, id, m);
+#endif
     return 0;
 }
 
@@ -708,7 +788,7 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
         return evenhub_parse_image_raw(msg, seq);
 
     default:
-        DP_LOG(1, 0x37d, 0x4400000u, s_unknown, s_unknown_s, (uint32_t)cmd);
+        DP_LOG(1, G2_FW_SINCE(2, 2, 9, 22, 1028, 0x37d), 0x4400000u, s_unknown, s_unknown_s, (uint32_t)cmd);
         return -1;
     }
 }
