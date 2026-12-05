@@ -2469,6 +2469,25 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
   bsearch) must become 0xae under 922 (stock 0x20002f14), and every audio_uart_locale_data_<lang> array
   (system/context-registry/display_context_registry.c lists the packs) needs the 922 strings in the new order.
 
+### 01:14 CST: tracker citations + track4 (bar ez: ident 238 DIFF = base, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+- Comment-only: cited the 922 addresses of ported functions so track4 sees them (navigation_data_handler 0x59f744,
+  evenhub_ui_page_create 0x4a24fc, evenhub_ui_page_rebuild 0x4a2ee4).
+- Still listed changed-todo although ported, because their Strong rows carry wrong 922 addresses (Kalani items 10):
+  evenhub_data_parser (row 0x4ECE3E, real 0x4ec2e0), evenhub_ui_reflash_event_handler (row 0x4A424E, real 0x4a3ef8),
+  evenhub_ui_event_handler (row 0x4F4648, real 0x4f4608). Not cited at the wrong addresses on purpose.
+- track4 -v (v22922/track-fb.out): changed-done 191, changed-todo 248, changed-noC 109; removed-handled 78,
+  removed-todo 18, removed-noC 72; const-done 350, const-todo 13, const-noC 1; remap-done 28, remap-moved 16,
+  remap-todo 35, remap-noC 32; added covered 66 of 213, uncovered 147 spans / 53452 B.
+- Order note: the onboarding wiring (O2) needs the new translate page (span 0x51F58A, stock file
+  ui_onboarding_translate_page.c, 6 functions, keys ID_ONBOARDING_TRANSLATE_DEMO / _PAIR) and the 922 i18n keys.
+  ROM ID_ strings 8.4 -> 922: new ID_CONVERSATE_SESSION_ENDED, ID_GENERAL_PAUSED, ID_ONBOARDING_LEARNED_BASICS,
+  ID_ONBOARDING_NEWS_{1,2}_{TITLE,CONTENT}, ID_ONBOARDING_SCROLL_TO_CLOSE, ID_ONBOARDING_SINGLE_TAP_TO_SELECT,
+  ID_ONBOARDING_TAP_LONG_PRESS_FEATURE_MENU, ID_ONBOARDING_TAP_LONG_PRESS_TO_ACCESS, ID_ONBOARDING_TRANSLATE_DEMO(_PAIR);
+  gone ID_ONBOARDING_LONG_PRESS_TO_ACCESS, ID_ONBOARDING_NEWS_CONTENT_{1,2}, ID_ONBOARDING_NEWS_DEFAULT_{1,2},
+  ID_ONBOARDING_NEWS_TITLE. So i18n next, then translate page, then O2.
+- ui_onboarding_main_create 922 (0x4bcb94) also adds calls to new 0x4b9d44 (after the 0x200770cc clear) and ends
+  in new 0x4bad82 (was sub_004A95E8); both need scoping in O2.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

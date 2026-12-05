@@ -673,6 +673,7 @@ static int32_t nav_rx_max_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
     return osMutexRelease(g2_navigation_mutex);
 }
 
+/* 2.2.9.22: navigation_data_handler is 0x59f744 (4478 B), ported under the 922 guards above. */
 /* Registry data callback (via 0x585cca). Returns -1 for an empty frame, 0 for
  * a decode failure; otherwise stock leaves the last callee result in r0. */
 int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)

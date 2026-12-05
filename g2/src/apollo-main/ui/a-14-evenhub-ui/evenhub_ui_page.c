@@ -340,6 +340,7 @@ void *evenhub_ui_create_root_container_494834(void *parent)
     return obj;
 }
 
+/* 2.2.9.22: evenhub_ui_page_create is 0x4a24fc, ported (lines, text config, menu apply). */
 /* Returns 0, -1 (bad args / decode), -2 (container list) or -3 (container creation). */
 int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_manager_t *mgr)
 {
@@ -475,6 +476,7 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
     return 0;
 }
 
+/* 2.2.9.22: evenhub_ui_page_rebuild is 0x4a2ee4, ported (lines, menu apply). */
 /* Same as page_create for an already running page (cmd 7): rebuilds the container list in
  * place, keeps the startup widget id, replies (8, seq, 8, 6 ok / 7 fail). Returns 0, -1 or -3. */
 int32_t evenhub_ui_page_rebuild_4955b4(const void *data, int16_t len, evenhub_manager_t *mgr)
