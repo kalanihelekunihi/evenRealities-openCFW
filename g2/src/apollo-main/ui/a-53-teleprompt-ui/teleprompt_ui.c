@@ -112,8 +112,17 @@ typedef struct {
     uint8_t pause_hint;         /* +0x1b8 */
     uint8_t flag_45;            /* +0x1b9 queued page step: 0 none, 1 up, 2 down */
     uint8_t reserved_1ba[2];
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t mode_req;          /* +0x1bc scroll-mode switch request id (0x56d1de) */
+    int16_t mode_pending;       /* +0x1c0 requested mode, -1 none (0x56d1f2) */
+    uint8_t reserved_1c2[2];
+    void *mode_timer;           /* +0x1c4 6600 ms one-shot switch timeout (0x56d17a) */
+#endif
 } g2_teleprompt_ui_t;
-_Static_assert(sizeof(g2_teleprompt_ui_t) == 0x1bc, "stock memset size");
+_Static_assert(sizeof(g2_teleprompt_ui_t) == G2_FW_SINCE(2, 2, 9, 22, 0x1c8, 0x1bc), "stock memset size (2.2.9.22 init 0x56d698 / deinit 0x56d7b0: 0x1c8)");
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+_Static_assert(offsetof(g2_teleprompt_ui_t, mode_timer) == 0x1c4, "mode timer at +0x1c4");
+#endif
 _Static_assert(offsetof(g2_teleprompt_ui_t, state) == 0x1ac, "state at +0x1ac");
 _Static_assert(offsetof(g2_teleprompt_ui_t, paused) == 0x1b4, "paused at +0x1b4");
 _Static_assert(offsetof(g2_teleprompt_ui_t, flag_45) == 0x1b9, "flag at +0x1b9");

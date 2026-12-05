@@ -3303,6 +3303,30 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar hs: build 2723/2723, 19 unresolved ok; ident 3 checked, same DIFF set; DFU_SAME, HCI 924, adv 1,
   display 2, faults 0; cmp ok; old sims 3/3.
 
+## 2026-12-05 08:38 CST - teleprompt UI record 0x1bc -> 0x1c8 (bar ht)
+- 2.2.9.22 grows the teleprompt UI record by three fields:
+  - mode_req +0x1bc
+  - int16 mode_pending +0x1c0 (-1 = none)
+  - mode_timer +0x1c4
+- teleprompt_ui_init (0x56d698) and teleprompt_ui_deinit (0x56d7b0) clear 0x1c8 bytes.
+- Gated the field addition and the size assert in both struct copies: a-53 teleprompt_ui.c and
+  a-54 teleprompt_ui_internal.h. The BSS g2_teleprompt_ui_window is now 0x1c8 for 922. The built
+  init and deinit memset 0x1c8.
+- Older versions are unchanged (ident has the same DIFF set). The other views (p-09, timer_mgr,
+  line_view) only read below +0x1bc and have no size assert.
+- Next session, the teleprompt menu feature as one wired stage. Notes for it:
+  - Menu nodes (.data via lz77init):
+    - 0x20004484: three mode children {cb 0x56d199, arg 0/1/2, options 0x7b8d60
+      (ID_GENERAL_SWITCH_FAILED), option_count 1}.
+    - 0x200044e4: {SCROLL_MODE -> children x3} plus 0x20004504 END_SESSION {cb 0x56d199, arg 0xff, kind 4}.
+    - 0x20004524: SCROLL_MODE alone (file-list page; menu_set_custom(...,1,6,1)).
+  - Actions: teleprompt_ui_action_end_session 0x56f584, mode_applied, mode_applied_menu (ends 0x56fafa),
+    mode_failed.
+  - UI table ROM 0x6c3adc (20 events). New columns:
+    - state 1: events 18/19
+    - state 2: events 14-19
+  - Template: the translate_ui.c language menu (same 6600 ms timer, begin_loading, deadline callback).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
