@@ -2543,6 +2543,12 @@ from now on. Sim fa: DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = li
   (v22922/i18n/packs714.c, packs84.c); fixing them would be an intended correction (new ident DIFFs for those objects).
 - Untestable in the sim: the strings themselves (no text readback); every pack is a direct dump of the stock image.
 
+### 2026-12-05 01:40 CST: onboarding translate page T1 (bar fc)
+
+- Wrote the 922 translate demo page (stock ui_onboarding_translate_page.c, tag onboarding.translate), span 0x51F558..0x51F927, into the 922 block of ui/x-05-onboarding/ui_onboarding_main_menu.c: ctx RAM 0x20075d68 (24 B), plain style 0x51f5b6, anim-done cb 0x51f58a (master asks the display to replay: refresh app 16, byte 18), init 0x51f610 (log line 113 on anim failure), deinit 0x51f84c, show 0x51f872, hide 0x51f8a2, replay 0x51f8d2, visible 0x51f8f8, root 0x51f922. 0x51f558 is a second stock copy of pad_all; reused onb2_pad_all_51ebe4. Checked against v22922/d1/onbtr922.dis.
+- Unwired, so the linker drops it and the sim image is unchanged (cur-sim == link bin). Bar fc: build 2723/2723, 19 unresolved; ident SAME240; DFU_SAME, HCI 924, adv 1 display 2 faults 0.
+- O2 scope found: wiring the side menu and the translate page is not a few call edits. In 922 the whole onboarding main page changed: ui_onboarding_main_create 0x4BCB94 (now also clears 0x200770cc, calls new 0x4B9D44, translate init, ui_Onboarding_menu_init 0x4BCB44 in place of the removed ui_onboarding_menu_create, then new 0x4BAD82), destroy 0x4BCD30 (clears 0x200770d0 and 0x20077400, calls 0x4B9D44, 0x51E704, menu reset, translate deinit), welcome 0x4BBF44, view 0x4BC528, touch_tips 0x4BC1F8, Onboarding_ProcessStart 0x4BB6E0, Onboarding_ReflashEventHandler 0x4BB0D8 and the show/hide callers at 0x4B9B3E..0x4BBED8. These go in as one piece (O2) so 922 never runs a half-wired onboarding page.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

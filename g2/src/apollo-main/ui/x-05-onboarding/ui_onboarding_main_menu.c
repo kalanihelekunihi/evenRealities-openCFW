@@ -717,4 +717,197 @@ int32_t onboarding_menu2_width_51f504(void)
     audio_uart_page_43f66c(m->root);
     return audio_uart_lv_obj_width_43fd9e(m->root);
 }
+
+/* ---- 2.2.9.22: new onboarding translate demo page, stock D:\...\app\gui\onboarding\ui_onboarding_translate_page.c,
+ * span 0x51F558..0x51F927 (v22922/d1/onbtr922.dis). Ctx RAM 0x20075d68 (24 B). Reuses the conversate prep-notes
+ * frame animation (0x576aac create, 0x576b42 stop, 0x576b5a restart). Not wired yet (O2). ---- */
+typedef struct {
+    void *root;       /* +0x00 */
+    void *anim_box;   /* +0x04 */
+    void *anim;       /* +0x08 */
+    void *pair_label; /* +0x0c */
+    void *text_box;   /* +0x10 */
+    void *text_label; /* +0x14 */
+} g2_onboarding_translate_t;
+_Static_assert(sizeof(g2_onboarding_translate_t) == 24u, "stock ctx 24");
+g2_onboarding_translate_t g2_onboarding_translate_20075d68; /* RAM 0x20075d68 */
+
+#define ONBT_LV_PCT_100 0x20000064 /* LV_PCT(100) */
+extern const uint8_t g2_translate_lang_pair_font[];          /* ROM 0x7547b8 (922 0x77bb9c) lv_font_t */
+extern uint32_t audio_uart_ring_primary_head_cell;           /* RAM 0x200746dc (922 0x200769ac): active lv_font_t * */
+extern int32_t ui_common_api_fn_00509f7a(int32_t *x, int32_t *y);
+extern int32_t audio_uart_lv_obj_height_43fdda(void *obj);
+extern void audio_uart_page_4411aa(void *obj, int32_t v, uint32_t sel);           /* max_height */
+extern void lv_obj_set_scrollbar_mode(void *obj, uint32_t mode);
+extern void audio_uart_page_44144c(void *obj, int32_t v, uint32_t sel);           /* text_line_space */
+extern void audio_uart_page_44145a(void *obj, uint32_t align, uint32_t sel);      /* text_align */
+extern void lv_obj_delete(void *obj);
+extern uint32_t audio_terminal_ui_object_valid_43e2ea(void *object);              /* lv_obj_is_valid */
+extern uint32_t audio_uart_lv_obj_has_flag_43e0e0(void *obj, uint32_t flag);
+extern uint32_t audio_conversate_pre_notes_anim_create_58c7a0(uint32_t parent, uint32_t complete);
+extern void audio_conversate_route_before_release_58c836(uint32_t handle);        /* stops the frame anim */
+extern uint32_t audio_conversate_route_release_58c84e(uint32_t handle);           /* restarts it */
+extern int32_t audio_uart_master_display_refresh(uint32_t app, const void *data, uint16_t len, uint32_t flags);
+extern uint32_t audio_log_flags(void);
+extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
+extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
+
+static const char onbt_tag[] = "onboarding.translate"; /* 2.2.9.22 ROM 0x7a6670 */
+static const char onbt_file[] =
+    "D:\\01_workspace\\s200_ap510b_iar_git\\app\\gui\\onboarding\\ui_onboarding_translate_page.c"; /* ROM 0x7018e4 */
+static const char onbt_init_fn[] = "ui_onboarding_translate_page_init";       /* ROM 0x784230 */
+static const char onbt_anim_fail[] = "failed to create translate animation";  /* ROM 0x777c18 */
+static const char onbt_anim_fail_s[] = "[onboarding.translate]failed to create translate animation"; /* ROM 0x73ce00 */
+static const char onbt_demo[] = "ID_ONBOARDING_TRANSLATE_DEMO";               /* ROM 0x78fc28 */
+static const char onbt_demo_pair[] = "ID_ONBOARDING_TRANSLATE_DEMO_PAIR";     /* ROM 0x784254 */
+static const uint8_t onbt_replay_cmd = 18u;                                   /* ROM 0x7b9aa2 */
+
+uint8_t onboarding_translate_visible_51f8f8(void);
+
+/* 0x51f58a: frame anim completed; the master asks the display to replay (refresh app 16, [18]). */
+static void onbt_anim_done_51f58a(void *anim)
+{
+    uint8_t cmd;
+    (void)anim;
+    if (display_driver_uled_mode_45a568() == 1u && onboarding_translate_visible_51f8f8() != 0u) {
+        cmd = onbt_replay_cmd;
+        (void)audio_uart_master_display_refresh(16u, &cmd, 1u, 0u);
+    }
+}
+
+/* 0x51f5b6: black, borderless, unpadded, not scrollable. (0x51f558 = second stock copy of pad_all.) */
+static void onbt_plain_51f5b6(void *obj)
+{
+    audio_uart_page_44127e(obj, audio_uart_page_44104c(0), 0);
+    audio_uart_page_44129e(obj, 255u, 0);
+    lv_obj_set_style_border_width(obj, 0, 0);
+    lv_obj_set_style_outline_width(obj, 0, 0);
+    lv_obj_set_style_shadow_width(obj, 0, 0);
+    lv_obj_set_style_radius(obj, 0, 0);
+    onb2_pad_all_51ebe4(obj, 0, 0);
+    audio_uart_page_43dfa4(obj, LV_OBJ_FLAG_SCROLLABLE);
+}
+
+/* 0x51f610 (ui_onboarding_translate_page_init): build the page hidden on parent; 0 or -1. */
+int32_t onboarding_translate_page_init_51f610(void *parent)
+{
+    g2_onboarding_translate_t *t = &g2_onboarding_translate_20075d68;
+    int32_t x, y;
+    if (parent == NULL)
+        return -1;
+    aeabi_memset_43c0e4(t, sizeof(*t), 0);
+    x = 0;
+    y = 0;
+    (void)ui_common_api_fn_00509f7a(&x, &y);
+    t->root = audio_uart_page_43de82(parent);
+    {
+        const int32_t h = audio_uart_lv_obj_height_43fdda(parent);
+        audio_uart_page_43f4c0(t->root, audio_uart_lv_obj_width_43fd9e(parent), h);
+    }
+    audio_uart_page_43f09a(t->root, x, y);
+    onbt_plain_51f5b6(t->root);
+
+    t->text_box = audio_uart_page_43de82(t->root);
+    audio_uart_page_43f4c0(t->text_box, ONBT_LV_PCT_100, LV_SIZE_CONTENT);
+    audio_uart_page_4411aa(t->text_box, 84, 0);
+    lv_obj_align_43f6b8(t->text_box, 5u, 0, 0);
+    onbt_plain_51f5b6(t->text_box);
+    lv_obj_set_scrollbar_mode(t->text_box, 0u);
+    t->text_label = audio_uart_page_499416(t->text_box);
+    audio_uart_page_43f4c0(t->text_label, ONBT_LV_PCT_100, LV_SIZE_CONTENT);
+    lv_obj_align_43f6b8(t->text_label, 5u, 0, 0);
+    audio_uart_page_44140e(t->text_label, audio_uart_page_44104c(0xffffffu), 0);
+    audio_uart_page_44143e(t->text_label, audio_uart_ring_primary_head_cell, 0);
+    audio_uart_page_44144c(t->text_label, 28 - ((const int32_t *)(uintptr_t)audio_uart_ring_primary_head_cell)[3] /* line_height */, 0);
+    audio_uart_page_44129e(t->text_label, 0u, 0);
+    lv_obj_set_style_border_width(t->text_label, 0, 0);
+    onb2_pad_all_51ebe4(t->text_label, 0, 0);
+    audio_uart_page_layout_499678(t->text_label, 0u);
+    audio_uart_page_44145a(t->text_label, 1u, 0);
+    audio_uart_page_49942e(t->text_label, onb2_tr(onbt_demo));
+
+    t->anim_box = audio_uart_page_43de82(t->root);
+    audio_uart_page_43f4c0(t->anim_box, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    audio_uart_page_43f09a(t->anim_box, 0, 166);
+    onbt_plain_51f5b6(t->anim_box);
+    t->anim = (void *)(uintptr_t)audio_conversate_pre_notes_anim_create_58c7a0(
+        (uint32_t)(uintptr_t)t->anim_box, (uint32_t)(uintptr_t)onbt_anim_done_51f58a);
+    if (t->anim == NULL) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(1u, onbt_tag, onbt_file, onbt_init_fn, 113u, onbt_anim_fail);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x04000000u, onbt_anim_fail_s, onbt_anim_fail_s);
+        lv_obj_delete(t->root);
+        aeabi_memset_43c0e4(t, sizeof(*t), 0);
+        return -1;
+    }
+    audio_uart_page_43f4c0(t->anim, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_align_43f6b8(t->anim, 7u, 0, 0);
+    t->pair_label = audio_uart_page_499416(t->anim_box);
+    audio_uart_page_43f4c0(t->pair_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    audio_uart_page_43f6d6(t->pair_label, t->anim, 20u, 16, 0);
+    audio_uart_page_44140e(t->pair_label, audio_uart_page_44104c(0xffffffu), 0);
+    audio_uart_page_44143e(t->pair_label, (uint32_t)(uintptr_t)g2_translate_lang_pair_font, 0);
+    audio_uart_page_49942e(t->pair_label, onb2_tr(onbt_demo_pair));
+    audio_conversate_route_before_release_58c836((uint32_t)(uintptr_t)t->anim);
+    audio_uart_display_audio_reset_441488(t->root, 0u, 0);
+    audio_uart_page_43ded4(t->root, LV_OBJ_FLAG_HIDDEN);
+    return 0;
+}
+
+/* 0x51f84c: stop the anim and forget the objects (they go with the parent). */
+void onboarding_translate_deinit_51f84c(void)
+{
+    g2_onboarding_translate_t *t = &g2_onboarding_translate_20075d68;
+    if (t->anim != NULL && audio_terminal_ui_object_valid_43e2ea(t->anim) != 0u)
+        audio_conversate_route_before_release_58c836((uint32_t)(uintptr_t)t->anim);
+    aeabi_memset_43c0e4(t, sizeof(*t), 0);
+}
+
+/* 0x51f872: show and (re)start the anim. Stock sets style opa 0 here too (0x51f88e). */
+void onboarding_translate_show_51f872(void)
+{
+    g2_onboarding_translate_t *t = &g2_onboarding_translate_20075d68;
+    if (t->root == NULL || audio_terminal_ui_object_valid_43e2ea(t->root) == 0u)
+        return;
+    audio_uart_display_audio_reset_441488(t->root, 0u, 0);
+    audio_uart_page_43dfa4(t->root, LV_OBJ_FLAG_HIDDEN);
+    (void)audio_conversate_route_release_58c84e((uint32_t)(uintptr_t)t->anim);
+}
+
+/* 0x51f8a2 */
+void onboarding_translate_hide_51f8a2(void)
+{
+    g2_onboarding_translate_t *t = &g2_onboarding_translate_20075d68;
+    if (t->root == NULL || audio_terminal_ui_object_valid_43e2ea(t->root) == 0u)
+        return;
+    audio_conversate_route_before_release_58c836((uint32_t)(uintptr_t)t->anim);
+    audio_uart_display_audio_reset_441488(t->root, 0u, 0);
+    audio_uart_page_43ded4(t->root, LV_OBJ_FLAG_HIDDEN);
+}
+
+/* 0x51f8d2: replay the anim while shown (Onboarding_ReflashEventHandler 0x4bb34a). */
+void onboarding_translate_replay_51f8d2(void)
+{
+    g2_onboarding_translate_t *t = &g2_onboarding_translate_20075d68;
+    if (onboarding_translate_visible_51f8f8() == 0u || t->anim == NULL ||
+        audio_terminal_ui_object_valid_43e2ea(t->anim) == 0u)
+        return;
+    (void)audio_conversate_route_release_58c84e((uint32_t)(uintptr_t)t->anim);
+}
+
+/* 0x51f8f8 */
+uint8_t onboarding_translate_visible_51f8f8(void)
+{
+    void *root = g2_onboarding_translate_20075d68.root;
+    if (root == NULL || audio_terminal_ui_object_valid_43e2ea(root) == 0u)
+        return 0u;
+    return audio_uart_lv_obj_has_flag_43e0e0(root, LV_OBJ_FLAG_HIDDEN) == 0u ? 1u : 0u;
+}
+
+/* 0x51f922 */
+void *onboarding_translate_root_51f922(void)
+{
+    return g2_onboarding_translate_20075d68.root;
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
