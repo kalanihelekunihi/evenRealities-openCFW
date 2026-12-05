@@ -11,6 +11,7 @@
  * count = j (so a len < 16 call never advances and repeats "[]" forever),
  * and the trailing "if (pos)" block is unreachable (IAR dropped it). */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
 extern int32_t audio_l2c_strncmp(const char *a, const char *b, uint32_t count); /* 0x44b610 */
@@ -50,11 +51,14 @@ static void smp_trace_info0(const char *text, uint32_t line)
         } else if ((audio_log_flags() & 2u) != 0u) {
             audio_log_extended(2u, s_smp, s_path, s_function, line, text);
         }
-    } else if ((audio_log_flags() & 2u) != 0u) {
-        audio_log_extended(1u, s_smp, s_path, s_function, line, text);
+    } else {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(1u, s_smp, s_path, s_function, line, text);
+        G2_TRACE_COMPACT_L1(text); /* 2.2.9.22 0x5852b8 / 0x5854b0 / 0x58559c */
     }
 }
 
+/* 2.2.9.22 0x585270: the level-1 arm also emits the rate-limited compact record; lines unchanged. */
 void smpLogByteArray_56d478(char *str, uint8_t *pArray, uint8_t len)
 {
     char buffer[512];

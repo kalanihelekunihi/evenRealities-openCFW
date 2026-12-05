@@ -3393,6 +3393,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - _Scanf (0x4E1F88, Inferred, score 0.658): the 922 body is a different, smaller IAR formatter (different helper set, 1230 vs 2574 bytes), not an edit of the 8.4 one. It needs its own reconstruction, so it is deferred behind the other rows.
 - Bar ia: build 2723/2723, 19 unresolved ok; ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0, bin cmp same; old sims 3/3, and the old .bin files are byte-identical to hz.
 
+### 2026-12-05 09:30 CST: bar ib (smpLogByteArray, PrintSmpDbRecord)
+
+- smpLogByteArray (922 0x585270): level-1 arm of smp_trace_info0 now also emits the rate-limited compact record (stock 0x5852b8 / 0x5854b0 / 0x58559c), via the 922-gated G2_TRACE_COMPACT_L1. Verified in the built ELF (compress_log_rate_allow_43d760 then tail b.w compressed_log_output, mask 0x04000000). Untestable in the sim (needs SMP pairing logs at level 1).
+- PrintSmpDbRecord (922 0x47f784, tracker row 0x47FBDA is mid-body): every log line +26; 29 lines gated. Untestable (bond DB dump).
+- Bar ib: ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink 6.10/7.14/8.4 bins identical to ia.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
