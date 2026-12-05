@@ -2549,6 +2549,37 @@ from now on. Sim fa: DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = li
 - Unwired, so the linker drops it and the sim image is unchanged (cur-sim == link bin). Bar fc: build 2723/2723, 19 unresolved; ident SAME240; DFU_SAME, HCI 924, adv 1 display 2 faults 0.
 - O2 scope found: wiring the side menu and the translate page is not a few call edits. In 922 the whole onboarding main page changed: ui_onboarding_main_create 0x4BCB94 (now also clears 0x200770cc, calls new 0x4B9D44, translate init, ui_Onboarding_menu_init 0x4BCB44 in place of the removed ui_onboarding_menu_create, then new 0x4BAD82), destroy 0x4BCD30 (clears 0x200770d0 and 0x20077400, calls 0x4B9D44, 0x51E704, menu reset, translate deinit), welcome 0x4BBF44, view 0x4BC528, touch_tips 0x4BC1F8, Onboarding_ProcessStart 0x4BB6E0, Onboarding_ReflashEventHandler 0x4BB0D8 and the show/hide callers at 0x4B9B3E..0x4BBED8. These go in as one piece (O2) so 922 never runs a half-wired onboarding page.
 
+### 2026-12-05 01:50 CST: i18n intended correction for 2.2.7.14 and 2.2.8.4 (bar fd, ident baseline 240 -> 246)
+
+Kalani's decision (01:34): our 2.2.7.14 and 2.2.8.4 builds used the 2.2.6.10 locale data; correct both to their own stock data.
+- Generator check: v22922/i18ngen.py still reproduces the committed 2.2.6.10 packs and the committed 922 body byte for byte, and its new
+  `--keysinc` output reproduces the committed 922 key table rows byte for byte. New v22922/i18nverify.py checks a generated body directly
+  against a stock image: every text array equals the image bytes at its ROM address (NUL-terminated, valid UTF-8, on a string boundary),
+  the ROM locale records (names and RAM pack pointers, in order) equal the generated packs, each pack has NKEYS entries, and the key table
+  base (from the stock lookup literal) is last pack + 4*NKEYS. OK for 2.2.6.10, 2.2.7.14 (1034 texts, 8 x 157, records 0x75dd24, keys
+  0x20002928, lookup 0x46040c count 0x9d), 2.2.8.4 (1276 texts, 9 x 165, records 0x75ed28, keys 0x20002cbc, lookup 0x460428 count 0xa5) and 922.
+- Changes, all version-gated:
+  - app/locale-data/display_locale_data_20001588.c: 922 / 8.4 / 7.14 / 6.10 bodies (`#if 922 #elif 8.4 #elif 7.14 #else`). 7.14 differs from 6.10
+    only in the Italian line break (index 106); 8.4 has 165 keys x 9 languages (ko after ja; stock 8.4 also has that Italian line break).
+  - system/stock-ram/stock_ram_cells.c: own key tables for 8.4 (0xa5, stock addresses) and 7.14 (0x9d, same strings as 6.10, 7.14 addresses).
+  - app/page-locale/page_locale_lookup_460050.c: count 0xae / 0xa5 / 0x9d.
+  - system/context-registry/display_context_registry.c: 165 keys and the ninth (ko, invariant plural; stock 0x460396 returns 5) record from 8.4.
+  - app/context-locale/display_context_locale.c (general_configure_language_code_get, stock 8.4 0x4718e0, same bytes in 922 0x476d58): index 8
+    returns "ko" from 8.4. Before, our 8.4 and 922 builds mapped language 8 to en-GB even though set_general_configure_language and
+    SVC_KvdbReadLanguage already accept 8. This is the one call site that would have picked a wrong locale.
+- Key-ID callers: every C caller resolves the index at run time with audio_uart_page_460084(key string) and passes it to
+  audio_uart_page_45fffe; no C code stores a numeric key index or indexes a pack directly (checked all 56 users), so no call site picks up a
+  shifted index. v22922/keyuse.py lists the key strings in each version's objects against that version's key table: all 134 keys used by the
+  6.10, 7.14 and 8.4 objects are in their tables except ID_ONBOARDING_NEWS_DEFAULT_1/_2, which are not in any stock table (stock falls back to the
+  key name too). In 922, ID_ONBOARDING_LONG_PRESS_TO_ACCESS, ID_ONBOARDING_NEWS_CONTENT_1/_2 and ID_ONBOARDING_NEWS_TITLE are gone from stock;
+  they are used by not-yet-ported 922 onboarding functions (onboarding O2 / changed-todo).
+- Ident baseline v22922/ident-base246.out (246 DIFF) = 240 + the six intended objects: 7.14 locale data; 8.4 locale data, key table
+  (stock_ram_cells), lookup count, registry and context_locale. 7.14 stock_ram_cells stays identical (same key strings); 6.10 is unchanged.
+- Bar fd: build 2723/2723 for all four versions, 19 unresolved; 922 sim DFU_SAME, HCI 924, adv 1 display 2 faults 0. Older-version boot sims
+  (new v22922/oldsim.sh: links the 8.4, 7.14 and 6.10 objects and runs paired.sh) give the same result for all three versions, before (label pre)
+  and after (label fd). The linked 7.14 and 8.4 images contain the line-broken Italian string; 8.4 also contains its new keys and the ko record.
+  Tags not moved.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

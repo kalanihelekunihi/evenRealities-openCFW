@@ -23,5 +23,6 @@ uint32_t audio_uart_page_460050(const char *key,const char *const *table,
 uint32_t audio_uart_page_460084(const char *key)
 {
     return audio_uart_page_460050(key,(const char *const *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20002928),
-                                  G2_FW_SINCE(2, 2, 9, 22, 0xaeu, 0x9du)); /* 2.2.9.22 0x462a7c: 0xae keys */
+                                  G2_FW_SINCE(2, 2, 9, 22, 0xaeu, G2_FW_SINCE(2, 2, 8, 4, 0xa5u, 0x9du)));
+    /* key count: 2.2.9.22 0x462a7c 0xae; 2.2.8.4 0x460428 0xa5 (intended correction, was 0x9d); 2.2.7.14 0x46040c and older 0x9d */
 }
