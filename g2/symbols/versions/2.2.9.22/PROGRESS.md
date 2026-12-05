@@ -3387,6 +3387,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Intended old-version binary change: oldlink-hz 7.14 and 8.4 .bin differ from hx (cmp r5,#16 now); 2.2.6.10 is unchanged (#18). Tags not moved.
 - Bar hz: build 2723/2723, 19 unresolved ok; ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0, bin cmp same; old sims 3/3.
 
+### 09:23 CST bar ia: Dashboard_ui_event_handler; common_image_create reviewed
+- a-16 dashboard_handlers.c Dashboard_ui_event_handler (2.2.9.22 0x4abd48): in INIT, setting_notify_device_status_to_app now runs after the root registration (stock 0x4abdce), not right after config+0x34 = 1. The rest (stale highlight clear 1171/1173, reflash re-darken, exit tile sync, line shifts) was already ported; the role branch call list was checked against stock 0x4abddc..0x4abf84.
+- reviewed.tsv: common_image_create (Strong row 0x4EDEFC is mid-body; real start 0x4edcea). Only the 0x48 -> 0x58 handle size changed, already handled by the gated struct.
+- _Scanf (0x4E1F88, Inferred, score 0.658): the 922 body is a different, smaller IAR formatter (different helper set, 1230 vs 2574 bytes), not an edit of the 8.4 one. It needs its own reconstruction, so it is deferred behind the other rows.
+- Bar ia: build 2723/2723, 19 unresolved ok; ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0, bin cmp same; old sims 3/3, and the old .bin files are byte-identical to hz.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

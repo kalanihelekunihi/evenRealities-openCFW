@@ -498,6 +498,8 @@ void BleConnectStatusNotifyCallback_49e486(uint32_t event, const void *payload)
     }
 }
 
+/* 2.2.9.22 0x4abd48: device-status notify moved after the root registration, stale highlight
+ * clear (lines 1171/1173), reflash re-darkens, exit syncs the tile index; lines +44..+69. */
 int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t arg2, void *context)
 {
     if (event == UI_EVENT_TYPE_INIT) {
@@ -507,13 +509,18 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, ui_init_short, ui_init_short);
         *(uint32_t *)(void *)(settings_get_config() + 0x34) = 1u;
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
         setting_notify_device_status_to_app();
+#endif
         dashboard_data_mutex_init_49c09a();
         (void)quicklist_data_mutex_init();
         (void)health_data_mutex_init();
         page_state_sync_init_4ffe14();
         cb_ring_battery_forwarder(context);
         *(void **)(void *)(&audio_uart_registry_context_200005bc + 4) = g2_dashboard_root_200743b8;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        setting_notify_device_status_to_app(); /* 2.2.9.22 0x4abdce: after the root is registered */
+#endif
         if (audio_uart_device_role_get() == ROLE_1) {
             g2_calendar_t now;
             uint8_t msg[4];
