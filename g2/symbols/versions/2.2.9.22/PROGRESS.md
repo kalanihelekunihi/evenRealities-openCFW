@@ -3181,6 +3181,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Not const-only after all: menu_find_item_by_name / menu_item_icon_create (52 -> 72 is the menu item stride; the menu item struct grew 20 bytes with the menu_set_custom cluster); quicklist_send_completed_uids (20 -> 10 is a behaviour constant, still to read).
 - Bar hi: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 
+## Bar hj (07:39 CST): const rows
+- terminal_running_app_ids.c getRunningAppID, 2.2.9.22 0x445074: log lines 0x27a/0x27f/0x283/0x289 (were 0x244/0x249/0x24d/0x253).
+- settings_dump_config.c, 2.2.9.22 0x46f29c: DUMP_LINE0 0xac+i (was 0xaa+i).
+- Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

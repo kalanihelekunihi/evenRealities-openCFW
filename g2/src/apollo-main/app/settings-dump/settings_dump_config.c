@@ -3,6 +3,9 @@
  * Native's inherited extra register on the first no-format-argument banner
  * is not consumed by either authenticated format string. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+/* 2.2.9.22 0x46f29c: the 17 dump lines start at 172 (was 170); nothing else changed. */
+#define DUMP_LINE0 G2_FW_SINCE(2, 2, 9, 22, 0xacu, 0xaau)
 extern uint8_t audio_settings_config_live[];
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char*,const char*,const char*,uint32_t,const char*,...);
@@ -40,8 +43,8 @@ void SVC_Settings_DumpSettingConfig(void) {
         else if(i==13u) v=half(p+off[i]);
         else if(i!=0u&&i!=16u) v=p[off[i]];
         if(audio_log_flags()&2u) {
-            if(i==0u||i==16u) audio_log_extended(3u,module,source,function_name,0xaau+i,extended[i]);
-            else audio_log_extended(3u,module,source,function_name,0xaau+i,extended[i],v);
+            if(i==0u||i==16u) audio_log_extended(3u,module,source,function_name,DUMP_LINE0+i,extended[i]);
+            else audio_log_extended(3u,module,source,function_name,DUMP_LINE0+i,extended[i],v);
         }
         if((audio_log_flags()&1u)||(audio_log_flags()&4u)) {
             uint32_t flags=(i==0u||i==16u)?0xc000000u:0xc400000u;
