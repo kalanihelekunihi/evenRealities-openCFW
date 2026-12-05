@@ -2623,6 +2623,22 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar ff: build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim and 8.4/7.14/6.10 boot sims DFU_SAME, HCI 924, adv 1 display 2
   faults 0.
 
+### 2026-12-05 02:13 CST: O2 piece H2, queued-key replay and set_visible (bar fh, unwired)
+
+- ui_onboarding_main_menu.c 922 block: onboarding_replay_queued_key_4b9e72 (922 outlines the older ONB_REPLAY_QUEUED_KEY macro;
+  fifo 0x5243ee/0x524408, decode 0x4baef8 = 004A979C, dispatch 0x4baf46 = 004A97EA) and onboarding_set_visible_4b99e8.
+- Found for the next pieces: 0x4b9976 is the moved page-indicator helper 004A859E. 922 completed callbacks 0x4b9eba (tile scroll,
+  = 004A8610), 0x4b9ee4 (edge bounce, = 004A8670, clears 0x200770e0 = main_flag_d88), 0x4b9f10 (fade-in, = 004A86D2) become
+  busy = 0; if (!try_start_pending_4b9e52()) replay_4b9e72(). 0x4b9e52 starts Onboarding_ProcessStart 0x4bb6e0 when a saved
+  request is pending and 0x4b9d0a reports not busy. 0x4b9d0a needs news 0x51f98e / stock 0x5222da: 0x200770ec = news_animating_20074d94,
+  0x20077104 = stock_is_animating_20074dc0, plus new byte fields news ctx 0x20072b0c+0xc4 (8.4 0x20071b0c; 6.10 news_state 0x200715c8
+  is only 0xa8 long) and stock ctx 0x20071420+0x124 (8.4 0x20070520, 2 votes): the news/stock 922 struct growth has to be worked out
+  with those changed handlers (51ff32, 5203ae, 5219d4, 522e24, 5233c0) before the busy check can be written.
+- Tracker track-fg: changed done 194 / todo 249 / noC 105; removed handled 80 / todo 17 / noC 71; const done 351 / todo 12 / noC 1;
+  remap done 32 (+16 moved) / todo 34 / noC 29; added spans covered 67 of 213, 146 uncovered (53,294 bytes).
+- Bars fg (replay only) and fh: build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim and 8.4/7.14/6.10 boot sims DFU_SAME,
+  HCI 924, adv 1 display 2 faults 0.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

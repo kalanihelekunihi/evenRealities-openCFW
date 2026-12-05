@@ -984,4 +984,37 @@ uint8_t onboarding_app_current_is_4b9d64(uint8_t slot)
         return 0u;
     return 1u;
 }
+
+/* 0x4b9e72: replay one key record queued while an animation ran (the older builds inline this as
+ * ONB_REPLAY_QUEUED_KEY in every completed callback; 922 calls it from 0x4b9eba/0x4b9ee4/0x4b9f10 and 0x4b9f54..).
+ * The record type is g2_onboarding_key_msg_t (8 bytes, ui/a-18-onboarding-main-page). */
+extern int32_t ui_common_api_fn_00509dfa(void *fifo);                           /* 922 0x5243ee: 1 empty */
+extern int32_t ui_common_api_fn_00509e14(void *fifo, void *data, uint32_t len); /* 922 0x524408 fifo_pop */
+extern int32_t ui_onboarding_main_sub_004A979C(const uint8_t *raw, int32_t offset, void *out); /* 922 0x4baef8 */
+extern uint32_t ui_onboarding_main_sub_004A97EA(const void *msg);              /* 922 0x4baf46 */
+
+void onboarding_replay_queued_key_4b9e72(void)
+{
+    uint32_t msg[2];
+    uint8_t raw[12];
+
+    if (g2_onboarding_event_fifo == NULL || ui_common_api_fn_00509dfa(g2_onboarding_event_fifo) != 0)
+        return;
+    aeabi_memset_43c0e4(raw, 10u, 0);
+    (void)ui_common_api_fn_00509e14(g2_onboarding_event_fifo, raw, 7u);
+    if (ui_onboarding_main_sub_004A979C(raw, 0, msg) == 0)
+        (void)ui_onboarding_main_sub_004A97EA(msg);
+}
+
+/* 0x4b99e8 (callers in 0x4b9a04 apply_ui_config): show (remove HIDDEN) or hide (add HIDDEN) a non-NULL object.
+ * 922 0x43e6cc / 0x43e5fc are the 6.10 0x43dfa4 / 0x43ded4 flag helpers. */
+void onboarding_set_visible_4b99e8(void *obj, uint8_t show)
+{
+    if (obj == NULL)
+        return;
+    if (show != 0u)
+        audio_uart_page_43dfa4(obj, LV_OBJ_FLAG_HIDDEN);
+    else
+        audio_uart_page_43ded4(obj, LV_OBJ_FLAG_HIDDEN);
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
