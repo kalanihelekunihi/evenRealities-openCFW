@@ -3052,6 +3052,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - track4: added spans that overlap a remapped old body were counted whole; now the uncovered gaps (>=16 B) are
   listed as remap-gap. Tracker gt: added covered 97 of 213, 143 uncovered (45,586 B), incl. 0x5141fc 1212 B.
 
+### 06:15 CST: 2 checker candidates are code-identical (build-only gt2: cmp == gt bin, ident set identical)
+- semantic_get_orientation_vector (922 0x4b6e58) and navigation_send_type_8_shared (922 0x59f09c): full bodies
+  compared; only RAM/ROM literal and callee addresses differ (no line numbers). Comment-only 922 citations added.
+- FUN_004448f4 (922 0x44657e) is NOT line-only: new "mark compress log rotation after OTA failed after retries"
+  retry path past the tsv size (112 B). Back on the todo list.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

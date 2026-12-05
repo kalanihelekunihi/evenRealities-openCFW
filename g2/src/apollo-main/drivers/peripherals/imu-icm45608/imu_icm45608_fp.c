@@ -834,7 +834,8 @@ G2_IMU_VFP float semantic_get_heading_float(void)
 }
 
 /* Accelerometer-only tilt of the newest sample: {0, pitch, roll} degrees.
- * Rotates the stored accel vector in place again before use. */
+ * Rotates the stored accel vector in place again before use.
+ * 2.2.9.22 0x4b6e58: code unchanged (only RAM/callee addresses moved). */
 const float *semantic_get_orientation_vector(void)
 {
     if (g2_imu_samples.count != 0u) {

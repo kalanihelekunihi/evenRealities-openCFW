@@ -394,7 +394,8 @@ int32_t navigation_send_type_7_shared(uint8_t input, uint8_t value)
 
 /* oneof tag 6. Argument order follows the stock register/stack order:
  * r0 input, r1 flag (+0x200e), r2 c (+0x2018), r3 a (+0x4), stack b (+0x8),
- * d (+0x201c), e (+0x2020). */
+ * d (+0x201c), e (+0x2020).
+ * 2.2.9.22 0x59f09c: code unchanged (only RAM/callee addresses moved). */
 int32_t navigation_send_type_8_shared(uint8_t input, uint8_t flag, uint32_t c, uint32_t a,
                                       uint32_t b, uint32_t d, uint32_t e)
 {
