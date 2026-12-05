@@ -991,7 +991,7 @@ uint8_t onboarding_app_current_is_4b9d64(uint8_t slot)
 extern int32_t ui_common_api_fn_00509dfa(void *fifo);                           /* 922 0x5243ee: 1 empty */
 extern int32_t ui_common_api_fn_00509e14(void *fifo, void *data, uint32_t len); /* 922 0x524408 fifo_pop */
 extern int32_t ui_onboarding_main_sub_004A979C(const uint8_t *raw, int32_t offset, void *out); /* 922 0x4baef8 */
-extern uint32_t ui_onboarding_main_sub_004A97EA(const void *msg);              /* 922 0x4baf46 */
+uint32_t onboarding_key_apply_4baf46(const uint8_t *msg);                       /* 922 0x4baf46 (piece H10) */
 
 void onboarding_replay_queued_key_4b9e72(void)
 {
@@ -1003,7 +1003,7 @@ void onboarding_replay_queued_key_4b9e72(void)
     aeabi_memset_43c0e4(raw, 10u, 0);
     (void)ui_common_api_fn_00509e14(g2_onboarding_event_fifo, raw, 7u);
     if (ui_onboarding_main_sub_004A979C(raw, 0, msg) == 0)
-        (void)ui_onboarding_main_sub_004A97EA(msg);
+        (void)onboarding_key_apply_4baf46((const uint8_t *)msg);
 }
 
 /* 0x4b99e8 (callers in 0x4b9a04 apply_ui_config): show (remove HIDDEN) or hide (add HIDDEN) a non-NULL object.
@@ -1844,5 +1844,200 @@ void onboarding_show_reconnect_4bba08(void)
     audio_uart_page_43ded4(g2_onboarding_main_obj_20074ce0, LV_OBJ_FLAG_HIDDEN);
     audio_uart_page_43ded4(g2_onboarding_main_obj_20074ce8, LV_OBJ_FLAG_HIDDEN);
     onboarding_menu2_hide_51f3d8();
+}
+
+/* ---- 2.2.9.22 O2 piece H11: onboarding_tileview_ext_event_handler 0x4ba8fc and Onboarding_ReflashEventHandler
+ * 0x4bb0d8 (older 004A91F4 / 004A99D0). 922 adds record 21 (phone process request -> save + ProcessStart), record 19
+ * (animation sync), record 18 (translate replay), record 20 (close the tip at substep 19), returns -1 for bad
+ * arguments, and record 10 without a reconnect flag clears the saved request when it is one byte long. Not wired yet. ---- */
+extern void *g2_onboarding_main_obj_20074d10; /* RAM 0x20074d10 (922 0x2007706c) hour label */
+extern void *g2_onboarding_main_obj_20074d14; /* RAM 0x20074d14 (922 0x20077070) minute label */
+extern int32_t ui_common_api_fn_00509ca2(void *fifo, const void *data, uint32_t len);   /* 922 0x524296 fifo_push */
+extern uint16_t lv_roller_get_option_count_50ecee(void *roller);                         /* 922 0x52492e */
+extern void ui_onboarding_main_sub_004A93B0(const uint8_t *data, uint32_t len);          /* 922 0x4baac8 (gated C) */
+extern void ui_onboarding_main_sub_004A96DC(uint8_t mode);                                /* 922 0x4bae34 (moved) */
+extern int32_t audio_ble_format_to_buffer(char *dst, const char *format, ...);           /* 922 0x4c636c sprintf */
+extern void onboarding_animation_sync_rx_51eb14(const uint8_t *data, uint32_t len);
+extern int32_t onboarding_news_reflash_51fc14(void);
+extern int32_t onboarding_news_ext_event_handler_5203ae(const uint8_t *data, uint32_t len);
+extern int32_t onboarding_stock_ext_event_handler_522e24(const uint8_t *data, uint32_t len);
+extern int32_t onboarding_stock_page_reflash_5233c0(const uint8_t *data, uint32_t len);
+
+static const char onbh_tileview_fn[] = "onboarding_tileview_ext_event_handler";       /* ROM 0x7778f8 */
+static const char onbh_bad_args[] = "len = %d, raw_data = %p";                        /* ROM 0x7a6538 */
+static const char onbh_bad_args_s[] = "[onboarding.ui]len = %d, raw_data = %p";       /* ROM 0x777920 */
+static const char onbh_timeout[] = "onboarding timeout exit event";                   /* ROM 0x78fa68 */
+static const char onbh_timeout_s[] = "[onboarding.ui]onboarding timeout exit event";  /* ROM 0x75fc48 */
+static const char onbh_reflash_fn[] = "Onboarding_ReflashEventHandler";               /* ROM 0x78fa88 */
+static const char onbh_time[] = "update time display,hour = %d,min = %d";             /* ROM 0x777948 */
+static const char onbh_time_s[] = "[onboarding.ui]update time display,hour = %d,min = %d"; /* ROM 0x748d34 */
+static const char onbh_two_digits[] = "%1d %1d";                                      /* ROM 0x7b8fe8 */
+
+/* 0x4ba8fc: records while a feature page is open (log lines 1670 / 1724). */
+int32_t onboarding_tileview_ext_4ba8fc(const uint8_t *data, uint32_t len)
+{
+    if (len == 0u || data == NULL) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(1u, onbh_tag, onbh_file, onbh_tileview_fn, 1670u, onbh_bad_args, len, data);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x04800000u, onbh_bad_args_s, onbh_bad_args_s, len, data);
+        return 0;
+    }
+    switch (data[0]) {
+    case 0u:
+        if (g2_onboarding_opened_page == 0)
+            return onboarding_news_ext_event_handler_5203ae(data, len);
+        if (g2_onboarding_opened_page == 1)
+            return onboarding_stock_ext_event_handler_522e24(data, len);
+        return 0;
+    case 1u:
+        ui_onboarding_main_sub_004A93B0(data + 1, len - 1u);
+        return 0;
+    case 3u:
+        if (g2_onboarding_opened_page != 0)
+            return onboarding_news_reflash_51fc14();
+        return 0;
+    case 4u:
+        return onboarding_stock_page_reflash_5233c0(data + 1, len - 1u);
+    case 8u:
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(3u, onbh_tag, onbh_file, onbh_tileview_fn, 1724u, onbh_timeout);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x0c000000u, onbh_timeout_s, onbh_timeout_s);
+        ui_onboarding_main_sub_004A96DC(1u);
+        return 0;
+    case 10u:
+        if (len >= 2u && data[1] == 1u)
+            onboarding_show_reconnect_4bba08();
+        else
+            Onboarding_ProcessStart_4bb6e0();
+        return 0;
+    case 11u:
+        if (len >= 2u && g2_onboarding_main_obj_20074cf4 != NULL) {
+            uint8_t index = data[1];
+            if (index < lv_roller_get_option_count_50ecee(g2_onboarding_main_obj_20074cf4))
+                lv_roller_set_selected_50ebe2(g2_onboarding_main_obj_20074cf4, index, 1u);
+        }
+        return 0;
+    case 12u:
+        if (data[1] >= g2_onboarding_process[1]) {
+            g2_onboarding_process[1] = data[1];
+            Onboarding_ProcessNext_4bb7a0();
+        }
+        return 0;
+    case 17u:
+        ui_onboarding_main_sub_004A96DC(0u);
+        return 0;
+    case 19u:
+        onboarding_animation_sync_rx_51eb14(data, len);
+        return 0;
+    default:
+        return 0;
+    }
+}
+
+/* 0x4bb0d8: Onboarding_ReflashEventHandler, app data records for the main page (log lines 2260 / 2274). */
+int32_t Onboarding_ReflashEventHandler_4bb0d8(const uint8_t *data, uint32_t len)
+{
+    char hour_text[12];
+    char minute_text[12];
+    uint32_t msg[2];
+    uint8_t hour;
+    uint8_t minute;
+
+    if (data == NULL || len == 0u)
+        return -1;
+    if (data[0] == 21u) {
+        Onboarding_SaveAppProcessRequest_4b9c20(data, len);
+        Onboarding_ProcessStart_4bb6e0();
+        return 0;
+    }
+    if (g2_onboarding_feature_page_open == 1) {
+        (void)onboarding_tileview_ext_4ba8fc(data, len);
+        return 0;
+    }
+    switch (data[0]) {
+    case 0u:
+        if (g2_onboarding_anim_busy != 0) {
+            (void)ui_common_api_fn_00509ca2(g2_onboarding_event_fifo, data + 1, 7u);
+            return 0;
+        }
+        if (ui_onboarding_main_sub_004A979C(data, 1, msg) == 0)
+            (void)onboarding_key_apply_4baf46((const uint8_t *)msg);
+        break;
+    case 1u:
+        ui_onboarding_main_sub_004A93B0(data + 1, len - 1u);
+        break;
+    case 3u:
+        (void)onboarding_news_reflash_51fc14();
+        break;
+    case 4u:
+        (void)onboarding_stock_page_reflash_5233c0(data + 1, len - 1u);
+        break;
+    case 7u:
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(3u, onbh_tag, onbh_file, onbh_reflash_fn, 2260u, onbh_time, (uint32_t)data[1],
+                               (uint32_t)data[2]);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x0c800000u, onbh_time_s, onbh_time_s, (uint32_t)data[1], (uint32_t)data[2]);
+        aeabi_memset_43c0e4(hour_text, 10u, 0);
+        aeabi_memset_43c0e4(hour_text, 10u, 0); /* stock clears it twice */
+        hour = data[1];
+        minute = data[2];
+        (void)audio_ble_format_to_buffer(hour_text, onbh_two_digits, hour / 10, hour % 10);
+        (void)audio_uart_page_49942e(g2_onboarding_main_obj_20074d10, hour_text);
+        aeabi_memset_43c0e4(minute_text, 10u, 0);
+        aeabi_memset_43c0e4(minute_text, 10u, 0);
+        (void)audio_ble_format_to_buffer(minute_text, onbh_two_digits, minute / 10, minute % 10);
+        (void)audio_uart_page_49942e(g2_onboarding_main_obj_20074d14, minute_text);
+        break;
+    case 8u:
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(3u, onbh_tag, onbh_file, onbh_reflash_fn, 2274u, onbh_timeout);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x0c000000u, onbh_timeout_s, onbh_timeout_s);
+        ui_onboarding_main_sub_004A96DC(1u);
+        break;
+    case 10u:
+        if (len >= 2u && data[1] == 1u) {
+            onboarding_show_reconnect_4bba08();
+        } else {
+            if (len == 1u) {
+                onboarding_app_current_clear_4b9d44();
+                aeabi_memset_43c0e4(&g2_onboarding_app_request_200770d0, 4u, 0);
+            }
+            Onboarding_ProcessStart_4bb6e0();
+        }
+        break;
+    case 11u:
+        if (len >= 2u && g2_onboarding_main_obj_20074cf4 != NULL) {
+            uint8_t index = data[1];
+            if (index < lv_roller_get_option_count_50ecee(g2_onboarding_main_obj_20074cf4))
+                lv_roller_set_selected_50ebe2(g2_onboarding_main_obj_20074cf4, index, 1u);
+        }
+        break;
+    case 12u:
+        if (data[1] >= g2_onboarding_process[1]) {
+            g2_onboarding_process[1] = data[1];
+            Onboarding_ProcessNext_4bb7a0();
+        }
+        break;
+    case 17u:
+        ui_onboarding_main_sub_004A96DC(0u);
+        break;
+    case 18u:
+        onboarding_translate_replay_51f8d2();
+        break;
+    case 19u:
+        onboarding_animation_sync_rx_51eb14(data, len);
+        break;
+    case 20u:
+        if (g2_onboarding_process[0] == 2u && g2_onboarding_process[1] == 19u && g2_onboarding_anim_busy == 0)
+            onboarding_fade_out_4badfc(g2_onboarding_main_obj_20074cfc, 0u, 0u);
+        break;
+    default:
+        break;
+    }
+    return 0;
 }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

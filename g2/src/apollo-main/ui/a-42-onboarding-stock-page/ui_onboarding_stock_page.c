@@ -933,4 +933,94 @@ uint8_t onboarding_stock_is_busy_5222da(void)
         return 1u;
     return 0u;
 }
+
+/* 2.2.9.22 0x522e24 onboarding_stock_ext_event_handler: the older body with log lines 1127/1132/1151/1156/1163/1297
+ * and the tutorial double click at process 2 / substep 6 calling Onboarding_ProcessNext instead of writing substep 7.
+ * Not wired yet. */
+extern void Onboarding_ProcessNext_4bb7a0(void);
+extern void audio_uart_buffer_zero(void *dst, uint32_t len, uint32_t fill); /* memset 0x43c0e4 */
+int32_t onboarding_stock_ext_event_handler_522e24(const uint8_t *data, uint32_t len)
+{
+    g2_onboarding_key_msg_t msg;
+    int32_t i;
+
+    if (g2_onboarding_stock_ext_widget_init_flag_20074dbc == 0) {
+        log0(2u, ext_fn, 1127u, ext_off, ext_off_short);
+        return 0;
+    }
+    if (data == NULL || len == 0u) {
+        log0(1u, ext_fn, 1132u, ext_bad, ext_bad_short);
+        return -1;
+    }
+    if (data[0] == ONB_STOCK_MSG_INPUT) {
+        if (ui_onboarding_main_sub_004A979C(data, 1, &msg) != 0)
+            return -1;
+        if (g2_onboarding_stock_is_animating_20074dc0 != 0 ||
+            g2_onboarding_stock_scroll_2006fd8c.is_animating != 0u) {
+            log3(3u, ext_fn, 1151u, ext_busy, ext_busy_short, (uint32_t)g2_onboarding_stock_is_animating_20074dc0,
+                 g2_onboarding_stock_scroll_2006fd8c.is_animating, msg.key);
+            if (msg.key == ONB_KEY_SCROLL_UP || msg.key == ONB_KEY_SCROLL_DOWN) {
+                log1(3u, ext_fn, 1156u, ext_ignored, ext_ignored_short, msg.key);
+                return 0;
+            }
+            if (g2_onboarding_stock_ext_fifo_20074dc4 != NULL) {
+                (void)ui_common_api_fn_00509ca2(g2_onboarding_stock_ext_fifo_20074dc4, data + 1, 7u);
+                log1(3u, ext_fn, 1163u, ext_queued, ext_queued_short, msg.key);
+            }
+            return 0;
+        }
+        if (msg.process_id == 2u && msg.substep == 6u && msg.key == ONB_KEY_DOUBLE_TAP) {
+            Onboarding_ProcessNext_4bb7a0();
+            i = (int32_t)audio_uart_lv_child_count_44ddea(g2_onboarding_main_obj_20074ce8);
+            while (--i >= 0) {
+                void *child = audio_lv_child_44dce2(g2_onboarding_main_obj_20074ce8, i);
+
+                if (child != NULL)
+                    audio_uart_page_delete_event_filter_44d7b8(child);
+            }
+            if (g2_onboarding_stock_ext_fifo_20074dc4 != NULL) {
+                ui_common_api_fn_00509c96(g2_onboarding_stock_ext_fifo_20074dc4);
+                g2_onboarding_stock_ext_fifo_20074dc4 = NULL;
+            }
+            g2_onboarding_stock_ext_widget_init_flag_20074dbc = 0;
+            g2_onboarding_stock_is_animating_20074dc0 = 0;
+            ui_onboarding_main_sub_004A9DE8();
+        }
+    } else if (data[0] == ONB_STOCK_MSG_DATA) {
+        log0(3u, ext_fn, 1297u, ext_data, ext_data_short);
+    }
+    return 0;
+}
+
+/* 2.2.9.22 0x5233c0 Onboarding_Stock_Page_Reflash: log lines 1548/1567; the deferred rebuild is now a full 7-byte
+ * key record (zeroed, key 0x47), matching the 7-byte records the fifo pops (older pushed 5 bytes). Not wired yet. */
+int32_t onboarding_stock_page_reflash_5233c0(const uint8_t *data, uint32_t len)
+{
+    uint8_t rebuild[8];
+
+    (void)len;
+    if (data == NULL) {
+        log0(1u, reflash_fn, 1548u, reflash_null, reflash_null_short);
+        return -1;
+    }
+    if (g2_onboarding_stock_tile_index_200042bc < MAX_TILES) {
+        if (g2_onboarding_tile_list[g2_onboarding_stock_tile_index_200042bc][1] != NULL)
+            audio_uart_page_44d878(g2_onboarding_tile_list[g2_onboarding_stock_tile_index_200042bc][1]);
+        (void)ui_onboarding_stock_sub_0050DCBC(g2_onboarding_stock_tile_index_200042bc);
+    } else {
+        log1(2u, reflash_fn, 1567u, reflash_index, reflash_index_short, g2_onboarding_stock_tile_index_200042bc);
+    }
+    if (g2_onboarding_stock_ext_widget_init_flag_20074dbc == 1 && g2_onboarding_stock_ext_fifo_20074dc4 != NULL &&
+        g2_onboarding_main_obj_20074ce8 != NULL) {
+        if (g2_onboarding_stock_is_animating_20074dc0 == 0) {
+            audio_uart_page_44d878(g2_onboarding_main_obj_20074ce8);
+            (void)ui_onboarding_stock_sub_0050D894(g2_onboarding_main_obj_20074ce8);
+        } else {
+            audio_uart_buffer_zero(rebuild, 7u, 0u);
+            rebuild[0] = ONB_KEY_REBUILD;
+            (void)ui_common_api_fn_00509ca2(g2_onboarding_stock_ext_fifo_20074dc4, rebuild, 7u);
+        }
+    }
+    return 0;
+}
 #endif

@@ -2709,6 +2709,22 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bars fn (H8), fo (H8+H9), fp (H8..H10 + weather): build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim byte-identical to the
   link and DFU_SAME, HCI 924, adv 1 display 2 faults 0; 8.4/7.14/6.10 boot sims the same.
 
+### 2026-12-05 03:02 CST: O2 piece H11, event handler and the news / stock handlers (bar fq, unwired)
+
+- ui_onboarding_main_menu.c: onboarding_tileview_ext_4ba8fc (older 004A91F4; log lines 1670/1724, record 19 animation sync,
+  922 news/stock handlers and reflashes) and Onboarding_ReflashEventHandler_4bb0d8 (older 004A99D0; -1 for bad arguments,
+  record 21 save + ProcessStart, records 18/19/20 new, record 10 clears the saved request when one byte long, time labels
+  log line 2260, timeout 2274). The queued-key replay 0x4b9e72 now calls onboarding_key_apply_4baf46. Checked per case
+  against v22922/d1/onbreh922.dis and the 0x4ba8fc listing.
+- ui_onboarding_news_page.c: onboarding_news_item_create_51fa30 + onboarding_news_reflash_51fc14 (922 tile card: two sample
+  items from ROM table 0x7a6628, ids ID_ONBOARDING_NEWS_{1,2}_{TITLE,CONTENT}, times 14:41 / 16:17; log line 282; icon
+  0x796f7c has the same pixels as the older news icon, so news_icon_76e7c0 is reused) and
+  onboarding_news_ext_event_handler_5203ae (lines 639/644, ProcessNext).
+- ui_onboarding_stock_page.c: onboarding_stock_ext_event_handler_522e24 (lines 1127..1297, ProcessNext) and
+  onboarding_stock_page_reflash_5233c0 (lines 1548/1567; deferred rebuild is now a zeroed 7-byte record, key 0x47).
+- Wiring stage, in addition to the earlier list: the news wrapper 0x51ff32 is the older wrapper with log line 412 and the 922
+  reflash; Onboarding_NewsWidget_init 0x51fd40 calls the 922 reflash.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

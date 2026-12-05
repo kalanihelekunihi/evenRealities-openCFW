@@ -1131,4 +1131,154 @@ uint8_t onboarding_news_is_busy_51f98e(void)
         return 1u;
     return 0u;
 }
+
+/* 2.2.9.22 Onboarding_NewsWidget_init_Reflash 0x51fc14 + item builder 0x51fa30 (older single 1002-byte body,
+ * onboarding_news_page_refresh_50a094): the tile card now lists two sample news items from the ROM table 0x7a6628
+ * (title id, content id, time), each an icon, a right-aligned time, a one-line title and up to 84 px of content.
+ * Not wired yet (the older refresh stays in use until the wiring stage). */
+typedef struct {
+    const char *title_id;   /* +0 */
+    const char *content_id; /* +4 */
+    const char *time;       /* +8 */
+} g2_onboarding_news_sample_t;
+
+extern int32_t audio_uart_lv_obj_width_43fd9e(void *obj);                    /* lv_obj_get_width */
+extern void audio_uart_page_44144c(void *obj, int32_t v, uint32_t sel);     /* style text_line_space */
+
+static const char news922_title_1[] = "ID_ONBOARDING_NEWS_1_TITLE";     /* 2.2.9.22 ROM 0x79c964 */
+static const char news922_content_1[] = "ID_ONBOARDING_NEWS_1_CONTENT"; /* 2.2.9.22 ROM 0x78fae8 */
+static const char news922_time_1[] = "14:41";                           /* 2.2.9.22 ROM 0x7b9010 */
+static const char news922_title_2[] = "ID_ONBOARDING_NEWS_2_TITLE";     /* 2.2.9.22 ROM 0x79c980 */
+static const char news922_content_2[] = "ID_ONBOARDING_NEWS_2_CONTENT"; /* 2.2.9.22 ROM 0x78fb08 */
+static const char news922_time_2[] = "16:17";                           /* 2.2.9.22 ROM 0x7b9018 */
+static const g2_onboarding_news_sample_t news922_samples_7a6628[2] = {  /* 2.2.9.22 ROM 0x7a6628 */
+    { news922_title_1, news922_content_1, news922_time_1 },
+    { news922_title_2, news922_content_2, news922_time_2 },
+};
+
+/* 0x51fa30: one news item at y in parent; returns its laid-out height. */
+int32_t onboarding_news_item_create_51fa30(void *parent, int32_t y, const g2_onboarding_news_sample_t *item)
+{
+    void *box = audio_uart_page_43de82(parent);
+    void *icon;
+    void *label;
+    int32_t title_w;
+
+    audio_uart_page_43f506(box, 0x13b);
+    audio_uart_page_43f568(box, LV_SIZE_CONTENT);
+    audio_uart_page_43f09a(box, 0, y);
+    audio_uart_page_44129e(box, 0u, LV_PART_MAIN);
+    lv_obj_set_style_border_width(box, 0, LV_PART_MAIN);
+    lv_obj_set_style_pad_all_509fdc(box, 0, LV_PART_MAIN);
+    lv_obj_set_style_radius(box, 0, LV_PART_MAIN);
+    audio_uart_page_43dfa4(box, LV_OBJ_FLAG_SCROLLABLE);
+
+    icon = audio_lv_image_create_498668(box);
+    audio_lv_image_source_498680(icon, news_icon_76e7c0); /* 922 descriptor 0x796f7c, same 24x24 pixels */
+    audio_uart_page_43f4c0(icon, 0x18, 0x18);
+    audio_uart_page_43f09a(icon, 0, 2);
+    audio_uart_page_43dfa4(icon, LV_OBJ_FLAG_SCROLLABLE);
+
+    label = audio_lv_label_create_499416(box); /* time */
+    audio_uart_page_43f4c0(label, LV_SIZE_CONTENT, 0x1c);
+    audio_uart_page_43f6b8(label, LV_ALIGN_TOP_RIGHT, 0, 0);
+    audio_lv_label_text_49942e(label, item->time);
+    audio_lv_style_color_44140e(label, audio_uart_page_44104c(COLOR_WHITE), LV_PART_MAIN);
+    audio_lv_style_font_44143e(label, FONT(), LV_PART_MAIN);
+    audio_uart_page_43f66c(label);
+    title_w = 0x10f - audio_uart_lv_obj_width_43fd9e(label);
+
+    label = audio_lv_label_create_499416(box); /* title */
+    audio_uart_page_43f4c0(label, title_w, 0x1c);
+    audio_uart_page_43f09a(label, 0x20, 0);
+    audio_lv_label_mode_499678(label, LV_LABEL_LONG_DOT);
+    audio_lv_label_text_49942e(label, localized(item->title_id));
+    audio_lv_style_color_44140e(label, audio_uart_page_44104c(COLOR_WHITE), LV_PART_MAIN);
+    audio_lv_style_font_44143e(label, FONT(), LV_PART_MAIN);
+
+    label = audio_lv_label_create_499416(box); /* content */
+    audio_uart_page_43f506(label, 0x13b);
+    audio_uart_page_43f568(label, LV_SIZE_CONTENT);
+    audio_uart_page_43f09a(label, 0, 0x20);
+    audio_lv_label_text_49942e(label, localized(item->content_id));
+    audio_lv_style_color_44140e(label, audio_uart_page_44104c(COLOR_WHITE), LV_PART_MAIN);
+    audio_lv_style_font_44143e(label, FONT(), LV_PART_MAIN);
+    audio_uart_page_44144c(label, 0x1c - ((const int32_t *)(uintptr_t)FONT())[3], LV_PART_MAIN); /* 28 - line_height */
+    audio_lv_label_mode_499678(label, LV_LABEL_LONG_WRAP);
+    audio_uart_page_43f66c(label);
+    if (audio_uart_lv_obj_height_43fdda(label) >= 0x55) {
+        audio_uart_page_43f568(label, 0x54);
+        audio_lv_label_mode_499678(label, LV_LABEL_LONG_DOT);
+    }
+    audio_uart_page_43f66c(box);
+    return audio_uart_lv_obj_height_43fdda(box);
+}
+
+/* 0x51fc14: Onboarding_NewsWidget_init_Reflash (log line 282). */
+int32_t onboarding_news_reflash_51fc14(void)
+{
+    int32_t y;
+    void *card;
+
+    if (g2_onboarding_news_shown_20074d90 == 0 || g2_onboarding_news_tile_index_200042b8 < 0)
+        return 0;
+    if (g2_onboarding_tile_list[g2_onboarding_news_tile_index_200042b8][1] != NULL)
+        audio_uart_page_44d878(g2_onboarding_tile_list[g2_onboarding_news_tile_index_200042b8][1]);
+    if (g2_onboarding_tile_list[g2_onboarding_news_tile_index_200042b8][1] == NULL) {
+        NEWS_LOG(1u, fn_reflash, 282u, 0x04800000u, tile_null, tile_null_short, g2_onboarding_news_tile_index_200042b8,
+                 g2_onboarding_news_tile_index_200042b8 + 1);
+        return -1;
+    }
+    card = audio_uart_page_43de82(g2_onboarding_tile_list[g2_onboarding_news_tile_index_200042b8][1]);
+    g2_onboarding_news_widget_20074d98 = card;
+    audio_uart_page_43f09a(card, 0x14, 0x10);
+    audio_uart_page_43f4c0(card, 0x13b, 0x100);
+    audio_uart_page_44129e(card, 0u, LV_PART_MAIN);
+    lv_obj_set_style_border_width(card, 0, LV_PART_MAIN);
+    lv_obj_set_style_pad_all_509fdc(card, 0, LV_PART_MAIN);
+    lv_obj_set_style_radius(card, 0, LV_PART_MAIN);
+    audio_uart_page_43dfa4(card, LV_OBJ_FLAG_SCROLLABLE);
+    y = 0;
+    for (int32_t i = 0; i < 2; i++) {
+        y = onboarding_news_item_create_51fa30(card, y, &news922_samples_7a6628[i]) + y + 25;
+        if (y >= 0xfb)
+            break;
+    }
+    return 0;
+}
+
+/* 0x5203ae: 922 onboarding_news_ext_event_handler (log lines 639 / 644). The tutorial double click at process 2 /
+ * substep 6 calls Onboarding_ProcessNext instead of writing substep 7; record 3 redraws with the 922 reflash.
+ * 0x51ff32 (922 wrapper) is the older wrapper with log line 412 and the 922 reflash; it is switched at wiring. */
+extern void Onboarding_ProcessNext_4bb7a0(void);
+int32_t onboarding_news_ext_event_handler_5203ae(const uint8_t *data, uint32_t len)
+{
+    g2_onboarding_key_msg_t msg;
+    if (g2_onboarding_stock_flag_20074db8 == 0) {
+        NEWS_LOG(2u, fn_ext_event, 639u, 0x08000000u, not_init, not_init_short);
+        return 0;
+    }
+    if (len == 0u) {
+        NEWS_LOG(2u, fn_ext_event, 644u, 0x08000000u, len_zero, len_zero_short);
+        return 0;
+    }
+    switch (data[0]) {
+    case 0u:
+        if (ui_onboarding_main_sub_004A979C(data, 1, &msg) == 0 && msg.process_id == 2u && msg.substep == 6u &&
+            msg.key == KEY_DOUBLE_CLICK) {
+            Onboarding_ProcessNext_4bb7a0();
+            onboarding_news_ext_input_event_warpper_50a670(msg.key, msg.value);
+        }
+        break;
+    case 1u:
+        ui_onboarding_main_sub_004A93B0(data + 1, len - 1u);
+        break;
+    case 3u:
+        (void)onboarding_news_reflash_51fc14();
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
 #endif
