@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_ancc_state[]; /* live 0x200695c8 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t);
@@ -31,9 +31,9 @@ void audio_ble_ancc_get_app_attribute_4bebc4(uint32_t handle_list,const char *ap
     if(length>=64u){
         static const char msg[]="ANCS app identifier missing terminator";
         static const char msg_short[]="[ble.ancc]ANCS app identifier missing terminator";
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(2u,module,path,"_ancsGetAppAttribute",G2_FW_SINCE(2, 2, 9, 22, 326u, 322u),msg);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x08000000u,msg_short,msg_short);
         return;
     }
@@ -62,16 +62,16 @@ void audio_ble_ancc_get_app_attribute_4bebc4(uint32_t handle_list,const char *ap
 uint32_t audio_ble_ancc_rx_sync_callback_4bed0e(uint32_t status){
     static const char status_msg[]="SyncStatus = %d";
     static const char status_short[]="[ble.ancc]SyncStatus = %d";
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
         audio_log_extended(4u,module,path,"_rxSyncEventCallback",G2_FW_SINCE(2, 2, 9, 22, 0x180u, G2_FW_SINCE(2, 2, 7, 14, 0x17cu, 0x174u)),status_msg,status);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,status_short,status_short,status);
     if(status!=0u){
         static const char error[]="!!!!!!!!!!!!!!!Dual-Glasses Communication ERROR = %d!!!!!!!!!!!!!!!";
         static const char error_short[]="[ble.ancc]!!!!!!!!!!!!!!!Dual-Glasses Communication ERROR = %d!!!!!!!!!!!!!!!";
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(1u,module,path,"_rxSyncEventCallback",G2_FW_SINCE(2, 2, 9, 22, 0x182u, G2_FW_SINCE(2, 2, 7, 14, 0x17eu, 0x176u)),error,status);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04400000u,error_short,error_short,status);
     }
     return status;

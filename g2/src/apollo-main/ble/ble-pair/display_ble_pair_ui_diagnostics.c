@@ -4,7 +4,7 @@
 
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
 extern int32_t audio_l2c_strncmp(const char *, const char *, uint32_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
 extern void audio_ble_wsf_trace(const char *, const char *, ...);
 extern uintptr_t audio_ble_ui_callback_cells[]; /* live 0x20073f60, callback +4 */
@@ -37,7 +37,7 @@ static void pair_ui_diagnostic(uint32_t value, const char *message,
 
     /* The stock level-1 call also passed the caller's R3 as an extra variadic
      * word that the one-%d format never reads; it is not passed here. */
-    if (level != 0u && (audio_log_level() & 2u))
+    if (level != 0u && (audio_log_flags() & 2u))
         audio_log_extended(level, app, path, function, line, message, value);
     if (level == 1u)
         G2_TRACE_COMPACT_L1(message, value);

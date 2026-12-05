@@ -3,7 +3,7 @@
 #include "../../include/g2_fw_version.h"
 #include "ble_ring_link_reason.h"
 extern volatile uint8_t audio_ble_ring_link_state; /* RAM 0x20074f85 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.master";
@@ -45,10 +45,10 @@ static const char *ring_link_reason_name(uint8_t reason) {
  * OPENING (or CANCELLING with no cancel intent) during a connect-failure storm is silent. */
 void audio_ble_set_ring_link_state(uint8_t next,uint8_t reason) {
     if(next==audio_ble_ring_link_state) {
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(4u,module,source,function,282u,"[RingLink] stay %s reason=%s",
                 audio_ble_ring_link_state_name(next),ring_link_reason_name(reason));
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10800000u,
                 "[ble.master][RingLink] stay %s reason=%s",
                 "[ble.master][RingLink] stay %s reason=%s",
@@ -60,10 +60,10 @@ void audio_ble_set_ring_link_state(uint8_t next,uint8_t reason) {
         audio_ble_ring_link_state=next;
         return;
     }
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
         audio_log_extended(3u,module,source,function,312u,"[RingLink] %u -> %u reason=%u",
             (uint32_t)audio_ble_ring_link_state,(uint32_t)next,(uint32_t)reason);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x0cc00000u,
             "[ble.master][RingLink] %u -> %u reason=%u",
             "[ble.master][RingLink] %u -> %u reason=%u",
@@ -75,22 +75,22 @@ void audio_ble_set_ring_link_state(uint8_t next,uint8_t reason) {
 void audio_ble_set_ring_link_state(uint8_t next,const char *reason) {
     uint8_t previous=audio_ble_ring_link_state;
     if(next==previous) {
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xa9u, 0x9cu),
                 "[RingLink] stay %s reason=\"%s\"",
                 audio_ble_ring_link_state_name(next),reason?reason:no_reason);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10800000u,
                 "[ble.master][RingLink] stay %s reason=\"%s\"",
                 "[ble.master][RingLink] stay %s reason=\"%s\"",
                 audio_ble_ring_link_state_name(next),reason?reason:no_reason);
     } else {
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0xafu, 0xa2u),
                 "[RingLink] %s -> %s reason=\"%s\"",
                 audio_ble_ring_link_state_name(previous),
                 audio_ble_ring_link_state_name(next),reason?reason:no_reason);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x0cc00000u,
                 "[ble.master][RingLink] %s -> %s reason=\"%s\"",
                 "[ble.master][RingLink] %s -> %s reason=\"%s\"",

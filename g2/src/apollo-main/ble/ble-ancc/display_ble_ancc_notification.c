@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_ancc_state[]; /* RAM 0x200695c8 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 extern uint32_t audio_ble_ancc_no_connection_active_4bea24(void);
@@ -43,9 +43,9 @@ void audio_ble_ancc_remove_callback_4bee0a(const uint8_t *item){
     static const char fn[]="_anccNotiRemoveCback";
     static const char message[]="Nofity removed, category_id = %d";
     static const char compact[]="[ble.ancc]Nofity removed, category_id = %d";
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
         audio_log_extended(4u,module,path,fn,G2_FW_SINCE(2, 2, 9, 22, 0x191u, G2_FW_SINCE(2, 2, 7, 14, 0x18du, 0x185u)),message,item[2u]);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,compact,compact,item[2u]);
 }
 
@@ -61,9 +61,9 @@ void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint
         if(rd16(event+8u)<8u){
             static const char msg[]="ANCS notification source too short: %u";
             static const char msg_short[]="[ble.ancc]ANCS notification source too short: %u";
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(2u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 430u, 426u),msg,rd16(event+8u));
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x08400000u,msg_short,msg_short,rd16(event+8u));
             return;
         }
@@ -72,9 +72,9 @@ void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint
         if(audio_ble_ancc_action_push_4bec20(item)==0u){
             static const char full[]="action list full...";
             static const char compact[]="[ble.ancc]action list full...";
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(2u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 449u, 445u),full);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x08000000u,compact);
         }else{
             static const char message[]="added to action list, notification_uid: %lu, event_id: %d";
@@ -83,18 +83,18 @@ void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint
                 (void)audio_event_loop_remove_delayed((void (*)(void))audio_ble_ancc_get_next_delayed_4bea7a);
                 audio_event_loop_push_delayed((void (*)(void))audio_ble_ancc_get_next_delayed_4bea7a,0xa2u,200u);
             }
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(4u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 463u, 459u),message,rd32(item+4u),item[0]);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x10800000u,compact,compact,rd32(item+4u),item[0]);
         }
     }else if(handle==rd16(handles+6u)){
         static const char message[]="Processing data source, current attrState: %d, attrCount: %d";
         static const char compact[]="[ble.ancc]Processing data source, current attrState: %d, attrCount: %d";
         uint16_t count=rd16(audio_ble_ancc_state+0x14u);
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(4u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 469u, 465u),message,audio_ble_ancc_state[10u],count);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10800000u,compact,compact,audio_ble_ancc_state[10u],count);
         do {} while(audio_ble_ancc_attr_handler_4bf228(data,rd16(event+8u))!=0u);
     }
@@ -110,27 +110,27 @@ void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint
         if(audio_ble_ancc_action_push_4bec20(item)==0u){
             static const char full[]="action list full...";
             static const char compact[]="[ble.ancc]action list full...";
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(2u,module,path,"_anccNtfValueUpdate",0x1acu,full);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x08000000u,compact);
         }else{
             static const char message[]="added to action list, notification_uid: %lu, event_id: %d";
             static const char compact[]="[ble.ancc]added to action list, notification_uid: %lu, event_id: %d";
             if(audio_ble_ancc_no_connection_active_4bea24()==0u)
                 audio_event_loop_push_delayed((void (*)(void))audio_ble_ancc_get_next_delayed_4bea7a,0xa2u,200u);
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(4u,module,path,"_anccNtfValueUpdate",0x1b6u,message,rd32(item+4u),item[0]);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x10800000u,compact,compact,rd32(item+4u),item[0]);
         }
     }else if(handle==rd16(handles+6u)){
         static const char message[]="Processing data source, current attrState: %d, attrCount: %d";
         static const char compact[]="[ble.ancc]Processing data source, current attrState: %d, attrCount: %d";
         uint16_t count=rd16(audio_ble_ancc_state+0x14u);
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(4u,module,path,"_anccNtfValueUpdate",0x1bcu,message,audio_ble_ancc_state[10u],count);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10800000u,compact,compact,audio_ble_ancc_state[10u],count);
         do {} while(audio_ble_ancc_attr_handler_4bf228(data,rd16(event+8u))!=0u);
     }

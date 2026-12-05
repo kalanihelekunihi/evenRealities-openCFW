@@ -7,7 +7,7 @@ extern uint8_t *audio_ble_slave_mode_context; /* live pointer cell 0x20074330 */
 extern uint8_t *audio_ble_att_ccb_by_conn_id(uint8_t); /* 0x4b4eee: bl 0x4b5208 in AttGetMtu 0x4b5204 */
 extern uint8_t *attMsgAlloc(uint16_t);
 extern void *audio_ble_attc_send_message_4b5640(uint8_t,uint16_t,uint8_t,void *,uint8_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
@@ -51,15 +51,15 @@ void audio_ble_slave_request_mtu(const uint8_t *event)
     uint8_t *row=audio_ble_slave_mode_context;
     row[0x22u]=(uint8_t)mtu;
     row[0x23u]=(uint8_t)(mtu>>8);
-    if (audio_log_level()&2u) {
+    if (audio_log_flags()&2u) {
         audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0x17eu, G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x130u)),have,mtu);
     }
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,have_short,have_short,mtu);
-    if (audio_log_level()&2u) {
+    if (audio_log_flags()&2u) {
         audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 0x17fu, G2_FW_SINCE(2, 2, 7, 14, 0x132u, 0x131u)),want,0xf7u);
     }
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,want_short,want_short,0xf7u);
     (void)audio_ble_attc_mtu_request((uint8_t)connection,0xf7u,0u,0u);
 }

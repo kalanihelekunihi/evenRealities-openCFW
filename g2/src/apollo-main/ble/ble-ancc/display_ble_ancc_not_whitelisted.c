@@ -20,20 +20,20 @@ extern void audio_pb_ostream_from_buffer(struct pb_ostream_candidate *,void *,ui
 extern uint32_t audio_pb_encode(void *,const void *,const void *);
 extern uint32_t audio_settings_notify_ble(uint8_t,uint8_t,const void *,uint32_t);
 extern const struct pb_msgdesc_candidate audio_ble_ancc_not_whitelisted_pb_descriptor; /* ROM 0x7799f4 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 static const char module[]="pb.notif";
 static const char path[]=G2_STOCK_ROOT "\\platform\\protocols\\pb_service_notification\\pb_service_notification.c";
 static const char fn[]="APP_PbTxEncodeNotifAppIDNotInWhitelist";
 static void log0(uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,fn,line,plain);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,fn,line,plain);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact);
 }
 static void log1(uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact,uint32_t v){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,fn,line,plain,v);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,fn,line,plain,v);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact,v);
 }
 static void put16(uint8_t *p,uint16_t v){p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8);}
@@ -85,8 +85,8 @@ uint32_t audio_ble_ancc_not_whitelisted_4d71bc(const uint8_t *id,const uint8_t *
         static const char msg[]="Encoding failed: %s\n";
         static const char compact[]="[pb.notif]Encoding failed: %s\n";
         const char *error=stream.errmsg!=0?stream.errmsg:"(none)";
-        if(audio_log_level()&2u)audio_log_extended(1u,module,path,fn,G2_FW_SINCE(2, 2, 7, 14, 0x118u, 0xe2u),msg,error);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if(audio_log_flags()&2u)audio_log_extended(1u,module,path,fn,G2_FW_SINCE(2, 2, 7, 14, 0x118u, 0xe2u),msg,error);
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04400000u,compact,compact,error);
         file_heap_free(packet);return 0x2bu;
     }

@@ -11,7 +11,7 @@ extern uint8_t audio_ble_ess_handler_state[4]; /* RAM 0x200748a8 */
 extern uint8_t audio_ble_efs_handler_state[4]; /* RAM 0x200748a4 */
 extern uint8_t audio_ble_nus_handler_state[4]; /* RAM 0x200748b0 */
 extern void audio_ble_ota_reset_export_state(void); /* semantic_OtaResetExportState */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 /* Stock 0x4780DC (ble_msgtx_set_config) */
@@ -31,8 +31,8 @@ void audio_ble_ota_handler_init(uint8_t handler) {
 }
 #define PROFILE_INIT(symbol,state,mod,path,name,func,line,compact) \
 void symbol(uint8_t handler) { \
-    if(audio_log_level()&2u) audio_log_extended(4u,mod,path,name,line,func); \
-    if((audio_log_level()&1u)||(audio_log_level()&4u)) \
+    if(audio_log_flags()&2u) audio_log_extended(4u,mod,path,name,line,func); \
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
       (void)compressed_log_output(0x10000000u,compact,compact); \
     state[1]=handler;state[0]=0u;state[2]=0u;state[3]=0u; \
 }

@@ -7,7 +7,7 @@ extern const uint8_t *audio_ble_comm_profile_slot;
 extern uint8_t DmConnSecLevel(uint8_t);
 extern void *WsfMsgAlloc(uint16_t);
 extern void SmpDmMsgSend(void *);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
@@ -36,10 +36,10 @@ extern void audio_ble_slave_security_apply(uint8_t connection); /* 0x4b4684: bl 
  * caller (display_ble_slave_proc_msg.c) declares it void. */
 void audio_ble_slave_security_request(uint8_t id)
 {
-    if (audio_log_level()&2u) {
+    if (audio_log_flags()&2u) {
         audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x139u, 0x138u),message,id);
     }
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,message_short,message_short,id);
     audio_ble_slave_security_apply(id);
 }

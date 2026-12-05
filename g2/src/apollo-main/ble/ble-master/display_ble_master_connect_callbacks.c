@@ -5,23 +5,23 @@ extern uint8_t *audio_ble_master_context; /* product pointer cell 0x200742fc */
 extern uint8_t audio_ble_controller[]; /* direct product struct 0x200727f0; getter returns address */
 extern void *audio_wsf_msg_alloc(uint16_t);
 extern void audio_wsf_msg_send(uint8_t,void *);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char master_module[]="ble.master";
 static const char master_source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
 /* Stock 0x4A01FC (_masterConnectCancel); 2.2.9.22 0x4AEBE4 */
 void audio_ble_master_disconnect_delayed(uint32_t connection) {
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
       audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 2, 9, 22, 1383u, G2_FW_SINCE(2, 2, 7, 14, 0x1eeu, 0x1c1u)),"_masterConnectCancel");
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
       (void)compressed_log_output(0x10000000u,"[ble.master]_masterConnectCancel","[ble.master]_masterConnectCancel");
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(message!=0) {
-      if(audio_log_level()&2u)
+      if(audio_log_flags()&2u)
         audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 2, 9, 22, 1386u, G2_FW_SINCE(2, 2, 7, 14, 0x1f1u, 0x1c4u)),
           "pMsg->hdr.event = EVEN_MASTER_CONNECT_CANCEL_EVT");
-      if((audio_log_level()&1u)||(audio_log_level()&4u))
+      if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10000000u,
           "[ble.master]pMsg->hdr.event = EVEN_MASTER_CONNECT_CANCEL_EVT",
           "[ble.master]pMsg->hdr.event = EVEN_MASTER_CONNECT_CANCEL_EVT");
@@ -38,12 +38,12 @@ void audio_ble_master_disconnect_delayed(uint32_t connection) {
 uint32_t audio_ble_master_success_delayed(uint32_t notification) {
     uint8_t *controller=audio_ble_controller;
     if(controller==0 || controller[0x56u]==0u) {
-      if(audio_log_level()&2u)
+      if(audio_log_flags()&2u)
         audio_log_extended(1u,"pb.devc",
           G2_STOCK_ROOT "\\platform\\protocols\\pb_service_dev_config\\pb_service_pair_mgr.c",
           "PB_TxEncodeNotifyRingConnectInfo",0x1d4u,
           "PB_TxEncodeNotifyRingConnectInfo: pBleCb or handlerId is NULL");
-      if((audio_log_level()&1u)||(audio_log_level()&4u))
+      if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x04000000u,
           "[pb.devc]PB_TxEncodeNotifyRingConnectInfo: pBleCb or handlerId is NULL",
           "[pb.devc]PB_TxEncodeNotifyRingConnectInfo: pBleCb or handlerId is NULL");

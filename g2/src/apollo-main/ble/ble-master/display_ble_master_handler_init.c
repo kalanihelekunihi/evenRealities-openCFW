@@ -15,7 +15,7 @@ extern void audio_ble_status_reply(uint8_t); /* 0x47d870 */
 extern uint32_t audio_uart_ring_active(void); /* 0x4a2914 */
 extern void audio_event_loop_push_delayed(void (*)(void),uint32_t,uint32_t); /* 0x47697e */
 extern void audio_ble_master_start_try_connect_ring(void); /* 0x4a23ac */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.master";
@@ -38,15 +38,15 @@ void audio_ble_app_master_handler_init(uint8_t handler,uint8_t *state,uint8_t *m
         audio_ble_status_reply((uint8_t)audio_uart_ring_mac_ready());
     if(audio_uart_ring_active()!=0u) {
         if(audio_uart_ring_mac_ready()!=0u) {
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x493u, 0x3f1u),connected);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x0c000000u,connected_short,connected_short);
             audio_event_loop_push_delayed(audio_ble_master_start_try_connect_ring,0u,15000u);
         } else {
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x496u, 0x3f4u),missing);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x0c000000u,missing_short,missing_short);
         }
     }

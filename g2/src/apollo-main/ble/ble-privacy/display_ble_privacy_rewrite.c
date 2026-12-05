@@ -10,16 +10,16 @@ extern uint8_t audio_ble_privacy_nvm_write_record(const uint8_t *,uint8_t); /* _
 extern void audio_ble_privacy_nvm_write_record(const uint8_t *,uint8_t); /* _updateOneRecordToNVM 0x4799a8 */
 #endif
 extern void audio_ble_privacy_dump_row(uint8_t *,uint8_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.smpdb";
 static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function[]="_AppDbUpdateNVM";
-#define E0(level,line,msg) do { if(audio_log_level()&2u) audio_log_extended(level,module,source,function,line,msg); } while(0)
-#define E(level,line,msg,...) do { if(audio_log_level()&2u) audio_log_extended(level,module,source,function,line,msg,__VA_ARGS__); } while(0)
-#define C0(flags,msg) do { if((audio_log_level()&1u)||(audio_log_level()&4u)) (void)compressed_log_output(flags,msg,msg); } while(0)
-#define C(flags,msg,...) do { if((audio_log_level()&1u)||(audio_log_level()&4u)) (void)compressed_log_output(flags,msg,msg,__VA_ARGS__); } while(0)
+#define E0(level,line,msg) do { if(audio_log_flags()&2u) audio_log_extended(level,module,source,function,line,msg); } while(0)
+#define E(level,line,msg,...) do { if(audio_log_flags()&2u) audio_log_extended(level,module,source,function,line,msg,__VA_ARGS__); } while(0)
+#define C0(flags,msg) do { if((audio_log_flags()&1u)||(audio_log_flags()&4u)) (void)compressed_log_output(flags,msg,msg); } while(0)
+#define C(flags,msg,...) do { if((audio_log_flags()&1u)||(audio_log_flags()&4u)) (void)compressed_log_output(flags,msg,msg,__VA_ARGS__); } while(0)
 static uint32_t timestamp(const uint8_t *row) { return *(const uint32_t *)(const void *)(row+0xc4u); }
 static int empty_address(const uint8_t *row) {
     uint8_t zero=1u,erased=1u;
@@ -161,12 +161,12 @@ static const char persist_function[]="_AppDbPersistRecord";
  * replaces the bare update+verify pairs of the AppDbSet* setters. Returns 1 when persisted. */
 uint8_t app_db_persist_record(uint8_t *record) {
     if(audio_ble_privacy_rewrite_record(record)==1u && audio_ble_pair_record_validate(record)!=0u) return 1u;
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
         audio_log_extended(2u,module,source,persist_function,937u,"_AppDbPersistRecord: NVM write/verify failed, rewriting once");
     C0(0x08000000u,"[ble.smpdb]_AppDbPersistRecord: NVM write/verify failed, rewriting once");
     if(audio_ble_privacy_rewrite_record(record)==1u && audio_ble_pair_record_validate(record)!=0u) return 1u;
     app_db_persist_failures++;
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
         audio_log_extended(1u,module,source,persist_function,946u,
             "_AppDbPersistRecord: rewrite failed, record may be stale in NVM, total failures=%lu",app_db_persist_failures);
     C(0x04400000u,"[ble.smpdb]_AppDbPersistRecord: rewrite failed, record may be stale in NVM, total failures=%lu",app_db_persist_failures);

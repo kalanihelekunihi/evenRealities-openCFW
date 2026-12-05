@@ -5,20 +5,20 @@ extern uint8_t audio_ble_ancc_service_state[]; /* base 0x200036c8 */
 extern uint8_t audio_ble_whitelist_info[]; /* base 0x20054718 */
 extern uint32_t g2_log_module_length(const char *); /* selected strlen 0x44a43c */
 extern int32_t audio_l2c_strncmp(const char *,const char *,uint32_t); /* selected 0x44b610 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 static const char module[]="svc.whitelist";
 static const char path[]=G2_STOCK_ROOT "\\platform\\service\\message_notify\\service_whitelist.c";
 static const char fn[]="SVC_IsOnWhitelistByIdentifier";
 static void log0(uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,fn,line,plain);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,fn,line,plain);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact);
 }
 static void log1(uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact,uint32_t value){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,fn,line,plain,value);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,fn,line,plain,value);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact,value);
 }
 
@@ -31,8 +31,8 @@ uint8_t audio_ble_ancc_whitelist_type_4d67b8(const uint8_t *id){
     if(id==0){
         static const char bad[]="[%s-%d] pkg_name is NULL !";
         static const char bad_short[]="[svc.whitelist][%s-%d] pkg_name is NULL !";
-        if(audio_log_level()&2u)audio_log_extended(1u,module,path,fn,0x13fu,bad,fn,0x13fu);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if(audio_log_flags()&2u)audio_log_extended(1u,module,path,fn,0x13fu,bad,fn,0x13fu);
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04800000u,bad_short,bad_short,fn,0x13fu);
         return 0u;
     }
@@ -40,8 +40,8 @@ uint8_t audio_ble_ancc_whitelist_type_4d67b8(const uint8_t *id){
     if(length>=64u){
         static const char bad[]="[%s-%d] pkg_name length is too long !";
         static const char bad_short[]="[svc.whitelist][%s-%d] pkg_name length is too long !";
-        if(audio_log_level()&2u)audio_log_extended(1u,module,path,fn,0x143u,bad,fn,0x143u);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if(audio_log_flags()&2u)audio_log_extended(1u,module,path,fn,0x143u,bad,fn,0x143u);
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04800000u,bad_short,bad_short,fn,0x143u);
         return 0u;
     }
@@ -55,8 +55,8 @@ uint8_t audio_ble_ancc_whitelist_type_4d67b8(const uint8_t *id){
             const uint8_t *entry=audio_ble_whitelist_info+2u+(uint32_t)i*0x50u;
             static const char row_msg[]="_g_appWhiteListInfo.listAppInfo[%d].id is %s ";
             static const char row_short[]="[svc.whitelist]_g_appWhiteListInfo.listAppInfo[%d].id is %s ";
-            if(audio_log_level()&2u)audio_log_extended(4u,module,path,fn,0x182u,row_msg,i,entry);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if(audio_log_flags()&2u)audio_log_extended(4u,module,path,fn,0x182u,row_msg,i,entry);
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x10800000u,row_short,row_short,i,entry);
             uint32_t n=g2_log_module_length((const char *)entry);
             if(audio_l2c_strncmp((const char *)entry,(const char *)id,n)==0)return 2u;
@@ -64,8 +64,8 @@ uint8_t audio_ble_ancc_whitelist_type_4d67b8(const uint8_t *id){
     }
     static const char blocked[]="[WHITELIST] Notification BLOCKED for: %s (not in whitelist)";
     static const char blocked_short[]="[svc.whitelist][WHITELIST] Notification BLOCKED for: %s (not in whitelist)";
-    if(audio_log_level()&2u)audio_log_extended(4u,module,path,fn,400u,blocked,id);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(4u,module,path,fn,400u,blocked,id);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,blocked_short,blocked_short,id);
     return 1u;
 }

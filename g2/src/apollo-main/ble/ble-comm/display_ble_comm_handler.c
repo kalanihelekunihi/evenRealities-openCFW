@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 
-extern uint32_t audio_log_level(void);                /* 0x43d0ce */
+extern uint32_t audio_log_flags(void);                /* 0x43d0ce */
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...); /* 0x43d574 */
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...); /* 0x43ce9e */
@@ -47,10 +47,10 @@ void audio_ble_handler_4b7d32(uint8_t handler,void *message) {
         audio_ble_comm_dm_dispatch_b(message);
     } else if((uint32_t)(event-0x20u)<0x5cu) {
         uint16_t connection=(uint16_t)bytes[0]|(uint16_t)((uint16_t)bytes[1]<<8);
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 1324u, G2_FW_SINCE(2, 2, 7, 14, 0x32eu, 0x28bu)),dm_message,
                                (uint32_t)connection,(uint32_t)audio_dm_conn_role((uint8_t)connection));
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10800000u,dm_message_short,dm_message_short,
                                         (uint32_t)connection,(uint32_t)audio_dm_conn_role((uint8_t)connection));
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -68,9 +68,9 @@ void audio_ble_handler_4b7d32(uint8_t handler,void *message) {
             if(audio_ble_connection_get()==0u || event!=0x22u) {
                 audio_ble_comm_slave_dispatch(message);
             } else {
-                if(audio_log_level()&2u)
+                if(audio_log_flags()&2u)
                     audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 1351u, G2_FW_SINCE(2, 2, 7, 14, 0x33du, 0x29au)),block_message);
-                if((audio_log_level()&1u)||(audio_log_level()&4u))
+                if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                     (void)compressed_log_output(0x0c000000u,block_message_short,block_message_short);
             }
             audio_ble_comm_slave_finish(message);

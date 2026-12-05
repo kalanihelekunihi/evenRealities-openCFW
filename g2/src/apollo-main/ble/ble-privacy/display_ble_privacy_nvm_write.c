@@ -7,7 +7,7 @@ extern uint32_t audio_ble_nvm_write_words(uint32_t,const uint8_t *,uint8_t *,uin
 /* Stock reads IPSR inline (mrs r0, IPSR at 0x4799e0); no call. */
 static inline uint32_t privacy_nvm_ipsr(void){uint32_t v;__asm__ volatile("mrs %0, ipsr":"=r"(v));return v;}
 extern int32_t audio_ble_thread_yield(void); /* native osThreadYield */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.smpdb";
@@ -17,10 +17,10 @@ static const char fail[]="_updateOneRecordToNVM: Flash program failed: rc1=0x%x 
 static const char fail_short[]="[ble.smpdb]_updateOneRecordToNVM: Flash program failed: rc1=0x%x rc2=0x%x";
 static const char success[]="_updateOneRecordToNVM: Flash program success, wrote %d words (2x%lu) at index %d";
 static const char success_short[]="[ble.smpdb]_updateOneRecordToNVM: Flash program success, wrote %d words (2x%lu) at index %d";
-static int ext(void) { return (audio_log_level()&2u)!=0u; }
+static int ext(void) { return (audio_log_flags()&2u)!=0u; }
 static int compact(void) {
-    uint32_t p=audio_log_level();
-    return (p&1u)!=0u || (audio_log_level()&4u)!=0u;
+    uint32_t p=audio_log_flags();
+    return (p&1u)!=0u || (audio_log_flags()&4u)!=0u;
 }
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 #include "../ble-diag/ble_diag_stats.h"

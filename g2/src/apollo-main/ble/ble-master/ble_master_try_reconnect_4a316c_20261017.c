@@ -18,7 +18,7 @@ extern void audio_ble_master_set_target_hand_4a2068(const void *,const void *,ui
 extern uint32_t audio_ble_master_auth_mode_set(uint8_t);
 extern void audio_event_loop_push_delayed(void (*)(void),uint32_t,uint32_t);
 extern void audio_ble_master_connect_event(void);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 
@@ -29,16 +29,16 @@ static const char name_seed[14]={'E','V','E','N',' ','R','1','\0','r','i','n','g
 
 static void log_plain(uint32_t line,const char *message,const char *compact)
 {
-    if (audio_log_level() & 2u)
+    if (audio_log_flags() & 2u)
         audio_log_extended(3u,module,path,function_name,line,message);
-    if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x0c000000u,compact,compact);
 }
 static void log_scene(uint32_t line,const char *message,const char *compact,uint8_t scene)
 {
-    if (audio_log_level() & 2u)
+    if (audio_log_flags() & 2u)
         audio_log_extended(3u,module,path,function_name,line,message,scene);
-    if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x0c400000u,compact,compact,scene);
 }
 
@@ -83,10 +83,10 @@ int32_t audio_uart_box_reconnect_attempt_4a316c(uint32_t scene_arg)
         return 0;
     }
     if (link>=3u && link<=5u) {
-        if (audio_log_level() & 2u)
+        if (audio_log_flags() & 2u)
             audio_log_extended(3u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 3825u, G2_FW_SINCE(2, 2, 7, 14, 0x6dfu, 0x632u)),
                                "[Ring] Scene: state=%s, skip",audio_ble_ring_link_state_name(link));
-        if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x0c400000u,
                 "[ble.master][Ring] Scene: state=%s, skip",
                 "[ble.master][Ring] Scene: state=%s, skip",
@@ -108,11 +108,11 @@ int32_t audio_uart_box_reconnect_attempt_4a316c(uint32_t scene_arg)
     (void)audio_ble_master_auth_mode_set(1u);
     audio_ble_master_connect_state=1u;
     audio_event_loop_push_delayed(audio_ble_master_connect_event,1u,delay);
-    if (audio_log_level() & 2u)
+    if (audio_log_flags() & 2u)
         audio_log_extended(3u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 3858u, G2_FW_SINCE(2, 2, 7, 14, 0x700u, 0x653u)),
                            "[Ring] Scene %d: connect queued, delay=%lu ms state=%s",
                            scene,delay,audio_ble_ring_link_state_name(audio_ble_ring_link_state));
-    if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x0cc00000u,
             "[ble.master][Ring] Scene %d: connect queued, delay=%lu ms state=%s",
             "[ble.master][Ring] Scene %d: connect queued, delay=%lu ms state=%s",

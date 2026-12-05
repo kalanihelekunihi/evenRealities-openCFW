@@ -6,7 +6,7 @@ extern uint8_t audio_ble_ancc_state[]; /* 0x200695c8 */
 extern uint8_t audio_ble_ancc_cache[]; /* 0x2006ddd4 */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 extern uint8_t audio_ble_ancc_whitelist_type_4d67b8(const uint8_t *);
@@ -24,38 +24,38 @@ static uint32_t rd32(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)
 static void wr16(uint8_t *p,uint16_t v){p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8);}
 static void wr32(uint8_t *p,uint32_t v){for(uint32_t i=0;i<4u;++i)p[i]=(uint8_t)(v>>(i*8u));}
 static void log0(uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,fn,line,plain);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,fn,line,plain);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact);
 }
 static void log1(uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact,uint32_t value){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,fn,line,plain,value);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,fn,line,plain,value);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact,value);
 }
 static void log2(uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact,
                  const uint8_t *a,const uint8_t *b){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,fn,line,plain,a,b);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,fn,line,plain,a,b);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact,a,b);
 }
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char fn_app[]="_anccParseAppAttributes";
 static void log0f(const char *f,uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,f,line,plain);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,f,line,plain);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact);
 }
 static void log1f(const char *f,uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact,uint32_t value){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,f,line,plain,value);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,f,line,plain,value);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact,value);
 }
 static void log2f(const char *f,uint8_t level,uint32_t line,const char *plain,uint32_t code,const char *compact,
                   const uint8_t *a,const uint8_t *b){
-    if(audio_log_level()&2u)audio_log_extended(level,module,path,f,line,plain,a,b);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(level,module,path,f,line,plain,a,b);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact,a,b);
 }
 /* 2.2.7.14 0x4c32dc: bounded NUL-terminated copy. */

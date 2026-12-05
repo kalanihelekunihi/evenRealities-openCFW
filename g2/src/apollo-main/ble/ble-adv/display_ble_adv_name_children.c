@@ -6,7 +6,7 @@ extern uint32_t g2_log_module_length(const char *); /* selected strlen 0x44a43c 
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t); /* selected 0x439be4 */
 extern uint32_t audio_uart_command_pending(void); /* productModeGet 0x4abe60 */
 extern int32_t audio_ble_parse_version(const char *,const char *,uint32_t *,uint32_t *,uint32_t *); /* native 0x475fc0 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern uint8_t audio_ble_adv_name_buffer[]; /* product RAM 0x200003ec */
@@ -28,9 +28,9 @@ uint8_t audio_ble_adv_set_scan_response(uint8_t *address) {
 }
 /* Stock 0x46DC14 (_blePsnIntoADV) */
 void audio_ble_psn_into_advertisement(uint8_t *psn) {
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
       audio_log_extended(4u,module,source,"_blePsnIntoADV",G2_FW_SINCE(2, 2, 9, 22, 0x131u, G2_FW_SINCE(2, 2, 7, 14, 0xe4u, 0xe3u)),"PSN = %s",psn);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
       (void)compressed_log_output(0x10400000u,"[ble.Slave]PSN = %s","[ble.Slave]PSN = %s",psn);
     (void)audio_queue_copy_bytes(audio_ble_adv_name_buffer+35u,psn,g2_log_module_length((const char *)psn));
 }

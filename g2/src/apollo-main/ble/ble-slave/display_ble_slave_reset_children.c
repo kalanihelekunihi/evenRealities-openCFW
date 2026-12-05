@@ -6,16 +6,16 @@ extern uint8_t audio_ble_ancc_state[]; /* live RAM 0x200695c8 */
 extern uint8_t audio_ble_ota_export_state[]; /* live RAM 0x20072730 */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t); /* selected 0x43c0e4 */
 extern void audio_ble_ota_export_mode_set(uint32_t); /* native 0x478860 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 /* Stock 0x4BF6C4 (_anccResetStateMachine) */
 void audio_ble_ancc_reset_state_machine(void) {
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
       audio_log_extended(4u,"ble.ancc",
         G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c",
         "_anccResetStateMachine",G2_FW_SINCE(2, 2, 9, 22, 0x35du, G2_FW_SINCE(2, 2, 7, 14, 0x359u, 0x2ecu)),"Resetting ANCS state machine");
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
       (void)compressed_log_output(0x10000000u,
         "[ble.ancc]Resetting ANCS state machine","[ble.ancc]Resetting ANCS state machine");
     audio_ble_ancc_state[10]=0u;

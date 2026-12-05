@@ -1,7 +1,7 @@
 /* Native OTA delayed reset callback 0x4bdb38, referenced by ROM 0x4bde24. */
 #include <stdint.h>
 extern uint8_t audio_ble_ota_handler_state[4];
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
@@ -13,9 +13,9 @@ static const char function[]="_evenOtaReset";
 static const char message[]="evenOta_reset_board";
 static const char short_message[]="[profile.ota]evenOta_reset_board";
 void audio_ble_ota_delayed_callback(void) {
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
         audio_log_extended(4u,module,path,function,0x43u,message);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10000000u,short_message,short_message);
     uint8_t *event=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(event) {

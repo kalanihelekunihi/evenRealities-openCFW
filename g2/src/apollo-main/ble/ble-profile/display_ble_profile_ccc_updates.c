@@ -6,7 +6,7 @@ extern uint8_t audio_ble_eus_handler_state[4];
 extern uint8_t audio_ble_ess_handler_state[4];
 extern uint8_t audio_ble_efs_handler_state[4];
 extern uint8_t audio_ble_nus_handler_state[4];
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,
                                uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
@@ -19,9 +19,9 @@ static void update(uint8_t *state,const uint8_t *message,uint8_t index,
     if(message[8]!=index)return;
     uint32_t value=half(message,6u),handle=half(message,4u);
     if(plain) {
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(4u,module,path,function,line,plain,value,handle,index);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10c00000u,compact,compact,value,handle,index);
     }
     if(value==1u) {state[0]=message[0];state[2]=1u;}

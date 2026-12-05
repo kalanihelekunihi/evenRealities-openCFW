@@ -16,16 +16,16 @@ extern void audio_ble_ess_handler_init(uint8_t); /* 0x4be2d6 */
 extern void audio_ble_efs_handler_init(uint8_t); /* 0x4be524 */
 extern void audio_ble_nus_handler_init(uint8_t); /* 0x4be7fa */
 extern void audio_ble_profile_ancc_init(uint8_t,uint8_t *,uint8_t *); /* 0x4bf742 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 /* Stock 0x0046ED94 (APP_SlaveHanderInit) */
 void audio_ble_app_slave_handler_init(uint8_t handler,uint8_t *state,uint8_t *mode) {
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
       audio_log_extended(4u,"ble.Slave",
         G2_STOCK_ROOT "\\platform\\ble\\app_ble_peripheral.c",
         "APP_SlaveHanderInit",G2_FW_SINCE(2, 2, 7, 14, 0x29au, 0x264u),"APP_SlaveHanderInit");
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
       (void)compressed_log_output(0x10000000u,"[ble.Slave]APP_SlaveHanderInit","[ble.Slave]APP_SlaveHanderInit");
     audio_ble_slave_registration_slot=audio_ble_slave_registration_table;
     audio_ble_slave_profile_slot=audio_ble_slave_profile_table;

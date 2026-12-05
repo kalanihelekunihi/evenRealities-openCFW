@@ -7,7 +7,7 @@ extern uint8_t audio_efs_transfer_state[]; /* base 0x20071cc8, flag +0x75 */
 extern uint32_t audio_ble_ancc_connection_tick; /* 0x200742f4 */
 extern uint32_t audio_ota_transfer_active(void); /* selected native 0x4487ac */
 extern uint32_t g2_flashdb_candidate_tick(void); /* selected osKernelGetTickCount */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *,const uint8_t *);
@@ -24,9 +24,9 @@ void audio_ble_ancc_value_update_4befce(const void *raw) {
         static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
         static const char message[]="connect time is less than 5000ms, can't rx msg";
         static const char compact[]="[ble.ancc]connect time is less than 5000ms, can't rx msg";
-        if(audio_log_level()&2u)
+        if(audio_log_flags()&2u)
             audio_log_extended(4u,"ble.ancc",path,"_ancsValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 0x1edu, G2_FW_SINCE(2, 2, 7, 14, 0x1e9u, 0x1d4u)),message);
-        if((audio_log_level()&1u)||(audio_log_level()&4u))
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10000000u,compact,compact);
     }else audio_ble_ancc_notification_value_update_4bee5a(audio_ble_ancc_service_context,event);
 }

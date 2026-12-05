@@ -3,7 +3,7 @@
 #include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_ancc_state[]; /* 0x200695c8 */
 extern uint8_t audio_ble_ancc_cache[]; /* 0x2006ddd4 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t);
@@ -21,9 +21,9 @@ static uint32_t rd32(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)
 void audio_ble_ancc_send_complete_4bedac(const uint8_t *payload,uint32_t length){
     static const char msg[]="Send Complete Notification Msg";
     static const char compact[]="[ble.ancc]Send Complete Notification Msg";
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
         audio_log_extended(4u,module,path,"_anccSendCompleteNotificationMsg",G2_FW_SINCE(2, 2, 9, 22, 0x18au, G2_FW_SINCE(2, 2, 7, 14, 0x186u, 0x17eu)),msg);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10000000u,compact,compact); /* stock 0x4bedec: r1 = r2 = 0x7418e8 */
     (void)audio_ble_send_status_message(0x101u,payload,length&0xffffu,
         (uint32_t)(uintptr_t)audio_ble_ancc_rx_sync_callback_4bed0e);
@@ -63,9 +63,9 @@ void audio_ble_ancc_attr_callback_4bf06c(uint8_t *active){
         if((cache[5u]==0u||cache[5u]==1u)&&s[0x31cu]!=0u){
             static const char msg[]="Requesting app attribute for app_id: %s";
             static const char compact[]="[ble.ancc]Requesting app attribute for app_id: %s";
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(4u,module,path,"_ancsAnccAttrCback",G2_FW_SINCE(2, 2, 9, 22, 541u, 537u),msg,s+0x31cu);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x10400000u,compact,compact,s+0x31cu);
             audio_ble_ancc_get_app_attribute_4bebc4(rd32(s+4u),(const char *)(s+0x31cu));
         }
@@ -104,9 +104,9 @@ void audio_ble_ancc_attr_callback_4bf06c(uint8_t *active){
         if((cache[5u]==0u||cache[5u]==1u)&&s[0x31cu]!=0u){
             static const char msg[]="Requesting app attribute for app_id: %s";
             static const char compact[]="[ble.ancc]Requesting app attribute for app_id: %s";
-            if(audio_log_level()&2u)
+            if(audio_log_flags()&2u)
                 audio_log_extended(4u,module,path,"_ancsAnccAttrCback",0x1efu,msg,s+0x31cu);
-            if((audio_log_level()&1u)||(audio_log_level()&4u))
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x10400000u,compact,compact,s+0x31cu);
             audio_ble_ancc_get_app_attribute_4bebc4(rd32(s+4u),(const char *)(s+0x31cu));
         }

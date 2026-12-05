@@ -2,17 +2,17 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_privacy_nvm_records[10u*256u];
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern void audio_dump_hex(const char *,uint32_t,const uint8_t *,uint32_t);
 static const char module[]="ble.smpdb";
 static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\common\\app_db.c";
 static const char function[]="PrintSmpDbRecord";
-#define E0(level,line,msg) do { if(audio_log_level()&2u) audio_log_extended(level,module,source,function,line,msg); } while(0)
-#define E(level,line,msg,...) do { if(audio_log_level()&2u) audio_log_extended(level,module,source,function,line,msg,__VA_ARGS__); } while(0)
-#define C0(flags,msg) do { if((audio_log_level()&1u)||(audio_log_level()&4u)) (void)compressed_log_output(flags,msg,msg); } while(0)
-#define C(flags,msg,...) do { if((audio_log_level()&1u)||(audio_log_level()&4u)) (void)compressed_log_output(flags,msg,msg,__VA_ARGS__); } while(0)
+#define E0(level,line,msg) do { if(audio_log_flags()&2u) audio_log_extended(level,module,source,function,line,msg); } while(0)
+#define E(level,line,msg,...) do { if(audio_log_flags()&2u) audio_log_extended(level,module,source,function,line,msg,__VA_ARGS__); } while(0)
+#define C0(flags,msg) do { if((audio_log_flags()&1u)||(audio_log_flags()&4u)) (void)compressed_log_output(flags,msg,msg); } while(0)
+#define C(flags,msg,...) do { if((audio_log_flags()&1u)||(audio_log_flags()&4u)) (void)compressed_log_output(flags,msg,msg,__VA_ARGS__); } while(0)
 static uint16_t half(const uint8_t *p) { return *(const uint16_t *)(const void *)p; }
 static uint32_t word(const uint8_t *p) { return *(const uint32_t *)(const void *)p; }
 /* Stock 0x4789B0 (PrintSmpDbRecord; TSV FUN_004789b0). 2.2.7.14 0x479860 (TSV row
@@ -111,7 +111,7 @@ static const char skip_fn[]="AppDbConnFlagsNvmSkipSet"; /* ROM 0x771210 */
 void AppDbConnFlagsNvmSkipSet(uint8_t skip) {
     g2_appdb_conn_flags_nvm_skip=skip!=0u ? 1u : 0u;
     const char *state=g2_appdb_conn_flags_nvm_skip!=0u ? "SKIPPED(test)" : "enabled(default)";
-    if(audio_log_level()&2u)
+    if(audio_log_flags()&2u)
         audio_log_extended(3u,module,source,skip_fn,0x81u,
                            "AppDbConnFlagsNvmSkipSet: conn-flags NVM write %s",state);
     state=g2_appdb_conn_flags_nvm_skip!=0u ? "SKIPPED(test)" : "enabled(default)";

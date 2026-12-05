@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 extern const uint8_t audio_ble_privacy_nvm_records[10u*256u]; /* NVM 0x7ff000 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern void audio_ble_privacy_cache_maintenance(const void *,uint8_t); /* 0x475014 */
@@ -33,10 +33,10 @@ static int has_bytes(const uint8_t *p) {
     return 0;
 }
 static void clear_row(uint8_t *p) { for(uint32_t i=0;i<200u;i++) p[i]=0u; }
-static int extended(void) { return (audio_log_level()&2u)!=0u; }
+static int extended(void) { return (audio_log_flags()&2u)!=0u; }
 static int compact(void) {
-    uint32_t p=audio_log_level();
-    return (p&1u)!=0u || (audio_log_level()&4u)!=0u;
+    uint32_t p=audio_log_flags();
+    return (p&1u)!=0u || (audio_log_flags()&4u)!=0u;
 }
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 extern uint8_t app_db_persist_record_at_slot(const uint8_t *,uint8_t,const char *); /* 0x47af08 */
