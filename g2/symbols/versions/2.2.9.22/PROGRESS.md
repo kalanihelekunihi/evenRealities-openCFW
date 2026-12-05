@@ -2188,6 +2188,17 @@ C3 remaining: data_recv_handler 0x5c5dac (new 0xa5 -> machine event 14 len 3, 0x
 display_main_page/publish_main, menu_page_create/publish_page, list_view_refresh/sync_switches, ui_event_handler
 and deinit resets.
 
+### Conversate C3c machine events (23:10 Mac clock, bar ei)
+conversate_machine_handler 0x5cbbc2: 15 actions (bound 15, lines 103/107/114/121); event names 15 (RAM
+0x20000528: 13 LANG_SWITCH_RSP, 14 INTERFACE_SWITCH_RSP). New actions in conversate_machine_dispatch_5b4904.c:
+lang_switch_rsp 0x5ccb14 (logs 473/478; err==0 -> UI 23 else 24) and interface_switch_rsp 0x5ccbd8 (logs
+500/507; ok -> UI 25 with transcribe | ai_cue << 1, else 26 with 0). Reached only through data_recv_handler's new
+0xa5 (-> 14, len 3) / 0xa7 (-> 13, len 1) cases, which are not ported yet, so still unwired.
+Open question for data_recv_handler: 922 passes ctrl len 0x410 (was 0x94) and type 3 len 0xe28 (was 0xaa8).
+The C1 RX descriptor graph is already 922-layout; the decode buffer audio_conversate_context_200d5bd8 is 0xfac,
+so it fits, but the changed-const consumers (prep_note_list_update, tag_data, transcribe_data, ...) still use 8.4
+offsets. Check field offsets of the 922 RX structs against those consumers before porting data_recv_handler.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
