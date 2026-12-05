@@ -49,7 +49,7 @@ uint32_t audio_onboarding_event_encode_4a8368(uint32_t unused, const void *messa
     (void)unused;
     if (message == 0) {
         /* Own path/function strings (stock pointed at 0x6d95cc / 0x757b9c). */
-        const struct audio_fault_record fault = { 0u, 1u, path, function, 294u };
+        const struct audio_fault_record fault = { 0u, 1u, path, function, G2_FW_SINCE(2, 2, 9, 22, 296u, 294u) };
         audio_ring_pb_assert_509b48(&fault);
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x12au, 0x128u), "POINTER NULL");

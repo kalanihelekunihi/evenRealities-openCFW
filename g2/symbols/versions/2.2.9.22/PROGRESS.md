@@ -2780,6 +2780,16 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   APP_PbNotifyEncodeOnboardingEvent extra body (500 vs 362), welcome_create / touch_tips_create remaining diffs.
   So the onboarding feature is not yet tag-complete.
 
+### 2026-12-05 03:40 CST: O2 W2 check of the leftover onboarding rows (bar fu)
+- Correction to W1's "still on the older body" list: RPC_OnboardingProcessSyncToPeer (0x486518) and
+  APP_PbNotifyEncodeOnboardingEvent are the same code as 8.4; their TSV sizes (276 / 500) include the literal
+  pool. welcome_create and touch_tips_create diffs are all covered (welcome roller key, tip max_width / long
+  mode, animation 0x51e40c). Only fix: the event notify NULL fault record line is 296 in 922 (ROM template
+  0x7ab780; 8.4 0x78b60c has 294), now G2_FW_SINCE.
+- Tracker after fu: changed 216 done / 242 todo / 90 noC; removed 81 / 16 / 71; const 351 / 12 / 1; remap 32 (+16) /
+  34 / 29; added 75 of 213 covered (138 uncovered, 50,092 bytes). The tracker does not see in-place G2_FW gating,
+  so several onboarding rows still count as todo.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
