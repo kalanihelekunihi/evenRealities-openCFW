@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include "g2_fw_version.h"
 
 #define DASHBOARD_APP 1u
 #define ROLE_1 1u
@@ -195,6 +196,56 @@ static const char ui_exit_short[] = "[dashboard]Dashboard_ui_event_handler UI_EV
 #define LOG_EXT_ON() ((audio_log_flags() & 2u) != 0u)
 #define LOG_CMP_ON() ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
 
+/* 2.2.9.22 Dashboard_common_data_handler 0x4ab3f0: every log line +33. */
+#define DCDH_L(x) G2_FW_SINCE(2, 2, 9, 22, (x) + 33u, (x))
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 dashboard tile-index sync (master -> slave, sub-event 20).
+ * RAM 0x200006ac (.data, -1 = none): tile index the master sent, taken by ui_Screen1_screen_init. */
+int32_t g2_dashboard_pending_peer_tile = -1;
+extern int32_t g2_dashboard_last_saved_tile; /* RAM 0x20076f10 in 2.2.9.22 */
+extern uint32_t audio_uart_handshake_send(uint32_t app, const void *bytes, uint32_t length, uint32_t flags,
+                                          uint32_t timeout); /* SendDataToPeerExt, 2.2.9.22 0x46ada8 */
+static const char tile_sync_event[] =
+    "DASHBOARD_TILE_INDEX_SYNC_EVENT, pending peer tile index = %d"; /* ROM 0x72a950 */
+static const char tile_sync_event_short[] =
+    "[dashboard]DASHBOARD_TILE_INDEX_SYNC_EVENT, pending peer tile index = %d"; /* ROM 0x7101f8 */
+static const char tile_sync_fn[] = "dashboard_sync_tile_index_to_peer"; /* ROM 0x77a348 */
+static const char tile_sync_failed[] = "send tile index %d to slave failed, ret=%d"; /* ROM 0x762cd8 */
+static const char tile_sync_failed_short[] =
+    "[dashboard]send tile index %d to slave failed, ret=%d"; /* ROM 0x73fc2c */
+
+/* 2.2.9.22 0x4a9616: take the pending peer tile index and mark it consumed. */
+int32_t dashboard_take_pending_peer_tile_index(void)
+{
+    int32_t tile = g2_dashboard_pending_peer_tile;
+    g2_dashboard_pending_peer_tile = -1;
+    return tile;
+}
+
+/* 2.2.9.22 0x4a9624: master only; send {20, tile} to the slave (out-of-range tile -> 0). */
+int32_t dashboard_sync_tile_index_to_peer(uint32_t tile)
+{
+    uint8_t msg[2];
+    int32_t ret;
+    if (audio_uart_device_role_get() != ROLE_1)
+        return 0;
+    audio_uart_buffer_zero(msg, sizeof msg, 0u);
+    msg[0] = 20u;
+    if (tile >= 256u)
+        tile = 0u;
+    msg[1] = (uint8_t)tile;
+    ret = (int32_t)audio_uart_handshake_send(1u, msg, 2u, 0u, 5u);
+    if (ret != 0) {
+        if (LOG_EXT_ON())
+            audio_log_extended(2u, module_tag, source_file, tile_sync_fn, 112u, tile_sync_failed, msg[1], ret);
+        if (LOG_CMP_ON())
+            (void)compress_log_output(0x08800000u, tile_sync_failed_short, tile_sync_failed_short, msg[1], ret);
+    }
+    return ret;
+}
+#endif
+
 static bool dashboard_ui_ready(void)
 {
     return audio_uart_device_role_get() == ROLE_1 && audio_log_wake_allowed() == 1u &&
@@ -215,7 +266,7 @@ static void dashboard_time_message(uint8_t msg[4], uint32_t hour, uint32_t minut
 uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *data, uint32_t length)
 {
     if (LOG_EXT_ON())
-        audio_log_extended(4u, module_tag, source_file, data_handler_fn, 0x320u, recv_data, length, data);
+        audio_log_extended(4u, module_tag, source_file, data_handler_fn, DCDH_L(0x320u), recv_data, length, data);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x10800000u, recv_data_short, recv_data_short, length, data);
     dashboard_data_mutex_init_49c09a();
@@ -225,7 +276,7 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
             return 0u;
         if (dashboard_parse_data_package_4fe318(data, length, parsed) == 0u) {
             if (LOG_EXT_ON())
-                audio_log_extended(1u, module_tag, source_file, data_handler_fn, 0x327u, parse_failed);
+                audio_log_extended(1u, module_tag, source_file, data_handler_fn, DCDH_L(0x327u), parse_failed);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x04000000u, parse_failed_short, parse_failed_short);
             return 0u;
@@ -241,7 +292,7 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
         return 0u;
     if (data[0] == DASHBOARD_NEWS_LOAD_CACHE_NEWS_DATA_EVENT) {
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, data_handler_fn, 0x34bu, load_news);
+            audio_log_extended(3u, module_tag, source_file, data_handler_fn, DCDH_L(0x34bu), load_news);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c000000u, load_news_short, load_news_short);
         load_news_cache_data_to_disp_buffer_4fdf74(g2_dashboard_news_cache_20132f74);
@@ -251,13 +302,13 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
             msg[0] = DASHBOARD_MSG_NEWS_CACHE;
             int32_t ret = async_request_display_reflash_45aaca(DASHBOARD_APP, msg, 1u, 100u);
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, data_handler_fn, 0x355u, news_sent, ret);
+                audio_log_extended(4u, module_tag, source_file, data_handler_fn, DCDH_L(0x355u), news_sent, ret);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10400000u, news_sent_short, news_sent_short, ret);
         }
     } else if (data[0] == DASHBOARD_CLEAR_ALL_DATA_EVENT) {
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, data_handler_fn, 0x35bu, clear_all);
+            audio_log_extended(3u, module_tag, source_file, data_handler_fn, DCDH_L(0x35bu), clear_all);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c000000u, clear_all_short, clear_all_short);
         clear_news_cache_data_to_disp_buffer_4fdf08();
@@ -268,13 +319,13 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
             msg[0] = DASHBOARD_MSG_CLEAR_ALL;
             int32_t ret = async_request_display_reflash_45aaca(DASHBOARD_APP, msg, 1u, 100u);
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, data_handler_fn, 0x365u, news_sent, ret);
+                audio_log_extended(4u, module_tag, source_file, data_handler_fn, DCDH_L(0x365u), news_sent, ret);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10400000u, news_sent_short, news_sent_short, ret);
         }
     } else if (data[0] == DASHBOARD_RING_STATUS_CHANGE_EVENT) {
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, data_handler_fn, 0x36bu, ring_change);
+            audio_log_extended(3u, module_tag, source_file, data_handler_fn, DCDH_L(0x36bu), ring_change);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c000000u, ring_change_short, ring_change_short);
         if (dashboard_ui_ready()) {
@@ -285,6 +336,18 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
             audio_uart_checksum_copy(msg, data, length);
             (void)audio_uart_master_display_refresh(DASHBOARD_APP, msg, 3u, 0u);
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    } else if (data[0] == 20u) { /* 2.2.9.22 DASHBOARD_TILE_INDEX_SYNC_EVENT (slave side) */
+        if (audio_uart_device_role_get() == ROLE_2 && length >= 2u) {
+            g2_dashboard_pending_peer_tile = data[1];
+            if (LOG_EXT_ON())
+                audio_log_extended(3u, module_tag, source_file, data_handler_fn, 928u, tile_sync_event,
+                                   g2_dashboard_pending_peer_tile);
+            if (LOG_CMP_ON())
+                (void)compress_log_output(0x0c400000u, tile_sync_event_short, tile_sync_event_short,
+                                          g2_dashboard_pending_peer_tile);
+        }
+#endif
     }
     return 0u;
 }
@@ -428,7 +491,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
     if (event == UI_EVENT_TYPE_INIT) {
         g2_dashboard_widgets_darkened_200743b4 = 0u;
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, ui_handler_fn, 0x443u, ui_init);
+            audio_log_extended(4u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 1135u, 0x443u), ui_init);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, ui_init_short, ui_init_short);
         *(uint32_t *)(void *)(settings_get_config() + 0x34) = 1u;
@@ -455,7 +518,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
             if (auto_close == AUTO_CLOSE_DISABLED) {
                 g2_dashboard_auto_close_enabled_200743d8 = 0u;
                 if (LOG_EXT_ON())
-                    audio_log_extended(3u, module_tag, source_file, ui_handler_fn, 0x46eu, no_auto_close);
+                    audio_log_extended(3u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 1193u, 0x46eu), no_auto_close);
                 if (LOG_CMP_ON())
                     (void)compress_log_output(0x0c000000u, no_auto_close_short, no_auto_close_short);
             } else {
@@ -480,7 +543,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
                 uint8_t msg[2];
                 g2_dashboard_auto_close_fired_20074fa3 = 1u;
                 if (LOG_EXT_ON())
-                    audio_log_extended(3u, module_tag, source_file, ui_handler_fn, 0x484u, auto_close_exit);
+                    audio_log_extended(3u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 1225u, 0x484u), auto_close_exit);
                 if (LOG_CMP_ON())
                     (void)compress_log_output(0x0c000000u, auto_close_exit_short, auto_close_exit_short);
                 audio_uart_buffer_zero(msg, sizeof msg, 0u);
@@ -513,7 +576,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
     }
     if (event == UI_EVENT_TYPE_EXIT) {
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, ui_handler_fn, 0x4afu, ui_exit);
+            audio_log_extended(4u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 1268u, 0x4afu), ui_exit);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, ui_exit_short, ui_exit_short);
         if (audio_uart_device_role_get() == ROLE_1) {
@@ -525,6 +588,9 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
         }
         audio_uart_service_prepare9(0u);
         ui_Screen1_Deinit_4e8000();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        (void)dashboard_sync_tile_index_to_peer((uint32_t)g2_dashboard_last_saved_tile); /* 2.2.9.22 0x4ac188 */
+#endif
         g2_dashboard_widgets_darkened_200743b4 = 0u;
         return 0;
     }

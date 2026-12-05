@@ -16,6 +16,7 @@
  *   (0 news, 1 stock, 2 calendar, 3 health, 4 quicklist). */
 #include <stdint.h>
 #include <stddef.h>
+#include "g2_fw_version.h"
 
 #define LV_OBJ_FLAG_HIDDEN 0x01u
 #define LV_OBJ_FLAG_CLICKABLE 0x02u
@@ -227,6 +228,15 @@ static void log2(uint8_t level, uint32_t line, const char *msg, const char *msg_
         (void)compress_log_output(((uint32_t)level << 26) | 0x00800000u, msg_short, msg_short, a, b);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 dashboard tile-index sync (dashboard_handlers.c). */
+extern uint32_t audio_uart_service_mode(void);               /* 2.2.9.22 0x45cfe4 */
+extern int32_t dashboard_take_pending_peer_tile_index(void);  /* 2.2.9.22 0x4a9616 */
+static const char adopt_peer_tile[] = "adopt peer(master) tile index %d (local=%d)"; /* ROM 0x76c158 */
+static const char adopt_peer_tile_short[] =
+    "[dashborad.ui]adopt peer(master) tile index %d (local=%d)"; /* ROM 0x73c950 */
+#endif
+
 /* Shrink the focus frame from full screen width back to one tile (250 ms,
  * ease-out); called when an expanded widget page closes. */
 void dashboard_focus_frame_shrink_anim_4e92f4(void)
@@ -244,7 +254,7 @@ void dashboard_focus_frame_shrink_anim_4e92f4(void)
     (void)audio_uart_lv_anim_start_450408(&a);
 }
 
-/* ui_Screen1_screen_init. */
+/* ui_Screen1_screen_init. 2.2.9.22 0x4fc68c: lines +27/+45 and the slave peer-tile adoption. */
 void dashboard_main_screen_4e93e4(void *parent)
 {
     void *root;
@@ -314,16 +324,34 @@ void dashboard_main_screen_4e93e4(void *parent)
     dashboard_ext_apply_layout_pb_to_runtime_502174();
     layout = dashboard_layout_get_current_558142();
     dashboard_apply_layout_4e75e2(layout);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t layout_reset = 0u;
+#endif
     if (g2_dashboard_layout_saved_valid != 0u &&
         dashboard_layout_equal_558314(layout, g2_dashboard_layout_saved) == 0) {
-        log1(3u, 0x6bfu, layout_changed, layout_changed_short, (uint32_t)g2_dashboard_last_saved_tile);
+        log1(3u, G2_FW_SINCE(2, 2, 9, 22, 1754u, 0x6bfu), layout_changed, layout_changed_short, (uint32_t)g2_dashboard_last_saved_tile);
         g2_dashboard_last_saved_tile = 0;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        layout_reset = 1u;
+#endif
     }
     if (g2_dashboard_last_saved_tile >= (int32_t)layout->widget_count)
         g2_dashboard_last_saved_tile = 0;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4fc976: the slave adopts the master's tile index unless the layout was just reset. */
+    if (audio_uart_service_mode() == 2u) {
+        int32_t peer = dashboard_take_pending_peer_tile_index();
+        if (layout_reset == 0u && peer >= 0 && peer < (int32_t)layout->widget_count) {
+            if (peer != g2_dashboard_last_saved_tile)
+                log2(3u, 1774u, adopt_peer_tile, adopt_peer_tile_short, (uint32_t)peer,
+                     (uint32_t)g2_dashboard_last_saved_tile);
+            g2_dashboard_last_saved_tile = peer;
+        }
+    }
+#endif
 
     if (dashboard_watchface_manager_init(g2_dashboard_content, g2_dashboard_watchface_cfg.manager_arg) != 0)
-        log0(1u, 0x6ccu, watchface_failed, watchface_failed_short);
+        log0(1u, G2_FW_SINCE(2, 2, 9, 22, 1785u, 0x6ccu), watchface_failed, watchface_failed_short);
 
     /* Tile indicator dots. */
     g2_dashboard_tile_indicator_count = layout->widget_count;
@@ -351,7 +379,7 @@ void dashboard_main_screen_4e93e4(void *parent)
             audio_uart_page_43dfa4(g2_dashboard_tile_indicators[i], LV_OBJ_FLAG_CLICKABLE);
         }
     } else {
-        log1(3u, 0x70au, skip_indicators, skip_indicators_short, (uint32_t)g2_dashboard_tile_indicator_count);
+        log1(3u, G2_FW_SINCE(2, 2, 9, 22, 1847u, 0x70au), skip_indicators, skip_indicators_short, (uint32_t)g2_dashboard_tile_indicator_count);
     }
 
     g2_dashboard_auto_close_hold_20074ba0 = 0u;
@@ -404,7 +432,7 @@ void dashboard_main_screen_4e93e4(void *parent)
             } else if (type < WIDGET_QUICKLIST) {
                 HealthWidget_MainPage_init_4fb760((uint32_t)tile);
             } else {
-                log2(2u, 0x74au, unknown_widget, unknown_widget_short, layout->widget_type[tile],
+                log2(2u, G2_FW_SINCE(2, 2, 9, 22, 1911u, 0x74au), unknown_widget, unknown_widget_short, layout->widget_type[tile],
                      (uint32_t)tile);
             }
         }
@@ -432,17 +460,17 @@ void dashboard_main_screen_4e93e4(void *parent)
         audio_terminal_display_status_44ea04(g2_dashboard_tileview, scroll_y, 0u);
         g2_dashboard_tile_index = (uint32_t)g2_dashboard_last_saved_tile;
         update_tile_indicators_4e772c(g2_dashboard_tile_index);
-        log2(3u, 0x76fu, restored_tile, restored_tile_short, (uint32_t)g2_dashboard_last_saved_tile,
+        log2(3u, G2_FW_SINCE(2, 2, 9, 22, 1948u, 0x76fu), restored_tile, restored_tile_short, (uint32_t)g2_dashboard_last_saved_tile,
              (uint32_t)scroll_y);
     } else {
         g2_dashboard_tile_index = 0u;
-        log2(3u, 0x773u, start_tile0, start_tile0_short, (uint32_t)g2_dashboard_last_saved_tile,
+        log2(3u, G2_FW_SINCE(2, 2, 9, 22, 1952u, 0x773u), start_tile0, start_tile0_short, (uint32_t)g2_dashboard_last_saved_tile,
              (uint32_t)g2_dashboard_tile_indicator_count);
         if (audio_uart_service_mode() == 1u) {
             uint8_t widget = dashboard_widget_page_type_4ffeb4(g2_dashboard_tile_index);
 
             if (page_state_sync_dashboard_main_5000cc(g2_dashboard_tile_index, widget) != 0)
-                log2(2u, 0x779u, sync_failed, sync_failed_short, g2_dashboard_tile_index, widget);
+                log2(2u, G2_FW_SINCE(2, 2, 9, 22, 1958u, 0x779u), sync_failed, sync_failed_short, g2_dashboard_tile_index, widget);
         }
     }
 
@@ -457,5 +485,5 @@ void dashboard_main_screen_4e93e4(void *parent)
     a.completed_cb = page_fade_in_anim_ready_cb_4e79b4;
     g2_dashboard_anim_running = 1u;
     (void)audio_uart_lv_anim_start_450408(&a);
-    log0(4u, 0x791u, fade_started, fade_started_short);
+    log0(4u, G2_FW_SINCE(2, 2, 9, 22, 1982u, 0x791u), fade_started, fade_started_short);
 }

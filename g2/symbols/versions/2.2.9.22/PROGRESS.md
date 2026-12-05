@@ -3064,6 +3064,21 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   SVC_Settings_AutoBrightnessClose in shutdown_display (922 0x4458b4). Body checked to 0x445c92 (tsv size short).
   Cited 0x445290. Built 922 ELF shows all 18 line values and the call order.
 
+### 06:28 CST: dashboard tile-index sync cluster (bar gw full)
+- dashboard_handlers.c: g2_dashboard_pending_peer_tile (.data -1, 922 RAM 0x200006ac);
+  dashboard_take_pending_peer_tile_index (0x4a9616); dashboard_sync_tile_index_to_peer (0x4a9624: master only,
+  {20, tile<256 else 0} via SendDataToPeerExt(1,msg,2,0,5), L2 line 112 on failure);
+  Dashboard_common_data_handler sub-event 20 (slave, length >= 2: pending = data[1], L3 line 928) and all 7 lines
+  +33 (cites 0x4ab3f0; real body ends 0x4ab7b2, tsv size 1796 is long); Dashboard_ui_event_handler EXIT now syncs
+  last_saved_tile to the slave after ui_Screen1_Deinit (0x4ac188) and its 4 lines are gated (1135/1193/1225/1268).
+  Dashboard_ui_event_handler NOT cited: its INIT "highlight clear at startup" block (lines 1171/1173) and the
+  darkened-widgets restore at 0x4abf90 belong to the health highlight cluster (still todo).
+- ui_dashboard_main_screen.c ui_Screen1_screen_init: 8 lines (+27 / +45) and the slave "adopt peer(master) tile
+  index" block (L3 1774, role 0x45cfe4 == 2, skipped when the layout was just reset). Cites 0x4fc68c.
+- ui_dashboard_main_screen_layout.c dashboard_main_screen_reset: take pending + sync tile 0 (0x4fa94e). Cited.
+- Built 922 ELF checked: line sets {833..908, 928} and {1754, 1774, 1785..1982}; sync fn and reset tail-call match.
+- Untestable in sim: peer tile sync (needs two glasses / peer link).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
