@@ -1663,3 +1663,13 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   and app_ble_hw_error_reset_4b8224 (922 0x4c9658). RAM: retry 0x2007731e, miss 0x2007731f, since 0x20076564.
 - Caller (ADV watchdog event 0xc6 in the slave message path) comes with the _bleSlaveProcMsg stage.
 - Bar (de): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 19:17 — D1d-4: EM9305 DFU retry (_bleEm9305Dfu 0x4c6454) + SVC_BleEm9305ForceDfu 0x4c661a (build df)
+- display_ble_hci_radio_reconfigure.c (922 branch, checked against d1/em9305.dis): start log (L3 431, 0x0c800000,
+  target rev read once, retry_max 2); up to 2 attempts; success = boot log, commit with a fresh revision read, diag
+  em9305_update(0, attempts, target, 1), urgent compact "success ver attempts -> mcu reset" then flush_wait(seq,
+  200) or flush_and_wait(200), ble_radio_ready (no context check in 922); fail = boot log, L2 486 (0x08800000),
+  dispatch_set(1); after the loop L1 497 final fail (0x04c00000) and the diag record again (stock writes it twice
+  on success).
+- em9305_force_dfu.c: "[DFU] force dfu requested" (L2 513, 0x08000000) before the retry-byte boot.
+- Bar (df): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
