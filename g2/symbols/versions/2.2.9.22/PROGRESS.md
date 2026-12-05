@@ -2488,6 +2488,20 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
 - ui_onboarding_main_create 922 (0x4bcb94) also adds calls to new 0x4b9d44 (after the 0x200770cc clear) and ends
   in new 0x4bad82 (was sub_004A95E8); both need scoping in O2.
 
+### 01:18 CST: i18n I1 scope (nothing in the tree)
+- 922 key table (RAM init image v22922/tp/raminit922_20000000.bin at 0x20002f14): 174 keys, sorted, unique. Against
+  the 157 in g2_stock_ram_20002928: 40 new (ID_CONVERSATE_AI_CUES/_AUTO_POPUP/_INTERFACE/_SESSION_ENDED/_SWITCH_FAILED/
+  _TRANSCRIPTION/_TRANSLATION, ID_DASHBOARD_HEALTH_LOOKING_GOOD, ID_GENERAL_BRIGHTNESS/_CLOSE/_DISPLAY_OFF/_OFF/_PAUSED/
+  _SWITCH_FAILED, ID_NAVIGATE_END_SESSION/_FAIL_LOCATION_TOO_CLOSE/_HOW_U_GET_THERE/_SWITCHING_TRAVEL_MODE/
+  _SWITCH_FAILED/_TRAVEL_MODE, 11 ID_ONBOARDING_*, ID_TELEPROMPT_SCROLL_MODE(_AI/_AUTO/_MANUAL)/_SWITCHING_FAILED/
+  _SWITCHING_MODE, ID_TRANSLATE_FROM/_SOMETHING_WRONG_CLOSE/_SWITCHINGLANGUAGE), 23 gone (ID_DASHBOARD_CALENDAR,
+  _CALENDAR_NO_EVENT_2, 4 HEALTH defaults, 9 ID_EVEN_AI_*, 3 old ONBOARDING news/long-press, ID_TELEPROMPT_LOADING_A_FILE
+  /_START, ID_TRANSLATE_START).
+- Work: (1) 922 key blob under G2_FW_SINCE (0xae words) in system/stock-ram/stock_ram_cells.c, lookup count 0xae in
+  app/page-locale lookup; (2) the 8 locale packs (app/locale-data/display_locale_data_20001588.c, 6749 lines, generated
+  with stock section names) need 922 174-entry string tables, generated from the 922 image (each pack's +4 pointer array).
+  Until then every key new in 922 (incl. the onboarding menu rows) shows its raw ID text.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
