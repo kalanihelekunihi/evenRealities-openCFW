@@ -26,7 +26,8 @@ static int compact(void) {
 #include "../ble-diag/ble_diag_stats.h"
 extern uint32_t audio_uart_ring_kernel_state(void); /* osKernelGetState */
 /* 2.2.7.14 0x47a9f0 _updateOneRecordToNVM: yields between the halves only while the kernel runs,
- * reports the write to the BLE diagnostics and returns 1 on success, 0 on a flash error. */
+ * reports the write to the BLE diagnostics and returns 1 on success, 0 on a flash error.
+ * 2.2.9.22 0x480eb8: log lines only (865/874). */
 uint8_t audio_ble_privacy_nvm_write_record(const uint8_t *record,uint8_t index) {
     uint8_t *slot=audio_ble_privacy_nvm_records+(uint32_t)index*256u;
     audio_ble_privacy_cache_maintenance(0,1u);
@@ -35,12 +36,12 @@ uint8_t audio_ble_privacy_nvm_write_record(const uint8_t *record,uint8_t index) 
         (void)audio_ble_thread_yield();
     uint32_t second=audio_ble_nvm_write_words(0x12344321u,record+0x80u,slot+0x80u,0x20u);
     if(first!=0u || second!=0u) {
-        if(ext()) audio_log_extended(1u,module,source,function,521u,fail,first,second);
+        if(ext()) audio_log_extended(1u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 865u, 521u),fail,first,second);
         if(compact()) (void)compressed_log_output(0x04800000u,fail_short,fail_short,first,second);
         ble_diag_bond_nvm_fail(first,second,index);
         return 0u;
     }
-    if(ext()) audio_log_extended(4u,module,source,function,530u,success,0x40u,0x20u,index);
+    if(ext()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 874u, 530u),success,0x40u,0x20u,index);
     if(compact()) (void)compressed_log_output(0x10c00000u,success_short,success_short,0x40u,0x20u,index);
     ble_diag_bond_nvm_write();
     return 1u;

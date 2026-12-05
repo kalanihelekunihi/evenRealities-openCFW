@@ -3132,6 +3132,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Comment-only citations for fully covered functions: health_data_save_single 0x513a58, health_data_save_mult 0x513c5e, health_data_convert_from_pb 0x513f0e, health_data_convert_highlight_from_pb 0x5145a8 (ndiff: line immediates only), PB_RxHealthMultHighlight 0x572e2c, Health_Page_Reflash 0x50e926 (ndiff: new prefix + lines + register swaps). Dashboard_ui_event_handler and health_ext_widget_page_create stay uncited (other 922 changes remain).
 - Build-only check: binary identical to the ha sim binary, ident set identical.
 
+## 07:05 CST _updateOneRecordToNVM (bar hb)
+- display_ble_privacy_nvm_write.c: log lines 865/874 (were 521/530); ndiff otherwise identical apart from literal pools. Cited 0x480eb8.
+- Bar hb: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+- Tracker after ha2: changed 263 done / 200 todo / 85 noC; const 351 done / 12 todo / 1 noC; remap 38 done / 31 todo; added covered 102 of 213, 138 uncovered (43,420 B).
+- Next in the bond-DB cluster: AppDbUpdateRecordTimestamp (922 0x4840e8) now takes _dbNextTimestamp (0x47f518, new) whose overflow path calls a renumber helper (0x484168); then the helper callers 0x4803b8 (added, 732 B), _CopyRecListFromNvmToRam, AppDbVerifyMramWrite.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
