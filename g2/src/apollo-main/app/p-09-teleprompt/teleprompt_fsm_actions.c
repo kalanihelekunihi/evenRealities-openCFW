@@ -123,6 +123,7 @@ static int log_compressed_on(void) { return (audio_log_flags() & 1u) || (audio_l
  * 2.2.7.14 (0x5930b0..0x593192): the text goes to the line cache, and "in
  * window" means the page's lines (page*10..page*10+9) overlap the visible
  * lines widened by 10 on each side (top_gline-10 .. top_gline+display_lines+9). */
+/* 2.2.9.22 0x5a624a: log line 0x14b; ctrl fields +0x39/+0x3c/+0x24 via the gated struct. */
 int32_t teleprompt_action_page_data_58d000(g2_teleprompt_fsm_ctrl_t *ctrl, const uint32_t *page_data)
 {
     if (page_data == NULL) {

@@ -30,7 +30,11 @@ extern const uint8_t *APP_BleAddressGet(void);
 extern const char *APP_BleNameGet(void);
 extern void audio_ble_radio_ready_44b0ae(void); /* system reset via 0x44ab24 */
 extern uint32_t display_driver_set_brightness_46c984(uint32_t value); /* stores the screen Y offset and redraws 576x288 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void settings_set_brightness_level(uint32_t level, uint8_t notify); /* 2.2.9.22 0x47001c */
+#else
 extern void settings_set_brightness_level(uint32_t level);
+#endif
 extern uint32_t service_settings_auto_brightness(void);
 extern uint32_t als_function_38(void); /* ALS scale, Q10, 0x4ae946 */
 extern uint8_t display_driver_ratio_cells_20003994[0xac]; /* RAM 0x20003994 NVDB system data */
@@ -156,7 +160,11 @@ int32_t atAlsHandler(const char *param) {
 
 int32_t atBrightnessHandler(const char *param) {
     const int32_t level = atoi_48d868(param);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    settings_set_brightness_level((uint32_t)level, 0u); /* 2.2.9.22 0x5ba6e8 */
+#else
     settings_set_brightness_level((uint32_t)level);
+#endif
     at_core_output(brightness_ok, level);
     return 1;
 }

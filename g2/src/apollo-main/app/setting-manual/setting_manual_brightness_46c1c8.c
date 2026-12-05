@@ -9,7 +9,14 @@ extern uint32_t audio_setting_brightness_refresh_46c18c(void);
 __attribute__((noinline)) uint32_t audio_setting_als_scale_get_4ae946(void) {
     return audio_als_scale_active;
 }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t audio_settings_notify_device_status(void); /* 2.2.9.22 0x4a9380 */
+/* 2.2.9.22 0x47001c settings_set_brightness_level: new notify argument; when set, the device
+ * status goes to the app after the refresh (callers: brightness setting 0, eAT 0, 0x5c0db4 1). */
+uint32_t audio_setting_manual_brightness_46c1c8(uint32_t value, uint8_t notify) {
+#else
 uint32_t audio_setting_manual_brightness_46c1c8(uint32_t value) {
+#endif
     if(value>100u)value=100u;
     else if(value<2u)value=2u;
     value&=~1u;
@@ -24,5 +31,9 @@ uint32_t audio_setting_manual_brightness_46c1c8(uint32_t value) {
     }
     audio_settings_config_live[1]=(uint8_t)value;
     (void)audio_setting_brightness_refresh_46c18c();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (notify != 0u)
+        (void)audio_settings_notify_device_status();
+#endif
     return 0u;
 }

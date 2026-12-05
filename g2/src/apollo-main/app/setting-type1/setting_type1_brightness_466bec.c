@@ -6,7 +6,11 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
                                uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 extern uint32_t audio_uart_auto_brightness_configure(uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t audio_setting_manual_brightness_46c1c8(uint32_t, uint8_t); /* 2.2.9.22 0x47001c */
+#else
 extern uint32_t audio_setting_manual_brightness_46c1c8(uint32_t);
+#endif
 extern uint8_t *audio_settings_get_config_46b44c(void);
 extern uint32_t audio_setting_brightness_refresh_46c18c(void);
 
@@ -61,7 +65,11 @@ void audio_setting_dispatch_type1_466bec(const uint8_t *data)
         (void)audio_uart_auto_brightness_configure(value);
     } else if (type == 2u) {
         log_value(0xfcu, manual_format, manual_short, value, 0x0c400000u, 3u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        (void)audio_setting_manual_brightness_46c1c8(value, 0u); /* 2.2.9.22 0x46be94 */
+#else
         (void)audio_setting_manual_brightness_46c1c8(value);
+#endif
     } else if (type == 3u || type == 4u) {
         if (type == 3u)
             log_value(0x101u, left_format, left_short, value, 0x0c400000u, 3u);

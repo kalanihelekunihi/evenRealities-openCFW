@@ -140,3 +140,5 @@ new_address	name	verdict
 0x00486A2E	svc_universal_setting_sync_handler	removed row: found at 0x486a2e (similarity 0.96); the slave branch now calls ring_unpair_commit_hand (0x486632) after the copies; log lines 0xef/0xf2 -> 0xf0/0xf3
 0x004C957C	APP_BleConnectPhoneTypeSet	removed row: found at 0x4c957c (similarity 0.89, the rest is literal-pool noise), log line 0x432 -> 0x641 only
 0x0052080E	onboarding_news_fifo_auto_init	relocation-only (26 bytes): only the FIFO RAM literal differs; the 4-byte size change is pool alignment (fdiff 2026-12-05 03:45 CST)
+0x005100EE	health_ext_widget_page_create	address fix: the Strong functions.tsv row (not edited) gives 0x5100ee, which is inside the body; the 2.2.9.22 function starts at 0x50f9e4 and is ported and cited there (bars gz/hi, ui_health_page_ext.c)
+0x00591E6C	download_flashimg	relocation-only (1532 bytes): ndiff 2026-12-05 08:31 CST shows no code change; the only differing instruction is the unreachable 4-byte padding after b.n at 0x592186 (8.4 0x57edd4); the rest is pool words and mapped BLs

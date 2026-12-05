@@ -3285,6 +3285,24 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar hr: build 2723/2723, 19 unresolved ok; ident 3 checked, same DIFF set; DFU_SAME, HCI 924, adv 1,
   display 2, faults 0; cmp ok; old sims 3/3.
 
+## 2026-12-05 08:32 CST - settings_set_brightness_level + teleprompt citations (bar hs)
+- settings_set_brightness_level (C audio_setting_manual_brightness_46c1c8, alias; 2.2.9.22 0x47001c): new uint8
+  notify argument; after the refresh, notify != 0 calls setting_notify_device_status_to_app (0x4a9380).
+  Callers: setting_handle_brightness_setting 0x46be94 passes 0 (setting_type1_brightness_466bec.c);
+  atBrightnessHandler 0x5ba6e8 passes 0 (eat_core_sensor.c). The third caller, 0x5c0db4 (passes 1), sits in an
+  unported added function (level index -> table 0x7b431c), so there is no C caller yet. Older versions keep the
+  one-argument form.
+- Citations, all already fully covered, for: teleprompt visible_lines 0x56d2a0, display_main_page 0x56e744,
+  page_data 0x56ebd4, menu_scroll_up 0x56ec00, main_scroll_up/down 0x56ee8c/0x56ef00, ai_sync 0x56ef70,
+  scroll_sync 0x56f054, gif_complete 0x56fb08, collapse_anim_ready_cb 0x56fbfe, collapse_animate 0x56fc28,
+  update_elapsed_time 0x56fcec, teleprompt_action_page_data 0x5a624a. exit_animated 0x56f50c was cited in bar hr.
+- reviewed.tsv:
+  - health_ext_widget_page_create: the functions.tsv row is Strong, so it was not edited. Its 0x5100ee is
+    mid-body; the real start is 0x50f9e4, already cited.
+  - download_flashimg 0x591e6c: relocation-only. The single differing "instruction" is unreachable padding.
+- Bar hs: build 2723/2723, 19 unresolved ok; ident 3 checked, same DIFF set; DFU_SAME, HCI 924, adv 1,
+  display 2, faults 0; cmp ok; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

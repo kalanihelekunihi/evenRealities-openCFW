@@ -404,6 +404,7 @@ static const void *ui_font(void)
 }
 
 /* Stock 0x5540f0 (no TSV row): text lines shown at once. */
+/* 2.2.9.22 0x56d2a0: display_lines at ctrl+0x24 via the gated struct. */
 uint32_t teleprompt_ui_visible_lines_5540f0(void)
 {
     return g2_teleprompt_fsm_ctrl.doc.display_lines;
@@ -744,6 +745,7 @@ int32_t teleprompt_ui_action_main_page_create_5558d4(uint8_t state, uint32_t arg
  * scroll to the start line (global line, 0 when past the end) and let the
  * line view fill the band around it; fade in when entered from the main
  * state. */
+/* 2.2.9.22 0x56e744: log line 0x504. */
 int32_t teleprompt_ui_action_display_main_page_555c04(uint8_t state, uint32_t arg)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -922,6 +924,7 @@ int32_t teleprompt_ui_action_file_select_556010(uint8_t state, uint32_t arg)
 
 /* Stock 0x5560d0: page data arrived; refresh its label when it is inside
  * the window and resync the scroll position, unless the page is busy. */
+/* 2.2.9.22 0x56ebd4: same code. */
 int32_t teleprompt_ui_action_page_data_5560d0(uint8_t state, uint32_t page)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -950,6 +953,7 @@ int32_t teleprompt_ui_action_page_data_5560d0(uint8_t state, uint32_t page)
 }
 
 /* Stock 0x556134: move the file focus up by count rows (0xaa = bounce). */
+/* 2.2.9.22 0x56ec00: log lines 0x5a1/0x5a6/0x5ae. */
 int32_t teleprompt_ui_action_menu_scroll_up_556134(uint8_t state, uint32_t count)
 {
     (void)state;
@@ -1027,6 +1031,7 @@ int32_t teleprompt_ui_action_menu_scroll_down_556284(uint8_t state, uint32_t cou
 }
 
 /* Stock 0x5563c0: animated scroll of the text to y. */
+/* 2.2.9.22 0x56ee8c: log line 0x5ee. */
 int32_t teleprompt_ui_action_main_scroll_up_5563c0(uint8_t state, uint32_t y)
 {
     (void)state;
@@ -1042,6 +1047,7 @@ int32_t teleprompt_ui_action_main_scroll_up_5563c0(uint8_t state, uint32_t y)
 }
 
 /* Stock 0x556428: same as main_scroll_up, separate FSM entry. */
+/* 2.2.9.22 0x56ef00: log line 0x5ff. */
 int32_t teleprompt_ui_action_main_scroll_down_556428(uint8_t state, uint32_t y)
 {
     (void)state;
@@ -1079,6 +1085,7 @@ static void teleprompt_ui_sync_scroll_to(g2_teleprompt_ui_t *ui, uint32_t total_
 
 /* 2.2.7.14 0x55bac0: AI read-along. The line view redraws the highlight;
  * the text scrolls so the line before the synced one is on top. */
+/* 2.2.9.22 0x56ef70: log line 0x611. */
 int32_t teleprompt_ui_action_ai_sync_5564a8(uint8_t state, uint32_t gline)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1101,6 +1108,7 @@ int32_t teleprompt_ui_action_ai_sync_5564a8(uint8_t state, uint32_t gline)
 
 /* 2.2.7.14 0x55bbb0: phone scroll sync to a global line. A page the line
  * cache does not hold yet is requested through the FSM jump. */
+/* 2.2.9.22 0x56f054: log lines 0x63a/0x63e/0x644/0x64b. */
 int32_t teleprompt_ui_action_scroll_sync_556688(uint8_t state, uint32_t gline)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1439,6 +1447,7 @@ int32_t teleprompt_ui_action_exit_animated_556bfe(uint8_t state, uint32_t arg)
 }
 
 /* Stock 0x556c44: AI GIF finished one loop: restart it. */
+/* 2.2.9.22 0x56fb08: log line 0x815. */
 int32_t teleprompt_ui_action_gif_complete_556c44(uint8_t state, uint32_t arg)
 {
     (void)state;
@@ -1609,6 +1618,7 @@ void teleprompt_ui_height_anim_exec_cb_557104(void *obj, int32_t height)
 
 /* Stock 0x55718c (2.2.7.14 0x55c162, difft v22714-h): collapse/expand animation finished;
  * 2.2.7.14 refills the line view unless paused. */
+/* 2.2.9.22 0x56fbfe: same code. */
 void teleprompt_ui_collapse_anim_ready_cb_55718c(void *anim)
 {
     (void)anim;
@@ -1621,6 +1631,7 @@ void teleprompt_ui_collapse_anim_ready_cb_55718c(void *anim)
 
 /* Stock 0x5571a8 (teleprompt_ui_collapse_animate; 2.2.7.14 0x55c190, difft v22714-h): 300 ms linear height
  * animation of the text area between 0 and display_lines * 28 px. */
+/* 2.2.9.22 0x56fc28: log line 0x845. */
 void teleprompt_ui_collapse_animate_5571a8(uint8_t collapse)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1648,6 +1659,7 @@ void teleprompt_ui_collapse_animate_5571a8(uint8_t collapse)
 }
 
 /* Stock 0x557280 (2.2.7.14 0x55c268, log lines only): title-bar clock "<elapsed> h:mm:ss". */
+/* 2.2.9.22 0x56fcec: log lines 0x867/0x86e/0x87d. */
 int32_t teleprompt_ui_action_update_elapsed_time_557280(uint8_t state, uint32_t elapsed_sec)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
