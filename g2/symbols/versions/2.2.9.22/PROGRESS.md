@@ -2413,6 +2413,15 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
 - new cmd 0x17 / which 0x1a (menu subitem switch response): lines 816/819/825, forwarded with RequestDisplayReflash.
 - Next E3g: evenhub_ui_page_create (0x4a24fc) / page_rebuild (0x4a2ee4) 922 line pass + evenhub_menu_apply_4f35ac(menu, has, 0/1).
 
+### evenhub E3g: evenhub_ui_page_create / page_rebuild 922 + menu apply (00:48 CST; bar ev: ident 238 DIFF = base, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+- fdiff vs 8.4 (TSV starts 0x4a24fc / 0x4a2ee4 are right): only lines, the 0x80e text config (struct from E3d) and the
+  apply call differ. Lines: create 24 sites (817..1014, +5 except decode 835), rebuild 23 sites (+8, 1028..1220).
+- evenhub_menu_apply_4f35ac(menu, has, rebuild) after the no-capture log, before the final reply: create menu msg+0x379c /
+  has msg+0x3798 / 0; rebuild msg+0x3798 / msg+0x3794 / 1.
+- evenhub_menu (0x4F2B78 span) is now wired end to end: parser validate (E3f), page apply (E3g), event-handler tick/exit
+  (E3e), reflash switch response / timeout (E3c), senders (E1/E2). Untestable in the sim (needs the phone app): the menu
+  flow itself; every site was checked against the disassembly.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

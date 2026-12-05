@@ -91,6 +91,7 @@ extern int32_t common_image_container_set_data_4dc5ae(void *image, const void *d
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern void evenhub_menu_handle_switch_response_4f333c(const uint32_t *rsp); /* evenhub_ui_events.c */
 extern void evenhub_menu_timeout_4f32ba(uint32_t req);
+extern void evenhub_menu_apply_4f35ac(const void *menu, uint8_t present, uint8_t rebuild);
 extern void evenhub_request_exit_4f3bba(void); /* evenhub_main.c: replaces fade-out + exit_pending_set */
 #else
 extern void evenhub_main_exit_pending_set_4e0ca0(void);        /* RAM 0x200745c4 = 1 */
@@ -351,36 +352,36 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
     void *handle;
     bool bound;
 
-    EH_LOG(4, create_fn, 0x32c, 0x10000000u, pc_enter, pc_enter_s);
+    EH_LOG(4, create_fn, G2_FW_SINCE(2, 2, 9, 22, 817, 0x32c), 0x10000000u, pc_enter, pc_enter_s);
     g2_evenhub_startup_widget_id = 0u;
     if (mgr == NULL) {
-        EH_LOG(1, create_fn, 0x331, 0x4000000u, pc_null, pc_null_s);
+        EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 822, 0x331), 0x4000000u, pc_null, pc_null_s);
         return -1;
     }
     if (data == NULL || len == 0) {
-        EH_LOG(1, create_fn, 0x336, 0x4000000u, pc_nodata, pc_nodata_s);
+        EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 827, 0x336), 0x4000000u, pc_nodata, pc_nodata_s);
         return -1;
     }
     audio_uart_buffer_zero(msg, EVENHUB_MSG_SIZE, 0u);
     stream = audio_uart_pb_stream_init(data, (uint32_t)len);
     if ((uint8_t)audio_uart_pb_decode(&stream, g2_evenhub_pb_msg_fields_77754c, msg) == 0u) {
-        EH_LOG(1, create_fn, 0x33e, 0x4400000u, pc_decode, pc_decode_s,
+        EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 835, 0x33e), 0x4400000u, pc_decode, pc_decode_s,
                (stream.errmsg != NULL) ? stream.errmsg : pc_none);
         (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 3u);
         return -1;
     }
     g2_evenhub_startup_widget_id = EVENHUB_MSG_STARTUP_WIDGET(msg);
-    EH_LOG(3, create_fn, 0x347, 0xc400000u, pc_widget, pc_widget_s, g2_evenhub_startup_widget_id);
+    EH_LOG(3, create_fn, G2_FW_SINCE(2, 2, 9, 22, 844, 0x347), 0xc400000u, pc_widget, pc_widget_s, g2_evenhub_startup_widget_id);
     if (evenhub_container_list_create_from_pb_493bdc(mgr, &msg->value) != 0) {
-        EH_LOG(1, create_fn, 0x34a, 0x4000000u, pc_list_fail, pc_list_fail_s);
+        EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 847, 0x34a), 0x4000000u, pc_list_fail, pc_list_fail_s);
         (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 3u);
         return -2;
     }
-    EH_LOG(3, create_fn, 0x351, 0xc400000u, pc_list_ok, pc_list_ok_s, mgr->count);
-    EH_LOG(4, create_fn, 0x354, 0x10000000u, pc_traverse, pc_traverse_s);
+    EH_LOG(3, create_fn, G2_FW_SINCE(2, 2, 9, 22, 854, 0x351), 0xc400000u, pc_list_ok, pc_list_ok_s, mgr->count);
+    EH_LOG(4, create_fn, G2_FW_SINCE(2, 2, 9, 22, 857, 0x354), 0x10000000u, pc_traverse, pc_traverse_s);
     (void)evenhub_container_list_traverse_493ee6(mgr, evenhub_print_container_info_callback_4940e8,
                                                  NULL);
-    EH_LOG(4, create_fn, 0x358, 0x10000000u, pc_creating, pc_creating_s);
+    EH_LOG(4, create_fn, G2_FW_SINCE(2, 2, 9, 22, 861, 0x358), 0x10000000u, pc_creating, pc_creating_s);
 
     bound = false;
     for (node = mgr->head; node != NULL; node = node->next) {
@@ -388,28 +389,28 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
         case EVENHUB_CONTAINER_LIST: {
             const evenhub_pb_list_t *pb = (const evenhub_pb_list_t *)node->pb;
 
-            EH_LOG(4, create_fn, 0x361, 0x10800000u, pc_list_new, pc_list_new_s, pb->id, pb->name);
+            EH_LOG(4, create_fn, G2_FW_SINCE(2, 2, 9, 22, 870, 0x361), 0x10800000u, pc_list_new, pc_list_new_s, pb->id, pb->name);
             audio_uart_buffer_zero(&list_cfg, sizeof(list_cfg), 0u);
             evenhub_list_config_from_pb_495e84(pb, &list_cfg);
             handle = common_list_container_create_4dd510(mgr->parent, &list_cfg,
                                                          (void *)common_list_event_callback_4949c0,
                                                          mgr);
             if (handle == NULL) {
-                EH_LOG(1, create_fn, 0x38a, 0x4000000u, pc_lc_fail, pc_lc_fail_s);
+                EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 911, 0x38a), 0x4000000u, pc_lc_fail, pc_lc_fail_s);
                 (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 1u);
                 return -3;
             }
             node->ui = handle;
-            EH_LOG(3, create_fn, 0x374, 0xc400000u, pc_lc_ok, pc_lc_ok_s, handle);
+            EH_LOG(3, create_fn, G2_FW_SINCE(2, 2, 9, 22, 889, 0x374), 0xc400000u, pc_lc_ok, pc_lc_ok_s, handle);
             if (pb->is_event_capture == 1u && !bound) {
                 if (evenhub_bind_event_container_4942a4(mgr, handle,
                                                         evenhub_list_event_inject_adapter_495f9a,
                                                         pb->id, pb->name,
                                                         EVENHUB_CONTAINER_LIST, mgr) == 0) {
                     bound = true;
-                    EH_LOG(3, create_fn, 900, 0xc000000u, pc_lc_bound, pc_lc_bound_s);
+                    EH_LOG(3, create_fn, G2_FW_SINCE(2, 2, 9, 22, 905, 900), 0xc000000u, pc_lc_bound, pc_lc_bound_s);
                 } else {
-                    EH_LOG(1, create_fn, 0x386, 0x4000000u, pc_lc_nobind, pc_lc_nobind_s);
+                    EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 907, 0x386), 0x4000000u, pc_lc_nobind, pc_lc_nobind_s);
                 }
             }
             break;
@@ -417,28 +418,28 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
         case EVENHUB_CONTAINER_TEXT: {
             const evenhub_pb_text_t *pb = (const evenhub_pb_text_t *)node->pb;
 
-            EH_LOG(4, create_fn, 0x396, 0x10800000u, pc_text_new, pc_text_new_s, pb->id, pb->name);
+            EH_LOG(4, create_fn, G2_FW_SINCE(2, 2, 9, 22, 923, 0x396), 0x10800000u, pc_text_new, pc_text_new_s, pb->id, pb->name);
             audio_uart_buffer_zero(&text_cfg, sizeof(text_cfg), 0u);
             evenhub_text_config_from_pb_495f1a(pb, &text_cfg);
             handle = common_text_container_create_4dee96(mgr->parent, &text_cfg,
                                                          (void *)common_text_event_callback_494a78,
                                                          mgr);
             if (handle == NULL) {
-                EH_LOG(1, create_fn, 0x3bf, 0x4000000u, pc_tc_fail, pc_tc_fail_s);
+                EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 964, 0x3bf), 0x4000000u, pc_tc_fail, pc_tc_fail_s);
                 (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 1u);
                 return -3;
             }
             node->ui = handle;
-            EH_LOG(3, create_fn, 0x3a9, 0xc400000u, pc_tc_ok, pc_tc_ok_s, handle);
+            EH_LOG(3, create_fn, G2_FW_SINCE(2, 2, 9, 22, 942, 0x3a9), 0xc400000u, pc_tc_ok, pc_tc_ok_s, handle);
             if (pb->is_event_capture == 1u && !bound) {
                 if (evenhub_bind_event_container_4942a4(mgr, handle,
                                                         evenhub_text_event_inject_adapter_4961e4,
                                                         pb->id, pb->name,
                                                         EVENHUB_CONTAINER_TEXT, mgr) == 0) {
                     bound = true;
-                    EH_LOG(3, create_fn, 0x3b9, 0xc000000u, pc_tc_bound, pc_tc_bound_s);
+                    EH_LOG(3, create_fn, G2_FW_SINCE(2, 2, 9, 22, 958, 0x3b9), 0xc000000u, pc_tc_bound, pc_tc_bound_s);
                 } else {
-                    EH_LOG(1, create_fn, 0x3bb, 0x4000000u, pc_tc_nobind, pc_tc_nobind_s);
+                    EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 960, 0x3bb), 0x4000000u, pc_tc_nobind, pc_tc_nobind_s);
                 }
             }
             break;
@@ -446,26 +447,30 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
         case EVENHUB_CONTAINER_IMAGE: {
             const evenhub_pb_image_t *pb = (const evenhub_pb_image_t *)node->pb;
 
-            EH_LOG(4, create_fn, 0x3cb, 0x10800000u, pc_img_new, pc_img_new_s, pb->id, pb->name);
+            EH_LOG(4, create_fn, G2_FW_SINCE(2, 2, 9, 22, 976, 0x3cb), 0x10800000u, pc_img_new, pc_img_new_s, pb->id, pb->name);
             audio_uart_buffer_zero(&image_cfg, sizeof(image_cfg), 0u);
             evenhub_image_config_from_pb_495f6a(pb, &image_cfg);
             handle = common_image_container_create_4dbede(mgr->parent, &image_cfg);
             if (handle == NULL) {
-                EH_LOG(1, create_fn, 0x3e0, 0x4000000u, pc_img_fail, pc_img_fail_s);
+                EH_LOG(1, create_fn, G2_FW_SINCE(2, 2, 9, 22, 997, 0x3e0), 0x4000000u, pc_img_fail, pc_img_fail_s);
                 (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 1u);
                 return -3;
             }
             node->ui = handle;
-            EH_LOG(3, create_fn, 0x3dc, 0xc400000u, pc_img_ok, pc_img_ok_s, handle);
+            EH_LOG(3, create_fn, G2_FW_SINCE(2, 2, 9, 22, 993, 0x3dc), 0xc400000u, pc_img_ok, pc_img_ok_s, handle);
             break;
         }
         default:
-            EH_LOG(2, create_fn, 0x3e9, 0x8400000u, pc_unknown, pc_unknown_s, node->type);
+            EH_LOG(2, create_fn, G2_FW_SINCE(2, 2, 9, 22, 1006, 0x3e9), 0x8400000u, pc_unknown, pc_unknown_s, node->type);
             break;
         }
     }
     if (!bound)
-        EH_LOG(2, create_fn, 0x3f1, 0x8000000u, pc_no_capture, pc_no_capture_s);
+        EH_LOG(2, create_fn, G2_FW_SINCE(2, 2, 9, 22, 1014, 0x3f1), 0x8000000u, pc_no_capture, pc_no_capture_s);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 0x4a2dc2: has-menu at msg +0x3798, menu at +0x379c. */
+    evenhub_menu_apply_4f35ac((const uint8_t *)msg + 0x379cu, *((const uint8_t *)msg + 0x3798u), 0u);
+#endif
     (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 0u);
     return 0;
 }
@@ -483,33 +488,33 @@ int32_t evenhub_ui_page_rebuild_4955b4(const void *data, int16_t len, evenhub_ma
     void *handle;
     bool bound;
 
-    EH_LOG(4, rebuild_fn, 0x3fc, 0x10000000u, pc_enter, pc_enter_s);
+    EH_LOG(4, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1028, 0x3fc), 0x10000000u, pc_enter, pc_enter_s);
     if (mgr == NULL) {
-        EH_LOG(1, rebuild_fn, 0x400, 0x4000000u, pc_null, pc_null_s);
+        EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1032, 0x400), 0x4000000u, pc_null, pc_null_s);
         return -1;
     }
     if (data == NULL || len == 0) {
-        EH_LOG(1, rebuild_fn, 0x405, 0x4000000u, pc_nodata, pc_nodata_s);
+        EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1037, 0x405), 0x4000000u, pc_nodata, pc_nodata_s);
         return -1;
     }
     audio_uart_buffer_zero(msg, EVENHUB_MSG_SIZE, 0u);
     stream = audio_uart_pb_stream_init(data, (uint32_t)len);
     if ((uint8_t)audio_uart_pb_decode(&stream, g2_evenhub_pb_msg_fields_77754c, msg) == 0u) {
-        EH_LOG(1, rebuild_fn, 0x40d, 0x4400000u, pc_decode, pc_decode_s,
+        EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1045, 0x40d), 0x4400000u, pc_decode, pc_decode_s,
                (stream.errmsg != NULL) ? stream.errmsg : pc_none);
         (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 7u);
         return -1;
     }
     if (evenhub_container_list_rebuild_from_pb_493ab6(mgr, &msg->value) != 0) {
-        EH_LOG(1, rebuild_fn, 0x417, 0x4000000u, pc_list_fail, pc_list_fail_s);
+        EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1055, 0x417), 0x4000000u, pc_list_fail, pc_list_fail_s);
         (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 7u);
         return -1;
     }
-    EH_LOG(3, rebuild_fn, 0x41e, 0xc400000u, pc_list_ok, pc_list_ok_s, mgr->count);
-    EH_LOG(4, rebuild_fn, 0x421, 0x10000000u, pc_traverse, pc_traverse_s);
+    EH_LOG(3, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1062, 0x41e), 0xc400000u, pc_list_ok, pc_list_ok_s, mgr->count);
+    EH_LOG(4, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1065, 0x421), 0x10000000u, pc_traverse, pc_traverse_s);
     (void)evenhub_container_list_traverse_493ee6(mgr, evenhub_print_container_info_callback_4940e8,
                                                  NULL);
-    EH_LOG(4, rebuild_fn, 0x425, 0x10000000u, pc_creating, pc_creating_s);
+    EH_LOG(4, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1069, 0x425), 0x10000000u, pc_creating, pc_creating_s);
 
     bound = false;
     for (node = mgr->head; node != NULL; node = node->next) {
@@ -517,28 +522,28 @@ int32_t evenhub_ui_page_rebuild_4955b4(const void *data, int16_t len, evenhub_ma
         case EVENHUB_CONTAINER_LIST: {
             const evenhub_pb_list_t *pb = (const evenhub_pb_list_t *)node->pb;
 
-            EH_LOG(4, rebuild_fn, 0x42e, 0x10800000u, pc_list_new, pc_list_new_s, pb->id, pb->name);
+            EH_LOG(4, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1078, 0x42e), 0x10800000u, pc_list_new, pc_list_new_s, pb->id, pb->name);
             audio_uart_buffer_zero(&list_cfg, sizeof(list_cfg), 0u);
             evenhub_list_config_from_pb_495e84(pb, &list_cfg);
             handle = common_list_container_create_4dd510(mgr->parent, &list_cfg,
                                                          (void *)common_list_event_callback_4949c0,
                                                          mgr);
             if (handle == NULL) {
-                EH_LOG(1, rebuild_fn, 0x457, 0x4000000u, pc_lc_fail, pc_lc_fail_s);
+                EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1119, 0x457), 0x4000000u, pc_lc_fail, pc_lc_fail_s);
                 (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 7u);
                 return -3;
             }
             node->ui = handle;
-            EH_LOG(3, rebuild_fn, 0x441, 0xc400000u, pc_lc_ok, pc_lc_ok_s, handle);
+            EH_LOG(3, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1097, 0x441), 0xc400000u, pc_lc_ok, pc_lc_ok_s, handle);
             if (pb->is_event_capture == 1u && !bound) {
                 if (evenhub_bind_event_container_4942a4(mgr, handle,
                                                         evenhub_list_event_inject_adapter_495f9a,
                                                         pb->id, pb->name,
                                                         EVENHUB_CONTAINER_LIST, mgr) == 0) {
                     bound = true;
-                    EH_LOG(3, rebuild_fn, 0x451, 0xc000000u, pc_lc_bound, pc_lc_bound_s);
+                    EH_LOG(3, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1113, 0x451), 0xc000000u, pc_lc_bound, pc_lc_bound_s);
                 } else {
-                    EH_LOG(1, rebuild_fn, 0x453, 0x4000000u, pc_lc_nobind, pc_lc_nobind_s);
+                    EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1115, 0x453), 0x4000000u, pc_lc_nobind, pc_lc_nobind_s);
                 }
             }
             break;
@@ -546,28 +551,28 @@ int32_t evenhub_ui_page_rebuild_4955b4(const void *data, int16_t len, evenhub_ma
         case EVENHUB_CONTAINER_TEXT: {
             const evenhub_pb_text_t *pb = (const evenhub_pb_text_t *)node->pb;
 
-            EH_LOG(4, rebuild_fn, 0x462, 0x10800000u, pc_text_new, pc_text_new_s, pb->id, pb->name);
+            EH_LOG(4, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1130, 0x462), 0x10800000u, pc_text_new, pc_text_new_s, pb->id, pb->name);
             audio_uart_buffer_zero(&text_cfg, sizeof(text_cfg), 0u);
             evenhub_text_config_from_pb_495f1a(pb, &text_cfg);
             handle = common_text_container_create_4dee96(mgr->parent, &text_cfg,
                                                          (void *)common_text_event_callback_494a78,
                                                          mgr);
             if (handle == NULL) {
-                EH_LOG(1, rebuild_fn, 0x48b, 0x4000000u, pc_tc_fail, pc_tc_fail_s);
+                EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1171, 0x48b), 0x4000000u, pc_tc_fail, pc_tc_fail_s);
                 (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 7u);
                 return -3;
             }
             node->ui = handle;
-            EH_LOG(3, rebuild_fn, 0x475, 0xc400000u, pc_tc_ok, pc_tc_ok_s, handle);
+            EH_LOG(3, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1149, 0x475), 0xc400000u, pc_tc_ok, pc_tc_ok_s, handle);
             if (pb->is_event_capture == 1u && !bound) {
                 if (evenhub_bind_event_container_4942a4(mgr, handle,
                                                         evenhub_text_event_inject_adapter_4961e4,
                                                         pb->id, pb->name,
                                                         EVENHUB_CONTAINER_TEXT, mgr) == 0) {
                     bound = true;
-                    EH_LOG(3, rebuild_fn, 0x485, 0xc000000u, pc_tc_bound, pc_tc_bound_s);
+                    EH_LOG(3, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1165, 0x485), 0xc000000u, pc_tc_bound, pc_tc_bound_s);
                 } else {
-                    EH_LOG(1, rebuild_fn, 0x487, 0x4000000u, pc_tc_nobind, pc_tc_nobind_s);
+                    EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1167, 0x487), 0x4000000u, pc_tc_nobind, pc_tc_nobind_s);
                 }
             }
             break;
@@ -575,26 +580,30 @@ int32_t evenhub_ui_page_rebuild_4955b4(const void *data, int16_t len, evenhub_ma
         case EVENHUB_CONTAINER_IMAGE: {
             const evenhub_pb_image_t *pb = (const evenhub_pb_image_t *)node->pb;
 
-            EH_LOG(4, rebuild_fn, 0x496, 0x10800000u, pc_img_new, pc_img_new_s, pb->id, pb->name);
+            EH_LOG(4, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1182, 0x496), 0x10800000u, pc_img_new, pc_img_new_s, pb->id, pb->name);
             audio_uart_buffer_zero(&image_cfg, sizeof(image_cfg), 0u);
             evenhub_image_config_from_pb_495f6a(pb, &image_cfg);
             handle = common_image_container_create_4dbede(mgr->parent, &image_cfg);
             if (handle == NULL) {
-                EH_LOG(1, rebuild_fn, 0x4ab, 0x4000000u, pc_img_fail, pc_img_fail_s);
+                EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1203, 0x4ab), 0x4000000u, pc_img_fail, pc_img_fail_s);
                 (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 7u);
                 return -3;
             }
             node->ui = handle;
-            EH_LOG(3, rebuild_fn, 0x4a7, 0xc400000u, pc_img_ok, pc_img_ok_s, handle);
+            EH_LOG(3, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1199, 0x4a7), 0xc400000u, pc_img_ok, pc_img_ok_s, handle);
             break;
         }
         default:
-            EH_LOG(2, rebuild_fn, 0x4b4, 0x8400000u, pc_unknown, pc_unknown_s, node->type);
+            EH_LOG(2, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1212, 0x4b4), 0x8400000u, pc_unknown, pc_unknown_s, node->type);
             break;
         }
     }
     if (!bound)
-        EH_LOG(2, rebuild_fn, 0x4bc, 0x8000000u, pc_no_capture, pc_no_capture_s);
+        EH_LOG(2, rebuild_fn, G2_FW_SINCE(2, 2, 9, 22, 1220, 0x4bc), 0x8000000u, pc_no_capture, pc_no_capture_s);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 0x4a3768: rebuild has-menu at msg +0x3794, menu at +0x3798. */
+    evenhub_menu_apply_4f35ac((const uint8_t *)msg + 0x3798u, *((const uint8_t *)msg + 0x3794u), 1u);
+#endif
     (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 6u);
     return 0;
 }
