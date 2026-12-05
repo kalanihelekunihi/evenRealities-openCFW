@@ -2056,4 +2056,86 @@ void onboarding_menu_init_4bcb44(void *parent)
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x04000000u, onbh_menu_init_fail_s, onbh_menu_init_fail_s);
 }
+
+/* ---- H13: 2.2.9.22 page create / destroy ---- */
+extern void onboarding_animation_deinit_51e704(void); /* a-43-onboarding-animation */
+
+static const char onbh_page_init_fn[] = "ui_Onboarding_page_init"; /* ROM 0x7a65b0 */
+static const char onbh_translate_fail[] = "failed to initialize onboarding translate page"; /* ROM 0x75fca8 */
+static const char onbh_translate_fail_s[] =
+    "[onboarding.ui]failed to initialize onboarding translate page"; /* ROM 0x731bd0 */
+
+/* 0x4bcb94 (ui_onboarding_main_create): as 6.10 0x4aba58 plus the shown
+ * request clear, the translate page (log line 3381 on failure) and the 922
+ * side menu; ProcessStart and the default fade-in replace 004A9EDC/004A95E8. */
+void ui_onboarding_main_create_4bcb94(void *display)
+{
+    if (g2_onboarding_event_fifo == NULL)
+        g2_onboarding_event_fifo = ui_common_api_fn_00509c1c();
+    g2_onboarding_anim_busy = 0;
+    onboarding_app_current_clear_4b9d44();
+
+    g2_onboarding_root_obj = audio_uart_page_43de82(display);
+    audio_uart_page_43dfa4(g2_onboarding_root_obj, LV_OBJ_FLAG_SCROLLABLE);
+    audio_uart_page_43f506(g2_onboarding_root_obj, ONB_PAGE_WIDE);
+    audio_uart_page_43f568(g2_onboarding_root_obj, ONB_PAGE_HEIGHT);
+    audio_uart_page_43f09a(g2_onboarding_root_obj, 0, 0);
+    audio_uart_page_43dfa4(g2_onboarding_root_obj, LV_OBJ_FLAG_SCROLLABLE);
+    audio_uart_page_44127e(g2_onboarding_root_obj, audio_uart_page_44104c(0x000000u), 0u);
+    audio_uart_page_44129e(g2_onboarding_root_obj, 0xffu, 0u);
+    audio_uart_page_44140e(g2_onboarding_root_obj, audio_uart_page_44104c(0xffffffu), 0u);
+    audio_uart_page_44142e(g2_onboarding_root_obj, 0xffu, 0u);
+    audio_uart_page_4412ec(g2_onboarding_root_obj, audio_uart_page_44104c(0x000000u), 0u);
+    lv_obj_set_style_border_width(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_outline_width(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_outline_pad(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_shadow_width(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_shadow_spread(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_shadow_offset_x(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_shadow_offset_y(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_radius(g2_onboarding_root_obj, 0, 0u);
+    ui_onboarding_main_sub_004A856C(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_pad_top(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_pad_bottom(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_pad_left(g2_onboarding_root_obj, 0, 0u);
+    lv_obj_set_style_pad_right(g2_onboarding_root_obj, 0, 0u);
+
+    ui_onboarding_main_welcome_create_4aab90(g2_onboarding_root_obj);
+    ui_onboarding_main_view_create_4ab08c(g2_onboarding_root_obj);
+    if (onboarding_translate_page_init_51f610(g2_onboarding_root_obj) != 0) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(1u, onbh_tag, onbh_file, onbh_page_init_fn, 3381u, onbh_translate_fail);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x04000000u, onbh_translate_fail_s, onbh_translate_fail_s);
+    }
+    onboarding_menu_init_4bcb44(g2_onboarding_root_obj);
+    ui_onboarding_main_touch_tips_create_4aae38(g2_onboarding_root_obj);
+    audio_uart_page_43f66c(g2_onboarding_root_obj);
+    Onboarding_ProcessStart_4bb6e0();
+    onboarding_fade_in_default_4bad82(g2_onboarding_root_obj);
+}
+
+/* 0x4bcd30 (ui_onboarding_main_destroy): as 6.10 0x4abba4 plus the request
+ * clear and the 922 animation, side menu and translate page teardown. */
+void ui_onboarding_main_destroy_4bcd30(void)
+{
+    g2_onboarding_tile_index = 0;
+    g2_onboarding_state_20074d74 = 0;
+    g2_onboarding_anim_busy = 0;
+    g2_onboarding_feature_page_open = 0;
+    g2_onboarding_main_flag_20074d88 = 0;
+    g2_onboarding_state_20074d80 = 0;
+    g2_onboarding_state_20074d84 = 0;
+    g2_onboarding_state_20004290 = 200;
+    g2_onboarding_wait_peer_ack = 0u;
+    onboarding_app_current_clear_4b9d44();
+    aeabi_memset_43c0e4(&g2_onboarding_app_request_200770d0, 4u, 0);
+    onboarding_animation_deinit_51e704();
+    onboarding_menu2_reset_51f364();
+    onboarding_translate_deinit_51f84c();
+    if (g2_onboarding_event_fifo != NULL) {
+        ui_common_api_fn_00509c96(g2_onboarding_event_fifo);
+        g2_onboarding_event_fifo = NULL;
+    }
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

@@ -2738,6 +2738,24 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Tracker after fq: changed done 213 / todo 242 / noC 93; removed handled 80 / todo 17; const done 351 / todo 12;
   added covered 74 of 213 (139 uncovered, 50,400 bytes).
 
+### 2026-12-05 03:25 CST: O2 piece H13, page create / destroy (bar fs)
+- view_create 0x4bc528 (vs 8.4 0x4acdc4) gated in place in a-19 main_create.c: date y 3->1, format "%s 13"
+  (ROM 0x7b8ff0) with weekday key [0] (0x20004a38, same 7-entry array as 8.4 0x20004664), temperature text
+  "21\u2103" (ROM 0x7b8ff8, UTF-8 degree Celsius, was "21*"), battery icon g2_img_dsc_922_794058 (31x10,
+  no 24x24 resize) at x 169 / y 5, battery label y 250. Checked unchanged: digit strings "0 9" / "5 3",
+  battery "10", indicator constants 206/114/6/16, weather 0x79d17c and status 0x796fb4 image pixels equal to
+  8.4, fonts 0x77bc08 / 0x77bb9c have the same metrics as 8.4 0x75d36c / 0x75d300 (relocated).
+- New unwired: ui_onboarding_main_create_4bcb94 (adds request clear, translate page init with log line 3381,
+  menu_init_4bcb44, ProcessStart_4bb6e0, fade_in_default), ui_onboarding_main_destroy_4bcd30 (adds request
+  clear + memset, animation deinit 51e704, menu2 reset, translate deinit), onboarding_tileview_show_4bbe48
+  (a-18, 922 form of 004AAAA8). RAM order of the destroy stores matches 8.4 0x4ad8dc one for one.
+- TSV note: L(page_event_handler) 0x469204 -> 0x46DC68 is wrong; 922 0x46dc68 is the BLE status callback
+  (registered by Onboarding_ui_event_handler 0x46e1ce), so onboarding_ble_status_callback is not removed.
+  Strong, not edited.
+- Next (wiring): main-page tick 0x4bb3ac drafted (build/.../h13-tick-pending.c), then ui_event_handler 0x46e154
+  (init: save request 4b9c20(a,b), main_create 4bcb94; 3 -> ReflashEventHandler 4bb0d8; 4 -> tick 4bb3ac;
+  5 -> destroy 4bcd30; log lines 593/604/606/617), common data handler 0x46d7f4 and the protobuf together.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

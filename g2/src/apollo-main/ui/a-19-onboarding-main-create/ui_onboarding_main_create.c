@@ -145,9 +145,26 @@ static const char s_welcome_lines[] = /* ROM 0x6d0df4 */
 #endif
 static const char s_hour_digits[] = "0 9";   /* ROM 0x4ab554 */
 static const char s_minute_digits[] = "5 3"; /* ROM 0x4ab558 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char s_temperature[] = "21\xe2\x84\x83"; /* 2.2.9.22 ROM 0x7b8ff8, U+2103 degree Celsius */
+static const char s_battery[] = "10";               /* 2.2.9.22 ROM 0x4bcb40 */
+static const char s_date_fmt[] = "%s 13";           /* 2.2.9.22 ROM 0x7b8ff0 */
+#define ONB_DATE_Y         1     /* 922 0x4bc6da */
+#define ONB_DATE_WEEKDAY   0     /* 922 0x4bc6f2 reads key [0] */
+#define ONB_BATTERY_X      0xa9  /* 922 0x4bc7f0 */
+#define ONB_BATTERY_Y      5
+#define ONB_BATTERY_LABEL_Y 250  /* 922 0x4bc852 */
+extern const g2_lv_image_dsc_t g2_img_dsc_922_794058; /* 31x10 battery 41..60 % */
+#else
 static const char s_temperature[] = "21*";   /* ROM 0x4ab6b8, '*' is the degree glyph */
 static const char s_battery[] = "10";        /* ROM 0x4ab6bc */
 static const char s_date_fmt[] = "%s 9/12";  /* ROM 0x78ed54 */
+#define ONB_DATE_Y         3
+#define ONB_DATE_WEEKDAY   3
+#define ONB_BATTERY_X      0xae
+#define ONB_BATTERY_Y      2
+#define ONB_BATTERY_LABEL_Y 237
+#endif
 
 #define ONB_TR(key) audio_uart_page_45fffe((key), audio_uart_page_460084(key))
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -288,9 +305,9 @@ void ui_onboarding_main_view_create_4ab08c(void *parent)
     audio_uart_page_43f506(g2_onboarding_main_obj_20074d2c, LV_SIZE_CONTENT);
     audio_uart_page_43f568(g2_onboarding_main_obj_20074d2c, LV_SIZE_CONTENT);
     audio_uart_page_43f0e0(g2_onboarding_main_obj_20074d2c, 0);
-    audio_uart_page_43f142(g2_onboarding_main_obj_20074d2c, 3);
+    audio_uart_page_43f142(g2_onboarding_main_obj_20074d2c, ONB_DATE_Y);
     audio_uart_buffer_zero(date, sizeof(date), 0u);
-    (void)audio_ble_format_to_buffer(date, s_date_fmt, ONB_TR(g2_onboarding_weekday_keys[3]));
+    (void)audio_ble_format_to_buffer(date, s_date_fmt, ONB_TR(g2_onboarding_weekday_keys[ONB_DATE_WEEKDAY]));
     audio_uart_page_49942e(g2_onboarding_main_obj_20074d2c, date);
     audio_uart_page_44143e(g2_onboarding_main_obj_20074d2c, (uint32_t)(uintptr_t)g2_translate_lang_pair_font, 0u);
 
@@ -305,16 +322,22 @@ void ui_onboarding_main_view_create_4ab08c(void *parent)
     audio_uart_page_43f6d6(g2_onboarding_main_obj_20074d1c, g2_onboarding_main_obj_20074d18,
                            ONB_ALIGN_OUT_RIGHT_MID, 8, 0);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922: 31x10 icon at its own size (no 24x24 resize). */
+    g2_onboarding_main_obj_20074d28 = audio_uart_page_498668(g2_onboarding_main_obj_20074d0c);
+    audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_img_dsc_922_794058);
+#else
     g2_onboarding_main_obj_20074d28 = onb_status_icon(g2_onboarding_main_obj_20074d0c, &g2_onboarding_battery_img_769e24);
-    audio_uart_page_43f0e0(g2_onboarding_main_obj_20074d28, 0xae);
-    audio_uart_page_43f142(g2_onboarding_main_obj_20074d28, 2);
+#endif
+    audio_uart_page_43f0e0(g2_onboarding_main_obj_20074d28, ONB_BATTERY_X);
+    audio_uart_page_43f142(g2_onboarding_main_obj_20074d28, ONB_BATTERY_Y);
     audio_uart_page_43ded4(g2_onboarding_main_obj_20074d28, LV_OBJ_FLAG_ICON_10000);
     audio_uart_page_43dfa4(g2_onboarding_main_obj_20074d28, LV_OBJ_FLAG_SCROLLABLE);
 
     g2_onboarding_main_obj_20074d24 = onb_status_label(g2_onboarding_main_obj_20074d0c, s_battery,
                                                        g2_translate_lang_pair_font);
     audio_uart_page_43f6d6(g2_onboarding_main_obj_20074d24, g2_onboarding_main_obj_20074d28,
-                           ONB_ALIGN_OUT_BOTTOM_RIGHT, 0, 237);
+                           ONB_ALIGN_OUT_BOTTOM_RIGHT, 0, ONB_BATTERY_LABEL_Y);
 
     g2_onboarding_main_obj_20074d20 = onb_status_icon(g2_onboarding_main_obj_20074d0c, &g2_onboarding_status_img_76e7f8);
     audio_uart_page_43ded4(g2_onboarding_main_obj_20074d20, LV_OBJ_FLAG_ICON_10000);

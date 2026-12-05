@@ -21,6 +21,7 @@
  * 3 TOP_RIGHT, 15 OUT_BOTTOM_RIGHT, 17 OUT_LEFT_MID, 20 OUT_RIGHT_MID. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 /* lv_anim_t (LVGL 9.3 fork) as laid out on the stock 0x60-byte frame. */
 typedef struct {
@@ -1548,3 +1549,34 @@ void ui_onboarding_main_sub_004AAB4C(void)
     ui_onboarding_main_sub_004AAAA8();
     ui_onboarding_main_sub_004A95E8(g2_onboarding_root_obj);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22 H13: process 3 tile view (0x4bbe48, 922 form of 004AAAA8). It
+ * hides the translate page first and the side menu through
+ * onboarding_menu2_hide_51f3d8 instead of 0x20074d60/0x20074d68. ---- */
+extern void onboarding_translate_hide_51f8a2(void);
+extern void onboarding_menu2_hide_51f3d8(void);
+extern void onboarding_animation_stop_all_51e9a6(void);
+
+void onboarding_tileview_show_4bbe48(void)
+{
+    onboarding_translate_hide_51f8a2();
+    if (g2_onboarding_feature_page_open == 1)
+        ui_onboarding_main_sub_004A9E48();
+    if (g2_onboarding_main_obj_20074ce0 != NULL) {
+        audio_uart_lv_scroll_to_y_44ea04(g2_onboarding_main_obj_20074ce0, 0, 0u);
+        g2_onboarding_tile_index = 0;
+        ui_onboarding_main_sub_004A859E(0, 0u);
+    }
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074cec, ONB_LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074cfc, ONB_LV_OBJ_FLAG_HIDDEN);
+    onboarding_animation_stop_all_51e9a6();
+    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074d0c, ONB_LV_OBJ_FLAG_HIDDEN);
+    ONB_OPA(g2_onboarding_main_obj_20074d0c, 0xffu);
+    ui_onboarding_main_sub_004A859E(g2_onboarding_tile_index, 0u);
+    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074ce0, ONB_LV_OBJ_FLAG_HIDDEN);
+    ONB_OPA(g2_onboarding_main_obj_20074ce0, 0xffu);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074ce8, ONB_LV_OBJ_FLAG_HIDDEN);
+    onboarding_menu2_hide_51f3d8();
+}
+#endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
