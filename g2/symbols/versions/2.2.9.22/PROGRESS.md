@@ -1981,6 +1981,11 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Bar dw: 2723/2723, 19 unresolved ok; ident = 238 baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0; cur-sim bin == link bin.
 - Can't be tested in the sim: there is no GATT discovery against a peer in the sim, so all of these paths are hand-checked against the stock disassembly (v22922/d1/appdisc922.dis).
 
+### 21:33 — translate UI 922 map (plan only; nothing in the tree)
+- translate_ui.c has no 922 gate yet. The menu framework it depends on (M1..M8) is done and live. Disassembly is in v22922/d1/transui922.dis (0x6073f4..0x608d18, 34 functions).
+- Function starts: create_src_container 0x6073f4, create_dst_container 0x60759e, main_page_create 0x607738, ui_init 0x6077d8, ui_deinit 0x6078bc, main_page_input_event_handler 0x607910, translate_input_event_handler 0x60797c, (0x607a40, 0x607a90), lang_list_load 0x607ac6, (0x607c2c exit helper), menu_timeout_converge 0x607c46, (0x607cb2/0x607cba/0x607cd0/0x607ce8), menu_cb 0x607d24, ui_fsm_handler 0x607e8c, gif_complete 0x608140, display_main_page 0x6081a4, text_refresh_check 0x608228, text_update 0x6082c0, (0x608444, 0x6084a8), lang_applied 0x608530, lang_failed 0x6086d0, (0x60874c, 0x6087fe), mode_change_anim_done_cb 0x60881c, (0x608874), mode_change 0x6088ac, display_loading_page 0x608a0c, pause 0x608aec, resume 0x608ba8.
+- Order for the next stage: leaves and containers, then lang_list_load and menu_cb/timeout_converge (menu_set_custom/clear_custom), then the fsm_handler with lang_applied/failed and mode_change, then the translate.c page/exit paths (0x463388(5), 0x607c2c) and LangSwitchReq 0x5e6868. Commit it only as one wired unit with the bar. Conversate (0x5C71B0) and evenhub_menu (0x4F2B78) come after, then i18n.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
