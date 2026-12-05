@@ -161,6 +161,56 @@ int32_t evenhub_send_app_startup_4d9e88(uint32_t ext_app_id)
                                             (uint16_t)stream.bytes_written);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 evenhub_SendMenuItemClick_cmd 0x4eb6e4 (cmd 0x15, which 0x18, item id at +4; line 247) and
+ * evenhub_SendMenuSubItemSwitchReq_cmd 0x4eb7ce (cmd 0x16, which 0x19, parent id +4, sub id +8, value +12;
+ * line 272), both new; callers are the evenhub_menu callbacks (evenhub_ui_events.c). Stock 922 releases the
+ * data lock after the send (on both paths). PENDING (evenhub E2): the tx message / packet sizes (0x4088 /
+ * 0x433e) and the 2.2.9.22 descriptor (0x7a0178) with these submessages; until then the encode uses the
+ * older layout, and nothing calls these yet. */
+static int32_t evenhub_menu_tx_send(const char *fn, uint32_t line)
+{
+    g2_pb_ostream_t initial, stream;
+    audio_pb_ostream_from_buffer(&initial, g2_evenhub_tx_buffer_203362c4, EVENHUB_TX_BUFFER_SIZE);
+    (void)audio_uart_display_area_copy_439c04(&stream, &initial, sizeof stream);
+    if (audio_pb_encode(&stream, g2_evenhub_pb_msg_fields_77754c, &g2_evenhub_tx_msg_20340b48) == 0u) {
+        EH_DP_LOG(1u, fn, line, 0x04400000u, "evenhub protobuf encode failed: %s\n",
+                  stream.errmsg != NULL ? stream.errmsg : none_text);
+        evenhub_unlock_data_4d9ba6();
+        return -3;
+    }
+    const int32_t result = (int32_t)Thread_MsgPbNotifyByBle(1u, EVENHUB_APP_ID, g2_evenhub_tx_buffer_203362c4,
+                                                            (uint16_t)stream.bytes_written);
+    evenhub_unlock_data_4d9ba6();
+    return result;
+}
+
+static const char fn_menu_item_click[] = "evenhub_SendMenuItemClick_cmd";
+static const char fn_menu_sub_switch[] = "evenhub_SendMenuSubItemSwitchReq_cmd";
+
+int32_t evenhub_send_menu_item_click_4eb6e4(uint32_t id)
+{
+    g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
+    msg->cmd = 0x15u;
+    msg->seq = 0u;
+    msg->which = 0x18u;
+    evenhub_put_u32(0x04u, id);
+    return evenhub_menu_tx_send(fn_menu_item_click, 247u);
+}
+
+int32_t evenhub_send_menu_sub_switch_req_4eb7ce(uint32_t parent_id, uint32_t sub_id, uint32_t value)
+{
+    g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
+    msg->cmd = 0x16u;
+    msg->seq = 0u;
+    msg->which = 0x19u;
+    evenhub_put_u32(0x04u, parent_id);
+    evenhub_put_u32(0x08u, sub_id);
+    evenhub_put_u32(0x0cu, value);
+    return evenhub_menu_tx_send(fn_menu_sub_switch, 272u);
+}
+#endif
+
 /* evenhub_SendSystemExitEvent_cmd: device event, system submessage, event
  * type 7 with the exit value at +0x18. -3 on encode failure. */
 int32_t evenhub_send_system_exit_event_4da078(uint32_t value)

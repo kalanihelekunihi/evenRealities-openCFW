@@ -2281,6 +2281,21 @@ page_create/rebuild (apply), evenhub_ui_event_handler (fallback tick, exit), the
 response, timeout), evenhub_SendMenuStartup_cmd / 0x4eb7ce / private_event_cmd changes. Order: E1 leaf C (in the
 existing evenhub .c that owns the page, no new file), E2 parser + page sites, E3 event handler + responses, then the bar.
 
+### evenhub_menu E1: module in C, unwired (23:44 Mac clock, bar en)
+ui/a-14-evenhub-ui/evenhub_ui_events.c, 922-gated block: every function of 0x4f2b78..0x4f3a39 checked against the
+disassembly (all 26 log lines, levels and masks; validate codes -1..-8; RX item 0xe4 / applied item 0xdc layouts;
+node/child fields: name +4, children +8, count +12, cb +16, arg +20, options +24 (ROM 0x7b7558 = {"Switch failed",
+NULL}), option_count +28, position +29). RAM: req 0x20076868, tick 0x2007686c, count 0x20077366, registered
+0x20077367, cur item/sub 0x20077368/9, items 0x2036fb98 (0x898), nodes 0x20378a5c (0x140), children 0x203714c0
+(0x640). New senders in ui/a-25-evenhub-data-parser/evenhub_data_parser.c: evenhub_SendMenuItemClick_cmd 0x4eb6e4
+(cmd 0x15/which 0x18, line 247) and evenhub_SendMenuSubItemSwitchReq_cmd 0x4eb7ce (0x16/0x19, line 272), unlock
+after send as in 922.
+NOT wired, and the evenhub tx layer is still the 8.4 one: the 922 message/packet are 0x4088/0x433e (C 0x3758/0x38ec)
+with descriptor 0x7a0178, and 922 unlocks after the send in every encoder (fdiff of private_event 0x4ebd08: also
+line 0x17c -> 437). So E2 = evenhub pb layer for 922 (descriptor graph like conversate C1, sizes, unlock order,
+lines; this is the evenhub_data_parser item), then E3 = callers (parser validate 0x4ec742/0x4ecc14, page_create/
+rebuild apply, ui_event_handler 0x4f486a tick / 0x4f4996 exit, 0x4a40d6 switch response, 0x4a4138 timeout).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
@@ -2304,3 +2319,6 @@ Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line num
 8. L7074 common_exit_prompt_show 0x590A86 -> 0x5A3B30: should be 0x005A3BF0. 922 0x5a3b30 is a new fade-out helper
    (C: common_exit_fade_out_5a3b30); 0x5a3bf0 is the show (8.4 body + lines 100/104; C:
    audio_conversate_ui_message_send_58bfb2). Row is Strong, so not edited.
+9. L3924 evenhub_SendMenuStartup_cmd 0x4DE944 -> 0x4EB6E4: should be 0x004EB5F2. 922 0x4eb6e4 loads the function
+   string 'evenhub_SendMenuItemClick_cmd' (new; cmd 0x15, which 0x18, line 247); 0x4eb5f2 loads
+   'evenhub_SendMenuStartup_cmd' (line 216, was 0xd2). Row is Strong, so not edited.
