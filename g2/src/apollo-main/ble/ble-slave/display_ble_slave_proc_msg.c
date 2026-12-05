@@ -67,6 +67,11 @@ extern uint8_t audio_ble_enc_addr_200762f8[6];
 extern uint8_t audio_ble_enc_peer_200762f0[6];
 volatile uint8_t ble_slave_flag_20077316; /* 922 RAM, cleared on slave DM_CONN_OPEN_IND */
 volatile uint8_t ble_slave_flag_20077317; /* 922 RAM, cleared on slave DM_CONN_OPEN_IND */
+volatile uint8_t ble_slave_adv_tier_20077315; /* 922 RAM: 1 after the ADV moved to the slow tier */
+extern uint8_t audio_ble_subsystem_link_state_200719c8[]; /* 922 0x200736d8, +0x57 advState */
+extern uint8_t ble_att_agg_enabled(void);                                    /* 922 0x4c846e */
+extern void ble_att_agg_track(uint8_t,uint8_t,uint8_t,uint16_t,uint8_t);     /* 922 0x4c831e */
+extern void ble_att_agg_close(uint8_t,uint8_t,uint8_t,uint16_t);             /* 922 0x4c842e */
 extern int32_t APP_BleAdvSuppress(uint8_t reason, uint32_t max_ms);     /* 0x473fd8 */
 extern int32_t APP_BleAdvUnsuppress(uint8_t reason);                   /* 0x47408c */
 extern void ble_slave_post_evt_bd_474518(uint16_t param);               /* 0x474518 */
@@ -127,36 +132,82 @@ void audio_ble_adv_message_preprocess(void *raw) {
   if(DmConnRole(m[0])==1u)dmSlaveAdvStopOnDisconnect(raw);
   break;
  case 9u:case 10u:
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  /* 2.2.9.22 0x472146 */
+  if(DmConnRole(m[0])==1u) {
+   LOG(4u,474u,0x10000000u,"DM_ROLE_SLAVE ATTC_WRITE_RSP","[ble.Slave]DM_ROLE_SLAVE ATTC_WRITE_RSP");
+   if(m[2u]==9u && ble_att_agg_enabled()==0u) {
+    if(m[3u]==0u) ble_att_agg_close(1u,(uint8_t)half(m),m[2u],half(m+10u));
+    else ble_att_agg_track(1u,(uint8_t)half(m),m[2u],half(m+10u),m[3u]);
+   }
+  }
+#else
   if(DmConnRole(m[0])==1u)LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x171u, 0x170u),0x10000000u,
    "DM_ROLE_SLAVE ATTC_WRITE_RSP","[ble.Slave]DM_ROLE_SLAVE ATTC_WRITE_RSP");
+#endif
   break;
  case 0x15u:audio_ble_adv_init(raw);break;
  case 0x16u:
   if(DmConnRole(m[0])==1u) {
    put_half(audio_ble_slave_mode_context+0x22u,half(m+14u));
-   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x193u),0x0c400000u,"slave Negotiated MTU = %d",
+   LOG(3u,G2_FW_SINCE(2, 2, 9, 22, 595u, G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x193u)),0x0c400000u,"slave Negotiated MTU = %d",
        "[ble.Slave]slave Negotiated MTU = %d",half(audio_ble_slave_mode_context+0x22u));
   }
   break;
  case 0x21u:
   emit=3u;
-  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x191u, 0x183u),0x0c000000u,"DM_ADV_START_IND","[ble.Slave]DM_ADV_START_IND");
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+  LOG(3u,G2_FW_SINCE(2, 2, 9, 22, 533u, G2_FW_SINCE(2, 2, 7, 14, 0x191u, 0x183u)),0x0c000000u,"DM_ADV_START_IND","[ble.Slave]DM_ADV_START_IND");
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  /* 2.2.9.22 0x47230c */
+  if(m[3u]) {
+   LOG(2u,538u,0x08800000u,"[ADV] START failed status=0x%02x advState=%d",
+    "[ble.Slave][ADV] START failed status=0x%02x advState=%d",m[3u],audio_ble_subsystem_link_state_200719c8[0x57u]);
+   ble_diag_slave_event(1u,m[3u],3u,0u);
+  }
+  {
+   uint8_t slow=audio_ble_subsystem_link_state_200719c8[0x57u]!=0u?1u:0u;
+   if(ble_slave_adv_tier_20077315==0u && slow==1u)
+    LOG(3u,547u,0x0c000000u,"[ADV] tier fast->slow","[ble.Slave][ADV] tier fast->slow");
+   ble_slave_adv_tier_20077315=slow;
+  }
+  ble_slave_flag_20077316=0u;
+  if(ble_slave_flag_20077317) {
+   LOG(3u,553u,0x0c000000u,"[ADV] kick pending, stop after start complete",
+    "[ble.Slave][ADV] kick pending, stop after start complete");
+   AppAdvStop();
+  }
+#elif G2_FW_AT_LEAST(2, 2, 7, 14)
   if(m[3u])ble_diag_slave_event(1u,m[3u],3u,0u);
 #endif
   break;
  case 0x22u:
   emit=4u;
-  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x19au, 0x188u),0x0c000000u,"DM_ADV_STOP_IND","[ble.Slave]DM_ADV_STOP_IND");
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+  LOG(3u,G2_FW_SINCE(2, 2, 9, 22, 561u, G2_FW_SINCE(2, 2, 7, 14, 0x19au, 0x188u)),0x0c000000u,"DM_ADV_STOP_IND","[ble.Slave]DM_ADV_STOP_IND");
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  /* 2.2.9.22 0x472488 */
+  if(m[3u]) {
+   LOG(2u,566u,0x08c00000u,"[ADV] STOP failed status=0x%02x advState=%d blockRestart=%d",
+    "[ble.Slave][ADV] STOP failed status=0x%02x advState=%d blockRestart=%d",
+    m[3u],audio_ble_subsystem_link_state_200719c8[0x57u],audio_ble_slave_adv_stop_flag_20074f8d);
+   ble_diag_slave_event(2u,m[3u],1u,audio_ble_slave_adv_stop_flag_20074f8d?1u:0u);
+  }
+#elif G2_FW_AT_LEAST(2, 2, 7, 14)
   if(m[3u])ble_diag_slave_event(2u,m[3u],1u,audio_ble_slave_adv_stop_flag_20074f8d?1u:0u);
 #endif
   if(audio_ble_slave_adv_stop_flag_20074f8d) {
-   LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1a4u, 0x18bu),0x0c000000u,
+   LOG(3u,G2_FW_SINCE(2, 2, 9, 22, 575u, G2_FW_SINCE(2, 2, 7, 14, 0x1a4u, 0x18bu)),0x0c000000u,
     "[Ring Connection] DM_ADV_STOP_IND received, flag was set, will restart after delay",
     "[ble.Slave][Ring Connection] DM_ADV_STOP_IND received, flag was set, will restart after delay");
    audio_ble_slave_adv_stop_flag_20074f8d=0u;
   }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  if(ble_slave_flag_20077317) {
+   dm=audio_ble_dm_adv_state(0u);
+   if(dm==0u) ((void (*)(uint32_t))audio_ble_phone_advertising_restart)(0u);
+   else LOG(3u,587u,0x0c400000u,"[ADV] kick pending, framework advancing (dmState=%d), defer",
+    "[ble.Slave][ADV] kick pending, framework advancing (dmState=%d), defer",dm);
+  }
+#endif
   break;
  case 0x27u:
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -351,14 +402,28 @@ void audio_ble_adv_message_preprocess(void *raw) {
   break;
  case 0x47u:
   emit=0x15u;
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  /* 2.2.9.22 0x4721dc */
+  if(m[3u]) {
+   LOG(2u,512u,0x08800000u,"[ADV] SET_START failed status=0x%02x advState=%d",
+    "[ble.Slave][ADV] SET_START failed status=0x%02x advState=%d",m[3u],audio_ble_subsystem_link_state_200719c8[0x57u]);
+   ble_diag_slave_event(3u,m[3u],3u,0u);
+  }
+#elif G2_FW_AT_LEAST(2, 2, 7, 14)
   if(m[3u])ble_diag_slave_event(3u,m[3u],3u,0u);
 #endif
   break;
  case 0x48u:
   emit=0x16u;
-  LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x187u, 0x17eu),0x0c000000u,"DM_ADV_SET_STOP_IND","[ble.Slave]DM_ADV_SET_STOP_IND");
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
+  LOG(3u,G2_FW_SINCE(2, 2, 9, 22, 520u, G2_FW_SINCE(2, 2, 7, 14, 0x187u, 0x17eu)),0x0c000000u,"DM_ADV_SET_STOP_IND","[ble.Slave]DM_ADV_SET_STOP_IND");
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  /* 2.2.9.22 0x472252 */
+  if(m[3u]) {
+   LOG(2u,524u,0x08800000u,"[ADV] SET_STOP failed status=0x%02x advState=%d",
+    "[ble.Slave][ADV] SET_STOP failed status=0x%02x advState=%d",m[3u],audio_ble_subsystem_link_state_200719c8[0x57u]);
+   ble_diag_slave_event(2u,m[3u],1u,0u);
+  }
+#elif G2_FW_AT_LEAST(2, 2, 7, 14)
   if(m[3u])ble_diag_slave_event(2u,m[3u],1u,0u);
 #endif
   break;

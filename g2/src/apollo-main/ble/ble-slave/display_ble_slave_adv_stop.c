@@ -2,6 +2,7 @@
  * and appDiscCfgCback 0x533630. The three 16-byte discovery rows are
  * source-owned by the selected subsystem initializer. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 extern uint8_t *audio_ble_slave_subcontext; /* selected 0x20074334 cell */
 extern uint8_t audio_ble_subsystem_rows_200733fc[3u*16u];
@@ -43,8 +44,25 @@ __typeof__(audio_ble_gatt_update_child_body) audio_ble_gatt_update_child_533630
 
 extern uint8_t audio_ble_gatt_value_update_4b5a1e(const uint8_t *subcontext, const uint8_t *event); /* opencfw U5: now provided by the Cordio unit */
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t ble_att_agg_enabled(void);                                              /* 922 0x4c846e */
+extern void ble_att_agg_track(uint8_t,uint8_t,uint8_t,uint16_t,uint8_t);               /* 922 0x4c831e */
+extern void ble_att_agg_close(uint8_t,uint8_t,uint8_t,uint16_t);                       /* 922 0x4c842e */
+#endif
+
 void audio_ble_slave_adv_stop_body(const uint8_t *event)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x471f5e: ATT write-response aggregation before the GATT update. */
+    uint8_t idle=ble_att_agg_enabled()==0u?1u:0u;
+    uint8_t conn=(uint8_t)((uint16_t)event[0]|((uint16_t)event[1]<<8));
+    uint16_t handle=(uint16_t)event[10]|((uint16_t)event[11]<<8);
+    if (event[3u]!=0u) {
+        if (idle) ble_att_agg_track(1u,conn,event[2u],handle,event[3u]);
+    } else if (idle) {
+        ble_att_agg_close(1u,conn,event[2u],handle);
+    }
+#endif
     if (event[3u]==0u)
         (void)audio_ble_gatt_value_update_4b5a1e(audio_ble_slave_subcontext,event);
 }
