@@ -2960,8 +2960,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Fix (2.2.9.22 only): the 'do nothing' record (line 702) passed the plain string as its compact string; 922 uses
   '[evenhub.data_parser]do nothing' (ROM 0x787ba8). Added s_do_nothing_s.
 - Cited 0x4ece3e. Bar gk: ident 246 identical, DFU_SAME/HCI 924/adv 1 display 2 faults 0, cur-sim cmp ok, oldsims 3/3.
-- Gated-but-uncited left (1): menu_inject_event (922 body 0x464b9c..0x465444 plus helpers 0x464594, 0x4647ea,
-  0x464956, 0x4649d0; needs a function-by-function mapping).
+- Gated-but-uncited left (1): menu_inject_event. Correction to the 04:53 note: 922 does not split it. The body is one
+  function 0x464b9c..0x465eb0 (4884 B; tsv row 0x464e48/1532 is mid-function); 0x464594/0x4647ea/0x464956 are the
+  existing calculate_scroll_position_for_item / menu_scroll_anim_start / menu_focus_change_anim_start (moved), and
+  0x4649d0 is menu_scroll_to_opposite_end (already in C). All 37 log line numbers of the 922 body are in C
+  (d1/mie922body.dis, d1/nd-mie.txt); the instruction pass of the select arm (0x465530..0x465e50) is next.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
