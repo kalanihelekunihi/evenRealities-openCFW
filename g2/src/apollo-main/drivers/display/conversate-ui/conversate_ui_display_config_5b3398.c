@@ -14,6 +14,9 @@ extern void audio_conversate_ui_slot_fade_5b1072(uint32_t, uint32_t);
 extern void audio_conversate_ui_list_view_mode_set_5b0edc(uint32_t, uint32_t,
                                                              const char *);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void conversate_ui_menu_sync_switches_5c7524(void);
+#endif
 static const char display_config[] = "display config";
 
 static uint32_t word(const volatile uint8_t *ui, uint32_t offset) {
@@ -68,5 +71,8 @@ uint32_t audio_conversate_ui_route_5b3398(uint32_t state, uint32_t value) {
         show_reset(footer);
         audio_conversate_ui_slot_fade_5b1072(footer, 0u);
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    conversate_ui_menu_sync_switches_5c7524();   /* 0x5c9b74: menu switches follow the new config */
+#endif
     return 0u;
 }

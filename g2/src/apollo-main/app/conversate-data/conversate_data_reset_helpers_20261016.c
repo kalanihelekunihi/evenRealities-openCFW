@@ -36,7 +36,7 @@ void *audio_conversate_transcribe_get_5b4364(void) {
 
 void audio_conversate_reply_list_clear_5b43d4(void) {
     audio_uart_buffer_zero(audio_conversate_reply_status_200d6b84 + 4u,
-                           0xaa8u, 0u);
+                           G2_FW_SINCE(2, 2, 9, 22, 0xe28u, 0xaa8u), 0u); /* 922 list record 0xe28 */
 }
 
 void *audio_conversate_reply_list_get_5b43e8(void) {

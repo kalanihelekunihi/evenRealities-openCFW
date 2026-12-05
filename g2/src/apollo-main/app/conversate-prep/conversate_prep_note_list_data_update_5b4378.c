@@ -9,7 +9,9 @@ extern void *audio_queue_copy_bytes(void *, const void *, uint32_t);
 
 /* Four reply-status bytes precede the stock 2,728-byte list record. */
 __attribute__((used, section(".g2_conversate_reply_list_200d6b84")))
-uint8_t audio_conversate_reply_status_200d6b84[0xaac];
+/* 2.2.9.22 list record is 0xe28 bytes (menu config appended at +0xaa8). */
+#define CONV_PREP_LIST_SIZE G2_FW_SINCE(2, 2, 9, 22, 0xe28u, 0xaa8u)
+uint8_t audio_conversate_reply_status_200d6b84[4u + CONV_PREP_LIST_SIZE];
 
 static const char module[] = "conversate.data";
 static const char path[] =
@@ -28,5 +30,5 @@ void audio_conversate_prep_note_list_update_5b4378(const void *input) {
         return;
     }
     (void)audio_queue_copy_bytes(audio_conversate_reply_status_200d6b84 + 4u,
-                                 input, 2728u);
+                                 input, G2_FW_SINCE(2, 2, 9, 22, 0xe28u, 2728u));
 }

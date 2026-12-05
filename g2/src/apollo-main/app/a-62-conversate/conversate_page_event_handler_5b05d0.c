@@ -32,14 +32,33 @@ extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, c
 
 static const uint32_t conversate_report_exit[2] = { 1u, 1u }; /* ROM 0x78d1fc */
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t audio_conversate_ui_settings_extension_20071369[];
+#endif
 static void *conversate_root(void)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* The composed link does not keep the state byte next to the extension: ctx + 0x20 = ext + 0x1f. */
+    const uint8_t *p = audio_conversate_ui_settings_extension_20071369 + CONVERSATE_ROOT_OFFSET - 1u;
+    return (void *)(uintptr_t)((uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24));
+#endif
     return *(void *const *)(const void *)((const uint8_t *)&audio_conversate_ui_state_20071368 + CONVERSATE_ROOT_OFFSET);
 }
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern uint8_t menu_display_off_get_468c8a(void);
 extern void menu_display_restore_468c92(void);
+extern uint32_t audio_conversate_ui_app_id_200743a0;   /* conversate parent object, stock 0x2007662c */
+extern void lv_obj_invalidate(const void *obj);
+extern uint32_t audio_log_flags(void);
+extern void audio_log_extended(uint32_t, const char *, const char *, const char *, uint32_t, const char *, ...);
+extern void audio_log_simple(uint32_t, const char *, const char *, ...);
+#define FOREGROUND_0x111 0x111u
+static const char cv_module[] = "conversate";
+static const char cv_path[] = G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate.c";
+static const char cv_function[] = "conversate_page_event_handler";
+static const char cv_invalidate[] = "force invalidate conversate root after foreground hidden";
+static const char cv_invalidate_short[] = "[conversate]force invalidate conversate root after foreground hidden";
 #endif
 
 uint32_t conversate_page_event_handler_5b05d0(uint32_t unused0, uint32_t unused1, uint32_t event,
@@ -78,6 +97,11 @@ uint32_t conversate_page_event_handler_5b05d0(uint32_t unused0, uint32_t unused1
     case 0x42u:
         if (audio_conversate_ui_state_get_5b16d0() != CONVERSATE_STATE_6) {
             uint32_t foreground = param != NULL ? *param : FOREGROUND_NONE;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            /* 0x5c5a90: foreground 0x111 does not dim either. */
+            if (foreground == FOREGROUND_0x111)
+                break;
+#endif
             if (foreground != FOREGROUND_NONE && foreground != FOREGROUND_SELF && conversate_root() != NULL &&
                 audio_conversate_ui_state_20071368 == CONVERSATE_UI_STATE_MAIN)
                 audio_uart_display_audio_reset_441488(conversate_root(), 0x7fu, 0u);
@@ -87,13 +111,25 @@ uint32_t conversate_page_event_handler_5b05d0(uint32_t unused0, uint32_t unused1
         if (audio_conversate_ui_state_get_5b16d0() != CONVERSATE_STATE_6 && conversate_root() != NULL &&
             audio_conversate_ui_state_20071368 == CONVERSATE_UI_STATE_MAIN)
             audio_uart_display_audio_reset_441488(conversate_root(), 0xffu, 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x5c5ae0: redraw the whole conversate parent once the foreground app is gone. */
+        if (audio_conversate_ui_state_get_5b16d0() != CONVERSATE_STATE_6 && audio_conversate_ui_app_id_200743a0 != 0u) {
+            lv_obj_invalidate((const void *)(uintptr_t)audio_conversate_ui_app_id_200743a0);
+            if (audio_log_flags() & 2u)
+                audio_log_extended(3u, cv_module, cv_path, cv_function, 256u, cv_invalidate);
+            if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+                audio_log_simple(0x0c000000u, cv_invalidate_short, cv_invalidate_short);
+        }
+#endif
         break;
     case 0x4fu:
         if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
             uint32_t report[2] = { conversate_report_exit[0], conversate_report_exit[1] };
             audio_uart_ring_wear_persist_48eb32(CONVERSATE_REPORT_EXIT_KEY, 2u, report);
         }
-        audio_conversate_report_5b02e4(CONVERSATE_CTRL_PAGE_CLOSED, 0u);
+        /* 922 (0x5c5b7c): UI MENU_EXIT is event 21, value 2 = page closed (fade out, no text). */
+        audio_conversate_report_5b02e4(G2_FW_SINCE(2, 2, 9, 22, 21u, CONVERSATE_CTRL_PAGE_CLOSED),
+                                       G2_FW_SINCE(2, 2, 9, 22, 2u, 0u));
         break;
     default:
         break;

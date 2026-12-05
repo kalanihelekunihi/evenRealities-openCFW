@@ -2199,6 +2199,34 @@ The C1 RX descriptor graph is already 922-layout; the decode buffer audio_conver
 so it fits, but the changed-const consumers (prep_note_list_update, tag_data, transcribe_data, ...) still use 8.4
 offsets. Check field offsets of the 922 RX structs against those consumers before porting data_recv_handler.
 
+### Conversate C3d: RX offsets checked + wiring (23:25 Mac clock, bar ek/el; Mac clock runs slow)
+Offset check (922 RX structs vs the consumers prep_note_list 0x5ca... / tag_data / transcribe_data): no field moved;
+922 only appends. The one real mismatch was the reply-list record size: 922 copies 0xe28 bytes (8.4: 0xaa8). Fixed,
+gated: prep_note_list_data_update buffer 4+CONV_PREP_LIST_SIZE and copy G2_FW_SINCE(0xe28, 2728); reply_list_clear
+size G2_FW_SINCE(0xe28, 0xaa8). New 922 fields used: pkt+0xaa8 has-settings, +0xaaa/+0xaab switches, +0xe1e/+0xe20
+language key (len, 9 bytes max) -> ctx+6; app_open pkt+0x404/+0x406 key -> ctx+6.
+Wired (all G2_FW_SINCE / AT_LEAST 2.2.9.22, older objects byte-identical per ident):
+- conversate_data_handler_5b08a2 (Conversate_common_data_handler 0x5c58c2): ctrl 1..5 -> machine with 0x410, unknown
+  ctrl log 375; 3->8 (0xe28), 5->10, 6->11, 7->9, 0xa5->14 (3), 0xa7->13 (1), 255->12; unknown log 394.
+- page event handler 0x5c5a1c: 0x42 foreground 0x111, 0x43 force-invalidate root (log 256), 0x4f report 0x13/0.
+- prep_note_list 0x5ca...: lines 322/326/328/366, settings/key from the packet, end_session flag ctx[15] -> UI 20 when
+  the list is empty (log 362). app_open: lines 139/146/156/168, ctx[15]=0, key + from_open.
+- exit_finalize (conversate_ui_deinit 0x5c6aac): menu reset, state=0, ext 0xbb cleared separately (line 440).
+- screen call sites: main page -> publish_main_5c74f8; list_view_refresh -> sync_switches_5c7524; menu_page_create ->
+  publish_page_5c7502(replies[0xaa8]).
+- Conversate_ui_event_handler 0x5c5b8a (event_callback_5b06aa): lines 288/318/332; startup ->
+  menu_set_custom(NULL, 0, 11, start==1); exit -> menu_clear_custom(11) + menu reset first; context clear 16 (was 6).
+- Link-layout workaround (922 only): conversate_root and the auto duration label read via ext-1+N.
+Untestable in the sim (no phone/BLE conversate session): every conversate runtime path above, the C2 menu, the C3
+FSM/machine actions. Only boot/ident are proven.
+LINK LAYOUT BUG (pre-existing, all versions, for Kalani): the composed link puts audio_conversate_ui_state_20071368
+after the extension (0x200268b8, followed by locale data); stock has state+ext+tail contiguous (0xac). So any
+`&state + N` (N>=1) is wrong memory in 8.4/7.14/6.10 builds (page handler root +0x20, duration label +0x1c/+0x96, the
+old deinit 0xac clear clobbers locale). Proposed fix: in g2/src/apollo-main/link/g2-apollo-main.ld near line 92
+(INPUT_SECTION_FLAGS (SHF_WRITE) *(.g2_*)) place .g2_conversate_ui_state_20071368,
+.g2_conversate_ui_settings_extension_20071369, .g2_conversate_ui_deinit_tail_200713fd explicitly in that order.
+Not done: it changes the older versions' link output. 922 is worked around in C.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
@@ -2219,3 +2247,6 @@ Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line num
 7. L8522 main 0x5D43D2 "removed": 922 main is the new body at 0x55955e (delay 200, init table, ">>> SYSTEM BOOT START <<<"
    L4 253, startup_reason_printf 0x55916c, 259/260/261 logs, task_vote_init 0x47155e, kernel start). remap.tsv L271
    (review row, not Strong) pairs 8.4 main with 0x5cb848, which is conversate_tag_auto_pop_check (functions.tsv L7322).
+8. L7074 common_exit_prompt_show 0x590A86 -> 0x5A3B30: should be 0x005A3BF0. 922 0x5a3b30 is a new fade-out helper
+   (C: common_exit_fade_out_5a3b30); 0x5a3bf0 is the show (8.4 body + lines 100/104; C:
+   audio_conversate_ui_message_send_58bfb2). Row is Strong, so not edited.

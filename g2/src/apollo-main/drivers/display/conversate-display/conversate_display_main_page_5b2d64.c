@@ -45,6 +45,9 @@ extern void audio_uart_page_43f6ac(uint32_t, uint32_t);
 extern void audio_conversate_ui_main_list_layout_5b0d86(void);
 extern void audio_uart_page_58c238(uint32_t, uint32_t, uint32_t);
 extern uint32_t audio_log_flags(void);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void conversate_ui_menu_publish_main_5c74f8(void);
+#endif
 extern void audio_log_extended(uint32_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
@@ -168,5 +171,8 @@ uint32_t audio_conversate_ui_route_5b2d64(uint32_t ignored, uint32_t elapsed,
     if (ui[0x8cu] == 0u) audio_uart_page_43ded4(list, 1u);
     audio_conversate_ui_main_list_layout_5b0d86();
     audio_uart_page_58c238(root, 250u, 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    conversate_ui_menu_publish_main_5c74f8();   /* 0x5c976a: main-page menu (end session only) */
+#endif
     return 0u;
 }

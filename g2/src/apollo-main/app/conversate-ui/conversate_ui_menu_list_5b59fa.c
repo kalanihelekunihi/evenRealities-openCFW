@@ -31,6 +31,9 @@ extern uint32_t audio_conversate_ui_main_list_container_5b12ba(uint32_t);
 extern void audio_conversate_ui_slot_fade_5b1072(uint32_t, uint32_t);
 extern void audio_terminal_ui_scroll_to_view_44ea2e(uint32_t, uint32_t);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void conversate_ui_menu_publish_page_5c7502(uint8_t has_config);
+#endif
 static const char select_key[] = "ID_CONVERSATE_SELECT_PREP_NOTES";
 static const char skip_key[] = "ID_CONVERSATE_SKIP_N_START";
 
@@ -46,6 +49,10 @@ uint32_t audio_conversate_ui_route_5b59fa(uint32_t state, uint32_t value) {
     volatile uint8_t *const ui = (volatile uint8_t *)(uintptr_t)
         ((uintptr_t)audio_conversate_ui_settings_extension_20071369 - 1u);
     const uint8_t *const replies = audio_conversate_reply_list_get_5b43e8();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 0x5cd0a6: language/interface menu only when the list carried a menu config (+0xaa8). */
+    conversate_ui_menu_publish_page_5c7502(replies[0xaa8]);
+#endif
     if ((uint8_t)state == 0u) {
         const uint32_t root = audio_uart_page_43de82(audio_conversate_ui_app_id_200743a0);
         put_word(ui, 4u, root);

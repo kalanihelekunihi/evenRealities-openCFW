@@ -25,6 +25,38 @@ static void log_unknown(uint32_t line, const char *message,
         audio_log_simple(0x08400000u, short_message, short_message, value);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 (stock 0x5c5dac): control messages carry 0x410 bytes, prep-note list 0xe28; new 0xa7 language
+ * switch response (machine event 13, 1 byte) and 0xa5 interface switch response (event 14, 3 bytes); an
+ * unknown control subtype now only logs. */
+uint32_t audio_conversate_data_handler_5b08a2(void *message_ptr) {
+    const uint8_t *const message = (const uint8_t *)message_ptr;
+    const uint8_t *const payload = message + 4u;
+    switch (message[0]) {
+    case 1u:
+        switch (message[4]) {
+        case 1u: return audio_conversate_dispatch_5b4904(1u, payload, 0x410u);
+        case 2u: return audio_conversate_dispatch_5b4904(4u, payload, 0x410u);
+        case 3u: return audio_conversate_dispatch_5b4904(2u, payload, 0x410u);
+        case 4u: return audio_conversate_dispatch_5b4904(3u, payload, 0x410u);
+        case 5u: return audio_conversate_dispatch_5b4904(5u, payload, 0x410u);
+        default:
+            log_unknown(375u, unknown_ctrl, unknown_ctrl_short, message[4]);
+            return 1u;
+        }
+    case 3u: return audio_conversate_dispatch_5b4904(8u, payload, 0xe28u);
+    case 5u: return audio_conversate_dispatch_5b4904(10u, payload, 0x48cu);
+    case 6u: return audio_conversate_dispatch_5b4904(11u, payload, 0x408u);
+    case 7u: return audio_conversate_dispatch_5b4904(9u, payload, 0xfa8u);
+    case 0xa5u: return audio_conversate_dispatch_5b4904(14u, payload, 3u);
+    case 0xa7u: return audio_conversate_dispatch_5b4904(13u, payload, 1u);
+    case 255u: return audio_conversate_dispatch_5b4904(12u, payload, 1u);
+    default:
+        log_unknown(394u, unknown_command, unknown_command_short, message[0]);
+        return 1u;
+    }
+}
+#else
 uint32_t audio_conversate_data_handler_5b08a2(void *message_ptr) {
     const uint8_t *const message = (const uint8_t *)message_ptr;
     const uint8_t *const payload = message + 4u;
@@ -51,3 +83,4 @@ uint32_t audio_conversate_data_handler_5b08a2(void *message_ptr) {
         return 1u;
     }
 }
+#endif
