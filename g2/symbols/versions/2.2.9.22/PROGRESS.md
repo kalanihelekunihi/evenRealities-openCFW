@@ -2422,6 +2422,20 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
   (E3e), reflash switch response / timeout (E3c), senders (E1/E2). Untestable in the sim (needs the phone app): the menu
   flow itself; every site was checked against the disassembly.
 
+### 00:52 CST: item-10 row check + one non-Strong row fixed (functions.tsv); next spans scoped (bar ew)
+- Item-10 rows L2266, L3934, L3936, L3980, L3981 and L3984 are all Strong: not edited, listed below for Kalani.
+- Fixed (Inferred, verified against stock): L7008 navigation_data_handler 0x005A020C/1868 -> 0x0059F744/4478. 0x59f744
+  is the entry (stmdb, 11 logs with fn 'navigation_data_handler', called from registry cb 0x59dc06); its only epilogue
+  is 0x5a08be and pool data follows at 0x5a08c2; 0x5a020c is a block inside it (no callers). Similarity blanked
+  (it was measured against the wrong range).
+- 0x59F744 span = that 922 navigation_data_handler rewrite (C: ui/a-61-navigation-data/navigation_data_handler.c, no
+  922 gate yet). New in 922 per strings: switch transport method (bad msg_ctx tag), location list
+  (list_num/name_cnt/icon_cnt check), mini map single-fragment / first-fragment-index handling. Next unit.
+- 0x51EC16 span = new onboarding menu module (18 functions, LVGL + i18n 0x462a7c, no own strings); entry 0x51f180
+  called from new 0x4bcb44 ("failed to initialize onboarding menu", line 3338), which ui_onboarding_main_create
+  calls at 0x4bcd02. C goes in a-19 onboarding (no new .c). After navigation.
+- Then i18n (174-key table, see KNOWN GAP above) and changed-todo.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
@@ -2453,3 +2467,5 @@ Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line num
   (0x4a3eb0 is the new deferred-ack helper); L3936 common_image_create 0x004EDEFC -> 0x004EDCEA; L3980
   evenhub_container_find_node_by_id is not removed, it is at 0x004F3D8A (log "evenhub_container_find_node_by_id:
   manager_ctx is NULL..." line 158), so L3981 evenhub_page_event_handler -> 0x004F3D8A is wrong too.
+  Also (E3e) L3984 evenhub_ui_event_handler 0x004F4648 -> should be 0x004F4608 (stmdb at 0x4f4608; 0x4f4648 is inside
+  the DISPLAY_STARTUP branch). Strong, so not edited.

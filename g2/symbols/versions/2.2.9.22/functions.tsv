@@ -7005,7 +7005,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0058C7FC	298	0x0059F47C	308	changed-const	0.97	navigation_notify_compass_changed_cmd	g2-navigation-data-handler	Strong	consts 584->707,591->714
 0x0058C926	178	0x0059F5B0	178	moved		navigation_send_type_9_shared	g2-navigation-data-handler	Strong	callgraph 6 ok
 0x0058C9E0	120	0x0059F674	120	moved		navigation_send_type_1_shared	g2-navigation-data-handler	Strong	callgraph 6 ok
-0x0058CA94	4232	0x005A020C	1868	changed	0.542	navigation_data_handler	g2-navigation-data-handler	Inferred	
+0x0058CA94	4232	0x0059F744	4478	changed		navigation_data_handler	g2-navigation-data-handler	Inferred	start fixed: entry 0x59F744 (called from registry cb 0x59dc06, file/fn strings), epilogue 0x5A08BE; 0x5A020C was a block inside it
 0x0058DB28	254	0x005A0958	254	moved		navigation_icon_name_for_code	g2-navigation-data-handler	Strong	
 0x0058DCB4	60	0x005A0AE4	60	moved		navigation_record_second_field_lookup	g2-navigation-data-handler	Strong	callgraph 1 ok
 0x0058DCF0	60	0x005A0B20	60	moved		navigation_record_third_field_lookup	g2-navigation-data-handler	Strong	callgraph 1 ok
