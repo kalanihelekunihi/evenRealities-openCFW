@@ -3128,6 +3128,10 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Built ELF: all 20 line immediates present; slot_free called from the unrolled loops.
 - Bar ha: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 
+## 07:01 CST health citations (build-only ha2)
+- Comment-only citations for fully covered functions: health_data_save_single 0x513a58, health_data_save_mult 0x513c5e, health_data_convert_from_pb 0x513f0e, health_data_convert_highlight_from_pb 0x5145a8 (ndiff: line immediates only), PB_RxHealthMultHighlight 0x572e2c, Health_Page_Reflash 0x50e926 (ndiff: new prefix + lines + register swaps). Dashboard_ui_event_handler and health_ext_widget_page_create stay uncited (other 922 changes remain).
+- Build-only check: binary identical to the ha sim binary, ident set identical.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

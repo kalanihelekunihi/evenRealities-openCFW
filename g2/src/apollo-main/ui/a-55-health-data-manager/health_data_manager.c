@@ -273,7 +273,8 @@ int32_t health_data_reset_5598ae(void)
     return 0;
 }
 
-/* Returns 0 saved, 1 NULL input, 3 invalid type, else the converter's code. */
+/* Returns 0 saved, 1 NULL input, 3 invalid type, else the converter's code.
+ * 2.2.9.22 0x513a58: log lines only (+45). */
 uint8_t health_data_save_single_5598cc(const g2_health_pb_data_t *pb)
 {
     if (pb == NULL) {
@@ -308,6 +309,7 @@ uint8_t health_data_save_single_5598cc(const g2_health_pb_data_t *pb)
     return 0u;
 }
 
+/* 2.2.9.22 0x513c5e: log lines only (+45). */
 uint8_t health_data_save_mult_559ad2(const g2_health_pb_mult_data_t *pb)
 {
     if (pb == NULL) {
@@ -352,6 +354,7 @@ uint8_t health_data_save_mult_559ad2(const g2_health_pb_mult_data_t *pb)
     return 0u;
 }
 
+/* 2.2.9.22 0x513f0e: log line only (341). */
 uint8_t health_data_convert_from_pb_559d82(const g2_health_pb_data_t *pb, g2_health_metric_rec_t *rec)
 {
     if (pb == NULL || rec == NULL) {
@@ -550,6 +553,7 @@ uint8_t health_data_save_mult_highlight_559fb8(const g2_health_pb_mult_highlight
 #endif
 }
 
+/* 2.2.9.22 0x5145a8: log line only (567). */
 uint8_t health_data_convert_highlight_from_pb_55a230(const g2_health_pb_highlight_t *pb,
                                                      g2_health_highlight_rec_t *rec)
 {

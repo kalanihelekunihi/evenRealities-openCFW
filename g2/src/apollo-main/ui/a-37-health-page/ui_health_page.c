@@ -453,7 +453,7 @@ void health_scroll_container_anim_start_4fb568(void *obj, int32_t target_y, int3
 
 /* Rebuilds the tile; refreshes the expanded page now, or queues the refresh
  * while its scroll animation runs. Before 2.2.9.22 stock ignores the payload;
- * 2.2.9.22 first clears the highlight snapshot when data[0] == 2. */
+ * 2.2.9.22 0x50e926 first clears the highlight snapshot when data[0] == 2. */
 int32_t Health_Page_Reflash_4fb5e8(const uint8_t *data, uint32_t len)
 {
     uint8_t evt[5];

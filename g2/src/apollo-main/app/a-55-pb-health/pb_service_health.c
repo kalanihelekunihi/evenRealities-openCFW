@@ -283,6 +283,7 @@ uint32_t APP_PbTxEncodeHealthSingleHighlight(uint8_t magic, const g2_health_pb_h
     return msg_send(&stream, fn_tx_single_hl, 0x168u, 0x16bu);
 }
 
+/* 2.2.9.22 0x572e2c: both info logs also print the snapshot status. */
 uint32_t PB_RxHealthMultHighlight(uint8_t magic, const g2_health_pb_mult_highlight_t *highlights)
 {
     (void)magic;
