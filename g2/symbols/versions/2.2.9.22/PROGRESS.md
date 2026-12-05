@@ -3369,6 +3369,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Untestable: scan-report name clamp and storm-suppressed notes (the sim has no ring advertiser).
 - Tracker track-hw: changed 310 done / 155 todo / 83 noC; const 363/0/1; remap 40 done / 29 todo; added 111/213 covered, 129 spans uncovered (38,864 B).
 
+### 09:11 CST bar hx: even_ai_ui_reflash
+- a-30 ui_even_ai_page.c even_ai_ui_reflash (2.2.9.22 0x4f9e24): ASK now takes the state lock and reads the pending text first; NULL/empty text unlocks and logs "Even AI ASK: ignore empty text" (level 2, line 0x872, 0x08000000) and returns; streaming path unlocks before its log; direct path uses the text read up front. Lines 0x808/0x87c/0x889/0x8a5. Built function checked against stock call order.
+- Bar hx: build 2723/2723, 19 unresolved ok; ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0, bin cmp same; old sims 3/3.
+- Untestable: Even AI empty-ASK drop (needs phone Even AI session).
+- Tracker: see track-hx.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

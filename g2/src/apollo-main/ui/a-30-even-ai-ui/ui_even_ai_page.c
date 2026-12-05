@@ -181,6 +181,10 @@ static const char ask_stream_short[] =
 static const char ask_direct[] = "Even AI ASK: using direct display mode"; /* ROM 0x7507d4 */
 static const char ask_direct_short[] =
     "[even_ai.ui]Even AI ASK: using direct display mode"; /* ROM 0x72fd58 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char ask_empty[] = "Even AI ASK: ignore empty text";                   /* 2.2.9.22 ROM 0x78f7c8 */
+static const char ask_empty_short[] = "[even_ai.ui]Even AI ASK: ignore empty text"; /* 2.2.9.22 ROM 0x76c1dc */
+#endif
 static const char analyse_none[] = "Even AI analyse: no dialog to gray"; /* ROM 0x75c378 */
 static const char analyse_none_short[] =
     "[even_ai.ui]Even AI analyse: no dialog to gray"; /* ROM 0x73a7b4 */
@@ -509,6 +513,7 @@ static void error_answer(const char *key, const void *icon, uint8_t compact)
 
 /* Redraw the page for the current service mode. The page argument is unused
  * by the stock code. */
+/* 2.2.9.22 0x4f9e24: empty-ASK drop (line 0x872) and lines 0x808/0x87c/0x889/0x8a5. */
 void even_ai_ui_reflash(void *page)
 {
     (void)page;
@@ -518,7 +523,7 @@ void even_ai_ui_reflash(void *page)
     switch (SERVICE_MODE) {
     case EVEN_AI_MODE_WAKE:
         if (SERVICE_SUB == 1u)
-            EVEN_AI_LOG(3u, ui_reflash_fn, 0x806u, 0x0c000000u, wake_up, wake_up_short);
+            EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x808u, 0x806u), 0x0c000000u, wake_up, wake_up_short);
         else if (SERVICE_SUB != 2u)
             return;
         if (g2_even_ai_dialogs.count == 0u)
@@ -528,6 +533,35 @@ void even_ai_ui_reflash(void *page)
 
     case EVEN_AI_MODE_ASK:
         even_ai_hide_listening_text();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    {
+        /* 2.2.9.22 0x4f9ece: the pending text is read under the lock first; an empty ASK is dropped. */
+        audio_even_ai_state_lock_4e1fa6();
+        const char *text = audio_text_stream_pending_text_552ce8(audio_even_ai_text_stream_handle_20074c04);
+        if (text == NULL || text[0] == '\0') {
+            audio_even_ai_state_unlock_4e1fbe();
+            EVEN_AI_LOG(2u, ui_reflash_fn, 0x872u, 0x08000000u, ask_empty, ask_empty_short);
+            return;
+        }
+        if (SERVICE_DIRECT == 0u) {
+            audio_even_ai_state_unlock_4e1fbe();
+            EVEN_AI_LOG(3u, ui_reflash_fn, 0x87cu, 0x0c000000u, ask_stream, ask_stream_short);
+            if (even_ai_add_question(empty_text, 0u) != 0u)
+                (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_ASK);
+            g2_even_ai_current_streaming_node = g2_even_ai_dialogs.tail;
+            g2_even_ai_stream_flag = 1u;
+            even_ai_stream_init_from_service(1u);
+            even_ai_stream_on_auto_reflash();
+            return;
+        }
+        EVEN_AI_LOG(3u, ui_reflash_fn, 0x889u, 0x0c000000u, ask_direct, ask_direct_short);
+        if (even_ai_add_question(text, 0u) != 0u)
+            (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_ASK);
+        audio_even_ai_state_unlock_4e1fbe();
+        even_ai_layout_refresh();
+        return;
+    }
+#else
         if (SERVICE_DIRECT == 0u) {
             EVEN_AI_LOG(3u, ui_reflash_fn, 0x86eu, 0x0c000000u, ask_stream, ask_stream_short);
             if (even_ai_add_question(empty_text, 0u) != 0u)
@@ -547,6 +581,7 @@ void even_ai_ui_reflash(void *page)
         audio_even_ai_state_unlock_4e1fbe();
         even_ai_layout_refresh();
         return;
+#endif
 
     case EVEN_AI_MODE_ANALYSE:
         (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_ANALYSE);
@@ -554,7 +589,7 @@ void even_ai_ui_reflash(void *page)
             even_ai_gray_question((uint8_t)(g2_even_ai_dialogs.count - 1u));
             return;
         }
-        EVEN_AI_LOG(2u, ui_reflash_fn, 0x896u, 0x08000000u, analyse_none, analyse_none_short);
+        EVEN_AI_LOG(2u, ui_reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x8a5u, 0x896u), 0x08000000u, analyse_none, analyse_none_short);
         return;
 
     case EVEN_AI_MODE_REPLY:
