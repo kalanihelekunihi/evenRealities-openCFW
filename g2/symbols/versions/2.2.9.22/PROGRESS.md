@@ -1463,3 +1463,12 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - NOT yet wired: the wear hook callers (WearDetect_HandleStatusChange +0x56/+0xe2) and the update-complete path that
   clears in-flight / sets current / replays queued (case 41). Until both land 0xc0 is unreachable; do not tag before.
 - Bar (label cp): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:04 — R4b-3: 922 case 41 (DM_CONN_UPDATE_IND) CPARAM completion
+- proc_msg.c: 922 update log is line 1867 with latency + supTimeout ms (compact 0x0d400000); a failed update no longer
+  breaks early, the interval store/short-interval tick stay status==0 only, then ble_master_ring_cparam_update_done
+  (events.c, 0x4afcca..0x4afe66): track reached when intv<25, idle when intv>=72; 1907 confirmed (current=req, idle ->
+  FastBudgetRelease(1)) / 1912 not achieved (level 2, track -> FastBudgetRelease(1)); queued replay or miss retry via the
+  2 s 0x4b27ec timer when != current. Older versions unchanged (ident SAME).
+- Remaining CPARAM wiring: WearDetect_HandleStatusChange callers of 0x4b285c (+0x56, +0xe2).
+- Bar (label cq): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

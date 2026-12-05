@@ -707,4 +707,34 @@ void ble_master_ring_cparam_evt_c0(uint16_t param) {
         MASTER_LOG(3u, fn_master_proc_msg, 2519u, 0x0cc00000u, "[CPARAM] ring idle %d~%d/lat%d requested", 90, 105, 4);
     }
 }
+/* 922 _masterProcMsg case 41 tail (0x4afcca): complete an in-flight ring CPARAM request. Track is reached when
+ * interval < 25 (31.25 ms), idle when interval >= 72 (90 ms). Replays the queued request, or retries a missed one,
+ * through the 2 s retry timer. */
+extern void APP_BleFastBudgetRelease(uint8_t link);                    /* 922 0x47a49a */
+void ble_master_ring_cparam_update_done(uint8_t status, uint16_t interval) {
+    uint8_t req, next=0xffu, achieved=0u;
+    if(g2_ring_cparam_inflight==0xffu) return;
+    req=g2_ring_cparam_inflight;
+    g2_ring_cparam_inflight=0xffu;
+    if(status==0u) achieved = (req==0u) ? (interval<25u) : (interval>=72u);
+    if(achieved!=0u) {
+        g2_ring_cparam_current=req;
+        if(g2_ring_cparam_current==1u) APP_BleFastBudgetRelease(1u);
+        MASTER_LOG(3u, fn_master_proc_msg, 1907u, 0x0c400000u, "[CPARAM] ring %s confirmed", req==0u ? "track" : "idle");
+    } else {
+        MASTER_LOG(2u, fn_master_proc_msg, 1912u, 0x08c00000u, "[CPARAM] ring %s update not achieved (status=0x%02x intv=%d)",
+                   req==0u ? "track" : "idle", status, interval);
+        if(req==0u) APP_BleFastBudgetRelease(1u);
+    }
+    if(g2_ring_cparam_queued!=0xffu) {
+        next=g2_ring_cparam_queued;
+        g2_ring_cparam_queued=0xffu;
+    } else if(achieved==0u) {
+        next=req;
+    }
+    if(next!=0xffu && next!=g2_ring_cparam_current) {
+        (void)fw_event_loop_remove_delayed((void (*)(void))ble_ring_cparam_retry_4b27ec);
+        fw_event_loop_push_delayed((void (*)(void))ble_ring_cparam_retry_4b27ec,next,2000u);
+    }
+}
 #endif

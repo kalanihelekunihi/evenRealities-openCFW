@@ -179,6 +179,7 @@ extern void _ringStallArmOnBleTask(void);                                  /* 2.
 extern void _ringStallDisarm(void);                                        /* 2.2.9.22 0x4ade0e */
 extern void _ringStallOnRx(uint8_t status);                                /* 2.2.9.22 0x4ade8c */
 extern void _ringStallTick(void);                                          /* 2.2.9.22 0x4adf28 */
+extern void ble_master_ring_cparam_update_done(uint8_t status, uint16_t interval); /* 2.2.9.22 0x4afcca */
 extern void ble_master_ring_cparam_evt_c0(uint16_t param);                 /* 2.2.9.22 0x4b0f40 case */
 extern void ble_master_reconn_evt_c1(uint16_t param);                      /* 2.2.9.22 0x4b0d50 case */
 extern void ble_storm_note_failure_4adffc(uint8_t reason);                 /* 2.2.9.22 0x4adffc */
@@ -686,16 +687,31 @@ void _masterProcMsg(const g2_master_msg_t *msg)
     case DM_CONN_UPDATE_IND:
         if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
             break;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        {   /* 922 0x4afbb0: adds latency and supTimeout (ms) to the update log. */
+            const uint8_t *m = (const uint8_t *)(const void *)msg;
+            uint16_t lat = (uint16_t)(m[10] | (m[11] << 8)), sto = (uint16_t)(m[12] | (m[13] << 8));
+            MASTER_LOG(3u, fn_proc_msg, 1867u, 0x0d400000u,
+                       "ring conn update status=0x%02x connInterval=%d (%d ms) latency=%d supTimeout=%d ms",
+                       msg->update.status, msg->update.conn_interval,
+                       (int32_t)msg->update.conn_interval * 1250 / 1000, lat, (int32_t)sto * 10000 / 1000);
+        }
+#else
         MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 0x2e9u, 0x287u), 0x0cc00000u,
                    "ring conn update status=0x%02x connInterval=%d (%d ms)", msg->update.status,
                    msg->update.conn_interval, (uint32_t)msg->update.conn_interval * 1250u / 1000u);
+#endif
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         if (msg->update.status != 0u)
             ble_diag_link_event(2u, 2u, master_update_status_class(msg->update.status),
                                 msg->update.status, 0u);
 #endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (msg->update.status == 0u) { /* 922 falls through to the CPARAM completion below */
+#else
         if (msg->update.status != 0u)
             break;
+#endif
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         {
             const uint8_t *m = (const uint8_t *)(const void *)msg;
@@ -712,6 +728,10 @@ void _masterProcMsg(const g2_master_msg_t *msg)
             audio_uart_ring_wear_persist_48eb32(RING_CONN_EVENT_TICK_KEY, 1u, &elapsed);
             g2_ble_master_short_interval_tick = 0u;
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        }
+        ble_master_ring_cparam_update_done(msg->update.status, msg->update.conn_interval); /* 922 0x4afcca */
+#endif
         break;
 
     case DM_CONN_READ_RSSI_IND: {
