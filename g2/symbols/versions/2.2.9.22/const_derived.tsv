@@ -3,3 +3,5 @@ PB_TxEncodeUnpairInfo	733	753	length_line + 3u in pair_tx_encode (pb_service_pai
 PB_TxEncodeBleConnectParams	529	549	length_line + 3u in pair_tx_encode, length_line G2_FW_SINCE(2,2,9,22,0x222u,0x20eu)
 PB_TxEncodeDisconnectInfo	641	661	length_line + 3u in pair_tx_encode, length_line G2_FW_SINCE(2,2,9,22,0x292u,0x27eu)
 ui_display_thread_startup	1094	1149	lwrb-init log line inside a lower helper not modelled in service_prepare0.c (as for 2.2.8.4 1092->1094)
+menu_find_item_by_name	52	72	row stride is sizeof(g2_menu_page_item_t), G2_FW_SINCE(2,2,9,22,0x48,0x34) in menu_page_private.h
+menu_item_icon_create	52	72	row stride is sizeof(g2_menu_page_item_t), G2_FW_SINCE(2,2,9,22,0x48,0x34) in menu_page_private.h

@@ -131,7 +131,8 @@ static const char *menu_item_text(int32_t i)
     return g2_menu_display_items[i].text;
 }
 
-/* Row icon (child 0): the item image, or a 20x20 grey rounded default. */
+/* Row icon (child 0): the item image, or a 20x20 grey rounded default.
+ * 2.2.9.22 0x466868: same code with 0x48-byte rows (sizeof g2_menu_page_item_t). */
 void *menu_item_icon_create_462ea8(void *parent, int32_t index)
 {
     void *img = audio_uart_page_498668(parent);

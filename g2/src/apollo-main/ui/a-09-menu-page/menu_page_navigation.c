@@ -680,7 +680,8 @@ void menu_scroll_to_opposite_end_4649d0(uint8_t to_last)
 }
 #endif
 
-/* Returns the row whose localized text equals the localized item_name, or -1. */
+/* Returns the row whose localized text equals the localized item_name, or -1.
+ * 2.2.9.22 0x46620c: 0x48-byte rows (sizeof g2_menu_page_item_t) and lines 0x748/0x74f/0x756. */
 int32_t menu_find_item_by_name_4628c4(const char *item_name)
 {
     if (item_name == NULL) {

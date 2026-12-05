@@ -9,6 +9,7 @@
  * BLE) closes the page from the master arm unless another page is in the foreground. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define EVENHUB_LOADING_APP_ID 0xffeu
 #define EVENHUB_LOADING_TIMEOUT_START 900
@@ -87,6 +88,10 @@ extern uint32_t audio_uart_service_mode(void);                                  
 extern int32_t audio_system_alert_close_464c36(uint32_t app, uint32_t payload, uint32_t len,
                                                uint32_t context); /* send app exit to UI */
 extern void system_close_page_factory_0046ae9c(uint32_t, uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void menu_set_custom_46319e(const void *nodes, uint8_t count, uint32_t owner_sid, uint8_t hide);
+extern void menu_clear_custom_463388(uint32_t owner_sid);
+#endif
 extern uint32_t audio_log_flags(void);                                                /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);       /* 0x43ce9e */
@@ -224,21 +229,22 @@ uint32_t evenhub_loading_page_event_handler_492cee(uint32_t unused0, uint32_t un
     }
 }
 
-/* UI registry handler (app 0xffe): 2 create, 3 refresh with phone status, 4 tick, 5 exit. */
+/* UI registry handler (app 0xffe): 2 create, 3 refresh with phone status, 4 tick, 5 exit.
+ * 2.2.9.22 0x4a08cc: startup registers an empty custom menu for 0xffe, exit clears it; lines moved. */
 uint32_t evenhub_loading_page_ui_event_handler_492fdc(uint32_t event, const uint8_t *data, uint32_t length,
                                                       void *parent)
 {
     char text[128];
 
-    EL_LOG(4u, ui_fn, 0x9bu, 0x10400000u, ui_event, ui_event_s, event);
+    EL_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0x9du, 0x9bu), 0x10400000u, ui_event, ui_event_s, event);
     switch (event) {
     case UI_EVENT_DISPLAY_STARTUP: {
-        EL_LOG(4u, ui_fn, 0x9eu, 0x10400000u, startup, startup_s, event);
+        EL_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x9eu), 0x10400000u, startup, startup_s, event);
         /* data: +0 unused, +1 ext_app_id (unaligned LE word), +5 NUL-terminated app name. */
         uint32_t ext_app_id = (uint32_t)data[1] | ((uint32_t)data[2] << 8) | ((uint32_t)data[3] << 16) |
                               ((uint32_t)data[4] << 24);
         const char *name = (const char *)data + 5;
-        EL_LOG(3u, ui_fn, 0xa3u, 0x0c800000u, ext_app, ext_app_s, ext_app_id, name);
+        EL_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0xa5u, 0xa3u), 0x0c800000u, ext_app, ext_app_s, ext_app_id, name);
         g2_evenhub_loading_label = NULL;
         g2_evenhub_loading_startup_widget_id = 0u;
         g2_evenhub_loading_dimmed = 0u;
@@ -283,30 +289,33 @@ uint32_t evenhub_loading_page_ui_event_handler_492fdc(uint32_t event, const uint
                                          audio_uart_page_45fffe(key_start_plugins,
                                                                 audio_uart_page_460084(key_start_plugins)),
                                          name);
-            EL_LOG(4u, ui_fn, 0xceu, 0x10400000u, loading_text, loading_text_s, text);
+            EL_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0xd0u, 0xceu), 0x10400000u, loading_text, loading_text_s, text);
             audio_uart_page_49942e(g2_evenhub_loading_label, text);
             g2_evenhub_loading_startup_widget_id = ext_app_id;
             (void)evenhub_send_app_startup_4d9e88(ext_app_id);
             g2_evenhub_loading_timeout_cnt = EVENHUB_LOADING_TIMEOUT_START;
         }
-        EL_LOG(3u, ui_fn, 0xd5u, 0x0c400000u, widget, widget_s, g2_evenhub_loading_startup_widget_id);
+        EL_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0xd7u, 0xd5u), 0x0c400000u, widget, widget_s, g2_evenhub_loading_startup_widget_id);
         ((void **)(void *)&audio_uart_registry_context_20000b1c)[1] = g2_evenhub_loading_root_obj;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        menu_set_custom_46319e(NULL, 0u, EVENHUB_LOADING_APP_ID, 0u); /* 2.2.9.22 0x4a0c2c */
+#endif
         return 0u;
     }
     case UI_EVENT_DISPLAY_REFLASH:
         if (length == 0u) {
-            EL_LOG(2u, ui_fn, 0xdbu, 0x08000000u, reflash_empty, reflash_empty_s);
+            EL_LOG(2u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0xe0u, 0xdbu), 0x08000000u, reflash_empty, reflash_empty_s);
             return 0u;
         }
         if (data[0] == REFLASH_ID_ERROR) {
             uint8_t error_code = data[1];
             const char *error_string = (const char *)data + 2;
-            EL_LOG(3u, ui_fn, 0xe2u, 0x0c800000u, reflash_error, reflash_error_s, error_code, error_string);
+            EL_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0xe7u, 0xe2u), 0x0c800000u, reflash_error, reflash_error_s, error_code, error_string);
             audio_uart_page_49942e(g2_evenhub_loading_label, error_string);
             audio_uart_page_43f66c(g2_evenhub_loading_root_obj);
             g2_evenhub_loading_timeout_cnt = EVENHUB_LOADING_TIMEOUT_SHORT;
         } else {
-            EL_LOG(2u, ui_fn, 0xe7u, 0x08400000u, reflash_unknown, reflash_unknown_s, data[0]);
+            EL_LOG(2u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0xecu, 0xe7u), 0x08400000u, reflash_unknown, reflash_unknown_s, data[0]);
         }
         return 0u;
     case UI_EVENT_TICK:
@@ -314,7 +323,7 @@ uint32_t evenhub_loading_page_ui_event_handler_492fdc(uint32_t event, const uint
         if (g2_evenhub_loading_foreground == 0u) {
             g2_evenhub_loading_timeout_cnt--;
             if (g2_evenhub_loading_timeout_cnt < 1) {
-                EL_LOG(3u, ui_fn, 0xf0u, 0x0c000000u, timeout, timeout_s);
+                EL_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0xf5u, 0xf0u), 0x0c000000u, timeout, timeout_s);
                 if (audio_uart_device_role_get() == DEVICE_ROLE_MASTER)
                     (void)audio_system_alert_close_464c36(EVENHUB_LOADING_APP_ID, 0u, 0u, 0u);
             }
@@ -326,9 +335,12 @@ uint32_t evenhub_loading_page_ui_event_handler_492fdc(uint32_t event, const uint
         g2_evenhub_loading_foreground = 0u;
         g2_evenhub_loading_timeout_cnt = 0;
         g2_evenhub_loading_startup_widget_id = 0u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        menu_clear_custom_463388(EVENHUB_LOADING_APP_ID); /* 2.2.9.22 0x4a0db4 */
+#endif
         return 0u;
     default:
-        EL_LOG(2u, ui_fn, 0x101u, 0x08400000u, ui_unknown, ui_unknown_s, event);
+        EL_LOG(2u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0x109u, 0x101u), 0x08400000u, ui_unknown, ui_unknown_s, event);
         return 0u;
     }
 }

@@ -3191,6 +3191,19 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
 - Next: dashboard_ext_apply_layout_pb_to_runtime is not const-only (1134 -> 1352 B); dashboard_ext_load_layout_pb_file (908 -> 916 B, lines +36) C still to locate.
 
+## Bar hl (07:56 CST): menu item size audit, evenhub loading menu
+- Menu row size 52 -> 72 B audit: no live mismatch. g2_menu_page_item_t is G2_FW_SINCE(0x48, 0x34) in
+  menu_page_private.h and service_kvdb_module_configure.c; g2_menu_display_items / g2_menu_page_items are 0xb40 B
+  (40 rows) and g2_menu_builtin_apps carries the zero tail; G2_MENU_ITEM_MAX / G2_KVDB_MENU_ITEM_MAX are 40.
+  Only six 922 objects reference the arrays (storage_data, service_kvdb_module_configure, menu_page_data,
+  menu_page, menu_page_navigation, menu_page_ui), all sizeof-based. Objects: find_by_name steps by 0x48,
+  icon_create indexes by r*9*8. kv record items stay 44 B (0x6e8 = 8 + 40 x 44).
+  menu_set_custom 0x46319e / menu_clear_custom 0x463388 were already live (translate, conversate, evenhub_ui, navigation).
+- Cited: menu_find_item_by_name 2.2.9.22 0x46620c, menu_item_icon_create 2.2.9.22 0x466868; const_derived rows for 52->72.
+- evenhub_loading_page_ui_event_handler, 2.2.9.22 0x4a08cc: startup ends with menu_set_custom(NULL, 0, 0xffe, 0)
+  (0x4a0c2c), exit ends with menu_clear_custom(0xffe) (0x4a0db4); 10 lines moved (+2/+5/+8). Object verified.
+- Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
