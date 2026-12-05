@@ -13,6 +13,9 @@
  * lv_obj_set_style_pad_all (pad left, right, top, bottom). */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
+/* 2.2.9.22 translate_ui.c line numbers (log line moves, checked by ndiff against 0x60729a..0x608c12). */
+#define TUI_L(l922, lold) G2_FW_SINCE(2, 2, 9, 22, l922, lold)
 
 /* --- logging (0x43d0ce / 0x43d574 / 0x43ce9e) ------------------------- */
 extern uint32_t audio_log_flags(void);
@@ -266,7 +269,7 @@ void lv_obj_set_style_pad_all_59d380(void *obj, int32_t value, uint32_t selector
 void translate_ui_gif_animation_complete_callback_59d3b2(void)
 {
     (void)translate_request_display_59ec28(9u, 0u);
-    TUI_LOG(4u, 0x55u, 0x10000000u, fn_gif_cb, m_gif_cb, s_gif_cb);
+    TUI_LOG(4u, TUI_L(0x56u, 0x55u), 0x10000000u, fn_gif_cb, m_gif_cb, s_gif_cb);
 }
 
 void translate_ui_create_gif_lang_pair_container_59d400(void *parent)
@@ -291,7 +294,7 @@ void translate_ui_create_gif_lang_pair_container_59d400(void *parent)
     audio_uart_page_44140e(ctx->lang_label, audio_uart_page_44104c(0xffffffu), 0u);
     audio_uart_page_44143e(ctx->lang_label, g2_translate_lang_pair_font, 0u);
     (void)audio_uart_page_49942e(ctx->lang_label, g2_translate_lang_pair_text);
-    TUI_LOG(4u, 0x73u, 0x10000000u, fn_pair, m_pair, s_pair);
+    TUI_LOG(4u, TUI_L(0x74u, 0x73u), 0x10000000u, fn_pair, m_pair, s_pair);
 }
 
 /* Source (original speech) text, aligned 12 px above the destination box and
@@ -321,14 +324,14 @@ void translate_ui_create_src_container_59d50c(void *parent)
                            (const void *)(uintptr_t)audio_uart_ring_primary_head_cell, 0u);
     height = font_line_height();
     audio_uart_page_44144c(ctx->src_label, 28 - height, 0u);
-    TUI_LOG(4u, 0x90u, 0x10800000u, fn_src, m_font, s_font, height, 28 - height);
+    TUI_LOG(4u, TUI_L(0x91u, 0x90u), 0x10800000u, fn_src, m_font, s_font, height, 28 - height);
     audio_uart_page_44129e(ctx->src_label, 0u, 0u);
     lv_obj_set_style_border_width(ctx->src_label, 0, 0u);
     (void)audio_uart_page_layout_499678(ctx->src_label, 0u);
     audio_uart_page_44145a(ctx->src_label, 1u, 0u);
     (void)audio_uart_page_49942e(ctx->src_label, blank_text);
     audio_uart_display_audio_reset_441488(ctx->src_container, 0u, 0u);
-    TUI_LOG(4u, 0x98u, 0x10000000u, fn_src, m_src, s_src);
+    TUI_LOG(4u, TUI_L(0x99u, 0x98u), 0x10000000u, fn_src, m_src, s_src);
 }
 
 void translate_ui_create_dst_container_59d6b6(void *parent)
@@ -356,13 +359,13 @@ void translate_ui_create_dst_container_59d6b6(void *parent)
                            (const void *)(uintptr_t)audio_uart_ring_primary_head_cell, 0u);
     height = font_line_height();
     audio_uart_page_44144c(ctx->dst_label, 28 - height, 0u);
-    TUI_LOG(4u, 0xb7u, 0x10800000u, fn_dst, m_font, s_font, height, 28 - height);
+    TUI_LOG(4u, TUI_L(0xb8u, 0xb7u), 0x10800000u, fn_dst, m_font, s_font, height, 28 - height);
     audio_uart_page_44129e(ctx->dst_label, 0u, 0u);
     lv_obj_set_style_border_width(ctx->dst_label, 0, 0u);
     (void)audio_uart_page_layout_499678(ctx->dst_label, 0u);
     audio_uart_page_44145a(ctx->dst_label, 1u, 0u);
     (void)audio_uart_page_49942e(ctx->dst_label, blank_text);
-    TUI_LOG(4u, 0xbeu, 0x10000000u, fn_dst, m_dst, s_dst);
+    TUI_LOG(4u, TUI_L(0xbfu, 0xbeu), 0x10000000u, fn_dst, m_dst, s_dst);
 }
 
 void translate_ui_main_page_create_59d850(void *parent)
@@ -377,7 +380,7 @@ void translate_ui_main_page_create_59d850(void *parent)
     lv_obj_set_style_radius(ctx->main_page, 0, 0u);
     lv_obj_set_style_pad_all_59d380(ctx->main_page, 0, 0u);
     audio_uart_page_43dfa4(ctx->main_page, 0x70u);
-    TUI_LOG(4u, 0xceu, 0x10000000u, fn_main, m_main, s_main);
+    TUI_LOG(4u, TUI_L(0xcfu, 0xceu), 0x10000000u, fn_main, m_main, s_main);
 }
 
 void translate_ui_init_59d8f0(void *parent)
@@ -396,12 +399,12 @@ void translate_ui_init_59d8f0(void *parent)
     audio_uart_page_4413be(g2_translate_root_page, 0, 0u);
     lv_obj_set_style_radius(g2_translate_root_page, 0, 0u);
     lv_obj_set_style_pad_all_59d380(g2_translate_root_page, 0, 0u);
-    TUI_LOG(3u, 0xe9u, 0x0c000000u, fn_init, m_init, s_init);
+    TUI_LOG(3u, TUI_L(0xeau, 0xe9u), 0x0c000000u, fn_init, m_init, s_init);
 }
 
 void translate_ui_deinit_59d9d4(void)
 {
-    TUI_LOG(3u, 0xeeu, 0x0c000000u, fn_deinit, m_deinit, s_deinit);
+    TUI_LOG(3u, TUI_L(0xefu, 0xeeu), 0x0c000000u, fn_deinit, m_deinit, s_deinit);
     (void)aeabi_memset_43c0e4(&g2_translate_ui_ctx, sizeof(g2_translate_ui_ctx), 0);
 }
 
@@ -413,7 +416,7 @@ void translate_ui_main_page_input_event_handler_59da28(uint32_t code, uint32_t a
 
     (void)arg;
     if (ctx->main_page == NULL) {
-        TUI_LOG(1u, 0xfbu, 0x04000000u, fn_page_input, m_no_page, s_no_page);
+        TUI_LOG(1u, TUI_L(0xfcu, 0xfbu), 0x04000000u, fn_page_input, m_no_page, s_no_page);
     } else if (code == 0x48u) {
         system_close_page_factory_0046ae9c(1u, TRANSLATE_APP_ID);
     } else if (code == 10u) {
@@ -426,10 +429,10 @@ void translate_input_event_handler_59da94(uint32_t code, uint32_t arg)
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
 
     if (display_driver_uled_mode_45a568() != 1u) {
-        TUI_LOG(4u, 0x109u, 0x10000000u, fn_input, m_not_master, s_not_master);
+        TUI_LOG(4u, TUI_L(0x10au, 0x109u), 0x10000000u, fn_input, m_not_master, s_not_master);
         return;
     }
-    TUI_LOG(4u, 0x10du, 0x10800000u, fn_input, m_input, s_input,
+    TUI_LOG(4u, TUI_L(0x10eu, 0x10du), 0x10800000u, fn_input, m_input, s_input,
             (uint32_t)ctx->state, code);
     if (ctx->state == 1u)
         translate_ui_main_page_input_event_handler_59da28(code, arg);
@@ -490,30 +493,30 @@ void translate_ui_fsm_handler_59db9a(uint8_t event, uint32_t arg)
     const translate_ui_transition_t *entry;
 
     if (event >= TRANSLATE_UI_EVENT_NUM) {
-        TUI_LOG(1u, 0x173u, 0x04400000u, fn_fsm, m_bad_event, s_bad_event,
+        TUI_LOG(1u, TUI_L(0x226u, 0x173u), 0x04400000u, fn_fsm, m_bad_event, s_bad_event,
                 (uint32_t)event);
         return;
     }
-    TUI_LOG(3u, 0x177u, 0x0c800000u, fn_fsm, m_event, s_event, (uint32_t)event,
+    TUI_LOG(3u, TUI_L(0x22au, 0x177u), 0x0c800000u, fn_fsm, m_event, s_event, (uint32_t)event,
             translate_ui_event_to_string_59db80(event));
     if (ctx->state >= TRANSLATE_UI_STATE_NUM) {
-        TUI_LOG(1u, 0x17bu, 0x04400000u, fn_fsm, m_bad_state, s_bad_state,
+        TUI_LOG(1u, TUI_L(0x22eu, 0x17bu), 0x04400000u, fn_fsm, m_bad_state, s_bad_state,
                 (uint32_t)ctx->state);
         return;
     }
     entry = &translate_ui_fsm_table[ctx->state][event];
     if (entry->action == NULL) {
-        TUI_LOG(2u, 0x185u, 0x09000000u, fn_fsm, m_no_action, s_no_action,
+        TUI_LOG(2u, TUI_L(0x238u, 0x185u), 0x09000000u, fn_fsm, m_no_action, s_no_action,
                 (uint32_t)ctx->state, translate_ui_state_to_string_59db66(ctx->state),
                 (uint32_t)event, translate_ui_event_to_string_59db80(event));
         return;
     }
     if (entry->action(ctx->state, arg) != 0) {
-        TUI_LOG(1u, 0x195u, 0x04000000u, fn_fsm, m_failed, s_failed);
+        TUI_LOG(1u, TUI_L(0x248u, 0x195u), 0x04000000u, fn_fsm, m_failed, s_failed);
         return;
     }
     if (ctx->state != entry->next_state)
-        TUI_LOG(3u, 0x191u, 0x0d000000u, fn_fsm, m_transition, s_transition,
+        TUI_LOG(3u, TUI_L(0x244u, 0x191u), 0x0d000000u, fn_fsm, m_transition, s_transition,
                 (uint32_t)ctx->state, translate_ui_state_to_string_59db66(ctx->state),
                 (uint32_t)entry->next_state,
                 translate_ui_state_to_string_59db66(entry->next_state));
@@ -525,7 +528,7 @@ int32_t translate_ui_action_gif_complete_59de2a(uint8_t state, uint32_t arg)
     (void)state;
     (void)arg;
     if (g2_translate_ui_ctx.gif == NULL) {
-        TUI_LOG(2u, 0x1a5u, 0x08000000u, fn_gif_complete, m_gif_null, s_gif_null);
+        TUI_LOG(2u, TUI_L(0x258u, 0x1a5u), 0x08000000u, fn_gif_complete, m_gif_null, s_gif_null);
         return 0;
     }
     (void)audio_conversate_route_release_58c84e(g2_translate_ui_ctx.gif);
@@ -545,7 +548,7 @@ int32_t translate_ui_action_display_main_page_59de88(uint8_t state, uint32_t arg
     translate_ui_create_dst_container_59d6b6(ctx->main_page);
     translate_ui_create_src_container_59d50c(ctx->main_page);
     translate_ui_create_gif_lang_pair_container_59d400(ctx->main_page);
-    TUI_LOG(4u, 0x1c2u, 0x10000000u, fn_show_main, m_show_main, s_show_main);
+    TUI_LOG(4u, TUI_L(0x27cu, 0x1c2u), 0x10000000u, fn_show_main, m_show_main, s_show_main);
     return 0;
 }
 
@@ -559,7 +562,7 @@ void translate_ui_text_refresh_check_59df04(void)
         return;
     if (osKernelGetTickCount() - ctx->text_tick < 10001u)
         return;
-    TUI_LOG(2u, 0x1cfu, 0x08000000u, fn_refresh, m_refresh, s_refresh);
+    TUI_LOG(2u, TUI_L(0x289u, 0x1cfu), 0x08000000u, fn_refresh, m_refresh, s_refresh);
     (void)translate_request_display_59ec28(2u, 1u);
     ctx->text_tick = 0u;
 }
@@ -582,7 +585,7 @@ int32_t translate_ui_action_text_update_59dfa0(uint8_t state, uint32_t arg)
     src_text = translate_data_get_src_text_59ea10();
     dst_text = translate_data_get_dst_text_59ea14();
     if (ctx->src_label == NULL || ctx->dst_label == NULL) {
-        TUI_LOG(2u, 0x1e6u, 0x08000000u, fn_text, m_no_label, s_no_label);
+        TUI_LOG(2u, TUI_L(0x2a0u, 0x1e6u), 0x08000000u, fn_text, m_no_label, s_no_label);
         return -1;
     }
     (void)audio_uart_page_49942e(ctx->src_label, src_text);
@@ -595,11 +598,11 @@ int32_t translate_ui_action_text_update_59dfa0(uint8_t state, uint32_t arg)
     src_target_y = audio_uart_lv_obj_height_43fdda(ctx->src_label) - src_box_h;
     dst_box_h = audio_uart_lv_obj_height_43fdda(ctx->dst_container);
     dst_target_y = audio_uart_lv_obj_height_43fdda(ctx->dst_label) - dst_box_h;
-    TUI_LOG(4u, 0x1f8u, 0x10800000u, fn_text, m_target, s_target, src_target_y,
+    TUI_LOG(4u, TUI_L(0x2b2u, 0x1f8u), 0x10800000u, fn_text, m_target, s_target, src_target_y,
             dst_target_y);
     audio_uart_lv_scroll_to_y_44ea04(ctx->src_container, src_target_y, 0u);
     audio_uart_lv_scroll_to_y_44ea04(ctx->dst_container, dst_target_y, 0u);
-    TUI_LOG(4u, 0x1fdu, 0x10000000u, fn_text, m_text_done, s_text_done);
+    TUI_LOG(4u, TUI_L(0x2b7u, 0x1fdu), 0x10000000u, fn_text, m_text_done, s_text_done);
     return 0;
 }
 
@@ -651,7 +654,7 @@ void translate_ui_mode_change_animation_completed_cb_59e1ea(void *anim)
     (void)anim;
     g2_translate_ui_ctx.animating = 0u;
     translate_ui_notify_mode_switch_59e1d0();
-    TUI_LOG(4u, 0x233u, 0x10000000u, fn_mode_cb, m_mode_cb, s_mode_cb);
+    TUI_LOG(4u, TUI_L(0x35bu, 0x233u), 0x10000000u, fn_mode_cb, m_mode_cb, s_mode_cb);
 }
 
 /* Animation exec callback: keeps the source box aligned above the
@@ -672,7 +675,7 @@ int32_t translate_ui_action_mode_change_59e270(uint8_t state, uint32_t arg)
 
     (void)state;
     if (ctx->src_container == NULL || ctx->dst_container == NULL) {
-        TUI_LOG(2u, 0x244u, 0x08000000u, fn_mode, m_no_container, s_no_container);
+        TUI_LOG(2u, TUI_L(0x36cu, 0x244u), 0x08000000u, fn_mode, m_no_container, s_no_container);
         return -1;
     }
     ctx->animating = 1u;
@@ -713,12 +716,12 @@ int32_t translate_ui_action_display_loading_page_59e3c4(uint8_t state, uint32_t 
     (void)state;
     (void)arg;
     if (audio_ux_get_system_ble_status() == 0u) {
-        TUI_LOG(1u, 0x275u, 0x04000000u, fn_loading, m_ble_off, s_ble_off);
+        TUI_LOG(1u, TUI_L(0x39du, 0x275u), 0x04000000u, fn_loading, m_ble_off, s_ble_off);
         (void)audio_conversate_ui_message_send_58bfb2(
             g2_translate_root_page, translate_ui_text(id_ble_disconnect), TRANSLATE_APP_ID, 0u, 5000u);
         return -1;
     }
-    TUI_LOG(3u, 0x27eu, 0x0c000000u, fn_loading, m_notify, s_notify);
+    TUI_LOG(3u, TUI_L(0x3aau, 0x27eu), 0x0c000000u, fn_loading, m_notify, s_notify);
     (void)APP_PbTranslateTxEncodeNotify(notify);
     return 0;
 }
@@ -733,7 +736,7 @@ int32_t translate_ui_action_pause_59e498(uint8_t state, uint32_t arg)
     (void)state;
     (void)arg;
     if (ctx->gif == NULL) {
-        TUI_LOG(2u, 0x28au, 0x08000000u, fn_pause, m_pause_null, s_pause_null);
+        TUI_LOG(2u, TUI_L(0x3b6u, 0x28au), 0x08000000u, fn_pause, m_pause_null, s_pause_null);
         return 0;
     }
     audio_conversate_route_before_release_58c836(ctx->gif);
@@ -758,7 +761,7 @@ int32_t translate_ui_action_resume_59e55c(uint8_t state, uint32_t arg)
     (void)state;
     (void)arg;
     if (ctx->gif == NULL) {
-        TUI_LOG(2u, 0x2a7u, 0x08000000u, fn_resume, m_resume_null, s_resume_null);
+        TUI_LOG(2u, TUI_L(0x3d3u, 0x2a7u), 0x08000000u, fn_resume, m_resume_null, s_resume_null);
         return 0;
     }
     (void)audio_conversate_route_release_58c84e(ctx->gif);

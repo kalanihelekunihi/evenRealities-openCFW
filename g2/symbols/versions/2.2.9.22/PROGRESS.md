@@ -1986,6 +1986,15 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Function starts: create_src_container 0x6073f4, create_dst_container 0x60759e, main_page_create 0x607738, ui_init 0x6077d8, ui_deinit 0x6078bc, main_page_input_event_handler 0x607910, translate_input_event_handler 0x60797c, (0x607a40, 0x607a90), lang_list_load 0x607ac6, (0x607c2c exit helper), menu_timeout_converge 0x607c46, (0x607cb2/0x607cba/0x607cd0/0x607ce8), menu_cb 0x607d24, ui_fsm_handler 0x607e8c, gif_complete 0x608140, display_main_page 0x6081a4, text_refresh_check 0x608228, text_update 0x6082c0, (0x608444, 0x6084a8), lang_applied 0x608530, lang_failed 0x6086d0, (0x60874c, 0x6087fe), mode_change_anim_done_cb 0x60881c, (0x608874), mode_change 0x6088ac, display_loading_page 0x608a0c, pause 0x608aec, resume 0x608ba8.
 - Order for the next stage: leaves and containers, then lang_list_load and menu_cb/timeout_converge (menu_set_custom/clear_custom), then the fsm_handler with lang_applied/failed and mode_change, then the translate.c page/exit paths (0x463388(5), 0x607c2c) and LangSwitchReq 0x5e6868. Commit it only as one wired unit with the bar. Conversate (0x5C71B0) and evenhub_menu (0x4F2B78) come after, then i18n.
 
+### 21:38 — translate UI T1: log line moves (build dx)
+- translate_ui.c: all 30 TUI_LOG sites use TUI_L(922, old) = G2_FW_SINCE(2,2,9,22,...). ndiff of every 8.4 body against its 922 body (v22922/d1/tui_*.ndiff) shows only line changes for: gif_cb 0x56, pair 0x74, src 0x91/0x99, dst 0xb8/0xbf, main 0xcf, init 0xea, deinit 0xef, page input 0xfc, input 0x10a/0x10e, gif_complete 600, refresh 649, text 672/690/695, mode_cb 859, pause 950, resume 979. In functions that change further, only the lines moved here: fsm 550/554/558/568/580/584, display_main 636, mode 876, loading 925/938. The link shows 979 and the fsm lines.
+- No logic change. Still open (T2, one wired unit):
+  - FSM 12 events (table ROM 0x6e4e54: [1][8] -> 0x60874c exit_reminder 922 with arg 2/3/4; [1][10] lang_applied 0x608530; [1][11] lang_failed 0x6086d0);
+  - lang_list_load 0x607ac6 with helpers 0x607a40/0x607a90 (nodes 0x2006b304, labels 0x2006b804, keys 0x2007104c, count 0x200773fc, menu cfg 0x20004944, cur 0x20004d97, pending 0x20004d98, req 0x20076e54, timer 0x20076e58);
+  - menu_cb 0x607d24 with timer 0x607cb2..0x607ce8 and converge 0x607c46;
+  - menu publish 0x6084a8; display_main calls 0x607c2c first; loading calls menu_set_custom(0,0,5,0); mode_change 0x6088ac body; mode-switch notify 0x6087fe -> 0x5e6994.
+- Bar dx: 2723/2723, 19 unresolved ok; ident = 238 baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0; cur-sim bin == link bin.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
