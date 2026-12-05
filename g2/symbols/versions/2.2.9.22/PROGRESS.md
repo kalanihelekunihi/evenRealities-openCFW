@@ -1694,8 +1694,9 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
     next to self_recovery/crash_record noinit).
   - startup_reason_printf: lines 184/186/188/197/199/201/203/205/207, STAT 209 (922); BOD branch now sets the mark from
     the sign-extended status before the SWPOR reset (stock 0x55924e). board_init unchanged (same calls, 0x559114 vs 0x5d40c8).
-  - main 0x55955e: lines 253/259/260/261 (order and masks unchanged). Note functions.tsv pairs 8.4 main with 0x5cb848
-    (conversate_tag_auto_pop_check); the real 922 main is the new-body 0x55955e.
+  - main 0x55955e: lines 253/259/260/261 (order and masks unchanged). Correction: functions.tsv marks 8.4 main
+    (row L8522) "removed"; it is remap.tsv L271 that pairs it with 0x5cb848 (conversate_tag_auto_pop_check). The real
+    922 main is the new-body 0x55955e (see "Strong rows for Kalani" #7).
 - thread_manager.c: _thread_manager calls APP_BootReplayBanner after storage init (0x4df5a4); version log line 0x12e (922).
 - Bar: build dg 2723/2723, 19 unresolved ok; ident = 25-DIFF baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0.
 - Extra BOD sims (v22922/bodsim.sh, bodsim2.sh; renode/bod-*.log), cur and stock 922 side by side with entry hooks:
@@ -1831,6 +1832,47 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - With 0x27, 0x28 and 0xc2 in, the ENC grace path is wired end to end. Still no tag: the remaining 922 _bleSlaveProcMsg
   cases (0x39, 0xc6, 0xbc, 0xbd, 0xbe new; 0x15/0x16/0x21/0x22/0x37/0x47/0x48/0xad/0xb5..0xbb changes and line moves)
   and the 5/13/14 wrapper 0x471f5e are next.
+
+### 20:17 — E1c-3: 0x471f5e wrapper + 9/10, 0x16, 0x21, 0x22, 0x47, 0x48 (build dm, commit a4bdcc35d)
+- 0x471f5e is the 922 dmSlaveAdvStopOnDisconnect (case 5/13/14 when role 1): before the GATT update it feeds the ATT
+  aggregation: idle = ble_att_agg_enabled()==0; status!=0 -> ble_att_agg_track(1,conn,evt,m+10,status), else
+  ble_att_agg_close(1,conn,evt,m+10); then GattValueUpdate(*0x2007655c,msg) when status 0 (unchanged). In
+  display_ble_slave_adv_stop.c, 922-gated.
+- 9/10 (0x472146): L4 474, then for evt 9 with agg idle the same close/track. 0x16 MTU line 595.
+- 0x47 (0x4721dc) / 0x48 (0x472252): L2 512 / 524 "[ADV] SET_START|SET_STOP failed status advState" (mask 0x08800000,
+  advState = link_state +0x57), 0x48 log 520.
+- 0x21 (0x47230c): 533, L2 538 START failed; tier = advState!=0 with L3 547 "tier fast->slow" on 0->1 (new RAM
+  0x20077315); 0x20077316=0; kick pending (0x20077317) -> L3 553 + AppAdvStop.
+- 0x22 (0x472488): 561, L2 566 STOP failed (with blockRestart, mask 0x08c00000), ring 575; kick pending -> dm state 0
+  APP_BleSlaveAdvStartEvent(0) else L3 587 defer.
+
+### 20:27 — E1c-4: 0x37, 0x39, 0xc6, 0xb6, 0xb7, 0xbc, 0xbd, 0xbe, line moves, _bleAdvInit (build do)
+- 0x37 (0x472934): 674/677; dbHdl!=0 and peer addr (0x482d6c) -> copy to 0x200762f0, bonded (0x20077319)=1.
+- 0x39 new (0x472cd6) DM_CONN_READ_RSSI_IND: role 1: ok -> ble_diag_rssi_sample(1,rssi) + L4 774, else L2 776.
+- 0xc6 new (0x472d84): this is a 10 s RSSI poll while the phone link is up, not an ADV watchdog: conn && role 1 ->
+  DmConnReadRssi + re-post 0x473f82 in 10 s. (The a12 names ble_adv_watchdog_post_473f82 / EVEN_SLAVE_ADV_WATCHDOG_EVT
+  are misnomers; left as is.)
+- 0xb6 (0x472dc4): 798; new drops "phone connected" (L4 803) and "suppressed" (slots 1/5/4, L3 809); dm 0 path adds
+  tier=0, kick=0, APP_BleAdvUnsuppress(3) and the 1 s start confirm (0x4719d6); dm 1/3 kick handling (843/847/849);
+  lines 826/835/837/853.
+- 0xb7 (0x473216): 862/865, kick=0.
+- 0xbc new (0x4732c4) ADV kick: reason wear/box/key/internal; drops: phone connected 876, product mode, debounce
+  500 ms 884 (new RAM 0x20076560), not advertising 890; L3 894 kick->fast; 0x20077316=0, cancel 0xbd, gen 0x20077284++;
+  dm 1 -> kick=1, AppAdvStop, restart in 2 s; dm 3/5 -> kick=1; else restart now.
+- 0xbd new (0x473788) start confirm: generation check; dm 1 or connected -> clear retries; dm 3 -> re-arm 1 s; else up
+  to 3 retries (L1 997) then L1 1000 + persist 0x10705 {..,1,1,dm} and clear.
+- 0xbe new (0x473766): APP_BleAdvWatchdogCheck + WsfTimerStartMs(0x20075f34, 10 s). The timer (g2_ble_adv_wd_timer,
+  a12) gets its handler/event in the 922 APP_SlaveHanderInit, not ported yet, so 0xbe cannot fire in the sim yet.
+- 0x4719d6 new: ble_slave_adv_confirm_arm_4719d6 (gen 0x20077284++, post 0xbd in 1 s).
+- Line moves: 0xad 1027/1029, 0xb5 1013/1017, 0xb8 1045, 0xba 1052/1056.
+- _bleAdvInit (0x4719fa, display_ble_adv_init.c): test mode adds APP_BleAdvSuppress(2,0) (line 265); normal mode is
+  60 s fast with "%ds" message (271, mask 0x0c400000, arg 60); after DmAdvSetAddrType: tier=0, 0x20077316=0,
+  AppAdvStart(1), start confirm arm, Unsuppress(4), Unsuppress(5), AppSetBondable(1).
+- Not testable in the sim: 0xbe (timer never started), 0xbc (no poster until the gesture/box/wear callers land),
+  0x39/0xc6/0x37 bonded path and 0xbd retries (need a phone link / ADV failure).
+- Remaining before the tag: none of the _bleSlaveProcMsg cases. Next: peer ids 8/9 + 0xc7 switch/handoff, Ring Touch +
+  gesture + 0x4adc86 gatt_stall + 0x4ade00 hook, _bleRingReceiveData, AppDiscProcAttMsg, then translate/conversate/
+  evenhub/i18n.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.

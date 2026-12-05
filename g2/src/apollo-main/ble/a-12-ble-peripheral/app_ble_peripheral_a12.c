@@ -165,6 +165,9 @@ extern void fw_event_loop_push_delayed(void (*fn)(uint32_t), uint32_t param, uin
 #define EVEN_SLAVE_EVT_BD 0xbdu
 typedef struct { uint8_t active; uint8_t pad[3]; uint32_t deadline; } g2_ble_adv_suppress_t;
 g2_ble_adv_suppress_t g2_ble_adv_suppress[BLE_ADV_SUPPRESS_COUNT]; /* RAM 0x20075304 */
+/* ADV watchdog WSF timer (event 0xbe, re-armed for 10 s by _bleSlaveProcMsg). Its handler/event
+ * setup lives in the 922 APP_SlaveHanderInit, which is not ported yet, so nothing starts it today. */
+uint8_t g2_ble_adv_wd_timer[16] __attribute__((aligned(4)));       /* RAM 0x20075f34 wsfTimer_t */
 static const char *const g2_ble_adv_suppress_name[BLE_ADV_SUPPRESS_COUNT] = { /* ROM 0x79d940 */
     "phone_connected", "scan_window", "factory", "ring_link_window", "ble_not_ready", "ctrl_recovery"
 };
