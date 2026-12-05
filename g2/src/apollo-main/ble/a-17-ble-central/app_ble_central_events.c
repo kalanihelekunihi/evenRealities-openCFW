@@ -764,8 +764,8 @@ void ble_ring_touch_reset_4ad61c(void) {
     g2_ring_touch_state[4]=0u;
 }
 
-/* Ring switch handoff record (writers are the unported switch/handoff unit): pending 0x20077304,
- * txId 0x2007727a, ring id 0x200762e8. */
+/* Ring switch handoff record, written by the old owner in APP_MasterOnDominantHandChangedEx
+ * (ble_master_hand_changed_4a2948.c): pending 0x20077304, txId 0x2007727a, ring id 0x200762e8. */
 extern void vPortEnterCritical(void);                                  /* 922 0x443ce0 */
 extern void vPortExitCritical(void);                                   /* 922 0x443cf8 */
 volatile uint8_t g2_switch_pending;                                    /* RAM 0x20077304 */

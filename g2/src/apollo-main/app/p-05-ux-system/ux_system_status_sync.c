@@ -31,6 +31,7 @@ enum {
     SYSTEM_BLE_STATUS_RING_REPLY_ID = 6u,
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     SYSTEM_RING_CONN_RESULT_RELAY_ID = 7u, /* 2.2.9.22: 12-byte ring result record at +6, len >= 18 */
+    SYSTEM_RING_SWITCH_DISC_RECEIPT_ID = 8u, /* 2.2.9.22: txId at +6, ring id at +8, len >= 14 */
     SYSTEM_RING_UNPAIR_REQ_ID = 9u,        /* 2.2.9.22: ring id at +6, flag at +12, len >= 14 */
 #endif
 };
@@ -61,6 +62,7 @@ extern uint32_t audio_ble_peer_ring_status_47d8f0(void);  /* 0x47d8f0 UX_GetPeer
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern int32_t APP_RingConnResultOnRelay(const uint8_t *record); /* 2.2.9.22 0x47e176 */
 extern void APP_MasterOnPeerRingUnpairReq(const uint8_t *ring_id, uint8_t flag); /* 2.2.9.22 0x4b1c7c */
+extern void APP_MasterSwitchOnOldLegDisc(uint16_t tx_id, const uint8_t *ring_id); /* 2.2.9.22 0x4b3108 */
 #endif
 
 static const char module[] = "ux.setting"; /* ROM 0x78c908 */
@@ -317,6 +319,12 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
     case SYSTEM_RING_CONN_RESULT_RELAY_ID: /* 2.2.9.22 0x47ed06 */
         if (len >= 18u && msg->peer_role == audio_uart_device_role_get())
             (void)APP_RingConnResultOnRelay((const uint8_t *)msg + 6u);
+        break;
+    case SYSTEM_RING_SWITCH_DISC_RECEIPT_ID: /* 2.2.9.22 0x47ed1e */
+        if (len >= 14u && msg->peer_role == audio_uart_device_role_get()) {
+            const uint8_t *raw = (const uint8_t *)msg;
+            APP_MasterSwitchOnOldLegDisc((uint16_t)(raw[6] | ((uint16_t)raw[7] << 8)), raw + 8u);
+        }
         break;
     case SYSTEM_RING_UNPAIR_REQ_ID: /* 2.2.9.22 0x47ed3a: only the master arm acts on it */
         if (len >= 14u && msg->peer_role == audio_uart_device_role_get() && audio_uart_device_role_get() == 1u)

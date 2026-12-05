@@ -1878,10 +1878,36 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Every 922 _bleSlaveProcMsg case (dispatch 0x472088..0x473d00, tail 0x473d00 emit unchanged) and the 0x471f5e wrapper
   are ported (E1c-1..4). The ENC grace / ADV kick-confirm units are wired end to end except the 0xbe timer init and the
   0xbc posters, which belong to APP_SlaveHanderInit / gesture / box / wear stages.
-- Next (peer-id stage): APP_MasterCleanupRingUnpair 922 0x4b3780 (660 B vs 612 B; C display_ring_unpair_cleanup.c;
+- (Done 20:39/20:45, see below.) Peer-id stage: APP_MasterCleanupRingUnpair 922 0x4b3780 (660 B vs 612 B; C display_ring_unpair_cleanup.c;
   20 hunks in v22922/tp/central/APP_MasterCleanupRingUnpair.ndiff), _masterProcMsg 0xc7 (0x4b0c4c, mismatch log 2404),
   APP_MasterOnPeerRingUnpairReq 0x4b1c7c (UX id 9), APP_MasterSwitchOnOldLegDisc 0x4b3108 + _switchHandoffTimeoutEvt
   0x4b3020 (UX id 8), 0x20077301 writers, RPC senders in 0x47dfe4. Land them together so 0xc7 has its poster.
+
+### 20:34 — APP_SlaveHanderInit 922 (build dp, commit 84d962f86)
+- 0x473dc0: line 1126; after _bleAdvNameSet: APP_BleAdvSuppress(4 ble_not_ready, 0) (released by _bleAdvInit),
+  ADV watchdog timer 0x20075f34 handlerId=handler, event 0xbe, WsfTimerStartMs 10 s. Boot path; sim unchanged
+  (8 s run, the first 0xbe tick is at 10 s).
+
+### 20:39 — peer ring unpair: UX id 9 -> 0xc7 -> APP_MasterCleanupRingUnpair 922 (build dq, commit 1b267cbc8)
+- UX id 9 (0x47ed3a): len >= 14, addressed role, master arm -> APP_MasterOnPeerRingUnpairReq(msg+6, msg[12]!=0).
+- APP_MasterOnPeerRingUnpairReq 0x4b1c7c (events.c): 18-byte EVEN_MASTER 0xc7, status = flag, addr = msg+12, len 6;
+  alloc failure L1 2808.
+- _masterProcMsg 0xc7 (0x4b0c4c): master arm with ring MAC set; ring id vs stored MAC (record +12), mismatch L2 2404;
+  else cleanup(flag ? ring id : NULL).
+- APP_MasterCleanupRingUnpair 0x4b3780: lines 3673/3708/3713/3724; adds _reconnStop("unpair-cleanup") and scan stop
+  (ctx +0x58 -> +0x59=0, AppScanStop); the hand-record block is now the forget helper 0x4b3718 (which RPCs the master
+  from the other arm); NULL record -> L2 3702 "no ring addr..., skip bond clear"; cancel uses flag 0x100 (unpair).
+
+### 20:45 — ring switch handoff: APP_MasterOnDominantHandChangedEx 922 + UX id 8 (build dr)
+- 0x4b3284: generation 0x20077276++, handoff pending 0x20077302=0, cancel _switchHandoffTimeoutEvt; lines
+  3522/3527/3532/3571/3590/3610. Owner, not silent, peer still has the ring -> record {txId 0x20077278, delay
+  0x200003dc, silent 0x20077303, pending} and wait 2 s (L3 3566) instead of connecting. Non-owner cancel/silent
+  disconnect first records the old-leg handoff (0x20077304 / 0x2007727a / 0x200762e8, first change wins); cancel
+  uses flag 0x200 (switch close -> RPC_RingSwitchDiscReceiptToPeer, already in proc_msg).
+- 0x4b3020 take helper, _switchHandoffTimeoutEvt 0x4b3078 (L2 3480, connect with the stored delay),
+  APP_MasterSwitchOnOldLegDisc 0x4b3108 (target mismatch L2 3494, not taken L4 3498, else L3 3503 and connect now).
+- UX id 8 (0x47ed1e): len >= 14, addressed role -> APP_MasterSwitchOnOldLegDisc(u16 msg+6, msg+8).
+- Not testable in the sim (need two arms and a ring): ids 8/9, 0xc7, cleanup, handoff.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
