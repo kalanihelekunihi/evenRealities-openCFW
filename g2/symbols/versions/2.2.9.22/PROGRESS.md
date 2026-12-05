@@ -1613,3 +1613,14 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   WRITE_RSP/GATT-rx tracepoints in ble.comm (0x4c831e/0x4c842e/0x4c846e), APP_BleAdvWatchdogCheck 0x474180 ->
   0x4c9658, EM9305 DFU retry and BOD replay.
 - Bar (db): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:58 — D1d-1: ble.comm/app_ble log lines (build dc)
+- Unit map (d1/comm.out): 8.4 0x4bb476..0x4bc594 vs 922 0x4c7b30..0x4c97b4. New in 922: ATT aggregation diag block
+  0x4c7b30..0x4c8530 (entries 7b30/7b74/7ba0/7c5e/7ce2/7cf8/7d0a/7d54/7d7a "[ATT] agg", tracepoints 831e/8404/842e/
+  846e/8482). Then _bleCommProcMsg 0x4c8530 (0.90, diag callers), _bleCommHandler 0x4c90e4, bleCommHandlerInit
+  0x4c925c, bleStackRegister 0x4c92d0, _bleExactleStackInit 0x4c9390, appBleStart 0x4c952c (pool only),
+  PhoneTypeSet 0x4c957c (already gated), TimeoutCheck 0x4c95f8, HwErrorReset 0x4c9658, StatusSync 0x4c9714.
+- Gated per site by ndiff (8.4 vs 922): HwErrorReset 0x454->0x663, 0x458->0x667; TimeoutCheck 0x438->0x647;
+  RPC_SystemBleStatusSync 1118->1645; _bleExactleStackInit excess log 944->1471.
+- Next: _bleCommProcMsg 922 port, the handler/init/register trio, then the ATT aggregation block.
+- Bar (dc): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

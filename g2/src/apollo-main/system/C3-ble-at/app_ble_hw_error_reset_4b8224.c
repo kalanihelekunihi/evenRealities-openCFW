@@ -48,12 +48,12 @@ void app_ble_hw_error_reset_4b8224(void)
         msg->status = 0u;
         WsfMsgSend(audio_ble_comm_state[0x56u], msg);
         if ((audio_log_flags() & 2u) != 0u)
-            elog_output(3u, module_tag, source_file, function_name, G2_FW_SINCE(2, 2, 7, 14, 0x454u, 0x3aeu), sent_msg);
+            elog_output(3u, module_tag, source_file, function_name, G2_FW_SINCE(2, 2, 9, 22, 0x663u, G2_FW_SINCE(2, 2, 7, 14, 0x454u, 0x3aeu)), sent_msg);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x0c000000u, sent_short, sent_short);
     } else {
         if ((audio_log_flags() & 2u) != 0u)
-            elog_output(1u, module_tag, source_file, function_name, G2_FW_SINCE(2, 2, 7, 14, 0x458u, 0x3b2u), alloc_msg);
+            elog_output(1u, module_tag, source_file, function_name, G2_FW_SINCE(2, 2, 9, 22, 0x667u, G2_FW_SINCE(2, 2, 7, 14, 0x458u, 0x3b2u)), alloc_msg);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04000000u, alloc_short, alloc_short);
     }
