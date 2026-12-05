@@ -2037,6 +2037,20 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Can't be tested in the sim: the whole language-switch flow needs a phone ctrl message and menu input.
 - Still open in translate.c: the page handler's menu display-off checks (0x606d06 menu_display_off_get / 0x606df2 menu_display_restore, plus the 0x44/0x45 key swap at 0x606cf8). The same pattern exists in the evenhub, navigation and conversate handlers and in inputEventDataHandler, so port it as one cross-page unit.
 
+### 21:57 — track4 after T2 + what is left before the 2.2.9.22 tag
+- track4 -v on the dy tree (v22922/track-dy.out): changed-done 180, changed-todo 258, changed-noC 110; removed-handled 73, removed-todo 23, removed-noC 72; const-done 344, const-todo 19, const-noC 1; remap-done 28, remap-moved 16, remap-todo 34, remap-noC 33; added covered 57 of 213, uncovered 156 spans / 64088 B.
+  - Only removed-handled/noC moved (exit_reminder). The translate UI spans were already outside the uncovered list.
+- Left before the tag (largest first):
+  - added: evenhub_menu 0x4F2B78 (3996), conversate UI 0x5C71B0 (3388), evenhub_data_parser 0x4EC2E0 (2910), 0x51EC16 (2370), 0x59F744 (2294), 0x561C0C (1940), 0x5C0CEA (1626), plus about 150 smaller spans;
+  - changed-todo, top: navigation_ui_reflash_page_handler, loggerSetting_common_data_handler, evenhub_data_parser, APP_BleServerDiscCback, _SyncScheduleManagerThreadHandler, dashboard_async_update_data, evenhub_ui_* (reflash/page_create/rebuild), health_ext_widget_page_create, ui_Screen1_screen_init, ui_display_thread_handler;
+  - remap-todo 34 (top: _bleCommProcMsg, dmConnSmExecute, _bleConnParaConnectEvt, onboarding_animation_init, Translate_ui_event_handler, appDiscPrintDescInfo, health_data_save_mult);
+  - const-todo 19; removed-todo 23;
+  - changed-noC 110 / remap-noC 33 / removed-noC 72 need a "no C needed" triage;
+  - cross-page menu display-off unit (translate/evenhub/navigation/conversate/inputEventDataHandler);
+  - i18n;
+  - the Strong rows below (Kalani).
+- Not started this session: conversate, evenhub_menu, i18n.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
