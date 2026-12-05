@@ -6,7 +6,7 @@
 
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
 extern int32_t audio_cmsis_queue_put(void *, const void *, uint8_t, uint32_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
                                const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
@@ -41,9 +41,9 @@ int32_t audio_uart_display_flush_view_474066(uint32_t a, uint32_t b,
     uint32_t queue = audio_uart_display_manager_queue_cell;
     if (audio_cmsis_queue_put((void *)(uintptr_t)queue, message, 0u, 1000u) == 0)
         return 0;
-    if ((audio_log_level() & 2u) != 0u)
+    if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(2u, module, path, name, G2_FW_SINCE(2, 2, 7, 14, 0x170u, 0x161u), plain);
-    if ((audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u)
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08000000u, compact, compact);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     {

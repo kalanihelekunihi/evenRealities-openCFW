@@ -12,7 +12,7 @@ extern void *audio_uart_display_audio_find_45f840(void *, uint32_t);
 extern void audio_uart_display_audio_complete_45f73a(void *, void *);
 extern void *audio_uart_display_audio_handler_a_45f6a8(void *);
 extern void *audio_uart_display_audio_handler_b_45f66a(void *);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
     const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *,
@@ -29,9 +29,9 @@ static void gate_warn(uint32_t code) {
     static const char function[] = "page_manager_container_event_cb";
     static const char message[] = "enqueue page event failed, code=0x%X";
     static const char compact[] = "[page.mgr]enqueue page event failed, code=0x%X";
-    if ((audio_log_level() & 2u) != 0u)
+    if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(2u, module, path, function, 0x481u, message, code);
-    if ((audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u)
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08400000u, compact, compact, code);
 }
 static void callback_if_present(void *handler, void *page,

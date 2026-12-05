@@ -1705,3 +1705,24 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
     (424F4431 1 0 E7EA1E6A). Renode does not model the SWPOR reboot in either build, so the replay-after-BOD boot is covered
     only by the preseeded run.
 - Next: audio_log_level() stage (5:34 rules), then the rest of PROGRESS.md (encryption grace stage first).
+
+### 19:45 — L2: audio_log_level() -> audio_log_flags() at log gates, all versions (build dh)
+- Stock proof, per version, by exhaustive BL scan of each image (not sampled):
+  - 2.2.6.10 / 2.2.7.14 / 2.2.8.4: flags getter 0x43d0ce (ldrb [0x20004913]) 17663 / 17806 / 17806 callers; policy getter
+    0x43d0da (ldrb [0x20004914]) exactly 1 caller, 0x43cbc8 inside the short formatter 0x43cb84.
+  - 2.2.9.22: flags getter 0x43d74e 19260 callers; policy getter 0x43d75a exactly 1 caller, 0x43ccf6 in
+    compress_log_encode_record. (functions.tsv row 82 maps 0x43d0da to 0x43d74e; it is really 0x43d75a. Investigation
+    row, not edited here.)
+  - So the only real policy-byte site is format.c:42 (`audio_log_level()<category`, the formatter): KEPT.
+- Per-site check of the C (v22922/loglevel-sites.txt): 277 lines; 1 POLICY-KEEP (format.c:42), 1 comment
+  (display_ble_master_connect_state_children.c:12), 267 direct log gates (`&1u/&2u/&4u` next to audio_log_extended /
+  compressed output), 8 helper wrappers ext()/extended() and compact-gate helpers in display_ble_privacy_nvm_write.c,
+  display_ble_privacy_loader.c, display_tpl_rx_timeout_handler.c, display_tpl_timeout_callback.c, each used only to gate
+  audio_log_extended / compressed output. No site uses the policy value other than format.c:42.
+- Edit: 71 files, declaration renamed and 395 call occurrences renamed; each diff line checked to differ only by the rename.
+  Not version-gated (same bug in every version, as the 17:11 fix).
+- New ident baseline 238 DIFF (v22922/ident-base238.out): the old 25 plus exactly the 71 edited objects for 2.2.6.10,
+  2.2.7.14 and 2.2.8.4 (213; reference objects predate the fix). Verified set-equal by script, no other change.
+- Bar: dh 2723/2723, 19 unresolved ok, no new compile logs in edited files; DFU_SAME, HCI 924, adv 1, display 2, faults 0, BINEQ.
+- Commits by file group: ble/ (37), app/ (22), audio/ + drivers/ + graphics/ (12) + this entry.
+- Next: encryption grace stage, then the rest of PROGRESS.md.

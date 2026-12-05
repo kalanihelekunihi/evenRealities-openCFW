@@ -10,7 +10,7 @@ extern uint32_t audio_uart_display_audio_terminal_mode_45bbf4(void);
 extern uint32_t audio_uart_display_audio_enqueue_45f3c8(void *, void *);
 extern uint32_t audio_uart_display_audio_route_45f876(void *, uint32_t);
 extern uint32_t audio_uart_display_audio_set_mode_45fe32(uint32_t, uint32_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
                                const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
@@ -26,18 +26,18 @@ static const char missing_compact[] =
     "[display_thread]No callback found for applicationID: %d";
 
 static void log_mode(uint32_t id) {
-    if ((audio_log_level() & 2u) != 0u)
+    if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(4u, log_module, log_path, log_function,
                            0x6cu, mode_message, id);
-    if ((audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u)
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, mode_compact, mode_compact, id);
 }
 
 static void log_missing(uint32_t id) {
-    if ((audio_log_level() & 2u) != 0u)
+    if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(2u, log_module, log_path, log_function,
                            0x7au, missing_message, id);
-    if ((audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u)
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08400000u, missing_compact,
                                     missing_compact, id);
 }

@@ -2,7 +2,7 @@
  * observed word offsets match the shared LV animation layout. */
 #include <stdint.h>
 
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
                                const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
@@ -24,9 +24,9 @@ static const char started_compact[] = "[fade.anim]fade in animation started";
 
 static void log_event(uint8_t level, uint32_t line, uint32_t mask,
                       const char *plain, const char *compact) {
-    if ((audio_log_level() & 2u) != 0u)
+    if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(level, module, path, function, line, plain);
-    if ((audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u)
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(mask, compact, compact);
 }
 

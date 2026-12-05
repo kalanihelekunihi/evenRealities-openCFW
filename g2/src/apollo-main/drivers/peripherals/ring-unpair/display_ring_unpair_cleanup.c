@@ -30,7 +30,7 @@ extern void audio_ble_master_security_clear_address(void); /* AppMasterSecClearA
 #include "../../../ble/ble-ring/ble_ring_link_reason.h"
 extern void audio_ble_ota_connection_changed(uint8_t); /* native 0x4bb04a */
 extern const char *audio_ble_ring_link_state_name(uint8_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="ble.master";
@@ -39,8 +39,8 @@ static const char function[]="APP_MasterCleanupRingUnpair";
 static const char empty_name[]="";
 static const uint8_t no_address[8]={0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff};
 #define LOG(level,line,mask,plain,compact,...) do { \
- if(audio_log_level()&2u)audio_log_extended(level,module,path,function,line,plain,##__VA_ARGS__); \
- if((audio_log_level()&1u)||(audio_log_level()&4u)) \
+ if(audio_log_flags()&2u)audio_log_extended(level,module,path,function,line,plain,##__VA_ARGS__); \
+ if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
   (void)compressed_log_output(mask,compact,compact,##__VA_ARGS__); \
 } while(0)
 void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {

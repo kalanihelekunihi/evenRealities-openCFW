@@ -3,7 +3,7 @@
  * body; referenced page providers and final RAM placement remain separate. */
 #include <stdint.h>
 
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
                                const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
@@ -23,9 +23,9 @@ static const char start_compact[] = "[legal_regulatory]LegalRegulatory display s
 static const char exit_compact[] = "[legal_regulatory]LegalRegulatory display exit";
 
 static void event_log(uint32_t line, const char *plain, const char *compact) {
-    if ((audio_log_level() & 2u) != 0u)
+    if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(3u, module, path, function, line, plain);
-    if ((audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u)
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x0c000000u, compact, compact);
 }
 

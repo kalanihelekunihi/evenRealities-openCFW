@@ -12,15 +12,15 @@ extern volatile uint8_t audio_charge_sync_flag_20074f99;
 extern void *audio_uart_mutex_new(const void *); /* selected osMutexNew 0x44971c */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t); /* selected 0x43c0e4 */
 extern void audio_settings_init_battery_callbacks(void); /* selected 0x4aea40 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="charger_common";
 static const char path[]=G2_STOCK_ROOT "\\platform\\service\\charger\\charger_common.c";
 static const char function[]="CHG_InitBatterySync";
 #define LOG(level,line,mask,plain,compact) do { \
- if(audio_log_level()&2u)audio_log_extended(level,module,path,function,line,plain); \
- if((audio_log_level()&1u)||(audio_log_level()&4u)) \
+ if(audio_log_flags()&2u)audio_log_extended(level,module,path,function,line,plain); \
+ if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
   (void)compressed_log_output(mask,compact,compact); \
 } while(0)
 #if G2_FW_AT_LEAST(2,2,7,14)

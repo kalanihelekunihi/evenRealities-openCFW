@@ -4,7 +4,7 @@
 extern void *audio_uart_display_audio_find_owner_45fcd2(void *);
 extern void audio_uart_display_audio_finalize(void);
 extern void audio_uart_display_audio_dispatch_45fd06(void *);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
                                const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *,
@@ -24,9 +24,9 @@ static void missing_owner_warning(void) {
         "Cannot get manager pointer in animation complete callback";
     static const char compact[] =
         "[page.mgr]Cannot get manager pointer in animation complete callback";
-    if ((audio_log_level() & 2u) != 0u)
+    if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(2u, module, path, function, 0x55u, message);
-    if ((audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u)
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08000000u, compact, compact);
 }
 

@@ -5,15 +5,15 @@ extern uint8_t audio_uart_device_role_get(void); /* selected 0x45a568 */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t); /* selected 0x43c0e4 */
 extern void *audio_queue_copy_bytes(void *,const void *,uint32_t); /* selected 0x439be4 */
 extern int32_t audio_settings_send_peer_packet(uint16_t,const void *,uint32_t,uint32_t,uint32_t); /* 0x465480 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="srv_universal_setting";
 static const char path[]=G2_STOCK_ROOT "\\platform\\service\\service_universal_setting\\service_universal_setting.c";
 static const char function[]="svc_universal_setting_sync_config_send";
 #define LOG(line,mask,plain,compact,...) do { \
- if(audio_log_level()&2u)audio_log_extended(4u,module,path,function,line,plain,##__VA_ARGS__); \
- if((audio_log_level()&1u)||(audio_log_level()&4u)) \
+ if(audio_log_flags()&2u)audio_log_extended(4u,module,path,function,line,plain,##__VA_ARGS__); \
+ if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
   (void)compressed_log_output(mask,compact,compact,##__VA_ARGS__); \
 } while(0)
 void audio_uart_ring_unpair_publish_hand_4661a6(void) {

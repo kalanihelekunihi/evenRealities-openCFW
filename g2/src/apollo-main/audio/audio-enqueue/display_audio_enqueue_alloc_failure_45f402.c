@@ -4,7 +4,7 @@
 extern const uint8_t g2_audio_page_registration_template_45f678[];
 typedef void (*g2_extended_log_fatal_callback_t)(const void *, const char *, uint32_t);
 extern g2_extended_log_fatal_callback_t g2_extended_log_fatal_callback; /* 0x2007456c (pool 0x45fa88) */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
                                const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
@@ -21,9 +21,9 @@ static const char assertion[] = "(%s) has assert failed at %s:%ld.";
 static const char emergency_module[] = "elog";
 
 void audio_uart_display_audio_allocation_fatal_45f402(void) {
-    if ((audio_log_level() & 2u) != 0u)
+    if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(1u, module, path, function, 0x1ecu, message);
-    if ((audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u)
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x04000000u, compact, compact);
     if (g2_extended_log_fatal_callback == 0) {
         audio_log_extended(0u, emergency_module, path, function, 0x1edu,
