@@ -323,16 +323,17 @@ extern uint8_t audio_ble_pair_record_validate(uint8_t *); /* AppDbVerifyMramWrit
 uint32_t app_db_persist_failures;
 static const char persist_function[]="_AppDbPersistRecord";
 /* 2.2.7.14 0x47ba70 _AppDbPersistRecord: _AppDbUpdateNVM + AppDbVerifyMramWrite, retried once;
- * replaces the bare update+verify pairs of the AppDbSet* setters. Returns 1 when persisted. */
+ * replaces the bare update+verify pairs of the AppDbSet* setters. Returns 1 when persisted.
+ * 2.2.9.22 0x481fc8: log lines only (1286/1295). */
 uint8_t app_db_persist_record(uint8_t *record) {
     if(audio_ble_privacy_rewrite_record(record)==1u && audio_ble_pair_record_validate(record)!=0u) return 1u;
     if(audio_log_flags()&2u)
-        audio_log_extended(2u,module,source,persist_function,937u,"_AppDbPersistRecord: NVM write/verify failed, rewriting once");
+        audio_log_extended(2u,module,source,persist_function,G2_FW_SINCE(2, 2, 9, 22, 1286u, 937u),"_AppDbPersistRecord: NVM write/verify failed, rewriting once");
     C0(0x08000000u,"[ble.smpdb]_AppDbPersistRecord: NVM write/verify failed, rewriting once");
     if(audio_ble_privacy_rewrite_record(record)==1u && audio_ble_pair_record_validate(record)!=0u) return 1u;
     app_db_persist_failures++;
     if(audio_log_flags()&2u)
-        audio_log_extended(1u,module,source,persist_function,946u,
+        audio_log_extended(1u,module,source,persist_function,G2_FW_SINCE(2, 2, 9, 22, 1295u, 946u),
             "_AppDbPersistRecord: rewrite failed, record may be stale in NVM, total failures=%lu",app_db_persist_failures);
     C(0x04400000u,"[ble.smpdb]_AppDbPersistRecord: rewrite failed, record may be stale in NVM, total failures=%lu",app_db_persist_failures);
     return 0u;

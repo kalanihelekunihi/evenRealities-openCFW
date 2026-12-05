@@ -3138,6 +3138,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Tracker after ha2: changed 263 done / 200 todo / 85 noC; const 351 done / 12 todo / 1 noC; remap 38 done / 31 todo; added covered 102 of 213, 138 uncovered (43,420 B).
 - Next in the bond-DB cluster: AppDbUpdateRecordTimestamp (922 0x4840e8) now takes _dbNextTimestamp (0x47f518, new) whose overflow path calls a renumber helper (0x484168); then the helper callers 0x4803b8 (added, 732 B), _CopyRecListFromNvmToRam, AppDbVerifyMramWrite.
 
+## 07:10 CST bond-DB timestamps (bar hc)
+- New _dbNextTimestamp (922 0x47f518) as app_db_next_timestamp in display_ble_pair_timestamp_update.c: overflow log L2 line 144, then AppDbResetAllTimestamps, then ++counter.
+- AppDbUpdateRecordTimestamp (0x4840e8) takes its stamp from it; line 2907.
+- AppDbResetAllTimestamps (0x484168): lines 2925/2935/2944; each renumbered row goes through _AppDbPersistRecord (922 calls 0x481fc8).
+- _AppDbPersistRecord (0x481fc8): lines 1286/1295.
+- Note: 8.4 stock AppDbResetAllTimestamps also calls _AppDbPersistRecord (0x47ba94) while the C for 2.2.7.14/2.2.8.4 calls the bare rewrite; left as is to keep older builds byte-identical (pre-existing, worth a look).
+- Bar hc: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
