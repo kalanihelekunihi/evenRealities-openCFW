@@ -117,6 +117,9 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); 
 
 void thread_manager_threads_init_4c953e(void);
 void thread_manager_task_4c98c2(void *argument);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+void APP_BootReplayBanner(void); /* 0x559450 */
+#endif
 void thread_manager_thread_init_4c9b1a(void *argument);
 void thread_task_exit_4c9778(uint32_t flags);
 void thread_notify_event_handler_4c995e(uint32_t flags);
@@ -283,10 +286,13 @@ void thread_manager_task_4c98c2(void *argument)
     (void)argument;
     thread_manager_resource_init_4c94c8();
     thread_manager_storage_init_4c9508();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    APP_BootReplayBanner(); /* 0x4df5a4, main.c BOD replay */
+#endif
     thread_manager_service_init_4c951c();
     thread_manager_sync_all_4c963a();
     audio_ble_trace_level_cell = 1u;
-    LOG_EXT(3u, fn_manager, 0x123u, sw_version, version_string);
+    LOG_EXT(3u, fn_manager, G2_FW_SINCE(2, 2, 9, 22, 0x12eu, 0x123u), sw_version, version_string);
     if (LOG_ON())
         (void)compress_log_output(0x0c400000u, sw_version_short, sw_version_short, version_string);
     for (;;) {

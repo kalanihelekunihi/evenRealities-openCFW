@@ -1681,3 +1681,27 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   It rewrites the main_config.c banner path, so it is its own stage (next), not a tail of D1.
 - Open hooks recorded in D1d-2 go with ENC grace, Ring Touch, _bleSlaveProcMsg and AppDiscProcAttMsg stages.
 - Next after BOD replay: audio_log_level() stage (5:34 rules), then the rest of PROGRESS.md.
+
+### 19:35 — B1: BOD replay stage, main.c 0x558f7c..0x55974c (build dg)
+- main_config.c (922-gated, older versions byte-identical: 8.4/7.14/6.10 build rc=0, ident 3x checked, no new DIFF):
+  - new bodies: mark checksum 0x558f7c, g2_bod_mark_set_558f90, mark valid 0x558fac, reset reason code 0x558fd8
+    (ext 1, por 2, bod 3, swpor 4, swpoi 5, dbgr 6, wdt 7, aircr 8, else 0), git hash parse 0x559030 (last "-g", up to
+    8 hex), version pack 0x5590b2 ("2.2.9.22" -> 0x02020916), APP_BootReplayBanner 0x559450 (L2 227 replay banner,
+    mask 0x09000000; valid mark -> L2 234 prev rstgen 0x08400000, flush kick + wait 300, clear magic on success,
+    else L2 244 "mark kept" 0x08000000).
+  - BOD mark: 16 B {'BOD1', 1, rstgen, sum}, stock RAM 0x200795d4 is outside the IAR zero range [0x20004da0,0x2007740c)
+    and outside the lz77 images, so it survives reset; placed in .noinit.bod_mark (linked 0x2036b4c4, after __bss_end,
+    next to self_recovery/crash_record noinit).
+  - startup_reason_printf: lines 184/186/188/197/199/201/203/205/207, STAT 209 (922); BOD branch now sets the mark from
+    the sign-extended status before the SWPOR reset (stock 0x55924e). board_init unchanged (same calls, 0x559114 vs 0x5d40c8).
+  - main 0x55955e: lines 253/259/260/261 (order and masks unchanged). Note functions.tsv pairs 8.4 main with 0x5cb848
+    (conversate_tag_auto_pop_check); the real 922 main is the new-body 0x55955e.
+- thread_manager.c: _thread_manager calls APP_BootReplayBanner after storage init (0x4df5a4); version log line 0x12e (922).
+- Bar: build dg 2723/2723, 19 unresolved ok; ident = 25-DIFF baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- Extra BOD sims (v22922/bodsim.sh, bodsim2.sh; renode/bod-*.log), cur and stock 922 side by side with entry hooks:
+  - cold boot (RSTGEN status 0, no mark): banner runs once, no mark_set, no flush kick, mark stays zero, adv 1, 0 faults. Same as stock.
+  - preseeded valid BOD1 mark: banner + flush kick, flush not confirmed in Renode so the mark is kept. Same as stock.
+  - forced bod flag at startup_reason_printf entry: mark_set then reset_control(SWPOR,0); mark bytes identical to stock
+    (424F4431 1 0 E7EA1E6A). Renode does not model the SWPOR reboot in either build, so the replay-after-BOD boot is covered
+    only by the preseeded run.
+- Next: audio_log_level() stage (5:34 rules), then the rest of PROGRESS.md (encryption grace stage first).
