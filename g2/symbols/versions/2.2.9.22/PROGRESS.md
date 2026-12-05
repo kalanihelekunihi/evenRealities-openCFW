@@ -2916,6 +2916,15 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   (0x444800). The display-off wake (0x444698, helper 0x44425e = app 4 or 7) was already gated. Cited.
 - gg: ident 246 DIFF identical set; sims DFU_SAME, HCI 924, adv 1 display 2 faults 0; binary match; oldsims 3/3.
 
+### 2026-12-05 04:53 CST: menu jump/absolute cited (build-only check gh)
+- menu_inject_event_absolute (0x465eb0) and menu_jump_to_item_instant (0x4663c4): normalised diff shows only the
+  0x34 -> 0x48 row stride (g2_menu_page_item_t already 0x48 in 922), log lines (already SINCE), the signed jump bound
+  and the custom-return-row tail (already gated). Cited. gh: binary identical to gg, ident identical set.
+- menu_inject_event (0x464e48) is not cited: 8.4 had one 3880-byte body, 922 splits it (the tsv start 0x464e48 is
+  mid-function; new helpers 0x464956, 0x464594, 0x4647ea, 0x4649d0), so it needs a function-by-function mapping.
+- Gated-but-uncited left (5): evenhub_data_parser, evenhub_ui_reflash_event_handler, AppSlaveProcDmMsg,
+  menu_inject_event, evenhub_page_event_handler.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

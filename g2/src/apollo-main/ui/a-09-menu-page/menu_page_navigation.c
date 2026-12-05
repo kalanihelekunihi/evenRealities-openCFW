@@ -611,6 +611,7 @@ void menu_inject_event_461620(uint8_t event)
 }
 
 /* Animated jump to an absolute row (phone/ring "jump to index"). */
+/* 2.2.9.22 0x465eb0 menu_inject_event_absolute: 0x48-byte rows, lines 0x6ec..0x716, custom return row at the end. */
 void menu_inject_event_absolute_462594(int32_t index)
 {
     if (g2_menu_focus_anim_obj == NULL) {
@@ -701,6 +702,7 @@ int32_t menu_find_item_by_name_4628c4(const char *item_name)
 }
 
 /* Unanimated jump; note the stock bound only rejects index > count. */
+/* 2.2.9.22 0x4663c4 menu_jump_to_item_instant: 0x48-byte rows, signed bound check, lines 0x777..0x7a9. */
 void menu_jump_to_item_instant_462a7c(int32_t index)
 {
     if (g2_menu_focus_anim_obj == NULL) {
