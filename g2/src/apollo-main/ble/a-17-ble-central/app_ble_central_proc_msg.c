@@ -470,6 +470,143 @@ void _bleMasterGetCB(const g2_master_msg_t *msg)
     MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 7, 14, 0x261u, 0x222u), 0x10400000u, "MASTER MConnId = 0x%x", audio_ble_master_context->conn_id);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 _masterProcMsg DM_CONN_CLOSE_IND (0x4afe6a..0x4b04de). The cancel intent (0x200772f7) recorded by
+ * EVEN_MASTER_CONNECT_CANCEL_EVT turns a cancelled open into an unpair (1), switch (2) or retarget (3) close;
+ * an abnormal close feeds the reconnect modes (guard resumes guard, idle enters dense) before the retry. */
+extern volatile uint8_t ble_master_cancel_intent_922;                       /* RAM 0x200772f7 */
+extern volatile uint8_t g2_reconn_mode;                                     /* RAM 0x20077307 */
+extern void ble_ring_touch_reset_4ad61c(void);                              /* 0x4ad61c */
+extern void ble_ring_cparam_reset_on_close(void);                           /* 0x4aff3e..0x4aff66 */
+extern void ble_switch_pending_clear_on_close(void);                        /* 0x4aff2e..0x4aff3a */
+extern uint16_t ble_switch_take_receipt(uint8_t ring_id[6]);                /* 0x4b0278..0x4b0298 */
+extern void RPC_RingSwitchDiscReceiptToPeer(uint16_t tx_id, const uint8_t *ring_id); /* 0x47e222 */
+extern void _reconnEnterDense(void);                                        /* 0x4b2448 */
+extern void _reconnEnterGuard(void);                                        /* 0x4b24d8 */
+static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
+{
+    MASTER_LOG(4u, fn_proc_msg, 1935u, 0x10800000u, "DM_CONN_CLOSE_IND connId = %d, role = %d",
+               conn_id, DmConnRole(conn_id));
+    if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
+        return;
+    (void)fw_event_loop_remove_delayed(APP_MasterReadRssiEvent);
+    RING_ConnectPolicyResetRingConnectInfoThrottle(ble_storm_active_4ad1ee());
+    uint8_t previous = audio_ble_ring_link_state;
+    uint8_t intent = ble_master_cancel_intent_922;
+    ble_master_cancel_intent_922 = 0u;
+    _ringStallDisarm();
+    ble_ring_touch_reset_4ad61c();
+    audio_ble_master_context->conn_id = 0u;
+    audio_ble_master_open_connection = 0u;
+    if (audio_ble_ring_link_state != RING_LINK_SWITCH_DISCONNECTING)
+        ble_switch_pending_clear_on_close();
+    ble_ring_cparam_reset_on_close();
+    g2_ble_master_short_interval_tick = 0u;
+    ring_wear_state_reset_4728a0();
+    (void)fw_event_loop_remove_delayed(EVT_CB(_masterConnectCancel));
+    uint8_t reason = msg->close.reason != 0u ? msg->close.reason : HCI_ERR_CONN_TIMEOUT;
+    {
+        uint8_t cls;
+        if (previous == RING_LINK_OPEN_CANCELLED)
+            cls = intent != 0u ? 4u : 2u;
+        else if (previous == RING_LINK_UNPAIRING || previous == RING_LINK_LOCAL_DISCONNECTING ||
+                 previous == RING_LINK_SWITCH_DISCONNECTING)
+            cls = 4u;
+        else
+            cls = master_close_reason_class(msg->close.reason);
+        uint32_t params = ((uint32_t)master_conn_interval << 20) |
+                          (((uint32_t)master_conn_latency << 11) & 0xff800u) |
+                          ((((uint32_t)master_conn_timeout / 10u) << 2) & 0x7fcu);
+        ble_diag_link_close(2u, msg->close.reason, cls, params);
+        ble_diag_connect_fail(2u, cls, msg->close.reason, APP_BleReconnRetryGet(), 0u);
+    }
+    (void)fw_event_loop_remove_delayed(EVT_CB(PB_TxEncodeNotifyRingConnectInfo));
+    (void)fw_event_loop_remove_delayed(central_publish_ring_link_ready_work_004a285c);
+    if (previous != RING_LINK_OPEN_CANCELLED && audio_ble_master_link_ready != 0u) {
+        rpc_system_ble_status_sync_4b82e8(2u);
+        audio_ble_master_link_ready = 0u;
+    } else if (previous != RING_LINK_OPEN_CANCELLED) {
+        MASTER_LOG_NS(3u, fn_proc_msg, 2039u, 0x0c000000u, "Skip RING_DISCONNECTED notify: link never reached GATT ready");
+    }
+    MASTER_LOG_NS(3u, fn_proc_msg, 2043u, 0x0cc00000u, ">>> DM_ROLE_MASTER disconnect connId=%d reason=0x%x preState=%s <<<",
+                  conn_id, msg->close.reason, _ringLinkStateName(previous));
+    uint8_t kind = previous;
+    if (previous == RING_LINK_OPEN_CANCELLED) {
+        if (intent == 1u)
+            kind = RING_LINK_UNPAIRING;
+        else if (intent == 2u)
+            kind = RING_LINK_SWITCH_DISCONNECTING;
+    }
+    if (kind == RING_LINK_UNPAIRING) {
+        const uint8_t *addr = AppMasterSecGetAddr();
+        uint8_t cleared = addr != NULL ? ble_pair_record_remove_47b59c(addr[6], addr) : 1u;
+        if (cleared != 0u)
+            AppMasterSecClearAddr();
+        else
+            MASTER_LOG(1u, fn_proc_msg, 2072u, 0x04000000u,
+                       "[RingUnpair] bond clear FAILED (NVM not confirmed) - keeping unpair context for retry");
+        APP_MasterClearRingConnectFailureNotifyAfterRetry();
+        APP_BleReconnRetryReset();
+        _reconnStop("unpair");
+        _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_UNPAIR_CLOSE, "unpair-close"));
+        return;
+    }
+    if (!(previous == RING_LINK_OPEN_CANCELLED && intent == 3u))
+        _masterMaybeNotifyRingConnectFailure(reason);
+    if (kind == RING_LINK_LOCAL_DISCONNECTING) {
+        MASTER_LOG(3u, fn_proc_msg, 2095u, 0x0c000000u, "Connection terminated by local");
+        APP_MasterClearRingConnectFailureNotifyAfterRetry();
+        APP_BleReconnRetryReset();
+        _reconnStop("local-disconnect");
+        central_emit_ring_link_event_004a153c(4u);
+        audio_ble_master_publish_flag = 0u;
+        _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_LOCAL_DISCONNECT_CLOSE, "local-disconnect-close"));
+        return;
+    }
+    if (kind == RING_LINK_SWITCH_DISCONNECTING) {
+        uint8_t ring_id[6];
+        MASTER_LOG(3u, fn_proc_msg, 2103u, 0x0c000000u, "Connection terminated by hand switch, silent for app notify");
+        uint16_t tx_id = ble_switch_take_receipt(ring_id);
+        APP_MasterClearRingConnectFailureNotifyAfterRetry();
+        APP_BleReconnRetryReset();
+        _reconnStop("switch-disconnect");
+        audio_ble_master_publish_flag = 0u;
+        _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_SWITCH_DISCONNECT_CLOSE, "switch-disconnect-close"));
+        RPC_RingSwitchDiscReceiptToPeer(tx_id, ring_id);
+        return;
+    }
+    if (previous == RING_LINK_OPEN_CANCELLED && intent == 3u) {
+        MASTER_LOG(3u, fn_proc_msg, 2131u, 0x0c000000u, "[RETARGET] old link closed, now connect current target");
+        APP_MasterClearRingConnectFailureNotifyAfterRetry();
+        APP_BleReconnRetryReset();
+        audio_ble_master_publish_flag = 0u;
+        _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_RETARGET_CLOSE, "retarget-close"));
+        central_schedule_master_connect_004a2618(0u, 0u);
+        return;
+    }
+    if (previous == RING_LINK_OPEN_CANCELLED)
+        MASTER_LOG_NS(3u, fn_proc_msg, 2143u, 0x0c400000u, "OPEN timeout cancel, will retry with count=%d",
+                      APP_BleReconnRetryGet());
+    else
+        MASTER_LOG_NS(3u, fn_proc_msg, 2146u, 0x0c800000u,
+                      "Connection closed unexpectedly (reason=0x%02x), will retry with count=%d",
+                      msg->close.reason, APP_BleReconnRetryGet());
+    central_emit_ring_link_event_004a153c(audio_ble_master_publish_flag != 0u ? 4u : 5u);
+    audio_ble_master_publish_flag = 0u;
+    _SetRingLinkState(RING_LINK_IDLE,
+                      previous == RING_LINK_OPEN_CANCELLED ? RING_LINK_REASON(RING_LINK_REASON_CANCEL_CLOSE, "cancel-close") : RING_LINK_REASON(RING_LINK_REASON_ABNORMAL_CLOSE, "abnormal-close"));
+    if (g2_reconn_mode == 2u) {
+        ble_storm_note_failure_4adffc(reason);
+        MASTER_LOG_NS(3u, fn_proc_msg, 2165u, 0x0c400000u, "[RECONN] guard attempt failed (0x%02x), resume guard", reason);
+        _reconnEnterGuard();
+        return;
+    }
+    if (g2_reconn_mode == 0u)
+        _reconnEnterDense();
+    _masterConnectEventRetry(reason);
+    APP_BleScanRestoreAdvIfNeeded();
+}
+#else
 static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
 {
     MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 0x306u, 0x298u), 0x10800000u, "DM_CONN_CLOSE_IND connId = %d, role = %d",
@@ -574,6 +711,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
                       previous == RING_LINK_OPEN_CANCELLED ? RING_LINK_REASON(RING_LINK_REASON_CANCEL_CLOSE, "cancel-close") : RING_LINK_REASON(RING_LINK_REASON_ABNORMAL_CLOSE, "abnormal-close"));
     _masterConnectEventRetry(reason);
 }
+#endif
 
 void _masterProcMsg(const g2_master_msg_t *msg)
 {

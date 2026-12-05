@@ -737,4 +737,52 @@ void ble_master_ring_cparam_update_done(uint8_t status, uint16_t interval) {
         fw_event_loop_push_delayed((void (*)(void))ble_ring_cparam_retry_4b27ec,next,2000u);
     }
 }
+/* DM_CONN_CLOSE_IND 0x4aff3e..0x4aff66: drop the ring fast budget and forget any CPARAM state/timers. */
+void ble_ring_cparam_reset_on_close(void) {
+    APP_BleFastBudgetRelease(1u);
+    g2_ring_cparam_current=0u;
+    g2_ring_cparam_inflight=0xffu;
+    g2_ring_cparam_queued=0xffu;
+    (void)fw_event_loop_remove_delayed(ble_ring_cparam_idle_4b27f6);
+    (void)fw_event_loop_remove_delayed((void (*)(void))ble_ring_cparam_retry_4b27ec);
+}
+
+/* Ring touch unit state (0x2007730a..0x2007730f, WSF timer 0x20075f24). Only the close-time reset
+ * 0x4AD61C is ported so far; the touch unit itself (writers) is a later stage. */
+uint8_t g2_ring_touch_timer[16] __attribute__((aligned(4))); /* RAM 0x20075f24 wsfTimer_t */
+uint8_t g2_ring_touch_active;                                /* RAM 0x2007730a */
+uint8_t g2_ring_touch_state[5];                              /* RAM 0x2007730b..0x2007730f */
+void ble_ring_touch_reset_4ad61c(void) {
+    if(g2_ring_touch_active==0u) return;
+    WsfTimerStop(g2_ring_touch_timer);
+    g2_ring_touch_active=0u;
+    g2_ring_touch_state[0]=0u;
+    g2_ring_touch_state[1]=0u;
+    g2_ring_touch_state[2]=0u;
+    g2_ring_touch_state[3]=0u;
+    g2_ring_touch_state[4]=0u;
+}
+
+/* Ring switch handoff record (writers are the unported switch/handoff unit): pending 0x20077304,
+ * txId 0x2007727a, ring id 0x200762e8. */
+extern void vPortEnterCritical(void);                                  /* 922 0x443ce0 */
+extern void vPortExitCritical(void);                                   /* 922 0x443cf8 */
+volatile uint8_t g2_switch_pending;                                    /* RAM 0x20077304 */
+volatile uint16_t g2_switch_tx_id;                                     /* RAM 0x2007727a */
+uint8_t g2_switch_ring_id[6];                                          /* RAM 0x200762e8 */
+/* 0x4aff2e: any close other than a switch close drops the pending handoff. */
+void ble_switch_pending_clear_on_close(void) {
+    vPortEnterCritical();
+    g2_switch_pending=0u;
+    vPortExitCritical();
+}
+/* 0x4b0278: switch close takes the handoff txId and ring id for the disc receipt. */
+uint16_t ble_switch_take_receipt(uint8_t ring_id[6]) {
+    vPortEnterCritical();
+    uint16_t tx_id=g2_switch_tx_id;
+    (void)audio_queue_copy_bytes(ring_id,g2_switch_ring_id,6u);
+    g2_switch_pending=0u;
+    vPortExitCritical();
+    return tx_id;
+}
 #endif

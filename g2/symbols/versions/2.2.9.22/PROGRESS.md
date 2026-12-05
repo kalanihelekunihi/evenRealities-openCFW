@@ -1480,3 +1480,19 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - CPARAM unit (0xc0 + case-41 completion + wear hook) is now complete and live in 922.
 - Bar (label cr): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
 - Next R4b: close 40 (dense/guard entry, cancel intent, RETARGET, keep bond), open 39, 0xb0, 0xb1, rest; kick-post callers.
+
+### 18:13 — R4b-5: 922 DM_CONN_CLOSE_IND (case 40, 0x4afe6a..0x4b04de)
+- proc_msg.c: master_conn_close has a full 922 body (old kept under #else). Lines 1935/2039/2043/2072/2095/2103/2131/
+  2143/2146/2165 (2039/2043/2143/2146/2165 storm-gated, as stock). Cancel intent (0x200772f7) read+cleared up front;
+  OPEN_CANCELLED + intent 1 -> unpair close, 2 -> switch close, 3 -> RETARGET (reason 16, connect now, no failure
+  notify); diag class 4 for intent closes; every terminal close does handoff reset 0x4b131c + APP_BleReconnRetryReset
+  (+ _reconnStop("unpair"/"local-disconnect"/"switch-disconnect")); switch close sends RPC_RingSwitchDiscReceiptToPeer
+  with the handoff txId/ringId; abnormal/cancel close: guard mode -> storm note + 2165 + _reconnEnterGuard (no retry),
+  idle mode -> _reconnEnterDense, then _masterConnectEventRetry + APP_BleScanRestoreAdvIfNeeded.
+- events.c: ble_ring_cparam_reset_on_close (FastBudgetRelease(1), CPARAM cells, both timers), ring touch reset 0x4ad61c
+  (cells 0x2007730a..f, WSF timer 0x20075f24 right after the stall timer), switch handoff record cells (pending
+  0x20077304, txId 0x2007727a, ringId 0x200762e8; writers are the unported switch unit) + clear/take helpers.
+- Known gap for D1: 922 ble_diag_connect_fail (0x4cc46c) has no detail argument; C still passes 0.
+- Note: the 922 scan.c .o.log keeps the old 17:4x -Werror text with a new mtime; the .o (17:50:12) is newer than the
+  source (17:50:11), so it is current. Not a build problem.
+- Bar (label cs): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
