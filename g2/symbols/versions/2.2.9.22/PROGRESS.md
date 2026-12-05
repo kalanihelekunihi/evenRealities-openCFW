@@ -1831,3 +1831,24 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - With 0x27, 0x28 and 0xc2 in, the ENC grace path is wired end to end. Still no tag: the remaining 922 _bleSlaveProcMsg
   cases (0x39, 0xc6, 0xbc, 0xbd, 0xbe new; 0x15/0x16/0x21/0x22/0x37/0x47/0x48/0xad/0xb5..0xbb changes and line moves)
   and the 5/13/14 wrapper 0x471f5e are next.
+
+## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
+Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
+1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
+   (IRQ lock 0x484f00, RAM 0x200048e8, calls 0x4cba08); its callers are ble_diag paths (0x4cbd60, 0x4cbe10, 0x4cbf14,
+   0x4cbfc6). Real bleDelayedStartCback is not at this address (the 922 one posts 0xc3, see D1d-2).
+2. L3027 GPIO0_607F_IRQHandler 0x4BC2C0 -> 0x4CBFC0 (changed 0.522). 922 0x4cbfc0 logs
+   "[bt.recov][RECOV] begin src=manual drop=%d" (ble_diag manual recovery, called from _bleCommProcMsg 0x4c8ba0).
+3. L3028 APP_BleAddressGet 0x4BC2EC -> 0x4CC64A (changed 0.571). 922 0x4cc64a reads 0x200760a4 and is called only from
+   _bleSlaveProcMsg 0x472ada as ble_diag_conn_params_get(1) right before ble_diag_link_close.
+4. L3029 appBleStart 0x4BC2FC -> 0x4CCB48 (changed 0.513). Confidence is actually "Inferred", not Strong (listed for
+   completeness). 922 0x4ccb48 is a ble_diag helper (0x4cba56 link lookup, IRQ lock, RAM 0x20075264, 0x4cba1e),
+   called from 0x54b30a.
+5. L82 audio_log_policy_get_43d0da 0x43D0DA -> 0x43D74E: should be 0x0043D75A. 8.4 0x43d0da ldrb [0x20004914] (flags
+   byte 0x20004913 + 1); 922 0x43d74e ldrb [0x20004d84] is the flags getter (already row 81), 0x43d75a ldrb
+   [0x20004d85] is the policy getter. Exactly one BL caller in each image, in the log formatter (0x43cbc8 / 0x43ccf6).
+6. L1363 APP_BleSlaveWaitSecurityRequestEvt 0x46F814 -> 0x4747CC: should be 0x474688. 922 0x474688 loads the
+   'APP_BleSlaveWaitSecurityRequestEvt' function string (L2 1496 log); 0x4747cc loads 'APP_BleEncOnSmpFail'.
+7. L8522 main 0x5D43D2 "removed": 922 main is the new body at 0x55955e (delay 200, init table, ">>> SYSTEM BOOT START <<<"
+   L4 253, startup_reason_printf 0x55916c, 259/260/261 logs, task_vote_init 0x47155e, kernel start). remap.tsv L271
+   (review row, not Strong) pairs 8.4 main with 0x5cb848, which is conversate_tag_auto_pop_check (functions.tsv L7322).
