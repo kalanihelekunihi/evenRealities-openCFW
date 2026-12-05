@@ -3152,6 +3152,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Untestable in the sim: timestamp-overflow renumbering and uninit-slot healing (the sim NVM image has no such slots).
 - Bar hd: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 
+## 07:20 CST NVM load and MRAM verify (bar he)
+- _CopyRecListFromNvmToRam (0x480694, display_ble_privacy_loader.c): new SKIP/LOAD/EMPTY/summary texts (MAC, type, stamp; masks 0x12800000/0x10c00000), lines +101..+113; after the load it restores the LRU counter (0x20076580) from the newest stamp among non-free, sane NVM slots (line 630) and renumbers via AppDbResetAllTimestamps when it is >= 0xffffffeb (line 641).
+- AppDbVerifyMramWrite (0x4836c8, display_ble_pair_record_validate.c): only log lines moved (+385), all 16 gated.
+- Bar he: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
