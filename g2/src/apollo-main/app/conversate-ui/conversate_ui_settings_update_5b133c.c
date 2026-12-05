@@ -8,11 +8,15 @@ extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 
 /* The machine cell ends at the separately owned tag-storage cell. */
 __attribute__((used, section(".g2_conversate_machine_context_200e3aec")))
-uint8_t audio_conversate_machine_context_200e3aec[8];
+/* 2.2.9.22 (stock 0x200e3e6c) is 16 bytes: +6 current language key[8] with [14] = 0, [15] set by end
+ * session (app_close clears all 16). */
+uint8_t audio_conversate_machine_context_200e3aec[G2_FW_SINCE(2, 2, 9, 22, 16u, 8u)];
 
 /* UI-state byte at 0x20071368 is owned by conversate_ui_state_ram_20071368.c. */
 __attribute__((used, section(".g2_conversate_ui_settings_extension_20071369")))
-uint8_t audio_conversate_ui_settings_extension_20071369[0x94];
+/* 2.2.9.22 UI ctx (stock 0x20072e2c) is 0xbc bytes (end session clears 0xbc): ctx +0xac lang req,
+ * +0xb0 s8 pending lang, +0xb4 interface req, +0xb8 s8 pending interface (ext = ctx + 1). */
+uint8_t audio_conversate_ui_settings_extension_20071369[G2_FW_SINCE(2, 2, 9, 22, 0xbbu, 0x94u)];
 
 static const char module[] = "conversate.ui";
 static const char path[] =

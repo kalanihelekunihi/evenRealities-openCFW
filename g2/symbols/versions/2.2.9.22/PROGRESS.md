@@ -2155,6 +2155,17 @@ port the FSM table/handler, data_recv_handler (fields 15/17 -> events 23..26, cu
 g2_conversate_cur_lang_key), app_open (0x5c73c0), prep_note_list_update (0x5c73dc), display_main_page
 (0x5c74f8), menu_page_create (0x5c7502), list_view_refresh (0x5c7524), reset callers, layout growth.
 
+### Conversate C3a layout (22:53 Mac clock, bar ed: 238 DIFF same, DFU_SAME, HCI 924, adv 1, display 2, faults 0)
+Stock layout kept instead of separate variables (both 922-gated; 8.4/7.14/6.10 objects unchanged):
+- machine context 0x200e3e6c grows 8 -> 16 (app_close clears 16): language key at +6, [14] = 0, [15] set by end
+  session. g2_conversate_cur_lang_key is now a macro for context + 6 (the separate variable is gone).
+- UI ctx 0x20072e2c grows 0x95 -> 0xbc (end session clears 0xbc): extension 0x94 -> 0xbb; lang/iface request
+  cells and pending indexes at ctx +0xac/+0xb0/+0xb4/+0xb8 via byte access (the composed link puts the
+  extension at a non-stock alignment; existing code already uses byte word helpers there).
+Both sections are linked sequentially, so growth only shifts later cells. Still unwired (C3 wires them).
+Map notes: 922 0x5a3bf0 is common_exit_prompt_show (8.4 0x590a86, C 58bfb2); functions.tsv pairs that 8.4 row
+with 0x5a3b30, which is actually the added common_exit_fade_out(parent, app_id) (log lines 79/82).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

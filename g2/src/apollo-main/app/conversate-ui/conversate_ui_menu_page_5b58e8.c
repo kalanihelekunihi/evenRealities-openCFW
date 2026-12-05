@@ -138,8 +138,8 @@ char g2_conversate_lang_labels[CONV_LANG_MAX][CONV_LANG_LABEL];    /* RAM 0x2006
 char g2_conversate_lang_keys[CONV_LANG_MAX][CONV_LANG_KEY];        /* RAM 0x20072ee8 */
 uint8_t g2_conversate_lang_count;                                  /* RAM 0x20077340 */
 int8_t g2_conversate_lang_cur = -1;                                /* RAM 0x20004d86 (.data 0xff) */
-/* Current language key written by the data handler (stock machine context +6, [14] = 0). */
-char g2_conversate_cur_lang_key[CONV_LANG_KEY];                    /* stock RAM 0x200e3e72 */
+/* Current language key: machine context +6 (stock 0x200e3e72), terminated at [14]. */
+#define g2_conversate_cur_lang_key ((char *)(audio_conversate_machine_context_200e3aec + 6))
 /* RAM 0x2000060c (.data): interface switch rows. */
 conv_menu_node_t g2_conversate_iface_nodes[2] = {
     { .cb = (uint32_t)(uintptr_t)conversate_interface_menu_cb_5c7d34, .arg = 0u,
@@ -153,10 +153,25 @@ conv_menu_node_t g2_conversate_menu[3] = {
     { .children = g2_conversate_iface_nodes, .child_count = 2u, .kind = 1u },
     { .cb = (uint32_t)(uintptr_t)conversate_end_session_cb_5c7d18, .position = 5u },
 };
-uint32_t g2_conversate_lang_req;      /* stock UI ctx +0xac */
-int8_t g2_conversate_lang_pending = -1; /* +0xb0 */
-uint32_t g2_conversate_iface_req;     /* +0xb4 */
-int8_t g2_conversate_iface_pending = -1; /* +0xb8 */
+/* Request cells in the UI ctx (stock 0x20072e2c +0xac/+0xb0/+0xb4/+0xb8; ext = ctx + 1, byte access
+ * because the composed link does not keep the stock alignment). */
+extern uint8_t audio_conversate_ui_settings_extension_20071369[];
+#define CM_CTX(off) (audio_conversate_ui_settings_extension_20071369 + (off) - 1u)
+static uint32_t cm_get_req(uint32_t off)
+{
+    const volatile uint8_t *p = CM_CTX(off);
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+static void cm_set_req(uint32_t off, uint32_t v)
+{
+    volatile uint8_t *p = CM_CTX(off);
+    p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24);
+}
+#define CM_PEND(off) (*(volatile int8_t *)CM_CTX(off))
+#define CM_LREQ 0xacu
+#define CM_LPEND 0xb0u
+#define CM_IREQ 0xb4u
+#define CM_IPEND 0xb8u
 void *g2_conversate_menu_timers[2];   /* RAM 0x20076630 lang, 0x20076634 interface */
 
 static const char cm_path[] = G2_STOCK_ROOT "\\app\\gui\\conversate\\conversate_ui.c"; /* ROM 0x7179fc */
@@ -317,10 +332,10 @@ static void conversate_menu_timers_stop_5c76d8(void)
 /* 0x5c7584: forget both requests. */
 void conversate_ui_menu_reset_5c7584(void)
 {
-    g2_conversate_lang_req = 0u;
-    g2_conversate_lang_pending = -1;
-    g2_conversate_iface_req = 0u;
-    g2_conversate_iface_pending = -1;
+    cm_set_req(CM_LREQ, 0u);
+    CM_PEND(CM_LPEND) = -1;
+    cm_set_req(CM_IREQ, 0u);
+    CM_PEND(CM_IPEND) = -1;
     conversate_menu_timers_stop_5c76d8();
 }
 
@@ -329,13 +344,13 @@ static void conversate_menu_timeout_converge_5c75b8(uint32_t req)
 {
     if (req == 0u)
         return;
-    if (req == g2_conversate_lang_req) {
-        g2_conversate_lang_req = 0u;
-        g2_conversate_lang_pending = -1;
+    if (req == cm_get_req(CM_LREQ)) {
+        cm_set_req(CM_LREQ, 0u);
+        CM_PEND(CM_LPEND) = -1;
         conversate_menu_timer_stop_5c76b8(0u);
-    } else if (req == g2_conversate_iface_req) {
-        g2_conversate_iface_req = 0u;
-        g2_conversate_iface_pending = -1;
+    } else if (req == cm_get_req(CM_IREQ)) {
+        cm_set_req(CM_IREQ, 0u);
+        CM_PEND(CM_IPEND) = -1;
         conversate_menu_timer_stop_5c76b8(1u);
     } else {
         return;
@@ -351,13 +366,13 @@ static void conversate_lang_timer_cb_5c764c(void *timer)
 {
     (void)timer;
     g2_conversate_menu_timers[0] = NULL;
-    conversate_menu_timeout_converge_5c75b8(g2_conversate_lang_req);
+    conversate_menu_timeout_converge_5c75b8(cm_get_req(CM_LREQ));
 }
 static void conversate_iface_timer_cb_5c7664(void *timer)
 {
     (void)timer;
     g2_conversate_menu_timers[1] = NULL;
-    conversate_menu_timeout_converge_5c75b8(g2_conversate_iface_req);
+    conversate_menu_timeout_converge_5c75b8(cm_get_req(CM_IREQ));
 }
 
 /* 0x5c76e8 */
@@ -417,14 +432,14 @@ int32_t conversate_ui_action_lang_failed_5c7744(uint8_t state, uint32_t arg)
 {
     (void)state;
     (void)arg;
-    if (g2_conversate_lang_req == 0u) {
+    if (cm_get_req(CM_LREQ) == 0u) {
         CM_LOG(2u, fn_lfail, 1058u, 0x08000000u, m_lfail, s_lfail);
         return -1;
     }
     if (display_driver_uled_mode_45a568() == 1u)
-        menu_item_report_value_46889a(g2_conversate_lang_req, 0u);
-    g2_conversate_lang_req = 0u;
-    g2_conversate_lang_pending = -1;
+        menu_item_report_value_46889a(cm_get_req(CM_LREQ), 0u);
+    cm_set_req(CM_LREQ, 0u);
+    CM_PEND(CM_LPEND) = -1;
     conversate_menu_timer_stop_5c76b8(0u);
     return 0;
 }
@@ -434,14 +449,14 @@ int32_t conversate_ui_action_interface_failed_5c77dc(uint8_t state, uint32_t arg
 {
     (void)state;
     (void)arg;
-    if (g2_conversate_iface_req == 0u) {
+    if (cm_get_req(CM_IREQ) == 0u) {
         CM_LOG(2u, fn_ifail, 1078u, 0x08000000u, m_ifail, s_ifail);
         return -1;
     }
     if (display_driver_uled_mode_45a568() == 1u)
-        menu_item_report_value_46889a(g2_conversate_iface_req, 0u);
-    g2_conversate_iface_req = 0u;
-    g2_conversate_iface_pending = -1;
+        menu_item_report_value_46889a(cm_get_req(CM_IREQ), 0u);
+    cm_set_req(CM_IREQ, 0u);
+    CM_PEND(CM_IPEND) = -1;
     conversate_menu_timer_stop_5c76b8(1u);
     return 0;
 }
@@ -451,18 +466,18 @@ int32_t conversate_ui_action_lang_applied_5c7890(uint8_t state, uint32_t arg)
 {
     (void)state;
     (void)arg;
-    if (g2_conversate_lang_req == 0u) {
+    if (cm_get_req(CM_LREQ) == 0u) {
         CM_LOG(2u, fn_lapp, 1103u, 0x08000000u, m_lapp_none, s_lapp_none);
         return -1;
     }
-    uint32_t req = g2_conversate_lang_req;
-    int8_t index = g2_conversate_lang_pending;
+    uint32_t req = cm_get_req(CM_LREQ);
+    int8_t index = CM_PEND(CM_LPEND);
     if (index < 0 || index >= (int32_t)g2_conversate_lang_count) {
         CM_LOG(2u, fn_lapp, 1110u, 0x08400000u, m_lapp_bad, s_lapp_bad, (int32_t)index);
         if (display_driver_uled_mode_45a568() == 1u)
             menu_item_report_value_46889a(req, 0u);
-        g2_conversate_lang_req = 0u;
-        g2_conversate_lang_pending = -1;
+        cm_set_req(CM_LREQ, 0u);
+        CM_PEND(CM_LPEND) = -1;
         conversate_menu_timer_stop_5c76b8(0u);
         return -1;
     }
@@ -472,8 +487,8 @@ int32_t conversate_ui_action_lang_applied_5c7890(uint8_t state, uint32_t arg)
     (void)strncpy(g2_conversate_cur_lang_key, g2_conversate_lang_keys[index], 8u);
     g2_conversate_cur_lang_key[8] = '\0';
     menu_submenu_set_selected_4688ba(&g2_conversate_menu[0], index);
-    g2_conversate_lang_req = 0u;
-    g2_conversate_lang_pending = -1;
+    cm_set_req(CM_LREQ, 0u);
+    CM_PEND(CM_LPEND) = -1;
     conversate_menu_timer_stop_5c76b8(0u);
     CM_LOG(3u, fn_lapp, 1139u, 0x0c800000u, m_lapp, s_lapp, (int32_t)index, g2_conversate_cur_lang_key);
     return 0;
@@ -482,32 +497,32 @@ int32_t conversate_ui_action_lang_applied_5c7890(uint8_t state, uint32_t arg)
 /* 0x5c7a34 (FSM): arg bit0 transcribe, bit1 ai_cue. */
 int32_t conversate_ui_action_interface_applied_5c7a34(uint8_t state, uint32_t arg)
 {
-    if (g2_conversate_iface_req == 0u) {
+    if (cm_get_req(CM_IREQ) == 0u) {
         CM_LOG(2u, fn_iapp, 1154u, 0x08000000u, m_iapp_none, s_iapp_none);
         return -1;
     }
     uint8_t transcribe = (uint8_t)(arg & 1u);
     uint8_t ai_cue = (uint8_t)((arg >> 1) & 1u);
-    int8_t idx = g2_conversate_iface_pending;
+    int8_t idx = CM_PEND(CM_IPEND);
     if ((uint8_t)idx >= 2u) {
         CM_LOG(2u, fn_iapp, 1163u, 0x08400000u, m_iapp_bad, s_iapp_bad, (int32_t)idx);
         if (display_driver_uled_mode_45a568() == 1u)
-            menu_item_report_value_46889a(g2_conversate_iface_req, 0u);
-        g2_conversate_iface_req = 0u;
-        g2_conversate_iface_pending = -1;
+            menu_item_report_value_46889a(cm_get_req(CM_IREQ), 0u);
+        cm_set_req(CM_IREQ, 0u);
+        CM_PEND(CM_IPEND) = -1;
         conversate_menu_timer_stop_5c76b8(1u);
         return -1;
     }
     uint8_t on = (idx == 0 ? transcribe : ai_cue) != 0u ? 1u : 0u;
     if (display_driver_uled_mode_45a568() == 1u)
-        menu_item_report_failed_4688aa(g2_conversate_iface_req, on);
+        menu_item_report_failed_4688aa(cm_get_req(CM_IREQ), on);
     menu_submenu_set_switch_4688ee(&g2_conversate_menu[1], idx, on);
     int32_t other = idx == 0 ? 1 : 0;
     uint8_t other_on = (other == 0 ? transcribe : ai_cue) != 0u ? 1u : 0u;
     if (menu_submenu_get_switch_4689bc(&g2_conversate_menu[1], other) != other_on)
         menu_submenu_set_switch_4688ee(&g2_conversate_menu[1], other, other_on);
-    g2_conversate_iface_req = 0u;
-    g2_conversate_iface_pending = -1;
+    cm_set_req(CM_IREQ, 0u);
+    CM_PEND(CM_IPEND) = -1;
     conversate_menu_timer_stop_5c76b8(1u);
     audio_conversate_machine_context_200e3aec[2] = transcribe;
     audio_conversate_machine_context_200e3aec[1] = ai_cue;
@@ -529,12 +544,12 @@ static void conversate_menu_cb_5c7c30(int32_t index, void *slot)
         menu_mode_set1_462d52();
         return;
     }
-    g2_conversate_lang_req = menu_cb_begin_loading_4685ce();
-    if (g2_conversate_lang_req != 0u) {
-        g2_conversate_lang_pending = (int8_t)index;
+    cm_set_req(CM_LREQ, menu_cb_begin_loading_4685ce());
+    if (cm_get_req(CM_LREQ) != 0u) {
+        CM_PEND(CM_LPEND) = (int8_t)index;
         conversate_menu_timer_start_5c76e8(0u);
     }
-    if (master != 0u && g2_conversate_lang_req != 0u) {
+    if (master != 0u && cm_get_req(CM_LREQ) != 0u) {
         const char *key = g2_conversate_lang_keys[index];
         (void)APP_PbConversateTxEncodeLangSwitchReq_5c84e0(key, strlen(key));
         CM_LOG(3u, fn_mcb, 1241u, 0x0c800000u, m_mcb, s_mcb, index, key);
@@ -568,10 +583,10 @@ static void conversate_interface_menu_cb_5c7d34(int32_t index, void *slot)
         transcribe = transcribe == 0u ? 1u : 0u;
     else
         ai_cue = ai_cue == 0u ? 1u : 0u;
-    g2_conversate_iface_req = menu_cb_begin_loading_4685ce();
-    if (g2_conversate_iface_req == 0u)
+    cm_set_req(CM_IREQ, menu_cb_begin_loading_4685ce());
+    if (cm_get_req(CM_IREQ) == 0u)
         return;
-    g2_conversate_iface_pending = (int8_t)index;
+    CM_PEND(CM_IPEND) = (int8_t)index;
     conversate_menu_timer_start_5c76e8(1u);
     if (master == 0u)
         return;
