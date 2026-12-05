@@ -1597,3 +1597,19 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Unchanged vs 8.4 (checked by ndiff): link_state_set, link_open, link_ready, count_fail, close_class,
   conn_params_set/get, rssi_sample, link_event, watch_disarm, em9305_update.
 - Bar (da): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:54 — D1c: 922 ble_diag GATT stall counter + hourly flush (build db)
+- GATT counters (RAM 0x20075264) are 28 B per role in 922: new u32 stall at +20, seq moves to +24.
+  New ble_diag_gatt_stall(link) 0x4ccc38 (inc32 under lock). _ringStallTick now calls it with link 2 before the
+  flush kick (0x4adfc0), which closes the W1a TODO. The other caller 0x4adc86 is in the ring touch unit (Ring Touch
+  stage).
+- ble_diag_flush 0x4cd154: the GATT record no longer starts from the ROM template; word 7 is the stall count (was
+  0xffffffff). The 28 B snapshot/clear follows from the struct.
+- Checked by ndiff, unchanged in 922 apart from pools: sec_fail/start/mic_fail/encrypted, bond_cleared/nvm_fail/
+  nvm_write, slave_event, gatt_disc_fail/cccd_write/rx/error (stride 24 -> 28 only), ring_scan_start/stop,
+  stall_pack/tag/count/begin/end, init.
+- ble_diag unit status: every 922 entry 0x4cba08..0x4cd784 now has C. Open D1 items outside the unit:
+  _bleCommProcMsg callers (0x4c86c8 session_end, 0x4c8ba0 manual + 0x4c8ba6 wait, 0x4c9196 hw_err + 0x4c919c wait),
+  WRITE_RSP/GATT-rx tracepoints in ble.comm (0x4c831e/0x4c842e/0x4c846e), APP_BleAdvWatchdogCheck 0x474180 ->
+  0x4c9658, EM9305 DFU retry and BOD replay.
+- Bar (db): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

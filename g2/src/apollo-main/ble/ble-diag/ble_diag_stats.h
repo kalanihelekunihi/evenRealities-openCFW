@@ -33,6 +33,7 @@ void ble_diag_recov_rl_abort(uint16_t drop);
 void ble_diag_recov_seq_note(uint32_t seq);
 uint8_t ble_diag_recov_wait(uint32_t timeout_ms);
 void ble_diag_hci_spi_err(uint32_t status, uint8_t dir, uint32_t pkt_len);
+void ble_diag_gatt_stall(uint8_t link); /* 0x4ccc38 */
 #endif
 void ble_diag_em9305_update(uint32_t status, uint8_t step, uint32_t detail, uint8_t extra);
 void ble_diag_link_state_set(uint8_t link, uint8_t state);

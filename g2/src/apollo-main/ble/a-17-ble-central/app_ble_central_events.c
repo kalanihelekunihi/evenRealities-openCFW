@@ -245,6 +245,7 @@ extern uint32_t osKernelGetTickCount(void);            /* 2.2.9.22 0x442880 */
 extern void WsfTimerStartMs(void *timer, uint32_t ms); /* 2.2.9.22 0x4d05e8 */
 extern void WsfTimerStop(void *timer);                 /* 2.2.9.22 0x4d05f6 */
 extern uint32_t compress_log_flush_kick_43d2ca(void);  /* 2.2.9.22 0x43d2ca */
+extern void ble_diag_gatt_stall(uint8_t link);         /* 2.2.9.22 0x4ccc38 */
 
 uint8_t g2_ring_stall_timer[16] __attribute__((aligned(4))); /* RAM 0x20075f14 wsfTimer_t */
 uint32_t g2_ring_stall_last_rx_tick;                     /* RAM 0x2007652c */
@@ -305,8 +306,7 @@ void _ringStallOnRx(uint8_t status) {
 }
 
 /* 0x4ADF28 (timer event 0xc4): every check past the threshold counts a miss round; the first one
- * marks the stall. TODO(D1): stock also counts the stall in the 922 bt diag role counters
- * (0x4ccc38(2)) right before the flush kick; that unit is not ported yet. */
+ * marks the stall, counts it in the bt diag GATT counters of link 2 (0x4ccc38) and kicks the flush. */
 void _ringStallTick(void) {
     if(g2_ring_stall_armed==0u) return;
     uint32_t now=osKernelGetTickCount();
@@ -318,6 +318,7 @@ void _ringStallTick(void) {
             g2_ring_stall_since_tick=now;
             MASTER_LOG(2u, fn_stall_tick, 975u, 0x08800000u,
                        "[STALL] link stalled: last_rx_age_s=%u miss_rounds=%u", age/1000u, g2_ring_stall_miss_rounds);
+            ble_diag_gatt_stall(2u); /* 0x4adfc0 */
             (void)compress_log_flush_kick_43d2ca();
         }
     }

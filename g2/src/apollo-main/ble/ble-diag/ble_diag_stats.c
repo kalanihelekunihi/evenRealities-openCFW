@@ -89,6 +89,9 @@ typedef struct {
     uint32_t tx;
     uint16_t last_handle;
     uint16_t pad;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t stall;        /* +20 (922, RAM 0x20075264, 28 B per role): ring link stall rounds */
+#endif
     uint32_t seq;
 } ble_diag_gatt_t;
 
@@ -1005,6 +1008,18 @@ void ble_diag_gatt_disc_start(uint8_t link)
     irq_restore(primask);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 922 0x4ccc38: count a ring link stall (_ringStallTick, ring touch watchdog). */
+void ble_diag_gatt_stall(uint8_t link)
+{
+    int32_t role = ble_diag_role_of(link);
+    if (role < 0) return;
+    uint32_t primask = g2_irq_save_47dce4();
+    ble_diag_inc32(&ble_diag_gatt[role].stall);
+    irq_restore(primask);
+}
+#endif
+
 /* 0x4ba66e (FUN_0053aa7c, FUN_0053adf0, APP_BleServerDiscCback) */
 void ble_diag_gatt_disc_fail(uint8_t link, uint8_t status, uint16_t handle, uint8_t retry,
                              uint8_t step, uint32_t detail)
@@ -1278,7 +1293,12 @@ void ble_diag_flush(uint32_t unused)
         sr[7] = sec[i].cleared;
         audio_uart_ring_wear_persist_48eb32(0x10a08u, 8u, sr);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        uint32_t gr[8]; /* 922 0x4cd59a: no template; word 7 is the stall count */
+        gr[7] = gatt[i].stall;
+#else
         uint32_t gr[8] = { 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0xffffffffu }; /* ROM template 0x76eccc */
+#endif
         gr[0] = ((uint32_t)link & 3u) | 0x160u;
         gr[1] = gatt[i].seq + 1u;
         gr[2] = since;
