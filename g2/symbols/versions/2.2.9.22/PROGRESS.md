@@ -3019,6 +3019,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   3745..3922), same levels/masks/strings, callees map through tsv; only pool words differ. The tsv new size
   (2420) runs into the next function at 0x566758. Untestable in sim: navigation location input.
 
+### 05:51 CST: AppDbShowNvmStatus 0x4842c0 (bar gr full)
+- display_ble_pair_failure_children.c: linecheck LINEONLY? candidate; per-site check: all 6 log sites +0x19c
+  (2545..2569 -> 2957..2981), same levels/masks/strings; real 922 body 0x4842c0..0x48457c (tsv size 414 is short).
+  Untestable in sim: NVM bond-record dump (needs bonded records).
+- Tracker (gr): changed 252 done / 209 todo / 87 noC; added covered 87 of 213, 126 uncovered (39,834 B).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

@@ -16,26 +16,26 @@ static const char path[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sou
  if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
   (void)compressed_log_output(mask,compact,compact,##__VA_ARGS__); \
 } while(0)
-/* Stock 0x47C2BC (FUN_0047c2bc, AppDbShowNvmStatus) */
+/* Stock 0x47C2BC (FUN_0047c2bc, AppDbShowNvmStatus); 2.2.9.22 0x4842c0: lines +0x19c only. */
 void audio_ble_pair_failure_prepare(void) {
     static const char fn[]="AppDbShowNvmStatus";
-    LOG(fn,4u,G2_FW_SINCE(2, 2, 7, 14, 0x9f1u, 0x84bu),0x10000000u,"=== AppDbShowNvmStatus ===","[ble.smpdb]=== AppDbShowNvmStatus ===");
+    LOG(fn,4u,G2_FW_SINCE(2, 2, 9, 22, 0xb8du, G2_FW_SINCE(2, 2, 7, 14, 0x9f1u, 0x84bu)),0x10000000u,"=== AppDbShowNvmStatus ===","[ble.smpdb]=== AppDbShowNvmStatus ===");
     uint32_t valid=0;
     audio_ble_privacy_cache_maintenance(0,1u);
     for(uint32_t i=0;i<10u;i++) {
         const uint8_t *row=audio_ble_mram_records_7ff000+i*256u;
         if(row[0x2fu]&&row[0x30u]&&row[0]&&row[0]!=0xffu) {
             valid++;
-            LOG(fn,4u,G2_FW_SINCE(2, 2, 7, 14, 0xa01u, 0x85bu),0x12000000u,
+            LOG(fn,4u,G2_FW_SINCE(2, 2, 9, 22, 0xb9du, G2_FW_SINCE(2, 2, 7, 14, 0xa01u, 0x85bu)),0x12000000u,
                 "Record[%d]: Valid=TRUE, KeyMask=0x%02x, Device=%02X:%02X:%02X:%02X:%02X:%02X",
                 "[ble.smpdb]Record[%d]: Valid=TRUE, KeyMask=0x%02x, Device=%02X:%02X:%02X:%02X:%02X:%02X",
                 i,row[0x2e],row[5],row[4],row[3],row[2],row[1],row[0]);
         }
     }
-    LOG(fn,4u,G2_FW_SINCE(2, 2, 7, 14, 0xa06u, 0x860u),0x10800000u,"NVM Status:%d/%d records valid","[ble.smpdb]NVM Status:%d/%d records valid",valid,10u);
-    LOG(fn,4u,G2_FW_SINCE(2, 2, 7, 14, 0xa07u, 0x861u),0x10400000u,"NVM Address: 0x%08x","[ble.smpdb]NVM Address: 0x%08x",(uint32_t)(uintptr_t)audio_ble_mram_records_7ff000);
-    LOG(fn,4u,G2_FW_SINCE(2, 2, 7, 14, 0xa08u, 0x862u),0x10800000u,"Record Size: %d bytes (%d words)","[ble.smpdb]Record Size: %d bytes (%d words)",256u,64u);
-    LOG(fn,4u,G2_FW_SINCE(2, 2, 7, 14, 0xa09u, 0x863u),0x10000000u,"=== End AppDbShowNvmStatus ===","[ble.smpdb]=== End AppDbShowNvmStatus ===");
+    LOG(fn,4u,G2_FW_SINCE(2, 2, 9, 22, 0xba2u, G2_FW_SINCE(2, 2, 7, 14, 0xa06u, 0x860u)),0x10800000u,"NVM Status:%d/%d records valid","[ble.smpdb]NVM Status:%d/%d records valid",valid,10u);
+    LOG(fn,4u,G2_FW_SINCE(2, 2, 9, 22, 0xba3u, G2_FW_SINCE(2, 2, 7, 14, 0xa07u, 0x861u)),0x10400000u,"NVM Address: 0x%08x","[ble.smpdb]NVM Address: 0x%08x",(uint32_t)(uintptr_t)audio_ble_mram_records_7ff000);
+    LOG(fn,4u,G2_FW_SINCE(2, 2, 9, 22, 0xba4u, G2_FW_SINCE(2, 2, 7, 14, 0xa08u, 0x862u)),0x10800000u,"Record Size: %d bytes (%d words)","[ble.smpdb]Record Size: %d bytes (%d words)",256u,64u);
+    LOG(fn,4u,G2_FW_SINCE(2, 2, 9, 22, 0xba5u, G2_FW_SINCE(2, 2, 7, 14, 0xa09u, 0x863u)),0x10000000u,"=== End AppDbShowNvmStatus ===","[ble.smpdb]=== End AppDbShowNvmStatus ===");
 }
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 /* 2.2.7.14 0x47e424: returns whether the record was cleared; any key bit (0x0f) counts as a pairing. */
