@@ -2296,6 +2296,15 @@ line 0x17c -> 437). So E2 = evenhub pb layer for 922 (descriptor graph like conv
 lines; this is the evenhub_data_parser item), then E3 = callers (parser validate 0x4ec742/0x4ecc14, page_create/
 rebuild apply, ui_event_handler 0x4f486a tick / 0x4f4996 exit, 0x4a40d6 switch response, 0x4a4138 timeout).
 
+### 23:50 (Mac clock) older-version boot sims after the conversate UI ctx link correction
+Snapshots of the relinked c7b67266d-tree links (v22922/old-sim/<ver>) and the stock images (v22922/stock-sim/<ver>:
+6.10 = vdiff/2.2.7.14/old.app.bin, 7.14 = vdiff/2.2.7.14/new.app.bin, 8.4 = vdiff/2.2.8.4/new.app.bin), each through
+paired.sh (logs v22922/paired-old22610/old22714/old2284 and paired-stk*):
+- 2.2.6.10 ours: DFU_SAME, HCI 924, adv 1, display 2, faults 0; stock: DFU_SAME, HCI 924, adv 1, display 2, faults 0.
+- 2.2.7.14 ours: DFU_SAME, HCI 924, adv 1, display 2, faults 0; stock: the same.
+- 2.2.8.4 ours: DFU_SAME, HCI 924, adv 1, display 2, faults 0; stock: the same.
+No regression; nothing to fix.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
