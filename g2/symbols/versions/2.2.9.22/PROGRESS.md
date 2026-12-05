@@ -2451,6 +2451,24 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
 - Untestable in the sim (needs the phone app's navigation stream): all of the above; checked site by site against
   v22922/d1/nav922.dis / nav84.dis.
 
+### onboarding menu O1: span 0x51EC16 module in C, unwired (01:09 CST; bar ey: ident 238 DIFF = base, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+- Put in ui/x-05-onboarding/ui_onboarding_main_menu.c (home of the 8.4 ui_onboarding_menu_create 0x4AD41C that 922
+  removed; not a-19 as scoped), 922-gated, from v22922/d1/onbmenu922.dis. Ctx RAM 0x20004a58 (0x9c: root, panel,
+  item/icon/label/badge[8], mode +0x88, sel[2] +0x8c, count +0x94, inited +0x98). Rows: ROM 0x6f9d4c (8 feature rows,
+  same icons/keys as the menu built-ins) and 0x73cbe4 (5 settings rows, arrow 0x79acbc on TRANSLATE_FROM / BRIGHTNESS).
+- Functions: pad_all 51ebe4, text_width 51ec16, layout 51ec84, refresh 51ed32, build_features 51ede0, build_settings
+  51eeea, set_mode 51f03e, anim exec 51f082 / 51f08a, delay anim 51f08c (200 ms), slide 51f0f6 (250 ms), init 51f180,
+  reset 51f364, show 51f37c, hide 51f3d8, slide_in 51f404, slide_out 51f41a, select 51f43a, selected 51f468,
+  step 51f48e, width 51f504.
+- Next O2 (wiring; each site is inside a changed onboarding main-page function that needs its own 922 pass):
+  init <- ui_Onboarding_menu_init 0x4bcb44 <- ui_onboarding_main_create 0x4bcd02 (that function also calls the new
+  translate page 0x51f610, span 0x51F58A, not in C yet); reset <- 0x4bcd7c; show <- 0x4b9b3e; hide <- 0x4ba0b2,
+  0x4bb978, 0x4bb9fc, 0x4bba7c, 0x4bbed8; slide_in <- 0x4bbc76, 0x4bbd42; slide_out <- 0x4bbcba, 0x4bbd86;
+  select <- 0x4bbd3a; selected <- 0x4ba516, 0x4bb08a; step <- 0x4bb054, 0x4bb074; width <- 0x4bc438.
+- i18n scope (not started): key blob g2_stock_ram_20002928 (system/stock-ram/stock_ram_cells.c, 0x9d words, sorted,
+  bsearch) must become 0xae under 922 (stock 0x20002f14), and every audio_uart_locale_data_<lang> array
+  (system/context-registry/display_context_registry.c lists the packs) needs the 922 strings in the new order.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

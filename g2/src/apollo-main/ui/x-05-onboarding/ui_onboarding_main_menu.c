@@ -11,6 +11,7 @@
  * three functions. Compilation is not byte identity. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define LV_SIZE_CONTENT             0x3fffffff
 #define LV_OBJ_FLAG_HIDDEN          0x1u
@@ -288,3 +289,432 @@ void ui_onboarding_main_destroy_4abba4(void)
         g2_onboarding_event_fifo = NULL;
     }
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22: new onboarding side-menu module, span 0x51EC16..0x51F557 (no own strings; the stock
+ * build replaced ui_onboarding_menu_create 8.4 0x4AD41C and onboarding_menu_show/hide_with_animation with
+ * it). Context = RAM 0x20004a58 (0x9c bytes). Written from v22922/d1/onbmenu922.dis. Not wired yet:
+ * ui_Onboarding_menu_init 0x4bcb44 and the onboarding main-page callers come next. ---- */
+#define ONB2_ITEMS        8
+#define ONB2_ROW_HEIGHT   50
+#define ONB2_MODE_NONE    2u
+typedef struct {
+    void *root;                 /* +0x00 */
+    void *panel;                /* +0x04 bordered list */
+    void *item[ONB2_ITEMS];     /* +0x08 rows */
+    void *icon[ONB2_ITEMS];     /* +0x28 */
+    void *label[ONB2_ITEMS];    /* +0x48 */
+    void *badge[ONB2_ITEMS];    /* +0x68 submenu arrow */
+    uint8_t mode;               /* +0x88 0 = feature list, 1 = settings list, 2 = none */
+    uint8_t pad_89[3];
+    int32_t sel[2];             /* +0x8c per mode */
+    int32_t count;              /* +0x94 */
+    uint8_t inited;             /* +0x98 */
+    uint8_t pad_99[3];
+} g2_onboarding_menu2_t;
+_Static_assert(sizeof(g2_onboarding_menu2_t) == 0x9cu, "stock ctx 0x9c");
+
+typedef struct {
+    const void *icon;           /* +0 */
+    const char *key;            /* +4 i18n key */
+    uint8_t flag;               /* +8 */
+    uint8_t has_arrow;          /* +9 */
+    uint8_t pad_a[2];
+} g2_onboarding_menu2_row_t;
+_Static_assert(sizeof(g2_onboarding_menu2_row_t) == 12u, "stock row stride");
+
+typedef struct {
+    void *var; void *exec_cb; void *custom_exec_cb; void *start_cb; void *completed_cb; void *deleted_cb;
+    void *get_value_cb; void *user_data; void *path_cb;
+    int32_t start_value, current_value, end_value, duration, act_time;
+    uint32_t playback_delay, playback_duration;
+    uint8_t rest[0x20];
+} g2_onb2_anim_t; /* LVGL 9 lv_anim_t, 0x60 bytes */
+
+struct g2_icon_descriptor;
+extern const struct g2_icon_descriptor g2_img_dsc_76e7dc, g2_img_dsc_76a24c, g2_img_dsc_772960,
+    g2_img_dsc_773a00, g2_img_dsc_76e638, g2_img_dsc_76b6f8, g2_img_dsc_76a94c, g2_img_dsc_771dac;
+extern const struct g2_icon_descriptor g2_img_dsc_922_79acbc; /* submenu arrow, 24x24 */
+extern void *aeabi_memset_43c0e4(void *dst, uint32_t len, int32_t value);
+extern void audio_uart_page_43f4c0(void *obj, int32_t w, int32_t h);   /* lv_obj_set_size */
+extern void audio_uart_page_43f0e0(void *obj, int32_t x);              /* lv_obj_set_x */
+extern void audio_uart_page_43f142(void *obj, int32_t y);              /* lv_obj_set_y */
+extern int32_t audio_uart_lv_obj_x_43fc70(void *obj);                  /* lv_obj_get_x */
+extern void audio_uart_display_audio_reset_441488(void *obj, uint32_t opa, uint32_t sel); /* opa */
+extern void style_prop_2d_441478(void *obj, uint32_t v, uint32_t sel); /* clip_corner */
+extern void audio_uart_page_layout_499678(void *label, uint32_t mode); /* lv_label_set_long_mode */
+extern int32_t audio_uart_text_line_width_489934(const char *text, uint32_t length,
+                                                 const void *font, int32_t letter_spacing);
+extern uint32_t g2_log_module_length(const char *);                    /* strlen */
+extern void audio_uart_lv_anim_init_4503d6(g2_onb2_anim_t *anim);
+extern void *audio_uart_lv_anim_start_450408(const g2_onb2_anim_t *anim);
+extern void audio_uart_lv_anim_values_4506ce(g2_onb2_anim_t *anim, int32_t start, int32_t end);
+extern int32_t lv_anim_path_linear(const g2_onb2_anim_t *anim);
+extern int32_t lv_anim_path_ease_out(const g2_onb2_anim_t *anim);
+extern int32_t lv_anim_path_ease_in(const g2_onb2_anim_t *anim);
+
+g2_onboarding_menu2_t g2_onboarding_menu2_20004a58; /* RAM 0x20004a58 */
+
+/* ROM 0x6f9d4c: feature rows (same icons/keys as the main menu built-ins). */
+static const g2_onboarding_menu2_row_t onb2_rows_a_6f9d4c[ONB2_ITEMS] = {
+    {&g2_img_dsc_76e7dc, "ID_MENU_NOTIFICATIONS", 1u, 0u, {0u, 0u}},
+    {&g2_img_dsc_76a24c, "ID_MENU_CONVERSATE", 1u, 0u, {0u, 0u}},
+    {&g2_img_dsc_772960, "ID_MENU_TELEPROMPT", 1u, 0u, {0u, 0u}},
+    {&g2_img_dsc_773a00, "ID_MENU_TRANSLATE", 1u, 0u, {0u, 0u}},
+    {&g2_img_dsc_76e638, "ID_MENU_NAVIGATE", 1u, 0u, {0u, 0u}},
+    {&g2_img_dsc_76b6f8, "ID_MENU_EVEN_AI", 1u, 0u, {0u, 0u}},
+    {&g2_img_dsc_76a94c, "ID_MENU_DASHBOARD", 1u, 0u, {0u, 0u}},
+    {&g2_img_dsc_771dac, "ID_MENU_SILENT_MODE", 1u, 0u, {0u, 0u}},
+};
+/* ROM 0x73cbe4: settings rows (no icons; +9 = submenu arrow). */
+static const g2_onboarding_menu2_row_t onb2_rows_b_73cbe4[5] = {
+    {NULL, "ID_GENERAL_DISPLAY_OFF", 0u, 0u, {0u, 0u}},
+    {NULL, "ID_TRANSLATE_FROM", 0u, 1u, {0u, 0u}},
+    {NULL, "ID_GENERAL_BRIGHTNESS", 0u, 1u, {0u, 0u}},
+    {NULL, "ID_NAVIGATE_END_SESSION", 0u, 0u, {0u, 0u}},
+    {NULL, "ID_GENERAL_CLOSE", 0u, 0u, {0u, 0u}},
+};
+
+static const char *onb2_tr(const char *key)
+{
+    return audio_uart_page_45fffe(key, audio_uart_page_460084(key));
+}
+
+/* 0x51ebe4 */
+static void onb2_pad_all_51ebe4(void *obj, int32_t v, uint32_t sel)
+{
+    lv_obj_set_style_pad_left(obj, v, sel);
+    lv_obj_set_style_pad_right(obj, v, sel);
+    lv_obj_set_style_pad_top(obj, v, sel);
+    lv_obj_set_style_pad_bottom(obj, v, sel);
+}
+
+/* 0x51ec16: widest translated row text, clamped to [min, max]. */
+static int32_t onb2_text_width_51ec16(const g2_onboarding_menu2_row_t *rows, int32_t count, int32_t min, int32_t max)
+{
+    int32_t width = 0;
+    for (int32_t i = 0; i < count; i++) {
+        const char *text = onb2_tr(rows[i].key);
+        const int32_t w = audio_uart_text_line_width_489934(
+            text, g2_log_module_length(text), (const void *)(uintptr_t)audio_uart_ring_secondary_head_cell, 0);
+        if (width < w)
+            width = w;
+    }
+    if (width < min)
+        width = min;
+    if (max < width)
+        width = max;
+    return width;
+}
+
+/* 0x51ec84: size root / panel / rows from the text width; returns the text width. */
+static int32_t onb2_layout_51ec84(const g2_onboarding_menu2_row_t *rows, int32_t count, int32_t min, int32_t max)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    const int32_t text_w = onb2_text_width_51ec16(rows, count, min, max);
+    const int32_t row_w = (text_w + 84 + 1) & ~1;
+    const int32_t panel_w = row_w + 2;
+    audio_uart_page_43f4c0(m->root, panel_w + 16, ONB_PAGE_HEIGHT);
+    onb2_pad_all_51ebe4(m->root, 0, 0);
+    audio_uart_page_43f4c0(m->panel, panel_w, ONB_PAGE_HEIGHT);
+    audio_uart_page_43f0e0(m->panel, display_driver_uled_mode_45a568() == 2u ? 16 : 0);
+    audio_uart_page_43f142(m->panel, 0);
+    lv_obj_set_style_pad_top(m->panel, 19, 0);
+    lv_obj_set_style_pad_bottom(m->panel, 19, 0);
+    lv_obj_set_style_pad_left(m->panel, 0, 0);
+    lv_obj_set_style_pad_right(m->panel, 0, 0);
+    for (int32_t i = 0; i < ONB2_ITEMS; i++) {
+        audio_uart_page_43f4c0(m->item[i], row_w, ONB2_ROW_HEIGHT);
+        audio_uart_page_43f09a(m->item[i], 0, ONB2_ROW_HEIGHT * i);
+    }
+    return text_w;
+}
+
+/* 0x51ed32: highlight the selected row of the current mode. */
+static void onb2_refresh_51ed32(void)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    const int32_t sel = m->sel[m->mode]; /* stock reads +0x8c + 4 * mode, also for mode 2 */
+    for (int32_t i = 0; i < m->count; i++) {
+        const uint8_t active = (i == sel) ? 1u : 0u;
+        const uint32_t color = audio_uart_page_44104c(active ? 0xffffffu : 0x555555u);
+        audio_uart_page_44129e(m->item[i], active ? 50u : 0u, 0);
+        audio_uart_page_44140e(m->label[i], color, 0);
+        audio_uart_page_4413ce(m->icon[i], active ? 255u : 64u, 0);
+        audio_uart_page_4413ce(m->badge[i], active ? 255u : 80u, 0);
+    }
+}
+
+/* 0x51ede0: mode 0, the eight feature rows (icon + label), five shown. */
+static void onb2_build_features_51ede0(void)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    const g2_onboarding_menu2_row_t *rows = onb2_rows_a_6f9d4c;
+    m->count = ONB2_ITEMS;
+    const int32_t text_w = onb2_layout_51ec84(rows, m->count, 0, 176);
+    for (int32_t i = 0; i < ONB2_ITEMS; i++) {
+        audio_uart_page_43dfa4(m->item[i], LV_OBJ_FLAG_HIDDEN);
+        audio_uart_page_498680(m->icon[i], rows[i].icon);
+        audio_uart_page_43f4c0(m->icon[i], 24, 24);
+        audio_uart_page_43dfa4(m->icon[i], LV_OBJ_FLAG_HIDDEN);
+        audio_uart_page_43f09a(m->icon[i], 24, 12);
+        audio_uart_page_49942e(m->label[i], onb2_tr(rows[i].key));
+        audio_uart_page_43f506(m->label[i], text_w);
+        audio_uart_page_43f568(m->label[i],
+                               ((const int32_t *)(uintptr_t)audio_uart_ring_secondary_head_cell)[3]); /* line_height */
+        audio_uart_page_layout_499678(m->label[i], 1u);
+        audio_uart_page_43dfa4(m->label[i], LV_OBJ_FLAG_HIDDEN);
+        audio_uart_page_43f09a(m->label[i], 60, 10);
+        audio_uart_page_43ded4(m->badge[i], LV_OBJ_FLAG_HIDDEN);
+    }
+    for (int32_t i = 5; i < ONB2_ITEMS; i++)
+        audio_uart_page_43ded4(m->item[i], LV_OBJ_FLAG_HIDDEN);
+}
+
+/* 0x51eeea: mode 1, the five settings rows (label + optional arrow). */
+static void onb2_build_settings_51eeea(void)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    const g2_onboarding_menu2_row_t *rows = onb2_rows_b_73cbe4;
+    const uint32_t dims = ((const uint32_t *)(const void *)&g2_img_dsc_922_79acbc)[1];
+    m->count = 5;
+    const int32_t text_w = onb2_layout_51ec84(rows, m->count, 142, 205);
+    const int32_t arrow_h = (int32_t)(dims >> 16);
+    const int32_t arrow_x = ((text_w + 84 + 1) & ~1) - 24 - (int32_t)(uint16_t)dims;
+    for (int32_t i = 0; i < 5; i++) {
+        audio_uart_page_43dfa4(m->item[i], LV_OBJ_FLAG_HIDDEN);
+        audio_uart_page_43ded4(m->icon[i], LV_OBJ_FLAG_HIDDEN);
+        audio_uart_page_49942e(m->label[i], onb2_tr(rows[i].key));
+        audio_uart_page_43f506(m->label[i], text_w);
+        audio_uart_page_43f568(m->label[i],
+                               ((const int32_t *)(uintptr_t)audio_uart_ring_secondary_head_cell)[3]); /* line_height */
+        audio_uart_page_layout_499678(m->label[i], 1u);
+        audio_uart_page_43dfa4(m->label[i], LV_OBJ_FLAG_HIDDEN);
+        audio_uart_page_43f09a(m->label[i], 24, 10);
+        if (rows[i].has_arrow != 0u) {
+            audio_uart_page_498680(m->badge[i], &g2_img_dsc_922_79acbc);
+            audio_uart_page_43f4c0(m->badge[i], LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+            audio_uart_page_43dfa4(m->badge[i], LV_OBJ_FLAG_HIDDEN);
+            audio_uart_page_43f09a(m->badge[i], arrow_x, (ONB2_ROW_HEIGHT - arrow_h) / 2);
+        } else {
+            audio_uart_page_43ded4(m->badge[i], LV_OBJ_FLAG_HIDDEN);
+        }
+    }
+    for (int32_t i = 5; i < ONB2_ITEMS; i++)
+        audio_uart_page_43ded4(m->item[i], LV_OBJ_FLAG_HIDDEN);
+}
+
+/* 0x51f03e */
+void onboarding_menu2_set_mode_51f03e(uint8_t mode)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    if (m->inited == 0u || mode >= 2u || m->mode == mode)
+        return;
+    m->mode = mode;
+    if (mode == 1u)
+        onb2_build_settings_51eeea();
+    else
+        onb2_build_features_51ede0();
+    onb2_refresh_51ed32();
+    audio_uart_page_43f66c(m->root);
+}
+
+/* 0x51f082 / 0x51f08a: anim exec callbacks. */
+static void onb2_anim_set_x_51f082(void *obj, int32_t v)
+{
+    audio_uart_page_43f0e0(obj, v);
+}
+static void onb2_anim_nop_51f08a(void *obj, int32_t v)
+{
+    (void)obj;
+    (void)v;
+}
+
+/* 0x51f08c: 200 ms no-op anim on the root, used as a delay before completed_cb. */
+static int32_t onb2_delay_51f08c(void *completed_cb)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    g2_onb2_anim_t a;
+    if (m->inited == 0u || m->root == NULL)
+        return 0;
+    audio_uart_lv_anim_init_4503d6(&a);
+    a.var = m->root;
+    audio_uart_lv_anim_values_4506ce(&a, 0, 0);
+    a.duration = 200;
+    a.exec_cb = (void *)onb2_anim_nop_51f08a;
+    a.path_cb = (void *)lv_anim_path_linear;
+    if (completed_cb != NULL)
+        a.completed_cb = completed_cb;
+    audio_uart_lv_anim_start_450408(&a);
+    return 1;
+}
+
+/* 0x51f0f6: 250 ms x slide of the root. */
+static int32_t onb2_slide_51f0f6(int32_t from, int32_t to, void *path_cb, void *completed_cb)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    g2_onb2_anim_t a;
+    if (m->inited == 0u || m->root == NULL)
+        return 0;
+    audio_uart_page_43dfa4(m->root, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43f0e0(m->root, from);
+    audio_uart_lv_anim_init_4503d6(&a);
+    a.var = m->root;
+    audio_uart_lv_anim_values_4506ce(&a, from, to);
+    a.duration = 250;
+    a.exec_cb = (void *)onb2_anim_set_x_51f082;
+    a.path_cb = path_cb;
+    if (completed_cb != NULL)
+        a.completed_cb = completed_cb;
+    audio_uart_lv_anim_start_450408(&a);
+    return 1;
+}
+
+int32_t onboarding_menu2_width_51f504(void);
+void onboarding_menu2_hide_51f3d8(void);
+
+/* 0x51f180: build the module on parent (entry; called by ui_Onboarding_menu_init 0x4bcb44). */
+int32_t onboarding_menu2_init_51f180(void *parent)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    if (parent == NULL)
+        return -1;
+    aeabi_memset_43c0e4(m, sizeof(*m), 0);
+    m->mode = ONB2_MODE_NONE;
+    m->sel[0] = 3;
+    m->sel[1] = 0;
+    m->root = audio_uart_page_43de82(parent);
+    audio_uart_page_44127e(m->root, audio_uart_page_44104c(0), 0);
+    audio_uart_page_44129e(m->root, 255u, 0);
+    lv_obj_set_style_border_width(m->root, 0, 0);
+    lv_obj_set_style_radius(m->root, 0, 0);
+    onb2_pad_all_51ebe4(m->root, 0, 0);
+    audio_uart_page_43dfa4(m->root, LV_OBJ_FLAG_CLICKABLE);
+    audio_uart_page_43dfa4(m->root, LV_OBJ_FLAG_SCROLLABLE);
+    audio_uart_page_43ded4(m->root, LV_OBJ_FLAG_FLOATING);
+    m->panel = audio_uart_page_43de82(m->root);
+    audio_uart_page_43f09a(m->panel, 0, 0);
+    audio_uart_page_44127e(m->panel, audio_uart_page_44104c(0), 0);
+    audio_uart_page_44129e(m->panel, 255u, 0);
+    lv_obj_set_style_border_width(m->panel, 1, 0);
+    audio_uart_page_4412ec(m->panel, audio_uart_page_44104c(0xffffffu), 0);
+    lv_obj_set_style_radius(m->panel, 6, 0);
+    style_prop_2d_441478(m->panel, 0u, 0);
+    audio_uart_page_43dfa4(m->panel, LV_OBJ_FLAG_CLICKABLE);
+    audio_uart_page_43dfa4(m->panel, LV_OBJ_FLAG_SCROLLABLE);
+    for (int32_t i = 0; i < ONB2_ITEMS; i++) {
+        m->item[i] = audio_uart_page_43de82(m->panel);
+        audio_uart_page_44127e(m->item[i], audio_uart_page_44104c(0), 0);
+        audio_uart_page_44129e(m->item[i], 0u, 0);
+        lv_obj_set_style_border_width(m->item[i], 0, 0);
+        onb2_pad_all_51ebe4(m->item[i], 0, 0);
+        audio_uart_page_43dfa4(m->item[i], LV_OBJ_FLAG_CLICKABLE);
+        audio_uart_page_43dfa4(m->item[i], LV_OBJ_FLAG_SCROLLABLE);
+        m->icon[i] = audio_uart_page_498668(m->item[i]);
+        audio_uart_page_44127e(m->icon[i], audio_uart_page_44104c(0), 0);
+        m->label[i] = audio_uart_page_499416(m->item[i]);
+        audio_uart_page_43f568(m->label[i], LV_SIZE_CONTENT);
+        audio_uart_page_44143e(m->label[i], audio_uart_ring_secondary_head_cell, 0);
+        m->badge[i] = audio_uart_page_498668(m->item[i]);
+        audio_uart_page_43ded4(m->badge[i], LV_OBJ_FLAG_HIDDEN);
+    }
+    m->inited = 1u;
+    onboarding_menu2_set_mode_51f03e(0u);
+    onboarding_menu2_hide_51f3d8();
+    return 0;
+}
+
+/* 0x51f364 */
+void onboarding_menu2_reset_51f364(void)
+{
+    aeabi_memset_43c0e4(&g2_onboarding_menu2_20004a58, sizeof(g2_onboarding_menu2_20004a58), 0);
+    g2_onboarding_menu2_20004a58.mode = ONB2_MODE_NONE;
+}
+
+/* 0x51f37c: switch mode and show (no slide); offscreen unless at_origin. */
+void onboarding_menu2_show_51f37c(uint8_t mode, uint8_t visible, uint8_t panel_opa, uint8_t at_origin)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    if (m->inited == 0u)
+        return;
+    onboarding_menu2_set_mode_51f03e(mode);
+    if (visible == 0u) {
+        onboarding_menu2_hide_51f3d8();
+        return;
+    }
+    audio_uart_page_43dfa4(m->root, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_display_audio_reset_441488(m->root, 255u, 0);
+    audio_uart_display_audio_reset_441488(m->panel, panel_opa, 0);
+    audio_uart_page_43f0e0(m->root, at_origin != 0u ? 0 : -onboarding_menu2_width_51f504());
+}
+
+/* 0x51f3d8 */
+void onboarding_menu2_hide_51f3d8(void)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    if (m->inited == 0u || m->root == NULL)
+        return;
+    audio_uart_page_43f0e0(m->root, -onboarding_menu2_width_51f504());
+    audio_uart_page_43ded4(m->root, LV_OBJ_FLAG_HIDDEN);
+}
+
+/* 0x51f404 */
+int32_t onboarding_menu2_slide_in_51f404(void *completed_cb)
+{
+    return onb2_slide_51f0f6(-onboarding_menu2_width_51f504(), 0, (void *)lv_anim_path_ease_out, completed_cb);
+}
+
+/* 0x51f41a */
+int32_t onboarding_menu2_slide_out_51f41a(void *completed_cb)
+{
+    const int32_t w = onboarding_menu2_width_51f504();
+    return onb2_slide_51f0f6(audio_uart_lv_obj_x_43fc70(g2_onboarding_menu2_20004a58.root), -w,
+                             (void *)lv_anim_path_ease_in, completed_cb);
+}
+
+/* 0x51f43a */
+void onboarding_menu2_select_51f43a(int32_t index)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    if (m->inited == 0u || index < -1 || index >= m->count)
+        return;
+    m->sel[m->mode] = index;
+    onb2_refresh_51ed32();
+}
+
+/* 0x51f468 */
+int32_t onboarding_menu2_selected_51f468(void)
+{
+    const g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    if (m->inited == 0u || m->mode >= 2u)
+        return -1;
+    return m->sel[m->mode];
+}
+
+/* 0x51f48e: step the selection (wraps; from none: first/last), then the 200 ms delay anim. */
+int32_t onboarding_menu2_step_51f48e(int32_t dir, void *completed_cb)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    int32_t sel;
+    if (m->inited == 0u || m->mode >= 2u || dir == 0)
+        return 0;
+    sel = m->sel[m->mode];
+    if (sel < 0)
+        sel = (dir >= 1) ? 0 : m->count - 1;
+    else
+        sel = (sel + ((dir >= 1) ? 1 : -1) + m->count) % m->count;
+    m->sel[m->mode] = sel;
+    onb2_refresh_51ed32();
+    return onb2_delay_51f08c(completed_cb);
+}
+
+/* 0x51f504 */
+int32_t onboarding_menu2_width_51f504(void)
+{
+    g2_onboarding_menu2_t *m = &g2_onboarding_menu2_20004a58;
+    if (m->inited == 0u || m->root == NULL)
+        return 0;
+    audio_uart_page_43f66c(m->root);
+    return audio_uart_lv_obj_width_43fd9e(m->root);
+}
+#endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
