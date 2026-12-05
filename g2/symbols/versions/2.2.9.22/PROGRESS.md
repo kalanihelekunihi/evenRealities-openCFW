@@ -3103,6 +3103,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   * health_ext_widget_page_create reader (rows < 5 cap, LOOKING_GOOD vs GATHERING_INSIGHTS on status 2).
 - _AppDbUpdateNVM: 19 -> 20 log sites with level changes around 1227..1256; needs string-aligned per-site work.
 
+## 06:45 CST health insight cluster, stage 1 (bar gy, unwired)
+- Store growth gated: g2_health_data is 0x5f8 bytes in 2.2.9.22 (0x5d0 before); g2_health_store_t gets insight_status (+0x5cd) and, under `#if`, snapshot_date[10] (+0x5d0). health_data_reset's memset follows (0x5f8, matches 922 0x51399a).
+- Line gates: save_single/save_mult/convert_from_pb +45, convert_highlight_from_pb 567.
+- New unwired 922 functions: health_data_highlight_snapshot_reset (0x513828), health_data_highlight_date_is_stale (0x51385a), health_data_clear_highlight (0x5139b0, lines 123/130).
+- g2_health_pb_mult_highlight_t gains flag314 and status (+0x315).
+- Bar gy: 2723/2723, ident set identical (3 checked), sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+- Stage 2 (wiring) next: pb tag 3, PB_RxHealthMultHighlight logs, save_single/save_mult_highlight 922 rewrites, Health_Page_Reflash clear, Dashboard INIT stale-date clear, health_ext_widget_page_create placeholder/rows.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

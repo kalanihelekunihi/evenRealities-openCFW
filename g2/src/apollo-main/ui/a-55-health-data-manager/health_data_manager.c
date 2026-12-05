@@ -18,6 +18,7 @@
 #include <stddef.h>
 
 #include "g2_health_data_manager.h"
+#include "g2_fw_version.h"
 
 #define HEALTH_METRIC_SLOTS       8u
 #define HEALTH_HIGHLIGHT_SLOTS    5u
@@ -49,11 +50,15 @@ typedef struct {
     g2_health_metric_rec_t metric[HEALTH_METRIC_SLOTS];         /* +0x004 */
     uint32_t highlight_count;                                   /* +0x0c4 */
     g2_health_highlight_rec_t highlight[HEALTH_HIGHLIGHT_SLOTS];/* +0x0c8 */
-    uint8_t pad5cd[3];
+    uint8_t insight_status;  /* +0x5cd: 2.2.9.22 snapshot status (3 none/cleared, 1 saved, else from the phone) */
+    uint8_t pad5ce[2];
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t snapshot_date[10]; /* +0x5d0: 2.2.9.22 day the highlights were saved (am_hal_rtc_time_t words) */
+#endif
 } g2_health_store_t;
 _Static_assert(offsetof(g2_health_store_t, highlight_count) == 0xc4u, "highlight count");
 _Static_assert(offsetof(g2_health_store_t, highlight) == 0xc8u, "highlights");
-_Static_assert(sizeof(g2_health_store_t) == 0x5d0u, "health record");
+_Static_assert(sizeof(g2_health_store_t) == G2_FW_SINCE(2, 2, 9, 22, 0x5f8u, 0x5d0u), "health record");
 
 extern g2_health_store_t g2_health_data; /* RAM 0x200f41b4 */
 
@@ -146,6 +151,65 @@ uint8_t health_data_convert_from_pb_559d82(const g2_health_pb_data_t *pb, g2_hea
 uint8_t health_data_convert_highlight_from_pb_55a230(const g2_health_pb_highlight_t *pb,
                                                      g2_health_highlight_rec_t *rec);
 
+/* 2.2.9.22: save_single / save_mult / convert_from_pb log lines are +45. */
+#define HDM_L45(x) G2_FW_SINCE(2, 2, 9, 22, (x) + 45u, (x))
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 highlight snapshot (status byte +0x5cd, saved-on date +0x5d0). */
+#define HEALTH_SNAPSHOT_NONE  3u /* cleared / nothing saved */
+#define HEALTH_SNAPSHOT_SAVED 1u
+extern uint32_t service_time_current_epoch_get(void);                          /* 2.2.9.22 0x44b82e */
+extern void service_time_epoch_to_calendar(uint32_t epoch, uint32_t out[10]);  /* 2.2.9.22 0x44b768 */
+extern void *aeabi_memcpy4_439c04(void *dst, const void *src, uint32_t len);   /* 2.2.9.22 0x439c04 */
+static const char fn_clear_hl[] = "health_data_clear_highlight";                   /* ROM 0x7942a4 */
+static const char lock_fail[] = "Failed to lock storage";                          /* ROM 0x7a0778 */
+static const char lock_fail_s[] = "[health.data_mgr]Failed to lock storage";       /* ROM 0x770e90 */
+static const char hl_cleared[] = "Health highlight snapshot cleared";              /* ROM 0x77bf68 */
+static const char hl_cleared_s[] = "[health.data_mgr]Health highlight snapshot cleared"; /* ROM 0x74df6c */
+
+/* 2.2.9.22 0x513828 (caller holds the storage lock): drop all highlights, status "none", no date. */
+void health_data_highlight_snapshot_reset(void)
+{
+    g2_health_store_t *store = &g2_health_data;
+    (void)aeabi_memset_43c0e4(store->highlight, sizeof store->highlight, 0);
+    store->highlight_count = 0u;
+    store->insight_status = HEALTH_SNAPSHOT_NONE;
+    (void)aeabi_memset_43c0e4(store->snapshot_date, sizeof store->snapshot_date, 0);
+}
+
+/* 2.2.9.22 0x51385a: 1 when a valid saved-on date exists and is not today. */
+uint8_t health_data_highlight_date_is_stale(void)
+{
+    uint32_t saved[10];
+    uint32_t today[10];
+    (void)aeabi_memset_43c0e4(saved, sizeof saved, 0);
+    (void)aeabi_memset_43c0e4(today, sizeof today, 0);
+    if (health_lock_storage() == 0u)
+        return 0u;
+    (void)aeabi_memcpy4_439c04(saved, g2_health_data.snapshot_date, sizeof saved);
+    health_unlock_storage();
+    if (saved[4] == 0u || saved[4] >= 13u || saved[5] == 0u || saved[5] >= 32u)
+        return 0u;
+    service_time_epoch_to_calendar(service_time_current_epoch_get(), today);
+    return (saved[3] != today[3] || saved[4] != today[4] || saved[5] != today[5]) ? 1u : 0u;
+}
+
+/* 2.2.9.22 0x5139b0: returns 0 cleared, 5 storage lock failed. */
+uint8_t health_data_clear_highlight(void)
+{
+    if (health_lock_storage() == 0u) {
+        LOG_E(1u, fn_clear_hl, 123u, lock_fail);
+        LOG_C(0x04000000u, lock_fail_s);
+        return 5u;
+    }
+    health_data_highlight_snapshot_reset();
+    health_unlock_storage();
+    LOG_E(3u, fn_clear_hl, 130u, hl_cleared);
+    LOG_C(0x0c000000u, hl_cleared_s);
+    return 0u;
+}
+#endif
+
 /* Metric type -> slot index (types 2..9 -> 0..7), -1 otherwise. */
 int32_t health_data_type_to_index_5597f0(uint8_t type)
 {
@@ -197,31 +261,31 @@ int32_t health_data_reset_5598ae(void)
 uint8_t health_data_save_single_5598cc(const g2_health_pb_data_t *pb)
 {
     if (pb == NULL) {
-        LOG_E(1u, fn_save_single, 0x76u, single_null);
+        LOG_E(1u, fn_save_single, HDM_L45(0x76u), single_null);
         LOG_C(0x04000000u, single_null_s);
         return 1u;
     }
     if (pb->type == HEALTH_TYPE_UNKNOWN || pb->type == HEALTH_TYPE_ALL) {
-        LOG_E(1u, fn_save_single, 0x7cu, bad_type, pb->type);
+        LOG_E(1u, fn_save_single, HDM_L45(0x7cu), bad_type, pb->type);
         LOG_C(0x04400000u, bad_type_s, pb->type);
         return 3u;
     }
     g2_health_metric_rec_t *slot = health_data_slot_get_559836(pb->type);
     if (slot == NULL) {
-        LOG_E(1u, fn_save_single, 0x83u, bad_type, pb->type);
+        LOG_E(1u, fn_save_single, HDM_L45(0x83u), bad_type, pb->type);
         LOG_C(0x04400000u, bad_type_s, pb->type);
         return 3u;
     }
     (void)health_lock_storage();
     uint8_t rc = health_data_convert_from_pb_559d82(pb, slot);
     if (rc != 0u) {
-        LOG_E(1u, fn_save_single, 0x8cu, convert_fail);
+        LOG_E(1u, fn_save_single, HDM_L45(0x8cu), convert_fail);
         LOG_C(0x04000000u, convert_fail_s);
         health_unlock_storage();
         return rc;
     }
     health_unlock_storage();
-    LOG_E(4u, fn_save_single, 0x96u, saved_fmt, health_data_type_name_559854(pb->type), pb->goal,
+    LOG_E(4u, fn_save_single, HDM_L45(0x96u), saved_fmt, health_data_type_name_559854(pb->type), pb->goal,
           (double)pb->value, (double)pb->avg_value, pb->duration, pb->trend);
     LOG_C(0x11800000u, saved_fmt_s, health_data_type_name_559854(pb->type), pb->goal,
           (double)pb->value, (double)pb->avg_value, pb->duration, pb->trend);
@@ -231,12 +295,12 @@ uint8_t health_data_save_single_5598cc(const g2_health_pb_data_t *pb)
 uint8_t health_data_save_mult_559ad2(const g2_health_pb_mult_data_t *pb)
 {
     if (pb == NULL) {
-        LOG_E(1u, fn_save_mult, 0xa1u, mult_null);
+        LOG_E(1u, fn_save_mult, HDM_L45(0xa1u), mult_null);
         LOG_C(0x04000000u, mult_null_s);
         return 1u;
     }
     if (pb->count == 0u) {
-        LOG_E(2u, fn_save_mult, 0xa6u, no_data);
+        LOG_E(2u, fn_save_mult, HDM_L45(0xa6u), no_data);
         LOG_C(0x08000000u, no_data_s);
         return 0u;
     }
@@ -245,29 +309,29 @@ uint8_t health_data_save_mult_559ad2(const g2_health_pb_mult_data_t *pb)
     for (int32_t i = 0; i < (int32_t)pb->count; i++) {
         const g2_health_pb_data_t *item = &pb->data[i];
         if (item->type == HEALTH_TYPE_UNKNOWN || item->type == HEALTH_TYPE_ALL) {
-            LOG_E(2u, fn_save_mult, 0xb5u, skip_idx, i);
+            LOG_E(2u, fn_save_mult, HDM_L45(0xb5u), skip_idx, i);
             LOG_C(0x08400000u, skip_idx_s, i);
             continue;
         }
         g2_health_metric_rec_t *slot = health_data_slot_get_559836(item->type);
         if (slot == NULL) {
-            LOG_E(2u, fn_save_mult, 0xbcu, bad_idx, i, item->type);
+            LOG_E(2u, fn_save_mult, HDM_L45(0xbcu), bad_idx, i, item->type);
             LOG_C(0x08800000u, bad_idx_s, i, item->type);
             continue;
         }
         if (health_data_convert_from_pb_559d82(item, slot) != 0u) {
-            LOG_E(1u, fn_save_mult, 0xc3u, convert_idx_fail, i);
+            LOG_E(1u, fn_save_mult, HDM_L45(0xc3u), convert_idx_fail, i);
             LOG_C(0x04400000u, convert_idx_fail_s, i);
             continue;
         }
-        LOG_E(4u, fn_save_mult, 0xc9u, batch_fmt, health_data_type_name_559854(item->type),
+        LOG_E(4u, fn_save_mult, HDM_L45(0xc9u), batch_fmt, health_data_type_name_559854(item->type),
               item->goal, (double)item->value, (double)item->avg_value, item->duration, item->trend);
         LOG_C(0x11800000u, batch_fmt_s, health_data_type_name_559854(item->type), item->goal,
               (double)item->value, (double)item->avg_value, item->duration, item->trend);
         saved++;
     }
     health_unlock_storage();
-    LOG_E(3u, fn_save_mult, 0xd1u, batch_done, saved, pb->count);
+    LOG_E(3u, fn_save_mult, HDM_L45(0xd1u), batch_done, saved, pb->count);
     LOG_C(0x0c800000u, batch_done_s, saved, pb->count);
     return 0u;
 }
@@ -275,7 +339,7 @@ uint8_t health_data_save_mult_559ad2(const g2_health_pb_mult_data_t *pb)
 uint8_t health_data_convert_from_pb_559d82(const g2_health_pb_data_t *pb, g2_health_metric_rec_t *rec)
 {
     if (pb == NULL || rec == NULL) {
-        LOG_E(1u, fn_convert, 0x128u, convert_null);
+        LOG_E(1u, fn_convert, HDM_L45(0x128u), convert_null);
         LOG_C(0x04000000u, convert_null_s);
         return 1u;
     }
@@ -368,7 +432,7 @@ uint8_t health_data_convert_highlight_from_pb_55a230(const g2_health_pb_highligh
                                                      g2_health_highlight_rec_t *rec)
 {
     if (pb == NULL || rec == NULL) {
-        LOG_E(1u, fn_convert_hl, 0x1e6u, hl_convert_null);
+        LOG_E(1u, fn_convert_hl, G2_FW_SINCE(2, 2, 9, 22, 567u, 0x1e6u), hl_convert_null);
         LOG_C(0x04000000u, hl_convert_null_s);
         return 1u;
     }

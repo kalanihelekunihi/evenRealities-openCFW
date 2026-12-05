@@ -8,6 +8,7 @@
  * placement is a linker obligation; compiling this file does not establish
  * byte identity. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 __attribute__((aligned(4))) uint8_t g2_health_insight_objs[0x28]; /* RAM 0x20073800; extern view: g2_health_insight_objs_t g2_health_insight_objs[HEALTH_INSIGHT_MAX]; */
 
@@ -115,4 +116,5 @@ void *g2_health_ext_insight_placeholder; /* RAM 0x20074cc8 */
 
 void *g2_health_ext_indicator; /* RAM 0x20074ccc */
 
-__attribute__((aligned(4))) uint8_t g2_health_data[0x5d0]; /* RAM 0x200f41b4; extern view: g2_health_data_t g2_health_data; */
+/* 2.2.9.22: 0x5f8 bytes (RAM 0x200f453c); the highlight snapshot date (40 bytes) follows at +0x5d0. */
+__attribute__((aligned(4))) uint8_t g2_health_data[G2_FW_SINCE(2, 2, 9, 22, 0x5f8, 0x5d0)]; /* RAM 0x200f41b4; extern view: g2_health_data_t g2_health_data; */

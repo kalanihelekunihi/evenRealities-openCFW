@@ -56,6 +56,8 @@ _Static_assert(sizeof(g2_health_pb_highlight_t) == 0x106u, "pb health highlight"
 typedef struct {
     uint16_t count;                       /* +0x000 */
     g2_health_pb_highlight_t item[3];     /* +0x002 */
+    uint8_t flag314;                      /* +0x314 tag 2 */
+    uint8_t status;                       /* +0x315 tag 3, 2.2.9.22 only (insight status) */
 } g2_health_pb_mult_highlight_t;
 _Static_assert(offsetof(g2_health_pb_mult_highlight_t, item) == 2u, "mult highlight items");
 
