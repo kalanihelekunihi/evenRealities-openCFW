@@ -723,7 +723,7 @@ int32_t NavigationInputEventHandler_548f80(uint32_t event, const void *param)
         if ((uint8_t)audio_uart_service_mode() == 1u)
             send_simple_event(0xf7u, 0u, G2_FW_SINCE(2, 2, 9, 22, 0x7cfu, 0x783u));
     } else if (event == NAV_EVT_SYSTEM_EXIT_NOTIFY) {
-        NAV_LOG0(4u, input_fn, 0x786u, input_exit, input_exit_short);
+        NAV_LOG0(4u, input_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7d2u, 0x786u), input_exit, input_exit_short);
         if ((uint8_t)audio_uart_service_mode() == 1u) {
             uint32_t ret;
 
@@ -731,7 +731,7 @@ int32_t NavigationInputEventHandler_548f80(uint32_t event, const void *param)
             msg[0] = 0xf4u;
             msg[1] = 0u;
             ret = audio_uart_master_display_refresh(8u, msg, 6u, 0u);
-            NAV_LOG(4u, input_fn, 0x78eu, 1, input_exit_sent, input_exit_sent_short, ret);
+            NAV_LOG(4u, input_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7dau, 0x78eu), 1, input_exit_sent, input_exit_sent_short, ret);
         }
     }
     return 0;

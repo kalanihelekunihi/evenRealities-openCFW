@@ -301,7 +301,7 @@ int32_t navigation_update_rotated_img_54e660(void *img, const uint8_t *bmp, int3
         NAV_LOG(4, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x11d0u, 0xfefu), LOG_FLAGS(4, 0), refresh_root, refresh_root_s);
     }
     NAV_LOG(4, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x11e3u, 0x1002u), LOG_FLAGS(4, 5), rotated, rotated_s, w, h, ROT_OUT, ROT_OUT, angle);
-    NAV_LOG(4, fn_update, 0x1004u, LOG_FLAGS(4, 3), samples, samples_s, out[0], out[ROT_OUT * ROT_OUT / 2],
+    NAV_LOG(4, fn_update, G2_FW_SINCE(2, 2, 9, 22, 0x11e5u, 0x1004u), LOG_FLAGS(4, 3), samples, samples_s, out[0], out[ROT_OUT * ROT_OUT / 2],
             out[ROT_OUT * ROT_OUT - 1]);
     return 0;
 }

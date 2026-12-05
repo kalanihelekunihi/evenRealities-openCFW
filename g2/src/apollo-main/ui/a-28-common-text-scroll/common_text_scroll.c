@@ -465,7 +465,7 @@ int32_t common_text_container_inject_event_4e033c(common_text_t *text, uint8_t e
 
     if (event == COMMON_TEXT_EVENT_DOWN) {
         if (text->scrollable == 0u) {
-            TC_LOG(4u, fn_inject, 0x32cu, 0x10000000u, dn_flat, dn_flat_s);
+            TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x363u, 0x32cu), 0x10000000u, dn_flat, dn_flat_s);
             if (text->event_cb != NULL)
                 (void)text->event_cb(0u, text->user_data);
             common_text_trigger_rubber_band_4dfe50(text, 0u);
@@ -475,33 +475,33 @@ int32_t common_text_container_inject_event_4e033c(common_text_t *text, uint8_t e
             int32_t to = step + from;
             if (text->max_scroll_y < to)
                 to = text->max_scroll_y;
-            TC_LOG(4u, fn_inject, 0x34eu, 0x10800000u, dn_scroll, dn_scroll_s, from, to);
+            TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x385u, 0x34eu), 0x10800000u, dn_scroll, dn_scroll_s, from, to);
             common_text_scroll_with_anim_4dfb78(text, to, SCROLL_ANIM_MS);
         } else {
-            TC_LOG(4u, fn_inject, 0x339u, 0x10000000u, dn_bottom, dn_bottom_s);
+            TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x370u, 0x339u), 0x10000000u, dn_bottom, dn_bottom_s);
             if (text->event_cb != NULL)
                 (void)text->event_cb(0u, text->user_data);
             common_text_trigger_rubber_band_4dfe50(text, 0u);
         }
     } else if (event == COMMON_TEXT_EVENT_UPDATE) {
-        TC_LOG(4u, fn_inject, 0x355u, 0x10000000u, up_update, up_update_s);
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x38cu, 0x355u), 0x10000000u, up_update, up_update_s);
         if (text->text_label == NULL) {
-            TC_LOG(1u, fn_inject, 0x358u, 0x04000000u, up_no_label, up_no_label_s);
+            TC_LOG(1u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x38fu, 0x358u), 0x04000000u, up_no_label, up_no_label_s);
             return -1;
         }
         if (text->text[0] == '\0') {
-            TC_LOG(2u, fn_inject, 0x35eu, 0x08000000u, up_empty, up_empty_s);
+            TC_LOG(2u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x395u, 0x35eu), 0x08000000u, up_empty, up_empty_s);
             return -1;
         }
         (void)audio_uart_page_49942e(text->text_label, text->text);
-        TC_LOG(4u, fn_inject, 0x364u, 0x10400000u, up_done, up_done_s,
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x39bu, 0x364u), 0x10400000u, up_done, up_done_s,
                g2_log_module_length(text->text));
         audio_uart_page_43f66c(text->scroll_container);
         common_text_update_scroll_state_4df858(text);
         audio_uart_lv_scroll_to_y_44ea04(text->scroll_container, 0, 0u);
-        TC_LOG(4u, fn_inject, 0x36eu, 0x10000000u, up_reset, up_reset_s);
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x3a5u, 0x36eu), 0x10000000u, up_reset, up_reset_s);
     } else if (event > COMMON_TEXT_EVENT_UP) {
-        TC_LOG(2u, fn_inject, 0x374u, 0x08400000u, ie_unknown2, ie_unknown2_s, event);
+        TC_LOG(2u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x3abu, 0x374u), 0x08400000u, ie_unknown2, ie_unknown2_s, event);
         return -1;
     } else if (text->scrollable == 0u) {
         TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x338u, 0x301u), 0x10000000u, up_flat, up_flat_s);
@@ -514,7 +514,7 @@ int32_t common_text_container_inject_event_4e033c(common_text_t *text, uint8_t e
         int32_t to = from - step;
         if (to < 0)
             to = 0;
-        TC_LOG(4u, fn_inject, 0x323u, 0x10800000u, up_scroll, up_scroll_s, from, to);
+        TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x35au, 0x323u), 0x10800000u, up_scroll, up_scroll_s, from, to);
         common_text_scroll_with_anim_4dfb78(text, to, SCROLL_ANIM_MS);
     } else {
         TC_LOG(4u, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0x345u, 0x30eu), 0x10000000u, up_top, up_top_s);

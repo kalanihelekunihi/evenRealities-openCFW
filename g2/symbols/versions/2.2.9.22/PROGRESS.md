@@ -3025,6 +3025,16 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   Untestable in sim: NVM bond-record dump (needs bonded records).
 - Tracker (gr): changed 252 done / 209 todo / 87 noC; added covered 87 of 213, 126 uncovered (39,834 B).
 
+### 06:01 CST: const-done audit + 3 false const-done fixed (bar gs full)
+- track4 counted changed-const as done when every "old->new" pair in the functions.tsv note was a 922 SINCE pair in a
+  matched file. The notes stop at 12 pairs, so longer functions could pass with lines missing. New read-only
+  build/ws-app-20261122/v22922/constaudit.py pulls every log line pair from stock (8.4 vs 922, aligned, including
+  equal-count non-equal blocks) and writes build/vdiff/2.2.9.22/const_stock_pairs.tsv; track4 now requires those too.
+- Result over 351 const-done: 344 ok, 3 PB_TxEncode* (documented in const_derived.tsv: length_line + 3u), 1 false alarm
+  (Conversate_common_data_handler: the extra line is in the next function inside the tsv span), and 3 really missing:
+  common_text_inject_event (10 lines 803..884 -> +55), NavigationInputEventHandler (1926/1934 -> +76),
+  navigation_update_rotated_img (4100 -> 4581). All three now gated per site; audit re-run shows them ok.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
