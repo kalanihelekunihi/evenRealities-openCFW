@@ -2756,6 +2756,30 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   (init: save request 4b9c20(a,b), main_create 4bcb94; 3 -> ReflashEventHandler 4bb0d8; 4 -> tick 4bb3ac;
   5 -> destroy 4bcd30; log lines 593/604/606/617), common data handler 0x46d7f4 and the protobuf together.
 
+### 2026-12-05 03:35 CST: O2 wiring stage W1, onboarding page, protobuf and handler switched together (bar ft)
+- ui/a-10-onboarding/onboarding.c (922-gated): Onboarding_ui_event_handler (0x46e154) init saves the app process
+  request (4b9c20(a, b)) and creates the page with ui_onboarding_main_create_4bcb94; event 3 ->
+  Onboarding_ReflashEventHandler_4bb0d8, 4 -> onboarding_main_tick_4bb3ac, 5 -> ui_onboarding_main_destroy_4bcd30,
+  unknown events return the event (r0). Onboarding_common_data_handler (real start 0x46d634, TSV row 0x46d7f4 is
+  mid-function): type 0 takes the queued touch request (485faa) and forwards it as {0x15, process, substep, route}
+  (display start or refresh, master only); log lines 245/286/300/308/319/342/347/369/374/383/396/407.
+  onboarding_ble_status_callback (922 0x46dc68, same logic) lines 429/434/438/447/462. onboarding_page_event_handler
+  (922 0x46de88): foreground 0x111 also skips the darken, key 0x11 replaces 0x08, lines 485/490/500/520/584.
+- pb_service_onboarding.c: 922 config struct is 6 bytes; all encoders and the frame decoder use the 922 graph 0x7a2c20;
+  PB_RxOnboardingConfig (log line 110, sub_process_type) and PB_RxOnboardingEvent call onboarding_decode_rx_info_48609e;
+  Tx / Notify copy 6 bytes (Notify clears byte 5); NULL-guard and log lines 0x78/0x8c/0x8f, 0x9b/0xaf/0xb3; the ROM
+  fault templates' lines now follow 922 (0x76, 0x99, 0xbe, 0xcb, 0xf2, 0x100; read at 0x7ab708..0x7ab76c).
+  onboarding_event_encode_4a8368.c uses the 922 graph too.
+- a-18 main_page.c: 922 key accept table (0x4ba490: substeps 0/2/4/6/8/10/14/16, 16 also takes a click when side-menu
+  row 4 is selected) and key 0x11 in the key handler (0x4ba584, otherwise identical); new onboarding_main_tick_4bb3ac
+  (x-05 main_menu.c; process 2 nudges 1/3/5/7/9/11/12/13/15/18 after 1.5 s and 19 after 3.5 s with cmd 0x14, only when
+  no fade runs; a pending app request restarts the process first).
+- News tile init / ext-page close redraw through onboarding_news_reflash_51fc14 (922 0x51fd40); touch-tip create uses
+  animation init 0x51e40c / phase image 0x51e7ac (922 0x4bc338).
+- Still on the older body in 922 (changed-todo): RPC_OnboardingProcessSyncToPeer (0x486518, 276 vs 124 bytes),
+  APP_PbNotifyEncodeOnboardingEvent extra body (500 vs 362), welcome_create / touch_tips_create remaining diffs.
+  So the onboarding feature is not yet tag-complete.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

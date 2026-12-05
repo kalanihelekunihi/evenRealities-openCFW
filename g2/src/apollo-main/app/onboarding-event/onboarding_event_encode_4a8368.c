@@ -15,6 +15,12 @@ uint8_t audio_onboarding_event_state_200f623c[16];
 uint8_t audio_onboarding_event_sequence_20074ffb;
 
 extern const uint8_t audio_onboarding_event_descriptor_779c94[];
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern const uint8_t audio_onboarding_event_descriptor_922_7a2c20[]; /* 2.2.9.22 graph ROM 0x7a2c20 */
+#define ONB_EVT_PB_FIELDS audio_onboarding_event_descriptor_922_7a2c20
+#else
+#define ONB_EVT_PB_FIELDS audio_onboarding_event_descriptor_779c94
+#endif
 extern void audio_pb_ostream_from_buffer(struct onboarding_ostream *, void *, uint32_t);
 extern void audio_uart_checksum_copy(void *, const void *, uint32_t);
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
@@ -65,7 +71,7 @@ uint32_t audio_onboarding_event_encode_4a8368(uint32_t unused, const void *messa
     *(uint32_t *)(void *)(audio_onboarding_event_state_200f623c + 8u) =
         *(const uint32_t *)(const void *)(input + 4u);
     const uint32_t encoded = (uint8_t)audio_pb_encode(&stream,
-                                            audio_onboarding_event_descriptor_779c94,
+                                            ONB_EVT_PB_FIELDS,
                                             audio_onboarding_event_state_200f623c);
     const uint32_t written = (uint16_t)stream.bytes_written;
     if ((audio_log_flags() & 2u) != 0u)

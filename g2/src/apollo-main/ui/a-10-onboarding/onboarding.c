@@ -79,6 +79,9 @@ extern int32_t APP_PbRxOnboardingFrameDataProcess(const uint8_t *data, uint16_t 
 extern void onboarding_flag_update(uint32_t flag);                          /* 0x47e470 */
 extern void RPC_OnboardingFlagReplyToPeer(uint8_t flag);                    /* 0x47e51c */
 extern void RPC_OnboardingProcessSyncToPeer(void);                          /* 0x47e58e */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t onboarding_touch_request_take_485faa(uint8_t *out); /* app/p-06-onboarding (922 0x485faa) */
+#endif
 extern void audio_wear_child_46805a(uint32_t unused);                       /* onboarding_check_start_disp */
 extern void audio_uart_master_display_start(uint32_t app, const void *payload,
                                             uint16_t length, uint32_t extra); /* 0x464b2e */
@@ -93,6 +96,19 @@ extern void audio_ble_status_unregister_callback(void (*callback)(uint32_t, cons
 extern void ui_onboarding_main_sub_004A8E6C(uint32_t event, void *data);
 extern uint32_t ui_onboarding_main_sub_004A99D0(uint32_t a, uint32_t b);
 extern void ui_onboarding_main_sub_004A9C0C(void);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 page (ui/x-05-onboarding): create 0x4bcb94, destroy 0x4bcd30, event 0x4bb0d8, tick 0x4bb3ac. */
+extern void ui_onboarding_main_create_4bcb94(void *display);
+extern void ui_onboarding_main_destroy_4bcd30(void);
+extern int32_t Onboarding_ReflashEventHandler_4bb0d8(const uint8_t *data, uint32_t len);
+extern int32_t onboarding_main_tick_4bb3ac(void);
+extern void Onboarding_SaveAppProcessRequest_4b9c20(const uint8_t *data, uint32_t len);
+#define ONB_MAIN_CREATE(display) ui_onboarding_main_create_4bcb94(display)
+#define ONB_MAIN_DESTROY()       ui_onboarding_main_destroy_4bcd30()
+#else
+#define ONB_MAIN_CREATE(display) ui_onboarding_main_create_4aba58(display)
+#define ONB_MAIN_DESTROY()       ui_onboarding_main_destroy_4abba4()
+#endif
 extern void ui_onboarding_main_create_4aba58(void *display);  /* creates g2_onboarding_root_obj */
 extern void ui_onboarding_main_destroy_4abba4(void);
 
@@ -337,25 +353,47 @@ static uint8_t merge_flags(uint8_t peer, uint8_t level, uint32_t mask, uint32_t 
  * type 5: peer sync message from the other arm ([cmd, args...]). */
 uint32_t Onboarding_common_data_handler(uint32_t type, const uint8_t *data, uint32_t length)
 {
-    log_one(4u, 0x10400000u, data_fn, 0xf3u, recv_len, recv_len_short, length);
+    log_one(4u, 0x10400000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0xf5u, 0xf3u), recv_len, recv_len_short, length);
     onboarding_process_mutex_init();
     uint8_t role = audio_uart_device_role_get();
     if (data == NULL || length == 0u)
         return 0u;
     if (type == 0u) {
         if (APP_PbRxOnboardingFrameDataProcess(data, (uint16_t)length) != 0) {
-            log_plain(1u, 0x04000000u, data_fn, 0x116u, pb_failed, pb_failed_short);
+            log_plain(1u, 0x04000000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x12cu, 0x116u), pb_failed, pb_failed_short);
             return 0u;
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 922: a phone touch_process queued a UI request {1, process, substep, route}; forward it as cmd 0x15. */
+        uint8_t request[4];
+        audio_uart_buffer_zero(request, 4u, 0u);
+        uint8_t queued = onboarding_touch_request_take_485faa(request);
         if (g2_onboarding_process.status != 2u)
             return 0u;
+        if (queued != 0u) {
+            uint8_t pkt[4] = {0x15u, 0x00u, 0x00u, 0x00u}; /* ROM 0x7b96a8 */
+            pkt[1] = request[1];
+            pkt[2] = request[2];
+            pkt[3] = request[3];
+            if (role == 1u) {
+                if (onboarding_app_running())
+                    audio_uart_master_display_refresh(ONBOARDING_APP_ID, pkt, 4u, 0u);
+                else
+                    audio_uart_master_display_start(ONBOARDING_APP_ID, pkt, 4u, 0u);
+            }
+            return 0u;
+        }
+#else
+        if (g2_onboarding_process.status != 2u)
+            return 0u;
+#endif
         if (g2_onboarding_process.process_id == ONBOARDING_LAST_PROCESS) {
             onboarding_flag_update(0u);
             if (role == 1u && onboarding_app_running())
                 audio_uart_master_display_stop(ONBOARDING_APP_ID, NULL, 0u, 0u);
         } else if (audio_log_wake_allowed() == 0u ||
                    audio_quicklist_refresh_enabled_4434d0(ONBOARDING_APP_ID) != 1u) {
-            log_one(3u, 0x0c400000u, data_fn, 0x108u, start_up, start_up_short,
+            log_one(3u, 0x0c400000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x11eu, 0x108u), start_up, start_up_short,
                     g2_onboarding_process.process_id);
             if (role == 1u)
                 audio_uart_master_display_start(ONBOARDING_APP_ID, NULL, 0u, 0u);
@@ -368,7 +406,7 @@ uint32_t Onboarding_common_data_handler(uint32_t type, const uint8_t *data, uint
     if (type != 5u)
         return 0u;
     if (length == 0u) {
-        log_plain(2u, 0x08000000u, data_fn, 0x11eu, bad_len, bad_len_short);
+        log_plain(2u, 0x08000000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x134u, 0x11eu), bad_len, bad_len_short);
         return 0u;
     }
     uint8_t cmd = data[0];
@@ -376,7 +414,7 @@ uint32_t Onboarding_common_data_handler(uint32_t type, const uint8_t *data, uint
         if (length > 2u) {
             uint8_t process_id = data[1];
             uint8_t substep = data[2];
-            log_two(3u, 0x0c800000u, data_fn, 0x129u, peer_process, peer_process_short,
+            log_two(3u, 0x0c800000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x13fu, 0x129u), peer_process, peer_process_short,
                     process_id, substep);
             g2_onboarding_process.process_id = process_id;
             g2_onboarding_process.substep = substep;
@@ -387,27 +425,29 @@ uint32_t Onboarding_common_data_handler(uint32_t type, const uint8_t *data, uint
         }
     } else if (cmd == 0x0du) {
         if (length > 1u) {
-            uint8_t local = merge_flags(data[1], 4u, 0x10c00000u, 0x140u, 0x145u);
+            uint8_t local = merge_flags(data[1], 4u, 0x10c00000u, G2_FW_SINCE(2, 2, 9, 22, 0x156u, 0x140u),
+                                        G2_FW_SINCE(2, 2, 9, 22, 0x15bu, 0x145u));
             RPC_OnboardingFlagReplyToPeer(local);
             audio_wear_child_46805a(0u);
         }
     } else if (cmd == 0x0eu) {
         if (length > 1u)
-            (void)merge_flags(data[1], 3u, 0x0cc00000u, 0x15bu, 0x160u);
+            (void)merge_flags(data[1], 3u, 0x0cc00000u, G2_FW_SINCE(2, 2, 9, 22, 0x171u, 0x15bu),
+                              G2_FW_SINCE(2, 2, 9, 22, 0x176u, 0x160u));
     } else if (cmd == 0x0fu) {
-        log_plain(3u, 0x0c000000u, data_fn, 0x169u, peer_disc, peer_disc_short);
+        log_plain(3u, 0x0c000000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x17fu, 0x169u), peer_disc, peer_disc_short);
         if (role == 1u) {
             uint8_t refresh[2] = {0x0au, 0x01u}; /* ROM 0x78f634 */
             audio_uart_master_display_refresh(ONBOARDING_APP_ID, refresh, 2u, 0u);
         }
     } else if (cmd == 0x10u) {
-        log_plain(3u, 0x0c000000u, data_fn, 0x176u, peer_reconn, peer_reconn_short);
+        log_plain(3u, 0x0c000000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x18cu, 0x176u), peer_reconn, peer_reconn_short);
         if (role == 1u) {
             uint8_t refresh[2] = {0x0au, 0x00u}; /* ROM 0x78f636 */
             audio_uart_master_display_refresh(ONBOARDING_APP_ID, refresh, 2u, 0u);
         }
     } else {
-        log_one(2u, 0x08400000u, data_fn, 0x181u, unknown_cmd, unknown_cmd_short, cmd);
+        log_one(2u, 0x08400000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0x197u, 0x181u), unknown_cmd, unknown_cmd_short, cmd);
     }
     return 0u;
 }
@@ -419,17 +459,17 @@ void onboarding_ble_status_callback(uint32_t event, const void *data)
 {
     (void)event;
     if (data == NULL) {
-        log_plain(1u, 0x04000000u, ble_fn, 0x197u, ble_invalid, ble_invalid_short);
+        log_plain(1u, 0x04000000u, ble_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1adu, 0x197u), ble_invalid, ble_invalid_short);
         return;
     }
     uint8_t status = *(const uint8_t *)data;
-    log_one(3u, 0x0c400000u, ble_fn, 0x19cu, ble_changed, ble_changed_short, status);
+    log_one(3u, 0x0c400000u, ble_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1b2u, 0x19cu), ble_changed, ble_changed_short, status);
     if (audio_quicklist_refresh_enabled_4434d0(ONBOARDING_APP_ID) != 1u) {
-        log_plain(4u, 0x10000000u, ble_fn, 0x1a0u, ble_idle, ble_idle_short);
+        log_plain(4u, 0x10000000u, ble_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1b6u, 0x1a0u), ble_idle, ble_idle_short);
         return;
     }
     if (status == 0u) {
-        log_two(3u, 0x0c800000u, ble_fn, 0x1a9u, ble_saving, ble_saving_short,
+        log_two(3u, 0x0c800000u, ble_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1bfu, 0x1a9u), ble_saving, ble_saving_short,
                 g2_onboarding_process.process_id, g2_onboarding_process.substep);
         g2_onboarding_ble_saved.process_id = g2_onboarding_process.process_id;
         g2_onboarding_ble_saved.substep = g2_onboarding_process.substep;
@@ -437,7 +477,7 @@ void onboarding_ble_status_callback(uint32_t event, const void *data)
         uint8_t cmd = 0x0fu;
         (void)audio_uart_handshake_send(ONBOARDING_APP_ID, &cmd, 1u, 0u, 5u);
     } else if (status == 1u && g2_onboarding_ble_saved.saved != 0u) {
-        log_two(3u, 0x0c800000u, ble_fn, 0x1b8u, ble_restoring, ble_restoring_short,
+        log_two(3u, 0x0c800000u, ble_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1ceu, 0x1b8u), ble_restoring, ble_restoring_short,
                 g2_onboarding_ble_saved.process_id, g2_onboarding_ble_saved.substep);
         g2_onboarding_ble_saved.saved = 0u;
         RPC_OnboardingProcessSyncToPeer();
@@ -454,10 +494,14 @@ uint32_t onboarding_page_event_handler(uint32_t unused0, uint32_t unused1, uint3
     (void)unused1;
     if (event == 0x42u) {
         uint32_t foreground_id = data != NULL ? *(const uint32_t *)data : 0u;
-        log_one(3u, 0x0c400000u, page_fn, 0x1cfu, foreground, foreground_short, foreground_id);
+        log_one(3u, 0x0c400000u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1e5u, 0x1cfu), foreground, foreground_short, foreground_id);
         if (g2_onboarding_root_obj != NULL && foreground_id != 0u &&
-            foreground_id != ONBOARDING_FOREGROUND_SELF) {
-            log_plain(4u, 0x10000000u, page_fn, 0x1d4u, darken_msg, darken_msg_short);
+            foreground_id != ONBOARDING_FOREGROUND_SELF
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            && foreground_id != 0x111u /* 922 0x46def4 */
+#endif
+            ) {
+            log_plain(4u, 0x10000000u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1eau, 0x1d4u), darken_msg, darken_msg_short);
             onboarding_darken_widget_colors_recursive(g2_onboarding_root_obj);
             g2_onboarding_darkened = 1u;
         }
@@ -465,19 +509,24 @@ uint32_t onboarding_page_event_handler(uint32_t unused0, uint32_t unused1, uint3
     }
     if (event == 0x43u) {
         if (g2_onboarding_root_obj != NULL && g2_onboarding_darkened == 1u) {
-            log_plain(4u, 0x10000000u, page_fn, 0x1deu, resume_msg, resume_msg_short);
+            log_plain(4u, 0x10000000u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x1f4u, 0x1deu), resume_msg, resume_msg_short);
             onboarding_resume_widget_colors_recursive(g2_onboarding_root_obj);
             g2_onboarding_darkened = 0u;
         }
         if (audio_uart_device_role_get() == 1u &&
             g2_onboarding_process.process_id == ONBOARDING_LAST_PROCESS) {
-            log_plain(3u, 0x0c000000u, page_fn, 0x1f2u, stop_again, stop_again_short);
+            log_plain(3u, 0x0c000000u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x208u, 0x1f2u), stop_again, stop_again_short);
             audio_uart_master_display_stop(ONBOARDING_APP_ID, NULL, 0u, 0u);
         }
         return 1u;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (event == 0x0au || event == 0x48u || event == 0x4bu || event == 0x44u ||
+        event == 0x45u || event == 0x11u) { /* 922: 0x11 replaces 0x08 */
+#else
     if (event == 0x0au || event == 0x48u || event == 0x4bu || event == 0x44u ||
         event == 0x45u || event == 0x08u) {
+#endif
         if (audio_uart_device_role_get() != 2u)
             ui_onboarding_main_sub_004A8E6C(event, data);
         return 1u;
@@ -489,7 +538,7 @@ uint32_t onboarding_page_event_handler(uint32_t unused0, uint32_t unused1, uint3
         return 1u;
     }
     if (event == 0x40u)
-        log_plain(4u, 0x10000000u, page_fn, 0x232u, imu_reflash, imu_reflash_short);
+        log_plain(4u, 0x10000000u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x248u, 0x232u), imu_reflash, imu_reflash_short);
     return 1u;
 }
 
@@ -499,33 +548,47 @@ uint32_t onboarding_page_event_handler(uint32_t unused0, uint32_t unused1, uint3
 uint32_t Onboarding_ui_event_handler(uint32_t event, uint32_t a, uint32_t b, void *display)
 {
     if (event == 2u) {
-        log_plain(4u, 0x10000000u, ui_fn, 0x23bu, ui_init, ui_init_short);
+        log_plain(4u, 0x10000000u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0x251u, 0x23bu), ui_init, ui_init_short);
         g2_onboarding_darkened = 0u;
         onboarding_process_mutex_init();
-        ui_onboarding_main_create_4aba58(display);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        Onboarding_SaveAppProcessRequest_4b9c20((const uint8_t *)(uintptr_t)a, b);
+#endif
+        ONB_MAIN_CREATE(display);
         *(void **)(void *)(audio_uart_registry_context_20002e34 + 4u) = g2_onboarding_root_obj;
         if (audio_uart_device_role_get() == 1u) {
             audio_uart_buffer_zero(&g2_onboarding_ble_saved, 3u, 0u);
             if (audio_ble_status_register_callback(onboarding_ble_status_callback) != 0u)
-                log_plain(4u, 0x10000000u, ui_fn, 0x245u, cb_ok, cb_ok_short);
+                log_plain(4u, 0x10000000u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0x25cu, 0x245u), cb_ok, cb_ok_short);
             else
-                log_plain(1u, 0x04000000u, ui_fn, 0x247u, cb_failed, cb_failed_short);
+                log_plain(1u, 0x04000000u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0x25eu, 0x247u), cb_failed, cb_failed_short);
         }
         return 0u;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (event == 3u)
+        return (uint32_t)Onboarding_ReflashEventHandler_4bb0d8((const uint8_t *)(uintptr_t)a, b);
+    if (event == 4u)
+        return (uint32_t)onboarding_main_tick_4bb3ac();
+#else
     if (event == 3u)
         return ui_onboarding_main_sub_004A99D0(a, b);
     if (event == 4u) {
         ui_onboarding_main_sub_004A9C0C();
         return 0u;
     }
+#endif
     if (event == 5u) {
-        log_plain(3u, 0x0c000000u, ui_fn, 0x252u, ui_exit, ui_exit_short);
+        log_plain(3u, 0x0c000000u, ui_fn, G2_FW_SINCE(2, 2, 9, 22, 0x269u, 0x252u), ui_exit, ui_exit_short);
         if (audio_uart_device_role_get() == 1u)
             audio_ble_status_unregister_callback(onboarding_ble_status_callback);
-        ui_onboarding_main_destroy_4abba4();
+        ONB_MAIN_DESTROY();
         g2_onboarding_darkened = 0u;
         return 0u;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    return event; /* 922 returns r0 unchanged */
+#else
     return a;
+#endif
 }

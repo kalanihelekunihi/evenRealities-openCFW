@@ -55,6 +55,10 @@ extern int32_t onboarding_animation_init_50f8cc(void *parent, uint8_t force);
 extern void audio_lv_label_mode_499678(void *label, uint32_t mode);      /* lv_label_set_long_mode (922 0x4a70b8) */
 #endif
 extern void *onboarding_animation_get_phase_image_50fc4e(uint8_t phase);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t onboarding_animation_init_51e40c(void *parent, uint8_t force);
+extern void *onboarding_animation_get_phase_image_51e7ac(uint8_t phase);
+#endif
 
 void ui_onboarding_main_touch_tips_create_4aae38(void *parent);
 
@@ -101,8 +105,14 @@ void ui_onboarding_main_touch_tips_create_4aae38(void *parent)
     ui_onboarding_main_sub_004A856C(g2_onboarding_tip_frame_20074d00, 12, 0u);
     audio_uart_page_43dfa4(g2_onboarding_tip_frame_20074d00, LV_OBJ_FLAG_CLICKABLE);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4bc338: the rewritten animation module (a-43, 0x51e40c / 0x51e7ac). */
+    (void)onboarding_animation_init_51e40c(g2_onboarding_tip_frame_20074d00, 0u);
+    g2_onboarding_tip_anim_image_20074d04 = onboarding_animation_get_phase_image_51e7ac(0u);
+#else
     (void)onboarding_animation_init_50f8cc(g2_onboarding_tip_frame_20074d00, 0u);
     g2_onboarding_tip_anim_image_20074d04 = onboarding_animation_get_phase_image_50fc4e(0u);
+#endif
 
     g2_onboarding_main_obj_20074d08 = audio_uart_page_499416(g2_onboarding_tip_frame_20074d00);
     audio_uart_page_43f506(g2_onboarding_main_obj_20074d08, LV_SIZE_CONTENT);

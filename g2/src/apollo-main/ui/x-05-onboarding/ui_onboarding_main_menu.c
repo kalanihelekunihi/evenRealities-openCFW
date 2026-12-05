@@ -2138,4 +2138,74 @@ void ui_onboarding_main_destroy_4bcd30(void)
         g2_onboarding_event_fifo = NULL;
     }
 }
+
+/* ---- 2.2.9.22 H13: main-page tick (0x4bb3ac, 922 form of 004A9C0C). A
+ * pending app process request restarts the process first; process 2 now
+ * nudges substeps 1/3/5/7/9/11/12/13/15/18 after 1.5 s and 19 after 3.5 s
+ * (cmd 0x14), both only while no fade runs; substep 10 no longer does. ---- */
+extern void onboarding_animation_tick_51e9ee(void);
+extern uint16_t lv_roller_get_option_count_50ecee(void *roller); /* 922 0x52492e */
+extern uint16_t lv_roller_get_selected_50ec94(void *roller);     /* 922 0x5248d4 */
+#define ONB_TICK_STEP (((uint32_t *)(void *)g2_onboarding_process)[1])
+
+int32_t onboarding_main_tick_4bb3ac(void)
+{
+    onboarding_animation_tick_51e9ee();
+    if (g2_onboarding_app_request_200770d0.pending != 0u) {
+        Onboarding_ProcessStart_4bb6e0();
+        if (g2_onboarding_app_request_200770d0.pending != 0u)
+            return 0;
+    }
+    if (ONB_TICK_STEP == 0u) {
+        ONB_TICK_STEP = osKernelGetTickCount();
+        return 0;
+    }
+    uint8_t role = (uint8_t)display_driver_uled_mode_45a568();
+    uint32_t elapsed = osKernelGetTickCount() - ONB_TICK_STEP;
+    switch (g2_onboarding_process[0]) {
+    case 0u:
+        if (g2_onboarding_main_obj_20074cf4 != NULL) {
+            uint16_t count = lv_roller_get_option_count_50ecee(g2_onboarding_main_obj_20074cf4);
+            if (count != 0u) {
+                uint32_t index = (elapsed / 6000u) % count;
+                if ((uint16_t)index != lv_roller_get_selected_50ec94(g2_onboarding_main_obj_20074cf4) &&
+                    role == 1u) {
+                    uint8_t pkt[2] = {0x0bu, 0x00u}; /* ROM 0x7b9a76 */
+                    pkt[1] = (uint8_t)index;
+                    (void)audio_uart_master_display_refresh(0x10u, pkt, 2u, 0u);
+                }
+            }
+        }
+        break;
+    case 2u: {
+        uint8_t substep = g2_onboarding_process[1];
+        if (substep == 19u) {
+            if (elapsed >= 3500u && g2_onboarding_anim_busy == 0 && role == 1u) {
+                uint8_t pkt[1] = {0x14u}; /* ROM 0x7b9aa0 */
+                (void)audio_uart_master_display_refresh(0x10u, pkt, 1u, 0u);
+            }
+        } else if (substep == 1u || substep == 3u || substep == 5u || substep == 7u || substep == 9u ||
+                   substep == 11u || substep == 12u || substep == 13u || substep == 15u || substep == 18u) {
+            if (elapsed >= 1500u && g2_onboarding_anim_busy == 0 && role == 1u) {
+                uint8_t pkt[2] = {0x0cu, 0x00u}; /* ROM 0x7b9a78 */
+                pkt[1] = substep;
+                (void)audio_uart_master_display_refresh(0x10u, pkt, 2u, 0u);
+            }
+        }
+        break;
+    }
+    case 3u:
+        if (g2_onboarding_wait_peer_ack == 1u && elapsed >= 3000u) {
+            g2_onboarding_wait_peer_ack = 0u;
+            if (role == 1u) {
+                uint8_t pkt[1] = {0x11u}; /* ROM 0x7b9aa1 */
+                (void)audio_uart_master_display_refresh(0x10u, pkt, 1u, 0u);
+            }
+        }
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

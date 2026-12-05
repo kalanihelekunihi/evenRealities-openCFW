@@ -299,6 +299,13 @@ extern int32_t onboarding_news_scroll_find_next_unloaded_50c8cc(void);
 
 void onboarding_news_data_reset_50a07e(void);
 int32_t onboarding_news_page_refresh_50a094(void);
+/* 922 redraws the tile card through the split reflash 0x51fc14. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+int32_t onboarding_news_reflash_51fc14(void);
+#define NEWS_INIT_REFLASH() onboarding_news_reflash_51fc14()
+#else
+#define NEWS_INIT_REFLASH() onboarding_news_page_refresh_50a094()
+#endif
 int32_t onboarding_news_page_show_50a47e(uint32_t index);
 int32_t onboarding_news_key_handler_50a4ee(uint32_t key, void *data);
 void onboarding_news_ext_input_event_warpper_50a670(uint8_t key, uint32_t value);
@@ -450,7 +457,7 @@ static void news_destroy_ext_page(void)
     void *frame = g2_onboarding_tile_list[g2_onboarding_news_tile_index_200042b8][1];
     if (frame != NULL)
         audio_uart_page_44d878(frame);
-    (void)onboarding_news_page_refresh_50a094();
+    (void)NEWS_INIT_REFLASH();
 }
 
 /* text is an i18n key when localize != 0: stock resolves it (0x460084 then 0x45fffe) after the label's
@@ -545,13 +552,13 @@ int32_t onboarding_news_page_refresh_50a094(void)
     return 0;
 }
 
-/* Onboarding_NewsWidget_init. */
+/* Onboarding_NewsWidget_init (922 0x51fd40 draws through the split reflash 0x51fc14). */
 int32_t onboarding_news_page_show_50a47e(uint32_t index)
 {
     g2_onboarding_news_tile_index_200042b8 = (int32_t)index;
     g2_onboarding_news_shown_20074d90 = 1;
     if ((uint32_t)g2_onboarding_news_tile_index_200042b8 < NEWS_TILE_COUNT) {
-        (void)onboarding_news_page_refresh_50a094();
+        (void)NEWS_INIT_REFLASH();
         return 0;
     }
     NEWS_LOG(1u, fn_init, G2_FW_SINCE(2, 2, 9, 22, 316u, 300u), 0x04400000u, bad_index, bad_index_short, g2_onboarding_news_tile_index_200042b8);

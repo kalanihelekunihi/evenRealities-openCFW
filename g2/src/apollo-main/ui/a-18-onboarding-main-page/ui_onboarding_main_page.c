@@ -65,6 +65,11 @@ _Static_assert(sizeof(g2_onboarding_key_msg_t) == 8u, "key sync record");
 
 /* Input event ids (app page events). */
 #define ONB_KEY_LONG_PRESS   0x08u
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#define ONB_KEY_PAGE_HOLD    0x11u /* 922 key handler / accept use 0x11 where older versions use 0x08 */
+#else
+#define ONB_KEY_PAGE_HOLD    ONB_KEY_LONG_PRESS
+#endif
 #define ONB_KEY_SINGLE_TAP   0x0au
 #define ONB_KEY_SWIPE        0x44u /* data +0x10 -> int32_t[2] */
 #define ONB_KEY_SWIPE_ALT    0x45u /* data +0x10 -> int32_t[2] */
@@ -648,11 +653,41 @@ void ui_onboarding_main_sub_004A8D96(uint32_t key, void *data)
 
 /* Which key the current tutorial step (process 2) or tile view (process 3)
  * accepts. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t onboarding_menu2_selected_51f468(void); /* x-05 main_menu.c */
+#endif
 uint32_t ui_onboarding_main_sub_004A8DB6(uint32_t key)
 {
     uint8_t substep = g2_onboarding_process.substep;
     switch (g2_onboarding_process.process_id) {
     case 2u:
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 922 0x4ba490: tutorial steps 0..16 of the new flow. */
+        switch (substep) {
+        case 0u:
+            return key == ONB_KEY_DOUBLE_TAP ? 1u : 0u;
+        case 2u:
+            return key == ONB_KEY_SWIPE ? 1u : 0u;
+        case 4u:
+            return key == ONB_KEY_SINGLE_TAP ? 1u : 0u;
+        case 6u:
+            return key == ONB_KEY_DOUBLE_TAP ? 1u : 0u;
+        case 8u:
+            return key == ONB_KEY_PAGE_HOLD ? 1u : 0u;
+        case 10u:
+            return key == ONB_KEY_SINGLE_TAP ? 1u : 0u;
+        case 14u:
+            return key == ONB_KEY_PAGE_HOLD ? 1u : 0u;
+        case 16u:
+            if (key == ONB_KEY_SWIPE || key == ONB_KEY_SWIPE_ALT)
+                return 1u;
+            if (key == ONB_KEY_SINGLE_TAP && onboarding_menu2_selected_51f468() == 4)
+                return 1u;
+            return 0u;
+        default:
+            return 0u;
+        }
+#else
         switch (substep) {
         case 0u:
             return key == ONB_KEY_DOUBLE_TAP ? 1u : 0u;
@@ -671,6 +706,7 @@ uint32_t ui_onboarding_main_sub_004A8DB6(uint32_t key)
         default:
             return 0u;
         }
+#endif
     case 3u:
         if (key == ONB_KEY_4B)
             return g2_onboarding_wait_peer_ack == 1u ? 0u : 1u;
@@ -721,7 +757,7 @@ uint32_t ui_onboarding_main_sub_004A8E6C(uint32_t key, void *data)
         pkt[7] = (uint8_t)(point[1] >> 8);
         (void)audio_uart_master_display_refresh(ONB_APP_ID, pkt, 8u, 0u);
     } else if (key == ONB_KEY_4A || key == ONB_KEY_SINGLE_TAP || key == ONB_KEY_DOUBLE_TAP ||
-               key == ONB_KEY_4B || key == ONB_KEY_49 || key == ONB_KEY_LONG_PRESS) {
+               key == ONB_KEY_4B || key == ONB_KEY_49 || key == ONB_KEY_PAGE_HOLD) {
         uint8_t pkt[8];
         pkt[0] = 0u;
         pkt[1] = (uint8_t)key;
