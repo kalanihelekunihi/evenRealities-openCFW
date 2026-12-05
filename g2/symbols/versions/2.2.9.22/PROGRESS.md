@@ -2536,8 +2536,8 @@ from now on. Sim fa: DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = li
   extended numbering) and the parser saw no symbols ("0 unresolved"). It now reads the count from section 0's sh_size;
   the report is back to the real 19 (same list as nm -u: linker-script symbols + 3 weak IAR putchar hooks).
 - FOR KALANI (older versions, not changed): the committed packs and the 157-key table are the 2.2.6.10 ones and are
-  used for every build. Stock 2.2.7.14 has the same 157 keys/8 languages but one string differs (it pack, index ~108:
-  "Abilita l'accesso completo alla posizione\nper utilizzare questa funzione." has a line break). Stock 2.2.8.4 has 165
+  used for every build. Stock 2.2.7.14 has the same 157 keys/8 languages but one string differs (it pack index 106,
+  ID_NAVIGATE_FAIL_NO_LOCATION_ACCESS: 7.14 breaks "...alla posizione" / "per utilizzare questa funzione." over 2 lines). Stock 2.2.8.4 has 165
   keys (lookup 0x460428 count 0xa5, table 0x20002cbc) and NINE languages (ko added). So our 7.14 build shows one
   Italian string unwrapped and our 8.4 build lacks 8 keys and Korean. The generator can emit both
   (v22922/i18n/packs714.c, packs84.c); fixing them would be an intended correction (new ident DIFFs for those objects).
