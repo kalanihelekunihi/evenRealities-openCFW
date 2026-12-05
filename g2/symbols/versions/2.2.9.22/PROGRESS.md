@@ -2255,6 +2255,32 @@ relinked by hand with tools/build/link_g2_sources.py (rc 0, assert holds), not s
 base; clang already emits these sections at alignment 1). Sim em: DFU_SAME, HCI 924, adv 1, display 2, faults 0;
 sim bin = link bin.
 
+## evenhub_menu 922 scope (0x4F2B78..0x4F3B14; plan only, nothing in the tree; disasm v22922/d1/ehmenu922.dis)
+New module (stock evenhub_menu.c), 11 functions, ~3.3 KB code (pools at 0x4f354c, 0x4f3a3a):
+- 0x4f2b78 (26) state reset: [0x20076868] u32 req = 0, [0x20077368] = 0, [0x20077369] = 0 (5 callers in-span).
+- 0x4f2b92 (958) evenhub_menu_validate(menu, flag): count u16 at +0 (max 10), items 0xe4 bytes from +4 (id at
+  item+0x20, name at item+0); lines 76/82/87/92/97/103/109/114; returns 0 / -1 / -2 ... Called by
+  evenhub_data_parser 0x4ec742 and 0x4ecc14.
+- 0x4f2f50 (238) eh_menu_l1_select_cb (lines 132/135; [0x20077366]; 0x45cfdc role, 0x462d5c,
+  evenhub_SendMenuStartup_cmd 0x4eb6e4).
+- 0x4f303e (416) eh_menu_l2_select_cb (151/157/165; 0x4685ce request start, 0x4eb7ce, tick 0x442880, sets
+  0x20076868/0x2007686c/0x20077368/0x20077369).
+- 0x4f31de (212) eh_menu_handle_timeout (181/184) + two 8-byte wrappers 0x4f32b2 / 0x4f32ba (0x4f32ba called
+  from 0x4a4138).
+- 0x4f32c2 (122) evenhub_menu_loading_fallback_tick (209; evenhub_common_device_private_event_cmd 0x4ebd08), called
+  from evenhub_ui_event_handler 0x4f486a.
+- 0x4f333c (450) evenhub_menu_handle_switch_response (225/232/236; menu report wrappers 0x46888c/0x46889a, select
+  0x4688ba), called from 0x4a40d6.
+- 0x4f34fe (78) checked-state sync helper (0x4688ba).
+- 0x4f35ac (1140) evenhub_menu_apply (290/296/320; memset, strncpy 0x44deac, menu_set_custom 0x46319e,
+  0x468a48 deadline cb), called from evenhub_ui_page_create 0x4a2dd2 and evenhub_ui_page_rebuild 0x4a3778.
+- 0x4f3a20 (26) exit: menu_clear_custom 0x463388(owner), reset, [0x20077366]=[0x20077367]=0; from
+  evenhub_ui_event_handler 0x4f4996.
+Wiring needed in the same unit (rule: no half-wired tag): evenhub_data_parser (menu field + validate), evenhub_ui
+page_create/rebuild (apply), evenhub_ui_event_handler (fallback tick, exit), the 0x4a40d6/0x4a4138 sites (switch
+response, timeout), evenhub_SendMenuStartup_cmd / 0x4eb7ce / private_event_cmd changes. Order: E1 leaf C (in the
+existing evenhub .c that owns the page, no new file), E2 parser + page sites, E3 event handler + responses, then the bar.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
