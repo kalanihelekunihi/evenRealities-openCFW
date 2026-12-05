@@ -748,8 +748,12 @@ void ble_ring_cparam_reset_on_close(void) {
     (void)fw_event_loop_remove_delayed((void (*)(void))ble_ring_cparam_retry_4b27ec);
 }
 
-/* Ring touch unit state (0x2007730a..0x2007730f, WSF timer 0x20075f24). Only the close-time reset
- * 0x4AD61C is ported so far; the touch unit itself (writers) is a later stage. */
+/* Ring touch unit (app_ble_central.c _ringTouch*, 922 0x4ad61c..0x4ade0c): after the ring link encrypts or
+ * reconnects, the glasses status is sent to the ring and the ring must ack it (notification 0x89 0x01,
+ * _bleRingReceiveData). Without an ack the status is resent 3 times at 2.5 s, then the ring link is closed
+ * (up to 3 drop rounds per target, close retried 3 times), then it falls back to a 60 s resend ("nagging").
+ * State: active 0x2007730a, state[0] closing 0x2007730b, [1] nagging 0x2007730c, [2] resends 0x2007730d,
+ * [3] close tries 0x2007730e, [4] armed connId 0x2007730f; WSF timer 0x20075f24 (event 0xc9). */
 uint8_t g2_ring_touch_timer[16] __attribute__((aligned(4))); /* RAM 0x20075f24 wsfTimer_t */
 uint8_t g2_ring_touch_active;                                /* RAM 0x2007730a */
 uint8_t g2_ring_touch_state[5];                              /* RAM 0x2007730b..0x2007730f */
@@ -762,6 +766,182 @@ void ble_ring_touch_reset_4ad61c(void) {
     g2_ring_touch_state[2]=0u;
     g2_ring_touch_state[3]=0u;
     g2_ring_touch_state[4]=0u;
+}
+
+#define RING_TOUCH_TIMEOUT_MS 2500u
+#define RING_TOUCH_RETRY_MAX  3u
+#define RING_TOUCH_NAG_S      60u
+#define RING_TOUCH_TICK_EVT   0xc9u
+#define RING_TOUCH_ARM_EVT    0xc8u
+#define touch_closing    g2_ring_touch_state[0]
+#define touch_nagging    g2_ring_touch_state[1]
+#define touch_resends    g2_ring_touch_state[2]
+#define touch_close_try  g2_ring_touch_state[3]
+#define touch_conn_id    g2_ring_touch_state[4]
+extern volatile uint16_t g2_ring_target_generation;                   /* RAM 0x2007727e */
+extern uint16_t ble_ring_epoch_4d9dd8(void);                         /* 922 0x4d9dd8 ringCb epoch */
+extern int32_t audio_uart_display_housekeep(void);                   /* 922 0x478036 glasses status to ring */
+extern void app_conn_close_4bb04a(uint8_t conn_id);                  /* 922 0x4d0132 */
+extern void audio_uart_ring_publish_link_ready_4a271e(void);         /* 922 0x4b2dae */
+uint16_t g2_ring_touch_epoch;                                         /* RAM 0x2007727c */
+uint16_t g2_ring_touch_armed_gen;                                     /* RAM 0x20077280 */
+uint16_t g2_ring_touch_seen_gen;                                      /* RAM 0x20077282 */
+uint8_t g2_ring_touch_drop_rounds;                                    /* RAM 0x20077310 */
+static const char fn_touch_arm[] = "_ringTouchArmOnBleTask";          /* ROM 0x79d670 */
+static const char fn_touch_ack[] = "APP_MasterRingTouchAckOnBleTask"; /* ROM 0x785108 */
+static const char fn_touch_tick[] = "_ringTouchTick";                 /* ROM 0x7ae584 */
+static const char fn_touch_post[] = "APP_MasterRingTouchArm";         /* ROM 0x79d688 */
+static const char fn_publish_evt[] = "APP_MasterPublishRingLinkReadyEvt"; /* ROM 0x778b3c */
+
+/* 0x4AD664 (event 0xc8, and directly from DM_SEC_ENCRYPT_IND via 0x4ade00). */
+void _ringTouchArmOnBleTask(void) {
+    if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id==0u || audio_ble_ring_link_state!=2u) {
+        MASTER_LOG(3u, fn_touch_arm, 709u, 0x0c400000u, "[Ring Touch] arm skipped (stale): state=%s",
+                   _ringLinkStateName(audio_ble_ring_link_state));
+        return;
+    }
+    g2_ring_touch_timer[12]=audio_ble_master_context->handler_id;
+    g2_ring_touch_timer[10]=RING_TOUCH_TICK_EVT;
+    if(g2_ring_touch_active!=0u) {
+        if(touch_closing!=0u) return;
+        WsfTimerStop(g2_ring_touch_timer);
+    }
+    touch_resends=0u;
+    touch_close_try=0u;
+    touch_conn_id=audio_ble_master_context->conn_id;
+    g2_ring_touch_epoch=ble_ring_epoch_4d9dd8();
+    if(g2_ring_touch_seen_gen!=g2_ring_target_generation) {
+        g2_ring_touch_seen_gen=g2_ring_target_generation;
+        g2_ring_touch_drop_rounds=0u;
+        MASTER_LOG(3u, fn_touch_arm, 735u, 0x0c000000u, "[Ring Touch] target changed, drop rounds reset");
+    }
+    g2_ring_touch_armed_gen=g2_ring_target_generation;
+    g2_ring_touch_active=1u;
+    WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_TIMEOUT_MS);
+    MASTER_LOG(3u, fn_touch_arm, 742u, 0x0d000000u, "[Ring Touch] armed on connId=%d epoch=%u (timeout=%ums retryMax=%u)",
+               touch_conn_id, g2_ring_touch_epoch, RING_TOUCH_TIMEOUT_MS, RING_TOUCH_RETRY_MAX);
+}
+
+/* 0x4AD808: the ring acked the glasses status (_bleRingReceiveData, notification 0x89 0x01). */
+void APP_MasterRingTouchAckOnBleTask(void) {
+    if(g2_ring_touch_active==0u) return;
+    if(touch_closing!=0u) {
+        MASTER_LOG(2u, fn_touch_ack, 754u, 0x08000000u, "[Ring Touch] ack arrived after close was issued, ignored");
+        return;
+    }
+    MASTER_LOG(3u, fn_touch_ack, 758u, 0x0c800000u, "[Ring Touch] ack received on connId=%d after %u resend(s)",
+               touch_conn_id, touch_resends);
+    g2_ring_touch_drop_rounds=0u;
+    ble_ring_touch_reset_4ad61c();
+}
+
+/* 0x4AD918 (timer event 0xc9). */
+void _ringTouchTick(void) {
+    if(g2_ring_touch_active==0u) return;
+    if(g2_ring_touch_armed_gen!=g2_ring_target_generation) {
+        MASTER_LOG(3u, fn_touch_tick, 778u, 0x0c800000u, "[Ring Touch] tick dropped (target changed): armedGen=%u nowGen=%u",
+                   g2_ring_touch_armed_gen, g2_ring_target_generation);
+        ble_ring_touch_reset_4ad61c();
+        return;
+    }
+    if(g2_ring_touch_epoch!=ble_ring_epoch_4d9dd8()) {
+        MASTER_LOG(3u, fn_touch_tick, 787u, 0x0c800000u, "[Ring Touch] tick dropped (epoch changed): armed=%u now=%u",
+                   g2_ring_touch_epoch, ble_ring_epoch_4d9dd8());
+        ble_ring_touch_reset_4ad61c();
+        return;
+    }
+    if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id!=touch_conn_id ||
+       audio_ble_ring_link_state!=2u) {
+        MASTER_LOG(3u, fn_touch_tick, 800u, 0x0cc00000u, "[Ring Touch] tick dropped (relinked/gone): armed=%d now=%d state=%s",
+                   touch_conn_id, audio_ble_master_context!=NULL ? audio_ble_master_context->conn_id : 0u,
+                   _ringLinkStateName(audio_ble_ring_link_state));
+        ble_ring_touch_reset_4ad61c();
+        return;
+    }
+    if(touch_closing!=0u) {
+        if(touch_close_try<RING_TOUCH_RETRY_MAX) {
+            touch_close_try++;
+            MASTER_LOG(2u, fn_touch_tick, 817u, 0x08c00000u, "[Ring Touch] close not effective, retry %u/%u on connId=%d",
+                       touch_close_try, RING_TOUCH_RETRY_MAX, touch_conn_id);
+            app_conn_close_4bb04a(touch_conn_id);
+            WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_TIMEOUT_MS);
+            return;
+        }
+        MASTER_LOG(1u, fn_touch_tick, 824u, 0x04c00000u,
+                   "[Ring Touch] close ineffective after %u tries on connId=%d, fall back to %us nagging",
+                   RING_TOUCH_RETRY_MAX, touch_conn_id, RING_TOUCH_NAG_S);
+        touch_closing=0u;
+        touch_nagging=1u;
+    }
+    if(touch_nagging!=0u) {
+        (void)audio_uart_display_housekeep();
+        WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_NAG_S*1000u);
+        return;
+    }
+    if(touch_resends<RING_TOUCH_RETRY_MAX) {
+        if(audio_uart_display_housekeep()==0) {
+            touch_resends++;
+            MASTER_LOG(2u, fn_touch_tick, 847u, 0x08800000u, "[Ring Touch] no ack, resend glasses status %u/%u",
+                       touch_resends, RING_TOUCH_RETRY_MAX);
+        } else {
+            MASTER_LOG(2u, fn_touch_tick, 849u, 0x08000000u, "[Ring Touch] resend post to ring task failed, not counted");
+        }
+        WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_TIMEOUT_MS);
+        return;
+    }
+    ble_diag_gatt_stall(2u); /* 0x4adc86 */
+    (void)compress_log_flush_kick_43d2ca();
+    if(g2_ring_touch_drop_rounds>=RING_TOUCH_RETRY_MAX) {
+        touch_nagging=1u;
+        MASTER_LOG(1u, fn_touch_tick, 874u, 0x04c00000u,
+                   "[Ring Touch] drop limit (%u) reached \xe2\x80\x94 stop closing, fall back to %us nagging on connId=%d",
+                   RING_TOUCH_RETRY_MAX, RING_TOUCH_NAG_S, touch_conn_id);
+        (void)audio_uart_display_housekeep();
+        WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_NAG_S*1000u);
+        return;
+    }
+    g2_ring_touch_drop_rounds++;
+    MASTER_LOG(1u, fn_touch_tick, 883u, 0x05000000u,
+               "[Ring Touch] no ack after %u resends, closing ring link connId=%d (drop round %u/%u)",
+               RING_TOUCH_RETRY_MAX, touch_conn_id, g2_ring_touch_drop_rounds, RING_TOUCH_RETRY_MAX);
+    touch_closing=1u;
+    touch_close_try=1u;
+    app_conn_close_4bb04a(touch_conn_id);
+    WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_TIMEOUT_MS);
+}
+
+/* 0x4ADD94: from the ring task (after the glasses status is sent): post event 0xc8 to the master. */
+void APP_MasterRingTouchArm(void) {
+    if(audio_ble_master_context==NULL) return;
+    uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
+    if(msg!=NULL) {
+        msg[2]=RING_TOUCH_ARM_EVT;
+        WsfMsgSend(audio_ble_master_context->handler_id,msg);
+        return;
+    }
+    MASTER_LOG(2u, fn_touch_post, 906u, 0x08000000u,
+               "[Ring Touch] arm post dropped (wsf msg alloc), encrypt-side arm still applies");
+}
+
+/* 0x4ADE00: DM_SEC_ENCRYPT_IND (master role) arms on the BLE task directly. */
+void APP_MasterRingTouchArmOnEncrypt(void) {
+    _ringTouchArmOnBleTask();
+}
+
+/* 0x4ADE08 */
+uint8_t ble_ring_touch_active_4ade08(void) {
+    return g2_ring_touch_active;
+}
+
+/* 0x4B2F10 (ring task timer, 3 s after service discovery / pairing): warn when the glasses-status ack has not
+ * arrived yet, then publish the link (0x4b2dae). */
+void APP_MasterPublishRingLinkReadyEvt(void) {
+    if(ble_ring_touch_active_4ade08()!=0u) {
+        MASTER_LOG(1u, fn_publish_evt, 3399u, 0x04000000u,
+                   "[Ring Connection] publish WITHOUT glasses-status ack: touch may be dead on this link");
+        (void)compress_log_flush_kick_43d2ca();
+    }
+    audio_uart_ring_publish_link_ready_4a271e();
 }
 
 /* Ring switch handoff record, written by the old owner in APP_MasterOnDominantHandChangedEx

@@ -1,6 +1,7 @@
 /* Native delayed callback entries 0x47257c, 0x472588, 0x4a285c,
  * and ring-enable-pair 0x4c5032. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 extern void audio_uart_ring_master_set_phy_event_4a2254(uint32_t);
 extern uint32_t Thread_SendEvtToRingTask(uint32_t); /* selected 0x4c543e */
 extern void audio_uart_ring_publish_link_ready_4a271e(void);
@@ -19,9 +20,17 @@ void audio_uart_ring_pair_enable_delayed_47257c(void) {
 void audio_uart_ring_pair_disable_delayed_472588(void) {
     (void)Thread_SendEvtToRingTask(0x800u);
 }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 922 the ring task schedules APP_MasterPublishRingLinkReadyEvt 0x4b2f10 (Ring Touch ack check first). */
+extern void APP_MasterPublishRingLinkReadyEvt(void);
+void audio_uart_ring_status_delayed_4a285c(void) {
+    APP_MasterPublishRingLinkReadyEvt();
+}
+#else
 void audio_uart_ring_status_delayed_4a285c(void) {
     audio_uart_ring_publish_link_ready_4a271e();
 }
+#endif
 void audio_uart_ring_service_disc_followup_4c5032(void) {
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(4u,module,path,fn,265u,message);

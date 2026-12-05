@@ -122,7 +122,8 @@ enum {
     EVEN_MASTER_RING_STALL_TICK_EVT = 0xc4, EVEN_MASTER_RING_STALL_ARM_EVT = 0xc5, /* 2.2.9.22 */
     EVEN_MASTER_RING_CPARAM_EVT = 0xc0, /* 2.2.9.22 ring track/idle conn params */
     EVEN_MASTER_RECONN_EVT = 0xc1, /* 2.2.9.22 dense timeout (0xfe) / reconnect kick */
-    EVEN_MASTER_PEER_RING_UNPAIR_REQ_EVT = 0xc7 /* 2.2.9.22 peer arm asks the master to unpair the ring */
+    EVEN_MASTER_PEER_RING_UNPAIR_REQ_EVT = 0xc7, /* 2.2.9.22 peer arm asks the master to unpair the ring */
+    EVEN_MASTER_RING_TOUCH_ARM_EVT = 0xc8, EVEN_MASTER_RING_TOUCH_TICK_EVT = 0xc9 /* 2.2.9.22 Ring Touch */
 };
 enum { DM_ROLE_MASTER = 0u };
 enum { HCI_ERR_CONN_TIMEOUT = 0x08u, HCI_ERR_CONN_FAIL = 0x3eu };
@@ -180,6 +181,8 @@ extern void _ringStallArmOnBleTask(void);                                  /* 2.
 extern void _ringStallDisarm(void);                                        /* 2.2.9.22 0x4ade0e */
 extern void _ringStallOnRx(uint8_t status);                                /* 2.2.9.22 0x4ade8c */
 extern void _ringStallTick(void);                                          /* 2.2.9.22 0x4adf28 */
+extern void _ringTouchArmOnBleTask(void);                                  /* 2.2.9.22 0x4ad664 */
+extern void _ringTouchTick(void);                                          /* 2.2.9.22 0x4ad918 */
 extern void ble_master_ring_cparam_update_done(uint8_t status, uint16_t interval); /* 2.2.9.22 0x4afcca */
 extern void ble_master_ring_cparam_evt_c0(uint16_t param);                 /* 2.2.9.22 0x4b0f40 case */
 extern void ble_master_reconn_evt_c1(uint16_t param);                      /* 2.2.9.22 0x4b0d50 case */
@@ -1154,6 +1157,12 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         break;
     case EVEN_MASTER_RING_STALL_ARM_EVT:  /* 922 0x4af68e -> 0x4b06a0 */
         _ringStallArmOnBleTask();
+        break;
+    case EVEN_MASTER_RING_TOUCH_ARM_EVT:  /* 922 -> 0x4b06a8 */
+        _ringTouchArmOnBleTask();
+        break;
+    case EVEN_MASTER_RING_TOUCH_TICK_EVT: /* 922 -> 0x4b06b0 */
+        _ringTouchTick();
         break;
     case EVEN_MASTER_RECONN_EVT:          /* 922 0x4af682 -> 0x4b0d50 */
         ble_master_reconn_evt_c1(msg->hdr.param);

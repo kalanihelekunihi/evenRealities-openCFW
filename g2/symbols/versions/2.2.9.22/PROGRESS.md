@@ -1909,6 +1909,37 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - UX id 8 (0x47ed1e): len >= 14, addressed role -> APP_MasterSwitchOnOldLegDisc(u16 msg+6, msg+8).
 - Not testable in the sim (need two arms and a ring): ids 8/9, 0xc7, cleanup, handoff.
 
+### 20:52 — one-off 15 s tick sim (cur dr build vs stock 922), not part of the bar
+- v22922/ticksim.sh (renode/tick-cur|stock.resc/.log): match-mode boot, 1 s markers after 8 s, hooks on the 0xbe call
+  site (cur 0x4813b6 / stock 0x473766) and APP_BleAdvWatchdogCheck entry (0x4eb6dc / 0x474180).
+- Both fire be_case + wd_check exactly once between T=10 s and T=11 s; nothing else differs after 8 s (adv 1,
+  display 2, faults 0 in both). Known boot-time differences seen in the full-log diff were already there at 19:28
+  (bod runs): OTA pointer after 0.01 s (cur 0xAFD1363A, stock 0) and 5 extra pwrctrl AudioADCPowerStatus reads in stock.
+
+### 21:05 — Ring Touch unit + ring rx 922 (builds dt, du)
+- app_ble_central_events.c (922): _ringTouchArmOnBleTask 0x4ad664 (L3 709/735/742), APP_MasterRingTouchAckOnBleTask
+  0x4ad808 (L2 754, L3 758), _ringTouchTick 0x4ad918 (target gen / epoch / relink drops 778/787/800; close retry
+  817; close ineffective 824 -> 60 s nagging; resend 847/849; after 3 resends gatt_stall(2) 0x4adc86 + flush kick,
+  drop limit 874 or close 883), APP_MasterRingTouchArm 0x4add94 (post 0xc8, alloc fail L2 906),
+  APP_MasterRingTouchArmOnEncrypt 0x4ade00, active getter 0x4ade08, APP_MasterPublishRingLinkReadyEvt 0x4b2f10
+  (touch still pending -> L1 3399 + flush kick, then publish). New RAM: epoch 0x2007727c, armed gen 0x20077280,
+  seen gen 0x20077282, drop rounds 0x20077310. Each branch checked against v22922/d1/touch922.dis.
+- Callers: _masterProcMsg 0xc8 -> arm, 0xc9 -> tick; _bleCommProcMsg 0x2c master role arms after
+  Thread_SendEvtToRingTask(0x10) (closes the D1d-2 TODO); ring task handler (thread_ring.c, d1/ringthread922.dis)
+  posts the arm after the glasses-status send in PAIR_CMPL and RECONNECT_RING, idle period 1000 -> 800, lines
+  321/327/338/348; the 3 s ring-task timer now runs APP_MasterPublishRingLinkReadyEvt.
+- profile_ring.c (d1/ringrx922.dis, d1/ringpm922.dis): _bleRingReceiveData 0x4da06e rx sampling (first packet L3 254,
+  60 s summary L3 259, else L4 264 0x10000000) and the touch ack on notification 0x89 0x01 from the active conn;
+  0x4da05c reset on master connect (0x27); epoch getter 0x4d9dd8. APP_BleRingProcMsg lines 313/328/332/364/371/391.
+  C keeps the service_handles NULL check that 922 dropped (same result when set).
+- Not testable in the sim (no ring): arm/ack/tick, resend/close/nag paths, publish warning, rx sampling.
+- Bar dt (unit + callers): ident 238 DIFF identical, DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin==link.
+  Bar du (adds ring proc-msg lines): ident 238 DIFF identical, DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin==link.
+- Gesture processor 922 rewrite (process_gesture_data 0x517640..) is the touchpad side (post_bc(2) + kick_post(3)),
+  not the ring touch unit; it stays its own next stage.
+- Next: gesture processor 922 rewrite (+ its 0xbc/kick posters), AppDiscProcAttMsg 0x549350 (ATT agg callers), the
+  ring task msg handler 0x4da848 / exit 0x4dae0e line check, then translate, conversate, evenhub, i18n.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

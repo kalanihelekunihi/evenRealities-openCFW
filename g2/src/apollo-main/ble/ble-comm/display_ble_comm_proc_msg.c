@@ -70,6 +70,7 @@ extern void APP_BleEncTimeoutCancel(void);              /* 2.2.9.22 0x47483c */
 void ble_att_agg_tick(void); /* 0x4c7d7a */
 void ble_att_agg_close_conn(uint8_t conn); /* 0x4c8482 */
 extern uint8_t ble_storm_active_4ad1ee(void);
+extern void APP_MasterRingTouchArmOnEncrypt(void); /* 0x4ade00 */
 #define BLE_COMM_WSF_RUNNING_EVT 0xc3u
 #else
 #define BLE_COMM_WSF_RUNNING_EVT 0xbcu
@@ -290,8 +291,14 @@ void audio_ble_comm_message_release(void *raw) {
     "[ble.comm]DM_SEC_ENCRYPT_IND connId = %d encrypted PB_TxEncodeNotifySecAuth get sec auth flag will notify",conn);
   }
   audio_ble_encrypt_tick_200742f4=g2_flashdb_candidate_tick();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  if(DmConnRole(conn)==0u) {
+   Thread_SendEvtToRingTask(0x10u);
+   APP_MasterRingTouchArmOnEncrypt(); /* 0x4c8f1c -> 0x4ade00 -> _ringTouchArmOnBleTask 0x4ad664 */
+  }
+#else
   if(DmConnRole(conn)==0u)Thread_SendEvtToRingTask(0x10u);
-  /* TODO(Ring Touch stage): 922 also calls 0x4ade00 (Ring Touch arm 0x4ad664) here. */
+#endif
   emit=12u;
   break;
  case 0x2du:

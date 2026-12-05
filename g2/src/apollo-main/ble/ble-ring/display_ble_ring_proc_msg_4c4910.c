@@ -149,6 +149,18 @@ void audio_ble_ring_cccd_enable(uint32_t token)
         (void)Thread_SendEvtToRingTask(4u);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t osKernelGetTickCount(void);             /* 922 0x442880 */
+extern void APP_MasterRingTouchAckOnBleTask(void);      /* 922 0x4ad808 */
+static uint8_t ring_rx_seen;                            /* RAM 0x200773c1 */
+static uint32_t ring_rx_count;                          /* RAM 0x20076bf4 */
+static uint32_t ring_rx_since;                          /* RAM 0x20076bf8 */
+static const char rx_first[] = "ring rx: first pkt after connect";                /* ROM 0x77fa0c */
+static const char rx_first_short[] = "[ble.ring]ring rx: first pkt after connect"; /* ROM 0x767c6c */
+static const char rx_sample[] = "ring rx sample: pkts=%u dt_s=%u";                 /* ROM 0x78bc08 */
+static const char rx_sample_short[] = "[ble.ring]ring rx sample: pkts=%u dt_s=%u";  /* ROM 0x767c98 */
+static void ring_rx_stats_reset(void);
+#endif
 void audio_ble_ring_receive_data_4c48ac(const uint8_t *message)
 {
     struct audio_ble_ring_handler_state *state = &audio_ble_ring_handler_state;
@@ -157,15 +169,66 @@ void audio_ble_ring_receive_data_4c48ac(const uint8_t *message)
     uint16_t handle = (uint16_t)message[10] | ((uint16_t)message[11] << 8);
     if (handle != state->service_handles[1])
         return;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4da06e: rx sampling (first packet after connect, then one summary per 60 s) instead of a
+     * per-packet level 3 log; a 0x89 0x01 notification from the active ring acks the Ring Touch status. */
+    uint32_t now = osKernelGetTickCount();
+    if (ring_rx_seen == 0u) {
+        ring_rx_seen = 1u;
+        ring_rx_since = now;
+        ring_rx_count = 0u;
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(3u, module, path, receive_fn, 254u, rx_first);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compressed_log_output(0x0c000000u, rx_first_short, rx_first_short);
+    } else if (now - ring_rx_since >= 60u * 1000u) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(3u, module, path, receive_fn, 259u, rx_sample, ring_rx_count + 1u,
+                               (now - ring_rx_since) / 1000u);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compressed_log_output(0x0c800000u, rx_sample_short, rx_sample_short, ring_rx_count + 1u,
+                                        (now - ring_rx_since) / 1000u);
+        ring_rx_count = 0u;
+        ring_rx_since = now;
+    } else {
+        ring_rx_count++;
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(4u, module, path, receive_fn, 264u, receive_text);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compressed_log_output(0x10000000u, receive_short, receive_short);
+    }
+#else
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(3u, module, path, receive_fn, G2_FW_SINCE(2, 2, 7, 14, 0xe8u, 0xccu), receive_text);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x0c000000u, receive_short, receive_short);
+#endif
     uint32_t data = (uint32_t)message[4] | ((uint32_t)message[5] << 8) |
                     ((uint32_t)message[6] << 16) | ((uint32_t)message[7] << 24);
     uint16_t length = (uint16_t)message[8] | ((uint16_t)message[9] << 8);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    {
+        const uint8_t *payload = (const uint8_t *)(uintptr_t)data;
+        uint16_t conn = (uint16_t)message[0] | ((uint16_t)message[1] << 8);
+        if (conn == state->active && length >= 4u && payload[2] == 0x89u && payload[3] == 1u)
+            APP_MasterRingTouchAckOnBleTask(); /* 0x4da1f2 */
+    }
+#endif
     audio_uart_registry_child_4c548c(data, length);
 }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 0x4da05c: new connection, restart the rx sampling. */
+static void ring_rx_stats_reset(void)
+{
+    ring_rx_seen = 0u;
+    ring_rx_count = 0u;
+}
+/* 0x4d9dd8: ring link epoch (bumped on each master connect/close). */
+uint16_t ble_ring_epoch_4d9dd8(void)
+{
+    return audio_ble_ring_handler_state.initialized;
+}
+#endif
 
 /* Stock 0x4C4910 (APP_BleRingProcMsg) */
 void audio_ble_master_message(uint8_t handler, void *raw)
@@ -194,7 +257,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
         } else if (state->cccd_attempts < RING_CCCD_MAX_ATTEMPTS &&
                    DmConnInUse(state->active) != 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(2u, module, path, proc_fn, 0x136u, write_retry, message[3],
+                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 364u, 0x136u), write_retry, message[3],
                                    state->cccd_attempts, RING_CCCD_MAX_ATTEMPTS);
             if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x08c00000u, write_retry_short, write_retry_short,
@@ -203,7 +266,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
                 audio_ble_ring_cccd_epoch_token(state->active, 0u, state->initialized), 200u);
         } else {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(2u, module, path, proc_fn, 0x13du, write_give_up, message[3],
+                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 371u, 0x13du), write_give_up, message[3],
                                    state->cccd_attempts);
             if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x08800000u, write_give_up_short, write_give_up_short,
@@ -215,6 +278,9 @@ void audio_ble_master_message(uint8_t handler, void *raw)
             return;
         state->active = connection;
         state->initialized = (uint16_t)(state->initialized + 1u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        ring_rx_stats_reset(); /* 0x4da4a2 */
+#endif
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         state->cccd_pending = 0u;
         state->cccd_enabled = 0u;
@@ -225,7 +291,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
         handles[1] = 0x12u;
         handles[2] = 0x13u;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, proc_fn, G2_FW_SINCE(2, 2, 7, 14, 0x150u, 0x110u),
+            audio_log_extended(3u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 391u, G2_FW_SINCE(2, 2, 7, 14, 0x150u, 0x110u)),
                                cccd_text, handles[2]);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
@@ -264,7 +330,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
         (void)Thread_SendEvtToRingTask(8u);
     } else if (event == 0xacu) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 7, 14, 0x103u, 0xe7u), sending);
+            audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 313u, G2_FW_SINCE(2, 2, 7, 14, 0x103u, 0xe7u)), sending);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10000000u, sending_short,
@@ -273,7 +339,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
                           state->service_handles[0] : 0u;
         if (connection == 0u || connection != state->active || handle == 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 7, 14, 0x112u, 0xf6u),
+                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 328u, G2_FW_SINCE(2, 2, 7, 14, 0x112u, 0xf6u)),
                                    dropped, connection, state->active, handle);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)
@@ -283,7 +349,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
             audio_ble_tx_complete_notify();
         } else {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 7, 14, 0x116u, 0xfau),
+                audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 332u, G2_FW_SINCE(2, 2, 7, 14, 0x116u, 0xfau)),
                                    handle_text, 0u, handle);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)

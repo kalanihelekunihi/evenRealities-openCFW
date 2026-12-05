@@ -1,6 +1,7 @@
 /* Native Main _thread_notify_event_handler 0x4c507e.
  * All event-bit branches and callback ordering follow the authenticated body. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
@@ -51,10 +52,17 @@ static void reschedule(void (*callback)(void),uint32_t ms) {
     (void)audio_event_loop_remove_delayed(callback);
     audio_event_loop_push_delayed(callback,0u,ms);
 }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void APP_MasterRingTouchArm(void); /* 922 0x4add94 */
+#endif
+/* 922 0x4dac74/0x4dada0: after the glasses status is sent, arm the Ring Touch ack wait; idle period 1000 -> 800. */
 static void refresh_mode(void) {
     audio_uart_display_housekeep();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    APP_MasterRingTouchArm();
+#endif
     audio_uart_ring_mode_update_472362(
-        audio_settings_terminal_mode()==0u?1000u:500u);
+        audio_settings_terminal_mode()==0u?G2_FW_SINCE(2, 2, 9, 22, 800u, 1000u):500u);
 }
 
 uint32_t audio_uart_ring_notify_event_4c507e(uint32_t bits,uint32_t ambient_r1) {
@@ -82,21 +90,21 @@ uint32_t audio_uart_ring_notify_event_4c507e(uint32_t bits,uint32_t ambient_r1) 
         refresh_mode();
     }
     if((bits&(1u<<5))!=0u) {
-        if(log_event(317u,heartbeat,heartbeat_short))result=317u;
+        if(log_event(G2_FW_SINCE(2, 2, 9, 22, 321u, 317u),heartbeat,heartbeat_short))result=G2_FW_SINCE(2, 2, 9, 22, 321u, 317u);
         audio_uart_ring_heartbeat_472244();
     }
     if((bits&(1u<<6))!=0u) {
-        if(log_event(323u,enable_pair,enable_pair_short))result=323u;
+        if(log_event(G2_FW_SINCE(2, 2, 9, 22, 327u, 323u),enable_pair,enable_pair_short))result=G2_FW_SINCE(2, 2, 9, 22, 327u, 323u);
         audio_uart_ring_pair_mode_472546();
         reschedule(audio_uart_ring_pair_enable_delayed_47257c,500u);
         reschedule(audio_uart_ring_pair_disable_delayed_472588,700u);
     }
     if((bits&(1u<<11))!=0u) {
-        if(log_event(334u,reconnect,reconnect_short))result=334u;
+        if(log_event(G2_FW_SINCE(2, 2, 9, 22, 338u, 334u),reconnect,reconnect_short))result=G2_FW_SINCE(2, 2, 9, 22, 338u, 334u);
         refresh_mode();
     }
     if((bits&(1u<<8))!=0u) {
-        if(log_event(343u,enable_adv,enable_adv_short))result=343u;
+        if(log_event(G2_FW_SINCE(2, 2, 9, 22, 348u, 343u),enable_adv,enable_adv_short))result=G2_FW_SINCE(2, 2, 9, 22, 348u, 343u);
     }
     if((bits&(1u<<23))!=0u)audio_uart_ring_exit_4c53a6();
     return result;
