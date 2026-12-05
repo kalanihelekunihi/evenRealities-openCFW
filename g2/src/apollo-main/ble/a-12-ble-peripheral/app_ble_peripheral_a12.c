@@ -149,9 +149,8 @@ void slave_adv_stop_flag_or_0046f2dc(uint8_t flag)
 /* 2.2.9.22 ADV suppress unit (new, 0x473f82..0x474554). Six suppress reasons, each an
  * {active, deadline tick} slot (RAM 0x20075304, 8 bytes per slot; deadline 0 = no limit).
  * APP_BleAdvWatchdogCheck 0x474180 escalates through the 922 BT recovery unit (0x4c9658).
- * Nothing calls this unit yet; the callers
- * (_bleAdvInit, APP_SlaveHanderInit, master scan/connect, box detect, gesture) come with
- * their stages. */
+ * Callers in tree: _bleAdvInit, APP_SlaveHanderInit, _bleSlaveProcMsg; the master scan/connect,
+ * box detect and gesture callers come with their stages. */
 extern uint32_t osKernelGetTickCount(void);                     /* 922 0x442880 */
 extern uint8_t audio_ble_dm_adv_state(uint8_t handle);          /* 922 0x4ceb92 */
 extern uint8_t audio_ble_app_adv_state(void);                   /* 922 0x4c62dc AppSlaveIsAdvertising */
@@ -165,8 +164,8 @@ extern void fw_event_loop_push_delayed(void (*fn)(uint32_t), uint32_t param, uin
 #define EVEN_SLAVE_EVT_BD 0xbdu
 typedef struct { uint8_t active; uint8_t pad[3]; uint32_t deadline; } g2_ble_adv_suppress_t;
 g2_ble_adv_suppress_t g2_ble_adv_suppress[BLE_ADV_SUPPRESS_COUNT]; /* RAM 0x20075304 */
-/* ADV watchdog WSF timer (event 0xbe, re-armed for 10 s by _bleSlaveProcMsg). Its handler/event
- * setup lives in the 922 APP_SlaveHanderInit, which is not ported yet, so nothing starts it today. */
+/* ADV watchdog WSF timer (event 0xbe): set up and first started by APP_SlaveHanderInit, re-armed for
+ * 10 s by _bleSlaveProcMsg. */
 uint8_t g2_ble_adv_wd_timer[16] __attribute__((aligned(4)));       /* RAM 0x20075f34 wsfTimer_t */
 static const char *const g2_ble_adv_suppress_name[BLE_ADV_SUPPRESS_COUNT] = { /* ROM 0x79d940 */
     "phone_connected", "scan_window", "factory", "ring_link_window", "ble_not_ready", "ctrl_recovery"
