@@ -127,7 +127,7 @@ int32_t teleprompt_action_page_data_58d000(g2_teleprompt_fsm_ctrl_t *ctrl, const
 {
     if (page_data == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_page_data, G2_FW_SINCE(2, 2, 7, 14, 0x133u, 0x127u), page_data_null);
+            audio_log_extended(1u, module_tag, source_file, fn_page_data, G2_FW_SINCE(2, 2, 9, 22, 0x14bu, G2_FW_SINCE(2, 2, 7, 14, 0x133u, 0x127u)), page_data_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, page_data_null_short, page_data_null_short);
         return -1;

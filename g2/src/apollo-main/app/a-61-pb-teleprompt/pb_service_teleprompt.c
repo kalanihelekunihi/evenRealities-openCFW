@@ -31,6 +31,8 @@ enum {
     TP_CMD_SCROLL_SYNC = 0xa5u,
     TP_CMD_COMM_RESP = 0xa6u,
     TP_CMD_PAGE_LOAD_DONE = 0xa7u, /* 2.2.7.14 */
+    TP_CMD_MODE_SWITCH_REQ = 0xa8u, /* 2.2.9.22 */
+    TP_CMD_END_SESSION_REQ = 0xaau, /* 2.2.9.22 */
 };
 
 enum {
@@ -228,6 +230,29 @@ uint32_t APP_PbTxEncodeStatusNotify(const uint16_t *status)
     msg->u.u16 = *status;
     return tx_finish(fn_status_notify, 0x84u, dump_notify, 1u);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char fn_mode_switch_request[] = "APP_PbTxEncodeModeSwitchRequest"; /* 2.2.9.22 ROM 0x78b808 */
+static const char fn_end_session_request[] = "APP_PbTxEncodeEndSessionRequest"; /* 2.2.9.22 ROM 0x78b848 */
+static const char dump_mode_switch_request[] = "Teleprompt_pb_mode_switch_req"; /* 2.2.9.22 ROM 0x78b828 */
+static const char dump_end_session_request[] = "Teleprompt_pb_end_session_req"; /* 2.2.9.22 ROM 0x78b868 */
+
+/* 2.2.9.22 0x5a0f38 (new): ask the phone to switch the scroll mode (command 0xa8, tag 15, one byte). */
+uint32_t APP_PbTxEncodeModeSwitchRequest(uint8_t mode)
+{
+    g2_teleprompt_pb_msg_t *msg =
+        tx_begin(TP_CMD_MODE_SWITCH_REQ, (uint8_t)(g2_teleprompt_pb_last_magic_20074ffe + 1u), 15u);
+    msg->u.u8 = mode;
+    return tx_finish(fn_mode_switch_request, 0x9eu, dump_mode_switch_request, 1u);
+}
+
+/* 2.2.9.22 0x5a1024 (new): ask the phone to end the session (command 0xaa, tag 17, no payload). */
+uint32_t APP_PbTxEncodeEndSessionRequest(void)
+{
+    (void)tx_begin(TP_CMD_END_SESSION_REQ, (uint8_t)(g2_teleprompt_pb_last_magic_20074ffe + 1u), 17u);
+    return tx_finish(fn_end_session_request, 0xb7u, dump_end_session_request, 1u);
+}
+#endif
 
 uint32_t APP_PbTxEncodeFileListRequest(const uint8_t *request)
 {

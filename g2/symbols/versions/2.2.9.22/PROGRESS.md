@@ -3256,6 +3256,35 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   134 uncovered (41,674 B). Stale todo rows that are already ported: health_ext_widget_page_create (row address
   0x5100EE is wrong; real body 0x50f9e4 cited).
 
+## 2026-12-05 08:27 CST - teleprompt pass, part 1 (bar hr)
+- Struct audit (Kalani's use_audio concern): all teleprompt struct copies are already gated (05:11 entry):
+  app config 0x28 in 922, a-53 fsm_ctrl scroll_mode +0x28 / ai at +0x2c, a-54 doc display_lines +0x20,
+  p-09 ctrl display_lines +0x24 / ai_sync +0x2c / jump_page +0x3c. Built 922 object: visible_lines reads
+  ctrl+0x24 (stock 0x56d2a4 `ldr r0,[r0,#36]`); teleprompt_action_page_data reads +0x39/+0x3c/+0x24 as stock.
+  No live wrong-offset reads found.
+- teleprompt_ui_actions.c 922 log lines (each value read from the stock disassembly): display_menu
+  0x478/0x485/0x48f, main_create 0x4b9, display_main 0x504, list_update 0x517/0x557/0x564, menu_up
+  0x5a1/0x5a6/0x5ae, main_up 0x5ee, main_down 0x5ff, ai_sync 0x611, scroll_sync 0x63a/0x63e/0x644/0x64b,
+  gif_complete 0x815, collapse 0x845, elapsed 0x867/0x86e/0x87d. Each was checked in the built object.
+- exit_animated (0x56f50c): arg 5 -> ID_TELEPROMPT_SWITCHING_FAILED toast (root, text, 6, 1, 0).
+- pb_service_teleprompt.c: new APP_PbTxEncodeModeSwitchRequest 0x5a0f38 (cmd 0xa8, tag 15, u8 mode, line
+  0x9e) and APP_PbTxEncodeEndSessionRequest 0x5a1024 (cmd 0xaa, tag 17, line 0xb7). Both use notify,
+  as FileListRequest does. Not called yet.
+- teleprompt_action_page_data line 0x14b.
+- Remaining teleprompt work, which is a new feature (scroll-mode menu + end session), not offsets:
+  - UI added span 0x56ceda (904 B): menu cover object; mode badge helper 0x56cf46 (factored out of
+    main_page_create); i18n fill 0x56cfc4 for menu nodes RAM 0x20004484/0x200044e4/0x20004524;
+    menu registration 0x56d048/0x56d074; request/timeout 0x56d0a0..0x56d162 (ui+0x1bc req, +0x1c0
+    pending mode, +0x1c4 6600 ms timer); teleprompt_menu_cb 0x56d198.
+  - UI added span 0x56f584 (1412 B): action_end_session plus three mode_applied/failed actions.
+  - UI FSM 17 -> 20 events (table ROM 0x6c3adc).
+  - Call-site changes: display_menu_page (bl 0x56d074), main_page_create (bl 0x56cf46),
+    file_list_update (menu config 0xf52/0xf53 block), action_exit (state 1 / reason 2 block),
+    teleprompt_ui_init/deinit.
+  - Must land as one wired stage.
+- Bar hr: build 2723/2723, 19 unresolved ok; ident 3 checked, same DIFF set; DFU_SAME, HCI 924, adv 1,
+  display 2, faults 0; cmp ok; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
