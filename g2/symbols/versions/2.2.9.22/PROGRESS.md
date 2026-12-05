@@ -2827,6 +2827,22 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   (req reset) and 0x59e08a (fallback tick). No tag until the handler and those callers are switched over.
 - Untestable in sim: all of it (needs phone navigation session and menu input).
 
+### 2026-12-05 04:10 CST: navigation_ui_reflash_page_handler, first 922 pass (bar fx), in progress
+- Log lines: 79 format-paired log calls (8.4 -> 922, same format and level, matched in order by
+  build/ws-app-20261122/v22922/navlines.py) wrapped in G2_FW_SINCE(2, 2, 9, 22, new, old); each literal was unique in
+  the body (navlineapply.py, table in v22922/d1/navlineapply.out).
+- Ported (922-gated, from the 922 disassembly): prologue (NULL / len < 2 "bad packet", value word only when len >= 6),
+  0xfa switch response (status, pending method, report done/failed, travel-mode node selection, rebuild from cache or
+  error page, type-19 ack, clear pending/req), 0xfb fallback, MODE_SELECT double click back to the location list with
+  the selected row kept in view (was: close app), basic info in ROUTE_LOADING (cache flag, map menu, consume in-flight
+  request, select travel mode node), MAP state 0xf8 end session / 0xf9 mode change (status label, state 0 / 1, drop
+  menu). Menu registration is a shared static helper (stock inlines it in the rebuild and the basic-info path).
+- Still open in this function (call-sequence diff v22922/d1/navbl.diff): ROUTE_LOADING mini/max map file and error
+  info / heartbeat-timeout paths (922 drops lv_obj_is_valid checks around 0x563fbe/0x563fee, adds an animation
+  destroy at 0x564080 and extra record/clean/exit calls around 0x5640ae..0x5641ae); a full instruction-level pass of
+  the remaining states. Callers of the request reset / fallback tick (0x59dfdc, 0x59e08a, 0x59e27c) not switched yet.
+  No citation and no tag until those are done.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
