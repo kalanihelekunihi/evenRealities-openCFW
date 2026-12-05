@@ -1535,3 +1535,18 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - MasterConnectEvent (connect_event.c): lines 2703/2716/2727/2738/2755/2759/2775/2786; 2716/2727/2755 storm-gated
   (LOG_NS); the cancel-on-retarget disconnect_delayed param carries intent 3 (connection|0x300) in 922.
 - Bar (label cw): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:33 — R4b-10: box-detect kick-post callers (DEV_BoxDetectMsgProcess, BoxDetect_SetForceOutBox)
+- DEV_BoxDetectMsgProcess (922 0x4bd48c, service_box_detect.c): lines 318/333/347/366/375/392/398/407 gated; in-box
+  (evt 1) adds ble_slave_post_evt_bc_4744c8(1) + ble_reconn_kick_post_4b2774(1) after _BoxDetect_TryReconnectRing(0);
+  wear (evt 2) adds post_bc(0) + kick_post(0) after TryReconnectRing(1); connect-failed (evt 5) log only when
+  !ble_storm_active_4ad1ee() (the flag clear stays unconditional). Other events unchanged vs 8.4 0x4ae010.
+- BoxDetect_SetForceOutBox (922 0x4bd7e0, case-force file): lines 437/442 gated; when the flag is set, 922 adds
+  post_bc(1) + kick_post(1) after TryReconnectRing(0) (8.4 0x4ae33e ends at TryReconnectRing).
+- Kick post 0x4b2774 and post 0xbc 0x4744c8 are now linked in 922 (nm: 0x4e5fac / 0x4e89c4).
+- NOT wired: process_gesture_data +0x266 (0x517640). The 922 body is a rewrite (16-byte report via 0x47da6c,
+  invalid-data check prox>=3 line 112, prox change-only log 132 + cell 0x200773d7 + 0x4ac286(3,prox), new
+  CLICK_THEN_LONG_PRESS/LONG_PRESS logs 183/186, input post 0x4db2dc/0x4db388 codes 13/0x1010/1/17/3/5/4/14,
+  press bit -> post_bc(2) + kick_post(3)). Its own stage: "gesture processor 922 rewrite" (with the Ring Touch unit).
+  Also note functions.tsv 922 start 0x5173da is mid-function (real start is before 0x517320; Inferred row, not edited).
+- Bar (label cx): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

@@ -10,6 +10,10 @@ extern void audio_uart_case_display_refresh_4abf86(void);
 extern void audio_uart_case_notify_4abec8(void);
 extern void audio_uart_display_housekeep(void); /* 0x47243a */
 extern void audio_uart_case_force_out_finish_4ac19c(uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t ble_slave_post_evt_bc_4744c8(uint8_t param); /* 0x4744c8 */
+extern int32_t ble_reconn_kick_post_4b2774(uint8_t reason); /* 0x4b2774 */
+#endif
 
 static const char module[]="box.detect";
 static const char path[]=G2_STOCK_ROOT "\\platform\\service\\box_detect\\service_box_detect.c";
@@ -27,16 +31,21 @@ void audio_uart_case_force_out_4ac5a2(uint32_t value)
     uint8_t flag=(uint8_t)value;
     if (audio_uart_case_status_disabled==flag) {
         log_flag("force out box flag already %d",
-                 "[box.detect]force out box flag already %d",G2_FW_SINCE(2, 2, 7, 14, 0x1a7u, 0x195u),flag);
+                 "[box.detect]force out box flag already %d",G2_FW_SINCE(2, 2, 9, 22, 0x1b5u, G2_FW_SINCE(2, 2, 7, 14, 0x1a7u, 0x195u)),flag);
         return;
     }
     audio_uart_case_status_disabled=flag;
     log_flag("force out box flag set to %d",
-             "[box.detect]force out box flag set to %d",G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x19au),flag);
+             "[box.detect]force out box flag set to %d",G2_FW_SINCE(2, 2, 9, 22, 0x1bau, G2_FW_SINCE(2, 2, 7, 14, 0x1acu, 0x19au)),flag);
     audio_uart_case_force_out_apply_4ac798();
     audio_uart_case_display_refresh_4abf86();
     audio_uart_case_notify_4abec8();
     audio_uart_display_housekeep();
-    if (flag!=0u)
+    if (flag!=0u) {
         audio_uart_case_force_out_finish_4ac19c(0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        (void)ble_slave_post_evt_bc_4744c8(1u); /* 0x4bd8a6 */
+        (void)ble_reconn_kick_post_4b2774(1u);  /* 0x4bd8ac */
+#endif
+    }
 }

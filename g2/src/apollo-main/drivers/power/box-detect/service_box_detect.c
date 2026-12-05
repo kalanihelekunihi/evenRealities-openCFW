@@ -52,6 +52,11 @@ extern void audio_uart_case_force_out_finish_4ac19c(uint32_t scene_arg);
 extern void audio_uart_case_force_out_4ac5a2(uint32_t value);
 extern void audio_uart_case_force_out_apply_4ac798(void);
 extern void APP_MasterResetSceneConnectPending(void);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t ble_storm_active_4ad1ee(void);          /* 2.2.9.22 0x4ad1ee */
+extern int32_t ble_slave_post_evt_bc_4744c8(uint8_t param); /* 2.2.9.22 0x4744c8, posts slave evt 0xbc */
+extern int32_t ble_reconn_kick_post_4b2774(uint8_t reason); /* 2.2.9.22 0x4b2774, posts master evt 0xc1 */
+#endif
 extern uint32_t display_driver_uled_mode_45a568(void); /* local device role */
 extern void audio_uart_buffer_zero(void *dst, uint32_t len, uint32_t fill); /* 0x43c0e4 */
 extern uint32_t audio_sync_send_to_both_ext_464f76(uint32_t service, const void *data, uint32_t len,
@@ -125,7 +130,7 @@ void BoxDetect_Deinit_4ac0f8(void) {
  * the case scene queues. */
 void DEV_BoxDetectMsgProcess_4ac278(const g2_box_detect_msg_t *msg) {
     if (msg == NULL || msg->length == 0u) {
-        BOX_LOG0(1u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 317u, 299u), s_msg_err, c_msg_err);
+        BOX_LOG0(1u, fn_msg, G2_FW_SINCE(2, 2, 9, 22, 318u, G2_FW_SINCE(2, 2, 7, 14, 317u, 299u)), s_msg_err, c_msg_err);
         return;
     }
     uint8_t event = msg->event;
@@ -135,17 +140,21 @@ void DEV_BoxDetectMsgProcess_4ac278(const g2_box_detect_msg_t *msg) {
             uint32_t err = npmx_interrupt_handler_510fe2(&g2_npmx_instance);
             if (err != NPMX_SUCCESS) {
                 if (audio_log_flags() & 2u)
-                    audio_log_extended(1u, module_tag, source_file, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x14cu, 0x13au), s_npmx_irq, err);
+                    audio_log_extended(1u, module_tag, source_file, fn_msg, G2_FW_SINCE(2, 2, 9, 22, 0x14du, G2_FW_SINCE(2, 2, 7, 14, 0x14cu, 0x13au)), s_npmx_irq, err);
                 if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                     (void)compress_log_output(0x04400000u, c_npmx_irq, c_npmx_irq, err);
             }
         }
     } else if (event == BOX_EVT_GLASSES_WEAR) {
-        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x158u, 0x146u), s_wear, c_wear);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 9, 22, 0x15bu, G2_FW_SINCE(2, 2, 7, 14, 0x158u, 0x146u)), s_wear, c_wear);
         _BoxDetect_ClearForceOutBoxOnRealOut_4abfba();
         if (g2_box_case_state[3] != 0u)
             g2_box_case_state[3] = 0u;
         audio_uart_case_force_out_finish_4ac19c(1u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        (void)ble_slave_post_evt_bc_4744c8(0u); /* 0x4bd5ea */
+        (void)ble_reconn_kick_post_4b2774(0u);  /* 0x4bd5f0 */
+#endif
         if (g2_box_case_state[2] != 0u)
             g2_box_case_state[2] = 0u;
         audio_uart_case_force_out_apply_4ac798();
@@ -153,27 +162,36 @@ void DEV_BoxDetectMsgProcess_4ac278(const g2_box_detect_msg_t *msg) {
         _BoxDetect_ClearForceOutBoxOnRealOut_4abfba();
         box_detect_set_in_case_4abfac(0u);
         audio_uart_case_force_out_finish_4ac19c(0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        (void)ble_slave_post_evt_bc_4744c8(1u); /* 0x4bd580 */
+        (void)ble_reconn_kick_post_4b2774(1u);  /* 0x4bd586 */
+#endif
     } else if (event == BOX_EVT_RING_CLOSED) {
-        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x172u, 0x160u), s_ring_closed, c_ring_closed);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 9, 22, 0x177u, G2_FW_SINCE(2, 2, 7, 14, 0x172u, 0x160u)), s_ring_closed, c_ring_closed);
         audio_box_reconnect_suppressed_20075010 = 0u;
         audio_box_reconnect_pending_20075011 = 0u;
         if (audio_box_reconnect_timer != NULL)
             (void)osTimerStop(audio_box_reconnect_timer);
     } else if (event == BOX_EVT_RING_CONNECTED) {
-        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x169u, 0x157u), s_ring_connected, c_ring_connected);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 9, 22, 0x16eu, G2_FW_SINCE(2, 2, 7, 14, 0x169u, 0x157u)), s_ring_connected, c_ring_connected);
         audio_box_reconnect_suppressed_20075010 = 1u;
         if (audio_box_reconnect_timer != NULL)
             (void)osTimerStop(audio_box_reconnect_timer);
     } else if (event == BOX_EVT_RING_CONNECT_CANCELLED) {
-        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x180u, 0x16eu), s_ring_cancel, c_ring_cancel);
+        BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 9, 22, 0x18eu, G2_FW_SINCE(2, 2, 7, 14, 0x180u, 0x16eu)), s_ring_cancel, c_ring_cancel);
         audio_box_reconnect_pending_20075011 = 0u;
         if (audio_box_reconnect_timer != NULL)
             (void)osTimerStop(audio_box_reconnect_timer);
     } else if (event == BOX_EVT_RING_CONNECT_FAILED) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (ble_storm_active_4ad1ee() == 0u) /* 0x4bd6ca: not logged during a connect-failure storm */
+            BOX_LOG0(3u, fn_msg, 0x188u, s_ring_failed, c_ring_failed);
+#else
         BOX_LOG0(3u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x17bu, 0x169u), s_ring_failed, c_ring_failed);
+#endif
         audio_box_reconnect_suppressed_20075010 = 0u;
     } else if (event == BOX_EVT_RING_RECONNECT_TIMEOUT && audio_box_reconnect_pending_20075011 != 0u) {
-        BOX_LOG0(2u, fn_msg, G2_FW_SINCE(2, 2, 7, 14, 0x189u, 0x177u), s_ring_timeout, c_ring_timeout);
+        BOX_LOG0(2u, fn_msg, G2_FW_SINCE(2, 2, 9, 22, 0x197u, G2_FW_SINCE(2, 2, 7, 14, 0x189u, 0x177u)), s_ring_timeout, c_ring_timeout);
         audio_box_reconnect_pending_20075011 = 0u;
         APP_MasterResetSceneConnectPending();
     }
