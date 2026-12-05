@@ -2227,6 +2227,34 @@ old deinit 0xac clear clobbers locale). Proposed fix: in g2/src/apollo-main/link
 .g2_conversate_ui_settings_extension_20071369, .g2_conversate_ui_deinit_tail_200713fd explicitly in that order.
 Not done: it changes the older versions' link output. 922 is worked around in C.
 
+## 23:36 (Mac clock, runs slow): intended correction (all versions): conversate UI ctx layout (bar em)
+Kalani's decision (23:28): fix the link layout as its own documented correction, like the audio_log fix; no tags moved.
+Stock (deinit memset base/size; select_timeout reads +0x96 = tail[1] in every version):
+- 2.2.6.10 0x5b156c: ctx 0x20071368, 0xac. 2.2.7.14 0x5b78e8: 0x20071a6c, 0xac. 2.2.8.4 0x5b7920: 0x20071e2c, 0xac.
+- 2.2.9.22 0x5c6aac: 0x20072e2c, 0xbc (select_timeout 0x5ca094 still +0x96). All bases word-aligned.
+So the record is state (+0) + extension (+0x01..+0x94) + tail (+0x95..), contiguous; 922 only grows the tail.
+Before: orphan placement put tail, extension, state apart (8.4: tail 0x2002684c, ext 0x2002687c, state 0x20026910),
+so every `&state + N` read/write hit other data (page-handler root +0x20, duration label +0x1c/+0x96, deinit 0xac
+clear over locale data) in every version.
+Changes:
+- g2-apollo-main.ld: .data places .g2_conversate_ui_state_20071368, ..._settings_extension_20071369,
+  ..._deinit_tail_200713fd in order from ALIGN(4) (symbols __g2_conversate_ui_ctx_start/_end), with an ASSERT
+  (ext = start+1, tail = start+0x95, size 0xac or 0xbc).
+- tools/build/sources.py align_writable: _KEEP_PACKED exempts the extension and tail from the compose-step raise
+  to 4 (it padded the extension to a word, so it could not follow the state byte). Nothing else changes.
+- C: extension aligned(1), size 0x94 in every version (922 was 0xbb); tail aligned(1), G2_FW_SINCE(0x27, 0x17).
+  922 workarounds removed: page-handler root and duration label read &state + N again (stock way); deinit clears
+  &state for G2_FW_SINCE(0xbc, 0xac) after the 922 menu reset; end session clears &state 0xbc; the C2 request
+  cells (ctx +0xac/+0xb0/+0xb4/+0xb8) are word cells from &state again.
+Resulting layout (nm; composed link does not pin absolute addresses, offsets/adjacency match stock):
+- 2.2.6.10 state 0x20017778, ext 0x20017779 (0x94), tail 0x2001780d (0x17), end 0x20017824 = +0xac.
+- 2.2.7.14 and 2.2.8.4: 0x20017790 / 0x20017791 / 0x20017825, end +0xac.
+- 2.2.9.22: 0x200177e0 / 0x200177e1 / 0x20017875 (0x27), end +0xbc.
+Link change: .data order changes for every version (the three sections now come first in .g2_*); older links
+relinked by hand with tools/build/link_g2_sources.py (rc 0, assert holds), not simmed. Ident: no change (238 DIFF =
+base; clang already emits these sections at alignment 1). Sim em: DFU_SAME, HCI 924, adv 1, display 2, faults 0;
+sim bin = link bin.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

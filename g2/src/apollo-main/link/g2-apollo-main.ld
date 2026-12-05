@@ -89,11 +89,27 @@ SECTIONS
      * .g2_bss_*, ...) carry initial values. As orphans they were placed after
      * __data_end, so the region-table copy row never loaded them and the
      * locale tables read as zero at runtime (2026-10-31 sim check). */
+    /* Conversate UI ctx (stock 0x20071368 / 0x20071a6c / 0x20071e2c / 0x20072e2c in 2.2.6.10 / 2.2.7.14 /
+     * 2.2.8.4 / 2.2.9.22): state byte, extension, tail contiguous from a word boundary, as stock code
+     * addresses it from one base (deinit clears 0xac, 0xbc in 2.2.9.22). Intended correction 2026-12-04:
+     * as orphans the state byte landed after the extension. */
+    . = ALIGN(4);
+    __g2_conversate_ui_ctx_start = .;
+    KEEP(*(.g2_conversate_ui_state_20071368))
+    KEEP(*(.g2_conversate_ui_settings_extension_20071369))
+    KEEP(*(.g2_conversate_ui_deinit_tail_200713fd))
+    __g2_conversate_ui_ctx_end = .;
     INPUT_SECTION_FLAGS (SHF_WRITE) *(.g2_*)
     . = ALIGN(4);
     __data_end = .;
   } > DTCM AT > MRAM
   __data_load_start = LOADADDR(.data);
+  ASSERT(audio_conversate_ui_state_20071368 == __g2_conversate_ui_ctx_start &&
+         audio_conversate_ui_settings_extension_20071369 == __g2_conversate_ui_ctx_start + 1 &&
+         audio_conversate_ui_deinit_tail_200713fd == __g2_conversate_ui_ctx_start + 0x95 &&
+         (__g2_conversate_ui_ctx_end - __g2_conversate_ui_ctx_start == 0xac ||
+          __g2_conversate_ui_ctx_end - __g2_conversate_ui_ctx_start == 0xbc),
+         "conversate UI ctx must be state + extension + tail, contiguous (0xac, 0xbc in 2.2.9.22)")
 
   /* Fix 41: FreeRTOS heap_4 ucHeap (0x2f000) in DTCM, as stock: stock DTCM has an
    * otherwise-unowned 0x2f001-byte span at 0x20004557 (reloc map; next object

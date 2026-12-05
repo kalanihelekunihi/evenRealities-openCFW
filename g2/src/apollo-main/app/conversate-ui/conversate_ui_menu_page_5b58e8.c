@@ -3,6 +3,7 @@
 
 extern uint8_t audio_ux_get_system_ble_status(void);
 extern uint8_t audio_conversate_ui_settings_extension_20071369[];
+extern uint8_t audio_conversate_ui_state_20071368;
 extern uint32_t audio_conversate_ui_app_id_200743a0;
 extern uint32_t audio_uart_page_460084(const char *);
 extern const char *audio_uart_page_45fffe(const char *, uint32_t);
@@ -153,19 +154,16 @@ conv_menu_node_t g2_conversate_menu[3] = {
     { .children = g2_conversate_iface_nodes, .child_count = 2u, .kind = 1u },
     { .cb = (uint32_t)(uintptr_t)conversate_end_session_cb_5c7d18, .position = 5u },
 };
-/* Request cells in the UI ctx (stock 0x20072e2c +0xac/+0xb0/+0xb4/+0xb8; ext = ctx + 1, byte access
- * because the composed link does not keep the stock alignment). */
-extern uint8_t audio_conversate_ui_settings_extension_20071369[];
-#define CM_CTX(off) (audio_conversate_ui_settings_extension_20071369 + (off) - 1u)
+/* Request cells in the UI ctx (stock 0x20072e2c +0xac/+0xb0/+0xb4/+0xb8). The ctx (state byte + extension
+ * + tail) is word-aligned and contiguous as in stock (g2-apollo-main.ld), so these are word cells. */
+#define CM_CTX(off) ((volatile uint8_t *)&audio_conversate_ui_state_20071368 + (off))
 static uint32_t cm_get_req(uint32_t off)
 {
-    const volatile uint8_t *p = CM_CTX(off);
-    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+    return *(volatile uint32_t *)(volatile void *)CM_CTX(off);
 }
 static void cm_set_req(uint32_t off, uint32_t v)
 {
-    volatile uint8_t *p = CM_CTX(off);
-    p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24);
+    *(volatile uint32_t *)(volatile void *)CM_CTX(off) = v;
 }
 #define CM_PEND(off) (*(volatile int8_t *)CM_CTX(off))
 #define CM_LREQ 0xacu
@@ -633,7 +631,7 @@ int32_t conversate_ui_action_end_session_5c6fd0(uint32_t state, uint32_t arg)
         lv_obj_is_valid((void *)(uintptr_t)audio_conversate_ui_app_id_200743a0) != 0u)
         lv_obj_clean((void *)(uintptr_t)audio_conversate_ui_app_id_200743a0);
     /* Stock clears the whole 0xbc UI ctx, then stores the state at +0. */
-    (void)aeabi_memset_43c0e4(audio_conversate_ui_settings_extension_20071369, 0xbbu, 0);
+    (void)aeabi_memset_43c0e4(&audio_conversate_ui_state_20071368, 0xbcu, 0);
     audio_conversate_ui_state_20071368 = (uint8_t)state;
     audio_conversate_reply_list_clear_5b43d4();
     audio_conversate_prep_note_reset_5b473a();

@@ -13,10 +13,13 @@ __attribute__((used, section(".g2_conversate_machine_context_200e3aec")))
 uint8_t audio_conversate_machine_context_200e3aec[G2_FW_SINCE(2, 2, 9, 22, 16u, 8u)];
 
 /* UI-state byte at 0x20071368 is owned by conversate_ui_state_ram_20071368.c. */
-__attribute__((used, section(".g2_conversate_ui_settings_extension_20071369")))
-/* 2.2.9.22 UI ctx (stock 0x20072e2c) is 0xbc bytes (end session clears 0xbc): ctx +0xac lang req,
- * +0xb0 s8 pending lang, +0xb4 interface req, +0xb8 s8 pending interface (ext = ctx + 1). */
-uint8_t audio_conversate_ui_settings_extension_20071369[G2_FW_SINCE(2, 2, 9, 22, 0xbbu, 0x94u)];
+/* UI ctx = state byte (+0) + this extension (+0x01..+0x94) + deinit tail (+0x95..), contiguous and
+ * word-aligned as in stock: g2-apollo-main.ld places the three sections in order; aligned(1) and
+ * tools/build/sources.py _KEEP_PACKED keep this array unpadded (intended correction 2026-12-04, PROGRESS "conversate UI ctx
+ * layout"). 2.2.9.22 (stock 0x20072e2c) is 0xbc bytes: the tail grows; ctx +0xac lang req, +0xb0 s8
+ * pending lang, +0xb4 interface req, +0xb8 s8 pending interface. */
+__attribute__((used, aligned(1), section(".g2_conversate_ui_settings_extension_20071369")))
+uint8_t audio_conversate_ui_settings_extension_20071369[0x94u];
 
 static const char module[] = "conversate.ui";
 static const char path[] =

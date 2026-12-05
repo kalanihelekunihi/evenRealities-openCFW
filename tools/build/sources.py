@@ -325,15 +325,21 @@ _SECTION_ROW = re.compile(
     r"\s*\[\s*\d+\]\s+(\S+)\s+(?:PROGBITS|NOBITS)\s+\S+\s+\S+\s+([0-9a-f]+)\s+\S+\s+(\S+)\s+\S+\s+\S+\s+(\d+)\s*$")
 
 
+# Byte-packed parts of one stock record: g2-apollo-main.ld places them right after a byte that starts
+# the record (conversate UI ctx = state byte + extension + tail, stock 0x20071368..), so they must keep
+# alignment 1 (intended correction 2026-12-04, g2/symbols/versions/2.2.9.22/PROGRESS.md).
+_KEEP_PACKED = {".g2_conversate_ui_settings_extension_20071369", ".g2_conversate_ui_deinit_tail_200713fd"}
+
+
 def align_writable(ld, obj, minimum=4):
     """Set sh_addralign=minimum on writable, allocated, non-executable sections of at least minimum
-    bytes whose alignment is lower. Returns the number of sections raised."""
+    bytes whose alignment is lower (except _KEEP_PACKED). Returns the number of sections raised."""
     tool = lambda name: str(ld.with_name(ld.name[:-2] + name)) if ld.name.endswith("ld") else name
     listing = subprocess.run([tool("readelf"), "-SW", str(obj)], capture_output=True, text=True, check=True).stdout
     names = []
     for line in listing.splitlines():
         m = _SECTION_ROW.match(line)
-        if m and "W" in m.group(3) and "A" in m.group(3) and "X" not in m.group(3) \
+        if m and m.group(1) not in _KEEP_PACKED and "W" in m.group(3) and "A" in m.group(3) and "X" not in m.group(3) \
                 and int(m.group(2), 16) >= minimum and int(m.group(4)) < minimum:
             names.append(m.group(1))
     for i in range(0, len(names), 200):

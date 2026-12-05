@@ -32,16 +32,8 @@ extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, c
 
 static const uint32_t conversate_report_exit[2] = { 1u, 1u }; /* ROM 0x78d1fc */
 
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
-extern uint8_t audio_conversate_ui_settings_extension_20071369[];
-#endif
 static void *conversate_root(void)
 {
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
-    /* The composed link does not keep the state byte next to the extension: ctx + 0x20 = ext + 0x1f. */
-    const uint8_t *p = audio_conversate_ui_settings_extension_20071369 + CONVERSATE_ROOT_OFFSET - 1u;
-    return (void *)(uintptr_t)((uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24));
-#endif
     return *(void *const *)(const void *)((const uint8_t *)&audio_conversate_ui_state_20071368 + CONVERSATE_ROOT_OFFSET);
 }
 

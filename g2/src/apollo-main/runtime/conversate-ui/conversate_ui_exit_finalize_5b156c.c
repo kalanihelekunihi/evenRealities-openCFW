@@ -22,19 +22,15 @@ static const char short_message[] = "[conversate.ui]deinit completed";
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern void conversate_ui_menu_reset_5c7584(void);
-extern uint8_t audio_conversate_ui_settings_extension_20071369[];
 #endif
 
 void audio_conversate_ui_exit_finalize_5b156c(void) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    /* 922 (0x5c6aac): drop menu requests, then clear the 0xbc UI ctx. The composed link does not keep the
-     * state byte next to the extension, so clear the two objects separately (state + 0xbb). */
-    conversate_ui_menu_reset_5c7584();
-    g2ref_audio_conversate_ui_state_20071368[0] = 0u;
-    audio_uart_buffer_zero(audio_conversate_ui_settings_extension_20071369, 0xbbu, 0u);
-#else
-    audio_uart_buffer_zero((void *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_audio_conversate_ui_state_20071368), 0xacu, 0u);
+    conversate_ui_menu_reset_5c7584();   /* 922 0x5c6aae: drop menu requests first */
 #endif
+    /* Whole UI ctx: state + extension + tail, contiguous by g2-apollo-main.ld (0xbc in 922, 0xac before). */
+    audio_uart_buffer_zero((void *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_audio_conversate_ui_state_20071368),
+                           G2_FW_SINCE(2, 2, 9, 22, 0xbcu, 0xacu), 0u);
     audio_conversate_ui_deinit_child_5b3d04();
     audio_terminal_ui_stop_voice_5896b4();
     if (audio_log_flags() & 2u)
