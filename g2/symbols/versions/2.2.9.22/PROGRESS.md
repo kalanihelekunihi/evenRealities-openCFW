@@ -2588,6 +2588,25 @@ peer-handshake state machine (RAM 0x200770c0..0x200770d4, 0x200f4bb0; 0x4B9D0A..
 0x51E40C / 0x51FF32), the changed onboarding news and stock page handlers, and the changed compress-log ring writer and encoder. It goes in
 as one piece, with the side menu (0x51EC16) and translate page (0x51F558) already in C. List (922 address, name, bytes): 43cb64 compress_log_ring_write (326), 43ccaa compress_log_encode_record (842), 43cff4 new (156), 4b911c APP_PbNotifyEncodeOnboardingConfig (406), 4b99e8 new (802), 4b9d0a ui_onboarding_main_sub_004A8610 (58), 4b9d44 new (72), 4b9d8c ui_onboarding_main_sub_004A8670 (72), 4b9dd4 new (158), 4b9e72 ui_onboarding_main_sub_004A86D2 (72), 4b9eba new (24), 4b9ee4 new (32), 4b9f10 new (24), 4b9f54 ui_onboarding_main_sub_004A874C (188), 4ba010 new (24), 4ba028 ui_onboarding_main_sub_004A87D0 (24), 4ba040 ui_onboarding_main_sub_004A8826 (78), 4ba08e new (72), 4ba1da new (94), 4ba490 ui_onboarding_main_sub_004A8DB6 (244), 4ba584 ui_onboarding_main_sub_004A8E6C (552), 4ba838 ui_onboarding_main_sub_004A9118 (64), 4ba878 ui_onboarding_main_sub_004A915C (68), 4ba8fc onboarding_tileview_ext_event_handler (460), 4baac8 ui_onboarding_main_sub_004A93B0 (592), 4bad18 ui_onboarding_main_sub_004A95E8 (106), 4bad82 new (14), 4bad90 ui_onboarding_main_sub_004A9648 (108), 4badfc new (56), 4baf46 ui_onboarding_main_sub_004A97EA (402), 4bb0d8 Onboarding_ReflashEventHandler (724), 4bb3ac ui_onboarding_main_sub_004A9C0C (432), 4bb6e0 Onboarding_ProcessStart (192), 4bb7a0 Onboarding_ProcessNext (328), 4bb8e8 new (44), 4bb914 ui_onboarding_main_sub_004AA048 (116), 4bb988 ui_onboarding_main_sub_004AA0C8 (128), 4bba08 ui_onboarding_main_sub_004AA16C (176), 4bbab8 new (912), 4bbe48 ui_onboarding_main_sub_004AAAA8 (150), 4bbf3c new (8), 4bbf44 ui_onboarding_main_welcome_create (692), 4bc1f8 ui_onboarding_main_touch_tips_create (500), 4bc3ec new (316), 4bc528 ui_onboarding_main_view_create (1564), 4bcb44 new (80), 4bcb94 ui_onboarding_main_create (412), 4bcd30 new (308), 51e40c new (928), 51e7e4 new (450), 51e9ee new (502), 51f98e new (34), 51ff32 new (286), 5203ae onboarding_news_ext_event_handler (298), 5219d4 onboarding_news_scroll_anim_exec_cb (112), 5222da new (32), 522e24 onboarding_stock_ext_event_handler (764), 5233c0 Onboarding_Stock_Page_Reflash (376).
 
+### 2026-12-05 01:58 CST: onboarding O2 piece A1, animation module and frame assets (bar fe, unwired)
+
+- New v22922/animgen.py extracts onboarding animation frame assets from a stock image (IAR .data init -> frame tables -> 28-byte
+  lv_image_dsc_t -> pixel data). Validation: from the 2.2.6.10 image it reproduces the whole committed body of
+  ui/S5-ui-b-data/onboarding_image_assets_data.c (44 descriptors including the three stock charts, 312,717 bytes) and the frame-table
+  part of onboarding_data.c byte for byte.
+- 2.2.9.22 output (gated): 34 frame descriptors (24x24 L8, 19,584 pixel bytes) appended to onboarding_image_assets_data.c; frame tables
+  g2_onboarding_anim_frames_922_0..3 (RAM 0x2000357c/0x200035d0/0x20003628/0x20003670; 21/22/18/47 frames) and the session id pair
+  g2_onboarding_session_tag_200f4bb0 in onboarding_data.c.
+- ui/a-43-onboarding-animation/onboarding_animation.c, 922 block (from v22922/d1/onb51e4.dis): init_51e40c (phase 3 period 60, log lines
+  113/239), deinit_51e704 (263), get_phase_image_51e7ac, show_for_substep_51e7e4 (922 map 0/6->0, 2/16->1, 4/10->2, 8/14->3; line 282),
+  show_phase_51e88c (resets the phase sync slot; 345/372), stop_all_51e9a6, tick_51e9ee (master sends command 19 with phase, session tag
+  and frame to the peer on a wrap or every sixth frame), peer_frame_51eac6 (peer, role 2, follows the frame), sync_rx_51eb14. Same state
+  variables as the older module plus g2_onboarding_anim_sync_20076024[4]. Callers to wire in O2: touch_tips_create 0x4bc338/0x4bc33e,
+  destroy 0x4bcd78, 0x4b9b98, 0x4b9a66/0x4b9bb4/0x4bbe96, 0x4bb3ae, 0x4baa8a/0x4bb344.
+- Bar fe: build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim and the 8.4/7.14/6.10 boot sims DFU_SAME, HCI 924, adv 1 display 2
+  faults 0; 922 sim image unchanged (unwired).
+- Note: compress-log rows 0x43cb64/0x43ccaa/0x43cff4 in the O2 closure are already in system/log/audio-log/audio-log-entries/compressed.c.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

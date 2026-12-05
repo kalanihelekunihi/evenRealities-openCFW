@@ -161,3 +161,96 @@ const void *const g2_onboarding_anim_frames_3[54] = {
     g2_onboarding_anim_frame_76eb40, g2_onboarding_anim_frame_76eb40, g2_onboarding_anim_frame_76eb40,
     g2_onboarding_anim_frame_76eb40, g2_onboarding_anim_frame_76eb40, g2_onboarding_anim_frame_76eb40,
 };
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 onboarding_animation.c frame tables (v22922/animgen.py) and the onboarding session id pair that the frame
+ * sync and the 922 handshake (0x4b9dd4) use. */
+uint8_t g2_onboarding_session_tag_200f4bb0[2]; /* 2.2.9.22 RAM 0x200f4bb0 */
+extern const uint8_t g2_onboarding_anim_frame_922_797158[]; /* 2.2.9.22 ROM 0x797158 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797174[]; /* 2.2.9.22 ROM 0x797174 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797190[]; /* 2.2.9.22 ROM 0x797190 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7971ac[]; /* 2.2.9.22 ROM 0x7971ac lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7971c8[]; /* 2.2.9.22 ROM 0x7971c8 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7971e4[]; /* 2.2.9.22 ROM 0x7971e4 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797200[]; /* 2.2.9.22 ROM 0x797200 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_79721c[]; /* 2.2.9.22 ROM 0x79721c lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797238[]; /* 2.2.9.22 ROM 0x797238 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797254[]; /* 2.2.9.22 ROM 0x797254 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797270[]; /* 2.2.9.22 ROM 0x797270 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_79728c[]; /* 2.2.9.22 ROM 0x79728c lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7972a8[]; /* 2.2.9.22 ROM 0x7972a8 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7972c4[]; /* 2.2.9.22 ROM 0x7972c4 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7972e0[]; /* 2.2.9.22 ROM 0x7972e0 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797350[]; /* 2.2.9.22 ROM 0x797350 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_79736c[]; /* 2.2.9.22 ROM 0x79736c lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797388[]; /* 2.2.9.22 ROM 0x797388 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7973a4[]; /* 2.2.9.22 ROM 0x7973a4 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7973c0[]; /* 2.2.9.22 ROM 0x7973c0 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7973dc[]; /* 2.2.9.22 ROM 0x7973dc lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7973f8[]; /* 2.2.9.22 ROM 0x7973f8 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797414[]; /* 2.2.9.22 ROM 0x797414 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797430[]; /* 2.2.9.22 ROM 0x797430 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_79744c[]; /* 2.2.9.22 ROM 0x79744c lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797468[]; /* 2.2.9.22 ROM 0x797468 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797484[]; /* 2.2.9.22 ROM 0x797484 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7974a0[]; /* 2.2.9.22 ROM 0x7974a0 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7974bc[]; /* 2.2.9.22 ROM 0x7974bc lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7974d8[]; /* 2.2.9.22 ROM 0x7974d8 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_7974f4[]; /* 2.2.9.22 ROM 0x7974f4 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797510[]; /* 2.2.9.22 ROM 0x797510 lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_79752c[]; /* 2.2.9.22 ROM 0x79752c lv_image_dsc_t */
+extern const uint8_t g2_onboarding_anim_frame_922_797548[]; /* 2.2.9.22 ROM 0x797548 lv_image_dsc_t */
+
+/* 2.2.9.22 RAM 0x2000357c (.data, 21 x lv_image_dsc_t *; table ends at the next table / 0x200035d0). */
+const void *const g2_onboarding_anim_frames_922_0[21] = {
+    g2_onboarding_anim_frame_922_797158, g2_onboarding_anim_frame_922_797190, g2_onboarding_anim_frame_922_7971ac,
+    g2_onboarding_anim_frame_922_7971c8, g2_onboarding_anim_frame_922_7971e4, g2_onboarding_anim_frame_922_797200,
+    g2_onboarding_anim_frame_922_79721c, g2_onboarding_anim_frame_922_797238, g2_onboarding_anim_frame_922_797254,
+    g2_onboarding_anim_frame_922_797174, g2_onboarding_anim_frame_922_797174, g2_onboarding_anim_frame_922_797174,
+    g2_onboarding_anim_frame_922_797174, g2_onboarding_anim_frame_922_797174, g2_onboarding_anim_frame_922_797174,
+    g2_onboarding_anim_frame_922_797174, g2_onboarding_anim_frame_922_797174, g2_onboarding_anim_frame_922_797174,
+    g2_onboarding_anim_frame_922_797174, g2_onboarding_anim_frame_922_797174, g2_onboarding_anim_frame_922_797174,
+};
+
+/* 2.2.9.22 RAM 0x200035d0 (.data, 22 x lv_image_dsc_t *; table ends at the next table / 0x20003628). */
+const void *const g2_onboarding_anim_frames_922_1[22] = {
+    g2_onboarding_anim_frame_922_797350, g2_onboarding_anim_frame_922_797350, g2_onboarding_anim_frame_922_797350,
+    g2_onboarding_anim_frame_922_797350, g2_onboarding_anim_frame_922_797350, g2_onboarding_anim_frame_922_797350,
+    g2_onboarding_anim_frame_922_797350, g2_onboarding_anim_frame_922_79736c, g2_onboarding_anim_frame_922_797388,
+    g2_onboarding_anim_frame_922_7973a4, g2_onboarding_anim_frame_922_7973c0, g2_onboarding_anim_frame_922_7973dc,
+    g2_onboarding_anim_frame_922_7973f8, g2_onboarding_anim_frame_922_797414, g2_onboarding_anim_frame_922_797414,
+    g2_onboarding_anim_frame_922_797414, g2_onboarding_anim_frame_922_797414, g2_onboarding_anim_frame_922_797414,
+    g2_onboarding_anim_frame_922_797414, g2_onboarding_anim_frame_922_797414, g2_onboarding_anim_frame_922_797414,
+    g2_onboarding_anim_frame_922_797414,
+};
+
+/* 2.2.9.22 RAM 0x20003628 (.data, 18 x lv_image_dsc_t *; table ends at the next table / 0x20003670). */
+const void *const g2_onboarding_anim_frames_922_2[18] = {
+    g2_onboarding_anim_frame_922_797270, g2_onboarding_anim_frame_922_79728c, g2_onboarding_anim_frame_922_7972a8,
+    g2_onboarding_anim_frame_922_7972c4, g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0,
+    g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0,
+    g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0,
+    g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0,
+    g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0, g2_onboarding_anim_frame_922_7972e0,
+};
+
+/* 2.2.9.22 RAM 0x20003670 (.data, 47 x lv_image_dsc_t *; table ends at the next table / 0x2000372c). */
+const void *const g2_onboarding_anim_frames_922_3[47] = {
+    g2_onboarding_anim_frame_922_797430, g2_onboarding_anim_frame_922_797484, g2_onboarding_anim_frame_922_7974a0,
+    g2_onboarding_anim_frame_922_7974bc, g2_onboarding_anim_frame_922_7974d8, g2_onboarding_anim_frame_922_7974d8,
+    g2_onboarding_anim_frame_922_7974d8, g2_onboarding_anim_frame_922_7974d8, g2_onboarding_anim_frame_922_7974d8,
+    g2_onboarding_anim_frame_922_7974d8, g2_onboarding_anim_frame_922_7974f4, g2_onboarding_anim_frame_922_797510,
+    g2_onboarding_anim_frame_922_797510, g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c,
+    g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c,
+    g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c,
+    g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c,
+    g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c,
+    g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c,
+    g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_79752c, g2_onboarding_anim_frame_922_797548,
+    g2_onboarding_anim_frame_922_79744c, g2_onboarding_anim_frame_922_797468, g2_onboarding_anim_frame_922_797468,
+    g2_onboarding_anim_frame_922_797468, g2_onboarding_anim_frame_922_797468, g2_onboarding_anim_frame_922_797468,
+    g2_onboarding_anim_frame_922_797468, g2_onboarding_anim_frame_922_797468, g2_onboarding_anim_frame_922_797468,
+    g2_onboarding_anim_frame_922_797468, g2_onboarding_anim_frame_922_797468, g2_onboarding_anim_frame_922_797468,
+    g2_onboarding_anim_frame_922_797468, g2_onboarding_anim_frame_922_797468,
+};
+#endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
