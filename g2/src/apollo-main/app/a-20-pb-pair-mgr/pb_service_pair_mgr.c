@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include "g2_fw_version.h"
 
 /* Top-level pair-manager message header; the payload union starts at +8. */
 typedef struct {
@@ -93,7 +94,13 @@ extern uint32_t audio_event_loop_remove_delayed(void (*callback)(void));        
 extern void pairMgrSecAuthFlagSet(uint8_t value);                       /* 0x4bb9b4 */
 extern uint32_t audio_ble_comm_recovery_delayed(uint16_t notification); /* PB_TxEncodeNotifySecAuth 0x4bb92c */
 extern void audio_ble_slave_disconnect_followup(uint32_t trusted);      /* 0x46effc */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void audio_ble_slave_open_followup(uint32_t generation); /* 2.2.9.22 0x474688, delayed callback with arg */
+#define SLAVE_WAIT_SEC_CB ((void (*)(void))audio_ble_slave_open_followup)
+#else
 extern void audio_ble_slave_open_followup(void);                        /* 0x46f098 */
+#define SLAVE_WAIT_SEC_CB audio_ble_slave_open_followup
+#endif
 extern void app_ble_connect_phone_type_set_4b8140(uint8_t phone_type);  /* APP_BleConnectPhoneTypeSet */
 extern uint8_t app_ble_phone_type_get_4b8128(void);                     /* APP_BleConnectPhoneTypeGet */
 extern void APP_BleSlaveAsCmdRole(uint8_t cmd_pipe);                    /* 0x46f164 */
@@ -256,7 +263,7 @@ uint32_t PB_RxSecAuth(uint8_t magic, const g2_pair_sec_auth_t *sec_auth)
         audio_event_loop_push_delayed((void (*)(void))audio_ble_slave_disconnect_followup, 1u, 500u);
     }
     app_ble_connect_phone_type_set_4b8140(sec_auth->phone_type);
-    (void)audio_event_loop_remove_delayed(audio_ble_slave_open_followup);
+    (void)audio_event_loop_remove_delayed(SLAVE_WAIT_SEC_CB);
     if (audio_ble_pair_auth_flag_20074ffc == 0u) {
         /* Not yet encrypted: arm the flag, the encryption event sends the notify. */
         pairMgrSecAuthFlagSet(1u);

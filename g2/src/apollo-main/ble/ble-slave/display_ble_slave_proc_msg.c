@@ -21,7 +21,13 @@ extern void dmSlaveAdvStopOnDisconnect(void *);
 extern void audio_ble_adv_init(void *); /* _bleAdvInit */
 extern void appSlaveConnOpen(void *);
 extern void audio_ble_slave_request_mtu(void *); /* _bleSlaveRequestMtuExchange */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void audio_ble_slave_open_followup(uint32_t generation); /* 2.2.9.22 0x474688, delayed callback with arg */
+#define SLAVE_WAIT_SEC_CB ((void (*)(void))audio_ble_slave_open_followup)
+#else
 extern void audio_ble_slave_open_followup(void); /* 0x46f098 */
+#define SLAVE_WAIT_SEC_CB audio_ble_slave_open_followup
+#endif
 extern void audio_ble_slave_open_watchdog(uint32_t); /* 0x46f350 */
 extern void audio_ble_slave_disconnect_followup(uint32_t); /* 0x46effc */
 extern void audio_ble_phone_advertising_restart(void); /* 0x46ee70 */
@@ -139,9 +145,9 @@ void audio_ble_adv_message_preprocess(void *raw) {
 #endif
    appSlaveConnOpen(raw);
    audio_ble_slave_request_mtu(raw);
-   audio_event_loop_remove_delayed(audio_ble_slave_open_followup);
+   audio_event_loop_remove_delayed(SLAVE_WAIT_SEC_CB);
    if(audio_uart_command_pending()==0u)
-    audio_event_loop_push_delayed(audio_ble_slave_open_followup,0u,30000u);
+    audio_event_loop_push_delayed(SLAVE_WAIT_SEC_CB,0u,30000u);
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_open_watchdog);
    audio_event_loop_push_delayed((void (*)(void))audio_ble_slave_open_watchdog,1u,3000u);
    LOG(3u,G2_FW_SINCE(2, 2, 7, 14, 0x1cau, 0x1a2u),0x0c400000u,"DM_CONN_OPEN_IND connect connId = %d",
@@ -153,7 +159,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
   break;
  case 0x28u:
   if(DmConnRole(m[0])==1u) {
-   audio_event_loop_remove_delayed(audio_ble_slave_open_followup);
+   audio_event_loop_remove_delayed(SLAVE_WAIT_SEC_CB);
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_open_watchdog);
    audio_ble_slave_mode_context[0x20u]=0u;
    audio_ble_slave_link_flags_20074f8c&=0x80u;

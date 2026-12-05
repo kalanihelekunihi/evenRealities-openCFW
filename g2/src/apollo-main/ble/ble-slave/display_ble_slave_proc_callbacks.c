@@ -16,12 +16,78 @@ static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_peripheral.c";
  if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
   (void)compressed_log_output(mask,short_text,short_text,##__VA_ARGS__); \
 } while(0)
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 encryption grace (app_ble_peripheral.c new bodies 0x474688..0x4747cc, 0x47483c..0x4748c0).
+ * APP_BleSlaveWaitSecurityRequestEvt is now a delayed callback taking the timeout generation as its
+ * argument; it posts event 0xc2 {param = generation} to the slave handler, which drops a stale one. */
+extern uint8_t productModeGet(void);
+extern void audio_event_loop_remove_delayed(void (*)(void));
+extern void audio_event_loop_push_delayed(void (*)(void),uint32_t,uint32_t);
+extern void __aeabi_memset(void *,uint32_t,int); /* 0x43c0e4 */
+volatile uint16_t audio_ble_enc_timeout_gen_20077286; /* bumped by APP_BleEncTimeoutCancel */
+volatile uint8_t audio_ble_enc_grace_20077318;        /* SMP started, 60 s grace armed */
+volatile uint8_t audio_ble_enc_state_2007731a;        /* cleared on encryption */
+volatile uint8_t audio_ble_enc_state_2007731b;        /* cleared on encryption */
+volatile uint8_t audio_ble_enc_flag_2007731d;         /* written by 0x474702 */
+uint8_t audio_ble_enc_addr_200762f8[6];               /* zeroed on encryption */
+void audio_ble_slave_open_followup(uint32_t generation);
+#define WAIT_SEC_CB ((void (*)(void))audio_ble_slave_open_followup)
+/* 0x474688 APP_BleSlaveWaitSecurityRequestEvt */
+void audio_ble_slave_open_followup(uint32_t generation) {
+    if(audio_ble_profile_connection_context==0) return;
+    uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
+    if(message) {
+        message[2u]=0xc2u;
+        message[0u]=(uint8_t)generation;
+        message[1u]=(uint8_t)(generation>>8);
+        audio_wsf_msg_send(audio_ble_profile_connection_context[0x56u],message);
+        return;
+    }
+    LOG(2u,"APP_BleSlaveWaitSecurityRequestEvt",1496u,0x08000000u,
+        "[ENC] timeout msg alloc failed, re-arm 1s",
+        "[ble.Slave][ENC] timeout msg alloc failed, re-arm 1s");
+    audio_event_loop_push_delayed(WAIT_SEC_CB,generation,1000u);
+}
+/* 0x474702 */
+void app_ble_enc_flag_set_474702(uint8_t value) { audio_ble_enc_flag_2007731d=value; }
+/* 0x474720 */
+void APP_BleEncOnSmpStart(void) {
+    if(productModeGet()!=0u || audio_ble_enc_grace_20077318!=0u) return;
+    audio_ble_enc_grace_20077318=1u;
+    LOG(3u,"APP_BleEncOnSmpStart",1521u,0x0c400000u,
+        "[ENC] smp started, switch to grace %dms",
+        "[ble.Slave][ENC] smp started, switch to grace %dms",60000);
+    audio_event_loop_remove_delayed(WAIT_SEC_CB);
+    audio_event_loop_push_delayed(WAIT_SEC_CB,audio_ble_enc_timeout_gen_20077286,60000u);
+}
+/* 0x4747cc */
+void APP_BleEncOnSmpFail(void) {
+    if(productModeGet()!=0u) return;
+    LOG(2u,"APP_BleEncOnSmpFail",1533u,0x08000000u,
+        "[ENC] smp failed, immediate timeout handling",
+        "[ble.Slave][ENC] smp failed, immediate timeout handling");
+    audio_event_loop_remove_delayed(WAIT_SEC_CB);
+    audio_event_loop_push_delayed(WAIT_SEC_CB,audio_ble_enc_timeout_gen_20077286,100u);
+}
+/* 0x47483c */
+void APP_BleEncTimeoutCancel(void) {
+    audio_event_loop_remove_delayed(WAIT_SEC_CB);
+    audio_ble_enc_timeout_gen_20077286++;
+    audio_ble_enc_state_2007731a=0u;
+    __aeabi_memset(audio_ble_enc_addr_200762f8,6u,0);
+    audio_ble_enc_state_2007731b=0u;
+    LOG(4u,"APP_BleEncTimeoutCancel",1547u,0x10000000u,
+        "[ENC] encrypted, timeout cancelled",
+        "[ble.Slave][ENC] encrypted, timeout cancelled");
+}
+#else
 /* Stock 0x0046F098 (slave_disconnect_restart_adv_work_0046f098) */
 void audio_ble_slave_open_followup(void) {
     LOG(2u,"APP_BleSlaveWaitSecurityRequestEvt",G2_FW_SINCE(2, 2, 7, 14, 0x32fu, 0x2f9u),0x08000000u,
         "WaitSecurityRequestCmd failed disconnect",
         "[ble.Slave]WaitSecurityRequestCmd failed disconnect");
 }
+#endif
 /* Stock 0x0046F350 (_bleSlaveSyncConnectEvt; 2.2.7.14 0x46fab0, only the log line moves) */
 void audio_ble_slave_open_watchdog(uint32_t event) {
     LOG(4u,"_bleSlaveSyncConnectEvt",G2_FW_SINCE(2, 2, 7, 14, 0x368u, 0x332u),0x10400000u,
