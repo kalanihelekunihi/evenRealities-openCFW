@@ -1769,3 +1769,24 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - STILL HALF-WIRED at runtime (no tag): event 0xc2 is handled in the 922 _bleSlaveProcMsg, and the arm sites are there
   too. E1c = 922 _bleSlaveProcMsg 0x472088..0x473d30 (about 7.3 KB vs 8.4 2422 B; 0x471f5e..0x472088 is a separate
   slave DM callback wrapper). d1/slave922.dis, d1/slaveproc_ndiff.txt.
+
+### 20:03 — E1c map: 922 _bleSlaveProcMsg 0x472088..0x473d30 (plan; nothing in tree yet)
+- Dispatch (d1/slavepm922.dis): 5/13/14 0x472130, 9/10 0x472146, 0x15 0x4721d2, 0x47 0x4721dc, 0x48 0x472252,
+  0x21 0x47230c, 0x22 0x472488, 0x16 0x472624, 0x27 0x47268c, 0x37 0x472934, 0x28 0x472a04, 0x39 0x472cd6 (new),
+  0xc6 0x472d84 (new; adv watchdog caller), 0xb6 0x472dc4, 0xb7 0x473216, 0xbc 0x4732c4 (new), 0xc2 0x47352c (new, ENC),
+  0xbe 0x473766 (new), 0xbd 0x473788 (new), 0xb5 0x4738dc, 0xad 0x4739ac, 0xb8 0x473a58, 0xba 0x473ac0, 0xbb 0x473b9c.
+  Case 5/13/14 now calls 0x471f5e (slave DM callback wrapper: diag 0x4c831e/0x4c842e, then 0x4c9dae(*0x2007655c, msg)).
+- 0xc2 (decoded): gen=hdr.param; gen != *0x20077286 -> L4 920 "[ENC] stale timeout gen=%u (cur=%u), drop" (0x10800000);
+  profile ctx +0x54 == 0 -> done; close-pending 0x2007731c set -> L2 928 "[ENC] close retry (no CLOSE_IND within
+  confirm window)" (0x08000000), AppConnClose(connId), push_delayed(cb, gen, 5000); else L1 933 "[ENC] timeout disc
+  (bonded=%d, smp=%d)" (bonded 0x20077319, smp 0x20077318; 0x04800000); memcmp(0x200762f8, peer 0x200762f0, 6): same ->
+  storm 0x2007731a++ (sat 255), else copy + storm=1; ble_diag_sec_mic_fail(1,1,0); storm>=3 -> L1 953 "[ENC] storm: %d
+  consecutive timeouts same peer, backoff adv restart %dms" (30000, 0x04800000) and 0x2007731b=1; then 0x2007731c=1,
+  AppConnClose(connId), remove + push_delayed(cb, gen, 5000).
+- 0x27 ENC part: remove cb; gen++; 0x20077318=0; 0x2007731d=0; productModeGet()==0 -> push_delayed(cb, gen, 30000)
+  (8.4: param 0); peer = 0x4cb3d2(conn): copy to 0x200762f0 and bonded 0x20077319 = 0x482c04(type, peer)!=0, else zero
+  both; new "[CONN] connId=%d peer=... type=%d bonded=%d" log; the open watchdog is 0x474b1d (FUN_0046fab0), not 0x46f350.
+  Other 922 changes in 0x27: 0x20077312/16/17 cleared, 0x474519 timer removed, 0x473fd8(0,0), line 646, etc.
+- 0x28 ENC part touches cb/gen/0x2007731d/0x2007731c/0x2007731a/0x200762f8/0x2007731b (0x472a12..0x472c22).
+- Plan: port _bleSlaveProcMsg case by case (one commit per case group, R4b style), 0x27/0x28/0xc2 first; tag only when
+  every case is in.
