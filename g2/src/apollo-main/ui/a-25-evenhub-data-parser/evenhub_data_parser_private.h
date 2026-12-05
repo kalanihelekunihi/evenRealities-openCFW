@@ -8,8 +8,9 @@
 #include <stddef.h>
 
 #define EVENHUB_APP_ID          0xe0u   /* BLE / sync service id */
-#define EVENHUB_TX_MSG_SIZE     0x3758u
-#define EVENHUB_TX_BUFFER_SIZE  0x38ecu
+/* 2.2.9.22: 0x4088 message (RAM 0x203338cc), 0x433e packet (RAM 0x2032b504). */
+#define EVENHUB_TX_MSG_SIZE     G2_FW_SINCE(2, 2, 9, 22, 0x4088u, 0x3758u)
+#define EVENHUB_TX_BUFFER_SIZE  G2_FW_SINCE(2, 2, 9, 22, 0x433eu, 0x38ecu)
 
 /* Outgoing EvenHub message (RAM 0x20340b48, shares the descriptor of the
  * decoded rx message). The submessage starts at +4; device events carry a
@@ -87,15 +88,27 @@ static inline __attribute__((always_inline)) g2_evenhub_tx_msg_t *evenhub_tx_beg
     return &g2_evenhub_tx_msg_20340b48;
 }
 
-/* Unlock, then encode the tx message into the packet buffer (stock encodes
- * after releasing the lock). Returns the pb_encode result. */
+/* Encode the tx message into the packet buffer. Before 2.2.9.22 stock releases the lock first; 2.2.9.22
+ * keeps it until after the send (or the encode-failure log), see evenhub_tx_end. Returns the pb_encode
+ * result. */
 static inline __attribute__((always_inline)) uint32_t evenhub_tx_encode(g2_pb_ostream_t *stream)
 {
     g2_pb_ostream_t initial;
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
     evenhub_unlock_data_4d9ba6();
+#endif
     audio_pb_ostream_from_buffer(&initial, g2_evenhub_tx_buffer_203362c4, EVENHUB_TX_BUFFER_SIZE);
     (void)audio_uart_display_area_copy_439c04(stream, &initial, sizeof *stream);
     return audio_pb_encode(stream, g2_evenhub_pb_msg_fields_77754c, &g2_evenhub_tx_msg_20340b48);
+}
+
+/* 2.2.9.22 (0x4eb34e..0x4ec07a): every encoder releases the data lock after the send, or after the
+ * encode-failure log; older versions released it inside evenhub_tx_encode. */
+static inline __attribute__((always_inline)) void evenhub_tx_end(void)
+{
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    evenhub_unlock_data_4d9ba6();
+#endif
 }
 
 static inline __attribute__((always_inline)) void evenhub_put_u8(uint32_t offset, uint8_t value)

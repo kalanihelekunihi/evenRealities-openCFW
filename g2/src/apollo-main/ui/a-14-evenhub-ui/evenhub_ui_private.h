@@ -129,7 +129,7 @@ typedef struct {
 _Static_assert(sizeof(evenhub_image_config_t) == 0x1c, "image config");
 
 /* Decoded EvenHub message (0x3758 bytes, RAM 0x203442a0). */
-#define EVENHUB_MSG_SIZE 0x3758u
+#define EVENHUB_MSG_SIZE G2_FW_SINCE(2, 2, 9, 22, 0x4088u, 0x3758u)
 typedef struct {
     uint8_t cmd;                         /* +0x00 */
     uint8_t seq;                         /* +0x01 echoed in every reply */
@@ -140,7 +140,8 @@ typedef struct {
 #define EVENHUB_MSG_EVENT_CODE(m) (*(const int32_t *)((const uint8_t *)(m) + 0x18))
 #define EVENHUB_MSG_EVENT_DATA(m) (*(const uint32_t *)((const uint8_t *)(m) + 0x1c))
 #define EVENHUB_MSG_TEXT(m) ((const char *)(m) + 0x20)
-#define EVENHUB_MSG_STARTUP_WIDGET(m) (*(const uint32_t *)((const uint8_t *)(m) + 0x3754))
+/* 2.2.9.22: create body +0x3790 (0x4a26b2), then has-menu +0x3794 and menu +0x3798 (rebuild: +0x3790 / +0x3794). */
+#define EVENHUB_MSG_STARTUP_WIDGET(m) (*(const uint32_t *)((const uint8_t *)(m) + G2_FW_SINCE(2, 2, 9, 22, 0x3794, 0x3754)))
 
 extern evenhub_msg_t g2_evenhub_rx_msg;                 /* RAM 0x203442a0 */
 extern uint32_t g2_evenhub_startup_widget_id;           /* RAM 0x200745cc */

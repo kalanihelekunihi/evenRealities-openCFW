@@ -21,15 +21,15 @@
 #define EVENHUB_PB_LIST_COUNT 0x0004u  /* uint16_t */
 #define EVENHUB_PB_LISTS 0x0008u       /* 4 x 0x554 */
 #define EVENHUB_PB_TEXT_COUNT 0x1558u  /* uint16_t */
-#define EVENHUB_PB_TEXTS 0x155cu       /* 8 x 0x428 */
-#define EVENHUB_PB_IMAGE_COUNT 0x369cu /* uint16_t */
-#define EVENHUB_PB_IMAGES 0x36a0u      /* 4 x 0x2c */
+#define EVENHUB_PB_TEXTS 0x155cu       /* 8 x 0x428 (2.2.9.22: 0x430) */
+#define EVENHUB_PB_IMAGE_COUNT G2_FW_SINCE(2, 2, 9, 22, 0x36dcu, 0x369cu) /* uint16_t */
+#define EVENHUB_PB_IMAGES G2_FW_SINCE(2, 2, 9, 22, 0x36e0u, 0x36a0u)      /* 4 x 0x2c */
 
 /* Container protobuf records: size, has-z-order flag and z-order index offsets. */
 #define EVENHUB_PB_LIST_SIZE 0x554u
 #define EVENHUB_PB_LIST_HAS_Z 0x54cu
 #define EVENHUB_PB_LIST_Z 0x550u
-#define EVENHUB_PB_TEXT_SIZE 0x428u
+#define EVENHUB_PB_TEXT_SIZE G2_FW_SINCE(2, 2, 9, 22, 0x430u, 0x428u) /* 922: field 14 at +0x42c */
 #define EVENHUB_PB_TEXT_HAS_Z 0x420u
 #define EVENHUB_PB_TEXT_Z 0x424u
 #define EVENHUB_PB_IMAGE_SIZE 0x2cu

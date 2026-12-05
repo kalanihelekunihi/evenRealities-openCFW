@@ -38,12 +38,15 @@ EVENHUB_VFP int32_t evenhub_send_imu_event_4d9f6e(float x, float y, float z)
     evenhub_put_f32(EVENHUB_DEV_SYS_Z_OFF, z);
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_imu_event, 0xf5u, 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_imu_event, G2_FW_SINCE(2, 2, 9, 22, 299u, 0xf5u), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
+        evenhub_tx_end();
         return -3;
     }
-    return (int32_t)Thread_MsgPbNotifyByBle(1u, EVENHUB_APP_ID, g2_evenhub_tx_buffer_203362c4,
+    const int32_t sent = (int32_t)Thread_MsgPbNotifyByBle(1u, EVENHUB_APP_ID, g2_evenhub_tx_buffer_203362c4,
                                             (uint16_t)stream.bytes_written);
+    evenhub_tx_end();
+    return sent;
 }
 
 /* Forward one accelerometer sample to the other glasses side over the sync

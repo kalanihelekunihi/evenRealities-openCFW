@@ -54,8 +54,11 @@ typedef struct {
     uint8_t fields[0x34];
     uint32_t is_event_capture;           /* +0x34 */
     uint8_t content[0x3f0];
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t field14[8];                  /* +0x428 has / +0x42c new field 14 */
+#endif
 } evenhub_pb_text_rec_t;
-_Static_assert(sizeof(evenhub_pb_text_rec_t) == 0x428, "pb text record");
+_Static_assert(sizeof(evenhub_pb_text_rec_t) == G2_FW_SINCE(2, 2, 9, 22, 0x430, 0x428), "pb text record");
 
 /* CreateStartUpPageContainer / RebuildPageContainer body (msg +0x04). */
 typedef struct {
@@ -66,11 +69,11 @@ typedef struct {
     uint16_t text_num;                   /* msg +0x155c */
     uint8_t reserved_155e[2];
     evenhub_pb_text_rec_t text[8];       /* msg +0x1560 */
-    uint16_t image_num;                  /* msg +0x36a0 */
+    uint16_t image_num;                  /* msg +0x36a0 (2.2.9.22 +0x36e0) */
     uint8_t reserved_36a2[2];
-    uint8_t image[0xb0];                 /* msg +0x36a4 */
+    uint8_t image[0xb0];                 /* msg +0x36a4 (2.2.9.22 +0x36e4) */
 } evenhub_pb_create_t;
-_Static_assert(sizeof(evenhub_pb_create_t) == 0x3750, "pb create");
+_Static_assert(sizeof(evenhub_pb_create_t) == G2_FW_SINCE(2, 2, 9, 22, 0x3790, 0x3750), "pb create");
 
 /* ImgRawMsg body (msg +0x04). */
 typedef struct {
@@ -108,9 +111,12 @@ typedef struct {
         evenhub_pb_imu_t imu;
         evenhub_pb_menu_failed_t menu_failed;
     } u;                                 /* +0x04 */
-    uint32_t startup_widget;             /* +0x3754 */
+    uint32_t startup_widget;             /* +0x3754 (2.2.9.22 +0x3794; rebuild: has-menu) */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t menu_area[0x8f0];            /* +0x3798 create: has-menu, menu 0x8ec (rebuild menu at +0x3798) */
+#endif
 } evenhub_parser_msg_t;
-_Static_assert(sizeof(evenhub_parser_msg_t) == 0x3758, "evenhub msg");
+_Static_assert(sizeof(evenhub_parser_msg_t) == G2_FW_SINCE(2, 2, 9, 22, 0x4088, 0x3758), "evenhub msg");
 
 /* Reassembly state kept in the common image container handle (see common_image_container.c). */
 typedef struct {

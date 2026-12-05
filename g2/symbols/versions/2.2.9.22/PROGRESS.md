@@ -2305,6 +2305,27 @@ paired.sh (logs v22922/paired-old22610/old22714/old2284 and paired-stk*):
 - 2.2.8.4 ours: DFU_SAME, HCI 924, adv 1, display 2, faults 0; stock: the same.
 No regression; nothing to fix.
 
+### evenhub E2: 922 evenhub pb message layer (about 00:00 Mac clock, runs slow; bar eo: ident 238 DIFF = base, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+Fixes the live 922 mismatch (the tx/rx/parser used the 8.4 descriptor and sizes). All gated, older versions
+byte-identical (ident).
+- Descriptor: ui/S4-ui-a-data/evenhub_data.c, 922 graph generated from root 0x7a0178 with v22922/ehpbgen.py (tool
+  first verified to regenerate the C 6.10 graph word for word: 296 words, 30 descriptors); 36 descriptors, root keeps
+  the C name g2_evenhub_pb_msg_fields_77754c. New root tags 24/25/26 (sizes 4/0xc/0xc), create/rebuild bodies
+  0x4084/0x4080, text-upgrade body 0x7f4.
+- Sizes: tx/parser/rx messages 0x4088 (C 0x3758), tx packet 0x433e (C 0x38ec) in evenhub_data.c and the a-25 / a-14
+  private headers. Body offsets: text record 0x430 (new field 14 has +0x428 / value +0x42c; a-26 struct field14[8]),
+  images count/data +0x36dc/+0x36e0 (a-13), create-body startup widget msg+0x3794 (a-14), msg menu area 0x8f0 (a-26).
+- Lock order: 922 encoders keep the data lock through pb_encode and release it after the send, or after the
+  encode-failure log (checked per encoder: 0x4eb34e, 0x4eb3de, 0x4eb4fe, 0x4eb5f2, 0x4eb8c2, 0x4eb9da, 0x4ebad2,
+  0x4ebd08, 0x4ebe30, 0x4ebf14, 0x4ebfb4). evenhub_tx_encode no longer unlocks under 922; new evenhub_tx_end()
+  (unlock only under 922) at every exit after the encode. The menu senders now share the same path.
+- Lines (922): common_response 154, SendSystemEvent 190, SendMenuStartup 216, SendIMUEvent 299, SendSystemExitEvent
+  333, SendDeviceEvent 365/396/402, private_event 437, response_imu_ctr 520 (lock 77 / unlock 86 / imu_setting
+  604/607 were already done).
+Left for E3: 0x4ec088 (new body, lines 553/566, calls private_event and image_raw_resp), 0x4ec184 (new FP helper),
+the a-26 parser 0x4ece3e changes (validate 0x4ec742/0x4ecc14), page_create/rebuild apply, menu tick/exit/switch/timeout
+call sites, and consumers of text field 14.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
