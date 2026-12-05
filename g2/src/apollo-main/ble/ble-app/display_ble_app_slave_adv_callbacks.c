@@ -59,6 +59,7 @@ static const char s_adv_func[] = "appSlaveAdvMode"; /* ROM 0x7850c0 (pool 0x4b2d
 static const char s_adv_path[] =
     G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_slave_leg.c"; /* ROM 0x6d865c (pool 0x4b2df0) */
 
+/* 2.2.9.22 0x4c40b4 appSlaveAdvMode: callbacks at appSlaveCb +0x7c/+0x80, rate-limited compact ERR record. */
 uint32_t appSlaveAdvMode(void)
 {
     void **const cb = (void **)(void *)(audio_ble_subsystem_link_state_200719c8 + G2_FW_SINCE(2, 2, 9, 22, 0x7cu, 0x78u)); /* advStopCback */

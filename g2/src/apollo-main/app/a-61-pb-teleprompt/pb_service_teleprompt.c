@@ -255,6 +255,7 @@ uint32_t APP_PbTxEncodePageDataRequest(const uint32_t *page)
 }
 
 /* sync: {page_id, line_id, mode}. */
+/* 2.2.9.22 0x5a13ca APP_PbTxEncodeScrollSync: copies {page, line} only, log line 0x11f. */
 uint32_t APP_PbTxEncodeScrollSync(const uint32_t *sync)
 {
     g2_teleprompt_pb_msg_t *msg =

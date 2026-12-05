@@ -44,6 +44,7 @@ void appSlaveProcConnOpen_4b3746(void *event, uint8_t *conn_cb)
 }
 #endif
 
+/* 2.2.9.22 0x4c4d00 appSlaveConnOpen: only change is advRestartCback at appSlaveCb +0x80 (covered above). */
 void appSlaveConnOpen_4b36fc(void *event, uint8_t *conn_cb)
 {
     g2_app_adv_restart_cback_t restart;

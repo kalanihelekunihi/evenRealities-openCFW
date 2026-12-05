@@ -80,6 +80,7 @@ void APP_MasterUnpairDevEvent(const void *device)
 }
 
 /* Unpair: disconnect the given master link locally with the unpair flag set. */
+/* 2.2.9.22 0x4b1dac APP_MasterUnpairConnIdEvent: only change is the log line (2843). */
 void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
 {
     g2_even_master_msg_t *msg;

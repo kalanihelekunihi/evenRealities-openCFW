@@ -2874,6 +2874,15 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   0x59dfce navigation_ui_event_handler, 0x55d338 / 0x55d34a / 0x55d3ae. Untestable in sim (need phone input / exit
   flow): all of them.
 
+### 2026-12-05 04:35 CST: gated-but-uncited review, first four (build-only check gc)
+- Checked against the normalised 8.4 -> 922 diff (v22922/ndiff.py) and the 922 disassembly; every change already in C,
+  so cited: 0x4c4d00 appSlaveConnOpen (advRestartCback +0x80, ble/u-02-cordio-variants/app_slave_variants.c; the
+  display_ble_app_slave_conn_open.c function that carries the stock name is the product callback, not this body),
+  0x4b1dac APP_MasterUnpairConnIdEvent (log line 2843 only), 0x5a13ca APP_PbTxEncodeScrollSync (2-word copy, line
+  0x11f), 0x4c40b4 appSlaveAdvMode (+0x7c/+0x80 callbacks, G2_TRACE_COMPACT_L1 rate-limited compact record).
+- Comment-only; gc: 922 binary identical to bar ga, ident 246 DIFF identical set.
+  Tracker (gc): changed 231 done / 230 todo / 87 noC; added 83 of 213 covered (130 uncovered, 44,210 bytes).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
