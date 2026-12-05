@@ -3250,6 +3250,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   is a struct-layout cluster (doc struct offsets in teleprompt_ui_internal.h need re-checking), deferred.
 - Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
 
+## Tracker (08:17 CST, after hq)
+- const_derived rows for quicklist 20->10 and the settings-dump DUMP_LINE0+i pairs: const-todo is now 0
+  (const 363 done, 1 noC). changed 284 done / 179 todo / 85 noC; remap 38 done / 31 todo; added 106/213 covered,
+  134 uncovered (41,674 B). Stale todo rows that are already ported: health_ext_widget_page_create (row address
+  0x5100EE is wrong; real body 0x50f9e4 cited).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
