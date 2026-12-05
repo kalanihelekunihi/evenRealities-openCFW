@@ -287,6 +287,14 @@ uint32_t evenhub_main_widget_id_4935fe(void)
     return g2_evenhub_startup_widget_id;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x4a0f0a: forget the startup widget id (end of evenhub_ui_event_handler DISPLAY_EXIT). */
+void evenhub_main_widget_id_clear_4a0f0a(void)
+{
+    g2_evenhub_startup_widget_id = 0u;
+}
+#endif
+
 /* Copy the protobuf record to the heap and wrap it in an unlinked node. */
 evenhub_container_node_t *evenhub_create_container_node_493606(uint8_t type, const void *src, uint32_t size)
 {

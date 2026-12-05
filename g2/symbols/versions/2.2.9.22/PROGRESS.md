@@ -2396,6 +2396,13 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
   copy, optional colour level from msg+0x7f0/+0x7f4 -> common_text_set_color + pb fields; line 1748; inject 2; reply 8.
 - Untestable in the sim (no phone): the colour path itself; checked by disassembly only.
 
+### evenhub E3e: evenhub_ui_event_handler 922 (real start 0x4f4608, TSV row says 0x4F4648) (00:37 CST; bar et: ident 238 DIFF = base, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+- lines 370/377/379/384 (startup), 412/423 (auto reflash), 433/441/456 (exit).
+- AUTO_REFLASH first calls evenhub_menu_loading_fallback_tick_4f32c2; DISPLAY_EXIT calls evenhub_menu_exit_4f3a20 and clears
+  g2_evenhub_press_held right after its log; after the session-time record it calls the new a-13
+  evenhub_main_widget_id_clear_4a0f0a (startup widget id = 0).
+- With this every evenhub_menu entry point is wired (validate in the parser is next: E3f).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
