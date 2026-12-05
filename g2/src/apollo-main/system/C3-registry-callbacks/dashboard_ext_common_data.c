@@ -76,6 +76,11 @@ extern void handle_request_pb_file_info_500a16(uint32_t magic);
 extern void handle_request_upgrade_pb_file_500ade(uint32_t magic);
 extern void handle_notify_pb_file_update_status_500bf4(uint8_t success);
 extern void handle_send_pb_file_data_5011d0(uint32_t magic, const void *frag); /* g2_dash_ext_fragment_t */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void *audio_queue_copy_bytes(void *dst, const void *src, uint32_t len); /* memcpy 0x439be4 */
+extern int strncmp(const char *a, const char *b, size_t n);                    /* 2.2.9.22 0x44df1c */
+extern const char *dashboard_ext_layout_text1_get_502108(void);                /* 2.2.9.22 0x5164c0 layout hash */
+#endif
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *,
                                ...);                                            /* 0x43d574 */
@@ -104,6 +109,12 @@ static const char slave_delete[] = "[SEVERE] received master delete command, sla
                                    "dashboard_ext.proto to keep consistency"; /* ROM 0x6d8934 */
 static const char slave_delete_s[] = "[dashboard.ext][SEVERE] received master delete command, slave deletes local "
                                      "dashboard_ext.proto to keep consistency"; /* ROM 0x69f5e4 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char hash_mismatch[] = "[SEVERE] dashboard_ext.proto content mismatch (master_hash='%s' slave_hash='%s'), "
+                                    "delete both sides to keep consistency"; /* 2.2.9.22 ROM 0x6ef80c */
+static const char hash_mismatch_s[] = "[dashboard.ext][SEVERE] dashboard_ext.proto content mismatch (master_hash='%s' "
+                                      "slave_hash='%s'), delete both sides to keep consistency"; /* 2.2.9.22 ROM 0x6edcbc */
+#endif
 static const char none[] = "(none)"; /* ROM 0x78d2c4 */
 static const char decode_failed[] = "DashboardExtPackage decode failed: %s"; /* ROM 0x748e94 */
 static const char decode_failed_s[] = "[dashboard.ext]DashboardExtPackage decode failed: %s"; /* ROM 0x71d8f0 */
@@ -133,7 +144,7 @@ uint32_t audio_uart_registry_callback_501820(uint32_t event, const uint8_t *raw_
 static void dashboard_ext_peer_record(const uint8_t *raw_data, uint32_t len)
 {
     if (raw_data[0] == DASH_EXT_PEER_UPDATE_SUCCESS) {
-        DX_LOG(3u, 0x2a4u, 0x0c000000u, update_ok, update_ok_s);
+        DX_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 0x2acu, 0x2a4u), 0x0c000000u, update_ok, update_ok_s);
         DispStartBlockingCancel_45be6c();
         handle_notify_pb_file_update_status_500bf4(1u);
         if (audio_uart_device_role_get() == DEVICE_ROLE_MASTER)
@@ -145,29 +156,50 @@ static void dashboard_ext_peer_record(const uint8_t *raw_data, uint32_t len)
             return;
         slave_exists = raw_data[1] != 0u ? 1u : 0u;
         master_exists = (uint8_t)audio_uart_pb_file_exists();
-        DX_LOG(3u, 0x2b3u, 0x0c800000u, peer_state, peer_state_s, master_exists, slave_exists);
+        DX_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 0x2bbu, 0x2b3u), 0x0c800000u, peer_state, peer_state_s, master_exists, slave_exists);
         if (master_exists != 0u && slave_exists == 0u) {
-            DX_LOG(1u, 0x2b7u, 0x04000000u, slave_lost, slave_lost_s);
+            DX_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 0x2bfu, 0x2b7u), 0x04000000u, slave_lost, slave_lost_s);
             (void)dashboard_layout_pb_file_delete_558804();
             audio_uart_dashboard_ready = 0u;
         } else if (master_exists == 0u && slave_exists != 0u) {
             uint8_t packet[6];
-            DX_LOG(1u, 0x2bdu, 0x04000000u, master_lost, master_lost_s);
+            DX_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 0x2c5u, 0x2bdu), 0x04000000u, master_lost, master_lost_s);
             audio_uart_dashboard_ready = 0u;
             audio_uart_buffer_zero(packet, sizeof packet, 0u);
             packet[0] = DASH_EXT_PEER_DELETE;
             (void)audio_uart_handshake_send(DASH_EXT_PB_SERVICE, packet, sizeof packet, 0u, 5u);
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 2.2.9.22 0x515d36: both arms have the file and the slave sent its 32-byte layout hash
+         * (bytes 2..33): any difference (or an empty hash) deletes both sides (line 737). */
+        else if (master_exists != 0u && slave_exists != 0u && len >= 34u) {
+            char slave_hash[32];
+            audio_queue_copy_bytes(slave_hash, raw_data + 2, sizeof slave_hash);
+            slave_hash[31] = '\0';
+            const char *const master_hash = dashboard_ext_layout_text1_get_502108();
+            const bool same = master_hash[0] != '\0' && slave_hash[0] != '\0' &&
+                              strncmp(master_hash, slave_hash, 31u) == 0;
+            if (!same) {
+                uint8_t packet[6];
+                DX_LOG(1u, 737u, 0x04800000u, hash_mismatch, hash_mismatch_s, master_hash, slave_hash);
+                (void)dashboard_layout_pb_file_delete_558804();
+                audio_uart_dashboard_ready = 0u;
+                audio_uart_buffer_zero(packet, sizeof packet, 0u);
+                packet[0] = DASH_EXT_PEER_DELETE;
+                (void)audio_uart_handshake_send(DASH_EXT_PB_SERVICE, packet, sizeof packet, 0u, 5u);
+            }
+        }
+#endif
     } else if (raw_data[0] == DASH_EXT_PEER_DELETE) {
         if (audio_uart_device_role_get() == DEVICE_ROLE_SLAVE && audio_uart_pb_file_exists() != 0u) {
-            DX_LOG(1u, 0x2cdu, 0x04000000u, slave_delete, slave_delete_s);
+            DX_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 0x2f1u, 0x2cdu), 0x04000000u, slave_delete, slave_delete_s);
             (void)dashboard_layout_pb_file_delete_558804();
             audio_uart_dashboard_ready = 0u;
         }
     }
 }
 
-/* Stock 0x00501820 (dashboard_ext_common_data_handler) */
+/* Stock 0x00501820 (dashboard_ext_common_data_handler); 2.2.9.22 0x515afc: layout-hash compare on PEER_STATE, lines moved. */
 uint32_t audio_uart_registry_callback_501820(uint32_t event, const uint8_t *raw_data, uint32_t len)
 {
     g2_dash_ext_rx_msg_t *msg = &g2_dash_ext_rx_msg_20368df8;
@@ -175,7 +207,7 @@ uint32_t audio_uart_registry_callback_501820(uint32_t event, const uint8_t *raw_
     uint32_t magic;
 
     if (raw_data == NULL || len == 0u) {
-        DX_LOG(1u, 0x29du, 0x04800000u, bad_params, bad_params_s, raw_data, len);
+        DX_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 0x2a5u, 0x29du), 0x04800000u, bad_params, bad_params_s, raw_data, len);
         return 0u;
     }
     if (event == DASH_EXT_EVENT_PEER) {
@@ -183,18 +215,18 @@ uint32_t audio_uart_registry_callback_501820(uint32_t event, const uint8_t *raw_
         return 0u;
     }
     if (event != DASH_EXT_EVENT_PB_FRAME) {
-        DX_LOG(2u, 0x305u, 0x08400000u, unknown_event, unknown_event_s, event);
+        DX_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 0x329u, 0x305u), 0x08400000u, unknown_event, unknown_event_s, event);
         return 0u;
     }
 
     audio_uart_buffer_zero(msg, sizeof *msg, 0u);
     stream = pb_istream_from_buffer(raw_data, len);
     if (!pb_decode(&stream, g2_dash_ext_pb_fields, msg)) {
-        DX_LOG(1u, 0x2d9u, 0x04400000u, decode_failed, decode_failed_s,
+        DX_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 0x2fdu, 0x2d9u), 0x04400000u, decode_failed, decode_failed_s,
                stream.errmsg != NULL ? stream.errmsg : none);
         return 0u;
     }
-    DX_LOG(4u, 0x2e0u, 0x10c00000u, decoded, decoded_s, msg->cmd_id, msg->magic_random, msg->which_payload);
+    DX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0x304u, 0x2e0u), 0x10c00000u, decoded, decoded_s, msg->cmd_id, msg->magic_random, msg->which_payload);
     magic = msg->magic_random;
     switch (msg->cmd_id) {
     case DASH_EXT_CMD_APP_REQUEST_PB_FILE_INFO:
@@ -207,17 +239,17 @@ uint32_t audio_uart_registry_callback_501820(uint32_t event, const uint8_t *raw_
         if (msg->which_payload == DASH_EXT_WHICH_FILE_DATA)
             handle_send_pb_file_data_5011d0(magic, msg->payload);
         else
-            DX_LOG(2u, 0x2f2u, 0x08400000u, which_mismatch, which_mismatch_s, msg->which_payload);
+            DX_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 0x316u, 0x2f2u), 0x08400000u, which_mismatch, which_mismatch_s, msg->which_payload);
         break;
     case 1u:
     case 3u:
     case 4u:
     case 6u:
     case DASH_EXT_CMD_LAST:
-        DX_LOG(2u, 0x2fdu, 0x08400000u, ignore, ignore_s, msg->cmd_id);
+        DX_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 0x321u, 0x2fdu), 0x08400000u, ignore, ignore_s, msg->cmd_id);
         break;
     default:
-        DX_LOG(2u, 0x301u, 0x08400000u, unknown_cmd, unknown_cmd_s, msg->cmd_id);
+        DX_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 0x325u, 0x301u), 0x08400000u, unknown_cmd, unknown_cmd_s, msg->cmd_id);
         break;
     }
     return 0u;

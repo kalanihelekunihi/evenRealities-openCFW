@@ -3215,6 +3215,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   verified); lines 0x251/0x29d/0x2de/0x2f6/0x30f (were 0x217/0x262/0x2a3/699/0x2d4).
 - Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
 
+## Bar hn (08:04 CST): dashboard_ext layout-hash consistency
+- dashboard_ext_common_data_handler, 2.2.9.22 0x515afc: PEER_STATE with both files present and len >= 34 copies the
+  slave's 32-byte hash (bytes 2..33, NUL at 31), compares it with the local layout hash (text1 getter, 922 0x5164c0)
+  via strncmp 31; an empty side or a difference logs the SEVERE mismatch (line 737, 0x04800000), deletes the local
+  file, clears the ready byte and sends delete record 4. Lines +8 (0x2a5..0x2c5) and +36 (0x2f1..0x329). Object verified.
+- dashboard_ext_report_pb_state_to_peer (service_prepare9.c), 2.2.9.22 0x51530e: 34-byte record with
+  strncpy(hash, 31) when the file exists; log line 0x1f9 with hash='%s', compact flags 0x0c800000. Object verified.
+- Note: functions.tsv pairs 8.4 0x506c28 with 922 0x5164a8, but by code 0x506c28 (text1, decoded +0x10) is 922 0x5164c0
+  and 0x5164a8 is text0; the tracker's "added 0x5164C0" row is that getter.
+- Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
