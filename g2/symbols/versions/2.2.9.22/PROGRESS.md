@@ -1472,3 +1472,11 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   2 s 0x4b27ec timer when != current. Older versions unchanged (ident SAME).
 - Remaining CPARAM wiring: WearDetect_HandleStatusChange callers of 0x4b285c (+0x56, +0xe2).
 - Bar (label cq): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:06 — R4b-4: WearDetect_HandleStatusChange 922 (0x4ac35a) wires the ring CPARAM unit
+- wear_detect_status_change_49ebb6.c: 922 lines 101/124/134; WEAR calls ble_ring_cparam_on_wear_4b285c(0) after the ring
+  event and menu_display_off_clear_468cac() after Async_GraphicsDev_Init_Force; UNWEAR calls 0x4b285c(1) after its log.
+  All other callees checked one by one against 0x4ac35a..0x4ac4b6 (same as 2.2.8.4). Older versions unchanged.
+- CPARAM unit (0xc0 + case-41 completion + wear hook) is now complete and live in 922.
+- Bar (label cr): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+- Next R4b: close 40 (dense/guard entry, cancel intent, RETARGET, keep bond), open 39, 0xb0, 0xb1, rest; kick-post callers.
