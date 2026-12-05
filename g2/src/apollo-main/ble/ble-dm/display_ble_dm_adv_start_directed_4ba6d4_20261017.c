@@ -1,5 +1,6 @@
 /* Cordio dmAdvStartDirected at stock Main 0x4ba6d4. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint8_t audio_ble_dm_adv_control[];
 extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
@@ -50,6 +51,8 @@ void audio_ble_dm_adv_start_directed_4ba6d4(uint8_t adv_type,
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(level, module, source, function, 0x1bdu,
                            message, audio_ble_dm_adv_control[0x1du]);
+    if (level == 1u) /* 2.2.9.22 0x4ce568: rate-limited compact record (0x4ce5b8) */
+        G2_TRACE_COMPACT_L1(message, audio_ble_dm_adv_control[0x1du]);
 start:;
     if (audio_ble_dm_adv_control[0x1du] == 0u) {
         HciLeSetAdvEnableCmd(1u);

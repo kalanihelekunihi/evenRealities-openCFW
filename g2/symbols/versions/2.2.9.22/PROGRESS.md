@@ -3412,6 +3412,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Translate_ui_event_handler (remap row): the exit path adds calls 0x463388(5) / 0x607c2c belonging to the translate FSM/UI rewrite; deferred with that rewrite as translate.c already notes.
 - Bar id: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ic.
 
+### 2026-12-05 09:52 CST: bar if (dmAdv* compact records) and remap reviews
+
+- dmAdvHciHandler (922 0x4ce30c): our C had no DM_TRACE_INFO1 at all ("HCI_LE_ADV_ENABLE_CMD_CMPL_CBACK_EVT: state: %d", line 327 in 6.10 0x4ba4b0, 7.14 0x4be688, 8.4 0x4be6ac and 922). Added the full trace plus the 922 level-1 compact record (0x4ce35e) for 2.2.9.22 only. A first try (bar ie) added it to every version: old sims 3/3 but three new old-version DIFFs, so it was narrowed to 922 (bar if: same DIFF set, old bins identical). **Candidate old-version correction for Kalani:** the stock trace also exists in 6.10/7.14/8.4 (log only).
+- dmAdvStartDirected / dmAdvStopDirected: level-1 compact record added (G2_TRACE_COMPACT_L1). dmAdvConnected / dmAdvConnectFailed / AppDiscComplete / appDiscStart / appDiscRestartDiscovery / appDiscCfgStart were already ported; dmAdvReset unchanged. Reviewed rows added.
+- Untestable: all of these are trace-only (DM advertising state traces, discovery invalid-connId warnings).
+- Bar if: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to id.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

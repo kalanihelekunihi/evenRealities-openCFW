@@ -1,5 +1,6 @@
 /* Cordio dmAdvStopDirected at stock Main 0x4ba864. */
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 extern uint8_t audio_ble_dm_adv_control[];
 extern uint8_t audio_ble_dm_leg_adv_type_20074fb3;
@@ -46,6 +47,8 @@ void audio_ble_dm_adv_stop_directed_4ba864(void)
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(level, module, source, function, 0x1d8u,
                            message, audio_ble_dm_adv_control[0x1du]);
+    if (level == 1u) /* 2.2.9.22 0x4ce720: rate-limited compact record (0x4ce762) */
+        G2_TRACE_COMPACT_L1(message, audio_ble_dm_adv_control[0x1du]);
 stop:;
     const uint8_t state = audio_ble_dm_adv_control[0x1du];
     if (state == 1u || state == 2u || state == 3u) {
