@@ -3425,6 +3425,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Already ported, reviewed rows only: _bleCommHandler, _bleExactleStackInit, RPC_SystemBleStatusSync, bleCommHandlerInit; AppDiscInit unchanged.
 - Bar ig: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to if.
 
+### 2026-12-05 10:01 CST: bar ih (msgrx log lines) and reviews
+
+- Thread_BleMsgrxQueueClear (922 0x4857ce): three log lines +15; msgrx _thread_exit (922 0x485778): line 0x119. Checked in the built ELF.
+- Reviewed only: APP_BleConnectTimeoutCheckEvt (already ported), _Stodx (unchanged).
+- Bar ih: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ig.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

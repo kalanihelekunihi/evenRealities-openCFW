@@ -268,7 +268,7 @@ static void _thread_exit(void)
 {
     audio_uart_ring_sync_exit_4c9c3c(MSGRX_THREAD_INDEX);
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, exit_fn, 0x10au, exit_msg);
+        audio_log_extended(4u, module_tag, source_file, exit_fn, G2_FW_SINCE(2, 2, 9, 22, 0x119u, 0x10au), exit_msg); /* 922 _thread_exit 0x485778 */
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10000000u, exit_short, exit_short);
     for (;;)

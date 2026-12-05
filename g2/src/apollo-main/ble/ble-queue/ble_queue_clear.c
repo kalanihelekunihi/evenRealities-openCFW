@@ -34,7 +34,8 @@ static void diagnostic(uint32_t side,uint32_t kind,uint32_t a,uint32_t b) {
     const char *module=side?tx_module:rx_module;
     const char *source=side?tx_source:rx_source;
     const char *func=side?tx_func:rx_func;
-    uint32_t line=kind==0u?(side?0x10fu:0x11cu):kind==1u?(side?0x114u:0x121u):(side?0x123u:0x130u);
+    /* 2.2.9.22: the Msgrx lines move +15 (922 0x4857ce: 0x12b / 0x130 / 0x13f); Msgtx 0x47d218 is unchanged. */
+    uint32_t line=kind==0u?(side?0x10fu:G2_FW_SINCE(2, 2, 9, 22, 0x12bu, 0x11cu)):kind==1u?(side?0x114u:G2_FW_SINCE(2, 2, 9, 22, 0x130u, 0x121u)):(side?0x123u:G2_FW_SINCE(2, 2, 9, 22, 0x13fu, 0x130u));
     if(audio_log_flags()&2u) {
         if(kind==0u) audio_log_extended(2u,module,source,func,line,extended[side][kind]);
         else if(kind==1u) audio_log_extended(4u,module,source,func,line,extended[side][kind],a);
