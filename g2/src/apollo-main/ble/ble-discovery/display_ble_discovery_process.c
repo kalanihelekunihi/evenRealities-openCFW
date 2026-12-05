@@ -50,6 +50,7 @@ static const char function_name[]="AppDiscProcAttMsg";
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u) \
         (void)compressed_log_output(mask,short_text,short_text,value); \
 }while(0)
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 static void invalid_open(void){
     static const char warn[]="WARN",error[]="ERR",info[]="INFO",app[]="APP",hci[]="HCI";
     static const char message[]="Invalid connId in appDiscConnOpen: %d";
@@ -65,6 +66,137 @@ static void invalid_open(void){
     }else if((audio_log_flags()&2u)!=0u)
         audio_log_extended(level,app,source,function_name,0x29eu,message,0u);
 }
+#endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 AppDiscProcAttMsg 0x549350..0x549a80: logger lines move (0x2b5/756/757/822/929/953),
+ * the invalid-connId warning gains the rate-limited compact record and passes connId,
+ * failures are reported through ble_att_agg_record 0x4c8404 (role, conn, evt, handle,
+ * norm, raw, cfg state), "[DISC] fail norm/raw" logs (781/859) precede the idle clear,
+ * and the security retry also requires row +14 clear. */
+extern void ble_att_agg_record(uint8_t,uint8_t,uint8_t,uint16_t,uint8_t,uint8_t,uint8_t);
+extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
+extern uint8_t compress_log_rate_allow_43d760(void);
+static void invalid_open(uint8_t connection){
+    static const char warn[]="WARN",error[]="ERR",info[]="INFO",app[]="APP",hci[]="HCI";
+    static const char message[]="Invalid connId in appDiscConnOpen: %d";
+    uint8_t level;
+    if(audio_ble_hci_vendor_log_enabled_4c9c50()!=0u&&audio_ble_hci_vendor_compare_44b610(warn,error,3u)==0){
+        if((audio_log_flags()&2u)!=0u)audio_log_extended(1,app,source,function_name,0x2b5u,message,connection);
+        if(((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)&&compress_log_rate_allow_43d760()!=0u)
+            (void)compressed_log_output(0x04400000u,message,message,connection);
+        return;
+    }
+    if(audio_ble_hci_vendor_log_enabled_4c9c50()!=0u&&audio_ble_hci_vendor_compare_44b610(warn,warn,4u)==0)level=2;
+    else if(audio_ble_hci_vendor_log_enabled_4c9c50()!=0u&&audio_ble_hci_vendor_compare_44b610(warn,info,4u)==0)level=3;
+    else if(audio_ble_hci_vendor_log_enabled_4c9c50()!=0u)level=4;
+    else{
+        if(audio_ble_hci_vendor_log_enabled_4c9c50()==0u||audio_ble_hci_vendor_compare_44b610(app,hci,3u)!=0)
+            audio_ble_wsf_trace(warn,message,connection);
+        return;
+    }
+    if((audio_log_flags()&2u)!=0u)audio_log_extended(level,app,source,function_name,0x2b5u,message,connection);
+}
+static void fail_log(uint32_t line,uint8_t norm,uint8_t raw){
+    static const char plain[]="[DISC] fail norm=0x%02x raw=0x%02x";
+    static const char short_text[]="[app.disc][DISC] fail norm=0x%02x raw=0x%02x";
+    if((audio_log_flags()&2u)!=0u)audio_log_extended(4,module,source,function_name,line,plain,norm,raw);
+    if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x10800000u,short_text,short_text,norm,raw);
+}
+static uint8_t ok_status(uint8_t s){return s==0u||s==0x79u;}
+void audio_ble_discovery_process_532924(const uint8_t *message){
+    const uint8_t connection=message[0];
+    uint8_t *row=audio_ble_subsystem_rows_200733fc+((uint32_t)connection-1u)*16u;
+    if(message[3]==0x12u)audio_ble_service_discovery_restart_531f20(connection);
+    if(row[11]==3u){
+        if(message[2]!=4u)return;
+        if(message[3]!=0u){dispatch(connection,3u);return;}
+        row[11]=0u;
+        uint8_t *record=audio_ble_pair_record(connection);
+        if(record==0){
+            if(connection==0u){invalid_open(connection);return;}
+            const uint8_t role=audio_dm_conn_role(connection);
+            record=audio_ble_pair_record_create_47a71c(DmConnPeerAddrType(connection),
+                                                        DmConnPeerAddr(connection),role==0u);
+            wr32(audio_ble_discovery_connection_records_200717b0+
+                 ((uint32_t)connection-1u)*APP_CONN_CB_STRIDE,(uint32_t)(uintptr_t)record);
+        }
+        const uint8_t *payload=(const uint8_t *)(uintptr_t)rd32(message+4);
+        if(g2_lfs_memcmp(record+0x87u,payload+3u,16u)==0){
+            (void)audio_queue_copy_bytes((void *)(uintptr_t)rd32(row+4),record+0x98u,
+                                          (uint32_t)row[10]*2u);
+            audio_ble_service_discovery_step_531bd4(connection,record[0xc2u]);
+        }else{
+            audio_ble_pair_record_update_name_47b3ae(record,payload+3u);
+            audio_ble_pair_record_clear_b(record,1u);
+            dispatch(connection,3u);
+        }
+        return;
+    }
+    uint8_t *context=(uint8_t *)(uintptr_t)rd32(row);
+    if(row[11]==1u){
+        if(message[2]==3u){
+            const uint8_t raw=message[3];
+            const uint8_t status=audio_ble_discovery_service_complete_56bf32(context,message);
+            if(!ok_status(raw)||!ok_status(status))
+                ble_att_agg_record(audio_dm_conn_role(connection),connection,message[2],rd16(message+10),
+                                   status,raw,0u);
+            STATUS_LOG(756u,0x10400000u,"AttcDiscServiceCmpl status 0x%02x",
+                       "[app.disc]AttcDiscServiceCmpl status 0x%02x",status);
+            if((audio_log_flags()&2u)!=0u)
+                audio_log_extended(4,module,source,function_name,757u,
+                    "appDiscPrint found service startHdl=0x%04X endHdl=0x%04X",
+                    rd16(context+0x0e),rd16(context+0x10));
+            if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u){
+                static const char short_text[]="[app.disc]appDiscPrint found service startHdl=0x%04X endHdl=0x%04X";
+                (void)compressed_log_output(0x10800000u,short_text,short_text,rd16(context+0x0e),rd16(context+0x10));
+            }
+            if(status==0u)audio_ble_discovery_char_start_56c1b8(connection,context);
+            else if(status!=0x79u){
+                fail_log(781u,status,message[3]);
+                audio_ble_dm_conn_set_idle(connection,8u,0u);dispatch(connection,5u);
+            }
+        }else if(message[2]==4u || message[2]==2u){
+            const uint8_t raw=message[3];
+            const uint8_t status=audio_ble_discovery_char_complete_56c1f8(context,message);
+            if(!(ok_status(raw)||raw==10u)||!ok_status(status))
+                ble_att_agg_record(audio_dm_conn_role(connection),connection,message[2],rd16(message+10),
+                                   status,raw,0u);
+            STATUS_LOG(822u,0x10400000u,"AttcDiscCharCmpl status 0x%02x",
+                       "[app.disc]AttcDiscCharCmpl status 0x%02x",status);
+            if(message[2]==4u){if(rd16(message+8)>7u)audio_ble_discovery_print_characteristics_5322f6(context,message);}
+            else if(rd16(message+8)>4u)audio_ble_discovery_print_descriptors_532644(context,message);
+            if(status==0u)dispatch(connection,4u);
+            else if(status!=0x79u){
+                fail_log(859u,status,message[3]);
+                audio_ble_dm_conn_set_idle(connection,8u,0u);dispatch(connection,5u);
+            }
+        }
+        return;
+    }
+    if(row[11]==2u && (message[2]==5u || message[2]==9u)){
+        const uint8_t retry=(message[3]==5u || message[3]==0x0fu) &&
+                            audio_ble_dm_sec_level_4b71b2(connection)==0u && row[14]==0u;
+        if(!ok_status(message[3]) && !retry)
+            ble_att_agg_record(audio_dm_conn_role(connection),connection,message[2],rd16(message+10),
+                               2u,message[3],context!=0?context[18]:0u);
+        if(row[14]!=0u){
+            row[14]=0u;row[11]=0u;audio_ble_service_discovery_start(connection);return;
+        }
+        if(retry){row[13]=1u;dispatch(connection,2u);return;}
+        const uint8_t status=audio_ble_discovery_config_complete_56c396(connection,context);
+        STATUS_LOG(929u,0x10400000u,"AttcDiscConfigCmpl status 0x%02x",
+                   "[app.disc]AttcDiscConfigCmpl status 0x%02x",status);
+        if(status!=0x79u)dispatch(connection,8u);
+    }else if(row[11]==2u && !ok_status(message[3])){
+        ble_att_agg_record(audio_dm_conn_role(connection),connection,message[2],rd16(message+10),
+                           2u,message[3],context!=0?context[18]:0u);
+        STATUS_LOG(953u,0x10400000u,"Configuration failed with status 0x%02x, clearing idle state",
+                   "[app.disc]Configuration failed with status 0x%02x, clearing idle state",message[3]);
+        audio_ble_dm_conn_set_idle(connection,8u,0u);row[11]=0u;dispatch(connection,5u);
+    }
+}
+#else
 void audio_ble_discovery_process_532924(const uint8_t *message){
     const uint8_t connection=message[0];
     uint8_t *row=audio_ble_subsystem_rows_200733fc+((uint32_t)connection-1u)*16u;
@@ -139,6 +271,7 @@ void audio_ble_discovery_process_532924(const uint8_t *message){
         audio_ble_dm_conn_set_idle(connection,8u,0u);row[11]=0u;dispatch(connection,5u);
     }
 }
+#endif
 
 /* _bleCommHandler 0x4b7d32 names the same native 0x532924 entry (formerly a
  * forwarding wrapper in audio/master-dispatch/dm_runtime_bindings.c). */

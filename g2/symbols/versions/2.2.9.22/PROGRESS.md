@@ -1967,6 +1967,20 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Bar dv: ident 238 DIFF identical, DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin==link.
 - AppDiscProcAttMsg 922 (0x549350..0x549a80, ~1.8 KB, d1/appdisc922.dis dumped) is next.
 
+### 21:28 — AppDiscProcAttMsg 922 (0x549350..0x549a80) (build dw)
+- display_ble_discovery_process.c gets a 2.2.9.22 body. The old body and invalid_open stay under #else, so older versions are byte-identical (ident matches the 238 baseline).
+- Changes: logger lines 0x2b5/756/757/822/929/953. Config-failed now logs at level 4 with mask 0x10400000.
+- invalid connId: the WARN/ERR/INFO ladder now uses the log-enabled getter. The level-1 arm adds a rate-limited compact record (0x04400000) and connId is passed.
+- Failure report through ble_att_agg_record 0x4c8404 (role, conn, evt, hdl msg+10, norm, raw, x):
+  - service: when raw or norm is not 0/0x79, x=0;
+  - char: raw 0/0x79/10 counts as ok, x=0;
+  - config evt 5/9: raw not 0/0x79 and no sec retry; norm=2, x=ctx ? ctx[18] : 0;
+  - other evt in state 2 with a bad raw: same arguments.
+- "[DISC] fail norm/raw" (L4, 0x10800000) at lines 781 (service) and 859 (char) before the idle clear and dispatch 5.
+- The sec retry (raw 5/0x0f, sec level 0) now also needs row+14 clear; the row+14 restart still comes first.
+- Bar dw: 2723/2723, 19 unresolved ok; ident = 238 baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0; cur-sim bin == link bin.
+- Can't be tested in the sim: there is no GATT discovery against a peer in the sim, so all of these paths are hand-checked against the stock disassembly (v22922/d1/appdisc922.dis).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
