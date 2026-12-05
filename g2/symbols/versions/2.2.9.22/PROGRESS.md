@@ -3373,7 +3373,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - a-30 ui_even_ai_page.c even_ai_ui_reflash (2.2.9.22 0x4f9e24): ASK now takes the state lock and reads the pending text first; NULL/empty text unlocks and logs "Even AI ASK: ignore empty text" (level 2, line 0x872, 0x08000000) and returns; streaming path unlocks before its log; direct path uses the text read up front. Lines 0x808/0x87c/0x889/0x8a5. Built function checked against stock call order.
 - Bar hx: build 2723/2723, 19 unresolved ok; ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0, bin cmp same; old sims 3/3.
 - Untestable: Even AI empty-ASK drop (needs phone Even AI session).
-- Tracker: see track-hx.
+- Tracker track-hx: changed 311 done / 154 todo / 83 noC; const 363/0/1; remap 40 done / 29 todo; added 111/213 covered, 129 spans uncovered (38,864 B).
+
+### 09:14 CST tracker-only: evenhub_ui_event_handler reviewed
+- reviewed.tsv: evenhub_ui_event_handler (tracker row 0x4F4648 is mid-body; real start 0x4f4608). ndiff shows only the 370..456 line shifts and three new calls, all already in evenhub_main.c under 922 guards. No source change.
+- The 08:44 list is finished: _bleCommProcMsg, dmConnSmExecute, attsCsfActClientState, News_Widget_ext_init and evenhub_ui_event_handler were already ported (reviewed rows); _bleMasterScanReport (hw) and even_ai_ui_reflash (hx) were ported.
+- Tracker track-hy: changed 312 done / 153 todo / 83 noC; const 363/0/1; remap 40 done / 29 todo; added 111/213 covered, 129 spans uncovered (38,864 B). Next by size: Dashboard_ui_event_handler, _Scanf, common_image_create, smpLogByteArray, PrintSmpDbRecord, OTA_ReceivePacket, process_gesture_data, APP_MasterTryReconnectRingByScene.
+- 2.2.9.22 is still not tag-ready.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
