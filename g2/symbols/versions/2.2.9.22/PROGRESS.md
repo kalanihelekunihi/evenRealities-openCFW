@@ -1995,6 +1995,24 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   - menu publish 0x6084a8; display_main calls 0x607c2c first; loading calls menu_set_custom(0,0,5,0); mode_change 0x6088ac body; mode-switch notify 0x6087fe -> 0x5e6994.
 - Bar dx: 2723/2723, 19 unresolved ok; ident = 238 baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0; cur-sim bin == link bin.
 
+### 21:45 — translate UI T2 scope (plan; nothing in the tree) + fresh track4
+- T2 callers and sites (one wired unit, all 922-gated):
+  - translate_fsm app_open 0x6090bc -> lang_list_load 0x607ac6.
+  - display_main 0x6081a4: 0x607c2c first (req=0, pending=-1, stop timer), clean (0x450184), page, dst, src, pair, then menu publish 0x6084a8 (count 0 -> set_custom(0,0,5,0); else cfg 0x20004944 +4 = text "ID_TRANSLATE_FROM", set_custom(cfg,1,5,0), submenu_set_selected(cfg, cur), check_deadlines-cb 0x468a48(0x607cb3)).
+  - loading 0x608a0c: set_custom(0,0,5,0) after the BLE check, before the notify log.
+  - translate.c display exit 0x60708c: menu_clear_custom(5) 0x463388, then 0x607c2c, then ui_deinit.
+  - menu_cb 0x607d24 (registered as node +16 by lang_list_load): idx out of range or == cur -> 0x462d52; else req = begin_loading 0x4685ce, pending = idx, start timer 0x607ce8 (6600 ms, cb 0x607cba -> converge); master: LangSwitchReq(key, strlen) 0x5e6868, log line 476.
+  - converge 0x607c46 (line 409, L2 0x08400000). lang_applied 0x608530 (lines 759/766/800): copy the key into session+1, call 0x608d18 (label), set dst label text to session+0x13 if valid. lang_failed 0x6086d0 (line 810).
+  - exit_reminder 922 0x60874c: arg 3 unsupported (5 s, flag 0) / 2 ID_EVEN_AI_NETWORK_ERROR / 4 ID_TRANSLATE_SOMETHING_WRONG_CLOSE / else END_SAVED (flag 1).
+  - FSM table ROM 0x6e4e54 (3x12; [1][8] = 0x60874c, [1][10] = 0x608530, [1][11] = 0x6086d0), event-name table 12 (RAM 0x20004974).
+  - pb_service_translate.c: APP_PbTranslateTxEncodeLangSwitchReq 0x5e6868 (new) and the mode-switch encoder at 0x5e6994 (notify 0x6087fe passes ctx+0x24).
+  - translate.c page handler popup checks 0x468c8a/0x468c92 (still open).
+- Until T2 lands, translate_fsm's UI events 10/11 hit the UI FSM's "UI event is invalid" log. This was already the case before today, and nothing crashes.
+- track4 -v at 21:39 (build dx tree; v22922/track-dx.out): changed-done 180, changed-todo 258, changed-noC 110; removed-handled 72, removed-todo 23, removed-noC 73; const-done 344, const-todo 19, const-noC 1; remap-done 28, remap-moved 16, remap-todo 34, remap-noC 33; added covered 57 of 213, uncovered 156 spans / 64088 bytes.
+  - At 12:43 it was changed-done 146, changed-todo 288, added covered 29.
+  - Largest changed-todo: navigation_ui_reflash_page_handler, loggerSetting_common_data_handler, evenhub_data_parser, APP_BleServerDiscCback, _SyncScheduleManagerThreadHandler, dashboard_async_update_data, evenhub_ui_*.
+  - Largest added: evenhub_menu 0x4F2B78 (3996 B), conversate UI 0x5C71B0 (3388 B), evenhub_data_parser 0x4EC2E0 (2910 B), 0x51EC16 (2370 B), 0x59F744 (2294 B).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
