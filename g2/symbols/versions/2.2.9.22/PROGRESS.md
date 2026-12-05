@@ -1652,3 +1652,14 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
     0x4af3c6/404/41a, 0x4af722/74e/780; ble_att_agg_record from AppDiscProcAttMsg 0x549350 and the four app_disc
     sites 0x549606/0x5497a8/0x549934/0x549a16 + APP_BleServerDiscCback 0x54ba0c. Until then the linker drops them.
 - Bar (dd): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 19:13 — D1d-3: APP_BleAdvWatchdogCheck 0x474180 (build de)
+- app_ble_peripheral_a12.c (922 block), checked against d1/advwd.dis: suppress slots past their deadline are
+  force-cleared (L2 1249, 0x08400000); with any reason active it only logs "selfcheck skip (scanning)" (L4 1255,
+  when scan_window is set) and clears the miss state. Otherwise DM adv state 1 resets miss/since/retry; states 3/5
+  need 2001 ms since first seen, other states two ticks; then mismatch log (L1 1297, 0x04c00000), persist record
+  0x10705 (8 words, ROM template 0x785768 = {0,0,0,0,0,2,1,dm}) via audio_uart_ring_wear_persist_48eb32 (922
+  0x47c8ca), APP_BleAdvRecover up to 3 retries, then L1 1308 (0x04000000), retry 0, APP_BleAdvSuppress(5, 15000)
+  and app_ble_hw_error_reset_4b8224 (922 0x4c9658). RAM: retry 0x2007731e, miss 0x2007731f, since 0x20076564.
+- Caller (ADV watchdog event 0xc6 in the slave message path) comes with the _bleSlaveProcMsg stage.
+- Bar (de): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

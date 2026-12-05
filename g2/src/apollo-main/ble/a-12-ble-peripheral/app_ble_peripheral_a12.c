@@ -148,8 +148,8 @@ void slave_adv_stop_flag_or_0046f2dc(uint8_t flag)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 ADV suppress unit (new, 0x473f82..0x474554). Six suppress reasons, each an
  * {active, deadline tick} slot (RAM 0x20075304, 8 bytes per slot; deadline 0 = no limit).
- * APP_BleAdvWatchdogCheck 0x474180 is not ported yet: its exhausted path escalates through
- * the 922 BT recovery unit (0x4c9658, stage D1). Nothing calls this unit yet; the callers
+ * APP_BleAdvWatchdogCheck 0x474180 escalates through the 922 BT recovery unit (0x4c9658).
+ * Nothing calls this unit yet; the callers
  * (_bleAdvInit, APP_SlaveHanderInit, master scan/connect, box detect, gesture) come with
  * their stages. */
 extern uint32_t osKernelGetTickCount(void);                     /* 922 0x442880 */
@@ -227,6 +227,73 @@ int32_t APP_BleAdvRecover(void) {
     }
     audio_ble_phone_advertising_restart();
     return 0;
+}
+
+/* 0x474180 APP_BleAdvWatchdogCheck (ADV watchdog tick, event 0xc6): clear leaked suppress
+ * reasons past their deadline; with nothing suppressed, a DM adv state that stays off (two ticks,
+ * or 2 s in states 3/5) is a mismatch: persist record 0x10705, then retry APP_BleAdvRecover up to
+ * three times before suppressing for 15 s and escalating to BT controller recovery (0x4c9658). */
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 922 0x47c8ca */
+extern void app_ble_hw_error_reset_4b8224(void);                /* 922 0x4c9658 */
+uint8_t g2_ble_adv_wd_retry;     /* RAM 0x2007731e */
+uint8_t g2_ble_adv_wd_miss;      /* RAM 0x2007731f */
+uint32_t g2_ble_adv_wd_since;    /* RAM 0x20076564 */
+static const char fn_adv_watchdog[] = "APP_BleAdvWatchdogCheck"; /* ROM 0x79d898 */
+void APP_BleAdvWatchdogCheck(void) {
+    uint32_t now=osKernelGetTickCount();
+    for(uint8_t i=0u;i<BLE_ADV_SUPPRESS_COUNT;i++) {
+        if(g2_ble_adv_suppress[i].active==0u || g2_ble_adv_suppress[i].deadline==0u) continue;
+        if((int32_t)(now-g2_ble_adv_suppress[i].deadline)<1) continue;
+        g2_ble_adv_suppress[i].active=0u;
+        SLAVE_LOG(2u, 0x08400000u, fn_adv_watchdog, 1249u, "[ADV] suppress %s leaked, force clear",
+                  "[ble.Slave][ADV] suppress %s leaked, force clear", g2_ble_adv_suppress_name[i]);
+    }
+    if(ble_adv_not_suppressed_474124()==0u) {
+        if(g2_ble_adv_suppress[1].active!=0u)
+            SLAVE_LOG(4u, 0x10000000u, fn_adv_watchdog, 1255u, "[ADV] selfcheck skip (scanning)",
+                      "[ble.Slave][ADV] selfcheck skip (scanning)");
+        g2_ble_adv_wd_miss=0u;
+        g2_ble_adv_wd_since=0u;
+        return;
+    }
+    uint8_t dm=audio_ble_dm_adv_state(0u);
+    if(dm==1u) {
+        g2_ble_adv_wd_miss=0u;
+        g2_ble_adv_wd_since=0u;
+        g2_ble_adv_wd_retry=0u;
+        return;
+    }
+    if(dm==3u || dm==5u) {
+        if(g2_ble_adv_wd_since==0u) {
+            g2_ble_adv_wd_since=now;
+            return;
+        }
+        if(now-g2_ble_adv_wd_since<2001u) return;
+    } else {
+        g2_ble_adv_wd_since=0u;
+        if(g2_ble_adv_wd_miss==0u) {
+            g2_ble_adv_wd_miss=1u;
+            return;
+        }
+    }
+    g2_ble_adv_wd_miss=0u;
+    g2_ble_adv_wd_since=0u;
+    SLAVE_LOG(1u, 0x04c00000u, fn_adv_watchdog, 1297u, "[ADV] watchdog mismatch (dmState=%d, appAdv=%d, retry=%d)",
+              "[ble.Slave][ADV] watchdog mismatch (dmState=%d, appAdv=%d, retry=%d)",
+              dm, audio_ble_app_adv_state(), g2_ble_adv_wd_retry);
+    uint32_t record[8]={0u,0u,0u,0u,0u,2u,1u,0u}; /* ROM template 0x785768 */
+    record[7]=dm;
+    audio_uart_ring_wear_persist_48eb32(0x10705u, 8u, record);
+    if(g2_ble_adv_wd_retry<3u) {
+        g2_ble_adv_wd_retry++;
+        (void)APP_BleAdvRecover();
+        return;
+    }
+    SLAVE_LOG(1u, 0x04000000u, fn_adv_watchdog, 1308u, "[ADV] watchdog retry exhausted, escalate controller recovery",
+              "[ble.Slave][ADV] watchdog retry exhausted, escalate controller recovery");
+    g2_ble_adv_wd_retry=0u;
+    (void)APP_BleAdvSuppress(5u, 15000u);
+    app_ble_hw_error_reset_4b8224();
 }
 
 /* 0x4744C8: post event 0xbc (param < 4) to the slave handler. */
