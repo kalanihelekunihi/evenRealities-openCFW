@@ -1550,3 +1550,15 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   press bit -> post_bc(2) + kick_post(3)). Its own stage: "gesture processor 922 rewrite" (with the Ring Touch unit).
   Also note functions.tsv 922 start 0x5173da is mid-function (real start is before 0x517320; Inferred row, not edited).
 - Bar (label cx): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:37 — R4b closed; D1 scoping started
+- R4b status: every _masterProcMsg case ported except 0xc7 (peer-id stage) and 0xc8/0xc9 (Ring Touch stage); kick-post
+  callers wired except process_gesture_data (gesture processor 922 rewrite, own stage). Getter 0x20077301 reader is
+  in C (display_ble_slave_proc_msg.c); its writers belong to the switch/handoff stage. No half-wired R4b feature left.
+- D1 scope (not started in C): ble_diag_stats.c is the 2.2.7.14 unit (0x4b9938..0x4bb226, 1027 lines, no 922 gates).
+  922 unit is at 0x4cba08..~0x4ccd00 (~40 function entries; role struct 0x20075264 now 28 B/role; inc32 0x4cba46,
+  role_of 0x4cba56; BT recovery urgent logs 0x4cbdce..0x4cc11e; connect_fail 0x4cc46c without the detail arg;
+  role counter bump 0x4ccc38). The ble.comm unit 0x4c8000..0x4c97b4 (15 functions) holds the GATT-rx tracepoints
+  0x4c831e/0x4c842e/0x4c846e called from WRITE_RSP / master_gatt_value_rsp. Plan: map each 922 entry to the 7.14
+  function (ndiff by literal pairs), port in file-group commits, then wire W1 stall tick, WRITE_RSP diag, adv watchdog
+  0x474180 -> 0x4c9658, EM9305 DFU retry / BOD replay.
