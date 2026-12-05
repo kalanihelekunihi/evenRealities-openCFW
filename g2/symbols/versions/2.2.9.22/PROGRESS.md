@@ -3399,6 +3399,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - PrintSmpDbRecord (922 0x47f784, tracker row 0x47FBDA is mid-body): every log line +26; 29 lines gated. Untestable (bond DB dump).
 - Bar ib: ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink 6.10/7.14/8.4 bins identical to ia.
 
+### 2026-12-05 09:34 CST: bar ic (OTA_ReceivePacket)
+
+- OTA_ReceivePacket (922 0x49bc40, tracker row 0x49BD66 is mid-body): on a 0xC1 data frame with frame number 1, stock now saves the sync id (RAM 0x200773b7); _otaRxNextPacketTimeout (922 0x49bbd8) copies it into the error sync id, so the rest of a timed-out transfer is dropped. Plus the log line moves (timeout 0x3c -> 0x40; receive +8/+11). Ported in ota_transport.c under 922 guards; checked in the built ELF. Untestable (OTA data-frame timeout).
+- Bar ic: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ib.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

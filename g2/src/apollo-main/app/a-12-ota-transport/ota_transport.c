@@ -66,6 +66,10 @@ extern void audio_log_extended(uint8_t level, const char *module, const char *fi
 extern uint32_t compress_log_output(uint32_t mask, const char *format,
                                     const char *copy, ...); /* 0x43ce9e */
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static uint8_t g2_ota_rx_first_sync_id; /* 2.2.9.22 RAM 0x200773b7 */
+#endif
+
 static const char module[] = "ota.tran"; /* ROM 0x78b678 */
 static const char file[] =
     G2_STOCK_ROOT "\\platform\\protocols\\ota_service\\ota_transport.c"; /* ROM 0x6e9070 */
@@ -159,13 +163,18 @@ static void rx_single_frame(const uint8_t *packet, uint32_t line)
  * inventory). */
 void ota_rx_next_packet_timeout_48d87c(void)
 {
-    TRAN_LOG(4u, 0x10000000u, fn_timeout, 0x3cu, reply_timeout, reply_timeout_s);
+    TRAN_LOG(4u, 0x10000000u, fn_timeout, G2_FW_SINCE(2, 2, 9, 22, 0x40u, 0x3cu), reply_timeout, reply_timeout_s);
     g2_ota_rx_total_len_20074850 = 0u;
     g2_ota_rx_error_pending_20074ff5 = 1u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x49bc2c: drop the rest of the timed-out transfer by its first-frame sync id. */
+    g2_ota_rx_error_sync_id_20074ff6 = g2_ota_rx_first_sync_id;
+#endif
     semantic_OtaNotifyStatus4(OTA_CMD_DATA);
 }
 
-/* 0x48d8d8: OTA_ReceivePacket. */
+/* 0x48d8d8: OTA_ReceivePacket. 2.2.9.22 0x49bc40..0x49c1b8 (ndiff vs 8.4 0x48f4f0): records the
+ * first-frame sync id (used by the timeout, 922 0x49bbd8) and moves the log lines. */
 uint32_t ota_transport_receive_48d8d8(const uint8_t *packet, uint16_t length)
 {
     uint16_t crc_rx;
@@ -178,12 +187,12 @@ uint32_t ota_transport_receive_48d8d8(const uint8_t *packet, uint16_t length)
     g2_ota_sync_id_20074ff7 = packet[2];
     if (g2_ota_rx_error_pending_20074ff5 != 0u && packet[5] >= 2u &&
         packet[2] == g2_ota_rx_error_sync_id_20074ff6) {
-        TRAN_LOG(4u, 0x10800000u, fn_rx, 99u, ignore, ignore_s, packet[5], packet[2]);
+        TRAN_LOG(4u, 0x10800000u, fn_rx, G2_FW_SINCE(2, 2, 9, 22, 107u, 99u), ignore, ignore_s, packet[5], packet[2]);
         return 0u;
     }
 
     if (packet[6] == OTA_CMD_CONTROL) {
-        rx_single_frame(packet, 0x75u);
+        rx_single_frame(packet, G2_FW_SINCE(2, 2, 9, 22, 0x7du, 0x75u));
         if (packet[6] == OTA_CMD_CONTROL && packet[OTA_FRAME_HEADER_LEN] == 2u) {
             /* Start of a multi-frame transfer: claim the static buffer. */
             g2_ota_rx_total_len_20074850 = 0u;
@@ -192,8 +201,8 @@ uint32_t ota_transport_receive_48d8d8(const uint8_t *packet, uint16_t length)
             g2_ota_rx_error_sync_id_20074ff6 = 0u;
             g2_ota_rx_data_buf_20074854 = g2_ota_rx_static_buf_2000304c;
             if (g2_ota_rx_data_buf_20074854 == NULL) {
-                TRAN_LOG(1u, 0x04000000u, fn_rx, 0x87u, malloc_failed, malloc_failed_s);
-                TRAN_LOG(1u, 0x04000000u, fn_rx, 0x88u, no_res, no_res_s);
+                TRAN_LOG(1u, 0x04000000u, fn_rx, G2_FW_SINCE(2, 2, 9, 22, 0x8fu, 0x87u), malloc_failed, malloc_failed_s);
+                TRAN_LOG(1u, 0x04000000u, fn_rx, G2_FW_SINCE(2, 2, 9, 22, 0x90u, 0x88u), no_res, no_res_s);
                 g2_ota_rx_error_pending_20074ff5 = 1u;
                 g2_ota_rx_error_sync_id_20074ff6 = packet[2];
                 semantic_OtaNotifyStatus5(packet[6]);
@@ -204,10 +213,14 @@ uint32_t ota_transport_receive_48d8d8(const uint8_t *packet, uint16_t length)
     } else if (packet[6] == OTA_CMD_DATA) {
         (void)fw_event_loop_remove_delayed(ota_rx_next_packet_timeout_48d87c);
         g2_ota_rx_error_pending_20074ff5 = 0u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (packet[5] == 1u) /* 2.2.9.22 0x49be7e: first frame of a transfer */
+            g2_ota_rx_first_sync_id = packet[2];
+#endif
         if (g2_ota_rx_data_buf_20074854 == NULL && packet[5] < packet[4])
             return 4u;
         if (g2_ota_rx_total_len_20074850 + packet[3] > OTA_RX_BUFFER_LEN) {
-            TRAN_LOG(1u, 0x05000000u, fn_rx, 0xa2u, overflow, overflow_s,
+            TRAN_LOG(1u, 0x05000000u, fn_rx, G2_FW_SINCE(2, 2, 9, 22, 0xadu, 0xa2u), overflow, overflow_s,
                      g2_ota_rx_total_len_20074850, packet[3], packet[5], packet[4]);
             g2_ota_rx_total_len_20074850 = 0u;
             rx_fail(packet);
@@ -226,12 +239,12 @@ uint32_t ota_transport_receive_48d8d8(const uint8_t *packet, uint16_t length)
         crc = audio_uart_hand_checksum_49acd4(g2_ota_rx_data_buf_20074854,
                                               g2_ota_rx_total_len_20074850, NULL);
         if (crc != crc_rx) {
-            TRAN_LOG(4u, 0x10400000u, fn_rx, 0xc1u, rx_total, rx_total_s,
+            TRAN_LOG(4u, 0x10400000u, fn_rx, G2_FW_SINCE(2, 2, 9, 22, 0xccu, 0xc1u), rx_total, rx_total_s,
                      g2_ota_rx_total_len_20074850);
-            TRAN_LOG(4u, 0x10800000u, fn_rx, 0xc2u, rx_crc, rx_crc_s, crc_rx, crc);
+            TRAN_LOG(4u, 0x10800000u, fn_rx, G2_FW_SINCE(2, 2, 9, 22, 0xcdu, 0xc2u), rx_crc, rx_crc_s, crc_rx, crc);
             if (g2_ota_rx_data_buf_20074854 != g2_ota_rx_static_buf_2000304c)
                 file_heap_free(g2_ota_rx_data_buf_20074854);
-            TRAN_LOG(1u, 0x04000000u, fn_rx, 199u, reply_crc, reply_crc_s);
+            TRAN_LOG(1u, 0x04000000u, fn_rx, G2_FW_SINCE(2, 2, 9, 22, 0xd2u, 199u), reply_crc, reply_crc_s);
             g2_ota_rx_total_len_20074850 = 0u;
             rx_fail(packet);
             return 1u;
@@ -240,14 +253,14 @@ uint32_t ota_transport_receive_48d8d8(const uint8_t *packet, uint16_t length)
             g2_ota_transport_callbacks_20003058.rx(packet[6], g2_ota_rx_data_buf_20074854,
                                                    (uint16_t)g2_ota_rx_total_len_20074850);
         if (g2_ota_rx_data_buf_20074854 != g2_ota_rx_static_buf_2000304c) {
-            TRAN_LOG(4u, 0x10400000u, fn_rx, 0xd0u, free_buf, free_buf_s,
+            TRAN_LOG(4u, 0x10400000u, fn_rx, G2_FW_SINCE(2, 2, 9, 22, 0xdbu, 0xd0u), free_buf, free_buf_s,
                      g2_ota_rx_data_buf_20074854);
             file_heap_free(g2_ota_rx_data_buf_20074854);
         }
         g2_ota_rx_data_buf_20074854 = NULL;
         g2_ota_rx_total_len_20074850 = 0u;
     } else if (packet[6] == OTA_CMD_CONTROL2) {
-        rx_single_frame(packet, 0xe3u);
+        rx_single_frame(packet, G2_FW_SINCE(2, 2, 9, 22, 0xeeu, 0xe3u));
     }
     return 0u;
 }
