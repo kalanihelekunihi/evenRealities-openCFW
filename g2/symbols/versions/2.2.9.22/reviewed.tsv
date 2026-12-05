@@ -162,3 +162,9 @@ new_address	name	verdict
 0x005486C8	appDiscStart	ported: ndiff vs 8.4 0x537378 (2026-12-05 09:50 CST): line 124->125 and the level-1 compact record; already in ble-service/display_ble_service_discovery_start.c (922 block)
 0x005488B4	appDiscRestartDiscovery	ported: ndiff vs 8.4 0x537538: line 195->196 and the level-1 compact record; already in ble-discovery/display_ble_discovery_restart.c (RESTART_LINE, 922 block)
 0x00548508	appDiscCfgStart	ported: ndiff vs 8.4 0x5371EC: line 93->94 and the level-1 compact record (2 args); already in ble-service/display_ble_service_discovery_step.c (922 block)
+0x0054D73C	attsIndConnCback	ported 2026-12-05 bar ig: 922 0x54d73c..0x54d8ea rejects connId 0 in the close loop with ATT_TRACE_WARN1 line 277 plus the level-1 compact record (0x54d7f0); added for 2.2.9.22 in ble/u-07-cordio-variants/atts_ind_g2_533bd0.c (922 block; older builds keep the pinned upstream body)
+0x004C90E4	_bleCommHandler	ported: ndiff vs 8.4 0x4BBEFC (2026-12-05 09:54 CST): ATT aggregation flag from app_disc_conn_busy (0x4c90fa), DM_HW_ERROR_IND recovery record (0x4c918e), lines 1324/1351; all already in ble/ble-comm/display_ble_comm_handler.c (922 blocks)
+0x004C9390	_bleExactleStackInit	ported: ndiff vs 8.4 0x4BC15C: only line 944 -> 1471; already in ble/ble-stack/display_ble_stack_init.c
+0x004C9714	RPC_SystemBleStatusSync	ported: ndiff vs 8.4 0x4BC4F0: only line 1118 -> 1645; already in ble/ble-comm/display_ble_comm_proc_children.c
+0x004C925C	bleCommHandlerInit	ported: ndiff vs 8.4 0x4BC036: the ATT aggregation bucket timer init (event 0xbf, 0x4c9268); already in ble/ble-comm/display_ble_comm_handler_init.c
+0x00549A88	AppDiscInit	unchanged: ndiff vs 8.4 0x53846A shows only a literal-load encoding change

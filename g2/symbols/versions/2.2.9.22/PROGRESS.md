@@ -3419,6 +3419,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Untestable: all of these are trace-only (DM advertising state traces, discovery invalid-connId warnings).
 - Bar if: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to id.
 
+### 2026-12-05 09:56 CST: bar ig (attsIndConnCback) and remap reviews
+
+- attsIndConnCback (922 0x54d73c): stock rejects connId 0 inside the DM_CONN_CLOSE_IND bearer loop (ATT_TRACE_WARN1 "Invalid pCcb->connId in AttsIndClear: %d", line 277, then return) and in 922 also writes the level-1 compact record. Our variant file is the pinned upstream body without that check; added for 2.2.9.22 only. **Candidate old-version correction for Kalani:** stock 8.4 0x539058 has the same check (without the compact record); our old builds index ccb[-1] if connId were 0. Untestable (close event with connId 0).
+- Already ported, reviewed rows only: _bleCommHandler, _bleExactleStackInit, RPC_SystemBleStatusSync, bleCommHandlerInit; AppDiscInit unchanged.
+- Bar ig: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to if.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

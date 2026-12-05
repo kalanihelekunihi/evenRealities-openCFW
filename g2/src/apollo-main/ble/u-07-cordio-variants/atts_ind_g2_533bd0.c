@@ -249,6 +249,52 @@ static void attsSetupMsg(attsCcb_t *pCcb, dmConnId_t connId, uint8_t slot, attsP
  *  \return None.
  */
 /*************************************************************************************************/
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* attsIndConnCback 2.2.9.22 0x54d73c..0x54d8ea: on DM_CONN_CLOSE_IND the bearer loop first rejects
+ * connId 0 with ATT_TRACE_WARN1 (line 277, 0x54d7aa..0x54d8e6) and returns; the level-1 arm also
+ * writes the rate-limited compact record (0x54d7f0). Stock 2.2.8.4 0x539058 has the same check
+ * without the compact record; the older builds keep the pinned upstream body (candidate old-version
+ * correction, see PROGRESS). */
+#include "g2_trace_compact.h"
+extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
+extern int32_t audio_l2c_strncmp(const char *a, const char *b, uint32_t count); /* 0x44b610 */
+extern void audio_ble_wsf_trace(const char *level, ...);                      /* WsfTrace */
+extern void audio_log_extended(uint8_t level, const char *tag, const char *path, const char *function,
+                               uint32_t line, const char *format, ...);
+static const char s_ind_err[] = "ERR";
+static const char s_ind_warn[] = "WARN";
+static const char s_ind_info[] = "INFO";
+static const char s_ind_att[] = "ATT";
+static const char s_ind_hci[] = "HCI";
+static const char s_ind_path[] =
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\atts_ind.c";
+static const char s_ind_fn[] = "attsIndConnCback";
+static const char s_ind_bad[] = "Invalid pCcb->connId in AttsIndClear: %d"; /* ROM 0x761e3c */
+
+static void attsIndInvalidConnTrace(uint8_t connId)
+{
+  uint8_t level;
+  if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_ind_warn, s_ind_err, 3u) == 0)
+    level = 1u;
+  else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_ind_warn, s_ind_warn, 4u) == 0)
+    level = 2u;
+  else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_ind_warn, s_ind_info, 4u) == 0)
+    level = 3u;
+  else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u)
+    level = 4u;
+  else
+  {
+    if (audio_ble_hci_vendor_log_enabled_4c9c50() == 0u || audio_l2c_strncmp(s_ind_att, s_ind_hci, 3u) != 0)
+      audio_ble_wsf_trace(s_ind_warn, s_ind_bad, connId);
+    return;
+  }
+  if ((audio_log_flags() & 2u) != 0u)
+    audio_log_extended(level, s_ind_att, s_ind_path, s_ind_fn, 277u, s_ind_bad, connId);
+  if (level == 1u)
+    G2_TRACE_COMPACT_L1(s_ind_bad, connId);
+}
+#endif
+
 static void attsIndConnCback(attCcb_t *pCcb, dmEvt_t *pDmEvt)
 {
   attsCcb_t   *pAttsCcb;
@@ -275,6 +321,13 @@ static void attsIndConnCback(attCcb_t *pCcb, dmEvt_t *pDmEvt)
 
     for (i = 0; i < ATT_BEARER_MAX; i++)
     {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+      if (pCcb->connId == DM_CONN_ID_NONE)
+      {
+        attsIndInvalidConnTrace(pCcb->connId);
+        return;
+      }
+#endif
       /* get server control block directly */
       pAttsCcb = &attsCb.ccb[pCcb->connId - 1][i];
 
