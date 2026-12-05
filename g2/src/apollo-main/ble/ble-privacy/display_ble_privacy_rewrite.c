@@ -45,6 +45,170 @@ static void write_and_dump(const uint8_t *new_row,uint8_t index) {
 #define WRITE_LRU(r,i) audio_ble_privacy_nvm_write_record((r),(i))
 #define WRITTEN 1u
 #endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 record classifiers (helper span 0x480d00..0x480eb8, also used by the
+ * not yet ported 0x4803e0/0x4804fa/0x480c18/0x483f54 callers). */
+extern int32_t g2_lfs_memcmp(const void *,const void *,uint32_t); /* 922 0x47cebc */
+static const uint8_t blank_key[16]; /* ROM 0x7ae8c4 */
+/* 0x480d00: every flag byte is 0/1, address type < 4, no high bits in the key mask. */
+uint8_t app_db_record_fields_sane(const uint8_t *row) {
+    if(row[0x30u]>=2u||row[0x2fu]>=2u||row[0xc3u]>=2u||row[0x31u]>=2u||row[0x32u]>=2u||row[0x4fu]>=2u||row[0x86u]>=2u)
+        return 0u;
+    if(row[6u]>=4u) return 0u;
+    if((row[0x2eu]&0xf0u)!=0u) return 0u;
+    return 1u;
+}
+/* 0x480d58: valid / in-use / role bytes are 0 or 1. */
+uint8_t app_db_record_flags_sane(const uint8_t *row) {
+    return (uint8_t)(row[0x30u]<2u && row[0x2fu]<2u && row[0xc3u]<2u);
+}
+/* 0x480d7a: 1 when all 256 bytes equal the first one; else 0 and *first_diff = offset. */
+uint8_t app_db_record_uniform(const uint8_t *row,uint16_t *first_diff) {
+    uint8_t first=row[0];
+    for(uint16_t i=1u;i<256u;i++) {
+        if(row[i]!=first) {
+            if(first_diff) *first_diff=i;
+            return 0u;
+        }
+    }
+    if(first_diff) *first_diff=256u;
+    return 1u;
+}
+/* 0x480db6: in use, valid and bonded (key mask bit 0). */
+uint8_t app_db_record_bonded_in_use(const uint8_t *row) {
+    return (row[0x2fu]==1u && row[0x30u]==1u) ? (uint8_t)(row[0x2eu]&1u) : 0u;
+}
+/* 0x480dd6: all four 16-byte key fields are zero. */
+uint8_t app_db_record_keys_blank(const uint8_t *row) {
+    return (uint8_t)(g2_lfs_memcmp(row+0x34u,blank_key,16u)==0 && g2_lfs_memcmp(row+0x50u,blank_key,16u)==0 &&
+                     g2_lfs_memcmp(row+7u,blank_key,16u)==0 && g2_lfs_memcmp(row+0x1eu,blank_key,16u)==0);
+}
+/* 0x480e48: 1 when the slot holds no usable bond and may be (re)written. */
+uint8_t app_db_record_slot_free(const uint8_t *row) {
+    if(app_db_record_uniform(row,0)) return 1u;
+    if(empty_address(row) && !app_db_record_bonded_in_use(row)) return 1u;
+    if(!app_db_record_fields_sane(row)) return 0u;
+    if(row[0x30u]==0u) return 1u;
+    return app_db_record_keys_blank(row) ? 1u : 0u;
+}
+/* 2.2.9.22 0x48160c _AppDbUpdateNVM: slot classification via the helpers above,
+ * no per-row dump in the LRU scan, EVICT logs replace "Replacing"/"Old device". */
+uint32_t audio_ble_privacy_rewrite_record(uint8_t *record) {
+    uint8_t *const rows=audio_ble_privacy_nvm_records;
+    uint8_t written;
+    E0(4u,1037u,"------------------------_AppDbUpdateNVM--------------------");
+    C0(0x10000000u,"[ble.smpdb]------------------------_AppDbUpdateNVM--------------------");
+    audio_ble_privacy_cache_maintenance(0,1u);
+    E(4u,1053u,"_AppDbUpdateNVM: Flash address: 0x%08x, Data size: %d bytes (%d words)",0x7ff000u,0x100u,0x40u);
+    C(0x10c00000u,"[ble.smpdb]_AppDbUpdateNVM: Flash address: 0x%08x, Data size: %d bytes (%d words)",0x7ff000u,0x100u,0x40u);
+    for(uint32_t i=0;i<10u;i++) {
+        uint8_t *row=rows+i*256u;
+        if(!app_db_record_slot_free(row) && audio_ble_privacy_compare_address(record,row)) {
+            E(4u,1068u,"_AppDbUpdateNVM: Found existing record at index %d, updating",i);
+            C(0x10400000u,"[ble.smpdb]_AppDbUpdateNVM: Found existing record at index %d, updating",i);
+            WRITE_SLOT(record,(uint8_t)i);
+            E(4u,1073u,"1 _AppDbUpdateNVM i = %d",i);
+            C(0x10400000u,"[ble.smpdb]1 _AppDbUpdateNVM i = %d",i);
+            return written;
+        }
+    }
+    for(uint32_t i=0;i<10u;i++) {
+        uint8_t *row=rows+i*256u;
+        if(app_db_record_slot_free(row)) {
+            E(4u,1095u,"_AppDbUpdateNVM: use free slot[%d] for new record",i);
+            C(0x10400000u,"[ble.smpdb]_AppDbUpdateNVM: use free slot[%d] for new record",i);
+            WRITE_SLOT(record,(uint8_t)i);
+            E(4u,1100u,"2 _AppDbUpdateNVM i = %d ",i);
+            C(0x10400000u,"[ble.smpdb]2 _AppDbUpdateNVM i = %d ",i);
+            return written;
+        }
+    }
+    uint8_t role=record[0xc3u];
+    E(2u,1115u,"_AppDbUpdateNVM: NVM is full, using role-specific LRU strategy for %s role",role?"Master":"Slave");
+    C(0x08400000u,"[ble.smpdb]_AppDbUpdateNVM: NVM is full, using role-specific LRU strategy for %s role",role?"Master":"Slave");
+    uint8_t *victim=0;
+    uint32_t index=0u,oldest=UINT32_MAX;
+    uint8_t found=0u;
+    for(uint32_t i=0;i<10u;i++) {
+        uint8_t *row=rows+i*256u;
+        if(app_db_record_flags_sane(row) && row[0x30u]==0u && row[0x2fu]==0u) {
+            E(4u,1139u,"_AppDbUpdateNVM: Found invalid and unused record at index %d",i);
+            C(0x10400000u,"[ble.smpdb]_AppDbUpdateNVM: Found invalid and unused record at index %d",i);
+            victim=row;index=i;found=1u;break;
+        }
+    }
+    if(!found) {
+        for(uint32_t i=0;i<10u;i++) {
+            uint8_t *row=rows+i*256u;
+            if(app_db_record_flags_sane(row) && row[0x30u]==0u && row[0x2fu]==1u && timestamp(row)<oldest) {
+                oldest=timestamp(row);victim=row;index=i;found=1u;
+            }
+        }
+        if(found) {
+            E(4u,1165u,"_AppDbUpdateNVM: Found oldest invalid but in-use record at index %d with timestamp %lu",index,oldest);
+            C(0x10800000u,"[ble.smpdb]_AppDbUpdateNVM: Found oldest invalid but in-use record at index %d with timestamp %lu",index,oldest);
+        }
+    }
+    if(!found) {
+        for(uint32_t i=0;i<10u;i++) {
+            uint8_t *row=rows+i*256u;
+            if(app_db_record_flags_sane(row) && row[0x30u]!=0u && row[0x2fu]!=0u && row[0xc3u]==role && timestamp(row)<oldest) {
+                oldest=timestamp(row);victim=row;index=i;
+            }
+        }
+        if(!victim) for(uint32_t i=0;i<10u;i++) {
+            uint8_t *row=rows+i*256u;
+            if(app_db_record_flags_sane(row) && row[0x30u]!=0u && row[0x2fu]!=0u && timestamp(row)<oldest) {
+                oldest=timestamp(row);victim=row;index=i;
+            }
+        }
+        if(!victim) for(uint32_t i=0;i<10u;i++) {
+            uint8_t *row=rows+i*256u;
+            if(app_db_record_flags_sane(row) && row[0x30u]==0u && row[0x2fu]==1u && timestamp(row)<oldest) {
+                oldest=timestamp(row);victim=row;index=i;
+            }
+        }
+    }
+    if(!victim) {
+        E0(1u,1265u,"_AppDbUpdateNVM: No suitable records found for replacement");
+        C0(0x04000000u,"[ble.smpdb]_AppDbUpdateNVM: No suitable records found for replacement");
+        return 0u;
+    }
+    E(2u,1227u,"_AppDbUpdateNVM: EVICT slot[%d] ts=%lu v=%d u=%d k=0x%02x role=%s",
+      index,timestamp(victim),victim[0x30u],victim[0x2fu],victim[0x2eu],victim[0xc3u]?"M":"S");
+    C(0x09800000u,"[ble.smpdb]_AppDbUpdateNVM: EVICT slot[%d] ts=%lu v=%d u=%d k=0x%02x role=%s",
+      index,timestamp(victim),victim[0x30u],victim[0x2fu],victim[0x2eu],victim[0xc3u]?"M":"S");
+    E(2u,1231u,"_AppDbUpdateNVM: EVICT old %02X:%02X:%02X:%02X:%02X:%02X t=%d",
+      victim[5],victim[4],victim[3],victim[2],victim[1],victim[0],victim[6]);
+    C(0x09c00000u,"[ble.smpdb]_AppDbUpdateNVM: EVICT old %02X:%02X:%02X:%02X:%02X:%02X t=%d",
+      victim[5],victim[4],victim[3],victim[2],victim[1],victim[0],victim[6]);
+    E(2u,1235u,"_AppDbUpdateNVM: EVICT new %02X:%02X:%02X:%02X:%02X:%02X t=%d v=%d k=0x%02x",
+      record[5],record[4],record[3],record[2],record[1],record[0],record[6],record[0x30u],record[0x2eu]);
+    C(0x0a400000u,"[ble.smpdb]_AppDbUpdateNVM: EVICT new %02X:%02X:%02X:%02X:%02X:%02X t=%d v=%d k=0x%02x",
+      record[5],record[4],record[3],record[2],record[1],record[0],record[6],record[0x30u],record[0x2eu]);
+    E(4u,1238u,"_AppDbUpdateNVM: Debug - oldestIndex=%d",index);
+    C(0x10400000u,"[ble.smpdb]_AppDbUpdateNVM: Debug - oldestIndex=%d",index);
+    E(4u,1240u,"_AppDbUpdateNVM: Debug - RAM buffer offset: %d words (%d bytes)",index<<6,index<<8);
+    C(0x10800000u,"[ble.smpdb]_AppDbUpdateNVM: Debug - RAM buffer offset: %d words (%d bytes)",index<<6,index<<8);
+    E(4u,1241u,"_AppDbUpdateNVM: Debug - Flash address offset: %d words",index<<6);
+    C(0x10400000u,"[ble.smpdb]_AppDbUpdateNVM: Debug - Flash address offset: %d words",index<<6);
+    WRITE_LRU(record,(uint8_t)index);
+    audio_ble_privacy_cache_maintenance(0,1u);
+    victim=rows+index*256u;
+    if(audio_ble_privacy_compare_address(victim,record)==0u) {
+        E(1u,1253u,"_AppDbUpdateNVM: LRU replacement failed - verification mismatch at index %d",index);
+        C(0x04400000u,"[ble.smpdb]_AppDbUpdateNVM: LRU replacement failed - verification mismatch at index %d",index);
+        E(1u,1256u,"_AppDbUpdateNVM: Expected device: %02X:%02X:%02X:%02X:%02X:%02X",record[5],record[4],record[3],record[2],record[1],record[0]);
+        C(0x05800000u,"[ble.smpdb]_AppDbUpdateNVM: Expected device: %02X:%02X:%02X:%02X:%02X:%02X",record[5],record[4],record[3],record[2],record[1],record[0]);
+        E(1u,1259u,"_AppDbUpdateNVM: Found device: %02X:%02X:%02X:%02X:%02X:%02X",victim[5],victim[4],victim[3],victim[2],victim[1],victim[0]);
+        C(0x05800000u,"[ble.smpdb]_AppDbUpdateNVM: Found device: %02X:%02X:%02X:%02X:%02X:%02X",victim[5],victim[4],victim[3],victim[2],victim[1],victim[0]);
+        return 0u;
+    }
+    E(4u,1251u,"_AppDbUpdateNVM: LRU replacement successful for device %02X:%02X:%02X:%02X:%02X:%02X at index %d",victim[5],victim[4],victim[3],victim[2],victim[1],victim[0],index);
+    C(0x11c00000u,"[ble.smpdb]_AppDbUpdateNVM: LRU replacement successful for device %02X:%02X:%02X:%02X:%02X:%02X at index %d",victim[5],victim[4],victim[3],victim[2],victim[1],victim[0],index);
+    return written;
+}
+#else
 uint32_t audio_ble_privacy_rewrite_record(uint8_t *record) {
     uint8_t *const rows=audio_ble_privacy_nvm_records;
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -148,6 +312,7 @@ uint32_t audio_ble_privacy_rewrite_record(uint8_t *record) {
     }
     return WRITTEN;
 }
+#endif
 /* Single implementation of stock _AppDbUpdateNVM 0x479b74. */
 __typeof__(audio_ble_privacy_rewrite_record) audio_ble_master_close_child_479b74
     __attribute__((alias("audio_ble_privacy_rewrite_record")));

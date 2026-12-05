@@ -3122,6 +3122,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Untestable: health highlight sync (phone highlight packets, BLE-down startup clear).
 - Next: _AppDbUpdateNVM cluster (922 0x48160c plus the new helper span 0x480d00..0x480eb8 and _updateOneRecordToNVM 0x480eb8).
 
+## 06:59 CST _AppDbUpdateNVM (bar ha)
+- display_ble_privacy_rewrite.c: 2.2.9.22 body for _AppDbUpdateNVM (922 0x48160c) under `#if`, older bodies untouched. Slot classification moves to the new helper span 0x480d00..0x480eb8, ported as app_db_record_fields_sane (0x480d00), _flags_sane (0x480d58), _uniform (0x480d7a), _bonded_in_use (0x480db6), _keys_blank (0x480dd6), _slot_free (0x480e48). "use free slot[%d]" replaces "Found empty slot"; the LRU scan skips rows with bad flag bytes and no longer dumps each row; EVICT slot/old/new (L2 1227/1231/1235) replace "Replacing record"/"Old device"; lines 1037..1265.
+- The helpers are exported for the remaining callers (0x4803e0, 0x4804fa, 0x480c18, 0x483f54), which are not ported yet; _updateOneRecordToNVM (0x480eb8) changes also still todo.
+- Built ELF: all 20 line immediates present; slot_free called from the unrolled loops.
+- Bar ha: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
