@@ -24,6 +24,10 @@ extern void ring_persist_flush_request(void);      /* 2.2.7.14 0x475070 */
 extern uint8_t DmConnRole(uint8_t connId);         /* 2.2.7.14 0x4b9884 */
 extern void fw_event_loop_push_delayed(void (*fn)(uint32_t), uint32_t param, uint32_t delay); /* 2.2.7.14 0x47773e */
 extern void fw_event_loop_remove_delayed(void (*fn)(uint32_t));                               /* 2.2.7.14 0x47788e */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t compressed_log_output_urgent_43d090(uint32_t mask, const char *format, const char *copy, ...); /* 0x43d090 */
+extern uint8_t compress_log_flush_wait_43d2de(uint32_t seq, uint32_t timeout_ms);                             /* 0x43d2de */
+#endif
 
 static inline void irq_restore(uint32_t primask)
 {
@@ -204,7 +208,16 @@ void ble_diag_emit_link(uint32_t id, uint8_t link, uint8_t kind, uint8_t flags,
                         uint32_t w3, uint32_t w5, uint32_t w6, uint32_t w7)
 {
     const ble_diag_link_t *l = &ble_diag_link[link & 3u];
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4cbacc: both counters are read under the IRQ lock. */
+    uint32_t primask = g2_irq_save_47dce4();
+    uint32_t open_count = l->open_count;
+    uint32_t conn_count = l->conn_count;
+    irq_restore(primask);
+    ble_diag_emit(id, link, kind, flags, open_count, conn_count, w3, w5, w6, w7);
+#else
     ble_diag_emit(id, link, kind, flags, l->open_count, l->conn_count, w3, w5, w6, w7);
+#endif
 }
 
 /* 0x4b9a40 */
@@ -212,6 +225,114 @@ uint8_t ble_diag_link_state(uint8_t link)
 {
     return ble_diag_link[link & 3u].state;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 BT recovery urgent-log rate limit, RAM 0x200762b4: at most 2 urgent logs in flight or
+ * within 30 s; dropped ones are counted and reported as drop=%d by the next one that goes out. */
+typedef struct {
+    uint32_t ts[2];   /* +0 ticks of the last completed logs */
+    uint8_t n;        /* +8 */
+    uint8_t inflight; /* +9 */
+    uint16_t dropped; /* +10 */
+} ble_diag_recov_rl_t;
+ble_diag_recov_rl_t ble_diag_recov_rl;   /* RAM 0x200762b4 */
+uint32_t ble_diag_recov_seq;             /* RAM 0x20076e10: newest urgent-log flush seq */
+
+/* 0x4cbb3e: returns the drop count to report (and clears it), or -1 when rate limited. */
+int32_t ble_diag_recov_rl_begin(void)
+{
+    uint32_t primask = g2_irq_save_47dce4();
+    uint32_t now = ble_diag_now();
+    uint32_t recent = 0u;
+    ble_diag_recov_rl_t *rl = &ble_diag_recov_rl;
+    for (uint8_t i = 0u; i < rl->n; i++)
+        if (now - rl->ts[i] < 30000u)
+            recent++;
+    int32_t r;
+    if ((uint32_t)rl->inflight + (uint8_t)recent < 2u) {
+        rl->inflight = (uint8_t)(rl->inflight + 1u);
+        r = rl->dropped;
+        rl->dropped = 0u;
+    } else {
+        ble_diag_inc16(&rl->dropped);
+        r = -1;
+    }
+    irq_restore(primask);
+    return r;
+}
+
+/* 0x4cbbaa: the urgent log went out. */
+void ble_diag_recov_rl_done(void)
+{
+    uint32_t primask = g2_irq_save_47dce4();
+    uint32_t now = ble_diag_now();
+    ble_diag_recov_rl_t *rl = &ble_diag_recov_rl;
+    if (rl->inflight != 0u)
+        rl->inflight = (uint8_t)(rl->inflight - 1u);
+    if (rl->n < 2u) {
+        rl->ts[rl->n] = now;
+        rl->n = (uint8_t)(rl->n + 1u);
+    } else {
+        rl->ts[0] = rl->ts[1];
+        rl->ts[1] = now;
+    }
+    irq_restore(primask);
+}
+
+/* 0x4cbbe8: the urgent log was not queued; give the drops back (plus this one). */
+void ble_diag_recov_rl_abort(uint16_t drop)
+{
+    uint32_t primask = g2_irq_save_47dce4();
+    ble_diag_recov_rl_t *rl = &ble_diag_recov_rl;
+    if (rl->inflight != 0u)
+        rl->inflight = (uint8_t)(rl->inflight - 1u);
+    uint32_t v = (uint32_t)drop + rl->dropped + 1u;
+    if (v >= 0x10000u)
+        v = 0xffffu;
+    rl->dropped = (uint16_t)v;
+    irq_restore(primask);
+}
+
+/* 0x4cbc1c */
+void ble_diag_recov_seq_note(uint32_t seq)
+{
+    if (seq == 0u)
+        return;
+    uint32_t primask = g2_irq_save_47dce4();
+    if (ble_diag_recov_seq < seq)
+        ble_diag_recov_seq = seq;
+    irq_restore(primask);
+}
+
+/* 0x4cbc3a: wait (up to timeout_ms) until the newest urgent recovery log is synced; 1 when it is. */
+uint8_t ble_diag_recov_wait(uint32_t timeout_ms)
+{
+    uint32_t start = ble_diag_now();
+    for (;;) {
+        uint32_t seq = ble_diag_recov_seq;
+        if (seq == 0u)
+            return 0u;
+        uint32_t elapsed = ble_diag_now() - start;
+        if (elapsed >= timeout_ms)
+            return 0u;
+        if (compress_log_flush_wait_43d2de(seq, timeout_ms - elapsed) == 0u)
+            return 0u;
+        if (ble_diag_recov_seq == seq)
+            return 1u;
+    }
+}
+
+/* Shared tail of the 922 recovery loggers: account for the urgent log result. */
+static void ble_diag_recov_log_result(uint32_t seq, int32_t drop)
+{
+    if (seq != 0u) {
+        ble_diag_recov_rl_done();
+        ble_diag_recov_seq_note(seq);
+    } else {
+        ble_diag_recov_rl_abort((uint16_t)drop);
+    }
+}
+#endif
 
 /* 0x4b9a52: open (or join) an HCI recovery session; returns its id. */
 uint32_t ble_diag_session_begin(uint8_t kind, uint32_t unused)
@@ -274,6 +395,22 @@ void ble_diag_hci_cmd_timeout(uint16_t opcode)
     ble_diag_emit_link(0x10205u, 0u, 6u, mark, 0u, opcode, id, 0u);
     ble_diag_session_report(1u, 0u);
     ring_persist_flush_request();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4cbda8.. */
+    int32_t drop = ble_diag_recov_rl_begin();
+    if (drop < 0)
+        return;
+    uint32_t seq;
+    if (mark == 0u)
+        seq = compressed_log_output_urgent_43d090(0x04c00000u,
+            "[bt.recov][RECOV] begin src=cmd_timeout opcode=%x id=%u drop=%d",
+            "[bt.recov][RECOV] begin src=cmd_timeout opcode=%x id=%u drop=%d", (uint32_t)opcode, id, drop);
+    else
+        seq = compressed_log_output_urgent_43d090(0x04c00000u,
+            "[bt.recov][RECOV] secondary src=cmd_timeout opcode=%x id=%u drop=%d",
+            "[bt.recov][RECOV] secondary src=cmd_timeout opcode=%x id=%u drop=%d", (uint32_t)opcode, id, drop);
+    ble_diag_recov_log_result(seq, drop);
+#endif
 }
 
 /* 0x4b9b82: HCI transport recovery started (HciDrvHandler / hci_drv_error_recover). */
@@ -281,6 +418,41 @@ void ble_diag_hci_recover(uint32_t arg)
 {
     (void)ble_diag_session_begin(3u, arg);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 922 0x4cbe16: HCI driver error (error_check) with the transfer direction and packet length. */
+void ble_diag_hci_spi_err(uint32_t status, uint8_t dir, uint32_t pkt_len)
+{
+    uint8_t mark = ble_diag_session_mark();
+    uint32_t primask = g2_irq_save_47dce4();
+    ble_diag_inc16(&HCI16(4));
+    uint32_t id = ble_diag_session.active != 0u ? ble_diag_session.id : 0u;
+    uint8_t kind = ble_diag_session.active != 0u ? 6u : 0u;
+    irq_restore(primask);
+    ble_diag_emit_link(0x10206u, 0u, kind, mark, status, dir, pkt_len, id);
+    ring_persist_flush_request();
+    int32_t drop = ble_diag_recov_rl_begin();
+    if (drop < 0)
+        return;
+    uint32_t seq;
+    if (id == 0u)
+        seq = compressed_log_output_urgent_43d090(0x05000000u,
+            "[bt.recov][HCIDRV] spi err (no recovery) status=%x dir=%u pkt_len=%u drop=%d",
+            "[bt.recov][HCIDRV] spi err (no recovery) status=%x dir=%u pkt_len=%u drop=%d",
+            status, (uint32_t)dir, pkt_len, drop);
+    else if (mark == 0u)
+        seq = compressed_log_output_urgent_43d090(0x05400000u,
+            "[bt.recov][RECOV] begin src=spi_err status=%x dir=%u pkt_len=%u id=%u drop=%d",
+            "[bt.recov][RECOV] begin src=spi_err status=%x dir=%u pkt_len=%u id=%u drop=%d",
+            status, (uint32_t)dir, pkt_len, id, drop);
+    else
+        seq = compressed_log_output_urgent_43d090(0x05400000u,
+            "[bt.recov][RECOV] secondary src=spi_err status=%x dir=%u pkt_len=%u id=%u drop=%d",
+            "[bt.recov][RECOV] secondary src=spi_err status=%x dir=%u pkt_len=%u id=%u drop=%d",
+            status, (uint32_t)dir, pkt_len, id, drop);
+    ble_diag_recov_log_result(seq, drop);
+}
+#endif
 
 /* 0x4b9b8e: HCI driver error (error_check). */
 void ble_diag_hci_error(uint32_t err)
@@ -306,6 +478,22 @@ void ble_diag_reset_begin(uint8_t reason)
     ble_diag_emit_link(0x10308u, 0u, 6u, mark, reason, id, 0u, 0u);
     ble_diag_session_report(2u, reason);
     ring_persist_flush_request();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4cbf5e.. */
+    int32_t drop = ble_diag_recov_rl_begin();
+    if (drop < 0)
+        return;
+    uint32_t seq;
+    if (mark == 0u)
+        seq = compressed_log_output_urgent_43d090(0x04c00000u,
+            "[bt.recov][RECOV] begin src=hw_err code=%x id=%u drop=%d",
+            "[bt.recov][RECOV] begin src=hw_err code=%x id=%u drop=%d", (uint32_t)reason, id, drop);
+    else
+        seq = compressed_log_output_urgent_43d090(0x04c00000u,
+            "[bt.recov][RECOV] secondary src=hw_err code=%x id=%u drop=%d",
+            "[bt.recov][RECOV] secondary src=hw_err code=%x id=%u drop=%d", (uint32_t)reason, id, drop);
+    ble_diag_recov_log_result(seq, drop);
+#endif
 }
 
 /* 0x4b9c52 (_bleCommProcMsg) */
@@ -314,6 +502,15 @@ void ble_diag_reset_report(void)
     (void)ble_diag_session_begin(2u, 0u);
     ble_diag_session_report(2u, 0u);
     ring_persist_flush_request();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4cbfd6.. */
+    int32_t drop = ble_diag_recov_rl_begin();
+    if (drop < 0)
+        return;
+    uint32_t seq = compressed_log_output_urgent_43d090(0x08400000u,
+        "[bt.recov][RECOV] begin src=manual drop=%d", "[bt.recov][RECOV] begin src=manual drop=%d", drop);
+    ble_diag_recov_log_result(seq, drop);
+#endif
 }
 
 /* 0x4b9c6a: session over (_bleCommProcMsg). */
@@ -328,6 +525,16 @@ void ble_diag_session_end(void)
     irq_restore(primask);
     if (reported != 0u) {
         ble_diag_emit_link(0x10306u, 0u, 6u, 0u, 0u, 0u, id, dt);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 922 0x4cc06a: urgent "done" log before the flush request. */
+        int32_t drop = ble_diag_recov_rl_begin();
+        if (drop >= 0) {
+            uint32_t seq = compressed_log_output_urgent_43d090(0x0cc00000u,
+                "[bt.recov][RECOV] done id=%u elapsed=%u ms drop=%d",
+                "[bt.recov][RECOV] done id=%u elapsed=%u ms drop=%d", id, dt, drop);
+            ble_diag_recov_log_result(seq, drop);
+        }
+#endif
         ring_persist_flush_request();
     }
 }
@@ -337,6 +544,22 @@ void ble_diag_radio_boot(uint8_t stage, uint32_t status)
 {
     ble_diag_emit_link(0x10405u, 0u, 0u, 0u, status, stage, 0u, 0u);
     ring_persist_flush_request();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4cc0d2.. */
+    int32_t drop = ble_diag_recov_rl_begin();
+    if (drop < 0)
+        return;
+    uint32_t seq;
+    if (ble_diag_session.active != 0u)
+        seq = compressed_log_output_urgent_43d090(0x04c00000u,
+            "[bt.recov][RECOV] secondary src=radio_boot stage=%u status=%x drop=%d",
+            "[bt.recov][RECOV] secondary src=radio_boot stage=%u status=%x drop=%d", (uint32_t)stage, status, drop);
+    else
+        seq = compressed_log_output_urgent_43d090(0x04c00000u,
+            "[bt.recov][RECOV] begin src=radio_boot stage=%u status=%x drop=%d",
+            "[bt.recov][RECOV] begin src=radio_boot stage=%u status=%x drop=%d", (uint32_t)stage, status, drop);
+    ble_diag_recov_log_result(seq, drop);
+#endif
 }
 
 /* 0x4b9cf2: EM9305 image update result (em9305_update_image). */

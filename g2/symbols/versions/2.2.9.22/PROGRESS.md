@@ -1551,7 +1551,7 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   Also note functions.tsv 922 start 0x5173da is mid-function (real start is before 0x517320; Inferred row, not edited).
 - Bar (label cx): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
 
-### 18:37 — R4b closed; D1 scoping started
+### 18:33 — R4b closed; D1 scoping started
 - R4b status: every _masterProcMsg case ported except 0xc7 (peer-id stage) and 0xc8/0xc9 (Ring Touch stage); kick-post
   callers wired except process_gesture_data (gesture processor 922 rewrite, own stage). Getter 0x20077301 reader is
   in C (display_ble_slave_proc_msg.c); its writers belong to the switch/handoff stage. No half-wired R4b feature left.
@@ -1562,3 +1562,24 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   0x4c831e/0x4c842e/0x4c846e called from WRITE_RSP / master_gatt_value_rsp. Plan: map each 922 entry to the 7.14
   function (ndiff by literal pairs), port in file-group commits, then wire W1 stall tick, WRITE_RSP diag, adv watchdog
   0x474180 -> 0x4c9658, EM9305 DFU retry / BOD replay.
+
+### 18:43 — D1a: 922 ble_diag BT recovery group + HCI driver callers (build cy)
+- Unit map (v22922/d1/d1map.py, out d1/map2.out): 8.4 unit 0x4b995c..0x4bb24a (7.14 addr + 0x24) vs 922
+  0x4cba08..0x4cd784. 1.00 matches need no change; the changed/new 922 entries are listed per group below.
+  functions.tsv rows bleDelayedStartCback/GPIO0_607F_IRQHandler/APP_BleAddressGet/appBleStart point at ble_diag
+  functions in 922 (0x4cbc7e session_begin, 0x4cbfc0 manual recov, 0x4cc64a conn_params_get, 0x4ccb48); Strong rows,
+  not edited — flagged for review.
+- ble_diag_stats.c (922 gated): emit_link reads open/conn counts under the IRQ lock (0x4cbacc); new urgent-log rate
+  limit RAM 0x200762b4 {ts[2], n, inflight, dropped} rl_begin 0x4cbb3e (2 per 30 s or in flight, else dropped++ and
+  -1) / rl_done 0x4cbbaa / rl_abort 0x4cbbe8 (dropped += drop+1, sat); seq note 0x4cbc1c (RAM 0x20076e10, max);
+  recov_wait 0x4cbc3a (compress_log_flush_wait_43d2de until the newest seq syncs). Urgent logs
+  (compressed_log_output_urgent_43d090) added to cmd_timeout 0x4cbd56, hw_err/reset_begin 0x4cbf08, manual/
+  reset_report 0x4cbfc0, session_end 0x4cc00c (before the flush request), radio_boot 0x4cc0aa; new spi err
+  0x4cbe16 = ble_diag_hci_spi_err(status, dir, pkt_len) (record words dir/pkt_len; "no recovery" when no session).
+- HCI driver: error_check 0x4c63f2 takes (code, dir, pkt_len) in 922; hciDrvWrite (1,0) x2; HciDrvHandler
+  rx overflow (0, radio_active), fatal path adds error_check(c,0,0) + recov_wait(200) before restart, write-fail
+  threshold 10001 -> 33 and after the loop reports the last failed write (result or 0x9000006, dir 1, pkt len);
+  hci_drv_error_recover and hciCmdTimeout add recov_wait(200). Old versions untouched (#else).
+- Open in this group: _bleCommProcMsg callers of reset_begin (0x4c9196), manual (0x4c8ba0), session_end
+  (0x4c86c8) and recov_wait (0x4c8ba6/0x4c919c) — with the ble.comm unit.
+- Bar (cy): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

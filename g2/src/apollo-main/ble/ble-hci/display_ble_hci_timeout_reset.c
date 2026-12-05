@@ -18,6 +18,9 @@ void audio_ble_hci_command_timeout(void *event) {
     extern uint8_t audio_ble_hci_cmd_state_20073a90[];
     ble_diag_hci_cmd_timeout(*(volatile uint16_t *)(void *)(audio_ble_hci_cmd_state_20073a90 + 0x18u));
 #endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    (void)ble_diag_recov_wait(200u); /* 922 hciCmdTimeout 0x540e5a */
+#endif
     audio_ble_hci_driver_radio_shutdown();
     audio_ble_hci_driver_radio_boot(0u);
     audio_ble_dm_device_reset();

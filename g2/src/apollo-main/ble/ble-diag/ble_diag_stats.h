@@ -3,6 +3,7 @@
 #ifndef G2_BLE_DIAG_STATS_H
 #define G2_BLE_DIAG_STATS_H
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 
 uint32_t ble_diag_now(void);
@@ -24,6 +25,15 @@ void ble_diag_reset_begin(uint8_t reason);
 void ble_diag_reset_report(void);
 void ble_diag_session_end(void);
 void ble_diag_radio_boot(uint8_t stage, uint32_t status);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 BT recovery urgent-log helpers (0x4cbb3e..0x4cbc3a) and the error_check diag with dir/pkt_len. */
+int32_t ble_diag_recov_rl_begin(void);
+void ble_diag_recov_rl_done(void);
+void ble_diag_recov_rl_abort(uint16_t drop);
+void ble_diag_recov_seq_note(uint32_t seq);
+uint8_t ble_diag_recov_wait(uint32_t timeout_ms);
+void ble_diag_hci_spi_err(uint32_t status, uint8_t dir, uint32_t pkt_len);
+#endif
 void ble_diag_em9305_update(uint32_t status, uint8_t step, uint32_t detail, uint8_t extra);
 void ble_diag_link_state_set(uint8_t link, uint8_t state);
 void ble_diag_connect_start(uint8_t link, uint8_t kind);

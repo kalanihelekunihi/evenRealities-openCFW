@@ -36,6 +36,21 @@ uint32_t audio_ble_wsf_set_event_body(uint32_t handler,uint32_t mask,
 }
 uint32_t audio_ble_wsf_set_event(uint32_t handler,uint32_t mask) __attribute__((alias("audio_ble_wsf_set_event_body")));
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 error_check 0x4c63f2 takes the transfer direction and packet length for the diag record. */
+void audio_ble_hci_error_check_body(uint32_t code, uint8_t dir, uint32_t pkt_len) {
+    if(code!=0u) {
+        audio_ble_hci_error_value_20074648=code;
+        ble_diag_hci_spi_err(code, dir, pkt_len); /* 0x4c6400 */
+        uint32_t callback=audio_ble_hci_error_callback_20074644;
+        if(callback!=0u)((void (*)(uint32_t))(uintptr_t)callback)(code);
+    }
+}
+uint32_t audio_ble_hci_error_check_4b47ae(uint32_t code, uint8_t dir, uint32_t pkt_len) {
+    audio_ble_hci_error_check_body(code, dir, pkt_len);
+    return 0u;
+}
+#else
 void audio_ble_hci_error_check_body(uint32_t code) {
     if(code!=0u) {
         audio_ble_hci_error_value_20074648=code;
@@ -51,3 +66,4 @@ uint32_t audio_ble_hci_error_check_4b47ae(uint32_t code) {
     audio_ble_hci_error_check_body(code);
     return 0u;
 }
+#endif

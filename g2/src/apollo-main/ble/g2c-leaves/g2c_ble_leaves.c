@@ -56,7 +56,11 @@ void app_disc_register_532e7c(app_disc_cback_t cback)
 }
 
 /* Stock 0x004b4dc4: radio reset used by the AT CLI. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t audio_ble_hci_error_check_4b47ae(uint32_t code, uint8_t dir, uint32_t pkt_len);
+#else
 extern uint32_t audio_ble_hci_error_check_4b47ae(uint32_t code);
+#endif
 extern void audio_ble_hci_driver_radio_shutdown(void);   /* 0x4b49ce */
 extern void audio_ble_hci_driver_radio_boot(uint8_t);    /* 0x4b48a6 */
 extern void audio_ble_hci_driver_empty_queue_4b4d18(void);
@@ -67,9 +71,15 @@ void ble_hci_radio_reset_4b4dc4(void)
     /* 2.2.7.14 hci_drv_error_recover 0x4b7274 */
     ble_diag_hci_recover(1u);
 #endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    (void)audio_ble_hci_error_check_4b47ae(1u, 0u, 0u);
+    ble_diag_session_report(3u, 1u);
+    (void)ble_diag_recov_wait(200u); /* 922 hci_drv_error_recover 0x4c6cb0 */
+#else
     (void)audio_ble_hci_error_check_4b47ae(1u);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     ble_diag_session_report(3u, 1u);
+#endif
 #endif
     audio_ble_hci_driver_radio_shutdown();
     audio_ble_hci_driver_radio_boot(0u);

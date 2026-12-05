@@ -6,8 +6,16 @@
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 #include "../ble-diag/ble_diag_stats.h"
 /* 2.2.7.14 HciDrvHandler 0x4b6f3e brackets the fatal error_check with diagnostics. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 (0x4c6a58/0x4c6af2): error_check gets dir/pkt_len 0, then waits up to 200 ms for the
+ * urgent recovery log to sync before the radio restart. */
+#define HCI_DRV_FATAL(code) do { uint32_t c_ = (code); ble_diag_hci_recover(c_); \
+    audio_ble_hci_error_check_4b47ae(c_, 0u, 0u); ble_diag_session_report(3u, (uint8_t)c_); \
+    (void)ble_diag_recov_wait(200u); } while (0)
+#else
 #define HCI_DRV_FATAL(code) do { uint32_t c_ = (code); ble_diag_hci_recover(c_); \
     audio_ble_hci_error_check_4b47ae(c_); ble_diag_session_report(3u, (uint8_t)c_); } while (0)
+#endif
 #else
 #define HCI_DRV_FATAL(code) audio_ble_hci_error_check_4b47ae(code)
 #endif
@@ -39,7 +47,11 @@ extern void audio_ble_wsf_set_event(uint32_t,uint32_t);
 extern int32_t audio_ble_radio_exchange_receive_52e1ea(void *,void *,uint32_t *);
 extern int32_t audio_ble_radio_exchange_begin_52e0d2(void *,const void *,uint32_t);
 extern uint32_t audio_ble_hci_ring_consume_5300e2(void *,void *,uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void audio_ble_hci_error_check_4b47ae(uint32_t, uint8_t, uint32_t); /* 0x4c63f2 */
+#else
 extern void audio_ble_hci_error_check_4b47ae(uint32_t);
+#endif
 extern void audio_ble_hci_boot_delay_491102(uint32_t);
 extern void audio_ble_hci_driver_radio_shutdown(void);
 extern void audio_ble_hci_driver_radio_boot(uint8_t);
@@ -65,6 +77,9 @@ uint32_t audio_ble_handler_4b4ab2(uint32_t ignored,const void *message,
         return high;
     }
     uint32_t iterations=0u,received_blocks=0u,write_failures=0u,next=0u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t fail_total=0u,last_fail=0u,last_fail_len=0u; /* 922 r5, [sp+4], r7 */
+#endif
     uint32_t total=W(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_active)),done=W(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_pending));
     if(done<total) {
         uint32_t got=audio_ble_hci_serial_rx_incoming_530186(
@@ -90,7 +105,12 @@ uint32_t audio_ble_handler_4b4ab2(uint32_t ignored,const void *message,
                 (void *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_200704e8+0x4u),
                 (uint32_t *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_active));
             if(W(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_active))>0x100u)
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+                audio_ble_hci_error_check_4b47ae(0x09000002u, 0u,
+                    W(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_active))); /* 0x4c69dc */
+#else
                 audio_ble_hci_error_check_4b47ae(0x09000002u);
+#endif
             if(result==0) {
                 uint32_t tries=0u;
                 while(tries<2000u && (W(0x40010410u)&0x00200000u)!=0u &&
@@ -132,13 +152,24 @@ uint32_t audio_ble_handler_4b4ab2(uint32_t ignored,const void *message,
                 write_failures=0u;iterations=0u;
             } else {
                 write_failures++;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+                last_fail=(uint32_t)result;
+                last_fail_len=get32((volatile uint8_t *)(uintptr_t)pointer);
+                fail_total++;
+                if(write_failures>=33u) { /* 922 0x4c6abc */
+#else
                 if(write_failures>=0x2711u) {
+#endif
                     audio_ble_wsf_set_event(B(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_driver_handler_id)),1u);
                     break;
                 }
             }
         }
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if(fail_total!=0u) /* 922 0x4c6ad2: report the last failed write */
+        audio_ble_hci_error_check_4b47ae(last_fail!=0u ? last_fail : 0x09000006u, 1u, last_fail_len);
+#endif
     if(next==1000u) {
         HCI_DRV_FATAL(0x09000006u);
         restart();
