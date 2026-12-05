@@ -2516,6 +2516,33 @@ if from 7.14), comment cites this entry.
 objects predate the fix); 6.10 unchanged. New baseline v22922/ident-base240.out (= ident-fa.out); compare against it
 from now on. Sim fa: DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin.
 
+### i18n I2: 922 key table + nine locale packs, one piece (01:26 CST; bar fb: ident 240 DIFF = base240, DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin)
+- Generator build/ws-app-20261122/v22922/i18ngen.py IMAGE OUT.c [--body]: finds __iar_data_init3 by its code pattern,
+  unpacks the lz77 .data init regions (routine = the 922 0x43a11e bytes), finds the locale records (36 B {name, data,
+  reserved[6], plural}) from "en-GB", reads each pack's pointer table and the key table after the last pack, and emits
+  display_locale_data_20001588.c format (text arrays sectioned by ROM address, NULL entries as 0). Outputs in v22922/i18n/.
+- Validation: on the 2.2.6.10 image (vdiff/2.2.7.14/old.app.bin) the output is byte-identical to the committed
+  display_locale_data_20001588.c (cmp), and its key list equals the 157 keys of g2_stock_ram_20002928 in order.
+  The 8.4 packs could NOT be the check target: the committed packs are the 6.10 ones, and 8.4 differs (below).
+- 922 (vdiff/2.2.9.22/new.app.bin): records ROM 0x77d69c, NINE languages (en-GB de es fr it ja ko zh-CN zh-HK), packs
+  from RAM 0x2000169c, 174 entries each, 1347 texts; keys at 0x20002f14 (sorted, = the 174 seen by lookup 0x462a7c).
+  Plural rules 922 vs 6.10: en/de identical bytes, es/fr/it differ only in bl/branch targets, ja/ko/zh return 5.
+- C (all 922-gated, older builds unchanged; ident 240 = base):
+  app/locale-data/display_locale_data_20001588.c: old block under #if !922, generated 922 block under #else (incl.
+  audio_uart_locale_data_ko). system/context-registry/display_context_registry.c: arrays G2_FW_SINCE(174, 157),
+  locales[9] with ko (invariant_plural) after ja, display_context[10]. system/stock-ram/stock_ram_cells.c: 922 key
+  union 0xae words (0x2b8 B), same symbol. app/page-locale/page_locale_lookup_460050.c: count G2_FW_SINCE(0xae, 0x9d).
+- Tool fix tools/build/sources.py elf_symbols: the composed object now has >= 0xff00 sections, so e_shnum = 0 (ELF
+  extended numbering) and the parser saw no symbols ("0 unresolved"). It now reads the count from section 0's sh_size;
+  the report is back to the real 19 (same list as nm -u: linker-script symbols + 3 weak IAR putchar hooks).
+- FOR KALANI (older versions, not changed): the committed packs and the 157-key table are the 2.2.6.10 ones and are
+  used for every build. Stock 2.2.7.14 has the same 157 keys/8 languages but one string differs (it pack, index ~108:
+  "Abilita l'accesso completo alla posizione\nper utilizzare questa funzione." has a line break). Stock 2.2.8.4 has 165
+  keys (lookup 0x460428 count 0xa5, table 0x20002cbc) and NINE languages (ko added). So our 7.14 build shows one
+  Italian string unwrapped and our 8.4 build lacks 8 keys and Korean. The generator can emit both
+  (v22922/i18n/packs714.c, packs84.c); fixing them would be an intended correction (new ident DIFFs for those objects).
+- Untestable in the sim: the strings themselves (no text readback); every pack is a direct dump of the stock image.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

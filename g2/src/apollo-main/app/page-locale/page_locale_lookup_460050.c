@@ -1,5 +1,6 @@
 /* Native locale search 0x460050..0x46008f; table contents remain a RAM gate. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -22,5 +23,5 @@ uint32_t audio_uart_page_460050(const char *key,const char *const *table,
 uint32_t audio_uart_page_460084(const char *key)
 {
     return audio_uart_page_460050(key,(const char *const *)(uintptr_t)((uint32_t)(uintptr_t)g2ref_g2_stock_ram_20002928),
-                                  0x9du);
+                                  G2_FW_SINCE(2, 2, 9, 22, 0xaeu, 0x9du)); /* 2.2.9.22 0x462a7c: 0xae keys */
 }

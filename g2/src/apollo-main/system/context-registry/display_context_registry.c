@@ -13,14 +13,19 @@ typedef struct {
 _Static_assert(sizeof(display_locale_record)==36u,"Apollo locale record size");
 _Static_assert(offsetof(display_locale_record,plural_rule)==32u,"Apollo plural callback offset");
 
-extern const char *audio_uart_locale_data_en[157]; /* RAM 0x20001588 */
-extern const char *audio_uart_locale_data_de[157]; /* RAM 0x200017fc */
-extern const char *audio_uart_locale_data_es[157]; /* RAM 0x20001a70 */
-extern const char *audio_uart_locale_data_fr[157]; /* RAM 0x20001ce4 */
-extern const char *audio_uart_locale_data_it[157]; /* RAM 0x20001f58 */
-extern const char *audio_uart_locale_data_ja[157]; /* RAM 0x200021cc */
-extern const char *audio_uart_locale_data_zh_cn[157]; /* RAM 0x20002440 */
-extern const char *audio_uart_locale_data_zh_hk[157]; /* RAM 0x200026b4 */
+#include "../../include/g2_fw_version.h"
+#define G2_LOCALE_KEYS G2_FW_SINCE(2, 2, 9, 22, 174, 157)
+extern const char *audio_uart_locale_data_en[G2_LOCALE_KEYS]; /* RAM 0x20001588 */
+extern const char *audio_uart_locale_data_de[G2_LOCALE_KEYS]; /* RAM 0x200017fc */
+extern const char *audio_uart_locale_data_es[G2_LOCALE_KEYS]; /* RAM 0x20001a70 */
+extern const char *audio_uart_locale_data_fr[G2_LOCALE_KEYS]; /* RAM 0x20001ce4 */
+extern const char *audio_uart_locale_data_it[G2_LOCALE_KEYS]; /* RAM 0x20001f58 */
+extern const char *audio_uart_locale_data_ja[G2_LOCALE_KEYS]; /* RAM 0x200021cc */
+extern const char *audio_uart_locale_data_zh_cn[G2_LOCALE_KEYS]; /* RAM 0x20002440 */
+extern const char *audio_uart_locale_data_zh_hk[G2_LOCALE_KEYS]; /* RAM 0x200026b4 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern const char *audio_uart_locale_data_ko[G2_LOCALE_KEYS]; /* 2.2.9.22 RAM 0x200026ec */
+#endif
 
 static uint32_t magnitude(int32_t value)
 {
@@ -54,18 +59,30 @@ static uint32_t invariant_plural(int32_t value)
     return 5u;
 }
 
-static const display_locale_record locales[8]={
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#define G2_LOCALE_COUNT 9 /* 2.2.9.22 records ROM 0x77d69c: ko after ja, plural 0x4629ea = 5 */
+#else
+#define G2_LOCALE_COUNT 8
+#endif
+static const display_locale_record locales[G2_LOCALE_COUNT]={
     {"en-GB",audio_uart_locale_data_en,{0},singular_one},
     {"de",audio_uart_locale_data_de,{0},singular_one},
     {"es",audio_uart_locale_data_es,{0},spanish_plural},
     {"fr",audio_uart_locale_data_fr,{0},french_plural},
     {"it",audio_uart_locale_data_it,{0},italian_plural},
     {"ja",audio_uart_locale_data_ja,{0},invariant_plural},
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    {"ko",audio_uart_locale_data_ko,{0},invariant_plural},
+#endif
     {"zh-CN",audio_uart_locale_data_zh_cn,{0},invariant_plural},
     {"zh-HK",audio_uart_locale_data_zh_hk,{0},invariant_plural},
 };
 
-const void *const audio_uart_display_context[9]={
+const void *const audio_uart_display_context[G2_LOCALE_COUNT + 1]={
     &locales[0],&locales[1],&locales[2],&locales[3],
-    &locales[4],&locales[5],&locales[6],&locales[7],0
+    &locales[4],&locales[5],&locales[6],&locales[7],
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    &locales[8],
+#endif
+    0
 };

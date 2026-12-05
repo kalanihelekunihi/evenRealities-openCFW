@@ -73,6 +73,8 @@ def elf_symbols(path):
         raise ValueError(f"expected little-endian ELF32: {path}")
     shoff = struct.unpack_from("<I", data, 32)[0]
     shentsize, shnum = struct.unpack_from("<HH", data, 46)
+    if shnum == 0 and shoff:  # extended numbering (>= 0xff00 sections): count is section 0's sh_size
+        shnum = struct.unpack_from("<I", data, shoff + 20)[0]
     sections = [struct.unpack_from("<10I", data, shoff + i * shentsize) for i in range(shnum)]
     strong, weak, undefined = set(), set(), set()
     for sec in sections:
