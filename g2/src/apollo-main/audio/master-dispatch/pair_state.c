@@ -2,6 +2,12 @@
 #include "../../include/g2_fw_version.h"
 
 extern uint32_t audio_ble_pair_timestamp_counter_20074344;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t app_db_next_timestamp(void); /* _dbNextTimestamp 2.2.9.22 0x47f518 */
+#define APP_DB_NEXT_STAMP() app_db_next_timestamp()
+#else
+#define APP_DB_NEXT_STAMP() (++audio_ble_pair_timestamp_counter_20074344)
+#endif
 extern uint32_t audio_ble_privacy_rewrite_record(uint8_t *);
 extern uint8_t audio_ble_pair_record_validate(uint8_t *);
 extern uint32_t audio_log_flags(void);
@@ -42,26 +48,27 @@ extern uint32_t audio_ble_privacy_compare_address(const uint8_t *, const uint8_t
 extern void DmPrivRemDevFromResList(uint8_t addr_type, const uint8_t *identity_addr, uint16_t param);
 /* 2.2.7.14 0x47bc04 AppDbValidateRecord: the new bond is only kept when it reaches NVM (else it is
  * discarded and the old record and resolving list are left alone); once persisted, other in-use
- * rows with the same identity address are dropped from the resolving list and freed. */
+ * rows with the same identity address are dropped from the resolving list and freed.
+ * 2.2.9.22 0x482164: stamp from _dbNextTimestamp, lines +349. */
 uint8_t audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
 {
     uint8_t *record = (uint8_t *)(uintptr_t)address;
     uint8_t *row = audio_ble_dm_conn_state_table_20067a30;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, 1018u, validating, mode);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1367u, 1018u), validating, mode);
     if (compact_enabled() != 0u)
         (void)compressed_log_output(0x10400000u, validating_compact, validating_compact, mode);
     record[0x30u] = 1u;
     record[0x2fu] = 1u;
     record[0x2eu] = mode;
-    uint32_t stamp = ++audio_ble_pair_timestamp_counter_20074344;
+    uint32_t stamp = APP_DB_NEXT_STAMP();
     *(volatile uint32_t *)(void *)(record + 0xc4u) = stamp;
     if (app_db_persist_record(record) == 0u) {
         record[0x30u] = 0u;
         record[0x2fu] = 0u;
         (void)app_db_persist_record(record);
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, 1046u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1395u, 1046u),
                 "AppDbValidateRecord: FAILED to persist new bond (keyMask=0x%02x) - record discarded, old record & resolving list untouched, total persist failures=%lu",
                 mode, app_db_persist_failures);
         if (compact_enabled() != 0u)
@@ -76,7 +83,7 @@ uint8_t audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
             audio_ble_privacy_compare_address(row, record) == 0u)
             continue;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, 1062u,
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1411u, 1062u),
                 "AppDbValidateRecord: Removing duplicate record for identity %02X:%02X:%02X:%02X:%02X:%02X (old keyMask=0x%02x)",
                 row[5], row[4], row[3], row[2], row[1], row[0], row[0x2eu]);
         if (compact_enabled() != 0u)
@@ -89,7 +96,7 @@ uint8_t audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
         row[0x2fu] = 0u;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, 1069u, validated, mode);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1418u, 1069u), validated, mode);
     if (compact_enabled() != 0u)
         (void)compressed_log_output(0x10400000u, validated_compact, validated_compact, mode);
     return 1u;

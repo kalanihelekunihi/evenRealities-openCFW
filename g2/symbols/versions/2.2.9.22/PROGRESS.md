@@ -3146,6 +3146,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Note: 8.4 stock AppDbResetAllTimestamps also calls _AppDbPersistRecord (0x47ba94) while the C for 2.2.7.14/2.2.8.4 calls the bare rewrite; left as is to keep older builds byte-identical (pre-existing, worth a look).
 - Bar hc: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 
+## 07:15 CST bond-DB stamps and slot healing (bar hd)
+- AppDbValidateRecord (0x482164, pair_state.c), AppDbNewRecord (0x482550, display_ble_pair_record_create.c: no-slot log now L1 mask 0x04000000, line 1675) and AppDbFindByLtkReq (0x482c68, pair_record_identity.c) take stamps from _dbNextTimestamp (APP_DB_NEXT_STAMP); 922 lines 1367/1395/1411/1418, 1629/1647/1675.
+- New _AppDbHealUninitSlots (0x4803b8) as app_db_heal_uninit_slots in display_ble_privacy_rewrite.c: a uniformly non-zero-filled NVM slot is zeroed (own 256 B zero buffer), insane non-uniform slots only logged (lines 410/418/431/438). AppDbInit (0x4826dc, display_ble_privacy_start.c) calls it after the cache flush.
+- Untestable in the sim: timestamp-overflow renumbering and uninit-slot healing (the sim NVM image has no such slots).
+- Bar hd: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

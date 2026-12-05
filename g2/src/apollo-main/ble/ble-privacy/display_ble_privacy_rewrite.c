@@ -91,6 +91,50 @@ uint8_t app_db_record_slot_free(const uint8_t *row) {
     if(row[0x30u]==0u) return 1u;
     return app_db_record_keys_blank(row) ? 1u : 0u;
 }
+/* 2.2.9.22 0x4803b8 _AppDbHealUninitSlots (AppDbInit, before the NVM->RAM copy): an NVM slot
+ * filled with one non-zero byte (never initialised) is rewritten as zeros so it reads as free;
+ * insane but non-uniform slots are only reported. Returns the number of slots reclaimed. */
+static uint8_t heal_zero_slot[256] __attribute__((aligned(4))); /* RAM 0x20071980 */
+static const char heal_function[]="_AppDbHealUninitSlots";
+uint8_t app_db_heal_uninit_slots(void) {
+    uint8_t reclaimed=0u;
+    for(uint32_t j=0;j<256u;j++) heal_zero_slot[j]=0u;
+    audio_ble_privacy_cache_maintenance(0,1u);
+    for(uint8_t i=0u;i<10u;i++) {
+        const uint8_t *row=audio_ble_privacy_nvm_records+(uint32_t)i*256u;
+        uint16_t diff=0u;
+        uint8_t uniform=app_db_record_uniform(row,&diff);
+        uint8_t fill=row[0];
+        if(uniform && fill==0u) continue;
+        if(!uniform) {
+            if(app_db_record_fields_sane(row)) continue;
+            if(audio_log_flags()&2u)
+                audio_log_extended(2u,module,source,heal_function,431u,
+                    "keydb heal: slot[%d] fields insane but NOT uniform (fill=0x%02x diff@%u, v=%d u=%d role=%d t=%d k=0x%02x) -> kept",
+                    i,fill,diff,row[0x30u],row[0x2fu],row[0xc3u],row[6u],row[0x2eu]);
+            C(0x0a000000u,"[ble.smpdb]keydb heal: slot[%d] fields insane but NOT uniform (fill=0x%02x diff@%u, v=%d u=%d role=%d t=%d k=0x%02x) -> kept",
+              i,fill,diff,row[0x30u],row[0x2fu],row[0xc3u],row[6u],row[0x2eu]);
+            continue;
+        }
+        if(audio_log_flags()&2u)
+            audio_log_extended(2u,module,source,heal_function,410u,"keydb heal: slot[%d] uninit fill=0x%02x -> zeroing",i,fill);
+        C(0x08800000u,"[ble.smpdb]keydb heal: slot[%d] uninit fill=0x%02x -> zeroing",i,fill);
+        if(audio_ble_privacy_nvm_write_record(heal_zero_slot,i)!=0u) {
+            reclaimed++;
+        } else {
+            if(audio_log_flags()&2u)
+                audio_log_extended(1u,module,source,heal_function,418u,"keydb heal: slot[%d] zeroing FAILED",i);
+            C(0x04400000u,"[ble.smpdb]keydb heal: slot[%d] zeroing FAILED",i);
+        }
+    }
+    if(reclaimed!=0u) {
+        audio_ble_privacy_cache_maintenance(0,1u);
+        if(audio_log_flags()&2u)
+            audio_log_extended(2u,module,source,heal_function,438u,"keydb heal: %d uninitialized slot(s) reclaimed as free",reclaimed);
+        C(0x08400000u,"[ble.smpdb]keydb heal: %d uninitialized slot(s) reclaimed as free",reclaimed);
+    }
+    return reclaimed;
+}
 /* 2.2.9.22 0x48160c _AppDbUpdateNVM: slot classification via the helpers above,
  * no per-row dump in the LRU scan, EVICT logs replace "Replacing"/"Old device". */
 uint32_t audio_ble_privacy_rewrite_record(uint8_t *record) {

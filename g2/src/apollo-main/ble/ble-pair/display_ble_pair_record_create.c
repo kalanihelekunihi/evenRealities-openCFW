@@ -3,6 +3,12 @@
 #include "../../include/g2_fw_version.h"
 extern uint8_t audio_ble_privacy_rows[10u*200u]; /* live RAM 0x20067a30 */
 extern uint32_t audio_ble_pair_timestamp_counter_20074344;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t app_db_next_timestamp(void); /* _dbNextTimestamp 2.2.9.22 0x47f518 */
+#define APP_DB_NEXT_STAMP() app_db_next_timestamp()
+#else
+#define APP_DB_NEXT_STAMP() (++audio_ble_pair_timestamp_counter_20074344)
+#endif
 extern uint8_t audio_ble_pair_count(uint8_t);
 extern uint8_t DmHostAddrType(uint8_t);
 extern void DmPrivRemDevFromResList(uint8_t,const uint8_t *,uint16_t);
@@ -35,18 +41,21 @@ static void full_log(uint8_t role){
     static const char compact[]="[ble.smpdb]Database full for role: %s. Deleting the oldest record.";
     const char *name=role?"Master":"Slave";
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function_name,G2_FW_SINCE(2, 2, 7, 14, 1270u, 0x396u),plain,name);
+        audio_log_extended(4u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 1629u, G2_FW_SINCE(2, 2, 7, 14, 1270u, 0x396u)),plain,name);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,compact,compact,name);
 }
 static void no_slot_log(void){
     static const char plain[]="AppDbNewRecord: No free slots available in the entire database.";
     static const char compact[]="[ble.smpdb]AppDbNewRecord: No free slots available in the entire database.";
+    /* 2.2.9.22: raised to an error (level 1). */
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function_name,G2_FW_SINCE(2, 2, 7, 14, 1311u, 0x3b3u),plain);
+        audio_log_extended(G2_FW_SINCE(2, 2, 9, 22, 1u, 4u),module,path,function_name,
+                           G2_FW_SINCE(2, 2, 9, 22, 1675u, G2_FW_SINCE(2, 2, 7, 14, 1311u, 0x3b3u)),plain);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
-        (void)compressed_log_output(0x10000000u,compact,compact);
+        (void)compressed_log_output(G2_FW_SINCE(2, 2, 9, 22, 0x04000000u, 0x10000000u),compact,compact);
 }
+/* 2.2.9.22 0x482550: lines +359/+364, no-slot log is an error, stamp from _dbNextTimestamp. */
 uint8_t *audio_ble_pair_record_create_47a71c(uint8_t type,const uint8_t *address,uint8_t role){
     if(audio_ble_pair_count(role)>4u){
         full_log(role);
@@ -59,7 +68,7 @@ uint8_t *audio_ble_pair_record_create_47a71c(uint8_t type,const uint8_t *address
                 static const char plain[]="AppDbNewRecord: LRU eviction failed (NVM not confirmed) - aborting allocation, refusing new record";
                 static const char compact[]="[ble.smpdb]AppDbNewRecord: LRU eviction failed (NVM not confirmed) - aborting allocation, refusing new record";
                 if((audio_log_flags()&2u)!=0u)
-                    audio_log_extended(1u,module,path,function_name,1288u,plain);
+                    audio_log_extended(1u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 1647u, 1288u),plain);
                 if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                     (void)compressed_log_output(0x04000000u,compact,compact);
                 return 0;
@@ -81,7 +90,7 @@ uint8_t *audio_ble_pair_record_create_47a71c(uint8_t type,const uint8_t *address
         row[6]=DmHostAddrType(type);
         (void)audio_queue_copy_bytes(row,address,6u);
         row[0xc3u]=role;
-        put_timestamp(row+0xc4u,++audio_ble_pair_timestamp_counter_20074344);
+        put_timestamp(row+0xc4u,APP_DB_NEXT_STAMP());
         return row;
     }
     no_slot_log();
