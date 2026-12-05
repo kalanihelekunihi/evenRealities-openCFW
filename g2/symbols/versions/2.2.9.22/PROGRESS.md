@@ -1512,3 +1512,16 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   ble_master_unpair_forget_ring_4b3718(mac): forget hand-record MAC + commit; master arm publishes + UX BLE status 0,
   other arm sends RPC_RingUnpairReqToMaster(mac, 1) unless the address is unset. Old bodies under #else.
 - Bar (label cu): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:24 — R4b-8: remaining 922 _masterProcMsg cases (lines + behaviour)
+- Lines gated G2_FW_SINCE(2,2,9,22,...): WRITE_RSP 1697, SCAN_START 1752, SCAN_STOP 1757, DB_HASH 1767, RSSI fail 2206 /
+  RSSI 2204, DISCONNECT_EVT 2284/2299/2303, SCAN_EVT 2415, READ_RSSI_EVT 2526, SET_PHY 2541.
+- MTU (22): 922 logs "[LE] master MTU negotiated = %d" level 3 line 1777 (0x0c400000).
+- ENCRYPT_FAIL (45): 922 adds the master-role check; log "[SEC] encrypt fail -> pair erase requested (ring)" 2224.
+- CONNECT_EVT (0xae): 922 storm-gates the two address logs (2259/2260) and keeps the bond ("[RECONN] keep bond (no
+  clear)" 2274) instead of clearing it; then ClearAddr + _masterConnect(1) as before.
+- READ_RSSI_EVT (0xb3): 922 removes the RSSI timer before re-arming 10 s.
+- Case list now matches 922 except: 0xc7 (peer unpair req -> APP_MasterCleanupRingUnpair 0x4b3780, peer-id stage),
+  0xc8/0xc9 (ring touch unit 0x4ad664/0x4ad918, Ring Touch stage) and the WRITE_RSP diag calls 0x4c846e/0x4c842e/
+  0x4c831e (D1).
+- Bar (label cv): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
