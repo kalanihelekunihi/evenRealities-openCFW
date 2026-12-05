@@ -281,6 +281,7 @@ void evenhub_request_exit_4f3bba(void)
 #endif
 
 /* evenhub_page_event_handler: page-level input and focus events; always consumed. */
+/* 2.2.9.22 0x4f3d8a (tsv row; handler entry 0x4f3df6): instruction-level pass, every change gated. */
 uint32_t evenhub_page_event_handler_4e0d3a(void *obj, void *user, uint32_t code,
                                            evenhub_page_event_t *event)
 {

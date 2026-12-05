@@ -2935,8 +2935,20 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   Cited 0x4c582c. Untestable in sim (DM DLE events).
 - Bar gi: ident 246 identical, DFU_SAME/HCI 924/adv 1 display 2 faults 0, cur-sim cmp ok, oldsims 3/3.
 - Gated-but-uncited left (4): evenhub_data_parser, evenhub_ui_reflash_event_handler, menu_inject_event,
-  evenhub_page_event_handler (instruction pass done: fully covered; real entry 0x4f3df6, tsv 0x4f3d8a is
-  evenhub_container_find_node_by_id inlined ahead of it; cite goes in with the next build).
+  evenhub_page_event_handler (instruction pass done: fully covered; real entry 0x4f3df6, tsv 0x4f3d8a is the
+  separate evenhub_container_find_node_by_id just ahead of it; cite goes in with the next build).
+
+## 05:02 CST: evenhub page/reflash handlers cited (comment-only; build gj: 922 bin = gi bin, ident 246 identical)
+- evenhub_main.c evenhub_page_event_handler: instruction pass of 0x4f3df6..0x4f42d0 (d1/ehpage922.dis): foreground lost
+  (0x111 no dim, lines 175/178), foreground (exit-pending stop line 196 via 0x46a4a6, restore line 203), click/scroll
+  (0x4a1f20 inject, 0x4ebad2), double click (display-off wake 0x468c8a/0x468c92, lines 254/262), press held/released
+  (role 0x45cfdc, events 9/10), exit notify (request_exit 0x4f3bba, record 0x7b7538, lines 282/288): all gated. Cited 0x4f3d8a.
+- evenhub_ui_page.c evenhub_ui_reflash_event_handler: pass of 0x4a3ef8..0x4a4bc0 (d1/ehrf922.dis): menu switch response
+  (cmd 23), private event 0x51 menu timeout, list/text/image inject, image decode with deferred ack 0x4a3eb0 at all 4
+  exits, rebuild (service mode 0x45cfe4, slave abnormal handshake), timeout page, text upgrade (node type/handle check,
+  colour level at msg+0x7f0/0x7f4, pb+0x428/0x42c), shutdown (request_exit, close page factory moved to 0x4eb030),
+  audio ack/ctrl, unknown cmd 1816: all gated. Cited 0x4a424e. Untestable in sim (phone-app packets).
+- Gated-but-uncited left (2): evenhub_data_parser, menu_inject_event.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.

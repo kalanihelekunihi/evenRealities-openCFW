@@ -725,6 +725,7 @@ void evenhub_ui_image_deferred_ack_4a3eb0(uint8_t *image, uint32_t id, const cha
 #define EVENHUB_IMAGE_DEFERRED_ACK(image, msg) ((void)0)
 #endif
 
+/* 2.2.9.22 0x4a424e (tsv row; handler entry 0x4a3ef8): instruction-level pass of every cmd path, all changes gated. */
 /* Handles every message the phone sends to a running EvenHub page.
  * Explicit results: -1 bad args / decode / rebuild failure / unknown cmd, 0 rebuild done or
  * ignored during shutdown. Other paths leave r0 as the last callee's result in stock (no
