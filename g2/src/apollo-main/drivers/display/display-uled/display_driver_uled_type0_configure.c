@@ -20,6 +20,7 @@ extern void g2_flashdb_candidate_log(uint8_t,const char *,const char *,
                                      const char *,uint32_t,const char *,...);
 extern uint32_t audio_log_simple(uint32_t,const char *,const char *,...);
 
+/* 2.2.9.22 0x5abed6 am_devices_mspi_jbd4010_configure: only the post-reset delay changed (50 -> 70 ms). */
 uint32_t display_driver_uled_type0_step_5927ca(void) {
     uint32_t brightness=0u,luminance=0u;
     display_driver_uled_type0_context_snapshot_46c410(
@@ -28,7 +29,7 @@ uint32_t display_driver_uled_type0_step_5927ca(void) {
     (void)display_driver_uled_command_5926ee(0x66u,&empty,0u);
     audio_ble_hci_radio_reset_4910f4(1u);
     (void)display_driver_uled_command_5926ee(0x99u,&empty,0u);
-    (void)display_driver_uled_delay_449376(50u);
+    (void)display_driver_uled_delay_449376(G2_FW_SINCE(2, 2, 9, 22, 70u, 50u)); /* 2.2.9.22: 70 ms after 0x99 */
     (void)display_driver_uled_command_5926ee(0x06u,&empty,0u);
     uint8_t command_data[10]={0};
     command_data[0]=0x10u;

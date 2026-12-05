@@ -553,7 +553,9 @@ static const void *health_insight_icon(uint8_t type)
 }
 
 /* Builds the expanded health page under `parent` and scrolls it to the
- * current page without animation. */
+ * current page without animation.
+ * 2.2.9.22 0x50f9e4: at most 5 insight rows; the empty placeholder reads the +0x5cd insight status
+ * (2 -> ID_DASHBOARD_HEALTH_LOOKING_GOOD, else GATHERING_INSIGHTS). */
 int32_t health_ext_widget_page_create_4fc644(void *parent)
 {
     char text[64];

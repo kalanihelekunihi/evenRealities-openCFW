@@ -1,5 +1,9 @@
 /* Apollo main 0x4e2976: EvenAI common-data dispatch, stock-derived. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+/* 2.2.9.22 0x4f5b28: only the two log lines moved. */
+#define EAI_LINE_FRAME G2_FW_SINCE(2, 2, 9, 22, 0x29eu, 0x291u)
+#define EAI_LINE_DECODE G2_FW_SINCE(2, 2, 9, 22, 0x2a5u, 0x298u)
 
 extern void audio_even_ai_prepare_4e1f7c(void);
 extern int32_t audio_even_ai_frame_process_4e31cc(uint32_t, uint32_t);
@@ -32,9 +36,9 @@ uint64_t audio_uart_registry_callback_4e2976(uint32_t kind, uint32_t data,
     if (failed != 0) {
         uint32_t high_word = length;
         if ((audio_log_flags() & 2u) != 0u) {
-            high_word = kind == 0u ? 0x291u : 0x298u;
+            high_word = kind == 0u ? EAI_LINE_FRAME : EAI_LINE_DECODE;
             audio_log_extended(1u, module, path, function,
-                               kind == 0u ? 0x291u : 0x298u,
+                               kind == 0u ? EAI_LINE_FRAME : EAI_LINE_DECODE,
                                kind == 0u ? frame_error : decode_error);
         }
         if ((audio_log_flags() & 1u) != 0u ||

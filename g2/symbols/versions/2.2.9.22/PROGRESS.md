@@ -3174,6 +3174,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - _exportFileParse (0x449fb8, ota_service_export.c): 15 log lines +160, nested over the 2.2.7.14 values.
 - Bar hh: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 
+## 07:35 CST citations and const rows (bar hi)
+- attsCsfActClientState 0x542be8: already ported (G2_TRACE_COMPACT_L1 arm), now cited.
+- health_ext_widget_page_create 0x50f9e4 (real body; the 0x5100EE row is wrong): ndiff of the whole body shows only the 5-row cap and the +0x5cd LOOKING_GOOD/GATHERING choice from bar gz; now cited.
+- Const rows: AppDbCheckValidRecord 0x48237c line 1441; DRV_IMUReadWhoAmI 0x4b757e line 1811; DRV_MAGReadWhoAmI 0x4b75f0 line 1826; EvenAI_common_data_handler 0x4f5b28 lines 670/677; am_devices_mspi_jbd4010_configure 0x5abed6 delay after command 0x99 is 70 ms (was 50).
+- Not const-only after all: menu_find_item_by_name / menu_item_icon_create (52 -> 72 is the menu item stride; the menu item struct grew 20 bytes with the menu_set_custom cluster); quicklist_send_completed_uids (20 -> 10 is a behaviour constant, still to read).
+- Bar hi: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

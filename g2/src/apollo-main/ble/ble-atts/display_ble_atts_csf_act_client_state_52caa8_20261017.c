@@ -1,4 +1,5 @@
-/* Cordio attsCsfActClientState; stock Main 0x52caa8. */
+/* Cordio attsCsfActClientState; stock Main 0x52caa8.
+ * 2.2.9.22 0x542be8: the level-1 trace arm also emits the rate-limited compact record (G2_TRACE_COMPACT_L1). */
 #include <stdint.h>
 #include "g2_trace_compact.h"
 extern uint8_t audio_ble_connection_state_table[];
