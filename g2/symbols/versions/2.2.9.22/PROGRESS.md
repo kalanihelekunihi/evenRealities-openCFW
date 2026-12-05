@@ -2106,7 +2106,7 @@ Bar eb: DFU_SAME, HCI 924, adv 1, display 2, faults 0; ident 238 = base; sim bin
   APP_PbConversateTxEncodeEndSessionRequest_5c86fa (0xa8, field 18, line 308).
 - Note: fields 15 and 17 (phone -> glasses switch results?) are handled in data_recv_handler 0x5c5dac (C3).
 
-## 22:50 (Mac clock) conversate stage C2 prep (no C yet)
+## 22:37 (Mac clock; was mislabelled 22:50) conversate stage C2 prep
 Every span function has been read; the C2 template is translate_ui.c T2 (same find/utf8-copy/list-load/timer/
 converge/menu_cb shape). Facts pinned down for C2:
 - .data init (raminit922): interface nodes 0x2000060c = {name set at runtime, cb 0x5c7d35 interface_menu_cb,
@@ -2130,6 +2130,30 @@ converge/menu_cb shape). Facts pinned down for C2:
   data[1]=ai_cue; log 1199 L3; if state != 3 -> settings_update() + list_view_refresh(state, 0).
 - menu_cb (0x5c7c30) log 1241; interface_menu_cb (0x5c7d34) toggles the chosen row, then calls
   APP_PbConversateTxEncodeInterfaceSwitchReq_5c8620(transcribe, ai_cue), log 1293 L3 (0x0cc00000).
+
+## 22:41 (Mac clock) conversate stage C2: menu span in C (bar ec: DFU_SAME, HCI 924, adv 1, display 2, faults 0; ident 238 = base; sim bin = link bin)
+conversate_ui_menu_page_5b58e8.c, 922-gated block, nothing calls it yet (C3 does):
+find_5c71b0, utf8_copy_5c721c, lang_items_load_5c7252 (+ from_open_5c73c0 / from_list_5c73dc), names_5c73f6,
+timer cell/stop/start 5c7688/5c76b8/5c76d8/5c76e8 (6600 ms, repeat 1), menu_reset_5c7584, converge_5c75b8 (984),
+deadline 5c7644, timer cbs 5c764c/5c7664, publish_5c7478 (+ main_5c74f8 / page_5c7502), sync_switches_5c7524,
+FSM actions lang_failed_5c7744 (1058), interface_failed_5c77dc (1078), lang_applied_5c7890 (1103/1110/1139),
+interface_applied_5c7a34 (1154/1163/1199), menu callbacks 5c7c30 (1241), end session 5c7d18, interface 5c7d34 (1293).
+Data: nodes/labels/keys/count/cur as stock cells; top menu (3 rows) and interface rows with the stock .data init;
+the four request cells and two timers are separate globals (stock UI ctx +0xac..+0xb8). The current language key
+(stock machine context +6) is the separate cell g2_conversate_cur_lang_key[9], because the machine-context array
+sits in its own linker section and can't grow without touching the layout; C3's data handler must write it.
+Callee mapping (8.4 size match): list_view_refresh = audio_conversate_ui_route_5b3398 (260 B),
+settings_update = audio_conversate_apply_config_5b133c (194 B), request_display = audio_conversate_report_5b02e4.
+
+## Conversate C3 next (wiring)
+922 FSM event names (RAM 0x2000059c, 27): 0 NONE, 1 MENU_START, 2 PREP_NOTE_LIST, 3 APP_START, 4 LOADING_DONE,
+5 TAG_UPDATE, 6 PREP_NOTE_SHOW, 7 PREP_NOTE_CONTENT_READY, 8 TAG_SHOW, 9 TAG_COUNTDOWN_REFLASH, 10 MAIN_SHOW,
+11 TRANSCRIBE_RESULT, 12 SELECTED, 13 UNSELECTED, 14 SCROLL_UP, 15 SCROLL_DOWN, 16 DISPLAY_CONFIG,
+17 UPDATE_REAL_TIME, 18 GIF_COMPLETE, 19 END_SESSION, 20 END_SESSION_EMPTY_LIST, 21 MENU_EXIT, 22 APP_EXIT,
+23 LANG_APPLIED, 24 LANG_FAILED, 25 INTERFACE_APPLIED, 26 INTERFACE_FAILED. To do: diff against the 21 old names,
+port the FSM table/handler, data_recv_handler (fields 15/17 -> events 23..26, current key into
+g2_conversate_cur_lang_key), app_open (0x5c73c0), prep_note_list_update (0x5c73dc), display_main_page
+(0x5c74f8), menu_page_create (0x5c7502), list_view_refresh (0x5c7524), reset callers, layout growth.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
