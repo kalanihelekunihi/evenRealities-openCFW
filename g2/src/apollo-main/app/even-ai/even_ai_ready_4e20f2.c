@@ -45,6 +45,11 @@ uint32_t even_ai_action7_timeout_ms(void)
 }
 #endif
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t g2_lfs_memcmp(const void *, const void *, uint32_t);
+extern int32_t text_stream_current_length(uint32_t); /* 2.2.9.22 0x56bb20 */
+#endif
+
 static const char log_module[] = "even_ai.page";
 static const char log_path[] = G2_STOCK_ROOT "\\app\\gui\\EvenAI\\even_ai.c";
 static const char log_function[] = "even_ai_async_update_data";
@@ -206,10 +211,17 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
             const uint8_t *pending = (const uint8_t *)(uintptr_t)
                 audio_text_stream_pending_text_552ce8(text_handle());
             uint32_t n = string_length(pending);
-            if (n > 0x3ffu) n = 0x400u;
+            /* 2.2.9.22 0x4f5276: clamp to 1023 so the terminator stays in the buffer, and drop the
+             * saved text when the new chunk already starts with it. */
+            if (n > 0x3ffu) n = G2_FW_SINCE(2, 2, 9, 22, 0x3ffu, 0x400u);
             if (pending != 0 && n != 0u) {
                 copy_string_limit(audio_even_ai_text_pending_200f39b4, pending, n);
                 audio_even_ai_text_pending_200f39b4[n] = 0u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+                if (read16(event + 0x16u) >= n &&
+                    g2_lfs_memcmp(event + 0x18u, audio_even_ai_text_pending_200f39b4, n) == 0)
+                    clear_bytes(audio_even_ai_text_pending_200f39b4, 0x400u);
+#endif
             }
         } else if (state[0] != 3u) {
             clear_bytes(audio_even_ai_text_pending_200f39b4, 0x400u);
@@ -238,7 +250,11 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
         uint8_t interval = audio_even_ai_stream_interval_get_4e550a();
         (void)audio_text_stream_set_text_552c20(text_handle(),
             (const char *)audio_even_ai_text_merged_200f3db4, interval, 0u, 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (n != 0u && text_stream_current_length(text_handle()) < (int32_t)n)
+#else
         if (n != 0u)
+#endif
             (void)audio_text_stream_copy_bytes_553274(text_handle(), n & 0xffffu, 0u);
         audio_even_ai_state_unlock_4e1fbe();
         send_byte(no_reply, 3u);
@@ -250,23 +266,23 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
         send_byte(no_reply, 3u);
     } else if (action == 5u || action == 6u) {
         if (state[0x0d] == 0u) {
-            log_event(2u, action == 5u ? 0x198u : 0x1cfu, 0x08000000u,
+            log_event(2u, action == 5u ? G2_FW_SINCE(2, 2, 9, 22, 0x1a5u, 0x198u) : G2_FW_SINCE(2, 2, 9, 22, 0x1dcu, 0x1cfu), 0x08000000u,
                       action == 5u ? no_reply_text : no_skill_text,
                       action == 5u ? no_reply_short : no_skill_short,
                       0u, 0u, 0u, 0);
             return;
         }
         if (action == 6u)
-            log_event(3u, 0x1d3u, 0x0c400000u, skill_text, skill_short,
+            log_event(3u, G2_FW_SINCE(2, 2, 9, 22, 0x1e0u, 0x1d3u), 0x0c400000u, skill_text, skill_short,
                       read32(event + 0x0cu), 0u, 0u, 0);
-        log_event(3u, action == 5u ? 0x19du : 0x1d5u, 0x0d000000u,
+        log_event(3u, action == 5u ? G2_FW_SINCE(2, 2, 9, 22, 0x1aau, 0x19du) : G2_FW_SINCE(2, 2, 9, 22, 0x1e2u, 0x1d5u), 0x0d000000u,
                   final_text, final_short, event[0x12],
                   read16(event + 0x16u), 3u, event + 0x18u);
         audio_even_ai_state_lock_4e1fa6();
         audio_even_ai_timer_start_all_4e31a0(10000u);
         if (state[0] != action) {
             if (action == 5u)
-                log_event(3u, 0x1aau, 0x0c000000u, stop_text, stop_short,
+                log_event(3u, G2_FW_SINCE(2, 2, 9, 22, 0x1b7u, 0x1aau), 0x0c000000u, stop_text, stop_short,
                           0u, 0u, 0u, 0);
             audio_even_ai_stop_current_streaming_4e557c(1u);
             clear_bytes(audio_even_ai_text_pending_200f39b4, 0x400u);

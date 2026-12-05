@@ -419,6 +419,14 @@ static void *map_image(void *parent, const void *src, int32_t w, int32_t h, int3
     return img;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void lv_obj_null_on_delete(void **obj_ptr); /* LVGL; 2.2.9.22 0x43ea66 */
+#define NAV_NULL_ON_DELETE(p) lv_obj_null_on_delete((void **)&(p))
+#else
+#define NAV_NULL_ON_DELETE(p) ((void)0)
+#endif
+/* 2.2.9.22 0x55e85c: the A clock/loading, B clock, max-map and B loading objects clear their
+ * globals on delete (lv_obj_null_on_delete); log lines 937/1338. */
 int32_t navigation_ui_create_map_page_54692c(void)
 {
     g2_navigation_ui_data_t *data = &g2_navigation_ui_data_202c0d70;
@@ -431,7 +439,7 @@ int32_t navigation_ui_create_map_page_54692c(void)
     void *b;
     void *c;
 
-    NAV_LOG(4, s_map_fn, 0x36e, 0x10000000u, s_map_msg, s_map_msg_s);
+    NAV_LOG(4, s_map_fn, G2_FW_SINCE(2, 2, 9, 22, 0x3a9u, 0x36e), 0x10000000u, s_map_msg, s_map_msg_s);
     if (g2_navigation_page_root_20074718 != NULL)
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
 
@@ -499,6 +507,7 @@ int32_t navigation_ui_create_map_page_54692c(void)
     }
 
     g2_nav_a_clock_label_200747e0 = audio_uart_page_499416(a);
+    NAV_NULL_ON_DELETE(g2_nav_a_clock_label_200747e0);
     if (data->info.valid == 1u)
         audio_uart_page_49942e(g2_nav_a_clock_label_200747e0, clock);
     label_font_white(g2_nav_a_clock_label_200747e0);
@@ -550,6 +559,7 @@ int32_t navigation_ui_create_map_page_54692c(void)
     g2_navigation_a_corner_br_img_20074794 = map_image(a, g2_navigation_img_corner_br_7709a8, 6, 6, 0x23a, 0x11a);
 
     g2_nav_a_loading_label_200747ec = audio_uart_page_499416(a);
+    NAV_NULL_ON_DELETE(g2_nav_a_loading_label_200747ec);
     audio_uart_page_43f506(g2_nav_a_loading_label_200747ec, 0x78);
     audio_uart_page_43f568(g2_nav_a_loading_label_200747ec, 0x78);
     audio_uart_page_49942e(g2_nav_a_loading_label_200747ec, localized(key_loading_mini));
@@ -571,6 +581,7 @@ int32_t navigation_ui_create_map_page_54692c(void)
 
     /* Layer B: clock row and the max map. */
     g2_nav_b_clock_label_20074764 = audio_uart_page_499416(b);
+    NAV_NULL_ON_DELETE(g2_nav_b_clock_label_20074764);
     audio_uart_page_49942e(g2_nav_b_clock_label_20074764, clock);
     label_font_white(g2_nav_b_clock_label_20074764);
     audio_uart_page_43f506(g2_nav_b_clock_label_20074764, LV_SIZE_CONTENT);
@@ -642,8 +653,10 @@ int32_t navigation_ui_create_map_page_54692c(void)
     map_child_flags(g2_navigation_b_text_108_label_20074778);
 
     g2_nav_max_map_img_2007477c = navigation_create_max_map_5456f6(b, 0, 0x20);
+    NAV_NULL_ON_DELETE(g2_nav_max_map_img_2007477c);
 
     g2_nav_b_loading_label_20074780 = audio_uart_page_499416(b);
+    NAV_NULL_ON_DELETE(g2_nav_b_loading_label_20074780);
     audio_uart_page_44129e(g2_nav_b_loading_label_20074780, LV_OPA_COVER, LV_PART_MAIN);
     audio_uart_page_44127e(g2_nav_b_loading_label_20074780, audio_uart_page_44104c(0u), LV_PART_MAIN);
     audio_uart_page_49942e(g2_nav_b_loading_label_20074780, localized(key_loading_full));
@@ -661,7 +674,7 @@ int32_t navigation_ui_create_map_page_54692c(void)
     } else {
         audio_uart_page_43dfa4(g2_nav_b_loading_label_20074780, LV_OBJ_FLAG_HIDDEN);
     }
-    NAV_LOG(4, s_map_fn, 0x4f5, 0x10000000u, s_map_done, s_map_done_s);
+    NAV_LOG(4, s_map_fn, G2_FW_SINCE(2, 2, 9, 22, 0x53au, 0x4f5), 0x10000000u, s_map_done, s_map_done_s);
     return 0;
 }
 

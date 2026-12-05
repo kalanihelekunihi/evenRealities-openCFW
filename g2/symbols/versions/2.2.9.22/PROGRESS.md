@@ -3163,6 +3163,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - The bond-DB cluster is complete: _dbNextTimestamp, timestamp update/reset, the 0x4803b8 heal, _CopyRecListFromNvmToRam, AppDbVerifyMramWrite and every _dbNextTimestamp caller (0x4821d0, 0x48267e, 0x482c48, 0x482cb6, 0x4840f2).
 - Bar hf: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 
+## 07:28 CST navigation map page and Even AI text merge (bar hg)
+- navigation_ui_create_map_page (0x55e85c, navigation_ui_pages.c): lv_obj_null_on_delete (upstream LVGL, 922 0x43ea66) on the A clock/loading, B clock, max-map and B loading globals; lines 937/1338.
+- even_ai_async_update_data (0x4f5276, even_ai_ready_4e20f2.c): saved-text clamp 1023 (was 1024, the terminator wrote past the buffer); the saved text is dropped when the new chunk already starts with it (g2_lfs_memcmp); copy_bytes only when the stream is shorter than the saved prefix; 6 lines moved.
+- Deferred: navigation_ui_startup_page_create only adds the clear of a new map-cache-ready byte (RAM 0x20077398) owned by the new rebuild-map path (0x561e60) and navigation_ui_reflash_page_handler; it goes with that cluster. common_text_create: the config struct copy shrank 2068 -> 2062 bytes, so its layout changed; needs a field-offset pass first.
+- Bar hg: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
