@@ -23,6 +23,7 @@
  * build with profile g2-apollo-main-3. No float crosses a call boundary. */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 /* One health metric (0x18 bytes); same layout as ui_health_page.c. */
 typedef struct {
@@ -50,7 +51,8 @@ typedef struct {
     uint8_t pad_c1[3];
     uint32_t insight_count;                           /* +0x0c4 */
     g2_health_insight_t insight[HEALTH_INSIGHT_MAX];  /* +0x0c8 */
-    uint8_t pad_5cd[3];
+    uint8_t insight_status;                           /* +0x5cd 2.2.9.22: 2 = nothing to flag ("looking good") */
+    uint8_t pad_5ce[2];
 } g2_health_data_t;
 _Static_assert(sizeof(g2_health_data_t) == 0x5d0, "health record");
 _Static_assert(offsetof(g2_health_data_t, insight) == 0xc8, "insights at +0xc8");
@@ -260,6 +262,9 @@ static const char key_hour[] = "ID_DASHBOARD_HEALTH_HOUR";         /* ROM 0x773f
 static const char key_bpm[] = "ID_DASHBOARD_HEALTH_BPM";           /* ROM 0x77d2dc */
 static const char key_avg[] = "ID_DASHBOARD_HEALTH_AVG";           /* ROM 0x77d324 */
 static const char key_gathering[] = "ID_DASHBOARD_HEALTH_GATHERING_INSIGHTS"; /* ROM 0x75089c */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char key_looking_good[] = "ID_DASHBOARD_HEALTH_LOOKING_GOOD"; /* ROM 0x783d44 */
+#endif
 static const char f_int[] = "%d";              /* ROM 0x4fcbb0 (inline) */
 static const char f_dash[] = "-";              /* ROM 0x4fcbb4 (inline) */
 static const char f_int_2[] = "%d";            /* ROM 0x4fcfd4 (inline) */
@@ -780,18 +785,30 @@ int32_t health_ext_widget_page_create_4fc644(void *parent)
     /* Page 1: insights. */
     (void)health_lock_storage();
     count = g2_health_data.insight_count;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t insight_status = g2_health_data.insight_status;
+#endif
     health_unlock_storage();
     if (count == 0u) {
         g2_health_ext_insight_placeholder = audio_uart_page_499416(g2_health_ext_pages[1]);
         audio_uart_page_43f506(g2_health_ext_insight_placeholder, HEALTH_PAGE_W);
         audio_uart_page_43f568(g2_health_ext_insight_placeholder, LV_SIZE_CONTENT);
         audio_uart_page_43f6b8(g2_health_ext_insight_placeholder, LV_ALIGN_CENTER, 0, 0);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        (void)audio_uart_page_49942e(g2_health_ext_insight_placeholder,
+                                     health_text(insight_status == 2u ? key_looking_good : key_gathering));
+#else
         (void)audio_uart_page_49942e(g2_health_ext_insight_placeholder, health_text(key_gathering));
+#endif
         health_white_text(g2_health_ext_insight_placeholder);
         audio_uart_page_44145a(g2_health_ext_insight_placeholder, LV_TEXT_ALIGN_CENTER, 0u);
     } else {
         rows = 0;
         for (n = 0; n < count; n++) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            if (rows >= 5)
+                break;
+#endif
             (void)health_lock_storage();
             type = g2_health_data.insight[n].type;
             health_unlock_storage();

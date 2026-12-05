@@ -123,16 +123,20 @@ static const char hl_saved[] = "Saved health highlight: type=%s, text_len=%d";  
 static const char hl_saved_s[] = "[health.data_mgr]Saved health highlight: type=%s, text_len=%d"; /* ROM 0x70c1a4 */
 static const char mhl_null[] = "pb_mult_highlight is NULL";                        /* ROM 0x76bda4 */
 static const char mhl_null_s[] = "[health.data_mgr]pb_mult_highlight is NULL";     /* ROM 0x73f058 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 dropped these strings */
 static const char hl_none[] = "No highlight data to save";                         /* ROM 0x76bdc0 */
 static const char hl_none_s[] = "[health.data_mgr]No highlight data to save";      /* ROM 0x73f084 */
+#endif
 static const char hl_idx_fail[] = "Failed to convert pb highlight at index %d";    /* ROM 0x73f0b0 */
 static const char hl_idx_fail_s[] = "[health.data_mgr]Failed to convert pb highlight at index %d"; /* ROM 0x71591c */
 static const char hl_skip[] = "Skipping invalid highlight data type at index %d";  /* ROM 0x729fb4 */
 static const char hl_skip_s[] = "[health.data_mgr]Skipping invalid highlight data type at index %d"; /* ROM 0x7033a0 */
 static const char hl_full[] = "Highlight storage is full, skipping remaining items"; /* ROM 0x729fe8 */
 static const char hl_full_s[] = "[health.data_mgr]Highlight storage is full, skipping remaining items"; /* ROM 0x6fad9c */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 dropped these strings */
 static const char hl_done[] = "Batch highlight save completed: %d/%d items saved successfully"; /* ROM 0x70c1e4 */
 static const char hl_done_s[] = "[health.data_mgr]Batch highlight save completed: %d/%d items saved successfully"; /* ROM 0x6ed6f8 */
+#endif
 static const char hl_convert_null[] = "pb_highlight or internal_highlight is NULL"; /* ROM 0x73f0dc */
 static const char hl_convert_null_s[] = "[health.data_mgr]pb_highlight or internal_highlight is NULL"; /* ROM 0x715958 */
 
@@ -166,6 +170,18 @@ static const char lock_fail[] = "Failed to lock storage";                       
 static const char lock_fail_s[] = "[health.data_mgr]Failed to lock storage";       /* ROM 0x770e90 */
 static const char hl_cleared[] = "Health highlight snapshot cleared";              /* ROM 0x77bf68 */
 static const char hl_cleared_s[] = "[health.data_mgr]Health highlight snapshot cleared"; /* ROM 0x74df6c */
+static const char hl_trunc[] = "Highlight_count=%u exceeds protocol capacity=%u, truncating"; /* ROM 0x736ed8 */
+static const char hl_trunc_s[] =
+    "[health.data_mgr]Highlight_count=%u exceeds protocol capacity=%u, truncating"; /* ROM 0x70a2dc */
+static const char hl_empty[] = "Saved empty highlight snapshot: status=%d";           /* ROM 0x764b18 */
+static const char hl_empty_s[] = "[health.data_mgr]Saved empty highlight snapshot: status=%d"; /* ROM 0x736f14 */
+static const char hl_no_valid[] = "No valid items in non-empty highlight snapshot";   /* ROM 0x759168 */
+static const char hl_no_valid_s[] =
+    "[health.data_mgr]No valid items in non-empty highlight snapshot"; /* ROM 0x72c5d0 */
+static const char hl_done922[] = "Batch highlight save completed: %u/%u items saved successfully"; /* ROM 0x72c610 */
+static const char hl_done922_s[] =
+    "[health.data_mgr]Batch highlight save completed: %u/%u items saved successfully"; /* ROM 0x70a32c */
+#define HEALTH_PB_HIGHLIGHT_CAP 3u /* g2_health_pb_mult_highlight_t.item[] */
 
 /* 2.2.9.22 0x513828 (caller holds the storage lock): drop all highlights, status "none", no date. */
 void health_data_highlight_snapshot_reset(void)
@@ -353,9 +369,47 @@ uint8_t health_data_convert_from_pb_559d82(const g2_health_pb_data_t *pb, g2_hea
     return 0u;
 }
 
-/* Replaces all stored highlights with this one. */
+/* Replaces all stored highlights with this one.
+ * 2.2.9.22 0x513fb0: takes the storage lock checked, records status/date. */
 uint8_t health_data_save_single_highlight_559dfc(const g2_health_pb_highlight_t *pb)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t today[10];
+    (void)aeabi_memset_43c0e4(today, sizeof today, 0);
+    if (pb == NULL) {
+        LOG_E(1u, fn_save_single_hl, 368u, shl_null);
+        LOG_C(0x04000000u, shl_null_s);
+        return 1u;
+    }
+    if (pb->type == HEALTH_TYPE_UNKNOWN || pb->type == HEALTH_TYPE_ALL) {
+        LOG_E(1u, fn_save_single_hl, 374u, bad_type, pb->type);
+        LOG_C(0x04400000u, bad_type_s, pb->type);
+        return 3u;
+    }
+    service_time_epoch_to_calendar(service_time_current_epoch_get(), today);
+    if (health_lock_storage() == 0u) {
+        LOG_E(1u, fn_save_single_hl, 381u, lock_fail);
+        LOG_C(0x04000000u, lock_fail_s);
+        return 5u;
+    }
+    g2_health_store_t *store = &g2_health_data;
+    health_data_highlight_snapshot_reset();
+    store->highlight_count = 1u;
+    uint8_t rc = health_data_convert_highlight_from_pb_55a230(pb, &store->highlight[0]);
+    if (rc != 0u) {
+        LOG_E(1u, fn_save_single_hl, 398u, hl_convert_fail);
+        LOG_C(0x04000000u, hl_convert_fail_s);
+        store->highlight_count = 0u;
+        health_unlock_storage();
+        return rc;
+    }
+    store->insight_status = HEALTH_SNAPSHOT_SAVED;
+    (void)aeabi_memcpy4_439c04(store->snapshot_date, today, sizeof today);
+    health_unlock_storage();
+    LOG_E(3u, fn_save_single_hl, 411u, hl_saved, health_data_type_name_559854(pb->type), pb->text_size);
+    LOG_C(0x0c800000u, hl_saved_s, health_data_type_name_559854(pb->type), pb->text_size);
+    return 0u;
+#else
     if (pb == NULL) {
         LOG_E(1u, fn_save_single_hl, 0x141u, shl_null);
         LOG_C(0x04000000u, shl_null_s);
@@ -383,10 +437,77 @@ uint8_t health_data_save_single_highlight_559dfc(const g2_health_pb_highlight_t 
     LOG_E(3u, fn_save_single_hl, 0x163u, hl_saved, health_data_type_name_559854(pb->type), pb->text_size);
     LOG_C(0x0c800000u, hl_saved_s, health_data_type_name_559854(pb->type), pb->text_size);
     return 0u;
+#endif
 }
 
+/* 2.2.9.22 0x5141fc: snapshot semantics (status from the phone, saved-on date),
+ * capped at the protocol's 3 items; an empty snapshot is stored, not ignored. */
 uint8_t health_data_save_mult_highlight_559fb8(const g2_health_pb_mult_highlight_t *pb)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t today[10];
+    uint32_t cap = HEALTH_PB_HIGHLIGHT_CAP;
+    (void)aeabi_memset_43c0e4(today, sizeof today, 0);
+    if (pb == NULL) {
+        LOG_E(1u, fn_save_mult_hl, 427u, mhl_null);
+        LOG_C(0x04000000u, mhl_null_s);
+        return 1u;
+    }
+    service_time_epoch_to_calendar(service_time_current_epoch_get(), today);
+    if (health_lock_storage() == 0u) {
+        LOG_E(1u, fn_save_mult_hl, 434u, lock_fail);
+        LOG_C(0x04000000u, lock_fail_s);
+        return 5u;
+    }
+    g2_health_store_t *store = &g2_health_data;
+    (void)aeabi_memset_43c0e4(store->highlight, sizeof store->highlight, 0);
+    store->highlight_count = 0u;
+    store->insight_status = pb->status;
+    (void)aeabi_memcpy4_439c04(store->snapshot_date, today, sizeof today);
+    uint32_t n = pb->count;
+    if (cap < n) {
+        LOG_E(2u, fn_save_mult_hl, 447u, hl_trunc, n, cap);
+        LOG_C(0x08800000u, hl_trunc_s, n, cap);
+        n = cap;
+    }
+    if (n == 0u) {
+        LOG_E(3u, fn_save_mult_hl, 452u, hl_empty, store->insight_status);
+        LOG_C(0x0c400000u, hl_empty_s, store->insight_status);
+        health_unlock_storage();
+        return 0u;
+    }
+    uint32_t saved = 0u;
+    for (uint32_t i = 0u; i < n; i++) {
+        const g2_health_pb_highlight_t *item = &pb->item[i];
+        if (item->type == HEALTH_TYPE_UNKNOWN || item->type == HEALTH_TYPE_ALL) {
+            LOG_E(2u, fn_save_mult_hl, 462u, hl_skip, i);
+            LOG_C(0x08400000u, hl_skip_s, i);
+            continue;
+        }
+        if (store->highlight_count >= HEALTH_HIGHLIGHT_SLOTS) {
+            LOG_E(2u, fn_save_mult_hl, 468u, hl_full);
+            LOG_C(0x08000000u, hl_full_s);
+            break;
+        }
+        if (health_data_convert_highlight_from_pb_55a230(item, &store->highlight[store->highlight_count]) == 0u) {
+            store->highlight_count++;
+            saved++;
+        } else {
+            LOG_E(1u, fn_save_mult_hl, 478u, hl_idx_fail, i);
+            LOG_C(0x04400000u, hl_idx_fail_s, i);
+        }
+    }
+    if (saved != 0u) {
+        store->insight_status = HEALTH_SNAPSHOT_SAVED;
+    } else {
+        LOG_E(2u, fn_save_mult_hl, 490u, hl_no_valid);
+        LOG_C(0x08000000u, hl_no_valid_s);
+    }
+    LOG_E(3u, fn_save_mult_hl, 494u, hl_done922, saved, n);
+    LOG_C(0x0c800000u, hl_done922_s, saved, n);
+    health_unlock_storage();
+    return 0u;
+#else
     if (pb == NULL) {
         LOG_E(1u, fn_save_mult_hl, 0x16eu, mhl_null);
         LOG_C(0x04000000u, mhl_null_s);
@@ -426,6 +547,7 @@ uint8_t health_data_save_mult_highlight_559fb8(const g2_health_pb_mult_highlight
     LOG_E(3u, fn_save_mult_hl, 0x1a0u, hl_done, saved, pb->count);
     LOG_C(0x0c800000u, hl_done_s, saved, pb->count);
     return 0u;
+#endif
 }
 
 uint8_t health_data_convert_highlight_from_pb_55a230(const g2_health_pb_highlight_t *pb,

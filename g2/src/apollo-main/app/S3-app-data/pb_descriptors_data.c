@@ -306,9 +306,17 @@ static const uint32_t field_info_76bd18[6] = {
     0x0001120du, 0x00010104u,
 };
 /* ROM 0x77f784 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 ROM 0x794250: new u8 insight status, tag 3 @0x315. */
+static const uint32_t field_info_77f784[6] = {
+    0x20032805u, 0x01060002u, 0x00011209u, 0x00010314u,
+    0x0001120du, 0x00010315u,
+};
+#else
 static const uint32_t field_info_77f784[4] = {
     0x20032805u, 0x01060002u, 0x00011209u, 0x00010314u,
 };
+#endif
 /* ROM 0x729ee4 */
 static const uint32_t field_info_729ee4[12] = {
     0x00011205u, 0x00010000u, 0x00011209u, 0x00010001u,
@@ -951,7 +959,8 @@ static const pb_msgdesc_t g2_pb_msgdesc_777a5c = {
     field_info_76bd18, submsg_info_78f114, NULL, NULL, 3u, 0u, 3u};
 /* ROM 0x777a74 */
 static const pb_msgdesc_t g2_pb_msgdesc_777a74 = {
-    field_info_77f784, submsg_info_78d714, NULL, NULL, 2u, 0u, 2u};
+    field_info_77f784, submsg_info_78d714, NULL, NULL, G2_FW_SINCE(2, 2, 9, 22, 3u, 2u), 0u,
+    G2_FW_SINCE(2, 2, 9, 22, 3u, 2u)};
 /* ROM 0x777a14, health service (pb_service_health.c) */
 const pb_msgdesc_t g2_health_pb_descriptor = {
     field_info_729ee4, submsg_info_77f75c, NULL, NULL, 6u, 0u, 6u};

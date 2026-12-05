@@ -25,6 +25,7 @@
 #define FOREGROUND_DASHBOARD 0x21u
 
 enum {
+    DASHBOARD_MSG_HEALTH = 6u, /* Dashboard_ReflashEventHandler -> Health_Page_Reflash */
     DASHBOARD_MSG_TIME = 7u,
     DASHBOARD_MSG_AUTO_CLOSE = 8u,
     DASHBOARD_MSG_BLE_STATE = 9u,
@@ -92,6 +93,17 @@ extern uint8_t audio_uart_registry_context_200005bc;       /* RAM 0x200005bc reg
 extern uint32_t dashboard_async_update_data_49ce14(uint8_t *parsed);
 extern void dashboard_data_mutex_init_49c09a(void);
 extern void dashboard_send_initial_notification_status_to_app_49c25a(void);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t audio_ux_get_system_ble_status(void);       /* 2.2.9.22 0x47ee9c UX_GetSystemBLEStatus */
+extern uint8_t health_data_highlight_date_is_stale(void);  /* 2.2.9.22 0x51385a */
+static const char hl_sync_fail[] = "Failed to sync highlight clear reflash at startup: %d"; /* ROM 0x73ffe4 */
+static const char hl_sync_fail_short[] =
+    "[dashboard]Failed to sync highlight clear reflash at startup: %d"; /* ROM 0x7209a0 */
+static const char hl_stale_clear[] =
+    "Highlight date differs from today while BLE disconnected, clear on startup"; /* ROM 0x710244 */
+static const char hl_stale_clear_short[] =
+    "[dashboard]Highlight date differs from today while BLE disconnected, clear on startup"; /* ROM 0x6fe4fc */
+#endif
 extern void darken_tile_indicators_49c7fe(void);
 extern void resume_tile_indicators_49c89e(void);
 extern void darken_widget_colors_recursive_49c93e(void *obj);
@@ -510,6 +522,25 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
             (void)CB_CHG_RegisterBatInfoCallback(dashboard_battery_callback_49c3d8);
             (void)CB_RING_BAT_RegisterCallback(dashboard_ring_battery_callback_49c5c4);
             dashboard_send_initial_notification_status_to_app_49c25a();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            /* 2.2.9.22: highlights saved on another day are cleared at startup when no phone is linked
+             * (the health page clears them on the {6, 2} reflash, see Health_Page_Reflash). */
+            if (audio_ux_get_system_ble_status() == 0u && health_data_highlight_date_is_stale() != 0u) {
+                uint8_t clear_msg[2] = {DASHBOARD_MSG_HEALTH, 2u};
+                int32_t rc = audio_uart_master_display_refresh(DASHBOARD_APP, clear_msg, 2u, 0u);
+                if (rc != 0) {
+                    if (LOG_EXT_ON())
+                        audio_log_extended(2u, module_tag, source_file, ui_handler_fn, 1171u, hl_sync_fail, rc);
+                    if (LOG_CMP_ON())
+                        (void)compress_log_output(0x08400000u, hl_sync_fail_short, hl_sync_fail_short, rc);
+                } else {
+                    if (LOG_EXT_ON())
+                        audio_log_extended(3u, module_tag, source_file, ui_handler_fn, 1173u, hl_stale_clear);
+                    if (LOG_CMP_ON())
+                        (void)compress_log_output(0x0c000000u, hl_stale_clear_short, hl_stale_clear_short);
+                }
+            }
+#endif
             service_time_current_calendar_get(&now);
             uint32_t epoch = service_time_current_epoch_get();
             dashboard_time_message(msg, now.hour, now.minute, epoch);
@@ -531,8 +562,21 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
         }
         return 0;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 (0x4abf84): a reflash rebuilds tiles, so re-apply the darkened look.
+     * Stock returns whatever r0 holds (the darkened flag, 0 when not darkened). */
+    if (event == UI_EVENT_TYPE_REFLASH) {
+        (void)Dashboard_ReflashEventHandler_4e8dec(arg1, arg2);
+        if (g2_dashboard_widgets_darkened_200743b4 == 1u) {
+            darken_tile_indicators_49c7fe();
+            darken_widget_colors_recursive_49c93e(g2_dashboard_root_200743b8);
+        }
+        return 0;
+    }
+#else
     if (event == UI_EVENT_TYPE_REFLASH)
         return Dashboard_ReflashEventHandler_4e8dec(arg1, arg2);
+#endif
     if (event == UI_EVENT_TYPE_TICK) {
         g2_calendar_t now;
         service_time_current_calendar_get(&now);

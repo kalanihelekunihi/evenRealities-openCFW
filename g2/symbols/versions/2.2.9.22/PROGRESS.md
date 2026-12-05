@@ -3111,6 +3111,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar gy: 2723/2723, ident set identical (3 checked), sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
 - Stage 2 (wiring) next: pb tag 3, PB_RxHealthMultHighlight logs, save_single/save_mult_highlight 922 rewrites, Health_Page_Reflash clear, Dashboard INIT stale-date clear, health_ext_widget_page_create placeholder/rows.
 
+## 06:54 CST health insight cluster, stage 2 wired (bar gz)
+- pb: mult-highlight descriptor gains tag 3 (u8 status @0x315, field count 3), matching 922 ROM 0x794250/0x7a0760; PB_RxHealthMultHighlight logs count and status (masks 0x10800000/0x0c800000).
+- health_data_save_single_highlight (922 0x513fb0) and health_data_save_mult_highlight (922 0x5141fc) rewritten under `#if`: checked storage lock (rc 5), status/date recorded, 3-item protocol cap with truncation log, empty snapshot stored with its status, "No valid items" log, %u batch log. The old "No highlight data to save"/batch strings are gated to pre-922.
+- Health_Page_Reflash: data[0]==2 clears the snapshot (health_data_clear_highlight, L1 564 on failure); lines 569/590.
+- Dashboard_ui_event_handler INIT (role 1): BLE down and stale snapshot date -> {6, 2} reflash, L2 1171 / L3 1173. REFLASH event re-applies darken_tile_indicators + darken_widget_colors_recursive when darkened (922 0x4abf84).
+- health_ext_widget_page_create: at most 5 insight rows; empty page shows ID_DASHBOARD_HEALTH_LOOKING_GOOD when status==2, else GATHERING_INSIGHTS.
+- Built ELF checked: descriptor words/counts, all new call sites and line immediates present. Convert-failure lines 398/478 are folded away by the compiler (convert cannot fail with non-NULL args), same as the existing 8.4 build.
+- Bar gz: 2723/2723, ident set identical, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, old sims 3/3.
+- Untestable: health highlight sync (phone highlight packets, BLE-down startup clear).
+- Next: _AppDbUpdateNVM cluster (922 0x48160c plus the new helper span 0x480d00..0x480eb8 and _updateOneRecordToNVM 0x480eb8).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

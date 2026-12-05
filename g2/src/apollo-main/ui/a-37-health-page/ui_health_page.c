@@ -17,6 +17,7 @@
  * g2-apollo-main-3. No float crosses a call boundary. */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 /* lv_anim_t (LVGL 9.3 fork) as laid out on the stock 0x60-byte frame. */
 typedef struct {
@@ -235,6 +236,12 @@ static const char m_unknown_evt[] = "HealthWidget_event_handler: unknown event t
 static const char t_unknown_evt[] =
     "[health.page]HealthWidget_event_handler: unknown event type: %d"; /* ROM 0x711024 */
 static const char fn_reflash[] = "Health_Page_Reflash"; /* ROM 0x784810 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char m_clear_fail[] = "Failed to clear health highlight during page reflash"; /* ROM 0x748b3c */
+static const char t_clear_fail[] =
+    "[health.page]Failed to clear health highlight during page reflash"; /* ROM 0x727600 */
+extern uint8_t health_data_clear_highlight(void); /* 2.2.9.22 0x5139b0 */
+#endif
 static const char m_not_init[] = "widget_health_init_flag == 0, return"; /* ROM 0x75084c */
 static const char t_not_init[] = "[health.page]widget_health_init_flag == 0, return"; /* ROM 0x72fe28 */
 static const char m_queued[] =
@@ -445,16 +452,23 @@ void health_scroll_container_anim_start_4fb568(void *obj, int32_t target_y, int3
 }
 
 /* Rebuilds the tile; refreshes the expanded page now, or queues the refresh
- * while its scroll animation runs. The dashboard passes the payload, which
- * stock does not read. */
+ * while its scroll animation runs. Before 2.2.9.22 stock ignores the payload;
+ * 2.2.9.22 first clears the highlight snapshot when data[0] == 2. */
 int32_t Health_Page_Reflash_4fb5e8(const uint8_t *data, uint32_t len)
 {
     uint8_t evt[5];
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (data != NULL && len != 0u && data[0] == 2u) {
+        if (health_data_clear_highlight() != 0u)
+            HP_LOG0(1u, 564u, fn_reflash, m_clear_fail, t_clear_fail);
+    }
+#else
     (void)data;
     (void)len;
+#endif
     if (g2_health_widget_init_flag == 0) {
-        HP_LOG0(2u, 0x233u, fn_reflash, m_not_init, t_not_init);
+        HP_LOG0(2u, G2_FW_SINCE(2, 2, 9, 22, 569u, 0x233u), fn_reflash, m_not_init, t_not_init);
         return 0;
     }
     if (g2_dashboard_tiles[g2_health_tile_index].frame != NULL)
@@ -472,7 +486,7 @@ int32_t Health_Page_Reflash_4fb5e8(const uint8_t *data, uint32_t len)
             evt[3] = 0;
             evt[4] = 0;
             (void)ui_common_api_fn_00509ca2(g2_health_ext_fifo, evt, 5u);
-            HP_LOG1(3u, 0x248u, fn_reflash, m_queued, t_queued, (uint32_t)evt[0]);
+            HP_LOG1(3u, G2_FW_SINCE(2, 2, 9, 22, 590u, 0x248u), fn_reflash, m_queued, t_queued, (uint32_t)evt[0]);
         }
     }
     return 0;

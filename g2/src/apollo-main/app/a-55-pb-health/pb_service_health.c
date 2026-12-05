@@ -19,6 +19,7 @@
 #include <stddef.h>
 
 #include "g2_health_data_manager.h"
+#include "g2_fw_version.h"
 
 /* nanopb 0.4 pb_ostream_t. */
 typedef struct {
@@ -104,12 +105,22 @@ static const char shl_fail[] = "Failed to save single health highlight, error=%d
 static const char shl_fail_s[] = "[pb.health]Failed to save single health highlight, error=%d"; /* ROM 0x71762c */
 static const char shl_ok[] = "Health single highlight saved successfully: type=%d";          /* ROM 0x72bb88 */
 static const char shl_ok_s[] = "[pb.health]Health single highlight saved successfully: type=%d"; /* ROM 0x70d924 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 dropped these strings */
 static const char mhl_info[] = "pMultHighlight:Highlight_count = %d";                        /* ROM 0x757a58 */
 static const char mhl_info_s[] = "[pb.health]pMultHighlight:Highlight_count = %d";           /* ROM 0x7367c4 */
+#endif
 static const char mhl_fail[] = "Failed to save mult health highlight, error=%d";             /* ROM 0x7367f4 */
 static const char mhl_fail_s[] = "[pb.health]Failed to save mult health highlight, error=%d"; /* ROM 0x717668 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 dropped these strings */
 static const char mhl_ok[] = "Health mult highlight saved successfully: count=%d";           /* ROM 0x72bbbc */
 static const char mhl_ok_s[] = "[pb.health]Health mult highlight saved successfully: count=%d"; /* ROM 0x70d964 */
+#endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char mhl_info922[] = "pMultHighlight: Highlight_count=%d, status=%d";                 /* ROM 0x75b9e8 */
+static const char mhl_info922_s[] = "[pb.health]pMultHighlight: Highlight_count=%d, status=%d";    /* ROM 0x7395fc */
+static const char mhl_ok922[] = "Health mult highlight saved successfully: count=%d, status=%d";  /* ROM 0x72e1d0 */
+static const char mhl_ok922_s[] = "[pb.health]Health mult highlight saved successfully: count=%d, status=%d"; /* ROM 0x712ecc */
+#endif
 
 static const g2_fault_record_t fault_rx_single = {0u, 0u, 0u, source_file, fn_rx_single, 0x6du};       /* ROM 0x781e80 */
 static const g2_fault_record_t fault_tx_single = {0u, 0u, 0u, source_file, fn_tx_single, 0x84u};       /* ROM 0x781e94 */
@@ -277,16 +288,26 @@ uint32_t PB_RxHealthMultHighlight(uint8_t magic, const g2_health_pb_mult_highlig
     (void)magic;
     if (highlights == NULL)
         return null_input(&fault_rx_mult_hl, 0x178u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    LOG_E(4u, fn_rx_mult_hl, 0x17du, mhl_info922, highlights->count, highlights->status);
+    LOG_C(0x10800000u, mhl_info922_s, highlights->count, highlights->status);
+#else
     LOG_E(4u, fn_rx_mult_hl, 0x17du, mhl_info, highlights->count);
     LOG_C(0x10400000u, mhl_info_s, highlights->count);
+#endif
     uint8_t rc = health_data_save_mult_highlight_559fb8(highlights);
     if (rc != 0u) {
         LOG_E(1u, fn_rx_mult_hl, 0x182u, mhl_fail, rc);
         LOG_C(0x04400000u, mhl_fail_s, rc);
         return 1u;
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    LOG_E(3u, fn_rx_mult_hl, 0x187u, mhl_ok922, highlights->count, highlights->status);
+    LOG_C(0x0c800000u, mhl_ok922_s, highlights->count, highlights->status);
+#else
     LOG_E(3u, fn_rx_mult_hl, 0x187u, mhl_ok, highlights->count);
     LOG_C(0x0c400000u, mhl_ok_s, highlights->count);
+#endif
     return 0u;
 }
 
