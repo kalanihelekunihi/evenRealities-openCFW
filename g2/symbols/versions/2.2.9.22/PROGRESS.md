@@ -3079,6 +3079,30 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Built 922 ELF checked: line sets {833..908, 928} and {1754, 1774, 1785..1982}; sync fn and reset tail-call match.
 - Untestable in sim: peer tile sync (needs two glasses / peer link).
 
+### 06:35 CST: mspi_flash_mutex_unlock (bar gx full) + FUN_004448f4 + health cluster plan
+- mspi_flash_mutex_unlock is first-party (driver\flash\drv_mx25u25643g.c, not vendor HAL). Its C already exists as
+  audio_uart_brightness_commit_46f604 (ui/freetype/font-flash/display_font_flash_lock.c); only the extern in
+  g2c_untested_leaves.c uses the stock name. Line 204 -> 263 gated; cited 0x474dfa.
+- FUN_004448f4 (tsv row 0x44657e spans 3 functions): the OTA retry change is in _evenOtaTpSuccess 0x4465fe and is
+  already ported in ota_service_export.c (ota_trace_elapsed_444976, 922 block calling
+  svc_compress_log_mark_rotate_after_ota, line 460). The other two parts differ only in encoding. Nothing to edit.
+- Health insight cluster (todo, too big for one window; nothing edited yet). Pieces:
+  * pb: g2_health_pb_mult_highlight_t gains a status byte at +0x315 in 922 (decoder must fill it);
+    PB_RxHealthMultHighlight 0x572e?? logs "pMultHighlight: Highlight_count=%d, status=%d" (line 381, L4).
+  * health_data_reset (922 0x513828): also sets status (+0x5cd) = 3 and clears a 40-byte date at +0x5d0
+    (store grows past 0x5d0 in 922).
+  * new 0x51385a: compares the stored highlight date (+0x5d0, words 3..5) with today
+    (service_time_current_epoch_get + service_time_epoch_to_calendar), under health_lock_storage.
+  * health_data_save_mult_highlight (922 0x5141fc, misfiled as a remap gap): date snapshot, "Failed to lock
+    storage", status copied from pb, cap 3 with "exceeds protocol capacity" log, "Saved empty highlight
+    snapshot", status = 1 when anything was saved, "No valid items" log, %u counts, lines +61..+78.
+  * health_data_convert_highlight_from_pb (0x5145a8), health_data_save_single_highlight (0x513fb0, 392 -> 588),
+    save_single / save_mult / convert_from_pb (remap-todo).
+  * Dashboard_ui_event_handler INIT: "Highlight date differs from today while BLE disconnected, clear on startup"
+    (1171/1173) and the darkened-widget restore at 0x4abf90.
+  * health_ext_widget_page_create reader (rows < 5 cap, LOOKING_GOOD vs GATHERING_INSIGHTS on status 2).
+- _AppDbUpdateNVM: 19 -> 20 log sites with level changes around 1227..1256; needs string-aligned per-site work.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
