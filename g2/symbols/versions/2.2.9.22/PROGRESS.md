@@ -3362,6 +3362,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Untestable: teleprompt scroll-mode menu, end session, mode applied/failed (needs phone teleprompt session and menu input; the sim never enters teleprompt).
 - Tracker track-hv: changed 307 done / 158 todo / 83 noC; const 363/0/1; remap 38 done / 31 todo; added 111/213 covered, 129 spans uncovered (38,864 B).
 
+### 09:06 CST bar hw: _bleMasterScanReport; four larger rows found already ported
+- a-16 app_ble_central_scan.c _bleMasterScanReport (2.2.9.22 0x4ae644): advertised name length clamped to 31 and NUL-terminated (0x4ae68e/0x4ae6c6); paired / RPA-detected / RPA-failed notes skipped while ble_storm_note_suppressed_4ad1c0() (0x4ae874/0x4ae966/0x4aea34); lines 1282..1358 (+883). Built function checked (3 storm calls, clamp to 31).
+- reviewed.tsv (checked against stock, no code change needed): _bleCommProcMsg 0x4C8530 (all 21 922 log lines and the new calls already in display_ble_comm_proc_msg.c), dmConnSmExecute 0x54ED3C and attsCsfActClientState 0x542BE8 (only change is the level-1 compact record, already supplied by the 922-gated G2_TRACE_COMPACT_L1; line numbers unchanged), News_Widget_ext_init (tracker row 0x5079BA is mid-body; real start 0x507994, already ported and cited).
+- Bar hw: build 2723/2723, 19 unresolved ok; ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0, bin cmp same; old sims 3/3.
+- Untestable: scan-report name clamp and storm-suppressed notes (the sim has no ring advertiser).
+- Tracker track-hw: changed 310 done / 155 todo / 83 noC; const 363/0/1; remap 40 done / 29 todo; added 111/213 covered, 129 spans uncovered (38,864 B).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
