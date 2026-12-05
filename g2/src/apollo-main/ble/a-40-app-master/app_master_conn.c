@@ -102,6 +102,7 @@ static g2_app_conn_cb_t *conn_cb(uint8_t conn_id)
         [(uint32_t)conn_id * APP_CONN_CB_SIZE - APP_CONN_CB_SIZE];
 }
 
+/* 2.2.9.22 0x518490 appConnOpen: log line 0x397 and the compact ERR record (trace_invalid_conn_id); body unchanged. */
 uint8_t appConnOpen_503d1e(uint8_t init_phys, uint8_t addr_type, uint8_t *addr, uint32_t db_hdl)
 {
     uint8_t conn_id = DmConnOpen(DM_CLIENT_ID_APP, init_phys, addr_type, addr);

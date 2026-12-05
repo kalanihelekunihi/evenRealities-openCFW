@@ -2892,10 +2892,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   instruction-level check is not finished; not cited yet.
 - gd: ident 246 DIFF identical set; sims DFU_SAME, HCI 924, adv 1 display 2 faults 0; binary match; oldsims pass.
   Tracker (gd): changed 234 done / 227 todo / 87 noC; added 83 of 213 covered (130 uncovered, 44,210 bytes).
-- Gated-but-uncited still open (12): evenhub_data_parser, evenhub_ui_reflash_event_handler, AppSlaveProcDmMsg,
-  menu_inject_event, evenhub_page_event_handler, menu_inject_event_absolute, menu_jump_to_item_instant,
-  ReStartCommandDataHandler, _masterScan, appConnOpen, appSlaveResolvedAddrInd (and navigation_page_event_handler is
-  now done).
+- Gated-but-uncited still open (10, after appConnOpen below): evenhub_data_parser, evenhub_ui_reflash_event_handler,
+  AppSlaveProcDmMsg, menu_inject_event, evenhub_page_event_handler, menu_inject_event_absolute,
+  menu_jump_to_item_instant, ReStartCommandDataHandler, _masterScan, appSlaveResolvedAddrInd.
+- 04:43 (build-only check ge): appConnOpen (0x518490) cited: line 0x397 + compact ERR record via
+  trace_invalid_conn_id, the AppDbRecordInUse / record-find tail matches. ReStartCommandDataHandler shrank
+  1370 -> 728 bytes in 922 (menu jump table removed): real work, next.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
