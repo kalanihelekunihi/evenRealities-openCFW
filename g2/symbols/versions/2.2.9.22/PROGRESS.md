@@ -1673,3 +1673,11 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   on success).
 - em9305_force_dfu.c: "[DFU] force dfu requested" (L2 513, 0x08000000) before the retry-byte boot.
 - Bar (df): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 19:19 — D1 status
+- D1 done for the BT diag unit, HCI driver callers, ble.comm (app_ble.c) unit, ADV watchdog and EM9305 DFU.
+- Remaining from the D1 list: BOD replay = main.c boot banner block 0x558f7c..0x55974c (2000 B new body:
+  APP_BootReplayBanner, startup-reason table, "[BOOT] replay/prev BOD/BOD mark kept" logs, flush kick + wait 300).
+  It rewrites the main_config.c banner path, so it is its own stage (next), not a tail of D1.
+- Open hooks recorded in D1d-2 go with ENC grace, Ring Touch, _bleSlaveProcMsg and AppDiscProcAttMsg stages.
+- Next after BOD replay: audio_log_level() stage (5:34 rules), then the rest of PROGRESS.md.
