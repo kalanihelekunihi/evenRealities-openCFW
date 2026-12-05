@@ -2790,6 +2790,23 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   34 / 29; added 75 of 213 covered (138 uncovered, 50,092 bytes). The tracker does not see in-place G2_FW gating,
   so several onboarding rows still count as todo.
 
+### 2026-12-05 03:46 CST: tracker housekeeping, citations for in-place gated onboarding bodies (bar fv)
+- Citation comments ("2.2.9.22 0xADDR: gated in place ...") at welcome_create 0x4bbf44, view_create 0x4bc528,
+  touch_tips_create 0x4bc1f8, Onboarding_common_data_handler 0x46d634, onboarding_ble_status_callback 0x46dc68,
+  onboarding_page_event_handler 0x46de88, Onboarding_ui_event_handler 0x46e154.
+- New: onboarding_touch_request_clear_485ff6 (data manager; mutex only when it exists), called by
+  onboarding_saved_color_state_reset in 922 (0x46d1b8 zeroes the process record, then 0x485ff6).
+- reviewed.tsv: onboarding_news_fifo_auto_init 0x52080e is relocation-only.
+- build/vdiff/2.2.9.22/track4.py (untracked, under build/): a FALSEDONE address (0x4bb3ac, 0x4bbf44) or FALSEHIT span
+  (0x46d634) counts once a guarded file cites it on a line that names 2.2.9.22.
+- Tracker after fv: changed 224 done / 236 todo / 88 noC; removed 81 / 16 / 71; const 351 / 12 / 1; remap 33 (+16) /
+  34 / 28; added 79 of 213 covered (134 uncovered, 47,688 bytes).
+- Not counted on purpose: 19 changed-todo rows whose C body has 922 guards but no 922 address citation
+  (build/ws-app-20261122/v22922/gated-cand.out: evenhub_data_parser, evenhub_ui_reflash_event_handler, menu_inject_event,
+  evenhub_page_event_handler, navigation_page_event_handler, ...). Several are rows with a wrong 922 start (see the Strong
+  rows list); each needs a per-function check that every diff is covered before it gets a citation.
+- FUN_004bc314 (0x4bc338 -> 0x4ce16e) is a bad pairing: 922 0x4ce16e is a bare bx lr. Left as todo.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

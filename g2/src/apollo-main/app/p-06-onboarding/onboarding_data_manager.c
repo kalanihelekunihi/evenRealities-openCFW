@@ -296,6 +296,19 @@ uint8_t onboarding_touch_request_take_485faa(uint8_t *out)
     return have;
 }
 
+/* 0x485ff6 (2.2.9.22, called by onboarding_saved_color_state_reset 0x46d1b8): drop a queued UI request; the mutex is
+ * taken only when it exists. */
+void onboarding_touch_request_clear_485ff6(void)
+{
+    void *mutex = g2_onboarding_mutex;
+
+    if (mutex != (void *)0)
+        (void)osMutexAcquire(mutex, 0xffffffffu);
+    audio_uart_buffer_zero(g2_onboarding_touch_request_20076b64, 4u, 0u);
+    if (mutex != (void *)0)
+        (void)osMutexRelease(mutex);
+}
+
 /* 0x486026 (922 Onboarding_ProcessNext): substep after `substep` on a route; 0 when the route or the step is unknown or
  * substep is the route's last one. */
 uint8_t onboarding_route_next_substep_486026(uint8_t route, uint8_t substep, uint8_t *next)

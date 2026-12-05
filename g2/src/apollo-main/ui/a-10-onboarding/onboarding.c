@@ -224,10 +224,17 @@ uint32_t onboarding_get_style_image_recolor(void *object, uint32_t selector)
     return audio_uart_lv_style_property_44bdea(object, selector, 0x58u);
 }
 
-/* Clears the 8-byte block holding the process record at RAM 0x200f4800. */
+/* Clears the 8-byte block holding the process record at RAM 0x200f4800; 2.2.9.22 0x46d1b8 also drops a queued
+ * phone touch request (0x485ff6). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void onboarding_touch_request_clear_485ff6(void);
+#endif
 void onboarding_saved_color_state_reset(void)
 {
     audio_uart_buffer_zero(&g2_onboarding_process, 8u, 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    onboarding_touch_request_clear_485ff6();
+#endif
 }
 
 void onboarding_process_mutex_init(void)
@@ -351,6 +358,7 @@ static uint8_t merge_flags(uint8_t peer, uint8_t level, uint32_t mask, uint32_t 
 
 /* UI registry data handler. type 0: protobuf frame from the phone app;
  * type 5: peer sync message from the other arm ([cmd, args...]). */
+/* 2.2.9.22 0x46d634: gated in place (queued touch request forward, lines). */
 uint32_t Onboarding_common_data_handler(uint32_t type, const uint8_t *data, uint32_t length)
 {
     log_one(4u, 0x10400000u, data_fn, G2_FW_SINCE(2, 2, 9, 22, 0xf5u, 0xf3u), recv_len, recv_len_short, length);
@@ -455,6 +463,7 @@ uint32_t Onboarding_common_data_handler(uint32_t type, const uint8_t *data, uint
 /* Master BLE status callback (data[0]: 0 disconnected, 1 connected): saves
  * the process on disconnect and tells the peer (cmd 0x0f); on reconnect it
  * resyncs the saved process to the peer. */
+/* 2.2.9.22 0x46dc68 (functions.tsv pairs it with onboarding_page_event_handler): same logic, lines gated. */
 void onboarding_ble_status_callback(uint32_t event, const void *data)
 {
     (void)event;
@@ -488,6 +497,7 @@ void onboarding_ble_status_callback(uint32_t event, const void *data)
  * is 0 or 0x21), 0x43 back to onboarding (restore; master re-requests stop
  * once process 4 is reached), input events forwarded to the main page
  * unless this arm is the slave (role 2), 0x40 IMU refresh log. */
+/* 2.2.9.22 0x46de88: gated in place (foreground 0x111, key 0x11, lines). */
 uint32_t onboarding_page_event_handler(uint32_t unused0, uint32_t unused1, uint32_t event, void *data)
 {
     (void)unused0;
@@ -545,6 +555,7 @@ uint32_t onboarding_page_event_handler(uint32_t unused0, uint32_t unused1, uint3
 /* UI registry handler: 2 init (create page, BLE callback on master),
  * 3 forwarded to the main page, 4 main-page tick, 5 exit. Unknown events
  * return the second argument unchanged (stock register reuse). */
+/* 2.2.9.22 0x46e154: gated in place (922 page create / reflash / tick / destroy). */
 uint32_t Onboarding_ui_event_handler(uint32_t event, uint32_t a, uint32_t b, void *display)
 {
     if (event == 2u) {

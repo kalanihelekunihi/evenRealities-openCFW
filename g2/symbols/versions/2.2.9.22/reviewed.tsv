@@ -139,3 +139,4 @@ new_address	name	verdict
 0x00458404	file_heap_reallocate	removed row: found at 0x458404 (similarity 0.96), error line 1097 -> 1105 only
 0x00486A2E	svc_universal_setting_sync_handler	removed row: found at 0x486a2e (similarity 0.96); the slave branch now calls ring_unpair_commit_hand (0x486632) after the copies; log lines 0xef/0xf2 -> 0xf0/0xf3
 0x004C957C	APP_BleConnectPhoneTypeSet	removed row: found at 0x4c957c (similarity 0.89, the rest is literal-pool noise), log line 0x432 -> 0x641 only
+0x0052080E	onboarding_news_fifo_auto_init	relocation-only (26 bytes): only the FIFO RAM literal differs; the 4-byte size change is pool alignment (fdiff 2026-12-05 03:45 CST)

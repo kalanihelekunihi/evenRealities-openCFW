@@ -70,6 +70,7 @@ static const char s_double_tap[] = "ID_ONBOARDING_DOUBLE_TAP_TO_ACTIVATE"; /* RO
  * role, master pads right) holding a grey-framed box with the tutorial
  * animation (phase 0 image kept) and the "double tap to activate" label
  * 36 px from its left edge. */
+/* 2.2.9.22 0x4bc1f8: gated in place (tip max_width 472 / long mode 0, animation init 0x51e40c). */
 void ui_onboarding_main_touch_tips_create_4aae38(void *parent)
 {
     uint8_t role = (uint8_t)display_driver_uled_mode_45a568();

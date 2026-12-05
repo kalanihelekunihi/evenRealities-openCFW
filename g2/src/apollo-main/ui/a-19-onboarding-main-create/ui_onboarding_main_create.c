@@ -194,6 +194,7 @@ static void onb_plain_container(void *obj, int32_t pad)
 /* Welcome view (process 0/1): logo image on the left, rotating four-language
  * roller and the hidden "setting up" label. Called with the page root by the
  * page create code (bl at 0x4ABB72, not an inventory row). */
+/* 2.2.9.22 0x4bbf44: gated in place (connect-through roller text, mode 0); image 0x793ba4 = 8.4 0x77476c pixels. */
 void ui_onboarding_main_welcome_create_4aab90(void *parent)
 {
     g2_onboarding_main_obj_20074cec = audio_uart_page_43de82(parent);
@@ -270,6 +271,7 @@ static void *onb_status_icon(void *parent, const g2_lv_image_dsc_t *src)
 /* Main view (process 2..4): clock, date and status bar on the left, the
  * page-indicator dots, the vertical tile list of feature cards on the right
  * and the hidden feature page container (bl at 0x4ABB78). */
+/* 2.2.9.22 0x4bc528: gated in place (date, temperature, battery icon / label; see the ONB_* 922 block). */
 void ui_onboarding_main_view_create_4ab08c(void *parent)
 {
     (void)parent; /* the caller passes the page root; stock reloads it from RAM */
