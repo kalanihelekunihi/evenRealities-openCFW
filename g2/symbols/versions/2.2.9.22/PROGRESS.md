@@ -2985,6 +2985,20 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Next changed-todo by size: APP_BleServerDiscCback (0x54b6dc, 3412 B), then ui_Screen1_screen_init,
   News_Widget_ext_init, navigation_ui_create_map_page.
 
+### 05:30 CST: APP_BleServerDiscCback 0x54b6dc + discovery watchdog (bar gn full, gn2 build-only)
+- app_ble_discovery.c, all 922-gated (older versions unchanged; ident set identical).
+- Watchdog slots grow to 20 B (link, step, retry, silent) and take/close copy them out (0x54b212/0x54b278/0x54b2b2/0x54b5fc).
+  arm 0x54b2e6 (diag_start, silent) via 0x54b3e8 (start) and 0x54b3fe (silent re-arm). Timeout 0x54b434 reports only
+  when not silent, then always ble_diag_connect_fail(link, 6, 0, 0) (0x4cc46c). Close removes first, then reports.
+- FAILED: level 4; ble_att_agg_record(role, conn, 5, 0, 5, 0, discState) (0x4c8404); report as before plus silent re-arm.
+- Levels to 4: fall-through (824) and after-inc (856). New "[DISC] round cmpl" logs: master 878 (only when
+  ble_storm_active_4ad1ee()==0), slave 934. All 26 lines checked against stock per site.
+- Callees all existed in C (ble_att_agg_record, ble_diag_connect_fail, ble_storm_active_4ad1ee, audio_uart_buffer_zero).
+- Untestable in sim: GATT discovery failure/timeout paths (need a phone/ring).
+- Line-shift checker: build/ws-app-20261122/v22922/linecheck.py (read-only lister). Result: 0 of 215 changed-todo are
+  line-only (the tracker already splits const/line-only rows into changed-const). Validation: 110 of 364 changed-const rows
+  list as LINEONLY.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
