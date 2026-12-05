@@ -14,6 +14,9 @@ extern uint32_t audio_log_level(void);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void ble_master_target_addr_store_922(const uint8_t *address); /* app_ble_central_events.c */
+#endif
 static const char module[]="ble.master";
 static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
 static const char function[]="APP_MasterSetTargetAddrName";
@@ -23,9 +26,13 @@ static const char function[]="APP_MasterSetTargetAddrName";
 void audio_ble_master_set_target(const uint8_t *address,const char *name,uint32_t name_length_word) {
     uint8_t name_length=(uint8_t)name_length_word;
     if(address!=0) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        ble_master_target_addr_store_922(address); /* 922 0x4b1e6c..0x4b1ecc */
+#else
         (void)audio_queue_copy_bytes(audio_ble_master_target_address,address,6u);
+#endif
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x51au, 0x478u),
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 2885u, G2_FW_SINCE(2, 2, 7, 14, 0x51au, 0x478u)),
                 "_g_targetAddr = %02x:%02x:%02x:%02x:%02x:%02x",
                 audio_ble_master_target_address[5],audio_ble_master_target_address[4],
                 audio_ble_master_target_address[3],audio_ble_master_target_address[2],
@@ -42,7 +49,7 @@ void audio_ble_master_set_target(const uint8_t *address,const char *name,uint32_
         audio_uart_buffer_zero(audio_ble_master_target_name,15u,0u);
         (void)audio_queue_copy_bytes(audio_ble_master_target_name,name,name_length);
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x520u, 0x47eu),
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 2891u, G2_FW_SINCE(2, 2, 7, 14, 0x520u, 0x47eu)),
                 "_g_targetName : %s",audio_ble_master_target_name);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10400000u,

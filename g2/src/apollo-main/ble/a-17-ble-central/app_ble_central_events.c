@@ -785,4 +785,23 @@ uint16_t ble_switch_take_receipt(uint8_t ring_id[6]) {
     vPortExitCritical();
     return tx_id;
 }
+/* 922 APP_MasterSetTargetAddrName 0x4b1e6c..0x4b1ecc: under the critical section, a changed address ends any
+ * connect storm and bumps the target generation 0x2007727e (read by the ring touch unit); the storm summary is
+ * printed after the lock with by="target-change". */
+extern uint8_t audio_ble_master_target_address[6];
+volatile uint16_t g2_ring_target_generation;                          /* RAM 0x2007727e */
+static const char by_target_change[] = "target-change";               /* ROM 0x7ae614 */
+void ble_master_target_addr_store_922(const uint8_t *address) {
+    g2_ble_storm_922_t st;
+    uint8_t was=0u, changed;
+    vPortEnterCritical();
+    changed = __builtin_memcmp(audio_ble_master_target_address,address,6u)!=0 ? 1u : 0u;
+    (void)audio_queue_copy_bytes(audio_ble_master_target_address,address,6u);
+    if(changed!=0u) {
+        was=ble_storm_take_4ad3e6(&st);
+        g2_ring_target_generation++;
+    }
+    vPortExitCritical();
+    if(was!=0u) _stormEmitExit(&st,by_target_change);
+}
 #endif

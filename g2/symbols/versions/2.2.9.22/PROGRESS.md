@@ -1525,3 +1525,13 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   0xc8/0xc9 (ring touch unit 0x4ad664/0x4ad918, Ring Touch stage) and the WRITE_RSP diag calls 0x4c846e/0x4c842e/
   0x4c831e (D1).
 - Bar (label cv): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:28 — R4b-9: SetTargetAddrName target-change, SysStartTryConnectRing, MasterConnectEvent
+- SetTargetAddrName (connect_children.c): 922 stores the target through ble_master_target_addr_store_922 (events.c):
+  critical section memcmp+copy; on change ble_storm_take_4ad3e6 + g2_ring_target_generation++ (0x2007727e, read by the
+  ring touch unit); after unlock _stormEmitExit("target-change"). Lines 2885/2891 gated.
+- SysStartTryConnectRing (start_connect.c): lines 3264/3273/3275/3279/3283/3285; 922 calls APP_BleReconnRetryReset()
+  instead of zeroing connect_wait. (audio_log_level() sites left for the log-level stage.)
+- MasterConnectEvent (connect_event.c): lines 2703/2716/2727/2738/2755/2759/2775/2786; 2716/2727/2755 storm-gated
+  (LOG_NS); the cancel-on-retarget disconnect_delayed param carries intent 3 (connection|0x300) in 922.
+- Bar (label cw): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
