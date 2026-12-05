@@ -19,6 +19,11 @@ extern void audio_ble_discovery_event_5322bc(const uint8_t *); /* 0x5322bc */
 extern void audio_ble_comm_message_release(void *);  /* 0x4b75ce */
 extern uint32_t audio_ble_comm_forward_a(uint8_t,void *,uint32_t,uint32_t);/* 0x46ef74 */
 extern uint32_t audio_ble_comm_forward_b(uint8_t,void *,uint32_t,uint32_t);/* 0x4a19c0 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#include "../ble-diag/ble_diag_stats.h"
+extern uint8_t ble_att_agg_flag; /* RAM 0x200772f4 */
+extern uint8_t app_disc_conn_busy_5492ca(uint8_t conn);
+#endif
 
 static const char module[]="ble.comm";
 static const char source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble.c";
@@ -33,16 +38,28 @@ void audio_ble_handler_4b7d32(uint8_t handler,void *message) {
     const uint8_t *bytes=(const uint8_t *)message;
     uint8_t event=bytes[2];
     if((uint32_t)(event-2u)<0x17u) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x4c90fa: ATT aggregation follows whether app_disc is busy on this connection. */
+        if(app_disc_conn_busy_5492ca((uint8_t)bytes[0]))ble_att_agg_flag=1u;
+        else ble_att_agg_flag=0u;
+#endif
         audio_ble_comm_dm_dispatch_a(message);
         audio_ble_comm_dm_dispatch_b(message);
     } else if((uint32_t)(event-0x20u)<0x5cu) {
         uint16_t connection=(uint16_t)bytes[0]|(uint16_t)((uint16_t)bytes[1]<<8);
         if(audio_log_level()&2u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x32eu, 0x28bu),dm_message,
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 1324u, G2_FW_SINCE(2, 2, 7, 14, 0x32eu, 0x28bu)),dm_message,
                                (uint32_t)connection,(uint32_t)audio_dm_conn_role((uint8_t)connection));
         if((audio_log_level()&1u)||(audio_log_level()&4u))
             (void)compressed_log_output(0x10800000u,dm_message_short,dm_message_short,
                                         (uint32_t)connection,(uint32_t)audio_dm_conn_role((uint8_t)connection));
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 0x4c918e: DM_HW_ERROR_IND starts a BT recovery record and lets the urgent log drain. */
+        if(event==0x79u) {
+            ble_diag_reset_begin(bytes[4]);
+            (void)ble_diag_recov_wait(200u);
+        }
+#endif
         if(connection==0u || audio_dm_conn_role((uint8_t)connection)==0u) {
             audio_ble_comm_master_dispatch_a(message);
             audio_ble_comm_master_dispatch_b(message);
@@ -52,7 +69,7 @@ void audio_ble_handler_4b7d32(uint8_t handler,void *message) {
                 audio_ble_comm_slave_dispatch(message);
             } else {
                 if(audio_log_level()&2u)
-                    audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x33du, 0x29au),block_message);
+                    audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 1351u, G2_FW_SINCE(2, 2, 7, 14, 0x33du, 0x29au)),block_message);
                 if((audio_log_level()&1u)||(audio_log_level()&4u))
                     (void)compressed_log_output(0x0c000000u,block_message_short,block_message_short);
             }

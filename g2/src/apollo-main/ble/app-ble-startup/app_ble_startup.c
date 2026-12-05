@@ -54,7 +54,7 @@ typedef struct {
 _Static_assert(sizeof(ble_atts_ccc_evt_t) == 10u, "attsCccEvt_t");
 
 #define BLE_DM_SCAN_REPORT_IND 0x26u   /* DM event carrying pData/len */
-#define BLE_APP_DELAYED_START_EVT 0xbcu
+#define BLE_APP_DELAYED_START_EVT G2_FW_SINCE(2, 2, 9, 22, 0xc3u, 0xbcu) /* 922 0x4c7b46 */
 #define BLE_CCC_SET_COUNT 6u
 
 extern uint8_t audio_ble_comm_state[];   /* RAM 0x200727f0; +0x56 app handler id */

@@ -1624,3 +1624,31 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   RPC_SystemBleStatusSync 1118->1645; _bleExactleStackInit excess log 944->1471.
 - Next: _bleCommProcMsg 922 port, the handler/init/register trio, then the ATT aggregation block.
 - Bar (dc): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 19:10 — D1d-2: ble.comm ATT aggregation, _bleCommProcMsg/_bleCommHandler/bleCommHandlerInit (build dd)
+- display_ble_comm_proc_msg.c (922 block): ATT aggregation diagnostics 0x4c7b74..0x4c8482 in C: active buckets
+  (RAM 0x20075740, 4 x 10 B), records (0x20075768), drop counters 0x20077264/0x20077266, armed 0x200772f5, record
+  count 0x200772f6, flag 0x200772f4, 30 s wsfTimer 0x20075f04 (event 0xbf). Functions: active_count 0x4c7b74,
+  record_add 0x4c7ba0, find 0x4c7c5e, pack 0x4c7ce2, sat8 0x4c7cf8, pending 0x4c7d0a, arm 0x4c7d54,
+  ble_att_agg_tick 0x4c7d7a (_attAggBucketTick, lines 707/723), ble_att_agg_track 0x4c831e, ble_att_agg_record
+  0x4c8404, ble_att_agg_close 0x4c842e, ble_att_agg_enabled 0x4c846e, ble_att_agg_close_conn 0x4c8482.
+  Each function checked against dlit 922 (d1/attagg.dis).
+- _bleCommProcMsg 922: event 0xbf runs the tick and returns (no slave state update); 0xbc -> 0xc3 (WSF running);
+  DM_CONN_CLOSE_IND closes the connection's ATT buckets after the disc watchdog close, and master-role close logs
+  are skipped while ble_storm_active_4ad1ee(); 0xa6 adds ble_diag_recov_wait(200) after reset_report; new 0x31
+  DM_SEC_PAIR_IND log (L3, 1135); 0x2d adds "[SEC] encrypt fail connId role status" (L1, 1236, after the diag
+  call); 19 log lines moved (890..1266, each checked against d1/procmsg922.dis).
+- _bleCommHandler 922: ATT events set the agg flag from new app_disc helper app_disc_conn_busy_5492ca (in
+  display_ble_discovery_process.c: connId 1..3 with row +11 != 0); DM_HW_ERROR_IND (0x79) calls
+  ble_diag_reset_begin(m[4]) + recov_wait(200) after the DM log; lines 1324/1351.
+- bleCommHandlerInit 922: agg timer handlerId (+12) and event 0xbf (+10). bleDelayedStartCback posts 0xc3.
+  bleStackRegister: no change beyond pools.
+- Not wired here (owned by later stages, listed so nothing is lost):
+  - ENC grace stage (app_ble_peripheral.c 0x474688..0x4748c0 new, APP_BleSlaveWaitSecurityRequestEvt rewrite
+    posting 0xc2): procmsg hooks 0x474720/0x474702(1) in 0x31, 0x474702(0) in 0x2a, 0x4747cc+0x474702(0) in
+    0x2b, 0x47483c in 0x2c (status 0, role 1).
+  - Ring Touch stage: 0x4ade00 (-> 0x4ad664 arm) at the end of 0x2c for role 0.
+  - Callers of track/close/enabled: _bleSlaveProcMsg rewrite 0x471f5e.. (0x471f62/8a/a0, 0x47219c/b6/ca) and
+    0x4af3c6/404/41a, 0x4af722/74e/780; ble_att_agg_record from AppDiscProcAttMsg 0x549350 and the four app_disc
+    sites 0x549606/0x5497a8/0x549934/0x549a16 + APP_BleServerDiscCback 0x54ba0c. Until then the linker drops them.
+- Bar (dd): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

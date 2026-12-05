@@ -144,3 +144,11 @@ void audio_ble_discovery_process_532924(const uint8_t *message){
  * forwarding wrapper in audio/master-dispatch/dm_runtime_bindings.c). */
 __typeof__(audio_ble_discovery_process_532924) audio_ble_comm_dm_dispatch_a
     __attribute__((alias("audio_ble_discovery_process_532924")));
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x5492ca: connId 1..3 with app_disc state (row +11) not idle. */
+uint8_t app_disc_conn_busy_5492ca(uint8_t conn) {
+    if(conn==0u||conn>=4u)return 0u;
+    return audio_ble_subsystem_rows_200733fc[((uint32_t)conn-1u)*16u+11u]!=0u?1u:0u;
+}
+#endif
