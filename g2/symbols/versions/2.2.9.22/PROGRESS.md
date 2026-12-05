@@ -1496,3 +1496,10 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Note: the 922 scan.c .o.log keeps the old 17:4x -Werror text with a new mtime; the .o (17:50:12) is newer than the
   source (17:50:11), so it is current. Not a build problem.
 - Bar (label cs): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:16 — R4b-6: 922 DM_CONN_OPEN_IND (case 39, 0x4af90c..0x4afb94)
+- Role check first, then storm-gated line 1793 "[LE] DM_CONN_OPEN_IND connId=%d role=%d"; scan/reconnect/scene retry
+  resets (replacing connect_wait=0), APP_BleAdvUnsuppress(1), APP_BleFastBudgetAcquire(1) (busy -> 1805 level 2,
+  storm-gated), CPARAM cells reset, _reconnStop("connected"), then the old sequence with lines 1831 (new open log with
+  latency/supTimeout, compact 0x0d000000) and 1847. Old body kept under #else.
+- Bar (label ct): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

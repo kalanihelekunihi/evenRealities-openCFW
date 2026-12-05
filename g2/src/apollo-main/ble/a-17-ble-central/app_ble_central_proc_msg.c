@@ -482,6 +482,11 @@ extern void ble_switch_pending_clear_on_close(void);                        /* 0
 extern uint16_t ble_switch_take_receipt(uint8_t ring_id[6]);                /* 0x4b0278..0x4b0298 */
 extern void RPC_RingSwitchDiscReceiptToPeer(uint16_t tx_id, const uint8_t *ring_id); /* 0x47e222 */
 extern void _reconnEnterDense(void);                                        /* 0x4b2448 */
+extern void APP_BleScanRetryReset(void);                                    /* 0x4b2254 */
+extern void APP_BleSceneRetryReset(void);                                   /* 0x4b23b8 */
+extern int32_t APP_BleAdvUnsuppress(uint8_t reason);                        /* 0x47408c */
+extern int32_t APP_BleFastBudgetAcquire(uint8_t link);                      /* 0x47a382 */
+extern uint8_t g2_ring_cparam_current, g2_ring_cparam_inflight, g2_ring_cparam_queued; /* 0x200772fb/0x20004d7d/0x20004d7e */
 extern void _reconnEnterGuard(void);                                        /* 0x4b24d8 */
 static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
 {
@@ -782,6 +787,52 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         _bleMasterScanReport(msg);
         break;
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case DM_CONN_OPEN_IND: { /* 922 0x4af90c */
+        if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
+            break;
+        MASTER_LOG_NS(3u, fn_proc_msg, 1793u, 0x0c800000u, "[LE] DM_CONN_OPEN_IND connId=%d role=%d",
+                      conn_id, DmConnRole(conn_id));
+        APP_BleScanRetryReset();
+        APP_BleReconnRetryReset();
+        APP_BleSceneRetryReset();
+        (void)APP_BleAdvUnsuppress(1u);
+        if (APP_BleFastBudgetAcquire(1u) != 0)
+            MASTER_LOG_NS(2u, fn_proc_msg, 1805u, 0x08000000u, "[CPARAM] ring open but fast budget busy (debug placeholder?)");
+        g2_ring_cparam_current = 0u;
+        g2_ring_cparam_inflight = 0xffu;
+        g2_ring_cparam_queued = 0xffu;
+        _reconnStop("connected");
+        audio_ble_master_open_connection = 0u;
+        _SetRingLinkState(RING_LINK_CONNECTED, RING_LINK_REASON(RING_LINK_REASON_CONN_OPEN_IND, "DM_CONN_OPEN_IND"));
+        (void)fw_event_loop_remove_delayed(EVT_CB(_masterConnectCancel));
+        _bleMasterGetCB(msg);
+        ble_diag_link_open(2u);
+        {
+            const uint8_t *m = (const uint8_t *)(const void *)msg;
+            master_conn_interval = (uint16_t)(m[16] | (m[17] << 8));
+            master_conn_latency = (uint16_t)(m[18] | (m[19] << 8));
+            master_conn_timeout = (uint16_t)(m[20] | (m[21] << 8));
+            uint16_t intv = (uint16_t)(m[16] | (m[17] << 8)), lat = (uint16_t)(m[18] | (m[19] << 8)),
+                     sto = (uint16_t)(m[20] | (m[21] << 8));
+            MASTER_LOG(3u, fn_proc_msg, 1831u, 0x0d000000u,
+                       "ring conn open connInterval=%d (%d ms) latency=%d supTimeout=%d ms",
+                       intv, (int32_t)intv * 1250 / 1000, lat, (int32_t)sto * 10000 / 1000);
+        }
+        if (msg->open.conn_interval < 25u)
+            g2_ble_master_short_interval_tick = osKernelGetTickCount();
+        else
+            g2_ble_master_short_interval_tick = 0u;
+        (void)fw_event_loop_remove_delayed(central_publish_ring_link_ready_work_004a285c);
+        fw_event_loop_push_delayed(central_publish_ring_link_ready_work_004a285c, 0u, 6000u);
+        uint8_t paired = app_db_paired_count_47a676(1u);
+        MASTER_LOG(3u, fn_proc_msg, 1847u, 0x0c400000u, "Current paired devices: Master=%d", paired);
+        DmConnReadRssi(conn_id);
+        (void)fw_event_loop_remove_delayed(APP_MasterReadRssiEvent);
+        fw_event_loop_push_delayed(APP_MasterReadRssiEvent, 0u, 5000u);
+        break;
+    }
+#else
     case DM_CONN_OPEN_IND: {
         MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 0x2b9u, 0x262u), 0x10800000u, "DM_CONN_OPEN_IND connId = %d, role = %d",
                    conn_id, DmConnRole(conn_id));
@@ -817,6 +868,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
 #endif
         break;
     }
+#endif
 
     case DM_CONN_CLOSE_IND:
         master_conn_close(msg, conn_id);
