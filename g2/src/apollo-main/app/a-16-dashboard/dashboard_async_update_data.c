@@ -18,6 +18,11 @@
  * VFP conversions (profile g2-apollo-main-20). */
 #include <stdint.h>
 #include <stdbool.h>
+#include "../../include/g2_fw_version.h"
+
+/* 2.2.9.22 0x4aa448: every log line moves +33; the stock detail/refresh/all-received logs go from level 3 to 4. */
+#define DL(x) ((x) + G2_FW_SINCE(2, 2, 9, 22, 33u, 0u))
+#define DLV3TO4 G2_FW_SINCE(2, 2, 9, 22, 4u, 3u)
 
 #define DASHBOARD_APP 1u
 #define DASHBOARD_MSG_SETTINGS 1u
@@ -227,7 +232,7 @@ static int32_t post_event(uint8_t type)
 static void update_settings(const uint8_t *p)
 {
     uint8_t *const st = g2_dashboard_state;
-    log_plain(4u, 0x1edu, 0x10000000u, off_settings, off_settings_short);
+    log_plain(4u, DL(0x1edu), 0x10000000u, off_settings, off_settings_short);
     (void)osMutexAcquire(g2_dashboard_mutex_200743a8, WAIT_FOREVER);
     U16(st, 0x0a) = (uint16_t)U32(p, P_TILE_COUNT);
     for (uint32_t i = 0u; i < U32(p, P_TILE_COUNT); i++)
@@ -237,18 +242,18 @@ static void update_settings(const uint8_t *p)
         st[0x1a + i] = p[P_WIDGETS + i];
     (void)osMutexRelease(g2_dashboard_mutex_200743a8);
     U32(audio_setting_unit_record_get_466010(), 0x18) = U32(p, P_TIME_FORMAT);
-    log_value(3u, 0x1feu, 0x0c400000u, time_format, time_format_short, U32(p, P_TIME_FORMAT));
+    log_value(3u, DL(0x1feu), 0x0c400000u, time_format, time_format_short, U32(p, P_TIME_FORMAT));
     audio_uart_ring_unpair_commit_hand_466016();
     if (dashboard_ui_ready()) {
         int32_t ret = post_event(DASHBOARD_MSG_SETTINGS);
-        log_value(4u, 0x206u, 0x10400000u, update_ret, update_ret_short, (uint32_t)ret);
+        log_value(4u, DL(0x206u), 0x10400000u, update_ret, update_ret_short, (uint32_t)ret);
     }
 }
 
 static void update_weather(const uint8_t *p)
 {
     uint8_t *const st = g2_dashboard_state;
-    log_plain(4u, 0x20bu, 0x10000000u, off_weather, off_weather_short);
+    log_plain(4u, DL(0x20bu), 0x10000000u, off_weather, off_weather_short);
     (void)osMutexAcquire(g2_dashboard_mutex_200743a8, WAIT_FOREVER);
     st[0x20] = 1u;
     U32(st, 0x24) = U32(p, 0x24);
@@ -267,7 +272,7 @@ static void update_weather(const uint8_t *p)
     (void)osMutexRelease(g2_dashboard_mutex_200743a8);
     if (dashboard_ui_ready()) {
         int32_t ret = post_event(DASHBOARD_MSG_SETTINGS);
-        log_value(4u, 0x222u, 0x10400000u, screen_on_ret, screen_on_ret_short, (uint32_t)ret);
+        log_value(4u, DL(0x222u), 0x10400000u, screen_on_ret, screen_on_ret_short, (uint32_t)ret);
     }
 }
 
@@ -276,22 +281,22 @@ static uint32_t update_stock(const uint8_t *p)
     uint8_t *const ui = g2_dashboard_stock_ui_20378974;
     bool all_received;
 
-    log_plain(4u, 0x27au, 0x10000000u, off_stock, off_stock_short);
-    log_pair(4u, 0x27bu, 0x10800000u, stock_counts, stock_counts_short, U32(p, P_STOCK_TOTAL),
+    log_plain(4u, DL(0x27au), 0x10000000u, off_stock, off_stock_short);
+    log_pair(4u, DL(0x27bu), 0x10800000u, stock_counts, stock_counts_short, U32(p, P_STOCK_TOTAL),
              U32(p, P_STOCK_NUM));
     if (U32(p, P_STOCK_TOTAL) == 0u) {
-        log_plain(4u, 0x27fu, 0x10000000u, stock_zero, stock_zero_short);
+        log_plain(4u, DL(0x27fu), 0x10000000u, stock_zero, stock_zero_short);
         dashboard_clear_stock_ui_data_49c668();
         g2_dashboard_stock_received_200743ac = 0u;
         g2_dashboard_stock_total_200743b0 = 0u;
         if (dashboard_ui_ready()) {
             int32_t ret = post_event(DASHBOARD_MSG_STOCK);
-            log_value(4u, 0x28cu, 0x10400000u, stock_clear_sent, stock_clear_sent_short, (uint32_t)ret);
+            log_value(4u, DL(0x28cu), 0x10400000u, stock_clear_sent, stock_clear_sent_short, (uint32_t)ret);
         }
         return 0u;
     }
     if (U32(p, P_STOCK_NUM) >= STOCK_NUM_LIMIT) {
-        log_value(1u, 0x293u, 0x04400000u, stock_invalid, stock_invalid_short, U32(p, P_STOCK_NUM));
+        log_value(1u, DL(0x293u), 0x04400000u, stock_invalid, stock_invalid_short, U32(p, P_STOCK_NUM));
         return 0u;
     }
 
@@ -307,30 +312,30 @@ static uint32_t update_stock(const uint8_t *p)
     for (uint32_t o = 0x20u; o <= 0x3cu; o += 4u)
         U32(ui, 0x100 + o) = U32(p, P_STOCK_VALUES + o);
     if (LOG_EXT_ON())
-        audio_log_extended(3u, module_tag, source_file, fn, 0x2aau, stock_code, p + P_STOCK_CODE,
+        audio_log_extended(DLV3TO4, module_tag, source_file, fn, DL(0x2aau), stock_code, p + P_STOCK_CODE,
                            p + P_STOCK_COMPANY, U32(p, P_STOCK_POINT_TOTAL));
     if (LOG_CMP_ON())
-        (void)compress_log_output(0x0cc00000u, stock_code_short, stock_code_short, p + P_STOCK_CODE,
+        (void)compress_log_output(G2_FW_SINCE(2, 2, 9, 22, 0x10c00000u, 0x0cc00000u), stock_code_short, stock_code_short, p + P_STOCK_CODE,
                                   p + P_STOCK_COMPANY, U32(p, P_STOCK_POINT_TOTAL));
     if (LOG_EXT_ON())
-        audio_log_extended(3u, module_tag, source_file, fn, 0x2abu, stock_range,
+        audio_log_extended(DLV3TO4, module_tag, source_file, fn, DL(0x2abu), stock_range,
                            (double)F32(p, P_STOCK_DAY_HIGH), (double)F32(p, P_STOCK_DAY_LOW),
                            (double)F32(p, P_STOCK_DARK_PRICE));
     if (LOG_CMP_ON())
-        (void)compress_log_output(0x0cc00000u, stock_range_short, stock_range_short,
+        (void)compress_log_output(G2_FW_SINCE(2, 2, 9, 22, 0x10c00000u, 0x0cc00000u), stock_range_short, stock_range_short,
                                   (double)F32(p, P_STOCK_DAY_HIGH), (double)F32(p, P_STOCK_DAY_LOW),
                                   (double)F32(p, P_STOCK_DARK_PRICE));
     if (LOG_EXT_ON())
-        audio_log_extended(3u, module_tag, source_file, fn, 0x2acu, stock_price,
+        audio_log_extended(DLV3TO4, module_tag, source_file, fn, DL(0x2acu), stock_price,
                            (double)F32(p, P_STOCK_CHANGE_PCT), (double)F32(p, P_STOCK_CURRENT));
     if (LOG_CMP_ON())
-        (void)compress_log_output(0x0c800000u, stock_price_short, stock_price_short,
+        (void)compress_log_output(G2_FW_SINCE(2, 2, 9, 22, 0x10800000u, 0x0c800000u), stock_price_short, stock_price_short,
                                   (double)F32(p, P_STOCK_CHANGE_PCT), (double)F32(p, P_STOCK_CURRENT));
     if (LOG_EXT_ON())
-        audio_log_extended(3u, module_tag, source_file, fn, 0x2adu, stock_trend, U32(p, P_STOCK_TREND),
+        audio_log_extended(DLV3TO4, module_tag, source_file, fn, DL(0x2adu), stock_trend, U32(p, P_STOCK_TREND),
                            (double)F32(p, P_STOCK_OPEN));
     if (LOG_CMP_ON())
-        (void)compress_log_output(0x0c800000u, stock_trend_short, stock_trend_short, U32(p, P_STOCK_TREND),
+        (void)compress_log_output(G2_FW_SINCE(2, 2, 9, 22, 0x10800000u, 0x0c800000u), stock_trend_short, stock_trend_short, U32(p, P_STOCK_TREND),
                                   (double)F32(p, P_STOCK_OPEN));
     audio_uart_checksum_copy(ui + 0x140, p + P_STOCK_POINTS, 0x2e4u);
     stock_page_push_data_4e9e32(ui, U32(p, P_STOCK_NUM), U32(p, P_STOCK_TOTAL));
@@ -338,19 +343,19 @@ static uint32_t update_stock(const uint8_t *p)
 
     if (U32(p, P_STOCK_TOTAL) != 0u) {
         if (g2_dashboard_stock_total_200743b0 != U32(p, P_STOCK_TOTAL)) {
-            log_pair(4u, 0x2b9u, 0x10800000u, stock_total_changed, stock_total_changed_short,
+            log_pair(4u, DL(0x2b9u), 0x10800000u, stock_total_changed, stock_total_changed_short,
                      g2_dashboard_stock_total_200743b0, U32(p, P_STOCK_TOTAL));
             g2_dashboard_stock_total_200743b0 = U32(p, P_STOCK_TOTAL);
             g2_dashboard_stock_received_200743ac = 0u;
         } else if (g2_dashboard_stock_total_200743b0 < g2_dashboard_stock_received_200743ac) {
-            log_pair(4u, 0x2bfu, 0x10800000u, counter_overflow, counter_overflow_short,
+            log_pair(4u, DL(0x2bfu), 0x10800000u, counter_overflow, counter_overflow_short,
                      g2_dashboard_stock_received_200743ac, g2_dashboard_stock_total_200743b0);
             g2_dashboard_stock_received_200743ac = 0u;
         }
         g2_dashboard_stock_total_200743b0 = U32(p, P_STOCK_TOTAL);
     }
     g2_dashboard_stock_received_200743ac++;
-    log_pair(4u, 0x2c7u, 0x10800000u, stock_received, stock_received_short,
+    log_pair(4u, DL(0x2c7u), 0x10800000u, stock_received, stock_received_short,
              g2_dashboard_stock_received_200743ac, g2_dashboard_stock_total_200743b0);
     all_received = g2_dashboard_stock_total_200743b0 <= g2_dashboard_stock_received_200743ac;
     /* Stock (0x49d834) reads the service mode before it tests all_received. */
@@ -358,13 +363,13 @@ static uint32_t update_stock(const uint8_t *p)
     if (all_received && mode == 1u && audio_log_wake_allowed() == 1u &&
         audio_quicklist_refresh_enabled_4434d0(DASHBOARD_APP) == 1u) {
         int32_t ret = post_event(DASHBOARD_MSG_STOCK);
-        log_value(3u, 0x2d8u, 0x0c400000u, stock_refresh, stock_refresh_short, (uint32_t)ret);
+        log_value(DLV3TO4, DL(0x2d8u), G2_FW_SINCE(2, 2, 9, 22, 0x10400000u, 0x0c400000u), stock_refresh, stock_refresh_short, (uint32_t)ret);
     } else if (!all_received) {
-        log_pair(4u, 0x2dau, 0x10800000u, stock_waiting, stock_waiting_short,
+        log_pair(4u, DL(0x2dau), 0x10800000u, stock_waiting, stock_waiting_short,
                  g2_dashboard_stock_received_200743ac, g2_dashboard_stock_total_200743b0);
     }
     if (all_received) {
-        log_plain(3u, 0x2dfu, 0x0c000000u, stock_all, stock_all_short);
+        log_plain(DLV3TO4, DL(0x2dfu), G2_FW_SINCE(2, 2, 9, 22, 0x10000000u, 0x0c000000u), stock_all, stock_all_short);
         g2_dashboard_stock_received_200743ac = 0u;
     }
     return 0u;
@@ -375,12 +380,12 @@ static void update_schedule(const uint8_t *p)
     uint8_t *const staging = g2_dashboard_schedule_staging_200e67f8;
     uint8_t *const ui = g2_dashboard_schedule_ui_2011df34;
 
-    log_plain(4u, 0x2e5u, 0x10000000u, off_schedule, off_schedule_short);
-    log_value(4u, 0x2e6u, 0x10400000u, sched_authority, sched_authority_short, U32(p, P_SCHED_AUTHORITY));
-    log_pair(4u, 0x2e7u, 0x10800000u, sched_counts, sched_counts_short, U32(p, P_SCHED_NUM),
+    log_plain(4u, DL(0x2e5u), 0x10000000u, off_schedule, off_schedule_short);
+    log_value(4u, DL(0x2e6u), 0x10400000u, sched_authority, sched_authority_short, U32(p, P_SCHED_AUTHORITY));
+    log_pair(4u, DL(0x2e7u), 0x10800000u, sched_counts, sched_counts_short, U32(p, P_SCHED_NUM),
              U32(p, P_SCHED_TOTAL));
     if (U32(p, P_SCHED_TOTAL) == 0u) {
-        log_plain(4u, 0x2ebu, 0x10000000u, sched_zero, sched_zero_short);
+        log_plain(4u, DL(0x2ebu), 0x10000000u, sched_zero, sched_zero_short);
         dashboard_clear_calendar_ui_data_49c728();
         (void)osMutexAcquire(g2_dashboard_mutex_200743a8, WAIT_FOREVER);
         g2_dashboard_schedule_authority_2011efb8 = U32(p, P_SCHED_AUTHORITY);
@@ -388,7 +393,7 @@ static void update_schedule(const uint8_t *p)
         if ((uint8_t)audio_uart_service_mode() == 1u && audio_log_wake_allowed() == 1u &&
             audio_quicklist_refresh_enabled_4434d0(DASHBOARD_APP) == 1u) {
             int32_t ret = post_event(DASHBOARD_MSG_CALENDAR);
-            log_value(4u, 0x2f8u, 0x10400000u, sched_clear_sent, sched_clear_sent_short, (uint32_t)ret);
+            log_value(4u, DL(0x2f8u), 0x10400000u, sched_clear_sent, sched_clear_sent_short, (uint32_t)ret);
         }
         return;
     }
@@ -420,10 +425,11 @@ static void update_schedule(const uint8_t *p)
         audio_uart_buffer_zero(g2_dashboard_event_buffer_200e3f20, sizeof g2_dashboard_event_buffer_200e3f20, 0u);
         g2_dashboard_event_buffer_200e3f20[0] = DASHBOARD_MSG_CALENDAR;
         int32_t ret = async_request_display_reflash_45aaca(DASHBOARD_APP, g2_dashboard_event_buffer_200e3f20, 1u, 500u);
-        log_value(4u, 0x317u, 0x10400000u, sched_update_sent, sched_update_sent_short, (uint32_t)ret);
+        log_value(4u, DL(0x317u), 0x10400000u, sched_update_sent, sched_update_sent_short, (uint32_t)ret);
     }
 }
 
+/* 2.2.9.22 0x4aa448 */
 uint32_t dashboard_async_update_data_49ce14(uint8_t *parsed)
 {
     const uint8_t *const p = parsed;
@@ -431,7 +437,7 @@ uint32_t dashboard_async_update_data_49ce14(uint8_t *parsed)
     if (U8(p, P_NEWS_INFO) != 0u)
         return 2u;
     if (U8(p, P_NEWS_V2) != 0u) {
-        log_plain(4u, 0x1eau, 0x10000000u, off_news_v2, off_news_v2_short);
+        log_plain(4u, DL(0x1eau), 0x10000000u, off_news_v2, off_news_v2_short);
         return 0u;
     }
     if (U8(p, P_HAS_SETTINGS) != 0u) {
@@ -443,8 +449,8 @@ uint32_t dashboard_async_update_data_49ce14(uint8_t *parsed)
         return 0u;
     }
     if (U8(p, P_HAS_NEWS) != 0u) {
-        log_plain(4u, 0x226u, 0x10000000u, off_news, off_news_short);
-        log_plain(3u, 0x227u, 0x0c000000u, news_drop, news_drop_short);
+        log_plain(4u, DL(0x226u), 0x10000000u, off_news, off_news_short);
+        log_plain(3u, DL(0x227u), 0x0c000000u, news_drop, news_drop_short);
         return 2u;
     }
     if (U8(p, P_HAS_STOCK) != 0u)

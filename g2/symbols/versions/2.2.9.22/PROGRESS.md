@@ -3006,6 +3006,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - 20 later lines move -9 (SSM_L), checked per site against 922 (913..1056); the rest of the body is pool/width noise only.
 - Old long-press strings gated out of 922. Untestable in sim: idle touch/IMU input events.
 
+### 05:42 CST: dashboard_async_update_data 0x4aa448 (bar gp full)
+- dashboard_async_update_data.c (file had no version gating; now includes g2_fw_version.h). All 29 log sites +33 (DL),
+  stock detail logs 682..685 and refresh/all-received 728/735 go L3->L4 with matching compact masks. Nothing else changed
+  (per-site list vs stock; tsv new size 3322 is short, real body runs to ~0x4ab1d0).
+- linecheck.py now also lists LOGONLY (line + level/mask only) and flags "?" when tsv sizes differ (prefix compared only).
+  On track-gm: 1 LOGONLY? (this one), 4 LINEONLY? and 3 IDENTICAL? changed-todo candidates; each still needs a per-site check.
+- Untestable in sim: phone dashboard packets.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
