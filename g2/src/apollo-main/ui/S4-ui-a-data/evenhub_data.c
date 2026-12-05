@@ -1011,6 +1011,10 @@ uint8_t g2_evenhub_foreground; /* RAM 0x20074fc3 */
 
 uint8_t g2_evenhub_timeout_page; /* RAM 0x20074fc4 */
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+uint8_t g2_evenhub_press_held; /* RAM 0x20077365 */
+#endif
+
 __attribute__((aligned(4))) uint8_t g2_evenhub_tx_buffer_203362c4[G2_FW_SINCE(2, 2, 9, 22, 0x433e, 0x38ec)]; /* RAM 0x203362c4; extern view: uint8_t g2_evenhub_tx_buffer_203362c4[EVENHUB_TX_BUFFER_SIZE]; */
 
 __attribute__((aligned(4))) uint8_t g2_evenhub_parser_msg[G2_FW_SINCE(2, 2, 9, 22, 0x4088, 0x3758)]; /* RAM 0x2033d3f0; extern view: evenhub_parser_msg_t g2_evenhub_parser_msg; */

@@ -2361,6 +2361,24 @@ not a text container" text; timeout-exit and shutdown-exit go through the new ev
 1729/1731/1748/1754/1759, shutdown 1768/1775/1784/1789, audio 1806, cmd 1816). Then the parser create/rebuild
 menu validate (0x4ec742 / 0x4ecc14), same/different widget id, page_create/rebuild apply.
 
+### evenhub E3b: evenhub_request_exit + 922 page event handler (about 00:20 Mac clock; bar eq)
+- evenhub_main.c, 922: evenhub_main_app_is_overlay_4f3ba8 (apps 4 / 7) and evenhub_request_exit_4f3bba (lines 82,
+  90, 104, 107): drop when exit_pending (0x20076860) is already 1; no manager/root -> stop display (master); else
+  exit_pending 1, getRunningAppID, stop a non-overlay foreground app first (master), dimmed 0, opacity 255,
+  Common_Fadeout. evenhub_main_exit_pending_set_4e0ca0 is gone in 922 (gated out; it was "removed" in the diff).
+  RequestDisplayStop's extern now returns int32_t (stock checks it in request_exit; older callers ignore it).
+- evenhub_page_event_handler 922: foregroundID 0x111 also does not dim (lines 175/178); FOREGROUND sets
+  foreground first and, while exit_pending is 1, clears dimmed and re-sends RequestDisplayStop on the master (line
+  196) instead of restoring opacity (203); double click 254/262; new page events 8 (master: g2_evenhub_press_held
+  0x20077365 = 1, system event 9) and 0x4a (if held: clear, system event 10); SYSTEM_EXIT_NOTIFY -> request_exit,
+  exit record, lines 282/288. find_node_by_id line 158. New RAM byte g2_evenhub_press_held (evenhub_data.c).
+- Reflash handler: timeout-page exit and phone shutdown exit call evenhub_request_exit (stock 0x4a4790 /
+  0x4a4a2a); lines 1714/1722 and shutdown 1768/1775/1784/1789.
+Still open for the reflash handler: cmd 23 switch response, private event 0x51 menu timeout, list click code,
+text upgrade (type check, field 14 consumer 0x4f15fe, new not-found text), remaining lines (private 1556, found
+1563, not found 1678, shutdown-in-progress 1686, rebuild 1693/1695/1700, text 1729/1731/1748/1754/1759, audio
+1806, cmd 1816). evenhub_ui_event_handler 922 (menu tick 0x4f486a / exit 0x4f4996, lines) not done yet.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

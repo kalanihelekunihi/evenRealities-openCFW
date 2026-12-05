@@ -85,7 +85,11 @@ extern int32_t common_text_container_inject_event_4e033c(void *text, uint8_t eve
 extern int32_t common_image_container_set_data_4dc5ae(void *image, const void *data, uint32_t len);
 
 /* EvenHub main / data parser. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void evenhub_request_exit_4f3bba(void); /* evenhub_main.c: replaces fade-out + exit_pending_set */
+#else
 extern void evenhub_main_exit_pending_set_4e0ca0(void);        /* RAM 0x200745c4 = 1 */
+#endif
 extern void evenhub_main_shutdown_state_set_4e0cb2(uint32_t v); /* RAM 0x200745b8 = v */
 extern void evenhub_main_audio_ack_clear_4e0cba(void);         /* RAM 0x200745ac = 0 */
 extern void evenhub_main_timeout_page_set_4e0cc4(void);        /* RAM byte 0x20074fc4 = 1 */
@@ -844,7 +848,7 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
 
     case EVENHUB_CMD_TIMEOUT_PAGE:
         if ((uint8_t)msg->value == 0u) {
-            EH_LOG(4, rf_fn, 0x671, 0x10000000u, rf_tmo_enter, rf_tmo_enter_s);
+            EH_LOG(4, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1714, 0x671), 0x10000000u, rf_tmo_enter, rf_tmo_enter_s);
             evenhub_unbind_event_container_494484(mgr);
             evenhub_container_list_destroy_493d02(mgr);
             audio_uart_page_44d878(mgr->parent);
@@ -852,9 +856,13 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
             evenhub_main_timeout_page_set_4e0cc4();
             mgr->timeout_page = 1u;
         } else if ((uint8_t)msg->value == 1u) {
-            EH_LOG(4, rf_fn, 0x679, 0x10000000u, rf_tmo_exit, rf_tmo_exit_s);
+            EH_LOG(4, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1722, 0x679), 0x10000000u, rf_tmo_exit, rf_tmo_exit_s);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            evenhub_request_exit_4f3bba();
+#else
             Common_Fadeout_Anim_Start_4641b6(mgr->parent, EVENHUB_APP_ID);
             evenhub_main_exit_pending_set_4e0ca0();
+#endif
         }
         break;
 
@@ -885,26 +893,30 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
 
     case EVENHUB_CMD_SHUTDOWN:
         if (which != EVENHUB_WHICH_SHUTDOWN) {
-            EH_LOG(1, rf_fn, 0x6b2, 0x4400000u, rf_which, rf_which_s, which);
+            EH_LOG(1, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1789, 0x6b2), 0x4400000u, rf_which, rf_which_s, which);
             (void)evenhub_send_reply_4d9c86(10u, msg->seq, 0xcu, 0xbu);
             break;
         }
-        EH_LOG(4, rf_fn, 0x69c, 0x10000000u, rf_shut, rf_shut_s);
+        EH_LOG(4, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1768, 0x69c), 0x10000000u, rf_shut, rf_shut_s);
         (void)evenhub_send_reply_4d9c86(10u, msg->seq, 0xcu, 10u);
         if (msg->value == 0u) {
             evenhub_main_shutdown_state_set_4e0cb2(1u);
-            EH_LOG(4, rf_fn, 0x6a3, 0x10000000u, rf_exit_now, rf_exit_now_s);
+            EH_LOG(4, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1775, 0x6a3), 0x10000000u, rf_exit_now, rf_exit_now_s);
             if (mgr->parent == NULL)
                 break;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            evenhub_request_exit_4f3bba();
+#else
             Common_Fadeout_Anim_Start_4641b6(mgr->parent, EVENHUB_APP_ID);
             evenhub_main_exit_pending_set_4e0ca0();
+#endif
             record = g2_evenhub_exit_record_init;
             record.widget = evenhub_main_widget_id_4935fe();
             audio_uart_ring_wear_persist_48eb32(EVENHUB_EXIT_RECORD_KEY, 2u, &record);
         } else {
             evenhub_main_shutdown_state_set_4e0cb2(1u);
             if (audio_uart_device_role_get() == EVENHUB_ROLE_MASTER) {
-                EH_LOG(4, rf_fn, 0x6ad, 0x10000000u, rf_popup, rf_popup_s);
+                EH_LOG(4, rf_fn, G2_FW_SINCE(2, 2, 9, 22, 1784, 0x6ad), 0x10000000u, rf_popup, rf_popup_s);
                 system_close_page_factory_0046ae9c(1u, EVENHUB_APP_ID);
             }
         }
