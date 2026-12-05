@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 extern uint32_t audio_uart_case_sync_event_510a0c(const uint8_t *,uint32_t);
@@ -16,26 +16,26 @@ static const char function_name[]="BoxDetect_common_data_handler";
 
 static void log0(uint8_t level,uint32_t line,const char *message,uint32_t code,const char *compact)
 {
-    if (audio_log_level()&2u)
+    if (audio_log_flags()&2u)
         audio_log_extended(level,module,path,function_name,line,message);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact);
 }
 static void log1(uint8_t level,uint32_t line,const char *message,uint32_t code,
                  const char *compact,uint32_t value)
 {
-    if (audio_log_level()&2u)
+    if (audio_log_flags()&2u)
         audio_log_extended(level,module,path,function_name,line,message,value);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact,value);
 }
 static void log_bad(const uint8_t *raw,uint32_t length)
 {
     static const char message[]="Invalid case sync data: raw_data=%p, len=%d";
     static const char compact[]="[box.detect]Invalid case sync data: raw_data=%p, len=%d";
-    if (audio_log_level()&2u)
+    if (audio_log_flags()&2u)
         audio_log_extended(1u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 0x33fu, G2_FW_SINCE(2, 2, 7, 14, 0x32fu, 0x2fcu)),message,raw,length);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x04800000u,compact,compact,raw,length);
 }
 

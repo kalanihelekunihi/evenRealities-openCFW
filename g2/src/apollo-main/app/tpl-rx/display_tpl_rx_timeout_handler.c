@@ -3,7 +3,7 @@
 extern uint8_t audio_tpl_contexts[4u * 56u]; /* TPL_Init owns exact 0xe0 clear */
 extern void tpl_context_free_004b8ba2(uint8_t *);
 extern void audio_tpl_response(uint8_t pipe, uint8_t sync, uint8_t service, uint8_t code); /* native 0x4b9012 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
@@ -21,10 +21,10 @@ static const char already_short[] = "[prot.tran]TPL_RxPacketTimeoutHandler: ctx 
 static const char not_found[] = "TPL_RxPacketTimeoutHandler: ctx not found, may have been freed already";
 static const char not_found_short[] = "[prot.tran]TPL_RxPacketTimeoutHandler: ctx not found, may have been freed already";
 
-static uint8_t extended(void) { return (audio_log_level() & 2u) != 0u; }
+static uint8_t extended(void) { return (audio_log_flags() & 2u) != 0u; }
 static uint8_t compact(void)
 {
-    return (audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u;
+    return (audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u;
 }
 static void diagnostic(uint32_t line, const char *plain, const char *short_text,
                        uint32_t mask)

@@ -15,7 +15,7 @@ extern void audio_pb_ostream_from_buffer(struct case_ostream *,void *,uint32_t);
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern uint32_t audio_pb_encode(struct case_ostream *,const void *,const void *);
 extern uint32_t audio_ring_pb_tx_ble_475c1a(uint32_t,uint32_t,const void *,uint32_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 static const char module[]="pb.glasses_case";
@@ -24,23 +24,23 @@ static const char function_name[]="APP_PbNotifyEncodeGlassesCaseInfo";
 static const char none[]="(none)";
 static void log0(uint8_t level,uint32_t line,const char *message,uint32_t code,const char *compact)
 {
-    if (audio_log_level()&2u) audio_log_extended(level,module,path,function_name,line,message);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if (audio_log_flags()&2u) audio_log_extended(level,module,path,function_name,line,message);
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact);
 }
 static void log1(uint8_t level,uint32_t line,const char *message,uint32_t code,
                  const char *compact,uint32_t value)
 {
-    if (audio_log_level()&2u) audio_log_extended(level,module,path,function_name,line,message,value);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if (audio_log_flags()&2u) audio_log_extended(level,module,path,function_name,line,message,value);
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(code,compact,compact,value);
 }
 static void log_error(const char *why)
 {
     static const char message[]="Encoding failed: %s\n";
     static const char compact[]="[pb.glasses_case]Encoding failed: %s\n";
-    if (audio_log_level()&2u) audio_log_extended(1u,module,path,function_name,0xa7u,message,why);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if (audio_log_flags()&2u) audio_log_extended(1u,module,path,function_name,0xa7u,message,why);
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x04400000u,compact,compact,why);
 }
 

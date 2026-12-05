@@ -11,7 +11,7 @@ extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern uint8_t audio_uart_device_role_get(void);
 extern int32_t audio_cmsis_queue_put(void *,const void *,uint8_t,uint32_t);
 extern void audio_delay_scheduler_assert(void);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
@@ -19,11 +19,11 @@ static const char module[]="sync.module.api";
 static const char path[]=G2_STOCK_ROOT "\\framework\\sync\\sync_interface_api.c";
 static const char function[]="SendStartUpCommandtoScheduleManager";
 #define LOG(level,line,mask,plain,compact,...) do { \
-    uint32_t flags=audio_log_level(); \
+    uint32_t flags=audio_log_flags(); \
     if((flags&2u)!=0u) \
         audio_log_extended(level,module,path,function,line,plain,##__VA_ARGS__); \
-    flags=audio_log_level(); \
-    if((flags&1u)!=0u || (audio_log_level()&4u)!=0u) \
+    flags=audio_log_flags(); \
+    if((flags&1u)!=0u || (audio_log_flags()&4u)!=0u) \
         (void)compressed_log_output(mask,compact,compact,##__VA_ARGS__); \
 } while(0)
 

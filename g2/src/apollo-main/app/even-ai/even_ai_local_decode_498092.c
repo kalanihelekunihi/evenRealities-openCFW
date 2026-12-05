@@ -10,7 +10,7 @@ extern void audio_even_ai_state_unlock_4e1fbe(void);
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
 extern uint32_t audio_even_ai_encode_ctrl_4e3788(uint32_t, const void *);
 extern uint32_t audio_even_ai_encode_vad_4e3b80(uint32_t, const void *);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
@@ -32,10 +32,10 @@ static const char action_short[] = "[service.evenAI][evenai]action_id = %d, acti
 static void log_event(uint8_t severity, uint32_t line, uint32_t format,
                       const char *message, const char *short_message,
                       uint32_t a, uint32_t b) {
-    if (audio_log_level() & 2u)
+    if (audio_log_flags() & 2u)
         audio_log_extended(severity, module, source, function, line, message, a, b);
-    uint32_t level = audio_log_level();
-    if ((level & 1u) || (audio_log_level() & 4u))
+    uint32_t level = audio_log_flags();
+    if ((level & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(format, short_message, short_message, a, b);
 }
 

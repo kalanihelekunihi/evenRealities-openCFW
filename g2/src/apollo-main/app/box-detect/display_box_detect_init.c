@@ -9,7 +9,7 @@ extern uint8_t audio_box_reconnect_timer_control_block[44]; /* RAM 0x200736a8 */
 extern void audio_box_detect_timer_callback_4ac016(void *);
 extern void audio_box_reconnect_timer_callback_4ac020(void *);
 extern void *audio_uart_timer_new(void (*)(void *),uint32_t,void *,const void *); /* selected 0x4493b0 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="box.detect";
@@ -20,8 +20,8 @@ static const char second_name[]="ring_reconnect_timer";
 static const struct timer_attributes first_attrs={first_name,0u,audio_box_detect_timer_control_block,44u};
 static const struct timer_attributes second_attrs={second_name,0u,audio_box_reconnect_timer_control_block,44u};
 static void failure(uint32_t line,const char *plain,const char *short_message) {
-    if(audio_log_level()&2u)audio_log_extended(1u,module,path,function,line,plain);
-    if((audio_log_level()&1u)||(audio_log_level()&4u))
+    if(audio_log_flags()&2u)audio_log_extended(1u,module,path,function,line,plain);
+    if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x04000000u,short_message,short_message);
 }
 void audio_box_detect_init_4ac02a(void) {

@@ -6,7 +6,7 @@ extern uint8_t audio_uart_case_soc_4acaa0(void);
 extern uint8_t audio_uart_case_charge_4acaac(void);
 extern uint8_t audio_uart_case_lid_4acab4(void);
 extern uint32_t audio_uart_case_status(void); /* 0x4acad0 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 extern uint32_t audio_ota_transfer_active(void); /* 0x4487ac */
@@ -26,10 +26,10 @@ void audio_uart_case_notify_4abec8(void)
     packet[1]=audio_uart_case_charge_4acaac();
     packet[2]=audio_uart_case_lid_4acab4();
     packet[3]=(uint8_t)(audio_uart_case_status()==1u);
-    if (audio_log_level()&2u)
+    if (audio_log_flags()&2u)
         audio_log_extended(3u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 0x79u, G2_FW_SINCE(2, 2, 7, 14, 0x78u, 0x6bu)),message,
                            packet[0],packet[1],packet[2],packet[3]);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x0d000000u,compact,compact,
                                     packet[0],packet[1],packet[2],packet[3]);
     if (audio_ota_transfer_active()==0u)

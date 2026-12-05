@@ -7,7 +7,7 @@ uint8_t audio_tpl_contexts[4u * 56u]; /* source-owned 0x20070dc8 */
 void *audio_tpl_send_mutex; /* source-owned pointer cell 0x20074b00 */
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
 extern void *audio_uart_mutex_new(const void *);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
@@ -42,16 +42,16 @@ uint64_t TPL_Init(uint8_t service, tpl_callback_fn send_status, tpl_callback_fn 
     if (audio_tpl_send_mutex != 0) return 0u;
     audio_tpl_send_mutex = audio_uart_mutex_new(0);
     if (audio_tpl_send_mutex == 0) {
-        if (audio_log_level() & 2u) {
+        if (audio_log_flags() & 2u) {
             audio_log_extended(1u, module, source, function, 0x62u, failure);
         }
-        if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, failure_short, failure_short);
     } else {
-        if (audio_log_level() & 2u) {
+        if (audio_log_flags() & 2u) {
             audio_log_extended(4u, module, source, function, 0x64u, success);
         }
-        if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x10000000u, success_short, success_short);
     }
     return 0u;

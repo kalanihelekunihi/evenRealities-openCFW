@@ -6,7 +6,7 @@
 extern void *audio_box_reconnect_timer; /* stock RAM 0x20074924 */
 extern int32_t audio_uart_box_reconnect_attempt_4a316c(uint32_t scene);
 extern int32_t audio_timer_start(void *timer, uint32_t delay);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 
@@ -16,9 +16,9 @@ static const char function_name[]="_BoxDetect_TryReconnectRing";
 
 static void log_scene(uint8_t scene, uint32_t line, const char *message, const char *compact)
 {
-    if (audio_log_level() & 2u)
+    if (audio_log_flags() & 2u)
         audio_log_extended(3u,module,path,function_name,line,message,scene);
-    if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x0c400000u,compact,compact,scene);
 }
 

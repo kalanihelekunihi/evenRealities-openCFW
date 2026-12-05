@@ -14,7 +14,7 @@ extern void *audio_queue_new(uint32_t,uint32_t,const void *);
 extern void *audio_uart_timer_new(void (*)(void *),uint32_t,void *,const void *);
 extern void audio_device_manager_timer_callback_4c661c(void *);
 extern int32_t osTimerStart(void *,uint32_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 static const char module[]="device_mgr";
@@ -23,8 +23,8 @@ static const char function[]="DEV_ResourceInit";
 static const char timer_name[]="device_mgr_timer";
 static const struct timer_attributes timer_attrs={timer_name,0u,audio_device_manager_timer_control_block,44u};
 #define LOG(level,line,mask,plain,compact,...) do { \
- if(audio_log_level()&2u)audio_log_extended(level,module,path,function,line,plain,##__VA_ARGS__); \
- if((audio_log_level()&1u)||(audio_log_level()&4u)) \
+ if(audio_log_flags()&2u)audio_log_extended(level,module,path,function,line,plain,##__VA_ARGS__); \
+ if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
   (void)compressed_log_output(mask,compact,compact,##__VA_ARGS__); \
 } while(0)
 void audio_device_manager_resource_init_4c632c(void) {

@@ -15,7 +15,7 @@ extern void audio_uart_case_notify_4abec8(void);
 extern void audio_uart_service_prepare3(uint32_t);
 extern void audio_uart_display_housekeep(void);
 extern void audio_uart_case_in_case_side_effect_5130a6(void);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -27,9 +27,9 @@ static const char function_name[]="BoxDetect_ReceiveCaseInfoFromPeer";
 
 static void log_plain(uint8_t level,uint32_t line,const char *message,const char *compact)
 {
-    if (audio_log_level() & 2u)
+    if (audio_log_flags() & 2u)
         audio_log_extended(level,module,path,function_name,line,message);
-    if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output((uint32_t)level<<26u,compact,compact);
 }
 
@@ -40,11 +40,11 @@ void audio_uart_case_sync_response_4ac890(const uint8_t *message)
                   "[box.detect]Invalid case sync message");
         return;
     }
-    if (audio_log_level() & 2u)
+    if (audio_log_flags() & 2u)
         audio_log_extended(4u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 0x2aeu, G2_FW_SINCE(2, 2, 7, 14, 0x29eu, 0x26cu)),
             "Receive case sync from peer: msg_id=%d, soc=%d, charging=%d, lid=%d, in_case=%d",
             message[0],message[4],message[5],message[6],message[7]);
-    if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x11400000u,
             "[box.detect]Receive case sync from peer: msg_id=%d, soc=%d, charging=%d, lid=%d, in_case=%d",
             "[box.detect]Receive case sync from peer: msg_id=%d, soc=%d, charging=%d, lid=%d, in_case=%d",

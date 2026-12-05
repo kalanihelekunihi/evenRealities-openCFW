@@ -3,7 +3,7 @@
 
 extern uint8_t audio_tpl_response_buffer[]; /* stock 0x20004204, at least 8 bytes */
 extern uint8_t audio_tpl_service_table[]; /* stock 0x20071414, live registration row */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
@@ -31,20 +31,20 @@ void audio_tpl_response(uint8_t pipe, uint8_t sync, uint8_t service, uint8_t cod
         if (callback != 0u)
             result = ((uint8_t (*)(uint8_t *, uint32_t))(uintptr_t)callback)(buffer, 8u);
     } else {
-        if (audio_log_level() & 2u) {
+        if (audio_log_flags() & 2u) {
             audio_log_extended(1u, module, source, function, 0x16cu, pipe_error,
                                (uint32_t)(buffer[1] >> 4));
         }
-        if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04400000u, pipe_error_short,
                                         pipe_error_short, (uint32_t)(buffer[1] >> 4));
     }
     if (result != 0u) {
-        if (audio_log_level() & 2u) {
+        if (audio_log_flags() & 2u) {
             audio_log_extended(1u, module, source, function, 0x171u, tx_error,
                                (uint32_t)result);
         }
-        if ((audio_log_level() & 1u) || (audio_log_level() & 4u))
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04400000u, tx_error_short,
                                         tx_error_short, (uint32_t)result);
     }

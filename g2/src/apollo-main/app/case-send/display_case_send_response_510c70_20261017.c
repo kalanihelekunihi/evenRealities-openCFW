@@ -15,7 +15,7 @@ extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern uint32_t audio_pb_encode(struct case_ostream *,const void *,const void *);
 extern uint32_t audio_uart_case_status(void);
 extern uint32_t audio_ring_pb_tx_ble_475b14(uint32_t,uint32_t,const void *,uint32_t);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 static const char module[]="pb.glasses_case";
@@ -36,9 +36,9 @@ uint32_t audio_uart_case_send_response_510c70(uint32_t sequence,const uint8_t *u
         (void)audio_uart_checksum_copy(&fault,&template,20u);
         fault.kind=1u;
         audio_ring_pb_assert_509b48(&fault);
-        if (audio_log_level()&2u)
+        if (audio_log_flags()&2u)
             audio_log_extended(1u,module,path,function_name,0x66u,"POINTER NULL");
-        if ((audio_log_level()&1u)||(audio_log_level()&4u))
+        if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04000000u,
                 "[pb.glasses_case]POINTER NULL","[pb.glasses_case]POINTER NULL");
         return 2u;
@@ -58,18 +58,18 @@ uint32_t audio_uart_case_send_response_510c70(uint32_t sequence,const uint8_t *u
     frame[7]=audio_uart_case_status()==1u?1u:0u;
     frame[8]=0u;
     uint32_t encoded_ok=audio_pb_encode(&stream,audio_uart_case_descriptor_77793c,frame);
-    if (audio_log_level()&2u)
+    if (audio_log_flags()&2u)
         audio_log_extended(4u,module,path,function_name,0x7du,"txLen = %d",
                            (uint16_t)stream.bytes_written);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,
             "[pb.glasses_case]txLen = %d","[pb.glasses_case]txLen = %d",
             (uint16_t)stream.bytes_written);
     if ((uint8_t)encoded_ok==0u) {
         const char *why=stream.errmsg!=0?stream.errmsg:none;
-        if (audio_log_level()&2u)
+        if (audio_log_flags()&2u)
             audio_log_extended(1u,module,path,function_name,0x80u,"Encoding failed: %s\n",why);
-        if ((audio_log_level()&1u)||(audio_log_level()&4u))
+        if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04400000u,
                 "[pb.glasses_case]Encoding failed: %s\n",
                 "[pb.glasses_case]Encoding failed: %s\n",why);

@@ -14,7 +14,7 @@ extern uint32_t audio_uart_input_ring_write(void *,const void *,uint32_t);
 extern int32_t audio_cmsis_queue_put(void *,const void *,uint8_t,uint32_t);
 extern int32_t audio_ble_hci_boot_log_4733ee(const void *,...);
 extern void audio_delay_scheduler_assert(void);
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 
@@ -31,11 +31,11 @@ static int32_t send_display(uint8_t kind,uint32_t id,const void *payload,
                             uint32_t line,const char *failure)
 {
     if(bytes>0x2800u) {
-        uint32_t level=audio_log_level();
+        uint32_t level=audio_log_flags();
         if((level&2u)!=0u)
             audio_log_extended(2u,module,source,function,line,long_message,0x2800u);
-        level=audio_log_level();
-        if((level&1u)!=0u || (audio_log_level()&4u)!=0u)
+        level=audio_log_flags();
+        if((level&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,compact_message,
                                         compact_message,0x2800u);
         return -1;

@@ -4,7 +4,7 @@ extern uint8_t audio_ble_controller[]; /* direct native base 0x200727f0; live */
 extern void *WsfMsgAlloc(uint16_t length); /* selected 0x4bf99e */
 extern void WsfMsgSend(uint8_t handler, void *message); /* selected 0x4bf9ba */
 extern void *audio_queue_copy_bytes(void *, const void *, uint32_t); /* selected 0x439be4 */
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 
@@ -18,10 +18,10 @@ static const char forward_short[] = "[prot.tran]_rxNextPacketTimeout: forwarding
 static const char alloc_fail[] = "_rxNextPacketTimeout: failed to allocate message";
 static const char alloc_fail_short[] = "[prot.tran]_rxNextPacketTimeout: failed to allocate message";
 
-static uint8_t ext(void) { return (audio_log_level() & 2u) != 0u; }
+static uint8_t ext(void) { return (audio_log_flags() & 2u) != 0u; }
 static uint8_t compact(void)
 {
-    return (audio_log_level() & 1u) != 0u || (audio_log_level() & 4u) != 0u;
+    return (audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u;
 }
 
 /* Stock 0x4B8C6C (_rxNextPacketTimeout) */

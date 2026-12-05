@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 #include "../case-reconnect/case_reconnect_state.h"
-extern uint32_t audio_log_level(void);
+extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
 extern void audio_uart_case_force_out_apply_4ac798(void);
@@ -20,9 +20,9 @@ static const char path[]=G2_STOCK_ROOT "\\platform\\service\\box_detect\\service
 static const char function_name[]="BoxDetect_SetForceOutBox";
 static void log_flag(const char *message,const char *compact,uint32_t line,uint8_t flag)
 {
-    if (audio_log_level()&2u)
+    if (audio_log_flags()&2u)
         audio_log_extended(3u,module,path,function_name,line,message,flag);
-    if ((audio_log_level()&1u)||(audio_log_level()&4u))
+    if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x0c400000u,compact,compact,flag);
 }
 
