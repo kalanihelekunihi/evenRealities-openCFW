@@ -31,7 +31,7 @@
 /* teleprompt_request_display events (UI FSM events, see teleprompt_ui.c). */
 enum {
     TP_REQ_EXIT = 0x09u,
-    TP_REQ_ELAPSED = G2_FW_SINCE(2, 2, 9, 22, 0x10u, 0x12u), /* 2.2.9.22 0x5a1808 cmp #16 (18 is MODE_APPLIED) */
+    TP_REQ_ELAPSED = G2_FW_SINCE(2, 2, 7, 14, 0x10u, 0x12u), /* UPDATE_ELAPSED_TIME: stock cmp #18 at 2.2.6.10 0x589b90; #16 at 2.2.7.14 0x58f3fc, 2.2.8.4 0x58f434, 2.2.9.22 0x5a1808 (UI posts 16: 7.14 0x55a32a, 8.4 0x55a34e) */
 };
 
 /* UI events of the registry UI callback. */

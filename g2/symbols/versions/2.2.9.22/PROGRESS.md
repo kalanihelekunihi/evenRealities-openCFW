@@ -3381,6 +3381,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Tracker track-hy: changed 312 done / 153 todo / 83 noC; const 363/0/1; remap 40 done / 29 todo; added 111/213 covered, 129 spans uncovered (38,864 B). Next by size: Dashboard_ui_event_handler, _Scanf, common_image_create, smpLogByteArray, PrintSmpDbRecord, OTA_ReceivePacket, process_gesture_data, APP_MasterTryReconnectRingByScene.
 - 2.2.9.22 is still not tag-ready.
 
+### 09:19 CST bar hz: TP_REQ_ELAPSED old-version correction (real bug in 7.14/8.4 builds)
+- Stock teleprompt_request_display compares the event with UPDATE_ELAPSED_TIME: 2.2.6.10 0x589b90 cmp #18; 2.2.7.14 0x58f3fc cmp #16; 2.2.8.4 0x58f434 cmp #16; 2.2.9.22 0x5a1808 cmp #16. The UI side posts 16 in 7.14 (0x55a32a movs r0,#16 → bl 0x58f3d4) and 8.4 (0x55a34e → bl 0x58f40c).
+- Our 7.14 and 8.4 builds compared with 18 (enum gated only at 922 after bar hv), so the elapsed-time request took the generic level-3 log (line 0x8a, mask 0x0cc00000) instead of the level-4 line 0x88 (mask 0x10c00000). The display refresh was sent either way, so only logging was wrong. Fix: app/a-61 teleprompt.c `TP_REQ_ELAPSED = G2_FW_SINCE(2, 2, 7, 14, 0x10u, 0x12u)` with the stock addresses cited.
+- Intended old-version binary change: oldlink-hz 7.14 and 8.4 .bin differ from hx (cmp r5,#16 now); 2.2.6.10 is unchanged (#18). Tags not moved.
+- Bar hz: build 2723/2723, 19 unresolved ok; ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0, bin cmp same; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
