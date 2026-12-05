@@ -2502,6 +2502,20 @@ with min(field14, 4), then pb text record +0x428 = 1 / +0x42c = level; evenhub_t
   with stock section names) need 922 174-entry string tables, generated from the 922 image (each pack's +4 pointer array).
   Until then every key new in 922 (incl. the onboarding menu rows) shows its raw ID text.
 
+## 01:18 CST: intended correction (2.2.7.14+): navigation start record (bar fa)
+Kalani's decision (01:15): check 6.10 / 7.14 at the site; fix each older version where stock writes it every time; no
+tags moved. Stock NAV_RX_START (navigation_data_handler, same size 4232 in all three older images):
+- 2.2.6.10 0x5875d8: role check `bne 0x58761e` jumps PAST the record (0x587604 persist 0x48eb32, ROM 0x78dd4c) ->
+  record only for the master: the C was right for 6.10, unchanged.
+- 2.2.7.14 0x58cd40: `bne 0x58cd6c` lands ON the record (persist 0x475012, ROM 0x7962cc) -> written every time.
+- 2.2.8.4 0x58cd78: `bne 0x58cda4` lands on the record (persist 0x475036, ROM 0x7979e4) -> written every time.
+- 2.2.9.22 0x59fc02: written every time (already done under the 922 gate). Record bytes {4, 2} in every version.
+Fix: navigation_data_handler.c gates moved from 2.2.9.22 to G2_FW_AT_LEAST(2, 2, 7, 14) (inside-if for 6.10, after the
+if from 7.14), comment cites this entry.
+**Ident baseline 238 -> 240.** New DIFFs, exactly: navigation_data_handler.c.o for 2.2.7.14 and 2.2.8.4 (reference
+objects predate the fix); 6.10 unchanged. New baseline v22922/ident-base240.out (= ident-fa.out); compare against it
+from now on. Sim fa: DFU_SAME, HCI 924, adv 1, display 2, faults 0; sim bin = link bin.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

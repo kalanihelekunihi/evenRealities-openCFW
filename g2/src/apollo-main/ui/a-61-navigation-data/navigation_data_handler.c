@@ -747,20 +747,22 @@ int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)
     case NAV_RX_START:
         ret = audio_uart_service_mode();
         if (ret == 1) {
-#if !G2_FW_AT_LEAST(2, 2, 9, 22)
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
             g2_nav_usage_record_t record;
 #endif
             (void)aeabi_memset_43c0e4(&page, sizeof page, 0);
             page.cmd = NAV_RX_START;
             page.input = magic;
             audio_uart_master_display_start(NAV_APP_ID, &page, 6u, 0u);
-#if !G2_FW_AT_LEAST(2, 2, 9, 22)
+#if !G2_FW_AT_LEAST(2, 2, 7, 14)
             record = nav_start_record;
             audio_uart_ring_wear_persist_48eb32(NAV_START_RECORD_KEY, 2u, &record);
 #endif
         }
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
-        /* 0x59fc02 (also 8.4 0x58cda4): the start record is written on every arm. */
+#if G2_FW_AT_LEAST(2, 2, 7, 14)
+        /* Intended correction (PROGRESS 2.2.9.22, "navigation start record"): stock writes the start
+         * record on every arm since 2.2.7.14 (7.14 0x58cd6c, 8.4 0x58cda4, 922 0x59fc02; the not-master
+         * branch jumps to it). 2.2.6.10 skips it (bne 0x58761e), so it stays inside the if there. */
         {
             g2_nav_usage_record_t record = nav_start_record;
             audio_uart_ring_wear_persist_48eb32(NAV_START_RECORD_KEY, 2u, &record);
