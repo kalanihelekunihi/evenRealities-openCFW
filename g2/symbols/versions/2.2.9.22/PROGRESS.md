@@ -2322,7 +2322,13 @@ byte-identical (ident).
 - Lines (922): common_response 154, SendSystemEvent 190, SendMenuStartup 216, SendIMUEvent 299, SendSystemExitEvent
   333, SendDeviceEvent 365/396/402, private_event 437, response_imu_ctr 520 (lock 77 / unlock 86 / imu_setting
   604/607 were already done).
-Left for E3: 0x4ec088 (new body, lines 553/566, calls private_event and image_raw_resp), 0x4ec184 (new FP helper),
+Left for E3: 0x4ec088 = evenhub_image_final_packet_finish(rx, seq, id, req) (new body, lines 553 "image transfer
+complete" / 566 "reflash event post failed, ack immediately"; called 3x from the parser 0x4ed74a/0x4ed8dc/0x4edb42):
+clears rx+0x10, stores seq at rx+0x49, req words +0x14/+0x20/+0x24 at rx+0x4c/0x50/0x54, sets pending rx+0x48=1; in
+service mode 1 and if 0x445040(0xe0)==1 posts private_event(id, req+4, 0x4c, 0) and returns (ack deferred to the reflash
+completion, consumer TBD); otherwise clears +0x48 and sends image_raw_resp(seq, 4, id, req...) at once. So the 922
+image rx state grows by the +0x48..+0x57 pending-ack block, and the deferred-ack consumer must be found before this is
+wired. 0x4ec184 (new FP helper),
 the a-26 parser 0x4ece3e changes (validate 0x4ec742/0x4ecc14), page_create/rebuild apply, menu tick/exit/switch/timeout
 call sites, and consumers of text field 14.
 
