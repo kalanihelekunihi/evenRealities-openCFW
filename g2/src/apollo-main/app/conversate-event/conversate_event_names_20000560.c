@@ -42,8 +42,23 @@ __attribute__((used, section(".g2_conversate_event_name_19")))
 const char audio_conversate_event_name_bytes_19[30] = {0x43, 0x4f, 0x4e, 0x56, 0x45, 0x52, 0x53, 0x41, 0x54, 0x45, 0x5f, 0x55, 0x49, 0x5f, 0x45, 0x56, 0x45, 0x4e, 0x54, 0x5f, 0x4d, 0x45, 0x4e, 0x55, 0x5f, 0x45, 0x58, 0x49, 0x54, 0x00};
 __attribute__((used, section(".g2_conversate_event_name_20")))
 const char audio_conversate_event_name_bytes_20[29] = {0x43, 0x4f, 0x4e, 0x56, 0x45, 0x52, 0x53, 0x41, 0x54, 0x45, 0x5f, 0x55, 0x49, 0x5f, 0x45, 0x56, 0x45, 0x4e, 0x54, 0x5f, 0x41, 0x50, 0x50, 0x5f, 0x45, 0x58, 0x49, 0x54, 0x00};
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 names (stock RAM 0x2000059c, 27 entries): 19/20 are new, MENU_EXIT/APP_EXIT move to 21/22. */
+__attribute__((used, section(".g2_conversate_event_name_end_session")))
+const char audio_conversate_event_name_end_session[] = "CONVERSATE_UI_EVENT_END_SESSION";
+__attribute__((used, section(".g2_conversate_event_name_end_session_empty_list")))
+const char audio_conversate_event_name_end_session_empty_list[] = "CONVERSATE_UI_EVENT_END_SESSION_EMPTY_LIST";
+__attribute__((used, section(".g2_conversate_event_name_lang_applied")))
+const char audio_conversate_event_name_lang_applied[] = "CONVERSATE_UI_EVENT_LANG_APPLIED";
+__attribute__((used, section(".g2_conversate_event_name_lang_failed")))
+const char audio_conversate_event_name_lang_failed[] = "CONVERSATE_UI_EVENT_LANG_FAILED";
+__attribute__((used, section(".g2_conversate_event_name_interface_applied")))
+const char audio_conversate_event_name_interface_applied[] = "CONVERSATE_UI_EVENT_INTERFACE_APPLIED";
+__attribute__((used, section(".g2_conversate_event_name_interface_failed")))
+const char audio_conversate_event_name_interface_failed[] = "CONVERSATE_UI_EVENT_INTERFACE_FAILED";
+#endif
 __attribute__((used, section(".g2_conversate_event_names_20000560")))
-const char *audio_conversate_ui_event_names_20000560[21] = {
+const char *audio_conversate_ui_event_names_20000560[G2_FW_SINCE(2, 2, 9, 22, 27, 21)] = {
     audio_conversate_event_name_bytes_00,
     audio_conversate_event_name_bytes_01,
     audio_conversate_event_name_bytes_02,
@@ -63,6 +78,16 @@ const char *audio_conversate_ui_event_names_20000560[21] = {
     audio_conversate_event_name_bytes_16,
     audio_conversate_event_name_bytes_17,
     audio_conversate_event_name_bytes_18,
-    audio_conversate_event_name_bytes_19,
-    audio_conversate_event_name_bytes_20,
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    audio_conversate_event_name_end_session,
+    audio_conversate_event_name_end_session_empty_list,
+#endif
+    audio_conversate_event_name_bytes_19, /* MENU_EXIT */
+    audio_conversate_event_name_bytes_20, /* APP_EXIT */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    audio_conversate_event_name_lang_applied,
+    audio_conversate_event_name_lang_failed,
+    audio_conversate_event_name_interface_applied,
+    audio_conversate_event_name_interface_failed,
+#endif
 };

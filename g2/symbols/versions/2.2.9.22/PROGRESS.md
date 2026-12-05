@@ -2166,6 +2166,28 @@ Both sections are linked sequentially, so growth only shifts later cells. Still 
 Map notes: 922 0x5a3bf0 is common_exit_prompt_show (8.4 0x590a86, C 58bfb2); functions.tsv pairs that 8.4 row
 with 0x5a3b30, which is actually the added common_exit_fade_out(parent, app_id) (log lines 79/82).
 
+### Conversate C3b FSM (23:04 Mac clock, bar eg)
+All 922-gated; older versions keep the 21-event table/names/lines (ident covers 8.4/7.14/6.10).
+- Route matrix 7x27 generated from stock 0x69f4e0; old events 0..18 unchanged, MENU_EXIT/APP_EXIT 19/20 -> 21/22.
+  Checked in the linked image: all 189 next_state bytes and the null-handler pattern match stock.
+- Event names 27 (stock RAM 0x2000059c), name lookup bound 27, conversate_ui_fsm_handler bound 27, lines
+  613/617/620/628/638/643, and the 922 re-read of the UI state after the action (stock 0x5c6e28).
+- Posters: app_close posts APP_EXIT 22 (stock 0x5cc238) and clears the 16-byte machine context (stock 0x5cc204);
+  heartbeat already posted MENU_EXIT 21. Before this the 922 heartbeat post was out of range for the 21-row table.
+- New actions in conversate_ui_menu_page_5b58e8.c: end_session 0x5c6fd0 (logs 682/686, clears 0xbc UI ctx,
+  key cell [6], [15]=1, reloads prep-note list), end_session_empty 0x5c70f0 (ID_CONVERSATE_SESSION_ENDED).
+- exit_prompt 0x5c6f14: state 3 + arg 2 uses the new common_exit_fade_out 0x5a3b30 (ported in
+  conversate_ui_message_send_58bfb2.c, lines 79/82; show lines 100/104). network_error 0x5c7128: menu reset
+  first, arg 3 = ID_CONVERSATE_SWITCH_FAILED.
+Not yet posted (functions still to port, so nothing user-visible is half-wired): 19 END_SESSION is posted only by
+the C2 menu (not published yet); 20 by prep_note_list_update 0x5cc70c; 21 with value 2 by the changed
+Conversate_common_data_handler 0x5c5b7c; 23..26 by new machine actions 13/14 (0x5ccbb8, 0x5cccb8).
+C3 remaining: data_recv_handler 0x5c5dac (new 0xa5 -> machine event 14 len 3, 0xa7 -> 13 len 1; ctrl copy
+0x94 -> 0x410, type 3 0xaa8 -> 0xe28, unknown ctrl now logs and returns 1; lines 375/394), machine handler
+0x5cbbc2 (15 actions) + actions 13/14, common_data_handler, prep_note_list_update, app_open/from_open,
+display_main_page/publish_main, menu_page_create/publish_page, list_view_refresh/sync_switches, ui_event_handler
+and deinit resets.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

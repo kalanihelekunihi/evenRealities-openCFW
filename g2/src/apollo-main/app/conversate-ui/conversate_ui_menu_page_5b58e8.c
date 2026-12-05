@@ -428,7 +428,7 @@ void conversate_ui_menu_sync_switches_5c7524(void)
 }
 
 /* 0x5c7744 (FSM) */
-int32_t conversate_ui_action_lang_failed_5c7744(uint8_t state, uint32_t arg)
+int32_t conversate_ui_action_lang_failed_5c7744(uint32_t state, uint32_t arg)
 {
     (void)state;
     (void)arg;
@@ -445,7 +445,7 @@ int32_t conversate_ui_action_lang_failed_5c7744(uint8_t state, uint32_t arg)
 }
 
 /* 0x5c77dc (FSM) */
-int32_t conversate_ui_action_interface_failed_5c77dc(uint8_t state, uint32_t arg)
+int32_t conversate_ui_action_interface_failed_5c77dc(uint32_t state, uint32_t arg)
 {
     (void)state;
     (void)arg;
@@ -462,7 +462,7 @@ int32_t conversate_ui_action_interface_failed_5c77dc(uint8_t state, uint32_t arg
 }
 
 /* 0x5c7890 (FSM) */
-int32_t conversate_ui_action_lang_applied_5c7890(uint8_t state, uint32_t arg)
+int32_t conversate_ui_action_lang_applied_5c7890(uint32_t state, uint32_t arg)
 {
     (void)state;
     (void)arg;
@@ -495,7 +495,7 @@ int32_t conversate_ui_action_lang_applied_5c7890(uint8_t state, uint32_t arg)
 }
 
 /* 0x5c7a34 (FSM): arg bit0 transcribe, bit1 ai_cue. */
-int32_t conversate_ui_action_interface_applied_5c7a34(uint8_t state, uint32_t arg)
+int32_t conversate_ui_action_interface_applied_5c7a34(uint32_t state, uint32_t arg)
 {
     if (cm_get_req(CM_IREQ) == 0u) {
         CM_LOG(2u, fn_iapp, 1154u, 0x08000000u, m_iapp_none, s_iapp_none);
@@ -592,5 +592,73 @@ static void conversate_interface_menu_cb_5c7d34(int32_t index, void *slot)
         return;
     (void)APP_PbConversateTxEncodeInterfaceSwitchReq_5c8620(transcribe != 0u ? 1u : 0u, ai_cue != 0u ? 1u : 0u);
     CM_LOG(3u, fn_icb, 1293u, 0x0cc00000u, m_icb, s_icb, index, (uint32_t)transcribe, (uint32_t)ai_cue);
+}
+
+/* ---- 922 end-session actions (stock 0x5c6fd0, 0x5c70f0; FSM events 19/20) ---- */
+extern uint32_t UX_GetSystemBLEStatus(void);
+extern uint8_t lv_obj_is_valid(const void *object);
+extern void lv_obj_clean(void *object);
+extern uint8_t audio_conversate_ui_state_20071368;
+extern void audio_conversate_ui_deinit_child_5b3d04(void);   /* conversate_timer_mgr_deinit */
+extern void audio_terminal_ui_stop_voice_5896b4(void);       /* list_anim_deinit */
+extern void audio_conversate_reply_list_clear_5b43d4(void);
+extern void audio_conversate_prep_note_reset_5b473a(void);
+extern void audio_conversate_transcribe_reset_5b430e(void);  /* conversate_transcribe_data_deinit */
+extern void audio_conversate_ui_exit_child_59624e(void);     /* conversate_tag_storage_deinit */
+extern int32_t AUDM_appRelease(uint32_t user);
+extern void audio_conversate_timer_init_5b3cba(void);        /* conversate_timer_mgr_init */
+extern void audio_terminal_list_anim_init_58966c(void);      /* list_anim_init */
+extern uint32_t audio_conversate_ui_route_5b58e8(uint32_t, uint32_t); /* stock 0x5ccf84 */
+
+static const char fn_end[] = "conversate_ui_action_end_session";
+static const char m_end_ble[] = "end session ignored: BLE disconnected";
+static const char s_end_ble[] = "[conversate.ui]end session ignored: BLE disconnected";
+static const char m_end[] = "conversate end session -> back to prep-note list";
+static const char s_end[] = "[conversate.ui]conversate end session -> back to prep-note list";
+static const char session_ended[] = "ID_CONVERSATE_SESSION_ENDED";
+
+/* END_SESSION (states 2/4/5 -> 3): tear the session down and go back to the prep-note list. */
+int32_t conversate_ui_action_end_session_5c6fd0(uint32_t state, uint32_t arg)
+{
+    (void)arg;
+    if (UX_GetSystemBLEStatus() == 0u) {
+        CM_LOG(2u, fn_end, 682u, 0x08000000u, m_end_ble, s_end_ble);
+        return -1;
+    }
+    CM_LOG(3u, fn_end, 686u, 0x0c000000u, m_end, s_end);
+    conversate_ui_menu_reset_5c7584();
+    audio_conversate_ui_deinit_child_5b3d04();
+    audio_terminal_ui_stop_voice_5896b4();
+    if (audio_conversate_ui_app_id_200743a0 != 0u &&
+        lv_obj_is_valid((void *)(uintptr_t)audio_conversate_ui_app_id_200743a0) != 0u)
+        lv_obj_clean((void *)(uintptr_t)audio_conversate_ui_app_id_200743a0);
+    /* Stock clears the whole 0xbc UI ctx, then stores the state at +0. */
+    (void)aeabi_memset_43c0e4(audio_conversate_ui_settings_extension_20071369, 0xbbu, 0);
+    audio_conversate_ui_state_20071368 = (uint8_t)state;
+    audio_conversate_reply_list_clear_5b43d4();
+    audio_conversate_prep_note_reset_5b473a();
+    audio_conversate_transcribe_reset_5b430e();
+    audio_conversate_ui_exit_child_59624e();
+    (void)AUDM_appRelease(4u);
+    audio_conversate_machine_context_200e3aec[0] = 0u;
+    audio_conversate_machine_context_200e3aec[6] = 0u;   /* current language key */
+    audio_conversate_machine_context_200e3aec[15] = 1u;
+    conversate_ui_lang_items_from_list_5c73dc(NULL);
+    audio_conversate_timer_init_5b3cba();
+    audio_terminal_list_anim_init_58966c();
+    conversate_ui_menu_publish_page_5c7502(0u);
+    return (int32_t)audio_conversate_ui_route_5b58e8((uint8_t)state, 0u);
+}
+
+/* END_SESSION_EMPTY_LIST (state 3 -> 6): nothing to go back to, show "session ended". */
+int32_t conversate_ui_action_end_session_empty_5c70f0(uint32_t state, uint32_t arg)
+{
+    (void)state;
+    (void)arg;
+    conversate_ui_menu_reset_5c7584();
+    const uint32_t index = audio_uart_page_460084(session_ended);
+    const char *const text = audio_uart_page_45fffe(session_ended, index);
+    return (int32_t)audio_conversate_ui_message_send_58bfb2(
+        (void *)(uintptr_t)audio_conversate_ui_app_id_200743a0, text, 11u, 0u, 5000u);
 }
 #endif
