@@ -737,12 +737,19 @@ void ext_collapse_anim_exec_cb_4e82ec(void *obj, int32_t width)
                            g2_dashboard_ext_cfg_2000420c.align, 0, 0);
 }
 
+/* 2.2.9.22 0x4fb580: once the ext widget is built, the main tile objects are hidden. */
 void ext_expand_anim_ready_cb_4e832a(void *anim)
 {
     (void)anim;
     g2_dashboard_animating_20074bc0 = 0u;
     g2_dashboard_auto_close_hold_20074ba0 = 1u;
     dashboard_ext_widget_init_4e83c8(g2_dashboard_ext_index_20074bb0);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (g2_dashboard_obj_20074ba4 != NULL)
+        audio_lv_object_flag_43ded4(g2_dashboard_obj_20074ba4, 1u); /* LV_OBJ_FLAG_HIDDEN */
+    if (g2_dashboard_tileview_20074ba8 != NULL)
+        audio_lv_object_flag_43ded4(g2_dashboard_tileview_20074ba8, 1u);
+#endif
     if (g2_dashboard_input_fifo_20074b98 != NULL &&
         ui_common_api_fn_00509dfa(g2_dashboard_input_fifo_20074b98) == 0)
         ui_common_api_fn_00509f52(g2_dashboard_input_fifo_20074b98);

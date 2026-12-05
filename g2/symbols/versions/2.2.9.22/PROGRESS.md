@@ -3241,6 +3241,15 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - common_text_create cited 2.2.9.22 0x4f0ca2 (config 0x80e and colour-level path were already ported).
 - Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
 
+## Bar hq (08:15 CST): dashboard ext expand hide, conversate event-name citation
+- ext_expand_anim_ready_cb (ui_dashboard_main_screen.c), 2.2.9.22 0x4fb580: after dashboard_ext_widget_init, adds
+  LV_OBJ_FLAG_HIDDEN to g2_dashboard_obj_20074ba4 (922 0x20076f00) and the tileview (0x20076f04) when non-NULL.
+  tileview_ext_event_handler / collapse cb have no matching clear in 922 (const-only / moved), so ported as stock.
+- conversate_ui_event_name cited 2.2.9.22 0x5c6c40 (27-entry table already ported).
+- Teleprompt: teleprompt_ui_visible_lines reads +0x24 in 922 (8.4 +0x28); with 19 teleprompt changed-todo rows this
+  is a struct-layout cluster (doc struct offsets in teleprompt_ui_internal.h need re-checking), deferred.
+- Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
