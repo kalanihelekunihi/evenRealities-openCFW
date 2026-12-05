@@ -634,4 +634,77 @@ void ble_master_reconn_evt_c1(uint16_t param) {
         central_schedule_master_connect_004a2618(500u, 0u);
     }
 }
+/* Ring connection-parameter (CPARAM) unit, 922 only. Cells: in-flight 0x20004d7d (.data 0xff, confirmed by
+ * lz77init), queued 0x20004d7e (.data 0xff), current 0x200772fb (.bss). Desired 0 = track, 1 = idle. */
+typedef struct {
+    uint16_t conn_interval_min, conn_interval_max, conn_latency, sup_timeout, min_ce_len, max_ce_len;
+} g2_ring_conn_spec_t;
+extern void DmConnUpdate(uint8_t conn_id, g2_ring_conn_spec_t *spec);   /* 922 0x4cb218 */
+extern uint8_t wear_detect_sensor_state_get_502dae(void);              /* 922 0x51715e */
+extern int32_t APP_BleFastBudgetAcquire(uint8_t link);                 /* 922 0x47a382 */
+uint8_t g2_ring_cparam_inflight = 0xffu;                               /* 922 0x20004d7d */
+uint8_t g2_ring_cparam_queued = 0xffu;                                 /* 922 0x20004d7e */
+uint8_t g2_ring_cparam_current;                                        /* 922 0x200772fb */
+static g2_ring_conn_spec_t ring_cparam_track = {0x10u, 0x18u, 2u, 600u, 0u, 0xffffu}; /* 922 0x7b3da0 */
+static g2_ring_conn_spec_t ring_cparam_idle  = {0x48u, 0x54u, 4u, 600u, 0u, 0xffffu}; /* 922 0x7b3dac */
+
+/* 0x4B2800: post 0xc0 with desired 0/1 (else -2); -1 without ctx or ring conn; -3 on alloc failure. */
+int32_t ble_ring_cparam_post_4b2800(uint8_t desired) {
+    if(desired!=0u && desired!=1u) return -2;
+    if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id==0u) return -1;
+    g2_even_master_msg_t *msg=(g2_even_master_msg_t *)WsfMsgAlloc(12u);
+    if(msg==NULL) return -3;
+    msg->event=0xc0u;
+    msg->param=desired;
+    WsfMsgSend(audio_ble_master_context->handler_id,msg);
+    return 0;
+}
+/* 0x4B27EC: delayed retry callback (argument = desired). */
+static void ble_ring_cparam_retry_4b27ec(uint32_t desired) { (void)ble_ring_cparam_post_4b2800((uint8_t)desired); }
+/* 0x4B27F6: delayed idle request. */
+static void ble_ring_cparam_idle_4b27f6(void) { (void)ble_ring_cparam_post_4b2800(1u); }
+/* 0x4B285C: wear-detect hook: 0 -> cancel pending idle, request track now; 1 -> request idle in 30 s. */
+void ble_ring_cparam_on_wear_4b285c(uint8_t state) {
+    if(state==0u) {
+        (void)fw_event_loop_remove_delayed(ble_ring_cparam_idle_4b27f6);
+        (void)ble_ring_cparam_post_4b2800(0u);
+    } else if(state==1u) {
+        (void)fw_event_loop_remove_delayed(ble_ring_cparam_idle_4b27f6);
+        fw_event_loop_push_delayed(ble_ring_cparam_idle_4b27f6,0u,30000u);
+    }
+}
+/* 922 _masterProcMsg case 0xc0 (0x4b0f40). */
+void ble_master_ring_cparam_evt_c0(uint16_t param) {
+    uint8_t desired=(uint8_t)param;
+    (void)fw_event_loop_remove_delayed((void (*)(void))ble_ring_cparam_retry_4b27ec);
+    if(audio_ble_master_context->conn_id==0u) return;
+    if(desired==1u && wear_detect_sensor_state_get_502dae()==2u) {
+        MASTER_LOG(3u, fn_master_proc_msg, 2490u, 0x0c000000u, "[CPARAM] ring idle req stale (worn), skip");
+        return;
+    }
+    if(g2_ring_cparam_inflight!=0xffu) {
+        g2_ring_cparam_queued=(uint8_t)param;
+        MASTER_LOG(3u, fn_master_proc_msg, 2498u, 0x0c400000u, "[CPARAM] ring update in flight, desired=%s queued",
+                   desired==0u ? "track" : "idle");
+        return;
+    }
+    if(desired==g2_ring_cparam_current) {
+        g2_ring_cparam_queued=0xffu;
+        return;
+    }
+    if(desired==0u) {
+        if(APP_BleFastBudgetAcquire(1u)!=0) {
+            (void)fw_event_loop_remove_delayed((void (*)(void))ble_ring_cparam_retry_4b27ec);
+            fw_event_loop_push_delayed((void (*)(void))ble_ring_cparam_retry_4b27ec,0u,2000u);
+            return;
+        }
+        DmConnUpdate(audio_ble_master_context->conn_id,&ring_cparam_track);
+        g2_ring_cparam_inflight=0u;
+        MASTER_LOG(3u, fn_master_proc_msg, 2514u, 0x0cc00000u, "[CPARAM] ring track %d~%d/lat%d requested", 20, 30, 2);
+    } else {
+        DmConnUpdate(audio_ble_master_context->conn_id,&ring_cparam_idle);
+        g2_ring_cparam_inflight=1u;
+        MASTER_LOG(3u, fn_master_proc_msg, 2519u, 0x0cc00000u, "[CPARAM] ring idle %d~%d/lat%d requested", 90, 105, 4);
+    }
+}
 #endif

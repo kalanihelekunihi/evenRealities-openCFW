@@ -120,6 +120,7 @@ enum {
     EVEN_MASTER_SCAN_EVT = 0xb2, EVEN_MASTER_READ_RSSI_EVT = 0xb3,
     EVEN_MASTER_SET_PHY_EVT = 0xb4,
     EVEN_MASTER_RING_STALL_TICK_EVT = 0xc4, EVEN_MASTER_RING_STALL_ARM_EVT = 0xc5, /* 2.2.9.22 */
+    EVEN_MASTER_RING_CPARAM_EVT = 0xc0, /* 2.2.9.22 ring track/idle conn params */
     EVEN_MASTER_RECONN_EVT = 0xc1 /* 2.2.9.22 dense timeout (0xfe) / reconnect kick */
 };
 enum { DM_ROLE_MASTER = 0u };
@@ -178,6 +179,7 @@ extern void _ringStallArmOnBleTask(void);                                  /* 2.
 extern void _ringStallDisarm(void);                                        /* 2.2.9.22 0x4ade0e */
 extern void _ringStallOnRx(uint8_t status);                                /* 2.2.9.22 0x4ade8c */
 extern void _ringStallTick(void);                                          /* 2.2.9.22 0x4adf28 */
+extern void ble_master_ring_cparam_evt_c0(uint16_t param);                 /* 2.2.9.22 0x4b0f40 case */
 extern void ble_master_reconn_evt_c1(uint16_t param);                      /* 2.2.9.22 0x4b0d50 case */
 extern void ble_storm_note_failure_4adffc(uint8_t reason);                 /* 2.2.9.22 0x4adffc */
 extern uint8_t ble_storm_note_suppressed_4ad1c0(void);                     /* 2.2.9.22 0x4ad1c0 */
@@ -841,6 +843,9 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         break;
     case EVEN_MASTER_RECONN_EVT:          /* 922 0x4af682 -> 0x4b0d50 */
         ble_master_reconn_evt_c1(msg->hdr.param);
+        break;
+    case EVEN_MASTER_RING_CPARAM_EVT:     /* 922 -> 0x4b0f40 */
+        ble_master_ring_cparam_evt_c0(msg->hdr.param);
         break;
 #endif
     case EVEN_MASTER_SET_PHY_EVT:

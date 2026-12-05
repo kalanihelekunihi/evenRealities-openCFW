@@ -1453,3 +1453,13 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Kick post 0x4b2774 has no C caller yet (box detect / gesture callers are later stages) -> gc'd until wired.
 - Bar (label co): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
 - Next: 0xc0 CPARAM (0x4b0f40, helpers 0x4b27ec/0x4b2800/0x4b285c), close 40, open 39, 0xb0, 0xb1, 41, rest; then D1.
+
+### 18:01 — R4b-2: 922 _masterProcMsg case 0xc0 (ring CPARAM track/idle)
+- app_ble_central_events.c (922 block): cells g2_ring_cparam_inflight 0x20004d7d (=0xff), _queued 0x20004d7e (=0xff)
+  (both init values confirmed with v22922/lz77init.py), _current 0x200772fb (.bss); specs track {0x10,0x18,2,600,0,0xffff}
+  (ROM 0x7b3da0, logged 20~30/lat2) and idle {0x48,0x54,4,600,0,0xffff} (0x7b3dac, 90~105/lat4).
+  ble_ring_cparam_post_4b2800, retry cb 0x4b27ec, idle cb 0x4b27f6, wear hook 0x4b285c (0 -> track now, 1 -> idle in 30 s),
+  case body ble_master_ring_cparam_evt_c0 (lines 2490/2498/2514/2519; track needs APP_BleFastBudgetAcquire(1)==0 else 2 s retry).
+- NOT yet wired: the wear hook callers (WearDetect_HandleStatusChange +0x56/+0xe2) and the update-complete path that
+  clears in-flight / sets current / replays queued (case 41). Until both land 0xc0 is unreachable; do not tag before.
+- Bar (label cp): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
