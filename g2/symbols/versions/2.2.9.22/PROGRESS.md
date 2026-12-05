@@ -3014,6 +3014,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   On track-gm: 1 LOGONLY? (this one), 4 LINEONLY? and 3 IDENTICAL? changed-todo candidates; each still needs a per-site check.
 - Untestable in sim: phone dashboard packets.
 
+### 05:47 CST: navigation_inject_event 0x565de4 (bar gq full)
+- navigation_ui_select.c: linecheck LINEONLY? candidate; per-site check: all 24 log sites +0x1e2 (3263..3440 ->
+  3745..3922), same levels/masks/strings, callees map through tsv; only pool words differ. The tsv new size
+  (2420) runs into the next function at 0x566758. Untestable in sim: navigation location input.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
