@@ -641,7 +641,7 @@ int32_t navigation_notify_request_switch_transport_method_59ea82(uint32_t method
 }
 
 /* 2.2.9.22 0x59ed14 (new): type 19, which 3, one value byte; the transport-method switch request / reply path of
- * navigation_ui_reflash_page_handler 0x5623a0. Same shared message and buffer as the other shared senders. */
+ * navigation_ui_reflash_page_handler (0xfa branch). Same shared message and buffer as the other shared senders. */
 int32_t navigation_send_type_19_shared_59ed14(uint8_t input, uint8_t value)
 {
     g2_nav_msg_t *msg = &g2_nav_msg_shared_20358dd4;

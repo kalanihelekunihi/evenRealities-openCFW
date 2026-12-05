@@ -663,7 +663,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
 int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t length)
 {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    /* 2.2.9.22 0x5623a0: NULL / short packets are rejected; the value word is read only when present. */
+    /* 2.2.9.22 prologue (0x5623aa): NULL / short packets are rejected; the value word is read only when present. */
     if (data == NULL || length < 2u) {
         NAV_FN_LOG(1u, fn_reflash, 0x991u, 0x04400000u, "navigation_ui_reflash_page_handler: bad packet (len=%d)",
                    (uint32_t)length);

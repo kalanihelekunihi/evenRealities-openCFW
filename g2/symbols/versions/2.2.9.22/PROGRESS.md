@@ -2842,6 +2842,9 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   destroy at 0x564080 and extra record/clean/exit calls around 0x5640ae..0x5641ae); a full instruction-level pass of
   the remaining states. Callers of the request reset / fallback tick (0x59dfdc, 0x59e08a, 0x59e27c) not switched yet.
   No citation and no tag until those are done.
+- 04:13: comment-only fix (922 binary identical): the prologue comment and the type-19 sender comment cited the
+  handler start 0x5623a0, which made the tracker count the unfinished handler as done; reworded so it stays todo.
+  Tracker (fy): changed 224 done / 236 todo / 88 noC; added 82 of 213 covered (131 uncovered, 44,624 bytes).
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
