@@ -1745,3 +1745,27 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Plan: E1a leaves + the 922-gated WaitSecurityRequestEvt rewrite (no callers yet); E1b the arm sites (_bleSlaveSecReq,
   adv start/stop, ring connect info); E1c the _bleSlaveProcMsg hooks plus the procmsg 0x31/0x2a/0x2b/0x2c hooks.
   The tag needs E1c, which depends on the _bleSlaveProcMsg 922 port.
+
+### 19:52 — E1a + E1b: ENC grace leaves, gated callback signature, _bleCommProcMsg hooks (build di)
+- functions.tsv row 82 (0x43d0da policy getter): NOT edited. Its confidence column (col 9) is "Strong" (col 8 holds
+  "investigation-required-no-evidence"), so it falls under the Strong-row rule. Verified against stock: the 2.2.9.22
+  policy getter is 0x43d75a (ldrb [0x20004d85], the byte after the flags at 0x20004d84; 8.4 0x43d0da ldrb [0x20004914]
+  after flags 0x20004913). Correct value for Kalani: new_address 0x0043D75A.
+- E1a display_ble_slave_proc_callbacks.c (922-gated; <922 keeps the old void body, byte-identical):
+  APP_BleSlaveWaitSecurityRequestEvt 0x474688 now `audio_ble_slave_open_followup(uint32_t generation)`: posts 0xc2
+  {param = generation} to profile ctx (0x20076554) handler +0x56; alloc fail -> L2 1496 + re-arm 1000 ms.
+  app_ble_enc_flag_set_474702, APP_BleEncOnSmpStart 0x474720 (L3 1521, 60000 ms grace), APP_BleEncOnSmpFail 0x4747cc
+  (L2 1533, 100 ms), APP_BleEncTimeoutCancel 0x47483c (L4 1547; generation++, clears 0x2007731a/0x2007731b and the
+  6-byte 0x200762f8). RAM: gen 0x20077286, grace 0x20077318, 0x2007731a, 0x2007731b, flag 0x2007731d, addr 0x200762f8
+  (all inside the stock zero range, plain .bss). Profile ctx = 0x20076554 confirmed via APP_SlaveStartSecurityRequestEvent
+  (922 0x4745f0 uses 0x20076558 slave ctx +0x20 and 0x20076554 +0x56, 8.4 uses 0x20074f40/0x20074f3c).
+  Callers' declarations (display_ble_slave_proc_msg.c, pb_service_pair_mgr.c) use SLAVE_WAIT_SEC_CB: the (uint32_t)
+  prototype cast to void(*)(void) for 922, the old name otherwise. pb_service_pair_mgr.c now includes g2_fw_version.h.
+  922 PB_RxSecAuth 0x4d0836 still removes 0x474689 (checked).
+- E1b display_ble_comm_proc_msg.c (922 _bleCommProcMsg 0x4c8530), conn && DmConnRole==1 at each site:
+  0x2a after the log: flag_set(0) (0x4c8ad2); 0x2b after DmSecGenerateEccKeyReq: SmpFail + flag_set(0) (0x4c8c58);
+  0x2c after the log, status 0 only: TimeoutCancel (0x4c8d66); 0x31 after the log: SmpStart + flag_set(1) (0x4c8c1c).
+- Bar: di 2723/2723, 19 unresolved ok; ident = 238 baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0, BINEQ.
+- STILL HALF-WIRED at runtime (no tag): event 0xc2 is handled in the 922 _bleSlaveProcMsg, and the arm sites are there
+  too. E1c = 922 _bleSlaveProcMsg 0x472088..0x473d30 (about 7.3 KB vs 8.4 2422 B; 0x471f5e..0x472088 is a separate
+  slave DM callback wrapper). d1/slave922.dis, d1/slaveproc_ndiff.txt.

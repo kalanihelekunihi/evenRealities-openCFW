@@ -61,6 +61,12 @@ void app_disc_watch_close_53adf0(uint8_t conn); /* app_ble_discovery.c */
 #define MIC_FAIL_LIMIT 5u
 #endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void app_ble_enc_flag_set_474702(uint8_t value); /* 2.2.9.22 0x474702 */
+extern void APP_BleEncOnSmpStart(void);                 /* 2.2.9.22 0x474720 */
+extern void APP_BleEncOnSmpFail(void);                  /* 2.2.9.22 0x4747cc */
+extern void APP_BleEncTimeoutCancel(void);              /* 2.2.9.22 0x47483c */
+#endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
 void ble_att_agg_tick(void); /* 0x4c7d7a */
 void ble_att_agg_close_conn(uint8_t conn); /* 0x4c8482 */
 extern uint8_t ble_storm_active_4ad1ee(void);
@@ -204,6 +210,9 @@ void audio_ble_comm_message_release(void *raw) {
   DmSecGenerateEccKeyReq();
   LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 1094u, G2_FW_SINCE(2, 2, 7, 14, 0x279u, 0x1f1u)),0x10400000u,"DM_SEC_PAIR_CMPL_IND connId = %d",
    "[ble.comm]DM_SEC_PAIR_CMPL_IND connId = %d",conn);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  if(conn && DmConnRole(conn)==1u)app_ble_enc_flag_set_474702(0u); /* 0x4c8ad2 */
+#endif
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
   ble_diag_sec_start(ble_comm_link_of_conn(conn));
 #endif
@@ -221,6 +230,12 @@ void audio_ble_comm_message_release(void *raw) {
   audio_event_loop_remove_delayed((void (*)(void))audio_ble_comm_recovery_delayed);
   audio_event_loop_push_delayed((void (*)(void))audio_ble_comm_recovery_delayed,0u,10u);
   DmSecGenerateEccKeyReq();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  if(conn && DmConnRole(conn)==1u) { /* 0x4c8c58 */
+   APP_BleEncOnSmpFail();
+   app_ble_enc_flag_set_474702(0u);
+  }
+#endif
   LOG(1u,G2_FW_SINCE(2, 2, 9, 22, 1153u, G2_FW_SINCE(2, 2, 7, 14, 0x2a0u, 0x212u)),0x04800000u,
    "DM_SEC_PAIR_FAIL_IND: status = 0x%02x - %s",
    "[ble.comm]DM_SEC_PAIR_FAIL_IND: status = 0x%02x - %s",
@@ -238,6 +253,9 @@ void audio_ble_comm_message_release(void *raw) {
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
   LOG(3u,G2_FW_SINCE(2, 2, 9, 22, 1169u, 0x2b0u),0x0c800000u,"DM_SEC_ENCRYPT_IND: connId = %d, status = 0x%02x",
    "[ble.comm]DM_SEC_ENCRYPT_IND: connId = %d, status = 0x%02x",conn,m[3u]);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  if(m[3u]==0u && conn && DmConnRole(conn)==1u)APP_BleEncTimeoutCancel(); /* 0x4c8d66 */
+#endif
   ble_diag_sec_encrypted(ble_comm_link_of_conn(conn),1u);
   ble_diag_link_state_set(ble_comm_link_of_conn(conn),4u);
 #endif
@@ -273,8 +291,7 @@ void audio_ble_comm_message_release(void *raw) {
   }
   audio_ble_encrypt_tick_200742f4=g2_flashdb_candidate_tick();
   if(DmConnRole(conn)==0u)Thread_SendEvtToRingTask(0x10u);
-  /* TODO(Ring Touch stage): 922 also calls 0x4ade00 (Ring Touch arm 0x4ad664) here, and before the
-   * encrypted diag calls APP_BleEncTimeoutCancel 0x47483c(conn) when status 0, conn and role 1 (ENC stage). */
+  /* TODO(Ring Touch stage): 922 also calls 0x4ade00 (Ring Touch arm 0x4ad664) here. */
   emit=12u;
   break;
  case 0x2du:
@@ -292,7 +309,10 @@ void audio_ble_comm_message_release(void *raw) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
  case 0x31u:
   LOG(3u,1135u,0x0c400000u,"DM_SEC_PAIR_IND connId = %d","[ble.comm]DM_SEC_PAIR_IND connId = %d",conn);
-  /* TODO(ENC grace stage): conn&&role 1 -> APP_BleEncOnSmpStart 0x474720(conn), flag 0x474702(1). */
+  if(conn && DmConnRole(conn)==1u) { /* 0x4c8c1c */
+   APP_BleEncOnSmpStart();
+   app_ble_enc_flag_set_474702(1u);
+  }
   break;
 #endif
  case 0x34u:
