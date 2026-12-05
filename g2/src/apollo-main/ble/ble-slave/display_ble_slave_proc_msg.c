@@ -55,6 +55,29 @@ extern void TPL_RxPacketTimeoutHandler(void *);
 extern void PB_TxEncodeNotifySecAuthImpl(uint8_t);
 extern void PB_TxEncodeNotifyRingConnectInfoImpl(uint8_t);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* E1c: encryption grace state (display_ble_slave_proc_callbacks.c) and 922 leaves. */
+extern volatile uint16_t audio_ble_enc_timeout_gen_20077286;
+extern volatile uint8_t audio_ble_enc_grace_20077318;
+extern volatile uint8_t audio_ble_enc_bonded_20077319;
+extern volatile uint8_t audio_ble_enc_state_2007731a;
+extern volatile uint8_t audio_ble_enc_state_2007731b;
+extern volatile uint8_t audio_ble_enc_close_pending_2007731c;
+extern volatile uint8_t audio_ble_enc_flag_2007731d;
+extern uint8_t audio_ble_enc_addr_200762f8[6];
+extern uint8_t audio_ble_enc_peer_200762f0[6];
+volatile uint8_t ble_slave_flag_20077316; /* 922 RAM, cleared on slave DM_CONN_OPEN_IND */
+volatile uint8_t ble_slave_flag_20077317; /* 922 RAM, cleared on slave DM_CONN_OPEN_IND */
+extern int32_t APP_BleAdvSuppress(uint8_t reason, uint32_t max_ms);     /* 0x473fd8 */
+extern void ble_slave_post_evt_bd_474518(uint16_t param);               /* 0x474518 */
+extern void ble_adv_watchdog_post_473f82(uint32_t unused);              /* 0x473f82 */
+extern const uint8_t *DmConnPeerAddr(uint8_t conn_id);                  /* 0x4cb3d2 */
+extern uint8_t DmConnPeerAddrType(uint8_t conn_id);                     /* 0x4cb3c0 */
+extern void *audio_ble_pair_record_find_47ad74(uint8_t addr_type, const uint8_t *addr); /* AppDbFindByAddr 0x482c04 */
+extern void DmConnReadRssi(uint8_t conn_id);                            /* 0x4cb2da */
+extern void AppConnClose(uint8_t conn_id);                              /* 0x4d0132 */
+extern int memcmp(const void *, const void *, unsigned int);            /* 0x47cebc */
+extern void __aeabi_memcpy(void *, const void *, uint32_t);             /* 0x439be4 */
+extern void __aeabi_memset(void *, uint32_t, int);                      /* 0x43c0e4 */
 extern int32_t APP_RingConnResultNotify(uint8_t *record);              /* 2.2.9.22 0x47dfe4 */
 extern void audio_uart_ring_target_addr_copy_4a2190(uint8_t *,uint32_t); /* 2.2.9.22 0x4b1fe4 */
 /* 2.2.9.22 RAM 0x20077301: master-side ring link/switch state byte, read by 0x4b27d6. Its
@@ -135,6 +158,55 @@ void audio_ble_adv_message_preprocess(void *raw) {
   }
   break;
  case 0x27u:
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  /* 2.2.9.22 0x47268c */
+  if(DmConnRole(m[0])==1u) {
+   uint8_t bonded;
+   audio_ble_slave_unpair_flag_20074f8b=0u; /* 922 0x20077312 */
+   ble_slave_flag_20077317=0u;
+   ble_slave_flag_20077316=0u;
+   audio_event_loop_remove_delayed((void (*)(void))ble_slave_post_evt_bd_474518);
+   (void)APP_BleAdvSuppress(0u,0u);
+   audio_ble_slave_mode_context[0x20u]=0u;
+   ble_diag_connect_start(1u,audio_ble_pair_count(0u)?1u:0u);
+   ble_diag_link_open(1u);
+   ble_diag_conn_params_set(1u,half(m+16u),half(m+18u),half(m+20u));
+   appSlaveConnOpen(raw);
+   audio_ble_slave_request_mtu(raw);
+   audio_event_loop_remove_delayed(SLAVE_WAIT_SEC_CB);
+   audio_ble_enc_timeout_gen_20077286++;
+   audio_ble_enc_grace_20077318=0u;
+   audio_ble_enc_flag_2007731d=0u;
+   if(audio_uart_command_pending()==0u)
+    audio_event_loop_push_delayed(SLAVE_WAIT_SEC_CB,audio_ble_enc_timeout_gen_20077286,30000u);
+   peer=DmConnPeerAddr(m[0]);
+   if(peer) {
+    __aeabi_memcpy(audio_ble_enc_peer_200762f0,peer,6u);
+    audio_ble_enc_bonded_20077319=
+     audio_ble_pair_record_find_47ad74(DmConnPeerAddrType(m[0]),peer)!=0?1u:0u;
+   } else {
+    __aeabi_memset(audio_ble_enc_peer_200762f0,6u,0);
+    audio_ble_enc_bonded_20077319=0u;
+   }
+   /* TODO(E1c): 922 arms its own _bleSlaveSyncConnectEvt 0x474b1c (changed); the 8.4-era body is used until ported. */
+   audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_open_watchdog);
+   audio_event_loop_push_delayed((void (*)(void))audio_ble_slave_open_watchdog,1u,3000u);
+   LOG(3u,646u,0x0c400000u,"DM_CONN_OPEN_IND connect connId = %d",
+    "[ble.Slave]DM_CONN_OPEN_IND connect connId = %d",half(m));
+   peer=audio_ble_enc_peer_200762f0;
+   bonded=audio_ble_enc_bonded_20077319!=0u?1u:0u;
+   LOG(4u,655u,0x12400000u,"[CONN] connId=%d peer=%02X:%02X:%02X:%02X:%02X:%02X type=%d bonded=%d",
+    "[ble.Slave][CONN] connId=%d peer=%02X:%02X:%02X:%02X:%02X:%02X type=%d bonded=%d",
+    half(m),peer[5],peer[4],peer[3],peer[2],peer[1],peer[0],DmConnPeerAddrType(m[0]),bonded);
+   id=audio_ble_pair_count(0u);
+   LOG(3u,664u,0x0c400000u,"Current paired devices: Slaves=%d",
+    "[ble.Slave]Current paired devices: Slaves=%d",id);
+   DmConnReadRssi(m[0]);
+   audio_event_loop_remove_delayed((void (*)(void))ble_adv_watchdog_post_473f82);
+   audio_event_loop_push_delayed((void (*)(void))ble_adv_watchdog_post_473f82,0u,5000u);
+  }
+  break;
+#else
   if(DmConnRole(m[0])==1u) {
    audio_ble_slave_unpair_flag_20074f8b=0u;
    audio_ble_slave_mode_context[0x20u]=0u;
@@ -157,6 +229,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
     "[ble.Slave]Current paired devices: Slaves=%d",id);
   }
   break;
+#endif
  case 0x28u:
   if(DmConnRole(m[0])==1u) {
    audio_event_loop_remove_delayed(SLAVE_WAIT_SEC_CB);
@@ -343,6 +416,47 @@ void audio_ble_adv_message_preprocess(void *raw) {
    (void)APP_RingConnResultNotify(record);
   }
   break;
+#endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+ case 0xc2u: /* 2.2.9.22 0x47352c: encryption timeout (APP_BleSlaveWaitSecurityRequestEvt) */
+ {
+  uint16_t gen=half(m);
+  uint8_t storm;
+  if(gen!=audio_ble_enc_timeout_gen_20077286) {
+   LOG(4u,920u,0x10800000u,"[ENC] stale timeout gen=%u (cur=%u), drop",
+    "[ble.Slave][ENC] stale timeout gen=%u (cur=%u), drop",gen,audio_ble_enc_timeout_gen_20077286);
+   break;
+  }
+  if(audio_ble_profile_connection_context[0x54u]==0u) break;
+  if(audio_ble_enc_close_pending_2007731c!=0u) {
+   LOG(2u,928u,0x08000000u,"[ENC] close retry (no CLOSE_IND within confirm window)",
+    "[ble.Slave][ENC] close retry (no CLOSE_IND within confirm window)");
+   AppConnClose(audio_ble_profile_connection_context[0x54u]);
+   audio_event_loop_push_delayed(SLAVE_WAIT_SEC_CB,audio_ble_enc_timeout_gen_20077286,5000u);
+   break;
+  }
+  LOG(1u,933u,0x04800000u,"[ENC] timeout disc (bonded=%d, smp=%d)",
+   "[ble.Slave][ENC] timeout disc (bonded=%d, smp=%d)",audio_ble_enc_bonded_20077319,audio_ble_enc_grace_20077318);
+  if(memcmp(audio_ble_enc_addr_200762f8,audio_ble_enc_peer_200762f0,6u)==0) {
+   if(audio_ble_enc_state_2007731a!=0xffu)audio_ble_enc_state_2007731a++;
+  } else {
+   __aeabi_memcpy(audio_ble_enc_addr_200762f8,audio_ble_enc_peer_200762f0,6u);
+   audio_ble_enc_state_2007731a=1u;
+  }
+  ble_diag_sec_mic_fail(1u,1u,0u); /* 922 0x4cc9a4, stock passes a fourth 0 */
+  storm=audio_ble_enc_state_2007731a;
+  if(storm>=3u) {
+   LOG(1u,953u,0x04800000u,"[ENC] storm: %d consecutive timeouts same peer, backoff adv restart %dms",
+    "[ble.Slave][ENC] storm: %d consecutive timeouts same peer, backoff adv restart %dms",
+    audio_ble_enc_state_2007731a,30000);
+   audio_ble_enc_state_2007731b=1u;
+  }
+  audio_ble_enc_close_pending_2007731c=1u;
+  AppConnClose(audio_ble_profile_connection_context[0x54u]);
+  audio_event_loop_remove_delayed(SLAVE_WAIT_SEC_CB);
+  audio_event_loop_push_delayed(SLAVE_WAIT_SEC_CB,audio_ble_enc_timeout_gen_20077286,5000u);
+  break;
+ }
 #endif
  default:break;
  }

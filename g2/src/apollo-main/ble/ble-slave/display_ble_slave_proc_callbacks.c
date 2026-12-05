@@ -30,6 +30,9 @@ volatile uint8_t audio_ble_enc_state_2007731a;        /* cleared on encryption *
 volatile uint8_t audio_ble_enc_state_2007731b;        /* cleared on encryption */
 volatile uint8_t audio_ble_enc_flag_2007731d;         /* written by 0x474702 */
 uint8_t audio_ble_enc_addr_200762f8[6];               /* zeroed on encryption */
+volatile uint8_t audio_ble_enc_bonded_20077319;       /* peer has a bond record (set on DM_CONN_OPEN_IND) */
+volatile uint8_t audio_ble_enc_close_pending_2007731c; /* timeout close issued, waiting for CLOSE_IND */
+uint8_t audio_ble_enc_peer_200762f0[6];               /* peer address of the current slave link */
 void audio_ble_slave_open_followup(uint32_t generation);
 #define WAIT_SEC_CB ((void (*)(void))audio_ble_slave_open_followup)
 /* 0x474688 APP_BleSlaveWaitSecurityRequestEvt */

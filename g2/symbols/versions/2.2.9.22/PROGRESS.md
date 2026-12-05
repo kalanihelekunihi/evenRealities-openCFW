@@ -1802,3 +1802,15 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   C names: app_db_paired_count = audio_ble_pair_count, AppDbFindByAddr = audio_ble_pair_record_find_47ad74,
   DmConnPeerAddr/DmConnPeerAddrType/DmConnReadRssi/AppConnClose as named; memcmp 922 0x47cebc, __aeabi_memcpy 0x439be4;
   ble_diag 0x4cc9a4 = ble_diag_sec_mic_fail.
+
+### 20:03 — E1c-1: 922 _bleSlaveProcMsg case 0x27 (DM_CONN_OPEN_IND) + new case 0xc2 (ENC timeout) (build dj)
+- display_ble_slave_proc_msg.c: 922 0x27 body per the decode above (lines 646/655/664; ENC gen++/grace/flag reset and
+  arm with gen; peer copy + bonded; suppress "phone_connected"; RSSI read; 5 s ADV watchdog post). <922 body unchanged
+  (#else). 0xc2 case per the 0x47352c decode (stale drop L4 920, close retry L2 928, timeout disc L1 933, storm L1 953).
+- New RAM in display_ble_slave_proc_callbacks.c: bonded 0x20077319, close pending 0x2007731c, peer 0x200762f0;
+  in proc_msg.c 0x20077316/0x20077317. The unpair flag is 922 0x20077312 (existing C var).
+- Interim (still no tag): 0x27 arms the 8.4-era open watchdog instead of 922 0x474b1c; 0x28 is not yet ported, so the
+  922 disconnect clears (close pending, unsuppress phone_connected 0x472b36, storm/addr) are missing. Nothing reads the
+  suppress slots yet (only the uncalled watchdog check), and 0xc6 has no case yet, so the ADV watchdog post is a no-op.
+- Bar: dj 2723/2723, 19 unresolved ok; ident = 238 baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0, BINEQ.
+- Next: 0x28, 922 _bleSlaveSyncConnectEvt 0x474b1c, 0xc6/0xbc/0xbd/0xbe/0x39, then the remaining changed cases.
