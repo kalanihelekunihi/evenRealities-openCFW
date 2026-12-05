@@ -3035,6 +3035,23 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   common_text_inject_event (10 lines 803..884 -> +55), NavigationInputEventHandler (1926/1934 -> +76),
   navigation_update_rotated_img (4100 -> 4581). All three now gated per site; audit re-run shows them ok.
 
+### 06:12 CST: _PeerData_TimeoutListener lines (bar gt full) + 3 feature clusters found, not half-wired
+- send_timeout_end.c audio_uart_send_end4: 922 0x4600e0 line 1200 -> 1191 (submit-failed 1203 -> 1194, line+3),
+  full body checked by ndiff (tsv size 112 is short; tail past it is literal pool + next fn). Cited.
+- health_ext_widget_page_create (922 0x50f9e4) NOT edited: its new +0x5cd "insight status" byte is written by
+  health_data_save_single_highlight (remap-todo), an added init at 0x513828 (sets 3) and new code 0x5141fc..0x5146b8.
+  Porting the reader alone would be half-wired; it goes with the health_data_manager cluster.
+- ui_Screen1_screen_init (922 0x4fc68c) NOT edited: new "adopt peer(master) tile index" block needs the tile-index
+  sync feature: take-pending 0x4a9616 (added), dashboard_sync_tile_index_to_peer 0x4a9624 (added),
+  Dashboard_common_data_handler event 20 writer (changed-todo, 860 -> 1796 B), callers in Dashboard_ui_event_handler
+  0x4ac18c and dashboard_main_screen_reset 0x4fa968. Rest of the function is line shifts (+27 / +45).
+- ui_display_thread_handler (922 0x445290) NOT edited: line shifts +54/+55 plus one new call 0x468cac (clears flag
+  byte 0x20077390) before SVC_Settings_AutoBrightnessClose; 0x467f8c..0x4694a4 has no functions.tsv or added.tsv
+  rows at all, so that callee is uncatalogued. Needs identifying first.
+- mspi_flash_mutex_unlock (line 204 -> 263, full body checked) has no C definition in g2/src (extern only); listed.
+- track4: added spans that overlap a remapped old body were counted whole; now the uncovered gaps (>=16 B) are
+  listed as remap-gap. Tracker gt: added covered 97 of 213, 143 uncovered (45,586 B), incl. 0x5141fc 1212 B.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

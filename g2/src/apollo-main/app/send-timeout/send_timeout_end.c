@@ -70,7 +70,7 @@ static uint32_t timeout_end(const char *module,const char *source,
     return 3u;
 }
 
-/* Stock 0x45D710 (PeerData timeout listener) */
+/* Stock 0x45D710 (PeerData timeout listener); 2.2.9.22 0x4600e0: lines 1191/1194 (-9) */
 uint32_t audio_uart_send_end4(uint32_t unused,uart_timeout_callback callback,
                                void *unused2,void *unused3) {
     (void)unused;(void)unused2;(void)unused3;
@@ -79,7 +79,7 @@ uint32_t audio_uart_send_end4(uint32_t unused,uart_timeout_callback callback,
                        audio_uart_timeout_name_peer,
                        audio_uart_timeout_compact_peer,
                        audio_uart_timeout_submit_compact_peer,
-                       4u,G2_FW_SINCE(2, 2, 7, 14, 0x4b0u, 0x4acu),callback);
+                       4u,G2_FW_SINCE(2, 2, 9, 22, 0x4a7u, G2_FW_SINCE(2, 2, 7, 14, 0x4b0u, 0x4acu)),callback);
 }
 /* Stock 0x45D9CC (UserDataCmd timeout listener) */
 uint32_t audio_uart_send_end_type1(uint32_t unused,uart_timeout_callback callback,
