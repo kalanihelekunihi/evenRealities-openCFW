@@ -3353,6 +3353,15 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar hu: build 2723/2723, 19 unresolved ok; ident 3 checked, same DIFF set; DFU_SAME, HCI 924, adv 1,
   display 2, faults 0; cmp ok; old sims 3/3.
 
+### 08:57 CST bar hv: teleprompt scroll-mode / end-session wired
+- a-53 teleprompt_ui.c: cover page 0x56ceda (teleprompt_ui_cover_create_56ceda) and title badge 0x56cf46 (teleprompt_ui_mode_badge_create_56cf46); init 0x56d64a calls mode reset + cover, lines 0x206/0x22b; deinit 0x56d7a2 stops the mode timer, line 0x23a; TP_UI_EVENTS 20 and fsm_handler 0x56d326 lines 0x1cf/0x1d4/0x1d6/0x1db/0x1e5/0x1f3/0x1fa.
+- a-54 teleprompt_ui_actions.c: display_menu 0x56e37c publishes the list menu (0x56d074); main_create 0x56e50c ends badge + hide + publish_main (0x56d048); file_list_update 0x56e808 selects ctrl.mode when list[0xf52] && list[0xf53] < 3; exit 0x56f444 state1/reason2 goes through common_exit_fade_out_5a3b30; new actions end_session 0x56f584, mode_applied 0x56f6f8, mode_failed 0x56f8fc, mode_applied_menu 0x56f998 (stock 0x5a228a auto-scroll wrapper inlined). fsm ctrl +0x00 named `running`.
+- S5 teleprompt_data.c: 922 [20] names (checked against RAM 0x20004558 init) and [4][20] table (26 cells checked against ROM 0x6c3adc).
+- app/a-61 teleprompt.c: TP_REQ_ELAPSED 16 for 922 (stock 0x5a1808 cmp #16; 18 is now MODE_APPLIED). Note for Kalani: 7.14/8.4 keep 0x12 here although the 7.14 UI enum says 16; left untouched to keep older builds identical.
+- Built objects checked per function against stock call order. Bar hv: build 2723/2723, 19 unresolved ok; ident 3 checked, DIFF set identical to base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0, bin cmp same; old sims 3/3.
+- Untestable: teleprompt scroll-mode menu, end session, mode applied/failed (needs phone teleprompt session and menu input; the sim never enters teleprompt).
+- Tracker track-hv: changed 307 done / 158 todo / 83 noC; const 363/0/1; remap 38 done / 31 todo; added 111/213 covered, 129 spans uncovered (38,864 B).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

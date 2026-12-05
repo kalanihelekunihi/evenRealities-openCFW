@@ -112,7 +112,8 @@ _Static_assert(offsetof(g2_teleprompt_doc_t, display_lines) == G2_FW_SINCE(2, 2,
 
 /* Teleprompt FSM control block (RAM 0x20109390). */
 typedef struct {
-    uint8_t reserved_00[4];
+    uint8_t running;            /* +0x00 (cleared by 2.2.9.22 end_session 0x56f646) */
+    uint8_t reserved_01[3];
     g2_teleprompt_doc_t doc;    /* +0x04 */
     uint8_t scroll_mode;        /* +0x2c 1 = page step, 2 = locked */
     uint8_t reserved_2d[3];
@@ -172,6 +173,12 @@ int32_t teleprompt_ui_action_pause_556b2c(uint8_t state, uint32_t arg);
 int32_t teleprompt_ui_action_resume_556b52(uint8_t state, uint32_t arg);
 int32_t teleprompt_ui_action_exit_556b78(uint8_t state, uint32_t reason);
 int32_t teleprompt_ui_action_exit_animated_556bfe(uint8_t state, uint32_t arg);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+int32_t teleprompt_ui_action_end_session_56f584(uint8_t state, uint32_t arg);
+int32_t teleprompt_ui_action_mode_applied_56f6f8(uint8_t state, uint32_t arg);
+int32_t teleprompt_ui_action_mode_failed_56f8fc(uint8_t state, uint32_t arg);
+int32_t teleprompt_ui_action_mode_applied_menu_56f998(uint8_t state, uint32_t arg);
+#endif
 int32_t teleprompt_ui_action_gif_complete_556c44(uint8_t state, uint32_t arg);
 int32_t teleprompt_ui_action_main_page_switch_prev_556cd8(uint8_t state, uint32_t packed);
 int32_t teleprompt_ui_action_main_page_switch_next_556ed4(uint8_t state, uint32_t packed);

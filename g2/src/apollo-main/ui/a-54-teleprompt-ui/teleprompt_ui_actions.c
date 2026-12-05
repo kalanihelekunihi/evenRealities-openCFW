@@ -218,8 +218,10 @@ static const char source_file[] =
 #if !G2_FW_AT_LEAST(2, 2, 7, 14)
 static const char empty_text[] = ""; /* ROM 0x555748 / 0x555c00 */
 #endif
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22: in the badge helper 0x56cf46 (a-53) */
 static const char mode_manual_text[] = "M"; /* ROM 0x555cf0 */
 static const char mode_auto_text[] = "A"; /* ROM 0x555cf4 */
+#endif
 
 static const char id_bt_disconnect[] = "ID_GENERAL_BLUETOOTH_DISCONNECT"; /* ROM 0x766130 */
 static const char id_elapsed[] = "ID_TELEPROMPT_ELAPSED"; /* ROM 0x77c5bc */
@@ -229,6 +231,49 @@ static const char id_pause[] = "ID_GENERAL_PAUSE"; /* ROM 0x783f78 */
 static const char id_closed[] = "ID_TELEPROMPT_CLOSED"; /* ROM 0x77c604 */
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 static const char id_switching_failed[] = "ID_TELEPROMPT_SWITCHING_FAILED"; /* 2.2.9.22 ROM 0x78e348 */
+#endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 scroll-mode menu / end session (helpers in ui/a-53-teleprompt-ui/teleprompt_ui.c). */
+extern void teleprompt_ui_cover_create_56ceda(void);
+extern void *teleprompt_ui_mode_badge_create_56cf46(uint8_t mode);
+extern void teleprompt_ui_mode_reset_56d0a0(void);
+extern void teleprompt_ui_mode_timer_stop_56d14a(void);
+extern void teleprompt_ui_mode_menu_publish_56d048(void);
+extern void teleprompt_ui_mode_menu_publish_list_56d074(void);
+extern uint8_t g2_teleprompt_main_menu[];  /* menu nodes (a-53) */
+extern uint8_t g2_teleprompt_list_menu[];
+extern void menu_submenu_set_selected_4688ba(const void *node, int8_t value);
+extern void menu_item_report_value_46889a(uint32_t req, uint32_t value);
+extern void menu_item_report_done_46888c(uint32_t req);
+extern int32_t common_exit_fade_out_5a3b30(void *parent, uint32_t app_id);
+extern int32_t AUDM_appAcquire(uint32_t user);
+extern uint32_t audio_terminal_reset_mode_notice_54f50e(uint32_t user); /* AUDM_appRelease */
+extern void teleprompt_timer_auto_scroll_start_588e42(void);
+extern void teleprompt_timer_auto_scroll_stop_588ecc(void);
+extern void lv_obj_invalidate(void *obj);
+#define TELEPROMPT_AUDIO_USER 2u
+static const char fn_end_session[] = "teleprompt_ui_action_end_session";
+static const char m_end_session[] = "teleprompt end session -> back to file list";
+static const char s_end_session[] = "[teleprompt.ui]teleprompt end session -> back to file list";
+static const char m_end_request[] = "end session: request file list";
+static const char s_end_request[] = "[teleprompt.ui]end session: request file list";
+static const char fn_mode_applied[] = "teleprompt_ui_action_mode_applied";
+static const char fn_mode_applied_menu[] = "teleprompt_ui_action_mode_applied_menu";
+static const char fn_mode_failed[] = "teleprompt_ui_action_mode_failed";
+static const char m_ok_no_req[] = "mode switch success arrived but no pending request, ignore";
+static const char s_ok_no_req[] = "[teleprompt.ui]mode switch success arrived but no pending request, ignore";
+static const char m_fail_no_req[] = "mode switch failure arrived but no pending request, ignore";
+static const char s_fail_no_req[] = "[teleprompt.ui]mode switch failure arrived but no pending request, ignore";
+static const char m_bad_pending[] = "mode applied with invalid pending mode=%d";
+static const char s_bad_pending[] = "[teleprompt.ui]mode applied with invalid pending mode=%d";
+static const char m_bad_pending_menu[] = "mode applied(menu) with invalid pending mode=%d";
+static const char s_bad_pending_menu[] = "[teleprompt.ui]mode applied(menu) with invalid pending mode=%d";
+static const char m_applied[] = "teleprompt mode applied: mode=%d, audio=%s";
+static const char s_applied[] = "[teleprompt.ui]teleprompt mode applied: mode=%d, audio=%s";
+static const char m_applied_menu[] = "teleprompt mode applied on file list page: mode=%d";
+static const char s_applied_menu[] = "[teleprompt.ui]teleprompt mode applied on file list page: mode=%d";
+static const char audio_on[] = "on";
+static const char audio_off[] = "off";
 #endif
 static const char elapsed_zero_fmt[] = "%s 0:00:00"; /* ROM 0x78c50c */
 static const char elapsed_fmt[] = "%s %d:%02d:%02d"; /* ROM 0x7897f0 */
@@ -511,6 +556,7 @@ void teleprompt_ui_menu_list_event_cb_55571a(void *e)
 
 /* Stock 0x555758 (2.2.7.14 0x55ae3c, log lines only): show the file-list page and ask the phone for the list;
  * without BLE persist the exit record and show the disconnect prompt. */
+/* 2.2.9.22 0x56e37c: publishes the file-list scroll-mode menu; lines 0x478/0x485/0x48f. */
 int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t arg)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -541,6 +587,9 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
     if (log_compressed_on())
         (void)compress_log_output(0x10000000u, s_menu_loading, s_menu_loading);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    teleprompt_ui_mode_menu_publish_list_56d074(); /* 2.2.9.22 0x56e484 */
+#endif
     uint8_t request[1];
     (void)aeabi_memset_43c0e4(request, sizeof request, 0);
     if (display_driver_uled_mode_45a568() == 1u) {
@@ -558,6 +607,7 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
  * around the start line (ready band: ten lines of look-behind, the screen plus
  * nine lines ahead, clamped to the document), the scroll container gets the
  * line view, and only SCROLL and SCROLL_END are hooked. */
+/* 2.2.9.22 0x56e50c: badge helper 0x56cf46 and the main-page scroll-mode menu; line 0x4b9. */
 int32_t teleprompt_ui_action_main_page_create_5558d4(uint8_t state, uint32_t arg)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -621,6 +671,11 @@ int32_t teleprompt_ui_action_main_page_create_5558d4(uint8_t state, uint32_t arg
     audio_uart_page_44140e(time_label, audio_uart_page_44104c(0xffffffu), 0u);
     audio_uart_page_44145a(time_label, 3u, 0u);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    (void)teleprompt_ui_mode_badge_create_56cf46(doc->mode); /* 2.2.9.22 0x56e72c */
+    audio_uart_page_43ded4(ui->root, LV_OBJ_FLAG_HIDDEN);
+    teleprompt_ui_mode_menu_publish_56d048();
+#else
     void *mode_obj = 0;
     if (doc->mode == TELEPROMPT_MODE_AI) {
         mode_obj = audio_conversate_pre_notes_anim_create_58c7a0(ui->title_bar, teleprompt_ui_scroll_to_top_554e9c);
@@ -640,6 +695,7 @@ int32_t teleprompt_ui_action_main_page_create_5558d4(uint8_t state, uint32_t arg
     audio_uart_page_43f4c0(mode_obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
     audio_uart_page_43f6b8(mode_obj, LV_ALIGN_LEFT_MID, 0, 0);
     audio_uart_page_43ded4(ui->root, LV_OBJ_FLAG_HIDDEN);
+#endif
     return 0;
 }
 #else
@@ -814,6 +870,7 @@ int32_t teleprompt_ui_action_display_main_page_555c04(uint8_t state, uint32_t ar
 
 /* Stock 0x555d18: rebuild the file-list page from the received list; the
  * first button gets the focus frame. */
+/* 2.2.9.22 0x56e808: menu-config selection after the clean; lines 0x517/0x557/0x564. */
 int32_t teleprompt_ui_action_file_list_update_555d18(uint8_t state, uint32_t arg)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -829,6 +886,11 @@ int32_t teleprompt_ui_action_file_list_update_555d18(uint8_t state, uint32_t arg
         return -1;
     }
     audio_uart_page_44d878(ui->menu_page);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x56e86c: the list carries the phone's menu config (valid @0xf52, mode @0xf53). */
+    if (((const uint8_t *)list)[0xf52] != 0u && ((const uint8_t *)list)[0xf53] < 3u)
+        menu_submenu_set_selected_4688ba(g2_teleprompt_list_menu, (int8_t)g2_teleprompt_fsm_ctrl.doc.mode);
+#endif
 
     if (list->count == 0u) {
         void *label = audio_uart_page_499416(ui->menu_page);
@@ -1398,6 +1460,7 @@ int32_t teleprompt_ui_action_resume_556b52(uint8_t state, uint32_t arg)
 /* Stock 0x556b78 (2.2.7.14 0x55bf98, difft v22714-f): leave teleprompt. From the menu (state 1) only the master
  * closes the app; otherwise show "bluetooth disconnected" (reason 1, 5 s) or
  * "teleprompt closed". */
+/* 2.2.9.22 0x56f444: state 1 / reason 2 exits through common_exit_fade_out. */
 int32_t teleprompt_ui_action_exit_556b78(uint8_t state, uint32_t reason)
 {
     g2_teleprompt_ui_window.start_timestamp = 0u;
@@ -1405,6 +1468,15 @@ int32_t teleprompt_ui_action_exit_556b78(uint8_t state, uint32_t reason)
     teleprompt_line_cache_deinit();          /* 2.2.7.14 0x591d8c */
 #else
     teleprompt_page_data_deinit();
+#endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x56f458: leaving from the file list with reason 2 fades out first. */
+    if (state == TELEPROMPT_STATE_MENU && reason == 2u) {
+        if (common_exit_fade_out_5a3b30(g2_teleprompt_root_20074a7c, TELEPROMPT_APP_ID) != 0 &&
+            display_driver_uled_mode_45a568() == 1u)
+            audio_system_alert_close_464c36(TELEPROMPT_APP_ID, 0u, 0u, 0u);
+        return 0;
+    }
 #endif
     if (state == TELEPROMPT_STATE_MENU) {
         if (display_driver_uled_mode_45a568() == 1u)
@@ -1445,6 +1517,180 @@ int32_t teleprompt_ui_action_exit_animated_556bfe(uint8_t state, uint32_t arg)
                                                   TELEPROMPT_APP_ID, 1u, 0u);
     return 0;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static void mode_request_clear(g2_teleprompt_ui_t *ui)
+{
+    ui->mode_req = 0u;
+    ui->mode_pending = -1;
+    teleprompt_ui_mode_timer_stop_56d14a();
+}
+
+/* 2.2.9.22 0x56f584 (main page, END_SESSION): tear the reading page down and
+ * go back to the file list, asking the phone for a fresh list. */
+int32_t teleprompt_ui_action_end_session_56f584(uint8_t state, uint32_t arg)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    (void)state;
+    (void)arg;
+    if (log_extended_on())
+        audio_log_extended(3u, module_tag, source_file, fn_end_session, 0x743u, m_end_session);
+    if (log_compressed_on())
+        (void)compress_log_output(0x0c000000u, s_end_session, s_end_session);
+    teleprompt_line_cache_deinit();
+    if (ui->root != 0 && audio_terminal_ui_object_valid_43e2ea(ui->root) != 0u) {
+        audio_uart_page_44d878(ui->root);
+        audio_uart_page_43ded4(ui->root, LV_OBJ_FLAG_HIDDEN);
+    }
+    ui->content = 0;
+    ui->scroll_bar = 0;
+    ui->title_bar = 0;
+    ui->line_box = 0;
+    (void)aeabi_memset_43c0e4(ui->line_pool, sizeof ui->line_pool, 0);
+    ui->top_gline = 0u;
+    ui->last_scroll_y = 0;
+    ui->paused = 0u;
+    ui->pause_hint = 0u;
+    ui->flag_45 = 0u;
+    ui->start_timestamp = 0u;
+    ui->busy = 0u;
+    (void)audio_terminal_reset_mode_notice_54f50e(TELEPROMPT_AUDIO_USER);
+    g2_teleprompt_fsm_ctrl.running = 0u;
+    teleprompt_fsm_jump_clear_58c882();
+    teleprompt_ui_mode_reset_56d0a0();
+    teleprompt_ui_mode_menu_publish_list_56d074();
+    teleprompt_ui_cover_create_56ceda();
+    ui->menu_index = -1;
+    ui->menu_selected = 0;
+    ui->menu_list = 0;
+    teleprompt_file_list_reset();
+    if (display_driver_uled_mode_45a568() == 1u) {
+        uint8_t request[1];
+        (void)aeabi_memset_43c0e4(request, sizeof request, 0);
+        (void)APP_PbTxEncodeFileListRequest(request);
+        if (log_extended_on())
+            audio_log_extended(3u, module_tag, source_file, fn_end_session, 0x772u, m_end_request);
+        if (log_compressed_on())
+            (void)compress_log_output(0x0c000000u, s_end_request, s_end_request);
+    }
+    return 0;
+}
+
+/* 2.2.9.22 0x56f6f8 (main page, MODE_APPLIED): the phone confirmed the
+ * pending scroll mode; switch audio/auto-scroll and swap the title badge. */
+int32_t teleprompt_ui_action_mode_applied_56f6f8(uint8_t state, uint32_t arg)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    (void)state;
+    (void)arg;
+    if (ui->mode_req == 0u) {
+        if (log_extended_on())
+            audio_log_extended(2u, module_tag, source_file, fn_mode_applied, 0x783u, m_ok_no_req);
+        if (log_compressed_on())
+            (void)compress_log_output(0x08000000u, s_ok_no_req, s_ok_no_req);
+        return -1;
+    }
+    uint32_t req = ui->mode_req;
+    int16_t m = ui->mode_pending;
+    if ((uint8_t)m >= 3u) {
+        if (log_extended_on())
+            audio_log_extended(2u, module_tag, source_file, fn_mode_applied, 0x78au, m_bad_pending, (int32_t)m);
+        if (log_compressed_on())
+            (void)compress_log_output(0x08400000u, s_bad_pending, s_bad_pending, (int32_t)m);
+        if (display_driver_uled_mode_45a568() == 1u)
+            menu_item_report_value_46889a(req, 0u);
+        mode_request_clear(ui);
+        return -1;
+    }
+    if (display_driver_uled_mode_45a568() == 1u)
+        menu_item_report_done_46888c(req);
+    g2_teleprompt_fsm_ctrl.doc.mode = (uint8_t)m;
+    if ((uint8_t)m == 0u)
+        (void)AUDM_appAcquire(TELEPROMPT_AUDIO_USER);
+    else
+        (void)audio_terminal_reset_mode_notice_54f50e(TELEPROMPT_AUDIO_USER);
+    if ((uint8_t)m == 2u)                    /* stock wrapper 0x5a228a */
+        teleprompt_timer_auto_scroll_start_588e42();
+    else
+        teleprompt_timer_auto_scroll_stop_588ecc();
+    (void)aeabi_memset_43c0e4(g2_teleprompt_fsm_ctrl.ai_sync, sizeof g2_teleprompt_fsm_ctrl.ai_sync, 0);
+    teleprompt_line_view_refresh_highlight();
+    if (ui->title_bar != 0 && audio_terminal_ui_object_valid_43e2ea(ui->title_bar) != 0u) {
+        void *old = audio_uart_lv_child_get_44dce2(ui->title_bar, 1);
+        if (old != 0)
+            audio_uart_page_delete_event_filter_44d7b8(old);
+        void *badge = teleprompt_ui_mode_badge_create_56cf46((uint8_t)m);
+        audio_uart_page_44daca(badge, 1);
+        if (ui->paused != 0u)
+            audio_uart_page_43ded4(badge, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_invalidate(ui->title_bar);
+    }
+    menu_submenu_set_selected_4688ba(g2_teleprompt_main_menu, (int8_t)m);
+    mode_request_clear(ui);
+    const char *audio = (uint8_t)m == 0u ? audio_on : audio_off;
+    if (log_extended_on())
+        audio_log_extended(3u, module_tag, source_file, fn_mode_applied, 0x7c8u, m_applied, (int32_t)m, audio);
+    if (log_compressed_on())
+        (void)compress_log_output(0x0c800000u, s_applied, s_applied, (int32_t)m, audio);
+    return 0;
+}
+
+/* 2.2.9.22 0x56f8fc (file list or main page, MODE_FAILED): drop the pending request. */
+int32_t teleprompt_ui_action_mode_failed_56f8fc(uint8_t state, uint32_t arg)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    (void)state;
+    (void)arg;
+    if (ui->mode_req == 0u) {
+        if (log_extended_on())
+            audio_log_extended(2u, module_tag, source_file, fn_mode_failed, 0x7d3u, m_fail_no_req);
+        if (log_compressed_on())
+            (void)compress_log_output(0x08000000u, s_fail_no_req, s_fail_no_req);
+        return -1;
+    }
+    if (display_driver_uled_mode_45a568() == 1u)
+        menu_item_report_value_46889a(ui->mode_req, 0u);
+    mode_request_clear(ui);
+    return 0;
+}
+
+/* 2.2.9.22 0x56f998 (file list, MODE_APPLIED): record the confirmed mode for the next file. */
+int32_t teleprompt_ui_action_mode_applied_menu_56f998(uint8_t state, uint32_t arg)
+{
+    g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
+    (void)state;
+    (void)arg;
+    if (ui->mode_req == 0u) {
+        if (log_extended_on())
+            audio_log_extended(2u, module_tag, source_file, fn_mode_applied_menu, 0x7ebu, m_ok_no_req);
+        if (log_compressed_on())
+            (void)compress_log_output(0x08000000u, s_ok_no_req, s_ok_no_req);
+        return -1;
+    }
+    uint32_t req = ui->mode_req;
+    int16_t m = ui->mode_pending;
+    if ((uint8_t)m >= 3u) {
+        if (log_extended_on())
+            audio_log_extended(2u, module_tag, source_file, fn_mode_applied_menu, 0x7f2u, m_bad_pending_menu, (int32_t)m);
+        if (log_compressed_on())
+            (void)compress_log_output(0x08400000u, s_bad_pending_menu, s_bad_pending_menu, (int32_t)m);
+        if (display_driver_uled_mode_45a568() == 1u)
+            menu_item_report_value_46889a(req, 0u);
+        mode_request_clear(ui);
+        return -1;
+    }
+    if (display_driver_uled_mode_45a568() == 1u)
+        menu_item_report_done_46888c(req);
+    g2_teleprompt_fsm_ctrl.doc.mode = (uint8_t)m;
+    menu_submenu_set_selected_4688ba(g2_teleprompt_list_menu, (int8_t)m);
+    mode_request_clear(ui);
+    if (log_extended_on())
+        audio_log_extended(3u, module_tag, source_file, fn_mode_applied_menu, 0x808u, m_applied_menu, (int32_t)m);
+    if (log_compressed_on())
+        (void)compress_log_output(0x0c400000u, s_applied_menu, s_applied_menu, (int32_t)m);
+    return 0;
+}
+#endif
 
 /* Stock 0x556c44: AI GIF finished one loop: restart it. */
 /* 2.2.9.22 0x56fb08: log line 0x815. */
