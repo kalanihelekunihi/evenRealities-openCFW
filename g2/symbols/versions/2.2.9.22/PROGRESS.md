@@ -1726,3 +1726,22 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Bar: dh 2723/2723, 19 unresolved ok, no new compile logs in edited files; DFU_SAME, HCI 924, adv 1, display 2, faults 0, BINEQ.
 - Commits by file group: ble/ (37), app/ (22), audio/ + drivers/ + graphics/ (12) + this entry.
 - Next: encryption grace stage, then the rest of PROGRESS.md.
+
+### 19:50 — E1 encryption grace: mapping only (nothing in tree yet)
+922 app_ble_peripheral.c new bodies 0x474688..0x4747cc and 0x47483c..0x4748c0 (d1/enc.dis):
+- 0x474688 APP_BleSlaveWaitSecurityRequestEvt (922 rewrite, a fw_evt_loop delayed callback, arg = connId): if slave cb
+  0x20076554 set, WsfMsgAlloc(12) -> {connId, event 0xc2} -> WsfMsgSend(cb->handlerId +0x56); on alloc fail L2 1496
+  "[ENC] timeout msg alloc failed, re-arm 1s" (0x08000000) and fw_evt_loop_push_delayed(self, connId, 1000).
+  8.4 body 0x46f814 only logged "WaitSecurityRequestCmd failed disconnect" (L2 815), C display_ble_slave_proc_callbacks.c:21.
+  functions.tsv row 1363 pairs it with 0x4747cc; by the function-name string it is 0x474688 (0x4747cc is APP_BleEncOnSmpFail).
+- 0x474702 flag setter: byte 0x2007731d = arg.
+- 0x474720 APP_BleEncOnSmpStart: productModeGet()!=0 -> return; grace flag 0x20077318 set -> return; set 1; L3 1521
+  "[ENC] smp started, switch to grace %dms" 60000 (0x0c400000); remove_delayed(cb); push_delayed(cb, *(u16*)0x20077286, 60000).
+- 0x4747cc APP_BleEncOnSmpFail: productModeGet()!=0 -> return; L2 1533 (0x08000000); remove_delayed(cb); push_delayed(cb, conn, 100).
+- 0x47483c APP_BleEncTimeoutCancel: remove_delayed(cb); (*(u16*)0x20077286)++; byte 0x2007731a=0; memset(0x200762f8,0,6);
+  byte 0x2007731b=0; L4 1547 "[ENC] encrypted, timeout cancelled" (0x10000000).
+- Callers: all in 922 _bleSlaveProcMsg (0x4c8ad2/0x4c8c1c/0x4c8c22/0x4c8c58/0x4c8c5e/0x4c8d66). The callback literal
+  0x474689 is also in pools near _bleSlaveSecReq (0x471ebc), APP_BleSlaveAdvStart/StopEvent and _PB_RxRingConnectInfoOwnerExecute.
+- Plan: E1a leaves + the 922-gated WaitSecurityRequestEvt rewrite (no callers yet); E1b the arm sites (_bleSlaveSecReq,
+  adv start/stop, ring connect info); E1c the _bleSlaveProcMsg hooks plus the procmsg 0x31/0x2a/0x2b/0x2c hooks.
+  The tag needs E1c, which depends on the _bleSlaveProcMsg 922 port.
