@@ -3226,6 +3226,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   and 0x5164a8 is text0; the tracker's "added 0x5164C0" row is that getter.
 - Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
 
+## Bar ho (08:08 CST): dashboard_ext load/apply lines
+- dashboard_ext_load_layout_pb_file (service_prepare8.c), 2.2.9.22 0x516114: same code, 8 lines +36 (0x339..0x370).
+- dashboard_ext_apply_layout_pb_to_runtime (dashboard_apply_layout.c), 2.2.9.22 0x516524: same code, 7 lines +36
+  (0x391..0x432); the 1134 -> 1352 size change is the literal pool only.
+- Bar: ident 3 checked, DIFF set identical to base246; sim DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin cmp same; old sims 3/3.
+- Already ported earlier (no change needed, tracker rows stale): common_text_create 0x80e config with colour level
+  (common_containers_private.h, citation added for the next bar); health_ext_widget_page_create 0x50f9e4 (see bar gz/hi).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

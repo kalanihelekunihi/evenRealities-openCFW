@@ -92,32 +92,32 @@ static void log_size(uint32_t slot,uint32_t line,uint32_t actual,
                                     actual,expected);
 }
 
-/* Stock 0x501D5C (dashboard_ext_load_layout_pb_file) */
+/* Stock 0x501D5C (dashboard_ext_load_layout_pb_file); 2.2.9.22 0x516114: same code, lines +36. */
 uint32_t audio_uart_service_prepare8(void) {
     audio_uart_dashboard_ready=0u;
     if(audio_uart_pb_file_exists()==0u) {
-        log_path(ABSENT,2u,0x315u,0x8400000u);
+        log_path(ABSENT,2u,G2_FW_SINCE(2, 2, 9, 22, 0x339u, 0x315u),0x8400000u);
         return UINT32_MAX;
     }
     void *file=audio_file_open(audio_uart_dashboard_path,
                                audio_uart_dashboard_mode);
     if(file==0) {
-        log_path(OPEN_FAIL,1u,0x31au,0x4400000u);
+        log_path(OPEN_FAIL,1u,G2_FW_SINCE(2, 2, 9, 22, 0x33eu, 0x31au),0x4400000u);
         return UINT32_MAX;
     }
     if(audio_file_seek(file,0,2u)!=0) {
-        log0(SEEK_END_FAIL,1u,0x31fu,0x4000000u);
+        log0(SEEK_END_FAIL,1u,G2_FW_SINCE(2, 2, 9, 22, 0x343u, 0x31fu),0x4000000u);
         (void)audio_file_close(file);
         return UINT32_MAX;
     }
     uint32_t size=(uint32_t)audio_file_tell(file);
     if(size-1u>=4096u) {
-        log_size(SIZE_FAIL,0x326u,size,4096u);
+        log_size(SIZE_FAIL,G2_FW_SINCE(2, 2, 9, 22, 0x34au, 0x326u),size,4096u);
         (void)audio_file_close(file);
         return UINT32_MAX;
     }
     if(audio_file_seek(file,0,0u)!=0) {
-        log0(SEEK_SET_FAIL,1u,0x32bu,0x4000000u);
+        log0(SEEK_SET_FAIL,1u,G2_FW_SINCE(2, 2, 9, 22, 0x34fu, 0x32bu),0x4000000u);
         (void)audio_file_close(file);
         return UINT32_MAX;
     }
@@ -125,7 +125,7 @@ uint32_t audio_uart_service_prepare8(void) {
     uint32_t count=audio_file_read(audio_uart_dashboard_file_buffer,1u,size,file);
     (void)audio_file_close(file);
     if(count!=size) {
-        log_size(SHORT_READ,0x337u,size,count);
+        log_size(SHORT_READ,G2_FW_SINCE(2, 2, 9, 22, 0x35bu, 0x337u),size,count);
         return UINT32_MAX;
     }
     uint32_t source_stream[4],decode_stream[4];
@@ -139,7 +139,7 @@ uint32_t audio_uart_service_prepare8(void) {
         if(audio_log_flags()&2u)
             audio_log_extended(1u,audio_uart_dashboard_module,
                                audio_uart_dashboard_source,
-                               audio_uart_dashboard_function,0x342u,
+                               audio_uart_dashboard_function,G2_FW_SINCE(2, 2, 9, 22, 0x366u, 0x342u),
                                audio_uart_dashboard_extended_format[DECODE_FAIL],
                                error);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
@@ -156,7 +156,7 @@ uint32_t audio_uart_service_prepare8(void) {
     if(audio_log_flags()&2u)
         audio_log_extended(3u,audio_uart_dashboard_module,
                            audio_uart_dashboard_source,
-                           audio_uart_dashboard_function,0x34cu,
+                           audio_uart_dashboard_function,G2_FW_SINCE(2, 2, 9, 22, 0x370u, 0x34cu),
                            audio_uart_dashboard_extended_format[SUCCESS],
                            p[0x30u],name,count_field,p,p+0x10u);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
