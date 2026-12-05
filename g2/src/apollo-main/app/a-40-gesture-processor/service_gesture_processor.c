@@ -182,6 +182,150 @@ static void post_input(uint32_t event, uint8_t a, uint8_t b)
     audio_uart_ring_touch_event_4c5916((uint16_t)input_local_source_4c5874(), event, a, b);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 process_gesture_data 0x5172b0 (v22922/d1/gesture922.dis): the report read can fail (L1 97), a
+ * proximity level >= 3 is rejected as invalid data (L1 112), proximity is forwarded only when it changes,
+ * a press also kicks the slave ADV (0xbc reason 2) and the ring reconnect (reason 3), and a long press with
+ * click count 2 is CLICK_THEN_LONG_PRESS (input 17). */
+#define INPUT_CLICK_THEN_LONG 17u
+extern int32_t ble_slave_post_evt_bc_4744c8(uint8_t param);  /* 0x4744c8 */
+extern int32_t ble_reconn_kick_post_4b2774(uint8_t reason);  /* 0x4b2774 */
+static const char read_failed[] = "read touch data failed: %d";                          /* ROM 0x799928 */
+static const char read_failed_short[] = "[touch.ges]read touch data failed: %d";          /* ROM 0x774d60 */
+static const char invalid_data[] = "invalid touch data: prox=0x%02x, slider=0x%02x, diffX=%u, speed=%u"; /* ROM 0x725158 */
+static const char invalid_data_short[] =
+    "[touch.ges]invalid touch data: prox=0x%02x, slider=0x%02x, diffX=%u, speed=%u";      /* ROM 0x70cb78 */
+static const char click_long[] = "gesture: CLICK_THEN_LONG_PRESS (LONG, diffX=%d)";         /* ROM 0x75d638 */
+static const char click_long_short[] = "[touch.ges]gesture: CLICK_THEN_LONG_PRESS (LONG, diffX=%d)"; /* ROM 0x73a574 */
+static const char long_press[] = "gesture: LONG_PRESS (LONG, diffX=%d)";                     /* ROM 0x774d88 */
+static const char long_press_short[] = "[touch.ges]gesture: LONG_PRESS (LONG, diffX=%d)";     /* ROM 0x75d668 */
+
+void gesture_touch_event_process_502ef4(void)
+{
+    uint8_t report[REPORT_SIZE];
+    uint16_t bsln, raw, diff, kv_bsln;
+    int32_t status;
+
+    (void)aeabi_memset_43c0e4(report, REPORT_SIZE, 0);
+    status = DRV_TouchReadReport_55b676(report);
+    if (status != 0) {
+        if (LOG_EXT_ON())
+            audio_log_extended(1u, module_tag, source_file, process_fn, 97u, read_failed, status);
+        if (LOG_CMP_ON())
+            (void)compress_log_output(0x04400000u, read_failed_short, read_failed_short, status);
+        return;
+    }
+    if (g2_touch_stream_enabled != 0u)
+        (void)Thread_MsgStreamingNotifyByBle(report, REPORT_SIZE);
+
+    const uint8_t prox = report[REPORT_PROX];
+    const uint8_t slider = report[REPORT_SLIDER];
+    const uint8_t diffx = report[REPORT_DIFFX];
+    const uint8_t speed = report[REPORT_SPEED];
+    if (prox >= 3u) {
+        if (LOG_EXT_ON())
+            audio_log_extended(1u, module_tag, source_file, process_fn, 112u, invalid_data, prox, slider, diffx, speed);
+        if (LOG_CMP_ON())
+            (void)compress_log_output(0x05000000u, invalid_data_short, invalid_data_short, prox, slider, diffx, speed);
+        return;
+    }
+    (void)audio_queue_copy_bytes(&bsln, &report[REPORT_BSLN], 2u);
+    (void)audio_queue_copy_bytes(&raw, &report[REPORT_RAW], 2u);
+    (void)audio_queue_copy_bytes(&diff, &report[REPORT_DIFF], 2u);
+    (void)audio_queue_copy_bytes(&kv_bsln, &report[REPORT_KV_BSLN], 2u);
+
+    if (LOG_EXT_ON()) {
+        const char *names = gesture_slider_mask_string_502dc2(slider);
+        audio_log_extended(3u, module_tag, source_file, process_fn, 128u, data_format, prox, bsln,
+                           kv_bsln, raw, diff, diffx, speed, slider, names);
+    }
+    if (LOG_CMP_ON()) {
+        const char *names = gesture_slider_mask_string_502dc2(slider);
+        (void)compress_log_output(0x0e400000u, data_format_short, data_format_short, prox, bsln,
+                                  kv_bsln, raw, diff, diffx, speed, slider, names);
+    }
+
+    if (prox != 0u && prox != g2_touch_prox_state) {
+        if (LOG_EXT_ON())
+            audio_log_extended(3u, module_tag, source_file, process_fn, 132u, prox_format,
+                               gesture_prox_name_502db6(prox), prox);
+        if (LOG_CMP_ON())
+            (void)compress_log_output(0x0c800000u, prox_format_short, prox_format_short,
+                                      gesture_prox_name_502db6(prox), prox);
+        g2_touch_prox_state = prox;
+        (void)wear_detect_sync_send_49eae2(WEAR_SYNC_PROXIMITY, prox);
+    }
+
+    if (slider == 0u)
+        return;
+    if (productModeGet() == 1u) {
+        production_test_gesture_process_502d56(slider, diffx);
+        return;
+    }
+
+    if (LOG_EXT_ON()) {
+        const char *names = gesture_slider_mask_string_502dc2(slider);
+        audio_log_extended(4u, module_tag, source_file, process_fn, 146u, slider_format, slider,
+                           names, diffx, speed);
+    }
+    if (LOG_CMP_ON()) {
+        const char *names = gesture_slider_mask_string_502dc2(slider);
+        (void)compress_log_output(0x11000000u, slider_format_short, slider_format_short, slider,
+                                  names, diffx, speed);
+    }
+
+    if (slider & SLIDER_ERROR) {
+        uint32_t version;
+        if (LOG_EXT_ON())
+            audio_log_extended(1u, module_tag, source_file, process_fn, 149u, error_reset);
+        if (LOG_CMP_ON())
+            (void)compress_log_output(0x04000000u, error_reset_short, error_reset_short);
+        cy8c4046fni_reset_55b64a();
+        version = 0u;
+        (void)cy8c4046fni_read_version_55b6dc(&version);
+        {
+            uint32_t trace[5] = { 3u, 0u, 0u, 0u, 0u }; /* ROM 0x7ac914 */
+            audio_uart_ring_wear_persist_48eb32(0x30105u, 5u, trace);
+        }
+        return;
+    }
+
+    if (slider & SLIDER_PRESS) {
+        post_input(INPUT_PRESS, 0u, 0u);
+        (void)ble_slave_post_evt_bc_4744c8(2u); /* 0x51763a */
+        (void)ble_reconn_kick_post_4b2774(3u);  /* 0x517640 */
+    }
+    if (slider & SLIDER_SINGLE) {
+        if (diffx < 2u)
+            post_input(INPUT_SINGLE_CLICK, 0u, 0u);
+        else if (diffx >= 10u)
+            post_input(INPUT_DECA_CLICK, 0u, 0u);
+    }
+    if (slider & SLIDER_DOUBLE)
+        post_input(INPUT_DOUBLE_CLICK, 0u, 0u);
+    if (slider & SLIDER_LONG) {
+        if (diffx == 2u) {
+            if (LOG_EXT_ON())
+                audio_log_extended(3u, module_tag, source_file, process_fn, 183u, click_long, diffx);
+            if (LOG_CMP_ON())
+                (void)compress_log_output(0x0c400000u, click_long_short, click_long_short, diffx);
+            post_input(INPUT_CLICK_THEN_LONG, 0u, 0u);
+        } else {
+            if (LOG_EXT_ON())
+                audio_log_extended(3u, module_tag, source_file, process_fn, 186u, long_press, diffx);
+            if (LOG_CMP_ON())
+                (void)compress_log_output(0x0c400000u, long_press_short, long_press_short, diffx);
+            post_input(INPUT_LONG_PRESS, 0u, 0u);
+        }
+    }
+    if (slider & SLIDER_SLIDE_L)
+        post_input(INPUT_DOWNROLL, diffx, speed);
+    if (slider & SLIDER_SLIDE_R)
+        post_input(INPUT_UPROLL, diffx, speed);
+    if (slider & SLIDER_RELEASE)
+        post_input(INPUT_RELEASE, 0u, 0u);
+}
+#else
 /* Stock process_gesture_data (2.2.7.14 0x5079f0: log lines move, and the
  * SLIDER_EVENT_ERROR reset is traced as 0x30105 {3, 0, 0, 0, 0}). */
 void gesture_touch_event_process_502ef4(void)
@@ -280,3 +424,4 @@ void gesture_touch_event_process_502ef4(void)
     if (slider & SLIDER_RELEASE)
         post_input(INPUT_RELEASE, 0u, 0u);
 }
+#endif

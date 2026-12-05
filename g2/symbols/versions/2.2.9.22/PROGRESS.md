@@ -1953,6 +1953,20 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   emits a dummy read before each full-width volatile bitfield store (a4/a8/ac/b4/bc), GCC stores directly. Same
   register writes, no missing call. Same in 8.4 (stock 0x5a6c14 vs ours 0x5bc50e).
 
+### 21:18 — gesture processor 922 rewrite + ring task line check (build dv)
+- service_gesture_processor.c (922 body, checked against v22922/d1/gesture922.dis, stock 0x5172b0..0x517788):
+  read status != 0 -> L1 97 "read touch data failed" (0x04400000) and return; prox >= 3 -> L1 112 invalid data
+  (0x05000000) and return; data log 128; prox forwarded only when non-zero and changed (L3 132, cell, wear sync 3);
+  slider log 146; error reset 149 + trace 0x30105 {3,0,0,0,0} (ROM 0x7ac914); PRESS posts 13 then
+  ble_slave_post_evt_bc_4744c8(2) + ble_reconn_kick_post_4b2774(3) (the last unwired kick-post / 0xbc poster);
+  LONG with click count 2 -> L3 183 CLICK_THEN_LONG_PRESS (input 17), else L3 186 LONG_PRESS (input 3), both
+  0x0c400000. Older versions keep the old body (#else).
+- Ring task: _thread_msg_handler 0x4da848 (line 192, ids 2/0x80/0x400/0x1000) and app_ring_enable_touch 0x4da944
+  (240/249/253) match C; _thread_exit lines were already gated (367/369). No change needed.
+- Not testable in the sim: touch reports (no touch IRQ in the boot sim).
+- Bar dv: ident 238 DIFF identical, DFU_SAME, HCI 924, adv 1, display 2, faults 0, bin==link.
+- AppDiscProcAttMsg 922 (0x549350..0x549a80, ~1.8 KB, d1/appdisc922.dis dumped) is next.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
