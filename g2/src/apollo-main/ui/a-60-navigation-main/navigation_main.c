@@ -19,6 +19,7 @@
 #define DEVICE_ROLE_MASTER          1u
 #define DEVICE_ROLE_SINGLE          2u   /* role 2: input events are not forwarded */
 #define SYSTEM_ALERT_APP_ID         0x21u
+#define NAV_FG_NO_DIM_APP_ID_922    0x111u /* 2.2.9.22 0x59dc92: second foreground id that does not dim */
 
 enum {
     PAGE_EVENT_INPUT_0A          = 0x0a,
@@ -183,6 +184,7 @@ extern uint8_t menu_display_off_get_468c8a(void);
 extern void menu_display_restore_468c92(void);
 #endif
 
+/* 2.2.9.22 0x59dc10 navigation_page_event_handler: 0x111 does not dim, exit-in-progress LEAVE path, wake on double click. */
 uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager, uint32_t event, const uint32_t *data)
 {
     (void)unused;
@@ -196,25 +198,44 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
         if (data != NULL)
             foreground_id = *data;
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, page_event_fn, 0x85u, fg_id_fmt, foreground_id);
+            audio_log_extended(3u, module_tag, source_file, page_event_fn, G2_FW_SINCE(2, 2, 9, 22, 0x87u, 0x85u),
+                               fg_id_fmt, foreground_id);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x0c400000u, fg_id_fmt_short, fg_id_fmt_short, foreground_id);
-        if (g2_navigation_page_root_20074718 != NULL && foreground_id != 0u && foreground_id != SYSTEM_ALERT_APP_ID) {
-            log_line(page_event_fn, 4u, 0x88u, 0x10000000u, opa_50_msg, opa_50_msg_short);
+        if (g2_navigation_page_root_20074718 != NULL && foreground_id != 0u && foreground_id != SYSTEM_ALERT_APP_ID
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            && foreground_id != NAV_FG_NO_DIM_APP_ID_922
+#endif
+            ) {
+            log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x8au, 0x88u), 0x10000000u, opa_50_msg, opa_50_msg_short);
             audio_uart_display_audio_reset_441488(g2_navigation_page_root_20074718, LV_OPA_50, 0u);
             g2_nav_opacity_lowered_20074724 = 1u;
         }
     } else if (event == PAGE_EVENT_FOREGROUND_LEAVE) {
         g2_navigation_flag_20074fe6 = 0u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 2.2.9.22 0x59dcfe: an exit in progress wins: forget the dimming, re-request the stop as
+         * master and skip the opacity restore. */
+        if (g2_nav_fadeout_pending_2007472c == 1u) {
+            g2_nav_opacity_lowered_20074724 = 0u;
+            if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
+                log_line(page_event_fn, 3u, 0x98u, 0x0c000000u, stop_again_msg, stop_again_msg_short);
+                audio_system_alert_close_464c36(NAV_APP_ID, 0u, 0u, 0u);
+            }
+            return 1u;
+        }
+#endif
         if (g2_navigation_page_root_20074718 != NULL && g2_nav_opacity_lowered_20074724 == 1u) {
-            log_line(page_event_fn, 4u, 0x92u, 0x10000000u, opa_100_msg, opa_100_msg_short);
+            log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x92u), 0x10000000u, opa_100_msg, opa_100_msg_short);
             audio_uart_display_audio_reset_441488(g2_navigation_page_root_20074718, LV_OPA_COVER, 0u);
             g2_nav_opacity_lowered_20074724 = 0u;
         }
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
         if (g2_nav_fadeout_pending_2007472c == 1u && display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
             log_line(page_event_fn, 3u, 0x99u, 0x0c000000u, stop_again_msg, stop_again_msg_short);
             audio_system_alert_close_464c36(NAV_APP_ID, 0u, 0u, 0u);
         }
+#endif
     } else if (event == PAGE_EVENT_INPUT_0A) {
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
@@ -235,25 +256,39 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_IMU_REFLASH) {
-        log_line(page_event_fn, 4u, 0xbbu, 0x10000000u, imu_reflash_msg, imu_reflash_msg_short);
+        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xcbu, 0xbbu), 0x10000000u, imu_reflash_msg, imu_reflash_msg_short);
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_IMU_COMPASS) {
-        log_line(page_event_fn, 4u, 0xc3u, 0x10000000u, imu_compass_msg, imu_compass_msg_short);
+        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xd3u, 0xc3u), 0x10000000u, imu_compass_msg, imu_compass_msg_short);
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_IMU_COMPASS_50) {
         /* Same "IMU compass Event." strings as 0x41, own line number. */
-        log_line(page_event_fn, 4u, 0xcbu, 0x10000000u, imu_compass_msg, imu_compass_msg_short);
+        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xdbu, 0xcbu), 0x10000000u, imu_compass_msg, imu_compass_msg_short);
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_SYSTEM_EXIT_NOTIFY) {
-        log_line(page_event_fn, 4u, 0xd3u, 0x10000000u, exit_notify_msg, exit_notify_msg_short);
+        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xe3u, 0xd3u), 0x10000000u, exit_notify_msg, exit_notify_msg_short);
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     }
     return 1u;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 navigation_ui_event_handler (0x59dfce) additions: the travel-mode menu request state
+ * is reset on INIT and DISPLAY_EXIT, the loading fallback runs every tick, INIT registers an
+ * empty hidden custom menu and names the page context, DISPLAY_EXIT clears the custom menu. */
+extern void navigation_menu_req_reset_56217a(void);
+extern void navigation_menu_loading_fallback_tick_5621e8(void);
+extern void menu_set_custom_46319e(const void *nodes, uint8_t count, uint32_t owner_sid, uint8_t hide);
+extern void menu_clear_custom_463388(uint32_t owner_sid);
+static const char nav_page_name[] = "Navigation"; /* 2.2.9.22 ROM 0x7b54a4 */
+#define NAV_LABEL_SETTABLE(obj) ((obj) != NULL)
+#else
+#define NAV_LABEL_SETTABLE(obj) (audio_terminal_ui_object_valid_43e2ea(obj) != 0u)
+#endif
 
 static void nav_tick(void)
 {
@@ -307,9 +342,9 @@ static void nav_tick(void)
             } else {
                 (void)audio_ble_format_to_buffer(text, clock_24h_fmt, now.hour, now.minute);
             }
-            if (audio_terminal_ui_object_valid_43e2ea(g2_nav_b_clock_label_20074764) != 0u)
+            if (NAV_LABEL_SETTABLE(g2_nav_b_clock_label_20074764))
                 audio_lv_label_text_49942e(g2_nav_b_clock_label_20074764, text);
-            if (audio_terminal_ui_object_valid_43e2ea(g2_nav_a_clock_label_200747e0) != 0u)
+            if (NAV_LABEL_SETTABLE(g2_nav_a_clock_label_200747e0))
                 audio_lv_label_text_49942e(g2_nav_a_clock_label_200747e0, text);
         }
     }
@@ -340,7 +375,14 @@ static void nav_tick(void)
 int32_t audio_uart_registry_callback_58607a(int32_t event, const uint8_t *payload, uint32_t length, void *context)
 {
     if (event == UI_EVENT_TYPE_INIT) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        navigation_menu_req_reset_56217a();
+        log_line(ui_event_fn, 4u, 0x180u, 0x10000000u, ui_init_msg, ui_init_msg_short);
+        menu_set_custom_46319e(NULL, 0u, NAV_APP_ID, 1u);
+        *(const char **)(void *)(&audio_uart_registry_context_20002ce0 + 0x1c) = nav_page_name;
+#else
         log_line(ui_event_fn, 4u, 0xe5u, 0x10000000u, ui_init_msg, ui_init_msg_short);
+#endif
         g2_nav_start_tick_20074728 = osKernelGetTickCount();
         g2_nav_opacity_lowered_20074724 = 0u;
         g2_nav_fadeout_pending_2007472c = 0u;
@@ -356,13 +398,22 @@ int32_t audio_uart_registry_callback_58607a(int32_t event, const uint8_t *payloa
         return 0;
     }
     if (event == UI_EVENT_TYPE_TICK) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        navigation_menu_loading_fallback_tick_5621e8();
+#endif
         nav_tick();
         return 0;
     }
     if (event == UI_EVENT_DISPLAY_EXIT) {
         g2_nav_session_report_t report;
         uint32_t elapsed;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        log_line(ui_event_fn, 3u, 0x1f7u, 0x0c000000u, ui_exit_msg, ui_exit_msg_short);
+        menu_clear_custom_463388(NAV_APP_ID);
+        navigation_menu_req_reset_56217a();
+#else
         log_line(ui_event_fn, 3u, 0x14au, 0x0c000000u, ui_exit_msg, ui_exit_msg_short);
+#endif
         if (g2_nav_calibrate_anim_20074750 != NULL) {
             generic_animation_destroy_463e1c(g2_nav_calibrate_anim_20074750, 1u);
             g2_nav_calibrate_anim_20074750 = NULL;

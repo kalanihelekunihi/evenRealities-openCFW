@@ -348,12 +348,99 @@ static void nav_write_exit_record(uint32_t reason)
     audio_uart_ring_wear_persist_48eb32(NAV_EXIT_RECORD_KEY, 2u, &record);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* ---- 2.2.9.22 navigation_ui.c exit request (new, 0x55d338..0x55d4d6) ----
+ * Every handler exit goes through navigation_ui_request_exit, which owns the fade-out-pending flag (a second
+ * request is dropped) and, on the master, first stops a foreground app other than 4 / 7. The handler no longer
+ * sets the flag itself. */
+extern uint32_t audio_get_running_app_ids(uint32_t *background, uint32_t *foreground); /* 922 0x445074 */
+extern int32_t audio_uart_master_display_stop(uint32_t app, uint32_t payload, uint32_t length,
+                                              uint32_t context);                       /* 922 0x46a4a6 */
+extern void audio_uart_display_audio_reset_441488(void *obj, uint32_t opa, uint32_t sel); /* style opa, 922 0x441bcc */
+extern uint8_t audio_uart_device_role_get(void);                                       /* 922 0x45cfdc, 1 = master */
+static const char fn_start_exit_fadeout[] = "navigation_ui_start_exit_fadeout"; /* ROM 0x77e3f8 */
+static const char fn_request_exit[] = "navigation_ui_request_exit";             /* ROM 0x796e48 */
+#define NAV_EXIT_LOG(level, fn, line, mask, fmt, ...)                                                 \
+    do {                                                                                              \
+        if ((audio_log_flags() & 2u) != 0u)                                                           \
+            audio_log_extended((level), module_tag, source_file, (fn), (line), fmt, ##__VA_ARGS__);  \
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)                         \
+            (void)compress_log_output((mask), "[navigation.ui]" fmt, "[navigation.ui]" fmt,           \
+                                      ##__VA_ARGS__);                                                 \
+    } while (0)
+
+uint8_t navigation_app_is_4_or_7_55d338(uint32_t app);
+void navigation_ui_start_exit_fadeout_55d34a(void);
+void navigation_ui_request_exit_55d3ae(void);
+
+/* 2.2.9.22 0x55d338: foreground apps that are left running on exit. */
+uint8_t navigation_app_is_4_or_7_55d338(uint32_t app)
+{
+    return (app == 7u || app == 4u) ? 1u : 0u;
+}
+
+/* 2.2.9.22 0x55d34a navigation_ui_start_exit_fadeout */
+void navigation_ui_start_exit_fadeout_55d34a(void)
+{
+    if (g2_navigation_page_root_20074718 == NULL) {
+        NAV_EXIT_LOG(1u, fn_start_exit_fadeout, 90u, 0x04000000u, "nav root obj is NULL, skip exit fadeout");
+        return;
+    }
+    audio_uart_display_audio_reset_441488(g2_navigation_page_root_20074718, 0xffu, 0u);
+    Common_Fadeout_Anim_Start_4641b6(g2_navigation_page_root_20074718, NAV_APP_ID);
+}
+
+/* 2.2.9.22 0x55d3ae navigation_ui_request_exit */
+void navigation_ui_request_exit_55d3ae(void)
+{
+    if (g2_nav_fadeout_pending_2007472c == 1u) {
+        NAV_EXIT_LOG(3u, fn_request_exit, 109u, 0x0c000000u, "navigation exit already in progress, drop this request");
+        return;
+    }
+    g2_nav_fadeout_pending_2007472c = 1u;
+    uint32_t background = 0u;
+    uint32_t foreground = 0u;
+    (void)audio_get_running_app_ids(&background, &foreground);
+    if (audio_uart_device_role_get() == 1u && foreground != 0u && navigation_app_is_4_or_7_55d338(foreground) == 0u) {
+        NAV_EXIT_LOG(3u, fn_request_exit, 120u, 0x0c400000u,
+                     "foreground app(%d) exist, stop it before background fadeout", foreground);
+        if (audio_uart_master_display_stop((uint16_t)foreground, 0u, 0u, 0u) != 0)
+            NAV_EXIT_LOG(1u, fn_request_exit, 123u, 0x04400000u, "stop foreground app(%d) failed", foreground);
+    }
+    navigation_ui_start_exit_fadeout_55d34a();
+}
+#endif
+
+/* Exit fade-out: 2.2.9.22 goes through navigation_ui_request_exit, which also sets the pending flag. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#define nav_fadeout() navigation_ui_request_exit_55d3ae()
+#define NAV_FADEOUT_PENDING_SET() ((void)0)
+#else
+#define nav_fadeout() Common_Fadeout_Anim_Start_4641b6(g2_navigation_page_root_20074718, NAV_APP_ID)
+#define NAV_FADEOUT_PENDING_SET() (g2_nav_fadeout_pending_2007472c = 1u)
+#endif
+
 /* NAV_CMD_EXIT (0x0c), common to every state that handles it. */
 static void nav_exit_fadeout(uint8_t input)
 {
     navigation_send_type_12_shared(input, 0u);
-    Common_Fadeout_Anim_Start_4641b6(g2_navigation_page_root_20074718, NAV_APP_ID);
+    nav_fadeout();
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 route-loading paths drop lv_obj_is_valid around the map labels / image (NULL check only) and
+ * destroy the calibration animation (non-NULL check only) before leaving the state. */
+#define NAV_VALID_BEFORE_922(obj) 1
+static void nav_calibrate_anim_drop(void)
+{
+    if (g2_nav_calibrate_anim_20074750 != NULL) {
+        generic_animation_destroy_463e1c(g2_nav_calibrate_anim_20074750, 1u);
+        g2_nav_calibrate_anim_20074750 = NULL;
+    }
+}
+#else
+#define NAV_VALID_BEFORE_922(obj) (audio_terminal_ui_object_valid_43e2ea(obj) != 0u)
+#endif
 
 /* Switch to the "break" exit page (heartbeat timeout, 0xf0). */
 static void nav_heartbeat_timeout(uint32_t line, int create_first)
@@ -377,8 +464,8 @@ static void nav_heartbeat_timeout(uint32_t line, int create_first)
 static void nav_system_exit(uint32_t line)
 {
     NAV_LOG(4u, line, 0x10000000u, msg_system_exit_notify);
-    Common_Fadeout_Anim_Start_4641b6(g2_navigation_page_root_20074718, NAV_APP_ID);
-    g2_nav_fadeout_pending_2007472c = 1u;
+    nav_fadeout();
+    NAV_FADEOUT_PENDING_SET();
     nav_write_exit_record(1u);
 }
 
@@ -388,17 +475,17 @@ static void nav_exit_page_state(uint8_t cmd, uint8_t input, uint32_t timeout_lin
 {
     if (cmd == NAV_CMD_EXIT) {
         nav_exit_fadeout(input);
-        g2_nav_fadeout_pending_2007472c = 1u;
+        NAV_FADEOUT_PENDING_SET();
     }
     if (cmd == NAV_CMD_COMMON_TIMEOUT) {
         NAV_LOG(4u, timeout_line, 0x10000000u, msg_common_timeout_exit);
-        Common_Fadeout_Anim_Start_4641b6(g2_navigation_page_root_20074718, NAV_APP_ID);
-        g2_nav_fadeout_pending_2007472c = 1u;
+        nav_fadeout();
+        NAV_FADEOUT_PENDING_SET();
     }
     if (cmd == NAV_CMD_SYSTEM_EXIT) {
         NAV_LOG(4u, exit_line, 0x10000000u, msg_system_exit_notify);
-        Common_Fadeout_Anim_Start_4641b6(g2_navigation_page_root_20074718, NAV_APP_ID);
-        g2_nav_fadeout_pending_2007472c = 1u;
+        nav_fadeout();
+        NAV_FADEOUT_PENDING_SET();
     }
 }
 
@@ -660,6 +747,8 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
 
 /* Returns -1 for an empty message. The stock function has no other return
  * value (r0 is whatever the last call left); 0 is returned here. */
+/* 2.2.9.22 0x5623a0 navigation_ui_reflash_page_handler: fully ported (0xfa/0xfb menu responses, mode-select
+ * double click, route-loading menu and NULL-only checks, map 0xf8/0xf9, exit via navigation_ui_request_exit). */
 int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t length)
 {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -789,7 +878,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         } else if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
             nav_write_exit_record(2u);
-            g2_nav_fadeout_pending_2007472c = 1u;
+            NAV_FADEOUT_PENDING_SET();
         } else if (cmd == NAV_CMD_SYSTEM_EXIT) {
             nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xa15u, 0x88eu));
         }
@@ -842,7 +931,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         } else if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
             nav_write_exit_record(2u);
-            g2_nav_fadeout_pending_2007472c = 1u;
+            NAV_FADEOUT_PENDING_SET();
         } else if (cmd == NAV_CMD_SYSTEM_EXIT) {
             nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xa5bu, 0x8d6u));
         } else {
@@ -973,7 +1062,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 9, 22, 0xadfu, 0x93cu), 0);
         } else if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
-            g2_nav_fadeout_pending_2007472c = 1u;
+            NAV_FADEOUT_PENDING_SET();
             nav_write_exit_record(2u);
         } else if (cmd == NAV_CMD_SYSTEM_EXIT) {
             nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xaf1u, 0x94fu));
@@ -1027,7 +1116,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         }
         if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
-            g2_nav_fadeout_pending_2007472c = 1u;
+            NAV_FADEOUT_PENDING_SET();
             nav_write_exit_record(2u);
         }
         if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT) {
@@ -1104,7 +1193,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             store_mini_map_data_549708();
             if (g2_navigation_ui_data_202c0d70.mini_map_ready == 1u) {
                 if (g2_nav_a_loading_label_200747ec != NULL &&
-                    audio_terminal_ui_object_valid_43e2ea(g2_nav_a_loading_label_200747ec) != 0u)
+                    NAV_VALID_BEFORE_922(g2_nav_a_loading_label_200747ec))
                     audio_uart_page_43ded4(g2_nav_a_loading_label_200747ec, LV_OBJ_FLAG_HIDDEN);
                 g2_nav_compass_shown_20074fee = 1u;
             }
@@ -1114,10 +1203,10 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             store_max_map_data_549994();
             if (g2_navigation_ui_data_202c0d70.max_map_ready == 1u) {
                 if (g2_nav_b_loading_label_20074780 != NULL &&
-                    audio_terminal_ui_object_valid_43e2ea(g2_nav_b_loading_label_20074780) != 0u)
+                    NAV_VALID_BEFORE_922(g2_nav_b_loading_label_20074780))
                     audio_uart_page_43ded4(g2_nav_b_loading_label_20074780, LV_OBJ_FLAG_HIDDEN);
                 if (g2_nav_max_map_img_2007477c != NULL &&
-                    audio_terminal_ui_object_valid_43e2ea(g2_nav_max_map_img_2007477c) != 0u)
+                    NAV_VALID_BEFORE_922(g2_nav_max_map_img_2007477c))
                     (void)navigation_set_max_map_data_5458a2(g2_nav_max_map_img_2007477c,
                                                              g2_navigation_max_map_decode_202f3a44);
             }
@@ -1129,17 +1218,34 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             g2_nav_var_2007474c = 1u;
             g2_nav_var_20074748 = NAV_EXIT_COUNTDOWN;
             navigation_send_type_6_shared(input, 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            nav_calibrate_anim_drop();   /* 2.2.9.22 0x564072 */
+#endif
             if (g2_navigation_page_root_20074718 != NULL)
                 audio_uart_page_44d878(g2_navigation_page_root_20074718);
             navigation_ui_startup_failed_exit_page_54787c((uint32_t)value);
         }
         if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
-            g2_nav_fadeout_pending_2007472c = 1u;
+            NAV_FADEOUT_PENDING_SET();
             nav_write_exit_record(2u);
         }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT) {
+            /* 2.2.9.22 0x564116: the calibration animation is dropped before the root is cleaned. */
+            NAV_LOG(4u, 0xbdfu, 0x10000000u, msg_heartbeat_timeout);
+            nav_calibrate_anim_drop();
+            audio_uart_page_44d878(g2_navigation_page_root_20074718);
+            g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
+            navigation_ui_create_break_exit_page_5476e4();
+            g2_nav_var_2007474c = 1u;
+            nav_write_exit_record(3u);
+            g2_nav_var_20074748 = NAV_EXIT_COUNTDOWN;
+        }
+#else
         if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT)
-            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 9, 22, 0xbdfu, 0xa1eu), 1);
+            nav_heartbeat_timeout(0xa1eu, 1);
+#endif
         if (cmd == NAV_CMD_SYSTEM_EXIT)
             nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xbeeu, 0xa28u));
         else
@@ -1273,7 +1379,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         }
         if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
-            g2_nav_fadeout_pending_2007472c = 1u;
+            NAV_FADEOUT_PENDING_SET();
             nav_write_exit_record(2u);
         }
         if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT)

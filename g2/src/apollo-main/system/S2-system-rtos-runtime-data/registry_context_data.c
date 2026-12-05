@@ -18,8 +18,17 @@ typedef struct {
     uint8_t byte_16;      /* +0x16 */
     uint8_t byte_17;      /* +0x17 */
     void (*handler)(void); /* +0x18 page event handler */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    const char *name;     /* +0x1c 2.2.9.22: page name, set by the app on INIT (navigation 0x59e034) */
+#endif
 } g2_ui_page_context_t;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#define CTX_NAME_INIT , 0
+_Static_assert(sizeof(g2_ui_page_context_t) == 0x20u, "registry page context");
+#else
+#define CTX_NAME_INIT
 _Static_assert(sizeof(g2_ui_page_context_t) == 0x1cu, "registry page context");
+#endif
 
 void evenhub_loading_page_event_handler_492cee(void); /* 0x492cee */
 void evenhub_page_event_handler_4e0d3a(void); /* 0x4e0d3a */
@@ -30,19 +39,19 @@ void translate_page_event_handler_59efe0(void); /* 0x59efe0 */
 
 /* RAM 0x20000b1c */
 g2_ui_page_context_t audio_uart_registry_context_20000b1c = {
-    0xffeu, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x64u, 0x01u, evenhub_loading_page_event_handler_492cee};
+    0xffeu, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x64u, 0x01u, evenhub_loading_page_event_handler_492cee CTX_NAME_INIT};
 /* RAM 0x20000b38 */
 g2_ui_page_context_t audio_uart_registry_context_20000b38 = {
-    0xe0u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x64u, 0x01u, evenhub_page_event_handler_4e0d3a};
+    0xe0u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x64u, 0x01u, evenhub_page_event_handler_4e0d3a CTX_NAME_INIT};
 /* RAM 0x20002ca8 */
 g2_ui_page_context_t audio_uart_registry_context_20002ca8 = {
-    0x3u, 0, 0x01000000u, 0xfau, 0x0u, 0x64u, 0x00u, 0xffu, 0x01u, menu_key_handler_463204};
+    0x3u, 0, 0x01000000u, 0xfau, 0x0u, 0x64u, 0x00u, 0xffu, 0x01u, menu_key_handler_463204 CTX_NAME_INIT};
 /* RAM 0x20002ce0 */
 g2_ui_page_context_t audio_uart_registry_context_20002ce0 = {
-    0x8u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x64u, 0x01u, navigation_page_event_handler_585ce0};
+    0x8u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x64u, 0x01u, navigation_page_event_handler_585ce0 CTX_NAME_INIT};
 /* RAM 0x20002e34 */
 g2_ui_page_context_t audio_uart_registry_context_20002e34 = {
-    0x10u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x64u, 0x01u, onboarding_page_event_handler};
+    0x10u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x64u, 0x01u, onboarding_page_event_handler CTX_NAME_INIT};
 /* RAM 0x2000418c */
 g2_ui_page_context_t audio_uart_registry_context_2000418c = {
-    0x5u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x00u, 0x01u, translate_page_event_handler_59efe0};
+    0x5u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x00u, 0x01u, translate_page_event_handler_59efe0 CTX_NAME_INIT};

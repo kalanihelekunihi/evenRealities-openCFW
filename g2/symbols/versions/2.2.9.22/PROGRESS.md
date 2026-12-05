@@ -2846,6 +2846,34 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   handler start 0x5623a0, which made the tracker count the unfinished handler as done; reworded so it stays todo.
   Tracker (fy): changed 224 done / 236 todo / 88 noC; added 82 of 213 covered (131 uncovered, 44,624 bytes).
 
+### 2026-12-05 04:30 CST: navigation handler finished, exit request, event/page handlers (bars fz, ga)
+- New 922 exit-request span 0x55d338..0x55d4d6 ported in navigation_ui_reflash_page_handler.c (gated):
+  navigation_app_is_4_or_7_55d338, navigation_ui_start_exit_fadeout_55d34a (NULL root log line 90, opa 255,
+  Common_Fadeout), navigation_ui_request_exit_55d3ae (drop when pending, set pending, as master stop a foreground app
+  other than 4/7 with RequestDisplayStop and log a failure, then fade out). Every 8.4 "Common_Fadeout + pending = 1"
+  exit site in the handler is navigation_ui_request_exit in 922 (no handler store to 0x20076a38 left); done through
+  the nav_fadeout()/NAV_FADEOUT_PENDING_SET() macros (macros, not a static function, so older objects stay identical).
+- RequestDisplayStop (app/system-alert/system_alert_close_464c36.c) returns the request-core result in the 922 build
+  (stock 0x46a4a6 tail-returns it; the new exit request checks it). Older builds keep the void form.
+- ROUTE_LOADING: mini/max map file paths use NULL-only checks (no lv_obj_is_valid) in 922; error info and heartbeat
+  timeout drop the calibration animation (non-NULL check) before the root is cleaned (0x564072, 0x564116).
+- Instruction-level pass of the whole handler (v22922/d1/navndiff.txt, filtered navndiff.sig): every remaining hunk is
+  a log line number (already SINCE-wrapped), the exit-request replacement, literal-pool noise or register scheduling.
+- navigation_ui_event_handler (0x59dfce, navigation_main.c): INIT resets the menu request, logs line 0x180, registers
+  an empty hidden custom menu (menu_set_custom(NULL, 0, 8, 1)) and stores the page name "Navigation" at context
+  +0x1c; TICK runs the menu loading fallback first; clock labels NULL-only checks; DISPLAY_EXIT logs line 0x1f7,
+  menu_clear_custom(8) and resets the request. The registry page context grows a +0x1c name word in the 922 build
+  (system/S2-system-rtos-runtime-data/registry_context_data.c; 0x20 bytes, matching the 922 RAM layout where the
+  heartbeat moved from ctx+0x1c to ctx+0x20).
+- navigation_page_event_handler (0x59dc10): 922 line numbers (0x87, 0x8a, 0xa0, 0x98, 0xcb, 0xd3, 0xdb, 0xe3), foreground
+  0x111 does not dim the page, FOREGROUND_LEAVE with an exit in progress clears the dim flag, re-requests the stop as
+  master and returns before the opacity restore.
+- fz showed the three older handler objects changed (static nav_fadeout wrapper not inlined); fixed with macros, ga:
+  ident 246 DIFF identical set, sims DFU_SAME / HCI 924 / adv 1 display 2 faults 0, binary match, oldsims pass.
+- Cited (fully covered): 0x5623a0 navigation_ui_reflash_page_handler, 0x59dc10 navigation_page_event_handler,
+  0x59dfce navigation_ui_event_handler, 0x55d338 / 0x55d34a / 0x55d3ae. Untestable in sim (need phone input / exit
+  flow): all of them.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
