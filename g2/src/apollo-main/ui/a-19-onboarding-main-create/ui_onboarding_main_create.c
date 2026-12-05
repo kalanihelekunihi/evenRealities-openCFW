@@ -11,6 +11,7 @@
  * 0x1 HIDDEN, 0x2 CLICKABLE, 0x10 SCROLLABLE, 0x10000 (fork flag set on the
  * status-bar icons). Selector 0x40000 is LV_PART_SELECTED. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 #define LV_SIZE_CONTENT          0x3fffffff
 #define LV_PART_SELECTED         0x40000u
@@ -135,11 +136,13 @@ extern int32_t onboarding_news_page_show_50a47e(uint32_t index);
 extern void ui_onboarding_stock_sub_0050DCBC(uint32_t first); /* stock 0x50dcbc Onboarding_StockWidget_MainPage_init */
 
 static const char s_setting_up[] = "ID_ONBOARDING_SETTING_UP"; /* ROM 0x774138 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 static const char s_welcome_lines[] = /* ROM 0x6d0df4 */
     "Setup your glasses using the Even Realities app.\n"
     "Richten Sie Ihre Brille mit der Even Realities App ein.\n"
     "Configura tus gafas con la aplicaci\xc3\xb3n Even Realities.\n"
     "Configura i tuoi occhiali con l\xe2\x80\x99" "app Even Realities.";
+#endif
 static const char s_hour_digits[] = "0 9";   /* ROM 0x4ab554 */
 static const char s_minute_digits[] = "5 3"; /* ROM 0x4ab558 */
 static const char s_temperature[] = "21*";   /* ROM 0x4ab6b8, '*' is the degree glyph */
@@ -147,6 +150,9 @@ static const char s_battery[] = "10";        /* ROM 0x4ab6bc */
 static const char s_date_fmt[] = "%s 9/12";  /* ROM 0x78ed54 */
 
 #define ONB_TR(key) audio_uart_page_45fffe((key), audio_uart_page_460084(key))
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char s_connect_922[] = "ID_ONBOARDING_CONNECT_THROUGH_EVEN_REALITIES"; /* 2.2.9.22 ROM 0x75fc78 */
+#endif
 
 /* Clears border, outline, shadow and padding of a plain container and makes
  * its background transparent black. */
@@ -187,7 +193,12 @@ void ui_onboarding_main_welcome_create_4aab90(void *parent)
     audio_uart_page_43dfa4(g2_onboarding_main_obj_20074cf0, LV_OBJ_FLAG_SCROLLABLE);
 
     g2_onboarding_main_obj_20074cf4 = lv_roller_create_50ea10(g2_onboarding_main_obj_20074cec);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4bc05c: one localized line, normal mode (older: the built-in four-language text, infinite). */
+    lv_roller_set_options_50ea28(g2_onboarding_main_obj_20074cf4, ONB_TR(s_connect_922), 0u);
+#else
     lv_roller_set_options_50ea28(g2_onboarding_main_obj_20074cf4, s_welcome_lines, LV_ROLLER_MODE_INFINITE);
+#endif
     audio_uart_page_43f506(g2_onboarding_main_obj_20074cf4, 0x204);
     audio_uart_page_43f568(g2_onboarding_main_obj_20074cf4, 0x1e);
     lv_obj_align_43f6b8(g2_onboarding_main_obj_20074cf4, ONB_ALIGN_LEFT_MID, 0x24, 0);

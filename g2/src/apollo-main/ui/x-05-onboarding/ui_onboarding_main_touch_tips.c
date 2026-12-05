@@ -9,6 +9,7 @@
  * Onboarding_ShowTouchTips (ui/a-18-onboarding-main-page).
  * Compilation is not byte identity. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 #define LV_SIZE_CONTENT          0x3fffffff
 #define LV_OBJ_FLAG_HIDDEN       0x1u
@@ -50,6 +51,9 @@ extern uint32_t display_driver_uled_mode_45a568(void);                 /* device
 extern uint32_t audio_uart_page_460084(const char *key);                /* i18n index of key */
 extern const char *audio_uart_page_45fffe(const char *key, uint32_t index); /* localized text */
 extern int32_t onboarding_animation_init_50f8cc(void *parent, uint8_t force);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void audio_lv_label_mode_499678(void *label, uint32_t mode);      /* lv_label_set_long_mode (922 0x4a70b8) */
+#endif
 extern void *onboarding_animation_get_phase_image_50fc4e(uint8_t phase);
 
 void ui_onboarding_main_touch_tips_create_4aae38(void *parent);
@@ -103,6 +107,11 @@ void ui_onboarding_main_touch_tips_create_4aae38(void *parent)
     g2_onboarding_main_obj_20074d08 = audio_uart_page_499416(g2_onboarding_tip_frame_20074d00);
     audio_uart_page_43f506(g2_onboarding_main_obj_20074d08, LV_SIZE_CONTENT);
     audio_uart_page_43f568(g2_onboarding_main_obj_20074d08, LV_SIZE_CONTENT);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4bc366: tip text wraps at 472 px. */
+    audio_uart_page_441180(g2_onboarding_main_obj_20074d08, 472, 0u); /* max_width, 922 0x4418c4 */
+    audio_lv_label_mode_499678(g2_onboarding_main_obj_20074d08, 0u);
+#endif
     lv_obj_set_style_border_width(g2_onboarding_main_obj_20074d08, 0, 0u);
     ui_onboarding_main_sub_004A856C(g2_onboarding_main_obj_20074d08, 0, 0u);
     audio_uart_page_49942e(g2_onboarding_main_obj_20074d08, ONB_TR(s_double_tap));

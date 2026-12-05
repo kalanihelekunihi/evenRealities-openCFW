@@ -2040,4 +2040,20 @@ int32_t Onboarding_ReflashEventHandler_4bb0d8(const uint8_t *data, uint32_t len)
     }
     return 0;
 }
+
+/* ---- 2.2.9.22 O2 piece H12: page create (in progress). ---- */
+static const char onbh_menu_init_fn[] = "ui_Onboarding_menu_init";                              /* ROM 0x7a6598 */
+static const char onbh_menu_init_fail[] = "failed to initialize onboarding menu";               /* ROM 0x7779e8 */
+static const char onbh_menu_init_fail_s[] = "[onboarding.ui]failed to initialize onboarding menu"; /* ROM 0x7543f8 */
+
+/* 0x4bcb44: ui_Onboarding_menu_init, builds the 922 side menu on parent (log line 3338 on failure). */
+void onboarding_menu_init_4bcb44(void *parent)
+{
+    if (onboarding_menu2_init_51f180(parent) == 0)
+        return;
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(1u, onbh_tag, onbh_file, onbh_menu_init_fn, 3338u, onbh_menu_init_fail);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0x04000000u, onbh_menu_init_fail_s, onbh_menu_init_fail_s);
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

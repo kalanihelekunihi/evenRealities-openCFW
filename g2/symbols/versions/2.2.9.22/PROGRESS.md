@@ -2725,6 +2725,19 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Wiring stage, in addition to the earlier list: the news wrapper 0x51ff32 is the older wrapper with log line 412 and the 922
   reflash; Onboarding_NewsWidget_init 0x51fd40 calls the 922 reflash.
 
+### 2026-12-05 03:09 CST: O2 piece H12 started, page create (bar fr)
+
+- ui_Onboarding_page_init 0x4bcb94 (older ui_onboarding_main_create) analysed: 922 clears the shown app request
+  (0x4b9d44) after the busy flag, builds welcome / view, then the translate page (0x51f610, log line 3381 on failure),
+  ui_Onboarding_menu_init 0x4bcb44 (922 side menu), touch tips, ProcessStart 0x4bb6e0 and the 0x4bad82 fade-in.
+- Added onboarding_menu_init_4bcb44 (log line 3338) in ui_onboarding_main_menu.c (unwired).
+- Gated in the shared create code (922 only; older objects unchanged): welcome roller 0x4bc05c now shows the localized
+  ID_ONBOARDING_CONNECT_THROUGH_EVEN_REALITIES in normal mode (older: built-in four-language text, infinite mode; the old
+  string is compiled only before 922); the welcome icon 0x793ba4 has the older pixels. Touch-tip label 0x4bc366 gets
+  max_width 472 and wrap mode. The touch-tip animation init switches to 0x51e40c only at wiring (with the animation module).
+- Tracker after fq: changed done 213 / todo 242 / noC 93; removed handled 80 / todo 17; const done 351 / todo 12;
+  added covered 74 of 213 (139 uncovered, 50,400 bytes).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
