@@ -2999,6 +2999,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   line-only (the tracker already splits const/line-only rows into changed-const). Validation: 110 of 364 changed-const rows
   list as LINEONLY.
 
+### 05:37 CST: _SyncScheduleManagerThreadHandler 0x45eb44 (bar go full)
+- sync_schedule_manager.c, 922-gated. Idle IMU lookup: levels 4->3 (873/878/884), onboarding text "...drop lookup event",
+  new L2 log 888 when IMU startup is disabled. The idle long-press/getStartUpAppID block is gone; new input event 17
+  (click-then-long-press, log 896 L4) starts the menu only (current_app = 3; no 0x1e input command, no dashboard start).
+- 20 later lines move -9 (SSM_L), checked per site against 922 (913..1056); the rest of the body is pool/width noise only.
+- Old long-press strings gated out of 922. Untestable in sim: idle touch/IMU input events.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
