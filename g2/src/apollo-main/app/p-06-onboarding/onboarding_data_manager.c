@@ -295,4 +295,24 @@ uint8_t onboarding_touch_request_take_485faa(uint8_t *out)
     (void)osMutexRelease(g2_onboarding_mutex);
     return have;
 }
+
+/* 0x486026 (922 Onboarding_ProcessNext): substep after `substep` on a route; 0 when the route or the step is unknown or
+ * substep is the route's last one. */
+uint8_t onboarding_route_next_substep_486026(uint8_t route, uint8_t substep, uint8_t *next)
+{
+    const g2_onboarding_route_t *r;
+
+    if (next == (uint8_t *)0)
+        return 0u;
+    r = onboarding_route_find_485f7a(route);
+    if (r == (const g2_onboarding_route_t *)0)
+        return 0u;
+    for (uint8_t i = 0u; (int32_t)i + 1 < (int32_t)(uint8_t)r->substep_count; i++) {
+        if (r->substeps[i] == substep) {
+            *next = r->substeps[i + 1u];
+            return 1u;
+        }
+    }
+    return 0u;
+}
 #endif

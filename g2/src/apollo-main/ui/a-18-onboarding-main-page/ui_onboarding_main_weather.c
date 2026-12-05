@@ -11,6 +11,7 @@
  * and 24x24 battery icon are refreshed from the battery service. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 /* Weather snapshot (scratch copy RAM 0x20120308, kept copy RAM 0x200f47c8). */
 typedef struct {
@@ -51,6 +52,18 @@ extern const g2_lv_image_dsc_t g2_onboarding_battery_img_769dd0; /* 11..30 % */
 extern const g2_lv_image_dsc_t g2_onboarding_battery_img_769dec; /* 31..50 % */
 extern const g2_lv_image_dsc_t g2_onboarding_battery_img_769e08; /* 51..80 % */
 extern const g2_lv_image_dsc_t g2_onboarding_battery_img_769e24; /* > 80 % */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22: 31x10 icons with six bands. */
+extern const g2_lv_image_dsc_t g2_img_dsc_922_793fe8; /* 0 % */
+extern const g2_lv_image_dsc_t g2_img_dsc_922_794004; /* > 80 % */
+extern const g2_lv_image_dsc_t g2_img_dsc_922_794020; /* 1..20 % */
+extern const g2_lv_image_dsc_t g2_img_dsc_922_79403c; /* 21..40 % */
+extern const g2_lv_image_dsc_t g2_img_dsc_922_794058; /* 41..60 % */
+extern const g2_lv_image_dsc_t g2_img_dsc_922_794074; /* 61..80 % */
+#define ONB_BATTERY_LABEL_Y 250 /* 2.2.9.22 0x4bac4c */
+#else
+#define ONB_BATTERY_LABEL_Y 234
+#endif
 
 extern void audio_uart_buffer_zero(void *dst, uint32_t len, uint32_t fill); /* memset 0x43c0e4 */
 extern void *audio_queue_copy_bytes(void *dst, const void *src, uint32_t len); /* memcpy 0x439be4 */
@@ -135,13 +148,27 @@ void ui_onboarding_main_sub_004A93B0(const uint8_t *data, uint32_t len)
     if (g2_onboarding_main_obj_20074d24 != NULL) {
         (void)audio_uart_page_49942e(g2_onboarding_main_obj_20074d24, battery_text);
         audio_uart_page_43f6d6(g2_onboarding_main_obj_20074d24, g2_onboarding_main_obj_20074d28,
-                               ONB_ALIGN_OUT_BOTTOM_RIGHT, 0, 234);
+                               ONB_ALIGN_OUT_BOTTOM_RIGHT, 0, ONB_BATTERY_LABEL_Y);
         if (g2_onboarding_main_obj_20074d20 != NULL)
             audio_uart_page_43f6d6(g2_onboarding_main_obj_20074d20, g2_onboarding_main_obj_20074d24,
                                    ONB_ALIGN_OUT_LEFT_MID, -8, 0);
     }
 
     level = ui_common_api_fn_00509f8e();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (level == 0u)
+        audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_img_dsc_922_793fe8);
+    else if (level < 21u)
+        audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_img_dsc_922_794020);
+    else if ((uint32_t)(level - 21u) < 20u)
+        audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_img_dsc_922_79403c);
+    else if ((uint32_t)(level - 41u) < 20u)
+        audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_img_dsc_922_794058);
+    else if ((uint32_t)(level - 61u) < 20u)
+        audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_img_dsc_922_794074);
+    else
+        audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_img_dsc_922_794004);
+#else
     if (level < 11u)
         audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_onboarding_battery_img_769db4);
     else if ((uint32_t)(level - 11u) < 20u)
@@ -152,4 +179,5 @@ void ui_onboarding_main_sub_004A93B0(const uint8_t *data, uint32_t len)
         audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_onboarding_battery_img_769e08);
     else if (level >= 81u)
         audio_uart_page_498680(g2_onboarding_main_obj_20074d28, &g2_onboarding_battery_img_769e24);
+#endif
 }

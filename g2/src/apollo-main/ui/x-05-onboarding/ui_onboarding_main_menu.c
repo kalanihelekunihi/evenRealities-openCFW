@@ -1326,4 +1326,523 @@ void onboarding_fade_to_4bad90(void *obj, uint8_t target, void *completed_cb)
         a.completed_cb = completed_cb;
     (void)audio_uart_lv_anim_start_450408(&a);
 }
+
+/* ---- 2.2.9.22 O2 piece H8: try-start, completed callbacks, Onboarding_ShowTouchTips 0x4bbab8 and
+ * Onboarding_ProcessStart 0x4bb6e0 (not wired yet; the older 004A9EDC / 004AA270 stay in use). ---- */
+extern uint32_t osKernelGetTickCount(void);                                      /* 922 0x442880 */
+extern void audio_uart_master_display_stop(uint32_t app, const void *payload, uint16_t length, uint32_t extra); /* 922 0x46a4a6 RequestDisplayStop */
+extern int32_t APP_PbNotifyEncodeOnboardingConfig(uint32_t type, const uint8_t *config); /* 922 0x4b911c (6-byte config from wiring) */
+extern void onboarding_flag_update(uint32_t flag);                               /* 922 0x4863f6 */
+extern uint8_t onboarding_route_flag_486076(uint8_t route);
+extern void audio_uart_lv_scroll_to_y_44ea04(void *obj, int32_t y, uint32_t anim);
+void Onboarding_ProcessStart_4bb6e0(void);
+
+static const uint8_t onbh_config_done_7b9000[8] = {4u, 0u, 0u, 0u, 0u, 0u, 0u, 0u};   /* ROM 0x7b9000 */
+static const uint8_t onbh_config_basics_7b9008[8] = {3u, 0u, 0u, 0u, 0u, 0u, 0u, 0u}; /* ROM 0x7b9008 */
+static const uint8_t onbh_menu_closed_7b9a74[2] = {0x0cu, 0x11u};                    /* ROM 0x7b9a74 */
+
+/* 0x4b9e52: start a pending phone request once nothing animates. */
+uint8_t onboarding_try_start_pending_4b9e52(void)
+{
+    if (g2_onboarding_app_request_200770d0.pending == 0u || onboarding_is_busy_4b9d0a() != 0u)
+        return 0u;
+    Onboarding_ProcessStart_4bb6e0();
+    return 1u;
+}
+
+#define ONB_DONE_THEN_REPLAY()                                                                     \
+    do {                                                                                           \
+        if (onboarding_try_start_pending_4b9e52() == 0u)                                           \
+            onboarding_replay_queued_key_4b9e72();                                                 \
+    } while (0)
+
+/* 0x4b9eba (older 004A8610): tile scroll finished. */
+void onboarding_tile_scroll_done_4b9eba(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    ONB_DONE_THEN_REPLAY();
+}
+
+/* 0x4b9ee4 (older 004A8670): edge bounce finished. */
+void onboarding_edge_bounce_done_4b9ee4(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    g2_onboarding_main_flag_20074d88 = 0;
+    ONB_DONE_THEN_REPLAY();
+}
+
+/* 0x4b9f10 (older 004A86D2): fade-in finished. */
+void onboarding_fade_in_done_4b9f10(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    ONB_DONE_THEN_REPLAY();
+}
+
+/* 0x4b9f34 (older 004A872C): timeout fade-out finished; the master stops app 0x10. */
+void onboarding_timeout_fade_done_4b9f34(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    if (display_driver_uled_mode_45a568() == 1u)
+        audio_uart_master_display_stop(16u, NULL, 0u, 0u);
+}
+
+/* 0x4bb8e8: onboarding finished (status 3, flag cleared). */
+void onboarding_finish_4bb8e8(void)
+{
+    g2_onboarding_process[2] = 3u;
+    onboarding_flag_update(0u);
+}
+
+/* 0x4b9f54 (older 004A874C): tutorial fade-out finished. After substep 19 a phone route with flag 1 ends onboarding
+ * (process 4, config {4,0}, master stops the app); otherwise process 3 with config {3,0}. */
+void onboarding_tutorial_fade_done_4b9f54(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    if (onboarding_try_start_pending_4b9e52() != 0u)
+        return;
+    if (g2_onboarding_process[0] == 2u && g2_onboarding_process[1] == 19u) {
+        uint8_t config[8];
+        uint8_t flag = onboarding_route_flag_486076(g2_onboarding_app_current_200770d4[0]);
+
+        if (g2_onboarding_app_current_200770d4[0] != 0u && flag == 1u) {
+            (void)osMutexAcquire(g2_onboarding_mutex, 0xffffffffu);
+            g2_onboarding_process[0] = 4u;
+            g2_onboarding_process[1] = 0u;
+            (void)osMutexRelease(g2_onboarding_mutex);
+            onboarding_app_current_clear_4b9d44();
+            for (uint32_t i = 0u; i < 8u; i++)
+                config[i] = onbh_config_done_7b9000[i];
+            (void)APP_PbNotifyEncodeOnboardingConfig(0u, config);
+            onboarding_finish_4bb8e8();
+            if (display_driver_uled_mode_45a568() == 1u)
+                audio_uart_master_display_stop(16u, NULL, 0u, 0u);
+            return;
+        }
+        g2_onboarding_process[0] = 3u;
+        g2_onboarding_process[1] = 0u;
+        onboarding_app_current_clear_4b9d44();
+        g2_onboarding_wait_peer_ack = 0u;
+        for (uint32_t i = 0u; i < 8u; i++)
+            config[i] = onbh_config_basics_7b9008[i];
+        (void)APP_PbNotifyEncodeOnboardingConfig(0u, config);
+        Onboarding_ProcessStart_4bb6e0();
+    }
+    onboarding_replay_queued_key_4b9e72();
+}
+
+/* 0x4ba010: menu slide-in finished. */
+void onboarding_menu_in_done_4ba010(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    ONB_DONE_THEN_REPLAY();
+}
+
+/* 0x4ba040 (older 004A8826): menu slide-out finished, list restored. */
+void onboarding_menu_out_done_4ba040(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    audio_uart_display_audio_reset_441488(g2_onboarding_main_obj_20074d0c, 255u, 0u);
+    ui_onboarding_main_sub_004A859E(g2_onboarding_tile_index, 0u);
+    audio_uart_display_audio_reset_441488(g2_onboarding_main_obj_20074ce0, 255u, 0u);
+    audio_uart_display_audio_reset_441488(g2_onboarding_main_obj_20074ce8, 0u, 0u);
+    ONB_DONE_THEN_REPLAY();
+}
+
+/* 0x4ba08e: feature menu closed at substep 17; the master tells the app (2 bytes {0x0c, 0x11}). No key replay. */
+void onboarding_feature_menu_closed_4ba08e(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    if (onboarding_try_start_pending_4b9e52() != 0u)
+        return;
+    if (g2_onboarding_process[0] != 2u || g2_onboarding_process[1] != 17u)
+        return;
+    onboarding_menu2_hide_51f3d8();
+    if (display_driver_uled_mode_45a568() == 1u) {
+        uint8_t payload[2] = {onbh_menu_closed_7b9a74[0], onbh_menu_closed_7b9a74[1]};
+
+        (void)audio_uart_master_display_refresh(16u, payload, 2u, 0u);
+    }
+}
+
+/* 0x4bad82: fade in, then onboarding_fade_in_done_4b9f10. */
+void onboarding_fade_in_default_4bad82(void *obj)
+{
+    onboarding_fade_in_4bad18(obj, (void *)onboarding_fade_in_done_4b9f10);
+}
+
+/* 0x4badfc: fade to target; mode 1 ends in the timeout callback, else the tutorial one. */
+void onboarding_fade_out_4badfc(void *obj, uint8_t target, uint8_t mode)
+{
+    onboarding_fade_to_4bad90(obj, target,
+                              mode != 0u ? (void *)onboarding_timeout_fade_done_4b9f34 : (void *)onboarding_tutorial_fade_done_4b9f54);
+}
+
+static const char onbh_tips_fn[] = "Onboarding_ShowTouchTips";                       /* ROM 0x79c92c */
+static const char onbh_tips_unknown[] = "Unknown touch substep: %d";                /* ROM 0x79c948 */
+static const char onbh_tips_unknown_s[] = "[onboarding.ui]Unknown touch substep: %d"; /* ROM 0x76c394 */
+static const char onbh_id_double_tap_activate[] = "ID_ONBOARDING_DOUBLE_TAP_TO_ACTIVATE"; /* ROM 0x777998 */
+static const char onbh_id_swipe_switch[] = "ID_ONBOARDING_SWIPE_TO_SWITCH";               /* ROM 0x78faa8 */
+static const char onbh_id_single_tap_expand[] = "ID_ONBOARDING_SINGLE_TAP_TO_EXPAND";     /* ROM 0x783ef4 */
+static const char onbh_id_double_tap_return[] = "ID_ONBOARDING_DOUBLE_TAP_TO_RETURN";     /* ROM 0x783f18 */
+static const char onbh_id_long_press_access[] = "ID_ONBOARDING_TAP_LONG_PRESS_TO_ACCESS"; /* ROM 0x7779c0 */
+static const char onbh_id_single_tap_select[] = "ID_ONBOARDING_SINGLE_TAP_TO_SELECT";     /* ROM 0x783f3c */
+static const char onbh_id_long_press_menu[] = "ID_ONBOARDING_TAP_LONG_PRESS_FEATURE_MENU"; /* ROM 0x76c368 */
+static const char onbh_id_scroll_close[] = "ID_ONBOARDING_SCROLL_TO_CLOSE";               /* ROM 0x78fac8 */
+
+static void onboarding_tip_922(uint8_t substep, const char *key)
+{
+    onboarding_tip_show_4b9b8e(substep, audio_uart_page_45fffe(key, audio_uart_page_460084(key)));
+}
+
+#define ONB_L(i) (&onboarding_layouts_7b66bc[(i)])
+
+/* 0x4bbab8 Onboarding_ShowTouchTips: the 20 tutorial substeps of process 2. */
+void Onboarding_ShowTouchTips_4bbab8(uint8_t substep)
+{
+    switch (substep) {
+    case 0u:
+        onboarding_apply_layout_4b9a04(ONB_L(1));
+        if (g2_onboarding_main_obj_20074ce0 != NULL) {
+            audio_uart_lv_scroll_to_y_44ea04(g2_onboarding_main_obj_20074ce0, 0, 0u);
+            g2_onboarding_tile_index = 0;
+            ui_onboarding_main_sub_004A859E(0, 0u);
+        }
+        onboarding_tip_922(substep, onbh_id_double_tap_activate);
+        break;
+    case 1u:
+        onboarding_apply_layout_4b9a04(ONB_L(2));
+        onboarding_fade_in_4bad18(g2_onboarding_main_obj_20074ce0, NULL);
+        onboarding_fade_in_4bad18(g2_onboarding_main_obj_20074d0c, (void *)onboarding_fade_in_done_4b9f10);
+        break;
+    case 2u:
+        onboarding_apply_layout_4b9a04(ONB_L(3));
+        onboarding_tip_922(substep, onbh_id_swipe_switch);
+        break;
+    case 3u:
+        onboarding_apply_layout_4b9a04(ONB_L(4));
+        break;
+    case 4u:
+        onboarding_apply_layout_4b9a04(ONB_L(3));
+        onboarding_tip_922(substep, onbh_id_single_tap_expand);
+        break;
+    case 5u:
+        onboarding_apply_layout_4b9a04(ONB_L(5));
+        break;
+    case 6u:
+        onboarding_apply_layout_4b9a04(ONB_L(6));
+        onboarding_tip_922(substep, onbh_id_double_tap_return);
+        break;
+    case 7u:
+        if (onboarding_app_current_is_4b9d64(1u) != 0u)
+            onboarding_apply_layout_4b9a04(ONB_L(4));
+        else if (g2_onboarding_feature_page_open == 1)
+            onboarding_apply_layout_4b9a04(ONB_L(7));
+        else
+            onboarding_apply_layout_4b9a04(ONB_L(4));
+        break;
+    case 8u:
+        onboarding_apply_layout_4b9a04(ONB_L(3));
+        onboarding_tip_922(substep, onbh_id_long_press_access);
+        break;
+    case 9u:
+        onboarding_apply_layout_4b9a04(ONB_L(8));
+        if (onboarding_menu2_slide_in_51f404((void *)onboarding_menu_in_done_4ba010) != 0)
+            g2_onboarding_anim_busy = 1;
+        break;
+    case 10u:
+        onboarding_apply_layout_4b9a04(ONB_L(9));
+        onboarding_tip_922(substep, onbh_id_single_tap_select);
+        break;
+    case 11u:
+        onboarding_apply_layout_4b9a04(ONB_L(10));
+        if (onboarding_menu2_slide_out_51f41a((void *)onboarding_menu_out_done_4ba040) != 0)
+            g2_onboarding_anim_busy = 1;
+        break;
+    case 12u:
+        onboarding_apply_layout_4b9a04(ONB_L(4));
+        onboarding_fade_to_4bad90(g2_onboarding_main_obj_20074ce0, 0u, NULL);
+        onboarding_fade_to_4bad90(g2_onboarding_main_obj_20074d0c, 0u, (void *)onboarding_tutorial_fade_done_4b9f54);
+        break;
+    case 13u:
+        onboarding_translate_hide_51f8a2();
+        onboarding_apply_layout_4b9a04(ONB_L(11));
+        onboarding_fade_in_default_4bad82(onboarding_translate_root_51f922());
+        break;
+    case 14u:
+        onboarding_apply_layout_4b9a04(ONB_L(13));
+        onboarding_tip_922(substep, onbh_id_long_press_menu);
+        break;
+    case 15u:
+        onboarding_apply_layout_4b9a04(ONB_L(14));
+        onboarding_menu2_select_51f43a(0);
+        if (onboarding_menu2_slide_in_51f404((void *)onboarding_menu_in_done_4ba010) != 0)
+            g2_onboarding_anim_busy = 1;
+        break;
+    case 16u:
+        onboarding_apply_layout_4b9a04(ONB_L(16));
+        onboarding_tip_922(substep, onbh_id_scroll_close);
+        break;
+    case 17u:
+        onboarding_apply_layout_4b9a04(ONB_L(15));
+        if (onboarding_menu2_slide_out_51f41a((void *)onboarding_feature_menu_closed_4ba08e) != 0)
+            g2_onboarding_anim_busy = 1;
+        else
+            onboarding_feature_menu_closed_4ba08e(NULL);
+        break;
+    case 18u:
+        onboarding_apply_layout_4b9a04(ONB_L(12));
+        onboarding_fade_out_4badfc(onboarding_translate_root_51f922(), 0u, 0u);
+        break;
+    case 19u:
+        onboarding_apply_layout_4b9a04(ONB_L(1));
+        onboarding_tip_learned_basics_4b9bb2();
+        audio_uart_display_audio_reset_441488(g2_onboarding_main_obj_20074cfc, 0u, 0u);
+        onboarding_fade_in_default_4bad82(g2_onboarding_main_obj_20074cfc);
+        break;
+    default:
+        onboarding_apply_layout_4b9a04(ONB_L(0));
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(2u, onbh_tag, onbh_file, onbh_tips_fn, 2919u, onbh_tips_unknown, (uint32_t)substep);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x08400000u, onbh_tips_unknown_s, onbh_tips_unknown_s, (uint32_t)substep);
+        break;
+    }
+}
+
+static const char onbh_start_fn[] = "Onboarding_ProcessStart";                        /* ROM 0x7a6550 */
+static const char onbh_start_unknown[] = "Unknown process_id: %d";                   /* ROM 0x7a6568 */
+static const char onbh_start_unknown_s[] = "[onboarding.ui]Unknown process_id: %d";  /* ROM 0x777970 */
+
+/* 0x4bb6e0 Onboarding_ProcessStart (922): nothing while busy; a saved phone request is applied first; the shown request is
+ * forgotten outside process 2. */
+void Onboarding_ProcessStart_4bb6e0(void)
+{
+    uint32_t tick;
+
+    if (onboarding_is_busy_4b9d0a() != 0u)
+        return;
+    (void)onboarding_app_consume_request_4b9dd4();
+    if (g2_onboarding_process[0] != 2u)
+        onboarding_app_current_clear_4b9d44();
+    tick = osKernelGetTickCount();
+    g2_onboarding_process[4] = (uint8_t)tick;
+    g2_onboarding_process[5] = (uint8_t)(tick >> 8);
+    g2_onboarding_process[6] = (uint8_t)(tick >> 16);
+    g2_onboarding_process[7] = (uint8_t)(tick >> 24);
+    switch (g2_onboarding_process[0]) {
+    case 0u:
+        onboarding_process0_show_4bb914();
+        break;
+    case 1u:
+        onboarding_process1_show_4bb988();
+        break;
+    case 2u:
+        Onboarding_ShowTouchTips_4bbab8(g2_onboarding_process[1]);
+        break;
+    case 3u:
+        onboarding_process3_show_4bbe2e();
+        break;
+    case 4u:
+        onboarding_process4_show_4bbf3c();
+        break;
+    default:
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(2u, onbh_tag, onbh_file, onbh_start_fn, 2578u, onbh_start_unknown,
+                               (uint32_t)g2_onboarding_process[0]);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x08400000u, onbh_start_unknown_s, onbh_start_unknown_s,
+                                      (uint32_t)g2_onboarding_process[0]);
+        break;
+    }
+}
+
+/* ---- 2.2.9.22 O2 piece H9: Onboarding_ProcessNext 0x4bb7a0 (not wired yet; older 004A9F84 in use). In process 2 a shown
+ * phone request follows its route's substep list instead of counting up. ---- */
+extern uint8_t onboarding_route_next_substep_486026(uint8_t route, uint8_t substep, uint8_t *next);
+static const char onbh_next_fn[] = "Onboarding_ProcessNext";                                          /* ROM 0x7a6580 */
+static const char onbh_next_none[] = "route=%d has no next step after substep=%d";                   /* ROM 0x76c33c */
+static const char onbh_next_none_s[] = "[onboarding.ui]route=%d has no next step after substep=%d";  /* ROM 0x73cba8 */
+
+void Onboarding_ProcessNext_4bb7a0(void)
+{
+    (void)osMutexAcquire(g2_onboarding_mutex, 0xffffffffu);
+    switch (g2_onboarding_process[0]) {
+    case 0u:
+        g2_onboarding_process[0] = 1u;
+        g2_onboarding_process[1] = 0u;
+        break;
+    case 1u:
+        g2_onboarding_process[0] = 2u;
+        g2_onboarding_process[1] = 0u;
+        break;
+    case 2u:
+        if (g2_onboarding_app_current_200770d4[0] != 0u) {
+            uint8_t old = g2_onboarding_process[1];
+            uint8_t next = 0u;
+
+            if (onboarding_route_next_substep_486026(g2_onboarding_app_current_200770d4[0], g2_onboarding_process[1], &next) != 0u) {
+                g2_onboarding_process[1] = next;
+                if (old == g2_onboarding_app_current_200770d4[1] && next != old)
+                    onboarding_app_current_advance_4b9d56();
+            } else {
+                if ((audio_log_flags() & 2u) != 0u)
+                    audio_log_extended(2u, onbh_tag, onbh_file, onbh_next_fn, 2627u, onbh_next_none,
+                                       (uint32_t)g2_onboarding_app_current_200770d4[0], (uint32_t)g2_onboarding_process[1]);
+                if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+                    (void)compress_log_output(0x08800000u, onbh_next_none_s, onbh_next_none_s,
+                                              (uint32_t)g2_onboarding_app_current_200770d4[0], (uint32_t)g2_onboarding_process[1]);
+            }
+        } else {
+            g2_onboarding_process[1]++;
+        }
+        break;
+    case 3u:
+        g2_onboarding_process[0] = 4u;
+        g2_onboarding_process[1] = 0u;
+        break;
+    case 4u:
+        break;
+    default:
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(2u, onbh_tag, onbh_file, onbh_next_fn, 2643u, onbh_start_unknown,
+                               (uint32_t)g2_onboarding_process[0]);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x08400000u, onbh_start_unknown_s, onbh_start_unknown_s,
+                                      (uint32_t)g2_onboarding_process[0]);
+        (void)osMutexRelease(g2_onboarding_mutex);
+        return;
+    }
+    (void)osMutexRelease(g2_onboarding_mutex);
+    Onboarding_ProcessStart_4bb6e0();
+}
+
+/* ---- 2.2.9.22 O2 piece H10: key-record apply 0x4baf46 (older 004A97EA) and its two completed callbacks. In 922 the
+ * expected gestures call Onboarding_ProcessNext (the route table picks the next substep) instead of writing the substep
+ * and restarting; substeps 8/14 take key 0x11, 16 drives the side menu. Not wired yet. ---- */
+extern void ui_onboarding_main_sub_004A8B90(int32_t direction);    /* 922 0x4ba238 (moved) */
+extern void ui_onboarding_main_sub_004A908C(void *obj, int32_t w); /* 922 0x4ba7ac (moved) expand exec */
+extern void ui_onboarding_main_sub_004A9198(int32_t page);         /* 922 0x4ba8bc (moved) open page */
+extern void ui_onboarding_main_sub_004AAB4C(void);                 /* 922 0x4bbede (moved) */
+
+/* 0x4ba028 (older 004A87D0 slot): side-menu step finished. */
+void onboarding_menu2_step_done_4ba028(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    ONB_DONE_THEN_REPLAY();
+}
+
+/* 0x4ba838 (older 004A9118): expand finished, open the page, drop queued keys, then a pending request may start. */
+void onboarding_expand_done_4ba838(void *anim)
+{
+    (void)anim;
+    g2_onboarding_anim_busy = 0;
+    g2_onboarding_feature_page_open = 1;
+    ui_onboarding_main_sub_004A9198(g2_onboarding_opened_page);
+    if (g2_onboarding_event_fifo != NULL && ui_common_api_fn_00509dfa(g2_onboarding_event_fifo) == 0)
+        ui_common_api_fn_00509f52(g2_onboarding_event_fifo);
+    (void)onboarding_try_start_pending_4b9e52();
+}
+
+/* 0x4baf46: apply one 8-byte key record {key, process_id, substep, -, value}. Returns 1 only when the expand is refused
+ * because an animation runs. */
+uint32_t onboarding_key_apply_4baf46(const uint8_t *msg)
+{
+    uint8_t key = msg[0];
+    uint8_t substep = msg[2];
+    g2_onb2_anim_t a;
+
+    if (msg[1] == 2u) {
+        switch (substep) {
+        case 0u:
+            if (key == 0x48u)
+                Onboarding_ProcessNext_4bb7a0();
+            break;
+        case 2u:
+            if (key == 0x44u) {
+                Onboarding_ProcessNext_4bb7a0();
+                ui_onboarding_main_sub_004A8B90(1);
+            }
+            break;
+        case 4u:
+            if (key == 0x0au) {
+                Onboarding_ProcessNext_4bb7a0();
+                if (g2_onboarding_feature_page_open == 0) {
+                    if (g2_onboarding_anim_busy != 0)
+                        return 1u;
+                    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074ce8, LV_OBJ_FLAG_HIDDEN);
+                    audio_uart_lv_anim_init_4503d6(&a);
+                    a.var = g2_onboarding_main_obj_20074ce8;
+                    audio_uart_lv_anim_values_4506ce(&a, 352, 576);
+                    a.duration = 250;
+                    a.exec_cb = (void *)ui_onboarding_main_sub_004A908C;
+                    a.path_cb = (void *)lv_anim_path_ease_out;
+                    a.completed_cb = (void *)onboarding_expand_done_4ba838;
+                    g2_onboarding_anim_busy = 1;
+                    g2_onboarding_opened_page = g2_onboarding_tile_index;
+                    (void)audio_uart_lv_anim_start_450408(&a);
+                }
+            }
+            break;
+        case 6u:
+            break;
+        case 8u:
+        case 14u:
+            if (key == 0x11u)
+                Onboarding_ProcessNext_4bb7a0();
+            break;
+        case 10u:
+            if (key == 0x0au)
+                Onboarding_ProcessNext_4bb7a0();
+            break;
+        case 16u:
+            if (key == 0x44u) {
+                if (onboarding_menu2_step_51f48e(1, (void *)onboarding_menu2_step_done_4ba028) != 0)
+                    g2_onboarding_anim_busy = 1;
+            } else if (key == 0x45u) {
+                if (onboarding_menu2_step_51f48e(-1, (void *)onboarding_menu2_step_done_4ba028) != 0)
+                    g2_onboarding_anim_busy = 1;
+            } else if (key == 0x0au) {
+                if (onboarding_menu2_selected_51f468() == 4)
+                    Onboarding_ProcessNext_4bb7a0();
+            }
+            break;
+        default:
+            break;
+        }
+    } else if (msg[1] == 3u) {
+        if (key == 0x4bu) {
+            g2_onboarding_wait_peer_ack = 1u;
+            ((uint32_t *)(void *)g2_onboarding_process)[1] = osKernelGetTickCount();
+            ui_onboarding_main_sub_004AAB4C();
+        }
+    }
+    return 0u;
+}
+
+/* 0x4bba08 (older 004AA16C): reconnect reminder screen. 922 hides the translate overlay first, leaves the side menu
+ * and its hint label alone and hides the side menu at the end (older: hid 20074d60 / 20074d68 directly). */
+static const char onbh_id_reconnect[] = "ID_ONBOARDING_RECONNECT_REMINDER"; /* 2.2.9.22 ROM 0x783ed0 */
+void onboarding_show_reconnect_4bba08(void)
+{
+    onboarding_translate_hide_51f8a2();
+    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074cec, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074cf4, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43dfa4(g2_onboarding_main_obj_20074cf8, LV_OBJ_FLAG_HIDDEN);
+    (void)audio_uart_page_49942e(g2_onboarding_main_obj_20074cf8,
+                                 audio_uart_page_45fffe(onbh_id_reconnect, audio_uart_page_460084(onbh_id_reconnect)));
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074cfc, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074d0c, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074ce0, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_43ded4(g2_onboarding_main_obj_20074ce8, LV_OBJ_FLAG_HIDDEN);
+    onboarding_menu2_hide_51f3d8();
+}
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */

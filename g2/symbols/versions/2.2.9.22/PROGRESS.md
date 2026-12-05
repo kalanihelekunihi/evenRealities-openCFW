@@ -2687,6 +2687,28 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - 8.4 graph 0x782ff0 checked: same words as the 6.10 graph (no older-version correction). Still open for the wiring stage: PB_RxOnboardingConfig / APP_PbTxEncodeOnboardingConfig /
   APP_PbNotifyEncodeOnboardingConfig 922 bodies (6-byte copy, log line 110 with sub_process_type, encode with the 922 graph).
 
+### 2026-12-05 02:56 CST: O2 pieces H8..H10, weather status bar, battery icons (bars fn/fo/fp, unwired)
+
+- H8 (ui_onboarding_main_menu.c): onboarding_try_start_pending_4b9e52, completed callbacks 0x4b9eba/0x4b9ee4/0x4b9f10/0x4b9f34/
+  0x4b9f54/0x4ba010/0x4ba040/0x4ba08e, onboarding_finish_4bb8e8, fade_in_default_4bad82, fade_out_4badfc,
+  Onboarding_ShowTouchTips_4bbab8 (20 substeps, log line 2919), Onboarding_ProcessStart_4bb6e0 (log line 2578), ROM configs
+  0x7b9000 / 0x7b9008 and the menu-closed payload 0x7b9a74. v22922/h4-pending.c merged and deleted.
+- H9: Onboarding_ProcessNext_4bb7a0 (route table drives process 2: next substep from onboarding_route_next_substep_486026,
+  log lines 2627 / 2643) and onboarding_route_next_substep_486026 in onboarding_data_manager.c.
+- H10: onboarding_key_apply_4baf46 (older 004A97EA: gestures call ProcessNext; substeps 8/14 take key 0x11, substep 16 drives the
+  side menu with 0x44/0x45 and selects with 0x0a when item 4 is chosen), onboarding_menu2_step_done_4ba028 (older 004A87D0 slot),
+  onboarding_expand_done_4ba838 (older 004A9118, now also tries a pending start), onboarding_show_reconnect_4bba08 (older
+  004AA16C: hides the translate overlay first, hides the side menu at the end).
+- Weather status bar ui_onboarding_main_sub_004A93B0 (0x4baac8, shared C, now gated): 922 battery label y 250 (was 234) and six
+  31x10 battery icons (0 %, 1..20, 21..40, 41..60, 61..80, >80) at ROM 0x793fe8..0x794074, added to ui_image_assets_data.c
+  (pixels read from the stock image). Older versions keep the 24x24 five-band icons.
+- Found for the event-handler step: the 922 news wrapper is 0x51ff32..0x520286 (functions.tsv row 0x0050F2F4 -> 0x00520050 starts
+  mid-function); it only changes log line 396 -> 412 and calls the 922 Onboarding_NewsWidget_init_Reflash 0x51fc14, which is split
+  into 0x51fc14 + widget-build helper 0x51fa30 (older 1002-byte body; TSV row "removed"). Tileview ext 0x4ba8fc adds record 19
+  (animation sync 0x51eb14) and calls the 922 handlers.
+- Bars fn (H8), fo (H8+H9), fp (H8..H10 + weather): build 2723/2723 x4, 19 unresolved; ident SAME246; 922 sim byte-identical to the
+  link and DFU_SAME, HCI 924, adv 1 display 2 faults 0; 8.4/7.14/6.10 boot sims the same.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
