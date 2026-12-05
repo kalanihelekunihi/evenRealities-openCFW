@@ -359,6 +359,7 @@ void _bleMasterScanStop(const g2_scan_report_t *msg)
 
 /* Scan request: bit 2 logs every report (no auto connect), bit 4 enables
  * auto connect, bit 5 stops the running scan. */
+/* 2.2.9.22 0x4ae418 _masterScan: log lines 1181/1191/1200/1205, advertising suppressed 15 s, dense scan duty. */
 void _masterScan(uint8_t flags)
 {
     if (LOG_EXT_ON())

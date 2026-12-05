@@ -2898,6 +2898,8 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - 04:43 (build-only check ge): appConnOpen (0x518490) cited: line 0x397 + compact ERR record via
   trace_invalid_conn_id, the AppDbRecordInUse / record-find tail matches. ReStartCommandDataHandler shrank
   1370 -> 728 bytes in 922 (menu jump table removed): real work, next.
+- 04:45 (build-only check gf): _masterScan (0x4ae418) cited: lines 1181/1191/1200/1205, APP_BleAdvSuppress(1, 15000)
+  and ble_scan_duty_set(0) already gated; rest identical. Gated-but-uncited left: 9.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
