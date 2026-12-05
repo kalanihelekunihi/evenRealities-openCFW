@@ -24,6 +24,7 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 #include <stddef.h>
+#include "../../include/g2_trace_compact.h"
 /* Cordio appConnCb_t row size: 0x30, 0x44 from 2.2.7.14 (array 0x200717b0 -> 0x20071680;
  * 20 bytes appended, the 0x00..0x2f fields keep their offsets). */
 #ifndef APP_CONN_CB_STRIDE
@@ -154,7 +155,9 @@ static uint16_t rd16_token(const uint8_t *slave)
 }
 #endif
 static const char s_proc_dm[] = "AppSlaveProcDmMsg"; /* ROM 0x77e118 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 static const char s_data_len[] = "data length exchange, status= %d, maxRXLen= %d, maxTXlen= %d"; /* ROM 0x7096a4 */
+#endif
 static const char s_remote_feat[] = "remote feature: 0x%x,  DLE:0x%x"; /* ROM 0x75e090 */
 static const char s_dle_yes[] = "Remote device support DLE"; /* ROM 0x769890 */
 static const char s_dle_no[] = "Remote device doesn't support DLE"; /* ROM 0x7520e8 */
@@ -173,6 +176,10 @@ extern void WsfTimerStop(void *timer);                           /* 2.2.7.14 0x5
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern void ble_diag_watch_arm(uint8_t link, uint8_t conn_id, uint16_t a, uint16_t b); /* 922 0x4cc7fa */
 #define BLE_DIAG_WATCH_ARM(conn_id) ble_diag_watch_arm(1u, (uint8_t)(conn_id), APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US)
+static const char s_dle_req[] = "[DLE] req(immediate) connId=%d maxTx=%d maxTime=%d";                /* 922 ROM 0x74ae10 */
+static const char s_dle_req_short[] = "[app_slave][DLE] req(immediate) connId=%d maxTx=%d maxTime=%d"; /* 922 ROM 0x729750 */
+static const char s_dle_done[] = "[DLE] done connId=%d maxRx=%d maxTx=%d";                          /* 922 ROM 0x76e168 */
+static const char s_dle_done_short[] = "[app_slave][DLE] done connId=%d maxRx=%d maxTx=%d";           /* 922 ROM 0x74ae44 */
 #else
 extern void ble_diag_watch_arm(uint8_t link, uint16_t a, uint16_t b); /* 0x4ba334 */
 #define BLE_DIAG_WATCH_ARM(conn_id) ble_diag_watch_arm(1u, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US)
@@ -212,6 +219,8 @@ static const char s_dle_busy_short[] =
         if (lvl_ != 0u) {                                                                           \
             if ((audio_log_flags() & 2u) != 0u)                                                     \
                 audio_log_extended(lvl_, s_app, s_path, s_proc_dm, (line), __VA_ARGS__);           \
+            if (lvl_ == 1u)                                                                         \
+                G2_TRACE_COMPACT_L1(__VA_ARGS__);                                                   \
         } else if (audio_ble_hci_vendor_log_enabled_4c9c50() == 0u ||                               \
                    audio_l2c_strncmp(s_app, s_hci, 3u) != 0) {                                      \
             WsfTrace(s_info, __VA_ARGS__);                                                          \
@@ -345,6 +354,8 @@ void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
         DmSecSlaveReq(cb->conn_id, audio_ble_comm_profile_slot->auth);
 }
 
+/* 2.2.9.22 0x4c582c AppSlaveProcDmMsg: resolved-address token connId, APP_TRACE compact ERR record and 922
+ * lines, DLE immediate/done logs, no diag reset on HW error; checked against 0x4c582c..0x4c5e4c. */
 void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
 {
     app_conn_cb_t *cb = NULL;
@@ -398,7 +409,15 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
     case DM_CONN_DATA_LEN_CHANGE_IND: {
         /* hciLeDataLenChangeEvt_t: +6 maxTxOctets, +10 maxRxOctets. */
         const uint16_t *f = (const uint16_t *)(const void *)msg;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 2.2.9.22 0x4c5ddc: plain app_slave log instead of the APP_TRACE record. */
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(3u, s_module, s_path, s_proc_dm, 0x678u, s_dle_done, msg->param, f[5], f[3]);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x0cc00000u, s_dle_done_short, s_dle_done_short, msg->param, f[5], f[3]);
+#else
         APP_TRACE(G2_FW_SINCE(2, 2, 7, 14, 0x5dfu, 0x574u), s_data_len, msg->status, f[5], f[3]);
+#endif
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         ble_diag_watch_disarm(1u); /* 2.2.7.14 0x4b663a */
 #endif
@@ -408,21 +427,30 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
     case DM_REMOTE_FEATURES_IND: {
         const uint8_t *features = (const uint8_t *)(const void *)msg + 8u;
         uint8_t dle = features[0] & HCI_LE_SUP_FEAT_DATA_LEN_EXT;
-        APP_TRACE(G2_FW_SINCE(2, 2, 7, 14, 0x5b8u, 0x55bu), s_remote_feat, features[0], dle);
+        APP_TRACE(G2_FW_SINCE(2, 2, 9, 22, 0x645u, G2_FW_SINCE(2, 2, 7, 14, 0x5b8u, 0x55bu)), s_remote_feat, features[0], dle);
         if (dle == HCI_LE_SUP_FEAT_DATA_LEN_EXT) {
-            APP_TRACE(G2_FW_SINCE(2, 2, 7, 14, 0x5bbu, 0x55eu), s_dle_yes);
+            APP_TRACE(G2_FW_SINCE(2, 2, 9, 22, 0x648u, G2_FW_SINCE(2, 2, 7, 14, 0x5bbu, 0x55eu)), s_dle_yes);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             /* 2.2.7.14 0x4b6360: request DLE only on an encrypted link; otherwise defer it until
              * appSecEncryptInd, or the 5 s timer (appSlaveProcMsg event 0x11). */
             if (DmConnSecLevel((uint8_t)msg->param) != 0u) {
                 DmConnSetDataLen((uint8_t)msg->param, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+                /* 2.2.9.22 0x4c5bda */
+                if ((audio_log_flags() & 2u) != 0u)
+                    audio_log_extended(3u, s_module, s_path, s_proc_dm, 0x652u, s_dle_req, msg->param,
+                                       APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+                if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+                    (void)compress_log_output(0x0cc00000u, s_dle_req_short, s_dle_req_short, msg->param,
+                                              APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+#endif
                 BLE_DIAG_WATCH_ARM(msg->param); /* 922 0x4c5c3a */
             } else if (cb != NULL) {
                 uint8_t *row = (uint8_t *)cb;
                 row[APP_CONN_CB_DLE_PENDING] = 1u;
                 WsfTimerStartMs(row + APP_CONN_CB_DLE_TIMER, 5000u);
                 if ((audio_log_flags() & 2u) != 0u)
-                    audio_log_extended(3u, s_module, s_path, s_proc_dm, 0x5c9u, s_dle_deferred, msg->param);
+                    audio_log_extended(3u, s_module, s_path, s_proc_dm, G2_FW_SINCE(2, 2, 9, 22, 0x65du, 0x5c9u), s_dle_deferred, msg->param);
                 if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                     (void)compress_log_output(0x0c400000u, s_dle_deferred_short, s_dle_deferred_short,
                                               msg->param);
@@ -431,14 +459,14 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
             DmConnSetDataLen((uint8_t)msg->param, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
 #endif
         } else {
-            APP_TRACE(G2_FW_SINCE(2, 2, 7, 14, 0x5ceu, 0x563u), s_dle_no);
+            APP_TRACE(G2_FW_SINCE(2, 2, 9, 22, 0x662u, G2_FW_SINCE(2, 2, 7, 14, 0x5ceu, 0x563u)), s_dle_no);
         }
         break;
     }
 
     case DM_HW_ERROR_IND:
-#if G2_FW_AT_LEAST(2, 2, 7, 14)
-        ble_diag_reset_begin(((const uint8_t *)(const void *)msg)[4]); /* 2.2.7.14 0x4b6642 */
+#if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22)
+        ble_diag_reset_begin(((const uint8_t *)(const void *)msg)[4]); /* 2.2.7.14 0x4b6642; gone in 2.2.9.22 (0x4c5e3e) */
 #endif
         HciDrvRadioBoot(0u);
         DmDevReset();

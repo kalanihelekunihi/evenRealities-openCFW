@@ -2925,6 +2925,19 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Gated-but-uncited left (5): evenhub_data_parser, evenhub_ui_reflash_event_handler, AppSlaveProcDmMsg,
   menu_inject_event, evenhub_page_event_handler.
 
+## 04:59 CST: AppSlaveProcDmMsg 0x4c582c finished (bar gi full)
+- app_slave_product.c AppSlaveProcDmMsg_4b3ca4, checked against 922 0x4c582c..0x4c5e4c (d1/procdm922.dis, d1/nd-procdm.txt):
+  APP_TRACE level-1 arm gains the 922 rate-limited compact record (G2_TRACE_COMPACT_L1; empty before 922);
+  remote-feature/DLE yes/DLE no lines 0x645/0x648/0x662, deferred line 0x65d (SINCE); new level-3
+  '[DLE] req(immediate)' log line 0x652 (connId, 251, 0x848; compact 0x0cc00000) after DmConnSetDataLen;
+  DM_CONN_DATA_LEN_CHANGE_IND uses the plain '[DLE] done connId maxRx maxTx' log line 0x678 (+0, +10, +6) instead
+  of the APP_TRACE data-length record (s_data_len gated out in 922); HW error no longer calls ble_diag_reset_begin.
+  Cited 0x4c582c. Untestable in sim (DM DLE events).
+- Bar gi: ident 246 identical, DFU_SAME/HCI 924/adv 1 display 2 faults 0, cur-sim cmp ok, oldsims 3/3.
+- Gated-but-uncited left (4): evenhub_data_parser, evenhub_ui_reflash_event_handler, menu_inject_event,
+  evenhub_page_event_handler (instruction pass done: fully covered; real entry 0x4f3df6, tsv 0x4f3d8a is
+  evenhub_container_find_node_by_id inlined ahead of it; cite goes in with the next build).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
