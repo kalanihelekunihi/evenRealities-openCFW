@@ -39,8 +39,16 @@ void ble_diag_link_state_set(uint8_t link, uint8_t state);
 void ble_diag_connect_start(uint8_t link, uint8_t kind);
 void ble_diag_link_open(uint8_t link);
 void ble_diag_link_ready(uint8_t link);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x4cc3a6/0x4cc46c: no detail argument (the record carries the time since the attempt started). */
+void ble_diag_connect_fail_state(uint8_t link, uint8_t stage, uint8_t status, uint16_t reason, uint8_t state);
+void ble_diag_connect_fail(uint8_t link, uint8_t stage, uint8_t status, uint16_t reason);
+#define BLE_DIAG_CONNECT_FAIL(link, stage, status, reason) ble_diag_connect_fail((link), (stage), (status), (reason))
+#else
 void ble_diag_connect_fail_state(uint8_t link, uint8_t stage, uint8_t status, uint16_t reason, uint32_t detail, uint8_t state);
 void ble_diag_connect_fail(uint8_t link, uint8_t stage, uint8_t status, uint16_t reason, uint32_t detail);
+#define BLE_DIAG_CONNECT_FAIL(link, stage, status, reason) ble_diag_connect_fail((link), (stage), (status), (reason), 0u)
+#endif
 uint8_t ble_diag_close_class(uint8_t reason);
 void ble_diag_link_close(uint8_t link, uint8_t reason, uint8_t stage, uint32_t detail);
 void ble_diag_conn_params_set(uint8_t link, uint16_t interval, uint16_t latency, uint16_t timeout);
@@ -48,7 +56,11 @@ uint32_t ble_diag_conn_params_get(uint8_t link);
 void ble_diag_rssi_sample(uint8_t link, int8_t rssi);
 void ble_diag_link_event(uint8_t link, uint8_t a, uint8_t b, uint8_t c, uint32_t d);
 void ble_diag_watch_fire(uint32_t seq);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+void ble_diag_watch_arm(uint8_t link, uint8_t conn_id, uint16_t a, uint16_t b); /* 0x4cc7fa */
+#else
 void ble_diag_watch_arm(uint8_t link, uint16_t a, uint16_t b);
+#endif
 void ble_diag_watch_disarm(uint8_t link);
 void ble_diag_sec_fail(uint8_t link, uint8_t status, uint8_t bonded, uint8_t ltk);
 void ble_diag_sec_start(uint8_t link);

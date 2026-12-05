@@ -27,6 +27,12 @@ extern void fw_event_loop_remove_delayed(void (*fn)(uint32_t));                 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern uint32_t compressed_log_output_urgent_43d090(uint32_t mask, const char *format, const char *copy, ...); /* 0x43d090 */
 extern uint8_t compress_log_flush_wait_43d2de(uint32_t seq, uint32_t timeout_ms);                             /* 0x43d2de */
+extern uint32_t audio_log_flags(void);
+extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
+extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
+static const char tp_module[] = "bt.recov";
+void ble_diag_connect_fail_state(uint8_t link, uint8_t stage, uint8_t status, uint16_t reason, uint8_t state);
+static const char tp_source_file[] = G2_STOCK_ROOT "\\platform\\service\\tracepoint\\port\\tp_bt_diag.c";
 #endif
 
 static inline void irq_restore(uint32_t primask)
@@ -117,6 +123,10 @@ typedef struct {
     uint16_t pad;
     uint32_t open_count;
     uint32_t seq;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t conn_id;       /* +12 (922) */
+    uint8_t pad13;
+#endif
     uint16_t a;
     uint16_t b;
 } ble_diag_watch_t;
@@ -592,6 +602,11 @@ void ble_diag_link_state_set(uint8_t link, uint8_t state)
 void ble_diag_connect_start(uint8_t link, uint8_t kind)
 {
     ble_diag_link_t *l = &ble_diag_link[link & 3u];
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 0x4cc1d6: a still-pending attempt is closed first as a stage-7 failure. */
+    if (l->connecting != 0u)
+        ble_diag_connect_fail_state(link, 7u, 0u, l->reason, 0xffu);
+#endif
     uint32_t primask = g2_irq_save_47dce4();
     l->conn_count = l->conn_count + 1u;
     l->connecting = 1u;
@@ -662,6 +677,34 @@ void ble_diag_count_fail(const ble_diag_link_t *l, int32_t role, uint8_t state)
     ble_diag_inc8(&ble_diag_role[role].fail_class[cls]);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 922 0x4cc3a6: the last record word is the time since the attempt started (no detail argument). */
+void ble_diag_connect_fail_state(uint8_t link, uint8_t stage, uint8_t status, uint16_t reason, uint8_t state)
+{
+    ble_diag_link_t *l = &ble_diag_link[link & 3u];
+    int32_t role = ble_diag_role_of(link);
+    uint32_t now = ble_diag_now();
+    uint32_t primask = g2_irq_save_47dce4();
+    uint8_t was = l->connecting;
+    if (state == 0xffu) state = l->state;
+    l->connecting = 0u;
+    l->reason = reason;
+    l->state = 1u;
+    if (was != 0u) ble_diag_count_fail(l, role, stage);
+    uint32_t open_count = l->open_count;
+    uint32_t conn_count = l->conn_count;
+    uint32_t dt = now - l->conn_tick;
+    irq_restore(primask);
+    if (was != 0u)
+        ble_diag_emit(0x10106u, link, state, 0u, open_count, conn_count, status, stage, reason, dt);
+}
+
+/* 922 0x4cc46c */
+void ble_diag_connect_fail(uint8_t link, uint8_t stage, uint8_t status, uint16_t reason)
+{
+    ble_diag_connect_fail_state(link, stage, status, reason, 0xffu);
+}
+#else
 /* 0x4b9f42 */
 void ble_diag_connect_fail_state(uint8_t link, uint8_t stage, uint8_t status, uint16_t reason,
                                  uint32_t detail, uint8_t state)
@@ -687,6 +730,7 @@ void ble_diag_connect_fail(uint8_t link, uint8_t stage, uint8_t status, uint16_t
 {
     ble_diag_connect_fail_state(link, stage, status, reason, detail, 0xffu);
 }
+#endif
 
 /* 0x4ba012: HCI disconnect reason class. */
 uint8_t ble_diag_close_class(uint8_t reason)
@@ -723,7 +767,9 @@ void ble_diag_link_close(uint8_t link, uint8_t reason, uint8_t stage, uint32_t d
     uint8_t ready = l->ready;
     uint8_t connecting = l->connecting;
     uint8_t state = l->state;
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
     uint32_t conn_dt = now - l->conn_tick;
+#endif
     uint16_t conn_reason = l->reason;
     uint32_t open_count = l->open_count;
     uint32_t conn_count = l->conn_count;
@@ -735,7 +781,11 @@ void ble_diag_link_close(uint8_t link, uint8_t reason, uint8_t stage, uint32_t d
     irq_restore(primask);
     ble_diag_emit(0x10105u, link, state, 0u, open_count, conn_count, reason, rssi_word, up_s, detail);
     if (ready == 0u && connecting != 0u)
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        ble_diag_connect_fail_state(link, stage, reason, conn_reason, state); /* 922 0x4cc5fe */
+#else
         ble_diag_connect_fail_state(link, stage, reason, conn_reason, conn_dt, state);
+#endif
     else
         ble_diag_link_state_set(link, 1u);
 }
@@ -794,14 +844,35 @@ void ble_diag_watch_fire(uint32_t seq)
     uint8_t fire = (w->armed != 0u && ble_diag_link[w->link & 3u].opened != 0u &&
                     ble_diag_link[w->link & 3u].open_count == w->open_count) ? 1u : 0u;
     uint8_t link = w->link;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t conn_id = w->conn_id;
+#endif
     uint32_t ab = (uint32_t)w->b | ((uint32_t)w->a << 16);
     w->armed = 0u;
     irq_restore(primask);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 922 dle_watch_timeout_evt 0x4cc724 */
+    if (fire == 0u)
+        return;
+    if (audio_log_flags() & 2u)
+        audio_log_extended(2u, tp_module, tp_source_file, "dle_watch_timeout_evt", 1046u,
+                           "[DLE] timeout connId=%d req=%08x elapsed=%ums", (uint32_t)conn_id, ab, 3000u);
+    if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+        (void)compress_log_output(0x08c00000u, "[bt.recov][DLE] timeout connId=%d req=%08x elapsed=%ums",
+                                  "[bt.recov][DLE] timeout connId=%d req=%08x elapsed=%ums",
+                                  (uint32_t)conn_id, ab, 3000u);
+    ble_diag_link_event(link, 0u, 1u, 0u, ab);
+#else
     if (fire != 0u) ble_diag_link_event(link, 0u, 1u, 0u, ab);
+#endif
 }
 
 /* 0x4ba334: arm the 3 s watchdog for a link (FUN_004b5828, AppSlaveProcDmMsg). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+void ble_diag_watch_arm(uint8_t link, uint8_t conn_id, uint16_t a, uint16_t b) /* 922 0x4cc7fa */
+#else
 void ble_diag_watch_arm(uint8_t link, uint16_t a, uint16_t b)
+#endif
 {
     uint32_t primask = g2_irq_save_47dce4();
     if (ble_diag_link[link & 3u].no_timeout != 0u) {
@@ -811,6 +882,9 @@ void ble_diag_watch_arm(uint8_t link, uint16_t a, uint16_t b)
     ble_diag_watch_t *w = &ble_diag_watch;
     w->armed = 1u;
     w->link = link;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    w->conn_id = conn_id;
+#endif
     w->open_count = ble_diag_link[link & 3u].open_count;
     w->seq = w->seq + 1u;
     w->a = a;

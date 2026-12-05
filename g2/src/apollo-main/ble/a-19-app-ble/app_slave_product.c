@@ -170,7 +170,13 @@ extern uint8_t DmConnSecLevel(uint8_t conn_id);                  /* 2.2.7.14 0x4
 extern uint8_t DmConnCheckIdle(uint8_t conn_id);                 /* 2.2.7.14 0x4b9862 */
 extern void WsfTimerStartMs(void *timer, uint32_t ms);           /* 2.2.7.14 0x52fa00 */
 extern void WsfTimerStop(void *timer);                           /* 2.2.7.14 0x52fa0e */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern void ble_diag_watch_arm(uint8_t link, uint8_t conn_id, uint16_t a, uint16_t b); /* 922 0x4cc7fa */
+#define BLE_DIAG_WATCH_ARM(conn_id) ble_diag_watch_arm(1u, (uint8_t)(conn_id), APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US)
+#else
 extern void ble_diag_watch_arm(uint8_t link, uint16_t a, uint16_t b); /* 0x4ba334 */
+#define BLE_DIAG_WATCH_ARM(conn_id) ble_diag_watch_arm(1u, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US)
+#endif
 extern void ble_diag_watch_disarm(uint8_t link);                 /* 0x4ba39a */
 extern void ble_diag_reset_begin(uint8_t reason);                /* 0x4b9bf4 */
 static const char s_dle_deferred[] =
@@ -408,7 +414,7 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
              * appSecEncryptInd, or the 5 s timer (appSlaveProcMsg event 0x11). */
             if (DmConnSecLevel((uint8_t)msg->param) != 0u) {
                 DmConnSetDataLen((uint8_t)msg->param, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
-                ble_diag_watch_arm(1u, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+                BLE_DIAG_WATCH_ARM(msg->param); /* 922 0x4c5c3a */
             } else if (cb != NULL) {
                 uint8_t *row = (uint8_t *)cb;
                 row[APP_CONN_CB_DLE_PENDING] = 1u;
@@ -455,7 +461,7 @@ void app_slave_dle_flush_4b5828(uint8_t conn_id, uint8_t *conn_cb)
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c400000u, s_dle_flush_short, s_dle_flush_short, conn_id);
     DmConnSetDataLen(conn_id, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
-    ble_diag_watch_arm(1u, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+    BLE_DIAG_WATCH_ARM(conn_id); /* 922 0x4c4e9e */
 }
 
 /* 2.2.7.14 appSlaveProcMsg 0x4b5eb0 (was 0x4b3bec): event 0x11 is the deferred-DLE timer. While

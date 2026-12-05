@@ -334,7 +334,7 @@ void _bleMasterScanStop(const g2_scan_report_t *msg)
             (void)compress_log_output(0x10400000u, conn_id_short, conn_id_short, conn);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         if (conn == 0u)
-            ble_diag_connect_fail(2u, 7u, 0u, audio_ble_master_connect_wait, 0u);
+            BLE_DIAG_CONNECT_FAIL(2u, 7u, 0u, audio_ble_master_connect_wait);
 #endif
         audio_ble_master_mode_slot[TARGET_DO_CONNECT] = 0u;
         return;

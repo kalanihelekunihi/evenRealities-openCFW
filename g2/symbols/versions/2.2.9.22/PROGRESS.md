@@ -1583,3 +1583,17 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
 - Open in this group: _bleCommProcMsg callers of reset_begin (0x4c9196), manual (0x4c8ba0), session_end
   (0x4c86c8) and recov_wait (0x4c8ba6/0x4c919c) — with the ble.comm unit.
 - Bar (cy): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.
+
+### 18:50 — D1b: 922 ble_diag link group (build da; cz failed to compile, fixed)
+- connect_start 0x4cc1c0: a still-pending attempt is first closed as connect_fail_state(link, 7, 0, l->reason, 0xff).
+- connect_fail_state 0x4cc3a6 / connect_fail 0x4cc46c lose the detail argument; the record's last word is now
+  now - conn_tick. link_close 0x4cc4a0 drops its conn_dt and calls the 5-arg form. Callers (central scan.c 337,
+  proc_msg.c 316/403/549/674, all passed detail 0) now use BLE_DIAG_CONNECT_FAIL(link, stage, status, reason),
+  which expands to the old 5-arg call (detail 0) before 922. Each site checked by hand.
+- DLE watchdog: watch struct gains conn_id at +12 (a/b move to +14/+16); watch_arm(link, conn_id, a, b) 0x4cc7fa
+  (callers app_slave_product.c: DM_REMOTE_FEATURES_IND msg->param 0x4c5c3a, appSlaveDleFlush conn_id 0x4c4e9e via
+  BLE_DIAG_WATCH_ARM); watch_fire (dle_watch_timeout_evt 0x4cc724) logs level 2 line 1046 "[DLE] timeout connId=%d
+  req=%08x elapsed=%ums" (tp_bt_diag.c, module bt.recov, compact 0x08c00000) before the link event.
+- Unchanged vs 8.4 (checked by ndiff): link_state_set, link_open, link_ready, count_fail, close_class,
+  conn_params_set/get, rssi_sample, link_event, watch_disarm, em9305_update.
+- Bar (da): build ok all 4, ident 25 SAME, sim DFU_SAME/HCI 924/adv 1/display 2/faults 0, bin==link.

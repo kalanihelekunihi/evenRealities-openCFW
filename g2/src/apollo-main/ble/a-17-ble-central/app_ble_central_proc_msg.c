@@ -313,7 +313,7 @@ uint8_t _ringConnOpenCommon(uint8_t scan_hit)
         fw_event_loop_push_delayed(EVT_CB(_masterConnectCancel), conn_id, 4000u);
         return conn_id;
     }
-    ble_diag_connect_fail(2u, 7u, 0u, APP_BleReconnRetryGet(), 0u);
+    BLE_DIAG_CONNECT_FAIL(2u, 7u, 0u, APP_BleReconnRetryGet());
     if (scan_hit != 0u)
         MASTER_LOG_NS(1u, fn_conn_open, 1512u, 0x04000000u, "[LE] AppConnOpen(scan-hit) rejected: connId=NONE");
     else
@@ -400,7 +400,7 @@ void _masterConnect(uint8_t event)
     conn->flag_15 = 0u;
     if (conn_id == 0u) {
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
-        ble_diag_connect_fail(2u, 7u, 0u, audio_ble_master_connect_wait, 0u);
+        BLE_DIAG_CONNECT_FAIL(2u, 7u, 0u, audio_ble_master_connect_wait);
 #endif
         _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN_FAIL, "_masterConnect: AppConnOpen failed"));
         return;
@@ -546,7 +546,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
                           (((uint32_t)master_conn_latency << 11) & 0xff800u) |
                           ((((uint32_t)master_conn_timeout / 10u) << 2) & 0x7fcu);
         ble_diag_link_close(2u, msg->close.reason, cls, params);
-        ble_diag_connect_fail(2u, cls, msg->close.reason, APP_BleReconnRetryGet(), 0u);
+        BLE_DIAG_CONNECT_FAIL(2u, cls, msg->close.reason, APP_BleReconnRetryGet());
     }
     (void)fw_event_loop_remove_delayed(EVT_CB(PB_TxEncodeNotifyRingConnectInfo));
     (void)fw_event_loop_remove_delayed(central_publish_ring_link_ready_work_004a285c);
@@ -671,7 +671,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
                           (((uint32_t)master_conn_latency << 11) & 0xff800u) |
                           ((((uint32_t)master_conn_timeout / 10u) << 2) & 0x7fcu);
         ble_diag_link_close(2u, msg->close.reason, cls, params);
-        ble_diag_connect_fail(2u, cls, msg->close.reason, audio_ble_master_connect_wait, 0u);
+        BLE_DIAG_CONNECT_FAIL(2u, cls, msg->close.reason, audio_ble_master_connect_wait);
     }
 #endif
     (void)fw_event_loop_remove_delayed(EVT_CB(PB_TxEncodeNotifyRingConnectInfo));
