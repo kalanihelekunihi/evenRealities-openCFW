@@ -93,7 +93,7 @@ void audio_ble_slave_open_followup(void) {
 #endif
 /* Stock 0x0046F350 (_bleSlaveSyncConnectEvt; 2.2.7.14 0x46fab0, only the log line moves) */
 void audio_ble_slave_open_watchdog(uint32_t event) {
-    LOG(4u,"_bleSlaveSyncConnectEvt",G2_FW_SINCE(2, 2, 7, 14, 0x368u, 0x332u),0x10400000u,
+    LOG(4u,"_bleSlaveSyncConnectEvt",G2_FW_SINCE(2, 2, 9, 22, 1603u, G2_FW_SINCE(2, 2, 7, 14, 0x368u, 0x332u)),0x10400000u,
         "_bleSlaveSyncConnectEvt event = %d",
         "[ble.Slave]_bleSlaveSyncConnectEvt event = %d",event&0xffu);
     audio_ble_slave_security_state((uint8_t)event);

@@ -68,6 +68,7 @@ extern uint8_t audio_ble_enc_peer_200762f0[6];
 volatile uint8_t ble_slave_flag_20077316; /* 922 RAM, cleared on slave DM_CONN_OPEN_IND */
 volatile uint8_t ble_slave_flag_20077317; /* 922 RAM, cleared on slave DM_CONN_OPEN_IND */
 extern int32_t APP_BleAdvSuppress(uint8_t reason, uint32_t max_ms);     /* 0x473fd8 */
+extern int32_t APP_BleAdvUnsuppress(uint8_t reason);                   /* 0x47408c */
 extern void ble_slave_post_evt_bd_474518(uint16_t param);               /* 0x474518 */
 extern void ble_adv_watchdog_post_473f82(uint32_t unused);              /* 0x473f82 */
 extern const uint8_t *DmConnPeerAddr(uint8_t conn_id);                  /* 0x4cb3d2 */
@@ -188,7 +189,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
     __aeabi_memset(audio_ble_enc_peer_200762f0,6u,0);
     audio_ble_enc_bonded_20077319=0u;
    }
-   /* TODO(E1c): 922 arms its own _bleSlaveSyncConnectEvt 0x474b1c (changed); the 8.4-era body is used until ported. */
+   /* _bleSlaveSyncConnectEvt, 922 0x474b1c */
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_open_watchdog);
    audio_event_loop_push_delayed((void (*)(void))audio_ble_slave_open_watchdog,1u,3000u);
    LOG(3u,646u,0x0c400000u,"DM_CONN_OPEN_IND connect connId = %d",
@@ -231,6 +232,73 @@ void audio_ble_adv_message_preprocess(void *raw) {
   break;
 #endif
  case 0x28u:
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+  /* 2.2.9.22 0x472a04 */
+  if(DmConnRole(m[0])==1u) {
+   uint8_t was_close,stage;
+   uint32_t params;
+   audio_event_loop_remove_delayed(SLAVE_WAIT_SEC_CB);
+   audio_ble_enc_timeout_gen_20077286++;
+   audio_ble_enc_flag_2007731d=0u;
+   was_close=audio_ble_enc_close_pending_2007731c;
+   if(audio_ble_enc_close_pending_2007731c!=0u) {
+    audio_ble_enc_close_pending_2007731c=0u;
+   } else {
+    audio_ble_enc_state_2007731a=0u;
+    __aeabi_memset(audio_ble_enc_addr_200762f8,6u,0);
+   }
+   /* _bleSlaveSyncConnectEvt, 922 0x474b1c */
+   audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_open_watchdog);
+   audio_ble_slave_mode_context[0x20u]=0u;
+   audio_ble_slave_link_flags_20074f8c&=0x80u; /* 922 0x20077313 */
+   LOG(3u,712u,0x0c800000u,
+    ">>> DM_ROLE_SLAVE disconnect connId = %d, Connection closed reason 0x%x <<<",
+    "[ble.Slave]>>> DM_ROLE_SLAVE disconnect connId = %d, Connection closed reason 0x%x <<<",
+    conn_id(),m[8u]);
+   params=ble_diag_conn_params_get(1u);
+   if(audio_ble_slave_unpair_flag_20074f8b!=0u) stage=4u;
+   else if(was_close!=0u) stage=5u;
+   else stage=ble_slave_close_stage_46e188(m[8u]);
+   ble_diag_link_close(1u,m[8u],stage,params);
+   audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_disconnect_followup);
+   audio_event_loop_remove_delayed((void (*)(void))ble_adv_watchdog_post_473f82);
+   audio_ble_slave_security_state(0u);
+   audio_ble_profile_connection_context[0x54u]=0u;
+   (void)APP_BleAdvUnsuppress(0u);
+   tpl_reset_receive_contexts_004b9984();
+   Thread_BleMsgtxQueueClear();
+   Thread_BleMsgrxQueueClear();
+   if(audio_ble_slave_unpair_flag_20074f8b!=0u) {
+    peer=audio_ble_dm_conn_peer_address((const uint8_t *)(uintptr_t)word(audio_ble_dm_conn_cell));
+    type=audio_ble_dm_conn_address_type((const uint8_t *)(uintptr_t)word(audio_ble_dm_conn_cell));
+    audio_ble_remove_pair(type,peer);
+    audio_ble_slave_unpair_flag_20074f8b=0u;
+    LOG(3u,745u,0x0dc00000u,
+     "slave unpair, addrType = %d,  peerAddr = %02X:%02X:%02X:%02X:%02X:%02X",
+     "[ble.Slave]slave unpair, addrType = %d,  peerAddr = %02X:%02X:%02X:%02X:%02X:%02X",
+     type,peer[5],peer[4],peer[3],peer[2],peer[1],peer[0]);
+    ble_slave_flag_20077316=0u;
+    retry_adv(5000u);
+   } else {
+    audio_ble_slave_unpair_flag_20074f8b=0u;
+    ble_slave_flag_20077316=0u;
+    audio_event_loop_remove_delayed(audio_ble_phone_advertising_restart);
+    if(audio_ble_enc_state_2007731b!=0u) {
+     audio_ble_enc_state_2007731b=0u;
+     audio_event_loop_push_delayed(audio_ble_phone_advertising_restart,0u,30000u);
+     LOG(2u,760u,0x08400000u,"DM_ROLE_SLAVE disconnect, enc-storm backoff adv restart %dms",
+      "[ble.Slave]DM_ROLE_SLAVE disconnect, enc-storm backoff adv restart %dms",30000);
+    } else {
+     audio_event_loop_push_delayed(audio_ble_phone_advertising_restart,0u,1000u);
+     LOG(3u,763u,0x0c400000u,
+      "DM_ROLE_SLAVE disconnect start adv after 1s _g_unpairGlassesFlag = %d",
+      "[ble.Slave]DM_ROLE_SLAVE disconnect start adv after 1s _g_unpairGlassesFlag = %d",
+      audio_ble_slave_unpair_flag_20074f8b);
+    }
+   }
+  }
+  break;
+#else
   if(DmConnRole(m[0])==1u) {
    audio_event_loop_remove_delayed(SLAVE_WAIT_SEC_CB);
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_slave_open_watchdog);
@@ -273,6 +341,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
    }
   }
   break;
+#endif
  case 0x37u:
   LOG(4u,G2_FW_SINCE(2, 2, 7, 14, 0x1d8u, 0x1b0u),0x10000000u,"DM_PRIV_RESOLVED_ADDR_IND",
    "[ble.Slave]DM_PRIV_RESOLVED_ADDR_IND");

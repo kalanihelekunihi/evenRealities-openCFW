@@ -1814,3 +1814,20 @@ Order for R4b: 0xc1/0xc0 (reconnect kick/dense/guard, target load 0x4b26f8), clo
   suppress slots yet (only the uncalled watchdog check), and 0xc6 has no case yet, so the ADV watchdog post is a no-op.
 - Bar: dj 2723/2723, 19 unresolved ok; ident = 238 baseline; DFU_SAME, HCI 924, adv 1, display 2, faults 0, BINEQ.
 - Next: 0x28, 922 _bleSlaveSyncConnectEvt 0x474b1c, 0xc6/0xbc/0xbd/0xbe/0x39, then the remaining changed cases.
+
+### 20:10 — E1c-2: 922 _bleSlaveProcMsg case 0x28 (DM_CONN_CLOSE_IND) + _bleSlaveSyncConnectEvt line (build dl)
+- 0x28 (922 0x472a04): remove ENC cb, gen++, 0x2007731d=0; close pending set -> clear it (link close stage 5), else storm
+  0x2007731a=0 and memset 0x200762f8; remove _bleSlaveSyncConnectEvt; ctx +0x20=0; link flags (922 0x20077313) &=0x80;
+  L3 712 disconnect log; link_close stage = unpair 4 / ENC close 5 / reason stage (0x4719ac); remove the disconnect
+  followup (0x4745f1) and the ADV watchdog post (0x473f83); security_state(0) (922 0x4c9714); ctx +0x54=0;
+  APP_BleAdvUnsuppress(0); tpl reset, tx/rx queue clear; unpair -> remove pair, L3 745, 0x20077316=0, adv restart 5 s;
+  else 0x20077316=0, and adv restart 30 s after an ENC storm (L2 760 "enc-storm backoff", 0x08400000, clears 0x2007731b)
+  or 1 s (L3 763).
+- Correction to the 20:03 entries: 922 0x474b1c is the same _bleSlaveSyncConnectEvt as the C audio_ble_slave_open_watchdog
+  (L4 log + security_state(event)); functions.tsv "changed 0.534" counts its literal pool. Only its line moves: 1603 (922),
+  now gated. The interim TODOs are removed. functions.tsv row (0x0046FACC FUN_0046fab0, Unverified) left as is.
+- Note for Kalani's Strong-row list: 922 0x4cc64a (row "APP_BleAddressGet", Strong) is called here as
+  ble_diag_conn_params_get(1) right before ble_diag_link_close, consistent with it being mismatched.
+- With 0x27, 0x28 and 0xc2 in, the ENC grace path is wired end to end. Still no tag: the remaining 922 _bleSlaveProcMsg
+  cases (0x39, 0xc6, 0xbc, 0xbd, 0xbe new; 0x15/0x16/0x21/0x22/0x37/0x47/0x48/0xad/0xb5..0xbb changes and line moves)
+  and the 5/13/14 wrapper 0x471f5e are next.
