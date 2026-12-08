@@ -3738,7 +3738,7 @@ already handled for 2.2.9.22 only; the older builds are untouched (byte-identica
 | 3 | attcConnCback | no connId-0 check in the slot loop (WARN "Invalid pCcb->connId in attcReqClear: %d", line 610, return); old C would index the client record at connId-1 | 0x53135a | 0x53694e | 0x536972 | 0x54789a | display_ble_attc_conn_53135a_20261017.c (bar iq) |
 | 4 | AppDbFindByAddr | record match does not test the valid byte +0x30 (stock 7.14/8.4 require +0x2f and +0x30; 6.10 only +0x2f, so 6.10 matches our C) | n/a (matches) | 0x47c690 | 0x47c6b4 | 0x482c04 | display_ble_pair_remove.c audio_ble_pair_record_by_mac (bar io) |
 | 5 | dmAdvActConfig | no DM_TRACE_INFO1 "dmAdvActConfig: state: %d" (line 111) at entry and no DM_TRACE_WARN0 "DmAdvConfig during directed advertising!" (line 119) on the directed reject; log only, logic matches | 0x4b9ac0 | 0x4bdc98 | 0x4bdcbc | 0x4cd7c4 | display_ble_dm_adv_msg_4ba6ac.c (bar ix) |
-- Cordio vendor TUs built by include (hci_evt.c via source_linked_decoders.c) have WSF_TRACE_ENABLED off, so the stock WSF trace arms (e.g. hciEvtProcessMsg \"cte req failed....\", line 2831) are missing in 8.4/7.14/6.10 too (found Dec 8 12:50).
+- Cordio vendor TUs built by include (hci_evt.c via source_linked_decoders.c) have WSF_TRACE_ENABLED off, so the stock WSF trace arms (e.g. hciEvtProcessMsg "cte req failed....", line 2831) are missing in 8.4/7.14/6.10 too (found Dec 8 12:50).
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
