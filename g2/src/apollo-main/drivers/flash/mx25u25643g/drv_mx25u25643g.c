@@ -91,9 +91,18 @@ static const char init_fn[] = "DRV_Mx25u25643g_init"; /* ROM 0x776eec */
 static const char reset_fn[] = "DRV_Mx25u25643g_SoftReset"; /* ROM 0x76b35c */
 static const char read_id_fn[] = "DRV_Mx25u25643g_read_id"; /* ROM 0x776f1c */
 static const char device_id_fn[] = "mx25u25643g_get_device_id"; /* ROM 0x76b394 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 renames the MX log function names (0x475ca6 / 0x476398). */
+static const char is_4byte_fn[] = "mx_is_4byte_mode"; /* ROM 0x7a860c */
+#else
 static const char is_4byte_fn[] = "mx25u25643g_is_4byte_mode"; /* ROM 0x76b3cc */
+#endif
 static const char enter_4byte_fn[] = "mx25u25643g_enter_4byte_mode"; /* ROM 0x75f990 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char quad_fn[] = "mx_quad_enable";
+#else
 static const char quad_fn[] = "mx25u25643g_quad_enable"; /* ROM 0x776f7c */
+#endif
 
 static const char mutex_fail[] = "failed to Create mspi_flash_mutex_id"; /* ROM 0x749a4c */
 static const char mutex_fail_short[] = "[drv.norflash]failed to Create mspi_flash_mutex_id"; /* ROM 0x7290e0 */
@@ -156,6 +165,45 @@ static const char qe_fail_fmt[] = "Failed to %s QE bit\n"; /* ROM 0x776f94 */
 static const char qe_fail_short[] = "[drv.norflash]Failed to %s QE bit\n"; /* ROM 0x753fd8 */
 static const char word_set[] = "set"; /* ROM 0x470f58 */
 static const char word_clear[] = "clear"; /* ROM 0x78d48c */
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 multi-chip NOR support (MX25U25643G / GD25LE256H). */
+static const char chip_fmt[] = "Nor flash chip: %s"; /* ROM 0x7a85d0 */
+static const char chip_short[] = "[drv.norflash]Nor flash chip: %s"; /* ROM 0x77b1a0 */
+static const char chip_unknown[] = "Unknown nor flash ID 0x%06X, fallback to %s semantics"; /* ROM 0x741084 */
+static const char chip_unknown_short[] =
+    "[drv.norflash]Unknown nor flash ID 0x%06X, fallback to %s semantics"; /* ROM 0x721660 */
+static const char gd_is_4byte_fn[] = "gd_is_4byte_mode"; /* ROM 0x7a8620 */
+static const char gd_quad_fn[] = "gd_quad_enable"; /* ROM 0x7af684 */
+static const char gd_addr3_fmt[] = "GD is 3byte device address mode\n"; /* ROM 0x77b20c */
+static const char gd_addr3_short[] = "[drv.norflash]GD is 3byte device address mode\n"; /* ROM 0x758298 */
+static const char gd_sr1_fail[] = "Failed to read GD status register 1\n"; /* ROM 0x7704e0 */
+static const char gd_sr1_fail_short[] = "[drv.norflash]Failed to read GD status register 1\n"; /* ROM 0x74d134 */
+static const char gd_sr2_fail[] = "Failed to read GD status register 2\n"; /* ROM 0x770508 */
+static const char gd_sr2_fail_short[] = "[drv.norflash]Failed to read GD status register 2\n"; /* ROM 0x74d168 */
+static const char gd_wrsr_fail[] = "Failed to write GD status register\n"; /* ROM 0x77b308 */
+static const char gd_wrsr_fail_short[] = "[drv.norflash]Failed to write GD status register\n"; /* ROM 0x74d19c */
+
+uint32_t gd_is_4byte_mode_475d7c(void);
+uint32_t gd_quad_enable_476698(uint8_t enable);
+
+/* ROM 0x7876c8: 16-byte entries {type, name, quad_enable, is_4byte}, indexed by 0x474cae. */
+typedef struct {
+    uint32_t type;
+    const char *name;
+    uint32_t (*quad_enable)(uint8_t enable);
+    uint32_t (*is_4byte)(void);
+} g2_norflash_chip_t;
+_Static_assert(sizeof(g2_norflash_chip_t) == 16, "nor chip entry is 16 bytes");
+static const char chip_mx_name[] = "MX25U25643G"; /* ROM 0x7b46dc */
+static const char chip_gd_name[] = "GD25LE256H";  /* ROM 0x7b46e8 */
+static const g2_norflash_chip_t g2_norflash_chip_table_7876c8[2] = {
+    {0u, chip_mx_name, mx25u25643g_quad_enable_470aac, mx25u25643g_is_4byte_mode_4703c6},
+    {1u, chip_gd_name, gd_quad_enable_476698, gd_is_4byte_mode_475d7c},
+};
+/* RAM 0x2000091c (data, initialised to the MX entry: unknown IDs keep MX semantics). */
+static const g2_norflash_chip_t *g2_norflash_chip_2000091c = &g2_norflash_chip_table_7876c8[0];
+#endif
 
 /* ROM 0x785cf0: static control block 0x50 bytes at RAM 0x20072a88. */
 static const g2_os_mutex_attr_t flash_mutex_attr = {
@@ -253,13 +301,14 @@ void mspi_timing_auto_check_46f9f6(void)
 }
 
 /* MSPI1 bring-up: reset, serial mode, timing scan, ID check, EN4B, QE=1,
- * mutex; the device is always put back to deep sleep. */
+ * mutex; the device is always put back to deep sleep.
+ * 2.2.9.22 0x475644: lines 704/714/718, chip select from table 0x7876c8 (724/726), QE via the entry. */
 uint32_t DRV_Mx25u25643g_init_46fe38(void)
 {
     uint32_t id;
     uint32_t result = mx25u25643g_mspi_init_46fb0c(MSPI_MODULE, 0u, &g2_norflash_device_context_20074540);
     if (result != 0u) {
-        LOG(1u, init_fn, 0x284u, 0x04400000u, init_fail, init_fail_short, result);
+        LOG(1u, init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2c0u, 0x284u), 0x04400000u, init_fail, init_fail_short, result);
     } else {
         g2_delay_ms_4910f4(10u);
         DRV_Mx25u25643g_SoftReset_46ff5c();
@@ -268,11 +317,25 @@ uint32_t DRV_Mx25u25643g_init_46fe38(void)
         g2_norflash_enter_470f68();
         result = DRV_Mx25u25643g_read_id_470028(&id);
         if (result != 0u) {
-            LOG(1u, init_fn, 0x28eu, 0x04400000u, id_fail, id_fail_short, result);
+            LOG(1u, init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2cau, 0x28eu), 0x04400000u, id_fail, id_fail_short, result);
         } else {
-            LOG(3u, init_fn, 0x292u, 0x0c400000u, id_fmt, id_short, id);
+            LOG(3u, init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2ceu, 0x292u), 0x0c400000u, id_fmt, id_short, id);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            /* 2.2.9.22 0x47574e..0x475818: pick the chip entry, then 4-byte mode and its QE. */
+            uint8_t type = (uint8_t)g2_norflash_chip_type_474cae(id);
+            if (type != 2u) {
+                g2_norflash_chip_2000091c = &g2_norflash_chip_table_7876c8[type];
+                LOG(3u, init_fn, 0x2d4u, 0x0c400000u, chip_fmt, chip_short, g2_norflash_chip_2000091c->name);
+            } else {
+                LOG(1u, init_fn, 0x2d6u, 0x04800000u, chip_unknown, chip_unknown_short, id,
+                    g2_norflash_chip_2000091c->name);
+            }
+            (void)mx25u25643g_enter_4byte_mode_4704ac();
+            (void)g2_norflash_chip_2000091c->quad_enable(1u);
+#else
             (void)mx25u25643g_enter_4byte_mode_4704ac();
             (void)mx25u25643g_quad_enable_470aac(1u);
+#endif
             mspi_flash_mutex_init_46f546();
         }
     }
@@ -346,7 +409,8 @@ uint32_t mx25u25643g_is_4byte_mode_4703c6(void)
     return 0u;
 }
 
-/* Returns 2 without a controller, 3 when busy, 1 when EN4B does not stick,
+/* 2.2.9.22 0x475e6c: lines +93, verify via entry->is_4byte (MX 0x475ca6 / GD 0x475d7c).
+ * Returns 2 without a controller, 3 when busy, 1 when EN4B does not stick,
  * otherwise the first failing transfer status (0 on success). */
 uint32_t mx25u25643g_enter_4byte_mode_4704ac(void)
 {
@@ -354,27 +418,31 @@ uint32_t mx25u25643g_enter_4byte_mode_4704ac(void)
     if (g2_norflash_controller_handle_20074544 == 0u)
         return 2u;
     if (g2_norflash_wait_idle_4703ba() != 0u) {
-        LOG(2u, enter_4byte_fn, 0x3c8u, 0x08000000u, busy_fmt, busy_short);
+        LOG(2u, enter_4byte_fn, G2_FW_SINCE(2, 2, 9, 22, 0x425u, 0x3c8u), 0x08000000u, busy_fmt, busy_short);
         return 3u;
     }
     result = g2_norflash_write_enable_470670();
     if (result != 0u) {
-        LOG(2u, enter_4byte_fn, 0x3cfu, 0x08000000u, wren4_fail, wren4_fail_short);
+        LOG(2u, enter_4byte_fn, G2_FW_SINCE(2, 2, 9, 22, 0x42cu, 0x3cfu), 0x08000000u, wren4_fail, wren4_fail_short);
         return result;
     }
     result = g2_norflash_erase_command_47021c(0xb7u, 0u, 0u, 0u, 0u);
     if (result != 0u) {
-        LOG(2u, enter_4byte_fn, 0x3d6u, 0x08000000u, en4b_fail, en4b_fail_short);
+        LOG(2u, enter_4byte_fn, G2_FW_SINCE(2, 2, 9, 22, 0x433u, 0x3d6u), 0x08000000u, en4b_fail, en4b_fail_short);
         return result;
     }
     (void)g2_norflash_wait_idle_4703ba();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (g2_norflash_chip_2000091c->is_4byte() == 0u) { /* 2.2.9.22 0x475f7c: entry->is_4byte */
+#else
     if (mx25u25643g_is_4byte_mode_4703c6() == 0u) {
-        LOG(2u, enter_4byte_fn, 0x3deu, 0x08000000u, verify4_fail, verify4_fail_short);
+#endif
+        LOG(2u, enter_4byte_fn, G2_FW_SINCE(2, 2, 9, 22, 0x43bu, 0x3deu), 0x08000000u, verify4_fail, verify4_fail_short);
         return 1u;
     }
     result = g2_norflash_write_disable_4706e0();
     if (result != 0u) {
-        LOG(2u, enter_4byte_fn, 0x3e4u, 0x08000000u, wrdi_fail, wrdi_fail_short);
+        LOG(2u, enter_4byte_fn, G2_FW_SINCE(2, 2, 9, 22, 0x441u, 0x3e4u), 0x08000000u, wrdi_fail, wrdi_fail_short);
         return result;
     }
     return 0u;
@@ -437,5 +505,73 @@ uint32_t g2_norflash_chip_type_474cae(uint32_t id)
     if (id == 0xc86019u || (id >> 8) == 0x6019u)
         return 1u;
     return 2u;
+}
+
+/* 2.2.9.22 0x475d7c (gd_is_4byte_mode): RDSR2 0x35 bit 3 (ADS) is 1 in 4-byte mode.
+ * Returns 1, 0, or the transfer status on failure. */
+uint32_t gd_is_4byte_mode_475d7c(void)
+{
+    uint8_t config[5];
+    (void)memset_43bb00(config, 0, sizeof config);
+    uint32_t result = g2_norflash_command_470168(0x35u, 0u, 0u, config, 1u);
+    if (result != 0u) {
+        LOG(2u, gd_is_4byte_fn, 0x40eu, 0x08000000u, read4_fail, read4_fail_short);
+        return result;
+    }
+    if ((config[0] & 0x08u) != 0u)
+        return 1u;
+    LOG(2u, gd_is_4byte_fn, 0x415u, 0x08000000u, gd_addr3_fmt, gd_addr3_short);
+    return 0u;
+}
+
+/* 2.2.9.22 0x476698 (gd_quad_enable): QE is status register 2 bit 1; SR1 BP0..BP4
+ * (0x7c) are cleared. WRSR 0x01 writes SR1 and SR2 together. Returns 2 without a
+ * controller, 1 when the readback disagrees, else the status. */
+uint32_t gd_quad_enable_476698(uint8_t enable)
+{
+    uint8_t status[4];
+    uint32_t result;
+    if (g2_norflash_controller_handle_20074544 == 0u)
+        return 2u;
+    (void)g2_norflash_wait_idle_4703ba();
+    result = g2_norflash_command_470168(0x05u, 0u, 0u, &status[0], 1u);
+    if (result != 0u) {
+        LOG(2u, gd_quad_fn, 0x5c7u, 0x08000000u, gd_sr1_fail, gd_sr1_fail_short);
+        return result;
+    }
+    result = g2_norflash_command_470168(0x35u, 0u, 0u, &status[1], 1u);
+    if (result != 0u) {
+        LOG(2u, gd_quad_fn, 0x5ccu, 0x08000000u, gd_sr2_fail, gd_sr2_fail_short);
+        return result;
+    }
+    if (((status[1] >> 1) & 1u) == enable && (status[0] & 0x7cu) == 0u) {
+        LOG(2u, gd_quad_fn, 0x5d5u, 0x08000000u, qe_same, qe_same_short);
+        return 0u;
+    }
+    result = g2_norflash_write_enable_470670();
+    if (result != 0u) {
+        LOG(2u, gd_quad_fn, 0x5dcu, 0x08000000u, wren_qe_fail, wren_qe_fail_short);
+        return result;
+    }
+    if (enable != 0u)
+        status[1] |= 0x02u;
+    else
+        status[1] &= 0xfdu;
+    status[0] &= 0x83u;
+    result = g2_norflash_erase_command_47021c(0x01u, 0u, 0u, (uint32_t)(uintptr_t)status, 2u);
+    if (result != 0u) {
+        LOG(2u, gd_quad_fn, 0x5ebu, 0x08000000u, gd_wrsr_fail, gd_wrsr_fail_short);
+        return result;
+    }
+    (void)g2_norflash_wait_idle_4703ba();
+    result = g2_norflash_command_470168(0x35u, 0u, 0u, &status[1], 1u);
+    if (result != 0u) {
+        LOG(2u, gd_quad_fn, 0x5f5u, 0x08000000u, qe_verify_fail, qe_verify_fail_short);
+        return result;
+    }
+    if (((status[1] >> 1) & 1u) == enable)
+        return 0u;
+    LOG(2u, gd_quad_fn, 0x5fbu, 0x08400000u, qe_fail_fmt, qe_fail_short, enable != 0u ? word_set : word_clear);
+    return 1u;
 }
 #endif

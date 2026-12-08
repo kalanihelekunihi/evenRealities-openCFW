@@ -3534,7 +3534,25 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 
 - Tracker track-iv: changed-todo 102 (was 104), changed-noC 80 (was 84), uncovered added spans 106 / 18778 B (was 116 / 25280). The tsv-address rows 0x46d7f4 / 0x520050 clear the two onboarding changed-noC entries.
 - Reviewed spans (already ported and wired): 0x5c84e0 (conversate lang/interface switch and end-session encoders), 0x5ccb14 (conversate lang/interface switch responses, instruction by instruction), 0x4ab142 (dashboard_async_update_data tail, lines +33).
-- Scoped, NOT started, must land as one feature: 922 multi-chip NOR support. ROM table 0x7876c8 has 16-byte entries {id, name, quad_enable, is_4byte}: {0, "MX25U25643G", 0x476398, 0x475ca6} and {1, "GD25LE256H", gd_quad_enable 0x476698 (span, 768 B), 0x475d7c (span, 240 B)}. DRV_Mx25u25643g_init 922 0x475644 (changed-todo) classifies the RDID with 0x474cae (already ported), stores the entry pointer in RAM 0x2000091c, logs "Nor flash chip: %s" (line 724) or "Unknown nor flash ID 0x%06X, fallback to %s semantics" (726), calls enter_4byte, then entry->quad_enable via blx. mx25u25643g_enter_4byte_mode 0x475e6c calls entry->is_4byte (+12) instead of 0x475ca6. The other MX functions only change log lines. Note: our 922 mspi_timing_check already accepts type 1 (GD) through 0x474cae, but init still runs the MX quad/4-byte paths for it. The sim emulates the MX part, so the GD path is untestable in the sim.
+- (Landed in bar iw, see below.) Scoped: 922 multi-chip NOR support. ROM table 0x7876c8 has 16-byte entries {id, name, quad_enable, is_4byte}: {0, "MX25U25643G", 0x476398, 0x475ca6} and {1, "GD25LE256H", gd_quad_enable 0x476698 (span, 768 B), 0x475d7c (span, 240 B)}. DRV_Mx25u25643g_init 922 0x475644 (changed-todo) classifies the RDID with 0x474cae (already ported), stores the entry pointer in RAM 0x2000091c, logs "Nor flash chip: %s" (line 724) or "Unknown nor flash ID 0x%06X, fallback to %s semantics" (726), calls enter_4byte, then entry->quad_enable via blx. mx25u25643g_enter_4byte_mode 0x475e6c calls entry->is_4byte (+12) instead of 0x475ca6. The other MX functions only change log lines. Note: our 922 mspi_timing_check already accepts type 1 (GD) through 0x474cae, but init still runs the MX quad/4-byte paths for it. The sim emulates the MX part, so the GD path is untestable in the sim.
+
+### 2026-12-07 23:04 CST: bar iw (second flash chip support, GD25LE256H, one wired feature)
+
+- 922 only. 6.10, 7.14 and 8.4 stock have no table or GD strings (no "GD25LE256H" or "fallback to %s semantics" in any old image), so nothing goes on the old-version list.
+- drv_mx25u25643g.c (all 922-gated):
+  - ROM table g2_norflash_chip_table_7876c8 {type, name, quad_enable, is_4byte}: {0, MX25U25643G, MX quad, MX is_4byte}, {1, GD25LE256H, gd_quad_enable_476698, gd_is_4byte_mode_475d7c}.
+  - Pointer g2_norflash_chip_2000091c in initialised data, starting at the MX entry (922 raminit word 0x2000091c = 0x7876c8).
+  - DRV_Mx25u25643g_init 0x475644: lines 704/714/718 (they were still 0x284/0x28e/0x292 in 922). After the ID log it classifies with 0x474cae. Type != 2 selects the entry and logs "Nor flash chip: %s" (L3, line 724, 0x0c400000). Type 2 keeps the current entry and logs "Unknown nor flash ID 0x%06X, fallback to %s semantics" (L1, line 726, 0x04800000). Then enter_4byte, entry->quad_enable(1), mutex init.
+  - mx25u25643g_enter_4byte_mode 0x475e6c: lines +93 (0x425/0x42c/0x433/0x43b/0x441; they were still the 8.4 lines in 922), verify through entry->is_4byte.
+  - gd_is_4byte_mode 0x475d7c: RDSR2 0x35 bit 3, lines 1038/1045.
+  - gd_quad_enable 0x476698: SR1 0x05 and SR2 0x35, QE = SR2 bit 1, BP mask 0x7c, SR1 &= 0x83, WRSR 0x01 with 2 bytes, verify SR2; lines 1479/1484/1493/1500/1515/1525/1531.
+  - Also fixed: 922 renames the MX log function names to "mx_is_4byte_mode" / "mx_quad_enable"; ours still used the 8.4 names.
+- Checked instruction by instruction against stock: opcodes, masks, byte counts, lines, levels, compact tokens and strings. The compiled table holds the right four function pointers and the pointer's initial value is &table[0].
+- Callers checked across the whole 922 image: only init and enter_4byte read 0x2000091c; the four chip functions are reached only through the table.
+- Bar iw: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iv. The MX path is what the sim boots. The citation-comment rebuild was checked: 922 bin identical, and an oldsim relink (iw2) gives identical 6.10/7.14/8.4 bins.
+- UNTESTABLE in the sim: the GD25LE256H path (gd_quad_enable, gd_is_4byte_mode, the chip-select log) and the unknown-ID fallback. The sim emulates only the MX part.
+- track4.py (gitignored, build/vdiff/2.2.9.22): a remap-gap span now counts as covered when a reviewed.tsv row address lies inside the gap (before, reviewed rows only credited new-body spans). Covered 134 -> 137.
+- Tracker track-iw: changed-todo 101, changed-noC 79, uncovered added spans 103 / 16782 B (was 106 / 18778).
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
