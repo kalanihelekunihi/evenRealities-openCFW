@@ -388,3 +388,11 @@ new_address	name	verdict
 0x004C952C	appBleStart (real 922 address)	unchanged: functions.tsv row 0x4ccb48 is a mismatch; ndiff vs 8.4 0x4bc2fc shows pool only; app_ble_startup.c
 0x004C9566	app_ble byte getter	unchanged: ldrb of 0x20075718, same as 8.4 0x4bc33e
 0x004CD1B0	ble_diag_flush	already ported: ndiff vs 8.4 0x4bac90 shows the gatt record growing 24->28 B (seq +24, stall +20, no ROM template for 0x10a0a) plus register/stack noise; ble_diag_stats.c 922 gr block
+0x0059FBA0	navigation_data_handler mid-body piece	already ported: piece inside navigation_data_handler 0x59f744 (split at a false BL target); mini map lines 1045/1071/1084 and road_name 1003 / 0x0c800000 are 922-gated in navigation_data_handler.c
+0x004F2B92	evenhub_menu_validate	already ported: evenhub_menu_validate_4f2b92 in evenhub_ui_events.c (E1 bar en; wired in parser E3f)
+0x004F2F50	eh_menu_l1_select_cb	already ported: eh_menu_l1_select_cb_4f2f50 in evenhub_ui_events.c (E1, wired E3)
+0x004F303E	eh_menu_l2_select_cb	already ported: eh_menu_l2_select_cb_4f303e in evenhub_ui_events.c (E1, wired E3)
+0x004F31DE	eh_menu_handle_timeout	already ported: eh_menu_handle_timeout_4f31de with wrappers 0x4f32b2/0x4f32ba in evenhub_ui_events.c
+0x004F32C2	evenhub_menu_loading_fallback_tick	already ported: evenhub_menu_loading_fallback_tick_4f32c2 in evenhub_ui_events.c, called from the AUTO_REFLASH path
+0x004F333C	evenhub_menu_handle_switch_response	already ported: evenhub_menu_handle_switch_response_4f333c in evenhub_ui_events.c (cmd 0x17/which 0x1a)
+0x004F35AC	evenhub_menu_apply	already ported: evenhub_menu_apply_4f35ac in evenhub_ui_events.c, called from page create/rebuild (E3g)

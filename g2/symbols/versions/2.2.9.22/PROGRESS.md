@@ -3755,7 +3755,10 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   - getter 0x4c9566: unchanged.
 - ble_diag_flush 0x4cd1b0: already ported (gatt record 24->28 B, stall word).
 - 14 reviewed rows. Tracker: 192 of 240 units, 189 pieces / 28642 B uncredited.
-- Next: 0x59fba0, 0x4f35ac, 0x4f2b92, 0x55916c, 0x474180 (APP_BleAdvWatchdogCheck), ...
+- 8 more reviewed rows, all already ported:
+  - the navigation_data_handler piece 0x59fba0 (split at a false BL target);
+  - the evenhub_menu pieces 0x4f2b92..0x4f35ac. Their C names carry the address as a suffix (evenhub_menu_validate_4f2b92 ...), which the tracker does not read as a cite.
+- Next: 0x55916c (startup_reason_printf, no C yet), 0x474180 (APP_BleAdvWatchdogCheck), 0x51f610/0x51f180 (onboarding), and the conversate pieces. The translate pieces (0x608530, 0x608d7e, 0x607ac6) stay deferred.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
