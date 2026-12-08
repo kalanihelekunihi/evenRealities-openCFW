@@ -3891,6 +3891,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar ds2 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
 - Tracker: changed-done 496, changed-todo 5 (_Scanf, AppHandler, appSlaveProcMsg 0x4C5674, AppDbReloadResolvingList, appSlaveDleFlush 0x4C4E04), changed-noC 47.
 
+## 15:31 CST: appSlaveDleFlush, appSlaveProcMsg, AppDbReloadResolvingList; AppHandler; evenhub noC rows (bar ds3)
+
+- appSlaveDleFlush 0x4C4E04 (live mismatch, now fixed): stock 922 logs "[DLE] req(deferred) connId=%d maxTx=%d maxTime=%d" (line 637, mask 0x0cc00000, args connId/251/2120) in place of "appSlaveDleFlush: connId=%d send deferred DLE" (0x253, 0x0c400000). Ported in app_slave_product.c, 922 only. The old strings are kept for old builds only.
+- appSlaveProcMsg 0x4C5674 (live mismatch, now fixed): busy-retry line 0x537 -> 1458.
+- AppDbReloadResolvingList 0x483358 (live mismatch, now fixed): lines 2167/2175 -> 2559/2567.
+- AppHandler 0x4CFF44: its only 922 change (the level-1 compact "App got evt %d") is already in our generated Cordio app_main.c. The PROGRESS note at 14:5x saying it "has no C" was wrong. **Old-version item for Kalani:** our trace line is 213 (vendor line plus generator shift), but stock is 219 in every version (log only). Fixing it needs a #line or generator change that would also move later lines, so I left it.
+- Evenhub noC rows (SendDeviceEvent, common_response, SendSystemEvent, image_raw_data_response, audio_ctrl_reply, audio_ctrl_ack): checked against stock with ndiff. Only sizes, lines and the unlock move, all already gated. Recorded as reviewed rows.
+- Found while checking evenhub_common_device_private_event_cmd 0x4EBD08 (live mismatch, not yet fixed): the long-press (event 0x4c) async reflash delay is 300 ms in 8.4 and 100 ms in 922. Our C passes 300 on 922. Fix comes next.
+- First pass over the other noC rows: most have C (guarded files), but their 922 log lines are NOT ported. Live mismatches found so far include DRV_IMUWriteCSVDataLine, DRV_IMUCheckCompassEvent, DRV_IMUStartRawDataCollection, IMU_AIDStateUpdate, DRV_IMUWriteCSVHeader, APP_PbTxEncodeHealthMultHighlight, INP_HardwareInit/INP_ThreadHandler, darken_widget_colors_recursive, DEV_AgingRecordSocTo10Time, teleprompt_action_ai_sync and teleprompt_ui_scroll_bar_set_value. Next stage.
+- Bar ds3 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

@@ -611,3 +611,10 @@ new_address	name	verdict
 0x004C573C	AppSlaveInit	ported 06:22: appSlaveCb 0x84 clear and +0x76..+0x79 zeroing (subsystem children); rest unchanged
 0x004C4B3C	appSlaveResolveAddr	ported 06:29 in slave_open_fallback.c: seq/token at +0x76/+0x78 passed to DmPrivResolveAddr; busy line 360 unchanged
 0x004C4C54	appSecRspLtk	mid-function row (real start 0x4c4c10): lines 449/458 gated in slave_resolve.c (bar jn), body unchanged
+0x004CFF44	AppHandler	922 change vs 8.4 is the level-1 compact record "App got evt %d" (0x04400000); present in our generated Cordio app_main.c via wsf_trace_g2.h. Pre-existing, all versions: our trace line is 213, stock 219 (6.10..922), log only, listed for Kalani
+0x004EBAD2	evenhub_SendDeviceEvent_cmd	ndiff vs 8.4 0x4dec26: 0x4088/0x433e sizes, lines 365/396/402, unlock after send; all gated (evenhub_data_parser.c / private header)
+0x004EB3DE	evenhub_common_response_cmd	ndiff vs 8.4 0x4de742: sizes, line 154, unlock after send; all gated
+0x004EB4FE	evenhub_SendSystemEvent_cmd	ndiff vs 8.4 0x4de856: sizes, line 190, unlock after send; all gated
+0x004EBE30	evenhub_send_image_raw_data_response	ndiff vs 8.4 0x4def60: sizes and unlock after send on both paths; gated via evenhub_tx_* helpers
+0x004EBF14	evenhub_send_audio_ctrl_reply	ndiff vs 8.4 0x4df02a: sizes and unlock after send; gated via evenhub_tx_* helpers
+0x004EB34A	evenhub_send_audio_ctrl_ack	ndiff vs 8.4 0x4de6ba: sizes and unlock after send; gated via evenhub_tx_* helpers

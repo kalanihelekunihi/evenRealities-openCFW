@@ -191,9 +191,15 @@ static const char s_dle_deferred[] =
 static const char s_dle_deferred_short[] =
     "[app_slave]appSlaveDleDefer: connId=%d DLE deferred until encrypted"; /* ROM 0x707b5c */
 static const char s_dle_flush_fn[] = "appSlaveDleFlush";                 /* ROM 0x786344 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char s_dle_flush[] = "[DLE] req(deferred) connId=%d maxTx=%d maxTime=%d"; /* 922 ROM 0x74addc */
+static const char s_dle_flush_short[] =
+    "[app_slave][DLE] req(deferred) connId=%d maxTx=%d maxTime=%d";      /* 922 ROM 0x7296d0 */
+#else
 static const char s_dle_flush[] = "appSlaveDleFlush: connId=%d send deferred DLE"; /* ROM 0x739488 */
 static const char s_dle_flush_short[] =
     "[app_slave]appSlaveDleFlush: connId=%d send deferred DLE";          /* ROM 0x71a088 */
+#endif
 static const char s_proc_msg_fn[] = "appSlaveProcMsg";                   /* ROM 0x78d58c */
 static const char s_dle_busy[] =
     "appSlaveDleDefer: connId=%d SMP/ENC busy at timeout, retry in %dms";  /* ROM 0x707b18 */
@@ -486,15 +492,26 @@ void app_slave_dle_flush_4b5828(uint8_t conn_id, uint8_t *conn_cb)
         return;
     conn_cb[APP_CONN_CB_DLE_PENDING] = 0u;
     WsfTimerStop(conn_cb + APP_CONN_CB_DLE_TIMER);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 appSlaveDleFlush 0x4C4E04: "[DLE] req(deferred)" with the requested sizes, line 637. */
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(3u, s_module, s_path, s_dle_flush_fn, 637u, s_dle_flush, conn_id,
+                           APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0x0cc00000u, s_dle_flush_short, s_dle_flush_short, conn_id,
+                                  APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
+#else
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(3u, s_module, s_path, s_dle_flush_fn, 0x253u, s_dle_flush, conn_id);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c400000u, s_dle_flush_short, s_dle_flush_short, conn_id);
+#endif
     DmConnSetDataLen(conn_id, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
     BLE_DIAG_WATCH_ARM(conn_id); /* 922 0x4c4e9e */
 }
 
-/* 2.2.7.14 appSlaveProcMsg 0x4b5eb0 (was 0x4b3bec): event 0x11 is the deferred-DLE timer. While
+/* 2.2.9.22 appSlaveProcMsg 0x4C5674: busy log line 1458 only.
+ * 2.2.7.14 appSlaveProcMsg 0x4b5eb0 (was 0x4b3bec): event 0x11 is the deferred-DLE timer. While
  * SMP pairing or encryption is still running (DmConnCheckIdle bits 0..1) it retries in 1 s,
  * otherwise it flushes the request. */
 void app_slave_proc_msg_4b5eb0(const app_dm_hdr_t *msg)
@@ -507,7 +524,7 @@ void app_slave_proc_msg_4b5eb0(const app_dm_hdr_t *msg)
         return;
     if ((DmConnCheckIdle((uint8_t)conn) & 3u) != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, s_module, s_path, s_proc_msg_fn, 0x537u, s_dle_busy,
+            audio_log_extended(3u, s_module, s_path, s_proc_msg_fn, G2_FW_SINCE(2, 2, 9, 22, 1458u, 0x537u), s_dle_busy,
                                (uint8_t)conn, APP_DLE_RETRY_MS);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x0c800000u, s_dle_busy_short, s_dle_busy_short,
