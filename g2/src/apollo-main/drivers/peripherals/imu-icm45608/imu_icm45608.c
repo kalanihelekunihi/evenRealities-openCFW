@@ -503,11 +503,24 @@ uint32_t DRV_IMUReadData(uint32_t tick)
 
 /* Forwards an IMU event to the master-input path when input events are
  * allowed (worn / settings gate). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 DRV_IMUSendUIEvent 0x4b5be4: a dropped event is logged (line 1105). */
+static const char fn_send_ui_event[] = "DRV_IMUSendUIEvent"; /* ROM 0x7a8d00 */
+static const char ev_dropped[] = "[IMU] event %d dropped by input event check"; /* ROM 0x764c20 */
+static const char ev_dropped_short[] = "[sensor_imu][IMU] event %d dropped by input event check"; /* ROM 0x74231c */
+#endif
 uint32_t semantic_emit_imu_event(uint32_t event, uint32_t value)
 {
     uint16_t role = hub_role_get();
-    if (audio_wear_child_46b0ec() == 0u)
+    if (audio_wear_child_46b0ec() == 0u) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (IMU_LOG_ON())
+            audio_log_extended(2u, imu_module, imu_path, fn_send_ui_event, 0x451u, ev_dropped, event);
+        if (IMU_CLOG_ON())
+            (void)compress_log_output(0x08400000u, ev_dropped_short, ev_dropped_short, event);
+#endif
         return 0u;
+    }
     (void)audio_uart_master_input_event(role, event, value, 0u);
     return 0u;
 }

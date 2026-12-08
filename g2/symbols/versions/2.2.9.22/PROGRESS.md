@@ -3489,6 +3489,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed (already ported): APP_MasterSysStartTryConnectRing, conversate_action_app_open.
 - Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs ip. Untestable: connId-0 path.
 
+### 2026-12-07 22:20 CST: bar ir (DRV_IMUSendUIEvent) and reviews
+
+- Reviewed (already ported): AttsCccClearTable 0x542438, l2cMasterRxSignalingPkt 0x54d2b8, l2cSlaveRxSignalingPkt 0x54cf24, HciDrvHandler 0x4c68be (3-arg error_check, 33-try write limit, last-failure report, 200 ms recovery wait), ble_diag span 0x4cd154 (buf_class/flush/init).
+- imu_icm45608.c semantic_emit_imu_event = 922 DRV_IMUSendUIEvent 0x4b5be4: a dropped event (input check refuses) now logs line 1105 "[IMU] event %d dropped by input event check" + compact 0x08400000. 922 only.
+- Next in span 0x4b5be4: DRV_IMUCheckHeadUpEvent 0x4b5cb8 is a full rewrite (10 s diagnostic window: acc_gate_frames, no_reset_crossings, max_pitch, last acc_z, frame/quat counts; "head-up blocked" logs 0x49d/0x49e/0x49f, "no valid quat" 0x4a2; lines 0x480/0x485), plus IMU_SetHudStatus 0x4b7678 (span 0x4b7666: sets the window reset flag on change, logs "HUD detect %s" line 0x741). Port both together.
+- Bar ir: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iq. Untestable: dropped IMU event path.
+- Old-version difference list added below (single section, 4 items).
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

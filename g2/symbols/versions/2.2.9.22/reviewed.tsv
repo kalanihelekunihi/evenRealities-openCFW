@@ -213,3 +213,4 @@ new_address	name	verdict
 0x0054D2B8	l2cMasterRxSignalingPkt	ported: ndiff vs 8.4 0x53C990 = compact record 0x4c00000, already G2_TRACE_COMPACT_L1 in l2c_signaling_role_handlers.c invalid()
 0x0054CF24	l2cSlaveRxSignalingPkt	ported: ndiff vs 8.4 0x53C630 = compact record 0x4c00000, already in l2c_signaling_role_handlers.c invalid()
 0x004C68BE	HciDrvHandler	ported: error_check 3 args, 33-try write limit, last-failure report and 200 ms recovery wait already in display_ble_hci_driver_handler.c (checked vs stock 0x4c68be..0x4c6b26)
+0x004CD154	ble_diag_buf_class/ble_diag_flush/ble_diag_init	ported span: buf_class 0x4cd154, hourly flush 0x4cd1b0 (role/rssi/sec/gatt/hci/buf records, 922 gatt word 7 = stall, templates 0x78ef68/0x78ef88 = {0x130}/{0x150}), init 0x4cd6d4 all match ble_diag_stats.c
