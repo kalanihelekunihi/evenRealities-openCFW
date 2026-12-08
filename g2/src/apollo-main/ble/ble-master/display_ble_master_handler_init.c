@@ -25,7 +25,8 @@ static const char connected[]="APP_MasterHanderInit: ring owner side, ringMac is
 static const char connected_short[]="[ble.master]APP_MasterHanderInit: ring owner side, ringMac is set, start try connect ring after 15 seconds";
 static const char missing[]="APP_MasterHanderInit: ring owner side, ringMac is not set, skip try connect ring";
 static const char missing_short[]="[ble.master]APP_MasterHanderInit: ring owner side, ringMac is not set, skip try connect ring";
-/* Stock 0x004A19F4 (APP_MasterHanderInit) */
+/* Stock 0x004A19F4 (APP_MasterHanderInit). 2.2.9.22 0x4B1714: reason code 11 (already via RING_LINK_REASON),
+ * RAM appMasterCfg_t (already), lines 1171/1174 -> 2684/2687. */
 void audio_ble_app_master_handler_init(uint8_t handler,uint8_t *state,uint8_t *mode) {
     audio_ble_master_registration_slot=audio_ble_master_registration_table;
     audio_ble_master_state_slot=state;
@@ -39,13 +40,13 @@ void audio_ble_app_master_handler_init(uint8_t handler,uint8_t *state,uint8_t *m
     if(audio_uart_ring_active()!=0u) {
         if(audio_uart_ring_mac_ready()!=0u) {
             if(audio_log_flags()&2u)
-                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x493u, 0x3f1u),connected);
+                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 2684u, G2_FW_SINCE(2, 2, 7, 14, 0x493u, 0x3f1u)),connected);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x0c000000u,connected_short,connected_short);
             audio_event_loop_push_delayed(audio_ble_master_start_try_connect_ring,0u,15000u);
         } else {
             if(audio_log_flags()&2u)
-                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x496u, 0x3f4u),missing);
+                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 2687u, G2_FW_SINCE(2, 2, 7, 14, 0x496u, 0x3f4u)),missing);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x0c000000u,missing_short,missing_short);
         }

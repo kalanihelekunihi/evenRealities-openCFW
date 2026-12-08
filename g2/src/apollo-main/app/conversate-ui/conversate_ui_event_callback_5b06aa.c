@@ -58,6 +58,8 @@ static void log_event(uint32_t line, const char *message, const char *short_mess
         audio_log_simple(0x0c000000u, short_message, short_message);
 }
 
+/* 2.2.9.22 0x5C5B8A (Conversate_ui_event_handler): custom menu set/clear, menu reset, 16-byte state clear,
+ * lines 288/318/332; all gated below. */
 void audio_uart_registry_callback_5b06aa(uint32_t event, const void *input,
                                            uint32_t unused, uint32_t extra) {
     (void)unused;

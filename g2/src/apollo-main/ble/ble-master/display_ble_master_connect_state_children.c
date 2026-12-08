@@ -45,7 +45,7 @@ void audio_ble_master_reset_retry_count(void) {
     audio_ble_master_connect_wait=0u;
 }
 #endif
-/* Stock 0x004A15C0 (APP_MasterClearRingConnectFailureNotifyAfterRetry) */
+/* Stock 0x004A15C0 (APP_MasterClearRingConnectFailureNotifyAfterRetry); 2.2.9.22 0x4B131C: line 1052 -> 2568 only. */
 void audio_ble_master_clear_failure_notify(void) {
     if(audio_ble_master_failure_notify!=0u || audio_ble_master_failure_count!=0u) {
       uint32_t count=audio_ble_master_failure_count;

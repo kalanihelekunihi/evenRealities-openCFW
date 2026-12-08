@@ -468,12 +468,13 @@ volatile uint16_t master_conn_latency;  /* RAM 0x200757ba */
 volatile uint16_t master_conn_timeout;  /* RAM 0x200757bc */
 #endif
 
+/* 2.2.9.22 0x4AF444: unchanged body, lines 608/609 -> 1666/1667. */
 void _bleMasterGetCB(const g2_master_msg_t *msg)
 {
     g2_ble_master_conn_ccb = audio_ble_atts_connection_rows + (uint32_t)msg->hdr.param * APP_CONN_CB_STRIDE - APP_CONN_CB_STRIDE;
     audio_ble_master_context->conn_id = (uint8_t)msg->hdr.param;
-    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 7, 14, 0x260u, 0x221u), 0x10400000u, "MASTER ble_connect = 0x%x", g2_ble_master_conn_ccb);
-    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 7, 14, 0x261u, 0x222u), 0x10400000u, "MASTER MConnId = 0x%x", audio_ble_master_context->conn_id);
+    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 9, 22, 1666u, G2_FW_SINCE(2, 2, 7, 14, 0x260u, 0x221u)), 0x10400000u, "MASTER ble_connect = 0x%x", g2_ble_master_conn_ccb);
+    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 9, 22, 1667u, G2_FW_SINCE(2, 2, 7, 14, 0x261u, 0x222u)), 0x10400000u, "MASTER MConnId = 0x%x", audio_ble_master_context->conn_id);
 }
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
