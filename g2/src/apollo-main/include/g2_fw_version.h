@@ -20,10 +20,10 @@
 /* Value that changed in release a.b.c.d (log line numbers, layout offsets, ...): constant-folded. */
 #define G2_FW_SINCE(a, b, c, d, since, before) (G2_FW_AT_LEAST(a, b, c, d) ? (since) : (before))
 
-/* Stock build workspace: s200_ap510b_iar_git, except 2.2.8.4, which was built from s200_ap510b_iar
- * (every embedded source path; 2.2.9.22 is back on _iar_git).
- * Source path literals are written G2_STOCK_ROOT "\\dir\\file.c". */
-#if G2_FW_AT_LEAST(2, 2, 8, 4) && !G2_FW_AT_LEAST(2, 2, 9, 22)
+/* Stock build workspace: s200_ap510b_iar_git, except 2.2.8.4 and 2.2.10.10, which were built from
+ * s200_ap510b_iar (every embedded source path; 2.2.9.22 is on _iar_git, 2.2.10.10 has 363 _iar paths
+ * and no _iar_git one). Source path literals are written G2_STOCK_ROOT "\\dir\\file.c". */
+#if (G2_FW_AT_LEAST(2, 2, 8, 4) && !G2_FW_AT_LEAST(2, 2, 9, 22)) || G2_FW_AT_LEAST(2, 2, 10, 10)
 #define G2_STOCK_ROOT "D:\\01_workspace\\s200_ap510b_iar"
 #else
 #define G2_STOCK_ROOT "D:\\01_workspace\\s200_ap510b_iar_git"
@@ -57,6 +57,13 @@
 #define G2_FW_BUILD_TIME_SENSOR_HUB "15:30:59"                         /* 0x7B4154 */
 #define G2_FW_BUILD_TIME_MAIN_CONFIG "15:31:03"                        /* 0x7B5474 */
 #define G2_FW_BUILD_TIME_CLI_SYSINFO "15:30:45"                        /* 0x7B5864 */
+#elif G2_FW_VERSION == G2_FW_CODE(2, 2, 10, 10)
+#define G2_FW_VERSION_STR "2.2.10.10"                                  /* 0x7B7EF8, 0x7B8234, ... */
+#define G2_FW_GIT_DESCRIBE "Branch_v2.2.10.10:v2.2.10.10-0-g3c3fbe58c62e" /* 0x75E000, 0x75FE00 */
+#define G2_FW_BUILD_DATE "Sep  1 2026"                                 /* 0x7B8240, 0x7B9560, 0x7B9950 */
+#define G2_FW_BUILD_TIME_SENSOR_HUB "15:02:16"                         /* 0x7B824C */
+#define G2_FW_BUILD_TIME_MAIN_CONFIG "15:02:20"                        /* 0x7B956C */
+#define G2_FW_BUILD_TIME_CLI_SYSINFO "15:02:00"                        /* 0x7B995C */
 #else
 #error "G2_FW_VERSION names a stock release this tree does not reproduce yet"
 #endif

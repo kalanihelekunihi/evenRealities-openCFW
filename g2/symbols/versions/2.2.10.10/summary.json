@@ -1,0 +1,38 @@
+{
+ "old_version": "2.2.9.22",
+ "new_version": "2.2.10.10",
+ "old_image": {
+  "size": 3697252,
+  "sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d"
+ },
+ "new_image": {
+  "size": 3713852,
+  "sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90"
+ },
+ "code_end_old": "0x6002e0",
+ "functions_all_rows": {
+  "unchanged": 153,
+  "moved": 8825,
+  "removed": 250,
+  "changed-const": 63,
+  "changed": 289,
+  "moved-ref": 5
+ },
+ "functions_code": {
+  "unchanged": 153,
+  "moved": 8610,
+  "removed": 36,
+  "changed-const": 63,
+  "changed": 289,
+  "moved-ref": 5
+ },
+ "added_bodies": 91,
+ "added_bytes": 41012,
+ "changed_bytes_old": 199692,
+ "strings": {
+  "old": 16092,
+  "new": 16223,
+  "added": 527,
+  "removed": 396
+ }
+}

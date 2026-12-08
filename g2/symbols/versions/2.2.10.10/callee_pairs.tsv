@@ -1,0 +1,16 @@
+old_target	new_target	verdict	note
+0x00444134	0x00444134	tracker-pair	find_ui_DataHandler_by_id: 2.2.10.10 body starts at 0x444134; functions.tsv/addrmap give 0x444144 (start off, same function); callers _userDataHandlerCb
+0x004696EE	0x0046C316	not-code	md5_init literal decoded as a branch (data), not a call
+0x0046998E	0x00469D2A	tracker-pair	fade_out_anim_set_opa: 2.2.10.10 body starts at 0x469d2a; functions.tsv/addrmap give 0x469cd0 (start off, same function); callers Common_Fadeout_Anim_Start,dispThread_Fadeout_Anim_Start
+0x00473EA4	0x00474F2C	tracker-pair	APP_BleSlaveAdvStartEvent: 2.2.10.10 body starts at 0x474f2c; functions.tsv/addrmap give 0x474fac (start off, same function); callers app_ring_enable_touch,prvCommand_AT_BLEADV
+0x00474688	0x00475908	tracker-pair	FUN_00474688: 2.2.10.10 body starts at 0x475908; functions.tsv/addrmap give 0x47599c (start off, same function); callers PB_RxSecAuth
+0x0047DCB4	0x0047EF50	tracker-pair	FUN_0047dcb4: 2.2.10.10 body starts at 0x47ef50; functions.tsv/addrmap give 0x47f000 (start off, same function); callers _RPC_SystemOtaStatusSync
+0x00486B3E	0x00487E6E	tracker-pair	FUN_00486b3e: 2.2.10.10 body starts at 0x487e6e; functions.tsv/addrmap give 0x487fb0 (start off, same function); callers prvCommand_get
+0x004B3284	0x004B5140	tracker-pair	APP_MasterOnDominantHandChangedEx: 2.2.10.10 body starts at 0x4b5140; functions.tsv/addrmap give 0x4b5248 (start off, same function); callers setting_handle_dominant_hand
+0x004CD154	0x004D08F2	tracker-pair	FUN_004cd154: 2.2.10.10 body starts at 0x4d08f2; functions.tsv/addrmap give 0x4d0954 (start off, same function); callers FUN_0047ee30
+0x004EC2E0	0x004EEB74	tracker-pair	FUN_004ec2e0: 2.2.10.10 body starts at 0x4eeb74; functions.tsv/addrmap give 0x4ef10c (start off, same function); callers evenhub_common_data_handler
+0x005623A0	0x00564CCC	tracker-pair	navigation_ui_reflash_page_handler: 2.2.10.10 body starts at 0x564ccc; functions.tsv/addrmap give 0x565342 (start off, same function); callers navigation_ui_event_handler
+0x005794DC	0x0057C0E0	tracker-pair	TouchUpdateFirmwareCheck: 2.2.10.10 body starts at 0x57c0e0; functions.tsv/addrmap give 0x57c410 (start off, same function); callers INP_HardwareInit,prvCommand_tp
+0x00585270	0x00587E74	tracker-pair	smpLogByteArray: 2.2.10.10 body starts at 0x587e74; functions.tsv/addrmap give 0x587f34 (start off, same function); callers smpScActCalcF5Ltk,smpScActCalcF5MacKey,smpScActCalcF5TKey,smpScActDHKeyCalcF6Ea +18 more
+0x005927B4	0x005953B8	tracker-pair	SVC_CodecCheckAndUpgrade: 2.2.10.10 body starts at 0x5953b8; functions.tsv/addrmap give 0x595448 (start off, same function); callers AUDM_HandlePeerSyncMsg,AUDM_Init,aud_codec_check_trigger,aud_codec_dfu_check
+0x0043CFF4	0x0043CFF4	log-change	FUN_004a0048 (2.2.10.10) inserts one compress_log_output call: log addition only, no behaviour change

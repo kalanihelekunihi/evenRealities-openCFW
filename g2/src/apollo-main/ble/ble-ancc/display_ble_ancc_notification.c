@@ -68,12 +68,26 @@ void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint
             return;
         }
         uint8_t item[8];for(uint32_t i=0;i<8u;++i)item[i]=data[i];
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        /* 2.2.10.10 0x4d6a36 (duplicate-notifications fix): an Added or Modified event with
+         * EventFlagPreExisting (flags bit 2) is dropped, so the phone's backlog replayed on
+         * (re)connect is no longer shown again. Logged at level 3, line 448. */
+        if((item[0]==0u||item[0]==1u)&&(item[1]&4u)){
+            static const char pre[]="Ignore pre-existing ANCS notification: uid=%lu, category=%u, event=%u";
+            static const char pre_short[]="[ble.ancc]Ignore pre-existing ANCS notification: uid=%lu, category=%u, event=%u";
+            if(audio_log_flags()&2u)
+                audio_log_extended(3u,module,path,"_anccNtfValueUpdate",448u,pre,rd32(item+4u),item[2],item[0]);
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
+                (void)compressed_log_output(0x0cc00000u,pre_short,pre_short,rd32(item+4u),item[2],item[0]);
+            return;
+        }
+#endif
         if(item[0]==2u){audio_ble_ancc_remove_callback_4bee0a(item);return;}
         if(audio_ble_ancc_action_push_4bec20(item)==0u){
             static const char full[]="action list full...";
             static const char compact[]="[ble.ancc]action list full...";
             if(audio_log_flags()&2u)
-                audio_log_extended(2u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 449u, 445u),full);
+                audio_log_extended(2u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 10, 10, 459u, G2_FW_SINCE(2, 2, 9, 22, 449u, 445u)),full);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x08000000u,compact);
         }else{
@@ -84,7 +98,7 @@ void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint
                 audio_event_loop_push_delayed((void (*)(void))audio_ble_ancc_get_next_delayed_4bea7a,0xa2u,200u);
             }
             if(audio_log_flags()&2u)
-                audio_log_extended(4u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 463u, 459u),message,rd32(item+4u),item[0]);
+                audio_log_extended(4u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 10, 10, 473u, G2_FW_SINCE(2, 2, 9, 22, 463u, 459u)),message,rd32(item+4u),item[0]);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x10800000u,compact,compact,rd32(item+4u),item[0]);
         }
@@ -93,7 +107,7 @@ void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *handles,const uint
         static const char compact[]="[ble.ancc]Processing data source, current attrState: %d, attrCount: %d";
         uint16_t count=rd16(audio_ble_ancc_state+0x14u);
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 9, 22, 469u, 465u),message,audio_ble_ancc_state[10u],count);
+            audio_log_extended(4u,module,path,"_anccNtfValueUpdate",G2_FW_SINCE(2, 2, 10, 10, 479u, G2_FW_SINCE(2, 2, 9, 22, 469u, 465u)),message,audio_ble_ancc_state[10u],count);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10800000u,compact,compact,audio_ble_ancc_state[10u],count);
         do {} while(audio_ble_ancc_attr_handler_4bf228(data,rd16(event+8u))!=0u);

@@ -4155,3 +4155,6 @@ Checked like the removed-noC rows. The tools were rmscan.py (whole-image normali
   DFU_SAME, HCI 924, faults 0; old sims 3/3; old links byte-identical to sc3; 922 binary changes vs the tag
   (intended). Tracker: callee-ok 1084, callee-todo 0; other buckets as at the tag (removed-handled 115 /
   removed-noC 51 because the new ELF links the onboarding helpers).
+- Note (17:38 CST): with the 922 callbacks wired, the pre-922 onboarding chain (004A9EDC ProcessStart,
+  004AA270, 004A97EA key replay, the old done callbacks; about 4 KB) has no 922 caller left and is no longer
+  linked into the 922 image. 922 uses Onboarding_ProcessStart_4bb6e0 instead. Older builds are unchanged.

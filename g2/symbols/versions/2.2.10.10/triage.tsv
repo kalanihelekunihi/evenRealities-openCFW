@@ -1,0 +1,353 @@
+class	residual	old_start	new_start	old_size	new_size	status	name	callee_delta
+real	421	0x005C71B0	0x005CA670	3388	1208	changed	FUN_005c71b0	-strncmp -__aeabi_memcpyx2 -__aeabi_memsetx2 -0x5c721c -0x5c7252x4 -lv_i18n_get_singular_idx5 -lv_i18n_get_singular_by_idxx4 -0x5c7584x2 -0x5c73f6 -0x46319ex2 -
+real	334	0x004C7B30	0x004C9ECA	2366	1444	changed	FUN_004c7b30	-fw_evt_loop_remove_delayed -WsfMsgAlloc -WsfMsgSend -fw_evt_loop_push_delayedx2 -0x4c7b74x2 -0x4c7d0a -WsfTimerStartMs -0x4c7c5ex2 -0x4c7d54x5 -0x4c7ba0x2 -0x4
+real	329	0x004C8482	0x004CA688	4914	3152	changed	FUN_004c8482	-0x4c7cf8 -0x4c7ba0 -0x4c7d54 +0x4cb89a +0x4b421cx2 +0x475744 +DmConnRole +0x475988 -0x474702 -0x5492ca -DmConnRolex2 -0x4cbf08 -0x4cbc3a -AppMasterProcDmMsg -A
+real	295	0x00471F5E	0x004729A4	7634	9256	changed	FUN_00471f5e	-0x4c846e -0x4c831e -0x4c842e -GattValueUpdate +0x4c6db6 +fw_evt_loop_remove_delayedx12 +0x472098 +0x4cba80 +0x4c9cbax2 +0x475284x3 +tpl_reset_receive_contexts_
+real	281	0x0055E85C	0x00561164	2482	3556	changed-const	navigation_ui_create_map_page	+lv_obj_set_yx3 +lv_obj_add_flagx8 +lv_obj_remove_flagx7 +lv_obj_update_layout +lv_obj_get_width +lv_image_create +lv_image_set_srcx2 +lv_obj_set_widthx6 +lv_ob
+real	272	0x005A020C	0x005A27A4	1868	3548	changed	navigation_data_handler	+audio_device_role_get_45a570x4 +0x445332x4 +quicklist_refresh_enabledx4 +RequestDisplayReflashx2 +0x5a34e4x5 +__aeabi_memsetx6 +RequestDisplayStartUp +ring_wea
+real	218	0x0059F744	0x005A2348	2294	1116	changed	FUN_0059f744	-audio_device_role_get_45a570x4 -0x444ff8x4 -quicklist_refresh_enabledx4 -RequestDisplayReflashx2 -0x5a08bcx5 -__aeabi_memsetx5 -RequestDisplayStartUp -ring_wea
+real	187	0x004678D4	0x00467EB4	1712	1104	changed	FUN_004678d4	-strlenx3 -lv_text_get_widthx3 -menu_page_mutex_init -menu_lock_data -lv_i18n_get_singular_id -lv_i18n_get_singular_by_idx -menu_unlock_data -lv_obj_set_widthx2
+real	180	0x004668EC	0x00466E44	1388	854	changed	FUN_004668ec	-lv_obj_createx2 -lv_obj_set_sizex2 -lv_obj_set_xx2 -lv_obj_set_yx2 -lv_obj_set_style_bg_opax2 -lv_obj_set_style_border_widthx2 -lv_obj_set_style_outline_widthx
+real	154	0x005623A0	0x00565342	11444	10162	changed	navigation_ui_reflash_page_handler	-lv_obj_cleanx3 -navigation_ui_create_break_exit_page -system_close_page_factory_0046ae9c -0x56500e -navigation_send_type_1_shared -navigation_ui_create_locatio
+real	125	0x0047DFE4	0x0047F89C	3672	1962	changed	FUN_0047dfe4	-profile_get_conn_state_byte -PB_TxEncodeNotifyRingConnectInfoImpl -vPortEnterCritical -FUN_004d1830 -__aeabi_memcpy4x2 -audio_uart_device_role_getx7 -0x47ee8a 
+real	120	0x00473F82	0x00475374	1490	676	changed	FUN_00473f82	-WsfMsgAllocx3 -WsfMsgSendx3 -fw_evt_loop_push_delayed -APP_BleSlaveAdvStartEvent
+real	113	0x004E0CFA	0x004E3588	616	784	changed	EFS_SendPacket	
+real	112	0x004E1F88	0x004E494C	1230	926	changed	_Scanf	-scan_unget_char -0x559792 -scan_get_countedx2
+real	109	0x004AF5F4	0x004B1168	7340	7292	changed	FUN_004af5f4	+_bleMasterGetCB +0x4c9cba +0x4b02e0 +0x4b2dc6x2 +0x4b03a8 +0x4ae3d8 -0x4b127e -_ringLinkStateName +0x4b3fe0
+real	107	0x0049C1B8	0x0049D4E8	618	624	changed	OTA_SendPacket	
+real	105	0x00465444	0x00465444	2668	3564	changed	FUN_00465444	+lv_i18n_get_singular_idx2 +lv_i18n_get_singular_by_idx +lv_anim_init +lv_anim_set_values +lv_anim_start +__aeabi_memsetx2 +strlen +__aeabi_memcpy +audio_uart_d
+real	105	0x004CC3A6	0x004CF94C	218	372	changed	FUN_004cc3a6	+FUN_004cbacc -FUN_004cc3a6
+real	98	0x004E249C	0x004E4D30	524	286	changed	getstr	-ring_locale_space -memchrx2 -scan_set_contains -scan_unget_char
+real	97	0x004EC2E0	0x004EF10C	2910	1940	changed	FUN_004ec2e0	-__aeabi_memset -pb_istream_from_buffer -evenhub_common_response_cmdx3 -audio_uart_device_role_get -quicklist_refresh_enabled -RequestDisplayStartUp +audio_uart
+real	78	0x0055B6D0	0x0055DF78	716	416	changed	FUN_0055b6d0	-stod_classify -stopfx -stoxflt -dscale -FUN_0055b6d0
+real	76	0x004CD154	0x004D0954	1584	1316	changed	FUN_004cd154	-g2_irq_save -0x4cba10 -FUN_004cba08 -fw_evt_loop_push_delayed
+real	71	0x004C4EA6	0x004C6FA8	422	708	changed-const	appSlaveResolvedAddrInd	+0x4c6af4 +AppDbGetKeyx2 +DmConnPeerAddrx2 +ble_pair_record_nextx2 +DmSecSlaveReq
+real	55	0x004649D0	0x00464F1C	1144	1320	changed	FUN_004649d0	-menu_scroll_anim_start -menu_update_item_styles -menu_item_styles_hook +menu_focus_change_anim_start
+real	53	0x0050BC5C	0x0050E50C	1760	1416	changed	QuicklistWidget_MainPage_init	-lv_image_set_srcx2 -lv_obj_set_widthx2 -lv_obj_set_heightx2 -lv_obj_set_xx2 -lv_obj_set_yx2 -lv_label_create -lv_label_set_long_mode -quicklist_lock_storage -l
+real	48	0x004813B8	0x00482684	596	264	changed	FUN_004813b8	-am_hal_cachectrl_dcache_invalidate -BdaCmp -__aeabi_memcpy -FUN_004813b8
+real	44	0x0047DCB4	0x0047F000	608	264	changed	FUN_0047dcb4	-vPortEnterCritical -osKernelGetTickCount -vPortExitCritical -fw_evt_loop_push_delayed -ring_wear_persist
+real	39	0x004DA202	0x004DC98E	936	1034	changed	APP_BleRingProcMsg	+DmConnRole
+real	38	0x004B3284	0x004B5248	1172	920	changed	APP_MasterOnDominantHandChangedEx	-central_is_ring_owner_side_004a2914 -UX_GetPeerRingStatusx2 -_ringLinkStateNamex2 +auth_mode_set
+real	38	0x00561604	0x00563F10	296	380	changed	navigation_ui_sync_navigation_info	
+real	31	0x004B3020	0x004B4FC0	612	384	changed	FUN_004b3020	-vPortEnterCritical -vPortExitCritical -central_schedule_master_connect_004a2618
+real	31	0x004CC4A0	0x004CFAF4	372	400	changed	FUN_004cc4a0	+0x4d0820
+real	28	0x004F4648	0x004F6E9C	1412	1492	changed	evenhub_ui_event_handler	+osKernelGetTickCount +FUN_0047c18c +0x47d598
+real	27	0x00482B8C	0x00483E90	120	176	changed	AppDbDeleteAllRecords	+0x4d0148
+real	27	0x004AE644	0x004AFBBC	1440	1146	changed	_bleMasterScanReport	-DmHostAddrType -__aeabi_memcpy -AppScanStop
+real	26	0x00463E04	0x0046422C	1064	1046	changed	Menu_common_data_handler	+lv_i18n_get_singular_idx2 +lv_i18n_get_singular_by_idxx2
+real	25	0x005736E0	0x0057619C	58	86	changed	FUN_005606f4	
+real	24	0x004CE2B0	0x004D1AA4	650	558	changed	FUN_004ce2b0	-WsfTimerStop -dmAdvInit
+real	24	0x0057371A	0x005761F2	88	134	changed	cy8c4046fni_read_version	
+real	23	0x0047F89C	0x00480A4C	830	1214	changed	FUN_0047f89c	
+real	23	0x00482098	0x00483368	204	256	changed	FUN_00482098	
+real	23	0x004CCE5E	0x004D0568	442	380	changed	FUN_004cce5e	-0x4cba1ex3
+real	23	0x004DA5AA	0x004DCD98	418	576	changed	APP_BleRingSendDataMsg	
+real	22	0x004C5320	0x004C7436	412	434	changed	FUN_004b5bc4	+cordio_identity_47aec0 +cordio_rec_byte6_or_ff_47aec8 +0x472126
+real	21	0x004D474C	0x004D6E84	884	900	changed	_anccAttrHandler	
+real	21	0x0055E3E8	0x00560CB0	336	400	changed	navigation_ui_update_map_texts	+lv_image_set_srcx3 +lv_obj_align_to
+real	20	0x005794DC	0x0057C410	1988	1172	changed	TouchUpdateFirmwareCheck	-__aeabi_memcpy4x2
+real	19	0x0046422C	0x0046464E	872	710	changed	FUN_0046422c	-lv_i18n_get_singular_idx2 -lv_i18n_get_singular_by_idxx2
+real	19	0x004AED10	0x004B07C4	1100	1268	changed	FUN_004aed10	
+real	18	0x00444270	0x00444276	728	722	changed	ReStartCommandDataHandler	-lv_i18n_get_singular_id -lv_i18n_get_singular_by_idx -menu_find_item_by_name +lv_i18n_get_singular_by_idx +menu_find_item_by_name
+real	18	0x00557034	0x005598A6	812	866	changed	FUN_00545844	
+real	17	0x004D459A	0x004D6CD2	434	434	changed	_ancsAnccAttrCback	
+real	15	0x0044454A	0x0044454A	918	958	changed	FUN_0044454a	+lv_i18n_get_singular_id
+real	14	0x00474688	0x0047599C	324	148	changed	FUN_00474688	-fw_evt_loop_push_delayed
+real	14	0x004B3780	0x004B5648	660	668	changed	APP_MasterCleanupRingUnpair	
+real	14	0x005045A4	0x00506E48	118	130	changed	widget_news_expand_anim_exec_cb	
+real	14	0x00565DE4	0x0056889C	2420	2424	changed	navigation_inject_event	
+real	14	0x00573772	0x00576278	98	290	changed	DRV_TouchSaveProximityBaseline	+FUN_005606f4
+real	13	0x0044495E	0x0044495E	1250	1250	changed	inputEventDataHandler	+0x445326 -display_page_send_event
+real	13	0x004CC1C0	0x004CF736	84	86	changed	FUN_004cc1c0	
+real	13	0x004D3020	0x004D5670	144	242	changed	evenOtaProcMsg	+am_hal_reset_control
+real	12	0x004CBACC	0x004CF03A	96	98	changed	FUN_004cbacc	
+real	12	0x005CD23A	0x005CFEBC	90	112	changed	conversate_ui_menu_focus_callback	
+real	11	0x004AE254	0x004AF778	452	296	changed	_bleMasterScanStop	-central_schedule_master_connect_004a2618 -0x4b22b8 -0x4b2318 -0x4b2618
+real	11	0x004C5534	0x004C7678	244	244	changed	appSecFindLtk	
+real	11	0x0055E54C	0x00560E40	452	376	changed	navigation_ui_create_calibrate_compass_page	-lv_obj_set_pos -generic_animation_start
+real	10	0x004B219C	0x004B3CFC	32	28	changed	master_conn_id_is_set_004a22c6	
+real	10	0x0055E710	0x00560FB8	332	428	changed	FUN_0055e710	+lv_obj_set_pos +generic_animation_start
+real	10	0x005CD294	0x005CFF2C	316	150	changed	conversate_ui_menu_event_callback	-list_anim_add
+real	9	0x00445020	0x00445354	32	24	changed	display_foreground_app_running	
+real	9	0x00486B3E	0x00487FB0	862	540	changed	FUN_00486b3e	
+real	8	0x0044425E	0x0044425E	18	24	changed	FUN_0044425e	
+real	8	0x004D42DC	0x004D6998	476	600	changed	_anccNtfValueUpdate	
+real	8	0x005C5730	0x005C8358	222	242	changed	conversate_request_display	+conversate_ui_state_get
+real	7	0x00444134	0x00444144	130	114	changed	find_ui_DataHandler_by_id	
+real	7	0x00473EA4	0x00474FAC	116	124	changed	APP_BleSlaveAdvStartEvent	+fw_evt_loop_push_delayed
+real	7	0x00482C04	0x00483F40	100	108	changed	AppDbFindByAddr	
+real	7	0x00482D80	0x004840B8	1236	934	changed	FUN_0047cb04	-FUN_0047ba70
+real	7	0x004B2DAE	0x004B4C76	354	346	changed	APP_MasterPublishRingLinkReady	
+real	7	0x0055DC40	0x005604EC	1960	1988	changed	navigation_ui_startup_page_create	
+real	7	0x005CFFC2	0x005D2CA8	104	114	changed	FUN_005bec90	+lv_obj_add_flag
+real	6	0x0047483C	0x00475AAC	132	140	changed	FUN_0047483c	
+real	6	0x0047F56A	0x00480822	188	202	changed	_evenEraseAllBondInfo	
+real	6	0x0055D338	0x0055FC56	414	296	changed	FUN_0055d338	-lv_obj_set_style_opa
+real	5	0x00483D68	0x00485098	896	680	changed	FUN_00483d68	
+real	5	0x004AD0A4	0x004AE59C	284	300	changed	_SetRingLinkState	+0x4ae574
+real	5	0x0050461A	0x00506ECA	140	174	changed-const	widget_news_expand_anim_ready_cb	
+real	5	0x005600FA	0x00562958	514	684	changed	navigation_container_B_fade_in_complete_cb	+lv_obj_has_flag
+real	5	0x00585270	0x00587F34	1212	1020	changed	smpLogByteArray	
+real	4	0x00444E40	0x00444E48	430	1252	changed	FUN_00444e40	
+real	4	0x004745F0	0x00475850	152	184	changed	APP_SlaveStartSecurityRequestEvent	
+real	4	0x004AEBE4	0x004B0170	300	300	changed	_masterConnectCancel	
+real	4	0x004B1714	0x004B3260	364	364	changed	APP_MasterHanderInit	
+real	4	0x004B3A14	0x004B58E4	320	332	changed	APP_MasterCancelRingConnectRetry	
+real	4	0x004BBAB8	0x004BD99C	912	886	changed	FUN_004bbab8	-0x4b9a04
+real	4	0x004CCB48	0x004D021C	52	56	changed	appBleStart	
+real	4	0x00565054	0x00567AF4	400	408	changed	navigation_ui_exit_page_handler	
+real	4	0x005651EA	0x00567C92	344	458	changed-const	navigation_location_list_select_page_motion_fifo_handler	
+real	4	0x005653AC	0x00567E5C	676	676	changed	navigation_rubber_band_anim_complete_cb	
+real	4	0x005927B4	0x00595448	1188	1044	changed	SVC_CodecCheckAndUpgrade	
+real	3	0x00473F18	0x00475080	106	128	changed	APP_BleSlaveAdvStopEvent	
+real	3	0x004AE154	0x004AF688	256	240	changed	FUN_004ae154	
+real	3	0x004C582C	0x004C7958	1576	1558	changed	AppSlaveProcDmMsg	-DmDevReset
+real	3	0x004D3192	0x004D5844	126	216	changed-const	APP_EvenOtaSendDataMsg	
+real	3	0x0050D654	0x0050FF0C	240	232	changed	quicklist_handle_full_update	
+real	3	0x0051839E	0x0051AC4E	226	216	changed	AppMasterSecProcDmMsg	-HciDrvRadioBoot -DmDevReset
+real	3	0x0055FEFC	0x00562804	326	340	changed	navigation_container_A_fade_out_complete_cb	
+real	3	0x00591448	0x0059404C	1276	1012	changed	download_bootimg_stage1	
+real	2	0x00464594	0x00464914	174	174	changed	calculate_scroll_position_for_item	
+real	2	0x00473DC0	0x00474E4E	228	222	changed	APP_SlaveHanderInit	
+real	2	0x0047FBDA	0x00480F0A	1132	1506	changed	PrintSmpDbRecord	
+real	2	0x004836C8	0x004849F8	1696	1618	changed	AppDbVerifyMramWrite	
+real	2	0x004C4C54	0x004C6B38	172	204	changed	appSecRspLtk	+0x4cef92
+real	2	0x004C68BE	0x004C89E2	618	626	changed	HciDrvHandler	+DmDevReset +HciDrvRadioShutdown
+real	2	0x004D2F4C	0x004D5590	88	100	changed-const	_evenOtaReset	
+real	2	0x004D312C	0x004D57DE	88	88	changed-const	APP_EvenOtaDisconnect	
+real	2	0x00518480	0x0051AD26	16	14	changed	FUN_00518480	
+real	1	0x0047F626	0x004808EC	350	352	changed	FUN_0047978a	
+real	1	0x004842C0	0x004855F0	414	700	changed-const	AppDbShowNvmStatus	
+real	1	0x004AE418	0x004AF9B6	556	518	changed	_masterScan	
+real	1	0x004B1E5C	0x004B39AC	348	354	changed	APP_MasterSetTargetAddrName	
+real	1	0x004B29DC	0x004B48D4	644	604	changed	APP_MasterSysStartTryConnectRing	
+real	1	0x004C4E04	0x004C6F00	162	168	changed-const	FUN_004b5828	
+real	1	0x004C6C94	0x004C8DC0	52	56	changed	hci_drv_error_recover	+HciDrvRadioShutdown
+real	1	0x00503CBC	0x00506560	786	808	changed-const	widget_news_create_item	
+real	1	0x005046C4	0x00506F78	410	420	changed-const	widget_news_collapse_anim_ready_cb	
+real	1	0x00504868	0x0050711C	834	872	changed-const	widget_news_start_expand	
+real	1	0x00504BD0	0x00507484	306	520	changed-const	widget_news_start_collapse	
+real	1	0x0050563C	0x00507EEC	182	204	changed-const	widget_news_detail_bounce_at_top	
+real	1	0x00505708	0x00507FB8	222	232	changed-const	widget_news_detail_bounce_at_bottom	
+real	1	0x005057F0	0x005080A0	80	136	changed-const	widget_news_scroll_ready_cb	
+real	1	0x00505878	0x00508128	674	688	changed-const	widget_news_detail_scroll_by	
+real	1	0x00505B28	0x005083D8	214	236	changed-const	widget_news_calculate_scroll_pos	
+real	1	0x00506010	0x005088C0	422	468	changed-const	NewsWidget_AutoReflash	
+real	1	0x005063A8	0x00508C58	154	164	changed-const	NewsWidget_UpdateTimeout_Handler	
+real	1	0x0050644C	0x00508CFC	138	160	changed-const	NewsWidget_NoSources_Handler	
+real	1	0x005064EC	0x00508D9C	134	164	changed-const	NewsWidget_LoadContent_Handler	
+real	1	0x00506590	0x00508E40	242	468	changed-const	NewsWidget_ClearContent_Handler	
+real	1	0x00506764	0x00509014	2862	3056	changed-const	news_widget_ext_event_handler	
+real	1	0x0050798E	0x0050A240	6	4	changed	FUN_0050798e	
+real	1	0x00540E4E	0x005436F2	34	38	changed	hciCmdTimeout	+HciDrvRadioShutdown
+real	1	0x005DB440	0x005DE130	622	622	changed	lv_calendar_constructor	
+const	0	0x00443E9A	0x00443E9A	460	460	changed-const	call_ui_event_callback_by_id	
+const	0	0x00444066	0x00444066	206	206	changed-const	register_all_foreground_ui_pages	
+const	0	0x004441B6	0x004441B6	114	114	changed-const	init_ui_modules	
+const	0	0x00445C98	0x00445FBC	228	228	changed	display_startup	
+const	0	0x00445E74	0x00446198	236	236	changed	display_close	
+const	0	0x00462B76	0x00462EF6	92	92	changed-const	menu_lock_data	
+const	0	0x00462BD2	0x00462F52	88	88	changed-const	menu_unlock_data	
+const	0	0x00463AA4	0x00463E24	192	192	changed	resume_menu_anim_time	
+const	0	0x00463BFC	0x00463F7C	212	212	changed	menu_response_info_cmd	
+const	0	0x0046484E	0x00464BCE	264	264	changed-const	focus_change_anim_ready_cb	
+const	0	0x00466E58	0x004671D8	372	372	changed	menu_key_event_send	
+const	0	0x00466FCC	0x0046734C	1022	1022	changed	Menu_ReflashEventHandler	
+const	0	0x004673CA	0x0046774A	1290	1290	changed	Menu_ui_event_handler	
+const	0	0x004748C0	0x00475B38	112	112	changed	APP_BleSlaveDisconnect	
+const	0	0x004749A0	0x00475C18	132	136	changed	APP_IsLocalSlaveAsCmdRole	
+const	0	0x00474A24	0x00475CA0	110	110	changed-const	APP_IsLeftSlaveRole	
+const	0	0x00474B1C	0x00475DA0	332	348	changed	FUN_0046fab0	
+const	0	0x0047A07C	0x0047B318	572	572	changed	Async_GraphicsDev_Deinit_Force	
+const	0	0x00480220	0x004814EC	408	408	changed	AppLoadResList	
+const	0	0x004803B8	0x00481684	732	732	changed	FUN_004803b8	
+const	0	0x00482164	0x00483468	536	540	changed	AppDbValidateRecord	
+const	0	0x0048237C	0x00483684	96	92	changed	FUN_0047be20	
+const	0	0x00482A00	0x00483D00	396	400	changed	AppDbHandleResolvedAddr	
+const	0	0x004840E8	0x00485418	128	128	changed	AppDbUpdateRecordTimestamp	
+const	0	0x004AD080	0x004AE3B4	36	36	changed	FUN_004ad080	
+const	0	0x004B12AA	0x004B2DEE	114	118	changed	APP_MasterBeginRingConnectFailureNotifyAfterRetry	
+const	0	0x004B15A4	0x004B30E4	320	320	changed	_masterConnectEventRetry	
+const	0	0x004B23B8	0x004B3E88	104	100	changed	APP_MasterResetRetryConnectCnt	
+const	0	0x004C5674	0x004C77B8	200	196	changed	FUN_004b5eb0	
+const	0	0x004C7926	0x004C9A56	204	204	changed-const	FUN_004c7926	
+const	0	0x004D2FA4	0x004D55F4	124	124	changed-const	_evenOtaProcCccState	
+const	0	0x004D44B8	0x004D6BF0	158	158	changed-const	_ancsValueUpdate	
+const	0	0x004D4DD0	0x004D7510	132	136	changed	_anccResetStateMachine	
+const	0	0x005055B8	0x00507E68	120	132	changed-const	widget_news_detail_bounce_ready_cb	
+const	0	0x005172B0	0x00519B60	298	298	changed	FUN_005172b0	
+const	0	0x005173DA	0x00519C8A	1094	1094	changed	process_gesture_data	
+const	0	0x00518490	0x0051AD34	468	468	changed	appConnOpen	
+const	0	0x00518664	0x0051AF08	380	380	changed-const	AppMasterSecurityReq	
+const	0	0x0055F704	0x0056200C	184	184	changed	navigation_ui_create_break_exit_page	
+const	0	0x0055F898	0x005621A0	360	360	changed	navigation_ui_startup_failed_exit_page	
+const	0	0x0055FA00	0x00562308	240	240	changed	navigation_ui_completed_exit_page	
+const	0	0x005619F8	0x00564318	532	532	changed	store_max_map_data	
+const	0	0x00565AE8	0x0056859C	488	488	changed	navigation_scroll_anim_complete_cb	
+const	0	0x00566A4C	0x00569508	376	376	changed	navigation_mode_select_page_anim_handler	
+const	0	0x00566DDC	0x00569898	500	500	changed	trigger_mode_rubber_band_effect	
+const	0	0x00566FD0	0x00569A8C	680	680	changed	mode_inject_event	
+const	0	0x005733F8	0x00575EB4	304	304	changed-const	_cy8c4046fniWriteGestureCfg	
+const	0	0x00573528	0x00575FE4	154	154	changed-const	_cy8c4046fniReadGestureCfg	
+const	0	0x00573642	0x005760FE	32	32	changed-const	cy8c4046fni_reset	
+const	0	0x005C5824	0x005C8460	158	158	changed-const	conversate_heartbeat_check	
+const	0	0x005C58C2	0x005C84FE	712	712	changed-const	Conversate_common_data_handler	
+const	0	0x005C5B8A	0x005C87C6	546	546	changed-const	Conversate_ui_event_handler	
+const	0	0x005C5DAC	0x005C89E8	600	600	changed	conversate_data_recv_handler	
+log	0	0x00445074	0x00445390	540	544	changed	getRunningAppID	
+log	0	0x00445290	0x004455B0	2568	2572	changed	ui_display_thread_handler	
+log	0	0x00445D7C	0x004460A0	248	248	changed	display_refresh	
+log	0	0x00445F60	0x00446284	236	236	changed	display_close_all	
+log	0	0x004461C8	0x004464EC	468	468	changed	ui_display_thread_startup	
+log	0	0x0046020C	0x0046058C	400	400	changed	_UserDataCmd_Listener	
+log	0	0x00463CD0	0x00464050	308	308	changed	MenuConfigureValueSaveToFlash	
+log	0	0x0046464E	0x004649CC	394	396	changed	scroll_anim_complete_cb	
+log	0	0x00465EB0	0x00466230	860	860	changed	menu_inject_event_absolute	
+log	0	0x0046620C	0x0046658C	440	440	changed	menu_find_item_by_name	
+log	0	0x004663C4	0x00466744	848	848	changed	menu_jump_to_item_instant	
+log	0	0x004719FA	0x00472296	322	322	changed-const	_bleAdvInit	
+log	0	0x00471B3C	0x004723D8	98	98	changed-const	_blePsnIntoADV	
+log	0	0x00471C78	0x00472514	322	330	changed-const	_bleAdvNameSet	
+log	0	0x00471DBA	0x0047265E	96	100	changed-const	appSlaveConnOpen	
+log	0	0x00471E1A	0x004726C2	162	162	changed-const	_bleSlaveRequestMtuExchange	
+log	0	0x00471EBC	0x00472764	162	162	changed-const	_bleSlaveSecReq	
+log	0	0x00473D30	0x00474DCC	144	124	changed	APP_BleNameGet	
+log	0	0x004747CC	0x00475A30	112	124	changed	APP_BleSlaveWaitSecurityRequestEvt	
+log	0	0x00474930	0x00475BA8	112	112	changed	APP_BleSlaveAsCmdRole	
+log	0	0x00474A9A	0x00475D16	82	86	changed	APP_BleSlaveSetKeepConnectFlag	
+log	0	0x00480694	0x00481960	1644	1644	changed	_CopyRecListFromNvmToRam	
+log	0	0x00480EB8	0x00482184	356	356	changed	_updateOneRecordToNVM	
+log	0	0x0048101C	0x004822E8	924	924	changed	FUN_0047ab68	
+log	0	0x0048160C	0x004828D8	2492	2496	changed	_AppDbUpdateNVM	
+log	0	0x00481FC8	0x00483298	208	208	changed	FUN_0047ba70	
+log	0	0x00482750	0x00483A58	688	680	changed	AppDbResolveAndConnectByAddr	
+log	0	0x00483358	0x00484698	196	192	changed	AppDbReloadResolvingList	
+log	0	0x0048341C	0x00484758	684	672	changed	AppDbClearRecordByMacAddr	
+log	0	0x00484168	0x00485498	344	344	changed	AppDbResetAllTimestamps	
+log	0	0x0048457C	0x004858AC	844	844	changed	AppDbHandlePairingFailure	
+log	0	0x004848C8	0x00485BF8	474	474	changed-const	AppDbClearRecordByConnId	
+log	0	0x004AB3F0	0x004AC724	1796	1796	changed	Dashboard_common_data_handler	
+log	0	0x004AF15C	0x004B0CB8	608	636	changed	_masterConnect	
+log	0	0x004AF444	0x004B0FC8	432	416	changed	_bleMasterGetCB	
+log	0	0x004B131C	0x004B2E64	156	160	changed	APP_MasterClearRingConnectFailureNotifyAfterRetry	
+log	0	0x004B13B8	0x004B2F04	428	416	changed-const	_masterMaybeNotifyRingConnectFailure	
+log	0	0x004B1880	0x004B33CC	1020	1020	changed	APP_MasterConnectEvent	
+log	0	0x004B1C7C	0x004B37C8	176	176	changed	FUN_004b1c7c	
+log	0	0x004B1D2C	0x004B3878	128	132	changed	APP_MasterUnpairDevEvent	
+log	0	0x004B1DAC	0x004B38FC	176	176	changed	APP_MasterUnpairConnIdEvent	
+log	0	0x004B2018	0x004B3B70	140	140	changed	APP_MasterScanEvent	
+log	0	0x004B20A4	0x004B3BFC	132	128	changed	FUN_004a3d80	
+log	0	0x004B2128	0x004B3C7C	116	128	changed-const	APP_MasterSetPhyEvent	
+log	0	0x004B2C60	0x004B4B30	140	136	changed	central_schedule_master_connect_004a2618	
+log	0	0x004B2CEC	0x004B4BB8	140	136	changed	APP_MasterResetSceneConnectPending	
+log	0	0x004B2F10	0x004B4DD0	104	92	changed	FUN_004b2f10	
+log	0	0x004B3B54	0x004B5A30	424	432	changed	APP_MasterRingMacIsSet	
+log	0	0x004B3CFC	0x004B5BE0	1080	1080	changed	APP_MasterTryReconnectRingByScene	
+log	0	0x004B81D2	0x004BA0B6	1582	1582	changed	HUB_IMUFuncOpenHandler	
+log	0	0x004C6454	0x004C8578	454	454	changed-const	FUN_004c6454	
+log	0	0x004C661A	0x004C873E	98	98	changed-const	SVC_BleEm9305ForceDfu	
+log	0	0x004D30B0	0x004D5762	100	100	changed-const	APP_EvenOtaWriteCback	
+log	0	0x004D4AC0	0x004D7208	784	776	changed	FUN_004c3844	
+log	0	0x004D4F60	0x004D76A4	132	132	changed	APP_BleAnccSvcDiscover	
+log	0	0x004DB7BC	0x004DE048	1384	1384	changed	INPM_EventRecvHandler	
+log	0	0x004DF89C	0x004E2118	32	48	changed	thread_manager_sysstart_sync	
+log	0	0x00504DDC	0x0050768C	1872	1880	changed-const	widget_news_detail_load_content	
+log	0	0x00505C14	0x005084C4	476	476	changed-const	widget_news_scroll_to_item	
+log	0	0x00505EE0	0x00508790	284	304	changed-const	Start_NewsUpdating_Animation	
+log	0	0x00507354	0x00509C04	1552	1540	changed	NewsWidgetInputEventHandler	
+log	0	0x005079BA	0x0050A25E	2138	2150	changed	News_Widget_ext_init	
+log	0	0x0055D4D6	0x0055FD7E	136	136	changed-const	StartIMUCompassFunc	
+log	0	0x0055D55E	0x0055FE06	106	106	changed-const	StopIMUCompassFunc	
+log	0	0x0055D5E8	0x0055FE90	370	370	changed-const	navigation_create_max_map	
+log	0	0x0055D794	0x005600FA	952	762	changed	navigation_set_max_map_data	
+log	0	0x0055DB4C	0x005603F4	244	248	changed	FUN_0055db4c	
+log	0	0x0055F7BC	0x005620C4	196	220	changed	navigation_ui_create_none_location_list_page	
+log	0	0x0055FB06	0x0056240E	758	758	changed	navigation_show_container_B_with_animation	
+log	0	0x0055FDFC	0x00562704	256	256	changed	navigation_hide_container_B_with_animation	
+log	0	0x005602FC	0x00562C04	452	452	changed	navigation_container_A_fade_in_complete_cb	
+log	0	0x005604C0	0x00562DC8	182	182	changed-const	navigation_container_B_fade_out_complete_cb	
+log	0	0x005605FC	0x00562F04	1492	1492	changed	navigation_ui_create_location_list_page	
+log	0	0x00560BD0	0x005634D8	1036	1036	changed	navigation_ui_create_mode_list_page	
+log	0	0x00560FDC	0x005638E4	1576	1580	changed	NavigationInputEventHandler	
+log	0	0x00561764	0x0056408C	660	652	changed	store_mini_map_data	
+log	0	0x00565658	0x00568108	786	786	changed-const	trigger_navigation_rubber_band_effect	
+log	0	0x00566BC4	0x00569680	536	536	changed	mode_rubber_band_anim_complete_cb	
+log	0	0x00567278	0x00569D34	528	528	changed	navigation_create_rotated_img	
+log	0	0x00567488	0x00569F44	1976	1976	changed	navigation_update_rotated_img	
+log	0	0x005735DC	0x00576098	102	102	changed-const	DRV_TouchSwitch2Dfu	
+log	0	0x005737D4	0x0057639A	190	202	changed	DRV_TouchReadProximityBaseline	
+log	0	0x00573892	0x00576464	242	254	changed	DRV_TouchWriteGestureCfg	
+log	0	0x00573984	0x00576562	332	370	changed	DRV_TouchReadGestureCfg	
+log	0	0x0058AF54	0x0058DB58	168	168	changed	FUN_00577b7c	
+reloc	0	0x0046ED90	0x0046F374	284	284	changed	FUN_0046ed90	
+reloc	0	0x0046FD4C	0x00470330	128	128	changed	SVC_Settings_SaveSettingConfigToKV	
+reloc	0	0x0046FE70	0x00470454	208	208	changed	SVC_Settings_AutoBrightnessOpen	
+reloc	0	0x0046FF40	0x00470524	108	108	changed	SVC_Settings_AutoBrightnessClose	
+reloc	0	0x00470032	0x00470616	110	110	changed	settings_set_brightness_level	
+reloc	0	0x00470270	0x00470854	296	296	changed	SVC_Settings_BrightnessLevelToLumAndCurrent	
+reloc	0	0x004772B6	0x0047854A	1250	1250	changed	ModuleConfigureService_common_data_handler	
+reloc	0	0x00479E54	0x0047B0E8	552	516	changed	Async_GraphicsDev_Init_Force	
+reloc	0	0x0047F45C	0x00480714	184	184	changed	FUN_0047f45c	
+reloc	0	0x00482C68	0x00483FAC	180	168	changed	AppDbFindByLtkReq	
+reloc	0	0x0049C7D2	0x0049DB06	106	106	changed	FUN_00490046	
+reloc	0	0x004A03A0	0x004A16D4	508	508	changed	FUN_004a03a0	
+reloc	0	0x004A2388	0x004A36BC	372	372	changed	common_text_event_callback	
+reloc	0	0x004AA18C	0x004AB4C0	700	700	changed	resume_widget_colors_recursive	
+reloc	0	0x004AB142	0x004AC476	686	686	changed	FUN_004ab142	
+reloc	0	0x004ABB32	0x004ACE66	534	534	changed	BleConnectStatusNotifyCallback	
+reloc	0	0x004ABD48	0x004AD07C	1332	1332	changed	Dashboard_ui_event_handler	
+reloc	0	0x004AC4B8	0x004AD7EC	796	796	changed	WearDetect_DataHandler	
+reloc	0	0x004B4F5E	0x004B6E42	630	630	changed	FUN_004b4f5e	
+reloc	0	0x004B5248	0x004B7124	12	20	changed	FUN_004b5248	
+reloc	0	0x004B6484	0x004B8368	288	288	changed	semantic_postprocess_samples	
+reloc	0	0x004B7380	0x004B9264	300	300	changed	DRV_IMUStopRawDataCollection	
+reloc	0	0x004BB638	0x004BD51C	168	168	changed	ui_onboarding_main_sub_004A9E48	
+reloc	0	0x004BCD30	0x004BEC14	308	308	changed	FUN_004bcd30	
+reloc	0	0x004BDB40	0x004BFA24	548	548	changed	BoxDetect_ReceiveCaseInfoFromPeer	
+reloc	0	0x004BDDEC	0x004BFCD0	700	700	changed	BoxDetect_common_data_handler	
+reloc	0	0x004BFCB4	0x004C1B98	200	200	changed	DRV_ALSManualSetBrightness	
+reloc	0	0x004C573C	0x004C787C	240	220	changed	AppSlaveInit	
+reloc	0	0x004C6302	0x004C8422	98	102	changed	FUN_004c6302	
+reloc	0	0x004D1B88	0x004D41CC	364	364	changed	PB_RxDisconnectInfo	
+reloc	0	0x004D1CF4	0x004D4338	484	484	changed	PB_TxEncodeDisconnectInfo	
+reloc	0	0x004E064E	0x004E2EDA	242	242	changed	thread_ble_wsf_tx_complete_notify	
+reloc	0	0x004E59E0	0x004E8274	56	56	changed	image_cache_free_cb	
+reloc	0	0x004E5AE8	0x004E837C	32	32	changed	image_header_cache_free_cb	
+reloc	0	0x004F1F54	0x004F47E8	848	848	changed	common_text_try_extend_animation	
+reloc	0	0x004FB724	0x004FDFC8	1220	1220	changed	tileview_ext_event_handler	
+reloc	0	0x004FC570	0x004FEE14	284	284	changed	FUN_004fc570	
+reloc	0	0x00502D9C	0x00505640	576	576	changed	Calendar_expire_check	
+reloc	0	0x0050B688	0x0050DF38	388	388	changed	quicklist_process_completed_items_on_exit	
+reloc	0	0x0050DE58	0x00510708	348	348	changed	quicklist_handle_border_shrunk_update	
+reloc	0	0x00516524	0x00518DD4	1352	1352	changed	dashboard_ext_apply_layout_pb_to_runtime	
+reloc	0	0x005203AE	0x00522C52	298	298	changed	onboarding_news_ext_event_handler	
+reloc	0	0x00520828	0x005230CC	180	180	changed	onboarding_news_page_fifo_pop	
+reloc	0	0x00525D9C	0x00528640	656	656	changed	SVC_NvdbInit	
+reloc	0	0x005283EC	0x0052AC90	164	164	changed	disable_lsdw2_voltage	
+reloc	0	0x00529574	0x0052BE18	412	412	changed	INP_ThreadExit	
+reloc	0	0x00554102	0x005569AA	434	434	changed	AUD_ThreadExit	
+reloc	0	0x0056692C	0x005693EC	288	284	changed	navigation_update_mode_item_styles	
+reloc	0	0x00572E2C	0x005758E8	400	400	changed	PB_RxHealthMultHighlight	
+reloc	0	0x0057FB86	0x0058278A	62	62	changed	ft_lv_fs_stream_close	
+reloc	0	0x0058759C	0x0058A1A0	900	900	changed	smpSmExecute	
+reloc	0	0x00588D14	0x0058B918	528	528	changed	get_version	
+reloc	0	0x005902A0	0x00592EA4	312	312	changed	touch_set_base_line	
+reloc	0	0x00590D6E	0x00593972	582	582	changed	get_firmware_package_version	
+reloc	0	0x00591314	0x00593F18	308	308	changed	parse_bootimg_header	
+reloc	0	0x00594E4C	0x00597A50	88	88	changed	FUN_00581a74	
+reloc	0	0x005950A8	0x00597CAC	400	400	changed	GX8002_SwitchBFMode	
+reloc	0	0x00595238	0x00597E3C	444	444	changed	GX8002_SwitchWakeupMode	
+reloc	0	0x005958E4	0x005984E8	436	436	changed	GX8002_I2SOutputCtrl	
+reloc	0	0x00595A98	0x0059869C	600	600	changed	GX8002_MicDelay1Bit	
+reloc	0	0x00595DB8	0x005989BC	228	228	changed	SVC_SwitchWakeupMode	
+reloc	0	0x00595F8C	0x00598B90	220	220	changed	SVC_CodecDMICOpen	
+reloc	0	0x00596144	0x00598D48	204	204	changed	SVC_CodecMicDelay1Bit	
+reloc	0	0x005A7E20	0x005AAA48	108	108	changed	index_change	
+reloc	0	0x005C943C	0x005CC078	872	872	changed	conversate_ui_action_display_main_page	
+reloc	0	0x005CC242	0x005CEE7E	510	510	changed	conversate_action_tag_data	
+reloc	0	0x005D76E8	0x005DA3D8	164	164	changed	lv_arc_constructor	
+reloc	0	0x005DA958	0x005DD648	264	264	changed	cache_iter_create_cb	
+reloc	0	0x005DC5D8	0x005DF2C8	176	176	changed	FUN_005cb348	
+reloc	0	0x005DD23C	0x005DFF2C	248	248	changed	lv_chart_event	
+reloc	0	0x005F716C	0x005F9E5C	132	132	changed	tt_face_load_hhea	
+reloc	0	0x005FE884	0x00601574	232	232	changed	FUN_005fe884	
