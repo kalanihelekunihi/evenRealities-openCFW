@@ -1,5 +1,6 @@
 /* Native pairing reason formatter 0x4b8390 and status-five cleanup 0x4b46ce. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 extern void audio_ble_privacy_reset_local(void); /* 0x47acf8 */
 extern void DmPrivClearResList(void);
 extern uint8_t audio_ble_subsystem_link_state_200719c8[]; /* live RAM */
@@ -8,8 +9,15 @@ void audio_ble_pair_failure_reset(void) {
     audio_ble_privacy_reset_local();
     DmPrivClearResList();
     audio_ble_subsystem_link_state_200719c8[0x74u]=0u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4c6302: also clears the u16 at +0x76 and the byte at +0x79 */
+    for(uint32_t i=0u;i<2u;i++)audio_ble_subsystem_link_state_200719c8[0x76u+i]=0u;
+#endif
     for(uint32_t i=0u;i<4u;i++)audio_ble_subsystem_link_state_200719c8[0x70u+i]=0u;
     audio_ble_subsystem_link_state_200719c8[0x6cu]=0u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    audio_ble_subsystem_link_state_200719c8[0x79u]=0u;
+#endif
 }
 /* Stock 0x4B8390 (BLE pairing failure reason string) */
 const char *audio_ble_pair_failure_reason(uint8_t code) {

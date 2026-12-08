@@ -3674,6 +3674,15 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Already ported, rows only: 0x4b2dae APP_MasterPublishRingLinkReady, 0x4b2f10 APP_MasterPublishRingLinkReadyEvt, 0x4b3718 forget-ring, 0x5990a4 log CLI registrar (BTDBG dropped), 0x485f4c onboarding route lookup (the 922 onboarding decoder 0x48609e is still not wired).
 - Bar ji: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jh.
 
+### 2026-12-08 11:49 CST: bar jk (nav motion fifo lines; AppSlaveClearAllBondingInfo; teleprompt heartbeat lines; span reviews)
+
+- navigation_location_list_select_page_motion_fifo_handler 922 0x5651ea..0x565370: same body as 8.4 0x552086, the four drain lines +482 (0xd71/0xd76/0xd8b/0xd8e). Span 0x565342 is its tail and pool.
+- AppSlaveClearAllBondingInfo 922 0x4c6302 (8.4 0x4b6b38): also zeroes appSlaveCb +0x76 (u16, after +0x74) and +0x79 (last). Gated in display_ble_pair_failure_reason.c.
+- teleprompt_action_heartbeat 922 0x5a659c..0x5a66b8 (row 0x5a65f6 is mid-function): same body, lines +24 (430/436/440). Nested SINCE in teleprompt_fsm_actions.c.
+- Reviewed rows, all checked by ndiff/disassembly: 0x565342, 0x4c6302, 0x5a659c; already ported: 0x4cbacc, 0x4cc1c0 (ble diag), 0x44385c, 0x443c2e (clog port), 0x4bcb44, 0x4b9d44, 0x4ba08e, 0x4badfc, 0x4bb8e8 (onboarding menu), 0x4ebfb4 (imu ctr reply head), 0x546a92 (l2c cid head), 0x5cbb8c; address fixes 0x47eddc (RPC_SyncRingStatusWithPeer) and 0x5ba70e (atBrightnessReadHandler); data 0x4e038e; tail 0x59f10c.
+- Found, next stage: profileAnccConnCloseAdapter 922 0x4d3e28 now also cancels the delayed _anccGetNextNotificationHandler and zeroes the action list (state+28, 768 B) and the ANCS cache (0x2fc) before the state-machine reset.
+- Bar jk: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to ji.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

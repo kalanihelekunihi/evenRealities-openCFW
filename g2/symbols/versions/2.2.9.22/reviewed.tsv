@@ -284,3 +284,23 @@ new_address	name	verdict
 0x004B3718	ble_master_unpair_forget_ring_4b3718	already ported (app_ble_central_proc_msg.c), called from APP_MasterCleanupRingUnpair and EVEN_MASTER_UNPAIR_DEV_EVT
 0x005990A4	cli_register_log_commands	already ported (prvCommand_registrars.c): 922 drops AT^BTDBG, registers 3 commands
 0x00485F4C	onboarding_route_by_touch_485f4c	already ported (onboarding_data_manager.c, route table ROM 0x7a2ce0); its caller 0x48609e is the not-yet-wired 922 onboarding decoder
+0x00565342	navigation_location_list_select_page_motion_fifo_handler tail+pool	ported: 922 0x5651ea..0x565370 = 8.4 0x552086 body, lines +482 (0xd71/0xd76/0xd8b/0xd8e); then pool
+0x004C6302	AppSlaveClearAllBondingInfo	ported (display_ble_pair_failure_reason.c): 922 also clears appSlaveCb +0x76 (u16) and +0x79
+0x005A659C	teleprompt_action_heartbeat	ported: real start 0x5a659c..0x5a66b8 (row 0x5a65f6 is mid-function) = 8.4 0x593404 body, lines +24 (430/436/440)
+0x004CBACC	ble_diag_emit_link	already ported (ble_diag_stats.c): counters read under IRQ lock; 0x4cbb2c is ble_diag_link_state
+0x0047EDDC	RPC_SyncRingStatusWithPeer	address fix: real 922 body 0x47eddc..0x47ee36 (tsv row 0x485778 is thread_ble_msgrx _thread_exit); only line 549, already ported in service_prepare6.c
+0x00443C2E	compress_log_export_active	getter of the export flag + compress_log_port pool; unchanged
+0x0044385C	compress_log_manager_save	already ported (compress_log_port.c 922 file-port rewrite)
+0x0059F10C	navigation_send_type_8_shared	tail
+tail of 0x59f09c..0x59f160, ndiff identical to 8.4 0x58c43e	0x004CC1C0	ble_diag_connect_start
+already ported (ble_diag_stats.c): pending attempt closed as stage 7 first	0x004BCB44	onboarding_menu_init_4bcb44
+already ported (ui_onboarding_main_menu.c)	0x004B9D44	onboarding_app_current_clear_4b9d44
+already ported (ui_onboarding_main_menu.c)	0x004BA08E	onboarding_feature_menu_closed_4ba08e
+already ported (ui_onboarding_main_menu.c)	0x004BADFC	onboarding fade helper 0x4badfc
+already ported (ui_onboarding_main_menu.c)	0x004BB8E8	onboarding finished 0x4bb8e8
+already ported (ui_onboarding_main_menu.c)	0x004EBFB4	evenhub_response_imu_ctr_cmd
+real start 0x4ebfb4 (row 0x4ebffc is mid-function); already ported: line 520 and the tx begin/end lock	0x004E038E	uled pool
+data: literal pool after uled functions	0x005BA70E	atBrightnessReadHandler
+address fix: 922 0x5ba70e (row 0x5ba6fc is the new atAlsScaleReadHandler, already ported in eat_core_sensor.c); unchanged	0x00546A92	l2cDefaultDataCidCback
+real start 0x546a92 (row 0x546abc is mid-function); already ported: L1 compact arm (l2c_default_callbacks.c)	0x005CBB8C	conversate bounded copy 0x5cbb8c
+already ported (conversate_action_app_open_5b4a90.c / prep_note_list)		

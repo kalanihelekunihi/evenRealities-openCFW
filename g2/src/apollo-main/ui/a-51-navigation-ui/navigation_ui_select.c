@@ -398,9 +398,10 @@ static void location_page_drain_fifo(const char *fn, uint32_t line_rx, uint32_t 
     }
 }
 
+/* 2.2.9.22 0x5651ea..0x565370: same body as 8.4 0x552086, lines +482 (0xd71/0xd76/0xd8b/0xd8e); then pool */
 void navigation_location_list_select_page_motion_fifo_handler_54c3f2(void)
 {
-    location_page_drain_fifo(fn_motion_fifo, 0xb8fu, 0xb94u, 0xba9u, 0xbacu);
+    location_page_drain_fifo(fn_motion_fifo, G2_FW_SINCE(2, 2, 9, 22, 0xd71u, 0xb8fu), G2_FW_SINCE(2, 2, 9, 22, 0xd76u, 0xb94u), G2_FW_SINCE(2, 2, 9, 22, 0xd8bu, 0xba9u), G2_FW_SINCE(2, 2, 9, 22, 0xd8eu, 0xbacu));
 }
 
 void navigation_rubber_band_anim_complete_cb_54c5b0(void *anim)

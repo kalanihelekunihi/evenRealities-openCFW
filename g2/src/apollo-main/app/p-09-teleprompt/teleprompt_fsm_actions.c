@@ -232,12 +232,13 @@ int32_t teleprompt_action_scroll_sync_58d228(g2_teleprompt_fsm_ctrl_t *ctrl, con
 }
 
 /* Heartbeats are only logged; UI states 0 and 3 reject them with -1. */
+/* 2.2.9.22 0x5a659c..0x5a66b8 (functions.tsv row 0x5a65f6 is mid-function): same body as 8.4 0x593404, lines +24 (430/436/440) */
 int32_t teleprompt_action_heartbeat_58d2f4(g2_teleprompt_fsm_ctrl_t *ctrl, const g2_teleprompt_heartbeat_t *hb)
 {
     (void)ctrl;
     if (hb == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 7, 14, 0x196u, 0x186u), hb_null);
+            audio_log_extended(1u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 0x1aeu, G2_FW_SINCE(2, 2, 7, 14, 0x196u, 0x186u)), hb_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, hb_null_short, hb_null_short);
         return -1;
@@ -245,7 +246,7 @@ int32_t teleprompt_action_heartbeat_58d2f4(g2_teleprompt_fsm_ctrl_t *ctrl, const
     uint8_t state = teleprompt_ui_state_get_5540b2();
     if (state == 0u || state == 3u) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 7, 14, 0x19cu, 0x18cu), hb_bad_state,
+            audio_log_extended(2u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 0x1b4u, G2_FW_SINCE(2, 2, 7, 14, 0x19cu, 0x18cu)), hb_bad_state,
                                state, teleprompt_ui_state_name_5540bc(state));
         if (log_compressed_on())
             (void)compress_log_output(0x08800000u, hb_bad_state_short, hb_bad_state_short,
@@ -253,7 +254,7 @@ int32_t teleprompt_action_heartbeat_58d2f4(g2_teleprompt_fsm_ctrl_t *ctrl, const
         return -1;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 7, 14, 416u, 400u), hb_fmt,
+        audio_log_extended(3u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 440u, G2_FW_SINCE(2, 2, 7, 14, 416u, 400u)), hb_fmt,
                            hb->app_page_id, hb->app_line_id, hb->os_page_id, hb->os_line_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0d000000u, hb_fmt_short, hb_fmt_short,
