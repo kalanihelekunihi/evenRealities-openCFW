@@ -146,6 +146,7 @@ static const char darken_tile_msg_short[] = "[dashboard]Darkened tile_indicator[
 static const char resume_tiles_fn[] = "resume_tile_indicators"; /* ROM 0x775fec */
 static const char resume_tile_msg[] = "Resumed tile_indicator[%d]"; /* ROM 0x76a8dc */
 static const char resume_tile_msg_short[] = "[dashboard]Resumed tile_indicator[%d]"; /* ROM 0x748b74 */
+/* 2.2.9.22 darken_widget_colors_recursive 0x4A9F64: lines 430/434/439 only. */
 static const char darken_fn[] = "darken_widget_colors_recursive"; /* ROM 0x75eed0 */
 static const char indexed_dark[] = "Applied recolor to indexed image (cf=%d)"; /* ROM 0x73d4d8 */
 static const char indexed_dark_short[] = "[dashboard]Applied recolor to indexed image (cf=%d)"; /* ROM 0x728274 */
@@ -392,13 +393,13 @@ void darken_widget_colors_recursive_49c93e(void *obj)
                 if (image_cf(&header) >= LV_CF_I1 && image_cf(&header) <= LV_CF_I8) {
                     lv_obj_set_style_image_recolor_4413de(obj, audio_uart_page_441068(0x33u, 0x33u, 0x33u), 0u);
                     lv_obj_set_style_image_recolor_opa_4413fe(obj, 0xffu, 0u);
-                    log1(4u, darken_fn, 397u, indexed_dark, indexed_dark_short, image_cf(&header));
+                    log1(4u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 430u, 397u), indexed_dark, indexed_dark_short, image_cf(&header));
                 } else if (image_cf(&header) == LV_CF_L8) {
                     audio_uart_page_4413ce(obj, 0x40u, 0u);
-                    log1(4u, darken_fn, 401u, l8_dark, l8_dark_short, image_cf(&header));
+                    log1(4u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 434u, 401u), l8_dark, l8_dark_short, image_cf(&header));
                 }
             } else {
-                log0(2u, darken_fn, 406u, no_info, no_info_short);
+                log0(2u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 439u, 406u), no_info, no_info_short);
             }
         }
     }

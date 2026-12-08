@@ -303,7 +303,8 @@ int32_t evenhub_send_container_event_4da16a(uint8_t type, uint32_t id, const cha
 /* evenhub_common_device_private_event_cmd: cmd 0xb, which 0x10 (container id,
  * name, event code, data). Sent over the display sync only in service mode 1;
  * event 0x4c goes through the async reflash request with a 300 ms delay.
- * -3 on encode failure, else 0. */
+ * -3 on encode failure, else 0.
+ * 2.2.9.22 evenhub_common_device_private_event_cmd 0x4EBD08: delay 100 ms, line 437, sizes/unlock gated. */
 int32_t evenhub_send_input_event_4da382(uint32_t id, const char *name, int32_t event_code, uint32_t data)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -324,7 +325,8 @@ int32_t evenhub_send_input_event_4da382(uint32_t id, const char *name, int32_t e
     if (audio_uart_service_mode() == 1u) {
         if (event_code == (int32_t)EVENHUB_LONG_PRESS_EVENT)
             (void)async_request_display_reflash_45aaca(EVENHUB_APP_ID, g2_evenhub_tx_buffer_203362c4,
-                                                       (uint16_t)stream.bytes_written, 300u);
+                                                       (uint16_t)stream.bytes_written,
+                                                       G2_FW_SINCE(2, 2, 9, 22, 100u, 300u));
         else
             (void)audio_uart_master_display_refresh(EVENHUB_APP_ID, g2_evenhub_tx_buffer_203362c4,
                                                     (uint16_t)stream.bytes_written, 0u);

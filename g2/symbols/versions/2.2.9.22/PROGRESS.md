@@ -3896,11 +3896,20 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - appSlaveDleFlush 0x4C4E04 (live mismatch, now fixed): stock 922 logs "[DLE] req(deferred) connId=%d maxTx=%d maxTime=%d" (line 637, mask 0x0cc00000, args connId/251/2120) in place of "appSlaveDleFlush: connId=%d send deferred DLE" (0x253, 0x0c400000). Ported in app_slave_product.c, 922 only. The old strings are kept for old builds only.
 - appSlaveProcMsg 0x4C5674 (live mismatch, now fixed): busy-retry line 0x537 -> 1458.
 - AppDbReloadResolvingList 0x483358 (live mismatch, now fixed): lines 2167/2175 -> 2559/2567.
-- AppHandler 0x4CFF44: its only 922 change (the level-1 compact "App got evt %d") is already in our generated Cordio app_main.c. The PROGRESS note at 14:5x saying it "has no C" was wrong. **Old-version item for Kalani:** our trace line is 213 (vendor line plus generator shift), but stock is 219 in every version (log only). Fixing it needs a #line or generator change that would also move later lines, so I left it.
+- AppHandler 0x4CFF44: its only 922 change (the level-1 compact "App got evt %d") is already in our generated Cordio app_main.c. The cd1 note (14:48 entry) saying it "has no C" was wrong. **Old-version item for Kalani:** our trace line is 213 (vendor line plus generator shift), but stock is 219 in every version (log only). Fixing it needs a #line or generator change that would also move later lines, so I left it.
 - Evenhub noC rows (SendDeviceEvent, common_response, SendSystemEvent, image_raw_data_response, audio_ctrl_reply, audio_ctrl_ack): checked against stock with ndiff. Only sizes, lines and the unlock move, all already gated. Recorded as reviewed rows.
 - Found while checking evenhub_common_device_private_event_cmd 0x4EBD08 (live mismatch, not yet fixed): the long-press (event 0x4c) async reflash delay is 300 ms in 8.4 and 100 ms in 922. Our C passes 300 on 922. Fix comes next.
 - First pass over the other noC rows: most have C (guarded files), but their 922 log lines are NOT ported. Live mismatches found so far include DRV_IMUWriteCSVDataLine, DRV_IMUCheckCompassEvent, DRV_IMUStartRawDataCollection, IMU_AIDStateUpdate, DRV_IMUWriteCSVHeader, APP_PbTxEncodeHealthMultHighlight, INP_HardwareInit/INP_ThreadHandler, darken_widget_colors_recursive, DEV_AgingRecordSocTo10Time, teleprompt_action_ai_sync and teleprompt_ui_scroll_bar_set_value. Next stage.
 - Bar ds3 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
+
+## 15:38 CST: noC line batch 1 and the evenhub private-event delay (bar ds4)
+
+- evenhub_common_device_private_event_cmd 0x4EBD08 (live mismatch, now fixed): the long-press async reflash delay is G2_FW_SINCE(2,2,9,22, 100, 300). Checked in our link: #100.
+- IMU (live mismatches, now fixed; line moves only, checked with ndiff vs 8.4): DRV_IMUWriteCSVDataLine 0x4B7008 (1696/1703), DRV_IMUCheckCompassEvent 0x4B620C (1233/1237/1251), DRV_IMUStartRawDataCollection 0x4B71FC (1717/1728/1734/1743), IMU_AIDStateUpdate 0x4B5472 (948/950), DRV_IMUWriteCSVHeader 0x4B6F64 (1658).
+- darken_widget_colors_recursive 0x4A9F64 (430/434/439) and DEV_AgingRecordSocTo10Time 0x4DC7D8 (735/739): live mismatches, now fixed (line moves only).
+- New helper v22922/lpatch.py (uncommitted, build/): wraps an 8.4-effective G2_FW_SINCE line in a 2.2.9.22 SINCE and refuses unless the expected number of hits is found.
+- Bar ds4 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
+- Still open in noC: APP_PbTxEncodeHealthMultHighlight (rewritten), INP_HardwareInit / INP_ThreadHandler (rewritten), APP_PbTxEncodeOnboardingConfig, the teleprompt rows (action_ai_sync, scroll_sync, ui_scroll_bar_set_value, ui_scroll_sync_send, ui_deinit, file_list checks), scroll_anim_complete_cb / menu_response_info_cmd, appServerHandleDbHashUpdate, even_ai_reflash_event_handler, _thread_manager, compress_log_*, appSlaveConnClose / appSlaveProcConnClose (generated), and the unnamed FUN_ rows. Then _Scanf.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 

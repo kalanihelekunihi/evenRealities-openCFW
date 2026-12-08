@@ -193,6 +193,7 @@ static const char box_ota_timeout[] =
     "DEV_ChgCyclePoll: box OTA timeout (>3 minutes), force clear g_is_box_ota_mode"; /* ROM 0x6ecac8 */
 static const char box_ota_timeout_short[] =
     "[device_mgr]DEV_ChgCyclePoll: box OTA timeout (>3 minutes), force clear g_is_box_ota_mode"; /* ROM 0x6dff58 */
+/* 2.2.9.22 DEV_AgingRecordSocTo10Time 0x4DC7D8: lines 735/739 only. */
 static const char fn_aging[] = "DEV_AgingRecordSocTo10Time"; /* ROM 0x76ac94 */
 static const char aging_flag[] = "aging_soc_to_10_record_flag: %d"; /* ROM 0x75f2d0 */
 static const char aging_flag_short[] = "[device_mgr]aging_soc_to_10_record_flag: %d"; /* ROM 0x73dc68 */
@@ -697,14 +698,14 @@ void device_mgr_fn_004c6ad8(void)
             g2_dev_calendar_t now;
             g2_dev_aging_soc10_ticks = 0u;
             g2_dev_aging_soc10_recorded = 1u;
-            LOG_EXT(2u, fn_aging, G2_FW_SINCE(2, 2, 7, 14, 0x26du, 0x235u), aging_flag, g2_dev_aging_soc10_recorded);
+            LOG_EXT(2u, fn_aging, G2_FW_SINCE(2, 2, 9, 22, 735u, G2_FW_SINCE(2, 2, 7, 14, 0x26du, 0x235u)), aging_flag, g2_dev_aging_soc10_recorded);
             if (LOG_ON())
                 (void)compress_log_output(0x08400000u, aging_flag_short, aging_flag_short,
                                           g2_dev_aging_soc10_recorded);
             service_time_current_calendar_get(&now);
             (void)audio_uart_display_area_copy_439c04(display_driver_ratio_cells_20003994 + 0x80u, &now, sizeof(now));
             rec = (const g2_dev_calendar_t *)(const void *)(display_driver_ratio_cells_20003994 + 0x80u);
-            LOG_EXT(2u, fn_aging, G2_FW_SINCE(2, 2, 7, 14, 0x271u, 0x239u), aging_time, rec->year, rec->month, rec->day, rec->hour,
+            LOG_EXT(2u, fn_aging, G2_FW_SINCE(2, 2, 9, 22, 739u, G2_FW_SINCE(2, 2, 7, 14, 0x271u, 0x239u)), aging_time, rec->year, rec->month, rec->day, rec->hour,
                     rec->minute, rec->second);
             if (LOG_ON())
                 (void)compress_log_output(0x09800000u, aging_time_short, aging_time_short, rec->year,
