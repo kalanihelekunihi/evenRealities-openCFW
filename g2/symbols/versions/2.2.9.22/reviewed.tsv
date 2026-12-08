@@ -338,3 +338,4 @@ new_address	name	verdict
 0x00543F30	attsSignCcbByConnId pool	data: literal pool
 0x0044F886	get_selector_style_prop pool	data: literal pool
 0x00475640	am_devices_norflash_qspi_init pool	data: literal pool
+0x005A5BF6	teleprompt_action_app_start mid-function	already ported: real start 0x5a5b0a; config 0x28 (use_audio dropped), lines 0x88..0xde, 10-arg config log and mode-0 audio acquire all gated in teleprompt_fsm.c

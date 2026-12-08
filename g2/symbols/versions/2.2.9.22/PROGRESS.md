@@ -3709,6 +3709,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - 922 0x517166 (process_gesture_data's prox name helper): a level >= 3 returns "PROXIMITY_INVALID"; gated in gesture_prox_name_502db6 (service_gesture_processor.c). Bar jo vs base246: all checks pass, old versions SAME.
 - Tracker: added covered 237 of 240 units; only the deferred translate gaps remain.
 
+## 12:26 CST: input manager and IMU lines; bar jp
+
+- INPM_EventRecvHandler (922 0x4db7bc, same body as 8.4 0x4ca3e6): 8 log lines +2, nested in service_input_manager.c.
+- DRV_IMUReadData (922 0x4b55e4, same body as 8.4 0x4a6694): 9 lines +1 in imu_icm45608.c. DRV_IMUDataParserCallback (922 0x4b6800): line 1338 -> 1415 in imu_icm45608_fp.c.
+- teleprompt_action_app_start (row 0x5a5bf6 is mid-function, real start 0x5a5b0a): already ported; reviewed row.
+- hciEvtProcessMsg (922 0x583894) has no C (only its strings in radio_strings.c); it stays noC, since porting it would need a new .c file.
+- Bar jp vs base246: all checks pass, old versions SAME.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

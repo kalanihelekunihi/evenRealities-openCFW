@@ -807,6 +807,7 @@ void semantic_quaternion_to_euler(const float q[4], float euler[3])
 
 /* adv_var.sensor_event_cb: one FIFO frame -> one sample record. ES0/ES1
  * carry the GAF (game/geomag rotation vector) frames decoded by the EDMP. */
+/* 2.2.9.22 DRV_IMUDataParserCallback 0x4b6800..0x4b6c94: same body as 8.4 0x4a740c, line 1338 -> 1415. */
 void DRV_IMUDataParserCallback(const g2_inv_imu_sensor_event_t *event)
 {
     g2_imu_samples_t *b = &g2_imu_samples;
@@ -819,7 +820,7 @@ void DRV_IMUDataParserCallback(const g2_inv_imu_sensor_event_t *event)
 
     if (idx >= IMU_SAMPLE_SLOTS) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_parser, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x51cu), parser_index);
+            audio_log_extended(1u, imu_module, imu_path, fn_parser, G2_FW_SINCE(2, 2, 9, 22, 0x587u, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x51cu)), parser_index);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, parser_index_short, parser_index_short);
         return;
