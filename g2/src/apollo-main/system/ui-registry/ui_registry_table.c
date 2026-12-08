@@ -94,10 +94,22 @@ extern uint8_t audio_uart_registry_context_20003bf0;
 extern uint8_t audio_uart_registry_context_20003da4;
 extern uint8_t audio_uart_registry_context_20003e50;
 extern uint8_t audio_uart_registry_context_2000418c;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t brightness_init_5c11ea();
+extern uint32_t brightness_ui_event_handler_5c11ee();
+extern uint8_t audio_uart_registry_context_200004b4;
+#define REGISTRY_ROWS 44u
+#else
+#define REGISTRY_ROWS 43u
+#endif
 
-const struct audio_uart_ui_registry_row audio_uart_display_registry_begin[43]={
+const struct audio_uart_ui_registry_row audio_uart_display_registry_begin[REGISTRY_ROWS]={
     /* 00 native 0x6a44b0 */ {0x104u,(uintptr_t)&audio_uart_registry_callback_43c400,(uintptr_t)&audio_uart_registry_callback_43c496,(uintptr_t)&audio_uart_registry_context_20000044},
     /* 01 native 0x6a44c0 */ {0x10eu,(uintptr_t)&audio_uart_registry_callback_4ae73c,0u,0u},
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 row 02 at 0x6be470: brightness app 0x111 (the only row 2.2.9.22 adds) */
+    {0x111u,(uintptr_t)&brightness_init_5c11ea,(uintptr_t)&brightness_ui_event_handler_5c11ee,(uintptr_t)&audio_uart_registry_context_200004b4},
+#endif
     /* 02 native 0x6a44d0 */ {0xbu,(uintptr_t)&audio_uart_registry_callback_5b0476,(uintptr_t)&audio_uart_registry_callback_5b06aa,(uintptr_t)&audio_uart_registry_context_200004d8},
     /* 03 native 0x6a44e0 */ {0x1u,(uintptr_t)&audio_uart_registry_callback_49ddb8,(uintptr_t)&audio_uart_registry_callback_49e68c,(uintptr_t)&audio_uart_registry_context_200005bc},
     /* 04 native 0x6a44f0 */ {0x1fu,(uintptr_t)&audio_uart_registry_callback_501820,0u,0u},
@@ -140,8 +152,13 @@ const struct audio_uart_ui_registry_row audio_uart_display_registry_begin[43]={
     /* 41 native 0x6a4740 */ {0x103u,(uintptr_t)&audio_uart_registry_callback_47cf60,0u,0u},
     /* 42 native 0x6a4750 */ {0x107u,(uintptr_t)&audio_uart_registry_callback_49ed04,0u,0u},
 };
-_Static_assert(sizeof(audio_uart_display_registry_begin)==43u*16u,"registry byte count");
+_Static_assert(sizeof(audio_uart_display_registry_begin)==REGISTRY_ROWS*16u,"registry byte count");
 /* One-past-end section-relative alias; a linker absolute defsym
  * would lose the table relocation in the final image. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+__asm__(".globl audio_uart_display_registry_end\n"
+        ".set audio_uart_display_registry_end, audio_uart_display_registry_begin + 704");
+#else
 __asm__(".globl audio_uart_display_registry_end\n"
         ".set audio_uart_display_registry_end, audio_uart_display_registry_begin + 688");
+#endif

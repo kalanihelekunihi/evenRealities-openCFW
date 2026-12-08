@@ -55,3 +55,9 @@ g2_ui_page_context_t audio_uart_registry_context_20002e34 = {
 /* RAM 0x2000418c */
 g2_ui_page_context_t audio_uart_registry_context_2000418c = {
     0x5u, 0, 0x00000000u, 0x0u, 0x0u, 0x00u, 0x00u, 0x00u, 0x01u, translate_page_event_handler_59efe0 CTX_NAME_INIT};
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+void brightness_page_event_handler_5c10c4(void); /* 2.2.9.22 0x5c10c4 */
+/* 2.2.9.22 RAM 0x200004b4: brightness app 0x111 (registry row 0x6be470), init image values. */
+g2_ui_page_context_t audio_uart_registry_context_200004b4 = {
+    0x111u, 0, 0x01000000u, 0xfau, 0x0u, 0x64u, 0x00u, 0xc8u, 0x01u, brightness_page_event_handler_5c10c4 CTX_NAME_INIT};
+#endif

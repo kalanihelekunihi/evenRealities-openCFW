@@ -3478,6 +3478,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed (already ported): conversate_ui_fsm_handler, attsCsfSetHashUpdateStatus, attcMsgCback, conversate_ui_action_display_main_page, conversate_action_prep_note_list_update, added span 0x5c71b0 (conversate menu, all callers wired).
 - Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs in. Untestable in sim: bond clear paths, evenhub dimming.
 
+## Bar ip (Dec 7 2026, 22:03 CST): brightness app 0x111 (added span 0x5c0cea)
+- setting_manual_brightness_46c1c8.c (922 block): brightness_page.c port, stock 0x5c0cb8..0x5c12cd: 41x121 panel, 24x119 bordered bar, 24x24 L8 sun icon (ROM 0x79d0b8 / pixels 0x6d4710), 20 grey segments, white indicator; steps 0..9 over levels 10..100 (ROM 0x7b431c). Up/down (0x44/0x45) on non-slave sends DISPLAY_REFLASH {1, step}; REFLASH applies via settings_set_brightness_level(level, notify=1) (the 0x5c0db4 caller); 0x48 stops on master; enter-anim syncs the step; exit saves settings; display event 0x35 area cb.
+- ui_registry_table.c: 922 row 02 {0x111, init, ui handler, ctx} (44 rows, end +704); registry_context_data.c: ctx 0x200004b4 from the 922 init image. Launcher (menu 0x468c80) and the 0x111 no-dim checks were already ported, so the app is now reachable.
+- Reviewed: settings_set_brightness_level (address fix), setting_handle_brightness_setting.
+- Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs io. Untestable in sim: the page itself (needs menu input).
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

@@ -203,3 +203,6 @@ new_address	name	verdict
 0x005C943C	conversate_ui_action_display_main_page	ported: only change is tail bl 0x5c74f8, already in conversate_display_main_page_5b2d64.c
 0x005CC440	conversate_action_prep_note_list_update	ported: menu config at +0xaa8, lang list, end-session exit, lines 322..366 all in conversate_action_prep_note_list_5b5150.c (checked vs stock 0x5cc440..0x5cc77e)
 0x005C71B0	conversate menu span 0x5c71b0..0x5c7eeb	ported: all 26 functions (lang list, interface switches, end session, timers, FSM actions) in conversate_ui_menu_page_5b58e8.c; callers 0x5c976a/0x5c9b74/0x5cbf34/0x5cc586/0x5cd0a6 wired
+0x005C0CEA	brightness page span 0x5c0cb8..0x5c12cd	ported bar ip: brightness app 0x111 (create, bar update, apply_step with notify=1 at 0x5c0db4, area cb, page/ui handlers, init) in setting_manual_brightness_46c1c8.c; registry row 0x6be470 and context 0x200004b4 gated
+0x00470032	settings_set_brightness_level	address fix (real 0x47001c): notify argument already in setting_manual_brightness_46c1c8.c
+0x0046BD98	setting_handle_brightness_setting	ported: only change is notify=0 at 0x46be94, already in setting_type1_brightness_466bec.c
