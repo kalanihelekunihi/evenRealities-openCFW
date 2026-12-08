@@ -3800,6 +3800,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed: 10 rows (FSM removed rows, event_to_string, main_page_input remap boundary, resume literal pool). Tracker: remap-done 65->90, pieces 15->0, units 234->240 of 240. Remaining translate tracker noise: remap-noC 5 / removed-noC translate rows that are already covered by the rewrite cites.
 - Next: changed-todo largest first, starting with OTA flash line moves (_evenOtaSetFwAddr / _otaFsHealthCheckAndHeal / _otaFsHealthProbe / _verifyFlashContent).
 
+## 14:04 CST: OTA flash line moves, stage ot1 (bar ot1)
+
+- ota_service_flash.c, 17 log lines under G2_FW_SINCE(2,2,9,22,new,G2_FW_SINCE(2,2,7,14,...)): _evenOtaSetFwAddr 0x4467c4 (645/652/654/655 -> 764/771/773/774), _verifyFlashContent 0x4469e0 (750 -> 869), _otaFsHealthProbe 0x446f10 (1012..1073 -> 1136..1197, 8 sites), _otaFsHealthCheckAndHeal 0x447274 (1091/1094/1101/1105 -> 1215/1218/1225/1229). ndiff vs 8.4: nothing else changed (callees remap 0x475314/0x475446/0x475a96/0x475ada -> file_open/.../file_heap_*). Checked in the built ELF (922 has the new immediates, 8.4 the old).
+- Bar ot1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
+- New read-only helpers (not committed): v22922/lmove.py (line moves per changed row, by format string), v22922/lresid.py (residual ndiff).
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
