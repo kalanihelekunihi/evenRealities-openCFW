@@ -3437,6 +3437,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - file_runtime_initialize (922 0x45844c): redirect_init log lines 0x47a -> 0x482 and 0x47e -> 0x486 via G2_FW_SINCE (file_redirect_init_474d9c.c).
 - Bar ii: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink 6.10/7.14/8.4 bins identical to ih.
 
+### 2026-12-07 21:18 CST: bar ij (navigation travel-mode page) and reviews
+
+- navigation_ui_create_mode_list_page (922 0x560bd0, read in full to 0x560f78): new white title label (i18n ID_NAVIGATE_HOW_U_GET_THERE, primary font, lv_obj_set_pos 16,16); option box moves from (40,20) to (16,56) and its top/bottom padding 16 -> 0; each option row has padding 12 (was 20), y = 40*i, no border on create, a 24x24 travel-mode icon (0x79d064 walk, 0x792d50 cycling) aligned left-mid and the grey label aligned left-mid +32 (was centred); the horizontal centring pass is gone. Lines 0x6a6/0x6ce/0x6f3/0x70a -> 0x6fa/0x729/0x749/0x756. Icons generated from the stock image by v22922/navicon922.py into navigation_image_assets_data.c (922 only). Every call checked against stock in the built ELF (outlined helpers resolved by address).
+- navigation_update_mode_item_styles (922 0x56692c): label is now child 1, icon child 0; icon image_opa 90 when unselected and 255 when selected. Ported in the same bar since the child order changed.
+- Reviewed only: APP_MasterConnectEvent (already ported), prvCommand_AT_LOGTYPE (unchanged; real body 0x598dfc, the tracker row is the registrar pool).
+- Untestable in the sim: the navigation travel-mode page (needs a navigation session from the phone).
+- Bar ij: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink 6.10/7.14/8.4 bins identical to ii.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

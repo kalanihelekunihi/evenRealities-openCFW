@@ -174,3 +174,7 @@ new_address	name	verdict
 0x0055B870	_Stodx	unchanged: ndiff vs 8.4 0x5488B4 differs only in disassembled constant data inside the literal area
 0x00457BF4	file_open	ported 2026-12-07 bar ii: ndiff vs 8.4 0x475314: only the new mounted check (audio_file_ready != 1 -> return 0, 0x457bfa); display_file_api.c audio_file_open
 0x0045844C	file_runtime_initialize	ported 2026-12-07 bar ii: ndiff vs 8.4 0x475B60: only redirect_init log lines 0x47a->0x482 / 0x47e->0x486; file_redirect_init_474d9c.c
+0x00560BD0	navigation_ui_create_mode_list_page	ported 2026-12-07 bar ij: full read 0x560bd0..0x560f78 vs 8.4 0x54e82c; title label ID_NAVIGATE_HOW_U_GET_THERE at (16,16), container (16,56) pads 0, rows y=40*i pad 12 with icon 0x79d064/0x792d50 left-mid + label x32, no centring pass, lines 0x6fa/0x729/0x749/0x756; navigation_ui_pages.c + navigation_image_assets_data.c
+0x0056692C	navigation_update_mode_item_styles	ported 2026-12-07 bar ij: child 0 icon / child 1 label; icon image_opa 90 unselected (0x566976), 255 selected (0x5669fc); navigation_ui_select.c
+0x004B1880	APP_MasterConnectEvent	ported: ndiff vs 8.4 0x4A36B0 = lines 2703..2786, three 0x4ad1c0 storm gates (LOG_NS) and the 0x300 retarget intent, all already in display_ble_master_connect_event.c
+0x00598DFC	prvCommand_AT_LOGTYPE	unchanged (tracker row 0x598CCE is the registrar pool): real body 0x598dfc..0x5990a0 vs 8.4 0x585a4c..0x585cf4 differs only in literal-load encodings and callee addresses; AT^BTDBG removal already gated in prvCommand_log.c

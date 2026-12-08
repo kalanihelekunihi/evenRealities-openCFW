@@ -795,7 +795,15 @@ void navigation_update_mode_item_styles_54db30(void)
 
         if (item == NULL)
             continue;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        /* 2.2.9.22 0x56692c: child 0 is the travel-mode icon, child 1 the label; the icon is dimmed to
+         * opa 90 when not selected (0x566976) and opaque when selected (0x5669fc). */
+        void *icon = audio_uart_lv_child_get_44dce2(item, 0);
+
+        label = audio_uart_lv_child_get_44dce2(item, 1);
+#else
         label = audio_uart_lv_child_get_44dce2(item, 0);
+#endif
         if (i == g2_navigation_mode_selected_200747b4) {
             audio_uart_page_44129e(item, 0x32u, 0u);
             audio_uart_page_44127e(item, audio_uart_page_44104c(0u), 0u);
@@ -803,11 +811,19 @@ void navigation_update_mode_item_styles_54db30(void)
             audio_uart_page_4412ec(item, audio_uart_page_44104c(0xffffffu), 0u);
             if (label != NULL)
                 audio_uart_page_44140e(label, audio_uart_page_44104c(0xffffffu), 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            if (icon != NULL)
+                audio_uart_page_4413ce(icon, 0xffu, 0u);
+#endif
         } else {
             audio_uart_page_44129e(item, 0u, 0u);
             lv_obj_set_style_border_width(item, 0, 0u);
             if (label != NULL)
                 audio_uart_page_44140e(label, audio_uart_page_44104c(NAV_GREY), 0u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            if (icon != NULL)
+                audio_uart_page_4413ce(icon, 90u, 0u);
+#endif
         }
         audio_uart_display_audio_reset_441488(item, 0xffu, 0u);
     }

@@ -167,6 +167,12 @@ extern uint8_t g2_navigation_max_map_decode_202f3a44[NAV_MAX_MAP_SIZE];   /* RAM
 extern const uint8_t g2_navigation_icon_type1_76e654[]; /* ROM 0x76e654 */
 extern const uint8_t g2_navigation_icon_type2_76e670[]; /* ROM 0x76e670 */
 extern const uint8_t g2_navigation_icon_other_76e68c[]; /* ROM 0x76e68c */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 travel-mode option icons, 24x24 lv_image_dsc_t (navigation_image_assets_data.c). */
+extern const uint8_t g2_navigation_mode_icon_walk_922_79d064[];    /* 2.2.9.22 ROM 0x79d064 */
+extern const uint8_t g2_navigation_mode_icon_cycling_922_792d50[]; /* 2.2.9.22 ROM 0x792d50 */
+static const char mode_title_key[] = "ID_NAVIGATE_HOW_U_GET_THERE"; /* 2.2.9.22 ROM 0x796ef0 */
+#endif
 
 /* Logging. */
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
@@ -201,6 +207,7 @@ extern void audio_uart_page_43f142(void *obj, int32_t y);                  /* lv
 extern void audio_uart_page_43f506(void *obj, int32_t w);                  /* lv_obj_set_width */
 extern void audio_uart_page_43f568(void *obj, int32_t h);                  /* lv_obj_set_height */
 extern void audio_uart_page_43f4c0(void *obj, int32_t w, int32_t h);       /* lv_obj_set_size */
+extern void audio_uart_page_43f09a(void *obj, int32_t x, int32_t y);        /* lv_obj_set_pos */
 extern void audio_uart_page_43f6b8(void *obj, uint32_t align, int32_t x, int32_t y); /* lv_obj_align */
 extern void audio_uart_page_43f6d6(void *obj, void *base, uint32_t align, int32_t x,
                                    int32_t y);                             /* lv_obj_align_to */
@@ -553,6 +560,9 @@ int32_t navigation_ui_create_location_list_page_5485c4(void)
     return 0;
 }
 
+/* 2.2.9.22 0x560bd0: a white "how do you get there" title at (16,16); the option box moves to (16,56) with
+ * no padding; each option is a 40-px row at y = 40*i with a travel-mode icon (left-mid) and its label at x 32,
+ * no centring pass; the selected-row border is left to navigation_update_mode_item_styles 0x56692c. */
 int32_t navigation_ui_create_mode_list_page_548b98(void)
 {
     void *container;
@@ -561,22 +571,32 @@ int32_t navigation_ui_create_mode_list_page_548b98(void)
 
     if (g2_navigation_page_root_20074718 != NULL)
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
-    NAV_LOG0(4u, mode_fn, 0x6a6u, mode_creating, mode_creating_short);
+    NAV_LOG0(4u, mode_fn, G2_FW_SINCE(2, 2, 9, 22, 0x6fau, 0x6a6u), mode_creating, mode_creating_short);
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    {
+        void *title = audio_uart_page_499416(g2_navigation_page_root_20074718); /* 0x560c2c */
+
+        audio_uart_page_49942e(title, audio_uart_page_45fffe(mode_title_key, audio_uart_page_460084(mode_title_key)));
+        audio_uart_page_44143e(title, audio_uart_ring_primary_head_cell, 0u);
+        audio_uart_page_44140e(title, audio_uart_page_44104c(0xffffffu), 0u);
+        audio_uart_page_43f09a(title, 16, 16); /* 0x560c70 */
+    }
+#endif
     g2_navigation_mode_container_200747ac = audio_uart_page_43de82(g2_navigation_page_root_20074718);
     container = g2_navigation_mode_container_200747ac;
     audio_uart_page_43f506(container, NAV_MODE_W);
     audio_uart_page_43f568(container, 200);
-    audio_uart_page_43f0e0(container, 40);
-    audio_uart_page_43f142(container, 20);
+    audio_uart_page_43f0e0(container, G2_FW_SINCE(2, 2, 9, 22, 16, 40));
+    audio_uart_page_43f142(container, G2_FW_SINCE(2, 2, 9, 22, 56, 20));
     audio_uart_page_44e368(container, LV_SCROLLBAR_MODE_OFF);
     audio_uart_page_44e3ca(container, LV_DIR_VER);
     audio_uart_page_44129e(container, LV_OPA_TRANSP, 0u);
     lv_obj_set_style_radius(container, 10, 0u);
     audio_uart_page_4412ec(container, audio_uart_page_44104c(0u), 0u);
     lv_obj_set_style_border_width(container, 0, 0u);
-    lv_obj_set_style_pad_top(container, 16, 0u);
-    lv_obj_set_style_pad_bottom(container, 16, 0u);
+    lv_obj_set_style_pad_top(container, G2_FW_SINCE(2, 2, 9, 22, 0, 16), 0u);
+    lv_obj_set_style_pad_bottom(container, G2_FW_SINCE(2, 2, 9, 22, 0, 16), 0u);
     lv_obj_set_style_pad_left(container, 0, 0u);
     lv_obj_set_style_pad_right(container, 0, 0u);
 
@@ -591,7 +611,7 @@ int32_t navigation_ui_create_mode_list_page_548b98(void)
     lv_obj_set_style_pad_all_545594(content, 0, 0u);
     audio_uart_page_43dfa4(content, LV_OBJ_FLAG_SCROLLABLE);
     (void)audio_uart_lv_style_unlink_450500(content, NULL);
-    NAV_LOG(4u, mode_fn, 0x6ceu, 1, mode_height, mode_height_short, 216);
+    NAV_LOG(4u, mode_fn, G2_FW_SINCE(2, 2, 9, 22, 0x729u, 0x6ceu), 1, mode_height, mode_height_short, 216);
 
     for (i = 0; i < NAV_MODE_COUNT; i++) {
         void *item;
@@ -600,6 +620,33 @@ int32_t navigation_ui_create_mode_list_page_548b98(void)
 
         g2_navigation_mode_items_20074160[i] = audio_uart_page_43de82(content);
         item = g2_navigation_mode_items_20074160[i];
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        lv_obj_set_style_pad_left(item, 12, 0u);
+        lv_obj_set_style_pad_right(item, 12, 0u);
+        audio_uart_page_43f4c0(item, LV_SIZE_CONTENT, NAV_ITEM_H);
+        audio_uart_page_43f0e0(item, 0);
+        audio_uart_page_43f142(item, i * 40); /* 0x560dfa */
+        audio_uart_page_44127e(item, audio_uart_page_44104c(0u), 0u);
+        audio_uart_page_44129e(item, LV_OPA_TRANSP, 0u);
+        lv_obj_set_style_radius(item, 10, 0u);
+        lv_obj_set_style_border_width(item, 0, 0u);
+        audio_uart_page_43dfa4(item, LV_OBJ_FLAG_SCROLLABLE);
+
+        {
+            void *icon = audio_uart_page_498668(item); /* 0x560e4a */
+
+            audio_uart_page_498680(icon, i == 0 ? (const void *)g2_navigation_mode_icon_walk_922_79d064
+                                                : (const void *)g2_navigation_mode_icon_cycling_922_792d50);
+            audio_uart_page_43f6b8(icon, LV_ALIGN_LEFT_MID, 0, 0);
+        }
+        label = audio_uart_page_499416(item);
+        key = g2_navigation_mode_names_20002d00[i];
+        audio_uart_page_49942e(label, audio_uart_page_45fffe(key, audio_uart_page_460084(key)));
+        audio_uart_page_44143e(label, audio_uart_ring_primary_head_cell, 0u);
+        audio_uart_page_44140e(label, audio_uart_page_44104c(NAV_GREY), 0u);
+        audio_uart_page_43f6b8(label, LV_ALIGN_LEFT_MID, 32, 0); /* 0x560eb4 */
+        NAV_LOG(4u, mode_fn, 0x749u, 2, mode_item, mode_item_short, i, key);
+#else
         lv_obj_set_style_pad_left(item, 20, 0u);
         lv_obj_set_style_pad_right(item, 20, 0u);
         audio_uart_page_43f4c0(item, LV_SIZE_CONTENT, NAV_ITEM_H);
@@ -624,11 +671,13 @@ int32_t navigation_ui_create_mode_list_page_548b98(void)
         audio_uart_page_44140e(label, audio_uart_page_44104c(NAV_GREY), 0u);
         lv_obj_center_4409fa(label);
         NAV_LOG(4u, mode_fn, 0x6f3u, 2, mode_item, mode_item_short, i, key);
+#endif
     }
 
     g2_navigation_mode_selected_200747b4 = 0;
     g2_navigation_mode_scroll_offset_200747b8 = 0;
     audio_uart_page_43f66c(g2_navigation_page_root_20074718);
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
     /* Centre each option horizontally once its content width is known. */
     for (i = 0; i < NAV_MODE_COUNT; i++) {
         if (g2_navigation_mode_items_20074160[i] != NULL)
@@ -636,8 +685,9 @@ int32_t navigation_ui_create_mode_list_page_548b98(void)
                                    (NAV_MODE_W - audio_uart_lv_obj_width_43fd9e(
                                                      g2_navigation_mode_items_20074160[i])) / 2);
     }
+#endif
     navigation_update_mode_item_styles_54db30();
-    NAV_LOG0(4u, mode_fn, 0x70au, mode_done, mode_done_short);
+    NAV_LOG0(4u, mode_fn, G2_FW_SINCE(2, 2, 9, 22, 0x756u, 0x70au), mode_done, mode_done_short);
     return 0;
 }
 
