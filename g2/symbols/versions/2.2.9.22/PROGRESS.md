@@ -3687,6 +3687,7 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 
 - profileAnccConnCloseAdapter 922 0x4d3e28 (8.4 0x4c2bf8): after state[0]=0 it now cancels the delayed _anccGetNextNotificationHandler (0x4d3eb4), zeroes the action list (state+0x1c, 0x300 B) and the ANCS cache (0x2fc B), then resets the state machine. Gated in display_ble_ancc_state_children.c. Untestable in sim (no ANCS link).
 - Reviewed rows: 0x4d3e28; already ported: 0x4cfdbc/0x4cff04 AppCheckBonded and 0x517c04 appMasterScanStop (L1 compact arms only), 0x518480 scan-count getter, 0x4b9eba/0x4b9ee4/0x4b9f10/0x4ba010 onboarding anim callbacks; 0x442e50 osEventFlagsGet (CMSIS); data 0x55f880.
+- Tracker fix (tracker-only commit): in the bar jk commit the rows after 0x59f10c were shifted by one field (an unquoted two-word name), which broke track4.py. Re-split by hand; every row now has 3 fields. Tracker after jl: changed-todo 91, changed-noC 76, uncovered added spans 26 / 1074 B.
 - Bar jl: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jk.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
