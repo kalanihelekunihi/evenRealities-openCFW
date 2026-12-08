@@ -3530,6 +3530,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed spans (already ported): 0x47f89c (PrintSmpDbRecord 0x47f784..0x4801ee) and 0x45f884 (tail of _SyncScheduleManagerThreadHandler 0x45eb44, every line matches SSM_L -9).
 - Bar iv: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iu.
 
+### 2026-12-07 22:55 CST: tracker-only reviews, NOR multi-chip scoped
+
+- Tracker track-iv: changed-todo 102 (was 104), changed-noC 80 (was 84), uncovered added spans 106 / 18778 B (was 116 / 25280). The tsv-address rows 0x46d7f4 / 0x520050 clear the two onboarding changed-noC entries.
+- Reviewed spans (already ported and wired): 0x5c84e0 (conversate lang/interface switch and end-session encoders), 0x5ccb14 (conversate lang/interface switch responses, instruction by instruction), 0x4ab142 (dashboard_async_update_data tail, lines +33).
+- Scoped, NOT started, must land as one feature: 922 multi-chip NOR support. ROM table 0x7876c8 has 16-byte entries {id, name, quad_enable, is_4byte}: {0, "MX25U25643G", 0x476398, 0x475ca6} and {1, "GD25LE256H", gd_quad_enable 0x476698 (span, 768 B), 0x475d7c (span, 240 B)}. DRV_Mx25u25643g_init 922 0x475644 (changed-todo) classifies the RDID with 0x474cae (already ported), stores the entry pointer in RAM 0x2000091c, logs "Nor flash chip: %s" (line 724) or "Unknown nor flash ID 0x%06X, fallback to %s semantics" (726), calls enter_4byte, then entry->quad_enable via blx. mx25u25643g_enter_4byte_mode 0x475e6c calls entry->is_4byte (+12) instead of 0x475ca6. The other MX functions only change log lines. Note: our 922 mspi_timing_check already accepts type 1 (GD) through 0x474cae, but init still runs the MX quad/4-byte paths for it. The sim emulates the MX part, so the GD path is untestable in the sim.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

@@ -234,3 +234,8 @@ new_address	name	verdict
 0x004DF860	thread_manager_sysstart_sync	address fix (functions.tsv 0x4DF89C is mid-function; Strong row not edited): 0x4df860..0x4df8bb vs 8.4 0x4ce2de same code, log line 433->444 (gated, bar iv)
 0x0047F89C	PrintSmpDbRecord (span)	ported: inside 922 0x47f784..0x4801ee (display_ble_privacy_dump.c, lines gated)
 0x0045F884	_SyncScheduleManagerThreadHandler (tail span)	ported: tail of 922 0x45eb44; lines 0x3ea/0x3f1/0x3fa/0x401/0x407/0x40b/0x420 = SSM_L(-9) in sync_schedule_manager.c
+0x005C84E0	APP_PbConversateTx LangSwitch/InterfaceSwitch/EndSession (span)	ported+wired: conversate_menu_request_prep_notes_5b1e52.c 0x5c84e0 (0xa6, line 240/257), 0x5c8620 (0xa4, line 284), 0x5c86fa (0xa8, line 308); notify via Thread_MsgPbNotifyByBle (922 0x47d90e); callers in conversate_ui_menu_page_5b58e8.c
+0x005CCB14	conversate_action_lang/interface_switch_rsp (span)	ported+wired: conversate_machine_dispatch_5b4904.c 0x5ccb14 (lines 473/478, UI 23/24) and 0x5ccbd8 (lines 500/507, UI 25/26 value transcribe|ai_cue<<1); checked instruction by instruction
+0x004AB142	dashboard_async_update_data (tail span)	ported: tail of 922 0x4aa448; vs 8.4 only log lines +33 (760->793, 791->824, via DL()) and literal pools
+0x0046D7F4	Onboarding_common_data_handler	tsv address is mid-body; real start 0x46d634 (row above); ported in ui/a-10-onboarding/onboarding.c
+0x00520050	onboarding_news_ext_input_event_warpper	tsv address is mid-body; real start 0x51ff32 (row above); ported, line 412 gated in bar iu
