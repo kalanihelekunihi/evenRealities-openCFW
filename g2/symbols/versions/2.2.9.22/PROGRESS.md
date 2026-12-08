@@ -4115,3 +4115,43 @@ Checked like the removed-noC rows. The tools were rmscan.py (whole-image normali
 - Bar sc3: 2723/2723, 19 unresolved ok; ident DIFF set identical to sc2; sim DFU_SAME, HCI 924, adv 1,
   display 2, faults 0; old sims 3/3; old links byte-identical to sc2. Tracker: changed-done 548,
   removed-handled 113, removed-todo 1 (cited), removed-noC 53 (cited), const-todo 1 / const-noC 1 (cited).
+
+## Post-tag fixes (after v2.2.9.22; the tag is not moved)
+
+### 2026-12-08 17:20 CST: callee-aware audit of the 8.4 -> 922 moved rows (bar pt1)
+- Tool: build/vdiff/calleelib.py (now also run by track4.py). For each moved / unchanged / moved-ref row
+  (8454 rows), it collects the ordered BL / B.W targets and the code pointers loaded from literal pools in
+  both bodies, maps each 8.4 target to 922 (functions.tsv start, same-size row offset, else addrmap anchor),
+  aligns the two lists and flags every disagreement. ndiff normalises callee addresses, so these swaps
+  were invisible to the "moved" class.
+- 1084 rows flagged, 2878 flags, 46 distinct (old target, new target) pairs. Each pair was checked against
+  the stock bodies and the C, and recorded in the new g2/symbols/versions/2.2.9.22/callee_pairs.tsv:
+  - 2737 flags are compress_log_output: its 922 body is 0x43cff4 (already in compressed.c);
+    functions.tsv pairs it with the urgent variant 0x43d090.
+  - 32 pairs: tracker mispairs (the callee's functions.tsv 922 start is wrong or mid-function, or a
+    gap-match row). The real 922 callee was already ported or reviewed.
+  - 5 pairs: same body, relocated (2-byte thunks, start off by 2).
+  - 2 pairs: data decoded as BL (md5 constants, IMU table).
+  - 2 pairs: already gated (shell_task CLI registration).
+  - Real gaps, fixed now (rows below).
+- Fix 1, even_ai_stream_init_from_service (922 0x4f883c, "moved"): 922 calls the two text_stream getters
+  the other way round. 0x4f88c4 calls 0x56bb2c (+16) into start_len, and 0x4f88cc calls 0x56bb20 (+12)
+  into shown_len; 8.4 0x4ea1d4 / 0x4ea1dc have current (+12) then pending (+16). The getter bodies and the
+  other 15 call sites are unchanged. Ported 922-gated in ui_even_ai_stream.c.
+- Fix 2, onboarding completed callbacks (ui_onboarding_main_page.c, 922-gated). The 922 callbacks
+  0x4b9eba / 0x4b9ee4 / 0x4b9f34 / 0x4b9f54 and the tile view 0x4bbe48 were ported earlier but were never
+  wired from the moved callers. Those callers still used the older callbacks, which replay keys through
+  004A97EA and skip the 922 pending-request start.
+  - 004A8A24 (922 0x4ba0d6): done cb 0x4b9ee4.
+  - Tile scroll 004A8B30 (922 0x4ba1da, called from 004A8B90 0x4ba238): done cb 0x4b9eba.
+  - 004A96DC (922 0x4bae34): 0x4b9f34 (mode 1) / 0x4b9f54.
+  - 004AAB4C (922 0x4bbede): onboarding_tileview_show_4bbe48, then onboarding_fade_in_default_4bad82
+    (done cb 0x4b9f10).
+  - Every 922 load of these callbacks was listed by a pool scan of 0x4b9000..0x4bd000; the other loads are
+    in rows already ported in ui_onboarding_main_menu.c.
+- Orphan check: 922-only global functions that are in the 922 objects but not the 922 ELF. After the fixes
+  there are 17, and every one is inlined at its only (same-file) caller.
+- Bar pt1: 2723/2723, 19 unresolved ok; ident SAMEDIFF vs base246 (old objects unchanged); 922 sim
+  DFU_SAME, HCI 924, faults 0; old sims 3/3; old links byte-identical to sc3; 922 binary changes vs the tag
+  (intended). Tracker: callee-ok 1084, callee-todo 0; other buckets as at the tag (removed-handled 115 /
+  removed-noC 51 because the new ELF links the onboarding helpers).

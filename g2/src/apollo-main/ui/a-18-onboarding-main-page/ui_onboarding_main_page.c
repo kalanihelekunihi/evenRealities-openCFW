@@ -259,6 +259,26 @@ void ui_onboarding_main_sub_004AA270(uint8_t substep);
 void ui_onboarding_main_sub_004AAA4C(void);
 void ui_onboarding_main_sub_004AAAA8(void);
 void ui_onboarding_main_sub_004AAB4C(void);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 completed callbacks and helpers (ui/x-05-onboarding/ui_onboarding_main_menu.c). The moved
+ * 922 bodies of 004A8A24 (0x4ba0d6), the tile scroll (0x4ba1da), 004A96DC (0x4bae34) and 004AAB4C
+ * (0x4bbede) load these instead of the older callbacks, which replay keys through 004A97EA. */
+void onboarding_tile_scroll_done_4b9eba(void *anim);
+void onboarding_edge_bounce_done_4b9ee4(void *anim);
+void onboarding_timeout_fade_done_4b9f34(void *anim);
+void onboarding_tutorial_fade_done_4b9f54(void *anim);
+void onboarding_fade_in_default_4bad82(void *obj);
+void onboarding_tileview_show_4bbe48(void);
+#define ONB_CB_TILE_SCROLL_DONE  onboarding_tile_scroll_done_4b9eba
+#define ONB_CB_EDGE_BOUNCE_DONE  onboarding_edge_bounce_done_4b9ee4
+#define ONB_CB_TIMEOUT_FADE_DONE onboarding_timeout_fade_done_4b9f34
+#define ONB_CB_TUTORIAL_FADE_DONE onboarding_tutorial_fade_done_4b9f54
+#else
+#define ONB_CB_TILE_SCROLL_DONE  ui_onboarding_main_sub_004A8610
+#define ONB_CB_EDGE_BOUNCE_DONE  ui_onboarding_main_sub_004A8670
+#define ONB_CB_TIMEOUT_FADE_DONE ui_onboarding_main_sub_004A872C
+#define ONB_CB_TUTORIAL_FADE_DONE ui_onboarding_main_sub_004A874C
+#endif
 
 /* Stock strings. */
 static const char module_tag[] = "onboarding.ui"; /* ROM 0x789de0 */
@@ -500,7 +520,7 @@ void ui_onboarding_main_sub_004A8A24(void *anim)
     a.duration = g2_onboarding_bounce_duration;
     a.exec_cb = ui_onboarding_main_sub_004A8668;
     a.path_cb = lv_anim_path_ease_in;
-    a.completed_cb = ui_onboarding_main_sub_004A8670;
+    a.completed_cb = ONB_CB_EDGE_BOUNCE_DONE;
     (void)audio_uart_lv_anim_start_450408(&a);
 }
 
@@ -539,7 +559,7 @@ void ui_onboarding_main_sub_004A8B30(void *obj, int32_t target, int32_t duration
     a.duration = duration;
     a.exec_cb = ui_onboarding_main_sub_004A865E;
     a.path_cb = lv_anim_path_ease_in_out;
-    a.completed_cb = ui_onboarding_main_sub_004A8610;
+    a.completed_cb = ONB_CB_TILE_SCROLL_DONE;
     g2_onboarding_anim_busy = 1;
     (void)audio_uart_lv_anim_start_450408(&a);
 }
@@ -943,9 +963,9 @@ void ui_onboarding_main_sub_004A96DC(uint8_t mode)
     a.exec_cb = ui_onboarding_main_sub_004A8720;
     a.path_cb = lv_anim_path_ease_out;
     if (mode == 1u)
-        a.completed_cb = ui_onboarding_main_sub_004A872C;
+        a.completed_cb = ONB_CB_TIMEOUT_FADE_DONE;
     else
-        a.completed_cb = ui_onboarding_main_sub_004A874C;
+        a.completed_cb = ONB_CB_TUTORIAL_FADE_DONE;
     g2_onboarding_anim_busy = 1;
     (void)audio_uart_lv_anim_start_450408(&a);
 }
@@ -1591,8 +1611,14 @@ void ui_onboarding_main_sub_004AAAA8(void)
 
 void ui_onboarding_main_sub_004AAB4C(void)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4bbede: the 922 tile view, then the fade-in whose done callback is 0x4b9f10. */
+    onboarding_tileview_show_4bbe48();
+    onboarding_fade_in_default_4bad82(g2_onboarding_root_obj);
+#else
     ui_onboarding_main_sub_004AAAA8();
     ui_onboarding_main_sub_004A95E8(g2_onboarding_root_obj);
+#endif
 }
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)

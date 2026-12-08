@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "ui_even_ai_internal.h"
+#include "g2_fw_version.h"
 
 /* lv_event_t (LVGL 8 layout) as far as it is read here. */
 typedef struct {
@@ -145,8 +146,15 @@ void even_ai_stream_init_from_service(uint8_t question) {
         (void)aeabi_memset_43c0e4(st, 0x20u, 0);
     st->phase = 1u;
     st->kind = question != 0u ? 1u : 2u;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4f88c4/0x4f88cc: the two getters are called the other way round
+     * (start_len <- stream +16, shown_len <- stream +12); the getter bodies are unchanged. */
+    st->start_len = text_stream_pending_length(TEXT_STREAM);
+    st->shown_len = text_stream_current_length(TEXT_STREAM);
+#else
     st->start_len = text_stream_current_length(TEXT_STREAM);
     st->shown_len = text_stream_pending_length(TEXT_STREAM);
+#endif
     st->chunk_size = 6u;
     st->interval = audio_even_ai_stream_interval_get_4e550a();
 }

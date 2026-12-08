@@ -1,0 +1,46 @@
+old_target	new_target	verdict	note
+0x0043CE9E	0x0043CFF4	tracker-pair	compress_log_output: 922 body is 0x43cff4 (owner-task drop + flush request), already in compressed.c; functions.tsv pairs it with the urgent variant 0x43d090
+0x0048F480	0x0049BBC4	same-body	atoi_48d868 2-byte thunk relocated; functions.tsv start is off
+0x004CE2DE	0x004DF860	tracker-pair	thread_manager_sysstart_sync real 922 start 0x4df860 (row 0x4df89c is mid-function); already reviewed
+0x00460256	0x004628AA	same-body	op_i (2-byte) relocated; row start off by 2
+0x00590A86	0x005A3BF0	tracker-pair	common_exit_prompt_show real 922 start 0x5a3bf0; already ported
+0x004F9144	0x00507994	tracker-pair	News_Widget_ext_init real 922 start 0x507994; already ported
+0x004BC338	0x004C9562	same-body	FUN_004bc314 getter (returns RAM 0x20073240 -> 0x20072f9c); row 0x4ce16e is a bx lr stub
+0x004BC2EC	0x004C9520	tracker-pair	APP_BleAddressGet real 922 start 0x4c9520 (row 0x4cc64a is ble_diag_conn_params_get); reviewed
+0x004A3ED0	0x004B21E0	tracker-pair	APP_MasterResetRetryConnectCnt real 922 body 0x4b21e0; already ported (display_ble_master_connect_state_children.c)
+0x0044A7B0	0x004436C0	tracker-pair	compress_log_file_exists moved with the clog manager; already ported
+0x0044A908	0x0044385C	tracker-pair	compress_log_manager_save moved with the clog manager; already ported
+0x0070E4EA	0x0071E056	not-code	inv_imu_edmp_aid_get_data_device: data words decoded as BL (IMU table)
+0x0058CA94	0x0059F744	tracker-pair	navigation_data_handler real 922 start 0x59f744; already ported
+0x00582040	0x005953F4	tracker-pair	GX8002_QueryMicState real 922 start 0x5953f4; reviewed
+0x00558998	0x0056BB2C	ported-post-tag	even_ai_stream_init_from_service: 922 calls the two text_stream getters the other way round (start_len <- +16, shown_len <- +12); fixed in ui_even_ai_stream.c
+0x0055898C	0x0056BB20	ported-post-tag	see 0x558998 (getter order swap in even_ai_stream_init_from_service)
+0x0054DA60	0x0055FB06	tracker-pair	navigation_hide/show_container_B thunks: functions.tsv maps both 8.4 thunks to 0x560576; the hide thunk is 0x56057e (calls 0x55fdfc)
+0x0050F2F4	0x0051FF32	tracker-pair	onboarding_news_ext_input_event_warpper real 922 start 0x51ff32; already ported
+0x00506C28	0x005164C0	tracker-pair	dashboard_ext_layout_text1_get real 922 start 0x5164c0; already ported
+0x00501118	0x0050F9E4	tracker-pair	health_ext_widget_page_create real 922 start 0x50f9e4; already ported
+0x004BC430	0x004C9658	tracker-pair	APP_BleHwErrorReset real 922 start 0x4c9658; already ported
+0x004BC2FC	0x004C952C	tracker-pair	appBleStart real 922 start 0x4c952c; reviewed
+0x004AB320	0x004BAD82	ported-post-tag	004AAB4C (922 0x4bbede) calls fade_in_default 0x4bad82 (done cb 0x4b9f10) after the 922 tile view 0x4bbe48; wired in ui_onboarding_main_page.c
+0x0048F4F0	0x0049BC40	tracker-pair	OTA_ReceivePacket real 922 start 0x49bc40; already ported
+0x0048F170	0x00486F68	same-body	vApplicationGetIdleTaskMemory relocated, body identical
+0x0047FA4C	0x0047EDDC	tracker-pair	RPC_SyncRingStatusWithPeer real 922 start 0x47eddc; reviewed
+0x0046C600	0x004BFDDA	tracker-pair	atBrightnessReadHandler row is really the 922 AT^ALS_SCALE_READ handler 0x5ba6fc; AT^BRIGHTNESS_READ is 0x5ba70e (calls 0x46fe40). Both already in eat_core_sensor.c
+0x0046C01A	0x0046F844	tracker-pair	SVC_Settings_RequestLeftVersion real 922 start 0x46f844; already ported
+0x0046BA6A	0x0046F296	tracker-pair	settings left version getter 0x46f296; reviewed
+0x004611C8	0x0046464C	same-body	scroll_anim_complete_cb real start 0x46464c (row 0x46464e)
+0x0045719A	0x004696EE	not-code	md5_init: md5 constants decoded as B.W
+0x00448A64	0x0044A9C0	tracker-pair	semantic_OtaCancelExport real 922 body 0x44a9c0; already ported (display_ble_ota_cancel_sync.c)
+0x0043F142	0x0043F824	tracker-pair	menu_rubber_band_anim_exec_cb row is a gap-match: 922 0x467f84 is the new menu slide exec cb (lv_obj_set_x), already ported as menu_slide_exec_cb_467f84; the 8.4 rubber band is gone
+0x0043C7CC	0x0043C7CC	tracker-pair	compress_log_mutex_init: 922 body at the same address; already ported
+0x004AA3A8	0x004B9EE4	ported-post-tag	004A8A24 (922 0x4ba0d6) completes with 0x4b9ee4 (pending start, then the 922 key replay); wired in ui_onboarding_main_page.c
+0x004AA396	0x004FAAE8	tracker-pair	004A8B30 row 0x4faf08 is another module's scroll helper; the onboarding tile scroll is 0x4ba1da (exec 0x4b9ed2, done 0x4b9eba)
+0x004AA348	0x004FAA4A	ported-post-tag	tile scroll done: 922 0x4ba1da completes with 0x4b9eba; wired in ui_onboarding_main_page.c
+0x004AA868	0x004BA1DA	ported-post-tag	004A8B90 (0x4ba238) calls the tile scroll at 0x4ba1da; see 0x4aa348
+0x0046F814	0x00474688	tracker-pair	APP_BleSlaveWaitSecurityRequestEvt real 922 rewrite 0x474688; already ported
+0x00535C58	0x00546A92	tracker-pair	l2cDefaultDataCidCback real start 0x546a92; reviewed
+0x0057BCB8	0x0058F06C	tracker-pair	set_special_buzzer_status real start 0x58f06c; reviewed
+0x0050ED18	0x0051FC14	tracker-pair	Onboarding_NewsWidget_init_Reflash split into 0x51fc14 + 0x51fa30; already ported
+0x00475ADA	-	tracker-pair	heap_free row 0x5256b0 is mid-instruction; file_heap_free moved to 0x4583c6 (already linked)
+0x00587E4E	-	ported	shell_task 922 nops cli_register_app_commands; already gated in uart_shell_task.c
+0x00588D3C	-	ported	shell_task 922 nops cli_register_terminal_command; already gated in uart_shell_task.c
