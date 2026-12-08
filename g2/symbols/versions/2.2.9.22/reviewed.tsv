@@ -271,3 +271,16 @@ new_address	name	verdict
 0x00443316	osMessageQueueGet	address fix: 8.4 0x449e64 (row removed) = 922 0x443316..0x443390; ndiff identical (pad only)
 0x0056057E	navigation_hide_container_B_thunk	address fix: tsv row says 0x560576 (that is show thunk); hide thunk is 0x56057e -> 0x55fdfc, same as 8.4 0x54e1d6; rest is pool
 0x0048553C	thread_ble_msgrx	address fix: 8.4 0x490524 (row removed) = 922 0x48553c..0x4855b4, ndiff identical (line 0x72)
+0x005D6F30	legal_regulatory_ui_event_handler literal pool	data: pool 0x5d6ee6..0x5d6fa8 (same 194 B as 8.4 0x5c5c56), addresses only
+0x0045FF24	_PeerData_Listener	ported: 922 0x45ff24..0x4600d8 (functions.tsv size 242 is short) = 8.4 0x45d8f4 body, lines -9 (1150/1153/1164/1170/1173) in send_begin4.c
+0x00460016	_PeerData_Listener mid span	mid span of 0x45ff24..0x4600d8; ported in send_begin4.c
+0x0046006E	_PeerData_Listener tail+pool	tail and pool of 0x45ff24..0x4600d8; ported in send_begin4.c
+0x0046020C	_UserDataCmd_Listener	address fix: real start 0x4601b4..0x460388 = 8.4 0x45db84 body, lines -9 (1206/1209/1220/1227/1230) in send_begin_type1.c
+0x0046039C	_UserDataCmd_TimeoutListener	already ported: lines 0x4e0/0x4e3 in send_timeout_end.c; rest is pool
+0x00460470	_SlaveScheduleModuleDataCmd_Listener	ported: 922 0x460470..0x460634 = 8.4 0x45de40 body, lines -9 (1262/1265/1276/1282/1286) in send_begin0.c
+0x005D002A	FUN_005bec90 literal pool	data: pool of 0x5cffc2 (code ndiff identical to 8.4 0x5becc8); 26 words, same layout as 8.4 0x5bed3c, addresses only
+0x004B2DAE	APP_MasterPublishRingLinkReady	already ported (display_ring_publish_link_ready.c): lines 3349/3353/3375 and the new 0x4ad4d0 call are gated; rest ldr width
+0x004B2F10	APP_MasterPublishRingLinkReadyEvt	already ported (app_ble_central_events.c): touch-active warn line 3399 + log flush, then publish
+0x004B3718	ble_master_unpair_forget_ring_4b3718	already ported (app_ble_central_proc_msg.c), called from APP_MasterCleanupRingUnpair and EVEN_MASTER_UNPAIR_DEV_EVT
+0x005990A4	cli_register_log_commands	already ported (prvCommand_registrars.c): 922 drops AT^BTDBG, registers 3 commands
+0x00485F4C	onboarding_route_by_touch_485f4c	already ported (onboarding_data_manager.c, route table ROM 0x7a2ce0); its caller 0x48609e is the not-yet-wired 922 onboarding decoder

@@ -3667,6 +3667,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   - 0x48553c: thread_ble_msgrx address fix, identical.
 - Bar jh: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to je.
 
+### 2026-12-08 11:40 CST: bar ji (sync-framework listener lines; span reviews)
+
+- _PeerData_Listener 922 0x45ff24..0x4600d8 (functions.tsv size 242 is short; spans 0x460016 and 0x46006e are its middle, tail and pool), _UserDataCmd_Listener 922 0x4601b4..0x460388 (the row 0x46020c is mid-function) and _SlaveScheduleModuleDataCmd_Listener 922 0x460470..0x460634: same bodies as 8.4 0x45d8f4 / 0x45db84 / 0x45de40; only the five log lines in each moved, all -9. Nested SINCE in send_begin4.c, send_begin_type1.c and send_begin0.c, same as send_begin3.c already had. _UserDataCmd_TimeoutListener 0x46039c was already ported (0x4e0).
+- Reviewed rows: 0x45ff24, 0x460016, 0x46006e, 0x46020c (address fix), 0x46039c, 0x460470; data 0x5d6f30 (legal pool) and 0x5d002a (watchface pool, same 26 words, addresses only).
+- Already ported, rows only: 0x4b2dae APP_MasterPublishRingLinkReady, 0x4b2f10 APP_MasterPublishRingLinkReadyEvt, 0x4b3718 forget-ring, 0x5990a4 log CLI registrar (BTDBG dropped), 0x485f4c onboarding route lookup (the 922 onboarding decoder 0x48609e is still not wired).
+- Bar ji: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jh.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
