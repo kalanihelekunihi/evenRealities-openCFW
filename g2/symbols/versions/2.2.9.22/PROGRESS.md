@@ -3510,6 +3510,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed spans: 0x55f20e (map page tail + break_exit), 0x4cc65a (12 ble_diag functions, all match).
 - Bar it: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to is. Untestable in sim: navigation error pages.
 
+### 2026-12-07 22:38 CST: tracker-only reviews
+
+- HealthWidget_MainPage_init: real 922 start 0x50eaf8 (functions.tsv 0x50EBCE is mid-body). 0x50eaf8..0x50f57c vs 8.4 0x500234..0x500c8a has no instruction or callee change, only two code-relative literals moved by the 0xe8c4 shift. Address-fix row plus span 0x50f110 row; 0x50ea94 is Health_Page_Reflash's literal pool.
+- Span 0x549f18 (remap gap): AppDiscFindService / AppDiscConfigure already ported (lines 1106/1149).
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
