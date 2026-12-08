@@ -339,3 +339,5 @@ new_address	name	verdict
 0x0044F886	get_selector_style_prop pool	data: literal pool
 0x00475640	am_devices_norflash_qspi_init pool	data: literal pool
 0x005A5BF6	teleprompt_action_app_start mid-function	already ported: real start 0x5a5b0a; config 0x28 (use_audio dropped), lines 0x88..0xde, 10-arg config log and mode-0 audio acquire all gated in teleprompt_fsm.c
+0x0050EBCE	HealthWidget_MainPage_init mid-body row	unchanged: functions.tsv row starts mid-body; the real function is 0x50eaf8..0x50f54e (see 0x50EAF8 row), ndiff vs 8.4 0x500234..0x500c8a shows no change; 0x50f54e..0x50f57c is its literal pool
+0x005E6736	APP_PbTranslateTxEncodeCommResp	unchanged: 0x5e6736..0x5e6868 ndiff vs 8.4 0x5a5bf6..0x5a5d14 only ldr.w encodings; lines 0x80/0x8d same; pb_service_translate.c

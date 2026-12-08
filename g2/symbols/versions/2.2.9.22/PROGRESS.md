@@ -3717,6 +3717,15 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - hciEvtProcessMsg (922 0x583894) has no C (only its strings in radio_strings.c); it stays noC, since porting it would need a new .c file.
 - Bar jp vs base246: all checks pass, old versions SAME.
 
+## 12:50 CST: piece-level tracker; teleprompt handlers; bar jq
+
+- HealthWidget_MainPage_init: the 0x50EAF8 address-fix row was right. The real function is 0x50eaf8..0x50f54e (pool to 0x50f57c), unchanged vs 8.4 0x500234. The 12:26 note that it "shrank to 1346 B" misread the mid-body functions.tsv row 0x50EBCE; that row now has its own reviewed row.
+- Tracker (track4.py, backup v22922/track4.py.bak-1240): covered added units are split into pieces at BL targets and push/stmdb-lr prologues in the 922 binary. A unit counts only when every piece of 16 B or more has a reviewed row, named.tsv entry or 922 cite. Result: 190 of 240 units, 203 uncredited pieces (32356 B) left to audit. The earlier 237/240 over-credited multi-function spans.
+- Gap 0x5a1b3e (credited by one cite, 0x5a1f92) was NOT fully ported. It holds teleprompt_page_event_handler, Teleprompt_common_data_handler and Teleprompt_ui_event_handler. Ported in teleprompt.c (bar jq): lines 0x106/0x145/0x14b/0x152/0x168/0x17f/0x189; foreground id 0x111 is not dimmed; a key in UI state 1 refreshes the activity tick; system exit posts TP_REQ_EXIT with 2; UI exit first calls menu_clear_custom_463388(6) and teleprompt_ui_mode_reset_56d0a0().
+- Gap 0x5e6736: APP_PbTranslateTxEncodeCommResp, unchanged vs 8.4 0x5a5bf6; reviewed row.
+- hciEvtProcessMsg is not "no C": it is built from the vendor hci_evt.c that source_linked_decoders.c includes, with WSF_TRACE_ENABLED off, so none of its stock traces are emitted. Stock 8.4 and 922 emit "LE meta sub event", "cte req failed" and others through the WSF level/strncmp arm. Old-version list: Cordio vendor TUs (hci_evt.c) emit no WSF traces.
+- Bar jq vs base246: all checks pass, old versions SAME.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
@@ -3729,6 +3738,7 @@ already handled for 2.2.9.22 only; the older builds are untouched (byte-identica
 | 3 | attcConnCback | no connId-0 check in the slot loop (WARN "Invalid pCcb->connId in attcReqClear: %d", line 610, return); old C would index the client record at connId-1 | 0x53135a | 0x53694e | 0x536972 | 0x54789a | display_ble_attc_conn_53135a_20261017.c (bar iq) |
 | 4 | AppDbFindByAddr | record match does not test the valid byte +0x30 (stock 7.14/8.4 require +0x2f and +0x30; 6.10 only +0x2f, so 6.10 matches our C) | n/a (matches) | 0x47c690 | 0x47c6b4 | 0x482c04 | display_ble_pair_remove.c audio_ble_pair_record_by_mac (bar io) |
 | 5 | dmAdvActConfig | no DM_TRACE_INFO1 "dmAdvActConfig: state: %d" (line 111) at entry and no DM_TRACE_WARN0 "DmAdvConfig during directed advertising!" (line 119) on the directed reject; log only, logic matches | 0x4b9ac0 | 0x4bdc98 | 0x4bdcbc | 0x4cd7c4 | display_ble_dm_adv_msg_4ba6ac.c (bar ix) |
+- Cordio vendor TUs built by include (hci_evt.c via source_linked_decoders.c) have WSF_TRACE_ENABLED off, so the stock WSF trace arms (e.g. hciEvtProcessMsg \"cte req failed....\", line 2831) are missing in 8.4/7.14/6.10 too (found Dec 8 12:50).
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
