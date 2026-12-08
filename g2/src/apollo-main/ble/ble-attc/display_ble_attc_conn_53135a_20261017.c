@@ -8,6 +8,35 @@ extern void audio_ble_attc_mtu_request(uint8_t, uint16_t);
 extern void audio_ble_attc_req_clear_531af2(uint8_t, uint8_t *, uint8_t);
 extern void audio_ble_attc_write_cmd_callback_530de6(uint8_t, uint8_t *, uint8_t);
 extern void WsfTimerStop(void *);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x54789a: the slot loop starts with the inlined attcReqClear connId check (WARN line 610,
+ * level-1 arm also emits the compact record) and returns for connId 0. The same check is in 8.4
+ * 0x536972 without the compact record; older versions are not changed here. */
+#include "g2_trace_compact.h"
+extern volatile uint8_t audio_ble_trace_level_cell;
+extern int32_t audio_ble_hci_vendor_compare_44b610(const void *,const void *,uint32_t);
+extern uint32_t audio_log_flags(void);
+extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
+extern void audio_ble_wsf_trace(const char *,const char *,...);
+static void attc_conn_invalid_log(uint8_t connection)
+{
+    static const char warn[]="WARN",error[]="ERR",info[]="INFO",att[]="ATT",hci[]="HCI";
+    static const char source[]=G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\att\\attc_main.c";
+    static const char name[]="attcConnCback";
+    static const char message[]="Invalid pCcb->connId in attcReqClear: %d";
+    uint8_t level=0u;
+    if(audio_ble_trace_level_cell!=0u && audio_ble_hci_vendor_compare_44b610(warn,error,3u)==0)level=1u;
+    else if(audio_ble_trace_level_cell!=0u && audio_ble_hci_vendor_compare_44b610(warn,warn,4u)==0)level=2u;
+    else if(audio_ble_trace_level_cell!=0u && audio_ble_hci_vendor_compare_44b610(warn,info,4u)==0)level=3u;
+    else if(audio_ble_trace_level_cell!=0u)level=4u;
+    if(level!=0u) {
+        if((audio_log_flags()&2u)!=0u)audio_log_extended(level,att,source,name,0x262u,message,connection);
+        if(level==1u)G2_TRACE_COMPACT_L1(message,connection);
+    } else if(audio_ble_trace_level_cell==0u || audio_ble_hci_vendor_compare_44b610(att,hci,3u)!=0) {
+        audio_ble_wsf_trace(warn,message,connection);
+    }
+}
+#endif
 static uint16_t read16(const uint8_t *p)
 {
     return (uint16_t)p[0] | ((uint16_t)p[1] << 8);
@@ -36,6 +65,9 @@ void audio_ble_attc_conn_53135a(uint8_t *ccb, const uint8_t *event)
     if (on_deck[2u] != 0u)
         audio_ble_attc_req_clear_531af2(connection, on_deck, status);
     for (uint8_t slot = 0u; slot < 3u; ++slot) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (connection == 0u) { attc_conn_invalid_log(connection); return; }
+#endif
         uint8_t *client = (uint8_t *)(uintptr_t)
             ((uintptr_t)audio_ble_attc_state + (uint32_t)connection * 0x84u +
              (uint32_t)slot * 0x2cu - 0x84u);

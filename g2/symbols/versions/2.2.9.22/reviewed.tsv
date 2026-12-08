@@ -206,3 +206,6 @@ new_address	name	verdict
 0x005C0CEA	brightness page span 0x5c0cb8..0x5c12cd	ported bar ip: brightness app 0x111 (create, bar update, apply_step with notify=1 at 0x5c0db4, area cb, page/ui handlers, init) in setting_manual_brightness_46c1c8.c; registry row 0x6be470 and context 0x200004b4 gated
 0x00470032	settings_set_brightness_level	address fix (real 0x47001c): notify argument already in setting_manual_brightness_46c1c8.c
 0x0046BD98	setting_handle_brightness_setting	ported: only change is notify=0 at 0x46be94, already in setting_type1_brightness_466bec.c
+0x0054789A	attcConnCback	ported bar iq: connId-0 check in the slot loop (inlined attcReqClear WARN line 610 + compact L1) gated 922 in display_ble_attc_conn_53135a_20261017.c; 8.4 has the same check without the compact record (old versions unchanged)
+0x004B29DC	APP_MasterSysStartTryConnectRing	ported: lines 3264..3285 and APP_BleReconnRetryReset 0x4b2328 already in display_ble_master_start_connect.c
+0x005CBD4E	conversate_action_app_open	ported: lines 139/146/156/168, ctx[15] clear, lang key copy and lang list already in conversate_action_app_open_5b4a90.c

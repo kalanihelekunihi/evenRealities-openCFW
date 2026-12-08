@@ -3484,6 +3484,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed: settings_set_brightness_level (address fix), setting_handle_brightness_setting.
 - Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs io. Untestable in sim: the page itself (needs menu input).
 
+## Bar iq (Dec 7 2026, 22:10 CST): attcConnCback 0x54789a
+- display_ble_attc_conn_53135a_20261017.c (922 gated): the slot loop returns for connId 0 after the inlined attcReqClear WARN "Invalid pCcb->connId in attcReqClear: %d" (line 610, level-1 arm adds the compact record). 8.4 0x536972 has the same check minus the compact record: candidate old-version correction, NOT applied.
+- Reviewed (already ported): APP_MasterSysStartTryConnectRing, conversate_action_app_open.
+- Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs ip. Untestable: connId-0 path.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
