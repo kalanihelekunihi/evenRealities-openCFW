@@ -3554,6 +3554,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - track4.py (gitignored, build/vdiff/2.2.9.22): a remap-gap span now counts as covered when a reviewed.tsv row address lies inside the gap (before, reviewed rows only credited new-body spans). Covered 134 -> 137.
 - Tracker track-iw: changed-todo 101, changed-noC 79, uncovered added spans 103 / 16782 B (was 106 / 18778).
 
+### 2026-12-07 23:10 CST: bar ix (dmAdvActConfig traces, span 0x4cd7c4)
+
+- Span 0x4cd7c4 is dmAdvActConfig (functions.tsv lists it as removed; 8.4 0x4bdcbc, 7.14 0x4bdc98, 6.10 0x4b9ac0). Our C (audio_ble_dm_adv_config_4b9ac0) has the right logic but none of the stock traces, in any version.
+- 922 only: DM_TRACE_INFO1 "dmAdvActConfig: state: %d" (line 111, arg control[0x1d]) at entry and DM_TRACE_WARN0 "DmAdvConfig during directed advertising!" (line 119) when state is 0 and the adv type is 1 or 4. Same level cascade as the dmAdvHciHandler trace (ERR/WARN/INFO compares, else level 4, else WSF trace unless DM vs HCI). The level-1 arm writes the 922 rate-limited compact record (0x04400000 / 0x04000000). Compiled lines, masks and callees checked against 0x4cd7c4..0x4cda6f.
+- Old-version list item 5 added (nothing applied).
+- Bar ix: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iw. Untestable in the sim: the trace output.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
@@ -3565,6 +3572,7 @@ already handled for 2.2.9.22 only; the older builds are untouched (byte-identica
 | 2 | attsIndConnCback | no connId-0 check in the DM_CONN_CLOSE_IND bearer loop (WARN "Invalid pCcb->connId in AttsIndClear: %d", line 277, return); old C would index ccb[-1] | 0x533a40 | 0x539034 | 0x539058 | 0x54d73c | atts_ind variant (bar ig) |
 | 3 | attcConnCback | no connId-0 check in the slot loop (WARN "Invalid pCcb->connId in attcReqClear: %d", line 610, return); old C would index the client record at connId-1 | 0x53135a | 0x53694e | 0x536972 | 0x54789a | display_ble_attc_conn_53135a_20261017.c (bar iq) |
 | 4 | AppDbFindByAddr | record match does not test the valid byte +0x30 (stock 7.14/8.4 require +0x2f and +0x30; 6.10 only +0x2f, so 6.10 matches our C) | n/a (matches) | 0x47c690 | 0x47c6b4 | 0x482c04 | display_ble_pair_remove.c audio_ble_pair_record_by_mac (bar io) |
+| 5 | dmAdvActConfig | no DM_TRACE_INFO1 "dmAdvActConfig: state: %d" (line 111) at entry and no DM_TRACE_WARN0 "DmAdvConfig during directed advertising!" (line 119) on the directed reject; log only, logic matches | 0x4b9ac0 | 0x4bdc98 | 0x4bdcbc | 0x4cd7c4 | display_ble_dm_adv_msg_4ba6ac.c (bar ix) |
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.

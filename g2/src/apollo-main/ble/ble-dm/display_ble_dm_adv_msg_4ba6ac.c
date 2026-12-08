@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "g2_trace_compact.h"
 
 /* Cordio legacy advertising action order, stock table at 0x75f550. */
 typedef void (*audio_dm_adv_action_t)(void *message);
@@ -27,14 +28,102 @@ void audio_ble_dm_adv_remove_set_4ba33c(void *message) { (void)message; }
 void audio_ble_dm_adv_clear_sets_4ba33e(void *message) { (void)message; }
 void audio_ble_dm_adv_set_rand_addr_4ba340(void *message) { (void)message; }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t audio_ble_hci_vendor_log_enabled_4c9c50(void);
+extern int32_t audio_ble_hci_vendor_compare_44b610(const void *, const void *, uint32_t);
+extern uint32_t audio_log_flags(void);
+extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
+extern void audio_ble_hci_wsf_trace(const char *, const char *, ...);
+
+/* dmAdvActConfig traces: DM_TRACE_INFO1 "state" at entry (line 111) and DM_TRACE_WARN0 on the
+ * directed-advertising reject (line 119). Present in stock 2.2.6.10 0x4b9ac0, 2.2.7.14 0x4bdc98,
+ * 2.2.8.4 0x4bdcbc and 2.2.9.22 0x4cd7c4 but missing in our C for every version; added for
+ * 2.2.9.22 only (old-version list, PROGRESS). 2.2.9.22 0x4cd7c4..0x4cda6f: the level-1 arm also
+ * writes the rate-limited compact record (INFO 0x04400000, WARN 0x04000000). */
+static const char cfg_error_tag[] = "ERR";
+static const char cfg_warning_tag[] = "WARN";
+static const char cfg_info_tag[] = "INFO";
+static const char cfg_module[] = "DM";
+static const char cfg_hci_tag[] = "HCI";
+static const char cfg_source[] =
+    G2_STOCK_ROOT "\\third_party\\cordio\\ble-host\\sources\\stack\\dm\\dm_adv_leg.c";
+static const char cfg_function[] = "dmAdvActConfig";
+static const char cfg_state_msg[] = "dmAdvActConfig: state: %d";            /* ROM 0x7933a8 */
+static const char cfg_directed_msg[] = "DmAdvConfig during directed advertising!"; /* ROM 0x7638e0 */
+
+/* Level from the tag as the stock DM_TRACE macros do; 0 means "WSF trace fallback". */
+static uint8_t cfg_trace_level(const char *tag)
+{
+    if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u &&
+        audio_ble_hci_vendor_compare_44b610(tag, cfg_error_tag, 3u) == 0)
+        return 1u;
+    if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u &&
+        audio_ble_hci_vendor_compare_44b610(tag, cfg_warning_tag, 4u) == 0)
+        return 2u;
+    if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u &&
+        audio_ble_hci_vendor_compare_44b610(tag, cfg_info_tag, 4u) == 0)
+        return 3u;
+    if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u)
+        return 4u;
+    return 0u;
+}
+
+static uint8_t cfg_trace_fallback(void)
+{
+    return audio_ble_hci_vendor_log_enabled_4c9c50() == 0u ||
+           audio_ble_hci_vendor_compare_44b610(cfg_module, cfg_hci_tag, 3u) != 0;
+}
+
+static void cfg_trace_state(void)
+{
+    const uint8_t level = cfg_trace_level(cfg_info_tag);
+    if (level == 0u) {
+        if (cfg_trace_fallback())
+            audio_ble_hci_wsf_trace(cfg_info_tag, cfg_state_msg, audio_ble_dm_adv_control[0x1du]);
+        return;
+    }
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(level, cfg_module, cfg_source, cfg_function, 111u, cfg_state_msg,
+                           audio_ble_dm_adv_control[0x1du]);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(cfg_state_msg, audio_ble_dm_adv_control[0x1du]);
+}
+
+static void cfg_trace_directed(void)
+{
+    const uint8_t level = cfg_trace_level(cfg_warning_tag);
+    if (level == 0u) {
+        if (cfg_trace_fallback())
+            audio_ble_hci_wsf_trace(cfg_warning_tag, cfg_directed_msg);
+        return;
+    }
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(level, cfg_module, cfg_source, cfg_function, 119u, cfg_directed_msg);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(cfg_directed_msg);
+}
+#endif
+
 void audio_ble_dm_adv_config_4b9ac0(void *message)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    cfg_trace_state();
+    if (audio_ble_dm_adv_control[0x1du] != 0u)
+        return;
+    if (audio_ble_dm_adv_control[0x18u] == 1u || audio_ble_dm_adv_control[0x18u] == 4u) {
+        cfg_trace_directed();
+        return;
+    }
+    const uint8_t *bytes = (const uint8_t *)message;
+    audio_ble_dm_adv_config_lower_4b9a80(bytes[5u], bytes[6u], bytes + 7u);
+#else
     if (audio_ble_dm_adv_control[0x1du] == 0u &&
         audio_ble_dm_adv_control[0x18u] != 1u &&
         audio_ble_dm_adv_control[0x18u] != 4u) {
         const uint8_t *bytes = (const uint8_t *)message;
         audio_ble_dm_adv_config_lower_4b9a80(bytes[5u], bytes[6u], bytes + 7u);
     }
+#endif
 }
 
 void audio_ble_dm_adv_set_data_4b9d24(void *message)
