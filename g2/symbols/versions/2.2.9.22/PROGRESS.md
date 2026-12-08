@@ -3737,9 +3737,9 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar js vs base246: all checks pass, old versions SAME (8.4/7.14/6.10 still have no traces there; see the old-version list).
 - Generated Cordio units already carry the 922 compact arm. v22922/cordstrip.py and ndfilt.py compare the 8.4 and 922 bodies with the compact arms removed (mnemonics + strings), and v22922/cordrate.out compares the stock limiter (0x43d760) call count with ours in the bar js ELF.
 
-## 13:16 CST: Cordio changed rows already ported (reviewed rows, no source change)
+## 13:08 CST: Cordio changed rows already ported (reviewed rows, no source change)
 
-- 31 Cordio rows built from generated units differ from 8.4 only by the compact arm and register/pool noise, and our limiter count equals stock: recorded as reviewed rows. They include smpSmExecute, smpSendKey, attcDiscProcCharDecl, AttcDiscServiceCmpl, dmConnCcbAlloc, AttcIndConfirm, attsConnCback, AttcDiscCharCmpl and attcDiscProcDescPair.
+- 30 Cordio rows built from generated units differ from 8.4 only by the compact arm and register/pool noise, and our limiter count equals stock: recorded as reviewed rows. They include smpSmExecute, smpSendKey, attcDiscProcCharDecl, AttcDiscServiceCmpl, dmConnCcbAlloc, AttcIndConfirm, attsConnCback, AttcDiscCharCmpl and attcDiscProcDescPair.
 - dmConnUpdExecute: also reviewed. GCC drops the unreachable ERR "Invalid action set ID" branch in every version, so we have 1 limiter call against stock's 2.
 - hciDrvWrite: reviewed; the new error_check (1, 0) args are already in display_ble_hci_driver_write.c.
 - hci_evt rows (hciEvtProcessMsg, the IQ reports) are credited by the bar js cites.
