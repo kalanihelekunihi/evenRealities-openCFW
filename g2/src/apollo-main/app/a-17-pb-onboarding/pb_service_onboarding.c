@@ -245,6 +245,7 @@ static inline __attribute__((always_inline)) void onboarding_open_stream(g2_pb_o
     (void)audio_uart_display_area_copy_439c04(stream, &initial, sizeof *stream);
 }
 
+/* 2.2.9.22 APP_PbTxEncodeOnboardingConfig 0x4b8f8c: lines 120/140/143, 6-byte config copy. */
 uint32_t APP_PbTxEncodeOnboardingConfig(uint8_t magic, const g2_onboarding_config_t *config)
 {
     ONB_CHECK_NULL(config, fault_tx_config, fn_tx_config, G2_FW_SINCE(2, 2, 9, 22, 0x78u, 0x77u));

@@ -294,6 +294,7 @@ void teleprompt_timer_mgr_deinit_5891b6(void)
 
 /* Polled from the UI tick. Deadlines compare as signed tick differences.
  * 2.2.7.14 0x58ea90: the auto-scroll target comes from get_scroll_y_by_offset. */
+/* 2.2.9.22 teleprompt_timer_mgr_process_auto_reflash 0x5a25ae: line 326, scroll_mode at ctrl +0x28 via the struct. */
 void teleprompt_timer_mgr_process_auto_reflash_58922c(void)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;

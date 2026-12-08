@@ -3918,6 +3918,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - All 922-gated. Old builds keep the 8.4 order and lines 0x89/0x8b/0xb5. Checked in our 922 link: INP_ThreadHandler calls ResourceInit, then HardwareInit.
 - Bar ds5 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
 
+## 16:00 CST: health highlight Tx, text-stream compare, teleprompt/menu/onboarding noC rows (bar ds6)
+
+- APP_PbTxEncodeHealthMultHighlight 0x572FBC (live behavior, now ported): the count is capped at 3 with a new L2 log at line 0x1a4 ("ACK highlight count=%u exceeds capacity=%u, truncating", compact 0x08800000). The insight status byte (+0x315) is echoed to message +0x319, and the txLen/encode lines are 0x1b7/0x1ba. Checked in our link.
+- text_stream_prepare_input 0x56C1F4 (live behavior, now ported): modes 0/2 compare the new text with the pending text (+4) instead of the current text (+0). This is the only changed function in the text-stream module. The tracker could not see our C because the file cites only the 6.10 address.
+- Line moves (live mismatches, now fixed): teleprompt_action_ai_sync 0x5A6344 (380/385/391/395), teleprompt_ui_scroll_bar_set_value 0x56DC74 (787), menu_response_info_cmd 0x463BFC (987).
+- Checked with ndiff, already right in C, now cited: teleprompt_action_scroll_sync 0x5A64D0, teleprompt_ui_deinit 0x56D7A6 (row is 4 bytes into 0x56d7a2), teleprompt_ui_file_list_prev/next_check 0x56DD94/0x56DDDC, teleprompt_ui_main_input 0x56DEB6 (scroll_mode via struct), teleprompt_ui_scroll_sync_send 0x56E0CC, teleprompt_ui_scroll_event_cb 0x56E168, teleprompt_timer_mgr_process_auto_reflash 0x5A25AE, scroll_anim_complete_cb 0x46464E (menu item stride via struct), APP_PbTxEncodeOnboardingConfig 0x4B8F8C.
+- Bar ds6 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

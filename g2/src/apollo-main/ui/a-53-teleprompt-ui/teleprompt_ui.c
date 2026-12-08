@@ -694,6 +694,7 @@ void teleprompt_ui_init_55448e(void *parent)
         (void)compress_log_output(0x0c000000u, init_done_short, init_done_short);
 }
 
+/* 2.2.9.22 teleprompt_ui_deinit (functions.tsv row 0x56d7a6 is 4 bytes in): memset size via the struct. */
 /* 2.2.9.22 0x56d7a2: stops the mode timer; line 0x23a. */
 void teleprompt_ui_deinit_55462e(void)
 {
@@ -990,6 +991,7 @@ static const char bar_update_fmt_short[] = "[teleprompt.ui]scrollbar update: top
 
 /* 2.2.7.14 0x55a734 (teleprompt_ui_scroll_bar_update, difft v22714-i): thumb position from the
  * top global line of the line view; replaces the page/line form above. */
+/* 2.2.9.22 teleprompt_ui_scroll_bar_set_value 0x56dc74: same body, line 787. */
 void teleprompt_ui_scroll_bar_set_value_55a734(int32_t top)
 {
     const g2_teleprompt_fsm_ctrl_t *ctrl = &g2_teleprompt_fsm_ctrl;
@@ -1016,7 +1018,7 @@ void teleprompt_ui_scroll_bar_set_value_55a734(int32_t top)
     if (y < 0)
         y = 0;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_bar_update, 0x227u, bar_update_fmt, top,
+        audio_log_extended(4u, module_tag, source_file, fn_bar_update, G2_FW_SINCE(2, 2, 9, 22, 0x313u, 0x227u), bar_update_fmt, top,
                            ctrl->total_lines, visible, scrollable, y, travel);
     if (log_compressed_on())
         (void)compress_log_output(0x11800000u, bar_update_fmt_short, bar_update_fmt_short, top,
@@ -1032,6 +1034,7 @@ void teleprompt_ui_scroll_to_top_554e9c(void)
 
 /* File list scroll-up check: 0xaa = already at the first file (bounce),
  * 1 = move, 0 = a file request is still running. */
+/* 2.2.9.22 teleprompt_ui_file_list_prev_check 0x56dd94 and next_check 0x56dddc: same bodies (ndiff vs 8.4: literal pool only). */
 uint32_t teleprompt_ui_file_list_prev_check_554ea8(void)
 {
     (void)teleprompt_ui_file_count_555710();
@@ -1139,6 +1142,7 @@ static void scroll_or_request(g2_teleprompt_ui_t *ui, int32_t target, uint8_t re
 
 /* Main reading screen input. event + 0x10 points at {speed, offset}.
  * 2.2.7.14 0x55a972: targets come from get_scroll_y_by_offset. */
+/* 2.2.9.22 teleprompt_ui_main_input 0x56deb6: only scroll_mode moves to ctrl +0x28, via the struct. */
 void teleprompt_ui_main_input_554fae(uint32_t code, const uint8_t *event)
 {
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
@@ -1257,6 +1261,7 @@ void teleprompt_ui_scroll_container_scroll_end_check_555200(uint8_t force)
 static const char sync2_fmt[] = "scroll sync send: page_id=%d, line_id=%d"; /* ROM 0x74c6a8 */
 static const char sync2_fmt_short[] = "[teleprompt.ui]scroll sync send: page_id=%d, line_id=%d"; /* ROM 0x72b5a8 */
 
+/* 2.2.9.22 teleprompt_ui_scroll_sync_send 0x56e0cc: 8-byte ScrollSync (no mode), line 1018. */
 /* 2.2.7.14 0x55ab88 (difft v22714-l): master sends the top line of the line view as
  * page/line, mode 0. */
 void teleprompt_ui_scroll_sync_send_5553c8(void)
@@ -1304,6 +1309,7 @@ void teleprompt_ui_scroll_sync_send_5553c8(void)
 extern void teleprompt_line_view_rebalance(void);            /* 2.2.7.14 0x5904e8 */
 void teleprompt_ui_scroll_bar_set_value_55a734(int32_t top);
 
+/* 2.2.9.22 teleprompt_ui_scroll_event_cb 0x56e168: same body (ndiff vs 8.4: literal pool only). */
 /* 2.2.7.14 0x55ac28 (difft v22714-k): scroll end refills the line view and syncs the phone;
  * scrolling moves the scroll bar to the top line. */
 void teleprompt_ui_scroll_event_cb_55545c(const void *event)

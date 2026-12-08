@@ -364,6 +364,7 @@ int32_t menu_builtin_app_info_get_460450(int32_t app_id, const void **icon, char
 }
 
 /* Encode the response {cmd 1, magicRandom, which 4, status} and send it as PB type 1 / cmd 3. */
+/* 2.2.9.22 menu_response_info_cmd 0x463bfc: same body, encode-fail line 987. */
 uint32_t menu_response_info_cmd_4604c2(uint8_t magic_random, uint8_t status)
 {
     g2_menu_pb_msg_t *msg = &g2_menu_response_msg;
@@ -380,7 +381,7 @@ uint32_t menu_response_info_cmd_4604c2(uint8_t magic_random, uint8_t status)
     (void)audio_uart_display_area_copy_439c04(&stream, &tmp, sizeof stream);
     if (audio_pb_encode(&stream, g2_menu_pb_msgdesc, msg) == 0u) {
         /* ROM 0x73ff78 / 0x720360 */
-        MENU_LOG(fn_response, 1u, 0x147u, 0x04000000u, "menu page response info cmd encode failed");
+        MENU_LOG(fn_response, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x3dbu, 0x147u), 0x04000000u, "menu page response info cmd encode failed");
         return 0u;
     }
     return Thread_MsgPbTxByBle(1u, 3u, g2_menu_encode_buffer, (uint16_t)stream.bytes_written);
@@ -570,6 +571,7 @@ static void menu_execute_fifo_event(const uint8_t *event)
     menu_execute_fifo_event(event); \
 } while (0)
 
+/* 2.2.9.22 scroll_anim_complete_cb 0x46464e: lines 1194/1202, 0x48-byte item stride via the struct. */
 void menu_scroll_anim_complete_cb_460e24(void)
 {
     int32_t scroll = audio_uart_lv_scroll_top_44e4aa(g2_menu_list_obj);

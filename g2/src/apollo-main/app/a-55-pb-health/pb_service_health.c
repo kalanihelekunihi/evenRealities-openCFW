@@ -120,6 +120,8 @@ static const char mhl_info922[] = "pMultHighlight: Highlight_count=%d, status=%d
 static const char mhl_info922_s[] = "[pb.health]pMultHighlight: Highlight_count=%d, status=%d";    /* ROM 0x7395fc */
 static const char mhl_ok922[] = "Health mult highlight saved successfully: count=%d, status=%d";  /* ROM 0x72e1d0 */
 static const char mhl_ok922_s[] = "[pb.health]Health mult highlight saved successfully: count=%d, status=%d"; /* ROM 0x712ecc */
+static const char mhl_trunc[] = "ACK highlight count=%u exceeds capacity=%u, truncating";                 /* ROM 0x7449d4 */
+static const char mhl_trunc_s[] = "[pb.health]ACK highlight count=%u exceeds capacity=%u, truncating";    /* ROM 0x723f8c */
 #endif
 
 static const g2_fault_record_t fault_rx_single = {0u, 0u, 0u, source_file, fn_rx_single, 0x6du};       /* ROM 0x781e80 */
@@ -318,6 +320,24 @@ uint32_t APP_PbTxEncodeHealthMultHighlight(uint8_t magic, const g2_health_pb_mul
         return null_input(&fault_tx_mult_hl, 0x190u);
     g2_pb_ostream_t stream;
     uint8_t *msg = msg_begin(&stream, 4u, magic, 6u);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 APP_PbTxEncodeHealthMultHighlight 0x572fbc: count capped at the 3 item slots
+     * (line 0x1a4), insight status byte (+0x315) echoed at +0x319, lines 0x1b7/0x1ba. */
+    uint16_t count = highlights->count;
+    if (count > 3u) {
+        LOG_E(2u, fn_tx_mult_hl, 0x1a4u, mhl_trunc, (uint32_t)count, 3u);
+        LOG_C(0x08800000u, mhl_trunc_s, (uint32_t)count, 3u);
+        count = 3u;
+    }
+    *(uint16_t *)(void *)(msg + 0x004) = count;
+    for (uint16_t i = 0u; i < count; i++) {
+        msg[0x006 + (uint32_t)i * 0x106u] = highlights->item[i].type;
+        msg[0x10a + (uint32_t)i * 0x106u] = highlights->item[i].flag104;
+    }
+    msg[0x318] = 0u;
+    msg[0x319] = highlights->status;
+    return msg_send(&stream, fn_tx_mult_hl, 0x1b7u, 0x1bau);
+#else
     *(uint16_t *)(void *)(msg + 0x004) = highlights->count;
     for (int32_t i = 0; i < (int32_t)highlights->count; i++) {
         msg[0x006 + (uint32_t)i * 0x106u] = highlights->item[i].type;
@@ -325,4 +345,5 @@ uint32_t APP_PbTxEncodeHealthMultHighlight(uint8_t magic, const g2_health_pb_mul
     }
     msg[0x318] = 0u;
     return msg_send(&stream, fn_tx_mult_hl, 0x1adu, 0x1b0u);
+#endif
 }

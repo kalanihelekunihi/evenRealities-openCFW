@@ -177,31 +177,32 @@ int32_t teleprompt_action_page_data_58d000(g2_teleprompt_fsm_ctrl_t *ctrl, const
     return 0;
 }
 
+/* 2.2.9.22 teleprompt_action_ai_sync 0x5a6344: lines 380/385/391/395; ai_sync at ctrl +0x2c via the struct. */
 int32_t teleprompt_action_ai_sync_58d0d0(g2_teleprompt_fsm_ctrl_t *ctrl, const g2_teleprompt_ai_sync_t *sync)
 {
     if (sync == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 7, 14, 0x164u, 0x154u), ai_sync_null);
+            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 9, 22, 380u, G2_FW_SINCE(2, 2, 7, 14, 0x164u, 0x154u)), ai_sync_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, ai_sync_null_short, ai_sync_null_short);
         return -1;
     }
     if (ctrl->mode != 0u) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 7, 14, 0x169u, 0x159u), ai_not_ai);
+            audio_log_extended(1u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 9, 22, 385u, G2_FW_SINCE(2, 2, 7, 14, 0x169u, 0x159u)), ai_not_ai);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, ai_not_ai_short, ai_not_ai_short);
         return 0;
     }
     if (teleprompt_ui_state_get_5540b2() != TELEPROMPT_UI_MAIN) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x15fu), ai_not_main);
+            audio_log_extended(2u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 9, 22, 391u, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x15fu)), ai_not_main);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, ai_not_main_short, ai_not_main_short);
         return 0;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 7, 14, 0x173u, 0x163u), ai_sync_fmt,
+        audio_log_extended(3u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 9, 22, 395u, G2_FW_SINCE(2, 2, 7, 14, 0x173u, 0x163u)), ai_sync_fmt,
                            sync->page_id, sync->line_id, sync->char_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0cc00000u, ai_sync_fmt_short, ai_sync_fmt_short,
@@ -211,6 +212,7 @@ int32_t teleprompt_action_ai_sync_58d0d0(g2_teleprompt_fsm_ctrl_t *ctrl, const g
     return 0;
 }
 
+/* 2.2.9.22 teleprompt_action_scroll_sync 0x5a64d0: same body as 8.4, lines 416/420. */
 int32_t teleprompt_action_scroll_sync_58d228(g2_teleprompt_fsm_ctrl_t *ctrl, const g2_teleprompt_scroll_sync_t *sync)
 {
     (void)ctrl;
