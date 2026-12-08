@@ -12,6 +12,7 @@
  * Sub-commands are matched case-insensitively (strncasecmp). */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include "../a-59-cli-commands/cli_commands.h"
 
 #define TP_TOKEN_BYTES 16u
@@ -69,6 +70,16 @@ static const char s_cfg_readback_failed[] =
 static const char s_cfg_mismatch[] =
     "Gesture cfg write mismatch: wrote threshold=%u, read back threshold=%u\r\n"; /* ROM 0x6f5820 */
 static const char s_cfg_verified[] = "Gesture cfg updated and verified successfully.\r\n"; /* ROM 0x72c3a8 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x59a4c6: after a verified write the new long-press threshold is also pushed to the ring
+ * (ring_mode_update, ring task message 0x1000) when this side owns the ring link. */
+extern uint32_t UX_GetSelfRingStatus(void);                       /* 2.2.9.22 0x47eeb2 */
+extern int32_t audio_uart_ring_mode_update_472362(uint32_t mode); /* ring_mode_update, 2.2.9.22 0x477f5e */
+static const char s_ring_queued[] = "Ring touch threshold update queued: %u ms.\r\n"; /* 2.2.9.22 ROM 0x75c258 */
+static const char s_ring_queue_failed[] = "Ring touch threshold update queue failed.\r\n"; /* 2.2.9.22 ROM 0x768168 */
+static const char s_ring_not_connected[] =
+    "Ring not connected to this side, skip ring update.\r\n"; /* 2.2.9.22 ROM 0x745144 */
+#endif
 static const char s_tp_invalid[] = "tp: invalid parameter.\r\n%s"; /* ROM 0x7703f8 */
 static const char s_state[] = "state";             /* ROM 0x78e3cc */
 
@@ -154,6 +165,16 @@ static void tp_cfg_write(const char *value_text, int32_t value_length)
     }
     audio_ble_hci_boot_log_4733ee(s_cfg_verified);
     tp_print_gesture_cfg_581a2e(&readback);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (UX_GetSelfRingStatus() != 0u) {
+        if (audio_uart_ring_mode_update_472362(readback) == 0)
+            audio_ble_hci_boot_log_4733ee(s_ring_queued, readback);
+        else
+            audio_ble_hci_boot_log_4733ee(s_ring_queue_failed);
+    } else {
+        audio_ble_hci_boot_log_4733ee(s_ring_not_connected);
+    }
+#endif
 }
 
 int32_t cli_cmd_tp_581a40(char *write_buffer, size_t write_buffer_len, const char *command_string)

@@ -181,3 +181,7 @@ new_address	name	verdict
 0x00598CCE	prvCommand_AT_LOGTYPE	address fix: the tracker row points at the registrar literal pool; the 2.2.9.22 function is 0x598dfc..0x5990a0 (push r3-r5,lr) and is unchanged vs 8.4 0x585a4c (see the 0x00598DFC row)
 0x004DA202	APP_BleRingProcMsg	ported: ndiff vs 8.4 0x4C8E60 = lines 313..391 plus the ring rx-stats reset 0x4da4a2 on 0x27, all already in display_ble_ring_proc_msg_4c4910.c
 0x0048101C	FUN_0047ab68	ported 2026-12-07 bar ik (_verifyRecordAtSlot): ndiff vs 8.4 0x47AB8C..0x47af1a = log lines 563..605 -> 907..949 (plus one unreachable and.w after a b.n at 0x4811e4); display_ble_privacy_nvm_write.c app_db_verify_record_at_slot
+0x004D474C	_anccAttrHandler	ported 2026-12-07 bar il (_anccParseAppAttributes): ndiff vs 8.4 0x4C34F4 = 8 log lines +4 only; display_ble_ancc_attr_parser.c
+0x004D4AC0	FUN_004c3844	ported 2026-12-07 bar il (_anccAttrHandler): ndiff vs 8.4 0x4C3868 = lines 712/797/843 -> 716/801/847 only; display_ble_ancc_attr_parser.c
+0x0059A21C	prvCommand_tp	ported 2026-12-07 bar il: ndiff vs 8.4 0x5870A4 = stack-slot swap (same semantics) plus the new ring push after a verified cfg write (0x59a4c6: UX_GetSelfRingStatus, ring_mode_update, 3 messages); prvCommand_touch.c
+0x004BD48C	DEV_BoxDetectMsgProcess	ported: ndiff vs 8.4 0x4AE010 = lines, the 0x4744c8/0x4b2774 calls, osTimerStop + 0x4ad1ee gate; all already in service_box_detect.c

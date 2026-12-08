@@ -3451,6 +3451,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed only: APP_BleRingProcMsg (already ported), prvCommand_AT_LOGTYPE address-fix row 0x598CCE.
 - Bar ik: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ij.
 
+### 2026-12-07 21:32 CST: bar il (ANCC parser lines, tp cfg ring push) and reviews
+
+- _anccParseAppAttributes (922 0x4d474c, tracker _anccAttrHandler) and _anccAttrHandler (922 0x4d4ac0, tracker FUN_004c3844): every log line +4 (11 lines), G2_FW_SINCE in display_ble_ancc_attr_parser.c.
+- prvCommand_tp (922 0x59a21c): after "Gesture cfg updated and verified" stock now pushes the new long-press threshold to the ring when this side owns it (UX_GetSelfRingStatus 0x47eeb2, ring_mode_update 0x477f5e = ring task msg 0x1000) and prints queued / queue failed / ring not connected. Ported for 922 in prvCommand_touch.c (+ g2_fw_version.h include); checked in the built ELF. Untestable (CLI tp cfg write with a ring).
+- Reviewed only: DEV_BoxDetectMsgProcess (already ported).
+- Deferred with the conversate rewrite: conversate_ui_action_display_main_page (922 0x5c943c) only adds a tail call into the new 922 block 0x5c71b0 (0x5c74f8 -> 0x5c7478(1)); port together with that added span.
+- Bar il: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ik.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
