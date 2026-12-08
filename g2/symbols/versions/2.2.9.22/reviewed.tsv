@@ -178,3 +178,6 @@ new_address	name	verdict
 0x0056692C	navigation_update_mode_item_styles	ported 2026-12-07 bar ij: child 0 icon / child 1 label; icon image_opa 90 unselected (0x566976), 255 selected (0x5669fc); navigation_ui_select.c
 0x004B1880	APP_MasterConnectEvent	ported: ndiff vs 8.4 0x4A36B0 = lines 2703..2786, three 0x4ad1c0 storm gates (LOG_NS) and the 0x300 retarget intent, all already in display_ble_master_connect_event.c
 0x00598DFC	prvCommand_AT_LOGTYPE	unchanged (tracker row 0x598CCE is the registrar pool): real body 0x598dfc..0x5990a0 vs 8.4 0x585a4c..0x585cf4 differs only in literal-load encodings and callee addresses; AT^BTDBG removal already gated in prvCommand_log.c
+0x00598CCE	prvCommand_AT_LOGTYPE	address fix: the tracker row points at the registrar literal pool; the 2.2.9.22 function is 0x598dfc..0x5990a0 (push r3-r5,lr) and is unchanged vs 8.4 0x585a4c (see the 0x00598DFC row)
+0x004DA202	APP_BleRingProcMsg	ported: ndiff vs 8.4 0x4C8E60 = lines 313..391 plus the ring rx-stats reset 0x4da4a2 on 0x27, all already in display_ble_ring_proc_msg_4c4910.c
+0x0048101C	FUN_0047ab68	ported 2026-12-07 bar ik (_verifyRecordAtSlot): ndiff vs 8.4 0x47AB8C..0x47af1a = log lines 563..605 -> 907..949 (plus one unreachable and.w after a b.n at 0x4811e4); display_ble_privacy_nvm_write.c app_db_verify_record_at_slot

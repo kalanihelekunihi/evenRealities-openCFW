@@ -3445,6 +3445,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Untestable in the sim: the navigation travel-mode page (needs a navigation session from the phone).
 - Bar ij: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink 6.10/7.14/8.4 bins identical to ii.
 
+### 2026-12-07 21:27 CST: bar ik (bond-DB NVM verify/persist/delete lines) and reviews
+
+- _verifyRecordAtSlot (922 0x48101c, tracker FUN_0047ab68): log lines 563/578/589/597/605 -> 907/922/933/941/949. _persistRecordAtSlot (922 0x4813b8, added span): 632/641 -> 976/985. _invalidateNvmSlots (922 0x4814c0): unchanged, cited. AppDbDeleteRecord (922 0x482098, added span): 990 -> 1339. All in display_ble_privacy_nvm_write.c; checked in the built ELF. Untestable (NVM verify failures).
+- Reviewed only: APP_BleRingProcMsg (already ported), prvCommand_AT_LOGTYPE address-fix row 0x598CCE.
+- Bar ik: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ij.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
