@@ -98,10 +98,11 @@ void audio_ble_slave_open_watchdog(uint32_t event) {
         "[ble.Slave]_bleSlaveSyncConnectEvt event = %d",event&0xffu);
     audio_ble_slave_security_state((uint8_t)event);
 }
-/* Stock 0x0046EFFC (slave_post_unpair_event_0046effc) */
+/* Stock 0x0046EFFC (slave_post_unpair_event_0046effc); 2.2.9.22 APP_SlaveStartSecurityRequestEvent 0x4745F0:
+ * unchanged body, line 794 -> 1463. */
 void audio_ble_slave_disconnect_followup(uint32_t trusted) {
     audio_ble_slave_mode_context[0x20u]=(trusted!=0u);
-    LOG(4u,"APP_SlaveStartSecurityRequestEvent",G2_FW_SINCE(2, 2, 7, 14, 0x31au, 0x2e4u),0x10400000u,
+    LOG(4u,"APP_SlaveStartSecurityRequestEvent",G2_FW_SINCE(2, 2, 9, 22, 1463u, G2_FW_SINCE(2, 2, 7, 14, 0x31au, 0x2e4u)),0x10400000u,
         "STrustedDevices = %d","[ble.Slave]STrustedDevices = %d",
         audio_ble_slave_mode_context[0x20u]);
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);

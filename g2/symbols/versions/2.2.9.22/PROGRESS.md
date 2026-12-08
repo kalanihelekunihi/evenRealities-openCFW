@@ -3855,6 +3855,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - WearDetect_HandleStatusChange 0x4AC35A: cite only (ring cparam hooks, menu display-off clear and lines 101/124/134 were already gated).
 - Bar cd2: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
 
+## 15:01 CST: APP_SlaveStartSecurityRequestEvent line, stage cd3 (bar cd3)
+
+- APP_SlaveStartSecurityRequestEvent 0x4745F0: unchanged body, line 794 -> 1463 (ELF checked).
+- Bar cd3: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
+- Tracker after cd3: changed-done 467, changed-todo 34, changed-noC 47, remap-done 90, units 240/240.
+- Next: BoxDetect_SetForceOutBox (two new calls 0x4744c8(1), 0x4b2774(1) after a forced out-box; callees not yet identified), evenhub_SendIMUEvent / SystemExitEvent / response_imu_ctr (struct offsets 0x3758->0x4088, 0x38ec->0x433e), APP_BleHwErrorReset, _bleSlaveSecReq, the OTA export rows, appBleStart / bleDelayedStartCback / GPIO0_607F_IRQHandler; AppHandler has no C.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
