@@ -3609,6 +3609,22 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar jc: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to jb.
 - Tracker track-jc: changed-todo 99 (was 101), changed-noC 78, uncovered added spans 83 / 7702 B (was 101 / 15456 at track-iy); covered 157 of 213.
 
+### 2026-12-07 23:49 CST: bar jd (dashboard main screen object map; focus-frame shrink)
+
+- dashboard_main_screen (ui_Screen1_screen_init) 922 0x4fc68c..0x4fd0f8 vs 8.4 0x4edeb8: normalised diff (ndiff) shows only the log lines (+27 / +45) and the slave peer-tile adoption block, which are already ported. The 576x288 object made at 0x4fc7ae is NOT new: it is the content layer, the same code as 8.4 0x4edfda (8.4 RAM 0x20075800).
+- 922 dashboard RAM map, checked against 8.4 by the same loads and stores:
+  - 0x20076ef4 = input fifo (8.4 0x200757f4, C g2_dashboard_input_fifo).
+  - 0x20076ef8 = focus frame / ext container (8.4 0x200757f8, C g2_dashboard_focus_frame = g2_dashboard_ext_container_20074b9c).
+  - 0x20076efc = auto-close hold (8.4 0x200757fc).
+  - 0x20076f00 = content layer, 576x288 (8.4 0x20075800, C g2_dashboard_content = g2_dashboard_obj_20074ba4).
+  - 0x20076f04 = tileview (8.4 0x20075804, C g2_dashboard_tileview = g2_dashboard_tileview_20074ba8).
+  - 0x20076f0c = ext index; 0x20076f1c = anim running.
+  - The C aliases share addresses in the 922 ELF (nm checked).
+- 922 users of the content and tileview pointers, 0x4fa000..0x4fd100, against 8.4: the only new ones are ext_expand_anim_ready_cb 0x4fb580 (adds HIDDEN to both; already ported) and the shrink anim 0x4fc570. Correction to the jc note: the shrink anim CLEARS HIDDEN (0x43e6cc = lv_obj_remove_flag), it does not add it.
+- dashboard_focus_frame_shrink_anim 922 0x4fc570: ported as one stage. Before the anim it shows the content layer and the tileview again when non-null, then sets the focus frame border_opa to 255 (selector 0). This undoes the hide in ext_expand_anim_ready_cb, so the expand/shrink pair is now fully wired. It is gated to 922. Checked in the built ELF: remove_flag x2, border_opa(ff, 0), then the same anim. No other 922 border_opa calls changed in the dashboard (only 0x4fcad6 / 0x4fccd0 in init, both present in 8.4).
+- Untestable in sim: the expand/shrink only runs on an ext-widget open/close, and the boot sim never opens one.
+- Bar jd: ident 3 checked, same DIFF set as base246 (SAMEDIFF); sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jc.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

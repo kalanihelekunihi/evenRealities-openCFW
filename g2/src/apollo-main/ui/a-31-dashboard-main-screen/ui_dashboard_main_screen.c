@@ -238,11 +238,20 @@ static const char adopt_peer_tile_short[] =
 #endif
 
 /* Shrink the focus frame from full screen width back to one tile (250 ms,
- * ease-out); called when an expanded widget page closes. */
+ * ease-out); called when an expanded widget page closes.
+ * 2.2.9.22 0x4fc570: first shows the content layer and tileview again (hidden by
+ * ext_expand_anim_ready_cb 0x4fb580) and sets the focus frame border opa to 255. */
 void dashboard_focus_frame_shrink_anim_4e92f4(void)
 {
     g2_lv_anim_t a;
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (g2_dashboard_content != NULL)
+        audio_uart_page_43dfa4(g2_dashboard_content, LV_OBJ_FLAG_HIDDEN);
+    if (g2_dashboard_tileview != NULL)
+        audio_uart_page_43dfa4(g2_dashboard_tileview, LV_OBJ_FLAG_HIDDEN);
+    audio_uart_page_44130c(g2_dashboard_focus_frame, 255u, 0u);
+#endif
     audio_uart_lv_anim_init_4503d6(&a);
     a.var = g2_dashboard_focus_frame;
     audio_uart_lv_anim_values_4506ce(&a, SCREEN_W, TILE_W);
