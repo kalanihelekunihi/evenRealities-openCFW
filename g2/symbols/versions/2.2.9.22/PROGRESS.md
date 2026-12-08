@@ -3514,7 +3514,7 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 
 - HealthWidget_MainPage_init: real 922 start 0x50eaf8 (functions.tsv 0x50EBCE is mid-body). 0x50eaf8..0x50f57c vs 8.4 0x500234..0x500c8a has no instruction or callee change, only two code-relative literals moved by the 0xe8c4 shift. Address-fix row plus span 0x50f110 row; 0x50ea94 is Health_Page_Reflash's literal pool.
 - Span 0x549f18 (remap gap): AppDiscFindService / AppDiscConfigure already ported (lines 1106/1149).
-- Reviewed changed-todo: atBrightnessHandler 0x5ba6e0, hciCmdTimeout 0x540e4e, hci_drv_error_recover 0x4c6c94 (all already ported), elog_async_thread_init 0x44b478 (unchanged).
+- Reviewed changed-todo: atBrightnessHandler 0x5ba6e0, hciCmdTimeout 0x540e4e, hci_drv_error_recover 0x4c6c94 (all already ported); elog_async_thread_init 0x44b478 and master_conn_id_is_set 0x4b219c (unchanged). thread_manager_sysstart_sync: the functions.tsv 922 address 0x4DF89C is mid-function, not yet resolved.
 - Scoped, not started: span 0x51f58a is a new 922 onboarding translate page (ui_onboarding_translate_page_init, ID_ONBOARDING_TRANSLATE_DEMO / _PAIR, translate animation), wired through Onboarding_common_data_handler (changed-noC). Port it as one feature.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
