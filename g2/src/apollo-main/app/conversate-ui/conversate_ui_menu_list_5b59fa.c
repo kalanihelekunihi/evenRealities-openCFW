@@ -44,6 +44,7 @@ static void put_word(volatile uint8_t *p, uint32_t offset, uint32_t value) {
     *(volatile uint32_t *)(void *)(p + offset) = value;
 }
 
+/* 2.2.9.22 0x5cd096 (conversate_ui_menu_page_create): adds the menu publish 0x5c7502 first; rest unchanged. */
 uint32_t audio_conversate_ui_route_5b59fa(uint32_t state, uint32_t value) {
     (void)value;
     volatile uint8_t *const ui = (volatile uint8_t *)(uintptr_t)

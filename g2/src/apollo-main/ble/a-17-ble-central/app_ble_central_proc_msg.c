@@ -1198,27 +1198,34 @@ void _masterProcMsg(const g2_master_msg_t *msg)
 
 /* Supervision timeout (0x08) notifies at once; other reasons only once the
  * notify was armed and on the second failure (never for 0x3e conn-fail). */
+/* 2.2.9.22 0x4B13B8: the three skip logs are suppressed while a BLE storm is active (still returning);
+ * the notify log is not. Lines 2577/2583/2589/2604. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#define MAYBE_NOTIFY_SKIP_LOG MASTER_LOG_NS
+#else
+#define MAYBE_NOTIFY_SKIP_LOG MASTER_LOG
+#endif
 void _masterMaybeNotifyRingConnectFailure(uint8_t reason)
 {
     if (audio_ble_master_connection_flag != 0u) {
-        MASTER_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 7, 14, 0x425u, 0x383u), 0x0c400000u,
+        MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 9, 22, 2577u, G2_FW_SINCE(2, 2, 7, 14, 0x425u, 0x383u)), 0x0c400000u,
                    "Skip ring connect failure notify for auto retry, reason=%d", reason);
         return;
     }
     if (reason != HCI_ERR_CONN_TIMEOUT) {
         if (audio_ble_master_failure_notify == 0u) {
-            MASTER_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 7, 14, 0x42bu, 0x389u), 0x0c400000u,
+            MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 9, 22, 2583u, G2_FW_SINCE(2, 2, 7, 14, 0x42bu, 0x389u)), 0x0c400000u,
                        "Ring connect failure notify not armed, reason=%d", reason);
             return;
         }
         audio_ble_master_failure_count++;
         if (reason == HCI_ERR_CONN_FAIL || audio_ble_master_failure_count < 2u) {
-            MASTER_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 7, 14, 0x431u, 0x38fu), 0x0c400000u,
+            MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 9, 22, 2589u, G2_FW_SINCE(2, 2, 7, 14, 0x431u, 0x38fu)), 0x0c400000u,
                        "Skip ring connect failure notify for first failure, reason=%d", reason);
             return;
         }
     }
-    MASTER_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 7, 14, 0x436u, 0x394u), 0x0c400000u,
+    MASTER_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 9, 22, 2604u, G2_FW_SINCE(2, 2, 7, 14, 0x436u, 0x394u)), 0x0c400000u,
                "Notify ring connect failure after second failure, reason=%d", reason);
     audio_ble_master_failure_notify = 0u;
     audio_ble_master_failure_count = 0u;

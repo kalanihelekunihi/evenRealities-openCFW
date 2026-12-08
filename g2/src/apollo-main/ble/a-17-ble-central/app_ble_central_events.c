@@ -93,9 +93,10 @@ void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
     }
 }
 
+/* 2.2.9.22 0x4B2018: unchanged body, line 1338 -> 2917. */
 void APP_MasterScanEvent(uint8_t state)
 {
-    MASTER_LOG(4u, fn_scan, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x498u), 0x10400000u, "state = 0x%x", state);
+    MASTER_LOG(4u, fn_scan, G2_FW_SINCE(2, 2, 9, 22, 2917u, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x498u)), 0x10400000u, "state = 0x%x", state);
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_SCAN_EVT;

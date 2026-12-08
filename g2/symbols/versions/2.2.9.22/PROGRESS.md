@@ -3806,6 +3806,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar ot1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
 - New read-only helpers (not committed): v22922/lmove.py (line moves per changed row, by format string), v22922/lresid.py (residual ndiff).
 
+## 14:17 CST: get_version, conversate cites, BLE central stage bc1 (bars cv1, bc1)
+
+- get_version 0x588d14: cite only. Bar cv1 had moved the first log to 1179 because lmove paired it with the PT_PARA_NULL line; stock 922 keeps 1176/1179/1215/1226, so bc1 puts it back to 1176 (922 ELF checked: 1176, 1179). The only real 922 change is the 12-byte version copy, which was already gated.
+- conversate dispatch 0x5cbbc2 and conversate_ui_menu_page_create 0x5cd096: cites only (already ported).
+- _masterMaybeNotifyRingConnectFailure 0x4B13B8: the three skip logs are storm-gated in 922 (MASTER_LOG_NS via MAYBE_NOTIFY_SKIP_LOG; returns unchanged), the notify log is not; lines 2577/2583/2589/2604. APP_MasterScanEvent 0x4B2018: line 1338 -> 2917.
+- Bars cv1 and bc1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME. Tracker: changed-done 448, changed-todo 53, changed-noC 47.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

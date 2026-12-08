@@ -52,6 +52,7 @@ static const char no_action_short[] = "[conversate]event[%d|%s] no match action"
 static const char action_failed[] = "action execution failed";
 static const char action_failed_short[] = "[conversate]action execution failed";
 
+/* 2.2.9.22 0x5cbbc2: 15 events (+ LANG/INTERFACE_SWITCH_RSP), lines 103/107/114/121. */
 uint32_t audio_conversate_dispatch_5b4904(uint8_t event, void *arg1,
                                            void *arg2, void *unused) {
     (void)unused;

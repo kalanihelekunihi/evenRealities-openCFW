@@ -284,6 +284,7 @@ uint32_t pt_cmd_1C_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char hw_c[] = "[pt_protocol_procsr]hw_version version is:%d"; /* ROM 0x737274 */
     static const char test_fmt[] = "9%s"; /* ROM 0x570768 (literal pool) */
     static const char ver_fmt[] = "%d.%d.%d.%d"; /* ROM 0x78bd14 */
+    /* 2.2.9.22 get_version 0x588d14: lines 1176/1179/1215/1226 unchanged; the 9-byte "2.2.9.22" needs the 12-byte copy again. */
     /* 2.2.8.4 get_version 0x575960: "2.2.8.4" fits 8 bytes, so stock copies 8 (ldrd/strd) instead of 12. */
     static const char version_init[G2_FW_SINCE(2, 2, 9, 22, 12u, G2_FW_SINCE(2, 2, 8, 4, 8u, 12u))] = G2_FW_VERSION_STR; /* ROM 0x78bd44 */
     int32_t v0, v1, v2, v3;
