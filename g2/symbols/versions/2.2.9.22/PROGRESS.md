@@ -3503,6 +3503,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - imu_icm45608.c semantic_set_state_20074674 = 922 IMU_SetHudStatus 0x4b7678: sets the window reset flag (imu_data.c g2_imu_headup_window_reset, 922 RAM 0x20004d90, init 1) when the state changes, logs "HUD detect %s" line 1857 level 3 (compact 0x0c400000).
 - Bar is: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to ir. Untestable in sim: head-up detection (needs IMU quat samples).
 
+### 2026-12-07 22:30 CST: bar it (navigation method-switch error page)
+
+- Found via span 0x55f20e: functions.tsv maps 8.4 break_exit to 922 0x55f704, but 0x55f704 is a new function, navigation_ui_create_method_switch_exit_page (line 1356, ID_NAVIGATE_SWITCH_FAILED). The real break_exit is 0x55f640 (line 1344). Our 922 build had break_exit logging 0x54c and both 922 "jump to error page" sites (nav_handle_menu_timeout 0x562150, switch transport method response 0x5626dc) calling break_exit, so they showed "connection time out" instead of "switch failed".
+- Fixed for 922 only: break_exit line 0x540; new navigation_ui_create_method_switch_exit_page_55f704 in navigation_ui_pages.c (same layout as break_exit, checked instruction by instruction); the two sites now call it. Address-fix reviewed row 0x55F640.
+- Reviewed spans: 0x55f20e (map page tail + break_exit), 0x4cc65a (12 ble_diag functions, all match).
+- Bar it: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to is. Untestable in sim: navigation error pages.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

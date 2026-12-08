@@ -194,6 +194,7 @@ extern void navigation_ui_update_map_texts_5464b8(void);
 extern int32_t navigation_ui_create_calibrate_compass_page_546620(void);
 extern int32_t navigation_ui_create_map_page_54692c(void);
 extern void navigation_ui_create_break_exit_page_5476e4(void);
+extern void navigation_ui_create_method_switch_exit_page_55f704(void); /* 2.2.9.22 */
 extern void navigation_ui_create_none_location_list_page_5477ac(void);
 extern void navigation_ui_startup_failed_exit_page_54787c(uint32_t reason);
 extern void navigation_ui_completed_exit_page_5479c8(void);
@@ -701,7 +702,7 @@ void nav_handle_menu_timeout_562014(uint32_t req)
         NAV_FN_LOG(3u, fn_menu_timeout, 0x95au, 0x0c000000u, "nav_handle_menu_timeout: jump to error page");
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
         g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
-        navigation_ui_create_break_exit_page_5476e4();
+        navigation_ui_create_method_switch_exit_page_55f704(); /* stock bl 0x55f704 at 0x562150 */
         g2_nav_var_2007474c = 1u;
         nav_write_exit_record(3u);   /* ROM 0x7b7f60 {4, 3} */
         g2_nav_var_20074748 = NAV_EXIT_COUNTDOWN;
@@ -816,7 +817,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                                "switch transport method response: jump to error page");
                     audio_uart_page_44d878(g2_navigation_page_root_20074718);
                     g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
-                    navigation_ui_create_break_exit_page_5476e4();
+                    navigation_ui_create_method_switch_exit_page_55f704(); /* stock bl 0x55f704 at 0x5626dc */
                     g2_nav_var_2007474c = 1u;
                     nav_write_exit_record(3u);   /* ROM 0x7b7f68 {4, 3} */
                     g2_nav_var_20074748 = NAV_EXIT_COUNTDOWN;

@@ -686,11 +686,31 @@ void navigation_ui_create_break_exit_page_5476e4(void)
 {
     void *label;
 
-    NAV_LOG(4, s_break_fn, G2_FW_SINCE(2, 2, 9, 22, 0x54cu, 0x4fb), 0x10000000u, s_break_msg, s_break_msg_s);
+    /* 2.2.9.22 0x55f640: line 1344 (0x54c is the new method-switch page below). */
+    NAV_LOG(4, s_break_fn, G2_FW_SINCE(2, 2, 9, 22, 0x540u, 0x4fb), 0x10000000u, s_break_msg, s_break_msg_s);
     label = status_label();
     audio_uart_page_49942e(label, localized(key_timeout));
     label_font_white(label);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 navigation_ui_create_method_switch_exit_page 0x55f704: the break-exit layout with
+ * ID_NAVIGATE_SWITCH_FAILED (failed transport-method switch / menu loading timeout). */
+static const char s_switch_fn[] = "navigation_ui_create_method_switch_exit_page"; /* ROM 0x75aa58 */
+static const char s_switch_msg[] = "navigation_ui_create_method_switch_exit_page"; /* ROM 0x75aa88 */
+static const char s_switch_msg_s[] = "[navigation.ui]navigation_ui_create_method_switch_exit_page"; /* ROM 0x738210 */
+static const char key_switch_failed[] = "ID_NAVIGATE_SWITCH_FAILED"; /* ROM 0x796ed4 */
+
+void navigation_ui_create_method_switch_exit_page_55f704(void)
+{
+    void *label;
+
+    NAV_LOG(4, s_switch_fn, 0x54cu, 0x10000000u, s_switch_msg, s_switch_msg_s);
+    label = status_label();
+    audio_uart_page_49942e(label, localized(key_switch_failed));
+    label_font_white(label);
+}
+#endif
 
 void navigation_ui_create_none_location_list_page_5477ac(void)
 {

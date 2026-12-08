@@ -424,6 +424,7 @@ void navigation_ui_update_map_texts_5464b8(void);
 int32_t navigation_ui_create_calibrate_compass_page_546620(void);
 int32_t navigation_ui_create_map_page_54692c(void);
 void navigation_ui_create_break_exit_page_5476e4(void);
+void navigation_ui_create_method_switch_exit_page_55f704(void); /* 2.2.9.22 only */
 void navigation_ui_create_none_location_list_page_5477ac(void);
 void navigation_ui_startup_failed_exit_page_54787c(uint32_t reason);
 void navigation_ui_completed_exit_page_5479c8(void);
