@@ -32,6 +32,7 @@ static const char function[] = "AppAddDevToResList";
 
 /* Native 0x4bb098 (2.2.7.14 0x4bf270: stride only). The record table uses
  * 48-byte connection rows (68 from 2.2.7.14). */
+/* 2.2.9.22 AppAddDevToResList 0x4D0184: compact ERR record (G2_TRACE_COMPACT_L1) only. */
 void audio_ble_master_pair_event_4bb098(const void *message, uint8_t connection)
 {
     if (connection == 0u) {

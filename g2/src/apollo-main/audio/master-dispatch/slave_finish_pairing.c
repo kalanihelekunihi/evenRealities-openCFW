@@ -53,6 +53,7 @@ static void log_not_persisted(void)
     }
 }
 
+/* 2.2.9.22 appSecPairCmpl 0x4C5320: compact ERR record (G2_TRACE_COMPACT_L1) and line 1164 only. */
 /* Stock 0x4b3aa8 appSecPairCmpl, 2.2.7.14 0x4b5bc4: when the bond is not persisted the record
  * pointer, row+5 and row+7 are cleared (0x4b5d02); the 0x54 link-state reset (helper 0x4b6ac0)
  * and the pair-event callback then only run while row+5 is still set. */

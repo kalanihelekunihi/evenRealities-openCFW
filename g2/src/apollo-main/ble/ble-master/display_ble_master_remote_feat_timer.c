@@ -28,6 +28,7 @@ static const char function_name[]="appConnReadRemoteFeatTimerStart";
 static const char source_path[]=
     G2_STOCK_ROOT "\\third_party\\cordio\\ble-profiles\\sources\\apps\\app\\app_main.c";
 
+/* 2.2.9.22 appConnReadRemoteFeatTimerStart 0x4D0374: compact ERR record (G2_TRACE_COMPACT_L1) only. */
 void audio_ble_master_child_4bb25c(uint32_t connection)
 {
     uint32_t id=connection&0xffu;

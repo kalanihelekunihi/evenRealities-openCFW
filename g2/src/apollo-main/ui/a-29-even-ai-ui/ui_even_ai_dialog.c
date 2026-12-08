@@ -339,6 +339,7 @@ void even_ai_listening_text_toggle(void) {
  * A newest dialog without a question but with an answer is reused after its
  * answer objects are deleted; otherwise a new dialog is created (dropping the
  * oldest when five exist). Returns 1 when a label was created or on failure. */
+/* 2.2.9.22 even_ai_add_question 0x4F9492: a new question label is first set to "" (0x4f95e0). */
 uint32_t even_ai_add_question(const char *text, uint8_t new_dialog) {
     if (text == NULL)
         return 0u;
@@ -389,6 +390,9 @@ uint32_t even_ai_add_question(const char *text, uint8_t new_dialog) {
     }
 
     void *label = audio_lv_label_create_499416(d->dialog_cont);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    audio_lv_label_text_49942e(label, "");
+#endif
     lv_obj_set_style_border_width(label, 0, 0u);
     even_ai_style_apply(label, 0, 0u);
     audio_lv_style_color_44140e(label, audio_lv_color_44104c(QUESTION_COLOR), 0u);

@@ -48,12 +48,14 @@ static void pair_ui_diagnostic(uint32_t value, const char *message,
 
 /* Stock 0x004BD7FA (FUN_004bd7fa, AppUiDisplayPasskey). The stock epilogue
  * popped spilled argument words into R0-R3; the function is void. */
+/* 2.2.9.22 AppUiDisplayPasskey 0x4D2BAE: compact ERR record (G2_TRACE_COMPACT_L1) only. */
 void audio_ble_pair_passkey_trace(uint32_t value)
 {
     pair_ui_diagnostic(value, passkey_message, passkey_function, 0xb7u);
 }
 
 /* Stock 0x004BD91E (FUN_004bd91e, AppUiDisplayConfirmValue) */
+/* 2.2.9.22 AppUiDisplayConfirmValue 0x4D2D00: compact ERR record (G2_TRACE_COMPACT_L1) only. */
 void audio_ble_pair_compare_trace(uint32_t value)
 {
     pair_ui_diagnostic(value, confirm_message, confirm_function, 0xcau);

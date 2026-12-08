@@ -3833,7 +3833,7 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Each one checked against the stock disassembly (ndiff/blcmp plus a full dlit read) and against the built 922 ELF immediates.
 - Bar bc3: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
 
-## 14:44 CST: settings / ring / privacy stage st1 (bar st1)
+## 14:42 CST: settings / ring / privacy stage st1 (bar st1)
 
 - SVC_Settings_HeadUpConfig 0x470398: logs the non-master skip (level 2, line 575), clamps the total before HUB_Open and logs "angle=%d calibration=%d total=%d" (line 594, mask 0x0cc00000) instead of the plain open log; close line 600. The old open strings are kept only for old builds.
 - SVC_Settings_InputEventCheck 0x46EEAC / SVC_Settings_AppLaunchCheck 0x46F136: product test mode logs "... allowed" (level 2, lines 31 / 92) before returning 1; lines 37/43/49/55 and 98/104.
@@ -3841,6 +3841,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - set_special_buzzer_status: the 0x58F116 remap row is mid-function (real start 0x58f06c). The body is unchanged vs 8.4 (lines 3419/3422/3442 same), so the "log sites removed" note from the last report was wrong. Recorded as a reviewed row.
 - All checked against the stock dlit and against the built 922 ELF immediates (575/594/600, 31..55, 92/98/104, 337/364, 449/461).
 - Bar st1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
+
+## 14:48 CST: cordio compact-record cites and even_ai label, stage cd1 (bar cd1)
+
+- Cites only, after checking each stock 922 body: appSecPairCmpl 0x4C5320, appMasterSecPairCmpl 0x517E92, AppAddDevToResList 0x4D0184, appConnReadRemoteFeatTimerStart 0x4D0374, AppUiDisplayPasskey 0x4D2BAE, AppUiDisplayConfirmValue 0x4D2D00. The only change in each is the G2_TRACE_COMPACT_L1 arm, which the earlier Cordio stage already ported.
+- even_ai_add_question 0x4F9492: a new question label is first set to "" (lv_label_set_text, 0x4f95e0), 922 only. ELF checked.
+- AppHandler 0x4CFF44 has no C (stock-linked), so it stays open.
+- Bar cd1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 

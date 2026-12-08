@@ -76,6 +76,7 @@ void audio_ble_master_event_5038da(const void *message, void *record)
 #else
 extern void audio_ble_master_pair_state_47a49c(uint32_t, uint8_t);
 
+/* 2.2.9.22 appMasterSecPairCmpl 0x517E92: compact ERR record (G2_TRACE_COMPACT_L1) only. */
 /* Native 0x5038da. The pending flag is cleared on every path. */
 void audio_ble_master_event_5038da(const void *message, void *record)
 {
