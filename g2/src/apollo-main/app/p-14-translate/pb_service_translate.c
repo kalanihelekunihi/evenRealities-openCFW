@@ -201,6 +201,7 @@ uint32_t APP_PbTranslateTxEncodeNotify(const uint16_t *notify)
 }
 
 /* Subtype 7 command response (u8 status) echoing the request magic. */
+/* 2.2.9.22 0x5e6736: same body (ndiff) */
 uint32_t APP_PbTranslateTxEncodeCommResp(const uint8_t *resp, uint8_t magic)
 {
     if (resp == NULL) {
@@ -227,6 +228,7 @@ uint32_t APP_PbTranslateTxEncodeCommResp(const uint8_t *resp, uint8_t magic)
 }
 
 /* Subtype 6 mode switch (u32 value), sent as a BLE notification. */
+/* 2.2.9.22 0x5e6994: same body, lines 227/240 */
 uint32_t APP_PbTranslateTxEncodeModeSwitch(const uint32_t *mode_switch)
 {
     if (mode_switch == NULL) {
@@ -259,6 +261,7 @@ static const char fn_lang[] = "APP_PbTranslateTxEncodeLangSwitchReq";
 static const char msg_lang_null[] = "lang_key is NULL or empty";
 static const char short_lang_null[] = "[pb.translate]lang_key is NULL or empty";
 static const char hex_lang[] = "Translate_pb_lang_switch_req";
+/* 2.2.9.22 0x5e6868: new, lines 191/208 */
 uint32_t APP_PbTranslateTxEncodeLangSwitchReq(const char *key, uint32_t len)
 {
     if (key == NULL || len == 0u) {

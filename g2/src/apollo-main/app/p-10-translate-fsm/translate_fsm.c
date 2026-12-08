@@ -183,13 +183,14 @@ extern int snprintf(char *dst, uint32_t size, const char *fmt, ...); /* 0x44e034
                                       __VA_OPT__(, ) __VA_ARGS__);                        \
     } while (0)
 
+/* 2.2.9.22 0x608d72: unchanged */
 const char *translate_event_name_get_596b00(uint8_t event)
 {
     return g2_translate_event_names[event];
 }
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-/* 0x608d48: copies at most cap - 1 bytes into a zeroed key buffer. */
+/* 2.2.9.22 0x608d48: copies at most cap - 1 bytes into a zeroed key buffer. */
 static void translate_key_copy_608d48(char *dst, uint32_t cap, const char *src, uint32_t len)
 {
     if (len >= cap - 1u)
@@ -199,7 +200,7 @@ static void translate_key_copy_608d48(char *dst, uint32_t cap, const char *src, 
         (void)audio_queue_copy_bytes(dst, src, len);
 }
 
-/* 0x608d18: session label "src>dst", empty unless both keys are set (also called by the UI). */
+/* 2.2.9.22 0x608d18: session label "src>dst", empty unless both keys are set (also called by the UI). */
 void translate_label_update_608d18(void)
 {
     g2_translate_context_t *ctx = &g2_translate_session;
@@ -211,6 +212,7 @@ void translate_label_update_608d18(void)
 }
 #endif
 
+/* 2.2.9.22 0x608f0a: lines 143..193, lang list load */
 int32_t translate_action_app_open_596c98(g2_translate_context_t *ctx, const void *data, uint32_t length)
 {
     const g2_translate_open_t *open = (const g2_translate_open_t *)data;
@@ -278,6 +280,7 @@ int32_t translate_action_app_open_596c98(g2_translate_context_t *ctx, const void
     return 0;
 }
 
+/* 2.2.9.22 0x6091ae: unchanged */
 int32_t translate_action_ui_event5_596ef4(g2_translate_context_t *ctx, const void *data, uint32_t length)
 {
     (void)ctx;
@@ -287,6 +290,7 @@ int32_t translate_action_ui_event5_596ef4(g2_translate_context_t *ctx, const voi
     return 0;
 }
 
+/* 2.2.9.22 0x6091bc: unchanged */
 int32_t translate_action_ui_event6_596f02(g2_translate_context_t *ctx, const void *data, uint32_t length)
 {
     (void)ctx;
@@ -296,6 +300,7 @@ int32_t translate_action_ui_event6_596f02(g2_translate_context_t *ctx, const voi
     return 0;
 }
 
+/* 2.2.9.22 0x6091ca: line 250 */
 int32_t translate_action_app_close_596f10(g2_translate_context_t *ctx, const void *data, uint32_t length)
 {
     (void)ctx;
@@ -322,6 +327,7 @@ int32_t translate_action_app_close_596f10(g2_translate_context_t *ctx, const voi
     return 0;
 }
 
+/* 2.2.9.22 0x609248: line 270 */
 int32_t translate_action_result_596f48(g2_translate_context_t *ctx, const void *data, uint32_t length)
 {
     (void)ctx;
@@ -335,6 +341,7 @@ int32_t translate_action_result_596f48(g2_translate_context_t *ctx, const void *
     return 0;
 }
 
+/* 2.2.9.22 0x6092a0: line 290 */
 int32_t translate_action_heartbeat_596f9e(g2_translate_context_t *ctx, const void *data, uint32_t length)
 {
     (void)ctx;
@@ -350,7 +357,7 @@ int32_t translate_action_heartbeat_596f9e(g2_translate_context_t *ctx, const voi
 }
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-/* 0x60931c: event 7, phone's answer to a language switch; UI event 10 applied / 11 failed. */
+/* 2.2.9.22 0x60931c: event 7, phone's answer to a language switch; UI event 10 applied / 11 failed. */
 int32_t translate_action_lang_switch_rsp_60931c(g2_translate_context_t *ctx, const void *data, uint32_t length)
 {
     (void)ctx;
@@ -381,6 +388,7 @@ static const translate_action_t translate_actions[TRANSLATE_EVENT_COUNT] = {
 #endif
 };
 
+/* 2.2.9.22 0x608d7e: lines 107/111/118/125 */
 int32_t translate_machine_handler_596b0c(uint8_t event, const void *data, uint32_t length)
 {
     if (event >= TRANSLATE_EVENT_COUNT) {

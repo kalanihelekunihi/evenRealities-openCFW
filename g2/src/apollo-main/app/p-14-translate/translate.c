@@ -217,6 +217,7 @@ void translate_buffers_reset_59e9e2(void)
     audio_uart_buffer_zero(g2_translate_target_buffer, sizeof g2_translate_target_buffer, 0u);
 }
 
+/* 2.2.9.22 0x606758: log line moves only (ndiff vs 8.4) */
 int32_t translate_action_mutex_init_internal_59ea64(void)
 {
     if (g2_translate_action_mutex == NULL) {
@@ -231,6 +232,7 @@ int32_t translate_action_mutex_init_internal_59ea64(void)
 }
 
 /* Returns 1 when the mutex is held, 0 on failure (lazily creates it). */
+/* 2.2.9.22 0x606802: log line moves only (ndiff vs 8.4) */
 uint32_t translate_action_lock_59eb0e(void)
 {
     if (g2_translate_action_mutex == NULL && translate_action_mutex_init_internal_59ea64() != 0) {
@@ -244,6 +246,7 @@ uint32_t translate_action_lock_59eb0e(void)
     return 0u;
 }
 
+/* 2.2.9.22 0x6068bc: log line moves only (ndiff vs 8.4) */
 void translate_action_unlock_59ebc8(void)
 {
     if (g2_translate_action_mutex == NULL)
@@ -254,6 +257,7 @@ void translate_action_unlock_59ebc8(void)
 }
 
 /* Master only: forwards a display event to the peer if the translate app runs. */
+/* 2.2.9.22 0x60691c: log line moves only (ndiff vs 8.4) */
 uint32_t translate_request_display_59ec28(uint8_t event, uint32_t value)
 {
     if (audio_uart_device_role_get() != 1u)
@@ -274,12 +278,14 @@ uint32_t translate_request_display_59ec28(uint8_t event, uint32_t value)
     return audio_uart_master_display_refresh(TRANSLATE_APP_ID, &req, sizeof req, 0u);
 }
 
+/* 2.2.9.22 0x6069fa: unchanged */
 void translate_heartbeat_refresh_59ed06(void)
 {
     if (audio_uart_device_role_get() == 1u)
         g2_translate_heartbeat_tick = osKernelGetTickCount();
 }
 
+/* 2.2.9.22 0x606a10: log line moves only (ndiff vs 8.4) */
 void translate_heartbeat_check_59ed1c(void)
 {
     if (audio_uart_device_role_get() != 1u)
@@ -297,6 +303,7 @@ void translate_heartbeat_check_59ed1c(void)
 
 /* Maps a decoded phone message onto translate FSM events
  * (ctrl 1/2/3/4 -> 1/4/2/3, result -> 5, heartbeat -> 6). */
+/* 2.2.9.22 0x606aae: ctrl size 0x398, command 0xa5 -> event 7, line moves */
 int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
 {
     LOGN(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xb5u, 0xb3u), msg_recv, 0x10400000u, short_recv, msg->command_id);
@@ -336,6 +343,7 @@ int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
 }
 
 /* Page input handler. Events 0x44/0x45 are swapped before dispatch. */
+/* 2.2.9.22 0x606cee: menu display-off swallow/restore and brightness 0x111 checks */
 uint32_t translate_page_event_handler_59efe0(uint32_t unused0, uint32_t unused1,
                                              uint32_t event, const uint32_t *param)
 {
@@ -407,6 +415,7 @@ uint32_t translate_page_event_handler_59efe0(uint32_t unused0, uint32_t unused1,
 
 /* Translate_common_data_handler: type 0 = protobuf frame from the phone. The
  * response echoes the request magic; status 13 (duplicate) is answered as 0. */
+/* 2.2.9.22 0x606e3a: Translate_common_data_handler; error status 1, line moves */
 uint32_t audio_uart_registry_callback_59f0ea(uint32_t type, const uint8_t *data, uint32_t length)
 {
     (void)translate_action_lock_59eb0e();
@@ -441,6 +450,7 @@ uint32_t audio_uart_registry_callback_59f0ea(uint32_t type, const uint8_t *data,
 }
 
 /* Translate_ui_event_handler: 2 startup, 3 UI event block, 4 periodic tick, 5 exit. */
+/* 2.2.9.22 0x606f86: Translate_ui_event_handler; session clear 0x2c, exit menu_clear_custom(5) + menu reset */
 uint32_t audio_uart_registry_callback_59f236(uint32_t event, const void *data, uint32_t unused,
                                              uint32_t init_arg)
 {

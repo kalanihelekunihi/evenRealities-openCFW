@@ -577,3 +577,13 @@ new_address	name	verdict
 0x004FC654	dashboard literal pool (922)	data only: Dashboard_ReflashEventHandler literal pool before ui_Screen1_screen_init 0x4fc68c, no code
 0x005A2764	teleprompt timer literal pool (922)	data only: teleprompt_timer_mgr literal pool, no code
 0x004F17B0	common_text literal pool (922)	data only: common_text_create literal pool before common_text_update_scroll_state 0x4f17c0, no code
+0x00608D7E	translate_machine_handler	removed row: rewritten at 0x608d7e (translate FSM span 0x6084a8), lines 107/111/118/125; ported in g2/src/apollo-main/app/p-10-translate-fsm/translate_fsm.c
+0x00608F0A	translate_action_app_open	removed row: rewritten at 0x608f0a (context 0x2c, lang list load 0x607ac6), lines 143..193; ported in translate_fsm.c
+0x006091AE	translate_action_ui_event5	removed row: found at 0x6091ae, same body; translate_fsm.c
+0x006091BC	translate_action_ui_event6	removed row: found at 0x6091bc, same body; translate_fsm.c
+0x006091CA	translate_action_app_close	removed row: found at 0x6091ca, line 250; translate_fsm.c
+0x00609248	translate_action_result	removed row: found at 0x609248, line 270; translate_fsm.c
+0x006092A0	translate_action_heartbeat	removed row: found at 0x6092a0, line 290; translate_fsm.c
+0x00607E38	translate_ui_0059db80	removed row: event_to_string found at 0x607e38 (12 events); translate_ui.c translate_ui_event_to_string_59db80
+0x00607938	translate_ui_main_page_input_event_handler (remap 0x607938)	remap boundary off: real 922 start 0x607910 (translate_input_event_handler calls it), line 0xfc only; cited in translate_ui.c
+0x00608CBC	translate_ui_action_resume literal pool (922)	data only: literal pool after translate_ui_action_resume 0x608ba8, no code

@@ -3792,6 +3792,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Tracker: added pieces uncredited 108/11240 B -> 15/2112 B; units 207 -> 234 of 240. All 15 pieces and the 6 uncovered units are translate (0x606cee..0x609320), still deferred with _Scanf.
 - changed-done 439, changed-todo 60, changed-noC 49 (unchanged).
 
+## 13:57 CST: translate undefer stage tr1 (citations; bar tr1)
+
+- Map first: 922 translate spans 0x606758..0x607268 (translate.c), 0x60729a..0x608cbc (UI), 0x608d18..0x60947c (FSM), 0x5e6736..0x5e6b24 (pb). Structs already gated like teleprompt: session 0x2c, ctrl 0x398, UI events 12, FSM context 0x2c.
+- Checked every remap/new body against C (ndiff + blcmp + per-function line/mask/call counts). The language-switch rewrite (T1/T2, bars dx/dy) and the menu display-off unit (bar dz) were already wired and 922-gated; nothing half-wired is reachable. Remaining gap was tracker credit: cites used bare "0x…" / suffix names without naming "2.2.9.22".
+- Source change (comments only): prefixed "2.2.9.22" onto 62 function-header cites in translate.c / translate_ui.c / translate_fsm.c / pb_service_translate.c. Bar tr1: SAMEDIFF; 2723/2723 with 19 unresolved; 924 HCI / 0 faults in all 4 paired logs; BINSAME; 8.4/7.14/6.10 SAME.
+- Reviewed: 10 rows (FSM removed rows, event_to_string, main_page_input remap boundary, resume literal pool). Tracker: remap-done 65->90, pieces 15->0, units 234->240 of 240. Remaining translate tracker noise: remap-noC 5 / removed-noC translate rows that are already covered by the rewrite cites.
+- Next: changed-todo largest first, starting with OTA flash line moves (_evenOtaSetFwAddr / _otaFsHealthCheckAndHeal / _otaFsHealthProbe / _verifyFlashContent).
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

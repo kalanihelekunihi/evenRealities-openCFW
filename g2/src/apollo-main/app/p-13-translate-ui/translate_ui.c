@@ -304,6 +304,7 @@ void lv_obj_set_style_pad_all_59d380(void *obj, int32_t value, uint32_t selector
     lv_obj_set_style_pad_bottom(obj, value, selector);
 }
 
+/* 2.2.9.22 0x60729a: log line moves only (ndiff vs 8.4) */
 void translate_ui_gif_animation_complete_callback_59d3b2(void)
 {
     (void)translate_request_display_59ec28(9u, 0u);
@@ -337,6 +338,7 @@ void translate_ui_create_gif_lang_pair_container_59d400(void *parent)
 
 /* Source (original speech) text, aligned 12 px above the destination box and
  * created fully transparent (style opa 0) until a mode change fades it in. */
+/* 2.2.9.22 0x6073f4: log line moves only (ndiff vs 8.4) */
 void translate_ui_create_src_container_59d50c(void *parent)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -372,6 +374,7 @@ void translate_ui_create_src_container_59d50c(void *parent)
     TUI_LOG(4u, TUI_L(0x99u, 0x98u), 0x10000000u, fn_src, m_src, s_src);
 }
 
+/* 2.2.9.22 0x60759e: log line moves only (ndiff vs 8.4) */
 void translate_ui_create_dst_container_59d6b6(void *parent)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -406,6 +409,7 @@ void translate_ui_create_dst_container_59d6b6(void *parent)
     TUI_LOG(4u, TUI_L(0xbfu, 0xbeu), 0x10000000u, fn_dst, m_dst, s_dst);
 }
 
+/* 2.2.9.22 0x607738: log line moves only (ndiff vs 8.4) */
 void translate_ui_main_page_create_59d850(void *parent)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -421,6 +425,7 @@ void translate_ui_main_page_create_59d850(void *parent)
     TUI_LOG(4u, TUI_L(0xcfu, 0xceu), 0x10000000u, fn_main, m_main, s_main);
 }
 
+/* 2.2.9.22 0x6077d8: log line moves only (ndiff vs 8.4) */
 void translate_ui_init_59d8f0(void *parent)
 {
     (void)aeabi_memset_43c0e4(&g2_translate_ui_ctx, sizeof(g2_translate_ui_ctx), 0);
@@ -440,6 +445,7 @@ void translate_ui_init_59d8f0(void *parent)
     TUI_LOG(3u, TUI_L(0xeau, 0xe9u), 0x0c000000u, fn_init, m_init, s_init);
 }
 
+/* 2.2.9.22 0x6078bc: log line moves only (ndiff vs 8.4) */
 void translate_ui_deinit_59d9d4(void)
 {
     TUI_LOG(3u, TUI_L(0xefu, 0xeeu), 0x0c000000u, fn_deinit, m_deinit, s_deinit);
@@ -448,6 +454,7 @@ void translate_ui_deinit_59d9d4(void)
 
 /* Running-state input: code 0x48 closes the app page, code 10 requests a
  * mode change (event 1) with the current mode; the second argument is unused. */
+/* 2.2.9.22 0x607910: log line moves only (ndiff vs 8.4) */
 void translate_ui_main_page_input_event_handler_59da28(uint32_t code, uint32_t arg)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -462,6 +469,7 @@ void translate_ui_main_page_input_event_handler_59da28(uint32_t code, uint32_t a
     }
 }
 
+/* 2.2.9.22 0x60797c: log line moves only (ndiff vs 8.4) */
 void translate_input_event_handler_59da94(uint32_t code, uint32_t arg)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -476,11 +484,13 @@ void translate_input_event_handler_59da94(uint32_t code, uint32_t arg)
         translate_ui_main_page_input_event_handler_59da28(code, arg);
 }
 
+/* 2.2.9.22 0x607e10: unchanged */
 uint8_t translate_ui_get_state_59db5c(void)
 {
     return g2_translate_ui_ctx.state;
 }
 
+/* 2.2.9.22 0x607e1a: unchanged */
 const char *translate_ui_state_to_string_59db66(uint8_t state)
 {
     if (state >= TRANSLATE_UI_STATE_NUM)
@@ -488,6 +498,7 @@ const char *translate_ui_state_to_string_59db66(uint8_t state)
     return g2_translate_ui_state_names[state];
 }
 
+/* 2.2.9.22 0x607e38: 12 events */
 const char *translate_ui_event_to_string_59db80(uint8_t event)
 {
     if (event >= TRANSLATE_UI_EVENT_NUM)
@@ -540,6 +551,7 @@ static const translate_ui_transition_t translate_ui_fsm_table[TRANSLATE_UI_STATE
     },
 };
 
+/* 2.2.9.22 0x607e8c: 12 events (table ROM 0x6e4e54), line moves */
 void translate_ui_fsm_handler_59db9a(uint8_t event, uint32_t arg)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -576,6 +588,7 @@ void translate_ui_fsm_handler_59db9a(uint8_t event, uint32_t arg)
     ctx->state = entry->next_state;
 }
 
+/* 2.2.9.22 0x608140: log line moves only (ndiff vs 8.4) */
 int32_t translate_ui_action_gif_complete_59de2a(uint8_t state, uint32_t arg)
 {
     (void)state;
@@ -590,6 +603,7 @@ int32_t translate_ui_action_gif_complete_59de2a(uint8_t state, uint32_t arg)
 
 /* Rebuilds the running page: destination box first (the source box aligns
  * to it), then source, then the GIF / language-pair strip. */
+/* 2.2.9.22 0x6081a4: menu reset first, menu publish last, line moves */
 int32_t translate_ui_action_display_main_page_59de88(uint8_t state, uint32_t arg)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -613,6 +627,7 @@ int32_t translate_ui_action_display_main_page_59de88(uint8_t state, uint32_t arg
 
 /* Periodic check: more than 10000 ticks without a text update requests a
  * display refresh (event 2, value 1), which clears the stored text. */
+/* 2.2.9.22 0x608228: log line moves only (ndiff vs 8.4) */
 void translate_ui_text_refresh_check_59df04(void)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -626,6 +641,7 @@ void translate_ui_text_refresh_check_59df04(void)
     ctx->text_tick = 0u;
 }
 
+/* 2.2.9.22 0x6082c0: log line moves only (ndiff vs 8.4) */
 int32_t translate_ui_action_text_update_59dfa0(uint8_t state, uint32_t arg)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -672,6 +688,7 @@ static const char *translate_ui_text(const char *id)
 
 /* Event 7 (to state 2): arg 1 = BLE dropped (5 s prompt), otherwise
  * "translation saved". */
+/* 2.2.9.22 0x608444: unchanged */
 int32_t translate_ui_action_exit_prompt_59e11c(uint8_t state, uint32_t arg)
 {
     (void)state;
@@ -698,6 +715,7 @@ int32_t translate_ui_action_exit_reminder_59e176(uint8_t state, uint32_t arg)
     return 0;
 }
 
+/* 2.2.9.22 0x6087fe: unchanged */
 void translate_ui_notify_mode_switch_59e1d0(void)
 {
     uint32_t mode;
@@ -708,6 +726,7 @@ void translate_ui_notify_mode_switch_59e1d0(void)
     }
 }
 
+/* 2.2.9.22 0x60881c: log line moves only (ndiff vs 8.4) */
 void translate_ui_mode_change_animation_completed_cb_59e1ea(void *anim)
 {
     (void)anim;
@@ -718,6 +737,7 @@ void translate_ui_mode_change_animation_completed_cb_59e1ea(void *anim)
 
 /* Animation exec callback: keeps the source box aligned above the
  * destination box at vertical offset `value`. */
+/* 2.2.9.22 0x608874: unchanged */
 void translate_ui_src_anim_exec_59e248(void *obj, int32_t value)
 {
     audio_uart_page_43f6d6(obj, g2_translate_ui_ctx.dst_container, 11u, 0, value);
@@ -726,6 +746,7 @@ void translate_ui_src_anim_exec_59e248(void *obj, int32_t value)
 /* arg 1: minimise (mode 0): fade the source out, destination height 84,
  * strip y 0 -> 166, source offset -12 -> 0. Otherwise expand (mode 1): fade
  * in, height 112, strip 166 -> 0, offset 0 -> -12. 300 ms ease-in-out. */
+/* 2.2.9.22 0x6088ac: log line moves only (ndiff vs 8.4) */
 int32_t translate_ui_action_mode_change_59e270(uint8_t state, uint32_t arg)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -767,6 +788,7 @@ int32_t translate_ui_action_mode_change_59e270(uint8_t state, uint32_t arg)
     return 0;
 }
 
+/* 2.2.9.22 0x608a0c: menu_set_custom(NULL,0,5,0), line moves */
 int32_t translate_ui_action_display_loading_page_59e3c4(uint8_t state, uint32_t arg)
 {
     /* Stack copy of the ROM initializer at 0x78f6c4 (bytes 01 00). */
@@ -790,6 +812,7 @@ int32_t translate_ui_action_display_loading_page_59e3c4(uint8_t state, uint32_t 
 
 /* Pause: stop and hide the GIF and, once, add a pause icon as child 2 of the
  * strip. */
+/* 2.2.9.22 0x608aec: log line moves only (ndiff vs 8.4) */
 int32_t translate_ui_action_pause_59e498(uint8_t state, uint32_t arg)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -815,6 +838,7 @@ int32_t translate_ui_action_pause_59e498(uint8_t state, uint32_t arg)
     return 0;
 }
 
+/* 2.2.9.22 0x608ba8: log line moves only (ndiff vs 8.4) */
 int32_t translate_ui_action_resume_59e55c(uint8_t state, uint32_t arg)
 {
     translate_ui_ctx_t *ctx = &g2_translate_ui_ctx;
@@ -874,7 +898,7 @@ static const char fn_failed[] = "translate_ui_action_lang_failed";
 static const char m_failed_none[] = "lang switch failure arrived but no pending request, ignore";
 static const char s_failed_none[] = "[translate.ui]lang switch failure arrived but no pending request, ignore";
 
-/* 0x607a40: index of a language key in the loaded list, -1 if absent. */
+/* 2.2.9.22 0x607a40: index of a language key in the loaded list, -1 if absent. */
 static int8_t translate_lang_find_607a40(const char *key)
 {
     if (key == NULL || key[0] == '\0')
@@ -885,7 +909,7 @@ static int8_t translate_lang_find_607a40(const char *key)
     return -1;
 }
 
-/* 0x607a90: copy at most cap-1 bytes without splitting a UTF-8 sequence, NUL-terminated. */
+/* 2.2.9.22 0x607a90: copy at most cap-1 bytes without splitting a UTF-8 sequence, NUL-terminated. */
 static void translate_utf8_copy_607a90(char *dst, uint32_t cap, const uint8_t *src, uint32_t len)
 {
     uint32_t n = len < cap - 1u ? len : cap - 1u;
@@ -899,6 +923,7 @@ static void translate_menu_cb_607d24(int32_t index, void *slot);
 
 /* 0x607ac6: called by the FSM app_open with the 0x398-byte ctrl message. Items are 0x2c bytes at +0x14:
  * {u16 key_len, key[8], u16 label_len, label[32]}; the count is at +0x12 (capped at 40). */
+/* 2.2.9.22 0x607ac6: new, line 392 */
 void translate_ui_lang_list_load_607ac6(const uint8_t *open)
 {
     if (open == NULL)
@@ -926,7 +951,7 @@ void translate_ui_lang_list_load_607ac6(const uint8_t *open)
             (int32_t)g2_translate_lang_cur);
 }
 
-/* 0x607cd0 */
+/* 2.2.9.22 0x607cd0 */
 static void translate_lang_timer_stop_607cd0(void)
 {
     if (g2_translate_lang_timer != NULL) {
@@ -935,7 +960,7 @@ static void translate_lang_timer_stop_607cd0(void)
     }
 }
 
-/* 0x607c2c: forget any request (display_main and the display exit). */
+/* 2.2.9.22 0x607c2c: forget any request (display_main and the display exit). */
 void translate_ui_menu_reset_607c2c(void)
 {
     g2_translate_lang_req = 0u;
@@ -943,7 +968,7 @@ void translate_ui_menu_reset_607c2c(void)
     translate_lang_timer_stop_607cd0();
 }
 
-/* 0x607c46 */
+/* 2.2.9.22 0x607c46 */
 static void translate_menu_timeout_converge_607c46(uint32_t req)
 {
     if (req == 0u || req != g2_translate_lang_req)
@@ -954,10 +979,10 @@ static void translate_menu_timeout_converge_607c46(uint32_t req)
     translate_lang_timer_stop_607cd0();
 }
 
-/* 0x607cb2: menu deadline callback. */
+/* 2.2.9.22 0x607cb2: menu deadline callback. */
 static void translate_menu_deadline_607cb2(uint32_t req) { translate_menu_timeout_converge_607c46(req); }
 
-/* 0x607cba: one-shot timer callback (the timer deletes itself). */
+/* 2.2.9.22 0x607cba: one-shot timer callback (the timer deletes itself). */
 static void translate_lang_timer_cb_607cba(void *timer)
 {
     (void)timer;
@@ -965,7 +990,7 @@ static void translate_lang_timer_cb_607cba(void *timer)
     translate_menu_timeout_converge_607c46(g2_translate_lang_req);
 }
 
-/* 0x607ce8 */
+/* 2.2.9.22 0x607ce8 */
 static void translate_lang_timer_start_607ce8(void)
 {
     translate_lang_timer_stop_607cd0();
@@ -976,6 +1001,7 @@ static void translate_lang_timer_start_607ce8(void)
 
 /* 0x607d24: a language row was selected. */
 /* menu on_select(arg = node +20, slot) */
+/* 2.2.9.22 0x607d24: new, line 476 */
 static void translate_menu_cb_607d24(int32_t index, void *slot)
 {
     (void)slot;
@@ -995,7 +1021,7 @@ static void translate_menu_cb_607d24(int32_t index, void *slot)
     }
 }
 
-/* 0x6084a8: publish the language menu (or an empty custom menu when there is no list). */
+/* 2.2.9.22 0x6084a8: publish the language menu (or an empty custom menu when there is no list). */
 static void translate_ui_menu_publish_6084a8(void)
 {
     if (g2_translate_lang_count == 0u) {
@@ -1009,7 +1035,7 @@ static void translate_ui_menu_publish_6084a8(void)
     menu_set_deadline_cb_468a48(translate_menu_deadline_607cb2);
 }
 
-/* 0x608530 (event 10) */
+/* 2.2.9.22 0x608530 (event 10) */
 int32_t translate_ui_action_lang_applied_608530(uint8_t state, uint32_t arg)
 {
     (void)state;
@@ -1046,7 +1072,7 @@ int32_t translate_ui_action_lang_applied_608530(uint8_t state, uint32_t arg)
     return 0;
 }
 
-/* 0x6086d0 (event 11) */
+/* 2.2.9.22 0x6086d0 (event 11) */
 int32_t translate_ui_action_lang_failed_6086d0(uint8_t state, uint32_t arg)
 {
     (void)state;
@@ -1065,6 +1091,7 @@ int32_t translate_ui_action_lang_failed_6086d0(uint8_t state, uint32_t arg)
 
 /* 0x60874c (event 8, to state 2): arg 3 unsupported language (5 s), 2 network error, 4 something went
  * wrong, otherwise "translation saved"; the last three set the animated flag. */
+/* 2.2.9.22 0x60874c: new */
 int32_t translate_ui_action_exit_reminder_60874c(uint8_t state, uint32_t arg)
 {
     (void)state;
