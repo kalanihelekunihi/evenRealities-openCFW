@@ -3926,6 +3926,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Checked with ndiff, already right in C, now cited: teleprompt_action_scroll_sync 0x5A64D0, teleprompt_ui_deinit 0x56D7A6 (row is 4 bytes into 0x56d7a2), teleprompt_ui_file_list_prev/next_check 0x56DD94/0x56DDDC, teleprompt_ui_main_input 0x56DEB6 (scroll_mode via struct), teleprompt_ui_scroll_sync_send 0x56E0CC, teleprompt_ui_scroll_event_cb 0x56E168, teleprompt_timer_mgr_process_auto_reflash 0x5A25AE, scroll_anim_complete_cb 0x46464E (menu item stride via struct), APP_PbTxEncodeOnboardingConfig 0x4B8F8C.
 - Bar ds6 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
 
+## 16:16 CST: last noC rows cleared (bar ds7)
+
+- teleprompt_action_app_exit 0x5A609E (live behavior, now ported; functions.tsv calls this row FUN_00593008): 922 reads the exit message's errCode byte (+0x2c), logs it at L3 line 277 (compact 0x0c400000) and posts the exit request with errCode instead of 0.
+- ui_onboarding_main_sub_004A915C 0x4BA878 (live behavior, now ported): after the collapse animation, 922 tries to start a pending phone request (onboarding_try_start_pending_4b9e52, already in ui_onboarding_main_menu.c). Checked in link (tail call).
+- even_ai_reflash_event_handler 0x4F5C8E (live behavior, now ported): case 8 no longer calls service_even_ai_fn_004982d4(data[2]).
+- inpm_event_id_name 0x4DB2FA (now ported): event 17 is named "CLICK_THEN_LONG_PRESS".
+- Already right in C, now cited: ui_onboarding_main_sub_004A8E6C 0x4BA584 (hold key 0x11), evenhub_text_config_from_pb 0x4A386A, _thread_manager 0x4DF598.
+- Reviewed rows: appServerHandleDbHashUpdate (only the generated WSF compact arm, checked in link). appSlaveProcConnClose / appSlaveConnClose (generated app_slave.c, already 922-gated, checked in link). Mis-pairs: compress_log_file_exists (real 0x4436c0, unchanged), compress_log_manager_save (real 0x44385c, already ported), thread_manager_deinit (real 0x4df84a, unchanged). FUN_0047e604 / FUN_005c0dc0 / FUN_005bec90: code unchanged; only literal pools differ or the row starts mid-instruction.
+- Bar ds7 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
+- Tracker track-ds7: changed-done 547, changed-noC 0, changed-todo 1 (_Scanf). Unchanged from before: const-todo 1 (navigation_ui_create_break_exit_page), const-noC 1 (menu_builtin_app_info_get), remap-noC 4, removed-noC 60.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

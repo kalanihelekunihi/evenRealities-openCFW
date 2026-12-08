@@ -71,6 +71,9 @@ static const char name_uproll[] = "UPROLL"; /* ROM 0x78e564 */
 static const char name_downroll[] = "DOWNROLL"; /* ROM 0x78bf48 */
 static const char name_deca[] = "DECA_CLICK"; /* ROM 0x78bf54 */
 static const char name_unknown[] = "UNKNOWN"; /* ROM 0x78e56c */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char name_click_long[] = "CLICK_THEN_LONG_PRESS"; /* 922 ROM 0x7a4858 */
+#endif
 static const char name_left[] = "TOUCH_BAR_LEFT"; /* ROM 0x7889b0 */
 static const char name_right[] = "TOUCH_BAR_RIGHT"; /* ROM 0x7889c0 */
 static const char name_ring[] = "RING_TOUCH_SENSOR"; /* ROM 0x7832a8 */
@@ -138,6 +141,9 @@ const char *inpm_event_id_name_4c5892(uint32_t event_id)
     case 5u: return name_downroll;
     case 13u: return name_press;
     case 14u: return name_release;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case 17u: return name_click_long; /* 2.2.9.22 inpm_event_id_name 0x4db2fa */
+#endif
     case 0x1010u: return name_deca;
     default: return name_unknown;
     }

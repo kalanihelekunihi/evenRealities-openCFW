@@ -153,7 +153,9 @@ uint32_t even_ai_reflash_event_handler_4e2ad6(const uint8_t *data, uint32_t len)
         uint8_t *ready = audio_even_ai_ready_state_2006f138;
         even_ai_stream_phase_update(data[1], (uint16_t)(data[2] | ((uint32_t)data[3] << 8)));
         audio_even_ai_state_lock_4e1fa6();
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 2.2.9.22 even_ai_reflash_event_handler 0x4f5c8e: call dropped */
         service_even_ai_fn_004982d4(data[2]);
+#endif
         if (audio_ux_get_system_ble_status() == 1u) {
             (void)audio_even_ai_app_acquire_54f380(AUDM_APP_EVEN_AI);
             (void)audio_even_ai_timer_start_all_4e31a0(5000u);

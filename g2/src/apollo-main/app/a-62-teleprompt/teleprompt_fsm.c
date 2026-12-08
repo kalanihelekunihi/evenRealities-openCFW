@@ -426,17 +426,32 @@ int32_t teleprompt_action_app_resume_58cec2(g2_teleprompt_fsm_ctrl_t *ctrl, cons
     return 0;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char fn_app_exit[] = "teleprompt_action_app_exit"; /* 922 ROM 0x79b288 */
+static const char exit_err[] = "teleprompt app close, errCode: %d"; /* 922 ROM 0x7824cc */
+static const char exit_err_c[] = "[teleprompt.fsm]teleprompt app close, errCode: %d"; /* 922 ROM 0x7528f4 */
+#endif
+/* 2.2.9.22 teleprompt_action_app_exit 0x5a609e (functions.tsv pairs it as FUN_00593008): logs the
+ * exit message's errCode byte (+0x2c, line 277) and passes it with the exit request. */
 int32_t teleprompt_action_app_exit_58cf12(g2_teleprompt_fsm_ctrl_t *ctrl, const void *data, uint32_t len)
 {
     (void)ctrl;
     (void)data;
     (void)len;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint32_t err = data != NULL ? ((const uint8_t *)data)[0x2c] : 0u;
+    TP_LOG(3u, fn_app_exit, 0x115u, exit_err, 0x0c400000u, exit_err_c, err);
+#endif
     (void)aeabi_memset_43c0e4(&g2_teleprompt_fsm_ctrl, sizeof g2_teleprompt_fsm_ctrl, 0);
     if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
         uint32_t report[2] = { teleprompt_report_exit[0], teleprompt_report_exit[1] };
         audio_uart_ring_wear_persist_48eb32(TELEPROMPT_REPORT_EXIT_KEY, 2u, report);
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_EXIT, err);
+#else
     (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_EXIT, 0u);
+#endif
     return 0;
 }
 

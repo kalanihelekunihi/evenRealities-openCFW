@@ -719,7 +719,8 @@ uint32_t ui_onboarding_main_sub_004A8DB6(uint32_t key)
 }
 
 /* Page key handler: accepted keys are mirrored as type-0 sync records unless
- * an animation runs; with a feature page open they go to that page. */
+ * an animation runs; with a feature page open they go to that page.
+ * 2.2.9.22 ui_onboarding_main_sub_004A8E6C 0x4ba584: only the hold key id changes (0x11, ONB_KEY_PAGE_HOLD). */
 uint32_t ui_onboarding_main_sub_004A8E6C(uint32_t key, void *data)
 {
     if (ui_onboarding_main_sub_004A8DB6(key) == 0u)
@@ -805,7 +806,12 @@ void ui_onboarding_main_sub_004A9118(void *anim)
     ONB_RESET_QUEUED_KEYS(g2_onboarding_event_fifo);
 }
 
-/* Collapse finished. */
+/* Collapse finished.
+ * 2.2.9.22 ui_onboarding_main_sub_004A915C 0x4ba878: then tries to start a pending phone
+ * request (0x4b9e52, ui_onboarding_main_menu.c). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint8_t onboarding_try_start_pending_4b9e52(void);
+#endif
 void ui_onboarding_main_sub_004A915C(void *anim)
 {
     (void)anim;
@@ -813,6 +819,9 @@ void ui_onboarding_main_sub_004A915C(void *anim)
     g2_onboarding_feature_page_open = 0;
     audio_uart_page_43ded4(g2_onboarding_main_obj_20074ce8, ONB_LV_OBJ_FLAG_HIDDEN);
     ONB_RESET_QUEUED_KEYS(g2_onboarding_event_fifo);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    (void)onboarding_try_start_pending_4b9e52();
+#endif
 }
 
 void ui_onboarding_main_sub_004A9198(int32_t page)

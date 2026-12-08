@@ -640,6 +640,7 @@ void evenhub_list_config_from_pb_495e84(const evenhub_pb_list_t *pb, evenhub_lis
     }
 }
 
+/* 2.2.9.22 evenhub_text_config_from_pb 0x4a386a: text colour level replaces the fixed colour (fields below shift). */
 void evenhub_text_config_from_pb_495f1a(const evenhub_pb_text_t *pb, evenhub_text_config_t *cfg)
 {
     if (pb == NULL || cfg == NULL)

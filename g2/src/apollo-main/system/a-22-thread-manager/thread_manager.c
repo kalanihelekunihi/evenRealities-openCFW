@@ -279,7 +279,8 @@ void thread_task_exit_4c9778(uint32_t flags)
         (void)compress_log_output(0x0c000000u, exit_end_short, exit_end_short);
 }
 
-/* _thread_manager: bring the system up, then serve mode notifications. */
+/* _thread_manager: bring the system up, then serve mode notifications.
+ * 2.2.9.22 _thread_manager 0x4df598: adds the boot replay banner call, version string, line 302. */
 void thread_manager_task_4c98c2(void *argument)
 {
     uint32_t last = 0u;

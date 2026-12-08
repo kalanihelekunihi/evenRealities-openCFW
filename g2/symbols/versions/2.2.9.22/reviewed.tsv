@@ -619,3 +619,12 @@ new_address	name	verdict
 0x004EBF14	evenhub_send_audio_ctrl_reply	ndiff vs 8.4 0x4df02a: sizes and unlock after send; gated via evenhub_tx_* helpers
 0x004EB34A	evenhub_send_audio_ctrl_ack	ndiff vs 8.4 0x4de6ba: sizes and unlock after send; gated via evenhub_tx_* helpers
 0x00528F4A	INP_CheckPendingTouchEvent	functions.tsv pairs 8.4 INP_ThreadHandler with 922 0x528f4a, but that is the new INP_CheckPendingTouchEvent (name ROM 0x79be20, called from INP_HardwareInit). Real 922 INP_ThreadHandler is 0x528fc8: ResourceInit before HardwareInit, Notify error line 0xe2. Both ported in thread_input.c (2.2.9.22 guard)
+0x00548334	appServerHandleDbHashUpdate	generated Cordio unit; vs 8.4 0x539cfc the only change is the level-1 compact arm of the WSF trace (wsf_trace_g2.h G2_WSF_TRACE_COMPACT, 922-gated). Checked in our 922 link: limiter call, then 0x04000000 compact
+0x004C4D72	appSlaveProcConnClose	generated app_slave.c (sources.json replace, 922-gated): clears inProgress/+0x76 and findLtk/+0x79 only for the closing connId. Checked in our 922 link (+0x74/+0x76/+0x6c/+0x79)
+0x004C4D28	appSlaveConnClose	generated app_slave.c: body unchanged; the callback moves to appSlaveCb +0x80 via the 922 struct. Checked in our 922 link
+0x0044BE08	compress_log_file_exists	functions.tsv mis-pair (row is another function). Real 922 compress_log_file_exists is 0x4436c0, same body as 8.4 0x44a7b0
+0x0044C53E	compress_log_manager_save	functions.tsv mis-pair. Real 922 compress_log_manager_save is 0x44385c (also checks the close result); already ported in compress_log_port.c (2.2.9.22 guard)
+0x004DF88C	thread_manager_deinit	functions.tsv mis-pair (row is inside thread_manager_sysstart_sync). Real 922 thread_manager_deinit is 0x4df84a, same body as 8.4 0x4ce2c8
+0x00484AA2	FUN_0047e604	code same as 8.4 0x47e628 (10-entry loop, stride 200). Row size includes the literal pool; only pool addresses differ
+0x005D20E8	FUN_005c0dc0	code same as 8.4 0x5c0df8; only the literal pool differs (relocated addresses)
+0x005CFFC2	FUN_005bec90	row starts mid-instruction. 922 0x5cff8c..0x5d0028 has the same show/hide sequence as 8.4 0x5bec90..0x5bed38; only callee and RAM addresses moved
