@@ -69,6 +69,14 @@ extern void g2_norflash_unlock_46f674(void);
 extern uint32_t g2_norflash_erase_lower_47075c(uint32_t address); /* 4 KiB sector */
 extern int32_t norflash_write_4709c0(int32_t address, const uint8_t *buffer, uint32_t size);
 extern int32_t g2_norflash_read_lower_4709c8(int32_t address, uint8_t *buffer, uint32_t size);
+#include "g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* prvCommand_file2xip verify, 922 bl 0x476c14 at 0x598410: 2.2.9.22 dropped mx25u25643g_read_data (no string, no callers); its callers now use norflash_quad_read (922 0x476c14). */
+extern uint32_t norflash_quad_read_471020(uint32_t address, uint8_t *buffer, uint32_t size);
+#define XIP_NOR_READ(a, b, n) ((int32_t)norflash_quad_read_471020((uint32_t)(a), (b), (n)))
+#else
+#define XIP_NOR_READ(a, b, n) g2_norflash_read_lower_4709c8((a), (b), (n))
+#endif
 extern void elog_start_43d19a(void);
 extern void elog_stop_43d1fc(void);
 
@@ -373,7 +381,7 @@ int32_t cli_cmd_file2xip_57f980(char *write_buffer, size_t write_buffer_len, con
         }
         verify = g2_file_pool_allocate(g2_codec_heap_pool, (uint32_t)got);
         if (verify != NULL) {
-            if (g2_norflash_read_lower_4709c8((int32_t)flash, verify, (uint32_t)got) == 0 &&
+            if (XIP_NOR_READ((int32_t)flash, verify, (uint32_t)got) == 0 &&
                 g2_lfs_memcmp(verify, buffer, (uint32_t)got) != 0) {
                 audio_ble_hci_boot_log_4733ee(s_f2x_verify_failed, flash);
                 g2_file_pool_free(g2_codec_heap_pool, verify);

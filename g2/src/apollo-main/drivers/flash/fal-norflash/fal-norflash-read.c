@@ -6,6 +6,13 @@
 #include "g2_fw_version.h"
 
 extern int g2_norflash_read_lower_4709c8(int32_t, uint8_t *, uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* _flashDBRead 922 0x5582be: 2.2.9.22 dropped mx25u25643g_read_data (no string, no callers); its callers now use norflash_quad_read (922 0x476c14). */
+extern uint32_t norflash_quad_read_471020(uint32_t address, uint8_t *buffer, uint32_t size);
+#define FAL_NOR_READ(a, b, n) ((int)norflash_quad_read_471020((uint32_t)(a), (b), (n)))
+#else
+#define FAL_NOR_READ(a, b, n) g2_norflash_read_lower_4709c8((a), (b), (n))
+#endif
 extern uint32_t g2_flashdb_candidate_flags(void);
 extern void g2_flashdb_candidate_log(uint8_t, const char *, const char *,
                                       const char *, uint32_t, const char *, ...);
@@ -81,7 +88,7 @@ void flashdb_trace_kv_error_546a70(uint32_t error)
 
 int g2_norflash_read_540ed4(int32_t offset, uint8_t *buffer, uint32_t size)
 {
-    int status = g2_norflash_read_lower_4709c8(offset, buffer, size);
+    int status = FAL_NOR_READ(offset, buffer, size);
     if (status == 0)
         return (int)size;
     if (g2_flashdb_candidate_flags() & 2u)

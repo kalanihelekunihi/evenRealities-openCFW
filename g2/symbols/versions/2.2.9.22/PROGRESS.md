@@ -4086,3 +4086,32 @@ disassembly / ndiff against stock 922 and by per-instruction checks of the built
 - Text and fonts: i18n string packs and font data are direct dumps of the stock image. The sim has no text
   readback.
 - Not exercised but unchanged in behaviour: _Scanf (same engine as 8.4, relocated callees).
+
+### 2026-12-08 16:57 CST: the 13 removed-todo rows (bar sc3)
+Checked like the removed-noC rows. The tools were rmscan.py (whole-image normalised search), subscan.py
+(partial body or context), blto.py (BL call sites in either image) and the 922 RAM-init image (tp/raminit922_20000000.bin).
+- Real gap 1, mx25u25643g_read_data (8.4 0x471144): gone in 922 (no string, no callers). Every 8.4 user calls
+  norflash_quad_read 0x476c14 in 922 instead: _flashDBRead 0x5582c4, _fileRawDataParse readback 0x449914,
+  prvCommand_file2xip verify 0x598410, and the XIP OTA backend read slot (RAM-init 0x20003750 =
+  {.., 0x476c15, 0x476365, 0x476109}). These rows were classed "moved" because ndiff normalises callee
+  addresses, so the callee swap was hidden. Ported for 922: fal-norflash-read.c, ota_service_file_parse.c,
+  prvCommand_filesystem_xip.c and ota_efs_data.c call norflash_quad_read_471020 (same 0 = ok contract). The
+  sc3 922 ELF no longer links g2_norflash_read_lower_4709c8.
+- Real gap 2 (trace only), attsProcMtuReq (8.4 0x571AF0): 922 body 0x58650c (after attsPermissions). ndiff:
+  only the level-1 compact arm on the "features" trace (0x04400000). Ported for 922 in attsProcMtuReq_56c6fc.c
+  (ATTS_L1_COMPACT in the level-1 arm of G2_WSF_TRACE; no-op before 922). Checked in the ELF:
+  compress_log_rate_allow + compressed_log_output in that arm.
+- Moved, same body, C already right: threadBleMsgRxInit / Deinit (0x47d03c / 0x47d068, RAM-init 0x20004780),
+  FUN_004ae884 case SoC getter (0x4bdd64), HciDrvIntService (0x4c68a4), strtoll (0x5599fc), _Stod / strtod
+  (0x55b994 / 0x55b998).
+- Rewritten in 922 and already ported: health_data_save_mult_highlight (922 0x5141fc),
+  teleprompt_page_event_handler (0x5a1b3e), main (0x55955e).
+- Gone, not called on the 922 path: lv_i18n_get_current_locale (8.4 0x4604AA). Its only caller
+  display_language_index is reached from the 8.4 Menu_ui_event_handler path, which is under
+  !G2_FW_AT_LEAST(2,2,9,22) in menu_page_ui.c. The sc3 922 ELF does not link display_language_index. It is
+  cited here only (no 922 address), so the tracker keeps it as removed-todo 1.
+- Reviewed rows added for the other 12 (keyed by their 922 address; mx25u25643g_read_data uses the
+  replacement 0x476c14).
+- Bar sc3: 2723/2723, 19 unresolved ok; ident DIFF set identical to sc2; sim DFU_SAME, HCI 924, adv 1,
+  display 2, faults 0; old sims 3/3; old links byte-identical to sc2. Tracker: changed-done 548,
+  removed-handled 113, removed-todo 1 (cited), removed-noC 53 (cited), const-todo 1 / const-noC 1 (cited).

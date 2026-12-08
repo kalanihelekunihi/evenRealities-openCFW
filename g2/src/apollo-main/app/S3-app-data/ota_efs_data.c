@@ -58,6 +58,14 @@ extern int32_t Thread_MsgRxFromBle(uint32_t id, const void *bytes, uint32_t leng
 extern uint32_t APP_BleEfsSendDataMsg(const uint8_t *data, uint16_t length);              /* 0x4be580 */
 extern uint32_t APP_EvenOtaSendDataMsg(const uint8_t *data, uint16_t length);             /* 0x4bdd7e */
 extern int32_t g2_norflash_read_lower_4709c8(int32_t address, uint8_t *buffer, uint32_t size); /* 0x4709c8 */
+#include "g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 922 RAM 0x20003750 XIP backend {.., 0x476c15, 0x476365, 0x476109}: 2.2.9.22 dropped mx25u25643g_read_data (no string, no callers); its callers now use norflash_quad_read (922 0x476c14). */
+extern uint32_t norflash_quad_read_471020(uint32_t address, uint8_t *buffer, uint32_t size);
+#define OTA_XIP_READ_FN norflash_quad_read_471020
+#else
+#define OTA_XIP_READ_FN g2_norflash_read_lower_4709c8
+#endif
 extern int32_t norflash_write_4709c0(int32_t address, const uint8_t *buffer, uint32_t size); /* 0x4709c0 */
 extern uint32_t g2_norflash_erase_lower_47075c(uint32_t address);                        /* 0x47075c */
 extern int32_t ota_mram_read_5a4f30(void *dst, uint32_t address, uint32_t length);       /* 0x5a4f30 */
@@ -79,7 +87,7 @@ g2_ota_flash_backend_t g2_ota_mram_flash_ops = {
 /* RAM 0x20003028 (.data): external NOR backend {0x1000, 0x1000, 0, 0, 0, 0,
  * 0x4709c9, 0x4709c1, 0x47075d}. */
 g2_ota_flash_backend_t g2_ota_xip_flash_ops = {
-    0x1000u, 0x1000u, 0, 0, 0, 0, (g2_flash_read_fn)(void (*)(void))g2_norflash_read_lower_4709c8,
+    0x1000u, 0x1000u, 0, 0, 0, 0, (g2_flash_read_fn)(void (*)(void))OTA_XIP_READ_FN,
     (g2_flash_program_fn)(void (*)(void))norflash_write_4709c0, (g2_flash_erase_fn)(void (*)(void))g2_norflash_erase_lower_47075c};
 /* RAM 0x2000301c (.data): active backend, initially 0x2000038c (MRAM). */
 const g2_ota_flash_backend_t *g2_ota_flash_ops = &g2_ota_mram_flash_ops;

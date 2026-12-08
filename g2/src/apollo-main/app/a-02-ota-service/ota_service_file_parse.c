@@ -149,6 +149,13 @@ extern int32_t file_remove(const char *path);                    /* 0x47498c */
 extern uint32_t g2_norflash_erase_lower_47075c(uint32_t address); /* 0x47075c 4 KiB sector */
 extern int32_t norflash_write_4709c0(int32_t address, const uint8_t *buffer, uint32_t size);
 extern int32_t g2_norflash_read_lower_4709c8(int32_t address, uint8_t *buffer, uint32_t size);
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* _fileRawDataParse readback, 922 bl 0x476c14 at 0x449914: 2.2.9.22 dropped mx25u25643g_read_data (no string, no callers); its callers now use norflash_quad_read (922 0x476c14). */
+extern uint32_t norflash_quad_read_471020(uint32_t address, uint8_t *buffer, uint32_t size);
+#define OTA_NOR_READ(a, b, n) ((int32_t)norflash_quad_read_471020((uint32_t)(a), (b), (n)))
+#else
+#define OTA_NOR_READ(a, b, n) g2_norflash_read_lower_4709c8((a), (b), (n))
+#endif
 extern void file_crc32c_update_47cbc4(const uint8_t *data, uint32_t length, uint32_t *crc);
 extern void *aeabi_memset_43c0e4(void *dst, uint32_t len, int32_t value);
 extern void *audio_queue_copy_bytes(void *dst, const void *src, uint32_t len); /* 0x439be4 memcpy */
@@ -882,7 +889,7 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
             _evenOtaReplyToAPP(OTA_CMD_RAW_DATA, 2u, 6u);
             return;
         }
-        status = g2_norflash_read_lower_4709c8((int32_t)address, readback, len);
+        status = OTA_NOR_READ((int32_t)address, readback, len);
         if (status != 0) {
             OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x766u, G2_FW_SINCE(2, 2, 7, 14, 0x6c7u, 0x64au)), 0x04800000u,
                     "External flash read verify failed at 0x%x, result=%d", address, status); /* ROM 0x7210f0 / 0x70456c */

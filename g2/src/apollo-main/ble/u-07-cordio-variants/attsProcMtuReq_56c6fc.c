@@ -14,6 +14,8 @@
  *    elog is not up, HCI-tag suppression), as elsewhere in the G2 Cordio
  *    build. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+#include "g2_trace_compact.h"
 
 #define ATT_PDU_MTU_REQ 0x02u
 #define ATT_PDU_MTU_RSP 0x03u
@@ -73,6 +75,14 @@ static const char s_mtu_c[] = "[atts.proc]attsProcMtuReq mtu %d localMtu %d"; /*
 
 /* Product WSF trace macro: elog level 1..4 chosen by the level label, or the
  * raw WsfTrace when elog is not enabled (HCI-tagged traces suppressed). */
+/* 2.2.9.22 attsProcMtuReq 0x58650c (not a functions.tsv row; follows attsPermissions 0x58647a): same
+ * body as 2.2.8.4 0x571af0 except that the level-1 arm of the features trace also writes the
+ * rate-limited compact record (0x04400000, stock 0x586560..0x586586). */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#define ATTS_L1_COMPACT(...) G2_TRACE_COMPACT_L1(__VA_ARGS__)
+#else
+#define ATTS_L1_COMPACT(...) do { } while (0)
+#endif
 #define G2_WSF_TRACE(label, tag, line, ...)                                                    \
     do {                                                                                       \
         if (audio_ble_hci_vendor_log_enabled_4c9c50() == 0u ||                                 \
@@ -94,8 +104,10 @@ static const char s_mtu_c[] = "[atts.proc]attsProcMtuReq mtu %d localMtu %d"; /*
             } else if ((audio_log_flags() & 2u) != 0u) {                                       \
                 audio_log_extended(2u, (tag), s_path, s_function, (line), __VA_ARGS__);        \
             }                                                                                  \
-        } else if ((audio_log_flags() & 2u) != 0u) {                                           \
-            audio_log_extended(1u, (tag), s_path, s_function, (line), __VA_ARGS__);            \
+        } else {                                                                               \
+            if ((audio_log_flags() & 2u) != 0u)                                                \
+                audio_log_extended(1u, (tag), s_path, s_function, (line), __VA_ARGS__);        \
+            ATTS_L1_COMPACT(__VA_ARGS__);                                                      \
         }                                                                                      \
     } while (0)
 
