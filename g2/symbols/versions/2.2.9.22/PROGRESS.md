@@ -3497,6 +3497,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar ir: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iq. Untestable: dropped IMU event path.
 - Old-version difference list added below (single section, 4 items).
 
+### 2026-12-07 22:26 CST: bar is (head-up diagnostic window)
+
+- imu_icm45608_fp.c DRV_IMUCheckHeadUpEvent (922 0x4b5cb8, separate 922 body; old body unchanged under #else): head-up/down lines 1152/1157; 10 s window counts acc_gate_frames (above threshold, head down, acc_z gate closed) and no_reset_crossings (above threshold with no head-down reset), max pitch, last acc_z, frame and quat counts; on expiry logs "head-up blocked" 1181/1182/1183 (compact 0x08800000/0x08c00000/0x08800000) when either count is set, and "no valid quat ... starved" 1186 (0x08400000) when no frame had a quat.
+- imu_icm45608.c semantic_set_state_20074674 = 922 IMU_SetHudStatus 0x4b7678: sets the window reset flag (imu_data.c g2_imu_headup_window_reset, 922 RAM 0x20004d90, init 1) when the state changes, logs "HUD detect %s" line 1857 level 3 (compact 0x0c400000).
+- Bar is: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to ir. Untestable in sim: head-up detection (needs IMU quat samples).
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

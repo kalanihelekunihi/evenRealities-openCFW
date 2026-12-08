@@ -490,6 +490,130 @@ int32_t semantic_set_orientation_matrix(const float accel[3], const float gyro[3
     return 0;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 DRV_IMUCheckHeadUpEvent 0x4b5cb8: same head-up/head-down detection (lines 1152/1157),
+ * plus a 10 s diagnostic window that reports why head-up did not fire (lines 1181..1183) and
+ * quat starvation (line 1186).  IMU_SetHudStatus restarts the window. */
+static const char hu_gate_text[] = "[IMU] head-up blocked: acc_gate_frames=%u no_reset_crossings=%u"; /* ROM 0x72c650 */
+static const char hu_gate_short[] = "[sensor_imu][IMU] head-up blocked: acc_gate_frames=%u no_reset_crossings=%u"; /* ROM 0x7117a4 */
+static const char hu_pitch_text[] = "[IMU] head-up blocked: max_pitch=%.1f th=%d headDown=%d"; /* ROM 0x742354 */
+static const char hu_pitch_short[] = "[sensor_imu][IMU] head-up blocked: max_pitch=%.1f th=%d headDown=%d"; /* ROM 0x7226d8 */
+static const char hu_accz_text[] = "[IMU] head-up blocked: acc_z=%.3f acc_z_th=%.3f"; /* ROM 0x7591c8 */
+static const char hu_accz_short[] = "[sensor_imu][IMU] head-up blocked: acc_z=%.3f acc_z_th=%.3f"; /* ROM 0x73707c */
+static const char hu_starved_text[] = "[IMU] no valid quat in %u frames, head-up detection starved"; /* ROM 0x7370b8 */
+static const char hu_starved_short[] = "[sensor_imu][IMU] no valid quat in %u frames, head-up detection starved"; /* ROM 0x719424 */
+static uint32_t hu_window_start;        /* RAM 0x20076948 */
+static uint32_t hu_acc_gate_frames;     /* RAM 0x2007694c: above threshold, head down, acc_z gate closed */
+static uint32_t hu_no_reset_crossings;  /* RAM 0x20076950: above threshold without a head-down reset */
+static float hu_max_pitch = -180.0f;    /* RAM 0x20000f7c */
+static float hu_last_acc_z;             /* RAM 0x20076954 */
+static uint32_t hu_frames;              /* RAM 0x20076958 */
+static uint32_t hu_quat_frames;         /* RAM 0x2007695c */
+static uint8_t hu_prev_above;           /* RAM 0x20077384 */
+
+uint32_t DRV_IMUCheckHeadUpEvent(void)
+{
+    uint32_t i;
+
+    if (g2_imu_headup_window_reset == 1u) {
+        hu_window_start = osKernelGetTickCount();
+        hu_acc_gate_frames = 0u;
+        hu_no_reset_crossings = 0u;
+        hu_max_pitch = -180.0f;
+        hu_last_acc_z = 0.0f;
+        hu_frames = 0u;
+        hu_quat_frames = 0u;
+        hu_prev_above = 0u;
+        g2_imu_headup_window_reset = 0u;
+    }
+    for (i = 0u; i < g2_imu_samples.count; i++) {
+        g2_imu_sample_t *r = &g2_imu_samples.sample[i];
+        float az = semantic_filter_update(r->accel[2], &g2_imu_headup_filter);
+        uint8_t quat = (r->flags & IMU_SAMPLE_QUAT) != 0u ? 1u : 0u;
+        uint8_t above = (quat != 0u && (float)(int32_t)audio_hub_motion_threshold_cell < r->euler[1]) ? 1u : 0u;
+
+        hu_frames++;
+        if (quat != 0u)
+            hu_quat_frames++;
+        if (above != 0u && az < audio_hub_motion_threshold_sine_cell && g2_imu_head_down_state == 1u) {
+            g2_imu_head_down_state = 0u;
+            g2_imu_head_up_state = 1u;
+            (void)semantic_emit_imu_event(G2_IMU_EVENT_HEAD_UP, 0u);
+            if (IMU_LOG_ON())
+                audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x480u, headup_text,
+                                   (double)r->euler[1], (int32_t)audio_hub_motion_threshold_cell);
+            if (IMU_CLOG_ON())
+                (void)compress_log_output(0x08800000u, headup_short, headup_short,
+                                          (double)r->euler[1],
+                                          (int32_t)audio_hub_motion_threshold_cell);
+        } else if (quat != 0u &&
+                   r->euler[1] < (float)((int32_t)audio_hub_motion_threshold_cell - 20) &&
+                   g2_imu_head_up_state == 1u) {
+            g2_imu_head_up_state = 0u;
+            g2_imu_head_down_state = 1u;
+            (void)semantic_emit_imu_event(G2_IMU_EVENT_HEAD_DOWN, 0u);
+            if (IMU_LOG_ON())
+                audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x485u, headdown_text,
+                                   (double)r->euler[1]);
+            if (IMU_CLOG_ON())
+                (void)compress_log_output(0x08400000u, headdown_short, headdown_short,
+                                          (double)r->euler[1]);
+        } else if (above != 0u && g2_imu_head_down_state == 1u &&
+                   !(az < audio_hub_motion_threshold_sine_cell)) {
+            hu_acc_gate_frames++;
+            if (hu_max_pitch < r->euler[1])
+                hu_max_pitch = r->euler[1];
+            hu_last_acc_z = az;
+        } else if (above != 0u && (uint8_t)(g2_imu_head_down_state | hu_prev_above) == 0u) {
+            hu_no_reset_crossings++;
+            if (hu_max_pitch < r->euler[1])
+                hu_max_pitch = r->euler[1];
+            hu_last_acc_z = az;
+        }
+        if (quat != 0u)
+            hu_prev_above = above;
+    }
+
+    uint32_t now = osKernelGetTickCount();
+    if (now - hu_window_start < 10000u)
+        return 0u;
+    if ((hu_acc_gate_frames | hu_no_reset_crossings) != 0u) {
+        if (IMU_LOG_ON())
+            audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x49du, hu_gate_text,
+                               hu_acc_gate_frames, hu_no_reset_crossings);
+        if (IMU_CLOG_ON())
+            (void)compress_log_output(0x08800000u, hu_gate_short, hu_gate_short,
+                                      hu_acc_gate_frames, hu_no_reset_crossings);
+        if (IMU_LOG_ON())
+            audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x49eu, hu_pitch_text,
+                               (double)hu_max_pitch, (int32_t)audio_hub_motion_threshold_cell,
+                               (uint32_t)g2_imu_head_down_state);
+        if (IMU_CLOG_ON())
+            (void)compress_log_output(0x08c00000u, hu_pitch_short, hu_pitch_short,
+                                      (double)hu_max_pitch, (int32_t)audio_hub_motion_threshold_cell,
+                                      (uint32_t)g2_imu_head_down_state);
+        if (IMU_LOG_ON())
+            audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x49fu, hu_accz_text,
+                               (double)hu_last_acc_z, (double)audio_hub_motion_threshold_sine_cell);
+        if (IMU_CLOG_ON())
+            (void)compress_log_output(0x08800000u, hu_accz_short, hu_accz_short,
+                                      (double)hu_last_acc_z, (double)audio_hub_motion_threshold_sine_cell);
+    }
+    if (hu_quat_frames == 0u && hu_frames != 0u) {
+        if (IMU_LOG_ON())
+            audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x4a2u, hu_starved_text, hu_frames);
+        if (IMU_CLOG_ON())
+            (void)compress_log_output(0x08400000u, hu_starved_short, hu_starved_short, hu_frames);
+    }
+    hu_window_start = now;
+    hu_acc_gate_frames = 0u;
+    hu_no_reset_crossings = 0u;
+    hu_max_pitch = -180.0f;
+    hu_frames = 0u;
+    hu_quat_frames = 0u;
+    return 0u;
+}
+#else
 /* Head-up: pitch above the threshold while the low-passed accel Z is below
  * its sine threshold. Head-down: pitch 20 degrees under the threshold. */
 uint32_t DRV_IMUCheckHeadUpEvent(void)
@@ -531,6 +655,8 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
     }
     return 0u;
 }
+
+#endif
 
 /* Reports compass calibration once, then at most every period ms the
  * heading of the newest fused sample when it moved by more than the delta. */

@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "../peripherals/imu-icm45608/imu_icm45608_private.h"
+#include "../../include/g2_fw_version.h"
 
 /* ---- .data (0x20000db0..0x20000e5f, 0x2000454a..0x20004550) ------------- */
 
@@ -50,6 +51,9 @@ uint8_t g2_imu_gyro_low_power = 1u;      /* RAM 0x2000454d */
 uint8_t g2_imu_aid_device_state = 1u;    /* RAM 0x2000454e */
 uint8_t g2_imu_aid_human_state = 1u;     /* RAM 0x2000454f */
 uint8_t g2_imu_head_down_state = 1u;     /* RAM 0x20004550 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+uint8_t g2_imu_headup_window_reset = 1u; /* 2.2.9.22 RAM 0x20004d90: restart the head-up diagnostic window */
+#endif
 
 /* ---- zero-init ---------------------------------------------------------- */
 

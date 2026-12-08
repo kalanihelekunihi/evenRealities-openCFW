@@ -285,6 +285,7 @@ extern uint8_t g2_imu_gyro_low_power;                  /* RAM 0x2000454d */
 extern uint8_t g2_imu_aid_device_state;                /* RAM 0x2000454e */
 extern uint8_t g2_imu_aid_human_state;                 /* RAM 0x2000454f */
 extern uint8_t g2_imu_head_down_state;                 /* RAM 0x20004550 */
+extern uint8_t g2_imu_headup_window_reset;             /* 2.2.9.22 RAM 0x20004d90 (imu_data.c, 922 only) */
 extern uint32_t g2_imu_gaf_pdr_us;                     /* RAM 0x20074670 */
 extern uint32_t g2_imu_headup_open;                    /* RAM 0x20074674 */
 extern uint32_t g2_imu_compass_open;                   /* RAM 0x20074678 */

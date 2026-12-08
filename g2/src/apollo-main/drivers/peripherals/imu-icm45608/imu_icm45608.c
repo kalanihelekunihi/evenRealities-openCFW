@@ -717,7 +717,28 @@ uint32_t semantic_get_state_20074674(void) { return g2_imu_headup_open; }
 uint32_t semantic_get_state_20074678(void) { return g2_imu_compass_open; }
 uint32_t semantic_get_state_2007467c(void) { return g2_imu_dis_open; }
 uint32_t semantic_get_state_20074680(void) { return g2_imu_type5_open; }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 IMU_SetHudStatus 0x4b7678: a change restarts the head-up diagnostic window; logs line 1857. */
+static const char fn_set_hud[] = "IMU_SetHudStatus"; /* ROM 0x7a8d50 */
+static const char hud_detect[] = "[IMU] HUD detect %s"; /* ROM 0x7a8d64 */
+static const char hud_detect_short[] = "[sensor_imu][IMU] HUD detect %s"; /* ROM 0x788108 */
+static const char hud_enabled[] = "enabled"; /* ROM 0x7b7710 */
+static const char hud_disabled[] = "disabled"; /* ROM 0x7b4958 */
+void semantic_set_state_20074674(uint32_t open)
+{
+    if (g2_imu_headup_open != open)
+        g2_imu_headup_window_reset = 1u;
+    g2_imu_headup_open = open;
+    if (IMU_LOG_ON())
+        audio_log_extended(3u, imu_module, imu_path, fn_set_hud, 0x741u, hud_detect,
+                           open != 0u ? hud_enabled : hud_disabled);
+    if (IMU_CLOG_ON())
+        (void)compress_log_output(0x0c400000u, hud_detect_short, hud_detect_short,
+                                  open != 0u ? hud_enabled : hud_disabled);
+}
+#else
 void semantic_set_state_20074674(uint32_t open) { g2_imu_headup_open = open; }
+#endif
 void semantic_set_state_20074678(uint32_t open) { g2_imu_compass_open = open; }
 void semantic_set_state_2007467c(uint32_t open) { g2_imu_dis_open = open; }
 uint32_t semantic_get_flag_20074fdc(void) { return g2_imu_compass_calibrated; }
