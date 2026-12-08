@@ -618,3 +618,4 @@ new_address	name	verdict
 0x004EBE30	evenhub_send_image_raw_data_response	ndiff vs 8.4 0x4def60: sizes and unlock after send on both paths; gated via evenhub_tx_* helpers
 0x004EBF14	evenhub_send_audio_ctrl_reply	ndiff vs 8.4 0x4df02a: sizes and unlock after send; gated via evenhub_tx_* helpers
 0x004EB34A	evenhub_send_audio_ctrl_ack	ndiff vs 8.4 0x4de6ba: sizes and unlock after send; gated via evenhub_tx_* helpers
+0x00528F4A	INP_CheckPendingTouchEvent	functions.tsv pairs 8.4 INP_ThreadHandler with 922 0x528f4a, but that is the new INP_CheckPendingTouchEvent (name ROM 0x79be20, called from INP_HardwareInit). Real 922 INP_ThreadHandler is 0x528fc8: ResourceInit before HardwareInit, Notify error line 0xe2. Both ported in thread_input.c (2.2.9.22 guard)

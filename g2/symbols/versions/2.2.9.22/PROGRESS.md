@@ -3911,6 +3911,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar ds4 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
 - Still open in noC: APP_PbTxEncodeHealthMultHighlight (rewritten), INP_HardwareInit / INP_ThreadHandler (rewritten), APP_PbTxEncodeOnboardingConfig, the teleprompt rows (action_ai_sync, scroll_sync, ui_scroll_bar_set_value, ui_scroll_sync_send, ui_deinit, file_list checks), scroll_anim_complete_cb / menu_response_info_cmd, appServerHandleDbHashUpdate, even_ai_reflash_event_handler, _thread_manager, compress_log_*, appSlaveConnClose / appSlaveProcConnClose (generated), and the unnamed FUN_ rows. Then _Scanf.
 
+## 15:48 CST: input thread startup (bar ds5)
+
+- INP_HardwareInit 0x528CD4 (live behavior, now ported): after the DFU check, 922 reads the terminal mode (settings slot 6 byte 1, 0x20003d7c+24) and forces the startup long-press threshold to 500 ms (mode) or 800 ms. It writes, waits 100 ms, reads back and verifies, with new logs at lines 149/156/161/164/167. The read-fail log moves to 172 and gains %d. It ends with the new INP_CheckPendingTouchEvent 0x528F4A: if GPIO 27 is already low, it logs line 189 and queues a touch event.
+- INP_ThreadHandler (real 922 address 0x528FC8): INP_ResourceInit now runs before INP_HardwareInit, because the hardware init can now queue a message. The Notify error line moves to 0xe2. The tracker's 'INP_ThreadHandler' row 0x528F4A is CheckPendingTouchEvent; recorded as a reviewed row.
+- All 922-gated. Old builds keep the 8.4 order and lines 0x89/0x8b/0xb5. Checked in our 922 link: INP_ThreadHandler calls ResourceInit, then HardwareInit.
+- Bar ds5 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

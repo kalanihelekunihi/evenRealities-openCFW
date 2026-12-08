@@ -131,6 +131,25 @@ static const char touch_int_low[] = "touch interrupt remains low after draining 
 static const char touch_int_low_short[] =
     "[thread.input]touch interrupt remains low after draining %u events";
 extern int32_t hal_gpio_input_get_53a590(uint32_t pin, uint8_t *level); /* 922 0x55182c */
+/* Settings-manager slot 6 (manager +24): the 4-byte terminal record that
+ * SVC_Settings_Init copies to live+0x1c; byte 1 is the terminal mode
+ * (settings_set_terminal_mode writes live+0x1d). 922 reads it via 0x20003d7c+24. */
+extern uint8_t *audio_settings_als_previous;
+static const char fn_check_pending[] = "INP_CheckPendingTouchEvent"; /* 922 ROM 0x79be20 */
+static const char su_write_fail[] = "write startup touch gesture cfg failed: %d, mode=%lu, threshold=%u ms"; /* 922 ROM 0x71cd3c */
+static const char su_write_fail_short[] =
+    "[thread.input]write startup touch gesture cfg failed: %d, mode=%lu, threshold=%u ms"; /* 922 ROM 0x706b0c */
+static const char su_readback_fail[] = "readback startup touch gesture cfg failed: %d"; /* 922 ROM 0x75f0a8 */
+static const char su_readback_fail_short[] = "[thread.input]readback startup touch gesture cfg failed: %d"; /* 922 ROM 0x73c02c */
+static const char su_verify_fail[] = "startup touch gesture cfg verify failed, expected=%u ms, actual=%u ms"; /* 922 ROM 0x71cd84 */
+static const char su_verify_fail_short[] =
+    "[thread.input]startup touch gesture cfg verify failed, expected=%u ms, actual=%u ms"; /* 922 ROM 0x706b60 */
+static const char su_corrected[] = "startup touch long press threshold corrected by mode=%lu, threshold=%u ms"; /* 922 ROM 0x714ab4 */
+static const char su_corrected_short[] =
+    "[thread.input]startup touch long press threshold corrected by mode=%lu, threshold=%u ms"; /* 922 ROM 0x7014c4 */
+static const char pending_touch[] = "touch interrupt is already low after init, enqueue pending event"; /* 922 ROM 0x726ba4 */
+static const char pending_touch_short[] =
+    "[thread.input]touch interrupt is already low after init, enqueue pending event"; /* 922 ROM 0x70d9d8 */
 #endif
 static const char fn_thread_exit[] = "INP_ThreadExit";             /* ROM 0x789af0 */
 static const char thread_fail[] = "osThreadNew fail";                                   /* ROM 0x784270 */
@@ -144,9 +163,15 @@ static const char queue_ok_short[] = "[thread.input]osMessageQueueNew:0x%x, succ
 static const char dfu_cfg[] = "touch gesture cfg after startup dfu: long_press_threshold_ms=%u"; /* ROM 0x710524 */
 static const char dfu_cfg_short[] =
     "[thread.input]touch gesture cfg after startup dfu: long_press_threshold_ms=%u"; /* ROM 0x6f0718 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char dfu_cfg_fail[] = "touch gesture cfg read failed after startup dfu: %d"; /* 922 ROM 0x753558 */
+static const char dfu_cfg_fail_short[] =
+    "[thread.input]touch gesture cfg read failed after startup dfu: %d"; /* 922 ROM 0x726b60 */
+#else
 static const char dfu_cfg_fail[] = "touch gesture cfg read failed after startup dfu"; /* ROM 0x739df4 */
 static const char dfu_cfg_fail_short[] =
     "[thread.input]touch gesture cfg read failed after startup dfu"; /* ROM 0x710564 */
+#endif
 static const char notify_error[] = "Notify error!";                       /* ROM 0x789ae0 */
 static const char notify_error_short[] = "[thread.input]Notify error!";   /* ROM 0x7736d4 */
 static const char bad_message[] = "Receive error message, id = [%d]";     /* ROM 0x75bb74 */
@@ -254,6 +279,84 @@ void INP_ResourceInit(void)
 /* Buzzer, touch transport and touch DFU check, then report the long-press
  * threshold left by the DFU check. Factory mode (productModeGet() == 1) also
  * reads the touch firmware version. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+void input_msg_send_touch(void);
+
+/* 2.2.9.22 INP_CheckPendingTouchEvent 0x528f4a: if the touch interrupt line
+ * (GPIO 27) is already low once init is done, queue a touch event. */
+static void INP_CheckPendingTouchEvent(void)
+{
+    uint8_t level = 1u;
+    if (hal_gpio_input_get_53a590(27u, &level) == 0 && level == 0u) {
+        LOG_EXT(2u, fn_check_pending, 0xbdu, pending_touch);
+        if (LOG_ON())
+            (void)compress_log_output(0x08000000u, pending_touch_short, pending_touch_short);
+        input_msg_send_touch();
+    }
+}
+
+/* 2.2.9.22 INP_HardwareInit 0x528cd4: after the DFU check, force the startup
+ * long-press threshold to the terminal-mode target (500 ms in mode, else
+ * 800 ms): write, wait 100 ms, read back and verify. Then the factory version
+ * read and the pending-touch check. */
+void INP_HardwareInit(void)
+{
+    uint16_t threshold;
+    uint32_t mode;
+    uint16_t target;
+    int32_t status;
+    audio_uart_buffer_zero(&threshold, sizeof threshold, 0u);
+    DRV_BuzzerInit();
+    DRV_TouchInit_55b66a();
+    TouchUpdateFirmwareCheck(0u);
+    mode = audio_settings_als_previous[1];
+    target = (uint16_t)(mode != 0u ? LONG_PRESS_MS_MODE : LONG_PRESS_MS_DEFAULT);
+    status = DRV_TouchReadGestureCfg_55b92a(&threshold);
+    if (status == 0) {
+        LOG_EXT(3u, fn_hardware_init, 0x95u, dfu_cfg, (uint32_t)threshold);
+        if (LOG_ON())
+            (void)compress_log_output(0x0c400000u, dfu_cfg_short, dfu_cfg_short, (uint32_t)threshold);
+        if (threshold != target) {
+            threshold = target;
+            status = DRV_TouchWriteGestureCfg_55b840(&threshold);
+            if (status != 0) {
+                LOG_EXT(1u, fn_hardware_init, 0x9cu, su_write_fail, status, mode, (uint32_t)target);
+                if (LOG_ON())
+                    (void)compress_log_output(0x04c00000u, su_write_fail_short, su_write_fail_short,
+                                              status, mode, (uint32_t)target);
+            } else {
+                (void)osDelay(TOUCH_CFG_SETTLE_MS);
+                status = DRV_TouchReadGestureCfg_55b92a(&threshold);
+                if (status != 0) {
+                    LOG_EXT(2u, fn_hardware_init, 0xa1u, su_readback_fail, status);
+                    if (LOG_ON())
+                        (void)compress_log_output(0x08400000u, su_readback_fail_short,
+                                                  su_readback_fail_short, status);
+                } else if (threshold != target) {
+                    LOG_EXT(1u, fn_hardware_init, 0xa4u, su_verify_fail, (uint32_t)target, (uint32_t)threshold);
+                    if (LOG_ON())
+                        (void)compress_log_output(0x04800000u, su_verify_fail_short, su_verify_fail_short,
+                                                  (uint32_t)target, (uint32_t)threshold);
+                } else {
+                    LOG_EXT(3u, fn_hardware_init, 0xa7u, su_corrected, mode, (uint32_t)threshold);
+                    if (LOG_ON())
+                        (void)compress_log_output(0x0c800000u, su_corrected_short, su_corrected_short,
+                                                  mode, (uint32_t)threshold);
+                }
+            }
+        }
+    } else {
+        LOG_EXT(2u, fn_hardware_init, 0xacu, dfu_cfg_fail, status);
+        if (LOG_ON())
+            (void)compress_log_output(0x08400000u, dfu_cfg_fail_short, dfu_cfg_fail_short, status);
+    }
+    if (productModeGet() == 1u) {
+        uint32_t version = 0u;
+        (void)cy8c4046fni_read_version_55b6dc(&version);
+    }
+    INP_CheckPendingTouchEvent();
+}
+#else
 void INP_HardwareInit(void)
 {
     uint16_t threshold;
@@ -275,6 +378,7 @@ void INP_HardwareInit(void)
         (void)cy8c4046fni_read_version_55b6dc(&version);
     }
 }
+#endif
 
 void thread_input_terminate(void)
 {
@@ -293,8 +397,15 @@ void INP_ThreadHandler(void *argument)
 
     audio_uart_buffer_zero(reset_status, sizeof reset_status, 0u);
     thread_input_state_enter();
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 INP_ThreadHandler 0x528fc8: queue before hardware, since
+     * INP_HardwareInit may now enqueue a pending touch event. */
+    INP_ResourceInit();
+    INP_HardwareInit();
+#else
     INP_HardwareInit();
     INP_ResourceInit();
+#endif
     (void)audio_uart_ring_rtc_snapshot_4d3554(reset_status);
     if (reset_status[2] != 0u) /* external reset pin */
         DRV_BuzzerPlay(BUZZER_EFFECT_PIN_RESET);
@@ -306,7 +417,7 @@ void INP_ThreadHandler(void *argument)
             input_flags_dispatch(flags);
             continue;
         }
-        LOG_EXT(1u, fn_thread_handler, 0xb5u, notify_error);
+        LOG_EXT(1u, fn_thread_handler, G2_FW_SINCE(2, 2, 9, 22, 0xe2u, 0xb5u), notify_error);
         if (LOG_ON())
             (void)compress_log_output(0x04000000u, notify_error_short, notify_error_short);
     }
