@@ -70,7 +70,7 @@ enum {
 #define INPUT_FLAGS_ANY 0x00ffffffu
 #define OS_WAIT_FOREVER 0xffffffffu
 #define BUZZER_EFFECT_PIN_RESET 8u
-#define LONG_PRESS_MS_DEFAULT 1000u
+#define LONG_PRESS_MS_DEFAULT G2_FW_SINCE(2, 2, 9, 22, 800u, 1000u) /* 2.2.9.22 0x5292cc */
 #define LONG_PRESS_MS_MODE 500u
 #define TOUCH_CFG_SETTLE_MS 100u
 
@@ -125,6 +125,13 @@ static const char fn_thread_handler[] = "INP_ThreadHandler";       /* ROM 0x7842
 static const char fn_message_processer[] = "INP_MessageProcesser"; /* ROM 0x77cc4c */
 static const char fn_box_detect[] = "INP_BoxDetectInCase";         /* ROM 0x7842c0 */
 static const char fn_terminal_mode[] = "INP_SetTerminalMode";      /* ROM 0x7842d4 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char fn_touch_int[] = "INP_TouchInt";                 /* 922 ROM 0x7b37d4 */
+static const char touch_int_low[] = "touch interrupt remains low after draining %u events"; /* 922 ROM 0x747fa4 */
+static const char touch_int_low_short[] =
+    "[thread.input]touch interrupt remains low after draining %u events";
+extern int32_t hal_gpio_input_get_53a590(uint32_t pin, uint8_t *level); /* 922 0x55182c */
+#endif
 static const char fn_thread_exit[] = "INP_ThreadExit";             /* ROM 0x789af0 */
 static const char thread_fail[] = "osThreadNew fail";                                   /* ROM 0x784270 */
 static const char thread_fail_short[] = "[thread.input]osThreadNew fail";               /* ROM 0x766a50 */
@@ -341,7 +348,7 @@ void INP_BoxDetectInCase(const g2_input_msg_t *msg)
 {
     uint32_t version;
     (void)msg;
-    LOG_EXT(3u, fn_box_detect, 0x101u, box_in_case);
+    LOG_EXT(3u, fn_box_detect, G2_FW_SINCE(2, 2, 9, 22, 0x12eu, 0x101u), box_in_case);
     if (LOG_ON())
         (void)compress_log_output(0x0c000000u, box_in_case_short, box_in_case_short);
     cy8c4046fni_reset_55b64a();
@@ -350,10 +357,27 @@ void INP_BoxDetectInCase(const g2_input_msg_t *msg)
     (void)DRV_TouchSaveProximityBaseline_55b730();
 }
 
+/* 2.2.9.22 INP_TouchInt 0x52920e: drain up to 4 reports while the touch interrupt line (GPIO 27) stays low. */
 void input_touch_gesture_apply(const g2_input_msg_t *msg)
 {
     (void)msg;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    uint8_t level = 1u;
+    uint32_t drained;
+    for (drained = 0u; drained < 4u; drained++) {
+        gesture_touch_event_process_502ef4();
+        (void)osDelay(1u);
+        if (hal_gpio_input_get_53a590(27u, &level) != 0 || level != 0u)
+            break;
+    }
+    if (drained == 4u && level == 0u) {
+        LOG_EXT(2u, fn_touch_int, 0x147u, touch_int_low, 4u);
+        if (LOG_ON())
+            (void)compress_log_output(0x08400000u, touch_int_low_short, touch_int_low_short, 4u);
+    }
+#else
     gesture_touch_event_process_502ef4();
+#endif
 }
 
 void input_buzzer_start(const g2_input_msg_t *msg)
@@ -369,6 +393,7 @@ void input_buzzer_stop(const g2_input_msg_t *msg)
 
 /* Apply the long-press threshold for a terminal mode: skip when the touch
  * controller already holds it, otherwise write, wait 100 ms and read back. */
+/* 2.2.9.22 INP_SetTerminalMode 0x5292a8..0x529534: same body as 8.4 0x51869c; default 800 ms, lines +61. */
 void INP_SetTerminalMode(const g2_input_msg_t *msg)
 {
     uint16_t current;
@@ -382,7 +407,7 @@ void INP_SetTerminalMode(const g2_input_msg_t *msg)
 
     if (UX_GetSelfRingStatus() != 0u) {
         (void)audio_uart_ring_mode_update_472362(target);
-        LOG_EXT(3u, fn_terminal_mode, 0x127u, ring_report, (uint32_t)target);
+        LOG_EXT(3u, fn_terminal_mode, G2_FW_SINCE(2, 2, 9, 22, 0x164u, 0x127u), ring_report, (uint32_t)target);
         if (LOG_ON())
             (void)compress_log_output(0x0c400000u, ring_report_short, ring_report_short, (uint32_t)target);
     }
@@ -390,14 +415,14 @@ void INP_SetTerminalMode(const g2_input_msg_t *msg)
     status = DRV_TouchReadGestureCfg_55b92a(&current);
     if (status == 0) {
         if (current == target) {
-            LOG_EXT(3u, fn_terminal_mode, 0x12eu, cfg_unchanged, msg->param, (uint32_t)current);
+            LOG_EXT(3u, fn_terminal_mode, G2_FW_SINCE(2, 2, 9, 22, 0x16bu, 0x12eu), cfg_unchanged, msg->param, (uint32_t)current);
             if (LOG_ON())
                 (void)compress_log_output(0x0c800000u, cfg_unchanged_short, cfg_unchanged_short,
                                           msg->param, (uint32_t)current);
             return;
         }
     } else {
-        LOG_EXT(2u, fn_terminal_mode, 300u, cfg_read_fail, status);
+        LOG_EXT(2u, fn_terminal_mode, G2_FW_SINCE(2, 2, 9, 22, 0x169u, 300u), cfg_read_fail, status);
         if (LOG_ON())
             (void)compress_log_output(0x08400000u, cfg_read_fail_short, cfg_read_fail_short, status);
     }
@@ -405,7 +430,7 @@ void INP_SetTerminalMode(const g2_input_msg_t *msg)
     current = target;
     status = DRV_TouchWriteGestureCfg_55b840(&current);
     if (status != 0) {
-        LOG_EXT(1u, fn_terminal_mode, 0x136u, cfg_write_fail, status, (uint32_t)target);
+        LOG_EXT(1u, fn_terminal_mode, G2_FW_SINCE(2, 2, 9, 22, 0x173u, 0x136u), cfg_write_fail, status, (uint32_t)target);
         if (LOG_ON())
             (void)compress_log_output(0x04800000u, cfg_write_fail_short, cfg_write_fail_short,
                                       status, (uint32_t)target);
@@ -414,16 +439,16 @@ void INP_SetTerminalMode(const g2_input_msg_t *msg)
     (void)osDelay(TOUCH_CFG_SETTLE_MS);
     status = DRV_TouchReadGestureCfg_55b92a(&current);
     if (status != 0) {
-        LOG_EXT(2u, fn_terminal_mode, 0x13eu, cfg_readback_fail, status);
+        LOG_EXT(2u, fn_terminal_mode, G2_FW_SINCE(2, 2, 9, 22, 0x17bu, 0x13eu), cfg_readback_fail, status);
         if (LOG_ON())
             (void)compress_log_output(0x08400000u, cfg_readback_fail_short, cfg_readback_fail_short, status);
     } else if (current != target) {
-        LOG_EXT(1u, fn_terminal_mode, 0x142u, cfg_verify_fail, (uint32_t)target, (uint32_t)current);
+        LOG_EXT(1u, fn_terminal_mode, G2_FW_SINCE(2, 2, 9, 22, 0x17fu, 0x142u), cfg_verify_fail, (uint32_t)target, (uint32_t)current);
         if (LOG_ON())
             (void)compress_log_output(0x04800000u, cfg_verify_fail_short, cfg_verify_fail_short,
                                       (uint32_t)target, (uint32_t)current);
     } else {
-        LOG_EXT(3u, fn_terminal_mode, 0x146u, cfg_set, msg->param, (uint32_t)current);
+        LOG_EXT(3u, fn_terminal_mode, G2_FW_SINCE(2, 2, 9, 22, 0x183u, 0x146u), cfg_set, msg->param, (uint32_t)current);
         if (LOG_ON())
             (void)compress_log_output(0x0c800000u, cfg_set_short, cfg_set_short,
                                       msg->param, (uint32_t)current);
