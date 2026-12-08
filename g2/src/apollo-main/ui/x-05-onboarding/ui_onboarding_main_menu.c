@@ -293,8 +293,8 @@ void ui_onboarding_main_destroy_4abba4(void)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* ---- 2.2.9.22: new onboarding side-menu module, span 0x51EC16..0x51F557 (no own strings; the stock
  * build replaced ui_onboarding_menu_create 8.4 0x4AD41C and onboarding_menu_show/hide_with_animation with
- * it). Context = RAM 0x20004a58 (0x9c bytes). Written from v22922/d1/onbmenu922.dis. Not wired yet:
- * ui_Onboarding_menu_init 0x4bcb44 and the onboarding main-page callers come next. ---- */
+ * it). Context = RAM 0x20004a58 (0x9c bytes). Written from v22922/d1/onbmenu922.dis. Wired: ui_Onboarding_menu_init 0x4bcb44
+ * (onboarding_menu_init_4bcb44) and the onboarding main-page callers. ---- */
 #define ONB2_ITEMS        8
 #define ONB2_ROW_HEIGHT   50
 #define ONB2_MODE_NONE    2u
@@ -720,7 +720,8 @@ int32_t onboarding_menu2_width_51f504(void)
 
 /* ---- 2.2.9.22: new onboarding translate demo page, stock D:\...\app\gui\onboarding\ui_onboarding_translate_page.c,
  * span 0x51F558..0x51F927 (v22922/d1/onbtr922.dis). Ctx RAM 0x20075d68 (24 B). Reuses the conversate prep-notes
- * frame animation (0x576aac create, 0x576b42 stop, 0x576b5a restart). Not wired yet (O2). ---- */
+ * frame animation (0x576aac create, 0x576b42 stop, 0x576b5a restart). Wired: init from page create 0x4bcb94, deinit/
+ * show/hide/replay/visible/root at their stock call sites (checked at bar iu). ---- */
 typedef struct {
     void *root;       /* +0x00 */
     void *anim_box;   /* +0x04 */
@@ -912,7 +913,7 @@ void *onboarding_translate_root_51f922(void)
 }
 
 /* ---- 2.2.9.22 onboarding O2 piece H1: app process requests from the phone (handshake state), stock
- * ui_onboarding_main_page.c 0x4B9C20..0x4B9D8B (v22922/d1/onbhs922.dis). Not wired yet. ---- */
+ * ui_onboarding_main_page.c 0x4B9C20..0x4B9D8B (v22922/d1/onbhs922.dis). Wired through onboarding.c (922 block). ---- */
 extern uint8_t g2_onboarding_process[8]; /* RAM 0x200f4800 (2.2.9.22 0x200f4bb0): +0 process_id, +1 substep */
 /* 2.2.9.22 RAM 0x200770d0: request saved by Onboarding_SaveAppProcessRequest, consumed by 0x4b9dd4. */
 typedef struct {
@@ -1328,7 +1329,7 @@ void onboarding_fade_to_4bad90(void *obj, uint8_t target, void *completed_cb)
 }
 
 /* ---- 2.2.9.22 O2 piece H8: try-start, completed callbacks, Onboarding_ShowTouchTips 0x4bbab8 and
- * Onboarding_ProcessStart 0x4bb6e0 (not wired yet; the older 004A9EDC / 004AA270 stay in use). ---- */
+ * Onboarding_ProcessStart 0x4bb6e0 (wired for 922; the older 004A9EDC / 004AA270 stay in use before 922). ---- */
 extern uint32_t osKernelGetTickCount(void);                                      /* 922 0x442880 */
 extern void audio_uart_master_display_stop(uint32_t app, const void *payload, uint16_t length, uint32_t extra); /* 922 0x46a4a6 RequestDisplayStop */
 extern int32_t APP_PbNotifyEncodeOnboardingConfig(uint32_t type, const uint8_t *config); /* 922 0x4b911c (6-byte config from wiring) */
@@ -1664,7 +1665,7 @@ void Onboarding_ProcessStart_4bb6e0(void)
     }
 }
 
-/* ---- 2.2.9.22 O2 piece H9: Onboarding_ProcessNext 0x4bb7a0 (not wired yet; older 004A9F84 in use). In process 2 a shown
+/* ---- 2.2.9.22 O2 piece H9: Onboarding_ProcessNext 0x4bb7a0 (wired for 922; older 004A9F84 in use before 922). In process 2 a shown
  * phone request follows its route's substep list instead of counting up. ---- */
 extern uint8_t onboarding_route_next_substep_486026(uint8_t route, uint8_t substep, uint8_t *next);
 static const char onbh_next_fn[] = "Onboarding_ProcessNext";                                          /* ROM 0x7a6580 */
@@ -1726,7 +1727,7 @@ void Onboarding_ProcessNext_4bb7a0(void)
 
 /* ---- 2.2.9.22 O2 piece H10: key-record apply 0x4baf46 (older 004A97EA) and its two completed callbacks. In 922 the
  * expected gestures call Onboarding_ProcessNext (the route table picks the next substep) instead of writing the substep
- * and restarting; substeps 8/14 take key 0x11, 16 drives the side menu. Not wired yet. ---- */
+ * and restarting; substeps 8/14 take key 0x11, 16 drives the side menu. Wired for 922. ---- */
 extern void ui_onboarding_main_sub_004A8B90(int32_t direction);    /* 922 0x4ba238 (moved) */
 extern void ui_onboarding_main_sub_004A908C(void *obj, int32_t w); /* 922 0x4ba7ac (moved) expand exec */
 extern void ui_onboarding_main_sub_004A9198(int32_t page);         /* 922 0x4ba8bc (moved) open page */
@@ -1849,7 +1850,7 @@ void onboarding_show_reconnect_4bba08(void)
 /* ---- 2.2.9.22 O2 piece H11: onboarding_tileview_ext_event_handler 0x4ba8fc and Onboarding_ReflashEventHandler
  * 0x4bb0d8 (older 004A91F4 / 004A99D0). 922 adds record 21 (phone process request -> save + ProcessStart), record 19
  * (animation sync), record 18 (translate replay), record 20 (close the tip at substep 19), returns -1 for bad
- * arguments, and record 10 without a reconnect flag clears the saved request when it is one byte long. Not wired yet. ---- */
+ * arguments, and record 10 without a reconnect flag clears the saved request when it is one byte long. Wired through onboarding.c (922 block). ---- */
 extern void *g2_onboarding_main_obj_20074d10; /* RAM 0x20074d10 (922 0x2007706c) hour label */
 extern void *g2_onboarding_main_obj_20074d14; /* RAM 0x20074d14 (922 0x20077070) minute label */
 extern int32_t ui_common_api_fn_00509ca2(void *fifo, const void *data, uint32_t len);   /* 922 0x524296 fifo_push */
@@ -2041,7 +2042,7 @@ int32_t Onboarding_ReflashEventHandler_4bb0d8(const uint8_t *data, uint32_t len)
     return 0;
 }
 
-/* ---- 2.2.9.22 O2 piece H12: page create (in progress). ---- */
+/* ---- 2.2.9.22 O2 piece H12: page create. ---- */
 static const char onbh_menu_init_fn[] = "ui_Onboarding_menu_init";                              /* ROM 0x7a6598 */
 static const char onbh_menu_init_fail[] = "failed to initialize onboarding menu";               /* ROM 0x7779e8 */
 static const char onbh_menu_init_fail_s[] = "[onboarding.ui]failed to initialize onboarding menu"; /* ROM 0x7543f8 */

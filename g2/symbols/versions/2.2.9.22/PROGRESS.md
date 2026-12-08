@@ -3761,6 +3761,26 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - 13:16 CST: startup_reason_printf 0x55916c is already ported (as startup_reason_printf_5cdd6c in main_config.c), and so is APP_BleAdvWatchdogCheck 0x474180 (app_ble_peripheral_a12.c). Both were checked line by line against the 922 image; 2 reviewed rows added.
 - Next: the onboarding pieces 0x51f610/0x51f180 (the file says "Not wired yet"; to check before crediting), the conversate pieces (0x5c7a34, 0x5c7d34, 0x5c7890, 0x5c7252, 0x5ccbd8), 0x5c0eaa/0x5c11ee (brightness), 0x54a10c, 0x549adc, 0x44a9ca and 0x4439e4. The translate pieces (0x608530, 0x608d7e, 0x607ac6) stay deferred.
 
+## 13:28 CST: onboarding comments, Cordio compact check, pieces; bar jt
+
+- Onboarding: the bar iu finding stands. The 922 side menu (0x51ec16..0x51f557) and the translate page (0x51f558..0x51f927) are wired.
+  - ui_Onboarding_menu_init 0x4bcb44 calls onboarding_menu2_init_51f180.
+  - The page create 0x4bcb94 (ONB_MAIN_CREATE in onboarding.c, 922) calls onboarding_translate_page_init_51f610 (line 3381 on failure).
+  - The O2 pieces H1/H8..H12 are reached through onboarding.c too.
+  - The seven "Not wired yet" comments and the H12 "in progress" note in ui_onboarding_main_menu.c were stale. Fixed (comments only; the bar jt 922 bin is identical to js).
+- Hand-written Cordio C: the 922 compact record was already in place in all 15 rows. It goes through G2_TRACE_COMPACT_L1, the smp_db helpers (audio_ble_smp_db_diagnostic, trace2/trace3, 922-gated), assert_path and G2_ATT_TRACE.
+  - Stock mask, line and limiter count (1 each) were checked per function: l2cHciAclCback 192, attcDataCback 524, l2cRxSignalingPkt 128, attsCsfIsClientChangeAware 128, SmpDbMaxAttemptReached 289, AttsCsfConnOpen 311, SmpDbSet/GetFailureCount 247/270, AttsCsfGetClientChangeAwareState 444, attcSendMtuReq 316, smpDbAddDevice 133, AttsCsfGetFeatures 422, l2cSlaveReqTimeout 74, l2cDefaultDataCback 58, l2cDefaultDataCidCback 75.
+  - The cordrate "0 / not in ELF" counts were an artefact: the C names differ, or the compact sits in an out-of-line helper. No source change; 15 reviewed rows.
+- Pieces already ported and wired (reviewed rows; v22922/suffixcred.py finds C functions named with the piece address as suffix):
+  - 33 onboarding;
+  - 34 conversate/brightness, plus the 2 mid-body encoder pieces 0x5c8598 / 0x5c8660;
+  - AppDiscSetHdlList 0x549adc and AppDiscConfigure 0x54a10c (ndiff: lines and the compact arm only);
+  - _otaWatchdogCheck 0x44a9ca;
+  - compress_log_sync_to_files 0x4439e4.
+- Tracker: changed-done 424 -> 439 (todo 60, noC 49); 207 of 240 units; 108 pieces / 11240 B uncredited (v22922/pieces-jt.txt).
+- Bar jt vs base246: all checks pass, old versions SAME.
+- Next: the ble_diag pieces 0x4cbbaa..0x4ccd84 and 0x4cd6d4, which have no 922 cite and need per-function ndiff; then 0x44ab40, 0x4ad808, 0x468796, 0x43d370/0x43d0f6/0x43d45c, 0x4ad304, 0x56d198, 0x55e720, 0x4b24d8. The translate pieces stay deferred.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
