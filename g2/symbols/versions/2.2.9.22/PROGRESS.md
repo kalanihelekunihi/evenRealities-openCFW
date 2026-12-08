@@ -3510,10 +3510,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed spans: 0x55f20e (map page tail + break_exit), 0x4cc65a (12 ble_diag functions, all match).
 - Bar it: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to is. Untestable in sim: navigation error pages.
 
-### 2026-12-07 22:38 CST: tracker-only reviews
+### 2026-12-07 22:33 CST: tracker-only reviews
 
 - HealthWidget_MainPage_init: real 922 start 0x50eaf8 (functions.tsv 0x50EBCE is mid-body). 0x50eaf8..0x50f57c vs 8.4 0x500234..0x500c8a has no instruction or callee change, only two code-relative literals moved by the 0xe8c4 shift. Address-fix row plus span 0x50f110 row; 0x50ea94 is Health_Page_Reflash's literal pool.
 - Span 0x549f18 (remap gap): AppDiscFindService / AppDiscConfigure already ported (lines 1106/1149).
+- Reviewed changed-todo: atBrightnessHandler 0x5ba6e0, hciCmdTimeout 0x540e4e, hci_drv_error_recover 0x4c6c94 (all already ported), elog_async_thread_init 0x44b478 (unchanged).
+- Scoped, not started: span 0x51f58a is a new 922 onboarding translate page (ui_onboarding_translate_page_init, ID_ONBOARDING_TRANSLATE_DEMO / _PAIR, translate animation), wired through Onboarding_common_data_handler (changed-noC). Port it as one feature.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 

@@ -221,3 +221,7 @@ new_address	name	verdict
 0x0050F110	HealthWidget_MainPage_init (tail)	unchanged span: tail of HealthWidget_MainPage_init 0x50eaf8, see address-fix row
 0x0050EA94	Health_Page_Reflash literal pool	data only: literal pool after Health_Page_Reflash 0x50e926 (ported, lines 569/590)
 0x00549F18	AppDiscFindService/AppDiscConfigure	ported span (remap gap): AppDiscFindService 0x549f18 (connId-0 WARN cascade line 1106, alloc 20, SetIdle 8/1, AttcDiscService) and AppDiscConfigure 0x54a10c (line 1149) match app_disc.c
+0x005BA6E0	atBrightnessHandler	ported: brightness setter notify=0 (stock movs r1,#0 at 0x5ba6e8) in eat_core_sensor.c
+0x00540E4E	hciCmdTimeout	ported: ble_diag_hci_cmd_timeout then 200 ms recovery wait before radio restart (display_ble_hci_timeout_reset.c)
+0x004C6C94	hci_drv_error_recover	ported: 3-arg error_check(1,0,0), session report, 200 ms recovery wait (g2c_ble_leaves.c)
+0x0044B478	elog_async_thread_init	unchanged: same code; thread attr template 0x77b620 = 8.4 0x75ce38 (name elog_async_handler_t, stack 0x800, prio 0x17)
