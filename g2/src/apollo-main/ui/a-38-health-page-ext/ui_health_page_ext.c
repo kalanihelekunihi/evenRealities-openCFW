@@ -363,18 +363,19 @@ static void health_ext_close(void)
 
 /* UI-side frames: [0] type. 0 = input {0, code, value u32 LE} (queued in the
  * FIFO while the page scroll runs), 1 = dashboard status data, 6 = health
- * data refresh. */
+ * data refresh.
+ * 2.2.9.22 0x50f700..0x50f920: same body as 8.4 0x500e34; log lines +6 (981/985/1076). */
 int32_t health_ext_event_handler_4fc360(const uint8_t *data, uint32_t len)
 {
     uint8_t code;
     uint32_t value;
 
     if (g2_health_ext_widget_init_flag == 0) {
-        HP_LOG0(2u, 0x3cfu, fn_ext_handler, m_ext_not_init, t_ext_not_init);
+        HP_LOG0(2u, G2_FW_SINCE(2, 2, 9, 22, 0x3d5u, 0x3cfu), fn_ext_handler, m_ext_not_init, t_ext_not_init);
         return 0;
     }
     if (len == 0u) {
-        HP_LOG0(2u, 0x3d3u, fn_ext_handler, m_len_zero, t_len_zero);
+        HP_LOG0(2u, G2_FW_SINCE(2, 2, 9, 22, 0x3d9u, 0x3d3u), fn_ext_handler, m_len_zero, t_len_zero);
         return 0;
     }
     switch (data[0]) {
@@ -410,7 +411,7 @@ int32_t health_ext_event_handler_4fc360(const uint8_t *data, uint32_t len)
             g2_health_is_animating = 0;
             break;
         default:
-            HP_LOG1(2u, 0x42eu, fn_ext_handler, m_unknown_evt, t_unknown_evt, (uint32_t)code);
+            HP_LOG1(2u, G2_FW_SINCE(2, 2, 9, 22, 0x434u, 0x42eu), fn_ext_handler, m_unknown_evt, t_unknown_evt, (uint32_t)code);
             break;
         }
         break;
