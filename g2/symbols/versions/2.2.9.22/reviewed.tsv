@@ -314,3 +314,7 @@ new_address	name	verdict
 0x004B9F10	onboarding_fade_in_done_4b9f10	already ported (ui_onboarding_main_menu.c)
 0x004BA010	onboarding_menu_in_done_4ba010	already ported (ui_onboarding_main_menu.c)
 0x0055F880	navigation list page pool	data: literal pool after navigation_ui_create_none_location_list_page
+0x004B8EC0	PB_RxOnboardingConfig	checked Dec 8: 922 log line 0x6e (process_id, sub_process_type) and the decoder call 0x4b8f82 (type 1, r2 = 6) match pb_service_onboarding.c
+0x004B94BA	PB_RxOnboardingEvent	checked Dec 8: decoder call 0x4b957c (type 3, r2 = 12) matches pb_service_onboarding.c; lines already gated
+0x0048609E	APP_DecodePbRxOnboardingInfo	checked Dec 8: 0x48609e..0x48629e matches onboarding_decode_rx_info_48609e (lines 225/245/252/270, route queue, process update); wired since bar ft
+0x0044494E	inputEventDataHandler head	real start 0x444902 (row 0x44495e is mid-function); already ported in display_thread_handlers.c (line 404, TOUCHBAR_LONG_PRESS)

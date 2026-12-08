@@ -225,11 +225,14 @@ static const char rx_config_short[] =
             (void)compress_log_output((mask), (fmt_short), (fmt_short), __VA_ARGS__);              \
     } while (0)
 
-/* 0x48609e (922 APP_DecodePbRxOnboardingInfo, replaces onboarding_common_data_handler; not wired yet). Type 1 = config:
+/* 0x48609e (922 APP_DecodePbRxOnboardingInfo, replaces onboarding_common_data_handler). Stock callers:
+ * PB_RxOnboardingConfig 0x4b8f82 (type 1, size 6) and PB_RxOnboardingEvent 0x4b957c (type 3, size 12); the size in
+ * r2 is not read. Wired in pb_service_onboarding.c (bar ft); call sites rechecked Dec 8. Type 1 = config:
  * a touch_process for process 2 queues a UI request (custom route) instead of moving the process; otherwise the older
  * process update. Types 2 and 3 are accepted without effect, 0 and > 3 rejected with 1. */
-uint32_t onboarding_decode_rx_info_48609e(uint8_t type, const void *data)
+uint32_t onboarding_decode_rx_info_48609e(uint8_t type, const void *data, uint32_t size)
 {
+    (void)size;
     const g2_onboarding_config_922_t *cfg = (const g2_onboarding_config_922_t *)data;
     uint8_t queued = 0u;
     uint32_t touch = 0u;

@@ -87,7 +87,7 @@ extern const uint8_t audio_onboarding_event_descriptor_779c94[];    /* ROM 0x779
 /* 2.2.9.22 graph (ROM 0x7a2c20): 6-byte config payload. */
 extern const uint8_t audio_onboarding_event_descriptor_922_7a2c20[];
 #define ONB_PB_FIELDS audio_onboarding_event_descriptor_922_7a2c20
-extern uint32_t onboarding_decode_rx_info_48609e(uint8_t type, const void *data); /* 922 0x48609e */
+extern uint32_t onboarding_decode_rx_info_48609e(uint8_t type, const void *data, uint32_t size); /* 922 0x48609e; size in r2 is unused */
 extern void __aeabi_memcpy(void *, const void *, uint32_t);                       /* 0x439be4 */
 #else
 #define ONB_PB_FIELDS audio_onboarding_event_descriptor_779c94
@@ -199,6 +199,9 @@ uint32_t APP_PbRxOnboardingFrameDataProcess(const uint8_t *data, uint16_t length
     }
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+_Static_assert(sizeof(g2_onboarding_config_t) == 6u, "922 config submessage");
+#endif
 uint32_t PB_RxOnboardingConfig(uint8_t magic, const g2_onboarding_config_t *config)
 {
     (void)magic;
@@ -206,7 +209,7 @@ uint32_t PB_RxOnboardingConfig(uint8_t magic, const g2_onboarding_config_t *conf
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     ONB_LOG(4u, fn_rx_config, 0x6eu, 0x10800000u, "pConfig: process_id=%d, sub_process_type=%d", config->process_id,
             config->sub_process_type);
-    (void)onboarding_decode_rx_info_48609e(1u, config);
+    (void)onboarding_decode_rx_info_48609e(1u, config, sizeof *config); /* 922 0x4b8f7c: r2 = 6 */
 #else
     ONB_LOG(4u, fn_rx_config, 0x6du, 0x10400000u, "pConfig: process_id = %d", config->process_id);
     (void)onboarding_common_data_handler(1u, config, sizeof *config);
@@ -317,7 +320,7 @@ uint32_t PB_RxOnboardingEvent(uint8_t magic, const g2_onboarding_event_t *event)
     ONB_LOG(4u, fn_rx_event, G2_FW_SINCE(2, 2, 9, 22, 0xf8u, 0xf6u), 0x10800000u, "pEvent: event = %d, event_param = %d",
             event->event, event->param);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    (void)onboarding_decode_rx_info_48609e(3u, event);
+    (void)onboarding_decode_rx_info_48609e(3u, event, sizeof *event); /* 922 0x4b9576: r2 = 12 */
 #else
     (void)onboarding_common_data_handler(3u, event, sizeof *event);
 #endif

@@ -3690,6 +3690,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Tracker fix (tracker-only commit): in the bar jk commit the rows after 0x59f10c were shifted by one field (an unquoted two-word name), which broke track4.py. Re-split by hand; every row now has 3 fields. Tracker after jl: changed-todo 91, changed-noC 76, uncovered added spans 26 / 1074 B.
 - Bar jl: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jk.
 
+### 2026-12-08 12:05 CST: tracker coverage fix; bar jm (onboarding decoder call sites)
+
+- track4.py (build/vdiff, not in git; backup at v22922/track4.py.bak-1156): the added-span count was wrong. Gaps of spans that overlap remapped old bodies were added to "covered" but not to the total, so it read 215 of 213. Now every unit (a whole added span, or one >=16 B gap of a remap-overlapping span) is counted once in both numbers, and an assert checks covered + uncovered = total. Result: covered 215 of 240 units, 25 uncovered / 1074 B (same uncovered list as before).
+- Remap-gap credit rechecked: 27 gap units. Every gap credited by a reviewed row has that row's address inside the gap (0x44385c, 0x443c2e, 0x47eddc, 0x4c94f4, 0x4c9640, 0x549ab0, 0x549f18, 0x5a192c, 0x5a26e0). The other covered gaps are credited by a 2.2.9.22 cite inside the gap (the same rule as for whole spans). Caveat: one cite credits a whole gap, e.g. 0x5a1b3e (1446 B) by 0x5a1f92 and 0x5e6736 (606 B) by 0x5e6868.
+- Onboarding decoder 0x48609e: it was already wired in bar ft (0aae8b65c); the "not wired yet" comment was stale, and my last report repeated it. Its stock callers are PB_RxOnboardingConfig 0x4b8f82 (type 1) and PB_RxOnboardingEvent 0x4b957c (type 3), and both match the C. The only difference: stock passes the submessage size in r2 (6 / 12), which the decoder does not read. The C now passes it too (third parameter, unused), with a 922 _Static_assert that the config is 6 bytes. Comment fixed. The other 922 helpers are wired too: take 0x485faa (onboarding.c), clear 0x485ff6, next substep 0x486026, slot 0x48608a, flag 0x486076.
+- Rows: 0x4b8ec0, 0x4b94ba, 0x48609e (decoder body rechecked instruction by instruction), 0x44494e (inputEventDataHandler head, already ported).
+- Bar jm: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jl.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
