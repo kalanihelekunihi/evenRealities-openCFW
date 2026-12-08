@@ -3781,6 +3781,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar jt vs base246: all checks pass, old versions SAME.
 - Next: the ble_diag pieces 0x4cbbaa..0x4ccd84 and 0x4cd6d4, which have no 922 cite and need per-function ndiff; then 0x44ab40, 0x4ad808, 0x468796, 0x43d370/0x43d0f6/0x43d45c, 0x4ad304, 0x56d198, 0x55e720, 0x4b24d8. The translate pieces stay deferred.
 
+## 13:42 CST: remaining pieces (reviewed rows only, no source change)
+
+- 23 ble_diag rows (0x4CBBAA..0x4CD6D4, from 13:31) plus 70 new rows for pieces that were already ported in 922-gated C but cited without "2.2.9.22" (address-suffix names or bare "0x..." comments). Each was checked against stock: log line numbers and compact masks present in the C body, non-log call count equal, and the code inside a G2_FW_AT_LEAST(2,2,9,22) block.
+  - OTA: OTA_InactivityAbortIfStillValid 0x44ab40, _evenOtaTpSuccess 0x4465fe, ota_ble_transfer_active 0x4464e0.
+  - compress log: 0x43cff6 (compressed_log_output body; the piece starts at +2), 0x43d0f6/0x43d1da/0x43d20c/0x43d228/0x43d23a/0x43d2de/0x43d360/0x43d370/0x43d45c, 0x443906, 0x4439ae.
+  - BLE central/adv: storm (0x4ad29e/0x4ad2e2/0x4ad304/0x4ad432/0x4ad4a8), ring touch (0x4ad61c/0x4ad808/0x4add94), reconnect (0x4b2448/0x4b24d8/0x4b2598/0x4b2618/0x4b2664/0x4b26f8/0x4b2800/0x4b285c), retry getters, 0x4b21bc, 0x4ae0f0, _switchHandoffTimeoutEvt 0x4b3078, APP_BleAdv* 0x473fd8/0x47408c/0x474124/0x474424/0x474518.
+  - UI/app: menu_report_result 0x468796, teleprompt 0x56d048..0x56d198, main_config 0x558f90..0x559114 (board_init), privacy 0x480d58/0x480d7a/0x480db6, onboarding data 0x485f7a/0x486026/0x486076/0x48608a.
+  - Data only (literal pools, no code): 0x55e720, 0x55e7e8, 0x4fc654, 0x5a2764, 0x4f17b0.
+- Tracker: added pieces uncredited 108/11240 B -> 15/2112 B; units 207 -> 234 of 240. All 15 pieces and the 6 uncovered units are translate (0x606cee..0x609320), still deferred with _Scanf.
+- changed-done 439, changed-todo 60, changed-noC 49 (unchanged).
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

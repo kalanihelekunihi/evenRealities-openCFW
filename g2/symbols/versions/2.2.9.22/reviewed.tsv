@@ -484,3 +484,96 @@ new_address	name	verdict
 0x0054A10C	AppDiscConfigure (922 address)	already ported: app_disc.c; ndiff vs 8.4 0x538a8c only line 0x3f4->0x47d and the L1 compact arm plus register/pool noise
 0x0044A9CA	_otaWatchdogCheck	already ported: ota_watchdog_check_44a9ca in display_ble_ota_cancel_sync.c (922 block; tick line 0x924 / compact 0x0d800000, abort 0x92a, msgrx 0x800, 10 s re-arm)
 0x004439E4	compress_log_sync_to_files (922)	already ported: 922 compress_log_sync_to_files in compress_log_port.c (returns bytes committed, fallback reopen), see the 922 clog port entries
+0x004CBBAA	ble_diag recov log sent	already ported: ble_diag_stats.c 922 block (0x4cbbaa urgent log went out)
+0x004CBBE8	ble_diag recov log not queued	already ported: ble_diag_stats.c 922 block (0x4cbbe8 drops given back)
+0x004CBC1C	ble_diag recov helper	already ported: ble_diag_stats.c 922 block (0x4cbc1c)
+0x004CC0AA	ble_diag_radio_boot (922)	already ported: ble_diag_radio_boot 922 arm (urgent RECOV begin/secondary src=radio_boot, 0x04c00000, rate-limit begin/result)
+0x004CC5C2	ble_diag link closed mid-body piece	already ported: tail of the 922 link-closed function 0x4cc4a0 (record 0x10105, connect_fail_state without detail); ble_diag_stats.c 922 block
+0x004CC6E4	ble_diag 0x4ba288 (922)	unchanged: ndiff vs 8.4 0x4ba2ac pool only
+0x004CC724	ble_diag_watch_fire dle_watch_timeout_evt	already ported: 922 block in ble_diag_watch_fire (conn_id field, line 1046 log, 0x08c00000, elapsed 3000)
+0x004CC7FA	ble_diag_watch_arm (922)	already ported: 922 signature with conn_id (+12 byte), ble_diag_stats.c
+0x004CC868	ble_diag_watch_disarm (922)	unchanged: ndiff vs 8.4 0x4ba3be pool and ldr.w only
+0x004CC8C4	ble_diag pairing failure (922)	unchanged: ndiff vs 8.4 0x4ba410 pool only
+0x004CC970	ble_diag 0x4ba494 (922)	unchanged: ndiff vs 8.4 0x4ba4b8 pool only
+0x004CC9A4	ble_diag 0x4ba4c0 (922)	unchanged: ndiff vs 8.4 0x4ba4e4 pool only
+0x004CCA1C	ble_diag 0x4ba534 (922)	unchanged: ndiff vs 8.4 0x4ba558 pool only
+0x004CCA68	ble_diag 0x4ba57a (922)	unchanged: ndiff vs 8.4 0x4ba59e pool only
+0x004CCAA0	ble_diag bond NVM write failed (922)	unchanged: ndiff vs 8.4 0x4ba5cc pool only
+0x004CCB08	ble_diag bond NVM write (922)	unchanged: ndiff vs 8.4 0x4ba62a pool only
+0x004CCB7C	ble_diag gatt 0x4ba66e (922)	already ported: only change is the gatt stride 24->28 (922 stall field in ble_diag_gatt_t)
+0x004CCBFC	ble_diag_gatt_cccd_write (922)	already ported: only change is the gatt stride 24->28 (922 stall field)
+0x004CCC66	ble_diag_gatt_rx (922)	already ported: same as 8.4 0x4ba74c with the gatt stride 28 (922 stall field)
+0x004CCCB8	ble_diag_gatt_error (922)	already ported: only change is the gatt stride 24->28 (922 stall field)
+0x004CCD50	ble_diag ring_master_scan_start hook (922)	unchanged: ndiff vs 8.4 0x4ba82e pool only
+0x004CCD84	ble_diag scan stop (922)	unchanged: ndiff vs 8.4 0x4ba864 pool only
+0x004CD6D4	ble_diag_init (922)	unchanged: same as 8.4 0x4bb196 (hourly flush 0x36ee80), pool only
+0x0044AB40	OTA_InactivityAbortIfStillValid	ported 922: display_ble_ota_cancel_sync.c lines 0x940/0x949/0x94e + masks + 0x44a8f8 cancel(1); called from thread_ble_msgrx
+0x004AD808	APP_MasterRingTouchAckOnBleTask	ported 922: app_ble_central_events.c lines 754/758, reset 0x4ad61c; called from ble_ring proc_msg
+0x00468796	menu_report_result body (922)	ported 922: menu_page.c menu_report_result_468720 slave line 3287, sub-state scan 0x462f58, refresh 10 bytes
+0x0043D0F6	compress_log_drain (922)	ported 922: compress_log_core.c compress_log_drain_43d0f6 (blocks 4096, tail, consume)
+0x0043D370	compress_log_flush_commit (922)	ported 922: compress_log_core.c compress_log_flush_commit_43d370 (3-fail latch, mask 0x04800000)
+0x0043D45C	compress_log_flush_step (922)	ported 922: compress_log_core.c compress_log_flush_step_43d45c; called from svc_compress_log_sync_to_files
+0x004AD304	_stormEmitSummaryFrom	ported 922: app_ble_central_events.c line 553 mask 0x09c00000 + flush kick 0x43d2ca
+0x0056D198	teleprompt_menu_cb	ported 922: teleprompt_ui.c teleprompt_menu_cb_56d198 line 0x14e; same 11 calls as stock
+0x004B24D8	_reconnEnterGuard	ported 922: app_ble_central_events.c line 3055, same 7 calls as stock
+0x00473FD8	APP_BleAdvSuppress	ported 922: app_ble_peripheral_a12.c line 1214 mask 0x10800000
+0x00474424	APP_BleAdvRecover	ported 922: app_ble_peripheral_a12.c line 1330 mask 0x08400000
+0x0047408C	APP_BleAdvUnsuppress	ported 922: app_ble_peripheral_a12.c line 1225 mask 0x10400000
+0x00474124	APP_BleAdv no-suppress check (922)	ported 922: app_ble_peripheral_a12.c 0x474124
+0x00474518	APP_BleAdv post 0xbd (922)	ported 922: app_ble_peripheral_a12.c 0x474518, same 2 calls
+0x00443906	compress log next file (922)	ported 922: compress_log_port.c 0x443906, same 9 calls
+0x004439AE	compress_log_manager_mark_rotate (922)	ported 922: compress_log_port.c compress_log_manager_mark_rotate_4439ae
+0x0043CFF6	compressed_log_output body (922)	ported 922: compressed.c 0x43CFF4 (owner-task drop, lock 500, urgent flush 0x43d23a); piece starts at +2
+0x0043D23A	compress_log_flush_request (922)	ported 922: compress_log_core.c compress_log_flush_request_43d23a
+0x0043D2DE	compress_log_flush_wait (922)	ported 922: compress_log_core.c compress_log_flush_wait_43d2de
+0x0043D1DA	compress_log_drain_owned (922)	ported 922: compress_log_core.c compress_log_drain_owned_43d1da
+0x0043D20C	compress_log_flush_timer_kick (922)	ported 922: compress_log_core.c compress_log_flush_timer_kick_43d20c
+0x0043D228	compress_log_flush_timer_cb (922)	ported 922: compress_log_core.c compress_log_flush_timer_cb_43d228
+0x0043D360	compress_log_flush_and_wait (922)	ported 922: compress_log_core.c compress_log_flush_and_wait_43d360
+0x004B2664	_reconnDenseTimeoutEvt	ported 922: app_ble_central_events.c line 3127 mask 0x08000000, re-arm 1000
+0x004B2448	_reconnEnterDense	ported 922: app_ble_central_events.c line 3034 mask 0x0c400000
+0x004B2598	_reconnStop	ported 922: app_ble_central_events.c line 3092 mask 0x0c400000
+0x004B26F8	ring MAC connect target load (922)	ported 922: app_ble_central_events.c 0x4B26F8, same 4 calls
+0x004B2800	ring track post 0xc0 (922)	ported 922: app_ble_central_events.c 0x4B2800
+0x004B285C	wear-detect reconnect hook (922)	ported 922: app_ble_central_events.c 0x4B285C; called from WearDetect_HandleStatusChange
+0x004B2618	ble_reconn_guard_or_restore (922)	ported 922: app_ble_central_events.c 0x4b2618; called from _bleMasterScanStop
+0x004B22B8	APP_BleScanRetryInc	ported 922: app_ble_central_events.c line 3006 mask 0x0c400000
+0x004B2318	APP_BleScanRetryGet	ported 922: app_ble_central_events.c 0x4B2318
+0x004B238C	APP_BleReconnRetryInc	ported 922: app_ble_central_events.c 0x4B238C
+0x004B23A0	APP_BleReconnRetryGet	ported 922: app_ble_central_events.c 0x4B23A0
+0x004B242C	APP_BleSceneRetryGet	ported 922: app_ble_central_events.c 0x4B242C
+0x004B21BC	ble_master_conn_id_get (922)	ported 922: app_ble_central_events.c ble_master_conn_id_get_4b21bc (ctx+0x55)
+0x004AD432	_stormEmitExit	ported 922: app_ble_central_events.c line 596 mask 0x08800000
+0x004AD4A8	storm end + summary (922)	ported 922: app_ble_central_events.c 0x4AD4A8
+0x004AD29E	_stormEmitAndFlush_enter	ported 922: app_ble_central_events.c line 525 mask 0x08800000 + flush kick 0x43d2ca
+0x004AD2E2	_stormEmitAndFlush_enter tail (922)	ported 922: compact 0x08800000 + 0x43d2ca, part of app_ble_central_events.c 0x4AD29E
+0x004AD61C	ble_ring_touch_reset (922)	ported 922: app_ble_central_events.c ble_ring_touch_reset_4ad61c
+0x004ADD94	APP_MasterRingTouchArm	ported 922: app_ble_central_events.c line 906 mask 0x08000000
+0x004AE0F0	ble_scan_duty_set (922)	ported 922: app_ble_central_events.c ble_scan_duty_set_4ae0f0
+0x004B3078	_switchHandoffTimeoutEvt	ported 922: ble_master_hand_changed_4a2948.c line 3480 mask 0x08800000, 0x4b3020 take, 0x4b2c60 connect
+0x0056D0BA	teleprompt_menu_timeout_converge	ported 922: teleprompt_ui.c 0x56d0ba line 255 mask 0x08400000
+0x0056D048	teleprompt mode menu publish (922)	ported 922: teleprompt_ui.c teleprompt_ui_mode_menu_publish_56d048
+0x0056D074	teleprompt list menu publish (922)	ported 922: teleprompt_ui.c teleprompt_ui_mode_menu_publish_list_56d074
+0x0056D0A0	teleprompt mode request reset (922)	ported 922: teleprompt_ui.c 0x56d0a0
+0x0056D14A	teleprompt mode timer helper (922)	ported 922: teleprompt_ui.c 0x56d14a
+0x0056D134	teleprompt mode timer cb (922)	ported 922: teleprompt_ui.c 0x56d134
+0x00559030	git hash parse (922)	ported 922: main_config.c 0x559030
+0x005590B2	version pack (922)	ported 922: main_config.c 0x5590b2
+0x00558FD8	startup reason code (922)	ported 922: main_config.c 0x558fd8
+0x00558FAC	main_config helper 0x558fac (922)	ported 922: main_config.c 0x558fac
+0x00558F90	main_config helper 0x558f90 (922)	ported 922: main_config.c 0x558f90
+0x00480D58	privacy record flag check (922)	ported 922: display_ble_privacy_rewrite.c 0x480d58
+0x00480D7A	privacy 256-byte uniform check (922)	ported 922: display_ble_privacy_rewrite.c 0x480d7a
+0x00480DB6	privacy bonded check (922)	ported 922: display_ble_privacy_rewrite.c 0x480db6
+0x00486026	onboarding_route_next_substep (922)	ported 922: onboarding_data_manager.c 0x486026; called from Onboarding_ProcessNext
+0x00485F7A	onboarding data helper 0x485f7a (922)	ported 922: onboarding_data_manager.c 0x485f7a
+0x00486076	onboarding_route_flag (922)	ported 922: onboarding_data_manager.c 0x486076
+0x0048608A	onboarding_route_slot (922)	ported 922: onboarding_data_manager.c 0x48608a
+0x004464E0	ota_ble_transfer_active (922)	ported 922: display_ble_ota_cancel_sync.c ota_ble_transfer_active_4464e0
+0x004465FE	_evenOtaTpSuccess	ported 922: ota_service_export.c ota_trace_elapsed_444976 922 block, line 460 mask 0x04000000
+0x00559114	board_init (922)	unchanged body: main_config.c board_init_5cdd14, same 12 calls in order (rtc snapshot, wdt, fpu x2, low power, icache, dcache, HP mode 2, heap, nema, cm_backtrace)
+0x0055E720	navigation ui literal pool (922)	data only: literal pool after navigation_ui_create_calibrate_compass_page 0x55e54c (strings/RAM refs), no code
+0x0055E7E8	navigation ui literal pool (922)	data only: literal pool continued, ends at navigation_ui_create_map_page 0x55e85c, no code
+0x004FC654	dashboard literal pool (922)	data only: Dashboard_ReflashEventHandler literal pool before ui_Screen1_screen_init 0x4fc68c, no code
+0x005A2764	teleprompt timer literal pool (922)	data only: teleprompt_timer_mgr literal pool, no code
+0x004F17B0	common_text literal pool (922)	data only: common_text_create literal pool before common_text_update_scroll_state 0x4f17c0, no code
