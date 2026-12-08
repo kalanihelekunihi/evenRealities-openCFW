@@ -79,10 +79,10 @@ static void put_u16(uint8_t *p, uint16_t value)
     *(uint16_t *)(void *)p = value;
 }
 
-/* 0x46ed08 */
+/* 0x46ed08. 2.2.9.22 APP_BleNameGet 0x473D30: line 1110 only. */
 const char *APP_BleNameGet(void)
 {
-    SLAVE_LOG(4u, 0x10400000u, fn_name_get, G2_FW_SINCE(2, 2, 7, 14, 0x28au, 0x254u), adv_name, adv_name_s,
+    SLAVE_LOG(4u, 0x10400000u, fn_name_get, G2_FW_SINCE(2, 2, 9, 22, 1110u, G2_FW_SINCE(2, 2, 7, 14, 0x28au, 0x254u)), adv_name, adv_name_s,
               audio_ble_adv_name_buffer);
     return (const char *)audio_ble_adv_name_buffer;
 }

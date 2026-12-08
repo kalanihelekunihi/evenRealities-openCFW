@@ -3880,6 +3880,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar ds1 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults in all 4 paired logs, BINSAME, 8.4/7.14/6.10 SAME.
 - Tracker: changed-done 483, changed-todo 18, changed-noC 47, remap-done 92, remap-noC 4.
 
+## 15:23 CST: APP_BleNameGet, master ATT aggregation, OTA/app_slave rows (bar ds2)
+
+- APP_BleNameGet 0x473D30 (live mismatch, now fixed): line 650 -> 1110 on 922, now gated. Nothing else changed.
+- FUN_004a1d9c = master_gatt_value_rsp 0x4AF3BC (live mismatch, now fixed): 922 adds the ATT aggregation accounting for link 0, the same as _bleSlaveProcMsg does for link 1. When ble_att_agg_enabled() == 0: on failure, ble_att_agg_track(0, connId, event, handle, status) after the gatt-error diag; on success, ble_att_agg_close(0, connId, event, handle). Ported in app_ble_central_proc_msg.c, 922 only. The call order was checked in our link.
+- _otaRxNextPacketTimeout (row 0x49BBE8 is mid-function, real start 0x49bbd8): already ported (line 64, sync-id copy). Cite added.
+- OTA export rows (NotifyStatus3/4/5, ResetExportState) and FUN_004448f4 = ota_trace_event: only ldr.w encodings, pool changes and name-linked callees. The 922 change sits in the neighbouring _evenOtaTpSuccess, which was already gated. Recorded as reviewed rows.
+- profileAnccProcMsg: pool only, recorded as reviewed. Its callee profileAnccConnCloseAdapter 0x4d3e28 was already ported.
+- app_slave rows ported at 06:22/06:29 but never cited (appSecFindLtk, AppSlaveInit, appSlaveResolveAddr, and appSecRspLtk mid-function): rechecked against stock and recorded as reviewed rows.
+- Bar ds2 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults x4, BINSAME, old SAME x3.
+- Tracker: changed-done 496, changed-todo 5 (_Scanf, AppHandler, appSlaveProcMsg 0x4C5674, AppDbReloadResolvingList, appSlaveDleFlush 0x4C4E04), changed-noC 47.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

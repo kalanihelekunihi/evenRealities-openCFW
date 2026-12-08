@@ -180,6 +180,9 @@ extern uint8_t ble_storm_active_4ad1ee(void);                             /* 2.2
 extern void _ringStallArmOnBleTask(void);                                  /* 2.2.9.22 0x4ad4f8 */
 extern void _ringStallDisarm(void);                                        /* 2.2.9.22 0x4ade0e */
 extern void _ringStallOnRx(uint8_t status);                                /* 2.2.9.22 0x4ade8c */
+extern uint8_t ble_att_agg_enabled(void);                                  /* 2.2.9.22 0x4c846e */
+extern void ble_att_agg_track(uint8_t,uint8_t,uint8_t,uint16_t,uint8_t);   /* 2.2.9.22 0x4c831e */
+extern void ble_att_agg_close(uint8_t,uint8_t,uint8_t,uint16_t);           /* 2.2.9.22 0x4c842e */
 extern void _ringStallTick(void);                                          /* 2.2.9.22 0x4adf28 */
 extern void _ringTouchArmOnBleTask(void);                                  /* 2.2.9.22 0x4ad664 */
 extern void _ringTouchTick(void);                                          /* 2.2.9.22 0x4ad918 */
@@ -432,11 +435,24 @@ void dmDiscCancel(const g2_master_msg_t *msg)
 void master_gatt_value_rsp(const g2_master_msg_t *msg)
 {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4AF3BC: ring stall rx note, then the ATT aggregation request/response
+     * accounting for link 0 (as in _bleSlaveProcMsg for link 1). */
     _ringStallOnRx(msg->hdr.status); /* 922 0x4af3c2 */
-#endif
+    const uint8_t agg = ble_att_agg_enabled() == 0u ? 1u : 0u;
+    if (msg->hdr.status != 0u) {
+        ble_diag_gatt_error(2u, msg->hdr.status, msg->hdr.event, msg->att.handle,
+                            audio_ble_master_mode_slot->mtu);
+        if (agg != 0u)
+            ble_att_agg_track(0u, (uint8_t)msg->hdr.param, msg->hdr.event, msg->att.handle,
+                              msg->hdr.status);
+    } else if (agg != 0u) {
+        ble_att_agg_close(0u, (uint8_t)msg->hdr.param, msg->hdr.event, msg->att.handle);
+    }
+#else
     if (msg->hdr.status != 0u)
         ble_diag_gatt_error(2u, msg->hdr.status, msg->hdr.event, msg->att.handle,
                             audio_ble_master_mode_slot->mtu);
+#endif
     if (msg->hdr.status == 0u)
         (void)GattValueUpdate(audio_ble_master_state_shadow, msg);
 }

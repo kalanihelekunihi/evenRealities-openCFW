@@ -160,7 +160,7 @@ static void rx_single_frame(const uint8_t *packet, uint32_t line)
 }
 
 /* 0x48d87c: _otaRxNextPacketTimeout (delayed event; no symbol row in the
- * inventory). */
+ * inventory). 2.2.9.22 0x49bbd8 (tracker row 0x49BBE8 is mid-function): line 64, sync-id copy. */
 void ota_rx_next_packet_timeout_48d87c(void)
 {
     TRAN_LOG(4u, 0x10000000u, fn_timeout, G2_FW_SINCE(2, 2, 9, 22, 0x40u, 0x3cu), reply_timeout, reply_timeout_s);

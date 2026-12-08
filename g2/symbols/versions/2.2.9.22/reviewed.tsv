@@ -601,3 +601,13 @@ new_address	name	verdict
 0x004CC64A	ble_diag_conn_params_get	functions.tsv APP_BleAddressGet pairing is wrong: 922 0x4cc64a is ble_diag_conn_params_get (table[link&3]), ported in ble_diag_stats.c. Real APP_BleAddressGet is 922 0x4c9520, ndiff vs 8.4 0x4bc2ec empty
 0x004CCB48	ble_diag_gatt_disc_start	functions.tsv appBleStart pairing is wrong: 922 0x4ccb48 is ble_diag_gatt_disc_start (28-B 922 record), ported in ble_diag_stats.c. Real appBleStart is 922 0x4c952c, unchanged
 0x004CE16E	audio_ble_dm_adv_clear_sets_4ba33e	functions.tsv FUN_004bc314 pairing is wrong: 922 0x4ce16e is an empty dm adv action (table 0x7871b8), same empty stub in our C
+0x0044A8A4	semantic_OtaNotifyStatus5	ndiff vs 8.4 0x448a18: ldr.w encodings and pool only; callees 0x4465ee (file type getter) / 0x44657e (ota_trace_event, unchanged) are name-linked in ota_service_export.c
+0x0044A810	semantic_OtaNotifyStatus4	ndiff vs 8.4 0x448990: ldr.w encodings and pool only; same callees as Status5, name-linked
+0x0044A85C	semantic_OtaNotifyStatus3	ndiff vs 8.4 0x4489d0: ldr.w encodings and pool only; same callees as Status5, name-linked
+0x0044A7C4	semantic_OtaResetExportState	ndiff vs 8.4 0x448948: ldr.w encodings and pool only; callee OTA_FileSystemSetBootloaderFlag 0x47f626 ported separately (reviewed row 0x47F626)
+0x0044657E	ota_trace_event_4448f4	ndiff and blcmp vs 8.4 0x44490c empty (tracepoint 0x70106 unchanged); the 922 change is in the next function _evenOtaTpSuccess 0x4465fe, already gated in ota_service_export.c
+0x004D4EAC	profileAnccProcMsg	ndiff vs 8.4 0x4c3c54: pool only; callee profileAnccConnCloseAdapter 0x4d3e28 ported (reviewed row 0x4D3E28)
+0x004C5534	appSecFindLtk	ported 06:29 in slave_finish_children_c.c: line 1270, defer only for the resolving connId (+0x79), cancel only own resolution
+0x004C573C	AppSlaveInit	ported 06:22: appSlaveCb 0x84 clear and +0x76..+0x79 zeroing (subsystem children); rest unchanged
+0x004C4B3C	appSlaveResolveAddr	ported 06:29 in slave_open_fallback.c: seq/token at +0x76/+0x78 passed to DmPrivResolveAddr; busy line 360 unchanged
+0x004C4C54	appSecRspLtk	mid-function row (real start 0x4c4c10): lines 449/458 gated in slave_resolve.c (bar jn), body unchanged
