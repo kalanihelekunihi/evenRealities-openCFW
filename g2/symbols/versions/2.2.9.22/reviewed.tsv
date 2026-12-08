@@ -587,3 +587,4 @@ new_address	name	verdict
 0x00607E38	translate_ui_0059db80	removed row: event_to_string found at 0x607e38 (12 events); translate_ui.c translate_ui_event_to_string_59db80
 0x00607938	translate_ui_main_page_input_event_handler (remap 0x607938)	remap boundary off: real 922 start 0x607910 (translate_input_event_handler calls it), line 0xfc only; cited in translate_ui.c
 0x00608CBC	translate_ui_action_resume literal pool (922)	data only: literal pool after translate_ui_action_resume 0x608ba8, no code
+0x005A452A	translate_ui_action_exit_reminder_59e176	removed row: dropped in 2.2.9.22 (event 8 now runs translate_ui_action_exit_reminder_60874c); 922 builds no longer compile it, translate_ui.c

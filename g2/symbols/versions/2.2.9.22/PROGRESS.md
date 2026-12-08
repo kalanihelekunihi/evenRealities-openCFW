@@ -3820,6 +3820,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - APP_MasterUnpairDevEvent 0x4B1D2C: line 1271 -> 2822.
 - Bar bc2: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME. ELF immediates checked.
 
+## 14:31 CST: translate exit_reminder_59e176 gated out of 922 (bar xr1)
+
+- translate_ui.c: translate_ui_action_exit_reminder_59e176 (8.4 0x5a452a, removed in 2.2.9.22) and its prototype are now under #if !G2_FW_AT_LEAST(2,2,9,22). The 922 table already used translate_ui_action_exit_reminder_60874c. 922 ELF: symbol gone; 8.4 ELF: still present.
+- reviewed row 0x005A452A "removed row". The 0x5E6736 removed-row verdict could not be added: addrev skips existing addresses, 0x5E6736 is already a row ("unchanged"), and the 8.4 address 0x005A5BF6 is already used by a teleprompt row (922 address space). Waiting for Kalani's decision.
+- Bar xr1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

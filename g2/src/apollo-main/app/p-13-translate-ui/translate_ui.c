@@ -510,7 +510,9 @@ int32_t translate_ui_action_gif_complete_59de2a(uint8_t state, uint32_t arg);
 int32_t translate_ui_action_display_main_page_59de88(uint8_t state, uint32_t arg);
 int32_t translate_ui_action_text_update_59dfa0(uint8_t state, uint32_t arg);
 int32_t translate_ui_action_exit_prompt_59e11c(uint8_t state, uint32_t arg);
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 int32_t translate_ui_action_exit_reminder_59e176(uint8_t state, uint32_t arg);
+#endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 int32_t translate_ui_action_exit_reminder_60874c(uint8_t state, uint32_t arg);
 int32_t translate_ui_action_lang_applied_608530(uint8_t state, uint32_t arg);
@@ -701,8 +703,10 @@ int32_t translate_ui_action_exit_prompt_59e11c(uint8_t state, uint32_t arg)
     return 0;
 }
 
+#if !G2_FW_AT_LEAST(2, 2, 9, 22)
 /* Event 8 (to state 2): arg 1 = unsupported language (5 s), otherwise
- * "translation saved" with the animated flag set. */
+ * "translation saved" with the animated flag set.
+ * 2.2.9.22: removed (stock drops 0x5a452a; event 8 runs translate_ui_action_exit_reminder_60874c). */
 int32_t translate_ui_action_exit_reminder_59e176(uint8_t state, uint32_t arg)
 {
     (void)state;
@@ -714,6 +718,7 @@ int32_t translate_ui_action_exit_reminder_59e176(uint8_t state, uint32_t arg)
             g2_translate_root_page, translate_ui_text(id_end_saved), TRANSLATE_APP_ID, 1u, 0u);
     return 0;
 }
+#endif
 
 /* 2.2.9.22 0x6087fe: unchanged */
 void translate_ui_notify_mode_switch_59e1d0(void)
