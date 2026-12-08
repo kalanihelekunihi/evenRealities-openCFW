@@ -74,34 +74,53 @@ static uint8_t cfg_trace_fallback(void)
            audio_ble_hci_vendor_compare_44b610(cfg_module, cfg_hci_tag, 3u) != 0;
 }
 
-static void cfg_trace_state(void)
+/* DM_TRACE_INFO1(msg, state) as the dmAdvAct* handlers expand it. */
+static void adv_trace_state(const char *function, uint32_t line, const char *msg)
 {
     const uint8_t level = cfg_trace_level(cfg_info_tag);
     if (level == 0u) {
         if (cfg_trace_fallback())
-            audio_ble_hci_wsf_trace(cfg_info_tag, cfg_state_msg, audio_ble_dm_adv_control[0x1du]);
+            audio_ble_hci_wsf_trace(cfg_info_tag, msg, audio_ble_dm_adv_control[0x1du]);
         return;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(level, cfg_module, cfg_source, cfg_function, 111u, cfg_state_msg,
+        audio_log_extended(level, cfg_module, cfg_source, function, line, msg,
                            audio_ble_dm_adv_control[0x1du]);
     if (level == 1u)
-        G2_TRACE_COMPACT_L1(cfg_state_msg, audio_ble_dm_adv_control[0x1du]);
+        G2_TRACE_COMPACT_L1(msg, audio_ble_dm_adv_control[0x1du]);
 }
 
-static void cfg_trace_directed(void)
+/* DM_TRACE_WARN0(msg) for the directed-advertising rejects. */
+static void adv_trace_directed(const char *function, uint32_t line, const char *msg)
 {
     const uint8_t level = cfg_trace_level(cfg_warning_tag);
     if (level == 0u) {
         if (cfg_trace_fallback())
-            audio_ble_hci_wsf_trace(cfg_warning_tag, cfg_directed_msg);
+            audio_ble_hci_wsf_trace(cfg_warning_tag, msg);
         return;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(level, cfg_module, cfg_source, cfg_function, 119u, cfg_directed_msg);
+        audio_log_extended(level, cfg_module, cfg_source, function, line, msg);
     if (level == 1u)
-        G2_TRACE_COMPACT_L1(cfg_directed_msg);
+        G2_TRACE_COMPACT_L1(msg);
 }
+
+static void cfg_trace_state(void) { adv_trace_state(cfg_function, 111u, cfg_state_msg); }
+static void cfg_trace_directed(void) { adv_trace_directed(cfg_function, 119u, cfg_directed_msg); }
+
+/* 2.2.9.22 dmAdvActSetData 0x4cda7c (INFO state, line 143), dmAdvActStart 0x4cdc0c (INFO state
+ * line 170, WARN directed line 178) and dmAdvActStop 0x4cdec8 (INFO state line 200, WARN directed
+ * line 208), each with the level-1 compact arm. Same traces as stock 2.2.8.4 0x4bdf20 / 0x4be084 /
+ * 0x4be2f0 apart from the compact arm; missing in our C for old versions, added for 2.2.9.22 only
+ * (same policy as dmAdvActConfig above). */
+static const char sd_function[] = "dmAdvActSetData";
+static const char sd_state_msg[] = "dmAdvActSetData: state: %d";                    /* ROM 0x7933c4 */
+static const char st_function[] = "dmAdvActStart";
+static const char st_state_msg[] = "dmAdvActStart: state: %d";                      /* ROM 0x7933e0 */
+static const char st_directed_msg[] = "dmAdvActStart during directed advertising!"; /* ROM 0x76390c */
+static const char sp_function[] = "dmAdvActStop";
+static const char sp_state_msg[] = "dmAdvActStop: state: %d";                       /* ROM 0x79f620 */
+static const char sp_directed_msg[] = "DmAdvStop during directed advertising!";     /* ROM 0x76fba8 */
 
 /* 2.2.9.22 dmAdvActTimeout 0x4CE172: DM_TRACE_INFO0 "dmAdvActTimeout!" (line 271) at entry, same
  * level cascade, level-1 compact record 0x04000000. The trace is also in stock 2.2.8.4 0x4be53e
@@ -148,6 +167,9 @@ void audio_ble_dm_adv_config_4b9ac0(void *message)
 
 void audio_ble_dm_adv_set_data_4b9d24(void *message)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    adv_trace_state(sd_function, 143u, sd_state_msg);
+#endif
     if (audio_ble_dm_adv_control[0x1du] == 0u) {
         const uint8_t *bytes = (const uint8_t *)message;
         if (bytes[6u] == 0u) {
@@ -160,9 +182,20 @@ void audio_ble_dm_adv_set_data_4b9d24(void *message)
 
 void audio_ble_dm_adv_start_4b9e88(void *message)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    adv_trace_state(st_function, 170u, st_state_msg);
+    if (audio_ble_dm_adv_control[0x1du] != 0u)
+        return;
+    if (audio_ble_dm_adv_control[0x18u] == 1u || audio_ble_dm_adv_control[0x18u] == 4u) {
+        adv_trace_directed(st_function, 178u, st_directed_msg);
+        return;
+    }
+    {
+#else
     if (audio_ble_dm_adv_control[0x1du] == 0u &&
         audio_ble_dm_adv_control[0x18u] != 1u &&
         audio_ble_dm_adv_control[0x18u] != 4u) {
+#endif
         const uint8_t *bytes = (const uint8_t *)message;
         audio_ble_dm_adv_control[0x1du] = 3u;
         audio_dm_adv_store16(audio_ble_dm_adv_control + 0x20u,
@@ -176,9 +209,20 @@ void audio_ble_dm_adv_start_4b9e88(void *message)
 void audio_ble_dm_adv_stop_4ba0f4(void *message)
 {
     (void)message;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    adv_trace_state(sp_function, 200u, sp_state_msg);
+    if (audio_ble_dm_adv_control[0x1du] != 1u)
+        return;
+    if (audio_ble_dm_adv_control[0x18u] == 1u || audio_ble_dm_adv_control[0x18u] == 4u) {
+        adv_trace_directed(sp_function, 208u, sp_directed_msg);
+        return;
+    }
+    {
+#else
     if (audio_ble_dm_adv_control[0x1du] == 1u &&
         audio_ble_dm_adv_control[0x18u] != 1u &&
         audio_ble_dm_adv_control[0x18u] != 4u) {
+#endif
         audio_ble_dm_adv_control[0x1du] = 5u;
         HciLeSetAdvEnableCmd(0u);
     }

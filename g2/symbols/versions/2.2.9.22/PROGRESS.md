@@ -3997,3 +3997,92 @@ Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line num
   unchanged. No 922 variant: iar_scanf.c gets a header note only; reviewed row 0x004E1F88.
 - Bar sc1: 2723/2723, 19 unresolved ok; ident DIFF set identical to ds7; sim DFU_SAME, HCI 924, adv 1,
   display 2, faults 0; old sims 3/3; old links SAME. Tracker: changed-done 548, changed-todo 0.
+
+### 2026-12-08 16:35 CST: leftover tracker buckets (bar sc2)
+- const-todo navigation_ui_create_break_exit_page 0x54D378 -> 0x55F704: mis-paired. 922 0x55f704 is the new
+  navigation_ui_create_method_switch_exit_page (line 0x54c, ID_NAVIGATE_SWITCH_FAILED), already in
+  navigation_ui_pages.c. 922 break_exit is 0x55f640; ndiff vs 8.4 shows only line 0x4fb -> 0x540, already
+  G2_FW_SINCE. Reviewed row 0x0055F704.
+- const-noC menu_builtin_app_info_get 0x4607F4 -> 0x463B64: only the row stride (movs #52 -> #72); field offsets
+  unchanged. Covered by the 922 g2_menu_page_item_t size (0x48) and the 5-word tail on g2_menu_builtin_apps.
+  Reviewed row 0x00463B64.
+- remap-noC (4):
+  - dmAdvActSetData 0x4cda7c, dmAdvActStart 0x4cdc0c, dmAdvActStop 0x4cdec8 (generic vendor code, hand-written
+    C in display_ble_dm_adv_msg_4ba6ac.c): stock has DM_TRACE_INFO1 "state" traces (lines 143 / 170 / 200)
+    and DM_TRACE_WARN0 directed-advertising rejects (178 / 208), each with the level-1 compact arm. Our C had
+    none of them. Added for 922 only, like dmAdvActConfig: the cfg_ trace helpers are now generic
+    (adv_trace_state / adv_trace_directed). Start and Stop take the stock order on 922: trace, state check,
+    directed check + WARN, then body. The old-version bodies are unchanged. Checked in the sc2 ELF: line
+    immediates 143/170/178/200/208, branch structure the same as stock, and the openCFW recovery disarm kept
+    after HciLeSetAdvEnableCmd(1). The table 0x7871a8 confirms all three addresses plus the three bx lr stubs
+    0x4ce16c/e/0x4ce170.
+  - teleprompt_data_recv_handler 0x5a19ec: already fully ported in teleprompt.c (0xf54, scroll sync 8, new
+    0xa9 -> event 10, lines 0xd0/0xe0). Added a 922 address cite.
+- removed-noC (60), checked with rmscan.py (normalised 8.4 body searched across the whole 922 image), rmstr.py
+  (strings/callees of anonymous rows) and a by-name C call scan with #if context:
+  - 6 not removed, same body at a new 922 address, and our C builds them for 922: HUB_IMUFuncCloseHandler
+    0x4b8534 (inside the mis-bounded HUB_IMUFuncOpenHandler row), thread_manager_kernel_start 0x4df822,
+    teleprompt_action_lock 0x5a16c6 / unlock 0x5a1780 / activity_tick_update 0x5a192c / heartbeat_check
+    0x5a1942 (added span 0x5a161c, already cited in teleprompt.c). Reviewed rows added for the five that had none.
+  - 3 dmAdvActRemoveSet/ClearSets/SetRandAddr: bx lr stubs still in the 922 action table (0x4ce16c/e/0x4ce170);
+    C keeps the stubs. Reviewed row 0x004CE16C (the other two already had rows).
+  - 9 rewritten in 922 and already handled under version guards: ring_master_scan_start (= _bleMasterScanStart
+    0x4ae154), startup_reason_printf (0x55916c), _write_file_version_header and compress_log_rotate_file (8.4
+    bodies under !G2_FW_AT_LEAST, 922 bodies under G2_FW_AT_LEAST), semantic_emit_imu_event and
+    DRV_IMUCheckHeadUpEvent (0x4b5cb8), Onboarding_ShowTouchTips (0x4bbab8), health_data_convert_highlight_from_pb
+    (old-path calls only), teleprompt_action_app_exit (554f12a85). Reviewed row 0x004AE154.
+  - 12 thin wrappers or stubs (2..40 B: threadBleMsgRx* x5, semantic_set_state_* x3, thread_input_terminate,
+    input_touch_gesture_apply, input_buzzer_start/stop): their patterns recur many times in 922, so they can't
+    be located uniquely. 922 inlines or folds them. The C helpers are pass-throughs, so calling them on the 922
+    path does the same work.
+  - 9 gone, with no C call on the 922 path: rubber_band_anim_complete_cb, trigger_rubber_band_effect,
+    onboarding_menu_show/hide_with_animation, ui_onboarding_main_sub_004A87D8 / _004AAA4C,
+    profileAnccConnCloseAdapter, am_hal_spotmgr_pcm0_7_init (no C reference at all), and prvCommand_teleprompt
+    (named only in sources.json).
+  - 21 anonymous FUN_/unnamed rows: 5 are fragments of functions present in both images (their strings are
+    still referenced in 922 and carried by display_thread.c, ota_service_file_parse.c x2,
+    conversate_bounce_play_58a680.c and terminal_command_5e9390.c). 1 starts mid-function. 15 have no strings,
+    no calls and no C reference by address.
+  - The 9 gone rows and the 21 anonymous rows are cited here only, with no reviewed rows. They have no 922
+    address, and reviewed.tsv is keyed by 922 address: an 8.4 address would land on unrelated 922 code (6
+    already collide with existing rows). The tracker therefore still prints removed-noC for them.
+- Not in scope but listed: removed-todo 13 (lv_i18n_get_current_locale, mx25u25643g_read_data,
+  threadBleMsgRxInit/Deinit, FUN_004ae884, HciDrvIntService, strtoll, _Stod, strtod,
+  health_data_save_mult_highlight, attsProcMtuReq, teleprompt_page_event_handler, main). strtoll is in fact at
+  922 0x5599fc (byte-identical entry chunk used by _Scanf), and main is the new 0x55955e (L8522 note above).
+- Bar sc2: 2723/2723, 19 unresolved ok; ident DIFF set identical to sc1 (no new DIFF/NEW); sim DFU_SAME, HCI 924,
+  adv 1, display 2, faults 0; old sims 3/3 (DFU_SAME, HCI 924, faults 0); old links byte-identical to sc1.
+  Tracker: changed-done 548, changed-todo 0, changed-noC 0, remap-noC 0, removed-noC 53 (the 30 cited above
+  plus the 23 covered by reviewed rows), const-todo 1 / const-noC 1 (both cited above;
+  reviewed rows do not clear const rows: the tracker wants a matching G2_FW_SINCE pair, and the rows' pairs
+  are a mis-pair and a stride).
+
+## v2.2.9.22 tag notes: functions the simulator cannot exercise (draft)
+The Renode bar boots the image and checks the DFU version-mismatch path, the HCI exchange with the EM9305
+model, advertising, two display frames and faults. Everything below is outside that run. It is verified by
+disassembly / ndiff against stock 922 and by per-instruction checks of the built objects, not by execution.
+- External NOR (MSPI): the 922 multi-chip support (MX25U25643G / GD25LE256H chip-type probe, JEDEC id
+  dispatch, per-chip timing scan and log lines in drv_mx25u25643g.c / mx25u_mspi_init.c) and every FAL/EFS
+  read/write/erase above it. The sim has no NOR model, so the GD25LE256H branch is never taken.
+- OTA: flash writes and erase of the received image, OTA_ReceivePacket sync-id save and _otaRxNextPacketTimeout
+  error sync id, ota_accepted_rx_mark, the EFS export/cancel paths and the post-OTA log rotate. The bar only
+  reaches the DFU version-mismatch handoff (DFU_SAME), not a real transfer.
+- Touch (CY8C4046FNI over I2C + GPIO 27 IRQ): INP_HardwareInit startup gesture-config correction (read terminal
+  mode, write the long-press threshold, read back and verify), INP_CheckPendingTouchEvent (GPIO 27 low after init),
+  touch firmware update check, CLICK_THEN_LONG_PRESS (event 17) and every gesture/long-press consumer
+  (onboarding, menu, teleprompt, prvCommand_tp ring threshold push).
+- IMU (ICM45608) and sensor hub: DRV_IMUCheckHeadUpEvent / CheckCompassEvent, HUB_IMUCalibParaInit NVDB read and
+  calibration logs, HUB_IMUFuncOpen/CloseHandler, head-up / semantic motion events, the dropped IMU event path.
+- Buzzer, ALS, battery / charger (npmx, DEV_BatInfoLogPoll), case and ring battery messages.
+- BLE with a real peer: private-address resolution and the new appSlaveCb resolve token, DLE / connection
+  parameter fast-slow modes, GATT discovery failures, ATT connId-0 rejects, SMP/bond DB dumps and NVM slot
+  repair, dense reconnect / scan-start failure (_bleMasterScanStart), ring scan and ring traffic (0x89 ack),
+  peer tile sync between two glasses, and the dm advertising state traces (trace-only).
+- Phone-app sessions: conversate, Even AI (empty-ASK drop, reflash), teleprompt (data recv incl. 0xa9 mode
+  switch, scroll mode menu, app-exit errCode), navigation (map, travel mode, method-switch exit page), health
+  highlight sync (status byte, count cap 3), dashboard, evenhub pages, logger settings, menu configure and the
+  menu framework (page init/tick/exit, inject, apply). The sim never opens these pages, and there is no stock
+  922 reference run to compare frames against.
+- Text and fonts: i18n string packs and font data are direct dumps of the stock image. The sim has no text
+  readback.
+- Not exercised but unchanged in behaviour: _Scanf (same engine as 8.4, relocated callees).

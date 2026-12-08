@@ -293,7 +293,9 @@ void teleprompt_heartbeat_check_589cca(void)
 /* command_id -> teleprompt FSM event (payload after the 4-byte header):
  * 1 control (sub-command byte 1..4 -> events 1..4, 0x30 bytes),
  * 2 page data (5, 0xf52), 3 file list (6, 0x40c), 4 AI sync (7, 0xc),
- * 0xa5 scroll sync (8, 0xc), 0xff heartbeat (9, 0x10). */
+ * 0xa5 scroll sync (8, 0xc), 0xff heartbeat (9, 0x10).
+ * 2.2.9.22 0x5a19ec: page data 0xf54, scroll sync 0x8, new 0xa9 mode-switch response (10, 0x1),
+ * log lines 0xd0 / 0xe0. */
 int32_t teleprompt_data_recv_handler_589d74(const uint8_t *msg)
 {
     const uint8_t *payload = msg + 4;
