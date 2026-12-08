@@ -17,7 +17,7 @@ extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);
 } while (0)
 #endif
 
-/* Native 0x4b36b2. The selected byte and link pointer are passed to
+/* Native 0x4b36b2 (2.2.9.22 appSecRspLtk 0x4c4c10..0x4c4d00: same body as 8.4 0x4b569e, lines +18). The selected byte and link pointer are passed to
  * the downstream security request as separate arguments. */
 void audio_ble_slave_resolve_4b36b2(void *record)
 {
@@ -30,14 +30,14 @@ void audio_ble_slave_resolve_4b36b2(void *record)
         row[6] = 0u;
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         /* 2.2.7.14 appSecRspLtk 0x4b567a */
-        SLAVE_LOG(2u, 440u, "appSecRspLtk", "appSecRspLtk: connId=%d LTK NOT FOUND, negative reply",
+        SLAVE_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 458u, 440u), "appSecRspLtk", "appSecRspLtk: connId=%d LTK NOT FOUND, negative reply",
                   0x08400000u, row[4]);
 #endif
         audio_ble_dm_sec_resolve_52bb20(row[4], 0u, 0u, 0u);
     } else {
         row[6] = row[5] == 0u ? 1u : 0u;
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
-        SLAVE_LOG(3u, 431u, "appSecRspLtk", "appSecRspLtk: connId=%d LTK FOUND, secLevel=%d, reply to controller",
+        SLAVE_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 449u, 431u), "appSecRspLtk", "appSecRspLtk: connId=%d LTK FOUND, secLevel=%d, reply to controller",
                   0x0c800000u, row[4], selected);
 #endif
         audio_ble_dm_sec_resolve_52bb20(row[4], 1u, selected, link);

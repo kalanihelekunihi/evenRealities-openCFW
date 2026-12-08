@@ -3698,6 +3698,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Rows: 0x4b8ec0, 0x4b94ba, 0x48609e (decoder body rechecked instruction by instruction), 0x44494e (inputEventDataHandler head, already ported).
 - Bar jm: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jl.
 
+## 12:30 CST: small spans; bar jn
+
+- Bar jn: appSecRspLtk (922 0x4c4c10..0x4c4d00, same body as 8.4 0x4b569e) lines 449/458 gated in slave_resolve.c; SVC_Settings_RequestLeftVersion (922 0x46f844, same body as 8.4 0x46c01a) lines 245/249 gated in display_settings_request_left_version.c. Bar jn vs base246: SAMEDIFF, 2723/2723, 924 HCI / faults 0 in all four paired logs, BINSAME, old versions SAME.
+- 20 reviewed rows: the jn spans, inlined or already-ported helpers (0x44425e, 0x5a228a, 0x4855e0, 0x4cba08, 0x4d9dd8, 0x46f296, 0x4bdd6a, 0x4bbf3c, 0x474e4e) and 9 literal pools.
+- Tracker: added covered 236 of 240 units. Left: translate gaps 0x606CEE/0x607E38/0x607910 (deferred) and 0x517166 (922 prox name helper returns "PROXIMITY_INVALID" for prox >= 3; next stage).
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

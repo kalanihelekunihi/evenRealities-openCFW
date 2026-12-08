@@ -318,3 +318,23 @@ new_address	name	verdict
 0x004B94BA	PB_RxOnboardingEvent	checked Dec 8: decoder call 0x4b957c (type 3, r2 = 12) matches pb_service_onboarding.c; lines already gated
 0x0048609E	APP_DecodePbRxOnboardingInfo	checked Dec 8: 0x48609e..0x48629e matches onboarding_decode_rx_info_48609e (lines 225/245/252/270, route queue, process update); wired since bar ft
 0x0044494E	inputEventDataHandler head	real start 0x444902 (row 0x44495e is mid-function); already ported in display_thread_handlers.c (line 404, TOUCHBAR_LONG_PRESS)
+0x004C4C40	appSecRspLtk mid span	ported bar jn: 0x4c4c10..0x4c4d00 same body as 8.4 0x4b569e, lines 449/458 gated in slave_resolve.c
+0x0046F88C	SVC_Settings_RequestLeftVersion mid span	ported bar jn: real start 0x46f844, same body as 8.4 0x46c01a, lines 245/249 gated in display_settings_request_left_version.c
+0x0044425E	display restart wake app check	already ported: app_id 4 or 7 helper inlined in display_thread_handlers.c page-restart path
+0x004C9370	literal pool	data: pool words (0x2007650c, 0x54b523, string pointers)
+0x005A228A	teleprompt auto scroll mode wrapper	already ported: mode 2 start else stop, inlined in teleprompt_ui_actions.c
+0x004855E0	thread_ble_msgrx init thunk	unchanged: calls 0x4df860(7), same as 8.4 thunk 0x4905c8
+0x004CBA08	ble_diag_now	already ported: xTaskGetTickCount wrapper in ble_diag_stats.c
+0x004D9DD8	ring touch epoch getter	already ported: ble_ring_epoch_4d9dd8 (u16 at 0x20076034+8) in app_ble_central_events.c
+0x0046F296	settings left version getter	already ported: returns 0x20074cc4 = settings config+0x44, inlined in display_settings_full_status.c
+0x004BDD6A	box detect charge getter	already ported: byte +5 of 0x20076388, audio_uart_case_charge in display_case_notify_4abec8_20261017.c
+0x004BBF3C	onboarding process 4 show	already ported: onboarding_process4_show_4bbf3c in ui_onboarding_main_menu.c
+0x00474E4E	mspi_flash_mutex_unlock tail	already ported: whole body 0x474dfa checked in display_font_flash_lock.c
+0x00507964	NewsWidgetInputEventHandler pool	data: literal pool
+0x0050798E	news pool	data: literal pool
+0x0053F07E	ft_trig_pseudo_rotate pool	data: literal pool
+0x004B5248	semantic_imu_init pool	data: literal pool
+0x00464642	calculate_scroll_position_for_item pool	data: literal pool
+0x00543F30	attsSignCcbByConnId pool	data: literal pool
+0x0044F886	get_selector_style_prop pool	data: literal pool
+0x00475640	am_devices_norflash_qspi_init pool	data: literal pool
