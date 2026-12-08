@@ -3643,6 +3643,30 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   - 0x4b5aec: address fix.
 - Bar je: ident 3 checked, same DIFF set as base246 (SAMEDIFF); sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jd.
 
+### 2026-12-08 11:28 CST: bar jh (teleprompt timer rules; small lines; cites; span reviews)
+
+- Process note: bar jf (23:59 Dec 7) failed its old links, because I edited display_ble_smp_cancel_record.c while the bar was running ("source changed since compilation"). It is void. Bar jg (00:04) then ran the same tree and passed, but the run stopped before the commit. On resume (Dec 8) I reviewed each diff against stock and ran a fresh bar, jh, on the exact tree that is committed.
+- teleprompt_timer_mgr_on_state_change 922 0x5a2694: the only change from 8.4 0x58ebae is the loop bound, 5 -> 7. The 922 rule table at ROM 0x79b480 is 00020101 01020101 02020201 02010102 02010202 04030102 04030202. That is the old five rules with two new STOP rules (state 2 -> 1, countdown and auto-scroll) inserted after the third. Gated 922 in teleprompt_translate_data.c (array size and entries) and teleprompt_timer_mgr.c (TP_TIMER_RULES). Checked in the ELF: the table bytes equal ROM 0x79b480, and the loop compares against 28. This was missed before because the remap row is marked "moved". Untestable in sim: no teleprompt session runs.
+- teleprompt_heartbeat_check 922 0x5a1942: timeout line 181 (8.4 179), nested SINCE. activity_tick_update 0x5a192c is unchanged; both are cited.
+- _micFailSlot 922 0x4c7926: evict line 160 (8.4 159), the only change (ndiff).
+- navigation_container_B_fade_in_complete_cb 922 0x560050..0x5602d2: same body, all seven lines +84 (1522/1523/1524/1528/1534/1537/1541). The functions.tsv row 0x5600fa is mid-function.
+- Cites only, already ported, no other changes (ndiff):
+  - SmpScGetCancelMsgWithReattempt 0x584f58 and SmpDbPairingFailed 0x55a554: L1 compact arm only.
+  - APP_BleHwErrorReset 0x4c9658.
+- Reviewed rows (span heads or address fixes):
+  - 0x47f45c: littlefs_block_erase, unchanged.
+  - 0x560042: nav B fade-in head.
+  - 0x545644: EM9305 pool.
+  - 0x5a26e0: timer mgr pool.
+  - 0x5a32c4: line_view_apply_highlight. Only the ai_page_id offset changed, and it is already gated.
+  - 0x4c94f4: helpers + appBleStart, unchanged.
+  - 0x4c7926, 0x5a192c, 0x58504a, 0x4465ee.
+  - 0x504d52: news pool.
+  - 0x443316: osMessageQueueGet address fix, identical.
+  - 0x56057e: hide_container_B thunk address fix.
+  - 0x48553c: thread_ble_msgrx address fix, identical.
+- Bar jh: build 2723/2723, 19 unresolved ok; ident 3 checked, SAMEDIFF vs base246; sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to je.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

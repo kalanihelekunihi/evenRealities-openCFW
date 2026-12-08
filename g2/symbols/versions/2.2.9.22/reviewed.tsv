@@ -257,3 +257,17 @@ new_address	name	verdict
 0x004C9640	ble getter + APP_BleHwErrorReset	unchanged getter (8.4 0x4bc418: return word, 922 RAM 0x2007650c); 0x4c9658 = APP_BleHwErrorReset (8.4 0x4bc430, functions.tsv row 0x4ce172 is dmAdvActTimeout): same body, lines 0x663/0x667 already gated in app_ble_hw_error_reset_4b8224.c
 0x004B5AEC	semantic_set_motion_threshold	address fix: 8.4 0x4a6bb8 (row removed) = 922 DRV_IMUHUDParameterConfig 0x4b5aec..0x4b5bd4 (caller HUB_ParameterConfig 0x4b81d2+0x5e); ported bar je in hub_semantic_motion_threshold_4a4e8c.c
 0x00460150	_PeerData_TimeoutListener	mid span of 0x4600e0..0x460190 (functions.tsv size 112 is short): submit-failed line 1194, already ported in send_timeout_end.c; then pool
+0x0047F45C	littlefs_block_erase	unchanged: ndiff vs 8.4 0x477208 = pool only (0x1400000 base, -5 on error)
+0x00560042	navigation_container_B_fade_in_complete_cb	head span: 0x560042 pad/pool, function starts 0x560050 (functions.tsv row 0x5600fa is mid-function); ported bar jf, lines +84
+0x00545644	EM9305 trim literal pool	data: pointer pool after am_devices_em9305_crystal_trim_set 0x545508..0x545608 (pool 0x545608..0x5456f0)
+0x005A26E0	teleprompt_timer_mgr_on_state_change	tail/pool after 0x5a2694..0x5a26d8; rule count 7 ported in teleprompt_timer_mgr.c / teleprompt_translate_data.c (ROM 0x79b480)
+0x005A32C4	line_view_apply_highlight	unchanged body vs 8.4 0x590238 except ai_page_id offset +0x2c (922) vs +0x30 (already gated in teleprompt_line_view.c struct)
+0x004C94F4	ble stack helpers	unchanged: 0x4c94f4 helper (8.4 0x4bc2c0, ndiff same: calls 0x48935e/0x4895dc/0x48965a/0x48972e with 0x3b); 0x4c952c = appBleStart (8.4 0x4bc2fc) already ported (event 0xc3 gated); rest getters/pool
+0x004C7926	_micFailSlot	evict line 160 (was 159); ported in display_ble_comm_proc_msg.c
+0x005A192C	teleprompt_activity_tick_update + heartbeat_check	0x5a192c refresh unchanged; 0x5a1942 check line 181 (was 179), covered at +0x38 already gated; ported in teleprompt.c
+0x0058504A	SmpScGetCancelMsgWithReattempt	mid span of 0x584f58..0x5850f4 (functions.tsv size 242 is short): L1 compact arm already ported in display_ble_smp_cancel_record.c
+0x004465EE	OTA getter + _evenOtaTpSuccess	0x4465ee getter differs from 8.4 in encoding only; 0x4465fe _evenOtaTpSuccess already ported (line 460, rotate mark)
+0x00504D52	widget_news_start_collapse literal pool	data: pool 0x504d02..0x504ddc (same 218 B as 8.4 0x4f64b2), only addresses differ
+0x00443316	osMessageQueueGet	address fix: 8.4 0x449e64 (row removed) = 922 0x443316..0x443390; ndiff identical (pad only)
+0x0056057E	navigation_hide_container_B_thunk	address fix: tsv row says 0x560576 (that is show thunk); hide thunk is 0x56057e -> 0x55fdfc, same as 8.4 0x54e1d6; rest is pool
+0x0048553C	thread_ble_msgrx	address fix: 8.4 0x490524 (row removed) = 922 0x48553c..0x4855b4, ndiff identical (line 0x72)

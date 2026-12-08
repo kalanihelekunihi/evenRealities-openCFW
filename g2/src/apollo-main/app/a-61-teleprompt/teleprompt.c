@@ -262,7 +262,8 @@ uint32_t teleprompt_controller_post_589b68(uint8_t event, uint32_t arg)
     return audio_uart_master_display_refresh(TP_APP_ID, &request, sizeof request, 0u);
 }
 
-/* Heartbeat refresh: any accepted frame or page restore re-arms the watchdog. */
+/* Heartbeat refresh: any accepted frame or page restore re-arms the watchdog.
+ * 2.2.9.22 0x5a192c (same body); the check below is 2.2.9.22 0x5a1942 (line 181, covered flag at +0x38). */
 void teleprompt_activity_tick_update_589cb4(void)
 {
     if (audio_uart_device_role_get() == 1u)
@@ -281,7 +282,7 @@ void teleprompt_heartbeat_check_589cca(void)
     diff = osKernelGetTickCount() - g2_teleprompt_heartbeat_tick_20074a64;
     if (diff <= TP_HEARTBEAT_TIMEOUT_MS)
         return;
-    TP_LOG(1u, fn_heartbeat, G2_FW_SINCE(2, 2, 7, 14, 0xb3u, 0xb2u), 0x04800000u, msg_heartbeat_timeout, diff,
+    TP_LOG(1u, fn_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 0xb5u, G2_FW_SINCE(2, 2, 7, 14, 0xb3u, 0xb2u)), 0x04800000u, msg_heartbeat_timeout, diff,
            TP_HEARTBEAT_TIMEOUT_MS);
     teleprompt_activity_tick_update_589cb4();
     record = heartbeat_exit_record;

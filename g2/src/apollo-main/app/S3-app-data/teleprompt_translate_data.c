@@ -54,9 +54,16 @@ const g2_tp_timer_ops_t g2_teleprompt_timer_ops_77c52c[3] = {
     {teleprompt_timer_auto_scroll_start_588e42, teleprompt_timer_auto_scroll_stop_588ecc},
 };
 /* ROM 0x783ec4: 00 02 01 01 | 01 02 01 01 | 02 02 02 01 | 04 03 01 02 |
- * 04 03 02 02. */
-const g2_tp_timer_rule_t g2_teleprompt_timer_rules_783ec4[5] = {
-    {0u, 2u, 1u, 1u}, {1u, 2u, 1u, 1u}, {2u, 2u, 2u, 1u}, {4u, 3u, 1u, 2u}, {4u, 3u, 2u, 2u},
+ * 04 03 02 02.
+ * 2.2.9.22 ROM 0x79b480 (7 rules; teleprompt_timer_mgr_on_state_change 0x5a2694 loops to 7): the
+ * same five plus {2, 1, 1, stop} {2, 1, 2, stop} after the third, so leaving state 2 for 1 stops
+ * the countdown and the auto-scroll timer. */
+const g2_tp_timer_rule_t g2_teleprompt_timer_rules_783ec4[G2_FW_SINCE(2, 2, 9, 22, 7, 5)] = {
+    {0u, 2u, 1u, 1u}, {1u, 2u, 1u, 1u}, {2u, 2u, 2u, 1u},
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    {2u, 1u, 1u, 2u}, {2u, 1u, 2u, 2u},
+#endif
+    {4u, 3u, 1u, 2u}, {4u, 3u, 2u, 2u},
 };
 uint32_t g2_teleprompt_countdown_deadline_20074a74;   /* RAM 0x20074a74 */
 uint32_t g2_teleprompt_auto_scroll_deadline_20074a78; /* RAM 0x20074a78 */

@@ -382,7 +382,7 @@ uint8_t ble_comm_mic_fail_class(uint8_t reason) {
 }
 
 /* 2.2.7.14 0x4bb252 _micFailSlot: the slot tracking db_hdl; with alloc, a free slot (or the one with
- * the lowest count, evicted) is claimed for it. */
+ * the lowest count, evicted) is claimed for it. 2.2.9.22 0x4c7926: evict line 160 (was 159). */
 ble_comm_mic_fail_t *ble_comm_mic_fail_slot(uint32_t db_hdl,uint8_t alloc) {
  ble_comm_mic_fail_t *free_slot=0,*min_slot=&ble_comm_mic_fail_slots[0];
  for(uint8_t i=0u;i<4u;i++) {
@@ -394,7 +394,7 @@ ble_comm_mic_fail_t *ble_comm_mic_fail_slot(uint32_t db_hdl,uint8_t alloc) {
  if(free_slot==0) {
   free_slot=min_slot;
   if(audio_log_flags()&2u)
-   audio_log_extended(2u,module,path,mic_function,0x9fu,"MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
+   audio_log_extended(2u,module,path,mic_function,G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x9fu),"MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
     free_slot->db_hdl,free_slot->count);
   if((audio_log_flags()&1u)||(audio_log_flags()&4u))
    (void)compressed_log_output(0x08800000u,"[ble.comm]MIC fail track full - evicting slot (dbHdl %p, cnt %d)",

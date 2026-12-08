@@ -183,26 +183,27 @@ static void replay_queued_event(const char *fn, uint32_t line_pop, uint32_t line
     navigation_hide_container_B_thunk_548542();
 }
 
+/* 2.2.9.22 0x560050..0x5602d2 (functions.tsv row 0x5600fa is mid-function): same body, lines +84. */
 void navigation_container_B_fade_in_complete_cb_548014(void *anim)
 {
     void *b = g2_navigation_container_b_200747c4;
 
     (void)anim;
-    NAV_LOG(4, s_b_in_fn, 0x59e, 0x10000000u, s_b_in, s_b_in_s);
+    NAV_LOG(4, s_b_in_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5f2u, 0x59e), 0x10000000u, s_b_in, s_b_in_s);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4, nav_tag, nav_file, s_b_in_fn, 0x59f, s_b_final_visible, visible(b));
+        audio_log_extended(4, nav_tag, nav_file, s_b_in_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5f3u, 0x59f), s_b_final_visible, visible(b));
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, s_b_final_visible_s, s_b_final_visible_s,
                                   visible(g2_navigation_container_b_200747c4));
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4, nav_tag, nav_file, s_b_in_fn, 0x5a0, s_b_final_opa,
+        audio_log_extended(4, nav_tag, nav_file, s_b_in_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5f4u, 0x5a0), s_b_final_opa,
                            (uint32_t)lv_obj_get_style_opa_545588(g2_navigation_container_b_200747c4,
                                                                  LV_PART_MAIN));
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x10400000u, s_b_final_opa_s, s_b_final_opa_s,
                                   (uint32_t)lv_obj_get_style_opa_545588(g2_navigation_container_b_200747c4,
                                                                         LV_PART_MAIN));
-    replay_queued_event(s_b_in_fn, 0x5a4, 0x5aa, 0x5ad, 0x5b1);
+    replay_queued_event(s_b_in_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5f8u, 0x5a4), G2_FW_SINCE(2, 2, 9, 22, 0x5feu, 0x5aa), G2_FW_SINCE(2, 2, 9, 22, 0x601u, 0x5ad), G2_FW_SINCE(2, 2, 9, 22, 0x605u, 0x5b1));
 }
 
 void navigation_container_A_fade_in_complete_cb_5482c4(void *anim)

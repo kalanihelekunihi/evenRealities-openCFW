@@ -23,7 +23,7 @@
 #define TP_TIMER_COUNTDOWN    1u
 #define TP_TIMER_AUTO_SCROLL  2u
 #define TP_TIMER_TYPES        3u
-#define TP_TIMER_RULES        5u
+#define TP_TIMER_RULES        G2_FW_SINCE(2, 2, 9, 22, 7u, 5u) /* 2.2.9.22 ROM 0x79b480: 7 */
 #define TP_STATE_ANY          4u
 #define TP_UI_STATE_MAIN      2u
 #define TP_MODE_AUTO          2u
@@ -323,7 +323,8 @@ void teleprompt_timer_mgr_process_auto_reflash_58922c(void)
     }
 }
 
-/* Called by the UI FSM on every state change (from -> to). */
+/* Called by the UI FSM on every state change (from -> to).
+ * 2.2.9.22 0x5a2694: same loop over the 7-rule table (ROM 0x79b480). */
 void teleprompt_timer_mgr_on_state_change_58930a(uint8_t from, uint8_t to)
 {
     uint8_t matched = 0u;

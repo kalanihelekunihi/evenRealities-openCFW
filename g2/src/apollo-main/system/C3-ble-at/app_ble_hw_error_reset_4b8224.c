@@ -37,7 +37,7 @@ static const char alloc_msg[] = "APP_BleHwErrorReset: Failed to allocate message
 static const char alloc_short[] =
     "[ble.comm]APP_BleHwErrorReset: Failed to allocate message"; /* ROM 0x711ec0 */
 
-/* Stock 0x004B8224 (APP_BleHwErrorReset; 2.2.7.14 0x4bc40c, log lines only) */
+/* Stock 0x004B8224 (APP_BleHwErrorReset; 2.2.7.14 0x4bc40c, log lines only; 2.2.9.22 0x4c9658, lines 0x663/0x667) */
 void app_ble_hw_error_reset_4b8224(void)
 {
     wsf_msg_hdr_t *msg = (wsf_msg_hdr_t *)WsfMsgAlloc(12u);

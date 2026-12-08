@@ -22,7 +22,9 @@ static const char fail_msg[]="SmpDbPairingFailed: connId: %d";
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22: the level-1 trace arm also emits a rate-limited compact record (message as both
- * strings, header 0x04000000 | nargs << 22). */
+ * strings, header 0x04000000 | nargs << 22). That is the only change in
+ * 2.2.9.22 SmpScGetCancelMsgWithReattempt 0x584f58..0x5850f4 and SmpDbPairingFailed 0x55a554..0x55a692
+ * (ndiff vs 8.4: the L1 compact arm and register allocation; lines 0x248 / 0x14d unchanged). */
 extern uint8_t compress_log_rate_allow_43d760(void);
 extern uint32_t compress_log_output(uint32_t,const char *,const char *,...);
 #define SMP_COMPACT_OK(level) ((level)==1u && ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u) && \
