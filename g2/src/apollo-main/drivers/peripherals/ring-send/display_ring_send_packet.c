@@ -1,6 +1,7 @@
 /* Native RING_CmdPackageParse dispatcher 0x472988. Deeper command effects
  * remain genuine typed child imports until their own bodies are reduced. */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 extern int32_t audio_uart_ring_touch_report_47269e(const uint8_t *,uint16_t); /* 0x47269e */
 extern int32_t audio_uart_ring_touch_ack_47263c(const uint8_t *); /* 0x47263c */
 extern int32_t audio_uart_ring_device_report_4727aa(const uint8_t *,uint16_t); /* 0x4727aa */
@@ -32,6 +33,10 @@ static const char heartbeat[]="RING_GlassesHeartbeat recv ok";
 static const char heartbeat_short[]="[ring.proto]RING_GlassesHeartbeat recv ok";
 static const char bad_mac[]="RING_INVALID_GLASSES_MAC: ring rejected this glasses, cleanup ring unpair and disconnect, ringMac=%02X:%02X:%02X:%02X:%02X:%02X";
 static const char bad_mac_short[]="[ring.proto]RING_INVALID_GLASSES_MAC: ring rejected this glasses, cleanup ring unpair and disconnect, ringMac=%02X:%02X:%02X:%02X:%02X:%02X";
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char glasses_status_ack[]="RING GLASSES_STATUS ack"; /* 2.2.9.22 ROM 0x7a4180 */
+static const char glasses_status_ack_short[]="[ring.proto]RING GLASSES_STATUS ack"; /* 2.2.9.22 ROM 0x780600 */
+#endif
 static void log_message(uint8_t severity,uint32_t line,uint32_t mask,const char *plain,const char *compact) {
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(severity,module,path,function,line,plain);
@@ -42,6 +47,7 @@ static void reschedule(void (*callback)(void),uint32_t delay) {
     (void)audio_event_loop_remove_delayed(callback);
     audio_event_loop_push_delayed(callback,0u,delay);
 }
+/* 2.2.9.22 0x4785a2: new 0x89 GLASSES_STATUS ack (log only); other lines move (+5 / +20). */
 void audio_uart_ring_send_packet_472988(const uint8_t *packet,uint32_t length) {
     switch(packet[2]) {
     case 0x61u:
@@ -54,8 +60,13 @@ void audio_uart_ring_send_packet_472988(const uint8_t *packet,uint32_t length) {
         else audio_uart_ring_publish_link_ready_4a271e();
         (void)audio_uart_ring_touch_ack_47263c(packet);
         break;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case 0x89u:
+        log_message(3u,646u,0x0c000000u,glasses_status_ack,glasses_status_ack_short);
+        break;
+#endif
     case 0x8au:
-        log_message(3u,0x272u,0x0c000000u,touch_time,touch_time_short);
+        log_message(3u,G2_FW_SINCE(2, 2, 9, 22, 631u, 0x272u),0x0c000000u,touch_time,touch_time_short);
         break;
     case 0x8bu:
         (void)audio_uart_ring_device_report_4727aa(packet,(uint16_t)length);
@@ -66,13 +77,13 @@ void audio_uart_ring_send_packet_472988(const uint8_t *packet,uint32_t length) {
     case 0x94u:
         if(packet[4]==0x20u || packet[4]==0x40u) {
             if(packet[4]==0x20u)
-                log_message(1u,0x282u,0x04000000u,alp_error,alp_error_short);
+                log_message(1u,G2_FW_SINCE(2, 2, 9, 22, 662u, 0x282u),0x04000000u,alp_error,alp_error_short);
             else
-                log_message(1u,0x286u,0x04000000u,ati_error,ati_error_short);
+                log_message(1u,G2_FW_SINCE(2, 2, 9, 22, 666u, 0x286u),0x04000000u,ati_error,ati_error_short);
             reschedule(audio_uart_ring_disable_touch_4c4fe4,100u);
             reschedule(audio_ble_master_followup_delayed,500u);
         } else {
-            log_message(4u,0x28fu,0x10000000u,heartbeat,heartbeat_short);
+            log_message(4u,G2_FW_SINCE(2, 2, 9, 22, 675u, 0x28fu),0x10000000u,heartbeat,heartbeat_short);
         }
         break;
     case 0x96u: {
@@ -80,7 +91,7 @@ void audio_uart_ring_send_packet_472988(const uint8_t *packet,uint32_t length) {
         audio_uart_buffer_zero(address,6u,0u);
         audio_uart_ring_target_addr_copy_4a2190(address,0u);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,0x2aau,bad_mac,
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 702u, 0x2aau),bad_mac,
                                address[5],address[4],address[3],address[2],address[1],address[0]);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x09800000u,bad_mac_short,bad_mac_short,

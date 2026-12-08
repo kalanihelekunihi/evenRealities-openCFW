@@ -3466,6 +3466,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed only: AttsCsfSetClientChangeAwareState (its new compact record at 0x543336 is in an unreachable branch; the live one was already ported), AttsCsfWriteFeatures (already ported).
 - Bar im: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to il.
 
+## Bar in (Dec 7 2026, 21:42 CST): RING_CmdPackageParse 0x4785a2
+- display_ring_send_packet.c: 922 case 0x89 GLASSES_STATUS ack log line 646, line moves 631/662/666/675/702 (G2_FW_SINCE). Untestable in sim (needs ring traffic).
+- Reviewed (already ported): _thread_notify_event_handler 0x4daade, attsCcbByConnId 0x54ac28, smpDbGetRecord 0x559bb0, attcCcbByConnId 0x547db8.
+- Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs im.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

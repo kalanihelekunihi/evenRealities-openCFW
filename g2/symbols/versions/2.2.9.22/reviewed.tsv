@@ -189,3 +189,8 @@ new_address	name	verdict
 0x004B7D72	HUB_IMUCalibParaInit	ported 2026-12-07 bar im: full read 0x4b7d72..0x4b80bc; calibMatrix line replaced by nvdb ret (306) + acc/gyr/matrix rows (307..311); sensor_hub_calib.c
 0x0054329C	AttsCsfSetClientChangeAwareState	ported: ndiff vs 8.4 0x5325FC = compact L1 records only; the one at 0x543336 sits in the unreachable connId==0 branch (line 286, connId 0 is taken by the loop first), the live one (line 291) is already G2_TRACE_COMPACT_L1 in display_ble_csf_state.c
 0x0054379C	AttsCsfWriteFeatures	ported: ndiff vs 8.4 0x532A74 = level-1 compact records, already emitted by G2_ATT_TRACE in atts_csf_variants.c
+0x004DAADE	_thread_notify_event_handler	ported: ndiff vs 8.4 0x4C971A = lines +4/+5, idle period 1000 -> 800 and APP_MasterRingTouchArm 0x4add94 after the status send, all already in display_ring_notify_event.c
+0x004785A2	RING_CmdPackageParse	ported bar in: new case 0x89 GLASSES_STATUS ack log (line 646) and lines 631/662/666/675/702, display_ring_send_packet.c
+0x0054AC28	attsCcbByConnId	ported: ndiff vs 8.4 0x53A52C = compact L1 records after the line 604/612 WARN traces, already G2_TRACE_COMPACT_L1 in display_ble_att_assert_paths.c
+0x00559BB0	smpDbGetRecord	ported: ndiff vs 8.4 0x547C4C = compact records (0x04800000/0x04400000/0x04000000), already in audio_ble_smp_db_diagnostic (display_ble_smp_db_records.c)
+0x00547DB8	attcCcbByConnId	ported: ndiff vs 8.4 0x536E38 = compact L1 records, already G2_TRACE_COMPACT_L1 in display_ble_attc_ccb_by_conn.c
