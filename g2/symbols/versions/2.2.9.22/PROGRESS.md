@@ -3471,6 +3471,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed (already ported): _thread_notify_event_handler 0x4daade, attsCcbByConnId 0x54ac28, smpDbGetRecord 0x559bb0, attcCcbByConnId 0x547db8.
 - Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs im.
 
+## Bar io (Dec 7 2026, 21:52 CST): AppDb clear/resolve, evenhub loading page
+- display_ble_pair_remove.c AppDbClearRecordByMacAddr 0x48341c (922 body): delete via address copy, other-addrType refusal (WARN 2660, ret 0), no match = idempotent success (2670, ret 1), lines 2605/2614/2638/2640. 922 AppDbFindByAddr also needs valid byte +0x30 (gated; the same check is in 8.4 0x47c6b4, candidate old-version correction, NOT applied).
+- app_db_resolve_and_connect.c 0x482750: lines +381.
+- evenhub_loading_page.c 0x4a05d6: lines +2, foreground 0x111 not dimmed.
+- Reviewed (already ported): conversate_ui_fsm_handler, attsCsfSetHashUpdateStatus, attcMsgCback, conversate_ui_action_display_main_page, conversate_action_prep_note_list_update, added span 0x5c71b0 (conversate menu, all callers wired).
+- Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs in. Untestable in sim: bond clear paths, evenhub dimming.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

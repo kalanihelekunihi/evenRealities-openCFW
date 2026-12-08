@@ -25,7 +25,11 @@ uint8_t *audio_ble_pair_record_by_mac(uint8_t type,const uint8_t *address) {
     uint8_t host_type=DmHostAddrType(type);
     for(uint32_t i=0;i<10u;i++) {
         uint8_t *row=audio_ble_privacy_rows+i*200u;
-        if(row[0x2fu]&&row[6u]==host_type&&audio_ble_privacy_compare_address(row,address)) {
+        if(row[0x2fu]&&
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+           row[0x30u]&& /* 922 AppDbFindByAddr 0x482c04 also requires the valid byte */
+#endif
+           row[6u]==host_type&&audio_ble_privacy_compare_address(row,address)) {
             uint32_t timestamp=++audio_ble_pair_timestamp_counter_20074344;
             for(uint32_t j=0;j<4u;j++)row[0xc4u+j]=(uint8_t)(timestamp>>(8u*j));
             return row;
@@ -39,6 +43,52 @@ __attribute__((noinline)) void audio_ble_pair_record_clear_full(uint8_t *record)
     (void)audio_ble_pair_record_validate(record);
 }
 /* Stock 0x47B59C (FUN_0047b59c, AppDbClearRecordByMacAddr) */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x48341c: delete from a stack copy of the address (record is wiped first), a
+ * same-address/other-type row is refused with a WARN, and no match is idempotent success. */
+static const char diff_type_msg[]="AppDbClearRecordByMacAddr: record exists with different addrType (req=%u rec=%u), NOT clearing - fix caller addr source";
+static const char diff_type_compact[]="[ble.smpdb]AppDbClearRecordByMacAddr: record exists with different addrType (req=%u rec=%u), NOT clearing - fix caller addr source";
+uint8_t audio_ble_remove_pair(uint8_t type,const uint8_t *address) {
+    if(!address) {
+        LOG(1u,2605u,"AppDbClearRecordByMacAddr: Invalid MAC address pointer",
+            "[ble.smpdb]AppDbClearRecordByMacAddr: Invalid MAC address pointer");
+        return 0u;
+    }
+    uint8_t *record=audio_ble_pair_record_by_mac(type,address);
+    if(record) {
+        LOG(4u,2614u,"AppDbClearRecordByMacAddr: Found matching record, clearing completely",
+            "[ble.smpdb]AppDbClearRecordByMacAddr: Found matching record, clearing completely");
+        uint8_t host_type=record[6u];
+        uint8_t copy[6u];
+        __builtin_memcpy(copy,record,6u);
+        uint8_t cleared=app_db_delete_record(record);
+        if(cleared!=0u) {
+            ble_diag_bond_cleared(1u);
+            DmPrivRemDevFromResList(host_type,copy,0u);
+            LOG(4u,2638u,"AppDbClearRecordByMacAddr: Record completely cleared successfully",
+                "[ble.smpdb]AppDbClearRecordByMacAddr: Record completely cleared successfully");
+        } else {
+            LOG(1u,2640u,"AppDbClearRecordByMacAddr: clear FAILED - NVM invalidation not confirmed, RAM state rolled back (record intact, retry possible next time)",
+                "[ble.smpdb]AppDbClearRecordByMacAddr: clear FAILED - NVM invalidation not confirmed, RAM state rolled back (record intact, retry possible next time)");
+        }
+        return cleared;
+    }
+    for(uint32_t i=0;i<10u;i++) {
+        uint8_t *row=audio_ble_privacy_rows+i*200u;
+        if(row[0x2fu]&&row[0x30u]&&audio_ble_privacy_compare_address(row,address)) {
+            if(audio_log_flags()&2u)audio_log_extended(1u,module,path,function,2660u,diff_type_msg,
+                                                       (uint32_t)type,(uint32_t)row[6u]);
+            if((audio_log_flags()&1u)||(audio_log_flags()&4u))
+                (void)compressed_log_output(0x04800000u,diff_type_compact,diff_type_compact,
+                                            (uint32_t)type,(uint32_t)row[6u]);
+            return 0u;
+        }
+    }
+    LOG(4u,2670u,"AppDbClearRecordByMacAddr: no matching record (idempotent success)",
+        "[ble.smpdb]AppDbClearRecordByMacAddr: no matching record (idempotent success)");
+    return 1u;
+}
+#else
 uint8_t audio_ble_remove_pair(uint8_t type,const uint8_t *address) {
     if(!address) {
         LOG(1u,G2_FW_SINCE(2, 2, 7, 14, 2244u, 0x74cu),"AppDbClearRecordByMacAddr: Invalid MAC address pointer",
@@ -76,3 +126,4 @@ uint8_t audio_ble_remove_pair(uint8_t type,const uint8_t *address) {
     return 1u;
 #endif
 }
+#endif

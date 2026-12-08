@@ -175,7 +175,8 @@ uint32_t evenhub_loading_widget_id_492ce6(void)
     return g2_evenhub_loading_startup_widget_id;
 }
 
-/* Page event handler; every event is consumed (returns 1). */
+/* Page event handler; every event is consumed (returns 1).
+ * 2.2.9.22 0x4a05d6: lines +2 and foreground 0x111 is not dimmed. */
 uint32_t evenhub_loading_page_event_handler_492cee(uint32_t unused0, uint32_t unused1, uint32_t event,
                                                    const uint32_t *data)
 {
@@ -187,10 +188,14 @@ uint32_t evenhub_loading_page_event_handler_492cee(uint32_t unused0, uint32_t un
         uint32_t foreground_id = FOREGROUND_NONE;
         if (data != NULL)
             foreground_id = *data;
-        EL_LOG(3u, page_fn, 0x58u, 0x0c400000u, foreground, foreground_s, foreground_id);
+        EL_LOG(3u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5au, 0x58u), 0x0c400000u, foreground, foreground_s, foreground_id);
         if (g2_evenhub_loading_root_obj != NULL && foreground_id != FOREGROUND_NONE &&
-            foreground_id != FOREGROUND_SELF) {
-            EL_LOG(4u, page_fn, 0x5au, 0x10000000u, dim, dim_s);
+            foreground_id != FOREGROUND_SELF
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+            && foreground_id != 0x111u /* 922 0x4a0644: foreground 0x111 also keeps full opacity */
+#endif
+            ) {
+            EL_LOG(4u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5cu, 0x5au), 0x10000000u, dim, dim_s);
             audio_uart_display_audio_reset_441488(g2_evenhub_loading_root_obj, 0x7fu, 0u);
             g2_evenhub_loading_dimmed = 1u;
         }
@@ -199,7 +204,7 @@ uint32_t evenhub_loading_page_event_handler_492cee(uint32_t unused0, uint32_t un
     case PAGE_EVENT_BACKGROUND_EXIT:
         g2_evenhub_loading_foreground = 0u;
         if (g2_evenhub_loading_root_obj != NULL && g2_evenhub_loading_dimmed == 1u) {
-            EL_LOG(4u, page_fn, 0x63u, 0x10000000u, undim, undim_s);
+            EL_LOG(4u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x65u, 0x63u), 0x10000000u, undim, undim_s);
             audio_uart_display_audio_reset_441488(g2_evenhub_loading_root_obj, 0xffu, 0u);
             g2_evenhub_loading_dimmed = 0u;
         }
@@ -211,17 +216,17 @@ uint32_t evenhub_loading_page_event_handler_492cee(uint32_t unused0, uint32_t un
     case PAGE_EVENT_INPUT_45:
         return 1u;
     case PAGE_EVENT_DOUBLE_CLICK:
-        EL_LOG(3u, page_fn, 0x74u, 0x0c000000u, double_click, double_click_s);
+        EL_LOG(3u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x76u, 0x74u), 0x0c000000u, double_click, double_click_s);
         if (audio_uart_device_role_get() == DEVICE_ROLE_MASTER) {
-            EL_LOG(3u, page_fn, 0x76u, 0x0c000000u, close_inject, close_inject_s);
+            EL_LOG(3u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x78u, 0x76u), 0x0c000000u, close_inject, close_inject_s);
             system_close_page_factory_0046ae9c(1u, EVENHUB_LOADING_APP_ID);
         }
         return 1u;
     case PAGE_EVENT_SYSTEM_EXIT_NOTIFY:
-        EL_LOG(4u, page_fn, 0x7bu, 0x10000000u, exit_notify, exit_notify_s);
+        EL_LOG(4u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7du, 0x7bu), 0x10000000u, exit_notify, exit_notify_s);
         if ((uint8_t)audio_uart_service_mode() == 1u) {
             int32_t ret = audio_system_alert_close_464c36(EVENHUB_LOADING_APP_ID, 0u, 0u, 0u);
-            EL_LOG(4u, page_fn, 0x7fu, 0x10400000u, exit_sent, exit_sent_s, ret);
+            EL_LOG(4u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x81u, 0x7fu), 0x10400000u, exit_sent, exit_sent_s, ret);
         }
         return 1u;
     default:
