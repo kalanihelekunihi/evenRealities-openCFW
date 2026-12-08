@@ -3574,7 +3574,20 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Span 0x4cbd56 (ble_diag hci_cmd_timeout / hci_recover / spi_err / reset_begin): already ported. Rechecked per instruction (session kinds, counter offsets +0/+4/+6, emit args, rate limiter, masks 0x04c00000/0x05000000/0x05400000) and cited as "2.2.9.22" (comment only).
 - Spans with reviewed rows only: 0x5a3518 teleprompt_line_view_set_total and 0x5a35ac rebalance (unchanged vs 7.14); 0x4a03a0, the tail of SVC_KvdbWriteMenuConfigureValue (922 body runs to 0x4a04ce); 0x4cce5e ble_diag_stall_count and 0x4cce9c ble_diag_stall_begin (unchanged); 0x5a0058, inside navigation_data_handler (lines 1095/1097/1120 already gated).
 - Bar iz: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iy.
-- Untestable in the sim: the DEV_BatInfoLogPoll triggers (the sim charger telemetry is static).
+- Untestable in the sim: the DEV_BatInfoLogPoll triggers (the sim boot does not exercise changing charger telemetry).
+
+### 2026-12-07 23:31 CST: bar ja (comment-only cites; spans 0x43c7cc, 0x4da05c, 0x5a3bf0, 0x444e40, 0x549ab0)
+
+- These were already ported and are now rechecked per instruction against the stock disassembly and cited "2.2.9.22" in comments:
+  - compress_log_mutex_init 0x43c7cc: the two static recursive mutexes, the binary semaphore and the flush timer.
+  - svc_compress_log_mark_rotate_after_ota 0x43c872: lines 140/147/161, 3 attempts, osDelay(50), lock timeout 500.
+  - ring rx sampling 0x4da05c/0x4da06e: lines 254/259/264, the 60 s window and the 0x89 0x01 Ring Touch ack.
+  - common_exit_prompt_show 0x5a3bf0: lines 100/104.
+- Reviewed rows only:
+  - 0x444e40: the inputEventDataHandler tail; 922 0x44495e runs to 0x444fee.
+  - 0x549ab0: the unchanged register setter, plus AppDiscSetHdlList 0x549adc.
+  - 0x4cc4a0, ble_diag_link_close: matches the C (922 call to connect_fail_state without detail). Its cite follows in the next bar.
+- Bar ja: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same as iz (comments only); old sims 3/3; oldlink bins identical to iz.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 

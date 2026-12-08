@@ -170,7 +170,7 @@ void audio_ble_ring_receive_data_4c48ac(const uint8_t *message)
     if (handle != state->service_handles[1])
         return;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    /* 922 0x4da06e: rx sampling (first packet after connect, then one summary per 60 s) instead of a
+    /* 2.2.9.22 0x4da06e: rx sampling (first packet after connect, then one summary per 60 s) instead of a
      * per-packet level 3 log; a 0x89 0x01 notification from the active ring acks the Ring Touch status. */
     uint32_t now = osKernelGetTickCount();
     if (ring_rx_seen == 0u) {
@@ -217,7 +217,7 @@ void audio_ble_ring_receive_data_4c48ac(const uint8_t *message)
     audio_uart_registry_child_4c548c(data, length);
 }
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-/* 0x4da05c: new connection, restart the rx sampling. */
+/* 2.2.9.22 0x4da05c: new connection, restart the rx sampling. */
 static void ring_rx_stats_reset(void)
 {
     ring_rx_seen = 0u;

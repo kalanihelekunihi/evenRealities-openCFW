@@ -498,7 +498,7 @@ static void clog_trap(void)
     }
 }
 
-/* 0x43C7CC: log mutex, consumer mutex, synced semaphore and flush timer, created together. */
+/* 2.2.9.22 0x43c7cc: log mutex, consumer mutex, synced semaphore and flush timer, created together. */
 void compress_log_mutex_init(void)
 {
     if (audio_log_lock_state != NULL)
@@ -697,7 +697,7 @@ uint8_t svc_compress_log_force_sync_to_files(void)
     return ok != 0u ? 0u : 2u;
 }
 
-/* 0x43C872: OTA finished, rotate the compress log on next boot. Up to 3 attempts 50 ms apart;
+/* 2.2.9.22 0x43c872: OTA finished, rotate the compress log on next boot. Up to 3 attempts 50 ms apart;
  * 0 ok, -1 failed. */
 extern int32_t compress_log_manager_mark_rotate_4439ae(void);
 extern int32_t osDelay(uint32_t ticks);                      /* 0x442b2a */

@@ -67,6 +67,7 @@ int32_t common_exit_fade_out_5a3b30(void *parent, uint32_t app_id)
 
 /* Stock logs arg1 with %s and arg2 as app_id ("text=%s, app_id=%u"); arg0 is the
  * parent LVGL object handed to lv_style unlink and the fade-out. */
+/* 2.2.9.22 0x5a3bf0 common_exit_prompt_show: as 8.4 0x590a86 except log lines 100/104. */
 uint32_t audio_conversate_ui_message_send_58bfb2(void *parent,
                                                    const char *text,
                                                    uint32_t app_id,
