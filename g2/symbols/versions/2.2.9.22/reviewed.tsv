@@ -374,3 +374,17 @@ new_address	name	verdict
 0x004CA2F4	dmConnCcbDealloc	already ported: only 922 change is the level-1 compact arm of each WSF trace, emitted by wsf_trace_g2.h in the generated packetcraft-cordio-dm-conn unit (stock limiter calls = ours); cordstrip.py vs 8.4 0x004B83D4 shows only register moves and pool
 0x004C6DD6	attCcbByConnId	already ported: only 922 change is the level-1 compact arm of each WSF trace, emitted by wsf_trace_g2.h in the generated packetcraft-cordio-att-main unit (stock limiter calls = ours); cordstrip.py vs 8.4 0x004B73D2 shows only register moves and pool
 0x004C6804	hciDrvWrite	already ported: 922 passes (1, 0) to error_check 0x4c63f2 at both ring-full 0x4c681c and oversize 0x4c683a calls; HCI_ERR_CHECK in display_ble_hci_driver_write.c
+0x004C7BA0	ble_att_agg record_add	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block (bar dd, checked vs dlit 922 d1/attagg.dis); piece not credited only because the cites sit on lines without 2.2.9.22
+0x004C7C5E	ble_att_agg find	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block 0x4c7b74..0x4c8482 (bar dd)
+0x004C7CE2	ble_att_agg pack	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block 0x4c7b74..0x4c8482 (bar dd)
+0x004C7CF8	ble_att_agg sat8	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block 0x4c7b74..0x4c8482 (bar dd)
+0x004C7D0A	ble_att_agg pending	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block 0x4c7b74..0x4c8482 (bar dd)
+0x004C7D54	ble_att_agg arm	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block; 30 s timer 0x20075f04
+0x004C7D7A	ble_att_agg_tick _attAggBucketTick	already ported: display_ble_comm_proc_msg.c ble_att_agg_tick, lines 707/723 and compact 0x0a000000/0x0e000000 match stock
+0x004C831E	ble_att_agg_track	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block (bar dd)
+0x004C8404	ble_att_agg_record	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block (bar dd)
+0x004C842E	ble_att_agg_close	already ported: display_ble_comm_proc_msg.c 922 ATT aggregation block (bar dd)
+0x004C7B30	bleDelayedStartCback (real 922 address)	already ported: functions.tsv row 0x4cbc7e is a mismatch; real body 0x4c7b30 differs from 8.4 0x4bb476 only by event 0xbc->0xc3 (BLE_APP_DELAYED_START_EVT in app_ble_startup.c)
+0x004C952C	appBleStart (real 922 address)	unchanged: functions.tsv row 0x4ccb48 is a mismatch; ndiff vs 8.4 0x4bc2fc shows pool only; app_ble_startup.c
+0x004C9566	app_ble byte getter	unchanged: ldrb of 0x20075718, same as 8.4 0x4bc33e
+0x004CD1B0	ble_diag_flush	already ported: ndiff vs 8.4 0x4bac90 shows the gatt record growing 24->28 B (seq +24, stall +20, no ROM template for 0x10a0a) plus register/stack noise; ble_diag_stats.c 922 gr block

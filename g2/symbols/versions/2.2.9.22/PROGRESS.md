@@ -3746,6 +3746,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Tracker: changed-done 388 -> 424, todo 75, noC 49.
 - Still open (hand-written C, no compact arm yet): l2c_main (l2cHciAclCback, l2cRxSignalingPkt, l2cDefaultDataCback, l2cDefaultDataCidCback with real start 0x546a92), attcDataCback, attcSendMtuReq, atts_csf (4), the smp_db rows (4) and l2cSlaveReqTimeout.
 
+## 13:12 CST: uncredited pieces, ble.comm and ble_diag (reviewed rows, no source change)
+
+- The pieces list is now dumped to v22922/pieces-js.txt (largest first). In ble.comm, 0x4c7ba0..0x4c846e (the ATT aggregation block, including _attAggBucketTick 0x4c7d7a with lines 707/723 matching stock) was already ported in display_ble_comm_proc_msg.c (bar dd). Its cites sit on lines that do not name 2.2.9.22, so the tracker did not credit them.
+- The functions.tsv rows for bleDelayedStartCback (0x4cbc7e) and appBleStart (0x4ccb48) are mismatches; those rows were NOT edited. The real 922 bodies:
+  - bleDelayedStartCback 0x4c7b30: only change is event 0xbc->0xc3, already gated.
+  - appBleStart 0x4c952c: unchanged (pool only).
+  - getter 0x4c9566: unchanged.
+- ble_diag_flush 0x4cd1b0: already ported (gatt record 24->28 B, stall word).
+- 14 reviewed rows. Tracker: 192 of 240 units, 189 pieces / 28642 B uncredited.
+- Next: 0x59fba0, 0x4f35ac, 0x4f2b92, 0x55916c, 0x474180 (APP_BleAdvWatchdogCheck), ...
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
