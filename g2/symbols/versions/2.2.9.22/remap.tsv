@@ -260,7 +260,7 @@ old_address	old_size	new_address	new_size	similarity	runner_up	class	status	name
 0x005A5394	266			0	0	gone	gone?	translate_page_event_handler	
 0x005A549E	332	0x00606E3A	332	0.768	0	changed	review	Translate_common_data_handler	
 0x005A55EA	456	0x00606F86	738	0.968	0	changed	accept	Translate_ui_event_handler	
-0x005A5BF6	286	0x005E6736	306	0.914	0.871	changed	review	APP_PbTranslateTxEncodeCommResp	
+0x005A5BF6	286	0x005E6736	306	0.914	0.871	changed	accept:reviewed	APP_PbTranslateTxEncodeCommResp	
 0x005A5D14	264	0x005E6994	400	0.982	0.804	changed	accept	APP_PbTranslateTxEncodeModeSwitch	
 0x005A63B4	24			0	0	gone	gone?	am_hal_spotmgr_pcm0_7_init	
 0x005B6984	218			0	0	gone	gone?	conversate_page_event_handler	
