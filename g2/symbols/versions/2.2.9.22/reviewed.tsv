@@ -304,3 +304,14 @@ data: literal pool after uled functions	0x005BA70E	atBrightnessReadHandler
 address fix: 922 0x5ba70e (row 0x5ba6fc is the new atAlsScaleReadHandler, already ported in eat_core_sensor.c); unchanged	0x00546A92	l2cDefaultDataCidCback
 real start 0x546a92 (row 0x546abc is mid-function); already ported: L1 compact arm (l2c_default_callbacks.c)	0x005CBB8C	conversate bounded copy 0x5cbb8c
 already ported (conversate_action_app_open_5b4a90.c / prep_note_list)		
+0x004D3E28	profileAnccConnCloseAdapter	ported (display_ble_ancc_state_children.c): 922 also cancels the delayed _anccGetNextNotificationHandler and zeroes the action list (state+0x1c, 0x300) and the ANCS cache (0x2fc)
+0x004CFDBC	AppCheckBonded	already ported (display_ble_discovery_conn_state.c): only the L1 compact arm is new (G2_TRACE_COMPACT_L1)
+0x004CFF04	AppCheckBonded tail	tail of 0x4cfdbc..0x4cff28, covered by the row above
+0x00517C04	appMasterScanStop	already ported (display_ble_master_scan_stop.c): only the L1 compact arm "Scan results" is new
+0x00518480	appMaster scan count getter	getter used by appMasterScanStop (C audio_ble_master_scan_count_503d14); unchanged
+0x00442E50	osEventFlagsGet	CMSIS-RTOS2 stock function, newly linked in 922 (used by elog async)
+0x004B9EBA	onboarding_tile_scroll_done_4b9eba	already ported (ui_onboarding_main_menu.c)
+0x004B9EE4	onboarding_edge_bounce_done_4b9ee4	already ported (ui_onboarding_main_menu.c)
+0x004B9F10	onboarding_fade_in_done_4b9f10	already ported (ui_onboarding_main_menu.c)
+0x004BA010	onboarding_menu_in_done_4ba010	already ported (ui_onboarding_main_menu.c)
+0x0055F880	navigation list page pool	data: literal pool after navigation_ui_create_none_location_list_page
