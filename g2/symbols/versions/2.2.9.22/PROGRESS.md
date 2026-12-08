@@ -3567,6 +3567,15 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Bar iy: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to ix.
 - Tracker track-iy: changed-todo 101, changed-noC 78, uncovered added spans 101 / 15456 B (was 106 / 18778 at 22:55). Next spans: 0x4cbd56 (ble_diag recovery logs; the C cites "922 0x4cbda8.." without "2.2.9.22", review pending), 0x5a3518 (teleprompt_line_view_rebalance), 0x4dc34c, 0x4a03a0, 0x43c7cc.
 
+### 2026-12-07 23:25 CST: bar iz (DEV_BatInfoLogPoll; spans 0x4cbd56, 0x5a3518, 0x4a03a0, 0x4cce5e, 0x5a0058)
+
+- New in 922: DEV_BatInfoLogPoll 0x4dc34c (span 0x4dc34c, 516 B) in app/a-22-device-manager/device_mgr.c, as device_mgr_bat_info_log_poll_4dc34c. It replaces the fixed 10-tick calculate_soc log of DEV_CheckBatInfo with an event-driven log, "calculate_soc: ..., chg=%d, disp=%d, iavg=%d" (line 572, mask 0x0dc00000). It logs on the first poll, a voltage step of 80 mV, a charge-current step of 25 mA, charging starting, every 300 polls, and every 60 polls while charging. Charging means a current of at least 25 mA (50 mA with the display awake, 0x444ff8), or an average of at least 10 mA over 300 polls with the display off, clamped to 500 mA. State is the 36-byte block at RAM 0x200758a0. Checked per instruction: every compare (signed/unsigned), the field offsets, the argument order and the read-after-update of iavg.
+- DEV_CheckBatInfo 922 0x4dc218: as 8.4 0x4cae38, except the npmx line is 440 (now G2_FW_SINCE 922) and the tail calls the poll above. The old bat_info strings are now under !922 (-Wunused-const-variable). Old builds are byte-identical.
+- Span 0x4cbd56 (ble_diag hci_cmd_timeout / hci_recover / spi_err / reset_begin): already ported. Rechecked per instruction (session kinds, counter offsets +0/+4/+6, emit args, rate limiter, masks 0x04c00000/0x05000000/0x05400000) and cited as "2.2.9.22" (comment only).
+- Spans with reviewed rows only: 0x5a3518 teleprompt_line_view_set_total and 0x5a35ac rebalance (unchanged vs 7.14); 0x4a03a0, the tail of SVC_KvdbWriteMenuConfigureValue (922 body runs to 0x4a04ce); 0x4cce5e ble_diag_stall_count and 0x4cce9c ble_diag_stall_begin (unchanged); 0x5a0058, inside navigation_data_handler (lines 1095/1097/1120 already gated).
+- Bar iz: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iy.
+- Untestable in the sim: the DEV_BatInfoLogPoll triggers (the sim charger telemetry is static).
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

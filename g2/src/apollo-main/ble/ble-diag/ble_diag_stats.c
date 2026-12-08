@@ -409,7 +409,7 @@ void ble_diag_hci_cmd_timeout(uint16_t opcode)
     ble_diag_session_report(1u, 0u);
     ring_persist_flush_request();
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    /* 922 0x4cbda8.. */
+    /* 2.2.9.22 0x4cbd56 (body 0x4cbda8..0x4cbe08): same counters/emit as old, then the rate-limited urgent begin/secondary log. */
     int32_t drop = ble_diag_recov_rl_begin();
     if (drop < 0)
         return;
@@ -426,14 +426,14 @@ void ble_diag_hci_cmd_timeout(uint16_t opcode)
 #endif
 }
 
-/* 0x4b9b82: HCI transport recovery started (HciDrvHandler / hci_drv_error_recover). */
+/* 0x4b9b82: HCI transport recovery started (HciDrvHandler / hci_drv_error_recover). 2.2.9.22 0x4cbe0a: unchanged. */
 void ble_diag_hci_recover(uint32_t arg)
 {
     (void)ble_diag_session_begin(3u, arg);
 }
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-/* 922 0x4cbe16: HCI driver error (error_check) with the transfer direction and packet length. */
+/* 2.2.9.22 0x4cbe16..0x4cbf06: HCI driver error (error_check) with the transfer direction and packet length. */
 void ble_diag_hci_spi_err(uint32_t status, uint8_t dir, uint32_t pkt_len)
 {
     uint8_t mark = ble_diag_session_mark();
@@ -492,7 +492,7 @@ void ble_diag_reset_begin(uint8_t reason)
     ble_diag_session_report(2u, reason);
     ring_persist_flush_request();
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    /* 922 0x4cbf5e.. */
+    /* 2.2.9.22 0x4cbf08 (body 0x4cbf5e..0x4cbfbe): urgent hw_err begin/secondary log after the old body. */
     int32_t drop = ble_diag_recov_rl_begin();
     if (drop < 0)
         return;

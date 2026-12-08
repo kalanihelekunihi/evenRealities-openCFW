@@ -239,3 +239,9 @@ new_address	name	verdict
 0x004AB142	dashboard_async_update_data (tail span)	ported: tail of 922 0x4aa448; vs 8.4 only log lines +33 (760->793, 791->824, via DL()) and literal pools
 0x0046D7F4	Onboarding_common_data_handler	tsv address is mid-body; real start 0x46d634 (row above); ported in ui/a-10-onboarding/onboarding.c
 0x00520050	onboarding_news_ext_input_event_warpper	tsv address is mid-body; real start 0x51ff32 (row above); ported, line 412 gated in bar iu
+0x005A3518	teleprompt_line_view_set_total	unchanged vs 7.14 0x590454 (checked per instruction: fields, 28 px, line 143, mask 0x0c800000); C in app/a-62-teleprompt/teleprompt_line_view.c
+0x005A35AC	teleprompt_line_view_rebalance	unchanged vs 7.14 0x5904e8 (checked per instruction: margins 10/9, pool 32, lines 183/211, masks 0x04400000/0x10c00000)
+0x004A03A0	SVC_KvdbWriteMenuConfigureValue (tail span)	ported: 922 0x4a0216 runs to 0x4a04ce (tsv size 394 is short); write loop and lines 199/196 checked per instruction against service_kvdb_module_configure.c
+0x004CCE5E	ble_diag_stall_count	unchanged (checked per instruction): kinds 1/2/3 -> buf +0/+4/+6; C 6.10 0x4ba91e in ble/ble-diag/ble_diag_stats.c
+0x004CCE9C	ble_diag_stall_begin	unchanged (checked per instruction): ISR tick, slot +0/+1/+4/+8/+12/+14, mask, 0x10605 flags (again?8:0)|1; C 6.10 0x4ba968
+0x005A0058	navigation_data_handler (mid span)	ported: inside 922 0x59f744..0x5a08be; mini map fragment block, lines 1095/1097/1120 and masks 0x08000000/0x09000000/0x0cc00000 match the 922 guards

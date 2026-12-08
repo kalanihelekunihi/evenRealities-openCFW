@@ -184,8 +184,10 @@ static const char ring_bat_bad_short[] = "[device_mgr][DEV_RingBatteryReportProc
 static const char fn_bat_info[] = "DEV_CheckBatInfo"; /* ROM 0x77eca8 */
 static const char npmx_fail[] = "npmx_interrupt_handler failed: %d\n"; /* ROM 0x75354c */
 static const char npmx_fail_short[] = "[device_mgr]npmx_interrupt_handler failed: %d\n"; /* ROM 0x732fb4 */
+#if !G2_FW_AT_LEAST(2, 2, 9, 22) /* 922 logs from DEV_BatInfoLogPoll instead */
 static const char bat_info[] = "calculate_soc: %d, V: %d, I: %d, T: %d"; /* ROM 0x749074 */
 static const char bat_info_short[] = "[device_mgr]calculate_soc: %d, V: %d, I: %d, T: %d"; /* ROM 0x7288c0 */
+#endif
 static const char fn_box_ota[] = "DEV_CheckBoxOtaTimeout"; /* ROM 0x7768ec */
 static const char box_ota_timeout[] =
     "DEV_ChgCyclePoll: box OTA timeout (>3 minutes), force clear g_is_box_ota_mode"; /* ROM 0x6ecac8 */
@@ -386,6 +388,110 @@ void device_mgr_fn_004c67dc(void)
         g2_dev_shipmode_ticks++;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t audio_log_wake_allowed(void); /* 2.2.9.22 0x444ff8 (8.4 0x443484) */
+static const char fn_bat_log[] = "DEV_BatInfoLogPoll"; /* 2.2.9.22 ROM 0x7a80f8 */
+static const char bat_log[] =
+    "calculate_soc: %d, V: %d, I: %d, T: %d, chg=%d, disp=%d, iavg=%d"; /* 2.2.9.22 ROM 0x720fbc */
+static const char bat_log_short[] =
+    "[device_mgr]calculate_soc: %d, V: %d, I: %d, T: %d, chg=%d, disp=%d, iavg=%d"; /* 2.2.9.22 ROM 0x70951c */
+
+/* 2.2.9.22 RAM 0x200758a0 (36 bytes) */
+typedef struct {
+    uint32_t ticks;       /* +0x00 polls since the last log */
+    uint32_t chg_ticks;   /* +0x04 polls since the last log while charging */
+    int32_t last_mv;      /* +0x08 */
+    int32_t last_ma;      /* +0x0c */
+    uint8_t have_last;    /* +0x10 */
+    uint8_t last_chg;     /* +0x11 */
+    int32_t ma_sum;       /* +0x14 current sum (display off, not discharging) */
+    uint16_t ma_n;        /* +0x18 */
+    int32_t ma_avg;       /* +0x1c average over 300 polls */
+    uint8_t ma_avg_high;  /* +0x20 average >= 10 mA */
+} g2_dev_batlog_t;
+static g2_dev_batlog_t dev_batlog;
+
+/* 2.2.9.22 0x4dc34c DEV_BatInfoLogPoll (new): replaces the fixed 10 s
+ * calculate_soc log. Logs on the first poll, a voltage step of 80 mV, a
+ * charge current step of 25 mA, charging starting, every 300 polls, and every
+ * 60 polls while charging. Charging means a current of at least 25 mA (50 mA
+ * with the display awake), or an average of at least 10 mA over 300 polls
+ * with the display off. */
+void device_mgr_bat_info_log_poll_4dc34c(void)
+{
+    g2_dev_batlog_t *st = &dev_batlog;
+    int32_t soc = g2_charger_telemetry.soc;
+    int32_t mv = g2_charger_telemetry.voltage_mv;
+    int32_t ma = g2_charger_telemetry.current_ma;
+    int32_t temp = g2_charger_telemetry.temperature;
+    uint32_t chg = g2_charger_telemetry.charge_status;
+    uint8_t disp = audio_log_wake_allowed() == 1u ? 1u : 0u;
+    uint8_t neg = ma < 0 ? 1u : 0u;
+    uint8_t charging = (neg == 0u && ma >= (disp != 0u ? 50 : 25)) ? 1u : 0u;
+    uint8_t need = 0u;
+
+    if ((uint8_t)(neg | disp) == 0u) {
+        st->ma_sum += ma < 501 ? ma : 500;
+        if (st->ma_n != 0xffffu)
+            st->ma_n++;
+        if (st->ma_n >= 300u) {
+            st->ma_avg = st->ma_sum / (int32_t)st->ma_n;
+            st->ma_avg_high = st->ma_avg >= 10 ? 1u : 0u;
+            st->ma_sum = 0;
+            st->ma_n = 0u;
+        }
+    } else {
+        st->ma_sum = 0;
+        st->ma_n = 0u;
+        st->ma_avg_high = 0u;
+    }
+    uint8_t active = (charging != 0u || st->ma_avg_high != 0u) ? 1u : 0u;
+    if (st->have_last == 0u) {
+        need = 1u;
+    } else {
+        int32_t dv = mv - st->last_mv;
+        int32_t di = ma - st->last_ma;
+        if (dv < 0)
+            dv = -dv;
+        if (di < 0)
+            di = -di;
+        if (dv >= 80)
+            need = 1u;
+        if (neg == 0u && st->last_ma >= 0 && di >= 25)
+            need = 1u;
+        if (active != 0u && st->last_chg == 0u)
+            need = 1u;
+    }
+    if (st->ticks != 0xffffffffu)
+        st->ticks++;
+    if (st->ticks >= 300u)
+        need = 1u;
+    if (active != 0u) {
+        if (st->chg_ticks != 0xffffffffu)
+            st->chg_ticks++;
+        if (st->chg_ticks >= 60u)
+            need = 1u;
+    } else {
+        st->chg_ticks = 0u;
+    }
+    if (need == 0u) {
+        st->last_chg = active;
+        return;
+    }
+    LOG_EXT(3u, fn_bat_log, 0x23cu, bat_log, soc, mv, ma, temp, chg, (uint32_t)disp, st->ma_avg);
+    if (LOG_ON())
+        (void)compress_log_output(0x0dc00000u, bat_log_short, bat_log_short, soc, mv, ma, temp, chg,
+                                  (uint32_t)disp, st->ma_avg);
+    st->last_mv = mv;
+    st->last_ma = ma;
+    st->have_last = 1u;
+    st->last_chg = active;
+    st->ticks = 0u;
+    if (active != 0u)
+        st->chg_ticks = 0u;
+}
+#endif
+
 /* DEV_CheckBatInfo: service the charger/gauge, notify level changes and log
  * the telemetry every 10 s.
  * 2.2.7.14 0x4cae14: also traces the telemetry as 0x106 {soc, mV, mA, T,
@@ -398,7 +504,7 @@ void device_mgr_fn_004c6810(void)
     if (*board == BOARD_CHARGER_NPM1300) {
         uint32_t err = npmx_interrupt_handler_510fe2(&g2_npmx_instance);
         if (err != NPMX_SUCCESS) {
-            LOG_EXT(1u, fn_bat_info, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x195u), npmx_fail, err);
+            LOG_EXT(1u, fn_bat_info, G2_FW_SINCE(2, 2, 9, 22, 0x1b8u, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x195u)), npmx_fail, err);
             if (LOG_ON())
                 (void)compress_log_output(0x04400000u, npmx_fail_short, npmx_fail_short, err);
         }
@@ -439,6 +545,10 @@ void device_mgr_fn_004c6810(void)
     npmx_i2c_error_window_flush_515cc2();
     box_uart_error_window_flush_53f896();
 #endif
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4dc218: as 8.4 0x4cae38 except npmx line 440 and the log poll call at 0x4dc344. */
+    device_mgr_bat_info_log_poll_4dc34c();
+#else
     g2_dev_batinfo_log_ticks++;
     if (g2_dev_batinfo_log_ticks >= 10u) {
         g2_dev_batinfo_log_ticks = 0u;
@@ -450,6 +560,7 @@ void device_mgr_fn_004c6810(void)
                                       g2_charger_telemetry.soc, g2_charger_telemetry.voltage_mv,
                                       g2_charger_telemetry.current_ma, g2_charger_telemetry.temperature);
     }
+#endif
 }
 
 /* DEV_CheckBoxOtaTimeout: clear box OTA mode after more than 180 s. */
