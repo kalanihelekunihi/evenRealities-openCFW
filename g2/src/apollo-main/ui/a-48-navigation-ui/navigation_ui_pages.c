@@ -70,6 +70,9 @@ static const char key_too_far[] = "ID_NAVIGATE_FAIL_LOCATION_TOO_FAR"; /* ROM 0x
 static const char key_went_wrong[] = "ID_NAVIGATE_FAIL_SOMETHING_WENT_WRONG"; /* ROM 0x74b694 */
 static const char key_no_access[] = "ID_NAVIGATE_FAIL_NO_LOCATION_ACCESS"; /* ROM 0x756e1c */
 static const char key_unlock[] = "ID_NAVIGATE_UNLOCK_YOUR_PHONE_TO_CONTINUE"; /* ROM 0x7403f0 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char key_too_close[] = "ID_NAVIGATE_FAIL_LOCATION_TOO_CLOSE"; /* 2.2.9.22 ROM 0x77e584 */
+#endif
 static const char s_completed_fn[] = "navigation_ui_completed_exit_page"; /* ROM 0x756e40 */
 static const char s_completed_msg[] = "navigation_ui_completed_exit_page"; /* ROM 0x756e64 */
 static const char s_completed_msg_s[] = "[navigation.ui]navigation_ui_completed_exit_page"; /* ROM 0x72b028 */
@@ -729,13 +732,14 @@ void navigation_ui_create_none_location_list_page_5477ac(void)
 }
 
 /* reason: 1 location too far, 2 something went wrong, 3 no location access,
- * 4 unlock the phone; anything else shows "too far". */
+ * 4 unlock the phone; anything else shows "too far".
+ * 2.2.9.22 0x55F898: reason 5 shows "location too close"; line 1304 -> 1385. */
 void navigation_ui_startup_failed_exit_page_54787c(uint32_t reason)
 {
     void *label;
     const char *key;
 
-    NAV_LOG(4, s_failed_fn, 0x518, 0x10000000u, s_failed_msg, s_failed_msg_s);
+    NAV_LOG(4, s_failed_fn, G2_FW_SINCE(2, 2, 9, 22, 0x569, 0x518), 0x10000000u, s_failed_msg, s_failed_msg_s);
     label = status_label();
     switch (reason) {
     case 2u:
@@ -747,6 +751,11 @@ void navigation_ui_startup_failed_exit_page_54787c(uint32_t reason)
     case 4u:
         key = key_unlock;
         break;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    case 5u:
+        key = key_too_close;
+        break;
+#endif
     case 1u:
     default:
         key = key_too_far;

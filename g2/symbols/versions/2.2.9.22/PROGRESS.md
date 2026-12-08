@@ -3849,6 +3849,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - AppHandler 0x4CFF44 has no C (stock-linked), so it stays open.
 - Bar cd1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
 
+## 14:55 CST: navigation fail reason 5 and wear-detect cite, stage cd2 (bar cd2)
+
+- navigation_ui_startup_failed_exit_page 0x55F898: reason 5 shows ID_NAVIGATE_FAIL_LOCATION_TOO_CLOSE (922 only); line 1304 -> 1385. ELF: 1385, and the table lookup now covers reasons 2..5.
+- WearDetect_HandleStatusChange 0x4AC35A: cite only (ring cparam hooks, menu display-off clear and lines 101/124/134 were already gated).
+- Bar cd2: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

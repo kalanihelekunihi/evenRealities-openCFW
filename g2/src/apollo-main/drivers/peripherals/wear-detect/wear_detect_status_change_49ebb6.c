@@ -27,6 +27,8 @@ static const char unwear[]="UNWEAR!!!";
 static const char unwear_short[]="[wear.detect]UNWEAR!!!";
 static const char invalid[]="wear detect state is invalid, state=%d";
 static const char invalid_short[]="[wear.detect]wear detect state is invalid, state=%d";
+/* 2.2.9.22 WearDetect_HandleStatusChange 0x4AC35A: ring cparam hooks, menu display-off clear and lines
+ * 101/124/134, all gated below. */
 uint32_t audio_wear_detect_handle_status_change_49ebb6(uint32_t requested) {
     uint32_t state=(uint8_t)requested;
     if(state==2u) {
