@@ -153,7 +153,8 @@ int32_t evenhub_send_system_event_4d9d9a(uint8_t event, uint32_t value)
 }
 
 /* evenhub_SendMenuStartup_cmd: notify the phone that an EvenHub app was
- * launched from the menu (cmd 0x11, which 0x14). -3 on encode failure. */
+ * launched from the menu (cmd 0x11, which 0x14). -3 on encode failure.
+ * 2.2.9.22 0x4eb5f2 (the functions.tsv row 0x4eb6e4 is MenuItemClick): line 216, lock held to the send. */
 int32_t evenhub_send_app_startup_4d9e88(uint32_t ext_app_id)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -176,7 +177,7 @@ int32_t evenhub_send_app_startup_4d9e88(uint32_t ext_app_id)
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 evenhub_SendMenuItemClick_cmd 0x4eb6e4 (cmd 0x15, which 0x18, item id at +4; line 247) and
- * evenhub_SendMenuSubItemSwitchReq_cmd 0x4eb7ce (cmd 0x16, which 0x19, parent id +4, sub id +8, value +12;
+ * 2.2.9.22 evenhub_SendMenuSubItemSwitchReq_cmd 0x4eb7ce (cmd 0x16, which 0x19, parent id +4, sub id +8, value +12;
  * line 272), both new; callers are the evenhub_menu callbacks (evenhub_ui_events.c, not wired yet). */
 static int32_t evenhub_menu_tx_send(const char *fn, uint32_t line)
 {

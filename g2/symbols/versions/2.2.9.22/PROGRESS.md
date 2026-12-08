@@ -3625,6 +3625,24 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Untestable in sim: the expand/shrink only runs on an ext-widget open/close, and the boot sim never opens one.
 - Bar jd: ident 3 checked, same DIFF set as base246 (SAMEDIFF); sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jc.
 
+### 2026-12-07 23:55 CST: bar je (DRV_IMUHUDParameterConfig; evenhub cites; span reviews)
+
+- semantic_set_motion_threshold (8.4 0x4a6bb8, row "removed") = 922 DRV_IMUHUDParameterConfig 0x4b5aec (span 0x4b5aec, 232 B). HUB_ParameterConfig 0x4b81d2 calls it for type 1, as in 8.4.
+  - Same threshold store (922 RAM 0x20000f70) and same sine (0x51de7c, stored at 0x20075000+0x38).
+  - New: it first sets g2_imu_headup_window_reset = 1 (RAM 0x20004d90).
+  - New: logs "[IMU] HUD param config: threshold=%d, acc_z_threshold=%.3f" (line 1079, level 3, compact 0x0c800000, args threshold and (double)sine).
+  - New: when threshold-1 >= 90 (unsigned, so 0 or > 90), warns "HUD threshold %d out of normal range, check head_up_angle calibration" (line 1081, level 2, compact 0x08400000).
+  - Returns 0. Gated 922 in hub_semantic_motion_threshold_4a4e8c.c. Checked in the built ELF.
+  - Untestable in sim: only runs when the phone sends an IMU parameter config.
+- evenhub: SendMenuStartup_cmd is 922 0x4eb5f2 (span), now cited in C. The Strong functions.tsv row 0x4eb6e4 is MenuItemClick (already noted in the Strong list). The SubItemSwitchReq 0x4eb7ce comment line now carries "2.2.9.22". Both bodies were ported in E2.
+- Reviewed rows:
+  - 0x48445e: tail of AppDbShowNvmStatus 0x4842c0..0x48457c. Lines only, already ported.
+  - 0x46ed90: get_silent_mode_ui_showing, unchanged (ndiff empty).
+  - 0x4c9640: getter + APP_BleHwErrorReset 0x4c9658, lines already gated. The functions.tsv Inferred row 0x4ce172 is dmAdvActTimeout.
+  - 0x460150: mid _PeerData_TimeoutListener, already ported.
+  - 0x4b5aec: address fix.
+- Bar je: ident 3 checked, same DIFF set as base246 (SAMEDIFF); sim DFU_SAME / HCI 924 / adv 1 / display 2 / faults 0; bin same; old sims 3/3; oldlink bins identical to jd.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

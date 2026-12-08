@@ -252,3 +252,8 @@ new_address	name	verdict
 0x005C6FD0	conversate_ui_action_end_session	ported in app/conversate-ui/conversate_ui_menu_page_5b58e8.c (checked per instruction): BLE gate line 682, line 686, teardown call order, 0xbc ctx clear, ctx bytes 0/6/15; also end_session_empty 0x5c70f0 (hold 5000, app 11)
 0x0055E710	navigation_ui_pages literal pool	data, not code: the shared literal pool after navigation_ui_create_calibrate_compass_page 0x55e54c..0x55e710 (RAM/ROM pointer words only)
 0x0044ACC0	OTA_SetInterface	ported (checked): line 2410 (0x96a) gated 922, UART/BLE name, mask 0x10400000; rest of span is its literal pool
+0x0048445E	AppDbShowNvmStatus	tail of 0x4842c0..0x48457c (functions.tsv size 414 is short; real 700): ndiff vs 8.4 0x47de28 = log lines only, already ported (+0x19c); rest is pool
+0x0046ED90	get_silent_mode_ui_showing	unchanged: ndiff vs 8.4 0x46a0f0 empty (line 415 same); rest of span is pool
+0x004C9640	ble getter + APP_BleHwErrorReset	unchanged getter (8.4 0x4bc418: return word, 922 RAM 0x2007650c); 0x4c9658 = APP_BleHwErrorReset (8.4 0x4bc430, functions.tsv row 0x4ce172 is dmAdvActTimeout): same body, lines 0x663/0x667 already gated in app_ble_hw_error_reset_4b8224.c
+0x004B5AEC	semantic_set_motion_threshold	address fix: 8.4 0x4a6bb8 (row removed) = 922 DRV_IMUHUDParameterConfig 0x4b5aec..0x4b5bd4 (caller HUB_ParameterConfig 0x4b81d2+0x5e); ported bar je in hub_semantic_motion_threshold_4a4e8c.c
+0x00460150	_PeerData_TimeoutListener	mid span of 0x4600e0..0x460190 (functions.tsv size 112 is short): submit-failed line 1194, already ported in send_timeout_end.c; then pool
