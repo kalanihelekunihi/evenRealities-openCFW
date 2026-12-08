@@ -3489,6 +3489,18 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed (already ported): APP_MasterSysStartTryConnectRing, conversate_action_app_open.
 - Bar: 3 checked, SAMEDIFF vs base246, DFU_SAME, HCI 924, faults 0, BINSAME, old sims 3/3, old bins identical vs ip. Untestable: connId-0 path.
 
+## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
+
+Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
+already handled for 2.2.9.22 only; the older builds are untouched (byte-identical). Keep this list updated.
+
+| # | Function | Difference in our old C | 6.10 | 7.14 | 8.4 | 922 (ported) | Source file |
+|---|---|---|---|---|---|---|---|
+| 1 | dmAdvHciHandler | no DM_TRACE_INFO1 "HCI_LE_ADV_ENABLE_CMD_CMPL_CBACK_EVT: state: %d" (line 327); log only | 0x4ba4b0 | 0x4be688 | 0x4be6ac | 0x4ce30c | dm_adv (bar if) |
+| 2 | attsIndConnCback | no connId-0 check in the DM_CONN_CLOSE_IND bearer loop (WARN "Invalid pCcb->connId in AttsIndClear: %d", line 277, return); old C would index ccb[-1] | 0x533a40 | 0x539034 | 0x539058 | 0x54d73c | atts_ind variant (bar ig) |
+| 3 | attcConnCback | no connId-0 check in the slot loop (WARN "Invalid pCcb->connId in attcReqClear: %d", line 610, return); old C would index the client record at connId-1 | 0x53135a | 0x53694e | 0x536972 | 0x54789a | display_ble_attc_conn_53135a_20261017.c (bar iq) |
+| 4 | AppDbFindByAddr | record match does not test the valid byte +0x30 (stock 7.14/8.4 require +0x2f and +0x30; 6.10 only +0x2f, so 6.10 matches our C) | n/a (matches) | 0x47c690 | 0x47c6b4 | 0x482c04 | display_ble_pair_remove.c audio_ble_pair_record_by_mac (bar io) |
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

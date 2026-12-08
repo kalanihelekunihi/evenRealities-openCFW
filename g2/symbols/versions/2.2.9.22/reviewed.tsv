@@ -209,3 +209,7 @@ new_address	name	verdict
 0x0054789A	attcConnCback	ported bar iq: connId-0 check in the slot loop (inlined attcReqClear WARN line 610 + compact L1) gated 922 in display_ble_attc_conn_53135a_20261017.c; 8.4 has the same check without the compact record (old versions unchanged)
 0x004B29DC	APP_MasterSysStartTryConnectRing	ported: lines 3264..3285 and APP_BleReconnRetryReset 0x4b2328 already in display_ble_master_start_connect.c
 0x005CBD4E	conversate_action_app_open	ported: lines 139/146/156/168, ctx[15] clear, lang key copy and lang list already in conversate_action_app_open_5b4a90.c
+0x00542438	AttsCccClearTable	ported: ndiff vs 8.4 0x53193C = level-1 compact records at both WARN sites, emitted by the wsf_trace_g2.h cascade (2 limiter calls in the 922 build)
+0x0054D2B8	l2cMasterRxSignalingPkt	ported: ndiff vs 8.4 0x53C990 = compact record 0x4c00000, already G2_TRACE_COMPACT_L1 in l2c_signaling_role_handlers.c invalid()
+0x0054CF24	l2cSlaveRxSignalingPkt	ported: ndiff vs 8.4 0x53C630 = compact record 0x4c00000, already in l2c_signaling_role_handlers.c invalid()
+0x004C68BE	HciDrvHandler	ported: error_check 3 args, 33-try write limit, last-failure report and 200 ms recovery wait already in display_ble_hci_driver_handler.c (checked vs stock 0x4c68be..0x4c6b26)
