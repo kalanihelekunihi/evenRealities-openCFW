@@ -67,9 +67,10 @@ static const char fn_read_rssi[] = "APP_MasterReadRssiEvent";               /* 2
         (void)compress_log_output((mask), "[ble.master]" fmt, "[ble.master]" fmt, ##__VA_ARGS__); \
 } while (0)
 
+/* 2.2.9.22 0x4B1D2C: unchanged body, line 1271 -> 2822. */
 void APP_MasterUnpairDevEvent(const void *device)
 {
-    MASTER_LOG(4u, fn_unpair_dev, G2_FW_SINCE(2, 2, 7, 14, 0x4f7u, 0x455u), 0x10400000u, "state = 0x%x", device);
+    MASTER_LOG(4u, fn_unpair_dev, G2_FW_SINCE(2, 2, 9, 22, 2822u, G2_FW_SINCE(2, 2, 7, 14, 0x4f7u, 0x455u)), 0x10400000u, "state = 0x%x", device);
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_UNPAIR_DEV_EVT;
@@ -112,11 +113,18 @@ uint8_t auth_state_clear_wrapper(void)
     return audio_ble_master_context->conn_id;
 }
 
+/* 2.2.9.22 0x4B3A14: retryCnt is read through APP_BleReconnRetryGet (0x4B23A0); lines 1684/1691 -> 3750/3757. */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+uint16_t APP_BleReconnRetryGet(void);
+#define CANCEL_RETRY_CNT APP_BleReconnRetryGet()
+#else
+#define CANCEL_RETRY_CNT audio_ble_master_connect_wait
+#endif
 void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
 {
-    MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 7, 14, 0x694u, 0x5e7u), 0x0d000000u,
+    MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 9, 22, 3750u, G2_FW_SINCE(2, 2, 7, 14, 0x694u, 0x5e7u)), 0x0d000000u,
                "APP_MasterCancelRingConnectRetry: disconnectIfConnected=%d, retryCnt=%d, MConnId=%d state=%s",
-               disconnect_if_connected, audio_ble_master_connect_wait, audio_ble_master_context->conn_id,
+               disconnect_if_connected, CANCEL_RETRY_CNT, audio_ble_master_context->conn_id,
                _ringLinkStateName(audio_ble_ring_link_state));
     (void)fw_event_loop_remove_delayed((void (*)(void))APP_MasterConnectEvent);
     (void)fw_event_loop_remove_delayed(APP_MasterSysStartTryConnectRing);
@@ -125,7 +133,7 @@ void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
     APP_MasterResetSceneConnectPending();
     if (disconnect_if_connected != 0u && audio_ble_master_context != NULL &&
         audio_ble_master_context->conn_id != 0u) {
-        MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 7, 14, 0x69bu, 0x5eeu), 0x0c000000u, "APP_MasterCancelRingConnectRetry: disconnect local ring");
+        MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 9, 22, 3757u, G2_FW_SINCE(2, 2, 7, 14, 0x69bu, 0x5eeu)), 0x0c000000u, "APP_MasterCancelRingConnectRetry: disconnect local ring");
         (void)auth_mode_set(0u);
         fw_event_loop_push_delayed((void (*)(void))APP_MasterConnectEvent, DISC_FLAGS_LOCAL, 0u);
     }
@@ -135,9 +143,10 @@ void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
 enum { EVEN_MASTER_READ_RSSI_EVT = 0xb3 };
 /* 2.2.7.14 0x4a3d80: periodic RSSI read on the master link (armed 5 s after
  * DM_CONN_OPEN_IND, then every 10 s from EVEN_MASTER_READ_RSSI_EVT). */
+/* 2.2.9.22 0x4B20A4: when WsfMsgAlloc fails, it re-arms itself in 10 s; line 1352 -> 2931. */
 void APP_MasterReadRssiEvent(void)
 {
-    MASTER_LOG(4u, fn_read_rssi, 1352u, 0x10000000u, "APP_MasterReadRssiEvent triggered");
+    MASTER_LOG(4u, fn_read_rssi, G2_FW_SINCE(2, 2, 9, 22, 2931u, 1352u), 0x10000000u, "APP_MasterReadRssiEvent triggered");
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_READ_RSSI_EVT;
@@ -145,6 +154,11 @@ void APP_MasterReadRssiEvent(void)
         msg->value = 0u;
         WsfMsgSend(audio_ble_master_context->handler_id, msg);
     }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    else {
+        fw_event_loop_push_delayed(APP_MasterReadRssiEvent, 0u, 10000u);
+    }
+#endif
 }
 #endif
 

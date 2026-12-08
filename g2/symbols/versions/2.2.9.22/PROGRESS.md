@@ -3813,6 +3813,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - _masterMaybeNotifyRingConnectFailure 0x4B13B8: the three skip logs are storm-gated in 922 (MASTER_LOG_NS via MAYBE_NOTIFY_SKIP_LOG; returns unchanged), the notify log is not; lines 2577/2583/2589/2604. APP_MasterScanEvent 0x4B2018: line 1338 -> 2917.
 - Bars cv1 and bc1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME. Tracker: changed-done 448, changed-todo 53, changed-noC 47.
 
+## 14:23 CST: BLE central stage bc2 (bar bc2)
+
+- APP_MasterReadRssiEvent 0x4B20A4: 922 re-arms itself in 10 s (fw_event_loop_push_delayed(self, 0, 10000)) when WsfMsgAlloc fails; line 1352 -> 2931.
+- APP_MasterCancelRingConnectRetry 0x4B3A14: retryCnt is read through APP_BleReconnRetryGet; lines 3750/3757. Our compiler inlines the getter (same TU), so the value is the same.
+- APP_MasterUnpairDevEvent 0x4B1D2C: line 1271 -> 2822.
+- Bar bc2: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME. ELF immediates checked.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
