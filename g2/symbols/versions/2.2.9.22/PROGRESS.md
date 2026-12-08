@@ -3726,7 +3726,7 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - hciEvtProcessMsg is not "no C": it is built from the vendor hci_evt.c that source_linked_decoders.c includes, with WSF_TRACE_ENABLED off, so none of its stock traces are emitted. Stock 8.4 and 922 emit "LE meta sub event", "cte req failed" and others through the WSF level/strncmp arm. Old-version list: Cordio vendor TUs (hci_evt.c) emit no WSF traces.
 - Bar jq vs base246: all checks pass, old versions SAME.
 
-## 12:55 CST: thread_input; bar jr
+## 12:50 CST: thread_input; bar jr
 
 - The INP_SetTerminalMode row 0x5291b4 spans several functions. Ported in thread_input.c: INP_BoxDetectInCase line 0x12e; INP_TouchInt 0x52920e (the touch-event route now runs process_gesture_data up to 4 times while GPIO 27 stays low, osDelay(1) between reports, warning line 0x147 when it is still low); INP_SetTerminalMode 0x5292a8 mode-0 long press 800 ms (was 1000), lines 0x164..0x183. Buzzer thunks unchanged.
 - Bar jr vs base246: all checks pass, old versions SAME.
