@@ -3735,7 +3735,16 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 
 - source_linked_decoders.c: under G2_FW_AT_LEAST(2,2,9,22) only, the stock WSF trace cascade (wsf_trace_g2.h, as in the generated Cordio units) is defined in front of the vendor include of hci_evt.c, with the stock IAR file path. The vendor file is unchanged. Each site was checked against the 922 image: hciEvtProcessLeConnIQReport 0x582ace (lines 1625, 1629), hciEvtProcessLeConlessIQReport 0x582dec (1680), hciEvtProcessMsg 0x583894 ("cte req failed....", 2831), all APP INFO with the WsfTrace fallback 0x5405a4. Stock has no "LE meta sub event" string, so APP_TRACE_INFO1 (its only use) stays empty, and HCI_TRACE_* stay off as in stock.
 - Bar js vs base246: all checks pass, old versions SAME (8.4/7.14/6.10 still have no traces there; see the old-version list).
-- Generated Cordio units already carry the 922 compact arm. v22922/cordstrip.py compares 8.4 and 922 bodies with the compact arms removed (mnemonics + strings): 52 of the 55 Cordio changed rows differ only by register moves and the literal pool. Those are being recorded as reviewed rows next.
+- Generated Cordio units already carry the 922 compact arm. v22922/cordstrip.py and ndfilt.py compare the 8.4 and 922 bodies with the compact arms removed (mnemonics + strings), and v22922/cordrate.out compares the stock limiter (0x43d760) call count with ours in the bar js ELF.
+
+## 13:16 CST: Cordio changed rows already ported (reviewed rows, no source change)
+
+- 31 Cordio rows built from generated units differ from 8.4 only by the compact arm and register/pool noise, and our limiter count equals stock: recorded as reviewed rows. They include smpSmExecute, smpSendKey, attcDiscProcCharDecl, AttcDiscServiceCmpl, dmConnCcbAlloc, AttcIndConfirm, attsConnCback, AttcDiscCharCmpl and attcDiscProcDescPair.
+- dmConnUpdExecute: also reviewed. GCC drops the unreachable ERR "Invalid action set ID" branch in every version, so we have 1 limiter call against stock's 2.
+- hciDrvWrite: reviewed; the new error_check (1, 0) args are already in display_ble_hci_driver_write.c.
+- hci_evt rows (hciEvtProcessMsg, the IQ reports) are credited by the bar js cites.
+- Tracker: changed-done 388 -> 424, todo 75, noC 49.
+- Still open (hand-written C, no compact arm yet): l2c_main (l2cHciAclCback, l2cRxSignalingPkt, l2cDefaultDataCback, l2cDefaultDataCidCback with real start 0x546a92), attcDataCback, attcSendMtuReq, atts_csf (4), the smp_db rows (4) and l2cSlaveReqTimeout.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
