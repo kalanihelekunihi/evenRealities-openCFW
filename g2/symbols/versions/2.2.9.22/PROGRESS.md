@@ -3704,6 +3704,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - 20 reviewed rows: the jn spans, inlined or already-ported helpers (0x44425e, 0x5a228a, 0x4855e0, 0x4cba08, 0x4d9dd8, 0x46f296, 0x4bdd6a, 0x4bbf3c, 0x474e4e) and 9 literal pools.
 - Tracker: added covered 236 of 240 units. Left: translate gaps 0x606CEE/0x607E38/0x607910 (deferred) and 0x517166 (922 prox name helper returns "PROXIMITY_INVALID" for prox >= 3; next stage).
 
+## 12:18 CST: prox name guard; bar jo
+
+- 922 0x517166 (process_gesture_data's prox name helper): a level >= 3 returns "PROXIMITY_INVALID"; gated in gesture_prox_name_502db6 (service_gesture_processor.c). Bar jo vs base246: all checks pass, old versions SAME.
+- Tracker: added covered 237 of 240 units; only the deferred translate gaps remain.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

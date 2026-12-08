@@ -130,8 +130,17 @@ uint8_t wear_detect_sensor_state_get_502dae(void)
     return g2_touch_prox_state;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char prox_invalid[] = "PROXIMITY_INVALID"; /* 922 ROM 0x7ac888 */
+#endif
+
+/* 2.2.9.22 0x517166: a level >= 3 names "PROXIMITY_INVALID" instead of indexing the table. */
 const char *gesture_prox_name_502db6(uint8_t prox)
 {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if (prox >= 3u)
+        return prox_invalid;
+#endif
     return g2_touch_prox_names[prox];
 }
 
