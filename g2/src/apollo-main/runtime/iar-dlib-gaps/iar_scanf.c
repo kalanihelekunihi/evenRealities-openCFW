@@ -12,7 +12,11 @@
  * Return value: the conversion count; 0 when the input stops matching before
  * the first conversion (also for an EOF on a literal), -1 for an input failure
  * before the first conversion, and -1 - 34 when a NULL destination trips the
- * C11 constraint handler (scanf_s, secure != 0, returns -1 instead). */
+ * C11 constraint handler (scanf_s, secure != 0, returns -1 instead).
+ *
+ * 2.2.9.22: stock _Scanf 0x4e197c..0x4e2455 is the 8.4 engine (0x4d5db4) with
+ * relocated callees only; same format set and return values, so no new variant.
+ * The tracker's 1230-byte row at 0x4e1f88 starts inside the float path. */
 #include <stdint.h>
 #include <stddef.h>
 

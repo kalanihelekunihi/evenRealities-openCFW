@@ -628,3 +628,4 @@ new_address	name	verdict
 0x00484AA2	FUN_0047e604	code same as 8.4 0x47e628 (10-entry loop, stride 200). Row size includes the literal pool; only pool addresses differ
 0x005D20E8	FUN_005c0dc0	code same as 8.4 0x5c0df8; only the literal pool differs (relocated addresses)
 0x005CFFC2	FUN_005bec90	row starts mid-instruction. 922 0x5cff8c..0x5d0028 has the same show/hide sequence as 8.4 0x5bec90..0x5bed38; only callee and RAM addresses moved
+0x004E1F88	_Scanf	row is mis-bounded: 0x4E1F88 is inside the float path. Real 922 _Scanf is 0x4E197C..0x4E2456 (2778 B), same size as 8.4 0x4D5DB4..0x4D688E. ndiff: identical except one PC-relative literal word; all 14 distinct bl targets (41 sites) map 1:1 (scan_get_*, getstr, strchr, isalpha, iar_locale, ring_locale_space, constraint_handler_call, dscale_core_regs, strtod/strtoll entry chunks, double_to_float, strtoull). No tbb/tbh; format dispatch and return paths unchanged. No 922 variant needed

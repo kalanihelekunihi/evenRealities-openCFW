@@ -3984,3 +3984,16 @@ Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line num
   manager_ctx is NULL..." line 158), so L3981 evenhub_page_event_handler -> 0x004F3D8A is wrong too.
   Also (E3e) L3984 evenhub_ui_event_handler 0x004F4648 -> should be 0x004F4608 (stmdb at 0x4f4608; 0x4f4648 is inside
   the DISPLAY_STARTUP branch). Strong, so not edited.
+
+### 2026-12-08 16:26 CST: _Scanf (bar sc1)
+- The changed-todo row _Scanf 0x4D5E80 (2574) -> 0x4E1F88 (1230) is mis-bounded on both sides: 0x4E1F88 is
+  inside the float-conversion path. The real functions are 8.4 0x4D5DB4..0x4D688E and 922 0x4E197C..0x4E2456,
+  both 2778 bytes (stmdb {r3-fp,lr} prologue right after scan_unget_char in each image).
+- ndiff of the two full bodies: identical except one PC-relative literal word (0x4d6878 / 0x4e2440). All 41
+  bl sites hit 14 distinct callees that map 1:1 through functions.tsv (scan_get_counted/char, scan_unget_char,
+  getstr, strchr, isalpha, iar_locale, ring_locale_space, constraint_handler_call, dscale_core_regs,
+  double_to_float, strtoull) plus two strto* entry chunks (8.4 0x547856/0x547ac0 = 922 0x559792/0x5599fc,
+  byte-identical). Format dispatch is a cmp chain (no tbb/tbh), so the specifier set and the return paths are
+  unchanged. No 922 variant: iar_scanf.c gets a header note only; reviewed row 0x004E1F88.
+- Bar sc1: 2723/2723, 19 unresolved ok; ident DIFF set identical to ds7; sim DFU_SAME, HCI 924, adv 1,
+  display 2, faults 0; old sims 3/3; old links SAME. Tracker: changed-done 548, changed-todo 0.
