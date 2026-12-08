@@ -396,3 +396,5 @@ new_address	name	verdict
 0x004F32C2	evenhub_menu_loading_fallback_tick	already ported: evenhub_menu_loading_fallback_tick_4f32c2 in evenhub_ui_events.c, called from the AUTO_REFLASH path
 0x004F333C	evenhub_menu_handle_switch_response	already ported: evenhub_menu_handle_switch_response_4f333c in evenhub_ui_events.c (cmd 0x17/which 0x1a)
 0x004F35AC	evenhub_menu_apply	already ported: evenhub_menu_apply_4f35ac in evenhub_ui_events.c, called from page create/rebuild (E3g)
+0x0055916C	startup_reason_printf (922 address)	already ported: startup_reason_printf_5cdd6c in main_config.c; 922 lines 184..209 (G2_FW_SINCE), compact 0x8000000/0x8400000, brown-out mark 0x558f90 922-gated, then SWPOR
+0x00474180	APP_BleAdvWatchdogCheck	already ported: app_ble_peripheral_a12.c; lines 1249/1255/1297/1308, compact masks, 2001 ms, record 0x10705, retry 3, suppress(5, 15000) and recovery 0x4c9658 match stock

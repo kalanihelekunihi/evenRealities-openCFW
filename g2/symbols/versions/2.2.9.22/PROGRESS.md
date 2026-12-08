@@ -3758,7 +3758,8 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - 8 more reviewed rows, all already ported:
   - the navigation_data_handler piece 0x59fba0 (split at a false BL target);
   - the evenhub_menu pieces 0x4f2b92..0x4f35ac. Their C names carry the address as a suffix (evenhub_menu_validate_4f2b92 ...), which the tracker does not read as a cite.
-- Next: 0x55916c (startup_reason_printf, no C yet), 0x474180 (APP_BleAdvWatchdogCheck), 0x51f610/0x51f180 (onboarding), and the conversate pieces. The translate pieces (0x608530, 0x608d7e, 0x607ac6) stay deferred.
+- 13:16 CST: startup_reason_printf 0x55916c is already ported (as startup_reason_printf_5cdd6c in main_config.c), and so is APP_BleAdvWatchdogCheck 0x474180 (app_ble_peripheral_a12.c). Both were checked line by line against the 922 image; 2 reviewed rows added.
+- Next: the onboarding pieces 0x51f610/0x51f180 (the file says "Not wired yet"; to check before crediting), the conversate pieces (0x5c7a34, 0x5c7d34, 0x5c7890, 0x5c7252, 0x5ccbd8), 0x5c0eaa/0x5c11ee (brightness), 0x54a10c, 0x549adc, 0x44a9ca and 0x4439e4. The translate pieces (0x608530, 0x608d7e, 0x607ac6) stay deferred.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
