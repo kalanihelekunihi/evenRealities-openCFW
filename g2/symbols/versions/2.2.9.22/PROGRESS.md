@@ -3514,7 +3514,7 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 
 - HealthWidget_MainPage_init: real 922 start 0x50eaf8 (functions.tsv 0x50EBCE is mid-body). 0x50eaf8..0x50f57c vs 8.4 0x500234..0x500c8a has no instruction or callee change, only two code-relative literals moved by the 0xe8c4 shift. Address-fix row plus span 0x50f110 row; 0x50ea94 is Health_Page_Reflash's literal pool.
 - Span 0x549f18 (remap gap): AppDiscFindService / AppDiscConfigure already ported (lines 1106/1149).
-- Reviewed changed-todo: atBrightnessHandler 0x5ba6e0, hciCmdTimeout 0x540e4e, hci_drv_error_recover 0x4c6c94 (all already ported); elog_async_thread_init 0x44b478 and master_conn_id_is_set 0x4b219c (unchanged). thread_manager_sysstart_sync: the functions.tsv 922 address 0x4DF89C is mid-function, not yet resolved.
+- Reviewed changed-todo: atBrightnessHandler 0x5ba6e0, hciCmdTimeout 0x540e4e, hci_drv_error_recover 0x4c6c94 (all already ported); elog_async_thread_init 0x44b478 and master_conn_id_is_set 0x4b219c (unchanged). thread_manager_sysstart_sync: the functions.tsv 922 address 0x4DF89C is mid-function (resolved in bar iv: 0x4df860).
 - (Corrected 22:45: the 0x51f58a translate page was already ported and wired earlier; see the bar iu entry.)
 
 ### 2026-12-07 22:45 CST: bar iu (onboarding translate page check, news wrapper line)
@@ -3523,6 +3523,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - onboarding_news_ext_input_event_warpper: the real 922 start is 0x51ff32 (functions.tsv 0x520050 is mid-body). The body is the same as 8.4 0x50f2f4 apart from the 922 reflash 0x51fc14 (already going through NEWS_INIT_REFLASH). The not-init log line was still 0x18c for 922; it is now gated as 412. Address-fix row 0x51ff32.
 - Span 0x46422c: tail of Menu_common_data_handler 0x463e04 (ported M3c); reviewed row.
 - Bar iu: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to it.
+
+### 2026-12-07 22:49 CST: bar iv (thread_manager_sysstart_sync)
+
+- thread_manager_sysstart_sync: the real 922 start is 0x4df860 (functions.tsv 0x4DF89C is mid-function; the Strong row is not edited). Same code as 8.4 0x4ce2de, but our C still logged line 433 for 922. Now gated as 444 in display_ring_task_sync.c (sync_end 458 was already gated). Address-fix reviewed row 0x4df860.
+- Reviewed spans (already ported): 0x47f89c (PrintSmpDbRecord 0x47f784..0x4801ee) and 0x45f884 (tail of _SyncScheduleManagerThreadHandler 0x45eb44, every line matches SSM_L -9).
+- Bar iv: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iu.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 

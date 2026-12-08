@@ -1,4 +1,5 @@
 /* Native thread-manager system-start synchronization 0x4c9b86/0x4c9be2. */
+/* 2.2.9.22: sync 0x4df860 (line 444; functions.tsv 0x4DF89C is mid-function), sync_end 0x4df8bc (line 458). */
 #include <stdint.h>
 extern uint32_t audio_flags_wait(uint32_t,uint32_t,uint32_t); /* selected 0x4492c2 */
 extern uint32_t g2_log_event_set_task(uint32_t,uint32_t); /* selected 0x4495e4 */
@@ -18,7 +19,7 @@ uint32_t audio_uart_ring_state_transition_4c9b86(uint32_t index) {
     while((audio_flags_wait(0x800000u,1u,UINT32_MAX)&0x800000u)==0u){}
     uint32_t result=index;
     if((audio_log_flags()&2u)!=0u) {
-        audio_log_extended(3u,module,path,start_fn,433u,start_fmt,(uint8_t)index);
+        audio_log_extended(3u,module,path,start_fn,G2_FW_SINCE(2, 2, 9, 22, 444u, 433u),start_fmt,(uint8_t)index); /* 2.2.9.22 0x4df860 */
         result=433u;
     }
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)

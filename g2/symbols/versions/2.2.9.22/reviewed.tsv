@@ -231,3 +231,6 @@ new_address	name	verdict
 0x0051FF32	onboarding_news_ext_input_event_warpper	address fix (functions.tsv 0x520050 is mid-body): 0x51ff32..0x520285 vs 8.4 0x50f2f4 same body; only log line 396->412 (gated, bar iu) and reflash 0x50ed18->0x51fc14 (already via NEWS_INIT_REFLASH); other diffs are ldr/ldr.w encodings
 0x0046D634	Onboarding_common_data_handler	address fix (functions.tsv 0x46D7F4 is mid-body): 0x46d634..0x46dc67 vs 8.4 0x468a20; only added callees are the queued touch-request forward (0x43c0e4, 0x485faa, 0x444ff8/0x445040, 0x46a39e/0x46a422) already in onboarding.c 922 block, lines gated
 0x0046422C	Menu_common_data_handler (tail span)	ported (M3c): tail of 922 0x463e04..0x464593; vs 8.4 0x4609dc only change is the item_count==0 reject block (in C); lines 0x453/0x457/0x45d/0x46f/0x475 match menu_page.c
+0x004DF860	thread_manager_sysstart_sync	address fix (functions.tsv 0x4DF89C is mid-function; Strong row not edited): 0x4df860..0x4df8bb vs 8.4 0x4ce2de same code, log line 433->444 (gated, bar iv)
+0x0047F89C	PrintSmpDbRecord (span)	ported: inside 922 0x47f784..0x4801ee (display_ble_privacy_dump.c, lines gated)
+0x0045F884	_SyncScheduleManagerThreadHandler (tail span)	ported: tail of 922 0x45eb44; lines 0x3ea/0x3f1/0x3fa/0x401/0x407/0x40b/0x420 = SSM_L(-9) in sync_schedule_manager.c
