@@ -597,10 +597,12 @@ int32_t onboarding_news_key_handler_50a4ee(uint32_t key, void *data)
 
 /* onboarding_news_ext_input_event_warpper (sic): apply a mirrored key on the
  * expanded page. value = speed << 16 | distance for the scroll keys. */
+/* 2.2.9.22 0x51ff32..0x520285: same body (stop anims, destroy page, 922 reflash 0x51fc14 via
+ * NEWS_INIT_REFLASH); not-init log line 412. */
 void onboarding_news_ext_input_event_warpper_50a670(uint8_t key, uint32_t value)
 {
     if (g2_onboarding_stock_flag_20074db8 == 0) {
-        NEWS_LOG(2u, fn_wrapper, 0x18cu, 0x08000000u, not_init, not_init_short);
+        NEWS_LOG(2u, fn_wrapper, G2_FW_SINCE(2, 2, 9, 22, 412u, 0x18cu), 0x08000000u, not_init, not_init_short);
         return;
     }
     int32_t speed = (int32_t)value >> 16;
@@ -1256,7 +1258,7 @@ int32_t onboarding_news_reflash_51fc14(void)
 
 /* 0x5203ae: 922 onboarding_news_ext_event_handler (log lines 639 / 644). The tutorial double click at process 2 /
  * substep 6 calls Onboarding_ProcessNext instead of writing substep 7; record 3 redraws with the 922 reflash.
- * 0x51ff32 (922 wrapper) is the older wrapper with log line 412 and the 922 reflash; it is switched at wiring. */
+ * 0x51ff32 (922 wrapper) = onboarding_news_ext_input_event_warpper_50a670 with log line 412 and the 922 reflash. */
 extern void Onboarding_ProcessNext_4bb7a0(void);
 int32_t onboarding_news_ext_event_handler_5203ae(const uint8_t *data, uint32_t len)
 {

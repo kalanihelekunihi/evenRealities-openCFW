@@ -226,3 +226,8 @@ new_address	name	verdict
 0x004C6C94	hci_drv_error_recover	ported: 3-arg error_check(1,0,0), session report, 200 ms recovery wait (g2c_ble_leaves.c)
 0x0044B478	elog_async_thread_init	unchanged: same code; thread attr template 0x77b620 = 8.4 0x75ce38 (name elog_async_handler_t, stack 0x800, prio 0x17)
 0x004B219C	master_conn_id_is_set_004a22c6	unchanged: same 9 instructions as 8.4 0x4a3e9e (byte +0x55 of the master context pointer), only the RAM literal moved
+0x0051F58A	onboarding_translate_page (span)	ported+wired: ui_onboarding_main_menu.c translate page (anim-done cb 0x51f58a, style 0x51f5b6, init 0x51f610, deinit 0x51f84c, show 0x51f872, hide 0x51f8a2, replay 0x51f8d2, visible 0x51f8f8, root 0x51f922); stock call sites init 0x4bccbe, deinit 0x4bcd80, show 0x4b9b50, replay 0x4bb34a, hide x7, visible x3, root x3 all matched in C
+0x0051E9EE	onboarding_animation_tick_51e9ee	ported: onboarding_animation.c (922 animation tick)
+0x0051FF32	onboarding_news_ext_input_event_warpper	address fix (functions.tsv 0x520050 is mid-body): 0x51ff32..0x520285 vs 8.4 0x50f2f4 same body; only log line 396->412 (gated, bar iu) and reflash 0x50ed18->0x51fc14 (already via NEWS_INIT_REFLASH); other diffs are ldr/ldr.w encodings
+0x0046D634	Onboarding_common_data_handler	address fix (functions.tsv 0x46D7F4 is mid-body): 0x46d634..0x46dc67 vs 8.4 0x468a20; only added callees are the queued touch-request forward (0x43c0e4, 0x485faa, 0x444ff8/0x445040, 0x46a39e/0x46a422) already in onboarding.c 922 block, lines gated
+0x0046422C	Menu_common_data_handler (tail span)	ported (M3c): tail of 922 0x463e04..0x464593; vs 8.4 0x4609dc only change is the item_count==0 reject block (in C); lines 0x453/0x457/0x45d/0x46f/0x475 match menu_page.c

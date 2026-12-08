@@ -3515,7 +3515,14 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - HealthWidget_MainPage_init: real 922 start 0x50eaf8 (functions.tsv 0x50EBCE is mid-body). 0x50eaf8..0x50f57c vs 8.4 0x500234..0x500c8a has no instruction or callee change, only two code-relative literals moved by the 0xe8c4 shift. Address-fix row plus span 0x50f110 row; 0x50ea94 is Health_Page_Reflash's literal pool.
 - Span 0x549f18 (remap gap): AppDiscFindService / AppDiscConfigure already ported (lines 1106/1149).
 - Reviewed changed-todo: atBrightnessHandler 0x5ba6e0, hciCmdTimeout 0x540e4e, hci_drv_error_recover 0x4c6c94 (all already ported); elog_async_thread_init 0x44b478 and master_conn_id_is_set 0x4b219c (unchanged). thread_manager_sysstart_sync: the functions.tsv 922 address 0x4DF89C is mid-function, not yet resolved.
-- Scoped, not started: span 0x51f58a is a new 922 onboarding translate page (ui_onboarding_translate_page_init, ID_ONBOARDING_TRANSLATE_DEMO / _PAIR, translate animation), wired through Onboarding_common_data_handler (changed-noC). Port it as one feature.
+- (Corrected 22:45: the 0x51f58a translate page was already ported and wired earlier; see the bar iu entry.)
+
+### 2026-12-07 22:45 CST: bar iu (onboarding translate page check, news wrapper line)
+
+- Onboarding translate page (span 0x51f58a): already ported and wired in ui_onboarding_main_menu.c (init/deinit/show/hide/replay/visible/root, animation done cb 0x51f58a). Every stock call site (init 0x4bccbe, deinit 0x4bcd80, show 0x4b9b50, replay 0x4bb34a, 7 hides, 3 visible, 3 root) has a matching C call. The animation tick 0x51e9ee is ported too. The Onboarding_common_data_handler hookup (real 922 start 0x46d634; functions.tsv 0x46D7F4 is mid-body) forwards a queued touch request as cmd 0x15 and is already in onboarding.c. Reviewed rows: 0x51f58a, 0x51e9ee, 0x46d634 (address fix).
+- onboarding_news_ext_input_event_warpper: the real 922 start is 0x51ff32 (functions.tsv 0x520050 is mid-body). The body is the same as 8.4 0x50f2f4 apart from the 922 reflash 0x51fc14 (already going through NEWS_INIT_REFLASH). The not-init log line was still 0x18c for 922; it is now gated as 412. Address-fix row 0x51ff32.
+- Span 0x46422c: tail of Menu_common_data_handler 0x463e04 (ported M3c); reviewed row.
+- Bar iu: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to it.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
