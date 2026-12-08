@@ -3589,6 +3589,19 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
   - 0x4cc4a0, ble_diag_link_close: matches the C (922 call to connect_fail_state without detail). Its cite follows in the next bar.
 - Bar ja: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same as iz (comments only); old sims 3/3; oldlink bins identical to iz.
 
+### 2026-12-07 23:36 CST: bar jb (teleprompt action mutex lines; more span reviews)
+
+- teleprompt.c: teleprompt_action_mutex_init_internal / lock / unlock, 922 0x5a161c / 0x5a16c6 / 0x5a1780 (span 0x5a161c). Same code; log lines +2 (81/84/99/106/120), nested G2_FW_SINCE. Checked the compiled 922 lines.
+- ble_diag_link_close: cited 2.2.9.22 0x4cc4a0 (comment).
+- Reviewed rows:
+  - 0x4cc00c: ble_diag_session_end, radio_boot and reset_report.
+  - 0x5c6fd0: conversate_ui_action_end_session and end_session_empty.
+  - 0x55e710: the navigation_ui_pages literal pool (data).
+  - 0x44acc0: OTA_SetInterface, line 2410.
+  - (row added after the bar) 0x549ab0.
+- Found, NOT done: span 0x50f89c is the tail of health_ext_event_handler 922 0x50f700 (8.4 0x500e34). Its unknown-event line is 1076 (ours 0x42e), and the 922 tail calls 0x4fc570, 0x5134e4(obj, 5) and 0x4fbd0c, which our C does not. It needs a full per-instruction port, which is next.
+- Bar jb: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to ja.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

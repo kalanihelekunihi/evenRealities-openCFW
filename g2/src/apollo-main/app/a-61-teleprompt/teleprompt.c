@@ -198,15 +198,16 @@ static const uint16_t close_status = 4u;                                    /* R
             (void)compress_log_output((cflags), name##_s, name##_s, ##__VA_ARGS__);              \
     } while (0)
 
+/* 2.2.9.22 0x5a161c / 0x5a16c6 / 0x5a1780 (init, lock, unlock): same code, log lines +2. */
 int32_t teleprompt_action_mutex_init_internal_5899a4(void)
 {
     if (g2_teleprompt_action_mutex_20074a68 == NULL) {
         g2_teleprompt_action_mutex_20074a68 = osMutexNew(g2_teleprompt_action_mutex_attr_7896e0);
         if (g2_teleprompt_action_mutex_20074a68 == NULL) {
-            TP_LOG(1u, fn_mutex_init, G2_FW_SINCE(2, 2, 7, 14, 0x4fu, 0x4eu), 0x04000000u, msg_mutex_failed);
+            TP_LOG(1u, fn_mutex_init, G2_FW_SINCE(2, 2, 9, 22, 0x51u, G2_FW_SINCE(2, 2, 7, 14, 0x4fu, 0x4eu)), 0x04000000u, msg_mutex_failed);
             return -1;
         }
-        TP_LOG(4u, fn_mutex_init, G2_FW_SINCE(2, 2, 7, 14, 0x52u, 0x51u), 0x10000000u, msg_mutex_created);
+        TP_LOG(4u, fn_mutex_init, G2_FW_SINCE(2, 2, 9, 22, 0x54u, G2_FW_SINCE(2, 2, 7, 14, 0x52u, 0x51u)), 0x10000000u, msg_mutex_created);
     }
     return 0;
 }
@@ -217,13 +218,13 @@ uint32_t teleprompt_action_lock_589a4e(void)
     int32_t status;
 
     if (g2_teleprompt_action_mutex_20074a68 == NULL && teleprompt_action_mutex_init_internal_5899a4() != 0) {
-        TP_LOG(1u, fn_lock, G2_FW_SINCE(2, 2, 7, 14, 0x61u, 0x60u), 0x04000000u, msg_lock_init_failed);
+        TP_LOG(1u, fn_lock, G2_FW_SINCE(2, 2, 9, 22, 0x63u, G2_FW_SINCE(2, 2, 7, 14, 0x61u, 0x60u)), 0x04000000u, msg_lock_init_failed);
         return 0u;
     }
     status = osMutexAcquire(g2_teleprompt_action_mutex_20074a68, WAIT_FOREVER);
     if (status == 0)
         return 1u;
-    TP_LOG(1u, fn_lock, G2_FW_SINCE(2, 2, 7, 14, 0x68u, 0x67u), 0x04400000u, msg_acquire_failed, status);
+    TP_LOG(1u, fn_lock, G2_FW_SINCE(2, 2, 9, 22, 0x6au, G2_FW_SINCE(2, 2, 7, 14, 0x68u, 0x67u)), 0x04400000u, msg_acquire_failed, status);
     return 0u;
 }
 
@@ -235,7 +236,7 @@ void teleprompt_action_unlock_589b08(void)
         return;
     status = osMutexRelease(g2_teleprompt_action_mutex_20074a68);
     if (status != 0)
-        TP_LOG(1u, fn_unlock, G2_FW_SINCE(2, 2, 7, 14, 0x76u, 0x75u), 0x04400000u, msg_release_failed, status);
+        TP_LOG(1u, fn_unlock, G2_FW_SINCE(2, 2, 9, 22, 0x78u, G2_FW_SINCE(2, 2, 7, 14, 0x76u, 0x75u)), 0x04400000u, msg_release_failed, status);
 }
 
 /* Stock teleprompt_request_display: send {event, value} to the app 6 page

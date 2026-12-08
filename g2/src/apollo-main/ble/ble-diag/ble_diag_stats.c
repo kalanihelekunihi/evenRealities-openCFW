@@ -746,7 +746,7 @@ uint8_t ble_diag_close_class(uint8_t reason)
     }
 }
 
-/* 0x4ba032: link closed (_bleSlaveProcMsg, _masterProcMsg). */
+/* 0x4ba032: link closed (_bleSlaveProcMsg, _masterProcMsg). 2.2.9.22 0x4cc4a0: connect_fail_state without detail. */
 void ble_diag_link_close(uint8_t link, uint8_t reason, uint8_t stage, uint32_t detail)
 {
     ble_diag_link_t *l = &ble_diag_link[link & 3u];

@@ -248,3 +248,7 @@ new_address	name	verdict
 0x00444E40	inputEventDataHandler (tail span)	ported: 922 0x44495e runs to 0x444fee (tsv size 1250 is short); cases 10/15/11/12/default, lines 553/557/562/568/577, events 0x4f/0x50 checked against IN_L() in display_thread_handlers.c
 0x00549AB0	AppDiscSetHdlList (span head)	0x549ab0 is the unchanged 1-word register setter (8.4 0x538494); AppDiscSetHdlList 922 0x549adc ported in ble/a-45-app-discovery/app_disc.c (line 1009 cascade + level-1 compact, checked)
 0x004CC4A0	ble_diag_link_close	ported (checked per instruction): link +16/+8/+28/+24/+21/+19/+17/+20/+30, role up_ms, close class, 0x10105 emit, 922 connect_fail_state(link, stage, reason, conn_reason, state)
+0x004CC00C	ble_diag_session_end	ported (checked per instruction): 0x10306 emit, urgent done log 0x0cc00000 id/dt/drop then flush; also radio_boot 0x4cc0aa (0x10405, secondary/begin 0x04c00000) and reset_report 0x4cbfc0 (manual 0x08400000)
+0x005C6FD0	conversate_ui_action_end_session	ported in app/conversate-ui/conversate_ui_menu_page_5b58e8.c (checked per instruction): BLE gate line 682, line 686, teardown call order, 0xbc ctx clear, ctx bytes 0/6/15; also end_session_empty 0x5c70f0 (hold 5000, app 11)
+0x0055E710	navigation_ui_pages literal pool	data, not code: the shared literal pool after navigation_ui_create_calibrate_compass_page 0x55e54c..0x55e710 (RAM/ROM pointer words only)
+0x0044ACC0	OTA_SetInterface	ported (checked): line 2410 (0x96a) gated 922, UART/BLE name, mask 0x10400000; rest of span is its literal pool
