@@ -3607,6 +3607,7 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - health_ext_event_handler 922 0x50f700..0x50f920 (span 0x50f89c): same body as 8.4 0x500e34; log lines +6 (981/985/1076), as G2_FW_SINCE 922. Checked per instruction, including the inline close path, the page bound 2 and the fadeout path. Its callee dashboard_focus_frame_shrink_anim is listed separately below.
 - Found, NOT done: dashboard_focus_frame_shrink_anim 922 0x4fc570 (span 0x4fc570, 284 B) changed vs 8.4 0x4eddc8. Before the 250 ms anim it now adds HIDDEN to two objects (922 RAM 0x20076f00 / 0x20076f04, when non-null) and sets the focus frame border_opa to 255 (0x441a50). 0x20076f00 is a 576x288 object created in dashboard_main_screen 0x4fc7ae, so dashboard_main_screen's 922 object set has to be mapped first; its 0x4fc68c cite may not cover that object. Next.
 - Bar jc: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to jb.
+- Tracker track-jc: changed-todo 99 (was 101), changed-noC 78, uncovered added spans 83 / 7702 B (was 101 / 15456 at track-iy); covered 157 of 213.
 
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
