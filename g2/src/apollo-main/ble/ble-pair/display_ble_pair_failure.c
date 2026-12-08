@@ -24,22 +24,23 @@ static const char function[]="AppDbHandlePairingFailure";
 uint32_t app_db_transient_pair_failures;
 /* 2.2.7.14 0x47e0b8 AppDbHandlePairingFailure: only DH-key-check (0x0b), confirm-value (0x04) and
  * auth-requirements (0x03) failures clear the bond; anything else (passkey entry included) is counted
- * as transient and the record is kept. */
+ * as transient and the record is kept.
+ * 2.2.9.22 0x48457c: log lines only (+412). */
 void audio_ble_pair_failure(uint8_t conn,uint8_t status) {
-    LOG(4u,2587u,0x10800000u,
+    LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 2999u, 2587u),0x10800000u,
         "AppDbHandlePairingFailure: Processing pairing failure for connId=%d, status=0x%02x",
         "[ble.smpdb]AppDbHandlePairingFailure: Processing pairing failure for connId=%d, status=0x%02x",
         conn,status);
     audio_ble_pair_failure_prepare();
     uint8_t *record=audio_ble_pair_record(conn);
     if(!record) {
-        LOG(4u,2648u,0x10400000u,
+        LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 3060u, 2648u),0x10400000u,
             "AppDbHandlePairingFailure: No database handle found for connection %d - no action needed",
             "[ble.smpdb]AppDbHandlePairingFailure: No database handle found for connection %d - no action needed",conn);
         return;
     }
     if(!record[0x30u]||(record[0x2eu]&15u)==0u) {
-        LOG(4u,2641u,0x10c00000u,
+        LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 3053u, 2641u),0x10c00000u,
             "AppDbHandlePairingFailure: No valid pairing record to clear for connection %d (valid=%d, keyMask=0x%02x)",
             "[ble.smpdb]AppDbHandlePairingFailure: No valid pairing record to clear for connection %d (valid=%d, keyMask=0x%02x)",
             conn,record[0x30u],record[0x2eu]);
@@ -49,17 +50,17 @@ void audio_ble_pair_failure(uint8_t conn,uint8_t status) {
     uint8_t clear=0u;
     switch(status) {
     case 11u:
-        LOG(1u,2606u,0x04000000u,
+        LOG(1u,G2_FW_SINCE(2, 2, 9, 22, 3018u, 2606u),0x04000000u,
             "AppDbHandlePairingFailure: DH Key Check failed - clearing record",
             "[ble.smpdb]AppDbHandlePairingFailure: DH Key Check failed - clearing record");
         clear=1u;break;
     case 4u:
-        LOG(2u,2611u,0x08000000u,
+        LOG(2u,G2_FW_SINCE(2, 2, 9, 22, 3023u, 2611u),0x08000000u,
             "AppDbHandlePairingFailure: Confirm value failed - clearing record",
             "[ble.smpdb]AppDbHandlePairingFailure: Confirm value failed - clearing record");
         clear=1u;break;
     case 3u:
-        LOG(2u,2616u,0x08000000u,
+        LOG(2u,G2_FW_SINCE(2, 2, 9, 22, 3028u, 2616u),0x08000000u,
             "AppDbHandlePairingFailure: Authentication requirements not met - clearing record",
             "[ble.smpdb]AppDbHandlePairingFailure: Authentication requirements not met - clearing record");
         clear=1u;break;
@@ -67,7 +68,7 @@ void audio_ble_pair_failure(uint8_t conn,uint8_t status) {
         break;
     }
     if(clear) {
-        LOG(2u,2627u,0x09800000u,
+        LOG(2u,G2_FW_SINCE(2, 2, 9, 22, 3039u, 2627u),0x09800000u,
             "AppDbHandlePairingFailure: Clearing valid pairing record for device %02X:%02X:%02X:%02X:%02X:%02X",
             "[ble.smpdb]AppDbHandlePairingFailure: Clearing valid pairing record for device %02X:%02X:%02X:%02X:%02X:%02X",
             record[5],record[4],record[3],record[2],record[1],record[0]);
@@ -75,7 +76,7 @@ void audio_ble_pair_failure(uint8_t conn,uint8_t status) {
         return;
     }
     app_db_transient_pair_failures++;
-    LOG(2u,2637u,0x0a000000u,
+    LOG(2u,G2_FW_SINCE(2, 2, 9, 22, 3049u, 2637u),0x0a000000u,
         "AppDbHandlePairingFailure: Transient failure (0x%02x) - keeping bond record for device %02X:%02X:%02X:%02X:%02X:%02X, occurrence=%lu",
         "[ble.smpdb]AppDbHandlePairingFailure: Transient failure (0x%02x) - keeping bond record for device %02X:%02X:%02X:%02X:%02X:%02X, occurrence=%lu",
         status,record[5],record[4],record[3],record[2],record[1],record[0],app_db_transient_pair_failures);

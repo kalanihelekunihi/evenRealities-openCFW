@@ -20,6 +20,50 @@ static const char fn_calib[] = "HUB_IMUCalibParaInit"; /* ROM 0x77b224 */
 static const char calib_text[] = "IMU Calib Para Init: calibMatrix = %f, %f, %f, %f, %f, %f, %f, %f, %f"; /* ROM 0x6fc9bc */
 static const char calib_short[] = "[sensor_hub]IMU Calib Para Init: calibMatrix = %f, %f, %f, %f, %f, %f, %f, %f, %f"; /* ROM 0x6e9a48 */
 
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* 2.2.9.22 0x4b7d72: the nine-value calibMatrix line is replaced by the NVDB read result plus one line
+ * each for the accel/gyro vectors and the three matrix rows (lines 306..311). */
+static const char ret_text[] = "IMU Calib Para Init: nvdb ret = %u"; /* 2.2.9.22 ROM 0x7806fc */
+static const char ret_short[] = "[sensor_hub]IMU Calib Para Init: nvdb ret = %u"; /* 2.2.9.22 ROM 0x75cc78 */
+static const char acc_text[] = "IMU Calib acc = %f, %f, %f"; /* 2.2.9.22 ROM 0x799180 */
+static const char acc_short[] = "[sensor_hub]IMU Calib acc = %f, %f, %f"; /* 2.2.9.22 ROM 0x7745b8 */
+static const char gyr_text[] = "IMU Calib gyr = %f, %f, %f"; /* 2.2.9.22 ROM 0x79919c */
+static const char gyr_short[] = "[sensor_hub]IMU Calib gyr = %f, %f, %f"; /* 2.2.9.22 ROM 0x7745e0 */
+static const char m0_text[] = "IMU Calib matrix[0] = %f, %f, %f"; /* 2.2.9.22 ROM 0x780720 */
+static const char m0_short[] = "[sensor_hub]IMU Calib matrix[0] = %f, %f, %f"; /* 2.2.9.22 ROM 0x75cca8 */
+static const char m1_text[] = "IMU Calib matrix[1] = %f, %f, %f"; /* 2.2.9.22 ROM 0x780744 */
+static const char m1_short[] = "[sensor_hub]IMU Calib matrix[1] = %f, %f, %f"; /* 2.2.9.22 ROM 0x75ccd8 */
+static const char m2_text[] = "IMU Calib matrix[2] = %f, %f, %f"; /* 2.2.9.22 ROM 0x780768 */
+static const char m2_short[] = "[sensor_hub]IMU Calib matrix[2] = %f, %f, %f"; /* 2.2.9.22 ROM 0x75cd08 */
+
+static void calib_log3(uint32_t line, const char *text, const char *short_text, const float *v) {
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(3u, hub_module, hub_path, fn_calib, line, text,
+                           (double)v[0], (double)v[1], (double)v[2]);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0x0cc00000u, short_text, short_text,
+                                  (double)v[0], (double)v[1], (double)v[2]);
+}
+
+void HUB_IMUCalibParaInit(void) {
+    float accel[3] = {0.0f, 0.0f, 0.0f};
+    float gyro[3] = {0.0f, 0.0f, 0.0f};
+    float m[9];
+    uint32_t ret;
+    audio_uart_lv_memzero_48949c(m, sizeof m);
+    ret = (uint32_t)nvdbSensorCaldataAgRead(accel, gyro, m);
+    (void)semantic_set_orientation_matrix(accel, gyro, m);
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(3u, hub_module, hub_path, fn_calib, 306u, ret_text, ret);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0x0c400000u, ret_short, ret_short, ret);
+    calib_log3(307u, acc_text, acc_short, accel);
+    calib_log3(308u, gyr_text, gyr_short, gyro);
+    calib_log3(309u, m0_text, m0_short, &m[0]);
+    calib_log3(310u, m1_text, m1_short, &m[3]);
+    calib_log3(311u, m2_text, m2_short, &m[6]);
+}
+#else
 void HUB_IMUCalibParaInit(void) {
     float accel[3] = {0.0f, 0.0f, 0.0f}; /* sp+0x5c */
     float gyro[3] = {0.0f, 0.0f, 0.0f};  /* sp+0x50 */
@@ -38,3 +82,4 @@ void HUB_IMUCalibParaInit(void) {
                                   (double)m[4], (double)m[5], (double)m[6], (double)m[7],
                                   (double)m[8]);
 }
+#endif

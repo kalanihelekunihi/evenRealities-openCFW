@@ -3459,6 +3459,13 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Deferred with the conversate rewrite: conversate_ui_action_display_main_page (922 0x5c943c) only adds a tail call into the new 922 block 0x5c71b0 (0x5c74f8 -> 0x5c7478(1)); port together with that added span.
 - Bar il: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ik.
 
+### 2026-12-07 21:37 CST: bar im (pairing-failure lines, IMU calib logs) and reviews
+
+- AppDbHandlePairingFailure (922 0x48457c): 8 log lines +412 (2587.. -> 2999..), display_ble_pair_failure.c.
+- HUB_IMUCalibParaInit (922 0x4b7d72, read in full): the single nine-float calibMatrix line (315) becomes "nvdb ret = %u" (306, the NVDB read result is now kept) plus acc / gyr / matrix[0..2] lines (307..311, level 3, compact 0x0cc00000). 922-only body in sensor_hub_calib.c; checked in the built ELF. Untestable in the sim beyond boot logging.
+- Reviewed only: AttsCsfSetClientChangeAwareState (its new compact record at 0x543336 is in an unreachable branch; the live one was already ported), AttsCsfWriteFeatures (already ported).
+- Bar im: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to il.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper
