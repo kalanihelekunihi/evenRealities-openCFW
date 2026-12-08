@@ -29,6 +29,10 @@ static const char launch_ota_msg[] = "OTA is going, app launch not allowed"; /* 
 static const char launch_ota_short[] = "[service.settings]OTA is going, app launch not allowed"; /* ROM 0x722f58 */
 static const char launch_silent_msg[] = "silent mode, app launch not allowed"; /* ROM 0x759d80 */
 static const char launch_silent_short[] = "[service.settings]silent mode, app launch not allowed"; /* ROM 0x722f90 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char launch_product_msg[] = "product test mode, app launch allowed";
+static const char launch_product_short[] = "[service.settings]product test mode, app launch allowed";
+#endif
 static const char save_fn[] = "SVC_Settings_SaveSettingConfigToKV"; /* ROM 0x759e34 */
 static const char save_msg[] = "save setting config to kv"; /* ROM 0x7716c8 */
 static const char save_short[] = "[service.settings]save setting config to kv"; /* ROM 0x7436fc */
@@ -43,20 +47,29 @@ static uint16_t load_u16(const uint8_t *p)
 
 /* 1 when an application may be launched: always in factory mode, never during OTA
  * or while silent mode is on. */
+/* 2.2.9.22 0x46F136: product test mode now logs "app launch allowed" (level 2, line 92) before
+ * returning 1; lines 96/102 -> 98/104. */
 uint32_t SVC_Settings_AppLaunchCheck(void)
 {
-    if (productModeGet() == 1u)
+    if (productModeGet() == 1u) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+        if (audio_log_flags() & 2u)
+            audio_log_extended(2u, module_tag, source_file, launch_fn, 92u, launch_product_msg);
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            (void)compress_log_output(0x08000000u, launch_product_short, launch_product_short);
+#endif
         return 1u;
+    }
     if (semantic_OtaTransferActive() != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, launch_fn, 0x60u, launch_ota_msg);
+            audio_log_extended(2u, module_tag, source_file, launch_fn, G2_FW_SINCE(2, 2, 9, 22, 98u, 0x60u), launch_ota_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08000000u, launch_ota_short, launch_ota_short);
         return 0u;
     }
     if (settings_get_config()[0x15] == 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, launch_fn, 0x66u, launch_silent_msg);
+            audio_log_extended(2u, module_tag, source_file, launch_fn, G2_FW_SINCE(2, 2, 9, 22, 104u, 0x66u), launch_silent_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08000000u, launch_silent_short, launch_silent_short);
         return 0u;

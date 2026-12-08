@@ -20,6 +20,7 @@ static int nonzero_irk(const uint8_t *p) {
     for(uint32_t i=0;i<16u;i++) if(p[i]!=empty_irk[i]) return 1;
     return 0;
 }
+/* 2.2.9.22 AppLoadResList 0x480220: unchanged body, lines 311/338 -> 337/364. */
 void audio_ble_subsystem_child_479418(void) {
     uint8_t valid=0u;
     for(uint32_t i=0;i<10u;i++) {
@@ -28,7 +29,7 @@ void audio_ble_subsystem_child_479418(void) {
             valid=(uint8_t)(valid+1u);
     }
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x137u, 0x115u),total_message,valid);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 337u, G2_FW_SINCE(2, 2, 7, 14, 0x137u, 0x115u)),total_message,valid);
     uint32_t policy=audio_log_flags();
     if((policy&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,total_short,total_short,valid);
@@ -45,7 +46,7 @@ void audio_ble_subsystem_child_479418(void) {
     if(added!=0u) {
         DmPrivSetAddrResEnable(1u);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 7, 14, 0x152u, 0x130u),enable_message);
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 364u, G2_FW_SINCE(2, 2, 7, 14, 0x152u, 0x130u)),enable_message);
         policy=audio_log_flags();
         if((policy&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,enable_short,enable_short);

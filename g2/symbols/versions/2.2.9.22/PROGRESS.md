@@ -3833,6 +3833,15 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Each one checked against the stock disassembly (ndiff/blcmp plus a full dlit read) and against the built 922 ELF immediates.
 - Bar bc3: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
 
+## 14:44 CST: settings / ring / privacy stage st1 (bar st1)
+
+- SVC_Settings_HeadUpConfig 0x470398: logs the non-master skip (level 2, line 575), clamps the total before HUB_Open and logs "angle=%d calibration=%d total=%d" (line 594, mask 0x0cc00000) instead of the plain open log; close line 600. The old open strings are kept only for old builds.
+- SVC_Settings_InputEventCheck 0x46EEAC / SVC_Settings_AppLaunchCheck 0x46F136: product test mode logs "... allowed" (level 2, lines 31 / 92) before returning 1; lines 37/43/49/55 and 98/104.
+- AppLoadResList 0x480220 (337/364), APP_BleRingSendDataMsg 0x4DA5AA (449/461): line moves only.
+- set_special_buzzer_status: the 0x58F116 remap row is mid-function (real start 0x58f06c). The body is unchanged vs 8.4 (lines 3419/3422/3442 same), so the "log sites removed" note from the last report was wrong. Recorded as a reviewed row.
+- All checked against the stock dlit and against the built 922 ELF immediates (575/594/600, 31..55, 92/98/104, 337/364, 449/461).
+- Bar st1: SAMEDIFF; 2723/2723, 19 unresolved; 924 HCI / 0 faults x4; BINSAME; 8.4/7.14/6.10 SAME.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

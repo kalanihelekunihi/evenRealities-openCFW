@@ -19,12 +19,13 @@ static const char skipped[]="APP_BleRingSendDataMsg skipped: connId=%d, txHdl=0x
 static const char skipped_short[]="[ble.ring]APP_BleRingSendDataMsg skipped: connId=%d, txHdl=0x%04X";
 static const char alloc_failed[]="APP_BleRingSendDataMsg WsfMsgAlloc failed";
 static const char alloc_failed_short[]="[ble.ring]APP_BleRingSendDataMsg WsfMsgAlloc failed";
+/* 2.2.9.22 APP_BleRingSendDataMsg 0x4DA5AA: unchanged body, lines 394/406 -> 449/461. */
 uint32_t audio_uart_ring_ble_send_data_4c4b7e(const void *data,uint32_t length) {
     struct audio_ble_ring_handler_state *state=&audio_ble_ring_handler_state;
     if(state->active==0u || state->service_handles==0 || state->service_handles[0]==0u) {
         uint32_t tx=state->service_handles==0?0u:state->service_handles[0];
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,fn,G2_FW_SINCE(2, 2, 7, 14, 394u, 327u),skipped,state->active,tx);
+            audio_log_extended(2u,module,path,fn,G2_FW_SINCE(2, 2, 9, 22, 449u, G2_FW_SINCE(2, 2, 7, 14, 394u, 327u)),skipped,state->active,tx);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08800000u,skipped_short,skipped_short,
                                         state->active,tx);
@@ -34,7 +35,7 @@ uint32_t audio_uart_ring_ble_send_data_4c4b7e(const void *data,uint32_t length) 
     uint8_t *msg=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(msg==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,fn,G2_FW_SINCE(2, 2, 7, 14, 406u, 339u),alloc_failed);
+            audio_log_extended(1u,module,path,fn,G2_FW_SINCE(2, 2, 9, 22, 461u, G2_FW_SINCE(2, 2, 7, 14, 406u, 339u)),alloc_failed);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,alloc_failed_short,alloc_failed_short);
         audio_ble_tx_complete_notify();
