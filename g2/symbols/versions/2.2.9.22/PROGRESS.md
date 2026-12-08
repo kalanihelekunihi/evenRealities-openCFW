@@ -3869,6 +3869,17 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Choice: accept that mapping (status review -> accept:reviewed, one field in one row of remap.tsv). It is not marked removed. The tracker now counts it as remap-done through the existing 0x5E6736 cite in pb_service_translate.c (remap-done 91, removed-noC 60). reviewed.tsv is unchanged; its 0x5E6736 "unchanged" verdict is correct.
 - The cd3 heading is corrected to 15:00 (box clock).
 
+## 15:14 CST: evenhub IMU rows, BoxDetect, dmAdvActTimeout, _bleSlaveSecReq, ble_diag mis-pairings (bar ds1)
+
+- Evenhub (SendIMUEvent 0x4EB8C2, SendSystemExitEvent 0x4EB9DA, response_imu_ctr 0x4EBFFC): **no live mismatch.** 0x3758/0x38ec -> 0x4088/0x433e are the memset/ostream sizes of the tx message and packet buffer, not field offsets. The C already gates them (EVENHUB_TX_MSG_SIZE / EVENHUB_TX_BUFFER_SIZE in evenhub_data_parser_private.h), and the 922 ELF shows #0x4088/#0x433e. The moved 0x4eb2f2 call is the unlock moving after the send or the failure log (evenhub_tx_encode/evenhub_tx_end, already gated). Lines 299/333/520 are already gated. Only the cites were missing: added in evenhub_data_parser_fp.c and evenhub_data_parser.c, plus a reviewed row for the mid-function row 0x4EBFFC.
+- BoxDetect_SetForceOutBox 0x4BD7E0: already ported (lines 437/442; 0x4744c8(1) and 0x4b2774(1) when forced). Cite added.
+- functions.tsv row APP_BleHwErrorReset -> 0x4CE172 is a mis-pairing: 0x4ce172 is dmAdvActTimeout. The real APP_BleHwErrorReset is 0x4c9658 and was already gated. dmAdvActTimeout: our C had no DM_TRACE_INFO0 "dmAdvActTimeout!" (line 271) for any version. Added for 922 only, with the same level cascade and a level-1 compact record (0x04000000), in display_ble_dm_adv_msg_4ba6ac.c. **Old-version candidate for Kalani:** stock 8.4 0x4be53e has the same trace without the compact arm (log only).
+- _bleSlaveSecReq 0x471EBC (live mismatch, now fixed): stock 922 skips with "SecReq skipped: SMP in progress, connId = %d" (line 394, level 4, 0x10400000) while the flag at 0x2007731d is set. The request log moved to line 397 (old C used 313 on 922). Ported in display_ble_slave_security.c, 922 only.
+- The cd1 compact-arm cites (0x4D0184, 0x4D0374, 0x517E92, 0x4D2BAE, 0x4D2D00) never counted, because those files have no 2.2.9.22 guard. I had not caught this earlier. Added reviewed rows for all five.
+- ble_diag mis-pairings (functions.tsv rows NOT edited): 0x4CBFC0 GPIO0_607F_IRQHandler, 0x4CBC7E bleDelayedStartCback, 0x4CC64A APP_BleAddressGet, 0x4CCB48 appBleStart and 0x4CE16E FUN_004bc314. At those addresses 922 has ble_diag_reset_report, session_begin, conn_params_get, gatt_disc_start and an empty dm adv action, all already ported. The real 922 bodies: GPIO0_607F 0x4c94f4 (vector 75) and APP_BleAddressGet 0x4c9520 both have an empty ndiff vs 8.4; appBleStart 0x4c952c is unchanged; bleDelayedStartCback 0x4c7b30 is gated. Recorded as reviewed rows.
+- Bar ds1 vs base246: SAMEDIFF, 2723/2723 (19 unresolved), 924 HCI / 0 faults in all 4 paired logs, BINSAME, 8.4/7.14/6.10 SAME.
+- Tracker: changed-done 483, changed-todo 18, changed-noC 47, remap-done 92, remap-noC 4.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is

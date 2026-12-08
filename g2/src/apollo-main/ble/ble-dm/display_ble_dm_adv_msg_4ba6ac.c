@@ -102,6 +102,26 @@ static void cfg_trace_directed(void)
     if (level == 1u)
         G2_TRACE_COMPACT_L1(cfg_directed_msg);
 }
+
+/* 2.2.9.22 dmAdvActTimeout 0x4CE172: DM_TRACE_INFO0 "dmAdvActTimeout!" (line 271) at entry, same
+ * level cascade, level-1 compact record 0x04000000. The trace is also in stock 2.2.8.4 0x4be53e
+ * (no compact arm) but missing in our C for old versions; added for 2.2.9.22 only. */
+static const char to_function[] = "dmAdvActTimeout";
+static const char to_msg[] = "dmAdvActTimeout!"; /* ROM 0x7a8210 */
+
+static void to_trace(void)
+{
+    const uint8_t level = cfg_trace_level(cfg_info_tag);
+    if (level == 0u) {
+        if (cfg_trace_fallback())
+            audio_ble_hci_wsf_trace(cfg_info_tag, to_msg);
+        return;
+    }
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(level, cfg_module, cfg_source, to_function, 271u, to_msg);
+    if (level == 1u)
+        G2_TRACE_COMPACT_L1(to_msg);
+}
 #endif
 
 void audio_ble_dm_adv_config_4b9ac0(void *message)
@@ -167,6 +187,9 @@ void audio_ble_dm_adv_stop_4ba0f4(void *message)
 void audio_ble_dm_adv_timeout_4ba342(void *message)
 {
     (void)message;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    to_trace();
+#endif
     if (audio_ble_dm_adv_control[0x1du] == 1u) {
         audio_ble_dm_adv_control[0x1du] = 5u;
         HciLeSetAdvEnableCmd(0u);

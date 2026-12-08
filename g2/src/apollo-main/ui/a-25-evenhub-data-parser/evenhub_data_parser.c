@@ -221,7 +221,8 @@ int32_t evenhub_send_menu_sub_switch_req_4eb7ce(uint32_t parent_id, uint32_t sub
 #endif
 
 /* evenhub_SendSystemExitEvent_cmd: device event, system submessage, event
- * type 7 with the exit value at +0x18. -3 on encode failure. */
+ * type 7 with the exit value at +0x18. -3 on encode failure.
+ * 2.2.9.22 evenhub_SendSystemExitEvent_cmd 0x4EB9DA: 0x4088/0x433e sizes, unlock after send, line 333. */
 int32_t evenhub_send_system_exit_event_4da078(uint32_t value)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();

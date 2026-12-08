@@ -589,3 +589,15 @@ new_address	name	verdict
 0x00608CBC	translate_ui_action_resume literal pool (922)	data only: literal pool after translate_ui_action_resume 0x608ba8, no code
 0x005A452A	translate_ui_action_exit_reminder_59e176	removed row: dropped in 2.2.9.22 (event 8 now runs translate_ui_action_exit_reminder_60874c); 922 builds no longer compile it, translate_ui.c
 0x0058F116	set_special_buzzer_status mid-function	already ported: real start 0x58f06c; body unchanged vs 8.4 0x57bcb8 (lines 3419/3422/3442 same, callees remap 0x4adb98->0x4bd014, 0x5077a8->0x517038); the remap boundary cut off the head
+0x004EBFFC	evenhub_response_imu_ctr_cmd	mid-function row (real start 0x4ebfb4, see that row); 0x4088/0x433e sizes, unlock on both paths and line 520 already ported in evenhub_data_parser.c
+0x004D0184	AppAddDevToResList	compact ERR record only (G2_TRACE_COMPACT_L1, gated in g2_trace_compact.h); cited in pair_event.c (file has no 2.2.9.22 guard)
+0x004D0374	appConnReadRemoteFeatTimerStart	compact ERR record only (G2_TRACE_COMPACT_L1); cited in display_ble_master_remote_feat_timer.c
+0x00517E92	appMasterSecPairCmpl	compact ERR record only (G2_TRACE_COMPACT_L1); cited in child_pair_complete.c
+0x004D2BAE	AppUiDisplayPasskey	compact ERR record only (G2_TRACE_COMPACT_L1); cited in display_ble_pair_ui_diagnostics.c
+0x004D2D00	AppUiDisplayConfirmValue	compact ERR record only (G2_TRACE_COMPACT_L1); cited in display_ble_pair_ui_diagnostics.c
+0x004CE172	dmAdvActTimeout	functions.tsv pairs APP_BleHwErrorReset 8.4 0x4BC430 here by mistake: 922 0x4ce172 is dmAdvActTimeout (remap row 0x4BE53E); its INFO trace line 271 + compact arm ported for 922 in display_ble_dm_adv_msg_4ba6ac.c (bar ds1). Real 922 APP_BleHwErrorReset is 0x4c9658, lines 0x663/0x667 already gated
+0x004CBFC0	ble_diag_reset_report	functions.tsv GPIO0_607F_IRQHandler pairing is wrong: 922 0x4cbfc0 is ble_diag_reset_report (manual recovery urgent log), ported in ble_diag_stats.c. Real GPIO0_607F_IRQHandler is 922 0x4c94f4 (vector 75), ndiff vs 8.4 0x4bc2c0 empty
+0x004CBC7E	ble_diag_session_begin	functions.tsv bleDelayedStartCback pairing is wrong: 922 0x4cbc7e is ble_diag_session_begin, ported in ble_diag_stats.c. Real bleDelayedStartCback is 922 0x4c7b30 (event 0xbc->0xc3, gated)
+0x004CC64A	ble_diag_conn_params_get	functions.tsv APP_BleAddressGet pairing is wrong: 922 0x4cc64a is ble_diag_conn_params_get (table[link&3]), ported in ble_diag_stats.c. Real APP_BleAddressGet is 922 0x4c9520, ndiff vs 8.4 0x4bc2ec empty
+0x004CCB48	ble_diag_gatt_disc_start	functions.tsv appBleStart pairing is wrong: 922 0x4ccb48 is ble_diag_gatt_disc_start (28-B 922 record), ported in ble_diag_stats.c. Real appBleStart is 922 0x4c952c, unchanged
+0x004CE16E	audio_ble_dm_adv_clear_sets_4ba33e	functions.tsv FUN_004bc314 pairing is wrong: 922 0x4ce16e is an empty dm adv action (table 0x7871b8), same empty stub in our C

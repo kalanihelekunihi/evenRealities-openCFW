@@ -1,4 +1,5 @@
-/* Stock Main BoxDetect_SetForceOutBox 0x4ac5a2. */
+/* Stock Main BoxDetect_SetForceOutBox 0x4ac5a2.
+ * 2.2.9.22 BoxDetect_SetForceOutBox 0x4BD7E0: lines 437/442; 0x4744c8(1) and 0x4b2774(1) when forced. */
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 #include "../case-reconnect/case_reconnect_state.h"
