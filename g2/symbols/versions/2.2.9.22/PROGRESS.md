@@ -3561,6 +3561,11 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Old-version list item 5 added (nothing applied).
 - Bar ix: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to iw. Untestable in the sim: the trace output.
 
+### 2026-12-07 23:14 CST: bar iy (DRV_IMUSetSensorParameters, span 0x4b4f5e)
+
+- DRV_IMUSetSensorParameters 922 0x4b4450..0x4b51c0 (changed-noC; span 0x4b4f5e is its tail) against 8.4 0x4a54f8: the callees are the same apart from the log function, the remaining diffs are register allocation and literal pools, and all 23 log lines move +1. imu_icm45608_fp.c: the 23 sites are nested G2_FW_SINCE(2,2,9,22, X+1, <7.14 form>). The C site list was checked in order against the stock list before editing, and the compiled 922 lines were checked afterwards.
+- Bar iy: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / faults 0; bin same; old sims 3/3; oldlink bins identical to ix.
+
 ## Old-version C vs stock: open list for Kalani (one decision; nothing applied)
 
 Places where our 2.2.6.10 / 2.2.7.14 / 2.2.8.4 C differs from the stock image of that version. Each is
