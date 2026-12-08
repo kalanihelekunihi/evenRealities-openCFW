@@ -3431,6 +3431,12 @@ as one piece, with the side menu (0x51EC16) and translate page (0x51F558) alread
 - Reviewed only: APP_BleConnectTimeoutCheckEvt (already ported), _Stodx (unchanged).
 - Bar ih: ident 3 checked, same DIFF set; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink bins identical to ig.
 
+### 2026-12-07 16:25 CST: bar ii (file_open mounted check, file_runtime_initialize lines)
+
+- file_open (922 0x457bf4): stock now returns 0 when the file system is not ready (RAM flag != 1, 0x457bfa). Added for 2.2.9.22 only at the top of audio_file_open (display_file_api.c); checked in the built ELF (cmp #1 / movne r0,#0 / bxne lr). Untestable (file open while unmounted).
+- file_runtime_initialize (922 0x45844c): redirect_init log lines 0x47a -> 0x482 and 0x47e -> 0x486 via G2_FW_SINCE (file_redirect_init_474d9c.c).
+- Bar ii: ident 3 checked, same DIFF set as base246; sim DFU_SAME / HCI 924 / adv 1 display 2 faults 0; bin same; old sims 3/3; oldlink 6.10/7.14/8.4 bins identical to ih.
+
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
 Rows marked Strong (col 9) that disagree with the stock 2.2.9.22 image. Line numbers are functions.tsv lines.
 1. L3021 bleDelayedStartCback 0x4BB476 -> 0x4CBC7E (changed 0.471). 922 0x4cbc7e is the ble_diag session-begin helper

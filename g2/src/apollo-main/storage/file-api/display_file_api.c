@@ -21,7 +21,15 @@ static uint32_t contains(const char *string,char token) {
 static void *context(void *file) {
     return (void *)(uintptr_t)*(uint32_t *)file;
 }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern uint32_t audio_file_ready_200746a8; /* 1 once mounted (2.2.9.22 RAM 0x20076978) */
+#endif
+/* file_open. 2.2.9.22 0x457bf4: returns NULL before the allocation while the filesystem is not
+ * mounted (0x457bfa); the rest is unchanged vs 2.2.8.4 0x475314. */
 void *audio_file_open(const char *path,const char *mode) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    if(audio_file_ready_200746a8!=1u) return 0;
+#endif
     uint8_t *file=(uint8_t *)codec_allocate(96u);
     if(file==0) return 0;
     *(uint32_t *)(void *)file=(uint32_t)(uintptr_t)audio_file_lfs_context;

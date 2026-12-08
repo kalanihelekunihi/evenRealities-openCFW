@@ -172,3 +172,5 @@ new_address	name	verdict
 0x00485778	_thread_exit	ported 2026-12-05 bar ih (msgrx thread exit): ndiff vs 8.4 0x490736: only line 0x10a -> 0x119; G2_FW_SINCE in ble/a-13-ble-msgrx/thread_ble_msgrx.c
 0x004C95F8	APP_BleConnectTimeoutCheckEvt	ported: ndiff vs 8.4 0x4BC3D0: only line 1080 -> 1607; already in ble/ble-connect/display_ble_connect_timeout_check.c
 0x0055B870	_Stodx	unchanged: ndiff vs 8.4 0x5488B4 differs only in disassembled constant data inside the literal area
+0x00457BF4	file_open	ported 2026-12-07 bar ii: ndiff vs 8.4 0x475314: only the new mounted check (audio_file_ready != 1 -> return 0, 0x457bfa); display_file_api.c audio_file_open
+0x0045844C	file_runtime_initialize	ported 2026-12-07 bar ii: ndiff vs 8.4 0x475B60: only redirect_init log lines 0x47a->0x482 / 0x47e->0x486; file_redirect_init_474d9c.c

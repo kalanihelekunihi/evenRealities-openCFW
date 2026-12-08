@@ -1,4 +1,5 @@
-/* Stock redirect mutex initialization, Apollo 0x474d9c. */
+/* Stock redirect mutex initialization, Apollo 0x474d9c. 2.2.9.22 0x45844c (tracker name
+ * file_runtime_initialize): only the two log lines move, 1146/1150 -> 1154/1158. */
 #include <stdint.h>
 
 extern void *g2_codec_redirect_mutex; /* 0x200748f4 (pool 0x474e48) */
@@ -27,7 +28,7 @@ int32_t audio_file_redirect_init_474d9c(void) {
         (void *)(uintptr_t)audio_even_ai_mutex_create_44971c(0);
     if (!g2_codec_redirect_mutex || !g2_codec_heap_mutex) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x47au, failure);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x482u, 0x47au), failure);
         uint32_t flags = audio_log_flags();
         if ((flags & 1u) || (!(flags & 1u) && (audio_log_flags() & 4u)))
             (void)compressed_log_output(0x04000000u, short_failure,
@@ -35,7 +36,7 @@ int32_t audio_file_redirect_init_474d9c(void) {
         return -1;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 0x47eu, success);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x486u, 0x47eu), success);
     uint32_t flags = audio_log_flags();
     if ((flags & 1u) || (!(flags & 1u) && (audio_log_flags() & 4u)))
         (void)compressed_log_output(0x0c000000u, short_success,
