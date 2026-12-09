@@ -504,6 +504,17 @@
   compressed masks 0x08400000/0x0c000000/0x04800000; trace called with (1, retry, 2, ver, first, vret).
 - Untestable on sim: the retry and the trace need a failing touch controller.
 
+## 2026-12-08 21:55 CST: feature 11 (TPL_SendPacket frame count covers the CRC)
+- functions.tsv lists TPL_SendPacket 0x4cf91c (832 B) as removed and added.tsv lists 0x4cea80 (868 B) as a new body;
+  it is the same function (showdiff: register allocation plus two changes). remap.tsv row added.
+- Change 1 (0x4cec02): frame count = (mtu + len + 1) / mtu, was (mtu + len - 1) / mtu, so the two CRC bytes are
+  counted. Change 2 (0x4cec7a): slice = min(mtu, len - offset), 0 once offset >= len (was: last frame len - offset,
+  others mtu). The last frame still gets the CRC and length + 2. So when the CRC does not fit after the last data
+  slice, 2.2.10.10 sends an extra frame with no data and only the CRC (before, the frame overran the MTU by up to
+  2 bytes; e.g. len a multiple of mtu, or len % mtu == mtu - 1). When the CRC fits (len % mtu <= mtu - 2, nonzero)
+  the frame count is unchanged.
+- Ported in transport_protocol_send.c (gated). Our ELF: (len + mtu + 1) / mtu, slice by saturating subtract and min.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

@@ -9,6 +9,7 @@
  * Frames go to the TPL service-0 send callback (row +0x0c); only pipe 0 is
  * served, any other pipe logs "sourceID" and is skipped without an error. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 /* 8-byte frame header, ROM template 0x78ec74 = aa 02 00 00 00 00 00 00. */
 typedef struct {
@@ -100,7 +101,13 @@ uint8_t TPL_SendPacket(uint8_t pipe, uint8_t notify, uint8_t destination_id, uin
     audio_uart_checksum_copy(staged, payload, length);
     uint16_t crc = audio_uart_hand_checksum_49acd4(staged, length, 0);
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 TPL_SendPacket 0x4cec02: the frame count also covers the 2 CRC bytes, so when they do not fit in
+     * the last data frame an extra frame carries them alone. */
+    uint16_t count = (uint16_t)(((int32_t)mtu + (int32_t)length + 1) / (int32_t)mtu);
+#else
     uint16_t count = (uint16_t)(((int32_t)mtu + (int32_t)length - 1) / (int32_t)mtu);
+#endif
     g2_tpl_header_t header = g2_tpl_header_template;
     header.ids = (uint8_t)((header.ids & 0x0fu) | (uint8_t)(destination_id << 4));
     header.sequence = (uint8_t)osKernelGetTickCount();
@@ -110,7 +117,14 @@ uint8_t TPL_SendPacket(uint8_t pipe, uint8_t notify, uint8_t destination_id, uin
 
     for (uint8_t index = 1u; index <= count; ++index) {
         uint16_t offset = (uint16_t)((index - 1u) * mtu);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        /* 2.2.10.10 0x4cec7a: slice = min(mtu, bytes left), 0 once the payload is used up. */
+        uint16_t slice = (offset < length) ? (uint16_t)(length - offset) : 0u;
+        if (mtu < slice)
+            slice = mtu;
+#else
         uint16_t slice = (index == count) ? (uint16_t)(length - offset) : mtu;
+#endif
         header.frame_length = (uint8_t)((index == count) ? slice + 2u : slice);
         header.frame_index = index;
         audio_uart_checksum_copy(frame, &header, sizeof header);
