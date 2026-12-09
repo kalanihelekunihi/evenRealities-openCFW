@@ -116,3 +116,30 @@
 - Bar u5 (no source change, BARDONE 09:03, log build/ws-app-20261122/v230024/bar-u5.log): 922 = t59 ref, ident
   SAMEDIFF, 8.4/7.14/6.10 identical, 1010 = tag build, 2.3.0.24 bin identical to u4, all paired sims match RC=0,
   DFU_SAME, faults 0.
+
+## 2026-12-09 09:23 CST: remaps from log function names
+
+- remap.tsv +25 rows. Most come from pairing functions by the function-name string their log calls load
+  (v230024/fnstr230.py, fnstrremap230.py): 0x4b3e88 -> 0x4b488c 104; NewSessionRequest 0x5e8d80 -> 0x5ebf94
+  134; SessionSwitchRequest 0x5e8cf8 -> 0x5ebee8 172; 0x4b7ac8 -> 0x4b8864 1576; SyncModuleInit 0x461620 ->
+  0x469e58; 0x4613b4 -> 0x469be0; SyncScheduleManagerInit 0x45ff38 -> 0x468754;
+  SyncTimeoutDetectionThreadStartup 0x46009c -> 0x4688b8; Thread_MsgEfsTxByBle 0x47ed8a -> 0x47f1fe 110;
+  Thread_MsgEfsNotifyByBle 0x47edfc -> 0x47f26c 104 (functions.tsv had paired it with the TxByBle body);
+  _bleMasterScanReport 0x4afbbc -> 0x4b0330 1460; _dispatchMsgTxByBle 0x47e5de -> 0x47ea66 932; 0x4ae9fc ->
+  0x4af170 2384; calculate_scroll_position_for_item -> 0x46006c; dashboard_send_notification_status_to_app ->
+  0x4ab0d0; evenhub_SendDeviceEvent_cmd -> 0x4ef958 632; evenhub_SendSystemExitEvent_cmd -> 0x4ef83e; 0x516260
+  -> 0x518774 3336; 0x5a4244 -> 0x5a78a4 2768; terminal_data_recv_handler 0x5fe96c -> 0x6024fc 584;
+  tracepoint_handle_ble_data -> 0x60d1f8 732; ui_Screen1_Deinit -> 0x500000; terminal_action_lock 0x5fe6f6 ->
+  0x601e12 186; terminal_action_unlock 0x5fe726 -> 0x601ecc 96; terminal_request_display 0x5fe73a -> 0x601f2c
+  242.
+- Mispair noted, no row yet: functions.tsv pairs terminal_session_count_clamped 0x606de0 with 0x60a1fc, which is
+  the session id at a filtered index. The real successor is the filtered count 0x60a140 (see 09:03 note).
+- Terminal record layout (corrects the 09:03 note): the session list at cluster +0x9534 is +0 current session,
+  +4 count, +8 temporary record, +0xa0 records of 0x98 bytes (+0 id, +0x88 agent id, +0x8c status, +0x90
+  response timer, +0x94 dismissed). The "+0x128" above is +0xa0 + 0x88. Agents are 10 x 0x48 at +0x925c, count
+  +0x952c, selected agent +0x9530; session list valid at +0xa254, open context applied +0xa255, temporary
+  session +0xa256. Content ring at +0x1050: 64 entries of 0x208, count/head at +0x8200/+0x8202.
+- Triage re-run: real 409, log 28, const 227, reloc 35.
+- Bar u6 (no source change, BARDONE 09:22, log build/ws-app-20261122/v230024/bar-u6.log): 922 = t59 ref, ident
+  SAMEDIFF, 8.4/7.14/6.10 identical, 1010 = tag build, 2.3.0.24 bin identical to u5, all paired sims match RC=0,
+  DFU_SAME, faults 0.
