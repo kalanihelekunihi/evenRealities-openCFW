@@ -1,4 +1,5 @@
-/* Stock SVC_Settings_HeadUpConfig, 0x46c524..0x46c5f2. */
+/* Stock SVC_Settings_HeadUpConfig, 0x46c524..0x46c5f2.
+ * 2.3.0.24 SVC_Settings_HeadUpConfig 0x470580: lines 566/585/591. */
 #include <stdint.h>
 
 extern uint8_t audio_uart_device_role_get(void);
@@ -43,7 +44,7 @@ void audio_setting_head_up_configure_46c524(void)
     if (audio_uart_device_role_get() != 1u) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, 575u, skipped_format);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 566u, 575u), skipped_format);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08000000u, skipped_short, skipped_short);
@@ -61,7 +62,7 @@ void audio_setting_head_up_configure_46c524(void)
         if (total < -90)
             total = -90;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, function, 594u, open_angle_format,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 585u, 594u), open_angle_format,
                                angle_cfg, (int32_t)word(config + 0x10u), total);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
@@ -87,7 +88,7 @@ void audio_setting_head_up_configure_46c524(void)
 #endif
     } else {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 600u, 0x24cu), close_format);
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 591u, G2_FW_SINCE(2, 2, 9, 22, 600u, 0x24cu)), close_format);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x0c000000u, close_short, close_short);

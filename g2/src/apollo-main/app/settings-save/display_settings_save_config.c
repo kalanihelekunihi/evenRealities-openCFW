@@ -1,4 +1,5 @@
-/* Native 0x46be7c and 0x448e34: changed-settings CRC and event request. */
+/* Native 0x46be7c and 0x448e34: changed-settings CRC and event request.
+ * 2.3.0.24 SVC_Settings_SaveSettingConfigToKVCheck 0x46feb8: line 334. */
 #include <stdint.h>
 extern uint8_t audio_settings_config_live[]; /* 26-byte CRC prefix, larger RAM object at 0x20072da8 */
 extern uint8_t *audio_settings_config_previous; /* pointer cell RAM 0x20003700 */
@@ -35,7 +36,7 @@ void SVC_Settings_SaveSettingConfigToKVCheck(void) {
     uint16_t old=(uint16_t)previous[24]|((uint16_t)previous[25]<<8);
     if(old!=crc) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 343u, 341u),message);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 334u, G2_FW_SINCE(2, 2, 9, 22, 343u, 341u)),message);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,short_message,short_message);
         audio_settings_signal_save();

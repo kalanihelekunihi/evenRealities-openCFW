@@ -1,5 +1,7 @@
-/* Native SVC_Settings_RequestLeftVersion 0x46ba02, 500-tick rate limit. */
+/* Native SVC_Settings_RequestLeftVersion 0x46ba02, 500-tick rate limit.
+ * 2.3.0.24 SVC_Settings_RequestLeftVersion 0x46fabc: lines 242/246, left version at +0x40. */
 #include <stdint.h>
+#include "g2_settings_live.h"
 #include "../../include/g2_fw_version.h"
 extern uint8_t audio_settings_config_live[]; /* RAM 0x20072da8 */
 extern uint32_t audio_settings_left_version_last_request_tick; /* RAM 0x20074994 */
@@ -20,7 +22,7 @@ static const char fail_short[]="[service.settings]request left version send fail
 /* Stock 0x46BA02 (SVC_Settings_RequestLeftVersion); 2.2.9.22 0x46f844..0x46f926 (row 0x46f8a6 is mid-function):
  * same body as 8.4 0x46c01a, lines +2 (245/249) */
 void audio_settings_request_left_version(void) {
-    if(audio_uart_device_role_get()!=1u||audio_settings_config_live[0x44u]!=0u) return;
+    if(audio_uart_device_role_get()!=1u||audio_settings_config_live[G2_LIVE_HI(0x44u)]!=0u) return;
     uint32_t now=g2_flashdb_candidate_tick();
     uint32_t previous=audio_settings_left_version_last_request_tick;
     if(previous!=0u&&(uint32_t)(now-previous)<500u) return;
@@ -31,12 +33,12 @@ void audio_settings_request_left_version(void) {
     if(status==0) {
         audio_settings_left_version_last_request_tick=now;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 249u, 247u),request_message);
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 246u, G2_FW_SINCE(2, 2, 9, 22, 249u, 247u)),request_message);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0c000000u,request_short,request_short);
     } else {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 245u, 243u),fail_message,status);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 242u, G2_FW_SINCE(2, 2, 9, 22, 245u, 243u)),fail_message,status);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,fail_short,fail_short,status);
     }

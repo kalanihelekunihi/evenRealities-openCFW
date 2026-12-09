@@ -1,5 +1,7 @@
-/* Native manual brightness path 0x46c1c8..0x46c212; ALS getter 0x4ae946. */
+/* Native manual brightness path 0x46c1c8..0x46c212; ALS getter 0x4ae946.
+ * 2.3.0.24 settings_set_brightness_level 0x470212: ALS scale +0x20, ALS-dirty +0x28. */
 #include <stdint.h>
+#include "g2_settings_live.h"
 extern uint8_t audio_settings_config_live[]; /* stock RAM 0x20072da8 */
 extern uint32_t audio_quicklist_tick_now(void); /* native 0x44a1c6 */
 extern uint32_t audio_als_manual_set_brightness_4ae81c(uint32_t);
@@ -23,9 +25,9 @@ uint32_t audio_setting_manual_brightness_46c1c8(uint32_t value) {
     if(audio_settings_config_live[2]!=0u) {
         *(uint32_t *)(void *)(audio_settings_config_live+4u)=audio_quicklist_tick_now();
         if(audio_als_manual_set_brightness_4ae81c(value)==0u) {
-            *(uint32_t *)(void *)(audio_settings_config_live+0x24u)=
+            *(uint32_t *)(void *)(audio_settings_config_live+G2_LIVE_HI(0x24u))=
                 audio_setting_als_scale_get_4ae946();
-            audio_settings_config_live[0x2cu]=1u;
+            audio_settings_config_live[G2_LIVE_HI(0x2cu)]=1u;
             audio_uart_hand_mismatch_448e34();
         }
     }

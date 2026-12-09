@@ -6,8 +6,10 @@
  *
  * Live settings record RAM 0x20072da8: +0x15 silent mode, +0x18 CRC16 of the first
  * 24 bytes, +0x20 ALS scale block (12 bytes, scale_q10 at +0x24), +0x2c ALS-dirty flag,
- * +0x44 runtime block (left-side version string, 9 bytes). */
+ * +0x44 runtime block (left-side version string, 9 bytes). 2.3.0.24 fields from +0x1c
+ * are 4 lower (g2_settings_live.h); its service_settings.c lines here are -1 (launch) and -9. */
 #include <stdint.h>
+#include "g2_settings_live.h"
 
 extern uint8_t audio_settings_config_live[];  /* RAM 0x20072da8 */
 extern uint8_t *audio_settings_config_previous; /* RAM 0x20003700 (manager 0x200036fc +4), last saved copy */
@@ -54,7 +56,7 @@ uint32_t SVC_Settings_AppLaunchCheck(void)
     if (productModeGet() == 1u) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, launch_fn, 92u, launch_product_msg);
+            audio_log_extended(2u, module_tag, source_file, launch_fn, G2_FW_SINCE(2, 3, 0, 24, 91u, 92u), launch_product_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08000000u, launch_product_short, launch_product_short);
 #endif
@@ -62,14 +64,14 @@ uint32_t SVC_Settings_AppLaunchCheck(void)
     }
     if (semantic_OtaTransferActive() != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, launch_fn, G2_FW_SINCE(2, 2, 9, 22, 98u, 0x60u), launch_ota_msg);
+            audio_log_extended(2u, module_tag, source_file, launch_fn, G2_FW_SINCE(2, 3, 0, 24, 97u, G2_FW_SINCE(2, 2, 9, 22, 98u, 0x60u)), launch_ota_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08000000u, launch_ota_short, launch_ota_short);
         return 0u;
     }
     if (settings_get_config()[0x15] == 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, launch_fn, G2_FW_SINCE(2, 2, 9, 22, 104u, 0x66u), launch_silent_msg);
+            audio_log_extended(2u, module_tag, source_file, launch_fn, G2_FW_SINCE(2, 3, 0, 24, 103u, G2_FW_SINCE(2, 2, 9, 22, 104u, 0x66u)), launch_silent_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08000000u, launch_silent_short, launch_silent_short);
         return 0u;
@@ -79,35 +81,37 @@ uint32_t SVC_Settings_AppLaunchCheck(void)
 
 uint8_t *settings_get_runtime(void)
 {
-    return audio_settings_config_live + 0x44; /* RAM 0x20072dec */
+    return audio_settings_config_live + G2_LIVE_HI(0x44u); /* RAM 0x20072dec */
 }
 
 /* Write the live record to KV when its CRC differs from the saved copy. */
+/* 2.3.0.24 SVC_Settings_SaveSettingConfigToKV 0x46ff30: line 348. */
 uint32_t SVC_Settings_SaveSettingConfigToKV(void)
 {
     if (load_u16(audio_settings_config_previous + 0x18) == load_u16(audio_settings_config_live + 0x18))
         return 0u;
     (void)SVC_KvdbWriteSetting(audio_settings_config_live);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, save_fn, G2_FW_SINCE(2, 2, 9, 22, 0x165u, 0x163u), save_msg);
+        audio_log_extended(3u, module_tag, source_file, save_fn, G2_FW_SINCE(2, 3, 0, 24, 348u, G2_FW_SINCE(2, 2, 9, 22, 0x165u, 0x163u)), save_msg);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c000000u, save_short, save_short);
     SVC_Settings_DumpSettingConfig();
     return 0u;
 }
 
+/* 2.3.0.24 SVC_Settings_SaveAlsScaleToKV 0x46ffa4: line 361, ALS block +0x1c. */
 uint32_t SVC_Settings_SaveAlsScaleToKV(void)
 {
     uint8_t *live = audio_settings_config_live;
-    if (live[0x2c] == 0u)
+    if (live[G2_LIVE_HI(0x2cu)] == 0u)
         return 0u;
-    (void)SVC_KvdbWriteAlsScale(live + 0x20);
-    live[0x2c] = 0u;
+    (void)SVC_KvdbWriteAlsScale(live + G2_LIVE_HI(0x20u));
+    live[G2_LIVE_HI(0x2cu)] = 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, als_fn, G2_FW_SINCE(2, 2, 9, 22, 0x172u, 0x170u), als_msg,
-                           *(const int32_t *)(const void *)(live + 0x24));
+        audio_log_extended(3u, module_tag, source_file, als_fn, G2_FW_SINCE(2, 3, 0, 24, 361u, G2_FW_SINCE(2, 2, 9, 22, 0x172u, 0x170u)), als_msg,
+                           *(const int32_t *)(const void *)(live + G2_LIVE_HI(0x24u)));
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, als_short, als_short,
-                                  *(const int32_t *)(const void *)(live + 0x24));
+                                  *(const int32_t *)(const void *)(live + G2_LIVE_HI(0x24u)));
     return 0u;
 }

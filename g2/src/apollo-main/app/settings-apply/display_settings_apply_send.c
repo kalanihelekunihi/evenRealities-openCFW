@@ -24,6 +24,8 @@ void audio_settings_send_config_to_peer(void) {
         (void)audio_settings_copy_text(packet+36u,audio_settings_version_text,9u);
     }
     audio_uart_checksum_copy(packet+4u,audio_settings_config_live,28u);
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* 2.3.0.24 settings_send_config_to_peer 0x46f9f0: no terminal-mode word */
     *(uint32_t *)(void *)(packet+32u)=*(const uint32_t *)(const void *)(audio_settings_config_live+28u);
+#endif
     (void)audio_settings_send_peer_packet(9u,packet,48u,0u,5u);
 }

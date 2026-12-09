@@ -611,3 +611,43 @@ manager, terminal command, connect params) were already gated by earlier commits
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 17:00 CST: settings live-record layout (fields from +0x1c down by 4) and service_settings.c lines
+
+This completes the terminal-mode removal from 0bf5dd5ed. Because 2.3.0.24 drops the 4-byte terminal-mode word
+at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
+- I read the new offsets from every stock use of the live record (literal 0x20075e08 in the settings
+  module, plus all settings_get_config callers that changed):
+  - ALS block +0x1c, ALS scale +0x20, ALS-dirty +0x28
+  - dashboard-running word +0x30
+  - battery level / charging +0x34 / +0x38
+  - calibration word +0x3c
+  - left version +0x40 (its tail byte +0x49)
+- Mechanism: a new header, include/g2_settings_live.h, defines G2_LIVE_HI(off), which is
+  G2_FW_SINCE(2, 3, 0, 24, off - 4, off). Every use of an offset of 0x1c or above goes through it:
+  - manual brightness, version update/request, the checks file (runtime getter, ALS save)
+  - full status, the setting UI calibration word, the head-up calibration reset
+  - the battery callback, and the dashboard init/exit (offsets only; the dashboard line remap is part of the
+    dashboard batch)
+- settings_send_config_to_peer 0x46f9f0 no longer copies the terminal-mode word.
+- DumpSettingConfig 0x46f568 prints 16 lines, 171..186. The terminal_mode line is gone and the ALS scale is read
+  at +0x20.
+- service_settings.c lines in 2.3.0.24:
+  - -1: UledCtrlCheck, AppLaunchCheck, BatteryCallback
+  - -3: SyncVersionOnlySend, Request/UpdateLeftVersion
+  - -9: SaveSettingConfigToKV(Check), SaveAlsScaleToKV, AutoBrightnessOpen/Close, GetMaxLum,
+    BrightnessLevelToLumAndCurrent, HeadUpConfig
+  - setting.c is -4: Setting_ui_event_handler 769, setting_handle_head_up_setting 358..379.
+- SVC_Settings_GetMaxLum, which functions.tsv lists as removed, is at 0x47028c. The row FUN_004700a0 holds its
+  first 34 bytes.
+- Line check: OK for all 17 changed functions; the dump base is 171. The normalized fdiff shows only
+  literal-pool noise for Open/Close/SaveKV/SaveCheck/Update/Request/set_brightness_level.
+- Tracker:
+  - track6.py now treats a file that uses G2_LIVE_HI as guarded.
+  - changed-todo 271 -> 254, changed-done 183 -> 200, const-todo 111 -> 109 (UledCtrlCheck, AppLaunchCheck),
+    removed-todo 24 -> 23 (GetMaxLum).
+
+- Bar u18 (16:59-17:06 CST, log v230024/bar-u18.log, TOOLCHECK line first: tools/build sha 6a8df74c unchanged,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).

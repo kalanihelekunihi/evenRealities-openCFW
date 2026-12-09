@@ -16,6 +16,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include "g2_fw_version.h"
+#include "g2_settings_live.h"
 
 #define DASHBOARD_APP 1u
 #define ROLE_1 1u
@@ -508,7 +509,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
             audio_log_extended(4u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 1135u, 0x443u), ui_init);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, ui_init_short, ui_init_short);
-        *(uint32_t *)(void *)(settings_get_config() + 0x34) = 1u;
+        *(uint32_t *)(void *)(settings_get_config() + G2_LIVE_HI(0x34u)) = 1u;
 #if !G2_FW_AT_LEAST(2, 2, 9, 22)
         setting_notify_device_status_to_app();
 #endif
@@ -634,7 +635,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
             CB_BLE_STATUS_UnregisterCallback(BleConnectStatusNotifyCallback_49e486);
             CB_ANCC_UnregisterMsgCountCallback(dashboard_msg_count_callback_49c2b0);
             CB_CHG_UnregisterBatInfoCallback(dashboard_battery_callback_49c3d8);
-            *(uint32_t *)(void *)(settings_get_config() + 0x34) = 0u;
+            *(uint32_t *)(void *)(settings_get_config() + G2_LIVE_HI(0x34u)) = 0u;
             setting_notify_device_status_to_app();
         }
         audio_uart_service_prepare9(0u);

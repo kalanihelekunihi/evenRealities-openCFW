@@ -1,5 +1,7 @@
-/* Native setting_build_full_status_package 0x49b4da, 104-byte layout. */
+/* Native setting_build_full_status_package 0x49b4da, 104-byte layout.
+ * 2.3.0.24 setting_build_full_status_package 0x4aa24e: live fields from +0x1c are 4 lower. */
 #include <stdint.h>
+#include "g2_settings_live.h"
 extern uint8_t audio_settings_config_live[]; /* RAM 0x20072da8, >=0x4f bytes */
 extern uint8_t audio_settings_last_message_state[]; /* RAM 0x20072608 */
 extern const uint8_t audio_settings_right_version_text[11]; /* ROM 0x78b7bc */
@@ -54,7 +56,7 @@ uint32_t audio_settings_build_full_status(uint8_t *packet) {
     store32(packet+0x14u,config[8]);
     store32(packet+0x18u,config[9]);
     (void)audio_settings_copy_text(packet+0x28u,audio_settings_right_version_text,11u);
-    uint8_t *left_version=config+0x44u;
+    uint8_t *left_version=config+G2_LIVE_HI(0x44u);
     if(left_version[0]==0u) {
         if((audio_log_flags()&2u)!=0u)
             audio_log_extended(2u,module,path,function,209u,left_empty);
@@ -74,16 +76,16 @@ uint32_t audio_settings_build_full_status(uint8_t *packet) {
     store32(packet+0x38u,word(config+0x0cu));
     store32(packet+0x40u,config[0x14u]);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,225u,device_message,word(config+0x34u),word(config+0x38u),word(config+0x3cu),config[0x15u]);
+        audio_log_extended(4u,module,path,function,225u,device_message,word(config+G2_LIVE_HI(0x34u)),word(config+G2_LIVE_HI(0x38u)),word(config+G2_LIVE_HI(0x3cu)),config[0x15u]);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
-        (void)compressed_log_output(0x11000000u,device_short,device_short,word(config+0x34u),word(config+0x38u),word(config+0x3cu),config[0x15u]);
-    store32(packet+0x44u,word(config+0x34u));
-    store32(packet+0x48u,word(config+0x38u));
-    store32(packet+0x4cu,word(config+0x3cu));
+        (void)compressed_log_output(0x11000000u,device_short,device_short,word(config+G2_LIVE_HI(0x34u)),word(config+G2_LIVE_HI(0x38u)),word(config+G2_LIVE_HI(0x3cu)),config[0x15u]);
+    store32(packet+0x44u,word(config+G2_LIVE_HI(0x34u)));
+    store32(packet+0x48u,word(config+G2_LIVE_HI(0x38u)));
+    store32(packet+0x4cu,word(config+G2_LIVE_HI(0x3cu)));
     store32(packet+0x50u,config[0x15u]);
     store32(packet+0x54u,config[0x16u]);
     store32(packet+0x58u,config[0x17u]);
-    store32(packet+0x5cu,word(config+0x40u));
+    store32(packet+0x5cu,word(config+G2_LIVE_HI(0x40u)));
     uint32_t unread=audio_settings_unread_message_count();
     store32(packet+0x64u,unread);
     if((audio_log_flags()&2u)!=0u)

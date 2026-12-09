@@ -1,5 +1,7 @@
-/* Native Setting_ui_event_handler 0x467e68..0x467f02. */
+/* Native Setting_ui_event_handler 0x467e68..0x467f02.
+ * 2.3.0.24 Setting_ui_event_handler 0x46d2d8: line 769, calibration word +0x3c. */
 #include <stdint.h>
+#include "g2_settings_live.h"
 
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *,
@@ -27,8 +29,8 @@ uint64_t audio_uart_registry_callback_467e68(uint32_t event, uint32_t unused,
     (void)unused;
     if (event == 2u) {
         if ((audio_log_flags() & 2u) != 0u) {
-            parameter = 0x305u;
-            audio_log_extended(4u, module, path, function, 0x305u, start_message);
+            parameter = G2_FW_SINCE(2, 3, 0, 24, 769u, 0x305u);
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 769u, 0x305u), start_message);
         }
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
@@ -38,10 +40,10 @@ uint64_t audio_uart_registry_callback_467e68(uint32_t event, uint32_t unused,
             audio_uart_calibration_snapshot_200749a8;
     } else if (event == 3u) {
         audio_uart_hub_calibration_success_display_4a76e4();
-        *(uint32_t *)(void *)(audio_settings_get_config_46b44c() + 0x40u) = 1u;
+        *(uint32_t *)(void *)(audio_settings_get_config_46b44c() + G2_LIVE_HI(0x40u)) = 1u;
         (void)audio_settings_notify_device_status();
     } else if (event == 5u) {
-        *(uint32_t *)(void *)(audio_settings_get_config_46b44c() + 0x40u) = 0u;
+        *(uint32_t *)(void *)(audio_settings_get_config_46b44c() + G2_LIVE_HI(0x40u)) = 0u;
         audio_uart_calibration_status_2007501c = 0u;
         (void)audio_settings_notify_recalibration_status_49beac(1u);
         (void)audio_settings_notify_device_status();

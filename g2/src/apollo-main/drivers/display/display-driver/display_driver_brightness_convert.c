@@ -1,4 +1,5 @@
-/* Apollo brightness-to-current/luminance 0x46c410..0x46c501. Candidate. */
+/* Apollo brightness-to-current/luminance 0x46c410..0x46c501. Candidate.
+ * 2.3.0.24 SVC_Settings_BrightnessLevelToLumAndCurrent 0x470460: lines 548/558. */
 #include <stdint.h>
 extern uint32_t display_driver_brightness_max_lum_46c23c(void); /* lower body pending */
 extern uint32_t audio_log_flags(void);
@@ -21,7 +22,7 @@ uint32_t display_driver_case4_read(uint32_t brightness,uint32_t *current,uint32_
         uint32_t lum=numerator/28u+333u;
         *luminance=lum;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x22du, 0x223u),lum_text,level,lum,max_lum);
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 548u, G2_FW_SINCE(2, 2, 9, 22, 0x22du, 0x223u)),lum_text,level,lum,max_lum);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0cc00000u,lum_compact,lum_compact,level,lum,max_lum);
     } else {
@@ -29,7 +30,7 @@ uint32_t display_driver_case4_read(uint32_t brightness,uint32_t *current,uint32_
         *current=amperage;
         *luminance=max_lum;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 0x237u, 0x22du),current_text,level,amperage,max_lum);
+            audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 558u, G2_FW_SINCE(2, 2, 9, 22, 0x237u, 0x22du)),current_text,level,amperage,max_lum);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0cc00000u,current_compact,current_compact,level,amperage,max_lum);
     }

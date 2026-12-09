@@ -1,4 +1,5 @@
-/* Apollo SVC_Settings_UledCtrlCheck 0x46b238..0x46b333. Candidate. */
+/* Apollo SVC_Settings_UledCtrlCheck 0x46b238..0x46b333. Candidate.
+ * 2.3.0.24 SVC_Settings_UledCtrlCheck 0x46f306: lines 69/75/81. */
 #include <stdint.h>
 extern uint32_t audio_uart_command_pending(void); /* selected 0x4abe60 */
 extern uint32_t audio_ota_transfer_active(void); /* selected 0x4487ac */
@@ -26,13 +27,13 @@ static void denied(uint32_t line,const char *message,const char *short_message) 
 uint32_t display_driver_dispatch_gate(void) {
     if(audio_uart_command_pending()==1u) return 1u;
     if(audio_ota_transfer_active()!=0u) {
-        denied(G2_FW_SINCE(2, 2, 9, 22, 0x46u, 0x45u),ota,ota_compact);return 0u;
+        denied(G2_FW_SINCE(2, 3, 0, 24, 69u, G2_FW_SINCE(2, 2, 9, 22, 0x46u, 0x45u)),ota,ota_compact);return 0u;
     }
     if(display_driver_wear_detect_49eb96()==0u) {
-        denied(G2_FW_SINCE(2, 2, 9, 22, 0x4cu, 0x4bu),wear,wear_compact);return 0u;
+        denied(G2_FW_SINCE(2, 3, 0, 24, 75u, G2_FW_SINCE(2, 2, 9, 22, 0x4cu, 0x4bu)),wear,wear_compact);return 0u;
     }
     if(audio_uart_case_status()==1u) {
-        denied(G2_FW_SINCE(2, 2, 9, 22, 0x52u, 0x51u),boxed,boxed_compact);return 0u;
+        denied(G2_FW_SINCE(2, 3, 0, 24, 81u, G2_FW_SINCE(2, 2, 9, 22, 0x52u, 0x51u)),boxed,boxed_compact);return 0u;
     }
     return 1u;
 }
