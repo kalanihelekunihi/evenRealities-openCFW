@@ -57,29 +57,53 @@ uint64_t audio_ble_privacy_erase_storage_body(uint32_t entry0, uint32_t entry1,
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x10400000u, erase_success_short, erase_success_short, 0u);
     }
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x4808dc: returns 1 when the flash program succeeded, else 0. */
+    (void)entry0; (void)entry1;
+    return result == 0u ? 1u : 0u;
+#else
     return ((uint64_t)entry1 << 32u) | entry0;
+#endif
 }
 
 uint64_t audio_ble_privacy_erase_storage(void) __attribute__((alias("audio_ble_privacy_erase_storage_body")));
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void ble_diag_bond_cleared(uint8_t link); /* 2.2.10.10 0x4d0148 */
+#endif
 uint64_t audio_ble_privacy_reset_local_body(uint32_t entry0, uint32_t entry1,
                                              uint32_t entry2, uint32_t entry3)
 {
     (void)entry0; (void)entry1;
     if (audio_log_flags() & 2u) {
-        entry2 = G2_FW_SINCE(2, 2, 9, 22, 0x743u, G2_FW_SINCE(2, 2, 7, 14, 0x5c6u, 0x45au));
+        entry2 = G2_FW_SINCE(2, 2, 10, 10, 1878u, G2_FW_SINCE(2, 2, 9, 22, 0x743u, G2_FW_SINCE(2, 2, 7, 14, 0x5c6u, 0x45au)));
         entry3 = (uint32_t)(uintptr_t)delete_message;
-        audio_log_extended(4u, module, source, delete_function, G2_FW_SINCE(2, 2, 9, 22, 0x743u, G2_FW_SINCE(2, 2, 7, 14, 0x5c6u, 0x45au)), delete_message);
+        audio_log_extended(4u, module, source, delete_function, G2_FW_SINCE(2, 2, 10, 10, 1878u, G2_FW_SINCE(2, 2, 9, 22, 0x743u, G2_FW_SINCE(2, 2, 7, 14, 0x5c6u, 0x45au))), delete_message);
     }
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10000000u, delete_short, delete_short);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x483ed4: rows in use, valid and holding keys (low nibble of +0x2e) are counted before the
+     * wipe; after a successful flash erase each one is reported to the diag counters as a cleared bond
+     * (ble_diag_bond_cleared(1), once per row). */
+    uint8_t bonded = 0u;
+#endif
     for (uint32_t i = 0; i < 10u; ++i) {
         uint8_t *row = audio_ble_privacy_rows + i * 200u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        if (row[0x2fu] != 0u && row[0x30u] != 0u && (row[0x2eu] & 0x0fu) != 0u) ++bonded;
+#endif
         row[0x2fu] = 0u;
         row[0x30u] = 0u;
         audio_uart_buffer_zero(row, 6u, 0u);
     }
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if ((uint8_t)audio_ble_privacy_erase_storage() != 0u) {
+        for (; bonded != 0u; --bonded) ble_diag_bond_cleared(1u);
+    }
+#else
     (void)audio_ble_privacy_erase_storage();
+#endif
     return ((uint64_t)entry3 << 32u) | entry2;
 }
 

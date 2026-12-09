@@ -607,6 +607,21 @@ log-todo 40, log-unres 14, const-real 10).
 Counts: done 228 (log-done 121, pool-noise 43, equiv 36, cited 24, reviewed 4); open 125 (real-todo 68,
 log-todo 41, log-unres 6, const-real 10).
 
+## 2026-12-08 23:55 CST: feature 13 (AppDbDeleteAllRecords reports wiped bonds to the diag counters)
+- One of the 5 rows that could not be re-paired: the size change is real.
+- AppDbDeleteAllRecords 0x483e90 (922 0x482b8c): before wiping the ten 200-byte rows it counts the ones in use
+  (+0x2f), valid (+0x30) and holding keys (low nibble of +0x2e). After the wipe, if _evenEraseAllBondInfo
+  reports success it calls ble_diag_bond_cleared(1) (0x4d0148, sec[0].cleared++ under the IRQ lock) once per
+  counted row. Log line 1859 -> 1878.
+- _evenEraseAllBondInfo 0x480822 (922 0x47f56a): now returns 1 when the flash program succeeded, 0 otherwise
+  (stock 0x4808dc); logs unchanged (202/204).
+- display_ble_privacy_erase_all.c, all gated. objdump: the count loop tests +0x2f/+0x30/+0x2e, then erase,
+  cbz on its result, loop on ble_diag_bond_cleared; erase ends in cmp/cset eq. hunkcheck OK for both rows.
+- Trigger: the pairing-failure path (display_ble_pair_failure_reason.c calls AppDbDeleteAllRecords) and any
+  full bond wipe. Untestable on the simulator (no bonds), checked by disassembly.
+Counts: done 230 (log-done 121, pool-noise 43, equiv 36, cited 26, reviewed 4); open 123 (real-todo 66,
+log-todo 41, log-unres 6, const-real 10).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
@@ -622,6 +637,8 @@ log-todo 41, log-unres 6, const-real 10).
   TPL_SendPacket listed removed, is 0x4cea80 (feature 11).
 
 ## Untestable on the simulator (needs hardware)
+- AppDbDeleteAllRecords bond count -> ble_diag_bond_cleared (feature 13): needs stored bonds and a real flash
+  erase; checked by disassembly only.
 - TouchUpdateFirmwareCheck (feature 9): writes the touch controller flash; the sim has no touch controller, so the
   8-word failure records are checked by disassembly only.
 - DRV_TouchSaveProximityBaseline retry and the touch trace (feature 10): need a touch controller that fails the
