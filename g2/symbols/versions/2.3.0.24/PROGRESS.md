@@ -256,3 +256,42 @@ Notes kept during the port (times are CST), checked file by file against the 2.3
   1010 = tag build, all build/link rc=0 (19 unresolved), paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
   Object ident check IDENTDIFF: the only differences are 39 NEW lines, the 13 new *_230.c units in 6.10/7.14/8.4, which
   compile to empty objects below 2.3.0.24 (0 bytes, 0 symbols in every old build); no changed or missing objects.
+
+## 2026-12-09 13:00 CST: ident check counts empty NEW objects as SAME
+- After u7 (686cd1d47, user-accepted IDENTDIFF), the bar's object ident check was changed, base246 kept as is.
+  v22922/ident2.sh lists a NEW object that is empty in that build (0 text+data+bss bytes, 0 symbols) as
+  NEWEMPTY[v] instead of NEW[v]; v22922/identcmp.sh (now called by v230024/bar.sh) drops NEWEMPTY lines from the
+  current list and the matching NEW lines from base246, and requires every other line to match.
+- Recheck on the u7 objects (v230024/ident-u7-recheck.out): SAMEDIFF. 42 NEWEMPTY: the 13 *_230.c units in
+  6.10/7.14/8.4, plus 3 base246 NEW entries that are empty in 6.10 (teleprompt_line_cache, teleprompt_line_view,
+  ble_diag_stats). Negative tests: a non-empty NEW object and a missing DIFF line both still give IDENTDIFF.
+
+## 2026-12-09 13:20 CST: terminal slices B/C/D (rows, query, pb service)
+- Rows and query (slice B/C): content entries now carry one kind byte at +0 (1..5) and text at +1.
+  terminal_row_children (row_color, row_image), terminal_row_image_hint, terminal_row_bind and terminal_item_height
+  read the 2.3.0.24 entry under G2_FW_SINCE/#if (stock 0x608952/0x6089ac/0x60896c/0x6089f6/0x608b0c); the row
+  images are pixel-identical to 1010 (img230 0x7a907c, 0x7a6388, 0x7a8e68). terminal_query_indicator (0x609748) and
+  terminal_query_height (0x60985e) still used old UI offsets; now TUI_OFF.
+- Session list (slice B): terminal_ui_action_session_list_scroll 0x60afac: log line 716 (the index helper
+  0x60a13c is a bare sign extension).
+- pb terminal service (slice D): the 2.3.0.24 message is new (root descriptor 0x7b35b0, 31 fields, largest tag 41).
+  terminal_tx_pb_descriptor.c carries the 2.3.0.24 graph under #if, emitted by v230024/pbgraph230.py from the stock
+  image (the same script reproduces the 2.2.6.10 graph in the file line for line); v230024/pbgraphcmp230.py finds our
+  built graph GRAPH_SAME as stock 2.3.0.24 (32 descriptors) and GRAPH_DIFF for our 1010 build.
+  terminal_encode_and_send 0x5eb7b0: staging 0x884, encoded 0x8be, tags 20..33 and 40 (sizes 1/1/1/8/4/8/4/1/12/4/4/8/
+  4/40/1), log lines 95/102. RxFrameDataProcess 0x5eb9aa: zeroes the 0x884-byte message first, lines 124/132/139.
+  The ring-connect buffer is 0x884 bytes at 2.3.0.24 (stock 0x20108720..0x20108fa4); it was 0x850, which the new
+  decode would have overrun. Encoders: CommResp 0x5ebb18 (151/154, tag 40), OverlayFocus 0x5ec264 (330, tag 31),
+  QueryReply 0x5ebd90 (208/212, tag 23), ListFocus 0x5ec1dc (315, tag 30), NewSessionCancel 0x5ec09c (283, tag 27),
+  TerminalActionMutex init 0x601daa (157). Every constant checked in our build by objdump.
+- functions.tsv mispairs (rows left as they are): 0x5ebf3e "SessionSwitchRequest" is inside the encoder that starts
+  at 0x5ebee8; 0x5ec01a "NewSessionRequest" is AgentFilterSync (tag 29, line 270); NewSessionRequest is 0x5ebf94
+  (tag 26, line 256). Both are ported; the const row for 0x5ec01a stays const-todo because its pairs are the mispair.
+- reviewed.tsv (new): 43 terminal rows, each with its evidence (tuioff230 TUIONLY + oursig230 OK, or stock body read
+  and compared with our objdump). callee_pairs.tsv: 0x606de0 -> 0x60a140 (session count, ported) and 0x5b16ec deleted
+  (td_state_ptr inlined in stock and ours).
+- Tracker (track6-e): changed-done 89 -> 136, changed-noC 110 -> 74, callee-todo 6 -> 3.
+- qb-a42/a43 rc=0 (19 unresolved, 0 undefined); qid-25: 922 SAME AS REF t59, 1010 SAME AS TAG.
+- Bar u8 (13:19-13:25 CST, log v230024/bar-u8.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identcmp, 42 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).

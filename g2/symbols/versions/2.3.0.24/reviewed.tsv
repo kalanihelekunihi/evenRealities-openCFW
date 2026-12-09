@@ -1,0 +1,44 @@
+new_address	name	verdict	note
+0x00609A6C	terminal_ui_query_panel_get_selected_target_y	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x0060379C	terminal_ui_confirm_scroll_result	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x0060999C	terminal_query_hit_count	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x00609748	terminal_query_indicator	ported	offsets 0x220/0x21c/0x27c/0x279 via TUI_OFF = stock 0x218/0x214/0x274/0x270 (objdump of our build); offset helper 0x5eb2ee inlined; terminal_query_indicator_5eb322.c
+0x0060991C	terminal_ui_query_first_option_limit	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x006098A0	terminal_ui_query_item_visible	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x00608BF2	terminal_view_row	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x0060365C	terminal_ui_query_enter_browsing	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x0060A322	terminal_session_apply	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x006036C8	terminal_ui_query_leave_browsing	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x0060A3B4	terminal_session_select	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x0060985E	terminal_query_height	ported	panel at TUI_OFF(0x214) = stock +0x20c; terminal_query_height_5eb438.c; oursig230 OK
+0x00603884	terminal_ui_agent_scroll_at_end	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x0060A2EC	terminal_session_row_obj_get	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42) (audio_terminal_session_object_5ecb52)
+0x00608C68	terminal_event_reset_list	ported	TUI_OFF layout; tuioff230 TUIONLY; our compiler unrolls the clear loop (oursig ours-only 28..68 are the unrolled stores of the same range)
+0x00609FC2	terminal_query_layout	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x00609A44	terminal_query_hit_test	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x006031B6	terminal_elapsed_clear	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x00608DD4	terminal_scroll_event_cb	ported	TUI_OFF layout (include/terminal_ui_state_layout.h); tuioff230 TUIONLY vs 1010 and oursig230 OK on our 2.3.0.24 build (qb-a42)
+0x0060352E	terminal_ui_confirm_scroll_throttled	ported	stock 0x60352e reads ui+0x1ec and ui+0x26f; terminal_ui_input.c reads them through the 2.3.0.24 g2_terminal_ui_t layout (confirm_content +0x1ec, confirm_sel +0x26f, static-asserted in terminal_ui_a67.h); same logic, inlined into its caller in our build
+0x006090F6	terminal_event_type3_mask	equivalent	stock 2.3.0.24 body read in slice A; same logic as ours
+0x0060903A	terminal_event_type2	equivalent	oursig230 OK; stock body read
+0x00608F32	terminal_event_default	equivalent	oursig230 OK; stock body read
+0x00608B6C	terminal_recompute_offsets	equivalent	stock body read: same loop over the content ring (count at td+0x9250); our ours-only offsets are the TUI fields reached by a different base register
+0x00608CEC	terminal_position_index	equivalent	stock and our build both binary-search ui+0xc8 offsets over the ring count at td+0x1050+0x8200 (objdump)
+0x00608E54	terminal_event_type4	equivalent	oursig230 OK; stock body read
+0x00608DF8	terminal_event_refresh_view	equivalent	stock and ours: ui+0x10, ring count, flag ui+0x28c, ui+0x1d4 scroll_to_y then view_position (objdump)
+0x00608C9C	terminal_view_select	equivalent	stock body read; same logic (oursig ours-only 460 is the selected index field reached directly)
+0x00608D4C	terminal_view_index	equivalent	stock: pos<3 ? 0 : pos-2 and count<13 ? 0 : count-12, min of the two; ours the same with csel (objdump)
+0x0060A750	terminal_ui_stop_service_a	equivalent	stock and ours: delete ui+0x238 if valid, clear +0x238/+0x23c, zero 44 bytes at +0x240, clear +0x275 (objdump; stock-only 12 is pool data)
+0x00608EB2	terminal_event_select_input	equivalent	stock body read; same logic
+0x00608EF4	terminal_event_apply_input	equivalent	oursig230 OK; stock body read
+0x00608D98	terminal_view_position	equivalent	stock and ours: ui+0x14, ring count, view_index, ui+0x1ce/0x1cc check, view_select (objdump)
+0x0060354E	terminal_ui_confirm_scroll_target	equivalent	stock body read; same scroll target computation
+0x0060357C	terminal_ui_agent_scroll_target	equivalent	stock body read; same scroll target computation
+0x006035A6	terminal_ui_query_scroll_target	equivalent	stock body read; same scroll target computation
+0x00603244	terminal_elapsed_refresh	equivalent	stock inlines the session counter (td+0x9534); ours calls the getter, which reads td+G2_FW_SINCE(...,0x9534,0x9564) (terminal_host_helpers.c)
+0x0060A210	terminal_session_index_is_valid	equivalent	oursig230 SAME; the callee change (0x606de0 -> 0x60a140) is the renamed session-count helper our terminal_session_select_5ecc1a.c already ports
+0x006044B6	terminal_ui_asr_timeout_start_restore_notification	equivalent	oursig230 OK; the dropped td_state_ptr call is inlined in stock
+0x006044A0	terminal_ui_notification_restore_if_pending	equivalent	oursig230 OK; the dropped td_state_ptr call is inlined in stock
+0x00609262	terminal_reset_mode	equivalent	oursig230 OK; stock emits (mode, 0xffff, 0) like ours
+0x005EBF3E	APP_PbTerminalTxEncodeSessionSwitchRequest	ported	functions.tsv pairs a mid-function address: the 2.3.0.24 encoder starts at 0x5ebee8 (string pool), ported in terminal_session_switch_request_encode_5cee8c.c (tag 25, line 242)
+0x005EC01A	APP_PbTerminalTxEncodeNewSessionRequest	ported	functions.tsv pairs the wrong function: 0x5ec01a is APP_PbTerminalTxEncodeAgentFilterSync (tag 29, line 270; terminal_agent_filter_sync_230.c); NewSessionRequest is 0x5ebf94 (tag 26, line 256), ported in terminal_new_session_request_encode_5cef14.c

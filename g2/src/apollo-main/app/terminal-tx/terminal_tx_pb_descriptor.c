@@ -1,9 +1,11 @@
-/* Source-owned nanopb graph rooted at native ROM 0x77c634. */
+/* Source-owned nanopb graph rooted at native ROM 0x77c634 (2.3.0.24: root 0x7b35b0, 31 fields, largest tag 41,
+ * emitted from the stock 2.3.0.24 image by v230024/pbgraph230.py, which reproduces the 2.2.6.10 graph below exactly). */
 /* Field words and graph edges come from official Apollo s200 2.2.6.10. */
 /* field_info_<addr> / submsg_info_<addr> arrays are named by their own stock
  * ROM address (checked against the stock image); desc_<addr> by the descriptor. */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 struct pb_msgdesc_candidate {
     const uint32_t *field_info;
     const struct pb_msgdesc_candidate *const *submsg_info;
@@ -13,6 +15,135 @@ struct pb_msgdesc_candidate {
 };
 _Static_assert(sizeof(struct pb_msgdesc_candidate)==24u,"ARM nanopb descriptor ABI");
 _Static_assert(offsetof(struct pb_msgdesc_candidate,field_count)==16u,"ARM field count offset");
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const struct pb_msgdesc_candidate desc_7b3610;
+static const struct pb_msgdesc_candidate desc_7b3640;
+static const struct pb_msgdesc_candidate desc_7b36a0;
+static const struct pb_msgdesc_candidate desc_7b36d0;
+static const struct pb_msgdesc_candidate desc_7b36e8;
+static const struct pb_msgdesc_candidate desc_7b3730;
+static const struct pb_msgdesc_candidate desc_7b3628;
+static const struct pb_msgdesc_candidate desc_7b3748;
+static const struct pb_msgdesc_candidate desc_7b3760;
+static const struct pb_msgdesc_candidate desc_7b3700;
+static const struct pb_msgdesc_candidate desc_7b36b8;
+static const struct pb_msgdesc_candidate desc_7b3778;
+static const struct pb_msgdesc_candidate desc_7b3658;
+static const struct pb_msgdesc_candidate desc_7b3670;
+static const struct pb_msgdesc_candidate desc_7b3790;
+static const struct pb_msgdesc_candidate desc_7b37a8;
+static const struct pb_msgdesc_candidate desc_7b37c0;
+static const struct pb_msgdesc_candidate desc_7b37d8;
+static const struct pb_msgdesc_candidate desc_7b37f0;
+static const struct pb_msgdesc_candidate desc_7b3808;
+static const struct pb_msgdesc_candidate desc_7b3820;
+static const struct pb_msgdesc_candidate desc_7b3838;
+static const struct pb_msgdesc_candidate desc_7b3850;
+static const struct pb_msgdesc_candidate desc_7b3868;
+static const struct pb_msgdesc_candidate desc_7b3880;
+static const struct pb_msgdesc_candidate desc_7b3898;
+static const struct pb_msgdesc_candidate desc_7b38b0;
+static const struct pb_msgdesc_candidate desc_7b3688;
+static const struct pb_msgdesc_candidate desc_7b35c8;
+static const struct pb_msgdesc_candidate desc_7b3718;
+static const struct pb_msgdesc_candidate desc_7b35f8;
+static const uint32_t field_info_6f1520[]={ 0x00011205u, 0x00010000u, 0x00011209u, 0x00010001u, 0x2001380du, 0x08800004u, 0x20013811u, 0x00010004u, 0x20013815u, 0x02040004u, 0x20013819u, 0x00080004u, 0x2001381du, 0x020c0004u, 0x20013821u, 0x084c0004u, 0x20013829u, 0x05a80004u, 0x2001382du, 0x00010004u, 0x20013831u, 0x00040004u, 0x20013835u, 0x00010004u, 0x20013839u, 0x00080004u, 0x2001383du, 0x00010004u, 0x20013841u, 0x00040004u, 0x20013851u, 0x00010004u, 0x20013855u, 0x00010004u, 0x20013859u, 0x00010004u, 0x2001385du, 0x00080004u, 0x20013861u, 0x00040004u, 0x20013865u, 0x00080004u, 0x20013869u, 0x00040004u, 0x2001386du, 0x00010004u, 0x20013871u, 0x000c0004u, 0x20013875u, 0x00040004u, 0x20013879u, 0x00040004u, 0x2001387du, 0x00080004u, 0x20013881u, 0x00040004u, 0x20013885u, 0x00280004u, 0x200138a1u, 0x00010004u, 0x200138a5u, 0x00010004u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_6f8e7c[]={ &desc_7b3610, &desc_7b3640, &desc_7b36a0, &desc_7b36d0, &desc_7b36e8, &desc_7b3730, &desc_7b3628, &desc_7b3748, &desc_7b3760, &desc_7b3748, &desc_7b3700, &desc_7b36b8, &desc_7b3778, &desc_7b3658, &desc_7b3670, &desc_7b3790, &desc_7b37a8, &desc_7b37c0, &desc_7b37d8, &desc_7b37f0, &desc_7b3808, &desc_7b3820, &desc_7b3838, &desc_7b3850, &desc_7b3868, &desc_7b3880, &desc_7b3898, &desc_7b38b0, &desc_7b3688, 0 };
+const struct pb_msgdesc_candidate audio_terminal_tx_pb_descriptor={ field_info_6f1520, submsg_info_6f8e7c, 0, 0, 31u, 0u, 41u };
+static const uint32_t field_info_7bbb18[]={ 0x400a2805u, 0x00480004u, 0x40011809u, 0x05a802d8u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c4c08[]={ &desc_7b35c8, &desc_7b3628, 0 };
+static const struct pb_msgdesc_candidate desc_7b3610={ field_info_7bbb18, submsg_info_7c4c08, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7c7744[]={ 0x10001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c82f8[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3640={ field_info_7c7744, submsg_info_7c82f8, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7a8ce0[]={ 0x00011605u, 0x02020000u, 0x00011209u, 0x00010202u, 0x0001120du, 0x00010203u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8314[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b36a0={ field_info_7a8ce0, submsg_info_7c8314, 0, 0, 3u, 0u, 3u };
+static const uint32_t field_info_7c4c14[]={ 0x40001204u, 0x10041208u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c831c[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b36d0={ field_info_7c4c14, submsg_info_7c831c, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_78f30c[]={ 0x00011205u, 0x00040000u, 0x00011209u, 0x00040004u, 0x0001120du, 0x00010008u, 0x00011611u, 0x0202000au, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8320[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b36e8={ field_info_78f30c, submsg_info_7c8320, 0, 0, 4u, 0u, 4u };
+static const uint32_t field_info_78f330[]={ 0x00011205u, 0x00040000u, 0x00011609u, 0x04020004u, 0x2008280du, 0x00880408u, 0x00011211u, 0x00040848u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c7754[]={ &desc_7b3718, 0 };
+static const struct pb_msgdesc_candidate desc_7b3730={ field_info_78f330, submsg_info_7c7754, 0, 0, 4u, 0u, 4u };
+static const uint32_t field_info_7bbb2c[]={ 0x00011205u, 0x00040000u, 0x400a2809u, 0x00900008u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c773c[]={ &desc_7b35f8, 0 };
+static const struct pb_msgdesc_candidate desc_7b3628={ field_info_7bbb2c, submsg_info_7c773c, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7c775c[]={ 0x10001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c832c[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3748={ field_info_7c775c, submsg_info_7c832c, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c7764[]={ 0x40001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8330[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3760={ field_info_7c7764, submsg_info_7c8330, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c4c20[]={ 0x40001204u, 0x10041208u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8324[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3700={ field_info_7c4c20, submsg_info_7c8324, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7c774c[]={ 0x10001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8318[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b36b8={ field_info_7c774c, submsg_info_7c8318, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c776c[]={ 0x40001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8334[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3778={ field_info_7c776c, submsg_info_7c8334, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c82fc[]={ 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8300[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3658={ field_info_7c82fc, submsg_info_7c8300, 0, 0, 0u, 0u, 0u };
+static const uint32_t field_info_7c8304[]={ 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8308[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3670={ field_info_7c8304, submsg_info_7c8308, 0, 0, 0u, 0u, 0u };
+static const uint32_t field_info_7c7774[]={ 0x10001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8338[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3790={ field_info_7c7774, submsg_info_7c8338, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c4c2c[]={ 0x40001204u, 0x40041208u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c833c[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b37a8={ field_info_7c4c2c, submsg_info_7c833c, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7c777c[]={ 0x40001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8340[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b37c0={ field_info_7c777c, submsg_info_7c8340, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c4c38[]={ 0x40001204u, 0x10041008u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8344[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b37d8={ field_info_7c4c38, submsg_info_7c8344, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7c7784[]={ 0x40001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8348[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b37f0={ field_info_7c7784, submsg_info_7c8348, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c834c[]={ 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8350[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3808={ field_info_7c834c, submsg_info_7c8350, 0, 0, 0u, 0u, 0u };
+static const uint32_t field_info_7c1cec[]={ 0x10001204u, 0x40041208u, 0x1008120cu, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8354[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3820={ field_info_7c1cec, submsg_info_7c8354, 0, 0, 3u, 0u, 3u };
+static const uint32_t field_info_7c778c[]={ 0x40001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8358[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3838={ field_info_7c778c, submsg_info_7c8358, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c7794[]={ 0x40001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c835c[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3850={ field_info_7c7794, submsg_info_7c835c, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c4c44[]={ 0x10001204u, 0x40041208u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8360[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3868={ field_info_7c4c44, submsg_info_7c8360, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7c779c[]={ 0x40001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8364[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3880={ field_info_7c779c, submsg_info_7c8364, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c1cfc[]={ 0x40001204u, 0x00011609u, 0x00220004u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8368[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3898={ field_info_7c1cfc, submsg_info_7c8368, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7c77a4[]={ 0x10001204u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c836c[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b38b0={ field_info_7c77a4, submsg_info_7c836c, 0, 0, 1u, 0u, 1u };
+static const uint32_t field_info_7c830c[]={ 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8310[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3688={ field_info_7c830c, submsg_info_7c8310, 0, 0, 0u, 0u, 0u };
+static const uint32_t field_info_7c1ccc[]={ 0x40001204u, 0x00011609u, 0x00420004u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c82f0[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b35c8={ field_info_7c1ccc, submsg_info_7c82f0, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7c1cdc[]={ 0x40001204u, 0x00011609u, 0x00820004u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c8328[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b3718={ field_info_7c1cdc, submsg_info_7c8328, 0, 0, 2u, 0u, 2u };
+static const uint32_t field_info_7b35e0[]={ 0x40001204u, 0x00011609u, 0x00820004u, 0x4088120cu, 0x108c1210u, 0x00000000u };
+static const struct pb_msgdesc_candidate *const submsg_info_7c82f4[]={ 0 };
+static const struct pb_msgdesc_candidate desc_7b35f8={ field_info_7b35e0, submsg_info_7c82f4, 0, 0, 4u, 0u, 4u };
+#else
 static const struct pb_msgdesc_candidate desc_77c64c;
 static const struct pb_msgdesc_candidate desc_77c664;
 static const struct pb_msgdesc_candidate desc_77c67c;
@@ -116,3 +247,4 @@ static const struct pb_msgdesc_candidate desc_77c6dc={ field_info_789810, submsg
 static const uint32_t field_info_783fc8[]={ 0x40001204u, 0x00011609u, 0x00820004u, 0x1086120cu, 0x00000000u };
 static const struct pb_msgdesc_candidate *const submsg_info_78f46c[]={ 0 };
 static const struct pb_msgdesc_candidate desc_77c724={ field_info_783fc8, submsg_info_78f46c, 0, 0, 3u, 0u, 3u };
+#endif /* 2.3.0.24 */

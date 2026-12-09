@@ -10,3 +10,5 @@ old_target	new_target	verdict	note
 0x004AA94A	0x004AAF7E	tracker-pair	dashboard_main_screen_reset: 1010 0x4aa94a and 2.3.0.24 0x4aaf7e are the same 6-instruction getter-and-reset (ldr, ldr, movs -1, str, bx lr); FUN_004a9616 row merges it with the next function
 0x004AA958	0x004AAF8C	tracker-pair	dashboard_main_screen_reset second call: 1010 0x4aa958 and 2.3.0.24 0x4aaf8c same body start (push r4,r5,lr; sub sp,#20; ...)
 0x0046C316	0x0046F97E	not-code	md5_init literal decoded as a branch (data), not a call (same as 2.2.10.10 callee_pairs)
+0x00606DE0	0x0060A140	tracker-pair	replace bl 0x606de0 (terminal_session_count_clamped) -> bl 0x60a140: the 2.3.0.24 count of records of the selected agent (stride 0x98, cap 10), ported as audio_terminal_session_count_5eca48 in terminal_session_select_5ecc1a.c; caller terminal_session_index_is_valid 0x60a210
+0x005B16EC	-	inlined	delete bl 0x5b16ec (td_state_ptr): 2.3.0.24 0x6044a0/0x6044b6 load the td store 0x20108fac from the pool and test +0x802 directly; our audio_terminal_ui_action_5e5a7e/5e5a94 do the same (objdump)

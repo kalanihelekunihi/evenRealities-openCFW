@@ -1,5 +1,6 @@
-/* Stock Terminal row text and image binding at 0x5ea564. */
+/* Stock Terminal row text and image binding at 0x5ea564 (2.3.0.24 0x6089f6: entry text at +1, was +2). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern uint32_t audio_uart_ring_primary_head_cell; /* stock 0x200746dc */
 extern uint32_t audio_lv_child_44dce2(uint32_t parent, uint32_t index);
@@ -39,7 +40,7 @@ void audio_terminal_row_bind_5ea564(uint32_t parent, uint32_t item, uint32_t ind
     }
     /* bool result: stock tests only the low byte (uxtb at 0x5ea5e2 and 0x5ea654). */
     uint8_t colored = (uint8_t)audio_terminal_row_color_5ea2f2(item);
-    audio_lv_label_text_49942e(label, item + 2u);
+    audio_lv_label_text_49942e(label, item + G2_FW_SINCE(2, 3, 0, 24, 1u, 2u));
     uint32_t rgb = colored != 0u ? 0x00333333u : 0x00ffffffu;
     audio_lv_style_color_44140e(label, audio_lv_color_44104c(rgb), 0u);
     audio_lv_style_alpha_44142e(label, 0xffu, 0u);

@@ -1,5 +1,7 @@
-/* Stock Terminal session-list scroll FSM action at 0x5ed492. */
+/* Stock Terminal session-list scroll FSM action at 0x5ed492 (2.3.0.24 0x60afac: the index helper
+ * 0x60a13c is a bare sign extension, so only the log line moves, to 716). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern void audio_terminal_session_select_5ecc1a(int32_t);
 extern uint32_t audio_log_flags(void);
@@ -21,7 +23,7 @@ int32_t audio_terminal_ui_action_5ed492(uint32_t old_state,
     const int32_t selected = (int16_t)(uint16_t)event_payload;
     audio_terminal_session_select_5ecc1a(selected);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 0x1fdu,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 716u, 0x1fdu),
                            message, selected);
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)

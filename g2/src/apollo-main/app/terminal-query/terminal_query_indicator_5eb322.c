@@ -1,5 +1,6 @@
-/* Stock Terminal query-indicator offset 0x5eb2ee and layout 0x5eb322. */
+/* Stock Terminal query-indicator offset 0x5eb2ee and layout 0x5eb322 (2.3.0.24 0x609748: same body, UI offsets via TUI_OFF). */
 #include <stdint.h>
+#include "terminal_ui_state_layout.h"
 
 extern uint32_t audio_uart_ring_secondary_head_cell; /* stock 0x200746e0 */
 extern uint32_t audio_terminal_query_count_5eb30c(void);
@@ -26,16 +27,16 @@ void audio_terminal_query_indicator_5eb322(uint32_t state_address) {
     if (state_address == 0u)
         return;
     const uint8_t *const state = (const uint8_t *)(uintptr_t)state_address;
-    const uint32_t indicator = word(state, 0x220u);
-    const uint32_t list = word(state, 0x21cu);
+    const uint32_t indicator = word(state, TUI_OFF(0x220u));
+    const uint32_t list = word(state, TUI_OFF(0x21cu));
     if (indicator == 0u || list == 0u)
         return;
-    if (state[0x27cu] != 0u ||
-        state[0x279u] >= (uint8_t)audio_terminal_query_count_5eb30c()) { /* stock 0x5eb358 uxtb */
+    if (state[TUI_OFF(0x27cu)] != 0u ||
+        state[TUI_OFF(0x279u)] >= (uint8_t)audio_terminal_query_count_5eb30c()) { /* stock 0x5eb358 uxtb */
         audio_lv_object_flag_43ded4(indicator, 1u);
         return;
     }
-    const uint32_t child = audio_lv_child_44dce2(list, state[0x279u]);
+    const uint32_t child = audio_lv_child_44dce2(list, state[TUI_OFF(0x279u)]);
     if (child == 0u) {
         audio_lv_object_flag_43ded4(indicator, 1u);
         return;

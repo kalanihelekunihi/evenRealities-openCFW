@@ -1,5 +1,7 @@
-/* Stock Terminal overlay-focus publication 0x5e5498 -> 0x5cf134. */
+/* Stock Terminal overlay-focus publication 0x5e5498 -> 0x5cf134
+ * (2.3.0.24 APP_PbTerminalTxEncodeOverlayFocus 0x5ec264: log line 330, tag 31). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern uint8_t audio_terminal_message_sequence; /* stock RAM 0x20074fff */
 extern uint32_t audio_log_flags(void);
@@ -30,7 +32,7 @@ void audio_terminal_pb_overlay_focus_5cf134(uint32_t overlay,
     payload[6] = (uint8_t)(focused_index >> 16);
     payload[7] = (uint8_t)(focused_index >> 24);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 0x125u,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 330u, 0x125u),
                            message, (uint32_t)audio_terminal_message_sequence + 1u,
                            (uint8_t)overlay, focused_index);
     if ((audio_log_flags() & 1u) != 0u ||
@@ -40,7 +42,7 @@ void audio_terminal_pb_overlay_focus_5cf134(uint32_t overlay,
             (uint32_t)audio_terminal_message_sequence + 1u,
             (uint8_t)overlay, focused_index);
     (void)audio_terminal_send_message_5ce7c4(
-        0xaau, 0x19u, payload,
+        0xaau, G2_FW_SINCE(2, 3, 0, 24, 31u, 0x19u), payload,
         (uint8_t)(audio_terminal_message_sequence + 1u), 1u);
 }
 

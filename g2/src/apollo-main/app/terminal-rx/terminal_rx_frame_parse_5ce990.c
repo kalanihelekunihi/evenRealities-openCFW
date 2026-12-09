@@ -1,5 +1,7 @@
-/* Terminal connection frame parser, stock 0x5ce990..0x5ceaeb. */
+/* Terminal connection frame parser, stock 0x5ce990..0x5ceaeb (2.3.0.24: 0x5eb9aa, which first zeroes
+ * the 0x884-byte message, decodes with descriptor 0x7b35b0, and logs at lines 124/132/139). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 struct terminal_pb_stream_5ce990 {
     void *callback;
@@ -17,6 +19,7 @@ extern uint32_t audio_terminal_rx_last_tick_20074874;
 uint32_t audio_terminal_rx_last_tick_20074874
     __attribute__((section(".bss.opencfw.terminal.rx_last_tick"),used,aligned(4)));
 #endif
+extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t);
 extern void audio_uart_pb_stream_init(struct terminal_pb_stream_5ce990 *,const void *,uint32_t);
 extern void audio_uart_checksum_copy(void *,const void *,uint32_t);
 extern uint32_t audio_uart_pb_decode(void *,const void *,void *);
@@ -41,11 +44,14 @@ uint32_t audio_registry_ring_connect_parse_5ce990(const void *data,
                                                    uint8_t *message) {
     if (data==0 || message==0) {
         if ((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,0x70u,invalid);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x7cu, 0x70u),invalid);
         if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,invalid_short,invalid_short);
         return 6u;
     }
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    audio_uart_buffer_zero(message,0x884u,0u);
+#endif
     struct terminal_pb_stream_5ce990 initial,stream;
     audio_uart_pb_stream_init(&initial,data,(uint16_t)length);
     audio_uart_checksum_copy(&stream,&initial,16u);
@@ -53,7 +59,7 @@ uint32_t audio_registry_ring_connect_parse_5ce990(const void *data,
                                       message)==0u) {
         const char *error=stream.errmsg!=0?stream.errmsg:none;
         if ((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,0x77u,decode_failed,error);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x84u, 0x77u),decode_failed,error);
         if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04400000u,decode_failed_short,
                                         decode_failed_short,error);
@@ -63,7 +69,7 @@ uint32_t audio_registry_ring_connect_parse_5ce990(const void *data,
     uint32_t elapsed=tick-audio_terminal_rx_last_tick_20074874;
     if (message[1]==audio_terminal_message_sequence && elapsed<3000u) {
         if ((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,0x7eu,duplicate,
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x8bu, 0x7eu),duplicate,
                                message[1],elapsed);
         if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08800000u,duplicate_short,
