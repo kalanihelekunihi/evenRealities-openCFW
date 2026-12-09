@@ -1,6 +1,13 @@
 /* Native APP_ConnectParamESSSetFastMode 0x478160. */
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void _postIntent(uint8_t kind,uint16_t arg); /* 2.3.0.24 0x47c5a0 */
+/* 2.3.0.24 0x47d6e4: posts the ESS fast intent (kind 2); the reject backoff moved to _intentApply 0x47c814. */
+void audio_ble_set_fast_mode(void) {
+    _postIntent(2u,0u);
+}
+#else
 extern volatile uint8_t audio_ble_fast_mode_throttle_enabled; /* RAM 0x20074f90 */
 extern uint32_t audio_ble_fast_mode_last_reject_tick; /* RAM 0x20074340 */
 extern void audio_ble_connect_param_request(uint8_t); /* native callback ROM 0x47761d */
@@ -37,3 +44,4 @@ void audio_ble_set_fast_mode(void) {
     audio_event_loop_remove_delayed((void (*)(void))audio_ble_connect_param_request);
     audio_event_loop_push_delayed((void (*)(void))audio_ble_connect_param_request,163u,0u);
 }
+#endif

@@ -2,6 +2,17 @@
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void _postIntent(uint8_t kind,uint16_t arg); /* 2.3.0.24 0x47c5a0 */
+/* 2.3.0.24 APP_ConnectParamSetSlowMode 0x47d740: slow now (kind 5) without a delay, else the delayed slow
+ * intent (kind 6, delay capped at 0xffff ms); the OTA check moved to _intentApply 0x47c814. */
+void audio_ble_param_reset_delayed_event(uint32_t delay) {
+    if(delay==0u)
+        _postIntent(5u,0u);
+    else
+        _postIntent(6u,(uint16_t)(delay<0x10000u?delay:0xffffu));
+}
+#else
 extern void audio_ble_connect_param_request(uint8_t); /* literal 0x47761d */
 extern uint32_t audio_event_loop_remove_delayed(void (*)(void)); /* 0x476ace */
 extern void audio_event_loop_push_delayed(void (*)(void),uint32_t,uint32_t); /* 0x47697e */
@@ -36,3 +47,4 @@ void audio_ble_param_reset_delayed_event(uint32_t delay) {
     (void)audio_event_loop_remove_delayed(callback);
     audio_event_loop_push_delayed(callback,0xa4u,delay);
 }
+#endif

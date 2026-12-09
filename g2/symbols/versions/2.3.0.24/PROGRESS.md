@@ -517,3 +517,57 @@ settings_set_terminal_mode (0x470ae4) and the display wrapper (0x45ea68) was map
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 16:25 CST: BLE connection-parameter intents, generation and slow fallback timer
+
+These are the rows "removed FUN_0047a2e2" (1010 0x47b57e..0x47d406) and "removed FUN_0047c18c" (1010
+0x47d428 onwards).
+The new homes start at 0x47b186 (_firstConnectPhaseSet) and 0x47d6cc (in 2.3.0.24).
+- Mode setters now post an intent instead of queueing a request. Each kind has one slot and a later post
+  replaces the earlier one. A post raises event 0x80 on the connect-param handler. _postIntent 0x47c5a0
+  refuses ISR context (line 632) and bad kinds (line 636).
+  - kind 1: ble_state_skip_manual_start 0x47d6cc.
+  - kind 2: APP_ConnectParamESSSetFastMode 0x47d6e4.
+  - kind 3: APP_ConnectParamOTASetFastMode 0x47d6f0 (line 994).
+  - kind 4: keep-fast 0x47d780 (the old "queued" case).
+  - kinds 5/6: APP_ConnectParamSetSlowMode 0x47d740 (now / after a delay capped at 0xffff ms).
+- APP_ConnectParamHandler 0x47d82c drains the slots (0x47c6ac) in posting order. It does this on event 0x80,
+  and also first on a 0xb9 request and on the new 0xba fallback-timer message.
+- _intentApply 0x47c814 (inlined into the drain here):
+  - drops slow intents during a BLE OTA transfer (line 698);
+  - re-arms a delayed slow intent that follows a slow-now one;
+  - otherwise sets the pending mode, cancels the queued request and the fallback timer, and sends the
+    request.
+  - The ESS reject backoff moved here (line 735; re-queued instead of skipped). Line 757: unknown kind.
+- Generation:
+  - app_connect_param_pending_mode_set 0x47b52e bumps a 16-bit generation (RAM 0x2007835c) and copies it to
+    the request generation. It no longer takes a critical section.
+  - Delayed requests go through the trampoline 0x47c450 with mode | gen << 8.
+  - _connectParamReqPost 0x47c460 (lines 606/611/616) puts the generation in the 0xb9 header. The
+    terminal-mode check is gone. A failed alloc is logged.
+  - _connectParamReq_impl 0x47bdb0 drops a stale generation (line 510); its other lines are +94.
+- Slow fallback timer:
+  - The one-minute slow move is now a WSF timer (RAM 0x20076f9c, event 0xba, param = generation).
+  - ble_msgtx_set_config 0x47d680 sets it up, and _fallbackTimerStart 0x47b548 arms it (line 339).
+  - _bleConnParaConnectEvt and _firstConnectCycleFinish arm it, with no terminal-mode check in ConnectEvt.
+  - In the handler, a tick of an older generation is dropped (line 1123). Otherwise slow is sent (line 1126).
+  - A peripheral link close also clears the intents, bumps the generation and stops the timer.
+- Line moves:
+  - _bleSlaveConnUpdate: 400..444.
+  - ConnectEvt: 774..790.
+  - _connUpdateFinishInd: 810..936. Its three retries carry the generation.
+  - The stage-1 helpers: 204/238/240/253/269/299.
+  - Handler: 1091/1096/1105. The 0xb9 log now also prints the generation.
+  - _isConnParamsFast/Slow: +84 (464.., 484..).
+- Files:
+  - app_connect_params.c, ble-connect/display_ble_connect_request{,_impl}.c, ble-conn/display_ble_conn_classify.c
+  - ble-fast/display_ble_fast_mode.c, ble-param/display_ble_param_reset_delayed.c,
+    ble-slave/display_ble_slave_service_inits.c
+  - system/log/tracepoint-reset/tracepoint_reset_pull_478110.c
+- Tracker: removed-todo 29 -> 27, removed-handled 122 -> 124. Added units covered 55 -> 59 of 120 (uncovered
+  25218 -> 14546 B).
+
+- Bar u16 (16:23-16:30 CST, log v230024/bar-u16.log, TOOLCHECK line first: tools/build sha 6a8df74c unchanged,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).

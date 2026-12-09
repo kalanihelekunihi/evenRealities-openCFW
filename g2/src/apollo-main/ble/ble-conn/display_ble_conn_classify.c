@@ -40,8 +40,9 @@ static void log_plain(const char *function,uint32_t line,const char *text,const 
 }
 static uint32_t classify(const uint8_t *params,uint32_t threshold,uint32_t slow) {
     const char *function=slow?slow_function:fast_function;
-    uint32_t base=slow?G2_FW_SINCE(2, 2, 9, 22, 0x190u, G2_FW_SINCE(2, 2, 7, 14, 0xd8u, 0xd7u))
-                      :G2_FW_SINCE(2, 2, 9, 22, 0x17cu, G2_FW_SINCE(2, 2, 7, 14, 0xc7u, 0xc6u));
+    /* 2.3.0.24 0x47b890 (fast) / 0x47bad8 (slow): every line +84. */
+    uint32_t base=slow?G2_FW_SINCE(2, 3, 0, 24, 0x1e4u, G2_FW_SINCE(2, 2, 9, 22, 0x190u, G2_FW_SINCE(2, 2, 7, 14, 0xd8u, 0xd7u)))
+                      :G2_FW_SINCE(2, 3, 0, 24, 0x1d0u, G2_FW_SINCE(2, 2, 9, 22, 0x17cu, G2_FW_SINCE(2, 2, 7, 14, 0xc7u, 0xc6u)));
     uint32_t interval_value=half(params,24u),latency_value=half(params,26u),timeout_value=half(params,28u);
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(4u,module,path,function,base,profile,interval_value,interval_value,
@@ -61,10 +62,10 @@ static uint32_t classify(const uint8_t *params,uint32_t threshold,uint32_t slow)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     /* 2.2.9.22 0x47a95a: fast also needs the fast profile's latency. */
     if(interval_value<threshold&&(slow||latency_value==half(audio_ble_msgtx_table,8u))) {
-        log_plain(function,slow?0x19bu:0x187u,is_fast,is_fast_short);
+        log_plain(function,slow?G2_FW_SINCE(2, 3, 0, 24, 0x1efu, 0x19bu):G2_FW_SINCE(2, 3, 0, 24, 0x1dbu, 0x187u),is_fast,is_fast_short);
         return 0xa3u;
     }
-    log_plain(function,slow?0x198u:0x18au,is_slow,is_slow_short);
+    log_plain(function,slow?G2_FW_SINCE(2, 3, 0, 24, 0x1ecu, 0x198u):G2_FW_SINCE(2, 3, 0, 24, 0x1deu, 0x18au),is_slow,is_slow_short);
 #else
     if(interval_value<threshold) {
         log_plain(function,slow?G2_FW_SINCE(2, 2, 7, 14, 0xe3u, 0xe2u):G2_FW_SINCE(2, 2, 7, 14, 0xcfu, 0xceu),is_fast,is_fast_short);

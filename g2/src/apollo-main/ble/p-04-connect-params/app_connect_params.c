@@ -11,7 +11,11 @@
  * EVEN_SLAVE_CONN_PARAM_REQ (0xb9) back to this handler. The remaining
  * functions of this stock file (_isConnParamsFast/Slow, _connectParamReq_impl,
  * _connectParamReq, ble_msgtx_*, APP_ConnectParamESSSetFastMode) are defined in
- * g2/src/apollo-main/ble/ble-conn, ble-connect, ble-slave, ble-connected and ble-fast. */
+ * g2/src/apollo-main/ble/ble-conn, ble-connect, ble-slave, ble-connected and ble-fast.
+ *
+ * 2.3.0.24 reworks the request path (see the block at the end of this file): mode setters post
+ * intents that APP_ConnectParamHandler 0x47d82c drains, delayed requests carry a 16-bit generation
+ * and the one-minute slow move is a WSF timer. */
 #include <stdint.h>
 #include "../../include/g2_fw_version.h"
 #include <stddef.h>
@@ -25,6 +29,7 @@ enum {
     MODE_FAST = 0xa3u,                 /* EVEN_CONN_PARAMS_FAST */
     MODE_SLOW = 0xa4u,                 /* EVEN_CONN_PARAMS_SLOW */
     EVT_SLAVE_CONN_PARAM_REQ = 0xb9u,  /* EVEN_SLAVE_CONN_PARAM_REQ */
+    EVT_SLOW_FALLBACK_TIMER = 0xbau,   /* 2.3.0.24 slow fallback WSF timer */
     DM_CONN_OPEN_IND = 0x27u,
     DM_CONN_CLOSE_IND = 0x28u,
     DM_CONN_UPDATE_IND = 0x29u,
@@ -156,7 +161,11 @@ extern uint32_t osKernelGetTickCount(void);                        /* 0x4490cc *
 extern uint8_t app_ble_phone_type_get_4b8128(void);                /* byte at RAM 0x200737b0 */
 extern uint32_t audio_ble_is_conn_params_slow(const void *params);  /* _isConnParamsSlow 0x476fe2 */
 extern void audio_ble_connect_param_request(uint8_t mode);         /* _connectParamReq 0x47761c */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void audio_ble_connect_param_request_impl(uint8_t mode, uint16_t gen); /* 2.3.0.24 0x47bdb0 */
+#else
 extern void audio_ble_connect_param_request_impl(uint8_t mode);    /* _connectParamReq_impl 0x47720c */
+#endif
 extern uint32_t audio_event_loop_remove_delayed(void (*)(void));   /* fw_event_loop_remove_delayed 0x476ace */
 extern void audio_event_loop_push_delayed(void (*)(void), uint32_t, uint32_t); /* fw_event_loop_push_delayed 0x47697e */
 
@@ -252,8 +261,13 @@ static const char peer_initiator_short[] = "[ble.param]connect params updata is 
 static const char rem_param_req[] = "DM_REM_CONN_PARAM_REQ_IND, [Min Max] = [%d, %d] %d,%d"; /* ROM 0x71beb0 */
 static const char rem_param_req_short[] =
     "[ble.param]DM_REM_CONN_PARAM_REQ_IND, [Min Max] = [%d, %d] %d,%d"; /* ROM 0x70016c */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char slave_req_gen[] = "EVEN_SLAVE_CONN_PARAM_REQ mode = %d gen = %u"; /* 2.3.0.24 ROM 0x761b98 */
+static const char slave_req_gen_short[] = "[ble.param]EVEN_SLAVE_CONN_PARAM_REQ mode = %d gen = %u"; /* 2.3.0.24 ROM 0x749a34 */
+#else
 static const char slave_req[] = "EVEN_SLAVE_CONN_PARAM_REQ mode = %d"; /* ROM 0x751d64 */
 static const char slave_req_short[] = "[ble.param]EVEN_SLAVE_CONN_PARAM_REQ mode = %d"; /* ROM 0x7317b4 */
+#endif
 
 #define PARAM_LOG(level, mask, fn, line, fmt, short_fmt, ...)                                \
     do {                                                                                     \
@@ -264,7 +278,22 @@ static const char slave_req_short[] = "[ble.param]EVEN_SLAVE_CONN_PARAM_REQ mode
     } while (0)
 
 #define MODE_NAME(mode) ((mode) == MODE_FAST ? mode_fast : mode_slow)
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24: delayed requests go through the trampoline 0x47c450 (literal 0x47c451) with the argument
+ * mode | generation << 8; _connectParamReq_impl drops a request whose generation is stale. */
+extern volatile uint16_t audio_ble_cparam_gen_230;                 /* 2.3.0.24 RAM 0x2007835c */
+void _connectParamReqDelayed(uint32_t arg);                        /* 2.3.0.24 0x47c450 */
+#define CONNECT_PARAM_REQ ((void (*)(void))_connectParamReqDelayed)
+#define CPARAM_ARG(mode) ((uint32_t)(uint8_t)(mode) | ((uint32_t)audio_ble_cparam_gen_230 << 8))
+void _fallbackTimerStart(uint32_t ms);                             /* 2.3.0.24 0x47b548 */
+void _fallbackTimerStop(void);                                     /* 2.3.0.24 0x47b5b4 */
+void _postIntent(uint8_t kind, uint16_t arg);                      /* 2.3.0.24 0x47c5a0 */
+static void _intentDrain(void);                                    /* 2.3.0.24 0x47c6ac */
+static void _intentClearAll(void);
+#else
 #define CONNECT_PARAM_REQ ((void (*)(void))audio_ble_connect_param_request)
+#define CPARAM_ARG(mode) (mode)
+#endif
 
 static g2_conn_param_state_t *param_state(void)
 {
@@ -302,23 +331,24 @@ static const char defer_idle_short[] = "[ble.param][CPARAM] %s deferred: link-no
 
 /* 2.2.9.22 0x47a6a4: while an update is on the air (for less than 45 s) the request is deferred;
  * a submitted update records its mode, tick and the request generation and arms a 46 s retry. */
+/* 2.3.0.24 0x47b5c0: the same, the re-armed requests carry the generation; lines 400..444. */
 void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
 {
     uint8_t idle;
     if (conn_update_in_progress != 0u) {
         if (osKernelGetTickCount() - audio_ble_inflight_tick_922 < CONN_UPDATE_STUCK_MS + 1u) {
             (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
-            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, mode, mode == MODE_FAST ? 2000u : 4000u);
-            PARAM_LOG(3u, 0x0c800000u, slave_update_fn, 0x144u, defer_ll_msg, defer_ll_short,
+            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(mode), mode == MODE_FAST ? 2000u : 4000u);
+            PARAM_LOG(3u, 0x0c800000u, slave_update_fn, G2_FW_SINCE(2, 3, 0, 24, 406u, 0x144u), defer_ll_msg, defer_ll_short,
                       MODE_NAME(mode), audio_ble_inflight_conn_mode_922);
             return;
         }
-        PARAM_LOG(1u, 0x04800000u, slave_update_fn, 0x13eu, stuck_msg, stuck_short,
+        PARAM_LOG(1u, 0x04800000u, slave_update_fn, G2_FW_SINCE(2, 3, 0, 24, 400u, 0x13eu), stuck_msg, stuck_short,
                   CONN_UPDATE_STUCK_MS, audio_ble_inflight_conn_mode_922);
         conn_update_in_progress = 0u;
     }
     idle = DmConnCheckIdle(cb->conn_id) == 0u;
-    PARAM_LOG(4u, 0x10c00000u, slave_update_fn, 0x14bu, check_idle, check_idle_short,
+    PARAM_LOG(4u, 0x10c00000u, slave_update_fn, G2_FW_SINCE(2, 3, 0, 24, 413u, 0x14bu), check_idle, check_idle_short,
               idle, cb->conn_was_idle, DmConnCheckIdle(cb->conn_id));
     if (idle && cb->conn_was_idle) {
         g2_hci_conn_spec_t spec;
@@ -333,13 +363,13 @@ void _bleSlaveConnUpdate(uint8_t mode, g2_app_conn_cb_t *cb)
         audio_ble_inflight_conn_mode_922 = mode;
         audio_ble_inflight_tick_922 = osKernelGetTickCount();
         audio_ble_sent_gen_922 = audio_ble_request_gen_922;
-        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, mode, 46000u);
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(mode), 46000u);
         DmConnUpdate(cb->conn_id, &spec);
     } else {
         cb->conn_was_idle = idle;
         (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
-        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, mode, mode == MODE_FAST ? 2000u : 4000u);
-        PARAM_LOG(3u, 0x0c400000u, slave_update_fn, 0x168u, defer_idle_msg, defer_idle_short, MODE_NAME(mode));
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(mode), mode == MODE_FAST ? 2000u : 4000u);
+        PARAM_LOG(3u, 0x0c400000u, slave_update_fn, G2_FW_SINCE(2, 3, 0, 24, 444u, 0x168u), defer_idle_msg, defer_idle_short, MODE_NAME(mode));
     }
 }
 #else
@@ -376,18 +406,19 @@ static const char phase_conn_open[] = "conn-open"; /* ROM 0x7b3e54 */
 #endif
 /* DM_CONN_OPEN_IND as peripheral: cache the link parameters, classify them and
  * schedule the one-minute move to slow mode unless terminal mode is set. */
+/* 2.3.0.24 0x47cab0: lines 774..790; the slow move is the fallback timer, with no terminal-mode check. */
 void _bleConnParaConnectEvt(const g2_hci_conn_cmpl_evt_t *evt)
 {
-    PARAM_LOG(4u, 0x10000000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 537u, G2_FW_SINCE(2, 2, 7, 14, 0x142u, 0x141u)), opened, opened_short);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 538u, G2_FW_SINCE(2, 2, 7, 14, 0x143u, 0x142u)), handle_msg, handle_short, evt->handle);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 539u, G2_FW_SINCE(2, 2, 7, 14, 0x144u, 0x143u)), role_msg, role_short, evt->role);
-    PARAM_LOG(4u, 0x11800000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 540u, G2_FW_SINCE(2, 2, 7, 14, 0x145u, 0x144u)), peer_msg, peer_short,
+    PARAM_LOG(4u, 0x10000000u, connect_evt_fn, G2_FW_SINCE(2, 3, 0, 24, 774u, G2_FW_SINCE(2, 2, 9, 22, 537u, G2_FW_SINCE(2, 2, 7, 14, 0x142u, 0x141u))), opened, opened_short);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 3, 0, 24, 775u, G2_FW_SINCE(2, 2, 9, 22, 538u, G2_FW_SINCE(2, 2, 7, 14, 0x143u, 0x142u))), handle_msg, handle_short, evt->handle);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 3, 0, 24, 776u, G2_FW_SINCE(2, 2, 9, 22, 539u, G2_FW_SINCE(2, 2, 7, 14, 0x144u, 0x143u))), role_msg, role_short, evt->role);
+    PARAM_LOG(4u, 0x11800000u, connect_evt_fn, G2_FW_SINCE(2, 3, 0, 24, 777u, G2_FW_SINCE(2, 2, 9, 22, 540u, G2_FW_SINCE(2, 2, 7, 14, 0x145u, 0x144u))), peer_msg, peer_short,
               evt->peer_addr[5], evt->peer_addr[4], evt->peer_addr[3],
               evt->peer_addr[2], evt->peer_addr[1], evt->peer_addr[0]);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 541u, G2_FW_SINCE(2, 2, 7, 14, 0x146u, 0x145u)), interval_msg, interval_short,
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 3, 0, 24, 778u, G2_FW_SINCE(2, 2, 9, 22, 541u, G2_FW_SINCE(2, 2, 7, 14, 0x146u, 0x145u))), interval_msg, interval_short,
               evt->conn_interval * 1250 / 1000);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 542u, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0x146u)), latency_msg, latency_short, evt->conn_latency);
-    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 543u, G2_FW_SINCE(2, 2, 7, 14, 0x148u, 0x147u)), timeout_msg, timeout_short,
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 3, 0, 24, 779u, G2_FW_SINCE(2, 2, 9, 22, 542u, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0x146u))), latency_msg, latency_short, evt->conn_latency);
+    PARAM_LOG(4u, 0x10400000u, connect_evt_fn, G2_FW_SINCE(2, 3, 0, 24, 780u, G2_FW_SINCE(2, 2, 9, 22, 543u, G2_FW_SINCE(2, 2, 7, 14, 0x148u, 0x147u))), timeout_msg, timeout_short,
               evt->sup_timeout * 10000 / 1000);
 
     param_state()->conn_interval = evt->conn_interval;
@@ -407,11 +438,15 @@ void _bleConnParaConnectEvt(const g2_hci_conn_cmpl_evt_t *evt)
     audio_tracepoint_pull_connection_flag_20074f8f = 1u;
 #endif
 
-    PARAM_LOG(4u, 0x10800000u, connect_evt_fn, G2_FW_SINCE(2, 2, 9, 22, 553u, G2_FW_SINCE(2, 2, 7, 14, 0x14fu, 0x14eu)), opened_mode, opened_mode_short,
+    PARAM_LOG(4u, 0x10800000u, connect_evt_fn, G2_FW_SINCE(2, 3, 0, 24, 790u, G2_FW_SINCE(2, 2, 9, 22, 553u, G2_FW_SINCE(2, 2, 7, 14, 0x14fu, 0x14eu))), opened_mode, opened_mode_short,
               evt->conn_interval, MODE_NAME(audio_ble_current_conn_mode));
     (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    _fallbackTimerStart(60000u); /* 2.3.0.24 0x47cdda */
+#else
     if (settings_get_terminal_mode() == 0u)
         audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_SLOW, 60000u);
+#endif
 }
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -464,6 +499,7 @@ static uint8_t conn_retry_mode_922(void)
  * update: reconcile the fast budget and mode with what the link now runs. A success for our own
  * request is checked against the target (slow: interval >= 36; fast: interval < 25 at the fast
  * latency), then retried after 2/4 s or accepted. */
+/* 2.3.0.24 0x47ce84: the same, retries carry the generation; lines 810..936. */
 void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
 {
     uint8_t conn_id = (uint8_t)evt->hdr.param;
@@ -471,23 +507,23 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
     uint8_t ok;
 
     (void)dmGetConnParamPtr();
-    PARAM_LOG(4u, 0x10800000u, update_finish_fn, 0x23cu, update_status, update_status_short,
+    PARAM_LOG(4u, 0x10800000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 810u, 0x23cu), update_status, update_status_short,
               evt->status, DmConnRole(conn_id));
-    PARAM_LOG(4u, 0x10c00000u, update_finish_fn, 0x23du, new_params, new_params_short,
+    PARAM_LOG(4u, 0x10c00000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 811u, 0x23du), new_params, new_params_short,
               evt->conn_interval, evt->conn_interval, evt->conn_latency);
-    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x23eu, interval_msg, interval_short,
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 812u, 0x23eu), interval_msg, interval_short,
               evt->conn_interval * 1250 / 1000);
-    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x23fu, latency_msg, latency_short, evt->conn_latency);
-    PARAM_LOG(4u, 0x10400000u, update_finish_fn, 0x240u, timeout_msg, timeout_short,
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 813u, 0x23fu), latency_msg, latency_short, evt->conn_latency);
+    PARAM_LOG(4u, 0x10400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 814u, 0x240u), timeout_msg, timeout_short,
               evt->sup_timeout * 10000 / 1000);
     if (DmConnRole(conn_id) != DM_ROLE_SLAVE)
         return;
 
     const g2_conn_profile_t *slow = (const g2_conn_profile_t *)(const void *)audio_ble_conn_param_slow_profile_784ea0;
     const g2_conn_profile_t *fast = (const g2_conn_profile_t *)(const void *)audio_ble_msgtx_table;
-    PARAM_LOG(4u, 0x10800000u, update_finish_fn, 0x247u, target_hope, target_hope_short,
+    PARAM_LOG(4u, 0x10800000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 821u, 0x247u), target_hope, target_hope_short,
               MODE_NAME(audio_ble_inflight_conn_mode_922), MODE_NAME(audio_ble_requested_conn_mode));
-    PARAM_LOG(4u, 0x11800000u, update_finish_fn, 0x248u, new_vs_slow, new_vs_slow_short,
+    PARAM_LOG(4u, 0x11800000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 822u, 0x248u), new_vs_slow, new_vs_slow_short,
               evt->conn_interval, evt->conn_interval, evt->conn_latency,
               slow->conn_interval_min, slow->conn_interval_max, slow->conn_latency);
 
@@ -495,10 +531,10 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
     if (evt->status != 0u) {
         uint32_t mode;
         if (in_progress == 0u) {
-            PARAM_LOG(2u, 0x08400000u, update_finish_fn, 0x254u, stale_fail, stale_fail_short, evt->status);
+            PARAM_LOG(2u, 0x08400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 834u, 0x254u), stale_fail, stale_fail_short, evt->status);
             return;
         }
-        PARAM_LOG(2u, 0x08400000u, update_finish_fn, 0x257u, update_failed, update_failed_short, evt->status);
+        PARAM_LOG(2u, 0x08400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 837u, 0x257u), update_failed, update_failed_short, evt->status);
         _otaFastRejectTrack(audio_ble_inflight_conn_mode_922, 1u);
         /* Link trace: link 1, kind 2, status class, status, attempted mode
          * (1 fast on phone type 3, 2 fast otherwise, 3 slow). */
@@ -515,11 +551,11 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
         conn_update_in_progress = 0u;
         (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
         if (evt->status == HCI_ERR_CMD_DISALLOWED || evt->status == HCI_ERR_UNACCEPT_CONN_INTERVAL) {
-            PARAM_LOG(2u, 0x08400000u, update_finish_fn, 0x26eu, explicit_reject, explicit_reject_short, 30000);
-            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, conn_retry_mode_922(), 30000u);
+            PARAM_LOG(2u, 0x08400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 860u, 0x26eu), explicit_reject, explicit_reject_short, 30000);
+            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(conn_retry_mode_922()), 30000u);
             return;
         }
-        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, conn_retry_mode_922(), 10000u);
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(conn_retry_mode_922()), 10000u);
         _firstConnectCycleFinish(0u);
         return;
     }
@@ -536,7 +572,7 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
         param_state()->is_fast = audio_ble_link_fast_922;
         if (audio_ble_link_fast_922 != 0u) {
             if (APP_BleFastBudgetAcquire(0u) != 0)
-                PARAM_LOG(2u, 0x08000000u, update_finish_fn, 0x290u, budget_exceeded, budget_exceeded_short);
+                PARAM_LOG(2u, 0x08000000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 894u, 0x290u), budget_exceeded, budget_exceeded_short);
         } else {
             APP_BleFastBudgetRelease(0u);
         }
@@ -545,7 +581,7 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
             audio_ble_fast_mode_throttle_enabled = 0u;
         if (audio_ble_link_fast_922 != 0u)
             _otaFastRejectTrack(MODE_FAST, 0u);
-        PARAM_LOG(3u, 0x0c400000u, update_finish_fn, 0x29du, reconciled, reconciled_short,
+        PARAM_LOG(3u, 0x0c400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 907u, 0x29du), reconciled, reconciled_short,
                   audio_ble_link_fast_922 != 0u ? mode_fast : mode_slow);
         return;
     }
@@ -556,17 +592,17 @@ void _connUpdateFinishInd(const g2_hci_conn_update_evt_t *evt)
         ok = (int)evt->conn_interval < 25 && evt->conn_latency == fast->conn_latency;
     if (ok == 0u) {
         uint8_t retry;
-        PARAM_LOG(1u, 0x04400000u, update_finish_fn, 0x2adu, mode_fail, mode_fail_short,
+        PARAM_LOG(1u, 0x04400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 923u, 0x2adu), mode_fail, mode_fail_short,
                   MODE_NAME(audio_ble_inflight_conn_mode_922));
         audio_ble_fast_mode_throttle_enabled = 0u;
         conn_update_in_progress = 0u;
         (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
         retry = conn_retry_mode_922();
-        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, retry, retry == MODE_FAST ? 2000u : 4000u);
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(retry), retry == MODE_FAST ? 2000u : 4000u);
     } else {
         audio_ble_current_conn_mode = audio_ble_inflight_conn_mode_922;
         param_state()->is_fast = audio_ble_inflight_conn_mode_922 == MODE_FAST;
-        PARAM_LOG(3u, 0x0c400000u, update_finish_fn, 0x2bau, mode_ok, mode_ok_short,
+        PARAM_LOG(3u, 0x0c400000u, update_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 936u, 0x2bau), mode_ok, mode_ok_short,
                   MODE_NAME(audio_ble_inflight_conn_mode_922));
         _otaFastRejectTrack(audio_ble_inflight_conn_mode_922, 0u);
         if (audio_ble_inflight_conn_mode_922 == MODE_SLOW)
@@ -697,9 +733,13 @@ static const char phase_ota_fast[] = "ota-fast";
 #endif
 /* 2.2.9.22 0x47c27c: the first-connect phase ends through _firstConnectPhaseSet, the OTA reject
  * count restarts and the fast request is recorded as the newest one. */
+/* 2.3.0.24 0x47d6f0: line 994, then the OTA fast intent (kind 3); _intentApply does the rest. */
 void APP_ConnectParamOTASetFastMode(void)
 {
-    PARAM_LOG(4u, 0x10000000u, ota_fast_fn, G2_FW_SINCE(2, 2, 9, 22, 776u, G2_FW_SINCE(2, 2, 7, 14, 517u, 499u)), ota_fast_msg, ota_fast_short);
+    PARAM_LOG(4u, 0x10000000u, ota_fast_fn, G2_FW_SINCE(2, 3, 0, 24, 994u, G2_FW_SINCE(2, 2, 9, 22, 776u, G2_FW_SINCE(2, 2, 7, 14, 517u, 499u))), ota_fast_msg, ota_fast_short);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    _postIntent(3u, 0u);
+#else
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     _firstConnectPhaseSet(0u, phase_ota_fast);
     audio_ble_ota_fast_reject_count_922 = 0u;
@@ -709,9 +749,82 @@ void APP_ConnectParamOTASetFastMode(void)
 #endif
     (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
     audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_FAST, 0u);
+#endif
 }
 
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char stale_fallback[] = "[CPARAM] stale slow fallback tick dropped (gen %u != %u)";
+static const char stale_fallback_short[] = "[ble.param][CPARAM] stale slow fallback tick dropped (gen %u != %u)";
+static const char fallback_fired[] = "[CPARAM] slow fallback fired (gen=%u)";
+static const char fallback_fired_short[] = "[ble.param][CPARAM] slow fallback fired (gen=%u)";
+/* 2.3.0.24 0x47d82c. Event 0x80 without a message drains the posted intents; a parameter request
+ * (0xb9) or the slow fallback timer (0xba) drains them first too. A request carries its generation to
+ * _connectParamReq_impl. A fallback tick of an older generation is dropped, otherwise slow becomes the
+ * newest request and is sent now. A peripheral link close also clears the posted intents, bumps the
+ * generation (re-recording the pending mode) and stops the fallback timer. */
+void APP_ConnectParamHandler(uint8_t event, const g2_wsf_msg_hdr_t *msg)
+{
+    if (msg == NULL) {
+        if ((event & 0x80u) != 0u)
+            _intentDrain();
+        return;
+    }
+
+    switch (msg->event) {
+    case DM_CONN_OPEN_IND:
+        if (DmConnRole((uint8_t)msg->param) == DM_ROLE_SLAVE)
+            _bleConnParaConnectEvt((const g2_hci_conn_cmpl_evt_t *)(const void *)msg);
+        break;
+    case DM_CONN_CLOSE_IND:
+        if (DmConnRole((uint8_t)msg->param) == DM_ROLE_SLAVE) {
+            _intentClearAll();
+            app_connect_param_pending_mode_set(audio_ble_pending_conn_mode_922);
+            _fallbackTimerStop();
+            (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+            conn_update_in_progress = 0u;
+            audio_ble_link_fast_922 = 0u;
+            APP_BleFastBudgetRelease(0u);
+        }
+        break;
+    case DM_CONN_UPDATE_IND:
+        _connUpdateFinishInd((const g2_hci_conn_update_evt_t *)(const void *)msg);
+        break;
+    case DM_REM_CONN_PARAM_REQ_IND: {
+        const g2_hci_rem_conn_param_req_evt_t *req = (const g2_hci_rem_conn_param_req_evt_t *)(const void *)msg;
+        PARAM_LOG(4u, 0x10000000u, handler_fn, 1091u, peer_initiator, peer_initiator_short);
+        PARAM_LOG(4u, 0x11000000u, handler_fn, 1096u, rem_param_req, rem_param_req_short,
+                  req->interval_min, req->interval_max, req->latency, req->timeout);
+        break;
+    }
+    case EVT_SLAVE_CONN_PARAM_REQ: {
+        const g2_conn_param_req_msg_t *req = (const g2_conn_param_req_msg_t *)(const void *)msg;
+        uint16_t mode;
+        _intentDrain();
+        mode = req->mode;
+        PARAM_LOG(4u, 0x10800000u, handler_fn, 1105u, slave_req_gen, slave_req_gen_short, (uint8_t)mode,
+                  req->hdr.param);
+        audio_ble_connect_param_request_impl((uint8_t)mode, req->hdr.param);
+        break;
+    }
+    case EVT_SLOW_FALLBACK_TIMER: {
+        uint16_t gen = msg->param;
+        _intentDrain();
+        if (gen != audio_ble_cparam_gen_230) {
+            PARAM_LOG(3u, 0x0c800000u, handler_fn, 1123u, stale_fallback, stale_fallback_short, gen,
+                      audio_ble_cparam_gen_230);
+            break;
+        }
+        PARAM_LOG(3u, 0x0c400000u, handler_fn, 1126u, fallback_fired, fallback_fired_short, audio_ble_cparam_gen_230);
+        app_connect_param_pending_mode_set(MODE_SLOW);
+        (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+        audio_ble_connect_param_request_impl(MODE_SLOW, audio_ble_cparam_gen_230);
+        break;
+    }
+    default:
+        break;
+    }
+}
+#elif G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 0x47c418. The EVEN_CONN_PARAMS_FAST/SLOW (0xa3/0xa4) events are gone: _connectParamReq_impl
  * 0x47ae4c now picks the profile and calls _bleSlaveConnUpdate itself. A peripheral link close also
  * drops the in-flight update, the fast-link flag and link 0's fast budget. (Stock still computes the
@@ -887,11 +1000,12 @@ static const uint32_t ota_reject_record[8] = {0u, 0u, 0u, 0u, 0u, 1u, 1u, 3u};
 #define OTA_FAST_REJECT_LIMIT 3u
 
 /* 2.2.9.22 0x47a2e2 */
+/* 2.3.0.24 0x47b186: line 204. */
 void _firstConnectPhaseSet(uint8_t enter, const char *reason)
 {
     if (audio_tracepoint_pull_connection_flag_20074f8f != enter) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, phase_set_fn, 0x81u, phase_msg,
+            audio_log_extended(3u, module_tag, source_file, phase_set_fn, G2_FW_SINCE(2, 3, 0, 24, 204u, 0x81u), phase_msg,
                                enter != 0u ? phase_enter : phase_exit, reason);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x0c800000u, phase_short, phase_short,
@@ -912,6 +1026,7 @@ static uint8_t popcount8(uint8_t bits)
 }
 
 /* 2.2.9.22 0x47a51a: links holding the fast budget. */
+/* 2.3.0.24 0x47b3be */
 uint8_t APP_BleFastBudgetCount(void)
 {
     return popcount8(audio_ble_fast_budget_mask_922);
@@ -919,6 +1034,7 @@ uint8_t APP_BleFastBudgetCount(void)
 
 /* 2.2.9.22 0x47a382: 0 when granted (or already held), -3 when FAST_BUDGET_CAP links hold it,
  * -2 for a bad link index. */
+/* 2.3.0.24 0x47b226: lines 238/240. */
 int32_t APP_BleFastBudgetAcquire(uint8_t link)
 {
     int32_t status;
@@ -935,16 +1051,17 @@ int32_t APP_BleFastBudgetAcquire(uint8_t link)
     }
     vPortExitCritical();
     if (status == -3) {
-        PARAM_LOG(3u, 0x0c800000u, budget_acquire_fn, 0xa3u, capped_msg, capped_short, link,
+        PARAM_LOG(3u, 0x0c800000u, budget_acquire_fn, G2_FW_SINCE(2, 3, 0, 24, 238u, 0xa3u), capped_msg, capped_short, link,
                   APP_BleFastBudgetCount());
     } else {
-        PARAM_LOG(3u, 0x0cc00000u, budget_acquire_fn, 0xa5u, granted_msg, granted_short,
+        PARAM_LOG(3u, 0x0cc00000u, budget_acquire_fn, G2_FW_SINCE(2, 3, 0, 24, 240u, 0xa5u), granted_msg, granted_short,
                   APP_BleFastBudgetCount(), FAST_BUDGET_CAP, link);
     }
     return status;
 }
 
 /* 2.2.9.22 0x47a49a */
+/* 2.3.0.24 0x47b33e: line 253. */
 void APP_BleFastBudgetRelease(uint8_t link)
 {
     if (link >= FAST_BUDGET_LINKS)
@@ -952,18 +1069,20 @@ void APP_BleFastBudgetRelease(uint8_t link)
     vPortEnterCritical();
     audio_ble_fast_budget_mask_922 = (uint8_t)(audio_ble_fast_budget_mask_922 & ~(1u << link));
     vPortExitCritical();
-    PARAM_LOG(4u, 0x10800000u, budget_release_fn, 0xb2u, release_msg, release_short, link,
+    PARAM_LOG(4u, 0x10800000u, budget_release_fn, G2_FW_SINCE(2, 3, 0, 24, 253u, 0xb2u), release_msg, release_short, link,
               APP_BleFastBudgetCount());
 }
 
 /* 2.2.9.22 0x47a528: end of a first-connect cycle. After the slow cycle the phase ends;
  * otherwise schedule the 60 s slow request and, when the link is not already fast and a restart
  * was asked for, an immediate fast request. */
+/* 2.3.0.24 0x47b3cc: line 269; the 60 s slow request is the fallback timer and the fast request carries
+ * the generation. */
 void _firstConnectCycleFinish(uint8_t restart)
 {
     if (audio_tracepoint_pull_connection_flag_20074f8f == 0u)
         return;
-    PARAM_LOG(4u, 0x10400000u, cycle_finish_fn, 0xc2u, cycle_msg, cycle_short,
+    PARAM_LOG(4u, 0x10400000u, cycle_finish_fn, G2_FW_SINCE(2, 3, 0, 24, 269u, 0xc2u), cycle_msg, cycle_short,
               audio_ble_requested_conn_mode);
     if (audio_ble_requested_conn_mode == MODE_SLOW) {
         _firstConnectPhaseSet(0u, slow_cycle_done);
@@ -971,16 +1090,27 @@ void _firstConnectCycleFinish(uint8_t restart)
     }
     if (restart != 0u) {
         (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        _fallbackTimerStart(60000u);
+        if (audio_ble_link_fast_922 == 0u)
+            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(MODE_FAST), 0u);
+#else
         audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_SLOW, 60000u);
         if (audio_ble_link_fast_922 == 0u)
             audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_FAST, 0u);
+#endif
     } else {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        _fallbackTimerStart(60000u);
+#else
         audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_SLOW, 60000u);
+#endif
     }
 }
 
 /* 2.2.9.22 0x47a5de: count OTA fast requests the central rejected; after three in a row
  * persist a trace record (key 0x10107) and start over. */
+/* 2.3.0.24 0x47b484: line 299. */
 void _otaFastRejectTrack(uint8_t mode, uint8_t rejected)
 {
     uint32_t record[8];
@@ -991,7 +1121,7 @@ void _otaFastRejectTrack(uint8_t mode, uint8_t rejected)
         return;
     }
     audio_ble_ota_fast_reject_count_922++;
-    PARAM_LOG(1u, 0x04800000u, ota_reject_fn, 0xe0u, ota_reject_msg, ota_reject_short,
+    PARAM_LOG(1u, 0x04800000u, ota_reject_fn, G2_FW_SINCE(2, 3, 0, 24, 299u, 0xe0u), ota_reject_msg, ota_reject_short,
               audio_ble_ota_fast_reject_count_922, OTA_FAST_REJECT_LIMIT);
     if (audio_ble_ota_fast_reject_count_922 >= OTA_FAST_REJECT_LIMIT) {
         __builtin_memcpy(record, ota_reject_record, sizeof(record));
@@ -1002,15 +1132,24 @@ void _otaFastRejectTrack(uint8_t mode, uint8_t rejected)
 
 /* 2.2.9.22 0x47a686: record the newest requested mode and bump the request generation, so a
  * retry in _connUpdateFinishInd sends the newest request instead of the one in flight. */
+/* 2.3.0.24 0x47b52e: no critical section; the 16-bit generation is bumped and copied to the request
+ * generation. */
 void app_connect_param_pending_mode_set(uint8_t mode)
 {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    audio_ble_cparam_gen_230++;
+    audio_ble_pending_conn_mode_922 = mode;
+    audio_ble_request_gen_922 = audio_ble_cparam_gen_230;
+#else
     vPortEnterCritical();
     audio_ble_pending_conn_mode_922 = mode;
     audio_ble_request_gen_922++;
     vPortExitCritical();
+#endif
 }
 
 /* 2.2.9.22 0x47c362 */
+/* 2.3.0.24 0x47d768 */
 uint8_t app_connect_param_link_is_fast(void)
 {
     return audio_ble_link_fast_922;
@@ -1020,6 +1159,7 @@ uint8_t app_connect_param_link_is_fast(void)
  * 1 "deferred:in-progress" while an update has been on the air for less than 45 s; 2
  * "deferred:reject-backoff" within 30 s of an explicit peer reject of a fast request (while the
  * throttle is on); otherwise records fast as the newest request and queues it now (0 "queued"). */
+/* 2.3.0.24 0x47d780: "queued" posts the keep-fast intent (kind 4). */
 uint8_t conn_param_set_mode_a3_47c378(void)
 {
     if (conn_update_in_progress != 0u &&
@@ -1029,9 +1169,223 @@ uint8_t conn_param_set_mode_a3_47c378(void)
         audio_ble_failed_conn_mode_922 == MODE_FAST && audio_ble_explicit_reject_922 != 0u &&
         osKernelGetTickCount() - audio_ble_fast_mode_last_reject_tick < 30000u)
         return 2u;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    _postIntent(4u, 0u);
+#else
     app_connect_param_pending_mode_set(MODE_FAST);
     (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
     audio_event_loop_push_delayed(CONNECT_PARAM_REQ, MODE_FAST, 0u);
+#endif
     return 0u;
 }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
+
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* ---- 2.3.0.24 request generation, slow fallback timer and mode intents -----------------------------
+ * The mode setters no longer queue requests themselves: each posts an intent into a slot per kind and
+ * raises event 0x80 on this handler, and APP_ConnectParamHandler drains the slots in posting order.
+ * Kinds: 1 ble_state_skip_manual_start (arg: also arm the slow fallback), 2 ESS fast, 3 OTA fast,
+ * 4 keep fast during an OTA transfer, 5 slow now, 6 slow after arg ms. Addresses in this block are
+ * 2.3.0.24 ones. */
+extern void WsfTimerStartMs(void *timer, uint32_t ms);             /* 0x4d3b50 */
+extern void WsfTimerStop(void *timer);                             /* 0x4d3b5e */
+extern void WsfSetEvent(uint8_t handler_id, uint8_t event);        /* 0x4e4382 */
+extern uint32_t xPortIsInsideInterrupt(void);                      /* 0x443e38 */
+extern uint8_t ota_ble_transfer_active_4464e0(void);               /* 0x446660 */
+extern volatile uint8_t audio_ble_msgtx_handler_id;                /* RAM 0x2007840b */
+
+/* wsfTimer_t */
+typedef struct {
+    void *next;             /* +0x00 */
+    uint32_t ticks;         /* +0x04 */
+    g2_wsf_msg_hdr_t msg;   /* +0x08 param: generation when armed, event 0xba */
+    uint8_t handler_id;     /* +0x0c */
+    uint8_t started;        /* +0x0d */
+} g2_wsf_timer_t;
+_Static_assert(sizeof(g2_wsf_timer_t) == 16, "wsfTimer_t");
+
+typedef struct {
+    uint8_t pending;  /* +0 */
+    uint16_t arg;     /* +2 */
+    uint32_t seq;     /* +4 posting order */
+} g2_cparam_intent_t;
+_Static_assert(sizeof(g2_cparam_intent_t) == 8, "intent slot");
+
+#define INTENT_KINDS 7u
+#define INTENT_EVENT 0x80u
+#define INTENT_MIN_DELAY_MS 2u
+
+/* RAM 0x2007835c: generation, bumped by every pending-mode set. */
+volatile uint16_t audio_ble_cparam_gen_230;
+/* RAM 0x20076f9c: slow fallback timer, set up by audio_ble_msgtx_set_config (event 0xba). */
+g2_wsf_timer_t audio_ble_cparam_fallback_timer_230;
+/* RAM 0x20076208: one slot per kind (0 unused); 0x20077604: posting counter; 0x2007840f: kind
+ * of the intent applied last in the current drain. */
+static g2_cparam_intent_t intent_slot[INTENT_KINDS];
+static uint32_t intent_seq;
+static uint8_t intent_current;
+
+static const char fallback_start_fn[] = "_fallbackTimerStart";
+static const char post_intent_fn[] = "_postIntent";
+static const char intent_apply_fn[] = "_intentApply";
+static const char fallback_armed[] = "[CPARAM] slow fallback armed %ums (gen=%u)";
+static const char fallback_armed_short[] = "[ble.param][CPARAM] slow fallback armed %ums (gen=%u)";
+static const char intent_isr[] = "[CPARAM] intent from ISR not supported (kind=%u)";
+static const char intent_isr_short[] = "[ble.param][CPARAM] intent from ISR not supported (kind=%u)";
+static const char intent_bad[] = "[CPARAM] bad intent kind %u";
+static const char intent_bad_short[] = "[ble.param][CPARAM] bad intent kind %u";
+static const char intent_ota_drop[] = "[CPARAM] ota transfer active, drop slow intent (timeout=%u)";
+static const char intent_ota_drop_short[] = "[ble.param][CPARAM] ota transfer active, drop slow intent (timeout=%u)";
+static const char intent_backoff[] = "[CPARAM] ess intent in reject backoff, fast re-queued in %ums";
+static const char intent_backoff_short[] = "[ble.param][CPARAM] ess intent in reject backoff, fast re-queued in %ums";
+static const char intent_unknown[] = "[CPARAM] unknown intent kind %u";
+static const char intent_unknown_short[] = "[ble.param][CPARAM] unknown intent kind %u";
+
+/* 2.3.0.24 0x47b548: line 339. */
+void _fallbackTimerStart(uint32_t ms)
+{
+    audio_ble_cparam_fallback_timer_230.msg.param = audio_ble_cparam_gen_230;
+    WsfTimerStartMs(&audio_ble_cparam_fallback_timer_230, ms);
+    PARAM_LOG(3u, 0x0c800000u, fallback_start_fn, 339u, fallback_armed, fallback_armed_short, ms,
+              audio_ble_cparam_gen_230);
+}
+
+/* 2.3.0.24 0x47b5b4 */
+void _fallbackTimerStop(void)
+{
+    WsfTimerStop(&audio_ble_cparam_fallback_timer_230);
+}
+
+/* 2.3.0.24 0x47c5a0: lines 632/636. A later post of the same kind replaces the earlier one. */
+void _postIntent(uint8_t kind, uint16_t arg)
+{
+    if (xPortIsInsideInterrupt() == 1u) {
+        PARAM_LOG(1u, 0x04400000u, post_intent_fn, 632u, intent_isr, intent_isr_short, kind);
+        return;
+    }
+    if (kind == 0u || kind >= INTENT_KINDS) {
+        PARAM_LOG(1u, 0x04400000u, post_intent_fn, 636u, intent_bad, intent_bad_short, kind);
+        return;
+    }
+    vPortEnterCritical();
+    intent_seq++;
+    intent_slot[kind].pending = 1u;
+    intent_slot[kind].arg = arg;
+    intent_slot[kind].seq = intent_seq;
+    vPortExitCritical();
+    WsfSetEvent(audio_ble_msgtx_handler_id, INTENT_EVENT);
+}
+
+/* 2.3.0.24 0x47d8a2 (inline in APP_ConnectParamHandler): drop every posted intent. */
+static void _intentClearAll(void)
+{
+    uint8_t kind;
+    vPortEnterCritical();
+    for (kind = 1u; kind < INTENT_KINDS; kind++)
+        intent_slot[kind].pending = 0u;
+    vPortExitCritical();
+}
+
+static uint16_t intent_delay(uint32_t ms)
+{
+    return (uint16_t)(ms < INTENT_MIN_DELAY_MS ? INTENT_MIN_DELAY_MS : ms);
+}
+
+/* 2.3.0.24 0x47c814: lines 698/735/757. Returns 1 when the intent was applied. A slow intent is
+ * dropped while a BLE OTA transfer is active; a delayed slow intent right after a slow-now one only
+ * re-arms. Otherwise the intent's mode becomes the newest request (new generation), the queued request
+ * and the fallback timer are cancelled and the request is sent or re-queued. */
+static uint8_t _intentApply(uint8_t kind, uint16_t arg)
+{
+    if ((kind == 5u || kind == 6u) && ota_ble_transfer_active_4464e0() != 0u) {
+        PARAM_LOG(2u, 0x08400000u, intent_apply_fn, 698u, intent_ota_drop, intent_ota_drop_short, arg);
+        return 0u;
+    }
+    if (kind == 6u && intent_current == 5u) {
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(MODE_SLOW), intent_delay(arg));
+        return 1u;
+    }
+    app_connect_param_pending_mode_set(kind == 5u || kind == 6u ? MODE_SLOW : MODE_FAST);
+    (void)audio_event_loop_remove_delayed(CONNECT_PARAM_REQ);
+    _fallbackTimerStop();
+    switch (kind) {
+    case 1u:
+        if (audio_tracepoint_pull_connection_flag_20074f8f != 0u)
+            audio_ble_current_conn_mode = MODE_SLOW;
+        if (arg != 0u)
+            _fallbackTimerStart(60000u);
+        audio_ble_connect_param_request_impl(MODE_FAST, audio_ble_cparam_gen_230);
+        return 1u;
+    case 2u: {
+        uint32_t elapsed = osKernelGetTickCount() - audio_ble_fast_mode_last_reject_tick;
+        if (audio_ble_fast_mode_throttle_enabled != 0u && audio_ble_fast_mode_last_reject_tick != 0u &&
+            elapsed < 30000u) {
+            uint32_t remaining = 30000u - elapsed;
+            PARAM_LOG(4u, 0x10400000u, intent_apply_fn, 735u, intent_backoff, intent_backoff_short, remaining);
+            audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(MODE_FAST),
+                                          remaining < INTENT_MIN_DELAY_MS ? INTENT_MIN_DELAY_MS : remaining);
+        } else {
+            audio_ble_connect_param_request_impl(MODE_FAST, audio_ble_cparam_gen_230);
+        }
+        return 1u;
+    }
+    case 3u:
+        _firstConnectPhaseSet(0u, phase_ota_fast);
+        audio_ble_ota_fast_reject_count_922 = 0u;
+        audio_ble_connect_param_request_impl(MODE_FAST, audio_ble_cparam_gen_230);
+        return 1u;
+    case 4u:
+        audio_ble_connect_param_request_impl(MODE_FAST, audio_ble_cparam_gen_230);
+        return 1u;
+    case 5u:
+        audio_ble_connect_param_request_impl(MODE_SLOW, audio_ble_cparam_gen_230);
+        return 1u;
+    case 6u:
+        audio_event_loop_push_delayed(CONNECT_PARAM_REQ, CPARAM_ARG(MODE_SLOW), intent_delay(arg));
+        return 1u;
+    default:
+        PARAM_LOG(1u, 0x04400000u, intent_apply_fn, 757u, intent_unknown, intent_unknown_short, kind);
+        return 0u;
+    }
+}
+
+/* 2.3.0.24 0x47c6ac: take the posted intents, apply them oldest first (posting counter compared with
+ * wrap-around) and remember the kind applied last while doing so. */
+static void _intentDrain(void)
+{
+    uint8_t kinds[INTENT_KINDS - 1u];
+    g2_cparam_intent_t taken[INTENT_KINDS - 1u];
+    uint8_t count = 0u;
+    uint8_t kind;
+    uint8_t i;
+
+    vPortEnterCritical();
+    for (kind = 1u; kind < INTENT_KINDS; kind++) {
+        if (intent_slot[kind].pending != 0u) {
+            taken[count] = intent_slot[kind];
+            kinds[count] = kind;
+            intent_slot[kind].pending = 0u;
+            count++;
+        }
+    }
+    vPortExitCritical();
+
+    for (i = 1u; i < count; i++) {
+        g2_cparam_intent_t key = taken[i];
+        uint8_t key_kind = kinds[i];
+        uint8_t j = i;
+        while (j != 0u && (int32_t)(taken[j - 1u].seq - key.seq) > 0) {
+            taken[j] = taken[j - 1u];
+            kinds[j] = kinds[j - 1u];
+            j--;
+        }
+        taken[j] = key;
+        kinds[j] = key_kind;
+    }
+
+    intent_current = 0u;
+    for (i = 0u; i < count; i++)
+        intent_current = _intentApply(kinds[i], taken[i].arg) != 0u ? kinds[i] : 0u;
+    intent_current = 0u;
+}
+#endif /* G2_FW_AT_LEAST(2, 3, 0, 24) */
