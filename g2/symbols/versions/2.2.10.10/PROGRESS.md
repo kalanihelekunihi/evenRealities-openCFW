@@ -799,6 +799,16 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824660 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 02:29 CST: APP_MasterPublishRingLinkReady ends the ADV-STARVE episode
+- Stock 2.2.10.10 APP_MasterPublishRingLinkReady (0x4b4c76): after link_ready/connection/publish flags are set,
+  APP_MasterAdvStarveEpisodeEnd("ring-operational") (bl 0x4b421c at 0x4b4d56), then ble_diag_link_ready(2) as
+  before. Ported in audio_uart_ring_publish_link_ready_4a271e, gated 2.2.10.10.
+- Quick build objdump: the three flag stores, bl APP_MasterAdvStarveEpisodeEnd with r0 = "ring-operational",
+  then movs r0,#2 / bl ble_diag_link_ready, as stock.
+- Bar t37 (BARDONE 02:33, log v221010/bar-t37.log): 922 bin identical to t2 (and t36), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824692 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

@@ -74,6 +74,9 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     audio_ble_master_link_ready=1u;
     audio_ble_master_connection_flag=0u;
     audio_ble_master_publish_flag=1u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    APP_MasterAdvStarveEpisodeEnd("ring-operational"); /* 2.2.10.10 0x4b4d56 */
+#endif
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     ble_diag_link_ready(2u); /* 2.2.7.14 0x4a42c6 */
 #endif
