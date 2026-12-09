@@ -658,6 +658,16 @@ log-todo 41, log-unres 6, const-real 10).
   of which the replay resolves only some; for those the immediates were checked in the object.
 - FUN_00474688 was re-paired in 6c6114b62 (00:05 section). All 5 non-re-pairable rows are now handled.
 
+## 2026-12-09 01:10 CST: real-todo pass, rows already ported (reviewed.tsv)
+- 4 real-todo rows had no remaining stock change once checked by masked diff plus per-site log check
+  (triage3.py, sitecheck.py), now in reviewed.tsv: FUN_0047f89c (0x480b66, ported), _UserDataCmd_Listener
+  (0x46058c, equivalent: pool only), AppDbVerifyMramWrite (0x4849f8, ported: 16 lines +33), ReStartCommandDataHandler
+  (0x444276, ported: 7 lines +3).
+- Tool gap found: logxref does not resolve log calls that go through non-inlined static wrappers (log0/log1/log2 in
+  display_thread_handlers.c take the line in r2/r1). ReStartCommandDataHandler was checked by objdump instead.
+  Other files using such wrappers may show [] in sitecheck while the lines are present; to be handled in the log batch.
+- 59 real-todo rows remain; the 8 demoted rows are still open (callee/const gaps per hunkcheck.out).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
