@@ -329,7 +329,7 @@ uint8_t _ringConnOpenCommon(uint8_t scan_hit)
     g2_ble_master_conn_t *conn = audio_ble_master_mode_slot;
     uint8_t *ctx = (uint8_t *)(void *)audio_ble_master_context;
     if (audio_uart_ring_active() == 0u) {
-        MASTER_LOG_NS(2u, fn_conn_open, 1414u, 0x08000000u, "[LE] connOpen: not owner anymore, stop");
+        MASTER_LOG_NS(2u, fn_conn_open, G2_FW_SINCE(2, 2, 10, 10, 1762u, 1414u), 0x08000000u, "[LE] connOpen: not owner anymore, stop");
         conn->flag_15 = 0u;
         audio_ble_master_context->flag_59 = 0u;
         if (ctx[0x58u] != 0u)
@@ -339,7 +339,7 @@ uint8_t _ringConnOpenCommon(uint8_t scan_hit)
         return 0u;
     }
     if (g2_lfs_memcmp(audio_ble_master_target_address, ring_addr_none, 6u) == 0) {
-        MASTER_LOG_NS(2u, fn_conn_open, 1435u, 0x08000000u, "[LE] connOpen skipped: target cleared (unpaired)");
+        MASTER_LOG_NS(2u, fn_conn_open, G2_FW_SINCE(2, 2, 10, 10, 1783u, 1435u), 0x08000000u, "[LE] connOpen skipped: target cleared (unpaired)");
         conn->flag_15 = 0u;
         audio_ble_master_context->flag_59 = 0u;
         _reconnStop("target-cleared");
@@ -349,9 +349,9 @@ uint8_t _ringConnOpenCommon(uint8_t scan_hit)
     (void)APP_BleAdvSuppress(BLE_ADV_SUPPRESS_SCAN_WINDOW, 15000u);
     if (audio_ble_app_adv_state() != 0u) {
         if (scan_hit != 0u)
-            MASTER_LOG_NS(3u, fn_conn_open, 1452u, 0x0c000000u, "[LE] adv->initiate (scan hit)");
+            MASTER_LOG_NS(3u, fn_conn_open, G2_FW_SINCE(2, 2, 10, 10, 1817u, 1452u), 0x0c000000u, "[LE] adv->initiate (scan hit)");
         else
-            MASTER_LOG_NS(3u, fn_conn_open, 1454u, 0x0c000000u, "[LE] adv->initiate");
+            MASTER_LOG_NS(3u, fn_conn_open, G2_FW_SINCE(2, 2, 10, 10, 1819u, 1454u), 0x0c000000u, "[LE] adv->initiate");
         AppAdvStop();
     }
     if (audio_ble_ring_link_state != RING_LINK_OPENING)
@@ -363,10 +363,10 @@ uint8_t _ringConnOpenCommon(uint8_t scan_hit)
                        ((uint32_t)conn->addr[3] << 8) | conn->addr[2];
     uint32_t addr_lo = ((uint32_t)conn->addr[1] << 8) | conn->addr[0];
     if (scan_hit != 0u)
-        MASTER_LOG_NS(3u, fn_conn_open, 1488u, 0x0d000000u, "[LE] AppConnOpen(scan-hit) addr=%08x%04x connId=%d src=%d",
+        MASTER_LOG_NS(3u, fn_conn_open, G2_FW_SINCE(2, 2, 10, 10, 1853u, 1488u), 0x0d000000u, "[LE] AppConnOpen(scan-hit) addr=%08x%04x connId=%d src=%d",
                       addr_hi, addr_lo, conn_id, src);
     else
-        MASTER_LOG_NS(3u, fn_conn_open, 1491u, 0x0d000000u, "[LE] AppConnOpen(direct) addr=%08x%04x connId=%d src=%d",
+        MASTER_LOG_NS(3u, fn_conn_open, G2_FW_SINCE(2, 2, 10, 10, 1856u, 1491u), 0x0d000000u, "[LE] AppConnOpen(direct) addr=%08x%04x connId=%d src=%d",
                       addr_hi, addr_lo, conn_id, src);
     audio_ble_master_context->flag_59 = 0u;
     conn->flag_15 = 0u;
@@ -379,9 +379,9 @@ uint8_t _ringConnOpenCommon(uint8_t scan_hit)
     }
     BLE_DIAG_CONNECT_FAIL(2u, 7u, 0u, APP_BleReconnRetryGet());
     if (scan_hit != 0u)
-        MASTER_LOG_NS(1u, fn_conn_open, 1512u, 0x04000000u, "[LE] AppConnOpen(scan-hit) rejected: connId=NONE");
+        MASTER_LOG_NS(1u, fn_conn_open, G2_FW_SINCE(2, 2, 10, 10, 1877u, 1512u), 0x04000000u, "[LE] AppConnOpen(scan-hit) rejected: connId=NONE");
     else
-        MASTER_LOG_NS(1u, fn_conn_open, 1514u, 0x04000000u, "[LE] AppConnOpen(direct) rejected: connId=NONE");
+        MASTER_LOG_NS(1u, fn_conn_open, G2_FW_SINCE(2, 2, 10, 10, 1879u, 1514u), 0x04000000u, "[LE] AppConnOpen(direct) rejected: connId=NONE");
     ble_storm_note_failure_4adffc(0u);
     _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN_FAIL, "_masterConnect: AppConnOpen failed"));
     APP_BleScanRestoreAdvIfNeeded();
@@ -591,7 +591,7 @@ void ble_master_unpair_forget_ring_4b3718(const uint8_t *ring_id)
 }
 static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
 {
-    MASTER_LOG(4u, fn_proc_msg, 1935u, 0x10800000u, "DM_CONN_CLOSE_IND connId = %d, role = %d",
+    MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2309u, 1935u), 0x10800000u, "DM_CONN_CLOSE_IND connId = %d, role = %d",
                conn_id, DmConnRole(conn_id));
     if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
         return;
@@ -641,9 +641,9 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         rpc_system_ble_status_sync_4b82e8(2u);
         audio_ble_master_link_ready = 0u;
     } else if (previous != RING_LINK_OPEN_CANCELLED) {
-        MASTER_LOG_NS(3u, fn_proc_msg, 2039u, 0x0c000000u, "Skip RING_DISCONNECTED notify: link never reached GATT ready");
+        MASTER_LOG_NS(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2422u, 2039u), 0x0c000000u, "Skip RING_DISCONNECTED notify: link never reached GATT ready");
     }
-    MASTER_LOG_NS(3u, fn_proc_msg, 2043u, 0x0cc00000u, ">>> DM_ROLE_MASTER disconnect connId=%d reason=0x%x preState=%s <<<",
+    MASTER_LOG_NS(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2431u, 2043u), 0x0cc00000u, ">>> DM_ROLE_MASTER disconnect connId=%d reason=0x%x preState=%s <<<",
                   conn_id, msg->close.reason, _ringLinkStateName(previous));
     uint8_t kind = previous;
     if (previous == RING_LINK_OPEN_CANCELLED) {
@@ -658,7 +658,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         if (cleared != 0u)
             AppMasterSecClearAddr();
         else
-            MASTER_LOG(1u, fn_proc_msg, 2072u, 0x04000000u,
+            MASTER_LOG(1u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2460u, 2072u), 0x04000000u,
                        "[RingUnpair] bond clear FAILED (NVM not confirmed) - keeping unpair context for retry");
         APP_MasterClearRingConnectFailureNotifyAfterRetry();
         APP_BleReconnRetryReset();
@@ -669,7 +669,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
     if (!(previous == RING_LINK_OPEN_CANCELLED && intent == 3u))
         _masterMaybeNotifyRingConnectFailure(reason);
     if (kind == RING_LINK_LOCAL_DISCONNECTING) {
-        MASTER_LOG(3u, fn_proc_msg, 2095u, 0x0c000000u, "Connection terminated by local");
+        MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2483u, 2095u), 0x0c000000u, "Connection terminated by local");
         APP_MasterClearRingConnectFailureNotifyAfterRetry();
         APP_BleReconnRetryReset();
         _reconnStop("local-disconnect");
@@ -680,7 +680,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
     }
     if (kind == RING_LINK_SWITCH_DISCONNECTING) {
         uint8_t ring_id[6];
-        MASTER_LOG(3u, fn_proc_msg, 2103u, 0x0c000000u, "Connection terminated by hand switch, silent for app notify");
+        MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2491u, 2103u), 0x0c000000u, "Connection terminated by hand switch, silent for app notify");
         uint16_t tx_id = ble_switch_take_receipt(ring_id);
         APP_MasterClearRingConnectFailureNotifyAfterRetry();
         APP_BleReconnRetryReset();
@@ -691,7 +691,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         return;
     }
     if (previous == RING_LINK_OPEN_CANCELLED && intent == 3u) {
-        MASTER_LOG(3u, fn_proc_msg, 2131u, 0x0c000000u, "[RETARGET] old link closed, now connect current target");
+        MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2519u, 2131u), 0x0c000000u, "[RETARGET] old link closed, now connect current target");
         APP_MasterClearRingConnectFailureNotifyAfterRetry();
         APP_BleReconnRetryReset();
         audio_ble_master_publish_flag = 0u;
@@ -709,10 +709,10 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         return;
     }
     if (previous == RING_LINK_OPEN_CANCELLED)
-        MASTER_LOG_NS(3u, fn_proc_msg, 2143u, 0x0c400000u, "OPEN timeout cancel, will retry with count=%d",
+        MASTER_LOG_NS(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2543u, 2143u), 0x0c400000u, "OPEN timeout cancel, will retry with count=%d",
                       APP_BleReconnRetryGet());
     else
-        MASTER_LOG_NS(3u, fn_proc_msg, 2146u, 0x0c800000u,
+        MASTER_LOG_NS(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2546u, 2146u), 0x0c800000u,
                       "Connection closed unexpectedly (reason=0x%02x), will retry with count=%d",
                       msg->close.reason, APP_BleReconnRetryGet());
     central_emit_ring_link_event_004a153c(audio_ble_master_publish_flag != 0u ? 4u : 5u);
@@ -721,7 +721,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
                       previous == RING_LINK_OPEN_CANCELLED ? RING_LINK_REASON(RING_LINK_REASON_CANCEL_CLOSE, "cancel-close") : RING_LINK_REASON(RING_LINK_REASON_ABNORMAL_CLOSE, "abnormal-close"));
     if (g2_reconn_mode == 2u) {
         ble_storm_note_failure_4adffc(reason);
-        MASTER_LOG_NS(3u, fn_proc_msg, 2165u, 0x0c400000u, "[RECONN] guard attempt failed (0x%02x), resume guard", reason);
+        MASTER_LOG_NS(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2565u, 2165u), 0x0c400000u, "[RECONN] guard attempt failed (0x%02x), resume guard", reason);
         _reconnEnterGuard();
         return;
     }
@@ -1002,7 +1002,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
     case ATTC_WRITE_RSP:
         if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
             break;
-        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 1697u, G2_FW_SINCE(2, 2, 7, 14, 0x27fu, 0x241u)), 0x10000000u, "DM_ROLE_MASTER ATTC_WRITE_RSP");
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2062u, G2_FW_SINCE(2, 2, 9, 22, 1697u, G2_FW_SINCE(2, 2, 7, 14, 0x27fu, 0x241u))), 0x10000000u, "DM_ROLE_MASTER ATTC_WRITE_RSP");
         if (msg->hdr.status == 0u)
             ble_diag_gatt_rx(2u, 1u);
         else
@@ -1026,7 +1026,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
 #endif
 
     case ATTS_DB_HASH_CALC_CMPL_IND:
-        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 1767u, G2_FW_SINCE(2, 2, 7, 14, 0x2adu, 0x256u)), 0x10000000u, "ATTS_DB_HASH_CALC_CMPL_IND");
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2132u, G2_FW_SINCE(2, 2, 9, 22, 1767u, G2_FW_SINCE(2, 2, 7, 14, 0x2adu, 0x256u))), 0x10000000u, "ATTS_DB_HASH_CALC_CMPL_IND");
         ring_master_reconnect(msg);
         break;
 
@@ -1035,7 +1035,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
             break;
         audio_ble_master_mode_slot->mtu = msg->att.mtu;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-        MASTER_LOG(3u, fn_proc_msg, 1777u, 0x0c400000u, "[LE] master MTU negotiated = %d", audio_ble_master_mode_slot->mtu);
+        MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2142u, 1777u), 0x0c400000u, "[LE] master MTU negotiated = %d", audio_ble_master_mode_slot->mtu);
 #else
         MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 0x2b4u, 0x25du), 0x10400000u, "Master Negotiated MTU = %d",
                    audio_ble_master_mode_slot->mtu);
@@ -1043,12 +1043,12 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         break;
 
     case DM_SCAN_START_IND:
-        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 1752u, G2_FW_SINCE(2, 2, 7, 14, 0x29eu, 0x247u)), 0x10000000u, "DM_SCAN_START_IND");
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2117u, G2_FW_SINCE(2, 2, 9, 22, 1752u, G2_FW_SINCE(2, 2, 7, 14, 0x29eu, 0x247u))), 0x10000000u, "DM_SCAN_START_IND");
         ring_master_scan_start(msg);
         break;
 
     case DM_SCAN_STOP_IND:
-        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 1757u, G2_FW_SINCE(2, 2, 7, 14, 0x2a3u, 0x24cu)), 0x10000000u, "DM_SCAN_STOP_IND");
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2122u, G2_FW_SINCE(2, 2, 9, 22, 1757u, G2_FW_SINCE(2, 2, 7, 14, 0x2a3u, 0x24cu))), 0x10000000u, "DM_SCAN_STOP_IND");
         _bleMasterScanStop(msg);
         break;
 
@@ -1060,14 +1060,14 @@ void _masterProcMsg(const g2_master_msg_t *msg)
     case DM_CONN_OPEN_IND: { /* 922 0x4af90c */
         if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
             break;
-        MASTER_LOG_NS(3u, fn_proc_msg, 1793u, 0x0c800000u, "[LE] DM_CONN_OPEN_IND connId=%d role=%d",
+        MASTER_LOG_NS(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2158u, 1793u), 0x0c800000u, "[LE] DM_CONN_OPEN_IND connId=%d role=%d",
                       conn_id, DmConnRole(conn_id));
         APP_BleScanRetryReset();
         APP_BleReconnRetryReset();
         APP_BleSceneRetryReset();
         (void)APP_BleAdvUnsuppress(1u);
         if (APP_BleFastBudgetAcquire(1u) != 0)
-            MASTER_LOG_NS(2u, fn_proc_msg, 1805u, 0x08000000u, "[CPARAM] ring open but fast budget busy (debug placeholder?)");
+            MASTER_LOG_NS(2u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2170u, 1805u), 0x08000000u, "[CPARAM] ring open but fast budget busy (debug placeholder?)");
         g2_ring_cparam_current = 0u;
         g2_ring_cparam_inflight = 0xffu;
         g2_ring_cparam_queued = 0xffu;
@@ -1084,7 +1084,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
             master_conn_timeout = (uint16_t)(m[20] | (m[21] << 8));
             uint16_t intv = (uint16_t)(m[16] | (m[17] << 8)), lat = (uint16_t)(m[18] | (m[19] << 8)),
                      sto = (uint16_t)(m[20] | (m[21] << 8));
-            MASTER_LOG(3u, fn_proc_msg, 1831u, 0x0d000000u,
+            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2205u, 1831u), 0x0d000000u,
                        "ring conn open connInterval=%d (%d ms) latency=%d supTimeout=%d ms",
                        intv, (int32_t)intv * 1250 / 1000, lat, (int32_t)sto * 10000 / 1000);
         }
@@ -1095,7 +1095,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         (void)fw_event_loop_remove_delayed(central_publish_ring_link_ready_work_004a285c);
         fw_event_loop_push_delayed(central_publish_ring_link_ready_work_004a285c, 0u, 6000u);
         uint8_t paired = app_db_paired_count_47a676(1u);
-        MASTER_LOG(3u, fn_proc_msg, 1847u, 0x0c400000u, "Current paired devices: Master=%d", paired);
+        MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2221u, 1847u), 0x0c400000u, "Current paired devices: Master=%d", paired);
         DmConnReadRssi(conn_id);
         (void)fw_event_loop_remove_delayed(APP_MasterReadRssiEvent);
         fw_event_loop_push_delayed(APP_MasterReadRssiEvent, 0u, 5000u);
@@ -1150,7 +1150,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         {   /* 922 0x4afbb0: adds latency and supTimeout (ms) to the update log. */
             const uint8_t *m = (const uint8_t *)(const void *)msg;
             uint16_t lat = (uint16_t)(m[10] | (m[11] << 8)), sto = (uint16_t)(m[12] | (m[13] << 8));
-            MASTER_LOG(3u, fn_proc_msg, 1867u, 0x0d400000u,
+            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2241u, 1867u), 0x0d400000u,
                        "ring conn update status=0x%02x connInterval=%d (%d ms) latency=%d supTimeout=%d ms",
                        msg->update.status, msg->update.conn_interval,
                        (int32_t)msg->update.conn_interval * 1250 / 1000, lat, (int32_t)sto * 10000 / 1000);
@@ -1197,7 +1197,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
             break;
         if (msg->hdr.status != 0u) {
-            MASTER_LOG(2u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 2206u, G2_FW_SINCE(2, 2, 7, 14, 0x391u, 0x2f9u)), 0x08400000u, "Failed to read RSSI, status: 0x%02X",
+            MASTER_LOG(2u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2616u, G2_FW_SINCE(2, 2, 9, 22, 2206u, G2_FW_SINCE(2, 2, 7, 14, 0x391u, 0x2f9u))), 0x08400000u, "Failed to read RSSI, status: 0x%02X",
                        msg->hdr.status);
             break;
         }
@@ -1206,7 +1206,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         /* 2.2.7.14 samples the RSSI and logs it at info level 4. */
         ble_diag_rssi_sample(2u, rssi);
-        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 2204u, G2_FW_SINCE(2, 2, 7, 14, 1073u, 911u)), 0x11c00000u,
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2614u, G2_FW_SINCE(2, 2, 9, 22, 2204u, G2_FW_SINCE(2, 2, 7, 14, 1073u, 911u))), 0x11c00000u,
                    "Master connected to slave RSSI: %d dBm, Peer Address: %02X:%02X:%02X:%02X:%02X:%02X",
                    rssi, peer[5], peer[4], peer[3], peer[2], peer[1], peer[0]);
 #else
@@ -1222,7 +1222,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         /* 922 0x4b05f4: master links only, new log text. */
         if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
             break;
-        MASTER_LOG(3u, fn_proc_msg, 2224u, 0x0c000000u, "[SEC] encrypt fail -> pair erase requested (ring)");
+        MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2634u, 2224u), 0x0c000000u, "[SEC] encrypt fail -> pair erase requested (ring)");
 #else
         MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 7, 14, 0x397u, 0x2ffu), 0x10000000u, "DM_SEC_ENCRYPT_FAIL_IND");
 #endif
@@ -1235,14 +1235,14 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         uint8_t state = (uint8_t)msg->even.value;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         /* 922 0x4b06c0: address logs storm-gated; the stale bond is kept (no clear) for the reconnect. */
-        MASTER_LOG(4u, fn_proc_msg, 2256u, 0x10400000u, "EVEN_MASTER_CONNECT_EVT state = %d", state);
-        MASTER_LOG_NS(3u, fn_proc_msg, 2259u, 0x0cc00000u, "ring addr[5-3] = %02X:%02X:%02X:",
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2685u, 2256u), 0x10400000u, "EVEN_MASTER_CONNECT_EVT state = %d", state);
+        MASTER_LOG_NS(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2688u, 2259u), 0x0cc00000u, "ring addr[5-3] = %02X:%02X:%02X:",
                       audio_ble_master_target_address[5], audio_ble_master_target_address[4],
                       audio_ble_master_target_address[3]);
-        MASTER_LOG_NS(3u, fn_proc_msg, 2260u, 0x0cc00000u, "ring addr[2-0] = %02X:%02X:%02X",
+        MASTER_LOG_NS(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2689u, 2260u), 0x0cc00000u, "ring addr[2-0] = %02X:%02X:%02X",
                       audio_ble_master_target_address[2], audio_ble_master_target_address[1],
                       audio_ble_master_target_address[0]);
-        MASTER_LOG(4u, fn_proc_msg, 2274u, 0x10000000u, "[RECONN] keep bond (no clear)");
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2703u, 2274u), 0x10000000u, "[RECONN] keep bond (no clear)");
         AppMasterSecClearAddr();
         _masterConnect(1u);
         break;
@@ -1271,16 +1271,16 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
             break;
         uint16_t flags = msg->even.value;
-        MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 2284u, G2_FW_SINCE(2, 2, 7, 14, 0x3b2u, 0x315u)), 0x0c400000u, "EVEN_MASTER_DISCONNECT_EVT event = %d", flags);
+        MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2713u, G2_FW_SINCE(2, 2, 9, 22, 2284u, G2_FW_SINCE(2, 2, 7, 14, 0x3b2u, 0x315u))), 0x0c400000u, "EVEN_MASTER_DISCONNECT_EVT event = %d", flags);
         if (flags & DISC_FLAG_UNPAIR)
             _SetRingLinkState(RING_LINK_UNPAIRING, RING_LINK_REASON(RING_LINK_REASON_EVT_UNPAIR, "EVEN_MASTER_DISCONNECT_EVT(UNPAIR)"));
         else if ((flags & DISC_FLAG_DISCONNECT) && (flags & DISC_FLAG_BY_LOCAL))
             _SetRingLinkState(RING_LINK_LOCAL_DISCONNECTING, RING_LINK_REASON(RING_LINK_REASON_EVT_BY_LOCAL, "EVEN_MASTER_DISCONNECT_EVT(BY_LOCAL)"));
         else if (flags & DISC_FLAG_DISCONNECT)
-            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 2299u, G2_FW_SINCE(2, 2, 7, 14, 0x3c1u, 0x324u)), 0x0c000000u,
+            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2728u, G2_FW_SINCE(2, 2, 9, 22, 2299u, G2_FW_SINCE(2, 2, 7, 14, 0x3c1u, 0x324u))), 0x0c000000u,
                        "EVEN_MASTER_DISCONNECT_EVT: peer/remote initiated, no state change");
         if ((flags & DISC_FLAG_DISCONNECT) && conn_id != 0u) {
-            MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 2303u, G2_FW_SINCE(2, 2, 7, 14, 0x3c5u, 0x328u)), 0x10000000u, "APP_BLE_MASTER_DISCONNECT_EVT");
+            MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2732u, G2_FW_SINCE(2, 2, 9, 22, 2303u, G2_FW_SINCE(2, 2, 7, 14, 0x3c5u, 0x328u))), 0x10000000u, "APP_BLE_MASTER_DISCONNECT_EVT");
             app_conn_close_4bb04a(conn_id);
         }
         break;
@@ -1301,12 +1301,12 @@ void _masterProcMsg(const g2_master_msg_t *msg)
                 promote = 1u;
         }
         if (promote != 0u) {
-            MASTER_LOG(3u, fn_proc_msg, 2356u, 0x0c800000u, "[RingLink] cancel intent promote %u -> %u (close in flight)",
+            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 1719u, 2356u), 0x0c800000u, "[RingLink] cancel intent promote %u -> %u (close in flight)",
                        ble_master_cancel_intent_922, intent);
             ble_master_cancel_intent_922 = intent;
         }
         if (ok != 0u) {
-            MASTER_LOG(4u, fn_proc_msg, 2360u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d intent=%u", conn_id, intent);
+            MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 1723u, 2360u), 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d intent=%u", conn_id, intent);
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
             if (intent != 0u) { /* 2.2.10.10 0x4b06d2: a new unpair/switch/retarget cancel supersedes a pending retarget */
                 ble_master_retarget_pending = 0u;
@@ -1317,7 +1317,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
             _SetRingLinkState(RING_LINK_OPEN_CANCELLED, RING_LINK_REASON(RING_LINK_REASON_EVT_CONNECT_CANCEL, "EVEN_MASTER_CONNECT_CANCEL_EVT"));
             app_conn_close_4bb04a(conn_id);
         } else {
-            MASTER_LOG(4u, fn_proc_msg, 2369u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT stale (connId=%d, state=%s), drop",
+            MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 1738u, 2369u), 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT stale (connId=%d, state=%s), drop",
                        conn_id, _ringLinkStateName(audio_ble_ring_link_state));
         }
         break;
@@ -1337,12 +1337,12 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         const uint8_t *addr = msg->even.addr;
         uint8_t mac[6];
         elog_hexdump_43dacc("EVEN_MASTER_UNPAIR_DEV_EVT", 16u, addr, 6u);
-        MASTER_LOG(4u, fn_proc_msg, 2378u, 0x10400000u, "EVEN_MASTER_UNPAIR_DEV_EVT addrType = %d", addr[6]);
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2755u, 2378u), 0x10400000u, "EVEN_MASTER_UNPAIR_DEV_EVT addrType = %d", addr[6]);
         (void)audio_queue_copy_bytes(mac, addr, 6u);
         if (ble_pair_record_remove_47b59c(addr[6], addr) != 0u)
             AppMasterSecClearAddr();
         else
-            MASTER_LOG(1u, fn_proc_msg, 2387u, 0x04000000u,
+            MASTER_LOG(1u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2764u, 2387u), 0x04000000u,
                        "EVEN_MASTER_UNPAIR_DEV_EVT: bond clear FAILED (NVM not confirmed) - keeping unpair context, bond may revive after reboot");
         ble_master_unpair_forget_ring_4b3718(mac);
         break;
@@ -1373,7 +1373,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         if (conn_id == 0u || DmConnRole(conn_id) != DM_ROLE_MASTER)
             break;
         uint8_t state = (uint8_t)msg->even.value;
-        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 2415u, G2_FW_SINCE(2, 2, 7, 14, 0x3edu, 0x34bu)), 0x10400000u, "EVEN_MASTER_SCAN_EVT state = %d", state);
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2792u, G2_FW_SINCE(2, 2, 9, 22, 2415u, G2_FW_SINCE(2, 2, 7, 14, 0x3edu, 0x34bu))), 0x10400000u, "EVEN_MASTER_SCAN_EVT state = %d", state);
         _masterScan(state);
         break;
     }
@@ -1382,7 +1382,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         if (audio_ble_master_context->conn_id == 0u ||
             DmConnRole(audio_ble_master_context->conn_id) != DM_ROLE_MASTER)
             break;
-        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 2526u, G2_FW_SINCE(2, 2, 7, 14, 0x3f5u, 0x353u)), 0x10400000u,
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2909u, G2_FW_SINCE(2, 2, 9, 22, 2526u, G2_FW_SINCE(2, 2, 7, 14, 0x3f5u, 0x353u))), 0x10400000u,
                    "EVEN_MASTER_READ_RSSI_EVT: Reading RSSI for connId = %d", audio_ble_master_context->conn_id);
         DmConnReadRssi(audio_ble_master_context->conn_id);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -1417,7 +1417,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         if (audio_uart_device_role_get() != 1u || audio_uart_ring_mac_ready() == 0u)
             break;
         if (g2_lfs_memcmp(ring_id, audio_setting_unit_record_get_466010() + 12u, 6u) != 0) {
-            MASTER_LOG(2u, fn_proc_msg, 2404u, 0x08000000u, "[RingUnpair] peer req target mismatch, skip");
+            MASTER_LOG(2u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2781u, 2404u), 0x08000000u, "[RingUnpair] peer req target mismatch, skip");
             break;
         }
         audio_ble_master_cleanup_ring_unpair_4a2c9c(msg->hdr.status != 0u ? ring_id : NULL);
@@ -1428,7 +1428,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         if (audio_ble_master_context->conn_id == 0u ||
             DmConnRole(audio_ble_master_context->conn_id) != DM_ROLE_MASTER)
             break;
-        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 9, 22, 2541u, G2_FW_SINCE(2, 2, 7, 14, 0x401u, 0x35fu)), 0x10400000u,
+        MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2924u, G2_FW_SINCE(2, 2, 9, 22, 2541u, G2_FW_SINCE(2, 2, 7, 14, 0x401u, 0x35fu))), 0x10400000u,
                    "EVEN_MASTER_SET_PHY_EVT: Setting PHY for connId = %d", audio_ble_master_context->conn_id);
         (void)ring_set_phy_process_472596(audio_ble_master_context->conn_id);
         break;

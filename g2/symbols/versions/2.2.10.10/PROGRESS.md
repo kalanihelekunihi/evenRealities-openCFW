@@ -687,6 +687,29 @@ log-todo 41, log-unres 6, const-real 10).
   2723/2723; v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824260 bytes), paired match RC=0,
   DFU_SAME, sim faults 0 (922 and 1010).
 
+## 2026-12-09 01:45 CST: app_ble_central.c log lines (124 sites)
+- Whole-file check (filesites.py: every stock 2.2.10.10 rich-log site whose path argument is app_ble_central.c,
+  200 sites): 128 carried 922 lines. 120 were updated by logpatch2.py (each call located by its message and the
+  one 922 line it carries) and 4 by hand (the scan-report log_found/log_addr calls take the message as a
+  parameter, and one message has two sites: 1648 cancel guard, 2072 -> 2460). All are gated
+  G2_FW_SINCE(2, 2, 10, 10, ...), so older builds keep their values. Files: app_ble_central_scan.c,
+  app_ble_central_events.c, app_ble_central_proc_msg.c, ble_master_hand_changed_4a2948.c,
+  display_ble_master_connect_callbacks.c, display_ble_master_connect_state_children.c, ring_mac_ready.c.
+- After: 200 sites, 8 bad, all messages our build does not have yet (new 2.2.10.10 code, open):
+  1271 guard hit deferred (adv-starve gap), 1796 connOpen deferred (adv-starve gap), 2575 close -> adv-starve guard,
+  3468 [ADV-STARVE] budget spent, 3579 dense blocked (adv-starve) (the ADV-STARVE item); 1529 _masterConnectCancel
+  alloc-failure re-post (next commit); 3858 schedule skipped: target cleared; 1432 is present (objdump 0x4f784a,
+  passed through log_addr, which logxref cannot follow).
+- Tracker counts at 0ed0d19a3 (full pipeline rerun 01:33-01:44): real-todo 54, log-todo 41, log-unres 7,
+  const-real 10, cited 27, reviewed 12, log-done 123, equiv 36, pool-noise 43 (353 rows).
+- 922 finding for the post-tag list: _masterScheduleConnectWithRetryFlag already skips scheduling when the target
+  address is cleared (ff:ff:ff:ff:ff:ff) in stock 922 (0x4b2c60, line 3300), but our
+  central_schedule_master_connect_004a2618 (g2c_untested_leaves.c) has no such check in any version. A fix would
+  change the 922 binary, so it waits for the 922 post-tag item.
+- Bar t31 (BARDONE 01:49, log v221010/bar-t31.log): 922 bin identical to t2 (and t30), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824260 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
