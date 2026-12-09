@@ -622,6 +622,21 @@ log-todo 41, log-unres 6, const-real 10).
 Counts: done 230 (log-done 121, pool-noise 43, equiv 36, cited 26, reviewed 4); open 123 (real-todo 66,
 log-todo 41, log-unres 6, const-real 10).
 
+## 2026-12-09 00:05 CST: feature 14 (APP_BleRingSendDataMsg mutes repeated link-down skips); FUN_00474688 re-paired
+- APP_BleRingSendDataMsg 0x4dcd98 (922 0x4da5aa): when the ring link is down (no connId, no tx handle) the
+  skip is now counted (u32, RAM 0x20076c58) and logged only for the first skip or when connId/txHdl differ from
+  the last logged one (u8 0x20077444, u16 0x20077312): line 505, level 2, "... (suppressed %u), muting
+  identical", compressed 0x08c00000. The first send with the link up logs "resumed, %u sends skipped while
+  link down" (line 515, 0x08400000) and clears the count. WsfMsgAlloc failure line 461 -> 527. The old
+  unconditional skip log (449) is gone in 2.2.10.10. display_ring_ble_send_data.c, gated; objdump shows the
+  515 block before tx_ready_wait and the 505 block behind the conn/handle compare.
+- Trigger: any ring data send while the ring link is down (e.g. ring out of range); simulator has no ring link,
+  checked by disassembly.
+- FUN_00474688: not a real change. functions.tsv paired the 922 ENC timeout re-arm callback 0x474688 with
+  APP_BleEncOnSmpStart 0x47599c and took a 324-byte 922 size spanning three functions. The 2.2.10.10 callback is
+  0x475908 (the function pointer both images pass to the timer); both bodies match apart from line 1496 -> 1885,
+  already gated, as is APP_BleEncOnSmpStart's 1521 -> 1910. remap.tsv row added.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
@@ -635,8 +650,11 @@ log-todo 41, log-unres 6, const-real 10).
   AppDbShowNvmStatus, navigation_location_list_select_page_motion_fifo_handler, FUN_0055b6d0, _bleMasterScanStop,
   getstr, FUN_004813b8, conversate_ui_menu_event_callback. TouchUpdateFirmwareCheck -> 0x57c0e0 (feature 9),
   TPL_SendPacket listed removed, is 0x4cea80 (feature 11).
+- 0x00474688 -> 0x0047599C "FUN_00474688" (changed, Unverified): 0x47599c is APP_BleEncOnSmpStart (922 0x474720); the
+  callback is 0x475908, 922 size 122 not 324. Re-paired in remap.tsv.
 
 ## Untestable on the simulator (needs hardware)
+- APP_BleRingSendDataMsg skip muting (feature 14): needs a ring link going down; checked by disassembly only.
 - AppDbDeleteAllRecords bond count -> ble_diag_bond_cleared (feature 13): needs stored bonds and a real flash
   erase; checked by disassembly only.
 - TouchUpdateFirmwareCheck (feature 9): writes the touch controller flash; the sim has no touch controller, so the
