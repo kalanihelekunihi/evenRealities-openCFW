@@ -159,7 +159,8 @@ STOCK_ROOT_OLD, STOCK_ROOT_NEW = "s200_ap510b_iar_git", "s200_ap510b_iar"
 
 def stock_root_renamed():
     # 2.2.10.10 is back on s200_ap510b_iar (363 embedded paths, none with _git).
-    return 2020804 <= fw_version_code() < 2020922 or fw_version_code() >= 2021010
+    # 2.3.0.24 is on s200_ap510b_iar_git again (364 embedded paths).
+    return 2020804 <= fw_version_code() < 2020922 or 2021010 <= fw_version_code() < 2030024
 
 
 def unit_argv(manifest, unit, ctx, normal_svc=False, cordio_rtc0=False):
