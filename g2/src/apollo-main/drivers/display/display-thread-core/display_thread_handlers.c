@@ -267,7 +267,12 @@ uint32_t ReStartCommandDataHandler_44264e(uint32_t app_id, const void *data, uin
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
                 /* 0x444698: re-opening app 4 or 7 wakes a display the menu
                  * turned off. */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+                /* 2.2.10.10 0x44425e: app 266 (0x10a) also wakes the display. */
+                if (menu_display_off_get_468c8a() != 0u && (app_id == 4u || app_id == 7u || app_id == 266u)) {
+#else
                 if (menu_display_off_get_468c8a() != 0u && (app_id == 4u || app_id == 7u)) {
+#endif
                     log1(3u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 282u, 279u), rs_wake, rs_wake_s, app_id);
                     menu_display_restore_468c92();
                 }

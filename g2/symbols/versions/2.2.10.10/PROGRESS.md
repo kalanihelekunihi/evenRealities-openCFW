@@ -531,6 +531,11 @@
 - Changed rows after: done 227, open 126 (real-todo 62, log-todo 40, log-unres 14, const-real 10). 353 rows (the TPL
   remap row adds one).
 
+## 2026-12-08 22:12 CST: feature 12 (restart auto-wake also for app 266)
+- FUN_0044425e (18 -> 24 B), the app filter used by ReStartCommandDataHandler 0x4446a6: returns 1 for app 4, 7 and,
+  new in 2.2.10.10, 266 (0x10a). With the menu display off, restarting app 266 now logs "display off: auto wake up
+  for app %d" (line 282) and wakes the display like apps 4 and 7. Ported in display_thread_handlers.c (gated).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
