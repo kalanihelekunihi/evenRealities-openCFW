@@ -81,15 +81,16 @@
   (residual 237); not ported yet.
 - Bar t4 (18:10 CST): 922 SAMEDIFF, binary identical to t3; old binaries identical, all sims DFU_SAME, faults 0;
   2.2.10.10 linked 3814044 bytes, DFU_SAME, HCI 924, faults 0.
-- Pending:
-  - FUN_00472088 timer cancels.
-  - FUN_004c8482 radio reset path.
-  - navigation_data_handler: a new pb field at +397/+400 is copied into the nav state at +396/+400. This needs
-    the message struct and the nanopb field table.
-  - APP_MasterOnDominantHandChangedEx: one new block, clear 0x20077375 and cancel the new delayed handler
-    0x4ae50a, which sits inside added body 0x4ae3d8. It waits on porting the added functions.
-  - Menu focus animation, navigation map page, the 91 added functions, the 105 unwritten log moves, and the
-    49 unequal-count rows.
+- Pending at 18:14 (status updated 21:18):
+  - FUN_00472088 timer cancels: done in feature 1 (0e920002b); all 19 push / 29 remove sites mapped (19:30
+    section), 68/68 _bleSlaveProcMsg log calls match stock by key and line.
+  - FUN_004c8482 radio reset path: done in feature 2 (9bd7ca9ec). Re-checked 21:18: 1835/1849/1864 present by
+    objdump; the 3 calls to 0x475988 (u8 setter of 0x20077397) are the 922 0x474702 calls at a new address
+    (app_ble_enc_flag_set_474702, 3/3), not new code. Only the 20 _bleCommProcMsg log lines remain (log rows).
+  - navigation_data_handler pb field: done in feature 7 (8156d484a).
+  - APP_MasterOnDominantHandChangedEx block: done in feature 3 (be09f7a4e).
+  - Navigation map page: feature 7. Still open: menu focus animation (FUN_004649d0), the remaining added
+    functions, the unwritten log moves and the unequal-count rows.
 
 ## 2026-12-08 18:28 CST: verification of the 504-line batch (891fd3d07)
 - Result: no wrong site found, so no stop. Every patched site checked carries the stock 2.2.10.10 line, and no
@@ -172,7 +173,8 @@
 - So this item is ported together with those added functions (item 4), as one gated 2.2.10.10 block per case.
 
 ## 2026-12-08 18:39 CST: FUN_004c8482 (app_ble.c _bleCommProcMsg / _bleCommHandler / APP_BleHwErrorReset), analysis
-- Stock 0x4c8482 (4914) -> 0x4ca5d0 (5444); diff in build/ws-app-20261122/v221010/sd4c8482.out. Not ported yet.
+- Stock 0x4c8482 (4914) -> 0x4ca5d0 (5444); diff in build/ws-app-20261122/v221010/sd4c8482.out. Ported in feature 2
+  (9bd7ca9ec).
   Below is how stock 1010 changes the radio restart sequence:
   - New recovery state: in_flight (0x20077368), executed (0x20077369), a 16-bit generation (0x200772cc) and a
     tick stamp (0x20076548), all touched inside the critical section (0x443ce0/0x443cf8).
@@ -196,7 +198,7 @@
   - Stack-reset complete: it now clears executed (0x4cb89a) and calls 0x4b421c("stack-reset") before the
     existing UI refresh.
   - Phone connected: new 0x4b421c("phone-connected") and 0x475744(0).
-  - Disconnect: new 0x475988(0) when the role is slave. ADV-stop blocking now also consults 0x4757b4 and
+  - Disconnect: 0x475988(0) when the role is slave (correction 21:18: not new, it is 922 0x474702 at a new address). ADV-stop blocking now also consults 0x4757b4 and
     0x475028(6) (added bodies).
 - Bar t5 (18:35 CST, no source change since t4; PROGRESS only): 922 SAMEDIFF, binary identical to t4 (= t2),
   DFU_SAME, HCI 924, faults 0. Old binaries identical; 3 sims DFU_SAME, faults 0. 2.2.10.10 2723/2723, linked
@@ -430,6 +432,44 @@
 - Bar t14 (BARDONE 21:09, log v221010/bar-t14.log): 922 bin identical to t2 (and t13), ident SAMEDIFF,
   2723/2723; old builds SAME; 1010 build+link rc=0 (3823428 bytes), paired match RC=0, DFU_SAME, HCI 924,
   faults 0.
+
+## 2026-12-08 21:18 CST: tracker crediting for changed rows
+- changed-todo 232 counted every changed row as open unless a guarded file cited its 2.2.10.10 address. Most ports
+  cite 922 addresses, log-only rows were never credited from the binary, and remap.tsv only applied to removed rows.
+- New: v221010/credit1010.py (build/, not committed) re-diffs every changed / changed-const row (remap.tsv applied,
+  pool words that decode as code masked) and classifies it: equiv (relocation only), pool-noise (only data words
+  differ), log-done (only log calls / log-line immediates differ and every stock log call of the 2.2.10.10 body has
+  the same (function, message) -> line in our ELF), log-todo, log-unres (message string not found in our ELF),
+  const-real (a non-log immediate changed), cited (real change, cited on a 2.2.10.10 line), real-todo.
+  Our-ELF log lines come from auditlines.py plus v221010/logxref.py, which also follows the machine-outlined
+  OUTLINED_FUNCTION_n helpers that call elog_output (auditlines missed those; that was most of its 584 unresolved).
+  track5.py (build/, not committed) reads credit1010.out for these rows.
+- Two more noise classes found while checking rows: 0x0000 padding halfwords (movs r0, r0) between functions, and
+  remap rows whose old disassembly treats an instruction as a pool reference (samebody check: same size, every
+  instruction equal after address masking).
+- reviewed.tsv (new, g2/symbols/versions/2.2.10.10/): rows checked by hand and found equivalent. Now
+  evenhub_data_parser 0x4eeb74, FUN_00471f5e head 0x472806 (literal pool after the return only), FUN_005c71b0
+  0x5c9dec (25 conversate functions at +0x2c3c; the 6 residuals are identical instructions by disassembly; the
+  0x4629f6 -> 0x462d76 call is the same i18n helper moved).
+- Result over 352 changed rows (21:30, after feature 8): done 213 (log-done 110, pool-noise 43, equiv 33, cited 24,
+  reviewed 3); open 139: real-todo 81, log-todo 35, log-unres 13, const-real 10.
+  real-todo by shape: 22 small (resid <= 8, 11478 B), 30 large (23350 B), 29 size-skewed (size ratio outside
+  0.75..1.33, 23032 B; likely wrong pairings, to re-pair before porting).
+
+## 2026-12-08 21:30 CST: evenhub 0x4f0048 re-pair
+- functions.tsv pairs evenhub_data_parser 0x4ec2e0 with 0x4f0048 (low match). The real 2.2.10.10 function is
+  0x4eeb74: same size (6616 B), same code after relocation, and all 56 log-line immediates unchanged (checked against
+  our evenhub_data_parser_4da834 disassembly). remap.tsv row added (replaces 0x4ec2e0, 0x4ece3e). Nothing to port.
+
+## 2026-12-08 21:30 CST: feature 8 (radio reset marked executed on every HCI restart path)
+- 2.2.10.10 calls 0x4cb8a8 (app_ble_recov_mark_4cb8a8, feature 2) right before HciDrvRadioShutdown on every radio
+  restart path, not only the DM hardware-error one. Stock sites: hciCmdTimeout 0x543704, hci_drv_error_recover
+  0x4c8de0, HciDrvHandler 0x4c8b9a and 0x4c8c38 (the 922 bodies at 0x540e60, 0x4c6cb4, 0x4c6a76, 0x4c6b10 go straight
+  to 0x4c67d0 = HciDrvRadioShutdown, 1010 0x4c88f4).
+- Ported in display_ble_hci_timeout_reset.c, g2c_ble_leaves.c (ble_hci_radio_reset_4b4dc4) and
+  display_ble_hci_driver_handler.c (restart(), shared by both fatal paths). Our ELF: the mark call sits directly
+  before audio_ble_hci_driver_radio_shutdown in all four functions.
+- Effect: a manual APP_BleHwErrorReset queued before one of these restarts is now dropped (gen bumped), as in stock.
 
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the

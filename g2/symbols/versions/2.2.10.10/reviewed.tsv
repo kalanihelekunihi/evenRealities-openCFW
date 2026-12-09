@@ -1,0 +1,4 @@
+new_address	name	verdict	note
+0x004EEB74	evenhub_data_parser	equivalent	remap row; code identical to 922 0x4ec2e0 after masking, 56 log lines unmoved; our evenhub_data_parser_4da834 carries all 56 line immediates (objdump)
+0x00472806	FUN_00471f5e	equivalent	code 0x472806..0x472862 identical to 922 0x471f5e..0x471fba; the residual is the literal pool after the return (pool constants that do not look like addresses)
+0x005C9DEC	FUN_005c71b0	equivalent	samebody.py at delta +0x2c3c: every instruction equal after address masking; the 6 triage residuals are pool-reference artefacts (instructions identical by disassembly)

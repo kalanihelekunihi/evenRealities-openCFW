@@ -62,7 +62,14 @@ extern void audio_ble_dm_device_reset(void); /* 0x4b3026: stock bl at 0x4b4c24 a
 static uint32_t get32(const volatile uint8_t *p) {
     return (uint32_t)p[0]|((uint32_t)p[1]<<8u)|((uint32_t)p[2]<<16u)|((uint32_t)p[3]<<24u);
 }
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void app_ble_recov_mark_4cb8a8(void); /* 2.2.10.10 0x4cb8a8 */
+#endif
 static void restart(void) {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 HciDrvHandler 0x4c8b9a/0x4c8c38: mark the radio reset executed first. */
+    app_ble_recov_mark_4cb8a8();
+#endif
     audio_ble_hci_driver_radio_shutdown();
     audio_ble_hci_driver_radio_boot(0u);
     audio_ble_hci_driver_empty_queue_4b4d18();

@@ -10,6 +10,9 @@ extern void audio_wsf_msg_send(uint8_t,void *); /* selected 0x4bf9ba */
 extern void audio_ble_hci_driver_radio_shutdown(void); /* 0x4b49ce */
 extern void audio_ble_hci_driver_radio_boot(uint8_t); /* 0x4b48a6 */
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void app_ble_recov_mark_4cb8a8(void); /* 2.2.10.10 0x4cb8a8 */
+#endif
 extern void audio_ble_dm_device_reset(void); /* opencfw U5: now provided by the Cordio unit */
 void audio_ble_hci_command_timeout(void *event) {
     (void)event;
@@ -20,6 +23,9 @@ void audio_ble_hci_command_timeout(void *event) {
 #endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     (void)ble_diag_recov_wait(200u); /* 922 hciCmdTimeout 0x540e5a */
+#endif
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    app_ble_recov_mark_4cb8a8(); /* 2.2.10.10 hciCmdTimeout 0x543704 */
 #endif
     audio_ble_hci_driver_radio_shutdown();
     audio_ble_hci_driver_radio_boot(0u);

@@ -65,6 +65,9 @@ extern void audio_ble_hci_driver_radio_shutdown(void);   /* 0x4b49ce */
 extern void audio_ble_hci_driver_radio_boot(uint8_t);    /* 0x4b48a6 */
 extern void audio_ble_hci_driver_empty_queue_4b4d18(void);
 extern void DmDevReset(void);                            /* 0x4b3026 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void app_ble_recov_mark_4cb8a8(void); /* 2.2.10.10 0x4cb8a8 */
+#endif
 void ble_hci_radio_reset_4b4dc4(void)
 {
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -75,6 +78,9 @@ void ble_hci_radio_reset_4b4dc4(void)
     (void)audio_ble_hci_error_check_4b47ae(1u, 0u, 0u);
     ble_diag_session_report(3u, 1u);
     (void)ble_diag_recov_wait(200u); /* 922 hci_drv_error_recover 0x4c6cb0 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    app_ble_recov_mark_4cb8a8(); /* 2.2.10.10 hci_drv_error_recover 0x4c8de0 */
+#endif
 #else
     (void)audio_ble_hci_error_check_4b47ae(1u);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
