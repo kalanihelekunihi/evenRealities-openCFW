@@ -323,7 +323,7 @@ void audio_ble_comm_message_release(void *raw) {
  case 0x2du:
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-  /* 1010 0x4cb0f0: encrypt-fail status 5 or 6 (HCI auth failure / key missing) reports kind 2 */
+  /* 2.2.10.10 0x4cb0f0: encrypt-fail status 5 or 6 (HCI auth failure / key missing) reports kind 2 */
   ble_diag_sec_mic_fail(ble_comm_link_of_conn(conn),(m[3u]==5u||m[3u]==6u)?2u:1u,m[3u]);
 #else
   ble_diag_sec_mic_fail(ble_comm_link_of_conn(conn),1u,m[3u]);

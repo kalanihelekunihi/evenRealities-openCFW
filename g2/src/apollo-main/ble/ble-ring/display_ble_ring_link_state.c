@@ -30,7 +30,7 @@ extern uint8_t ble_storm_note_suppressed_4ad1c0(void); /* 2.2.9.22 0x4ad1c0 */
 /* 2.2.9.22 RAM 0x200772f7: EVEN_MASTER_CONNECT_CANCEL_EVT intent; cleared on DM_CONN_CLOSE_IND. */
 volatile uint8_t ble_master_cancel_intent_922;
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-extern void ble_master_cancel_guard_on_state_4ae574(uint8_t old_state, uint8_t new_state); /* 1010 0x4ae574 */
+extern void ble_master_cancel_guard_on_state_4ae574(uint8_t old_state, uint8_t new_state); /* 2.2.10.10 0x4ae574 */
 #endif
 static const char unknown_name[]="?"; /* ROM 0x4ad300 */
 static const char *const reason_names[RING_LINK_REASON_COUNT]={ /* ROM 0x71eb9c */
@@ -62,7 +62,7 @@ void audio_ble_set_ring_link_state(uint8_t next,uint8_t reason) {
         return;
     }
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-    ble_master_cancel_guard_on_state_4ae574(audio_ble_ring_link_state,next); /* 1010 0x4ae62a */
+    ble_master_cancel_guard_on_state_4ae574(audio_ble_ring_link_state,next); /* 2.2.10.10 0x4ae62a */
 #endif
     if((next==1u||next==0u||(next==5u&&ble_master_cancel_intent_922==0u))
        && ble_storm_note_suppressed_4ad1c0()!=0u) {

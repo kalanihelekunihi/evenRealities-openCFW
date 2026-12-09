@@ -257,11 +257,12 @@ typedef struct {
     uint16_t value;   /* +8 */
 } g2_retarget_msg_t;
 _Static_assert(sizeof(g2_retarget_msg_t) == 12u, "WsfMsgAlloc(12)");
-extern uint8_t app_ble_recov_recent_4cb868(void);          /* 1010 0x4cb868 */
-extern void *WsfMsgAlloc(uint16_t length);                 /* 1010 0x4d77f6 */
-extern void WsfMsgSend(uint8_t handler, void *message);    /* 1010 0x4d7812 */
+extern uint8_t app_ble_recov_recent_4cb868(void);          /* 2.2.10.10 0x4cb868 */
+extern void *WsfMsgAlloc(uint16_t length);                 /* 2.2.10.10 0x4d77f6 */
+extern void WsfMsgSend(uint8_t handler, void *message);    /* 2.2.10.10 0x4d7812 */
 volatile uint8_t ble_master_retarget_pending;               /* RAM 0x20077375 */
 extern volatile uint8_t g2_ring_cancel_guard_fires;         /* RAM 0x20077374, defined with the cancel guard */
+extern void app_ble_phone_link_flag_clear_4c9cba(void);    /* 2.2.10.10 0x4c9cba */
 static const char fn_retarget_consume[] = "_retargetPendingConsume";
 
 /* 0x4ae50a: fallback timer, posts event 0xcd to the master handler; re-arms in 1 s on alloc failure. */
@@ -604,10 +605,16 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
     audio_ble_master_context->conn_id = 0u;
     audio_ble_master_open_connection = 0u;
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-    g2_ring_cancel_guard_fires = 0u; /* 1010 0x4b1ac6 */
-#endif
+    g2_ring_cancel_guard_fires = 0u; /* 2.2.10.10 0x4b1ac6 */
+    app_ble_phone_link_flag_clear_4c9cba(); /* 2.2.10.10 0x4b1acc */
+    /* 2.2.10.10 0x4b1ad0: a CANCELLING close with switch intent keeps the switch pending as well */
+    if (audio_ble_ring_link_state != RING_LINK_SWITCH_DISCONNECTING &&
+        !(previous == RING_LINK_OPEN_CANCELLED && intent == 2u))
+        ble_switch_pending_clear_on_close();
+#else
     if (audio_ble_ring_link_state != RING_LINK_SWITCH_DISCONNECTING)
         ble_switch_pending_clear_on_close();
+#endif
     ble_ring_cparam_reset_on_close();
     g2_ble_master_short_interval_tick = 0u;
     ring_wear_state_reset_4728a0();
@@ -690,7 +697,7 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         audio_ble_master_publish_flag = 0u;
         _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_RETARGET_CLOSE, "retarget-close"));
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-        if (app_ble_recov_recent_4cb868() != 0u) { /* 1010 0x4b1f1c */
+        if (app_ble_recov_recent_4cb868() != 0u) { /* 2.2.10.10 0x4b1f1c */
             ble_master_retarget_pending = 1u;
             (void)fw_event_loop_remove_delayed(ble_master_retarget_fallback_4ae50a);
             fw_event_loop_push_delayed(ble_master_retarget_fallback_4ae50a, 0u, 10000u);
@@ -837,10 +844,10 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
  * for 15 s, APP_BleHwErrorReset) and the guard re-arms; when the stack reset completes and the link
  * is still cancelling, the close is completed locally ("local unstick") by intent. */
 enum { EVEN_MASTER_CANCEL_GUARD_EVT = 0xcc };
-extern void WsfTimerStartMs(void *timer, uint32_t ms);     /* 1010 0x4d2c2c */
-extern void WsfTimerStop(void *timer);                     /* 1010 0x4d2c3a */
-extern void app_ble_phone_link_flag_clear_4c9cba(void);    /* 1010 0x4c9cba */
-extern void app_ble_hw_error_reset_4b8224(void);           /* APP_BleHwErrorReset, 1010 0x4cb93c */
+extern void WsfTimerStartMs(void *timer, uint32_t ms);     /* 2.2.10.10 0x4d2c2c */
+extern void WsfTimerStop(void *timer);                     /* 2.2.10.10 0x4d2c3a */
+extern void app_ble_phone_link_flag_clear_4c9cba(void);    /* 2.2.10.10 0x4c9cba */
+extern void app_ble_hw_error_reset_4b8224(void);           /* APP_BleHwErrorReset, 2.2.10.10 0x4cb93c */
 extern volatile uint8_t ble_master_adv_starve_episode_20077386; /* RAM 0x20077386 */
 uint8_t g2_ring_cancel_guard_timer[16] __attribute__((aligned(4))); /* RAM 0x20075f2c wsfTimer_t */
 volatile uint16_t g2_ring_cancel_guard_gen;                 /* RAM 0x200772dc */
@@ -1301,7 +1308,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         if (ok != 0u) {
             MASTER_LOG(4u, fn_proc_msg, 2360u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d intent=%u", conn_id, intent);
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-            if (intent != 0u) { /* 1010 0x4b06d2: a new unpair/switch/retarget cancel supersedes a pending retarget */
+            if (intent != 0u) { /* 2.2.10.10 0x4b06d2: a new unpair/switch/retarget cancel supersedes a pending retarget */
                 ble_master_retarget_pending = 0u;
                 (void)fw_event_loop_remove_delayed(ble_master_retarget_fallback_4ae50a);
             }
@@ -1427,14 +1434,14 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         break;
 
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-    case DM_RESET_CMPL_IND: /* 1010 0x4b2376 */
+    case DM_RESET_CMPL_IND: /* 2.2.10.10 0x4b2376 */
         _ringCancelGuardOnResetCmpl();
         _retargetPendingConsume("reset-cmpl");
         break;
-    case EVEN_MASTER_CANCEL_GUARD_EVT: /* 1010 0x4b236c */
+    case EVEN_MASTER_CANCEL_GUARD_EVT: /* 2.2.10.10 0x4b236c */
         _ringCancelGuardTimeout(msg->hdr.param);
         break;
-    case EVEN_MASTER_RETARGET_FALLBACK_EVT: /* 1010 0x4b2386 */
+    case EVEN_MASTER_RETARGET_FALLBACK_EVT: /* 2.2.10.10 0x4b2386 */
         _retargetPendingConsume("fallback");
         break;
 #endif

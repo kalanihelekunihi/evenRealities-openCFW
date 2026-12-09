@@ -173,7 +173,7 @@ extern uint32_t osKernelGetTickCount(void);                     /* 922 0x442880 
 extern uint8_t audio_ble_dm_adv_state(uint8_t handle);          /* 922 0x4ceb92 */
 extern uint8_t audio_ble_app_adv_state(void);                   /* 922 0x4c62dc AppSlaveIsAdvertising */
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-extern void audio_ble_phone_advertising_restart(uint32_t param); /* 1010 0x474f2c, 0 = plain restart */
+extern void audio_ble_phone_advertising_restart(uint32_t param); /* 2.2.10.10 0x474f2c, 0 = plain restart */
 #define BLE_ADV_RESTART() audio_ble_phone_advertising_restart(0u)
 #else
 extern void audio_ble_phone_advertising_restart(void);          /* 922 0x473ea4 APP_BleSlaveAdvStartEvent */

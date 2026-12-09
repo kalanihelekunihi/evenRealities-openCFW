@@ -36,12 +36,12 @@ uint8_t audio_ble_enc_peer_200762f0[6];               /* peer address of the cur
 void audio_ble_slave_open_followup(uint32_t generation);
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
 /* 2.2.10.10 enc-storm accounting and backoff (display_ble_slave_proc_msg.c, app_ble_peripheral_a12.c). */
-extern void enc_storm_account_471fba(const char *reason);              /* 1010 0x471fba _encStormAccount */
+extern void enc_storm_account_471fba(const char *reason);              /* 2.2.10.10 0x471fba _encStormAccount */
 extern volatile uint32_t ble_slave_storm_tick_200765a8;
 extern volatile uint32_t ble_slave_backoff_ms_200765ac;
-extern int32_t APP_BleAdvUnsuppress(uint8_t reason);                    /* 1010 0x475284 */
-extern void APP_BleEncStormBackoffExpiry(uint32_t param);               /* 1010 0x474fac */
-extern void ble_slave_backoff_stop_post_475100(uint32_t param);         /* 1010 0x475100 */
+extern int32_t APP_BleAdvUnsuppress(uint8_t reason);                    /* 2.2.10.10 0x475284 */
+extern void APP_BleEncStormBackoffExpiry(uint32_t param);               /* 2.2.10.10 0x474fac */
+extern void ble_slave_backoff_stop_post_475100(uint32_t param);         /* 2.2.10.10 0x475100 */
 #endif
 #define WAIT_SEC_CB ((void (*)(void))audio_ble_slave_open_followup)
 /* 0x474688 APP_BleSlaveWaitSecurityRequestEvt */

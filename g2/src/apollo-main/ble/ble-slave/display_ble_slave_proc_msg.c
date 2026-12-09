@@ -73,7 +73,7 @@ extern uint8_t ble_att_agg_enabled(void);                                    /* 
 extern void ble_att_agg_track(uint8_t,uint8_t,uint8_t,uint16_t,uint8_t);     /* 922 0x4c831e */
 extern void ble_att_agg_close(uint8_t,uint8_t,uint8_t,uint16_t);             /* 922 0x4c842e */
 typedef struct { uint8_t active; uint8_t pad[3]; uint32_t deadline; } g2_ble_adv_suppress_slot_t;
-extern g2_ble_adv_suppress_slot_t g2_ble_adv_suppress[G2_FW_SINCE(2, 2, 10, 10, 7, 6)]; /* 922 0x20075304, 1010 0x2007523c */
+extern g2_ble_adv_suppress_slot_t g2_ble_adv_suppress[G2_FW_SINCE(2, 2, 10, 10, 7, 6)]; /* 922 0x20075304, 2.2.10.10 0x2007523c */
 extern uint8_t g2_ble_adv_wd_timer[16];                                         /* 922 0x20075f34 wsfTimer_t */
 extern void APP_BleAdvWatchdogCheck(void);                                      /* 922 0x474180 */
 extern void WsfTimerStartMs(void *,uint32_t);                                   /* 922 0x4d05e8 */
@@ -125,13 +125,13 @@ volatile uint8_t ble_slave_unpair_retry_pending_2007739d;
 volatile uint8_t ble_slave_unpair_retry_type_2007739e;
 volatile uint8_t ble_slave_unpair_retry_tries_2007739f;
 uint8_t ble_slave_unpair_retry_addr_20076330[6];
-extern uint8_t DmConnInUse(uint8_t conn_id);                            /* 1010 0x4cd712 */
-extern void AppSlaveConnForceClose_4c6db6(uint8_t conn_id);             /* 1010 0x4c6db6 */
-extern void app_ble_phone_link_flag_clear_4c9cba(void);                 /* 1010 0x4c9cba */
-extern void APP_BleEncStormBackoffExpiry(uint32_t param);               /* 1010 0x474fac */
-extern void ble_slave_backoff_stop_post_475100(uint32_t param);         /* 1010 0x475100 */
-extern void ble_slave_zombie_check_post_47517c(uint32_t unused);        /* 1010 0x47517c */
-extern void app_ble_hw_error_reset_4b8224(void);                        /* APP_BleHwErrorReset, 1010 0x4cb93c */
+extern uint8_t DmConnInUse(uint8_t conn_id);                            /* 2.2.10.10 0x4cd712 */
+extern void AppSlaveConnForceClose_4c6db6(uint8_t conn_id);             /* 2.2.10.10 0x4c6db6 */
+extern void app_ble_phone_link_flag_clear_4c9cba(void);                 /* 2.2.10.10 0x4c9cba */
+extern void APP_BleEncStormBackoffExpiry(uint32_t param);               /* 2.2.10.10 0x474fac */
+extern void ble_slave_backoff_stop_post_475100(uint32_t param);         /* 2.2.10.10 0x475100 */
+extern void ble_slave_zombie_check_post_47517c(uint32_t unused);        /* 2.2.10.10 0x47517c */
+extern void app_ble_hw_error_reset_4b8224(void);                        /* APP_BleHwErrorReset, 2.2.10.10 0x4cb93c */
 #endif
 
 static const char module[]="ble.Slave";
@@ -1064,7 +1064,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
   (void)storm;
   enc_storm_account_471fba("timeout");
-  ble_diag_sec_mic_fail(1u,1u,0u); /* 1010 0x4d0064, stock passes a fourth 0 */
+  ble_diag_sec_mic_fail(1u,1u,0u); /* 2.2.10.10 0x4d0064, stock passes a fourth 0 */
 #else
   if(memcmp(audio_ble_enc_addr_200762f8,audio_ble_enc_peer_200762f0,6u)==0) {
    if(audio_ble_enc_state_2007731a!=0xffu)audio_ble_enc_state_2007731a++;

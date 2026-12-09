@@ -5,9 +5,9 @@
 extern uint8_t audio_ble_subsystem_link_state_200719c8[];
 extern void audio_ble_master_pair_event_4bb098(const void *, uint8_t);
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-extern const uint8_t *audio_ble_dm_conn_peer_address(const uint8_t *);    /* AppDbGetPeerAddr? 1010 0x4840a4 */
-extern uint8_t audio_ble_dm_conn_address_type(const uint8_t *);           /* 1010 0x4840ac */
-extern void APP_BleSlaveUnpairRetryCancel(uint8_t type, const uint8_t *addr); /* 1010 0x472126 */
+extern const uint8_t *audio_ble_dm_conn_peer_address(const uint8_t *);    /* AppDbGetPeerAddr? 2.2.10.10 0x4840a4 */
+extern uint8_t audio_ble_dm_conn_address_type(const uint8_t *);           /* 2.2.10.10 0x4840ac */
+extern void APP_BleSlaveUnpairRetryCancel(uint8_t type, const uint8_t *addr); /* 2.2.10.10 0x472126 */
 #endif
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

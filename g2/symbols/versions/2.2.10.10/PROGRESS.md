@@ -393,6 +393,22 @@
   2723/2723; v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3822684 bytes), paired match RC=0,
   DFU_SAME, sim faults 0.
 
+## 2026-12-08 20:38 CST: feature 6 (_masterProcMsg DM_CONN_CLOSE_IND 2.2.10.10 deltas) + cite wording
+- 0x4b1acc: the close clears the phone-link flag (0x4c9cba) right after the cancel-guard fire count.
+- 0x4b1ad0: the switch-pending clear (critical section, 0x20077379) is skipped when the link is in
+  SWITCH_DISCONNECTING (as before) and now also when the close ends a CANCELLING link (previous 5) whose
+  cancel intent was 2 (switch). objdump: flag clear and the (state != 4 && !(prev == 5 && intent == 2))
+  condition present.
+- Cite wording: 36 comment cites "1010 0x..." -> "2.2.10.10 0x..." in 9 files (comments only, checked to be
+  outside string literals) so track5 credits them: added units covered 7 -> 9 of 88.
+- track5.py patch (remap.tsv rows without a status column count as accepted) lives in build/vdiff, not
+  committed.
+- Added-span work list (v221010/addedpair.py -> addedpair.out, build/, not committed): 183 pieces of the 81
+  uncovered units, compared with removed 922 rows and the 922 added spans: 55 same (8894 B), 51 changed
+  (13092 B), 77 low match (14410 B).
+- Bar t13 (BARDONE 20:42, log v221010/bar-t13.log): 922 bin identical to t2 (and t12), ident SAMEDIFF,
+  2723/2723; old builds SAME; 1010 build+link rc=0 (3822684 bytes), paired match RC=0, DFU_SAME, faults 0.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
