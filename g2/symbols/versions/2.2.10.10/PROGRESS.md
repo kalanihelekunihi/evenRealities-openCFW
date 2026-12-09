@@ -944,6 +944,29 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 03:40 CST: added units, moved 922 code (cites and reviewed rows)
+- track5.py (build/vdiff, not committed): remap.tsv rows have no class column (d.get), and -p prints the
+  uncredited pieces. Start: added covered 10 of 72 units, 62 uncovered (25096 B).
+- New v221010/unitcheck.py UNIT: for each addedpair piece, stock 922 vs 2.2.10.10 instruction diff with branch
+  targets, ROM/RAM literals and ldr/ldr.w width masked, log line immediates dropped only when followed by the
+  log-call store (str r0, [sp..]), each side cut at its last return (literal pool ignored). v221010/ramcheck.py then
+  pairs the RAM literals of every clean piece and flags a 922 address that maps to two 2.2.10.10 addresses.
+- 88 pieces clean. Credited:
+  - 0x4ae9fc ring touch / ring stall unit (922 0x4ad4f8..0x4adffa; app_ble_central_events.c): 2.2.10.10 cites on
+    the function comments, incl. 0x4af332 (= 922 0x4ade00 wrapper) and 0x4af33a (= 922 0x4ade08 getter, RAM
+    0x2007737f = 922 0x2007730a; checked by hand) and the tick's inner target 0x4af1c6 (= 922 0x4adc96). Only log
+    lines differ; those were ported with the app_ble_central.c batch.
+  - 0x463484 custom menu tree (922 0x463104..0x463a84; menu_page.c): cites on the 6 function comments.
+  - 62 reviewed.tsv rows (pieces >= 40 B; v221010/moved-rows2.tsv), incl. the health_data_manager unit 0x5167be.
+- Held (not credited): pieces under 40 B (RAM masking makes small getters ambiguous), 0x47b2ec (paired with a
+  piece whose RAM maps elsewhere), and the 0x4b3d18/0x4b3f14 pieces: 922 0x20077268 maps to 0x200772ce in
+  0x4b3dac/0x4b3e10/0x4b3e70 but to 0x200772d2 in 0x4b3f14/0x4b3f80, so 2.2.10.10 has two copies of that code (part
+  of the ADV-STARVE work).
+- After: added covered 31 of 72 units, 41 uncovered (11278 B).
+- Bar t44 (BARDONE 03:45, log v221010/bar-t44.log): 922 bin identical to t2 (and t43), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00585270 -> 0x00587F34 "smpLogByteArray": the 2.2.10.10 address is mid-function; the function starts at
   0x587E74 (same 0x32 prologue offset as 922).

@@ -964,7 +964,7 @@ static const char fn_apply_pending[] = "menu_apply_pending_custom"; /* 2.2.9.22 
 static const char fn_set_custom[] = "menu_set_custom";              /* 2.2.9.22 ROM 0x7b1804 */
 static const char fn_clear_custom[] = "menu_clear_custom";          /* 2.2.9.22 ROM 0x7aa7cc */
 
-/* 2.2.9.22 0x463104 (menu_apply_pending_custom): install a deferred tree once no switch request
+/* 2.2.9.22 0x463104 (2.2.10.10 0x463484) (menu_apply_pending_custom): install a deferred tree once no switch request
  * is pending (line 656). */
 void menu_apply_pending_custom_463104(void)
 {
@@ -981,7 +981,7 @@ void menu_apply_pending_custom_463104(void)
              g2_menu_pending_owner_922, g2_menu_pending_count_922);
 }
 
-/* 2.2.9.22 0x46319E (menu_set_custom): register an app's custom top level. Only fixed_hide bit 0 is
+/* 2.2.9.22 0x46319E (2.2.10.10 0x46351e) (menu_set_custom): register an app's custom top level. Only fixed_hide bit 0 is
  * known (line 665). Same tree: refresh owner/hide (line 684); a switch request pending: defer
  * (line 696); else install (line 702). */
 void menu_set_custom_46319e(const g2_menu_node_922_t *nodes, uint8_t count, uint32_t owner_sid,
@@ -1022,7 +1022,7 @@ void menu_set_custom_46319e(const g2_menu_node_922_t *nodes, uint8_t count, uint
              "menu_set_custom: owner_sid=%d, count=%d, hide=0x%02X", owner_sid, count, hide);
 }
 
-/* 2.2.9.22 0x463388 (menu_clear_custom): only the owning app clears (line 724), others are
+/* 2.2.9.22 0x463388 (2.2.10.10 0x463708) (menu_clear_custom): only the owning app clears (line 724), others are
  * ignored (line 726). */
 void menu_clear_custom_463388(uint32_t owner_sid)
 {
@@ -1047,7 +1047,7 @@ void menu_clear_custom_463388(uint32_t owner_sid)
     menu_page_mutex_unlock_4601ea();
 }
 
-/* ---- 2.2.9.22 stage M3b: menu_fill_items_from_nodes 0x46347c ----
+/* ---- 2.2.9.22 stage M3b: menu_fill_items_from_nodes 0x46347c (2.2.10.10 0x4637fc) ----
  * Rebuilds the 40-row display table from a node list, with an optional "back"
  * row first (icon ROM 0x792260, text_res 0xff1, app_type 3). Node rows get
  * app_type 2 / text_res 0xff0 and keep the node pointer and fields at +0x34..+0x44.
@@ -1092,7 +1092,7 @@ void menu_fill_items_from_nodes_46347c(const g2_menu_node_922_t *nodes, int32_t 
     g2_menu_item_count = n;
 }
 
-/* ---- 2.2.9.22 stage M3b: menu_fill_custom_top_level 0x4635ec ----
+/* ---- 2.2.9.22 stage M3b: menu_fill_custom_top_level 0x4635ec (2.2.10.10 0x46396c) ----
  * Custom top level: the nodes (placed at their 1-based +29 position when every
  * position is valid and unique, otherwise in order), plus fixed rows
  * "display off" (kind 1, text_res 0xff2, omitted when bit 0 of flags is set),
@@ -1209,7 +1209,7 @@ void menu_fill_custom_top_level_4635ec(const g2_menu_node_922_t *nodes, int32_t 
     g2_menu_item_count = total;
 }
 
-/* ---- 2.2.9.22 stage M3b: menu_process_pending_fifo 0x4639bc ----
+/* ---- 2.2.9.22 stage M3b: menu_process_pending_fifo 0x4639bc (2.2.10.10 0x463d3c) ----
  * 922 factors the "pop one queued event and run it" step out of the anim
  * callbacks (log line 895). Only caller: the new anim-done handler 0x467f8c
  * (later stage), which deletes the timer 0x20076a0c and clears 0x2007738a first. */

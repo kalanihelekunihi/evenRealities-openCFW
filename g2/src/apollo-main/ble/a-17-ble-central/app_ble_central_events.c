@@ -275,7 +275,7 @@ static const char fn_stall_disarm[] = "_ringStallDisarm";    /* ROM 0x7a6d70 */
 static const char fn_stall_rx[] = "_ringStallOnRx";          /* ROM 0x7ae594 */
 static const char fn_stall_tick[] = "_ringStallTick";        /* ROM 0x7ae5a4 */
 
-/* 0x4AD4F8 (event 0xc5): arm only for a live CONNECTED link; re-arming just refreshes the rx tick. */
+/* 0x4AD4F8 (2.2.10.10 0x4ae9fc) (event 0xc5): arm only for a live CONNECTED link; re-arming just refreshes the rx tick. */
 void _ringStallArmOnBleTask(void) {
     uint32_t now=osKernelGetTickCount();
     if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id==0u || audio_ble_ring_link_state!=2u) {
@@ -299,7 +299,7 @@ void _ringStallArmOnBleTask(void) {
                RING_STALL_THRESH_MS, RING_STALL_CHECK_MS);
 }
 
-/* 0x4ADE0E: stop the watchdog when the master link closes. */
+/* 0x4ADE0E (2.2.10.10 0x4af34c): stop the watchdog when the master link closes. */
 void _ringStallDisarm(void) {
     if(g2_ring_stall_armed==0u) return;
     WsfTimerStop(g2_ring_stall_timer);
@@ -309,7 +309,7 @@ void _ringStallDisarm(void) {
     MASTER_LOG(3u, fn_stall_disarm, G2_FW_SINCE(2, 2, 10, 10, 1047u, 932u), 0x0c000000u, "[STALL] disarmed");
 }
 
-/* 0x4ADE8C: a GATT read response / notification / indication arrived (status 0x71 does not count). */
+/* 0x4ADE8C (2.2.10.10 0x4af3b8): a GATT read response / notification / indication arrived (status 0x71 does not count). */
 void _ringStallOnRx(uint8_t status) {
     if(g2_ring_stall_armed==0u || status==0x71u) return;
     g2_ring_stall_last_rx_tick=osKernelGetTickCount();
@@ -321,7 +321,7 @@ void _ringStallOnRx(uint8_t status) {
     (void)compress_log_flush_kick_43d2ca();
 }
 
-/* 0x4ADF28 (timer event 0xc4): every check past the threshold counts a miss round; the first one
+/* 0x4ADF28 (2.2.10.10 0x4af454) (timer event 0xc4): every check past the threshold counts a miss round; the first one
  * marks the stall, counts it in the bt diag GATT counters of link 2 (0x4ccc38) and kicks the flush. */
 void _ringStallTick(void) {
     if(g2_ring_stall_armed==0u) return;
@@ -769,7 +769,9 @@ void ble_ring_cparam_reset_on_close(void) {
  * _bleRingReceiveData). Without an ack the status is resent 3 times at 2.5 s, then the ring link is closed
  * (up to 3 drop rounds per target, close retried 3 times), then it falls back to a 60 s resend ("nagging").
  * State: active 0x2007730a, state[0] closing 0x2007730b, [1] nagging 0x2007730c, [2] resends 0x2007730d,
- * [3] close tries 0x2007730e, [4] armed connId 0x2007730f; WSF timer 0x20075f24 (event 0xc9). */
+ * [3] close tries 0x2007730e, [4] armed connId 0x2007730f; WSF timer 0x20075f24 (event 0xc9).
+ * 2.2.10.10: the same unit moved to 0x4aeb20..0x4af348 (reset 0x4aeb20), state 0x2007737f..0x20077384, timer
+ * 0x20075f4c; only log lines changed. */
 uint8_t g2_ring_touch_timer[16] __attribute__((aligned(4))); /* RAM 0x20075f24 wsfTimer_t */
 uint8_t g2_ring_touch_active;                                /* RAM 0x2007730a */
 uint8_t g2_ring_touch_state[5];                              /* RAM 0x2007730b..0x2007730f */
@@ -809,7 +811,7 @@ static const char fn_touch_tick[] = "_ringTouchTick";                 /* ROM 0x7
 static const char fn_touch_post[] = "APP_MasterRingTouchArm";         /* ROM 0x79d688 */
 static const char fn_publish_evt[] = "APP_MasterPublishRingLinkReadyEvt"; /* ROM 0x778b3c */
 
-/* 0x4AD664 (event 0xc8, and directly from DM_SEC_ENCRYPT_IND via 0x4ade00). */
+/* 0x4AD664 (2.2.10.10 0x4aeb68) (event 0xc8, and directly from DM_SEC_ENCRYPT_IND via 0x4ade00). */
 void _ringTouchArmOnBleTask(void) {
     if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id==0u || audio_ble_ring_link_state!=2u) {
         MASTER_LOG(3u, fn_touch_arm, G2_FW_SINCE(2, 2, 10, 10, 824u, 709u), 0x0c400000u, "[Ring Touch] arm skipped (stale): state=%s",
@@ -838,7 +840,7 @@ void _ringTouchArmOnBleTask(void) {
                touch_conn_id, g2_ring_touch_epoch, RING_TOUCH_TIMEOUT_MS, RING_TOUCH_RETRY_MAX);
 }
 
-/* 0x4AD808: the ring acked the glasses status (_bleRingReceiveData, notification 0x89 0x01). */
+/* 0x4AD808 (2.2.10.10 0x4aed0a): the ring acked the glasses status (_bleRingReceiveData, notification 0x89 0x01). */
 void APP_MasterRingTouchAckOnBleTask(void) {
     if(g2_ring_touch_active==0u) return;
     if(touch_closing!=0u) {
@@ -851,7 +853,7 @@ void APP_MasterRingTouchAckOnBleTask(void) {
     ble_ring_touch_reset_4ad61c();
 }
 
-/* 0x4AD918 (timer event 0xc9). */
+/* 0x4AD918 (2.2.10.10 0x4aee48; its inner branch target 2.2.10.10 0x4af1c6 = 922 0x4adc96) (timer event 0xc9). */
 void _ringTouchTick(void) {
     if(g2_ring_touch_active==0u) return;
     if(g2_ring_touch_armed_gen!=g2_ring_target_generation) {
@@ -926,7 +928,7 @@ void _ringTouchTick(void) {
     WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_TIMEOUT_MS);
 }
 
-/* 0x4ADD94: from the ring task (after the glasses status is sent): post event 0xc8 to the master. */
+/* 0x4ADD94 (2.2.10.10 0x4af2c4): from the ring task (after the glasses status is sent): post event 0xc8 to the master. */
 void APP_MasterRingTouchArm(void) {
     if(audio_ble_master_context==NULL) return;
     uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
@@ -939,12 +941,12 @@ void APP_MasterRingTouchArm(void) {
                "[Ring Touch] arm post dropped (wsf msg alloc), encrypt-side arm still applies");
 }
 
-/* 0x4ADE00: DM_SEC_ENCRYPT_IND (master role) arms on the BLE task directly. */
+/* 0x4ADE00 (2.2.10.10 0x4af332): DM_SEC_ENCRYPT_IND (master role) arms on the BLE task directly. */
 void APP_MasterRingTouchArmOnEncrypt(void) {
     _ringTouchArmOnBleTask();
 }
 
-/* 0x4ADE08 */
+/* 0x4ADE08 (2.2.10.10 0x4af33a) */
 uint8_t ble_ring_touch_active_4ade08(void) {
     return g2_ring_touch_active;
 }
