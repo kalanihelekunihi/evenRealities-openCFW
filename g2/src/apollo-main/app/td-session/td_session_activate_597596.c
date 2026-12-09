@@ -1,6 +1,8 @@
 /* Start response timer for a TD session, stock 0x597596..0x597651. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t *audio_td_current_record(uint32_t); /* 0x597188: bl 0x59759e */
 extern uint32_t audio_uart_ring_rtc_refresh(void);
 extern uint32_t audio_log_flags(void);
@@ -34,3 +36,4 @@ void audio_td_session_activate_597596(uint32_t session) {
     if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c800000u,started_short,started_short,session,utc);
 }
+#endif /* !2.3.0.24 */

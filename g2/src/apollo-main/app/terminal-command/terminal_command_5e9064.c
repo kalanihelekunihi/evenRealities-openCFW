@@ -5,6 +5,8 @@
 /* 2.2.9.22 terminal_action_session_status 0x6006f8: log lines +8/+9; "session sync end" resets the
  * output tracking and the session switch (0x60077a/0x60077e) instead of clearing the tick, with a
  * reworded message. */
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 #define L(old, new) G2_FW_SINCE(2, 2, 9, 22, new, old)
 extern uint8_t audio_terminal_ui_mode; /* native RAM 0x2006e345 */
 extern uint32_t audio_terminal_runtime_saved_session; /* native RAM 0x2006e358 */
@@ -133,3 +135,4 @@ uint32_t audio_terminal_command_5e9064(const void *payload,uint32_t length) {
         (void)audio_terminal_request_display(15u,session);
     return 0u;
 }
+#endif /* !2.3.0.24 */

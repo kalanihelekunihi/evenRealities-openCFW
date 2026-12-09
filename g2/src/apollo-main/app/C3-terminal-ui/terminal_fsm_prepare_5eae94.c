@@ -12,6 +12,7 @@
  *   +0x1cc footer, +0x1d0 footer icon, +0x1d4/+0x1d8/+0x1dc footer labels,
  *   +0x28c "rows built" flag. */
 #include <stdint.h>
+#include "terminal_ui_state_layout.h"
 
 typedef struct _lv_obj_t lv_obj_t;
 typedef struct _lv_event_t lv_event_t;
@@ -74,16 +75,16 @@ extern void audio_terminal_lv_style_four_5ea224(uint32_t object, uint32_t value,
 extern void audio_terminal_view_position_5ea926(uint32_t position);       /* 0x5ea926 */
 extern void audio_terminal_reset_mode_5eae2c(uint32_t mode);              /* 0x5eae2c */
 
-extern uint8_t audio_terminal_ui_state_base[0x2a0];        /* RAM 0x2006e0d0 */
+extern uint8_t audio_terminal_ui_state_base[TUI_SIZE];        /* RAM 0x2006e0d0 */
 extern uint32_t audio_terminal_display_queue_handle;       /* RAM 0x20074a90, page parent */
 extern uint32_t audio_uart_ring_primary_head_cell;         /* RAM 0x200746dc, font pointer */
 extern const uint8_t audio_terminal_asset_7733a8;          /* ROM 0x7733a8 image descriptor */
 
 static const char empty_text[] = ""; /* ROM 0x5eb290 */
 
-#define SLOT(off) (*(lv_obj_t **)(void *)(audio_terminal_ui_state_base + (off)))
-#define U32(off) (*(uint32_t *)(void *)(audio_terminal_ui_state_base + (off)))
-#define U16(off) (*(uint16_t *)(void *)(audio_terminal_ui_state_base + (off)))
+#define SLOT(off) (*(lv_obj_t **)(void *)(audio_terminal_ui_state_base + TUI_OFF(off)))
+#define U32(off) (*(uint32_t *)(void *)(audio_terminal_ui_state_base + TUI_OFF(off)))
+#define U16(off) (*(uint16_t *)(void *)(audio_terminal_ui_state_base + TUI_OFF(off)))
 
 static void pad_all(lv_obj_t *obj)
 {
@@ -131,14 +132,14 @@ void audio_terminal_fsm_prepare_5eae94(void)
         lv_obj_delete(SLOT(0x00u));
         SLOT(0x00u) = 0;
     }
-    audio_uart_buffer_zero(audio_terminal_ui_state_base + 0x0cu, 0x30u, 0u);
+    audio_uart_buffer_zero(audio_terminal_ui_state_base + TUI_OFF(0x0cu), 0x30u, 0u);
     U32(0x08u) = 0u;
     U16(0x1c0u) = 0u;
-    audio_terminal_ui_state_base[0x1c2u] = 0u;
+    audio_terminal_ui_state_base[TUI_OFF(0x1c2u)] = 0u;
     U16(0x1c4u) = 0u;
     U32(0x1c8u) = 0u;
-    audio_uart_buffer_zero(audio_terminal_ui_state_base + 0x3cu, 0x80u, 0u);
-    audio_uart_buffer_zero(audio_terminal_ui_state_base + 0xbcu, 0x104u, 0u);
+    audio_uart_buffer_zero(audio_terminal_ui_state_base + TUI_OFF(0x3cu), 0x80u, 0u);
+    audio_uart_buffer_zero(audio_terminal_ui_state_base + TUI_OFF(0xbcu), 0x104u, 0u);
 
     /* Frame. */
     SLOT(0x00u) = lv_obj_create((lv_obj_t *)(uintptr_t)audio_terminal_display_queue_handle);
@@ -179,7 +180,7 @@ void audio_terminal_fsm_prepare_5eae94(void)
 
     lv_obj_add_event_cb(SLOT(0x04u), audio_terminal_scroll_event_cb_5ea96e, LV_EVENT_SCROLL, 0);
     lv_obj_add_event_cb(SLOT(0x04u), audio_terminal_scroll_event_cb_5ea96e, LV_EVENT_SCROLL_END, 0);
-    audio_terminal_ui_state_base[0x28cu] = 1u;
+    audio_terminal_ui_state_base[TUI_OFF(0x28cu)] = 1u;
     audio_terminal_reset_mode_5eae2c(1u);
 
     /* Footer bar. */
@@ -216,7 +217,9 @@ void audio_terminal_fsm_prepare_5eae94(void)
     lv_obj_set_style_text_font(SLOT(0x1d4u), page_font(), 0u);
 
     SLOT(0x1d8u) = lv_label_create(box);
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* 2.3.0.24 0x6092cc leaves it unaligned; elapsed_text aligns it to the hint */
     lv_obj_align(SLOT(0x1d8u), LV_ALIGN_RIGHT_MID, -262, 0);
+#endif
     lv_obj_set_size(SLOT(0x1d8u), LV_SIZE_CONTENT, LV_SIZE_CONTENT);
     lv_label_set_text(SLOT(0x1d8u), empty_text);
     lv_obj_add_flag(SLOT(0x1d8u), LV_OBJ_FLAG_HIDDEN);

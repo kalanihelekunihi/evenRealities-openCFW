@@ -1,6 +1,8 @@
 /* Stock Terminal output-content transition 0x5e49b0. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_ui_state_base[0x2a0]; /* stock 0x2006e0d0 */
 extern uint8_t audio_terminal_output_style_20003f80[];
 extern uint32_t audio_terminal_output_payload_20074a94;
@@ -47,3 +49,4 @@ void audio_terminal_set_output_5e49b0(uint32_t output,
     audio_lv_anim_start_49942e(state_word(0x1dcu), hold_text);
     audio_terminal_elapsed_refresh_5e4902();
 }
+#endif /* !2.3.0.24 */

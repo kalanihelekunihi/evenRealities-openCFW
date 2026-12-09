@@ -1,7 +1,8 @@
 /* Stock paired Terminal FSM scroll actions 0x5e6dd0 and 0x5e6e30. */
 #include <stdint.h>
+#include "terminal_ui_state_layout.h"
 
-extern uint8_t audio_terminal_ui_state_base[0x2a0];
+extern uint8_t audio_terminal_ui_state_base[TUI_SIZE];
 extern void audio_terminal_notify_status_5ec190(void);
 extern void audio_terminal_display_status_44ea04(uint32_t object,
                                                  uint32_t target,
@@ -12,17 +13,17 @@ static uint32_t word(uint32_t offset) {
 }
 
 static int32_t scroll_action(uint32_t event_payload) {
-    uint32_t object = word(0x1f4u);
+    uint32_t object = word(TUI_OFF(0x1f4u));
     if (object == 0u)
         return 0;
     uint32_t position = (uint16_t)event_payload;
     uint32_t should_scroll = (event_payload >> 31) & 1u;
-    uint8_t old_status = audio_terminal_ui_state_base[0x278u];
+    uint8_t old_status = audio_terminal_ui_state_base[TUI_OFF(0x278u)];
     uint8_t status = (event_payload & (1u << 28)) ? 2u :
                      (event_payload & (1u << 29)) ? 1u :
                      (event_payload & (1u << 30)) ? 0u : old_status;
     if (status != old_status) {
-        audio_terminal_ui_state_base[0x278u] = status;
+        audio_terminal_ui_state_base[TUI_OFF(0x278u)] = status;
         audio_terminal_notify_status_5ec190();
     }
     if (should_scroll != 0u)

@@ -1,6 +1,94 @@
 /* Apollo terminal_action_session_list, native 0x5e9c78. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 0x607d54 (terminal_action_session_list): the store applies the list; the action
+ * dismisses finished query notifications in the selector, rebinds the current session and moves
+ * the response timer of a temporary session to the bound one. */
+extern uint8_t audio_td_state[];
+extern uint8_t audio_terminal_ui_mode;                /* UI state +0x26d */
+extern uint32_t audio_terminal_request_display(uint8_t, uint32_t);
+extern uint8_t audio_uart_device_role_get(void);
+extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
+extern void audio_td_flag_set_with_reset(uint8_t);
+extern void audio_terminal_output_reset_607098(void);
+extern void audio_terminal_timer_switch_clear_6069c2(void);
+extern const char *audio_terminal_result_name_606e10(uint32_t);
+extern uint32_t audio_log_flags(void);
+extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...);
+extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
+
+static const char module[] = "terminal.pb";
+static const char path[] = G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_pb_msg_handler.c";
+
+#define LOG_EXT() ((audio_log_flags() & 2u) != 0u)
+#define LOG_CMP() ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+extern void audio_terminal_log_session_list_606e56(const char *, const void *);
+extern int32_t audio_terminal_data_update_session_list_602dec(const void *);
+extern uint8_t *audio_td_active_session(void);
+extern void audio_td_dismiss_query_notification(uint32_t);
+extern uint8_t audio_td_record_status_for_session(uint32_t);
+extern uint32_t audio_terminal_runtime_saved_session; /* UI state +0x284 */
+extern uint8_t audio_terminal_timer_switch_pending_6069e0(uint8_t);
+extern uint32_t audio_td_bind_temp_session_response_timer(uint32_t);
+extern uint32_t audio_terminal_session_list_refresh_6070aa(void);
+extern void audio_terminal_session_activate_6070ea(uint32_t, uint8_t);
+
+static const char function[] = "terminal_action_session_list";
+static const char bound[] = "new session bound after prompt submission, keep session list visible: session=%lu";
+static const char bound_short[] =
+    "[terminal.pb]new session bound after prompt submission, keep session list visible: session=%lu";
+
+#define TD_U32(off) (*(uint32_t *)(void *)(audio_td_state + (off)))
+
+uint32_t audio_terminal_command_5e9c78(const void *payload, uint32_t length) {
+    (void)length;
+    uint32_t previous = TD_U32(0x9534u);
+    uint8_t temporary = audio_td_state[0xa256u];
+    uint8_t keep_list = temporary != 0u && audio_td_state[0xa257u] != 0u && audio_terminal_ui_mode == 11u;
+    if (payload != 0)
+        audio_terminal_log_session_list_606e56("session list update", payload);
+    if (payload == 0 || audio_terminal_data_update_session_list_602dec(payload) != 0)
+        return UINT32_MAX;
+    if (audio_terminal_ui_mode == 11u) {
+        uint8_t *list = audio_td_active_session();
+        for (uint32_t i = 0u; list != 0 && i < *(uint32_t *)(void *)(list + 4u); i++) {
+            if (list[0x12cu + i * 0x98u] == 5u)
+                audio_td_dismiss_query_notification(*(uint32_t *)(void *)(list + 0xa0u + i * 0x98u));
+        }
+    }
+    if (audio_terminal_ui_mode == 10u && audio_td_record_status_for_session(audio_terminal_runtime_saved_session) != 5u)
+        (void)audio_terminal_request_display(21u, 1u);
+    uint32_t current = TD_U32(0x9534u);
+    if (current == previous) {
+        (void)audio_terminal_session_list_refresh_6070aa();
+        return 0u;
+    }
+    if (audio_terminal_timer_switch_pending_6069e0(2u) != 0u)
+        audio_terminal_timer_switch_clear_6069c2();
+    if (temporary == 0u) {
+        audio_terminal_session_activate_6070ea(current, 1u);
+        return 0u;
+    }
+    (void)audio_td_bind_temp_session_response_timer(current);
+    if (keep_list == 0u) {
+        audio_terminal_session_activate_6070ea(current, 0u);
+        return 0u;
+    }
+    audio_td_flag_set_with_reset(0u);
+    audio_terminal_output_reset_607098();
+    audio_uart_buffer_zero(audio_td_state, 0x804u, 0u);
+    audio_uart_buffer_zero(audio_td_state + 0x804u, 0x84cu, 0u);
+    (void)audio_terminal_session_list_refresh_6070aa();
+    if (LOG_EXT())
+        audio_log_extended(3u, module, path, function, 545u, bound, current);
+    if (LOG_CMP())
+        (void)compressed_log_output(0x0c400000u, bound_short, bound_short, current);
+    return 0u;
+}
+
+#else
 extern uint32_t audio_td_counter_b_get(void);
 extern uint8_t audio_td_flag_b_get(void);
 extern uint32_t audio_td_state_sync(const void *); /* 0x5977ce: bl 0x5e9c98, between counter_b_get 0x5973dc calls */
@@ -84,3 +172,4 @@ uint32_t audio_terminal_command_5e9c78(const void *payload,uint32_t length) {
     audio_terminal_log_session_list_items(payload);
     return 0u;
 }
+#endif /* 2.3.0.24 */

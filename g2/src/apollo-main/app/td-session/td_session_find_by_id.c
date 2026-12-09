@@ -1,6 +1,8 @@
 /* Native td_ring_index_wrap 0x5970a8 and td_session_find_by_id 0x59726e. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 static uint16_t load16(const uint8_t *p) {
     return (uint16_t)p[0] | (uint16_t)((uint16_t)p[1] << 8);
 }
@@ -28,3 +30,4 @@ uint32_t audio_td_session_find_by_id(uint8_t *ring, uint32_t session,
     }
     return 0u;
 }
+#endif /* !2.3.0.24 */

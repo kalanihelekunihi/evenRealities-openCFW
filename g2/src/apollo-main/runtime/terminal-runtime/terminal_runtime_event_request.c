@@ -1,6 +1,8 @@
 /* Apollo terminal_request_runtime_event_if_allowed, native 0x5e873e. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_ui_mode; /* native RAM 0x2006e345 */
 extern uint32_t audio_terminal_display_queue_handle; /* native RAM 0x20074a90 */
 extern uint8_t audio_terminal_runtime_event_from_ble(uint8_t);
@@ -50,3 +52,4 @@ void audio_terminal_request_runtime_event_if_allowed(uint32_t ble_status) {
         (void)compressed_log_output(0x08800000u,dropped_short,dropped_short,
                                     mode,audio_terminal_runtime_saved_session);
 }
+#endif /* !2.3.0.24 */

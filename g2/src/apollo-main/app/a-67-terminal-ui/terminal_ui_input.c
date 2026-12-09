@@ -33,6 +33,15 @@ typedef struct {
 #define LV_OBJ_FLAG_HIDDEN 1u
 
 /* Display requests (terminal_request_display event codes). */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 FSM events (table 0x676c68), as passed by terminal_input_event_handler 0x605be6. */
+enum {
+    REQ230_VOICE_START = 6, REQ230_EXIT = 7, REQ230_CONFIRM_YES = 11, REQ230_CONFIRM_BACK = 12,
+    REQ230_STATE10_CLICK = 20, REQ230_STATE10_BACK = 21, REQ230_QUERY_CLICK = 22,
+    REQ230_INTERRUPT_CONFIRM = 23, REQ230_SESSION_LIST = 24, REQ230_SESSION_SELECT = 26,
+    REQ_SCROLL_UP = 33, REQ_SCROLL_DOWN = 34, REQ230_INTERRUPT_YES = 35,
+};
+#else
 enum {
     REQ_VOICE_START = 8, REQ_EXIT = 9, REQ_CONFIRM_YES = 0x0d, REQ_CONFIRM_BACK = 0x0e,
     REQ_STATE10_CLICK = 0x17, REQ_STATE10_BACK = 0x18, REQ_QUERY_CLICK = 0x19,
@@ -40,11 +49,22 @@ enum {
     REQ_SESSION_BACK = 0x1e, REQ_SCROLL_UP = 0x24, REQ_SCROLL_DOWN = 0x25,
     REQ_INTERRUPT_YES = 0x26, REQ_STATE3_BACK = 0x27,
 };
+#endif
 
 extern uint32_t audio_terminal_request_display(uint8_t event, uint32_t value); /* 0x5e43d2 terminal_request_display */
 extern uint8_t audio_uart_device_role_get(void); /* 0x45a568, 1 = master */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern uint8_t audio_td_state[];                 /* stock 2.3.0.24 0x20108fac */
+extern uint8_t audio_td_record_status_read(void); /* 0x602940 */
+extern uint8_t status_shows_thinking(uint8_t status); /* 0x603aea */
+extern void system_close_page_factory_0046ae9c(uint32_t, uint32_t); /* 2.3.0.24 0x4eee94 */
+extern uint32_t audio_terminal_confirm_yes_pack_60377e(uint8_t temporary);
+#define TD_QUERY_SESSION() ((const uint8_t *)(audio_td_state + 0x804u))
+#else
 extern uint8_t *audio_td_state_ptr_alias1(void); /* 0x597344 td_state_ptr_alias1 */
 extern uint8_t *audio_td_session_struct_ptr(void); /* 0x59731e td_session_struct_ptr */
+#define TD_QUERY_SESSION() ((const uint8_t *)audio_td_session_struct_ptr())
+#endif
 extern uint8_t UX_GetSystemBLEStatus(void);
 extern uint32_t osKernelGetTickCount(void);
 extern uint32_t audio_uart_lv_obj_has_flag_43e0e0(void *obj, uint32_t flag); /* lv_obj_has_flag */
@@ -58,8 +78,10 @@ extern uint32_t audio_terminal_query_hit_count_5eb576(uint32_t threshold, int32_
 extern int16_t terminal_session_list_step_5ed0b8(int16_t row, uint32_t input); /* x-03 */
 extern uint8_t terminal_session_row_kind_5ed152(int16_t row); /* x-03 */
 extern uint32_t terminal_session_select_pack_5eca32(uint32_t kind, uint32_t index);
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_output_active_2007502c; /* RAM 0x2007502c */
 extern uint8_t audio_terminal_output_mode_2007502d;   /* RAM 0x2007502d */
+#endif
 
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
@@ -70,10 +92,14 @@ static const char source_file[] = G2_STOCK_ROOT "\\app\\gui\\terminal\\terminal_
 static const char handler_fn[] = "terminal_input_event_handler"; /* ROM 0x7664d0 */
 static const char switch_sync[] = "ignore input during session switch content sync: code=%d state=%d"; /* ROM 0x706f20 */
 static const char switch_sync_short[] = "[terminal.ui]ignore input during session switch content sync: code=%d state=%d"; /* ROM 0x6f05d8 */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 static const char voice_bt[] = "ignore long press voice start: bluetooth disconnected"; /* ROM 0x724650 */
 static const char voice_bt_short[] = "[terminal.ui]ignore long press voice start: bluetooth disconnected"; /* ROM 0x706f64 */
+#endif
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 static const char voice_host[] = "ignore long press voice start: host status not ready (%d)"; /* ROM 0x719ef4 */
 static const char voice_host_short[] = "[terminal.ui]ignore long press voice start: host status not ready (%d)"; /* ROM 0x6fe15c */
+#endif
 static const char agent_long[] = "input: agent processing long pressed -> interrupt confirm"; /* ROM 0x719f30 */
 static const char agent_long_short[] = "[terminal.ui]input: agent processing long pressed -> interrupt confirm"; /* ROM 0x6fe1a4 */
 static const char confirm_scroll[] = "input: interrupt confirm scroll code=%d request_sel=%lu"; /* ROM 0x724688 */
@@ -82,6 +108,12 @@ static const char confirm_yes[] = "input: interrupt confirm clicked yes"; /* ROM
 static const char confirm_yes_short[] = "[terminal.ui]input: interrupt confirm clicked yes"; /* ROM 0x72ee50 */
 static const char confirm_cancel[] = "input: interrupt confirm clicked cancel"; /* ROM 0x74f8fc */
 static const char confirm_cancel_short[] = "[terminal.ui]input: interrupt confirm clicked cancel"; /* ROM 0x7246c0 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char voice_inactive[] = "ignore long press voice start: terminal run not active"; /* ROM 0x7530b4 */
+static const char voice_inactive_short[] = "[terminal.ui]ignore long press voice start: terminal run not active"; /* ROM 0x730f4c */
+static const char confirm_dbl[] = "input: interrupt confirm double clicked -> cancel"; /* ROM 0x75ebb8 */
+static const char confirm_dbl_short[] = "[terminal.ui]input: interrupt confirm double clicked -> cancel"; /* ROM 0x73b9ec */
+#endif
 
 #define LOG_COMPRESSED() ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
 
@@ -292,6 +324,17 @@ uint8_t terminal_ui_interrupt_scroll_selection_5e4eec(int32_t code)
     return sel;
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 0x60377e: confirm-yes record, tick[27:0] | temporary[31]. */
+uint32_t audio_terminal_confirm_yes_pack_60377e(uint8_t temporary)
+{
+    uint32_t v = osKernelGetTickCount() & 0x0fffffffu;
+    if (temporary != 0u)
+        v |= 0x80000000u;
+    return v;
+}
+#endif
+
 /* ---- Agent scroll record: y[15:0] | at_end[31] ----------------------------- */
 
 uint32_t terminal_ui_agent_scroll_pack_5e4f02(uint16_t y, uint8_t at_end)
@@ -316,6 +359,13 @@ uint8_t terminal_ui_agent_scroll_at_end_5e4f1a(const g2_terminal_ui_t *ui, int32
 /* ---- Input dispatch -------------------------------------------------------- */
 
 /* Input is ignored for 5 s after a session-switch content sync started. */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 0x605bd4: the content-sync word (+0x294) blocks input until it is cleared; no timeout. */
+uint8_t terminal_ui_session_switch_sync_pending_5e72f4(g2_terminal_ui_t *ui)
+{
+    return (uint8_t)(ui->sync_pending != 0u);
+}
+#else
 uint8_t terminal_ui_session_switch_sync_pending_5e72f4(g2_terminal_ui_t *ui)
 {
     if (ui->sync_tick == 0u)
@@ -325,6 +375,7 @@ uint8_t terminal_ui_session_switch_sync_pending_5e72f4(g2_terminal_ui_t *ui)
     ui->sync_tick = 0u;
     return 0u;
 }
+#endif
 
 static void agent_scroll(g2_terminal_ui_t *ui, int32_t code, const g2_terminal_scroll_t *scroll)
 {
@@ -338,7 +389,7 @@ static void query_scroll(g2_terminal_ui_t *ui, int32_t code, const g2_terminal_s
 {
     uint8_t force = 0u, scroll_ok = 0u, moved = 0u, count = 0u;
     int32_t limit = 0;
-    const uint8_t *session = audio_td_session_struct_ptr();
+    const uint8_t *session = TD_QUERY_SESSION();
     if (ui->query_panel == NULL || scroll == NULL)
         return;
     uint8_t browsing = ui->query_browsing;
@@ -394,6 +445,169 @@ static void query_scroll(g2_terminal_ui_t *ui, int32_t code, const g2_terminal_s
         scroll_request(code), terminal_ui_query_scroll_pack_5e4cb6((uint16_t)target, moved, browsing, idx));
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 0x605be6. The run flag (td+0xa255) replaces the BLE / host-status checks, the
+ * temporary flag (td+0xa256) rides bit 31 of the confirm requests, and double click on the
+ * main and session-list pages closes the app (close page style 1, app 0x30). */
+void terminal_input_event_handler_5e7324(int32_t code, const g2_terminal_input_event_t *event)
+{
+    g2_terminal_ui_t *ui = G2_TERMINAL_UI;
+    const uint8_t *td = audio_td_state;
+    const g2_terminal_scroll_t *scroll = event->scroll;
+    if (audio_uart_device_role_get() != 1u)
+        return;
+    if (terminal_ui_session_switch_sync_pending_5e72f4(ui) != 0u) {
+        if (audio_log_flags() & 2u)
+            audio_log_extended(2u, module_tag, source_file, handler_fn, 0x727u, switch_sync, code, ui->state);
+        if (LOG_COMPRESSED())
+            (void)compress_log_output(0x8800000u, switch_sync_short, switch_sync_short, code, ui->state);
+        return;
+    }
+    uint32_t temporary = td[0xa256] != 0u ? 0x80000000u : 0u;
+    switch (ui->state) {
+    case 1:
+        if (code == TERMINAL_KEY_DOUBLE_CLICK)
+            system_close_page_factory_0046ae9c(1u, 0x30);
+        break;
+    case 2: /* idle / ready */
+        if (code == TERMINAL_KEY_LONG_PRESS) {
+            if (td[0xa255] == 0u) {
+                if (audio_log_flags() & 2u)
+                    audio_log_extended(2u, module_tag, source_file, handler_fn, 0x735u, voice_inactive);
+                if (LOG_COMPRESSED())
+                    (void)compress_log_output(0x8000000u, voice_inactive_short, voice_inactive_short);
+            } else {
+                (void)audio_terminal_request_display(REQ230_VOICE_START, 0u);
+            }
+        } else if (code == TERMINAL_KEY_SCROLL_UP || code == TERMINAL_KEY_SCROLL_DOWN) {
+            if (ui->agent_text != NULL && scroll != NULL)
+                agent_scroll(ui, code, scroll);
+        } else if (code == TERMINAL_KEY_DOUBLE_CLICK) {
+            (void)audio_terminal_request_display(REQ230_SESSION_LIST, audio_terminal_display_fallback_5ecafa());
+        }
+        break;
+    case 4:
+        if (code == TERMINAL_KEY_EXIT)
+            (void)audio_terminal_request_display(REQ230_EXIT, 0u);
+        break;
+    case 5:
+        if (code == TERMINAL_KEY_DOUBLE_CLICK)
+            (void)audio_terminal_request_display(REQ230_CONFIRM_BACK, temporary);
+        break;
+    case 6: /* yes/cancel confirm with scrollable content */
+        if (code == TERMINAL_KEY_DOUBLE_CLICK) {
+            (void)audio_terminal_request_display(REQ230_CONFIRM_BACK, temporary);
+        } else if (code == TERMINAL_KEY_SCROLL_UP || code == TERMINAL_KEY_SCROLL_DOWN) {
+            uint32_t now = osKernelGetTickCount();
+            if (ui->confirm_content == NULL || scroll == NULL)
+                return;
+            if (terminal_ui_confirm_scroll_throttled_5e4bde(ui, code) != 0u) {
+                if (now - ui->scroll_tick < TERMINAL_SCROLL_THROTTLE_MS)
+                    return;
+                ui->scroll_tick = now;
+            }
+            int32_t pos = terminal_ui_confirm_scroll_target_5e4bfe(ui, code, scroll);
+            (void)audio_terminal_request_display(scroll_request(code),
+                                                 terminal_ui_confirm_scroll_result_5e4e32(ui, code, pos));
+        } else if (code == TERMINAL_KEY_CLICK) {
+            if (ui->confirm_sel == 0u)
+                (void)audio_terminal_request_display(REQ230_CONFIRM_YES,
+                                                     audio_terminal_confirm_yes_pack_60377e(td[0xa256]));
+            else if (ui->confirm_sel == 1u)
+                (void)audio_terminal_request_display(
+                    REQ230_CONFIRM_BACK, terminal_ui_confirm_click_pack_5e4e2e(ui->confirm_sel) | temporary);
+        }
+        break;
+    case 7: /* agent processing */
+        if (code == TERMINAL_KEY_SCROLL_UP || code == TERMINAL_KEY_SCROLL_DOWN) {
+            if (ui->agent_text != NULL && scroll != NULL)
+                agent_scroll(ui, code, scroll);
+        } else if (code == TERMINAL_KEY_LONG_PRESS) {
+            if (audio_log_flags() & 2u)
+                audio_log_extended(3u, module_tag, source_file, handler_fn, 0x77du, agent_long);
+            if (LOG_COMPRESSED())
+                (void)compress_log_output(0xc000000u, agent_long_short, agent_long_short);
+            (void)audio_terminal_request_display(REQ230_INTERRUPT_CONFIRM,
+                                                 *(const uint32_t *)(const void *)(td + 0x9534u));
+        } else if (code == TERMINAL_KEY_DOUBLE_CLICK) {
+            (void)audio_terminal_request_display(REQ230_SESSION_LIST, audio_terminal_display_fallback_5ecafa());
+        }
+        break;
+    case 8: /* interrupt confirm */
+        if (code == TERMINAL_KEY_SCROLL_UP || code == TERMINAL_KEY_SCROLL_DOWN) {
+            uint8_t sel = terminal_ui_interrupt_scroll_selection_5e4eec(code);
+            if (audio_log_flags() & 2u)
+                audio_log_extended(3u, module_tag, source_file, handler_fn, 0x788u, confirm_scroll, code, sel);
+            if (LOG_COMPRESSED())
+                (void)compress_log_output(0xc800000u, confirm_scroll_short, confirm_scroll_short, code, sel);
+            (void)audio_terminal_request_display(scroll_request(code), sel);
+        } else if (code == TERMINAL_KEY_CLICK) {
+            if (ui->confirm_sel == 0u) {
+                if (audio_log_flags() & 2u)
+                    audio_log_extended(3u, module_tag, source_file, handler_fn, 0x78cu, confirm_yes);
+                if (LOG_COMPRESSED())
+                    (void)compress_log_output(0xc000000u, confirm_yes_short, confirm_yes_short);
+                (void)audio_terminal_request_display(REQ230_INTERRUPT_YES, ui->interrupt_session);
+            } else if (ui->confirm_sel == 1u) {
+                if (audio_log_flags() & 2u)
+                    audio_log_extended(3u, module_tag, source_file, handler_fn, 0x78fu, confirm_cancel);
+                if (LOG_COMPRESSED())
+                    (void)compress_log_output(0xc000000u, confirm_cancel_short, confirm_cancel_short);
+                (void)audio_terminal_request_display(REQ230_CONFIRM_BACK,
+                                                     terminal_ui_confirm_click_pack_5e4e2e(ui->confirm_sel));
+            }
+        } else if (code == TERMINAL_KEY_DOUBLE_CLICK) {
+            if (audio_log_flags() & 2u)
+                audio_log_extended(3u, module_tag, source_file, handler_fn, 0x793u, confirm_dbl);
+            if (LOG_COMPRESSED())
+                (void)compress_log_output(0xc000000u, confirm_dbl_short, confirm_dbl_short);
+            (void)audio_terminal_request_display(REQ230_CONFIRM_BACK, terminal_ui_confirm_click_pack_5e4e2e(1u));
+        }
+        break;
+    case 9: /* query panel */
+        if (code == TERMINAL_KEY_SCROLL_UP || code == TERMINAL_KEY_SCROLL_DOWN) {
+            query_scroll(ui, code, scroll);
+        } else if (code == TERMINAL_KEY_CLICK && ui->query_browsing == 0u) {
+            (void)audio_terminal_request_display(
+                REQ230_QUERY_CLICK,
+                terminal_ui_query_click_pack_5e4cec(ui->query_idx, ui->output_active, ui->output_mode));
+        }
+        break;
+    case 10:
+        if (code == TERMINAL_KEY_CLICK)
+            (void)audio_terminal_request_display(REQ230_STATE10_CLICK, 0u);
+        else if (code == TERMINAL_KEY_DOUBLE_CLICK)
+            (void)audio_terminal_request_display(REQ230_STATE10_BACK, 0u);
+        break;
+    case 11: /* session list */
+        if (ui->list_locked != 0u || teleprompt_file_request_busy_5897e0() != 0u)
+            return;
+        if (code == TERMINAL_KEY_SCROLL_UP || code == TERMINAL_KEY_SCROLL_DOWN) {
+            int16_t next = terminal_session_list_step_5ed0b8(ui->session_idx, code);
+            if (next != ui->session_idx)
+                (void)audio_terminal_request_display(scroll_request(code), (uint16_t)next);
+        } else if (code == TERMINAL_KEY_CLICK) {
+            int16_t idx = ui->session_idx;
+            (void)audio_terminal_request_display(
+                REQ230_SESSION_SELECT,
+                terminal_session_select_pack_5eca32(terminal_session_row_kind_5ed152(idx), idx));
+        } else if (code == TERMINAL_KEY_DOUBLE_CLICK) {
+            system_close_page_factory_0046ae9c(1u, 0x30);
+        }
+        break;
+    case 12:
+        if (code == TERMINAL_KEY_LONG_PRESS) {
+            if (td[0xa255] != 0u && status_shows_thinking(audio_td_record_status_read()) == 0u)
+                (void)audio_terminal_request_display(REQ230_VOICE_START, 0u);
+        } else if (code == TERMINAL_KEY_DOUBLE_CLICK) {
+            (void)audio_terminal_request_display(REQ230_SESSION_LIST, audio_terminal_display_fallback_5ecafa());
+        }
+        break;
+    default:
+        break;
+    }
+}
+#else
 void terminal_input_event_handler_5e7324(int32_t code, const g2_terminal_input_event_t *event)
 {
     g2_terminal_ui_t *ui = G2_TERMINAL_UI;
@@ -562,6 +776,7 @@ void terminal_input_event_handler_5e7324(int32_t code, const g2_terminal_input_e
         break;
     }
 }
+#endif
 
 /* Input-manager filter: the terminal page mirrors the scroll direction, then
  * forwards long press, click, scroll, double click and exit. Always consumes. */

@@ -1,13 +1,13 @@
-/* Stock Terminal viewport start-index calculation at 0x5ea8ce. */
+/* Stock Terminal viewport start-index calculation at 0x5ea8ce. 2.3.0.24: same body, UI-state and ring offsets moved. */
 #include <stdint.h>
+#include "terminal_data_layout.h"
 
-extern uint32_t audio_terminal_resource_597324(void);
 extern uint32_t audio_terminal_position_index_5ea868(uint32_t position);
 
 uint32_t audio_terminal_view_index_5ea8ce(uint32_t position) {
-    uint32_t resource = audio_terminal_resource_597324();
+    uint32_t resource = TD_RING_ADDR();
     uint16_t count = resource != 0u
-        ? *(const uint16_t *)(const void *)(uintptr_t)(resource + 0x8500u) : 0u;
+        ? *(const uint16_t *)(const void *)(uintptr_t)(resource + TD_RING_COUNT_OFF) : 0u;
     if (count == 0u)
         return 0u;
     uint32_t index = audio_terminal_position_index_5ea868(position);

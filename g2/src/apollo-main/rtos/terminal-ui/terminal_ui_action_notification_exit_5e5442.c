@@ -1,6 +1,8 @@
-/* Stock Terminal FSM notification-exit actions 0x5e5442 / 0x5ed748. */
+/* Stock Terminal FSM notification-exit actions 0x5e5442 / 0x5ed748. Not in 2.3.0.24 (no FSM cell, table 0x676c68). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint32_t audio_terminal_display_queue_handle; /* stock 0x20074a90 */
 extern uint32_t audio_terminal_ui_object_valid_43e2ea(void *);
 extern void audio_terminal_fade_out_58c426(uint32_t, uint32_t,
@@ -40,3 +42,4 @@ int32_t audio_terminal_ui_action_5ed748(uint32_t old_state,
     audio_terminal_ui_stop_service_a_5eceb2();
     return audio_terminal_ui_action_5e5442(0x0bu, event_payload);
 }
+#endif /* !2.3.0.24 */

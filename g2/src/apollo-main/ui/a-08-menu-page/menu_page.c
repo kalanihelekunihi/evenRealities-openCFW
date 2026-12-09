@@ -1714,6 +1714,16 @@ void menu_run_pending_exit_action_468b64(void)
 /* 2.2.9.22 0x468c8a */
 uint8_t menu_display_off_get_468c8a(void) { return g2_menu_display_off_922; }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 0x46482e (new entry point; the terminal calls it from 0x604f84): the "display off
+ * now" step of menu_run_pending_exit_action (2.3.0.24 0x464758) as its own function. */
+void menu_display_off_46482e(void)
+{
+    display_fade_out_start_469f6e();
+    g2_menu_display_off_922 = 1u;
+}
+#endif
+
 /* 2.2.9.22 0x468c92: power the display back up and clear the flag. */
 void menu_display_restore_468c92(void)
 {

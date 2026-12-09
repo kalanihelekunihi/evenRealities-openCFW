@@ -1,6 +1,8 @@
 /* Apollo terminal_apply_session_id_changed, native 0x5e8346. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern void audio_td_session_bind_store(uint32_t); /* 0x5979b2: bl 0x5e8350 */
 extern uint8_t audio_terminal_cached_session_status(uint32_t); /* 0x5e830c: bl 0x5e8356 */
 extern void audio_td_flag_set_with_reset(uint8_t); /* 0x597572: bl 0x5e835e, r0=0 */
@@ -66,3 +68,4 @@ void audio_terminal_apply_session_id_changed(uint32_t session,uint8_t reset_ring
                                         session,status,audio_terminal_session_status_name(status));
     }
 }
+#endif /* !2.3.0.24 */

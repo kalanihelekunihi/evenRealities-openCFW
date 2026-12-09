@@ -1,6 +1,8 @@
-/* Stock Terminal FSM action 0x5e576c: request display after BLE event. */
+/* Stock Terminal FSM action 0x5e576c: request display after BLE event. Not in 2.3.0.24 (no FSM cell, table 0x676c68). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_ui_state_base[0x2a0];
 extern void audio_terminal_fsm_prepare_5eae94(void);
 extern uint8_t audio_ux_get_system_ble_status(void);
@@ -27,3 +29,4 @@ int32_t audio_terminal_ui_action_5e576c(uint32_t old_state,
     }
     return 0;
 }
+#endif /* !2.3.0.24 */

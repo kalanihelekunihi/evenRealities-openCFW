@@ -1,7 +1,9 @@
-/* Terminal FSM agent-reset action, stock 0x5e5ed4..0x5e5fef. */
+/* Terminal FSM agent-reset action, stock 0x5e5ed4..0x5e5fef. Not in 2.3.0.24 (no FSM cell, table 0x676c68). */
 #include <stdint.h>
 #include "terminal_reset_assets_20261016.h"
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_ui_state_base[0x2a0];
 extern void audio_terminal_reset_preclear_5e7f26(void);
 extern void audio_terminal_asr_timeout_stop_5e7fc0(void);
@@ -76,3 +78,4 @@ uint32_t audio_terminal_ui_action_5e5ed4(uint32_t old_state,uint32_t event_paylo
         (void)compressed_log_output(0x0c000000u,cleared_short,cleared_short);
     return 0u;
 }
+#endif /* !2.3.0.24 */

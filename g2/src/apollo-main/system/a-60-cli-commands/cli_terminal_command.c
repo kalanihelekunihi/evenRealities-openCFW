@@ -16,6 +16,11 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include "g2_fw_version.h"
+
+/* Stock dropped the command from 2.2.9.22 on (its registration is nop'd, see uart_shell_task.c);
+ * the 2.3.0.24 build leaves it out entirely because the td accessors it uses no longer exist. */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 
 /* FreeRTOS-Plus-CLI CLI_Command_Definition_t. */
 typedef int32_t (*g2_cli_interpreter_t)(char *write_buffer, size_t write_buffer_len, const char *command);
@@ -619,3 +624,4 @@ void cli_register_terminal_command_5836b8(void)
 {
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_terminal_20003620);
 }
+#endif /* !2.3.0.24 */

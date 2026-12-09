@@ -1,5 +1,8 @@
 /* Apollo record index lookup, native 0x597138. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc];
 
 static uint32_t load_u32(const uint8_t *p) {
@@ -20,3 +23,4 @@ uint32_t audio_td_find_record_index(uint32_t session,uint32_t *index) {
     }
     return 0u;
 }
+#endif /* !2.3.0.24 */

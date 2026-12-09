@@ -673,6 +673,7 @@ g2_cli_command_t g2_cli_cmd_legalregulatory_200035d8 __attribute__((aligned(4)))
     "\r\n"
     "legalregulatory xxx:\r\n",
     cli_cmd_legalregulatory_5827b6, -1};
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* "terminal" CLI command: not in 2.3.0.24 (unregistered since 2.2.9.22) */
 /* RAM 0x20003620; command ROM 0x78baec, help ROM 0x6834a8 */
 g2_cli_command_t g2_cli_cmd_terminal_20003620 __attribute__((aligned(4))) = {
     "terminal",
@@ -714,6 +715,7 @@ g2_cli_command_t g2_cli_cmd_terminal_20003620 __attribute__((aligned(4))) = {
     " changed\r\n"
     "  terminal cache                          - print cached data\r\n",
     cli_terminal_command_582b0c, -1};
+#endif
 /* RAM 0x20003634; command ROM 0x78f364, help ROM 0x6c8a24 */
 g2_cli_command_t g2_cli_cmd_tp_20003634 __attribute__((aligned(4))) = {
     "tp",

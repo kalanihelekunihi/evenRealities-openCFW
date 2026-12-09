@@ -1,6 +1,8 @@
 /* Apollo td_session_ring_reset 0x5970c0 and wrapper 0x597108. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc]; /* native base 0x2010fd20 */
 /* Native RAM 0x20074a88; final linker placement remains open. */
 uint32_t audio_td_ring_reset_counter;
@@ -23,3 +25,4 @@ void audio_td_session_ring_reset(void) {
 void audio_td_ring_reset_wrapper(void) {
     audio_td_session_ring_reset();
 }
+#endif /* !2.3.0.24 */

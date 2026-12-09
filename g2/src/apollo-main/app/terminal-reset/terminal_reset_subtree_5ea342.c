@@ -1,7 +1,9 @@
 /* Stock Terminal empty-list subtree constructor at 0x5ea342. */
 #include <stdint.h>
 #include "terminal_reset_assets_20261016.h"
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_ui_state_base[0x2a0]; /* stock 0x2006e0d0 */
 extern uint32_t audio_uart_ring_primary_head_cell; /* stock 0x200746dc */
 extern uint32_t audio_uart_page_43de82(uint32_t parent);
@@ -81,3 +83,4 @@ void audio_terminal_reset_subtree_5ea342(void) {
     audio_uart_page_44145a(label, 1u, 0u);
     audio_uart_page_44143e(label, audio_uart_ring_primary_head_cell, 0u);
 }
+#endif /* !2.3.0.24 */

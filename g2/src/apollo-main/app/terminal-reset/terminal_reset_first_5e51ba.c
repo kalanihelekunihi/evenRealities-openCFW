@@ -1,6 +1,8 @@
 /* Stock Terminal reset prelude at 0x5e51ba. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* no 2.3.0.24 counterpart; its callers (reset_pair, disconnect actions) are old-only */
 extern uint8_t audio_terminal_ui_state_base[0x2a0]; /* stock 0x2006e0d0 */
 extern void audio_terminal_reset_preclear_5e7f26(void);
 extern uint32_t audio_terminal_reset_mode_notice_54f50e(uint32_t mode);
@@ -37,3 +39,4 @@ void audio_terminal_reset_first_5e51ba(uint32_t old_state) {
     if (root != 0u)
         audio_lv_obj_invalidate_43dfa4(root, 1u);
 }
+#endif /* !2.3.0.24 */

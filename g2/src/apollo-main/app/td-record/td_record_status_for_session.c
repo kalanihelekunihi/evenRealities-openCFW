@@ -1,5 +1,8 @@
 /* Apollo status lookup for a session, native 0x5973e4. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc];
 
 static uint32_t load_u32(const uint8_t *p) {
@@ -20,3 +23,4 @@ uint8_t audio_td_record_status_for_session(uint32_t session) {
     }
     return 0u;
 }
+#endif /* !2.3.0.24 */

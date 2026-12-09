@@ -1,5 +1,8 @@
 /* Apollo terminal_data_dismiss_query_notification, native 0x5974d4. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc];
 extern uint32_t audio_td_find_record_index(uint32_t,uint32_t *);
 extern uint32_t audio_log_flags(void);
@@ -23,3 +26,4 @@ void audio_td_dismiss_query_notification(uint32_t session) {
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c400000u,dismissed_short,dismissed_short,session);
 }
+#endif /* !2.3.0.24 */

@@ -4,6 +4,8 @@
 
 /* 2.2.9.22 terminal_action_mode_sync 0x5ffed0: log lines +6..+8 and the session-switch reset
  * (0x5ff802) after both output-tracking resets (0x6000de, 0x600210). */
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 #define L(old, new) G2_FW_SINCE(2, 2, 9, 22, new, old)
 extern uint32_t audio_settings_terminal_mode(void);
 extern void audio_settings_terminal_mode_set(uint32_t); /* 0x46c63c: stock bl at 0x5e8aba after os_delay */
@@ -158,3 +160,4 @@ uint32_t audio_terminal_command_5e8846(const void *payload,uint32_t length) {
     }
     return 0u;
 }
+#endif /* !2.3.0.24 */

@@ -8874,6 +8874,14 @@
    "origin": "g2/components/audio/uart_thread_source_candidate/terminal_command_5e9c78.c"
   },
   {
+   "source": "g2/src/apollo-main/app/terminal-command/terminal_pb_msg_handler_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 terminal_pb_msg_handler.c 0x606d54..0x6086a4 disassembly (empty below 2.3.0.24)"
+  },
+  {
    "source": "g2/src/apollo-main/app/terminal-command/terminal_command_5e9e62.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",
@@ -8928,6 +8936,14 @@
    "profile": "g2-apollo-main-1",
    "role": "candidate",
    "origin": "g2/components/audio/uart_thread_source_candidate/terminal_data_append_agent_content.c"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-data/terminal_data_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 terminal_data.c 0x602744..0x603096 disassembly (empty below 2.3.0.24)"
   },
   {
    "source": "g2/src/apollo-main/app/terminal-elapsed/terminal_elapsed_clear_5e4894.c",
@@ -10176,6 +10192,46 @@
    "profile": "g2-apollo-main-1",
    "role": "candidate",
    "origin": "g2/components/audio/uart_thread_source_candidate/terminal_voice_input_encode_5cec72.c"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-voice/terminal_start_request_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 pb_service_terminal.c 0x5ebbce..0x5ebc4b disassembly (empty below 2.3.0.24)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-agent/terminal_agent_filter_sync_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "2.3.0.24 APP_PbTerminalTxEncodeAgentFilterSync (0x5ec01a)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-status/terminal_exit_notify_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 APP_PbTerminalTxEncodeExitNotify 0x5ebc4c disassembly (empty below 2.3.0.24)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-status/terminal_await_dismiss_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 APP_PbTerminalTxEncodeAwaitUserDismiss 0x5ec30c disassembly (empty below 2.3.0.24)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-status/terminal_thinking_word_sync_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 APP_PbTerminalTxEncodeThinkingWordSync 0x5ec3a4 disassembly (empty below 2.3.0.24)"
   },
   {
    "source": "g2/src/apollo-main/app/terminal-voice/terminal_voice_style_wrappers_20261016.c",
@@ -17717,6 +17773,54 @@
    "profile": "g2-apollo-main-1",
    "role": "candidate",
    "origin": "g2/components/audio/uart_thread_source_candidate/terminal_timer_expired_5e7ea4.c"
+  },
+  {
+   "source": "g2/src/apollo-main/rtos/terminal-timer/terminal_timer_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 terminal_timer.c 0x6067c0..0x606a12 disassembly (empty below 2.3.0.24)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-ui/terminal_heartbeat_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 terminal.c 0x601d02..0x601daa disassembly (empty below 2.3.0.24)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-ui/terminal_ui_slide_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 terminal_ui.c 0x6039c4..0x603ae9 disassembly (empty below 2.3.0.24)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-ui/terminal_ui_actions_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 terminal_ui.c FSM actions 0x603c5a..0x604183 disassembly (empty below 2.3.0.24)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-ui/terminal_menu_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "2.3.0.24 terminal system-menu entry (0x601af8..0x601d01)"
+  },
+  {
+   "source": "g2/src/apollo-main/app/terminal-ui/terminal_ui_content_trigger_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 terminal_ui.c 0x6032f0..0x603307 disassembly (empty below 2.3.0.24)"
   },
   {
    "source": "g2/src/apollo-main/rtos/terminal-ui/terminal_ui_action_notification_exit_5e5442.c",

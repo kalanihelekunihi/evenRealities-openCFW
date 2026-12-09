@@ -1,7 +1,8 @@
 /* Stock Terminal status-change UI child at 0x5ec190. */
 #include <stdint.h>
+#include "terminal_ui_state_layout.h"
 
-extern uint8_t audio_terminal_ui_state_base[0x2a0];
+extern uint8_t audio_terminal_ui_state_base[TUI_SIZE];
 extern void audio_terminal_status_apply_layout_5ebc9e(uint32_t state,
                                                        uint32_t mode);
 extern uint32_t audio_uart_page_44104c(uint32_t rgb);
@@ -17,12 +18,12 @@ static uint32_t word(uint32_t offset) {
 }
 
 void audio_terminal_notify_status_5ec190(void) {
-    uint32_t root = word(0x208u);
-    uint32_t first = word(0x20cu);
-    uint32_t second = word(0x210u);
+    uint32_t root = word(TUI_OFF(0x208u));
+    uint32_t first = word(TUI_OFF(0x20cu));
+    uint32_t second = word(TUI_OFF(0x210u));
     if (root == 0u || first == 0u || second == 0u)
         return;
-    uint8_t status = audio_terminal_ui_state_base[0x278u];
+    uint8_t status = audio_terminal_ui_state_base[TUI_OFF(0x278u)];
     if (status == 0u || status == 1u) {
         audio_terminal_status_apply_layout_5ebc9e(
             (uint32_t)(uintptr_t)audio_terminal_ui_state_base, status);

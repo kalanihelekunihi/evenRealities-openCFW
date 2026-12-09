@@ -1,6 +1,8 @@
 /* Apollo terminal-data flag and temporary-record reset, 0x5971cc/1f6/572. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc]; /* native RAM 0x2010fd20 */
 
 static uint32_t load_u32(const volatile uint8_t *p) {
@@ -40,3 +42,4 @@ void audio_td_flag_set_with_reset(uint8_t enabled) {
         audio_td_temp_record_clear();
     }
 }
+#endif /* !2.3.0.24 */

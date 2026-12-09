@@ -1,5 +1,8 @@
 /* Apollo terminal-data session-list synchronization, native 0x5977ce. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc];
 
 static uint16_t load_u16(const uint8_t *p) {
@@ -50,3 +53,4 @@ uint32_t audio_td_state_sync(const void *payload) {
     }
     return 0u;
 }
+#endif /* !2.3.0.24 */

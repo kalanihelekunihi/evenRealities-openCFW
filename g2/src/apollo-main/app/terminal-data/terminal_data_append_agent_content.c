@@ -1,6 +1,8 @@
 /* Native terminal_data_append_agent_content 0x597a96. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dcu]; /* native base 0x2010fd20 */
 extern void audio_td_session_ring_reset(void); /* 0x5970c0: bl 0x597ac6 */
 extern uint32_t audio_td_session_find_by_id(uint8_t *, uint32_t, uint16_t *); /* 0x59726e: bl 0x597afc */
@@ -73,3 +75,4 @@ uint8_t audio_terminal_data_append_agent_content(const void *payload,
     if (out_index != 0) *out_index = logical_index;
     return 3u;
 }
+#endif /* !2.3.0.24 */

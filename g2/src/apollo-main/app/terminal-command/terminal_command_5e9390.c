@@ -4,6 +4,8 @@
 
 /* 2.2.9.22 terminal_action_agent_content 0x600a24: log lines +9/+10, and no content trigger while a
  * session switch is pending (flag +0x29c read at 0x600bae). */
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 #define L(old, new) G2_FW_SINCE(2, 2, 9, 22, new, old)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern uint8_t audio_terminal_session_switch_pending; /* state-base +0x29c */
@@ -181,3 +183,4 @@ uint32_t audio_terminal_command_5e9390(const void *payload, uint32_t length) {
         return UINT32_MAX;
     return 0u;
 }
+#endif /* !2.3.0.24 */

@@ -1,5 +1,8 @@
 /* Apollo temporary-session response timer bind, native 0x5978ee. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc];
 extern uint8_t *audio_td_current_record(uint32_t);
 extern uint32_t audio_log_flags(void);
@@ -43,3 +46,4 @@ uint32_t audio_td_bind_temp_session_response_timer(uint32_t session) {
         (void)compressed_log_output(0x0c400000u,bound_short,bound_short,session);
     return 1u;
 }
+#endif /* !2.3.0.24 */

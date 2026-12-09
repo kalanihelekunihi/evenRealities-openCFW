@@ -132,7 +132,9 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
     dashboard_data_reset_49c0b0();
     audio_even_ai_sync_remote_4973f4(0u);
     onboarding_saved_color_state_reset();
-    audio_td_state_reset();
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
+    audio_td_state_reset(); /* 2.3.0.24 0x5a2294..0x5a2298: no store reset here (the terminal exit clears it) */
+#endif
     audio_uart_service_prepare6();
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     UX_ClearPeerSystemOTAStatus(peer_reboot_by); /* 2.2.9.22 0x59c040 */

@@ -1,6 +1,8 @@
 /* Apollo td_ring_write, native 0x5976d8. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc]; /* native RAM 0x2010fd20 */
 
 static uint16_t load_u16(const volatile uint8_t *p) {
@@ -43,3 +45,4 @@ uint32_t audio_td_ring_write(const void *payload) {
     ring[0x805u]=(uint8_t)(all_final!=0u);
     return 0;
 }
+#endif /* !2.3.0.24 */

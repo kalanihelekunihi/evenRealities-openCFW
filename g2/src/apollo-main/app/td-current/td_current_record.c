@@ -1,5 +1,8 @@
 /* Apollo current-record pointer lookup, native 0x597188. */
 #include <stdint.h>
+#include "g2_fw_version.h"
+
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc];
 extern uint32_t audio_td_find_record_index(uint32_t,uint32_t *); /* 0x597138 (bl 0x5971aa) */
 
@@ -17,3 +20,4 @@ uint8_t *audio_td_current_record(uint32_t session) {
     if(audio_td_find_record_index(session,&index)==0u) return (uint8_t *)0;
     return audio_td_state+0x95fcu+index*0x90u;
 }
+#endif /* !2.3.0.24 */

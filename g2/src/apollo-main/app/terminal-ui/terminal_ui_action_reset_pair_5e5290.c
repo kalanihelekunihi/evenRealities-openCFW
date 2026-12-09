@@ -1,6 +1,8 @@
-/* Stock Terminal FSM reset actions 0x5e5290 and 0x5e5386. */
+/* Stock Terminal FSM reset actions 0x5e5290 and 0x5e5386. Not in 2.3.0.24 (no FSM cell, table 0x676c68). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_ui_state_base[0x2a0]; /* stock 0x2006e0d0 */
 extern void audio_terminal_reset_first_5e51ba(uint32_t old_state);
 extern void audio_terminal_reset_mode_5eae2c(uint32_t mode);
@@ -32,3 +34,4 @@ int32_t audio_terminal_ui_action_5e5386(uint32_t old_state,
     (void)event_payload;
     return reset_common();
 }
+#endif /* !2.3.0.24 */

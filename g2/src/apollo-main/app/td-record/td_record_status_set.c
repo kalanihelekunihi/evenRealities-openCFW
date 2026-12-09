@@ -1,6 +1,8 @@
 /* Apollo td_record_status_set, native 0x597464. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc]; /* native RAM 0x2010fd20 */
 
 static uint32_t load_u32(const uint8_t *p) {
@@ -24,3 +26,4 @@ void audio_td_record_status_set(uint32_t session,uint8_t status) {
         return;
     }
 }
+#endif /* !2.3.0.24 */

@@ -9,7 +9,86 @@
  * in the active terminal-data block, session id word at +0x9c + 0x90 * row;
  * the block's current session id is at +0x4. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 terminal_session_list_step 0x60aafe and terminal_session_row_kind 0x60ab98: the list
+ * runs over the visible (agent-filtered) records of the store session list (stride 0x98, id at
+ * +0xa0, current id at +0), the "link up" test is the applied open context (store +0xa255), and
+ * the current session's row is CURRENT only while it is the running session (store +0x9254 id,
+ * +0x9258 flag), else OTHER. */
+#define TERMINAL_INPUT_PREV 0x44u
+#define TERMINAL_INPUT_NEXT 0x45u
+
+#define SESSION_ROW_NONE    0u
+#define SESSION_ROW_CURRENT 1u
+#define SESSION_ROW_OTHER   2u
+#define SESSION_ROW_NEW     3u
+
+extern uint8_t audio_td_state[];                               /* stock 2.3.0.24 0x20108fac */
+extern uint32_t audio_terminal_session_count_5eca48(void);     /* 0x60a140 */
+extern uint32_t audio_terminal_session_valid_5eca64(int32_t row); /* 0x60a210 */
+extern uint8_t *audio_td_active_session(void);                 /* 0x60284e */
+extern uint8_t *audio_td_visible_record_60a18c(int32_t index);
+extern uint8_t audio_td_has_active_session(void);              /* 0x60a230 */
+
+int16_t terminal_session_list_step_5ed0b8(int16_t row, uint32_t input);
+uint8_t terminal_session_row_kind_5ed152(int16_t row);
+
+static uint32_t word_at(const uint8_t *p)
+{
+    return *(const uint32_t *)(const void *)p;
+}
+
+int16_t terminal_session_list_step_5ed0b8(int16_t row, uint32_t input)
+{
+    uint32_t const count = audio_terminal_session_count_5eca48();
+
+    if (audio_td_state[0xa255u] == 0u)
+        return row;
+    if (input == TERMINAL_INPUT_PREV) {
+        if (row == -1)
+            return row;
+        if (row >= 1)
+            return (int16_t)(row - 1);
+        if (row == 0)
+            return -1;
+        return row;
+    }
+    if (input == TERMINAL_INPUT_NEXT) {
+        if (row == -1)
+            return count != 0u ? 0 : row;
+        if (count == 0u || row < 0)
+            return row;
+        if ((uint32_t)(row + 1) < count)
+            return (int16_t)(row + 1);
+        return row;
+    }
+    return row;
+}
+
+uint8_t terminal_session_row_kind_5ed152(int16_t row)
+{
+    const uint8_t *const active = audio_td_active_session();
+    const uint8_t *const record = audio_td_visible_record_60a18c(row);
+    uint8_t const ready = audio_td_has_active_session();
+
+    if (audio_td_state[0xa255u] == 0u)
+        return SESSION_ROW_NONE;
+    if (row == -1)
+        return ready != 0u ? SESSION_ROW_NEW : SESSION_ROW_NONE;
+    if (active == 0 || record == 0 || audio_terminal_session_valid_5eca64(row) == 0u)
+        return SESSION_ROW_NONE;
+    if (ready == 0u && word_at(record) != word_at(active))
+        return SESSION_ROW_NONE;
+    if (word_at(record) != word_at(active))
+        return SESSION_ROW_OTHER;
+    if (word_at(audio_td_state + 0x9254u) == word_at(record) && audio_td_state[0x9258u] != 0u)
+        return SESSION_ROW_CURRENT;
+    return SESSION_ROW_OTHER;
+}
+
+#else
 #define TERMINAL_INPUT_PREV 0x44u
 #define TERMINAL_INPUT_NEXT 0x45u
 
@@ -84,3 +163,4 @@ uint8_t terminal_session_row_kind_5ed152(int16_t row)
         return SESSION_ROW_NONE;
     return id == word_at(active + TD_CURRENT_ID) ? SESSION_ROW_CURRENT : SESSION_ROW_OTHER;
 }
+#endif /* 2.3.0.24 */

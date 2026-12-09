@@ -143,3 +143,116 @@
 - Bar u6 (no source change, BARDONE 09:22, log build/ws-app-20261122/v230024/bar-u6.log): 922 = t59 ref, ident
   SAMEDIFF, 8.4/7.14/6.10 identical, 1010 = tag build, 2.3.0.24 bin identical to u5, all paired sims match RC=0,
   DFU_SAME, faults 0.
+
+## 2026-12-09 12:44 CST: slice A, terminal module port
+
+Notes kept during the port (times are CST), checked file by file against the 2.3.0.24 bodies.
+
+- Display fade mask: NOT new in 2.3.0.24. 0x4656d0..0x4658e4 is the 2.2.10.10 block 0x469ea4..0x46a0b8 moved
+  (fade1010.txt / fade230.txt: 222 instructions each, same immediates; only addresses, literals and the stock
+  root path differ; log line 533 unchanged). Reuse the f449cba79 port as is (gate >= 2.2.10.10 covers 230).
+  Menu wrappers moved too: 0x464826 = menu_display_off_get (1010 0x46900a), 0x46484c = menu_display_restore
+  (1010 0x469012), 0x46485c = menu_display_off_clear (1010 0x46902c). Only new: 0x46482e menu_display_off
+  (fade-out + flag = 1, the same as the inline "display off now" step), called by the terminal at 0x604f84.
+- functions.tsv: 0x5ec01a is APP_PbTerminalTxEncodeAgentFilterSync (new, type 29), not NewSessionRequest (changed-const); the real 2.3.0.24 NewSessionRequest is 0x5ebf94 (remap row).
+
+### 11:10-11:35 batch (qid-7, qid-8, qid-9 clean)
+- Ported: session_state_update 0x604984 (5e6018; payload = state|flag<<3|value<<4), query_reply 0x60524c (5e69a0),
+  Terminal_common_data_handler 0x602162 (5e4488; logs + heartbeat touch), Terminal_ui_event_handler 0x6022f2 (5e44f6),
+  terminal_ui_start 0x605a70 (5e716c; parent arg, timer init), terminal_ui_stop 0x605b10 (5e720c),
+  query count 0x60973c / items_style 0x6097ec (5eb30c/5eb3c6), query_construct 0x609cfa (5eb8da),
+  interrupt confirm prepare 0x60bd70 (5ec446) and show 0x6053b8 (5e6b18; session in UI +0x280),
+  session_list_step 0x60aafe / row_kind 0x60ab98 (5ed0b8/5ed152).
+- New 230 files: terminal_heartbeat_230.c (0x601d02 touch, 0x601d18 terminal_heartbeat_check, 20 s timeout ->
+  ring_wear_persist 0x40102 {5,3} + request_display(5,1)), terminal_exit_notify_230.c (APP_PbTerminalTxEncodeExitNotify
+  0x5ebc4c, cmd 0xab type 21).
+- Removed in 2.3.0.24 (gated !230): terminal mode sync / exit_sync 0x5e42ec, BLE-status callback 0x5e8814,
+  StatusReply 0x5ceba2 (sequence byte kept), host_streaming_ready 0x5eca84, apply_session_id_changed 0x5e8346,
+  reset_output_tracking/reset_session_switch; system_monitor (5a2080) no longer resets the td store.
+- Mislabels (do not edit tsv): 2.3.0.24 0x5ebc4c "APP_PbTerminalTxEncodeStatusReply" is ExitNotify; 2.2.10.10 0x5fe7f0
+  "terminal_query_reply_handler" is Terminal_common_data_handler; 0x606f8a pair of apply_session_id_changed is wrong
+  (already listed).
+- Out of slice, noted only: menu_page.c menu_clear_custom line is 724 in 2.3.0.24 (source gives 723 for >=2.2.10.10).
+- Composed unresolved for 230: the stale "terminal" CLI command (cli_terminal_command_582b0c, absent from stock since
+  2.2.9.22, discarded by the linker, still referenced by cli_commands_data.c / stock_ram_cells.c) reads six td accessors
+  that 230 no longer has -> +6 over the 19 baseline until the CLI data entry is gated (RAM-data slice, not here).
+
+### 11:35-11:40 batch
+- terminal_ui_input.c: 230 body of terminal_input_event_handler 0x605be6 (gated), sync-pending 0x605bd4 = UI word +0x294 != 0 (no 5 s timeout), confirm-yes pack 0x60377e (tick[27:0] | temporary[31]) new, request ids now 230 FSM events (6/7/11/12/20-24/26/33-35). Double click on states 1 and 11 closes the app (close_page_factory(1, 0x30)); state 3 takes no input; run flag td+0xa255 replaces BLE/host checks; temporary flag td+0xa256 rides bit 31.
+- terminal_ui_a67.h: 230 g2_terminal_ui_t layout (0x298) with static asserts; old layout under #else unchanged.
+- terminal_runtime_event_from_ble.c: status_shows_thinking (0x603aea) made extern (shared with input handler state 12).
+- 230 link now has 0 undefined references (qb-a22/23). Composed unresolved 25 = 19 baseline + 6 td accessors used only by the stale cli_terminal_command_582b0c (discarded at link). Proposal: gate the CLI data-table entry in the RAM-data slice.
+- qid-10 was invalid: old targets failed to compile (stray assert duplicated into the old layout) and the qid script compared stale binaries because rebuild-ver.sh exits 0 on build rc=1. Fixed; qid-11 clean with fresh binaries. Always read the rc lines in qid logs.
+- terminal_query_panel_align.c: get_selected_target_y (230 0x609a6c) checked against its 230 body: same logic, constants 8/2, log lines 337/341, only the UI offsets change (handled by the 230 header layout). item_visible (0x6098a0) and first_option_limit still to check.
+
+### 11:40-11:55 batch
+- CLI "terminal" command gated off at >=2.3.0.24 (user decision 11:40): cli_terminal_command.c body and the g2_cli_cmd_terminal_20003620 descriptor in cli_commands_data.c are `#if !G2_FW_AT_LEAST(2,3,0,24)`. Composed unresolved back to 19 for 2.3.0.24 (qb-a25); 922/1010 identical (qid-13).
+- 922 PROGRESS, candidate post-tag item (NOT done): stock unregisters the terminal CLI from 2.2.9.22 on (registration nop'd at 0x558ab8, already gated in uart_shell_task.c); the command body and its descriptor could be removed at >=2.2.9.22 too. Do it only after verifying against stock 922/1010, as a separate post-tag bar.
+- Tooling incident: an `export PATH=<ArmGNU 15.3 arm-none-eabi/bin>:...` left in the persistent shell (for cmpfn230.py) made rebuild-ver use a different arm-none-eabi-ld for the `ld -r` compose step; orphan placement of the .g2.rom.system_alert_* sections changed and 922/1010 came out shifted (qid-12 DIFF, 1208 bytes moved). PATH restored (homebrew arm-none-eabi-ld), 922 SAME again. Rule: never change PATH in the build shell; call tools by full path. qid-12 and qb-a24 are void.
+- Menu fade (11:00 check): 2.3.0.24 0x4656d0..0x4658e4 is the 2.2.10.10 fade mask (0x469ea4..0x46a0b8) moved: 222/222 instructions equal after address masking (same 250/150 ms, opacities, log lines); 0x465654 in front is the old dispThread_Fadeout_Anim_Start. Mask RAM 0x20076904 -> 0x20077950. Covered by the existing >=2.2.10.10 port (f449cba79); not a new feature. Only difference: 2.3.0.24 splits the "display off now" step into its own entry 0x46482e (fade-out + display_off flag), called by the terminal query-notification dismiss (0x604f84); added as menu_display_off_46482e (>=2.3.0.24) reusing display_fade_out_start_469f6e.
+
+### 12:05-12:11 batch (qb-a30, qb-a31 rc=0, 19 unresolved, 0 undef; qid-17, qid-18 922/1010 SAME, rc=0 lines read)
+- interrupt_confirm_cancel 5e6ba0 -> 230 0x605460 gated (lines 0x63a/0x63d/0x63f objdump-confirmed).
+- Same logic, TUI_OFF / G2_FW_SINCE line-number conversion only (230 bodies read in term230.od):
+  interrupt_confirm_scroll 5e6cb8 -> 0x605578 (line 0x652) + toggle_view 5ec73c -> 0x60c0a6;
+  defer_query 5e6d58 -> 0x605614 (0x279/0x27c, line 0x65e);
+  status_apply_list 5ec3c0/5ec34e -> 0x60bce8/0x60bc76;
+  scroll_actions 5e6dd0/5e6e30 -> 0x60568c/0x6056e8; notify_status 5ec190 -> 0x60bac8;
+  query_scroll up/down 5e6e88/5e6f60 -> 0x605748/0x60581c (lines 0x6aa/0x6c5);
+  status_scroll 5e7022 -> 0x6058e8 (+0x10, +0x28c).
+
+### 12:12-12:17 batch (qb-a32 rc=0, 2736 units, 19 unresolved, 0 undef; qid-19 922/1010 SAME, rc lines read)
+- elapsed_clear 5e4894 -> 0x6031b6 TUI_OFF only; elapsed_text 5e48b8 -> 0x6031da gated (needs anchor +0x1e8, lv_obj_align_to(label, anchor, 17, -8, 0)).
+- output_start 5e4920 -> 0x603264: TUI_OFF, processing_prepare call dropped at >=230, line 0xb6.
+- Thinking word (NEW in 2.3.0.24): 0x603308 terminal_ui_status_switch_to_processing_thinking replaces
+  set_output 5e49b0 + content-trigger 5e4a6e (230 FSM callers already call control_flags_5e4a6e(refresh, tick)).
+  Gated 230 body in terminal_control_flags_5e4a6e.c: 2000-tick debounce on UI+0x288, word index UI+0x27b,
+  active UI+0x27a, lines 0xdd/0xe6; sync to host when role==1 and td+0x9534 session.
+  select_output_mode 5ea2a8 gated: core 0x6088c4 takes the word index (<10), pick 0x6088f0 (hash(tick)%10, step past previous).
+  set_output 5e49b0 is old-only (#if !230), no 230 counterpart.
+  New file terminal_thinking_word_sync_230.c: APP_PbTerminalTxEncodeThinkingWordSync 0x5ec3a4,
+  cmd 0xae type 33, 40-byte {u32 session, u16 len, text<=32}; returns 6 (null) / 11 (bad length); lines 0x167/0x16d/0x175.
+
+### 12:18-12:24 batch (qb-a33 rc=0; qb-a34 link rc=1 (1 undef: reset_display -> processing_prepare) fixed;
+    qb-a35 20 unresolved (reset_first ref) fixed; qb-a36 rc=0, 19 unresolved, 0 undef; qid-20, qid-21 922/1010 SAME, rc lines read)
+- asr_fail 5e5de0 -> 0x604850: TUI_OFF, + content_trigger_clear, prepare dropped, i18n texts (old literals kept old-only), line 0x4de.
+- agent_done 5e6268 -> 0x604aec gated: + content_trigger_clear, blocked branch gone, i18n, line 0x518.
+- pending_prompt 5ece4c -> 0x60a6ee, stop_service_a 5eceb2 -> 0x60a750, query_layout 5ebb96 -> 0x609fc2,
+  hit_count 5eb576 -> 0x60999c, hit_test 5eb61e -> 0x609a44: TUI_OFF only (prepare dropped in pending_prompt).
+- reset_display 5e4c84 -> 0x6035d4: TUI_OFF (+0x10, +0x276), prepare dropped.
+- processing_prepare 5ea30c and reset_first 5e51ba: old-only (#if !230), no 230 counterpart, no 230 callers left.
+- query_panel_align: struct-based, 230 layout via terminal_ui_a67.h; log lines 337/341 and browsing 0x274 match 0x609c20.. (not instruction-diffed).
+- 12:25 moved stray scratch g2/src/apollo-main/defs230.pkl (10:40, from a script run in apollo-main) to v230024/defs230-1040.pkl; never staged.
+- new_session_failed 5ed8e0 -> 0x60b3b8: TUI_OFF, + timer_switch_clear, request 27->24 at >=230, lines 0x339/0x345 (qb-a37 rc=0, 19 unresolved; qid-22).
+
+### 12:27-12:44 batch (qb-a38, qb-a39, qb-a40 rc=0, 19 unresolved, 0 undef; qid-23 922/1010 SAME, rc lines read)
+- Session list (230 0x60a442/0x60a5a4/0x60a79c, gated full bodies): row_icon 5eccc2 (status 2..4 animate, 5 query image,
+  else idle asset; images 0x7a8d18/0x7a6388/0x7a907c pixel-identical to icon_773060/query_image_770890/asset_7733a8);
+  row_factory 5ecd06 (primary font, height = font line height, text set last); list_rebuild 5ecef6 (40 px "New Session"
+  header, right-aligned "[%s]" ALL_SESSIONS / "[%.*s]" agent label when the agent filter is on, rows from
+  visible_record 0x60a18c, " - %.*s" agent suffix only when filtered with agent id 0, static row label 0x60a488:
+  CR/LF/TAB -> space, "..." cut on a UTF-8 boundary at width >= 501, scroll to the child after the selected row).
+- selector_leaf: "Session %lu" fallback and its snprintf extern old-only.
+- session_list_update 5ed318 -> 230: TUI_OFF, lines 0x2b8/0x2c2; state 11 calls
+  system_menu_build_601bd8(agent_filter_active_60a0dc()) before the rebuild at >=230.
+- fsm_prepare 5eae94 -> 0x6092cc: same constructor, TUI_OFF on every slot (stores +0x0c..+0x14, rows +0x18,
+  +0x1cc..+0x1e8, +0x28c checked in the built object); the elapsed label (+0x1e4) is no longer aligned at
+  RIGHT_MID -262 (elapsed_text aligns it to the hint), so that call is old-only.
+- notification_restore 5ebfae -> 0x60b8b6: already TUI_OFF (0x1f4/0x1ec/0x1f8 checked).
+- reset_subtree 5ea342: old-only (#if !230). No 230 counterpart; its fields 0x1e0..0x1f3 are gone in 230; only caller
+  reset_pair is already old-only.
+- host_helpers: host_status_name / state_is_processing / td_state_ptr_alias2 old-only (no HOST_STATUS_* strings in
+  230, no 230 callers). td_counter_b_get reads the current session at store +0x9534 at >=230 (230 inlines it, e.g.
+  elapsed_refresh 0x603248 loads 0x201124e0 = store + 0x9534); +0x9564 below.
+- select_command_leaves: td_host_counter_get_5973d4 old-only (no 230 counterpart, no 230 caller);
+  session_command_5eca3e unchanged (0x60a136 same body).
+- terminal_ram_placement_cluster_v2.ld: not part of any build (not in sources.json or the link); unchanged.
+- terminal_query_panel_align: item_visible 0x6098a0 / target_y 0x609a6c same constants and log lines; layout via header.
+- Step 3, UI event ids: every request_display call compiled into the 230 image was checked against the 65 stock
+  call sites of terminal_request_display 0x601f2c (v230024/reqdisp230.py, reqdisp230-stock.txt). All 230 bodies already
+  use 230 event ids (enum in dispevents230.txt is the string table minus one: NONE = 0 ... AGENT_INTERRUPT = 35); the old
+  ids stay in the old branches. No change needed.
+- Bar u7 (BARDONE 12:52, log build/ws-app-20261122/v230024/bar-u7.log): 922 = t59 ref, 8.4/7.14/6.10 identical to u6,
+  1010 = tag build, all build/link rc=0 (19 unresolved), paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+  Object ident check IDENTDIFF: the only differences are 39 NEW lines, the 13 new *_230.c units in 6.10/7.14/8.4, which
+  compile to empty objects below 2.3.0.24 (0 bytes, 0 symbols in every old build); no changed or missing objects.

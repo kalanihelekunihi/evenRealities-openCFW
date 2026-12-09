@@ -1,6 +1,8 @@
 /* Apollo terminal_action_host_status, native 0x5e8c48. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_ui_mode; /* native RAM 0x2006e345 */
 extern const char *audio_terminal_host_status_name(uint32_t); /* 0x5e82e6: bl 0x5e8c62/0x5e8c9c */
 extern uint8_t *audio_td_state_ptr_alias2(void); /* 0x59734a: bl 0x5e8cb2 */
@@ -78,3 +80,4 @@ uint32_t audio_terminal_command_5e8c48(const void *payload,uint32_t length) {
         (void)compressed_log_output(0x0c000000u,cached_short,cached_short);
     return 0;
 }
+#endif /* !2.3.0.24 */

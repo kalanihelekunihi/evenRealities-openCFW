@@ -2,6 +2,9 @@
 #include <stdint.h>
 #include "g2_fw_version.h"
 
+/* 2.3.0.24 dropped both resets (no 2.3.0.24 counterpart of 2.2.10.10 0x6024e0 / 0x6024f0; the
+ * session-switch state moved to the timer context). */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 /* Native RAM 0x2006e364 through 0x2006e36b. Final placement is open. */
 struct audio_terminal_output_tracking {
     uint8_t active;
@@ -26,3 +29,4 @@ void audio_terminal_reset_session_switch(void) {
     audio_terminal_session_switch_tick=0;
 }
 #endif
+#endif /* !2.3.0.24 */

@@ -1,7 +1,9 @@
-/* Stock Terminal disconnect actions at 0x5e522e, 0x5e52c2, 0x5e5320 and 0x5e53b8. */
+/* Stock Terminal disconnect actions at 0x5e522e, 0x5e52c2, 0x5e5320 and 0x5e53b8. Not in 2.3.0.24 (no FSM cell, table 0x676c68). */
 #include <stdint.h>
 #include "terminal_fsm_disconnect_assets_20261016.h"
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_terminal_ui_state_base[0x2a0]; /* stock 0x2006e0d0 */
 extern void audio_terminal_reset_first_5e51ba(uint32_t old_state);
 extern void audio_terminal_ui_stop_service_a_5eceb2(void);
@@ -70,3 +72,4 @@ int32_t audio_terminal_ui_action_5e53b8(uint32_t old_state,
         (uint32_t)(uintptr_t)audio_terminal_lost_short_77c9f4,
         (uint32_t)(uintptr_t)audio_terminal_check_app_77ca0c, 0u);
 }
+#endif /* !2.3.0.24 */

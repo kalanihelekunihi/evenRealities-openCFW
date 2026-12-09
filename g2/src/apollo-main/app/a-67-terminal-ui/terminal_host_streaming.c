@@ -3,7 +3,9 @@
  * Used by the session-list selector 0x5ed152: true only while BLE is
  * connected and the host reports HOST_STATUS_STREAMING. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 #define TD_HOST_STATUS 0xa1d8u
 #define HOST_STATUS_STREAMING 2u
 
@@ -17,3 +19,4 @@ uint8_t terminal_host_streaming_ready_5eca84(void)
         return 0u;
     return 1u;
 }
+#endif /* !2.3.0.24 */

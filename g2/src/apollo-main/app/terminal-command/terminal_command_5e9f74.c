@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint32_t g2_flashdb_candidate_tick(void);
 extern void audio_terminal_apply_session_id_changed(uint32_t,uint8_t);
 extern uint32_t audio_log_flags(void);
@@ -49,3 +50,4 @@ uint32_t audio_terminal_command_5e9f74(const void *payload,uint32_t length) {
 #endif
     return 0;
 }
+#endif /* !2.3.0.24 */

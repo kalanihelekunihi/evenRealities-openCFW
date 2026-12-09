@@ -1,6 +1,8 @@
 /* Apollo td_record_flags_clear_all, native 0x597664. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dc]; /* native RAM base 0x2010fd20 */
 
 void audio_td_record_flags_clear_all(void) {
@@ -17,3 +19,4 @@ void audio_td_record_flags_clear_all(void) {
     }
     for(uint32_t j=0;j<4u;++j) state[0x95f4u+j]=0;
 }
+#endif /* !2.3.0.24 */

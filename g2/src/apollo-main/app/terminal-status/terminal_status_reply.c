@@ -1,8 +1,12 @@
 /* Native APP_PbTerminalTxEncodeStatusReply at 0x5ceba2. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 uint8_t audio_terminal_message_sequence
     __attribute__((section(".g2.ram.terminal_message_sequence"),used)); /* native RAM 0x20074fff */
+
+/* 2.3.0.24 removed StatusReply (the mode sync is gone); its slot 0x5ebc4c is ExitNotify. */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);
@@ -40,3 +44,4 @@ uint32_t audio_terminal_send_status_reply(const void *reply) {
     return audio_terminal_send_message_5ce7c4(0xa1u, 9u, reply,
                                                sequence & 0xffu, 1u);
 }
+#endif /* !2.3.0.24 */

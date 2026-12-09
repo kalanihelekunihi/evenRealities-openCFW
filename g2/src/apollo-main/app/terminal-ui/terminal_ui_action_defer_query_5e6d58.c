@@ -1,7 +1,8 @@
 /* Stock Terminal FSM interrupt-confirm defer-query action at 0x5e6d58. */
 #include <stdint.h>
+#include "terminal_ui_state_layout.h"
 
-extern uint8_t audio_terminal_ui_state_base[0x2a0];
+extern uint8_t audio_terminal_ui_state_base[TUI_SIZE];
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);
@@ -18,10 +19,10 @@ static const char short_message[] =
 
 int32_t audio_terminal_ui_action_5e6d58(uint32_t old_state,
                                          uint32_t event_payload) {
-    audio_terminal_ui_state_base[0x280u] = 1u;
-    *(uint32_t *)(void *)(audio_terminal_ui_state_base + 0x284u) = event_payload;
+    audio_terminal_ui_state_base[TUI_OFF(0x280u)] = 1u;
+    *(uint32_t *)(void *)(audio_terminal_ui_state_base + TUI_OFF(0x284u)) = event_payload;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 0x6b7u,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x65eu, 0x6b7u),
                            message, (uint8_t)old_state, event_payload);
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)

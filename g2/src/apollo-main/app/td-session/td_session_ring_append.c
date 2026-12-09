@@ -1,6 +1,8 @@
 /* Native td_session_ring_append 0x5979ce. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t audio_td_state[0xa1dcu]; /* RAM base 0x2010fd20 */
 extern void audio_td_session_ring_reset(void);
 extern uint32_t audio_td_ring_index_wrap(uint8_t *, uint16_t);
@@ -57,3 +59,4 @@ uint8_t *audio_td_session_ring_append(uint32_t continue_last_arg, uint8_t *kind)
     if (kind!=0) *kind=resulting_kind;
     return row;
 }
+#endif /* !2.3.0.24 */
