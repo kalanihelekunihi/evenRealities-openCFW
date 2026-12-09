@@ -351,7 +351,7 @@ static const char fn_retry_reset[] = "APP_BleReconnRetryReset";   /* ROM 0x79d79
 
 static uint8_t storm_sat8(uint16_t v) { return v >= 0x100u ? 0xffu : (uint8_t)v; }
 
-/* 0x4AD29E */
+/* 0x4AD29E (2.2.10.10 0x4ae7a6: same body, log line 640 only) */
 static void _stormEmitAndFlush_enter(uint16_t fail_rounds, uint32_t tick) {
     MASTER_LOG(2u, fn_storm_enter, G2_FW_SINCE(2, 2, 10, 10, 640u, 525u), 0x08800000u, "[STORM] ENTER fail-rounds=%u tick=%u", fail_rounds, tick);
     (void)compress_log_flush_kick_43d2ca();

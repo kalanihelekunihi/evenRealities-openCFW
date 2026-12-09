@@ -1132,7 +1132,8 @@ static void quicklist_preview_icon(void *parent, const g2_quicklist_item_t *item
 
 /* Main dashboard tile: a 315x256 container at (20, 16) listing as many items as fit (title of
  * up to two wrapped lines, optional 28-px time line, 20-px gap); a partially fitting item is
- * cut to one dotted line when at least 28 px remain. Empty lists show the default hint. */
+ * cut to one dotted line when at least 28 px remain. Empty lists show the default hint.
+ * 2.2.10.10 0x50e50c; tail 0x50ea94..0x50ebac same code as 2.2.9.22 0x50c1e4 (objdump-normalised). */
 int32_t QuicklistWidget_MainPage_init_4f891c(int32_t tile_index)
 {
     g2_quicklist_storage_t *s = &g2_quicklist_ui_data_2012a72c;

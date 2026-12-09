@@ -1040,7 +1040,29 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 04:33 CST: smaller new-body units, batch 1
+- 0x4b46ae (22 B): the 2.2.10.10 copy of the 2.2.9.22 0x4b27d6 getter used for RINGNOTI record[8]
+  (caller 0x474d76). It reads RAM 0x20077376, the scene-connect pending state that
+  APP_MasterResetSceneConnectPending (0x4b4bba) tests; 2.2.9.22 0x20077301 is the same byte. The
+  2.2.10.10 build now returns audio_ble_master_connect_state (objdump: record[8] = ldrb of it).
+  addedpair had paired it with 922 0x518480 (unrelated getter).
+- Held for item 11 (922 post-tag candidate): our 2.2.9.22 build still returns the never-written
+  placeholder audio_ble_master_ring_link_state_922, so 922 record[8] is always 0. Left unchanged
+  to keep 922 identical.
+- Cited after an objdump check (same code as 922, log lines only):
+  0x4ae7a6 _stormEmitAndFlush_enter (line 640), 0x4b0036 _bleMasterScanReport tail (1469/1473/1480),
+  0x50ea94 QuicklistWidget_MainPage_init tail (same as 922 0x50c1e4), 0x485340
+  AppDbShowAllRecordsStatus tail (2919/2921), 0x464184 Menu_common_data_handler (1057/1060),
+  0x560054 navigation_set_max_map_data (433/440).
+- After: added covered 48 of 72 units, 24 uncovered (1890 B), uncredited pieces 0.
+- Bar t48 (BARDONE 04:38, log v221010/bar-t48.log): 922 bin identical to t2 (and t47), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 2.2.10.10 functions.tsv sizes are short for _bleMasterScanReport 0x4AFBBC (1146; really about 1436,
+  through 0x4b0156) and QuicklistWidget_MainPage_init 0x50E50C (1416; really through about 0x50ebac).
+  The cut-off tails showed up as added units 0x4b0036 and 0x50ea94.
 - 0x00585270 -> 0x00587F34 "smpLogByteArray": the 2.2.10.10 address is mid-function; the function starts at
   0x587E74 (same 0x32 prologue offset as 922).
 - 0x004E1F88 -> 0x004E494C "_Scanf" (Inferred): both addresses are inside a function; the function is

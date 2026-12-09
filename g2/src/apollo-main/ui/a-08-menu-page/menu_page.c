@@ -403,6 +403,7 @@ void menu_configure_value_save_to_flash_460580(void)
 
 /* Menu_common_data_handler: returns 0, or 0xffffffff (-1) when a phone request is rejected. */
 /* 2.2.9.22 0x463e04: log lines +672/+678, item_count == 0 reject, 40 x 0x48 rows (stage M3c). */
+/* 2.2.10.10 0x464184: same code as 2.2.9.22 0x463e04, lines 1057/1060 only. */
 uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data, uint32_t len)
 {
     /* ROM 0x762290 / 0x74b2ac */

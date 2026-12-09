@@ -145,6 +145,7 @@ uint16_t navigation_crc16_ccitt_545868(const uint8_t *data, uint32_t len)
     return (uint16_t)crc;
 }
 
+/* 2.2.10.10 0x560054: same code as 2.2.9.22 0x55d7ac, lines 433/440 only. */
 int32_t navigation_set_max_map_data_5458a2(void *img, const uint8_t *bmp_data)
 {
     const nav_bmp_header_t *bmp = (const nav_bmp_header_t *)bmp_data;

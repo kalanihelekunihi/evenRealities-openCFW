@@ -24,7 +24,8 @@ static uint32_t word(const uint8_t *p) {
 extern uint8_t app_db_record_slot_free(const uint8_t *); /* 2.2.9.22 0x480e48 */
 extern uint8_t app_db_record_keys_blank(const uint8_t *); /* 2.2.9.22 0x480dd6 */
 /* 2.2.9.22 0x483d68 AppDbShowAllRecordsStatus: per-slot keydb NVM dump with flags
- * f = occupied(8)|valid(4)|inUse(2)|+0xc3(1), then occupied/valid/zombie/free census and LRU ends. */
+ * f = occupied(8)|valid(4)|inUse(2)|+0xc3(1), then occupied/valid/zombie/free census and LRU ends.
+ * 2.2.10.10 0x485098; tail 0x485340 (lru/dump-end logs) same code as 2.2.9.22 0x484010, lines 2919/2921 only. */
 void audio_ble_pair_complete_commit(void) {
     LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2845u, 2812u),0x10800000u,"=== keydb NVM dump === slots=%d tsCounter=%lu",
         "[ble.smpdb]=== keydb NVM dump === slots=%d tsCounter=%lu",10,audio_ble_pair_timestamp_counter_20074344);

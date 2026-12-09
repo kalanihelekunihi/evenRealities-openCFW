@@ -466,6 +466,7 @@ static void log_plain(uint8_t level, uint32_t line, uint32_t flags, const char *
 /* DM_SCAN_REPORT_IND: only the configured ring address is considered; the
  * strongest report becomes the connection target and stops the scan. */
 /* 2.2.9.22 0x4ae644: name clamp, storm-suppressed paired/RPA/failed notes, lines +883. */
+/* 2.2.10.10 0x4afbbc; tail 0x4b0036..0x4b0156 (non-RPA/matched/rssi/target) same as 2.2.9.22 0x4aeac0, lines only. */
 void _bleMasterScanReport(g2_scan_report_t *msg)
 {
     char name[32];
