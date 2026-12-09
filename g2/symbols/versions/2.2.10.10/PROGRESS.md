@@ -646,6 +646,18 @@ log-todo 41, log-unres 6, const-real 10).
 - FUN_00465444 (the 5th row): 922 0x465444 and 2.2.10.10 0x465444 are both inner points of menu_inject_event
   (menu_page.c); the matching 2.2.10.10 point is 0x4657c4. It belongs to the menu focus item and is handled there.
 
+## 2026-12-09 01:00 CST: menu_inject_event re-paired (FUN_00465444); log lines -1
+- FUN_00465444 and the "removed" menu_inject_event 0x464e48 are inner points of one function: menu_inject_event
+  922 0x464b9c..0x465e3c, 2.2.10.10 0x464f1c..0x4661bc, same size 4768 (remap.tsv row replaces both).
+- Masked diff: 62 hunks. 37 are the menu_page.c log lines, every one -1 (1344 -> 1343 ... 1759 -> 1758); the
+  other 25 are literal-pool words (pointers) decoded as instructions. No code change.
+- menu_page_navigation.c: the 37 inject_fn / menu_launch_app lines gated -1, including the 922-only custom-menu
+  and wrap lines (1400, 1453, 1533..1592) that are plain constants. The object carries all 37 new immediates.
+  sitecheck.py (build/): 28 of 37 stock sites match our cross-reference exactly; the other 9 are messages passed
+  through a variable or the launch helper (the replay cannot follow them) or messages logged from several sites
+  of which the replay resolves only some; for those the immediates were checked in the object.
+- FUN_00474688 was re-paired in 6c6114b62 (00:05 section). All 5 non-re-pairable rows are now handled.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
@@ -664,7 +676,8 @@ log-todo 41, log-unres 6, const-real 10).
 - 0x0047FBDA -> 0x00480F0A "PrintSmpDbRecord" (changed, Inferred): both are inner labels; the function is 0x47f784
   -> 0x480a4c. Re-paired in remap.tsv.
 - 0x00465444 -> 0x00465444 "FUN_00465444" (changed): inner points of menu_inject_event; 922 0x465444 matches
-  2.2.10.10 0x4657c4.
+  2.2.10.10 0x4657c4. Both are inside menu_inject_event 0x464b9c -> 0x464f1c (remap.tsv row).
+- 0x00464E48 "menu_inject_event" (removed): inner point; the function exists in 2.2.10.10 at 0x464f1c.
 
 ## Untestable on the simulator (needs hardware)
 - APP_BleRingSendDataMsg skip muting (feature 14): needs a ring link going down; checked by disassembly only.
