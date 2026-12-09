@@ -101,6 +101,10 @@ extern uint32_t audio_terminal_reset_mode_notice_54f50e(uint32_t app); /* AUDM_a
 extern uint32_t evenhub_main_widget_id_4935fe(void);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern void evenhub_main_widget_id_clear_4a0f0a(void);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void audio_tracepoint_reset_pull_478110(uint8_t delayed); /* ble_state_skip_manual_start, 2.2.10.10 0x47d428 */
+extern void audio_ble_param_reset_delayed_event(uint32_t delay);  /* APP_ConnectParamSetSlowMode, 2.2.10.10 0x47d598 */
+#endif
 extern void evenhub_menu_loading_fallback_tick_4f32c2(void);
 extern void evenhub_menu_exit_4f3a20(void);
 #endif
@@ -486,6 +490,9 @@ uint32_t audio_uart_registry_callback_4e1490(uint32_t event, const void *data, u
         g2_evenhub_heartbeat_ticks = 0u;
         g2_evenhub_timeout_page_ticks = 0u;
         g2_evenhub_timeout_page = 0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        audio_tracepoint_reset_pull_478110(0u); /* 2.2.10.10 0x4f70ee: fast connection parameters while EvenHub runs */
+#endif
     } else if (event == UI_EVENT_DISPLAY_REFLASH) {
         (void)evenhub_ui_reflash_event_handler_496544(g2_evenhub_manager, data, (int16_t)len);
     } else if (event == UI_EVENT_DISPLAY_AUTO_REFLASH) {
@@ -554,6 +561,9 @@ uint32_t audio_uart_registry_callback_4e1490(uint32_t event, const void *data, u
         audio_uart_ring_wear_persist_48eb32(EVENHUB_RECORD_SESSION_TIME, 2u, &session);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         evenhub_main_widget_id_clear_4a0f0a();
+#endif
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        audio_ble_param_reset_delayed_event(10000u); /* 2.2.10.10 0x4f7376: back to slow parameters after 10 s */
 #endif
     }
     return 0u;

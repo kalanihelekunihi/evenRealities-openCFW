@@ -20,3 +20,9 @@ new_address	name	verdict	note
 0x0051AC4E	AppMasterSecProcDmMsg	ported	dispatch_b.c: event 0x79 no longer calls vRadioBoot(0)/DmDevReset (0x51ad22 branches to the epilogue); other cases unchanged
 0x004B4C76	APP_MasterPublishRingLinkReady	ported	display_ring_publish_link_ready.c: APP_MasterAdvStarveEpisodeEnd("ring-operational") at 0x4b4d56 (t37)
 0x0044495E	inputEventDataHandler	ported	display_thread_handlers.c: menu display-off gate (8 drops, 2 wakes, lines 488/496/416/510/524/556/567/542/599/609) and all moved lines (t39)
+0x004F6E9C	evenhub_ui_event_handler	ported	evenhub_main.c: ble_state_skip_manual_start(0) at DISPLAY_STARTUP end (0x4f70ee), APP_ConnectParamSetSlowMode(10000) at DISPLAY_EXIT end (0x4f7376); call sequence otherwise as 922
+0x0044454A	FUN_0044454a	ported	re-paired 0x4441b6: only the 0x44425e app-266 wake leaf changed (already ported); rest encoding/pool
+0x005598A6	FUN_00545844	equivalent	re-paired 922 0x556df6 -> 0x55969e: same 47 calls, pool-decode hunks only
+0x00445354	display_foreground_app_running	equivalent	re-paired 922 0x445020 -> 0x445354: identical apart from ldr.w/ldr encoding
+0x004E494C	_Scanf	equivalent	row is mid-function; real function 922 0x4e197c -> 0x4e4210, identical apart from one pool word
+0x00560FB8	FUN_0055e710	equivalent	literal pool after navigation_ui_create_calibrate_compass_page, not a function (see Wrong rows)

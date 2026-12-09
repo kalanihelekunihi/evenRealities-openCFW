@@ -847,7 +847,37 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 02:50 CST: EvenHub connection-parameter requests; real-todo re-pairs (2)
+- Stock 2.2.10.10 evenhub_ui_event_handler (0x4f6de8, evenhub_main.c audio_uart_registry_callback_4e1490): the
+  call sequence matches 922 0x4f4554 except two new calls: at the end of DISPLAY_STARTUP
+  ble_state_skip_manual_start(0) (0x47d428 = 922 0x47c18c, our audio_tracepoint_reset_pull_478110) at 0x4f70ee,
+  and at the end of DISPLAY_EXIT APP_ConnectParamSetSlowMode(10000) (0x47d598 = 922 0x47c2fc, our
+  audio_ble_param_reset_delayed_event) at 0x4f7376 after the widget-id clear. Ported, gated 2.2.10.10; quick
+  build objdump shows both calls at those points. Log sites 9, 0 bad.
+- New tools v221010/blseq.py (922 vs 1010 call-sequence diff) and v221010/findsig.py (find a 922 opcode
+  window in 1010). Re-pair results (reviewed.tsv):
+  - Menu_common_data_handler / FUN_0046422c (922 0x463cd0 -> 0x464050): same 32 calls; only log lines moved
+    (14 of 16 sites, -1) -> menu_page.c log batch (navpair: 55 pairs + 4 helper sites, prepared).
+  - SVC_CodecCheckAndUpgrade, smpLogByteArray: same calls; only log lines (1 and 5 bad sites) -> log batch.
+  - FUN_0044454a (0x4441b6): only change is the leaf 0x44425e (app 266 also wakes), already ported; the rest
+    is a bne.w/bne.n encoding change and pool decode.
+  - FUN_00545844 (922 0x556df6 -> 0x55969e): same 47 calls, remaining hunks are literal-pool decode.
+  - display_foreground_app_running (922 0x445020 -> 0x445354): identical (ldr.w vs ldr encoding).
+  - _Scanf: the row is mid-function in both builds; the function is 922 0x4e197c -> 1010 0x4e4210 (findsig,
+    24 opcodes, unique), identical apart from one pool word.
+  - FUN_0055e710 (922 0x55e710 -> 0x560fb8): a literal pool after navigation_ui_create_calibrate_compass_page
+    (the "prologues" at 0x55e704/0x55e720/0x55e7e8 are pool words decoded as push); not a function.
+  - find_ui_DataHandler_by_id: no code change; line 151 -> 153 ("No callback found for applicationID") is a
+    log-batch item.
+- Bar t40 (BARDONE 02:54, log v221010/bar-t40.log): 922 bin identical to t2 (and t39), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 0x004E1F88 -> 0x004E494C "_Scanf" (Inferred): both addresses are inside a function; the function is
+  922 0x4E197C -> 2.2.10.10 0x4E4210 (identical code).
+- 0x0055E710 -> 0x00560FB8 "FUN_0055e710" (Unverified): a literal pool after
+  navigation_ui_create_calibrate_compass_page, not a function.
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
   0x475744. It is the block getter, not a DM state accessor.
