@@ -4214,3 +4214,26 @@ Checked like the removed-noC rows. The tools were rmscan.py (whole-image normali
   no layout shift (22 bytes differ in the binary, same size 3817140): HUB_IMUFuncOpenHandler (6),
   HUB_IMUFuncCloseHandler (5), dashboard_page_event_handler_49e144 (4; mov.w #1000 -> movw #1044, both 32-bit),
   device_mgr_fn_004c6240 (3).
+
+### 2026-12-09 07:42 CST: whole-image 922 log audit, conversate_ui_get_button_img line (bar t59; new 922 reference t59)
+- Whole-image audit on t57 (v221010/auditlines.py, audit922-t57.out): 5991 stock log calls; 24 value mismatches.
+  Classification:
+  - Fixed here: conversate_ui_get_button_img "Invalid tag type: %d" was 44, stock 922 and 1010 are 46.
+    conversate_tag_icon_get_5b0af6.c now uses G2_FW_SINCE(2,2,9,22, 46u, 0x2cu) (and includes
+    g2_fw_version.h); older builds keep 44.
+  - Fixed by t58: HUB_IMU, dashboard, DEV_ThreadInit (see the 07:33 entry).
+  - Resolver subsets, not wrong (our call set is a subset of stock's for the same line values):
+    CommonEventDataPacket, RequestDisplayReflash, SendInputEventToPeers, _MasterDisplayCmd_Listener,
+    _rxSyncEventCallback (x2), _thread_notify_event_handler, dashboard_parse_data_package, getRunningAppID,
+    health_data_save_single, ui_display_thread_handler.
+  - DRV_IMUSetSensorParameters: __LINE__ passed as an argument, checker noise.
+  - Vendored Cordio (AppHandler 219/213, DmConnLocalRpa 1702/1705, DmConnPeerRpa 1681/1683, DmConnSetIdle
+    1757/1759, dmConnCcbAlloc 190,196/187,193, dmConnCcbByBdAddr 266/263, dmConnCcbByHandle 239/236,
+    dmConnCcbDealloc 212/209, dmConnCmplStates 155/152, dmConnUpdExecute 625/617 plus no 633 "Invalid action
+    set"; stock/ours). Same offsets in 922 and 1010 stock and present since the tag: our builds use the upstream
+    Cordio text. Not changed; open for Kalani (edit vendored text vs keep upstream).
+- Bar t59 (BARDONE 07:42, log v221010/bar-t59.log): 2723/2723, 19 unresolved ok; ident SAMEDIFF; old builds
+  byte-identical to t58; 922 sim match RC=0, DFU_SAME, faults 0; 1010 build+link rc=0 (3827724 bytes),
+  paired match RC=0, DFU_SAME, faults 0. New 922 reference: t59 (bin922-t59.bin, elf922-t59.elf).
+- Function diff t58 -> t59 (elfdiff922-t59.out): 1 function, audio_conversate_tag_icon_get_5b0af6:
+  movs r0, #44 -> movs r0, #46. 1 byte differs in the binary (size 3817140 unchanged).
