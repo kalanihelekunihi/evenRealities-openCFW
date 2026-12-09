@@ -1,5 +1,7 @@
-/* Native SVC_KvdbWriteTerminalMode 0x4b04c4. */
+/* Native SVC_KvdbWriteTerminalMode 0x4b04c4. 2.3.0.24 has no terminal-mode record. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 
 /* Stock .data default 01 00 00 00 (record version 1; CRC sealed at KVDB init). */
 uint8_t audio_settings_terminal_record[4] = {1u, 0u, 0u, 0u}; /* native RAM 0x20003808 */
@@ -33,3 +35,4 @@ uint32_t audio_settings_persist_record(const void *source) {
     }
     return 0u;
 }
+#endif

@@ -3,8 +3,11 @@
  * Native 0x4b03e0..0x4b04c3 (SVC_KvdbWriteTerminalMode 0x4b04c4 is
  * audio_settings_persist_record in app/settings-persist); pool 0x4b0530..0x4b055f.
  * Record: g2_kvdb_terminal_mode_t, 4 bytes, version 1, CRC over the first 2 bytes.
- * Stock default (RAM 0x20003808, initialised data) is 01 00 00 00. */
+ * Stock default (RAM 0x20003808, initialised data) is 01 00 00 00.
+ * 2.3.0.24 has no kvTerminalMode record: no default node, init entry or migration slot. */
 #include "kvdb_private.h"
+#include "../../include/g2_fw_version.h"
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 
 #define RECORD_VERSION 1u
 
@@ -44,3 +47,4 @@ int32_t _kvdbUpdataTerminalMode(void) {
     return 0;
 }
 /* _kvdbUpdataTerminalMode: migration slot 7 of the stock-ordered table in service_kvdb.c (ROM 0x746d20). */
+#endif

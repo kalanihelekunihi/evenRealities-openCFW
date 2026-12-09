@@ -571,3 +571,43 @@ The new homes start at 0x47b186 (_firstConnectPhaseSet) and 0x47d6cc (in 2.3.0.2
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 16:42 CST: kvTerminalMode record removed (kvdb, init table, settings storage)
+
+2.3.0.24 drops the terminal-mode setting record. The terminal-mode callers (settings sync, ANCC, input
+manager, terminal command, connect params) were already gated by earlier commits.
+- kvdb (service_kvdb.c):
+  - SVC_KvdbDefaultDescriptor 0x4ed620 gives eleven nodes (table RAM 0x20004534) with no kvTerminalMode.
+    The table was decoded from the lz77 .data init.
+  - The migration section 0x784a24..0x784a4b has ten slots, without _kvdbUpdataTerminalMode.
+  - SVC_KvdbReadAll 0x4ed62c log lines are 140/143. SVC_KvdbInit 0x4ed768 lines are 161, 173, 181, 184, 187,
+    189, 195, 198, 200, 205 and 213 (2 less than 2.2.10.10).
+- service_kvdb_terminal_mode.c (the default-initialize and migration functions) and
+  settings_persist_terminal_record.c (SVC_KvdbWriteTerminalMode and the record) are gated out in 2.3.0.24.
+  The same goes for settings_terminal_mode_set.c (settings_set_terminal_mode).
+- settings_terminal_mode.c is left as it is: g2/src/sources.json has a global defsym
+  settings_get_terminal_mode = audio_settings_terminal_mode, so the getter must still exist. Nothing in
+  2.3.0.24 calls it, so the link drops it.
+- The init table at ROM 0x6f418c..0x6f423b has 22 records, without the terminal-mode entry. The end bound
+  alias and the size assert follow INIT_TABLE_COUNT.
+- Settings manager storage (RAM 0x20004508) has seven pointers. kvAlsScale is now at +24.
+- SVC_Settings_Init 0x46fe5c:
+  - clears a 0x4c-byte live record;
+  - copies 0x1c bytes of settings, then 12 bytes of kvAlsScale to +0x1c;
+  - passes +0x20 to the ALS apply.
+- Follow-up: the rest of the settings service still uses the 2.2.10.10 live offsets of 0x1c and above.
+  2.3.0.24 moves them down by 4: the ALS scale, +0x2c, and the left version at 0x44.
+  - This affects the manual brightness, version sync/request, dump, full-status, apply/send and checks
+    files.
+  - It is the next settings batch, together with SVC_Settings_BatteryCallback.
+- Tracker:
+  - removed-todo 27 -> 24 (kvdbTerminalModeDefaultInitialize, _kvdbUpdataTerminalMode,
+    SVC_KvdbWriteTerminalMode)
+  - SVC_Settings_Init done; SVC_KvdbInit const done.
+  - track6.py FALSEDONE now holds 0x5d9ed0. That address is the 2.2.6.10 nvdbAdvMagicDefaultCrcInitialize
+    cited in init_table_data.c, which is not a real cite of the 2.3.0.24 row at that address.
+
+- Bar u17 (16:40-16:47 CST, log v230024/bar-u17.log, TOOLCHECK line first: tools/build sha 6a8df74c unchanged,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
