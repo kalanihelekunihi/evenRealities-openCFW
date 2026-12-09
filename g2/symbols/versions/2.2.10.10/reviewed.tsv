@@ -19,3 +19,4 @@ new_address	name	verdict	note
 0x0050FF0C	quicklist_handle_full_update	equivalent	re-paired 922 0x50d654 -> 1010 0x50ff04: only literal-pool hunks after the final pop; 1 log site, 0 bad
 0x0051AC4E	AppMasterSecProcDmMsg	ported	dispatch_b.c: event 0x79 no longer calls vRadioBoot(0)/DmDevReset (0x51ad22 branches to the epilogue); other cases unchanged
 0x004B4C76	APP_MasterPublishRingLinkReady	ported	display_ring_publish_link_ready.c: APP_MasterAdvStarveEpisodeEnd("ring-operational") at 0x4b4d56 (t37)
+0x0044495E	inputEventDataHandler	ported	display_thread_handlers.c: menu display-off gate (8 drops, 2 wakes, lines 488/496/416/510/524/556/567/542/599/609) and all moved lines (t39)

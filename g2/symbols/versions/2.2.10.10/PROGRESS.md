@@ -820,6 +820,33 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824612 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 02:44 CST: menu display-off gate in inputEventDataHandler
+- Correction to the 02:28 report: the flag itself is not new. 2.2.10.10 RAM 0x20077410 is 922 0x20077390
+  (g2_menu_display_off_922), already ported with its setter (menu_run_pending_exit_action "display off now",
+  922 0x468bc2 / 1010 0x468f42), getter (922 0x468c8a / 1010 0x46900a), restore (0x468c92 / 0x469012) and clear
+  (0x468cac / 0x46902c). Stock 922 calls the getter at 8 sites and restore at 6; 2.2.10.10 at 18 and 8. The 8
+  older getter sites (0x44469c, 0x444ac0, 0x4f695c, 0x5a0a2e, 0x5a477e, 0x5a488c, 0x5c8672, 0x5c8778) have the
+  same code around the call as 922 (opcode window compare). The 10 new getter calls and both new restore calls
+  are all in inputEventDataHandler (0x44492a):
+  - types 0, 2, 3 (after the touch-bar log), 4, 5, 6, 7, 14: if the menu turned the display off, log level 4
+    "menu is off, no action" (lines 488, 496, 416, 510, 524, 556, 567, 542; compressed 0x10000000) and return 0
+    without sending the page event (0x444a60, 0x444c1c, 0x444c78, 0x444ce0, 0x444dae, 0x444f4c, 0x444ff4,
+    0x444e7e);
+  - types 11 and 12 (Y / X coordinate): after the existing log, if off, log "menu is off, wake up screen"
+    (599 / 609) and restore the display (0x4451ee/0x44523a, 0x44528e/0x4452d4), then apply as before;
+  - types 1, 8, 9, 10, 13, 15, 16 have no check; type 17 is unchanged (restore, then the long press).
+- The setter function is unchanged apart from its lines (3431/3451/3459 -> 3432/3452/3460), now gated. All other
+  inputEventDataHandler lines moved too (407, 414, 472, 481, 515, 530, 548, 560, 578, 583, 588, 592, 597, 607,
+  619) and are set with IN_L10.
+- Ported in display_thread_handlers.c with helpers menu_off_no_action(line) / menu_off_wake(line) and
+  MENU_OFF_DROP, all gated 2.2.10.10. Quick build objdump: 8 calls to menu_off_no_action with lines 488, 496,
+  416, 510, 524, 556, 567, 542 and 2 to menu_off_wake with 599/609 (each calls menu_display_off_get_468c8a),
+  plus the type-17 getter/restore: 11 getter checks and 3 restores in this function, as stock. Every 2.2.10.10
+  line above is present as an immediate. logxref shows the helper-parameter sites as unresolved, as expected.
+- Bar t39 (BARDONE 02:48, log v221010/bar-t39.log): 922 bin identical to t2 (and t38), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

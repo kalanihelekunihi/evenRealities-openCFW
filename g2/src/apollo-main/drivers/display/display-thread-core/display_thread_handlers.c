@@ -136,6 +136,7 @@ static const char in_touchbar_lp_s[] = "[display_thread]TOUCHBAR_LONG_PRESS rece
 #endif
 /* inputEventDataHandler log line: 2.2.9.22 renumbered every site. */
 #define IN_L(l922, lold) G2_FW_SINCE(2, 2, 9, 22, (l922), (lold))
+#define IN_L10(l1010, l922, lold) G2_FW_SINCE(2, 2, 10, 10, (l1010), IN_L((l922), (lold)))
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern void menu_refresh_custom_468d84(void);
 #endif
@@ -157,6 +158,12 @@ static const char in_x[] = "APP_CHANGE_X_COORDINATE, eventValue = %d"; /* ROM 0x
 static const char in_x_s[] = "[display_thread]APP_CHANGE_X_COORDINATE, eventValue = %d"; /* ROM 0x71429c */
 static const char in_unknown[] = "unknow input eventID = %d"; /* ROM 0x76ad90 */
 static const char in_unknown_s[] = "[display_thread]unknow input eventID = %d"; /* ROM 0x73ddf4 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+static const char in_menu_off[] = "menu is off, no action"; /* 2.2.10.10 ROM 0x7a361c */
+static const char in_menu_off_s[] = "[display_thread]menu is off, no action"; /* 2.2.10.10 ROM 0x773850 */
+static const char in_menu_wake[] = "menu is off, wake up screen"; /* 2.2.10.10 ROM 0x7972b0 */
+static const char in_menu_wake_s[] = "[display_thread]menu is off, wake up screen"; /* 2.2.10.10 ROM 0x76746c */
+#endif
 
 static void *page_state(void)
 {
@@ -364,6 +371,30 @@ static uint32_t get32(const uint8_t *p)
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 inputEventDataHandler 0x44492a: while the menu has turned the display off (0x20077410, set by
+ * menu_run_pending_exit_action "display off now"), most input events are dropped with a level-4 log. */
+static uint32_t menu_off_no_action(uint32_t line)
+{
+    if (menu_display_off_get_468c8a() == 0u)
+        return 0u;
+    log0(4u, input_fn, line, in_menu_off, in_menu_off_s);
+    return 1u;
+}
+
+/* 2.2.10.10 0x4451ee / 0x44528e: a coordinate change wakes a display the menu turned off. */
+static void menu_off_wake(uint32_t line)
+{
+    if (menu_display_off_get_468c8a() != 0u) {
+        log0(4u, input_fn, line, in_menu_wake, in_menu_wake_s);
+        menu_display_restore_468c92();
+    }
+}
+#define MENU_OFF_DROP(line) do { if (menu_off_no_action(line) != 0u) return 0u; } while (0)
+#else
+#define MENU_OFF_DROP(line) do { } while (0)
+#endif
+
 static void send_offset(uint32_t line, uint32_t code, const uint8_t *event)
 {
     int32_t xy[2];
@@ -381,13 +412,13 @@ static void send_offset(uint32_t line, uint32_t code, const uint8_t *event)
 static uint32_t handle_long_press(const g2_ui_page_t *page, uint32_t *value)
 {
     if (display_input_gated_442d64() != 0u) {
-        log0(4u, input_fn, IN_L(474u, 0x1a4u), in_lp_disabled, in_lp_disabled_s);
+        log0(4u, input_fn, IN_L10(481u, 474u, 0x1a4u), in_lp_disabled, in_lp_disabled_s);
         /* 2.2.9.22 0x444b90: forwarded as event 0x11 instead of 8. */
         (void)display_page_send_event_45f8fc(page_state(), G2_FW_SINCE(2, 2, 9, 22, 0x11u, 8u), value);
         return 0u;
     }
     if (audio_uart_display_audio_terminal_mode_45bbf4() != 0u) {
-        log0(4u, input_fn, IN_L(465u, 0x19du), in_terminal, in_terminal_s);
+        log0(4u, input_fn, IN_L10(472u, 465u, 0x19du), in_terminal, in_terminal_s);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         /* 0x444b06: 2.2.9.22 only logs; the terminal page no longer gets the event. */
         (void)in_terminal_lp;
@@ -446,23 +477,26 @@ uint32_t inputEventDataHandler_442d86(const uint8_t *event)
     const g2_ui_page_t *page = audio_uart_display_audio_current_45f8e6(page_state());
 
     if (page == NULL) {
-        log0(2u, input_fn, IN_L(404u, 0x177u), in_no_page, in_no_page_s);
+        log0(2u, input_fn, IN_L10(407u, 404u, 0x177u), in_no_page, in_no_page_s);
         return UINT32_MAX;
     }
     switch (type) {
     case 0u:
+        MENU_OFF_DROP(488u);
         (void)display_page_send_event_45f8fc(page_state(), 0x0au, &key);
         break;
     case 1u:
         (void)display_page_send_event_45f8fc(page_state(), 0x48u, &key);
         break;
     case 2u:
+        MENU_OFF_DROP(496u);
         (void)display_page_send_event_45f8fc(page_state(), 0x3fu, &value);
         break;
     case 3u:
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         /* 0x4449f0: the touch-bar long press only reaches the page as event 8. */
-        log0(3u, input_fn, 411u, in_touchbar_lp, in_touchbar_lp_s);
+        log0(3u, input_fn, G2_FW_SINCE(2, 2, 10, 10, 414u, 411u), in_touchbar_lp, in_touchbar_lp_s);
+        MENU_OFF_DROP(416u);
         (void)display_page_send_event_45f8fc(page_state(), 8u, &key);
         break;
     case 17u:
@@ -473,53 +507,64 @@ uint32_t inputEventDataHandler_442d86(const uint8_t *event)
 #endif
         return handle_long_press(page, &value);
     case 4u:
-        send_offset(IN_L(496u, 0x1bau), 0x44u, event);
+        MENU_OFF_DROP(510u);
+        send_offset(IN_L10(515u, 496u, 0x1bau), 0x44u, event);
         break;
     case 5u:
-        send_offset(IN_L(507u, 0x1c5u), 0x45u, event);
+        MENU_OFF_DROP(524u);
+        send_offset(IN_L10(530u, 507u, 0x1c5u), 0x45u, event);
         break;
     case 6u:
+        MENU_OFF_DROP(556u);
         if (display_input_gated_442d64() == 1u) {
-            log0(4u, input_fn, IN_L(529u, 0x1dbu), in_onboarding, in_onboarding_s);
+            log0(4u, input_fn, IN_L10(560u, 529u, 0x1dbu), in_onboarding, in_onboarding_s);
             (void)display_page_send_event_45f8fc(page_state(), 0x4bu, &value);
         }
         break;
     case 7u:
+        MENU_OFF_DROP(567u);
         (void)display_page_send_event_45f8fc(page_state(), 0x49u, &value);
         break;
     case 8u:
         (void)display_page_send_event_45f8fc(page_state(), 0x40u, &value);
         break;
     case 9u:
-        log1(3u, input_fn, IN_L(543u, 0x1e9u), in_compass, in_compass_s, value);
+        log1(3u, input_fn, IN_L10(578u, 543u, 0x1e9u), in_compass, in_compass_s, value);
         (void)display_page_send_event_45f8fc(page_state(), 0x41u, &value);
         break;
     case 10u:
-        log0(2u, input_fn, IN_L(553u, 0x1f3u), in_jbd, in_jbd_s);
+        log0(2u, input_fn, IN_L10(588u, 553u, 0x1f3u), in_jbd, in_jbd_s);
         break;
     case 11u:
-        log1(4u, input_fn, IN_L(562u, 0x1fcu), in_y, in_y_s, value);
+        log1(4u, input_fn, IN_L10(597u, 562u, 0x1fcu), in_y, in_y_s, value);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        menu_off_wake(599u);
+#endif
         (void)display_driver_set_brightness_46c984(audio_settings_brightness_level((uint8_t)value));
         break;
     case 12u:
-        log1(4u, input_fn, IN_L(568u, 0x202u), in_x, in_x_s, value);
+        log1(4u, input_fn, IN_L10(607u, 568u, 0x202u), in_x, in_x_s, value);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        menu_off_wake(609u);
+#endif
         (void)display_driver_set_profile_46c9aa(audio_settings_profile_for_role((uint8_t)value));
         break;
     case 13u:
         break;
     case 14u:
-        send_offset(IN_L(521u, 0x1d3u), 0x4au, event);
+        MENU_OFF_DROP(542u);
+        send_offset(IN_L10(548u, 521u, 0x1d3u), 0x4au, event);
         break;
     case 15u:
-        log1(3u, input_fn, IN_L(557u, 0x1f7u), in_exit, in_exit_s, value);
+        log1(3u, input_fn, IN_L10(592u, 557u, 0x1f7u), in_exit, in_exit_s, value);
         (void)display_page_send_event_45f8fc(page_state(), 0x4fu, &value);
         break;
     case 16u:
-        log1(3u, input_fn, IN_L(548u, 0x1eeu), in_cal, in_cal_s, value);
+        log1(3u, input_fn, IN_L10(583u, 548u, 0x1eeu), in_cal, in_cal_s, value);
         (void)display_page_send_event_45f8fc(page_state(), 0x50u, &value);
         break;
     default:
-        log1(2u, input_fn, IN_L(577u, 0x20bu), in_unknown, in_unknown_s, type);
+        log1(2u, input_fn, IN_L10(619u, 577u, 0x20bu), in_unknown, in_unknown_s, type);
         break;
     }
     return 0u;

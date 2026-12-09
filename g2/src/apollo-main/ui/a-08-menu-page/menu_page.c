@@ -1684,18 +1684,18 @@ void menu_run_pending_exit_action_468b64(void)
     g2_menu_pending_exit_922 = 0u;
     if (action == 1u) {
         /* 2.2.9.22 ROM 0x7a2608 / 0x77e1dc */
-        MENU_LOG(fn_pending_exit, 3u, 3431u, 0x0c000000u, "MENU: display off now");
+        MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 2, 10, 10, 3432u, 3431u), 0x0c000000u, "MENU: display off now");
         (void)audio_wear_child_47432c();
         g2_menu_display_off_922 = 1u;
     } else if (action == 2u) {
         /* 2.2.9.22 ROM 0x78a388 / 0x7660c0 */
-        MENU_LOG(fn_pending_exit, 3u, 3451u, 0x0c000000u, "MENU: send system exit notify");
+        MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 2, 10, 10, 3452u, 3451u), 0x0c000000u, "MENU: send system exit notify");
         if (audio_uart_device_role_get() == 1u)
             (void)async_send_input_event_to_peers_45accc(6u, 15u, 0u, 500u);
     } else if (action == 3u) {
         if (audio_uart_device_role_get() == 1u) {
             /* 2.2.9.22 ROM 0x796898 / 0x772330 */
-            MENU_LOG(fn_pending_exit, 3u, 3459u, 0x0c000000u, "MENU: open brightness app");
+            MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 2, 10, 10, 3460u, 3459u), 0x0c000000u, "MENU: open brightness app");
             (void)audio_system_alert_command_45a8ee(0x111u, 0u, 0u, 300u);
         }
     }
