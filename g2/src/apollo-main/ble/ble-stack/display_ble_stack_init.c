@@ -67,7 +67,7 @@ void audio_ble_exactle_stack_initialize(void) {
     if(used>0x2940u) {
         uint32_t excess=(uint32_t)used-0x2940u;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 1471u, G2_FW_SINCE(2, 2, 7, 14, 944u, 781u)),error,excess);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 2, 10, 10, 1586u, G2_FW_SINCE(2, 2, 9, 22, 1471u, G2_FW_SINCE(2, 2, 7, 14, 944u, 781u))),error,excess);
         if((audio_log_flags()&5u)!=0u)
             (void)compressed_log_output(0x04400000u,compact_error,compact_error,excess);
     }

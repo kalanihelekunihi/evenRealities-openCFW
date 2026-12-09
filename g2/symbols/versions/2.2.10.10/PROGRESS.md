@@ -668,6 +668,25 @@ log-todo 41, log-unres 6, const-real 10).
   Other files using such wrappers may show [] in sitecheck while the lines are present; to be handled in the log batch.
 - 59 real-todo rows remain; the 8 demoted rows are still open (callee/const gaps per hunkcheck.out).
 
+## 2026-12-09 01:27 CST: app_ble.c log lines; 4 more rows reviewed as already ported
+- FUN_004c8482 (remap range 0x4ca5d0..0x4cbb14, app_ble.c): all code changes were already in (stack-reset and
+  phone-connected episode ends, the manual-recovery claim and 100 ms radio restart, encrypt-fail kind 2 for status
+  5/6, the phone-link gate on the ring notify). Only the log lines were 922 values: 20 lines in
+  display_ble_comm_proc_msg.c (890..1258 -> 929..1355), plus APP_BleConnectPhoneTypeSet 1716,
+  APP_BleConnectTimeoutCheckEvt 1722, RPC_SystemBleStatusSync 1870 and _bleExactleStackInit 1586 (one line each in
+  app_ble_accessors.c, display_ble_connect_timeout_check.c, display_ble_comm_proc_children.c,
+  display_ble_stack_init.c). sitecheck 0x4ca5d0..0x4cbb14: 30 sites, 0 bad (was 24 bad). The hunkcheck callee miss
+  (svc_efs_add_group, svc_nus_cback_register) comes from bleStackRegister in app_ble_startup.c, which is unchanged
+  and was outside the row's file list.
+- Reviewed as already ported (reviewed.tsv): FUN_004cc3a6 (ble_diag_connect_fail_state, ring fail streak),
+  FUN_004cbacc and FUN_004cc1c0 (link row stride 32 -> 36), APP_BleRingProcMsg (events 10 and 0x20; ours uses a tbh
+  switch and an inlined cleanup, which hunkcheck cannot match).
+- logxref now resolves log calls made through non-inlined static wrappers (85 wrappers: log0/log1/log2 style) and
+  through branches into a shared call tail. Resolved sites 5150 -> 5427, unresolved 873 -> 853.
+- Bar t30 (BARDONE 01:32, log v221010/bar-t30.log): 922 bin identical to t2 (and t29), ident SAMEDIFF,
+  2723/2723; v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824260 bytes), paired match RC=0,
+  DFU_SAME, sim faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
