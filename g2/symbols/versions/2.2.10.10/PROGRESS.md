@@ -67,3 +67,26 @@
   49 rows have unequal log-call counts and need per-function ports.
 - Bar t3 (18:01 CST): 922 2723/2723, SAMEDIFF, binary identical to t2, DFU_SAME, HCI 924, faults 0; old
   binaries identical, 3 sims OK; 2.2.10.10 2723/2723, linked 3813700 bytes, DFU_SAME, HCI 924, faults 0.
+
+## 2026-12-08 18:14 CST: APP_BleRingProcMsg
+- Ported, gated 2.2.10.10, checked against 0x4dc942..0x4dcd96:
+  - A ring tx-pending flag is set after AttcWriteCmd in EVEN_RING_SEND, and cleared on event 10 (write command
+    complete) when DmConnRole is 0, and in the cleanup.
+  - Event 0x20 (DM reset complete) with a ring link still recorded logs "stale connId ... after stack reset,
+    force cleanup" (line 467), sends the pending tx complete, and cleans up.
+  - The 0x28 close body is the shared cleanup 0x4dc942.
+  - Lines 351/366/370/411/418/438.
+- remap.tsv: FUN_00471f5e is two functions, 0x471f5e -> 0x472806 and 0x472088 (7336, the DM/ATT event
+  dispatcher) -> 0x4729a4 (9256). The 12 new fw_evt_loop_remove_delayed calls are in the second one
+  (residual 237); not ported yet.
+- Bar t4 (18:10 CST): 922 SAMEDIFF, binary identical to t3; old binaries identical, all sims DFU_SAME, faults 0;
+  2.2.10.10 linked 3814044 bytes, DFU_SAME, HCI 924, faults 0.
+- Pending:
+  - FUN_00472088 timer cancels.
+  - FUN_004c8482 radio reset path.
+  - navigation_data_handler: a new pb field at +397/+400 is copied into the nav state at +396/+400. This needs
+    the message struct and the nanopb field table.
+  - APP_MasterOnDominantHandChangedEx: one new block, clear 0x20077375 and cancel the new delayed handler
+    0x4ae50a, which sits inside added body 0x4ae3d8. It waits on porting the added functions.
+  - Menu focus animation, navigation map page, the 91 added functions, the 105 unwritten log moves, and the
+    49 unequal-count rows.

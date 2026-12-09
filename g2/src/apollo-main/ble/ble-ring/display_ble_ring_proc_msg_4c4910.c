@@ -230,7 +230,37 @@ uint16_t ble_ring_epoch_4d9dd8(void)
 }
 #endif
 
-/* Stock 0x4C4910 (APP_BleRingProcMsg) */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10: a ring write command is in flight (RAM 0x20077443): set after AttcWriteCmd in EVEN_RING_SEND, cleared
+ * on the write-command complete (event 10) of the slave link and in the cleanup below. */
+static uint8_t ring_tx_pending;
+static const char stale_reset[] = "ring profile: stale connId=%d after stack reset, force cleanup"; /* ROM 0x731428 */
+static const char stale_reset_short[] =
+    "[ble.ring]ring profile: stale connId=%d after stack reset, force cleanup";                   /* ROM 0x715828 */
+/* 2.2.10.10 0x4dc942: ring link cleanup, the 0x28 close body moved out (also used after a stack reset). */
+static void ring_link_cleanup_4dc942(void)
+{
+    struct audio_ble_ring_handler_state *state = &audio_ble_ring_handler_state;
+    state->active = 0u;
+    state->initialized = (uint16_t)(state->initialized + 1u);
+    uint16_t *handles = state->service_handles;
+    if (handles != 0) {
+        handles[0] = 0u;
+        handles[1] = 0u;
+        handles[2] = 0u;
+    }
+    (void)audio_event_loop_remove_delayed(audio_ble_ring_cccd_enable);
+    state->cccd_pending = 0u;
+    state->cccd_enabled = 0u;
+    state->cccd_attempts = 0u;
+    ring_tx_pending = 0u;
+    (void)Thread_SendEvtToRingTask(8u);
+}
+#endif
+
+/* Stock 0x4C4910 (APP_BleRingProcMsg)
+ * 2.2.10.10 0x4dc98e: event 10 (write command complete) clears ring_tx_pending on the slave link; event 0x20
+ * (DM reset complete) with a ring link still recorded logs and cleans it up, completing a pending tx first. */
 void audio_ble_master_message(uint8_t handler, void *raw)
 {
     (void)handler;
@@ -257,7 +287,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
         } else if (state->cccd_attempts < RING_CCCD_MAX_ATTEMPTS &&
                    DmConnInUse(state->active) != 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 364u, 0x136u), write_retry, message[3],
+                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 10, 10, 411u, G2_FW_SINCE(2, 2, 9, 22, 364u, 0x136u)), write_retry, message[3],
                                    state->cccd_attempts, RING_CCCD_MAX_ATTEMPTS);
             if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x08c00000u, write_retry_short, write_retry_short,
@@ -266,7 +296,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
                 audio_ble_ring_cccd_epoch_token(state->active, 0u, state->initialized), 200u);
         } else {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 371u, 0x13du), write_give_up, message[3],
+                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 10, 10, 418u, G2_FW_SINCE(2, 2, 9, 22, 371u, 0x13du)), write_give_up, message[3],
                                    state->cccd_attempts);
             if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x08800000u, write_give_up_short, write_give_up_short,
@@ -291,7 +321,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
         handles[1] = 0x12u;
         handles[2] = 0x13u;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 391u, G2_FW_SINCE(2, 2, 7, 14, 0x150u, 0x110u)),
+            audio_log_extended(3u, module, path, proc_fn, G2_FW_SINCE(2, 2, 10, 10, 438u, G2_FW_SINCE(2, 2, 9, 22, 391u, G2_FW_SINCE(2, 2, 7, 14, 0x150u, 0x110u))),
                                cccd_text, handles[2]);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
@@ -310,6 +340,24 @@ void audio_ble_master_message(uint8_t handler, void *raw)
             audio_event_loop_push_delayed(audio_ble_ring_cccd_enable,
                                            token, 900u);
         }
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    } else if (event == 10u) {
+        if (DmConnRole(connection) == 0u)
+            ring_tx_pending = 0u;
+    } else if (event == 0x20u) {
+        if (state->active != 0u) {
+            if ((audio_log_flags() & 2u) != 0u)
+                audio_log_extended(2u, module, path, proc_fn, 467u, stale_reset, state->active);
+            if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+                (void)compressed_log_output(0x08400000u, stale_reset_short, stale_reset_short, state->active);
+            if (ring_tx_pending != 0u)
+                audio_ble_tx_complete_notify();
+            ring_link_cleanup_4dc942();
+        }
+    } else if (event == 0x28u) {
+        if (DmConnRole(connection) == 0u)
+            ring_link_cleanup_4dc942();
+#else
     } else if (event == 0x28u) {
         if (DmConnRole(connection) != 0u)
             return;
@@ -328,9 +376,10 @@ void audio_ble_master_message(uint8_t handler, void *raw)
         state->cccd_attempts = 0u;
 #endif
         (void)Thread_SendEvtToRingTask(8u);
+#endif
     } else if (event == 0xacu) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 313u, G2_FW_SINCE(2, 2, 7, 14, 0x103u, 0xe7u)), sending);
+            audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 10, 10, 351u, G2_FW_SINCE(2, 2, 9, 22, 313u, G2_FW_SINCE(2, 2, 7, 14, 0x103u, 0xe7u))), sending);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10000000u, sending_short,
@@ -339,7 +388,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
                           state->service_handles[0] : 0u;
         if (connection == 0u || connection != state->active || handle == 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 328u, G2_FW_SINCE(2, 2, 7, 14, 0x112u, 0xf6u)),
+                audio_log_extended(2u, module, path, proc_fn, G2_FW_SINCE(2, 2, 10, 10, 366u, G2_FW_SINCE(2, 2, 9, 22, 328u, G2_FW_SINCE(2, 2, 7, 14, 0x112u, 0xf6u))),
                                    dropped, connection, state->active, handle);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)
@@ -349,7 +398,7 @@ void audio_ble_master_message(uint8_t handler, void *raw)
             audio_ble_tx_complete_notify();
         } else {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 9, 22, 332u, G2_FW_SINCE(2, 2, 7, 14, 0x116u, 0xfau)),
+                audio_log_extended(4u, module, path, proc_fn, G2_FW_SINCE(2, 2, 10, 10, 370u, G2_FW_SINCE(2, 2, 9, 22, 332u, G2_FW_SINCE(2, 2, 7, 14, 0x116u, 0xfau))),
                                    handle_text, 0u, handle);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)
@@ -363,6 +412,9 @@ void audio_ble_master_message(uint8_t handler, void *raw)
             (void)audio_ble_attc_write_command_539dea(connection, handle,
                                                         length,
                                                         (const uint8_t *)(uintptr_t)data);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+            ring_tx_pending = 1u;
+#endif
         }
     }
 }
