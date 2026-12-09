@@ -360,7 +360,7 @@ void page_fade_in_anim_start_46410a(void *object)
     (void)audio_uart_lv_anim_start_450408(&a);
 }
 
-/* lv_anim exec_cb of the page fade-out (separate stock copy). */
+/* lv_anim exec_cb of the page fade-out (separate stock copy; 2.2.9.22 0x46998e, 2.2.10.10 0x469d2a). */
 void fade_out_anim_set_opa_464152(void *object, int32_t value)
 {
     audio_uart_display_audio_reset_441488(object, (uint8_t)value, 0u);

@@ -1068,7 +1068,26 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 04:54 CST: remaining added-unit triage
+- Ported / CLEAN units cited or reviewed: 0x475028 / 0x475054 (ble_adv_suppress_active /
+  ble_adv_enc_backoff_active), 0x4d01da / 0x4d01f2 (ble_diag_bond_nvm_write / ble_diag_slave_event),
+  0x4cf712 / 0x4cf09c (ble_diag_link_state_set / ble_diag_link_state), 0x4b3eec / 0x4b3efc
+  (APP_BleReconnRetryInc / Get), 0x4ae6f6 (ble_storm_active), 0x475988 (enc flag set, RAM 0x20077397),
+  0x4ca5be (ble_att_agg_enabled, RAM 0x20077365), 0x469d2a (fade_out_anim_set_opa).
+- Reviewed as data / row-boundary (not new code): 0x48504a (AppDbVerifyMramWrite epilogue),
+  0x4bdd12 (onboarding_process3_show CLEAN), 0x453790 (lv_anim_refr_now), 0x56db26 / 0x5d2b6a /
+  0x5d9c20 (literal/pointer tables), 0x50a244 (News_Widget_ext_init prologue; functions.tsv starts
+  at 0x50a25e), 0x464642 (Menu_common_data_handler log 1116), 0x444e44 (4 B row-boundary gap).
+- Left for menu focus: 0x464e48 (212 B) and 0x5cfe86 (54 B, Prep note list UI is not ready).
+- After: added covered 70 of 72 units, 2 uncovered (266 B).
+- Bar t50 (BARDONE 05:00, log v221010/bar-t50.log): 922 bin identical to t2 (and t49), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 2.2.10.10 functions.tsv News_Widget_ext_init starts at 0x50A25E; the real prologue is at 0x50A244 (26 B of
+  stmdb/sub/NULL-check), which showed up as added unit 0x50a244.
+- 2.2.10.10 functions.tsv AppDbVerifyMramWrite size 1618 leaves a 4 B epilogue (0x48504a) unaccounted for.
 - 2.2.10.10 functions.tsv sizes are short for _bleMasterScanReport 0x4AFBBC (1146; really about 1436,
   through 0x4b0156) and QuicklistWidget_MainPage_init 0x50E50C (1416; really through about 0x50ebac).
   The cut-off tails showed up as added units 0x4b0036 and 0x50ea94.

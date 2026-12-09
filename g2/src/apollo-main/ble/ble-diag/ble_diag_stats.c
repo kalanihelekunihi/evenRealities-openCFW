@@ -277,7 +277,7 @@ void ble_diag_emit_link(uint32_t id, uint8_t link, uint8_t kind, uint8_t flags,
 #endif
 }
 
-/* 0x4b9a40 */
+/* 0x4b9a40 (2.2.10.10 0x4cf09c, same code) */
 uint8_t ble_diag_link_state(uint8_t link)
 {
     return ble_diag_link[link & 3u].state;
@@ -637,7 +637,7 @@ void ble_diag_em9305_update(uint32_t status, uint8_t step, uint32_t detail, uint
     ring_persist_flush_request();
 }
 
-/* 0x4b9d54 */
+/* 0x4b9d54 (2.2.10.10 0x4cf712, same code) */
 void ble_diag_link_state_set(uint8_t link, uint8_t state)
 {
     uint32_t primask = g2_irq_save_47dce4();
@@ -1085,7 +1085,7 @@ void ble_diag_bond_nvm_fail(uint32_t err, uint32_t alt, uint8_t slot)
     ring_persist_flush_request();
 }
 
-/* 0x4ba606: bond NVM write (_updateOneRecordToNVM). */
+/* 0x4ba606: bond NVM write (_updateOneRecordToNVM). 2.2.10.10 0x4d01da (922 0x4ccb08), same code. */
 void ble_diag_bond_nvm_write(void)
 {
     uint32_t primask = g2_irq_save_47dce4();
@@ -1093,7 +1093,7 @@ void ble_diag_bond_nvm_write(void)
     irq_restore(primask);
 }
 
-/* 0x4ba61e (FUN_0046e748, _bleSlaveProcMsg) */
+/* 0x4ba61e (FUN_0046e748, _bleSlaveProcMsg); 2.2.10.10 0x4d01f2 (event 0x10705, args b,a,c,d). */
 void ble_diag_slave_event(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
 {
     ble_diag_emit_link(0x10705u, 1u, 1u, 0u, b, a, c, d);

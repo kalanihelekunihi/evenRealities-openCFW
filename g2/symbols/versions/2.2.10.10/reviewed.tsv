@@ -129,3 +129,12 @@ new_address	name	verdict	note
 0x0050EA94	moved_922_0x50c1e4	equivalent	QuicklistWidget_MainPage_init tail (functions.tsv size short), tailcmp same code as 922 0x50c1e4 up to the literal pool at 0x50ebac
 0x00594440	moved_922_0x59183c	equivalent	download_bootimg_stage1 tail (get "GET"/stage1 ok, lines 522/528 unchanged), tailcmp same code as 922 0x59183c up to the literal pool at 0x5944d4
 0x0043D2DE	moved_922_0x43d2de	equivalent	compress_log_flush_wait, unitcheck CLEAN vs 922 0x43d2de (same address, byte-identical)
+0x0048504A	tail_of_AppDbVerifyMramWrite	equivalent	epilogue (ldmia) + literal pool of AppDbVerifyMramWrite; functions.tsv size 1618 is 4 B short
+0x004BDD12	moved_922_0x4bbe2e	equivalent	onboarding_process3_show_4bbe2e, unitcheck CLEAN vs 922 0x4bbe2e (ui_onboarding_main_menu.c)
+0x00453790	lvgl_lv_anim_refr_now	equivalent	LVGL upstream lv_anim_refr_now (anim_timer(NULL) at 0x4538c0), linked from third-party lvgl; called by lv_refr_now 0x455df6
+0x0056DB26	literal_pool	data	literal pool words between functions, no code
+0x005D2B6A	const_data	data	constant data words, no code
+0x005D9C20	legal_regulatory_table	data	pointer/string table of legal_regulatory (region names), no code
+0x0050A244	News_Widget_ext_init_prologue	equivalent	first 26 B (stmdb/sub/NULL check) of News_Widget_ext_init; functions.tsv row starts at 0x50a25e instead of 0x50a244
+0x00464642	Menu_common_data_handler_log1116	equivalent	log call (line 1116, "text = %s,app_id = %d,app_type = %d") of Menu_common_data_handler; row FUN_0046422c starts mid-function at 0x46464e; line 1116 ported in menu_page.c
+0x00444E44	row_boundary_gap	equivalent	4 B (lsls/bmi of a log-flag test) between row 0x444e40 and its 2.2.10.10 start 0x444e48; part of the same function

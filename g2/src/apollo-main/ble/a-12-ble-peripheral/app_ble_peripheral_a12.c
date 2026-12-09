@@ -237,12 +237,12 @@ void APP_BleEncStormBackoffExpiry(uint32_t param) {
     }
 }
 
-/* 0x475028: 1 when suppress reason is valid and active (caller 0x4cb3ea). */
+/* 2.2.10.10 0x475028: 1 when suppress reason is valid and active (caller 0x4cb3ea). */
 uint8_t ble_adv_suppress_active_475028(uint8_t reason) {
     return (reason<BLE_ADV_SUPPRESS_COUNT && g2_ble_adv_suppress[reason].active!=0u) ? 1u : 0u;
 }
 
-/* 0x475054: 1 while the enc-storm backoff is armed or its suppress slot is held (caller 0x4c6c4e). */
+/* 2.2.10.10 0x475054: 1 while the enc-storm backoff is armed or its suppress slot is held (caller 0x4c6c4e). */
 uint8_t ble_adv_enc_backoff_active_475054(void) {
     return (audio_ble_enc_state_2007731b!=0u || g2_ble_adv_suppress[6].active!=0u) ? 1u : 0u;
 }

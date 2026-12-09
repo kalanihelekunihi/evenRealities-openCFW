@@ -200,7 +200,7 @@ uint8_t ble_storm_note_suppressed_4ad1c0(void) {
     return active;
 }
 
-/* 2.2.9.22 0x4AD1EE: public wrapper (box detect, server discovery, master message paths). */
+/* 2.2.9.22 0x4AD1EE: public wrapper (box detect, server discovery, master message paths). 2.2.10.10 0x4ae6f6, same code. */
 uint8_t ble_storm_active_4ad1ee(void) {
     return ble_storm_note_suppressed_4ad1c0();
 }
@@ -481,8 +481,8 @@ void APP_BleScanRetryInc(void) {
         MASTER_LOG(3u, fn_scan_retry_inc, G2_FW_SINCE(2, 2, 10, 10, 3398u, 3006u), 0x0c400000u, "[SCAN] retry=%d", g2_ble_scan_retry);
 }
 uint16_t APP_BleScanRetryGet(void) { return g2_ble_scan_retry; }            /* 0x4B2318 (2.2.10.10 0x4b3e70) */
-void APP_BleReconnRetryInc(void) { audio_ble_master_connect_wait++; }       /* 0x4B238C */
-uint16_t APP_BleReconnRetryGet(void) { return audio_ble_master_connect_wait; } /* 0x4B23A0 */
+void APP_BleReconnRetryInc(void) { audio_ble_master_connect_wait++; }       /* 0x4B238C (2.2.10.10 0x4b3eec) */
+uint16_t APP_BleReconnRetryGet(void) { return audio_ble_master_connect_wait; } /* 0x4B23A0 (2.2.10.10 0x4b3efc) */
 /* 0x4B23B8 (2.2.10.10 0x4b3f14) */
 void APP_BleSceneRetryReset(void) {
     if(g2_ble_scene_retry!=0u && ble_storm_note_suppressed_4ad1c0()==0u)

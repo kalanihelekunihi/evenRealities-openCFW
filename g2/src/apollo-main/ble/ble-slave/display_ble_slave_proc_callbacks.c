@@ -61,7 +61,7 @@ void audio_ble_slave_open_followup(uint32_t generation) {
     audio_event_loop_push_delayed(WAIT_SEC_CB,generation,1000u);
 }
 /* 0x474702 */
-void app_ble_enc_flag_set_474702(uint8_t value) { audio_ble_enc_flag_2007731d=value; }
+void app_ble_enc_flag_set_474702(uint8_t value) { audio_ble_enc_flag_2007731d=value; } /* 2.2.10.10 0x475988 (RAM 0x20077397) */
 /* 0x474720 */
 void APP_BleEncOnSmpStart(void) {
     if(productModeGet()!=0u || audio_ble_enc_grace_20077318!=0u) return;

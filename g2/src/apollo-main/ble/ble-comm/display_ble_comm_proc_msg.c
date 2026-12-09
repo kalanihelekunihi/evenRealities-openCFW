@@ -665,7 +665,7 @@ void ble_att_agg_close(uint8_t kind,uint8_t conn,uint8_t evt,uint16_t hdl) {
 }
 
 /* 0x4c846e */
-uint8_t ble_att_agg_enabled(void) {return ble_att_agg_flag?1u:0u;}
+uint8_t ble_att_agg_enabled(void) {return ble_att_agg_flag?1u:0u;} /* 922 0x4c846e; 2.2.10.10 0x4ca5be (RAM 0x20077365) */
 
 /* 0x4c8482: DM_CONN_CLOSE_IND closes every bucket of the connection. */
 void ble_att_agg_close_conn(uint8_t conn) {
