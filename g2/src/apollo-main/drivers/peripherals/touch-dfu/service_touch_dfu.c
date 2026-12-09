@@ -778,8 +778,15 @@ const char *semantic_TouchLogCurrentVersion(void)
 extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, const void *payload); /* 2.2.7.14 0x475012 */
 static void touch_dfu_fail_trace(uint32_t stage, int32_t ret)
 {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 TouchUpdateFirmwareCheck 0x57c0e0: the record is eight words, the last three zero (ROM
+     * templates 0x79138c..0x79144c). */
+    uint32_t p[8] = { 2u, 0u, (uint32_t)ret, 0u, stage, 0u, 0u, 0u };
+    audio_uart_ring_wear_persist_48eb32(0x30105u, 8u, p);
+#else
     uint32_t p[5] = { 2u, 0u, (uint32_t)ret, 0u, stage };
     audio_uart_ring_wear_persist_48eb32(0x30105u, 5u, p);
+#endif
 }
 #else
 #define touch_dfu_fail_trace(stage, ret) ((void)0)

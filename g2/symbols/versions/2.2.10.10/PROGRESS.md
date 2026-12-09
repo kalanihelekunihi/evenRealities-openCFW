@@ -471,9 +471,28 @@
   before audio_ble_hci_driver_radio_shutdown in all four functions.
 - Effect: a manual APP_BleHwErrorReset queued before one of these restarts is now dropped (gen bumped), as in stock.
 
+## 2026-12-08 21:40 CST: feature 9 (TouchUpdateFirmwareCheck: 8-word failure records), remap
+- functions.tsv pairs TouchUpdateFirmwareCheck 0x5794dc (1988 B) with 0x57c410 (1172 B), but 0x57c410 is the
+  switch-to-DFU failure block inside the function. The function starts at 0x57c0e0 with the same 1988 B (added.tsv
+  listed 0x57c0e0 as an 816 B "new body"; it is the head). remap.tsv row added.
+- samebody 0x5794dc vs 0x57c0e0: logic, callees and all 19 log lines (903..1009) are unchanged. The only change: the
+  seven stage-failure records (key 0x30105, stages 1..7) grow from 5 to 8 words, {2, 0, ret, 0, stage, 0, 0, 0}
+  (ROM templates 0x79138c..0x79144c, 32 B each; 922 0x7acdc4.., 20 B). The frame grows to match.
+- Ported in service_touch_dfu.c touch_dfu_fail_trace (gated); our ELF passes length 8.
+- WRITES TOUCH CONTROLLER FLASH. Trigger (unchanged from 922; stock callers 0x52b592, 0x59ceca, 0x59ced2):
+  INP_HardwareInit at every boot calls TouchUpdateFirmwareCheck(0), and the CLI touch upgrade command calls it with
+  force 1 ("force" argument) or 0. It reflashes the touch controller from the firmware package when force is set, when
+  the running touch version cannot be read (force is then set), or when isTouchNeedUpgrade(running, package) is true.
+  It returns early without writing when the package version cannot be read or the versions say no upgrade.
+  The failure records only change what is logged after a failed stage; the flashing sequence itself is unchanged.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
   0x475744. It is the block getter, not a DM state accessor.
 - 0x005623A0 -> 0x00565342 "navigation_ui_reflash_page_handler" (changed, 0.852): the 2.2.10.10 function starts at
   0x564ccc; 0x565342 is an inner label. Re-paired in remap.tsv.
+
+## Untestable on the simulator (needs hardware)
+- TouchUpdateFirmwareCheck (feature 9): writes the touch controller flash; the sim has no touch controller, so the
+  8-word failure records are checked by disassembly only.
