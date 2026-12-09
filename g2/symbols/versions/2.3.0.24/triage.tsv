@@ -4,25 +4,19 @@ real	412	0x004CA5D0	0x004CB57C	5444	3184	changed	FUN_004c8482	-0x4c9e48 -0x4c9cf
 real	394	0x004C9C60	0x004CADC0	2398	1444	changed	FUN_004c7b30	-fw_evt_loop_remove_delayed -WsfMsgAlloc -WsfMsgSend -fw_evt_loop_push_delayedx2 -0x4c9cc4x2 -0x4c9e5a -WsfTimerStartMs -0x4c9daex2 -0x4c9ea4x5 -0x4c9cf0x2 -0x4
 real	372	0x0060168C	0x00605BE6	2028	1956	changed	terminal_input_event_handler	-td_state_ptr_alias1 -terminal_request_displayx7 +0x601f2cx3 +osKernelGetTickCount -terminal_ui_agent_scroll_pack +0x60377e +terminal_ui_confirm_click_pack -osK
 real	320	0x005D5700	0x005D82F0	1848	1936	changed	layout4_create	+__aeabi_memset +layout4_format_offset +lv_label_set_text +lv_color_hex +lv_obj_set_style_text_color +lv_obj_set_style_text_opa +layout4_placex3 +layout4_refres
-real	308	0x00564CCC	0x00569342	11816	7318	changed	navigation_ui_reflash_page_handler	-navigation_ui_create_break_exit_page -system_close_page_factory_0046ae9c -0x567aae -navigation_send_type_1_shared -navigation_ui_create_location_list_pagex2 -u
 real	282	0x00475138	0x00474F60	1808	676	changed	FUN_00473f82	-WsfMsgAllocx4 -WsfMsgSendx4 -fw_evt_loop_push_delayedx2 -FUN_00474f2c -FUN_00472088 -0x47d6b4 -APP_EvenOtaProcMsg -APP_BleEusProcMsg -APP_BleEssProcMsg -APP_Bl
 real	275	0x0060728E	0x0060A79C	446	866	changed	terminal_session_list_rebuild	+0x60a140 +0x60a0b2x2 +lv_obj_set_scrollbar_mode +lv_i18n_get_singular_idx2 +lv_i18n_get_singular_by_idx +snprintfx2 +lv_obj_create +lv_obj_set_size +lv_obj_rem
-real	234	0x00467C54	0x004636D0	1712	1104	changed	FUN_004678d4	-strlenx3 -lv_text_get_widthx3 -menu_page_mutex_init -menu_lock_data -lv_i18n_get_singular_id -lv_i18n_get_singular_by_idx -menu_unlock_data -lv_obj_set_widthx2
-real	214	0x00466C6C	0x00462660	1388	854	changed	FUN_004668ec	-lv_obj_createx2 -lv_obj_set_sizex2 -lv_obj_set_xx2 -lv_obj_set_yx2 -lv_obj_set_style_bg_opax2 -lv_obj_set_style_border_widthx2 -lv_obj_set_style_outline_widthx
-real	211	0x00463484	0x0045F1E0	2432	976	changed	FUN_00463484	-0x463278 -menu_page_mutex_initx2 -menu_lock_datax3 -__aeabi_memset -strncpy -menu_event_fifo_is_empty -menu_inject_eventx3 -audio_uart_device_role_get -Request
 real	174	0x00605C72	0x00609CFA	700	712	changed	terminal_query_construct	-td_session_struct_ptr
 real	172	0x0058B36C	0x0058E88C	588	564	changed	get_battery_info	
 real	168	0x0059B8D2	0x0059EE5E	982	686	changed	prvCommand_AT_LOGTYPE	+freertos_cli_register_commandx15 -strcmpx12 -FUN_0043d754x11
 real	150	0x004729A4	0x00472590	9256	7100	changed	FUN_00472088	-0x4751d8 -fw_evt_loop_remove_delayedx4 -AppAdvStop -fw_evt_loop_push_delayedx2 -0x4d0064 -AppConnClosex2 -0x475374 -0x47219e -WsfTimerStartMs -0x4d232a -__aeab
 real	148	0x0058C780	0x0058FC88	2300	1154	changed	transfer_mic_recording_data	-__aeabi_memcpyx2 -__aeabi_memset -0x458746
 real	133	0x004B80F0	0x004B8EDC	388	620	changed	DRV_IMUCheckCompassEvent	+__aeabi_memset +0x522ffc +0x523a6e +hub_role_get +iar_abs
-real	128	0x004B029C	0x004B0D10	1320	552	changed	FUN_004b029c	-0x4b4184 -0x4af524 -0x4b4398 -0x4b4288 -_masterConnectEventRetry -0x4b478c -0x4751d8 -0x4aeb20 -fw_evt_loop_remove_delayedx6 -FUN_004ae6f6 -FUN_004ae1ea -0x4c9
 real	128	0x00609448	0x0060DD3E	2832	916	changed	FUN_00606758	-0x60ab28 -audio_uart_device_role_getx3 -osKernelGetTickCountx2 -0x6094f2 -FUN_005e6736x2 -0x6096eax2 -0x6095acx2 -__aeabi_memsetx2 -FUN_0047c18c -0x60a4c8 -0x6
 real	127	0x006043C4	0x006086CC	504	428	changed	terminal_machine_handler	
 real	126	0x004AC724	0x004ACD9C	1796	2036	changed	Dashboard_common_data_handler	+audio_uart_device_role_get +0x4aae30
 real	117	0x00569D34	0x0056D224	528	528	changed	navigation_create_rotated_img	
 real	106	0x0046422C	0x0045FBC2	1046	314	changed	Menu_common_data_handler	-__aeabi_memsetx2 -pb_istream_from_buffer -menu_response_info_cmd -menu_lock_data -lv_i18n_get_singular_idx3 -lv_i18n_get_singular_by_idxx3
-real	105	0x00468414	0x00463E58	1304	752	changed	FUN_00468414	-FUN_00468de8 -menu_lock_data -0x4637fc -menu_unlock_data -0x468334 -RequestDisplayStop
 real	101	0x004B0170	0x004B0B1C	300	500	changed	_masterConnectCancel	+0x4af294 +fw_evt_loop_remove_delayedx6 +FUN_004ae6f6 +0x4ae95e +0x4cabb0 +0x47b33e +ring_wear_state_reset +0x4cc9a4 +_SetRingLinkState +AppMasterSecGetAddr +AP
 real	96	0x004AB77C	0x004ABDF4	3322	4008	changed-const	dashboard_async_update_data	+__aeabi_memcpyx6 +osMutexAcquire +osMutexRelease +audio_device_role_get_45a570 +0x44518e +quicklist_refresh_enabled
 real	95	0x00604A72	0x00608B6C	142	134	changed	terminal_recompute_offsets	-td_ring_ptr
@@ -35,7 +29,6 @@ real	84	0x004BFCD0	0x004C0D0C	700	700	changed	BoxDetect_common_data_handler
 real	84	0x00600D08	0x0060524C	362	364	changed	terminal_ui_action_query_reply	-td_session_struct_ptr +terminal_ui_query_click_output_active -terminal_ui_query_click_output_mode -lv_obj_remove_flag +0x6032f0 +lv_i18n_get_singular_id +lv_i1
 real	83	0x004B4ED8	0x004B59D8	1014	388	changed	FUN_004b3020	-vPortEnterCritical -vPortExitCritical -central_schedule_master_connect_004a2618 -central_is_ring_owner_side_004a2914 -UX_GetPeerRingStatusx2 -_ringLinkStateNam
 real	82	0x0043D754	0x0043D760	280	268	changed	FUN_0043d754	
-real	81	0x004DE048	0x004DF89C	1384	860	changed	INPM_EventRecvHandler	-audio_uart_device_role_get -__aeabi_memset -inpm_event_id_namex4 -inpm_dev_type_namex3 -INPM_BothLongPressEventProcess
 real	80	0x004A5582	0x004A453C	2702	3556	changed	evenhub_ui_reflash_event_handler	+__aeabi_memset +pb_istream_from_buffer +common_list_inject_event
 real	80	0x005FEDD6	0x00603308	246	432	changed	terminal_ui_consume_content_update_trigger	+lv_obj_remove_flag +terminal_set_label_style +lv_i18n_get_singular_id +lv_i18n_get_singular_by_idx +lv_label_set_text +terminal_elapsed_refresh
 real	79	0x0046D3C4	0x0046D0A4	286	564	changed-const	setting_handle_app_control_device	+settings_get_configx2 +HUB_IMUFuncOpenHandler +RequestDisplayReflash +audio_uart_device_role_get +RequestDisplayStop
@@ -63,10 +56,10 @@ real	63	0x00590AB0	0x00593FB8	756	404	changed	pt_ota_transmit_file	-pt_handler_r
 real	63	0x00604C00	0x00608CEC	102	96	changed	terminal_position_index	-td_ring_ptr
 real	63	0x006075A0	0x0060AC80	272	424	changed	terminal_ui_action_session_list_show	+0x60284e +0x602994 +0x60a0dc +0x601bd8 -terminal_ui_stop_service_e -terminal_ui_stop_service_d +0x60c34e +0x60c0da
 real	62	0x006031F0	0x00607476	504	320	changed	terminal_action_asr_result	+0x602ab6 -td_ring_write -td_state_ptr
+real	61	0x00466C6C	0x00462488	1388	1326	remap	FUN_004668ec	-FUN_00463152
 real	59	0x0052AC90	0x0052E570	164	164	changed	disable_lsdw2_voltage	
 real	58	0x004A3830	0x004A2ADC	2536	2636	changed	evenhub_ui_page_create	
 real	57	0x006074EA	0x0060AB98	132	168	changed	terminal_session_row_kind	+0x60284e +0x60a18c -terminal_host_streaming_ready -td_has_active_session
-real	56	0x00468DE8	0x00464700	546	294	changed	FUN_00468de8	-lv_tick_get -0x46892c -0x466e44 -FUN_00463484
 real	56	0x00485498	0x00485900	344	344	changed	AppDbResetAllTimestamps	
 real	56	0x004AE3D8	0x004AEB4C	452	306	changed	FUN_004ae3d8	-WsfMsgAlloc -WsfMsgSend -fw_evt_loop_push_delayed -WsfTimerStartMs -0x4ae540 -WsfTimerStop
 real	56	0x004B1168	0x004B18DC	7292	7932	changed	FUN_004af5f4	+osKernelGetTickCountx2 +fw_evt_loop_push_delayed
@@ -88,10 +81,11 @@ real	44	0x00567E5C	0x0056B34C	676	676	changed	navigation_rubber_band_anim_comple
 real	44	0x00600018	0x006046D4	296	380	changed	terminal_ui_action_input_cancel	+0x60bba0 -lv_obj_remove_flag +lv_i18n_get_singular_by_idx +lv_label_set_text
 real	43	0x004D6CD2	0x004D8334	434	508	changed	_ancsAnccAttrCback	
 real	43	0x0060700C	0x0060A40E	78	52	changed	terminal_session_row_text	-snprintf
-real	42	0x00458702	0x00458628	482	280	changed	FUN_00458382	-osMutexAcquirex3 -semihost_report_exceptionx3
+real	43	0x00467C54	0x00463470	1712	1712	remap	FUN_004678d4	
 real	42	0x006076B0	0x0060AE28	378	388	changed	terminal_ui_action_session_list_update	
 real	41	0x005FF5F8	0x00603C5A	50	98	changed	terminal_ui_reset_hide_overlay_with_state	+lv_i18n_get_singular_id +lv_i18n_get_singular_by_idx
 real	41	0x005FFF2E	0x00604614	220	192	changed	terminal_ui_action_input_confirm	+0x602a4c -td_record_status_write -terminal_ui_stop_service_b -terminal_processing_prepare
+real	41	0x00463484	0x0045ECF8	2432	2232	remap	FUN_00463484	-menu_event_fifo_is_empty -menu_inject_eventx3 -audio_uart_device_role_get -RequestDisplayStop -menu_inject_event_absolute
 real	40	0x00464F1C	0x00460698	4768	5052	changed	menu_inject_event	+SendInputEventToPeers +display_page_slot_c_get
 real	40	0x0055023C	0x005535DC	358	436	changed	attsHandleValueIndNtf	+attsExecCallbackx3
 real	40	0x00606E44	0x0060A238	78	92	changed	current_session_index_signed	+0x60a18c -td_has_active_session
@@ -116,7 +110,6 @@ real	35	0x00605F5E	0x00609FF2	100	142	changed	terminal_ui_stop_service_c	-lv_obj
 real	34	0x00444066	0x00444004	206	120	changed	register_all_foreground_ui_pages	
 real	34	0x005FFE16	0x006044E0	280	308	changed	terminal_ui_action_asr_final	-lv_obj_remove_flag -terminal_processing_prepare +terminal_image_set +lv_i18n_get_singular_id +lv_i18n_get_singular_by_idx +lv_label_set_text
 real	33	0x0050C470	0x0050E984	400	272	changed	QuicklistInputEventHandler	-RequestDisplayReflashx2
-real	33	0x00590EA0	0x0059454A	956	538	changed	pt_box_ota_firmware_check	
 real	33	0x005FF7AA	0x00604138	46	76	changed	terminal_ui_fade_out_finish	+lv_obj_delete +terminal_fsm_prepare +common_fade_in_animation +current_session_index_u16 -common_fade_out_animation -terminal_ui_finish
 real	33	0x006005D0	0x00604AEC	294	256	changed	terminal_ui_action_agent_done	+terminal_timer_voice_timeout_stop -lv_obj_remove_flag +lv_i18n_get_singular_by_idx +lv_label_set_text
 real	32	0x0044495E	0x0044495E	1250	1250	changed	inputEventDataHandler	-0x445326 -display_input_gated
@@ -127,7 +120,6 @@ real	30	0x0046FE8A	0x0046FABC	158	252	changed	SVC_Settings_RequestLeftVersion	+a
 real	30	0x004D5DC6	0x004D6D92	142	214	changed	APP_BleEssSendDataMsg	
 real	30	0x0058BF08	0x0058F410	480	480	changed	set_mic_nocompress	
 real	30	0x005908F0	0x00593DF8	448	448	changed	pt_ota_transmit_information	
-real	29	0x004B38FC	0x004B4348	176	108	changed	APP_MasterUnpairConnIdEvent	
 real	29	0x004EE26E	0x004EF8A6	248	178	changed	evenhub_SendSystemExitEvent_cmd	-evenhub_lock_data -__aeabi_memsetx2
 real	29	0x00604608	0x006088C4	56	44	changed	terminal_select_output_mode_core	-lv_label_set_text
 real	28	0x004B58E4	0x004B6300	332	332	changed	APP_MasterCancelRingConnectRetry	
@@ -140,6 +132,7 @@ real	27	0x005920F0	0x005955F8	176	176	changed	get_panel_current
 real	27	0x005D6214	0x005D8F6A	370	406	changed	am_devices_mspi_hongshi_read_bank	+__aeabi_memcpy4
 real	27	0x005D6C48	0x005D9BA8	624	474	changed	am_device_mspi_hongshi_read_sn	-driver_a6ng_write_register -am_util_delay_ms -am_devices_mspi_hongshi_read_bankx2
 real	27	0x00607AF0	0x0060B270	260	188	changed	terminal_ui_action_session_switch_result	-td_counter_b_get -td_active_session -terminal_session_index_is_valid
+real	27	0x004B38FC	0x004B4304	176	176	remap	APP_MasterUnpairConnIdEvent	
 real	26	0x004B8E48	0x004B9D28	164	164	changed	DRV_IMUWriteCSVHeader	
 real	26	0x00567AF4	0x0056AFD8	408	416	changed	navigation_ui_exit_page_handler	
 real	26	0x00591ABC	0x00594FC4	236	134	changed	pt_box_stree_test	-pt_handler_resultx2
@@ -158,9 +151,9 @@ real	24	0x004ED270	0x004EE840	622	672	changed-const	system_close_handle_click
 real	24	0x0058D5D4	0x00590ADC	360	360	changed	power_on_lux	
 real	24	0x0058FBB0	0x00593156	1880	1722	changed	get_device_id	
 real	24	0x005D73A8	0x005DA380	904	832	changed	am_devices_hongshi_status_check_and_recovery	+__aeabi_memcpy4x3
+real	24	0x004DE048	0x004DF68E	1384	1386	remap	INPM_EventRecvHandler	
 real	23	0x005FE6F6	0x006028BE	48	42	changed	terminal_action_lock	-osMutexAcquire
 real	23	0x006025F0	0x00606D8C	30	66	changed	semantic_terminal_state_allows_runtime_event	
-real	22	0x0046894E	0x004642BC	702	364	changed	FUN_0046894e	-FUN_00463152
 real	22	0x00470854	0x00470460	296	288	changed	SVC_Settings_BrightnessLevelToLumAndCurrent	
 real	22	0x00483A58	0x00483EC0	680	680	changed	AppDbResolveAndConnectByAddr	
 real	22	0x004A2D2C	0x004A1FD4	444	444	changed	evenhub_print_container_info_callback	
@@ -173,15 +166,17 @@ real	21	0x00463F7C	0x0045F7F0	212	148	changed	menu_response_info_cmd	-Thread_Msg
 real	21	0x0058B160	0x0058E664	524	532	changed	get_battery_status	
 real	21	0x00604BA8	0x00608C9C	88	80	changed	terminal_view_select	-td_ring_ptr
 real	20	0x00464914	0x0046006E	174	190	changed	calculate_scroll_position_for_item	
-real	20	0x004AE7A6	0x004AEF7C	364	226	changed	FUN_004ae7a6	-__aeabi_memcpy4 -__aeabi_memset
 real	20	0x004B2E64	0x004B3850	160	164	changed	APP_MasterClearRingConnectFailureNotifyAfterRetry	
 real	20	0x00594548	0x00597AD4	1320	1320	changed	download_bootimg_stage2	
+real	20	0x00468414	0x00463C30	1304	1304	remap	FUN_00468414	
 real	19	0x00458D82	0x00458BE6	336	416	changed	fw_evt_loop_push_delayed	
 real	19	0x005230CC	0x005269AC	180	180	changed	onboarding_news_page_fifo_pop	
 real	19	0x00608F30	0x0060D4D4	794	808	changed	tracepoint_handle_slave_file_list	
 real	18	0x00522C52	0x00526532	298	298	changed	onboarding_news_ext_event_handler	
 real	18	0x0058D89C	0x00590DA4	508	508	changed	get_wear_status	
 real	18	0x0058E00C	0x00591514	984	984	changed	get_flash_burn_info	
+real	18	0x00564CCC	0x00568068	11816	12144	remap	navigation_ui_reflash_page_handler	+lv_obj_clean -lv_i18n_get_singular_id +lv_i18n_get_singular_id
+real	18	0x00590EA0	0x005943A8	956	956	remap	pt_box_ota_firmware_check	
 real	17	0x004AF778	0x004AFEEC	688	330	changed	_bleMasterScanStop	-0x4751d8 -central_schedule_master_connect_004a2618 -0x4b3e10 -0x4b3e70
 real	17	0x004B82EC	0x004B91C0	124	140	changed	semantic_forward_periodic_sample	
 real	17	0x004B954A	0x004BA434	138	102	changed	FUN_004b7666	
@@ -189,6 +184,7 @@ real	17	0x004D3DC8	0x004D4CEC	138	172	changed-const	PB_TxEncodeNotifyRingConnect
 real	17	0x0058AFB8	0x0058E4BC	386	424	changed	product_mode_config	
 real	17	0x00595448	0x00598944	1044	1200	changed	SVC_CodecCheckAndUpgrade	
 real	17	0x0060782A	0x0060AFAC	102	136	changed-const	terminal_ui_action_session_list_scroll	
+real	17	0x004AE7A6	0x004AEF1A	364	324	remap	FUN_004ae7a6	-__aeabi_memcpy4 -__aeabi_memset
 real	16	0x004A50D0	0x004A43E0	276	276	changed	evenhub_ui_create_timeout_exit_page	
 real	16	0x004AE936	0x004AF0AA	158	118	changed	FUN_004ae936	-vPortEnterCritical -0x4ae8ea -vPortExitCritical -FUN_004ae936
 real	16	0x004C3374	0x004C43C4	842	1072	changed	SVC_WritePSNToOTP	+strncmp
@@ -247,7 +243,6 @@ real	12	0x0060522C	0x006092CC	1044	1036	changed	terminal_fsm_prepare	-lv_obj_ali
 real	12	0x00606DE0	0x0060A1FC	28	20	changed	terminal_session_count_clamped	
 real	11	0x0047952E	0x0047911A	286	316	changed	RING_CmdTouchUpdata	+INPM_EventSend
 real	11	0x004FBB68	0x004FD2D4	162	188	changed-const	even_ai_manage_char_window	
-real	11	0x0058B5B8	0x0058EB7C	552	364	changed	set_canvas_pos_info	
 real	11	0x00592378	0x005959CC	252	244	changed	restore_factory_settings	
 real	11	0x00600C44	0x00605188	168	196	changed	terminal_ui_action_query_notification_switch_result	
 real	11	0x00607592	0x0060AC56	14	42	changed	terminal_session_list_event	
@@ -281,6 +276,7 @@ real	9	0x0059EA24	0x005A2080	410	620	changed-const	system_monitor_common_data_ha
 real	9	0x005E8CF8	0x005EBF3E	136	86	changed	APP_PbTerminalTxEncodeSessionSwitchRequest	
 real	9	0x005FE726	0x00602940	20	14	changed	terminal_action_unlock	
 real	9	0x006048BC	0x006089AC	64	74	changed	terminal_row_image	
+real	9	0x004B029C	0x004B0A10	1320	1320	remap	FUN_004b029c	
 real	8	0x0046C020	0x0046BD10	30	16	changed	setting_display_start	-settings_get_terminal_mode
 real	8	0x0046C998	0x0046C678	212	256	changed-const	setting_handle_unit_setting	
 real	8	0x00487848	0x00487CB0	276	276	changed	RPC_OnboardingProcessSyncToPeer	
@@ -330,6 +326,7 @@ real	6	0x00593F18	0x005974A4	308	308	changed	parse_bootimg_header
 real	6	0x00598AA0	0x0059C068	240	240	changed	SVC_SetMicGain	
 real	6	0x005FF3C2	0x00603B0A	144	142	changed	terminal_candidate_session_for_runtime	-td_counter_b_get
 real	6	0x0060138A	0x006058E8	48	68	changed	terminal_ui_action_status_scroll	
+real	6	0x0058B5B8	0x0058EAC0	552	552	remap	set_canvas_pos_info	
 real	5	0x004441B6	0x004440FE	114	70	changed	init_ui_modules	-__aeabi_memcpy
 real	5	0x0046FD50	0x0046F9F0	88	82	changed	settings_send_config_to_peer	
 real	5	0x00479836	0x00479440	830	828	changed	RING_CmdPackageParse	
@@ -365,6 +362,7 @@ real	4	0x005D9D2A	0x005DCEAA	122	122	changed	product_log_init
 real	4	0x00601020	0x00605578	146	156	changed	terminal_ui_action_interrupt_confirm_scroll	
 real	4	0x00603E48	0x00607C3C	80	84	changed	terminal_action_heart_beat	
 real	4	0x00604F26	0x00608FE6	80	84	changed	terminal_list_rollover	
+real	4	0x00458702	0x0045855E	482	482	remap	FUN_00458382	
 real	3	0x00466230	0x00461A54	860	856	changed	menu_inject_event_absolute	
 real	3	0x0046D5F8	0x0046D2D8	154	160	changed	Setting_ui_event_handler	
 real	3	0x0046FDA8	0x0046FA42	128	122	changed	SVC_Settings_SyncVersionOnlySend	
@@ -402,7 +400,6 @@ real	1	0x004B70D8	0x004B7B44	12	16	changed	semantic_sensor_reset_line	+0x4b6a68
 real	1	0x004D5A0C	0x004D6938	92	174	changed	APP_BleEusWriteCb	
 real	1	0x004D5D84	0x004D6D08	34	94	changed	essWriteCallback	
 real	1	0x004E2810	0x004E3E56	696	700	changed	uled_clean_fb_data	
-real	1	0x0052B7EE	0x0052F10C	288	198	changed	INP_ThreadHandler	
 real	1	0x0052BE18	0x0052F412	412	350	changed	INP_ThreadExit	
 real	1	0x0058DA98	0x00590FA0	192	172	changed	set_board_sn_info	
 real	1	0x006048FC	0x006089F6	278	278	changed	terminal_row_bind	
@@ -628,6 +625,9 @@ const	0	0x00606FB2	0x0060A3B4	90	90	changed	terminal_session_select
 const	0	0x0060756E	0x0060AC40	22	22	changed	terminal_session_root_hide	
 const	0	0x00608590	0x0060CB34	656	656	changed-const	tracepoint_handle_request_file_name	
 const	0	0x00608820	0x0060CDC4	448	456	changed-const	tracepoint_handle_delete_file	
+const	0	0x00468DE8	0x00464604	546	546	remap	FUN_00468de8	
+const	0	0x0046894E	0x0046416A	702	702	remap	FUN_0046894e	
+const	0	0x0052B7EE	0x0052F0B2	288	288	remap	INP_ThreadHandler	
 log	0	0x004450F0	0x00444E48	572	832	changed	FUN_00444e40	
 log	0	0x0045C044	0x0045BF00	4452	4452	changed-const	loggerSetting_common_data_handler	
 log	0	0x0046C37C	0x0046C05E	562	560	changed-const	setting_handle_brightness_setting	

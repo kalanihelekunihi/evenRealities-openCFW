@@ -73,3 +73,23 @@
 - Bar u3 (no source change, BARDONE 08:40, log build/ws-app-20261122/v230024/bar-u3.log): 922 bin identical to
   t59 ref, ident SAMEDIFF, 8.4/7.14/6.10 identical, old sims ok, 1010 bin identical to the tag build, 2.3.0.24
   2723/2723 linked 3831548 bytes (bin identical to u2), all three paired sims match RC=0, DFU_SAME, faults 0.
+
+## 2026-12-09 08:53 CST: remap.tsv, re-triage
+
+- remap.tsv (15 rows, from v230024/findbody230.py + remapcand230.py): for the 92 "real" triage rows with a size
+  ratio outside 0.7..1.4, the 1010 prologue (first 10 normalised insns) matched a unique 2.3.0.24 push site in 19
+  cases; 15 of those start before the functions.tsv pair (functions.tsv paired a tail) and give a size ratio
+  0.85..1.15, so the row is re-paired to [match, paired row end). Full normalised bodies mostly equal (e.g.
+  navigation_ui_reflash_page_handler 0x564ccc -> 0x568068: 3718 of 4210 insns; INP_ThreadHandler 100/102).
+  Held back: FUN_004c8482, FUN_004b3020, scroll_anim_complete_cb (size 0.57..0.62, end needs work) and
+  APP_PbTerminalTxEncodeStatusReply (match after the pair). The 15 re-pair heads are still listed in added.tsv
+  as new-body (added.tsv is the diff output; remap is applied in triage/tracker).
+- triage.tsv re-run with remap: real 405, log 28, const 224, reloc 33 (690 rows). Biggest real groups by
+  residual: terminal_* 91 rows / 3607, evenhub_* 17 / 411, dashboard/layout4, DRV_IMU, get_battery_info, menu,
+  navigation. _Scanf, FUN_004c8482, FUN_004c7b30 at the top are still mispairs.
+- terminal_session_index_is_valid: same body, but the count it checks now comes from the new 188-byte 0x60a140
+  (calls 0x60284e and 0x60a0dc, reads a global) instead of terminal_session_count_clamped; part of the terminal
+  session-store rewrite, to be ported with it.
+- Bar u4 (no source change, BARDONE 08:51, log build/ws-app-20261122/v230024/bar-u4.log): 922 = t59 ref, ident
+  SAMEDIFF, 8.4/7.14/6.10 identical, 1010 = tag build, 2.3.0.24 bin identical to u3, all paired sims match RC=0,
+  DFU_SAME, faults 0.
