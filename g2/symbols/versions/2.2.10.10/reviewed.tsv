@@ -105,3 +105,12 @@ new_address	name	verdict	note
 0x004D1A48	moved_922_0x4ce2b0	equivalent	added unit 0x4d1a48 piece, moved from 922 0x4ce2b0 (92 B -> 92 B): unitcheck clean (only log lines, literal pool, ldr width)
 0x004D052E	moved_922_0x4cce5e	equivalent	added unit 0x4d052e piece, moved from 922 0x4cce5e (62 B -> 58 B): unitcheck clean (only log lines, literal pool, ldr width)
 0x004AF614	moved_922_0x4ae0f0	equivalent	added unit 0x4af614 piece, moved from 922 0x4ae0f0 (36 B -> 40 B): unitcheck clean (only log lines, literal pool, ldr width)
+0x0056452C	moved_922_0x561c0c	equivalent	added unit 0x56452c piece: getter of RAM 0x20076b78, hand-checked against 922 0x561c0c (objdump; only RAM literal moved)
+0x00564AA6	moved_922_0x56217a	equivalent	added unit 0x56452c piece: clear, hand-checked against 922 0x56217a (objdump; only RAM literal moved)
+0x004B46C4	moved_922_0x4b27ec	equivalent	small piece hand-checked against 922 0x4b27ec (objdump; only RAM literal moved)
+0x004B46CE	moved_922_0x4b27f6	equivalent	small piece hand-checked against 922 0x4b27f6 (objdump; only RAM literal moved)
+0x004CFC84	ble_diag_conn_params_set	equivalent	body identical to 922 0x4cc614 (objdump, RAM literal masked); addedpair paired it with 0x468cac in error; ours ble_diag_stats.c ble_diag_conn_params_set
+0x004CFCD0	moved_922_0x4cc65a	ported	ble_diag_link row stride 32 -> 36 (peer_hash +0x20, ble_diag_link_t 2.2.10.10); otherwise 922 0x4cc65a (unitcheck: only the stride hunk)
+0x004CFD9C	ble_diag_watch_fire	ported	dle_watch_timeout_evt; 922 0x4cc724 with the 36-byte link stride only (unitcheck 3 hunks, all stride)
+0x004CFE84	ble_diag_watch_arm	ported	922 0x4cc7fa with the 36-byte link stride; other hunks are register allocation (same stores, same offsets)
+0x004CFEF8	ble_diag_watch_disarm	ported	922 0x4cc868 with the 36-byte link stride; other hunks are register allocation

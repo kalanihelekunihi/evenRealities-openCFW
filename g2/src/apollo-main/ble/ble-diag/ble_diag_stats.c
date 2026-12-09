@@ -820,6 +820,10 @@ uint8_t ble_diag_close_class(uint8_t reason)
     }
 }
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+static void ble_diag_stall3_end_unlinked(void);
+#endif
+
 /* 0x4ba032: link closed (_bleSlaveProcMsg, _masterProcMsg). 2.2.9.22 0x4cc4a0: connect_fail_state without detail. */
 void ble_diag_link_close(uint8_t link, uint8_t reason, uint8_t stage, uint32_t detail)
 {
@@ -856,6 +860,9 @@ void ble_diag_link_close(uint8_t link, uint8_t reason, uint8_t stage, uint32_t d
         ble_diag_inc8(&ble_diag_role[role].close_class[ble_diag_close_class(reason)]);
     }
     irq_restore(primask);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    ble_diag_stall3_end_unlinked(); /* 2.2.10.10 0x4cfc10 */
+#endif
     ble_diag_emit(0x10105u, link, state, 0u, open_count, conn_count, reason, rssi_word, up_s, detail);
     if (ready == 0u && connecting != 0u)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -983,7 +990,7 @@ void ble_diag_watch_disarm(uint8_t link)
     if (hit != 0u) fw_event_loop_remove_delayed(ble_diag_watch_fire);
 }
 
-/* 0x4ba3ec: pairing / encryption failure (_bleCommProcMsg). */
+/* 0x4ba3ec: pairing / encryption failure (_bleCommProcMsg). 2.2.10.10 0x4cff60. */
 void ble_diag_sec_fail(uint8_t link, uint8_t status, uint8_t bonded, uint8_t ltk)
 {
     int32_t role = ble_diag_role_of(link);
@@ -994,10 +1001,21 @@ void ble_diag_sec_fail(uint8_t link, uint8_t status, uint8_t bonded, uint8_t ltk
     }
     irq_restore(primask);
     uint32_t side = link == 2u ? 1u : 2u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x4cff60 (922 0x4cc8c4): the record carries the link's salted peer hash (+0x20), read under
+     * PRIMASK (0x4cffb6..0x4cffd2). */
+    primask = g2_irq_save_47dce4();
+    uint16_t peer_hash = ble_diag_link[link & 3u].peer_hash;
+    irq_restore(primask);
+#endif
     uint32_t b = bonded != 0u ? 1u : 0u;
     uint32_t c = ltk != 0u ? 2u : 0u;
     uint8_t state = ble_diag_link_state(link);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    ble_diag_emit_link(0x10505u, link, state, 0u, status, side << 16, c | b, peer_hash);
+#else
     ble_diag_emit_link(0x10505u, link, state, 0u, status, side << 16, c | b, 0u);
+#endif
 }
 
 /* 0x4ba494 (_bleCommProcMsg) */
@@ -1276,6 +1294,32 @@ void ble_diag_stall_end(uint8_t kind)
     uint8_t tag = ble_diag_stall_tag(kind);
     ble_diag_emit_link(0x10605u, 0u, 0u, 2u, tag, packed, dt, count);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 0x4d0820 (new, from ble_diag_link_close): a kind-3 stall still active once neither link 1 nor
+ * link 2 is open is ended without the again/kind-1 accounting and reported as sub-code 18. */
+static void ble_diag_stall3_end_unlinked(void)
+{
+    const uint8_t kind = 3u;
+    uint32_t primask = g2_irq_save_47dce4();
+    ble_diag_stall_t *s = &ble_diag_stall[kind];
+    if (s->active == 0u || ble_diag_link[1].opened != 0u || ble_diag_link[2].opened != 0u) {
+        irq_restore(primask);
+        return;
+    }
+    s->active = 0u;
+    s->again = 0u;
+    ble_diag_stall_mask = (uint8_t)(ble_diag_stall_mask & ~(1u << (kind - 1u)));
+    uint32_t dt = ble_diag_now() - s->start;
+    uint32_t count = s->count;
+    uint16_t arg = s->arg;
+    uint8_t sub = s->sub;
+    irq_restore(primask);
+    uint32_t packed = ble_diag_stall_pack(kind, sub, arg);
+    uint8_t tag = ble_diag_stall_tag(kind);
+    ble_diag_emit_link(0x10605u, 0u, 0u, 18u, tag, packed, dt, count);
+}
+#endif
 
 /* 0x4bac24 (FUN_0047ee30) */
 void ble_diag_buf_class(uint8_t cls)

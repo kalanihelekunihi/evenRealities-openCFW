@@ -967,6 +967,25 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 03:52 CST: tp_bt_diag 2.2.10.10 changes (added unit 0x4cfcd0 and 0x4d0820)
+- The 0x4cfcd0 unit is the tp_bt_diag ("bt.recov") block 922 0x4cc65a..0x4cca9c, ours ble_diag_stats.c. unitcheck:
+  0x4cfd5e, 0x4d002c, 0x4d00fc, 0x4d0148 clean; 0x4cfcd0, 0x4cfd9c (dle_watch_timeout_evt), 0x4cfe84 (watch_arm) and
+  0x4cfef8 (watch_disarm) differ only by the 36-byte ble_diag_link stride (peer_hash +0x20, already in
+  ble_diag_link_t) and register allocation; 0x4d0064 (sec_mic_fail peer hash) was already ported.
+- New: ble_diag_sec_fail (0x4cff60, 922 0x4cc8c4) reads the link's peer_hash under PRIMASK and passes it as the
+  last record word (922: 0).
+- New: 0x4d0820, called from ble_diag_link_close (0x4cfc10) after the lock: a still-active kind-3 stall is ended
+  when neither link 1 nor link 2 is open (active/again cleared, stall mask bit 2 cleared, dt and count read under
+  PRIMASK) and reported as 0x10605 sub-code 18. Ours ble_diag_stall3_end_unlinked (static, inlined into
+  ble_diag_link_close; objdump checked: link[1]/link[2] +0x34/+0x58 opened tests, 0xfb mask, #18).
+- 0x4cfc84 is ble_diag_conn_params_set, body identical to 922 0x4cc614 (addedpair paired it with 0x468cac).
+- reviewed.tsv: 9 rows (the 4 hand-checked small pieces 0x56452c, 0x564aa6, 0x4b46c4, 0x4b46ce; 0x4cfc84,
+  0x4cfcd0, 0x4cfd9c, 0x4cfe84, 0x4cfef8).
+- After: added covered 35 of 72 units, 37 uncovered (7762 B).
+- Bar t45 (BARDONE 03:55, log v221010/bar-t45.log): 922 bin identical to t2 (and t44), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3825132 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00585270 -> 0x00587F34 "smpLogByteArray": the 2.2.10.10 address is mid-function; the function starts at
   0x587E74 (same 0x32 prologue offset as 922).
