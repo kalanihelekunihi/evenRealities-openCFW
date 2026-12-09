@@ -17831,6 +17831,14 @@
    "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 system_hint.c 0x4fe814..0x4ff5a3 disassembly (empty below 2.3.0.24)"
   },
   {
+   "source": "g2/src/apollo-main/drivers/peripherals/imu-dual-heading/imu_dual_heading_230.c",
+   "payload": "g2-apollo-main",
+   "toolchain": "clang",
+   "profile": "g2-apollo-main-1",
+   "role": "candidate",
+   "origin": "reconstructed 2026-12-09 from stock 2.3.0.24 imu_dual_heading.c 0x52302c..0x524007 disassembly (empty below 2.3.0.24)"
+  },
+  {
    "source": "g2/src/apollo-main/rtos/terminal-ui/terminal_ui_action_notification_exit_5e5442.c",
    "payload": "g2-apollo-main",
    "toolchain": "clang",

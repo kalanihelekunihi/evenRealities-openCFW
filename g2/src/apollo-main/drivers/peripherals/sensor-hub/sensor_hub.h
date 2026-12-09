@@ -30,6 +30,8 @@ enum {
     G2_HUB_MSG_FUNC_CLOSE = 6u,     /* HUB_IMUFuncCloseHandler, value = function type */
     G2_HUB_MSG_NOP = 7u,            /* hub_empty_hook */
     G2_HUB_MSG_ALS_TIMER = 8u,      /* als_function_34 (DRV_ALSTimerHandler) */
+    G2_HUB_MSG_DUAL_HEADING_LEASE = 9u, /* 2.3.0.24: IMU_DualHeadingLeaseCheck */
+    G2_HUB_MSG_DUAL_HEADING_STOP = 10u, /* 2.3.0.24: IMU_DualHeadingStopClose, value = session */
 };
 
 enum {
@@ -80,6 +82,14 @@ int32_t HUB_Open(uint8_t func_type);
 int32_t HUB_Close(uint8_t func_type);
 void HUB_IMUFuncOpenHandler(const g2_hub_msg_t *msg);
 void HUB_IMUFuncCloseHandler(const g2_hub_msg_t *msg);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+void HUB_IMUApplyCloseWorkMode(uint8_t func);
+void hub_post_dual_heading_lease_check(void);
+void hub_dual_heading_lease_check_handler(const g2_hub_msg_t *msg);
+void hub_post_dual_heading_stop_close(uint16_t session);
+void hub_dual_heading_stop_close_handler(const g2_hub_msg_t *msg);
+void hub_close_slave_compass(void);
+#endif
 
 /* Shared log plumbing (stock macro expands inline at every site). */
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */

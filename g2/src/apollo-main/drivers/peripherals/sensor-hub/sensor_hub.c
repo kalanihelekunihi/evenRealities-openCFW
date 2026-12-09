@@ -33,7 +33,11 @@ typedef struct {
     g2_hub_handler_t handler; /* +4 */
 } g2_hub_route_t;
 _Static_assert(sizeof(g2_hub_route_t) == 8, "stock route row");
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+#define HUB_ROUTE_COUNT 10u /* 2.3.0.24 RAM 0x20004484: rows 9/10 for the dual-heading lease */
+#else
 #define HUB_ROUTE_COUNT 8u
+#endif
 
 /* CMSIS-RTOS2 attribute records (IAR layout, 4-byte enums). */
 typedef struct {
@@ -150,6 +154,18 @@ static const char close_mode0[] = "FuncClose func_type=%d, set work mode to 0"; 
 static const char close_mode0_short[] = "[sensor_hub]FuncClose func_type=%d, set work mode to 0"; /* ROM 0x7224a0 */
 static const char close_off[] = "FuncClose func_type=%d, power off"; /* ROM 0x759024 */
 static const char close_off_short[] = "[sensor_hub]FuncClose func_type=%d, power off"; /* ROM 0x737b44 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char fn_apply_close[] = "HUB_IMUApplyCloseWorkMode"; /* 2.3.0.24 ROM 0x7a6644 */
+static const char open_compass_open[] = "FuncOpen compass already open"; /* 2.3.0.24 ROM 0x799478 */
+static const char open_compass_open_short[] = "[sensor_hub]FuncOpen compass already open"; /* 2.3.0.24 ROM 0x774c34 */
+static const char close_compass_closed[] = "FuncClose compass already closed"; /* 2.3.0.24 ROM 0x78cee8 */
+static const char close_compass_closed_short[] = "[sensor_hub]FuncClose compass already closed"; /* 2.3.0.24 ROM 0x768a68 */
+extern void IMU_DualHeadingInit(void);
+extern void IMU_DualHeadingOpen(void);
+extern void IMU_DualHeadingClose(void);
+extern void IMU_DualHeadingLeaseCheck(void);
+extern void IMU_DualHeadingStopClose(uint16_t session);
+#endif
 
 /* The stock log macro: extended record when flag bit 1 is set, compressed
  * record when bit 0 or bit 2 is set. */
@@ -187,6 +203,10 @@ g2_hub_route_t g2_hub_routes[HUB_ROUTE_COUNT] = {
     {G2_HUB_MSG_FUNC_OPEN, 0u, HUB_IMUFuncOpenHandler},
     {G2_HUB_MSG_FUNC_CLOSE, 0u, HUB_IMUFuncCloseHandler},
     {G2_HUB_MSG_ALS_TIMER, 0u, (g2_hub_handler_t)als_function_34}, /* ignores the message */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    {G2_HUB_MSG_DUAL_HEADING_LEASE, 0u, hub_dual_heading_lease_check_handler},
+    {G2_HUB_MSG_DUAL_HEADING_STOP, 0u, hub_dual_heading_stop_close_handler},
+#endif
 };
 
 static const g2_os_thread_attr_t hub_thread_attr = { /* ROM 0x759048 */
@@ -198,27 +218,27 @@ static const g2_os_timer_attr_t hub_timer_attr = { /* ROM 0x788660 */
 void HUB_ThreadInit(void) {
     g2_hub_thread_desc.thread = osThreadNew(hub_thread_entry, NULL, &hub_thread_attr);
     if (g2_hub_thread_desc.thread == NULL)
-        HUB_LOG0(1u, 0x04000000u, fn_thread_init, 89u, thread_fail, thread_fail_short);
+        HUB_LOG0(1u, 0x04000000u, fn_thread_init, G2_FW_SINCE(2, 3, 0, 24, 96u, 89u), thread_fail, thread_fail_short);
     else
-        HUB_LOG1(4u, 0x10400000u, fn_thread_init, 91u, thread_ok, thread_ok_short,
+        HUB_LOG1(4u, 0x10400000u, fn_thread_init, G2_FW_SINCE(2, 3, 0, 24, 98u, 91u), thread_ok, thread_ok_short,
                  g2_hub_thread_desc.thread);
 }
 
 void HUB_ResourceInit(void) {
     g2_hub_thread_desc.queue = osMessageQueueNew(HUB_QUEUE_DEPTH, sizeof(g2_hub_msg_t), NULL);
     if (g2_hub_thread_desc.queue == NULL)
-        HUB_LOG0(1u, 0x04000000u, fn_resource_init, 99u, queue_fail, queue_fail_short);
+        HUB_LOG0(1u, 0x04000000u, fn_resource_init, G2_FW_SINCE(2, 3, 0, 24, 106u, 99u), queue_fail, queue_fail_short);
     else
-        HUB_LOG1(4u, 0x10400000u, fn_resource_init, 101u, queue_ok, queue_ok_short,
+        HUB_LOG1(4u, 0x10400000u, fn_resource_init, G2_FW_SINCE(2, 3, 0, 24, 108u, 101u), queue_ok, queue_ok_short,
                  g2_hub_thread_desc.queue);
     if (audio_hub_timer_handle == NULL) {
         /* Periodic ALS timer; started/stopped by the ALS driver via hub_timer_start/stop. */
         audio_hub_timer_handle = osTimerNew(hub_msg_send_id8, OS_TIMER_PERIODIC, NULL,
                                             &hub_timer_attr);
         if (audio_hub_timer_handle == NULL)
-            HUB_LOG0(1u, 0x04000000u, fn_resource_init, 107u, timer_fail, timer_fail_short);
+            HUB_LOG0(1u, 0x04000000u, fn_resource_init, G2_FW_SINCE(2, 3, 0, 24, 114u, 107u), timer_fail, timer_fail_short);
         else
-            HUB_LOG0(4u, 0x10000000u, fn_resource_init, 109u, timer_ok, timer_ok_short);
+            HUB_LOG0(4u, 0x10000000u, fn_resource_init, G2_FW_SINCE(2, 3, 0, 24, 116u, 109u), timer_ok, timer_ok_short);
     }
 }
 
@@ -246,6 +266,9 @@ void hub_thread_entry(void *argument) {
     HUB_ResourceInit();
     HUB_IMUCalibParaInit();
     hub_role_init();
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    IMU_DualHeadingInit(); /* 2.3.0.24 0x4ba7e2 */
+#endif
     if (productModeGet() == 1u) {
         (void)hub_msg_send_id1(4u);
         (void)als_function_25();
@@ -275,7 +298,7 @@ void HUB_MessageProcesser(const g2_hub_msg_t *msg) {
             return;
         }
     }
-    HUB_LOG1(1u, 0x04400000u, fn_processer, 183u, bad_id, bad_id_short, (uint32_t)id);
+    HUB_LOG1(1u, 0x04400000u, fn_processer, G2_FW_SINCE(2, 3, 0, 24, 191u, 183u), bad_id, bad_id_short, (uint32_t)id);
 }
 
 /* osTimer callback of "sensor_hub_timer": forwards the ALS timer tick to the thread. */
@@ -297,6 +320,10 @@ void hub_timer_stop(void) {
 /* Message 2: read the IMU FIFO, stamped with the interrupt tick. */
 void hub_imu_register_write(const g2_hub_msg_t *msg) {
     (void)msg;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    if (g2_hub_imu_ready == 0u) /* 2.3.0.24 0x4ba90e: skipped while the IMU is off */
+        return;
+#endif
     (void)DRV_IMUReadData(g2_hub_imu_irq_tick);
 }
 
@@ -306,7 +333,7 @@ void hub_calib_init_wrapper(const g2_hub_msg_t *msg) {
 }
 
 void HUB_IMUCollectionHandler(const g2_hub_msg_t *msg) {
-    HUB_LOG0(4u, 0x10000000u, fn_collection, 225u, collection, collection_short);
+    HUB_LOG0(4u, 0x10000000u, fn_collection, G2_FW_SINCE(2, 3, 0, 24, 237u, 225u), collection, collection_short);
     if (msg->value == 1u)
         DRV_IMUStartRawDataCollection();
     else if (msg->value == 0u)
@@ -320,7 +347,7 @@ void HUB_SendMessage(const g2_hub_msg_t *msg) {
         return;
     status = osMessageQueuePut(g2_hub_thread_desc.queue, msg, 0u, 0u);
     if (status != 0)
-        HUB_LOG1(1u, 0x04400000u, fn_send, 242u, put_fail, put_fail_short, status);
+        HUB_LOG1(1u, 0x04400000u, fn_send, G2_FW_SINCE(2, 3, 0, 24, 254u, 242u), put_fail, put_fail_short, status);
 }
 
 int32_t hub_msg_send_id1(uint8_t mode) {
@@ -361,11 +388,11 @@ void hub_als_timer_callback(void) {
 void HUB_IMUSetModeHandler(const g2_hub_msg_t *msg) {
     if (msg->value < 5u) {
         g2_hub_imu_ready = 0u;
-        HUB_LOG1(1u, 0x04400000u, fn_set_mode, 290u, set_mode, set_mode_short, msg->value);
+        HUB_LOG1(1u, 0x04400000u, fn_set_mode, G2_FW_SINCE(2, 3, 0, 24, 330u, 290u), set_mode, set_mode_short, msg->value);
         (void)semantic_imu_init((uint8_t)msg->value);
         g2_hub_imu_ready = 1u;
     } else {
-        HUB_LOG0(1u, 0x04000000u, fn_set_mode, 294u, set_mode_error, set_mode_error_short);
+        HUB_LOG0(1u, 0x04000000u, fn_set_mode, G2_FW_SINCE(2, 3, 0, 24, 334u, 294u), set_mode_error, set_mode_error_short);
     }
 }
 
@@ -388,8 +415,13 @@ uint16_t hub_role_get(void) {
 
 int32_t HUB_Open(uint8_t func_type) {
     g2_hub_msg_t msg = {0}; /* ROM image 0x78e4a4 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    /* 2.3.0.24 0x4baf12: the left side may open its compass for the dual heading. */
+    if (hub_role_get() == G2_HUB_ROLE_LEFT && func_type != G2_HUB_FUNC_COMPASS) {
+#else
     if (hub_role_get() == G2_HUB_ROLE_LEFT) {
-        HUB_LOG0(1u, 0x04000000u, fn_open, G2_FW_SINCE(2, 2, 9, 22, 387u, 391u), open_left, open_left_short);
+#endif
+        HUB_LOG0(1u, 0x04000000u, fn_open, G2_FW_SINCE(2, 3, 0, 24, 427u, G2_FW_SINCE(2, 2, 9, 22, 387u, 391u)), open_left, open_left_short);
         return -1;
     }
     msg.id = G2_HUB_MSG_FUNC_OPEN;
@@ -400,8 +432,12 @@ int32_t HUB_Open(uint8_t func_type) {
 
 int32_t HUB_Close(uint8_t func_type) {
     g2_hub_msg_t msg = {0}; /* ROM image 0x78e4ac */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    if (hub_role_get() == G2_HUB_ROLE_LEFT && func_type != G2_HUB_FUNC_COMPASS) { /* 2.3.0.24 0x4baf8c */
+#else
     if (hub_role_get() == G2_HUB_ROLE_LEFT) {
-        HUB_LOG0(1u, 0x04000000u, fn_close, G2_FW_SINCE(2, 2, 9, 22, 400u, 404u), close_left, close_left_short);
+#endif
+        HUB_LOG0(1u, 0x04000000u, fn_close, G2_FW_SINCE(2, 3, 0, 24, 440u, G2_FW_SINCE(2, 2, 9, 22, 400u, 404u)), close_left, close_left_short);
         return -1;
     }
     msg.id = G2_HUB_MSG_FUNC_CLOSE;
@@ -413,7 +449,7 @@ int32_t HUB_Close(uint8_t func_type) {
 void HUB_IMUFuncOpenHandler(const g2_hub_msg_t *msg) {
     const uint8_t func = (uint8_t)msg->value;
     if (func >= G2_HUB_FUNC_COUNT) {
-        HUB_LOG0(1u, 0x04000000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 436u, 440u), type_error, type_error_short);
+        HUB_LOG0(1u, 0x04000000u, fn_func_open, G2_FW_SINCE(2, 3, 0, 24, 476u, G2_FW_SINCE(2, 2, 9, 22, 436u, 440u)), type_error, type_error_short);
         return;
     }
     switch (func) {
@@ -424,28 +460,38 @@ void HUB_IMUFuncOpenHandler(const g2_hub_msg_t *msg) {
         else if (func == G2_HUB_FUNC_TYPE5)
             semantic_set_state_20074680(1u);
         if (semantic_get_state_2007467c() == 1u || semantic_get_state_20074678() == 1u) {
-            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 448u, 452u), open_busy, open_busy_short,
+            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 3, 0, 24, 488u, G2_FW_SINCE(2, 2, 9, 22, 448u, 452u)), open_busy, open_busy_short,
                      (uint32_t)func);
         } else {
-            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 450u, 454u), open_mode0, open_mode0_short,
+            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 3, 0, 24, 490u, G2_FW_SINCE(2, 2, 9, 22, 450u, 454u)), open_mode0, open_mode0_short,
                      (uint32_t)func);
             (void)hub_msg_send_id1(0u);
         }
         break;
     case G2_HUB_FUNC_COMPASS:
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        /* 2.3.0.24 0x4bb234: a second open is refused; opening starts the dual heading. */
+        if (semantic_get_state_20074678() == 1u) {
+            HUB_LOG0(2u, 0x08000000u, fn_func_open, 496u, open_compass_open, open_compass_open_short);
+            break;
+        }
         semantic_set_state_20074678(1u);
+        IMU_DualHeadingOpen();
+#else
+        semantic_set_state_20074678(1u);
+#endif
         if (semantic_get_state_2007467c() == 1u) {
-            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 457u, 461u), open_dis_busy, open_dis_busy_short,
+            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 3, 0, 24, 502u, G2_FW_SINCE(2, 2, 9, 22, 457u, 461u)), open_dis_busy, open_dis_busy_short,
                      (uint32_t)func);
         } else {
-            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 459u, 463u), open_mode2, open_mode2_short,
+            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 3, 0, 24, 504u, G2_FW_SINCE(2, 2, 9, 22, 459u, 463u)), open_mode2, open_mode2_short,
                      (uint32_t)func);
             (void)hub_msg_send_id1(2u);
         }
         break;
     case G2_HUB_FUNC_DIS:
         semantic_set_state_2007467c(1u);
-        HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 465u, 469u), open_mode1, open_mode1_short,
+        HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 3, 0, 24, 510u, G2_FW_SINCE(2, 2, 9, 22, 465u, 469u)), open_mode1, open_mode1_short,
                  (uint32_t)func);
         (void)hub_msg_send_id1(1u);
         break;
@@ -462,7 +508,7 @@ void HUB_IMUFuncOpenHandler(const g2_hub_msg_t *msg) {
 void HUB_IMUFuncCloseHandler(const g2_hub_msg_t *msg) {
     const uint8_t func = (uint8_t)msg->value;
     if (func >= G2_HUB_FUNC_COUNT) {
-        HUB_LOG0(1u, 0x04000000u, fn_func_close, G2_FW_SINCE(2, 2, 9, 22, 480u, 484u), type_error, type_error_short);
+        HUB_LOG0(1u, 0x04000000u, fn_func_close, G2_FW_SINCE(2, 3, 0, 24, 525u, G2_FW_SINCE(2, 2, 9, 22, 480u, 484u)), type_error, type_error_short);
         return;
     }
     switch (func) {
@@ -470,6 +516,14 @@ void HUB_IMUFuncCloseHandler(const g2_hub_msg_t *msg) {
         semantic_set_state_20074674(0u);
         break;
     case G2_HUB_FUNC_COMPASS:
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        /* 2.3.0.24 0x4bb418: closing a closed compass is logged and ignored. */
+        if (semantic_get_state_20074678() == 0u) {
+            HUB_LOG0(2u, 0x08000000u, fn_func_close, 534u, close_compass_closed, close_compass_closed_short);
+            return;
+        }
+        IMU_DualHeadingClose();
+#endif
         semantic_set_state_20074678(0u);
         break;
     case G2_HUB_FUNC_DIS:
@@ -484,6 +538,63 @@ void HUB_IMUFuncCloseHandler(const g2_hub_msg_t *msg) {
     default: /* G2_HUB_FUNC_NONE: re-evaluate only */
         break;
     }
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    HUB_IMUApplyCloseWorkMode(func);
+}
+
+/* 2.3.0.24 0x4bb4bc HUB_IMUApplyCloseWorkMode: the 2.2.10.10 close tail as its own function, so the
+ * dual heading can close the slave compass; powering off also clears the IMU-ready flag. */
+void HUB_IMUApplyCloseWorkMode(uint8_t func) {
+    if (semantic_get_state_2007467c() == 1u) {
+        HUB_LOG1(2u, 0x08400000u, fn_apply_close, 559u, close_mode1, close_mode1_short, (uint32_t)func);
+        (void)hub_msg_send_id1(1u);
+    } else if (semantic_get_state_20074678() == 1u) {
+        HUB_LOG1(2u, 0x08400000u, fn_apply_close, 562u, close_mode2, close_mode2_short, (uint32_t)func);
+        (void)hub_msg_send_id1(2u);
+    } else if (semantic_get_state_20074674() == 1u || semantic_get_state_20074680() == 1u) {
+        HUB_LOG1(2u, 0x08400000u, fn_apply_close, 565u, close_mode0, close_mode0_short, (uint32_t)func);
+        (void)hub_msg_send_id1(0u);
+    } else {
+        HUB_LOG1(2u, 0x08400000u, fn_apply_close, 568u, close_off, close_off_short, (uint32_t)func);
+        g2_hub_imu_ready = 0u;
+        semantic_sensor_reset_line();
+    }
+}
+
+/* 2.3.0.24 0x4ba9f0: dual-heading lease timer -> hub message 9. */
+void hub_post_dual_heading_lease_check(void) {
+    g2_hub_msg_t msg = {0}; /* 2.3.0.24 ROM image 0x7c6fdc */
+    msg.id = G2_HUB_MSG_DUAL_HEADING_LEASE;
+    HUB_SendMessage(&msg);
+}
+
+/* 2.3.0.24 0x4baa0c: hub message 9. */
+void hub_dual_heading_lease_check_handler(const g2_hub_msg_t *msg) {
+    (void)msg;
+    IMU_DualHeadingLeaseCheck();
+}
+
+/* 2.3.0.24 0x4baa14: the master stopped the session -> hub message 10. */
+void hub_post_dual_heading_stop_close(uint16_t session) {
+    g2_hub_msg_t msg = {0}; /* 2.3.0.24 ROM image 0x7c6fe4 */
+    msg.id = G2_HUB_MSG_DUAL_HEADING_STOP;
+    msg.value = session;
+    HUB_SendMessage(&msg);
+}
+
+/* 2.3.0.24 0x4baa34: hub message 10. */
+void hub_dual_heading_stop_close_handler(const g2_hub_msg_t *msg) {
+    IMU_DualHeadingStopClose((uint16_t)msg->value);
+}
+
+/* 2.3.0.24 0x4bb708: the slave's dual-heading session ended; close its compass. */
+void hub_close_slave_compass(void) {
+    if (semantic_get_state_20074678() != 0u) {
+        semantic_set_state_20074678(0u);
+        HUB_IMUApplyCloseWorkMode(G2_HUB_FUNC_COMPASS);
+    }
+}
+#else
     if (semantic_get_state_2007467c() == 1u) {
         HUB_LOG1(2u, 0x08400000u, fn_func_close, G2_FW_SINCE(2, 2, 9, 22, 503u, 507u), close_mode1, close_mode1_short,
                  (uint32_t)func);
@@ -502,3 +613,4 @@ void HUB_IMUFuncCloseHandler(const g2_hub_msg_t *msg) {
         semantic_sensor_reset_line();
     }
 }
+#endif

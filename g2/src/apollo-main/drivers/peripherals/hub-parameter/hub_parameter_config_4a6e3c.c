@@ -20,9 +20,13 @@ static const char denied_short[] = "[sensor_hub]IMU open role type is left, cann
 uint32_t audio_hub_parameter_config_4a6e3c(uint32_t type,
                                              const int32_t *params)
 {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    if (audio_uart_hub_role_cell == 2u && (uint8_t)type != 2u) { /* 2.3.0.24 0x4bb01e: compass allowed */
+#else
     if (audio_uart_hub_role_cell == 2u) {
+#endif
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0x19du, 0x1a1u), /* 2.2.9.22 0x4b81d2 */ denied);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 453u, G2_FW_SINCE(2, 2, 9, 22, 0x19du, 0x1a1u)), /* 2.2.9.22 0x4b81d2 */ denied);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04000000u, denied_short,

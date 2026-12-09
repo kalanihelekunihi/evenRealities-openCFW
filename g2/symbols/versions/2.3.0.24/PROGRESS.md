@@ -419,3 +419,33 @@ settings_set_terminal_mode (0x470ae4) and the display wrapper (0x45ea68) was map
 - Bar u12 (15:00-15:06 CST, log v230024/bar-u12.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
   (identcmp, identdiff empty, 45 NEWEMPTY: the new empty system_hint objects); 1010 SAME AS TAG; all build/link rc=0
   (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+
+## 2026-12-09 15:25 CST: dual heading app 0x112 and the sensor-hub hooks
+
+- New driver\sensor\imu\imu_dual_heading.c (stock 0x52302c..0x524007, module "imu.dual_heading") in
+  drivers/peripherals/imu-dual-heading/imu_dual_heading_230.c, empty below 2.3.0.24. Opening the compass on the master
+  starts a session on the slave (app 0x112, 17-byte peer packets {2, cmd, session, ...}; cmd 1 start, 2 keep-alive,
+  3 sample, 4 stop). The slave opens its compass and sends its heading every 100 ms; after three agreeing peer
+  samples (|difference| < 45 deg) the master enters fusion and slews its output (3 cdeg/ms, at least 1) to the
+  midpoint. The slave holds a 3 s lease refreshed by the master's 1 s control packets (250 ms lease timer -> hub
+  message 9). State block 0x20075a48, helpers 0x52302c (wrap 36000), 0x523040 (signed difference), 0x523074/0x523086
+  (sequence/tick after), 0x523096 (usable sample), 0x5230be/0x5230d6 (lock), 0x5230ea (SendDataToPeerExt(0x112, pkt,
+  17, 0, 5)), 0x523100 (reset peer), 0x523160 (slew).
+- All 16 stock log lines (219 238 249 258 296 324 342 356 428 465 516 548 565 579 630 642) with stock levels and
+  compressed flags, including the 0x5238f0 quirk on the 13-argument "M st" line (count field = peer_calibrated & 15).
+  IMU_DualHeadingProcessLocal 0x523a6e and the master/slave sample paths have no caller until
+  DRV_IMUCheckCompassEvent gets its 2.3.0.24 body (with lroundf 0x522ffc), so the linker drops them for now.
+- sensor_hub.c: routes 9/10 (0x4baa0c lease check, 0x4baa34 stop close; 10 rows), senders 0x4ba9f0/0x4baa14,
+  IMU_DualHeadingInit in hub_thread_entry (0x4ba7e2), message 2 skipped while the IMU is off (0x4ba90e), the left
+  side may open/close/configure the compass (HUB_Open 0x4baf12, HUB_Close 0x4baf8c, HUB_ParameterConfig 0x4bb01e),
+  FuncOpen refuses a second compass open (line 496) and starts the dual heading, FuncClose refuses closing a closed
+  compass (line 534) and stops it, the close tail is HUB_IMUApplyCloseWorkMode 0x4bb4bc (lines 559/562/565/568;
+  power off clears the IMU-ready flag) and 0x4bb708 closes the slave compass. Lines moved: 96/98, 106/108/114/116,
+  191, 237, 254, 330/334, 346..351 (calib), 427, 440, 453, 476/488/490/502/504/510, 525.
+- Registry: row 0x112 (stock row 11 at 0x6c61a8: data 0x523f90) after 0xe; 46 rows (end +736).
+- qb-a55 rc=0 (19 unresolved, 0 undefined); qid-29: 922 SAME AS REF t59, 1010 SAME AS TAG. Tracker (track6-p):
+  changed-done 164 -> 165, changed-todo 286 -> 285, const-done 24 -> 29, const-todo 122 -> 117, added units covered
+  46 -> 50 of 120.
+- Bar u13 (15:22-15:30 CST, log v230024/bar-u13.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY: the new empty dual-heading objects); 1010 SAME AS TAG; all build/link rc=0
+  (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).

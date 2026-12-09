@@ -54,14 +54,14 @@ void HUB_IMUCalibParaInit(void) {
     ret = (uint32_t)nvdbSensorCaldataAgRead(accel, gyro, m);
     (void)semantic_set_orientation_matrix(accel, gyro, m);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, hub_module, hub_path, fn_calib, 306u, ret_text, ret);
+        audio_log_extended(3u, hub_module, hub_path, fn_calib, G2_FW_SINCE(2, 3, 0, 24, 346u, 306u), ret_text, ret);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c400000u, ret_short, ret_short, ret);
-    calib_log3(307u, acc_text, acc_short, accel);
-    calib_log3(308u, gyr_text, gyr_short, gyro);
-    calib_log3(309u, m0_text, m0_short, &m[0]);
-    calib_log3(310u, m1_text, m1_short, &m[3]);
-    calib_log3(311u, m2_text, m2_short, &m[6]);
+    calib_log3(G2_FW_SINCE(2, 3, 0, 24, 347u, 307u), acc_text, acc_short, accel);
+    calib_log3(G2_FW_SINCE(2, 3, 0, 24, 348u, 308u), gyr_text, gyr_short, gyro);
+    calib_log3(G2_FW_SINCE(2, 3, 0, 24, 349u, 309u), m0_text, m0_short, &m[0]);
+    calib_log3(G2_FW_SINCE(2, 3, 0, 24, 350u, 310u), m1_text, m1_short, &m[3]);
+    calib_log3(G2_FW_SINCE(2, 3, 0, 24, 351u, 311u), m2_text, m2_short, &m[6]);
 }
 #else
 void HUB_IMUCalibParaInit(void) {

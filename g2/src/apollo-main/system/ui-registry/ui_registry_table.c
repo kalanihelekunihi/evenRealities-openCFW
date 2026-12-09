@@ -102,7 +102,8 @@ extern uint8_t audio_uart_registry_context_200004b4;
 extern int32_t system_hint_common_data_handler();
 extern uint32_t system_hint_ui_event_handler();
 extern uint8_t audio_uart_registry_context_200049cc;
-#define REGISTRY_ROWS 45u
+extern int32_t IMU_DualHeadingDataHandler();
+#define REGISTRY_ROWS 46u
 #else
 #define REGISTRY_ROWS 44u
 #endif
@@ -125,6 +126,10 @@ const struct audio_uart_ui_registry_row audio_uart_display_registry_begin[REGIST
     /* 07 native 0x6a4520 */ {0xe0u,(uintptr_t)&audio_uart_registry_callback_4e1192,(uintptr_t)&audio_uart_registry_callback_4e1490,(uintptr_t)&audio_uart_registry_context_20000b38},
     /* 08 native 0x6a4530 */ {0x20u,(uintptr_t)&audio_uart_registry_callback_4716ba,0u,0u},
     /* 09 native 0x6a4540 */ {0xeu,(uintptr_t)&audio_uart_registry_callback_4ffca2,0u,0u},
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    /* 2.3.0.24 row 11 at 0x6c61a8: dual-heading peer data, app 0x112 (data 0x523f90) */
+    {0x112u,(uintptr_t)&IMU_DualHeadingDataHandler,0u,0u},
+#endif
     /* 10 native 0x6a4550 */ {0x109u,(uintptr_t)&audio_uart_registry_callback_5bf24a,(uintptr_t)&audio_uart_registry_callback_5bf7b8,(uintptr_t)&audio_uart_registry_context_200014cc},
     /* 11 native 0x6a4560 */ {0xfu,(uintptr_t)&audio_uart_registry_callback_4592dc,0u,0u},
     /* 12 native 0x6a4570 */ {0x3u,(uintptr_t)&audio_uart_registry_callback_460638,(uintptr_t)&audio_uart_registry_callback_46327e,(uintptr_t)&audio_uart_registry_context_20002ca8},
@@ -168,7 +173,7 @@ _Static_assert(sizeof(audio_uart_display_registry_begin)==REGISTRY_ROWS*16u,"reg
  * would lose the table relocation in the final image. */
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
 __asm__(".globl audio_uart_display_registry_end\n"
-        ".set audio_uart_display_registry_end, audio_uart_display_registry_begin + 720");
+        ".set audio_uart_display_registry_end, audio_uart_display_registry_begin + 736");
 #elif G2_FW_AT_LEAST(2, 2, 9, 22)
 __asm__(".globl audio_uart_display_registry_end\n"
         ".set audio_uart_display_registry_end, audio_uart_display_registry_begin + 704");
