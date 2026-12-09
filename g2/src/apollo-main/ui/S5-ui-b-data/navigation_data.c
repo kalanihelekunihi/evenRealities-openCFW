@@ -87,6 +87,13 @@ uint8_t g2_navigation_flag_20074fe6;                 /* RAM 0x20074fe6 (922 0x20
  * startup 0x55ddae and end session 0x564354; read by rebuild_map_page_from_cache 0x561e60). */
 uint8_t g2_navigation_map_cache_ready_922;
 #endif
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 RAM 0x20077419: set on every reflash in the map state (0x566c54), cleared by startup (0x56068e) and
+ * the exit page handler (0x567c48). RAM 0x20076ab8: navigation_map_reflash_index, the last basic info index taken
+ * in the map state (0x56705e), cleared at the same two places. */
+uint8_t g2_navigation_map_state_seen_1010;
+uint32_t g2_navigation_map_reflash_index_1010;
+#endif
 uint8_t g2_nav_flag_20074fe7;                        /* RAM 0x20074fe7 mode 1 walk / 2 bike */
 uint8_t g2_navigation_location_animating_20074fe8;   /* RAM 0x20074fe8 */
 uint8_t g2_navigation_mode_animating_20074fe9;       /* RAM 0x20074fe9 */
@@ -123,7 +130,7 @@ uint8_t g2_nav_buf_20329600[0x4674];                 /* RAM 0x20329600 mini map 
 uint8_t g2_navigation_mini_map_decode_2032dc74[NAV_MINI_MAP_SIZE]; /* RAM 0x2032dc74 BMP */
 uint8_t g2_nav_rotated_img_out_20339bb0[120 * 120];  /* RAM 0x20339bb0 shown pixels */
 g2_navigation_location_list_t g2_navigation_location_list_20376c38; /* RAM 0x20376c38 */
-g2_navigation_info_t g2_navigation_info_staging_2037bdd0; /* RAM 0x2037bdd0 */
+g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0; /* RAM 0x2037bdd0 */
 
 /* ---- navigation data / pb (ui/a-60-navigation-data, a-61-navigation-data) */
 /* NAV_TX_BUF_SIZE = 10000, NAV_MSG_SIZE = 0x2024 (g2_nav_msg_t). */

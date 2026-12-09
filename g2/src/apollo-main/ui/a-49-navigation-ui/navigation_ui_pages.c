@@ -114,6 +114,19 @@ typedef struct {
     uint32_t navigate_work_method; /* +0x188 */
 } g2_navigation_info_t;
 _Static_assert(sizeof(g2_navigation_info_t) == 0x18c, "navigation info record");
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 staging record at RAM 0x2037bdd0 (0x194 bytes; stock memsets at 0x5606c2, 0x56402e, 0x56776e and
+ * 0x5a2874): the basic info record plus the pb tag 10 map reflash index (data handler 0x5a2928). */
+typedef struct {
+    g2_navigation_info_t base;     /* +0x000 */
+    uint8_t has_index;             /* +0x18c */
+    uint8_t reserved_18d[3];
+    uint32_t index;                /* +0x190 */
+} g2_navigation_info_staging_t;
+_Static_assert(sizeof(g2_navigation_info_staging_t) == 0x194, "navigation info staging record");
+#else
+typedef g2_navigation_info_t g2_navigation_info_staging_t;
+#endif
 
 /* UI navigation record (RAM 0x202c0d70, 0x13258 bytes, ROM 0x54687c). */
 typedef struct {
@@ -130,12 +143,19 @@ typedef struct {
     uint32_t max_map_size;                     /* +0x47f0 */
     uint32_t max_map_compress_mode;            /* +0x47f4 */
     uint8_t max_map_data[NAV_MAX_MAP_SIZE];    /* +0x47f8 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10: basic info pb tag 10 (map reflash index), copied in by
+     * navigation_ui_sync_navigation_info 0x56401a; the record memset is 0x13260 (0x5606f2). */
+    uint8_t basic_info_has_index;              /* +0x13258 */
+    uint8_t reserved_13259[3];
+    uint32_t basic_info_index;                 /* +0x1325c */
+#endif
 } g2_navigation_ui_data_t;
 _Static_assert(offsetof(g2_navigation_ui_data_t, mini_map_ready) == 0x18c, "mini map flag");
 _Static_assert(offsetof(g2_navigation_ui_data_t, mini_map_data) == 0x19c, "mini map data");
 _Static_assert(offsetof(g2_navigation_ui_data_t, max_map_ready) == 0x47ed, "max map flag");
 _Static_assert(offsetof(g2_navigation_ui_data_t, max_map_data) == 0x47f8, "max map data");
-_Static_assert(sizeof(g2_navigation_ui_data_t) == 0x13258, "navigation ui record");
+_Static_assert(sizeof(g2_navigation_ui_data_t) == G2_FW_SINCE(2, 2, 10, 10, 0x13260, 0x13258), "navigation ui record");
 
 /* RAM state. */
 extern void *g2_navigation_mutex;                                   /* RAM 0x2007471c */
@@ -158,7 +178,7 @@ extern const char *g2_navigation_mode_names_20002d00[NAV_MODE_COUNT]; /* RAM .da
 extern uint8_t g2_navigation_ui_state_20074fed;                     /* RAM 0x20074fed */
 extern uint8_t g2_navigation_location_animating_20074fe8;           /* RAM 0x20074fe8 */
 extern uint8_t g2_navigation_mode_animating_20074fe9;               /* RAM 0x20074fe9 */
-extern g2_navigation_info_t g2_navigation_info_staging_2037bdd0;    /* RAM 0x2037bdd0 */
+extern g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0;    /* RAM 0x2037bdd0 */
 extern g2_navigation_ui_data_t g2_navigation_ui_data_202c0d70;      /* RAM 0x202c0d70 */
 extern uint8_t g2_navigation_mini_map_decode_2032dc74[NAV_MINI_MAP_SIZE]; /* RAM 0x2032dc74 */
 extern uint8_t g2_navigation_max_map_decode_202f3a44[NAV_MAX_MAP_SIZE];   /* RAM 0x202f3a44 */
@@ -799,7 +819,12 @@ static void copy_info_text(char *dst, const char *src)
  * when nothing is pending. */
 void navigation_ui_sync_navigation_info_5495a8(void)
 {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    g2_navigation_info_staging_t *stage = &g2_navigation_info_staging_2037bdd0;
+    g2_navigation_info_t *src = &stage->base;
+#else
     g2_navigation_info_t *src = &g2_navigation_info_staging_2037bdd0;
+#endif
     g2_navigation_info_t *dst = &g2_navigation_ui_data_202c0d70.info;
 
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
@@ -813,7 +838,14 @@ void navigation_ui_sync_navigation_info_5495a8(void)
         copy_info_text(dst->eta_time, src->eta_time);
         copy_info_text(dst->speed, src->speed);
         dst->navigate_work_method = src->navigate_work_method;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        /* 2.2.10.10 0x56401a: the map reflash index goes to the tail of the UI record. */
+        g2_navigation_ui_data_202c0d70.basic_info_has_index = stage->has_index;
+        g2_navigation_ui_data_202c0d70.basic_info_index = stage->index;
+        (void)aeabi_memset_43c0e4(stage, sizeof *stage, 0);
+#else
         (void)aeabi_memset_43c0e4(src, sizeof *src, 0);
+#endif
     } else {
         dst->valid = 0u;
     }

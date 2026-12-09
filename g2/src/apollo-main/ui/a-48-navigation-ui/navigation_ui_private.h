@@ -121,6 +121,19 @@ typedef struct {
     uint32_t navigate_work_method; /* +0x188 1: no speed, alternative clock icon */
 } g2_navigation_info_t;
 _Static_assert(sizeof(g2_navigation_info_t) == 0x18c, "navigation info record");
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 staging record at RAM 0x2037bdd0 (0x194 bytes; stock memsets at 0x5606c2, 0x56402e, 0x56776e and
+ * 0x5a2874): the basic info record plus the pb tag 10 map reflash index (data handler 0x5a2928). */
+typedef struct {
+    g2_navigation_info_t base;     /* +0x000 */
+    uint8_t has_index;             /* +0x18c */
+    uint8_t reserved_18d[3];
+    uint32_t index;                /* +0x190 */
+} g2_navigation_info_staging_t;
+_Static_assert(sizeof(g2_navigation_info_staging_t) == 0x194, "navigation info staging record");
+#else
+typedef g2_navigation_info_t g2_navigation_info_staging_t;
+#endif
 
 /* UI navigation record (RAM 0x202c0d70, 0x13258 bytes). */
 typedef struct {
@@ -137,9 +150,16 @@ typedef struct {
     uint32_t max_map_size;                     /* +0x47f0 */
     uint32_t max_map_compress_mode;            /* +0x47f4 */
     uint8_t max_map_data[NAV_MAX_MAP_SIZE];    /* +0x47f8 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10: basic info pb tag 10 (map reflash index), copied in by
+     * navigation_ui_sync_navigation_info 0x56401a; the record memset is 0x13260 (0x5606f2). */
+    uint8_t basic_info_has_index;              /* +0x13258 */
+    uint8_t reserved_13259[3];
+    uint32_t basic_info_index;                 /* +0x1325c */
+#endif
 } g2_navigation_ui_data_t;
 _Static_assert(offsetof(g2_navigation_ui_data_t, max_map_ready) == 0x47ed, "max map flag");
-_Static_assert(sizeof(g2_navigation_ui_data_t) == 0x13258, "navigation ui record");
+_Static_assert(sizeof(g2_navigation_ui_data_t) == G2_FW_SINCE(2, 2, 10, 10, 0x13260, 0x13258), "navigation ui record");
 
 /* lv_anim_t (LVGL 9.3 fork) as laid out on the stock 0x60-byte frame. */
 typedef struct {
@@ -362,6 +382,10 @@ extern void *g2_navigation_calibrate_label_20074804;       /* RAM 0x20074804 */
 extern uint32_t g2_nav_compass_enabled_20074808;    /* RAM 0x20074808 */
 extern int32_t g2_nav_compass_heading_2007480c;     /* RAM 0x2007480c degrees */
 extern uint8_t g2_navigation_flag_20074fe6;                /* RAM 0x20074fe6 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern uint8_t g2_navigation_map_state_seen_1010;       /* 2.2.10.10 RAM 0x20077419 */
+extern uint32_t g2_navigation_map_reflash_index_1010;   /* 2.2.10.10 RAM 0x20076ab8 */
+#endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern uint8_t g2_navigation_map_cache_ready_922;          /* RAM 0x20077398 */
 #endif
@@ -384,7 +408,7 @@ extern uint8_t g2_navigation_max_map_decode_202f3a44[NAV_MAX_MAP_SIZE]; /* RAM 0
 extern uint8_t g2_nav_buf_20329600[0x4674];         /* RAM 0x20329600 */
 extern uint8_t g2_navigation_mini_map_decode_2032dc74[NAV_MINI_MAP_SIZE]; /* RAM 0x2032dc74 BMP */
 extern g2_navigation_location_list_t g2_navigation_location_list_20376c38;          /* RAM 0x20376c38 */
-extern g2_navigation_info_t g2_navigation_info_staging_2037bdd0;          /* RAM 0x2037bdd0 */
+extern g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0;          /* RAM 0x2037bdd0 */
 extern const void *audio_uart_ring_primary_head_cell; /* RAM 0x200746dc: active lv_font_t * */
 
 /* ROM lv_image_dsc_t (cf 0x19 L8 header word 0x619). */

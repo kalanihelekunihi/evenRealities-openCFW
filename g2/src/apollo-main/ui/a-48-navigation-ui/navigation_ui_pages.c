@@ -192,14 +192,18 @@ int32_t navigation_ui_startup_page_create_545d18(void *parent, const uint8_t *ms
     g2_navigation_var_200747fc = 0u;
     g2_navigation_flag_20074fea = 0u;
     g2_navigation_flag_20074feb = 0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    g2_navigation_map_state_seen_1010 = 0u;     /* 2.2.10.10 0x56068e */
+    g2_navigation_map_reflash_index_1010 = 0u;  /* 2.2.10.10 0x560696 */
+#endif
 
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
     g2_nav_var_20074758 = 0u;
     audio_uart_buffer_zero(&g2_navigation_location_list_20376c38, 0x55cu, 0u);
-    audio_uart_buffer_zero(&g2_navigation_info_staging_2037bdd0, 0x18cu, 0u);
+    audio_uart_buffer_zero(&g2_navigation_info_staging_2037bdd0, G2_FW_SINCE(2, 2, 10, 10, 0x194u, 0x18cu), 0u);
     audio_uart_buffer_zero(g2_nav_buf_20329600, 0x4674u, 0u);
     audio_uart_buffer_zero(g2_nav_buf_202e4fc8, 0xea7cu, 0u);
-    audio_uart_buffer_zero(&g2_navigation_ui_data_202c0d70, 0x13258u, 0u);
+    audio_uart_buffer_zero(&g2_navigation_ui_data_202c0d70, G2_FW_SINCE(2, 2, 10, 10, 0x13260u, 0x13258u), 0u);
     (void)osMutexRelease(g2_navigation_mutex);
 
     g2_navigation_map_page_200747bc = NULL;

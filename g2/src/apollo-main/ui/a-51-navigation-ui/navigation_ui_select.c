@@ -331,6 +331,11 @@ static const char mode_down_last_s[] = "[navigation.ui]Mode DOWN: At last item, 
 static const char mode_unknown[] = "Mode inject event: unknown event type"; /* ROM 0x74baa4 */
 static const char mode_unknown_s[] = "[navigation.ui]Mode inject event: unknown event type"; /* ROM 0x7208d8 */
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern uint8_t g2_navigation_map_state_seen_1010;       /* 2.2.10.10 RAM 0x20077419 */
+extern uint32_t g2_navigation_map_reflash_index_1010;   /* 2.2.10.10 RAM 0x20076ab8 */
+#endif
+
 uint32_t navigation_ui_exit_page_handler_54c268(void)
 {
     NAV_LOG(4, fn_exit, G2_FW_SINCE(2, 2, 10, 10, 3424u, G2_FW_SINCE(2, 2, 9, 22, 0xd47u, 0xb65u)), LOG_FLAGS(4, 0), exit_msg, exit_msg_s);
@@ -355,6 +360,10 @@ uint32_t navigation_ui_exit_page_handler_54c268(void)
     g2_navigation_mode_scroll_offset_200747b8 = 0;
     (void)aeabi_memset_43c0e4(&g2_navigation_location_list_20376c38, sizeof g2_navigation_location_list_20376c38, 0);
     g2_nav_var_20074758 = 0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    g2_navigation_map_state_seen_1010 = 0u;     /* 2.2.10.10 0x567c48 */
+    g2_navigation_map_reflash_index_1010 = 0u;  /* 2.2.10.10 0x567c50 */
+#endif
     return 0u;
 }
 

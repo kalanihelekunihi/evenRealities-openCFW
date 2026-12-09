@@ -84,6 +84,13 @@ typedef struct {
     char eta_time[0x40];                  /* +0x108 */
     char speed[0x40];                     /* +0x148 */
     uint32_t navigate_work_method;        /* +0x188 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 descriptor 0x7a67cc: tag 9 is a bool at +0x18c (not read here), new tag 10 an optional u32. */
+    uint8_t field_tag9;                   /* +0x18c */
+    uint8_t has_map_reflash_index;        /* +0x18d */
+    uint8_t reserved_18e[2];
+    uint32_t map_reflash_index;           /* +0x190 */
+#endif
 } g2_nav_pb_basic_info_t;
 
 /* type 8: mini map fragment */
@@ -138,6 +145,10 @@ _Static_assert(offsetof(g2_nav_pb_msg_t, u.location_list.name) == 0x00a, "locati
 _Static_assert(offsetof(g2_nav_pb_msg_t, u.location_list.icon_index) == 0x50c, "location icons");
 _Static_assert(offsetof(g2_nav_pb_msg_t, u.error_info.value) == 0x048, "error info value");
 _Static_assert(offsetof(g2_nav_pb_msg_t, u.basic_info.navigate_work_method) == 0x188, "work method");
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+_Static_assert(offsetof(g2_nav_pb_msg_t, u.basic_info.has_map_reflash_index) == 0x18d, "tag 10 has flag");
+_Static_assert(offsetof(g2_nav_pb_msg_t, u.basic_info.map_reflash_index) == 0x190, "tag 10 value");
+#endif
 _Static_assert(offsetof(g2_nav_pb_msg_t, u.mini_map.bytes) == 0x00e, "mini map bytes");
 _Static_assert(offsetof(g2_nav_pb_msg_t, u.mini_map.param_2010) == 0x2010, "mini map params");
 _Static_assert(offsetof(g2_nav_pb_msg_t, u.mini_map.param_2020) == 0x2020, "mini map tail");
@@ -188,6 +199,19 @@ typedef struct {
     uint32_t navigate_work_method; /* +0x188 */
 } g2_navigation_info_t;
 _Static_assert(sizeof(g2_navigation_info_t) == 0x18c, "navigation info record");
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 staging record at RAM 0x2037bdd0 (0x194 bytes; stock memsets at 0x5606c2, 0x56402e, 0x56776e and
+ * 0x5a2874): the basic info record plus the pb tag 10 map reflash index (data handler 0x5a2928). */
+typedef struct {
+    g2_navigation_info_t base;     /* +0x000 */
+    uint8_t has_index;             /* +0x18c */
+    uint8_t reserved_18d[3];
+    uint32_t index;                /* +0x190 */
+} g2_navigation_info_staging_t;
+_Static_assert(sizeof(g2_navigation_info_staging_t) == 0x194, "navigation info staging record");
+#else
+typedef g2_navigation_info_t g2_navigation_info_staging_t;
+#endif
 
 /* UI navigation record (RAM 0x202c0d70). */
 typedef struct {
@@ -204,10 +228,17 @@ typedef struct {
     uint32_t max_map_size;                     /* +0x47f0 */
     uint32_t max_map_compress_mode;            /* +0x47f4 */
     uint8_t max_map_data[NAV_MAX_MAP_SIZE];    /* +0x47f8 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10: basic info pb tag 10 (map reflash index), copied in by
+     * navigation_ui_sync_navigation_info 0x56401a; the record memset is 0x13260 (0x5606f2). */
+    uint8_t basic_info_has_index;              /* +0x13258 */
+    uint8_t reserved_13259[3];
+    uint32_t basic_info_index;                 /* +0x1325c */
+#endif
 } g2_navigation_ui_data_t;
 _Static_assert(offsetof(g2_navigation_ui_data_t, mini_map_data) == 0x19c, "mini map data");
 _Static_assert(offsetof(g2_navigation_ui_data_t, max_map_ready) == 0x47ed, "max map flag");
-_Static_assert(sizeof(g2_navigation_ui_data_t) == 0x13258, "navigation ui record");
+_Static_assert(sizeof(g2_navigation_ui_data_t) == G2_FW_SINCE(2, 2, 10, 10, 0x13260, 0x13258), "navigation ui record");
 
 /* Mini map reassembly cache (RAM 0x20329600, 0x4674 bytes). */
 typedef struct {
@@ -258,7 +289,7 @@ extern uint8_t g2_navigation_pb_rx_msg_20356db0[NAV_MSG_SIZE];          /* RAM 0
 extern uint8_t g2_nav_msg_shared_20358dd4[NAV_MSG_SIZE];          /* RAM 0x20358dd4 */
 extern uint8_t g2_nav_tx_buf_20350430[NAV_TX_BUF_SIZE];       /* RAM 0x20350430 */
 extern g2_navigation_location_list_t g2_navigation_location_list_20376c38; /* RAM 0x20376c38 */
-extern g2_navigation_info_t g2_navigation_info_staging_2037bdd0;       /* RAM 0x2037bdd0 */
+extern g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0;       /* RAM 0x2037bdd0 */
 extern g2_navigation_ui_data_t g2_navigation_ui_data_202c0d70;          /* RAM 0x202c0d70 */
 extern uint8_t g2_nav_buf_20329600[0x4674];                             /* RAM 0x20329600 mini map cache */
 extern uint8_t g2_nav_buf_202e4fc8[0xea7c];                             /* RAM 0x202e4fc8 max map cache */
@@ -782,11 +813,19 @@ int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)
         break;
 
     case NAV_RX_BASIC_INFO: {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        g2_navigation_info_t *info = &g2_navigation_info_staging_2037bdd0.base;
+#else
         g2_navigation_info_t *info = &g2_navigation_info_staging_2037bdd0;
+#endif
         const g2_nav_pb_basic_info_t *in = &msg->u.basic_info;
 
         (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        (void)aeabi_memset_43c0e4(&g2_navigation_info_staging_2037bdd0, sizeof g2_navigation_info_staging_2037bdd0, 0);
+#else
         (void)aeabi_memset_43c0e4(info, sizeof *info, 0);
+#endif
         info->valid = 1u;
         info->field_04 = in->turn_icon;
         (void)audio_queue_copy_bytes(info->distance, in->distance, g2_log_module_length(in->distance));
@@ -797,6 +836,16 @@ int32_t navigation_data_dispatch(const uint8_t *data, uint32_t len)
         (void)audio_queue_copy_bytes(info->eta_time, in->eta_time, g2_log_module_length(in->eta_time));
         (void)audio_queue_copy_bytes(info->speed, in->speed, g2_log_module_length(in->speed));
         info->navigate_work_method = in->navigate_work_method;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        /* 2.2.10.10 0x5a2928: pb tag 10 (map reflash index) when present, else 0. */
+        if (in->has_map_reflash_index == 1u) {
+            g2_navigation_info_staging_2037bdd0.has_index = 1u;
+            g2_navigation_info_staging_2037bdd0.index = in->map_reflash_index;
+        } else {
+            g2_navigation_info_staging_2037bdd0.has_index = 0u;
+            g2_navigation_info_staging_2037bdd0.index = 0u;
+        }
+#endif
         (void)osMutexRelease(g2_navigation_mutex);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 1010u, 1003u), 0x0c800000u, msg_road, info->road_name, info->navigate_work_method);

@@ -409,7 +409,31 @@
 - Bar t13 (BARDONE 20:42, log v221010/bar-t13.log): 922 bin identical to t2 (and t12), ident SAMEDIFF,
   2723/2723; old builds SAME; 1010 build+link rc=0 (3822684 bytes), paired match RC=0, DFU_SAME, faults 0.
 
+## 2026-12-08 21:10 CST: feature 7 (navigation basic info map reflash index, pb tag 10)
+- The added span 0x564ccc (1654 B) is not new code: it is the head of navigation_ui_reflash_page_handler,
+  922 0x5623a0 (11444) -> 2.2.10.10 0x564ccc (11816). functions.tsv starts the 2.2.10.10 body at the inner label
+  0x565342; remap.tsv row added. Whole-body diff (v221010/nav_reflash_diff.out): bl target multiset equal except
+  3 new log calls; the real changes are the ones below.
+- pb: basic info descriptor (2.2.10.10 0x7a67cc, fields 0x707318) gets tag 10, optional uint32 at +0x18c with
+  its has flag 3 bytes before (0x30011229 0x0004018c); count/largest 9 -> 10; the root's basic info submessage
+  size 0x18c -> 0x190 (fields 0x6ed198). All other descriptors walked identical (v221010/pbwalk.py).
+- Data handler 0x5a2928: the staging record (now 0x194 bytes) takes has_index/index from tag 10, else 0/0.
+- Sync 0x56401a: index flag/value copied to a new tail of the UI record (+0x13258 / +0x1325c, record memset
+  0x13260); staging memset 0x194 at all four sites (0x5606c2, 0x56402e, 0x56776e, 0x5a2874).
+- Reflash handler: entering the map state (state 5) sets RAM 0x20077419 (0x566c54); a basic info in the map state
+  that carries an index stores it in navigation_map_reflash_index 0x20076ab8 (0x566ffc, line 3146). In the route
+  loading state (state 1), once 0x20077419 is set, a basic info whose index is greater than
+  navigation_map_reflash_index is logged (lines 2952/2954) and dropped before the map page is built (0x566662).
+  Startup (0x56068e) and the exit page handler (0x567c48) clear both.
+- objdump: descriptor words, the 0x18d/0x190 copy, the 0x13258/0x1325c stores, 404-byte memsets, lines
+  2952/2954/3146 and the unsigned compare (bcs) present.
+- Bar t14 (BARDONE 21:09, log v221010/bar-t14.log): 922 bin identical to t2 (and t13), ident SAMEDIFF,
+  2723/2723; old builds SAME; 1010 build+link rc=0 (3823428 bytes), paired match RC=0, DFU_SAME, HCI 924,
+  faults 0.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
   0x475744. It is the block getter, not a DM state accessor.
+- 0x005623A0 -> 0x00565342 "navigation_ui_reflash_page_handler" (changed, 0.852): the 2.2.10.10 function starts at
+  0x564ccc; 0x565342 is an inner label. Re-paired in remap.tsv.

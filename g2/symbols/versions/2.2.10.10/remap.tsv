@@ -6,3 +6,4 @@ old_address	old_size	new_address	new_size	name	replaces	note
 0x004C4EA6	708	0x004C6FA8	708	appSlaveResolvedAddrInd	0x004C4EA6	functions.tsv sizes are 422/708; the 922 body runs to 0x4c516a (pop at 0x4c5168). With equal ranges only the four log line immediates differ
 0x00471F5E	298	0x00472806	414	FUN_00471f5e	0x00471F5E	the functions.tsv row covers two functions (0x471f5e and 0x472088); first-10-instruction match 0x471f5e -> 0x472806
 0x00472088	7336	0x004729A4	9256	FUN_00472088	0x00471F5E	second function of the merged FUN_00471f5e row (DM/ATT event dispatcher), ends at 0x473d30 in 922; functions.tsv paired the merged row with 0x4729a4
+0x005623A0	11444	0x00564CCC	11816	navigation_ui_reflash_page_handler	0x005623A0	one function in both images; functions.tsv starts the 2.2.10.10 body at 0x565342 (an inner label), so its first 1654 bytes 0x564ccc..0x565342 showed up as an added span

@@ -27,12 +27,16 @@ static const uint32_t field_info_756c24[8] = {
     0x2014220du, 0x00040508u, 0x00011211u, 0x00010558u,
 };
 /* ROM 0x6f469c */
-static const uint32_t field_info_6f469c[18] = {
+static const uint32_t field_info_6f469c[G2_FW_SINCE(2, 2, 10, 10, 20, 18)] = {
     0x00011205u, 0x00040000u, 0x00011709u, 0x00400004u,
     0x0001170du, 0x00400044u, 0x00011711u, 0x00400084u,
     0x00011715u, 0x004000c4u, 0x00011719u, 0x00400104u,
     0x0001171du, 0x00400144u, 0x00011221u, 0x00040184u,
     0x00011225u, 0x00010188u,
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 descriptor 0x7a67cc / fields 0x707318: tag 10, optional uint32 at +0x18c, has flag 3 bytes before. */
+    0x30011229u, 0x0004018cu,
+#endif
 };
 /* ROM 0x6d3aac */
 static const uint32_t field_info_6d3aac[36] = {
@@ -75,7 +79,7 @@ static const uint32_t field_info_6d2d10[G2_FW_SINCE(2, 2, 9, 22, 48, 40)] = {
     0x0001120au, 0x00000000u, 0x00000001u, 0x00000001u,
     0x0001380eu, 0x00000002u, 0x00000004u, 0x00000048u,
     0x00013812u, 0x00000002u, 0x00000004u, 0x0000055cu,
-    0x00013816u, 0x00000002u, 0x00000004u, 0x0000018cu,
+    0x00013816u, 0x00000002u, 0x00000004u, G2_FW_SINCE(2, 2, 10, 10, 0x00000190u, 0x0000018cu), /* 2.2.10.10 0x6ed198: basic info grows by tag 10 */
     0x0001381au, 0x00000002u, 0x00000004u, 0x00002020u,
     0x0001381eu, 0x00000002u, 0x00000004u, 0x00001018u,
     0x00013822u, 0x00000002u, 0x00000004u, 0x0000004cu,
@@ -142,7 +146,7 @@ static const pb_msgdesc_t g2_pb_msgdesc_7797cc = {
     field_info_756c24, submsg_info_78f2d4, NULL, NULL, 4u, 0u, 4u};
 /* ROM 0x779814 */
 static const pb_msgdesc_t g2_pb_msgdesc_779814 = {
-    field_info_6f469c, submsg_info_78f2dc, NULL, NULL, 9u, 0u, 9u};
+    field_info_6f469c, submsg_info_78f2dc, NULL, NULL, G2_FW_SINCE(2, 2, 10, 10, 10u, 9u), 0u, G2_FW_SINCE(2, 2, 10, 10, 10u, 9u)};
 /* ROM 0x77982c */
 static const pb_msgdesc_t g2_pb_msgdesc_77982c = {
     field_info_6d3aac, submsg_info_78f2e0, NULL, NULL, 9u, 0u, 9u};
