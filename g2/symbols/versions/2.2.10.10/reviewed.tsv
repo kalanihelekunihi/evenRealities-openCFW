@@ -263,3 +263,4 @@ new_address	name	verdict	note
 0x00616D74	UX_LocalProductionSyncHandler	removed row: found at 0x616d74 (922 0x614084, 872 B)	hialign (922 vs 1010 above 0x600000): code equal incl. log-line immediates; only literal-pool words differ
 0x006170DC	UX_SettingsCommonDataHandler	removed row: found at 0x6170dc (922 0x6143ec, 84 B)	hialign (922 vs 1010 above 0x600000): code equal incl. log-line immediates; only literal-pool words differ
 0x00617130	UX_LocalSettingsSyncHandler	removed row: found at 0x617130 (922 0x614440, 488 B)	hialign (922 vs 1010 above 0x600000): code equal incl. log-line immediates; only literal-pool words differ
+0x00464E48	literal_pool_0x464d50	equivalent	added unit 0x464e48 (212 B): literal pool of menu_scroll_to_opposite_end 0x464d50 (ported as menu_scroll_to_opposite_end_4649d0, line 1331; reviewed row 0x464D50); no code

@@ -22,6 +22,10 @@ static const char bottom_short[] =
     "[conversate.ui]Reached bottom button during scroll, stopping at index %d";
 static const char no_next[] = "No next button found";
 static const char no_next_short[] = "[conversate.ui]No next button found";
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+static const char not_ready[] = "Prep note list UI is not ready";
+static const char not_ready_short[] = "[conversate.ui]Prep note list UI is not ready";
+#endif
 
 static uint32_t ui_word(uint32_t offset) {
     const volatile uint8_t *const ui =
@@ -43,6 +47,17 @@ uint32_t audio_conversate_ui_route_5b5bf0(uint32_t state, uint32_t value) {
     const uint8_t *const replies = audio_conversate_reply_list_get_5b43e8();
     if (replies == 0 || *(const uint16_t *)(const void *)replies == 0u)
         return 0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x5cff44 (scroll_down 0x5cff2c): list/focus objects must exist (line 234). */
+    if (ui_word(0x64u) == 0u || ui_word(0x80u) == 0u) {
+        if (audio_log_flags() & 2u)
+            audio_log_extended(1u, module, source, function, 234u, not_ready);
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            (void)compressed_log_output(0x04000000u, not_ready_short,
+                                        not_ready_short);
+        return UINT32_MAX;
+    }
+#endif
 
     const uint32_t index = ui_word(0x84u);
     const uint32_t last =

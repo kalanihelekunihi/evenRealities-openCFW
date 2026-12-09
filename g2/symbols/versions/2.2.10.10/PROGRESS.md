@@ -1100,7 +1100,23 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 05:20 CST: menu focus (added units 0x5cfe86, 0x464e48)
+
+- 0x5cfe86 (54 B) is the new readiness check in conversate_ui_action_menu_page_scroll_up (2.2.10.10
+  0x5cfe86..0x5cff2a, 2.2.9.22 0x5cd23a): after the replies check, if the list object (ctx+0x64) or the
+  focus object (ctx+0x80) is null it logs "Prep note list UI is not ready" (level 1, line 202, compressed
+  flags 0x04000000) and returns -1. scroll_down (2.2.10.10 0x5cff2c, 2.2.9.22 0x5cd294) has the same check
+  at line 234, before the bottom check. Ported in conversate_ui_route_5b5b96.c and
+  conversate_ui_menu_scroll_down_5b5bf0.c, gated G2_FW_AT_LEAST(2,2,10,10).
+- 0x464e48 (212 B) is the literal pool after menu_scroll_to_opposite_end 0x464d50, already ported; reviewed row.
+- Bar t52 (BARDONE 05:24, log v221010/bar-t52.log): 922 bin identical to t2 (and t51), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3827372 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 2.2.10.10 functions.tsv names 2.2.9.22 0x5cd23a / 0x5cd294 as conversate menu focus/event callbacks
+  (conversate_ui_menu_focus_callback mapped to 0x5cfebc); they are conversate_ui_action_menu_page_scroll_up /
+  scroll_down, and their 2.2.10.10 starts are 0x5cfe86 / 0x5cff2c.
 - 2.2.10.10 functions.tsv marks 125 rows as removed that still exist in stock 2.2.10.10 (see the 05:05 section
   and the "removed row" entries in reviewed.tsv for their 1010 addresses).
 - 2.2.10.10 functions.tsv News_Widget_ext_init starts at 0x50A25E; the real prologue is at 0x50A244 (26 B of
