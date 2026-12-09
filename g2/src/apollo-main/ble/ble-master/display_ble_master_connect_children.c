@@ -64,8 +64,26 @@ uint32_t audio_ble_master_auth_mode_set(uint8_t mode) {
     if(mode<0x5au) audio_ble_master_auth_mode=mode;
     return audio_ble_master_auth_mode!=0u;
 }
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+extern int32_t g2_lfs_memcmp(const void *, const void *, uint32_t); /* 922 0x47cebc */
+static const uint8_t schedule_cleared_target[6]={0xffu,0xffu,0xffu,0xffu,0xffu,0xffu}; /* 922 ROM 0x7b6928 */
+static const char schedule_function[]="_masterScheduleConnectWithRetryFlag";
+#endif
 /* Stock 0x004A2618 (central_schedule_master_connect_004a2618) */
 void audio_ble_master_schedule_connect(uint32_t delay,uint8_t use_alternate_event) {
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    /* 2.2.9.22 0x4b2c60 / 2.2.10.10 0x4b4b30: an unpaired (all-0xff) target is never scheduled. */
+    if(g2_lfs_memcmp(audio_ble_master_target_address,schedule_cleared_target,6u)==0) {
+        if(audio_log_flags()&2u)
+            audio_log_extended(2u,module,source,schedule_function,G2_FW_SINCE(2, 2, 10, 10, 3858u, 3300u),
+                "[RECONN] schedule skipped: target cleared (unpaired)");
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
+            (void)compressed_log_output(0x08000000u,
+                "[ble.master][RECONN] schedule skipped: target cleared (unpaired)",
+                "[ble.master][RECONN] schedule skipped: target cleared (unpaired)");
+        return;
+    }
+#endif
     audio_ble_master_cancel_retry();
     audio_ble_master_connect_state=2u;
     uint32_t event=use_alternate_event?0x81u:1u;

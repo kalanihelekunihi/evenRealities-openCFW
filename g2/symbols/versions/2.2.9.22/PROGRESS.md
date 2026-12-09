@@ -4158,3 +4158,21 @@ Checked like the removed-noC rows. The tools were rmscan.py (whole-image normali
 - Note (17:38 CST): with the 922 callbacks wired, the pre-922 onboarding chain (004A9EDC ProcessStart,
   004AA270, 004A97EA key replay, the old done callbacks; about 4 KB) has no 922 caller left and is no longer
   linked into the 922 image. 922 uses Onboarding_ProcessStart_4bb6e0 instead. Older builds are unchanged.
+
+### 2026-12-09 07:09 CST: schedule skip for a cleared target (bar t56; new 922 reference t56)
+- Stock 922 _masterScheduleConnectWithRetryFlag (0x4b2c60; 2.2.10.10 0x4b4b30) first compares the target
+  address (0x200003c4) with six 0xff bytes (ROM 0x7b6928, memcmp 0x47cebc). If the target is cleared
+  (unpaired) it logs "[RECONN] schedule skipped: target cleared (unpaired)" (level 2, line 3300 / 3858,
+  compact 0x08000000) and returns before cancel_retry, connect_state = 2 and the delayed connect event.
+  Ours (audio_ble_master_schedule_connect, display_ble_master_connect_children.c) had no check. Ported,
+  gated G2_FW_AT_LEAST(2,2,9,22); the 2.2.10.10 build gets the same code with line 3858.
+- Bar t56 (BARDONE 07:09, log build/ws-app-20261122/v221010/bar-t56.log): 2723/2723, 19 unresolved ok; ident
+  SAMEDIFF; old builds v2.2.8.4 / v2.2.7.14 / v2.2.6.10 byte-identical to t55; 922 sim match RC=0, DFU_SAME,
+  faults 0; 1010 build+link rc=0 (3827724 bytes), paired match RC=0, DFU_SAME, faults 0. The 922 binary
+  changes vs t55 (intended). New 922 reference: t56 (v221010/bin922-t56.bin, elf922-t56.elf).
+- Whole-function diff t55 -> t56 (v221010/elfdiff.py: every FUNC symbol, addresses, pool words and movw/movt
+  address halves masked; output v221010/elfdiff922-t56.out): 3 of 9865 functions differ.
+  - audio_ble_master_schedule_connect: the new memcmp + log + early return (intended; matches stock 0x4b2c60).
+  - audio_hub_semantic_motion_period_4a4ec0, xPortIsInsideInterrupt: one trailing 2-byte alignment pad
+    dropped (layout shift); instructions unchanged.
+  - New data: schedule_cleared_target (6 x 0xff), schedule_function ("_masterScheduleConnectWithRetryFlag").
