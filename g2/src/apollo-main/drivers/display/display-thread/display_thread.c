@@ -22,6 +22,9 @@ extern void SVC_Settings_AutoBrightnessClose(void);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 extern void menu_display_off_clear_468cac(void); /* 2.2.9.22 0x468cac (menu_page.c) */
 #endif
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void display_fade_mask_destroy_46a0a0(void); /* 2.2.10.10 0x46a0a0 (generic_animation.c) */
+#endif
 extern void SVC_Settings_SaveSettingConfigToKVCheck(void);
 extern void audio_uart_display_service_prepare(void); /* 0x44227e */
 extern void *audio_uart_display_application_init(void); /* 0x44ff38 */
@@ -100,6 +103,9 @@ static void shutdown_display(void) {
     log0(3u,G2_FW_SINCE(2, 2, 10, 10, 933u, G2_FW_SINCE(2, 2, 9, 22, 0x345u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x345u, 0x343u))),e,c);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     menu_display_off_clear_468cac(); /* 2.2.9.22 0x4458b4: clear the menu display-off flag first */
+#endif
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    display_fade_mask_destroy_46a0a0(); /* 2.2.10.10 0x445bd8 */
 #endif
     SVC_Settings_AutoBrightnessClose();
     driver_call(4u);driver_call(16u);

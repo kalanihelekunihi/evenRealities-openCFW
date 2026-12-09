@@ -986,6 +986,32 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3825132 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 04:00 CST: display fade mask (added unit 0x469ea4, new feature)
+- 2.2.10.10 adds a full-screen black mask on lv_layer_top (generic_animation.c, RAM 0x20076904; stock function
+  display_fade_mask_create 0x469eac, log line 533 "display fade mask create failed").
+  - Fade-out 0x469f6e (from menu_run_pending_exit_action "display off now", 0x468f3c, replacing the direct
+    Async_GraphicsDev_Deinit_Force): mask opacity 0 -> 255, 250 ms, ease-out; the completed_cb 0x469f56 deletes the
+    mask and calls Deinit_Force. With the panel already off (new getter 0x47b2ec, RAM 0x200767d0) or no mask,
+    Deinit_Force is called directly.
+  - Fade-in 0x469ff4 (menu_display_restore 0x469012, replacing the direct Init_Force): Init_Force, then 255 -> 0,
+    250 ms after a 150 ms delay, ease-in, completed_cb 0x469f64 deletes the mask. No-op if there is no mask and the
+    panel is on; Init_Force only if audio_log_wake_allowed (0x445332) is 0. A fresh mask is drawn with
+    lv_refr_now(NULL) (0x455df6) before power-up.
+  - Either fade started while the other runs takes the mask's current LV_STYLE_OPA (0x469824) as its start.
+  - Display-thread shutdown (0x445bd8, after menu_display_off_clear) stops and deletes the mask (0x46a0a0).
+  - LV_EVENT_DELETE (41) callback 0x469ea4 clears the pointer.
+- Ours: generic_animation.c (display_fade_*), menu_page.c (the two call sites), display_thread.c (shutdown),
+  display_deinit_force_47432c.c (displaydrv_hw_initialized_47b2ec), all gated 2.2.10.10. objdump checked: anim
+  fields (+0x04 exec, +0x10 completed, +0x20 path, +0x30 250, +0x34 act_time -150), LV_PCT(100) 0x20000064,
+  filter 41, ease_in / ease_out as in stock (0x4537c2 / 0x4537da).
+- Upstream LVGL helpers that stock 2.2.10.10 now links: lv_layer_top 0x452b74, lv_refr_now 0x455df6.
+- reviewed.tsv: 0x4697c8 (literal pool after Menu_ui_event_handler 0x4692ac).
+- Untestable on the simulator: the fade needs a menu "display off" on the panel; checked by disassembly.
+- After: added covered 40 of 72 units, 32 uncovered (5540 B).
+- Bar t46 (BARDONE 04:05, log v221010/bar-t46.log): 922 bin identical to t2 (and t45), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3825828 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00585270 -> 0x00587F34 "smpLogByteArray": the 2.2.10.10 address is mid-function; the function starts at
   0x587E74 (same 0x32 prologue offset as 922).

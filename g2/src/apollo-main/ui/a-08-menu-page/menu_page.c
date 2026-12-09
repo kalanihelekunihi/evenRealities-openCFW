@@ -1672,6 +1672,11 @@ extern int32_t async_send_input_event_to_peers_45accc(uint16_t event, uint32_t a
 extern uint32_t audio_system_alert_command_45a8ee(uint32_t target, uint32_t payload,
                                                   uint32_t length, uint32_t value); /* AsyncRequestDisplayStartUp, 922 0x45d380 */
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void display_fade_out_start_469f6e(void); /* generic_animation.c */
+extern void display_fade_in_start_469ff4(void);  /* generic_animation.c */
+#endif
+
 uint8_t g2_menu_pending_exit_922; /* RAM 0x2007738f: 1 display off, 2 system exit notify, 3 brightness app; set by menu_inject_event */
 uint8_t g2_menu_display_off_922;  /* RAM 0x20077390 */
 
@@ -1685,7 +1690,11 @@ void menu_run_pending_exit_action_468b64(void)
     if (action == 1u) {
         /* 2.2.9.22 ROM 0x7a2608 / 0x77e1dc */
         MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 2, 10, 10, 3432u, 3431u), 0x0c000000u, "MENU: display off now");
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        display_fade_out_start_469f6e(); /* 2.2.10.10 0x468f3c: fade to black, then power down */
+#else
         (void)audio_wear_child_47432c();
+#endif
         g2_menu_display_off_922 = 1u;
     } else if (action == 2u) {
         /* 2.2.9.22 ROM 0x78a388 / 0x7660c0 */
@@ -1707,7 +1716,11 @@ uint8_t menu_display_off_get_468c8a(void) { return g2_menu_display_off_922; }
 /* 2.2.9.22 0x468c92: power the display back up and clear the flag. */
 void menu_display_restore_468c92(void)
 {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    display_fade_in_start_469ff4(); /* 2.2.10.10 0x469012: power up, then fade the mask out */
+#else
     (void)audio_wear_child_474100();
+#endif
     g2_menu_display_off_922 = 0u;
 }
 

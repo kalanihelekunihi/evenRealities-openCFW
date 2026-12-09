@@ -114,3 +114,4 @@ new_address	name	verdict	note
 0x004CFD9C	ble_diag_watch_fire	ported	dle_watch_timeout_evt; 922 0x4cc724 with the 36-byte link stride only (unitcheck 3 hunks, all stride)
 0x004CFE84	ble_diag_watch_arm	ported	922 0x4cc7fa with the 36-byte link stride; other hunks are register allocation (same stores, same offsets)
 0x004CFEF8	ble_diag_watch_disarm	ported	922 0x4cc868 with the 36-byte link stride; other hunks are register allocation
+0x004697C8	literal_pool_Menu_ui_event_handler	equivalent	added unit 0x4692ac tail: literal pool of Menu_ui_event_handler (0x4692ac, unitcheck clean vs 922 0x468f2c); disassembles as data (ROM/RAM words), not code

@@ -405,3 +405,157 @@ void dispThread_Fadeout_Anim_Start_464242(void *object, uint32_t duration_ms)
     a.path_cb = lv_anim_path_ease_out;
     (void)audio_uart_lv_anim_start_450408(&a);
 }
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* ---- 2.2.10.10 display fade mask (new, 0x469ea4..0x46a0b8, RAM 0x20076904) ----
+ * The menu's "display off now" fades a full-screen black mask on the top layer in (0 -> 255,
+ * 250 ms, ease-out) and only then powers the panel down; menu_display_restore fades it out
+ * (255 -> 0, 250 ms after 150 ms, ease-in) after powering the panel up. A fade started while
+ * the other one runs continues from the mask's current opacity. */
+extern void *lv_layer_top(void);                                         /* 2.2.10.10 0x452b74 */
+extern void *lv_obj_create(void *parent);
+extern void lv_obj_remove_style_all(void *object);
+extern void lv_obj_set_size(void *object, int32_t width, int32_t height);
+extern void lv_obj_set_pos(void *object, int32_t x, int32_t y);
+extern uint32_t lv_color_black_4410a6(void);                             /* lv_color_black */
+extern void *lv_obj_add_event_cb(void *object, void (*cb)(void *e), uint32_t filter, void *user_data);
+extern uint32_t lv_obj_get_style_prop(const void *object, uint32_t part, uint32_t prop);
+extern uint8_t lv_anim_delete(void *var, void *exec_cb);
+extern void lv_refr_now(void *display);                                  /* 2.2.10.10 0x455df6 */
+extern uint32_t audio_wear_child_47432c(void);       /* Async_GraphicsDev_Deinit_Force, 2.2.10.10 0x47b318 */
+extern uint32_t audio_wear_child_474100(void);       /* Async_GraphicsDev_Init_Force, 2.2.10.10 0x47b0e8 */
+extern uint32_t displaydrv_hw_initialized_47b2ec(void);                  /* 2.2.10.10 0x47b2ec */
+extern uint32_t audio_log_wake_allowed(void);                            /* 2.2.10.10 0x445332 */
+
+static void *display_fade_mask; /* 2.2.10.10 RAM 0x20076904 */
+
+static const char fade_mask_fn[] = "display_fade_mask_create";                  /* 2.2.10.10 ROM 0x798158 */
+static const char fade_mask_failed[] = "display fade mask create failed";        /* 2.2.10.10 ROM 0x78beac */
+static const char fade_mask_failed_short[] =
+    "[generic.animation]display fade mask create failed";                       /* 2.2.10.10 ROM 0x751898 */
+
+/* 2.2.10.10 0x469ea4: LV_EVENT_DELETE (41) on the mask. */
+static void display_fade_mask_deleted_cb(void *e)
+{
+    (void)e;
+    display_fade_mask = NULL;
+}
+
+/* 2.2.10.10 0x469eac */
+static void *display_fade_mask_create(uint8_t opa)
+{
+    void *mask = lv_obj_create(lv_layer_top());
+    if (mask == NULL) {
+        log_error(fade_mask_fn, 533u, fade_mask_failed, fade_mask_failed_short);
+        return NULL;
+    }
+    lv_obj_remove_style_all(mask);
+    lv_obj_set_size(mask, 0x20000064, 0x20000064); /* LV_PCT(100) */
+    lv_obj_set_pos(mask, 0, 0);
+    audio_uart_page_44127e(mask, lv_color_black_4410a6(), 0u);
+    audio_uart_page_44129e(mask, 0xffu, 0u);
+    audio_uart_display_audio_reset_441488(mask, opa, 0u);
+    (void)lv_obj_add_event_cb(mask, display_fade_mask_deleted_cb, 41u, NULL);
+    return mask;
+}
+
+/* 2.2.10.10 0x469f4a: exec_cb, LV_STYLE_OPA on the main part. */
+static void display_fade_mask_set_opa(void *object, int32_t value)
+{
+    audio_uart_display_audio_reset_441488(object, (uint8_t)value, 0u);
+}
+
+/* 2.2.10.10 0x469824: lv_obj_get_style_opa(mask, 0) (LV_STYLE_OPA 98). */
+static uint8_t display_fade_mask_get_opa(void *object)
+{
+    return (uint8_t)lv_obj_get_style_prop(object, 0u, 98u);
+}
+
+/* 2.2.10.10 0x469f56: fade-to-black done, drop the mask and power the panel down. */
+static void display_fade_out_ready_cb(void *a)
+{
+    audio_uart_page_delete_event_filter_44d7b8(((g2_lv_anim_t *)a)->var);
+    (void)audio_wear_child_47432c();
+}
+
+/* 2.2.10.10 0x469f64: fade-from-black done, drop the mask. */
+static void display_fade_in_ready_cb(void *a)
+{
+    audio_uart_page_delete_event_filter_44d7b8(((g2_lv_anim_t *)a)->var);
+}
+
+/* 2.2.10.10 0x469f6e..0x469ff2 (menu_run_pending_exit_action, "display off now"; the anim start and the
+ * no-mask branches are 0x469fc2..0x469ff2) */
+void display_fade_out_start_469f6e(void)
+{
+    uint8_t from = 0u;
+    if (display_fade_mask != NULL) {
+        (void)lv_anim_delete(display_fade_mask, NULL);
+        from = display_fade_mask_get_opa(display_fade_mask);
+    } else {
+        if (displaydrv_hw_initialized_47b2ec() == 0u) {
+            (void)audio_wear_child_47432c();
+            return;
+        }
+        display_fade_mask = display_fade_mask_create(0u);
+        if (display_fade_mask == NULL) {
+            (void)audio_wear_child_47432c();
+            return;
+        }
+    }
+    g2_lv_anim_t a;
+    audio_uart_lv_anim_init_4503d6(&a);
+    a.var = display_fade_mask;
+    audio_uart_lv_anim_values_4506ce(&a, from, 0xff);
+    a.duration = 250;
+    a.exec_cb = display_fade_mask_set_opa;
+    a.path_cb = lv_anim_path_ease_out;
+    a.completed_cb = display_fade_out_ready_cb;
+    (void)audio_uart_lv_anim_start_450408(&a);
+}
+
+/* 2.2.10.10 0x469ff4 (menu_display_restore) */
+void display_fade_in_start_469ff4(void)
+{
+    uint8_t from = 0xffu;
+    uint32_t delay = 150u;
+    if (display_fade_mask == NULL && displaydrv_hw_initialized_47b2ec() == 1u)
+        return;
+    if (audio_log_wake_allowed() == 0u) {
+        (void)audio_wear_child_474100();
+        return;
+    }
+    if (display_fade_mask != NULL) {
+        (void)lv_anim_delete(display_fade_mask, NULL);
+        from = display_fade_mask_get_opa(display_fade_mask);
+        delay = 0u;
+    } else {
+        display_fade_mask = display_fade_mask_create(0xffu);
+        if (display_fade_mask == NULL) {
+            (void)audio_wear_child_474100();
+            return;
+        }
+        lv_refr_now(NULL);
+    }
+    (void)audio_wear_child_474100();
+    g2_lv_anim_t a;
+    audio_uart_lv_anim_init_4503d6(&a);
+    a.var = display_fade_mask;
+    audio_uart_lv_anim_values_4506ce(&a, from, 0);
+    a.duration = 250;
+    *(int32_t *)(void *)&a.rest[0] = -(int32_t)delay; /* +0x34 act_time: lv_anim_set_delay */
+    a.exec_cb = display_fade_mask_set_opa;
+    a.path_cb = lv_anim_path_ease_in;
+    a.completed_cb = display_fade_in_ready_cb;
+    (void)audio_uart_lv_anim_start_450408(&a);
+}
+
+/* 2.2.10.10 0x46a0a0 (display thread shutdown): stop and delete the mask. */
+void display_fade_mask_destroy_46a0a0(void)
+{
+    if (display_fade_mask != NULL) {
+        (void)lv_anim_delete(display_fade_mask, NULL);
+        audio_uart_page_delete_event_filter_44d7b8(display_fade_mask);
+    }
+}
+#endif

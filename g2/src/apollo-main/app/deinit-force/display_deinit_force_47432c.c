@@ -61,3 +61,12 @@ uint32_t audio_wear_child_47432c(void)
     }
     return 0u;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 0x47b2ec (new, displaydrv_manager.c): the hardware-initialized flag (RAM 0x200767d0) that
+ * Init_Force / Deinit_Force test; read by the display fade mask (generic_animation.c). */
+uint32_t displaydrv_hw_initialized_47b2ec(void)
+{
+    return audio_display_hw_initialized_200744ec;
+}
+#endif
