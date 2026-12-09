@@ -59,7 +59,7 @@ enum {
     INPUT_MSG_BOX_IN_CASE = 3u,
     INPUT_MSG_TERMINAL_MODE = 4u,
 };
-#define INPUT_ROUTE_COUNT 5u
+#define INPUT_ROUTE_COUNT G2_FW_SINCE(2, 3, 0, 24, 4u, 5u) /* 2.3.0.24 INP_MessageProcesser 0x52f1d2: terminal route gone */
 #define INPUT_THREAD_SLOT 4u
 #define INPUT_QUEUE_DEPTH 30u
 #define INPUT_THREAD_CB_SIZE 0x70u
@@ -112,7 +112,9 @@ void INP_BoxDetectInCase(const g2_input_msg_t *msg);
 void input_touch_gesture_apply(const g2_input_msg_t *msg);
 void input_buzzer_start(const g2_input_msg_t *msg);
 void input_buzzer_stop(const g2_input_msg_t *msg);
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 void INP_SetTerminalMode(const g2_input_msg_t *msg);
+#endif
 
 static const char module_tag[] = "thread.input"; /* ROM 0x789ad0 */
 static const char source_file[] =
@@ -124,7 +126,9 @@ static const char fn_hardware_init[] = "INP_HardwareInit";         /* ROM 0x7842
 static const char fn_thread_handler[] = "INP_ThreadHandler";       /* ROM 0x7842ac */
 static const char fn_message_processer[] = "INP_MessageProcesser"; /* ROM 0x77cc4c */
 static const char fn_box_detect[] = "INP_BoxDetectInCase";         /* ROM 0x7842c0 */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 static const char fn_terminal_mode[] = "INP_SetTerminalMode";      /* ROM 0x7842d4 */
+#endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 static const char fn_touch_int[] = "INP_TouchInt";                 /* 922 ROM 0x7b37d4 */
 static const char touch_int_low[] = "touch interrupt remains low after draining %u events"; /* 922 ROM 0x747fa4 */
@@ -134,19 +138,33 @@ extern int32_t hal_gpio_input_get_53a590(uint32_t pin, uint8_t *level); /* 922 0
 /* Settings-manager slot 6 (manager +24): the 4-byte terminal record that
  * SVC_Settings_Init copies to live+0x1c; byte 1 is the terminal mode
  * (settings_set_terminal_mode writes live+0x1d). 922 reads it via 0x20003d7c+24. */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint8_t *audio_settings_als_previous;
+#endif
 static const char fn_check_pending[] = "INP_CheckPendingTouchEvent"; /* 922 ROM 0x79be20 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char su_write_fail[] = "write startup touch gesture cfg failed: %d, threshold=%u ms"; /* 230 ROM 0x747178 */
+static const char su_write_fail_short[] =
+    "[thread.input]write startup touch gesture cfg failed: %d, threshold=%u ms"; /* 230 ROM 0x71ebcc */
+#else
 static const char su_write_fail[] = "write startup touch gesture cfg failed: %d, mode=%lu, threshold=%u ms"; /* 922 ROM 0x71cd3c */
 static const char su_write_fail_short[] =
     "[thread.input]write startup touch gesture cfg failed: %d, mode=%lu, threshold=%u ms"; /* 922 ROM 0x706b0c */
+#endif
 static const char su_readback_fail[] = "readback startup touch gesture cfg failed: %d"; /* 922 ROM 0x75f0a8 */
 static const char su_readback_fail_short[] = "[thread.input]readback startup touch gesture cfg failed: %d"; /* 922 ROM 0x73c02c */
 static const char su_verify_fail[] = "startup touch gesture cfg verify failed, expected=%u ms, actual=%u ms"; /* 922 ROM 0x71cd84 */
 static const char su_verify_fail_short[] =
     "[thread.input]startup touch gesture cfg verify failed, expected=%u ms, actual=%u ms"; /* 922 ROM 0x706b60 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char su_corrected[] = "startup touch long press threshold corrected to %u ms"; /* 230 ROM 0x7533fc */
+static const char su_corrected_short[] =
+    "[thread.input]startup touch long press threshold corrected to %u ms"; /* 230 ROM 0x7312c0 */
+#else
 static const char su_corrected[] = "startup touch long press threshold corrected by mode=%lu, threshold=%u ms"; /* 922 ROM 0x714ab4 */
 static const char su_corrected_short[] =
     "[thread.input]startup touch long press threshold corrected by mode=%lu, threshold=%u ms"; /* 922 ROM 0x7014c4 */
+#endif
 static const char pending_touch[] = "touch interrupt is already low after init, enqueue pending event"; /* 922 ROM 0x726ba4 */
 static const char pending_touch_short[] =
     "[thread.input]touch interrupt is already low after init, enqueue pending event"; /* 922 ROM 0x70d9d8 */
@@ -160,10 +178,20 @@ static const char queue_fail[] = "osMessageQueueNew fail";                      
 static const char queue_fail_short[] = "[thread.input]osMessageQueueNew fail";          /* ROM 0x74fe74 */
 static const char queue_ok[] = "osMessageQueueNew:0x%x, success";                       /* ROM 0x766a70 */
 static const char queue_ok_short[] = "[thread.input]osMessageQueueNew:0x%x, success";   /* ROM 0x739dc4 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char dfu_cfg[] = "touch gesture cfg after startup: long_press_threshold_ms=%u"; /* 230 ROM 0x74713c */
+static const char dfu_cfg_short[] =
+    "[thread.input]touch gesture cfg after startup: long_press_threshold_ms=%u"; /* 230 ROM 0x71eb80 */
+#else
 static const char dfu_cfg[] = "touch gesture cfg after startup dfu: long_press_threshold_ms=%u"; /* ROM 0x710524 */
 static const char dfu_cfg_short[] =
     "[thread.input]touch gesture cfg after startup dfu: long_press_threshold_ms=%u"; /* ROM 0x6f0718 */
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#endif
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char dfu_cfg_fail[] = "touch gesture cfg read failed after startup: %d"; /* 230 ROM 0x76ae08 */
+static const char dfu_cfg_fail_short[] =
+    "[thread.input]touch gesture cfg read failed after startup: %d"; /* 230 ROM 0x73bc2c */
+#elif G2_FW_AT_LEAST(2, 2, 9, 22)
 static const char dfu_cfg_fail[] = "touch gesture cfg read failed after startup dfu: %d"; /* 922 ROM 0x753558 */
 static const char dfu_cfg_fail_short[] =
     "[thread.input]touch gesture cfg read failed after startup dfu: %d"; /* 922 ROM 0x726b60 */
@@ -179,6 +207,7 @@ static const char bad_message_short[] = "[thread.input]Receive error message, id
 static const char box_in_case[] = "Box detect in case, reset touch and save proximity baseline"; /* ROM 0x71a0d4 */
 static const char box_in_case_short[] =
     "[thread.input]Box detect in case, reset touch and save proximity baseline"; /* ROM 0x6f6d80 */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* INP_SetTerminalMode only; removed at 2.3.0.24 */
 static const char ring_report[] = "set ring touch algo report time: %u ms"; /* ROM 0x74fe9c */
 static const char ring_report_short[] = "[thread.input]set ring touch algo report time: %u ms"; /* ROM 0x724960 */
 static const char cfg_read_fail[] = "read touch gesture cfg failed: %d, continue apply target"; /* ROM 0x71a110 */
@@ -198,6 +227,7 @@ static const char cfg_verify_fail_short[] =
 static const char cfg_set[] = "touch long press threshold set by mode=%lu, threshold=%u ms"; /* ROM 0x71a14c */
 static const char cfg_set_short[] =
     "[thread.input]touch long press threshold set by mode=%lu, threshold=%u ms"; /* ROM 0x6f6e18 */
+#endif
 static const char queue_deleted[] = "input message queue deleted";                     /* ROM 0x7736f0 */
 static const char queue_deleted_short[] = "[thread.input]input message queue deleted"; /* ROM 0x745460 */
 static const char thread_exit[] = "thread input exit";                                 /* ROM 0x7842e8 */
@@ -214,7 +244,9 @@ g2_input_route_t g2_input_routes[INPUT_ROUTE_COUNT] = { /* RAM 0x200040b0 */
     {INPUT_MSG_BUZZER_PLAY, 0u, input_buzzer_start},
     {INPUT_MSG_BUZZER_NEXT, 0u, input_buzzer_stop},
     {INPUT_MSG_BOX_IN_CASE, 0u, INP_BoxDetectInCase},
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
     {INPUT_MSG_TERMINAL_MODE, 0u, INP_SetTerminalMode},
+#endif
 };
 
 static const g2_os_thread_attr_t input_thread_attr = { /* ROM 0x75b8ec */
@@ -250,11 +282,11 @@ void INP_ThreadInit(void)
 {
     g2_input_thread_desc.thread = osThreadNew(INP_ThreadHandler, NULL, &input_thread_attr);
     if (g2_input_thread_desc.thread == NULL) {
-        LOG_EXT(1u, fn_thread_init, G2_FW_SINCE(2, 2, 9, 22, 0x75u, 0x71u), thread_fail);
+        LOG_EXT(1u, fn_thread_init, G2_FW_SINCE(2, 3, 0, 24, 0x71u, G2_FW_SINCE(2, 2, 9, 22, 0x75u, 0x71u)), thread_fail);
         if (LOG_ON())
             (void)compress_log_output(0x04000000u, thread_fail_short, thread_fail_short);
     } else {
-        LOG_EXT(4u, fn_thread_init, G2_FW_SINCE(2, 2, 9, 22, 0x77u, 0x73u), thread_ok, g2_input_thread_desc.thread);
+        LOG_EXT(4u, fn_thread_init, G2_FW_SINCE(2, 3, 0, 24, 0x73u, G2_FW_SINCE(2, 2, 9, 22, 0x77u, 0x73u)), thread_ok, g2_input_thread_desc.thread);
         if (LOG_ON())
             (void)compress_log_output(0x10400000u, thread_ok_short, thread_ok_short,
                                       g2_input_thread_desc.thread);
@@ -265,11 +297,11 @@ void INP_ResourceInit(void)
 {
     g2_input_thread_desc.queue = osMessageQueueNew(INPUT_QUEUE_DEPTH, sizeof(g2_input_msg_t), NULL);
     if (g2_input_thread_desc.queue == NULL) {
-        LOG_EXT(1u, fn_resource_init, G2_FW_SINCE(2, 2, 9, 22, 0x7fu, 0x7bu), queue_fail);
+        LOG_EXT(1u, fn_resource_init, G2_FW_SINCE(2, 3, 0, 24, 0x7bu, G2_FW_SINCE(2, 2, 9, 22, 0x7fu, 0x7bu)), queue_fail);
         if (LOG_ON())
             (void)compress_log_output(0x04000000u, queue_fail_short, queue_fail_short);
     } else {
-        LOG_EXT(4u, fn_resource_init, G2_FW_SINCE(2, 2, 9, 22, 0x81u, 0x7du), queue_ok, g2_input_thread_desc.queue);
+        LOG_EXT(4u, fn_resource_init, G2_FW_SINCE(2, 3, 0, 24, 0x7du, G2_FW_SINCE(2, 2, 9, 22, 0x81u, 0x7du)), queue_ok, g2_input_thread_desc.queue);
         if (LOG_ON())
             (void)compress_log_output(0x10400000u, queue_ok_short, queue_ok_short,
                                       g2_input_thread_desc.queue);
@@ -288,13 +320,71 @@ static void INP_CheckPendingTouchEvent(void)
 {
     uint8_t level = 1u;
     if (hal_gpio_input_get_53a590(27u, &level) == 0 && level == 0u) {
-        LOG_EXT(2u, fn_check_pending, 0xbdu, pending_touch);
+        LOG_EXT(2u, fn_check_pending, G2_FW_SINCE(2, 3, 0, 24, 0xb5u, 0xbdu), pending_touch);
         if (LOG_ON())
             (void)compress_log_output(0x08000000u, pending_touch_short, pending_touch_short);
         input_msg_send_touch();
     }
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 INP_HardwareInit 0x52ee58: terminal mode is gone, so the startup
+ * target is always 800 ms. The read result is logged first; a failed read or
+ * a different threshold both lead to the write, wait 100 ms, read back. */
+void INP_HardwareInit(void)
+{
+    uint16_t threshold;
+    int32_t status;
+    audio_uart_buffer_zero(&threshold, sizeof threshold, 0u);
+    DRV_BuzzerInit();
+    DRV_TouchInit_55b66a();
+    TouchUpdateFirmwareCheck(0u);
+    status = DRV_TouchReadGestureCfg_55b92a(&threshold);
+    if (status == 0) {
+        LOG_EXT(3u, fn_hardware_init, 0x8du, dfu_cfg, (uint32_t)threshold);
+        if (LOG_ON())
+            (void)compress_log_output(0x0c400000u, dfu_cfg_short, dfu_cfg_short, (uint32_t)threshold);
+    } else {
+        LOG_EXT(2u, fn_hardware_init, 0x8fu, dfu_cfg_fail, status);
+        if (LOG_ON())
+            (void)compress_log_output(0x08400000u, dfu_cfg_fail_short, dfu_cfg_fail_short, status);
+    }
+    if (status != 0 || threshold != LONG_PRESS_MS_DEFAULT) {
+        threshold = LONG_PRESS_MS_DEFAULT;
+        status = DRV_TouchWriteGestureCfg_55b840(&threshold);
+        if (status != 0) {
+            LOG_EXT(1u, fn_hardware_init, 0x97u, su_write_fail, status, LONG_PRESS_MS_DEFAULT);
+            if (LOG_ON())
+                (void)compress_log_output(0x04800000u, su_write_fail_short, su_write_fail_short,
+                                          status, LONG_PRESS_MS_DEFAULT);
+        } else {
+            (void)osDelay(TOUCH_CFG_SETTLE_MS);
+            status = DRV_TouchReadGestureCfg_55b92a(&threshold);
+            if (status != 0) {
+                LOG_EXT(2u, fn_hardware_init, 0x9cu, su_readback_fail, status);
+                if (LOG_ON())
+                    (void)compress_log_output(0x08400000u, su_readback_fail_short,
+                                              su_readback_fail_short, status);
+            } else if (threshold != LONG_PRESS_MS_DEFAULT) {
+                LOG_EXT(1u, fn_hardware_init, 0x9fu, su_verify_fail, LONG_PRESS_MS_DEFAULT, (uint32_t)threshold);
+                if (LOG_ON())
+                    (void)compress_log_output(0x04800000u, su_verify_fail_short, su_verify_fail_short,
+                                              LONG_PRESS_MS_DEFAULT, (uint32_t)threshold);
+            } else {
+                LOG_EXT(3u, fn_hardware_init, 0xa2u, su_corrected, (uint32_t)threshold);
+                if (LOG_ON())
+                    (void)compress_log_output(0x0c400000u, su_corrected_short, su_corrected_short,
+                                              (uint32_t)threshold);
+            }
+        }
+    }
+    if (productModeGet() == 1u) {
+        uint32_t version = 0u;
+        (void)cy8c4046fni_read_version_55b6dc(&version);
+    }
+    INP_CheckPendingTouchEvent();
+}
+#else
 /* 2.2.9.22 INP_HardwareInit 0x528cd4: after the DFU check, force the startup
  * long-press threshold to the terminal-mode target (500 ms in mode, else
  * 800 ms): write, wait 100 ms, read back and verify. Then the factory version
@@ -356,6 +446,7 @@ void INP_HardwareInit(void)
     }
     INP_CheckPendingTouchEvent();
 }
+#endif
 #else
 void INP_HardwareInit(void)
 {
@@ -388,6 +479,7 @@ void thread_input_terminate(void)
     }
 }
 
+/* 2.3.0.24 INP_ThreadHandler 0x52f130: same body, notify-error line 0xda. */
 void INP_ThreadHandler(void *argument)
 {
     g2_input_msg_t unused = {0u, 0u, 0u};
@@ -417,7 +509,7 @@ void INP_ThreadHandler(void *argument)
             input_flags_dispatch(flags);
             continue;
         }
-        LOG_EXT(1u, fn_thread_handler, G2_FW_SINCE(2, 2, 9, 22, 0xe2u, 0xb5u), notify_error);
+        LOG_EXT(1u, fn_thread_handler, G2_FW_SINCE(2, 3, 0, 24, 0xdau, G2_FW_SINCE(2, 2, 9, 22, 0xe2u, 0xb5u)), notify_error);
         if (LOG_ON())
             (void)compress_log_output(0x04000000u, notify_error_short, notify_error_short);
     }
@@ -434,7 +526,7 @@ void INP_MessageProcesser(const g2_input_msg_t *msg)
         }
     }
     if (i == INPUT_ROUTE_COUNT) {
-        LOG_EXT(1u, fn_message_processer, G2_FW_SINCE(2, 2, 9, 22, 0xf3u, 0xc6u), bad_message, (uint32_t)(uint16_t)id);
+        LOG_EXT(1u, fn_message_processer, G2_FW_SINCE(2, 3, 0, 24, 0xebu, G2_FW_SINCE(2, 2, 9, 22, 0xf3u, 0xc6u)), bad_message, (uint32_t)(uint16_t)id);
         if (LOG_ON())
             (void)compress_log_output(0x04400000u, bad_message_short, bad_message_short,
                                       (uint32_t)(uint16_t)id);
@@ -459,7 +551,7 @@ void INP_BoxDetectInCase(const g2_input_msg_t *msg)
 {
     uint32_t version;
     (void)msg;
-    LOG_EXT(3u, fn_box_detect, G2_FW_SINCE(2, 2, 9, 22, 0x12eu, 0x101u), box_in_case);
+    LOG_EXT(3u, fn_box_detect, G2_FW_SINCE(2, 3, 0, 24, 0x11eu, G2_FW_SINCE(2, 2, 9, 22, 0x12eu, 0x101u)), box_in_case);
     if (LOG_ON())
         (void)compress_log_output(0x0c000000u, box_in_case_short, box_in_case_short);
     cy8c4046fni_reset_55b64a();
@@ -482,7 +574,7 @@ void input_touch_gesture_apply(const g2_input_msg_t *msg)
             break;
     }
     if (drained == 4u && level == 0u) {
-        LOG_EXT(2u, fn_touch_int, 0x147u, touch_int_low, 4u);
+        LOG_EXT(2u, fn_touch_int, G2_FW_SINCE(2, 3, 0, 24, 0x137u, 0x147u), touch_int_low, 4u);
         if (LOG_ON())
             (void)compress_log_output(0x08400000u, touch_int_low_short, touch_int_low_short, 4u);
     }
@@ -502,6 +594,7 @@ void input_buzzer_stop(const g2_input_msg_t *msg)
     buzzer_play_next();
 }
 
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* 2.3.0.24: INP_SetTerminalMode and its sender are gone */
 /* Apply the long-press threshold for a terminal mode: skip when the touch
  * controller already holds it, otherwise write, wait 100 ms and read back. */
 /* 2.2.9.22 INP_SetTerminalMode 0x5292a8..0x529534: same body as 8.4 0x51869c; default 800 ms, lines +61. */
@@ -565,6 +658,7 @@ void INP_SetTerminalMode(const g2_input_msg_t *msg)
                                       msg->param, (uint32_t)current);
     }
 }
+#endif
 
 void input_queue_drain(void)
 {
@@ -581,17 +675,18 @@ void input_flags_dispatch(uint32_t flags)
         INP_ThreadExit();
 }
 
+/* 2.3.0.24 INP_ThreadExit 0x52f412: same body, lines 0x163/0x165 (INP_SetTerminalMode is gone above). */
 void INP_ThreadExit(void)
 {
     audio_uart_ring_sync_exit_4c9c3c(INPUT_THREAD_SLOT);
     if (g2_input_thread_desc.queue != NULL) {
         (void)osMessageQueueDelete(g2_input_thread_desc.queue);
         g2_input_thread_desc.queue = NULL;
-        LOG_EXT(4u, fn_thread_exit, G2_FW_SINCE(2, 2, 9, 22, 0x1a3u, 0x166u), queue_deleted);
+        LOG_EXT(4u, fn_thread_exit, G2_FW_SINCE(2, 3, 0, 24, 0x163u, G2_FW_SINCE(2, 2, 9, 22, 0x1a3u, 0x166u)), queue_deleted);
         if (LOG_ON())
             (void)compress_log_output(0x10000000u, queue_deleted_short, queue_deleted_short);
     }
-    LOG_EXT(4u, fn_thread_exit, G2_FW_SINCE(2, 2, 9, 22, 0x1a5u, 0x168u), thread_exit);
+    LOG_EXT(4u, fn_thread_exit, G2_FW_SINCE(2, 3, 0, 24, 0x165u, G2_FW_SINCE(2, 2, 9, 22, 0x1a5u, 0x168u)), thread_exit);
     if (LOG_ON())
         (void)compress_log_output(0x10000000u, thread_exit_short, thread_exit_short);
     for (;;)

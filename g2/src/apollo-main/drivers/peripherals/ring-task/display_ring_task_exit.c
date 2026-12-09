@@ -1,6 +1,7 @@
 /* Native Main _thread_exit 0x4c53a6: synchronization, queue release,
  * diagnostics, and terminal CMSIS delay loop. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 struct ring_thread_manager {uint8_t reserved[8];void *thread;void *queue;};
 extern struct ring_thread_manager audio_uart_ring_thread_manager; /* RAM 0x20004120 */
 extern void audio_uart_ring_sync_exit_4c9c3c(uint32_t);
@@ -27,8 +28,8 @@ void audio_uart_ring_exit_4c53a6(void) {
     if(audio_uart_ring_thread_manager.queue!=0) {
         (void)audio_queue_delete_peer(audio_uart_ring_thread_manager.queue);
         audio_uart_ring_thread_manager.queue=0;
-        log_exit(G2_FW_SINCE(2, 2, 9, 22, 367u, 362u),deleted,deleted_short);
+        log_exit(G2_FW_SINCE(2, 3, 0, 24, 359u, G2_FW_SINCE(2, 2, 9, 22, 367u, 362u)),deleted,deleted_short);
     }
-    log_exit(G2_FW_SINCE(2, 2, 9, 22, 369u, 364u),exiting,exiting_short);
+    log_exit(G2_FW_SINCE(2, 3, 0, 24, 361u, G2_FW_SINCE(2, 2, 9, 22, 369u, 364u)),exiting,exiting_short);
     for(;;)audio_delay(UINT32_MAX);
 }

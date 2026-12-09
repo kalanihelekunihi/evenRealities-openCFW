@@ -1,6 +1,7 @@
 /* Native ring command children 0x47263c, 0x47269e, 0x4727aa, 0x4728b2,
  * target address copy 0x4a2190, and disable-touch callback 0x4c4fe4. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern volatile uint32_t audio_uart_ring_touch_tick; /* RAM 0x20074900 */
 extern volatile uint32_t audio_uart_ring_wear_tick; /* RAM 0x20074904 */
 extern volatile uint8_t audio_uart_ring_worn; /* RAM 0x2007500c */
@@ -121,7 +122,7 @@ void audio_uart_ring_disable_touch_4c4fe4(void) {
     static const char task_module[]="task.ring";
     static const char task_path[]=G2_STOCK_ROOT "\\platform\\threads\\thread_ring.c";
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,task_module,task_path,disable_fn,0x103u,disable_text);
+        audio_log_extended(4u,task_module,task_path,disable_fn,G2_FW_SINCE(2, 3, 0, 24, 0x101u, 0x103u),disable_text);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10000000u,disable_short,disable_short);
     (void)audio_ble_ring_touch_message(0u);

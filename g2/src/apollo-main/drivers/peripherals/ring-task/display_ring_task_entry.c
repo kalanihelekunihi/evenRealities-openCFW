@@ -1,5 +1,6 @@
 /* Native Main thread_ring_entry 0x4c4cec and adjacent startup wrappers. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern void thread_ring_queue_init(void);
 extern void audio_uart_ring_state_transition_4c9b86(uint32_t);
 extern void audio_uart_ring_resource_transition_4c9be2(uint32_t);
@@ -30,7 +31,7 @@ void thread_ring_entry(void *unused) {
               bits<0x80000000u)
             (void)audio_uart_ring_notify_event_4c507e(bits);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,100u,error);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 98u, 100u),error);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,short_error,short_error);
     }

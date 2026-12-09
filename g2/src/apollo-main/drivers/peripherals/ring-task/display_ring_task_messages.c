@@ -1,6 +1,7 @@
 /* Native Main _thread_msg_handler 0x4c4de8, draining the queue and
  * dispatching all four authenticated message IDs. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 struct ring_thread_manager {uint8_t reserved[8];void *thread;void *queue;};
 extern struct ring_thread_manager audio_uart_ring_thread_manager; /* RAM 0x20004120 */
 extern int32_t audio_uart_queue_receive(void *,void *,uint32_t,uint32_t); /* selected 0x449b3c */
@@ -26,7 +27,7 @@ void audio_uart_ring_msg_handler_4c4de8(void) {
         uint32_t length=*(uint32_t *)(void *)(msg+4u);
         if(id==2u) {
             if((audio_log_flags()&2u)!=0u)
-                audio_log_extended(4u,module,path,fn,192u,receive,id,length);
+                audio_log_extended(4u,module,path,fn,G2_FW_SINCE(2, 3, 0, 24, 190u, 192u),receive,id,length);
             if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x10800000u,receive_short,receive_short,id,length);
             audio_uart_ring_send_packet_472988(msg+8u,(uint16_t)length);

@@ -1,5 +1,6 @@
 /* Stock ANCC clear/sync path, 0x4973f4. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern void *audio_settings_ancc_mutex;
 extern uint8_t audio_settings_ancc_count;
@@ -32,7 +33,7 @@ void audio_even_ai_sync_remote_4973f4(uint32_t notify) {
     void *mutex = audio_settings_ancc_mutex;
     if (!mutex) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x94u, no_mutex);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x93u, 0x94u), no_mutex);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, no_mutex_short,
                                         no_mutex_short);
@@ -40,7 +41,7 @@ void audio_even_ai_sync_remote_4973f4(uint32_t notify) {
     }
     if (audio_file_mutex_acquire(mutex, UINT32_MAX) != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x99u, acquire_failed);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x98u, 0x99u), acquire_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, acquire_failed_short,
                                         acquire_failed_short);

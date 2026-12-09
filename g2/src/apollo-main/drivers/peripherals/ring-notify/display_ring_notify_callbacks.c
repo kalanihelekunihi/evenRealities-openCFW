@@ -33,7 +33,7 @@ void audio_uart_ring_status_delayed_4a285c(void) {
 #endif
 void audio_uart_ring_service_disc_followup_4c5032(void) {
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,fn,265u,message);
+        audio_log_extended(4u,module,path,fn,G2_FW_SINCE(2, 3, 0, 24, 263u, 265u),message);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10000000u,short_message,short_message);
     audio_uart_ring_pair_enable_effect_472630();

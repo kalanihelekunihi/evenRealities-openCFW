@@ -42,3 +42,31 @@ new_address	name	verdict	note
 0x00609262	terminal_reset_mode	equivalent	oursig230 OK; stock emits (mode, 0xffff, 0) like ours
 0x005EBF3E	APP_PbTerminalTxEncodeSessionSwitchRequest	ported	functions.tsv pairs a mid-function address: the 2.3.0.24 encoder starts at 0x5ebee8 (string pool), ported in terminal_session_switch_request_encode_5cee8c.c (tag 25, line 242)
 0x005EC01A	APP_PbTerminalTxEncodeNewSessionRequest	ported	functions.tsv pairs the wrong function: 0x5ec01a is APP_PbTerminalTxEncodeAgentFilterSync (tag 29, line 270; terminal_agent_filter_sync_230.c); NewSessionRequest is 0x5ebf94 (tag 26, line 256), ported in terminal_new_session_request_encode_5cef14.c
+0x006063AE	terminal_ui_event_name	removed row: found at 0x6063ae	name match failed on our audio_ prefix; ours unit _5e7b2a, 36 events, checked vs stock 230 (slice B/C/D)
+0x00607D54	terminal_action_session_list	removed row: found at 0x607d54	ours 5e9c78 stays linked at 2.3.0.24; compared vs stock 230 in slice D
+0x00607FA0	terminal_action_new_session_result	removed row: found at 0x607fa0	ours 5e9ec8 stays linked at 2.3.0.24; compared vs stock 230 in slice D
+0x00000000	terminal_action_host_status	removed row: old-only at 2.3.0.24	replaced by the new 2.3.0.24 actions in terminal_pb_msg_handler_230.c; ours 5e8c48 not linked in our 2.3.0.24 build
+0x00000000	terminal_action_session_status	removed row: old-only at 2.3.0.24	replaced by the new 2.3.0.24 actions in terminal_pb_msg_handler_230.c; ours 5e9064 not linked in our 2.3.0.24 build
+0x00000000	terminal_action_agent_content	removed row: old-only at 2.3.0.24	replaced by the new 2.3.0.24 actions in terminal_pb_msg_handler_230.c; ours 5e9390 not linked in our 2.3.0.24 build
+0x00000000	terminal_processing_prepare	removed row: old-only at 2.3.0.24	no stock 230 counterpart; ours 5ea30c not linked in our 2.3.0.24 build
+0x00000000	terminal_reset_subtree	removed row: old-only at 2.3.0.24	no stock 230 counterpart; ours 5ea342 not linked in our 2.3.0.24 build
+0x00000000	terminal_host_streaming_ready	removed row: old-only at 2.3.0.24	no stock 230 counterpart; ours 5eca84 not linked in our 2.3.0.24 build
+0x0060973C	terminal_session_query_count_u8	removed row: found at 0x60973c	ours unit _5eb30c
+0x0060B56E	terminal_ui_selection_flag_is_set	removed row: found at 0x60b56e	inlined in ours at its callers
+0x0060BC66	terminal_ui_selection_flag_is_clear	removed row: found at 0x60bc66	inlined in ours at its callers
+0x0060B57E	terminal_status_apply_layout	removed row: found at 0x60b57e	ours unit _5ebc9e
+0x0060B5EE	terminal_ui_voice_prepare	removed row: found at 0x60b5ee	slice A cite
+0x0060B8B6	terminal_ui_notification_restore	removed row: found at 0x60b8b6	ours unit _5ebfae
+0x0060B8E8	terminal_ui_processing_label	removed row: found at 0x60b8e8	ours unit _5ebfe0
+0x0060B910	terminal_ui_result_area_prepare	removed row: found at 0x60b910	slice A cite
+0x0060BAC8	terminal_notify_status	removed row: found at 0x60bac8	ours unit _5ec190; same with TUI_OFF
+0x0060BBA0	terminal_ui_stop_service_b	removed row: found at 0x60bba0	ours unit _5ec268
+0x0060BC76	terminal_status_apply_list_position	removed row: found at 0x60bc76	ours unit _5ec34e
+0x0060BD70	terminal_interrupt_confirm_prepare	removed row: found at 0x60bd70	slice A cite
+0x0060C0DA	terminal_ui_stop_service_d	removed row: found at 0x60c0da	ours unit _5ec770 (find230 picked 0x609ff2, which is stop_service_c)
+0x0060C14C	terminal_query_session_name	removed row: found at 0x60c14c	ours unit _5ec7f0
+0x0060C180	terminal_query_visibility	removed row: found at 0x60c180	slice A cite
+0x0060C34E	terminal_ui_stop_service_e	removed row: found at 0x60c34e	ours unit _5ec9c0
+0x004DF89C	INPM_EventRecvHandler	ported	functions.tsv pairs a mid-function address; the 2.3.0.24 body starts at 0x4df68e (push r3-r6,lr), same as 1010 0x4de048 with lines -6 (275..338); G2_FW_SINCE(2,3,0,24) lines in service_input_manager.c, checked on qb-a45
+0x0052F10C	INP_ThreadHandler	ported	functions.tsv pairs a mid-function address (tail of INP_CheckPendingTouchEvent 0x52f0b2); INP_ThreadHandler is 0x52f130, same body, line 0xda; checked on qb-a45
+0x004DEDE0	ring_task_msg_send	ported	same code as 1010 0x4dd790; only the log lines (391/396/404/417 -> 383/388/396/409, G2_FW_SINCE(2,3,0,24) in display_ring_task_msg_send.c) and the literal pool differ (the 664-byte span runs into the pool); checked on qb-a46

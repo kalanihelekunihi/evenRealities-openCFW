@@ -32,7 +32,9 @@ extern int32_t SVC_CodecCheckAndUpgrade(uint8_t force); /* 0x579fb8 */
 extern void AUDM_Init(void);                            /* 0x54f88e */
 extern void AUDM_HandlePeerSyncMsg(uint8_t msg_id);     /* 0x54f6f4 */
 extern uint32_t audio_uart_command_pending(void);       /* productModeGet 0x4abe60 */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint32_t audio_settings_terminal_mode(void);     /* settings_get_terminal_mode 0x46c630 */
+#endif
 extern uint32_t audio_wear_child_46b0ec(void);          /* SVC_Settings_InputEventCheck 0x46b0ec */
 extern void service_even_ai_fn_0049832e(uint32_t event, uint32_t arg); /* 0x49832e */
 extern void service_even_ai_fn_00498528(uint32_t vad);  /* 0x498528 */
@@ -68,8 +70,10 @@ static const char int_parse[] = "parse voice event failed: %d"; /* ROM 0x7667f0 
 static const char int_parse_s[] = "[thread.audio]parse voice event failed: %d"; /* ROM 0x7451cc */
 static const char int_input[] = "input event check failed, no need to recv voice event"; /* ROM 0x724768 */
 static const char int_input_s[] = "[thread.audio]input event check failed, no need to recv voice event"; /* ROM 0x7070b8 */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 static const char int_terminal[] = "terminal mode is enabled, no need to recv voice event"; /* ROM 0x7247a0 */
 static const char int_terminal_s[] = "[thread.audio]terminal mode is enabled, no need to recv voice event"; /* ROM 0x7070fc */
+#endif
 static const char int_vad[] = "vad report: %d"; /* ROM 0x789a10 */
 static const char int_vad_s[] = "[thread.audio]vad report: %d"; /* ROM 0x766810 */
 
@@ -243,10 +247,12 @@ void AUD_CodecIntNotify(const g2_aud_msg_t *msg)
         AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 509u, 494u), int_input, int_input_s);
         return;
     }
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* 2.3.0.24 AUD_CodecIntNotify 0x559a2e: terminal mode is gone, no check */
     if (audio_settings_terminal_mode() != 0u) {
         AUD_LOG(3u, 0x0c000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 514u, 499u), int_terminal, int_terminal_s);
         return;
     }
+#endif
     if (event.id == 0x0cu) {
         service_even_ai_fn_0049832e(1u, 0u);
     } else if (event.id == 0x0du) {
@@ -254,7 +260,7 @@ void AUD_CodecIntNotify(const g2_aud_msg_t *msg)
             service_even_ai_fn_00498528(1u);
         else if (event.value == 0u)
             service_even_ai_fn_00498528(2u);
-        AUD_LOG(2u, 0x08400000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 531u, 516u), int_vad, int_vad_s, event.value);
+        AUD_LOG(2u, 0x08400000u, fn_int, G2_FW_SINCE(2, 3, 0, 24, 526u, G2_FW_SINCE(2, 2, 7, 14, 531u, 516u)), int_vad, int_vad_s, event.value);
     }
 }
 
@@ -273,11 +279,11 @@ void AUD_PeerSyncMsg(const g2_aud_msg_t *msg)
     uint32_t value;
 
     if (msg == NULL) {
-        AUD_LOG(1u, 0x04000000u, fn_peer, G2_FW_SINCE(2, 2, 7, 14, 554u, 539u), peer_null, peer_null_s);
+        AUD_LOG(1u, 0x04000000u, fn_peer, G2_FW_SINCE(2, 3, 0, 24, 549u, G2_FW_SINCE(2, 2, 7, 14, 554u, 539u)), peer_null, peer_null_s);
         return;
     }
     value = msg->value;
-    AUD_LOG(4u, 0x10400000u, fn_peer, G2_FW_SINCE(2, 2, 7, 14, 561u, 546u), peer_msg, peer_msg_s, (uint8_t)value);
+    AUD_LOG(4u, 0x10400000u, fn_peer, G2_FW_SINCE(2, 3, 0, 24, 556u, G2_FW_SINCE(2, 2, 7, 14, 561u, 546u)), peer_msg, peer_msg_s, (uint8_t)value);
     AUDM_HandlePeerSyncMsg((uint8_t)value);
 }
 

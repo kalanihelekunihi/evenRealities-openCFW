@@ -1,5 +1,6 @@
 /* Native SVC_ANCC_GetNotifCount 0x4974d4. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern void *audio_settings_ancc_mutex; /* RAM 0x2007491c */
 extern uint8_t audio_settings_ancc_count; /* RAM 0x2007500d */
 extern int32_t audio_file_mutex_acquire(void *,uint32_t); /* selected 0x4497b6 */
@@ -19,14 +20,14 @@ uint32_t audio_settings_unread_message_count(void) {
     void *mutex=audio_settings_ancc_mutex;
     if(mutex==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,176u,no_mutex);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 175u, 176u),no_mutex);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,no_mutex_short,no_mutex_short);
         return 0u;
     }
     if(audio_file_mutex_acquire(mutex,UINT32_MAX)!=0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,181u,acquire_fail);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 180u, 181u),acquire_fail);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,acquire_fail_short,acquire_fail_short);
         return 0u;

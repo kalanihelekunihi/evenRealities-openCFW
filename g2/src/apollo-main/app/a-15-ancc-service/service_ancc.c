@@ -14,6 +14,7 @@
  * service_ancc_state_sync 0x497cf0 (app/even-ai/even_ai_ancc_state_sync_497cf0.c). */
 #include <stdint.h>
 #include <stddef.h>
+#include "g2_fw_version.h"
 
 /* ANCS notification as cached by the BLE ANCC client (same 0x2fc-byte layout as
  * the Android notification record, app/a-13-android-notify). */
@@ -61,7 +62,9 @@ extern uint32_t g2_log_module_length(const char *text);     /* 0x44a43c strlen *
 extern void CB_ANCC_InitMsgCountCallbacks(void);            /* 0x4e1a48 */
 extern void audio_even_ai_ancc_display_clear_4e1af8(uint32_t event, uint32_t count); /* CB_ANCC_NotifyMsgCount */
 extern uint8_t onboarding_active_flag_467f08(void);         /* 0x467f08 calibration_ui_status */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 extern uint32_t settings_get_terminal_mode(void);           /* 0x46c630 */
+#endif
 extern uint8_t audio_uart_device_role_get(void);            /* 0x45a568, 1 = master */
 extern uint32_t audio_log_wake_allowed(void);               /* 0x443484 */
 extern uint32_t display_foreground_app_running_4434b4(void);
@@ -105,8 +108,10 @@ static const char app_name_fmt[] = "* app_display_name= %s"; /* ROM 0x77b29c */
 static const char app_name_short[] = "[svc.ancc]* app_display_name= %s"; /* ROM 0x7590d8 */
 static const char calib_warn[] = "warn: can not show notification, calibration_ui_status = %d"; /* ROM 0x7181e4 */
 static const char calib_warn_short[] = "[svc.ancc]warn: can not show notification, calibration_ui_status = %d"; /* ROM 0x6fcadc */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 static const char terminal_mode[] = "terminal mode is enabled, no need to show notification"; /* ROM 0x722510 */
 static const char terminal_mode_short[] = "[svc.ancc]terminal mode is enabled, no need to show notification"; /* ROM 0x70533c */
+#endif
 
 static void log0(uint8_t level, const char *fn, uint32_t line, const char *msg, const char *msg_short)
 {
@@ -154,12 +159,12 @@ void service_ancc_init(void)
     if (audio_settings_ancc_mutex == NULL) {
         audio_settings_ancc_mutex = osMutexNew(NULL);
         if (audio_settings_ancc_mutex == NULL) {
-            log0(1u, init_fn, 99u, create_failed, create_failed_short);
+            log0(1u, init_fn, G2_FW_SINCE(2, 3, 0, 24, 98u, 99u), create_failed, create_failed_short);
             return;
         }
     }
     if (osMutexAcquire(audio_settings_ancc_mutex, 1000u) != 0) {
-        log0(1u, init_fn, 106u, init_acquire, init_acquire_short);
+        log0(1u, init_fn, G2_FW_SINCE(2, 3, 0, 24, 105u, 106u), init_acquire, init_acquire_short);
         return;
     }
     audio_uart_buffer_zero(g2_audio_ancc_records_20104c54, sizeof(g2_ancc_record_t) * ANCC_RECORD_COUNT, 0u);
@@ -174,11 +179,11 @@ g2_ancc_record_t *service_ancc_record_find(uint8_t index)
 {
     void *mutex = audio_settings_ancc_mutex;
     if (mutex == NULL) {
-        log0(1u, find_fn, 197u, no_mutex, no_mutex_short);
+        log0(1u, find_fn, G2_FW_SINCE(2, 3, 0, 24, 196u, 197u), no_mutex, no_mutex_short);
         return NULL;
     }
     if (osMutexAcquire(mutex, UINT32_MAX) != 0) {
-        log0(1u, find_fn, 202u, find_acquire, find_acquire_short);
+        log0(1u, find_fn, G2_FW_SINCE(2, 3, 0, 24, 201u, 202u), find_acquire, find_acquire_short);
         return NULL;
     }
     if (index >= audio_settings_ancc_count) {
@@ -207,11 +212,11 @@ g2_ancc_record_t *service_ancc_record_find(uint8_t index)
 g2_ancc_record_t *service_ancc_record_allocate(void)
 {
     if (audio_settings_ancc_mutex == NULL) {
-        log0(1u, add_fn, 235u, no_mutex, no_mutex_short);
+        log0(1u, add_fn, G2_FW_SINCE(2, 3, 0, 24, 234u, 235u), no_mutex, no_mutex_short);
         return NULL;
     }
     if (osMutexAcquire(audio_settings_ancc_mutex, UINT32_MAX) != 0) {
-        log0(1u, add_fn, 240u, add_acquire, add_acquire_short);
+        log0(1u, add_fn, G2_FW_SINCE(2, 3, 0, 24, 239u, 240u), add_acquire, add_acquire_short);
         return NULL;
     }
     g2_ancc_record_t *table = records();
@@ -258,11 +263,11 @@ void service_ancc_record_remove(g2_ancc_record_t *record)
     if (record == NULL)
         return;
     if (audio_settings_ancc_mutex == NULL) {
-        log0(1u, remove_fn, 311u, no_mutex, no_mutex_short);
+        log0(1u, remove_fn, G2_FW_SINCE(2, 3, 0, 24, 310u, 311u), no_mutex, no_mutex_short);
         return;
     }
     if (osMutexAcquire(audio_settings_ancc_mutex, UINT32_MAX) != 0) {
-        log0(1u, remove_fn, 316u, remove_acquire, remove_acquire_short);
+        log0(1u, remove_fn, G2_FW_SINCE(2, 3, 0, 24, 315u, 316u), remove_acquire, remove_acquire_short);
         return;
     }
     g2_ancc_record_t *previous = NULL;
@@ -295,25 +300,25 @@ void service_ancc_record_remove(g2_ancc_record_t *record)
 void service_ancc_notification_process(const void *message, uint16_t length)
 {
     if (message == NULL || length == 0u) {
-        log0(1u, treat_fn, 399u, invalid_msg, invalid_msg_short);
+        log0(1u, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 398u, 399u), invalid_msg, invalid_msg_short);
         return;
     }
     g2_ancc_record_t *record = service_ancc_record_allocate();
     if (record == NULL) {
-        log0(1u, treat_fn, 405u, add_failed, add_failed_short);
+        log0(1u, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 404u, 405u), add_failed, add_failed_short);
         return;
     }
     (void)audio_queue_copy_bytes(record, message, sizeof(g2_ancc_notification_t));
     record->used = 1u;
-    log0(3u, treat_fn, 411u, received, received_short);
+    log0(3u, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 410u, 411u), received, received_short);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, treat_fn, 417u, app_id_fmt,
+        audio_log_extended(3u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 416u, 417u), app_id_fmt,
                            record->notif.app_identifier);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, app_id_short, app_id_short,
                                   record->notif.app_identifier);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, treat_fn, 418u, app_name_fmt,
+        audio_log_extended(3u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 417u, 418u), app_name_fmt,
                            record->notif.display_name);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, app_name_short, app_name_short,
@@ -327,17 +332,19 @@ void service_ancc_notification_process(const void *message, uint16_t length)
         return;
     if (onboarding_active_flag_467f08() == 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, treat_fn, 532u, calib_warn,
+            audio_log_extended(2u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 531u, 532u), calib_warn,
                                (uint32_t)onboarding_active_flag_467f08());
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08400000u, calib_warn_short, calib_warn_short,
                                       (uint32_t)onboarding_active_flag_467f08());
         return;
     }
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* 2.3.0.24 SVC_ANCC_NotificationMsgTreat 0x4a59e8: terminal mode is gone */
     if (settings_get_terminal_mode() != 0u) {
         log0(2u, treat_fn, 537u, terminal_mode, terminal_mode_short);
         return;
     }
+#endif
     if (audio_uart_device_role_get() != 1u)
         return;
     uint8_t frame[6];

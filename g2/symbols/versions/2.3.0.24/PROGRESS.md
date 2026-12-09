@@ -295,3 +295,41 @@ Notes kept during the port (times are CST), checked file by file against the 2.3
 - Bar u8 (13:19-13:25 CST, log v230024/bar-u8.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
   (identcmp, 42 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 13:50 CST: terminal mode removed (input, audio, ring, settings sync, ANCC, display start)
+2.3.0.24 drops the terminal-mode setting. Every 1010 caller of settings_get_terminal_mode (0x470ad6),
+settings_set_terminal_mode (0x470ae4) and the display wrapper (0x45ea68) was mapped to its 2.3.0.24 body
+(v230024/callers230.py, v230024/stockpair230.py). Ported here, all under G2_FW_AT_LEAST/G2_FW_SINCE(2,3,0,24):
+- setting_display_start 0x46bd10: always starts app 1.
+- AUD_CodecIntNotify 0x559a2e: no terminal check; VAD line 531 -> 526. AUD_PeerSyncMsg 0x559c22: 554/561 -> 549/556.
+- INPM_BothLongPressEventProcess 0x4df3a6: no terminal check; lines 173/182/188 -> 167/176/182. The whole file is
+  -6 after it: INPM_TouchTracepoint 252 -> 246, INPM_EventRecvHandler (really 0x4df68e; functions.tsv pairs the
+  mid-function 0x4df89c) 281..344 -> 275..338.
+- thread_input.c: INP_SetTerminalMode, its route (5 -> 4 routes, INP_MessageProcesser 0x52f1d2 line 0xeb) and its
+  strings are old-only. INP_HardwareInit 0x52ee58 always targets 800 ms: it logs the read result first (0x8d/0x8f),
+  then a failed read or a different threshold both lead to the write (0x97), readback (0x9c), verify (0x9f) and
+  corrected (0xa2) logs; four strings changed text. Lines: ThreadInit 0x71/0x73, ResourceInit 0x7b/0x7d, pending
+  touch 0xb5, ThreadHandler (really 0x52f130) 0xda, BoxDetectInCase 0x11e, TouchInt 0x137, ThreadExit 0x163/0x165.
+- Ring thread (thread_ring.c, 9 of our units): the notify handler 0x4de9ea no longer sets the ring mode report time
+  on pair/reconnect; lines -2 before it, -5/-8 after (thread_ring 98, _thread_msg_handler 190, enable_touch
+  238/247/251, disable_touch 257, enable_pair 263, notify 269..340, exit 359/361, SendEvt 371, msg_send 383..409).
+- SVC_Settings_SyncHandler 0x46fc70: no terminal compare/save; lines 268/274/287/290/297.
+- service_ancc.c: NotificationMsgTreat 0x4a59e8 has no terminal check; the whole file is -1 (Init 98/105, Find
+  196/201, Add 234/239, Remove 310/315, Treat 398..531), and so are SVC_ANCC_Clear (0x93/0x98, even_ai_sync_remote)
+  and SVC_ANCC_GetNotifCount (175/180, settings_unread_count).
+- Checked every changed constant and call list in our 2.3.0.24 build (objdump/sig2 on qb-a44..a47).
+- Left for later batches, so the settings getter/setter and the kvdb terminal module stay linked at 2.3.0.24 for now:
+  the display thread (call_ui_event_callback_by_id, ReStartCommandDataHandler, inputEventDataHandler,
+  register_all_foreground_ui_pages, display_current_set, audio scheduler) and the sync schedule manager are
+  restructured at 2.3.0.24, lines +27..+80, so they go with the display-init work; the BLE connect-param module
+  (1010 FUN_0047a2e2) is renumbered +102 and has a new check in place of the terminal one; the kvdb terminal module
+  (kvdbTerminalModeDefaultInitialize, _kvdbUpdataTerminalMode, SVC_KvdbWriteTerminalMode) needs the 2.3.0.24 init
+  and migration tables, which also gain onboarding_config and module_configure entries.
+- reviewed.tsv: +25 terminal removed rows (found at their 2.3.0.24 address, or old-only with reason), and rows for
+  INPM_EventRecvHandler, INP_ThreadHandler (mid-function pairs) and ring_task_msg_send (lines and literal pool only).
+- Tracker (track6-h): removed-noC 52 -> 27, removed-handled 78 -> 104, changed-done 136 -> 149, const-done 8 -> 24,
+  changed-todo 309 -> 300, const-todo 136 -> 121.
+- qb-a44..a47 rc=0 (19 unresolved, 0 undefined); qid-26: 922 SAME AS REF t59, 1010 SAME AS TAG.
+- Bar u9 (13:50-13:58 CST, log v230024/bar-u9.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identcmp, identdiff empty, 42 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0,
+  DFU_SAME, faults 0 (922, 1010, 230).
