@@ -297,7 +297,13 @@ uint32_t efs_transport_send_4d12de(uint8_t notify, uint8_t type, uint8_t command
 
     for (uint8_t i = 1u; (uint16_t)i <= total; i++) {
         offset = (uint16_t)((int16_t)(i - 1) * (int16_t)chunk);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        /* 2.2.10.10 0x4e36b4 (2.2.9.22 0x4e0e24): n = min(chunk, length > offset ? length - offset : 0) for every frame. */
+        n = (offset < (uint16_t)length) ? (uint16_t)((uint16_t)length - offset) : 0u;
+        if (chunk < n) n = chunk;
+#else
         n = (i == total) ? (uint16_t)(length - offset) : chunk;
+#endif
         header[3] = (uint8_t)((i == total) ? n + 2u : n);
         header[5] = i;
         (void)audio_queue_copy_bytes(frame, header, EFS_FRAME_HEADER_LEN);

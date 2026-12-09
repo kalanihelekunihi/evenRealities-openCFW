@@ -1144,7 +1144,37 @@ After: changed-real-todo 7, remap-real-todo 4, remap-log-unres 0 (others unchang
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3827468 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 06:33 CST: open tracker buckets, batch 2 (real rows)
+
+Ported (gated G2_FW_AT_LEAST(2,2,10,10), objdump-checked against stock and our ELF):
+- EFS_SendPacket (0x4e3588) and OTA_SendPacket (0x49d4e8): the payload length of every frame is now
+  min(chunk, length > offset ? length - offset : 0) (stock 0x4e36b4 / 0x49d616; 2.2.9.22 used chunk for every
+  frame but the last). Ours compiles to uqsub16 + csel (efs_transport_send_4d12de 0x4fc168, ota_transport_send_48de40
+  0x4f56d4), the same saturating subtract and min as stock.
+
+Marked ported, equivalent or wrong row (11 reviewed rows, notes in reviewed.tsv):
+- _bleCommProcMsg region (0x4ca5d0), _masterProcMsg (0x4b1168), navigation_ui_reflash_page_handler (0x564ccc),
+  ble_diag_link_close (0x4cfaf4): 1010 code already ported; the hunkcheck misses are checker limits (unmapped
+  callees, the function's own epilogue branch, our names for the lv_i18n helpers, and svc callees paired across the
+  0x54xxxx bank shift; the callee multisets in range are equal after the shift).
+- APP_MasterCleanupRingUnpair (0x4b5648): literal-pool words only.
+- download_bootimg_stage1 (0x59404c), smpLogByteArray (0x587f34): short or late rows (moved pieces already
+  reviewed); the smpLogByteArray line-755 block stays held for item 11.
+- FUN_00486b3e (0x487e6e) and FUN_004b3020 (0x4b4ed8): the 2.2.10.10 sizes run into the following functions; within
+  the 2.2.9.22 size only pool words differ.
+- Menu_ReflashEventHandler (0x46734c) and navigation_location_list_select_page_motion_fifo_handler (0x567c92)
+  (const-real): only log line immediates differ, already gated G2_FW_SINCE(2,2,10,10).
+
+After (pipeline v221010/pipe-b2.log, track5-b2.log): changed-real-todo 0, remap-real-todo 0, const-real 0;
+log-todo 16 and log-unres 5 remain (next section).
+- Bar t54 (BARDONE 06:33, log v221010/bar-t54.log): 922 bin identical to t2 (and t53), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3827484 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 0x00487E6E FUN_00486b3e: 2.2.10.10 size is 862 (as 2.2.9.22), not 1236; 0x4881cc.. are separate functions
+  (DRV_RtcSetTime at 0x4881f8).
+- 0x004B4ED8 FUN_004b3020: 2.2.10.10 size is 612, not 1014; APP_MasterOnDominantHandChangedEx starts at 0x4b5140.
 - 2.2.10.10 functions.tsv pairs Menu_common_data_handler 2.2.9.22 0x463E04 with 0x46422C; the real start is 0x464184.
   FUN_0046422c (2.2.9.22 0x46422C) is not a function start (inside Menu_common_data_handler).
 - 2.2.10.10 functions.tsv QuicklistWidget_MainPage_init, navigation_ui_create_calibrate_compass_page, FUN_004bbab8 sizes
