@@ -292,3 +292,20 @@ new_address	name	verdict	note
 0x004B4ED8	FUN_004b3020	equivalent	wrong row: 2.2.10.10 size 612 covers code+pool; 1014 runs into APP_MasterOnDominantHandChangedEx 0x4b5140; in range only pool words differ (922 pool word at 0x4b3074 moved)
 0x0046734C	Menu_ReflashEventHandler	ported	masked objdump diff: only log line immediates (2478->2477, 2510->2509, 2516->2515, 2548->2547, 2555->2554, 2566->2565) and pool words; lines already gated G2_FW_SINCE(2,2,10,10) in menu_page_ui.c
 0x00567C92	navigation_location_list_select_page_motion_fifo_handler	ported	masked objdump diff: only log line immediates (3441->3468, 3446->3473, 3467->3494, 3470->3497); already gated G2_FW_SINCE(2,2,10,10) in navigation_ui_select.c
+0x00509014	news_widget_ext_event_handler	ported	all 29 stock 2.2.10.10 log lines are gated G2_FW_SINCE(2,2,10,10) in ui_widget_news_page_detail.c; logxref line sets are noisy (shared message loads): checker limit
+0x004455B0	ui_display_thread_handler	ported	stock line 828 ("foreground exist, can't close background app!!!") now gated in display_thread.c; the other 17 lines (incl. 802/898) were already gated: checker limit for those
+0x00509C04	NewsWidgetInputEventHandler	ported	lines 2007/2012/2017, 2032/2037/2042, 2059/2063/2068, 2084/2088/2093, 2071, 2096 match stock; ours computes the second and third as line+5/+10 (+4/+9), which logxref cannot see: checker limit
+0x005088C0	NewsWidget_AutoReflash	ported	lines 1584/1601/1614 gated in ui_widget_news_page_detail.c: checker limit
+0x004C8578	FUN_004c6454	ported	[DFU] lines 434/489/500 gated in display_ble_hci_radio_reconfigure.c: checker limit
+0x004450F0	FUN_00444e40	ported	inputEventDataHandler: the 2.2.10.10 menu-off wake (lines 599/609, 0x4451ee/0x44528e) is ported in display_thread_handlers.c (menu_off_wake): checker limit (line passed as an argument)
+0x00445390	getRunningAppID	ported	lines 676/681/685/691 are in our ELF (audio_get_running_app_ids, objdump-checked); passed through log_ids(): checker limit
+0x00567E5C	navigation_rubber_band_anim_complete_cb	ported	lines 3506/3512/3521/3526/3540/3543 gated in navigation_ui_select.c (shared fifo drain helper takes the lines): checker limit
+0x0056859C	navigation_scroll_anim_complete_cb	ported	lines 3708/3713/3718/3731/3734 gated in navigation_ui_select.c (shared fifo drain helper): checker limit
+0x00569680	mode_rubber_band_anim_complete_cb	ported	lines 4180/4186/4195/4200/4203/4206 gated in navigation_ui_select.c (shared fifo drain helper): checker limit
+0x00569508	navigation_mode_select_page_anim_handler	ported	lines 4161/4166/4169/4172 gated in navigation_ui_select.c (shared fifo drain helper): checker limit
+0x00562A02	navigation_container_B_fade_in_complete_cb	ported	lines 1534/1538/1544/1547/1551 gated in navigation_ui_container_anim.c (shared helper): checker limit
+0x00562C04	navigation_container_A_fade_in_complete_cb	ported	lines 1560/1564/1570/1573/1577 gated in navigation_ui_container_anim.c (shared helper): checker limit
+0x0050A25E	News_Widget_ext_init	ported	line 2272 "Scrolled to remembered index" gated in ui_widget_news_page_ext.c; logxref cannot resolve the message: checker limit
+0x005C84FE	Conversate_common_data_handler	ported	line 260 "force invalidate conversate root" gated in conversate_page_event_handler_5b05d0.c (0 real hunks); logxref cannot resolve the message: checker limit
+0x004464EC	ui_display_thread_startup	equivalent	lines 1186/1198 gated in service_prepare0.c; stock "lwrb init failed" (1192) is lwrb_init's dead failure path on static storage, not modelled in any version (not a 2.2.10.10 change): checker limit
+0x0046658C	menu_find_item_by_name	ported	lines 1863/1870/1877 gated in menu_page_navigation.c; the "%s" message cannot be resolved by logxref: checker limit

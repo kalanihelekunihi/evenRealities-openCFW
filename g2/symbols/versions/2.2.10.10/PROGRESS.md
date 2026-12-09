@@ -1171,6 +1171,34 @@ log-todo 16 and log-unres 5 remain (next section).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3827484 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 06:55 CST: log and unres rows (batch 3)
+
+Each row's stock log calls were listed per version (v221010/loglines.py: line and message for every elog call in a
+stock range) and checked against our sources and, where the line is passed as an argument, our ELF.
+
+Ported (gated, objdump-checked):
+- ui_display_thread_handler: "foreground exist, can't close background app!!!" is line 828 in 2.2.10.10
+  (display_thread.c now G2_FW_SINCE(2,2,10,10, 828u, ...); 922 and older values unchanged).
+
+Marked reviewed (17 rows, notes in reviewed.tsv), all lines already match stock 2.2.10.10; the tracker misses are
+checker limits (line passed through a helper or computed as line+N, noisy logxref sets, unresolvable messages):
+news_widget_ext_event_handler, NewsWidgetInputEventHandler, NewsWidget_AutoReflash, FUN_004c6454 ([DFU]),
+FUN_00444e40 (menu-off wake 599/609), getRunningAppID, the six navigation animation callbacks,
+News_Widget_ext_init, Conversate_common_data_handler, menu_find_item_by_name, ui_display_thread_startup ("lwrb init
+failed" is a dead failure path not modelled in any version).
+
+Held for item 11 (the stock lines are the same in 2.2.9.22 and 2.2.10.10, so the fix changes the 922 image):
+- Dashboard_common_data_handler: stock 950/968/1044, ours 906/924/1000.
+- HUB_IMUFuncOpenHandler: stock 448/450/457/459/465 and 503/506/509, ours 454/463/469 and 507/510/513.
+- INPM_EventRecvHandler: stock [DEV_ThreadInit] 176/180, ours 149/153.
+- central_schedule_master_connect: the "[RECONN] schedule skipped: target cleared (unpaired)" check (both versions).
+
+After (pipeline v221010/pipe-b3.log, track5-b3.log): every real/const bucket 0; changed-log-todo 3 and
+changed-log-unres 1 (the four held rows above); remap-log-todo 0; added pieces uncredited 0.
+- Bar t55 (BARDONE 06:55, log v221010/bar-t55.log): 922 bin identical to t2 (and t54), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3827484 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00487E6E FUN_00486b3e: 2.2.10.10 size is 862 (as 2.2.9.22), not 1236; 0x4881cc.. are separate functions
   (DRV_RtcSetTime at 0x4881f8).

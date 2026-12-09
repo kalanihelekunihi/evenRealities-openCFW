@@ -176,7 +176,7 @@ static void handle_exit(void) {
     }
     if(audio_uart_display_background!=0u && audio_uart_display_mode==1u &&
        id==audio_uart_display_active) {
-        log0(3u,G2_FW_SINCE(2, 2, 9, 22, 0x2dcu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2dcu, 0x2dau)),e_fore,c_fore);
+        log0(3u,G2_FW_SINCE(2, 2, 10, 10, 828u, G2_FW_SINCE(2, 2, 9, 22, 0x2dcu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2dcu, 0x2dau))),e_fore,c_fore);
         return;
     }
     log0(4u,G2_FW_SINCE(2, 2, 10, 10, 831u, G2_FW_SINCE(2, 2, 9, 22, 0x2dfu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2dfu, 0x2ddu))),e_close,c_close);
