@@ -31,7 +31,8 @@ static void update(uint8_t *state,const uint8_t *message,uint8_t index,
 /* Stock 0x004BDB90 (_evenOtaProcCccState) */
 void audio_ble_ota_update(void *raw) {
     update(audio_ble_ota_handler_state,(const uint8_t *)raw,1u,
-           "profile.ota",PATH("ota"),"_evenOtaProcCccState",0x5eu,
+           "profile.ota",PATH("ota"),"_evenOtaProcCccState",
+           G2_FW_SINCE(2, 2, 10, 10, 96u, 0x5eu), /* 2.2.10.10 0x4d5618: profile_ota.c line 94 -> 96 */
            "ccc state ind value:%d handle:%d idx:%d",
            "[profile.ota]ccc state ind value:%d handle:%d idx:%d");
 }

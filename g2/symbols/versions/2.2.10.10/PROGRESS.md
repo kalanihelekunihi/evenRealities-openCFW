@@ -587,6 +587,26 @@ log-todo 40, log-unres 14, const-real 10).
   objdump of our UX_LocalSystemStatusSyncHandler shows every new line immediate (its strings are loaded by
   outlined helpers, which the log cross-reference does not follow, so these were checked by hand).
 
+## 2026-12-08 23:35 CST: log check through outlined helpers; _evenOtaProcCccState line 96
+- logxref.py (build/, not committed) had two blind spots behind the 0x47f280 miss:
+  - wide literal loads (ldr.w ... @ addr, printed without parentheses) were not read at all: 3793 loads;
+  - logs issued through machine-outlined helpers (OUTLINED_FUNCTION_n: caller sets the line in r0 and the
+    strings in r1-r3/[sp,#4], the helper stores r0 to [sp,#0], sets the level and branches to elog_output).
+- New precise pass: every elog_output call, direct or through a helper, is replayed with a small register and
+  stack model from the caller site (up to 48 instructions, not past the function start) through the helper body.
+  The message is the string at [sp,#4] and the line the word at [sp,#0] when elog_output is reached. 5149 call
+  sites resolve exactly (873 do not; their messages keep the old window candidates). A message whose sites all
+  resolve is checked against the exact lines only, so a wrong line can no longer hide among nearby constants.
+- Rerun over the log rows: one log-done row flips back to log-todo, NavigationInputEventHandler 0x5638e4
+  (stock uses "navigation_ui_state is NAVIGATION_LOCATION_LIST_SELECT_PAGE ..." at 1913 and 1938 and "... MODE_SELECT_PAGE
+  ..." at 1918 and 1943; ours has only the 1938/1943 sites). news_widget_ext_event_handler 0x509014 log-unres ->
+  log-todo; widget_news_detail_load_content 0x50768c and navigation_ui_create_location_list_page 0x562f04
+  log-unres -> log-done. Cited rows: no change.
+- Log batch: _evenOtaProcCccState (0x4d5618) logs profile_ota.c line 96 in 2.2.10.10 (94 before), now gated in
+  display_ble_profile_ccc_updates.c. The other profile_ota.c lines (69, 158, 210, 240, 299) were already gated.
+Counts: done 228 (log-done 121, pool-noise 43, equiv 36, cited 24, reviewed 4); open 125 (real-todo 68,
+log-todo 41, log-unres 6, const-real 10).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
