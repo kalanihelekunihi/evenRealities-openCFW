@@ -536,6 +536,31 @@
   new in 2.2.10.10, 266 (0x10a). With the menu display off, restarting app 266 now logs "display off: auto wake up
   for app %d" (line 282) and wakes the display like apps 4 and 7. Ported in display_thread_handlers.c (gated).
 
+## 2026-12-08 22:45 CST: "cited" is now a strong credit (hunk check against our ELF)
+Before, a row counted as cited when a guarded source file named one of its addresses on a 2.2.10.10 line. Now
+every cited row (and every log-done row that leaned on a cited constant) also has to pass hunkcheck.py (in build/,
+not committed):
+- diff the 922 and 2.2.10.10 bodies with addresses masked;
+- for each changed hunk (plus 12 instructions of context), collect the callees, compare/literal constants and log
+  messages that 2.2.10.10 adds, with 922 callees translated to 1010 addresses and literal-pool words skipped;
+- require each one in our code: the mapped function plus every function in the objects of the guarded files
+  citing the row, with our-only helpers followed two calls deep, outlined helpers resolved, and all ELF symbol
+  aliases counted.
+credit1010.py reads hunkcheck.out and sends every cited row that is not OK (or was never checked) back to
+real-todo. Nothing in the output is edited by hand; a row comes back only through a reviewed.tsv entry.
+Result: 34 rows checked: 24 OK, 9 back to real-todo, 1 cleared by review:
+- evenOtaProcMsg 0x4d5670: reviewed, ported. The only flag was the log message: our code loads its strings with
+  movw/movt, which the log cross-reference does not follow. objdump 0x48195a..0x4819da matches stock
+  0x4d56a8..0x4d5706 (retry loop, line 158, both log forms).
+- Back to real-todo: navigation_ui_reflash_page_handler 0x564ccc (lv_i18n and menu calls, goes with menu focus),
+  FUN_00472088 0x4729a4 (_bleSlaveProcMsg, constants 32/203 and [ADV] logs), _masterProcMsg 0x4b1168
+  (ble_diag_link_peer_set, kvdbSettingDefaultInitialize calls), FUN_004c8482 0x4ca5d0, navigation_data_handler
+  0x5a2348, UX_LocalSystemStatusSyncHandler 0x47f280 (app_ble_phone_link_flag_set call missing, log lines differ),
+  FUN_00473f82 0x475138, APP_BleRingProcMsg 0x4dc98e (ble.ring logs, constants 10/32), FUN_004cc3a6 0x4cf94c.
+  Some of the flags are stock callees the tools cannot map yet; each row is reviewed in the real-todo pass.
+Counts: done 219 (log-done 114, pool-noise 43, equiv 36, cited 22, reviewed 4); open 134 (real-todo 70,
+log-todo 40, log-unres 14, const-real 10).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
