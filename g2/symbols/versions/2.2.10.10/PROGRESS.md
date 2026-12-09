@@ -201,3 +201,85 @@
 - Bar t5 (18:35 CST, no source change since t4; PROGRESS only): 922 SAMEDIFF, binary identical to t4 (= t2),
   DFU_SAME, HCI 924, faults 0. Old binaries identical; 3 sims DFU_SAME, faults 0. 2.2.10.10 2723/2723, linked
   3814044 bytes, DFU_SAME, HCI 924, faults 0.
+
+## 2026-12-08 19:30 CST: feature 1 ([ZOMBIE] phone-link recovery + enc-storm ADV backoff), timer-site audit
+- Stock dispatcher 0x4729a4..0x474db0 (922 FUN_00472088) has 19 fw_evt_loop_push_delayed (0x458d82) and 29
+  fw_evt_loop_remove_delayed (0x458ed2) call sites; 922 had 17 removes, so the 12 new ones are the timer cancels
+  named for FUN_00472088. Our GCC build shows 7 push / 26 remove call instructions because GCC cross-jumps
+  identical push/remove tails and inlines the static helpers; counted by source site below, every stock site maps
+  to a source site with the same callback, parameter and delay. No gaps.
+- Callbacks: open_followup 0x475909 (SLAVE_WAIT_SEC_CB), open_watchdog 0x475da1, disconnect_followup 0x475851,
+  watchdog_post 0x475139 (ble_adv_watchdog_post_473f82), expiry 0x474fad (APP_BleEncStormBackoffExpiry),
+  stop_post 0x475101, post_evt_bd 0x475709, restart 0x474f2d (audio_ble_phone_advertising_restart),
+  zombie_check 0x47517d. Lines are display_ble_slave_proc_msg.c; retry_adv(ms) is lines 151/152
+  (remove restart, push restart,0,ms).
+
+  | stock | op | callback | param | delay | event | our source |
+  |---|---|---|---|---|---|---|
+  | 0x472b7a | remove | open_followup | | | 0x20 ZOMBIE | 341 |
+  | 0x472b9c | remove | open_watchdog | | | 0x20 | 345 |
+  | 0x472ba4 | remove | disconnect_followup | | | 0x20 | 346 |
+  | 0x472bac | remove | watchdog_post | | | 0x20 | 347 |
+  | 0x472d3e | remove | expiry | | | 0x20 unpair | 380 |
+  | 0x472d46 | remove | stop_post | | | 0x20 unpair | 381 |
+  | 0x473234 | remove | post_evt_bd | | | 0x27 | 394 |
+  | 0x4732a6 | remove | open_followup | | | 0x27 | 408 |
+  | 0x4732dc | push | open_followup | enc_timeout_gen | 30000 | 0x27 | 416 |
+  | 0x473340 | remove | open_watchdog | | | 0x27 | 427 |
+  | 0x47334c | push | open_watchdog | 1 | 3000 | 0x27 | 428 |
+  | 0x4734aa | remove | watchdog_post | | | 0x27 | 440 |
+  | 0x4734b6 | push | watchdog_post | 0 | 5000 | 0x27 | 441 |
+  | 0x473596 | remove | open_followup | | | 0x28 | 477 |
+  | 0x4735b4 | remove | open_watchdog | | | 0x28 | 492 |
+  | 0x473674 | remove | disconnect_followup | | | 0x28 | 504 |
+  | 0x47367a | remove | watchdog_post | | | 0x28 | 505 |
+  | 0x473790 | remove | expiry | | | 0x28 unpair | 538 |
+  | 0x473798 | remove | stop_post | | | 0x28 unpair | 539 |
+  | 0x4737a2 | remove | restart | | | 0x28 unpair | 541 retry_adv(5000) |
+  | 0x4737ae | push | restart | 0 | 5000 | 0x28 unpair | 541 retry_adv(5000) |
+  | 0x4737c8 | remove | restart | | | 0x28 else | 545 |
+  | 0x473800 | push | stop_post | gen\|0x100 | 500 | 0x28 backoff | 553 |
+  | 0x47380e | push | expiry | gen\|0x100 | backoff_ms | 0x28 backoff | 555 |
+  | 0x473880 | push | restart | 0 | 1000 | 0x28 no backoff | 566 |
+  | 0x473a82 | remove | zombie_check | | | 0x39 frozen RSSI | 663 |
+  | 0x473a8e | push | zombie_check | 0 | 5000 | 0x39 | 664 |
+  | 0x473b16 | remove | watchdog_post | | | 0xc6 | 685 |
+  | 0x473b22 | push | watchdog_post | 0 | 10000 | 0xc6 | 686 |
+  | 0x473be2 | push | zombie_check | 0 | 5000 | 0xcb | 699 |
+  | 0x473c44 | push | zombie_check | 0 | 10000 | 0xcb | 705 |
+  | 0x474034 | remove | restart | | | 0xb6 | 805 retry_adv(200) |
+  | 0x47403e | push | restart | 0 | 200 | 0xb6 | 805 retry_adv(200) |
+  | 0x4741bc | remove | restart | | | 0xb6 | 820 retry_adv(200) |
+  | 0x4741c6 | push | restart | 0 | 200 | 0xb6 | 820 retry_adv(200) |
+  | 0x4742ac | push | stop_post | half(param) | 200 | 0xb7 | 840 |
+  | 0x4744c4 | remove | expiry | | | 0xbc | 877 |
+  | 0x4744cc | remove | stop_post | | | 0xbc | 878 |
+  | 0x4744d6 | remove | restart | | | 0xbc | 879 retry_adv(100) |
+  | 0x4744e0 | push | restart | 0 | 100 | 0xbc | 879 retry_adv(100) |
+  | 0x4745ce | remove | post_evt_bd | | | 0xbc | 892 |
+  | 0x4745f6 | remove | restart | | | 0xbc | 897 retry_adv(2000) |
+  | 0x474602 | push | restart | 0 | 2000 | 0xbc | 897 retry_adv(2000) |
+  | 0x47473e | push | open_followup | enc_timeout_gen | 5000 | 0xc2 | 1059 |
+  | 0x4747ce | remove | open_followup | | | 0xc2 | 1086 |
+  | 0x4747da | push | open_followup | enc_timeout_gen | 5000 | 0xc2 | 1087 |
+  | 0x47483c | remove | post_evt_bd | | | 0xbd | 919 |
+  | 0x474848 | push | post_evt_bd | confirm_gen | 1000 | 0xbd | 920 |
+
+  Totals: 29 remove, 19 push. Outside the dispatcher range, as in stock: ble_slave_zombie_reset (stock 0x472098,
+  remove zombie_check; ours line 193, inlined at 348/443/507) and ble_slave_adv_confirm_arm (stock 0x472272,
+  remove + push post_evt_bd, confirm_gen, 1000; ours lines 89/90, called at 799). The 922-only
+  push(restart, 0, 30000) (line 561) and the pre-922 0x28 body (lines 575-618) are not built for 1010.
+- Other call counts in the dispatcher now agree once tail calls (b.w) are counted: AppConnClose 5/5,
+  audio_ble_slave_security_state 4/4, WsfTimerStartMs 1/1. audio_ble_remove_pair 3 vs 2 is the inlined
+  phone_unpair_retry_tick (stock 0x47219e). Function-pointer arguments match the table above.
+- ble_diag 0x20077324 (new 2.2.10.10 u16, ble_diag_ring_fail_streak), all four stock references ported:
+  - connect_fail_state 0x4cf94c (922 0x4cc3a6): if the link was connecting and link == 2, stage 2 increments it
+    (saturating at 0xffff) and reports 0x10805 (link 2, kind 1, w7 = streak << 8 | 5) when it equals 1, 10, 50
+    or 190 (ROM 0x7bcf68, same values as the scan table); stage 3 clears it.
+  - link_open 0x4cf78c clears it for link 2; link_ready 0x4cf7e0 (not link_close) clears it when the link was
+    connecting and link == 2.
+- Follow-ups for feature 2: callers 0x4c6c4e (ble_adv_enc_backoff_active_475054), 0x4cb3ea
+  (ble_adv_suppress_active_475028(6)) and 0x47f2aa/0x47f3ba (app_ble_phone_link_flag_set_4c9ca4).
+- Bar t7 (19:25-19:30 CST, feature 1 + ble_diag streak): 922 binary identical to t2 (and t6); v2.2.8.4,
+  v2.2.7.14, v2.2.6.10 SAME. 2.2.10.10 2723/2723, linked 3819212 bytes; paired sim UNSUPPORTED 0, faults 0.
+  (t6, 19:04-19:10, feature 1 without the streak: same results, 3819052 bytes.)

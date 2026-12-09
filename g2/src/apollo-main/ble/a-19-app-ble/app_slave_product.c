@@ -536,3 +536,41 @@ void app_slave_proc_msg_4b5eb0(const app_dm_hdr_t *msg)
     }
 }
 #endif
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 0x4c6db6 (new, app_slave.c, placed before appSlaveProcConnClose): local teardown of a
+ * slave connection whose DM_CONN_CLOSE_IND will never arrive (stack reset with a stale connId,
+ * _bleSlaveProcMsg DM_RESET_CMPL_IND). appSecConnClose + appSlaveProcConnClose without the
+ * connectable-mode re-sync: the row is only cleared when it still holds conn_id, the pending
+ * address resolution / LTK lookup only when it belongs to conn_id. */
+extern void appConnUpdateTimerStop(app_conn_cb_t *conn_cb);          /* 2.2.10.10 0x4c6a0a */
+extern void audio_ble_master_child_47a5c0(uint32_t handle);          /* AppDbCheckValidRecord, 2.2.10.10 0x483684 */
+void AppSlaveConnForceClose_4c6db6(uint8_t conn_id)
+{
+    app_conn_cb_t *cb;
+    uint8_t *slave;
+    if (conn_id == 0u || conn_id >= 4u)
+        return;
+    cb = (app_conn_cb_t *)(void *)audio_ble_atts_connection_rows + (conn_id - 1);
+    if (cb->conn_id == conn_id) {
+        appConnUpdateTimerStop(cb);
+        WsfTimerStop((uint8_t *)cb + APP_CONN_CB_DLE_TIMER);
+        ((uint8_t *)cb)[APP_CONN_CB_DLE_PENDING] = 0u;
+        if (cb->db_hdl != NULL)
+            audio_ble_master_child_47a5c0((uint32_t)(uintptr_t)cb->db_hdl);
+        g2_app_slave_peer_resolved = 0u;
+        cb->conn_id = 0u;
+        ((uint8_t *)cb)[13] = 0u; /* updateState = APP_CU_STATE_NONE */
+        ((uint8_t *)cb)[9] = 0u;  /* setConnectable = FALSE */
+    }
+    slave = audio_ble_subsystem_link_state_200719c8;
+    if (slave[APP_SLAVE_IN_PROGRESS] != 0u && (uint8_t)rd16_token(slave) == conn_id) {
+        slave[APP_SLAVE_IN_PROGRESS] = 0u;
+        *(uint16_t *)(void *)(slave + APP_SLAVE_RESOLVE_TOKEN) = 0u;
+    }
+    if (slave[APP_SLAVE_FIND_LTK] != 0u && slave[APP_SLAVE_FIND_LTK_CONN] == conn_id) {
+        slave[APP_SLAVE_FIND_LTK] = 0u;
+        slave[APP_SLAVE_FIND_LTK_CONN] = 0u;
+    }
+}
+#endif

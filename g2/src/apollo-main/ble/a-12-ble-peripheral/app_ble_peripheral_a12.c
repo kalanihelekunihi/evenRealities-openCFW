@@ -66,7 +66,11 @@ static const char keep_s[] = "[ble.Slave]APP_BleSlaveSetKeepConnectFlag %d"; /* 
     } while (0)
 
 const char *APP_BleNameGet(void);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+void APP_BleSlaveAdvStopEvent(uint32_t param);
+#else
 void APP_BleSlaveAdvStopEvent(void);
+#endif
 void ble_ota_mode_set(uint8_t value);
 void APP_BleSlaveDisconnect(void);
 void APP_BleSlaveAsCmdRole(uint8_t cmd_pipe);
@@ -87,7 +91,20 @@ const char *APP_BleNameGet(void)
     return (const char *)audio_ble_adv_name_buffer;
 }
 
-/* 0x46eeec: post EVEN_SLAVE_ADV_STOP_EVT (param 0xff) to the slave handler. */
+/* 0x46eeec: post EVEN_SLAVE_ADV_STOP_EVT (param 0xff) to the slave handler.
+ * 2.2.10.10 0x475080: takes a param, 0 = 0xff (only queued as a delayed callback with 0). */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+void APP_BleSlaveAdvStopEvent(uint32_t param)
+{
+    uint8_t *msg = (uint8_t *)WsfMsgAlloc(12u);
+
+    if (msg == NULL)
+        return;
+    msg[2] = EVEN_SLAVE_ADV_STOP_EVT;
+    if (param == 0u)
+        param = 0xffu;
+    put_u16(msg, (uint16_t)param);
+#else
 void APP_BleSlaveAdvStopEvent(void)
 {
     uint8_t *msg = (uint8_t *)WsfMsgAlloc(12u);
@@ -96,6 +113,7 @@ void APP_BleSlaveAdvStopEvent(void)
         return;
     msg[2] = EVEN_SLAVE_ADV_STOP_EVT;
     put_u16(msg, 0xffu);
+#endif
     WsfMsgSend(audio_ble_profile_connection_context[0x56u], msg);
     SLAVE_LOG(3u, 0x0c000000u, fn_adv_stop, G2_FW_SINCE(2, 2, 10, 10, 1541u, G2_FW_SINCE(2, 2, 9, 22, 0x49eu, G2_FW_SINCE(2, 2, 7, 14, 0x2cdu, 0x297u))), adv_stop, adv_stop_s);
 }
@@ -154,11 +172,18 @@ void slave_adv_stop_flag_or_0046f2dc(uint8_t flag)
 extern uint32_t osKernelGetTickCount(void);                     /* 922 0x442880 */
 extern uint8_t audio_ble_dm_adv_state(uint8_t handle);          /* 922 0x4ceb92 */
 extern uint8_t audio_ble_app_adv_state(void);                   /* 922 0x4c62dc AppSlaveIsAdvertising */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void audio_ble_phone_advertising_restart(uint32_t param); /* 1010 0x474f2c, 0 = plain restart */
+#define BLE_ADV_RESTART() audio_ble_phone_advertising_restart(0u)
+#else
 extern void audio_ble_phone_advertising_restart(void);          /* 922 0x473ea4 APP_BleSlaveAdvStartEvent */
+#define BLE_ADV_RESTART() audio_ble_phone_advertising_restart()
+#endif
 extern uint8_t audio_ble_subsystem_link_state_200719c8[];       /* 922 0x200736d8; +0x57 adv state */
 extern void fw_event_loop_push_delayed(void (*fn)(uint32_t), uint32_t param, uint32_t delay); /* 922 0x458a02 */
 
-#define BLE_ADV_SUPPRESS_COUNT 6u
+/* 2.2.10.10: a seventh reason, enc_storm_backoff (RAM 0x2007523c, names ROM 0x7955b4). */
+#define BLE_ADV_SUPPRESS_COUNT G2_FW_SINCE(2, 2, 10, 10, 7u, 6u)
 #define EVEN_SLAVE_ADV_WATCHDOG_EVT 0xc6u
 #define EVEN_SLAVE_EVT_BC 0xbcu
 #define EVEN_SLAVE_EVT_BD 0xbdu
@@ -169,6 +194,9 @@ g2_ble_adv_suppress_t g2_ble_adv_suppress[BLE_ADV_SUPPRESS_COUNT]; /* RAM 0x2007
 uint8_t g2_ble_adv_wd_timer[16] __attribute__((aligned(4)));       /* RAM 0x20075f34 wsfTimer_t */
 static const char *const g2_ble_adv_suppress_name[BLE_ADV_SUPPRESS_COUNT] = { /* ROM 0x79d940 */
     "phone_connected", "scan_window", "factory", "ring_link_window", "ble_not_ready", "ctrl_recovery"
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    , "enc_storm_backoff"
+#endif
 };
 static const char fn_adv_suppress[] = "APP_BleAdvSuppress";     /* ROM 0x7a7018 */
 static const char fn_adv_unsuppress[] = "APP_BleAdvUnsuppress"; /* ROM 0x79d880 */
@@ -188,12 +216,74 @@ void ble_adv_watchdog_post_473f82(uint32_t unused) {
     }
 }
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 enc-storm backoff and [ZOMBIE] posts (new, 0x474fac..0x4751d8). RAM 0x20077394 is the
+ * backoff-armed flag (audio_ble_enc_state_2007731b of 922, display_ble_slave_proc_callbacks.c). */
+extern volatile uint8_t audio_ble_enc_state_2007731b;
+static const char fn_backoff_expiry[] = "APP_BleEncStormBackoffExpiry"; /* ROM 0x78950c */
+
+/* 0x474fac: backoff expiry, post EVEN_SLAVE_ADV_AGAIN_EVT (0xb6) with param gen | 0x100; re-queue
+ * itself after 200 ms if no buffer. */
+void APP_BleEncStormBackoffExpiry(uint32_t param) {
+    uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
+    if(msg!=NULL) {
+        msg[2]=0xb6u;
+        *(uint16_t *)(void *)msg=(uint16_t)param;
+        WsfMsgSend(audio_ble_profile_connection_context[0x56u],msg);
+        SLAVE_LOG(3u, 0x0c000000u, fn_backoff_expiry, 1512u, "EVEN_SLAVE_ADV_AGAIN_EVT sent (backoff expiry)",
+                  "[ble.Slave]EVEN_SLAVE_ADV_AGAIN_EVT sent (backoff expiry)");
+    } else {
+        fw_event_loop_push_delayed(APP_BleEncStormBackoffExpiry,param,200u);
+    }
+}
+
+/* 0x475028: 1 when suppress reason is valid and active (caller 0x4cb3ea). */
+uint8_t ble_adv_suppress_active_475028(uint8_t reason) {
+    return (reason<BLE_ADV_SUPPRESS_COUNT && g2_ble_adv_suppress[reason].active!=0u) ? 1u : 0u;
+}
+
+/* 0x475054: 1 while the enc-storm backoff is armed or its suppress slot is held (caller 0x4c6c4e). */
+uint8_t ble_adv_enc_backoff_active_475054(void) {
+    return (audio_ble_enc_state_2007731b!=0u || g2_ble_adv_suppress[6].active!=0u) ? 1u : 0u;
+}
+#endif
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 0x475100: backoff stop, post EVEN_SLAVE_ADV_STOP_EVT (0xb7) with param gen | 0x100; re-queue
+ * itself after 200 ms if no buffer. */
+void ble_slave_backoff_stop_post_475100(uint32_t param) {
+    uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
+    if(msg!=NULL) {
+        msg[2]=EVEN_SLAVE_ADV_STOP_EVT;
+        *(uint16_t *)(void *)msg=(uint16_t)param;
+        WsfMsgSend(audio_ble_profile_connection_context[0x56u],msg);
+    } else {
+        fw_event_loop_push_delayed(ble_slave_backoff_stop_post_475100,param,200u);
+    }
+}
+
+/* 0x47517c: [ZOMBIE] close confirm window expired, post event 0xcb for the phone link; re-queue
+ * itself after 1 s if no buffer. */
+void ble_slave_zombie_check_post_47517c(uint32_t unused) {
+    (void)unused;
+    uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
+    if(msg!=NULL) {
+        msg[2]=0xcbu;
+        *(uint16_t *)(void *)msg=audio_ble_profile_connection_context[0x54u];
+        *(uint16_t *)(void *)(msg+8)=0u;
+        WsfMsgSend(audio_ble_profile_connection_context[0x56u],msg);
+    } else {
+        fw_event_loop_push_delayed(ble_slave_zombie_check_post_47517c,0u,1000u);
+    }
+}
+#endif
+
 /* 0x473FD8: set suppress reason (max_ms 0 = no deadline). */
 int32_t APP_BleAdvSuppress(uint8_t reason, uint32_t max_ms) {
     if(reason>=BLE_ADV_SUPPRESS_COUNT) return -2;
     g2_ble_adv_suppress[reason].active=1u;
     g2_ble_adv_suppress[reason].deadline=max_ms!=0u ? osKernelGetTickCount()+max_ms : 0u;
-    SLAVE_LOG(4u, 0x10800000u, fn_adv_suppress, 1214u, "[ADV] suppress %s (max=%ums)",
+    SLAVE_LOG(4u, 0x10800000u, fn_adv_suppress, G2_FW_SINCE(2, 2, 10, 10, 1603u, 1214u), "[ADV] suppress %s (max=%ums)",
               "[ble.Slave][ADV] suppress %s (max=%ums)", g2_ble_adv_suppress_name[reason], max_ms);
     return 0;
 }
@@ -203,7 +293,7 @@ int32_t APP_BleAdvUnsuppress(uint8_t reason) {
     if(reason>=BLE_ADV_SUPPRESS_COUNT) return -2;
     if(g2_ble_adv_suppress[reason].active!=0u) {
         g2_ble_adv_suppress[reason].active=0u;
-        SLAVE_LOG(4u, 0x10400000u, fn_adv_unsuppress, 1225u, "[ADV] unsuppress %s",
+        SLAVE_LOG(4u, 0x10400000u, fn_adv_unsuppress, G2_FW_SINCE(2, 2, 10, 10, 1614u, 1225u), "[ADV] unsuppress %s",
                   "[ble.Slave][ADV] unsuppress %s", g2_ble_adv_suppress_name[reason]);
     }
     return 0;
@@ -222,12 +312,12 @@ int32_t APP_BleAdvRecover(void) {
     if(audio_ble_profile_connection_context==NULL) return -1;
     if(audio_ble_profile_connection_context[0x54u]!=0u) return -1;
     if(audio_ble_dm_adv_state(0u)==0u && audio_ble_app_adv_state()!=0u) {
-        SLAVE_LOG(2u, 0x08400000u, fn_adv_recover, 1330u, "[ADV] recover: fix app/dm state mismatch (advState=%d)",
+        SLAVE_LOG(2u, 0x08400000u, fn_adv_recover, G2_FW_SINCE(2, 2, 10, 10, 1719u, 1330u), "[ADV] recover: fix app/dm state mismatch (advState=%d)",
                   "[ble.Slave][ADV] recover: fix app/dm state mismatch (advState=%d)",
                   audio_ble_subsystem_link_state_200719c8[0x57u]);
         audio_ble_subsystem_link_state_200719c8[0x57u]=3u;
     }
-    audio_ble_phone_advertising_restart();
+    BLE_ADV_RESTART();
     return 0;
 }
 
@@ -247,12 +337,12 @@ void APP_BleAdvWatchdogCheck(void) {
         if(g2_ble_adv_suppress[i].active==0u || g2_ble_adv_suppress[i].deadline==0u) continue;
         if((int32_t)(now-g2_ble_adv_suppress[i].deadline)<1) continue;
         g2_ble_adv_suppress[i].active=0u;
-        SLAVE_LOG(2u, 0x08400000u, fn_adv_watchdog, 1249u, "[ADV] suppress %s leaked, force clear",
+        SLAVE_LOG(2u, 0x08400000u, fn_adv_watchdog, G2_FW_SINCE(2, 2, 10, 10, 1638u, 1249u), "[ADV] suppress %s leaked, force clear",
                   "[ble.Slave][ADV] suppress %s leaked, force clear", g2_ble_adv_suppress_name[i]);
     }
     if(ble_adv_not_suppressed_474124()==0u) {
         if(g2_ble_adv_suppress[1].active!=0u)
-            SLAVE_LOG(4u, 0x10000000u, fn_adv_watchdog, 1255u, "[ADV] selfcheck skip (scanning)",
+            SLAVE_LOG(4u, 0x10000000u, fn_adv_watchdog, G2_FW_SINCE(2, 2, 10, 10, 1644u, 1255u), "[ADV] selfcheck skip (scanning)",
                       "[ble.Slave][ADV] selfcheck skip (scanning)");
         g2_ble_adv_wd_miss=0u;
         g2_ble_adv_wd_since=0u;
@@ -280,7 +370,7 @@ void APP_BleAdvWatchdogCheck(void) {
     }
     g2_ble_adv_wd_miss=0u;
     g2_ble_adv_wd_since=0u;
-    SLAVE_LOG(1u, 0x04c00000u, fn_adv_watchdog, 1297u, "[ADV] watchdog mismatch (dmState=%d, appAdv=%d, retry=%d)",
+    SLAVE_LOG(1u, 0x04c00000u, fn_adv_watchdog, G2_FW_SINCE(2, 2, 10, 10, 1686u, 1297u), "[ADV] watchdog mismatch (dmState=%d, appAdv=%d, retry=%d)",
               "[ble.Slave][ADV] watchdog mismatch (dmState=%d, appAdv=%d, retry=%d)",
               dm, audio_ble_app_adv_state(), g2_ble_adv_wd_retry);
     uint32_t record[8]={0u,0u,0u,0u,0u,2u,1u,0u}; /* ROM template 0x785768 */
@@ -291,7 +381,7 @@ void APP_BleAdvWatchdogCheck(void) {
         (void)APP_BleAdvRecover();
         return;
     }
-    SLAVE_LOG(1u, 0x04000000u, fn_adv_watchdog, 1308u, "[ADV] watchdog retry exhausted, escalate controller recovery",
+    SLAVE_LOG(1u, 0x04000000u, fn_adv_watchdog, G2_FW_SINCE(2, 2, 10, 10, 1697u, 1308u), "[ADV] watchdog retry exhausted, escalate controller recovery",
               "[ble.Slave][ADV] watchdog retry exhausted, escalate controller recovery");
     g2_ble_adv_wd_retry=0u;
     (void)APP_BleAdvSuppress(5u, 15000u);

@@ -34,6 +34,15 @@ volatile uint8_t audio_ble_enc_bonded_20077319;       /* peer has a bond record 
 volatile uint8_t audio_ble_enc_close_pending_2007731c; /* timeout close issued, waiting for CLOSE_IND */
 uint8_t audio_ble_enc_peer_200762f0[6];               /* peer address of the current slave link */
 void audio_ble_slave_open_followup(uint32_t generation);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 enc-storm accounting and backoff (display_ble_slave_proc_msg.c, app_ble_peripheral_a12.c). */
+extern void enc_storm_account_471fba(const char *reason);              /* 1010 0x471fba _encStormAccount */
+extern volatile uint32_t ble_slave_storm_tick_200765a8;
+extern volatile uint32_t ble_slave_backoff_ms_200765ac;
+extern int32_t APP_BleAdvUnsuppress(uint8_t reason);                    /* 1010 0x475284 */
+extern void APP_BleEncStormBackoffExpiry(uint32_t param);               /* 1010 0x474fac */
+extern void ble_slave_backoff_stop_post_475100(uint32_t param);         /* 1010 0x475100 */
+#endif
 #define WAIT_SEC_CB ((void (*)(void))audio_ble_slave_open_followup)
 /* 0x474688 APP_BleSlaveWaitSecurityRequestEvt */
 void audio_ble_slave_open_followup(uint32_t generation) {
@@ -46,7 +55,7 @@ void audio_ble_slave_open_followup(uint32_t generation) {
         audio_wsf_msg_send(audio_ble_profile_connection_context[0x56u],message);
         return;
     }
-    LOG(2u,"APP_BleSlaveWaitSecurityRequestEvt",1496u,0x08000000u,
+    LOG(2u,"APP_BleSlaveWaitSecurityRequestEvt",G2_FW_SINCE(2, 2, 10, 10, 1885u, 1496u),0x08000000u,
         "[ENC] timeout msg alloc failed, re-arm 1s",
         "[ble.Slave][ENC] timeout msg alloc failed, re-arm 1s");
     audio_event_loop_push_delayed(WAIT_SEC_CB,generation,1000u);
@@ -57,7 +66,7 @@ void app_ble_enc_flag_set_474702(uint8_t value) { audio_ble_enc_flag_2007731d=va
 void APP_BleEncOnSmpStart(void) {
     if(productModeGet()!=0u || audio_ble_enc_grace_20077318!=0u) return;
     audio_ble_enc_grace_20077318=1u;
-    LOG(3u,"APP_BleEncOnSmpStart",1521u,0x0c400000u,
+    LOG(3u,"APP_BleEncOnSmpStart",G2_FW_SINCE(2, 2, 10, 10, 1910u, 1521u),0x0c400000u,
         "[ENC] smp started, switch to grace %dms",
         "[ble.Slave][ENC] smp started, switch to grace %dms",60000);
     audio_event_loop_remove_delayed(WAIT_SEC_CB);
@@ -69,6 +78,9 @@ void APP_BleEncOnSmpFail(void) {
     LOG(2u,"APP_BleEncOnSmpFail",G2_FW_SINCE(2, 2, 10, 10, 1924u, 1533u),0x08000000u,
         "[ENC] smp failed, immediate timeout handling",
         "[ble.Slave][ENC] smp failed, immediate timeout handling");
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    enc_storm_account_471fba("smp_fail");
+#endif
     audio_event_loop_remove_delayed(WAIT_SEC_CB);
     audio_event_loop_push_delayed(WAIT_SEC_CB,audio_ble_enc_timeout_gen_20077286,100u);
 }
@@ -77,8 +89,18 @@ void APP_BleEncTimeoutCancel(void) {
     audio_event_loop_remove_delayed(WAIT_SEC_CB);
     audio_ble_enc_timeout_gen_20077286++;
     audio_ble_enc_state_2007731a=0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x475aac: encryption ends the storm and any armed backoff. */
+    ble_slave_storm_tick_200765a8=0u;
+    audio_ble_enc_state_2007731b=0u;
+    ble_slave_backoff_ms_200765ac=0u;
+    (void)APP_BleAdvUnsuppress(6u);
+    audio_event_loop_remove_delayed((void (*)(void))APP_BleEncStormBackoffExpiry);
+    audio_event_loop_remove_delayed((void (*)(void))ble_slave_backoff_stop_post_475100);
+#else
     __aeabi_memset(audio_ble_enc_addr_200762f8,6u,0);
     audio_ble_enc_state_2007731b=0u;
+#endif
     LOG(4u,"APP_BleEncTimeoutCancel",G2_FW_SINCE(2, 2, 10, 10, 1945u, 1547u),0x10000000u,
         "[ENC] encrypted, timeout cancelled",
         "[ble.Slave][ENC] encrypted, timeout cancelled");

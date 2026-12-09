@@ -57,6 +57,10 @@ typedef struct {
     uint8_t rssi_valid;    /* +0x1c */
     uint8_t no_timeout;    /* +0x1d */
     uint16_t reason;       /* +0x1e */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    uint16_t peer_hash;    /* +0x20 (2.2.10.10, 36-byte rows at RAM 0x20073650): addr type | salted peer hash << 4 */
+    uint16_t pad22;
+#endif
 } ble_diag_link_t;
 
 /* Per-role connection counters, 2 x 24 bytes, RAM 0x20073b44. */
@@ -149,6 +153,9 @@ uint32_t ble_diag_conn_params[4];          /* RAM 0x200746ec */
 ble_diag_watch_t ble_diag_watch;           /* RAM 0x200746fc */
 uint32_t ble_diag_last_flush;              /* RAM 0x20075358 */
 uint16_t ble_diag_scan_empty;              /* RAM 0x200757ee */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+uint16_t ble_diag_ring_fail_streak;        /* 2.2.10.10 RAM 0x20077324: consecutive stage-2 connect fails, link 2 */
+#endif
 uint8_t ble_diag_started;                  /* RAM 0x200758e9 */
 uint8_t ble_diag_stall_mask;               /* RAM 0x200758ea */
 
@@ -191,6 +198,43 @@ void ble_diag_inc32(uint32_t *p)
 {
     if (*p != 0xffffffffu) *p = *p + 1u;
 }
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void SecRand(uint8_t *rand, uint8_t len);   /* 2.2.10.10 0x54ee9a */
+static uint32_t ble_diag_peer_salt;                 /* 2.2.10.10 RAM 0x20076e6c */
+
+/* 2.2.10.10 0x4cef2e (new): 16-bit peer tag, addr type in the low nibble and a 12-bit fold of a
+ * per-boot salted FNV-1a hash of the 6-byte address above it (the address itself is not kept). */
+static uint16_t ble_diag_peer_hash(uint8_t type, const uint8_t *addr)
+{
+    uint32_t h;
+    int32_t i;
+    if (ble_diag_peer_salt == 0u) {
+        uint32_t salt = 0u;
+        SecRand((uint8_t *)&salt, 4u);
+        if (salt == 0u)
+            salt = 0x9e3779b9u;
+        ble_diag_peer_salt = salt;
+    }
+    h = ble_diag_peer_salt ^ 0x811c9dc5u;
+    for (i = 0; i < 6; i++)
+        h = (h ^ addr[i]) * 0x01000193u;
+    return (uint16_t)((type & 15u) | ((((h << 20) >> 20) ^ (h >> 20)) << 4));
+}
+
+/* 2.2.10.10 0x4cef92 (new): tag the link with its peer (slave DM_CONN_OPEN_IND, master connect). */
+void ble_diag_link_peer_set(uint8_t link, uint8_t type, const uint8_t *addr)
+{
+    uint16_t hash;
+    uint32_t primask;
+    if (addr == NULL)
+        return;
+    hash = ble_diag_peer_hash(type, addr);
+    primask = g2_irq_save_47dce4();
+    ble_diag_link[link & 3u].peer_hash = hash;
+    irq_restore(primask);
+}
+#endif
 
 /* 0x4b9986: link 1 -> role 0, link 2 -> role 1, otherwise -1. */
 int32_t ble_diag_role_of(uint8_t link)
@@ -626,6 +670,9 @@ void ble_diag_link_open(uint8_t link)
     ble_diag_link_t *l = &ble_diag_link[link & 3u];
     uint32_t primask = g2_irq_save_47dce4();
     l->open_count = l->open_count + 1u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if (link == 2u) ble_diag_ring_fail_streak = 0u; /* 2.2.10.10 0x4cf7b2 */
+#endif
     l->opened = 1u;
     l->open_tick = ble_diag_now();
     l->ready = 0u;
@@ -658,6 +705,9 @@ void ble_diag_link_ready(uint8_t link)
     uint32_t open_count = l->open_count;
     uint32_t conn_count = l->conn_count;
     uint16_t reason = l->reason;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if (was != 0u && link == 2u) ble_diag_ring_fail_streak = 0u; /* 2.2.10.10 0x4cf888 */
+#endif
     irq_restore(primask);
     if (was != 0u)
         ble_diag_emit(0x10106u, link, 5u, 0u, open_count, conn_count, 0u, 0u, reason, dt);
@@ -697,9 +747,33 @@ void ble_diag_connect_fail_state(uint8_t link, uint8_t stage, uint8_t status, ui
     uint32_t open_count = l->open_count;
     uint32_t conn_count = l->conn_count;
     uint32_t dt = now - l->conn_tick;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x4cf9dc: link 2 counts consecutive stage-2 fails (saturating) and reports the streak at
+     * 1/10/50/190; a stage-3 fail clears it, as do link_open and link_ready. */
+    uint16_t streak = 0u;
+    uint8_t report = 0u;
+    if (was != 0u && link == 2u) {
+        if (stage == 2u) {
+            if (ble_diag_ring_fail_streak != 0xffffu)
+                ble_diag_ring_fail_streak = (uint16_t)(ble_diag_ring_fail_streak + 1u);
+            streak = ble_diag_ring_fail_streak;
+            for (uint32_t i = 0u; i < 4u; i++) {
+                if (streak == ble_diag_scan_report_at[i]) {
+                    report = 1u;
+                    break;
+                }
+            }
+        } else if (stage == 3u) {
+            ble_diag_ring_fail_streak = 0u;
+        }
+    }
+#endif
     irq_restore(primask);
     if (was != 0u)
         ble_diag_emit(0x10106u, link, state, 0u, open_count, conn_count, status, stage, reason, dt);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if (report != 0u) ble_diag_emit_link(0x10805u, 2u, 1u, 0u, 0u, 0u, 0u, ((uint32_t)streak << 8) | 5u);
+#endif
 }
 
 /* 922 0x4cc46c */

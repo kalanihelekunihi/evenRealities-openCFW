@@ -207,6 +207,26 @@ void bleDelayedStartCback(void)
     audio_event_loop_push_delayed(bleDelayedStartCback, 0u, 10000u);
 }
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 RAM 0x20077364: phone-link flag of the radio recovery. Set by 0x4c9ca4 when the
+ * comm state +0x55 byte is set, cleared by 0x4c9cba on every slave DM_CONN_OPEN_IND /
+ * DM_CONN_CLOSE_IND and the [ZOMBIE] stack-reset cleanup; read by 0x4cb268. */
+volatile uint8_t g2_ble_phone_link_flag_20077364;
+
+/* 2.2.10.10 0x4c9ca4 (new) */
+void app_ble_phone_link_flag_set_4c9ca4(void)
+{
+    if (audio_ble_comm_state[0x55u] != 0u)
+        g2_ble_phone_link_flag_20077364 = 1u;
+}
+
+/* 2.2.10.10 0x4c9cba (new) */
+void app_ble_phone_link_flag_clear_4c9cba(void)
+{
+    g2_ble_phone_link_flag_20077364 = 0u;
+}
+#endif
+
 /* 0x4b7ec2: DM client 3 is DM_CLIENT_ID_APP. Five product GATT services
  * (Even OTA, EUS, ESS, EFS, NUS) register write callbacks only. */
 void bleStackRegister(void)

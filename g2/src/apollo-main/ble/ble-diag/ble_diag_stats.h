@@ -39,6 +39,9 @@ void ble_diag_em9305_update(uint32_t status, uint8_t step, uint32_t detail, uint
 void ble_diag_link_state_set(uint8_t link, uint8_t state);
 void ble_diag_connect_start(uint8_t link, uint8_t kind);
 void ble_diag_link_open(uint8_t link);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+void ble_diag_link_peer_set(uint8_t link, uint8_t type, const uint8_t *addr); /* 2.2.10.10 0x4cef92 */
+#endif
 void ble_diag_link_ready(uint8_t link);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 0x4cc3a6/0x4cc46c: no detail argument (the record carries the time since the attempt started). */

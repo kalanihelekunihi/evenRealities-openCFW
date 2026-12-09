@@ -4,6 +4,11 @@
 
 extern uint8_t audio_ble_subsystem_link_state_200719c8[];
 extern void audio_ble_master_pair_event_4bb098(const void *, uint8_t);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern const uint8_t *audio_ble_dm_conn_peer_address(const uint8_t *);    /* AppDbGetPeerAddr? 1010 0x4840a4 */
+extern uint8_t audio_ble_dm_conn_address_type(const uint8_t *);           /* 1010 0x4840ac */
+extern void APP_BleSlaveUnpairRetryCancel(uint8_t type, const uint8_t *addr); /* 1010 0x472126 */
+#endif
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 /* 2.2.7.14 AppDbValidateRecord 0x47bc04 reports whether the bond reached NVM. */
@@ -43,7 +48,7 @@ static void log_not_persisted(void)
 
     if (level != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(level, app_label, source_path, function_name, G2_FW_SINCE(2, 2, 9, 22, 0x48cu, 0x421u),
+            audio_log_extended(level, app_label, source_path, function_name, G2_FW_SINCE(2, 2, 10, 10, 1251u, G2_FW_SINCE(2, 2, 9, 22, 0x48cu, 0x421u)),
                                not_persisted_msg);
         if (level == 1u)
             G2_TRACE_COMPACT_L1(not_persisted_msg);
@@ -64,6 +69,19 @@ void audio_ble_slave_finish_4b3aa8(const void *message, void *record)
     if (row[7] == 0u)
         return;
     row[5] = (*db_rec != 0u) ? 1u : 0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x4c7436: re-pairing the peer of a pending [UNPAIR] bond-clear retry cancels it. */
+    if (*db_rec != 0u) {
+        const uint8_t *peer = audio_ble_dm_conn_peer_address((const uint8_t *)(uintptr_t)*db_rec);
+        APP_BleSlaveUnpairRetryCancel(audio_ble_dm_conn_address_type((const uint8_t *)(uintptr_t)*db_rec), peer);
+        if (audio_ble_master_pair_state_47a49c(*db_rec, row[11]) == 0u) {
+            log_not_persisted();
+            *db_rec = 0u;
+            row[5] = 0u;
+            row[7] = 0u;
+        }
+    }
+#else
     if (*db_rec != 0u &&
         audio_ble_master_pair_state_47a49c(*db_rec, row[11]) == 0u) {
         log_not_persisted();
@@ -71,6 +89,7 @@ void audio_ble_slave_finish_4b3aa8(const void *message, void *record)
         row[5] = 0u;
         row[7] = 0u;
     }
+#endif
     if (row[5] != 0u)
         audio_ble_subsystem_link_state_200719c8[0x54u] = 0u;
     if (audio_ble_subsystem_link_state_200719c8[0x5du] == 1u)
