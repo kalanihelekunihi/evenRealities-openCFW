@@ -561,6 +561,32 @@ Result: 34 rows checked: 24 OK, 9 back to real-todo, 1 cleared by review:
 Counts: done 219 (log-done 114, pool-noise 43, equiv 36, cited 22, reviewed 4); open 134 (real-todo 70,
 log-todo 40, log-unres 14, const-real 10).
 
+## 2026-12-08 23:15 CST: log check follows movw/movt strings; APP_RingConnResultNotify row (0x47f280)
+- logxref.py (build/, not committed) now also resolves string addresses built with a movw/movt pair, and no
+  longer counts the movw half of such a pair as a candidate line number (this used to add values like 47425 to
+  the line sets). 15160 pairs resolve to strings; 4299 messages are new to the cross-reference.
+- hunkcheck.py: 922 callees that sit in equal (or same-length replaced) diff blocks are paired position by
+  position with the 2.2.10.10 callee, so a moved callee missing from functions.tsv/addrmap no longer shows as
+  added. Conditional calls (bleq etc.) count as calls.
+- Rerun over all cited and log-done rows (and the demoted rows): no cited row changes verdict on log
+  evidence. Changes: navigation_data_handler 0x5a2348 back to cited (its flag was an unpaired moved callee);
+  FUN_0047dfe4 0x47f280 back to cited (below); five log-done rows lost flags that were moved callees;
+  conversate_data_recv_handler 0x5c89e8 log-todo -> log-done; APP_MasterTryReconnectRingByScene 0x4b5be0,
+  _anccAttrHandler 0x4d6e84, FUN_004c3844 0x4d7208, AppDbResetAllTimestamps 0x485498 log-unres -> log-done;
+  _evenOtaProcCccState 0x4d55f4 log-unres -> log-todo (stock line 96, ours 94). ring_master_scan_start
+  0x4af688 keeps one flag: stock calls APP_BleScanRestoreAdvIfNeeded with bl, ours tail-calls it (b.w); same
+  callee, no gap.
+- 0x47f280 (remap row from 922 0x47dfe4, 3700 bytes) is APP_RingConnResultNotify at 0x47f280..0x47f3c4 plus the
+  ux_system.c functions after it up to 0x4800f4. The feature 2 sites 0x47f2aa and 0x47f3ba are in
+  APP_RingConnResultNotify, and the port has them: our compiler merged both into one conditional call
+  (bleq app_ble_phone_link_flag_set_4c9ca4 at the shared "sent/relayed == 0 and type 0" exit); lines 209/225 match.
+  The check flagged it only because conditional calls were not counted. The real gap in the row was the log
+  lines of the following ux_system.c functions: all are +10 in 2.2.10.10. Now gated: APP_RingConnResultResetRxSeq
+  260, APP_RingConnResultOnRelay 294, RPC_RingSwitchDiscReceiptToPeer 312/321, RPC_RingUnpairReqToMaster 343,
+  UX_LocalSystemStatusSyncHandler 351..550 (17 sites + the OTA-status line 361), RPC_SyncRingStatusWithPeer 559.
+  objdump of our UX_LocalSystemStatusSyncHandler shows every new line immediate (its strings are loaded by
+  outlined helpers, which the log cross-reference does not follow, so these were checked by hand).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

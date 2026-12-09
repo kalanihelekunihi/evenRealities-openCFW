@@ -135,7 +135,7 @@ void APP_RingConnResultResetRxSeq(void) {
     vPortExitCritical();
     if(had==0u) return;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,ring_reset_fn,250u,ring_reset,(uint32_t)last);
+        audio_log_extended(3u,module,path,ring_reset_fn,G2_FW_SINCE(2, 2, 10, 10, 260u, 250u),ring_reset,(uint32_t)last);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c400000u,ring_reset_short,ring_reset_short,(uint32_t)last);
 }
@@ -164,7 +164,7 @@ int32_t APP_RingConnResultOnRelay(const uint8_t *record) {
     vPortExitCritical();
     if(accept==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,ring_relay_fn,284u,ring_stale,(uint32_t)(uint16_t)*seq,(uint32_t)last);
+            audio_log_extended(2u,module,path,ring_relay_fn,G2_FW_SINCE(2, 2, 10, 10, 294u, 284u),ring_stale,(uint32_t)(uint16_t)*seq,(uint32_t)last);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08800000u,ring_stale_short,ring_stale_short,(uint32_t)(uint16_t)*seq,(uint32_t)last);
         return 1;
@@ -185,6 +185,8 @@ static const char ring_via_peer_short[]="[ux.setting][RINGNOTI] relay via peer l
 static const char ring_send_failed[]="[RINGNOTI] relay send FAILED ret=%d (type=%d code=%d) - result lost";
 static const char ring_send_failed_short[]="[ux.setting][RINGNOTI] relay send FAILED ret=%d (type=%d code=%d) - result lost";
 
+/* 2.2.10.10: the ux_system.c log lines after APP_RingConnResultNotify are +10 (stock 0x47f3c8..0x47f6e0:
+ * 250 -> 260, 284 -> 294, 302 -> 312, 311 -> 321, 333 -> 343). */
 /* 2.2.9.22 0x47DFE4 (APP_RingConnResultNotify): report a ring connect result record (+0 type,
  * +1 code, +2 ringId[6], +8, +10 seq). With a phone on this leg it goes straight to the phone;
  * otherwise it gets the next tx seq and is relayed to the peer arm (id 7 over 0x103, 18 bytes). */
@@ -257,13 +259,13 @@ void RPC_RingSwitchDiscReceiptToPeer(uint16_t tx_id,const uint8_t *ring_id) {
     *(uint16_t *)(void *)(packet+6u)=tx_id;
     __builtin_memcpy(packet+8u,ring_id,6u);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,disc_receipt_fn,302u,disc_receipt_send,(uint32_t)tx_id);
+        audio_log_extended(3u,module,path,disc_receipt_fn,G2_FW_SINCE(2, 2, 10, 10, 312u, 302u),disc_receipt_send,(uint32_t)tx_id);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c400000u,disc_receipt_send_short,disc_receipt_send_short,(uint32_t)tx_id);
     uint32_t ret=audio_uart_request_send(0x103u,packet,14u,0u);
     if(ret==0u) return;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(1u,module,path,disc_receipt_fn,311u,disc_receipt_failed,ret,(uint32_t)tx_id);
+        audio_log_extended(1u,module,path,disc_receipt_fn,G2_FW_SINCE(2, 2, 10, 10, 321u, 311u),disc_receipt_failed,ret,(uint32_t)tx_id);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x04800000u,disc_receipt_failed_short,disc_receipt_failed_short,ret,(uint32_t)tx_id);
 }
@@ -279,7 +281,7 @@ void RPC_RingUnpairReqToMaster(const uint8_t *ring_id,uint8_t flag) {
     __builtin_memcpy(packet+6u,ring_id,6u);
     if(audio_uart_request_send(0x103u,packet,14u,0u)==0u) return;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(1u,module,path,unpair_req_fn,333u,unpair_req_failed);
+        audio_log_extended(1u,module,path,unpair_req_fn,G2_FW_SINCE(2, 2, 10, 10, 343u, 333u),unpair_req_failed);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x04000000u,unpair_req_failed_short,unpair_req_failed_short);
 }

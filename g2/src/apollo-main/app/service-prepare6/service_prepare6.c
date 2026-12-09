@@ -21,7 +21,7 @@ static const char short_message[]=
 void audio_uart_service_prepare6(void) {
     if(audio_uart_ring_mac_ready()==0u) {
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source_file,function_name,G2_FW_SINCE(2, 2, 9, 22, 549u, 0xfdu),
+            audio_log_extended(4u,module,source_file,function_name,G2_FW_SINCE(2, 2, 10, 10, 559u, G2_FW_SINCE(2, 2, 9, 22, 549u, 0xfdu)),
                                message);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10000000u,short_message,

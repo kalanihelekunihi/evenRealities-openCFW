@@ -135,6 +135,8 @@ static const char c_change[] =
     "[ux.setting]CB_EVENT_BLE_STATUS_CHANGE UX_GetSystemBLEStatus() = %d"; /* ROM 0x708818 */
 
 /* Each argument expression is evaluated separately for the two sinks, as in stock. */
+/* 2.2.10.10: ux_system.c grew 10 lines above these functions; every rich-log line here is +10
+ * (stock 0x47f700..0x4800f4, e.g. raw_data 341 -> 351, ble_role 386 -> 396, ble_status_change 540 -> 550). */
 #define UX_LOG(level, line, code, plain, compact, ...) do {                         \
     if (audio_log_flags() & 2u)                                                     \
         audio_log_extended((level), module, path, function, (line), (plain), ##__VA_ARGS__); \
@@ -164,10 +166,10 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
     uint8_t before;
     (void)event;
 
-    UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 341u, 0x50u), 0x10800000u, s_raw, c_raw, msg, len);
-    UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 342u, 0x51u), 0x10800000u, s_self_role, c_self_role, msg->self_role,
+    UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 351u, G2_FW_SINCE(2, 2, 9, 22, 341u, 0x50u)), 0x10800000u, s_raw, c_raw, msg, len);
+    UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 352u, G2_FW_SINCE(2, 2, 9, 22, 342u, 0x51u)), 0x10800000u, s_self_role, c_self_role, msg->self_role,
            audio_uart_device_role_get());
-    UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 343u, 0x52u), 0x10800000u, s_peer_role, c_peer_role, msg->peer_role,
+    UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 353u, G2_FW_SINCE(2, 2, 9, 22, 343u, 0x52u)), 0x10800000u, s_peer_role, c_peer_role, msg->peer_role,
            audio_uart_device_role_get());
 
     switch (msg->id) {
@@ -176,14 +178,14 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
         /* 2.2.9.22 0x47e580: self/peer OTA flags are separate cells; the self flag is set only by
          * UX_SetSelfOtaStatusLocal (from _RPC_SystemOtaStatusSync), the peer flag here (with the
          * 1 h fuse), and a peer "not in OTA" clears it through UX_ClearPeerSystemOTAStatus's take. */
-        UX_LOG(3u, 351u, 0x0d000000u, s_ota_msg, c_ota_msg,
+        UX_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 361u, 351u), 0x0d000000u, s_ota_msg, c_ota_msg,
                msg->self_role == audio_uart_device_role_get() ? s_from_self : s_from_peer,
                msg->state, (uint8_t)audio_ota_self_status(), (uint8_t)audio_ota_peer_status());
 #else
         UX_LOG(4u, 0x57u, 0x10000000u, s_ota, c_ota);
 #endif
         if (msg->self_role == audio_uart_device_role_get()) {
-            UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 353u, 0x59u), 0x10400000u, s_ota_self, c_ota_self, msg->state);
+            UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 363u, G2_FW_SINCE(2, 2, 9, 22, 353u, 0x59u)), 0x10400000u, s_ota_self, c_ota_self, msg->state);
             if (msg->state == 1u) {
 #if !G2_FW_AT_LEAST(2, 2, 9, 22)
                 STATUS |= 0x01u;
@@ -195,7 +197,7 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
 #endif
             }
         } else if (msg->peer_role == audio_uart_device_role_get()) {
-            UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 362u, 0x62u), 0x10400000u, s_ota_peer, c_ota_peer, msg->state);
+            UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 372u, G2_FW_SINCE(2, 2, 9, 22, 362u, 0x62u)), 0x10400000u, s_ota_peer, c_ota_peer, msg->state);
             if (msg->state == 1u) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
                 ux_peer_ota_status_set_47dd2c();
@@ -219,14 +221,14 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
 
     case SYSTEM_BLE_STATUS_ID:
         before = audio_ux_get_system_ble_status();
-        UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 386u, 0x7au), 0x10400000u, s_ble_role, c_ble_role,
+        UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 396u, G2_FW_SINCE(2, 2, 9, 22, 386u, 0x7au)), 0x10400000u, s_ble_role, c_ble_role,
                audio_uart_device_role_get() == 1u ? s_right : s_left);
-        UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 387u, 0x7bu), 0x10800000u, s_ble_status, c_ble_status,
+        UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 397u, G2_FW_SINCE(2, 2, 9, 22, 387u, 0x7bu)), 0x10800000u, s_ble_status, c_ble_status,
                (uint8_t)((STATUS >> 2) & 1u), (uint8_t)((STATUS >> 3) & 1u));
-        UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 388u, 0x7cu), 0x10800000u, s_ble_ring, c_ble_ring,
+        UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 398u, G2_FW_SINCE(2, 2, 9, 22, 388u, 0x7cu)), 0x10800000u, s_ble_ring, c_ble_ring,
                (uint8_t)((STATUS >> 4) & 1u), (uint8_t)((STATUS >> 5) & 1u));
         if (msg->self_role == audio_uart_device_role_get()) {
-            UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 390u, 0x7eu), 0x10400000u, s_ble_self, c_ble_self, msg->state);
+            UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 400u, G2_FW_SINCE(2, 2, 9, 22, 390u, 0x7eu)), 0x10400000u, s_ble_self, c_ble_self, msg->state);
             if (msg->state == 1u) {
                 STATUS |= 0x04u;
                 notify = (uint8_t)ble_changed(before);
@@ -243,7 +245,7 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
                 dashboard_ring_status_post_49e448(2u, 0u);
             }
         } else if (msg->peer_role == audio_uart_device_role_get()) {
-            UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 411u, 0x93u), 0x10400000u, s_ble_peer, c_ble_peer, msg->state);
+            UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 421u, G2_FW_SINCE(2, 2, 9, 22, 411u, 0x93u)), 0x10400000u, s_ble_peer, c_ble_peer, msg->state);
             if (msg->state == 1u) {
                 STATUS |= 0x08u;
                 notify = (uint8_t)ble_changed(before);
@@ -265,7 +267,7 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
     case SYSTEM_BLE_STATUS_REPLY_ID:
         before = audio_ux_get_system_ble_status();
         if (msg->peer_role == audio_uart_device_role_get()) {
-            UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 443u, 0xb3u), 0x10400000u, s_reply_peer, c_reply_peer, msg->state);
+            UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 453u, G2_FW_SINCE(2, 2, 9, 22, 443u, 0xb3u)), 0x10400000u, s_reply_peer, c_reply_peer, msg->state);
             if (msg->state == 1u) {
                 STATUS |= 0x08u;
                 notify = (uint8_t)ble_changed(before);
@@ -277,7 +279,7 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
         break;
 
     case SYSTEM_BLE_STATUS_RING_MAC_SET_ID:
-        UX_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 457u, 0xc1u), 0x0c400000u, s_mac_set, c_mac_set, msg->state);
+        UX_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 467u, G2_FW_SINCE(2, 2, 9, 22, 457u, 0xc1u)), 0x0c400000u, s_mac_set, c_mac_set, msg->state);
         STATUS = (uint8_t)((STATUS & 0xbfu) | ((msg->state & 1u) << 6));
         if (((STATUS >> 6) & 1u) == 0u) {
             STATUS &= 0xefu;
@@ -288,9 +290,9 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
         break;
 
     case SYSTEM_BLE_STATUS_RING_QUERY_ID:
-        UX_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 493u, 0xe5u), 0x0c000000u, s_ring_query, c_ring_query);
+        UX_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 503u, G2_FW_SINCE(2, 2, 9, 22, 493u, 0xe5u)), 0x0c000000u, s_ring_query, c_ring_query);
         if (msg->peer_role == audio_uart_device_role_get()) {
-            UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 495u, 0xe7u), 0x10400000u, s_ring_query_peer, c_ring_query_peer,
+            UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 505u, G2_FW_SINCE(2, 2, 9, 22, 495u, 0xe7u)), 0x10400000u, s_ring_query_peer, c_ring_query_peer,
                    (uint8_t)audio_uart_ring_active());
             if (audio_uart_ring_active() != 0u)
                 audio_uart_ring_sync_active();
@@ -298,9 +300,9 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
         break;
 
     case SYSTEM_BLE_STATUS_RING_REPLY_ID:
-        UX_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 472u, 0xd0u), 0x0c400000u, s_ring_reply, c_ring_reply, msg->state);
+        UX_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 482u, G2_FW_SINCE(2, 2, 9, 22, 472u, 0xd0u)), 0x0c400000u, s_ring_reply, c_ring_reply, msg->state);
         if (msg->peer_role == audio_uart_device_role_get()) {
-            UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 474u, 0xd2u), 0x10400000u, s_ring_reply_peer, c_ring_reply_peer, msg->state);
+            UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 484u, G2_FW_SINCE(2, 2, 9, 22, 474u, 0xd2u)), 0x10400000u, s_ring_reply_peer, c_ring_reply_peer, msg->state);
             if (msg->state == 3u) {
                 STATUS |= 0x20u;
                 (void)system_alert_ring_event_4d306c(2u);
@@ -337,7 +339,7 @@ uint32_t UX_LocalSystemStatusSyncHandler(uint32_t event, const ux_system_status_
     }
 
     if (notify != 0u) {
-        UX_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 540u, 0xf4u), 0x10400000u, s_change, c_change, audio_ux_get_system_ble_status());
+        UX_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 550u, G2_FW_SINCE(2, 2, 9, 22, 540u, 0xf4u)), 0x10400000u, s_change, c_change, audio_ux_get_system_ble_status());
         CB_BLE_STATUS_Notify(0u, audio_ux_get_system_ble_status());
     }
     return 0u;
