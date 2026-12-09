@@ -244,6 +244,59 @@ void _masterConnectEventRetry(uint8_t reason);
 
 #define EVT_CB(fn) ((void (*)(void))(fn))
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 [RETARGET] pending connect (added span 0x4ae3d8..0x4ae540). When the retarget close
+ * lands while app_ble.c has just executed a stack reset (0x4cb868), the connect to the new target
+ * is deferred to DM_RESET_CMPL_IND ("reset-cmpl") or to the 10 s fallback timer (event 0xcd). */
+enum { DM_RESET_CMPL_IND = 0x20, EVEN_MASTER_RETARGET_FALLBACK_EVT = 0xcd };
+typedef struct {
+    uint16_t param;   /* +0 */
+    uint8_t event;    /* +2 */
+    uint8_t status;   /* +3 */
+    uint32_t addr;    /* +4 */
+    uint16_t value;   /* +8 */
+} g2_retarget_msg_t;
+_Static_assert(sizeof(g2_retarget_msg_t) == 12u, "WsfMsgAlloc(12)");
+extern uint8_t app_ble_recov_recent_4cb868(void);          /* 1010 0x4cb868 */
+extern void *WsfMsgAlloc(uint16_t length);                 /* 1010 0x4d77f6 */
+extern void WsfMsgSend(uint8_t handler, void *message);    /* 1010 0x4d7812 */
+volatile uint8_t ble_master_retarget_pending;               /* RAM 0x20077375 */
+static const char fn_retarget_consume[] = "_retargetPendingConsume";
+
+/* 0x4ae50a: fallback timer, posts event 0xcd to the master handler; re-arms in 1 s on alloc failure. */
+void ble_master_retarget_fallback_4ae50a(void)
+{
+    g2_retarget_msg_t *msg = (g2_retarget_msg_t *)WsfMsgAlloc(sizeof *msg);
+    if (msg != NULL) {
+        msg->event = EVEN_MASTER_RETARGET_FALLBACK_EVT;
+        msg->value = 0u;
+        WsfMsgSend(audio_ble_master_context->handler_id, msg);
+    } else {
+        fw_event_loop_push_delayed(ble_master_retarget_fallback_4ae50a, 0u, 1000u);
+    }
+}
+
+/* 0x4ae3d8 */
+static void _retargetPendingConsume(const char *reason)
+{
+    if (ble_master_retarget_pending == 0u)
+        return;
+    (void)fw_event_loop_remove_delayed(ble_master_retarget_fallback_4ae50a);
+    if (audio_ble_ring_link_state != 0u) {
+        ble_master_retarget_pending = 0u;
+        MASTER_LOG(3u, fn_retarget_consume, 319u, 0x0c800000u, "[RETARGET] pending dropped (%s, state=%u)",
+                   reason, audio_ble_ring_link_state);
+    } else if (app_ble_recov_recent_4cb868() != 0u) {
+        fw_event_loop_push_delayed(ble_master_retarget_fallback_4ae50a, 0u, 10000u);
+        MASTER_LOG(3u, fn_retarget_consume, 325u, 0x0c400000u, "[RETARGET] pending re-armed (%s, still resetting)", reason);
+    } else {
+        ble_master_retarget_pending = 0u;
+        MASTER_LOG(3u, fn_retarget_consume, 329u, 0x0c400000u, "[RETARGET] deferred connect (%s)", reason);
+        central_schedule_master_connect_004a2618(0u, 0u);
+    }
+}
+#endif
+
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 retry rework R3: _masterConnect 0x4af15c and _ringConnOpenCommon 0x4aed10. */
 extern uint32_t audio_uart_ring_active(void);              /* 922 0x4b2fec owner check */
@@ -632,6 +685,15 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         APP_BleReconnRetryReset();
         audio_ble_master_publish_flag = 0u;
         _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_RETARGET_CLOSE, "retarget-close"));
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        if (app_ble_recov_recent_4cb868() != 0u) { /* 1010 0x4b1f1c */
+            ble_master_retarget_pending = 1u;
+            (void)fw_event_loop_remove_delayed(ble_master_retarget_fallback_4ae50a);
+            fw_event_loop_push_delayed(ble_master_retarget_fallback_4ae50a, 0u, 10000u);
+            MASTER_LOG(3u, fn_proc_msg, 2533u, 0x0c000000u, "[RETARGET] stack resetting, defer connect to reset-complete");
+            return;
+        }
+#endif
         central_schedule_master_connect_004a2618(0u, 0u);
         return;
     }
@@ -1088,6 +1150,12 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         }
         if (ok != 0u) {
             MASTER_LOG(4u, fn_proc_msg, 2360u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d intent=%u", conn_id, intent);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+            if (intent != 0u) { /* 1010 0x4b06d2: a new unpair/switch/retarget cancel supersedes a pending retarget */
+                ble_master_retarget_pending = 0u;
+                (void)fw_event_loop_remove_delayed(ble_master_retarget_fallback_4ae50a);
+            }
+#endif
             ble_master_cancel_intent_922 = intent;
             _SetRingLinkState(RING_LINK_OPEN_CANCELLED, RING_LINK_REASON(RING_LINK_REASON_EVT_CONNECT_CANCEL, "EVEN_MASTER_CONNECT_CANCEL_EVT"));
             app_conn_close_4bb04a(conn_id);
@@ -1208,6 +1276,14 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         (void)ring_set_phy_process_472596(audio_ble_master_context->conn_id);
         break;
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    case DM_RESET_CMPL_IND: /* 1010 0x4b2376 (the cancel-guard half 0x4b03a8 is a separate item) */
+        _retargetPendingConsume("reset-cmpl");
+        break;
+    case EVEN_MASTER_RETARGET_FALLBACK_EVT: /* 1010 0x4b2386 */
+        _retargetPendingConsume("fallback");
+        break;
+#endif
     default:
         break;
     }

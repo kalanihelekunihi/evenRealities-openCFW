@@ -320,6 +320,30 @@
   compiled; v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3820732 bytes), paired match RC=0,
   DFU_SAME, sim faults 0 (922 and 1010).
 
+## 2026-12-08 20:05 CST: feature 3 ([RETARGET] pending connect, APP_MasterOnDominantHandChangedEx delayed handler)
+- Added span 0x4ae3d8..0x4ae540: _retargetPendingConsume(reason) 0x4ae3d8 and the 10 s fallback timer 0x4ae50a
+  (WsfMsgAlloc(12), event 0xcd to the master handler ctx+0x56; alloc failure re-arms itself in 1 s). Pending
+  flag RAM 0x20077375 = ble_master_retarget_pending. Consume: remove timer; ring link state != 0 -> drop
+  (level 3 line 319, 0x0c800000); stack reset still recent (0x4cb868) -> re-arm 10 s (line 325, 0x0c400000);
+  else clear + central_schedule_master_connect(0,0) (line 329, 0x0c400000).
+- Arm: _masterProcMsg retarget close 0x4b1f1c: after _SetRingLinkState(IDLE, retarget-close), if 0x4cb868
+  -> pending=1, remove+push(0x4ae50a, 0, 10000), line 2533 (0x0c000000) and return instead of connecting.
+- Clears: EVEN_MASTER_CONNECT_CANCEL_EVT accepted with intent != 0 (0x4b06d2) and
+  APP_MasterOnDominantHandChangedEx after auth_mode_set(0) (0x4b540e; order pending=0, remove 0x4ae50a,
+  remove connect_event, remove start_try_connect = stock).
+- Consumers: _masterProcMsg DM_RESET_CMPL_IND 0x20 -> consume("reset-cmpl") (0x4b237e) and event 0xcd ->
+  consume("fallback") (0x4b238a). Stock calls the new _ringCancelGuardOnResetCmpl 0x4b03a8 before the
+  reset-cmpl consume; that cancel guard (0x4ae540 5 s WsfTimer, event 0xcc _ringCancelGuardTimeout
+  0x4b02e0, 0x4ae574 state hook) is a separate added-functions item and not in this commit.
+- Call targets checked by objdump: consume -> remove_delayed, 0x4cb868, push_delayed, schedule_connect,
+  logs; fallback -> WsfMsgAlloc, WsfMsgSend / push_delayed; hand-changed sequence as above. Log immediates
+  319/325/329 (consume) and 2533/2360 (_masterProcMsg) present; the auditor does not key these rows.
+  The existing 922 line numbers in these functions (2131 etc.) stay for the log-row item.
+- Bar t10 (finished 20:07; stdout went to /dev/null so there is no bar-t10.log/BARDONE line, the process
+  exited and every output file is written): 922 bin identical to t2 (and t9), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3821612 bytes), paired match RC=0, DFU_SAME,
+  sim faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

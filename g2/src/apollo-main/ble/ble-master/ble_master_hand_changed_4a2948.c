@@ -29,6 +29,10 @@ extern void audio_ble_ring_policy_notify_success_49f646(void);
 #include "../ble-ring/ble_ring_link_reason.h"
 extern void audio_event_loop_remove_delayed(void (*)(void));
 extern void audio_event_loop_push_delayed(void (*)(void), uint32_t, uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern volatile uint8_t ble_master_retarget_pending;     /* RAM 0x20077375 */
+extern void ble_master_retarget_fallback_4ae50a(void);  /* 1010 0x4ae50a */
+#endif
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...);
@@ -258,6 +262,10 @@ void audio_ble_master_hand_changed_4a2948(uint32_t desired,
         return;
     }
     (void)audio_ble_master_auth_mode_set(0u);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    ble_master_retarget_pending = 0u; /* 1010 0x4b540e: a hand change drops a deferred retarget connect */
+    audio_event_loop_remove_delayed(ble_master_retarget_fallback_4ae50a);
+#endif
     audio_event_loop_remove_delayed(audio_ble_master_connect_event);
     audio_event_loop_remove_delayed(audio_ble_master_start_try_connect_ring);
     audio_ble_master_reset_retry_count();
