@@ -710,6 +710,17 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824260 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 01:53 CST: _masterConnectCancel alloc-failure re-post
+- Stock 2.2.10.10 0x4b022e (display_ble_master_connect_callbacks.c, audio_ble_master_disconnect_delayed): when
+  WsfMsgAlloc(12) fails, the retry count in bits 16..23 of the parameter is bumped (capped at 255), a level-2 log
+  is issued (line 1529, "[LE] cancel alloc failed, re-post (retry=%lu)", compressed 0x08400000 with the count)
+  and the callback re-posts itself with fw_event_loop_push_delayed(self, param, 500). 922 drops the cancel.
+- objdump 0x478648..: tst #0xff0000 / addne #0x10000, elog line 1529 level 2, compressed 0x8400000 with
+  ubfx r3 #16 #8, push_delayed(0x478565, r4, 500): as stock.
+- Bar t32 (BARDONE 01:57, log v221010/bar-t32.log): 922 bin identical to t2 (and t31), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824444 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

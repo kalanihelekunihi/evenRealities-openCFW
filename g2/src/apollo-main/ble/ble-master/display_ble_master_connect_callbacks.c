@@ -8,6 +8,10 @@ extern void audio_wsf_msg_send(uint8_t,void *);
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void fw_event_loop_push_delayed(void (*callback)(void), uint32_t argument, uint32_t delay_ms);
+#define EVT_CB(fn) ((void (*)(void))(fn))
+#endif
 static const char master_module[]="ble.master";
 static const char master_source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
 /* Stock 0x4A01FC (_masterConnectCancel); 2.2.9.22 0x4AEBE4 */
@@ -34,6 +38,23 @@ void audio_ble_master_disconnect_delayed(uint32_t connection) {
 #endif
       audio_wsf_msg_send(audio_ble_master_context[0x56u],message);
     }
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    else {
+        /* 2.2.10.10 0x4b022e: on alloc failure, bump the retry count in bits 16..23 (cap 255) and re-arm in 500 ms. */
+        uint32_t retry = (connection >> 16) & 0xffu;
+        if (retry < 255u)
+            connection = connection + 0x10000u;
+        if (audio_log_flags() & 2u)
+            audio_log_extended(2u, master_module, master_source, "_masterConnectCancel", 1529u,
+                               "[LE] cancel alloc failed, re-post (retry=%lu)", (connection >> 16) & 0xffu);
+        if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
+            (void)compressed_log_output(0x08400000u,
+                                        "[ble.master][LE] cancel alloc failed, re-post (retry=%lu)",
+                                        "[ble.master][LE] cancel alloc failed, re-post (retry=%lu)",
+                                        (connection >> 16) & 0xffu);
+        fw_event_loop_push_delayed(EVT_CB(audio_ble_master_disconnect_delayed), connection, 500u);
+    }
+#endif
 }
 uint32_t audio_ble_master_success_delayed(uint32_t notification) {
     uint8_t *controller=audio_ble_controller;
