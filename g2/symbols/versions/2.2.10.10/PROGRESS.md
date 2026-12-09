@@ -873,6 +873,25 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 03:01 CST: const-real rows (10)
+- New tool v221010/cdiff.py (922 vs 1010 instruction diff with branch targets, pc offsets, ROM and RAM literals
+  masked), run on all 10 const-real rows. Real constant changes, ported (gated 2.2.10.10):
+  - Menu_ui_event_handler (922 0x4673ca, our menu_build_level_objects_4673ca): the list object's clip_corner
+    1 -> 0 (922 0x467580, 1010 0x467900). The frame's clip_corner stays 0.
+  - FUN_004678d4 (our menu_build_custom_frame_4678d4): the custom frame's clip_corner 1 -> 0 (922 0x467ac6,
+    1010 0x467e46).
+  - widget_news_create_item (922 0x503d40, 1010 0x5065e4) and widget_news_start_expand (922 0x504b16, 1010
+    0x5073ca): border_width 2 -> 1.
+  Quick-build objdump: clip_corner(list, 0, 0) via the outlined ldr/movs #0/movs #0 at 0x46e172, clip_corner(frame,
+  #0); border_width #1 in both news functions.
+- Already ported: FUN_004ad080 (_ringLinkReasonName, 17 -> 18 names, "cancel-guard-tmo").
+- Not code changes: menu_jump_to_item_instant, menu_response_info_cmd, FUN_004b5248 (pool / data decode only);
+  FUN_00466fcc and navigation_location_list_select_page_motion_fifo_handler (log lines only; menu_page.c and
+  navigation_ui.c log batches).
+- Bar t41 (BARDONE 03:04, log v221010/bar-t41.log): 922 bin identical to t2 (and t40), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x004E1F88 -> 0x004E494C "_Scanf" (Inferred): both addresses are inside a function; the function is
   922 0x4E197C -> 2.2.10.10 0x4E4210 (identical code).

@@ -26,3 +26,11 @@ new_address	name	verdict	note
 0x00445354	display_foreground_app_running	equivalent	re-paired 922 0x445020 -> 0x445354: identical apart from ldr.w/ldr encoding
 0x004E494C	_Scanf	equivalent	row is mid-function; real function 922 0x4e197c -> 0x4e4210, identical apart from one pool word
 0x00560FB8	FUN_0055e710	equivalent	literal pool after navigation_ui_create_calibrate_compass_page, not a function (see Wrong rows)
+0x0046774A	Menu_ui_event_handler	ported	const-real: list clip_corner 1->0 (0x467900), menu_page_ui.c
+0x00467EB4	FUN_004678d4	ported	const-real: custom frame clip_corner 1->0 (0x467e46), menu_page_ui.c
+0x00506560	widget_news_create_item	ported	const-real: border_width 2->1 (0x5065e4)
+0x0050711C	widget_news_start_expand	ported	const-real: border_width 2->1 (0x5073ca)
+0x004AE3B4	FUN_004ad080	ported	_ringLinkReasonName: 18th name cancel-guard-tmo, already in display_ble_ring_link_state.c
+0x00466744	menu_jump_to_item_instant	equivalent	cdiff: pool decode only
+0x00463F7C	menu_response_info_cmd	equivalent	cdiff: pool decode only
+0x004B7124	FUN_004b5248	equivalent	cdiff: pool/data decode only

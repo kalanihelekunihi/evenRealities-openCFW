@@ -633,7 +633,7 @@ void menu_build_level_objects_4673ca(void *parent)
     audio_uart_page_44129e(g2_menu_list_obj, 0u, 0u);
     lv_obj_set_style_border_width(g2_menu_list_obj, 0, 0u);
     style_pad_all_460128(g2_menu_list_obj, 0, 0u);
-    style_prop_2d_441478(g2_menu_list_obj, 1u, 0u);
+    style_prop_2d_441478(g2_menu_list_obj, G2_FW_SINCE(2, 2, 10, 10, 0u, 1u), 0u); /* 2.2.10.10 0x467900: clip_corner 0 */
 
     g2_menu_content_container = audio_uart_page_43de82(g2_menu_list_obj);
     const int32_t content_height = g2_menu_item_height * g2_menu_item_count + 0x1e;
@@ -808,7 +808,7 @@ void menu_build_custom_frame_4678d4(void)
     audio_uart_page_4412ec(g2_menu_custom_frame_922, audio_uart_page_44104c(0xffffffu), 0u);
     lv_obj_set_style_border_width(g2_menu_custom_frame_922, 1, 0u);
     audio_uart_page_44130c(g2_menu_custom_frame_922, 0xffu, 0u);
-    style_prop_2d_441478(g2_menu_custom_frame_922, 1u, 0u);
+    style_prop_2d_441478(g2_menu_custom_frame_922, G2_FW_SINCE(2, 2, 10, 10, 0u, 1u), 0u); /* 2.2.10.10 0x467e46: clip_corner 0 */
     lv_obj_set_style_pad_top(g2_menu_custom_frame_922, 0x13, 0u);
     lv_obj_set_style_pad_bottom(g2_menu_custom_frame_922, 0x13, 0u);
     lv_obj_set_style_pad_left(g2_menu_custom_frame_922, 0, 0u);
