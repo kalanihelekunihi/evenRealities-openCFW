@@ -52,8 +52,10 @@ static const char cfg_invalid[] = "gesture cfg invalid: threshold=%u"; /* ROM 0x
 static const char cfg_invalid_short[] = "[drv.touch]gesture cfg invalid: threshold=%u"; /* ROM 0x733524 */
 static const char switch2dfu_failed[] = "DRV_TouchSwitch2Dfu failed: %02X"; /* ROM 0x753a80 */
 static const char switch2dfu_failed_short[] = "[drv.touch]DRV_TouchSwitch2Dfu failed: %02X"; /* ROM 0x73e26c */
+#if !G2_FW_AT_LEAST(2, 2, 10, 10) /* 2.2.10.10 0x576278 replaces this message */
 static const char save_baseline_failed[] = "DRV_TouchSaveProximityBaseline failed: %02X"; /* ROM 0x73e298 */
 static const char save_baseline_failed_short[] = "[drv.touch]DRV_TouchSaveProximityBaseline failed: %02X"; /* ROM 0x71e178 */
+#endif
 static const char read_baseline_failed[] = "DRV_TouchReadProximityBaseline failed: %02X"; /* ROM 0x73e2c4 */
 static const char read_baseline_failed_short[] = "[drv.touch]DRV_TouchReadProximityBaseline failed: %02X"; /* ROM 0x71e1b0 */
 static const char read_baseline_ok[] = "DRV_TouchReadProximityBaseline success: %u (0x%04X)"; /* ROM 0x728d04 */
@@ -115,6 +117,26 @@ static uint32_t touch_trace_window_take_5602d0(touch_trace_window_t *window, uin
     return count;
 }
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 0x57619c: the record is eight words {1, kind, ret, count, a, b, c, d} (ROM template 0x78b26c). Only
+ * the save-baseline retry failure fills a..d; the other callers pass zeros. */
+static void touch_trace_error_5606f4(uint32_t kind, int32_t ret, uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+{
+    uint32_t count = touch_trace_window_take_5602d0(&touch_trace_window, 60u);
+    if (count != 0u) {
+        uint32_t trace[8] = { 1u, 0u, 0u, 0u, 0u, 0u, 0u, 0u };
+        trace[1] = kind;
+        trace[2] = (uint32_t)ret;
+        trace[3] = count;
+        trace[4] = a;
+        trace[5] = b;
+        trace[6] = c;
+        trace[7] = d;
+        audio_uart_ring_wear_persist_48eb32(0x30105u, 8u, trace);
+    }
+}
+#define TOUCH_TRACE_ERROR(kind, ret) touch_trace_error_5606f4((kind), (ret), 0u, 0u, 0u, 0u)
+#else
 /* 2.2.7.14 0x5606f4 (added). */
 static void touch_trace_error_5606f4(uint32_t kind, int32_t ret)
 {
@@ -128,6 +150,7 @@ static void touch_trace_error_5606f4(uint32_t kind, int32_t ret)
     }
 }
 #define TOUCH_TRACE_ERROR(kind, ret) touch_trace_error_5606f4((kind), (ret))
+#endif
 #else
 #define TOUCH_TRACE_ERROR(kind, ret) ((void)0)
 #endif
@@ -248,6 +271,37 @@ void DRV_TouchReadReport_55b676(uint8_t report[16])
 #endif
 
 /* Stock 0x55b730: command 5. */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 0x576278: a failed save is retried once after 10 ms. A second failure traces kind 1 with the retry
+ * status, then 2, the last touch version read, the first status and the last version-read status. */
+static const char save_first_failed[] = "DRV_TouchSaveProximityBaseline first attempt failed: %02X, retrying"; /* ROM 0x723c50 */
+static const char save_first_failed_short[] = "[drv.touch]DRV_TouchSaveProximityBaseline first attempt failed: %02X, retrying"; /* ROM 0x70b88c */
+static const char save_recovered[] = "DRV_TouchSaveProximityBaseline recovered after retry"; /* ROM 0x74432c */
+static const char save_recovered_short[] = "[drv.touch]DRV_TouchSaveProximityBaseline recovered after retry"; /* ROM 0x72dc68 */
+static const char save_retry_failed[] = "DRV_TouchSaveProximityBaseline retry failed: %02X, first: %02X"; /* ROM 0x72dca8 */
+static const char save_retry_failed_short[] = "[drv.touch]DRV_TouchSaveProximityBaseline retry failed: %02X, first: %02X"; /* ROM 0x712e00 */
+extern int32_t osDelay(uint32_t ticks);                 /* 2.2.10.10 0x442b2a */
+extern volatile uint32_t g2_touch_last_version;         /* 2.2.10.10 RAM 0x200767f4 */
+extern volatile int32_t g2_touch_last_version_ret;      /* 2.2.10.10 RAM 0x200767f8 */
+int32_t DRV_TouchSaveProximityBaseline_55b730(void)
+{
+    int32_t first = cy8c4046fni_save_baseline_55b38e(&g2_touch_ops);
+
+    if (first == 0)
+        return 0;
+    TOUCH_LOG(2u, 1u, 386u, fn_save_baseline, save_first_failed, save_first_failed_short, first);
+    (void)osDelay(10u);
+    int32_t retry = cy8c4046fni_save_baseline_55b38e(&g2_touch_ops);
+    if (retry == 0) {
+        TOUCH_LOG(3u, 0u, 390u, fn_save_baseline, save_recovered, save_recovered_short);
+        return 0;
+    }
+    TOUCH_LOG(1u, 2u, 395u, fn_save_baseline, save_retry_failed, save_retry_failed_short, retry, first);
+    touch_trace_error_5606f4(1u, retry, 2u, g2_touch_last_version, (uint32_t)first,
+                             (uint32_t)g2_touch_last_version_ret);
+    return -1;
+}
+#else
 int32_t DRV_TouchSaveProximityBaseline_55b730(void)
 {
     int32_t ret = cy8c4046fni_save_baseline_55b38e(&g2_touch_ops);
@@ -259,6 +313,7 @@ int32_t DRV_TouchSaveProximityBaseline_55b730(void)
     TOUCH_TRACE_ERROR(1u, ret); /* 2.2.7.14 0x560786 */
     return -1;
 }
+#endif
 
 /* Stock 0x55b78a: command 6; 0xffff on failure. */
 uint16_t DRV_TouchReadProximityBaseline_55b78a(void)

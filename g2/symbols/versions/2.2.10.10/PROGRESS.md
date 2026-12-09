@@ -486,6 +486,24 @@
   It returns early without writing when the package version cannot be read or the versions say no upgrade.
   The failure records only change what is logged after a failed stage; the flashing sequence itself is unchanged.
 
+## 2026-12-08 21:50 CST: feature 10 (touch driver: 8-word trace, save-baseline retry, reset settle 100)
+- All nine 0x30105 records grow from 5 to 8 words in 2.2.10.10 (922: movs r1,#5 x9; 1010: movs r1,#8 x9). Feature 9
+  did the seven TouchUpdateFirmwareCheck ones; this does the other two:
+  - touch trace error 0x57619c (922 0x5736e0, FUN_005606f4): {1, kind, ret, count, a, b, c, d}, two extra stack
+    args. Read baseline / write / read gesture cfg (0x576402, 0x576512, 0x5765c4) pass zeros.
+  - process_gesture_data SLIDER_ERROR 0x519ebe: {3, 0 x7} (ROM 0x790dec).
+- DRV_TouchSaveProximityBaseline 0x576278 (922 0x573772, 98 -> 290 B): a failed save logs line 386 (level 2), waits
+  10 ms, retries; success logs 390 and returns 0; a second failure logs 395 (retry, first) and traces
+  kind 1 {ret = retry, a = 2, b = last version, c = first, d = last version-read status}, returns -1. The 922 line
+  0x177 message is gone in 1010.
+- cy8c4046fni_read_version 0x5761f2: also stores the last version (0 unless the read succeeded) at RAM 0x200767f4
+  and its status at 0x200767f8 (-1 for a NULL pointer).
+- cy8c4046fni_reset 0x5760fe: settle delay after reset release 50 -> 100 ticks.
+- Files: drv_cy8c4046fni.c, drv_cy8c4046fni_helpers.c (now includes g2_fw_version.h), service_gesture_processor.c.
+  Our ELF: reset ends in osDelay(100); read_version stores both cells; save-baseline lines 386/390/395 with the stock
+  compressed masks 0x08400000/0x0c000000/0x04800000; trace called with (1, retry, 2, ver, first, vret).
+- Untestable on sim: the retry and the trace need a failing touch controller.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
@@ -496,3 +514,5 @@
 ## Untestable on the simulator (needs hardware)
 - TouchUpdateFirmwareCheck (feature 9): writes the touch controller flash; the sim has no touch controller, so the
   8-word failure records are checked by disassembly only.
+- DRV_TouchSaveProximityBaseline retry and the touch trace (feature 10): need a touch controller that fails the
+  save; checked by disassembly only.

@@ -8,6 +8,7 @@
  * command wrappers take the transport table and return -1 when it is NULL,
  * otherwise the I2C HAL status (0 ok, 1 failure). */
 #include <stdint.h>
+#include "../../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "g2_hal_i2c.h"
 #include "g2_touch_cy8c4046.h"
@@ -108,7 +109,7 @@ void cy8c4046fni_reset_55b64a(void)
     (void)g2_codec_pin_write(TOUCH_RESET_PIN, 0u);
     (void)osDelay(10u);
     (void)g2_codec_pin_write(TOUCH_RESET_PIN, 1u);
-    (void)osDelay(50u);
+    (void)osDelay(G2_FW_SINCE(2, 2, 10, 10, 100u, 50u)); /* 2.2.10.10 0x576116 */
 }
 
 /* Stock 0x55b66a: install the transport table at RAM 0x20073e24. */
@@ -131,12 +132,23 @@ int32_t DRV_TouchReadSensorDiff_55b6a8(void *out)
 
 /* Stock 0x55b6dc: command 1. The raw reply is kept at RAM 0x20074508 and
  * returned big-endian, whatever the transport status. */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 0x5761f2: the last version read (0 unless it succeeded) and its status are kept for the
+ * save-baseline failure trace. */
+volatile uint32_t g2_touch_last_version;         /* 2.2.10.10 RAM 0x200767f4 */
+volatile int32_t g2_touch_last_version_ret;      /* 2.2.10.10 RAM 0x200767f8 */
+#endif
 int32_t cy8c4046fni_read_version_55b6dc(uint32_t *version)
 {
     uint8_t rx[4];
     audio_uart_buffer_zero(rx, sizeof rx, 0u);
-    if (version == NULL)
+    if (version == NULL) {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        g2_touch_last_version = 0u;
+        g2_touch_last_version_ret = -1;
+#endif
         return -1;
+    }
     int32_t ret = cy8c4046fni_cmd_read_version_55b374(&g2_touch_ops, rx, 4u);
     g2_touch_version_bytes[0] = rx[0];
     g2_touch_version_bytes[1] = rx[1];
@@ -146,5 +158,9 @@ int32_t cy8c4046fni_read_version_55b6dc(uint32_t *version)
                ((uint32_t)g2_touch_version_bytes[1] << 16) |
                ((uint32_t)g2_touch_version_bytes[2] << 8) |
                (uint32_t)g2_touch_version_bytes[3];
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    g2_touch_last_version = (ret == 0) ? *version : 0u;
+    g2_touch_last_version_ret = ret;
+#endif
     return ret;
 }

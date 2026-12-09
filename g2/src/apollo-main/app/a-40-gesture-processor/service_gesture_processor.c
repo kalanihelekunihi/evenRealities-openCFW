@@ -293,8 +293,13 @@ void gesture_touch_event_process_502ef4(void)
         version = 0u;
         (void)cy8c4046fni_read_version_55b6dc(&version);
         {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+            uint32_t trace[8] = { 3u, 0u, 0u, 0u, 0u, 0u, 0u, 0u }; /* 2.2.10.10 ROM 0x790dec, 0x519ebe */
+            audio_uart_ring_wear_persist_48eb32(0x30105u, 8u, trace);
+#else
             uint32_t trace[5] = { 3u, 0u, 0u, 0u, 0u }; /* ROM 0x7ac914 */
             audio_uart_ring_wear_persist_48eb32(0x30105u, 5u, trace);
+#endif
         }
         return;
     }
