@@ -1084,7 +1084,25 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 05:05 CST: removed-todo (125 rows)
+- All 125 rows functions.tsv lists as removed still exist in stock 2.2.10.10. The matcher lost them; none are
+  really gone.
+- 121 rows above 0x600000 (terminal, tracepoint, translate, UX sync): stock922_full.dis / stock1010_full.dis
+  stop at 0x600000, so I made v221010/stock922_hi.dis / stock1010_hi.dis (dl.py) and aligned them
+  (hialign.py): 36868 of 37932 922 lines equal. Each row's 1010 start comes from that alignment. Hunks inside
+  the rows are all literal-pool words, checked for strings, calls and log-line immediates (hireport2.py).
+  Line numbers are unchanged, so our shared C builds the same code for 2.2.10.10.
+- 4 rows below 0x600000: FUN_0043d0f6 (same address, pool words only); FUN_004cd7c4 -> 0x4d0f5c (912/914
+  lines equal); FUN_004ce568 -> 0x4d1d00 (584/590); FUN_005139b0 -> 0x516260 (code equal, trailing pool
+  differs).
+- reviewed.tsv: 125 "removed row" entries (name keyed). After: removed-todo 0, removed-handled 134.
+- Bar t51 (BARDONE 05:10, log v221010/bar-t51.log): 922 bin identical to t2 (and t50), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 2.2.10.10 functions.tsv marks 125 rows as removed that still exist in stock 2.2.10.10 (see the 05:05 section
+  and the "removed row" entries in reviewed.tsv for their 1010 addresses).
 - 2.2.10.10 functions.tsv News_Widget_ext_init starts at 0x50A25E; the real prologue is at 0x50A244 (26 B of
   stmdb/sub/NULL-check), which showed up as added unit 0x50a244.
 - 2.2.10.10 functions.tsv AppDbVerifyMramWrite size 1618 leaves a 4 B epilogue (0x48504a) unaccounted for.
