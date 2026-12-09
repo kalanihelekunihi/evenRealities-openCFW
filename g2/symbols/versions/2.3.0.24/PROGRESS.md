@@ -449,3 +449,26 @@ settings_set_terminal_mode (0x470ae4) and the display wrapper (0x45ea68) was map
 - Bar u13 (15:22-15:30 CST, log v230024/bar-u13.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
   (identdiff empty, 48 NEWEMPTY: the new empty dual-heading objects); 1010 SAME AS TAG; all build/link rc=0
   (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+
+## 2026-12-09 15:40 CST: IMU compass path into the dual heading
+
+- DRV_IMUCheckCompassEvent 0x4b8edc: the calibration lines now carry accuracy (1367) and accuracy/anomaly (1371),
+  and the calibration event goes out only on the right side (hub role 3). Every call builds a heading sample from
+  the newest fused record (heading in cdeg via lroundf 0x522ffc, magnetic-heading flag bit 7, calibrated,
+  accuracy, anomaly) and passes it to IMU_DualHeadingProcessLocal; on the master (role 3) the fused heading is
+  reported at most every period ms when it moved by more than delta x 100 cdeg (line 1405, degrees rounded from
+  cdeg). The last angle is now kept in cdeg.
+- Float heading 0x4b8e8c ((yaw + 90) mod 360 through fmodf 0x522f30) replaces the whole-degree
+  semantic_normalize_heading (removed in 2.3.0.24, guarded out); semantic_postprocess_samples 0x4b924c uses it.
+- DRV_IMUDataParserCallback 0x4b95b0: GMRV/RV quaternions with a valid heading also set IMU_SAMPLE_HEADING (0x80;
+  0x4b9866, 0x4b98ce); line 1415 -> 1568. Normalized diffs of the parser and postprocess show no other change.
+- The dual-heading sample type moved to imu-dual-heading/imu_dual_heading.h (shared with the driver); the module
+  header now names 0x52302c as its start (0x522ffc is lroundf, ported with the compass event).
+- lroundf checked on the host against libm lroundf over 8 million values (scratch v230024/scratch/lround_test.c).
+- qb-a56 rc=0 (19 unresolved, 0 undefined); objdump: lines 1367/1371/1405, 1568 and the now-reachable dual-heading
+  lines 342/356/428/465/516/548 present. qid-30: 922 SAME AS REF t59, 1010 SAME AS TAG. Tracker (track6-r):
+  changed-done 165 -> 168, changed-todo 285 -> 282, removed-handled 120 -> 121, removed-noC 26 -> 25, added units
+  covered 50 -> 52.
+- Bar u14 (15:37-15:44 CST, log v230024/bar-u14.log, opens with the build-tool check): 922 SAME AS REF t59;
+  8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0
+  (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).

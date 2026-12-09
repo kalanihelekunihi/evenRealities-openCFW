@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "g2_imu.h"
+#include "g2_fw_version.h"
 
 #define IMU_I2C_BUS 4u
 #define IMU_I2C_ADDR 0x69u
@@ -226,6 +227,7 @@ enum {
     IMU_SAMPLE_GYRO = 0x02u,
     IMU_SAMPLE_MAG = 0x08u,
     IMU_SAMPLE_QUAT = 0x20u,
+    IMU_SAMPLE_HEADING = 0x80u, /* 2.3.0.24: magnetic (GMRV/RV) heading valid */
 };
 
 typedef struct {
@@ -340,7 +342,9 @@ extern int32_t osDelay(uint32_t ticks);       /* 0x449376 */
 void semantic_filter_init(g2_imu_biquad_t *f);
 uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row);
 uint32_t semantic_emit_imu_event(uint32_t event, uint32_t value);
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 int32_t semantic_normalize_heading(int32_t yaw);
+#endif
 void semantic_noop_sample_callback(void);
 void semantic_set_magnetic_vector(const float euler[3]);
 void DRV_IMUDataParserCallback(const g2_inv_imu_sensor_event_t *event);

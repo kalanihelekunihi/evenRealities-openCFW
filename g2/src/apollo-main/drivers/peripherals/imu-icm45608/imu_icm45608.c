@@ -529,6 +529,7 @@ uint32_t semantic_emit_imu_event(uint32_t event, uint32_t value)
 }
 
 /* Compass heading from yaw: (yaw + 90) wrapped into 0..359. */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24) /* 2.3.0.24: replaced by the float heading 0x4b8e8c (imu_icm45608_fp.c) */
 int32_t semantic_normalize_heading(int32_t yaw)
 {
     int32_t h = yaw + 90;
@@ -536,6 +537,7 @@ int32_t semantic_normalize_heading(int32_t yaw)
         h += 360;
     return h % 360;
 }
+#endif
 
 /* Hook run for the "dis" IMU user; empty in stock. */
 void semantic_noop_sample_callback(void)

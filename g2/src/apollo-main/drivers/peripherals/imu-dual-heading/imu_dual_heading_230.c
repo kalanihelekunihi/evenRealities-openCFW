@@ -1,5 +1,5 @@
 /* Dual-side compass heading (driver\sensor\imu\imu_dual_heading.c, log module "imu.dual_heading"),
- * added in 2.3.0.24 (stock 0x522ffc..0x524007; the helpers 0x52302c..0x5230d5 sit right before the
+ * added in 2.3.0.24 (stock 0x52302c..0x524007; the helpers 0x52302c..0x5230d5 sit right before the
  * named functions).  When the compass is opened on the master (HUB_IMUFuncOpenHandler), the master
  * starts a session on the slave (app 0x112, 17-byte peer packets {2, cmd, session, ...}); the slave
  * opens its own compass and sends its heading every 100 ms.  Once three consecutive peer samples
@@ -12,6 +12,7 @@
 #include "g2_fw_version.h"
 
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
+#include "imu_dual_heading.h"
 extern void *osMutexNew(const void *attr);
 extern int32_t osMutexAcquire(void *mutex, uint32_t timeout);
 extern int32_t osMutexRelease(void *mutex);
@@ -46,18 +47,6 @@ static const char dh_path[] = G2_STOCK_ROOT "\\driver\\sensor\\imu\\imu_dual_hea
 #define DH_PEER_EVENT 5u
 #define DH_MAGIC 2u
 enum { DH_CMD_START = 1u, DH_CMD_KEEPALIVE = 2u, DH_CMD_SAMPLE = 3u, DH_CMD_STOP = 4u };
-
-/* Heading sample: the local one from DRV_IMUCheckCompassEvent, the peer one from a sample packet. */
-typedef struct {
-    uint32_t tick;      /* +0 sample time */
-    int32_t heading;    /* +4 cdeg */
-    uint8_t valid;      /* +8 */
-    uint8_t mag_valid;  /* +9 */
-    uint8_t calibrated; /* +10 */
-    uint8_t accuracy;   /* +11 */
-    uint8_t anomaly;    /* +12 */
-} dual_heading_sample_t;
-_Static_assert(sizeof(dual_heading_sample_t) == 16, "sample");
 
 /* Peer packet, 17 bytes. */
 typedef struct __attribute__((packed)) {

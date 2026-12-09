@@ -152,6 +152,12 @@ static const char compass_cal0[] = "[IMU] Compass calibration state changed to 0
 static const char compass_cal0_short[] = "[sensor_imu][IMU] Compass calibration state changed to 0"; /* ROM 0x715a48 */
 static const char compass_event[] = "[IMU] Check compass event,compass_angle=%d,last_compass_angle=%d"; /* ROM 0x7033e4 */
 static const char compass_event_short[] = "[sensor_imu][IMU] Check compass event,compass_angle=%d,last_compass_angle=%d"; /* ROM 0x6ed748 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char compass_cal1_acc[] = "[IMU] Compass calibration state changed to 1, accuracy=%u"; /* 2.3.0.24 ROM 0x742240 */
+static const char compass_cal1_acc_short[] = "[sensor_imu][IMU] Compass calibration state changed to 1, accuracy=%u"; /* 2.3.0.24 ROM 0x723894 */
+static const char compass_cal0_acc[] = "[IMU] Compass calibration state changed to 0, accuracy=%u, anomaly=%u"; /* 2.3.0.24 ROM 0x7238dc */
+static const char compass_cal0_acc_short[] = "[sensor_imu][IMU] Compass calibration state changed to 0, accuracy=%u, anomaly=%u"; /* 2.3.0.24 ROM 0x70de6c */
+#endif
 static const char parser_index[] = "[IMU] DataParser error, index > 20"; /* ROM 0x754c14 */
 static const char parser_index_short[] = "[sensor_imu][IMU] DataParser error, index > 20"; /* ROM 0x7346c4 */
 static const char csv_line_format[] = "%lu,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n"; /* ROM 0x703428 */
@@ -661,6 +667,106 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
 
 #endif
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+#include "../imu-dual-heading/imu_dual_heading.h"
+extern uint16_t hub_role_get(void);
+extern float audio_fmodf(float numerator, float denominator);
+
+/* 2.3.0.24 0x522ffc: IAR lroundf (nearest, halves away from zero; out of range saturates). */
+static int32_t imu_lroundf(float x)
+{
+    union { float f; uint32_t u; } v = { .f = x };
+    int32_t e = (int32_t)((v.u >> 23) & 255u) - 126;
+    uint32_t sign = (uint32_t)((int32_t)v.u >> 31);
+    if (e < 0)
+        return 0;
+    int32_t sh = 32 - e;
+    if (sh <= 0)
+        return (int32_t)(~sign ^ 0x80000000u);
+    uint32_t m = (v.u << 8) | 0x80000000u;
+    uint32_t r = (sh >= 32 ? 0u : m >> sh) + ((m >> (sh - 1)) & 1u);
+    return (int32_t)((r + sign) ^ sign);
+}
+
+/* 2.3.0.24 0x4b8e8c: heading = (yaw + 90) mod 360 in float (fmodf, 2.3.0.24 0x522f30); replaces the
+ * whole-degree semantic_normalize_heading. */
+G2_IMU_VFP float semantic_normalize_heading_f(float yaw)
+{
+    float h = audio_fmodf(yaw + 90.0f, 360.0f);
+    if (h < 0.0f)
+        h += 360.0f;
+    return h;
+}
+
+/* 2.3.0.24 0x4b8edc: calibration changes are logged with accuracy/anomaly (the event only on the right
+ * side); the newest fused heading (cdeg) goes through the dual heading, and the master reports the
+ * fused heading at most every period ms when it moved by more than the delta. */
+void DRV_IMUCheckCompassEvent(void)
+{
+    uint32_t now = osKernelGetTickCount();
+    dual_heading_sample_t sample;
+    int32_t out = 0;
+    int32_t i;
+
+    __builtin_memset(&sample, 0, sizeof sample);
+    if (g2_imu_compass_cal_reported == 0u && g2_imu_compass_calibrated == 1u) {
+        g2_imu_compass_cal_reported = 1u;
+        if (hub_role_get() == 3u)
+            (void)semantic_emit_imu_event(G2_IMU_EVENT_COMPASS_CAL, 1u);
+        if (IMU_LOG_ON())
+            audio_log_extended(2u, imu_module, imu_path, fn_compass, 1367u, compass_cal1_acc,
+                               (uint32_t)g2_imu_mag_accuracy);
+        if (IMU_CLOG_ON())
+            (void)compress_log_output(0x08400000u, compass_cal1_acc_short, compass_cal1_acc_short,
+                                      (uint32_t)g2_imu_mag_accuracy);
+    } else if (g2_imu_compass_cal_reported == 1u && g2_imu_compass_calibrated == 0u) {
+        g2_imu_compass_cal_reported = 0u;
+        if (IMU_LOG_ON())
+            audio_log_extended(2u, imu_module, imu_path, fn_compass, 1371u, compass_cal0_acc,
+                               (uint32_t)g2_imu_mag_accuracy, (uint32_t)g2_imu_mag_anomalies);
+        if (IMU_CLOG_ON())
+            (void)compress_log_output(0x08800000u, compass_cal0_acc_short, compass_cal0_acc_short,
+                                      (uint32_t)g2_imu_mag_accuracy, (uint32_t)g2_imu_mag_anomalies);
+    }
+
+    for (i = (int32_t)g2_imu_samples.count - 1; i >= 0; i--) {
+        const g2_imu_sample_t *r = &g2_imu_samples.sample[i];
+        if ((r->flags & IMU_SAMPLE_QUAT) != 0u) {
+            sample.tick = r->tick;
+            sample.heading = imu_lroundf(r->heading * 100.0f);
+            sample.valid = 1u;
+            sample.mag_valid = (uint8_t)(r->flags >> 7);
+            sample.calibrated = g2_imu_compass_calibrated;
+            sample.accuracy = g2_imu_mag_accuracy;
+            sample.anomaly = g2_imu_mag_anomalies;
+            break;
+        }
+    }
+
+    if (IMU_DualHeadingProcessLocal(&sample, &out) != 0u && hub_role_get() == 3u &&
+        now - g2_imu_compass_last_tick >= audio_hub_motion_period_cell) {
+        int32_t d, angle;
+
+        g2_imu_compass_last_tick = now;
+        d = iar_abs_509694(out - g2_imu_compass_last_angle);
+        if (d >= 18001)
+            d = 36000 - d;
+        if ((int32_t)audio_hub_motion_duration_cell * 100 < d) {
+            angle = (out + 50) / 100;
+            if (angle >= 360)
+                angle -= 360;
+            (void)semantic_emit_imu_event(G2_IMU_EVENT_COMPASS_ANGLE, (uint32_t)angle);
+            if (IMU_LOG_ON())
+                audio_log_extended(2u, imu_module, imu_path, fn_compass, 1405u, compass_event, angle,
+                                   (g2_imu_compass_last_angle + 50) / 100);
+            if (IMU_CLOG_ON())
+                (void)compress_log_output(0x08800000u, compass_event_short, compass_event_short, angle,
+                                          (g2_imu_compass_last_angle + 50) / 100);
+            g2_imu_compass_last_angle = out;
+        }
+    }
+}
+#else
 /* Reports compass calibration once, then at most every period ms the
  * heading of the newest fused sample when it moved by more than the delta. */
 void DRV_IMUCheckCompassEvent(void)
@@ -707,6 +813,8 @@ void DRV_IMUCheckCompassEvent(void)
     }
 }
 
+#endif
+
 /* Fifth IMU user: every report_interval ms (counted in FIFO batches of
  * watermark * period) sends the newest accel vector. */
 void semantic_forward_periodic_sample(void)
@@ -724,7 +832,8 @@ void semantic_forward_periodic_sample(void)
 }
 
 /* After a FIFO batch: heading, mounting-matrix rotation, CSV capture and the
- * open IMU users. Mode 4 does none of it. */
+ * open IMU users. Mode 4 does none of it.
+ * 2.3.0.24 0x4b924c: same body except the float heading (0x4b8e8c instead of the whole-degree one). */
 uint32_t semantic_postprocess_samples(void)
 {
     uint32_t i;
@@ -734,7 +843,11 @@ uint32_t semantic_postprocess_samples(void)
     for (i = 0u; i < g2_imu_samples.count; i++) {
         g2_imu_sample_t *r = &g2_imu_samples.sample[i];
         if ((r->flags & IMU_SAMPLE_QUAT) != 0u) {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+            r->heading = semantic_normalize_heading_f(r->euler[2]); /* 2.3.0.24 0x4b927a */
+#else
             r->heading = (float)semantic_normalize_heading((int32_t)r->euler[2]);
+#endif
             semantic_set_heading(r->euler[1]);
             semantic_set_magnetic_vector(r->euler);
         }
@@ -810,6 +923,8 @@ void semantic_quaternion_to_euler(const float q[4], float euler[3])
 /* adv_var.sensor_event_cb: one FIFO frame -> one sample record. ES0/ES1
  * carry the GAF (game/geomag rotation vector) frames decoded by the EDMP. */
 /* 2.2.9.22 DRV_IMUDataParserCallback 0x4b6800..0x4b6c94: same body as 8.4 0x4a740c, line 1338 -> 1415. */
+/* 2.3.0.24 DRV_IMUDataParserCallback 0x4b95b0: line 1568, and GMRV/RV quaternions with a valid heading also set
+ * IMU_SAMPLE_HEADING (0x4b9866, 0x4b98ce); otherwise the 2.2.10.10 body. */
 void DRV_IMUDataParserCallback(const g2_inv_imu_sensor_event_t *event)
 {
     g2_imu_samples_t *b = &g2_imu_samples;
@@ -822,7 +937,7 @@ void DRV_IMUDataParserCallback(const g2_inv_imu_sensor_event_t *event)
 
     if (idx >= IMU_SAMPLE_SLOTS) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_parser, G2_FW_SINCE(2, 2, 9, 22, 0x587u, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x51cu)), parser_index);
+            audio_log_extended(1u, imu_module, imu_path, fn_parser, G2_FW_SINCE(2, 3, 0, 24, 1568u, G2_FW_SINCE(2, 2, 9, 22, 0x587u, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x51cu))), parser_index);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, parser_index_short, parser_index_short);
         return;
@@ -873,11 +988,17 @@ void DRV_IMUDataParserCallback(const g2_inv_imu_sensor_event_t *event)
         }
         if (gaf->gmrv_quat_valid != 0u && gaf->gmrv_heading_valid != 0u) {
             r->flags |= IMU_SAMPLE_QUAT;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+            r->flags |= IMU_SAMPLE_HEADING; /* 2.3.0.24 0x4b9866 */
+#endif
             for (k = 0u; k < 4u; k++)
                 r->quat_q30[k] = (int32_t)gaf->gmrv_quat_q14[k] * 65536;
         }
         if (gaf->rv_quat_valid != 0u && gaf->rv_heading_valid != 0u) {
             r->flags |= IMU_SAMPLE_QUAT;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+            r->flags |= IMU_SAMPLE_HEADING; /* 2.3.0.24 0x4b98ce */
+#endif
             for (k = 0u; k < 4u; k++)
                 r->quat_q30[k] = (int32_t)gaf->rv_quat_q14[k] * 65536;
         }
