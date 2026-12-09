@@ -4176,3 +4176,20 @@ Checked like the removed-noC rows. The tools were rmscan.py (whole-image normali
   - audio_hub_semantic_motion_period_4a4ec0, xPortIsInsideInterrupt: one trailing 2-byte alignment pad
     dropped (layout shift); instructions unchanged.
   - New data: schedule_cleared_target (6 x 0xff), schedule_function ("_masterScheduleConnectWithRetryFlag").
+
+### 2026-12-09 07:21 CST: record[8] getter reads the connect state (bar t57; new 922 reference t57)
+- Stock 922 0x4b27d6 (ldrb 0x20077301) feeds record[8] in the slave message path; 0x20077301 is the master
+  connect / scene-connect pending byte that _masterScheduleConnectWithRetryFlag sets to 2 (0x4b2cc4) and
+  cancel / reset-scene / try-reconnect write. Ours read a 922-only placeholder
+  (audio_ble_master_ring_link_state_922) that nothing wrote, so record[8] was always 0. The getter in
+  display_ble_slave_proc_msg.c now returns audio_ble_master_connect_state for every >= 2.2.9.22 build (the
+  2.2.10.10 branch already did); the placeholder is removed.
+- Bar t57 (BARDONE 07:21, log v221010/bar-t57.log): 2723/2723, 19 unresolved ok; ident SAMEDIFF; old builds
+  byte-identical to t56; 922 sim match RC=0, DFU_SAME, faults 0; 1010 build+link rc=0 (3827724 bytes,
+  unchanged), paired match RC=0, DFU_SAME, faults 0. New 922 reference: t57 (bin922-t57.bin, elf922-t57.elf).
+- Function diff t56 -> t57: the masked diff (elfdiff922-t57.out) shows 0 instruction changes, as the fix is an
+  address. Unmasked: the 922 binary differs in 91 bytes, all movw/movt halves of BSS addresses.
+  - audio_ble_adv_message_preprocess 0x484f0e (inlined getter): movw r0, #0xa64c -> #0xa3d2, i.e.
+    audio_ble_master_ring_link_state_922 (0x2009a64c) -> audio_ble_master_connect_state (0x2009a3d2).
+  - The other 90 bytes in 63 functions (HCI core, SMP DB, WSF OS, discovery, L2CAP slave and so on) are the
+    same BSS objects one slot lower now that the placeholder byte is gone; their instructions are unchanged.

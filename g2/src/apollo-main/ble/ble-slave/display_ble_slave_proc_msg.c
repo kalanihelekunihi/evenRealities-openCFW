@@ -103,17 +103,11 @@ extern void __aeabi_memcpy(void *, const void *, uint32_t);             /* 0x439
 extern void __aeabi_memset(void *, uint32_t, int);                      /* 0x43c0e4 */
 extern int32_t APP_RingConnResultNotify(uint8_t *record);              /* 2.2.9.22 0x47dfe4 */
 extern void audio_uart_ring_target_addr_copy_4a2190(uint8_t *,uint32_t); /* 2.2.9.22 0x4b1fe4 */
-/* 2.2.9.22 RAM 0x20077301: master-side ring link/switch state byte, read by 0x4b27d6. Its
- * writers (0x4b1890, 0x4b2cc4, 0x4b381e, ring switch code) are not ported yet, so it stays 0. */
-#if G2_FW_AT_LEAST(2, 2, 10, 10)
-/* 2.2.10.10 0x4b46ae (moved from 2.2.9.22 0x4b27d6): returns the scene-connect pending state
- * (RAM 0x20077376, 2.2.9.22 0x20077301), the byte APP_MasterResetSceneConnectPending tests. */
+/* 2.2.9.22 0x4b27d6 (2.2.10.10 0x4b46ae): returns the master connect / scene-connect pending state
+ * (2.2.9.22 RAM 0x20077301, 2.2.10.10 0x20077376), the byte _masterScheduleConnectWithRetryFlag sets
+ * to 2 (922 0x4b2cc4) and APP_MasterResetSceneConnectPending tests: audio_ble_master_connect_state. */
 extern volatile uint8_t audio_ble_master_connect_state;
 static uint8_t audio_ble_master_ring_link_state_4b27d6(void) {return audio_ble_master_connect_state;}
-#else
-volatile uint8_t audio_ble_master_ring_link_state_922;
-static uint8_t audio_ble_master_ring_link_state_4b27d6(void) {return audio_ble_master_ring_link_state_922;}
-#endif
 #endif
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
 /* 2.2.10.10 [ZOMBIE] phone-link recovery and enc-storm advertising backoff. The storm count is the
