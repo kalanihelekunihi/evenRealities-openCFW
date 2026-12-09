@@ -283,3 +283,44 @@
 - Bar t7 (19:25-19:30 CST, feature 1 + ble_diag streak): 922 binary identical to t2 (and t6); v2.2.8.4,
   v2.2.7.14, v2.2.6.10 SAME. 2.2.10.10 2723/2723, linked 3819212 bytes; paired sim UNSUPPORTED 0, faults 0.
   (t6, 19:04-19:10, feature 1 without the streak: same results, 3819052 bytes.)
+
+## 2026-12-08 19:55 CST: feature 2 (app_ble.c radio recovery + the three dependent call sites)
+- Recovery state (app_ble_hw_error_reset_4b8224.c): in_flight 0x20077368, executed 0x20077369, gen u16
+  0x200772cc, tick 0x20076548; helpers 0x4cb868 recent (< 8000 ms since an executed reset; no caller outside
+  ADV-STARVE yet, so gc'd), 0x4cb89a clear executed, 0x4cb8a8 mark executed, 0x4cb8e0 claim(gen). All inside
+  vPortEnterCritical/vPortExitCritical as in stock.
+- APP_BleHwErrorReset 0x4cb93c: merge while in flight < 8000 ms (level 2, line 1835, mask 0x08000000, no
+  message); else snapshot gen, set in_flight + tick, send 0xa6 with param = gen (line 1849); alloc failure
+  clears in_flight if gen is unchanged (line 1864). Calls: enter 2, exit 3, tick 2, alloc 1, send 1 (= stock).
+- _bleCommProcMsg:
+  - 0x20 DM_RESET_CMPL (0x4ca824): clear executed, APP_MasterAdvStarveEpisodeEnd("stack-reset").
+  - 0x27 slave role (0x4ca86c): EpisodeEnd("phone-connected"), APP_BleSlaveSetBlockAutoAdvRestart(0).
+  - 0xa6 (0x4cad12): claim(param) or drop (level 2, line 1204); then reset_report, recov_wait(200),
+    HciDrvRadioShutdown, codec_wrapper_delay(100), HciDrvRadioBoot(0), DmDevReset.
+  - WSF running (0x4cb268): PB_TxEncodeNotifyRingConnectInfo(0) only when the phone-link flag 0x20077364 is
+    clear; line 1363.
+- _bleCommHandler: DM_HW_ERROR_IND (0x4cb398) adds mark executed + the same shutdown/delay/boot/reset;
+  ADV-stop block (0x4cb3e0) = dmConnGetAdvState (block flag) || ble_adv_suppress_active_475028(6); lines
+  1426/1466.
+- New bodies: APP_MasterAdvStarveEpisodeEnd 0x4b421c (u8 episode count 0x20077386 bumped in a critical
+  section, level 4 line 3570), APP_BleSlaveSetBlockAutoAdvRestart 0x475744 (flag, Suppress(3, 8000) or
+  Unsuppress(3), level 3 line 1782).
+- Call sites: appSlaveConnClose 0x4c6c4e (vendor app_slave.c, new sources.json replace gated
+  G2_FW_VERSION >= 2021010L): during the enc-storm backoff the advRestartCback is skipped and the
+  APP_TRACE_INFO0 "adv restart vetoed (enc-storm backoff)" (line 528) is issued by
+  appSlaveConnCloseVetoTrace_4c6c58 (app_slave_product.c). 0x4cb3ea: above. APP_RingConnResultNotify
+  0x47f2aa/0x47f3ba: a delivered type-0 result sets the phone-link flag; lines 209/225.
+- Audit: OK for every new/changed log row the parser resolves (1204, 1363, 1426, 1466, 209, 225, 3570);
+  1835/1849/1864, 1782 and 528 checked by objdump (elog_output callers the parser cannot name). The other
+  20 _bleCommProcMsg rows still carry 922 lines and belong to the log-row item. Global: line mismatches
+  234 -> 229, function-count mismatches 151 -> 150.
+- Still open in this area: 0x4cb0f0 (SMP fail diag kind 2 for status 5/6, with the new 1010 ble_diag body),
+  remaining-added-functions item.
+- Bar t9 (BARDONE 19:58, includes 0x4cb268): 922 bin identical to t2 (and to t8), ident SAMEDIFF, 2723/2723
+  compiled; v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3820732 bytes), paired match RC=0,
+  DFU_SAME, sim faults 0 (922 and 1010).
+
+## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
+  auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
+  0x475744. It is the block getter, not a DM state accessor.

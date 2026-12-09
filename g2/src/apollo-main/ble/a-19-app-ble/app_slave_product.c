@@ -574,3 +574,31 @@ void AppSlaveConnForceClose_4c6db6(uint8_t conn_id)
     }
 }
 #endif
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 appSlaveConnClose (0x4c6c2c, vendor app_slave.c body patched in sources.json): while the
+ * enc-storm backoff is active (ble_adv_enc_backoff_active_475054) the advRestartCback call is vetoed
+ * and this APP_TRACE_INFO0 is issued instead (line 528, 0x4c6c58). */
+static const char s_conn_close_fn[] = "appSlaveConnClose";
+static const char s_conn_close_veto[] = "appSlaveConnClose: adv restart vetoed (enc-storm backoff)";
+void appSlaveConnCloseVetoTrace_4c6c58(void)
+{
+    uint8_t lvl = 0u;
+    if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_info, s_err, 3u) == 0)
+        lvl = 1u;
+    else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_info, s_warn, 4u) == 0)
+        lvl = 2u;
+    else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u && audio_l2c_strncmp(s_info, s_info, 4u) == 0)
+        lvl = 3u;
+    else if (audio_ble_hci_vendor_log_enabled_4c9c50() != 0u)
+        lvl = 4u;
+    if (lvl != 0u) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(lvl, s_app, s_path, s_conn_close_fn, 528u, s_conn_close_veto);
+        if (lvl == 1u)
+            G2_TRACE_COMPACT_L1(s_conn_close_veto);
+    } else if (audio_ble_hci_vendor_log_enabled_4c9c50() == 0u || audio_l2c_strncmp(s_app, s_hci, 3u) != 0) {
+        WsfTrace(s_info, s_conn_close_veto);
+    }
+}
+#endif

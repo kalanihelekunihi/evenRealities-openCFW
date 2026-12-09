@@ -188,10 +188,22 @@ static const char ring_send_failed_short[]="[ux.setting][RINGNOTI] relay send FA
 /* 2.2.9.22 0x47DFE4 (APP_RingConnResultNotify): report a ring connect result record (+0 type,
  * +1 code, +2 ringId[6], +8, +10 seq). With a phone on this leg it goes straight to the phone;
  * otherwise it gets the next tx seq and is relayed to the peer arm (id 7 over 0x103, 18 bytes). */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void app_ble_phone_link_flag_set_4c9ca4(void); /* 2.2.10.10 0x4c9ca4 */
+#endif
 int32_t APP_RingConnResultNotify(uint8_t *record) {
     if(record==NULL) return -1;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x47f290: a delivered type-0 result (to the phone or relayed) sets the phone-link flag. */
+    if(profile_get_conn_state_byte()!=0u) {
+        uint32_t sent=PB_TxEncodeNotifyRingConnectInfoImpl(record[1]);
+        if(sent==0u && record[0]==0u) app_ble_phone_link_flag_set_4c9ca4();
+        return (int32_t)sent;
+    }
+#else
     if(profile_get_conn_state_byte()!=0u)
         return (int32_t)PB_TxEncodeNotifyRingConnectInfoImpl(record[1]);
+#endif
     ux_ring_relay_tx_seq_922++;
     *(uint16_t *)(void *)(record+10u)=ux_ring_relay_tx_seq_922;
     uint8_t packet[20];
@@ -200,15 +212,22 @@ int32_t APP_RingConnResultNotify(uint8_t *record) {
     packet[5]=audio_uart_device_role_get()==1u?2u:1u;
     __builtin_memcpy(packet+6u,record,12u);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,ring_notify_fn,205u,ring_via_peer,record[0],record[1],
+        audio_log_extended(3u,module,path,ring_notify_fn,G2_FW_SINCE(2, 2, 10, 10, 209u, 205u),ring_via_peer,record[0],record[1],
                            *(const uint16_t *)(const void *)(record+10u));
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0cc00000u,ring_via_peer_short,ring_via_peer_short,record[0],record[1],
                                     *(const uint16_t *)(const void *)(record+10u));
     uint32_t ret=audio_uart_request_send(0x103u,packet,18u,0u);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if(ret==0u) {
+        if(record[0]==0u) app_ble_phone_link_flag_set_4c9ca4();
+        return 0;
+    }
+#else
     if(ret==0u) return 0;
+#endif
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(1u,module,path,ring_notify_fn,221u,ring_send_failed,ret,record[0],record[1]);
+        audio_log_extended(1u,module,path,ring_notify_fn,G2_FW_SINCE(2, 2, 10, 10, 225u, 221u),ring_send_failed,ret,record[0],record[1]);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x04c00000u,ring_send_failed_short,ring_send_failed_short,ret,record[0],record[1]);
     return -1;

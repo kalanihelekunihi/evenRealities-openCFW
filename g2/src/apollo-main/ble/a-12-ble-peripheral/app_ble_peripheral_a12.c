@@ -276,6 +276,21 @@ void ble_slave_zombie_check_post_47517c(uint32_t unused) {
         fw_event_loop_push_delayed(ble_slave_zombie_check_post_47517c,0u,1000u);
     }
 }
+
+/* 0x475744 APP_BleSlaveSetBlockAutoAdvRestart: the ring connection blocks the automatic ADV restart
+ * (flag read by dmConnGetAdvState, 0x4757b4 = audio_ble_connection_get) and holds suppress slot 3 for
+ * at most 8 s while it is set. Callers: phone connected (0x4ca876, flag 0) and ADV-STARVE (0x4b4110). */
+extern uint8_t audio_ble_slave_adv_stop_flag_20074f8d; /* 2.2.10.10 RAM 0x2007738c */
+int32_t APP_BleAdvSuppress(uint8_t reason, uint32_t max_ms);
+int32_t APP_BleAdvUnsuppress(uint8_t reason);
+static const char fn_block_restart[] = "APP_BleSlaveSetBlockAutoAdvRestart";
+void APP_BleSlaveSetBlockAutoAdvRestart(uint8_t flag) {
+    audio_ble_slave_adv_stop_flag_20074f8d=flag;
+    if(flag!=0u) (void)APP_BleAdvSuppress(3u,8000u);
+    else (void)APP_BleAdvUnsuppress(3u);
+    SLAVE_LOG(3u, 0x0c400000u, fn_block_restart, 1782u, "[Ring Connection] Set block auto adv restart flag = %d",
+              "[ble.Slave][Ring Connection] Set block auto adv restart flag = %d", flag);
+}
 #endif
 
 /* 0x473FD8: set suppress reason (max_ms 0 = no deadline). */

@@ -66,6 +66,15 @@ extern void APP_BleEncOnSmpStart(void);                 /* 2.2.9.22 0x474720 */
 extern void APP_BleEncOnSmpFail(void);                  /* 2.2.9.22 0x4747cc */
 extern void APP_BleEncTimeoutCancel(void);              /* 2.2.9.22 0x47483c */
 #endif
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void app_ble_recov_executed_clear_4cb89a(void);
+extern uint8_t app_ble_recov_claim_4cb8e0(uint16_t gen);
+extern void APP_MasterAdvStarveEpisodeEnd(const char *why);  /* 0x4b421c */
+extern void APP_BleSlaveSetBlockAutoAdvRestart(uint8_t flag); /* 0x475744 */
+extern void audio_ble_hci_driver_radio_shutdown(void); /* HciDrvRadioShutdown 0x4c88f4 */
+extern void codec_wrapper_delay(uint32_t);                   /* 0x49fd1e */
+extern volatile uint8_t g2_ble_phone_link_flag_20077364;     /* 2.2.10.10 RAM 0x20077364 */
+#endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 void ble_att_agg_tick(void); /* 0x4c7d7a */
 void ble_att_agg_close_conn(uint8_t conn); /* 0x4c8482 */
@@ -127,6 +136,11 @@ void audio_ble_comm_message_release(void *raw) {
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
   ble_diag_session_end();
 #endif
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+  /* 2.2.10.10 0x4ca824: the stack reset is complete. */
+  app_ble_recov_executed_clear_4cb89a();
+  APP_MasterAdvStarveEpisodeEnd("stack-reset");
+#endif
   attsCsfSetHashUpdateStatus(1u);
   if(audio_ble_comm_profile_table[0]&8u)DmSecGenerateEccKeyReq();
   else AttsCalculateDbHash();
@@ -136,6 +150,11 @@ void audio_ble_comm_message_release(void *raw) {
   if(DmConnRole(conn)==1u) {
    pairMgrSecAuthFlagSet(0u);
    PB_LastTxEncodeRingConnectInfoTimeSet(0u);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+   /* 2.2.10.10 0x4ca86c */
+   APP_MasterAdvStarveEpisodeEnd("phone-connected");
+   APP_BleSlaveSetBlockAutoAdvRestart(0u);
+#endif
   }
   audio_ble_tx_complete_notify();
   record=audio_ble_pair_record(conn);
@@ -345,20 +364,37 @@ void audio_ble_comm_message_release(void *raw) {
   if(conn)audio_ble_service_discovery_start(conn);
   break;
  case 0xa6u:
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+  /* 2.2.10.10 0x4cad12: a manual request whose generation is stale (a reset ran since) is dropped;
+   * the restart now shuts the radio down and waits 100 ms before booting it. */
+  if(!app_ble_recov_claim_4cb8e0(half(m))) {
+   LOG(2u,1204u,0x08000000u,"manual recovery dropped: reset already executed since request",
+    "[ble.comm]manual recovery dropped: reset already executed since request");
+   break;
+  }
+#endif
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
   ble_diag_reset_report();
 #endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
   (void)ble_diag_recov_wait(200u);
 #endif
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+  audio_ble_hci_driver_radio_shutdown();
+  codec_wrapper_delay(100u);
+#endif
   HciDrvRadioBoot(0u);DmDevReset();break;
  case BLE_COMM_WSF_RUNNING_EVT:
-  LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 1266u, G2_FW_SINCE(2, 2, 7, 14, 0x2fcu, 0x259u)),0x10800000u,"BLE WSF is Running, SConnId = %d, MConnId = %d",
+  LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1363u, G2_FW_SINCE(2, 2, 9, 22, 1266u, G2_FW_SINCE(2, 2, 7, 14, 0x2fcu, 0x259u))),0x10800000u,"BLE WSF is Running, SConnId = %d, MConnId = %d",
    "[ble.comm]BLE WSF is Running, SConnId = %d, MConnId = %d",
    audio_ble_comm_state[0x54u],audio_ble_comm_state[0x55u]);
   audio_uart_display_connected();
   if(audio_ble_comm_state[0x55u]) {
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_comm_notify_ring_delayed);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+   /* 2.2.10.10 0x4cb268: skip the ring-connect notify while the phone-link flag is set. */
+   if(g2_ble_phone_link_flag_20077364==0u)
+#endif
    PB_TxEncodeNotifyRingConnectInfo(0u);
    audio_event_loop_remove_delayed((void (*)(void))audio_ble_comm_notify_followup);
    audio_event_loop_push_delayed((void (*)(void))audio_ble_comm_notify_followup,0u,10000u);

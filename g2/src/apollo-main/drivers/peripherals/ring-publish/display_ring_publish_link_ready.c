@@ -31,6 +31,25 @@ static const char no_connection[]="PublishRingLinkReady skipped: no active maste
 static const char no_connection_short[]="[ble.master]PublishRingLinkReady skipped: no active master conn";
 static const char published[]="Ring link published to UX/App after touch enabled";
 static const char published_short[]="[ble.master]Ring link published to UX/App after touch enabled";
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern void vPortEnterCritical(void);  /* 0x443ce0 */
+extern void vPortExitCritical(void);   /* 0x443cf8 */
+volatile uint8_t ble_master_adv_starve_episode_20077386; /* 2.2.10.10 RAM 0x20077386: ADV-STARVE episode count */
+static const char starve_fn[]="APP_MasterAdvStarveEpisodeEnd";
+static const char starve_end[]="[ADV-STARVE] episode end (%s)";
+static const char starve_end_short[]="[ble.master][ADV-STARVE] episode end (%s)";
+/* 2.2.10.10 0x4b421c APP_MasterAdvStarveEpisodeEnd: close the current ADV-starve episode
+ * ("stack-reset", "phone-connected", ...). */
+void APP_MasterAdvStarveEpisodeEnd(const char *why) {
+    vPortEnterCritical();
+    ble_master_adv_starve_episode_20077386=(uint8_t)(ble_master_adv_starve_episode_20077386+1u);
+    vPortExitCritical();
+    if((audio_log_flags()&2u)!=0u)
+        audio_log_extended(4u,module,path,starve_fn,3570u,starve_end,why);
+    if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
+        (void)compressed_log_output(0x10400000u,starve_end_short,starve_end_short,why);
+}
+#endif
 void audio_ble_central_emit_ring_link_event_4a153c(uint8_t event) {
     audio_ble_master_emit_ring_event(event);
 }

@@ -45985,6 +45985,10 @@
      "void appSlaveConnClose(dmEvt_t *pMsg, appConnCb_t *pCb)\n{"
     ],
     [
+     "  if (appSlaveCb.advRestartCback != NULL)\n  {\n    /* restart advertising */\n    (*appSlaveCb.advRestartCback)(pMsg);\n  }\n}",
+     "  if (appSlaveCb.advRestartCback != NULL)\n  {\n#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2021010L\n    /* opencfw G2: 2.2.10.10 appSlaveConnClose 0x4c6c4e vetoes the restart during the enc-storm backoff */\n    extern uint8_t ble_adv_enc_backoff_active_475054(void);\n    extern void appSlaveConnCloseVetoTrace_4c6c58(void);\n    if (ble_adv_enc_backoff_active_475054())\n    {\n      appSlaveConnCloseVetoTrace_4c6c58();\n      return;\n    }\n#endif\n    /* restart advertising */\n    (*appSlaveCb.advRestartCback)(pMsg);\n  }\n}"
+    ],
+    [
      "static void appSlaveRemoteConnParamReq(dmEvt_t *pMsg, appConnCb_t *pCb)\n{",
      "void appSlaveRemoteConnParamReq(dmEvt_t *pMsg, appConnCb_t *pCb)\n{"
     ],
