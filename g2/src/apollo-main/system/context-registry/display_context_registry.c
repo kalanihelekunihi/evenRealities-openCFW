@@ -15,7 +15,8 @@ _Static_assert(offsetof(display_locale_record,plural_rule)==32u,"Apollo plural c
 
 #include "../../include/g2_fw_version.h"
 /* keys per pack: 2.2.9.22 174; 2.2.8.4 165 (intended correction, was 157); 2.2.7.14 and older 157 */
-#define G2_LOCALE_KEYS G2_FW_SINCE(2, 2, 9, 22, 174, G2_FW_SINCE(2, 2, 8, 4, 165, 157))
+/* 2.3.0.24: 221 keys, same nine locales and plural rules (records ROM 0x789d68) */
+#define G2_LOCALE_KEYS G2_FW_SINCE(2, 3, 0, 24, 221, G2_FW_SINCE(2, 2, 9, 22, 174, G2_FW_SINCE(2, 2, 8, 4, 165, 157)))
 extern const char *audio_uart_locale_data_en[G2_LOCALE_KEYS]; /* RAM 0x20001588 */
 extern const char *audio_uart_locale_data_de[G2_LOCALE_KEYS]; /* RAM 0x200017fc */
 extern const char *audio_uart_locale_data_es[G2_LOCALE_KEYS]; /* RAM 0x20001a70 */

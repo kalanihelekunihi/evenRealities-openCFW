@@ -651,3 +651,27 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 17:20 CST: i18n tables for 2.3.0.24 (nine packs x 221, key table 0xdd)
+
+- Stock 2.3.0.24 has 221 sorted keys (lv_i18n_get_singular_id 0x45e670, count 0xdd, key table RAM 0x200035b4)
+  and the same nine locales (records ROM 0x789d68, packs from RAM 0x200016a0). The plural callbacks
+  0x45e4a8..0x45e5ea are instruction-identical to 2.2.10.10.
+- Generated with build/ws-app-20261122/v22922/i18ngen.py (--body --keysinc) from vdiff/2.3.0.24/new.app.bin into
+  v230024/i18n/packs230.c. v22922/i18nverify.py: OK (1650 texts, 9 x 221, key base = last pack + 4*221).
+- C changes, all gated on 2.3.0.24 (older builds unchanged):
+  - app/locale-data/display_locale_data_20001588.c: new 2.3.0.24 body in front of the 2.2.9.22 one.
+  - system/stock-ram/stock_ram_cells.c: 0xdd-word key table, same symbol.
+  - app/page-locale/page_locale_lookup_460050.c: count 0xdd.
+  - system/context-registry/display_context_registry.c: G2_LOCALE_KEYS 221.
+- Keys used by our 2.3.0.24 objects: 191, all in the table except the six onboarding keys that are already missing
+  in 2.2.9.22 (ID_ONBOARDING_LONG_PRESS_TO_ACCESS, _NEWS_CONTENT_1/_2, _NEWS_DEFAULT_1/_2, _NEWS_TITLE).
+  ID_GENERAL_TAP_LONG_PRESS_HINT (used by the dashboard long-press hint) is now present.
+- Tracker: const-todo 109 -> 108, const-done 39 -> 40 (lv_i18n_get_singular_id). track6.py has a new FALSEREM entry:
+  display_context_registry.c cites 0x460396 as the 2.2.8.4 ko plural, which is not a cite of the removed 2.2.10.10
+  row at that address (FUN_00460016), so that row stays removed-todo.
+
+- Bar u19 (17:13-17:19 CST, log v230024/bar-u19.log, TOOLCHECK line first: tools/build sha 6a8df74c unchanged,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
