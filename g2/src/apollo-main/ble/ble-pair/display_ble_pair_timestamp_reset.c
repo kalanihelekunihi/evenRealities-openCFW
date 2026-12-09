@@ -21,7 +21,7 @@ static const char function[]="AppDbResetAllTimestamps";
 /* Stock 0x47C164 (FUN_0047c164, AppDbResetAllTimestamps)
  * 2.2.9.22 0x484168: lines +412 and each renumbered record goes through _AppDbPersistRecord. */
 void audio_ble_pair_timestamp_reset_all(void) {
-    LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 2925u, G2_FW_SINCE(2, 2, 7, 14, 0x9d1u, 0x82bu)),0x10000000u,
+    LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2958u, G2_FW_SINCE(2, 2, 9, 22, 2925u, G2_FW_SINCE(2, 2, 7, 14, 0x9d1u, 0x82bu))),0x10000000u,
         "AppDbResetAllTimestamps: Resetting all record timestamps",
         "[ble.smpdb]AppDbResetAllTimestamps: Resetting all record timestamps");
     audio_ble_pair_timestamp_counter_20074344=0u;
@@ -30,7 +30,7 @@ void audio_ble_pair_timestamp_reset_all(void) {
         if(!row[0x2fu]||!row[0x30u])continue;
         uint32_t timestamp=++audio_ble_pair_timestamp_counter_20074344;
         for(uint32_t i=0u;i<4u;i++)row[0xc4u+i]=(uint8_t)(timestamp>>(8u*i));
-        LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 2935u, G2_FW_SINCE(2, 2, 7, 14, 0x9dbu, 0x835u)),0x10800000u,
+        LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2968u, G2_FW_SINCE(2, 2, 9, 22, 2935u, G2_FW_SINCE(2, 2, 7, 14, 0x9dbu, 0x835u))),0x10800000u,
             "AppDbResetAllTimestamps: Reset record[%d] timestamp to %lu",
             "[ble.smpdb]AppDbResetAllTimestamps: Reset record[%d] timestamp to %lu",
             index,timestamp);
@@ -40,7 +40,7 @@ void audio_ble_pair_timestamp_reset_all(void) {
         (void)audio_ble_privacy_rewrite_record(row);
 #endif
     }
-    LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 2944u, G2_FW_SINCE(2, 2, 7, 14, 0x9e4u, 0x83eu)),0x10000000u,
+    LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2977u, G2_FW_SINCE(2, 2, 9, 22, 2944u, G2_FW_SINCE(2, 2, 7, 14, 0x9e4u, 0x83eu))),0x10000000u,
         "AppDbResetAllTimestamps: All timestamps reset successfully",
         "[ble.smpdb]AppDbResetAllTimestamps: All timestamps reset successfully");
 }

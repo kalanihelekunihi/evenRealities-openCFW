@@ -10,6 +10,9 @@ extern void audio_log_extended(uint32_t, const char *, const char *, const char 
 extern void audio_log_simple(uint32_t, const char *, const char *, ...);
 extern void audio_uart_master_display_refresh(uint32_t, const void *,
                                               uint16_t, uint32_t);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern uint32_t audio_conversate_ui_state_get_5b16d0(void); /* conversate_ui_state_get, 2.2.10.10 0x5c9850 */
+#endif
 
 static const char module[] = "conversate";
 static const char path[] =
@@ -32,9 +35,17 @@ void audio_conversate_report_5b02e4(uint32_t event, uint32_t value) {
     } packet;
     packet.event = (uint8_t)event;
     packet.value = value;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x5c8372: the refresh is also sent while the conversate UI state is active (not 0 and not 6),
+     * even when app 11 is not the foreground app; the state is read before the foreground check. */
+    const uint32_t ui_state = audio_conversate_ui_state_get_5b16d0();
+    if (audio_quicklist_refresh_enabled_4434d0(11u) == 1u ||
+        ((uint8_t)ui_state != 0u && (uint8_t)ui_state != 6u)) {
+#else
     if (audio_quicklist_refresh_enabled_4434d0(11u) == 1u) {
+#endif
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 128u, 126u), sent,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 132u, G2_FW_SINCE(2, 2, 9, 22, 128u, 126u)), sent,
                                (uint8_t)event,
                                audio_conversate_ui_event_name_5b16fc((uint8_t)event), value);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
@@ -45,7 +56,7 @@ void audio_conversate_report_5b02e4(uint32_t event, uint32_t value) {
         return;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 132u, 130u), skipped);
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 136u, G2_FW_SINCE(2, 2, 9, 22, 132u, 130u)), skipped);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x08000000u, skipped_short, skipped_short);
 }

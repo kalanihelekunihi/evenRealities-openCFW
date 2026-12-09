@@ -48,7 +48,7 @@ void audio_ble_pair_complete_prepare(uint8_t *record) {
 #endif
     static const char plain[]="AppDbUpdateRecordTimestamp: Updated timestamp to %lu";
     static const char compact[]="[ble.smpdb]AppDbUpdateRecordTimestamp: Updated timestamp to %lu";
-    if(audio_log_flags()&2u)audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 2907u, G2_FW_SINCE(2, 2, 7, 14, 0x9bfu, 0x818u)),plain,timestamp);
+    if(audio_log_flags()&2u)audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 10, 10, 2940u, G2_FW_SINCE(2, 2, 9, 22, 2907u, G2_FW_SINCE(2, 2, 7, 14, 0x9bfu, 0x818u))),plain,timestamp);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,compact,compact,timestamp);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

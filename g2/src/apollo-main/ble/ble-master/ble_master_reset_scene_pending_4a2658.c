@@ -20,7 +20,7 @@ void audio_ble_master_reset_scene_pending_4a2658(void)
 {
     if (audio_ble_master_connect_state != 1u) return;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 0xcf7u, G2_FW_SINCE(2, 2, 7, 14, 0x5a5u, 0x503u)), message);
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 3877u, G2_FW_SINCE(2, 2, 9, 22, 0xcf7u, G2_FW_SINCE(2, 2, 7, 14, 0x5a5u, 0x503u))), message);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08000000u, compact, compact);
     audio_ble_master_connect_state = 0u;

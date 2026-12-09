@@ -248,7 +248,7 @@ void menu_page_mutex_lock_46018e(void)
 {
     if (g2_menu_page_mutex == NULL) {
         /* "menu_lock_data: mutex is NULL" ROM 0x762210 / 0x73ff20 */
-        MENU_LOG(fn_lock, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x50u, 0x4du), 0x04000000u, "menu_lock_data: mutex is NULL");
+        MENU_LOG(fn_lock, 1u, G2_FW_SINCE(2, 2, 10, 10, 79u, G2_FW_SINCE(2, 2, 9, 22, 0x50u, 0x4du)), 0x04000000u, "menu_lock_data: mutex is NULL");
         return;
     }
     (void)osMutexAcquire(g2_menu_page_mutex, 0xffffffffu);
@@ -259,7 +259,7 @@ void menu_page_mutex_unlock_4601ea(void)
 {
     if (g2_menu_page_mutex == NULL) {
         /* ROM 0x762230 / 0x73ff4c */
-        MENU_LOG(fn_unlock, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x59u, 0x56u), 0x04000000u, "menu_unlock_data: mutex is NULL");
+        MENU_LOG(fn_unlock, 1u, G2_FW_SINCE(2, 2, 10, 10, 88u, G2_FW_SINCE(2, 2, 9, 22, 0x59u, 0x56u)), 0x04000000u, "menu_unlock_data: mutex is NULL");
         return;
     }
     (void)osMutexRelease(g2_menu_page_mutex);
@@ -322,7 +322,7 @@ void menu_set_anim_time_46036a(uint8_t anim_time)
 void resume_menu_anim_time_460374(void)
 {
     /* ROM 0x76e018 / 0x74b234 */
-    MENU_LOG(fn_resume, 3u, G2_FW_SINCE(2, 2, 9, 22, 0x3abu, 0x117u), 0x0c400000u, "resume menu anim time to %d", MENU_ANIM_TIME_RESUME);
+    MENU_LOG(fn_resume, 3u, G2_FW_SINCE(2, 2, 10, 10, 938u, G2_FW_SINCE(2, 2, 9, 22, 0x3abu, 0x117u)), 0x0c400000u, "resume menu anim time to %d", MENU_ANIM_TIME_RESUME);
     audio_uart_registry_context_20002ca8.anim_time = MENU_ANIM_TIME_RESUME;
     if (audio_uart_display_audio_handle != 0u) {
         g2_page_entry_t *entry = (g2_page_entry_t *)audio_uart_display_audio_find_45f840(
@@ -330,7 +330,7 @@ void resume_menu_anim_time_460374(void)
         if (entry != NULL) {
             entry->anim_time = MENU_ANIM_TIME_RESUME;
             /* ROM 0x74b25c / 0x72ab14 */
-            MENU_LOG(fn_resume, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x3b3u, 0x11fu), 0x10000000u, "update registered page anim_time to 250");
+            MENU_LOG(fn_resume, 4u, G2_FW_SINCE(2, 2, 10, 10, 946u, G2_FW_SINCE(2, 2, 9, 22, 0x3b3u, 0x11fu)), 0x10000000u, "update registered page anim_time to 250");
         }
     }
 }
@@ -381,7 +381,7 @@ uint32_t menu_response_info_cmd_4604c2(uint8_t magic_random, uint8_t status)
     (void)audio_uart_display_area_copy_439c04(&stream, &tmp, sizeof stream);
     if (audio_pb_encode(&stream, g2_menu_pb_msgdesc, msg) == 0u) {
         /* ROM 0x73ff78 / 0x720360 */
-        MENU_LOG(fn_response, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x3dbu, 0x147u), 0x04000000u, "menu page response info cmd encode failed");
+        MENU_LOG(fn_response, 1u, G2_FW_SINCE(2, 2, 10, 10, 986u, G2_FW_SINCE(2, 2, 9, 22, 0x3dbu, 0x147u)), 0x04000000u, "menu page response info cmd encode failed");
         return 0u;
     }
     return Thread_MsgPbTxByBle(1u, 3u, g2_menu_encode_buffer, (uint16_t)stream.bytes_written);
@@ -393,10 +393,10 @@ void menu_configure_value_save_to_flash_460580(void)
     if (g2_menu_configure_dirty != 1)
         return;
     /* ROM 0x762270 / 0x73ffa4 */
-    MENU_LOG(fn_save, 3u, G2_FW_SINCE(2, 2, 9, 22, 0x3edu, 0x158u), 0x0c000000u, "MenuConfigureValueSaveToFlash");
+    MENU_LOG(fn_save, 3u, G2_FW_SINCE(2, 2, 10, 10, 1004u, G2_FW_SINCE(2, 2, 9, 22, 0x3edu, 0x158u)), 0x0c000000u, "MenuConfigureValueSaveToFlash");
     if (SVC_KvdbWriteMenuConfigureValue() != 0) {
         /* ROM 0x74b284 / 0x735594 */
-        MENU_LOG(fn_save, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x3f0u, 0x15bu), 0x04000000u, "MenuConfigureValueSaveToFlash failed");
+        MENU_LOG(fn_save, 1u, G2_FW_SINCE(2, 2, 10, 10, 1007u, G2_FW_SINCE(2, 2, 9, 22, 0x3f0u, 0x15bu)), 0x04000000u, "MenuConfigureValueSaveToFlash failed");
     }
     g2_menu_configure_dirty = 0;
 }
@@ -532,7 +532,7 @@ int32_t menu_calculate_scroll_position_for_item_460d6c(int32_t item_index)
     if (target < 0)
         target = 0;
     /* ROM 0x6e8adc / 0x6ddcb4 */
-    MENU_LOG(fn_calc, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x49fu, 0x1f9u), 0x11000000u,
+    MENU_LOG(fn_calc, 4u, G2_FW_SINCE(2, 2, 10, 10, 1182u, G2_FW_SINCE(2, 2, 9, 22, 0x49fu, 0x1f9u)), 0x11000000u,
              "Calculate scroll: item_index=%d, scroll_offset=%d, target_scroll=%d, max_scroll=%d",
              item_index, g2_menu_scroll_offset, target, max_scroll);
     return target;
@@ -577,7 +577,7 @@ void menu_scroll_anim_complete_cb_460e24(void)
     int32_t scroll = audio_uart_lv_scroll_top_44e4aa(g2_menu_list_obj);
     int32_t expected = menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index);
     /* ROM 0x7163e4 / 0x6fb4ec */
-    MENU_LOG(fn_scroll_done, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x4aau, 0x204u), 0x11000000u,
+    MENU_LOG(fn_scroll_done, 4u, G2_FW_SINCE(2, 2, 10, 10, 1193u, G2_FW_SINCE(2, 2, 9, 22, 0x4aau, 0x204u)), 0x11000000u,
              "Animation complete: index=%d (%s), scroll=%d, expected=%d",
              g2_menu_current_index, ITEM_TEXT(&g2_menu_display_items[g2_menu_current_index]),
              scroll, expected);
@@ -587,7 +587,7 @@ void menu_scroll_anim_complete_cb_460e24(void)
     if (!menu_event_fifo_is_empty_4602b6()) {
         uint8_t event[10];
         audio_uart_buffer_zero(event, sizeof event, 0u);
-        MENU_POP_AND_EXECUTE(fn_scroll_done, G2_FW_SINCE(2, 2, 9, 22, 0x4b2u, 0x20cu), event);
+        MENU_POP_AND_EXECUTE(fn_scroll_done, G2_FW_SINCE(2, 2, 10, 10, 1201u, G2_FW_SINCE(2, 2, 9, 22, 0x4b2u, 0x20cu)), event);
     }
 }
 
@@ -652,13 +652,13 @@ void menu_focus_change_anim_ready_cb_4611d6(void *anim)
 {
     (void)anim;
     /* ROM 0x7622f0 / 0x740054 */
-    MENU_LOG(fn_focus_done, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x4efu, 0x272u), 0x10000000u, "Focus change animation complete");
+    MENU_LOG(fn_focus_done, 4u, G2_FW_SINCE(2, 2, 10, 10, 1262u, G2_FW_SINCE(2, 2, 9, 22, 0x4efu, 0x272u)), 0x10000000u, "Focus change animation complete");
     g2_menu_anim_in_progress = 0u;
     if (!menu_event_fifo_is_empty_4602b6()) {
         uint8_t event[10];
         audio_uart_buffer_zero(event, sizeof event, 0u);
         audio_uart_buffer_zero(event, sizeof event, 0u); /* stock clears twice */
-        MENU_POP_AND_EXECUTE(fn_focus_done, G2_FW_SINCE(2, 2, 9, 22, 0x4f6u, 0x279u), event);
+        MENU_POP_AND_EXECUTE(fn_focus_done, G2_FW_SINCE(2, 2, 10, 10, 1269u, G2_FW_SINCE(2, 2, 9, 22, 0x4f6u, 0x279u)), event);
     }
 }
 
@@ -1441,7 +1441,7 @@ void menu_render_sub_states_466ac4(void)
                 generic_animation_start_463ea6(g2_menu_loading_anim_922);
             } else {
                 /* 2.2.9.22 ROM 0x75a698 / 0x737f40 */
-                MENU_LOG(fn_render_sub, 1u, 2282u, 0x04000000u, "menu: create loading animation failed (HEAP?)");
+                MENU_LOG(fn_render_sub, 1u, G2_FW_SINCE(2, 2, 10, 10, 2281u, 2282u), 0x04000000u, "menu: create loading animation failed (HEAP?)");
             }
         } else if (state2_here) {
             menu_row_status_image_922(slot, row, (opt != NULL && opt->icon != NULL) ? opt->icon : (const void *)&g2_img_dsc_922_79d080);

@@ -1,15 +1,11 @@
 class	residual	old_start	new_start	old_size	new_size	status	name	callee_delta
-real	421	0x005C71B0	0x005CA670	3388	1208	changed	FUN_005c71b0	-strncmp -__aeabi_memcpyx2 -__aeabi_memsetx2 -0x5c721c -0x5c7252x4 -lv_i18n_get_singular_idx5 -lv_i18n_get_singular_by_idxx4 -0x5c7584x2 -0x5c73f6 -0x46319ex2 -
-real	334	0x004C7B30	0x004C9ECA	2366	1444	changed	FUN_004c7b30	-fw_evt_loop_remove_delayed -WsfMsgAlloc -WsfMsgSend -fw_evt_loop_push_delayedx2 -0x4c7b74x2 -0x4c7d0a -WsfTimerStartMs -0x4c7c5ex2 -0x4c7d54x5 -0x4c7ba0x2 -0x4
-real	329	0x004C8482	0x004CA688	4914	3152	changed	FUN_004c8482	-0x4c7cf8 -0x4c7ba0 -0x4c7d54 +0x4cb89a +0x4b421cx2 +0x475744 +DmConnRole +0x475988 -0x474702 -0x5492ca -DmConnRolex2 -0x4cbf08 -0x4cbc3a -AppMasterProcDmMsg -A
 real	295	0x00471F5E	0x004729A4	7634	9256	changed	FUN_00471f5e	-0x4c846e -0x4c831e -0x4c842e -GattValueUpdate +0x4c6db6 +fw_evt_loop_remove_delayedx12 +0x472098 +0x4cba80 +0x4c9cbax2 +0x475284x3 +tpl_reset_receive_contexts_
 real	281	0x0055E85C	0x00561164	2482	3556	changed-const	navigation_ui_create_map_page	+lv_obj_set_yx3 +lv_obj_add_flagx8 +lv_obj_remove_flagx7 +lv_obj_update_layout +lv_obj_get_width +lv_image_create +lv_image_set_srcx2 +lv_obj_set_widthx6 +lv_ob
-real	272	0x005A020C	0x005A27A4	1868	3548	changed	navigation_data_handler	+audio_device_role_get_45a570x4 +0x445332x4 +quicklist_refresh_enabledx4 +RequestDisplayReflashx2 +0x5a34e4x5 +__aeabi_memsetx6 +RequestDisplayStartUp +ring_wea
-real	218	0x0059F744	0x005A2348	2294	1116	changed	FUN_0059f744	-audio_device_role_get_45a570x4 -0x444ff8x4 -quicklist_refresh_enabledx4 -RequestDisplayReflashx2 -0x5a08bcx5 -__aeabi_memsetx5 -RequestDisplayStartUp -ring_wea
 real	187	0x004678D4	0x00467EB4	1712	1104	changed	FUN_004678d4	-strlenx3 -lv_text_get_widthx3 -menu_page_mutex_init -menu_lock_data -lv_i18n_get_singular_id -lv_i18n_get_singular_by_idx -menu_unlock_data -lv_obj_set_widthx2
 real	180	0x004668EC	0x00466E44	1388	854	changed	FUN_004668ec	-lv_obj_createx2 -lv_obj_set_sizex2 -lv_obj_set_xx2 -lv_obj_set_yx2 -lv_obj_set_style_bg_opax2 -lv_obj_set_style_border_widthx2 -lv_obj_set_style_outline_widthx
 real	154	0x005623A0	0x00565342	11444	10162	changed	navigation_ui_reflash_page_handler	-lv_obj_cleanx3 -navigation_ui_create_break_exit_page -system_close_page_factory_0046ae9c -0x56500e -navigation_send_type_1_shared -navigation_ui_create_locatio
 real	125	0x0047DFE4	0x0047F89C	3672	1962	changed	FUN_0047dfe4	-profile_get_conn_state_byte -PB_TxEncodeNotifyRingConnectInfoImpl -vPortEnterCritical -FUN_004d1830 -__aeabi_memcpy4x2 -audio_uart_device_role_getx7 -0x47ee8a 
+real	123	0x004C8482	0x004CA5D0	4914	5444	remap	FUN_004c8482	+0x4cb89a +0x4b421cx2 +0x475744 +DmConnRole +0x475988 -0x474702 +0x4cb8a8 +HciDrvRadioShutdown +codec_wrapper_delay +HciDrvRadioBoot +DmDevReset +osKernelGetTic
 real	120	0x00473F82	0x00475374	1490	676	changed	FUN_00473f82	-WsfMsgAllocx3 -WsfMsgSendx3 -fw_evt_loop_push_delayed -APP_BleSlaveAdvStartEvent
 real	113	0x004E0CFA	0x004E3588	616	784	changed	EFS_SendPacket	
 real	112	0x004E1F88	0x004E494C	1230	926	changed	_Scanf	-scan_unget_char -0x559792 -scan_get_countedx2
@@ -80,6 +76,7 @@ real	7	0x00482D80	0x004840B8	1236	934	changed	FUN_0047cb04	-FUN_0047ba70
 real	7	0x004B2DAE	0x004B4C76	354	346	changed	APP_MasterPublishRingLinkReady	
 real	7	0x0055DC40	0x005604EC	1960	1988	changed	navigation_ui_startup_page_create	
 real	7	0x005CFFC2	0x005D2CA8	104	114	changed	FUN_005bec90	+lv_obj_add_flag
+real	7	0x004C7B30	0x004C9C60	2366	2398	remap	FUN_004c7b30	
 real	6	0x0047483C	0x00475AAC	132	140	changed	FUN_0047483c	
 real	6	0x0047F56A	0x00480822	188	202	changed	_evenEraseAllBondInfo	
 real	6	0x0055D338	0x0055FC56	414	296	changed	FUN_0055d338	-lv_obj_set_style_opa
@@ -107,6 +104,8 @@ real	3	0x0050D654	0x0050FF0C	240	232	changed	quicklist_handle_full_update
 real	3	0x0051839E	0x0051AC4E	226	216	changed	AppMasterSecProcDmMsg	-HciDrvRadioBoot -DmDevReset
 real	3	0x0055FEFC	0x00562804	326	340	changed	navigation_container_A_fade_out_complete_cb	
 real	3	0x00591448	0x0059404C	1276	1012	changed	download_bootimg_stage1	
+real	3	0x0059F744	0x005A2348	4628	4664	remap	navigation_data_handler	
+real	3	0x005C71B0	0x005C9DEC	3388	3388	remap	FUN_005c71b0	+lv_i18n_get_singular_by_idx
 real	2	0x00464594	0x00464914	174	174	changed	calculate_scroll_position_for_item	
 real	2	0x00473DC0	0x00474E4E	228	222	changed	APP_SlaveHanderInit	
 real	2	0x0047FBDA	0x00480F0A	1132	1506	changed	PrintSmpDbRecord	

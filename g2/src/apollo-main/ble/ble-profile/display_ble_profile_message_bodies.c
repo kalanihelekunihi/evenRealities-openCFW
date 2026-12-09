@@ -41,11 +41,42 @@ static void profile_event(uint8_t *state,const uint8_t *message,uint8_t write_ev
         }
     }
 }
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern int32_t audio_tracepoint_pull_ready_48eb90(void); /* tracepoint_pull_ready, 2.2.10.10 0x47dc0e */
+extern int32_t osDelay(uint32_t ticks);                  /* 2.2.10.10 0x442b2a */
+extern uint32_t audio_log_flags(void);
+extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
+extern uint32_t compress_log_output(uint32_t,const char *,const char *,...);
+static const char ota_module[]="profile.ota";
+static const char ota_path[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ota\\profile_ota.c";
+static const char ota_fn[]="_evenOtaProcMsg";
+static const char ota_flush[]="OTA reset: tracepoint flush rc=%d";
+static const char ota_flush_short[]="[profile.ota]OTA reset: tracepoint flush rc=%d";
+/* 2.2.10.10 0x4d56a8: before the OTA reset (am_hal_reset_control path, unchanged) the tracepoints are flushed:
+ * retried every 20 ms while busy (-16), at most 20 times (about 400 ms), a non-zero result is logged (line 158). */
+static void ota_reset_flush_tracepoints(void) {
+    int32_t rc=audio_tracepoint_pull_ready_48eb90();
+    for(int32_t i=0;i<20 && rc==-16;++i){
+        (void)osDelay(20u);
+        rc=audio_tracepoint_pull_ready_48eb90();
+    }
+    if(rc!=0){
+        if(audio_log_flags()&2u)
+            audio_log_extended(2u,ota_module,ota_path,ota_fn,158u,ota_flush,rc);
+        if((audio_log_flags()&1u)||(audio_log_flags()&4u))
+            (void)compress_log_output(0x08400000u,ota_flush_short,ota_flush_short,rc);
+    }
+}
+#endif
 /* Stock 0x004BDC0C (evenOtaProcMsg) */
 void audio_ble_ota_message_body(void *raw) {
     const uint8_t *m=(const uint8_t *)raw;
     uint8_t event=m[2];
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if(event==0xa0u){ota_reset_flush_tracepoints();audio_ble_ota_reset_event(0u,0u);}
+#else
     if(event==0xa0u)audio_ble_ota_reset_event(0u,0u);
+#endif
     else if(event==0xa1u) {
         audio_ble_ota_connection_changed(audio_ble_ota_handler_state[0]);
         audio_event_loop_push_delayed(audio_ble_ota_delayed_callback,0u,200u);

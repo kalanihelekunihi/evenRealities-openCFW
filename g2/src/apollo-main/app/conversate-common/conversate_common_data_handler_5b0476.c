@@ -32,21 +32,21 @@ static const char failed_short[] =
 
 static void log_duplicate(uint32_t length, uint32_t extra) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 176u, 174u),
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 180u, G2_FW_SINCE(2, 2, 9, 22, 176u, 174u)),
                            duplicate, length, extra);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x08000000u, duplicate_short, duplicate_short);
 }
 static void log_error(uint32_t status, uint32_t extra) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 182u, 180u),
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 186u, G2_FW_SINCE(2, 2, 9, 22, 182u, 180u)),
                            error, status, extra);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x08400000u, error_short, error_short, status);
 }
 static void log_handler_failure(uint32_t result, uint32_t extra) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 189u, 187u),
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 193u, G2_FW_SINCE(2, 2, 9, 22, 189u, 187u)),
                            failed, result, extra);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x08400000u, failed_short, failed_short, result);

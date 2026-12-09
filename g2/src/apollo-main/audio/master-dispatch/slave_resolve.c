@@ -30,7 +30,7 @@ void audio_ble_slave_resolve_4b36b2(void *record)
         row[6] = 0u;
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         /* 2.2.7.14 appSecRspLtk 0x4b567a */
-        SLAVE_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 458u, 440u), "appSecRspLtk", "appSecRspLtk: connId=%d LTK NOT FOUND, negative reply",
+        SLAVE_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 462u, G2_FW_SINCE(2, 2, 9, 22, 458u, 440u)), "appSecRspLtk", "appSecRspLtk: connId=%d LTK NOT FOUND, negative reply",
                   0x08400000u, row[4]);
 #endif
         audio_ble_dm_sec_resolve_52bb20(row[4], 0u, 0u, 0u);

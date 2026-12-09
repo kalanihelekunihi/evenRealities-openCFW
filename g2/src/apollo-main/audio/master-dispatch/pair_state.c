@@ -55,7 +55,7 @@ uint8_t audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
     uint8_t *record = (uint8_t *)(uintptr_t)address;
     uint8_t *row = audio_ble_dm_conn_state_table_20067a30;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1367u, 1018u), validating, mode);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 1386u, G2_FW_SINCE(2, 2, 9, 22, 1367u, 1018u)), validating, mode);
     if (compact_enabled() != 0u)
         (void)compressed_log_output(0x10400000u, validating_compact, validating_compact, mode);
     record[0x30u] = 1u;
@@ -68,7 +68,7 @@ uint8_t audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
         record[0x2fu] = 0u;
         (void)app_db_persist_record(record);
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1395u, 1046u),
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 1414u, G2_FW_SINCE(2, 2, 9, 22, 1395u, 1046u)),
                 "AppDbValidateRecord: FAILED to persist new bond (keyMask=0x%02x) - record discarded, old record & resolving list untouched, total persist failures=%lu",
                 mode, app_db_persist_failures);
         if (compact_enabled() != 0u)
@@ -83,7 +83,7 @@ uint8_t audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
             audio_ble_privacy_compare_address(row, record) == 0u)
             continue;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1411u, 1062u),
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 1430u, G2_FW_SINCE(2, 2, 9, 22, 1411u, 1062u)),
                 "AppDbValidateRecord: Removing duplicate record for identity %02X:%02X:%02X:%02X:%02X:%02X (old keyMask=0x%02x)",
                 row[5], row[4], row[3], row[2], row[1], row[0], row[0x2eu]);
         if (compact_enabled() != 0u)
@@ -96,7 +96,7 @@ uint8_t audio_ble_master_pair_state_47a49c(uint32_t address, uint8_t mode)
         row[0x2fu] = 0u;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 1418u, 1069u), validated, mode);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 1437u, G2_FW_SINCE(2, 2, 9, 22, 1418u, 1069u)), validated, mode);
     if (compact_enabled() != 0u)
         (void)compressed_log_output(0x10400000u, validated_compact, validated_compact, mode);
     return 1u;

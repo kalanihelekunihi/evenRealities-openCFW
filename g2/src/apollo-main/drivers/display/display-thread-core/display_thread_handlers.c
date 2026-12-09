@@ -206,33 +206,33 @@ uint32_t ReStartCommandDataHandler_44264e(uint32_t app_id, const void *data, uin
     uint8_t layer;
 
     if (audio_uart_display_audio_terminal_mode_45bbf4() == 1u) {
-        log1(3u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0xc5u, 0xbcu), rs_terminal, rs_terminal_s, app_id);
+        log1(3u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 200u, G2_FW_SINCE(2, 2, 9, 22, 0xc5u, 0xbcu)), rs_terminal, rs_terminal_s, app_id);
         return UINT32_MAX;
     }
     page = display_page_active_get_45f8d0(page_state());
     if (page == NULL || page->id == app_id) {
-        log1(3u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0xcau, 0xc1u), rs_drop, rs_drop_s, app_id);
+        log1(3u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 205u, G2_FW_SINCE(2, 2, 9, 22, 0xcau, 0xc1u)), rs_drop, rs_drop_s, app_id);
         if (page != NULL)
-            log1(4u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0xccu, 0xc3u), rs_page_id, rs_page_id_s, page->id);
+            log1(4u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 207u, G2_FW_SINCE(2, 2, 9, 22, 0xccu, 0xc3u)), rs_page_id, rs_page_id_s, page->id);
         else
-            log0(4u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0xceu, 0xc5u), rs_page_null, rs_page_null_s);
+            log0(4u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 209u, G2_FW_SINCE(2, 2, 9, 22, 0xceu, 0xc5u)), rs_page_null, rs_page_null_s);
         return UINT32_MAX;
     }
     layer = display_registry_layer_get_442618(app_id);
     if (layer == LAYER_NOT_REGISTERED) {
-        log1(2u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0xd4u, 0xcbu), rs_unreg, rs_unreg_s, app_id);
+        log1(2u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 215u, G2_FW_SINCE(2, 2, 9, 22, 0xd4u, 0xcbu)), rs_unreg, rs_unreg_s, app_id);
         return UINT32_MAX;
     }
 
     if (page->layer == LAYER_FOREGROUND) {
         if (layer == LAYER_BACKGROUND) {
-            log2(4u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0xd9u, 0xd0u), rs_layer, rs_layer_s, app_id, layer);
+            log2(4u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 220u, G2_FW_SINCE(2, 2, 9, 22, 0xd9u, 0xd0u)), rs_layer, rs_layer_s, app_id, layer);
             if (app_id == SID_UI_FOREGROUND_MENU_ID) {
                 /* Tell the menu which entry to focus: {1, 0xf0, s32 index}. */
                 uint8_t jump[10];
                 int32_t index;
 
-                log0(4u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0xdbu, 0xd2u), rs_menu, rs_menu_s);
+                log0(4u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 222u, G2_FW_SINCE(2, 2, 9, 22, 0xdbu, 0xd2u)), rs_menu, rs_menu_s);
                 audio_uart_buffer_zero(jump, sizeof jump, 0u);
                 audio_uart_buffer_zero(jump, sizeof jump, 0u);
                 jump[0] = 1u;
@@ -246,7 +246,7 @@ uint32_t ReStartCommandDataHandler_44264e(uint32_t app_id, const void *data, uin
                 default:  index = -1; break;
                 }
                 if (index >= 0) {
-                    log1(4u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0xf7u, 0xeeu), rs_jump, rs_jump_s, (uint32_t)index);
+                    log1(4u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 250u, G2_FW_SINCE(2, 2, 9, 22, 0xf7u, 0xeeu)), rs_jump, rs_jump_s, (uint32_t)index);
                     jump[2] = (uint8_t)index;
                     jump[3] = (uint8_t)((uint32_t)index >> 8);
                     jump[4] = (uint8_t)((uint32_t)index >> 16);
@@ -256,19 +256,19 @@ uint32_t ReStartCommandDataHandler_44264e(uint32_t app_id, const void *data, uin
                     jump[3] = 0u;
                     jump[4] = 0u;
                     jump[5] = 0u;
-                    log0(4u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0x103u, 0xfau), rs_default, rs_default_s);
+                    log0(4u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 262u, G2_FW_SINCE(2, 2, 9, 22, 0x103u, 0xfau)), rs_default, rs_default_s);
                 }
                 audio_uart_display_audio_schedule_44228a(SID_UI_FOREGROUND_MENU_ID, 3u,
                                                           (uint32_t)(uintptr_t)jump, 6u);
             }
             if ((uint8_t)audio_uart_display_audio_stop(page_state(), 1u, app_id, 0u) == 1u) {
-                log0(4u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0x109u, 0x100u), rs_ok, rs_ok_s);
+                log0(4u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 268u, G2_FW_SINCE(2, 2, 9, 22, 0x109u, 0x100u)), rs_ok, rs_ok_s);
                 audio_uart_display_background = app_id;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
                 /* 0x444698: re-opening app 4 or 7 wakes a display the menu
                  * turned off. */
                 if (menu_display_off_get_468c8a() != 0u && (app_id == 4u || app_id == 7u)) {
-                    log1(3u, restart_fn, 279u, rs_wake, rs_wake_s, app_id);
+                    log1(3u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 282u, 279u), rs_wake, rs_wake_s, app_id);
                     menu_display_restore_468c92();
                 }
 #endif
@@ -291,7 +291,7 @@ uint32_t ReStartCommandDataHandler_44264e(uint32_t app_id, const void *data, uin
         }
     } else if (page->layer == LAYER_BACKGROUND) {
         if (layer == LAYER_FOREGROUND) {
-            log2(4u, restart_fn, G2_FW_SINCE(2, 2, 9, 22, 0x12du, 0x115u), rs_received, rs_received_s, app_id, 0u);
+            log2(4u, restart_fn, G2_FW_SINCE(2, 2, 10, 10, 304u, G2_FW_SINCE(2, 2, 9, 22, 0x12du, 0x115u)), rs_received, rs_received_s, app_id, 0u);
             if (audio_uart_device_role_get() == DEVICE_ROLE_MASTER) {
                 audio_system_alert_close_464c36(page->id & 0xffffu, 0u, 0u, 0u);
                 (void)audio_system_alert_command_45a8ee(app_id, (uint32_t)(uintptr_t)data, length, 500u);

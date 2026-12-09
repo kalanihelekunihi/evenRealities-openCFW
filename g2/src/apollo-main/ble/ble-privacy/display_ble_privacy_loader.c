@@ -74,7 +74,7 @@ void audio_ble_privacy_load_rows(uint8_t *destination) {
     uint8_t record[200];
     uint32_t valid_count=0u;
     const uint8_t *flash=audio_ble_privacy_nvm_records;
-    if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 450u, 349u),start);
+    if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 452u, G2_FW_SINCE(2, 2, 9, 22, 450u, 349u)),start);
     if(compact()) (void)compressed_log_output(0x10000000u,start_short,start_short);
     audio_ble_privacy_cache_maintenance(0,1u);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -86,7 +86,7 @@ void audio_ble_privacy_load_rows(uint8_t *destination) {
         (void)audio_queue_copy_bytes(record,flash,200u);
         uint32_t id=*(const uint32_t *)(const void *)record;
         if(id==UINT32_MAX || id==0u) {
-            if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 592u, 480u),empty,index);
+            if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 594u, G2_FW_SINCE(2, 2, 9, 22, 592u, 480u)),empty,index);
             if(compact()) (void)compressed_log_output(0x10400000u,empty_short,empty_short,index);
             break;
         }
@@ -95,7 +95,7 @@ void audio_ble_privacy_load_rows(uint8_t *destination) {
                         |(has_bytes(record+0x50u)?2u:0u)
                         |(has_bytes(record+7u)?4u:0u)
                         |(has_bytes(record+0x1eu)?8u:0u));
-            if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 483u, 382u),mismatch,record[0x2eu],mask);
+            if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 485u, G2_FW_SINCE(2, 2, 9, 22, 483u, 382u)),mismatch,record[0x2eu],mask);
             if(compact()) (void)compressed_log_output(0x10800000u,mismatch_short,mismatch_short,record[0x2eu],mask);
             if(record[0x2eu]!=mask) {
                 record[0x2eu]=mask;
@@ -104,7 +104,7 @@ void audio_ble_privacy_load_rows(uint8_t *destination) {
         }
         if(record[0x30u]!=1u || record[0x2eu]==0u) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-            if(extended()) audio_log_extended(4u,module,source,function,580u,skip,index,
+            if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 582u, 580u),skip,index,
                 record[5],record[4],record[3],record[2],record[1],record[0],record[6u],record[0x30u],record[0x2eu]);
             if(compact()) (void)compressed_log_output(0x12800000u,skip_short,skip_short,index,
                 record[5],record[4],record[3],record[2],record[1],record[0],record[6u],record[0x30u],record[0x2eu]);
@@ -135,7 +135,7 @@ void audio_ble_privacy_load_rows(uint8_t *destination) {
             if(*(const uint32_t *)(const void *)(destination+0xc4u)<*(const uint32_t *)(const void *)(other+0xc4u)) {
                 loser=destination; loser_index=index;
             }
-            if(extended()) audio_log_extended(2u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 534u, 433u),dup,
+            if(extended()) audio_log_extended(2u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 536u, G2_FW_SINCE(2, 2, 9, 22, 534u, 433u)),dup,
                 destination[5],destination[4],destination[3],destination[2],destination[1],destination[0],
                 other_index,index,loser_index);
             if(compact()) (void)compressed_log_output(0x0a400000u,dup_short,dup_short,
@@ -149,13 +149,13 @@ void audio_ble_privacy_load_rows(uint8_t *destination) {
                 continue;
             }
         }
-        if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 553u, 452u),irk,index,record[0x2eu]);
+        if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 555u, G2_FW_SINCE(2, 2, 9, 22, 553u, 452u)),irk,index,record[0x2eu]);
         if(compact()) (void)compressed_log_output(0x10800000u,irk_short,irk_short,index,record[0x2eu]);
         if((record[0x2eu]&4u)!=0u) audio_dump_hex(peer_irk,16u,destination+7u,16u);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         {
             uint32_t stamp=*(const uint32_t *)(const void *)(record+0xc4u);
-            if(extended()) audio_log_extended(4u,module,source,function,566u,loaded,index,
+            if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 568u, 566u),loaded,index,
                 destination[5],destination[4],destination[3],destination[2],destination[1],destination[0],destination[6],record[0x2eu],stamp);
             if(compact()) (void)compressed_log_output(0x12800000u,loaded_short,loaded_short,index,
                 destination[5],destination[4],destination[3],destination[2],destination[1],destination[0],destination[6],record[0x2eu],stamp);
@@ -167,7 +167,7 @@ void audio_ble_privacy_load_rows(uint8_t *destination) {
         valid_count++;
     }
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    if(extended()) audio_log_extended(4u,module,source,function,598u,summary,(uint8_t)valid_count,index,10);
+    if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 600u, 598u),summary,(uint8_t)valid_count,index,10);
     if(compact()) (void)compressed_log_output(0x10c00000u,summary_short,summary_short,(uint8_t)valid_count,index,10);
     {
         uint32_t newest=0u;
@@ -180,10 +180,10 @@ void audio_ble_privacy_load_rows(uint8_t *destination) {
             if(newest<stamp) newest=stamp;
         }
         audio_ble_pair_timestamp_counter_20074344=newest;
-        if(extended()) audio_log_extended(4u,module,source,function,630u,lru,audio_ble_pair_timestamp_counter_20074344);
+        if(extended()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 632u, 630u),lru,audio_ble_pair_timestamp_counter_20074344);
         if(compact()) (void)compressed_log_output(0x10400000u,lru_short,lru_short,audio_ble_pair_timestamp_counter_20074344);
         if(audio_ble_pair_timestamp_counter_20074344>=0xffffffebu) {
-            if(extended()) audio_log_extended(2u,module,source,function,641u,near_overflow,audio_ble_pair_timestamp_counter_20074344);
+            if(extended()) audio_log_extended(2u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 643u, 641u),near_overflow,audio_ble_pair_timestamp_counter_20074344);
             if(compact()) (void)compressed_log_output(0x08400000u,near_overflow_short,near_overflow_short,audio_ble_pair_timestamp_counter_20074344);
             audio_ble_pair_timestamp_reset_all();
         }

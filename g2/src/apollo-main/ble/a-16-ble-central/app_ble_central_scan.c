@@ -202,7 +202,7 @@ void ring_master_scan_start(const g2_scan_report_t *msg)
         ble_diag_ring_scan_start(msg->status);
         if (ble_storm_note_suppressed_4ad1c0() == 0u) {
             if (LOG_EXT_ON())
-                audio_log_extended(1u, module_tag, source_file, "_bleMasterScanStart", 1108u,
+                audio_log_extended(1u, module_tag, source_file, "_bleMasterScanStart", G2_FW_SINCE(2, 2, 10, 10, 1223u, 1108u),
                                    "[SCAN] start failed status=0x%02x", msg->status);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x04400000u, "[ble.master][SCAN] start failed status=0x%02x",

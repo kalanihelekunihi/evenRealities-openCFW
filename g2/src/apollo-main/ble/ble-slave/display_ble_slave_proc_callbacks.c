@@ -66,7 +66,7 @@ void APP_BleEncOnSmpStart(void) {
 /* 0x4747cc */
 void APP_BleEncOnSmpFail(void) {
     if(productModeGet()!=0u) return;
-    LOG(2u,"APP_BleEncOnSmpFail",1533u,0x08000000u,
+    LOG(2u,"APP_BleEncOnSmpFail",G2_FW_SINCE(2, 2, 10, 10, 1924u, 1533u),0x08000000u,
         "[ENC] smp failed, immediate timeout handling",
         "[ble.Slave][ENC] smp failed, immediate timeout handling");
     audio_event_loop_remove_delayed(WAIT_SEC_CB);
@@ -79,7 +79,7 @@ void APP_BleEncTimeoutCancel(void) {
     audio_ble_enc_state_2007731a=0u;
     __aeabi_memset(audio_ble_enc_addr_200762f8,6u,0);
     audio_ble_enc_state_2007731b=0u;
-    LOG(4u,"APP_BleEncTimeoutCancel",1547u,0x10000000u,
+    LOG(4u,"APP_BleEncTimeoutCancel",G2_FW_SINCE(2, 2, 10, 10, 1945u, 1547u),0x10000000u,
         "[ENC] encrypted, timeout cancelled",
         "[ble.Slave][ENC] encrypted, timeout cancelled");
 }
@@ -93,7 +93,7 @@ void audio_ble_slave_open_followup(void) {
 #endif
 /* Stock 0x0046F350 (_bleSlaveSyncConnectEvt; 2.2.7.14 0x46fab0, only the log line moves) */
 void audio_ble_slave_open_watchdog(uint32_t event) {
-    LOG(4u,"_bleSlaveSyncConnectEvt",G2_FW_SINCE(2, 2, 9, 22, 1603u, G2_FW_SINCE(2, 2, 7, 14, 0x368u, 0x332u)),0x10400000u,
+    LOG(4u,"_bleSlaveSyncConnectEvt",G2_FW_SINCE(2, 2, 10, 10, 2001u, G2_FW_SINCE(2, 2, 9, 22, 1603u, G2_FW_SINCE(2, 2, 7, 14, 0x368u, 0x332u))),0x10400000u,
         "_bleSlaveSyncConnectEvt event = %d",
         "[ble.Slave]_bleSlaveSyncConnectEvt event = %d",event&0xffu);
     audio_ble_slave_security_state((uint8_t)event);
@@ -102,7 +102,7 @@ void audio_ble_slave_open_watchdog(uint32_t event) {
  * unchanged body, line 794 -> 1463. */
 void audio_ble_slave_disconnect_followup(uint32_t trusted) {
     audio_ble_slave_mode_context[0x20u]=(trusted!=0u);
-    LOG(4u,"APP_SlaveStartSecurityRequestEvent",G2_FW_SINCE(2, 2, 9, 22, 1463u, G2_FW_SINCE(2, 2, 7, 14, 0x31au, 0x2e4u)),0x10400000u,
+    LOG(4u,"APP_SlaveStartSecurityRequestEvent",G2_FW_SINCE(2, 2, 10, 10, 1852u, G2_FW_SINCE(2, 2, 9, 22, 1463u, G2_FW_SINCE(2, 2, 7, 14, 0x31au, 0x2e4u))),0x10400000u,
         "STrustedDevices = %d","[ble.Slave]STrustedDevices = %d",
         audio_ble_slave_mode_context[0x20u]);
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);

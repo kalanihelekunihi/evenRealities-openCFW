@@ -40,7 +40,7 @@ void audio_ble_slave_finish_4b3b4c(const void *message, void *record)
     uint32_t *handle = (uint32_t *)record;
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     /* 2.2.7.14 appSecFindLtk 0x4b5db2 */
-    SLAVE_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 1270u, 1163u), "appSecFindLtk", "appSecFindLtk: LTK request received, connId=%d, ediv=0x%04x",
+    SLAVE_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 1357u, G2_FW_SINCE(2, 2, 9, 22, 1270u, 1163u)), "appSecFindLtk", "appSecFindLtk: LTK request received, connId=%d, ediv=0x%04x",
               0x0c800000u, ((const uint8_t *)record)[4], (uint16_t)bytes[14] | ((uint16_t)bytes[15] << 8));
 #endif
     if (*handle == 0u) {

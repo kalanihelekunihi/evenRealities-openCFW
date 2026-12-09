@@ -28,7 +28,7 @@ void svc_ble_em9305_force_dfu_4b4888(void)
     audio_ble_hci_boot_log_4733ee(s_force_dfu);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, s_module, s_path, s_function, 513u, "[DFU] force dfu requested");
+        audio_log_extended(2u, s_module, s_path, s_function, G2_FW_SINCE(2, 2, 10, 10, 516u, 513u), "[DFU] force dfu requested");
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x08000000u, "[hci.drv][DFU] force dfu requested",
                                     "[hci.drv][DFU] force dfu requested");

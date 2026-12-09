@@ -109,7 +109,7 @@ uint8_t app_db_heal_uninit_slots(void) {
         if(!uniform) {
             if(app_db_record_fields_sane(row)) continue;
             if(audio_log_flags()&2u)
-                audio_log_extended(2u,module,source,heal_function,431u,
+                audio_log_extended(2u,module,source,heal_function,G2_FW_SINCE(2, 2, 10, 10, 433u, 431u),
                     "keydb heal: slot[%d] fields insane but NOT uniform (fill=0x%02x diff@%u, v=%d u=%d role=%d t=%d k=0x%02x) -> kept",
                     i,fill,diff,row[0x30u],row[0x2fu],row[0xc3u],row[6u],row[0x2eu]);
             C(0x0a000000u,"[ble.smpdb]keydb heal: slot[%d] fields insane but NOT uniform (fill=0x%02x diff@%u, v=%d u=%d role=%d t=%d k=0x%02x) -> kept",
@@ -117,20 +117,20 @@ uint8_t app_db_heal_uninit_slots(void) {
             continue;
         }
         if(audio_log_flags()&2u)
-            audio_log_extended(2u,module,source,heal_function,410u,"keydb heal: slot[%d] uninit fill=0x%02x -> zeroing",i,fill);
+            audio_log_extended(2u,module,source,heal_function,G2_FW_SINCE(2, 2, 10, 10, 412u, 410u),"keydb heal: slot[%d] uninit fill=0x%02x -> zeroing",i,fill);
         C(0x08800000u,"[ble.smpdb]keydb heal: slot[%d] uninit fill=0x%02x -> zeroing",i,fill);
         if(audio_ble_privacy_nvm_write_record(heal_zero_slot,i)!=0u) {
             reclaimed++;
         } else {
             if(audio_log_flags()&2u)
-                audio_log_extended(1u,module,source,heal_function,418u,"keydb heal: slot[%d] zeroing FAILED",i);
+                audio_log_extended(1u,module,source,heal_function,G2_FW_SINCE(2, 2, 10, 10, 420u, 418u),"keydb heal: slot[%d] zeroing FAILED",i);
             C(0x04400000u,"[ble.smpdb]keydb heal: slot[%d] zeroing FAILED",i);
         }
     }
     if(reclaimed!=0u) {
         audio_ble_privacy_cache_maintenance(0,1u);
         if(audio_log_flags()&2u)
-            audio_log_extended(2u,module,source,heal_function,438u,"keydb heal: %d uninitialized slot(s) reclaimed as free",reclaimed);
+            audio_log_extended(2u,module,source,heal_function,G2_FW_SINCE(2, 2, 10, 10, 440u, 438u),"keydb heal: %d uninitialized slot(s) reclaimed as free",reclaimed);
         C(0x08400000u,"[ble.smpdb]keydb heal: %d uninitialized slot(s) reclaimed as free",reclaimed);
     }
     return reclaimed;
@@ -372,12 +372,12 @@ static const char persist_function[]="_AppDbPersistRecord";
 uint8_t app_db_persist_record(uint8_t *record) {
     if(audio_ble_privacy_rewrite_record(record)==1u && audio_ble_pair_record_validate(record)!=0u) return 1u;
     if(audio_log_flags()&2u)
-        audio_log_extended(2u,module,source,persist_function,G2_FW_SINCE(2, 2, 9, 22, 1286u, 937u),"_AppDbPersistRecord: NVM write/verify failed, rewriting once");
+        audio_log_extended(2u,module,source,persist_function,G2_FW_SINCE(2, 2, 10, 10, 1288u, G2_FW_SINCE(2, 2, 9, 22, 1286u, 937u)),"_AppDbPersistRecord: NVM write/verify failed, rewriting once");
     C0(0x08000000u,"[ble.smpdb]_AppDbPersistRecord: NVM write/verify failed, rewriting once");
     if(audio_ble_privacy_rewrite_record(record)==1u && audio_ble_pair_record_validate(record)!=0u) return 1u;
     app_db_persist_failures++;
     if(audio_log_flags()&2u)
-        audio_log_extended(1u,module,source,persist_function,G2_FW_SINCE(2, 2, 9, 22, 1295u, 946u),
+        audio_log_extended(1u,module,source,persist_function,G2_FW_SINCE(2, 2, 10, 10, 1297u, G2_FW_SINCE(2, 2, 9, 22, 1295u, 946u)),
             "_AppDbPersistRecord: rewrite failed, record may be stale in NVM, total failures=%lu",app_db_persist_failures);
     C(0x04400000u,"[ble.smpdb]_AppDbPersistRecord: rewrite failed, record may be stale in NVM, total failures=%lu",app_db_persist_failures);
     return 0u;

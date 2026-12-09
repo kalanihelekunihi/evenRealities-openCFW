@@ -64,7 +64,7 @@ void audio_ble_ancc_attr_callback_4bf06c(uint8_t *active){
             static const char msg[]="Requesting app attribute for app_id: %s";
             static const char compact[]="[ble.ancc]Requesting app attribute for app_id: %s";
             if(audio_log_flags()&2u)
-                audio_log_extended(4u,module,path,"_ancsAnccAttrCback",G2_FW_SINCE(2, 2, 9, 22, 541u, 537u),msg,s+0x31cu);
+                audio_log_extended(4u,module,path,"_ancsAnccAttrCback",G2_FW_SINCE(2, 2, 10, 10, 551u, G2_FW_SINCE(2, 2, 9, 22, 541u, 537u)),msg,s+0x31cu);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x10400000u,compact,compact,s+0x31cu);
             audio_ble_ancc_get_app_attribute_4bebc4(rd32(s+4u),(const char *)(s+0x31cu));

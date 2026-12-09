@@ -14,7 +14,7 @@ static const char message[]="evenOta_reset_board";
 static const char short_message[]="[profile.ota]evenOta_reset_board";
 void audio_ble_ota_delayed_callback(void) {
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,path,function,0x43u,message);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 10, 10, 69u, 0x43u),message);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10000000u,short_message,short_message);
     uint8_t *event=(uint8_t *)audio_wsf_msg_alloc(12u);

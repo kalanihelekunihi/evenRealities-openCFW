@@ -247,14 +247,15 @@ static void wr32(uint8_t *p, uint32_t v)
 }
 
 /* 2.2.9.22 0x4c4ea6 appSlaveResolvedAddrInd: token check / NULL abort, LTK-conn match, IRK skip loop, exhausted
- * negative reply; checked instruction by instruction against 0x4c4ea6..0x4c5168. */
+ * negative reply; checked instruction by instruction against 0x4c4ea6..0x4c5168.
+ * 2.2.10.10 0x4c6fa8..0x4c726a: same code, only the four log lines move (0x314/0x324/0x32e/0x3d2). */
 void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
 {
     uint8_t *const slave = audio_ble_subsystem_link_state_200719c8;
 
     if (slave[APP_SLAVE_IN_PROGRESS] == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, s_module, s_path, s_resolved, G2_FW_SINCE(2, 2, 9, 22, 0x2c5u, G2_FW_SINCE(2, 2, 7, 14, 0x29bu, 0x270u)), s_not_in_progress);
+            audio_log_extended(2u, s_module, s_path, s_resolved, G2_FW_SINCE(2, 2, 10, 10, 0x314u, G2_FW_SINCE(2, 2, 9, 22, 0x2c5u, G2_FW_SINCE(2, 2, 7, 14, 0x29bu, 0x270u))), s_not_in_progress);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, s_not_in_progress_short, s_not_in_progress_short);
         return;
@@ -263,14 +264,14 @@ void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
     /* 2.2.9.22 0x4c4efe: drop results for a superseded resolution, abort without a connection. */
     if (msg->param != rd16_token(slave)) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, s_module, s_path, s_resolved, 0x2d5u, s_token_drop, msg->param, rd16_token(slave));
+            audio_log_extended(2u, s_module, s_path, s_resolved, G2_FW_SINCE(2, 2, 10, 10, 0x324u, 0x2d5u), s_token_drop, msg->param, rd16_token(slave));
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08800000u, s_token_drop_short, s_token_drop_short, msg->param, rd16_token(slave));
         return;
     }
     if (cb == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, s_module, s_path, s_resolved, 0x2dfu, s_token_null, rd16_token(slave));
+            audio_log_extended(1u, s_module, s_path, s_resolved, G2_FW_SINCE(2, 2, 10, 10, 0x32eu, 0x2dfu), s_token_null, rd16_token(slave));
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x04400000u, s_token_null_short, s_token_null_short, rd16_token(slave));
         slave[APP_SLAVE_IN_PROGRESS] = 0u;
@@ -348,7 +349,7 @@ void appSlaveResolvedAddrInd_4b3792(const app_dm_hdr_t *msg, app_conn_cb_t *cb)
     *(uint16_t *)(void *)(slave + APP_SLAVE_RESOLVE_TOKEN) = 0u;
     if (slave[APP_SLAVE_FIND_LTK] != 0u && slave[APP_SLAVE_FIND_LTK_CONN] == cb->conn_id) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, s_module, s_path, s_resolved, 0x383u, s_exhausted);
+            audio_log_extended(2u, s_module, s_path, s_resolved, G2_FW_SINCE(2, 2, 10, 10, 0x3d2u, 0x383u), s_exhausted);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, s_exhausted_short, s_exhausted_short);
         audio_ble_slave_resolve_4b36b2(cb);
@@ -418,7 +419,7 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         /* 2.2.9.22 0x4c5ddc: plain app_slave log instead of the APP_TRACE record. */
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, s_module, s_path, s_proc_dm, 0x678u, s_dle_done, msg->param, f[5], f[3]);
+            audio_log_extended(3u, s_module, s_path, s_proc_dm, G2_FW_SINCE(2, 2, 10, 10, 1743u, 0x678u), s_dle_done, msg->param, f[5], f[3]);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x0cc00000u, s_dle_done_short, s_dle_done_short, msg->param, f[5], f[3]);
 #else
@@ -444,7 +445,7 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
                 /* 2.2.9.22 0x4c5bda */
                 if ((audio_log_flags() & 2u) != 0u)
-                    audio_log_extended(3u, s_module, s_path, s_proc_dm, 0x652u, s_dle_req, msg->param,
+                    audio_log_extended(3u, s_module, s_path, s_proc_dm, G2_FW_SINCE(2, 2, 10, 10, 1705u, 0x652u), s_dle_req, msg->param,
                                        APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
                 if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                     (void)compress_log_output(0x0cc00000u, s_dle_req_short, s_dle_req_short, msg->param,
@@ -456,7 +457,7 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
                 row[APP_CONN_CB_DLE_PENDING] = 1u;
                 WsfTimerStartMs(row + APP_CONN_CB_DLE_TIMER, 5000u);
                 if ((audio_log_flags() & 2u) != 0u)
-                    audio_log_extended(3u, s_module, s_path, s_proc_dm, G2_FW_SINCE(2, 2, 9, 22, 0x65du, 0x5c9u), s_dle_deferred, msg->param);
+                    audio_log_extended(3u, s_module, s_path, s_proc_dm, G2_FW_SINCE(2, 2, 10, 10, 1716u, G2_FW_SINCE(2, 2, 9, 22, 0x65du, 0x5c9u)), s_dle_deferred, msg->param);
                 if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                     (void)compress_log_output(0x0c400000u, s_dle_deferred_short, s_dle_deferred_short,
                                               msg->param);
@@ -495,7 +496,7 @@ void app_slave_dle_flush_4b5828(uint8_t conn_id, uint8_t *conn_cb)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     /* 2.2.9.22 appSlaveDleFlush 0x4C4E04: "[DLE] req(deferred)" with the requested sizes, line 637. */
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, s_module, s_path, s_dle_flush_fn, 637u, s_dle_flush, conn_id,
+        audio_log_extended(3u, s_module, s_path, s_dle_flush_fn, G2_FW_SINCE(2, 2, 10, 10, 716u, 637u), s_dle_flush, conn_id,
                            APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0cc00000u, s_dle_flush_short, s_dle_flush_short, conn_id,
@@ -524,7 +525,7 @@ void app_slave_proc_msg_4b5eb0(const app_dm_hdr_t *msg)
         return;
     if ((DmConnCheckIdle((uint8_t)conn) & 3u) != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, s_module, s_path, s_proc_msg_fn, G2_FW_SINCE(2, 2, 9, 22, 1458u, 0x537u), s_dle_busy,
+            audio_log_extended(3u, s_module, s_path, s_proc_msg_fn, G2_FW_SINCE(2, 2, 10, 10, 1545u, G2_FW_SINCE(2, 2, 9, 22, 1458u, 0x537u)), s_dle_busy,
                                (uint8_t)conn, APP_DLE_RETRY_MS);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x0c800000u, s_dle_busy_short, s_dle_busy_short,

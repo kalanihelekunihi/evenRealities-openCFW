@@ -44,3 +44,26 @@
 - First full bar (t2, 17:38 CST): 922 2723/2723, 19 unresolved ok, ident SAMEDIFF, 922 binary
   identical to the previous bar, DFU_SAME, HCI 924, faults 0. 8.4/7.14/6.10 binaries identical, all 3
   sims OK. 2.2.10.10: 2723/2723, 19 unresolved ok, linked 3813348 bytes, DFU_SAME, HCI 924, faults 0.
+
+## 2026-12-08 18:03 CST: re-pairing, ports, log lines
+- remap.tsv (new rows only; functions.tsv untouched). Wrong starts and merged ranges re-paired:
+  navigation_data_handler 0x59f744 (4628) -> 0x5a2348 (4664), one function that functions.tsv split crosswise;
+  FUN_005c71b0 -> 0x5c9dec (25 small conversate functions, all at +0x2c3c); FUN_004c7b30 -> 0x4c9c60 and
+  FUN_004c8482 -> 0x4ca5d0 (merged ranges; per-function pairs in the notes); appSlaveResolvedAddrInd sizes.
+  Re-triaged (triage.tsv; triage1010.py now reads remap.tsv, drops pool words only after branches or from the
+  first referenced pool on, and normalises movw/mov.w): navigation_data_handler residual 3 (a new +397/+400
+  field copy), FUN_005c71b0 3, FUN_004c7b30 7, FUN_004c8482 134 (radio shutdown/boot and DmDevReset path).
+- Ported, gated G2_FW_AT_LEAST(2,2,10,10), checked against stock:
+  - appSlaveResolvedAddrInd 0x4c6fa8: code identical to 922, four log lines (0x314/0x324/0x32e/0x3d2).
+  - evenOtaProcMsg 0x4d56a8 (OTA reset event 0xa0): before the reset, tracepoint_pull_ready is retried every
+    20 ms while it returns -16, at most 20 times (about 400 ms), and a non-zero result is logged (line 158).
+    FLAG: this adds up to about 400 ms of delay before the OTA reset. The reset call itself
+    (am_hal_reset_control path) is unchanged, and no flash path is touched.
+  - conversate_request_display 0x5c8358: the refresh is also sent when the conversate UI state is not 0 or 6,
+    not only when app 11 is in front; lines 132/136.
+- Log lines: loglines.tsv (609 stock line moves over the changed and remap rows whose log calls pair up by
+  message). lpatch1010.py wrapped 504 of them with the expected-count guard; 105 are not written (custom line
+  macros or counts that do not match) and are listed in build/ws-app-20261122/v221010/lpatch1010-t3.out.
+  49 rows have unequal log-call counts and need per-function ports.
+- Bar t3 (18:01 CST): 922 2723/2723, SAMEDIFF, binary identical to t2, DFU_SAME, HCI 924, faults 0; old
+  binaries identical, 3 sims OK; 2.2.10.10 2723/2723, linked 3813700 bytes, DFU_SAME, HCI 924, faults 0.

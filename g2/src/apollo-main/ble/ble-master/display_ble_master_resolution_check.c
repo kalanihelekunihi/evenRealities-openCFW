@@ -35,15 +35,15 @@ uint32_t audio_ble_master_resolution_check_47ab6c(const uint8_t *address,
     const uint8_t *row=audio_ble_dm_conn_state_table_20067a30+
                        (uint32_t)index*200u;
     if (index>=10u || row[0x2fu]==0u || row[0x30u]==0u) {
-        LOG(1u,G2_FW_SINCE(2, 2, 9, 22, 0x71eu, G2_FW_SINCE(2, 2, 7, 14, 0x5a1u, 0x435u)),invalid,invalid_short,0x04000000u);
+        LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 1841u, G2_FW_SINCE(2, 2, 9, 22, 0x71eu, G2_FW_SINCE(2, 2, 7, 14, 0x5a1u, 0x435u))),invalid,invalid_short,0x04000000u);
         return 0u;
     }
-    LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 0x724u, G2_FW_SINCE(2, 2, 7, 14, 0x5a7u, 0x43bu)),success,success_short,0x11c00000u,index,
+    LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1847u, G2_FW_SINCE(2, 2, 9, 22, 0x724u, G2_FW_SINCE(2, 2, 7, 14, 0x5a7u, 0x43bu))),success,success_short,0x11c00000u,index,
         address[5],address[4],address[3],address[2],address[1],address[0]);
     if ((row[0x2eu]&1u)!=0u) {
-        LOG(4u,G2_FW_SINCE(2, 2, 9, 22, 0x729u, G2_FW_SINCE(2, 2, 7, 14, 0x5acu, 0x440u)),valid,valid_short,0x10000000u);
+        LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1852u, G2_FW_SINCE(2, 2, 9, 22, 0x729u, G2_FW_SINCE(2, 2, 7, 14, 0x5acu, 0x440u))),valid,valid_short,0x10000000u);
         return 1u;
     }
-    LOG(2u,G2_FW_SINCE(2, 2, 9, 22, 0x732u, G2_FW_SINCE(2, 2, 7, 14, 0x5b5u, 0x449u)),missing,missing_short,0x08000000u);
+    LOG(2u,G2_FW_SINCE(2, 2, 10, 10, 1861u, G2_FW_SINCE(2, 2, 9, 22, 0x732u, G2_FW_SINCE(2, 2, 7, 14, 0x5b5u, 0x449u))),missing,missing_short,0x08000000u);
     return 0u;
 }

@@ -108,7 +108,7 @@ uint32_t conversate_page_event_handler_5b05d0(uint32_t unused0, uint32_t unused1
         if (audio_conversate_ui_state_get_5b16d0() != CONVERSATE_STATE_6 && audio_conversate_ui_app_id_200743a0 != 0u) {
             lv_obj_invalidate((const void *)(uintptr_t)audio_conversate_ui_app_id_200743a0);
             if (audio_log_flags() & 2u)
-                audio_log_extended(3u, cv_module, cv_path, cv_function, 256u, cv_invalidate);
+                audio_log_extended(3u, cv_module, cv_path, cv_function, G2_FW_SINCE(2, 2, 10, 10, 260u, 256u), cv_invalidate);
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                 audio_log_simple(0x0c000000u, cv_invalidate_short, cv_invalidate_short);
         }

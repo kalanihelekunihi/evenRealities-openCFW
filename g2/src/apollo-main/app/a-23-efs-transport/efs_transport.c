@@ -309,7 +309,7 @@ uint32_t efs_transport_send_4d12de(uint8_t notify, uint8_t type, uint8_t command
             status = g2_efs_transport_callbacks_2000096c.tx(
                 frame, (uint16_t)(header[3] + EFS_FRAME_HEADER_LEN));
         if (status != 0u) {
-            TRAN_LOG(1u, 0x04400000u, fn_tx, 0x13eu, tx_error, tx_error_s, status);
+            TRAN_LOG(1u, 0x04400000u, fn_tx, G2_FW_SINCE(2, 2, 10, 10, 324u, 0x13eu), tx_error, tx_error_s, status);
             if (data != g2_efs_tx_data_buf_20000964)
                 file_heap_free(data);
             if (frame != g2_efs_tx_frame_buf_20000968)

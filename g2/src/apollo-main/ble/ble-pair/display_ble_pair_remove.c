@@ -50,13 +50,13 @@ static const char diff_type_msg[]="AppDbClearRecordByMacAddr: record exists with
 static const char diff_type_compact[]="[ble.smpdb]AppDbClearRecordByMacAddr: record exists with different addrType (req=%u rec=%u), NOT clearing - fix caller addr source";
 uint8_t audio_ble_remove_pair(uint8_t type,const uint8_t *address) {
     if(!address) {
-        LOG(1u,2605u,"AppDbClearRecordByMacAddr: Invalid MAC address pointer",
+        LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 2640u, 2605u),"AppDbClearRecordByMacAddr: Invalid MAC address pointer",
             "[ble.smpdb]AppDbClearRecordByMacAddr: Invalid MAC address pointer");
         return 0u;
     }
     uint8_t *record=audio_ble_pair_record_by_mac(type,address);
     if(record) {
-        LOG(4u,2614u,"AppDbClearRecordByMacAddr: Found matching record, clearing completely",
+        LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2649u, 2614u),"AppDbClearRecordByMacAddr: Found matching record, clearing completely",
             "[ble.smpdb]AppDbClearRecordByMacAddr: Found matching record, clearing completely");
         uint8_t host_type=record[6u];
         uint8_t copy[6u];
@@ -65,10 +65,10 @@ uint8_t audio_ble_remove_pair(uint8_t type,const uint8_t *address) {
         if(cleared!=0u) {
             ble_diag_bond_cleared(1u);
             DmPrivRemDevFromResList(host_type,copy,0u);
-            LOG(4u,2638u,"AppDbClearRecordByMacAddr: Record completely cleared successfully",
+            LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2671u, 2638u),"AppDbClearRecordByMacAddr: Record completely cleared successfully",
                 "[ble.smpdb]AppDbClearRecordByMacAddr: Record completely cleared successfully");
         } else {
-            LOG(1u,2640u,"AppDbClearRecordByMacAddr: clear FAILED - NVM invalidation not confirmed, RAM state rolled back (record intact, retry possible next time)",
+            LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 2673u, 2640u),"AppDbClearRecordByMacAddr: clear FAILED - NVM invalidation not confirmed, RAM state rolled back (record intact, retry possible next time)",
                 "[ble.smpdb]AppDbClearRecordByMacAddr: clear FAILED - NVM invalidation not confirmed, RAM state rolled back (record intact, retry possible next time)");
         }
         return cleared;
@@ -76,7 +76,7 @@ uint8_t audio_ble_remove_pair(uint8_t type,const uint8_t *address) {
     for(uint32_t i=0;i<10u;i++) {
         uint8_t *row=audio_ble_privacy_rows+i*200u;
         if(row[0x2fu]&&row[0x30u]&&audio_ble_privacy_compare_address(row,address)) {
-            if(audio_log_flags()&2u)audio_log_extended(1u,module,path,function,2660u,diff_type_msg,
+            if(audio_log_flags()&2u)audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 2, 10, 10, 2693u, 2660u),diff_type_msg,
                                                        (uint32_t)type,(uint32_t)row[6u]);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x04800000u,diff_type_compact,diff_type_compact,
@@ -84,7 +84,7 @@ uint8_t audio_ble_remove_pair(uint8_t type,const uint8_t *address) {
             return 0u;
         }
     }
-    LOG(4u,2670u,"AppDbClearRecordByMacAddr: no matching record (idempotent success)",
+    LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2703u, 2670u),"AppDbClearRecordByMacAddr: no matching record (idempotent success)",
         "[ble.smpdb]AppDbClearRecordByMacAddr: no matching record (idempotent success)");
     return 1u;
 }

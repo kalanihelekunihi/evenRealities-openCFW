@@ -338,9 +338,9 @@ void _masterConnect(uint8_t event)
 {
     if (!(event & 1u))
         return;
-    MASTER_LOG(4u, fn_connect, 1533u, 0x10000000u, "_masterConnect: APP_BLE_MASTER_CONNECT_EVT");
+    MASTER_LOG(4u, fn_connect, G2_FW_SINCE(2, 2, 10, 10, 1898u, 1533u), 0x10000000u, "_masterConnect: APP_BLE_MASTER_CONNECT_EVT");
     if (audio_uart_ring_active() == 0u) {
-        MASTER_LOG_NS(2u, fn_connect, 1537u, 0x08000000u, "[RECONN] _masterConnect: not owner anymore, stop");
+        MASTER_LOG_NS(2u, fn_connect, G2_FW_SINCE(2, 2, 10, 10, 1902u, 1537u), 0x08000000u, "[RECONN] _masterConnect: not owner anymore, stop");
         _reconnStop("not-owner");
         return;
     }
@@ -352,10 +352,10 @@ void _masterConnect(uint8_t event)
         if (APP_BleReconnRetryGet() >= 11u)
             APP_BleReconnRetryReset();
         APP_BleSceneRetryInc();
-        MASTER_LOG_NS(3u, fn_connect, 1555u, 0x0c400000u, "[SCENE] retry=%d", APP_BleSceneRetryGet());
+        MASTER_LOG_NS(3u, fn_connect, G2_FW_SINCE(2, 2, 10, 10, 1920u, 1555u), 0x0c400000u, "[SCENE] retry=%d", APP_BleSceneRetryGet());
     }
     if (audio_ble_ring_link_state == RING_LINK_OPENING) {
-        MASTER_LOG_NS(3u, fn_connect, 1562u, 0x0c000000u, "_masterConnect: already OPENING, return");
+        MASTER_LOG_NS(3u, fn_connect, G2_FW_SINCE(2, 2, 10, 10, 1927u, 1562u), 0x0c000000u, "_masterConnect: already OPENING, return");
         return;
     }
     _SetRingLinkState(RING_LINK_OPENING, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN, "_masterConnect: AppConnOpen"));
@@ -364,7 +364,7 @@ void _masterConnect(uint8_t event)
     (void)audio_queue_copy_bytes(conn->addr, audio_ble_master_target_address, 6u);
     void *db_handle = audio_ble_pair_record_find_47ad74(conn->addr_type, conn->addr);
     if (db_handle != NULL)
-        MASTER_LOG_NS(3u, fn_connect, 1574u, 0x0d800000u,
+        MASTER_LOG_NS(3u, fn_connect, G2_FW_SINCE(2, 2, 10, 10, 1939u, 1574u), 0x0d800000u,
                       "_masterConnect: Found paired record, device address %02X:%02X:%02X:%02X:%02X:%02X",
                       conn->addr[5], conn->addr[4], conn->addr[3], conn->addr[2], conn->addr[1], conn->addr[0]);
     conn->db_handle = db_handle;
@@ -489,8 +489,8 @@ void _bleMasterGetCB(const g2_master_msg_t *msg)
 {
     g2_ble_master_conn_ccb = audio_ble_atts_connection_rows + (uint32_t)msg->hdr.param * APP_CONN_CB_STRIDE - APP_CONN_CB_STRIDE;
     audio_ble_master_context->conn_id = (uint8_t)msg->hdr.param;
-    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 9, 22, 1666u, G2_FW_SINCE(2, 2, 7, 14, 0x260u, 0x221u)), 0x10400000u, "MASTER ble_connect = 0x%x", g2_ble_master_conn_ccb);
-    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 9, 22, 1667u, G2_FW_SINCE(2, 2, 7, 14, 0x261u, 0x222u)), 0x10400000u, "MASTER MConnId = 0x%x", audio_ble_master_context->conn_id);
+    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 10, 10, 2031u, G2_FW_SINCE(2, 2, 9, 22, 1666u, G2_FW_SINCE(2, 2, 7, 14, 0x260u, 0x221u))), 0x10400000u, "MASTER ble_connect = 0x%x", g2_ble_master_conn_ccb);
+    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 2, 10, 10, 2032u, G2_FW_SINCE(2, 2, 9, 22, 1667u, G2_FW_SINCE(2, 2, 7, 14, 0x261u, 0x222u))), 0x10400000u, "MASTER MConnId = 0x%x", audio_ble_master_context->conn_id);
 }
 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -1225,24 +1225,24 @@ void _masterProcMsg(const g2_master_msg_t *msg)
 void _masterMaybeNotifyRingConnectFailure(uint8_t reason)
 {
     if (audio_ble_master_connection_flag != 0u) {
-        MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 9, 22, 2577u, G2_FW_SINCE(2, 2, 7, 14, 0x425u, 0x383u)), 0x0c400000u,
+        MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 10, 10, 2960u, G2_FW_SINCE(2, 2, 9, 22, 2577u, G2_FW_SINCE(2, 2, 7, 14, 0x425u, 0x383u))), 0x0c400000u,
                    "Skip ring connect failure notify for auto retry, reason=%d", reason);
         return;
     }
     if (reason != HCI_ERR_CONN_TIMEOUT) {
         if (audio_ble_master_failure_notify == 0u) {
-            MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 9, 22, 2583u, G2_FW_SINCE(2, 2, 7, 14, 0x42bu, 0x389u)), 0x0c400000u,
+            MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 10, 10, 2966u, G2_FW_SINCE(2, 2, 9, 22, 2583u, G2_FW_SINCE(2, 2, 7, 14, 0x42bu, 0x389u))), 0x0c400000u,
                        "Ring connect failure notify not armed, reason=%d", reason);
             return;
         }
         audio_ble_master_failure_count++;
         if (reason == HCI_ERR_CONN_FAIL || audio_ble_master_failure_count < 2u) {
-            MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 9, 22, 2589u, G2_FW_SINCE(2, 2, 7, 14, 0x431u, 0x38fu)), 0x0c400000u,
+            MAYBE_NOTIFY_SKIP_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 10, 10, 2972u, G2_FW_SINCE(2, 2, 9, 22, 2589u, G2_FW_SINCE(2, 2, 7, 14, 0x431u, 0x38fu))), 0x0c400000u,
                        "Skip ring connect failure notify for first failure, reason=%d", reason);
             return;
         }
     }
-    MASTER_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 9, 22, 2604u, G2_FW_SINCE(2, 2, 7, 14, 0x436u, 0x394u)), 0x0c400000u,
+    MASTER_LOG(3u, fn_maybe_notify, G2_FW_SINCE(2, 2, 10, 10, 2987u, G2_FW_SINCE(2, 2, 9, 22, 2604u, G2_FW_SINCE(2, 2, 7, 14, 0x436u, 0x394u))), 0x0c400000u,
                "Notify ring connect failure after second failure, reason=%d", reason);
     audio_ble_master_failure_notify = 0u;
     audio_ble_master_failure_count = 0u;
@@ -1260,7 +1260,7 @@ void _masterConnectEventRetry(uint8_t reason)
     if (reason == HCI_ERR_CONN_FAIL) {
         APP_BleReconnRetryReset();
         if (ble_storm_note_suppressed_4ad1c0() == 0u)
-            MASTER_LOG(3u, fn_retry, 2635u, 0x0c400000u,
+            MASTER_LOG(3u, fn_retry, G2_FW_SINCE(2, 2, 10, 10, 3018u, 2635u), 0x0c400000u,
                        "_masterConnectEventRetry: reason=0x%02x (conn-fail near miss), reset cnt, scheduleDelay = 2000 ms",
                        reason);
         central_schedule_master_connect_004a2618(2000u, 1u);
@@ -1268,9 +1268,9 @@ void _masterConnectEventRetry(uint8_t reason)
     }
     audio_ble_master_connect_wait++;
     if (ble_storm_note_suppressed_4ad1c0() == 0u)
-        MASTER_LOG(3u, fn_retry, 2642u, 0x0c400000u, "[RECONN] retry=%d", audio_ble_master_connect_wait);
+        MASTER_LOG(3u, fn_retry, G2_FW_SINCE(2, 2, 10, 10, 3025u, 2642u), 0x0c400000u, "[RECONN] retry=%d", audio_ble_master_connect_wait);
     if (ble_storm_note_suppressed_4ad1c0() == 0u)
-        MASTER_LOG(3u, fn_retry, 2646u, 0x0c800000u, "_masterConnectEventRetry: reason=0x%02x nextInterval = %u ms",
+        MASTER_LOG(3u, fn_retry, G2_FW_SINCE(2, 2, 10, 10, 3029u, 2646u), 0x0c800000u, "_masterConnectEventRetry: reason=0x%02x nextInterval = %u ms",
                    reason, 2000u);
     central_schedule_master_connect_004a2618(2000u, 1u);
 }

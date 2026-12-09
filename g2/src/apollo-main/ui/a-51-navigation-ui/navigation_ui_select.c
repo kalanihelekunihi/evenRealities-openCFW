@@ -333,19 +333,19 @@ static const char mode_unknown_s[] = "[navigation.ui]Mode inject event: unknown 
 
 uint32_t navigation_ui_exit_page_handler_54c268(void)
 {
-    NAV_LOG(4, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0xd47u, 0xb65u), LOG_FLAGS(4, 0), exit_msg, exit_msg_s);
+    NAV_LOG(4, fn_exit, G2_FW_SINCE(2, 2, 10, 10, 3424u, G2_FW_SINCE(2, 2, 9, 22, 0xd47u, 0xb65u)), LOG_FLAGS(4, 0), exit_msg, exit_msg_s);
     navigation_free_max_map_buffer_545c5a();
     (void)navigation_send_type_13_allocating();
     g2_navigation_location_animating_20074fe8 = 0u;
     if (g2_navigation_location_content_200747a0 != NULL) {
         (void)audio_uart_anim_delete_450500(g2_navigation_location_content_200747a0, NULL);
-        NAV_LOG(4, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0xd4fu, 0xb6du), LOG_FLAGS(4, 0), reset_nav_y, reset_nav_y_s);
+        NAV_LOG(4, fn_exit, G2_FW_SINCE(2, 2, 10, 10, 3432u, G2_FW_SINCE(2, 2, 9, 22, 0xd4fu, 0xb6du)), LOG_FLAGS(4, 0), reset_nav_y, reset_nav_y_s);
     }
     if (g2_navigation_location_container_2007479c != NULL)
         (void)audio_uart_anim_delete_450500(g2_navigation_location_container_2007479c, NULL);
     if (g2_navigation_mode_content_200747b0 != NULL) {
         (void)audio_uart_anim_delete_450500(g2_navigation_mode_content_200747b0, NULL);
-        NAV_LOG(4, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0xd57u, 0xb75u), LOG_FLAGS(4, 0), reset_mode_y, reset_mode_y_s);
+        NAV_LOG(4, fn_exit, G2_FW_SINCE(2, 2, 10, 10, 3440u, G2_FW_SINCE(2, 2, 9, 22, 0xd57u, 0xb75u)), LOG_FLAGS(4, 0), reset_mode_y, reset_mode_y_s);
     }
     if (g2_navigation_mode_container_200747ac != NULL)
         (void)audio_uart_anim_delete_450500(g2_navigation_mode_container_200747ac, NULL);
@@ -409,16 +409,16 @@ void navigation_rubber_band_anim_complete_cb_54c5b0(void *anim)
     int32_t y;
 
     (void)anim;
-    NAV_LOG(4, fn_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0xd97u, 0xbb5u), LOG_FLAGS(4, 0), rubber_done, rubber_done_s);
+    NAV_LOG(4, fn_rubber_done, G2_FW_SINCE(2, 2, 10, 10, 3506u, G2_FW_SINCE(2, 2, 9, 22, 0xd97u, 0xbb5u)), LOG_FLAGS(4, 0), rubber_done, rubber_done_s);
     if (g2_navigation_location_content_200747a0 != NULL) {
         y = audio_uart_lv_obj_y_43fce0(g2_navigation_location_content_200747a0);
         if (y != 0) {
-            NAV_LOG(2, fn_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0xd9du, 0xbbbu), LOG_FLAGS(2, 1), y_after, y_after_s, y);
+            NAV_LOG(2, fn_rubber_done, G2_FW_SINCE(2, 2, 10, 10, 3512u, G2_FW_SINCE(2, 2, 9, 22, 0xd9du, 0xbbbu)), LOG_FLAGS(2, 1), y_after, y_after_s, y);
             audio_uart_page_43f142(g2_navigation_location_content_200747a0, 0);
         }
     }
     g2_navigation_location_animating_20074fe8 = 0u;
-    location_page_drain_fifo(fn_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0xda6u, 0xbc4u), G2_FW_SINCE(2, 2, 9, 22, 0xdabu, 0xbc9u), G2_FW_SINCE(2, 2, 9, 22, 0xdb9u, 0xbd7u), G2_FW_SINCE(2, 2, 9, 22, 0xdbcu, 0xbdau));
+    location_page_drain_fifo(fn_rubber_done, G2_FW_SINCE(2, 2, 10, 10, 3521u, G2_FW_SINCE(2, 2, 9, 22, 0xda6u, 0xbc4u)), G2_FW_SINCE(2, 2, 10, 10, 3526u, G2_FW_SINCE(2, 2, 9, 22, 0xdabu, 0xbc9u)), G2_FW_SINCE(2, 2, 10, 10, 3540u, G2_FW_SINCE(2, 2, 9, 22, 0xdb9u, 0xbd7u)), G2_FW_SINCE(2, 2, 10, 10, 3543u, G2_FW_SINCE(2, 2, 9, 22, 0xdbcu, 0xbdau)));
 }
 
 void navigation_anim_set_y_exec_cb_54c83c(void *obj, int32_t y)
@@ -456,10 +456,10 @@ void trigger_navigation_rubber_band_effect_54c844(uint8_t is_top)
             return;
         y = audio_uart_lv_obj_y_43fce0(g2_navigation_location_content_200747a0);
         if (y != 0) {
-            NAV_LOG(2, fn_rubber, G2_FW_SINCE(2, 2, 9, 22, 0xdd5u, 0xbf3u), LOG_FLAGS(2, 1), y_before, y_before_s, y);
+            NAV_LOG(2, fn_rubber, G2_FW_SINCE(2, 2, 10, 10, 3568u, G2_FW_SINCE(2, 2, 9, 22, 0xdd5u, 0xbf3u)), LOG_FLAGS(2, 1), y_before, y_before_s, y);
             audio_uart_page_43f142(g2_navigation_location_content_200747a0, 0);
         }
-        NAV_LOG(4, fn_rubber, G2_FW_SINCE(2, 2, 9, 22, 0xdddu, 0xbfbu), LOG_FLAGS(4, 2), rubber_top, rubber_top_s, 0, NAV_RUBBER_BAND_PX);
+        NAV_LOG(4, fn_rubber, G2_FW_SINCE(2, 2, 10, 10, 3576u, G2_FW_SINCE(2, 2, 9, 22, 0xdddu, 0xbfbu)), LOG_FLAGS(4, 2), rubber_top, rubber_top_s, 0, NAV_RUBBER_BAND_PX);
         start_bounce(g2_navigation_location_content_200747a0, navigation_anim_set_y_exec_cb_54c83c, 0,
                      NAV_RUBBER_BAND_PX, navigation_rubber_band_anim_complete_cb_54c5b0,
                      &g2_navigation_location_animating_20074fe8);
@@ -470,10 +470,10 @@ void trigger_navigation_rubber_band_effect_54c844(uint8_t is_top)
             return;
         y = audio_uart_lv_obj_y_43fce0(g2_navigation_location_content_200747a0);
         if (y != 0) {
-            NAV_LOG(2, fn_rubber, G2_FW_SINCE(2, 2, 9, 22, 0xdf7u, 0xc15u), LOG_FLAGS(2, 1), y_before, y_before_s, y);
+            NAV_LOG(2, fn_rubber, G2_FW_SINCE(2, 2, 10, 10, 3602u, G2_FW_SINCE(2, 2, 9, 22, 0xdf7u, 0xc15u)), LOG_FLAGS(2, 1), y_before, y_before_s, y);
             audio_uart_page_43f142(g2_navigation_location_content_200747a0, 0);
         }
-        NAV_LOG(4, fn_rubber, G2_FW_SINCE(2, 2, 9, 22, 0xdffu, 0xc1du), LOG_FLAGS(4, 2), rubber_bottom_few, rubber_bottom_few_s, 0,
+        NAV_LOG(4, fn_rubber, G2_FW_SINCE(2, 2, 10, 10, 3610u, G2_FW_SINCE(2, 2, 9, 22, 0xdffu, 0xc1du)), LOG_FLAGS(4, 2), rubber_bottom_few, rubber_bottom_few_s, 0,
                 -NAV_RUBBER_BAND_PX);
         start_bounce(g2_navigation_location_content_200747a0, navigation_anim_set_y_exec_cb_54c83c, 0,
                      -NAV_RUBBER_BAND_PX, navigation_rubber_band_anim_complete_cb_54c5b0,
@@ -486,7 +486,7 @@ void trigger_navigation_rubber_band_effect_54c844(uint8_t is_top)
         if (max < 0)
             max = 0;
         overshoot = current + NAV_RUBBER_BAND_PX;
-        NAV_LOG(4, fn_rubber, G2_FW_SINCE(2, 2, 9, 22, 0xe16u, 0xc34u), LOG_FLAGS(4, 3), rubber_bottom_many, rubber_bottom_many_s, current,
+        NAV_LOG(4, fn_rubber, G2_FW_SINCE(2, 2, 10, 10, 3633u, G2_FW_SINCE(2, 2, 9, 22, 0xe16u, 0xc34u)), LOG_FLAGS(4, 3), rubber_bottom_many, rubber_bottom_many_s, current,
                 overshoot, max);
         start_bounce(g2_navigation_location_container_2007479c, navigation_scroll_anim_exec_cb_54cebc,
                      current, overshoot, navigation_rubber_band_anim_complete_cb_54c5b0,
@@ -554,11 +554,11 @@ void navigation_scroll_anim_complete_cb_54ccd4(void *anim)
     (void)anim;
     scroll = audio_uart_lv_scroll_top_44e4aa(g2_navigation_location_container_2007479c);
     expected = navigation_calculate_scroll_position_for_item_54cc00(g2_navigation_location_selected_200747a4);
-    NAV_LOG(4, fn_scroll_done, G2_FW_SINCE(2, 2, 9, 22, 0xe61u, 0xc7fu), LOG_FLAGS(4, 3), scroll_done, scroll_done_s,
+    NAV_LOG(4, fn_scroll_done, G2_FW_SINCE(2, 2, 10, 10, 3708u, G2_FW_SINCE(2, 2, 9, 22, 0xe61u, 0xc7fu)), LOG_FLAGS(4, 3), scroll_done, scroll_done_s,
             g2_navigation_location_selected_200747a4, scroll, expected);
     navigation_update_location_item_styles_54d9a4();
     g2_navigation_location_animating_20074fe8 = 0u;
-    location_page_drain_fifo(fn_scroll_done, G2_FW_SINCE(2, 2, 9, 22, 0xe66u, 0xc84u), G2_FW_SINCE(2, 2, 9, 22, 0xe6bu, 0xc89u), G2_FW_SINCE(2, 2, 9, 22, 0xe78u, 0xc96u), G2_FW_SINCE(2, 2, 9, 22, 0xe7bu, 0xc99u));
+    location_page_drain_fifo(fn_scroll_done, G2_FW_SINCE(2, 2, 10, 10, 3713u, G2_FW_SINCE(2, 2, 9, 22, 0xe66u, 0xc84u)), G2_FW_SINCE(2, 2, 10, 10, 3718u, G2_FW_SINCE(2, 2, 9, 22, 0xe6bu, 0xc89u)), G2_FW_SINCE(2, 2, 10, 10, 3731u, G2_FW_SINCE(2, 2, 9, 22, 0xe78u, 0xc96u)), G2_FW_SINCE(2, 2, 10, 10, 3734u, G2_FW_SINCE(2, 2, 9, 22, 0xe7bu, 0xc99u)));
 }
 
 void navigation_scroll_anim_exec_cb_54cebc(void *obj, int32_t y)
@@ -616,16 +616,16 @@ void navigation_inject_event_54cfd0(uint8_t event)
     int32_t target;
 
     if (g2_navigation_page_root_20074718 == NULL || g2_navigation_location_container_2007479c == NULL) {
-        NAV_LOG(2, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xea1u, 0xcbfu), LOG_FLAGS(2, 0), not_init, not_init_s);
+        NAV_LOG(2, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3772u, G2_FW_SINCE(2, 2, 9, 22, 0xea1u, 0xcbfu)), LOG_FLAGS(2, 0), not_init, not_init_s);
         return;
     }
     if (g2_navigation_location_animating_20074fe8 != 0u) {
-        NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xea7u, 0xcc5u), LOG_FLAGS(4, 0), busy, busy_s);
+        NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3778u, G2_FW_SINCE(2, 2, 9, 22, 0xea7u, 0xcc5u)), LOG_FLAGS(4, 0), busy, busy_s);
         return;
     }
     count = (int32_t)g2_navigation_location_list_20376c38.count;
     if (count < 1) {
-        NAV_LOG(2, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xeadu, 0xccbu), LOG_FLAGS(2, 0), no_locations, no_locations_s);
+        NAV_LOG(2, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3784u, G2_FW_SINCE(2, 2, 9, 22, 0xeadu, 0xccbu)), LOG_FLAGS(2, 0), no_locations, no_locations_s);
         return;
     }
 
@@ -633,24 +633,24 @@ void navigation_inject_event_54cfd0(uint8_t event)
         /* Everything fits: only the focus moves. */
         if (event == NAV_EVENT_UP) {
             if (g2_navigation_location_selected_200747a4 < 1) {
-                NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xebcu, 0xcdau), LOG_FLAGS(4, 0), up_first, up_first_s);
+                NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3799u, G2_FW_SINCE(2, 2, 9, 22, 0xebcu, 0xcdau)), LOG_FLAGS(4, 0), up_first, up_first_s);
                 trigger_navigation_rubber_band_effect_54c844(1u);
             } else {
-                location_move_focus(-1, G2_FW_SINCE(2, 2, 9, 22, 0xeb8u, 0xcd6u), up_few, up_few_s);
+                location_move_focus(-1, G2_FW_SINCE(2, 2, 10, 10, 3795u, G2_FW_SINCE(2, 2, 9, 22, 0xeb8u, 0xcd6u)), up_few, up_few_s);
             }
         } else if (event == NAV_EVENT_SELECT) {
             location_select(G2_FW_SINCE(2, 2, 9, 22, 0xed1u, G2_FW_SINCE(2, 2, 9, 22, 0xed1u, 0xcefu)));
-            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xed5u, 0xcf3u), LOG_FLAGS(4, 2), selected_var, selected_var_s, g2_nav_buf_200f4784,
+            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3824u, G2_FW_SINCE(2, 2, 9, 22, 0xed5u, 0xcf3u)), LOG_FLAGS(4, 2), selected_var, selected_var_s, g2_nav_buf_200f4784,
                     g2_nav_var_20074754);
         } else if (event == NAV_EVENT_DOWN) {
             if (g2_navigation_location_selected_200747a4 < count - 1) {
-                location_move_focus(1, G2_FW_SINCE(2, 2, 9, 22, 0xec5u, 0xce3u), down_few, down_few_s);
+                location_move_focus(1, G2_FW_SINCE(2, 2, 10, 10, 3808u, G2_FW_SINCE(2, 2, 9, 22, 0xec5u, 0xce3u)), down_few, down_few_s);
             } else {
-                NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xec9u, 0xce7u), LOG_FLAGS(4, 0), down_last, down_last_s);
+                NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3812u, G2_FW_SINCE(2, 2, 9, 22, 0xec9u, 0xce7u)), LOG_FLAGS(4, 0), down_last, down_last_s);
                 trigger_navigation_rubber_band_effect_54c844(0u);
             }
         } else if (event == NAV_EVENT_CANCEL) {
-            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xed9u, 0xcf7u), LOG_FLAGS(4, 0), cancel, cancel_s);
+            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3828u, G2_FW_SINCE(2, 2, 9, 22, 0xed9u, 0xcf7u)), LOG_FLAGS(4, 0), cancel, cancel_s);
         }
         return;
     }
@@ -658,24 +658,24 @@ void navigation_inject_event_54cfd0(uint8_t event)
     focus_pos = g2_navigation_location_selected_200747a4 - g2_navigation_location_scroll_offset_200747a8;
     if (event == NAV_EVENT_UP) {
         if (g2_navigation_location_selected_200747a4 < 1) {
-            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xf0eu, 0xd2cu), LOG_FLAGS(4, 0), up_first, up_first_s);
+            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3881u, G2_FW_SINCE(2, 2, 9, 22, 0xf0eu, 0xd2cu)), LOG_FLAGS(4, 0), up_first, up_first_s);
             trigger_navigation_rubber_band_effect_54c844(1u);
             return;
         }
-        NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xee7u, 0xd05u), LOG_FLAGS(4, 3), up_many, up_many_s, g2_navigation_location_selected_200747a4,
+        NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3842u, G2_FW_SINCE(2, 2, 9, 22, 0xee7u, 0xd05u)), LOG_FLAGS(4, 3), up_many, up_many_s, g2_navigation_location_selected_200747a4,
                 focus_pos, g2_navigation_location_scroll_offset_200747a8);
         if (focus_pos >= 3) {
-            location_move_focus(-1, G2_FW_SINCE(2, 2, 9, 22, 0xeedu, 0xd0bu), move_focus, move_focus_s);
+            location_move_focus(-1, G2_FW_SINCE(2, 2, 10, 10, 3848u, G2_FW_SINCE(2, 2, 9, 22, 0xeedu, 0xd0bu)), move_focus, move_focus_s);
         } else if (focus_pos != 1) {
-            location_move_focus(-1, G2_FW_SINCE(2, 2, 9, 22, 0xf08u, 0xd26u), move_focus, move_focus_s);
+            location_move_focus(-1, G2_FW_SINCE(2, 2, 10, 10, 3875u, G2_FW_SINCE(2, 2, 9, 22, 0xf08u, 0xd26u)), move_focus, move_focus_s);
         } else if (g2_navigation_location_scroll_offset_200747a8 < 1) {
-            location_move_focus(-1, G2_FW_SINCE(2, 2, 9, 22, 0xf00u, 0xd1eu), at_top, at_top_s);
+            location_move_focus(-1, G2_FW_SINCE(2, 2, 10, 10, 3867u, G2_FW_SINCE(2, 2, 9, 22, 0xf00u, 0xd1eu)), at_top, at_top_s);
         } else {
             navigation_clear_location_focus_border_54d948();
             g2_navigation_location_scroll_offset_200747a8--;
             g2_navigation_location_selected_200747a4--;
             target = navigation_calculate_scroll_position_for_item_54cc00(g2_navigation_location_selected_200747a4);
-            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xefau, 0xd18u), LOG_FLAGS(4, 3), scroll_content, scroll_content_s,
+            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3861u, G2_FW_SINCE(2, 2, 9, 22, 0xefau, 0xd18u)), LOG_FLAGS(4, 3), scroll_content, scroll_content_s,
                     g2_navigation_location_selected_200747a4, g2_navigation_location_scroll_offset_200747a8, target);
             navigation_scroll_anim_start_54cece(g2_navigation_location_container_2007479c, target, NAV_ANIM_MS);
         }
@@ -683,14 +683,14 @@ void navigation_inject_event_54cfd0(uint8_t event)
         location_select(G2_FW_SINCE(2, 2, 9, 22, 0xf49u, G2_FW_SINCE(2, 2, 9, 22, 0xf49u, 0xd67u)));
     } else if (event == NAV_EVENT_DOWN) {
         if (g2_navigation_location_selected_200747a4 >= count - 1) {
-            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xf41u, 0xd5fu), LOG_FLAGS(4, 0), down_last, down_last_s);
+            NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3932u, G2_FW_SINCE(2, 2, 9, 22, 0xf41u, 0xd5fu)), LOG_FLAGS(4, 0), down_last, down_last_s);
             trigger_navigation_rubber_band_effect_54c844(0u);
             return;
         }
-        NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xf17u, 0xd35u), LOG_FLAGS(4, 3), down_many, down_many_s,
+        NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3890u, G2_FW_SINCE(2, 2, 9, 22, 0xf17u, 0xd35u)), LOG_FLAGS(4, 3), down_many, down_many_s,
                 g2_navigation_location_selected_200747a4, focus_pos, g2_navigation_location_scroll_offset_200747a8);
         if (focus_pos < 3) {
-            location_move_focus(1, G2_FW_SINCE(2, 2, 9, 22, 0xf1du, 0xd3bu), move_focus, move_focus_s);
+            location_move_focus(1, G2_FW_SINCE(2, 2, 10, 10, 3896u, G2_FW_SINCE(2, 2, 9, 22, 0xf1du, 0xd3bu)), move_focus, move_focus_s);
         } else if (focus_pos == 3) {
             int32_t max_offset = count - NAV_VISIBLE_ITEMS;
             if (max_offset < 0)
@@ -701,18 +701,18 @@ void navigation_inject_event_54cfd0(uint8_t event)
                 g2_navigation_location_selected_200747a4++;
                 g2_navigation_location_animating_20074fe8 = 1u;
                 target = navigation_calculate_scroll_position_for_item_54cc00(g2_navigation_location_selected_200747a4);
-                NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xf2du, 0xd4bu), LOG_FLAGS(4, 3), scroll_content, scroll_content_s,
+                NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3912u, G2_FW_SINCE(2, 2, 9, 22, 0xf2du, 0xd4bu)), LOG_FLAGS(4, 3), scroll_content, scroll_content_s,
                         g2_navigation_location_selected_200747a4, g2_navigation_location_scroll_offset_200747a8,
                         target);
                 navigation_scroll_anim_start_54cece(g2_navigation_location_container_2007479c, target, NAV_ANIM_MS);
             } else {
-                location_move_focus(1, G2_FW_SINCE(2, 2, 9, 22, 0xf33u, 0xd51u), at_bottom, at_bottom_s);
+                location_move_focus(1, G2_FW_SINCE(2, 2, 10, 10, 3918u, G2_FW_SINCE(2, 2, 9, 22, 0xf33u, 0xd51u)), at_bottom, at_bottom_s);
             }
         } else {
-            location_move_focus(1, G2_FW_SINCE(2, 2, 9, 22, 0xf3bu, 0xd59u), move_focus, move_focus_s);
+            location_move_focus(1, G2_FW_SINCE(2, 2, 10, 10, 3926u, G2_FW_SINCE(2, 2, 9, 22, 0xf3bu, 0xd59u)), move_focus, move_focus_s);
         }
     } else if (event == NAV_EVENT_CANCEL) {
-        NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 9, 22, 0xf52u, 0xd70u), LOG_FLAGS(4, 0), cancel, cancel_s);
+        NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 2, 10, 10, 3949u, G2_FW_SINCE(2, 2, 9, 22, 0xf52u, 0xd70u)), LOG_FLAGS(4, 0), cancel, cancel_s);
     }
 }
 
@@ -854,7 +854,7 @@ static void mode_page_drain_fifo(const char *fn, uint32_t line_rx, uint32_t line
 
 void navigation_mode_select_page_anim_handler_54dc24(void)
 {
-    mode_page_drain_fifo(fn_mode_fifo, G2_FW_SINCE(2, 2, 9, 22, 0x1026u, 0xe45u), G2_FW_SINCE(2, 2, 9, 22, 0x102bu, 0xe4au), G2_FW_SINCE(2, 2, 9, 22, 0x102eu, 0xe4du), G2_FW_SINCE(2, 2, 9, 22, 0x1031u, 0xe50u));
+    mode_page_drain_fifo(fn_mode_fifo, G2_FW_SINCE(2, 2, 10, 10, 4161u, G2_FW_SINCE(2, 2, 9, 22, 0x1026u, 0xe45u)), G2_FW_SINCE(2, 2, 10, 10, 4166u, G2_FW_SINCE(2, 2, 9, 22, 0x102bu, 0xe4au)), G2_FW_SINCE(2, 2, 10, 10, 4169u, G2_FW_SINCE(2, 2, 9, 22, 0x102eu, 0xe4du)), G2_FW_SINCE(2, 2, 10, 10, 4172u, G2_FW_SINCE(2, 2, 9, 22, 0x1031u, 0xe50u)));
 }
 
 void mode_rubber_band_anim_complete_cb_54dd9c(void *anim)
@@ -862,16 +862,16 @@ void mode_rubber_band_anim_complete_cb_54dd9c(void *anim)
     int32_t y;
 
     (void)anim;
-    NAV_LOG(4, fn_mode_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0x1039u, 0xe58u), LOG_FLAGS(4, 0), mode_rubber_done, mode_rubber_done_s);
+    NAV_LOG(4, fn_mode_rubber_done, G2_FW_SINCE(2, 2, 10, 10, 4180u, G2_FW_SINCE(2, 2, 9, 22, 0x1039u, 0xe58u)), LOG_FLAGS(4, 0), mode_rubber_done, mode_rubber_done_s);
     if (g2_navigation_mode_content_200747b0 != NULL) {
         y = audio_uart_lv_obj_y_43fce0(g2_navigation_mode_content_200747b0);
         if (y != 0) {
-            NAV_LOG(4, fn_mode_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0x103fu, 0xe5eu), LOG_FLAGS(4, 1), mode_y_after, mode_y_after_s, y);
+            NAV_LOG(4, fn_mode_rubber_done, G2_FW_SINCE(2, 2, 10, 10, 4186u, G2_FW_SINCE(2, 2, 9, 22, 0x103fu, 0xe5eu)), LOG_FLAGS(4, 1), mode_y_after, mode_y_after_s, y);
             audio_uart_page_43f142(g2_navigation_mode_content_200747b0, 0);
         }
     }
     g2_navigation_mode_animating_20074fe9 = 0u;
-    mode_page_drain_fifo(fn_mode_rubber_done, G2_FW_SINCE(2, 2, 9, 22, 0x1048u, 0xe67u), G2_FW_SINCE(2, 2, 9, 22, 0x104du, 0xe6cu), G2_FW_SINCE(2, 2, 9, 22, 0x1050u, 0xe6fu), G2_FW_SINCE(2, 2, 9, 22, 0x1053u, 0xe72u));
+    mode_page_drain_fifo(fn_mode_rubber_done, G2_FW_SINCE(2, 2, 10, 10, 4195u, G2_FW_SINCE(2, 2, 9, 22, 0x1048u, 0xe67u)), G2_FW_SINCE(2, 2, 10, 10, 4200u, G2_FW_SINCE(2, 2, 9, 22, 0x104du, 0xe6cu)), G2_FW_SINCE(2, 2, 10, 10, 4203u, G2_FW_SINCE(2, 2, 9, 22, 0x1050u, 0xe6fu)), G2_FW_SINCE(2, 2, 10, 10, 4206u, G2_FW_SINCE(2, 2, 9, 22, 0x1053u, 0xe72u)));
 }
 
 void trigger_mode_rubber_band_effect_54dfb4(uint8_t is_top)
@@ -883,7 +883,7 @@ void trigger_mode_rubber_band_effect_54dfb4(uint8_t is_top)
     if (is_top == 0u) {
         int32_t current = audio_uart_lv_scroll_top_44e4aa(g2_navigation_mode_container_200747ac);
         int32_t overshoot = current + NAV_RUBBER_BAND_PX;
-        NAV_LOG(4, fn_mode_rubber, G2_FW_SINCE(2, 2, 9, 22, 0x1082u, 0xea1u), LOG_FLAGS(4, 2), mode_rubber_bottom, mode_rubber_bottom_s, current,
+        NAV_LOG(4, fn_mode_rubber, G2_FW_SINCE(2, 2, 10, 10, 4253u, G2_FW_SINCE(2, 2, 9, 22, 0x1082u, 0xea1u)), LOG_FLAGS(4, 2), mode_rubber_bottom, mode_rubber_bottom_s, current,
                 overshoot);
         start_bounce(g2_navigation_mode_container_200747ac, mode_scroll_anim_exec_cb_54daea, current, overshoot,
                      mode_rubber_band_anim_complete_cb_54dd9c, &g2_navigation_mode_animating_20074fe9);
@@ -893,10 +893,10 @@ void trigger_mode_rubber_band_effect_54dfb4(uint8_t is_top)
         return;
     y = audio_uart_lv_obj_y_43fce0(g2_navigation_mode_content_200747b0);
     if (y != 0) {
-        NAV_LOG(4, fn_mode_rubber, G2_FW_SINCE(2, 2, 9, 22, 0x1064u, 0xe83u), LOG_FLAGS(4, 1), mode_y_before, mode_y_before_s, y);
+        NAV_LOG(4, fn_mode_rubber, G2_FW_SINCE(2, 2, 10, 10, 4223u, G2_FW_SINCE(2, 2, 9, 22, 0x1064u, 0xe83u)), LOG_FLAGS(4, 1), mode_y_before, mode_y_before_s, y);
         audio_uart_page_43f142(g2_navigation_mode_content_200747b0, 0);
     }
-    NAV_LOG(4, fn_mode_rubber, G2_FW_SINCE(2, 2, 9, 22, 0x106cu, 0xe8bu), LOG_FLAGS(4, 2), mode_rubber_top, mode_rubber_top_s, 0, NAV_RUBBER_BAND_PX);
+    NAV_LOG(4, fn_mode_rubber, G2_FW_SINCE(2, 2, 10, 10, 4231u, G2_FW_SINCE(2, 2, 9, 22, 0x106cu, 0xe8bu)), LOG_FLAGS(4, 2), mode_rubber_top, mode_rubber_top_s, 0, NAV_RUBBER_BAND_PX);
     start_bounce(g2_navigation_mode_content_200747b0, navigation_anim_set_y_exec_cb_54c83c, 0, NAV_RUBBER_BAND_PX,
                  mode_rubber_band_anim_complete_cb_54dd9c, &g2_navigation_mode_animating_20074fe9);
 }
@@ -904,24 +904,24 @@ void trigger_mode_rubber_band_effect_54dfb4(uint8_t is_top)
 void mode_inject_event_54e1a8(uint8_t event)
 {
     if (g2_navigation_mode_animating_20074fe9 != 0u) {
-        NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 9, 22, 0x1097u, 0xeb6u), LOG_FLAGS(4, 0), mode_busy, mode_busy_s);
+        NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 10, 10, 4274u, G2_FW_SINCE(2, 2, 9, 22, 0x1097u, 0xeb6u)), LOG_FLAGS(4, 0), mode_busy, mode_busy_s);
         return;
     }
     if (event == NAV_EVENT_UP) {
         if (g2_navigation_mode_selected_200747b4 < 1) {
-            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 9, 22, 0x10adu, 0xeccu), LOG_FLAGS(4, 0), mode_up_first, mode_up_first_s);
+            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 10, 10, 4296u, G2_FW_SINCE(2, 2, 9, 22, 0x10adu, 0xeccu)), LOG_FLAGS(4, 0), mode_up_first, mode_up_first_s);
             trigger_mode_rubber_band_effect_54dfb4(1u);
         } else {
             navigation_clear_mode_focus_border_54daf4();
             g2_navigation_mode_selected_200747b4--;
-            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 9, 22, 0x10a9u, 0xec8u), LOG_FLAGS(4, 2), mode_up_idx, mode_up_idx_s,
+            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 10, 10, 4292u, G2_FW_SINCE(2, 2, 9, 22, 0x10a9u, 0xec8u)), LOG_FLAGS(4, 2), mode_up_idx, mode_up_idx_s,
                     g2_navigation_mode_selected_200747b4,
                     g2_navigation_mode_names_20002d00[g2_navigation_mode_selected_200747b4]);
             navigation_update_mode_item_styles_54db30();
             navigation_mode_select_page_anim_handler_54dc24();
         }
     } else if (event == NAV_EVENT_SELECT) {
-        NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 9, 22, 0x10a1u, 0xec0u), LOG_FLAGS(4, 2), mode_selected, mode_selected_s,
+        NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 10, 10, 4284u, G2_FW_SINCE(2, 2, 9, 22, 0x10a1u, 0xec0u)), LOG_FLAGS(4, 2), mode_selected, mode_selected_s,
                 g2_navigation_mode_names_20002d00[g2_navigation_mode_selected_200747b4],
                 g2_navigation_mode_selected_200747b4);
         g2_nav_flag_20074fe7 = (uint8_t)(g2_navigation_mode_selected_200747b4 + 1);
@@ -929,16 +929,16 @@ void mode_inject_event_54e1a8(uint8_t event)
         if (g2_navigation_mode_selected_200747b4 < NAV_MODE_COUNT - 1) {
             navigation_clear_mode_focus_border_54daf4();
             g2_navigation_mode_selected_200747b4++;
-            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 9, 22, 0x10b6u, 0xed5u), LOG_FLAGS(4, 2), mode_down_idx, mode_down_idx_s,
+            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 10, 10, 4305u, G2_FW_SINCE(2, 2, 9, 22, 0x10b6u, 0xed5u)), LOG_FLAGS(4, 2), mode_down_idx, mode_down_idx_s,
                     g2_navigation_mode_selected_200747b4,
                     g2_navigation_mode_names_20002d00[g2_navigation_mode_selected_200747b4]);
             navigation_update_mode_item_styles_54db30();
             navigation_mode_select_page_anim_handler_54dc24();
         } else {
-            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 9, 22, 0x10bau, 0xed9u), LOG_FLAGS(4, 0), mode_down_last, mode_down_last_s);
+            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 2, 10, 10, 4309u, G2_FW_SINCE(2, 2, 9, 22, 0x10bau, 0xed9u)), LOG_FLAGS(4, 0), mode_down_last, mode_down_last_s);
             trigger_mode_rubber_band_effect_54dfb4(0u);
         }
     } else {
-        NAV_LOG(2, fn_mode_inject, G2_FW_SINCE(2, 2, 9, 22, 0x10bfu, 0xedeu), LOG_FLAGS(2, 0), mode_unknown, mode_unknown_s);
+        NAV_LOG(2, fn_mode_inject, G2_FW_SINCE(2, 2, 10, 10, 4314u, G2_FW_SINCE(2, 2, 9, 22, 0x10bfu, 0xedeu)), LOG_FLAGS(2, 0), mode_unknown, mode_unknown_s);
     }
 }

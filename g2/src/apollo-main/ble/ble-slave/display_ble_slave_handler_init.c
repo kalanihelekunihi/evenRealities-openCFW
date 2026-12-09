@@ -29,7 +29,7 @@ void audio_ble_app_slave_handler_init(uint8_t handler,uint8_t *state,uint8_t *mo
     if(audio_log_flags()&2u)
       audio_log_extended(4u,"ble.Slave",
         G2_STOCK_ROOT "\\platform\\ble\\app_ble_peripheral.c",
-        "APP_SlaveHanderInit",G2_FW_SINCE(2, 2, 9, 22, 1126u, G2_FW_SINCE(2, 2, 7, 14, 0x29au, 0x264u)),"APP_SlaveHanderInit");
+        "APP_SlaveHanderInit",G2_FW_SINCE(2, 2, 10, 10, 1451u, G2_FW_SINCE(2, 2, 9, 22, 1126u, G2_FW_SINCE(2, 2, 7, 14, 0x29au, 0x264u))),"APP_SlaveHanderInit");
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
       (void)compressed_log_output(0x10000000u,"[ble.Slave]APP_SlaveHanderInit","[ble.Slave]APP_SlaveHanderInit");
     audio_ble_slave_registration_slot=audio_ble_slave_registration_table;

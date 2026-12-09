@@ -38,7 +38,7 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     if(audio_ble_master_link_ready!=0u)return;
     if(audio_ble_ring_link_state!=2u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 3349u, G2_FW_SINCE(2, 2, 7, 14, 0x5c3u, 0x521u)),state_skipped,
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 10, 10, 3907u, G2_FW_SINCE(2, 2, 9, 22, 3349u, G2_FW_SINCE(2, 2, 7, 14, 0x5c3u, 0x521u))),state_skipped,
                                audio_ble_ring_link_state_name(audio_ble_ring_link_state));
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,state_skipped_short,state_skipped_short,
@@ -47,7 +47,7 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     }
     if(audio_ble_master_context==0 || audio_ble_master_context[0x55u]==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 3353u, G2_FW_SINCE(2, 2, 7, 14, 0x5c7u, 0x525u)),no_connection);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 2, 10, 10, 3911u, G2_FW_SINCE(2, 2, 9, 22, 3353u, G2_FW_SINCE(2, 2, 7, 14, 0x5c7u, 0x525u))),no_connection);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08000000u,no_connection_short);
         return;
@@ -66,7 +66,7 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     ble_master_post_evt_c5_4ad4d0(); /* 0x4b2ea6 */
 #endif
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 9, 22, 3375u, G2_FW_SINCE(2, 2, 7, 14, 0x5d6u, 0x531u)),published);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 2, 10, 10, 3939u, G2_FW_SINCE(2, 2, 9, 22, 3375u, G2_FW_SINCE(2, 2, 7, 14, 0x5d6u, 0x531u))),published);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c000000u,published_short,published_short);
 }

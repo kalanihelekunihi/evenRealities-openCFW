@@ -28,7 +28,7 @@ void audio_conversate_ui_stop_5b03d8(void) {
     if (elapsed < 60001u)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 162u, 160u), message,
+        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 166u, G2_FW_SINCE(2, 2, 9, 22, 162u, 160u)), message,
                            elapsed, 60000u);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x04800000u, short_message, short_message,

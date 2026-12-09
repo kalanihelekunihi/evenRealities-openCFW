@@ -48,7 +48,7 @@ void audio_ble_adv_init(void *event)
         (void)APP_BleAdvSuppress(2u,0u); /* factory */
 #endif
         if (audio_log_flags()&2u)
-            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 265u, G2_FW_SINCE(2, 2, 7, 14, 0xc2u, 0xc1u)),test_message);
+            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 382u, G2_FW_SINCE(2, 2, 9, 22, 265u, G2_FW_SINCE(2, 2, 7, 14, 0xc2u, 0xc1u))),test_message);
         if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x0c000000u,test_compact,test_compact);
     } else {
@@ -58,7 +58,7 @@ void audio_ble_adv_init(void *event)
         set16(config+6u,0xa0u);
         set16(config+8u,0x640u);
         if (audio_log_flags()&2u)
-            audio_log_extended(3u,module,source,function,271u,normal_message,60);
+            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 388u, 271u),normal_message,60);
         if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x0c400000u,normal_compact,normal_compact,60);
 #else

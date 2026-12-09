@@ -70,7 +70,7 @@ static const char fn_read_rssi[] = "APP_MasterReadRssiEvent";               /* 2
 /* 2.2.9.22 0x4B1D2C: unchanged body, line 1271 -> 2822. */
 void APP_MasterUnpairDevEvent(const void *device)
 {
-    MASTER_LOG(4u, fn_unpair_dev, G2_FW_SINCE(2, 2, 9, 22, 2822u, G2_FW_SINCE(2, 2, 7, 14, 0x4f7u, 0x455u)), 0x10400000u, "state = 0x%x", device);
+    MASTER_LOG(4u, fn_unpair_dev, G2_FW_SINCE(2, 2, 10, 10, 3209u, G2_FW_SINCE(2, 2, 9, 22, 2822u, G2_FW_SINCE(2, 2, 7, 14, 0x4f7u, 0x455u))), 0x10400000u, "state = 0x%x", device);
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_UNPAIR_DEV_EVT;
@@ -86,7 +86,7 @@ void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
 {
     g2_even_master_msg_t *msg;
     if (conn_id != 0u && (msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg)) != NULL) {
-        MASTER_LOG(3u, fn_unpair_conn, G2_FW_SINCE(2, 2, 9, 22, 2843u, G2_FW_SINCE(2, 2, 7, 14, 0x50cu, 0x46au)), 0x0c400000u, "APP_MasterUnpairConnIdEvent: connId=%d", conn_id);
+        MASTER_LOG(3u, fn_unpair_conn, G2_FW_SINCE(2, 2, 10, 10, 3230u, G2_FW_SINCE(2, 2, 9, 22, 2843u, G2_FW_SINCE(2, 2, 7, 14, 0x50cu, 0x46au))), 0x0c400000u, "APP_MasterUnpairConnIdEvent: connId=%d", conn_id);
         msg->event = EVEN_MASTER_DISCONNECT_EVT;
         msg->param = conn_id;
         msg->value = DISC_FLAGS_UNPAIR_LOCAL;
@@ -97,7 +97,7 @@ void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
 /* 2.2.9.22 0x4B2018: unchanged body, line 1338 -> 2917. */
 void APP_MasterScanEvent(uint8_t state)
 {
-    MASTER_LOG(4u, fn_scan, G2_FW_SINCE(2, 2, 9, 22, 2917u, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x498u)), 0x10400000u, "state = 0x%x", state);
+    MASTER_LOG(4u, fn_scan, G2_FW_SINCE(2, 2, 10, 10, 3309u, G2_FW_SINCE(2, 2, 9, 22, 2917u, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x498u))), 0x10400000u, "state = 0x%x", state);
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_SCAN_EVT;
@@ -122,7 +122,7 @@ uint16_t APP_BleReconnRetryGet(void);
 #endif
 void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
 {
-    MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 9, 22, 3750u, G2_FW_SINCE(2, 2, 7, 14, 0x694u, 0x5e7u)), 0x0d000000u,
+    MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 10, 10, 4318u, G2_FW_SINCE(2, 2, 9, 22, 3750u, G2_FW_SINCE(2, 2, 7, 14, 0x694u, 0x5e7u))), 0x0d000000u,
                "APP_MasterCancelRingConnectRetry: disconnectIfConnected=%d, retryCnt=%d, MConnId=%d state=%s",
                disconnect_if_connected, CANCEL_RETRY_CNT, audio_ble_master_context->conn_id,
                _ringLinkStateName(audio_ble_ring_link_state));
@@ -133,7 +133,7 @@ void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
     APP_MasterResetSceneConnectPending();
     if (disconnect_if_connected != 0u && audio_ble_master_context != NULL &&
         audio_ble_master_context->conn_id != 0u) {
-        MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 9, 22, 3757u, G2_FW_SINCE(2, 2, 7, 14, 0x69bu, 0x5eeu)), 0x0c000000u, "APP_MasterCancelRingConnectRetry: disconnect local ring");
+        MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 2, 10, 10, 4325u, G2_FW_SINCE(2, 2, 9, 22, 3757u, G2_FW_SINCE(2, 2, 7, 14, 0x69bu, 0x5eeu))), 0x0c000000u, "APP_MasterCancelRingConnectRetry: disconnect local ring");
         (void)auth_mode_set(0u);
         fw_event_loop_push_delayed((void (*)(void))APP_MasterConnectEvent, DISC_FLAGS_LOCAL, 0u);
     }
@@ -146,7 +146,7 @@ enum { EVEN_MASTER_READ_RSSI_EVT = 0xb3 };
 /* 2.2.9.22 0x4B20A4: when WsfMsgAlloc fails, it re-arms itself in 10 s; line 1352 -> 2931. */
 void APP_MasterReadRssiEvent(void)
 {
-    MASTER_LOG(4u, fn_read_rssi, G2_FW_SINCE(2, 2, 9, 22, 2931u, 1352u), 0x10000000u, "APP_MasterReadRssiEvent triggered");
+    MASTER_LOG(4u, fn_read_rssi, G2_FW_SINCE(2, 2, 10, 10, 3323u, G2_FW_SINCE(2, 2, 9, 22, 2931u, 1352u)), 0x10000000u, "APP_MasterReadRssiEvent triggered");
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_READ_RSSI_EVT;
@@ -953,7 +953,7 @@ uint8_t ble_ring_touch_active_4ade08(void) {
  * arrived yet, then publish the link (0x4b2dae). */
 void APP_MasterPublishRingLinkReadyEvt(void) {
     if(ble_ring_touch_active_4ade08()!=0u) {
-        MASTER_LOG(1u, fn_publish_evt, 3399u, 0x04000000u,
+        MASTER_LOG(1u, fn_publish_evt, G2_FW_SINCE(2, 2, 10, 10, 3963u, 3399u), 0x04000000u,
                    "[Ring Connection] publish WITHOUT glasses-status ack: touch may be dead on this link");
         (void)compress_log_flush_kick_43d2ca();
     }
@@ -1010,7 +1010,7 @@ void APP_MasterOnPeerRingUnpairReq(const uint8_t *ring_id, uint8_t flag) {
     if(ring_id==NULL) return;
     msg=(uint8_t *)WsfMsgAlloc(18u);
     if(msg==NULL) {
-        MASTER_LOG(1u, fn_peer_unpair_req, 2808u, 0x04000000u, "[RingUnpair] peer req: WsfMsgAlloc failed, dropped");
+        MASTER_LOG(1u, fn_peer_unpair_req, G2_FW_SINCE(2, 2, 10, 10, 3195u, 2808u), 0x04000000u, "[RingUnpair] peer req: WsfMsgAlloc failed, dropped");
         return;
     }
     msg[2]=0xc7u;

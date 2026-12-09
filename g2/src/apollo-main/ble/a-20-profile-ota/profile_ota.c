@@ -60,7 +60,7 @@ uint8_t APP_EvenOtaWriteCback(uint8_t conn_id, uint16_t handle, uint8_t operatio
     uint8_t state = (uint8_t)ota_transport_receive_48d8d8(value, length);
     if (state != 0u) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_write, 0xbdu, rx_state, (uint32_t)state);
+            audio_log_extended(1u, module_tag, source_file, fn_write, G2_FW_SINCE(2, 2, 10, 10, 210u, 0xbdu), rx_state, (uint32_t)state);
         if (log_compressed_on())
             (void)compress_log_output(0x04400000u, rx_state_short, rx_state_short, (uint32_t)state);
     }
@@ -71,7 +71,7 @@ uint8_t APP_EvenOtaWriteCback(uint8_t conn_id, uint16_t handle, uint8_t operatio
 void APP_EvenOtaDisconnect(void)
 {
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_disconnect, 0xdbu, disconnect_msg);
+        audio_log_extended(4u, module_tag, source_file, fn_disconnect, G2_FW_SINCE(2, 2, 10, 10, 240u, 0xdbu), disconnect_msg);
     if (log_compressed_on())
         (void)compress_log_output(0x10000000u, disconnect_short, disconnect_short);
     g2_ota_profile_msg_t *msg = (g2_ota_profile_msg_t *)WsfMsgAlloc(sizeof *msg);
@@ -99,7 +99,7 @@ uint32_t APP_EvenOtaSendDataMsg(const uint8_t *data, uint16_t length)
         return 0u;
     }
     if (log_extended_on())
-        audio_log_extended(1u, module_tag, source_file, fn_send, 0x116u, alloc_fail);
+        audio_log_extended(1u, module_tag, source_file, fn_send, G2_FW_SINCE(2, 2, 10, 10, 299u, 0x116u), alloc_fail);
     if (log_compressed_on())
         (void)compress_log_output(0x04000000u, alloc_fail_short, alloc_fail_short);
     /* Give back the tx-ready token taken above. */

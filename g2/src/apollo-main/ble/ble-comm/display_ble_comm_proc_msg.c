@@ -394,7 +394,7 @@ ble_comm_mic_fail_t *ble_comm_mic_fail_slot(uint32_t db_hdl,uint8_t alloc) {
  if(free_slot==0) {
   free_slot=min_slot;
   if(audio_log_flags()&2u)
-   audio_log_extended(2u,module,path,mic_function,G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x9fu),"MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
+   audio_log_extended(2u,module,path,mic_function,G2_FW_SINCE(2, 2, 10, 10, 163u, G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x9fu)),"MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
     free_slot->db_hdl,free_slot->count);
   if((audio_log_flags()&1u)||(audio_log_flags()&4u))
    (void)compressed_log_output(0x08800000u,"[ble.comm]MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
@@ -554,7 +554,7 @@ void ble_att_agg_tick(void) {
  if(nact||dact||drec) {
   uint32_t n=(uint32_t)nact|((uint32_t)(dact<0x1000u?dact:0xfffu)<<8)|((uint32_t)(drec<0x1000u?drec:0xfffu)<<20);
   if(audio_log_flags()&2u)
-   audio_log_extended(2u,module,path,agg_function,707u,
+   audio_log_extended(2u,module,path,agg_function,G2_FW_SINCE(2, 2, 10, 10, 746u, 707u),
     "[ATT] agg n=%08x act=%08x evt=%08x hdl=%08x hdlHi=%08x fst=%08x sta=%08x cnt=%08x",n,
     att_agg_pack(a_act),att_agg_pack(a_evt),att_agg_pack(a_hdl),att_agg_pack(a_hi),att_agg_pack(a_fst),
     att_agg_pack(a_sta),att_agg_pack(a_cnt));
@@ -567,7 +567,7 @@ void ble_att_agg_tick(void) {
  }
  if(nrec) {
   if(audio_log_flags()&2u)
-   audio_log_extended(3u,module,path,agg_function,723u,
+   audio_log_extended(3u,module,path,agg_function,G2_FW_SINCE(2, 2, 10, 10, 762u, 723u),
     "[ATT] agg rec=%d act=%08x evt=%08x hdl=%08x hdlHi=%08x fst=%08x sta=%08x cnt=%08x",nrec,
     att_agg_pack(r_act),att_agg_pack(r_evt),att_agg_pack(r_hdl),att_agg_pack(r_hi),att_agg_pack(r_fst),
     att_agg_pack(r_sta),att_agg_pack(r_cnt));

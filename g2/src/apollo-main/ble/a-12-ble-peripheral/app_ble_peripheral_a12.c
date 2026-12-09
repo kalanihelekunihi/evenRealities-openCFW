@@ -82,7 +82,7 @@ static void put_u16(uint8_t *p, uint16_t value)
 /* 0x46ed08. 2.2.9.22 APP_BleNameGet 0x473D30: line 1110 only. */
 const char *APP_BleNameGet(void)
 {
-    SLAVE_LOG(4u, 0x10400000u, fn_name_get, G2_FW_SINCE(2, 2, 9, 22, 1110u, G2_FW_SINCE(2, 2, 7, 14, 0x28au, 0x254u)), adv_name, adv_name_s,
+    SLAVE_LOG(4u, 0x10400000u, fn_name_get, G2_FW_SINCE(2, 2, 10, 10, 1435u, G2_FW_SINCE(2, 2, 9, 22, 1110u, G2_FW_SINCE(2, 2, 7, 14, 0x28au, 0x254u))), adv_name, adv_name_s,
               audio_ble_adv_name_buffer);
     return (const char *)audio_ble_adv_name_buffer;
 }
@@ -97,7 +97,7 @@ void APP_BleSlaveAdvStopEvent(void)
     msg[2] = EVEN_SLAVE_ADV_STOP_EVT;
     put_u16(msg, 0xffu);
     WsfMsgSend(audio_ble_profile_connection_context[0x56u], msg);
-    SLAVE_LOG(3u, 0x0c000000u, fn_adv_stop, G2_FW_SINCE(2, 2, 9, 22, 0x49eu, G2_FW_SINCE(2, 2, 7, 14, 0x2cdu, 0x297u)), adv_stop, adv_stop_s);
+    SLAVE_LOG(3u, 0x0c000000u, fn_adv_stop, G2_FW_SINCE(2, 2, 10, 10, 1541u, G2_FW_SINCE(2, 2, 9, 22, 0x49eu, G2_FW_SINCE(2, 2, 7, 14, 0x2cdu, 0x297u))), adv_stop, adv_stop_s);
 }
 
 /* 0x46efe4: stores the shared 0x20074f8b byte, which _bleSlaveProcMsg reads
@@ -114,7 +114,7 @@ void APP_BleSlaveDisconnect(void)
 
     if (msg == NULL)
         return;
-    SLAVE_LOG(4u, 0x10000000u, fn_disconnect, G2_FW_SINCE(2, 2, 9, 22, 0x615u, G2_FW_SINCE(2, 2, 7, 14, 0x33au, 0x304u)), disconnect, disconnect_s);
+    SLAVE_LOG(4u, 0x10000000u, fn_disconnect, G2_FW_SINCE(2, 2, 10, 10, 1955u, G2_FW_SINCE(2, 2, 9, 22, 0x615u, G2_FW_SINCE(2, 2, 7, 14, 0x33au, 0x304u))), disconnect, disconnect_s);
     msg[2] = EVEN_SLAVE_DISCONNECT_EVT;
     put_u16(msg, audio_ble_profile_connection_context[0x54u]);
     put_u16(msg + 8, 0u);
@@ -125,7 +125,7 @@ void APP_BleSlaveDisconnect(void)
 void APP_BleSlaveAsCmdRole(uint8_t cmd_pipe)
 {
     audio_ble_slave_mode_context[0x1fu] = cmd_pipe;
-    SLAVE_LOG(4u, 0x10800000u, fn_cmd_role, G2_FW_SINCE(2, 2, 9, 22, 0x620u, G2_FW_SINCE(2, 2, 7, 14, 0x345u, 0x30fu)), cmd_pipe_fmt, cmd_pipe_s,
+    SLAVE_LOG(4u, 0x10800000u, fn_cmd_role, G2_FW_SINCE(2, 2, 10, 10, 1966u, G2_FW_SINCE(2, 2, 9, 22, 0x620u, G2_FW_SINCE(2, 2, 7, 14, 0x345u, 0x30fu))), cmd_pipe_fmt, cmd_pipe_s,
               audio_ble_slave_mode_context[0x1fu], audio_uart_device_role_get());
 }
 
@@ -141,7 +141,7 @@ uint16_t slave_cmd_pipe_get_0046f2c6(void)
 void slave_adv_stop_flag_or_0046f2dc(uint8_t flag)
 {
     audio_ble_slave_link_flags_20074f8c |= flag;
-    SLAVE_LOG(4u, 0x10400000u, fn_keep, G2_FW_SINCE(2, 2, 9, 22, 0x638u, G2_FW_SINCE(2, 2, 7, 14, 0x35du, 0x327u)), keep, keep_s,
+    SLAVE_LOG(4u, 0x10400000u, fn_keep, G2_FW_SINCE(2, 2, 10, 10, 1990u, G2_FW_SINCE(2, 2, 9, 22, 0x638u, G2_FW_SINCE(2, 2, 7, 14, 0x35du, 0x327u))), keep, keep_s,
               audio_ble_slave_link_flags_20074f8c);
 }
 

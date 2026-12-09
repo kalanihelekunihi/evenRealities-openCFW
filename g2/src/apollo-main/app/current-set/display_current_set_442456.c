@@ -31,7 +31,7 @@ int32_t audio_uart_display_current_set(uint32_t type, uint32_t app_id)
     if (type != 2u) return -1;
     if (audio_uart_display_audio_terminal_mode_45bbf4() == 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, source, function, 0x80u,
+            audio_log_extended(3u, module, source, function, G2_FW_SINCE(2, 2, 10, 10, 130u, 0x80u),
                                terminal_message, app_id);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x0c400000u, terminal_short,

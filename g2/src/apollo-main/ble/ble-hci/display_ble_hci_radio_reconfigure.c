@@ -56,7 +56,7 @@ uint32_t audio_ble_hci_radio_reconfigure_4b480a(void *context,uint32_t r1,
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     {
         uint32_t target=U32(((uint32_t)(uintptr_t)g2ref_audio_ble_hci_radio_revision_cell));
-        DFU_LOG(3u,431u,0x0c800000u,"[DFU] start target_ver=%x retry_max=%u",
+        DFU_LOG(3u,G2_FW_SINCE(2, 2, 10, 10, 434u, 431u),0x0c800000u,"[DFU] start target_ver=%x retry_max=%u",
                 "[hci.drv][DFU] start target_ver=%x retry_max=%u",target,2u);
         do {
             attempts++;
@@ -73,13 +73,13 @@ uint32_t audio_ble_hci_radio_reconfigure_4b480a(void *context,uint32_t r1,
                 audio_ble_radio_ready_44b0ae();
             } else {
                 audio_ble_hci_boot_log_4733ee(audio_ble_hci_radio_reconfigure_fail_log_7602d0,result);
-                DFU_LOG(2u,486u,0x08800000u,"[DFU] attempt %u failed status=%d",
+                DFU_LOG(2u,G2_FW_SINCE(2, 2, 10, 10, 489u, 486u),0x08800000u,"[DFU] attempt %u failed status=%d",
                         "[hci.drv][DFU] attempt %u failed status=%d",attempts,result);
                 audio_ble_radio_dispatch_set_52edd8(1u);
             }
         } while(attempts<2u && result!=0);
         if(result!=0)
-            DFU_LOG(1u,497u,0x04c00000u,"[DFU] final fail attempts=%u status=%d ver=%x",
+            DFU_LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 500u, 497u),0x04c00000u,"[DFU] final fail attempts=%u status=%d ver=%x",
                     "[hci.drv][DFU] final fail attempts=%u status=%d ver=%x",attempts,result,target);
         ble_diag_em9305_update((uint32_t)result,attempts,target,1u);
         return r3;

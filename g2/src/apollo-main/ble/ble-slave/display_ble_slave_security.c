@@ -46,14 +46,14 @@ void audio_ble_slave_security_request(uint8_t id)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     if (audio_ble_enc_flag_2007731d!=0u) {
         if (audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,394u,skip_message,id);
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 511u, 394u),skip_message,id);
         if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10400000u,skip_short,skip_short,id);
         return;
     }
 #endif
     if (audio_log_flags()&2u) {
-        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 397u, G2_FW_SINCE(2, 2, 7, 14, 0x139u, 0x138u)),message,id);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 514u, G2_FW_SINCE(2, 2, 9, 22, 397u, G2_FW_SINCE(2, 2, 7, 14, 0x139u, 0x138u))),message,id);
     }
     if ((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,message_short,message_short,id);

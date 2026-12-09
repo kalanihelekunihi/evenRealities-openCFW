@@ -39,7 +39,7 @@ void audio_ble_master_child_47a5c0(uint32_t handle)
     if (record[0x30] != 0u || app_db_delete_record(record) != 0u)
         return;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, check_module, check_source, check_function, G2_FW_SINCE(2, 2, 9, 22, 0x5a1u, 0x444u), check_parked);
+        audio_log_extended(2u, check_module, check_source, check_function, G2_FW_SINCE(2, 2, 10, 10, 1460u, G2_FW_SINCE(2, 2, 9, 22, 0x5a1u, 0x444u)), check_parked);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08000000u, check_parked_short, check_parked_short);
 }

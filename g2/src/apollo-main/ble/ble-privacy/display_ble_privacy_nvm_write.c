@@ -36,12 +36,12 @@ uint8_t audio_ble_privacy_nvm_write_record(const uint8_t *record,uint8_t index) 
         (void)audio_ble_thread_yield();
     uint32_t second=audio_ble_nvm_write_words(0x12344321u,record+0x80u,slot+0x80u,0x20u);
     if(first!=0u || second!=0u) {
-        if(ext()) audio_log_extended(1u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 865u, 521u),fail,first,second);
+        if(ext()) audio_log_extended(1u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 867u, G2_FW_SINCE(2, 2, 9, 22, 865u, 521u)),fail,first,second);
         if(compact()) (void)compressed_log_output(0x04800000u,fail_short,fail_short,first,second);
         ble_diag_bond_nvm_fail(first,second,index);
         return 0u;
     }
-    if(ext()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 874u, 530u),success,0x40u,0x20u,index);
+    if(ext()) audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 876u, G2_FW_SINCE(2, 2, 9, 22, 874u, 530u)),success,0x40u,0x20u,index);
     if(compact()) (void)compressed_log_output(0x10c00000u,success_short,success_short,0x40u,0x20u,index);
     ble_diag_bond_nvm_write();
     return 1u;
@@ -66,27 +66,27 @@ uint8_t app_db_verify_record_at_slot(const uint8_t *record,uint8_t slot) {
         return 0u;
     }
     if((record[0x2e]&1u)!=0u && (g2_lfs_memcmp(flash+0x34,record+0x34,26u)!=0||flash[0x4e]!=record[0x4e])) {
-        VLOG(G2_FW_SINCE(2, 2, 9, 22, 922u, 578u),0x05400000u,"_verifyRecordAtSlot[%d]: LOCAL_LTK mismatch (secLevel %d/%d, ediv 0x%04X/0x%04X)",
+        VLOG(G2_FW_SINCE(2, 2, 10, 10, 924u, G2_FW_SINCE(2, 2, 9, 22, 922u, 578u)),0x05400000u,"_verifyRecordAtSlot[%d]: LOCAL_LTK mismatch (secLevel %d/%d, ediv 0x%04X/0x%04X)",
             slot,record[0x4e],flash[0x4e],u16at(record+0x4c),u16at(flash+0x4c));
         audio_dump_hex("RAM LTK",16u,record+0x34,16u);
         audio_dump_hex("Flash LTK",16u,flash+0x34,16u);
         return 0u;
     }
     if((record[0x2e]&2u)!=0u && (g2_lfs_memcmp(flash+0x50,record+0x50,26u)!=0||flash[0x6a]!=record[0x6a])) {
-        VLOG(G2_FW_SINCE(2, 2, 9, 22, 933u, 589u),0x05400000u,"_verifyRecordAtSlot[%d]: PEER_LTK mismatch (secLevel %d/%d, ediv 0x%04X/0x%04X)",
+        VLOG(G2_FW_SINCE(2, 2, 10, 10, 935u, G2_FW_SINCE(2, 2, 9, 22, 933u, 589u)),0x05400000u,"_verifyRecordAtSlot[%d]: PEER_LTK mismatch (secLevel %d/%d, ediv 0x%04X/0x%04X)",
             slot,record[0x6a],flash[0x6a],u16at(record+0x68),u16at(flash+0x68));
         audio_dump_hex("RAM PEER_LTK",16u,record+0x50,16u);
         audio_dump_hex("Flash PEER_LTK",16u,flash+0x50,16u);
         return 0u;
     }
     if((record[0x2e]&4u)!=0u && g2_lfs_memcmp(flash+7,record+7,23u)!=0) {
-        VLOG(G2_FW_SINCE(2, 2, 9, 22, 941u, 597u),0x04400000u,"_verifyRecordAtSlot[%d]: IRK mismatch",slot);
+        VLOG(G2_FW_SINCE(2, 2, 10, 10, 943u, G2_FW_SINCE(2, 2, 9, 22, 941u, 597u)),0x04400000u,"_verifyRecordAtSlot[%d]: IRK mismatch",slot);
         audio_dump_hex("RAM IRK",16u,record+7,16u);
         audio_dump_hex("Flash IRK",16u,flash+7,16u);
         return 0u;
     }
     if((record[0x2e]&8u)!=0u && g2_lfs_memcmp(flash+30,record+30,16u)!=0) {
-        VLOG(G2_FW_SINCE(2, 2, 9, 22, 949u, 605u),0x04400000u,"_verifyRecordAtSlot[%d]: CSRK mismatch",slot);
+        VLOG(G2_FW_SINCE(2, 2, 10, 10, 951u, G2_FW_SINCE(2, 2, 9, 22, 949u, 605u)),0x04400000u,"_verifyRecordAtSlot[%d]: CSRK mismatch",slot);
         audio_dump_hex("RAM CSRK",16u,record+30,16u);
         audio_dump_hex("Flash CSRK",16u,flash+30,16u);
         return 0u;
@@ -101,12 +101,12 @@ extern uint32_t app_db_persist_failures; /* RAM 0x20074b98 */
 static const char persist_slot_function[]="_persistRecordAtSlot";
 uint8_t app_db_persist_record_at_slot(const uint8_t *record,uint8_t slot,const char *caller) {
     if(audio_ble_privacy_nvm_write_record(record,slot)!=0u && app_db_verify_record_at_slot(record,slot)!=0u) return 1u;
-    if(ext()) audio_log_extended(2u,module,source,persist_slot_function,G2_FW_SINCE(2, 2, 9, 22, 976u, 632u),"%s: slot %d write/verify failed, rewriting once",caller,slot);
+    if(ext()) audio_log_extended(2u,module,source,persist_slot_function,G2_FW_SINCE(2, 2, 10, 10, 978u, G2_FW_SINCE(2, 2, 9, 22, 976u, 632u)),"%s: slot %d write/verify failed, rewriting once",caller,slot);
     if(compact()) (void)compressed_log_output(0x08800000u,"[ble.smpdb]%s: slot %d write/verify failed, rewriting once",
         "[ble.smpdb]%s: slot %d write/verify failed, rewriting once",caller,slot);
     if(audio_ble_privacy_nvm_write_record(record,slot)!=0u && app_db_verify_record_at_slot(record,slot)!=0u) return 1u;
     app_db_persist_failures++;
-    if(ext()) audio_log_extended(1u,module,source,persist_slot_function,G2_FW_SINCE(2, 2, 9, 22, 985u, 641u),
+    if(ext()) audio_log_extended(1u,module,source,persist_slot_function,G2_FW_SINCE(2, 2, 10, 10, 987u, G2_FW_SINCE(2, 2, 9, 22, 985u, 641u)),
         "%s: slot %d STILL failed after rewrite - NVM content unreliable, total persist failures=%lu",caller,slot,app_db_persist_failures);
     if(compact()) (void)compressed_log_output(0x04c00000u,
         "[ble.smpdb]%s: slot %d STILL failed after rewrite - NVM content unreliable, total persist failures=%lu",
@@ -146,7 +146,7 @@ uint8_t app_db_delete_record(uint8_t *record) {
     if(app_db_invalidate_nvm_slots(record[6],record,"AppDbDeleteRecord")!=0u) return 1u;
     record[0x2f]=in_use;
     record[0x30]=valid;
-    if(ext()) audio_log_extended(1u,module,source,delete_function,G2_FW_SINCE(2, 2, 9, 22, 1339u, 990u),
+    if(ext()) audio_log_extended(1u,module,source,delete_function,G2_FW_SINCE(2, 2, 10, 10, 1354u, G2_FW_SINCE(2, 2, 9, 22, 1339u, 990u)),
         "AppDbDeleteRecord: NVM invalidation failed - rolled back RAM state (valid=%d,inUse=%d) to keep retry path reachable",record[0x30],record[0x2f]);
     if(compact()) (void)compressed_log_output(0x04800000u,
         "[ble.smpdb]AppDbDeleteRecord: NVM invalidation failed - rolled back RAM state (valid=%d,inUse=%d) to keep retry path reachable",
