@@ -126,3 +126,6 @@ new_address	name	verdict	note
 0x004B3E10	moved_922_0x4b22b8	equivalent	APP_BleScanRetryInc, unitcheck clean vs 922 0x4b22b8
 0x004B3F14	moved_922_0x4b23b8	equivalent	APP_BleSceneRetryReset, unitcheck clean vs 922 0x4b23b8 after log-line cut (RAM 0x200772d2)
 0x004B3F74	moved_922_0x4b2420	equivalent	APP_BleSceneRetryInc, unitcheck clean vs 922 0x4b2420
+0x0050EA94	moved_922_0x50c1e4	equivalent	QuicklistWidget_MainPage_init tail (functions.tsv size short), tailcmp same code as 922 0x50c1e4 up to the literal pool at 0x50ebac
+0x00594440	moved_922_0x59183c	equivalent	download_bootimg_stage1 tail (get "GET"/stage1 ok, lines 522/528 unchanged), tailcmp same code as 922 0x59183c up to the literal pool at 0x5944d4
+0x0043D2DE	moved_922_0x43d2de	equivalent	compress_log_flush_wait, unitcheck CLEAN vs 922 0x43d2de (same address, byte-identical)

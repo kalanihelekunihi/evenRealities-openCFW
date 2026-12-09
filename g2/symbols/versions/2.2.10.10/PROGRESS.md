@@ -1059,6 +1059,15 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 04:47 CST: smaller new-body units, batch 2 (cites)
+- Reviewed rows (objdump / unitcheck): 0x50ea94 QuicklistWidget_MainPage_init tail (922 0x50c1e4),
+  0x594440 download_bootimg_stage1 tail (922 0x59183c), 0x43d2de compress_log_flush_wait (byte-identical).
+- Comment cites on the matching functions in key_store.c / codec_dfu.c / compress_log_core.c.
+- After: added covered 52 of 72 units, 20 uncovered (876 B).
+- Bar t49 (BARDONE 04:52, log v221010/bar-t49.log): 922 bin identical to t2 (and t48), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 2.2.10.10 functions.tsv sizes are short for _bleMasterScanReport 0x4AFBBC (1146; really about 1436,
   through 0x4b0156) and QuicklistWidget_MainPage_init 0x50E50C (1416; really through about 0x50ebac).

@@ -660,7 +660,8 @@ int32_t semantic_CodecReadBootHeader(void)
 
 /* 0x578ca4 (download_bootimg_stage1). The 'Y' word count is stage1_size / 4
  * (signed); the body loop runs over count * 4 bytes only for chip_type 1,
- * otherwise over the word count. Each write is a full 256 bytes. */
+ * otherwise over the word count. Each write is a full 256 bytes.
+ * 2.2.10.10 0x59404c; tail 0x594440 (get "GET"/stage1 ok) same code as 2.2.9.22 0x59183c. */
 int32_t semantic_CodecDownloadBootStage1(uint32_t stage2_baud)
 {
     uint8_t *const buffer = g2_codec_dfu_xfer_buffer;

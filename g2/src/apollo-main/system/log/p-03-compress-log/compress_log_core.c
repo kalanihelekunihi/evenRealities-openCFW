@@ -438,7 +438,8 @@ uint32_t compress_log_flush_kick_urgent_43d2d4(void)
     return compress_log_flush_request_43d23a(1u);
 }
 
-/* 0x43D2DE: wait until flush `seq` is synced, polling the semaphore in slices of at most 5 ms. */
+/* 0x43D2DE: wait until flush `seq` is synced, polling the semaphore in slices of at most 5 ms.
+ * 2.2.10.10 0x43d2de: byte-identical to 2.2.9.22 (same address). */
 uint8_t compress_log_flush_wait_43d2de(uint32_t seq, uint32_t timeout_ms)
 {
     if (seq == 0u || g2_clog_synced_sem == NULL)

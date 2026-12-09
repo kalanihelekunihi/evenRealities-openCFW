@@ -62,6 +62,7 @@ static void log_key_dump(const uint8_t *key, uint32_t line, const char *plain,
 /* Native AppDbSetKey 0x47aed4; 2.2.7.14 0x47c820: same body, only log lines move and the NVM
  * write goes through _AppDbPersistRecord (event-stream diff). */
 /* 2.2.9.22 AppDbSetKey 0x482d80: every log line +381. */
+/* 2.2.10.10 AppDbSetKey 0x4840b8; tail 0x48445e same code as 2.2.9.22 0x483126, lines 2121/2125/2128 only. */
 void audio_ble_master_child_47aed4(uint32_t address, const void *message)
 {
     uint8_t *record = (uint8_t *)(uintptr_t)address;
