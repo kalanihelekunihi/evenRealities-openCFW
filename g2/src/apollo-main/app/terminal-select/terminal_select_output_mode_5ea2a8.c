@@ -4,7 +4,7 @@
 
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
 /* 2.3.0.24 thinking-word helpers 0x6088aa (hash), 0x6088c4 (core: show word INDEX, ignored
- * when >= 10) and 0x6088f0 (pick: hash(tick) % 10, stepped past PREVIOUS when equal). */
+ * when >= 10) and 2.3.0.24 0x6088f0 (pick: hash(tick) % 10, stepped past PREVIOUS when equal). */
 extern uint8_t audio_terminal_ui_state_base[0x298]; /* stock 0x2006fa18 */
 extern void lv_label_set_text(void *label, const char *text);
 

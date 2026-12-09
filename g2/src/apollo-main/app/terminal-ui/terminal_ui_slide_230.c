@@ -42,7 +42,7 @@ void audio_terminal_slide_exec_6039c4(void *object, int32_t value) {
     audio_uart_page_4411e4(object, value, 0u);
 }
 
-/* 0x6039ce: off-screen offset of the panel, above it (dir 1) or below it. */
+/* 2.3.0.24 0x6039ce: off-screen offset of the panel, above it (dir 1) or below it. */
 int32_t audio_terminal_slide_offset_6039ce(void *object, uint32_t dir) {
     int32_t height = audio_uart_lv_obj_height_43fdda(object);
     if ((uint8_t)dir == 1u)
@@ -55,7 +55,7 @@ void audio_terminal_slide_deleted_6039e4(g2_lv_anim_t *anim) {
     audio_lv_delete_44d7b8(anim->var);
 }
 
-/* 0x6039ee: slide the parent of object in over 200 ms. */
+/* 2.3.0.24 0x6039ee: slide the parent of object in over 200 ms. */
 void audio_terminal_slide_in_6039ee(void *object, uint32_t dir) {
     if (object == 0)
         return;
@@ -75,7 +75,7 @@ void audio_terminal_slide_in_6039ee(void *object, uint32_t dir) {
     (void)audio_uart_lv_anim_start_450408(&anim);
 }
 
-/* 0x603a5c: slide the parent of object out over 200 ms, then delete it; deletes object
+/* 2.3.0.24 0x603a5c: slide the parent of object out over 200 ms, then delete it; deletes object
  * directly when it has no parent. */
 void audio_terminal_slide_out_603a5c(void *object, uint32_t dir) {
     if (object == 0)

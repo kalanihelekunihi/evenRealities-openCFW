@@ -58,7 +58,7 @@ uint32_t audio_td_ring_index_wrap(uint8_t *ring, uint16_t logical_index) {
     return (uint16_t)((int32_t)(logical_index + u16(ring + 0x8202u)) % 64);
 }
 
-/* Stock 0x60279e: agent id present in a list of 0x48-byte agent entries. */
+/* 2.3.0.24 0x60279e: agent id present in a list of 0x48-byte agent entries. */
 static uint32_t agent_list_contains(const uint8_t *list, uint32_t count, uint32_t agent) {
     for (uint32_t i = 0u; i < count; ++i)
         if (u32(list + i * 0x48u) == agent)
@@ -66,7 +66,7 @@ static uint32_t agent_list_contains(const uint8_t *list, uint32_t count, uint32_
     return 0u;
 }
 
-/* Stock 0x6027c0 (td_find_record_index) */
+/* 2.3.0.24 0x6027c0 (td_find_record_index) */
 uint32_t audio_td_find_record_index(uint32_t session, uint32_t *index) {
     if (session == 0u || index == 0 || TD[0xa254u] == 0u)
         return 0u;
@@ -79,7 +79,7 @@ uint32_t audio_td_find_record_index(uint32_t session, uint32_t *index) {
     return 0u;
 }
 
-/* Stock 0x60280a (td_current_record) */
+/* 2.3.0.24 0x60280a (td_current_record) */
 uint8_t *audio_td_current_record(uint32_t session) {
     if (session == UINT32_MAX)
         return u32(TD_TEMP) == UINT32_MAX ? TD_TEMP : (uint8_t *)0;
@@ -89,7 +89,7 @@ uint8_t *audio_td_current_record(uint32_t session) {
     return TD_RECORDS + index * REC_SIZE;
 }
 
-/* Stock 0x60284e (td_active_session) */
+/* 2.3.0.24 0x60284e (td_active_session) */
 uint8_t *audio_td_active_session(void) {
     return TD[0xa254u] != 0u ? TD_LIST : (uint8_t *)0;
 }
@@ -97,7 +97,7 @@ uint8_t *audio_td_active_session(void) {
 /* Stock 0x602868 (td_last_session_record) is audio_terminal_last_record_597350
  * (app/terminal-type2/terminal_type2_children_20261016.c). */
 
-/* Stock 0x602892 (td_session_record_at): content ring entry at a logical index. */
+/* 2.3.0.24 0x602892 (td_session_record_at): content ring entry at a logical index. */
 uint32_t audio_terminal_item_59737c(uint32_t logical_index) {
     uint8_t *ring = TD_RING;
     if ((uint16_t)logical_index >= u16(ring + 0x8200u))
@@ -110,14 +110,14 @@ uint8_t audio_td_agent_valid_6028be(uint32_t agent) {
     return (uint8_t)(agent != 0u && agent_list_contains(TD + 0x925cu, u32(TD + 0x952cu), agent) != 0u);
 }
 
-/* Stock 0x6028e8: agent entry by position. */
+/* 2.3.0.24 0x6028e8: agent entry by position. */
 uint8_t *audio_td_agent_at_6028e8(uint32_t index) {
     if (index >= u32(TD + 0x952cu))
         return (uint8_t *)0;
     return TD + 0x925cu + index * 0x48u;
 }
 
-/* Stock 0x602908: select the agent whose sessions are listed (0 = all). */
+/* 2.3.0.24 0x602908: select the agent whose sessions are listed (0 = all). */
 int32_t audio_td_agent_select_602908(uint32_t agent) {
     if (agent != 0u && audio_td_agent_valid_6028be(agent) == 0u)
         return -1;
@@ -125,7 +125,7 @@ int32_t audio_td_agent_select_602908(uint32_t agent) {
     return 0;
 }
 
-/* Stock 0x60292a (td_record_status_get) */
+/* 2.3.0.24 0x60292a (td_record_status_get) */
 uint8_t audio_td_record_status_for_session(uint32_t session) {
     const uint8_t *record = audio_td_current_record(session);
     return record != 0 ? record[0x8cu] : 0u;
@@ -136,7 +136,7 @@ uint8_t audio_td_record_status_read(void) {
     return audio_td_record_status_for_session(u32(TD + 0x9534u));
 }
 
-/* Stock 0x60294e (td_record_status_set). *entered is set when the status becomes 5 (query pending). */
+/* 2.3.0.24 0x60294e (td_record_status_set). *entered is set when the status becomes 5 (query pending). */
 int32_t audio_td_record_status_set_60294e(uint32_t session, uint32_t status, uint8_t *entered) {
     uint8_t *record = audio_td_current_record(session);
     if (record == 0)
@@ -157,13 +157,13 @@ void audio_td_dismiss_query_notification(uint32_t session) {
         record[0x94u] = 1u;
 }
 
-/* Stock 0x6029a6 (td_record_in_use_get) */
+/* 2.3.0.24 0x6029a6 (td_record_in_use_get) */
 uint8_t audio_td_session_marked(uint32_t session) {
     const uint8_t *record = audio_td_current_record(session);
     return (uint8_t)(record != 0 && record[0x94u] != 0u);
 }
 
-/* Stock 0x6029c2 (td_flag_set_with_reset): enter or leave the temporary (new) session. */
+/* 2.3.0.24 0x6029c2 (td_flag_set_with_reset): enter or leave the temporary (new) session. */
 void audio_td_flag_set_with_reset(uint8_t enabled) {
     TD[0xa257u] = 0u;
     if (enabled != 0u) {
@@ -189,14 +189,14 @@ void audio_td_session_activate_597596(uint32_t session) {
         set32(record + 0x90u, service_time_rtc_refresh());
 }
 
-/* Stock 0x602a62 (td_record_timer_clear) */
+/* 2.3.0.24 0x602a62 (td_record_timer_clear) */
 void audio_td_record_timer_clear(uint32_t session) {
     uint8_t *record = audio_td_current_record(session);
     if (record != 0)
         set32(record + 0x90u, 0u);
 }
 
-/* Stock 0x602a74 (td_record_elapsed_get) */
+/* 2.3.0.24 0x602a74 (td_record_elapsed_get) */
 uint32_t audio_td_record_elapsed_get_59769c(uint32_t session, uint32_t *elapsed) {
     if (elapsed == 0)
         return 0u;
@@ -211,7 +211,7 @@ uint32_t audio_td_record_elapsed_get_59769c(uint32_t session, uint32_t *elapsed)
     return 1u;
 }
 
-/* Stock 0x602ab6 (td_ring_write): append agent text to the text buffer. Stock returns nothing; this
+/* 2.3.0.24 0x602ab6 (td_ring_write): append agent text to the text buffer. Stock returns nothing; this
  * returns 0 so the ASR action keeps one declaration for both stores. */
 uint32_t audio_td_ring_write(const void *payload) {
     const uint8_t *packet = payload;
@@ -259,7 +259,7 @@ static int32_t validate_session_list(const uint8_t *list) {
     return 0;
 }
 
-/* Stock 0x602bce (td_state_sync): install a session list, keeping the response timer of sessions that
+/* 2.3.0.24 0x602bce (td_state_sync): install a session list, keeping the response timer of sessions that
  * are still waiting (status 2..5) and the dismissed flag of a pending query (status 5). */
 static uint32_t apply_session_list(const uint8_t *list) {
     uint8_t *active = TD_LIST;
@@ -292,7 +292,7 @@ static uint32_t apply_session_list(const uint8_t *list) {
     return 0u;
 }
 
-/* Stock 0x602cce (terminal_data_apply_open_context): agents at +4 (count u16 at +0), session list at
+/* 2.3.0.24 0x602cce (terminal_data_apply_open_context): agents at +4 (count u16 at +0), session list at
  * +0x2d8 (session id u32, count u16 at +0x2dc, 0x90-byte entries from +0x2e0). */
 int32_t audio_terminal_data_apply_open_context_602cce(const void *payload) {
     static const char function[] = "terminal_data_apply_open_context";
@@ -328,7 +328,7 @@ int32_t audio_terminal_data_apply_open_context_602cce(const void *payload) {
     return 0;
 }
 
-/* Stock 0x602dec (terminal_data_update_session_list) */
+/* 2.3.0.24 0x602dec (terminal_data_update_session_list) */
 int32_t audio_terminal_data_update_session_list_602dec(const void *payload) {
     static const char function[] = "terminal_data_update_session_list";
     static const char too_big[] = "session list exceeds local capacity";
@@ -346,7 +346,7 @@ int32_t audio_terminal_data_update_session_list_602dec(const void *payload) {
     return (int32_t)apply_session_list(list);
 }
 
-/* Stock 0x602e52 (terminal_data_bind_temp_session_response_timer; no log and no preconditions in
+/* 2.3.0.24 0x602e52 (terminal_data_bind_temp_session_response_timer; no log and no preconditions in
  * 2.3.0.24, the caller checks them): give the new session the temporary record's timer. */
 uint32_t audio_td_bind_temp_session_response_timer(uint32_t session) {
     uint8_t *record = audio_td_current_record(session);
@@ -363,7 +363,7 @@ void audio_td_session_bind_store(uint32_t session) {
 }
 
 
-/* Stock 0x602e80 (td_session_find_by_id): newest ring entry with a content id. */
+/* 2.3.0.24 0x602e80 (td_session_find_by_id): newest ring entry with a content id. */
 uint32_t audio_td_session_find_by_id(uint8_t *ring, uint32_t session, uint16_t *logical_index) {
     if (ring == 0 || logical_index == 0)
         return 0u;
@@ -377,7 +377,7 @@ uint32_t audio_td_session_find_by_id(uint8_t *ring, uint32_t session, uint16_t *
     return 0u;
 }
 
-/* Stock 0x602ed6 (terminal_data_append_agent_content): content event +4 u32 id, +8 u8 kind,
+/* 2.3.0.24 0x602ed6 (terminal_data_append_agent_content): content event +4 u32 id, +8 u8 kind,
  * +10 u16-prefixed text. Replaces the entry with the same id (returns 3) or appends one,
  * dropping the oldest when the ring is full (returns 2). */
 uint8_t audio_terminal_data_append_agent_content(const void *payload, uint16_t *out_index) {
@@ -420,14 +420,14 @@ uint8_t audio_terminal_data_append_agent_content(const void *payload, uint16_t *
     return 2u;
 }
 
-/* Stock 0x602ff2 (td_session_struct_copy_out): copy the session struct in. Stock has no null check
+/* 2.3.0.24 0x602ff2 (td_session_struct_copy_out): copy the session struct in. Stock has no null check
  * and returns the copy's result; 0 is returned for the unported caller. */
 uint32_t audio_td_session_struct_copy_out(const void *source) {
     (void)audio_queue_copy_bytes(TD + 0x804u, source, 0x84cu);
     return 0u;
 }
 
-/* Stock 0x603004 (td_session_ring_reset): clear the content ring for a session and arm it. */
+/* 2.3.0.24 0x603004 (td_session_ring_reset): clear the content ring for a session and arm it. */
 void audio_td_session_ring_reset_603004(uint32_t session) {
     audio_uart_buffer_zero(TD_RING, 0x820cu, 0u);
     set32(TD + 0x9254u, session);
@@ -438,7 +438,7 @@ void audio_td_session_ring_reset_603004(uint32_t session) {
         set32(TD + 0xa260u, 1u);
 }
 
-/* Stock 0x603056: disarm the ring. */
+/* 2.3.0.24 0x603056: disarm the ring. */
 void audio_td_ring_disarm_603056(void) {
     TD[0xa258u] = 0u;
     set32(TD + 0xa25cu, 0u);

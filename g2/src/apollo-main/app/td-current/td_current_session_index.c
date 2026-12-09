@@ -23,7 +23,7 @@ uint8_t *audio_td_agent_find_60a0b2(uint32_t agent) {
     return (uint8_t *)0;
 }
 
-/* Stock 0x60a0dc: several agents and the sessions are not all of one agent. */
+/* 2.3.0.24 0x60a0dc: several agents and the sessions are not all of one agent. */
 uint8_t audio_td_agent_filter_active_60a0dc(void) {
     const uint8_t *list = audio_td_active_session();
     if (TD_U32(0x952cu) < 2u)
@@ -37,7 +37,7 @@ uint8_t audio_td_agent_filter_active_60a0dc(void) {
     return 0u;
 }
 
-/* Stock 0x60a18c: visible record at a filtered index. */
+/* 2.3.0.24 0x60a18c: visible record at a filtered index. */
 uint8_t *audio_td_visible_record_60a18c(int32_t index) {
     uint8_t *list = audio_td_active_session();
     uint32_t agent = audio_td_agent_filter_active_60a0dc() != 0u ? TD_U32(0x9530u) : 0u;
@@ -61,7 +61,7 @@ uint32_t audio_td_visible_session_id_60a1fc(int32_t index) {
     return record != 0 ? *(const uint32_t *)(const void *)record : 0u;
 }
 
-/* Stock 0x60a230: the open context was applied (replaces td_has_active_session). */
+/* 2.3.0.24 0x60a230: the open context was applied (replaces td_has_active_session). */
 uint8_t audio_td_has_active_session(void) {
     return audio_td_state[0xa255u];
 }

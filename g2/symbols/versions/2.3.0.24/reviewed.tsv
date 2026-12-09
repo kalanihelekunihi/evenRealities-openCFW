@@ -70,3 +70,13 @@ new_address	name	verdict	note
 0x004DF89C	INPM_EventRecvHandler	ported	functions.tsv pairs a mid-function address; the 2.3.0.24 body starts at 0x4df68e (push r3-r6,lr), same as 1010 0x4de048 with lines -6 (275..338); G2_FW_SINCE(2,3,0,24) lines in service_input_manager.c, checked on qb-a45
 0x0052F10C	INP_ThreadHandler	ported	functions.tsv pairs a mid-function address (tail of INP_CheckPendingTouchEvent 0x52f0b2); INP_ThreadHandler is 0x52f130, same body, line 0xda; checked on qb-a45
 0x004DEDE0	ring_task_msg_send	ported	same code as 1010 0x4dd790; only the log lines (391/396/404/417 -> 383/388/396/409, G2_FW_SINCE(2,3,0,24) in display_ring_task_msg_send.c) and the literal pool differ (the 664-byte span runs into the pool); checked on qb-a46
+0x00602ADA	audio_td_ring_write	ported	interior of td_ring_write 0x602ab6..0x602b4e (false BL-target split, no prologue); read stock vs terminal_data_230.c, same code
+0x00602AF0	audio_td_ring_write	ported	interior of td_ring_write 0x602ab6..0x602b4e (false BL-target split); read stock vs terminal_data_230.c, same code
+0x00602B1E	audio_td_ring_write	ported	interior of td_ring_write 0x602ab6..0x602b4e (false BL-target split; memcpy at 0x602b28); read stock vs terminal_data_230.c, same code
+0x00602B34	audio_td_ring_write	ported	interior of td_ring_write 0x602ab6..0x602b4e (false BL-target split); read stock vs terminal_data_230.c, same code
+0x005EBE3E	APP_PbTerminalTxEncodeQueryReply	ported	tail of 0x5ebd90 (functions.tsv size 142 stops at 0x5ebe1e): compressed log + encode_and_send(0xa3, 23, msg, seq+1, 1); terminal_query_reply_send_5ced38.c G2_FW_SINCE(2,3,0,24) lines 208/212 and tag 23
+0x00605B74	terminal_input_content_sync_pending	literal pool	literal pool 0x605b74..0x605bd4 between terminal_input_event_handler helpers and 0x605bd4 (cited in terminal_ui_input.c); data, no code
+0x0060799C	audio_terminal_action_content_upsert	literal pool	literal pool 0x607990..0x6079b0 inside the terminal_pb_msg_handler code; data, no code
+0x0060BCE8	terminal_status_apply_list	ported	same source as 1010 terminal_status_apply_list (terminal_status_apply_list_5ec3c0.c) with the TUI_OFF layout (+0x230 anchor, +0x26f selected; colours 0x333333/0xffffff swap, then position 0x60bc76); read stock vs ours
+0x0060C0A6	terminal_toggle_view	ported	audio_terminal_toggle_view_5ec73c (terminal_ui_interrupt_confirm_scroll_5e6cb8.c) with the TUI_OFF layout: +0x228/+0x230/+0x234 checks, apply_list 0x60bce8, focused = sel==1?0:1 (0x60bc66 inlined), OverlayFocus(1, focused); read stock vs ours
+0x006082F8	audio_terminal_action_session_change	literal pool	literal pool 0x6082f8..0x608338 after terminal_action_session_change (pop at 0x6082f6) and before terminal_action_content_sync 0x608338; data, no code

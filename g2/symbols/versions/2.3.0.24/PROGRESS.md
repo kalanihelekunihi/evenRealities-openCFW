@@ -333,3 +333,25 @@ settings_set_terminal_mode (0x470ae4) and the display wrapper (0x45ea68) was map
 - Bar u9 (13:50-13:58 CST, log v230024/bar-u9.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
   (identcmp, identdiff empty, 42 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0,
   DFU_SAME, faults 0 (922, 1010, 230).
+
+## 2026-12-09 14:15 CST: terminal timers and added terminal units credited; input filter 0x602062 ported
+- terminal_ui_input_filter (2.3.0.24 0x602062, the terminal page's input filter in the page context table, no BL
+  callers; 1010 0x5fe7b4): new 2.3.0.24 body in terminal_ui_input.c. While the menu display is off (0x464826) click,
+  long press, scroll and exit are swallowed, and double click turns it back on (0x46484c). New events: 0x42 dims the
+  page parent (0x20077ea4) to opa 127 unless the source id is 0/33/273/275, 0x43 restores 255, 0x4f stores the wear
+  record {5,1} (0x40102, master only, ROM 0x7c772c) and requests FSM event 5. Checked against our qb-a48 objdump.
+- Slice-A 2.3.0.24 ports re-read against stock (term230.od) and their cite lines relabelled "2.3.0.24 0x...":
+  terminal_data_230.c (21 + 2 functions 0x60279e..0x603056, td_ring_write 0x602ab6 read in full), the pb handler
+  (0x606e34, 0x606e56, 0x607098, 0x6070aa, 0x6070d0, 0x6070ea, 0x607224, 0x60201e, 0x60807c, 0x608338), the timers
+  (0x6067e4, 0x606808, 0x60698a, 0x6069c2, 0x6069e0), slide (0x6039ce/0x6039ee/0x603a5c), actions 0x603cbc/0x604072,
+  menu 0x601b92, td-current 0x60a0dc/0x60a18c/0x60a230, session row label 0x60a488, thinking word pick 0x6088f0.
+  sig2 was used as a pre-check; every function with a sig2 difference was read instruction by instruction.
+- reviewed.tsv +10: four false BL-target splits inside td_ring_write; the APP_PbTerminalTxEncodeQueryReply tail
+  0x5ebe3e (functions.tsv size stops early); literal pools 0x605b74, 0x60799c, 0x6082f8; status_apply_list 0x60bce8 and
+  toggle_view 0x60c0a6 (same source as 1010 through the TUI_OFF layout, read against stock).
+- Tracker (track6-j): added units covered 11 -> 36 of 120; uncredited added pieces 37 -> 3 (all three are in the
+  menu-page display-off code 0x46485c..0x464ad8, left for the display batch). Row counts unchanged.
+- qb-a48 rc=0 (19 unresolved, 0 undefined); qid-27: 922 SAME AS REF t59, 1010 SAME AS TAG.
+- Bar u10 (14:11-14:19 CST, log v230024/bar-u10.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identcmp, identdiff empty, 42 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0,
+  DFU_SAME, faults 0 (922, 1010, 230).

@@ -22,7 +22,7 @@ void audio_terminal_timer_init_6067c0(void) {
     audio_uart_buffer_zero(TIMERS, 0x30u, 0u);
 }
 
-/* Stock 0x6067e4: show the connecting page for at least 1 s. */
+/* 2.3.0.24 0x6067e4: show the connecting page for at least 1 s. */
 void audio_terminal_timer_connecting_start_6067e4(void) {
     TIMERS[0] = 1u;
     SET32(4u, osKernelGetTickCount() + 1000u);
@@ -34,14 +34,14 @@ void audio_terminal_timer_connecting_stop_6067fa(void) {
     SET32(4u, 0u);
 }
 
-/* Stock 0x606808: the minimum display time is over (or the timer is not running). */
+/* 2.3.0.24 0x606808: the minimum display time is over (or the timer is not running). */
 uint8_t audio_terminal_timer_connecting_done_606808(void) {
     if (TIMERS[0] == 0u)
         return 1u;
     return (uint8_t)audio_terminal_timer_expired_5e7ea4(TIMERS, osKernelGetTickCount());
 }
 
-/* Stock 0x60698a: wait up to 5 s for the host to complete operation `kind` (target value). */
+/* 2.3.0.24 0x60698a: wait up to 5 s for the host to complete operation `kind` (target value). */
 void audio_terminal_timer_switch_start_60698a(uint8_t kind, uint32_t target) {
     if (audio_uart_device_role_get() != 1u)
         return;
@@ -55,7 +55,7 @@ void audio_terminal_timer_switch_start_60698a(uint8_t kind, uint32_t target) {
     SET32(0x1cu, osKernelGetTickCount() + 5000u);
 }
 
-/* Stock 0x6069c2 */
+/* 2.3.0.24 0x6069c2 */
 void audio_terminal_timer_switch_clear_6069c2(void) {
     if (audio_uart_device_role_get() != 1u)
         return;
@@ -64,7 +64,7 @@ void audio_terminal_timer_switch_clear_6069c2(void) {
     SET32(0x24u, 0u);
 }
 
-/* Stock 0x6069e0: is an operation wait of `kind` running? */
+/* 2.3.0.24 0x6069e0: is an operation wait of `kind` running? */
 uint8_t audio_terminal_timer_switch_pending_6069e0(uint8_t kind) {
     if (audio_uart_device_role_get() != 1u)
         return 0u;

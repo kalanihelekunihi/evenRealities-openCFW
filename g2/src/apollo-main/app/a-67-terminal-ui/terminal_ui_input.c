@@ -778,6 +778,77 @@ void terminal_input_event_handler_5e7324(int32_t code, const g2_terminal_input_e
 }
 #endif
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern uint8_t menu_display_off_get_468c8a(void); /* menu_page.c, 2.3.0.24 0x464826 */
+extern void menu_display_restore_468c92(void);   /* menu_page.c, 2.3.0.24 0x46484c */
+extern uint32_t audio_terminal_display_queue_handle; /* page parent, 2.3.0.24 0x20077ea4 */
+extern void lv_obj_set_style_opa(void *obj, uint8_t v, uint32_t sel);
+extern void audio_uart_ring_wear_persist_48eb32(uint32_t, uint32_t, const void *);
+#define TERMINAL_KEY_DIM 0x42      /* payload word 0 = source id */
+#define TERMINAL_KEY_UNDIM 0x43
+#define TERMINAL_KEY_WEAR 0x4f
+#define REQ230_WEAR 5u
+static const uint32_t filter_wear_record[2] = {5u, 1u}; /* stock ROM 0x7c772c */
+
+/* 2.3.0.24 0x602062 terminal_ui_input_filter. While the menu display is off, click, long press,
+ * scroll and exit are swallowed and double click switches it back on. New: 0x42 dims the page
+ * parent to 127 (except source ids 0, 33, 273, 275), 0x43 restores 255, and 0x4f records a wear
+ * event (master only) before requesting FSM event 5. Always consumes. */
+uint8_t terminal_ui_input_filter(void *context, uint32_t source, int32_t code,
+                                 const g2_terminal_input_event_t *event)
+{
+    int32_t mapped = code;
+    (void)context;
+    (void)source;
+    if (code == TERMINAL_KEY_SCROLL_UP)
+        mapped = TERMINAL_KEY_SCROLL_DOWN;
+    else if (code == TERMINAL_KEY_SCROLL_DOWN)
+        mapped = TERMINAL_KEY_SCROLL_UP;
+    if (menu_display_off_get_468c8a() != 0u &&
+        (code == TERMINAL_KEY_CLICK || code == TERMINAL_KEY_LONG_PRESS || code == TERMINAL_KEY_SCROLL_UP ||
+         code == TERMINAL_KEY_SCROLL_DOWN || code == TERMINAL_KEY_EXIT))
+        return 1u;
+    switch (mapped) {
+    case TERMINAL_KEY_LONG_PRESS:
+    case TERMINAL_KEY_CLICK:
+    case TERMINAL_KEY_SCROLL_UP:
+    case TERMINAL_KEY_SCROLL_DOWN:
+    case TERMINAL_KEY_DOUBLE_CLICK:
+    case TERMINAL_KEY_EXIT:
+        if (mapped == TERMINAL_KEY_DOUBLE_CLICK && menu_display_off_get_468c8a() != 0u) {
+            menu_display_restore_468c92();
+            return 1u;
+        }
+        terminal_input_event_handler_5e7324(mapped, event);
+        return 1u;
+    case TERMINAL_KEY_DIM: {
+        uint32_t id = 0u;
+        void *parent;
+        if (event != NULL)
+            id = *(const uint32_t *)(const void *)event;
+        parent = (void *)audio_terminal_display_queue_handle;
+        if (parent != NULL && id != 0u && id != 33u && id != 0x111u && id != 0x113u)
+            lv_obj_set_style_opa(parent, 127u, 0u);
+        return 1u;
+    }
+    case TERMINAL_KEY_UNDIM: {
+        void *parent = (void *)audio_terminal_display_queue_handle;
+        if (parent != NULL)
+            lv_obj_set_style_opa(parent, 255u, 0u);
+        return 1u;
+    }
+    case TERMINAL_KEY_WEAR:
+        if (audio_uart_device_role_get() == 1u) {
+            uint32_t record[2] = {filter_wear_record[0], filter_wear_record[1]};
+            audio_uart_ring_wear_persist_48eb32(0x40102u, 2u, record);
+        }
+        (void)audio_terminal_request_display(REQ230_WEAR, 0u);
+        return 1u;
+    default:
+        return 1u;
+    }
+}
+#else
 /* Input-manager filter: the terminal page mirrors the scroll direction, then
  * forwards long press, click, scroll, double click and exit. Always consumes. */
 uint8_t terminal_ui_input_filter(void *context, uint32_t source, int32_t code,
@@ -796,3 +867,4 @@ uint8_t terminal_ui_input_filter(void *context, uint32_t source, int32_t code,
     }
     return 1u;
 }
+#endif

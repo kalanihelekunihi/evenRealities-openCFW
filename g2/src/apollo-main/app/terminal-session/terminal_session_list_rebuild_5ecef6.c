@@ -61,7 +61,7 @@ extern unsigned int strlen(const char *);
 #define TD_U32(off) (*(const uint32_t *)(const void *)(audio_td_state + (off)))
 #define FONT_HEIGHT() (*(const int32_t *)(const void *)((const uint8_t *)audio_uart_ring_primary_head_cell + 12u))
 
-/* Stock 0x60a488: "<name>[ - <agent>]" with CR/LF/TAB flattened; when the font is set and the
+/* 2.3.0.24 0x60a488: "<name>[ - <agent>]" with CR/LF/TAB flattened; when the font is set and the
  * text is 501 px or wider, the name is cut on a UTF-8 boundary and "..." goes before the suffix. */
 static void session_row_label_60a488(char *out, uint32_t capacity, const char *name,
                                      const uint8_t *agent) {

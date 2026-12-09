@@ -66,7 +66,7 @@ int32_t audio_terminal_ui_action_603c5a(uint32_t old_state, uint32_t code) {
                                                              TERMINAL_APP_ID, 1u, hold);
 }
 
-/* 0x603cbc: MENU_EXIT -> CLOSING.  Reason 1 is a Bluetooth disconnect. */
+/* 2.3.0.24 0x603cbc: MENU_EXIT -> CLOSING.  Reason 1 is a Bluetooth disconnect. */
 int32_t audio_terminal_ui_action_603cbc(uint32_t old_state, uint32_t reason) {
     (void)old_state;
     if (reason == 1u) {
@@ -96,7 +96,7 @@ int32_t audio_terminal_ui_action_60400c(uint32_t old_state, uint32_t payload) {
     return 0;
 }
 
-/* 0x604072: APP_EXIT while CONNECTING.  Records the close for CONNECTING_DONE; bit 31 of the
+/* 2.3.0.24 0x604072: APP_EXIT while CONNECTING.  Records the close for CONNECTING_DONE; bit 31 of the
  * CONNECTING_DONE payload marks a pending close. */
 int32_t audio_terminal_ui_action_604072(uint32_t old_state, uint32_t code) {
     (void)old_state;

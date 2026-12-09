@@ -79,7 +79,7 @@ static void terminal_menu_agent_select(const uint32_t *user) {
     (void)audio_terminal_request_display(25u, 0u); /* SL_UPDATE */
 }
 
-/* Stock 0x601b92: copy a length-prefixed agent name (u16 length at +4, text at +6),
+/* 2.3.0.24 0x601b92: copy a length-prefixed agent name (u16 length at +4, text at +6),
  * cut at a UTF-8 character boundary to fit `capacity` with its terminator. */
 static void terminal_menu_copy_name(char *dst, uint32_t capacity, const uint8_t *agent) {
     if (dst == 0 || capacity == 0u || agent == 0)

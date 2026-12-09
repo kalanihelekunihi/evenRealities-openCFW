@@ -103,7 +103,7 @@ const char *audio_terminal_result_name_606e10(uint32_t result) {
     }
 }
 
-/* Stock 0x606e34: CONTENT_SYNC phase. */
+/* 2.3.0.24 0x606e34: CONTENT_SYNC phase. */
 const char *audio_terminal_sync_phase_name_606e34(uint32_t phase) {
     switch ((uint8_t)phase) {
     case 0: return "UNSPECIFIED";
@@ -113,7 +113,7 @@ const char *audio_terminal_sync_phase_name_606e34(uint32_t phase) {
     }
 }
 
-/* Stock 0x606e56 (terminal_log_session_list): session list = u32 current, u16 count, 0x90-byte entries from +8
+/* 2.3.0.24 0x606e56 (terminal_log_session_list): session list = u32 current, u16 count, 0x90-byte entries from +8
  * (+0 id, +4 u16 title length, +6 title, +0x88 agent id, +0x8c state). */
 void audio_terminal_log_session_list_606e56(const char *label, const void *payload) {
     static const char function[] = "terminal_log_session_list";
@@ -175,13 +175,13 @@ static void log_open_context(const uint8_t *context) {
         audio_terminal_log_session_list_606e56("open session", context + 0x2d8u);
 }
 
-/* Stock 0x607098: drop the output-tracking word and disarm the content ring. */
+/* 2.3.0.24 0x607098: drop the output-tracking word and disarm the content ring. */
 void audio_terminal_output_reset_607098(void) {
     audio_terminal_output_tracking_word = 0u;
     audio_td_ring_disarm_603056();
 }
 
-/* Stock 0x6070aa: on the session-list page (UI state 11) request a list update (value 1<<30). */
+/* 2.3.0.24 0x6070aa: on the session-list page (UI state 11) request a list update (value 1<<30). */
 uint32_t audio_terminal_session_list_refresh_6070aa(void) {
     if (audio_terminal_ui_mode != 11u)
         return 0u;
@@ -189,13 +189,13 @@ uint32_t audio_terminal_session_list_refresh_6070aa(void) {
     return 1u;
 }
 
-/* Stock 0x6070d0: UI states where a query notification may be shown over the page. */
+/* 2.3.0.24 0x6070d0: UI states where a query notification may be shown over the page. */
 uint8_t audio_terminal_state_allows_query_notification_6070d0(uint32_t state) {
     uint8_t s = (uint8_t)state;
     return (uint8_t)(s == 0u || s == 2u || s == 7u || s == 12u);
 }
 
-/* Stock 0x6070ea: make a session current, leave the temporary session, optionally re-bind the content ring,
+/* 2.3.0.24 0x6070ea: make a session current, leave the temporary session, optionally re-bind the content ring,
  * clear the text buffer and the session struct, then open the session (32) or, with none, refresh the list
  * or show it at the current index (24). */
 void audio_terminal_session_activate_6070ea(uint32_t session, uint8_t rebind_ring) {
@@ -252,7 +252,7 @@ void audio_terminal_request_runtime_event_if_allowed(uint32_t session, uint8_t e
         audio_td_dismiss_query_notification(session);
 }
 
-/* Stock 0x607224 (terminal_action_open) */
+/* 2.3.0.24 0x607224 (terminal_action_open) */
 uint32_t audio_terminal_action_open_607224(const void *payload, uint32_t length) {
     static const char function[] = "terminal_action_open";
     static const char null_context[] = "terminal open rejected: null context";
@@ -427,7 +427,7 @@ uint32_t audio_terminal_action_content_upsert_607798(const void *payload, uint32
     return 0u;
 }
 
-/* Stock 0x60201e (terminal.c): content sync finished for the active session. */
+/* 2.3.0.24 0x60201e (terminal.c): content sync finished for the active session. */
 void audio_terminal_content_sync_complete_60201e(uint32_t session) {
     audio_td_ring_reset_wrapper();
     audio_terminal_output_tracking_word = 0u;
@@ -438,7 +438,7 @@ void audio_terminal_content_sync_complete_60201e(uint32_t session) {
         (void)audio_terminal_request_display(13u, (uint32_t)(status & 7u) | (osKernelGetTickCount() << 4));
 }
 
-/* Stock 0x60807c (terminal_action_new_session_start) */
+/* 2.3.0.24 0x60807c (terminal_action_new_session_start) */
 uint32_t audio_terminal_action_new_session_start_60807c(const void *payload, uint32_t length) {
     static const char function[] = "terminal_action_new_session_start";
     static const char start[] = "terminal rx new session start: agent=%lu state=%d";
@@ -499,7 +499,7 @@ uint32_t audio_terminal_action_session_change_608284(const void *payload, uint32
     return 0u;
 }
 
-/* Stock 0x608338 (terminal_action_content_sync) */
+/* 2.3.0.24 0x608338 (terminal_action_content_sync) */
 uint32_t audio_terminal_action_content_sync_608338(const void *payload, uint32_t length) {
     static const char function[] = "terminal_action_content_sync";
     static const char sync[] = "terminal rx content sync: session=%lu phase=%d(%s)";
