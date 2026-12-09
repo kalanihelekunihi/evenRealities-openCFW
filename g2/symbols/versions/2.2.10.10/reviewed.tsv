@@ -264,3 +264,20 @@ new_address	name	verdict	note
 0x006170DC	UX_SettingsCommonDataHandler	removed row: found at 0x6170dc (922 0x6143ec, 84 B)	hialign (922 vs 1010 above 0x600000): code equal incl. log-line immediates; only literal-pool words differ
 0x00617130	UX_LocalSettingsSyncHandler	removed row: found at 0x617130 (922 0x614440, 488 B)	hialign (922 vs 1010 above 0x600000): code equal incl. log-line immediates; only literal-pool words differ
 0x00464E48	literal_pool_0x464d50	equivalent	added unit 0x464e48 (212 B): literal pool of menu_scroll_to_opposite_end 0x464d50 (ported as menu_scroll_to_opposite_end_4649d0, line 1331; reviewed row 0x464D50); no code
+0x0046422C	Menu_common_data_handler	equivalent	wrong row: 2.2.9.22 0x463e04 is 2.2.10.10 0x464184 (both 1936 B to 0x464594 / 0x464914); mdiff equal except literal-pool words and log line numbers (auditlines clean)
+0x0046464E	FUN_0046422c	equivalent	2.2.9.22 0x46422c is inside Menu_common_data_handler (0x463e04..0x464594); its 2.2.10.10 copy is 0x4645ac inside 0x464184..0x464914, verified with that function
+0x00464F1C	menu_inject_event	equivalent	0x464f1c is menu_inject_event (2.2.9.22 0x464b9c): mdiff hunks are literal-pool words only; FUN_004649d0 (2.2.9.22 0x4649d0) is menu_scroll_to_opposite_end 0x464d50 + pool 0x464e48 + this head (reviewed rows 0x464D50/0x464E48). "%s" log key has no string xref: checker limit
+0x0050E50C	QuicklistWidget_MainPage_init	equivalent	2.2.10.10 row is 344 B short; the 2.2.9.22 tail from 0x50c1e4 is the moved piece at 0x50ea94 (reviewed row 0x50EA94); the rest matches
+0x00560E40	navigation_ui_create_calibrate_compass_page	equivalent	2.2.10.10 row is 76 B short; tail 0x560fb8.. ("Failed to create loading animation", line 935) tailcmp-equal to 2.2.9.22 0x55e6c4
+0x004D0568	FUN_004cce5e	equivalent	2.2.9.22 head 0x4cce5e..0x4cce98 moved to 0x4d052e (reviewed row 0x4D052E); remaining hunk is one literal-pool word
+0x004D1AA4	FUN_004ce2b0	equivalent	2.2.9.22 head 0x4ce2b0..0x4ce2e8 moved to 0x4d1a48 (reviewed row 0x4D1A48); rest equal
+0x004BD99C	FUN_004bbab8	equivalent	2.2.9.22 tail 0x4bbe2e (onboarding_process3_show) moved to 0x4bdd12 (reviewed row 0x4BDD12); rest equal
+0x00519B60	FUN_005172b0	equivalent	only the prologue differs (7 saved regs + 100 B frame vs 8 + 88 B); every sp offset and instruction after it is equal: compiler frame layout
+0x00506ECA	widget_news_expand_anim_ready_cb	equivalent	2.2.10.10 row runs 34 B into the literal pool; code equal
+0x004D021C	appBleStart	equivalent	hunks are literal-pool words after the return; code equal
+0x0056889C	navigation_inject_event	equivalent	all 9 hunks are literal-pool words inside the row (data decoded as code); code equal
+0x004B0170	_masterConnectCancel	equivalent	alloc-failure re-post (line 1529, retry cap 255, 500 ms) already ported in display_ble_master_connect_callbacks.c; GCC tests the cap as tst ~r,#0xff0000, so hunkcheck "const 255" is a checker limit
+0x004D0954	FUN_004cd154	equivalent	2.2.9.22 head 0x4cd154 moved to 0x4d08f2, tail 0x4cd6d4 to 0x4d0e78 (reviewed rows); the body (ble_diag_flush) differs only by the 36-byte ble_diag_link_t stride, already ported (peer_hash field)
+0x005CFEBC	conversate_ui_menu_focus_callback	ported	wrong row: 2.2.9.22 0x5cd23a is conversate_ui_action_menu_page_scroll_up, 2.2.10.10 0x5cfe86; readiness check ported in 97a1ac10f (conversate_ui_route_5b5b96.c)
+0x004B07C4	FUN_004aed10	equivalent	_ringConnOpenCommon: the adv-starve deferral (0x4b08d6, line 1796, storm-suppressed log, ring link idle, reconn guard) is ported in app_ble_central_proc_msg.c; hunkcheck "callee? 4b41ac" is a checker limit (ours: ble_master_adv_starve_gap_4b41ac)
+0x004AF778	_bleMasterScanStop	equivalent	the guard-hit adv-starve deferral (0x4af878, line 1271) is ported in app_ble_central_scan.c and calls ble_master_adv_starve_gap_4b41ac; other hunks are literal-pool words; "callee? 4b41ac" is a checker limit

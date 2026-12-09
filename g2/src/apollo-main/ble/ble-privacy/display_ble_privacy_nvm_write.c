@@ -140,10 +140,21 @@ uint8_t app_db_invalidate_nvm_slots(uint8_t addr_type,const uint8_t *addr,const 
  * 2.2.9.22 0x482098: log line only (1339). */
 static const char delete_function[]="AppDbDeleteRecord";
 uint8_t app_db_delete_record(uint8_t *record) {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x483368 (2.2.9.22 0x482098): a deleted bonded record counts as a cleared bond. */
+    uint8_t bonded=(record[0x2f]!=0u && record[0x30]!=0u && (record[0x2e]&0x0fu)!=0u) ? 1u : 0u;
+#endif
     uint8_t in_use=record[0x2f],valid=record[0x30];
     record[0x2f]=0u;
     record[0x30]=0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if(app_db_invalidate_nvm_slots(record[6],record,"AppDbDeleteRecord")!=0u) {
+        if(bonded!=0u) ble_diag_bond_cleared(1u); /* 2.2.10.10 0x4833ba */
+        return 1u;
+    }
+#else
     if(app_db_invalidate_nvm_slots(record[6],record,"AppDbDeleteRecord")!=0u) return 1u;
+#endif
     record[0x2f]=in_use;
     record[0x30]=valid;
     if(ext()) audio_log_extended(1u,module,source,delete_function,G2_FW_SINCE(2, 2, 10, 10, 1354u, G2_FW_SINCE(2, 2, 9, 22, 1339u, 990u)),

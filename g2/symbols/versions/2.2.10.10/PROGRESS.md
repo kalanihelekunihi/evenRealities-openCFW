@@ -1113,7 +1113,42 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3827372 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 06:05 CST: open tracker buckets, batch 1 (changed-real-todo)
+
+Refreshed the credit pipeline on the current ELF (fnmap1010, auditlines, logxref, credit1010, hunkcheck, credit1010;
+logs v221010/pipe-b0.log, pipe-b3.log). The stale 01:41 credit1010.out had real-todo 47; on the current ELF it was 27
+(changed-real) + 5 (remap-real). Each row was checked with a masked 922 vs 2.2.10.10 objdump diff (mdiff.py, filtered
+for immediate-only hunks by mdfilt.py) and, where needed, against our ELF.
+
+Ported (gated G2_FW_AT_LEAST(2,2,10,10), objdump-checked):
+- AppSlaveProcDmMsg (0x4c7958): DM event 0x79 no longer calls HciDrvRadioBoot(0) / DmDevReset (0x4c7f68).
+- widget_news_expand_anim_exec_cb (0x506e48): the expand box moves to (-1,-1): x0 + v * (-1 - x0) / 1000.
+- ble_diag_link_close (0x4cfaf4): the 0x10105 detail word is ORed with the peer address type (peer_hash & 3).
+- navigation_ui_update_map_texts (0x560cb0): sets both clock icons (a 0x20076b4c, b 0x20076adc) to the
+  work-method image (0x7a10d8 mode 1, else 0x796d8c) after the label alignment.
+- AppDbDeleteRecord (0x483368): a deleted record that was in use, valid and bonded calls ble_diag_bond_cleared(1)
+  (0x4d0148) after a successful NVM invalidation.
+
+Marked equivalent or wrong row (17 reviewed rows, notes in reviewed.tsv): Menu_common_data_handler and FUN_0046422c
+(real start 0x464184), menu_inject_event / FUN_004649d0, QuicklistWidget_MainPage_init, calibrate_compass_page,
+FUN_004cce5e, FUN_004ce2b0, FUN_004bbab8, FUN_004cd154 (moved heads/tails already reviewed), FUN_005172b0 (frame only),
+widget_news_expand_anim_ready_cb, appBleStart, navigation_inject_event (literal pools), _masterConnectCancel,
+_ringConnOpenCommon, _bleMasterScanStop (already ported; hunkcheck const/callee misses are checker limits),
+conversate_ui_menu_focus_callback (wrong row, ported in 97a1ac10f).
+
+Correction: reviewed row 0x560FB8 calls that address a literal pool; it is the code tail of
+navigation_ui_create_calibrate_compass_page (verified equal to 2.2.9.22 0x55e6c4). The verdict stands.
+
+After: changed-real-todo 7, remap-real-todo 4, remap-log-unres 0 (others unchanged).
+- Bar t53 (BARDONE 06:08, log v221010/bar-t53.log): 922 bin identical to t2 (and t52), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3827468 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 2.2.10.10 functions.tsv pairs Menu_common_data_handler 2.2.9.22 0x463E04 with 0x46422C; the real start is 0x464184.
+  FUN_0046422c (2.2.9.22 0x46422C) is not a function start (inside Menu_common_data_handler).
+- 2.2.10.10 functions.tsv QuicklistWidget_MainPage_init, navigation_ui_create_calibrate_compass_page, FUN_004bbab8 sizes
+  are short, and FUN_004cce5e / FUN_004ce2b0 / FUN_004cd154 starts are late (their heads moved to separate functions).
 - 2.2.10.10 functions.tsv names 2.2.9.22 0x5cd23a / 0x5cd294 as conversate menu focus/event callbacks
   (conversate_ui_menu_focus_callback mapped to 0x5cfebc); they are conversate_ui_action_menu_page_scroll_up /
   scroll_down, and their 2.2.10.10 starts are 0x5cfe86 / 0x5cff2c.

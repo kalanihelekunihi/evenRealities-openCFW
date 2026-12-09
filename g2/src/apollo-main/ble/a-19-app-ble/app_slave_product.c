@@ -475,8 +475,11 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
 #if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22)
         ble_diag_reset_begin(((const uint8_t *)(const void *)msg)[4]); /* 2.2.7.14 0x4b6642; gone in 2.2.9.22 (0x4c5e3e) */
 #endif
+#if !G2_FW_AT_LEAST(2, 2, 10, 10)
         HciDrvRadioBoot(0u);
         DmDevReset();
+#endif
+        /* 2.2.10.10 0x4c7f68 (2.2.9.22 0x4c5e3e): the hardware-error case no longer reboots the radio here. */
         break;
 
     default:

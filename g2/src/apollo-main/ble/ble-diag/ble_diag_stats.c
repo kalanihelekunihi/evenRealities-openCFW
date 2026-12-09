@@ -854,6 +854,9 @@ void ble_diag_link_close(uint8_t link, uint8_t reason, uint8_t stage, uint32_t d
     uint16_t conn_reason = l->reason;
     uint32_t open_count = l->open_count;
     uint32_t conn_count = l->conn_count;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    uint16_t addr_type = (uint16_t)(l->peer_hash & 3u); /* 2.2.10.10 0x4cfbb0: peer address type */
+#endif
     l->ready = 0u;
     if (role >= 0) {
         ble_diag_role[role].up_ms = now + ble_diag_role[role].up_ms - l->open_tick;
@@ -862,6 +865,7 @@ void ble_diag_link_close(uint8_t link, uint8_t reason, uint8_t stage, uint32_t d
     irq_restore(primask);
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
     ble_diag_stall3_end_unlinked(); /* 2.2.10.10 0x4cfc10 */
+    detail |= addr_type;            /* 2.2.10.10 0x4cfc18: 0x10105 detail word carries the address type */
 #endif
     ble_diag_emit(0x10105u, link, state, 0u, open_count, conn_count, reason, rssi_word, up_s, detail);
     if (ready == 0u && connecting != 0u)

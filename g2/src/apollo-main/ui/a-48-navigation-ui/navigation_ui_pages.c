@@ -342,17 +342,31 @@ void navigation_ui_update_map_texts_5464b8(void)
                            LV_ALIGN_OUT_LEFT_MID, -16, 0);
     if (info->navigate_work_method == 1u) {
         audio_uart_page_43ded4(g2_navigation_b_text_148_label_20074770, LV_OBJ_FLAG_HIDDEN);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        /* 2.2.10.10 0x560d6a (navigation_ui_update_map_texts 0x560cb0): the clock icons now follow the work method. */
+        audio_uart_page_498680(g2_navigation_a_clock_icon_200747e4, g2_navigation_img_clock_mode1_7747c8);
+#endif
     } else {
         audio_uart_page_43dfa4(g2_navigation_b_text_148_label_20074770, LV_OBJ_FLAG_HIDDEN);
         audio_uart_page_43f6d6(g2_navigation_b_text_148_label_20074770, g2_navigation_b_text_c8_label_20074768,
                                LV_ALIGN_OUT_LEFT_MID, -16, 0);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        audio_uart_page_498680(g2_navigation_a_clock_icon_200747e4, g2_navigation_img_clock_76a86c); /* 2.2.10.10 0x560d98 */
+#endif
     }
-    if (info->navigate_work_method == 1u)
+    if (info->navigate_work_method == 1u) {
         audio_uart_page_43f6d6(g2_navigation_b_text_108_label_20074778, g2_navigation_b_text_c8_label_20074768,
                                LV_ALIGN_OUT_LEFT_MID, -16, 0);
-    else
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        audio_uart_page_498680(g2_navigation_b_clock_icon_20074774, g2_navigation_img_clock_mode1_7747c8); /* 2.2.10.10 0x560dc0 */
+#endif
+    } else {
         audio_uart_page_43f6d6(g2_navigation_b_text_108_label_20074778, g2_navigation_b_text_148_label_20074770,
                                LV_ALIGN_OUT_LEFT_MID, -16, 0);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        audio_uart_page_498680(g2_navigation_b_clock_icon_20074774, g2_navigation_img_clock_76a86c); /* 2.2.10.10 0x560de0 */
+#endif
+    }
     audio_uart_page_49942e(g2_navigation_a_text_88_label_200747dc, info->spend_time);
     audio_uart_page_49942e(g2_navigation_a_text_c8_label_200747d8, info->remain_distance);
     audio_uart_page_43f6b8(g2_navigation_a_text_88_label_200747dc, LV_ALIGN_TOP_RIGHT, 0, 0);

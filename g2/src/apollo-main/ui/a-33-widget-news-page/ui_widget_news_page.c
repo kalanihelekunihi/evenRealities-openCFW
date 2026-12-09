@@ -755,8 +755,14 @@ void widget_news_expand_anim_exec_cb_4f1280(void *obj, int32_t v)
     int32_t y0 = g2_news_expand_y_20074ecc;
     int32_t w0 = g2_news_expand_w_20074ed0;
     int32_t h0 = g2_news_expand_h_20074ed4;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 2.2.10.10 0x506e48 (2.2.9.22 0x5045a4): the box now moves to (-1,-1) instead of (0,0). */
+    audio_lv_object_position_43f09a(obj, (v * (-1 - g2_news_expand_x_20074ec8)) / 1000 + x0,
+                                    (v * (-1 - g2_news_expand_y_20074ecc)) / 1000 + y0);
+#else
     audio_lv_object_position_43f09a(obj, (v * g2_news_expand_x_20074ec8) / -1000 + x0,
                                     (v * g2_news_expand_y_20074ecc) / -1000 + y0);
+#endif
     audio_lv_object_size_call_43f4c0(obj, (v * (SCREEN_W - g2_news_expand_w_20074ed0)) / 1000 + w0,
                                      (v * (SCREEN_H - g2_news_expand_h_20074ed4)) / 1000 + h0);
 }
