@@ -191,6 +191,109 @@ static uint32_t image_cf(const g2_lv_image_header_t *header)
     return (header->magic_cf_flags >> 8) & 0xffu;
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 dashboard long-press hint (stock 0x4aae0e..0x4aaf8c): two long presses within 10 s on the
+ * dashboard show the "tap, then long press" system hint once per window; opening the menu from the
+ * dashboard disables it for the session (dashboard_page_event_handler). All dashboard.c log lines +51. */
+extern uint32_t osKernelGetTickCount(void);
+extern uint32_t audio_uart_page_460084(const char *key);                   /* lv_i18n_get_singular_id */
+extern const char *audio_uart_page_45fffe(const char *key, uint32_t index); /* lv_i18n_get_singular_by_idx */
+extern int32_t system_hint_show(const char *text, const void *icon_src);
+struct g2_lp_hint_icon {
+    uint32_t header, dimensions, stride, data_size;
+    const uint8_t *data;
+    uint32_t reserved0, reserved1;
+};
+static const uint8_t lp_hint_icon_pixels[0x240] __attribute__((aligned(4))) = { /* 2.3.0.24 ROM 0x6cf9a0, 24x24 L8 */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd,
+    0xfd, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd,
+    0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd,
+    0xfd, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0xfd, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0xfd, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0xfd, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0xfd,
+    0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00,
+    0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00,
+    0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd, 0xfd,
+    0xfd, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+static const struct g2_lp_hint_icon lp_hint_icon = { /* 2.3.0.24 ROM 0x7a0444 */
+    0x619u, 0x00180018u, 0x18u, 0x240u, lp_hint_icon_pixels, 0u, 0u
+};
+static const char lp_fn[] = "dashboard_lp_hint_on_long_press"; /* 2.3.0.24 ROM 0x793378 */
+static const char lp_dropped[] = "long press dropped: hint already shown in this window"; /* 2.3.0.24 ROM 0x74afdc */
+static const char lp_dropped_short[] = "[dashboard]long press dropped: hint already shown in this window"; /* 2.3.0.24 ROM 0x72ad48 */
+static const char lp_show[] = "long press x%d within %dms, show tap-then-long-press hint"; /* 2.3.0.24 ROM 0x73fd38 */
+static const char lp_show_short[] = "[dashboard]long press x%d within %dms, show tap-then-long-press hint"; /* 2.3.0.24 ROM 0x721eb4 */
+static const char lp_failed[] = "show long press hint failed"; /* 2.3.0.24 ROM 0x79fcf0 */
+static const char lp_failed_short[] = "[dashboard]show long press hint failed"; /* 2.3.0.24 ROM 0x77b49c */
+static const char lp_hint_id[] = "ID_GENERAL_TAP_LONG_PRESS_HINT"; /* 2.3.0.24 ROM 0x793398 */
+#define LP_HINT_WINDOW_MS 10000u
+#define LP_HINT_PRESSES 2u
+static uint8_t lp_window_active;   /* 2.3.0.24 RAM 0x2007842d */
+static uint32_t lp_window_start;   /* 2.3.0.24 RAM 0x200776dc */
+static uint8_t lp_press_count;     /* 2.3.0.24 RAM 0x2007842e */
+uint8_t g2_dashboard_lp_hint_disabled; /* 2.3.0.24 RAM 0x2007842f, set by dashboard_page_event_handler */
+
+/* 2.3.0.24 0x4aae0e: called on dashboard UI init and exit. */
+void dashboard_lp_hint_reset(void)
+{
+    lp_window_active = 0u;
+    lp_window_start = 0u;
+    lp_press_count = 0u;
+    g2_dashboard_lp_hint_disabled = 0u;
+}
+
+/* 2.3.0.24 0x4aae30 dashboard_lp_hint_on_long_press (page event 8 on the master). */
+void dashboard_lp_hint_on_long_press(void)
+{
+    if (g2_dashboard_lp_hint_disabled != 0u)
+        return;
+    uint32_t now = osKernelGetTickCount();
+    if (lp_window_active == 0u || (int32_t)(now - lp_window_start) >= (int32_t)LP_HINT_WINDOW_MS) {
+        lp_window_active = 1u;
+        lp_window_start = now;
+        lp_press_count = 0u;
+    }
+    if (lp_press_count >= LP_HINT_PRESSES) {
+        log0(4u, lp_fn, 99u, lp_dropped, lp_dropped_short);
+        return;
+    }
+    lp_press_count++;
+    if (lp_press_count != LP_HINT_PRESSES)
+        return;
+    log2(3u, lp_fn, 105u, lp_show, lp_show_short, LP_HINT_PRESSES, LP_HINT_WINDOW_MS);
+    const char *text = audio_uart_page_45fffe(lp_hint_id, audio_uart_page_460084(lp_hint_id));
+    if (system_hint_show(text, &lp_hint_icon) != 0)
+        log0(2u, lp_fn, 107u, lp_failed, lp_failed_short);
+}
+#endif
+
 /* LVGL lv_obj_style_gen.h static inline getters kept out of line in this TU;
  * the lv_color_t result comes back in r0. */
 uint32_t lv_obj_get_style_bg_color_49c070(void *obj, uint32_t part)
@@ -226,9 +329,10 @@ void dashboard_data_reset_49c0b0(void)
     health_page_reset_4fb1f2();
 }
 
+/* 2.3.0.24 0x4ab0d0 (functions.tsv splits it at the serialize call): lines 222/236/239. */
 void dashboard_send_notification_status_to_app_49c146(uint32_t unread_count)
 {
-    log1(4u, send_fn, G2_FW_SINCE(2, 2, 9, 22, 171u, 138u), send_msg, send_msg_short, unread_count);
+    log1(4u, send_fn, G2_FW_SINCE(2, 3, 0, 24, 222u, G2_FW_SINCE(2, 2, 9, 22, 171u, 138u)), send_msg, send_msg_short, unread_count);
     g2_dashboard_app_msg_t msg;
     audio_uart_lv_memzero_48949c(&msg, sizeof(msg));
     msg.package_id = g2_dashboard_package_id;
@@ -238,15 +342,15 @@ void dashboard_send_notification_status_to_app_49c146(uint32_t unread_count)
     msg.payload[0] = unread_count;
     int32_t ret = dashboard_send_to_app_serialize_4ff09c(&msg);
     if (ret != 0)
-        log1(3u, send_fn, G2_FW_SINCE(2, 2, 9, 22, 185u, 152u), send_failed, send_failed_short, (uint32_t)ret);
+        log1(3u, send_fn, G2_FW_SINCE(2, 3, 0, 24, 236u, G2_FW_SINCE(2, 2, 9, 22, 185u, 152u)), send_failed, send_failed_short, (uint32_t)ret);
     else
-        log2(4u, send_fn, G2_FW_SINCE(2, 2, 9, 22, 188u, 155u), send_ok, send_ok_short, msg.package_id, unread_count);
+        log2(4u, send_fn, G2_FW_SINCE(2, 3, 0, 24, 239u, G2_FW_SINCE(2, 2, 9, 22, 188u, 155u)), send_ok, send_ok_short, msg.package_id, unread_count);
 }
 
 void dashboard_send_initial_notification_status_to_app_49c25a(void)
 {
     uint32_t unread_count = audio_settings_unread_message_count();
-    log1(4u, initial_fn, G2_FW_SINCE(2, 2, 9, 22, 200u, 167u), initial_msg, initial_msg_short, unread_count);
+    log1(4u, initial_fn, G2_FW_SINCE(2, 3, 0, 24, 251u, G2_FW_SINCE(2, 2, 9, 22, 200u, 167u)), initial_msg, initial_msg_short, unread_count);
     dashboard_send_notification_status_to_app_49c146(unread_count);
 }
 
@@ -255,17 +359,17 @@ void dashboard_send_initial_notification_status_to_app_49c25a(void)
 void dashboard_msg_count_callback_49c2b0(uint32_t event_type, const uint8_t *data)
 {
     if (data == NULL) {
-        log0(1u, msg_count_fn, G2_FW_SINCE(2, 2, 9, 22, 214u, 181u), msg_count_null, msg_count_null_short);
+        log0(1u, msg_count_fn, G2_FW_SINCE(2, 3, 0, 24, 265u, G2_FW_SINCE(2, 2, 9, 22, 214u, 181u)), msg_count_null, msg_count_null_short);
         return;
     }
     uint8_t count = data[0];
-    log2(4u, msg_count_fn, G2_FW_SINCE(2, 2, 9, 22, 219u, 186u), msg_count_msg, msg_count_msg_short, event_type, count);
+    log2(4u, msg_count_fn, G2_FW_SINCE(2, 3, 0, 24, 270u, G2_FW_SINCE(2, 2, 9, 22, 219u, 186u)), msg_count_msg, msg_count_msg_short, event_type, count);
     if ((uint8_t)audio_uart_service_mode() == 1u && audio_log_wake_allowed() == 1u &&
         audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
         dashboard_send_notification_status_to_app_49c146(count);
         uint8_t frame = update_msg_count;
         uint32_t ret = audio_uart_master_display_refresh(1u, &frame, 1u, 0u);
-        log1(4u, msg_count_fn, G2_FW_SINCE(2, 2, 9, 22, 229u, 196u), update_ret, update_ret_short, ret);
+        log1(4u, msg_count_fn, G2_FW_SINCE(2, 3, 0, 24, 280u, G2_FW_SINCE(2, 2, 9, 22, 229u, 196u)), update_ret, update_ret_short, ret);
     }
 }
 
@@ -274,27 +378,27 @@ void dashboard_msg_count_callback_49c2b0(uint32_t event_type, const uint8_t *dat
 void dashboard_battery_callback_49c3d8(uint32_t event_type, const uint32_t *data)
 {
     if (data == NULL) {
-        log0(1u, battery_fn, G2_FW_SINCE(2, 2, 9, 22, 241u, 208u), battery_null, battery_null_short);
+        log0(1u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 292u, G2_FW_SINCE(2, 2, 9, 22, 241u, 208u)), battery_null, battery_null_short);
         return;
     }
     uint32_t value = *data;
-    log2(4u, battery_fn, G2_FW_SINCE(2, 2, 9, 22, 246u, 213u), battery_msg, battery_msg_short, event_type, value);
+    log2(4u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 297u, G2_FW_SINCE(2, 2, 9, 22, 246u, 213u)), battery_msg, battery_msg_short, event_type, value);
     if (event_type == 0u) {
         if (audio_uart_device_role_get() == 1u && audio_log_wake_allowed() == 1u &&
             audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
             uint8_t frame = update_battery_level;
             uint32_t ret = audio_uart_master_display_refresh(1u, &frame, 1u, 0u);
-            log1(4u, battery_fn, G2_FW_SINCE(2, 2, 9, 22, 254u, 221u), update_ret, update_ret_short, ret);
+            log1(4u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 305u, G2_FW_SINCE(2, 2, 9, 22, 254u, 221u)), update_ret, update_ret_short, ret);
         }
     } else if (event_type == 1u) {
         if (audio_uart_device_role_get() == 1u && audio_log_wake_allowed() == 1u &&
             audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
             uint8_t frame = update_battery_charge;
             uint32_t ret = audio_uart_master_display_refresh(1u, &frame, 1u, 0u);
-            log1(4u, battery_fn, G2_FW_SINCE(2, 2, 9, 22, 263u, 230u), update_ret, update_ret_short, ret);
+            log1(4u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 314u, G2_FW_SINCE(2, 2, 9, 22, 263u, 230u)), update_ret, update_ret_short, ret);
         }
     } else {
-        log1(2u, battery_fn, G2_FW_SINCE(2, 2, 9, 22, 268u, 235u), battery_unknown, battery_unknown_short, event_type);
+        log1(2u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 319u, G2_FW_SINCE(2, 2, 9, 22, 268u, 235u)), battery_unknown, battery_unknown_short, event_type);
     }
 }
 
@@ -306,7 +410,7 @@ uint8_t dashboard_ring_battery_level_get_49c5bc(void)
 /* Ring battery callback: on event 0 push {0x13, 4, level} to the dashboard app. */
 void dashboard_ring_battery_callback_49c5c4(uint32_t event_type, const uint8_t *data)
 {
-    log2(3u, ring_fn, G2_FW_SINCE(2, 2, 9, 22, 284u, 251u), ring_msg, ring_msg_short, event_type, data[0]);
+    log2(3u, ring_fn, G2_FW_SINCE(2, 3, 0, 24, 335u, G2_FW_SINCE(2, 2, 9, 22, 284u, 251u)), ring_msg, ring_msg_short, event_type, data[0]);
     if (event_type == 0u && audio_log_wake_allowed() == 1u &&
         audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
         uint8_t frame[3];
@@ -321,24 +425,24 @@ void dashboard_ring_battery_callback_49c5c4(uint32_t event_type, const uint8_t *
 
 void dashboard_clear_stock_ui_data_49c668(void)
 {
-    log0(4u, stock_fn, G2_FW_SINCE(2, 2, 9, 22, 302u, 269u), stock_begin, stock_begin_short);
+    log0(4u, stock_fn, G2_FW_SINCE(2, 3, 0, 24, 353u, G2_FW_SINCE(2, 2, 9, 22, 302u, 269u)), stock_begin, stock_begin_short);
     stock_page_clear_4e9fde();
     audio_uart_buffer_zero(g2_dashboard_stock_data_a, sizeof(g2_dashboard_stock_data_a), 0u);
     audio_uart_buffer_zero(g2_dashboard_stock_data_b, sizeof(g2_dashboard_stock_data_b), 0u);
     audio_uart_buffer_zero(g2_dashboard_stock_data_c, sizeof(g2_dashboard_stock_data_c), 0u);
-    log0(4u, stock_fn, G2_FW_SINCE(2, 2, 9, 22, 314u, 281u), stock_done, stock_done_short);
+    log0(4u, stock_fn, G2_FW_SINCE(2, 3, 0, 24, 365u, G2_FW_SINCE(2, 2, 9, 22, 314u, 281u)), stock_done, stock_done_short);
 }
 
 void dashboard_clear_calendar_ui_data_49c728(void)
 {
-    log0(4u, calendar_fn, G2_FW_SINCE(2, 2, 9, 22, 322u, 289u), calendar_begin, calendar_begin_short);
+    log0(4u, calendar_fn, G2_FW_SINCE(2, 3, 0, 24, 373u, G2_FW_SINCE(2, 2, 9, 22, 322u, 289u)), calendar_begin, calendar_begin_short);
     (void)osMutexAcquire(g2_dashboard_mutex, UINT32_MAX);
     *(uint16_t *)(void *)g2_dashboard_calendar_events = 0u;
     audio_uart_buffer_zero(g2_dashboard_calendar_events + 4, 0x1080u, 0u);
     audio_uart_buffer_zero(g2_dashboard_calendar_data_a, sizeof(g2_dashboard_calendar_data_a), 0u);
     audio_uart_buffer_zero(g2_dashboard_calendar_data_b, sizeof(g2_dashboard_calendar_data_b), 0u);
     (void)osMutexRelease(g2_dashboard_mutex);
-    log0(4u, calendar_fn, G2_FW_SINCE(2, 2, 9, 22, 338u, 305u), calendar_done, calendar_done_short);
+    log0(4u, calendar_fn, G2_FW_SINCE(2, 3, 0, 24, 389u, G2_FW_SINCE(2, 2, 9, 22, 338u, 305u)), calendar_done, calendar_done_short);
 }
 
 /* White tile indicators -> grey, opaque. */
@@ -353,11 +457,11 @@ void darken_tile_indicators_49c7fe(void)
             continue;
         audio_uart_page_44127e(tile, audio_uart_page_44104c(DASHBOARD_GREY), 0u);
         audio_uart_page_44129e(tile, 0xffu, 0u);
-        log1(4u, darken_tiles_fn, G2_FW_SINCE(2, 2, 9, 22, 374u, 341u), darken_tile_msg, darken_tile_msg_short, (uint32_t)i);
+        log1(4u, darken_tiles_fn, G2_FW_SINCE(2, 3, 0, 24, 425u, G2_FW_SINCE(2, 2, 9, 22, 374u, 341u)), darken_tile_msg, darken_tile_msg_short, (uint32_t)i);
     }
 }
 
-/* Grey tile indicators -> white, opaque. */
+/* Grey tile indicators -> white, opaque. 2.3.0.24 0x4ab83c: line 440. */
 void resume_tile_indicators_49c89e(void)
 {
     for (int32_t i = 0; i < g2_dashboard_tile_indicator_count; i++) {
@@ -369,13 +473,13 @@ void resume_tile_indicators_49c89e(void)
             continue;
         audio_uart_page_44127e(tile, audio_uart_page_44104c(DASHBOARD_WHITE), 0u);
         audio_uart_page_44129e(tile, 0xffu, 0u);
-        log1(4u, resume_tiles_fn, G2_FW_SINCE(2, 2, 9, 22, 389u, 356u), resume_tile_msg, resume_tile_msg_short, (uint32_t)i);
+        log1(4u, resume_tiles_fn, G2_FW_SINCE(2, 3, 0, 24, 440u, G2_FW_SINCE(2, 2, 9, 22, 389u, 356u)), resume_tile_msg, resume_tile_msg_short, (uint32_t)i);
     }
 }
 
 /* Grey out a widget tree: border grey, white text grey, indexed images recoloured
  * grey at full opacity, L8 images at opacity 0x40. The border colour is read
- * first and discarded. */
+ * first and discarded. 2.3.0.24 0x4ab90c: lines 481/485/490. */
 void darken_widget_colors_recursive_49c93e(void *obj)
 {
     if (obj == NULL)
@@ -393,13 +497,13 @@ void darken_widget_colors_recursive_49c93e(void *obj)
                 if (image_cf(&header) >= LV_CF_I1 && image_cf(&header) <= LV_CF_I8) {
                     lv_obj_set_style_image_recolor_4413de(obj, audio_uart_page_441068(0x33u, 0x33u, 0x33u), 0u);
                     lv_obj_set_style_image_recolor_opa_4413fe(obj, 0xffu, 0u);
-                    log1(4u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 430u, 397u), indexed_dark, indexed_dark_short, image_cf(&header));
+                    log1(4u, darken_fn, G2_FW_SINCE(2, 3, 0, 24, 481u, G2_FW_SINCE(2, 2, 9, 22, 430u, 397u)), indexed_dark, indexed_dark_short, image_cf(&header));
                 } else if (image_cf(&header) == LV_CF_L8) {
                     audio_uart_page_4413ce(obj, 0x40u, 0u);
-                    log1(4u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 434u, 401u), l8_dark, l8_dark_short, image_cf(&header));
+                    log1(4u, darken_fn, G2_FW_SINCE(2, 3, 0, 24, 485u, G2_FW_SINCE(2, 2, 9, 22, 434u, 401u)), l8_dark, l8_dark_short, image_cf(&header));
                 }
             } else {
-                log0(2u, darken_fn, G2_FW_SINCE(2, 2, 9, 22, 439u, 406u), no_info, no_info_short);
+                log0(2u, darken_fn, G2_FW_SINCE(2, 3, 0, 24, 490u, G2_FW_SINCE(2, 2, 9, 22, 439u, 406u)), no_info, no_info_short);
             }
         }
     }
@@ -413,6 +517,7 @@ void darken_widget_colors_recursive_49c93e(void *obj)
 
 /* Inverse of the darken pass: border white, grey text white, indexed images
  * recoloured white, L8 images back to full opacity. */
+/* 2.3.0.24 0x4abb3c: lines 536/540/545. */
 void resume_widget_colors_recursive_49cb50(void *obj)
 {
     if (obj == NULL)
@@ -429,13 +534,13 @@ void resume_widget_colors_recursive_49cb50(void *obj)
                 if (image_cf(&header) >= LV_CF_I1 && image_cf(&header) <= LV_CF_I8) {
                     lv_obj_set_style_image_recolor_4413de(obj, audio_uart_page_441068(0xffu, 0xffu, 0xffu), 0u);
                     lv_obj_set_style_image_recolor_opa_4413fe(obj, 0xffu, 0u);
-                    log1(4u, resume_fn, G2_FW_SINCE(2, 2, 9, 22, 485u, 452u), indexed_resume, indexed_resume_short, image_cf(&header));
+                    log1(4u, resume_fn, G2_FW_SINCE(2, 3, 0, 24, 536u, G2_FW_SINCE(2, 2, 9, 22, 485u, 452u)), indexed_resume, indexed_resume_short, image_cf(&header));
                 } else if (image_cf(&header) == LV_CF_L8) {
                     audio_uart_page_4413ce(obj, 0xffu, 0u);
-                    log1(4u, resume_fn, G2_FW_SINCE(2, 2, 9, 22, 489u, 456u), l8_resume, l8_resume_short, image_cf(&header));
+                    log1(4u, resume_fn, G2_FW_SINCE(2, 3, 0, 24, 540u, G2_FW_SINCE(2, 2, 9, 22, 489u, 456u)), l8_resume, l8_resume_short, image_cf(&header));
                 }
             } else {
-                log0(2u, resume_fn, G2_FW_SINCE(2, 2, 9, 22, 494u, 461u), no_info, no_info_short);
+                log0(2u, resume_fn, G2_FW_SINCE(2, 3, 0, 24, 545u, G2_FW_SINCE(2, 2, 9, 22, 494u, 461u)), no_info, no_info_short);
             }
         }
     }

@@ -675,3 +675,44 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 17:35 CST: dashboard (dashboard.c lines, long-press hint, page/UI handlers)
+
+- dashboard.c log lines are all +51 against 2.2.10.10 (llcmp over the whole unit). The common data handler and
+  dashboard_async_update_data are also +51, BleConnectStatusNotifyCallback is +74 and Dashboard_ui_event_handler +75.
+  Bodies are otherwise unchanged apart from literal pools (normalized diffs).
+- New in dashboard.c (stock 0x4aae0e..0x4aaf8c):
+  - dashboard_lp_hint_reset 0x4aae0e clears the window flag, window start tick, press count and the
+    "disabled" byte (RAM 0x2007842d, 0x200776dc, 0x2007842e, 0x2007842f).
+  - dashboard_lp_hint_on_long_press 0x4aae30: if the hint is not disabled, a 10 s window counts long presses.
+    The second press logs line 105 and calls system_hint_show(ID_GENERAL_TAP_LONG_PRESS_HINT text, 24x24 L8 icon
+    0x7a0444 / pixels 0x6cf9a0); a failure logs line 107; further presses in the window log line 99.
+  - 0x4aaf7e is the existing dashboard_take_pending_peer_tile_index body (the 2.2.10.10 row FUN_004a9616 starts
+    with it); 0x4aaf8c is dashboard_sync_tile_index_to_peer (line 163).
+- dashboard_page_event_handler 0x4ad1b4:
+  - foreground: 0x111 (brightness) and 0x113 (system hint) do not dim the dashboard. Foreground 3 (menu) on the
+    master disables the hint, logging line 1014 once.
+  - new event 0x52 (menu switched in): master and app 3 disable the hint (line 1027).
+  - new event 8 (long press): master calls dashboard_lp_hint_on_long_press.
+  - lines 1001/1003/1036/1118.
+- Dashboard_ui_event_handler 0x4ad7e4 calls dashboard_lp_hint_reset on init (after the darkened flag is cleared)
+  and on exit (after the exit log).
+- dashboard_reset_auto_close_timeout 0x4ab066: line 210.
+- dashboard_async_update_data uses DL(x); its derived pairs are in the new const_derived.tsv.
+- Line check (v230024/scratch/lchk_dash.py plus the update_stock/update_schedule helpers): OK for all 20
+  functions. The 0x111/0x113 test compiles to `bic #2; cmp #0x111`.
+- FOR KALANI (2.2.10.10, not changed): stock 2.2.10.10 already skips the darken for foreground 0x111
+  (0x4acb8a); stock 2.2.9.22 does not (0x4ab84e). Our 1010 build has the 922 behaviour, so the brightness app
+  dims the dashboard there. Changing it would be a 1010 correction (tag unchanged; not done).
+- Wrong splits (functions.tsv not edited):
+  - row dashboard_send_notification_status_to_app 0x4ab142 is the tail of the function at 0x4ab0d0, so it stays
+    changed-todo;
+  - the removed-noC row FUN_004ab142 (2.2.10.10 0x4ac476, 686 B) is the tail of 2.2.10.10
+    dashboard_async_update_data, which this batch covers.
+- Tracker (track6-y): changed-todo 254 -> 250, changed-done 200 -> 207, changed-noC 65 -> 62,
+  const-todo 108 -> 99, const-done 40 -> 49; added covered 59 -> 60 of 120 (uncovered 14546 -> 14164 B).
+
+- Bar u20 (17:32-17:38 CST, log v230024/bar-u20.log, TOOLCHECK line first: tools/build sha 6a8df74c unchanged,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
