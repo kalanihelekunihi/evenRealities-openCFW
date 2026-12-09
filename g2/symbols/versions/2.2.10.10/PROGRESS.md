@@ -781,6 +781,24 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824628 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 02:21 CST: appSecRspLtk diag peer tag; real-todo range re-pairs
+- Stock 2.2.10.10 appSecRspLtk (0x4c6b38..0x4c6c02, slave_resolve.c audio_ble_slave_resolve_4b36b2): after the
+  LTK FOUND / NOT FOUND log, tag diag link 1 with the peer: ble_diag_link_peer_set(1, 1 found / 2 not found,
+  DmConnPeerAddr(connId)) (0x4cd736 is DmConnPeerAddr, 0x4cef92 ble_diag_link_peer_set). Lines 449/462 were
+  already right. Ported, gated 2.2.10.10; quick build objdump: bl DmConnPeerAddr, movs r0,#1, movs r1,#1 / #2,
+  bl ble_diag_link_peer_set before DmSecLtkRsp on both paths.
+- New tool v221010/repair.py widens a real-todo window back to its enclosing prologue and re-pairs it
+  (splitpair + nontriv). Results: FUN_005bec90 (922 0x5cff24 -> 1010 0x5d2c14) identical (0 hunks);
+  _masterScan (922 0x4ae418 -> 1010 0x4af99c) 0 nontrivial hunks (its 3 lines were done at t31);
+  quicklist_handle_full_update only literal-pool hunks after the pop; find_ui_DataHandler_by_id 0 nontrivial
+  (1 log site still to check). Recorded in reviewed.tsv. Still real after re-pairing (worked next):
+  evenhub_ui_event_handler, inputEventDataHandler, Menu_common_data_handler / FUN_0046422c,
+  SVC_CodecCheckAndUpgrade, smpLogByteArray, FUN_0044454a, FUN_00545844; FUN_0055e710, _Scanf and
+  display_foreground_app_running need hand pairing; conversate_ui_menu_focus_callback is the menu-focus item.
+- Bar t36 (BARDONE 02:25, log v221010/bar-t36.log): 922 bin identical to t2 (and t35), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824660 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
