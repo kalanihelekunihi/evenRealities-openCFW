@@ -90,3 +90,114 @@
     0x4ae50a, which sits inside added body 0x4ae3d8. It waits on porting the added functions.
   - Menu focus animation, navigation map page, the 91 added functions, the 105 unwritten log moves, and the
     49 unequal-count rows.
+
+## 2026-12-08 18:28 CST: verification of the 504-line batch (891fd3d07)
+- Result: no wrong site found, so no stop. Every patched site checked carries the stock 2.2.10.10 line, and no
+  changed function gained or lost a log call.
+- Whole batch, object level (build/ws-app-20261122/v221010/objdiff1010.py, objdiff1010.out): every apollo-main .c
+  changed by the 1010 commits (85 files), 2.2.10.10 object against 2.2.9.22 object, function by function.
+  - 597 functions identical, 163 differ only in immediate operands, with the same instruction count (so the same
+    bl and log-call count), and every immediate change is a written loglines.tsv move (old -> new).
+  - 505 immediate changes for 504 written sites: _bleEm9305Dfu's "[DFU] attempt failed" call is one source site
+    that clang emits twice (loop unrolled, the same in the 922 build), 486 -> 489 in both copies.
+  - 3 written moves change no instruction: conversate_request_display 128->132 and 132->136 sit in the hand-ported
+    body (its own row below), and News_Widget_ext_init 2270->2272 sits in a block clang drops as dead (index is
+    zeroed just before; the 922 object has no 2270 either).
+  - The only other differences are the 5 intended hand ports: audio_conversate_report_5b02e4,
+    the ANCS value update 4bee5a, audio_ble_ota_message_body (the OTA flush), audio_ble_master_message (ring
+    proc msg), and appSlaveResolvedAddrInd (lines 788/804/814/978, set by hand rather than by lpatch).
+- Key level against stock (auditlines.py, a parser over every audio_log_extended call): 180 written sites resolve
+  on both sides by (function string, message string), and all 180 have the stock 2.2.10.10 line. The parser
+  shows getRunningAppID with 2 of its 4 calls on our side, in the 922 audit as well, so that's a parser limit:
+  both resolved lines (681/685) are right, and the object check covers the other two (634->676, 649->691).
+  Across the 162 functions with written moves, the per-function count of resolved log calls is the same in our
+  922 and 1010 builds.
+- Of the 291 line mismatches the audit lists against stock 1010, 199 are sites we still carry at the 922 line,
+  waiting on the 105 unwritten moves, the 49 unequal-count rows and unported functions. The other 92 show the
+  same mismatch in our 922 build against stock 922 (functions that are not identical, and duplicate inlined
+  copies), so the batch did not cause them.
+- Sample, 30 sites in 30 different source files. Each row gives the stock function and our symbol, the message,
+  the move, the stock line lists, our bl count in 922/1010, and the stock log-call count in 922/1010:
+
+| our file (stock file) | stock fn / our symbol | message | move | stock lines | counts |
+|---|---|---|---|---|---|
+| app_ble_central_events.c (app_ble_central.c) | APP_MasterCancelRingConnectRetry / `APP_MasterCancelRingConnectRetry` | `APP_MasterCancelRingConnectRetry: disconnect` | 3750→4318 | stock1010 [4318], stock922 [3750] | ours bl 922/1010 18/18, stock log calls 922/1010 2/2 |
+| app_ble_peripheral_a12.c (app_ble_peripheral.c) | APP_BleSlaveSetKeepConnectFlag / `slave_adv_stop_flag_or_0046f2dc` | `APP_BleSlaveSetKeepConnectFlag %d` | 1592→1990 | stock1010 [1990], stock922 [1592] | ours bl 922/1010 4/4, stock log calls 922/1010 1/1 |
+| pair_state.c (app_db.c) | AppDbValidateRecord / `audio_ble_master_pair_state_47a49c` | `AppDbValidateRecord: Validating record with ` | 1367→1386 | stock1010 [1386], stock922 [1367] | ours bl 922/1010 25/25, stock log calls 922/1010 4/4 |
+| slave_finish_children_c.c (app_slave.c) | appSecFindLtk / `audio_ble_slave_finish_4b3b4c` | `appSecFindLtk: LTK request received, connId=` | 1270→1357 | stock1010 [1357], stock922 [1270] | ours bl 922/1010 7/7, stock log calls 922/1010 1/1 |
+| conversate_common_data_handler_5b0476.c (conversate.c) | Conversate_common_data_handler / `audio_uart_registry_callback_5b0476` | `conversate duplicate packet, ignore and send` | 176→180 | stock1010 [180], stock922 [176] | ours bl 922/1010 22/22, stock log calls 922/1010 3/3 |
+| display_current_set_442456.c (display_thread.c) | register_all_foreground_ui_pages / `audio_uart_display_current_set` | `terminal mode,drop it,startup foreground app` | 128→130 | stock1010 [130], stock922 [128] | ours bl 922/1010 7/7, stock log calls 922/1010 1/1 |
+| display_deinit_force_47432c.c (displaydrv_manager.c) | Async_GraphicsDev_Deinit_Force / `audio_wear_child_47432c` | `Async_GraphicsDev_Deinit_Force` | 420→424 | stock1010 [424], stock922 [420] | ours bl 922/1010 21/21, stock log calls 922/1010 2/2 |
+| drv_cy8c4046fni.c (drv_cy8c4046fni.c) | DRV_TouchReadGestureCfg / `DRV_TouchReadGestureCfg_55b92a` | `DRV_TouchReadGestureCfg failed: ret=%d` | 427→448 | stock1010 [448], stock922 [427] | ours bl 922/1010 11/11, stock log calls 922/1010 2/2 |
+| efs_transport.c (efs_transport.c) | EFS_SendPacket / `efs_transport_send_4d12de` | `tx ret = %d error` | 318→324 | stock1010 [324], stock922 [318] | ours bl 922/1010 14/14, stock log calls 922/1010 2/2 |
+| evenhub_main.c (evenhub_main.c) | evenhub_ui_event_handler / `audio_uart_registry_callback_4e1490` | `evenhub_ui_event_handler DISPLAY_AUTO_REFLAS` | 412→413 | stock1010 [413], stock922 [412] | ours bl 922/1010 77/77, stock log calls 922/1010 9/9 |
+| em9305_force_dfu.c (hci_drv_em9305.c) | SVC_BleEm9305ForceDfu / `svc_ble_em9305_force_dfu_4b4888` | `[DFU] force dfu requested` | 513→516 | stock1010 [516], stock922 [513] | ours bl 922/1010 7/7, stock log calls 922/1010 1/1 |
+| menu_page.c (menu_page.c) | calculate_scroll_position_for_item / `menu_calculate_scroll_position_for_item_460d6c` | `Calculate scroll: item_index=%d, scroll_offs` | 1183→1182 | stock1010 [1182], stock922 [1183] | ours bl 922/1010 5/5, stock log calls 922/1010 1/1 |
+| navigation_data_handler.c (navigation_data_handler.c) | navigation_data_handler / `navigation_data_dispatch` | `nav: road_name = %s,navigate_work_method = %` | 1003→1010 | stock1010 [1010], stock922 [1003] | ours bl 922/1010 168/168, stock log calls 922/1010 20/20 |
+| navigation_ui_pages.c (navigation_ui.c) | NavigationInputEventHandler / `NavigationInputEventHandler_548f80` | `IMU compass Event.` | 1965→1975 | stock1010 [1975, 1997], stock922 [1965, 1987] | ours bl 922/1010 43/43, stock log calls 922/1010 7/7 |
+| ota_transport.c (ota_transport.c) | OTA_SendPacket / `ota_transport_send_48de40` | `tx ret = %d error` | 330→336 | stock1010 [336], stock922 [330] | ours bl 922/1010 14/14, stock log calls 922/1010 2/2 |
+| profile_ancc_discover.c (profile_ancc.c) | APP_BleAnccSvcDiscover / `APP_BleAnccSvcDiscover` | `[ANCS] Starting service discovery: connId=%d` | 962→972 | stock1010 [972], stock922 [962] | ours bl 922/1010 7/7, stock log calls 922/1010 1/1 |
+| profile_ota.c (profile_ota.c) | APP_EvenOtaWriteCback / `APP_EvenOtaWriteCback` | `ota rx state = %d` | 189→210 | stock1010 [210], stock922 [189] | ours bl 922/1010 5/5, stock log calls 922/1010 1/1 |
+| ui_widget_news_page.c (ui_widget_news_page.c) | widget_news_start_collapse / `widget_news_start_collapse_4f18ac` | `Collapse to: x=%d, y=%d, w=%d, h=%d` | 943→945 | stock1010 [945], stock922 [943] | ours bl 922/1010 12/12, stock log calls 922/1010 2/2 |
+| app_ble_central_proc_msg.c (app_ble_central.c) | _masterConnect / `_masterConnect` | `_masterConnect: APP_BLE_MASTER_CONNECT_EVT` | 1533→1898 | stock1010 [1898], stock922 [1533] | ours bl 922/1010 39/39, stock log calls 922/1010 5/5 |
+| display_ble_adv_init.c (app_ble_peripheral.c) | _bleAdvInit / `audio_ble_adv_init` | `Product test mode: Keep fast advertising wit` | 265→382 | stock1010 [382], stock922 [265] | ours bl 922/1010 24/24, stock log calls 922/1010 2/2 |
+| display_ble_master_resolution_check.c (app_db.c) | AppDbHandleResolvedAddr / `audio_ble_master_resolution_check_47ab6c` | `AppDbHandleResolvedAddr: Address resolved su` | 1828→1847 | stock1010 [1847], stock922 [1828] | ours bl 922/1010 18/18, stock log calls 922/1010 4/4 |
+| slave_resolve.c (app_slave.c) | appSecRspLtk / `audio_ble_slave_resolve_4b36b2` | `appSecRspLtk: connId=%d LTK NOT FOUND, negat` | 458→462 | stock1010 [462], stock922 [458] | ours bl 922/1010 12/12, stock log calls 922/1010 2/2 |
+| conversate_data_handler_5b08a2.c (conversate.c) | conversate_data_recv_handler / `audio_conversate_data_handler_5b08a2` | `unknown command id=%d` | 394→398 | stock1010 [398], stock922 [394] | ours bl 922/1010 6/6, stock log calls 922/1010 2/2 |
+| service_prepare0.c (display_thread.c) | ui_display_thread_startup / `audio_uart_service_prepare0` | `dispThread_xQueue1 create failed..` | 1143→1186 | stock1010 [1186], stock922 [1143] | ours bl 922/1010 14/14, stock log calls 922/1010 3/3 |
+| menu_page_navigation.c (menu_page.c) | menu_jump_to_item_instant / `menu_jump_to_item_instant_462a7c` | `Already at target item: %s (index=%d)` | 1924→1923 | stock1010 [1923], stock922 [1924] | ours bl 922/1010 43/43, stock log calls 922/1010 5/5 |
+| navigation_ui_rotated_img.c (navigation_ui.c) | navigation_create_rotated_img / `navigation_create_rotated_img_54e44c` | `Display size mismatch: expected %dx%d, got %` | 4342→4369 | stock1010 [4369], stock922 [4342] | ours bl 922/1010 23/23, stock log calls 922/1010 4/4 |
+| display_ble_ancc_parser_children.c (profile_ancc.c) | _ancsAnccAttrCback / `audio_ble_ancc_attr_callback_4bf06c` | `Requesting app attribute for app_id: %s` | 541→551 | stock1010 [551], stock922 [541] | ours bl 922/1010 10/10, stock log calls 922/1010 1/1 |
+| display_ble_ota_delayed_callback.c (profile_ota.c) | _evenOtaReset / `audio_ble_ota_delayed_callback` | `evenOta_reset_board` | 67→69 | stock1010 [69], stock922 [67] | ours bl 922/1010 6/6, stock log calls 922/1010 1/1 |
+| ui_widget_news_page_detail.c (ui_widget_news_page.c) | NewsWidget_NoSources_Handler / `NewsWidget_NoSources_Handler_4f3128` | `DASHBOARD_NEWS_UPDATE_TIMEOUT_EVENT` | 1680→1682 | stock1010 [1682], stock922 [1680] | ours bl 922/1010 8/8, stock log calls 922/1010 1/1 |
+| ble_master_begin_failure_notify_4a1546.c (app_ble_central.c) | APP_MasterBeginRingConnectFailureNotifyAfterRetry / `audio_ble_master_begin_failure_notify_4a1546` | `Ring connect failure notify armed after seco` | 2562→2945 | stock1010 [2945], stock922 [2562] | ours bl 922/1010 4/4, stock log calls 922/1010 1/1 |
+
+## 2026-12-08 18:29 CST: FUN_00472088 (slave DM/ATT dispatcher), scope before porting
+- Our source: ble/ble-slave/display_ble_slave_proc_msg.c (audio_ble_adv_message_preprocess). Stock 0x472088
+  (7336) -> 0x4729a4 (9256), +1920 bytes; diff in build/ws-app-20261122/v221010/sd472088.out.
+- The 12 fw_evt_loop_remove_delayed calls are not a standalone change. They belong to two new 1010 features
+  in this dispatcher, which add 15 new log messages:
+  - "[ZOMBIE]" phone-link recovery:
+    - a new event 0x20 (DM reset complete) with a slave link still recorded: "stale SConnId=%d after stack
+      reset, force local cleanup", via 0x4c6db6 (added), 0x472098, 0x4cba80, 0x4c9cba, 0x475284,
+      tpl_reset_receive_contexts, Thread_BleMsgtxQueueClear and 0x486afe;
+    - close retry and escalation when no CLOSE_IND arrives within the confirm window;
+    - frozen-RSSI detection ("rssi=%d x%u polls, force close");
+    - pending-unpair consumption on close.
+  - Enc-storm ADV backoff with a generation counter: "backoff restart/stop dropped (stale)", "kick breaks
+    enc-storm backoff", "restart dropped (enc-storm backoff)", and new event 0xcb.
+- Cancel targets: 0x474f2d, 0x475101, 0x475709 and 0x475909 are added bodies (added.tsv); 0x474fad
+  (APP_BleSlaveAdvStartEvent), 0x475851 (APP_SlaveStartSecurityRequestEvent) and 0x475da1 (FUN_0046fab0)
+  are changed rows; 0x475139/0x47517d sit inside added 0x475100.
+- So this item is ported together with those added functions (item 4), as one gated 2.2.10.10 block per case.
+
+## 2026-12-08 18:39 CST: FUN_004c8482 (app_ble.c _bleCommProcMsg / _bleCommHandler / APP_BleHwErrorReset), analysis
+- Stock 0x4c8482 (4914) -> 0x4ca5d0 (5444); diff in build/ws-app-20261122/v221010/sd4c8482.out. Not ported yet.
+  Below is how stock 1010 changes the radio restart sequence:
+  - New recovery state: in_flight (0x20077368), executed (0x20077369), a 16-bit generation (0x200772cc) and a
+    tick stamp (0x20076548), all touched inside the critical section (0x443ce0/0x443cf8).
+  - New helpers:
+    - 0x4cb868 returns 1 when executed is set and fewer than 8000 ms have passed since the stamp.
+    - 0x4cb89a clears executed.
+    - 0x4cb8a8 marks a reset executed: generation+1, in_flight=1, executed=1, stamp=now.
+    - 0x4cb8e0(gen) does the same as 0x4cb8a8, but only when gen equals the current generation; it returns 1
+      if it did.
+  - APP_BleHwErrorReset (manual recovery request): in 922 it always sends EVEN_HW_ERROR_IND_EVT (0xa6) with
+    param 0. In 1010, if a recovery is in flight and fewer than 8000 ms have passed, it logs "recovery in
+    flight, merge request" (level 2, line 1835) and sends nothing. Otherwise it sets in_flight and the stamp,
+    and sends 0xa6 with the current generation as param (line 1849). If the allocation fails and the
+    generation has not moved, it clears in_flight (line 1864).
+  - 0xa6 handler (_bleCommProcMsg): it first calls 0x4cb8e0(param). A stale generation logs "manual recovery
+    dropped: reset already executed since request" (level 2, line 1204) and skips the reset. Otherwise it runs
+    the restart sequence: 0x4cf532, 0x4cf1ac(200), 0x4c88f4, osDelay-like 0x49fd1e(100), 0x4c87a0(0),
+    0x4c643e.
+  - DM hardware-error path in _bleCommHandler (DM event 0x79): same sequence, with 0x4cb8a8 (mark executed)
+    inserted after 0x4cf1ac(200). So a manual request queued before a hardware-error reset is then dropped.
+  - Stack-reset complete: it now clears executed (0x4cb89a) and calls 0x4b421c("stack-reset") before the
+    existing UI refresh.
+  - Phone connected: new 0x4b421c("phone-connected") and 0x475744(0).
+  - Disconnect: new 0x475988(0) when the role is slave. ADV-stop blocking now also consults 0x4757b4 and
+    0x475028(6) (added bodies).
+- Bar t5 (18:35 CST, no source change since t4; PROGRESS only): 922 SAMEDIFF, binary identical to t4 (= t2),
+  DFU_SAME, HCI 924, faults 0. Old binaries identical; 3 sims DFU_SAME, faults 0. 2.2.10.10 2723/2723, linked
+  3814044 bytes, DFU_SAME, HCI 924, faults 0.
