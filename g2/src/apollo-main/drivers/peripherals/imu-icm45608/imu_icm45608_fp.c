@@ -226,6 +226,7 @@ extern void audio_uart_ring_wear_persist_48eb32(uint32_t key, uint32_t length, c
 uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
 {
     /* 2.2.9.22 0x4b4450..0x4b51c0: same body as 8.4 0x4a54f8; the 23 log lines move +1. */
+    /* 2.3.0.24 0x4b6d98..0x4b7b24: same body, the 23 log lines move +23. */
     g2_inv_imu_device_t *s = &g2_imu_device;
     g2_imu_b2s_parameters_t b2s;
     g2_inv_imu_edmp_int_state_t apex;
@@ -251,24 +252,24 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
     rc |= inv_imu_edmp_aid_disable_50879a(s);
     rc |= inv_imu_edmp_disable_tap_5079fe(s);
     rc |= inv_imu_edmp_disable_5078d2(s);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x1edu, G2_FW_SINCE(2, 2, 7, 14, 0x1ecu, 0x1d8u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 516u, G2_FW_SINCE(2, 2, 9, 22, 0x1edu, G2_FW_SINCE(2, 2, 7, 14, 0x1ecu, 0x1d8u))));
 
     rc |= inv_imu_set_accel_mode_505fcc(s, 0u);
     rc |= inv_imu_set_gyro_mode_506008(s, 0u);
     rc |= inv_imu_flush_fifo_5062c8(s);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x1f6u, G2_FW_SINCE(2, 2, 7, 14, 0x1f5u, 0x1e1u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 525u, G2_FW_SINCE(2, 2, 9, 22, 0x1f6u, G2_FW_SINCE(2, 2, 7, 14, 0x1f5u, 0x1e1u))));
 
     /* Read (and so clear) pending interrupt and APEX status. */
     rc |= inv_imu_get_int_status_5065cc(s, 0u, &it);
     rc |= inv_imu_edmp_get_int_apex_status_507b00(s, &apex);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x1fbu, G2_FW_SINCE(2, 2, 7, 14, 0x1fau, 0x1e6u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 530u, G2_FW_SINCE(2, 2, 9, 22, 0x1fbu, G2_FW_SINCE(2, 2, 7, 14, 0x1fau, 0x1e6u))));
 
     int mag_rc = invn_mag_init_508954(s);
     if (mag_rc == 0) {
         mag_ok = 1u;
     } else {
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_set_params, G2_FW_SINCE(2, 2, 9, 22, 0x1ffu, G2_FW_SINCE(2, 2, 7, 14, 0x1feu, 0x1e9u)), mag_init_error);
+            audio_log_extended(2u, imu_module, imu_path, fn_set_params, G2_FW_SINCE(2, 3, 0, 24, 534u, G2_FW_SINCE(2, 2, 9, 22, 0x1ffu, G2_FW_SINCE(2, 2, 7, 14, 0x1feu, 0x1e9u))), mag_init_error);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x08000000u, mag_init_error_short, mag_init_error_short);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -283,37 +284,37 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
     }
 
     rc |= inv_imu_edmp_set_frequency_506794(s, g2_imu_apex_odr);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x209u, G2_FW_SINCE(2, 2, 7, 14, 0x208u, 0x1f1u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 544u, G2_FW_SINCE(2, 2, 9, 22, 0x209u, G2_FW_SINCE(2, 2, 7, 14, 0x208u, 0x1f1u))));
 
     rc |= inv_imu_set_accel_frequency_506044(s, g2_imu_accel_odr);
     if (g2_imu_gyro_enabled != 0u)
         rc |= inv_imu_set_gyro_frequency_506078(s, g2_imu_gyro_odr);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x210u, G2_FW_SINCE(2, 2, 7, 14, 0x20fu, 0x1f8u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 551u, G2_FW_SINCE(2, 2, 9, 22, 0x210u, G2_FW_SINCE(2, 2, 7, 14, 0x20fu, 0x1f8u))));
 
     /* Accel LP clock: RCOSC (1) when the gyro is off, WUOSC (0) otherwise. */
     if (g2_imu_gyro_enabled == 0u)
         rc |= inv_imu_select_accel_lp_clk_5066b6(s, 1u);
     else
         rc |= inv_imu_select_accel_lp_clk_5066b6(s, 0u);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x218u, G2_FW_SINCE(2, 2, 7, 14, 0x217u, 0x200u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 559u, G2_FW_SINCE(2, 2, 9, 22, 0x218u, G2_FW_SINCE(2, 2, 7, 14, 0x217u, 0x200u))));
 
     rc |= inv_imu_set_accel_lp_avg_506188(s, 0u);
     rc |= inv_imu_set_accel_ln_bw_5061c0(s, 0u);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x21du, G2_FW_SINCE(2, 2, 7, 14, 0x21cu, 0x205u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 564u, G2_FW_SINCE(2, 2, 9, 22, 0x21du, G2_FW_SINCE(2, 2, 7, 14, 0x21cu, 0x205u))));
 
     if (g2_imu_gyro_enabled != 0u) {
         rc |= inv_imu_set_gyro_lp_avg_506150(s, 0u);
         rc |= inv_imu_set_gyro_ln_bw_506118(s, 0u);
-        IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x223u, G2_FW_SINCE(2, 2, 7, 14, 0x222u, 0x20bu)));
+        IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 570u, G2_FW_SINCE(2, 2, 9, 22, 0x223u, G2_FW_SINCE(2, 2, 7, 14, 0x222u, 0x20bu))));
     }
 
     rc |= inv_imu_set_accel_fsr_5060ac(s, 3u); /* +-4 g */
     if (g2_imu_gyro_enabled != 0u)
         rc |= inv_imu_set_gyro_fsr_5060e0(s, 1u); /* +-2000 dps */
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x22bu, G2_FW_SINCE(2, 2, 7, 14, 0x22au, 0x213u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 578u, G2_FW_SINCE(2, 2, 9, 22, 0x22bu, G2_FW_SINCE(2, 2, 7, 14, 0x22au, 0x213u))));
 
     rc |= inv_imu_edmp_init_5067c8(s);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x22fu, G2_FW_SINCE(2, 2, 7, 14, 0x22eu, 0x217u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 582u, G2_FW_SINCE(2, 2, 9, 22, 0x22fu, G2_FW_SINCE(2, 2, 7, 14, 0x22eu, 0x217u))));
 
     if (g2_imu_tilt_enabled != 0u) {
         int prior;
@@ -325,7 +326,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         prior = rc;
         rc = inv_imu_edmp_b2s_set_parameters_50842e(s, &b2s, 50u);
         rc |= prior;
-        IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x23au, G2_FW_SINCE(2, 2, 7, 14, 0x239u, 0x222u)));
+        IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 593u, G2_FW_SINCE(2, 2, 9, 22, 0x23au, G2_FW_SINCE(2, 2, 7, 14, 0x239u, 0x222u))));
     }
 
     if (g2_imu_aid_feature_enabled != 0u) {
@@ -344,7 +345,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         rc |= inv_imu_edmp_aid_set_parameters_50861a(s, &aid, 0u);
         rc |= inv_imu_adv_configure_wom_50481a(s, 3u, 3u, 3u, 0u, 0u);
         rc |= inv_imu_adv_enable_wom_504888(s);
-        IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x255u, G2_FW_SINCE(2, 2, 7, 14, 0x254u, 0x23du)));
+        IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 620u, G2_FW_SINCE(2, 2, 9, 22, 0x255u, G2_FW_SINCE(2, 2, 7, 14, 0x254u, 0x23du))));
     }
 
     if (g2_imu_tap_enabled != 0u) {
@@ -355,7 +356,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         tap.tap_smudge_reject_th = 20u;
         tap.tap_min = 2u;
         rc |= inv_imu_edmp_set_tap_parameters_506b06(s, &tap);
-        IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x260u, G2_FW_SINCE(2, 2, 7, 14, 0x25fu, 0x248u)));
+        IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 631u, G2_FW_SINCE(2, 2, 9, 22, 0x260u, G2_FW_SINCE(2, 2, 7, 14, 0x25fu, 0x248u))));
     }
 
     rc |= inv_imu_edmp_get_powersave_parameters_50699a(s, &ps);
@@ -380,12 +381,12 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         rc |= inv_imu_read_reg_508e5c(s, ICM_SW_PLL1_TRIM, 1u, &gaf.clock_variation);
         rc |= inv_imu_edmp_set_gaf_parameters_506eca(s, &gaf);
         rc |= inv_imu_edmp_set_gaf_mode_507694(s, g2_imu_gyro_enabled, mag_ok);
-        IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x284u, G2_FW_SINCE(2, 2, 7, 14, 0x283u, 0x26cu)));
+        IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 667u, G2_FW_SINCE(2, 2, 9, 22, 0x284u, G2_FW_SINCE(2, 2, 7, 14, 0x283u, 0x26cu))));
         rc |= inv_imu_read_sram_508e8a(s, ICM_SRAM_GAF_CONFIG_GYR_DT_US, 4u, &gyr_dt_us);
     }
 
     rc |= inv_imu_set_accel_mode_505fcc(s, 2u); /* low power */
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x28eu, G2_FW_SINCE(2, 2, 7, 14, 0x28du, 0x276u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 677u, G2_FW_SINCE(2, 2, 9, 22, 0x28eu, G2_FW_SINCE(2, 2, 7, 14, 0x28du, 0x276u))));
     (void)osDelay(10u);
 
     if (g2_imu_gyro_enabled != 0u) {
@@ -393,7 +394,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
             rc |= inv_imu_set_gyro_mode_506008(s, 2u);
         else
             rc |= inv_imu_set_gyro_mode_506008(s, 3u);
-        IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x299u, G2_FW_SINCE(2, 2, 7, 14, 0x298u, 0x281u)));
+        IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 688u, G2_FW_SINCE(2, 2, 9, 22, 0x299u, G2_FW_SINCE(2, 2, 7, 14, 0x298u, 0x281u))));
         (void)osDelay(10u);
     }
 
@@ -402,7 +403,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         rc |= inv_imu_edmp_set_gaf_soft_iron_cor_matrix_507576(s, g2_imu_mount_q30);
         rc |= inv_imu_edmp_enable_gaf_soft_iron_cor_507ace(s);
     }
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x2a5u, G2_FW_SINCE(2, 2, 7, 14, 0x2a4u, 0x28du)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 700u, G2_FW_SINCE(2, 2, 9, 22, 0x2a5u, G2_FW_SINCE(2, 2, 7, 14, 0x2a4u, 0x28du))));
 
     rc |= invn_mag_load_ram_image_508a98(s, 0u);
     if (g2_imu_auto_mrm_enabled != 0u)
@@ -422,7 +423,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
     }
     if (g2_imu_gaf_enabled != 0u) {
         rc |= inv_imu_edmp_enable_gaf_507a30(s);
-        IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x2c2u, G2_FW_SINCE(2, 2, 7, 14, 0x2c1u, 0x2aau)));
+        IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 729u, G2_FW_SINCE(2, 2, 9, 22, 0x2c2u, G2_FW_SINCE(2, 2, 7, 14, 0x2c1u, 0x2aau))));
     }
     if (g2_imu_tap_enabled != 0u) {
         rc |= inv_imu_edmp_enable_tap_5079bc(s);
@@ -435,7 +436,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         it.fifo_ths = 1u;
     it.ui_drdy = 0u;
     rc |= inv_imu_set_config_int_50637c(s, 0u, &it);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x2d5u, G2_FW_SINCE(2, 2, 7, 14, 0x2d4u, 0x2bdu)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 748u, G2_FW_SINCE(2, 2, 9, 22, 0x2d5u, G2_FW_SINCE(2, 2, 7, 14, 0x2d4u, 0x2bdu))));
 
     if (g2_imu_auto_mrm_enabled != 0u) {
         apex.gaf_mrm_chg = 1u;
@@ -443,7 +444,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         apex.gaf_mrm_thr = 1u;
     }
     rc |= inv_imu_edmp_set_config_int_apex_507726(s, &apex);
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x2e0u, G2_FW_SINCE(2, 2, 7, 14, 0x2dfu, 0x2c8u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 759u, G2_FW_SINCE(2, 2, 9, 22, 0x2e0u, G2_FW_SINCE(2, 2, 7, 14, 0x2dfu, 0x2c8u))));
 
     if (g2_imu_gaf_enabled != 0u) {
         int prior;
@@ -463,7 +464,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         prior = rc;
         rc = inv_imu_adv_set_fifo_config_505aa2(s, &fifo);
         rc |= prior;
-        IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x2f6u, G2_FW_SINCE(2, 2, 7, 14, 0x2f5u, 0x2deu)));
+        IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 781u, G2_FW_SINCE(2, 2, 9, 22, 0x2f6u, G2_FW_SINCE(2, 2, 7, 14, 0x2f5u, 0x2deu))));
     }
 
     if ((uint8_t)(g2_imu_gaf_enabled | g2_imu_tilt_enabled | g2_imu_aid_feature_enabled) != 0u ||
@@ -474,7 +475,7 @@ uint32_t DRV_IMUSetSensorParameters(const g2_imu_mode_row_t *row)
         rc = inv_imu_edmp_enable_5078a0(s);
         rc |= prior;
     }
-    IMU_CHECK(G2_FW_SINCE(2, 2, 9, 22, 0x301u, G2_FW_SINCE(2, 2, 7, 14, 0x300u, 0x2e9u)));
+    IMU_CHECK(G2_FW_SINCE(2, 3, 0, 24, 792u, G2_FW_SINCE(2, 2, 9, 22, 0x301u, G2_FW_SINCE(2, 2, 7, 14, 0x300u, 0x2e9u))));
     return (uint32_t)rc;
 }
 
@@ -520,6 +521,7 @@ static uint32_t hu_frames;              /* RAM 0x20076958 */
 static uint32_t hu_quat_frames;         /* RAM 0x2007695c */
 static uint8_t hu_prev_above;           /* RAM 0x20077384 */
 
+/* 2.3.0.24 DRV_IMUCheckHeadUpEvent 0x4b896c: same body, lines 1283/1288/1312..1314/1317. */
 uint32_t DRV_IMUCheckHeadUpEvent(void)
 {
     uint32_t i;
@@ -549,7 +551,7 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
             g2_imu_head_up_state = 1u;
             (void)semantic_emit_imu_event(G2_IMU_EVENT_HEAD_UP, 0u);
             if (IMU_LOG_ON())
-                audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x480u, headup_text,
+                audio_log_extended(2u, imu_module, imu_path, fn_headup, G2_FW_SINCE(2, 3, 0, 24, 1283u, 0x480u), headup_text,
                                    (double)r->euler[1], (int32_t)audio_hub_motion_threshold_cell);
             if (IMU_CLOG_ON())
                 (void)compress_log_output(0x08800000u, headup_short, headup_short,
@@ -562,7 +564,7 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
             g2_imu_head_down_state = 1u;
             (void)semantic_emit_imu_event(G2_IMU_EVENT_HEAD_DOWN, 0u);
             if (IMU_LOG_ON())
-                audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x485u, headdown_text,
+                audio_log_extended(2u, imu_module, imu_path, fn_headup, G2_FW_SINCE(2, 3, 0, 24, 1288u, 0x485u), headdown_text,
                                    (double)r->euler[1]);
             if (IMU_CLOG_ON())
                 (void)compress_log_output(0x08400000u, headdown_short, headdown_short,
@@ -588,13 +590,13 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
         return 0u;
     if ((hu_acc_gate_frames | hu_no_reset_crossings) != 0u) {
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x49du, hu_gate_text,
+            audio_log_extended(2u, imu_module, imu_path, fn_headup, G2_FW_SINCE(2, 3, 0, 24, 1312u, 0x49du), hu_gate_text,
                                hu_acc_gate_frames, hu_no_reset_crossings);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x08800000u, hu_gate_short, hu_gate_short,
                                       hu_acc_gate_frames, hu_no_reset_crossings);
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x49eu, hu_pitch_text,
+            audio_log_extended(2u, imu_module, imu_path, fn_headup, G2_FW_SINCE(2, 3, 0, 24, 1313u, 0x49eu), hu_pitch_text,
                                (double)hu_max_pitch, (int32_t)audio_hub_motion_threshold_cell,
                                (uint32_t)g2_imu_head_down_state);
         if (IMU_CLOG_ON())
@@ -602,7 +604,7 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
                                       (double)hu_max_pitch, (int32_t)audio_hub_motion_threshold_cell,
                                       (uint32_t)g2_imu_head_down_state);
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x49fu, hu_accz_text,
+            audio_log_extended(2u, imu_module, imu_path, fn_headup, G2_FW_SINCE(2, 3, 0, 24, 1314u, 0x49fu), hu_accz_text,
                                (double)hu_last_acc_z, (double)audio_hub_motion_threshold_sine_cell);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x08800000u, hu_accz_short, hu_accz_short,
@@ -610,7 +612,7 @@ uint32_t DRV_IMUCheckHeadUpEvent(void)
     }
     if (hu_quat_frames == 0u && hu_frames != 0u) {
         if (IMU_LOG_ON())
-            audio_log_extended(2u, imu_module, imu_path, fn_headup, 0x4a2u, hu_starved_text, hu_frames);
+            audio_log_extended(2u, imu_module, imu_path, fn_headup, G2_FW_SINCE(2, 3, 0, 24, 1317u, 0x4a2u), hu_starved_text, hu_frames);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x08400000u, hu_starved_short, hu_starved_short, hu_frames);
     }
@@ -817,6 +819,7 @@ void DRV_IMUCheckCompassEvent(void)
 
 /* Fifth IMU user: every report_interval ms (counted in FIFO batches of
  * watermark * period) sends the newest accel vector. */
+/* 2.3.0.24 0x4b91c0: unchanged code (literal pool only). */
 void semantic_forward_periodic_sample(void)
 {
     const g2_imu_mode_row_t *row = &g2_imu_mode_table[g2_imu_mode_index];
@@ -1109,6 +1112,7 @@ const float *semantic_get_orientation_vector(void)
     return g2_imu_orientation;
 }
 
+/* 2.3.0.24 DRV_IMUWriteCSVDataLine 0x4b9dcc: lines 1851/1858. */
 int32_t DRV_IMUWriteCSVDataLine(uint32_t tick, const float accel[3], const float gyro[3],
                                 const float mag[3], const float euler[3],
                                 uint8_t accel_valid, uint8_t gyro_valid, uint8_t mag_valid)
@@ -1140,14 +1144,14 @@ int32_t DRV_IMUWriteCSVDataLine(uint32_t tick, const float accel[3], const float
                                  (double)euler[1], (double)euler[2]);
     if (len >= (int32_t)sizeof line) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_csv_line, G2_FW_SINCE(2, 2, 9, 22, 1696u, G2_FW_SINCE(2, 2, 7, 14, 0x653u, 0x635u)), csv_overflow);
+            audio_log_extended(1u, imu_module, imu_path, fn_csv_line, G2_FW_SINCE(2, 3, 0, 24, 1851u, G2_FW_SINCE(2, 2, 9, 22, 1696u, G2_FW_SINCE(2, 2, 7, 14, 0x653u, 0x635u))), csv_overflow);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, csv_overflow_short, csv_overflow_short);
         return -1;
     }
     if (file_write(line, 1u, (uint32_t)len, g2_imu_csv_file) != (uint32_t)len) {
         if (IMU_LOG_ON())
-            audio_log_extended(1u, imu_module, imu_path, fn_csv_line, G2_FW_SINCE(2, 2, 9, 22, 1703u, G2_FW_SINCE(2, 2, 7, 14, 0x65au, 0x63cu)), csv_line_fail);
+            audio_log_extended(1u, imu_module, imu_path, fn_csv_line, G2_FW_SINCE(2, 3, 0, 24, 1858u, G2_FW_SINCE(2, 2, 9, 22, 1703u, G2_FW_SINCE(2, 2, 7, 14, 0x65au, 0x63cu))), csv_line_fail);
         if (IMU_CLOG_ON())
             (void)compress_log_output(0x04000000u, csv_line_fail_short, csv_line_fail_short);
         return -1;

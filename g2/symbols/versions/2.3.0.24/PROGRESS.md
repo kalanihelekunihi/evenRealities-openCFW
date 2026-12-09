@@ -472,3 +472,48 @@ settings_set_terminal_mode (0x470ae4) and the display wrapper (0x45ea68) was map
 - Bar u14 (15:37-15:44 CST, log v230024/bar-u14.log, opens with the build-tool check): 922 SAME AS REF t59;
   8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0
   (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+
+## 2026-12-09 15:58 CST: IMU driver bucket, AID stationary confirmation and line moves
+
+- AID: a sedentary alert from both AID instances no longer drops the FIFO-threshold IRQ at once.
+  IMU_AIDStateUpdate 0x4b7f9c starts a 30 s confirmation (line 1028), and any other pair of states cancels it
+  (line 1014) and restores FIFO streaming. IMU_AIDStationaryConfirmCheck 0x4b80c0 (new, called by
+  DRV_IMUReadData at the end of each tick when AID is on and nothing failed) applies the sedentary config once
+  30 s have passed (line 1058) or restarts the wait if that fails (line 1063). The 30 s are converted with the
+  ms-to-tick helper 0x4b7ddc.
+- IMU_AIDApplyInterruptConfig 0x4b7e06 (new): EDMP events always on. FIFO threshold is off while sedentary
+  unless the compass is open. Flush + INT config get 3 attempts 1 tick apart (line 988), then the FIFO_THS
+  state is logged (line 999). A change of the static cell goes to RING_SendGlassesStatusEvt 0x478eb6. Nothing
+  is written when the cell already matches and was applied.
+- DRV_IMUReadData 0x4b81f4: an AID state is stored, marked seen and printed only when its read succeeds. The
+  state update runs once per tick after both states have been seen. Lines 1076..1171.
+- New 0x4b6a68: device/human state back to activity and the confirmation cleared, called from
+  semantic_sensor_reset_line 0x4b7b44 and from semantic_imu_init 0x4b7b54 (after the sensor parameters). New
+  state RAM 0x2007846f..0x20078472 and 0x200779d0.
+- IMU_AIDStatePrint 0x4b7c54: level 3 -> 4 (compressed 0x10800000), lines 937/939/941.
+- Line moves only (normalized diffs show nothing else):
+  - DRV_IMUSetSensorParameters 0x4b6d98: 23 lines, +23.
+  - DRV_IMUCheckHeadUpEvent 0x4b896c: 1283/1288/1312..1314/1317.
+  - DRV_IMUHUDParameterConfig 0x4b8760: 1210/1212.
+  - DRV_IMUSendUIEvent 0x4b8864: 1236.
+  - DRV_IMUAccelConfig 0x4b914a: 1421.
+  - CSV header/line/start/stop/save: 1813, 1851/1858, 1872..1898, 1907..1916, 1939.
+  - WHO_AM_I: 1966/1981.
+  - IMU_SetHudStatus 0x4ba434: 2012.
+  - semantic_forward_periodic_sample 0x4b91c0 and the bus-error helpers 0x4b6a34/0x4b6a94: literal pools only.
+- Wrong splits in functions.tsv (noted here; rows not edited):
+  - FUN_004b4f5e (2.2.10.10 0x4b6e42, "removed") is the tail of DRV_IMUSetSensorParameters.
+  - FUN_004b5248 (2.2.10.10 0x4b7124, "removed") is a literal pool.
+  - FUN_004a51b8: its 2.2.10.10 size (106) also covers the bus-error trace 0x4b604c. The 52 B body at
+    0x4b6a34 is unchanged.
+- qb-a57/a58 rc=0 (19 unresolved, 0 undefined). Objdump shows every new line constant in its function.
+- qid-31: 922 SAME AS REF t59, 1010 SAME AS TAG.
+- Tracker track6-t:
+  - changed-done 168 -> 182, changed-todo 282 -> 272, changed-noC 69 -> 65.
+  - const-done 29 -> 34, const-todo 117 -> 112.
+  - removed-handled 121 -> 122, removed-noC 25 -> 24.
+  - Added units covered 52 -> 55.
+- Bar u15 (15:56-16:02 CST, log v230024/bar-u15.log, TOOLCHECK line first: tools/build sha 6a8df74c unchanged,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).

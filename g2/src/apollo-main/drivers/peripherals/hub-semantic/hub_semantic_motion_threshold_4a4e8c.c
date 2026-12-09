@@ -1,6 +1,7 @@
 /* Stock semantic_set_motion_threshold, 0x4a4e8c..0x4a4ec0.
  * 2.2.9.22: DRV_IMUHUDParameterConfig 0x4b5aec..0x4b5bd4 (imu_icm45608.c), same store and sine, plus the
  * head-up window reset flag, a config log (line 1079) and an out-of-range warning (line 1081). */
+/* 2.3.0.24 DRV_IMUHUDParameterConfig 0x4b8760: lines 1210/1212. */
 #include <stdint.h>
 #include "../../../include/g2_fw_version.h"
 
@@ -42,14 +43,14 @@ uint32_t audio_hub_semantic_motion_threshold_4a4e8c(uint32_t threshold)
         audio_uart_float_trig_mode1_50968c(angle);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, hud_module, hud_path, hud_fn, 1079u, hud_cfg, (int32_t)threshold,
+        audio_log_extended(3u, hud_module, hud_path, hud_fn, G2_FW_SINCE(2, 3, 0, 24, 1210u, 1079u), hud_cfg, (int32_t)threshold,
                            (double)audio_hub_motion_threshold_sine_cell);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c800000u, hud_cfg_short, hud_cfg_short, (int32_t)threshold,
                                   (double)audio_hub_motion_threshold_sine_cell);
     if (threshold - 1u >= 90u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, hud_module, hud_path, hud_fn, 1081u, hud_range, (int32_t)threshold);
+            audio_log_extended(2u, hud_module, hud_path, hud_fn, G2_FW_SINCE(2, 3, 0, 24, 1212u, 1081u), hud_range, (int32_t)threshold);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08400000u, hud_range_short, hud_range_short, (int32_t)threshold);
     }
