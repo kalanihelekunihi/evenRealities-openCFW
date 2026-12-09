@@ -64,7 +64,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0043C234	24	0x0043C234	24	unchanged		nrf_fuel_gauge_state_check_valid	nrf-fuel-gauge/libnrf_fuel_gauge.a	Strong	
 0x0043C24C	20	0x0043C24C	20	unchanged		nrf_fuel_gauge_state_mark_valid	nrf-fuel-gauge/libnrf_fuel_gauge.a	Strong	
 0x0043C260	270	0x0043C260	270	unchanged		iar_asin	g2/src/apollo-main/runtime/p-02-iar-dlib/iar_asin.c	Strong	
-0x0043C400	80	0x0043C400	80	unchanged		AgingTest_common_data_handler	g2-aging-test	Strong	
+0x0043C408	4	0x0043C408	4	unchanged		heap_free	g2/src/apollo-main/runtime/a-43-heap-wrappers/heap_alloc_checked.c	Inferred	
 0x0043C450	70	0x0043C450	70	unchanged		aging_test_page_event_handler	g2-aging-test	Strong	
 0x0043C496	352	0x0043C496	352	unchanged		AgingTest_ui_event_handler	g2-aging-test	Strong	
 0x0043C5F6	216	0x0043C5F6	216	unchanged		init_rectangle_system	g2-aging-test	Strong	
@@ -77,7 +77,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0043CCAA	842	0x0043CCAA	842	moved		compress_log_encode_record	g2-compress-log-core	Inferred	callgraph 10 ok
 0x0043CFF4	156	0x0043CFF4	156	moved		FUN_0043cff4		Unverified	callgraph 5 ok
 0x0043D090	102	0x0043D090	102	unchanged		compress_log_output	g2-compress-log-core	Inferred	
-0x0043D2DE	130	0x0043D2DE	130	changed	0.807	FUN_0043d2de		Unverified	
+0x0043D0F6	1086			removed		FUN_0043d0f6		Inferred	
 0x0043D534	266	0x0043D534	266	unchanged		svc_compress_log_sync_to_files	g2-compress-log-core	Inferred	
 0x0043D63E	266	0x0043D63E	266	unchanged		svc_compress_log_force_sync_to_files	g2-compress-log-core	Inferred	
 0x0043D748	6	0x0043D748	6	unchanged		compress_log_set_output_flags	g2/src/apollo-main/system/a-01-log-config/compress_log_flags.c	Strong	
@@ -406,7 +406,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00444908	34	0x004447E8	34	moved		display_input_gated	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	callgraph 3 ok
 0x0044495E	1250	0x0044495E	1250	changed	0.703	inputEventDataHandler	g2-display-thread	Inferred	
 0x00444E44	4			removed		FUN_00444e44		Unverified	
-0x00444E48	1252	0x00444E48	832	changed	0.782	FUN_00444e40		Unverified	
+0x004450F0	572	0x00444E48	832	changed	0.777	FUN_00444e40		Inferred	
 0x0044532C	6	0x00445188	6	moved		display_startup_state_get	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	
 0x00445332	18	0x0044518E	18	moved			first-party	Strong	
 0x00445344	16	0x004451A0	16	moved		display_background_app_running	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	
@@ -435,7 +435,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00446DC0	330	0x00446C1C	330	moved		semantic_OtaBufferedFlashWrite	g2-ota-service	Strong	callgraph 1 ok
 0x00446F0A	22	0x00446D66	22	moved		semantic_OtaCommitDescriptor	g2-ota-service	Strong	callgraph 1 ok
 0x00446F20	136	0x00446D7C	136	moved		_evenOtaReplyToAPP	g2-ota-service	Strong	callgraph 7 ok
-0x00446FA8	160	0x00446E04	160	moved		_RPC_SystemOtaStatusSync	g2-ota-service	Inferred	callgraph 8 ok
+0x00446FA8	160	0x00446E04	160	moved		_RPC_SystemOtaStatusSync	g2-ota-service	Inferred	callgraph 9 ok
 0x00447048	58	0x00446EA4	58	moved		semantic_OtaParseHexAddress	g2-ota-service	Strong	callgraph 2 ok
 0x00447084	432	0x00446EE0	432	moved		_evenOtaBootloaderWriteFile2MRAM	g2-ota-service	Strong	callgraph 25 ok
 0x00447234	868	0x00447090	868	moved		_otaFsHealthProbe	g2-ota-service	Inferred	callgraph 50 ok
@@ -484,12 +484,12 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0044BA8C	8	0x0044B8E8	8	moved		service_time_epoch_to_calendar	g2-service-time	Strong	callgraph 1 ok
 0x0044BA94	138	0x0044B8F0	138	moved		service_time_calendar_to_epoch	g2-service-time	Strong	
 0x0044BB1E	8	0x0044B97A	8	moved		service_time_calendar_to_epoch_wrapper	g2-service-time	Strong	callgraph 1 ok
-0x0044BB26	44	0x0044B982	44	moved		service_time_current_calendar_get	g2-service-time	Inferred	callgraph 3 ok
-0x0044BB52	36	0x0044B9AE	36	moved		service_time_current_epoch_get	g2-service-time	Inferred	callgraph 2 ok
-0x0044BB76	20	0x0044B9D2	20	moved		service_time_rtc_refresh	g2-service-time	Strong	callgraph 2 ok
-0x0044BB8A	180	0x0044B9E6	180	moved		SVC_SystemTimeSync	g2-service-time	Strong	callgraph 9 ok
-0x0044BC3E	258	0x0044BA9A	258	moved		RPC_SystemTimeSync	g2-service-time	Strong	callgraph 12 ok
-0x0044BD40	60	0x0044BB9C	60	moved		service_time_sync_callback	g2-service-time	Strong	callgraph 4 ok
+0x0044BB26	44	0x0044B982	44	moved		service_time_current_calendar_get	g2-service-time	Inferred	callgraph 2 ok
+0x0044BB52	36	0x0044B9AE	36	moved		service_time_current_epoch_get	g2-service-time	Inferred	callgraph 1 ok
+0x0044BB76	20	0x0044B9D2	20	moved		service_time_rtc_refresh	g2-service-time	Strong	callgraph 1 ok
+0x0044BB8A	180	0x0044B9E6	180	moved		SVC_SystemTimeSync	g2-service-time	Strong	callgraph 8 ok
+0x0044BC3E	258	0x0044BA9A	258	moved		RPC_SystemTimeSync	g2-service-time	Strong	callgraph 11 ok
+0x0044BD40	60	0x0044BB9C	60	moved		service_time_sync_callback	g2-service-time	Strong	callgraph 3 ok
 0x0044BDC8	54	0x0044BC24	54	moved		strlen	IAR runtime	Strong	
 0x0044BE00	154	0x0044BC5C	154	moved		xTaskCreateStatic	FreeRTOS V10.5.1 tasks.c	Strong	callgraph 6 ok
 0x0044BE9A	126	0x0044BCF6	126	moved		xTaskCreate	FreeRTOS V10.5.1 tasks.c	Strong	callgraph 6 ok
@@ -1100,7 +1100,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004612F4	192			removed		_MasterDisplayCmd_TimeoutListener	g2-sync-framework	Inferred	
 0x004613B4	620			removed		FUN_0045eb00		Unverified	
 0x00461620	940			removed		SyncModuleInit	g2-sync-framework	Inferred	
-0x004619CC	50	0x0045D208	50	moved		lv_obj_set_style_pad_all	LVGL/src/core/lv_obj_style.h	Strong	callgraph 4 ok
+0x004619CC	50	0x0045D208	50	moved		terminal_ui_margins	g2/src/apollo-main/app/terminal-voice/terminal_voice_style_wrappers_20261016.c	Inferred	callgraph 4 ok
 0x004619FE	8	0x0045D23A	8	moved		page_manager_anim_set_x_cb	g2-page-manager	Strong	callgraph 1 ok
 0x00461A06	8	0x0045D242	8	moved		page_manager_anim_set_y_cb	g2-page-manager	Strong	callgraph 1 ok
 0x00461A0E	12	0x0045D24A	12	moved		page_manager_anim_set_opa_cb	g2-page-manager	Strong	callgraph 1 ok
@@ -1194,20 +1194,18 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00464CD6	80	0x00460442	80	moved		menu_focus_change_anim_start	g2/src/apollo-main/ui/a-08-menu-page/menu_page.c	Strong	callgraph 3 ok
 0x00464D50	242	0x004604A8	496	changed-const	0.625	FUN_00464d50		Unverified	consts 1331->1340
 0x00464E48	212			removed		FUN_00464e48		Unverified	
-0x00464F1C	1320			removed		FUN_004649d0		Unverified	
-0x00465444	3564	0x00460698	5052	changed	0.777	FUN_00465444		Unverified	
+0x00464F1C	4768	0x00460698	5052	changed	0.939	menu_inject_event		Inferred	
 0x00466230	860	0x00461A54	856	changed	0.887	menu_inject_event_absolute	g2-menu-page	Inferred	
 0x0046658C	440	0x00461DAC	436	changed	0.856	menu_find_item_by_name	g2-menu-page	Inferred	
 0x00466744	848	0x00461F60	848	changed	0.964	menu_jump_to_item_instant	g2-menu-page	Inferred	
 0x00466A94	2	0x004622B0	2	moved		menu_item_styles_hook	g2/src/apollo-main/ui/a-09-menu-page/menu_page_navigation.c	Strong	
 0x00466A96	338	0x004622B2	338	moved		menu_update_item_styles	g2/src/apollo-main/ui/a-09-menu-page/menu_page_navigation.c	Inferred	callgraph 20 ok
 0x00466BE8	132	0x00462404	132	moved		menu_item_icon_create	g2/src/apollo-main/ui/a-09-menu-page/menu_page_ui.c	Strong	callgraph 11 ok
-0x00466E44	854	0x00462660	854	changed-const	1.0	FUN_004668ec		Unverified	consts 2281->2303
+0x00466C6C	1388	0x00462660	854	changed	0.741	FUN_004668ec		Inferred	
 0x004671D8	372	0x004629F4	372	changed	0.908	menu_key_event_send	g2/src/apollo-main/ui/a-09-menu-page/menu_page_ui.c	Inferred	
 0x0046734C	1022	0x00462B68	1022	changed	0.964	Menu_ReflashEventHandler	g2-menu-page	Inferred	
 0x0046774A	1290	0x00462F66	1290	changed	0.972	Menu_ui_event_handler	g2-menu-page	Inferred	
-0x00467C54	608	0x00463470	608	moved		FUN_00467c54		Unverified	callgraph 31 ok
-0x00467EB4	1104	0x004636D0	1104	changed	0.997	FUN_004678d4		Unverified	
+0x00467C54	1712	0x004636D0	1104	changed	0.768	FUN_004678d4		Inferred	
 0x00468304	8	0x00463B20	8	moved		menu_rubber_band_anim_exec_cb	g2/src/apollo-main/ui/a-08-menu-page/menu_page.c	Strong	callgraph 1 ok
 0x00468414	1304	0x00463E58	752	changed	0.719	FUN_00468414		Unverified	
 0x0046894E	702	0x004642BC	364	changed	0.68	FUN_0046894e		Unverified	
@@ -1382,27 +1380,17 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0047265E	100	0x0047224A	100	moved		appSlaveConnOpen	g2-app-ble-peripheral	Inferred	callgraph 5 ok
 0x004726C2	162	0x004722AE	162	moved		_bleSlaveRequestMtuExchange	g2-app-ble-peripheral	Strong	callgraph 12 ok
 0x00472764	162	0x00472350	162	moved		_bleSlaveSecReq	g2-app-ble-peripheral	Inferred	callgraph 11 ok
-0x00472806	414	0x004723F2	414	moved		FUN_00472806		Unverified	callgraph 1 ok
-0x004729A4	9256	0x00472590	7100	changed	0.835	FUN_00471f5e		Unverified	
+0x00472806	414	0x004723F2	414	moved		FUN_00471f5e		Inferred	callgraph 1 ok
+0x004729A4	9256	0x00472590	7100	changed	0.835	FUN_00472088		Inferred	
 0x00474DCC	124	0x004749B8	124	moved		APP_BleNameGet	g2-app-ble-peripheral	Inferred	callgraph 5 ok
 0x00474E4E	222	0x00474A38	224	changed	0.97	APP_SlaveHanderInit	g2-app-ble-peripheral	Inferred	
 0x00474F2C	128	0x00474B18	128	changed	0.941	FUN_00474f2c		Unverified	
 0x00474FAC	124	0x00474B98	124	moved		APP_BleSlaveAdvStartEvent	g2-app-ble-peripheral	Inferred	callgraph 7 ok
 0x00475028	88	0x00474C14	88	moved		FUN_00475028		Unverified	
 0x00475080	128	0x00474C6C	128	moved		APP_BleSlaveAdvStopEvent	g2-app-ble-peripheral	Inferred	callgraph 7 ok
-0x00475100	628			removed		FUN_00475100		Unverified	
-0x00475374	676	0x00474F60	676	moved		FUN_00473f82		Unverified	callgraph 27 ok
-0x00475618	160	0x00475204	160	moved		FUN_00475618		Unverified	callgraph 7 ok
-0x00475708	172	0x00475330	112	changed	0.764	FUN_00475708		Unverified	
-0x004757B4	8	0x004753A0	8	moved		dmConnGetAdvState	g2-app-ble-peripheral	Strong	
-0x004757BC	88	0x004753A8	88	moved		dmConnSmEventDispatch	g2-app-ble-peripheral	Strong	callgraph 5 ok
-0x00475814	8	0x00475400	8	moved		dmGetConnParamPtr	g2-app-ble-peripheral	Strong	
-0x0047581C	12	0x00475408	12	moved		profile_get_conn_state_byte	g2-app-ble-peripheral	Strong	
-0x00475828	8	0x00475414	8	moved		ble_ota_mode_set	g2-app-ble-peripheral	Strong	
-0x00475830	8	0x0047541C	8	moved		ble_ota_mode_get	g2-app-ble-peripheral	Strong	
+0x00475138	1808	0x00474F60	676	changed	0.531	FUN_00473f82		Inferred	
 0x00475850	184	0x0047543C	184	moved		APP_SlaveStartSecurityRequestEvent	g2-app-ble-peripheral	Inferred	callgraph 7 ok
-0x00475908	148	0x004754F4	76	changed	0.683	FUN_00475908		Unverified	
-0x0047599C	148	0x00475588	148	moved		FUN_00474688		Unverified	callgraph 6 ok
+0x00475908	128	0x004754F4	76	changed	0.767	FUN_00474688		Inferred	
 0x00475A30	124	0x0047561C	124	moved		APP_BleSlaveWaitSecurityRequestEvt	g2-app-ble-peripheral	Inferred	callgraph 7 ok
 0x00475AAC	140	0x00475698	140	moved		FUN_0047483c		Unverified	callgraph 5 ok
 0x00475B38	112	0x00475724	112	moved		APP_BleSlaveDisconnect	g2-app-ble-peripheral	Inferred	callgraph 7 ok
@@ -1598,16 +1586,13 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0047EBAA	324	0x0047F024	344	changed-const	0.938	Thread_MsgPbNotifyByBle	thread_ble_msgtx.c	Strong	consts 452->689,456->693,464->701,469->706
 0x0047ED08	96	0x0047F17C	104	changed-const	0.963	Thread_MsgStreamingNotifyByBle	thread_ble_msgtx.c	Strong	consts 489->726
 0x0047ED70	26	0x0047F1E4	26	moved		Thread_MsgTransport3TxByBle	thread_ble_msgtx.c	Strong	
-0x0047ED8A	104	0x0047F1FE	110	changed-const	0.966	Thread_MsgEfsTxByBle	thread_ble_msgtx.c	Strong	consts 509->746
-0x0047EDFC	104	0x0047F3B8	120	changed	0.505	Thread_MsgEfsNotifyByBle	thread_ble_msgtx.c	Strong	
-0x0047F000	264	0x0047F468	264	moved		FUN_0047dcb4		Unverified	callgraph 12 ok
-0x0047F108	168	0x0047F570	168	moved		FUN_0047f108		Unverified	callgraph 7 ok
+0x0047ED8A	104			removed		Thread_MsgEfsTxByBle	thread_ble_msgtx.c	Strong	
+0x0047EDFC	104	0x0047F1FE	110	changed-const	0.966	Thread_MsgEfsNotifyByBle	thread_ble_msgtx.c	Strong	consts 1->0,8->0,519->746
+0x0047EF50	608	0x0047F3B8	608	moved		FUN_0047dcb4		Inferred	callgraph 26 ok
 0x0047F1B0	70	0x0047F618	70	moved		UX_SendBLEStatusToPeer	g2-ux-system	Strong	callgraph 3 ok
 0x0047F1F6	82	0x0047F65E	82	moved		UX_SendRingStatusToPeer	g2-ux-system	Inferred	callgraph 3 ok
 0x0047F248	56	0x0047F6B0	56	moved		UX_SendRingQueryToPeer	g2-ux-system	Inferred	callgraph 3 ok
-0x0047F280	1564	0x0047F6E8	1564	moved		FUN_0047f280		Unverified	callgraph 83 ok
-0x0047F89C	1962	0x0047FD04	1962	moved		FUN_0047dfe4		Unverified	callgraph 113 ok
-0x00480046	174	0x004804AE	174	moved		FUN_00480046		Unverified	callgraph 15 ok
+0x0047F280	3700	0x0047F6E8	3700	moved		FUN_0047dfe4		Inferred	callgraph 207 ok
 0x004800F4	72	0x0048055C	72	moved		UX_SendBLEStatusReply	g2-ux-system	Inferred	callgraph 3 ok
 0x0048013C	24	0x004805A4	24	moved		FUN_0047ee84		Unverified	
 0x00480154	22	0x004805BC	22	moved		UX_GetSystemBLEStatus	g2-ux-system	Strong	
@@ -1625,15 +1610,15 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004807D0	82	0x00480C38	82	moved		FUN_004795d0		Unverified	callgraph 5 ok
 0x00480822	202	0x00480C8A	202	moved		_evenEraseAllBondInfo	first-party	Inferred	callgraph 14 ok
 0x004808EC	352	0x00480D54	352	changed	0.796	FUN_0047978a		Unverified	
-0x00480A4C	1214	0x00480EB4	1214	moved		FUN_0047f89c		Unverified	callgraph 64 ok
-0x00480F0A	1506	0x00481372	1506	moved		PrintSmpDbRecord	first-party	Inferred	callgraph 90 ok
+0x00480A4C	2670	0x00480EB4	2670	moved		PrintSmpDbRecord		Inferred	callgraph 154 ok
+0x00480B66	832	0x00480FCE	832	moved		FUN_0047f89c		Inferred	callgraph 43 ok
 0x004814EC	408	0x00481954	408	moved		AppLoadResList	first-party	Inferred	callgraph 15 ok
 0x00481684	732	0x00481AEC	732	moved		FUN_004803b8		Unverified	callgraph 25 ok
 0x00481960	1644	0x00481DC8	1644	moved		_CopyRecListFromNvmToRam	first-party	Inferred	callgraph 65 ok
 0x00481FCC	440	0x00482434	440	moved		FUN_00480d00		Unverified	callgraph 4 ok
 0x00482184	356	0x004825EC	356	moved		_updateOneRecordToNVM	first-party	Inferred	callgraph 16 ok
 0x004822E8	924	0x00482750	924	moved		FUN_0047ab68		Unverified	callgraph 39 ok
-0x00482684	264	0x00482AEC	264	moved		FUN_004813b8		Unverified	callgraph 14 ok
+0x00482684	596	0x00482AEC	596	moved		FUN_004813b8		Inferred	callgraph 17 ok
 0x004828D8	2496	0x00482D40	2496	moved		_AppDbUpdateNVM	first-party	Inferred	callgraph 109 ok
 0x00483298	208	0x00483700	208	moved		FUN_0047ba70		Unverified	callgraph 14 ok
 0x00483368	256	0x004837D0	256	moved		FUN_00482098		Unverified	callgraph 5 ok
@@ -1676,8 +1661,8 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00485340	216	0x004857A8	216	moved		FUN_00485340		Unverified	callgraph 11 ok
 0x00485418	128	0x00485880	128	moved		AppDbUpdateRecordTimestamp	first-party	Inferred	callgraph 7 ok
 0x00485498	344	0x00485900	344	changed	0.867	AppDbResetAllTimestamps	first-party	Inferred	
-0x004855F0	700	0x00485A58	700	changed	0.866	AppDbShowNvmStatus	first-party	Inferred	
-0x004858AC	844	0x00485D14	844	moved		AppDbHandlePairingFailure	first-party	Inferred	callgraph 42 ok
+0x004855F0	414	0x00485A58	414	moved		AppDbShowNvmStatus	first-party	Inferred	callgraph 17 ok
+0x004858AC	844	0x00485D14	844	moved		AppDbHandlePairingFailure	first-party	Inferred	callgraph 43 ok
 0x00485BF8	474	0x00486060	474	moved		AppDbClearRecordByConnId	first-party	Inferred	callgraph 27 ok
 0x00485DD2	290			removed		FUN_0047e604		Unverified	
 0x00485EF4	36	0x0048635C	36	moved		file_crc32c_update	g2/src/apollo-main/storage/p-05-crc32c-mram/crc32c_mram_write.c	Strong	
@@ -1732,15 +1717,8 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00487E5C	6	0x004882C4	6	moved		audio_time_format_mode	g2/src/apollo-main/app/time-epoch/time_epoch_to_calendar_449ed4_44a100.c	Strong	
 0x00487E62	6	0x004882CA	6	moved		svc_universal_setting_get_temperature_unit	g2/src/apollo-main/app/a-10-universal-setting/service_universal_setting.c	Strong	
 0x00487E68	6	0x004882D0	6	moved			first-party	Strong	
-0x00487FB0	540	0x00488418	540	moved		FUN_00486b3e		Unverified	callgraph 25 ok
-0x004881CC	20	0x00488634	20	moved		audio_uart_registry_callback_46687c	g2-setting	Strong	callgraph 1 ok
-0x004881E0	24	0x00488648	24	moved		drv_rtc_init	g2/src/apollo-main/drivers/x-04-rtc/drv_rtc_init.c	Strong	callgraph 3 ok
-0x004881F8	130	0x00488660	130	moved		DRV_RtcSetTime	g2-drv-rtc	Strong	callgraph 7 ok
-0x00488290	8	0x004886F8	8	moved		service_time_rtc_time_get	first-party	Strong	callgraph 1 ok
-0x004882B0	32	0x00488718	32	moved		am_get_pwrctrl	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 1 ok
-0x004882D0	60	0x00488738	60	moved		TrimVersionGet	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 1 ok
-0x0048830C	300	0x00488774	300	moved		mcu_hp_lp_switch_sequence	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 9 ok
-0x00488438	104	0x004888A0	104	moved		am_hal_pwrctrl_mcu_mode_select	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 1 ok
+0x00487E6E	1236	0x004882D6	1236	moved		FUN_00486b3e		Inferred	callgraph 56 ok
+0x00488438	104	0x004888A0	104	moved		am_hal_pwrctrl_mcu_mode_select	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	
 0x004884A0	20	0x00488908	20	moved		am_hal_pwrctrl_gpu_mode_status	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	
 0x004884B4	232	0x0048891C	232	moved		am_hal_pwrctrl_gpu_mode_select	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 6 ok
 0x0048859C	450	0x00488A04	450	moved		am_hal_pwrctrl_mcu_memory_config	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 3 ok
@@ -1748,12 +1726,12 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004887B0	82	0x00488C18	82	moved		am_hal_pwrctrl_rom_disable	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 1 ok
 0x00488802	260	0x00488C6A	260	moved		am_hal_pwrctrl_sram_config	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 3 ok
 0x00488906	74	0x00488D6E	74	moved		crypto_quiesce	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 3 ok
-0x00488950	314	0x00488DB8	314	moved		am_hal_pwrctrl_periph_enable	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 14 ok
-0x00488A8A	188	0x00488EF2	188	moved		pwrctrl_periph_disable_msk_check	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 1 ok
-0x00488B46	350	0x00488FAE	350	moved		am_hal_pwrctrl_periph_disable	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 13 ok
-0x00488CA4	54	0x0048910C	54	moved		am_hal_pwrctrl_periph_enabled	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 1 ok
+0x00488950	314	0x00488DB8	314	moved		am_hal_pwrctrl_periph_enable	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 13 ok
+0x00488A8A	188	0x00488EF2	188	moved		pwrctrl_periph_disable_msk_check	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	
+0x00488B46	350	0x00488FAE	350	moved		am_hal_pwrctrl_periph_disable	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 12 ok
+0x00488CA4	54	0x0048910C	54	moved		am_hal_pwrctrl_periph_enabled	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	
 0x00488CEC	352	0x00489154	352	moved		pwrctrl_INFO1_populate	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 9 ok
-0x00488E80	810	0x004892E8	810	moved		am_hal_pwrctrl_low_power_init	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 19 ok
+0x00488E80	810	0x004892E8	810	moved		am_hal_pwrctrl_low_power_init	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 18 ok
 0x004891AA	86	0x00489612	86	moved		buck_ldo_override_init	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	
 0x00489204	40	0x0048966C	40	moved		buck_ldo_update_override	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	
 0x00489238	282	0x004896A0	282	moved		am_hal_pwrctrl_control	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	callgraph 11 ok
@@ -2644,9 +2622,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004AF614	40	0x004AFD88	40	moved		FUN_004af614		Unverified	
 0x004AF63C	24	0x004AFDB0	24	moved		ring_master_reconnect	g2-app-ble-central	Strong	callgraph 2 ok
 0x004AF688	240	0x004AFDFC	240	changed	0.868	FUN_004ae154		Unverified	
-0x004AF778	296	0x004AFEEC	330	changed-const	0.949	_bleMasterScanStop	g2-app-ble-central	Inferred	consts 1260->1279,1267->1286,1271->1290
-0x004AF8A0	278	0x004B0036	120	changed	0.552	FUN_004af8a0		Unverified	
-0x004AF9B6	518	0x004B0110	544	changed	0.822	_masterScan	g2-app-ble-central	Inferred	
+0x004AF778	688	0x004AFEEC	330	changed	0.644	_bleMasterScanStop	g2-app-ble-central	Inferred	
 0x004AFBBC	1146	0x004B0398	1356	changed	0.826	_bleMasterScanReport	g2-app-ble-central	Inferred	
 0x004B0036	314	0x004B08E4	300	changed	0.569	FUN_004b0036		Unverified	
 0x004B0170	300	0x004B0B1C	500	changed	0.459	_masterConnectCancel	g2-app-ble-central	Inferred	
@@ -2689,10 +2665,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004B4DD0	92	0x004B57E8	92	changed	0.968	FUN_004b2f10		Unverified	
 0x004B4E2C	116	0x004B5844	116	moved		central_master_link_matches_target_004a2864	g2-app-ble-central	Inferred	callgraph 2 ok
 0x004B4EA4	52	0x004B58BC	52	moved		central_is_ring_owner_side_004a2914	g2-app-ble-central	Inferred	callgraph 2 ok
-0x004B4F5E	98	0x004B5948	144	changed	0.66	FUN_004b4f5e		Unverified	
-0x004B4FC0	384	0x004B59D8	388	changed	0.808	FUN_004b3020		Unverified	
-0x004B5140	264			removed		FUN_004b5140		Unverified	
-0x004B5248	920	0x004B5B5C	1184	changed	0.795	APP_MasterOnDominantHandChangedEx	g2-app-ble-central	Inferred	
+0x004B4ED8	1014	0x004B59D8	388	changed	0.46	FUN_004b3020		Inferred	
 0x004B55E0	104	0x004B5FFC	104	moved		FUN_004b3718		Unverified	callgraph 9 ok
 0x004B5648	668	0x004B6064	668	changed	0.991	APP_MasterCleanupRingUnpair	g2-app-ble-central	Inferred	
 0x004B58E4	332	0x004B6300	332	changed	0.887	APP_MasterCancelRingConnectRetry	g2-app-ble-central	Inferred	
@@ -3112,7 +3085,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004C787C	220	0x004C875C	220	changed	0.776	AppSlaveInit	cordio/ble-profiles/sources/af/app_slave.c	Inferred	
 0x004C7958	1558	0x004C8838	1558	moved		AppSlaveProcDmMsg	first-party	Inferred	callgraph 86 ok
 0x004C7F6E	164	0x004C8E4E	164	moved		appAdvSetData	cordio/ble-profiles/sources/af/app_slave.c	Strong	callgraph 1 ok
-0x004C8028	262	0x004C8F08	262	moved		appAdvStart	cordio/ble-profiles/sources/af/app_slave.c	Strong	callgraph 7 ok
+0x004C8028	262	0x004C8F08	262	moved		appAdvStart	cordio/ble-profiles/sources/af/app_slave.c	Strong	callgraph 6 ok
 0x004C812E	110	0x004C900E	110	moved		appAdvStop	cordio/ble-profiles/sources/af/app_slave.c	Strong	callgraph 2 ok
 0x004C819C	152	0x004C907C	152	moved		appSlaveAdvStart	cordio/ble-profiles/sources/af/app_slave.c	Strong	callgraph 6 ok
 0x004C8260	154	0x004C9140	154	moved		appSetAdvType	cordio/ble-profiles/sources/af/app_slave.c	Strong	callgraph 3 ok
@@ -3181,11 +3154,8 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004C9B62	100	0x004CAA42	100	moved		bleDmCback	g2-app-ble-startup	Strong	callgraph 5 ok
 0x004C9BC6	66	0x004CAAA6	88	changed	0.852	bleAttCback	g2-app-ble-startup	Strong	
 0x004C9C08	88	0x004CAAFE	88	moved		bleCccCback	g2-app-ble-startup	Strong	callgraph 6 ok
-0x004C9CA4	32	0x004CAB9A	32	moved		FUN_004c9ca4		Unverified	
-0x004C9ECA	1444	0x004CADC0	1444	changed-const	1.0	FUN_004c7b30		Unverified	consts 746->761,762->777
-0x004CA5BE	202	0x004CB4C6	182	changed	0.543	FUN_004ca5be		Unverified	
-0x004CA688	3152	0x004CB57C	3184	changed	0.977	FUN_004c8482		Unverified	
-0x004CB2D8	2108			removed		FUN_004cb2d8		Unverified	
+0x004C9C60	2398	0x004CADC0	1444	changed	0.745	FUN_004c7b30		Inferred	
+0x004CA5D0	5444	0x004CB57C	3184	changed	0.721	FUN_004c8482		Inferred	
 0x004CBB14	166	0x004CCA38	166	moved		ble_smp_pair_fail_reason_str	g2-app-ble-startup	Strong	callgraph 1 ok
 0x004CBC48	658	0x004CCB6C	658	moved		ble_hci_status_str	g2-app-ble-startup	Strong	
 0x004CC0B4	94	0x004CCFD8	94	moved		GattDiscover	packetcraft-cordio-gatt-profile	Strong	callgraph 5 ok
@@ -3262,7 +3232,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004CE3BC	150	0x004CF2E0	150	moved		_rxSyncEventCallback	g2-transport-protocol	Strong	callgraph 10 ok
 0x004CE452	212	0x004CF376	212	moved		_tplReponse	g2-transport-protocol	Strong	callgraph 10 ok
 0x004CE54C	1274	0x004CF470	1274	moved		TPL_ReceivePacket	g2-transport-protocol	Strong	callgraph 61 ok
-0x004CEA80	868	0x004CF9A4	868	moved		FUN_004cea80		Unverified	callgraph 37 ok
+0x004CEA80	868	0x004CF9A4	868	moved		TPL_SendPacket	g2-transport-protocol	Inferred	callgraph 37 ok
 0x004CEDE4	50	0x004CFD08	50	moved		tpl_reset_receive_contexts_004b9984	g2-transport-protocol	Strong	callgraph 1 ok
 0x004CEEE0	8	0x004CFE04	8	moved		FUN_004cba08		Unverified	callgraph 1 ok
 0x004CEF2E	150	0x004CFE52	150	moved		FUN_004cef2e		Unverified	callgraph 2 ok
@@ -3290,14 +3260,14 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004D0954	1316	0x004D1878	1316	moved		FUN_004cd154		Unverified	callgraph 22 ok
 0x004D0E78	164	0x004D1D9C	164	moved		FUN_004d0e78		Unverified	callgraph 2 ok
 0x004D0F1C	64	0x004D1E40	64	moved		dmAdvConfig	packetcraft-cordio-dm-adv-leg	Strong	callgraph 2 ok
-0x004D1660	676	0x004D2584	676	changed	0.992	FUN_004d1660		Unverified	
+0x004D0F5C	2472			removed		FUN_004cd7c4		Inferred	
 0x004D1906	2	0x004D282A	2	moved		FUN_004bc314		Unverified	
 0x004D1908	2	0x004D282C	2	moved		app_ble_phone_type_get	g2/src/apollo-main/ble/a-19-app-ble/app_ble_accessors.c	Inferred	
 0x004D190A	318	0x004D282E	318	moved		APP_BleHwErrorReset	app_ble.c	Inferred	callgraph 22 ok
 0x004D1A48	92	0x004D296C	92	changed	0.835	FUN_004d1a48		Unverified	
 0x004D1AA4	558	0x004D29C8	558	moved		FUN_004ce2b0		Unverified	callgraph 26 ok
 0x004D1CD2	20	0x004D2BF6	20	moved		dmAdvMsgHandler	packetcraft-cordio-dm-adv-leg	Strong	
-0x004D1D00	440	0x004D2C24	440	changed	0.978	FUN_004d1d00		Unverified	
+0x004D1D00	1544	0x004D2C24	1544	moved		FUN_004ce568		Inferred	callgraph 91 ok
 0x004D2308	34	0x004D322C	34	moved		DmAdvInit	packetcraft-cordio-dm-adv-leg	Strong	callgraph 3 ok
 0x004D232A	22	0x004D324E	22	moved			cordio	Unverified	
 0x004D23A0	40	0x004D32C4	40	moved		appProcMsg	cordio/ble-profiles/sources/af/app_main.c	Inferred	callgraph 2 ok
@@ -3345,7 +3315,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004D3FC0	524	0x004D4EE4	524	changed	0.892	PB_TxEncodeBleConnectParams	g2-pb-service-pair-mgr	Strong	
 0x004D41CC	364	0x004D50F0	364	moved		PB_RxDisconnectInfo	g2-pb-service-pair-mgr	Inferred	callgraph 18 ok
 0x004D4338	484	0x004D525C	484	moved		PB_TxEncodeDisconnectInfo	g2-pb-service-pair-mgr	Inferred	callgraph 25 ok
-0x004D451C	728	0x004D5440	728	moved		PB_RxUnpairInfo	g2-pb-service-pair-mgr	Strong	callgraph 45 ok
+0x004D451C	728	0x004D5440	728	moved		PB_RxUnpairInfo	g2-pb-service-pair-mgr	Strong	callgraph 44 ok
 0x004D47F4	600	0x004D5718	600	moved		PB_TxEncodeUnpairInfo	g2-pb-service-pair-mgr	Strong	callgraph 25 ok
 0x004D4A4C	1958	0x004D5970	1958	moved		AppUiAction	first-party	Strong	callgraph 130 ok
 0x004D51F2	338	0x004D6116	338	moved		AppUiDisplayPasskey	first-party	Inferred	callgraph 21 ok
@@ -3358,7 +3328,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004D57C6	24	0x004D66EA	24	moved		APP_EvenOtaHandlerInit	ota	Strong	callgraph 1 ok
 0x004D57DE	88	0x004D6702	88	moved		APP_EvenOtaDisconnect	ota	Strong	callgraph 7 ok
 0x004D5836	14	0x004D675A	14	moved		APP_EvenOtaProcMsg	ota	Strong	callgraph 1 ok
-0x004D5844	216	0x004D6768	216	moved		APP_EvenOtaSendDataMsg	ota	Strong	callgraph 9 ok
+0x004D5844	216	0x004D6768	216	moved		APP_EvenOtaSendDataMsg	ota	Strong	callgraph 8 ok
 0x004D591C	138	0x004D6840	138	moved		eusProcCccState	eus	Strong	callgraph 5 ok
 0x004D59A6	102	0x004D68CA	110	moved	0.915	eusProcMsg	eus	Strong	normalized-equal
 0x004D5A0C	92	0x004D6938	174	changed	0.691	APP_BleEusWriteCb	eus	Strong	
@@ -3377,13 +3347,13 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004D5F56	158	0x004D6F4A	158	moved		APP_BleEfsWriteCb	efs	Strong	callgraph 12 ok
 0x004D5FF4	78	0x004D6FE8	78	moved		APP_BleEfsHandlerInit	efs	Inferred	callgraph 5 ok
 0x004D6042	14	0x004D7036	14	moved		APP_BleEfsProcMsg	efs	Strong	callgraph 1 ok
-0x004D6050	278	0x004D7044	278	moved		APP_BleEfsSendDataMsg	efs	Strong	callgraph 19 ok
+0x004D6050	278	0x004D7044	278	moved		APP_BleEfsSendDataMsg	efs	Strong	callgraph 18 ok
 0x004D61C0	124	0x004D71B4	124	moved		nusProcCccState	nus	Inferred	callgraph 5 ok
 0x004D623C	102	0x004D7230	102	moved		nusProcMsg	nus	Strong	callgraph 3 ok
 0x004D62A2	40	0x004D7296	40	moved		nusWriteCallback	nus	Inferred	callgraph 2 ok
 0x004D62CA	78	0x004D72BE	78	moved		APP_BleNusHandlerInit	nus	Inferred	callgraph 5 ok
 0x004D6318	14	0x004D730C	14	moved		APP_BleNusProcMsg	nus	Strong	callgraph 1 ok
-0x004D6326	346	0x004D731A	346	moved		APP_BleNusSendDataMsg	nus	Strong	callgraph 25 ok
+0x004D6326	346	0x004D731A	346	moved		APP_BleNusSendDataMsg	nus	Strong	callgraph 24 ok
 0x004D64D4	16	0x004D74C8	16	moved		profileAnccConnOpenAdapter	ambiqsuite-ancc-profile	Strong	
 0x004D64E4	54	0x004D74D8	54	moved		FUN_004d3e28		Unverified	callgraph 2 ok
 0x004D651A	18	0x004D750E	18	moved		anccNoConnActive	ambiqsuite-ancc-profile	Strong	
@@ -3535,7 +3505,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004DDF4A	26	0x004DF590	26	moved		inpm_dev_type_index	g2/src/apollo-main/app/a-21-input-manager/service_input_manager.c	Inferred	
 0x004DDF64	228	0x004DF5AA	228	changed-const	1.0	INPM_TouchTracepoint	g2-service-input-manager	Inferred	consts 252->246
 0x004DE048	1384	0x004DF89C	860	changed	0.573	INPM_EventRecvHandler	g2-service-input-manager	Inferred	
-0x004DE5B0	364	0x004DFBF8	364	moved		DEV_ResourceInit	g2-device-mgr	Strong	callgraph 27 ok
+0x004DE5B0	364	0x004DFBF8	364	moved		DEV_ResourceInit	g2-device-mgr	Strong	callgraph 26 ok
 0x004DE71C	12	0x004DFD64	12	moved		device_mgr_fn_004c6498	g2-device-mgr	Strong	callgraph 2 ok
 0x004DE728	36	0x004DFD70	36	moved		device_mgr_fn_004c64a4	g2-device-mgr	Strong	callgraph 4 ok
 0x004DE74C	72	0x004DFD94	72	moved		device_mgr_fn_004c64c8	g2-device-mgr	Strong	callgraph 5 ok
@@ -3616,7 +3586,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004E1EC4	444	0x004E350C	444	moved		_thread_notify_event_handler	g2-thread-manager	Strong	callgraph 36 ok
 0x004E2080	46	0x004E36C8	46	moved		thread_manager_thread_init	g2/src/apollo-main/system/a-22-thread-manager/thread_manager.c	Strong	callgraph 4 ok
 0x004E20EC	44	0x004E3734	44	moved		FUN_004df860		Unverified	callgraph 2 ok
-0x004E2118	48	0x004E3760	48	moved		thread_manager_sysstart_sync	g2-thread-manager	Inferred	callgraph 4 ok
+0x004E2118	16	0x004E3760	48	moved	0.538	thread_manager_deinit	g2/src/apollo-main/system/a-22-thread-manager/thread_manager.c	Inferred	normalized-equal
 0x004E2148	90	0x004E3790	90	moved		thread_manager_sysstart_sync_end	g2-thread-manager	Strong	callgraph 6 ok
 0x004E21A2	20	0x004E37EA	20	moved		ring_sync_exit	g2/src/apollo-main/drivers/peripherals/ring-task/display_ring_task_sync.c	Strong	callgraph 1 ok
 0x004E21B6	6	0x004E37FE	6	moved		ble_hci_vendor_log_enabled	g2/src/apollo-main/ble/l2c-log/l2c_log_helpers.c	Strong	
@@ -3664,7 +3634,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004E41F4	26	0x004E57CC	26	moved		scan_unget_char	g2/src/apollo-main/runtime/a-24-iar-dlib/iar_dlib_a24.c	Inferred	
 0x004E494C	926	0x004E57E8	2778	changed	0.508	_Scanf	iar-dlib	Inferred	
 0x004E4CEA	70	0x004E62C2	70	moved		scan_set_contains	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	
-0x004E4D30	286	0x004E6308	524	moved	0.686	getstr	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	normalized-equal
+0x004E4D30	524	0x004E6308	524	moved	0.996	getstr	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	normalized-equal
 0x004E4F3C	220	0x004E6514	220	moved		dmSecHciHandler	packetcraft-cordio-dm-sec	Strong	callgraph 10 ok
 0x004E5018	104	0x004E65F0	104	moved		dmSecMsgHandler	packetcraft-cordio-dm-sec	Strong	callgraph 6 ok
 0x004E5080	44	0x004E6658	44	moved		DmSmpCbackExec	packetcraft-cordio-dm-sec	Strong	
@@ -4001,10 +3971,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x004EE91C	252	0x004EFF54	244	changed	0.971	FUN_004ec088		Unverified	
 0x004EEA18	76	0x004F004C	76	moved		imu_accel_report_send	g2/src/apollo-main/ui/a-25-evenhub-data-parser/evenhub_data_parser_fp.c	Strong	callgraph 4 ok
 0x004EEA64	272	0x004F0098	268	changed	0.698	common_imu_setting_cmd	g2-evenhub-data-parser	Strong	
-0x004EF10C	1940	0x004F01A4	4878	changed	0.558	FUN_004ec2e0		Unverified	
-0x004EF8A0	284			removed		FUN_004ef8a0		Unverified	
-0x004EFDDE	30	0x004F14B2	30	moved		FUN_004efdde		Unverified	callgraph 3 ok
-0x004F0048	1284	0x004F14D0	1872	changed	0.659	FUN_004f0048		Unverified	
+0x004EEB74	6616	0x004F01A4	6780	changed	0.922	evenhub_data_parser		Inferred	
 0x004F054C	50	0x004F1C20	50	moved		image_obj_set_style_pad_all	g2/src/apollo-main/ui/a-26-common-image-container/common_image_container.c	Strong	callgraph 4 ok
 0x004F0790	1214	0x004F1E64	1214	moved		common_image_create	g2-evenhub-data-parser	Inferred	callgraph 61 ok
 0x004F0C4E	1128	0x004F2322	1128	moved		common_image_set_data	g2-common-image-container	Strong	callgraph 52 ok
@@ -4447,7 +4414,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0051618C	70	0x005186A0	70	moved		health_data_type_to_index	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	
 0x005161D2	30	0x005186E6	30	moved		health_data_slot_get	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	callgraph 1 ok
 0x0051624A	22	0x0051875E	22	moved		health_data_reset	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	callgraph 1 ok
-0x005167BE	1962	0x00518FC0	940	changed	0.595	FUN_005167be		Unverified	
+0x00516260	3336			removed		FUN_005139b0		Inferred	
 0x00516F68	48	0x0051947C	48	moved		watchface_ops_for_kind	g2-dashboard-watchface-manager	Strong	
 0x00516F98	114	0x005194AC	114	moved		try_create	g2-dashboard-watchface-manager	Strong	callgraph 5 ok
 0x0051700A	348	0x0051951E	348	moved		dashboard_watchface_manager_init	g2-dashboard-watchface-manager	Strong	callgraph 24 ok
@@ -5540,7 +5507,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0054F574	94	0x00552908	94	moved		dmConnOpen	packetcraft-cordio-dm-conn-master-leg	Strong	callgraph 4 ok
 0x0054F5D2	18	0x00552966	18	moved		dmConnSmActOpen	packetcraft-cordio-dm-conn-master-leg	Strong	callgraph 1 ok
 0x0054F5E4	24	0x00552978	24	moved		DmConnMasterInit	packetcraft-cordio-dm-conn-master-leg	Strong	callgraph 2 ok
-0x0054F614	20	0x005529A8	20	moved		dmConnSmActAccept	packetcraft-cordio-dm-conn-slave-leg	Strong	
+0x0054F614	20	0x005529A8	20	moved		dmConnSmActAccept	packetcraft-cordio-dm-conn-slave-leg	Strong	callgraph 1 ok
 0x0054F628	20	0x005529BC	20	moved		dmConnSmActCancelAccept	packetcraft-cordio-dm-conn-slave-leg	Strong	callgraph 1 ok
 0x0054F63C	20	0x005529D0	20	moved		dmConnSmActConnAccepted	packetcraft-cordio-dm-conn-slave-leg	Strong	callgraph 1 ok
 0x0054F650	20	0x005529E4	20	moved		dmConnSmActAcceptFailed	packetcraft-cordio-dm-conn-slave-leg	Strong	callgraph 1 ok
@@ -5869,7 +5836,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0055DC34	162	0x00560FD0	162	moved		PB_RxAudControl	g2-pb-service-dev-setting	Strong	callgraph 12 ok
 0x0055DD00	420	0x0056109C	420	moved		PB_TxEncodeAudControl	g2-pb-service-dev-setting	Strong	callgraph 25 ok
 0x0055DF64	20	0x00561300	20	moved		semihost_exit	iar-dlib	Inferred	
-0x0055DF78	416	0x00561314	416	moved	0.994	FUN_0055b6d0		Unverified	normalized-equal
+0x0055DF78	716	0x00561314	416	changed	0.734	FUN_0055b6d0		Inferred	
 0x0055E244	120	0x005615E0	120	moved		update_sector_cache	flashdb-2.0.0/src/fdb_kvdb.c	Inferred	callgraph 2 ok
 0x0055E2BC	44	0x00561658	44	moved		get_sector_from_cache	flashdb/src/fdb_kvdb.c	Inferred	
 0x0055E2E8	32	0x00561684	32	moved		update_sector_empty_addr_cache	flashdb/src/fdb_kvdb.c	Strong	callgraph 1 ok
@@ -5917,8 +5884,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0055FB84	12	0x00562F20	12	moved		lv_obj_get_style_opa	LVGL/src/core/lv_obj_style_gen.h	Strong	callgraph 1 ok
 0x0055FB90	50	0x00562F2C	50	moved		lv_obj_set_style_pad_all	LVGL/src/core/lv_obj_style.h	Strong	callgraph 4 ok
 0x0055FBC2	30	0x00562F5E	30	moved		lv_obj_set_style_transform_scale	g2/src/apollo-main/ui/a-47-navigation-lv-inlines/navigation_lv_inlines.c	Strong	callgraph 2 ok
-0x0055FBF2	100	0x00562F8E	100	moved		FUN_0055fbf2		Unverified	callgraph 7 ok
-0x0055FC56	296	0x00562FF2	296	moved		FUN_0055d338		Unverified	callgraph 18 ok
+0x0055FBE0	414	0x00562F7C	414	moved		FUN_0055d338		Inferred	callgraph 24 ok
 0x0055FD7E	136	0x0056311A	136	moved		StartIMUCompassFunc	g2-navigation-ui	Strong	callgraph 5 ok
 0x0055FE06	106	0x005631A2	106	moved		StopIMUCompassFunc	g2-navigation-ui	Strong	callgraph 5 ok
 0x0055FE70	32	0x0056320C	32	moved		color_to_gray	g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_max_map.c	Strong	
@@ -5931,7 +5897,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00560CB0	400	0x0056404C	400	moved		navigation_ui_update_map_texts	g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_pages.c	Inferred	callgraph 25 ok
 0x00560E40	376	0x005641DC	376	moved		navigation_ui_create_calibrate_compass_page	g2-navigation-ui	Inferred	callgraph 34 ok
 0x00560FB8	428			removed		FUN_0055e710		Unverified	
-0x00561164	3556	0x00564500	3556	moved	0.994	navigation_ui_create_map_page	g2-navigation-ui	Inferred	normalized-equal
+0x00561164	2482	0x00564500	3556	moved	0.822	navigation_ui_create_map_page	g2-navigation-ui	Inferred	normalized-equal
 0x00561F48	196	0x005652E4	196	moved		FUN_00561f48		Unverified	callgraph 14 ok
 0x0056200C	184	0x005653A8	184	moved		navigation_ui_create_break_exit_page	g2-navigation-ui	Inferred	callgraph 14 ok
 0x005620C4	220	0x00565460	220	moved		navigation_ui_create_none_location_list_page	g2-navigation-ui	Inferred	callgraph 16 ok
@@ -5941,7 +5907,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0056240E	758	0x005657AA	758	moved		navigation_show_container_B_with_animation	g2-navigation-ui	Inferred	callgraph 48 ok
 0x00562704	256	0x00565AA0	256	moved		navigation_hide_container_B_with_animation	g2-navigation-ui	Inferred	callgraph 13 ok
 0x00562804	340	0x00565BA0	340	moved		navigation_container_A_fade_out_complete_cb	g2-navigation-ui	Inferred	callgraph 20 ok
-0x00562958	684	0x00565CF4	684	moved		navigation_container_B_fade_in_complete_cb	g2-navigation-ui	Inferred	callgraph 44 ok
+0x00562A02	514	0x00565D9E	514	moved		navigation_container_B_fade_in_complete_cb	g2-navigation-ui	Inferred	callgraph 33 ok
 0x00562C04	452	0x00565FA0	452	moved		navigation_container_A_fade_in_complete_cb	g2-navigation-ui	Inferred	callgraph 30 ok
 0x00562DC8	182	0x00566164	182	moved		navigation_container_B_fade_out_complete_cb	g2-navigation-ui	Strong	callgraph 13 ok
 0x00562E7E	8	0x0056621A	8	moved		navigation_hide_container_B_thunk	g2/src/apollo-main/ui/a-49-navigation-ui/navigation_ui_pages.c	Strong	callgraph 1 ok
@@ -5952,11 +5918,10 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00563F10	380	0x005672AC	380	changed	0.865	navigation_ui_sync_navigation_info	g2/src/apollo-main/ui/a-49-navigation-ui/navigation_ui_pages.c	Inferred	
 0x0056408C	652	0x00567428	652	moved		store_mini_map_data	g2-navigation-ui	Inferred	callgraph 40 ok
 0x00564318	532	0x005676B4	532	changed	0.923	store_max_map_data	g2-navigation-ui	Inferred	
-0x0056452C	3606			removed		FUN_0056452c		Unverified	
-0x00565342	10162	0x00569342	7318	changed	0.721	navigation_ui_reflash_page_handler	g2-navigation-ui	Inferred	
+0x00564CCC	11816	0x00569342	7318	changed	0.661	navigation_ui_reflash_page_handler	g2-navigation-ui	Inferred	
 0x00567AF4	408	0x0056AFD8	416	changed	0.886	navigation_ui_exit_page_handler	g2-navigation-ui	Inferred	
 0x00567C8C	6	0x0056B178	6	moved		navigation_location_item_y	g2/src/apollo-main/ui/a-51-navigation-ui/navigation_ui_select.c	Strong	gap-match
-0x00567C92	458	0x0056B17E	462	changed	0.812	navigation_location_list_select_page_motion_fifo_handler	g2-navigation-ui	Inferred	
+0x00567C92	344	0x0056B17E	462	changed-const	0.8	navigation_location_list_select_page_motion_fifo_handler	g2-navigation-ui	Inferred	consts 3468->3475,3473->3480,3494->3501,3497->3504
 0x00567E5C	676	0x0056B34C	676	changed	0.872	navigation_rubber_band_anim_complete_cb	g2-navigation-ui	Inferred	
 0x00568100	8	0x0056B5F0	8	moved		navigation_anim_set_y_exec_cb	g2/src/apollo-main/ui/a-51-navigation-ui/navigation_ui_select.c	Strong	callgraph 1 ok
 0x00568108	786	0x0056B5F8	786	changed-const	0.997	trigger_navigation_rubber_band_effect	g2-navigation-ui	Strong	consts 3568->3575,3576->3583,3602->3609,3610->3617,3633->3640
@@ -6433,8 +6398,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0057BE6C	44	0x0057F360	44	moved		semantic_TouchFormatVersion	g2-service-touch-dfu	Strong	
 0x0057BEC0	314	0x0057F3B4	314	moved		isTouchNeedUpgrade	g2-service-touch-dfu	Strong	callgraph 15 ok
 0x0057BFFA	66	0x0057F4EE	66	moved		semantic_TouchLogCurrentVersion	g2-service-touch-dfu	Strong	callgraph 2 ok
-0x0057C0E0	816	0x0057F5D4	816	moved		FUN_0057c0e0		Unverified	callgraph 56 ok
-0x0057C410	1172	0x0057F904	1172	moved		TouchUpdateFirmwareCheck	g2-service-touch-dfu	Inferred	callgraph 78 ok
+0x0057C0E0	1988	0x0057F5D4	1988	moved		TouchUpdateFirmwareCheck	g2-service-touch-dfu	Inferred	callgraph 134 ok
 0x0057C8A4	32	0x0057FD98	32	moved		nema_matrix_identity	g2/src/apollo-main/ui/lvgl/display-lv/display_lv_init_children.c	Strong	
 0x0057C8C4	38	0x0057FDB8	38	moved		nema_mat3x3_copy	NemaGFX (lib_nema_apollo5x_nemagfx.a)	Strong	
 0x0057C8EA	98	0x0057FDDE	98	moved		nema_matrix_translate	g2/src/apollo-main/graphics/ambiq-buffer-handlers/matrix_translate.c	Strong	
@@ -6979,7 +6943,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0059DDB0	212	0x005A13A0	212	moved		prvCommand_onboarding	g2-cli-commands	Strong	callgraph 18 ok
 0x0059DE84	10			removed		cli_register_onboarding_command	g2/src/apollo-main/system/a-60-cli-commands/cli_command_register.c	Strong	
 0x0059DEC4	142	0x005A1520	142	moved		get_parse_key	g2/src/apollo-main/system/x-02-cli-commands/prvCommand_settings.c	Strong	callgraph 7 ok
-0x0059DF52	516	0x005A15AE	516	moved		prvCommand_get	g2-cli-commands	Strong	callgraph 43 ok
+0x0059DF52	516	0x005A15AE	516	moved		prvCommand_get	g2-cli-commands	Strong	callgraph 45 ok
 0x0059E156	10	0x005A17B2	10	moved		cli_register_get_command	g2/src/apollo-main/system/a-60-cli-commands/cli_command_register.c	Strong	callgraph 1 ok
 0x0059E200	82	0x005A185C	82	moved		freertos_cli_register_command	g2/src/apollo-main/system/freertos-plus-cli/FreeRTOS_CLI_g2.c	Inferred	callgraph 5 ok
 0x0059E252	254	0x005A18AE	254	moved		freertos_cli_process_command	g2/src/apollo-main/system/freertos-plus-cli/FreeRTOS_CLI_g2.c	Strong	callgraph 7 ok
@@ -7064,8 +7028,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x005A2080	308	0x005A56E0	308	moved		navigation_notify_compass_changed_cmd	g2-navigation-data-handler	Strong	callgraph 15 ok
 0x005A21B4	178	0x005A5814	178	moved		navigation_send_type_9_shared	g2-navigation-data-handler	Strong	callgraph 5 ok
 0x005A2278	120	0x005A58D8	120	moved		navigation_send_type_1_shared	g2-navigation-data-handler	Strong	callgraph 5 ok
-0x005A2348	1116	0x005A59A8	1116	moved		FUN_0059f744		Unverified	callgraph 60 ok
-0x005A27A4	3548	0x005A5E04	3548	moved		navigation_data_handler	g2-navigation-data-handler	Inferred	callgraph 171 ok
+0x005A2348	4664	0x005A59A8	4664	moved		navigation_data_handler		Inferred	callgraph 230 ok
 0x005A3580	254	0x005A6BE0	254	moved		navigation_icon_name_for_code	g2-navigation-data-handler	Strong	
 0x005A370C	60	0x005A6D6C	60	moved		navigation_record_second_field_lookup	g2-navigation-data-handler	Strong	callgraph 1 ok
 0x005A3748	60	0x005A6DA8	60	moved		navigation_record_third_field_lookup	g2-navigation-data-handler	Strong	callgraph 1 ok
@@ -7805,7 +7768,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x005C9B50	188	0x005CC668	188	moved		conversate_ui_exit_prompt_show	g2-conversate-ui	Inferred	callgraph 7 ok
 0x005C9C0C	344	0x005CC724	344	moved		FUN_005c6fd0		Unverified	callgraph 24 ok
 0x005C9D64	136	0x005CC87C	136	moved		conversate_ui_network_error_prompt_show	g2-conversate-ui	Inferred	callgraph 3 ok
-0x005CA670	1208	0x005CD188	1208	moved		FUN_005c71b0		Unverified	callgraph 35 ok
+0x005C9DEC	3388	0x005CC904	3388	moved		FUN_005c71b0		Inferred	callgraph 88 ok
 0x005CAB28	478	0x005CD640	478	moved		APP_PbConversateRxFrameDataProcess	g2-pb-service-conversate	Strong	callgraph 25 ok
 0x005CAD06	296	0x005CD81E	296	moved		APP_PbConversateTxEncodeNotify	g2-pb-service-conversate	Strong	callgraph 15 ok
 0x005CAE2E	220	0x005CD946	220	moved		APP_PbConversateTxEncodePrepNoteListRequest	g2-pb-service-conversate	Strong	callgraph 10 ok
@@ -7908,8 +7871,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x005CFCDC	426	0x005D27F4	426	moved		conversate_ui_menu_page_create	g2-conversate-ui-menu-page	Inferred	callgraph 29 ok
 0x005CFE86	54	0x005D299E	54	moved		FUN_005cfe86		Unverified	callgraph 2 ok
 0x005CFEBC	112	0x005D29D4	112	moved		conversate_ui_menu_focus_callback	g2-conversate-ui-menu-page	Inferred	callgraph 6 ok
-0x005CFF2C	150	0x005D2A44	150	moved		conversate_ui_menu_event_callback	g2-conversate-ui-menu-page	Inferred	callgraph 9 ok
-0x005CFFC2	254	0x005D2ADA	254	moved		FUN_005cffc2		Unverified	callgraph 9 ok
+0x005CFF2C	404	0x005D2A44	404	moved		conversate_ui_menu_event_callback	g2-conversate-ui-menu-page	Inferred	callgraph 18 ok
 0x005D00C0	50	0x005D2BD8	50	moved		conversate_ui_menu_apply_base_style	g2-conversate-ui-menu-page	Strong	callgraph 4 ok
 0x005D00F2	134	0x005D2C0A	134	moved		conversate_ui_action_menu_page_scroll_down	g2-conversate-ui-menu-page	Strong	callgraph 7 ok
 0x005D0178	238	0x005D2C90	238	moved		conversate_tag_extend_page_input_event_handler	g2-conversate-ui-tag-page	Strong	callgraph 15 ok
@@ -8507,17 +8469,17 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x005E84FC	158	0x005EB67C	158	moved		RingDataRelay_common_data_handler	g2-pb-service-ring	Strong	callgraph 11 ok
 0x005E8630	460	0x005EB7B0	506	changed	0.917	terminal_encode_and_send	g2-pb-service-terminal	Strong	
 0x005E87FC	348	0x005EB9AA	366	changed	0.974	APP_PbTerminalRxFrameDataProcess	g2-pb-service-terminal	Strong	
-0x005E8958	182			removed		APP_PbTerminalTxEncodeCommResp	g2-pb-service-terminal	Strong	
-0x005E8A0E	208	0x005EBB18	308	changed	0.756	APP_PbTerminalTxEncodeStatusReply	g2-pb-service-terminal	Strong	
-0x005E8ADE	198	0x005EBC4C	466	changed	0.596	APP_PbTerminalTxEncodeVoiceInput	g2-pb-service-terminal	Strong	
-0x005E8BA4	208			removed		APP_PbTerminalTxEncodeQueryReply	g2-pb-service-terminal	Strong	
-0x005E8C74	132	0x005EBE3E	256	changed	0.631	APP_PbTerminalTxEncodeAgentInterrupt	g2-pb-service-terminal	Strong	
-0x005E8CF8	136	0x005EBF3E	128	changed	0.481	APP_PbTerminalTxEncodeSessionSwitchRequest	g2-pb-service-terminal	Strong	
-0x005E8D80	120			removed		APP_PbTerminalTxEncodeNewSessionRequest	g2-pb-service-terminal	Strong	
-0x005E8DF8	110	0x005EBFDE	60	changed	0.571	APP_PbTerminalTxEncodeNewSessionCancel	g2-pb-service-terminal	Strong	
-0x005E8E66	192			removed		APP_PbTerminalTxEncodeDisplayStateNotify	g2-pb-service-terminal	Strong	
-0x005E8F26	122			removed		APP_PbTerminalTxEncodeListFocus	g2-pb-service-terminal	Strong	
-0x005E8FA0	138			removed		APP_PbTerminalTxEncodeOverlayFocus	g2-pb-service-terminal	Strong	
+0x005E8958	182	0x005EBB18	182	changed-const	1.0	APP_PbTerminalTxEncodeCommResp	g2-pb-service-terminal	Strong	consts 13->40,138->151,141->154
+0x005E8A0E	208	0x005EBC4C	126	changed	0.72	APP_PbTerminalTxEncodeStatusReply	g2-pb-service-terminal	Strong	
+0x005E8ADE	198	0x005EBCCA	198	changed-const	1.0	APP_PbTerminalTxEncodeVoiceInput	g2-pb-service-terminal	Strong	consts 10->22,169->192,173->196
+0x005E8BA4	208	0x005EBD90	142	changed	0.8	APP_PbTerminalTxEncodeQueryReply	g2-pb-service-terminal	Strong	
+0x005E8C74	132	0x005EBE60	136	changed	0.931	APP_PbTerminalTxEncodeAgentInterrupt	g2-pb-service-terminal	Strong	
+0x005E8CF8	136	0x005EBF3E	86	changed	0.578	APP_PbTerminalTxEncodeSessionSwitchRequest	g2-pb-service-terminal	Strong	
+0x005E8D80	120	0x005EC01A	130	changed-const	0.904	APP_PbTerminalTxEncodeNewSessionRequest	g2-pb-service-terminal	Strong	consts 19->29,166->172,233->270
+0x005E8DF8	110	0x005EC09C	118	changed-const	0.915	APP_PbTerminalTxEncodeNewSessionCancel	g2-pb-service-terminal	Strong	consts 22->27,246->283
+0x005E8E66	192	0x005EC112	202	changed	0.94	APP_PbTerminalTxEncodeDisplayStateNotify	g2-pb-service-terminal	Strong	
+0x005E8F26	122	0x005EC1DC	136	changed-const	0.899	APP_PbTerminalTxEncodeListFocus	g2-pb-service-terminal	Strong	consts 24->30,278->315
+0x005E8FA0	138	0x005EC264	168	changed-const	0.879	APP_PbTerminalTxEncodeOverlayFocus	g2-pb-service-terminal	Strong	consts 25->31,293->330
 0x005E9120	478	0x005EC5C4	478	moved		APP_PbTranslateRxFrameDataProcess	g2-pb-service-translate	Strong	callgraph 25 ok
 0x005E92FE	296	0x005EC7A2	296	moved		APP_PbTranslateTxEncodeNotify	g2-pb-service-translate	Strong	callgraph 15 ok
 0x005E9426	1006	0x005EC8CA	1006	moved		FUN_005e6736		Unverified	callgraph 48 ok
@@ -9081,30 +9043,30 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x005FE644	4	0x00601AE8	4	moved		exit	IAR dlib cexit.s	Strong	callgraph 1 ok
 0x005FE648	12	0x00601AEC	12	moved		_exit	IAR dlib cexit.s	Strong	callgraph 1 ok
 0x005FE654	58			removed		terminal_display_exit_sync	g2-terminal-core	Strong	
-0x005FE68E	104	0x00601D18	146	changed	0.636	terminal_action_mutex_init_internal	g2-terminal-core	Strong	
-0x005FE6F6	48	0x00601DAA	104	changed	0.456	terminal_action_lock	g2-terminal-core	Strong	
-0x005FE726	20			removed		terminal_action_unlock	g2-terminal-core	Strong	
-0x005FE73A	122	0x00601ECC	96	changed	0.667	terminal_request_display	g2-terminal-core	Strong	
+0x005FE68E	104	0x00601DAA	104	changed-const	1.0	terminal_action_mutex_init_internal	g2-terminal-core	Strong	consts 56->157
+0x005FE6F6	48	0x006028BE	42	changed	0.595	terminal_action_lock	g2-terminal-core	Strong	
+0x005FE726	20	0x00602940	14	changed	0.769	terminal_action_unlock	g2-terminal-core	Strong	
+0x005FE73A	122	0x00602B4E	128	changed	0.695	terminal_request_display	g2-terminal-core	Strong	
 0x005FE7B4	60			removed		terminal_ui_input_filter	g2-terminal-core	Strong	
 0x005FE7F0	110			removed		terminal_query_reply_handler	g2-terminal-core	Strong	
-0x005FE85E	270	0x006022F2	522	changed	0.536	Terminal_ui_event_handler	g2-terminal-core	Strong	
-0x005FE96C	352	0x006024FC	584	changed	0.615	terminal_data_recv_handler	g2-terminal-core	Strong	
+0x005FE85E	270			removed		Terminal_ui_event_handler	g2-terminal-core	Strong	
+0x005FE96C	352			removed		terminal_data_recv_handler	g2-terminal-core	Strong	
 0x005FEB34	50	0x006030EE	50	moved		terminal_ui_theme	g2/src/apollo-main/app/terminal-ui/terminal_ui_theme_5e47cc.c	Strong	callgraph 4 ok
 0x005FEB66	44	0x00603120	44	moved		terminal_image_set	g2/src/apollo-main/app/terminal-image/terminal_image_set_5e47fe.c	Strong	callgraph 3 ok
 0x005FEB92	78	0x0060314C	78	moved		terminal_set_label_style	g2/src/apollo-main/app/terminal-set/terminal_set_label_style_5e482a.c	Strong	callgraph 5 ok
 0x005FEBE0	28	0x0060319A	28	moved		terminal_processing_hide	g2/src/apollo-main/app/terminal-processing/terminal_processing_hide_5e4878.c	Strong	callgraph 2 ok
 0x005FEBFC	36	0x006031B6	36	changed	1.0	terminal_elapsed_clear	g2/src/apollo-main/app/terminal-elapsed/terminal_elapsed_clear_5e4894.c	Strong	
 0x005FEC20	74	0x006031DA	106	changed	0.814	terminal_elapsed_text	g2/src/apollo-main/app/terminal-elapsed/terminal_elapsed_text_5e48b8.c	Inferred	
-0x005FEC6A	30			removed		terminal_elapsed_refresh	g2/src/apollo-main/app/terminal-elapsed/terminal_elapsed_refresh_5e4902.c	Strong	
-0x005FEC88	144			removed		terminal_ui_status_switch_to_processing_output	g2-terminal-ui	Strong	
+0x005FEC6A	30	0x00603244	32	changed	0.87	terminal_elapsed_refresh	g2/src/apollo-main/app/terminal-elapsed/terminal_elapsed_refresh_5e4902.c	Strong	
+0x005FEC88	144	0x00603264	140	changed	0.989	terminal_ui_status_switch_to_processing_output	g2-terminal-ui	Strong	
 0x005FED18	190			removed		terminal_set_output	g2/src/apollo-main/app/terminal-set/terminal_set_output_5e49b0.c	Inferred	
-0x005FEDD6	246			removed		terminal_ui_consume_content_update_trigger	g2-terminal-ui	Strong	
+0x005FEDD6	246	0x00603308	432	changed	0.557	terminal_ui_consume_content_update_trigger	g2-terminal-ui	Strong	
 0x005FEED0	118	0x006034B8	118	moved		terminal_ui_scroll_target	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	callgraph 3 ok
-0x005FEF46	32			removed		terminal_ui_confirm_scroll_throttled	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
-0x005FEF66	46			removed		terminal_ui_confirm_scroll_target	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
-0x005FEF94	42			removed		terminal_ui_agent_scroll_target	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
-0x005FEFBE	46			removed		terminal_ui_query_scroll_target	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
-0x005FEFEC	50			removed		terminal_reset_display	g2/src/apollo-main/drivers/display/terminal-reset/terminal_reset_mode_display_20261016.c	Strong	
+0x005FEF46	32	0x0060352E	32	changed	1.0	terminal_ui_confirm_scroll_throttled	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
+0x005FEF66	46	0x0060354E	46	changed	1.0	terminal_ui_confirm_scroll_target	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
+0x005FEF94	42	0x0060357C	42	changed	1.0	terminal_ui_agent_scroll_target	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
+0x005FEFBE	46	0x006035A6	46	changed	1.0	terminal_ui_query_scroll_target	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
+0x005FEFEC	50	0x006035D4	46	changed	0.974	terminal_reset_display	g2/src/apollo-main/drivers/display/terminal-reset/terminal_reset_mode_display_20261016.c	Strong	
 0x005FF01E	30	0x00603602	30	moved		terminal_ui_query_scroll_pack	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF03C	4	0x00603620	4	moved		terminal_ui_query_scroll_y	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF040	6	0x00603624	6	moved		terminal_ui_query_scroll_moved	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
@@ -9114,166 +9076,339 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x005FF068	4	0x0060364C	4	moved		terminal_ui_query_click_index	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF06C	6	0x00603650	6	moved		terminal_ui_query_click_output_active	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF072	6	0x00603656	6	moved		terminal_ui_query_click_output_mode	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
-0x005FF078	108	0x0060365C	200	changed	0.702	terminal_ui_query_enter_browsing	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
-0x005FF0E4	92			removed		terminal_ui_query_leave_browsing	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
+0x005FF078	108	0x0060365C	108	changed	1.0	terminal_ui_query_enter_browsing	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
+0x005FF0E4	92	0x006036C8	92	changed	1.0	terminal_ui_query_leave_browsing	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF140	46	0x00603724	46	moved		terminal_ui_confirm_scroll_pack	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF16E	4	0x00603752	4	moved		terminal_ui_confirm_scroll_y	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF172	6	0x00603756	6	moved		terminal_ui_confirm_scroll_moved	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF178	30	0x0060375C	30	moved		terminal_ui_confirm_scroll_selection	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF196	4	0x0060377A	4	moved		terminal_ui_confirm_click_pack	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
-0x005FF19A	186	0x0060377E	216	changed	0.921	terminal_ui_confirm_scroll_result	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
+0x005FF19A	186	0x0060379C	186	changed	1.0	terminal_ui_confirm_scroll_result	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF254	22	0x00603856	22	moved		terminal_ui_interrupt_scroll_selection	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF26A	14	0x0060386C	14	moved		terminal_ui_agent_scroll_pack	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF278	4	0x0060387A	4	moved		terminal_status_low	g2/src/apollo-main/app/terminal-ui/terminal_ui_action_status_5e7022.c	Strong	
 0x005FF27C	6	0x0060387E	6	moved		terminal_status_high	g2/src/apollo-main/app/terminal-ui/terminal_ui_action_status_5e7022.c	Strong	
 0x005FF282	58	0x00603884	58	changed	1.0	terminal_ui_agent_scroll_at_end	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Strong	
 0x005FF2BC	262	0x006038BE	262	moved		terminal_query_root	g2/src/apollo-main/app/terminal-query/terminal_query_root_5e4f54.c	Inferred	callgraph 23 ok
-0x005FF3C2	144			removed		terminal_candidate_session_for_runtime	g2/src/apollo-main/runtime/terminal-candidate/terminal_candidate_session_for_runtime.c	Inferred	
-0x005FF452	124			removed		terminal_runtime_event_from_ble	g2/src/apollo-main/runtime/terminal-runtime/terminal_runtime_event_from_ble.c	Inferred	
-0x005FF4CE	74			removed		terminal_agent_text_token	g2/src/apollo-main/app/terminal-agent/terminal_agent_tokens.c	Strong	
+0x005FF3C2	144	0x00603B0A	142	changed	0.965	terminal_candidate_session_for_runtime	g2/src/apollo-main/runtime/terminal-candidate/terminal_candidate_session_for_runtime.c	Inferred	
+0x005FF452	124	0x00603B98	120	changed	0.571	terminal_runtime_event_from_ble	g2/src/apollo-main/runtime/terminal-runtime/terminal_runtime_event_from_ble.c	Inferred	
+0x005FF4CE	74	0x00603C10	74	changed	1.0	terminal_agent_text_token	g2/src/apollo-main/app/terminal-agent/terminal_agent_tokens.c	Strong	
 0x005FF518	10			removed		terminal_agent_trigger_token	g2/src/apollo-main/app/terminal-agent/terminal_agent_tokens.c	Strong	
 0x005FF522	116			removed		terminal_reset_first	g2/src/apollo-main/app/terminal-reset/terminal_reset_first_5e51ba.c	Strong	
 0x005FF596	98			removed		terminal_ui_show_ble_disconnected	g2-terminal-ui	Strong	
-0x005FF5F8	50			removed		terminal_ui_reset_hide_overlay_with_state	g2-terminal-ui	Strong	
+0x005FF5F8	50	0x00603C5A	98	changed	0.453	terminal_ui_reset_hide_overlay_with_state	g2-terminal-ui	Strong	
 0x005FF62A	94			removed		terminal_ui_show_host_connection_lost	g2-terminal-ui	Strong	
 0x005FF688	102			removed		terminal_ui_stop_show_ble_disconnected	g2-terminal-ui	Strong	
-0x005FF6EE	44			removed		terminal_ui_reset_hide_overlay	g2-terminal-ui	Strong	
+0x005FF6EE	44	0x0060400C	102	changed	0.52	terminal_ui_reset_hide_overlay	g2-terminal-ui	Strong	
 0x005FF720	98			removed		terminal_ui_show_host_connection_lost_2line	g2-terminal-ui	Strong	
-0x005FF788	34			removed		terminal_ui_finish	g2/src/apollo-main/rtos/terminal-ui/terminal_ui_action_notification_exit_5e5442.c	Strong	
-0x005FF7AA	46			removed		terminal_ui_fade_out_finish	g2-terminal-ui	Strong	
+0x005FF788	34	0x006040EE	74	changed	0.455	terminal_ui_finish	g2/src/apollo-main/rtos/terminal-ui/terminal_ui_action_notification_exit_5e5442.c	Strong	
+0x005FF7AA	46	0x00604138	76	changed	0.511	terminal_ui_fade_out_finish	g2-terminal-ui	Strong	
 0x005FF7EC	12			removed		terminal_ui_event	g2/src/apollo-main/drivers/display/terminal-display/terminal_display_state_notify_5ceffa.c	Strong	
 0x005FF7F8	8			removed		terminal_list_focus_publish	g2-terminal-ui	Strong	
 0x005FF800	10			removed		terminal_status_publish	g2/src/apollo-main/app/terminal-status/terminal_status_publish_5e5498_5cf134.c	Inferred	
 0x005FF80A	174			removed		terminal_ui_apply_ble_state	g2-terminal-ui	Strong	
 0x005FF8E8	488			removed		terminal_ui_action_session_id_changed	g2-terminal-ui	Strong	
 0x005FFAD4	90			removed		terminal_ui_request_display_ble	g2-terminal-ui	Strong	
-0x005FFB2E	118			removed		terminal_ui_show_waiting_input	g2-terminal-ui	Strong	
-0x005FFBA4	126			removed		terminal_ui_show_thinking	g2-terminal-ui	Strong	
-0x005FFC22	208			removed		terminal_ui_action_voice_start	g2-terminal-ui	Strong	
-0x005FFCF2	244			removed		terminal_ui_action_voice_stop	g2-terminal-ui	Strong	
-0x005FFDE6	22			removed		terminal_ui_notification_restore_if_pending	g2-terminal-ui	Strong	
-0x005FFDFC	26			removed		terminal_ui_asr_timeout_start_restore_notification	g2-terminal-ui	Strong	
-0x005FFE16	280			removed		terminal_ui_action_asr_final	g2-terminal-ui	Strong	
-0x005FFF2E	220			removed		terminal_ui_action_input_confirm	g2-terminal-ui	Strong	
-0x00600018	296			removed		terminal_ui_action_input_cancel	g2-terminal-ui	Strong	
-0x00600148	234			removed		terminal_ui_action_asr_fail	g2-terminal-ui	Strong	
+0x005FFB2E	118	0x00604184	150	changed	0.844	terminal_ui_show_waiting_input	g2-terminal-ui	Strong	
+0x005FFBA4	126	0x0060421A	202	changed	0.702	terminal_ui_show_thinking	g2-terminal-ui	Strong	
+0x005FFC22	208	0x006042E4	218	changed	0.892	terminal_ui_action_voice_start	g2-terminal-ui	Strong	
+0x005FFCF2	244	0x006043BE	226	changed	0.948	terminal_ui_action_voice_stop	g2-terminal-ui	Strong	
+0x005FFDE6	22	0x006044A0	22	moved		terminal_ui_notification_restore_if_pending	g2-terminal-ui	Strong	gap-match
+0x005FFDFC	26	0x006044B6	26	moved		terminal_ui_asr_timeout_start_restore_notification	g2-terminal-ui	Strong	gap-match
+0x005FFE16	280	0x006044E0	308	changed	0.862	terminal_ui_action_asr_final	g2-terminal-ui	Strong	
+0x005FFF2E	220	0x00604614	192	changed	0.639	terminal_ui_action_input_confirm	g2-terminal-ui	Strong	
+0x00600018	296	0x006046D4	380	changed	0.826	terminal_ui_action_input_cancel	g2-terminal-ui	Strong	
+0x00600148	234	0x00604850	308	changed	0.777	terminal_ui_action_asr_fail	g2-terminal-ui	Strong	
 0x0060023C	284			removed		terminal_ui_action_agent_reset	g2-terminal-ui	Strong	
-0x00600380	572			removed		terminal_ui_action_session_status_update	g2-terminal-ui	Strong	
-0x006005D0	294			removed		terminal_ui_action_agent_done	g2-terminal-ui	Strong	
-0x0060071C	76			removed		terminal_ui_action_event_unpack_emit	g2-terminal-ui	Strong	
+0x00600380	572	0x00604984	360	changed	0.651	terminal_ui_action_session_status_update	g2-terminal-ui	Strong	
+0x006005D0	294	0x00604AEC	256	changed	0.707	terminal_ui_action_agent_done	g2-terminal-ui	Strong	
+0x0060071C	76	0x00604CB4	76	moved		terminal_ui_action_event_unpack_emit	g2-terminal-ui	Strong	callgraph 2 ok
 0x00600768	16			removed		terminal_ui_action_content_update	g2-terminal-ui	Strong	
-0x00600778	12			removed		terminal_ui_action_elapsed_text	g2-terminal-ui	Strong	
-0x00600784	278			removed		terminal_ui_action_query_show	g2-terminal-ui	Strong	
-0x006008B0	176			removed		terminal_ui_action_query_notification_show	g2-terminal-ui	Strong	
-0x00600960	22			removed		terminal_reset_ancillary	g2/src/apollo-main/app/terminal-reset/terminal_reset_ancillary_5e65f8.c	Strong	
-0x00600988	156			removed		terminal_ui_restore_notification_return_state	g2-terminal-ui	Strong	
-0x00600A40	472			removed		terminal_ui_action_query_notification_activate	g2-terminal-ui	Strong	
-0x00600C1C	30			removed		terminal_ui_action_query_notification_dismiss	g2-terminal-ui	Strong	
-0x00600C44	168			removed		terminal_ui_action_query_notification_switch_result	g2-terminal-ui	Strong	
-0x00600D08	362			removed		terminal_ui_action_query_reply	g2-terminal-ui	Strong	
-0x00600E80	110			removed		terminal_ui_action_interrupt_confirm_show	g2-terminal-ui	Strong	
-0x00600F08	274			removed		terminal_ui_action_interrupt_confirm_cancel	g2-terminal-ui	Strong	
-0x00601020	146			removed		terminal_ui_action_interrupt_confirm_scroll	g2-terminal-ui	Strong	
-0x006010C0	110			removed		terminal_ui_action_interrupt_confirm_defer_query	g2-terminal-ui	Strong	
-0x00601138	88			removed		terminal_ui_action_confirm_scroll	g2-terminal-ui	Strong	
-0x00601198	88			removed		terminal_ui_action_confirm_scroll_2	g2-terminal-ui	Strong	
-0x006011F0	198			removed		terminal_ui_action_query_scroll_up	g2-terminal-ui	Strong	
-0x006012C8	194			removed		terminal_ui_action_query_scroll_down	g2-terminal-ui	Strong	
-0x0060138A	48			removed		terminal_ui_action_status_scroll	g2-terminal-ui	Strong	
-0x006013D0	260			removed		terminal_ui_action_agent_interrupt	g2-terminal-ui	Strong	
-0x006014D4	148			removed		terminal_ui_start	g2/src/apollo-main/app/terminal-ui/terminal_ui_start_5e716c.c	Strong	
+0x00600778	12	0x00604D00	12	moved		terminal_ui_action_elapsed_text	g2-terminal-ui	Strong	gap-match
+0x00600784	278	0x00604D0C	324	changed	0.896	terminal_ui_action_query_show	g2-terminal-ui	Strong	
+0x006008B0	176	0x00604E50	184	changed	0.841	terminal_ui_action_query_notification_show	g2-terminal-ui	Strong	
+0x00600960	22	0x00604F08	36	changed	0.727	terminal_reset_ancillary	g2/src/apollo-main/app/terminal-reset/terminal_reset_ancillary_5e65f8.c	Strong	
+0x00600988	156	0x00604F2C	208	changed	0.836	terminal_ui_restore_notification_return_state	g2-terminal-ui	Strong	
+0x00600A40	472	0x00604FFC	348	changed	0.822	terminal_ui_action_query_notification_activate	g2-terminal-ui	Strong	
+0x00600C1C	30	0x00605158	48	changed	0.786	terminal_ui_action_query_notification_dismiss	g2-terminal-ui	Strong	
+0x00600C44	168	0x00605188	196	changed	0.874	terminal_ui_action_query_notification_switch_result	g2-terminal-ui	Strong	
+0x00600D08	362	0x0060524C	364	changed	0.865	terminal_ui_action_query_reply	g2-terminal-ui	Strong	
+0x00600E80	110	0x006053B8	168	changed	0.762	terminal_ui_action_interrupt_confirm_show	g2-terminal-ui	Strong	
+0x00600F08	274	0x00605460	280	changed	0.979	terminal_ui_action_interrupt_confirm_cancel	g2-terminal-ui	Strong	
+0x00601020	146	0x00605578	156	changed	0.957	terminal_ui_action_interrupt_confirm_scroll	g2-terminal-ui	Strong	
+0x006010C0	110	0x00605614	120	changed	0.941	terminal_ui_action_interrupt_confirm_defer_query	g2-terminal-ui	Strong	
+0x00601138	88	0x0060568C	92	changed	0.971	terminal_ui_action_confirm_scroll	g2-terminal-ui	Strong	
+0x00601198	88	0x006056E8	96	changed	0.943	terminal_ui_action_confirm_scroll_2	g2-terminal-ui	Strong	
+0x006011F0	198	0x00605748	212	changed	0.955	terminal_ui_action_query_scroll_up	g2-terminal-ui	Strong	
+0x006012C8	194	0x0060581C	204	changed	0.967	terminal_ui_action_query_scroll_down	g2-terminal-ui	Strong	
+0x0060138A	48	0x006058E8	68	changed	0.8	terminal_ui_action_status_scroll	g2-terminal-ui	Strong	
+0x006013D0	260	0x0060592C	324	changed	0.816	terminal_ui_action_agent_interrupt	g2-terminal-ui	Strong	
+0x006014D4	148	0x00605A70	160	changed	0.957	terminal_ui_start	g2/src/apollo-main/app/terminal-ui/terminal_ui_start_5e716c.c	Strong	
 0x00601574	232			removed		FUN_005fe884		Unverified	
 0x0060165C	48			removed		terminal_ui_session_switch_sync_pending	g2/src/apollo-main/app/a-67-terminal-ui/terminal_ui_input.c	Inferred	
-0x0060168C	2028			removed		terminal_input_event_handler	g2-terminal-ui	Strong	
-0x00601E78	26			removed		terminal_ui_state_name	g2/src/apollo-main/app/terminal-ui/terminal_ui_fsm_names_5e7b10.c	Strong	
+0x0060168C	2028	0x00605BE6	1956	changed	0.894	terminal_input_event_handler	g2-terminal-ui	Strong	
+0x00601E78	26	0x0060638A	26	moved		terminal_ui_state_name	g2/src/apollo-main/app/terminal-ui/terminal_ui_fsm_names_5e7b10.c	Strong	gap-match
 0x00601E92	22			removed		terminal_ui_event_name	g2/src/apollo-main/app/terminal-ui/terminal_ui_fsm_names_5e7b10.c	Strong	
-0x00601EDC	664			removed		terminal_ui_fsm_handler	g2-terminal-ui	Strong	
+0x00601EDC	664	0x00606400	928	changed	0.812	terminal_ui_fsm_handler	g2-terminal-ui	Strong	
 0x0060220C	32	0x006067A0	32	moved		terminal_timer_expired	g2/src/apollo-main/rtos/terminal-timer/terminal_timer_expired_5e7ea4.c	Strong	
-0x0060222C	16			removed		terminal_ui_stop_timer	g2/src/apollo-main/rtos/terminal-ui/terminal_ui_stop_timer_5e7ec4.c	Strong	
-0x0060223C	82			removed		terminal_timer_voice_timeout_start	g2-terminal-timer	Strong	
-0x0060228E	72			removed		terminal_timer_voice_timeout_stop	g2-terminal-timer	Strong	
-0x006022D6	82			removed		terminal_timer_asr_result_timeout_start	g2-terminal-timer	Strong	
-0x00602328	72			removed		terminal_timer_asr_result_timeout_stop	g2-terminal-timer	Strong	
-0x00602370	284			removed		terminal_timer_process_auto_reflash	g2-terminal-timer	Strong	
+0x0060222C	16	0x006067D2	18	changed-const	0.857	terminal_ui_stop_timer	g2/src/apollo-main/rtos/terminal-ui/terminal_ui_stop_timer_5e7ec4.c	Strong	consts 24->48
+0x0060223C	82	0x00606826	94	changed	0.818	terminal_timer_voice_timeout_start	g2-terminal-timer	Strong	
+0x0060228E	72	0x00606884	84	changed	0.8	terminal_timer_voice_timeout_stop	g2-terminal-timer	Strong	
+0x006022D6	82	0x006068D8	94	changed	0.818	terminal_timer_asr_result_timeout_start	g2-terminal-timer	Strong	
+0x00602328	72	0x00606936	84	changed	0.8	terminal_timer_asr_result_timeout_stop	g2-terminal-timer	Strong	
+0x00602370	284	0x00606A12	834	changed	0.483	terminal_timer_process_auto_reflash	g2-terminal-timer	Strong	
 0x006024E0	18			removed		semantic_terminal_reset_output_tracking	g2-terminal-pb-msg-handler	Strong	
 0x006024F2	18			removed		FUN_005ff802		Unverified	
 0x00602504	126			removed		terminal_message_session_matches	g2-terminal-pb-msg-handler	Strong	
 0x00602582	110			removed		terminal_refresh_session_list_if_visible	g2-terminal-pb-msg-handler	Strong	
-0x006025F0	30			removed		semantic_terminal_state_allows_runtime_event	g2-terminal-pb-msg-handler	Strong	
+0x006025F0	30	0x00606D8C	66	changed	0.537	semantic_terminal_state_allows_runtime_event	g2-terminal-pb-msg-handler	Strong	
 0x0060260E	16			removed		semantic_terminal_state_is_processing	g2-terminal-pb-msg-handler	Strong	
-0x0060261E	66			removed		semantic_terminal_session_status_name	g2-terminal-pb-msg-handler	Strong	
-0x00602660	38			removed		semantic_terminal_host_status_name	g2-terminal-pb-msg-handler	Strong	
+0x0060261E	66	0x00606DCE	66	moved	1.0	semantic_terminal_session_status_name	g2-terminal-pb-msg-handler	Strong	normalized-equal
+0x00602660	38	0x00606E10	36	changed	0.897	semantic_terminal_host_status_name	g2-terminal-pb-msg-handler	Strong	
 0x00602686	58			removed		semantic_terminal_cached_session_status	g2-terminal-pb-msg-handler	Strong	
-0x006026C0	354			removed		terminal_apply_session_id_changed	g2-terminal-pb-msg-handler	Strong	
+0x006026C0	354	0x00606F8A	270	changed	0.519	terminal_apply_session_id_changed	g2-terminal-pb-msg-handler	Strong	
 0x00602822	662			removed		terminal_handle_session_await_user	g2-terminal-pb-msg-handler	Strong	
-0x00602AB8	214			removed		terminal_request_runtime_event_if_allowed	g2-terminal-pb-msg-handler	Strong	
+0x00602AB8	214	0x00607174	176	changed	0.497	terminal_request_runtime_event_if_allowed	g2-terminal-pb-msg-handler	Strong	
 0x00602B8E	50			removed		semantic_terminal_runtime_event_callback	g2-terminal-pb-msg-handler	Inferred	
 0x00602BC0	1040			removed		terminal_action_mode_sync	g2-terminal-pb-msg-handler	Inferred	
-0x0060439E	22			removed		semantic_terminal_event_name	g2-terminal-pb-msg-handler	Strong	
-0x006045EE	26			removed		terminal_output_hash	g2/src/apollo-main/app/terminal-select/terminal_select_output_mode_5ea2a8.c	Strong	
+0x00602FD0	544			removed		terminal_action_host_status	g2-terminal-pb-msg-handler	Inferred	
+0x006031F0	504	0x00607476	320	changed	0.651	terminal_action_asr_result	g2-terminal-pb-msg-handler	Inferred	
+0x006033E8	812			removed		terminal_action_session_status	g2-terminal-pb-msg-handler	Inferred	
+0x00603714	1404			removed		terminal_action_agent_content	g2-terminal-pb-msg-handler	Inferred	
+0x00603C90	440	0x006079BC	640	changed	0.574	terminal_action_query	g2-terminal-pb-msg-handler	Inferred	
+0x00603E48	80	0x00607C3C	84	changed	0.929	terminal_action_heart_beat	g2-terminal-pb-msg-handler	Inferred	
+0x00603E98	124	0x00607C90	196	changed	0.667	terminal_action_error_msg	g2-terminal-pb-msg-handler	Inferred	
+0x00603F14	244	0x00607EE4	188	changed	0.472	terminal_log_session_list_items	g2-terminal-pb-msg-handler	Inferred	
+0x00604008	490			removed		terminal_action_session_list	g2-terminal-pb-msg-handler	Inferred	
+0x006041F2	102	0x00608284	114	changed	0.651	terminal_action_session_switch_result	g2-terminal-pb-msg-handler	Inferred	
+0x00604258	176			removed		terminal_action_new_session_result	g2-terminal-pb-msg-handler	Inferred	
+0x00604308	150	0x00608638	108	changed	0.673	terminal_action_session_id_changed	g2-terminal-pb-msg-handler	Inferred	
+0x0060439E	22	0x006086A4	40	changed	0.5	semantic_terminal_event_name	g2-terminal-pb-msg-handler	Strong	
+0x006043C4	504	0x006086CC	428	changed	0.578	terminal_machine_handler	g2-terminal-pb-msg-handler	Inferred	
+0x006045BC	50	0x00608878	50	moved		terminal_lv_style_four	g2/src/apollo-main/app/terminal-reset/terminal_reset_subtree_children_20261016.c	Inferred	callgraph 4 ok
+0x006045EE	26	0x006088AA	26	moved		terminal_output_hash	g2/src/apollo-main/app/terminal-select/terminal_select_output_mode_5ea2a8.c	Strong	
+0x00604608	56	0x006088C4	44	changed	0.629	terminal_select_output_mode_core	g2/src/apollo-main/app/terminal-select/terminal_select_output_mode_5ea2a8.c	Inferred	
 0x00604640	8			removed		terminal_select_output_mode	g2/src/apollo-main/app/terminal-select/terminal_select_output_mode_5ea2a8.c	Strong	
 0x00604648	18	0x0060892E	18	moved		terminal_image_y	g2/src/apollo-main/app/terminal-row/terminal_row_children_5ea2b0.c	Strong	
-0x0060465A	18			removed		terminal_item_spacing	g2/src/apollo-main/app/terminal-item/terminal_item_spacing_5ea2c2.c	Strong	
-0x0060466C	30			removed		terminal_initial_image_y	g2/src/apollo-main/app/terminal-reset/terminal_reset_subtree_children_20261016.c	Strong	
-0x0060468A	26			removed		terminal_row_color	g2/src/apollo-main/app/terminal-row/terminal_row_children_5ea2b0.c	Strong	
-0x006048BC	64			removed		terminal_row_image	g2/src/apollo-main/app/terminal-row/terminal_row_children_5ea2b0.c	Strong	
-0x0060516C	74			removed		terminal_event_emit	g2/src/apollo-main/app/terminal-event/terminal_event_emit_5eadd4.c	Strong	
+0x0060465A	18	0x00608940	18	moved		terminal_item_spacing	g2/src/apollo-main/app/terminal-item/terminal_item_spacing_5ea2c2.c	Strong	
+0x0060466C	30	0x0060971E	30	moved		terminal_initial_image_y	g2/src/apollo-main/app/terminal-reset/terminal_reset_subtree_children_20261016.c	Strong	
+0x0060468A	26	0x00608952	26	changed	1.0	terminal_row_color	g2/src/apollo-main/app/terminal-row/terminal_row_children_5ea2b0.c	Strong	
+0x006046A4	54			removed		terminal_processing_prepare	g2/src/apollo-main/app/terminal-processing/terminal_processing_prepare_5ea30c.c	Inferred	
+0x006046DA	430			removed		terminal_reset_subtree	g2/src/apollo-main/app/terminal-reset/terminal_reset_subtree_5ea342.c	Inferred	
+0x00604888	52	0x0060896C	64	changed	0.893	terminal_row_image_hint	g2/src/apollo-main/app/terminal-row/terminal_row_image_hint_5ea4f0.c	Inferred	
+0x006048BC	64	0x006089AC	74	changed	0.881	terminal_row_image	g2/src/apollo-main/app/terminal-row/terminal_row_children_5ea2b0.c	Strong	
+0x006048FC	278	0x006089F6	278	changed	1.0	terminal_row_bind	g2/src/apollo-main/app/terminal-row/terminal_row_bind_5ea564.c	Inferred	
+0x00604A12	96	0x00608B0C	96	changed	1.0	terminal_item_height	g2/src/apollo-main/app/terminal-item/terminal_item_height_5ea67a.c	Inferred	
+0x00604A72	142	0x00608B6C	134	changed	0.916	terminal_recompute_offsets	g2/src/apollo-main/app/terminal-recompute/terminal_recompute_offsets_5ea6da.c	Inferred	
+0x00604B00	116	0x00608BF2	118	changed	0.978	terminal_view_row	g2/src/apollo-main/app/terminal-view/terminal_view_row_5ea768.c	Inferred	
+0x00604B74	52	0x00608C68	52	changed	1.0	terminal_event_reset_list	g2/src/apollo-main/app/terminal-event/terminal_event_reset_list_5ea7dc.c	Inferred	
+0x00604BA8	88	0x00608C9C	80	changed	0.909	terminal_view_select	g2/src/apollo-main/app/terminal-view/terminal_view_select_5ea810.c	Inferred	
+0x00604C00	102	0x00608CEC	96	changed	0.897	terminal_position_index	g2/src/apollo-main/app/terminal-position/terminal_position_index_5ea868.c	Inferred	
+0x00604C66	88	0x00608D4C	76	changed	0.892	terminal_view_index	g2/src/apollo-main/app/terminal-view/terminal_view_index_5ea8ce.c	Inferred	
+0x00604CBE	72	0x00608D98	60	changed	0.846	terminal_view_position	g2/src/apollo-main/app/terminal-view/terminal_view_position_5ea926.c	Inferred	
+0x00604D06	36	0x00608DD4	36	changed	1.0	terminal_scroll_event_cb	g2/src/apollo-main/app/C3-terminal-ui/terminal_fsm_prepare_5eae94.c	Inferred	
+0x00604D2A	100	0x00608DF8	92	changed	0.921	terminal_event_refresh_view	g2/src/apollo-main/app/terminal-event/terminal_event_refresh_view_5ea992.c	Inferred	
+0x00604D8E	94	0x00608E54	94	changed	1.0	terminal_event_type4	g2/src/apollo-main/app/terminal-event/terminal_event_type4_5ea9f6.c	Inferred	
+0x00604DEC	66	0x00608EB2	66	changed	1.0	terminal_event_select_input	g2/src/apollo-main/app/terminal-event/terminal_event_select_input_5eaa54.c	Inferred	
+0x00604E2E	62	0x00608EF4	62	changed	1.0	terminal_event_apply_input	g2/src/apollo-main/app/terminal-event/terminal_event_apply_input_5eaa96.c	Inferred	
+0x00604E6C	186	0x00608F32	180	changed	0.917	terminal_event_default	g2/src/apollo-main/app/terminal-event/terminal_event_default_5eaad4.c	Inferred	
+0x00604F26	80	0x00608FE6	84	changed	0.931	terminal_list_rollover	g2/src/apollo-main/app/terminal-type2/terminal_type2_children_20261016.c	Inferred	
+0x00604F76	194	0x0060903A	188	changed	0.938	terminal_event_type2	g2/src/apollo-main/app/terminal-event/terminal_event_type2_5eabde.c	Inferred	
+0x00605038	268	0x006090F6	290	changed	0.892	terminal_event_type3_mask	g2/src/apollo-main/app/terminal-event/terminal_event_type3_mask_5eaca0.c	Inferred	
+0x0060516C	74	0x00609218	74	moved		terminal_event_emit	g2/src/apollo-main/app/terminal-event/terminal_event_emit_5eadd4.c	Strong	
 0x006051B6	14			removed		terminal_mode_set	g2/src/apollo-main/app/terminal-mode/terminal_mode_set_5eae1e.c	Strong	
-0x006051C4	14			removed		terminal_reset_mode	g2/src/apollo-main/drivers/display/terminal-reset/terminal_reset_mode_display_20261016.c	Strong	
-0x00605686	30			removed		terminal_query_indicator_offset	g2/src/apollo-main/app/terminal-query/terminal_query_indicator_5eb322.c	Strong	
-0x00605F2E	48			removed		terminal_query_layout	g2/src/apollo-main/app/terminal-query/terminal_query_layout_5ebb96.c	Strong	
+0x006051C4	14	0x00609262	16	changed	0.909	terminal_reset_mode	g2/src/apollo-main/drivers/display/terminal-reset/terminal_reset_mode_display_20261016.c	Strong	
+0x006051D2	90	0x00609272	90	moved		terminal_row_create	g2/src/apollo-main/app/C3-terminal-ui/terminal_fsm_prepare_5eae94.c	Inferred	gap-match
+0x0060522C	1044	0x006092CC	1036	changed	0.973	terminal_fsm_prepare	g2/src/apollo-main/app/C3-terminal-ui/terminal_fsm_prepare_5eae94.c	Inferred	
+0x00605640	10	0x006096D8	10	moved		lv_obj_get_style_pad_top	LVGL/src/core/lv_obj_style_gen.h	Inferred	callgraph 1 ok
+0x0060564A	10	0x006096E2	10	moved		lv_obj_get_style_pad_bottom	LVGL/src/core/lv_obj_style_gen.h	Inferred	callgraph 1 ok
+0x00605654	50	0x006096EC	50	moved		terminal_query_four_margins	g2/src/apollo-main/app/terminal-query/terminal_query_four_margins_5eb2bc.c	Inferred	callgraph 4 ok
+0x00605686	30	0x0060971E	30	moved		terminal_query_indicator_offset	g2/src/apollo-main/app/terminal-query/terminal_query_indicator_5eb322.c	Strong	
+0x006056A4	22			removed		terminal_session_query_count_u8	g2-terminal-ui	Inferred	
+0x006056BA	164	0x00609748	164	changed	1.0	terminal_query_indicator	g2/src/apollo-main/app/terminal-query/terminal_query_indicator_5eb322.c	Inferred	
+0x0060575E	114	0x006097EC	114	changed	1.0	terminal_query_items_style	g2/src/apollo-main/app/terminal-query/terminal_query_items_style_5eb3c6.c	Inferred	
+0x006057D0	66	0x0060985E	66	changed	1.0	terminal_query_height	g2/src/apollo-main/app/terminal-query/terminal_query_height_5eb438.c	Inferred	
+0x00605812	124	0x006098A0	124	changed	1.0	terminal_ui_query_item_visible	g2/src/apollo-main/app/a-67-terminal-ui/terminal_query_panel_align.c	Inferred	
+0x0060588E	128	0x0060991C	128	changed	1.0	terminal_ui_query_first_option_limit	g2/src/apollo-main/app/a-67-terminal-ui/terminal_query_panel_align.c	Inferred	
+0x0060590E	168	0x0060999C	168	changed	1.0	terminal_query_hit_count	g2/src/apollo-main/app/terminal-query/terminal_query_hit_count_5eb576.c	Inferred	
+0x006059B6	40	0x00609A44	40	changed	1.0	terminal_query_hit_test	g2/src/apollo-main/app/terminal-query/terminal_query_hit_test_5eb61e.c	Inferred	
+0x006059DE	660	0x00609A6C	654	changed	0.987	terminal_ui_query_panel_get_selected_target_y	g2-terminal-query-panel-ui	Inferred	
+0x00605C72	700	0x00609CFA	712	changed	0.958	terminal_query_construct	g2/src/apollo-main/app/terminal-query/terminal_query_construct_5eb8da.c	Inferred	
+0x00605F2E	48	0x00609FC2	48	changed	1.0	terminal_query_layout	g2/src/apollo-main/app/terminal-query/terminal_query_layout_5ebb96.c	Strong	
+0x00605F5E	100	0x00609FF2	142	changed	0.589	terminal_ui_stop_service_c	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_services_bcd_5ec268.c	Inferred	
 0x00606026	16			removed		terminal_ui_selection_flag_is_set	g2-terminal-ui	Strong	
+0x00606036	112			removed		terminal_status_apply_layout	g2/src/apollo-main/app/terminal-status/terminal_status_apply_layout_5ebc9e.c	Inferred	
+0x006060A6	672			removed		terminal_ui_voice_prepare	g2/src/apollo-main/app/terminal-ui/terminal_ui_voice_prepare_5ebd0e.c	Inferred	
+0x00606346	50			removed		terminal_ui_notification_restore	g2/src/apollo-main/rtos/terminal-ui/terminal_ui_notification_restore_5ebfae.c	Inferred	
+0x00606378	24			removed		terminal_ui_processing_label	g2/src/apollo-main/app/terminal-ui/terminal_ui_processing_label_5ebfe0.c	Inferred	
+0x00606390	408			removed		terminal_ui_result_area_prepare	g2/src/apollo-main/app/terminal-ui/terminal_ui_result_area_prepare_5ebff8.c	Inferred	
+0x00606528	216			removed		terminal_notify_status	g2/src/apollo-main/app/terminal-notify/terminal_notify_status_5ec190.c	Inferred	
+0x00606600	118			removed		terminal_ui_stop_service_b	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_services_bcd_5ec268.c	Inferred	
+0x006066A4	50	0x006096EC	50	moved		terminal_pad_all	g2/src/apollo-main/app/C3-terminal-ui/terminal_interrupt_confirm_prepare_5ec446.c	Inferred	callgraph 4 ok
 0x006066D6	16			removed		terminal_ui_selection_flag_is_clear	g2-terminal-ui	Strong	
+0x006066E6	114			removed		terminal_status_apply_list_position	g2/src/apollo-main/app/terminal-status/terminal_status_apply_list_5ec3c0.c	Inferred	
+0x00606758	134			removed		terminal_status_apply_list	g2/src/apollo-main/app/terminal-status/terminal_status_apply_list_5ec3c0.c	Inferred	
+0x006067DE	758			removed		terminal_interrupt_confirm_prepare	g2/src/apollo-main/app/C3-terminal-ui/terminal_interrupt_confirm_prepare_5ec446.c	Inferred	
 0x00606AD4	52			removed		terminal_status_list_refresh	g2-terminal-ui	Inferred	
+0x00606B08	94			removed		terminal_ui_stop_service_d	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_services_bcd_5ec268.c	Inferred	
+0x00606B88	58			removed		terminal_query_session_name	g2/src/apollo-main/app/terminal-query/terminal_query_session_name_5ec7f0.c	Inferred	
+0x00606BC2	406			removed		terminal_query_visibility	g2/src/apollo-main/app/terminal-query/terminal_query_visibility_5ec82a.c	Inferred	
+0x00606D58	40			removed		terminal_ui_stop_service_e	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_service_e_5ec9c0.c	Inferred	
+0x00606D98	50	0x0060A080	50	moved		terminal_session_four_margins	g2/src/apollo-main/app/terminal-session/terminal_session_selector_leaf_20261016.c	Inferred	callgraph 4 ok
 0x00606DCA	12	0x0060A12A	12	moved		terminal_session_select_pack	g2/src/apollo-main/app/x-04-terminal/terminal_session_pack.c	Strong	
 0x00606DD6	6	0x0060A136	6	moved		terminal_session_command	g2/src/apollo-main/app/terminal-session/terminal_session_select_command_leaves_20261016.c	Strong	
 0x00606DDC	4	0x0060A13C	4	moved		terminal_session_index_i16	g2/src/apollo-main/app/terminal-session/terminal_session_list_small_children_20261016.c	Strong	
-0x00606DFC	32			removed		terminal_session_index_is_valid	first-party	Strong	
-0x00606E92	14			removed		current_session_index_u16	first-party	Inferred	
-0x00606EEA	54			removed		terminal_session_row_obj_get	first-party	Inferred	
-0x00606F20	98			removed		terminal_session_apply	g2/src/apollo-main/app/terminal-session/terminal_session_apply_5ecb88.c	Strong	
-0x00606F82	48			removed		terminal_session_focus	g2/src/apollo-main/app/terminal-session/terminal_session_focus_5ecbea.c	Strong	
-0x0060705A	68			removed		terminal_session_row_icon	g2/src/apollo-main/app/terminal-session/terminal_session_row_icon_5eccc2.c	Inferred	
+0x00606DE0	28	0x0060A1FC	20	changed	0.455	terminal_session_count_clamped	first-party	Inferred	
+0x00606DFC	32	0x0060A210	32	moved		terminal_session_index_is_valid	first-party	Strong	
+0x00606E1C	40			removed		terminal_host_streaming_ready	g2/src/apollo-main/app/a-67-terminal-ui/terminal_host_streaming.c	Inferred	
+0x00606E44	78	0x0060A238	92	changed	0.771	current_session_index_signed	g2/src/apollo-main/app/td-current/td_current_session_index.c	Inferred	
+0x00606E92	14	0x0060A294	14	moved		current_session_index_u16	first-party	Inferred	
+0x00606EA0	74	0x0060A2A2	74	moved		terminal_session_row_style	g2/src/apollo-main/app/terminal-session/terminal_session_row_style_5ecb08.c	Inferred	callgraph 5 ok
+0x00606EEA	54	0x0060A2EC	54	changed	1.0	terminal_session_row_obj_get	first-party	Inferred	
+0x00606F20	98	0x0060A322	98	changed	1.0	terminal_session_apply	g2/src/apollo-main/app/terminal-session/terminal_session_apply_5ecb88.c	Strong	
+0x00606F82	48	0x0060A384	48	moved		terminal_session_focus	g2/src/apollo-main/app/terminal-session/terminal_session_focus_5ecbea.c	Strong	
+0x00606FB2	90	0x0060A3B4	90	changed	1.0	terminal_session_select	g2/src/apollo-main/app/terminal-session/terminal_session_select_5ecc1a.c	Inferred	
+0x0060700C	78	0x0060A40E	52	changed	0.644	terminal_session_row_text	g2/src/apollo-main/app/terminal-session/terminal_session_selector_leaf_20261016.c	Inferred	
+0x0060705A	68	0x0060A442	70	changed	0.906	terminal_session_row_icon	g2/src/apollo-main/app/terminal-session/terminal_session_row_icon_5eccc2.c	Inferred	
+0x0060709E	326	0x0060A5A4	330	changed	0.96	terminal_session_row_factory	g2/src/apollo-main/app/terminal-session/terminal_session_row_factory_5ecd06.c	Inferred	
+0x006071E4	102	0x0060A6EE	98	changed	0.985	terminal_session_pending_prompt	g2/src/apollo-main/app/terminal-session/terminal_session_pending_prompt_5ece4c.c	Inferred	
+0x0060724A	68	0x0060A750	76	changed	0.92	terminal_ui_stop_service_a	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_service_a_5eceb2.c	Inferred	
+0x0060728E	446	0x0060A79C	866	changed	0.588	terminal_session_list_rebuild	g2/src/apollo-main/app/terminal-session/terminal_session_list_rebuild_5ecef6.c	Inferred	
+0x00607450	154	0x0060AAFE	154	changed	0.972	terminal_session_list_step	g2/src/apollo-main/app/x-03-terminal-session/terminal_session_list_nav.c	Inferred	
+0x006074EA	132	0x0060AB98	168	changed	0.756	terminal_session_row_kind	g2/src/apollo-main/app/x-03-terminal-session/terminal_session_list_nav.c	Inferred	
+0x0060756E	22	0x0060AC40	22	changed	1.0	terminal_session_root_hide	g2/src/apollo-main/app/terminal-session/terminal_session_switch_helpers_20261016.c	Inferred	
 0x00607584	14			removed		terminal_session_switch_event	g2/src/apollo-main/app/terminal-session/terminal_session_switch_helpers_20261016.c	Strong	
-0x00607592	14			removed		terminal_session_list_event	g2/src/apollo-main/app/terminal-session/terminal_session_list_small_children_20261016.c	Strong	
+0x00607592	14	0x0060AC56	42	changed	0.522	terminal_session_list_event	g2/src/apollo-main/app/terminal-session/terminal_session_list_small_children_20261016.c	Strong	
+0x006075A0	272	0x0060AC80	424	changed	0.675	terminal_ui_action_session_list_show	g2-terminal-session-list-ui	Inferred	
+0x006076B0	378	0x0060AE28	388	changed	0.963	terminal_ui_action_session_list_update	g2-terminal-session-list-ui	Inferred	
+0x0060782A	102	0x0060AFAC	136	changed-const	0.791	terminal_ui_action_session_list_scroll	g2-terminal-session-list-ui	Inferred	consts 509->716
+0x00607890	586	0x0060B034	572	changed	0.853	terminal_ui_action_session_list_select	g2-terminal-session-list-ui	Inferred	
 0x00607AE0	16			removed		terminal_ui_action_session_list_close	g2-terminal-session-list-ui	Strong	
+0x00607AF0	260	0x0060B270	188	changed	0.744	terminal_ui_action_session_switch_result	g2-terminal-session-list-ui	Inferred	
+0x00607C08	104	0x0060B32C	140	changed	0.821	terminal_ui_action_new_session_result_success	g2-terminal-session-list-ui	Inferred	
+0x00607C78	220	0x0060B3B8	388	changed	0.694	terminal_ui_action_new_session_result_failed	g2-terminal-session-list-ui	Inferred	
+0x00607DFC	120	0x0060C3A0	120	moved		tlsf_adapter_init	first-party tlsf adapter (log-string named)	Inferred	callgraph 7 ok
+0x00607E74	20	0x0060C418	20	moved		tracepoint_role_char	g2-tracepoint-setting	Inferred	callgraph 1 ok
+0x00607E88	120	0x0060C42C	120	moved		tracepoint_parse_file_sequence	g2-tracepoint-setting	Inferred	callgraph 4 ok
+0x00607F00	58	0x0060C4A4	58	moved		tracepoint_file_size	g2/src/apollo-main/storage/tracepoint-file/tracepoint_file_size_47de7a.c	Inferred	callgraph 4 ok
+0x00607F3A	14	0x0060C4DE	14	moved		tracepoint_format_file_path	g2-tracepoint-setting	Inferred	
+0x00607F48	170	0x0060C4EC	170	moved		tracepoint_insert_file_sorted	g2-tracepoint-setting	Inferred	callgraph 5 ok
+0x00607FF2	360	0x0060C596	360	moved		tracepoint_scan_files	g2-tracepoint-setting	Inferred	callgraph 23 ok
+0x00608160	46	0x0060C704	46	moved		tracepoint_format_display_name	g2-tracepoint-setting	Inferred	
+0x0060818E	52	0x0060C732	52	moved		tracepoint_resolve_file_name	g2-tracepoint-setting	Inferred	callgraph 3 ok
+0x006081C8	160	0x0060C76C	160	moved		tracepoint_map_requested_file	g2-tracepoint-setting	Inferred	callgraph 5 ok
+0x00608268	264	0x0060C80C	264	moved		tracepoint_encode_response	g2-tracepoint-setting	Inferred	callgraph 14 ok
+0x00608370	142	0x0060C914	142	moved		tracepoint_send_to_phone	g2-tracepoint-setting	Inferred	callgraph 6 ok
+0x006083FE	164	0x0060C9A2	164	moved		tracepoint_send_to_master	g2-tracepoint-setting	Inferred	callgraph 7 ok
+0x006084A2	42	0x0060CA46	42	moved		tracepoint_make_result_message	g2-tracepoint-setting	Inferred	callgraph 1 ok
+0x006084CC	196	0x0060CA70	196	moved		tracepoint_reply_result	g2-tracepoint-setting	Inferred	callgraph 13 ok
+0x00608590	656	0x0060CB34	656	changed-const	1.0	tracepoint_handle_request_file_name	g2-tracepoint-setting	Inferred	consts 0->1,300->306,305->311,331->337,338->344,343->349
+0x00608820	448	0x0060CDC4	456	changed-const	0.988	tracepoint_handle_delete_file	g2-tracepoint-setting	Inferred	consts 354->360,361->367,364->370,367->373
+0x006089E8	314	0x0060CF8C	356	changed-const	0.925	tracepoint_delete_all_files	g2-tracepoint-setting	Inferred	consts 379->385,399->405,401->407
+0x00608B4C	202	0x0060D0F0	264	changed-const	0.844	tracepoint_handle_delete_all	g2-tracepoint-setting	Inferred	consts 412->418,416->422
+0x00608C54	648	0x0060D302	466	changed	0.671	tracepoint_handle_ble_data	g2-tracepoint-setting	Inferred	
+0x00608F30	794	0x0060D4D4	808	changed	0.967	tracepoint_handle_slave_file_list	g2-tracepoint-setting	Inferred	
+0x0060925C	230	0x0060D7FC	492	changed-const	0.606	tracepoint_setting_common_data_handler	g2-tracepoint-setting	Inferred	consts 542->548,554->560
+0x00609448	2832	0x0060DD3E	916	changed	0.48	FUN_00606758		Inferred	
+0x00609F58	50	0x0060E500	50	moved		lv_obj_set_style_pad_all_59d380	g2-translate-ui	Inferred	callgraph 4 ok
+0x00609F8A	78	0x0060E532	78	moved		FUN_0060729a		Inferred	callgraph 5 ok
+0x00609FD8	118	0x0060E580	118	moved		translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Inferred	callgraph 11 ok
+0x0060A0E4	1348	0x0060E68C	1348	moved		FUN_006073f4		Inferred	callgraph 111 ok
+0x0060A66C	2760	0x0060EC14	2760	moved		FUN_0060797c		Inferred	callgraph 116 ok
+0x0060B134	90	0x0060F6DC	90	moved		translate_ui_action_exit_prompt_59e11c	g2-translate-ui	Inferred	callgraph 2 ok
+0x0060B198	4052	0x0060F740	4052	moved		FUN_006084a8		Inferred	callgraph 179 ok
+0x0060C16C	786	0x00610714	786	moved		translate_data_update	g2-translate-ui	Inferred	callgraph 33 ok
+0x0060C47E	46	0x00610A26	46	moved		translate_buffers_reset	g2/src/apollo-main/app/p-14-translate/translate.c	Inferred	callgraph 3 ok
 0x0060C4AC	4	0x00610A54	4	moved		translate_data_get_src_text	g2/src/apollo-main/app/C3-translate/translate_text_getters_59ea10.c	Strong	
+0x0060C500	46	0x00610AA8	46	moved		tt_property_set	FreeType 2.9.1 ttdriver.c	Inferred	callgraph 1 ok
+0x0060C52E	34	0x00610AD6	34	moved		tt_property_get	FreeType 2.9.1 ttdriver.c	Inferred	callgraph 1 ok
 0x0060C550	30	0x00610AF8	30	moved		tt_get_kerning	FreeType 2.9.1 ttdriver.c	Strong	
-0x0060C56E	158	0x00610B16	158	moved		tt_get_advances	FreeType 2.9.1 ttdriver.c	Strong	
-0x0060C6D0	122	0x00610C78	122	moved		tt_glyph_load	FreeType 2.9.1 ttdriver.c	Strong	
+0x0060C56E	158	0x00610B16	158	moved		tt_get_advances	FreeType 2.9.1 ttdriver.c	Strong	callgraph 2 ok
+0x0060C60C	64	0x00610BB4	64	moved		tt_size_select	FreeType 2.9.1 ttdriver.c	Inferred	callgraph 2 ok
+0x0060C64C	132	0x00610BF4	132	moved		tt_size_request	FreeType 2.9.1 ttdriver.c	Inferred	callgraph 4 ok
+0x0060C6D0	122	0x00610C78	122	moved		tt_glyph_load	FreeType 2.9.1 ttdriver.c	Strong	callgraph 1 ok
+0x0060C74A	72	0x00610CF2	72	moved		tt_get_interface	FreeType 2.9.1 ttdriver.c	Inferred	callgraph 2 ok
 0x0060C792	20	0x00610D3A	20	moved		TT_Get_HMetrics	FreeType 2.9.1 ttgload.c	Inferred	
 0x0060C7A6	136	0x00610D4E	136	moved		TT_Get_VMetrics	FreeType 2.9.1 ttgload.c	Inferred	
+0x0060C82E	150	0x00610DD6	150	moved		tt_get_metrics	FreeType 2.9.1 ttgload.c	Inferred	callgraph 3 ok
 0x0060C8C4	132	0x00610E6C	132	moved		tt_get_metrics_incr_overrides	FreeType 2.9.1 ttgload.c	Inferred	
+0x0060C948	58	0x00610EF0	58	moved		TT_Access_Glyph_Frame	FreeType 2.9.1 ttgload.c	Inferred	callgraph 2 ok
+0x0060C982	10	0x00610F2A	10	moved		TT_Forget_Glyph_Frame	FreeType 2.9.1 ttgload.c	Inferred	callgraph 1 ok
 0x0060C98C	116	0x00610F34	116	moved		TT_Load_Glyph_Header	FreeType 2.9.1 ttgload.c	Strong	
+0x0060CA00	806	0x00610FA8	806	moved		TT_Load_Simple_Glyph	FreeType 2.9.1 ttgload.c	Inferred	callgraph 4 ok
+0x0060CD26	506	0x006112CE	506	moved		TT_Load_Composite_Glyph	FreeType 2.9.1 ttgload.c	Inferred	callgraph 1 ok
 0x0060CF20	42	0x006114C8	42	moved		TT_Init_Glyph_Loading	FreeType 2.9.1 ttgload.c	Inferred	
 0x0060CF54	60	0x006114FC	60	moved		tt_prepare_zone	FreeType 2.9.1 ttgload.c	Inferred	
+0x0060CF90	490	0x00611538	490	moved		TT_Hint_Glyph	FreeType 2.9.1 ttgload.c	Inferred	callgraph 7 ok
+0x0060D17A	518	0x00611722	518	moved		TT_Process_Simple_Glyph	FreeType 2.9.1 ttgload.c	Inferred	callgraph 6 ok
+0x0060D39C	286	0x00611944	286	moved		TT_Process_Composite_Component	FreeType 2.9.1 ttgload.c	Inferred	callgraph 8 ok
+0x0060D4BA	488	0x00611A62	488	moved		TT_Process_Composite_Glyph	FreeType 2.9.1 ttgload.c	Inferred	callgraph 7 ok
 0x0060D6A2	172	0x00611C4A	172	moved		tt_loader_set_pp	FreeType 2.9.1 ttgload.c	Strong	
 0x0060D74E	30	0x00611CF6	30	moved		ft_list_get_node_at	FreeType 2.9.1 ttgload.c	Strong	
+0x0060D76C	2054	0x00611D14	2054	moved		load_truetype_glyph	FreeType 2.9.1 ttgload.c	Inferred	callgraph 39 ok
+0x0060DF78	434	0x00612520	434	moved		compute_glyph_metrics	FreeType 2.9.1 ttgload.c	Inferred	callgraph 7 ok
 0x0060E12A	158	0x006126D2	158	moved		load_sbit_image	FreeType 2.9.1 ttgload.c	Inferred	
-0x0060F152	206	0x006136FA	206	moved		tt_hvadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	
-0x0060F220	10	0x006137C8	10	moved		tt_hadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	
-0x0060F22A	10	0x006137D2	10	moved		tt_vadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	
+0x0060E1C8	564	0x00612770	564	moved		tt_loader_init	FreeType 2.9.1 ttgload.c	Inferred	callgraph 7 ok
+0x0060E404	18	0x006129AC	18	moved		tt_loader_done	FreeType 2.9.1 ttgload.c	Inferred	callgraph 1 ok
+0x0060E416	662	0x006129BE	662	moved		TT_Load_Glyph	FreeType 2.9.1 ttgload.c	Inferred	callgraph 18 ok
+0x0060E6AC	262	0x00612C54	262	moved		ft_var_readpackedpoints	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 8 ok
+0x0060E7B2	202	0x00612D5A	202	moved		ft_var_readpackeddeltas	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 5 ok
+0x0060E87C	298	0x00612E24	298	moved		ft_var_load_avar	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 11 ok
+0x0060E9B4	932	0x00612F5C	932	moved		ft_var_load_item_variation_store	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 25 ok
+0x0060ED58	298	0x00613300	298	moved		ft_var_load_delta_set_index_mapping	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 6 ok
+0x0060EE82	366	0x0061342A	366	moved		ft_var_load_hvvar	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 8 ok
+0x0060EFFC	342	0x006135A4	342	moved		ft_var_get_item_delta	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 4 ok
+0x0060F152	206	0x006136FA	206	moved		tt_hvadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	callgraph 3 ok
+0x0060F220	10	0x006137C8	10	moved		tt_hadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	callgraph 1 ok
+0x0060F22A	10	0x006137D2	10	moved		tt_vadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	callgraph 1 ok
 0x0060F234	686	0x006137DC	686	moved		ft_var_get_value_pointer	FreeType 2.9.1 ttgxvar.c	Strong	
-0x0060F6A0	14	0x00613C48	14	moved		tt_size_reset_iterator	FreeType 2.9.1 ttgxvar.c	Strong	
-0x00610434	46	0x006149DC	46	moved		TT_Set_MM_Blend	FreeType 2.9.1 ttgxvar.c	Strong	
-0x00610462	140	0x00614A0A	140	moved		TT_Get_MM_Blend	FreeType 2.9.1 ttgxvar.c	Strong	
-0x00610690	140	0x00614C38	140	moved		TT_Get_Var_Design	FreeType 2.9.1 ttgxvar.c	Strong	
+0x0060F4E8	440	0x00613A90	440	moved		ft_var_load_mvar	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 15 ok
+0x0060F6A0	14	0x00613C48	14	moved		tt_size_reset_iterator	FreeType 2.9.1 ttgxvar.c	Strong	callgraph 1 ok
+0x0060F6AE	224	0x00613C56	224	moved		tt_apply_mvar	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 3 ok
+0x0060F78E	486	0x00613D36	486	moved		ft_var_load_gvar	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 13 ok
+0x0060F9B0	254	0x00613F58	254	moved		ft_var_apply_tuple	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 3 ok
+0x0060FAAE	304	0x00614056	304	moved		ft_var_to_normalized	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 3 ok
+0x0060FBDE	272	0x00614186	272	moved		ft_var_to_design	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 3 ok
+0x0060FCEE	1264	0x00614296	1264	moved		TT_Get_MM_Var	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 18 ok
+0x006101E4	580	0x0061478C	580	moved		tt_set_mm_blend	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 10 ok
+0x00610434	46	0x006149DC	46	moved		TT_Set_MM_Blend	FreeType 2.9.1 ttgxvar.c	Strong	callgraph 1 ok
+0x00610462	140	0x00614A0A	140	moved		TT_Get_MM_Blend	FreeType 2.9.1 ttgxvar.c	Strong	callgraph 2 ok
+0x006104EE	406	0x00614A96	406	moved		TT_Set_Var_Design	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 7 ok
+0x00610690	140	0x00614C38	140	moved		TT_Get_Var_Design	FreeType 2.9.1 ttgxvar.c	Strong	callgraph 2 ok
+0x0061071C	160	0x00614CC4	160	moved		TT_Set_Named_Instance	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 4 ok
+0x006107BC	938	0x00614D64	938	moved		tt_face_vary_cvt	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 26 ok
 0x00610B98	122	0x00615140	122	moved		tt_delta_shift	FreeType 2.9.1 ttgxvar.c	Strong	
-0x00610CE0	208	0x00615288	208	moved		tt_interpolate_deltas	FreeType 2.9.1 ttgxvar.c	Strong	
+0x00610C12	206	0x006151BA	206	moved		tt_delta_interpolate	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 2 ok
+0x00610CE0	208	0x00615288	208	moved		tt_interpolate_deltas	FreeType 2.9.1 ttgxvar.c	Strong	callgraph 4 ok
+0x00610DB0	1680	0x00615358	1680	moved		TT_Vary_Apply_Glyph_Deltas	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 37 ok
 0x00611440	94	0x006159E8	94	moved		tt_get_var_blend	FreeType 2.9.1 ttgxvar.c	Strong	
+0x0061149E	136	0x00615A46	136	moved		ft_var_done_item_variation_store	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 5 ok
+0x00611526	324	0x00615ACE	324	moved		tt_done_blend	FreeType 2.9.1 ttgxvar.c	Inferred	callgraph 20 ok
 0x0061166A	34	0x00615C12	34	moved		TT_Goto_CodeRange	FreeType 2.9.1 ttinterp.c	Strong	
 0x0061168C	22	0x00615C34	22	moved		TT_Set_CodeRange	FreeType 2.9.1 ttinterp.c	Strong	
 0x006116A2	22	0x00615C4A	22	moved		TT_Clear_CodeRange	FreeType 2.9.1 ttinterp.c	Strong	
-0x00611784	58			removed		Update_Max	FreeType 2.9.1 ttinterp.c	Inferred	
+0x006116B8	104	0x00615C60	104	moved		TT_Done_Context	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 4 ok
+0x00611720	100	0x00615CC8	100	moved		Init_Context	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
+0x00611784	58	0x00615D2C	58	moved		Update_Max	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 1 ok
+0x006117BE	380	0x00615D66	380	moved		TT_Load_Context	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 12 ok
 0x0061193A	68	0x00615EE2	68	moved		TT_Save_Context	FreeType 2.9.1 ttinterp.c	Strong	
+0x0061197E	146	0x00615F26	146	moved		TT_Run_Context	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 4 ok
+0x00611A10	58	0x00615FB8	58	moved		TT_New_Context	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
 0x00611A4A	62	0x00615FF2	62	moved		TT_MulFix14	FreeType 2.9.1 ttinterp.c	Strong	
 0x00611A88	128	0x00616030	128	moved		TT_DotFix14	FreeType 2.9.1 ttinterp.c	Strong	
+0x00611B08	92	0x006160B0	92	moved		Current_Ratio	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 3 ok
 0x00611B64	6	0x0061610C	6	moved		Current_Ppem	FreeType 2.9.1 ttinterp.c	Strong	
+0x00611B6A	22	0x00616112	22	moved		Current_Ppem_Stretched	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
 0x00611B80	10	0x00616128	10	moved		Read_CVT	FreeType 2.9.1 ttinterp.c	Strong	
+0x00611B8A	28	0x00616132	28	moved		Read_CVT_Stretched	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
 0x00611BA6	10	0x0061614E	10	moved		Write_CVT	FreeType 2.9.1 ttinterp.c	Strong	
+0x00611BB0	32	0x00616158	32	moved		Write_CVT_Stretched	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
 0x00611BD0	20	0x00616178	20	moved		Move_CVT	FreeType 2.9.1 ttinterp.c	Strong	
+0x00611BE4	42	0x0061618C	42	moved		Move_CVT_Stretched	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
 0x00611C0E	48	0x006161B6	48	moved		GetShortIns	FreeType 2.9.1 ttinterp.c	Strong	
 0x00611C3E	78	0x006161E6	78	moved		Ins_Goto_CodeRange	FreeType 2.9.1 ttinterp.c	Strong	
+0x00611C8C	230	0x00616234	230	moved		Direct_Move	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 3 ok
+0x00611D72	94	0x0061631A	94	moved		Direct_Move_Orig	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
 0x00611DD0	98	0x00616378	98	moved		Direct_Move_X	FreeType 2.9.1 ttinterp.c	Strong	
 0x00611E32	84	0x006163DA	84	moved		Direct_Move_Y	FreeType 2.9.1 ttinterp.c	Strong	
 0x00611E86	26	0x0061642E	26	moved		Direct_Move_Orig_X	FreeType 2.9.1 ttinterp.c	Strong	
@@ -9288,11 +9423,12 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00611FFA	106	0x006165A2	106	moved		Round_Super_45	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612064	110	0x0061660C	110	moved		Compute_Round	FreeType 2.9.1 ttinterp.c	Strong	
 0x006120D2	216	0x0061667A	216	moved		SetSuperRound	FreeType 2.9.1 ttinterp.c	Strong	
-0x006121AA	22	0x00616752	22	moved		Project	FreeType 2.9.1 ttinterp.c	Strong	
-0x006121C0	22	0x00616768	22	moved		Dual_Project	FreeType 2.9.1 ttinterp.c	Strong	
+0x006121AA	22	0x00616752	22	moved		Project	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x006121C0	22	0x00616768	22	moved		Dual_Project	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
 0x006121D6	4	0x0061677E	4	moved		Project_x	FreeType 2.9.1 ttinterp.c	Strong	
 0x006121DA	4	0x00616782	4	moved		Project_y	FreeType 2.9.1 ttinterp.c	Strong	
 0x006121DE	292	0x00616786	292	moved		Compute_Funcs	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612302	50	0x006168AA	50	moved		Normalize	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 1 ok
 0x00612334	14	0x006168DC	14	moved		Ins_MPPEM	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612342	32	0x006168EA	32	moved		Ins_MPS	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612362	6	0x0061690A	6	moved		Ins_DUP	FreeType 2.9.1 ttinterp.c	Strong	
@@ -9313,6 +9449,8 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x0061246A	18	0x00616A12	18	moved		Ins_NOT	FreeType 2.9.1 ttinterp.c	Strong	
 0x0061247C	10	0x00616A24	10	moved		Ins_ADD	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612486	10	0x00616A2E	10	moved		Ins_SUB	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612490	30	0x00616A38	30	moved		Ins_DIV	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 1 ok
+0x006124AE	18	0x00616A56	18	moved		Ins_MUL	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 1 ok
 0x006124C0	14	0x00616A68	14	moved		Ins_ABS	FreeType 2.9.1 ttinterp.c	Strong	
 0x006124CE	8	0x00616A76	8	moved		Ins_NEG	FreeType 2.9.1 ttinterp.c	Strong	
 0x006124D6	10	0x00616A7E	10	moved		Ins_FLOOR	FreeType 2.9.1 ttinterp.c	Strong	
@@ -9320,39 +9458,41 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x006124EC	42	0x00616A94	42	moved		Ins_RS	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612516	36	0x00616ABE	36	moved		Ins_WS	FreeType 2.9.1 ttinterp.c	Strong	
 0x0061253A	38	0x00616AE2	38	moved		Ins_WCVTP	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612560	50	0x00616B08	50	moved		Ins_WCVTF	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 1 ok
 0x00612592	44	0x00616B3A	44	moved		Ins_RCVT	FreeType 2.9.1 ttinterp.c	Strong	
 0x006125BE	2	0x00616B66	2	moved		Ins_AA	FreeType 2.9.1 ttinterp.c	Strong	
 0x006125C0	6	0x00616B68	6	moved		Ins_DEBUG	FreeType 2.9.1 ttinterp.c	Strong	
 0x006125C6	28	0x00616B6E	28	moved		Ins_ROUND	FreeType 2.9.1 ttinterp.c	Strong	
-0x006125E2	26	0x00616B8A	26	moved		Ins_NROUND	FreeType 2.9.1 ttinterp.c	Strong	
+0x006125E2	26	0x00616B8A	26	moved		Ins_NROUND	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
 0x006125FC	14	0x00616BA4	14	moved		Ins_MAX	FreeType 2.9.1 ttinterp.c	Strong	
 0x0061260A	14	0x00616BB2	14	moved		Ins_MIN	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612618	86	0x00616BC0	86	moved		Ins_MINDEX	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 1 ok
 0x0061266E	44	0x00616C16	44	moved		Ins_CINDEX	FreeType 2.9.1 ttinterp.c	Strong	
 0x0061269A	14	0x00616C42	14	moved		Ins_ROLL	FreeType 2.9.1 ttinterp.c	Strong	
 0x006126A8	34	0x00616C50	34	moved		Ins_SLOOP	FreeType 2.9.1 ttinterp.c	Strong	
 0x006126CA	132	0x00616C72	132	moved		SkipCode	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612788	82	0x00616D30	82	moved		Ins_IF	FreeType 2.9.1 ttinterp.c	Strong	
-0x006127DA	44	0x00616D82	44	moved		Ins_ELSE	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612788	82	0x00616D30	82	moved		Ins_IF	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x006127DA	44	0x00616D82	44	moved		Ins_ELSE	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
 0x00612806	2	0x00616DAE	2	moved		Ins_EIF	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612808	118	0x00616DB0	118	moved		Ins_JMPR	FreeType 2.9.1 ttinterp.c	Strong	
-0x0061287E	14	0x00616E26	14	moved		Ins_JROT	FreeType 2.9.1 ttinterp.c	Strong	
-0x0061288C	14	0x00616E34	14	moved		Ins_JROF	FreeType 2.9.1 ttinterp.c	Strong	
-0x0061289A	180	0x00616E42	180	moved		Ins_FDEF	FreeType 2.9.1 ttinterp.c	Strong	
-0x0061294E	86	0x00616EF6	86	moved		Ins_ENDF	FreeType 2.9.1 ttinterp.c	Strong	
-0x006129A4	170	0x00616F4C	170	moved		Ins_CALL	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612A4E	206	0x00616FF6	206	moved		Ins_LOOPCALL	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612B1C	176	0x006170C4	176	moved		Ins_IDEF	FreeType 2.9.1 ttinterp.c	Strong	
+0x0061287E	14	0x00616E26	14	moved		Ins_JROT	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x0061288C	14	0x00616E34	14	moved		Ins_JROF	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x0061289A	180	0x00616E42	180	moved		Ins_FDEF	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x0061294E	86	0x00616EF6	86	moved		Ins_ENDF	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x006129A4	170	0x00616F4C	170	moved		Ins_CALL	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x00612A4E	206	0x00616FF6	206	moved		Ins_LOOPCALL	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x00612B1C	176	0x006170C4	176	moved		Ins_IDEF	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
 0x00612BCC	94	0x00617174	94	moved		Ins_NPUSHB	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612C2A	98	0x006171D2	98	moved		Ins_NPUSHW	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612C2A	98	0x006171D2	98	moved		Ins_NPUSHW	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
 0x00612C8C	80	0x00617234	80	moved		Ins_PUSHB	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612CDC	86	0x00617284	86	moved		Ins_PUSHW	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612D32	112	0x006172DA	112	moved		Ins_SxVTL	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612DA2	62	0x0061734A	62	moved		Ins_SxyTCA	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612DE0	50	0x00617388	50	moved		Ins_SPVTL	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612E12	38	0x006173BA	38	moved		Ins_SFVTL	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612E38	20	0x006173E0	20	moved		Ins_SFVTPV	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612E4C	42	0x006173F4	42	moved		Ins_SPVFS	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612E76	30	0x0061741E	30	moved		Ins_SFVFS	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612CDC	86	0x00617284	86	moved		Ins_PUSHW	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x00612D32	112	0x006172DA	112	moved		Ins_SxVTL	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x00612DA2	62	0x0061734A	62	moved		Ins_SxyTCA	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x00612DE0	50	0x00617388	50	moved		Ins_SPVTL	FreeType 2.9.1 ttinterp.c	Strong	callgraph 2 ok
+0x00612E12	38	0x006173BA	38	moved		Ins_SFVTL	FreeType 2.9.1 ttinterp.c	Strong	callgraph 2 ok
+0x00612E38	20	0x006173E0	20	moved		Ins_SFVTPV	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x00612E4C	42	0x006173F4	42	moved		Ins_SPVFS	FreeType 2.9.1 ttinterp.c	Strong	callgraph 2 ok
+0x00612E76	30	0x0061741E	30	moved		Ins_SFVFS	FreeType 2.9.1 ttinterp.c	Strong	callgraph 2 ok
 0x00612E94	14	0x0061743C	14	moved		Ins_GPV	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612EA2	14	0x0061744A	14	moved		Ins_GFV	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612EB0	8	0x00617458	8	moved		Ins_SRP0	FreeType 2.9.1 ttinterp.c	Strong	
@@ -9362,6 +9502,7 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00612ECE	2	0x00617476	2	moved		Ins_SANGW	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612ED0	8	0x00617478	8	moved		Ins_SCVTCI	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612ED8	8	0x00617480	8	moved		Ins_SSWCI	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612EE0	22	0x00617488	22	moved		Ins_SSW	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 1 ok
 0x00612EF6	8	0x0061749E	8	moved		Ins_FLIPON	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612EFE	8	0x006174A6	8	moved		Ins_FLIPOFF	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612F08	8	0x006174B0	8	moved		Ins_SDB	FreeType 2.9.1 ttinterp.c	Strong	
@@ -9372,50 +9513,83 @@ old_address	old_size	new_address	new_size	class	similarity	name	module	confidenc
 0x00612F64	14	0x0061750C	14	moved		Ins_RUTG	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612F72	14	0x0061751A	14	moved		Ins_RDTG	FreeType 2.9.1 ttinterp.c	Strong	
 0x00612F80	14	0x00617528	14	moved		Ins_ROFF	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612F8E	30	0x00617536	30	moved		Ins_SROUND	FreeType 2.9.1 ttinterp.c	Strong	
-0x00612FAC	30	0x00617554	30	moved		Ins_S45ROUND	FreeType 2.9.1 ttinterp.c	Strong	
+0x00612F8E	30	0x00617536	30	moved		Ins_SROUND	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x00612FAC	30	0x00617554	30	moved		Ins_S45ROUND	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
 0x00612FF0	84	0x00617598	84	moved		Ins_GC	FreeType 2.9.1 ttinterp.c	Strong	
 0x00613044	122	0x006175EC	122	moved		Ins_SCFS	FreeType 2.9.1 ttinterp.c	Strong	
-0x006131CC	190	0x00617774	190	moved		Ins_SDPVTL	FreeType 2.9.1 ttinterp.c	Strong	
+0x006130BE	270	0x00617666	270	moved		Ins_MD	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 3 ok
+0x006131CC	190	0x00617774	190	moved		Ins_SDPVTL	FreeType 2.9.1 ttinterp.c	Strong	callgraph 3 ok
+0x0061328A	70	0x00617832	70	moved		Ins_SZP0	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
+0x006132D0	70	0x00617878	70	moved		Ins_SZP1	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
+0x00613316	70	0x006178BE	70	moved		Ins_SZP2	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
+0x0061335C	110	0x00617904	110	moved		Ins_SZPS	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 4 ok
 0x006133CA	112	0x00617972	112	moved		Ins_INSTCTRL	FreeType 2.9.1 ttinterp.c	Strong	
 0x0061343A	152	0x006179E2	152	moved		Ins_SCANCTRL	FreeType 2.9.1 ttinterp.c	Strong	
 0x006134D2	16	0x00617A7A	16	moved		Ins_SCANTYPE	FreeType 2.9.1 ttinterp.c	Strong	
 0x006134E2	150	0x00617A8A	150	moved		Ins_FLIPPT	FreeType 2.9.1 ttinterp.c	Strong	
 0x00613578	122	0x00617B20	122	moved		Ins_FLIPRGON	FreeType 2.9.1 ttinterp.c	Strong	
 0x006135F2	122	0x00617B9A	122	moved		Ins_FLIPRGOFF	FreeType 2.9.1 ttinterp.c	Strong	
+0x0061366C	206	0x00617C14	206	moved		Compute_Point_Displacement	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 5 ok
 0x0061373A	184	0x00617CE2	184	moved		Move_Zp2_Point	FreeType 2.9.1 ttinterp.c	Strong	
-0x006137F2	138	0x00617D9A	138	moved		Ins_SHP	FreeType 2.9.1 ttinterp.c	Strong	
-0x0061387C	194	0x00617E24	194	moved		Ins_SHC	FreeType 2.9.1 ttinterp.c	Strong	
-0x0061393E	158	0x00617EE6	158	moved		Ins_SHZ	FreeType 2.9.1 ttinterp.c	Strong	
-0x006139DC	262	0x00617F84	262	moved		Ins_SHPIX	FreeType 2.9.1 ttinterp.c	Strong	
+0x006137F2	138	0x00617D9A	138	moved		Ins_SHP	FreeType 2.9.1 ttinterp.c	Strong	callgraph 2 ok
+0x0061387C	194	0x00617E24	194	moved		Ins_SHC	FreeType 2.9.1 ttinterp.c	Strong	callgraph 2 ok
+0x0061393E	158	0x00617EE6	158	moved		Ins_SHZ	FreeType 2.9.1 ttinterp.c	Strong	callgraph 2 ok
+0x006139DC	262	0x00617F84	262	moved		Ins_SHPIX	FreeType 2.9.1 ttinterp.c	Strong	callgraph 4 ok
 0x00613AE2	232	0x0061808A	232	moved		Ins_MSIRP	FreeType 2.9.1 ttinterp.c	Strong	
 0x00613BCA	118	0x00618172	118	moved		Ins_MDAP	FreeType 2.9.1 ttinterp.c	Strong	
-0x00613C40	242	0x006181E8	242	moved		Ins_MIAP	FreeType 2.9.1 ttinterp.c	Strong	
-0x00613F14	558	0x006184BC	558	moved		Ins_MIRP	FreeType 2.9.1 ttinterp.c	Strong	
+0x00613C40	242	0x006181E8	242	moved		Ins_MIAP	FreeType 2.9.1 ttinterp.c	Strong	callgraph 2 ok
+0x00613D32	482	0x006182DA	482	moved		Ins_MDRP	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 4 ok
+0x00613F14	558	0x006184BC	558	moved		Ins_MIRP	FreeType 2.9.1 ttinterp.c	Strong	callgraph 3 ok
 0x00614142	182	0x006186EA	182	moved		Ins_ALIGNRP	FreeType 2.9.1 ttinterp.c	Strong	
+0x006141F8	610	0x006187A0	610	moved		Ins_ISECT	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 8 ok
 0x0061445A	146	0x00618A02	146	moved		Ins_ALIGNPTS	FreeType 2.9.1 ttinterp.c	Strong	
+0x006144EC	690	0x00618A94	690	moved		Ins_IP	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 5 ok
 0x0061479E	74	0x00618D46	74	moved		Ins_UTP	FreeType 2.9.1 ttinterp.c	Strong	
 0x006147E8	70	0x00618D90	70	moved		_iup_worker_shift	FreeType 2.9.1 ttinterp.c	Strong	
-0x00614938	338	0x00618EE0	338	moved		Ins_IUP	FreeType 2.9.1 ttinterp.c	Strong	
+0x0061482E	266	0x00618DD6	266	moved		_iup_worker_interpolate	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 2 ok
+0x00614938	338	0x00618EE0	338	moved		Ins_IUP	FreeType 2.9.1 ttinterp.c	Strong	callgraph 4 ok
 0x00614A8A	262	0x00619032	262	moved		Ins_DELTAP	FreeType 2.9.1 ttinterp.c	Strong	
 0x00614B90	178	0x00619138	178	moved		Ins_DELTAC	FreeType 2.9.1 ttinterp.c	Strong	
 0x00614C42	188	0x006191EA	188	moved		Ins_GETINFO	FreeType 2.9.1 ttinterp.c	Strong	
 0x00614CFE	80	0x006192A6	80	moved		Ins_GETVARIATION	FreeType 2.9.1 ttinterp.c	Strong	
 0x00614D4E	6	0x006192F6	6	moved		Ins_GETDATA	FreeType 2.9.1 ttinterp.c	Strong	
-0x00614D54	124	0x006192FC	124	moved		Ins_UNKNOWN	FreeType 2.9.1 ttinterp.c	Strong	
-0x00614DD0	2668	0x00619378	2668	moved		TT_RunIns	FreeType 2.9.1 ttinterp.c	Inferred	
-0x0061583C	92			removed		tt_glyphzone_done	FreeType 2.9.1 ttobjs.c	Strong	
-0x00615A04	70	0x00619FAC	70	moved		tt_get_sfnt_checksum	FreeType 2.9.1 ttobjs.c	Strong	
-0x00615BBC	50	0x0061A164	50	moved		tt_check_trickyness	FreeType 2.9.1 ttobjs.c	Strong	
-0x00615E88	194	0x0061A430	194	moved		tt_size_run_fpgm	FreeType 2.9.1 ttobjs.c	Inferred	
+0x00614D54	124	0x006192FC	124	moved		Ins_UNKNOWN	FreeType 2.9.1 ttinterp.c	Strong	callgraph 1 ok
+0x00614DD0	2668	0x00619378	2668	moved		TT_RunIns	FreeType 2.9.1 ttinterp.c	Inferred	callgraph 128 ok
+0x0061583C	92	0x00619DE4	92	moved		tt_glyphzone_done	FreeType 2.9.1 ttobjs.c	Strong	callgraph 5 ok
+0x00615898	208	0x00619E40	208	moved		tt_glyphzone_new	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 7 ok
+0x00615968	44	0x00619F10	44	moved		tt_check_trickyness_family	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 1 ok
+0x006159B8	76	0x00619F60	76	moved		tt_synth_sfnt_checksum	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 4 ok
+0x00615A04	70	0x00619FAC	70	moved		tt_get_sfnt_checksum	FreeType 2.9.1 ttobjs.c	Strong	callgraph 1 ok
+0x00615A4A	364	0x00619FF2	364	moved		tt_check_trickyness_sfnt_ids	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 2 ok
+0x00615BBC	50	0x0061A164	50	moved		tt_check_trickyness	FreeType 2.9.1 ttobjs.c	Strong	callgraph 2 ok
+0x00615BEE	126	0x0061A196	126	moved		tt_check_single_notdef	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 3 ok
+0x00615C6C	416	0x0061A214	416	moved		tt_face_init	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 12 ok
+0x00615E0C	124	0x0061A3B4	124	moved		tt_face_done	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 5 ok
+0x00615E88	194	0x0061A430	194	moved		tt_size_run_fpgm	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 6 ok
+0x00615F4A	208	0x0061A4F2	208	moved		tt_size_run_prep	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 6 ok
+0x0061601A	162	0x0061A5C2	162	moved		tt_size_done_bytecode	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 6 ok
+0x006160BC	468	0x0061A664	468	moved		tt_size_init_bytecode	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 15 ok
+0x00616290	196	0x0061A838	196	moved		tt_size_ready_bytecode	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 4 ok
 0x00616358	26	0x0061A900	26	moved		tt_size_init	FreeType 2.9.1 ttobjs.c	Strong	
-0x00616372	16	0x0061A91A	16	moved		tt_size_done	FreeType 2.9.1 ttobjs.c	Strong	
+0x00616372	16	0x0061A91A	16	moved		tt_size_done	FreeType 2.9.1 ttobjs.c	Strong	callgraph 1 ok
+0x00616382	266	0x0061A92A	266	moved		tt_size_reset	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 9 ok
 0x0061648C	12	0x0061AA34	12	moved		tt_driver_init	FreeType 2.9.1 ttobjs.c	Strong	
 0x00616498	2	0x0061AA40	2	moved		tt_driver_done	FreeType 2.9.1 ttobjs.c	Strong	
+0x0061649A	14	0x0061AA42	14	moved		tt_slot_init	FreeType 2.9.1 ttobjs.c	Inferred	callgraph 1 ok
+0x006164A8	316	0x0061AA50	316	moved		tt_face_load_loca	FreeType 2.9.1 ttpload.c	Inferred	callgraph 1 ok
 0x006165EC	246	0x0061AB94	246	moved		tt_face_get_location	FreeType 2.9.1 ttpload.c	Strong	
-0x0061699E	60	0x0061AF46	60	moved		tt_face_get_device_metrics	FreeType 2.9.1 ttpload.c	Strong	
+0x006166E2	22	0x0061AC8A	22	moved		tt_face_done_loca	FreeType 2.9.1 ttpload.c	Inferred	callgraph 1 ok
+0x006166F8	170	0x0061ACA0	170	moved		tt_face_load_cvt	FreeType 2.9.1 ttpload.c	Inferred	callgraph 5 ok
+0x006167AC	68	0x0061AD54	68	moved		tt_face_load_fpgm	FreeType 2.9.1 ttpload.c	Inferred	callgraph 1 ok
+0x006167F4	68	0x0061AD9C	68	moved		tt_face_load_prep	FreeType 2.9.1 ttpload.c	Inferred	callgraph 1 ok
+0x00616838	260	0x0061ADE0	260	moved		tt_face_load_hdmx	FreeType 2.9.1 ttpload.c	Inferred	callgraph 3 ok
+0x0061697E	34	0x0061AF26	34	moved		tt_face_free_hdmx	FreeType 2.9.1 ttpload.c	Inferred	callgraph 2 ok
+0x006169DC	836	0x0061AF84	836	moved		UX_BatterySyncHandler	g2-ux-battery-sync	Inferred	callgraph 57 ok
+0x00616D74	872	0x0061B31C	872	moved		UX_LocalProductionSyncHandler	g2-ux-production	Inferred	callgraph 57 ok
+0x006170DC	84	0x0061B684	84	moved		UX_SettingsCommonDataHandler	g2-ux-settings	Inferred	callgraph 5 ok
+0x00617130	488	0x0061B6D8	488	moved		UX_LocalSettingsSyncHandler	g2-ux-settings	Inferred	callgraph 35 ok
 0x006173F4	56	0x0061B99C	56	moved		putchar	g2/src/apollo-main/runtime/a-68-iar-stdout/iar_stdout.c	Strong	
-0x00617458	22	0x0061BA00	22	moved		prout	g2/src/apollo-main/runtime/C3-libc/iar_prout.c	Strong	
+0x00617458	22	0x0061BA00	22	moved		prout	g2/src/apollo-main/runtime/C3-libc/iar_prout.c	Strong	callgraph 1 ok
 0x0061746E	58	0x0061BA16	58	moved		__iar_zero_init3	IAR dlib zero_init3.c	Strong	
 0x006174A8	38	0x0061BA50	38	moved		vRestoreContextOfFirstTask	FreeRTOS V10.5.1	Strong	
 0x006174CE	14	0x0061BA76	14	moved		vRaisePrivilege	FreeRTOS V10.5.1	Strong	

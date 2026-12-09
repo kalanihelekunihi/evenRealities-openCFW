@@ -64,7 +64,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043C234	0x0043C24C	24	nrf_fuel_gauge_state_check_valid	nrf-fuel-gauge/libnrf_fuel_gauge.a	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C234	68dba0a8ab512bcf8bf1706a8042ae9e42f3ed48ad8bd3ad9e3d4e77ef4aba5f
 0x0043C24C	0x0043C260	20	nrf_fuel_gauge_state_mark_valid	nrf-fuel-gauge/libnrf_fuel_gauge.a	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C24C	2f8e745a96ec720e7490d8760d53934ec1f02ab4ddd0953a7b471b37274acf18
 0x0043C260	0x0043C36E	270	iar_asin	g2/src/apollo-main/runtime/p-02-iar-dlib/iar_asin.c	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C260	b69e1f84d2bade8702adfb2fd50ac4cb218a8d50af0fbc28a9c8f92d7692b558
-0x0043C400	0x0043C450	80	AgingTest_common_data_handler	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C400	84a02258ea142d769be761c9e8546f66f920f6c71eb5283fcfa7484dad0b7a93
+0x0043C408	0x0043C40C	4	heap_free	g2/src/apollo-main/runtime/a-43-heap-wrappers/heap_alloc_checked.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x005256B0	445d6ddb040a3d964cf92d307d1f8be0adb839ea39021a3baab3f89f8e2464c9
 0x0043C450	0x0043C496	70	aging_test_page_event_handler	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C450	0a134dd333287b40e7710e4cefaa2648d814107780f6df234291ccaaed83d6d8
 0x0043C496	0x0043C5F6	352	AgingTest_ui_event_handler	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C496	859b191a3bdee038900c72b82063d472975217d4f9cd404f56182c1c96fd8482
 0x0043C5F6	0x0043C6CE	216	init_rectangle_system	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C5F6	dbe3c924999290bdfea76d540cdb59115bc7dcd0fabe479fa807452e4233ff68
@@ -77,7 +77,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043CCAA	0x0043CFF4	842	compress_log_encode_record	g2-compress-log-core	Inferred	2.2.10.10: moved from 2.2.9.22 0x0043CCAA	f2e22dbd19fbe4fec31b28e9883935bf72e10362b7fe10e36abeb31865462940
 0x0043CFF4	0x0043D090	156	FUN_0043cff4		Unverified	2.2.10.10: moved from 2.2.9.22 0x0043CFF4	fd9aa9ef3669bc07b7c39a16091ef7581fd71f01691e657c84380d080ad419f1
 0x0043D090	0x0043D0F6	102	compress_log_output	g2-compress-log-core	Inferred	2.2.10.10: unchanged from 2.2.9.22 0x0043D090	6c398777106cbe5e5d323ad8ce5629a9e181e236ddb444cdab491f7d646ae5b9
-0x0043D2DE	0x0043D360	130	FUN_0043d2de		Unverified	2.2.10.10: added (new-body)	f252ca039f86b356ec801c096a62caad4882327758982ab227542bb03fe784fc
+0x0043D0F6	0x0043D534	1086	FUN_0043d0f6		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0043D0F6	8e07c9d1e6602333bdedd54d777985c9957207135fe0969f64f4a4ff748acc91
 0x0043D534	0x0043D63E	266	svc_compress_log_sync_to_files	g2-compress-log-core	Inferred	2.2.10.10: unchanged from 2.2.9.22 0x0043D534	aec68e2ea7930002ed10996d9b75728406bf1525cd20caeca8f2b80c23bd2a56
 0x0043D63E	0x0043D748	266	svc_compress_log_force_sync_to_files	g2-compress-log-core	Inferred	2.2.10.10: unchanged from 2.2.9.22 0x0043D63E	c8fae0c0fdc269c80743c81f3bf457ab6ee3e4804142a10fefa1a34c26a49b11
 0x0043D748	0x0043D74E	6	compress_log_set_output_flags	g2/src/apollo-main/system/a-01-log-config/compress_log_flags.c	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043D748	b0363d144f7e22e6f8da8357f70432660c186015ea716628e82211d9d9189a15
@@ -406,7 +406,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00444908	0x0044492A	34	display_input_gated	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004448E0	f4667ef9d1cb0e408466c7821d55fbac80889c189d9b9381380a5a923fbdce03
 0x0044495E	0x00444E40	1250	inputEventDataHandler	g2-display-thread	Inferred	2.2.10.10: changed from 2.2.9.22 0x0044495E sim 0.670	fb11c6afbfd7b02ee4f090facc474f321f8d89944174e36ee9c132c125187919
 0x00444E44	0x00444E48	4	FUN_00444e44		Unverified	2.2.10.10: added (new-body)	41892e605c2511681d854973af7cce31516d4029dce6be276c538c1158e7b349
-0x00444E48	0x0044532C	1252	FUN_00444e40		Unverified	2.2.10.10: changed from 2.2.9.22 0x00444E40 sim 0.493	b76acfa1ded13303ad7eaa21e977afef423375be4a37af97d0b64e67f5640fd2
+0x004450F0	0x0044532C	572	FUN_00444e40		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00444E40	25bc5727dd113f3178ac79750980140346af5b205685a6531e5f74d22ad9d821
 0x0044532C	0x00445332	6	display_startup_state_get	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00444FEE	c68e119fecbf111752c87097e7281a4d3fec5eaf6555a5487f7cdc5567a98453
 0x00445332	0x00445344	18		first-party	Strong	2.2.10.10: moved from 2.2.9.22 0x00444FF8	cd97ba5f843dc35f1dfc527b0ab3e2a80af13061855a3f26ea89bee199a9dc71
 0x00445344	0x00445354	16	display_background_app_running	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0044500A	0cfdc984769e58440b469fed34f77eeadead36119f3f2eea6a0de2bfd98262d0
@@ -1100,7 +1100,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004612F4	0x004613B4	192	_MasterDisplayCmd_TimeoutListener	g2-sync-framework	Inferred	2.2.10.10: moved from 2.2.9.22 0x00460F74	58c2ad43afbfb86d9b73602634a441582b6cde873da96899e16dbb1ef6876fa8
 0x004613B4	0x00461620	620	FUN_0045eb00		Unverified	2.2.10.10: moved from 2.2.9.22 0x00461034	1470e6189f963e87f6bdf40f46ebc676f5d8a23f9fc4a4d758a8c71ec95e0c1b
 0x00461620	0x004619CC	940	SyncModuleInit	g2-sync-framework	Inferred	2.2.10.10: moved from 2.2.9.22 0x004612A0	2dcf9033c510b3815423bd14270c8957da71939e4e8181deb4a78bd3f1dcd605
-0x004619CC	0x004619FE	50	lv_obj_set_style_pad_all	LVGL/src/core/lv_obj_style.h	Strong	2.2.10.10: moved from 2.2.9.22 0x0046164C	a31e7123a01bc39f3329f531d3f8f10ba0505527083fb4626d4346fc1af75c5a
+0x004619CC	0x004619FE	50	terminal_ui_margins	g2/src/apollo-main/app/terminal-voice/terminal_voice_style_wrappers_20261016.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00603304	a31e7123a01bc39f3329f531d3f8f10ba0505527083fb4626d4346fc1af75c5a
 0x004619FE	0x00461A06	8	page_manager_anim_set_x_cb	g2-page-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x0046167E	69ab60cdf9135453197f74014edc7a31795978d25f78b66d6f57c9663d3f777b
 0x00461A06	0x00461A0E	8	page_manager_anim_set_y_cb	g2-page-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x00461686	d1945400e9db563106803c37e0eb90e5ae55823ec51e7962ce3e9d0a6f5ea21a
 0x00461A0E	0x00461A1A	12	page_manager_anim_set_opa_cb	g2-page-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x0046168E	3c68c8856068019e7393202801a91f9de0d2380ed02a81e51341e59bed13c046
@@ -1194,20 +1194,18 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00464CD6	0x00464D26	80	menu_focus_change_anim_start	g2/src/apollo-main/ui/a-08-menu-page/menu_page.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00464956	3d2d3563713e56329117e73792d6bc8363e89c1272e45d0d7c7e7e0a4c758830
 0x00464D50	0x00464E42	242	FUN_00464d50		Unverified	2.2.10.10: added (new-body)	1fc04041abc1b8991a619bbbd160a013ce07fc9fd266131afd6745108959a0f7
 0x00464E48	0x00464F1C	212	FUN_00464e48		Unverified	2.2.10.10: added (new-body)	f9f0606d948b86067d6365bf69052dba275eb37756dcee8ffbc67cefcc024066
-0x00464F1C	0x00465444	1320	FUN_004649d0		Unverified	2.2.10.10: changed from 2.2.9.22 0x004649D0 sim 0.518	7b1aaddaf8801f6752148fe85f7e09744f04d4201f25589a582868abd4f5344f
-0x00465444	0x00466230	3564	FUN_00465444		Unverified	2.2.10.10: changed from 2.2.9.22 0x00465444 sim 0.748	e78702ac234698dc6c0e5a334f70f53699be9e77d4b358f78c37f30a5b850be1
+0x00464F1C	0x004661BC	4768	menu_inject_event		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00464B9C	034046359f7222571d08728b0ceb60bed9e98f17efb442cb2e3bee91c7ca023c
 0x00466230	0x0046658C	860	menu_inject_event_absolute	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x00465EB0 sim 0.936	1ac2469b36b1fe7e5218a23b8fae1097fcf6d9b76225fe2871dc10226f444edf
 0x0046658C	0x00466744	440	menu_find_item_by_name	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x0046620C sim 0.760	9adbdc14a59a1eca5033c1122a0c7d515c37ec65ec733d87c244494f72151eac
 0x00466744	0x00466A94	848	menu_jump_to_item_instant	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x004663C4 sim 0.977	ea672dbea97e8ea46ac316ede99a91049a6025ba8b791837560ce315f579ea72
 0x00466A94	0x00466A96	2	menu_item_styles_hook	g2/src/apollo-main/ui/a-09-menu-page/menu_page_navigation.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00466714	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x00466A96	0x00466BE8	338	menu_update_item_styles	g2/src/apollo-main/ui/a-09-menu-page/menu_page_navigation.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x00466716	cfc0b22d8eb2fdffd03779c20d03ecdea47b31f55e04d8e3ee4fe0d0181f5eb6
 0x00466BE8	0x00466C6C	132	menu_item_icon_create	g2/src/apollo-main/ui/a-09-menu-page/menu_page_ui.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00466868	d5a4b14483803aef4bb57e6203cc6cab8e7497ed3fefa3c033eda63cda67c20d
-0x00466E44	0x0046719A	854	FUN_004668ec		Unverified	2.2.10.10: changed from 2.2.9.22 0x004668EC sim 0.741	3a88b39b51fd3f1b1cb52be17c9af96b0d47ac056a808dcf736ead75910d8ce9
+0x00466C6C	0x004671D8	1388	FUN_004668ec		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004668EC	787db1310d8966bffba2926135429c2d3350904f2dc3b9a38ba30c3677f16d0f
 0x004671D8	0x0046734C	372	menu_key_event_send	g2/src/apollo-main/ui/a-09-menu-page/menu_page_ui.c	Inferred	2.2.10.10: changed from 2.2.9.22 0x00466E58 sim 0.954	479653c8937224a8166b7ff9aa6c6c24e6a9d9fa8a94771abc82d72521cbe3e9
 0x0046734C	0x0046774A	1022	Menu_ReflashEventHandler	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x00466FCC sim 0.991	29ddff8ae1d670c26c16a24837864160486c2897d3b5261e241910bf03b1ca61
 0x0046774A	0x00467C54	1290	Menu_ui_event_handler	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x004673CA sim 0.983	6c2f75712d81bb188b3f6e97d96c709e606502c1f7702d711d86da9bf54c76ee
-0x00467C54	0x00467EB4	608	FUN_00467c54		Unverified	2.2.10.10: added (new-body)	d257fbac95521c1b7a00ab0671d00b0734051687e649b1075450932baff75650
-0x00467EB4	0x00468304	1104	FUN_004678d4		Unverified	2.2.10.10: changed from 2.2.9.22 0x004678D4 sim 0.768	3014670f8f5cd57725203704aadfe2dee98f8eca71176e7da4cc0bcbd95b8f29
+0x00467C54	0x00468304	1712	FUN_004678d4		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004678D4	7e563b8d33c152c9a7d114933bb0903039d9cefa309e0eb2471c0f8402c79925
 0x00468304	0x0046830C	8	menu_rubber_band_anim_exec_cb	g2/src/apollo-main/ui/a-08-menu-page/menu_page.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00467F84	774ec8e85055e22e1e23b7959a83d67c84b6c5a39fa7552b44fbb2c8a58195ec
 0x00468414	0x0046892C	1304	FUN_00468414		Unverified	2.2.10.10: added (new-body)	8c71855f1cb534208da8b09366f0eb0b752d7ca793804c806e8177979667b949
 0x0046894E	0x00468C0C	702	FUN_0046894e		Unverified	2.2.10.10: added (new-body)	842e30283a1a379582e4ae4d098c8e46e3cdf69213273a614f68a82859f1a3be
@@ -1383,27 +1381,17 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0047265E	0x004726C2	100	appSlaveConnOpen	g2-app-ble-peripheral	Inferred	2.2.10.10: changed-const from 2.2.9.22 0x00471DBA sim 0.923	4757b40119b067868ac3037d0ee522b42f456d81569f2ddf996c4c0bb7cf1f7b
 0x004726C2	0x00472764	162	_bleSlaveRequestMtuExchange	g2-app-ble-peripheral	Strong	2.2.10.10: changed-const from 2.2.9.22 0x00471E1A sim 0.969	05c7c6d13119d42ffc0ed3666714d7f07c4cfb4c0dea45476fc2a21c81e52f80
 0x00472764	0x00472806	162	_bleSlaveSecReq	g2-app-ble-peripheral	Inferred	2.2.10.10: changed-const from 2.2.9.22 0x00471EBC sim 0.985	c20f22a0645da9c286bece5971b76d216635be39061c50d92d98e2c364f6abba
-0x00472806	0x004729A4	414	FUN_00472806		Unverified	2.2.10.10: added (new-body)	c7d4d379e9d25848f3761f823383e5fd7edbcaa9b6cbe3fb86ec3b7811006be9
-0x004729A4	0x00474DCC	9256	FUN_00471f5e		Unverified	2.2.10.10: changed from 2.2.9.22 0x00471F5E sim 0.738	a15eaa783eacabcb7fd69265fd02f23aa17af45da873d552b8c902b729142f43
+0x00472806	0x004729A4	414	FUN_00471f5e		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00471F5E	c7d4d379e9d25848f3761f823383e5fd7edbcaa9b6cbe3fb86ec3b7811006be9
+0x004729A4	0x00474DCC	9256	FUN_00472088		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00472088	a15eaa783eacabcb7fd69265fd02f23aa17af45da873d552b8c902b729142f43
 0x00474DCC	0x00474E48	124	APP_BleNameGet	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x00473D30 sim 0.679	7aed604355c7dfe280b7f8a476f8a9a36aad76ba0496bb463f4b71166d706f77
 0x00474E4E	0x00474F2C	222	APP_SlaveHanderInit	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x00473DC0 sim 0.917	59deb1df5f9d7b829299b60ecba9344bc7e60c300758f52bd8a5e1bb7f80b18b
 0x00474F2C	0x00474FAC	128	FUN_00474f2c		Unverified	2.2.10.10: added (new-body)	cb39e0aa4eab2ad549161e453ef64c142bf45f0853ea6d177c1ac0fc5f360a10
 0x00474FAC	0x00475028	124	APP_BleSlaveAdvStartEvent	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x00473EA4 sim 0.805	c7065ff933ce9de91d82ac153b06079292e0302d617402f7081bab5c79f2f055
 0x00475028	0x00475080	88	FUN_00475028		Unverified	2.2.10.10: added (new-body)	92f3fbaee4f566baeb3719825c67bc782704cb4c6f9230abf01ddaa8a3fbefd1
 0x00475080	0x00475100	128	APP_BleSlaveAdvStopEvent	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x00473F18 sim 0.871	9e1605d396f2b589ca62beb542253cfb975bd84b7226b8d3ae5ce44bf59020c5
-0x00475100	0x00475374	628	FUN_00475100		Unverified	2.2.10.10: added (new-body)	26c0ab6030abc43c18a5a4fd4a889447513fbd51e0698ef334792514cd281e29
-0x00475374	0x00475618	676	FUN_00473f82		Unverified	2.2.10.10: changed from 2.2.9.22 0x00473F82 sim 0.597	e0215745920f6cb332e2a7abcc297bfd68b05b0c6e5fdd5fa3fa5697941b718c
-0x00475618	0x004756B8	160	FUN_00475618		Unverified	2.2.10.10: added (new-body)	b564c6a66ec2a84df330ca6b59e4c3724331145e8303ed3d5b64a2b4c9a19c57
-0x00475708	0x004757B4	172	FUN_00475708		Unverified	2.2.10.10: added (new-body)	0f36935cade09297f4374ad1a5b2c3b14ee4c147833d2237ffd4dba3d8a227de
-0x004757B4	0x004757BC	8	dmConnGetAdvState	g2-app-ble-peripheral	Strong	2.2.10.10: moved from 2.2.9.22 0x00474554	d2d2d52f642cb38a92b77e284c30b93f40b804df2e2c72bec4103c97fea18f9b
-0x004757BC	0x00475814	88	dmConnSmEventDispatch	g2-app-ble-peripheral	Strong	2.2.10.10: moved from 2.2.9.22 0x00474564	4fe6857f223fbb95569727de5d678b12a706d7f77ef910f31d634162b124bba8
-0x00475814	0x0047581C	8	dmGetConnParamPtr	g2-app-ble-peripheral	Strong	2.2.10.10: moved from 2.2.9.22 0x004745BC	08df7ab7ba56ff82fec9da49416d2fc04abb9f0c50f45bb3e1d22766ccb84480
-0x0047581C	0x00475828	12	profile_get_conn_state_byte	g2-app-ble-peripheral	Strong	2.2.10.10: moved from 2.2.9.22 0x004745C4 sim 0.750	294b87f8f709dc44c04b2f1b342e0715f7aa3cd83d232f610e7e31188eaf40cf
-0x00475828	0x00475830	8	ble_ota_mode_set	g2-app-ble-peripheral	Strong	2.2.10.10: moved from 2.2.9.22 0x004745CE	1cef1c8ee6d2fb5f4c5149ab4a537f2b77f9cbb77a2b40a62d068d83fd2ffee1
-0x00475830	0x00475838	8	ble_ota_mode_get	g2-app-ble-peripheral	Strong	2.2.10.10: moved from 2.2.9.22 0x004745D6	ccc80c84534c14c4cf629db23f7336850a01c664939b0f2e933689b207ac07a3
+0x00475138	0x00475848	1808	FUN_00473f82		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00473F82	b0a39aed8a911181dbb0e9ef9c592750fd2e772d9887d20c2e58f1fdbb6b871d
 0x00475850	0x00475908	184	APP_SlaveStartSecurityRequestEvent	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x004745F0 sim 0.824	686956d8f8e24cf190467f5514acbcb23be041148328ec7f19be9f112d3b59ce
-0x00475908	0x0047599C	148	FUN_00475908		Unverified	2.2.10.10: added (new-body)	7414a314e7bb0d1044d5ed91e0dd85add18b5ce711d93291d5a6d93e33cfc1fd
-0x0047599C	0x00475A30	148	FUN_00474688		Unverified	2.2.10.10: changed from 2.2.9.22 0x00474688 sim 0.576	16c5c1d60e4d502d4cf53be35f7bb60fbad76f05b92a698c96905107a87126e7
+0x00475908	0x00475988	128	FUN_00474688		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00474688	6be6dba61315771cf8823acfc7487ae9dc0daf8abd89f11cf09598b7f44d3d53
 0x00475A30	0x00475AAC	124	APP_BleSlaveWaitSecurityRequestEvt	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x004747CC sim 0.902	7f863326412ccbb991517038dbcf81e5d6f06a46cbe05ea2cfd1dda6e64c56be
 0x00475AAC	0x00475B38	140	FUN_0047483c		Unverified	2.2.10.10: changed from 2.2.9.22 0x0047483C sim 0.800	3270aa2963ecab105f6b19b99efb447443ec734d320d07c4cd96154627df9e98
 0x00475B38	0x00475BA8	112	APP_BleSlaveDisconnect	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x004748C0 sim 0.977	ec665974d00147dc4508ecf1a086d3937c06cde985bf505c4db1ba2dadf5d779
@@ -1601,14 +1589,11 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0047ED70	0x0047ED8A	26	Thread_MsgTransport3TxByBle	thread_ble_msgtx.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DAD4	ce53a6022e3d938b8c192f7c2f66c85dc8f5672e9a01757c0208fd2a2f0a047d
 0x0047ED8A	0x0047EDF2	104	Thread_MsgEfsTxByBle	thread_ble_msgtx.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DAEE	190fbe428764df771ac5c808bae93fab3f5dfa4a5b59a04d17a7ad138ec83b86
 0x0047EDFC	0x0047EE64	104	Thread_MsgEfsNotifyByBle	thread_ble_msgtx.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DB60	093bbe45ab1457906831df67637afee95f04c44eb80c3debddb97966c6366a5c
-0x0047F000	0x0047F108	264	FUN_0047dcb4		Unverified	2.2.10.10: changed from 2.2.9.22 0x0047DCB4 sim 0.607	3cd696afeae2d9f95136c401a020a1975090dcfbfc61cc1d7662536e6ebd2464
-0x0047F108	0x0047F1B0	168	FUN_0047f108		Unverified	2.2.10.10: added (new-body)	e5564008f289a247ff3d7e38f296536a5367c8622d396438e45b90e98618de1d
+0x0047EF50	0x0047F1B0	608	FUN_0047dcb4		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0047DCB4	791a36722f8e54933859aeb74e931c3a30b2b75f18aeb185ccc920657695f136
 0x0047F1B0	0x0047F1F6	70	UX_SendBLEStatusToPeer	g2-ux-system	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DF14	23f43c8f0fd57c0ecd0fc3dbf0ed7d62c9c767a5c4c600e66b80f40f494c097b
 0x0047F1F6	0x0047F248	82	UX_SendRingStatusToPeer	g2-ux-system	Inferred	2.2.10.10: moved from 2.2.9.22 0x0047DF5A	5496b1a0083976475b4be3871618e6b0242869962eb67cf6e188534458673472
 0x0047F248	0x0047F280	56	UX_SendRingQueryToPeer	g2-ux-system	Inferred	2.2.10.10: moved from 2.2.9.22 0x0047DFAC	e850a50b9c74d7eab3436908054da78cefc9c4cb13a52ffa9362f5f1df8be4f8
-0x0047F280	0x0047F89C	1564	FUN_0047f280		Unverified	2.2.10.10: added (new-body)	a9fe8e61b83f36bcf0d32ce032f1429debffb95aeae9439a70994c8db5d6362c
-0x0047F89C	0x00480046	1962	FUN_0047dfe4		Unverified	2.2.10.10: changed from 2.2.9.22 0x0047DFE4 sim 0.683	9af9bf3aae351c9a557b3dda0429f6465cbc3978668d0cbcc9cf151b03cdd148
-0x00480046	0x004800F4	174	FUN_00480046		Unverified	2.2.10.10: added (new-body)	071b9da5d36d7853b120dc45f7b93a4c733a324c7316648865c1db92a8929648
+0x0047F280	0x004800F4	3700	FUN_0047dfe4		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0047DFE4	f1730cbe869252c693b1bdbcb8e330b8effea75788521f11c889210ee4f95466
 0x004800F4	0x0048013C	72	UX_SendBLEStatusReply	g2-ux-system	Inferred	2.2.10.10: moved from 2.2.9.22 0x0047EE3C	d10d78d85d80e207d30009badd08ebe3a569374138d2e122bae4a711c5edb037
 0x0048013C	0x00480154	24	FUN_0047ee84		Unverified	2.2.10.10: moved from 2.2.9.22 0x0047EE84	735e02aabd90bc60468ea47f0cdf2dc2fff94f1d2957ff105ecdc36c45066cc6
 0x00480154	0x0048016A	22	UX_GetSystemBLEStatus	g2-ux-system	Strong	2.2.10.10: moved from 2.2.9.22 0x0047EE9C	20fb905dcc59ff1aa3f95f1e0785ca045afecdc4db0b59e45e3be7eb8135104e
@@ -1626,15 +1611,15 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004807D0	0x00480822	82	FUN_004795d0		Unverified	2.2.10.10: moved from 2.2.9.22 0x0047F518	2d2c927de6b340bf27305595e643d1f80489b14bf3128e2b304fc722fe0a61f8
 0x00480822	0x004808EC	202	_evenEraseAllBondInfo	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x0047F56A sim 0.956	bfd3995a69cb59654fb1d5012d41ff0017a1129cf21b15b9252e78356ea91322
 0x004808EC	0x00480A4C	352	FUN_0047978a		Unverified	2.2.10.10: changed from 2.2.9.22 0x0047F626 sim 0.854	ec059e2213c4bcac7f377856def9f0c487d55c85bb956983736d4c84cfc34049
-0x00480A4C	0x00480F0A	1214	FUN_0047f89c		Unverified	2.2.10.10: changed from 2.2.9.22 0x0047F89C sim 0.795	c7549e88b6dc105eef8d527ea4d50c325186683ffc9084a62541caf82e68ded2
-0x00480F0A	0x004814EC	1506	PrintSmpDbRecord	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x0047FBDA sim 0.764	9759b137c2f87e06a63b4a7d931cb3bd712a421a5d89a8cce3a6b12c7f470696
+0x00480A4C	0x004814BA	2670	PrintSmpDbRecord		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0047F784	65832de83d84e9db64925e1f8215f90a57d265bf0c28ed231da6f34e51d1637e
+0x00480B66	0x00480EA6	832	FUN_0047f89c		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0047F89C	42e3ac5584ff05ea625bb366755269a368effd73eb3dcda82afc826c7370ea9e
 0x004814EC	0x00481684	408	AppLoadResList	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x00480220 sim 0.850	4b8605bc1b7239a4073ff13f849139317361b688f0b98da61b27ff9fde48b441
 0x00481684	0x00481960	732	FUN_004803b8		Unverified	2.2.10.10: changed from 2.2.9.22 0x004803B8 sim 0.777	3241ab9c77a5b1e008c0f12b1f3c17d4d080cb695606b4f6f03cc5d8d5345129
 0x00481960	0x00481FCC	1644	_CopyRecListFromNvmToRam	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x00480694 sim 0.983	8ae2a409db758a3ed8d590410b1f3ca855beff95878631496fb7d42c1a64ac78
 0x00481FCC	0x00482184	440	FUN_00480d00		Unverified	2.2.10.10: moved from 2.2.9.22 0x00480D00	43c3f970af9e89f8dd108a66fded12b86f01ac1294fd92baf76dde6bdf9690d1
 0x00482184	0x004822E8	356	_updateOneRecordToNVM	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x00480EB8 sim 0.867	41b36ceac62275d17332d95dfedf0e1742204198c472325b46ee3afb373c453b
 0x004822E8	0x00482684	924	FUN_0047ab68		Unverified	2.2.10.10: changed from 2.2.9.22 0x0048101C sim 0.985	cee8de0a72af0ec701a6cde7ead5feaef8f9fd3c8ae459fa32f3b393c6b08772
-0x00482684	0x0048278C	264	FUN_004813b8		Unverified	2.2.10.10: changed from 2.2.9.22 0x004813B8 sim 0.597	e2424a2189f2fc3497b48b735450efd9c775ea35bbad0b8c75bad8e9e6d67bc0
+0x00482684	0x004828D8	596	FUN_004813b8		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004813B8	d04e8a5373c6519e5b6ba9b493aed8463580938ef97271ce410ab6fa1c8623c4
 0x004828D8	0x00483298	2496	_AppDbUpdateNVM	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x0048160C sim 0.989	f9464d07ca4b61c5e03ba1a6795e8a552684cdcd9bcaf55efb88ae6462cc4069
 0x00483298	0x00483368	208	FUN_0047ba70		Unverified	2.2.10.10: changed from 2.2.9.22 0x00481FC8 sim 0.975	1aaa458753b45aa9ef7abbab4cefd5badc17b8686f5011f94718df63489b2f8d
 0x00483368	0x00483468	256	FUN_00482098		Unverified	2.2.10.10: changed from 2.2.9.22 0x00482098 sim 0.730	3f0587c7e4b94ade1c0fe63333abc6366c2d18ffcdfb926157f00b63d58d1eb2
@@ -1677,7 +1662,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00485340	0x00485418	216	FUN_00485340		Unverified	2.2.10.10: added (new-body)	278d8e9e1b8abe0a135ac4832bb70287561d52ddf522a55a81a0069bee2e155f
 0x00485418	0x00485498	128	AppDbUpdateRecordTimestamp	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x004840E8 sim 0.864	471065d490214f6e3e2c33c55857c33b1ae3542b048927a019324d305eb36413
 0x00485498	0x004855F0	344	AppDbResetAllTimestamps	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x00484168 sim 0.846	ef0ec4b106b2b035f06daeb61f376d82bcd423fbe36b7623d305e2eed08622cf
-0x004855F0	0x004858AC	700	AppDbShowNvmStatus	first-party	Inferred	2.2.10.10: changed-const from 2.2.9.22 0x004842C0 sim 0.721	6c4c927e5159205dfeb038bf4b1778b707b22d19513269d9f1b8f366c107f14e
+0x004855F0	0x0048578E	414	AppDbShowNvmStatus	first-party	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004842C0	adc061c2eea83dc0896071cb7b5a45f3bd20054fa788052a04cb53131d19d94f
 0x004858AC	0x00485BF8	844	AppDbHandlePairingFailure	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x0048457C sim 0.968	954d5637acdd329a38f303b18c757fc62966c4c16df0d4ae6d19e862694e71ff
 0x00485BF8	0x00485DD2	474	AppDbClearRecordByConnId	first-party	Inferred	2.2.10.10: changed-const from 2.2.9.22 0x004848C8 sim 0.995	6e62025c2873f694fa4731af5ec320d77e7985e5e67c7e446f56421897c35640
 0x00485DD2	0x00485EF4	290	FUN_0047e604		Unverified	2.2.10.10: moved from 2.2.9.22 0x00484AA2	12a7e8e416d10f73de1e5529f2e632d6c89039724f53b991a2858619d6a73ce1
@@ -1733,14 +1718,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00487E5C	0x00487E62	6	audio_time_format_mode	g2/src/apollo-main/app/time-epoch/time_epoch_to_calendar_449ed4_44a100.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00486B2C	491f7e933dd949392f1195404f88f04c7b95ef8f3dee6cb54d53ddc8d060cea0
 0x00487E62	0x00487E68	6	svc_universal_setting_get_temperature_unit	g2/src/apollo-main/app/a-10-universal-setting/service_universal_setting.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00486B32	809f6ba6631f043cfc699285fcee2e987b2808eed1be15f7c27dc098811a5d56
 0x00487E68	0x00487E6E	6		first-party	Strong	2.2.10.10: moved from 2.2.9.22 0x00486B38	bbc171e3e9e33095c4d8671bf9eb5a3722cefa91172cc677dfbcbc9b1d7dced6
-0x00487FB0	0x004881CC	540	FUN_00486b3e		Unverified	2.2.10.10: changed from 2.2.9.22 0x00486B3E sim 0.614	8e2296e5dead0a84d24d81fe5f39b79ba73ba8f20cfd7256fa082f8566907b76
-0x004881CC	0x004881E0	20	audio_uart_registry_callback_46687c	g2-setting	Strong	2.2.10.10: moved from 2.2.9.22 0x00486E9C	3eb595ae65fb3259ba869211e7323bf62d4f7ad3dd500c5b3631316ccdb06488
-0x004881E0	0x004881F8	24	drv_rtc_init	g2/src/apollo-main/drivers/x-04-rtc/drv_rtc_init.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00486EB0	88c40caf623c0318bba4494f322e39e0c529f26807816d67f965456bc8cbb6fc
-0x004881F8	0x0048827A	130	DRV_RtcSetTime	g2-drv-rtc	Strong	2.2.10.10: moved from 2.2.9.22 0x00486EC8	dc2299440dc65271d5962a9aa0334a240f7b391e86b0a79d116707511056740a
-0x00488290	0x00488298	8	service_time_rtc_time_get	first-party	Strong	2.2.10.10: moved from 2.2.9.22 0x00486F60	35971b4498153c242fd5e8d2a110b9c4955d2639273c8688644f219e27a9551e
-0x004882B0	0x004882D0	32	am_get_pwrctrl	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00486F80	fa970986d459eb094e7663329646c5432b7a001d022e17f0bd97e8febb1b8b73
-0x004882D0	0x0048830C	60	TrimVersionGet	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00486FA0	6b6774782f6f8de0edd4c25830f720ed62309429669026d9ea310def540f7b86
-0x0048830C	0x00488438	300	mcu_hp_lp_switch_sequence	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00486FDC	f0cc0c06af86c5328ff8e88c4ebdda6e724de7f8dde03f8ca81332c9e4372231
+0x00487E6E	0x00488342	1236	FUN_00486b3e		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00486B3E	c303db9f08f7b9489698dd5dda48af86da91760c9251fd389e7b2a03c7fe3da3
 0x00488438	0x004884A0	104	am_hal_pwrctrl_mcu_mode_select	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00487108	d124d2fceaf6790d6af8d8e86503ec41215c37c6991dc4a5005b9b69da6948cb
 0x004884A0	0x004884B4	20	am_hal_pwrctrl_gpu_mode_status	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00487170	805f333b6255bd630cfee4cb33fb59278a9ace6a709aedf2f3722a3d75fb630e
 0x004884B4	0x0048859C	232	am_hal_pwrctrl_gpu_mode_select	AmbiqSuite SDK5 mcu/apollo510/hal/am_hal_pwrctrl.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00487184	7ac8786a7fd561c7b21b006836dd1a50358337fbdd17e8fe4ab865fd741a40ed
@@ -2645,9 +2623,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004AF614	0x004AF63C	40	FUN_004af614		Unverified	2.2.10.10: added (new-body)	3a76e0cb465a10c9a7409d8e3ab65090ebdac9a5e50d2becd8607f6a363d7111
 0x004AF63C	0x004AF654	24	ring_master_reconnect	g2-app-ble-central	Strong	2.2.10.10: moved from 2.2.9.22 0x004AE114	48e724a197c5e6715917439a694eee0eccfeef5c2c05ed4a7f2a972450c84e27
 0x004AF688	0x004AF778	240	FUN_004ae154		Unverified	2.2.10.10: changed from 2.2.9.22 0x004AE154 sim 0.848	08cc243f954249b9cd5fec5438a83bb1dcae2d5a28df4a74c16640ddce3449a8
-0x004AF778	0x004AF8A0	296	_bleMasterScanStop	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004AE254 sim 0.780	efd2b76a1de68123641ce06524370c012cef3b27005abf1817a7befee4842eac
-0x004AF8A0	0x004AF9B6	278	FUN_004af8a0		Unverified	2.2.10.10: added (new-body)	5760c482a7f8f5b56d4cef255fcf8b8fd717d72814aee415e4f3b531fbdcbc3c
-0x004AF9B6	0x004AFBBC	518	_masterScan	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004AE418 sim 0.804	2d801e0aa8846eb55974e95d09711d300583fd7dd3848a9e154e6b31558b32c2
+0x004AF778	0x004AFA28	688	_bleMasterScanStop	g2-app-ble-central	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004AE254	7391dcb14ba7276bf768f4e8312639df71db0395a5064f9b6ffe561abb9d3e0f
 0x004AFBBC	0x004B0036	1146	_bleMasterScanReport	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004AE644 sim 0.887	ecec1a93d007590b6e23fe041bb1c7358f4cd018c941b1c19c333e957a3a4221
 0x004B0036	0x004B0170	314	FUN_004b0036		Unverified	2.2.10.10: added (new-body)	f634842340f08dd10a9a316d13bdea7d3435e4462ab01bba07641c89631d8471
 0x004B0170	0x004B029C	300	_masterConnectCancel	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004AEBE4 sim 0.598	8ad2461ceabd82b50bfca37e5e85fff6b28caf1539742b7355b0f8077926ddce
@@ -2690,10 +2666,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004B4DD0	0x004B4E2C	92	FUN_004b2f10		Unverified	2.2.10.10: changed from 2.2.9.22 0x004B2F10 sim 0.829	d5eb7fcec9a59b68f69702647457a0fd6d9897b92c668d266fed4208cc6b9a0b
 0x004B4E2C	0x004B4EA0	116	central_master_link_matches_target_004a2864	g2-app-ble-central	Inferred	2.2.10.10: moved from 2.2.9.22 0x004B2F78	7eb93dc8c8424228d8e86d3fbf427029fc190948e0a1cb6105cac8d0e89204ee
 0x004B4EA4	0x004B4ED8	52	central_is_ring_owner_side_004a2914	g2-app-ble-central	Inferred	2.2.10.10: moved from 2.2.9.22 0x004B2FEC	a94e8d1bab14751ad5e27588f5c9df2ae38b9d6887c55d1eab32559d4a6bbf62
-0x004B4F5E	0x004B4FC0	98	FUN_004b4f5e		Unverified	2.2.10.10: added (new-body)	bcca8948a7e160e44997ef7c15cbc6cc482fa7cc2211f9641fc7e3487831da69
-0x004B4FC0	0x004B5140	384	FUN_004b3020		Unverified	2.2.10.10: changed from 2.2.9.22 0x004B3020 sim 0.589	a1d3b1ed946d0718725ef42043ddc070af9ad7900aa98ea049166d3ce3ce642e
-0x004B5140	0x004B5248	264	FUN_004b5140		Unverified	2.2.10.10: added (new-body)	d5de5a065fa12d86e1578efba2a5bb86c2c1e8075a0ef9a22809ca36197432ae
-0x004B5248	0x004B55E0	920	APP_MasterOnDominantHandChangedEx	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004B3284 sim 0.789	0678787c8d1681f1d0c225cd595c4ba490d77720914080454a23ea331a28268f
+0x004B4ED8	0x004B52CE	1014	FUN_004b3020		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004B3020	bb4026893cf1a63443fec3ffcd4f8372b07da1a8fe118d57460ed620c5748d47
 0x004B55E0	0x004B5648	104	FUN_004b3718		Unverified	2.2.10.10: moved from 2.2.9.22 0x004B3718	7ed38ab1c58a38e87f10e948f67c74cffe97db909c2a34eeba4c5fc14c5010e1
 0x004B5648	0x004B58E4	668	APP_MasterCleanupRingUnpair	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004B3780 sim 0.980	a6cee1356fd39b7e0a61e419d28a558e588e3fa394d7ec7ede317305f5d3f73d
 0x004B58E4	0x004B5A30	332	APP_MasterCancelRingConnectRetry	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004B3A14 sim 0.827	19907181962161e6b71a6273ef7ab9eb7b488132e72b7874eaa1c9c5a7c62a9c
@@ -3096,7 +3069,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004C6DB6	0x004C6E64	174	FUN_004c6db6		Unverified	2.2.10.10: added (new-body)	d8158b45034e5074b3653abf42bf73a56d090191ed1e81e37e45eb5f11cd7958
 0x004C6E64	0x004C6EF6	146	appSlaveProcConnClose	cordio/ble-profiles/sources/af/app_slave.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004C4D72	e84da5cd44d88488e5fb7807901a7726988cfd438c82860735244503e02f3c1d
 0x004C6F00	0x004C6FA8	168	FUN_004b5828		Unverified	2.2.10.10: changed-const from 2.2.9.22 0x004C4E04 sim 0.959	3dbc81f51df52979e7339e8433cedcfd128af33d343c5a4c514c16728ccd750d
-0x004C6FA8	0x004C726C	708	appSlaveResolvedAddrInd	first-party (log tag app_slave)	Inferred	2.2.10.10: changed-const from 2.2.9.22 0x004C4EA6 sim 0.723	690ad579a31a0e97717f9086ed1b50c47fbea0f94d4ebd4004343209028308f0
+0x004C6FA8	0x004C726C	708	appSlaveResolvedAddrInd	first-party (log tag app_slave)	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004C4EA6	690ad579a31a0e97717f9086ed1b50c47fbea0f94d4ebd4004343209028308f0
 0x004C726C	0x004C72BE	82	appSlaveRemoteConnParamReq	cordio/ble-profiles/sources/af/app_slave.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004C516A	d15c2deeda94d64d43287b8229bbd9cb9bf2c63c0c047bdc26540e6c9169cfa0
 0x004C72BE	0x004C7358	154	appSlaveSecConnOpen	cordio/ble-profiles/sources/af/app_slave.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004C51BC	5c82d2eeb46024676b9de621336af2f890c7c199ab7b311fe59cd950db072e6f
 0x004C7358	0x004C7370	24	appSecConnClose	cordio/ble-profiles/sources/af/app_slave.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004C5256	29b09ba3c36e2fa12e7391955709ac2c5a65b22ffafe9845e1c630e753634451
@@ -3182,11 +3155,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004C9B62	0x004C9BC6	100	bleDmCback	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C7A32	9887fa9219f549652c59e0ab894fe74667b34f43cf7c252f74936c1aae784e64
 0x004C9BC6	0x004C9C08	66	bleAttCback	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C7A96	a8c733a9c7a35b8b9e9728d9cbeb1d08aee15e598e59369579df02c4455b647d
 0x004C9C08	0x004C9C60	88	bleCccCback	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C7AD8	adb0a91c4d2b2a76d6fb08d4e9d64de6ab6d1cfee03b4e9c559e17e92a624cf6
-0x004C9CA4	0x004C9CC4	32	FUN_004c9ca4		Unverified	2.2.10.10: added (new-body)	435eac2fde66b1f63472b40679092a62fc8e71275b44e976727c4cb265d57f36
-0x004C9ECA	0x004CA46E	1444	FUN_004c7b30		Unverified	2.2.10.10: changed from 2.2.9.22 0x004C7B30 sim 0.750	d111ab7570293fa39dd550d7a53d7e52cc10aca35985499200b0a6461492aff7
-0x004CA5BE	0x004CA688	202	FUN_004ca5be		Unverified	2.2.10.10: added (new-body)	ff13e86ff48822b764088e977d891d971f7756cd390daa04a08c40b8da62379a
-0x004CA688	0x004CB2D8	3152	FUN_004c8482		Unverified	2.2.10.10: changed from 2.2.9.22 0x004C8482 sim 0.737	fd03915947ec00741ad2e99383ce8a93eb2afe959eea8d5d7469509a4710826e
-0x004CB2D8	0x004CBB14	2108	FUN_004cb2d8		Unverified	2.2.10.10: added (new-body)	0c876008ce45f6ce18725479d016b5020819695064636f5f66921719bd9f1d00
+0x004C9C60	0x004CA5BE	2398	FUN_004c7b30		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004C7B30	3d28773ab97569842a5c53f29cf46b3417c5d141b9d5a02ce9b641a5a45ec2dc
+0x004CA5D0	0x004CBB14	5444	FUN_004c8482		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004C8482	6810ceeabf461067d0ed300621b2b702beb6bdb5cef962ecb1574e146fdf4f8c
 0x004CBB14	0x004CBBBA	166	ble_smp_pair_fail_reason_str	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C97B4	b3a5e8f723b5d74c4b4c940739d1aed12c71af1a55941bf7190c35b41ca1a81f
 0x004CBC48	0x004CBEDA	658	ble_hci_status_str	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C98A4	554a4ea5f1b13f01508950d0d0053ea5d146061c949070c82c42c44a70c2de61
 0x004CC0B4	0x004CC112	94	GattDiscover	packetcraft-cordio-gatt-profile	Strong	2.2.10.10: moved from 2.2.9.22 0x004C9D50	3a9e30a23d41bf4177164128408505b6adfd99ebeb115fd3a2433c6f58ebe5dd
@@ -3263,7 +3233,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CE3BC	0x004CE452	150	_rxSyncEventCallback	g2-transport-protocol	Strong	2.2.10.10: moved from 2.2.9.22 0x004CF258	25f73cbac47b9a0b73ce7b76ff21ea87392580949d150c99115bd099e2924d76
 0x004CE452	0x004CE526	212	_tplReponse	g2-transport-protocol	Strong	2.2.10.10: moved from 2.2.9.22 0x004CF2EE	c876fa0c8d46db7b6f7d1a78a6fa6fbf55d7d00e1bf9cd68ebd0f7d5615a099a
 0x004CE54C	0x004CEA46	1274	TPL_ReceivePacket	g2-transport-protocol	Strong	2.2.10.10: moved from 2.2.9.22 0x004CF3E8	488f958821316abc8042008105280a28974ab7105bb7297d508a6d0b37c309c4
-0x004CEA80	0x004CEDE4	868	FUN_004cea80		Unverified	2.2.10.10: added (new-body)	36aeff03d2b4ab48ded5bf19e2feffa47de1f68ffadf7b8197894ee3b098da22
+0x004CEA80	0x004CEDE4	868	TPL_SendPacket	g2-transport-protocol	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004CF91C	36aeff03d2b4ab48ded5bf19e2feffa47de1f68ffadf7b8197894ee3b098da22
 0x004CEDE4	0x004CEE16	50	tpl_reset_receive_contexts_004b9984	g2-transport-protocol	Strong	2.2.10.10: moved from 2.2.9.22 0x004CFC60	c5958ba47815e65b432d6d0462e5eda55391fc7fa1ee5ec9a2d30caffd88cac3
 0x004CEEE0	0x004CEEE8	8	FUN_004cba08		Unverified	2.2.10.10: moved from 2.2.9.22 0x004CBA08	a89f4c5adb34175957768da48839765ebe9e279b2575e4a78879bdf49d335d73
 0x004CEF2E	0x004CEFC4	150	FUN_004cef2e		Unverified	2.2.10.10: added (new-body)	be502599f815374ee89da148550954133ef4e87d1e6123b91b825359592ad6ed
@@ -3291,14 +3261,14 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004D0954	0x004D0E78	1316	FUN_004cd154		Unverified	2.2.10.10: changed from 2.2.9.22 0x004CD154 sim 0.888	67e46eff980c807dac14d2739779209a225c3ffc2306e1d047e10f8a2236bcac
 0x004D0E78	0x004D0F1C	164	FUN_004d0e78		Unverified	2.2.10.10: added (new-body)	f0e2c1f9348fef06eb99228084f28e65a95319dd9e2473b0cdac26b94744bfa4
 0x004D0F1C	0x004D0F5C	64	dmAdvConfig	packetcraft-cordio-dm-adv-leg	Strong	2.2.10.10: moved from 2.2.9.22 0x004CD784	3d12d5419bfb261b4d8b2ba416bcee6610f9423ccb9d24328c483590e76fffa0
-0x004D1660	0x004D1904	676	FUN_004d1660		Unverified	2.2.10.10: added (new-body)	a5fffbae44995bf9e86d7613669844951a1c5a5d463e837007df3ffd5205b1a9
+0x004D0F5C	0x004D1904	2472	FUN_004cd7c4		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x004CD7C4	595a5875ef422f4e55bfa3800dda4d70803bbd5cb6506efbf6946d76e03ebede
 0x004D1906	0x004D1908	2	FUN_004bc314		Unverified	2.2.10.10: moved from 2.2.9.22 0x004CE16E	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x004D1908	0x004D190A	2	app_ble_phone_type_get	g2/src/apollo-main/ble/a-19-app-ble/app_ble_accessors.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004CE170	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x004D190A	0x004D1A48	318	APP_BleHwErrorReset	app_ble.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004CE172	93b25e4ac109182948868a84eaa18c3178b28feabe95998416ef3539bade5d31
 0x004D1A48	0x004D1AA4	92	FUN_004d1a48		Unverified	2.2.10.10: added (new-body)	caf0bf613d85c09cf2ef5661e238ef3ab74720608d9f3ad3fcf7ae979378e3c2
 0x004D1AA4	0x004D1CD2	558	FUN_004ce2b0		Unverified	2.2.10.10: changed from 2.2.9.22 0x004CE2B0 sim 0.918	1cd26507d3790030da7516e21d348f334bab373fea0b28e32c5b268de910a605
 0x004D1CD2	0x004D1CE6	20	dmAdvMsgHandler	packetcraft-cordio-dm-adv-leg	Strong	2.2.10.10: moved from 2.2.9.22 0x004CE53A	7da44b81b540def661789d31a850c988087d2d7528f65b9e67aa4f526098f595
-0x004D1D00	0x004D1EB8	440	FUN_004d1d00		Unverified	2.2.10.10: added (new-body)	0d9e7df2e0121ea7f44cdb924bf82445b9d730bf7d298385e86cc3f8314b6635
+0x004D1D00	0x004D2308	1544	FUN_004ce568		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x004CE568	a0c757cf97883a271979e83332754cde16a29503586c9420a96589d284a9074c
 0x004D2308	0x004D232A	34	DmAdvInit	packetcraft-cordio-dm-adv-leg	Strong	2.2.10.10: moved from 2.2.9.22 0x004CEB70	4089026efdbd9320e3d3125a860e42bc8da1b30a3fb46f4a716508066a1f667c
 0x004D232A	0x004D2340	22		cordio	Unverified	2.2.10.10: moved from 2.2.9.22 0x004CEB92	939d91236540477fb9c89c5e3da073254115829762deb682ec24bceabfd8fc45
 0x004D23A0	0x004D23C8	40	appProcMsg	cordio/ble-profiles/sources/af/app_main.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004CFD5C	210641a33e3381a7c7ab181c9608b12f92e1a349ce7320f9355c1d0a0f4d2592
@@ -3617,7 +3587,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004E1EC4	0x004E2080	444	_thread_notify_event_handler	g2-thread-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x004DF638	bf33dc430b9857a32c6265c0c28d1dacf1474d35714543e05803e0708bac4f2c
 0x004E2080	0x004E20AE	46	thread_manager_thread_init	g2/src/apollo-main/system/a-22-thread-manager/thread_manager.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004DF7F4	6e13f97f881c12302fb496fc2f13ba78f810caba960c13de4ff7751178da04e5
 0x004E20EC	0x004E2118	44	FUN_004df860		Unverified	2.2.10.10: moved from 2.2.9.22 0x004DF860	2ef7707513d3f0036528eb214d03a3f8b0ac80208bbee0622b634109a373c4fb
-0x004E2118	0x004E2148	48	thread_manager_sysstart_sync	g2-thread-manager	Inferred	2.2.10.10: changed from 2.2.9.22 0x004DF89C sim 0.774	abe83d8fb91e500c0e059d5e7502190ac93e592a7dcdc82534878ce8ade63dcc
+0x004E2118	0x004E2128	16	thread_manager_deinit	g2/src/apollo-main/system/a-22-thread-manager/thread_manager.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x004DF88C	bb01eae89dae668b8cf8c28cf33797887eb19f4489c14af988a051a1bdb59aac
 0x004E2148	0x004E21A2	90	thread_manager_sysstart_sync_end	g2-thread-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x004DF8BC	badbfd6b41dc6c9fa41d6d1e37fff0149d0740c8796aa04b47e349947f171755
 0x004E21A2	0x004E21B6	20	ring_sync_exit	g2/src/apollo-main/drivers/peripherals/ring-task/display_ring_task_sync.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004DF916	b11b16774c88e45e38e8bfce4842323ed2bf3680881ed6e2e7f86361317849b6
 0x004E21B6	0x004E21BC	6	ble_hci_vendor_log_enabled	g2/src/apollo-main/ble/l2c-log/l2c_log_helpers.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004DF92A	ef5da08dc20aa6715047232e8b3ef13a3b0df0b5cdb3a18881f13ff05537803b
@@ -3665,7 +3635,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004E41F4	0x004E420E	26	scan_unget_char	g2/src/apollo-main/runtime/a-24-iar-dlib/iar_dlib_a24.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004E1960	01c31a0debb5238adc3228cb46179632b653a25087127624b3d7d61a94448818
 0x004E494C	0x004E4CEA	926	_Scanf	iar-dlib	Inferred	2.2.10.10: changed from 2.2.9.22 0x004E1F88 sim 0.857	2d4b9e4071b83962888955fd2dc4229b9b1f9f784bdb93bf5c9ec382b3bf4d5a
 0x004E4CEA	0x004E4D30	70	scan_set_contains	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004E2456	154d24d2cf8f15fed12b16d091a734a70d216ceda6fabb0978cadb522139a2c2
-0x004E4D30	0x004E4E4E	286	getstr	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	2.2.10.10: changed from 2.2.9.22 0x004E249C sim 0.686	6ec46b432b2c99fae55740e4e4f2e45df86cc28609f36d3a4a1cc60a49c0f8f5
+0x004E4D30	0x004E4F3C	524	getstr	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004E249C	ff7f091a4bcc02e8c8e5c1d90145949f9c30a4da75f2ba5cc004fc7cea551db7
 0x004E4F3C	0x004E5018	220	dmSecHciHandler	packetcraft-cordio-dm-sec	Strong	2.2.10.10: moved from 2.2.9.22 0x004E26A8	f4ce1e05fdbcc767cbf807d437557971545219e86323d2cad1c8e43155746c3d
 0x004E5018	0x004E5080	104	dmSecMsgHandler	packetcraft-cordio-dm-sec	Strong	2.2.10.10: moved from 2.2.9.22 0x004E2784	dcd61f1cea83f33b05ca3341d4c94920c4e926a06eb997449aa8351f990f8a55
 0x004E5080	0x004E50AC	44	DmSmpCbackExec	packetcraft-cordio-dm-sec	Strong	2.2.10.10: moved from 2.2.9.22 0x004E27EC	744f27bf06671b3daa10125b6ca65a9fbc9333f6754ee728f79a014c91567e41
@@ -4002,10 +3972,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004EE91C	0x004EEA18	252	FUN_004ec088		Unverified	2.2.10.10: moved from 2.2.9.22 0x004EC088	d910d4d55883bb64c0f07069a07fd3ce6e750c886066ccb85121362b9eb208d6
 0x004EEA18	0x004EEA64	76	imu_accel_report_send	g2/src/apollo-main/ui/a-25-evenhub-data-parser/evenhub_data_parser_fp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004EC184	be505c4e0bde0fa2817717bb7af79ae6fa1b031e83273dbc92db7b6fcc6033e8
 0x004EEA64	0x004EEB74	272	common_imu_setting_cmd	g2-evenhub-data-parser	Strong	2.2.10.10: moved from 2.2.9.22 0x004EC1D0	636dc8545df4dd91b7a64378fd5f82cb2e2d9d85c3313fb85b4075389b5ec5ba
-0x004EF10C	0x004EF8A0	1940	FUN_004ec2e0		Unverified	2.2.10.10: changed from 2.2.9.22 0x004EC2E0 sim 0.610	6e79611e06560aa060a5cf2a648d4a890349e5293ce347d4737862c23c0edf49
-0x004EF8A0	0x004EF9BC	284	FUN_004ef8a0		Unverified	2.2.10.10: added (new-body)	faec60562811ede92c1c8024d7cba4629be268f6a67f390b7f97281f2c98fc8b
-0x004EFDDE	0x004EFDFC	30	FUN_004efdde		Unverified	2.2.10.10: added (new-body)	410d938ac9635492692dc9971e9802566e06de58060e801fa656114f0c19d10a
-0x004F0048	0x004F054C	1284	FUN_004f0048		Unverified	2.2.10.10: added (new-body)	0e00b36956378287ca0059ef3a3cade45d6aea1bb94a36f8d73cf536275f0318
+0x004EEB74	0x004F054C	6616	evenhub_data_parser		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004EC2E0	6613ecc5f83a888ac2498b7471a453c007088dd26126ced3d8840fc255b63dc3
 0x004F054C	0x004F057E	50	image_obj_set_style_pad_all	g2/src/apollo-main/ui/a-26-common-image-container/common_image_container.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004EDCB8	494ac7bb804b8d4d99a9bb8d6d1bed45b658ca83d8bee8c9d995c665810323ea
 0x004F0790	0x004F0C4E	1214	common_image_create	g2-evenhub-data-parser	Inferred	2.2.10.10: moved from 2.2.9.22 0x004EDEFC	8f51241635deb010ea9478a03ba899c63263a04c2e1f84ade7a2b5c5820f3bd0
 0x004F0C4E	0x004F10B6	1128	common_image_set_data	g2-common-image-container	Strong	2.2.10.10: moved from 2.2.9.22 0x004EE3BA	5b112c25fe81df7033ff66275d43806ea02a7cfbb2fd251062f6f52125d7e932
@@ -4448,7 +4415,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0051618C	0x005161D2	70	health_data_type_to_index	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	2.2.10.10: moved from 2.2.9.22 0x005138DC	e61e24c0d6faf9ff4fb93f4168399305ac7179e354f1b4762b46d7e95e162241
 0x005161D2	0x005161F0	30	health_data_slot_get	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00513922	358596971b1d2e4bf36020c9f25ee08ba70a02083ee114942e80c645512478da
 0x0051624A	0x00516260	22	health_data_reset	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0051399A	b197cc9555fe13d508c151a7a4bdfacc4080d165c9c0224853293a559e6261ee
-0x005167BE	0x00516F68	1962	FUN_005167be		Unverified	2.2.10.10: added (new-body)	47eb921de3da02717f0e41c5fdcadc5f35c7506b35dc3fbf1f29de6555301546
+0x00516260	0x00516F68	3336	FUN_005139b0		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x005139B0	119cef1fcc6bcb8175bc3ee041a62cdb8b0e8da118539876a26543152fdc89b5
 0x00516F68	0x00516F98	48	watchface_ops_for_kind	g2-dashboard-watchface-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x005146B8	06d68b80c7015444ecb78027650b143dc3c4555078b843fb90872557e438fd67
 0x00516F98	0x0051700A	114	try_create	g2-dashboard-watchface-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x005146E8	19f17f5d9036cc6f1613bbf3909189abef977c24e41891529b10d6a7fda2853b
 0x0051700A	0x00517166	348	dashboard_watchface_manager_init	g2-dashboard-watchface-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x0051475A	612795b3bb98d0b25ebdd536ac917922c98c6068f38a046e73d4f4acf66471b0
@@ -5870,7 +5837,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0055DC34	0x0055DCD6	162	PB_RxAudControl	g2-pb-service-dev-setting	Strong	2.2.10.10: moved from 2.2.9.22 0x0055B38C	0d1a6748eddfec98b26190d085a2acd679872da2bde0b39088176c9bbe43109c
 0x0055DD00	0x0055DEA4	420	PB_TxEncodeAudControl	g2-pb-service-dev-setting	Strong	2.2.10.10: moved from 2.2.9.22 0x0055B458	b9540ab938b36f89a1115de3869014d29fd63c28c364c1e45134c66b3cfcd239
 0x0055DF64	0x0055DF78	20	semihost_exit	iar-dlib	Inferred	2.2.10.10: moved from 2.2.9.22 0x0055B6BC	cbd99fee9d2065db78e73644aad3acb3abe404a7a90562a2e88bb41193bf88ab
-0x0055DF78	0x0055E118	416	FUN_0055b6d0		Unverified	2.2.10.10: changed from 2.2.9.22 0x0055B6D0 sim 0.739	8007105bf661555d59a68ddc5074d1d9e57e3a850063e6c29ec41ba5153b8987
+0x0055DF78	0x0055E244	716	FUN_0055b6d0		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0055B6D0	d23f0ab8da44352bb15d696657784df26e572d519e755f7d8bd9ea8aae74c283
 0x0055E244	0x0055E2BC	120	update_sector_cache	flashdb-2.0.0/src/fdb_kvdb.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0055B99C	f0edee5f198c027ab4340663871fef3d9121cf8480c4ddfb3af2df2c777c3417
 0x0055E2BC	0x0055E2E8	44	get_sector_from_cache	flashdb/src/fdb_kvdb.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0055BA14	0d15a85efe5382c95472f445049055bc2bc4c863c55684c37857445b04581bcc
 0x0055E2E8	0x0055E308	32	update_sector_empty_addr_cache	flashdb/src/fdb_kvdb.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0055BA40	cb5b4dfacfb7f0fce45de38769c7334656c8892377ee30e2eeaf1efc09339168
@@ -5918,8 +5885,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0055FB84	0x0055FB90	12	lv_obj_get_style_opa	LVGL/src/core/lv_obj_style_gen.h	Strong	2.2.10.10: moved from 2.2.9.22 0x0055D2DC	2fed0b086a7f765babcb0e66c2400e815ec8ee17e3bad00cb7df4d74136a74da
 0x0055FB90	0x0055FBC2	50	lv_obj_set_style_pad_all	LVGL/src/core/lv_obj_style.h	Strong	2.2.10.10: moved from 2.2.9.22 0x0055D2E8	22c143c9e301509d0c7e8b21f775c8204f3095bf074afdb0b70cb5e6c2f72a65
 0x0055FBC2	0x0055FBE0	30	lv_obj_set_style_transform_scale	g2/src/apollo-main/ui/a-47-navigation-lv-inlines/navigation_lv_inlines.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0055D31A	157a4f5e48b482c88d8359dafe384b4ba5d47e135f5291d020f380f4a94fabf2
-0x0055FBF2	0x0055FC56	100	FUN_0055fbf2		Unverified	2.2.10.10: added (new-body)	756cbbbd88e65f032bdec448e0baa4d813d10a05d8299375c4f03761595bcba9
-0x0055FC56	0x0055FD7E	296	FUN_0055d338		Unverified	2.2.10.10: changed from 2.2.9.22 0x0055D338 sim 0.829	865e388615b6e2c47f73bcce03c57966841c17507e398414658f1679697e8588
+0x0055FBE0	0x0055FD7E	414	FUN_0055d338		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0055D338	3e92bb692f24caaf7e37ddf2276faf8c8382fdd6de0d1efb95a2f06680520a71
 0x0055FD7E	0x0055FE06	136	StartIMUCompassFunc	g2-navigation-ui	Strong	2.2.10.10: changed-const from 2.2.9.22 0x0055D4D6 sim 0.980	81325070393d8c7e1d78da451da63e5d8d8d2ef656799d5c62dea1566fd5a8b4
 0x0055FE06	0x0055FE70	106	StopIMUCompassFunc	g2-navigation-ui	Strong	2.2.10.10: changed-const from 2.2.9.22 0x0055D55E sim 0.973	b38eaf5ba4ac35aa326f61df38fd83bd589c6a5ba6700132253ce70416caaa15
 0x0055FE70	0x0055FE90	32	color_to_gray	g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_max_map.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0055D5C8	83fb93a3523d3bb00c78aab03e65dbc244702892241b394e8d67bdcc8bac45b2
@@ -5932,7 +5898,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00560CB0	0x00560E40	400	navigation_ui_update_map_texts	g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_pages.c	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055E3E8 sim 0.900	36fa01eaa4429436e0435951b83d30bcedf572263baeec4f0e95fc566e55388c
 0x00560E40	0x00560FB8	376	navigation_ui_create_calibrate_compass_page	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055E54C sim 0.907	a6074a06488560202e3a85319b720f194e2cf44ee1f41150ade7ddda5ac40508
 0x00560FB8	0x00561164	428	FUN_0055e710		Unverified	2.2.10.10: changed from 2.2.9.22 0x0055E710 sim 0.778	af793c166c442ea84ffa684dc2f4ef15d1593c4edd99f7d5b144658ae9c8c9fb
-0x00561164	0x00561F48	3556	navigation_ui_create_map_page	g2-navigation-ui	Inferred	2.2.10.10: changed-const from 2.2.9.22 0x0055E85C sim 0.822	8f8b0021d95615892a6ea243a7e9d17de7b212d7ce19ea694079b2943e589124
+0x00561164	0x00561B16	2482	navigation_ui_create_map_page	g2-navigation-ui	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0055E85C	fc9f6f43020ea40820195a891efe29ce37562a30d487ab196424b86fb3cde923
 0x00561F48	0x0056200C	196	FUN_00561f48		Unverified	2.2.10.10: added (new-body)	d5a37b67e1f102de3e87ac7ba903f007719fc714ddf5a24fbccfffd41fb9ee8d
 0x0056200C	0x005620C4	184	navigation_ui_create_break_exit_page	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055F704 sim 1.000	580464b4a98e3e2c3fe5edfc74216b07b955d38f93d2efb5fe3f72a9ae81dfa6
 0x005620C4	0x005621A0	220	navigation_ui_create_none_location_list_page	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055F7BC sim 0.907	58c2cc16209b55f7bc1442c756d3d15834eb1a64f44d4678d7d1bc027f570b69
@@ -5942,7 +5908,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0056240E	0x00562704	758	navigation_show_container_B_with_animation	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055FB06 sim 0.993	1dbc2ecfe357d42d343e84f9f7515461a58ba8f7b9d91811631860464a7d8231
 0x00562704	0x00562804	256	navigation_hide_container_B_with_animation	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055FDFC sim 0.980	7cbbe20975c3f33699250da6996f0fc05cfa62d961a30e91c9caf47709719633
 0x00562804	0x00562958	340	navigation_container_A_fade_out_complete_cb	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055FEFC sim 0.870	dda8fa5f81bad317f2a35fd18a5b8d560ad6f82bc0fae53c3a814fccfded0d20
-0x00562958	0x00562C04	684	navigation_container_B_fade_in_complete_cb	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x005600FA sim 0.811	4e044cb4463fe088e9a22dc5f5d1d8f5ec1453ef080a290ec0f973b9601dd655
+0x00562A02	0x00562C04	514	navigation_container_B_fade_in_complete_cb	g2-navigation-ui	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x005600FA	852a4fd8e6e4d5fe681ef2878e15c1b271282f5b16cd76262f8e6013959f328c
 0x00562C04	0x00562DC8	452	navigation_container_A_fade_in_complete_cb	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x005602FC sim 0.965	7b11d9d91c5bfc14619c812df6bf96571ef6a6ac57852df751bb5ad4e439b6d2
 0x00562DC8	0x00562E7E	182	navigation_container_B_fade_out_complete_cb	g2-navigation-ui	Strong	2.2.10.10: changed-const from 2.2.9.22 0x005604C0 sim 0.986	b8e2c7ce6782836f8d9ada7138f190183f30dd1b4fbae259a0f7e6f11030fddf
 0x00562E7E	0x00562E86	8	navigation_hide_container_B_thunk	g2/src/apollo-main/ui/a-49-navigation-ui/navigation_ui_pages.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00560576	568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648
@@ -5953,11 +5919,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00563F10	0x0056408C	380	navigation_ui_sync_navigation_info	g2/src/apollo-main/ui/a-49-navigation-ui/navigation_ui_pages.c	Inferred	2.2.10.10: changed from 2.2.9.22 0x00561604 sim 0.842	de861da000e95069a16f0ae00ba52560fa73036f67201d79fa641bb232aaaa45
 0x0056408C	0x00564318	652	store_mini_map_data	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x00561764 sim 0.964	f9305ccf25528d7ef2a2b07dc9b1c2af5cc94df47f8977b24988a66df21ff7ea
 0x00564318	0x0056452C	532	store_max_map_data	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x005619F8 sim 0.952	3387d3038ff48c4e7cea0847202f729bb05b412b2c06f5ae56e7c4f7bc771e2d
-0x0056452C	0x00565342	3606	FUN_0056452c		Unverified	2.2.10.10: added (new-body)	0659f7490949a650e2f1ab952f47aa21e320021276647bd27d24e3d20f7dd66e
-0x00565342	0x00567AF4	10162	navigation_ui_reflash_page_handler	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x005623A0 sim 0.852	7b50d6e7d922820788fb3a712d1ab2ddb9497d230265ba4fbc1bebad3e2ac726
+0x00564CCC	0x00567AF4	11816	navigation_ui_reflash_page_handler	g2-navigation-ui	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x005623A0	26c4acb794a55fe576aa73b49ec2432e5566217083c1242dd36c9259324d8248
 0x00567AF4	0x00567C8C	408	navigation_ui_exit_page_handler	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x00565054 sim 0.904	f7ea7347ce3cb41b95d6d06d6e5aef5d4ea44fcd0c60446a8def9bb7747a6787
 0x00567C8C	0x00567C92	6	navigation_location_item_y	g2/src/apollo-main/ui/a-51-navigation-ui/navigation_ui_select.c	Strong	2.2.10.10: moved from 2.2.9.22 0x005651E4	6b600134ef2dae6d4cf249dce890d454ffb43155cd454c5fdcba78369fd49181
-0x00567C92	0x00567E5C	458	navigation_location_list_select_page_motion_fifo_handler	g2-navigation-ui	Inferred	2.2.10.10: changed-const from 2.2.9.22 0x005651EA sim 0.829	6e0e7ed305028cd175c4fe260a04f88e2d2e43b7e4794a441366593ea7776035
+0x00567C92	0x00567DEA	344	navigation_location_list_select_page_motion_fifo_handler	g2-navigation-ui	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x005651EA	7e371e2e00db147ead53de2175f8277d2e2710596d83296d69410d55d054fc65
 0x00567E5C	0x00568100	676	navigation_rubber_band_anim_complete_cb	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x005653AC sim 0.933	e1bcad95a0e8c3266a3d2cbed72feae6ee34684af3f66550c59616c15e638b44
 0x00568100	0x00568108	8	navigation_anim_set_y_exec_cb	g2/src/apollo-main/ui/a-51-navigation-ui/navigation_ui_select.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00565650	007ce4b5188f5973d9ebecd1c588bda167e7e27b70ec97289a3318928161b450
 0x00568108	0x0056841A	786	trigger_navigation_rubber_band_effect	g2-navigation-ui	Strong	2.2.10.10: changed-const from 2.2.9.22 0x00565658 sim 0.997	811af5af38dea8abcd2ae4bf6bd1cac2ac765874c82b42d554f1dd5770ec64a1
@@ -6434,8 +6399,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0057BE6C	0x0057BE98	44	semantic_TouchFormatVersion	g2-service-touch-dfu	Strong	2.2.10.10: moved from 2.2.9.22 0x00579268	a123439126c83d6b182132a2f9fa4c1d220f706b2271d9d6bfcd3008246421dd
 0x0057BEC0	0x0057BFFA	314	isTouchNeedUpgrade	g2-service-touch-dfu	Strong	2.2.10.10: moved from 2.2.9.22 0x005792BC	60dc9d40e6a30e88ca3396c980e3f51a0b4e46b38f4054d10feed73534d3734d
 0x0057BFFA	0x0057C03C	66	semantic_TouchLogCurrentVersion	g2-service-touch-dfu	Strong	2.2.10.10: moved from 2.2.9.22 0x005793F6	aead8d5ab51627b2a2f278c28a68e78f446d0797b13e3874a597929007bef920
-0x0057C0E0	0x0057C410	816	FUN_0057c0e0		Unverified	2.2.10.10: added (new-body)	22631b4c307b10cbfb4c9e8daea2454b214274adf4ae8cd1173e02956a7f2bce
-0x0057C410	0x0057C8A4	1172	TouchUpdateFirmwareCheck	g2-service-touch-dfu	Inferred	2.2.10.10: changed from 2.2.9.22 0x005794DC sim 0.628	4940eb9548bb908c8b9243729a8aef6be0e4c79c0706b23ebf1e08b945e24db4
+0x0057C0E0	0x0057C8A4	1988	TouchUpdateFirmwareCheck	g2-service-touch-dfu	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x005794DC	5601b8a29e435f94ed5887c5a141f5e54134f32adf75d4747d2ce8d95a0bbd59
 0x0057C8A4	0x0057C8C4	32	nema_matrix_identity	g2/src/apollo-main/ui/lvgl/display-lv/display_lv_init_children.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00579CA0	4424b600f36a2a4ebcbf0e21cf794a7b709f70ccd2eef500a5711bed0117ff24
 0x0057C8C4	0x0057C8EA	38	nema_mat3x3_copy	NemaGFX (lib_nema_apollo5x_nemagfx.a)	Strong	2.2.10.10: moved from 2.2.9.22 0x00579CC0	a80e3f3638e0465e6f83de23d34b6535b1a4ae64fb4a82f9d8b09eb77d0fa19b
 0x0057C8EA	0x0057C94C	98	nema_matrix_translate	g2/src/apollo-main/graphics/ambiq-buffer-handlers/matrix_translate.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00579CE6	24f5dabdf0c1a9a34740f1da8f9cc201571e0e965d06c1949fde6820335eacab
@@ -7065,8 +7029,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005A2080	0x005A21B4	308	navigation_notify_compass_changed_cmd	g2-navigation-data-handler	Strong	2.2.10.10: moved from 2.2.9.22 0x0059F47C	46923f163b481aef059979b222d34df104b01aad74f69680852058b3a69f2a87
 0x005A21B4	0x005A2266	178	navigation_send_type_9_shared	g2-navigation-data-handler	Strong	2.2.10.10: moved from 2.2.9.22 0x0059F5B0	eb4ed48ef6d192eed6ee24bed23416d432e7ced3df7f7a4a6e2e0cf8a0d9fc38
 0x005A2278	0x005A22F0	120	navigation_send_type_1_shared	g2-navigation-data-handler	Strong	2.2.10.10: moved from 2.2.9.22 0x0059F674	da771c258934928f8a82f55b8c1553d363c9f99550ffa8813669043ee2ac0898
-0x005A2348	0x005A27A4	1116	FUN_0059f744		Unverified	2.2.10.10: changed from 2.2.9.22 0x0059F744 sim 0.665	a7960cc0ad99afe0f9ecaa4dec809afbcb43dd30ff40eb84130abfd394c8829b
-0x005A27A4	0x005A3580	3548	navigation_data_handler	g2-navigation-data-handler	Inferred	2.2.10.10: changed from 2.2.9.22 0x005A020C sim 0.632	da29719d9440f0c546970076fe0564c0a3c2f4d72f269c9d8db6222f2d82ed03
+0x005A2348	0x005A3580	4664	navigation_data_handler		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0059F744	390f92e0356bd446a1e26d0f5697e374a31a31e3be0bea66dbce45d8cead642d
 0x005A3580	0x005A367E	254	navigation_icon_name_for_code	g2-navigation-data-handler	Strong	2.2.10.10: moved from 2.2.9.22 0x005A0958	5d7f69d0d0aa28ecb7b6a33a5461d8f674403c92cecd5e6340194a32aa78728e
 0x005A370C	0x005A3748	60	navigation_record_second_field_lookup	g2-navigation-data-handler	Strong	2.2.10.10: moved from 2.2.9.22 0x005A0AE4	c4225e9f2aa6572908f6b84fc47509c0fbad19be44040cc3f263f6d730a7695d
 0x005A3748	0x005A3784	60	navigation_record_third_field_lookup	g2-navigation-data-handler	Strong	2.2.10.10: moved from 2.2.9.22 0x005A0B20	6548d8e3e84e46d98e091aec2e6fde38f731d4cf56df402d82b437e0d6e2619e
@@ -7806,7 +7769,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005C9B50	0x005C9C0C	188	conversate_ui_exit_prompt_show	g2-conversate-ui	Inferred	2.2.10.10: moved from 2.2.9.22 0x005C6F14	7ec3b3d270bf556d44ae1d9f13fc810cb3db3aa7d5092c049df29bc7e0fe4c41
 0x005C9C0C	0x005C9D64	344	FUN_005c6fd0		Unverified	2.2.10.10: moved from 2.2.9.22 0x005C6FD0	69f7245e4e3ab0458a998d9164eeb215646c20a8144cafc4383e718d634816d0
 0x005C9D64	0x005C9DEC	136	conversate_ui_network_error_prompt_show	g2-conversate-ui	Inferred	2.2.10.10: moved from 2.2.9.22 0x005C7128	a6404f22aa2f8ed999b1404c40c381580efa6834889476371ccaf99adacc0efe
-0x005CA670	0x005CAB28	1208	FUN_005c71b0		Unverified	2.2.10.10: changed from 2.2.9.22 0x005C71B0 sim 0.481	7b5986867471ecdfe2622056043121b7393bfa2a33456aca3b954fedc53c0e1a
+0x005C9DEC	0x005CAB28	3388	FUN_005c71b0		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x005C71B0	ca3de8ba74311e538c878feb9be20946adad975be4f5235c6811919e87a85ce9
 0x005CAB28	0x005CAD06	478	APP_PbConversateRxFrameDataProcess	g2-pb-service-conversate	Strong	2.2.10.10: moved from 2.2.9.22 0x005C7EEC	65327a6a1c8f94451101344da70ed457dcfd15423e2753cb21371ccf2d84b1fb
 0x005CAD06	0x005CAE2E	296	APP_PbConversateTxEncodeNotify	g2-pb-service-conversate	Strong	2.2.10.10: moved from 2.2.9.22 0x005C80CA	be1399ab03dca0fac1da9503deb8c7a91c8aa72b51e974bf0277cade1ea03bbb
 0x005CAE2E	0x005CAF0A	220	APP_PbConversateTxEncodePrepNoteListRequest	g2-pb-service-conversate	Strong	2.2.10.10: moved from 2.2.9.22 0x005C81F2	32bc6fc0eee31e19dc23e46ee00e4a2f9fc9a352f5352a43c35afc840e52c928
@@ -7909,8 +7872,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005CFCDC	0x005CFE86	426	conversate_ui_menu_page_create	g2-conversate-ui-menu-page	Inferred	2.2.10.10: moved from 2.2.9.22 0x005CD096 sim 0.981	379de26f81b92f19bf2155e8f7cb4d34226bcf49a59b951c6e907eb8dd142d43
 0x005CFE86	0x005CFEBC	54	FUN_005cfe86		Unverified	2.2.10.10: added (new-body)	91f082ccacb22da7a3dcd2eb08d7191545c881d989783e6c2ebd83b372a8dd24
 0x005CFEBC	0x005CFF2C	112	conversate_ui_menu_focus_callback	g2-conversate-ui-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x005CD23A sim 0.658	08f5d92f9b0b07b99a7b8d58dfa7c583cc843ea26d3b4a1619346a6c9b96934e
-0x005CFF2C	0x005CFFC2	150	conversate_ui_menu_event_callback	g2-conversate-ui-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x005CD294 sim 0.495	1e273d61a8718e2726e5976a21a46b4e3761a8cfb08a3fb842c158d87a20f547
-0x005CFFC2	0x005D00C0	254	FUN_005cffc2		Unverified	2.2.10.10: added (new-body)	394309867fd21ae54ddbab65e273777e32503d555b7f2aa024ad593bb40218e6
+0x005CFF2C	0x005D00C0	404	conversate_ui_menu_event_callback	g2-conversate-ui-menu-page	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x005CD294	c56e9387903a8269e788803434fabaf2057143c73ddf0ed86738ca4e5a984d67
 0x005D00C0	0x005D00F2	50	conversate_ui_menu_apply_base_style	g2-conversate-ui-menu-page	Strong	2.2.10.10: moved from 2.2.9.22 0x005CD3D0	148f20d7225f6e7f05fd4bb2790a1b1674496853e2a945ede99d0f3fd259ba6b
 0x005D00F2	0x005D0178	134	conversate_ui_action_menu_page_scroll_down	g2-conversate-ui-menu-page	Strong	2.2.10.10: moved from 2.2.9.22 0x005CD402	2914626d21d7cbee52e3ef780c094f13defebe719b95228b256da1d61c414aea
 0x005D0178	0x005D0266	238	conversate_tag_extend_page_input_event_handler	g2-conversate-ui-tag-page	Strong	2.2.10.10: moved from 2.2.9.22 0x005CD488	e782664d48503d158afdd3cac886127a0b1cee7f0a1ccc66011247e6354a3b14
@@ -9210,71 +9172,244 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00602AB8	0x00602B8E	214	terminal_request_runtime_event_if_allowed	g2-terminal-pb-msg-handler	Strong	2.2.10.10: moved from 2.2.9.22 0x005FFDC8	5b07ba3aed2ab7a7c2382c67ba4d720c218e004b17c61fd756810d6807f776ab
 0x00602B8E	0x00602BC0	50	semantic_terminal_runtime_event_callback	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: moved from 2.2.9.22 0x005FFE9E	0baab715eb9f453560c24a402440e7294f936a1b4a975b7afe8da5538a50a9d7
 0x00602BC0	0x00602FD0	1040	terminal_action_mode_sync	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: moved from 2.2.9.22 0x005FFED0	4449280894aec045e5bf9d6414d73f379a758f718e9fae2b6c4d0e32348f2804
+0x00602FD0	0x006031F0	544	terminal_action_host_status	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006002E0	beb1a734f7110e1fce54ec181eeaae2656930a83fb05a36db5448f19697e04ba
+0x006031F0	0x006033E8	504	terminal_action_asr_result	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00600500	b899ba6e8216823c11bb113769808595d76e48938072cd8c9108cfe88c1f02ab
+0x006033E8	0x00603714	812	terminal_action_session_status	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006006F8	cb0505528432fd0b40c0c1047c47a24b2ad084515429cdf64ac0259e99ed8af0
+0x00603714	0x00603C90	1404	terminal_action_agent_content	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00600A24	714e6941e3e989ea1ce652cc6873142241ba5f8ab144aa3c05a8186cea0a75f2
+0x00603C90	0x00603E48	440	terminal_action_query	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00600FA0	d93e1bce34d8996a331e65ddf2b237ed251e22f1c93d810b29949d2c1851db80
+0x00603E48	0x00603E98	80	terminal_action_heart_beat	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601158	b79f5d5a9140b6c39fe47481e85030b1a811cffe893ea193815aa1912874c3df
+0x00603E98	0x00603F14	124	terminal_action_error_msg	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006011A8	f93e0a2da6eda089d22a8bad841b5c3b8269c2bd3c369ab2434379c719031ce1
+0x00603F14	0x00604008	244	terminal_log_session_list_items	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601224	32fa46791ca75978b00bf2e0a3a5424faf004e796a81143b12e6c07890eef108
+0x00604008	0x006041F2	490	terminal_action_session_list	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601318	5d25567124dc80ed086da662d38161571bc4b003c5f4580dea2958657dde6300
+0x006041F2	0x00604258	102	terminal_action_session_switch_result	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601502	19bcf66b0d8c377f22b561fd725bb4d8caa4703f67d7747ce6f98e1121105f40
+0x00604258	0x00604308	176	terminal_action_new_session_result	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601568	cf23245d329bc9f0fc1e9e42f6d9df976993bda04c0c1526127b57d0c1a3042f
+0x00604308	0x0060439E	150	terminal_action_session_id_changed	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601618	5177b5465b478fcaeef4a6743e1e15e746c32d13e0c85c25cb70d147187f3157
 0x0060439E	0x006043B4	22	semantic_terminal_event_name	g2-terminal-pb-msg-handler	Strong	2.2.10.10: moved from 2.2.9.22 0x006016AE	a959be87174810f9e7f5c85dd07b73a35c8cf2d121253bdfa1354fc845fbaa77
+0x006043C4	0x006045BC	504	terminal_machine_handler	g2-terminal-pb-msg-handler	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006016D4	7aacc23d5320f74eeee5c84324ddf323a4a028b486e8d4e75de6ce95d49d5893
+0x006045BC	0x006045EE	50	terminal_lv_style_four	g2/src/apollo-main/app/terminal-reset/terminal_reset_subtree_children_20261016.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006018CC	70e712390e69980eacd11049c056ad1342b63931b8ecf0439e3fd236b6e4d5ac
 0x006045EE	0x00604608	26	terminal_output_hash	g2/src/apollo-main/app/terminal-select/terminal_select_output_mode_5ea2a8.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006018FE	03aa71c186466ae9cc71aa7e6101c092da0e1f508c23fb22b9e5689d65c72677
+0x00604608	0x00604640	56	terminal_select_output_mode_core	g2/src/apollo-main/app/terminal-select/terminal_select_output_mode_5ea2a8.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601918	e2aceea77cf8d43cd138d4c72b4332e4870b130384e8dc9938a8aecd70164112
 0x00604640	0x00604648	8	terminal_select_output_mode	g2/src/apollo-main/app/terminal-select/terminal_select_output_mode_5ea2a8.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00601950	dca682dca60b5c83533c4cad3cc2bb0cad5fa7717266e4e13451332f8aa4fd0d
 0x00604648	0x0060465A	18	terminal_image_y	g2/src/apollo-main/app/terminal-row/terminal_row_children_5ea2b0.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00601958	f12234fec645dae4fa57c3b1bd69d11b40de14dd96278b8d5928c333791609b1
 0x0060465A	0x0060466C	18	terminal_item_spacing	g2/src/apollo-main/app/terminal-item/terminal_item_spacing_5ea2c2.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060196A	e1039d9744972a170e8d6014fe77773246e3e8edf659cd23cda71191e832822d
 0x0060466C	0x0060468A	30	terminal_initial_image_y	g2/src/apollo-main/app/terminal-reset/terminal_reset_subtree_children_20261016.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060197C	7c41294c7984271bafdf44a89869901b30f059ba87c3cae245f5d6e4ab802938
 0x0060468A	0x006046A4	26	terminal_row_color	g2/src/apollo-main/app/terminal-row/terminal_row_children_5ea2b0.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060199A	206ea1717b3f1cf5fe936790b23ae34002b626759c6d1da8641c4208916f4a66
+0x006046A4	0x006046DA	54	terminal_processing_prepare	g2/src/apollo-main/app/terminal-processing/terminal_processing_prepare_5ea30c.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006019B4	d7d2e31dea86239c497b7a434ebd7adebef364f17327f3814b92419ef9e9eb02
+0x006046DA	0x00604888	430	terminal_reset_subtree	g2/src/apollo-main/app/terminal-reset/terminal_reset_subtree_5ea342.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006019EA	6465d2428735b1ca70615cd231cf93a3aba1bbb3977c44fb9e79294fd72e6fdd
+0x00604888	0x006048BC	52	terminal_row_image_hint	g2/src/apollo-main/app/terminal-row/terminal_row_image_hint_5ea4f0.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601B98	99a58f4e7ca28641202ec9191ec328aa6e6547d06d51c455511be262df63d682
 0x006048BC	0x006048FC	64	terminal_row_image	g2/src/apollo-main/app/terminal-row/terminal_row_children_5ea2b0.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00601BCC	3f84f2503c4f05a2b8fa767903e625e1110b825cbb012d4e173bfe51265ba951
+0x006048FC	0x00604A12	278	terminal_row_bind	g2/src/apollo-main/app/terminal-row/terminal_row_bind_5ea564.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601C0C	ee06d9044c41a608b088c8317277a4f6859ff7a766156e2785e40226f83fe124
+0x00604A12	0x00604A72	96	terminal_item_height	g2/src/apollo-main/app/terminal-item/terminal_item_height_5ea67a.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601D22	0be37e81e5e9f61a9c20d85729db29e3b009e5e53c1628c28428ff957818c462
+0x00604A72	0x00604B00	142	terminal_recompute_offsets	g2/src/apollo-main/app/terminal-recompute/terminal_recompute_offsets_5ea6da.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601D82	a7c2b2ef4f060ddb45ec1ad16fd0e30ad189db6984fa67ea47adbe2619476315
+0x00604B00	0x00604B74	116	terminal_view_row	g2/src/apollo-main/app/terminal-view/terminal_view_row_5ea768.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601E10	bd5fb53b14a3d651bb644a7263f5e1d5a1cd98a3e0890fb903ccdabf9ecebfa8
+0x00604B74	0x00604BA8	52	terminal_event_reset_list	g2/src/apollo-main/app/terminal-event/terminal_event_reset_list_5ea7dc.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601E84	f109b274fd07935dc078ecd15d7cb0d480bf0e8e6e91b8e0921f035379c0d4cd
+0x00604BA8	0x00604C00	88	terminal_view_select	g2/src/apollo-main/app/terminal-view/terminal_view_select_5ea810.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601EB8	ce9c4f8f49ccb082b003c2575df69ea3748e35b0aab2b5be8c472a5befd6d87c
+0x00604C00	0x00604C66	102	terminal_position_index	g2/src/apollo-main/app/terminal-position/terminal_position_index_5ea868.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601F10	7265acbf8651ee4bc4ac2bfeb5978d5778a47d125574e48a984efaae4cde1593
+0x00604C66	0x00604CBE	88	terminal_view_index	g2/src/apollo-main/app/terminal-view/terminal_view_index_5ea8ce.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601F76	0ad80092904740e76be7f74aaa79cf2d35b4d35f60b3034bea465d8a09cf4fe1
+0x00604CBE	0x00604D06	72	terminal_view_position	g2/src/apollo-main/app/terminal-view/terminal_view_position_5ea926.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00601FCE	4663db6bcf803d93852cfb6c5f00faf4275bc56bf911b12c9b3fb87cad6e6bf4
+0x00604D06	0x00604D2A	36	terminal_scroll_event_cb	g2/src/apollo-main/app/C3-terminal-ui/terminal_fsm_prepare_5eae94.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602016	8319b32dc6abad50c70162b0e0bc6caf4c6bfd9cf46c88264483015f1f0b6aa6
+0x00604D2A	0x00604D8E	100	terminal_event_refresh_view	g2/src/apollo-main/app/terminal-event/terminal_event_refresh_view_5ea992.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060203A	9c30266b71ea030dcb2e02e2f19654605293674f32cb9fe63c5dc3bf8516e93a
+0x00604D8E	0x00604DEC	94	terminal_event_type4	g2/src/apollo-main/app/terminal-event/terminal_event_type4_5ea9f6.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060209E	7e831acf94ac0738e47cf937971c10cc1e306b92b6291cc87928594de9c85890
+0x00604DEC	0x00604E2E	66	terminal_event_select_input	g2/src/apollo-main/app/terminal-event/terminal_event_select_input_5eaa54.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006020FC	dccf32ce1228563bdfdb74745ffc86eee1a590f6c175c2b92e77b8f59cf59ccb
+0x00604E2E	0x00604E6C	62	terminal_event_apply_input	g2/src/apollo-main/app/terminal-event/terminal_event_apply_input_5eaa96.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060213E	6b9c0b098c7290802736b9a13a0d4e7f428473f76879579f5fa752f33aafdf5e
+0x00604E6C	0x00604F26	186	terminal_event_default	g2/src/apollo-main/app/terminal-event/terminal_event_default_5eaad4.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060217C	5edd7493fbdabc7e0654316b5794816436b062ec5107191bc6cbd0b7d355857f
+0x00604F26	0x00604F76	80	terminal_list_rollover	g2/src/apollo-main/app/terminal-type2/terminal_type2_children_20261016.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602236	74af39f3f9382f69845a63aea4c5cfd449166dd4f182fa3ded92541715f609d6
+0x00604F76	0x00605038	194	terminal_event_type2	g2/src/apollo-main/app/terminal-event/terminal_event_type2_5eabde.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602286	ef3f72841ee05c2778946e359f5d4c34b8eaa36cabe15cebb665eff7cac812b6
+0x00605038	0x00605144	268	terminal_event_type3_mask	g2/src/apollo-main/app/terminal-event/terminal_event_type3_mask_5eaca0.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602348	4cd9d921689c03b4ef9538a1efcc2f1fe7db74eb138a0cfc7a2a4f6f65a3b098
 0x0060516C	0x006051B6	74	terminal_event_emit	g2/src/apollo-main/app/terminal-event/terminal_event_emit_5eadd4.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060247C	c839b3c340a64f10956dce06b4ee72a084aed268f05cfab97276343eedce3498
 0x006051B6	0x006051C4	14	terminal_mode_set	g2/src/apollo-main/app/terminal-mode/terminal_mode_set_5eae1e.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006024C6	4e137ca962cb3b229f26d792fa1613130089306c18c98d7efbee59a637aac018
 0x006051C4	0x006051D2	14	terminal_reset_mode	g2/src/apollo-main/drivers/display/terminal-reset/terminal_reset_mode_display_20261016.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006024D4	f878bce56d9daa9cc8b0905d53806d3d263eea3f7a3bd2c418f81d9aa8a98f9b
+0x006051D2	0x0060522C	90	terminal_row_create	g2/src/apollo-main/app/C3-terminal-ui/terminal_fsm_prepare_5eae94.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006024E2	299e43c59fa2f1b3b20f1bb20fd0aa540169e6426707fb99b169a608e254f204
+0x0060522C	0x00605640	1044	terminal_fsm_prepare	g2/src/apollo-main/app/C3-terminal-ui/terminal_fsm_prepare_5eae94.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060253C	af7aac64ad8ca0feccd6dac35341b8702f64aa6b4d1f81747e0ef4d505f67d79
+0x00605640	0x0060564A	10	lv_obj_get_style_pad_top	LVGL/src/core/lv_obj_style_gen.h	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602950	166e69cdcf1f429a401c2ba56c28c7650f10f92d12240773ee4ca4f880a18c72
+0x0060564A	0x00605654	10	lv_obj_get_style_pad_bottom	LVGL/src/core/lv_obj_style_gen.h	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060295A	c203d053f029f25d23ee96c3455b18bb0555fb99c0696f64ec8b19b2751d9254
+0x00605654	0x00605686	50	terminal_query_four_margins	g2/src/apollo-main/app/terminal-query/terminal_query_four_margins_5eb2bc.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602964	5c2a8c1a50a7432920078caac0e9c6644f6c3a6b9e83dca2abb8e450778104c0
 0x00605686	0x006056A4	30	terminal_query_indicator_offset	g2/src/apollo-main/app/terminal-query/terminal_query_indicator_5eb322.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00602996	ebdf956c1944a87d254b38ee3189a08ddca27e722367cb9073fa11b346599284
+0x006056A4	0x006056BA	22	terminal_session_query_count_u8	g2-terminal-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006029B4	19f3d173e35a6bb08100b10b4582e6065835a52020ebb164d7be824b337fcfa7
+0x006056BA	0x0060575E	164	terminal_query_indicator	g2/src/apollo-main/app/terminal-query/terminal_query_indicator_5eb322.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006029CA	65c58a5361fa5d765877a97a568732219b2499a4eb43ea217a19192b0456133f
+0x0060575E	0x006057D0	114	terminal_query_items_style	g2/src/apollo-main/app/terminal-query/terminal_query_items_style_5eb3c6.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602A6E	61f3aecc91c38247eb0f54e70fc4ad83c01217677968c32146301fbb3984dda9
+0x006057D0	0x00605812	66	terminal_query_height	g2/src/apollo-main/app/terminal-query/terminal_query_height_5eb438.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602AE0	fdfdaf822611377fd4fc54fc4c3a16f612eecde2b96bdc10d212200c1b398e93
+0x00605812	0x0060588E	124	terminal_ui_query_item_visible	g2/src/apollo-main/app/a-67-terminal-ui/terminal_query_panel_align.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602B22	8d1da07f6a1a6512d938e56aa12abb67704bd25f7e28f6a6aab14609443a379f
+0x0060588E	0x0060590E	128	terminal_ui_query_first_option_limit	g2/src/apollo-main/app/a-67-terminal-ui/terminal_query_panel_align.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00602B9E	228a07651c812c36f82971a1f4a6889e6071629dad258da611afefe44018c1dd
+0x0060590E	0x006059B6	168	terminal_query_hit_count	g2/src/apollo-main/app/terminal-query/terminal_query_hit_count_5eb576.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602C1E	bad4e01ebb6b83daed7fd5a2947c40dfc546b3d5c52985bc8d344ad56c64d489
+0x006059B6	0x006059DE	40	terminal_query_hit_test	g2/src/apollo-main/app/terminal-query/terminal_query_hit_test_5eb61e.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602CC6	6f4f654a220307286691a32c7f0f573115d15089cf455f25a252b36b1f4beb17
+0x006059DE	0x00605C72	660	terminal_ui_query_panel_get_selected_target_y	g2-terminal-query-panel-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602CEE	76c3c68978e6f34ea49df034b7befeb7c74733b4233f9f42133aa6193ef4214e
+0x00605C72	0x00605F2E	700	terminal_query_construct	g2/src/apollo-main/app/terminal-query/terminal_query_construct_5eb8da.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00602F82	1e7c01286ef350ddbd20f230c7a3c59e9279096480111343c126fc71b03ef68d
 0x00605F2E	0x00605F5E	48	terminal_query_layout	g2/src/apollo-main/app/terminal-query/terminal_query_layout_5ebb96.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060323E	e1bf81cc9312f3ef85ee8699b76115faad8c698ca929a4a67d68730c8cd61eda
+0x00605F5E	0x00605FC2	100	terminal_ui_stop_service_c	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_services_bcd_5ec268.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060326E	4e4d6cac6d8f85c1306da3fe6c9aeec4f0a72055e9ef816c29e95cfb67057ef7
 0x00606026	0x00606036	16	terminal_ui_selection_flag_is_set	g2-terminal-ui	Strong	2.2.10.10: moved from 2.2.9.22 0x00603336	e7512d9bd8dbbfc031316f850db7c77827eef4e745177b98a8a992403c1fbfae
+0x00606036	0x006060A6	112	terminal_status_apply_layout	g2/src/apollo-main/app/terminal-status/terminal_status_apply_layout_5ebc9e.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603346	10a1c0485cb548545574e1cc3ff15b828d9a7be86d147ed656ade23b119e5ea4
+0x006060A6	0x00606346	672	terminal_ui_voice_prepare	g2/src/apollo-main/app/terminal-ui/terminal_ui_voice_prepare_5ebd0e.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006033B6	58e2b396353fa5b443ab259add9bf21c8271723df1fe907cfa2fc173bc8409ae
+0x00606346	0x00606378	50	terminal_ui_notification_restore	g2/src/apollo-main/rtos/terminal-ui/terminal_ui_notification_restore_5ebfae.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603656	0737fc0f50f79bafedf0b1783dc158a170b68b2640120cea8826ce25b70aef76
+0x00606378	0x00606390	24	terminal_ui_processing_label	g2/src/apollo-main/app/terminal-ui/terminal_ui_processing_label_5ebfe0.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603688	9fdeb8a2fa0d3c28704da3bd3860b6c9f6c130c14781d6e04603fa665d5dc939
+0x00606390	0x00606528	408	terminal_ui_result_area_prepare	g2/src/apollo-main/app/terminal-ui/terminal_ui_result_area_prepare_5ebff8.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006036A0	42d46626621185038724f185a1db4d9f76bb0ca7ea652a92f2ea9861171d0edd
+0x00606528	0x00606600	216	terminal_notify_status	g2/src/apollo-main/app/terminal-notify/terminal_notify_status_5ec190.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603838	153761d29da2975689a6ac0e480e4fcc809ec84b69085b23228ec0b1551f0a4d
+0x00606600	0x00606676	118	terminal_ui_stop_service_b	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_services_bcd_5ec268.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603910	aff309bd8b7e3108c1a2e794369ab8da0184059c9f8e744e406d3aa1311b0f72
+0x006066A4	0x006066D6	50	terminal_pad_all	g2/src/apollo-main/app/C3-terminal-ui/terminal_interrupt_confirm_prepare_5ec446.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006039B4	1237416c2b03a2fa59776730559f76a6218e24d7698dad44c0b8acaaeedef883
 0x006066D6	0x006066E6	16	terminal_ui_selection_flag_is_clear	g2-terminal-ui	Strong	2.2.10.10: moved from 2.2.9.22 0x006039E6	303d5173cb4186cf820b73300e9ceee02b379caae787972ef18c4d7f7b3f2ed2
+0x006066E6	0x00606758	114	terminal_status_apply_list_position	g2/src/apollo-main/app/terminal-status/terminal_status_apply_list_5ec3c0.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006039F6	38739706bdcbbc2f089046b4dfae00cdb69098948902290fe1b1696ae0afdfd7
+0x00606758	0x006067DE	134	terminal_status_apply_list	g2/src/apollo-main/app/terminal-status/terminal_status_apply_list_5ec3c0.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603A68	4d35d67c31b2ea7a159ffa3d2c93ec0cdc221b0cbceba741e671341dc39ef46c
+0x006067DE	0x00606AD4	758	terminal_interrupt_confirm_prepare	g2/src/apollo-main/app/C3-terminal-ui/terminal_interrupt_confirm_prepare_5ec446.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603AEE	d7c25cb07a1cffdd8541c25521752445e95db98311d9e82ab618f225a8abfb97
 0x00606AD4	0x00606B08	52	terminal_status_list_refresh	g2-terminal-ui	Inferred	2.2.10.10: moved from 2.2.9.22 0x00603DE4	10e24fdb73c0c16e776c59191d84cc9865f25b1018c4faedc4cecb3080558b43
+0x00606B08	0x00606B66	94	terminal_ui_stop_service_d	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_services_bcd_5ec268.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603E18	2ddbe458086775ed06f5957df65f4d92202a51c56a75b716708ed91f76b7c9c8
+0x00606B88	0x00606BC2	58	terminal_query_session_name	g2/src/apollo-main/app/terminal-query/terminal_query_session_name_5ec7f0.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603E98	a9c1c0e3f60b17541b684db3ebea0e8d27da395363026814d5050e90612324f1
+0x00606BC2	0x00606D58	406	terminal_query_visibility	g2/src/apollo-main/app/terminal-query/terminal_query_visibility_5ec82a.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00603ED2	b1345e4305b83c9740766c32a482ec6a47ab2595c7701405e2883ef93419239d
+0x00606D58	0x00606D80	40	terminal_ui_stop_service_e	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_service_e_5ec9c0.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00604068	70d210e7172bf17d46f78afec17a32de627484bcb16f1280574202e6026ab3fb
+0x00606D98	0x00606DCA	50	terminal_session_four_margins	g2/src/apollo-main/app/terminal-session/terminal_session_selector_leaf_20261016.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006040A8	d0e0d52dec46ed4abfadc29db19d06018e9cb479afa219178fed63610f6ebf8d
 0x00606DCA	0x00606DD6	12	terminal_session_select_pack	g2/src/apollo-main/app/x-04-terminal/terminal_session_pack.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006040DA	f4e4f6388d5a26cd01a09cd7e251ce26e581d2d532b5268502c82d5fbb5a230a
 0x00606DD6	0x00606DDC	6	terminal_session_command	g2/src/apollo-main/app/terminal-session/terminal_session_select_command_leaves_20261016.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006040E6	d0a3017f7289c53d7493fedde1116f47632d14258ae1f5b14c6576d2dc2df275
 0x00606DDC	0x00606DE0	4	terminal_session_index_i16	g2/src/apollo-main/app/terminal-session/terminal_session_list_small_children_20261016.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006040EC	615e7a734dcc84073bc4ab90ebe0f03aba2fe34d225d9fa6debbe861203bed11
+0x00606DE0	0x00606DFC	28	terminal_session_count_clamped	first-party	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006040F0	91a2c3f68d78599cdde4f836d12db1cef8cfcac476424d02d2c1bf12b14ca55a
 0x00606DFC	0x00606E1C	32	terminal_session_index_is_valid	first-party	Strong	2.2.10.10: moved from 2.2.9.22 0x0060410C	30d1cd9eb86b66e119f84a27c54126066db7530f63789c8fe2829e882baac94a
+0x00606E1C	0x00606E44	40	terminal_host_streaming_ready	g2/src/apollo-main/app/a-67-terminal-ui/terminal_host_streaming.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060412C	ae91c9c77514c832ff29f565719cfaa425c395104dade6c898c26edaf0bdcab6
+0x00606E44	0x00606E92	78	current_session_index_signed	g2/src/apollo-main/app/td-current/td_current_session_index.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00604154	a4e32413e60a6e5f3a2370f947522888e32ddd624ba34b78aef26aa4fc851421
 0x00606E92	0x00606EA0	14	current_session_index_u16	first-party	Inferred	2.2.10.10: moved from 2.2.9.22 0x006041A2	2259b6cb84bccc85afcd3706f2f67ac21d93976c806a55bda369b456c9a6a367
+0x00606EA0	0x00606EEA	74	terminal_session_row_style	g2/src/apollo-main/app/terminal-session/terminal_session_row_style_5ecb08.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006041B0	68e1c99edb40e28f496cf3f1247dfe36ef523db029a2a35dc6edf286400d3fe1
 0x00606EEA	0x00606F20	54	terminal_session_row_obj_get	first-party	Inferred	2.2.10.10: moved from 2.2.9.22 0x006041FA	8ba7a91b7709534bcca4cef832ae4925400fc0736fd076f09eee0de7c3bf6c67
 0x00606F20	0x00606F82	98	terminal_session_apply	g2/src/apollo-main/app/terminal-session/terminal_session_apply_5ecb88.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00604230	318a08dca47a95f0ab3b1ea70357bcb4b3916f95c066992b3d3f85453dffe0f4
 0x00606F82	0x00606FB2	48	terminal_session_focus	g2/src/apollo-main/app/terminal-session/terminal_session_focus_5ecbea.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00604292	63a3c1fdc1607e8fe652e85bc2e7a4366b04d0f5f86b38b6d732d8c720530234
+0x00606FB2	0x0060700C	90	terminal_session_select	g2/src/apollo-main/app/terminal-session/terminal_session_select_5ecc1a.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006042C2	e58156fff5977a2736a975be6ede11ec8e33b40f45233294412dd54ae6d2a761
+0x0060700C	0x0060705A	78	terminal_session_row_text	g2/src/apollo-main/app/terminal-session/terminal_session_selector_leaf_20261016.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060431C	65b998f2c30516520f5fc286fbc4daf28217a1ed85d6b1b0e6e5a4b80915d077
 0x0060705A	0x0060709E	68	terminal_session_row_icon	g2/src/apollo-main/app/terminal-session/terminal_session_row_icon_5eccc2.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0060436A	65fd0b2fece7931a321b9e725b26e44c04d9e52a5ab557a8741dbe27bd124060
+0x0060709E	0x006071E4	326	terminal_session_row_factory	g2/src/apollo-main/app/terminal-session/terminal_session_row_factory_5ecd06.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006043AE	5297f7702126b6965e819c74b7f02f2e2a02fd44b2041a11acca72403606c687
+0x006071E4	0x0060724A	102	terminal_session_pending_prompt	g2/src/apollo-main/app/terminal-session/terminal_session_pending_prompt_5ece4c.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006044F4	bb0eb97ecdd6aa24fae7bbd60e8f9ecac0807ea2eca008430ba1e906cbf7e8cd
+0x0060724A	0x0060728E	68	terminal_ui_stop_service_a	g2/src/apollo-main/app/terminal-ui/terminal_ui_stop_service_a_5eceb2.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060455A	f199469cc1d1ed9de4ca3d08e14cbd77f90d7cb127c3f5ffc5d92adeee2cce7e
+0x0060728E	0x0060744C	446	terminal_session_list_rebuild	g2/src/apollo-main/app/terminal-session/terminal_session_list_rebuild_5ecef6.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060459E	1aecdaa7440b4aa318b00b720cce4b2315f8d7c5f9f09d14ddb3f7c861b1deb6
+0x00607450	0x006074EA	154	terminal_session_list_step	g2/src/apollo-main/app/x-03-terminal-session/terminal_session_list_nav.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00604760	e9b08c9c0d596b9da14bedcbec0283b84b32dc008dc9259bbad43b533a18ffff
+0x006074EA	0x0060756E	132	terminal_session_row_kind	g2/src/apollo-main/app/x-03-terminal-session/terminal_session_list_nav.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006047FA	73514ff820c5ef6f3307105863c6330ff33d7fe1ffcbfae7ee3342a853837185
+0x0060756E	0x00607584	22	terminal_session_root_hide	g2/src/apollo-main/app/terminal-session/terminal_session_switch_helpers_20261016.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060487E	c934ac0730986ea8f3d65e053b6b40adc5f0470a846b7ace2c59b2c7f551a4fe
 0x00607584	0x00607592	14	terminal_session_switch_event	g2/src/apollo-main/app/terminal-session/terminal_session_switch_helpers_20261016.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00604894	22ccbe6500c8c9c3d925e8f0fc1eeb509ef2485e033db8a63faccb0831dc490c
 0x00607592	0x006075A0	14	terminal_session_list_event	g2/src/apollo-main/app/terminal-session/terminal_session_list_small_children_20261016.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006048A2	31c6db227676d715ba564ea1b457e57213a587c28f1b9412a527187263fecaea
+0x006075A0	0x006076B0	272	terminal_ui_action_session_list_show	g2-terminal-session-list-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006048B0	663b7bc03cfc4c3df1cc19b90f94b9532e58592cbe40f1614010d3bd34f11de6
+0x006076B0	0x0060782A	378	terminal_ui_action_session_list_update	g2-terminal-session-list-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006049C0	de8d5a9d90b7017dce64a249c8758d87d11b6db4b0a5a08b73fdb0899227a491
+0x0060782A	0x00607890	102	terminal_ui_action_session_list_scroll	g2-terminal-session-list-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00604B3A	8f9cdc5ed8e3825e2efc5419c4615032a1f8d686bfb0d9a839ad989a47bd1468
+0x00607890	0x00607ADA	586	terminal_ui_action_session_list_select	g2-terminal-session-list-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00604BA0	1a14672b9f84b3cf4b269e8f0d0771fca462f1764a4a7df9a58d8752fae04598
 0x00607AE0	0x00607AF0	16	terminal_ui_action_session_list_close	g2-terminal-session-list-ui	Strong	2.2.10.10: moved from 2.2.9.22 0x00604DF0	23f39ead5e3a86a1c7e1aca6e40f47720b3dd16c05881a64e560c5228e0178b7
+0x00607AF0	0x00607BF4	260	terminal_ui_action_session_switch_result	g2-terminal-session-list-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00604E00	4b1b01bff7e7083dedaa4aef79edcbb3682a27ef18d0fbe11dac6d6431c3908e
+0x00607C08	0x00607C70	104	terminal_ui_action_new_session_result_success	g2-terminal-session-list-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00604F18	23b61203eabe108ff20e6ac56fa3b5b9876a6dcd0511d1af2fc54497cac3129c
+0x00607C78	0x00607D54	220	terminal_ui_action_new_session_result_failed	g2-terminal-session-list-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00604F88	24faa361d19f4306d6229c29866cfb8b92d429bcfe89a396deb9689cabf9bb81
+0x00607DFC	0x00607E74	120	tlsf_adapter_init	first-party tlsf adapter (log-string named)	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060510C	6000bf7677eca2736f85ecd6306292da350a252b8f2d20cbdb52b29637085eb2
+0x00607E74	0x00607E88	20	tracepoint_role_char	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605184	e58fd8dbba93d4602290cd5f256f55084f3915bddb7cac10ebafed4fee491e40
+0x00607E88	0x00607F00	120	tracepoint_parse_file_sequence	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605198	b024e968326b1c938b41b8d533984b42866fb85b01e5b4fb4770876be3088967
+0x00607F00	0x00607F3A	58	tracepoint_file_size	g2/src/apollo-main/storage/tracepoint-file/tracepoint_file_size_47de7a.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605210	fff04494e009a1dd6b82176aac4473bd31d779b2f6e3d6e80e1970a80e524e33
+0x00607F3A	0x00607F48	14	tracepoint_format_file_path	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060524A	397310ef5d6fabaa60903be419ec7e56286b70e6cd26a4c3ecfbc10d2c7c2699
+0x00607F48	0x00607FF2	170	tracepoint_insert_file_sorted	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605258	2432262c4c72ee9c572a28404e92967cbf529c0c4bdd722a59da6955c479c8f5
+0x00607FF2	0x0060815A	360	tracepoint_scan_files	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605302	e3f7585375efe5abc827f50367c0eb6e9778431c9f6cc37c8f47ac93cd4eb40c
+0x00608160	0x0060818E	46	tracepoint_format_display_name	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605470	89cdcbec744ef7e0d531f9f9b05971f76e3f664eea6ee1a8cb657868a3cfbf8d
+0x0060818E	0x006081C2	52	tracepoint_resolve_file_name	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060549E	d0e865c61044c7a7ec0a7c255eddbcc263d08a9dbc829329907f1e74522a445a
+0x006081C8	0x00608268	160	tracepoint_map_requested_file	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006054D8	d1d51c65b9215bccf13791fba1c9434680d74b88561aed267ca23b1b325d5b49
+0x00608268	0x00608370	264	tracepoint_encode_response	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605578	31c4bf693dc63077401bbbbf955fa0e04776fa49a91b953aab34b48f5ff8b453
+0x00608370	0x006083FE	142	tracepoint_send_to_phone	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605680	cf4787bcc43109b8c2141adbe76a4e9a48aa034e6f6369c17c22d5d0585aa47f
+0x006083FE	0x006084A2	164	tracepoint_send_to_master	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060570E	10c051d054928cc7b69516dbd7f286a1b4da6afb2b9b4f9085793de592d7dd9a
+0x006084A2	0x006084CC	42	tracepoint_make_result_message	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006057B2	40edda00698e5dc960f4c087e3af126cf11fce3415b4b680daeaa238b3eb1440
+0x006084CC	0x00608590	196	tracepoint_reply_result	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006057DC	03102e3de8b3c0a8354b9c46968cb0e2f3897ca162b94c30c510655d76b92910
+0x00608590	0x00608820	656	tracepoint_handle_request_file_name	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006058A0	8973d2f08c0caa035a4774826dcdfc52cb8450acd5d67d617f64d035add5e240
+0x00608820	0x006089E0	448	tracepoint_handle_delete_file	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605B30	cde96b9dd227bed7f050cd08e7253a964fc58f67e8c6553b251cefaa538fc5a8
+0x006089E8	0x00608B22	314	tracepoint_delete_all_files	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605CF8	08dd253eaacde785b74fc4a7778165efa0b1fade8759cc3d59de7caecc4bc7a9
+0x00608B4C	0x00608C16	202	tracepoint_handle_delete_all	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605E5C	f573c2873f5818e205555e36744b62d1e56580a4ca8eb138dd1e935f9fc5ee95
+0x00608C54	0x00608EDC	648	tracepoint_handle_ble_data	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00605F64	7208aabb5b1337faf16aefc63105a47cc4f54f502ca1aa8a43d3331db63bbd97
+0x00608F30	0x0060924A	794	tracepoint_handle_slave_file_list	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00606240	2122aa2752c8f0a0aedfa9172ea0525eaaa41bd75baa22ba2229af863254fa95
+0x0060925C	0x00609342	230	tracepoint_setting_common_data_handler	g2-tracepoint-setting	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060656C	e4d8de1b1dfc89b1bfd6deccf6d929252cb85286606c817e95c059c8ef3741ed
+0x00609448	0x00609F58	2832	FUN_00606758		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00606758	ecc00686ec877513c0096d47fabb08d5165af60e6b72b048e49b7893c51f01d9
+0x00609F58	0x00609F8A	50	lv_obj_set_style_pad_all_59d380	g2-translate-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00607268	0c19b898d81e7ce30879d48d56cbb30dfe828e1466b7a94b43f084f692a95cc2
+0x00609F8A	0x00609FD8	78	FUN_0060729a		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060729A	6e7798ce96b1c29aa6a4e624165b38fae36cd03aa98646b28d20363e2dc7e51d
+0x00609FD8	0x0060A04E	118	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006072E8	7d787b267c211afcfa32fd091881fc5ab4ba89ccb3c973e23479fbb70c81a513
+0x0060A0E4	0x0060A628	1348	FUN_006073f4		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006073F4	04eabca51ad6ba598bc732e89a61f653400ba27d5e850474947ba6899f80ad8a
+0x0060A66C	0x0060B134	2760	FUN_0060797c		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060797C	255f9eff8d0a8e0efb57cc4179c42cf49e065a7f74046ec0eecf22fe3473c5fd
+0x0060B134	0x0060B18E	90	translate_ui_action_exit_prompt_59e11c	g2-translate-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00608444	bf22c2179ba88bcfe8d346102784777f7ea447e0efaca363e5343ce958f6537a
+0x0060B198	0x0060C16C	4052	FUN_006084a8		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006084A8	64c0ebcdd0383aa8a9e380462896dc341838dad24be903e6c14ca03478b7ea4a
+0x0060C16C	0x0060C47E	786	translate_data_update	g2-translate-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060947C	d63f91b02afc47971825259e34f57cad0d8e7116f092130fd19be0a45f47cc07
+0x0060C47E	0x0060C4AC	46	translate_buffers_reset	g2/src/apollo-main/app/p-14-translate/translate.c	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060978E	281b776a97d7db6b5ca548a1d90a6f464b5d19d95da91d1760568a2a09bdb1a0
 0x0060C4AC	0x0060C4B0	4	translate_data_get_src_text	g2/src/apollo-main/app/C3-translate/translate_text_getters_59ea10.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006097BC	2d6eceeb8177aa31bfea3473596c863a0cf1933e813614e2bf35851b9bdab31d
+0x0060C500	0x0060C52E	46	tt_property_set	FreeType 2.9.1 ttdriver.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00609810	61b04e21867b468c38e5884e29886fd5f4518328ae094c430bf917dae2dcdfe4
+0x0060C52E	0x0060C550	34	tt_property_get	FreeType 2.9.1 ttdriver.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060983E	045b7d57d1ace587b3dfd0fe52849794042f2fae8df154399d76c8bb16c91e89
 0x0060C550	0x0060C56E	30	tt_get_kerning	FreeType 2.9.1 ttdriver.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00609860	89f0db6bf37d26c04f21689bc27d62e2d4b3f7416226229b862f1f8b508e6635
 0x0060C56E	0x0060C60C	158	tt_get_advances	FreeType 2.9.1 ttdriver.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060987E	9caeca8c6d7fef031e22d1c4ae2ff716889ea1fc4bb5cd8a8959ff3c70ac1138
+0x0060C60C	0x0060C64C	64	tt_size_select	FreeType 2.9.1 ttdriver.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060991C	4d89f47f68f98f088714d0ca209a2411a3f181858d462f9ed34ad187f6c8a6fc
+0x0060C64C	0x0060C6D0	132	tt_size_request	FreeType 2.9.1 ttdriver.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060995C	b8a49eda960efcf904c60e1d6543e6a5e05d2b04677409c59eae682071f92f87
 0x0060C6D0	0x0060C74A	122	tt_glyph_load	FreeType 2.9.1 ttdriver.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006099E0	447502b4dbae6ac52b6b9e1742aad94e695d2ac1bd92a1cf1fadfd9e96f7bde0
+0x0060C74A	0x0060C792	72	tt_get_interface	FreeType 2.9.1 ttdriver.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00609A5A	9e2c04099e18c911bf52bf02afde037750a43d6ba6d682074b9e0c7afee8df55
 0x0060C792	0x0060C7A6	20	TT_Get_HMetrics	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x00609AA2	be44473bff66c6a4a727e7cf18efd0983e7477d12d0d991e9c246f70362bc15a
 0x0060C7A6	0x0060C82E	136	TT_Get_VMetrics	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x00609AB6	e06e59019f30335517350e218f19d5219179ec3c3aa97dc8cfde5ccef74f41d1
+0x0060C82E	0x0060C8C4	150	tt_get_metrics	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00609B3E	33760f80a3803cb5bf081750092f5b588d213c88d90bdc865d2d7e6d39d6dedf
 0x0060C8C4	0x0060C948	132	tt_get_metrics_incr_overrides	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x00609BD4	cc8f1e728a4f13dc3a63bf01b1d96445a98b14aa90260b669ad499593cfdcd54
+0x0060C948	0x0060C982	58	TT_Access_Glyph_Frame	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00609C58	09d252bb596c27b4659f898d3fe488ba79fd73d561d8ba4363d3c876efbab9b5
+0x0060C982	0x0060C98C	10	TT_Forget_Glyph_Frame	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00609C92	0ced78306ce6f270be0429c3774fd7deac86eef4e2b7451d9d5b4711bad976b9
 0x0060C98C	0x0060CA00	116	TT_Load_Glyph_Header	FreeType 2.9.1 ttgload.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00609C9C	79a1e6bd585b7f11eb15a704874da002d270d2a6485ff8fe0a8769d4c7c0933d
+0x0060CA00	0x0060CD26	806	TT_Load_Simple_Glyph	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00609D10	130597e2dfc877bd5eea3791fbdfd79b13564d579d2eaae3c6bcd960ac84a973
+0x0060CD26	0x0060CF20	506	TT_Load_Composite_Glyph	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060A036	ba599d8ee1e2496d2c26a916978c569d50df538c6447a2a22d95666cdda18858
 0x0060CF20	0x0060CF4A	42	TT_Init_Glyph_Loading	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0060A230	1dd24a37a092094a79ad70b5c928ab79c86fb4978e5917a12dd310606e2f88b7
 0x0060CF54	0x0060CF90	60	tt_prepare_zone	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0060A264	9b398b39e4f3dc89472492b36def80a52bbcbeb659a37e8065f1ee2667966dca
+0x0060CF90	0x0060D17A	490	TT_Hint_Glyph	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060A2A0	eb96b48ab3c48fe4aaf9067c686fb8f309d613f91893d7ecf09d0b937003156e
+0x0060D17A	0x0060D380	518	TT_Process_Simple_Glyph	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060A48A	ccf58dd613e8f2bcaa751074197bdc2ec4fb933b5564533743b0375d3b4908cf
+0x0060D39C	0x0060D4BA	286	TT_Process_Composite_Component	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060A6AC	78ed34b783eaead2f737a23e962041b3a24f49647b586c1fb89806e9b001e3bb
+0x0060D4BA	0x0060D6A2	488	TT_Process_Composite_Glyph	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060A7CA	a2b1b0507d4cfff2e235777d6fafd711d30ee685443e01fc2b2619f2dcbf575e
 0x0060D6A2	0x0060D74E	172	tt_loader_set_pp	FreeType 2.9.1 ttgload.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060A9B2	1cb09fa17c777c2772770960330bb519d9703cf934ee60c5e179d18a30e00142
 0x0060D74E	0x0060D76C	30	ft_list_get_node_at	FreeType 2.9.1 ttgload.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060AA5E	a1da531c54f2ef080a82c6453d002a70cc1a055d97001f3c48c3b0ce5aad958f
+0x0060D76C	0x0060DF72	2054	load_truetype_glyph	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060AA7C	139baf3ce22e7e8f82fc5a2b397e76d2a03e6bd30c921c64f59127a43d1375c1
+0x0060DF78	0x0060E12A	434	compute_glyph_metrics	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060B288	6f2f264d26d9b96b50896831ab345b37597255e3f98a8ccbc761634fc0afcbb0
 0x0060E12A	0x0060E1C8	158	load_sbit_image	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0060B43A	60765d8ba51e519ec7c69f5d0fee9c6e44cbf5c9d95383e491d69508b751e4c7
+0x0060E1C8	0x0060E3FC	564	tt_loader_init	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060B4D8	09a5f13f1d2a7e0df1bbdb7ca7fd6f207ea0b9e79e588434cc2a8d6d8e5f8949
+0x0060E404	0x0060E416	18	tt_loader_done	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060B714	a67337839ec462bf91ddf380bb0619b2db9f3953b50ea14fd797085c320d431e
+0x0060E416	0x0060E6AC	662	TT_Load_Glyph	FreeType 2.9.1 ttgload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060B726	718fa692ef58da1ac4f5ea427fd0faa9e3ea802768f394f1616a47ba852e7cbc
+0x0060E6AC	0x0060E7B2	262	ft_var_readpackedpoints	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060B9BC	b0a85a175c2fc37489f406c6e7d17679ee1fd3c16e9bb65d2501e2399f12b563
+0x0060E7B2	0x0060E87C	202	ft_var_readpackeddeltas	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060BAC2	84aa932713e9e11c0600ab1ec20563946bca5f6dc4eef743fa392d73cbd66c90
+0x0060E87C	0x0060E9A6	298	ft_var_load_avar	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060BB8C	49a600db44358ad946a9fb368e2b7e8df8391c4d7ad043274d5fdc6221eb48d8
+0x0060E9B4	0x0060ED58	932	ft_var_load_item_variation_store	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060BCC4	132b700b6105d0fb11df1f0ba438b8d36f482093261cb2550c4d4fdb76366211
+0x0060ED58	0x0060EE82	298	ft_var_load_delta_set_index_mapping	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060C068	208e7ec17ce004196cb3241fd785639135840e54a75176a2b7d25820422a5cd2
+0x0060EE82	0x0060EFF0	366	ft_var_load_hvvar	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060C192	cd36e726188d4ff4ec78779c04dbfa219181d25a065f2dbe87e0853701ec0de6
+0x0060EFFC	0x0060F152	342	ft_var_get_item_delta	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060C30C	57ac48b0fe36ce3ba380b4bcba93538d6b1c6c9a0404281f0ed41645dd270837
 0x0060F152	0x0060F220	206	tt_hvadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060C462	454adfd020e75339fc3a1dfc6f4334fb53117abfc96c6e55fb905af3f1aea9d1
 0x0060F220	0x0060F22A	10	tt_hadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060C530	f635e62965138ae4d61d6b9f923e10aa860ad19b57c2f68d0791c4591cf565f3
 0x0060F22A	0x0060F234	10	tt_vadvance_adjust	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060C53A	26cc4298368be36515f518a291e71a934a49089a54c4679cfb07bd2f2e5432f2
 0x0060F234	0x0060F4E2	686	ft_var_get_value_pointer	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060C544	aa36f9f5adb0f1f4f2ab2e6b2903106b26b9f7fdbc9dc6efb11d7ce4026a003f
+0x0060F4E8	0x0060F6A0	440	ft_var_load_mvar	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060C7F8	a44c5cbb8552bc476874332dcccf0c362f21dd99073ba609b0efba780da6d9c8
 0x0060F6A0	0x0060F6AE	14	tt_size_reset_iterator	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060C9B0	4d232836d7b7c61eb5217aba6c56b54a919996e7a7265048ede781976daeb77b
+0x0060F6AE	0x0060F78E	224	tt_apply_mvar	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060C9BE	a8102b57c7e276ea782515c08c7600bb7a7ae64eb5bf050d82b9dae62c60b9fd
+0x0060F78E	0x0060F974	486	ft_var_load_gvar	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060CA9E	5180bfcef8ff207e22873ff34f3dead34300fda147c8ffb3969637d558cce12e
+0x0060F9B0	0x0060FAAE	254	ft_var_apply_tuple	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060CCC0	dc26b0e4785b840dc9b763e00874a97ae3eee462ea3e70ad075ce8b403d4e3b2
+0x0060FAAE	0x0060FBDE	304	ft_var_to_normalized	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060CDBE	c332f5cc663779f7fd53a679353cd112cb2f52d347484179d5f125ca26a348fe
+0x0060FBDE	0x0060FCEE	272	ft_var_to_design	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060CEEE	0635ed4eefd90ca7ac0c69897cdd2c12230ade955a3b1a53a08aff7015bfbba1
+0x0060FCEE	0x006101DE	1264	TT_Get_MM_Var	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060CFFE	c3454b1ef9e3c81ffd76fb5d122e41f51aad329c70f75c797faeff761b8674d2
+0x006101E4	0x00610428	580	tt_set_mm_blend	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060D4F4	017681ca3658b952e5f6f660b3b818d7e2b7bfd6b04d9b13530301d0153c389b
 0x00610434	0x00610462	46	TT_Set_MM_Blend	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060D744	b94ec5c08863e5d0f01f9b0aaecde7a96bf2412764a93bc3de4a0eab3c053658
 0x00610462	0x006104EE	140	TT_Get_MM_Blend	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060D772	6594cef5f77ededc7d11192c5ce47710cb8c0091ad8082bbd3fda8f5ff8bdef7
+0x006104EE	0x00610684	406	TT_Set_Var_Design	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060D7FE	fdb06981da34790dca8eaa71dab4ea807a293cd3131208bb382531f04a6ad478
 0x00610690	0x0061071C	140	TT_Get_Var_Design	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060D9A0	e15e819d8e45447833b7daa53a6f3bf88af61a7896b465ea29ce683a9a4b9346
+0x0061071C	0x006107BC	160	TT_Set_Named_Instance	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060DA2C	2c46d0202d5f66e5f46966bec7914c1b19520001f8bcd11404478f2ebdc03294
+0x006107BC	0x00610B66	938	tt_face_vary_cvt	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060DACC	996e940d459f0a7acd861de3523553a3f817afc6e7d8bfb57ead80cb23a587e3
 0x00610B98	0x00610C12	122	tt_delta_shift	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060DEA8	4e1ff293ecece5383f38e271ebf85a5e7836813f8ea0a72c760fcfacdccee187
+0x00610C12	0x00610CE0	206	tt_delta_interpolate	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060DF22	84eb1309cd6aeeb0eb6becb5a1727f6260eaea2cc7edb2b26f9f9d63126f702e
 0x00610CE0	0x00610DB0	208	tt_interpolate_deltas	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060DFF0	c34097f56cb9c4a88349d0588c99d2868b3d59b31012bd19dd648d95c6dc00ca
+0x00610DB0	0x00611440	1680	TT_Vary_Apply_Glyph_Deltas	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060E0C0	25f849609ca1392821988a5f4b343dfc129d36e365f5b8450cd665f2ab368638
 0x00611440	0x0061149E	94	tt_get_var_blend	FreeType 2.9.1 ttgxvar.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060E750	75f3d6f8aaff54433f9f8bbd64ac333a557e4913e5093c15eddd2f8bbcf85bb3
+0x0061149E	0x00611526	136	ft_var_done_item_variation_store	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060E7AE	917b1218d997f14804950fbfa4247ed7fce7f575cb8d7718a336dd4e73d9121b
+0x00611526	0x0061166A	324	tt_done_blend	FreeType 2.9.1 ttgxvar.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060E836	760077c7711ed3331d67b9c03f9982a8469afc349b6e852a384824675bd653e5
 0x0061166A	0x0061168C	34	TT_Goto_CodeRange	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060E97A	080762b63ecd778a4cbcdef86a79f687429a06f2d47e3a0eaa2fc967ecc0c8b7
 0x0061168C	0x006116A2	22	TT_Set_CodeRange	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060E99C	346370ad187e395f5760845e3af9b07a31fcf8114155d74b327db6a03c0b1d32
 0x006116A2	0x006116B8	22	TT_Clear_CodeRange	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060E9B2	0e50073b5730c47dd3c20c0dd3dc92a06ff9004c5cd65dee90fc9a7c3fff929f
+0x006116B8	0x00611720	104	TT_Done_Context	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060E9C8	3ef9d114b3b2279145c136bd78c84748c86eb52c8cdacca7c080e2cce6d2094d
+0x00611720	0x00611784	100	Init_Context	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EA30	50d74668db1cfb2be9f1afe87ba7ffeb2ac65256eac5fc7f58d873ec06dbba29
 0x00611784	0x006117BE	58	Update_Max	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0060EA94	2f393bee5d399c0b53221d5459a38c45ffadada400a17f623f704ee30860ffba
+0x006117BE	0x0061193A	380	TT_Load_Context	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EACE	2c7413a16971c5e463a9573b28e8b53a1c78d96a72cb3045e227f4a8c879b6f5
 0x0061193A	0x0061197E	68	TT_Save_Context	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060EC4A	103314af073623ae64dd6a2a70cd38f4f11c9313bf33ed0203c6f295ab9b9b9b
+0x0061197E	0x00611A10	146	TT_Run_Context	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EC8E	932efbf8064b82ade24aed39f09561704663dcbdcba211c1619dca217aa1bf17
+0x00611A10	0x00611A4A	58	TT_New_Context	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060ED20	4329b8d0e252cc3911ca19c33efd7500d84af73f8b701d447f8da8165e210195
 0x00611A4A	0x00611A88	62	TT_MulFix14	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060ED5A	e19dbdc1b2d9f6dad98c92cde4eaaab9f8924cc13d75dadb8539436f81c79c15
 0x00611A88	0x00611B08	128	TT_DotFix14	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060ED98	f206185d5d2678d5b5b65340adec810a4850c93fe4cc02ff025751e21e1d5c3c
+0x00611B08	0x00611B64	92	Current_Ratio	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EE18	3c6137ac1bc2b23910a19f798481672a3dfa854f6efe54008c3e3184bc8eade2
 0x00611B64	0x00611B6A	6	Current_Ppem	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060EE74	4cbb9d85fc782d01faa2f334e6f591f7940cab9d2137a0edc5af5e4ac6619912
+0x00611B6A	0x00611B80	22	Current_Ppem_Stretched	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EE7A	9a25b89d207f53e8daa3931fc8d69f4a63ee550118a1245fa037e2694694eac9
 0x00611B80	0x00611B8A	10	Read_CVT	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060EE90	ddac8fcf1933d30d830603324d6a7cf63e009bd8742893930971dcc4e4f413ff
+0x00611B8A	0x00611BA6	28	Read_CVT_Stretched	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EE9A	6125b0e77cf0e5b1804359e4af67d30889d13db38d021f5f9e06511e93ba0d67
 0x00611BA6	0x00611BB0	10	Write_CVT	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060EEB6	e25d9800ebbe0369c216c85eb4f3e604848ebbd43d044ea7d82a7a5cc087e5c1
+0x00611BB0	0x00611BD0	32	Write_CVT_Stretched	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EEC0	68bdf9e351e1324e3a0872f0e463465e0a26db11079374957079a339eebfe862
 0x00611BD0	0x00611BE4	20	Move_CVT	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060EEE0	3bb94867a83f869aa102a2ad54459e2ced040f12399cf3d1990bb9e303cbade5
+0x00611BE4	0x00611C0E	42	Move_CVT_Stretched	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EEF4	dcbc2b5866f55ce6f4622db0774461fad9dc9a4538b7d83cf43badebea44f90f
 0x00611C0E	0x00611C3E	48	GetShortIns	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060EF1E	f7b53fd106247d56bc0d0a30e277ff986f83c7d8809b5ea28f3426d3139a7125
 0x00611C3E	0x00611C8C	78	Ins_Goto_CodeRange	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060EF4E	643aa6b969f7e34bcaa9a147314edfdde0c4b0d4dc8675bf9da024475320250b
+0x00611C8C	0x00611D72	230	Direct_Move	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060EF9C	a0969a1dfcdf776a7eb2b2f5515506b853ee99c7804d67b8ffab838cb9a04e0e
+0x00611D72	0x00611DD0	94	Direct_Move_Orig	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060F082	b9b55e82d01de5be1ee49ba3fb17816ce0f232babc77ffe463bf20e276523f99
 0x00611DD0	0x00611E32	98	Direct_Move_X	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F0E0	6679f105e41d1e40d753ac7594685a8687a6971119e8f6fffcedc9f16c3c9bff
 0x00611E32	0x00611E86	84	Direct_Move_Y	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F142	36f7950652682ed8a3a7a189ad73b911c8df80fdd5e5353fc9c9124525fabd06
 0x00611E86	0x00611EA0	26	Direct_Move_Orig_X	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F196	d8dbf7c35fa00c0db0128d7d5f908f43d4714765243924b6db9cc260a9518b3d
@@ -9294,6 +9429,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x006121D6	0x006121DA	4	Project_x	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F4E6	3fcd8c24536770ad653e50315cb985488ae1cfc3ff3bd739a4764f4f6d004633
 0x006121DA	0x006121DE	4	Project_y	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F4EA	ecec3e4c87657f68661fadf17bbec0a160a04a5a346c7a993dc25f9f28284d85
 0x006121DE	0x00612302	292	Compute_Funcs	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F4EE	c46c890165367d3c175a10c8b39282f17240556c1b9df2145c26fcfdab72a2b6
+0x00612302	0x00612334	50	Normalize	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060F612	03d167a110e4fc087f3ff6f57f8aeff4d2316b556fc580348104901e55f3027a
 0x00612334	0x00612342	14	Ins_MPPEM	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F644	dda47f9acffb0ee27b08133ba32189316b3db92f3cefa92b1ea98d138cc5d51b
 0x00612342	0x00612362	32	Ins_MPS	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F652	92af1f53f8700222b0427c8d0c36b0d48a759019b3f768cd4005950d8ca7aa91
 0x00612362	0x00612368	6	Ins_DUP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F672	a4024da8bd1117c3aad31d2cb74177401bf75239df866897f4d3c37fa9f37c04
@@ -9314,6 +9450,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0061246A	0x0061247C	18	Ins_NOT	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F77A	2b70ac6fd5f9d67d6660ac7853a143a991ac34ba40fe0134695a5209bd33c493
 0x0061247C	0x00612486	10	Ins_ADD	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F78C	eb7b01ff2d947c8f64518119ddd99b5feb68664582bb4db09a0fb2f39122bd4e
 0x00612486	0x00612490	10	Ins_SUB	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F796	8edf62b3ebbffdb63dc2df1f6c4e53ad5b3e3642824c5012637cab669c53495f
+0x00612490	0x006124AE	30	Ins_DIV	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060F7A0	63cf8ac432f57b2b646251dac64113cadf3803da0c68c9013b460cb28659eb08
+0x006124AE	0x006124C0	18	Ins_MUL	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060F7BE	8c0f563364327f145d1ebb8d65e90a20b8397999ca86c0895e61033d388414a1
 0x006124C0	0x006124CE	14	Ins_ABS	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F7D0	aa65e1d19232299cb475baeb0dde7f646813afdb969993c262b4d4a77b772535
 0x006124CE	0x006124D6	8	Ins_NEG	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F7DE	b9635ac155ec7466305fa6194e614e20d84d1cb380aac83f5b76f496dd9bf58b
 0x006124D6	0x006124E0	10	Ins_FLOOR	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F7E6	5379bcaa25f352291d6c4e3021290df695674f797bd7713930a02d542dc9d6df
@@ -9321,6 +9459,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x006124EC	0x00612516	42	Ins_RS	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F7FC	df0deab67ef962c8d5f1a049a7ad84c89807c3fbd3d2fd824a640bcca7126194
 0x00612516	0x0061253A	36	Ins_WS	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F826	d921cfdc08df1a491ee3acc9c9013cef40e6428d69746115a7f3b170a3f974fe
 0x0061253A	0x00612560	38	Ins_WCVTP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F84A	ab7ca30fa591e0c1953286d941e14b5b14aa99954d104962d0d1dd094063604c
+0x00612560	0x00612592	50	Ins_WCVTF	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060F870	5289dd62ecc31d8313b500ea2977829331ecbddeabf5176c6202ecb21af2693a
 0x00612592	0x006125BE	44	Ins_RCVT	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F8A2	fe9c7f424f823f29b4e3fe0769ac21e838429aca16c8dd504b1ddb3e70cbd2ff
 0x006125BE	0x006125C0	2	Ins_AA	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F8CE	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x006125C0	0x006125C6	6	Ins_DEBUG	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F8D0	6bd48590e234efe0ab8edd1ee0bfcbd1e946de9073b9296090cc9b9d615f2f4a
@@ -9328,6 +9467,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x006125E2	0x006125FC	26	Ins_NROUND	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F8F2	f91c4acf7ee4a2249b363568aa05550bec255561b417f235f3853452863cd95c
 0x006125FC	0x0061260A	14	Ins_MAX	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F90C	029b1558f0bb15dc434807cd4cdee0649013150666935920461473638086697a
 0x0061260A	0x00612618	14	Ins_MIN	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F91A	bec707cfc69cec915510d2c790056eb4bf2a5af878c7399c5261fe835aa0f33f
+0x00612618	0x0061266E	86	Ins_MINDEX	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0060F928	95455d823bf8e2fe118d77d6da966d9d7268bfa26aff094513bc80538a4c039e
 0x0061266E	0x0061269A	44	Ins_CINDEX	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F97E	1a185eab1a9f011efb7ddf5b77662f97feefa8787a511874a6600c8f53fefd3a
 0x0061269A	0x006126A8	14	Ins_ROLL	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F9AA	0318cff71f38919fbaf9b479e6f837df90dc1fc3d37ef1c69f7ff43619b69bc3
 0x006126A8	0x006126CA	34	Ins_SLOOP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0060F9B8	465a4378adb7bca62d35515bf0c06c9eb9eab85c7f0c46bb248a9eee661f1aae
@@ -9363,6 +9503,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00612ECE	0x00612ED0	2	Ins_SANGW	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006101DE	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x00612ED0	0x00612ED8	8	Ins_SCVTCI	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006101E0	40a751e596920b2cc5473e7737f8935d5745296e4d570e275550c9e94831e4d3
 0x00612ED8	0x00612EE0	8	Ins_SSWCI	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006101E8	869be8bfd2828a232a96b8842ada6ec737791c7090cbc2068a36d985252fe5ba
+0x00612EE0	0x00612EF6	22	Ins_SSW	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006101F0	b3d51aeeac30c52d182133142c0957bdf555464c19e51fe2c798def97e6c210a
 0x00612EF6	0x00612EFE	8	Ins_FLIPON	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610206	9a171c997ef3c1e8ad981088391bdefac386ee938318ca305814c1744331b911
 0x00612EFE	0x00612F06	8	Ins_FLIPOFF	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0061020E	b9a09b704eb767049b699b1f856e38ca4e66cfe9d89438cc017d8a679f5b8139
 0x00612F08	0x00612F10	8	Ins_SDB	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610218	69eafedc2a1beffada9a5a61f366bfbebf3b78185126b3a65de22a5d00ca4f5c
@@ -9377,13 +9518,19 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00612FAC	0x00612FCA	30	Ins_S45ROUND	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006102BC	b8dd7d242caf39d30568480962498e6b1fb1985f9076b51cab59ce438f846585
 0x00612FF0	0x00613044	84	Ins_GC	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610300	d5d208802716227b804c3b8848f3745725c5b00a351ebfe688805d4451ab9dab
 0x00613044	0x006130BE	122	Ins_SCFS	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610354	78b9f822b46d64cbd29720849def7ecd703c32c13be52943a6cf21c314fd8f4f
+0x006130BE	0x006131CC	270	Ins_MD	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006103CE	316c3d999518d543515c83a89b50f8edf8b35cb73d0eedbe89c2252c9ebe7ba4
 0x006131CC	0x0061328A	190	Ins_SDPVTL	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006104DC	4d1e886da35aff442974eeaca86a02bbfdd65e9abe125a90c8967a7900ad45c0
+0x0061328A	0x006132D0	70	Ins_SZP0	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0061059A	5133595d7953a05647d1fc541c30ebed697cc80745d2f9e2cc5f61b7e3d0090a
+0x006132D0	0x00613316	70	Ins_SZP1	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006105E0	f63cd6ec6e02d332d672969a4091f1de9a583d79f9a41b01bdb5586e1d58315c
+0x00613316	0x0061335C	70	Ins_SZP2	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00610626	35c2c7a882547c093051052f8fc640152e045068398594d0c4b5d0c40d3390e8
+0x0061335C	0x006133CA	110	Ins_SZPS	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0061066C	ca899a2c5359f3fe2df2f0f6ed41943e1f900b587be422c70faac96ff839f4a7
 0x006133CA	0x0061343A	112	Ins_INSTCTRL	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006106DA	4fa7ae1a8f09ecdd444be78ee7b7fe23dd935db0021d35bf3bb9d9acd98fb467
 0x0061343A	0x006134D2	152	Ins_SCANCTRL	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0061074A	5eb8572133269bf675cfbe63cb8e42439858176322ab8514570e2fea7067f88d
 0x006134D2	0x006134E2	16	Ins_SCANTYPE	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006107E2	ef0132ee0b7506fe63452d3ffa20825a9425523b84980b185e45b253e8655597
 0x006134E2	0x00613578	150	Ins_FLIPPT	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006107F2	ee20e1331596435e01778b4c6d936346154f0a55a5d5a8aebc13a48bb2ccb85e
 0x00613578	0x006135F2	122	Ins_FLIPRGON	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610888	84fafc35b0531909f2d3bd99a0b051248d6dd466e82d7ec891db3aea4fc16628
 0x006135F2	0x0061366C	122	Ins_FLIPRGOFF	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610902	bd1b714956bb37fcbb15e955ef06aefa67a14cbbf1517c09ae6ea3d67deb3836
+0x0061366C	0x0061373A	206	Compute_Point_Displacement	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0061097C	c76be649d0a6f324470f6858c64ac3fa31196d2fbf3c1944ad88327858d636c7
 0x0061373A	0x006137F2	184	Move_Zp2_Point	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610A4A	988dfe382554b77d5b02cbae3fb1c2acec7cbe08f633241bc2648210b6b418fb
 0x006137F2	0x0061387C	138	Ins_SHP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610B02	9baaa079bdad33aa8ac52792ee5ba10455ec65546c66519ac6c02584510666fc
 0x0061387C	0x0061393E	194	Ins_SHC	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610B8C	581ef8ec1725a067248bce8e48cb41ebecb0964d1f18a1953d59ee81ee9d3c8d
@@ -9392,11 +9539,15 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00613AE2	0x00613BCA	232	Ins_MSIRP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610DF2	ef9925190cf86835718019864f4532e3ebc7aeacd0975cb07c765761bab5653a
 0x00613BCA	0x00613C40	118	Ins_MDAP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610EDA	7a263e4d575dc5ede67dcce3a031d703bb2e86ab057b4a2c0d0f482878fbec81
 0x00613C40	0x00613D32	242	Ins_MIAP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00610F50	e61b5bc3c9160424f23e356888d765252a4da5b78cf134c0fb489169521de186
+0x00613D32	0x00613F14	482	Ins_MDRP	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00611042	7d37320e29667905544f57b4a904e001bb910a3c33971d9c5dc21b8a9a7475b0
 0x00613F14	0x00614142	558	Ins_MIRP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00611224	477e12173879ee34c4a38f6bf05ac3b8a8e16135ffdbeac5a9231065a6d9ab8e
 0x00614142	0x006141F8	182	Ins_ALIGNRP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00611452	0f25a8a449faf7a5d3550cdddad242c43635da6656fe674f850e864ec74b4cb1
+0x006141F8	0x0061445A	610	Ins_ISECT	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00611508	3b70c048aa3a091a7bd1f29a54b6b4ed4768af74714c64b84cc3957b95579350
 0x0061445A	0x006144EC	146	Ins_ALIGNPTS	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0061176A	e1bc06e851aa9effa98bb724c52ce58cb367e788897d4d22373e0c7f8bf13bec
+0x006144EC	0x0061479E	690	Ins_IP	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006117FC	418a31c2815f66da2e5280d3ad2bbf8c30f08658237526cebbcf7708b5599b3f
 0x0061479E	0x006147E8	74	Ins_UTP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00611AAE	9b85379ecc00f9256d24ad058b27ca98e07336c70495f6c028a3f82afa9c8912
 0x006147E8	0x0061482E	70	_iup_worker_shift	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00611AF8	f8af417b96a3a06c0b5043bbeef519f1274a52e4a9f65ddb1d27e34451be49d2
+0x0061482E	0x00614938	266	_iup_worker_interpolate	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00611B3E	5ab1b814f6c9c00c3ee499b2b9f7ad5df8f864a7b0dc37c5428e4490ea3ef758
 0x00614938	0x00614A8A	338	Ins_IUP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00611C48	2580a42b98035edf0c2bab45cca19279b6a3bec88cfb2b5d8ebccc88d7f65b59
 0x00614A8A	0x00614B90	262	Ins_DELTAP	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00611D9A	458c3536c5f2cb3f924e1b8e0bd70bb831094677a9dfba6c0e1cc7c93f625b0c
 0x00614B90	0x00614C42	178	Ins_DELTAC	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00611EA0	503d280be4cec68c11094df28a8fca994feedc7cb854517bbd3416e1eac7afd1
@@ -9406,15 +9557,38 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00614D54	0x00614DD0	124	Ins_UNKNOWN	FreeType 2.9.1 ttinterp.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00612064	6b24c851346b3b0e928793b76c06bc9f400976aad5c1b60866288c8cbf9f981b
 0x00614DD0	0x0061583C	2668	TT_RunIns	FreeType 2.9.1 ttinterp.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x006120E0	cc22ef7ae35143e32a2cbf2c33ce6103ad4ee4235866422ef32f54f31716561d
 0x0061583C	0x00615898	92	tt_glyphzone_done	FreeType 2.9.1 ttobjs.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00612B4C	b9c0b3b7f2d2b81e56b4496edc0c093c70758028c320e4345b2381961f0b1ee9
+0x00615898	0x00615968	208	tt_glyphzone_new	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00612BA8	5b9199b80825d9dd37076b60fc35bafbb184fc9cc93875a7f7f6b63c8e23a6fa
+0x00615968	0x00615994	44	tt_check_trickyness_family	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00612C78	3213330b01019b93ab7dcc2da6972ed95f719e9581bdb39a941a4aeb5c457597
+0x006159B8	0x00615A04	76	tt_synth_sfnt_checksum	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00612CC8	61ba840ae67d4ba124a03da0dfe3a2d50c5304d6f032b62570d9ec2787c10fe5
 0x00615A04	0x00615A4A	70	tt_get_sfnt_checksum	FreeType 2.9.1 ttobjs.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00612D14	be334f02d65e517fb6b9bf44d25cf0f834fed9590e53738ff66aaa644c48c0e1
+0x00615A4A	0x00615BB6	364	tt_check_trickyness_sfnt_ids	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00612D5A	4cad017854d7d4d0f92957412df5f5371d9b9aeb4d5d6d2e607ed359caf6172c
 0x00615BBC	0x00615BEE	50	tt_check_trickyness	FreeType 2.9.1 ttobjs.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00612ECC	92c55058b0b11cadd78878b70ce72912e4a12be10e38686f38e5cd05b25f50af
+0x00615BEE	0x00615C6C	126	tt_check_single_notdef	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00612EFE	af4abdfbe5f3e2e7720fa32807dae291712458d9cd67e199873a71c58c24602f
+0x00615C6C	0x00615E0C	416	tt_face_init	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00612F7C	e8418ba33d2f4d377770418318772f3833e99ecabe5e442ef3266203334e83f9
+0x00615E0C	0x00615E88	124	tt_face_done	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0061311C	9503d237309358244b51277107b2b781ae2795d474a2af678e0999f2369ab05b
 0x00615E88	0x00615F4A	194	tt_size_run_fpgm	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x00613198	d34cba0b50d0ae96fc2ec06e4bf468d3881fcaa0abe071b3992a4041b4554ce5
+0x00615F4A	0x0061601A	208	tt_size_run_prep	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0061325A	ff22909fb7f2b541324628fc2342ed26f45a234120a713385858792a208b85a8
+0x0061601A	0x006160BC	162	tt_size_done_bytecode	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x0061332A	a5ad6b6379b56dd8a0fb6a36d4bdea418ccc1ab8e63b8b4f573ee22b31bc6444
+0x006160BC	0x00616290	468	tt_size_init_bytecode	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006133CC	7f3c976d2bbdcbc85893fc6ffeb068fc04481813f5cc8f1b5933d17bf269a612
+0x00616290	0x00616354	196	tt_size_ready_bytecode	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006135A0	aa5a9e18b6edccd659f4c039643e40b956426a4b8f140a8f9c2f769dbf40a48a
 0x00616358	0x00616372	26	tt_size_init	FreeType 2.9.1 ttobjs.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00613668	795a83b277b6b93cd6f3aad909b0dc72fe97bf4b0f278b2aea77e5895e6c253e
 0x00616372	0x00616382	16	tt_size_done	FreeType 2.9.1 ttobjs.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00613682	7243da9e2953c9597dea6b8060171725a1a9b5ca5575904a65959871edf9ccc0
+0x00616382	0x0061648C	266	tt_size_reset	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613692	0520cbcd783fa1c7f5a93b35b128933606bb9bd87e4909871dd17abef7dd7219
 0x0061648C	0x00616498	12	tt_driver_init	FreeType 2.9.1 ttobjs.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0061379C	e9fa34c7e36a2d040315b03e434364a291c604ba644338fdcd2e3de12e37ecab
 0x00616498	0x0061649A	2	tt_driver_done	FreeType 2.9.1 ttobjs.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006137A8	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
+0x0061649A	0x006164A8	14	tt_slot_init	FreeType 2.9.1 ttobjs.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006137AA	1e0a13e15ffba6154d9d9a646ffdcdb5c7debedc5f40001969bb47503ec971f6
+0x006164A8	0x006165E4	316	tt_face_load_loca	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006137B8	21d4c8e27b5e680f8837323a6f5bc31285d2ae4bcd12ff1901ce7aec0a4898b3
 0x006165EC	0x006166E2	246	tt_face_get_location	FreeType 2.9.1 ttpload.c	Strong	2.2.10.10: moved from 2.2.9.22 0x006138FC	8dc4208b8b7a995f3df31aef3dcfd32277dc15a881a208d807fa736673bcc599
-0x0061699E	0x006169DA	60	tt_face_get_device_metrics	FreeType 2.9.1 ttpload.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00613CAE	55165bd76a240e3fd66b1d4022fbf6b8e52398242c63378930731651ea59525e
+0x006166E2	0x006166F8	22	tt_face_done_loca	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006139F2	d56ba0813734d604d2d7e0dcfcd838240201e55be13cb156057744764bd46e47
+0x006166F8	0x006167A2	170	tt_face_load_cvt	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613A08	4bf8ce6e4f2b46525e3acb8eb169e3a760dc4b7cdc94fee74189d42177edd6a4
+0x006167AC	0x006167F0	68	tt_face_load_fpgm	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613ABC	b4b0ca194950cd22c406844270f71fb2a9ed1c8ad4bb47bf91a0d9d87c9dc54d
+0x006167F4	0x00616838	68	tt_face_load_prep	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613B04	1f7e03a2e2861c7726e74bb349609d157d20df1773d1a2af323f9376d79e7369
+0x00616838	0x0061693C	260	tt_face_load_hdmx	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613B48	25b061e4b30ffa9354640f562701f409df72429f92c34f9774067176096108dc
+0x0061697E	0x006169A0	34	tt_face_free_hdmx	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613C8C	9fdd6d75828e15f4d119389997623943e5f406d4943f719c18fffe3bb501fd02
+0x006169DC	0x00616D20	836	UX_BatterySyncHandler	g2-ux-battery-sync	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00613CEC	e814874fffaa2e0ff91209f8a79165e5ed2fbb09784833a3caad59da2bbd6705
+0x00616D74	0x006170DC	872	UX_LocalProductionSyncHandler	g2-ux-production	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00614084	335392eb996c1d18206c9c211fa7010932b027e1e6f0b28e3da32296f07c5e24
+0x006170DC	0x00617130	84	UX_SettingsCommonDataHandler	g2-ux-settings	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006143EC	35232edbb9825f5a496ffbef86159777f7126a26a409c8dc5daf65432a573d20
+0x00617130	0x00617318	488	UX_LocalSettingsSyncHandler	g2-ux-settings	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00614440	39703a79c39db97a619a5bed0637b4b683eb547c65f1f46a72cfd81e27bfc316
 0x006173F4	0x0061742C	56	putchar	g2/src/apollo-main/runtime/a-68-iar-stdout/iar_stdout.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00614704	bb643fa43d531d3819f65b60d723df1746c1db2221fb99d1f69439f902dd15dc
 0x00617458	0x0061746E	22	prout	g2/src/apollo-main/runtime/C3-libc/iar_prout.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00614768	6f4520fa6ac09e37721e5bd03cf4d68e08fd1b2b74795a2d120602d476986255
 0x0061746E	0x006174A8	58	__iar_zero_init3	IAR dlib zero_init3.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0061477E	fbd7143633b525a9681dd0e567152ef0e01a2bfbdf7b153e674963f4f9a34a8c

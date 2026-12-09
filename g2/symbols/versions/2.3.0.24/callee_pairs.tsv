@@ -1,0 +1,12 @@
+old_target	new_target	verdict	note
+0x00458702	0x0045855E	tracker-pair	replace bl 0x458702 (FUN_00458382) -> bl 0x45855e (?); first 12 instructions 12/12 equal; callers APP_PbTxEncodeNotifAppIDNotInWhitelist, AsyncRequestDisplayReflash, AsyncRequestDisplayStartUp, AsyncSendInputEventToPeers, CALLBACK_MGR_CreateNode, CommonMallo
+0x004649CC	0x0046012C	tracker-pair	replace bl 0x4649cc (scroll_anim_complete_cb) -> bl 0x46012c (?); first 12 instructions 12/12 equal; callers menu_scroll_anim_completed
+0x0046894E	0x0046416A	tracker-pair	replace bl 0x46894e (FUN_0046894e) -> bl 0x46416a (?); first 12 instructions 12/12 equal; callers FUN_004f2b78, FUN_0056ceda, FUN_005c71b0, FUN_0060797c
+0x0047E5DE	0x0047EA66	tracker-pair	replace bl 0x47e5de (_dispatchMsgTxByBle) -> bl 0x47ea66 (?); first 12 instructions 12/12 equal; callers Thread_MsgTransport3TxByBle
+0x0047EDFC	0x0047F26C	tracker-pair	replace bl 0x47edfc (Thread_MsgEfsNotifyByBle) -> bl 0x47f26c (?); first 12 instructions 12/12 equal; callers _efsExportFileParse
+0x004B38FC	0x004B4304	tracker-pair	replace bl 0x4b38fc (APP_MasterUnpairConnIdEvent) -> bl 0x4b4304 (?); first 12 instructions 12/12 equal; callers AppBleMasterPeerMgrUnpairDev
+0x00564CCC	0x00568068	tracker-pair	replace bl 0x564ccc (navigation_ui_reflash_page_handler) -> bl 0x568068 (?); first 12 instructions 12/12 equal; callers navigation_ui_event_handler
+0x004E2148	0x004E3734	tracker-pair	hub_state_exit row is shifted one function: 2.3.0.24 0x4ba7b0 is hub_state_enter (calls thread_manager_sysstart_sync 0x4e3734 = 1010 0x4e20ec), hub_state_exit is 0x4ba7ba (calls sysstart_sync_end 0x4e3790 = 1010 0x4e2148). Both images: 10 sync / 10 sync_end call sites, same callers
+0x004AA94A	0x004AAF7E	tracker-pair	dashboard_main_screen_reset: 1010 0x4aa94a and 2.3.0.24 0x4aaf7e are the same 6-instruction getter-and-reset (ldr, ldr, movs -1, str, bx lr); FUN_004a9616 row merges it with the next function
+0x004AA958	0x004AAF8C	tracker-pair	dashboard_main_screen_reset second call: 1010 0x4aa958 and 2.3.0.24 0x4aaf8c same body start (push r4,r5,lr; sub sp,#20; ...)
+0x0046C316	0x0046F97E	not-code	md5_init literal decoded as a branch (data), not a call (same as 2.2.10.10 callee_pairs)
