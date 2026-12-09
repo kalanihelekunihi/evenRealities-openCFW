@@ -93,3 +93,26 @@
 - Bar u4 (no source change, BARDONE 08:51, log build/ws-app-20261122/v230024/bar-u4.log): 922 = t59 ref, ident
   SAMEDIFF, 8.4/7.14/6.10 identical, 1010 = tag build, 2.3.0.24 bin identical to u3, all paired sims match RC=0,
   DFU_SAME, faults 0.
+
+## 2026-12-09 09:03 CST: held remaps and mispairs
+
+- remap.tsv +9 rows (v230024/heldspan230.py, gapspan230.py, remapcand230-b.out; equal/old normalised insns):
+  FUN_004c8482 0x4ca5d0 -> 0x4cb4c6 5490 (1846/2004); FUN_004b3020 old row widened to 1800 (code ran on to
+  0x4b55e0) -> 0x4b58f0 1804 (572/671); scroll_anim_complete_cb -> 0x46012c 404 (140/146); _Scanf old start is
+  0x4e4210 (1010 row started mid-function) -> 0x4e57e8 2778 (1163/1164, so unchanged); FUN_004c7b30 ->
+  0x4cab56 2416 (987/990); FUN_00473f82 0x475100 -> 0x474cec 1872 (669/727); FUN_00472088 -> 0x472590 9256
+  (3188/3385); transfer_mic_recording_data -> 0x58fc88 2300 (831/859); FUN_00606758 -> 0x60d9e8 2840 (967/1084).
+- APP_PbTerminalTxEncodeStatusReply (1010 0x5e8a0e): its log string "terminal status reply is null" is gone from
+  2.3.0.24; 0x5ebd90 is APP_PbTerminalTxEncodeQueryReply ("terminal query reply is null", already paired) and
+  the functions.tsv pair 0x5ebc4c has another shape, so the status-reply encoder is treated as removed (no remap).
+- Not mispairs (kept as real): terminal_session_list_rebuild 446 -> 866, Menu_common_data_handler 1046 -> 314.
+- Triage with remap: real 403, log 28, const 225, reloc 34; top is now terminal_input_event_handler,
+  layout4_create, terminal_session_list_rebuild, terminal_query_construct, get_battery_info.
+- Terminal rewrite scope: the 1010 td module (0x5b147c..0x5b1f96, ~37 functions, all "removed") moved into
+  terminal.c (2.3.0.24 0x60275c..0x6030ee) with a new RAM layout (cluster base 0x20108fac; 72-byte host entries
+  at +0x925c with count at +0x952c; active block at +0x9534 gated by +0xa254; session records stride 0x98 from
+  +0x95d4, was 0x90 in 1010; group id at record +0x128). Session count/index/lookup now filter by the current
+  group (0x201124d8 group count, 0x201124dc current group).
+- Bar u5 (no source change, BARDONE 09:03, log build/ws-app-20261122/v230024/bar-u5.log): 922 = t59 ref, ident
+  SAMEDIFF, 8.4/7.14/6.10 identical, 1010 = tag build, 2.3.0.24 bin identical to u4, all paired sims match RC=0,
+  DFU_SAME, faults 0.
