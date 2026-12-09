@@ -1199,6 +1199,44 @@ changed-log-unres 1 (the four held rows above); remap-log-todo 0; added pieces u
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3827484 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 08:10 CST: close-out (pipeline b4, track5 -v; bar t60)
+
+922 post-tag fixes since batch 3 (all in 2.2.9.22/PROGRESS.md "Post-tag fixes"; v2.2.9.22 not moved): schedule skip
+on a cleared target (t56), record[8] connect-state getter (t57), HUB_IMU / dashboard / DEV_ThreadInit log lines
+(t58), conversate_ui_get_button_img line 46 (t59). 922 reference: t59 (t60 leaves it identical).
+
+Pipeline b4 (v221010/pipe-b4.sh, logs fnmap-b4.log, auditlines-b4.log, logxref-b4.log, credit1010.b4, hunkcheck.b4,
+track5-b4.log): credit rows 353 = log-done 152, reviewed 84, cited 38, equiv 36, pool-noise 43; log-todo 0,
+log-unres 0, real-todo 0. track5: changed-done 320, changed-remapped 32, remap-done 34, removed-handled 134,
+removed-remapped 4, callee-ok 42; added covered 72 of 72 units, added pieces uncredited 0. Every todo bucket is 0.
+
+removed-noC 111 (removed rows with no C file citing the 922 address; v221010/noc1010.py, noc1010b.py, outputs
+noc1010-b4.out, noc1010b-b4.out; normalized 922 body searched in stock 1010 full + hi disassembly):
+- 95 found unchanged in stock 2.2.10.10 (93 above 0x600000: FreeType tt*/ft_var*, terminal, translate rows;
+  thread_manager_deinit -> 0x4e2118; heap_free -> 0x43c408). Shared C, nothing to port.
+- 5 are data, not code (pointer tables / literal pools decoded as Thumb): 0x4c1868, 0x504d52, 0x53f07e,
+  0x55f880, 0x5d6f30.
+- 3 have equal code and differ only in literal-pool placement: cache_node_cache_create_cb (-> 0x4c55be, 38/38),
+  psnames_get_service (-> 0x5f3e82), FUN_004ccb7c (-> 0x4d0254, tp_bt_diag; pool words and ldr.w/ldr encoding only).
+- 7 are fragments of functions already ported for 2.2.10.10; our 1010 ELF has the stock values:
+  FUN_0044494e (inputEventDataHandler "current active page is null" 404 -> 407), FUN_00480046 (PrintSmpDbRecord
+  +2: 304/307/311/312/313), FUN_004c504c (appSlaveResolvedAddrInd 899 -> 978), FUN_0055f20e
+  (navigation_ui_create_map_page 1348, break_exit 1354), FUN_00560042 (Container B fade-in 1532/1533/1534),
+  FUN_00565342 (navigation_location_list_select_page_motion_fifo_handler 3470 -> 3497), appSlaveConnClose
+  (-> 0x4c6c2c; the enc-storm adv-restart veto, line 528, is ported in app_slave_product.c).
+- 1 fixed here: FUN_004cc65a (tp_bt_diag, -> 0x4cfcd2; the 36-byte stride was ported at 03:52). The
+  dle_watch_timeout_evt log ("[DLE] timeout connId=%d req=%08x elapsed=%ums") is line 1147 in 2.2.10.10 (0x4cfe34),
+  ours still 1046. ble_diag_stats.c now G2_FW_SINCE(2,2,10,10, 1147u, 1046u). The 03:52 review of 0x4cfd9c missed
+  this line.
+- Bar t60 (BARDONE 08:08, log v221010/bar-t60.log): 922 bin identical to t59 (922 reference stays t59), ident
+  SAMEDIFF, 2723/2723, 19 unresolved ok; v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 922 sim match RC=0, DFU_SAME,
+  faults 0; 1010 build+link rc=0 (3827724 bytes), paired match RC=0, DFU_SAME, faults 0. objdump t59 -> t60
+  (od-elf1010-t59.txt / -t60.txt): one line, ble_diag_watch_fire 0x46a97c movw r0, #1046 -> #1147.
+- Vendored Cordio log-line offsets (AppHandler, DmConn*, dmConnCcb*, dmConnCmplStates, dmConnUpdExecute and the
+  missing line-633 log): kept as upstream (Kalani, 07:45); listed as item 6 of the old-version list in
+  2.2.9.22/PROGRESS.md.
+- 2.2.10.10 reference for the next version: bar t60 (v221010/bin1010-t60.bin, elf1010-t60.elf).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00487E6E FUN_00486b3e: 2.2.10.10 size is 862 (as 2.2.9.22), not 1236; 0x4881cc.. are separate functions
   (DRV_RtcSetTime at 0x4881f8).

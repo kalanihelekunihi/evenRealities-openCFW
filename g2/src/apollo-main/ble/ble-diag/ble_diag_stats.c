@@ -939,11 +939,12 @@ void ble_diag_watch_fire(uint32_t seq)
     w->armed = 0u;
     irq_restore(primask);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-    /* 922 dle_watch_timeout_evt 0x4cc724 */
+    /* 922 dle_watch_timeout_evt 0x4cc724 (2.2.10.10 0x4cfd9c, line 1147) */
     if (fire == 0u)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, tp_module, tp_source_file, "dle_watch_timeout_evt", 1046u,
+        audio_log_extended(2u, tp_module, tp_source_file, "dle_watch_timeout_evt",
+                           G2_FW_SINCE(2, 2, 10, 10, 1147u, 1046u),
                            "[DLE] timeout connId=%d req=%08x elapsed=%ums", (uint32_t)conn_id, ab, 3000u);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x08c00000u, "[bt.recov][DLE] timeout connId=%d req=%08x elapsed=%ums",
