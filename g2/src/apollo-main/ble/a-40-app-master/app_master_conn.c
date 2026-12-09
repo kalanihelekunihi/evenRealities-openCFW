@@ -127,7 +127,7 @@ uint8_t appConnOpen_503d1e(uint8_t init_phys, uint8_t addr_type, uint8_t *addr, 
 void AppMasterSecurityReq_503ea8(uint8_t conn_id)
 {
     if (conn_id == 0u) {
-        trace_invalid_conn_id(security_req_fn, G2_FW_SINCE(2, 2, 9, 22, 0x3beu, G2_FW_SINCE(2, 2, 7, 14, 0x3adu, 0x3a5u)), conn_id);
+        trace_invalid_conn_id(security_req_fn, G2_FW_SINCE(2, 2, 10, 10, 957u, G2_FW_SINCE(2, 2, 9, 22, 0x3beu, G2_FW_SINCE(2, 2, 7, 14, 0x3adu, 0x3a5u))), conn_id);
         return;
     }
     g2_app_conn_cb_t *cb = conn_cb(conn_id);

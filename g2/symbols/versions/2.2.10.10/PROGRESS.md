@@ -926,6 +926,24 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 03:29 CST: log batch follow-up (auditlines re-run)
+- auditlines.py re-run on the t42 ELF, then credit1010: log-done 146, log-todo 18, log-unres 7 (was 123/41/7
+  before the batch with the stale pkl).
+- AppMasterSecurityReq "Invalid connId in AppMasterConnOpen" 958 -> 957 (stock 0x51af3e), app_master_conn.c.
+- Remaining log-todo rows checked against both stock builds:
+  - Same lines in 922 and 2.2.10.10 (no 1010 change; our ELF differs for 922 too, held for item 11):
+    Dashboard_common_data_handler (IMU Reflash Event 1044, foregroundID 950, resume_widget_colors_recursive 968),
+    HUB_IMUFuncOpenHandler (448/457/459), INPM_EventRecvHandler (DEV_ThreadInit 176/180).
+  - Helper-parameter or multiset-only differences (lines present in our ELF): ui_display_thread_handler,
+    FUN_00444e40, getRunningAppID, news widget rows, NewsWidget_AutoReflash, appConnOpen, FUN_004c6454 (489 present).
+  - navigation_ui.c anim callbacks: next pass.
+  - log-unres: menu_inject_event / menu_find_item_by_name (helper "%s"), News_Widget_ext_init (2272 gated),
+    Conversate_common_data_handler (260 gated), ui_display_thread_startup (lwrb init failed, not in our source),
+    conversate_ui_menu_event_callback (menu focus item), central_schedule_master_connect_004a2618 (item 11).
+- Bar t43 (BARDONE 03:29, log v221010/bar-t43.log): 922 bin identical to t2 (and t42), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00585270 -> 0x00587F34 "smpLogByteArray": the 2.2.10.10 address is mid-function; the function starts at
   0x587E74 (same 0x32 prologue offset as 922).

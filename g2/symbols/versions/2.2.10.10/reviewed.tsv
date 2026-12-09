@@ -37,3 +37,5 @@ new_address	name	verdict	note
 0x00444144	find_ui_DataHandler_by_id	ported	log line 151->153 (user_response.c)
 0x00587E74	smpLogByteArray	equivalent	lines unchanged (711/746/755); 755 block missing in our C for 922 too, held for item 11
 0x00595448	SVC_CodecCheckAndUpgrade	equivalent	lines unchanged; 798 branch folded in our ELF, held for item 11
+0x0051AF08	AppMasterSecurityReq	ported	log line 958->957 (app_master_conn.c)
+0x0051AD34	appConnOpen	ported	log line 919->918 (app_master_conn.c)
