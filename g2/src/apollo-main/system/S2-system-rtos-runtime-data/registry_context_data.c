@@ -61,3 +61,9 @@ void brightness_page_event_handler_5c10c4(void); /* 2.2.9.22 0x5c10c4 */
 g2_ui_page_context_t audio_uart_registry_context_200004b4 = {
     0x111u, 0, 0x01000000u, 0xfau, 0x0u, 0x64u, 0x00u, 0xc8u, 0x01u, brightness_page_event_handler_5c10c4 CTX_NAME_INIT};
 #endif
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+void system_hint_page_event_handler(void); /* 2.3.0.24 0x4fef22 */
+/* 2.3.0.24 RAM 0x200049cc: system hint app 0x113 (registry row 0x6c62d8), init image values. */
+g2_ui_page_context_t audio_uart_registry_context_200049cc = {
+    0x113u, 0, 0x01000002u, 0xfau, 0x0u, 0x64u, 0x00u, 0x5au, 0x01u, system_hint_page_event_handler CTX_NAME_INIT};
+#endif

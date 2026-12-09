@@ -393,3 +393,29 @@ settings_set_terminal_mode (0x470ae4) and the display wrapper (0x45ea68) was map
 - Bar u11 (14:41-14:48 CST, log v230024/bar-u11.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
   (identcmp, identdiff empty, 42 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0,
   DFU_SAME, faults 0 (922, 1010, 230).
+
+## 2026-12-09 15:05 CST: system hint app 0x113
+
+- New app\gui\SystemHint\system_hint.c (stock 0x4fe814..0x4ff5a3, module "system_hint") in
+  app/system-hint/system_hint_230.c, empty below 2.3.0.24: a one-line toast (optional 24x24 const MRAM icon and a
+  label, 474 px box, 42 px top bar). system_hint_show 0x4ff330 packs {1, has_icon, icon address, w, h, cf, data_size,
+  FNV-1a of the first 256 data bytes, text <= 127} and sends it to both sides as app 0x113 data; the data handler
+  0x4ff01c stores it (icon re-checked by system_hint_icon_resolve 0x4fe914 against the packet's header copy and hash)
+  and the master starts the app (at most once per 1.5 s while a start is pending). The enter animation arms a 4 s
+  timeout; a newer hint while visible replays exit/enter.
+- Checked before writing: the timeout test at 0x4ff27c is subs/cmp #0/bmi, so it fires when
+  (int32_t)(now - deadline) >= 0 (the only real bpl/bmi in the module; the rest are log-policy tests). The render
+  font fallback 0x78900c is lv_font_montserrat_14 (lv_font_t fields, line height 16, base line 3, and the 1024 B
+  glyph bitmap and descriptor tables are byte-identical to ours); the font global 0x20077a58 is our
+  audio_uart_ring_secondary_head_cell (the font manager's current lv_font_t *).
+- Registry: row 0x113 (stock row 30 at 0x6c62d8: data 0x4ff01c, ui event 0x4ff11a, context 0x200049cc) after 0xd;
+  45 rows at 2.3.0.24 until the 0x112 row lands. Page context 0x200049cc from the decoded init image
+  {0x113, 0, 0x01000002, 0xfa, 0, 0x64, 0, 0x5a, 1, page handler 0x4fef22}.
+- All 20 stock log lines (172 184 189 193 210 267 322 344 373 378 397 401 426 436 447 454 460 472 490 504) with the
+  stock levels and compressed flags. system_hint_show has no caller yet (item 4: 0x4aaf32, 0x5a14a4), so the
+  linker drops it for now.
+- qb-a53 link rc=1 (the new file was not in g2/src/sources.json); qb-a54 rc=0 (19 unresolved, 0 undefined) with
+  the manifest entry. Tracker (track6-o): added units covered 44 -> 46 of 120; other buckets unchanged.
+- Bar u12 (15:00-15:06 CST, log v230024/bar-u12.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identcmp, identdiff empty, 45 NEWEMPTY: the new empty system_hint objects); 1010 SAME AS TAG; all build/link rc=0
+  (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).

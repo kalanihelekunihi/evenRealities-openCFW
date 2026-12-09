@@ -98,7 +98,14 @@ extern uint8_t audio_uart_registry_context_2000418c;
 extern uint32_t brightness_init_5c11ea();
 extern uint32_t brightness_ui_event_handler_5c11ee();
 extern uint8_t audio_uart_registry_context_200004b4;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern int32_t system_hint_common_data_handler();
+extern uint32_t system_hint_ui_event_handler();
+extern uint8_t audio_uart_registry_context_200049cc;
+#define REGISTRY_ROWS 45u
+#else
 #define REGISTRY_ROWS 44u
+#endif
 #else
 #define REGISTRY_ROWS 43u
 #endif
@@ -136,6 +143,10 @@ const struct audio_uart_ui_registry_row audio_uart_display_registry_begin[REGIST
     /* 25 native 0x6a4640 */ {0x9u,(uintptr_t)&audio_uart_registry_callback_4668ae,(uintptr_t)&audio_uart_registry_callback_467e68,(uintptr_t)&audio_uart_registry_context_20003a40},
     /* 26 native 0x6a4650 */ {0x10au,(uintptr_t)&audio_uart_registry_callback_46949a,(uintptr_t)&audio_uart_registry_callback_469580,(uintptr_t)&audio_uart_registry_context_20003a5c},
     /* 27 native 0x6a4660 */ {0xdu,(uintptr_t)&audio_uart_registry_callback_472102,0u,0u},
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    /* 2.3.0.24 row 30 at 0x6c62d8: system hint app 0x113 (data 0x4ff01c, ui event 0x4ff11a) */
+    {0x113u,(uintptr_t)&system_hint_common_data_handler,(uintptr_t)&system_hint_ui_event_handler,(uintptr_t)&audio_uart_registry_context_200049cc},
+#endif
     /* 28 native 0x6a4670 */ {0xffu,(uintptr_t)&audio_uart_registry_callback_584ee4,0u,0u},
     /* 29 native 0x6a4680 */ {0x21u,(uintptr_t)&audio_uart_registry_callback_4d2bce,(uintptr_t)&audio_uart_registry_callback_4d3354,(uintptr_t)&audio_uart_registry_context_20003bd0},
     /* 30 native 0x6a4690 */ {0x22u,(uintptr_t)&audio_uart_registry_callback_469d48,(uintptr_t)&audio_uart_registry_callback_46aeea,(uintptr_t)&audio_uart_registry_context_20003bf0},
@@ -155,7 +166,10 @@ const struct audio_uart_ui_registry_row audio_uart_display_registry_begin[REGIST
 _Static_assert(sizeof(audio_uart_display_registry_begin)==REGISTRY_ROWS*16u,"registry byte count");
 /* One-past-end section-relative alias; a linker absolute defsym
  * would lose the table relocation in the final image. */
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+__asm__(".globl audio_uart_display_registry_end\n"
+        ".set audio_uart_display_registry_end, audio_uart_display_registry_begin + 720");
+#elif G2_FW_AT_LEAST(2, 2, 9, 22)
 __asm__(".globl audio_uart_display_registry_end\n"
         ".set audio_uart_display_registry_end, audio_uart_display_registry_begin + 704");
 #else
