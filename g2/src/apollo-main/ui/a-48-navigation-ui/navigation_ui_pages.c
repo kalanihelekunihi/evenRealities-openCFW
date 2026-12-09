@@ -150,7 +150,7 @@ int32_t navigation_ui_startup_page_create_545d18(void *parent, const uint8_t *ms
     if (g2_nav_event_fifo_20074734 == NULL) {
         g2_nav_event_fifo_20074734 = ui_common_api_fn_00509c1c();
         if (g2_nav_event_fifo_20074734 == NULL) {
-            NAV_LOG(1, s_startup_fn, G2_FW_SINCE(2, 2, 9, 22, 0x251, 0x217), 0x4000000u, s_fifo_fail, s_fifo_fail_s);
+            NAV_LOG(1, s_startup_fn, G2_FW_SINCE(2, 2, 10, 10, 596u, G2_FW_SINCE(2, 2, 9, 22, 0x251, 0x217)), 0x4000000u, s_fifo_fail, s_fifo_fail_s);
             return -1;
         }
     }
@@ -219,7 +219,7 @@ int32_t navigation_ui_startup_page_create_545d18(void *parent, const uint8_t *ms
     g2_navigation_b_text_88_label_2007476c = NULL;
     g2_navigation_b_text_108_label_20074778 = NULL;
     if (g2_nav_calibrate_anim_20074750 != NULL) {
-        NAV_LOG(2, s_startup_fn, G2_FW_SINCE(2, 2, 9, 22, 0x29d, 0x262), 0x8000000u, s_anim_left, s_anim_left_s);
+        NAV_LOG(2, s_startup_fn, G2_FW_SINCE(2, 2, 10, 10, 675u, G2_FW_SINCE(2, 2, 9, 22, 0x29d, 0x262)), 0x8000000u, s_anim_left, s_anim_left_s);
         generic_animation_destroy_463e1c(g2_nav_calibrate_anim_20074750, 0u);
     }
     g2_nav_calibrate_anim_20074750 = NULL;
@@ -280,7 +280,7 @@ int32_t navigation_ui_startup_page_create_545d18(void *parent, const uint8_t *ms
     audio_uart_page_44142e(g2_navigation_startup_obj_20074740, LV_OPA_COVER, LV_PART_MAIN);
 
     if (wait_map == 0u) {
-        NAV_LOG(4, s_startup_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2de, 0x2a3), 0x10000000u, s_state_startup, s_state_startup_s);
+        NAV_LOG(4, s_startup_fn, G2_FW_SINCE(2, 2, 10, 10, 740u, G2_FW_SINCE(2, 2, 9, 22, 0x2de, 0x2a3)), 0x10000000u, s_state_startup, s_state_startup_s);
         if (UX_GetSystemBLEStatus() == 0u) {
             label = startup_label();
             audio_uart_page_49942e(label, localized(key_ble_disconnect));
@@ -299,7 +299,7 @@ int32_t navigation_ui_startup_page_create_545d18(void *parent, const uint8_t *ms
         return 0; /* stock leaves the last callee's r0 */
     }
 
-    NAV_LOG(4, s_startup_fn, G2_FW_SINCE(2, 2, 9, 22, 0x2f6, 699), 0x10000000u, s_state_wait, s_state_wait_s);
+    NAV_LOG(4, s_startup_fn, G2_FW_SINCE(2, 2, 10, 10, 764u, G2_FW_SINCE(2, 2, 9, 22, 0x2f6, 699)), 0x10000000u, s_state_wait, s_state_wait_s);
     label = startup_label();
     audio_uart_page_49942e(label, localized(key_start));
     audio_uart_page_44143e(label, audio_uart_ring_primary_head_cell, LV_PART_MAIN);
@@ -369,7 +369,7 @@ int32_t navigation_ui_create_calibrate_compass_page_546620(void)
     int32_t x;
     int32_t y;
 
-    NAV_LOG(4, s_calib_fn, G2_FW_SINCE(2, 2, 9, 22, 0x357u, 0x31c), 0x10000000u, s_calib_msg, s_calib_msg_s);
+    NAV_LOG(4, s_calib_fn, G2_FW_SINCE(2, 2, 10, 10, 865u, G2_FW_SINCE(2, 2, 9, 22, 0x357u, 0x31c)), 0x10000000u, s_calib_msg, s_calib_msg_s);
     if (g2_navigation_page_root_20074718 != NULL)
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
 
@@ -397,7 +397,7 @@ int32_t navigation_ui_create_calibrate_compass_page_546620(void)
     (void)audio_queue_copy_bytes(config.bg_color, &color, 3u);
     g2_nav_calibrate_anim_20074750 = generic_animation_create_463c68(g2_navigation_calibrate_page_20074800, &config);
     if (g2_nav_calibrate_anim_20074750 == NULL) {
-        NAV_LOG(1, s_calib_fn, G2_FW_SINCE(2, 2, 9, 22, 0x39du, 0x362), 0x4000000u, s_calib_anim_fail, s_calib_anim_fail_s);
+        NAV_LOG(1, s_calib_fn, G2_FW_SINCE(2, 2, 10, 10, 935u, G2_FW_SINCE(2, 2, 9, 22, 0x39du, 0x362)), 0x4000000u, s_calib_anim_fail, s_calib_anim_fail_s);
     } else {
         audio_uart_page_43f09a(g2_nav_calibrate_anim_20074750->image, 0x110, 0x6d);
         generic_animation_start_463ea6(g2_nav_calibrate_anim_20074750);
@@ -450,7 +450,7 @@ int32_t navigation_ui_create_map_page_54692c(void)
     void *b;
     void *c;
 
-    NAV_LOG(4, s_map_fn, G2_FW_SINCE(2, 2, 9, 22, 0x3a9u, 0x36e), 0x10000000u, s_map_msg, s_map_msg_s);
+    NAV_LOG(4, s_map_fn, G2_FW_SINCE(2, 2, 10, 10, 947u, G2_FW_SINCE(2, 2, 9, 22, 0x3a9u, 0x36e)), 0x10000000u, s_map_msg, s_map_msg_s);
     if (g2_navigation_page_root_20074718 != NULL)
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
 
@@ -685,7 +685,7 @@ int32_t navigation_ui_create_map_page_54692c(void)
     } else {
         audio_uart_page_43dfa4(g2_nav_b_loading_label_20074780, LV_OBJ_FLAG_HIDDEN);
     }
-    NAV_LOG(4, s_map_fn, G2_FW_SINCE(2, 2, 9, 22, 0x53au, 0x4f5), 0x10000000u, s_map_done, s_map_done_s);
+    NAV_LOG(4, s_map_fn, G2_FW_SINCE(2, 2, 10, 10, 1348u, G2_FW_SINCE(2, 2, 9, 22, 0x53au, 0x4f5)), 0x10000000u, s_map_done, s_map_done_s);
     return 0;
 }
 
@@ -694,7 +694,7 @@ void navigation_ui_create_break_exit_page_5476e4(void)
     void *label;
 
     /* 2.2.9.22 0x55f640: line 1344 (0x54c is the new method-switch page below). */
-    NAV_LOG(4, s_break_fn, G2_FW_SINCE(2, 2, 9, 22, 0x540u, 0x4fb), 0x10000000u, s_break_msg, s_break_msg_s);
+    NAV_LOG(4, s_break_fn, G2_FW_SINCE(2, 2, 10, 10, 1354u, G2_FW_SINCE(2, 2, 9, 22, 0x540u, 0x4fb)), 0x10000000u, s_break_msg, s_break_msg_s);
     label = status_label();
     audio_uart_page_49942e(label, localized(key_timeout));
     label_font_white(label);
@@ -712,7 +712,7 @@ void navigation_ui_create_method_switch_exit_page_55f704(void)
 {
     void *label;
 
-    NAV_LOG(4, s_switch_fn, 0x54cu, 0x10000000u, s_switch_msg, s_switch_msg_s);
+    NAV_LOG(4, s_switch_fn, G2_FW_SINCE(2, 2, 10, 10, 1366u, 0x54cu), 0x10000000u, s_switch_msg, s_switch_msg_s);
     label = status_label();
     audio_uart_page_49942e(label, localized(key_switch_failed));
     label_font_white(label);
@@ -723,7 +723,7 @@ void navigation_ui_create_none_location_list_page_5477ac(void)
 {
     void *label;
 
-    NAV_LOG(4, s_none_fn, G2_FW_SINCE(2, 2, 9, 22, 0x558u, 0x507), 0x10000000u, s_none_msg, s_none_msg_s);
+    NAV_LOG(4, s_none_fn, G2_FW_SINCE(2, 2, 10, 10, 1378u, G2_FW_SINCE(2, 2, 9, 22, 0x558u, 0x507)), 0x10000000u, s_none_msg, s_none_msg_s);
     if (g2_navigation_page_root_20074718 != NULL)
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
     label = audio_uart_page_499416(g2_navigation_page_root_20074718);
@@ -743,7 +743,7 @@ void navigation_ui_startup_failed_exit_page_54787c(uint32_t reason)
     void *label;
     const char *key;
 
-    NAV_LOG(4, s_failed_fn, G2_FW_SINCE(2, 2, 9, 22, 0x569, 0x518), 0x10000000u, s_failed_msg, s_failed_msg_s);
+    NAV_LOG(4, s_failed_fn, G2_FW_SINCE(2, 2, 10, 10, 1395u, G2_FW_SINCE(2, 2, 9, 22, 0x569, 0x518)), 0x10000000u, s_failed_msg, s_failed_msg_s);
     label = status_label();
     switch (reason) {
     case 2u:
@@ -774,7 +774,7 @@ void navigation_ui_completed_exit_page_5479c8(void)
 {
     void *label;
 
-    NAV_LOG(4, s_completed_fn, G2_FW_SINCE(2, 2, 9, 22, 0x58au, 0x536), 0x10000000u, s_completed_msg, s_completed_msg_s);
+    NAV_LOG(4, s_completed_fn, G2_FW_SINCE(2, 2, 10, 10, 1428u, G2_FW_SINCE(2, 2, 9, 22, 0x58au, 0x536)), 0x10000000u, s_completed_msg, s_completed_msg_s);
     label = status_label();
     audio_uart_page_49942e(label, localized(key_complete));
     label_font_white(label);

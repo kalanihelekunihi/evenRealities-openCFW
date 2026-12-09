@@ -404,7 +404,7 @@ uint8_t navigation_app_is_4_or_7_55d338(uint32_t app)
 void navigation_ui_start_exit_fadeout_55d34a(void)
 {
     if (g2_navigation_page_root_20074718 == NULL) {
-        NAV_EXIT_LOG(1u, fn_start_exit_fadeout, 90u, 0x04000000u, "nav root obj is NULL, skip exit fadeout");
+        NAV_EXIT_LOG(1u, fn_start_exit_fadeout, G2_FW_SINCE(2, 2, 10, 10, 93u, 90u), 0x04000000u, "nav root obj is NULL, skip exit fadeout");
         return;
     }
     audio_uart_display_audio_reset_441488(g2_navigation_page_root_20074718, 0xffu, 0u);
@@ -415,7 +415,7 @@ void navigation_ui_start_exit_fadeout_55d34a(void)
 void navigation_ui_request_exit_55d3ae(void)
 {
     if (g2_nav_fadeout_pending_2007472c == 1u) {
-        NAV_EXIT_LOG(3u, fn_request_exit, 109u, 0x0c000000u, "navigation exit already in progress, drop this request");
+        NAV_EXIT_LOG(3u, fn_request_exit, G2_FW_SINCE(2, 2, 10, 10, 112u, 109u), 0x0c000000u, "navigation exit already in progress, drop this request");
         return;
     }
     g2_nav_fadeout_pending_2007472c = 1u;
@@ -423,10 +423,10 @@ void navigation_ui_request_exit_55d3ae(void)
     uint32_t foreground = 0u;
     (void)audio_get_running_app_ids(&background, &foreground);
     if (audio_uart_device_role_get() == 1u && foreground != 0u && navigation_app_is_4_or_7_55d338(foreground) == 0u) {
-        NAV_EXIT_LOG(3u, fn_request_exit, 120u, 0x0c400000u,
+        NAV_EXIT_LOG(3u, fn_request_exit, G2_FW_SINCE(2, 2, 10, 10, 123u, 120u), 0x0c400000u,
                      "foreground app(%d) exist, stop it before background fadeout", foreground);
         if (audio_uart_master_display_stop((uint16_t)foreground, 0u, 0u, 0u) != 0)
-            NAV_EXIT_LOG(1u, fn_request_exit, 123u, 0x04400000u, "stop foreground app(%d) failed", foreground);
+            NAV_EXIT_LOG(1u, fn_request_exit, G2_FW_SINCE(2, 2, 10, 10, 126u, 123u), 0x04400000u, "stop foreground app(%d) failed", foreground);
     }
     navigation_ui_start_exit_fadeout_55d34a();
 }
@@ -656,11 +656,11 @@ static void navigation_state_cb_561c24(int32_t which)
     case 3: {
         const uint32_t req = menu_cb_begin_loading_4685ce();
         if (req == 0u) {
-            NAV_FN_LOG(2u, fn_state_cb, 0x8c9u, 0x08000000u, "navigation_state_cb: begin_loading failed");
+            NAV_FN_LOG(2u, fn_state_cb, G2_FW_SINCE(2, 2, 10, 10, 2261u, 0x8c9u), 0x08000000u, "navigation_state_cb: begin_loading failed");
         } else {
             g2_navigation_menu_req_20076b1c = req;
             g2_navigation_pending_method_20076b20 = (uint32_t)which - 1u;
-            NAV_FN_LOG(3u, fn_state_cb, 0x8cfu, 0x0c400000u, "navigation_state_cb: g_navigation_pending_method = %d",
+            NAV_FN_LOG(3u, fn_state_cb, G2_FW_SINCE(2, 2, 10, 10, 2267u, 0x8cfu), 0x0c400000u, "navigation_state_cb: g_navigation_pending_method = %d",
                        g2_navigation_pending_method_20076b20);
             g2_navigation_menu_req_tick_20076b24 = osKernelGetTickCount();
         }
@@ -678,7 +678,7 @@ static void navigation_state_cb_561c24(int32_t which)
         break;
     }
     default:
-        NAV_FN_LOG(2u, fn_state_cb, 0x8e7u, 0x08400000u, "navigation_state_cb: unknown which: %d", which);
+        NAV_FN_LOG(2u, fn_state_cb, G2_FW_SINCE(2, 2, 10, 10, 2291u, 0x8e7u), 0x08400000u, "navigation_state_cb: unknown which: %d", which);
         break;
     }
 }
@@ -688,7 +688,7 @@ int32_t navigation_ui_rebuild_map_page_from_cache_561e60(void)
 {
     g2_navigation_ui_data_t *const nav = &g2_navigation_ui_data_202c0d70;
     if (g2_navigation_map_cache_ready_922 == 0u || nav->info.valid != 1u) {
-        NAV_FN_LOG(2u, fn_rebuild, 0x920u, 0x08800000u,
+        NAV_FN_LOG(2u, fn_rebuild, G2_FW_SINCE(2, 2, 10, 10, 2348u, 0x920u), 0x08800000u,
                    "rebuild map page: cache unavailable (ready=%d, basic_valid=%d)", g2_navigation_map_cache_ready_922,
                    nav->info.valid);
         return 0;
@@ -702,7 +702,7 @@ int32_t navigation_ui_rebuild_map_page_from_cache_561e60(void)
     g2_nav_container_b_shown_2007473c = 0u;
     g2_nav_animation_running_20074fec = 0u;
     nav_map_menu_register();
-    NAV_FN_LOG(3u, fn_rebuild, 0x943u, 0x0cc00000u,
+    NAV_FN_LOG(3u, fn_rebuild, G2_FW_SINCE(2, 2, 10, 10, 2383u, 0x943u), 0x0cc00000u,
                "rebuild map page from cache: back to MAP_DISP (method=%u, mini=%d, max=%d)",
                nav->info.navigate_work_method, nav->mini_map_ready, nav->max_map_ready);
     return 1;
@@ -712,18 +712,18 @@ int32_t navigation_ui_rebuild_map_page_from_cache_561e60(void)
 void nav_handle_menu_timeout_562014(uint32_t req)
 {
     if (req == 0u || req != g2_navigation_menu_req_20076b1c) {
-        NAV_FN_LOG(2u, fn_menu_timeout, 0x952u, 0x08800000u,
+        NAV_FN_LOG(2u, fn_menu_timeout, G2_FW_SINCE(2, 2, 10, 10, 2398u, 0x952u), 0x08800000u,
                    "nav_handle_menu_timeout: already handled or stale (req=%u, cur=%u), skip", req,
                    g2_navigation_menu_req_20076b1c);
         return;
     }
-    NAV_FN_LOG(2u, fn_menu_timeout, 0x955u, 0x08400000u, "navigation: menu loading timeout, req=%u", req);
+    NAV_FN_LOG(2u, fn_menu_timeout, G2_FW_SINCE(2, 2, 10, 10, 2401u, 0x955u), 0x08400000u, "navigation: menu loading timeout, req=%u", req);
     g2_navigation_menu_req_20076b1c = 0u;
     g2_navigation_pending_method_20076b20 = 0u;
-    NAV_FN_LOG(3u, fn_menu_timeout, 0x958u, 0x0c400000u, "nav_handle_menu_timeout: g_navigation_pending_method = %d",
+    NAV_FN_LOG(3u, fn_menu_timeout, G2_FW_SINCE(2, 2, 10, 10, 2404u, 0x958u), 0x0c400000u, "nav_handle_menu_timeout: g_navigation_pending_method = %d",
                g2_navigation_pending_method_20076b20);
     if (g2_navigation_ui_state_20074fed == NAV_STATE_ROUTE_LOADING) {
-        NAV_FN_LOG(3u, fn_menu_timeout, 0x95au, 0x0c000000u, "nav_handle_menu_timeout: jump to error page");
+        NAV_FN_LOG(3u, fn_menu_timeout, G2_FW_SINCE(2, 2, 10, 10, 2406u, 0x95au), 0x0c000000u, "nav_handle_menu_timeout: jump to error page");
         audio_uart_page_44d878(g2_navigation_page_root_20074718);
         g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
         navigation_ui_create_method_switch_exit_page_55f704(); /* stock bl 0x55f704 at 0x562150 */
@@ -743,7 +743,7 @@ void navigation_menu_req_reset_56217a(void)
 /* 2.2.9.22 0x562190 navigation_menu_loading_timeout_cb: menu-framework deadline callback. */
 void navigation_menu_loading_timeout_cb_562190(uint32_t req)
 {
-    NAV_FN_LOG(3u, fn_timeout_cb, 0x971u, 0x0c000000u, "navigation_menu_loading_timeout_cb: nav_handle_menu_timeout");
+    NAV_FN_LOG(3u, fn_timeout_cb, G2_FW_SINCE(2, 2, 10, 10, 2429u, 0x971u), 0x0c000000u, "navigation_menu_loading_timeout_cb: nav_handle_menu_timeout");
     nav_handle_menu_timeout_562014(req);
 }
 
@@ -755,11 +755,11 @@ void navigation_menu_loading_fallback_tick_5621e8(void)
         return;
     const uint32_t elapsed = osKernelGetTickCount() - g2_navigation_menu_req_tick_20076b24;
     if (elapsed < NAV_MENU_FALLBACK_MS) {
-        NAV_FN_LOG(3u, fn_fallback_tick, 0x980u, 0x0c000000u,
+        NAV_FN_LOG(3u, fn_fallback_tick, G2_FW_SINCE(2, 2, 10, 10, 2444u, 0x980u), 0x0c000000u,
                    "navigation_menu_loading_fallback_tick: elapsed < NAV_MENU_LOADING_FALLBACK_MS");
         return;
     }
-    NAV_FN_LOG(2u, fn_fallback_tick, 0x983u, 0x08400000u,
+    NAV_FN_LOG(2u, fn_fallback_tick, G2_FW_SINCE(2, 2, 10, 10, 2447u, 0x983u), 0x08400000u,
                "navigation: menu loading fallback timeout fired (elapsed=%u ms)", elapsed);
     uint8_t msg[6];
     aeabi_memset_43c0e4(msg, sizeof msg, 0);
@@ -779,7 +779,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     /* 2.2.9.22 prologue (0x5623aa): NULL / short packets are rejected; the value word is read only when present. */
     if (data == NULL || length < 2u) {
-        NAV_FN_LOG(1u, fn_reflash, 0x991u, 0x04400000u, "navigation_ui_reflash_page_handler: bad packet (len=%d)",
+        NAV_FN_LOG(1u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2461u, 0x991u), 0x04400000u, "navigation_ui_reflash_page_handler: bad packet (len=%d)",
                    (uint32_t)length);
         return -1;
     }
@@ -802,13 +802,13 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                                     ((uint32_t)data[4] << 16) | ((uint32_t)data[5] << 24));
 #endif
 
-    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0x9a3u, 0x84eu), 0x10800000u, msg_cmd_input_value, (uint32_t)cmd, value);
+    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2479u, G2_FW_SINCE(2, 2, 9, 22, 0x9a3u, 0x84eu)), 0x10800000u, msg_cmd_input_value, (uint32_t)cmd, value);
 
     if (cmd == NAV_CMD_HEARTBEAT || length != 0u) {
         g2_nav_var_20002cfc = NAV_HEARTBEAT_RELOAD;
         if (cmd == NAV_CMD_HEARTBEAT) {
             navigation_send_type_0_shared(input);
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0x9a9u, 0x854u), 0x10000000u, msg_heartbeat_cmd);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2485u, G2_FW_SINCE(2, 2, 9, 22, 0x9a9u, 0x854u)), 0x10000000u, msg_heartbeat_cmd);
         }
     }
 
@@ -817,27 +817,27 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
     if (cmd == NAV_CMD_SWITCH_RESPONSE) {
         const uint8_t status = data[2];
         const uint32_t method = g2_navigation_pending_method_20076b20;
-        NAV_FN_LOG(3u, fn_reflash, 0x9b5u, 0x0c800000u, "switch transport method response: status=%d, method=%d",
+        NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2497u, 0x9b5u), 0x0c800000u, "switch transport method response: status=%d, method=%d",
                    (uint32_t)status, method);
         if (status == 0u && method - 1u < 2u) {
             g2_navigation_ui_data_202c0d70.info.navigate_work_method = method;
             if (audio_uart_device_role_get() == 1u) {
-                NAV_FN_LOG(3u, fn_reflash, 0x9b9u, 0x0c000000u, "switch transport method response: success");
+                NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2501u, 0x9b9u), 0x0c000000u, "switch transport method response: success");
                 menu_item_report_done_46888c(navigation_menu_req_get_561c0c());
             }
             menu_submenu_set_selected_4688ba(&g2_navigation_menu_nodes_200034f0[0], (int8_t)(method - 1u));
         } else {
             if (audio_uart_device_role_get() == 1u) {
-                NAV_FN_LOG(3u, fn_reflash, 0x9bfu, 0x0c000000u, "switch transport method response: failed");
+                NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2507u, 0x9bfu), 0x0c000000u, "switch transport method response: failed");
                 menu_item_report_value_46889a(navigation_menu_req_get_561c0c(), 0u);
             }
             if (g2_navigation_ui_state_20074fed == NAV_STATE_ROUTE_LOADING) {
                 if (navigation_ui_rebuild_map_page_from_cache_561e60() != 0) {
-                    NAV_FN_LOG(3u, fn_reflash, 0x9c6u, 0x0c000000u,
+                    NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2514u, 0x9c6u), 0x0c000000u,
                                "switch transport method response: rebuild map page from cache");
                     g2_nav_compass_shown_20074fee = g2_navigation_ui_data_202c0d70.mini_map_ready;
                 } else {
-                    NAV_FN_LOG(3u, fn_reflash, 0x9c9u, 0x0c000000u,
+                    NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2517u, 0x9c9u), 0x0c000000u,
                                "switch transport method response: jump to error page");
                     audio_uart_page_44d878(g2_navigation_page_root_20074718);
                     g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
@@ -850,7 +850,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         }
         (void)navigation_send_type_19_shared_59ed14(input, 0u);
         g2_navigation_pending_method_20076b20 = 0u;
-        NAV_FN_LOG(3u, fn_reflash, 0x9d5u, 0x0c400000u,
+        NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2529u, 0x9d5u), 0x0c400000u,
                    "navigation_ui_reflash_page_handler: g_navigation_pending_method = %d",
                    g2_navigation_pending_method_20076b20);
         g2_navigation_menu_req_20076b1c = 0u;
@@ -863,12 +863,12 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
     }
 #endif
 
-    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0x9e0u, 0x858u), 0x10400000u, msg_ui_state, (uint32_t)g2_navigation_ui_state_20074fed);
+    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2540u, G2_FW_SINCE(2, 2, 9, 22, 0x9e0u, 0x858u)), 0x10400000u, msg_ui_state, (uint32_t)g2_navigation_ui_state_20074fed);
 
     switch (g2_navigation_ui_state_20074fed) {
     case NAV_STATE_IDLE:
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0x9e6u, 0x85eu), 0x10000000u, msg_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2546u, G2_FW_SINCE(2, 2, 9, 22, 0x9e6u, 0x85eu)), 0x10000000u, msg_input_event);
             if (input == NAV_INPUT_DOUBLE_CLICK) {
                 system_close_page_factory_0046ae9c(1u, NAV_APP_ID);
                 return 0;
@@ -887,42 +887,42 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             if (g2_nav_list_event_fifo_20074738 == NULL) {
                 g2_nav_list_event_fifo_20074738 = ui_common_api_fn_00509c1c();
                 if (g2_nav_list_event_fifo_20074738 == NULL) {
-                    NAV_LOG(1u, G2_FW_SINCE(2, 2, 9, 22, 0x9fcu, 0x874u), 0x04000000u, msg_fifo_create_failed);
+                    NAV_LOG(1u, G2_FW_SINCE(2, 2, 10, 10, 2568u, G2_FW_SINCE(2, 2, 9, 22, 0x9fcu, 0x874u)), 0x04000000u, msg_fifo_create_failed);
                     return 0;
                 }
             }
         } else if (cmd == NAV_CMD_NONE_LOCATION_LIST) {
-            NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 0xa01u, 0x879u), 0x0c000000u, msg_none_location_list);
+            NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 2573u, G2_FW_SINCE(2, 2, 9, 22, 0xa01u, 0x879u)), 0x0c000000u, msg_none_location_list);
             g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
             nav_write_exit_record(2u);
             navigation_ui_create_none_location_list_page_5477ac();
             g2_nav_var_2007474c = 1u;
             g2_nav_var_20074748 = NAV_EXIT_COUNTDOWN;
         } else if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT) {
-            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 9, 22, 0xa08u, 0x880u), 0);
+            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 10, 10, 2580u, G2_FW_SINCE(2, 2, 9, 22, 0xa08u, 0x880u)), 0);
         } else if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
             nav_write_exit_record(2u);
             NAV_FADEOUT_PENDING_SET();
         } else if (cmd == NAV_CMD_SYSTEM_EXIT) {
-            nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xa15u, 0x88eu));
+            nav_system_exit(G2_FW_SINCE(2, 2, 10, 10, 2593u, G2_FW_SINCE(2, 2, 9, 22, 0xa15u, 0x88eu)));
         }
         break;
 
     case NAV_STATE_LOCATION_LIST:
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa20u, 0x89au), 0x10000000u, msg_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2604u, G2_FW_SINCE(2, 2, 9, 22, 0xa20u, 0x89au)), 0x10000000u, msg_input_event);
             if (input == NAV_INPUT_DOUBLE_CLICK) {
                 system_close_page_factory_0046ae9c(1u, NAV_APP_ID);
                 return 0;
             }
         }
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa29u, 0x8a3u), 0x10000000u, msg_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2613u, G2_FW_SINCE(2, 2, 9, 22, 0xa29u, 0x8a3u)), 0x10000000u, msg_input_event);
             if (input == NAV_INPUT_CLICK) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa2bu, 0x8a5u), 0x10000000u, msg_clicked_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2615u, G2_FW_SINCE(2, 2, 9, 22, 0xa2bu, 0x8a5u)), 0x10000000u, msg_clicked_event);
                 if (g2_navigation_location_animating_20074fe8 == 1u) {
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa2du, 0x8a7u), 0x10000000u, msg_anim_running_push);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2617u, G2_FW_SINCE(2, 2, 9, 22, 0xa2du, 0x8a7u)), 0x10000000u, msg_anim_running_push);
                     (void)ui_common_api_fn_00509ca2(g2_nav_list_event_fifo_20074738, &input, 1u);
                 } else {
                     navigation_inject_event_54cfd0(2u);
@@ -935,42 +935,42 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                     (void)navigation_ui_create_mode_list_page_548b98();
                 }
             } else if (input == NAV_INPUT_SCROLL_UP) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa3du, 0x8b7u), 0x10000000u, msg_scroll_up_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2633u, G2_FW_SINCE(2, 2, 9, 22, 0xa3du, 0x8b7u)), 0x10000000u, msg_scroll_up_event);
                 if (g2_navigation_location_animating_20074fe8 == 1u) {
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa3fu, 0x8b9u), 0x10000000u, msg_anim_running_push);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2635u, G2_FW_SINCE(2, 2, 9, 22, 0xa3fu, 0x8b9u)), 0x10000000u, msg_anim_running_push);
                     (void)ui_common_api_fn_00509ca2(g2_nav_list_event_fifo_20074738, &input, 1u);
                 } else {
                     navigation_inject_event_54cfd0(1u);
                 }
             } else if (input == NAV_INPUT_SCROLL_DOWN) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa45u, 0x8bfu), 0x10000000u, msg_scroll_down_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2641u, G2_FW_SINCE(2, 2, 9, 22, 0xa45u, 0x8bfu)), 0x10000000u, msg_scroll_down_event);
                 if (g2_navigation_location_animating_20074fe8 == 1u) {
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa47u, 0x8c1u), 0x10000000u, msg_anim_running_push);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2643u, G2_FW_SINCE(2, 2, 9, 22, 0xa47u, 0x8c1u)), 0x10000000u, msg_anim_running_push);
                     (void)ui_common_api_fn_00509ca2(g2_nav_list_event_fifo_20074738, &input, 1u);
                 } else {
                     navigation_inject_event_54cfd0(0u);
                 }
             }
         } else if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT) {
-            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 9, 22, 0xa4eu, 0x8c8u), 0);
+            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 10, 10, 2650u, G2_FW_SINCE(2, 2, 9, 22, 0xa4eu, 0x8c8u)), 0);
         } else if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
             nav_write_exit_record(2u);
             NAV_FADEOUT_PENDING_SET();
         } else if (cmd == NAV_CMD_SYSTEM_EXIT) {
-            nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xa5bu, 0x8d6u));
+            nav_system_exit(G2_FW_SINCE(2, 2, 10, 10, 2663u, G2_FW_SINCE(2, 2, 9, 22, 0xa5bu, 0x8d6u)));
         } else {
-            NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 0xa5fu, 0x8dbu), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
+            NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 2667u, G2_FW_SINCE(2, 2, 9, 22, 0xa5fu, 0x8dbu)), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
         }
         break;
 
     case NAV_STATE_MODE_SELECT:
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa69u, 0x8e5u), 0x10000000u, msg_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2677u, G2_FW_SINCE(2, 2, 9, 22, 0xa69u, 0x8e5u)), 0x10000000u, msg_input_event);
             if (input == NAV_INPUT_DOUBLE_CLICK) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
                 /* 2.2.9.22 0x562f68: back to the location list, keeping the selected row in view. */
-                NAV_FN_LOG(3u, fn_reflash, 0xa6fu, 0x0c000000u,
+                NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2683u, 0xa6fu), 0x0c000000u,
                            "NAVIGATION_MODE_SELECT_PAGE: double click, back to location list");
                 g2_navigation_ui_state_20074fed = NAV_STATE_LOCATION_LIST;
                 g2_navigation_mode_animating_20074fe9 = 0u;
@@ -1006,16 +1006,16 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             }
         }
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa92u, 0x8efu), 0x10000000u, msg_mode_select_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2718u, G2_FW_SINCE(2, 2, 9, 22, 0xa92u, 0x8efu)), 0x10000000u, msg_mode_select_input_event);
             if (input == NAV_INPUT_CLICK) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa94u, 0x8f1u), 0x10000000u, msg_mode_select_clicked_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2720u, G2_FW_SINCE(2, 2, 9, 22, 0xa94u, 0x8f1u)), 0x10000000u, msg_mode_select_clicked_event);
                 if (g2_navigation_mode_animating_20074fe9 == 1u) {
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xa96u, 0x8f3u), 0x10000000u, msg_anim_running_push);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2722u, G2_FW_SINCE(2, 2, 9, 22, 0xa96u, 0x8f3u)), 0x10000000u, msg_anim_running_push);
                     (void)ui_common_api_fn_00509ca2(g2_nav_list_event_fifo_20074738, &input, 1u);
                 } else {
                     const char *name = (const char *)g2_nav_buf_200f4784;
                     mode_inject_event_54e1a8(2u);
-                    NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 0xa9au, 0x8f7u), 0x0cc00000u, msg_location_select, name,
+                    NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 2726u, G2_FW_SINCE(2, 2, 9, 22, 0xa9au, 0x8f7u)), 0x0cc00000u, msg_location_select, name,
                             g2_nav_var_20074754, (uint32_t)g2_nav_flag_20074fe7);
                     if (g2_navigation_page_root_20074718 != NULL)
                         audio_uart_page_44d878(g2_navigation_page_root_20074718);
@@ -1030,7 +1030,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                             audio_uart_page_45fffe(id_loading_walk, audio_uart_page_460084(id_loading_walk));
                         (void)g2_audio_dump_snprintf(g2_nav_temp_buf_200705ec, 0x100u, fmt_two_lines,
                                                      text, name);
-                        NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xaa8u, 0x905u), 0x10400000u, msg_temp_buf_loading_string,
+                        NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2740u, G2_FW_SINCE(2, 2, 9, 22, 0xaa8u, 0x905u)), 0x10400000u, msg_temp_buf_loading_string,
                                 g2_nav_temp_buf_200705ec);
                         audio_uart_page_49942e(label, g2_nav_temp_buf_200705ec);
                     } else if (g2_nav_flag_20074fe7 == NAV_MODE_BIKE) {
@@ -1038,7 +1038,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                             audio_uart_page_45fffe(id_loading_bike, audio_uart_page_460084(id_loading_bike));
                         (void)g2_audio_dump_snprintf(g2_nav_temp_buf_200705ec, 0x100u, fmt_two_lines,
                                                      text, name);
-                        NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xaadu, 0x90au), 0x10400000u, msg_temp_buf_loading_string,
+                        NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2745u, G2_FW_SINCE(2, 2, 9, 22, 0xaadu, 0x90au)), 0x10400000u, msg_temp_buf_loading_string,
                                 g2_nav_temp_buf_200705ec);
                         audio_uart_page_49942e(label, g2_nav_temp_buf_200705ec);
                     }
@@ -1067,67 +1067,67 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                     }
                 }
             } else if (input == NAV_INPUT_SCROLL_UP) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xaceu, 0x92bu), 0x10000000u, msg_scroll_up_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2778u, G2_FW_SINCE(2, 2, 9, 22, 0xaceu, 0x92bu)), 0x10000000u, msg_scroll_up_event);
                 if (g2_navigation_mode_animating_20074fe9 == 1u) {
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xad0u, 0x92du), 0x10000000u, msg_anim_running_push);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2780u, G2_FW_SINCE(2, 2, 9, 22, 0xad0u, 0x92du)), 0x10000000u, msg_anim_running_push);
                     (void)ui_common_api_fn_00509ca2(g2_nav_list_event_fifo_20074738, &input, 1u);
                 } else {
                     mode_inject_event_54e1a8(1u);
                 }
             } else if (input == NAV_INPUT_SCROLL_DOWN) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xad6u, 0x933u), 0x10000000u, msg_scroll_down_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2786u, G2_FW_SINCE(2, 2, 9, 22, 0xad6u, 0x933u)), 0x10000000u, msg_scroll_down_event);
                 if (g2_navigation_mode_animating_20074fe9 == 1u) {
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xad8u, 0x935u), 0x10000000u, msg_anim_running_push);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2788u, G2_FW_SINCE(2, 2, 9, 22, 0xad8u, 0x935u)), 0x10000000u, msg_anim_running_push);
                     (void)ui_common_api_fn_00509ca2(g2_nav_list_event_fifo_20074738, &input, 1u);
                 } else {
                     mode_inject_event_54e1a8(0u);
                 }
             }
         } else if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT) {
-            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 9, 22, 0xadfu, 0x93cu), 0);
+            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 10, 10, 2795u, G2_FW_SINCE(2, 2, 9, 22, 0xadfu, 0x93cu)), 0);
         } else if (cmd == NAV_CMD_EXIT) {
             nav_exit_fadeout(input);
             NAV_FADEOUT_PENDING_SET();
             nav_write_exit_record(2u);
         } else if (cmd == NAV_CMD_SYSTEM_EXIT) {
-            nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xaf1u, 0x94fu));
+            nav_system_exit(G2_FW_SINCE(2, 2, 10, 10, 2813u, G2_FW_SINCE(2, 2, 9, 22, 0xaf1u, 0x94fu)));
         } else {
-            NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 0xaf5u, 0x954u), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
+            NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 2817u, G2_FW_SINCE(2, 2, 9, 22, 0xaf5u, 0x954u)), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
         }
         break;
 
     case NAV_STATE_CALIBRATE:
         if (cmd == NAV_CMD_BMP_FORCE_SYNC) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb00u, 0x95fu), 0x10000000u, msg_bmp_force_sync_cmd);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2828u, G2_FW_SINCE(2, 2, 9, 22, 0xb00u, 0x95fu)), 0x10000000u, msg_bmp_force_sync_cmd);
             g2_generic_animation_t *anim = g2_nav_calibrate_anim_20074750;
             if (anim != NULL && audio_terminal_ui_object_valid_43e2ea(anim->image) != 0u &&
                 generic_animation_get_frame_463fa4(anim) != data[1])
                 generic_animation_set_frame_463f5c(anim, data[1]);
         }
         if (cmd == NAV_CMD_CALIBRATION_COMPLETE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb09u, 0x968u), 0x10000000u, msg_calibration_complete);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2837u, G2_FW_SINCE(2, 2, 9, 22, 0xb09u, 0x968u)), 0x10000000u, msg_calibration_complete);
             g2_navigation_ui_state_20074fed = NAV_STATE_ROUTE_LOADING;
             navigation_send_type_17_allocating();
             break;
         }
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb10u, 0x96fu), 0x10000000u, msg_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2844u, G2_FW_SINCE(2, 2, 9, 22, 0xb10u, 0x96fu)), 0x10000000u, msg_input_event);
             if (input == NAV_INPUT_DOUBLE_CLICK) {
                 system_close_page_factory_0046ae9c(1u, NAV_APP_ID);
                 return 0;
             }
         }
         if (cmd == NAV_CMD_MINI_MAP_FILE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb23u, 0x982u), 0x10000000u, msg_mini_map_file);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2863u, G2_FW_SINCE(2, 2, 9, 22, 0xb23u, 0x982u)), 0x10000000u, msg_mini_map_file);
             store_mini_map_data_549708();
             g2_nav_compass_shown_20074fee = 1u;
         }
         if (cmd == NAV_CMD_MAX_MAP_FILE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb2bu, 0x98au), 0x10000000u, msg_max_map_file);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2871u, G2_FW_SINCE(2, 2, 9, 22, 0xb2bu, 0x98au)), 0x10000000u, msg_max_map_file);
             store_max_map_data_549994();
         }
         if (cmd == NAV_CMD_ERROR_INFO) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb30u, 0x98fu), 0x10000000u, msg_error_info_msg);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2876u, G2_FW_SINCE(2, 2, 9, 22, 0xb30u, 0x98fu)), 0x10000000u, msg_error_info_msg);
             g2_navigation_ui_state_20074fed = NAV_STATE_EXIT_PAGE;
             nav_write_exit_record(2u);
             generic_animation_destroy_463e1c(g2_nav_calibrate_anim_20074750, 1u);
@@ -1145,7 +1145,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             nav_write_exit_record(2u);
         }
         if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb45u, 0x9a5u), 0x10000000u, msg_heartbeat_timeout);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2897u, G2_FW_SINCE(2, 2, 9, 22, 0xb45u, 0x9a5u)), 0x10000000u, msg_heartbeat_timeout);
             audio_uart_page_44d878(g2_navigation_page_root_20074718);
             g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
             nav_write_exit_record(3u);
@@ -1156,25 +1156,25 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             g2_nav_var_20074748 = NAV_EXIT_COUNTDOWN;
         }
         if (cmd == NAV_CMD_SYSTEM_EXIT)
-            nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xb51u, 0x9b1u));
+            nav_system_exit(G2_FW_SINCE(2, 2, 10, 10, 2909u, G2_FW_SINCE(2, 2, 9, 22, 0xb51u, 0x9b1u)));
         break;
 
     case NAV_STATE_ROUTE_LOADING:
         if (cmd == NAV_CMD_FORCE_CALIBRATION) {
-            NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 0xb5cu, 0x9bdu), 0x0c000000u, msg_force_calibration);
+            NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 2920u, G2_FW_SINCE(2, 2, 9, 22, 0xb5cu, 0x9bdu)), 0x0c000000u, msg_force_calibration);
             g2_navigation_ui_state_20074fed = NAV_STATE_CALIBRATE;
             (void)navigation_ui_create_calibrate_compass_page_546620();
             return 0;
         }
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb63u, 0x9c4u), 0x10000000u, msg_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2927u, G2_FW_SINCE(2, 2, 9, 22, 0xb63u, 0x9c4u)), 0x10000000u, msg_input_event);
             if (input == NAV_INPUT_COMPASS) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb66u, 0x9c7u), 0x10000000u, msg_compass_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2930u, G2_FW_SINCE(2, 2, 9, 22, 0xb66u, 0x9c7u)), 0x10000000u, msg_compass_event);
                 if (g2_nav_compass_enabled_20074808 != 1u)
                     return 0;
                 g2_nav_compass_heading_2007480c = value;
                 navigation_send_type_15_allocating(g2_nav_compass_heading_2007480c);
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb6au, 0x9cbu), 0x10400000u, msg_update_compass_value,
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2934u, G2_FW_SINCE(2, 2, 9, 22, 0xb6au, 0x9cbu)), 0x10400000u, msg_update_compass_value,
                         g2_nav_compass_heading_2007480c);
                 return 0;
             }
@@ -1184,7 +1184,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             }
         }
         if (cmd == NAV_CMD_BASIC_INFO) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xb78u, 0x9d9u), 0x10000000u, msg_basic_info);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2948u, G2_FW_SINCE(2, 2, 9, 22, 0xb78u, 0x9d9u)), 0x10000000u, msg_basic_info);
             navigation_ui_sync_navigation_info_5495a8();
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
             /* 2.2.10.10 0x566662: once the map state has been entered, a basic info whose map reflash index is
@@ -1217,7 +1217,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             const uint32_t method = g2_navigation_ui_data_202c0d70.info.navigate_work_method;
             if (method == NAV_MODE_WALK || method == NAV_MODE_BIKE) {
                 if (g2_navigation_menu_req_20076b1c != 0u) {
-                    NAV_FN_LOG(2u, fn_reflash, 0xb9au, 0x08400000u,
+                    NAV_FN_LOG(2u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 2991u, 0xb9au), 0x08400000u,
                                "map entry: consume in-flight switch pairing (req=%u)", g2_navigation_menu_req_20076b1c);
                     g2_navigation_menu_req_20076b1c = 0u;
                     g2_navigation_pending_method_20076b20 = 0u;
@@ -1225,10 +1225,10 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                 menu_submenu_set_selected_4688ba(&g2_navigation_menu_nodes_200034f0[0], (int8_t)(method - 1u));
             }
 #endif
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xba2u, 0x9e7u), 0x10000000u, msg_create_map_page);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2999u, G2_FW_SINCE(2, 2, 9, 22, 0xba2u, 0x9e7u)), 0x10000000u, msg_create_map_page);
         }
         if (cmd == NAV_CMD_MINI_MAP_FILE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xba6u, 0x9ebu), 0x10000000u, msg_mini_map_file);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3003u, G2_FW_SINCE(2, 2, 9, 22, 0xba6u, 0x9ebu)), 0x10000000u, msg_mini_map_file);
             store_mini_map_data_549708();
             if (g2_navigation_ui_data_202c0d70.mini_map_ready == 1u) {
                 if (g2_nav_a_loading_label_200747ec != NULL &&
@@ -1238,7 +1238,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             }
         }
         if (cmd == NAV_CMD_MAX_MAP_FILE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xbb3u, 0x9f7u), 0x10000000u, msg_max_map_file);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3016u, G2_FW_SINCE(2, 2, 9, 22, 0xbb3u, 0x9f7u)), 0x10000000u, msg_max_map_file);
             store_max_map_data_549994();
             if (g2_navigation_ui_data_202c0d70.max_map_ready == 1u) {
                 if (g2_nav_b_loading_label_20074780 != NULL &&
@@ -1251,7 +1251,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             }
         }
         if (cmd == NAV_CMD_ERROR_INFO) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xbc0u, 0xa04u), 0x10000000u, msg_error_info_msg);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3029u, G2_FW_SINCE(2, 2, 9, 22, 0xbc0u, 0xa04u)), 0x10000000u, msg_error_info_msg);
             g2_navigation_ui_state_20074fed = NAV_STATE_EXIT_PAGE;
             nav_write_exit_record(2u);
             g2_nav_var_2007474c = 1u;
@@ -1272,7 +1272,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT) {
             /* 2.2.9.22 0x564116: the calibration animation is dropped before the root is cleaned. */
-            NAV_LOG(4u, 0xbdfu, 0x10000000u, msg_heartbeat_timeout);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3060u, 0xbdfu), 0x10000000u, msg_heartbeat_timeout);
             nav_calibrate_anim_drop();
             audio_uart_page_44d878(g2_navigation_page_root_20074718);
             g2_navigation_ui_state_20074fed = NAV_STATE_BREAK_EXIT;
@@ -1286,9 +1286,9 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             nav_heartbeat_timeout(0xa1eu, 1);
 #endif
         if (cmd == NAV_CMD_SYSTEM_EXIT)
-            nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xbeeu, 0xa28u));
+            nav_system_exit(G2_FW_SINCE(2, 2, 10, 10, 3075u, G2_FW_SINCE(2, 2, 9, 22, 0xbeeu, 0xa28u)));
         else
-            NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 0xbf2u, 0xa2du), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
+            NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 3079u, G2_FW_SINCE(2, 2, 9, 22, 0xbf2u, 0xa2du)), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
         break;
 
     case NAV_STATE_MAP:
@@ -1302,17 +1302,17 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         if (cmd == NAV_CMD_END_SESSION || cmd == NAV_CMD_MODE_CHANGE) {
             const char *key;
             if (cmd == NAV_CMD_END_SESSION) {
-                NAV_FN_LOG(4u, fn_reflash, 0xbfbu, 0x10000000u,
+                NAV_FN_LOG(4u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 3088u, 0xbfbu), 0x10000000u,
                            "navigation_ui_reflash_page_handler: receive running end session");
                 if (g2_navigation_menu_req_20076b1c != 0u) {
-                    NAV_FN_LOG(2u, fn_reflash, 0xbffu, 0x08400000u,
+                    NAV_FN_LOG(2u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 3092u, 0xbffu), 0x08400000u,
                                "end session: cancel in-flight switch pairing (req=%u)", g2_navigation_menu_req_20076b1c);
                     g2_navigation_menu_req_20076b1c = 0u;
                     g2_navigation_pending_method_20076b20 = 0u;
                 }
                 key = nav_id_start;
             } else {
-                NAV_FN_LOG(4u, fn_reflash, 0xc13u, 0x10000000u,
+                NAV_FN_LOG(4u, fn_reflash, G2_FW_SINCE(2, 2, 10, 10, 3112u, 0xc13u), 0x10000000u,
                            "navigation_ui_reflash_page_handler: receive running mode change");
                 key = nav_id_switching_travel_mode;
             }
@@ -1330,23 +1330,23 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                 g2_navigation_ui_state_20074fed = NAV_STATE_ROUTE_LOADING;
             }
             menu_set_custom_46319e(NULL, 0u, NAV_MENU_OWNER, 1u);
-            NAV_FN_LOG(4u, fn_reflash, cmd == NAV_CMD_END_SESSION ? 0xc0eu : 0xc1eu, 0x10000000u,
+            NAV_FN_LOG(4u, fn_reflash, cmd == NAV_CMD_END_SESSION ? G2_FW_SINCE(2, 2, 10, 10, 3107u, 0xc0eu) : G2_FW_SINCE(2, 2, 10, 10, 3123u, 0xc1eu), 0x10000000u,
                        "navigation_ui_reflash_page_handler: jump to wait map data page");
             return 0;
         }
 #endif
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc23u, 0xa36u), 0x10000000u, msg_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3128u, G2_FW_SINCE(2, 2, 9, 22, 0xc23u, 0xa36u)), 0x10000000u, msg_input_event);
             if (input == NAV_INPUT_DOUBLE_CLICK) {
                 system_close_page_factory_0046ae9c(1u, NAV_APP_ID);
                 return 0;
             }
         }
         if (cmd == NAV_CMD_BASIC_INFO) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc2du, 0xa40u), 0x10000000u, msg_basic_info);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3138u, G2_FW_SINCE(2, 2, 9, 22, 0xc2du, 0xa40u)), 0x10000000u, msg_basic_info);
             if ((uint8_t)audio_uart_lv_obj_has_flag_43e0e0(g2_nav_container_c_200747c8,
                                                            LV_OBJ_FLAG_HIDDEN) == 0u) {
-                NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 0xc30u, 0xa43u), 0x0c000000u, msg_basic_info_clear_label);
+                NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 3141u, G2_FW_SINCE(2, 2, 9, 22, 0xc30u, 0xa43u)), 0x0c000000u, msg_basic_info_clear_label);
                 audio_uart_page_43ded4(g2_nav_container_c_200747c8, LV_OBJ_FLAG_HIDDEN);
             }
             navigation_ui_sync_navigation_info_5495a8();
@@ -1363,7 +1363,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             navigation_ui_update_map_texts_5464b8();
         }
         if (cmd == NAV_CMD_MINI_MAP_FILE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc39u, 0xa4cu), 0x10000000u, msg_mini_map_file);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3154u, G2_FW_SINCE(2, 2, 9, 22, 0xc39u, 0xa4cu)), 0x10000000u, msg_mini_map_file);
             store_mini_map_data_549708();
             if (g2_navigation_ui_data_202c0d70.mini_map_ready == 1u) {
                 /* LVGL rotation is in 0.1 degree: 3600 - heading * 10. */
@@ -1379,7 +1379,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             }
         }
         if (cmd == NAV_CMD_MAX_MAP_FILE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc57u, 0xa6au), 0x10000000u, msg_max_map_file);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3184u, G2_FW_SINCE(2, 2, 9, 22, 0xc57u, 0xa6au)), 0x10000000u, msg_max_map_file);
             store_max_map_data_549994();
             if (g2_navigation_ui_data_202c0d70.max_map_ready == 1u) {
                 (void)navigation_set_max_map_data_5458a2(g2_nav_max_map_img_2007477c,
@@ -1388,34 +1388,34 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             }
         }
         if (cmd == NAV_CMD_INPUT) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc61u, 0xa74u), 0x10000000u, msg_input_event);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3194u, G2_FW_SINCE(2, 2, 9, 22, 0xc61u, 0xa74u)), 0x10000000u, msg_input_event);
             if (input == NAV_INPUT_CLICK) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc63u, 0xa76u), 0x10000000u, msg_clicked_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3196u, G2_FW_SINCE(2, 2, 9, 22, 0xc63u, 0xa76u)), 0x10000000u, msg_clicked_event);
                 if (g2_nav_animation_running_20074fec == 1u) {
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc65u, 0xa78u), 0x10000000u, msg_anim_running_push);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3198u, G2_FW_SINCE(2, 2, 9, 22, 0xc65u, 0xa78u)), 0x10000000u, msg_anim_running_push);
                     (void)ui_common_api_fn_00509ca2(g2_nav_event_fifo_20074734, data + 1, 5u);
                 } else if (g2_nav_container_b_shown_2007473c == 0u) {
                     g2_nav_container_b_shown_2007473c = 1u;
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc6au, 0xa7du), 0x10000000u, msg_show_container_b);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3203u, G2_FW_SINCE(2, 2, 9, 22, 0xc6au, 0xa7du)), 0x10000000u, msg_show_container_b);
                     navigation_show_container_B_thunk_54853a();
                     navigation_send_type_14_allocating(2u);
                 } else {
                     g2_nav_container_b_shown_2007473c = 0u;
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc6fu, 0xa82u), 0x10000000u, msg_hide_container_b);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3208u, G2_FW_SINCE(2, 2, 9, 22, 0xc6fu, 0xa82u)), 0x10000000u, msg_hide_container_b);
                     navigation_hide_container_B_thunk_548542();
                     navigation_send_type_14_allocating(1u);
                 }
             } else if (input == NAV_INPUT_COMPASS) {
-                NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc75u, 0xa88u), 0x10000000u, msg_compass_event);
+                NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3214u, G2_FW_SINCE(2, 2, 9, 22, 0xc75u, 0xa88u)), 0x10000000u, msg_compass_event);
                 if (g2_nav_compass_enabled_20074808 == 1u) {
                     g2_nav_compass_heading_2007480c = value;
                     navigation_send_type_15_allocating(g2_nav_compass_heading_2007480c);
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc7au, 0xa8du), 0x10400000u, msg_update_compass_value,
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3219u, G2_FW_SINCE(2, 2, 9, 22, 0xc7au, 0xa8du)), 0x10400000u, msg_update_compass_value,
                             g2_nav_compass_heading_2007480c);
                 }
                 if (g2_navigation_ui_data_202c0d70.mini_map_ready == 1u &&
                     g2_nav_compass_shown_20074fee == 1u && g2_nav_compass_enabled_20074808 == 1u) {
-                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xc7eu, 0xa91u), 0x10000000u, msg_update_rotated_img);
+                    NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3223u, G2_FW_SINCE(2, 2, 9, 22, 0xc7eu, 0xa91u)), 0x10000000u, msg_update_rotated_img);
                     (void)navigation_update_rotated_img_54e660(g2_nav_a_compass_img_200747e8,
                                                                g2_navigation_mini_map_decode_2032dc74,
                                                                0xaa, 0xaa,
@@ -1424,7 +1424,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                     audio_uart_page_43ded4(g2_nav_a_loading_label_200747ec, LV_OBJ_FLAG_HIDDEN);
                 }
                 g2_nav_compass_heading_last_20074810 = value;
-                NAV_LOG(3u, G2_FW_SINCE(2, 2, 9, 22, 0xc94u, 0xaa7u), 0x0c400000u, msg_update_compass_value,
+                NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 3245u, G2_FW_SINCE(2, 2, 9, 22, 0xc94u, 0xaa7u)), 0x0c400000u, msg_update_compass_value,
                         g2_nav_compass_heading_last_20074810);
             }
         }
@@ -1434,9 +1434,9 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             nav_write_exit_record(2u);
         }
         if (cmd == NAV_CMD_HEARTBEAT_TIMEOUT)
-            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 9, 22, 0xca6u, 0xabau), 1);
+            nav_heartbeat_timeout(G2_FW_SINCE(2, 2, 10, 10, 3263u, G2_FW_SINCE(2, 2, 9, 22, 0xca6u, 0xabau)), 1);
         if (cmd == NAV_CMD_COMPLETE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xcb1u, 0xac5u), 0x10000000u, msg_navigation_complete);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3274u, G2_FW_SINCE(2, 2, 9, 22, 0xcb1u, 0xac5u)), 0x10000000u, msg_navigation_complete);
             g2_navigation_ui_state_20074fed = NAV_STATE_EXIT_PAGE;
             g2_nav_var_2007474c = 1u;
             g2_nav_var_20074748 = NAV_EXIT_COUNTDOWN;
@@ -1446,7 +1446,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             nav_write_exit_record(2u);
         }
         if (cmd == NAV_CMD_RECALCULATING) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 2, 9, 22, 0xcbdu, 0xad1u), 0x10000000u, msg_recalculating);
+            NAV_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 3286u, G2_FW_SINCE(2, 2, 9, 22, 0xcbdu, 0xad1u)), 0x10000000u, msg_recalculating);
             navigation_send_type_10_shared(input, 0u);
             audio_uart_page_43dfa4(g2_nav_container_c_200747c8, LV_OBJ_FLAG_HIDDEN);
             g2_nav_compass_shown_20074fee = 0u;
@@ -1464,21 +1464,21 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             (void)osMutexRelease(g2_navigation_mutex);
         }
         if (cmd == NAV_CMD_SYSTEM_EXIT)
-            nav_system_exit(G2_FW_SINCE(2, 2, 9, 22, 0xcd2u, 0xae6u));
+            nav_system_exit(G2_FW_SINCE(2, 2, 10, 10, 3307u, G2_FW_SINCE(2, 2, 9, 22, 0xcd2u, 0xae6u)));
         break;
 
     case NAV_STATE_EXIT_PAGE:
-        nav_exit_page_state(cmd, input, G2_FW_SINCE(2, 2, 9, 22, 0xcf0u, 0xb06u), G2_FW_SINCE(2, 2, 9, 22, 0xcf5u, 0xb0cu));
+        nav_exit_page_state(cmd, input, G2_FW_SINCE(2, 2, 10, 10, 3337u, G2_FW_SINCE(2, 2, 9, 22, 0xcf0u, 0xb06u)), G2_FW_SINCE(2, 2, 10, 10, 3342u, G2_FW_SINCE(2, 2, 9, 22, 0xcf5u, 0xb0cu)));
         break;
     case NAV_STATE_7:
-        nav_exit_page_state(cmd, input, G2_FW_SINCE(2, 2, 9, 22, 0xd0fu, 0xb28u), G2_FW_SINCE(2, 2, 9, 22, 0xd15u, 0xb2fu));
+        nav_exit_page_state(cmd, input, G2_FW_SINCE(2, 2, 10, 10, 3368u, G2_FW_SINCE(2, 2, 9, 22, 0xd0fu, 0xb28u)), G2_FW_SINCE(2, 2, 10, 10, 3374u, G2_FW_SINCE(2, 2, 9, 22, 0xd15u, 0xb2fu)));
         break;
     case NAV_STATE_BREAK_EXIT:
-        nav_exit_page_state(cmd, input, G2_FW_SINCE(2, 2, 9, 22, 0xd30u, 0xb4cu), G2_FW_SINCE(2, 2, 9, 22, 0xd35u, 0xb52u));
+        nav_exit_page_state(cmd, input, G2_FW_SINCE(2, 2, 10, 10, 3401u, G2_FW_SINCE(2, 2, 9, 22, 0xd30u, 0xb4cu)), G2_FW_SINCE(2, 2, 10, 10, 3406u, G2_FW_SINCE(2, 2, 9, 22, 0xd35u, 0xb52u)));
         break;
 
     default:
-        NAV_LOG(2u, G2_FW_SINCE(2, 2, 9, 22, 0xd3eu, 0xb5cu), 0x08400000u, msg_unknown_state, (uint32_t)g2_navigation_ui_state_20074fed);
+        NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 3415u, G2_FW_SINCE(2, 2, 9, 22, 0xd3eu, 0xb5cu)), 0x08400000u, msg_unknown_state, (uint32_t)g2_navigation_ui_state_20074fed);
         break;
     }
     return 0;

@@ -761,6 +761,26 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824628 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 02:15 CST: navigation_ui.c log lines (2.2.10.10)
+- navigation_ui_reflash_page_handler (0x564ccc..0x567af4) and the rest of navigation_ui.c carried the 922 line
+  numbers: filesites showed 189 of 268 stock sites bad (stock 2.2.10.10 shifts most lines by +10/+12/+21/+25/+27).
+  Its code changes (basic info index skip 0x566662, reflash index store, staging record) were already ported.
+- New tool v221010/navpair.py pairs the stock 922 and 2.2.10.10 sites of one file by message in line order
+  (only when both counts match) and gives each 922 line X its 2.2.10.10 line Y. logpatch2.py applied 133 (X,Y)
+  pairs to the calls that pass the message; new v221010/noxpatch.py applied 26 more where the line goes through
+  a helper parameter (replay_queued_event, location_page_drain_fifo, nav_system_exit, ...); 5 by hand
+  (location_select 3820/3940, the end-session/jump ternary 3107/3123, replay 1538, motion fifo drain 3468).
+- Files: navigation_ui_container_anim.c, navigation_ui_max_map.c, navigation_ui_pages.c (a-48),
+  navigation_ui_reflash_page_handler.c, navigation_ui_select.c. Every new expression is
+  G2_FW_SINCE(2, 2, 10, 10, Y, <old expr>), so older builds keep their values.
+- After the quick build: filesites navigation_ui.c 53 of 268 bad, and all 53 are helper-parameter sites that
+  logxref cannot follow; each of their 2.2.10.10 lines is present in the source. navigation.c (4, also helper
+  sites: 203/211/219/384 as in navigation_main.c) and navigation_data_handler.c (0 bad) needed nothing. The 3
+  unpaired messages are the new basic-info-index logs (2952/2954/3146), already ported.
+- Bar t35 (BARDONE 02:19, log v221010/bar-t35.log): 922 bin identical to t2 (and t34), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824628 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
