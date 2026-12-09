@@ -515,12 +515,35 @@
   the frame count is unchanged.
 - Ported in transport_protocol_send.c (gated). Our ELF: (len + mtu + 1) / mtu, slice by saturating subtract and min.
 
+## 2026-12-08 22:05 CST: re-pairing the size-skewed real-todo rows
+- v221010/repair1010.py (build/, not committed): for each changed row with size ratio outside 0.75..1.33, search
+  +-0x6000 around the functions.tsv address for the 922 function's first 6 normalised instructions, rank by
+  instruction-sequence match, and size the 2.2.10.10 body from the last matching block.
+- 25 such rows (after features 8-11). 19 re-paired in remap.tsv (start and/or size wrong in functions.tsv); credit after:
+  equiv 3 (FUN_0055b6d0, FUN_0047dcb4, getstr), log-done 2 (FUN_004668ec, FUN_004813b8), log-todo 5
+  (navigation_ui_create_map_page, navigation_container_B_fade_in_complete_cb, AppDbShowNvmStatus, FUN_0055d338,
+  conversate_ui_menu_event_callback), log-unres 1 (FUN_00444e40), const-real 2 (FUN_004678d4,
+  navigation_location_list_select_page_motion_fifo_handler), cited 2 (FUN_0047dfe4, FUN_00473f82; "cited" only means a
+  2.2.10.10 cite falls in the range, both get a full diff in the real-todo pass), real-todo 4 (FUN_00486b3e,
+  FUN_004b3020, FUN_0047f89c, _bleMasterScanStop).
+- Not re-paired (6): FUN_00465444, PrintSmpDbRecord (922 start 0x47fbda is mid-function), APP_BleRingSendDataMsg,
+  AppDbDeleteAllRecords, FUN_00474688, FUN_0044425e. These are real changes; they stay in real-todo.
+- Changed rows after: done 227, open 126 (real-todo 62, log-todo 40, log-unres 14, const-real 10). 353 rows (the TPL
+  remap row adds one).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
   0x475744. It is the block getter, not a DM state accessor.
 - 0x005623A0 -> 0x00565342 "navigation_ui_reflash_page_handler" (changed, 0.852): the 2.2.10.10 function starts at
   0x564ccc; 0x565342 is an inner label. Re-paired in remap.tsv.
+- Changed rows re-paired 22:05 (start and/or size wrong; correct values in remap.tsv): FUN_0047dfe4 -> 0x47f280,
+  FUN_00444e40 -> 0x4450f0, FUN_0047f89c -> 0x480b66, FUN_004678d4 -> 0x467c54, FUN_004668ec -> 0x466c6c,
+  navigation_container_B_fade_in_complete_cb -> 0x562a02, FUN_00473f82 -> 0x475138, FUN_00486b3e -> 0x487e6e,
+  FUN_004b3020 -> 0x4b4ed8, FUN_0055d338 -> 0x55fbe0, FUN_0047dcb4 -> 0x47ef50; size only: navigation_ui_create_map_page,
+  AppDbShowNvmStatus, navigation_location_list_select_page_motion_fifo_handler, FUN_0055b6d0, _bleMasterScanStop,
+  getstr, FUN_004813b8, conversate_ui_menu_event_callback. TouchUpdateFirmwareCheck -> 0x57c0e0 (feature 9),
+  TPL_SendPacket listed removed, is 0x4cea80 (feature 11).
 
 ## Untestable on the simulator (needs hardware)
 - TouchUpdateFirmwareCheck (feature 9): writes the touch controller flash; the sim has no touch controller, so the

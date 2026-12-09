@@ -10,3 +10,22 @@ old_address	old_size	new_address	new_size	name	replaces	note
 0x004EC2E0	6616	0x004EEB74	6616	evenhub_data_parser	0x004EC2E0,0x004ECE3E	one function in both images, same size and code (56 log calls, no line moves); functions.tsv split it at 0x4ece3e (after a log call), paired the head FUN_004ec2e0 with 0x4ef10c and left the 2.2.10.10 tail 0x4ef8a0/0x4efdde/0x4f0048 as added spans
 0x005794DC	1988	0x0057C0E0	1988	TouchUpdateFirmwareCheck	0x005794DC	one function in both images, same size; functions.tsv start 0x57c410 is an inner label (the switch-to-DFU failure block)
 0x004CF91C	832	0x004CEA80	868	TPL_SendPacket	0x004CF91C	functions.tsv lists it removed and 0x4cea80 as an added body; same function (feature 11)
+0x0055E85C	2482	0x00561164	2482	navigation_ui_create_map_page	0x0055E85C	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x0047DFE4	3672	0x0047F280	3700	FUN_0047dfe4	0x0047DFE4	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x00444E40	430	0x004450F0	572	FUN_00444e40	0x00444E40	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x0047F89C	830	0x00480B66	832	FUN_0047f89c	0x0047F89C	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x004678D4	1712	0x00467C54	1712	FUN_004678d4	0x004678D4	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x004668EC	1388	0x00466C6C	1388	FUN_004668ec	0x004668EC	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x004842C0	414	0x004855F0	414	AppDbShowNvmStatus	0x004842C0	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x005600FA	514	0x00562A02	514	navigation_container_B_fade_in_complete_cb	0x005600FA	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x00473F82	1490	0x00475138	1808	FUN_00473f82	0x00473F82	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x00486B3E	862	0x00487E6E	1236	FUN_00486b3e	0x00486B3E	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x005651EA	344	0x00567C92	344	navigation_location_list_select_page_motion_fifo_handler	0x005651EA	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x0055B6D0	716	0x0055DF78	716	FUN_0055b6d0	0x0055B6D0	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x004B3020	612	0x004B4ED8	1014	FUN_004b3020	0x004B3020	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x004AE254	452	0x004AF778	688	_bleMasterScanStop	0x004AE254	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x0055D338	414	0x0055FBE0	414	FUN_0055d338	0x0055D338	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x004E249C	524	0x004E4D30	524	getstr	0x004E249C	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x0047DCB4	608	0x0047EF50	608	FUN_0047dcb4	0x0047DCB4	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x004813B8	596	0x00482684	596	FUN_004813b8	0x004813B8	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
+0x005CD294	316	0x005CFF2C	404	conversate_ui_menu_event_callback	0x005CD294	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
