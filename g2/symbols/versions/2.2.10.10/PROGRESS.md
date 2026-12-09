@@ -721,6 +721,30 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824444 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 02:01 CST: _masterProcMsg adv-starve guard and _masterConnectCancelOnBleTask
+- Stock 2.2.10.10 0x4b2118 (_masterProcMsg, DM_CONN_CLOSE, after the reconn mode-2 guard): when
+  0x4b4184 (ble_master_adv_starve_blocks_4b4184) is nonzero, note the storm failure (0x4af524), log line 2575
+  "[RECONN] close (0x%02x), adv-starve -> guard" (level 3, compressed 0x0c400000, skipped while storm-suppressed
+  0x4ae6c8) and enter the guard (0x4b4398). Ported in master_conn_close, gated 2.2.10.10.
+- Stock 2.2.10.10 moved the EVEN_MASTER_CONNECT_CANCEL_EVT body to its own function 0x4b059c
+  _masterConnectCancelOnBleTask (lines 1719/1723/1738 with that function name; also called by the ADV-STARVE
+  deadline handler 0x4b412c, ported with ADV-STARVE). The 1010 case now calls it (b.w at 0x4ee940 in our ELF);
+  the 922 case keeps its body with plain lines 2356/2360/2369 (textually the 922 code).
+- The DM_CONN_CLOSE phone-link clear (0x4b1acc) and intent-2 switch-pending skip (0x4b1ad0) were already ported.
+- Quick build objdump: 2575 after bl ble_master_adv_starve_blocks_4b4184 / ble_storm_note_failure / suppressed
+  check, as stock; _masterConnectCancelOnBleTask at 0x4ee4f0 has 1719/1723/1738 and the retarget clear.
+- Checked by objdump, no change needed: FUN_00472088 (1010 0x4729a4, display_ble_slave_proc_msg.c): the
+  enc-storm backoff message (line 982), _encStormAccount("timeout") 0x4747a6, 0x472098 frozen-link drop and
+  0x47219e _phoneUnpairRetryTick are all ported; 0x474d90 is an in-function pool reference, not a callee.
+  FUN_00473f82 (1010 0x475138) is byte-equivalent apart from the WSF alloc/send/push_delayed addresses; the rest
+  of its tracker window is 0x47517c (ported as ble_slave_zombie_check_post_47517c), 0x4751d8, 0x475284,
+  0x475374, 0x4756b8 and 0x475744 (APP_BleSlaveSetBlockAutoAdvRestart, ported).
+- navigation_ui_reflash_page_handler (0x564ccc..0x567af4): 92 of 95 log sites carry the 922 line numbers
+  (stock shifts mostly +12/+21/+25); this is a log-batch item, not a code change.
+- Bar t33 (BARDONE 02:05, log v221010/bar-t33.log): 922 bin identical to t2 (and t32), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824612 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

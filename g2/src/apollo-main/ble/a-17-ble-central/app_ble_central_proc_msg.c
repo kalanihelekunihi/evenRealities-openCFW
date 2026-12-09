@@ -566,6 +566,9 @@ extern int32_t APP_BleAdvUnsuppress(uint8_t reason);                        /* 0
 extern int32_t APP_BleFastBudgetAcquire(uint8_t link);                      /* 0x47a382 */
 extern uint8_t g2_ring_cparam_current, g2_ring_cparam_inflight, g2_ring_cparam_queued; /* 0x200772fb/0x20004d7d/0x20004d7e */
 extern void _reconnEnterGuard(void);                                        /* 0x4b24d8 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+uint8_t ble_master_adv_starve_blocks_4b4184(void);
+#endif
 extern void audio_uart_ring_unpair_commit_hand_466016(void);                /* 922 0x486632 */
 extern void audio_ble_status_reply(uint8_t status);                         /* 922 0x47ee3c UX_SendBLEStatusReply */
 extern uint32_t audio_ring_address_is_unset_4a26e8(const uint8_t *address); /* 922 0x4b2d78 */
@@ -725,6 +728,14 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
         _reconnEnterGuard();
         return;
     }
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if (ble_master_adv_starve_blocks_4b4184() != 0u) { /* 2.2.10.10 0x4b2118 */
+        ble_storm_note_failure_4adffc(reason);
+        MASTER_LOG_NS(3u, fn_proc_msg, 2575u, 0x0c400000u, "[RECONN] close (0x%02x), adv-starve -> guard", reason);
+        _reconnEnterGuard();
+        return;
+    }
+#endif
     if (g2_reconn_mode == 0u)
         _reconnEnterDense();
     _masterConnectEventRetry(reason);
@@ -980,6 +991,44 @@ static void _ringCancelGuardOnResetCmpl(void)
         _ringCancelGuardAbnormalTail();
     }
     g2_ring_cancel_guard_fires = 0u;
+}
+#endif
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+static const char fn_cancel_on_ble_task[] = "_masterConnectCancelOnBleTask";
+/* 2.2.10.10 0x4b059c: EVEN_MASTER_CONNECT_CANCEL_EVT body, now a function (also called by the ADV-STARVE deadline
+ * handler 0x4b412c). intent: 0 timeout, 1 unpair, 2 switch, 3 retarget. */
+void _masterConnectCancelOnBleTask(uint8_t conn_id, uint8_t intent)
+{
+    uint8_t ok = 0u, promote = 0u;
+    if (conn_id != 0u) {
+        if (audio_ble_ring_link_state == RING_LINK_OPENING && audio_ble_master_open_connection == conn_id)
+            ok = 1u;
+        else if (intent != 0u && audio_ble_ring_link_state == RING_LINK_CONNECTED &&
+                 audio_ble_master_context != NULL && audio_ble_master_context->conn_id == conn_id)
+            ok = 1u;
+        else if (intent != 0u && audio_ble_ring_link_state == RING_LINK_OPEN_CANCELLED &&
+                 ble_master_cancel_intent_922 == 0u)
+            promote = 1u;
+    }
+    if (promote != 0u) {
+        MASTER_LOG(3u, fn_cancel_on_ble_task, 1719u, 0x0c800000u, "[RingLink] cancel intent promote %u -> %u (close in flight)",
+                   ble_master_cancel_intent_922, intent);
+        ble_master_cancel_intent_922 = intent;
+    }
+    if (ok != 0u) {
+        MASTER_LOG(4u, fn_cancel_on_ble_task, 1723u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d intent=%u", conn_id, intent);
+        if (intent != 0u) { /* 0x4b06d2: a new unpair/switch/retarget cancel supersedes a pending retarget */
+            ble_master_retarget_pending = 0u;
+            (void)fw_event_loop_remove_delayed(ble_master_retarget_fallback_4ae50a);
+        }
+        ble_master_cancel_intent_922 = intent;
+        _SetRingLinkState(RING_LINK_OPEN_CANCELLED, RING_LINK_REASON(RING_LINK_REASON_EVT_CONNECT_CANCEL, "EVEN_MASTER_CONNECT_CANCEL_EVT"));
+        app_conn_close_4bb04a(conn_id);
+    } else {
+        MASTER_LOG(4u, fn_cancel_on_ble_task, 1738u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT stale (connId=%d, state=%s), drop",
+                   conn_id, _ringLinkStateName(audio_ble_ring_link_state));
+    }
 }
 #endif
 
@@ -1286,7 +1335,11 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         break;
     }
 
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    case EVEN_MASTER_CONNECT_CANCEL_EVT: /* 2.2.10.10 0x4b2688: moved to _masterConnectCancelOnBleTask */
+        _masterConnectCancelOnBleTask(conn_id, (uint8_t)msg->even.value);
+        break;
+#elif G2_FW_AT_LEAST(2, 2, 9, 22)
     case EVEN_MASTER_CONNECT_CANCEL_EVT: { /* 922 0x4b09bc: msg+8 = cancel intent (0 timeout, 1 unpair, 2 switch, 3 retarget) */
         uint8_t intent = (uint8_t)msg->even.value;
         uint8_t ok = 0u, promote = 0u;
@@ -1301,23 +1354,17 @@ void _masterProcMsg(const g2_master_msg_t *msg)
                 promote = 1u;
         }
         if (promote != 0u) {
-            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 1719u, 2356u), 0x0c800000u, "[RingLink] cancel intent promote %u -> %u (close in flight)",
+            MASTER_LOG(3u, fn_proc_msg, 2356u, 0x0c800000u, "[RingLink] cancel intent promote %u -> %u (close in flight)",
                        ble_master_cancel_intent_922, intent);
             ble_master_cancel_intent_922 = intent;
         }
         if (ok != 0u) {
-            MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 1723u, 2360u), 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d intent=%u", conn_id, intent);
-#if G2_FW_AT_LEAST(2, 2, 10, 10)
-            if (intent != 0u) { /* 2.2.10.10 0x4b06d2: a new unpair/switch/retarget cancel supersedes a pending retarget */
-                ble_master_retarget_pending = 0u;
-                (void)fw_event_loop_remove_delayed(ble_master_retarget_fallback_4ae50a);
-            }
-#endif
+            MASTER_LOG(4u, fn_proc_msg, 2360u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT connId=%d intent=%u", conn_id, intent);
             ble_master_cancel_intent_922 = intent;
             _SetRingLinkState(RING_LINK_OPEN_CANCELLED, RING_LINK_REASON(RING_LINK_REASON_EVT_CONNECT_CANCEL, "EVEN_MASTER_CONNECT_CANCEL_EVT"));
             app_conn_close_4bb04a(conn_id);
         } else {
-            MASTER_LOG(4u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 1738u, 2369u), 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT stale (connId=%d, state=%s), drop",
+            MASTER_LOG(4u, fn_proc_msg, 2369u, 0x10800000u, "EVEN_MASTER_CONNECT_CANCEL_EVT stale (connId=%d, state=%s), drop",
                        conn_id, _ringLinkStateName(audio_ble_ring_link_state));
         }
         break;
