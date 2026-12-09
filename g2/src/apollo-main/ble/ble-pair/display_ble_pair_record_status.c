@@ -26,7 +26,7 @@ extern uint8_t app_db_record_keys_blank(const uint8_t *); /* 2.2.9.22 0x480dd6 *
 /* 2.2.9.22 0x483d68 AppDbShowAllRecordsStatus: per-slot keydb NVM dump with flags
  * f = occupied(8)|valid(4)|inUse(2)|+0xc3(1), then occupied/valid/zombie/free census and LRU ends. */
 void audio_ble_pair_complete_commit(void) {
-    LOG(4u,2812u,0x10800000u,"=== keydb NVM dump === slots=%d tsCounter=%lu",
+    LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2845u, 2812u),0x10800000u,"=== keydb NVM dump === slots=%d tsCounter=%lu",
         "[ble.smpdb]=== keydb NVM dump === slots=%d tsCounter=%lu",10,audio_ble_pair_timestamp_counter_20074344);
     const uint8_t *const base=audio_ble_mram_records_7ff000;
     int valid=0,occupied=0,zombie=0,free_slots=0;
@@ -46,7 +46,7 @@ void audio_ble_pair_complete_commit(void) {
         if(used && (row[0x30u]==0u || app_db_record_keys_blank(row))) zombie++;
         uint8_t flags=(uint8_t)((used?8u:0u)|(row[0x30u]?4u:0u)|(row[0x2fu]?2u:0u)|(row[0xc3u]?1u:0u));
         uint32_t timestamp=*(const uint32_t *)(const void *)(row+0xc4u);
-        LOG(4u,2860u,0x12800000u,"slot[%d] f=0x%02x k=0x%02x ts=%lu %02X:%02X:%02X:%02X:%02X:%02X",
+        LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2893u, 2860u),0x12800000u,"slot[%d] f=0x%02x k=0x%02x ts=%lu %02X:%02X:%02X:%02X:%02X:%02X",
             "[ble.smpdb]slot[%d] f=0x%02x k=0x%02x ts=%lu %02X:%02X:%02X:%02X:%02X:%02X",
             index,flags,row[0x2eu],timestamp,row[5],row[4],row[3],row[2],row[1],row[0]);
         if(row[0x30u]==0u || row[0x2fu]==0u) continue;
@@ -58,14 +58,14 @@ void audio_ble_pair_complete_commit(void) {
             newest=*(const uint32_t *)(const void *)(row+0xc4u); newest_index=index;
         }
     }
-    LOG(4u,2880u,0x11800000u,"keydb summary: occupied=%d/%d valid=%d zombie=%d free=%d %s",
+    LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2913u, 2880u),0x11800000u,"keydb summary: occupied=%d/%d valid=%d zombie=%d free=%d %s",
         "[ble.smpdb]keydb summary: occupied=%d/%d valid=%d zombie=%d free=%d %s",
         occupied,10,valid,zombie,free_slots,free_slots==0?"-> NVM FULL, next new addr will EVICT":"");
     if(valid>=1)
-        LOG(4u,2886u,0x11000000u,"keydb lru: oldest=slot[%d] ts=%lu newest=slot[%d] ts=%lu",
+        LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2919u, 2886u),0x11000000u,"keydb lru: oldest=slot[%d] ts=%lu newest=slot[%d] ts=%lu",
             "[ble.smpdb]keydb lru: oldest=slot[%d] ts=%lu newest=slot[%d] ts=%lu",
             oldest_index,oldest,newest_index,newest);
-    LOG(4u,2888u,0x10000000u,"=== keydb NVM dump end ===","[ble.smpdb]=== keydb NVM dump end ===");
+    LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 2921u, 2888u),0x10000000u,"=== keydb NVM dump end ===","[ble.smpdb]=== keydb NVM dump end ===");
 }
 #else
 /* Stock 0x47BC30 (FUN_0047bc30, AppDbShowAllRecordsStatus) */

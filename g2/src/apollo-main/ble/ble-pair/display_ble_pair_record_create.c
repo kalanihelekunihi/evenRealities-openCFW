@@ -41,7 +41,7 @@ static void full_log(uint8_t role){
     static const char compact[]="[ble.smpdb]Database full for role: %s. Deleting the oldest record.";
     const char *name=role?"Master":"Slave";
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 1629u, G2_FW_SINCE(2, 2, 7, 14, 1270u, 0x396u)),plain,name);
+        audio_log_extended(4u,module,path,function_name,G2_FW_SINCE(2, 2, 10, 10, 1648u, G2_FW_SINCE(2, 2, 9, 22, 1629u, G2_FW_SINCE(2, 2, 7, 14, 1270u, 0x396u))),plain,name);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,compact,compact,name);
 }
@@ -51,7 +51,7 @@ static void no_slot_log(void){
     /* 2.2.9.22: raised to an error (level 1). */
     if((audio_log_flags()&2u)!=0u)
         audio_log_extended(G2_FW_SINCE(2, 2, 9, 22, 1u, 4u),module,path,function_name,
-                           G2_FW_SINCE(2, 2, 9, 22, 1675u, G2_FW_SINCE(2, 2, 7, 14, 1311u, 0x3b3u)),plain);
+                           G2_FW_SINCE(2, 2, 10, 10, 1694u, G2_FW_SINCE(2, 2, 9, 22, 1675u, G2_FW_SINCE(2, 2, 7, 14, 1311u, 0x3b3u))),plain);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(G2_FW_SINCE(2, 2, 9, 22, 0x04000000u, 0x10000000u),compact,compact);
 }
@@ -68,7 +68,7 @@ uint8_t *audio_ble_pair_record_create_47a71c(uint8_t type,const uint8_t *address
                 static const char plain[]="AppDbNewRecord: LRU eviction failed (NVM not confirmed) - aborting allocation, refusing new record";
                 static const char compact[]="[ble.smpdb]AppDbNewRecord: LRU eviction failed (NVM not confirmed) - aborting allocation, refusing new record";
                 if((audio_log_flags()&2u)!=0u)
-                    audio_log_extended(1u,module,path,function_name,G2_FW_SINCE(2, 2, 9, 22, 1647u, 1288u),plain);
+                    audio_log_extended(1u,module,path,function_name,G2_FW_SINCE(2, 2, 10, 10, 1666u, G2_FW_SINCE(2, 2, 9, 22, 1647u, 1288u)),plain);
                 if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                     (void)compressed_log_output(0x04000000u,compact,compact);
                 return 0;

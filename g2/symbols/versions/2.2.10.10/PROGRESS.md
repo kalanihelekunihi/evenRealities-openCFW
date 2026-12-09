@@ -892,7 +892,43 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 03:22 CST: log batch (menu_page.c and line-only rows)
+- navpair (922 vs 1010 sites by message, "BAD addr Y(1010) msg [X(922)]") + logpatch2 per stock file; all edits
+  gated G2_FW_SINCE(2, 2, 10, 10, Y, old). The navpair/filesites message regex now skips r0 loads without a string.
+- menu\menu_page.c: 50 logpatch2 edits. The two skips checked by hand against stock: menu_process_pending_fifo
+  922 895 (0x4639f0) -> 1010 894 (0x463d70) and Menu_common_data_handler "menu protobuf decode failed" 922 1080
+  (0x463fb6) -> 1010 1079 (0x464336); both gated by hand. The 4 helper sites (1549/1556/1870/1877) were already
+  gated; objdump has the immediates. filesites: 127 sites, only those 4 helper sites unresolved.
+- find_ui_DataHandler_by_id: "No callback found for applicationID" 151 -> 153 (0x44417e), user_response.c.
+- display_thread.c rows (ui_display_thread_handler, FUN_00444e40, call_ui_event_callback_by_id, ...): 17 lines
+  written as 0xNu+54u wrapped by v221010/f_dt_lines.py (+42 in 1010, incl. the type==5 ternary 753 -> 795), plus
+  call_ui_event_callback_by_id 108/122 -> 110/124 (display_audio_scheduler_44228a.c). Remaining filesites BAD are
+  helper-parameter sites (menu-off, x_offset, startupAppType; checked in source) and "lwrb init failed" (1192),
+  whose function is not in our source.
+- app_db.c (PrintSmpDbRecord, _AppDbUpdateNVM, AppDbShowNvmStatus, AppLoadResList, FUN_0047ab68): 46 edits in
+  the ble-pair/ble-privacy/key_store files; filesites 164 sites, 0 bad.
+- ui_widget_news_page.c: 3 logpatch2 edits; NewsWidgetInputEventHandler base lines 0x7d5/0x7ee/0x809/0x822 ->
+  2007/2032/2059/2084 (the +4/+5/+9/+10 offsets are unchanged), collapse replay 0x342 -> 836. Other NOX sites
+  were already gated. "Failed to create label" 234/243 is unchanged (xref noise).
+- app_master.c: "Invalid connId in AppMasterConnOpen" 919 -> 918 (appConnOpen, AppMasterSecurityReq).
+- conversate_ui_menu_page.c: 2 edits; "Prep note list UI is not ready" is new (menu-focus item).
+- No line deltas (navpair 0 pairs): dashboard.c, sensor_hub.c, device_mgr.c, service_input_manager.c,
+  hci_drv_em9305.c; conversate.c's one site was already gated.
+- smpLogByteArray: same lines in both builds (711 x4, 746 x4, 755 x4). The functions.tsv 2.2.10.10 start 0x587F34
+  is mid-function (real 0x587e74). Our C has no 755 block ("if (pos)", "unreachable" per the file comment), but
+  stock 922 and 1010 both emit it: a 922 discrepancy, held for item 11.
+- SVC_CodecCheckAndUpgrade: lines unchanged; our ELF lacks the 798 "Failed to parse codec version" call because
+  our semantic_CodecParseVersionBytes always succeeds and the branch folds away. Stock keeps it in both builds;
+  held for item 11 (922 discrepancy, not a 1010 change).
+- Note: credit1010.py reads auditlines.out.pkl (last built Dec 8 21:12); re-run auditlines.py before trusting
+  the log-todo counts.
+- Bar t42 (BARDONE 03:22, log v221010/bar-t42.log): 922 bin identical to t2 (and t41), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824972 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
+- 0x00585270 -> 0x00587F34 "smpLogByteArray": the 2.2.10.10 address is mid-function; the function starts at
+  0x587E74 (same 0x32 prologue offset as 922).
 - 0x004E1F88 -> 0x004E494C "_Scanf" (Inferred): both addresses are inside a function; the function is
   922 0x4E197C -> 2.2.10.10 0x4E4210 (identical code).
 - 0x0055E710 -> 0x00560FB8 "FUN_0055e710" (Unverified): a literal pool after

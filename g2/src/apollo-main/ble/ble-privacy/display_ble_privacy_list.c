@@ -46,7 +46,7 @@ void audio_ble_subsystem_child_479418(void) {
     if(added!=0u) {
         DmPrivSetAddrResEnable(1u);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 9, 22, 364u, G2_FW_SINCE(2, 2, 7, 14, 0x152u, 0x130u)),enable_message);
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 366u, G2_FW_SINCE(2, 2, 9, 22, 364u, G2_FW_SINCE(2, 2, 7, 14, 0x152u, 0x130u))),enable_message);
         policy=audio_log_flags();
         if((policy&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,enable_short,enable_short);

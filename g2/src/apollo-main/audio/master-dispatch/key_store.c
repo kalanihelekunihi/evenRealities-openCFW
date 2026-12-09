@@ -66,7 +66,7 @@ void audio_ble_master_child_47aed4(uint32_t address, const void *message)
 {
     uint8_t *record = (uint8_t *)(uintptr_t)address;
     const uint8_t *key = (const uint8_t *)message;
-    LOG1(4u, G2_FW_SINCE(2, 2, 9, 22, 2039u, G2_FW_SINCE(2, 2, 7, 14, 1658u, 0x506u)), 0x10400000u,
+    LOG1(4u, G2_FW_SINCE(2, 2, 10, 10, 2074u, G2_FW_SINCE(2, 2, 9, 22, 2039u, G2_FW_SINCE(2, 2, 7, 14, 1658u, 0x506u))), 0x10400000u,
          "AppDbSetKey: type = 0x%02x",
          "[ble.smpdb]AppDbSetKey: type = 0x%02x", key[0x1eu]);
     switch (key[0x1eu]) {
@@ -74,32 +74,32 @@ void audio_ble_master_child_47aed4(uint32_t address, const void *message)
         record[0x4eu] = key[0x1fu];
         (void)audio_queue_copy_bytes(record + 0x34u, key + 4u, 0x1au);
         record[0x2eu] |= 1u;
-        LOG2(4u, G2_FW_SINCE(2, 2, 9, 22, 2048u, G2_FW_SINCE(2, 2, 7, 14, 1667u, 0x50fu)), 0x10800000u,
+        LOG2(4u, G2_FW_SINCE(2, 2, 10, 10, 2083u, G2_FW_SINCE(2, 2, 9, 22, 2048u, G2_FW_SINCE(2, 2, 7, 14, 1667u, 0x50fu))), 0x10800000u,
              "AppDbSetKey: LOCAL_LTK stored - secLevel=%d, ediv=0x%04X",
              "[ble.smpdb]AppDbSetKey: LOCAL_LTK stored - secLevel=%d, ediv=0x%04X",
              key[0x1fu], *(const uint16_t *)(const void *)(key + 0x1cu));
-        log_key_dump(key, G2_FW_SINCE(2, 2, 9, 22, 2053u, G2_FW_SINCE(2, 2, 7, 14, 1672u, 0x514u)), local_dump, local_dump_compact);
+        log_key_dump(key, G2_FW_SINCE(2, 2, 10, 10, 2088u, G2_FW_SINCE(2, 2, 9, 22, 2053u, G2_FW_SINCE(2, 2, 7, 14, 1672u, 0x514u))), local_dump, local_dump_compact);
         break;
     case 2u: /* peer LTK */
         record[0x6au] = key[0x1fu];
         (void)audio_queue_copy_bytes(record + 0x50u, key + 4u, 0x1au);
         record[0x2eu] |= 2u;
-        LOG2(4u, G2_FW_SINCE(2, 2, 9, 22, 2061u, G2_FW_SINCE(2, 2, 7, 14, 1680u, 0x51cu)), 0x10800000u,
+        LOG2(4u, G2_FW_SINCE(2, 2, 10, 10, 2096u, G2_FW_SINCE(2, 2, 9, 22, 2061u, G2_FW_SINCE(2, 2, 7, 14, 1680u, 0x51cu))), 0x10800000u,
              "AppDbSetKey: PEER_LTK stored - secLevel=%d, ediv=0x%04X",
              "[ble.smpdb]AppDbSetKey: PEER_LTK stored - secLevel=%d, ediv=0x%04X",
              key[0x1fu], *(const uint16_t *)(const void *)(key + 0x1cu));
-        log_key_dump(key, G2_FW_SINCE(2, 2, 9, 22, 2066u, G2_FW_SINCE(2, 2, 7, 14, 1685u, 0x521u)), peer_dump, peer_dump_compact);
+        log_key_dump(key, G2_FW_SINCE(2, 2, 10, 10, 2101u, G2_FW_SINCE(2, 2, 9, 22, 2066u, G2_FW_SINCE(2, 2, 7, 14, 1685u, 0x521u))), peer_dump, peer_dump_compact);
         break;
     case 4u: /* peer IRK and address */
         (void)audio_queue_copy_bytes(record + 7u, key + 4u, 0x17u);
         record[0x2eu] |= 4u;
         record[6u] = key[0x1au];
         audio_ble_copy_address6_4d293c(record, key + 0x14u);
-        LOG1(4u, G2_FW_SINCE(2, 2, 9, 22, 2075u, G2_FW_SINCE(2, 2, 7, 14, 1694u, 0x52au)), 0x10400000u,
+        LOG1(4u, G2_FW_SINCE(2, 2, 10, 10, 2110u, G2_FW_SINCE(2, 2, 9, 22, 2075u, G2_FW_SINCE(2, 2, 7, 14, 1694u, 0x52au))), 0x10400000u,
              "AppDbSetKey: IRK stored - addrType=%d",
              "[ble.smpdb]AppDbSetKey: IRK stored - addrType=%d", key[0x1au]);
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 2078u, G2_FW_SINCE(2, 2, 7, 14, 1697u, 0x52du)),
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 10, 10, 2113u, G2_FW_SINCE(2, 2, 9, 22, 2078u, G2_FW_SINCE(2, 2, 7, 14, 1697u, 0x52du))),
                 "AppDbSetKey: IRK addr: %02X:%02X:%02X:%02X:%02X:%02X",
                 key[0x19u], key[0x18u], key[0x17u], key[0x16u], key[0x15u], key[0x14u]);
         if (compact_enabled() != 0u) {
@@ -113,16 +113,16 @@ void audio_ble_master_child_47aed4(uint32_t address, const void *message)
         (void)audio_queue_copy_bytes(record + 0x1eu, key + 4u, 0x10u);
         record[0x2eu] |= 8u;
         *(uint32_t *)(void *)(record + 0x80u) = 0u;
-        LOG0(4u, G2_FW_SINCE(2, 2, 9, 22, 2086u, G2_FW_SINCE(2, 2, 7, 14, 1705u, 0x535u)), 0x10000000u,
+        LOG0(4u, G2_FW_SINCE(2, 2, 10, 10, 2121u, G2_FW_SINCE(2, 2, 9, 22, 2086u, G2_FW_SINCE(2, 2, 7, 14, 1705u, 0x535u))), 0x10000000u,
              "AppDbSetKey: CSRK stored", "[ble.smpdb]AppDbSetKey: CSRK stored");
         break;
     default:
-        LOG1(2u, G2_FW_SINCE(2, 2, 9, 22, 2090u, G2_FW_SINCE(2, 2, 7, 14, 1709u, 0x539u)), 0x08400000u,
+        LOG1(2u, G2_FW_SINCE(2, 2, 10, 10, 2125u, G2_FW_SINCE(2, 2, 9, 22, 2090u, G2_FW_SINCE(2, 2, 7, 14, 1709u, 0x539u))), 0x08400000u,
              "AppDbSetKey: Unknown key type = 0x%02x",
              "[ble.smpdb]AppDbSetKey: Unknown key type = 0x%02x", key[0x1eu]);
         break;
     }
-    LOG1(4u, G2_FW_SINCE(2, 2, 9, 22, 2093u, G2_FW_SINCE(2, 2, 7, 14, 1712u, 0x53cu)), 0x10400000u,
+    LOG1(4u, G2_FW_SINCE(2, 2, 10, 10, 2128u, G2_FW_SINCE(2, 2, 9, 22, 2093u, G2_FW_SINCE(2, 2, 7, 14, 1712u, 0x53cu))), 0x10400000u,
          "AppDbSetKey: IRK stored - keyValidMask=0x%02x",
          "[ble.smpdb]AppDbSetKey: IRK stored - keyValidMask=0x%02x", record[0x2eu]);
     if (record[0x30u] == 1u) {

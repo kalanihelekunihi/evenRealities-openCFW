@@ -109,7 +109,7 @@ uint8_t appConnOpen_503d1e(uint8_t init_phys, uint8_t addr_type, uint8_t *addr, 
 
     if (conn_id != 0u) {
         if (conn_id == 0u) {
-            trace_invalid_conn_id(conn_open_fn, G2_FW_SINCE(2, 2, 9, 22, 0x397u, G2_FW_SINCE(2, 2, 7, 14, 0x386u, 0x37eu)), conn_id);
+            trace_invalid_conn_id(conn_open_fn, G2_FW_SINCE(2, 2, 10, 10, 918u, G2_FW_SINCE(2, 2, 9, 22, 0x397u, G2_FW_SINCE(2, 2, 7, 14, 0x386u, 0x37eu))), conn_id);
             return 0u;
         }
         g2_app_conn_cb_t *cb = conn_cb(conn_id);

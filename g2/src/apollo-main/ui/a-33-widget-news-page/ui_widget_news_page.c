@@ -798,7 +798,7 @@ void widget_news_collapse_anim_ready_cb_4f13a0(void *anim)
     g2_news_expanding_20074e94 = 0;
     NEWS_LOG(3u, fn_collapse_ready, G2_FW_SINCE(2, 2, 10, 10, 833u, 0x33fu), 0x0c400000u, restored, restored_short,
              g2_news_selected_index_20074e78);
-    replay_pending_event(fn_collapse_ready, 0x342u);
+    replay_pending_event(fn_collapse_ready, G2_FW_SINCE(2, 2, 10, 10, 836u, 0x342u));
 }
 
 /* Hides the list and grows a bordered box from the selected item's screen

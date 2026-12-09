@@ -946,7 +946,7 @@ static const char orphan_msg_s[] =
 
 static void menu_page_init_922(void *parent)
 {
-    MENU_LOG(4u, ui_fn, 3625u, 0x10000000u, init_msg, init_msg_s);
+    MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3627u, 3625u), 0x10000000u, init_msg, init_msg_s);
     menu_session_realign_462fb4();
     g2_menu_display_off_922 = 0u;
     menu_page_mutex_init_460178();
@@ -961,17 +961,17 @@ static void menu_page_init_922(void *parent)
     g2_menu_view_flag_922 =
         (g2_menu_custom_owner_922 != 0u && g2_menu_custom_owner_922 == (uint32_t)top_sid) ? 1u : 0u;
     if (g2_menu_view_flag_922 != 0u) {
-        MENU_LOG(3u, ui_fn, 3645u, 0xc800000u, custom_items_msg, custom_items_msg_s, g2_menu_custom_owner_922,
+        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3647u, 3645u), 0xc800000u, custom_items_msg, custom_items_msg_s, g2_menu_custom_owner_922,
                  g2_menu_custom_count_922);
         menu_fill_custom_top_level_4635ec(g2_menu_custom_nodes_922, g2_menu_custom_count_922,
                                           g2_menu_custom_hide_922);
         g2_menu_custom_active_922 = 0u;
     } else if (g2_menu_use_ext_items == 0) {
-        MENU_LOG(3u, ui_fn, 3649u, 0xc000000u, default_msg, default_msg_s);
+        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3651u, 3649u), 0xc000000u, default_msg, default_msg_s);
         g2_menu_item_count = G2_MENU_DEFAULT_ITEM_COUNT;
         (void)audio_queue_copy_bytes(g2_menu_display_items, g2_menu_builtin_apps, sizeof g2_menu_builtin_apps);
     } else {
-        MENU_LOG(3u, ui_fn, 3653u, 0xc000000u, ext_msg, ext_msg_s);
+        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3655u, 3653u), 0xc000000u, ext_msg, ext_msg_s);
         g2_menu_item_count = g2_menu_ext_item_count;
         (void)audio_queue_copy_bytes(g2_menu_display_items, g2_menu_page_items,
                                      (uint32_t)g2_menu_ext_item_count * sizeof(g2_menu_page_item_t));
@@ -1028,7 +1028,7 @@ static void menu_page_tick_922(void)
                 }
             }
         } else {
-            MENU_LOG(2u, ui_fn, 3722u, 0x8000000u, orphan_msg, orphan_msg_s);
+            MENU_LOG(2u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3724u, 3722u), 0x8000000u, orphan_msg, orphan_msg_s);
             menu_loading_anim_stop_4669a0();
         }
     }
@@ -1037,14 +1037,14 @@ static void menu_page_tick_922(void)
 
 static void menu_page_exit_922(void)
 {
-    MENU_LOG(4u, ui_fn, 3728u, 0x10000000u, exit_msg, exit_msg_s);
+    MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3730u, 3728u), 0x10000000u, exit_msg, exit_msg_s);
     menu_loading_anim_stop_4669a0();
     g2_menu_sub_state_aux_922 = 0u;
     g2_menu_anim_in_progress = 0u;
     if (g2_menu_content_container != NULL) {
         (void)audio_uart_lv_style_unlink_450500(g2_menu_content_container, NULL);
         audio_uart_page_43f142(g2_menu_content_container, 0);
-        MENU_LOG(4u, ui_fn, 3740u, 0x10000000u, reset_msg, reset_msg_s);
+        MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3742u, 3740u), 0x10000000u, reset_msg, reset_msg_s);
     }
     if (g2_menu_list_obj != NULL) {
         (void)audio_uart_lv_style_unlink_450500(g2_menu_list_obj, NULL);

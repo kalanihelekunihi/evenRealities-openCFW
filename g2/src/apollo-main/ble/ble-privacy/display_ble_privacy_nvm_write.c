@@ -61,7 +61,7 @@ uint8_t app_db_verify_record_at_slot(const uint8_t *record,uint8_t slot) {
     const uint8_t *flash=audio_ble_privacy_nvm_records+(uint32_t)slot*256u;
     if(flash[0x30]!=record[0x30]||flash[0x2f]!=record[0x2f]||flash[0x2e]!=record[0x2e]||flash[6]!=record[6]||
        g2_lfs_memcmp(flash,record,6u)!=0) {
-        VLOG(G2_FW_SINCE(2, 2, 9, 22, 907u, 563u),0x06400000u,"_verifyRecordAtSlot[%d]: header mismatch (valid %d/%d, inUse %d/%d, mask 0x%02x/0x%02x, addrType %d/%d)",
+        VLOG(G2_FW_SINCE(2, 2, 10, 10, 909u, G2_FW_SINCE(2, 2, 9, 22, 907u, 563u)),0x06400000u,"_verifyRecordAtSlot[%d]: header mismatch (valid %d/%d, inUse %d/%d, mask 0x%02x/0x%02x, addrType %d/%d)",
             slot,record[0x30],flash[0x30],record[0x2f],flash[0x2f],record[0x2e],flash[0x2e],record[6],flash[6]);
         return 0u;
     }

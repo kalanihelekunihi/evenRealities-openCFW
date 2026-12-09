@@ -228,7 +228,7 @@ int32_t News_Widget_ext_init_4f4670(void *parent)
     int32_t content_h = 0;
 
     if (parent == NULL) {
-        NEWS_LOG(1u, 2121u, 0x04000000u, parent_null, parent_null_short);
+        NEWS_LOG(1u, G2_FW_SINCE(2, 2, 10, 10, 2123u, 2121u), 0x04000000u, parent_null, parent_null_short);
         return -1;
     }
     if (g2_news_ext_fifo_20074e6c != NULL) {
