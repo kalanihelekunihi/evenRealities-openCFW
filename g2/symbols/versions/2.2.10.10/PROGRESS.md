@@ -809,6 +809,17 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824692 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 02:36 CST: AppMasterSecProcDmMsg event 0x79 no longer resets the radio
+- Stock 922 AppMasterSecProcDmMsg (0x51839e) event 0x79: vRadioBoot(0) (0x4c667c) then DmDevReset (0x4c455a).
+  Stock 2.2.10.10 (0x51ac4e): the 0x79 compare branches straight to the epilogue (0x51ad22 b.n), so the two
+  calls are gone; all other cases unchanged. Gated in dispatch_b.c (audio_ble_comm_master_dispatch_b) with
+  #if !G2_FW_AT_LEAST(2, 2, 10, 10).
+- Quick build objdump: no radio_boot / dm_device_reset call left in the 1010 dispatch; the other ten handlers
+  and AppConnClose tail as before.
+- Bar t38 (BARDONE 02:40, log v221010/bar-t38.log): 922 bin identical to t2 (and t37), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824612 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

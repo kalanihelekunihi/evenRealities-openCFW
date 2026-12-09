@@ -17,3 +17,5 @@ new_address	name	verdict	note
 0x004AF9B6	_masterScan	equivalent	range starts mid-function; re-paired 922 0x4ae418 -> 1010 0x4af99c: 0 nontrivial hunks; log lines done at t31
 0x005D2CA8	FUN_005bec90	equivalent	range starts mid-function; re-paired 922 0x5cff24 -> 1010 0x5d2c14: identical apart from addresses
 0x0050FF0C	quicklist_handle_full_update	equivalent	re-paired 922 0x50d654 -> 1010 0x50ff04: only literal-pool hunks after the final pop; 1 log site, 0 bad
+0x0051AC4E	AppMasterSecProcDmMsg	ported	dispatch_b.c: event 0x79 no longer calls vRadioBoot(0)/DmDevReset (0x51ad22 branches to the epilogue); other cases unchanged
+0x004B4C76	APP_MasterPublishRingLinkReady	ported	display_ring_publish_link_ready.c: APP_MasterAdvStarveEpisodeEnd("ring-operational") at 0x4b4d56 (t37)

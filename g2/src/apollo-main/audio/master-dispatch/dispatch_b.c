@@ -46,8 +46,10 @@ void audio_ble_comm_master_dispatch_b(void *message)
     case 0x3bu: if (row) audio_ble_master_event_50389e(message, row); break;
     case 0x3fu: break; /* Native initializes row to null for this event. */
     case 0x79u:
+#if !G2_FW_AT_LEAST(2, 2, 10, 10) /* 2.2.10.10 0x51ad22: the event no longer reboots the radio / resets DM */
         (void)audio_ble_hci_driver_radio_boot(0u);
         audio_ble_dm_device_reset();
+#endif
         break;
     default: break;
     }
