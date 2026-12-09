@@ -637,6 +637,15 @@ log-todo 41, log-unres 6, const-real 10).
   0x475908 (the function pointer both images pass to the timer); both bodies match apart from line 1496 -> 1885,
   already gated, as is APP_BleEncOnSmpStart's 1521 -> 1910. remap.tsv row added.
 
+## 2026-12-09 00:15 CST: PrintSmpDbRecord re-paired; log lines +2
+- functions.tsv row 0x47fbda -> 0x480f0a starts at inner labels in both images. PrintSmpDbRecord is 922
+  0x47f784..0x4801ee and 2.2.10.10 0x480a4c..0x4814ba (remap.tsv row). Masked diff (mdiff.py, build/): 30 hunks,
+  every one a log line +2 (241 -> 243 ... 311 -> 313), no other change.
+- display_ble_privacy_dump.c: the 29 reachable lines gated +2 (the 241/243 null-row branch is unreachable in our
+  port, as noted in the file). objdump shows exactly the 29 stock 2.2.10.10 line immediates.
+- FUN_00465444 (the 5th row): 922 0x465444 and 2.2.10.10 0x465444 are both inner points of menu_inject_event
+  (menu_page.c); the matching 2.2.10.10 point is 0x4657c4. It belongs to the menu focus item and is handled there.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
@@ -652,6 +661,10 @@ log-todo 41, log-unres 6, const-real 10).
   TPL_SendPacket listed removed, is 0x4cea80 (feature 11).
 - 0x00474688 -> 0x0047599C "FUN_00474688" (changed, Unverified): 0x47599c is APP_BleEncOnSmpStart (922 0x474720); the
   callback is 0x475908, 922 size 122 not 324. Re-paired in remap.tsv.
+- 0x0047FBDA -> 0x00480F0A "PrintSmpDbRecord" (changed, Inferred): both are inner labels; the function is 0x47f784
+  -> 0x480a4c. Re-paired in remap.tsv.
+- 0x00465444 -> 0x00465444 "FUN_00465444" (changed): inner points of menu_inject_event; 922 0x465444 matches
+  2.2.10.10 0x4657c4.
 
 ## Untestable on the simulator (needs hardware)
 - APP_BleRingSendDataMsg skip muting (feature 14): needs a ring link going down; checked by disassembly only.

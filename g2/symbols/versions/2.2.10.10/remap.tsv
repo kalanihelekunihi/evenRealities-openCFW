@@ -30,3 +30,4 @@ old_address	old_size	new_address	new_size	name	replaces	note
 0x004813B8	596	0x00482684	596	FUN_004813b8	0x004813B8	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
 0x005CD294	316	0x005CFF2C	404	conversate_ui_menu_event_callback	0x005CD294	re-paired by instruction match (repair1010.py); functions.tsv pairing/size wrong
 0x00474688	122	0x00475908	128	FUN_00474688	0x00474688	re-paired by hand: the ENC timeout re-arm callback (922 0x474688, 2.2.10.10 0x475908, the function pointer both images arm); functions.tsv paired it with APP_BleEncOnSmpStart 0x47599c (922 0x474720) and took the 922 size over three functions
+0x0047F784	2666	0x00480A4C	2670	PrintSmpDbRecord	0x0047FBDA	re-paired by hand: functions.tsv started both at inner labels (922 0x47fbda, 2.2.10.10 0x480f0a); the function is 922 0x47f784..0x4801ee, 2.2.10.10 0x480a4c..0x4814ba
