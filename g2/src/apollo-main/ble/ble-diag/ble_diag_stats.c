@@ -1020,8 +1020,17 @@ void ble_diag_sec_mic_fail(uint8_t link, uint8_t a, uint8_t b)
         ble_diag_inc16(&ble_diag_sec[role].h[3]);
     }
     irq_restore(primask);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    /* 1010 0x4d0064: the record carries the link's salted peer hash (+0x20) read under PRIMASK. */
+    primask = g2_irq_save_47dce4();
+    uint16_t peer_hash = ble_diag_link[link & 3u].peer_hash;
+    irq_restore(primask);
+    uint8_t state = ble_diag_link_state(link);
+    ble_diag_emit_link(0x10506u, link, state, 0u, b, a, 0u, peer_hash);
+#else
     uint8_t state = ble_diag_link_state(link);
     ble_diag_emit_link(0x10506u, link, state, 0u, b, a, 0u, 0u);
+#endif
 }
 
 /* 0x4ba534 (_bleCommProcMsg) */

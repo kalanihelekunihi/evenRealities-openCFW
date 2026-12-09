@@ -322,8 +322,13 @@ void audio_ble_comm_message_release(void *raw) {
   break;
  case 0x2du:
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+  /* 1010 0x4cb0f0: encrypt-fail status 5 or 6 (HCI auth failure / key missing) reports kind 2 */
+  ble_diag_sec_mic_fail(ble_comm_link_of_conn(conn),(m[3u]==5u||m[3u]==6u)?2u:1u,m[3u]);
+#else
   ble_diag_sec_mic_fail(ble_comm_link_of_conn(conn),1u,m[3u]);
-  /* stock passes DmConnRole(conn)==0 as a fourth argument, which 0x4ba4c0 ignores */
+#endif
+  /* stock passes DmConnRole(conn)==0 as a fourth argument, which 0x4ba4c0 / 0x4d0064 ignore */
 #endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
   LOG(1u,1236u,0x04c00000u,"[SEC] encrypt fail connId=%d role=%d status=%x",

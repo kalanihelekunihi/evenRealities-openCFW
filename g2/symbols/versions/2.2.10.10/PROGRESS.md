@@ -344,6 +344,17 @@
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3821612 bytes), paired match RC=0, DFU_SAME,
   sim faults 0 (922 and 1010).
 
+## 2026-12-08 20:12 CST: feature 4 (0x4cb0f0 encrypt-fail diag kind 2 + peer hash in the 0x10506 record)
+- _bleCommProcMsg DM_SEC_ENCRYPT_FAIL_IND 0x4cb0f0: kind = status 5 or 6 ? 2 : 1 (was always 1); status and
+  the ignored fourth argument (DmConnRole == 0) unchanged.
+- ble_diag_sec_mic_fail (1010 0x4d0064): counters +4/+6 of the 20-byte role row unchanged; the 0x10506
+  record's last word is now the link's peer_hash (+0x20 of the 36-byte link row, read under PRIMASK),
+  0 before 2.2.10.10. Applies to all three callers as in stock (0x2d site, the 0x3d MIC site, the slave
+  enc-storm site).
+- objdump: body and call site match stock (kind via (status - 5) < 2). No log rows change.
+- Bar t11 (BARDONE 20:15): 922 bin identical to t2 (and t10), ident SAMEDIFF, 2723/2723; v2.2.8.4 /
+  v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3821644 bytes), paired match RC=0, DFU_SAME, sim faults 0.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
