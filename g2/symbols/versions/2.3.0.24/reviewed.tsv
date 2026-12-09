@@ -80,3 +80,13 @@ new_address	name	verdict	note
 0x0060BCE8	terminal_status_apply_list	ported	same source as 1010 terminal_status_apply_list (terminal_status_apply_list_5ec3c0.c) with the TUI_OFF layout (+0x230 anchor, +0x26f selected; colours 0x333333/0xffffff swap, then position 0x60bc76); read stock vs ours
 0x0060C0A6	terminal_toggle_view	ported	audio_terminal_toggle_view_5ec73c (terminal_ui_interrupt_confirm_scroll_5e6cb8.c) with the TUI_OFF layout: +0x228/+0x230/+0x234 checks, apply_list 0x60bce8, focused = sel==1?0:1 (0x60bc66 inlined), OverlayFocus(1, focused); read stock vs ours
 0x006082F8	audio_terminal_action_session_change	literal pool	literal pool 0x6082f8..0x608338 after terminal_action_session_change (pop at 0x6082f6) and before terminal_action_content_sync 0x608338; data, no code
+0x0044495E	inputEventDataHandler	ported	functions.tsv row points inside the handler; the function is 0x44480a..0x445188 (display_thread_handlers.c, IN_L23); fdiff230 vs 2.2.10.10 0x44492a: only the long-press terminal check and the type-14 SCROLLRELEASE_EVENT change
+0x0044494E	inputEventDataHandler	ported	interior of inputEventDataHandler 0x44480a..0x445188 (false BL-target split in the TOUCHBAR_LONG_PRESS case); read stock vs ours
+0x00444E44	inputEventDataHandler	ported	interior of inputEventDataHandler 0x44480a..0x445188 (4-byte false split); pairs with the removed 2.2.10.10 split FUN_00444e44, also interior
+0x00444E48	FUN_00444e40	ported	interior of inputEventDataHandler 0x44480a..0x445188 (2.2.10.10 0x4450f0 is likewise inside 0x44492a..0x44532c); fdiff230 shows the same code
+0x00444E44	FUN_00444e44	removed row: interior split	2.2.10.10 0x444e44 lies inside inputEventDataHandler 0x44492a..0x44532c; no function of its own
+0x0044454A	ReStartCommandDataHandler	ported	interior of ReStartCommandDataHandler 0x4441be..0x4447e8 (false split, no prologue); read stock vs ours
+0x00444556	FUN_0044454a	ported	interior of ReStartCommandDataHandler 0x4441be..0x4447e8 (2.2.10.10 0x44454a is likewise inside 0x444276..0x444908); ported in display_thread_handlers.c
+0x00467458	DispStartBlocking_TimerCb	removed row: found at 0x467458	same code as 2.2.10.10 0x45ea7a (fdiff230: pool data only; line 695 unchanged); ours disp_start_blocking.c needs no change
+0x00468A24	uart_tf_tick_while_rx_sem	ported	same code as 2.2.10.10 0x460208 (fdiff230: pool data only); ours g2c_untested_leaves.c needs no change
+0x00469390	_MasterInputEventDataCmd_Listener	ported	interior of _MasterInputEventDataCmd_Listener 0x4692e0..0x4694b4 (false BL-target split); same code as 2.2.10.10 0x460ab8 (fdiff230), lines +6 in send_begin3.c

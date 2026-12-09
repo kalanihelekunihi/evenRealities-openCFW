@@ -28,7 +28,7 @@ static const char missing_compact[] =
 static void log_mode(uint32_t id) {
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(4u, log_module, log_path, log_function,
-                           G2_FW_SINCE(2, 2, 10, 10, 110u, 0x6cu), mode_message, id);
+                           G2_FW_SINCE(2, 3, 0, 24, 137u, G2_FW_SINCE(2, 2, 10, 10, 110u, 0x6cu)), mode_message, id);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, mode_compact, mode_compact, id);
 }
@@ -36,7 +36,7 @@ static void log_mode(uint32_t id) {
 static void log_missing(uint32_t id) {
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(2u, log_module, log_path, log_function,
-                           G2_FW_SINCE(2, 2, 10, 10, 124u, 0x7au), missing_message, id);
+                           G2_FW_SINCE(2, 3, 0, 24, 147u, G2_FW_SINCE(2, 2, 10, 10, 124u, 0x7au)), missing_message, id);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08400000u, missing_compact,
                                     missing_compact, id);
@@ -59,8 +59,10 @@ void audio_uart_display_audio_schedule_44228a(uint32_t id, uint32_t operation,
         uint8_t *config = (uint8_t *)(uintptr_t)load32(row + 12u);
         uint8_t *current = (uint8_t *)(uintptr_t)audio_uart_display_audio_handle;
         if (config[11] == 0u) {
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
             if (audio_uart_display_audio_terminal_mode_45bbf4() != 0u &&
                 load32(config) != 0x30u) return;
+#endif
             ((registry_callback)(uintptr_t)callback)(operation, arg0, arg1,
                                                      load32(current + 28u));
             if (operation == 2u) {
@@ -69,8 +71,13 @@ void audio_uart_display_audio_schedule_44228a(uint32_t id, uint32_t operation,
             }
             return;
         }
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        /* 2.3.0.24 call_ui_event_callback_by_id 0x443e9a: no terminal-mode checks on either layer. */
+        if (config[11] != 1u) return;
+#else
         if (config[11] != 1u ||
             audio_uart_display_audio_terminal_mode_45bbf4() != 0u) return;
+#endif
         ((registry_callback)(uintptr_t)callback)(operation, arg0, arg1,
                                                  load32(current + 32u));
         if (operation == 2u) {

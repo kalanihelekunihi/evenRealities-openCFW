@@ -55,20 +55,22 @@ static int32_t send_display(uint8_t kind,uint32_t id,const void *payload,
 /* Stock 0x4441EC (display_startup) */
 int32_t audio_uart_slave_display_start(uint32_t id,const void *payload,uint32_t bytes)
 {
-    return send_display(2u,id,payload,bytes,"display_startup",G2_FW_SINCE(2, 2, 10, 10, 977u, G2_FW_SINCE(2, 2, 9, 22, 0x3a6u, G2_FW_SINCE(2, 2, 8, 4, 0x36fu, 0x36du))),start_failure);
+    /* 2.3.0.24 display_startup 0x445e18, display_refresh 0x445efc, display_close 0x445ff4, display_close_all
+     * 0x4460e0: same code, log lines +71. */
+    return send_display(2u,id,payload,bytes,"display_startup",G2_FW_SINCE(2, 3, 0, 24, 1048u, G2_FW_SINCE(2, 2, 10, 10, 977u, G2_FW_SINCE(2, 2, 9, 22, 0x3a6u, G2_FW_SINCE(2, 2, 8, 4, 0x36fu, 0x36du)))),start_failure);
 }
 /* Stock 0x4442D0 (display_refresh) */
 int32_t audio_uart_slave_display_refresh(uint32_t id,const void *payload,uint32_t bytes)
 {
-    return send_display(3u,id,payload,bytes,"display_refresh",G2_FW_SINCE(2, 2, 10, 10, 1007u, G2_FW_SINCE(2, 2, 9, 22, 0x3c4u, G2_FW_SINCE(2, 2, 8, 4, 0x38du, 0x38bu))),refresh_failure);
+    return send_display(3u,id,payload,bytes,"display_refresh",G2_FW_SINCE(2, 3, 0, 24, 1078u, G2_FW_SINCE(2, 2, 10, 10, 1007u, G2_FW_SINCE(2, 2, 9, 22, 0x3c4u, G2_FW_SINCE(2, 2, 8, 4, 0x38du, 0x38bu)))),refresh_failure);
 }
 /* Stock 0x4443CC (display_close) */
 int32_t audio_uart_slave_display_stop(uint32_t id,const void *payload,uint32_t bytes)
 {
-    return send_display(5u,id,payload,bytes,"display_close",G2_FW_SINCE(2, 2, 10, 10, 1037u, G2_FW_SINCE(2, 2, 9, 22, 0x3e2u, G2_FW_SINCE(2, 2, 8, 4, 0x3abu, 0x3a9u))),close_failure);
+    return send_display(5u,id,payload,bytes,"display_close",G2_FW_SINCE(2, 3, 0, 24, 1108u, G2_FW_SINCE(2, 2, 10, 10, 1037u, G2_FW_SINCE(2, 2, 9, 22, 0x3e2u, G2_FW_SINCE(2, 2, 8, 4, 0x3abu, 0x3a9u)))),close_failure);
 }
 /* Stock 0x4444B8 (display_close_all) */
 int32_t audio_uart_slave_display_control(const void *payload,uint32_t bytes)
 {
-    return send_display(8u,0u,payload,bytes,"display_close_all",G2_FW_SINCE(2, 2, 10, 10, 1065u, G2_FW_SINCE(2, 2, 9, 22, 0x3feu, G2_FW_SINCE(2, 2, 8, 4, 0x3c7u, 0x3c5u))),close_failure);
+    return send_display(8u,0u,payload,bytes,"display_close_all",G2_FW_SINCE(2, 3, 0, 24, 1136u, G2_FW_SINCE(2, 2, 10, 10, 1065u, G2_FW_SINCE(2, 2, 9, 22, 0x3feu, G2_FW_SINCE(2, 2, 8, 4, 0x3c7u, 0x3c5u)))),close_failure);
 }

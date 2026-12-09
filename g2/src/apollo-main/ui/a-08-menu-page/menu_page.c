@@ -1735,7 +1735,8 @@ void menu_display_restore_468c92(void)
     g2_menu_display_off_922 = 0u;
 }
 
-/* 2.2.9.22 0x468cac */
+/* 2.2.9.22 0x468cac
+ * 2.3.0.24 0x46485c, same code */
 void menu_display_off_clear_468cac(void) { g2_menu_display_off_922 = 0u; }
 
 /* ---- 2.2.9.22 stage M5c: sub-menu slide transition and enter_submenu ---- */
@@ -1865,7 +1866,9 @@ static void menu_select_row_922(int32_t index)
     }
 }
 
-/* 2.2.9.22 0x468cc0: back from a sub-menu to the custom top level, reselect the row it was
+/* 2.3.0.24 0x46486c, same code as 2.2.10.10
+ * (0x469040).
+ * 2.2.9.22 0x468cc0: back from a sub-menu to the custom top level, reselect the row it was
  * opened from and slide back. */
 void menu_leave_submenu_468cc0(void)
 {
@@ -1882,7 +1885,9 @@ void menu_leave_submenu_468cc0(void)
     menu_slide_level_467fb4(0u);
 }
 
-/* 2.2.9.22 0x468d8c: show the custom tree if the owner's page is on top. The view is rebuilt
+/* 2.3.0.24 0x464938, same code as 2.2.10.10
+ * (0x46910c).
+ * 2.2.9.22 0x468d8c: show the custom tree if the owner's page is on top. The view is rebuilt
  * only when the menu was not already in the custom top level or a new tree was set. */
 void menu_refresh_custom_468d8c(void)
 {
@@ -1924,7 +1929,8 @@ void menu_refresh_custom_468d8c(void)
     menu_build_custom_level_467b34(0);
 }
 
-/* 2.2.9.22 0x468d84 */
+/* 2.2.9.22 0x468d84
+ * 2.3.0.24 0x464930, same code */
 void menu_refresh_custom_468d84(void)
 {
     menu_refresh_custom_468d8c();

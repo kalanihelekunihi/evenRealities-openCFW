@@ -355,3 +355,41 @@ settings_set_terminal_mode (0x470ae4) and the display wrapper (0x45ea68) was map
 - Bar u10 (14:11-14:19 CST, log v230024/bar-u10.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
   (identcmp, identdiff empty, 42 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0,
   DFU_SAME, faults 0 (922, 1010, 230).
+
+## 2026-12-09 14:40 CST: display-thread restructure, sync schedule manager, menu-page display-off pieces
+- display_thread.c (stock framework\sync\display_thread.c) at 2.3.0.24: every terminal-mode check is gone.
+  - register_all_foreground_ui_pages 0x444004: the terminal drop (old line 130) is gone.
+  - call_ui_event_callback_by_id 0x443e9a: both layer checks are gone; lines 137/147.
+  - ReStartCommandDataHandler 0x4441be: the terminal drop is gone, the other eleven lines +27.
+  - inputEventDataHandler 0x44480a (functions.tsv row 0x44495e is mid-function): the long-press terminal check is
+    gone; type 14 is SCROLLRELEASE_EVENT (line 621, event 0x4a with the key instead of the x/y offsets); all 24 lines
+    renumbered (IN_L23 / IN_M23).
+  - find_ui_DataHandler_by_id 0x44407c line 178; init_ui_modules 0x4440fe line 198.
+  - ui_display_thread_handler 0x445410, getRunningAppID 0x4451e4, display_startup/refresh/close/close_all
+    0x445e18/0x445efc/0x445ff4/0x4460e0 and ui_display_thread_startup 0x446348: same code, lines +71, except that
+    handle_start now calls SendStartUpCommandtoScheduleManager (0x445682) on the message id right after the locale
+    commit instead of after the page registration.
+  Checked with fdiff230 (normalised 1010 vs 230 instruction diff) and the log-line lists of stock vs our qb-a51 objdump.
+- Sync framework (stock framework\sync\sync_frame.c, 1010 0x45ea7a..0x4619c8 -> 230 0x467458..0x46a200, the 10588 B
+  added span): _SyncScheduleManagerThreadHandler 0x4678a4 drops the three terminal branches (idle start drop, idle
+  input terminal double click / drop, running start drop) and renumbers (SSM23; all 36 stock lines present in our
+  objdump). SyncScheduleManagerInit, the timer callback, SyncTimeoutDetectionThreadStartup, SyncModuleReceivedDataHandler,
+  the five listeners and five timeout listeners, SyncModuleSendDataHandler and SyncModuleInit keep their code (fdiff230:
+  literal-pool and narrow/wide encodings only) and their lines move +6. DispStartBlocking_TimerCb 0x467458 and
+  uart_tf_tick_while_rx_sem 0x468a24 are unchanged (reviewed.tsv).
+- Menu page: the clear 0x46485c, leave-submenu 0x46486c, refresh wrapper 0x464930 and refresh 0x464938 are the 1010
+  bodies unchanged (fdiff230 identical); cited in menu_page.c.
+- reviewed.tsv +10: interior splits 0x44495e/0x44494e/0x444e44/0x444e48 (inputEventDataHandler), 0x44454a/0x444556
+  (ReStart), 0x469390 (_MasterInputEventDataCmd_Listener), removed row FUN_00444e44 (interior), DispStartBlocking_TimerCb
+  and uart_tf_tick_while_rx_sem (same code).
+- A first tracker run showed 10 uncredited pieces in 0x468a24..0x469b18 because two 2.2.10.10 addresses sat on a
+  2.3.0.24 comment line; fixed so that only 2.3.0.24 addresses appear on 2.3.0.24 lines.
+- Tracker (track6-n): changed-done 149 -> 164, changed-todo 300 -> 286, changed-noC 70 -> 69, removed-todo 44 -> 29,
+  removed-noC 27 -> 26, removed-handled 104 -> 120; const-todo 121 -> 122 / const-noC 26 -> 25 (one row re-bucketed);
+  added units covered 36 -> 44 of 120; uncredited added pieces 3 -> 0.
+- Still open in item 3: the registry table (46 rows at 2.3.0.24: new 0x113 system_hint after 0xd, new 0x112 IMU dual
+  heading after 0xe) and the two new modules behind it (0x4fe864..0x4ff5a4, 0x5230d6..0x524008).
+- qb-a49..a52 rc=0 (19 unresolved, 0 undefined); qid-28: 922 SAME AS REF t59, 1010 SAME AS TAG.
+- Bar u11 (14:41-14:48 CST, log v230024/bar-u11.log): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identcmp, identdiff empty, 42 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0,
+  DFU_SAME, faults 0 (922, 1010, 230).

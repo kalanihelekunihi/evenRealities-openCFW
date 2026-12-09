@@ -23,7 +23,8 @@ void audio_uart_display_service_init(void) {
     if(count>128u) count=128u;
     audio_uart_user_registry_count=count;
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,source,fn,G2_FW_SINCE(2, 2, 10, 10, 173u, 0xabu),extended,count);
+        /* 2.3.0.24 init_ui_modules 0x4440fe: log line 198 */
+        audio_log_extended(4u,module,source,fn,G2_FW_SINCE(2, 3, 0, 24, 198u, G2_FW_SINCE(2, 2, 10, 10, 173u, 0xabu)),extended,count);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,compact,compact,count);
     (void)audio_queue_copy_bytes(audio_uart_user_registry_rows,

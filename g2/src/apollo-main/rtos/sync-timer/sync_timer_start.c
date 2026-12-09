@@ -31,6 +31,8 @@ static void log0(uint8_t level,uint32_t line,uint32_t compact,
         (void)compressed_log_output(compact,short_text,short_text);
 }
 
+/* 2.3.0.24 sync timeout timer callback 0x468870 and SyncTimeoutDetectionThreadStartup
+ * 0x4688b8: same code, log lines +6. */
 /* Stock 0x45D302 (sync timeout timer callback) */
 void audio_uart_sync_timer_callback(void *unused) {
     (void)unused;
@@ -45,23 +47,23 @@ void audio_uart_sync_timer_callback(void *unused) {
 uint32_t audio_uart_sync_timer_start(void) {
     audio_uart_sync_timer_sem=audio_uart_sync_sem_new(0xffffu,0u,0);
     if(audio_uart_sync_timer_sem==0) {
-        log0(1u,G2_FW_SINCE(2, 2, 9, 22, 1108u, G2_FW_SINCE(2, 2, 7, 14, 1117u, 1113u)),0x4000000u,audio_uart_timer_e_sem,
+        log0(1u,G2_FW_SINCE(2, 3, 0, 24, 1114u, G2_FW_SINCE(2, 2, 9, 22, 1108u, G2_FW_SINCE(2, 2, 7, 14, 1117u, 1113u))),0x4000000u,audio_uart_timer_e_sem,
              audio_uart_timer_c_sem);
         return UINT32_MAX;
     }
     audio_uart_sync_timer_handle=audio_uart_timer_new(
         audio_uart_sync_timer_callback,1u,0,0);
     if(audio_uart_sync_timer_handle==0) {
-        log0(1u,G2_FW_SINCE(2, 2, 9, 22, 1114u, G2_FW_SINCE(2, 2, 7, 14, 1123u, 1119u)),0x4000000u,audio_uart_timer_e_create,
+        log0(1u,G2_FW_SINCE(2, 3, 0, 24, 1120u, G2_FW_SINCE(2, 2, 9, 22, 1114u, G2_FW_SINCE(2, 2, 7, 14, 1123u, 1119u))),0x4000000u,audio_uart_timer_e_create,
              audio_uart_timer_c_create);
         return UINT32_MAX;
     }
     if(audio_timer_start(audio_uart_sync_timer_handle,100u)!=0) {
-        log0(1u,G2_FW_SINCE(2, 2, 9, 22, 1120u, G2_FW_SINCE(2, 2, 7, 14, 1129u, 1125u)),0x4000000u,audio_uart_timer_e_start,
+        log0(1u,G2_FW_SINCE(2, 3, 0, 24, 1126u, G2_FW_SINCE(2, 2, 9, 22, 1120u, G2_FW_SINCE(2, 2, 7, 14, 1129u, 1125u))),0x4000000u,audio_uart_timer_e_start,
              audio_uart_timer_c_start);
         return UINT32_MAX;
     }
-    log0(4u,G2_FW_SINCE(2, 2, 9, 22, 1123u, G2_FW_SINCE(2, 2, 7, 14, 1132u, 1128u)),0x10000000u,audio_uart_timer_e_ok,
+    log0(4u,G2_FW_SINCE(2, 3, 0, 24, 1129u, G2_FW_SINCE(2, 2, 9, 22, 1123u, G2_FW_SINCE(2, 2, 7, 14, 1132u, 1128u))),0x10000000u,audio_uart_timer_e_ok,
          audio_uart_timer_c_ok);
     return 0u;
 }

@@ -66,7 +66,8 @@ void audio_uart_user_broadcast(uint32_t id,const void *payload,
             }
         }
     }
-    log1(2u,G2_FW_SINCE(2, 2, 10, 10, 153u, 0x97u),0x8400000u,audio_uart_user_missing_module, /* 2.2.10.10 0x44417e */
+    /* 2.3.0.24 find_ui_DataHandler_by_id 0x44407c: log line 178 */
+    log1(2u,G2_FW_SINCE(2, 3, 0, 24, 178u, G2_FW_SINCE(2, 2, 10, 10, 153u, 0x97u)),0x8400000u,audio_uart_user_missing_module, /* 2.2.10.10 0x44417e */
          audio_uart_user_missing_source,audio_uart_user_missing_function,
          audio_uart_user_e_missing,
          audio_uart_user_c_missing,id);

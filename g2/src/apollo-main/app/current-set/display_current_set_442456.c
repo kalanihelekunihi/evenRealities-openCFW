@@ -15,10 +15,12 @@ static const char module[] = "display_thread";
 static const char source[] =
     G2_STOCK_ROOT "\\framework\\sync\\display_thread.c";
 static const char function[] = "register_all_foreground_ui_pages";
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 static const char terminal_message[] =
     "terminal mode,drop it,startup foreground app id = %d";
 static const char terminal_short[] =
     "[display_thread]terminal mode,drop it,startup foreground app id = %d";
+#endif
 
 static uint32_t word(const uint8_t *row, uint32_t offset)
 {
@@ -29,6 +31,9 @@ static uint32_t word(const uint8_t *row, uint32_t offset)
 int32_t audio_uart_display_current_set(uint32_t type, uint32_t app_id)
 {
     if (type != 2u) return -1;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    /* 2.3.0.24 register_all_foreground_ui_pages 0x444004: the terminal-mode drop is gone. */
+#else
     if (audio_uart_display_audio_terminal_mode_45bbf4() == 1u) {
         if (audio_log_flags() & 2u)
             audio_log_extended(3u, module, source, function, G2_FW_SINCE(2, 2, 10, 10, 130u, 0x80u),
@@ -38,6 +43,7 @@ int32_t audio_uart_display_current_set(uint32_t type, uint32_t app_id)
                                         terminal_short, app_id);
         return -1;
     }
+#endif
 
     for (int32_t index = 0; index < (int32_t)audio_uart_user_registry_count;
          ++index) {
