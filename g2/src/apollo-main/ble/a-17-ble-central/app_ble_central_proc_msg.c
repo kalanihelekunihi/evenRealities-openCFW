@@ -261,6 +261,7 @@ extern uint8_t app_ble_recov_recent_4cb868(void);          /* 1010 0x4cb868 */
 extern void *WsfMsgAlloc(uint16_t length);                 /* 1010 0x4d77f6 */
 extern void WsfMsgSend(uint8_t handler, void *message);    /* 1010 0x4d7812 */
 volatile uint8_t ble_master_retarget_pending;               /* RAM 0x20077375 */
+extern volatile uint8_t g2_ring_cancel_guard_fires;         /* RAM 0x20077374, defined with the cancel guard */
 static const char fn_retarget_consume[] = "_retargetPendingConsume";
 
 /* 0x4ae50a: fallback timer, posts event 0xcd to the master handler; re-arms in 1 s on alloc failure. */
@@ -602,6 +603,9 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
     ble_ring_touch_reset_4ad61c();
     audio_ble_master_context->conn_id = 0u;
     audio_ble_master_open_connection = 0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    g2_ring_cancel_guard_fires = 0u; /* 1010 0x4b1ac6 */
+#endif
     if (audio_ble_ring_link_state != RING_LINK_SWITCH_DISCONNECTING)
         ble_switch_pending_clear_on_close();
     ble_ring_cparam_reset_on_close();
@@ -823,6 +827,152 @@ static void master_conn_close(const g2_master_msg_t *msg, uint8_t conn_id)
     _SetRingLinkState(RING_LINK_IDLE,
                       previous == RING_LINK_OPEN_CANCELLED ? RING_LINK_REASON(RING_LINK_REASON_CANCEL_CLOSE, "cancel-close") : RING_LINK_REASON(RING_LINK_REASON_ABNORMAL_CLOSE, "abnormal-close"));
     _masterConnectEventRetry(reason);
+}
+#endif
+
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+/* 2.2.10.10 ring cancel guard (app_ble_central.c, added 0x4ae540/0x4ae574/0x4b029c/0x4b02e0/0x4b03a8).
+ * While the ring link sits in OPEN_CANCELLED (5) a 5 s WSF timer (event 0xcc, param = generation)
+ * watches for the cancel close. On timeout the controller is recovered first (ADV suppress reason 5
+ * for 15 s, APP_BleHwErrorReset) and the guard re-arms; when the stack reset completes and the link
+ * is still cancelling, the close is completed locally ("local unstick") by intent. */
+enum { EVEN_MASTER_CANCEL_GUARD_EVT = 0xcc };
+extern void WsfTimerStartMs(void *timer, uint32_t ms);     /* 1010 0x4d2c2c */
+extern void WsfTimerStop(void *timer);                     /* 1010 0x4d2c3a */
+extern void app_ble_phone_link_flag_clear_4c9cba(void);    /* 1010 0x4c9cba */
+extern void app_ble_hw_error_reset_4b8224(void);           /* APP_BleHwErrorReset, 1010 0x4cb93c */
+extern volatile uint8_t ble_master_adv_starve_episode_20077386; /* RAM 0x20077386 */
+uint8_t g2_ring_cancel_guard_timer[16] __attribute__((aligned(4))); /* RAM 0x20075f2c wsfTimer_t */
+volatile uint16_t g2_ring_cancel_guard_gen;                 /* RAM 0x200772dc */
+volatile uint8_t g2_ring_cancel_guard_fires;                /* RAM 0x20077374 */
+volatile uint8_t ble_master_adv_starve_state;               /* RAM 0x20077385: 0 none, 1 running, 2 budget spent */
+volatile uint8_t ble_master_adv_starve_synced;              /* RAM 0x20077387: episode the state belongs to */
+volatile uint32_t ble_master_adv_starve_gap_tick;           /* RAM 0x20076578 */
+static const char fn_guard_timeout[] = "_ringCancelGuardTimeout";
+static const char fn_guard_reset_cmpl[] = "_ringCancelGuardOnResetCmpl";
+
+/* 0x4b3f94: a new ADV-STARVE episode resets the per-episode state. */
+void ble_master_adv_starve_sync_4b3f94(void)
+{
+    if (ble_master_adv_starve_synced != ble_master_adv_starve_episode_20077386) {
+        ble_master_adv_starve_synced = ble_master_adv_starve_episode_20077386;
+        ble_master_adv_starve_state = 0u;
+        ble_master_adv_starve_gap_tick = 0u;
+    }
+}
+
+/* 0x4b4184: ADV budget spent in this episode and no phone link (ctx +0x54). */
+uint8_t ble_master_adv_starve_blocks_4b4184(void)
+{
+    ble_master_adv_starve_sync_4b3f94();
+    return (ble_master_adv_starve_state == 2u &&
+            ((const uint8_t *)audio_ble_master_context)[0x54u] == 0u) ? 1u : 0u;
+}
+
+/* 0x4ae540 */
+static void _ringCancelGuardStart(void)
+{
+    if (audio_ble_master_context == NULL)
+        return;
+    g2_ring_cancel_guard_gen = (uint16_t)(g2_ring_cancel_guard_gen + 1u);
+    g2_ring_cancel_guard_timer[12] = audio_ble_master_context->handler_id;
+    g2_ring_cancel_guard_timer[10] = EVEN_MASTER_CANCEL_GUARD_EVT;
+    *(volatile uint16_t *)(void *)&g2_ring_cancel_guard_timer[8] = g2_ring_cancel_guard_gen;
+    WsfTimerStartMs(g2_ring_cancel_guard_timer, 5000u);
+}
+
+/* 0x4ae574, from _SetRingLinkState on a real change: entering CANCELLING arms, leaving it disarms. */
+void ble_master_cancel_guard_on_state_4ae574(uint8_t old_state, uint8_t new_state)
+{
+    if (new_state == RING_LINK_OPEN_CANCELLED) {
+        _ringCancelGuardStart();
+    } else if (old_state == RING_LINK_OPEN_CANCELLED) {
+        WsfTimerStop(g2_ring_cancel_guard_timer);
+        g2_ring_cancel_guard_gen = (uint16_t)(g2_ring_cancel_guard_gen + 1u);
+    }
+}
+
+/* 0x4b029c: the abnormal-close tail of DM_CONN_CLOSE_IND, silent, reason 0x16. */
+static void _ringCancelGuardAbnormalTail(void)
+{
+    if (g2_reconn_mode == 2u || ble_master_adv_starve_blocks_4b4184() != 0u) {
+        ble_storm_note_failure_4adffc(0x16u);
+        _reconnEnterGuard();
+        return;
+    }
+    if (g2_reconn_mode == 0u)
+        _reconnEnterDense();
+    _masterConnectEventRetry(0x16u);
+    APP_BleScanRestoreAdvIfNeeded();
+}
+
+/* 0x4b02e0 (event 0xcc) */
+static void _ringCancelGuardTimeout(uint16_t gen)
+{
+    if (gen != g2_ring_cancel_guard_gen || audio_ble_ring_link_state != RING_LINK_OPEN_CANCELLED)
+        return;
+    g2_ring_cancel_guard_fires = (uint8_t)(g2_ring_cancel_guard_fires + 1u);
+    MASTER_LOG(1u, fn_guard_timeout, 1576u, 0x04800000u,
+               "[RingLink] cancel-close lost (intent=%u, fire=%u), recover controller first",
+               ble_master_cancel_intent_922, g2_ring_cancel_guard_fires);
+    (void)APP_BleAdvSuppress(5u, 15000u);
+    app_ble_hw_error_reset_4b8224();
+    _ringCancelGuardStart();
+}
+
+/* 0x4b03a8 (DM_RESET_CMPL_IND) */
+static void _ringCancelGuardOnResetCmpl(void)
+{
+    if (audio_ble_ring_link_state != RING_LINK_OPEN_CANCELLED)
+        return;
+    uint8_t intent = ble_master_cancel_intent_922;
+    MASTER_LOG(1u, fn_guard_reset_cmpl, 1593u, 0x04400000u,
+               "[RingLink] still CANCELLING after stack reset (intent=%u), local unstick", intent);
+    ble_master_cancel_intent_922 = 0u;
+    _ringStallDisarm();
+    ble_ring_touch_reset_4ad61c();
+    (void)fw_event_loop_remove_delayed(APP_MasterReadRssiEvent);
+    RING_ConnectPolicyResetRingConnectInfoThrottle(ble_storm_active_4ad1ee());
+    if (audio_ble_master_context != NULL)
+        audio_ble_master_context->conn_id = 0u;
+    audio_ble_master_open_connection = 0u;
+    app_ble_phone_link_flag_clear_4c9cba();
+    ble_ring_cparam_reset_on_close();
+    g2_ble_master_short_interval_tick = 0u;
+    ring_wear_state_reset_4728a0();
+    (void)fw_event_loop_remove_delayed(EVT_CB(_masterConnectCancel));
+    (void)fw_event_loop_remove_delayed(EVT_CB(PB_TxEncodeNotifyRingConnectInfo));
+    (void)fw_event_loop_remove_delayed(central_publish_ring_link_ready_work_004a285c);
+    audio_ble_master_publish_flag = 0u;
+    if (audio_ble_master_link_ready != 0u) {
+        rpc_system_ble_status_sync_4b82e8(2u);
+        audio_ble_master_link_ready = 0u;
+    }
+    _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_CANCEL_GUARD_TMO, "cancel-guard-tmo"));
+    if (intent == 1u) {
+        const uint8_t *addr = AppMasterSecGetAddr();
+        uint8_t cleared = addr != NULL ? ble_pair_record_remove_47b59c(addr[6], addr) : 1u;
+        if (cleared != 0u)
+            AppMasterSecClearAddr();
+        else
+            MASTER_LOG(1u, fn_guard_reset_cmpl, 1648u, 0x04000000u,
+                       "[RingUnpair] bond clear FAILED (NVM not confirmed) - keeping unpair context for retry");
+        APP_MasterClearRingConnectFailureNotifyAfterRetry();
+        APP_BleReconnRetryReset();
+        _reconnStop("unpair");
+    } else if (intent == 2u) {
+        ble_switch_pending_clear_on_close();
+        APP_MasterClearRingConnectFailureNotifyAfterRetry();
+        APP_BleReconnRetryReset();
+        _reconnStop("switch-disconnect");
+    } else if (intent == 3u) {
+        APP_MasterClearRingConnectFailureNotifyAfterRetry();
+        APP_BleReconnRetryReset();
+        central_schedule_master_connect_004a2618(0u, 0u);
+    } else {
+        _ringCancelGuardAbnormalTail();
+    }
+    g2_ring_cancel_guard_fires = 0u;
 }
 #endif
 
@@ -1277,8 +1427,12 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         break;
 
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
-    case DM_RESET_CMPL_IND: /* 1010 0x4b2376 (the cancel-guard half 0x4b03a8 is a separate item) */
+    case DM_RESET_CMPL_IND: /* 1010 0x4b2376 */
+        _ringCancelGuardOnResetCmpl();
         _retargetPendingConsume("reset-cmpl");
+        break;
+    case EVEN_MASTER_CANCEL_GUARD_EVT: /* 1010 0x4b236c */
+        _ringCancelGuardTimeout(msg->hdr.param);
         break;
     case EVEN_MASTER_RETARGET_FALLBACK_EVT: /* 1010 0x4b2386 */
         _retargetPendingConsume("fallback");

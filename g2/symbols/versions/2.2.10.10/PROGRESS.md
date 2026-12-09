@@ -355,6 +355,44 @@
 - Bar t11 (BARDONE 20:15): 922 bin identical to t2 (and t10), ident SAMEDIFF, 2723/2723; v2.2.8.4 /
   v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3821644 bytes), paired match RC=0, DFU_SAME, sim faults 0.
 
+## 2026-12-08 20:27 CST: feature 5 (ring cancel guard)
+- Added bodies: _ringCancelGuardStart 0x4ae540 (gen 0x200772dc++, WSF timer 0x20075f2c event 0xcc param gen,
+  5000 ms), state hook 0x4ae574 (called by _SetRingLinkState 0x4ae62a on a real change: new == 5 arms, old == 5
+  stops the timer and bumps gen), _ringCancelGuardTimeout 0x4b02e0 (event 0xcc case 0x4b236c; gen and state
+  5 checked, fire count 0x20077374++, level 1 line 1576 0x04800000, APP_BleAdvSuppress(5, 15000),
+  APP_BleHwErrorReset 0x4cb93c, re-arm), _ringCancelGuardOnResetCmpl 0x4b03a8 (DM_RESET_CMPL_IND before
+  the RETARGET consume; state 5 only; level 1 line 1593 0x04400000; the DM_CONN_CLOSE_IND cleanup done
+  locally in stock order, _SetRingLinkState(IDLE, 17 "cancel-guard-tmo"), then by intent: 1 bond clear
+  (line 1648) + unpair stop, 2 switch-pending clear + switch stop, 3 connect, else 0x4b029c), 0x4b029c
+  (silent abnormal-close tail with reason 0x16: guard when reconn mode 2 or ADV-STARVE blocks, else dense
+  from idle + retry + scan restore). DM_CONN_CLOSE_IND clears the fire count (0x4b1ac6).
+- "Added" callees that are existing functions under other 1010 addresses: 0x4af34c _ringStallDisarm,
+  0x4aeb20 ring touch reset, 0x4ae6f6 storm active, 0x4ae1ea RING_ConnectPolicyResetRingConnectInfoThrottle,
+  0x47b736 APP_BleFastBudgetRelease (+ cparam clears + 2 timers = ble_ring_cparam_reset_on_close),
+  0x4cba80 RPC_SystemBleStatusSync, 0x4751d8 APP_BleAdvSuppress, 0x4b4458 _reconnStop, 0x4b4398
+  _reconnEnterGuard, 0x4b4288 _reconnEnterDense, 0x4b30e4 _masterConnectEventRetry, 0x4b478c
+  APP_BleScanRestoreAdvIfNeeded, 0x484758 = ble_pair_record_remove_47b59c, 0x4c9cba phone-link flag clear.
+- Reason table: 2.2.10.10 has 18 entries (ROM 0x71883c), 17 = "cancel-guard-tmo"; the enum/table grow only
+  for >= 2.2.10.10.
+- ADV-STARVE dependency: 0x4b029c calls 0x4b4184, ported here with the episode sync 0x4b3f94 (synced
+  0x20077387, state 0x20077385, gap tick 0x20076578). Finding: nothing in stock 2.2.10.10 writes state 1
+  or the start tick 0x20076574 (one literal each, every pc-relative load scanned in the raw image; no movw
+  pair), and the deadline timer 0x20075f5c (event 0xca) is only started inside the deadline handler
+  0x4b3fe0, which requires state 1. The ADV-STARVE machine is therefore dormant in stock: state stays 0,
+  0x4b4184 / 0x4b41ac always return 0 and 0x4b3fe0 never runs. The remaining consumers are ported as
+  stock code in the added-functions item; behaviour is unchanged either way.
+- Feature 3 re-check: DM_RESET_CMPL_IND now runs the guard first and then the RETARGET consume, as stock
+  (0x4b2376 -> 0x4b237e). A reset-complete during CANCELLING now unsticks to IDLE before the consume, so
+  the pending retarget connects (or re-arms) instead of being dropped; the feature 3 gap is closed.
+- Found, not in this commit: the 2.2.10.10 DM_CONN_CLOSE_IND also clears the phone-link flag (0x4c9cba)
+  and skips the switch-pending clear for a CANCELLING close with intent 2; listed for the changed-function
+  pass on _masterProcMsg.
+- objdump: callees and log immediates 1576/1593/1648 present (timeout/reset-cmpl/tail inline into
+  _masterProcMsg); hook call present in _SetRingLinkState.
+- Bar t12 (BARDONE 20:31, log v221010/bar-t12.log): 922 bin identical to t2 (and t11), ident SAMEDIFF,
+  2723/2723; v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3822684 bytes), paired match RC=0,
+  DFU_SAME, sim faults 0.
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart
