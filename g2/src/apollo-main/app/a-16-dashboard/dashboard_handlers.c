@@ -374,14 +374,14 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
         if (param != NULL)
             foreground_id = *param;
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, page_handler_fn, 0x38au, foreground, foreground_id);
+            audio_log_extended(3u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 950u, 0x38au), foreground, foreground_id);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c400000u, foreground_short, foreground_short, foreground_id);
         /* Another application came to the foreground: dim the dashboard. */
         if (g2_dashboard_root_200743b8 != NULL && foreground_id != 0 &&
             foreground_id != (int32_t)FOREGROUND_DASHBOARD) {
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, page_handler_fn, 0x38cu, darken);
+                audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 952u, 0x38cu), darken);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10000000u, darken_short, darken_short);
             darken_tile_indicators_49c7fe();
@@ -398,7 +398,7 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
         /* Stock also loads param[3] here and discards it. */
         if (g2_dashboard_root_200743b8 != NULL && g2_dashboard_widgets_darkened_200743b4 == 1u) {
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, page_handler_fn, 0x39cu, resume);
+                audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 968u, 0x39cu), resume);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10000000u, resume_short, resume_short);
             resume_tile_indicators_49c89e();
@@ -433,7 +433,7 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
     }
     if (event == PAGE_EVENT_IMU_REFLASH) {
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, page_handler_fn, 1000u, imu_reflash);
+            audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 2, 9, 22, 1044u, 1000u), imu_reflash);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, imu_reflash_short, imu_reflash_short);
     }

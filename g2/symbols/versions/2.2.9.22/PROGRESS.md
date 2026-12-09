@@ -4193,3 +4193,24 @@ Checked like the removed-noC rows. The tools were rmscan.py (whole-image normali
     audio_ble_master_ring_link_state_922 (0x2009a64c) -> audio_ble_master_connect_state (0x2009a3d2).
   - The other 90 bytes in 63 functions (HCI core, SMP DB, WSF OS, discovery, L2CAP slave and so on) are the
     same BSS objects one slot lower now that the placeholder byte is gone; their instructions are unchanged.
+
+### 2026-12-09 07:33 CST: held log-line mismatches (bar t58; new 922 reference t58)
+- HUB_IMU (sensor_hub.c): stock 922 FuncOpen/Close log lines are 4 lower than ours. Gated
+  G2_FW_SINCE(2,2,9,22, new, old): Open 440/452/454/461/463/469 -> 436/448/450/457/459/465; Close
+  484/507/510/513/516 -> 480/503/506/509/512.
+- Dashboard (dashboard_handlers.c, dashboard_page_event_handler_49e144): 906/908/924/1000 -> 950/952/968/1044
+  for >= 2.2.9.22.
+- INPM / DEV_ThreadInit (device_mgr.c, device_mgr_fn_004c6240): 145/149/153 -> 172/176/180 for >= 2.2.9.22;
+  2.2.7.14 and older values kept under the existing inner gate.
+- smpLogByteArray line 755: no change. In stock 922 0x585270 the 755 `if (pos)` block is dead (pos, r4, is
+  reset to 0 at 0x5853f2 on every path into it); our compiler folds the same dead block. Explained, not a gap.
+- SVC_CodecCheckAndUpgrade line 798 ("Failed to parse codec version"): no change. Dead in stock too: the parser
+  0x590d46 fails only on NULL pointers and is only called with stack addresses. Explained, not a gap.
+- Bar t58 (BARDONE 07:33, log v221010/bar-t58.log): 2723/2723, 19 unresolved ok; ident SAMEDIFF; old builds
+  (2.2.8.4, 2.2.7.14, 2.2.6.10) byte-identical to t57; 922 sim match RC=0, DFU_SAME, faults 0; 1010 build+link
+  rc=0 (3827724 bytes, unchanged), paired match RC=0, DFU_SAME, faults 0. New 922 reference: t58
+  (bin922-t58.bin, elf922-t58.elf).
+- Function diff t57 -> t58 (elfdiff922-t58.out): 4 functions changed, immediates only, same instruction sizes,
+  no layout shift (22 bytes differ in the binary, same size 3817140): HUB_IMUFuncOpenHandler (6),
+  HUB_IMUFuncCloseHandler (5), dashboard_page_event_handler_49e144 (4; mov.w #1000 -> movw #1044, both 32-bit),
+  device_mgr_fn_004c6240 (3).

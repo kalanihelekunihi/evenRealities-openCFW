@@ -413,7 +413,7 @@ int32_t HUB_Close(uint8_t func_type) {
 void HUB_IMUFuncOpenHandler(const g2_hub_msg_t *msg) {
     const uint8_t func = (uint8_t)msg->value;
     if (func >= G2_HUB_FUNC_COUNT) {
-        HUB_LOG0(1u, 0x04000000u, fn_func_open, 440u, type_error, type_error_short);
+        HUB_LOG0(1u, 0x04000000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 436u, 440u), type_error, type_error_short);
         return;
     }
     switch (func) {
@@ -424,10 +424,10 @@ void HUB_IMUFuncOpenHandler(const g2_hub_msg_t *msg) {
         else if (func == G2_HUB_FUNC_TYPE5)
             semantic_set_state_20074680(1u);
         if (semantic_get_state_2007467c() == 1u || semantic_get_state_20074678() == 1u) {
-            HUB_LOG1(2u, 0x08400000u, fn_func_open, 452u, open_busy, open_busy_short,
+            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 448u, 452u), open_busy, open_busy_short,
                      (uint32_t)func);
         } else {
-            HUB_LOG1(2u, 0x08400000u, fn_func_open, 454u, open_mode0, open_mode0_short,
+            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 450u, 454u), open_mode0, open_mode0_short,
                      (uint32_t)func);
             (void)hub_msg_send_id1(0u);
         }
@@ -435,17 +435,17 @@ void HUB_IMUFuncOpenHandler(const g2_hub_msg_t *msg) {
     case G2_HUB_FUNC_COMPASS:
         semantic_set_state_20074678(1u);
         if (semantic_get_state_2007467c() == 1u) {
-            HUB_LOG1(2u, 0x08400000u, fn_func_open, 461u, open_dis_busy, open_dis_busy_short,
+            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 457u, 461u), open_dis_busy, open_dis_busy_short,
                      (uint32_t)func);
         } else {
-            HUB_LOG1(2u, 0x08400000u, fn_func_open, 463u, open_mode2, open_mode2_short,
+            HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 459u, 463u), open_mode2, open_mode2_short,
                      (uint32_t)func);
             (void)hub_msg_send_id1(2u);
         }
         break;
     case G2_HUB_FUNC_DIS:
         semantic_set_state_2007467c(1u);
-        HUB_LOG1(2u, 0x08400000u, fn_func_open, 469u, open_mode1, open_mode1_short,
+        HUB_LOG1(2u, 0x08400000u, fn_func_open, G2_FW_SINCE(2, 2, 9, 22, 465u, 469u), open_mode1, open_mode1_short,
                  (uint32_t)func);
         (void)hub_msg_send_id1(1u);
         break;
@@ -462,7 +462,7 @@ void HUB_IMUFuncOpenHandler(const g2_hub_msg_t *msg) {
 void HUB_IMUFuncCloseHandler(const g2_hub_msg_t *msg) {
     const uint8_t func = (uint8_t)msg->value;
     if (func >= G2_HUB_FUNC_COUNT) {
-        HUB_LOG0(1u, 0x04000000u, fn_func_close, 484u, type_error, type_error_short);
+        HUB_LOG0(1u, 0x04000000u, fn_func_close, G2_FW_SINCE(2, 2, 9, 22, 480u, 484u), type_error, type_error_short);
         return;
     }
     switch (func) {
@@ -485,19 +485,19 @@ void HUB_IMUFuncCloseHandler(const g2_hub_msg_t *msg) {
         break;
     }
     if (semantic_get_state_2007467c() == 1u) {
-        HUB_LOG1(2u, 0x08400000u, fn_func_close, 507u, close_mode1, close_mode1_short,
+        HUB_LOG1(2u, 0x08400000u, fn_func_close, G2_FW_SINCE(2, 2, 9, 22, 503u, 507u), close_mode1, close_mode1_short,
                  (uint32_t)func);
         (void)hub_msg_send_id1(1u);
     } else if (semantic_get_state_20074678() == 1u) {
-        HUB_LOG1(2u, 0x08400000u, fn_func_close, 510u, close_mode2, close_mode2_short,
+        HUB_LOG1(2u, 0x08400000u, fn_func_close, G2_FW_SINCE(2, 2, 9, 22, 506u, 510u), close_mode2, close_mode2_short,
                  (uint32_t)func);
         (void)hub_msg_send_id1(2u);
     } else if (semantic_get_state_20074674() == 1u || semantic_get_state_20074680() == 1u) {
-        HUB_LOG1(2u, 0x08400000u, fn_func_close, 513u, close_mode0, close_mode0_short,
+        HUB_LOG1(2u, 0x08400000u, fn_func_close, G2_FW_SINCE(2, 2, 9, 22, 509u, 513u), close_mode0, close_mode0_short,
                  (uint32_t)func);
         (void)hub_msg_send_id1(0u);
     } else {
-        HUB_LOG1(2u, 0x08400000u, fn_func_close, 516u, close_off, close_off_short,
+        HUB_LOG1(2u, 0x08400000u, fn_func_close, G2_FW_SINCE(2, 2, 9, 22, 512u, 516u), close_off, close_off_short,
                  (uint32_t)func);
         semantic_sensor_reset_line();
     }
