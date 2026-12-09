@@ -745,6 +745,22 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824612 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 02:07 CST: _masterProcMsg DM_CONN_OPEN_IND additions
+- From the hunkcheck MISSING list of FUN_004af5f4 (_masterProcMsg, 1010 0x4b1168): stock 2.2.10.10 DM_CONN_OPEN_IND
+  (0x4b15a0..0x4b15f6) adds, against 922 0x4afa14..0x4afa3c: clear the cancel-guard fire count (0x20077374) after
+  _reconnStop, clear the phone-link flag (0x4c9cba) after _bleMasterGetCB, and tag link 2 with its peer
+  (ble_diag_link_peer_set(2, 1, msg+10), 0x4cef92) after the conn params are stored. Ported, gated 2.2.10.10.
+- The other MISSING entries: 0x4b3efc is a 16-bit getter (inlined in ours), 0x4b2dc6 is the shared epilogue
+  (b.w), 0x4b02e0/0x4b03a8 are _ringCancelGuardTimeout/_ringCancelGuardOnResetCmpl (static, inlined in ours),
+  0x4af99c is _masterScan, 0x4b4398 is _reconnEnterGuard, 0x4b059c is now _masterConnectCancelOnBleTask.
+  0x4b3fe0 (_advStarveDeadline area, called at 0x4b2a5e from a new _masterProcMsg event case with msg param) is
+  left for the ADV-STARVE item.
+- Quick build objdump: strb 0 to g2_ring_cancel_guard_fires, bl app_ble_phone_link_flag_clear_4c9cba after
+  _bleMasterGetCB, add.w r2,r4,#10 / movs r1,#1 / movs r0,#2 / bl ble_diag_link_peer_set after the param stores.
+- Bar t34 (BARDONE 02:12, log v221010/bar-t34.log): 922 bin identical to t2 (and t33), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3824628 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00474554 -> 0x004757B4 "dmConnGetAdvState" (Strong, gap-match): in 2.2.10.10 0x4757b4 returns the
   auto-ADV-restart block flag (RAM 0x2007738c), written by the new APP_BleSlaveSetBlockAutoAdvRestart

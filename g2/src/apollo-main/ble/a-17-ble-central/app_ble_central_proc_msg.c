@@ -1122,15 +1122,24 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         g2_ring_cparam_queued = 0xffu;
         _reconnStop("connected");
         audio_ble_master_open_connection = 0u;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        g2_ring_cancel_guard_fires = 0u; /* 2.2.10.10 0x4b15ae */
+#endif
         _SetRingLinkState(RING_LINK_CONNECTED, RING_LINK_REASON(RING_LINK_REASON_CONN_OPEN_IND, "DM_CONN_OPEN_IND"));
         (void)fw_event_loop_remove_delayed(EVT_CB(_masterConnectCancel));
         _bleMasterGetCB(msg);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        app_ble_phone_link_flag_clear_4c9cba(); /* 2.2.10.10 0x4b15ca */
+#endif
         ble_diag_link_open(2u);
         {
             const uint8_t *m = (const uint8_t *)(const void *)msg;
             master_conn_interval = (uint16_t)(m[16] | (m[17] << 8));
             master_conn_latency = (uint16_t)(m[18] | (m[19] << 8));
             master_conn_timeout = (uint16_t)(m[20] | (m[21] << 8));
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+            ble_diag_link_peer_set(2u, 1u, m + 10u); /* 2.2.10.10 0x4b15f6 */
+#endif
             uint16_t intv = (uint16_t)(m[16] | (m[17] << 8)), lat = (uint16_t)(m[18] | (m[19] << 8)),
                      sto = (uint16_t)(m[20] | (m[21] << 8));
             MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 2, 10, 10, 2205u, 1831u), 0x0d000000u,
