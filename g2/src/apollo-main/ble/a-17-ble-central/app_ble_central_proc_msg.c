@@ -323,6 +323,11 @@ static const char fn_conn_open[] = "_ringConnOpenCommon";  /* ROM 0x7a6dd4 */
 static const uint8_t ring_addr_none[6];                    /* ROM 0x7b6920 */
 #define MASTER_LOG_NS(...) do { if (ble_storm_note_suppressed_4ad1c0() == 0u) MASTER_LOG(__VA_ARGS__); } while (0)
 
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+uint8_t ble_master_adv_starve_gap_4b41ac(uint8_t stamp);   /* 2.2.10.10 0x4b41ac */
+extern void ble_reconn_guard_or_restore_4b2618(void);       /* 2.2.10.10 0x4b44f4 */
+#endif
+
 /* 0x4AED10: open the ring link (scan_hit: from a scan report). Returns the connection id or 0. */
 uint8_t _ringConnOpenCommon(uint8_t scan_hit)
 {
@@ -346,6 +351,15 @@ uint8_t _ringConnOpenCommon(uint8_t scan_hit)
         APP_BleScanRestoreAdvIfNeeded();
         return 0u;
     }
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if (ble_master_adv_starve_gap_4b41ac(1u) != 0u) { /* 2.2.10.10 0x4b08d6 */
+        MASTER_LOG_NS(3u, fn_conn_open, 1796u, 0x0c000000u, "[LE] connOpen deferred (adv-starve gap)");
+        if (audio_ble_ring_link_state == RING_LINK_OPENING && audio_ble_master_open_connection == 0u)
+            _SetRingLinkState(RING_LINK_IDLE, RING_LINK_REASON(RING_LINK_REASON_CONNECT_OPEN_FAIL, "connOpen deferred"));
+        ble_reconn_guard_or_restore_4b2618();
+        return 0u;
+    }
+#endif
     (void)APP_BleAdvSuppress(BLE_ADV_SUPPRESS_SCAN_WINDOW, 15000u);
     if (audio_ble_app_adv_state() != 0u) {
         if (scan_hit != 0u)
@@ -866,10 +880,12 @@ volatile uint8_t g2_ring_cancel_guard_fires;                /* RAM 0x20077374 */
 volatile uint8_t ble_master_adv_starve_state;               /* RAM 0x20077385: 0 none, 1 running, 2 budget spent */
 volatile uint8_t ble_master_adv_starve_synced;              /* RAM 0x20077387: episode the state belongs to */
 volatile uint32_t ble_master_adv_starve_gap_tick;           /* RAM 0x20076578 */
+volatile uint32_t ble_master_adv_starve_start_tick;         /* RAM 0x20076574: read by _advStarveDeadline only */
+uint8_t ble_master_adv_starve_timer[16] __attribute__((aligned(4))); /* RAM 0x20075f5c wsfTimer_t (event 0xca) */
 static const char fn_guard_timeout[] = "_ringCancelGuardTimeout";
 static const char fn_guard_reset_cmpl[] = "_ringCancelGuardOnResetCmpl";
 
-/* 0x4b3f94: a new ADV-STARVE episode resets the per-episode state. */
+/* 0x4b3f94 (2.2.10.10): a new ADV-STARVE episode resets the per-episode state. */
 void ble_master_adv_starve_sync_4b3f94(void)
 {
     if (ble_master_adv_starve_synced != ble_master_adv_starve_episode_20077386) {
@@ -879,12 +895,77 @@ void ble_master_adv_starve_sync_4b3f94(void)
     }
 }
 
-/* 0x4b4184: ADV budget spent in this episode and no phone link (ctx +0x54). */
+/* 0x4b4184 (2.2.10.10): ADV budget spent in this episode and no phone link (ctx +0x54). */
 uint8_t ble_master_adv_starve_blocks_4b4184(void)
 {
     ble_master_adv_starve_sync_4b3f94();
     return (ble_master_adv_starve_state == 2u &&
             ((const uint8_t *)audio_ble_master_context)[0x54u] == 0u) ? 1u : 0u;
+}
+
+/* 2.2.10.10 0x4b41ac: inside the 30 s ADV gap of a spent episode (no phone link); stamp opens the gap. */
+uint8_t ble_master_adv_starve_gap_4b41ac(uint8_t stamp)
+{
+    ble_master_adv_starve_sync_4b3f94();
+    if (ble_master_adv_starve_state != 2u || ((const uint8_t *)audio_ble_master_context)[0x54u] != 0u)
+        return 0u;
+    uint32_t now = osKernelGetTickCount();
+    if (ble_master_adv_starve_gap_tick != 0u && now - ble_master_adv_starve_gap_tick < 30000u)
+        return 1u;
+    if (stamp != 0u)
+        ble_master_adv_starve_gap_tick = now;
+    return 0u;
+}
+
+extern void APP_MasterAdvStarveEpisodeEnd(const char *why);    /* 2.2.10.10 0x4b421c */
+extern void APP_BleSlaveSetBlockAutoAdvRestart(uint8_t flag);  /* 2.2.10.10 0x475744 */
+extern int32_t APP_BleAdvRecover(void);                        /* 2.2.10.10 0x475618 */
+void _masterConnectCancelOnBleTask(uint8_t conn_id, uint8_t intent);
+static const char fn_adv_starve_deadline[] = "_advStarveDeadline"; /* 2.2.10.10 ROM 0x7aaf98 */
+
+/* 2.2.10.10 0x4b3fe0 _advStarveDeadline (event 0xca, param = episode): while the master is still busy (scanning
+ * outside guard, connect pending, OPENING or CANCELLING) the 8 s ADV budget is extended; once spent, the episode
+ * yields to ADV. Stock 2.2.10.10 never sets the state to 1 or writes the start tick (RAM 0x20077385 / 0x20076574
+ * have no other writer), so this handler returns at the state check. */
+static void _advStarveDeadline(uint8_t episode)
+{
+    ble_master_adv_starve_sync_4b3f94();
+    if (episode != ble_master_adv_starve_synced || ble_master_adv_starve_state != 1u)
+        return;
+    const uint8_t *ctx = (const uint8_t *)audio_ble_master_context;
+    if (ctx[0x54u] != 0u) {
+        APP_MasterAdvStarveEpisodeEnd("phone-connected");
+        return;
+    }
+    uint32_t elapsed = osKernelGetTickCount() - ble_master_adv_starve_start_tick;
+    uint8_t busy = ((ctx[0x58u] != 0u && g2_reconn_mode != 2u) || audio_ble_master_open_connection != 0u ||
+                    audio_ble_ring_link_state == RING_LINK_OPENING ||
+                    audio_ble_ring_link_state == RING_LINK_OPEN_CANCELLED) ? 1u : 0u;
+    if (busy != 0u && elapsed < 8000u) {
+        *(volatile uint16_t *)(void *)&ble_master_adv_starve_timer[8] = ble_master_adv_starve_synced;
+        WsfTimerStartMs(ble_master_adv_starve_timer, 8000u - elapsed);
+        return;
+    }
+    ble_master_adv_starve_state = 2u;
+    ble_master_adv_starve_gap_tick = 0u;
+    MASTER_LOG_NS(2u, fn_adv_starve_deadline, 3468u, 0x08800000u,
+                  "[ADV-STARVE] budget spent (%lums busy=%d) -> yield", elapsed, (uint32_t)busy);
+    uint32_t secs = elapsed / 1000u;
+    ble_diag_slave_event(4u, secs >= 256u ? 255u : (uint8_t)secs, 3u, 6u);
+    APP_BleSlaveSetBlockAutoAdvRestart(0u);
+    if (audio_ble_ring_link_state == RING_LINK_OPENING && audio_ble_master_open_connection != 0u) {
+        _masterConnectCancelOnBleTask(audio_ble_master_open_connection, 0u);
+    } else if (ctx[0x58u] != 0u && g2_reconn_mode != 2u) {
+        audio_ble_master_mode_slot->flag_15 = 0u;
+        audio_ble_master_context->flag_59 = 0u;
+        AppScanStop();
+        _reconnEnterGuard();
+    } else if (g2_reconn_mode == 1u) {
+        _reconnEnterGuard();
+    } else {
+        (void)APP_BleAdvUnsuppress(1u);
+        (void)APP_BleAdvRecover();
+    }
 }
 
 /* 0x4ae540 */
@@ -1493,6 +1574,9 @@ void _masterProcMsg(const g2_master_msg_t *msg)
     case DM_RESET_CMPL_IND: /* 2.2.10.10 0x4b2376 */
         _ringCancelGuardOnResetCmpl();
         _retargetPendingConsume("reset-cmpl");
+        break;
+    case 0xcau: /* 2.2.10.10 0x4b2a5c: ADV-STARVE deadline timer */
+        _advStarveDeadline((uint8_t)msg->hdr.param);
         break;
     case EVEN_MASTER_CANCEL_GUARD_EVT: /* 2.2.10.10 0x4b236c */
         _ringCancelGuardTimeout(msg->hdr.param);

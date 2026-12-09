@@ -1012,6 +1012,34 @@ log-todo 41, log-unres 6, const-real 10).
   v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3825828 bytes), paired match RC=0, DFU_SAME, sim
   faults 0 (922 and 1010).
 
+## 2026-12-09 04:17 CST: ADV-STARVE batch (added unit 0x4b3f14)
+- Finding: stock 2.2.10.10 never sets the ADV-STARVE state (RAM 0x20077385) to 1 and never writes the start tick
+  (RAM 0x20076574). The only literal-pool words for them (0x4b48b4, 0x4b48bc) are loaded at the six sites in
+  0x4b3f94..0x4b4288 only, which read them, or write 0 / 2. The deadline timer (RAM 0x20075f5c, event 0xca) is armed
+  only from inside the deadline handler. So the budget never runs in stock: _advStarveDeadline returns at its
+  state check, and the blocks/gap checks are always 0. Ported as stock anyway (same inert behaviour).
+- Ported (gated 2.2.10.10):
+  - _advStarveDeadline 0x4b3fe0 (proc_msg case 0xca, 0x4b2a5c): line 3468 "[ADV-STARVE] budget spent (%lums
+    busy=%d) -> yield"; busy = scanning outside guard, connect pending (0x20077373), OPENING or CANCELLING; busy and
+    under 8 s re-arms for the rest; else state 2, ble_diag_slave_event(4, secs, 3, 6),
+    APP_BleSlaveSetBlockAutoAdvRestart(0), then cancel the pending open / stop scan + guard / guard / unsuppress +
+    recover ADV.
+  - ble_master_adv_starve_gap_4b41ac (30 s gap, optional stamp) with its two callers: _bleMasterScanStop
+    autoConnect path, line 1271 "[LE] guard hit deferred (adv-starve gap)" (0x4af878), and _ringConnOpenCommon,
+    line 1796 "[LE] connOpen deferred (adv-starve gap)" (0x4b08d6, OPENING with no pending conn -> IDLE reason 1).
+  - _reconnEnterDense 0x4b4288: line 3579 "[RECONN] dense blocked (adv-starve) -> guard".
+  - _reconnStop 0x4b4458: APP_MasterAdvStarveEpisodeEnd(by) unless by is "connected".
+  - Target change (0x4b3a08): a changed target bumps the episode counter (RAM 0x20077386).
+  - APP_MasterHanderInit (0x4b329e): deadline timer handler id and event 0xca.
+- Correction to the 03:40 note: 0x4b3d18/0x4b3dac/0x4b3e10/0x4b3e70 and 0x4b3f14/0x4b3f74/0x4b3f80 are not two copies
+  of one code block. They are the moved scan-retry (RAM 0x200772ce) and scene-retry (RAM 0x200772d2) functions
+  (922 0x4b21bc..0x4b243c), with near-identical bodies. Cited on the events.c function comments (objdump normalised
+  diff: same, apart from literal-pool tails).
+- reviewed.tsv: 11 rows. After: added covered 42 of 72 units, 30 uncovered (3668 B).
+- Bar t47 (BARDONE 04:22, log v221010/bar-t47.log): 922 bin identical to t2 (and t46), ident SAMEDIFF, 2723/2723;
+  v2.2.8.4 / v2.2.7.14 / v2.2.6.10 SAME; 1010 build+link rc=0 (3826876 bytes), paired match RC=0, DFU_SAME, sim
+  faults 0 (922 and 1010).
+
 ## Wrong rows for Kalani (functions.tsv; rows not edited)
 - 0x00585270 -> 0x00587F34 "smpLogByteArray": the 2.2.10.10 address is mid-function; the function starts at
   0x587E74 (same 0x32 prologue offset as 922).

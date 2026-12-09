@@ -468,35 +468,50 @@ void ble_scan_duty_set_4ae0f0(uint8_t low_duty) {
     else { cfg[0]=160u; cfg[1]=128u; }
 }
 
-/* 0x4B2254 */
+/* 0x4B2254 (2.2.10.10 0x4b3dac) */
 void APP_BleScanRetryReset(void) {
     if(g2_ble_scan_retry!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
         MASTER_LOG(3u, fn_scan_retry_reset, G2_FW_SINCE(2, 2, 10, 10, 3391u, 2999u), 0x0c400000u, "[SCAN] retry reset (was %d)", g2_ble_scan_retry);
     g2_ble_scan_retry=0u;
 }
-/* 0x4B22B8 */
+/* 0x4B22B8 (2.2.10.10 0x4b3e10) */
 void APP_BleScanRetryInc(void) {
     g2_ble_scan_retry++;
     if(ble_storm_note_suppressed_4ad1c0()==0u)
         MASTER_LOG(3u, fn_scan_retry_inc, G2_FW_SINCE(2, 2, 10, 10, 3398u, 3006u), 0x0c400000u, "[SCAN] retry=%d", g2_ble_scan_retry);
 }
-uint16_t APP_BleScanRetryGet(void) { return g2_ble_scan_retry; }            /* 0x4B2318 */
+uint16_t APP_BleScanRetryGet(void) { return g2_ble_scan_retry; }            /* 0x4B2318 (2.2.10.10 0x4b3e70) */
 void APP_BleReconnRetryInc(void) { audio_ble_master_connect_wait++; }       /* 0x4B238C */
 uint16_t APP_BleReconnRetryGet(void) { return audio_ble_master_connect_wait; } /* 0x4B23A0 */
-/* 0x4B23B8 */
+/* 0x4B23B8 (2.2.10.10 0x4b3f14) */
 void APP_BleSceneRetryReset(void) {
     if(g2_ble_scene_retry!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
         MASTER_LOG(3u, fn_scene_retry_reset, G2_FW_SINCE(2, 2, 10, 10, 3415u, 3023u), 0x0c400000u, "[SCENE] retry reset (was %d)", g2_ble_scene_retry);
     g2_ble_scene_retry=0u;
 }
-void APP_BleSceneRetryInc(void) { g2_ble_scene_retry++; }                 /* 0x4B2420 */
-uint16_t APP_BleSceneRetryGet(void) { return g2_ble_scene_retry; }         /* 0x4B242C */
-uint8_t ble_master_conn_id_get_4b21bc(void) { return master_ctx_bytes()[0x55u]; } /* 0x4B21BC */
+void APP_BleSceneRetryInc(void) { g2_ble_scene_retry++; }                 /* 0x4B2420 (2.2.10.10 0x4b3f74) */
+uint16_t APP_BleSceneRetryGet(void) { return g2_ble_scene_retry; }         /* 0x4B242C (2.2.10.10 0x4b3f80) */
+uint8_t ble_master_conn_id_get_4b21bc(void) { return master_ctx_bytes()[0x55u]; } /* 0x4B21BC (2.2.10.10 0x4b3d18) */
 
 void _reconnDenseTimeoutEvt(void);
+void _reconnEnterGuard(void);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern uint8_t ble_master_adv_starve_blocks_4b4184(void);  /* 2.2.10.10 0x4b4184 */
+extern void APP_MasterAdvStarveEpisodeEnd(const char *why); /* 2.2.10.10 0x4b421c */
+static const char by_connected[] = "connected";             /* 2.2.10.10 ROM 0x7b7e5c */
+#endif
 
 /* 0x4B2448: dense reconnect for 120 s (fast scan). */
+/* 0x4B2448 (2.2.10.10 0x4b4288: ADV-STARVE blocks dense) */
 void _reconnEnterDense(void) {
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if(ble_master_adv_starve_blocks_4b4184()!=0u) { /* 2.2.10.10 0x4b4288 */
+        if(ble_storm_note_suppressed_4ad1c0()==0u)
+            MASTER_LOG(3u, fn_enter_dense, 3579u, 0x0c000000u, "[RECONN] dense blocked (adv-starve) -> guard");
+        _reconnEnterGuard();
+        return;
+    }
+#endif
     if(g2_reconn_mode!=1u && ble_storm_note_suppressed_4ad1c0()==0u)
         MASTER_LOG(3u, fn_enter_dense, G2_FW_SINCE(2, 2, 10, 10, 3584u, 3034u), 0x0c400000u, "[RECONN] enter dense (from %d)", g2_reconn_mode);
     g2_reconn_mode=1u;
@@ -524,11 +539,15 @@ void _reconnEnterGuard(void) {
     (void)APP_BleAdvRecover();
 }
 
-/* 0x4B2598: leave the reconnect mode (logged only if it was active) and end any storm. */
+/* 0x4B2598 (2.2.10.10 0x4b4458: also ends the ADV-STARVE episode unless by=="connected"). */
 void _reconnStop(const char *by) {
     uint8_t was=g2_reconn_mode!=0u ? 1u : 0u;
     g2_reconn_mode=0u;
     (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if(__builtin_strcmp(by, by_connected)!=0) /* 2.2.10.10 0x4b4478 */
+        APP_MasterAdvStarveEpisodeEnd(by);
+#endif
     if(was!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
         MASTER_LOG(3u, fn_reconn_stop, G2_FW_SINCE(2, 2, 10, 10, 3650u, 3092u), 0x0c400000u, "[RECONN] stop -> idle (%s)", by);
     ble_storm_exit_4ad4a8(by);
@@ -989,6 +1008,9 @@ uint16_t ble_switch_take_receipt(uint8_t ring_id[6]) {
  * printed after the lock with by="target-change". */
 extern uint8_t audio_ble_master_target_address[6];
 volatile uint16_t g2_ring_target_generation;                          /* RAM 0x2007727e */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern volatile uint8_t ble_master_adv_starve_episode_20077386;       /* 2.2.10.10 RAM 0x20077386 */
+#endif
 static const char by_target_change[] = "target-change";               /* ROM 0x7ae614 */
 void ble_master_target_addr_store_922(const uint8_t *address) {
     g2_ble_storm_922_t st;
@@ -999,6 +1021,9 @@ void ble_master_target_addr_store_922(const uint8_t *address) {
     if(changed!=0u) {
         was=ble_storm_take_4ad3e6(&st);
         g2_ring_target_generation++;
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+        ble_master_adv_starve_episode_20077386++; /* 2.2.10.10 0x4b3a08: a new target starts a new episode */
+#endif
     }
     vPortExitCritical();
     if(was!=0u) _stormEmitExit(&st,by_target_change);

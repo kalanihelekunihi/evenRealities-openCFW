@@ -247,6 +247,12 @@ extern uint16_t APP_BleScanRetryGet(void);                          /* 922 0x4b2
 extern void APP_BleScanRetryReset(void);                            /* 922 0x4b2254 */
 extern void APP_BleScanRestoreAdvIfNeeded(void);                    /* 922 0x4b28b4 */
 extern void ble_reconn_guard_or_restore_4b2618(void);               /* 922 0x4b2618 */
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+extern uint8_t ble_master_adv_starve_gap_4b41ac(uint8_t stamp);     /* 2.2.10.10 0x4b41ac */
+static const char guard_hit_deferred[] = "[LE] guard hit deferred (adv-starve gap)";  /* 2.2.10.10 ROM 0x764d10 */
+static const char guard_hit_deferred_short[] =
+    "[ble.master][LE] guard hit deferred (adv-starve gap)";                         /* 2.2.10.10 ROM 0x7411f4 */
+#endif
 extern uint8_t ble_storm_note_suppressed_4ad1c0(void);              /* 922 0x4ad1c0 */
 extern void ble_scan_duty_set_4ae0f0(uint8_t low_duty);            /* 922 0x4ae0f0 */
 #define SCAN_RETRY_LIMIT_922 51u
@@ -290,6 +296,18 @@ void _bleMasterScanStop(const g2_scan_report_t *msg)
         audio_log_extended(4u, module_tag, source_file, scan_stop_fn, G2_FW_SINCE(2, 2, 10, 10, 1267u, 1152u), auto_connect);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x10000000u, auto_connect_short, auto_connect_short);
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+    if (ble_master_adv_starve_gap_4b41ac(0u) != 0u) { /* 2.2.10.10 0x4af878 */
+        if (ble_storm_note_suppressed_4ad1c0() == 0u) {
+            if (LOG_EXT_ON())
+                audio_log_extended(3u, module_tag, source_file, scan_stop_fn, 1271u, guard_hit_deferred);
+            if (LOG_CMP_ON())
+                (void)compress_log_output(0x0c000000u, guard_hit_deferred_short, guard_hit_deferred_short);
+        }
+        ble_reconn_guard_or_restore_4b2618();
+        return;
+    }
+#endif
     audio_ble_master_context[MASTER_AUTO_CONNECT] = 0u;
     (void)APP_BleAdvSuppress(1u, 15000u);
     central_schedule_master_connect_004a2618(RECONNECT_DELAY_MS, 0u);
