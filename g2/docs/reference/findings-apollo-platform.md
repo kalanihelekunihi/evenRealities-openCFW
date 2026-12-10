@@ -365,6 +365,13 @@ from maintained symbol gaps. The changed function starting at
 `0x004CBACC` remains unnamed pending review.
 [2.2.9.22 BLE diagnostic prefix review](../../evidence/g2-apollo-22922-ble-diag-prefix-review.json)
 
+Four more 2.2.9.22 BLE diagnostic functions have reviewed moved
+spans: `ble_diag_link_state` at `0x004CBB2C`, then
+`ble_diag_session_begin`, `ble_diag_session_mark`, and
+`ble_diag_session_report` through `0x004CBD56`. The maintained
+session-begin row had been mislabeled `bleDelayedStartCback`.
+[2.2.9.22 BLE diagnostic session review](../../evidence/g2-apollo-22922-ble-diag-session-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`

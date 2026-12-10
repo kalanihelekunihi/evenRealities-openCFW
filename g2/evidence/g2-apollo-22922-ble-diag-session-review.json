@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "Four moved stock 2.2.9.22 Apollo BLE diagnostic link and session function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x004CBB2C",
+      "end": "0x004CBB3E",
+      "name": "ble_diag_link_state",
+      "stock_sha256": "ad0c2561089ce8a366c7b301037a03f611c0169caac355fdfc25e3e886997b1c",
+      "old_address": "0x004B9A64"
+    },
+    {
+      "start": "0x004CBC7E",
+      "end": "0x004CBCBC",
+      "name": "ble_diag_session_begin",
+      "stock_sha256": "d5c6b8d4989f63f72347372996e84a90d7d0b7f891ddaa8b690acd62afe2b38a",
+      "old_address": "0x004B9A76"
+    },
+    {
+      "start": "0x004CBCBC",
+      "end": "0x004CBCE6",
+      "name": "ble_diag_session_mark",
+      "stock_sha256": "4a3af13daed89280d44ca4efa9f80f5fb0cf96715bd65aa0f58f2daf7f26acc7",
+      "old_address": "0x004B9AB4"
+    },
+    {
+      "start": "0x004CBCE6",
+      "end": "0x004CBD56",
+      "name": "ble_diag_session_report",
+      "stock_sha256": "97b6a718130c9034f142a39ca01fb8a45f3b5e2f2038814badd150c66b14dbaa",
+      "old_address": "0x004B9ADE"
+    }
+  ],
+  "corrected_maintained_name": {
+    "address": "0x004CBC7E",
+    "from": "bleDelayedStartCback",
+    "to": "ble_diag_session_begin"
+  },
+  "review": [
+    "The link-state leaf returns with bx lr; the three session helpers each have separate push prologues and pop-to-pc returns.",
+    "All four map as moved from reviewed 2.2.8.4 functions, including the session-begin span previously labeled bleDelayedStartCback in the maintained 2.2.9.22 table.",
+    "The changed functions adjacent to these spans remain generic or separately classified pending review."
+  ],
+  "limits": [
+    "This local correction is not complete pseudocode or C-source proof.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

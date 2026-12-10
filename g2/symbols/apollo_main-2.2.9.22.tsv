@@ -3235,8 +3235,11 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CBA56	0x004CBA72	28	ble_diag_role_of	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B99AA	ac6b47a318839849047fe4b8a045a1f0eeef253595907f2bb896c3b99cfeeb9f
 0x004CBA72	0x004CBACC	90	ble_diag_emit	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B99C6	e50336e7965725f2b6dea9660178007ae6daeecd3892152e70885fcc9fcabd63
 0x004CBACC	0x004CBB2C	96	FUN_004cbacc		Unverified	2.2.9.22: added (new-body)	85079134a5263f055334614095b5e11163c0c77df542bc67765270cb3dc466a0
+0x004CBB2C	0x004CBB3E	18	ble_diag_link_state	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9A64	ad0c2561089ce8a366c7b301037a03f611c0169caac355fdfc25e3e886997b1c
 0x004CBB3E	0x004CBC7E	320	FUN_004cbb3e		Unverified	2.2.9.22: added (new-body)	58507e28191577890bbb65811769364237eaa3384d13690cc36a4c5602973310
-0x004CBC7E	0x004CBCBC	62	bleDelayedStartCback	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BB476 sim 0.471	d5c6b8d4989f63f72347372996e84a90d7d0b7f891ddaa8b690acd62afe2b38a
+0x004CBC7E	0x004CBCBC	62	ble_diag_session_begin	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: exact stock span of moved reviewed BLE diagnostic session-begin function	d5c6b8d4989f63f72347372996e84a90d7d0b7f891ddaa8b690acd62afe2b38a
+0x004CBCBC	0x004CBCE6	42	ble_diag_session_mark	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9AB4	4a3af13daed89280d44ca4efa9f80f5fb0cf96715bd65aa0f58f2daf7f26acc7
+0x004CBCE6	0x004CBD56	112	ble_diag_session_report	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9ADE	97b6a718130c9034f142a39ca01fb8a45f3b5e2f2038814badd150c66b14dbaa
 0x004CBD56	0x004CBFC0	618	FUN_004cbd56		Unverified	2.2.9.22: added (new-body)	d52a88804de7115f4e40e03a52b5f6bfa0ed6f7bac80cdbe0c50da84c385f254
 0x004CBFC0	0x004CC00C	76	GPIO0_607F_IRQHandler	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC2C0 sim 0.522	265a9ad8b6ba3904223771dadab5a139f0a523a3b4aa1e65214d5f841bb478c9
 0x004CC00C	0x004CC13E	306	FUN_004cc00c		Unverified	2.2.9.22: added (new-body)	65b489c04df81a1a3bf77b4e67350ba264279d9580b3b42bdf8cee7492601c7e
