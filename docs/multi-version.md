@@ -30,8 +30,34 @@ Stock G2 releases in the SybilSight webflasher mirror (`dist/firmware-catalog.js
 | 2.3.0.24 | 3,758,688 | app, bootloader | pending |
 | 2.3.2.14 | 3,922,604 | app, bootloader | pending |
 | 2.4.0.24 | 3,700,068 | app, bootloader, codec | pending |
+| 2.4.1.4 | 3,714,760 | app, codec | pending |
+| 2.5.0.14 | 3,808,084 | app, codec | pending |
 
 `2.3.0.24-97dcac92482b` in the mirror is a SybilSight custom build of 2.3.0.24, not a stock release.
+
+### Apollo identity for pending 2.4 and 2.5 releases
+
+These values come from the official Apollo app payloads after stripping the
+32-byte wrapper. Runtime addresses use app base `0x438000`. Each release
+embeds two copies of its git-describe string:
+
+| Release | Git describe | Runtime addresses |
+|---|---|---|
+| 2.4.0.24 | `master:v2.4.0.24-0-gc0acd6976efe` | `0x778D08`, `0x77B09C` |
+| 2.4.1.4 | `master:v2.4.1.4-0-g42facf2b4821` | `0x7892D0`, `0x78B830` |
+| 2.5.0.14 | `master:v2.5.0.14-0-gcbe7cec193aa` | `0x790960`, `0x792E80` |
+
+| Release | Build date | Sensor hub time | Main config time | CLI sysinfo time |
+|---|---|---|---|---|
+| 2.4.0.24 | `Oct 23 2026` | `11:50:51` | `11:50:53` | `11:50:33` |
+| 2.4.1.4 | `Nov  5 2026` | `22:32:43` | `22:32:44` | `22:32:26` |
+| 2.5.0.14 | `Dec  1 2026` | `16:26:21` | `16:26:39` | `16:26:19` |
+
+The date strings begin at `0x7B4AE8`, `0x7B5EA4`, and `0x7B6318` in
+2.4.0.24, `0x7B83DC`, `0x7B9780`, and `0x7B9BE8` in 2.4.1.4, and
+`0x7CE9AC`, `0x7CFF0C`, and `0x7D03BC` in 2.5.0.14, in the order
+shown above. The embedded source paths use the `s200_ap510b_iar_git` root
+in all three images.
 
 ## How a release is carried
 
