@@ -176,7 +176,8 @@ uint32_t evenhub_loading_widget_id_492ce6(void)
 }
 
 /* Page event handler; every event is consumed (returns 1).
- * 2.2.9.22 0x4a05d6: lines +2 and foreground 0x111 is not dimmed. */
+ * 2.2.9.22 0x4a05d6: lines +2 and foreground 0x111 is not dimmed.
+ * 2.3.0.24 evenhub_loading_page_event_handler 0x4a0b6e: foreground 0x113 is not dimmed either; lines unchanged. */
 uint32_t evenhub_loading_page_event_handler_492cee(uint32_t unused0, uint32_t unused1, uint32_t event,
                                                    const uint32_t *data)
 {
@@ -193,6 +194,9 @@ uint32_t evenhub_loading_page_event_handler_492cee(uint32_t unused0, uint32_t un
             foreground_id != FOREGROUND_SELF
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
             && foreground_id != 0x111u /* 922 0x4a0644: foreground 0x111 also keeps full opacity */
+#endif
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+            && foreground_id != 0x113u /* 2.3.0.24 0x4a0be4: and the system hint 0x113 */
 #endif
             ) {
             EL_LOG(4u, page_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5cu, 0x5au), 0x10000000u, dim, dim_s);
@@ -235,7 +239,8 @@ uint32_t evenhub_loading_page_event_handler_492cee(uint32_t unused0, uint32_t un
 }
 
 /* UI registry handler (app 0xffe): 2 create, 3 refresh with phone status, 4 tick, 5 exit.
- * 2.2.9.22 0x4a08cc: startup registers an empty custom menu for 0xffe, exit clears it; lines moved. */
+ * 2.2.9.22 0x4a08cc: startup registers an empty custom menu for 0xffe, exit clears it; lines moved.
+ * 2.3.0.24 evenhub_loading_page_ui_event_handler 0x4a0e6c: unchanged apart from RAM and pool addresses. */
 uint32_t evenhub_loading_page_ui_event_handler_492fdc(uint32_t event, const uint8_t *data, uint32_t length,
                                                       void *parent)
 {

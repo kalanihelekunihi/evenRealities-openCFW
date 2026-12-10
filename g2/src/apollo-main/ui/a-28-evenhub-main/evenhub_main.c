@@ -286,6 +286,8 @@ void evenhub_request_exit_4f3bba(void)
 
 /* evenhub_page_event_handler: page-level input and focus events; always consumed. */
 /* 2.2.9.22 0x4f3d8a (tsv row; handler entry 0x4f3df6): instruction-level pass, every change gated. */
+/* 2.3.0.24 evenhub_page_event_handler 0x4f7cf2: foreground 0x113 not dimmed, events 9/10 carry the input device
+ * (lines 279/293), exit-notify lines 298/304. */
 uint32_t evenhub_page_event_handler_4e0d3a(void *obj, void *user, uint32_t code,
                                            evenhub_page_event_t *event)
 {
@@ -299,7 +301,8 @@ uint32_t evenhub_page_event_handler_4e0d3a(void *obj, void *user, uint32_t code,
         EH_LOG(3u, fn_page, G2_FW_SINCE(2, 2, 9, 22, 175u, 0x76u), 0x0c400000u, pg_fg, pg_fg_s, foreground_id);
         if (g2_evenhub_manager != NULL && g2_evenhub_manager->parent != NULL &&
             foreground_id != 0u && foreground_id != 0x21u &&
-            (!G2_FW_AT_LEAST(2, 2, 9, 22) || foreground_id != 0x111u)) {
+            (!G2_FW_AT_LEAST(2, 2, 9, 22) || foreground_id != 0x111u) &&
+            (!G2_FW_AT_LEAST(2, 3, 0, 24) || foreground_id != 0x113u)) { /* 2.3.0.24 0x4f7dda: 0x113 too */
             EH_LOG(4u, fn_page, G2_FW_SINCE(2, 2, 9, 22, 178u, 0x79u), 0x10000000u, pg_dim, pg_dim_s);
             g2_evenhub_dimmed = 1u;
             audio_uart_display_audio_reset_441488(g2_evenhub_manager->parent, 0x7fu, 0u);
@@ -394,25 +397,43 @@ uint32_t evenhub_page_event_handler_4e0d3a(void *obj, void *user, uint32_t code,
         if (g2_evenhub_manager != NULL && g2_evenhub_manager->parent != NULL &&
             audio_uart_device_role_get() == 1u) {
             g2_evenhub_press_held = 1u;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+            /* 2.3.0.24 0x4f813a: event 9 carries the input device. */
+            uint16_t device = 0u;
+            if (event != NULL && event->param != NULL)
+                device = *event->param;
+            EH_LOG(3u, fn_page, 279u, 0x0c400000u, pg_dev, pg_dev_s, device);
+            (void)evenhub_send_container_event_4da16a(0u, 0u, NULL, 9u, 0, (int16_t)device);
+#else
             (void)evenhub_send_container_event_4da16a(0u, 0u, NULL, 9u, 0, 0);
+#endif
         }
         return 1u;
     }
     if (code == PAGE_EVENT_PRESS_RELEASED) {
         if (g2_evenhub_press_held != 0u) {
             g2_evenhub_press_held = 0u;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+            /* 2.3.0.24 0x4f81c4: event 10 carries the input device. */
+            uint16_t device = 0u;
+            if (event != NULL && event->param != NULL)
+                device = *event->param;
+            EH_LOG(3u, fn_page, 293u, 0x0c400000u, pg_dev, pg_dev_s, device);
+            (void)evenhub_send_container_event_4da16a(0u, 0u, NULL, 10u, 0, (int16_t)device);
+#else
             (void)evenhub_send_container_event_4da16a(0u, 0u, NULL, 10u, 0, 0);
+#endif
         }
         return 1u;
     }
     if (code == PAGE_EVENT_SYSTEM_EXIT_NOTIFY) {
-        EH_LOG(4u, fn_page, 282u, 0x10000000u, pg_exit, pg_exit_s);
+        EH_LOG(4u, fn_page, G2_FW_SINCE(2, 3, 0, 24, 298u, 282u), 0x10000000u, pg_exit, pg_exit_s);
         if (g2_evenhub_manager != NULL && g2_evenhub_manager->parent != NULL) {
             evenhub_request_exit_4f3bba();
             evenhub_record_t record = {0u, 1u}; /* initializer at ROM 0x7b7538 */
             record.widget = evenhub_main_widget_id_4935fe();
             audio_uart_ring_wear_persist_48eb32(EVENHUB_RECORD_EXIT_REASON, 2u, &record);
-            EH_LOG(4u, fn_page, 288u, 0x10000000u, pg_shut, pg_shut_s);
+            EH_LOG(4u, fn_page, G2_FW_SINCE(2, 3, 0, 24, 304u, 288u), 0x10000000u, pg_shut, pg_shut_s);
         }
         return 1u;
     }
@@ -447,6 +468,7 @@ uint32_t evenhub_audio_acquire_set_4e1406(uint32_t on)
 }
 
 /* evenhub_ui_event_handler: UI registry slot 7 (ROM 0x6a4520). */
+/* 2.3.0.24 evenhub_ui_event_handler 0x4f8638: lines +16 only (386..473). */
 uint32_t audio_uart_registry_callback_4e1490(uint32_t event, const void *data, uint32_t len,
                                              void *parent)
 {
@@ -465,19 +487,19 @@ uint32_t audio_uart_registry_callback_4e1490(uint32_t event, const void *data, u
         audio_uart_buffer_zero(g2_evenhub_manager, EVENHUB_MANAGER_SIZE, 0u);
         g2_evenhub_manager->parent = evenhub_ui_create_root_container_494834(parent);
         if (g2_evenhub_manager->parent == NULL) {
-            EH_LOG(1u, fn_ui, G2_FW_SINCE(2, 2, 9, 22, 370u, 0x11du), 0x04000000u, ui_root, ui_root_s);
+            EH_LOG(1u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 386u, G2_FW_SINCE(2, 2, 9, 22, 370u, 0x11du)), 0x04000000u, ui_root, ui_root_s);
             EH_ASSERT(0);
         }
         failed = evenhub_ui_page_create_494bec(data, (int16_t)len, g2_evenhub_manager);
         if (failed != 0) {
-            EH_LOG(1u, fn_ui, G2_FW_SINCE(2, 2, 9, 22, 377u, 0x124u), 0x04000000u, ui_create, ui_create_s);
+            EH_LOG(1u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 393u, G2_FW_SINCE(2, 2, 9, 22, 377u, 0x124u)), 0x04000000u, ui_create, ui_create_s);
             if (audio_uart_service_mode() == 1u) {
-                EH_LOG(1u, fn_ui, G2_FW_SINCE(2, 2, 9, 22, 379u, 0x126u), 0x04000000u, ui_master, ui_master_s);
+                EH_LOG(1u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 395u, G2_FW_SINCE(2, 2, 9, 22, 379u, 0x126u)), 0x04000000u, ui_master, ui_master_s);
                 (void)evenhub_send_container_event_4da16a(0u, 0u, NULL, 6u, 0, 0);
                 audio_system_alert_close_464c36(EVENHUB_APP_ID, 0u, 0u, 0u);
             } else {
                 uint8_t abnormal[5];
-                EH_LOG(1u, fn_ui, G2_FW_SINCE(2, 2, 9, 22, 384u, 0x12bu), 0x04000000u, ui_slave, ui_slave_s);
+                EH_LOG(1u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 400u, G2_FW_SINCE(2, 2, 9, 22, 384u, 0x12bu)), 0x04000000u, ui_slave, ui_slave_s);
                 audio_uart_buffer_zero(abnormal, 5u, 0u);
                 abnormal[0] = 0u;
                 (void)audio_settings_send_peer_packet(EVENHUB_APP_ID, abnormal, 1u, 0u, 5u);
@@ -502,14 +524,14 @@ uint32_t audio_uart_registry_callback_4e1490(uint32_t event, const void *data, u
         if (g2_evenhub_foreground == 1u &&
             ++g2_evenhub_heartbeat_ticks >= EVENHUB_HEARTBEAT_TICKS) {
             g2_evenhub_heartbeat_ticks = 0u;
-            EH_LOG(3u, fn_ui, G2_FW_SINCE(2, 2, 10, 10, 413u, G2_FW_SINCE(2, 2, 9, 22, 412u, 0x144u)), 0x0c000000u, ui_hb, ui_hb_s);
+            EH_LOG(3u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 429u, G2_FW_SINCE(2, 2, 10, 10, 413u, G2_FW_SINCE(2, 2, 9, 22, 412u, 0x144u))), 0x0c000000u, ui_hb, ui_hb_s);
             if (audio_uart_service_mode() == 1u)
                 (void)evenhub_send_system_event_4d9d9a(0u, 0u);
         }
         if (g2_evenhub_timeout_page == 1u && g2_evenhub_foreground == 1u &&
             ++g2_evenhub_timeout_page_ticks >= EVENHUB_TIMEOUT_PAGE_TICKS) {
             g2_evenhub_timeout_page_ticks = 0u;
-            EH_LOG(3u, fn_ui, G2_FW_SINCE(2, 2, 10, 10, 424u, G2_FW_SINCE(2, 2, 9, 22, 423u, 0x14fu)), 0x0c000000u, ui_to, ui_to_s);
+            EH_LOG(3u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 440u, G2_FW_SINCE(2, 2, 10, 10, 424u, G2_FW_SINCE(2, 2, 9, 22, 423u, 0x14fu))), 0x0c000000u, ui_to, ui_to_s);
             if (audio_uart_service_mode() == 1u) {
                 (void)evenhub_send_system_event_4d9d9a(1u, 0u);
                 evenhub_record_t record = {0u, 3u}; /* initializer at ROM 0x78d5b4 */
@@ -518,7 +540,7 @@ uint32_t audio_uart_registry_callback_4e1490(uint32_t event, const void *data, u
             }
         }
     } else if (event == UI_EVENT_DISPLAY_EXIT) {
-        EH_LOG(3u, fn_ui, G2_FW_SINCE(2, 2, 10, 10, 434u, G2_FW_SINCE(2, 2, 9, 22, 433u, 0x159u)), 0x0c000000u, ui_exit, ui_exit_s);
+        EH_LOG(3u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 450u, G2_FW_SINCE(2, 2, 10, 10, 434u, G2_FW_SINCE(2, 2, 9, 22, 433u, 0x159u))), 0x0c000000u, ui_exit, ui_exit_s);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         evenhub_menu_exit_4f3a20();
         g2_evenhub_press_held = 0u;
@@ -526,7 +548,7 @@ uint32_t audio_uart_registry_callback_4e1490(uint32_t event, const void *data, u
         if (g2_evenhub_audio_acquired == 1u)
             (void)evenhub_audio_acquire_set_4e1406(0u);
         if (g2_evenhub_imu_enabled == 1u) {
-            EH_LOG(4u, fn_ui, G2_FW_SINCE(2, 2, 10, 10, 442u, G2_FW_SINCE(2, 2, 9, 22, 441u, 0x15fu)), 0x10000000u, ui_imu, ui_imu_s);
+            EH_LOG(4u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 458u, G2_FW_SINCE(2, 2, 10, 10, 442u, G2_FW_SINCE(2, 2, 9, 22, 441u, 0x15fu))), 0x10000000u, ui_imu, ui_imu_s);
             g2_evenhub_imu_enabled = 0u;
             (void)common_imu_setting_4da720(0u, 0);
         }
@@ -538,7 +560,7 @@ uint32_t audio_uart_registry_callback_4e1490(uint32_t event, const void *data, u
             evenhub_container_list_destroy_493d02(g2_evenhub_manager);
             file_heap_free(g2_evenhub_manager);
             g2_evenhub_manager = NULL;
-            EH_LOG(4u, fn_ui, G2_FW_SINCE(2, 2, 10, 10, 457u, G2_FW_SINCE(2, 2, 9, 22, 456u, 0x16eu)), 0x10000000u, ui_clean, ui_clean_s);
+            EH_LOG(4u, fn_ui, G2_FW_SINCE(2, 3, 0, 24, 473u, G2_FW_SINCE(2, 2, 10, 10, 457u, G2_FW_SINCE(2, 2, 9, 22, 456u, 0x16eu))), 0x10000000u, ui_clean, ui_clean_s);
         }
         g2_evenhub_foreground = 0u;
         g2_evenhub_heartbeat_ticks = 0u;

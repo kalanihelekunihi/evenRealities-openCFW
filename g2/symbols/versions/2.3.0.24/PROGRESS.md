@@ -795,3 +795,27 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230). The pb graph in the bar's 230 build is GRAPH_SAME against stock 0x7ad910.
+
+## 2026-12-09 19:25 CST: Even Hub main + loading page (0x113 foreground, long-press input device, lines)
+
+- evenhub_page_event_handler 0x4f7cf2:
+  - Foreground 0x113 (system hint) also keeps the page at full opacity (0x4f7dda).
+  - Long-press held (event 8 -> device event 9, 0x4f813a) and released (0x4a -> 10, 0x4f81c4) now read the input
+    device from the event parameter. Each logs "Input_Device_Type = %d" (lines 279 / 293, level 3, cflags
+    0xc400000) and passes the device to SendDeviceEvent, which maps it for events 9/10 (previous commit).
+  - Exit-notify lines 282/288 -> 298/304; lines up to 262 unchanged.
+- evenhub_ui_event_handler 0x4f8638 and evenhub_common_data_handler 0x4f8304: lines +16 only (386..473 and
+  318..344). Call graphs are unchanged (the 2.2.10.10 0x47d428 call is the same function at 2.3.0.24 0x47d6cc).
+- evenhub_loading_page_event_handler 0x4a0b6e: foreground 0x113 is not dimmed (0x4a0be4); lines unchanged.
+  evenhub_loading_page_ui_event_handler 0x4a0e6c: only RAM and pool addresses differ.
+- evenhub_request_exit (2.3.0.24 0x4f7b22, part of the moved row FUN_004f3ba8) keeps lines 82..107.
+- The edit script is v230024/edits/e15a.py (17 line wraps plus the logic).
+- Line check: page handler (279/293/298/304, 175..262), ui handler and common data handler OK. GCC folds
+  0x111/0x113 into `bic #2; cmp #0x111` in both page handlers, so there is no 0x113 immediate.
+- Tracker (track6-ac): changed-todo 238 -> 234, changed-done 229 -> 233, const-todo 89 -> 88, const-done
+  64 -> 65. No Even Hub rows are left.
+
+- Bar u23 (19:20-19:26 CST, log v230024/bar-u23.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
