@@ -1577,7 +1577,7 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 - Bar u48 (02:21-02:27 CST): green; 922 and 1010 bins SAME AS REF u42, older builds SAME, identdiff 0 bytes,
   48 NEWEMPTY, 230 bin identical to u47 (no source change), all three paired sims RC=0, DFU_SAME, faults 0.
 
-## 2026-12-10 02:40 CST: file-guard-only removed rows, group 1 (21 still linked in our 2.3.0.24 build)
+## 2026-12-10 02:50 CST: file-guard-only removed rows, group 1 (21 still linked in our 2.3.0.24 build)
 
 - Background: 101 removed rows counted as handled only because a citing file has a 2.3.0.24 guard
   (scratch/track6dbg.py prints them; lists in scratch/heurflip*.txt). They are not counted as done until checked.
@@ -1636,6 +1636,30 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 - Tracker (track6-bg): counts unchanged (removed-handled 152, removed-noC 23, removed-remapped 9);
   heuristic-only flips 80 -> 23 (scratch/track6dbg.py).
 - Bar u51 (03:03-03:09, prev u50): green. 922 and 1010 BIN SAME AS REF u42, older builds SAME, all three
+  sims RC=0 DFU_SAME faults 0, 2.3.0.24 linked 3864232 bytes, composed unresolved 19 (1290 before aliases).
+
+## 2026-12-10 03:20 CST: file-guard-only removed rows, group 3 (23 linked only in our 1010 build)
+
+- These 23 rows matched a symbol only in our 1010 ELF, so our 2.3.0.24 build adds no code for them. Each is
+  checked against stock 2.3.0.24 for a function our build lacks (callers and their 2.3.0.24 counterparts
+  via scratch/bls.py, strfn.py, inline memsets).
+- Found in stock, 4: td_find_record_index 0x6027c0, td_current_record 0x60280a, td_session_find_by_id
+  0x602e80 and td_state_sync 0x602bce. They are ported in terminal_data_230.c, but our compiler inlines them
+  into their callers, so the tracker sees no symbol. Same behaviour, different inlining; no source change.
+- Inlined in stock, 13: the five store pointer getters and td_flag_b_get (literal loads in every
+  2.3.0.24 caller); td_notify_state_clear and td_session_struct_clear (inline memsets of 0x804 and 0x84c
+  bytes, already inline in our ports); td_record_build_from_event and td_session_ring_append (inside
+  terminal_data_append_agent_content 0x602ed6); terminal_set_output (text now from i18n);
+  terminal_mode_set (terminal_reset_mode 0x609262 calls the event emitter directly); terminal_session_switch_event
+  (callers call the DisplayStateNotify encoder directly).
+- Removed in 2.3.0.24, 6: td_state_reset, terminal_agent_trigger_token, terminal_reset_first,
+  terminal_message_session_matches, terminal_refresh_session_list_if_visible and
+  terminal_handle_session_await_user. Their callers are removed rows or 2.3.0.24 bodies without the call,
+  and no stock code loads their strings.
+- 23 reviewed.tsv rows (edits/e36a.py). No source change.
+- Tracker (track6-bh): counts unchanged (removed-handled 152); heuristic-only flips 23 -> 0 (scratch/track6dbg.py):
+  all 101 file-guard-only removed rows now have a reviewed verdict.
+- Bar u52 (03:11-03:17, prev u51): green. 922 and 1010 BIN SAME AS REF u42, older builds SAME, all three
   sims RC=0 DFU_SAME faults 0, 2.3.0.24 linked 3864232 bytes, composed unresolved 19 (1290 before aliases).
 
 ## Post-tag fixes
