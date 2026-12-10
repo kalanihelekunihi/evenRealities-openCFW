@@ -33,7 +33,7 @@ Read this alongside [libraries.md](libraries.md), [toolchains.md](toolchains.md)
 
 ## 1. IAR startup, scatter loading and runtime
 
-### 1.1 Main scatter table `0x0075D3C8..0x0075D410`
+### 1.1 Stock 2.2.6.10 main scatter table `0x0075D3C8..0x0075D410`
 
 The table has five destination contracts, and all of them use **absolute** addresses. Neither handler's r9/static-base-relative (RWPI) flag is set. A byte-identical rebuild must reproduce these rows, their order and their handler choice. `pre-consolidation:g2/analysis/iar-scatter-destination-discriminator-20261010-daybreak/REPORT.md`
 
@@ -43,13 +43,40 @@ The table has five destination contracts, and all of them use **absolute** addre
 | zero-init | same | len `0x240FD4` | `0x2013BE70` | zero fill |
 | `0x75D3E0` | decompressor `0x0043A11F` (Thumb) | `0x2C` → 22 B at `0x79430E` | `0x00000040` (ITCM) | 24 B |
 | `0x75D3F0` | same | `0x54E0` → 10,864 B at `0x79189E` | `0x20000000` | 17,752 B (`0x4558`) |
-| `0x75D400` | same | `0x434E` → 8,615 B at `0x78F6F7` | `0x20080000` | — |
+| `0x75D400` | same | `0x434E` → 8,615 B at `0x78F6F7` | `0x20080000` | 769,646 B |
 
 - The three compressed inputs form one gapless tail at the end of the image, in reverse row order: `[0x78F6F7,0x79189E)`, `[0x79189E,0x79430E)`, `[0x79430E,0x794324)`. The last range ends at the image end. `pre-consolidation:g2/analysis/iar-scatter-destination-discriminator-20261010-daybreak/REPORT.md`
 - **Flag bits.** In a zero-init descriptor, bit 0 of the destination word selects `r9 + word − 1`. In a decompressor row, bit 0 of the packed length selects static-base-relative addressing. `pre-consolidation:g2/analysis/iar-scatter-destination-discriminator-20261010-daybreak/REPORT.md`
 - **`__iar_zero_init3` quirk.** It subtracts 4 and writes one word before it tests the loop condition. Lengths 1–3 therefore underflow, so valid lengths are 0 or ≥ 4. `pre-consolidation:g2/analysis/iar-runtime-c-candidates-20261010-sol/REPORT.md`
-- **The ITCM `0x40` delay loop is not ROM.** Decoding the 22-byte packed stream (pre-decrement literal loop, 13 literals plus a 3-byte back-reference, then 3 literals plus a 5-byte back-reference) yields 24 bytes. The first six are `01 38 fd d1 70 47` (`subs r0,#1; bne 0x40; bx lr`). This was decoded statically. Unicorn could not execute the decoder loop. It supersedes the "resident ROM 0x40" claim in the radio IOM power reports. `pre-consolidation:g2/analysis/ambiq-critical-2026-10-05/REPORT.md`
+- **ITCM `0x40` is initialized from the packed stream.** The 22-byte input decodes to 24 bytes in the current Unicorn replay. The first six are `01 38 fd d1 70 47` (`subs r0,#1; bne 0x40; bx lr`). The first static decode is in `pre-consolidation:g2/analysis/ambiq-critical-2026-10-05/REPORT.md`.
 - **SRAM init stream verified.** The `0x20000000` stream (record `0x75D3F4`) was decoded independently in Python and by executing the original decoder `0x43A11E`. The two results agree. `pre-consolidation:g2/analysis/bq27427-descriptor-binding-2026-10-09/REPORT.md`
+
+**Stock release changes.** All ten archive entries use the same dispatcher
+instructions and the same decoder at `0x43A11E`. The startup branch and
+dispatcher literals identify a 72-byte table for each image. Direct Unicorn
+replays of its three decoder rows used both zero and `0xA5` initial RAM
+patterns. Every replay consumed the full compressed spans, read back-references
+from initialized output, and produced identical decoded hashes for the two
+patterns. The 2.2.6.10 outputs match the earlier reviewed replay hashes.
+
+| Stock release | Table address | Decoded bytes at `0x20000000` | Decoded bytes at `0x20080000` | Trailing zero bytes |
+|---|---:|---:|---:|---:|
+| 2.2.6.10 | `0x75D3C8` | 17,752 | 769,646 | 0 |
+| 2.2.7.14 | `0x765104` | 17,781 | 769,990 | 1 |
+| 2.2.8.4 | `0x7660C0` | 18,729 | 769,990 | 0 |
+| 2.2.9.22 | `0x784CE0` | 19,869 | 741,544 | 3 |
+| 2.2.10.10 | `0x788AC4` | 19,869 | 741,544 | 1 |
+| 2.3.0.24 | `0x7914F0` | 21,801 | 741,788 | 3 |
+| 2.3.2.14 | `0x7B58C4` | 30,538 | 609,328 | 1 |
+| 2.4.0.24 | `0x78058C` | 30,855 | 583,388 | 1 |
+| 2.4.1.4 | `0x783A28` | 30,868 | 583,388 | 0 |
+| 2.5.0.14 | `0x798520` | 32,021 | 586,464 | 2 |
+
+Every release also decodes 24 bytes at `0x40`. From 2.3.2.14 onward the
+encoded DTCM span comes before the SSRAM span in the image. Earlier releases
+store them in the reverse order. The compressed spans abut in each image.
+The trailing bytes are outside all three encoded spans and end at a
+four-byte boundary. [Per-release spans and hashes](../../evidence/g2-apollo-main-startup-by-release.json)
 
 ### 1.2 IAR runtime leaves and toolchain evidence
 
