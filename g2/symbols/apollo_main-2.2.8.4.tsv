@@ -8563,7 +8563,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005D2596	0x005D2622	140	lv_spinbox_decrement	lv_spinbox.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005D255E	539c3d29545aa9d003d59cc5eb7187a2fb97318a6fcdf65c67159487c3a0ac14
 0x005D2622	0x005D268A	104	lv_spinbox_constructor	LVGL/widgets/spinbox/lv_spinbox.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005D25EA	dfd5d06959e65f003f884596bfdce6dee95b71de3d1f18c1118b13d289d2f069
 0x005D268A	0x005D285A	464	lv_spinbox_event	LVGL/widgets/spinbox/lv_spinbox.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005D2652	42f3ddc0a8d4bcf20cfe51dc27ad4c50ff5b79d51223d7893ac910bae711692e
-0x005D285A	0x005D29B0	342	lv_spinbox_updatevalue	LVGL/src/widgets/spinbox/lv_spinbox.c	Inferred	2.2.8.4: changed from 2.2.7.14 0x005D2822 sim 0.762	cfdcc5aee48ff6c22000d07cd9babbede285d7404e5f8746d7ae8ad1717d7236
+0x005D285A	0x005D29B0	342	lv_spinbox_updatevalue	LVGL/src/widgets/spinbox/lv_spinbox.c	Inferred	2.2.8.4: reviewed spinbox update body and data tail	cfdcc5aee48ff6c22000d07cd9babbede285d7404e5f8746d7ae8ad1717d7236
+0x005D29B0	0x005D2A60	176	FUN_005d29b0		Unverified	2.2.8.4: reviewed separate spinbox-adjacent function boundary	c0b9fd79b1748c48d3690f1d3ac6bf80111eacf7402dc8985fe52fbf19b94f4b
 0x005D2A60	0x005D2A8C	44	lv_spinner_constructor	LVGL/widgets/spinner/lv_spinner.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005D2A28	8c29c4d6d8b5f4e25fff31326685c8a1aaab4a82caf9a83ad80093cb8ffce6b0
 0x005D2A8C	0x005D2A9C	16	arc_anim_end_angle	LVGL/src/widgets/spinner/lv_spinner.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005D2A54	af449a08b331848585d85b36a20dbb5b0937935dc63d848c25f60e491c9c9761
 0x005D2A9C	0x005D2AAE	18	lv_area_copy	LVGL/src/misc/lv_area.h	Strong	2.2.8.4: moved from 2.2.7.14 0x005D2A64	f73e45d66d1de715a1cb3942d89782eb1b96f870340fc063782c50ee367fc9a6
