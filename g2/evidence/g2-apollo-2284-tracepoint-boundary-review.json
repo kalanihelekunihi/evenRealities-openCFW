@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "Adjacent stock Apollo tracepoint functions in 2.2.7.14 and 2.2.8.4",
+  "image_base": "0x00438000",
+  "image_sha256": {
+    "2.2.7.14": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "2.2.8.4": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780"
+  },
+  "version_2_2_8_4_functions": [
+    {"start": "0x0047ECEA", "end": "0x0047ED4E", "name": "tracepoint_write_state", "terminal_pop_pc": "0x0047ED4A", "stock_sha256": "e556ef313c616ac76f9caa10f14c7e2bc35f171e37f8caada48ee3f6c57a616a"},
+    {"start": "0x0047ED4E", "end": "0x0047EDB6", "name": "tracepoint_read_state", "terminal_pop_pc": "0x0047EDB4", "stock_sha256": "2f07ec1fba2db99f92ddc0cb541dbdb9d6e4cb62991cc704b167a949b7145628"},
+    {"start": "0x0047EDB6", "end": "0x0047EE36", "name": "tracepoint_pull_backend_init", "terminal_pop_pc": "0x0047EE34", "stock_sha256": "74be25e6ad3013222a8603c11fc25b0447ffb7e63e32eb5807dc2c5df62f0662"},
+    {"start": "0x0047EE36", "end": "0x0047EE4C", "name": "FUN_0047ee36", "terminal_pop_pc": "0x0047EE4A", "stock_sha256": "17f8a1904aa783855d698e5995b1008acc12237387a0efc497e282763fdd7b6e"}
+  ],
+  "version_2_2_7_14_cleanup_helper": {"start": "0x0047EE12", "end": "0x0047EE28", "terminal_pop_pc": "0x0047EE26", "stock_sha256": "17f8a1904aa783855d698e5995b1008acc12237387a0efc497e282763fdd7b6e"},
+  "intervening_data": {
+    "2.2.7.14": {"start": "0x0047EE28", "end": "0x0047EE30", "sha256": "6c91db96e310809fe23c2f109cb63bdf52d269c9632aad2f328ee850a864d5f7"},
+    "2.2.8.4": {"start": "0x0047EE4C", "end": "0x0047EE54", "sha256": "6c91db96e310809fe23c2f109cb63bdf52d269c9632aad2f328ee850a864d5f7"}
+  },
+  "review": [
+    "Each listed function begins with a Thumb push saving lr and returns through its own pop to pc.",
+    "The three named 2.2.8.4 functions correspond to the reviewed 2.2.7.14 tracepoint functions at starts 0x0047ECC6, 0x0047ED2A, and 0x0047ED92.",
+    "The cleanup helper loads a pointer, conditionally calls its release provider, clears the pointer, and returns. Its exact name remains unverified.",
+    "The eight bytes after the helper return are data before the next function prologue."
+  ],
+  "limits": [
+    "This review resolves a local symbol-table aggregate and one omitted helper, not whole-image pseudocode coverage.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

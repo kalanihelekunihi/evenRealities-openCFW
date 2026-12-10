@@ -204,6 +204,14 @@ and `movs r0, #5; bx lr` body distinguish it from the neighboring
 plural callbacks at separate addresses.
 [Korean plural callback boundary review](../../evidence/g2-apollo-2284-korean-plural-boundary-review.json)
 
+The broad 2.2.8.4 tracepoint row `0x0047ECEA..0x0047EE36`
+contains three separately returning functions. Its following gap also
+contains a 22-byte cleanup helper at `0x0047EE36..0x0047EE4C`;
+the corresponding helper in 2.2.7.14 is at
+`0x0047EE12..0x0047EE28`. Both gaps leave the following eight data
+bytes outside the function rows.
+[2.2.8.4 tracepoint boundary review](../../evidence/g2-apollo-2284-tracepoint-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
