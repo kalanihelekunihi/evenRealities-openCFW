@@ -504,3 +504,19 @@ Not changed here (later steps):
 - ui_display_thread_startup lwrb-init failure log: not modelled in any version (existing note in service_prepare0.c).
 - FUN_005e6736 "Encoding failed: %s" 141 / 208 / 240: same lines in 2.3.0.24 and 2.3.2.14; ours passes them through
   log_encode_failed (ourlog does not resolve helper sites).
+
+## credit232 hand-check inputs (2026-12-10 10:15 CST)
+
+- credit232.py now reads scratch/strnoise-2.3.2.14.tsv: string deltas checked by hand with scratch/litpair.py (raw
+  pc-literal values in code order, with the bytes at each value). 13 rows are noise: pb field tables, queue / task
+  attribute structs, the colour constant 0x444444, a RAM pointer or tail data that happen to decode as text. Two rows
+  are the firmware version text, checked as "2.3.2.14" in our 2.3.2.14 build (setting_build_full_status_package,
+  _thread_manager). These rows then go through the normal log-site checks.
+- scratch/handok-2.3.2.14.tsv: the 11 sites fixed in d103c48a3 plus message_notify_page_init 2325 (our ELF holds
+  #2325 in a register for the loop's log call), each with its ELF evidence.
+- Result: log-done 280, equiv 33; todo str-todo 12, const-real 36, cmp-todo 4, log-unres 2 (ui_display_thread_startup
+  lwrb-init, not modelled in any version; _nvdbUpdataSensorCaldata, old-version item 13).
+- Tracker track7-j: changed-done 283, changed-todo 339, changed-noC 56, changed-remapped 41, remap-done 56;
+  const-done 39, const-todo 11, const-noC 1 (12 changed-const rows now count through credit232 as changed-done);
+  removed-todo 22, removed-heur 40 (heuristic-only, not done), removed-noC 23, removed-remapped 70; callee-todo 42,
+  callee-ok 10.
