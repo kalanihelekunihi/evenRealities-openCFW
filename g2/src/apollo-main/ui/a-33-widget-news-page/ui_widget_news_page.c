@@ -706,7 +706,7 @@ void widget_news_scroll_anim_ready_cb_4f0f26(void *anim)
              g2_news_selected_index_20074e78);
     widget_news_show_item_border_4f0e18(g2_news_selected_index_20074e78);
     g2_news_anim_running_20074e88 = 0;
-    replay_pending_event(fn_scroll_ready, 0x298u);
+    replay_pending_event(fn_scroll_ready, G2_FW_SINCE(2, 3, 2, 14, 676u, 0x298u));
 }
 
 void widget_news_scroll_anim_ready_no_border_cb_4f101c(void *anim)
@@ -714,7 +714,7 @@ void widget_news_scroll_anim_ready_no_border_cb_4f101c(void *anim)
     (void)anim;
     NEWS_LOG(4u, fn_scroll_ready_nb, G2_FW_SINCE(2, 3, 2, 14, 689u, 0x2a5u), 0x10000000u, scroll_ready_nb, scroll_ready_nb_short);
     g2_news_anim_running_20074e88 = 0;
-    replay_pending_event(fn_scroll_ready_nb, 0x2a8u);
+    replay_pending_event(fn_scroll_ready_nb, G2_FW_SINCE(2, 3, 2, 14, 692u, 0x2a8u));
 }
 
 void widget_news_bounce_ready_cb_4f10ee(void *anim)
@@ -722,7 +722,7 @@ void widget_news_bounce_ready_cb_4f10ee(void *anim)
     (void)anim;
     NEWS_LOG(4u, fn_bounce_ready, G2_FW_SINCE(2, 3, 2, 14, 705u, 0x2b5u), 0x10000000u, bounce_ready, bounce_ready_short);
     g2_news_anim_running_20074e88 = 0;
-    replay_pending_event(fn_bounce_ready, 0x2b8u);
+    replay_pending_event(fn_bounce_ready, G2_FW_SINCE(2, 3, 2, 14, 708u, 0x2b8u));
 }
 
 /* Nudges the list 32 px down and back (200 ms each way) at the top edge. */

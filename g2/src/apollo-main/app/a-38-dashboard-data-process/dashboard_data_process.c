@@ -344,7 +344,7 @@ uint32_t requesetAppUpgradeNewsInfo_4fe0aa(void)
     g2_dashboard_package.magic_random = 1u;
     g2_dashboard_package.which_payload = 0x0du;
     PKG_FIELD32(0x10) = 1u;
-    return dashboard_notify_package(fn_upgrade, 0x1beu);
+    return dashboard_notify_package(fn_upgrade, G2_FW_SINCE(2, 3, 2, 14, 448u, 0x1beu));
 }
 
 /* The stock trace reuses the "requesetAppUpgradeNewsInfo to app" text. */

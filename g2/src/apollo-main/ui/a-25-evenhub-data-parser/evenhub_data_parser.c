@@ -209,7 +209,7 @@ int32_t evenhub_send_menu_item_click_4eb6e4(uint32_t id)
     msg->seq = 0u;
     msg->which = 0x18u;
     evenhub_put_u32(0x04u, id);
-    return evenhub_menu_tx_send(fn_menu_item_click, 247u);
+    return evenhub_menu_tx_send(fn_menu_item_click, G2_FW_SINCE(2, 3, 2, 14, 293u, 247u));
 }
 
 int32_t evenhub_send_menu_sub_switch_req_4eb7ce(uint32_t parent_id, uint32_t sub_id, uint32_t value)
@@ -221,7 +221,7 @@ int32_t evenhub_send_menu_sub_switch_req_4eb7ce(uint32_t parent_id, uint32_t sub
     evenhub_put_u32(0x04u, parent_id);
     evenhub_put_u32(0x08u, sub_id);
     evenhub_put_u32(0x0cu, value);
-    return evenhub_menu_tx_send(fn_menu_sub_switch, 272u);
+    return evenhub_menu_tx_send(fn_menu_sub_switch, G2_FW_SINCE(2, 3, 2, 14, 318u, 272u));
 }
 #endif
 

@@ -203,12 +203,12 @@ void navigation_container_B_fade_in_complete_cb_548014(void *anim)
         (void)compress_log_output(0x10400000u, s_b_final_opa_s, s_b_final_opa_s,
                                   (uint32_t)lv_obj_get_style_opa_545588(g2_navigation_container_b_200747c4,
                                                                         LV_PART_MAIN));
-    replay_queued_event(s_b_in_fn, G2_FW_SINCE(2, 2, 10, 10, 1538u, G2_FW_SINCE(2, 2, 9, 22, 0x5f8u, 0x5a4)), G2_FW_SINCE(2, 2, 10, 10, 1544u, G2_FW_SINCE(2, 2, 9, 22, 0x5feu, 0x5aa)), G2_FW_SINCE(2, 2, 10, 10, 1547u, G2_FW_SINCE(2, 2, 9, 22, 0x601u, 0x5ad)), G2_FW_SINCE(2, 2, 10, 10, 1551u, G2_FW_SINCE(2, 2, 9, 22, 0x605u, 0x5b1)));
+    replay_queued_event(s_b_in_fn, G2_FW_SINCE(2, 3, 2, 14, 1619u, G2_FW_SINCE(2, 2, 10, 10, 1538u, G2_FW_SINCE(2, 2, 9, 22, 0x5f8u, 0x5a4))), G2_FW_SINCE(2, 3, 2, 14, 1625u, G2_FW_SINCE(2, 2, 10, 10, 1544u, G2_FW_SINCE(2, 2, 9, 22, 0x5feu, 0x5aa))), G2_FW_SINCE(2, 3, 2, 14, 1628u, G2_FW_SINCE(2, 2, 10, 10, 1547u, G2_FW_SINCE(2, 2, 9, 22, 0x601u, 0x5ad))), G2_FW_SINCE(2, 3, 2, 14, 1632u, G2_FW_SINCE(2, 2, 10, 10, 1551u, G2_FW_SINCE(2, 2, 9, 22, 0x605u, 0x5b1))));
 }
 
 void navigation_container_A_fade_in_complete_cb_5482c4(void *anim)
 {
     (void)anim;
     NAV_LOG(4, s_a_in_fn, G2_FW_SINCE(2, 3, 2, 14, 1641u, G2_FW_SINCE(2, 2, 10, 10, 1560u, G2_FW_SINCE(2, 2, 9, 22, 0x60eu, 0x5ba))), 0x10000000u, s_a_in, s_a_in_s);
-    replay_queued_event(s_a_in_fn, G2_FW_SINCE(2, 2, 10, 10, 1564u, G2_FW_SINCE(2, 2, 9, 22, 0x612u, 0x5be)), G2_FW_SINCE(2, 2, 10, 10, 1570u, G2_FW_SINCE(2, 2, 9, 22, 0x618u, 0x5c4)), G2_FW_SINCE(2, 2, 10, 10, 1573u, G2_FW_SINCE(2, 2, 9, 22, 0x61bu, 0x5c7)), G2_FW_SINCE(2, 2, 10, 10, 1577u, G2_FW_SINCE(2, 2, 9, 22, 0x61fu, 0x5cb)));
+    replay_queued_event(s_a_in_fn, G2_FW_SINCE(2, 3, 2, 14, 1645u, G2_FW_SINCE(2, 2, 10, 10, 1564u, G2_FW_SINCE(2, 2, 9, 22, 0x612u, 0x5be))), G2_FW_SINCE(2, 3, 2, 14, 1651u, G2_FW_SINCE(2, 2, 10, 10, 1570u, G2_FW_SINCE(2, 2, 9, 22, 0x618u, 0x5c4))), G2_FW_SINCE(2, 3, 2, 14, 1654u, G2_FW_SINCE(2, 2, 10, 10, 1573u, G2_FW_SINCE(2, 2, 9, 22, 0x61bu, 0x5c7))), G2_FW_SINCE(2, 3, 2, 14, 1658u, G2_FW_SINCE(2, 2, 10, 10, 1577u, G2_FW_SINCE(2, 2, 9, 22, 0x61fu, 0x5cb))));
 }

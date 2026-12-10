@@ -156,7 +156,7 @@ void message_notify_ui_reflash_551ed8(void *page, uint8_t mode)
 {
     g2_msg_notif_ui_t *ui = &g2_msg_notif_ui_2006f734;
 
-    ensure_event_fifo(fn_reflash, 0x7e9u);
+    ensure_event_fifo(fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2029u, 0x7e9u));
     if (page == NULL) {
         if (log_extended_on())
             audio_log_extended(1u, module_tag, source_file, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2036u, 0x7f0u), root_null);

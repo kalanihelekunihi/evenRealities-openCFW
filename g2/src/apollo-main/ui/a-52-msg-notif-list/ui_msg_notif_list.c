@@ -958,7 +958,7 @@ void msg_notif_delete_virtual_scroll_tileview_550b14(int32_t direction)
         return;
     if (g2_msg_notif_anim_busy != MSG_NOTIF_ANIM_IDLE &&
         g2_msg_notif_anim_busy != MSG_NOTIF_ANIM_DELETE) {
-        log_anim_busy(3u, fn_delete_scroll, 0x3ceu, 0x0c400000u);
+        log_anim_busy(3u, fn_delete_scroll, G2_FW_SINCE(2, 3, 2, 14, 976u, 0x3ceu), 0x0c400000u);
         return;
     }
     y = audio_uart_lv_obj_y_44e498(ui->tileview);

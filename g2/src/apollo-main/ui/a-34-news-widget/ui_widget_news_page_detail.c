@@ -1334,7 +1334,7 @@ int32_t NewsWidgetInputEventHandler_4f4030(uint32_t code, const void *event)
     uint8_t msg[NEWS_EVT_LEN];
 
     if (code == NEWS_EVT_CLICK || code == NEWS_EVT_BACK) {
-        const uint32_t line = code == NEWS_EVT_CLICK ? G2_FW_SINCE(2, 2, 10, 10, 2007u, 0x7d5u) : G2_FW_SINCE(2, 2, 10, 10, 2032u, 0x7eeu);
+        const uint32_t line = code == NEWS_EVT_CLICK ? G2_FW_SINCE(2, 3, 2, 14, 2029u, G2_FW_SINCE(2, 2, 10, 10, 2007u, 0x7d5u)) : G2_FW_SINCE(2, 3, 2, 14, 2054u, G2_FW_SINCE(2, 2, 10, 10, 2032u, 0x7eeu));
         if (g2_news_expanding_20074e94 == 1) {
             NEWS_LOG(4u, input_fn, line, 0u, in_switching, in_switching_short);
             return 0;
@@ -1360,7 +1360,7 @@ int32_t NewsWidgetInputEventHandler_4f4030(uint32_t code, const void *event)
     if (code == NEWS_EVT_IGNORED)
         return 0;
     if (code == NEWS_EVT_SCROLL_UP || code == NEWS_EVT_SCROLL_DOWN) {
-        const uint32_t line = code == NEWS_EVT_SCROLL_UP ? G2_FW_SINCE(2, 2, 10, 10, 2059u, 0x809u) : G2_FW_SINCE(2, 2, 10, 10, 2084u, 0x822u);
+        const uint32_t line = code == NEWS_EVT_SCROLL_UP ? G2_FW_SINCE(2, 3, 2, 14, 2081u, G2_FW_SINCE(2, 2, 10, 10, 2059u, 0x809u)) : G2_FW_SINCE(2, 3, 2, 14, 2106u, G2_FW_SINCE(2, 2, 10, 10, 2084u, 0x822u));
         if (g2_news_expanded_20074e68 == 0 && g2_news_widget_state_20074e64 == 1 &&
             g2_news_update_animating_20074e8c == 1) {
             NEWS_LOG(3u, input_fn, line, 0u, in_updating, in_updating_short);

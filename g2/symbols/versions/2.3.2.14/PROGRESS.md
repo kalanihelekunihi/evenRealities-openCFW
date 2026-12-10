@@ -285,3 +285,69 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
   const-done 44, const-todo 25, const-noC 3; removed-todo 24, removed-heur 38 (heuristic-only, not done; up from 9
   because the batch 4 / 5 files now carry 2.3.2.14 guards and cite old addresses), removed-noC 23,
   removed-remapped 70; callee-todo 42, callee-ok 10.
+
+## Spot check of the credit232 crediting (2026-12-10 07:15 CST)
+
+Random sample (Python random.Random(20261210) over credit232.out; scratch/spot-pick.tsv), each read by hand from the
+stock disassembly with scratch/showrow.py (aligned 230 / 232 bodies, literal-pool words removed, values of every
+pc-literal load compared by class / string text, stock elog sites, our 2.3.2.14 evidence) plus the raw tail words.
+All 8 pass; nothing uncredited.
+
+| Row | Verdict | Stock 230 -> 232 difference (by hand) | Our 2.3.2.14 |
+|---|---|---|---|
+| RING_SetPhyProcess 0x479012 -> 0x4de85c (remap) | log-done | one hunk: line 440 -> 483 (mov.w -> movw); 5 literal loads same | ELF site 483 |
+| clear_news_cache_data_to_disp_buffer 0x516098 -> 0x51ae90 | log-done | one hunk: line 402 -> 404 | ELF site 404 |
+| FUN_004aed10 0x4b0f38 -> 0x4aba60 | log-done | 9 line immediates, each -1 (1781 -> 1780 ... 1898 -> 1897); the other hunks are the 22 data words after the final ldmia ...pc, same classes in the same order (strings, RAM, thumb code pointers) | helper sites 1780 ... 1897 (app_ble_central_proc_msg.c MASTER_LOG_NS) |
+| execute_bounce_effect 0x4ffb16 -> 0x50112a | log-done | 3 line immediates +2 (506 / 516 / 510 -> 508 / 518 / 512); 27 literal loads same | helper sites (ui_dashboard_main_screen.c DASH_LOG 508 / 512 / 518) |
+| page_fade_in_anim_ready_cb 0x4ff9b4 -> 0x500fc8 | log-done | one hunk: 453 -> 455 | helper site 455 |
+| SmpHandler 0x5543d4 -> 0x55bacc | equiv | code identical; hunks only in the 17 data words after pop {r4, r5, pc}, pairwise the same kind (string / "RRE" / "SMP" constants / RAM / thumb code pointers); 4 elog sites at 885 in both | ELF sites 885 |
+| device_mgr_fn_004c6a56 0x4e05fc -> 0x533064 (remap) | equiv | code identical up to pop {r0, pc}; 232 size includes 2 pool words of the next function | - |
+| even_ai_reflash_event_handler 0x4f9cce -> 0x4fb0f2 | equiv | code identical; one literal-pool word moved out of the body (pc #24 -> pc #600) so the tail layout differs, but the 9 values the code loads are the same in order (RAM / strings) | - |
+
+Note for the script: comparing literal values in code order (as credit232 strs() does through the load targets)
+is the right test; tail data decoded as instructions shows up as noise in a raw diff only.
+
+## Log lines batch 6: helper / table line arguments (2026-12-10 CST)
+
+The 24 credit232-todo log-todo / log-unres rows were walked one by one. scratch/rowpairs.py pairs the stock 230 and
+232 elog sites inside each row by format and order (85 changed pairs, no count mismatches); scratch/valfind.py lists
+the expressions in a file that still evaluate to the 2.3.0.24 line for 2.3.2.14. The lines reach the log through a
+helper argument or a table, which ourlog / helperchk cannot follow, so the rows had no evidence.
+
+Ported (edits/e15.py, edits/rowfn.py for navigation_ui_select.c), all under G2_FW_SINCE(2, 3, 2, 14, ...):
+- send_timeout_end.c: Peer / User / Slave / Input / Display timeout listeners 1197 / 1254 / 1306 / 1362 / 1492 ->
+  1227 / 1284 / 1336 / 1392 / 1522 (timeout_end() logs line and line+3).
+- display_init_force_474100.c Async_GraphicsDev_Init_Force send-failure table 396 / 402 / 408 -> 404 / 410 / 416.
+- evenhub_data_parser.c MenuItemClick 247 -> 293, MenuSubItemSwitchReq 272 -> 318.
+- dashboard_data_process.c requesetAppUpgradeNewsInfo encode failure 446 -> 448.
+- ui_msg_notif_list.c message_notify_ui_reflash FIFO 2025 -> 2029 (a-53), msg_notif_delete_virtual_scroll_tileview
+  974 -> 976 (a-52).
+- ui_widget_news_page_detail.c NewsWidgetInputEventHandler bases 2007 / 2032 / 2059 / 2084 -> 2029 / 2054 / 2081 / 2106.
+- ui_widget_news_page.c fifo replays 664 / 680 / 696 -> 676 / 692 / 708.
+- display_slave_send.c display_startup 1048 -> 1164.
+- navigation_ui_container_anim.c container B / A fade-in replays 1538..1551 / 1564..1577 -> +81.
+- navigation_ui_select.c navigation_inject_event 3819 / 3827 / 3882 / 3933 / 3947 -> +99, mode-select fifo 4168 /
+  4173 / 4176 / 4179 -> +99.
+
+Evidence for crediting:
+- scratch/argchk.py (new, one level): a function holding the 2.3.2.14 line (mov immediate, or a word of data it
+  points to) that references the format or calls a function that does, and does not also hold the 2.3.0.24 line;
+  helper offsets only where hand-checked (timeout_end line+3). Output scratch/argchk-2.3.2.14.ok.
+- scratch/handok-2.3.2.14.tsv (hand-checked, each with its evidence): the Init_Force table words in the bin
+  ({404, 410, 416} at audio_wear_child_474100.lines), the NewsWidgetInputEventHandler derived lines (base movw plus
+  adds / add.w / orr.w), and two stock dead arms: common_text_inject_event 939 (stock 0x4f7580..0x4f7592 returns
+  early unless event is 0 / 1 / 2, so the arm is unreachable) and smpLogByteArray 755 (the trailing if (pos) arm;
+  pos is 0 after every loop pass). IAR keeps those arms; GCC drops them; no behaviour change.
+- Rows already right in our source but unseen: resume_tile_indicators 446, message_notify_ui_reflash 2036..2052.
+
+Left (credit232-todo log-unres 3):
+- terminal_action_lock / terminal_action_unlock: the 2.3.0.24 bodies (0x601e12 / 0x601ecc) log "terminal action
+  mutex init failed" / "acquire failed: %d" / "release failed: %d"; ours (registry_ring_connect_mutex_5e438e.c) is
+  still the 2.2.9.22 form for 230 too. A 230 stock mismatch: its own post-tag commit next.
+- _nvdbUpdataSensorCaldata: our function is not linked in the 2.3.2.14 ELF (no caller); to be traced.
+
+Results (qb-b14): logchk 2.3.2.14 bad 8 (vendored, old-version item 6) good 2610 not-in-stock 9 (unchanged);
+credit232: log-done 264 (+19), equiv 33 (+2), log-unres 3, const-real 36, str-todo 27, cmp-todo 4.
+Tracker track7-h: changed-done 266, changed-todo 344, changed-noC 56, changed-remapped 41, remap-done 54;
+const-done 45, const-todo 15, const-noC 3; removed-todo 22, removed-heur 40 (heuristic-only, not done), removed-noC
+23, removed-remapped 70; callee-todo 42, callee-ok 10.

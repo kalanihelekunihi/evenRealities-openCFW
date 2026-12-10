@@ -58,7 +58,7 @@ uint32_t audio_wear_child_474100(void)
     packet[8] = 1u;
     void *queue = (void *)(uintptr_t)audio_uart_display_manager_queue_cell;
     static const uint32_t commands[3] = {0u, 1u, 3u};
-    static const uint32_t lines[3] = {G2_FW_SINCE(2, 2, 7, 14, 0x18cu, 0x17cu), G2_FW_SINCE(2, 2, 7, 14, 0x192u, 0x182u), G2_FW_SINCE(2, 2, 7, 14, 0x198u, 0x188u)};
+    static const uint32_t lines[3] = {G2_FW_SINCE(2, 3, 2, 14, 404u, G2_FW_SINCE(2, 2, 7, 14, 0x18cu, 0x17cu)), G2_FW_SINCE(2, 3, 2, 14, 410u, G2_FW_SINCE(2, 2, 7, 14, 0x192u, 0x182u)), G2_FW_SINCE(2, 3, 2, 14, 416u, G2_FW_SINCE(2, 2, 7, 14, 0x198u, 0x188u))};
     static const char *const messages[3] = {power_error, init_error, reflash_error};
     static const char *const short_messages[3] = {power_short, init_short, reflash_short};
     for (uint32_t i = 0u; i < 3u; ++i) {

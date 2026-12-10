@@ -57,7 +57,7 @@ int32_t audio_uart_slave_display_start(uint32_t id,const void *payload,uint32_t 
 {
     /* 2.3.0.24 display_startup 0x445e18, display_refresh 0x445efc, display_close 0x445ff4, display_close_all
      * 0x4460e0: same code, log lines +71. */
-    return send_display(2u,id,payload,bytes,"display_startup",G2_FW_SINCE(2, 3, 0, 24, 1048u, G2_FW_SINCE(2, 2, 10, 10, 977u, G2_FW_SINCE(2, 2, 9, 22, 0x3a6u, G2_FW_SINCE(2, 2, 8, 4, 0x36fu, 0x36du)))),start_failure);
+    return send_display(2u,id,payload,bytes,"display_startup",G2_FW_SINCE(2, 3, 2, 14, 1164u, G2_FW_SINCE(2, 3, 0, 24, 1048u, G2_FW_SINCE(2, 2, 10, 10, 977u, G2_FW_SINCE(2, 2, 9, 22, 0x3a6u, G2_FW_SINCE(2, 2, 8, 4, 0x36fu, 0x36du))))),start_failure);
 }
 /* Stock 0x4442D0 (display_refresh) */
 int32_t audio_uart_slave_display_refresh(uint32_t id,const void *payload,uint32_t bytes)
