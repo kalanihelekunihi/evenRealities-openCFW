@@ -62,7 +62,7 @@ int32_t audio_dashboard_apply_layout_pb(void) {
         uint8_t w=p[0x3au+i];
         if(w>4u) {
             if(audio_log_flags()&2u) audio_log_extended(2u,audio_uart_dashboard_module,audio_uart_dashboard_source,
-                audio_uart_dashboard_apply_function,G2_FW_SINCE(2, 2, 9, 22, 0x3cbu, 0x3a7u),audio_uart_dashboard_apply_e_widget,i,w);
+                audio_uart_dashboard_apply_function,G2_FW_SINCE(2, 3, 2, 14, 974u, G2_FW_SINCE(2, 2, 9, 22, 0x3cbu, 0x3a7u)),audio_uart_dashboard_apply_e_widget,i,w);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x8800000u,audio_uart_dashboard_apply_c_widget,
                     audio_uart_dashboard_apply_c_widget,i,w);
@@ -71,7 +71,7 @@ int32_t audio_dashboard_apply_layout_pb(void) {
         }
         layout[2u+i]=w;
     }
-    if(!p[0x3fu]) return fail0(G2_FW_SINCE(2, 2, 9, 22, 0x3d6u, 0x3b2u),audio_uart_dashboard_apply_e_missing_face,
+    if(!p[0x3fu]) return fail0(G2_FW_SINCE(2, 3, 2, 14, 985u, G2_FW_SINCE(2, 2, 9, 22, 0x3d6u, 0x3b2u)),audio_uart_dashboard_apply_e_missing_face,
         audio_uart_dashboard_apply_c_missing_face,0x8000000u,2u);
     uint16_t face=rd16(p+0x40u);
     if(face<1u||face>4u) return fail1(G2_FW_SINCE(2, 2, 9, 22, 0x421u, 0x3fdu),audio_uart_dashboard_apply_e_face,
@@ -104,14 +104,14 @@ int32_t audio_dashboard_apply_layout_pb(void) {
     }
     if(audio_dashboard_layout_set(layout)!=0) {
         if(audio_log_flags()&2u) audio_log_extended(2u,audio_uart_dashboard_module,audio_uart_dashboard_source,
-            audio_uart_dashboard_apply_function,G2_FW_SINCE(2, 2, 9, 22, 0x42du, 0x409u),audio_uart_dashboard_apply_e_set_failed);
+            audio_uart_dashboard_apply_function,G2_FW_SINCE(2, 3, 2, 14, 1072u, G2_FW_SINCE(2, 2, 9, 22, 0x42du, 0x409u)),audio_uart_dashboard_apply_e_set_failed);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x8000000u,audio_uart_dashboard_apply_c_set_failed,
                 audio_uart_dashboard_apply_c_set_failed);
         return -1;
     }
     if(audio_log_flags()&2u) audio_log_extended(3u,audio_uart_dashboard_module,audio_uart_dashboard_source,
-        audio_uart_dashboard_apply_function,G2_FW_SINCE(2, 2, 9, 22, 0x432u, 0x40eu),audio_uart_dashboard_apply_e_success,
+        audio_uart_dashboard_apply_function,G2_FW_SINCE(2, 3, 2, 14, 1077u, G2_FW_SINCE(2, 2, 9, 22, 0x432u, 0x40eu)),audio_uart_dashboard_apply_e_success,
         layout[0],layout[1],layout[8]);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0xcc00000u,audio_uart_dashboard_apply_c_success,

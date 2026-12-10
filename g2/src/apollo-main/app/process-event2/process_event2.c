@@ -69,7 +69,7 @@ void audio_uart_process_event2(void) {
     for(;;) {
         if(audio_uart_queue_receive(g2_uart_send_queue,&node,0u,0u)!=0) return;
         if(node==0) {
-            log_send(2u,G2_FW_SINCE(2, 3, 0, 24, 0x5e3u, G2_FW_SINCE(2, 2, 9, 22, 0x5ddu, G2_FW_SINCE(2, 2, 7, 14, 0x5e6u, 0x5e2u))) /* 2.2.9.22 0x461034 */,null_message,null_short,0u,0u);
+            log_send(2u,G2_FW_SINCE(2, 3, 2, 14, 1537u, G2_FW_SINCE(2, 3, 0, 24, 0x5e3u, G2_FW_SINCE(2, 2, 9, 22, 0x5ddu, G2_FW_SINCE(2, 2, 7, 14, 0x5e6u, 0x5e2u)))) /* 2.2.9.22 0x461034 */,null_message,null_short,0u,0u);
             continue;
         }
         log_send(4u,G2_FW_SINCE(2, 3, 2, 14, 1540u, G2_FW_SINCE(2, 3, 0, 24, 0x5e6u, G2_FW_SINCE(2, 2, 9, 22, 0x5e0u, G2_FW_SINCE(2, 2, 7, 14, 0x5e9u, 0x5e5u)))),receive_message,receive_short,node->size,1u);

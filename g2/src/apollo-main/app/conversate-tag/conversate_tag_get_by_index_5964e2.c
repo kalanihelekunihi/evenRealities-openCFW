@@ -67,7 +67,7 @@ static void note_number(uint32_t level, uint32_t line, uint32_t compact,
 TagNode *audio_conversate_tag_get_by_index_5964e2(uint32_t index) {
     const uint8_t *const state = audio_conversate_tag_storage_state_200e3af4;
     if (state[10] == 0u) {
-        note_simple(1u, 0x105u, 0x04000000u, no_storage,
+        note_simple(1u, G2_FW_SINCE(2, 3, 2, 14, 257u, 0x105u), 0x04000000u, no_storage,
                     no_storage_short);
         return 0;
     }
@@ -89,20 +89,20 @@ TagNode *audio_conversate_tag_get_by_index_5964e2(uint32_t index) {
     while ((uint16_t)position < selected && node != 0) {
         node = node->prev;
         if (node == head && (uint16_t)position + 1u < selected) {
-            note_number(1u, 0x115u, 0x04400000u, circular,
+            note_number(1u, G2_FW_SINCE(2, 3, 2, 14, 273u, 0x115u), 0x04400000u, circular,
                         circular_short, (uint16_t)position + 1u);
             return 0;
         }
         ++position;
     }
     if (node == 0) {
-        note_number(1u, 0x11bu, 0x04400000u, missing,
+        note_number(1u, G2_FW_SINCE(2, 3, 2, 14, 279u, 0x11bu), 0x04400000u, missing,
                     missing_short, selected);
         return 0;
     }
     const uint8_t type = (uint8_t)node->kind;
     if (type == 0u || type >= 5u) {
-        note_number(1u, 0x120u, 0x04400000u, bad_type,
+        note_number(1u, G2_FW_SINCE(2, 3, 2, 14, 284u, 0x120u), 0x04400000u, bad_type,
                     bad_type_short, type);
         return 0;
     }

@@ -38,7 +38,7 @@ uint8_t audio_uart_role_get(void) {
             if(audio_log_flags()&2u)
                 audio_log_extended(1u,audio_uart_role_module,
                                    audio_uart_role_source,
-                                   audio_uart_role_function,0x7fu,
+                                   audio_uart_role_function,G2_FW_SINCE(2, 3, 2, 14, 128u, 0x7fu),
                                    audio_uart_role_e_read,i);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x4400000u,
@@ -54,7 +54,7 @@ uint8_t audio_uart_role_get(void) {
         if(audio_log_flags()&2u)
             audio_log_extended(2u,audio_uart_role_module,
                                audio_uart_role_source,
-                               audio_uart_role_function,0x91u,
+                               audio_uart_role_function,G2_FW_SINCE(2, 3, 2, 14, 146u, 0x91u),
                                audio_uart_role_e_unstable);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x8000000u,
@@ -65,7 +65,7 @@ uint8_t audio_uart_role_get(void) {
     if(audio_log_flags()&2u)
         audio_log_extended(4u,audio_uart_role_module,
                            audio_uart_role_source,
-                           audio_uart_role_function,0x98u,
+                           audio_uart_role_function,G2_FW_SINCE(2, 3, 2, 14, 153u, 0x98u),
                            audio_uart_role_e_stable,samples[0]);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,

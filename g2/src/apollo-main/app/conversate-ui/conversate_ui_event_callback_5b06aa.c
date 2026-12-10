@@ -67,7 +67,7 @@ void audio_uart_registry_callback_5b06aa(uint32_t event, const void *input,
     audio_uart_buffer_zero(local, 8u, 0u);
     (void)audio_conversate_enter_5b01ca();
     if (event == 2u) {
-        log_event(CB_L(G2_FW_SINCE(2, 2, 10, 10, 292u, 288u), 266u), startup, startup_short);
+        log_event(G2_FW_SINCE(2, 3, 2, 14, 312u, CB_L(G2_FW_SINCE(2, 2, 10, 10, 292u, 288u), 266u)), startup, startup_short);
         audio_conversate_ui_start_tick_20074390 = g2_flashdb_candidate_tick();
         local[0] = audio_conversate_machine_context_200e3aec[0] ? 3u : 1u;
         audio_tracepoint_reset_pull_478110(0u);
@@ -90,7 +90,7 @@ void audio_uart_registry_callback_5b06aa(uint32_t event, const void *input,
         audio_conversate_ui_cancel_5b23ae();
         audio_conversate_ui_cleanup_5b3d62();
     } else if (event == 5u) {
-        log_event(CB_L(G2_FW_SINCE(2, 2, 10, 10, 322u, 318u), 290u), exiting, exiting_short);
+        log_event(G2_FW_SINCE(2, 3, 2, 14, 357u, CB_L(G2_FW_SINCE(2, 2, 10, 10, 322u, 318u), 290u)), exiting, exiting_short);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         menu_clear_custom_463388(11u);       /* 0x5c5cc4 */
         conversate_ui_menu_reset_5c7584();   /* 0x5c5cc8 */
@@ -103,7 +103,7 @@ void audio_uart_registry_callback_5b06aa(uint32_t event, const void *input,
         (void)audio_terminal_reset_mode_notice_54f50e(4u);
         audio_ble_param_reset_delayed_event(10000u);
         if (audio_conversate_machine_context_200e3aec[0] == 1u) {
-            log_event(CB_L(G2_FW_SINCE(2, 2, 10, 10, 336u, 332u), 300u), notify, notify_short);
+            log_event(G2_FW_SINCE(2, 3, 2, 14, 372u, CB_L(G2_FW_SINCE(2, 2, 10, 10, 336u, 332u), 300u)), notify, notify_short);
             uint8_t close[2];
             audio_uart_buffer_zero(close, 2u, 0u);
             close[0] = 2u;

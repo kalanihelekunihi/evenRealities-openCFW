@@ -82,7 +82,7 @@ uint32_t audio_conversate_action_5b4a90(void *context, const void *arg1,
     if (packet[1] != 0u) {
         (void)audio_queue_copy_bytes(ctx + 1, packet + 2, 5u);
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, AO_L(156u, 141u), config_message,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 161u, AO_L(156u, 141u)), config_message,
                                ctx[1], ctx[2], ctx[3], ctx[4], ctx[5]);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x0d400000u, config_short, config_short,
@@ -98,7 +98,7 @@ uint32_t audio_conversate_action_5b4a90(void *context, const void *arg1,
             ((uint32_t)packet[0x8e] << 16) |
             ((uint32_t)packet[0x8f] << 24);
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module, path, function, AO_L(168u, 153u), prep_message,
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 173u, AO_L(168u, 153u)), prep_message,
                                packet + 10, total_packets);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x10800000u, prep_short, prep_short,

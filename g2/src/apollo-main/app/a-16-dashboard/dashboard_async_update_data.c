@@ -22,7 +22,8 @@
 
 /* 2.2.9.22 0x4aa448: every log line moves +33; the stock detail/refresh/all-received logs go from level 3 to 4. */
 /* 2.3.0.24 dashboard_async_update_data 0x4abdf4: every line +51 more (const_derived.tsv). */
-#define DL(x) ((x) + G2_FW_SINCE(2, 3, 0, 24, 84u, G2_FW_SINCE(2, 2, 9, 22, 33u, 0u)))
+/* 2.3.2.14 stock dashboard.c lines are 6 above 2.3.0.24 for every DL site (230 lines 574..875). */
+#define DL(x) ((x) + G2_FW_SINCE(2, 3, 2, 14, 90u, G2_FW_SINCE(2, 3, 0, 24, 84u, G2_FW_SINCE(2, 2, 9, 22, 33u, 0u))))
 #define DLV3TO4 G2_FW_SINCE(2, 2, 9, 22, 4u, 3u)
 
 #define DASHBOARD_APP 1u

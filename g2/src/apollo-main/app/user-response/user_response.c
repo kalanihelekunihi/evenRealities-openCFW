@@ -67,7 +67,7 @@ void audio_uart_user_broadcast(uint32_t id,const void *payload,
         }
     }
     /* 2.3.0.24 find_ui_DataHandler_by_id 0x44407c: log line 178 */
-    log1(2u,G2_FW_SINCE(2, 3, 0, 24, 178u, G2_FW_SINCE(2, 2, 10, 10, 153u, 0x97u)),0x8400000u,audio_uart_user_missing_module, /* 2.2.10.10 0x44417e */
+    log1(2u,G2_FW_SINCE(2, 3, 2, 14, 181u, G2_FW_SINCE(2, 3, 0, 24, 178u, G2_FW_SINCE(2, 2, 10, 10, 153u, 0x97u))),0x8400000u,audio_uart_user_missing_module, /* 2.2.10.10 0x44417e */
          audio_uart_user_missing_source,audio_uart_user_missing_function,
          audio_uart_user_e_missing,
          audio_uart_user_c_missing,id);
@@ -77,7 +77,7 @@ void audio_uart_user_broadcast(uint32_t id,const void *payload,
 void audio_uart_user_dispatch(uint32_t id,void *payload,uint32_t length,
                                uint32_t flags) {
     if(payload==0) {
-        log0(2u,0xa7u,0x8000000u,audio_uart_user_module,
+        log0(2u,G2_FW_SINCE(2, 3, 2, 14, 168u, 0xa7u),0x8000000u,audio_uart_user_module,
              audio_uart_user_source,audio_uart_user_dispatch_function,
              audio_uart_user_e_null,
              audio_uart_user_c_null);
@@ -92,7 +92,7 @@ uint32_t audio_uart_user_response(uint32_t id,const void *bytes,
                                    uint32_t length,uint32_t flags) {
     void *owned=codec_allocate(length);
     if(owned==0) {
-        log1(2u,0xb1u,0x8400000u,audio_uart_user_module,
+        log1(2u,G2_FW_SINCE(2, 3, 2, 14, 178u, 0xb1u),0x8400000u,audio_uart_user_module,
              audio_uart_user_source,audio_uart_user_function,
              audio_uart_user_e_alloc,
              audio_uart_user_c_alloc,length);
@@ -103,7 +103,7 @@ uint32_t audio_uart_user_response(uint32_t id,const void *bytes,
     if(audio_uart_timeout_submit(audio_uart_user_dispatch,id,owned,length,
                                   flags&0xffffu)==0u)
         return 0u;
-    log0(2u,G2_FW_SINCE(2, 2, 7, 14, 0xb8u, 0xb7u),0x8000000u,audio_uart_user_module,
+    log0(2u,G2_FW_SINCE(2, 3, 2, 14, 185u, G2_FW_SINCE(2, 2, 7, 14, 0xb8u, 0xb7u)),0x8000000u,audio_uart_user_module,
          audio_uart_user_source,audio_uart_user_function,
          audio_uart_user_e_enqueue,
          audio_uart_user_c_enqueue);

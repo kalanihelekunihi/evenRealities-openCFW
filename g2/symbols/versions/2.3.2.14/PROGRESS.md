@@ -146,3 +146,23 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
   identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME, faults 0.
 - New references from w5 on: v230024/ref922-w5.bin (sha256 2c0c72ca9d730a9a...), v230024/ref1010-w5.bin
   (sha256 82e6e7e9d6326d57...), v230214/ref230-w5.bin (sha256 cbb9cacd018b6ebd...). The w4 refs are kept.
+
+## Log lines batch 2 (2026-12-10)
+
+- shiftlines pass d (sites in files that define the site's function; 32 rewrites, `shift-e-apply.out`) and pass e
+  (file-local macros/arithmetic evaluated; 9 rewrites in the conversate action/UI files, `shift-f-apply.out`).
+- `edits/e08.py`: dashboard_async_update_data.c `DL()` macro gains a 2.3.2.14 base (+90; stock dashboard.c
+  lines are 6 above 2.3.0.24 for every DL site, 230 lines 574..875).
+- `edits/e09.py`: 28 hand rewrites the tool cannot reach (helpers without "log" in the name, line held in a
+  variable, a comment inside the argument, unresolved sibling sites). Every value follows the stock 230->232
+  line-delta run of its file (`scratch/pmap232.py`): conversate_tag_data.c 112..445 -4 (4 sites),
+  dashboard_ext.c 971..1074 +3 (1), display_thread.c 747..841 +113 (4, terminal_running_app_ids.c) and
+  971..1269 +116 (2, service_prepare0.c), sync_framework.c 951..1625 +30 (17: process_event2.c,
+  send_begin0/3/4.c, send_begin_type1.c, the 12 line variables of send_begin_type2.c).
+- logchk 2.3.2.14 (`scratch/logchk232-h.txt`): 0 bad / 1988 good, 819 sites unresolved by ourlog (same
+  coverage limit as the 2.3.0.24 check). logchk 2.3.0.24: 0 bad / 1992 good.
+- 10 of our formats are not in stock 2.3.2.14's elog set (to be handled with their functions' rows, not as
+  line fixes): conversate_pb_msg_handler.c:437 '%s', conversate_comm_data.c:264/288 'prep_note[_packet] is
+  NULL', conversate_tag_data.c:101, terminal_pb_msg_handler.c:411 (upsert session mismatch), app_disc.c:620 ' ',
+  system_hint.c:267 (sh_render), tracepoint_setting.c:518, service_nvdb_sensor_caldata.c:176,
+  dashboard_data_process.c:1721.

@@ -64,7 +64,7 @@ uint32_t audio_conversate_action_5b5150(void *context, const void *arg1,
     (void)arg2;
     if (!arg1) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, PNL_L(322u, 300u), null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 327u, PNL_L(322u, 300u)), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return UINT32_MAX;
@@ -73,14 +73,14 @@ uint32_t audio_conversate_action_5b5150(void *context, const void *arg1,
     const uint16_t count = (uint16_t)((uint16_t)packet[0] | ((uint16_t)packet[1] << 8));
     if (count != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, PNL_L(326u, 304u), received,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 331u, PNL_L(326u, 304u)), received,
                                count, packet + 10);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x0c800000u, received_short, received_short,
                              count, packet + 10);
     } else {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, PNL_L(328u, 306u), empty);
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 333u, PNL_L(328u, 306u)), empty);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x0c000000u, empty_short, empty_short);
     }
@@ -136,7 +136,7 @@ uint32_t audio_conversate_action_5b5150(void *context, const void *arg1,
             (void)audio_system_alert_command_45a8ee(11u, 0u, 0u, 500u);
     } else if (count == 0u && state == 3u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, PNL_L(366u, 319u), skip);
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 371u, PNL_L(366u, 319u)), skip);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x0c000000u, skip_short, skip_short);
         audio_conversate_enter_loading_5b57ac();

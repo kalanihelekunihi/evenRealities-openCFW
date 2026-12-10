@@ -57,12 +57,12 @@ uint32_t audio_uart_send_begin0(uint32_t unused,void *message,
     (void)unused;(void)unused2;(void)unused3;
     uint32_t data_word=word(message,8u);
     if(data_word==0u) {
-        log0(4u,G2_FW_SINCE(2, 3, 0, 24, 1268u, G2_FW_SINCE(2, 2, 9, 22, 1262u, G2_FW_SINCE(2, 2, 7, 14, 1271u, 1267u))),0x10000000u,audio_uart_begin_e_null,
+        log0(4u,G2_FW_SINCE(2, 3, 2, 14, 1298u, G2_FW_SINCE(2, 3, 0, 24, 1268u, G2_FW_SINCE(2, 2, 9, 22, 1262u, G2_FW_SINCE(2, 2, 7, 14, 1271u, 1267u)))),0x10000000u,audio_uart_begin_e_null,
              audio_uart_begin_c_null);
         uint32_t node_word=word(message,16u);
         if(node_word!=0u) {
             void *node=(void *)(uintptr_t)node_word;
-            log_event(G2_FW_SINCE(2, 3, 0, 24, 1271u, G2_FW_SINCE(2, 2, 9, 22, 1265u, G2_FW_SINCE(2, 2, 7, 14, 1274u, 1270u))),*(uint16_t *)(void *)((uint8_t *)node+4u));
+            log_event(G2_FW_SINCE(2, 3, 2, 14, 1301u, G2_FW_SINCE(2, 3, 0, 24, 1271u, G2_FW_SINCE(2, 2, 9, 22, 1265u, G2_FW_SINCE(2, 2, 7, 14, 1274u, 1270u)))),*(uint16_t *)(void *)((uint8_t *)node+4u));
             audio_file_heap_free((void *)(uintptr_t)word(node,8u));
             audio_file_heap_free(node);
         }
@@ -71,7 +71,7 @@ uint32_t audio_uart_send_begin0(uint32_t unused,void *message,
     if(*(const uint8_t *)(uintptr_t)data_word!=0x0bu) return 3u;
     uint32_t node_word=word(message,16u);
     if(node_word==0u) {
-        log0(2u,G2_FW_SINCE(2, 3, 0, 24, 1282u, G2_FW_SINCE(2, 2, 9, 22, 1276u, G2_FW_SINCE(2, 2, 7, 14, 1285u, 1281u))),0x8000000u,audio_uart_begin_e_userdata,
+        log0(2u,G2_FW_SINCE(2, 3, 2, 14, 1312u, G2_FW_SINCE(2, 3, 0, 24, 1282u, G2_FW_SINCE(2, 2, 9, 22, 1276u, G2_FW_SINCE(2, 2, 7, 14, 1285u, 1281u)))),0x8000000u,audio_uart_begin_e_userdata,
              audio_uart_begin_c_userdata);
         return 3u;
     }
@@ -85,7 +85,7 @@ uint32_t audio_uart_send_begin0(uint32_t unused,void *message,
             callback(0u);
         }
     }
-    log0(4u,G2_FW_SINCE(2, 3, 0, 24, 1292u, G2_FW_SINCE(2, 2, 9, 22, 1286u, G2_FW_SINCE(2, 2, 7, 14, 1295u, 1291u))),0x10000000u,audio_uart_begin0_e_received,
+    log0(4u,G2_FW_SINCE(2, 3, 2, 14, 1322u, G2_FW_SINCE(2, 3, 0, 24, 1292u, G2_FW_SINCE(2, 2, 9, 22, 1286u, G2_FW_SINCE(2, 2, 7, 14, 1295u, 1291u)))),0x10000000u,audio_uart_begin0_e_received,
          audio_uart_begin0_c_received);
     void *node=(void *)(uintptr_t)node_word;
     audio_file_heap_free((void *)(uintptr_t)word(node,8u));

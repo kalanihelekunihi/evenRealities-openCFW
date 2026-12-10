@@ -65,7 +65,7 @@ uint32_t audio_wear_child_47432c(void)
     packet[0] = 2u;
     void *queue = (void *)(uintptr_t)audio_uart_display_manager_queue_cell;
     if (audio_cmsis_queue_put(queue, packet, 0u, 1000u) != 0) {
-        log_branch(2u, G2_FW_SINCE(2, 2, 10, 10, 431u, G2_FW_SINCE(2, 2, 7, 14, 0x1abu, 0x19bu)), clear_error, 0x08000000u, clear_short);
+        log_branch(2u, G2_FW_SINCE(2, 3, 2, 14, 439u, G2_FW_SINCE(2, 2, 10, 10, 431u, G2_FW_SINCE(2, 2, 7, 14, 0x1abu, 0x19bu))), clear_error, 0x08000000u, clear_short);
         return UINT32_MAX;
     }
     packet[0] = 5u;
