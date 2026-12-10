@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "scope": "Stock codec model command and weight identity and conditional slot-6 task binding by release",
+  "weight_route": {
+    "staging_task_byte_offset": "0x1c",
+    "published_task_address": "0x2002e85c",
+    "resident_callsites": [
+      "0x1002615c",
+      "0x10026192"
+    ],
+    "event_byte_offset": "0x1c",
+    "event_physical_address_mask": "0x0fffffff",
+    "node_group_slot6_header": "0x10086",
+    "node_group_slot6_header_offset": "0x68",
+    "node_group_slot6_value_offset": "0x70"
+  },
+  "common_model": {
+    "command_sha256": "c38ed6d22c7c0b6178288678364acd10bd5730aa382c1e19a32f6cf2bd1430b9",
+    "weight_sha256": "397971427d7097180d07eb63f9822904a555e51f7643d946ebb38d71a967f8cf",
+    "commands": 212,
+    "slot6_roles": {
+      "TensorOpCommand.source_b": 25,
+      "ConvolutionCommand.weights": 5,
+      "ConvolutionCommand.bias": 5,
+      "BatchNormCommand.scale": 18,
+      "BatchNormCommand.bias": 18,
+      "DepthwiseConvolutionCommand.weights": 4,
+      "FullyConnectedCommand.weights": 4,
+      "FullyConnectedCommand.bias": 4
+    },
+    "slot6_start_min": 0,
+    "slot6_start_max": 120672,
+    "distinct_slot6_operand_starts": 83,
+    "c_weight_provider": {
+      "source": "g2/src/codec/npu/kws_weights_source.c",
+      "object": "build/g2-stock-baseline.UxdkOR/final-g2-sources/g2/g2-codec-a/g2__src__codec__npu__kws_weights_source.c.o",
+      "object_sha256": "7b780b3f6dcadcf6aa8728e9a16d90814fa8b9724dd1f7c4fd81937379cff343",
+      "section": ".g2_kws_weights",
+      "symbol": "g2_kws_weights_source",
+      "bytes": 120800,
+      "sha256": "397971427d7097180d07eb63f9822904a555e51f7643d946ebb38d71a967f8cf"
+    },
+    "command_bytes": 9164,
+    "weight_bytes": 120800
+  },
+  "vendor_context": {
+    "archive": "third-party/upstream/nationalchip-gxdnn/grus/lib/libcmodel.a",
+    "archive_sha256": "70a18015d1eaa07870a9635db0b442a1a350170aabe14367ed61f4ea188f8653",
+    "parse_base_command_object_sha256": "f842f73010fe0429e1031ea59befba14fa31186746a7a484baae7f4f2ae655c0",
+    "set_base_object_sha256": "fc534428d8f8919cd1fd372aefd6ccf5990b775e509b5826e80e48ecdb367feb",
+    "x86_unicorn_cases": 9,
+    "scope": "Supplied a widened pointer argument to the vendor host parser and register model. The opcode low byte selects base slot six for 0x86. Stock C-SKY descriptor width remains four bytes."
+  },
+  "identities": {
+    "2.2.6.10": {
+      "releases": [
+        "2.2.6.10",
+        "2.2.7.14",
+        "2.2.8.4",
+        "2.2.9.22",
+        "2.2.10.10",
+        "2.3.0.24",
+        "2.3.2.14"
+      ],
+      "codec_sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+      "xip_sha256": "49c9aed0126493220a3e48827c267d5e94f64d51d9ede0ccc3e84b8946744584",
+      "sram_sha256": "53860d6974097ad494c6697df52f95b796360131fab63cd8bfd7efc9c5596de8",
+      "codec_command_span": [
+        101776,
+        110940
+      ],
+      "codec_weight_span": [
+        110940,
+        231740
+      ],
+      "reader_command_offset": "0xf804",
+      "reader_weight_offset": "0x11bd0",
+      "size_return_values": {
+        "command": 9164,
+        "weight": 120800,
+        "ops": 0,
+        "data": 13056,
+        "temporary": 4
+      },
+      "addresses": {
+        "loader": "0x10206cb0",
+        "task_copy": "0x10208c14",
+        "event_init": "0x10208c28",
+        "node_builder": "0x10205d60",
+        "node_init": "0x102058d4",
+        "node_submit": "0x10205a00"
+      },
+      "staged_command_address": "0x20003304",
+      "staged_weight_address": "0x200056d0",
+      "slot6_normalized_weight_address": "0x56d0"
+    },
+    "2.4.0.24": {
+      "releases": [
+        "2.4.0.24"
+      ],
+      "codec_sha256": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e",
+      "xip_sha256": "658bf13c186d32835ecb34f16983f990cbe2f72e86d3cd73ba9592c4c7df33ba",
+      "sram_sha256": "910a94e0c1995a70ceb2468091aa2389b21cad86b6ab9d910e97f485d9d3d8c1",
+      "codec_command_span": [
+        103220,
+        112384
+      ],
+      "codec_weight_span": [
+        112384,
+        233184
+      ],
+      "reader_command_offset": "0xfda8",
+      "reader_weight_offset": "0x12174",
+      "size_return_values": {
+        "command": 9164,
+        "weight": 120800,
+        "ops": 0,
+        "data": 13056,
+        "temporary": 4
+      },
+      "addresses": {
+        "loader": "0x10206cb0",
+        "task_copy": "0x10208c14",
+        "event_init": "0x10208c28",
+        "node_builder": "0x10205d60",
+        "node_init": "0x102058d4",
+        "node_submit": "0x10205a00"
+      },
+      "staged_command_address": "0x20003304",
+      "staged_weight_address": "0x200056d0",
+      "slot6_normalized_weight_address": "0x56d0"
+    },
+    "2.4.1.4": {
+      "releases": [
+        "2.4.1.4"
+      ],
+      "codec_sha256": "657e349272a7e509973701c6bc48e2a3f9cd25ad93d38018c06e71a2e092a4f1",
+      "xip_sha256": "1055c349c4f5b6b0a0166749d83ae527cf912d3293e3ea77b41b6a46cb64dc27",
+      "sram_sha256": "d784f4883c0eab98b97b89e3ff535d0c09b5a65f9a5495afaed49bbf757473d5",
+      "codec_command_span": [
+        103476,
+        112640
+      ],
+      "codec_weight_span": [
+        112640,
+        233440
+      ],
+      "reader_command_offset": "0xfea8",
+      "reader_weight_offset": "0x12274",
+      "size_return_values": {
+        "command": 9164,
+        "weight": 120800,
+        "ops": 0,
+        "data": 13056,
+        "temporary": 4
+      },
+      "addresses": {
+        "loader": "0x10206d28",
+        "task_copy": "0x10208c8c",
+        "event_init": "0x10208ca0",
+        "node_builder": "0x10205dd8",
+        "node_init": "0x1020594c",
+        "node_submit": "0x10205a78"
+      },
+      "staged_command_address": "0x20003304",
+      "staged_weight_address": "0x200056d0",
+      "slot6_normalized_weight_address": "0x56d0"
+    },
+    "2.5.0.14": {
+      "releases": [
+        "2.5.0.14"
+      ],
+      "codec_sha256": "e5991247f9119b3f18d79af71f38c7ec744b323adea8ae01853fe3debaa0d4eb",
+      "xip_sha256": "b9974a9de5f011b28ceed5205878a2ddc1454fb5ad4dab30f9ba70c64f3d5740",
+      "sram_sha256": "2ec23ed562cb0017a157288eb4b56157fbe6c4fc1adaa28e23ed1177751eb208",
+      "codec_command_span": [
+        104012,
+        113176
+      ],
+      "codec_weight_span": [
+        113176,
+        233976
+      ],
+      "reader_command_offset": "0x100c0",
+      "reader_weight_offset": "0x1248c",
+      "size_return_values": {
+        "command": 9164,
+        "weight": 120800,
+        "ops": 0,
+        "data": 13056,
+        "temporary": 4
+      },
+      "addresses": {
+        "loader": "0x10206d28",
+        "task_copy": "0x10208c8c",
+        "event_init": "0x10208ca0",
+        "node_builder": "0x10205dd8",
+        "node_init": "0x1020594c",
+        "node_submit": "0x10205a78"
+      },
+      "staged_command_address": "0x20003304",
+      "staged_weight_address": "0x200056d0",
+      "slot6_normalized_weight_address": "0x56d0"
+    }
+  },
+  "limits": [
+    "The task and base-slot binding is conditional on successful reads and normal submission. The physical flash reader aperture and accelerator execution were not verified.",
+    "Operand offsets identify starting addresses. Tensor access extents, internal weight encodings and full nested-image discovery remain open.",
+    "The shared C-emitted regions match across releases. The complete source-linked codec images, firmware bundles and G1 admission remain open."
+  ],
+  "proposed_inventory_update": {
+    "predecessor_discovery_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/033/discovery-draft.jsonl",
+      "sha256": "78712208d3ff42e6ec85cfb74d98f0a918778059ad60a0f08f6268616f622b15"
+    },
+    "row_id": "discovery:codec",
+    "scope_note_addition": "Stock instruction evidence establishes conditional software binding of the staged weight address to slot 6 after successful reads and normal submission.",
+    "replacement_open_item": "Resolve GXNPU control semantics, actual transfer completion and accelerator observation of slot 6, and internal weight access extents or embedded program boundaries.",
+    "other_rows_retained": 5,
+    "image_count": 33,
+    "canonical_admission": "none"
+  }
+}

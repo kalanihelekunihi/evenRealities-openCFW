@@ -311,6 +311,23 @@ Source: `PC:csky-indexed-word-accessor-2026-10-09/pseudocode.md`,
 >
 > Source: `CSC/codec/kws-ambient-task-words-boundary.md`, `CSC/codec/kws-ambient-asm-probe/REPORT.md`.
 
+**KWS command and weight binding across releases.** The four distinct
+stock codec images from 2.2.6.10 through 2.5.0.14 carry the same 9,164-byte
+command list and 120,800-byte weight block. Their loader offsets move with
+the end of BINH A stage 2. The C-emitted command list and C-compiled weight
+data match all four stock images at those spans.
+
+After successful reads, the loader publishes the weight address from task
+offset `0x1C`. The event builder carries that value into its own offset
+`0x1C` and masks it to `0x56D0`. The node builder stores it at group
+offset `0x70`, the payload of the `0x10086` base-address record. The
+vendor host parser resolves opcode `0x86` to slot 6. The stock command
+list uses slot 6 for 83 input operands.
+
+The physical flash aperture, actual accelerator execution, and tensor
+access extents remain open.
+[Slot binding and release evidence](../../evidence/g2-codec-kws-slot-binding-by-release.json)
+
 **XIP data tail from `0x1020a8aa`.** Ghidra labels 23 data items here as
 "functions" (static):
 
