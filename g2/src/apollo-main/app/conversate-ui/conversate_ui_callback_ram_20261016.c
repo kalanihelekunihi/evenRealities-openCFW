@@ -10,9 +10,22 @@
  * 2.2.9.22 RAM 0x20000508
  * 2.2.10.10 RAM 0x20000508
  * 2.3.0.24 RAM 0x20000508
- * The handler word stays 0 here. */
+ * +0x18 is conversate_page_event_handler, which the page manager calls through the context
+ * (page_manager_container_event_cb, three +0x18 call sites). Stock handler:
+ * 2.2.9.22 0x5c5a1c
+ * 2.2.10.10 0x5c8658
+ * 2.3.0.24 0x5cb168
+ * Other code views the object as bytes (uint8_t[]). */
+extern uint32_t conversate_page_event_handler_5b05d0(uint32_t unused0, uint32_t unused1, uint32_t event,
+                                                     const uint32_t *param);
+struct conversate_page_context {
+    uint8_t bytes[0x18];                                                   /* +0x00 */
+    uint32_t (*handler)(uint32_t, uint32_t, uint32_t, const uint32_t *);   /* +0x18 */
+    const char *name;                                                      /* +0x1c */
+};
 __attribute__((used, section(".g2_conversate_registry_context_200004d8")))
-uint8_t audio_uart_registry_context_200004d8[32] = {0x0bu, [0x17] = 0x01u};
+struct conversate_page_context audio_uart_registry_context_200004d8 = {
+    {0x0bu, [0x17] = 0x01u}, conversate_page_event_handler_5b05d0, 0};
 _Static_assert(sizeof(audio_uart_registry_context_200004d8) == 32u, "conversate page context");
 #else
 __attribute__((used, section(".g2_conversate_registry_context_200004d8")))

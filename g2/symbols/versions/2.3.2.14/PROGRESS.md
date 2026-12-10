@@ -265,6 +265,33 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
 - New references from w15 on: v230214/ref922-w15.bin (sha256 96c4a07b8e3c015c...), ref1010-w15.bin (a881bb04b75fb3d1...),
   ref230-w15.bin (aa873f89b8adbaf8...).
 
+### 2026-12-10 08:12 CST: Conversate page context +0x18 handler (922 / 1010 / 230; bar w16; new refs w16)
+
+- How stock reaches it: page_manager_container_event_cb calls the entry's +0x18 handler as
+  handler(entry, page, code, event) at three sites after the three page selectors (each entry is the enqueued
+  copy of the registry page context), and display_audio_queue calls the prior entry's +0x18 with code 0x42.
+  - 2.2.9.22: container_event_cb 0x462300, +0x18 calls 0x462428 / 0x462442 / 0x46245e; handler 0x5c5a1c
+  - 2.2.10.10: container_event_cb 0x462680, +0x18 calls 0x4627a8 / 0x4627c2 / 0x4627de; handler 0x5c8658
+  - 2.3.0.24: container_event_cb 0x45def4, +0x18 calls 0x45e01c / 0x45e036 / 0x45e052; handler 0x5cb168
+  The stock init images hold these handlers in the Conversate context +0x18 (scratch/pagecfg.py). Ours had
+  conversate_page_event_handler_5b05d0 (already ported, 922 changes gated) but nothing referenced it, so it and
+  its whole input path were not linked: Conversate pages never got page-manager events.
+- Fix (edits/e18.py): from 2.2.9.22 on the Conversate context is a struct (24 init bytes, handler, name) with
+  +0x18 = conversate_page_event_handler_5b05d0; other code still views it as bytes. 8.4 and older unchanged
+  (old-version item 12).
+- Gate (scratch/movegate2.py, symbol-mapped: w15 ELF vs the post-change ELF from the same tree as w16): every w15
+  symbol matched (922 35354, 1010 35489, 230 35907; 0 lost, 0 size changes); after mapping literal words,
+  MOVW/MOVT pairs, BL / B.W targets and self-relative region-table words, 0 residual bytes in symbols and gaps;
+  the only intended data change is the context +0x18 word (0 -> handler). New: 58 symbols (5153 bytes; 1010
+  5149), the handler and the 14 functions it reaches (conversate_input_event_handler_5b15e0, the list / menu /
+  prep-note / tag-extend input handlers and scroll getters, two timer-manager resets) plus their log strings.
+  Gap changes are only where these were inserted, and zero padding elsewhere (2 to 3 gaps).
+  Output: v230214/scratch/mg2-922-b20.out, mg2-1010-b20.out, mg2-230-b20.out.
+- Bar w16 (08:03-08:11 CST, prev w15): 922 / 1010 / 230 CHANGED vs refs w15 (expected); 8.4/7.14/6.10 SAME;
+  identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME, faults 0.
+- New references from w16 on: v230214/ref922-w16.bin (sha256 cb925c3a4497b568...), ref1010-w16.bin (840dfb162f0c57ee...),
+  ref230-w16.bin (a4970673cb0fcb9e...).
+
 ## Log lines batch 2 (2026-12-10)
 
 - shiftlines pass d (sites in files that define the site's function; 32 rewrites, `shift-e-apply.out`) and pass e
