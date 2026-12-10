@@ -384,8 +384,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00445024	0x004451D4	432	_evenOtaBootloaderWriteFile2MRAM	g2-ota-service	Strong	2.2.7.14: changed-const from 2.2.6.10 0x00444F60 sim 0.977	95ff79fad9d09182122d65cbd1cc266821722964780df29ba02667d455f9649f
 0x004451D4	0x00445534	864	_otaFsHealthProbe	g2-ota-service	Inferred	2.2.7.14: changed from 2.2.6.10 0x00445110 sim 0.771	6876220596adbfc6b05f6649b5a478591600aed8ab4ce2af6d2057597e733e07
 0x00445534	0x0044577C	584	_otaFsHealthCheckAndHeal	g2-ota-service	Inferred	2.2.7.14: changed from 2.2.6.10 0x0044545C sim 0.611	db369b7c9e7404c809ab004fda77064a2fb7c70afb92ec09cf4f462e8efea7b4
-0x0044577C	0x00446A5A	4830	_fileCmdParse	g2-ota-service	Inferred	2.2.7.14: changed from 2.2.6.10 0x00445660 sim 0.797	8acb9020e6d326f08a8be0689acd69c4aeac43b1c9dbaa9b8615d125dc407ae6
-0x00446A5A	0x00446F58	1278	FUN_00446a5a		Unverified	2.2.7.14: added (new-body)	aa820ff227f7222f23d4f1abe1b3f4ff439e2d4b39fd4cc8f54e799b95f50d25
+0x0044577C	0x00446F58	6108	_fileCmdParse	g2-ota-service	Inferred	2.2.7.14: reviewed full body and data tail; changed from 2.2.6.10 0x00445660	a6503abad7a12799673148c5fea54580c8d6a395cb6ebd028972b60970c7d065
 0x00446F58	0x00447CCC	3444	_fileRawDataParse	g2-ota-service	Inferred	2.2.7.14: changed from 2.2.6.10 0x00446D40 sim 0.934	12c884968ef191f18f918878a2b2ebb7ee212111aacd604be1863f2fc768b472
 0x00447CCC	0x0044816C	1184	_fileCaculateCRC	g2-ota-service	Strong	2.2.7.14: changed-const from 2.2.6.10 0x00447A60 sim 0.936	a644382e1e7e05c4492e70f9d99d80c8730e4fe3662f818e5c917d0249f30b7e
 0x0044816C	0x004488E4	1912	_exportFileParse	g2-ota-service	Strong	2.2.7.14: changed-const from 2.2.6.10 0x00447F00 sim 0.984	e32d8515b07833ee160b8bf0f4db1cb3deb80cb8fc95842a4937479b4c759b58

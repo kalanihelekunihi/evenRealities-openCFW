@@ -189,8 +189,17 @@ legalregulatory handler omitted by the heuristic port and its two
 already classified false positives.
 [Maintained-only start review](../../evidence/g2-apollo-22714-maintained-only-start-review.json)
 
+Adjacent-release review found that the old `0x00446A5A` split in
+2.2.7.14 was also inside `_fileCmdParse`. The command parser spans
+`0x0044577C..0x00446F58` in 2.2.7.14 and
+`0x00445794..0x00446F70` in 2.2.8.4, including inline and trailing
+data. The ported `0x00446A72` start in 2.2.8.4 is interior code;
+the maintained `0x00446BB8` is inline data and `0x00446C06` is
+interior code. Both maintained tables now use the full stock-byte span.
+[OTA command parser boundary review](../../evidence/g2-apollo-ota-command-parser-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
-symbol-census differences. The first two boundaries have 6/7 and 7/1
+symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
 2.2.10.10-to-2.3.0.24 boundaries have 57/231 and 60/375 respectively.
 These are differences between a heuristic port and maintained tables;

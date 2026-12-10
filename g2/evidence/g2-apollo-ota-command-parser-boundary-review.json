@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Stock Apollo OTA command parser boundaries in adjacent 2.2.7.14 and 2.2.8.4 images",
+  "image_base": "0x00438000",
+  "images": {
+    "2.2.7.14": {
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "function_start": "0x0044577C",
+      "terminal_pop_pc": "0x00446E76",
+      "function_end_with_data_tail": "0x00446F58",
+      "function_size": 6108,
+      "stock_sha256": "a6503abad7a12799673148c5fea54580c8d6a395cb6ebd028972b60970c7d065",
+      "removed_interior_start": "0x00446A5A"
+    },
+    "2.2.8.4": {
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "function_start": "0x00445794",
+      "terminal_pop_pc": "0x00446E8E",
+      "function_end_with_data_tail": "0x00446F70",
+      "function_size": 6108,
+      "stock_sha256": "cce2ce6030d2e043bb1f302de88b00c5cee5177700da2e2aaaf04c7adf12d32d",
+      "removed_interior_or_data_starts": ["0x00446BB8", "0x00446C06"],
+      "rejected_heuristic_start": "0x00446A72"
+    }
+  },
+  "review": [
+    "Both versions begin with a push.w saving r3-r9 and lr, allocate 0x28 bytes of stack, and return through the matching pop.w after restoring 0x2c bytes of stack.",
+    "The former 2.2.7.14 split at 0x00446A5A and propagated 2.2.8.4 candidate at 0x00446A72 occur between a BL call and following instructions in the same command parser control flow.",
+    "The 2.2.8.4 maintained start at 0x00446BB8 is inside inline data after a branch at 0x00446BB0. The start at 0x00446C06 is a conditional branch inside the command parser.",
+    "Both function spans retain inline data and the post-return data tail up to the next _fileRawDataParse prologue. These bytes are included in the stock hashes."
+  ],
+  "limits": [
+    "This corrects two symbol-table boundaries; it does not establish whole-image code and data classification or pseudocode coverage.",
+    "The adjacent-release ported table is a heuristic scratch artifact and must be regenerated from the corrected 2.2.7.14 table before treating its mismatch counts as current.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
