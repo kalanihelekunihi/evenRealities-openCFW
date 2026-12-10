@@ -434,9 +434,9 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
     case DM_REMOTE_FEATURES_IND: {
         const uint8_t *features = (const uint8_t *)(const void *)msg + 8u;
         uint8_t dle = features[0] & HCI_LE_SUP_FEAT_DATA_LEN_EXT;
-        APP_TRACE(G2_FW_SINCE(2, 2, 9, 22, 0x645u, G2_FW_SINCE(2, 2, 7, 14, 0x5b8u, 0x55bu)), s_remote_feat, features[0], dle);
+        APP_TRACE(G2_FW_SINCE(2, 2, 10, 10, 1692u, G2_FW_SINCE(2, 2, 9, 22, 0x645u, G2_FW_SINCE(2, 2, 7, 14, 0x5b8u, 0x55bu))), s_remote_feat, features[0], dle);
         if (dle == HCI_LE_SUP_FEAT_DATA_LEN_EXT) {
-            APP_TRACE(G2_FW_SINCE(2, 2, 9, 22, 0x648u, G2_FW_SINCE(2, 2, 7, 14, 0x5bbu, 0x55eu)), s_dle_yes);
+            APP_TRACE(G2_FW_SINCE(2, 2, 10, 10, 1695u, G2_FW_SINCE(2, 2, 9, 22, 0x648u, G2_FW_SINCE(2, 2, 7, 14, 0x5bbu, 0x55eu))), s_dle_yes);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             /* 2.2.7.14 0x4b6360: request DLE only on an encrypted link; otherwise defer it until
              * appSecEncryptInd, or the 5 s timer (appSlaveProcMsg event 0x11). */
@@ -466,7 +466,7 @@ void AppSlaveProcDmMsg_4b3ca4(const app_dm_hdr_t *msg)
             DmConnSetDataLen((uint8_t)msg->param, APP_DLE_TX_OCTETS, APP_DLE_TX_TIME_US);
 #endif
         } else {
-            APP_TRACE(G2_FW_SINCE(2, 2, 9, 22, 0x662u, G2_FW_SINCE(2, 2, 7, 14, 0x5ceu, 0x563u)), s_dle_no);
+            APP_TRACE(G2_FW_SINCE(2, 2, 10, 10, 1721u, G2_FW_SINCE(2, 2, 9, 22, 0x662u, G2_FW_SINCE(2, 2, 7, 14, 0x5ceu, 0x563u))), s_dle_no);
         }
         break;
     }

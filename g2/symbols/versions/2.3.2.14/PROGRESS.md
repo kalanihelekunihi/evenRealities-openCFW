@@ -196,6 +196,23 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
   here); AppSlaveProcDmMsg DLE lines in 1010 / 230 (next post-tag fix); two new 7.14 / 8.4-only items (10, 11 in
   2.2.9.22 PROGRESS.md).
 
+### 2026-12-10 06:30 CST: AppSlaveProcDmMsg DLE log lines 1692 / 1695 / 1721 (1010 / 230)
+
+- Found by the same per-version log check: our "remote feature: 0x%x,  DLE:0x%x", "Remote device support DLE" and
+  "Remote device doesn't support DLE" sites used the 922 lines 1605 / 1608 / 1634 for every build from 922 on; stock
+  1010 (0x4c7a88...), 230 (0x4c8968...) and 232 (0x4c57e0...) use 1692 / 1695 / 1721 (stock app_slave.c grew 87
+  lines in 1010); 922 (0x4c595c...) keeps 1605 / 1608 / 1634.
+- Fix (edits/e13.py): ble/a-19-app-ble/app_slave_product.c wraps the three lines in G2_FW_SINCE(2, 2, 10, 10, ...).
+  922 and older unchanged (no old-version list item).
+- Gate: objsha w8 -> w9: only app_slave_product.c.o (and the composed g2-apollo-main.o) changed in the 1010, 230 and
+  232 builds; 922 objects unchanged. Bin gate (scratch/bingate.py vs ref1010-w8 / ref230-w8): same sizes, 5 bytes
+  differ in each, all movw immediates inside AppSlaveProcDmMsg (0x504a40 in 230); 922 bin identical to ref922-w8.
+- Bar w9 (06:20-06:27 CST, prev w8): 922 SAME AS REF w8, 1010 CHANGED VS REF w8, 230 CHANGED VS REF w8 (expected,
+  gate PASS); 8.4/7.14/6.10 SAME; identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME,
+  faults 0.
+- New references from w9 on: v230024/ref1010-w9.bin (sha256 3065735023ce0327...), v230214/ref230-w9.bin
+  (sha256 22f4d15950ac6b15...); ref922-w8 stays.
+
 ## Log lines batch 2 (2026-12-10)
 
 - shiftlines pass d (sites in files that define the site's function; 32 rewrites, `shift-e-apply.out`) and pass e
