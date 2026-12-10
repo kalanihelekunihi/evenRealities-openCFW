@@ -101,6 +101,14 @@ getter. The setter returns at `0x004AE4E6`; the getter starts at
 `0x004AE4EE`. Both new spans match the authenticated stock image.
 [Case-state boundary review](../../evidence/g2-apollo-22714-case-state-boundary-review.json)
 
+The 2.2.7.14 BLE diagnostic aggregate `0x004B9938..0x004BA900` has
+been split into 51 contiguous named spans. Each span begins on a Thumb
+instruction, contains a terminal return, and hashes to the archived stock
+image. Four spans include aligned data after the return; those bytes remain
+within their recorded spans. This resolves the 50 generated-only starts
+inside this aggregate, without establishing source or pseudocode completeness.
+[BLE diagnostic boundary review](../../evidence/g2-apollo-22714-ble-diag-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
