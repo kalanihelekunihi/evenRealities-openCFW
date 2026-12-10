@@ -857,11 +857,11 @@ void tileview_ext_event_handler_4e84b0(const uint8_t *data, uint32_t len)
         time_display_event(data, len, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4ceu, 0x4c0u));
         return;
     case 8u:
-        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4b9u, 0x4abu), 0x0c000000u, timeout_exit, timeout_exit_short);
+        DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 3, 2, 14, 1251u, G2_FW_SINCE(2, 2, 9, 22, 0x4b9u, 0x4abu)), 0x0c000000u, timeout_exit, timeout_exit_short);
         Dashboard_Fadeout_Anim_Start_4e8a90();
         return;
     case 9u: {
-        DASH_LOG(4u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x4beu, 0x4b0u), 0x10000000u, ble_change, ble_change_short);
+        DASH_LOG(4u, ext_fn, G2_FW_SINCE(2, 3, 2, 14, 1256u, G2_FW_SINCE(2, 2, 9, 22, 0x4beu, 0x4b0u)), 0x10000000u, ble_change, ble_change_short);
         uint8_t v = data[1];
         DASH_LOG(3u, ext_fn, G2_FW_SINCE(2, 3, 2, 14, 1258u, G2_FW_SINCE(2, 2, 9, 22, 0x4c0u, 0x4b2u)), 0x0c400000u, ble_data, ble_data_short, v);
         dashboard_watchface_manager_call_20(v);
@@ -1017,11 +1017,11 @@ int32_t Dashboard_ReflashEventHandler_4e8dec(const uint8_t *data, uint32_t len)
         time_display_event(data, len, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5e7u, 0x5d9u));
         break;
     case 8u:
-        DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5ecu, 0x5deu), 0x0c000000u, timeout_exit, timeout_exit_short);
+        DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 1576u, G2_FW_SINCE(2, 2, 9, 22, 0x5ecu, 0x5deu)), 0x0c000000u, timeout_exit, timeout_exit_short);
         Dashboard_Fadeout_Anim_Start_4e8a90();
         break;
     case 9u: {
-        DASH_LOG(4u, reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x5f1u, 0x5e3u), 0x10000000u, ble_change, ble_change_short);
+        DASH_LOG(4u, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 1581u, G2_FW_SINCE(2, 2, 9, 22, 0x5f1u, 0x5e3u)), 0x10000000u, ble_change, ble_change_short);
         uint8_t v = data[1];
         DASH_LOG(3u, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 1583u, G2_FW_SINCE(2, 2, 9, 22, 0x5f3u, 0x5e5u)), 0x0c400000u, ble_data, ble_data_short, v);
         dashboard_watchface_manager_call_20(v);

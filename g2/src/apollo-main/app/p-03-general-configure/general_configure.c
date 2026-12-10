@@ -250,7 +250,7 @@ static void request_persist(void)
 uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8_t *data, uint32_t length)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0xdeu, 0xdcu), rx_len, length);
+        audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 3, 2, 14, 230u, G2_FW_SINCE(2, 2, 8, 4, 0xdeu, 0xdcu)), rx_len, length);
     if (compact_enabled())
         (void)compress_log_output(0x10400000u, rx_len_short, rx_len_short, length);
 
@@ -317,7 +317,7 @@ uint32_t module_configure_common_data_handler_4716ba(int32_t source, const uint8
         uint8_t cmd = data[0];
         if (cmd == GC_PEER_GENERAL_SETTING) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 8, 4, 0x10fu, 0x10du), rx_general);
+                audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 3, 2, 14, 279u, G2_FW_SINCE(2, 2, 8, 4, 0x10fu, 0x10du)), rx_general);
             if (compact_enabled())
                 (void)compress_log_output(0x0c000000u, rx_general_short, rx_general_short);
             if ((uint32_t)data[1] != audio_uart_display_locale_index) {

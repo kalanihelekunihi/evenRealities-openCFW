@@ -375,7 +375,7 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     }
     if (cfg->total_lines > 0xffffu) {
         cfg->total_lines = 0xffffu;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xc8u, 0xc6u), st_total_max, 0x08400000u, st_total_max_c, cfg->total_lines);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 244u, G2_FW_SINCE(2, 2, 9, 22, 0xc8u, 0xc6u)), st_total_max, 0x08400000u, st_total_max_c, cfg->total_lines);
     }
 #endif
     if (cfg->display_width == 0u) {
@@ -388,7 +388,7 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     }
     if (cfg->scroll_mode > 2u) {
         cfg->scroll_mode = 0u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xd9u, G2_FW_SINCE(2, 2, 7, 14, 0xd7u, 0xcbu)), st_scroll, 0x08400000u, st_scroll_c, cfg->scroll_mode);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 261u, G2_FW_SINCE(2, 2, 9, 22, 0xd9u, G2_FW_SINCE(2, 2, 7, 14, 0xd7u, 0xcbu))), st_scroll, 0x08400000u, st_scroll_c, cfg->scroll_mode);
     }
     if (cfg->scroll_interval_ms < 800u) {
         cfg->scroll_interval_ms = 800u;
@@ -469,7 +469,7 @@ int32_t teleprompt_action_file_list_58cf50(g2_teleprompt_fsm_ctrl_t *ctrl, const
      * while no session runs it presets the document mode. */
     const uint8_t *fl = data;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, fn_file_list, 0x12cu, fl_count, *(const uint16_t *)data,
+        audio_log_extended(3u, module_tag, source_file, fn_file_list, G2_FW_SINCE(2, 3, 2, 14, 344u, 0x12cu), fl_count, *(const uint16_t *)data,
                            fl[0xf52]);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c800000u, fl_count_c, fl_count_c, *(const uint16_t *)data, fl[0xf52]);

@@ -470,7 +470,7 @@ uint32_t audio_uart_registry_callback_58a130(uint32_t event, const void *payload
     (void)teleprompt_action_lock_589a4e();
     switch (event) {
     case TP_UI_EVT_STARTUP:
-        TP_LOG(3u, fn_ui_event, G2_FW_SINCE(2, 2, 9, 22, 0x168u, G2_FW_SINCE(2, 2, 7, 14, 0x14eu, 0x14du)), 0x0c000000u, msg_startup);
+        TP_LOG(3u, fn_ui_event, G2_FW_SINCE(2, 3, 2, 14, 384u, G2_FW_SINCE(2, 2, 9, 22, 0x168u, G2_FW_SINCE(2, 2, 7, 14, 0x14eu, 0x14du))), 0x0c000000u, msg_startup);
         g2_teleprompt_start_tick_20074a60 = osKernelGetTickCount();
         request.event = g2_teleprompt_fsm_ctrl.state == 0u ? 1u : 2u;
         ble_state_skip_manual_start(0u);

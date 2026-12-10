@@ -252,7 +252,7 @@ int32_t page_state_sync_calendar_expanded_500180(uint32_t page)
     g2_page_state.type = PAGE_STATE_CALENDAR_EXPANDED;
     g2_page_state.value = page;
     ret = send_page_state_to_app_4ffef8(&g2_page_state);
-    LOG_E(4u, calendar_fn, 0xdeu, calendar_synced, page);
+    LOG_E(4u, calendar_fn, G2_FW_SINCE(2, 3, 2, 14, 236u, 0xdeu), calendar_synced, page);
     LOG_C(0x10400000u, calendar_synced_short, calendar_synced_short, page);
     return ret;
 }

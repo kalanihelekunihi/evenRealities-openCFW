@@ -561,7 +561,7 @@ void _bleMasterGetCB(const g2_master_msg_t *msg)
 {
     g2_ble_master_conn_ccb = audio_ble_atts_connection_rows + (uint32_t)msg->hdr.param * APP_CONN_CB_STRIDE - APP_CONN_CB_STRIDE;
     audio_ble_master_context->conn_id = (uint8_t)msg->hdr.param;
-    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 3, 0, 24, 2050u, G2_FW_SINCE(2, 2, 10, 10, 2031u, G2_FW_SINCE(2, 2, 9, 22, 1666u, G2_FW_SINCE(2, 2, 7, 14, 0x260u, 0x221u)))), 0x10400000u, "MASTER ble_connect = 0x%x", g2_ble_master_conn_ccb);
+    MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 3, 2, 14, 2049u, G2_FW_SINCE(2, 3, 0, 24, 2050u, G2_FW_SINCE(2, 2, 10, 10, 2031u, G2_FW_SINCE(2, 2, 9, 22, 1666u, G2_FW_SINCE(2, 2, 7, 14, 0x260u, 0x221u))))), 0x10400000u, "MASTER ble_connect = 0x%x", g2_ble_master_conn_ccb);
     MASTER_LOG(4u, fn_get_cb, G2_FW_SINCE(2, 3, 2, 14, 2050u, G2_FW_SINCE(2, 3, 0, 24, 2051u, G2_FW_SINCE(2, 2, 10, 10, 2032u, G2_FW_SINCE(2, 2, 9, 22, 1667u, G2_FW_SINCE(2, 2, 7, 14, 0x261u, 0x222u))))), 0x10400000u, "MASTER MConnId = 0x%x", audio_ble_master_context->conn_id);
 }
 

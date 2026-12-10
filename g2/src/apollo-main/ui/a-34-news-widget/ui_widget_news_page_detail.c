@@ -782,7 +782,7 @@ void widget_news_detail_bounce_at_top_4f2318(void)
     g2_news_detail_scrolling_20074ec4 = 1;
     a.completed_cb = widget_news_detail_bounce_ready_cb_4f2294;
     (void)audio_uart_lv_anim_start_450408(&a);
-    NEWS_LOG(4u, bounce_top_fn, G2_FW_SINCE(2, 2, 10, 10, 1253u, 0x4e3u), 0u, bounce_top, bounce_top_short);
+    NEWS_LOG(4u, bounce_top_fn, G2_FW_SINCE(2, 3, 2, 14, 1275u, G2_FW_SINCE(2, 2, 10, 10, 1253u, 0x4e3u)), 0u, bounce_top, bounce_top_short);
 }
 
 void widget_news_detail_bounce_at_bottom_4f23e4(void)
@@ -1029,7 +1029,7 @@ static void news_post_dashboard_event(uint8_t event)
 int32_t NewsWidget_AutoReflash_4f2cec(void)
 {
     if (g2_news_widget_state_20074e64 == 0) {
-        NEWS_LOG(2u, reflash_fn, G2_FW_SINCE(2, 2, 10, 10, 1584u, 0x62eu), 0u, ext_init_zero, ext_init_zero_short);
+        NEWS_LOG(2u, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 1606u, G2_FW_SINCE(2, 2, 10, 10, 1584u, 0x62eu)), 0u, ext_init_zero, ext_init_zero_short);
         return 0;
     }
     if (g2_news_loading_anim_20074e84 != NULL && g2_news_widget_state_20074e64 == 1) {
@@ -1240,7 +1240,7 @@ static void news_ext_scroll_up(const uint8_t *data, uint32_t value)
             int32_t last;
             if (g2_news_end_item_20074e80 != NULL && g2_news_item_count_20074e7c >= 1 &&
                 scroll > (last = widget_news_calculate_scroll_pos_4f2804(g2_news_item_count_20074e7c - 1)) + 10) {
-                NEWS_LOG(4u, ext_fn, G2_FW_SINCE(2, 2, 10, 10, 1880u, 0x756u), 2u, in_end_area, in_end_area_short, scroll, last);
+                NEWS_LOG(4u, ext_fn, G2_FW_SINCE(2, 3, 2, 14, 1902u, G2_FW_SINCE(2, 2, 10, 10, 1880u, 0x756u)), 2u, in_end_area, in_end_area_short, scroll, last);
                 widget_news_scroll_to_item_4f28f0(g2_news_item_count_20074e7c - 1, 200u);
             } else if (g2_news_selected_index_20074e78 >= 1) {
                 NEWS_LOG(4u, ext_fn, G2_FW_SINCE(2, 3, 2, 14, 1910u, G2_FW_SINCE(2, 2, 10, 10, 1888u, 0x75eu)), 1u, to_prev, to_prev_short, g2_news_selected_index_20074e78);
@@ -1283,7 +1283,7 @@ int32_t news_widget_ext_event_handler_4f3440(const uint8_t *data, uint32_t len)
         if (g2_news_anim_running_20074e88 == 1 || g2_news_update_animating_20074e8c == 1) {
             NEWS_LOG(4u, ext_fn, G2_FW_SINCE(2, 3, 2, 14, 1938u, G2_FW_SINCE(2, 2, 10, 10, 1916u, 0x77au)), 0u, click_busy, click_busy_short);
         } else if (g2_news_expanded_20074e68 == 0 && g2_news_widget_state_20074e64 == 1) {
-            NEWS_LOG(3u, ext_fn, G2_FW_SINCE(2, 2, 10, 10, 1922u, 0x780u), 0u, click_list, click_list_short);
+            NEWS_LOG(3u, ext_fn, G2_FW_SINCE(2, 3, 2, 14, 1944u, G2_FW_SINCE(2, 2, 10, 10, 1922u, 0x780u)), 0u, click_list, click_list_short);
             widget_news_start_expand_4f1544();
             ui_common_api_fn_00509f52(g2_news_ext_fifo_20074e6c);
             (void)notifyAppNewsStatus_4fe1b4(NEWS_STATUS_EXPAND, (uint32_t)g2_news_selected_index_20074e78);

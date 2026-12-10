@@ -415,7 +415,7 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
         case EVENHUB_CONTAINER_LIST: {
             const evenhub_pb_list_t *pb = (const evenhub_pb_list_t *)node->pb;
 
-            EH_LOG(4, create_fn, G2_FW_SINCE(2, 3, 0, 24, 895u, G2_FW_SINCE(2, 2, 9, 22, 870, 0x361)), 0x10800000u, pc_list_new, pc_list_new_s, pb->id, pb->name);
+            EH_LOG(4, create_fn, G2_FW_SINCE(2, 3, 2, 14, 904u, G2_FW_SINCE(2, 3, 0, 24, 895u, G2_FW_SINCE(2, 2, 9, 22, 870, 0x361))), 0x10800000u, pc_list_new, pc_list_new_s, pb->id, pb->name);
             audio_uart_buffer_zero(&list_cfg, sizeof(list_cfg), 0u);
             evenhub_list_config_from_pb_495e84(pb, &list_cfg);
             handle = common_list_container_create_4dd510(mgr->parent, &list_cfg,
@@ -850,7 +850,7 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
                 *(const uint32_t *)(image + 0x18) == EVENHUB_COMPRESS_LZ4) {
                 decoded = file_heap_allocate(*(const uint32_t *)(image + 0x44));
                 if (decoded == NULL) {
-                    EH_LOG(1, rf_fn, G2_FW_SINCE(2, 3, 0, 24, 1640u, G2_FW_SINCE(2, 2, 9, 22, 1615, 0x618)), 0x4400000u, rf_alloc, rf_alloc_s,
+                    EH_LOG(1, rf_fn, G2_FW_SINCE(2, 3, 2, 14, 1662u, G2_FW_SINCE(2, 3, 0, 24, 1640u, G2_FW_SINCE(2, 2, 9, 22, 1615, 0x618))), 0x4400000u, rf_alloc, rf_alloc_s,
                            *(const uint32_t *)(image + 0x44));
                     EVENHUB_IMAGE_DEFERRED_ACK(image, msg);
                     break;
@@ -907,7 +907,7 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
             } else {
                 uint8_t abnormal[5];
 
-                EH_LOG(1, rf_fn, G2_FW_SINCE(2, 3, 0, 24, 1725u, G2_FW_SINCE(2, 2, 9, 22, 1700, 0x663)), 0x4000000u, rf_slave, rf_slave_s);
+                EH_LOG(1, rf_fn, G2_FW_SINCE(2, 3, 2, 14, 1750u, G2_FW_SINCE(2, 3, 0, 24, 1725u, G2_FW_SINCE(2, 2, 9, 22, 1700, 0x663))), 0x4000000u, rf_slave, rf_slave_s);
                 audio_uart_buffer_zero(abnormal, sizeof(abnormal), 0u);
                 abnormal[0] = 0u;
                 (void)audio_uart_handshake_send(EVENHUB_APP_ID, abnormal, 1u, 0u, 5u);
@@ -1009,7 +1009,7 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
         (void)evenhub_send_reply_4d9c86(10u, msg->seq, 0xcu, 10u);
         if (msg->value == 0u) {
             evenhub_main_shutdown_state_set_4e0cb2(1u);
-            EH_LOG(4, rf_fn, G2_FW_SINCE(2, 3, 0, 24, 1800u, G2_FW_SINCE(2, 2, 9, 22, 1775, 0x6a3)), 0x10000000u, rf_exit_now, rf_exit_now_s);
+            EH_LOG(4, rf_fn, G2_FW_SINCE(2, 3, 2, 14, 1827u, G2_FW_SINCE(2, 3, 0, 24, 1800u, G2_FW_SINCE(2, 2, 9, 22, 1775, 0x6a3))), 0x10000000u, rf_exit_now, rf_exit_now_s);
             if (mgr->parent == NULL)
                 break;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -1055,7 +1055,7 @@ int32_t evenhub_ui_reflash_event_handler_496544(evenhub_manager_t *mgr, const vo
 #endif
 
     default:
-        EH_LOG(1, rf_fn, G2_FW_SINCE(2, 3, 0, 24, 1841u, G2_FW_SINCE(2, 2, 9, 22, 1816, 0x6cd)), 0x4400000u, rf_cmd, rf_cmd_s, cmd);
+        EH_LOG(1, rf_fn, G2_FW_SINCE(2, 3, 2, 14, 1868u, G2_FW_SINCE(2, 3, 0, 24, 1841u, G2_FW_SINCE(2, 2, 9, 22, 1816, 0x6cd))), 0x4400000u, rf_cmd, rf_cmd_s, cmd);
         return -1;
     }
     return 0;

@@ -345,7 +345,7 @@ uint32_t system_close_page_event_handler(void *page, uint32_t arg, uint32_t code
         return 1u;
     }
     if (code == SC_CODE_SCROLL_UP) {
-        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x106u, 0x105u), page_event_fn, scroll_up_event_msg, scroll_up_event_short);
+        log_simple(G2_FW_SINCE(2, 3, 2, 14, 281u, G2_FW_SINCE(2, 3, 0, 24, 0x106u, 0x105u)), page_event_fn, scroll_up_event_msg, scroll_up_event_short);
         if (audio_uart_device_role_get() == 2u)
             return 1u;
         (void)system_close_dispatch_page_action_00469e66(SC_CODE_SCROLL_UP, event);
@@ -578,7 +578,7 @@ void system_close_handle_click(void)
             if (audio_uart_device_role_get() == 1u)
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
         } else if (g2_system_close_selected_index == 1) {
-            log_choice(3u, 0x0c000000u, G2_FW_SINCE(2, 3, 0, 24, 0x204u, 0x203u), yes_msg, yes_short);
+            log_choice(3u, 0x0c000000u, G2_FW_SINCE(2, 3, 2, 14, 560u, G2_FW_SINCE(2, 3, 0, 24, 0x204u, 0x203u)), yes_msg, yes_short);
             if (audio_uart_device_role_get() == 1u) {
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
                 (void)async_send_input_event_to_peers_45accc(6u, 0x0fu, 0u, 500u);
@@ -590,7 +590,7 @@ void system_close_handle_click(void)
             if (audio_uart_device_role_get() == 1u)
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
         } else if (g2_system_close_selected_index == 1) {
-            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 0, 24, 0x212u, 0x211u), mini_msg, mini_short);
+            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 572u, G2_FW_SINCE(2, 3, 0, 24, 0x212u, 0x211u)), mini_msg, mini_short);
         } else if (g2_system_close_selected_index == 2) {
             log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 575u, G2_FW_SINCE(2, 3, 0, 24, 0x215u, 0x214u)), yes_msg, yes_short);
             if (audio_uart_device_role_get() == 1u) {

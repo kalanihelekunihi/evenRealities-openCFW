@@ -313,7 +313,7 @@ int32_t request_page_data_locked(uint32_t page, uint8_t start_timer)
         TP_LOG(2u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 191u, 0xbau), req_retry, 0x08c00000u, req_retry_c, page, slot, elapsed);
     } else {
         if (s->state != SLOT_EMPTY && s->page_id == page) {
-            TP_LOG(1u, fn_request_locked, 0xbfu, req_bad_flag, 0x04c00000u, req_bad_flag_c, page, slot, s->state);
+            TP_LOG(1u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 196u, 0xbfu), req_bad_flag, 0x04c00000u, req_bad_flag_c, page, slot, s->state);
             return -1;
         }
         s->state = SLOT_REQUESTED;
@@ -444,7 +444,7 @@ void line_cache_preload_timer_callback(void *argument)
     }
     uint32_t page = 0u;
     if (line_cache_find_next_request(&page)) {
-        TP_LOG(3u, fn_timer_cb, 0x151u, cb_retry, 0x0c400000u, cb_retry_c, page);
+        TP_LOG(3u, fn_timer_cb, G2_FW_SINCE(2, 3, 2, 14, 347u, 0x151u), cb_retry, 0x0c400000u, cb_retry_c, page);
         line_cache_unlock();
         (void)teleprompt_request_page_data(page, 1u);
         return;
@@ -481,7 +481,7 @@ void teleprompt_line_cache_init(uint32_t total_pages, uint32_t total_lines, uint
         }
     }
     if (!line_cache_lock()) {
-        TP_LOG(1u, fn_init, 0x179u, init_lock_failed, 0x04000000u, init_lock_failed_c);
+        TP_LOG(1u, fn_init, G2_FW_SINCE(2, 3, 2, 14, 419u, 0x179u), init_lock_failed, 0x04000000u, init_lock_failed_c);
         return;
     }
     (void)aeabi_memset_43c0e4(ctx, sizeof *ctx, 0);
@@ -550,7 +550,7 @@ uint8_t teleprompt_line_cache_on_page_data(const g2_teleprompt_page_t *page_data
     }
     uint32_t page = page_data->page_id;
     if (page >= ctx->total_pages) {
-        TP_LOG(1u, fn_update, 0x1bcu, update_invalid, 0x04800000u, update_invalid_c, page, ctx->total_pages - 1u);
+        TP_LOG(1u, fn_update, G2_FW_SINCE(2, 3, 2, 14, 485u, 0x1bcu), update_invalid, 0x04800000u, update_invalid_c, page, ctx->total_pages - 1u);
         line_cache_unlock();
         return 0u;
     }

@@ -289,7 +289,7 @@ uint8_t _evenOtaSetFwAddr(void)
 
     if (g2_ota_session.storage_type == OTA_STORAGE_MRAM) {
         if (OTA_MRAM_AREA_SIZE < g2_ota_session.fw_length) {
-            OTA_LOG(ELOG_E, fn_set_fw_addr, G2_FW_SINCE(2, 2, 9, 22, 0x2fcu, G2_FW_SINCE(2, 2, 7, 14, 0x285u, 0x243u)), s_no_space, CLOG_E2, c_no_space,
+            OTA_LOG(ELOG_E, fn_set_fw_addr, G2_FW_SINCE(2, 3, 2, 14, 757u, G2_FW_SINCE(2, 2, 9, 22, 0x2fcu, G2_FW_SINCE(2, 2, 7, 14, 0x285u, 0x243u))), s_no_space, CLOG_E2, c_no_space,
                     OTA_MRAM_AREA_SIZE, g2_ota_session.fw_length);
             return 0u;
         }
@@ -517,7 +517,7 @@ int32_t _otaFsHealthProbe(void)
     (void)file_close(file);
     file = NULL;
     if (n != OTA_CHUNK) {
-        OTA_LOG(ELOG_E, fn_probe, G2_FW_SINCE(2, 2, 9, 22, 0x486u, G2_FW_SINCE(2, 2, 7, 14, 0x40au, 0x3bbu)), s_probe_write, CLOG_E2, c_probe_write, n, OTA_CHUNK);
+        OTA_LOG(ELOG_E, fn_probe, G2_FW_SINCE(2, 3, 2, 14, 1151u, G2_FW_SINCE(2, 2, 9, 22, 0x486u, G2_FW_SINCE(2, 2, 7, 14, 0x40au, 0x3bbu))), s_probe_write, CLOG_E2, c_probe_write, n, OTA_CHUNK);
         OTA_PROBE_FAIL(3);
     }
     file = file_open(s_probe_path, s_mode_rb);
@@ -580,7 +580,7 @@ int32_t _otaFsHealthCheckAndHeal(void)
     OTA_LOG(ELOG_W, fn_heal, G2_FW_SINCE(2, 3, 2, 14, 1208u, G2_FW_SINCE(2, 2, 9, 22, 0x4bfu, G2_FW_SINCE(2, 2, 7, 14, 0x443u, 0x3efu))), s_fs_broken, CLOG_W0, c_fs_broken);
     rc = littlefs_format_4761d2();
     if (rc != 0) {
-        OTA_LOG(ELOG_E, fn_heal, G2_FW_SINCE(2, 2, 9, 22, 0x4c2u, G2_FW_SINCE(2, 2, 7, 14, 0x446u, 0x3f2u)), s_format_failed, CLOG_E1, c_format_failed, rc);
+        OTA_LOG(ELOG_E, fn_heal, G2_FW_SINCE(2, 3, 2, 14, 1211u, G2_FW_SINCE(2, 2, 9, 22, 0x4c2u, G2_FW_SINCE(2, 2, 7, 14, 0x446u, 0x3f2u))), s_format_failed, CLOG_E1, c_format_failed, rc);
         OTA_HEAL_TRACE(step, 0u);
         return -1;
     }

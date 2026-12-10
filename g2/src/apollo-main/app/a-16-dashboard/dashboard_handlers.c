@@ -323,7 +323,7 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
         }
     } else if (data[0] == DASHBOARD_CLEAR_ALL_DATA_EVENT) {
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, data_handler_fn, DCDH_L(0x35bu), clear_all);
+            audio_log_extended(3u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 949u, DCDH_L(0x35bu)), clear_all);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c000000u, clear_all_short, clear_all_short);
         clear_news_cache_data_to_disp_buffer_4fdf08();
@@ -435,7 +435,7 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
             audio_dashboard_auto_close_current_200743d0 = audio_dashboard_auto_close_default_200743d4;
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
             if (foreground_id == FOREGROUND_MENU)
-                dashboard_lp_hint_disable(1014u, menu_opened, menu_opened_short);
+                dashboard_lp_hint_disable(G2_FW_SINCE(2, 3, 2, 14, 1024u, 1014u), menu_opened, menu_opened_short);
 #endif
         }
         return 1u;
@@ -444,7 +444,7 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
     if (event == PAGE_EVENT_MENU_SWITCH_IN) {
         int32_t app = param != NULL ? *param : 0;
         if (audio_uart_device_role_get() == ROLE_1 && app == FOREGROUND_MENU)
-            dashboard_lp_hint_disable(1027u, menu_switched, menu_switched_short);
+            dashboard_lp_hint_disable(G2_FW_SINCE(2, 3, 2, 14, 1037u, 1027u), menu_switched, menu_switched_short);
         return 1u;
     }
 #endif

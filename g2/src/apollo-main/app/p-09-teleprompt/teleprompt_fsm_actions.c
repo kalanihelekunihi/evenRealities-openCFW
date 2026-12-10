@@ -256,7 +256,7 @@ int32_t teleprompt_action_heartbeat_58d2f4(g2_teleprompt_fsm_ctrl_t *ctrl, const
         return -1;
     }
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 440u, G2_FW_SINCE(2, 2, 7, 14, 416u, 400u)), hb_fmt,
+        audio_log_extended(3u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 3, 2, 14, 500u, G2_FW_SINCE(2, 2, 9, 22, 440u, G2_FW_SINCE(2, 2, 7, 14, 416u, 400u))), hb_fmt,
                            hb->app_page_id, hb->app_line_id, hb->os_page_id, hb->os_line_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0d000000u, hb_fmt_short, hb_fmt_short,

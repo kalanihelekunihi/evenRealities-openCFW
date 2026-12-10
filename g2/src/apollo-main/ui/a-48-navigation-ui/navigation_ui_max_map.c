@@ -74,7 +74,7 @@ int32_t StopIMUCompassFunc_54566c(void)
     g2_nav_compass_enabled_20074808 = 0u;
     g2_nav_compass_heading_2007480c = 0;
     if (HUB_Close(NAV_HUB_FUNC_COMPASS) != 0) {
-        NAV_LOG(1, s_stop_fn, G2_FW_SINCE(2, 2, 10, 10, 337u, G2_FW_SINCE(2, 2, 9, 22, 0x14eu, 0x114)), 0x4000000u, s_stop_fail, s_stop_fail_s);
+        NAV_LOG(1, s_stop_fn, G2_FW_SINCE(2, 3, 2, 14, 413u, G2_FW_SINCE(2, 2, 10, 10, 337u, G2_FW_SINCE(2, 2, 9, 22, 0x14eu, 0x114))), 0x4000000u, s_stop_fail, s_stop_fail_s);
         return -1;
     }
     return 0;
@@ -110,19 +110,19 @@ void *navigation_create_max_map_5456f6(void *parent, int32_t x, int32_t y)
     void *img;
 
     if (parent == NULL) {
-        NAV_LOG(1, s_create_fn, G2_FW_SINCE(2, 2, 10, 10, 364u, G2_FW_SINCE(2, 2, 9, 22, 0x169u, 0x12f)), 0x4000000u, s_bad_parent, s_bad_parent_s);
+        NAV_LOG(1, s_create_fn, G2_FW_SINCE(2, 3, 2, 14, 440u, G2_FW_SINCE(2, 2, 10, 10, 364u, G2_FW_SINCE(2, 2, 9, 22, 0x169u, 0x12f))), 0x4000000u, s_bad_parent, s_bad_parent_s);
         return NULL;
     }
     audio_uart_buffer_zero(g2_navigation_max_map_buf_202a6670, NAV_MAX_MAP_L8_SIZE, 0u);
     max_map_dsc_fill();
     img = audio_uart_page_498668(parent);
     if (img == NULL) {
-        NAV_LOG(1, s_create_fn, G2_FW_SINCE(2, 2, 10, 10, 387u, G2_FW_SINCE(2, 2, 9, 22, 0x180u, 0x146)), 0x4000000u, s_no_image, s_no_image_s);
+        NAV_LOG(1, s_create_fn, G2_FW_SINCE(2, 3, 2, 14, 463u, G2_FW_SINCE(2, 2, 10, 10, 387u, G2_FW_SINCE(2, 2, 9, 22, 0x180u, 0x146))), 0x4000000u, s_no_image, s_no_image_s);
         return NULL;
     }
     audio_uart_page_498680(img, &g2_navigation_max_map_dsc_20073aac);
     audio_uart_page_43f09a(img, x, y);
-    NAV_LOG(4, s_create_fn, G2_FW_SINCE(2, 2, 10, 10, 397u, G2_FW_SINCE(2, 2, 9, 22, 0x18au, 0x150)), 0x10800000u, s_created, s_created_s, x, y);
+    NAV_LOG(4, s_create_fn, G2_FW_SINCE(2, 3, 2, 14, 473u, G2_FW_SINCE(2, 2, 10, 10, 397u, G2_FW_SINCE(2, 2, 9, 22, 0x18au, 0x150))), 0x10800000u, s_created, s_created_s, x, y);
     return img;
 }
 
@@ -161,25 +161,25 @@ int32_t navigation_set_max_map_data_5458a2(void *img, const uint8_t *bmp_data)
     int32_t x;
 
     if (img == NULL || bmp_data == NULL) {
-        NAV_LOG(1, s_set_fn, G2_FW_SINCE(2, 2, 10, 10, 433u, G2_FW_SINCE(2, 2, 9, 22, 0x1aeu, 0x174)), 0x4000000u, s_bad_args, s_bad_args_s);
+        NAV_LOG(1, s_set_fn, G2_FW_SINCE(2, 3, 2, 14, 509u, G2_FW_SINCE(2, 2, 10, 10, 433u, G2_FW_SINCE(2, 2, 9, 22, 0x1aeu, 0x174))), 0x4000000u, s_bad_args, s_bad_args_s);
         return -1;
     }
     if (bmp->signature != NAV_BMP_SIGNATURE) {
-        NAV_LOG(1, s_set_fn, G2_FW_SINCE(2, 2, 10, 10, 440u, G2_FW_SINCE(2, 2, 9, 22, 0x1b5u, 0x17b)), 0x4000000u, s_bad_sig, s_bad_sig_s);
+        NAV_LOG(1, s_set_fn, G2_FW_SINCE(2, 3, 2, 14, 516u, G2_FW_SINCE(2, 2, 10, 10, 440u, G2_FW_SINCE(2, 2, 9, 22, 0x1b5u, 0x17b))), 0x4000000u, s_bad_sig, s_bad_sig_s);
         return -1;
     }
     if (bmp->bit_count != NAV_BMP_BIT_DEPTH) {
-        NAV_LOG(1, s_set_fn, G2_FW_SINCE(2, 2, 10, 10, 448u, G2_FW_SINCE(2, 2, 9, 22, 0x1bdu, 0x183)), 0x4400000u, s_bad_depth, s_bad_depth_s, (uint32_t)bmp->bit_count);
+        NAV_LOG(1, s_set_fn, G2_FW_SINCE(2, 3, 2, 14, 524u, G2_FW_SINCE(2, 2, 10, 10, 448u, G2_FW_SINCE(2, 2, 9, 22, 0x1bdu, 0x183))), 0x4400000u, s_bad_depth, s_bad_depth_s, (uint32_t)bmp->bit_count);
         return -1;
     }
     width = (uint32_t)bmp->width;
     height = (uint32_t)iar_abs_509694(bmp->height);
     if (width != NAV_MAX_MAP_W || height != NAV_MAX_MAP_H) {
-        NAV_LOG(1, s_set_fn, G2_FW_SINCE(2, 2, 10, 10, 457u, G2_FW_SINCE(2, 2, 9, 22, 0x1c6u, 0x18c)), 0x5000000u, s_bad_size, s_bad_size_s, NAV_MAX_MAP_W, NAV_MAX_MAP_H,
+        NAV_LOG(1, s_set_fn, G2_FW_SINCE(2, 3, 2, 14, 533u, G2_FW_SINCE(2, 2, 10, 10, 457u, G2_FW_SINCE(2, 2, 9, 22, 0x1c6u, 0x18c))), 0x5000000u, s_bad_size, s_bad_size_s, NAV_MAX_MAP_W, NAV_MAX_MAP_H,
                 width, height);
         return -1;
     }
-    NAV_LOG(4, s_set_fn, G2_FW_SINCE(2, 2, 10, 10, 461u, G2_FW_SINCE(2, 2, 9, 22, 458u, 400)), 0x10800000u, s_proc, s_proc_s, width, height);
+    NAV_LOG(4, s_set_fn, G2_FW_SINCE(2, 3, 2, 14, 537u, G2_FW_SINCE(2, 2, 10, 10, 461u, G2_FW_SINCE(2, 2, 9, 22, 458u, 400))), 0x10800000u, s_proc, s_proc_s, width, height);
 
     colors = (bmp->colors_used == 0u) ? NAV_BMP_PALETTE_DEFAULT : bmp->colors_used;
     pixels = bmp_data + bmp->data_offset;
@@ -202,7 +202,7 @@ int32_t navigation_set_max_map_data_5458a2(void *img, const uint8_t *bmp_data)
 
     crc = navigation_crc16_ccitt_545868(dst, NAV_MAX_MAP_L8_SIZE);
     cache = audio_uart_lv_image_cache_enabled_4d4b24() & 0xffu;
-    NAV_LOG(4, s_set_fn, G2_FW_SINCE(2, 2, 10, 10, 521u, G2_FW_SINCE(2, 2, 9, 22, 0x206u, 0x1cc)), 0x11400000u, s_conv, s_conv_s, width, height, (uint32_t)crc,
+    NAV_LOG(4, s_set_fn, G2_FW_SINCE(2, 3, 2, 14, 597u, G2_FW_SINCE(2, 2, 10, 10, 521u, G2_FW_SINCE(2, 2, 9, 22, 0x206u, 0x1cc))), 0x11400000u, s_conv, s_conv_s, width, height, (uint32_t)crc,
             NAV_MAX_MAP_L8_SIZE, (cache != 0u) ? s_on : s_off);
     range[0] = (uint32_t)(uintptr_t)dst;
     range[1] = NAV_MAX_MAP_L8_SIZE;
@@ -211,12 +211,12 @@ int32_t navigation_set_max_map_data_5458a2(void *img, const uint8_t *bmp_data)
     max_map_dsc_fill();
     audio_uart_page_498680(img, &g2_navigation_max_map_dsc_20073aac);
     audio_uart_page_invalidate_440656(img);
-    NAV_LOG(4, s_set_fn, G2_FW_SINCE(2, 2, 10, 10, 569u, G2_FW_SINCE(2, 2, 9, 22, 0x236u, 0x1fc)), 0x10000000u, s_updated, s_updated_s);
+    NAV_LOG(4, s_set_fn, G2_FW_SINCE(2, 3, 2, 14, 645u, G2_FW_SINCE(2, 2, 10, 10, 569u, G2_FW_SINCE(2, 2, 9, 22, 0x236u, 0x1fc))), 0x10000000u, s_updated, s_updated_s);
     return 0;
 }
 
 void navigation_free_max_map_buffer_545c5a(void)
 {
     audio_uart_buffer_zero(g2_navigation_max_map_buf_202a6670, NAV_MAX_MAP_L8_SIZE, 0u);
-    NAV_LOG(4, s_free_fn, G2_FW_SINCE(2, 2, 10, 10, 579u, G2_FW_SINCE(2, 2, 9, 22, 0x240u, 0x206)), 0x10000000u, s_cleared, s_cleared_s); /* 2.2.9.22 0x55db4c */
+    NAV_LOG(4, s_free_fn, G2_FW_SINCE(2, 3, 2, 14, 655u, G2_FW_SINCE(2, 2, 10, 10, 579u, G2_FW_SINCE(2, 2, 9, 22, 0x240u, 0x206))), 0x10000000u, s_cleared, s_cleared_s); /* 2.2.9.22 0x55db4c */
 }

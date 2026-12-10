@@ -37,7 +37,7 @@ void teleprompt_file_list_update(const void *file_list)
     (void)audio_queue_copy_bytes(g2_teleprompt_file_list, file_list, G2_TELEPROMPT_FILE_LIST_SIZE);
     uint32_t count = *(const uint16_t *)file_list;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, fn_update, 0x13u, list_updated, count);
+        audio_log_extended(4u, module_tag, source_file, fn_update, G2_FW_SINCE(2, 3, 2, 14, 40u, 0x13u), list_updated, count);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, list_updated_c, list_updated_c, count);
 }

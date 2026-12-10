@@ -174,7 +174,7 @@ int32_t evenhub_list_event_inject_adapter_495f9a(void *handle, int32_t event_cod
     }
     payload = EVENHUB_EVENT_PAYLOAD(data);
     (void)evenhub_send_input_event_4da382(mgr->bound_id, mgr->bound_name, event_code, payload);
-    EH_LOG(4, list_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1396u, G2_FW_SINCE(2, 2, 9, 22, 0x55bu, 0x547)), 0x10800000u, ad_event, ad_event_s, event_code, payload);
+    EH_LOG(4, list_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1411u, G2_FW_SINCE(2, 3, 0, 24, 1396u, G2_FW_SINCE(2, 2, 9, 22, 0x55bu, 0x547))), 0x10800000u, ad_event, ad_event_s, event_code, payload);
     return 0;
 }
 
@@ -207,7 +207,7 @@ int32_t evenhub_text_event_inject_adapter_4961e4(void *handle, int32_t event_cod
     }
     payload = EVENHUB_EVENT_PAYLOAD(data);
     (void)evenhub_send_input_event_4da382(mgr->bound_id, mgr->bound_name, event_code, payload);
-    EH_LOG(4, text_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1443u, G2_FW_SINCE(2, 2, 9, 22, 0x58au, 0x576)), 0x10800000u, ad_event, ad_event_s, event_code, payload);
+    EH_LOG(4, text_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1458u, G2_FW_SINCE(2, 3, 0, 24, 1443u, G2_FW_SINCE(2, 2, 9, 22, 0x58au, 0x576))), 0x10800000u, ad_event, ad_event_s, event_code, payload);
     return 0;
 }
 

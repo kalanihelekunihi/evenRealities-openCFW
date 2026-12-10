@@ -631,7 +631,7 @@ int32_t navigation_ui_create_mode_list_page_548b98(void)
     lv_obj_set_style_pad_all_545594(content, 0, 0u);
     audio_uart_page_43dfa4(content, LV_OBJ_FLAG_SCROLLABLE);
     (void)audio_uart_lv_style_unlink_450500(content, NULL);
-    NAV_LOG(4u, mode_fn, G2_FW_SINCE(2, 2, 10, 10, 1843u, G2_FW_SINCE(2, 2, 9, 22, 0x729u, 0x6ceu)), 1, mode_height, mode_height_short, 216);
+    NAV_LOG(4u, mode_fn, G2_FW_SINCE(2, 3, 2, 14, 1924u, G2_FW_SINCE(2, 2, 10, 10, 1843u, G2_FW_SINCE(2, 2, 9, 22, 0x729u, 0x6ceu))), 1, mode_height, mode_height_short, 216);
 
     for (i = 0; i < NAV_MODE_COUNT; i++) {
         void *item;

@@ -266,7 +266,7 @@ uint32_t translate_request_display_59ec28(uint8_t event, uint32_t value)
     req.event = event;
     req.value = value;
     if (audio_quicklist_refresh_enabled_4434d0(TRANSLATE_APP_ID) != 1u) {
-        LOG0(2u, fn_request, G2_FW_SINCE(2, 2, 9, 22, 0x88u, 0x86u), msg_not_running, 0x8000000u, short_not_running);
+        LOG0(2u, fn_request, G2_FW_SINCE(2, 3, 2, 14, 140u, G2_FW_SINCE(2, 2, 9, 22, 0x88u, 0x86u)), msg_not_running, 0x8000000u, short_not_running);
         return 0u;
     }
     if ((audio_log_flags() & 2u) != 0u)
@@ -326,7 +326,7 @@ int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
              msg->payload[0]);
         return -1;
     case 2u:
-        LOG0(4u, fn_recv, G2_FW_SINCE(2, 2, 9, 22, 0xc7u, 0xc5u), msg_result, 0x10000000u, short_result);
+        LOG0(4u, fn_recv, G2_FW_SINCE(2, 3, 2, 14, 203u, G2_FW_SINCE(2, 2, 9, 22, 0xc7u, 0xc5u)), msg_result, 0x10000000u, short_result);
         return translate_machine_handler_596b0c(5u, msg->payload, 0x850u);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     case 0xa5u: /* 2.2.9.22: language switch response -> FSM event 7 (1-byte err) */

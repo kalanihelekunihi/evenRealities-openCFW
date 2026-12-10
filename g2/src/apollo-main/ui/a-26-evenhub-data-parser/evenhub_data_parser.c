@@ -546,7 +546,7 @@ void evenhub_image_final_packet_finish_4ec088(evenhub_image_rx_t *rx, uint8_t se
         if (evenhub_send_input_event_4da382(id, m->name, EVENHUB_EVENT_IMAGE_REFRESH, 0u) == 0)
             return;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1, dp_tag, dp_file, fp_fn, G2_FW_SINCE(2, 3, 0, 24, 582u, 566), s_post_fail);
+            audio_log_extended(1, dp_tag, dp_file, fp_fn, G2_FW_SINCE(2, 3, 2, 14, 628u, G2_FW_SINCE(2, 3, 0, 24, 582u, 566)), s_post_fail);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x4000000u, s_post_fail_s, s_post_fail_s);
     }
@@ -801,7 +801,7 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
 #endif
         if (evenhub_ui_running(EVENHUB_APP_ID)) {
             ret = audio_uart_master_display_refresh(EVENHUB_APP_ID, data, (uint16_t)len, 0u);
-            DP_LOG(4, G2_FW_SINCE(2, 3, 0, 24, 801u, G2_FW_SINCE(2, 2, 9, 22, 777, 0x28e)), 0x10400000u, s_rebuild_sent, s_rebuild_sent_s, ret);
+            DP_LOG(4, G2_FW_SINCE(2, 3, 2, 14, 847u, G2_FW_SINCE(2, 3, 0, 24, 801u, G2_FW_SINCE(2, 2, 9, 22, 777, 0x28e))), 0x10400000u, s_rebuild_sent, s_rebuild_sent_s, ret);
         } else {
             DP_LOG(1, G2_FW_SINCE(2, 3, 0, 24, 803u, G2_FW_SINCE(2, 2, 9, 22, 779, 0x290)), 0x4000000u, s_rebuild_idle, s_rebuild_idle_s);
             (void)evenhub_send_reply_4d9c86(8u, seq, 8u, 7u);
@@ -846,7 +846,7 @@ int32_t evenhub_data_parser_4da834(const uint8_t *data, uint32_t len)
         return 0;
 
     case EVENHUB_CMD_OPEN_IMU:
-        DP_LOG(4, G2_FW_SINCE(2, 3, 0, 24, 873u, G2_FW_SINCE(2, 2, 9, 22, 849, 0x2c7)), 0x10000000u, s_imu, s_imu_s);
+        DP_LOG(4, G2_FW_SINCE(2, 3, 2, 14, 919u, G2_FW_SINCE(2, 3, 0, 24, 873u, G2_FW_SINCE(2, 2, 9, 22, 849, 0x2c7))), 0x10000000u, s_imu, s_imu_s);
         if (!evenhub_ui_running(EVENHUB_APP_ID))
             return 0;
         DP_LOG(4, G2_FW_SINCE(2, 3, 2, 14, 921u, G2_FW_SINCE(2, 3, 0, 24, 875u, G2_FW_SINCE(2, 2, 9, 22, 851, 0x2c9))), 0x10800000u, s_imu_sent, s_imu_sent_s, msg->u.imu.enable,

@@ -54,7 +54,7 @@ void evenhub_data_mutex_init_4d9b34(void)
 void evenhub_lock_data_4d9b4a(void)
 {
     if (g2_evenhub_data_mutex_2007458c == NULL) {
-        EH_DP_LOG(1u, fn_lock, G2_FW_SINCE(2, 2, 9, 22, 0x4du, 0x48u), 0x04000000u, "evenhub_lock_data: mutex is NULL");
+        EH_DP_LOG(1u, fn_lock, G2_FW_SINCE(2, 3, 2, 14, 123u, G2_FW_SINCE(2, 2, 9, 22, 0x4du, 0x48u)), 0x04000000u, "evenhub_lock_data: mutex is NULL");
         return;
     }
     (void)osMutexAcquire(g2_evenhub_data_mutex_2007458c, 0xffffffffu);
@@ -63,7 +63,7 @@ void evenhub_lock_data_4d9b4a(void)
 void evenhub_unlock_data_4d9ba6(void)
 {
     if (g2_evenhub_data_mutex_2007458c == NULL) {
-        EH_DP_LOG(1u, fn_unlock, G2_FW_SINCE(2, 2, 9, 22, 0x56u, 0x51u), 0x04000000u, "evenhub_unlock_data: mutex is NULL");
+        EH_DP_LOG(1u, fn_unlock, G2_FW_SINCE(2, 3, 2, 14, 132u, G2_FW_SINCE(2, 2, 9, 22, 0x56u, 0x51u)), 0x04000000u, "evenhub_unlock_data: mutex is NULL");
         return;
     }
     (void)osMutexRelease(g2_evenhub_data_mutex_2007458c);
@@ -112,7 +112,7 @@ int32_t evenhub_send_reply_4d9c86(uint8_t cmd, uint8_t seq, uint16_t which, uint
         evenhub_put_u8(0x08u, (uint8_t)value);
         break;
     default:
-        EH_DP_LOG(1u, fn_common_response, G2_FW_SINCE(2, 2, 9, 22, 154u, 0x94u), 0x04400000u,
+        EH_DP_LOG(1u, fn_common_response, G2_FW_SINCE(2, 3, 2, 14, 200u, G2_FW_SINCE(2, 2, 9, 22, 154u, 0x94u)), 0x04400000u,
                   "which_Msg_Ctx is not CreateMessage_tag. exit! received msgTag is %d", which);
         evenhub_unlock_data_4d9ba6();
         return -1;
@@ -142,7 +142,7 @@ int32_t evenhub_send_system_event_4d9d9a(uint8_t event, uint32_t value)
     evenhub_put_u32(0x08u, value);
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_system_event, G2_FW_SINCE(2, 2, 9, 22, 190u, 0xb9u), 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_system_event, G2_FW_SINCE(2, 3, 2, 14, 236u, G2_FW_SINCE(2, 2, 9, 22, 190u, 0xb9u)), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
         evenhub_tx_end();
         return -3;
@@ -168,7 +168,7 @@ int32_t evenhub_send_app_startup_4d9e88(uint32_t ext_app_id)
     evenhub_put_u32(0x04u, ext_app_id);
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_menu_startup, G2_FW_SINCE(2, 2, 9, 22, 216u, 0xd2u), 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_menu_startup, G2_FW_SINCE(2, 3, 2, 14, 262u, G2_FW_SINCE(2, 2, 9, 22, 216u, 0xd2u)), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
         evenhub_tx_end();
         return -3;
@@ -258,7 +258,7 @@ int32_t evenhub_send_system_exit_event_4da078(uint32_t value)
 #endif
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_system_exit, G2_FW_SINCE(2, 3, 0, 24, 340u, G2_FW_SINCE(2, 2, 9, 22, 333u, 0x116u)), 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_system_exit, G2_FW_SINCE(2, 3, 2, 14, 386u, G2_FW_SINCE(2, 3, 0, 24, 340u, G2_FW_SINCE(2, 2, 9, 22, 333u, 0x116u))), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
         evenhub_tx_end();
         return -3;
@@ -318,12 +318,12 @@ int32_t evenhub_send_container_event_4da16a(uint8_t type, uint32_t id, const cha
         evenhub_put_u32(EVENHUB_DEV_LIST_INDEX_OFF, (uint32_t)index);
     } else {
         evenhub_unlock_data_4d9ba6();
-        EH_DP_LOG(1u, fn_device_event, G2_FW_SINCE(2, 3, 0, 24, 412u, G2_FW_SINCE(2, 2, 9, 22, 396u, 0x153u)), 0x04400000u, "%d is not a valid container type. exit!", type);
+        EH_DP_LOG(1u, fn_device_event, G2_FW_SINCE(2, 3, 2, 14, 458u, G2_FW_SINCE(2, 3, 0, 24, 412u, G2_FW_SINCE(2, 2, 9, 22, 396u, 0x153u))), 0x04400000u, "%d is not a valid container type. exit!", type);
         return -1;
     }
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_device_event, G2_FW_SINCE(2, 3, 0, 24, 418u, G2_FW_SINCE(2, 2, 9, 22, 402u, 0x15au)), 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_device_event, G2_FW_SINCE(2, 3, 2, 14, 464u, G2_FW_SINCE(2, 3, 0, 24, 418u, G2_FW_SINCE(2, 2, 9, 22, 402u, 0x15au))), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
         evenhub_tx_end();
         return -3;
@@ -352,7 +352,7 @@ int32_t evenhub_send_input_event_4da382(uint32_t id, const char *name, int32_t e
     evenhub_put_u32(0x1cu, data);
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_private_event, G2_FW_SINCE(2, 3, 0, 24, 453u, G2_FW_SINCE(2, 2, 9, 22, 437u, 0x17cu)), 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_private_event, G2_FW_SINCE(2, 3, 2, 14, 499u, G2_FW_SINCE(2, 3, 0, 24, 453u, G2_FW_SINCE(2, 2, 9, 22, 437u, 0x17cu))), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
         evenhub_tx_end();
         return -3;

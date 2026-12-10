@@ -300,7 +300,7 @@ void audio_uart_master_scheduler_thread(void *argument)
             continue;
         }
         log1(4u, G2_FW_SINCE(2, 3, 2, 14, 800u, G2_FW_SINCE(2, 2, 7, 14, 0x31fu, 0x31bu)), e_event_type, c_event_type, packet->type);
-        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x320u, 0x31cu), e_length, c_length, packet->size);
+        log1(4u, G2_FW_SINCE(2, 3, 2, 14, 801u, G2_FW_SINCE(2, 2, 7, 14, 0x320u, 0x31cu)), e_length, c_length, packet->size);
         for (int32_t i = 0; i < (int32_t)packet->size; i++) {
             /* per-byte dump compiled out in stock; the empty loop remains */
         }
@@ -489,7 +489,7 @@ void audio_uart_master_scheduler_thread(void *argument)
                 uint32_t input_closed = audio_uart_display_audio_flag_cell;
                 audio_uart_display_audio_release_45bb58();
                 if (input_closed == 1u) {
-                    log0(3u, SSM23(1024u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x403u, 0x3ffu))), e_input_closed, c_input_closed);
+                    log0(3u, G2_FW_SINCE(2, 3, 2, 14, 1054u, SSM23(1024u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x403u, 0x3ffu)))), e_input_closed, c_input_closed);
                     packet_free(packet);
                 } else if (forward(&packet, SSM23(1031u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x40au, 0x406u)))) == 0) {
                     log0(4u, G2_FW_SINCE(2, 3, 2, 14, 1067u, SSM23(1037u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x410u, 0x40cu)))), e_data_done, c_data_done);

@@ -66,15 +66,15 @@ static void send(uint32_t command, uint32_t brightness, const char *function,
 }
 
 void audio_display_manager_clear_473e2e(void)
-{ send(2u, 0u, clear_fn, G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x127u), clear_error, clear_short); }
+{ send(2u, 0u, clear_fn, G2_FW_SINCE(2, 3, 2, 14, 313u, G2_FW_SINCE(2, 2, 7, 14, 0x131u, 0x127u)), clear_error, clear_short); }
 void audio_display_manager_init_473ea0(void)
-{ send(1u, 0u, init_fn, G2_FW_SINCE(2, 2, 7, 14, 0x13cu, 0x131u), init_error, init_short); }
+{ send(1u, 0u, init_fn, G2_FW_SINCE(2, 3, 2, 14, 324u, G2_FW_SINCE(2, 2, 7, 14, 0x13cu, 0x131u)), init_error, init_short); }
 void audio_display_manager_power_up_473f12(void)
-{ send(0u, 0u, power_up_fn, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0x13bu), power_up_error, power_up_short); }
+{ send(0u, 0u, power_up_fn, G2_FW_SINCE(2, 3, 2, 14, 335u, G2_FW_SINCE(2, 2, 7, 14, 0x147u, 0x13bu)), power_up_error, power_up_short); }
 void audio_display_manager_power_down_473f84(void)
-{ send(5u, 0u, power_down_fn, G2_FW_SINCE(2, 2, 7, 14, 0x152u, 0x145u), power_down_error, power_down_short); }
+{ send(5u, 0u, power_down_fn, G2_FW_SINCE(2, 3, 2, 14, 346u, G2_FW_SINCE(2, 2, 7, 14, 0x152u, 0x145u)), power_down_error, power_down_short); }
 void audio_display_manager_brightness_473ff6(uint32_t brightness)
-{ send(4u, brightness, bright_fn, G2_FW_SINCE(2, 2, 7, 14, 0x15eu, 0x150u), bright_error, bright_short); }
+{ send(4u, brightness, bright_fn, G2_FW_SINCE(2, 3, 2, 14, 358u, G2_FW_SINCE(2, 2, 7, 14, 0x15eu, 0x150u)), bright_error, bright_short); }
 
 const uintptr_t g2_display_state_table[6] = {
     1u,

@@ -965,7 +965,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         } else if (cmd == NAV_CMD_SYSTEM_EXIT) {
             nav_system_exit(G2_FW_SINCE(2, 3, 0, 24, 2664u, G2_FW_SINCE(2, 2, 10, 10, 2663u, G2_FW_SINCE(2, 2, 9, 22, 0xa5bu, 0x8d6u))));
         } else {
-            NAV_LOG(2u, G2_FW_SINCE(2, 3, 0, 24, 2668u, G2_FW_SINCE(2, 2, 10, 10, 2667u, G2_FW_SINCE(2, 2, 9, 22, 0xa5fu, 0x8dbu))), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
+            NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 2762u, G2_FW_SINCE(2, 3, 0, 24, 2668u, G2_FW_SINCE(2, 2, 10, 10, 2667u, G2_FW_SINCE(2, 2, 9, 22, 0xa5fu, 0x8dbu)))), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
         }
         break;
 
@@ -1068,7 +1068,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                         msg[4] = 0u;
                         msg[5] = 0u;
                         uint32_t ret = audio_uart_master_display_refresh(NAV_APP_ID, msg, 6u, 0u);
-                        NAV_LOG(4u, G2_FW_SINCE(2, 3, 0, 24, 2772u, G2_FW_SINCE(2, 2, 10, 10, 2771u, G2_FW_SINCE(2, 2, 9, 22, 0xac7u, 0x924u))), 0x10400000u, msg_force_calib_ret, ret);
+                        NAV_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 2866u, G2_FW_SINCE(2, 3, 0, 24, 2772u, G2_FW_SINCE(2, 2, 10, 10, 2771u, G2_FW_SINCE(2, 2, 9, 22, 0xac7u, 0x924u)))), 0x10400000u, msg_force_calib_ret, ret);
                     }
                 }
             } else if (input == NAV_INPUT_SCROLL_UP) {
@@ -1224,7 +1224,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
                 /* 2.3.0.24 0x569c42: the pending switch request (if any) must match the route's mode */
                 const uint32_t record = g2_navigation_pending_method_20076b20;
-                NAV_FN_LOG(3u, fn_reflash, 2992u, 0x0c400000u, "navigation_pending_method_record: %d", record);
+                NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 3086u, 2992u), 0x0c400000u, "navigation_pending_method_record: %d", record);
                 NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 3087u, 2993u), 0x0c400000u, "navigation_ui_reflash_page_handler: seed_method= %d", method);
                 if (record == method || record == 0u) {
                     NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 3089u, 2995u), 0x0c000000u, "navigation_pending_method_record == seed_method");
@@ -1310,7 +1310,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         if (cmd == NAV_CMD_SYSTEM_EXIT)
             nav_system_exit(G2_FW_SINCE(2, 3, 0, 24, 3082u, G2_FW_SINCE(2, 2, 10, 10, 3075u, G2_FW_SINCE(2, 2, 9, 22, 0xbeeu, 0xa28u))));
         else
-            NAV_LOG(2u, G2_FW_SINCE(2, 3, 0, 24, 3086u, G2_FW_SINCE(2, 2, 10, 10, 3079u, G2_FW_SINCE(2, 2, 9, 22, 0xbf2u, 0xa2du))), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
+            NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 3180u, G2_FW_SINCE(2, 3, 0, 24, 3086u, G2_FW_SINCE(2, 2, 10, 10, 3079u, G2_FW_SINCE(2, 2, 9, 22, 0xbf2u, 0xa2du)))), 0x08400000u, msg_unknown_cmd, (uint32_t)cmd);
         break;
 
     case NAV_STATE_MAP:
@@ -1385,7 +1385,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             navigation_ui_update_map_texts_5464b8();
         }
         if (cmd == NAV_CMD_MINI_MAP_FILE) {
-            NAV_LOG(4u, G2_FW_SINCE(2, 3, 0, 24, 3161u, G2_FW_SINCE(2, 2, 10, 10, 3154u, G2_FW_SINCE(2, 2, 9, 22, 0xc39u, 0xa4cu))), 0x10000000u, msg_mini_map_file);
+            NAV_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 3255u, G2_FW_SINCE(2, 3, 0, 24, 3161u, G2_FW_SINCE(2, 2, 10, 10, 3154u, G2_FW_SINCE(2, 2, 9, 22, 0xc39u, 0xa4cu)))), 0x10000000u, msg_mini_map_file);
             store_mini_map_data_549708();
             if (g2_navigation_ui_data_202c0d70.mini_map_ready == 1u) {
                 /* LVGL rotation is in 0.1 degree: 3600 - heading * 10. */

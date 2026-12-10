@@ -212,7 +212,7 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
             && foreground_id != NAV_FG_NO_DIM_APP_ID_230
 #endif
             ) {
-            log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x8au, 0x88u), 0x10000000u, opa_50_msg, opa_50_msg_short);
+            log_line(page_event_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 141u, G2_FW_SINCE(2, 2, 9, 22, 0x8au, 0x88u)), 0x10000000u, opa_50_msg, opa_50_msg_short);
             audio_uart_display_audio_reset_441488(g2_navigation_page_root_20074718, LV_OPA_50, 0u);
             g2_nav_opacity_lowered_20074724 = 1u;
         }

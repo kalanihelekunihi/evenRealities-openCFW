@@ -290,7 +290,7 @@ void dashboard_lp_hint_on_long_press(void)
     log2(3u, lp_fn, G2_FW_SINCE(2, 3, 2, 14, 107u, 105u), lp_show, lp_show_short, LP_HINT_PRESSES, LP_HINT_WINDOW_MS);
     const char *text = audio_uart_page_45fffe(lp_hint_id, audio_uart_page_460084(lp_hint_id));
     if (system_hint_show(text, &lp_hint_icon) != 0)
-        log0(2u, lp_fn, 107u, lp_failed, lp_failed_short);
+        log0(2u, lp_fn, G2_FW_SINCE(2, 3, 2, 14, 109u, 107u), lp_failed, lp_failed_short);
 }
 #endif
 

@@ -433,7 +433,7 @@ uint32_t evenhub_page_event_handler_4e0d3a(void *obj, void *user, uint32_t code,
             evenhub_record_t record = {0u, 1u}; /* initializer at ROM 0x7b7538 */
             record.widget = evenhub_main_widget_id_4935fe();
             audio_uart_ring_wear_persist_48eb32(EVENHUB_RECORD_EXIT_REASON, 2u, &record);
-            EH_LOG(4u, fn_page, G2_FW_SINCE(2, 3, 0, 24, 304u, 288u), 0x10000000u, pg_shut, pg_shut_s);
+            EH_LOG(4u, fn_page, G2_FW_SINCE(2, 3, 2, 14, 315u, G2_FW_SINCE(2, 3, 0, 24, 304u, 288u)), 0x10000000u, pg_shut, pg_shut_s);
         }
         return 1u;
     }

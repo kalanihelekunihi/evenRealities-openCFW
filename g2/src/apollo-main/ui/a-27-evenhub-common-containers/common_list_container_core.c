@@ -673,7 +673,7 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
         switch (event) {
         case COMMON_LIST_EVENT_UP:
             if (list->current_index > 0) {
-                CL_MOVE_FOCUS(list, -1, 0x339u, ie_up_ns, ie_up_ns_s);
+                CL_MOVE_FOCUS(list, -1, G2_FW_SINCE(2, 3, 2, 14, 829u, 0x339u), ie_up_ns, ie_up_ns_s);
             } else {
                 CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 834u, 0x33eu), 0x10000000u, ie_up_rb, ie_up_rb_s);
                 list->anim_busy = 1u;
@@ -682,7 +682,7 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
             break;
         case COMMON_LIST_EVENT_DOWN:
             if (list->current_index < list->item_count - 1) {
-                CL_MOVE_FOCUS(list, 1, 0x348u, ie_down_ns, ie_down_ns_s);
+                CL_MOVE_FOCUS(list, 1, G2_FW_SINCE(2, 3, 2, 14, 844u, 0x348u), ie_down_ns, ie_down_ns_s);
             } else {
                 CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 849u, 0x34du), 0x10000000u, ie_down_rb, ie_down_rb_s);
                 list->anim_busy = 1u;
@@ -712,14 +712,14 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
             CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 889u, 0x375u), 0x11000000u, ie_up, ie_up_s, list->current_index,
                    focus_pos, list->scroll_offset, visible);
             if (focus_pos > 1) {
-                CL_MOVE_FOCUS(list, -1, 0x37bu, ie_move, ie_move_s);
+                CL_MOVE_FOCUS(list, -1, G2_FW_SINCE(2, 3, 2, 14, 895u, 0x37bu), ie_move, ie_move_s);
             } else if (focus_pos == 1) {
                 if (list->scroll_offset > 0)
                     CL_SCROLL(list, -1, 0x388u);
                 else
-                    CL_MOVE_FOCUS(list, -1, 0x38fu, ie_at_top, ie_at_top_s);
+                    CL_MOVE_FOCUS(list, -1, G2_FW_SINCE(2, 3, 2, 14, 915u, 0x38fu), ie_at_top, ie_at_top_s);
             } else {
-                CL_MOVE_FOCUS(list, -1, 0x398u, ie_move, ie_move_s);
+                CL_MOVE_FOCUS(list, -1, G2_FW_SINCE(2, 3, 2, 14, 924u, 0x398u), ie_move, ie_move_s);
             }
         } else {
             CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 931u, 0x39fu), 0x10000000u, ie_up_rb, ie_up_rb_s);
@@ -732,7 +732,7 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
             CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 941u, 0x3a9u), 0x11000000u, ie_down, ie_down_s, list->current_index,
                    focus_pos, list->scroll_offset, visible);
             if (focus_pos < visible - 2) {
-                CL_MOVE_FOCUS(list, 1, 0x3afu, ie_move, ie_move_s);
+                CL_MOVE_FOCUS(list, 1, G2_FW_SINCE(2, 3, 2, 14, 947u, 0x3afu), ie_move, ie_move_s);
             } else if (focus_pos == visible - 2) {
                 max_scroll = list->item_count - visible;
                 if (max_scroll < 0)
@@ -740,7 +740,7 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
                 if (list->scroll_offset < max_scroll)
                     CL_SCROLL(list, 1, 0x3bfu);
                 else
-                    CL_MOVE_FOCUS(list, 1, 0x3c6u, ie_at_bottom, ie_at_bottom_s);
+                    CL_MOVE_FOCUS(list, 1, G2_FW_SINCE(2, 3, 2, 14, 970u, 0x3c6u), ie_at_bottom, ie_at_bottom_s);
             } else {
                 CL_MOVE_FOCUS(list, 1, 0x3cfu, ie_move, ie_move_s);
             }

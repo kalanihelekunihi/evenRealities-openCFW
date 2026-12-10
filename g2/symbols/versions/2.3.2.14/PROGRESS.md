@@ -264,3 +264,24 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
 - logchk 2.3.2.14 unchanged at 9 bad / 2609 good (scratch/logchk2.3.2.14-n.txt). New check scratch/helperchk.py
   (format loads with a nearby line immediate): 2.3.0.24 build 6109 ok / 0 suspect; 2.3.2.14 after this batch
   5907 ok / 179 suspect (scratch/helperchk-232-a.txt), handled in batch 5.
+
+## Log lines batch 5 and log-only row credit (2026-12-10 07:00 CST)
+
+- edits/fixsites.py: the 179 helperchk suspects; the new line is the stock 232 line aligned with the old line in
+  the format's file, and the call holding the format (literal or its identifier) gets the argument that evaluates
+  to the old line for 230 and 232 wrapped. 140 rewrites in 33 files (scratch/fixsites-a-apply.out).
+- logchk 2.3.2.14 (scratch/logchk2.3.2.14-p.txt): 8 bad / 2610 good, all vendored Cordio (old-version item 6).
+  helperchk 2.3.2.14 (scratch/helperchk-232-c.txt): 6055 ok / 31 suspect. The 31 are in changed functions ported
+  with their rows (inputEventDataHandler 10, navigation / menu / news / common_list shared-format sites,
+  audio_uart_listener_slave2 3, display_thread 1, teleprompt_line_cache_init, teleprompt_file_list) or shared
+  formats whose nearby immediate is another statement's line.
+- build/ws-app-20261122/v230214/credit232.py (from credit1010.py): per changed / changed-const / remap row, the
+  stock 230 -> 232 body difference (triage232 masking) must be only stock log-line immediates or log-call windows,
+  the referenced strings unchanged apart from verified formats, no compressed-log call changed, and every stock
+  232 elog site of the body found in our ELF with that line (resolved, or helperchk evidence). Credited: 245
+  log-done + 31 equiv (credit232.out); not credited, with reasons (credit232-todo.out): 36 const-real, 27 str-todo,
+  16 log-unres, 8 log-todo, 4 cmp-todo.
+- Tracker track7-g: changed-done 245, changed-todo 355, changed-noC 57, changed-remapped 41, remap-done 54;
+  const-done 44, const-todo 25, const-noC 3; removed-todo 24, removed-heur 38 (heuristic-only, not done; up from 9
+  because the batch 4 / 5 files now carry 2.3.2.14 guards and cite old addresses), removed-noC 23,
+  removed-remapped 70; callee-todo 42, callee-ok 10.

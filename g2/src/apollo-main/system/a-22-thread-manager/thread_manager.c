@@ -274,7 +274,7 @@ void thread_task_exit_4c9778(uint32_t flags)
         if (LOG_ON())
             (void)compress_log_output(0x04800000u, exit_failed_short, exit_failed_short, got, want);
     }
-    LOG_EXT(3u, fn_exit, G2_FW_SINCE(2, 2, 9, 22, 0x10du, 0x109u), exit_end);
+    LOG_EXT(3u, fn_exit, G2_FW_SINCE(2, 3, 2, 14, 272u, G2_FW_SINCE(2, 2, 9, 22, 0x10du, 0x109u)), exit_end);
     if (LOG_ON())
         (void)compress_log_output(0x0c000000u, exit_end_short, exit_end_short);
 }

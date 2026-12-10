@@ -649,7 +649,7 @@ void navigation_inject_event_54cfd0(uint8_t event)
                 NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 3905u, G2_FW_SINCE(2, 3, 0, 24, 3806u, G2_FW_SINCE(2, 2, 10, 10, 3799u, G2_FW_SINCE(2, 2, 9, 22, 0xebcu, 0xcdau)))), LOG_FLAGS(4, 0), up_first, up_first_s);
                 trigger_navigation_rubber_band_effect_54c844(1u);
             } else {
-                location_move_focus(-1, G2_FW_SINCE(2, 3, 0, 24, 3802u, G2_FW_SINCE(2, 2, 10, 10, 3795u, G2_FW_SINCE(2, 2, 9, 22, 0xeb8u, 0xcd6u))), up_few, up_few_s);
+                location_move_focus(-1, G2_FW_SINCE(2, 3, 2, 14, 3901u, G2_FW_SINCE(2, 3, 0, 24, 3802u, G2_FW_SINCE(2, 2, 10, 10, 3795u, G2_FW_SINCE(2, 2, 9, 22, 0xeb8u, 0xcd6u)))), up_few, up_few_s);
             }
         } else if (event == NAV_EVENT_SELECT) {
             location_select(G2_FW_SINCE(2, 3, 0, 24, 3827u, G2_FW_SINCE(2, 2, 10, 10, 3820u, G2_FW_SINCE(2, 2, 9, 22, 0xed1u, G2_FW_SINCE(2, 2, 9, 22, 0xed1u, 0xcefu)))));
@@ -657,7 +657,7 @@ void navigation_inject_event_54cfd0(uint8_t event)
                     g2_nav_var_20074754);
         } else if (event == NAV_EVENT_DOWN) {
             if (g2_navigation_location_selected_200747a4 < count - 1) {
-                location_move_focus(1, G2_FW_SINCE(2, 3, 0, 24, 3815u, G2_FW_SINCE(2, 2, 10, 10, 3808u, G2_FW_SINCE(2, 2, 9, 22, 0xec5u, 0xce3u))), down_few, down_few_s);
+                location_move_focus(1, G2_FW_SINCE(2, 3, 2, 14, 3914u, G2_FW_SINCE(2, 3, 0, 24, 3815u, G2_FW_SINCE(2, 2, 10, 10, 3808u, G2_FW_SINCE(2, 2, 9, 22, 0xec5u, 0xce3u)))), down_few, down_few_s);
             } else {
                 NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 0, 24, 3819u, G2_FW_SINCE(2, 2, 10, 10, 3812u, G2_FW_SINCE(2, 2, 9, 22, 0xec9u, 0xce7u))), LOG_FLAGS(4, 0), down_last, down_last_s);
                 trigger_navigation_rubber_band_effect_54c844(0u);
@@ -678,11 +678,11 @@ void navigation_inject_event_54cfd0(uint8_t event)
         NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 3948u, G2_FW_SINCE(2, 3, 0, 24, 3849u, G2_FW_SINCE(2, 2, 10, 10, 3842u, G2_FW_SINCE(2, 2, 9, 22, 0xee7u, 0xd05u)))), LOG_FLAGS(4, 3), up_many, up_many_s, g2_navigation_location_selected_200747a4,
                 focus_pos, g2_navigation_location_scroll_offset_200747a8);
         if (focus_pos >= 3) {
-            location_move_focus(-1, G2_FW_SINCE(2, 3, 0, 24, 3855u, G2_FW_SINCE(2, 2, 10, 10, 3848u, G2_FW_SINCE(2, 2, 9, 22, 0xeedu, 0xd0bu))), move_focus, move_focus_s);
+            location_move_focus(-1, G2_FW_SINCE(2, 3, 2, 14, 3954u, G2_FW_SINCE(2, 3, 0, 24, 3855u, G2_FW_SINCE(2, 2, 10, 10, 3848u, G2_FW_SINCE(2, 2, 9, 22, 0xeedu, 0xd0bu)))), move_focus, move_focus_s);
         } else if (focus_pos != 1) {
             location_move_focus(-1, G2_FW_SINCE(2, 3, 0, 24, 3882u, G2_FW_SINCE(2, 2, 10, 10, 3875u, G2_FW_SINCE(2, 2, 9, 22, 0xf08u, 0xd26u))), move_focus, move_focus_s);
         } else if (g2_navigation_location_scroll_offset_200747a8 < 1) {
-            location_move_focus(-1, G2_FW_SINCE(2, 3, 0, 24, 3874u, G2_FW_SINCE(2, 2, 10, 10, 3867u, G2_FW_SINCE(2, 2, 9, 22, 0xf00u, 0xd1eu))), at_top, at_top_s);
+            location_move_focus(-1, G2_FW_SINCE(2, 3, 2, 14, 3973u, G2_FW_SINCE(2, 3, 0, 24, 3874u, G2_FW_SINCE(2, 2, 10, 10, 3867u, G2_FW_SINCE(2, 2, 9, 22, 0xf00u, 0xd1eu)))), at_top, at_top_s);
         } else {
             navigation_clear_location_focus_border_54d948();
             g2_navigation_location_scroll_offset_200747a8--;
@@ -703,7 +703,7 @@ void navigation_inject_event_54cfd0(uint8_t event)
         NAV_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 3996u, G2_FW_SINCE(2, 3, 0, 24, 3897u, G2_FW_SINCE(2, 2, 10, 10, 3890u, G2_FW_SINCE(2, 2, 9, 22, 0xf17u, 0xd35u)))), LOG_FLAGS(4, 3), down_many, down_many_s,
                 g2_navigation_location_selected_200747a4, focus_pos, g2_navigation_location_scroll_offset_200747a8);
         if (focus_pos < 3) {
-            location_move_focus(1, G2_FW_SINCE(2, 3, 0, 24, 3903u, G2_FW_SINCE(2, 2, 10, 10, 3896u, G2_FW_SINCE(2, 2, 9, 22, 0xf1du, 0xd3bu))), move_focus, move_focus_s);
+            location_move_focus(1, G2_FW_SINCE(2, 3, 2, 14, 4002u, G2_FW_SINCE(2, 3, 0, 24, 3903u, G2_FW_SINCE(2, 2, 10, 10, 3896u, G2_FW_SINCE(2, 2, 9, 22, 0xf1du, 0xd3bu)))), move_focus, move_focus_s);
         } else if (focus_pos == 3) {
             int32_t max_offset = count - NAV_VISIBLE_ITEMS;
             if (max_offset < 0)
@@ -719,7 +719,7 @@ void navigation_inject_event_54cfd0(uint8_t event)
                         target);
                 navigation_scroll_anim_start_54cece(g2_navigation_location_container_2007479c, target, NAV_ANIM_MS);
             } else {
-                location_move_focus(1, G2_FW_SINCE(2, 3, 0, 24, 3925u, G2_FW_SINCE(2, 2, 10, 10, 3918u, G2_FW_SINCE(2, 2, 9, 22, 0xf33u, 0xd51u))), at_bottom, at_bottom_s);
+                location_move_focus(1, G2_FW_SINCE(2, 3, 2, 14, 4024u, G2_FW_SINCE(2, 3, 0, 24, 3925u, G2_FW_SINCE(2, 2, 10, 10, 3918u, G2_FW_SINCE(2, 2, 9, 22, 0xf33u, 0xd51u)))), at_bottom, at_bottom_s);
             }
         } else {
             location_move_focus(1, G2_FW_SINCE(2, 3, 0, 24, 3933u, G2_FW_SINCE(2, 2, 10, 10, 3926u, G2_FW_SINCE(2, 2, 9, 22, 0xf3bu, 0xd59u))), move_focus, move_focus_s);
@@ -946,7 +946,7 @@ void mode_inject_event_54e1a8(uint8_t event)
         if (g2_navigation_mode_selected_200747b4 < NAV_MODE_COUNT - 1) {
             navigation_clear_mode_focus_border_54daf4();
             g2_navigation_mode_selected_200747b4++;
-            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 3, 0, 24, 4312u, G2_FW_SINCE(2, 2, 10, 10, 4305u, G2_FW_SINCE(2, 2, 9, 22, 0x10b6u, 0xed5u))), LOG_FLAGS(4, 2), mode_down_idx, mode_down_idx_s,
+            NAV_LOG(4, fn_mode_inject, G2_FW_SINCE(2, 3, 2, 14, 4411u, G2_FW_SINCE(2, 3, 0, 24, 4312u, G2_FW_SINCE(2, 2, 10, 10, 4305u, G2_FW_SINCE(2, 2, 9, 22, 0x10b6u, 0xed5u)))), LOG_FLAGS(4, 2), mode_down_idx, mode_down_idx_s,
                     g2_navigation_mode_selected_200747b4,
                     g2_navigation_mode_names_20002d00[g2_navigation_mode_selected_200747b4]);
             navigation_update_mode_item_styles_54db30();
