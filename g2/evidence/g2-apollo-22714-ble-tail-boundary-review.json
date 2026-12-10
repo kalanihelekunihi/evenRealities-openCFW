@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "scope": "Boundary review and two extent corrections for the second 2.2.7.14 BLE diagnostic/communication aggregate. No full pseudocode or source-equivalent build is claimed.",
+  "input_pins": {
+    "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "maintained_symbols_sha256_after_split": "33f31394f940c903b9a19332d887494b27e6e26ba29197919e93ce141c261285",
+    "named_symbols_sha256_after_correction": "82e7752cea4149c4be2f37f1bdeae560d948892ecf5243aa08507eb76f8f6807",
+    "prior_census_evidence": "g2/evidence/g2-apollo-22714-symbol-census-delta.json"
+  },
+  "prior_maintained_row": {
+    "address": "0x004BA910",
+    "end": "0x004BB340",
+    "size": 2608,
+    "name": "FUN_004ba910",
+    "stock_sha256": "62b172244e63b8212c01840aa7699363d3aaa1f3042237716787aa7501e7b44b"
+  },
+  "extent_corrections": [
+    {
+      "address": "0x004BB172",
+      "name": "ble_diag_init",
+      "old_end": "0x004BB226",
+      "corrected_end": "0x004BB228",
+      "evidence": "Literal load at 0x004BB174 targets 0x004BB224; the full little-endian word at 0x004BB224..0x004BB228 is e9 58 07 20 (0x200758E9). Old end cut this word in half."
+    },
+    {
+      "address": "0x004BB32A",
+      "name": "ble_comm_link_of_conn",
+      "old_end": "0x004BB33E",
+      "corrected_end": "0x004BB340",
+      "evidence": "0x004BB33E contains halfword 02 bd, decoded pop {r1, pc}; old end excluded the return."
+    }
+  ],
+  "reviewed_rows": [
+    {
+      "address": "0x004BA910",
+      "end": "0x004BA91E",
+      "size": 14,
+      "name": "ble_diag_stall_tag",
+      "module": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+      "confidence": "Strong",
+      "stock_sha256": "a89f1414680225245b956e961b3ddad8f442a653b99e57d9853397b48423c327",
+      "terminal_return_address": "0x004BA91C",
+      "tail_bytes_after_return": 0
+    },
+    {
+      "address": "0x004BA91E",
+      "end": "0x004BA968",
+      "size": 74,
+      "name": "ble_diag_stall_count",
+      "module": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+      "confidence": "Strong",
+      "stock_sha256": "ca20f580d0b0967f9d5f11e3b3d43dd977bd055e8b3d1f1b7c7ffeb56cac7bf9",
+      "terminal_return_address": "0x004BA94E",
+      "tail_bytes_after_return": 24
+    },
+    {
+      "address": "0x004BA968",
+      "end": "0x004BAAE8",
+      "size": 384,
+      "name": "ble_diag_stall_begin",
+      "module": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+      "confidence": "Strong",
+      "stock_sha256": "c9ac0dd5d8ff942e4aa4360586696d2de2ac7182e581a8a5d6ecc1c9f7956dad",
+      "terminal_return_address": "0x004BAADA",
+      "tail_bytes_after_return": 10
+    },
+    {
+      "address": "0x004BAAE8",
+      "end": "0x004BAC24",
+      "size": 316,
+      "name": "ble_diag_stall_end",
+      "module": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+      "confidence": "Strong",
+      "stock_sha256": "064af733d54039d1e677f2be23ec854e278b71fc9d497233d1e241dd301efde4",
+      "terminal_return_address": "0x004BAC20",
+      "tail_bytes_after_return": 0
+    },
+    {
+      "address": "0x004BAC24",
+      "end": "0x004BAC6C",
+      "size": 72,
+      "name": "ble_diag_buf_class",
+      "module": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+      "confidence": "Strong",
+      "stock_sha256": "23dfc578396e36af5ed6b63e21920ee5c78736247f048864a19b9d9a2e470055",
+      "terminal_return_address": "0x004BAC4A",
+      "tail_bytes_after_return": 32
+    },
+    {
+      "address": "0x004BAC6C",
+      "end": "0x004BB172",
+      "size": 1286,
+      "name": "ble_diag_flush",
+      "module": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+      "confidence": "Strong",
+      "stock_sha256": "e51423bc88db88753e810c46560f20345d8e4feeda6732881292958fbd5ac31c",
+      "terminal_return_address": "0x004BB16E",
+      "tail_bytes_after_return": 0
+    },
+    {
+      "address": "0x004BB172",
+      "end": "0x004BB228",
+      "size": 182,
+      "name": "ble_diag_init",
+      "module": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+      "confidence": "Strong",
+      "stock_sha256": "06cc01179a13689461e9e86b75dee53af16072f06209e57b754922f7f0f5de45",
+      "terminal_return_address": "0x004BB192",
+      "tail_bytes_after_return": 148
+    },
+    {
+      "address": "0x004BB228",
+      "end": "0x004BB252",
+      "size": 42,
+      "name": "ble_comm_mic_fail_class",
+      "module": "g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c",
+      "confidence": "Strong",
+      "stock_sha256": "953698dc706394f3021f457ea86438cb385a7b0157a938a614e6d0906384e196",
+      "terminal_return_address": "0x004BB250",
+      "tail_bytes_after_return": 0
+    },
+    {
+      "address": "0x004BB252",
+      "end": "0x004BB314",
+      "size": 194,
+      "name": "ble_comm_mic_fail_slot",
+      "module": "g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c",
+      "confidence": "Strong",
+      "stock_sha256": "7498993c38b4d44e218c80cb62a85a1385938e14f148fb87d29827dd535d0384",
+      "terminal_return_address": "0x004BB312",
+      "tail_bytes_after_return": 0
+    },
+    {
+      "address": "0x004BB314",
+      "end": "0x004BB32A",
+      "size": 22,
+      "name": "ble_comm_mic_fail_release",
+      "module": "g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c",
+      "confidence": "Strong",
+      "stock_sha256": "86aa8346dfe12ea3f56622e8f2c4dc960caaf06016c2a5d81734cf1a52ded9f8",
+      "terminal_return_address": "0x004BB328",
+      "tail_bytes_after_return": 0
+    },
+    {
+      "address": "0x004BB32A",
+      "end": "0x004BB340",
+      "size": 22,
+      "name": "ble_comm_link_of_conn",
+      "module": "g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c",
+      "confidence": "Strong",
+      "stock_sha256": "b2a595e54875aba20d6c2aa97e8eb81dd54debbb07608172c222bbcd5e10e7f3",
+      "terminal_return_address": "0x004BB33E",
+      "tail_bytes_after_return": 0
+    }
+  ],
+  "summary": {
+    "rows": 11,
+    "contiguous_from": "0x004BA910",
+    "contiguous_to": "0x004BB340",
+    "rows_with_tail_bytes_after_return": 4
+  },
+  "limits": [
+    "The original named table supplied names and modules. This review corrects two extents and checks code ends and stock bytes, but does not provide complete independent pseudocode review.",
+    "Aligned data after some returns remains inside its stock span.",
+    "No source C, source-only simulator boot, or hardware verification resulted from this symbol split."
+  ]
+}

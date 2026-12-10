@@ -5,7 +5,7 @@ address	end	name	module	confidence	evidence
 0x004BB228	0x004BB252	ble_comm_mic_fail_class	g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c	Strong	2.2.7.14 added (app_ble.c MIC-failure tracking); difft v22714-c EQUIVALENT 750/750, 5/5 mutants
 0x004BB252	0x004BB314	ble_comm_mic_fail_slot	g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c	Strong	2.2.7.14 added; _micFailSlot string, slots RAM 0x20074010; difft v22714-c EQUIVALENT 750/750, 5/5 mutants
 0x004BB314	0x004BB32A	ble_comm_mic_fail_release	g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c	Strong	2.2.7.14 added; difft v22714-c EQUIVALENT 750/750, 5/5 mutants
-0x004BB32A	0x004BB33E	ble_comm_link_of_conn	g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c	Strong	2.2.7.14 added; DmConnRole -> diag link; difft v22714-c EQUIVALENT 750/750, 5/5 mutants
+0x004BB32A	0x004BB340	ble_comm_link_of_conn	g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c	Strong	2.2.7.14 added; DmConnRole -> diag link; difft v22714-c EQUIVALENT 750/750, 5/5 mutants; extent corrected: includes pop-to-pc return at 0x004BB33E
 0x00475070	0x004750BA	ring_persist_flush_request	g2/src/apollo-main/drivers/peripherals/ring-wear/display_ring_wear_persist.c	Strong	2.2.7.14 added; difft v22714-c EQUIVALENT 750/750, 5/5 mutants
 0x004B9938	0x004B9940	ble_diag_now	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.7.14 added (BLE diagnostics unit 0x4B9938-0x4BB226); difft v22714-b EQUIVALENT 3540/3540, 6/6 mutants
 0x004B9940	0x004B994E	ble_diag_inc8	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.7.14 added (BLE diagnostics unit 0x4B9938-0x4BB226); difft v22714-b EQUIVALENT 3540/3540, 6/6 mutants
@@ -65,7 +65,7 @@ address	end	name	module	confidence	evidence
 0x004BAAE8	0x004BAC24	ble_diag_stall_end	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.7.14 added (BLE diagnostics unit 0x4B9938-0x4BB226); difft v22714-b EQUIVALENT 3540/3540, 6/6 mutants
 0x004BAC24	0x004BAC6C	ble_diag_buf_class	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.7.14 added (BLE diagnostics unit 0x4B9938-0x4BB226); difft v22714-b EQUIVALENT 3540/3540, 6/6 mutants
 0x004BAC6C	0x004BB172	ble_diag_flush	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.7.14 added (BLE diagnostics unit 0x4B9938-0x4BB226); difft v22714-b EQUIVALENT 3540/3540, 6/6 mutants
-0x004BB172	0x004BB226	ble_diag_init	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.7.14 added (BLE diagnostics unit 0x4B9938-0x4BB226); difft v22714-b EQUIVALENT 3540/3540, 6/6 mutants
+0x004BB172	0x004BB228	ble_diag_init	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.7.14 added (BLE diagnostics unit 0x4B9938-0x4BB226); difft v22714-b EQUIVALENT 3540/3540, 6/6 mutants; extent corrected: includes complete word-aligned literal at 0x004BB224
 0x0059123C	0x005912A4	line_cache_lock	g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c	Strong	2.2.7.14 added (teleprompt_line_cache.c, string 0x6F7328); difft v22714-d EQUIVALENT 2080/2080, 5/5 mutants
 0x005912A4	0x005912B8	line_cache_unlock	g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c	Strong	2.2.7.14 added (teleprompt_line_cache.c, string 0x6F7328); difft v22714-d EQUIVALENT 2080/2080, 5/5 mutants
 0x005912B8	0x0059136E	line_cache_preload_timer_ensure_created	g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c	Strong	2.2.7.14 added (teleprompt_line_cache.c, string 0x6F7328); difft v22714-d EQUIVALENT 2080/2080, 5/5 mutants

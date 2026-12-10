@@ -109,6 +109,14 @@ within their recorded spans. This resolves the 50 generated-only starts
 inside this aggregate, without establishing source or pseudocode completeness.
 [BLE diagnostic boundary review](../../evidence/g2-apollo-22714-ble-diag-boundary-review.json)
 
+The adjacent `0x004BA910..0x004BB340` aggregate has been split into
+eleven contiguous BLE diagnostic and communication spans. Two extents in
+the separate named table needed correction: `ble_diag_init` now includes
+the complete word at `0x004BB224..0x004BB228`, and
+`ble_comm_link_of_conn` includes its return at `0x004BB33E`. Each revised
+span hashes to the stock image and contains a terminal return.
+[BLE tail boundary review](../../evidence/g2-apollo-22714-ble-tail-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
