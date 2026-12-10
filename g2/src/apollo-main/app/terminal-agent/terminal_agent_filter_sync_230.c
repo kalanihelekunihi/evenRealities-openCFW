@@ -21,6 +21,7 @@ static const char function[] = "APP_PbTerminalTxEncodeAgentFilterSync";
 static const char message[] = "terminal agent filter sync: magic=%d agent=%lu";
 static const char short_message[] = "[pb.terminal]terminal agent filter sync: magic=%d agent=%lu";
 
+/* 2.3.0.24 0x5ec01a (APP_PbTerminalTxEncodeAgentFilterSync, row APP_PbTerminalTxEncodeNewSessionRequest): line 270, type 29 */
 uint32_t audio_terminal_agent_filter_sync_5ec01a(uint32_t agent) {
     uint32_t payload;
     audio_uart_buffer_zero(&payload, sizeof payload, 0u);

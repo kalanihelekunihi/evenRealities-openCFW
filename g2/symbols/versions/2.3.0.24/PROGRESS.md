@@ -1477,6 +1477,34 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-10 01:45 CST: const rows (logger setting, system monitor, two mis-pairs)
+
+- Ported: loggerSetting_common_data_handler 0x45bf00 and simplify_log_filename 0x45d064
+  (app/a-06-logger-setting/logger_setting_handler.c): 2.3.0.24 moves every logger_setting.c log from line 328 on
+  down by 2 (328 -> 330 ... 562 -> 564; sites up to 301 are unchanged; cls1 on the equal-size bodies lists 31
+  lines), and the file-list request calls ble_state_skip_manual_start(1) instead of (0) (0x45c366). LS_LINE
+  gets a 2.3.0.24 arm (+26); the force-sync line 328 gets its own.
+- Ported: system_monitor_common_data_handler 0x5a2080 (system/a-60-system-monitor/system_monitor.c): log lines
+  49/59/69/72/77/92 -> 48/58/68/71/76/91 (the missing td_state_reset was already guarded).
+- Mis-pairs, cited at the real 2.3.0.24 starts: row APP_MasterResetRetryConnectCnt pairs 1010 0x4b3e88
+  (APP_BleReconnRetryReset, "[RECONN]", 3405) with 230 0x4b47b4 (APP_BleScanRetryReset, "[SCAN]", 3471, already
+  ported); row APP_PbTerminalTxEncodeNewSessionRequest pairs 1010 0x5e8d80 (new session, type 19) with 230
+  0x5ec01a (APP_PbTerminalTxEncodeAgentFilterSync, type 29, line 270, already ported in
+  terminal_agent_filter_sync_230.c).
+- Our ELF (qb-a102): handler mov.w #330 and the skip call with 1; simplify 564; system monitor 48/58/68/71/76/91.
+- const_derived.tsv rows: the 31 LS_LINE pairs (+2, macro arm the tracker cannot read) and the two mis-pairs above.
+- Callee rows, all three verified tracker artifacts with reviewed.tsv rows: navigation_ui_create_map_page 0x564500
+  (the 2.2.10.10 size 2482 is truncated; the real 3530-byte bodies are the same apart from the max-map call
+  target), am_devices_mspi_a6ng_init (230 0x5b201c is am_devices_mspi_jbd4010_init, identical to 1010 0x5ae9b4; the
+  230 a6ng init 0x5d8de4 is already ported), thread_manager_deinit (pool-only, row from earlier). The callee audit
+  does not read reviewed.tsv, so these stay listed as callee-todo.
+- The tsv rows were added after the bar; neither tsv is a build input (rebuild-ver.sh and bar.sh do not read them).
+- Tracker (track6-bb vs track6-ba): const-done 158 -> 163, const-todo 5 -> 0.
+- Bar u45 (01:43-01:49 CST, log v230024/bar-u45.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u42; 1010 SAME AS REF u42; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

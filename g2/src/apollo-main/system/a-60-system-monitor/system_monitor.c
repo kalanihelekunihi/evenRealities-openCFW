@@ -77,10 +77,11 @@ static void log_line(uint8_t level, uint32_t line, uint32_t code, const char *ms
         (void)compress_log_output(code, msg_short, msg_short);
 }
 
+/* 2.3.0.24 0x5a2080 (system_monitor_common_data_handler): lines -1, no td_state_reset */
 void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *data, uint32_t len)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 7, 14, 0x31u, 0x30u), event_fmt, event_type, len);
+        audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 3, 0, 24, 48u, G2_FW_SINCE(2, 2, 7, 14, 0x31u, 0x30u)), event_fmt, event_type, len);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c800000u, event_fmt_short, event_fmt_short, event_type, len);
 
@@ -96,12 +97,12 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
             return;
     }
 
-    log_line(4u, G2_FW_SINCE(2, 2, 9, 22, 59u, G2_FW_SINCE(2, 2, 7, 14, 0x35u, 0x34u)), 0x10000000u, reboot_msg, reboot_msg_short);
+    log_line(4u, G2_FW_SINCE(2, 3, 0, 24, 58u, G2_FW_SINCE(2, 2, 9, 22, 59u, G2_FW_SINCE(2, 2, 7, 14, 0x35u, 0x34u))), 0x10000000u, reboot_msg, reboot_msg_short);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     APP_RingConnResultResetRxSeq(); /* 2.2.9.22 0x59bee0 */
 #endif
     if (ui_page_manager_ready_443484() == 1u) {
-        log_line(4u, G2_FW_SINCE(2, 2, 9, 22, 69u, G2_FW_SINCE(2, 2, 7, 14, 0x37u, 0x36u)), 0x10000000u, display_msg, display_msg_short);
+        log_line(4u, G2_FW_SINCE(2, 3, 0, 24, 68u, G2_FW_SINCE(2, 2, 9, 22, 69u, G2_FW_SINCE(2, 2, 7, 14, 0x37u, 0x36u))), 0x10000000u, display_msg, display_msg_short);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         {
             /* 2.2.7.14 0x58a728: tracepoint 0x705 {6, 0} (ROM 0x797034). */
@@ -110,11 +111,11 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
         }
 #endif
         if (display_background_app_running_44349c() == 1u) {
-            log_line(4u, G2_FW_SINCE(2, 2, 9, 22, 72u, G2_FW_SINCE(2, 2, 7, 14, 0x3au, 0x38u)), 0x10000000u, fg_msg, fg_msg_short);
+            log_line(4u, G2_FW_SINCE(2, 3, 0, 24, 71u, G2_FW_SINCE(2, 2, 9, 22, 72u, G2_FW_SINCE(2, 2, 7, 14, 0x3au, 0x38u))), 0x10000000u, fg_msg, fg_msg_short);
             (void)audio_uart_slave_display_stop(0u, NULL, 0u);
         }
         if (display_foreground_app_running_4434b4() == 1u) {
-            log_line(3u, G2_FW_SINCE(2, 2, 9, 22, 77u, G2_FW_SINCE(2, 2, 7, 14, 0x3fu, 0x3du)), 0x0c000000u, bg_msg, bg_msg_short);
+            log_line(3u, G2_FW_SINCE(2, 3, 0, 24, 76u, G2_FW_SINCE(2, 2, 9, 22, 77u, G2_FW_SINCE(2, 2, 7, 14, 0x3fu, 0x3du))), 0x0c000000u, bg_msg, bg_msg_short);
             (void)audio_uart_slave_display_stop(0u, NULL, 0u);
         }
     }
@@ -126,7 +127,7 @@ void audio_uart_registry_callback_584ee4(uint32_t event_type, const uint8_t *dat
     }
 
     if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
-        log_line(3u, G2_FW_SINCE(2, 2, 9, 22, 92u, G2_FW_SINCE(2, 2, 7, 14, 0x4eu, 0x4cu)), 0x0c000000u, idle_msg, idle_msg_short);
+        log_line(3u, G2_FW_SINCE(2, 3, 0, 24, 91u, G2_FW_SINCE(2, 2, 9, 22, 92u, G2_FW_SINCE(2, 2, 7, 14, 0x4eu, 0x4cu))), 0x0c000000u, idle_msg, idle_msg_short);
         (void)audio_uart_display_quiesce();
     }
     dashboard_data_reset_49c0b0();

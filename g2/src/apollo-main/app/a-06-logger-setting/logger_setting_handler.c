@@ -15,7 +15,8 @@
 #include "g2_logger_setting.h"
 #include "../../include/g2_fw_version.h"
 /* 2.2.9.22 moved every log from logger_setting.c line 310 on down by 24 lines. */
-#define LS_LINE(n) G2_FW_SINCE(2, 2, 9, 22, (n) + 24u, (n))
+/* 2.3.0.24 moved them down by 2 more (every LS_LINE site is at 334 or later). */
+#define LS_LINE(n) G2_FW_SINCE(2, 3, 0, 24, (n) + 26u, G2_FW_SINCE(2, 2, 9, 22, (n) + 24u, (n)))
 
 /* nanopb 0.4 stream ABI (32-bit). */
 typedef struct {
@@ -319,7 +320,7 @@ static int32_t app_file_list(uint8_t magic)
     g2_logger_file_list_t *list = &g2_logger_file_list;
     uint32_t length;
     log0(4u, 0x12du, e_list_req, c_list_req);
-    ble_state_skip_manual_start(0u);
+    ble_state_skip_manual_start(G2_FW_SINCE(2, 3, 0, 24, 1u, 0u)); /* 2.3.0.24 0x45c366: argument 1 */
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     {
         /* 922 0x45c12a: up to three attempts while the drain is busy, 200 ms apart. */
@@ -330,7 +331,7 @@ static int32_t app_file_list(uint8_t magic)
             if (attempt < 2u) (void)osDelay(200u);
         }
         if (ret != 0u)
-            log1(2u, 328u, e_force_incomplete, c_force_incomplete, ret);
+            log1(2u, G2_FW_SINCE(2, 3, 0, 24, 330u, 328u), e_force_incomplete, c_force_incomplete, ret);
     }
 #else
     svc_compress_log_force_sync_to_files();
@@ -474,6 +475,7 @@ static int32_t peer_file_list(void)
 
 /* 2.2.9.22 0x45bcc4: normalized diff vs 8.4 0x459604 is the force-sync retry block (0x45c12a, line 328) and the
  * +24 line shift (LS_LINE); every 922 log line is produced here; all changes gated. */
+/* 2.3.0.24 0x45bf00 (loggerSetting_common_data_handler): lines from 330 on +2, skip-manual-start argument 1 */
 int32_t loggerSetting_common_data_handler(uint32_t source, const void *data, uint32_t length)
 {
     log1(4u, 0xdeu, e_recv, c_recv, length);
@@ -526,6 +528,7 @@ int32_t loggerSetting_common_data_handler(uint32_t source, const void *data, uin
     return 0;
 }
 
+/* 2.3.0.24 0x45d064 (simplify_log_filename): line 564 */
 /* "compress_log_<n>.bin" -> "<role>:<n>", "hardfault.txt" -> "<role>:h".
  * Returns the snprintf length, 0 on a null argument, or the nonzero strcmp
  * result for any other name (out is left untouched). */

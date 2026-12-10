@@ -474,6 +474,7 @@ void ble_scan_duty_set_4ae0f0(uint8_t low_duty) {
 }
 
 /* 0x4B2254 (2.2.10.10 0x4b3dac) */
+/* 2.3.0.24 0x4b47b4 (APP_BleScanRetryReset, row APP_MasterResetRetryConnectCnt): line 3471 */
 void APP_BleScanRetryReset(void) {
     if(g2_ble_scan_retry!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
         MASTER_LOG(3u, fn_scan_retry_reset, G2_FW_SINCE(2, 3, 0, 24, 3471u, G2_FW_SINCE(2, 2, 10, 10, 3391u, 2999u)), 0x0c400000u, "[SCAN] retry reset (was %d)", g2_ble_scan_retry);
