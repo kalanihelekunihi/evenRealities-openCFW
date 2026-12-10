@@ -8,6 +8,7 @@
  * placement is a linker obligation; compiling this file does not establish
  * byte identity. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 
 #define VFP __attribute__((pcs("aapcs-vfp")))
 /* Slot layout of the stock watchface ops table (0x3c bytes, 15 slots); the
@@ -131,12 +132,19 @@ extern void layout4_set_ble_5bbb84(uint32_t connected);
 extern void layout4_set_ring_5bbb8c(uint32_t paired, uint8_t battery);
 extern void layout4_set_ring_connected_5bbc3c(uint32_t connected);
 extern void layout4_set_ring_battery_5bbc80(uint8_t level);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void layout4_set_date(uint32_t weekday, uint32_t month, uint32_t day, uint32_t date_format);
+#endif
 const g2_watchface_ops_t g2_watchface_ops_kind4 = { /* ROM 0x7140bc */
     layout4_create_5bb36c,
     layout4_deinit_5bbaa8,
     layout4_set_x_5bbb00,
     layout4_update_time_5bbb1c,
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    layout4_set_date, /* 2.3.0.24 stock ops 0x740530 slot +0x10 = 0x5d8b1c */
+#else
     0,
+#endif
     0,
     layout4_set_battery_5bbb40,
     0,

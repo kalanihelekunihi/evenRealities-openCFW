@@ -12,6 +12,7 @@
  * g2-apollo-main-3. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define VFP __attribute__((pcs("aapcs-vfp")))
 
@@ -82,6 +83,10 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...); /* 0x43ce9e */
 
 extern int32_t g2_audio_dump_snprintf(char *dst, uint32_t size, const char *format, ...); /* 0x44b728 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern uint32_t audio_uart_page_460084(const char *key);                    /* i18n index of key */
+extern const char *audio_uart_page_45fffe(const char *key, uint32_t index); /* localized text */
+#endif
 extern uint32_t service_time_current_epoch_get(void);             /* 0x44a1c6 */
 extern uint32_t audio_time_format_mode_46650c(void);              /* 1 = 12-hour clock */
 extern VFP float roundf_577d08(float x);                          /* IAR roundf (half away from zero) */
@@ -130,6 +135,24 @@ static const char s_frac_75[] = "75";                                           
 static const char s_offset_fmt[] = "%s%d";                                           /* ROM 0x78d34c */
 static const char s_frac_fmt[] = "%02d";                                             /* ROM 0x78d354 */
 static const char s_offset_frac_fmt[] = "%s%d.%s";                                   /* ROM 0x78d35c */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char fn_date[] = "layout4_format_date_text";                  /* 2.3.0.24 stock 0x7a0054 */
+static const char m_bad_date[] = "layout4 date: bad weekday=%d month=%d";  /* 2.3.0.24 stock 0x77b974 */
+static const char t_bad_date[] =
+    "[dashboard.wf.l4]layout4 date: bad weekday=%d month=%d";              /* 2.3.0.24 stock 0x74b8d4 */
+static const char s_date_fmt[] = "%s %s %d";                               /* 2.3.0.24 stock 0x7c2d84 */
+static const char *const month_keys[12] = {                                /* 2.3.0.24 stock 0x763428 */
+    "ID_DASHBOARD_JAN_CAPS", "ID_DASHBOARD_FEB_CAPS", "ID_DASHBOARD_MAR_CAPS",
+    "ID_DASHBOARD_APR_CAPS", "ID_DASHBOARD_MAY_CAPS", "ID_DASHBOARD_JUN_CAPS",
+    "ID_DASHBOARD_JUL_CAPS", "ID_DASHBOARD_AUG_CAPS", "ID_DASHBOARD_SEP_CAPS",
+    "ID_DASHBOARD_OCT_CAPS", "ID_DASHBOARD_NOV_CAPS", "ID_DASHBOARD_DEC_CAPS",
+};
+static const char *const weekday_keys[7] = {                               /* 2.3.0.24 stock 0x7a00a8 */
+    "ID_DASHBOARD_SUN_CAPS", "ID_DASHBOARD_MON_CAPS", "ID_DASHBOARD_TUE_CAPS",
+    "ID_DASHBOARD_WED_CAPS", "ID_DASHBOARD_THU_CAPS", "ID_DASHBOARD_FRI_CAPS",
+    "ID_DASHBOARD_SAT_CAPS",
+};
+#endif
 
 #define L4_LOG(lvl, fn, line, msg, ...)                                                    \
     do {                                                                                   \
@@ -156,6 +179,9 @@ void layout4_format_time_5bae52(const char *name, int32_t hour, int32_t minute,
                                 char *buf, uint32_t size);
 VFP void layout4_format_offset_5baef0(float tz_hours, char *buf, uint32_t size);
 uint32_t layout4_cfg_valid_5bafc4(const g2_layout4_cfg_t *cfg);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+void layout4_format_date_text(uint32_t weekday, uint32_t month, int32_t day, char *buf, uint32_t size);
+#endif
 
 void lv_obj_set_style_pad_all_5bab2c(void *obj, uint32_t value, uint32_t selector)
 {
@@ -177,7 +203,7 @@ uint8_t layout4_align_from_setting_5bab5e(uint8_t setting)
 /* Stock function name "layout4_pick_g_battery_dsc" (from its log string). */
 const void *layout4_glasses_battery_dsc_5baba6(uint8_t level)
 {
-    L4_LOG(4u, fn_pick, 173u, m_pick, (uint32_t)level);
+    L4_LOG(4u, fn_pick, G2_FW_SINCE(2, 3, 0, 24, 180u, 173u), m_pick, (uint32_t)level);
     L4_SHORT(0x10400000u, t_pick, (uint32_t)level);
     if (level == 0u)
         return g2_wf_glasses_batt_0;
@@ -379,37 +405,59 @@ VFP void layout4_format_offset_5baef0(float tz_hours, char *buf, uint32_t size)
     (void)g2_audio_dump_snprintf(buf, size, s_offset_frac_fmt, sign, hours, frac);
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* "<weekday> <month> <day>" from the localized *_CAPS names (2.3.0.24 stock
+ * 0x5d7e56, added); weekday 0 = Sunday, month 1..12. */
+void layout4_format_date_text(uint32_t weekday, uint32_t month, int32_t day, char *buf, uint32_t size)
+{
+    const char *month_text;
+    const char *weekday_text;
+
+    if (buf == NULL || size == 0u)
+        return;
+    buf[0] = '\0';
+    if (weekday >= 7u || month - 1u >= 12u) {
+        L4_LOG(2u, fn_date, 420u, m_bad_date, weekday, month); /* 2.3.0.24 stock 0x5d7e80 */
+        L4_SHORT(0x08800000u, t_bad_date, weekday, month);
+        return;
+    }
+    month_text = audio_uart_page_45fffe(month_keys[month - 1u], audio_uart_page_460084(month_keys[month - 1u]));
+    weekday_text = audio_uart_page_45fffe(weekday_keys[weekday], audio_uart_page_460084(weekday_keys[weekday]));
+    (void)g2_audio_dump_snprintf(buf, size, s_date_fmt, weekday_text, month_text, day);
+}
+#endif
+
 /* Returns 1 when the block is a layout4 config with 1..3 clocks and matching
  * name/offset counts. */
 uint32_t layout4_cfg_valid_5bafc4(const g2_layout4_cfg_t *cfg)
 {
     if (cfg == NULL) {
-        L4_LOG(1u, fn_validate, 398u, m_cfg_null);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 436u, 398u), m_cfg_null);
         L4_SHORT(0x04000000u, t_cfg_null);
         return 0u;
     }
     if (cfg->kind != 4u) {
-        L4_LOG(1u, fn_validate, 403u, m_kind, (uint32_t)cfg->kind, 4u);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 441u, 403u), m_kind, (uint32_t)cfg->kind, 4u);
         L4_SHORT(0x04800000u, t_kind, (uint32_t)cfg->kind, 4u);
         return 0u;
     }
     if (cfg->clock_count == 0u) {
-        L4_LOG(1u, fn_validate, 411u, m_count_zero, LAYOUT4_MAX_CLOCKS);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 449u, 411u), m_count_zero, LAYOUT4_MAX_CLOCKS);
         L4_SHORT(0x04400000u, t_count_zero, LAYOUT4_MAX_CLOCKS);
         return 0u;
     }
     if (cfg->clock_count > LAYOUT4_MAX_CLOCKS) {
-        L4_LOG(1u, fn_validate, 416u, m_count_max, (uint32_t)cfg->clock_count, LAYOUT4_MAX_CLOCKS);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 454u, 416u), m_count_max, (uint32_t)cfg->clock_count, LAYOUT4_MAX_CLOCKS);
         L4_SHORT(0x04800000u, t_count_max, (uint32_t)cfg->clock_count, LAYOUT4_MAX_CLOCKS);
         return 0u;
     }
     if (cfg->name_count != cfg->clock_count) {
-        L4_LOG(1u, fn_validate, 421u, m_names, (uint32_t)cfg->name_count, (uint32_t)cfg->clock_count);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 459u, 421u), m_names, (uint32_t)cfg->name_count, (uint32_t)cfg->clock_count);
         L4_SHORT(0x04800000u, t_names, (uint32_t)cfg->name_count, (uint32_t)cfg->clock_count);
         return 0u;
     }
     if (cfg->offset_count != cfg->clock_count) {
-        L4_LOG(1u, fn_validate, 426u, m_offsets, (uint32_t)cfg->offset_count,
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 464u, 426u), m_offsets, (uint32_t)cfg->offset_count,
                (uint32_t)cfg->clock_count);
         L4_SHORT(0x04800000u, t_offsets, (uint32_t)cfg->offset_count, (uint32_t)cfg->clock_count);
         return 0u;

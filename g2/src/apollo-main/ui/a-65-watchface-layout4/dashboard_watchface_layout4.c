@@ -11,11 +11,15 @@
  * Ops table ROM 0x7140bc (g2_watchface_ops_kind4): create, deinit, set_x,
  * update_time, -, -, set_battery, -, set_ble, set_ring, set_ring_connected,
  * set_ring_battery.
+ * 2.3.0.24 (stock ops 0x740530): slot +0x10 is set_date (0x5d8b1c), and the
+ * first clock's lower label shows the date ("<weekday> <month> <day>") instead
+ * of its UTC offset (create 0x5d82f0).
  *
  * Floating point: the per-clock UTC offset is a float in hours; callees that
  * take it use the hard-float convention (profile g2-apollo-main-3). */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define VFP __attribute__((pcs("aapcs-vfp")))
 
@@ -64,6 +68,7 @@ extern float g2_layout4_tz_hours[LAYOUT4_MAX_CLOCKS];            /* RAM 0x20073f
 extern char g2_layout4_city_names[LAYOUT4_MAX_CLOCKS][32];       /* RAM 0x20072670 */
 
 extern const int32_t g2_layout4_slot_y[LAYOUT4_MAX_CLOCKS]; /* ROM 0x78a7b4 {6, 84, 168} */
+/* 2.3.0.24 stock 0x7c2d90: {6, 88, 162}. */
 extern const uint8_t g2_translate_lang_pair_font[];  /* ROM 0x7547b8 lv_font_t */
 extern const uint8_t g2_lv_font_754800[];            /* ROM 0x754800 lv_font_t */
 extern const uint8_t g2_layout4_local_icon_76c4a4[]; /* ROM 0x76c4a4 lv_image_dsc_t */
@@ -118,6 +123,14 @@ extern uint32_t ux_ring_mac_is_set_47d9c4(void);
 extern uint8_t ux_ring_connected_47d9cc(void);
 extern uint8_t dashboard_ring_battery_level_get_49c5bc(void);
 extern uint8_t ui_common_api_fn_00509f8e(void);        /* glasses battery percent */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* am_hal_rtc_time_t word layout as filled by service_time_current_calendar_get. */
+typedef struct {
+    uint32_t read_error, weekday, century, year, month, day, hour, minute, second, hundredths;
+} layout4_calendar_t;
+_Static_assert(offsetof(layout4_calendar_t, month) == 16u, "month at +16");
+extern void service_time_current_calendar_get(layout4_calendar_t *calendar); /* 2.3.0.24 stock 0x44b982 */
+#endif
 
 /* Same TU, neighbouring segment. */
 extern void lv_obj_set_style_pad_all_5bab2c(void *obj, uint32_t value, uint32_t selector);
@@ -133,6 +146,10 @@ extern void layout4_format_time_5bae52(const char *name, int32_t hour, int32_t m
                                        char *buf, uint32_t size);
 extern VFP void layout4_format_offset_5baef0(float tz_hours, char *buf, uint32_t size);
 extern uint32_t layout4_cfg_valid_5bafc4(const g2_layout4_cfg_t *cfg);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void layout4_format_date_text(uint32_t weekday, uint32_t month, int32_t day, char *buf,
+                                     uint32_t size); /* 2.3.0.24 stock 0x5d7e56 */
+#endif
 
 static const char module_tag[] = "dashboard.wf.l4"; /* ROM 0x7859a0 */
 static const char source_file[] =
@@ -223,12 +240,12 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
     uint8_t level;
 
     if (parent == NULL) {
-        L4_LOG(1u, 0x1ecu, parent_null);
+        L4_LOG(1u, G2_FW_SINCE(2, 3, 0, 24, 530u, 0x1ecu), parent_null);
         L4_SHORT(0x04000000u, parent_null_short);
         return -1;
     }
     if (layout4_cfg_valid_5bafc4(cfg) == 0u) {
-        L4_LOG(1u, 0x1f2u, cfg_invalid);
+        L4_LOG(1u, G2_FW_SINCE(2, 3, 0, 24, 536u, 0x1f2u), cfg_invalid);
         L4_SHORT(0x04000000u, cfg_invalid_short);
         return -1;
     }
@@ -242,7 +259,7 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
         audio_settings_copy_text(g2_layout4_city_names[i], cfg->names[i], 31u);
         g2_layout4_city_names[i][31] = '\0';
     }
-    L4_LOG(3u, 0x203u, align_msg, (uint32_t)g2_layout4_align_setting, (uint32_t)g2_layout4_clock_count);
+    L4_LOG(3u, G2_FW_SINCE(2, 3, 0, 24, 553u, 0x203u), align_msg, (uint32_t)g2_layout4_align_setting, (uint32_t)g2_layout4_clock_count);
     L4_SHORT(0x0c800000u, align_short, (uint32_t)g2_layout4_align_setting,
              (uint32_t)g2_layout4_clock_count);
 
@@ -335,13 +352,31 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
         audio_uart_page_43f506(obj, LV_SIZE_CONTENT);
         audio_uart_page_43f568(obj, LV_SIZE_CONTENT);
         audio_uart_page_44143e(obj, g2_lv_font_754800, 0u);
-        aeabi_memset_43c0e4(text, sizeof(text), 0);
-        layout4_format_offset_5baef0(g2_layout4_tz_hours[i], text, sizeof(text));
-        audio_uart_page_49942e(obj, text);
-        audio_uart_page_44140e(obj, audio_uart_page_44104c(0x555555u), 0u);
-        audio_uart_page_44142e(obj, 0xffu, 0u);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        /* 2.3.0.24 stock 0x5d8846: the first clock gets today's date (default text colour). */
+        if (i == 0) {
+            layout4_calendar_t now;
+            char date[32];
+
+            service_time_current_calendar_get(&now);
+            aeabi_memset_43c0e4(date, sizeof(date), 0);
+            layout4_format_date_text(now.weekday, now.month, (int32_t)now.day, date, sizeof(date));
+            audio_uart_page_49942e(obj, date);
+        } else
+#endif
+        {
+            aeabi_memset_43c0e4(text, sizeof(text), 0);
+            layout4_format_offset_5baef0(g2_layout4_tz_hours[i], text, sizeof(text));
+            audio_uart_page_49942e(obj, text);
+            audio_uart_page_44140e(obj, audio_uart_page_44104c(0x555555u), 0u);
+            audio_uart_page_44142e(obj, 0xffu, 0u);
+        }
         clock->offset_label = obj;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        layout4_place_5bab76(obj, y + (i == 0 ? 54 : 51)); /* 2.3.0.24 stock 0x5d858a: offsets at y + 51 */
+#else
         layout4_place_5bab76(obj, y + 54);
+#endif
 
         layout4_refresh_clock_5bb208((uint32_t)i, now_hour, now_minute);
     }
@@ -366,7 +401,7 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
     audio_uart_page_43ded4(g2_layout4_battery_icon, LV_OBJ_FLAG_ADV_HITTEST);
     audio_uart_page_43dfa4(g2_layout4_battery_icon, LV_OBJ_FLAG_SCROLLABLE);
     level = ui_common_api_fn_00509f8e();
-    L4_LOG(4u, 0x2b4u, battery_msg, (uint32_t)level);
+    L4_LOG(4u, G2_FW_SINCE(2, 3, 0, 24, 740u, 0x2b4u), battery_msg, (uint32_t)level);
     L4_SHORT(0x10400000u, battery_short, (uint32_t)level);
     audio_uart_page_498680(g2_layout4_battery_icon, layout4_glasses_battery_dsc_5baba6(level));
 
@@ -387,7 +422,7 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
                          286 - audio_uart_lv_obj_height_43fdda(g2_layout4_status_row));
     layout4_set_ble_icon_5bb1cc(ble);
 
-    L4_LOG(3u, 0x2ceu, created_msg, x, ble);
+    L4_LOG(3u, G2_FW_SINCE(2, 3, 0, 24, 766u, 0x2ceu), created_msg, x, ble);
     L4_SHORT(0x0c800000u, created_short, x, ble);
     return 0;
 }
@@ -420,6 +455,24 @@ void layout4_update_time_5bbb1c(uint32_t unused, int32_t minute, int32_t hour)
     for (int32_t i = 0; i < (int32_t)g2_layout4_clock_count; i++)
         layout4_refresh_clock_5bb208((uint32_t)i, hour, minute);
 }
+
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* Ops slot +0x10 (2.3.0.24 stock 0x5d8b1c, added): redraws the first clock's
+ * date label; the fourth (date format) argument is ignored. */
+void layout4_set_date(uint32_t weekday, uint32_t month, uint32_t day, uint32_t date_format)
+{
+    void *label = g2_layout4_clocks[0].offset_label;
+    char date[32];
+
+    (void)date_format;
+    if (label == NULL || audio_terminal_ui_object_valid_43e2ea(label) == 0u)
+        return;
+    aeabi_memset_43c0e4(date, sizeof(date), 0);
+    layout4_format_date_text(weekday, month, (int32_t)day, date, sizeof(date));
+    if (date[0] != '\0')
+        audio_uart_page_49942e(label, date);
+}
+#endif
 
 void layout4_set_battery_5bbb40(uint8_t level)
 {

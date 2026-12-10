@@ -833,3 +833,30 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 19:50 CST: layout4 world clocks (date label, set_date op, slot_y, lines)
+
+- layout4_create (2.3.0.24 stock 0x5d82f0): the first clock's lower label now shows today's date
+  (service_time_current_calendar_get, then layout4_format_date_text into a 32-byte buffer, default text colour)
+  instead of its UTC offset; the other clocks' offset labels move from y + 54 to y + 51 (stock 0x5d858a). The rest of
+  create is unchanged (the 0x441928 call is the same text-align setter, shifted +0x744 like its neighbours). Log
+  lines 530/536/553/740/766.
+- Added layout4_format_date_text (2.3.0.24 stock 0x5d7e56): "%s %s %d" from the localized ID_DASHBOARD_*_CAPS
+  weekday (table 0x7a00a8, Sunday first) and month (table 0x763428) names; bad weekday/month logs at line 420
+  (cflags 0x8800000) and leaves the buffer empty.
+- Added layout4_set_date (2.3.0.24 stock 0x5d8b1c), ops slot +0x10 of the kind4 table (stock ops 0x740530); it
+  redraws clocks[0].offset_label when the formatted text is non-empty.
+- g2_layout4_slot_y is {6, 88, 162} in 2.3.0.24 (stock 0x7c2d90).
+- Helpers: layout4_pick_g_battery_dsc line 180 and layout4_validate_cfg lines 436..464 (2.3.0.24 stock 0x5d7a52 and
+  0x5d7f48).
+- deinit is unchanged in 2.3.0.24 (same size, clears the whole clocks array).
+- The edit script is v230024/edits/e17a.py (dry-run first, then all four files written together). qb-a71 green;
+  line/immediate check OK (530, 536, 553, 740, 766, 51/54, 420, 0x8800000, 180, 436..464); the calendar/date
+  sequence matches the stock frame (weekday +4, month +16, day +20); the slot_y and ops table data bytes were checked
+  in the 2.3.0.24 ELF.
+- Tracker (track6-ae): changed-todo 232 -> 231, changed-done 235 -> 236, const-todo 86 -> 84, const-done 67 -> 69,
+  added covered 64 -> 66 of 120. No layout4 rows are left.
+- Bar u25 (19:48-20:00 CST, log v230024/bar-u25.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).

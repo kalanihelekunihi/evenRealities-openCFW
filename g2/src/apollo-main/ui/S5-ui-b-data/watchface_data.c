@@ -12,6 +12,7 @@
  * watchface_image_assets_data.c. The clock fonts (ROM 0x754794 / 0x7547dc /
  * 0x754800 lv_font_t) are not defined: g2/src has no font-asset convention. */
 #include <stdint.h>
+#include "../../include/g2_fw_version.h"
 #include <stddef.h>
 #include "../a-63-watchface-layout1/dashboard_watchface_layout1.h"
 
@@ -115,4 +116,5 @@ char g2_layout4_offset_frac_200744b8[4]; /* RAM 0x200744b8 "%02d" scratch */
 uint8_t g2_layout4_align_setting;        /* RAM 0x20074fae */
 uint8_t g2_layout4_clock_count;          /* RAM 0x20074faf */
 /* ROM 0x78a7b4: slot y per clock. */
-const int32_t g2_layout4_slot_y[3] = {6, 84, 168};
+/* 2.3.0.24 stock 0x7c2d90: {6, 88, 162}. */
+const int32_t g2_layout4_slot_y[3] = {6, G2_FW_SINCE(2, 3, 0, 24, 88, 84), G2_FW_SINCE(2, 3, 0, 24, 162, 168)};
