@@ -190,17 +190,17 @@ static uint32_t send_response(const char *function, uint32_t log_line, uint32_t 
 
 uint32_t module_configure_response_inquiry_cmd_471224(uint8_t magic)
 {
-    return send_response(inquiry_fn, G2_FW_SINCE(2, 2, 8, 4, 0x6eu, 0x6cu), G2_FW_SINCE(2, 2, 8, 4, 0x77u, 0x75u), GC_CMD_SYNC_INFO, magic, 0);
+    return send_response(inquiry_fn, G2_FW_SINCE(2, 3, 2, 14, 118u, G2_FW_SINCE(2, 2, 8, 4, 0x6eu, 0x6cu)), G2_FW_SINCE(2, 3, 2, 14, 127u, G2_FW_SINCE(2, 2, 8, 4, 0x77u, 0x75u)), GC_CMD_SYNC_INFO, magic, 0);
 }
 
 uint32_t module_dashboard_auto_close_response_inquiry_cmd_47132c(uint8_t magic)
 {
-    return send_response(auto_close_inquiry_fn, G2_FW_SINCE(2, 2, 8, 4, 0x88u, 0x86u), G2_FW_SINCE(2, 2, 8, 4, 0x93u, 0x91u), GC_CMD_AUTO_CLOSE_INQUIRY, magic, 1);
+    return send_response(auto_close_inquiry_fn, G2_FW_SINCE(2, 3, 2, 14, 144u, G2_FW_SINCE(2, 2, 8, 4, 0x88u, 0x86u)), G2_FW_SINCE(2, 3, 2, 14, 155u, G2_FW_SINCE(2, 2, 8, 4, 0x93u, 0x91u)), GC_CMD_AUTO_CLOSE_INQUIRY, magic, 1);
 }
 
 uint32_t module_dashboard_auto_close_response_set_cmd_47142a(uint8_t magic)
 {
-    return send_response(auto_close_set_fn, G2_FW_SINCE(2, 2, 8, 4, 0xa2u, 0xa0u), G2_FW_SINCE(2, 2, 8, 4, 0xadu, 0xabu), GC_CMD_AUTO_CLOSE_SET, magic, 1);
+    return send_response(auto_close_set_fn, G2_FW_SINCE(2, 3, 2, 14, 170u, G2_FW_SINCE(2, 2, 8, 4, 0xa2u, 0xa0u)), G2_FW_SINCE(2, 3, 2, 14, 181u, G2_FW_SINCE(2, 2, 8, 4, 0xadu, 0xabu)), GC_CMD_AUTO_CLOSE_SET, magic, 1);
 }
 
 void system_language_save_to_flash_471554(void)

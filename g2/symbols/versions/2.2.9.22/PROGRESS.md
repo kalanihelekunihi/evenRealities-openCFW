@@ -3968,7 +3968,7 @@ already handled for 2.2.9.22 only; the older builds are untouched (byte-identica
   - 2.2.6.10: 0x5b05d0 / 0x5cf67a / 0x5cf7ee
   - 2.2.7.14: 0x5b694c / 0x5d59f6 / 0x5d5b6a
   - 2.2.8.4: 0x5b6984 / 0x5d5a2e / 0x5d5ba2
-- Item 13 (checked Dec 10 09:45 CST, read-only; no build change in any version). Table address and its only
+- Item 13 (checked Dec 10 09:40 CST, read-only; no build change in any version). Table address and its only
   nearby literals (both belong to the neighbouring objects):
   - 2.2.6.10: table 0x78f514; literals 0x4abc50 / 0x4abc58 (table -8 / -4), 0x5355a4 (table +0x1c)
   - 2.2.7.14: table 0x797bac; literals 0x4ad964 / 0x4ad96c (table -8 / -4), 0x53ae94 (table +0x1c)

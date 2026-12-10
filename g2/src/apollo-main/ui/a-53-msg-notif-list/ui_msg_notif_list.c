@@ -244,7 +244,7 @@ void message_notify_page_init_55225c(void *page)
             (void)compress_log_output(0x04000000u, root_null_short, root_null_short);
         return;
     }
-    ensure_event_fifo(fn_page_init, 0x886u);
+    ensure_event_fifo(fn_page_init, G2_FW_SINCE(2, 3, 2, 14, 2186u, 0x886u));
     g2_msg_notif_anim_busy = 0u;
     (void)aeabi_memset_43c0e4(ui, sizeof(*ui), 0);
     msg_tile_binding_init_54ff36();

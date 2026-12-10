@@ -443,7 +443,7 @@ Left (credit232-todo log-unres 3):
   mutex init failed" / "acquire failed: %d" / "release failed: %d"; ours (registry_ring_connect_mutex_5e438e.c) is
   still the 2.2.9.22 form for 230 too. A 230 stock mismatch: its own post-tag commit next.
 - _nvdbUpdataSensorCaldata: our function is not linked in the 2.3.2.14 ELF (no caller); to be traced.
-  Traced Dec 10 09:45 CST: stock has no caller either; it is reached only from an unread 7-entry pointer table
+  Traced Dec 10 09:40 CST: stock has no caller either; it is reached only from an unread 7-entry pointer table
   (old-version item 13 in 2.2.9.22 PROGRESS.md). No build change.
   - 2.3.2.14: table 0x7f061c, _nvdbUpdataSensorCaldata 0x529c24.
 
@@ -481,3 +481,26 @@ Gate (moved-address, scratch/movegate2.py on the quick-build ELFs; mg2-232-b22.o
 
 Later (registry work): our 0x113 context in the 2.3.2.14 build keeps the values of the older stock builds.
 - 2.3.2.14 stock: app 0x113 has its name set (0x7eeabc); app 0x117 carries what app 0x113 held before.
+
+## credit232 str-todo / cmp-todo walk, batch 1 (2026-12-10 09:50 CST)
+
+credit232.py re-run after the A commit (scratch/credit232-0714.out kept): log-done 266, equiv 33, str-todo 27,
+const-real 36, cmp-todo 4, log-unres 1 (_nvdbUpdataSensorCaldata: not linked, stock has no caller either; old-version
+item 13). Every str-todo / cmp-todo row read with scratch/showrow.py (scratch/showrow-todo-a.out). Most "strings"
+deltas are tail data decoded as text; the real deltas found so far are 2.3.2.14 log lines our source did not have:
+- display_refresh / display_close / display_close_all (app/slave-send/display_slave_send.c): 1194 / 1224 / 1252.
+  - 2.3.2.14 stock: 0x445ea8 / 0x445fa0 / 0x44608c (display_startup 0x445dc4 already had 1164).
+- ModuleConfigureService_response_inquiry_cmd, ModuleDashboardAutoCloseValueService_response_inquiry_cmd /
+  _response_set_cmd (app/p-03-general-configure/general_configure.c): 118 / 127, 144 / 155, 170 / 181.
+  - 2.3.2.14 stock: 0x47838e, 0x478498, 0x478596.
+- message_notify_page_init FIFO failure (ui/a-53-msg-notif-list/ui_msg_notif_list.c): 2186.
+  - 2.3.2.14 stock: 0x576514 (site 0x57659c).
+Checked in our 2.3.2.14 ELF (qb-b23): each line is the immediate passed by its function; 922 / 1010 / 230 bins
+identical to the w17 refs.
+
+Not changed here (later steps):
+- inputEventDataHandler (FUN_00444e40; 2.3.2.14 stock body 680 bytes, lines 763..799) and teleprompt_file_list_update
+  ("file list unavailable", line 35): large-function step.
+- ui_display_thread_startup lwrb-init failure log: not modelled in any version (existing note in service_prepare0.c).
+- FUN_005e6736 "Encoding failed: %s" 141 / 208 / 240: same lines in 2.3.0.24 and 2.3.2.14; ours passes them through
+  log_encode_failed (ourlog does not resolve helper sites).
