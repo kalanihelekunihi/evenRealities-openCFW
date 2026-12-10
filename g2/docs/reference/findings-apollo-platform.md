@@ -86,6 +86,14 @@ byte hashes. The broad ranges still need boundary review before the symbol
 census can be corrected; these counts do not establish pseudocode coverage.
 [First-release symbol census delta](../../evidence/g2-apollo-22714-symbol-census-delta.json)
 
+The four following stock release comparisons also have raw-byte-verified
+symbol-census differences. The first two boundaries have 6/7 and 7/1
+generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
+2.2.10.10-to-2.3.0.24 boundaries have 57/231 and 60/375 respectively.
+These are differences between a heuristic port and maintained tables;
+each affected boundary needs review before changing either table.
+[Following early-release census deltas](../../evidence/g2-apollo-early-release-symbol-census-deltas.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`
