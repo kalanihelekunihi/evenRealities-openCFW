@@ -258,6 +258,12 @@ separate push and return pairs, matching reviewed 2.2.7.14
 functions shifted by `0x24`.
 [2.2.8.4 PMIC setters boundary review](../../evidence/g2-apollo-2284-pmic-setters-boundary-review.json)
 
+The broad 2.2.8.4 line-view row
+`0x005901D0..0x005907B4` contains ten functions matching the
+reviewed 2.2.7.14 boundaries shifted by `0x38`. A four-byte gap and
+the trailing data region remain outside their function rows.
+[2.2.8.4 line-view boundary review](../../evidence/g2-apollo-2284-line-view-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scope": "Ten stock 2.2.8.4 Apollo teleprompt line-view function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+  "functions": [
+    {
+      "start": "0x005901D0",
+      "end": "0x0059020C",
+      "name": "line_view_find",
+      "stock_sha256": "f94857f1931a665cd63f6368039320e4bbd678db8a1a79e522dc2f38c9287938",
+      "old_address": "0x00590198"
+    },
+    {
+      "start": "0x0059020C",
+      "end": "0x00590238",
+      "name": "line_view_alloc",
+      "stock_sha256": "e615a3b1573c7e41340c4fb50494dde6cfcca55652016dc8761e34508e98e32b",
+      "old_address": "0x005901D4"
+    },
+    {
+      "start": "0x00590238",
+      "end": "0x005902BA",
+      "name": "line_view_apply_highlight",
+      "stock_sha256": "3f61c65517a0dcce9257344aa259ef427192a466e032a39de9c7bbc4665dd02e",
+      "old_address": "0x00590200"
+    },
+    {
+      "start": "0x005902BA",
+      "end": "0x005902E8",
+      "name": "line_view_load",
+      "stock_sha256": "738473ea0b4d9c27551428f9b829bb2e856af58224c68a728ec44660c439ed87",
+      "old_address": "0x00590282"
+    },
+    {
+      "start": "0x005902E8",
+      "end": "0x0059048C",
+      "name": "teleprompt_line_view_create",
+      "stock_sha256": "4951e69a78af2e74ab979fb930cef3854d2260ea1a4e050ed36a395602c7ab33",
+      "old_address": "0x005902B0"
+    },
+    {
+      "start": "0x0059048C",
+      "end": "0x0059051C",
+      "name": "teleprompt_line_view_set_total",
+      "stock_sha256": "58ff41f53a6cff29c943459194fc4bd96152438d8e759104dc833338c7d5778a",
+      "old_address": "0x00590454"
+    },
+    {
+      "start": "0x00590520",
+      "end": "0x005906C6",
+      "name": "teleprompt_line_view_rebalance",
+      "stock_sha256": "b0f19d8b9a024bf7b900e5d9cf7903a567d1210ca7db4bbafb7eeeca8cbd638d",
+      "old_address": "0x005904E8"
+    },
+    {
+      "start": "0x005906C6",
+      "end": "0x0059070C",
+      "name": "teleprompt_line_view_on_page_loaded",
+      "stock_sha256": "7e38b5266b1adabc4bcc6389ff103733a3deaa7b7db1b0d56dcfc513b5a8a267",
+      "old_address": "0x0059068E"
+    },
+    {
+      "start": "0x0059070C",
+      "end": "0x00590740",
+      "name": "teleprompt_line_view_refresh_highlight",
+      "stock_sha256": "1030edcf41af489bcc1e330f01bf916480ab53e5a01d3ae5b6e746d8c9b23bf9",
+      "old_address": "0x005906D4"
+    },
+    {
+      "start": "0x00590740",
+      "end": "0x0059075E",
+      "name": "teleprompt_line_view_is_near",
+      "stock_sha256": "f949925b32d6c528aac0856f7cc87b65e32dfa7738cdb3d420d146e13d328bef",
+      "old_address": "0x00590708"
+    }
+  ],
+  "data_gaps": [
+    {
+      "start": "0x0059051C",
+      "end": "0x00590520",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "start": "0x0059075E",
+      "end": "0x005907B4",
+      "sha256": "6f75903cb83b196c8d9d36cae31c35d9ff78095f30b34935096fcc60b0b4977a"
+    }
+  ],
+  "review": [
+    "All ten functions correspond by name, span, and order to the reviewed 2.2.7.14 line-view functions shifted by 0x38.",
+    "The adjacent release diff classifies all ten as moved with call-graph consistency.",
+    "Every function and recorded data gap was hashed against the extracted 2.2.8.4 stock image."
+  ],
+  "limits": [
+    "This local function-boundary port is not full pseudocode or C-source proof.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
