@@ -276,6 +276,14 @@ helpers, each matching its reviewed 2.2.7.14 span shifted by
 `0x38`.
 [2.2.8.4 PMIC common-helper boundary review](../../evidence/g2-apollo-2284-pmic-common-boundary-review.json)
 
+The 2.2.8.4 teleprompt CLI starts at its prologue
+`0x00587AAC`, after six bytes of preceding data, and ends at
+`0x00587E34`. The separate legalregulatory handler runs through
+`0x00587E4E`. Later, `Teleprompt_common_data_handler` spans
+`0x0058F88A..0x0058F9D4`; the two old starts inside it were
+interior fragments.
+[2.2.8.4 teleprompt boundary review](../../evidence/g2-apollo-2284-teleprompt-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

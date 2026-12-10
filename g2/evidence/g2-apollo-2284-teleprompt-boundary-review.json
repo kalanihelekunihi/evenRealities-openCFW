@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.8.4 Apollo teleprompt CLI and common-data handler boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+  "functions": [
+    {
+      "start": "0x00587AAC",
+      "end": "0x00587E34",
+      "name": "prvCommand_teleprompt",
+      "stock_sha256": "c854575b31055a73b61b8d48cc412d279aaa9554175f05d9dfa0c237d688dcd9",
+      "old_address": "0x00587A88"
+    },
+    {
+      "start": "0x00587E34",
+      "end": "0x00587E4E",
+      "name": "prvCommand_legalregulatory",
+      "stock_sha256": "4e696af933658c4317e5714b95e0bb680daadf712749337017ed6ef900408273",
+      "old_address": "0x00587E10"
+    },
+    {
+      "start": "0x0058F88A",
+      "end": "0x0058F9D4",
+      "name": "Teleprompt_common_data_handler",
+      "stock_sha256": "431c0c053e77f55761734f61875d6a0d332653775be8ad19a44fdf5a01c58326",
+      "old_address": "0x0058F852"
+    }
+  ],
+  "preceding_cli_data_gap": {
+    "start": "0x00587AA6",
+    "end": "0x00587AAC",
+    "sha256": "a4f458a046ed53cd011fa197b8046822eac7eed4894981e9534b53eca522e0a7"
+  },
+  "review": [
+    "The CLI command prologue is at 0x00587AAC; the old maintained start six bytes earlier is literal/string data after the previous return.",
+    "The CLI command returns at 0x00587E30, and the legalregulatory handler starts at 0x00587E34 with its own push and returns at 0x00587E4C.",
+    "The common-data handler begins with push at 0x0058F88A. Maintained starts 0x0058F8C4 and 0x0058F916 are interior instructions in that handler.",
+    "All three functions correspond to reviewed 2.2.7.14 functions and are classified as moved with call-graph consistency by the adjacent release diff."
+  ],
+  "limits": [
+    "These local boundaries do not establish complete pseudocode or C-source coverage.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
