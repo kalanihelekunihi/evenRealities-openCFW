@@ -6361,7 +6361,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005642DE	0x00564322	68	npmx_charger_discharging_current_get	npmx/drivers/src/npmx_charger.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005642BA	08ec183e0d7314b687c653f791b7a6545863c0b973d825c66f20fb2234dc7bf9
 0x00564322	0x0056433E	28	npmx_charger_termination_normal_voltage_set	g2-npmx	Strong	2.2.8.4: moved from 2.2.7.14 0x005642FE	97c65580d8cf66349f4a61031805463de6dccd9bee8d4c630fec657432816a3e
 0x0056433E	0x0056435A	28	npmx_charger_termination_warm_voltage_set	g2-npmx	Strong	2.2.8.4: moved from 2.2.7.14 0x0056431A	28fcda8b7aa177a841bb0d385eeec78c7d9f7ca08211517435f523a18d44ecac
-0x0056435A	0x0056439A	64	FUN_00564336		Unverified	2.2.8.4: moved from 2.2.7.14 0x00564336	d7a1f2dba3d4f8f637fd8e6ee97460c418ad00c276ce388d3279c83fe6bc22c1
+0x0056435A	0x0056436A	16	npmx_charger_cold_temperature_set	third-party/upstream/npmx/drivers/src/npmx_charger.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00564336	efb0e0eb53cbb664146907017cd4dd803f6f00167feee2e864c96a2efa4e5ba7
+0x0056436A	0x0056437A	16	npmx_charger_cool_temperature_set	third-party/upstream/npmx/drivers/src/npmx_charger.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00564346	3c0210118b18be6baf4fb444d575aad9042f32343d08534024baa5140da8f8b5
+0x0056437A	0x0056438A	16	npmx_charger_warm_temperature_set	third-party/upstream/npmx/drivers/src/npmx_charger.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00564356	2582f7c95d5ac0ed099bef19ef719b81dd0c9daa017d287e20faa46717950461
+0x0056438A	0x0056439A	16	npmx_charger_hot_temperature_set	third-party/upstream/npmx/drivers/src/npmx_charger.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00564366	1deda6c7abddc28ad9cc5c5d73090b6a7c29734e017ba722edc0b08c792e269f
 0x0056439A	0x005643AE	20	npmx_charger_status_get	g2-npmx	Strong	2.2.8.4: moved from 2.2.7.14 0x00564376	ce2f42c2d7175571d2391515603679adbbe4bb0a5aa912c2ac56873968822dfe
 0x005643AE	0x00564484	214	FUN_0056438a		Unverified	2.2.8.4: moved from 2.2.7.14 0x0056438A	c89d1532afdbb893bdf5ddb09e939ce3ab27ea31fe62c0427b06cbe97fcd2bac
 0x00564484	0x005644A0	28	task_trigger	npmx/drivers/src/npmx_timer.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00564460	ad24325f8402b6be1ea6927fa52ab1917e7505f77e1a44186c4a9b69c5a187b9
@@ -6391,7 +6394,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005647FE	0x00564872	116	npmx_adc_ntc_config_set	g2-npmx	Strong	2.2.8.4: moved from 2.2.7.14 0x005647DA	31c3cc2530bea45a5e476f9ca0dec781dd33576d7169d35dbfda992120ac3712
 0x00564872	0x005648C8	86	npmx_adc_ntc_config_get	npmx/drivers/src/npmx_adc.c	Strong	2.2.8.4: moved from 2.2.7.14 0x0056484E	96b439b0a30c2bb0e1787df63eeefc34efdb7badff0926a948c036187fc876ec
 0x005648C8	0x00564964	156	npmx_adc_meas_all_get	g2-npmx	Strong	2.2.8.4: moved from 2.2.7.14 0x005648A4	f0f0bf10ca8dd806dbda560437ce442564977d191bdcffcec2eb93430ca778d1
-0x00564964	0x00564A14	176	FUN_00564940		Unverified	2.2.8.4: moved from 2.2.7.14 0x00564940	82df746f88358470eb8e347d69c8511eef3022ad2c0b4f6e8ba849c6e0cd2409
+0x00564964	0x005649B8	84	npmx_adc_ntc_meas_interval_set	third-party/upstream/npmx/drivers/src/npmx_adc.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00564940	968718520de5609ab410ff3b92526a600073a53208637ecd7d32ca6474b01477
+0x005649B8	0x00564A14	92	npmx_adc_die_temp_meas_interval_set	third-party/upstream/npmx/drivers/src/npmx_adc.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00564994	b23799236b2fe093ba38f5bdca3a4b87a76f33c6fe1bcfba979c609a62fc96fb
 0x00564A14	0x00564A3C	40	npmx_adc_ibat_meas_enable_set	g2-npmx	Strong	2.2.8.4: moved from 2.2.7.14 0x005649F0	5209b264077e98285cf48fb0085a156d4105f37bc450df5ec2c31ac9b51da287
 0x00564A70	0x00564B66	246	nrf_fuel_gauge_ext_state_update	g2/src/apollo-main/drivers/power/npm1300/battery-model/g2c_nrf_fuel_gauge_shim.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00564A4C	834b76758125fd0e1786b3fecf6b6cf7277bd8d607982a0b6d07fdeac732010a
 0x00564B6C	0x00564C98	300	nrf_fuel_gauge_process	g2/src/apollo-main/drivers/power/npm1300/battery-model/g2c_nrf_fuel_gauge_shim.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00564B48	11f3de5288607c6fcb5b4de7d5acc17786b2296234ad06a7d62d3f313ff5d8e3

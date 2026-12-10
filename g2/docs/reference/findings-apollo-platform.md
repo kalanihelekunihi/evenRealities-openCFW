@@ -252,6 +252,12 @@ helpers. Their boundaries and order match the reviewed 2.2.7.14
 helpers shifted by `0x24`.
 [2.2.8.4 FlashDB boundary review](../../evidence/g2-apollo-2284-flashdb-boundary-review.json)
 
+Two 2.2.8.4 PMIC aggregates contained four charger temperature
+setters and two ADC measurement interval setters. All six have
+separate push and return pairs, matching reviewed 2.2.7.14
+functions shifted by `0x24`.
+[2.2.8.4 PMIC setters boundary review](../../evidence/g2-apollo-2284-pmic-setters-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

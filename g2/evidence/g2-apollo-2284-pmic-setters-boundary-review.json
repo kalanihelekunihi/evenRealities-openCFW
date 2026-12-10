@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "scope": "Six stock 2.2.8.4 Apollo PMIC charger and ADC function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+  "functions": [
+    {
+      "start": "0x0056435A",
+      "end": "0x0056436A",
+      "name": "npmx_charger_cold_temperature_set",
+      "stock_sha256": "efb0e0eb53cbb664146907017cd4dd803f6f00167feee2e864c96a2efa4e5ba7",
+      "old_address": "0x00564336"
+    },
+    {
+      "start": "0x0056436A",
+      "end": "0x0056437A",
+      "name": "npmx_charger_cool_temperature_set",
+      "stock_sha256": "3c0210118b18be6baf4fb444d575aad9042f32343d08534024baa5140da8f8b5",
+      "old_address": "0x00564346"
+    },
+    {
+      "start": "0x0056437A",
+      "end": "0x0056438A",
+      "name": "npmx_charger_warm_temperature_set",
+      "stock_sha256": "2582f7c95d5ac0ed099bef19ef719b81dd0c9daa017d287e20faa46717950461",
+      "old_address": "0x00564356"
+    },
+    {
+      "start": "0x0056438A",
+      "end": "0x0056439A",
+      "name": "npmx_charger_hot_temperature_set",
+      "stock_sha256": "1deda6c7abddc28ad9cc5c5d73090b6a7c29734e017ba722edc0b08c792e269f",
+      "old_address": "0x00564366"
+    },
+    {
+      "start": "0x00564964",
+      "end": "0x005649B8",
+      "name": "npmx_adc_ntc_meas_interval_set",
+      "stock_sha256": "968718520de5609ab410ff3b92526a600073a53208637ecd7d32ca6474b01477",
+      "old_address": "0x00564940"
+    },
+    {
+      "start": "0x005649B8",
+      "end": "0x00564A14",
+      "name": "npmx_adc_die_temp_meas_interval_set",
+      "stock_sha256": "b23799236b2fe093ba38f5bdca3a4b87a76f33c6fe1bcfba979c609a62fc96fb",
+      "old_address": "0x00564994"
+    }
+  ],
+  "review": [
+    "Four charger temperature setters and two ADC measurement interval setters each have their own push prologue and pop-to-pc return.",
+    "Every function is exactly 0x24 later than its reviewed 2.2.7.14 counterpart, and the adjacent release diff classifies all six as moved with call-graph consistency.",
+    "All six 2.2.8.4 stock-byte spans match their recorded SHA-256 values."
+  ],
+  "limits": [
+    "This local split does not establish complete pseudocode or C-source coverage.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
