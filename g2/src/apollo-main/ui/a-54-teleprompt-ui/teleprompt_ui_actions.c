@@ -312,8 +312,13 @@ static const char s_window[] =
 #endif
 
 static const char fn_list_update[] = "teleprompt_ui_action_file_list_update"; /* ROM 0x74f2bc */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+static const char m_menu_null[] = "Menu page or file list is NULL"; /* 2.3.2.14 ROM 0x7bfd6c */
+static const char s_menu_null[] = "[teleprompt.ui]Menu page or file list is NULL"; /* 2.3.2.14 ROM 0x78c0d4 */
+#else
 static const char m_menu_null[] = "Menu page is NULL"; /* ROM 0x783f50 */
 static const char s_menu_null[] = "[teleprompt.ui]Menu page is NULL"; /* ROM 0x75b0c4 */
+#endif
 static const char m_button_failed[] = "Failed to create button for: %s"; /* ROM 0x766150 */
 static const char s_button_failed[] = "[teleprompt.ui]Failed to create button for: %s"; /* ROM 0x739524 */
 static const char m_list_updated[] = "File list updated with %d items"; /* ROM 0x766170 */
@@ -541,7 +546,13 @@ void *teleprompt_ui_button_create_5555a4(void *parent, const void *icon, const c
 /* Stock 0x555710: number of files in the list. */
 uint16_t teleprompt_ui_file_count_555710(void)
 {
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x5797e0: 0 while the list is not allocated. */
+    const g2_teleprompt_file_list_t *list = teleprompt_file_list_get();
+    return list != NULL ? list->count : 0u;
+#else
     return teleprompt_file_list_get()->count;
+#endif
 }
 
 /* Stock 0x55571a (2.2.7.14 0x55adee, difft v22714-h): menu list scroll begin/end toggles the busy flag. */
@@ -878,9 +889,10 @@ int32_t teleprompt_ui_action_file_list_update_555d18(uint8_t state, uint32_t arg
     (void)state;
     (void)arg;
 
-    if (ui->menu_page == 0) {
+    /* 2.3.2.14 0x579ce8: also fails while the file list is not allocated (line 1307). */
+    if (ui->menu_page == 0 || (G2_FW_AT_LEAST(2, 3, 2, 14) && list == NULL)) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_list_update, G2_FW_SINCE(2, 2, 9, 22, 0x517u, G2_FW_SINCE(2, 2, 7, 14, 0x436u, 0x57cu)), m_menu_null);
+            audio_log_extended(1u, module_tag, source_file, fn_list_update, G2_FW_SINCE(2, 3, 2, 14, 1307u, G2_FW_SINCE(2, 2, 9, 22, 0x517u, G2_FW_SINCE(2, 2, 7, 14, 0x436u, 0x57cu))), m_menu_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, s_menu_null, s_menu_null);
         return -1;

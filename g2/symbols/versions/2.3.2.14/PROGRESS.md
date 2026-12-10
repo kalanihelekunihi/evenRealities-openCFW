@@ -594,3 +594,59 @@ Checked by hand, not changes (credit232 inputs scratch/cmpok-2.3.2.14.tsv and sc
 - WearDetect_DataHandler, APP_IsLocalSlaveAsCmdRole, smpSmExecute, common_text_event_callback,
   conversate_action_prep_note_list_update, APP_BleRingSendDataMsg, FUN_005e6736: the string deltas are pool words
   after the final return.
+
+## Teleprompt heap cluster: line cache and file list on the file heap (2026-12-10 11:05 CST)
+
+2.3.2.14 moves the two big teleprompt buffers from .bss to the file heap (malloc 0x47ec6a / free 0x47ecae) for the
+life of the app. Mapped from the stock bytes (2.3.0.24 -> 2.3.2.14):
+- Line cache: ctx is a pointer at RAM 0x20078038 (0x52fc bytes), mutex 0x2007803c, timer 0x20078040.
+  The old static context was at 0x20103424. 22 functions pair 0x5aa680..0x5ab8d4 -> 0x5b63b0..0x5b77d8 (timer_stop 0x5aafc2 -> 0x5b6d5e,
+  deinit 0x5ab1d0 -> 0x5b70c8).
+- 0x5b6d70 teleprompt_line_cache_alloc (name from its fn string 0x7ce4b4): creates the mutex when missing (line 377,
+  the mutex string that 2.3.0.24 logged from init), takes the lock, mallocs and zeroes the context once, unlocks;
+  a failed malloc logs line 393 "line cache allocation failed: bytes=%u" (21244) and is fatal.
+- 0x5b6e7c (no string; we call it teleprompt_line_cache_free): under the lock, timer_stop, free(ctx), ctx = NULL.
+- 0x5b6d5e is the moved line_cache_preload_timer_stop (osTimerStop), not new code.
+- line_cache_lock returns 0 (2.3.0.24: 1) when there is no mutex. init no longer creates the mutex; after the lock
+  it needs the context (line 424 "line cache not allocated at startup", unlock first) and stops the preload timer
+  before the memset. deinit no longer deletes the timer or the mutex. on_page_data, get_line, page_loaded,
+  set_focus and deinit add "ctx == NULL ||" to their initialized checks; the timer callback gets a new
+  unlock-and-return when ctx is NULL or not initialized. The helpers only go through the pointer.
+- File list: pointer at RAM 0x20078034 (0xf54 bytes; the old static list was at 0x201024d0). 0x5b5754
+  teleprompt_file_list_alloc (fn string 0x7ce214): malloc and zero once, line 18 on failure, then fatal; returns 1.
+  0x5b57d0 teleprompt_file_list_free. 0x5b57e0 update now returns 0 with line 35 "file list unavailable" when the
+  source or the list is NULL (the old "file_list is NULL" string and line 14 are gone), else 1. reset only clears
+  an allocated list; get returns the pointer.
+- Callers: teleprompt_action_app_start (0x5b193c) allocates both when the UI is idle or on the menu; on failure it
+  frees both and fails with line 181. Teleprompt_ui_event_handler startup (0x5b3c94) sets the root, then allocates
+  both; on failure line 396, UI state 3 (+0x1ac), status 0x0104 (ROM 0x7f07e2) to the phone, controller state 0
+  and RequestDisplayStop(6, 0, 0, 0); the UI FSM handler only runs after both allocations (2.3.0.24 ran it before
+  the root assignment). Exit frees the file list and then the line cache after ui_deinit. The file-list action
+  fails when update returns 0. The file-count getter returns 0 without a list, and the UI file-list update fails
+  with line 1307 "Menu page or file list is NULL" (it was line 1303 "Menu page is NULL").
+- Fatal path, checked against both stock sites (0x5b6e60 and 0x5b57b2): ulSetInterruptMask (0x63322c), store 0 to
+  0xffffffff, branch to self. Ours: ulSetInterruptMask, the same store (GCC swaps r0 / r1), branch to self.
+Change: app/a-62-teleprompt/teleprompt_line_cache.c, teleprompt_file_list.c, teleprompt_fsm.c,
+app/a-61-teleprompt/teleprompt.c, ui/a-54-teleprompt-ui/teleprompt_ui_actions.c and
+include/g2_teleprompt_page_data.h, all under G2_FW_AT_LEAST(2, 3, 2, 14).
+Not in this change: the rest of the 2.3.2.14 UI file-list update (0x579cd4: the menu-config preset now reads the
+controller global mode, ctrl +57 / 0x5b1758, and the empty list path changes) and the global-mode parts of the
+file-list action (0x5b1fc8). They belong to the GLOBAL_MODE_UPDATE work.
+Gate (qb-b28): 2.3.2.14 movegate2 against w23 (scratch/mg2-232-b28.out): lost only g2_teleprompt_line_ctx
+(21244 bytes of .bss), new symbols are the four functions, the two pointers and their strings. Residuals are in
+the changed teleprompt functions, their callers in the same files (OUTLINED_FUNCTION numbers traded) and pool
+words of later functions (ui_onboarding_main_create, navigation_icon_name_for_code) whose string addresses moved.
+Wrong functions.tsv pairings found here (rows left unchanged; 2.3.0.24 row -> paired 2.3.2.14 address -> what is
+there):
+- teleprompt_machine_handler 0x5abc0e -> 0x5b6904: teleprompt_request_page_data.
+- teleprompt_action_app_resume 0x5ac2e0 -> 0x5b6a70: ready_range_notify_app.
+- teleprompt_action_file_list 0x5ac3bc -> 0x5b6b90: line_cache_find_next_request (the action is 0x5b1fc8).
+- teleprompt_action_page_data 0x5ac4da -> 0x5b6d70: teleprompt_line_cache_alloc (the action is 0x5b2180).
+- teleprompt_action_ai_sync 0x5ac5d4 -> 0x5b70c8: teleprompt_line_cache_deinit.
+- added.tsv rows 0x5b64ee, 0x5b69c4, 0x5b6ad2, 0x5b6d5e and 0x5b6e7c are mis-bounded "new-body" entries; the first
+  four are existing line-cache functions, and 0x5b6e7c is the free above.
+- FUN_0059123c (0x5aa680 -> 0x5b63b0) is line_cache_lock; its 1 -> 0 const-real delta is the lock change above.
+- teleprompt_action_app_start is listed as removed (row 0x5abe86); it is at 0x5b193c.
+- Tracker track7-k (before this change): changed-done 308, changed-todo 318, changed-noC 54, changed-remapped 41,
+  remap-done 60; const-done 38, const-todo 10, const-noC 1; removed-todo 22, removed-heur 40, removed-noC 23,
+  removed-remapped 70; callee-todo 42, callee-ok 10.

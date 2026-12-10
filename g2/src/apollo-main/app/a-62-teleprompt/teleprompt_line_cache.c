@@ -74,7 +74,20 @@ typedef struct {
     uint32_t cb_size;
 } os_timer_attr_t;
 
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+/* 2.3.2.14: the context lives on the file heap while the app runs (teleprompt_line_cache_alloc 0x5b6d70,
+ * freed by 0x5b6e7c); pointer RAM 0x20078038, mutex 0x2007803c, timer 0x20078040. Every access goes
+ * through the pointer and the public entry points read it under the lock. */
+static teleprompt_line_ctx_t *g2_teleprompt_line_ctx_ptr;
+#define LINE_CTX g2_teleprompt_line_ctx_ptr
+#define LINE_CTX_MISSING(ctx) ((ctx) == NULL)
+#define LINE_CTX_RELOAD(ctx) ((ctx) = LINE_CTX)
+#else
 static teleprompt_line_ctx_t g2_teleprompt_line_ctx;     /* RAM 0x2010a328 */
+#define LINE_CTX (&g2_teleprompt_line_ctx)
+#define LINE_CTX_MISSING(ctx) 0
+#define LINE_CTX_RELOAD(ctx) ((void)0)
+#endif
 static void *g2_teleprompt_line_mutex;                   /* RAM 0x20075304 */
 static void *g2_teleprompt_line_timer;                   /* RAM 0x20075308 */
 static uint32_t g2_teleprompt_line_timer_cb[11];         /* RAM 0x20073de8, 0x2c-byte timer CB */
@@ -103,6 +116,11 @@ extern void *audio_settings_copy_text(void *dst, const void *src, uint32_t len);
 extern uint32_t audio_log_flags(void);                                           /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *, uint32_t, const char *, ...); /* 0x43d574 */
 extern uint32_t compress_log_output(uint32_t, const char *, const char *, ...);  /* 0x43ce9e */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+extern void *file_heap_allocate(uint32_t size); /* 2.3.2.14 0x47ec6a */
+extern void file_heap_free(void *buffer);       /* 2.3.2.14 0x47ecae */
+extern uint32_t ulSetInterruptMask(void);       /* 2.3.2.14 0x63322c */
+#endif
 
 void line_cache_preload_timer_callback(void *argument);
 int32_t teleprompt_request_page_data(uint32_t page, uint8_t start_timer);
@@ -167,6 +185,14 @@ static const char init_lock_failed[] = "init failed: lock failed"; /* ROM 0x77ac
 static const char init_lock_failed_c[] = "[teleprompt.lcache]init failed: lock failed"; /* ROM 0x74c440 */
 static const char init_ok[] = "init ok: pages=%u lines=%u display=%u ready=[%u,%u]"; /* ROM 0x7360d4 */
 static const char init_ok_c[] = "[teleprompt.lcache]init ok: pages=%u lines=%u display=%u ready=[%u,%u]"; /* ROM 0x704bb4 */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+static const char init_no_ctx[] = "line cache not allocated at startup"; /* 2.3.2.14 ROM 0x7b2c9c */
+static const char init_no_ctx_c[] = "[teleprompt.lcache]line cache not allocated at startup"; /* 2.3.2.14 ROM 0x772a40 */
+
+static const char fn_alloc[] = "teleprompt_line_cache_alloc"; /* 2.3.2.14 ROM 0x7ce4b4 */
+static const char alloc_failed[] = "line cache allocation failed: bytes=%u"; /* 2.3.2.14 ROM 0x7a5914 */
+static const char alloc_failed_c[] = "[teleprompt.lcache]line cache allocation failed: bytes=%u"; /* 2.3.2.14 ROM 0x765d9c */
+#endif
 
 static const char fn_deinit[] = "teleprompt_line_cache_deinit"; /* ROM 0x76dccc */
 static const char deinit_skip[] = "deinit skip: not initialized"; /* ROM 0x76dcec */
@@ -214,11 +240,12 @@ static const char focus_done_c[] = "[teleprompt.lcache]set_focus done: view_req=
             (void)compress_log_output((cflags), (cmsg), (cmsg), ##__VA_ARGS__);              \
     } while (0)
 
-/* 0x59123c: 1 when locked or when no mutex exists yet, 0 on acquire failure. */
+/* 0x59123c: 1 when locked or when no mutex exists yet, 0 on acquire failure.
+ * 2.3.2.14 0x5b63b0: 0 when no mutex exists (teleprompt_line_cache_alloc creates it). */
 uint8_t line_cache_lock(void)
 {
     if (g2_teleprompt_line_mutex == NULL)
-        return 1u;
+        return G2_FW_SINCE(2, 3, 2, 14, 0u, 1u);
     if (osMutexAcquire(g2_teleprompt_line_mutex, 0xffffffffu) == 0)
         return 1u;
     TP_LOG(1u, fn_lock, G2_FW_SINCE(2, 3, 2, 14, 100u, 0x62u), lock_failed, 0x04000000u, lock_failed_c);
@@ -255,14 +282,14 @@ uint32_t line_cache_page_to_slot(uint32_t page)
 /* 0x59137a */
 uint8_t line_cache_slot_loaded(uint32_t slot, uint32_t page)
 {
-    const teleprompt_line_slot_t *s = &g2_teleprompt_line_ctx.slot[slot];
+    const teleprompt_line_slot_t *s = &LINE_CTX->slot[slot];
     return (s->state == SLOT_LOADED && s->page_id == page) ? 1u : 0u;
 }
 
 /* 0x5913a4: pages under the view and the preload range around them. */
 void line_cache_ensure_range(uint32_t *start, uint32_t *end, uint32_t *view_first, uint32_t *view_last)
 {
-    const teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    const teleprompt_line_ctx_t *ctx = LINE_CTX;
     uint32_t top = ctx->top_gline;
     uint32_t last = top + ctx->display_lines - 1u;
     if (last >= ctx->total_lines)
@@ -283,7 +310,7 @@ uint8_t line_cache_loading_timed_out(uint32_t slot, uint32_t page, uint32_t now)
  * inconsistent slot. */
 int32_t request_page_data_locked(uint32_t page, uint8_t start_timer)
 {
-    teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    teleprompt_line_ctx_t *ctx = LINE_CTX;
 
     if (page >= ctx->total_pages) {
         TP_LOG(1u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 165u, 0xa0u), invalid_page, 0x04800000u, invalid_page_c, page, ctx->total_pages - 1u);
@@ -362,7 +389,7 @@ uint8_t line_cache_range_ready(void)
 /* 0x59184e: the loaded ensure range when it differs from the one last sent to the phone. */
 uint8_t line_cache_take_ready_range(uint32_t *first, uint32_t *last)
 {
-    teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    teleprompt_line_ctx_t *ctx = LINE_CTX;
     uint32_t start, end, view_first, view_last;
 
     if (!line_cache_range_ready())
@@ -391,7 +418,7 @@ void ready_range_notify_app(uint32_t first, uint32_t last)
 /* 0x59191a */
 uint8_t line_cache_loading_timed_out(uint32_t slot, uint32_t page, uint32_t now)
 {
-    const teleprompt_line_slot_t *s = &g2_teleprompt_line_ctx.slot[slot];
+    const teleprompt_line_slot_t *s = &LINE_CTX->slot[slot];
     if (s->state == SLOT_REQUESTED && s->page_id == page && s->request_tick != 0u)
         return (now - s->request_tick >= LOADING_TIMEOUT_TICKS) ? 1u : 0u;
     return 0u;
@@ -405,7 +432,7 @@ uint8_t line_cache_find_requestable(uint32_t first, uint32_t last, uint32_t now,
         uint32_t slot = line_cache_page_to_slot(page);
         if (line_cache_slot_loaded(slot, page))
             continue;
-        const teleprompt_line_slot_t *s = &g2_teleprompt_line_ctx.slot[slot];
+        const teleprompt_line_slot_t *s = &LINE_CTX->slot[slot];
         if (s->state != SLOT_REQUESTED || s->page_id != page || line_cache_loading_timed_out(slot, page, now)) {
             *out = page;
             return 1u;
@@ -433,6 +460,13 @@ void line_cache_preload_timer_callback(void *argument)
         TP_LOG(1u, fn_timer_cb, G2_FW_SINCE(2, 3, 2, 14, 325u, 0x140u), cb_lock_failed, 0x04000000u, cb_lock_failed_c);
         return;
     }
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x5b6c1a: no context or not initialised -> unlock and stop. */
+    if (LINE_CTX == NULL || LINE_CTX->initialized == 0u) {
+        line_cache_unlock();
+        return;
+    }
+#endif
     if (line_cache_range_ready()) {
         uint32_t first = 0u, last = 0u;
         uint8_t changed = line_cache_take_ready_range(&first, &last);
@@ -461,18 +495,64 @@ void line_cache_preload_timer_stop(void)
         (void)osTimerStop(g2_teleprompt_line_timer);
 }
 
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+/* 2.3.2.14 0x5b6d70 (new): create the cache mutex if needed (the 2.3.0.24 init did this) and the
+ * 0x52fc-byte heap context (zeroed). Allocation failure is fatal: mask interrupts and fault on a
+ * write to 0xffffffff (0x5b6e60..0x5b6e6c). 1 when the context exists, 0 on mutex or lock failure. */
+uint8_t teleprompt_line_cache_alloc(void)
+{
+    if (g2_teleprompt_line_mutex == NULL) {
+        g2_teleprompt_line_mutex = osMutexNew(NULL);
+        if (g2_teleprompt_line_mutex == NULL) {
+            TP_LOG(1u, fn_alloc, 377u, init_mutex_failed, 0x04000000u, init_mutex_failed_c);
+            return 0u;
+        }
+    }
+    if (!line_cache_lock())
+        return 0u;
+    if (g2_teleprompt_line_ctx_ptr == NULL) {
+        g2_teleprompt_line_ctx_ptr = file_heap_allocate(sizeof(teleprompt_line_ctx_t));
+        if (g2_teleprompt_line_ctx_ptr != NULL)
+            (void)aeabi_memset_43c0e4(g2_teleprompt_line_ctx_ptr, sizeof(teleprompt_line_ctx_t), 0);
+    }
+    uint8_t ok = g2_teleprompt_line_ctx_ptr != NULL ? 1u : 0u;
+    line_cache_unlock();
+    if (!ok) {
+        TP_LOG(1u, fn_alloc, 393u, alloc_failed, 0x04400000u, alloc_failed_c, (uint32_t)sizeof(teleprompt_line_ctx_t));
+        (void)ulSetInterruptMask();
+        *(volatile uint32_t *)(uintptr_t)0xffffffffu = 0u;
+        for (;;) {
+        }
+    }
+    return ok;
+}
+
+/* 2.3.2.14 0x5b6e7c (new, no name string; name ours): under the lock stop the preload timer and
+ * free the heap context. The mutex and timer are kept. */
+void teleprompt_line_cache_free(void)
+{
+    if (line_cache_lock()) {
+        line_cache_preload_timer_stop();
+        file_heap_free(g2_teleprompt_line_ctx_ptr);
+        g2_teleprompt_line_ctx_ptr = NULL;
+        line_cache_unlock();
+    }
+}
+#endif
+
 /* 0x591ba4: pages, global lines and lines on screen of the document, and the ready band
  * (global lines) whose pages must be loaded before loading-done is posted. */
 void teleprompt_line_cache_init(uint32_t total_pages, uint32_t total_lines, uint32_t display_lines,
                                 uint32_t ready_start, uint32_t ready_end)
 {
-    teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    teleprompt_line_ctx_t *ctx = LINE_CTX;
 
     if (total_pages == 0u || total_lines == 0u || display_lines == 0u) {
         TP_LOG(1u, fn_init, G2_FW_SINCE(2, 3, 2, 14, 415u, 0x16eu), init_invalid, 0x04c00000u, init_invalid_c, total_pages, total_lines,
                display_lines);
         return;
     }
+#if !G2_FW_AT_LEAST(2, 3, 2, 14)
     if (g2_teleprompt_line_mutex == NULL) {
         g2_teleprompt_line_mutex = osMutexNew(NULL);
         if (g2_teleprompt_line_mutex == NULL) {
@@ -480,10 +560,22 @@ void teleprompt_line_cache_init(uint32_t total_pages, uint32_t total_lines, uint
             return;
         }
     }
+#endif
     if (!line_cache_lock()) {
         TP_LOG(1u, fn_init, G2_FW_SINCE(2, 3, 2, 14, 419u, 0x179u), init_lock_failed, 0x04000000u, init_lock_failed_c);
         return;
     }
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x5b6f86: the context must have been allocated at startup; stop the preload timer
+     * before clearing it. */
+    LINE_CTX_RELOAD(ctx);
+    if (ctx == NULL) {
+        line_cache_unlock();
+        TP_LOG(1u, fn_init, 424u, init_no_ctx, 0x04000000u, init_no_ctx_c);
+        return;
+    }
+    line_cache_preload_timer_stop();
+#endif
     (void)aeabi_memset_43c0e4(ctx, sizeof *ctx, 0);
     ctx->total_pages = total_pages;
     ctx->total_lines = total_lines;
@@ -499,7 +591,7 @@ void teleprompt_line_cache_init(uint32_t total_pages, uint32_t total_lines, uint
 /* 0x591d8c */
 void teleprompt_line_cache_deinit(void)
 {
-    teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    teleprompt_line_ctx_t *ctx = LINE_CTX;
 
     if (g2_teleprompt_line_mutex == NULL) {
         TP_LOG(4u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 444u, 0x18cu), deinit_skip, 0x10000000u, deinit_skip_c);
@@ -509,30 +601,36 @@ void teleprompt_line_cache_deinit(void)
         TP_LOG(1u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 448u, 0x190u), deinit_lock_failed, 0x04000000u, deinit_lock_failed_c);
         return;
     }
-    if (ctx->initialized == 0u) {
+    LINE_CTX_RELOAD(ctx);
+    if (LINE_CTX_MISSING(ctx) || ctx->initialized == 0u) {
         line_cache_unlock();
         TP_LOG(4u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 453u, 0x195u), deinit_skip, 0x10000000u, deinit_skip_c);
         return;
     }
     TP_LOG(3u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 456u, 0x198u), deinit_begin, 0x0c000000u, deinit_begin_c);
     line_cache_preload_timer_stop();
+#if !G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x5b720c..0x5b721e keeps the timer and the mutex (teleprompt_line_cache_alloc owns them). */
     if (g2_teleprompt_line_timer != NULL) {
         (void)osTimerDelete(g2_teleprompt_line_timer);
         g2_teleprompt_line_timer = NULL;
     }
+#endif
     (void)aeabi_memset_43c0e4(ctx, sizeof *ctx, 0);
     line_cache_unlock();
+#if !G2_FW_AT_LEAST(2, 3, 2, 14)
     if (g2_teleprompt_line_mutex != NULL) {
         (void)osMutexDelete(g2_teleprompt_line_mutex);
         g2_teleprompt_line_mutex = NULL;
     }
+#endif
     TP_LOG(3u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 461u, 0x1a4u), deinit_done, 0x0c000000u, deinit_done_c);
 }
 
 /* 0x591f98: store a received PageData, split into lines at '\n'. 1 when stored. */
 uint8_t teleprompt_line_cache_on_page_data(const g2_teleprompt_page_t *page_data)
 {
-    teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    teleprompt_line_ctx_t *ctx = LINE_CTX;
     uint8_t ready = 0u;
     uint32_t first = 0u, last = 0u;
 
@@ -544,7 +642,8 @@ uint8_t teleprompt_line_cache_on_page_data(const g2_teleprompt_page_t *page_data
         TP_LOG(1u, fn_update, G2_FW_SINCE(2, 3, 2, 14, 475u, 0x1b2u), update_lock_failed, 0x04000000u, update_lock_failed_c);
         return 0u;
     }
-    if (ctx->initialized == 0u) {
+    LINE_CTX_RELOAD(ctx);
+    if (LINE_CTX_MISSING(ctx) || ctx->initialized == 0u) {
         line_cache_unlock();
         return 0u;
     }
@@ -614,13 +713,14 @@ uint8_t teleprompt_line_cache_on_page_data(const g2_teleprompt_page_t *page_data
  * page holding it is loaded. */
 uint8_t teleprompt_line_cache_get_line(uint32_t gline, char *buf, uint32_t size)
 {
-    teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    teleprompt_line_ctx_t *ctx = LINE_CTX;
 
     if (buf == NULL || size == 0u)
         return 0u;
     if (!line_cache_lock())
         return 0u;
-    if (ctx->initialized == 0u || gline >= ctx->total_lines) {
+    LINE_CTX_RELOAD(ctx);
+    if (LINE_CTX_MISSING(ctx) || ctx->initialized == 0u || gline >= ctx->total_lines) {
         line_cache_unlock();
         return 0u;
     }
@@ -641,12 +741,13 @@ uint8_t teleprompt_line_cache_get_line(uint32_t gline, char *buf, uint32_t size)
 /* 0x592428 */
 uint8_t teleprompt_line_cache_page_loaded(uint32_t page)
 {
-    teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    teleprompt_line_ctx_t *ctx = LINE_CTX;
     uint8_t loaded = 0u;
 
     if (!line_cache_lock())
         return 0u;
-    if (ctx->initialized != 0u && page < ctx->total_pages)
+    LINE_CTX_RELOAD(ctx);
+    if (!LINE_CTX_MISSING(ctx) && ctx->initialized != 0u && page < ctx->total_pages)
         loaded = line_cache_slot_loaded(line_cache_page_to_slot(page), page);
     line_cache_unlock();
     return loaded;
@@ -655,13 +756,14 @@ uint8_t teleprompt_line_cache_page_loaded(uint32_t page)
 /* 0x592490: move the view to top_gline and request the missing view and preload pages. */
 void teleprompt_line_cache_set_focus(uint32_t top_gline)
 {
-    teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
+    teleprompt_line_ctx_t *ctx = LINE_CTX;
 
     if (!line_cache_lock()) {
         TP_LOG(1u, fn_set_focus, G2_FW_SINCE(2, 3, 2, 14, 600u, 0x22fu), focus_lock_failed, 0x04000000u, focus_lock_failed_c);
         return;
     }
-    if (ctx->initialized == 0u || ctx->total_pages == 0u) {
+    LINE_CTX_RELOAD(ctx);
+    if (LINE_CTX_MISSING(ctx) || ctx->initialized == 0u || ctx->total_pages == 0u) {
         line_cache_unlock();
         return;
     }

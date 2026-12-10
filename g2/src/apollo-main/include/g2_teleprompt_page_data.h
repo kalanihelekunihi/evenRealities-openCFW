@@ -32,8 +32,20 @@ uint8_t semantic_page_in_ensure_window(uint32_t page);
 void teleprompt_page_data_set_window(uint32_t window_start);
 
 /* File list (teleprompt_file_list.c): u16 count + 0xc4-byte items. */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+uint8_t teleprompt_file_list_update(const void *file_list); /* 2.3.2.14 0x5b57e0: 0 when unavailable */
+uint8_t teleprompt_file_list_alloc(void);                   /* 2.3.2.14 0x5b5754 */
+void teleprompt_file_list_free(void);                       /* 2.3.2.14 0x5b57d0 */
+#else
 void teleprompt_file_list_update(const void *file_list);
+#endif
 const void *teleprompt_file_list_get(void);
 void teleprompt_file_list_reset(void);
+
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+/* Line cache heap context (teleprompt_line_cache.c). */
+uint8_t teleprompt_line_cache_alloc(void); /* 2.3.2.14 0x5b6d70 */
+void teleprompt_line_cache_free(void);     /* 2.3.2.14 0x5b6e7c */
+#endif
 
 #endif

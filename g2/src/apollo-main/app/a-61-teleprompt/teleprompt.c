@@ -128,6 +128,20 @@ extern void teleprompt_ui_elapsed_time_update_55468c(void);
 extern void teleprompt_ui_input_handler_555178(uint32_t code, const uint8_t *event);
 extern void teleprompt_ui_pause_hint_show_556ad4(void);
 extern void teleprompt_ui_pause_hint_hide_556b00(void);
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+extern uint8_t teleprompt_line_cache_alloc(void); /* 2.3.2.14 0x5b6d70 */
+extern void teleprompt_line_cache_free(void);     /* 2.3.2.14 0x5b6e7c */
+extern uint8_t teleprompt_file_list_alloc(void);  /* 2.3.2.14 0x5b5754 */
+extern void teleprompt_file_list_free(void);      /* 2.3.2.14 0x5b57d0 */
+extern int32_t audio_system_alert_close_464c36(uint32_t application_id, uint32_t payload, uint32_t length,
+                                               uint32_t context); /* RequestDisplayStop, 2.3.2.14 0x46a1be */
+/* Only the UI state byte of the teleprompt UI window (2.3.2.14 RAM 0x20071adc +0x1ac). */
+typedef struct {
+    uint8_t reserved_000[0x1ac];
+    uint8_t state; /* +0x1ac */
+} g2_teleprompt_ui_state_view_t;
+extern g2_teleprompt_ui_state_view_t g2_teleprompt_ui_window;
+#endif
 extern void teleprompt_timer_mgr_process_auto_reflash_58922c(void);
 extern int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint32_t len);
 extern uint32_t APP_PbRxTelepromptFrameDataProcess(const uint8_t *data, uint16_t len, void *msg); /* 0x5885b4 */
@@ -177,6 +191,10 @@ static const char msg_recv_failed[] = "teleprompt data recv handler failed, ret:
 static const char msg_recv_failed_s[] = "[teleprompt]teleprompt data recv handler failed, ret: %d"; /* ROM 0x7193b4 */
 static const char msg_startup[] = "Teleprompt display startup"; /* ROM 0x7729ec */
 static const char msg_startup_s[] = "[teleprompt]Teleprompt display startup"; /* ROM 0x74eefc */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+static const char msg_alloc_failed[] = "Teleprompt display startup: memory allocation failed"; /* 2.3.2.14 ROM 0x772848 */
+static const char msg_alloc_failed_s[] = "[teleprompt]Teleprompt display startup: memory allocation failed"; /* 2.3.2.14 ROM 0x74e82c */
+#endif
 static const char msg_exit[] = "Teleprompt display exit"; /* ROM 0x77c2ec */
 static const char msg_exit_s[] = "[teleprompt]Teleprompt display exit"; /* ROM 0x75ab90 */
 static const char msg_notify_close[] = "notify app to close"; /* ROM 0x783dc0 */
@@ -188,6 +206,9 @@ static const g2_teleprompt_usage_record_t heartbeat_exit_record = {3u, 3u}; /* R
 static const g2_teleprompt_usage_record_t system_exit_record = {3u, 1u};    /* ROM 0x78eab4 */
 static const g2_teleprompt_usage_record_t duration_record = {3u, 0u};       /* ROM 0x78eabc */
 static const uint16_t close_status = 4u;                                    /* ROM 0x78f6be */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+static const uint16_t startup_failed_status = 0x0104u; /* 2.3.2.14 ROM 0x7f07e2 (bytes 04 01) */
+#endif
 
 #define TP_LOG(level, fn, line, cflags, name, ...)                                                 \
     do {                                                                                          \
@@ -476,8 +497,25 @@ uint32_t audio_uart_registry_callback_58a130(uint32_t event, const void *payload
         ble_state_skip_manual_start(0u);
         teleprompt_activity_tick_update_589cb4();
         teleprompt_ui_init_55448e(parent);
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+        /* 2.3.2.14 0x5b3d38..0x5b3dbe: root first, then allocate the line cache and the file list. On
+         * failure: UI state 3, status 0x0104 to the phone, controller state 0 and RequestDisplayStop(6);
+         * the UI FSM only runs once both exist. */
+        audio_uart_registry_context_20003da4.root = g2_teleprompt_root_20074a7c;
+        if (teleprompt_line_cache_alloc() == 0u || teleprompt_file_list_alloc() == 0u) {
+            TP_LOG(1u, fn_ui_event, 396u, 0x04000000u, msg_alloc_failed);
+            g2_teleprompt_ui_window.state = 3u;
+            status = startup_failed_status;
+            (void)APP_PbTxEncodeStatusNotify(&status);
+            g2_teleprompt_fsm_ctrl.state = 0u;
+            (void)audio_system_alert_close_464c36(6u, 0u, 0u, 0u);
+            break;
+        }
+        teleprompt_ui_fsm_handler_554170(request.event, request.value);
+#else
         teleprompt_ui_fsm_handler_554170(request.event, request.value);
         audio_uart_registry_context_20003da4.root = g2_teleprompt_root_20074a7c;
+#endif
         break;
 
     case TP_UI_EVT_REQUEST:
@@ -504,6 +542,10 @@ uint32_t audio_uart_registry_callback_58a130(uint32_t event, const void *payload
         teleprompt_page_data_deinit();
 #endif
         teleprompt_ui_deinit_55462e();
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+        teleprompt_file_list_free();  /* 2.3.2.14 0x5b3e40 */
+        teleprompt_line_cache_free(); /* 2.3.2.14 0x5b3e44 */
+#endif
         audio_ble_param_reset_delayed_event(10000u);
         (void)audio_terminal_reset_mode_notice_54f50e(2u);
         if (g2_teleprompt_fsm_ctrl.state == 1u && audio_uart_device_role_get() == 1u) {

@@ -173,6 +173,10 @@ static const char ev_failed_c[] = "[teleprompt.fsm]action execution failed"; /* 
 static const char fn_app_start[] = "teleprompt_action_app_start"; /* ROM 0x772b58 */
 static const char st_null[] = "ctrl is NULL"; /* ROM 0x789740 */
 static const char st_null_c[] = "[teleprompt.fsm]ctrl is NULL"; /* ROM 0x765d70 */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+static const char st_alloc_failed[] = "teleprompt startup: memory allocation failed"; /* 2.3.2.14 ROM 0x78bc54 */
+static const char st_alloc_failed_c[] = "[teleprompt.fsm]teleprompt startup: memory allocation failed"; /* 2.3.2.14 ROM 0x759aec */
+#endif
 static const char st_running[] = "teleprompt already running (MAIN), treat duplicate START as success"; /* ROM 0x70676c */
 static const char st_running_c[] = "[teleprompt.fsm]teleprompt already running (MAIN), treat duplicate START as success"; /* ROM 0x6ea27c */
 static const char st_bad_state[] = "teleprompt ui state is invalid, no need to start: [%d|%s]"; /* ROM 0x7193f0 */
@@ -298,6 +302,18 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     }
 
     uint8_t state = teleprompt_ui_state_get_5540b2();
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x5b1996..0x5b1a04: starting from idle or the file menu allocates the line cache and
+     * the file list; on failure both are released and the start fails (line 181). */
+    if (state == TELEPROMPT_UI_IDLE || state == TELEPROMPT_UI_MENU) {
+        if (teleprompt_line_cache_alloc() == 0u || teleprompt_file_list_alloc() == 0u) {
+            teleprompt_line_cache_free();
+            teleprompt_file_list_free();
+            TP_LOG(1u, fn_app_start, 181u, st_alloc_failed, 0x04000000u, st_alloc_failed_c);
+            return -1;
+        }
+    }
+#endif
     if (state == TELEPROMPT_UI_IDLE) {
         if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
             uint32_t report[2] = { teleprompt_report_start[0], teleprompt_report_start[1] };
@@ -484,7 +500,13 @@ int32_t teleprompt_action_file_list_58cf50(g2_teleprompt_fsm_ctrl_t *ctrl, const
     uint32_t count = *(const uint16_t *)data;
     TP_LOG(3u, fn_file_list, G2_FW_SINCE(2, 2, 7, 14, 0x11fu, 0x113u), fl_count, 0x0c400000u, fl_count_c, count);
 #endif
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x5b20cc: fails when the list is not allocated. */
+    if (teleprompt_file_list_update(data) == 0u)
+        return -1;
+#else
     teleprompt_file_list_update(data);
+#endif
     (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_FILE_LIST, 0u);
     return 0;
 }
