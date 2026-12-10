@@ -1,5 +1,7 @@
 /* Stock tracepoint_delete_all_files at 0x5ee650. */
+/* 2.3.0.24 tracepoint_delete_all_files 0x60cf8c: tracepoint_setting.c log lines from 300 on move down 6. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern void *audio_tracepoint_dir_open_474b02(const char *);
 extern void *audio_tracepoint_dir_read_474bb8(void *);
@@ -28,7 +30,7 @@ static const char delete_failed_short[] = "[tp.setting]tracepoint delete failed:
 
 static void log_open_failed(void) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, source_file, function_name, 0x17bu,
+        audio_log_extended(1u, module, source_file, function_name, G2_FW_SINCE(2, 3, 0, 24, 385u, 0x17bu),
                            open_failed, directory);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x04400000u, open_failed_short,
@@ -36,7 +38,7 @@ static void log_open_failed(void) {
 }
 static void log_removed(const char *path) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, source_file, function_name, 0x18fu,
+        audio_log_extended(4u, module, source_file, function_name, G2_FW_SINCE(2, 3, 0, 24, 405u, 0x18fu),
                            removed, path);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10400000u, removed_short,
@@ -44,7 +46,7 @@ static void log_removed(const char *path) {
 }
 static void log_delete_failed(const char *path) {
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, source_file, function_name, 0x191u,
+        audio_log_extended(2u, module, source_file, function_name, G2_FW_SINCE(2, 3, 0, 24, 407u, 0x191u),
                            delete_failed, path);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x08400000u, delete_failed_short,

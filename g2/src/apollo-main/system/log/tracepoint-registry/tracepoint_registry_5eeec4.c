@@ -1,6 +1,8 @@
 /* Native tracepoint_setting_common_data_handler 0x5eeec4 and role-char
  * helper 0x5edadc. Child handlers at 0x5ee8bc/0x5eeb98 remain explicit. */
+/* 2.3.0.24 tracepoint_setting_common_data_handler 0x60d7fc: tracepoint_setting.c log lines from 300 on move down 6. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern uint8_t audio_uart_device_role_get(void); /* 0x45a568 */
 extern uint32_t audio_log_flags(void); /* 0x43d0ce */
@@ -31,7 +33,7 @@ uint32_t audio_uart_registry_callback_5eeec4(uint32_t event,
 {
     (void)fourth;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module, path, function, 0x21eu,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 548u, 0x21eu),
                            event_message, event, length,
                            audio_tracepoint_role_char_5edadc(), fourth);
     if ((audio_log_flags() & 1u) != 0u ||
@@ -49,7 +51,7 @@ uint32_t audio_uart_registry_callback_5eeec4(uint32_t event,
         uint32_t result = audio_ring_pb_tx_ble_475b14(1u, 0x11u,
                                                        payload, length & 0xffffu);
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, function, 0x22au,
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 560u, 0x22au),
                                delete_message, length, result);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)

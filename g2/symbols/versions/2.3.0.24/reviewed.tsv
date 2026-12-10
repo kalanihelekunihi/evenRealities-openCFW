@@ -375,3 +375,49 @@ new_address	name	verdict	note
 0x00000000	terminal_handle_session_await_user	removed row: removed in 2.3.0.24	its only caller terminal_action_session_status is a removed row; no stock 2.3.0.24 code loads its strings; our function is not linked in our 2.3.0.24 build
 0x00000000	terminal_mode_set	removed row: inlined	2.3.0.24 terminal_reset_mode (0x609262) calls terminal_event_emit 0x609218 directly; our terminal_mode_set file is not built for 2.3.0.24 (02:05 section)
 0x00000000	terminal_session_switch_event	removed row: inlined	a terminal_ui_event wrapper: 2.3.0.24 session_list_select calls APP_PbTerminalTxEncodeDisplayStateNotify 0x5ec112 directly (0x60b08a); our wrapper is not linked in our 2.3.0.24 build
+0x00569342	navigation_ui_reflash_page_handler	ported	wrong split: the 2.3.0.24 body is 0x568068..0x56afd8, ported in the 21:20 section (navigation_ui page handler)
+0x004CADC0	FUN_004c7b30	ported	real start 0x4cab56 (remap.tsv); the 2.3.0.24 log lines 761/777/954/961/1029/1129/1141/1154 are in ble/ble-comm/display_ble_comm_proc_msg.c (G2_FW_SINCE); event 0xc4 (0x4cab6c) is BLE_COMM_WSF_RUNNING_EVT there
+0x004636D0	FUN_004678d4	ported	real start 0x463470 (remap.tsv); the 2.3.0.24 log lines 3023/3087/3101/3136 are in ui/a-08-menu-page/menu_page.c and menu_page_ui.c (G2_FW_SINCE); other hunks are literal pool
+0x0060DD3E	FUN_00606758	ported	functions.tsv pairs a mid-function address; the change is in translate_page_event_handler 0x60df7e: foreground 0x113 also keeps full opacity (0x60e04a), ported in app/p-14-translate/translate.c (our compiler folds 0x111/0x113 into one bic/cmp)
+0x0058D694	smpSmExecute	equivalent	vendored packetcraft smp_sm.c: only pc-relative adr offsets differ (12 hunks); vendored file stays pristine
+0x00464AD8	FUN_004692ac	ported	real start 0x464ad8 (remap.tsv); the 2.3.0.24 log lines 3656/3676/3680/3684/3753/3759/3771 are in ui/a-09-menu-page/menu_page_ui.c (G2_FW_SINCE); the default menu has 9 items (0x464c4a, 9x72 bytes at 0x464c52) via G2_MENU_DEFAULT_ITEM_COUNT
+0x00462660	FUN_004668ec	ported	real start 0x462488 (remap.tsv); the 2.3.0.24 log lines 2303/2360/2499/2531 are in ui/a-09-menu-page/menu_page_ui.c (G2_FW_SINCE); other hunks are literal pool
+0x00463E58	FUN_00468414	ported	real start 0x463c30 (remap.tsv); the 2.3.0.24 log lines 3087..3273 (12) are in ui/a-08-menu-page/menu_page.c (G2_FW_SINCE); other hunks are literal pool
+0x00474F60	FUN_00473f82	ported	wrong split: the older row spans several functions and starts with the adv-watchdog event poster; 0x474f60 is a different function. The 2.3.0.24 events (0xc7, 0xbd, 0xbe) and all 17 log lines are in ble/a-12-ble-peripheral/app_ble_peripheral_a12.c and ble/ble-slave/display_ble_slave_proc_callbacks.c
+0x0060D302	tracepoint_handle_ble_data	ported	functions.tsv pairs a mid-function address; real start 0x60d1f8: log lines +6 (431..476), ported in system/log/tracepoint-ble/tracepoint_ble_data_5ee8bc.c
+0x00561314	FUN_0055b6d0	tracker artifact (literal pool)	r=1.00: the only hunk is literal-pool data (0x5614b0)
+0x004B59D8	FUN_004b3020	ported	real start 0x4b58f0 (remap.tsv); the 2.3.0.24 log lines 4127..4401 (17) are in ble/ble-master/ble_master_hand_changed_4a2948.c, display_ring_unpair_cleanup.c and app_ble_central_events.c (G2_FW_SINCE); other hunks are literal pool
+0x004642BC	FUN_0046894e	ported	real start 0x46416a (remap.tsv); the 2.3.0.24 log lines 3240/3245/3263/3273/3308/3345/3375 are in ui/a-08-menu-page/menu_page.c (G2_FW_SINCE); other hunks are literal pool
+0x00464700	FUN_00468de8	ported	real start 0x464604 (remap.tsv); the 2.3.0.24 log lines 3417/3454/3474/3482 are in ui/a-08-menu-page/menu_page.c (G2_FW_SINCE); other hunks are literal pool
+0x0043D760	FUN_0043d754	tracker artifact (wrong split)	the older row adds the 12-byte setter/getter pair that sits at 0x43d754..0x43d75f in 2.3.0.24 too; code 0x43d754..0x43d7ee is byte-identical, the rest is literal pool
+0x0046448A	FUN_00468c6e	ported	real start 0x46448a (remap.tsv); the 2.3.0.24 log lines 3345/3375/3417 are in ui/a-08-menu-page/menu_page.c (G2_FW_SINCE); other hunks are literal pool
+0x0046006E	calculate_scroll_position_for_item	ported	real start 0x46006c (remap.tsv); the 2.3.0.24 log lines 1191 are in ui/a-08-menu-page/menu_page.c (G2_FW_SINCE); other hunks are literal pool
+0x004BA842	HUB_MessageProcesser	ported	10 routes (cmp #10 at 0x4ba850/0x4ba87a) via HUB_ROUTE_COUNT and line 191 in drivers/peripherals/sensor-hub/sensor_hub.c
+0x004B4FD8	FUN_004b453c	ported	mis-pair: 0x4b4fd8 is a MAC check; the real counterpart is _reconnDenseTimeoutEvt 0x4b4f44 (event 0xc2, line 3765), ported in ble/a-17-ble-central/app_ble_central_events.c
+0x004602D2	menu_scroll_anim_start	ported	real start 0x4602d2 (remap.tsv); the 2.3.0.24 log lines 1271 are in ui/a-08-menu-page/menu_page.c (G2_FW_SINCE); the other hunk is the literal-pool tail
+0x004754F4	FUN_00474688	ported	event 0xc3 (0x47550e) and lines 1885/1910 are in ble/ble-slave/display_ble_slave_proc_callbacks.c; the other hunk is literal pool
+0x004604A8	FUN_00464d50	ported	real start 0x4604a8 (remap.tsv); the 2.3.0.24 log lines 1340 are in ui/a-09-menu-page/menu_page_navigation.c (G2_FW_SINCE); other hunks are literal pool
+0x0045E9C6	FUN_00463152	ported	real start 0x45e9c6 (remap.tsv); the 2.3.0.24 log lines 456 are in ui/a-08-menu-page/menu_page.c (G2_FW_SINCE); code otherwise unchanged
+0x0045EBA8	FUN_00463334	ported	real start 0x45eba8 (remap.tsv); the 2.3.0.24 log lines 600/604 are in ui/a-08-menu-page/menu_page.c (G2_FW_SINCE); code otherwise unchanged
+0x00000000	FUN_0044f886	removed row (tracker artifact): literal pool	6 bytes of pool words, no code
+0x00000000	FUN_0045f884	removed row (tracker artifact): tail of another function	starts mid-function (no prologue) in a sync_framework.c handler; the same code is in 2.3.0.24 at 0x4678a4 (its "received error display sync exit" log at 0x46845c)
+0x00000000	FUN_0046006e	removed row (tracker artifact): tail of another function	starts mid-function in _PeerData_Listener code (sync_framework.c); its "submit work failed" logs are loaded by 2.3.0.24 sync_framework code (0x468acc and on)
+0x00000000	FUN_00460150	removed row (tracker artifact): tail of another function	starts mid-function (ldr/str of a log call) in sync_framework.c; its "msg data is null,timeout resource release" logs are loaded by 2.3.0.24 sync_framework code (0x468acc and on)
+0x00000000	FUN_00464642	removed row (tracker artifact): tail of another function	both rows: one is the middle of a Menu_common_data_handler log call (2.3.0.24 handler 0x45f9f4), the other is pool words
+0x00000000	FUN_0046f88c	removed row (tracker artifact): tail of another function	26 bytes inside SVC_Settings_RequestLeftVersion; the same sequence is at 0x46fb04 inside 0x46fabc
+0x00000000	FUN_0048504a	removed row (tracker artifact): literal pool	an epilogue (ldmia ... pc) followed by pool words
+0x00000000	FUN_0047e604	removed row (tracker artifact): moved	the 10-record clear loop is present unchanged at 0x48623a (called at 0x59fd08); the string the tracker keyed on is a shared pool word
+0x00000000	FUN_004ab142	removed row (tracker artifact): tail of another function	tail of dashboard_async_update_data (2.3.0.24 0x4abdf4, calendar log at 0x4acb14), already ported
+0x00000000	FUN_004ae1ea	removed row (tracker artifact): moved	RING_ConnectPolicyResetRingConnectInfoThrottle is present unchanged at 0x4ae95e (pairdiff CLEAN), in ble/a-16-ring-policy/ring_connect_policy_throttle.c
+0x00000000	FUN_004b4f5e	removed row (tracker artifact): tail of another function	tail of DRV_IMUSetSensorParameters (2.3.0.24 0x4b6d98)
+0x00000000	FUN_004b5248	removed row (tracker artifact): literal pool	20 bytes of pool words
+0x00000000	hub_imu_register_write	removed row (tracker artifact): moved	present at 0x4ba906 with a new IMU-ready check (0x4ba90e), ported in drivers/peripherals/sensor-hub/sensor_hub.c
+0x00000000	FUN_004cfcd0	removed row (tracker artifact): moved	tp_bt_diag code present at 0x4d0bf4 (r=0.97, literal-pool hunks only; DLE timeout log in 0x4d0cc0), in ble/ble-diag/ble_diag_stats.c
+0x00000000	FUN_004cd7c4	removed row (tracker artifact): moved	vendored cordio dm_adv code present at 0x4d1e80 (r=0.95, pc-relative adr offsets only)
+0x00000000	FUN_004e038e	removed row (tracker artifact): literal pool	pool words, no code
+0x00000000	FUN_0055e710	removed row (tracker artifact): tail of another function	tail of Start_NewsUpdating_Animation (2.3.0.24 0x50aca4, "Failed to create loading animation" log at 0x50ad86)
+0x00000000	fmodf	removed row (tracker artifact): moved	present unchanged at 0x522f30 (pairdiff CLEAN)
+0x00000000	float_remainder_bits	removed row (tracker artifact): moved	present unchanged at 0x522f40 (pairdiff CLEAN)
+0x00000000	cli_register_onboarding_command	removed row: replaced at 0x5a14c2	the onboarding registrar 0x5a14c2 registers the onboarding descriptor and the new "hint" descriptor; ported in cli_register_onboarding_command_584430 (17:45 section)
+0x00000000	FUN_0059bfba	removed row (tracker artifact): tail of another function	tail of system_monitor_common_data_handler (2.3.0.24 0x5a2080, "background app is running" log at 0x5a221a)
+0x00000000	FUN_005d9c20	removed row (tracker artifact): literal pool	pool words, no code

@@ -14,6 +14,7 @@
  * A slot is valid when it starts with "S2" and bytes 8..13 are digits; the
  * last valid slot wins and a new PSN goes to the slot after it. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include "nvdb_internal.h"
 
 extern uint8_t display_driver_ratio_cells_20003994[0xac]; /* RAM 0x20003994 nvSysDt */
@@ -54,6 +55,14 @@ static const char parse_fn[] = "SVC_NvdbparsePsn"; /* ROM 0x783514 */
 static const char otp_read_fn[] = "SVC_ReadPSNFromOTP"; /* ROM 0x78358c */
 static const char otp_write_fn[] = "SVC_WritePSNToOTP"; /* ROM 0x7835a0 */
 static const char sn_prefix[] = "S2"; /* ROM 0x4aff54 and 0x4b030c */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 SVC_ReadPSNFromOTP 0x4c40d0 and SVC_WritePSNToOTP 0x4c43c4: a serial number may also start
+ * with "P1" (ROM 0x4c435c, 0x4c4720), compared after "S2" (0x4c4134, 0x4c444e). */
+static const char sn_prefix_p1[] = "P1";
+#define SN_PREFIX_OK(s) (audio_l2c_strncmp((s), sn_prefix, 2u) == 0 || audio_l2c_strncmp((s), sn_prefix_p1, 2u) == 0)
+#else
+#define SN_PREFIX_OK(s) (audio_l2c_strncmp((s), sn_prefix, 2u) == 0)
+#endif
 static const char month_fmt[] = "%d"; /* ROM 0x4afcb4 */
 static const char manufacturer_lhgd[] = "LianHeGuangDian"; /* ROM 0x788c60 */
 static const char unknown_text[] = "unknow"; /* ROM 0x78e64c */
@@ -474,7 +483,7 @@ int32_t SVC_ReadPSNFromOTP(char *psn, int32_t *slot)
             break;
         audio_uart_checksum_copy(candidate, words, 14u);
         candidate[14] = '\0';
-        if (audio_l2c_strncmp(candidate, sn_prefix, 2u) == 0 &&
+        if (SN_PREFIX_OK(candidate) &&
             isdigit_5137b8(candidate[13]) && isdigit_5137b8(candidate[12]) &&
             isdigit_5137b8(candidate[11]) && isdigit_5137b8(candidate[10]) &&
             isdigit_5137b8(candidate[9]) && isdigit_5137b8(candidate[8])) {
@@ -509,7 +518,7 @@ int32_t SVC_WritePSNToOTP(const char *psn)
         LOG(1u, otp_write_fn, 0x24bu, 0x04000000u, null_fmt, null_short);
         return -1;
     }
-    if (audio_l2c_strncmp(psn, sn_prefix, 2u) != 0 ||
+    if (!SN_PREFIX_OK(psn) ||
         !isdigit_5137b8(psn[13]) || !isdigit_5137b8(psn[12]) ||
         !isdigit_5137b8(psn[11]) || !isdigit_5137b8(psn[10]) ||
         !isdigit_5137b8(psn[9]) || !isdigit_5137b8(psn[8])) {

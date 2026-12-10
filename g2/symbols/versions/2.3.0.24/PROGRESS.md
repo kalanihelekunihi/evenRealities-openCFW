@@ -1662,6 +1662,66 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 - Bar u52 (03:11-03:17, prev u51): green. 922 and 1010 BIN SAME AS REF u42, older builds SAME, all three
   sims RC=0 DFU_SAME faults 0, 2.3.0.24 linked 3864232 bytes, composed unresolved 19 (1290 before aliases).
 
+## 2026-12-10 03:50 CST: noC rows (24 changed, 8 const, 23 removed)
+
+- These 55 rows had no C file citing any address in their chain. Each was diffed against its real
+  2.3.0.24 start (scratch/remfind/pairdiffall.py, remap.tsv applied) and its log lines checked in our
+  source (foundlog.py, logfiles.py). Rows with no log sites were read by hand (scratch/dis.py, fnstr.py, xref.py).
+- Three real 2.3.0.24 changes were missing and are now ported (922 and 1010 unchanged):
+  - SVC_ReadPSNFromOTP 0x4c40d0 and SVC_WritePSNToOTP 0x4c43c4 accept a serial starting with "P1"
+    as well as "S2" (ROM 0x4c435c, 0x4c4720; compared at 0x4c4134, 0x4c444e). storage/nvdb/service_nvdb_sys_dt.c,
+    SN_PREFIX_OK.
+  - translate_page_event_handler 0x60df7e: foreground 0x113 (system hint) also keeps full opacity
+    (0x60e04a). app/p-14-translate/translate.c; our compiler folds 0x111/0x113 into one bic/cmp.
+  - tracepoint_setting.c: from line 300 on, 2.3.0.24 log lines move down 6, and the file-list request resets
+    the pull with 1 (0x60cb9a). This covers 30 log sites in 7 files under system/log/tracepoint-*
+    (request_file_name 0x60cb34, delete_file 0x60cdc4, delete_all_files 0x60cf8c, delete_all 0x60d0f0,
+    ble_data 0x60d1f8, slave_file_list 0x60d4d4, common_data_handler 0x60d7fc). These files had no version
+    guard, so the earlier 230 log check missed them.
+- Cites only (already ported, now named): menu_sub_state_get 0x45e9c6, menu_session_realign 0x45eba8 and
+  menu_scroll_to_opposite_end 0x4604a8. Their 2.3.0.24 lines (456, 600/604, 1340) were already guarded;
+  this clears the three const rows.
+- Verified already ported, 14 rows: the menu rows (lines via G2_FW_SINCE; the default menu has 9 items
+  through G2_MENU_DEFAULT_ITEM_COUNT, 0x464c4a). The BLE event-id shifts (0xc2, 0xc3, 0xc4, 0xc7, 0xbd,
+  0xbe) are already in display_ble_comm_proc_msg.c, display_ble_slave_proc_callbacks.c and
+  app_ble_peripheral_a12.c. HUB_MessageProcesser has 10 routes (0x4ba850). navigation_ui_reflash_page_handler
+  was done in the 21:20 section.
+- Verified artifacts among the changed rows:
+  - mis-pair: FUN_004b453c (0x4b4fd8 is a MAC check; the real counterpart is _reconnDenseTimeoutEvt
+    0x4b4f44, ported).
+  - wrong splits: FUN_00473f82 (the row spans several functions), FUN_0043d754 (12-byte setter pair in
+    front; code identical), FUN_00606758 and tracepoint_handle_ble_data (functions.tsv pairs mid-function
+    addresses).
+  - pool-only: FUN_0055b6d0.
+  - vendored, adr-only: smpSmExecute.
+- Removed-noC, 23 rows (22 names), all tracker artifacts:
+  - literal pool: FUN_0044f886, FUN_0048504a, FUN_004b5248, FUN_004e038e, FUN_005d9c20, and one FUN_00464642 row.
+  - tails of other functions: FUN_0045f884, FUN_0046006e, FUN_00460150, the other FUN_00464642 row,
+    FUN_0046f88c, FUN_004ab142, FUN_004b4f5e, FUN_0055e710, FUN_0059bfba.
+  - moved, present in 2.3.0.24:
+    - FUN_0047e604 at 0x48623a;
+    - RING_ConnectPolicyResetRingConnectInfoThrottle (FUN_004ae1ea) at 0x4ae95e;
+    - hub_imu_register_write at 0x4ba906, whose new IMU-ready check is already ported;
+    - FUN_004cfcd0 at 0x4d0bf4;
+    - cordio dm_adv (FUN_004cd7c4) at 0x4d1e80;
+    - fmodf at 0x522f30 and float_remainder_bits at 0x522f40.
+  - replaced: cli_register_onboarding_command, by the onboarding registrar 0x5a14c2 (17:45 section).
+- 46 reviewed.tsv rows (edits/e37d.py); source edits e37a/e37b/e37c/e37e. Quick build qb-a109 rc=0; the
+  2.3.0.24 ELF has the second prefix compare in SVC_WritePSNToOTP, lines 306..349 and the pull-reset 1 in
+  the request handler, 518/511 in slave_file_list and 548/560 in the common data handler.
+- Unguarded-file line check (scratch/pathlines.py, pathguard.txt, unguardchk.py): 47 stock source paths log
+  different line sets in 2.2.10.10 and 2.3.0.24. For each of our files that names one of them and has no 2.3.0.24
+  guard, any literal that is a 2.2.10.10 line of that path but not a 2.3.0.24 line is listed. After this commit,
+  the only hits are four terminal_pb_msg_handler.c files that are not linked in our 2.3.0.24 build
+  (terminal_handle_session_await_user, terminal_message_session_matches, terminal_refresh_session_list_if_visible,
+  terminal_log_session_list_items; nm on the u53 ELF finds none of them).
+- Tracker (track6-bj vs track6-bh): changed-noC 24 -> 0, removed-noC 23 -> 0, const-noC 8 -> 0; changed-done
+  495 -> 519, const-done 163 -> 171, removed-handled 152 -> 175; callee-ok 55, callee-todo 3 (the three known
+  artifacts), added 120/120; heuristic-only flips 0 (heurflip-bj).
+- Bar u53 (03:41-03:48, prev u52, log v230024/bar-u53.log, TOOLCHECK line first): green. 922 and 1010 BIN SAME
+  AS REF u42, older builds SAME, object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY), all three sims RC=0 DFU_SAME
+  faults 0, 2.3.0.24 linked 3864280 bytes (+48), composed unresolved 19 (1290 before aliases).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

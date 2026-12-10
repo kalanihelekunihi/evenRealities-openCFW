@@ -1,6 +1,8 @@
 /* Native tracepoint_handle_delete_all 0x5ee7b4 and result constructor
  * 0x5ee10a. Reply buffer is live RAM 0x2037bbc8. */
+/* 2.3.0.24 tracepoint_handle_delete_all 0x60d0f0: tracepoint_setting.c log lines from 300 on move down 6. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern uint8_t audio_tracepoint_reply_buffer[]; /* 0x2037bbc8, >=0x206 */
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
@@ -35,7 +37,7 @@ void audio_tracepoint_make_result_message_5ee10a(uint8_t command,
 void audio_tracepoint_delete_all_5ee7b4(uint8_t magic)
 {
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 0x19cu,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 418u, 0x19cu),
                            request, magic, audio_tracepoint_role_char_5edadc());
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)
@@ -44,7 +46,7 @@ void audio_tracepoint_delete_all_5ee7b4(uint8_t magic)
                                     audio_tracepoint_role_char_5edadc());
     int32_t result = audio_tracepoint_delete_all_files_5ee650();
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 0x1a0u,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 422u, 0x1a0u),
                            result_message, result);
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)

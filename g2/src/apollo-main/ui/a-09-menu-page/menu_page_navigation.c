@@ -679,6 +679,7 @@ void menu_inject_event_absolute_462594(int32_t index)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 menu_scroll_to_opposite_end 0x4649d0 (new): up on the first row / down on the last
  * row wraps to the other end with a 200 ms scroll. It does not set g2_menu_anim_in_progress. */
+/* 2.3.0.24 menu_scroll_to_opposite_end 0x4604a8: same body, line 1340. */
 static const char wrap_fn[] = "menu_scroll_to_opposite_end"; /* 922 ROM 0x796780 */
 static const char wrap_msg[] = "menu boundary wrap: to %s, index=%d, scroll=%d"; /* 922 ROM 0x75a518 */
 static const char wrap_msg_s[] =

@@ -892,6 +892,7 @@ static void menu_sub_state_fresh(g2_menu_sub_state_922_t *st, const g2_menu_node
 
 /* 2.2.9.22 0x462DD2 (menu_sub_state_get): find the node's entry; with create != 0 take a free
  * slot, or slot 0 when the table is full (line 456). */
+/* 2.3.0.24 menu_sub_state_get 0x45e9c6: same body, line 456. */
 g2_menu_sub_state_922_t *menu_sub_state_get_462dd2(const g2_menu_node_922_t *node, uint8_t create)
 {
     if (node == NULL)
@@ -961,6 +962,7 @@ const g2_menu_node_922_t *menu_custom_node_at_462f8e(uint8_t index)
 
 /* 2.2.9.22 0x462FB4 (menu_session_realign): reset the event FIFO; unless a switch request is in
  * flight (line 600), move the menu request id back to 1 (line 604). */
+/* 2.3.0.24 menu_session_realign 0x45eba8: same body, lines 600/604. */
 void menu_session_realign_462fb4(void)
 {
     menu_event_fifo_reset_460344();

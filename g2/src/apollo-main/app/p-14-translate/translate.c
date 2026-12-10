@@ -344,6 +344,7 @@ int32_t translate_data_recv_handler_59edba(const g2_translate_pb_msg_t *msg)
 
 /* Page input handler. Events 0x44/0x45 are swapped before dispatch. */
 /* 2.2.9.22 0x606cee: menu display-off swallow/restore and brightness 0x111 checks */
+/* 2.3.0.24 translate_page_event_handler 0x60df7e: the system hint app 0x113 also keeps full opacity (0x60e04a). */
 uint32_t translate_page_event_handler_59efe0(uint32_t unused0, uint32_t unused1,
                                              uint32_t event, const uint32_t *param)
 {
@@ -389,6 +390,9 @@ uint32_t translate_page_event_handler_59efe0(uint32_t unused0, uint32_t unused1,
             if (g2_translate_root_object != NULL && foreground != 0u && foreground != 0x21u
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
                 && foreground != 0x111u /* 0x606db2: brightness app keeps full opacity */
+#endif
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+                && foreground != 0x113u /* 2.3.0.24 0x60e04a: system hint app */
 #endif
                 )
                 audio_uart_display_audio_reset_441488(g2_translate_root_object,
