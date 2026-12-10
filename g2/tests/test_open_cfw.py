@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 
@@ -118,6 +120,33 @@ class OpenCFWTests(unittest.TestCase):
         with self.assertRaisesRegex(open_cfw.OpenCFWError, "NPU source regions"):
             open_cfw.wrap_codec_binh_a(stage1, xip, sram,
                                       commands[:-1], weights)
+
+    def test_codec_flash_integrity_for_new_stock_revisions(self) -> None:
+        image_a = b"BINH" + bytes(28)
+        image_b = b"BINH" + bytes(36)
+        footer = struct.pack(
+            "<4s7I", b"FINT", 0x10000,
+            0, len(image_a), zlib.crc32(image_a),
+            len(image_a), len(image_b), zlib.crc32(image_b),
+        )
+        footer += struct.pack("<I", zlib.crc32(footer))
+
+        def codec(version, flash):
+            return (struct.pack("<4s3I", b"FWPK", version, 1, 0)
+                    + struct.pack("<4I", 2, len(flash), 0x20, zlib.crc32(flash))
+                    + flash)
+
+        flash = image_a + image_b + footer
+        for version in (0x204, 0x205, 0x206):
+            with self.subTest(version=version):
+                open_cfw.validate_codec(codec(version, flash))
+                with self.assertRaisesRegex(open_cfw.OpenCFWError, "footer header"):
+                    open_cfw.validate_codec(codec(version, image_a + image_b))
+                with self.assertRaisesRegex(open_cfw.OpenCFWError, "footer CRC-32"):
+                    open_cfw.validate_codec(codec(version, flash[:-1] + bytes([flash[-1] ^ 1])))
+                changed_a = image_a[:-1] + b"\x01"
+                with self.assertRaisesRegex(open_cfw.OpenCFWError, "region CRC-32"):
+                    open_cfw.validate_codec(codec(version, changed_a + image_b + footer))
 
     def test_corrupted_main_is_rejected(self) -> None:
         corrupted = bytearray(self.payloads["apollo_main"])

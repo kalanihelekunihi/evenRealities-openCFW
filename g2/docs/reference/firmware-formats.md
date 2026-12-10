@@ -1,7 +1,8 @@
 # G2 firmware container and payload formats
 
-Scope: the official G2 OTA bundle `s200_v2.2.6.10` and the six payloads it
-carries. Citations are `path:line` at commit `832137ec`. Confidence levels:
+The main reference is the official G2 OTA bundle `s200_v2.2.6.10` and its six
+payloads. Section 7.3 also covers later stock codec containers. Historical
+line references are at commit `832137ec`. Confidence levels:
 
 - **Proven**: byte or hash evidence reproduces the official bytes exactly.
 - **Strong**: independent structural evidence, with no byte-exact rebuild.
@@ -376,6 +377,38 @@ the stage-1 CRC-32/MPEG-2 and pads the shorter source loads to the locked
 wire lengths. The wrapper reproduces the locked BINH B bytes when given the
 locked stages. The source candidate differs from stock and has not been
 verified on hardware (`g2/evidence/codec-b-stage1-source-package-review-20261110.json`).
+
+### 7.3 Stock codec integrity footer from G2 2.4.0.24
+
+The archived stock G2 releases through 2.3.2.14 carry the same codec FWPK as
+2.2.6.10 (codec revision `0x203`). The next three codec revisions leave the
+UART segment and the auxiliary region between BINH images byte-identical.
+Both BINH stage-1 bodies and both stage-2 images change. The type-2 FWPK
+record also gains a 36-byte `FINT` footer at the end of BINH B.
+
+| Stock G2 release | BINH revision | BINH B offset | Footer offset | CRC-32 of A region | CRC-32 of B region | CRC-32 of footer |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.4.0.24 | `0x204` | `0x2F954` | `0x46FD4` | `A7673422` | `BA4F3473` | `91D31243` |
+| 2.4.1.4 | `0x205` | `0x2FA54` | `0x470D4` | `98BC410D` | `6B125135` | `C2826272` |
+| 2.5.0.14 | `0x206` | `0x2FC6C` | `0x472EC` | `26AB015B` | `6390B34B` | `EB7EE707` |
+
+Offsets in the release table are relative to the type-2 record's payload.
+The footer has four magic bytes followed by eight little-endian words.
+
+| Footer offset | Field |
+|---:|---|
+| `0x00` | ASCII `FINT` |
+| `0x04` | `0x00010000` in all three releases |
+| `0x08`, `0x0C`, `0x10` | Region A offset, length, CRC-32 |
+| `0x14`, `0x18`, `0x1C` | Region B offset, length, CRC-32 |
+| `0x20` | CRC-32 of footer bytes `[0x00, 0x20)` |
+
+Region A starts at offset zero and includes the auxiliary payload up to the
+BINH B header. Region B starts at the BINH B header and ends at the footer.
+All nine stored values match reflected CRC-32/ISO-HDLC (`zlib.crc32`).
+The outer FWPK record checksum covers the footer as part of the type-2
+payload. These checks used the SHA-256-pinned stock archive entries and their
+exact payload slices. Firmware handling of the footer is still unverified.
 
 ## 8. EM9305: record-table package
 

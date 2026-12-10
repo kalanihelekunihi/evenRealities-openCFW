@@ -647,24 +647,54 @@ def plausible_vector(
         )
 
 
+def validate_codec_flash_integrity(segment: bytes) -> None:
+    """Validate the FINT footer in the GX8002 flash record."""
+    footer_size = 0x24
+    if len(segment) < footer_size:
+        raise OpenCFWError("codec flash integrity footer is missing")
+    footer = segment[-footer_size:]
+    if footer[:4] != b"FINT" or u32le(footer, 4) != 0x10000:
+        raise OpenCFWError("codec flash integrity footer header is invalid")
+    a_offset, a_size, a_crc, b_offset, b_size, b_crc, footer_crc = (
+        struct.unpack_from("<7I", footer, 8)
+    )
+    end = len(segment) - footer_size
+    if (a_offset != 0 or a_size != b_offset or b_offset + b_size != end
+            or a_size < 24 or b_size < 24 or segment[:4] != b"BINH"
+            or segment[b_offset:b_offset + 4] != b"BINH"):
+        raise OpenCFWError("codec flash integrity regions do not partition the BINH records")
+    if zlib.crc32(footer[:-4]) != footer_crc:
+        raise OpenCFWError("codec flash integrity footer CRC-32 is invalid")
+    if zlib.crc32(segment[:b_offset]) != a_crc or zlib.crc32(segment[b_offset:end]) != b_crc:
+        raise OpenCFWError("codec flash integrity region CRC-32 is invalid")
+
+
 def validate_codec(data: bytes) -> None:
     if len(data) < 0x30 or data[:4] != b"FWPK":
         raise OpenCFWError("codec payload is not the reviewed FWPK format")
+    has_flash_integrity = u32le(data, 4) in (0x204, 0x205, 0x206)
     count = u32le(data, 8)
     if not 1 <= count <= 16 or 0x10 + count * 0x10 > len(data):
         raise OpenCFWError("codec segment count is invalid")
     next_offset = 0x10 + count * 0x10
+    flash_records = 0
     for index in range(count):
         base = 0x10 + index * 0x10
-        _, size, offset, expected_crc = struct.unpack_from("<IIII", data, base)
+        kind, size, offset, expected_crc = struct.unpack_from("<IIII", data, base)
         if offset != next_offset or offset + size > len(data):
             raise OpenCFWError(f"codec segment {index + 1} is not contiguous")
-        actual_crc = zlib.crc32(data[offset:offset + size]) & 0xFFFFFFFF
+        segment = data[offset:offset + size]
+        actual_crc = zlib.crc32(segment)
         if actual_crc != expected_crc:
             raise OpenCFWError(f"codec segment {index + 1} CRC-32 is invalid")
+        if has_flash_integrity and kind == 2:
+            validate_codec_flash_integrity(segment)
+            flash_records += 1
         next_offset += size
     if next_offset != len(data):
         raise OpenCFWError("codec segment table does not close at EOF")
+    if has_flash_integrity and flash_records != 1:
+        raise OpenCFWError("codec FWPK must contain one FINT-protected flash record")
 
 
 def validate_em9305(data: bytes) -> None:
