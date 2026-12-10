@@ -369,6 +369,15 @@ the image, release both buffers, and close the file. The accepted
 payload hashes match the flash transmitter's output.
 [Cross-release package, transmitter, and flash placement evidence](../../evidence/g2-codec-install-readback-by-release.json)
 
+Eight QEMU CK804EF runs executed the stock UART receiver, including its
+parser, CRC, and address dispatch. For each of the four codec images,
+the modeled flash received all 36 chunks at offset zero and matched
+the full image byte for byte. An incorrect checksum produced an error
+after the writes, with no rollback observed in the replay. The existing
+C receiver matched these eight outcomes and write buffers when linked
+against the same stock helpers and peripheral models.
+[Codec receiver replays](../../evidence/g2-codec-install-readback-by-release.json)
+
 **XIP data tail from `0x1020a8aa`.** Ghidra labels 23 data items here as
 "functions" (static):
 

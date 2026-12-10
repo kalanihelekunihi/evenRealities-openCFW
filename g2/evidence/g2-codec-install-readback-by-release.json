@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Stock Apollo flash transmitter, common codec UART stage-2 static route, and software flash image model.",
+  "scope": "Stock Apollo file reader and flash transmitter, common codec UART receiver, and software flash image model.",
   "preceding_read_evidence": {
     "path": "g2/evidence/g2-codec-kws-flash-reads-by-release.json",
     "sha256": "6766489823b0370edc46c315ee2a2157606e23ce53f8629a3c1eaa5c76e5d6ba"
@@ -75,6 +75,124 @@
       "0x10005892": "cmpne r4, r1",
       "0x100066bc": "nor r0, r0",
       "0x100066f0": "nor r0, r0"
+    }
+  },
+  "codec_receiver_replay": {
+    "engine": "qemu-cskyv2 version 8.2.94",
+    "cpu": "ck804ef",
+    "qemu_commit": "3287d345c7f5d60d5c8774d90752f5f710744f85",
+    "qemu_build_adjustment": "Omitted the separate FP test project from Meson in the scratch build because Berkeley test dependencies were unavailable offline. No emulator code was changed.",
+    "guest_sha256": "0a6aa3f1d6beacdbf85c231d6b0424cc016e29fb7a69f9073bf3720753b4856f",
+    "native_range_checks": [
+      {
+        "start": "0x1000342c",
+        "end_exclusive": "0x100034a4",
+        "sha256": "f757c0c614fc227fb94a5b22459f774626b229cbed294ff1f665be008477d397"
+      },
+      {
+        "start": "0x100055e0",
+        "end_exclusive": "0x10005958",
+        "sha256": "d005d33aa04a2d2529e58f20400fb5c9f23c308de7078e1367dab65c24c3f25d"
+      },
+      {
+        "start": "0x100066b8",
+        "end_exclusive": "0x10006774",
+        "sha256": "70bf5239b5d0226e1fe919103902ec00c45ecabf9f554015c096d3775de1c180"
+      }
+    ],
+    "redirected_peripheral_entries": [
+      {
+        "location": "0x10002a60",
+        "bytes_reserved": 12,
+        "service": "console output"
+      },
+      {
+        "location": "0x10002a74",
+        "bytes_reserved": 12,
+        "service": "checksum bytes"
+      },
+      {
+        "location": "0x10002f34",
+        "bytes_reserved": 12,
+        "service": "UART input and completion"
+      },
+      {
+        "location": "0x100033ac",
+        "bytes_reserved": 12,
+        "service": "flash descriptor probe"
+      },
+      {
+        "location": "0x10004b50",
+        "bytes_reserved": 12,
+        "service": "clock"
+      },
+      {
+        "location": "0x10006134",
+        "bytes_reserved": 12,
+        "service": "allocation"
+      },
+      {
+        "location": "0x10006168",
+        "bytes_reserved": 12,
+        "service": "free"
+      },
+      {
+        "location": "0x100061a4",
+        "bytes_reserved": 12,
+        "service": "logging"
+      }
+    ],
+    "modeled_flash_callbacks": "Used the native offset dispatch with a NULL translation callback. Erase, program and unlock were direct callbacks against a memory buffer. The stock UART completion callback ran from the immediate receive model.",
+    "cases": [
+      {
+        "representative_release": "2.2.6.10",
+        "flash_image_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+        "successful_chunk_count": 36,
+        "successful_target_offset": 0,
+        "complete_byte_comparison": "equal",
+        "bad_crc_return": -1,
+        "bad_crc_chunk_count": 36,
+        "bad_crc_complete_byte_comparison": "equal"
+      },
+      {
+        "representative_release": "2.4.0.24",
+        "flash_image_sha256": "586377db58d8b7d494dfcaa23e5be2b8b036966cef75eef4755e065d38f38ecd",
+        "successful_chunk_count": 36,
+        "successful_target_offset": 0,
+        "complete_byte_comparison": "equal",
+        "bad_crc_return": -1,
+        "bad_crc_chunk_count": 36,
+        "bad_crc_complete_byte_comparison": "equal"
+      },
+      {
+        "representative_release": "2.4.1.4",
+        "flash_image_sha256": "844271176d370e4d915cb2ab0b62d1f221a5925b3f60571f8f680ac918c9dce5",
+        "successful_chunk_count": 36,
+        "successful_target_offset": 0,
+        "complete_byte_comparison": "equal",
+        "bad_crc_return": -1,
+        "bad_crc_chunk_count": 36,
+        "bad_crc_complete_byte_comparison": "equal"
+      },
+      {
+        "representative_release": "2.5.0.14",
+        "flash_image_sha256": "4a2246198a2bc379e8c6c66e6269de945a4899a4bea1a314ea56c7e15b2b4c49",
+        "successful_chunk_count": 36,
+        "successful_target_offset": 0,
+        "complete_byte_comparison": "equal",
+        "bad_crc_return": -1,
+        "bad_crc_chunk_count": 36,
+        "bad_crc_complete_byte_comparison": "equal"
+      }
+    ],
+    "result": "All four accepted images and all four checksum rejection paths completed. A wrong checksum returns an error after programming, and the replay observed no rollback.",
+    "existing_c_comparison": {
+      "source": "g2/src/codec/app-callback/uart_stage2_command_serialdown.c",
+      "source_sha256": "720811b621f2a6170bd2b1c8633ffdb35a0ceec417db863e7e3b018f0f54683d",
+      "guest_sha256": "921e9423e0d77e041c0a653c9b20d0c1c1270a6cea13610683e1f9b52b9f4645",
+      "shared_native_helpers": "UART completion, parser, CRC and dispatch remain stock routines, with the same peripheral boundaries as the original receiver replay.",
+      "cases": 8,
+      "result": "The C receiver matched the stock receiver on all checked outcomes and complete programmed bytes."
     }
   },
   "releases": {
@@ -1671,7 +1789,7 @@
   },
   "limits": [
     "Apollo file-reader and transmitter replays run separately and match at the type-2 payload hash. The complete service boot and actual storage are outside the replay.",
-    "The codec UART stage-2 dispatch and page write mapping are statically inspected. The NOR image and readback are software models with successful descriptor setup and writes.",
+    "The codec UART stage-2 parser, serial receiver, checksum, and address dispatch execute natively in QEMU. The SPI controller and NOR programming are modeled, with the production page splitting independently inspected in stock instructions.",
     "Physical flash state, UART timing, and accelerator execution remain unverified."
   ]
 }
