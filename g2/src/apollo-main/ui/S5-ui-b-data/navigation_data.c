@@ -120,6 +120,17 @@ __attribute__((aligned(4))) uint8_t g2_nav_rotated_img_dsc_20073ac8[0x1c];
 void *g2_navigation_mode_items_20074160[NAV_MODE_COUNT]; /* RAM 0x20074160 */
 uint8_t g2_nav_buf_200f4784[0x40];                   /* RAM 0x200f4784 (SSRAM) selected name */
 uint8_t g2_navigation_max_map_buf_202a6670[NAV_MAX_MAP_L8_SIZE]; /* RAM 0x202a6670 L8 pixels */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+/* 2.3.2.14: the seven session buffers are on the file heap (navigation_session_buffers.h). */
+uint8_t *g2_nav_mini_map_data_20077c54;
+uint8_t *g2_nav_max_map_data_20077c58;
+g2_navigation_ui_data_t *g2_nav_disp_origin_data_20077c5c;
+uint8_t *g2_nav_mini_map_decode_20077c60;
+uint8_t *g2_nav_max_map_decode_20077c64;
+uint8_t *g2_nav_img_input_20077c68;
+uint8_t *g2_nav_img_rotated_20077c6c;
+uint8_t g2_nav_session_buffers_allocated_20078677;
+#else
 g2_navigation_ui_data_t g2_navigation_ui_data_202c0d70; /* RAM 0x202c0d70 */
 uint8_t g2_nav_buf_202e4fc8[0xea7c];                 /* RAM 0x202e4fc8 max map cache */
 uint8_t g2_navigation_max_map_decode_202f3a44[NAV_MAX_MAP_SIZE]; /* RAM 0x202f3a44 BMP */
@@ -128,6 +139,7 @@ uint8_t g2_nav_rotated_img_gray_2030b400[170 * 170];   /* RAM 0x2030b400 decoded
 uint8_t g2_nav_rotated_img_canvas_20312500[170 * 170]; /* RAM 0x20312500 rotated */
 uint8_t g2_nav_buf_20329600[0x4674];                 /* RAM 0x20329600 mini map cache */
 uint8_t g2_navigation_mini_map_decode_2032dc74[NAV_MINI_MAP_SIZE]; /* RAM 0x2032dc74 BMP */
+#endif
 uint8_t g2_nav_rotated_img_out_20339bb0[120 * 120];  /* RAM 0x20339bb0 shown pixels */
 g2_navigation_location_list_t g2_navigation_location_list_20376c38; /* RAM 0x20376c38 */
 g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0; /* RAM 0x2037bdd0 */

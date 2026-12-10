@@ -336,6 +336,13 @@ extern uint8_t g2_navigation_map_state_seen_1010;       /* 2.2.10.10 RAM 0x20077
 extern uint32_t g2_navigation_map_reflash_index_1010;   /* 2.2.10.10 RAM 0x20076ab8 */
 #endif
 
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+extern int32_t osMutexAcquire(void *mutex, uint32_t timeout);
+extern int32_t osMutexRelease(void *mutex);
+extern void *g2_navigation_mutex;
+extern void navigation_session_buffers_free_locked(void); /* 2.3.2.14 0x5680de */
+#endif
+
 /* 2.3.0.24 stock navigation_ui_exit_page_handler 0x56afd8. */
 uint32_t navigation_ui_exit_page_handler_54c268(void)
 {
@@ -364,6 +371,11 @@ uint32_t navigation_ui_exit_page_handler_54c268(void)
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
     g2_navigation_map_state_seen_1010 = 0u;     /* 2.2.10.10 0x567c48 */
     g2_navigation_map_reflash_index_1010 = 0u;  /* 2.2.10.10 0x567c50 */
+#endif
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    (void)osMutexAcquire(g2_navigation_mutex, 0xffffffffu); /* 2.3.2.14 0x570584 */
+    navigation_session_buffers_free_locked();
+    (void)osMutexRelease(g2_navigation_mutex);
 #endif
     return 0u;
 }

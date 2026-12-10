@@ -290,9 +290,7 @@ extern uint8_t g2_nav_msg_shared_20358dd4[NAV_MSG_SIZE];          /* RAM 0x20358
 extern uint8_t g2_nav_tx_buf_20350430[NAV_TX_BUF_SIZE];       /* RAM 0x20350430 */
 extern g2_navigation_location_list_t g2_navigation_location_list_20376c38; /* RAM 0x20376c38 */
 extern g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0;       /* RAM 0x2037bdd0 */
-extern g2_navigation_ui_data_t g2_navigation_ui_data_202c0d70;          /* RAM 0x202c0d70 */
-extern uint8_t g2_nav_buf_20329600[0x4674];                             /* RAM 0x20329600 mini map cache */
-extern uint8_t g2_nav_buf_202e4fc8[0xea7c];                             /* RAM 0x202e4fc8 max map cache */
+#include "../a-48-navigation-ui/navigation_session_buffers.h"
 extern const uint8_t g2_nav_msg_fields_7798a4[];                 /* ROM 0x7798a4 pb_msgdesc_t */
 
 /* Turn icons, 60x60 lv_image_dsc_t in ROM (code 1 and the default share 0x76e264). */
@@ -429,6 +427,17 @@ static const char msg_switch_sent_s[] =
 /* Usage record written when navigation starts (ROM 0x78dd4c). */
 static const g2_nav_usage_record_t nav_start_record = {4u, 2u};
 
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+static const char msg_mini_not_running[] =
+    "mini map fragment %d arrived while navigation not running, drop"; /* 2.3.2.14 ROM 0x75616c */
+static const char msg_mini_not_running_s[] =
+    "[navigation.datahandler]mini map fragment %d arrived while navigation not running, drop"; /* 2.3.2.14 ROM 0x7251a8 */
+static const char msg_max_not_running[] =
+    "max map fragment %d arrived while navigation not running, drop"; /* 2.3.2.14 ROM 0x75622c */
+static const char msg_max_not_running_s[] =
+    "[navigation.datahandler]max map fragment %d arrived while navigation not running, drop"; /* 2.3.2.14 ROM 0x7252b0 */
+#endif
+
 /* Full record when log flag bit 1 is set, the "[navigation.datahandler]"
  * twin (name##_s) when bit 0 or bit 2 is set. */
 #define NAV_LOG(level, line, cflags, name, ...)                                                   \
@@ -531,7 +540,7 @@ static int32_t nav_forward_reflash(uint8_t cmd, uint8_t magic, uint32_t length, 
 
 static void nav_mini_map_publish(const g2_nav_mini_map_cache_t *cache)
 {
-    g2_navigation_ui_data_t *ui = &g2_navigation_ui_data_202c0d70;
+    g2_navigation_ui_data_t *ui = NAV_SESSION_UI_DATA;
 
     ui->mini_map_ready = 1u;
     ui->mini_map_size = cache->total_size;
@@ -544,7 +553,7 @@ static void nav_mini_map_publish(const g2_nav_mini_map_cache_t *cache)
 
 static void nav_max_map_publish(const g2_nav_max_map_cache_t *cache)
 {
-    g2_navigation_ui_data_t *ui = &g2_navigation_ui_data_202c0d70;
+    g2_navigation_ui_data_t *ui = NAV_SESSION_UI_DATA;
 
     ui->max_map_ready = 1u;
     ui->max_map_compress_mode = cache->compress_mode;
@@ -554,7 +563,11 @@ static void nav_max_map_publish(const g2_nav_max_map_cache_t *cache)
 
 static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
 {
-    g2_nav_mini_map_cache_t *cache = (g2_nav_mini_map_cache_t *)(void *)g2_nav_buf_20329600;
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    g2_nav_mini_map_cache_t *cache;
+#else
+    g2_nav_mini_map_cache_t *cache = (g2_nav_mini_map_cache_t *)(void *)NAV_SESSION_MINI_MAP_DATA;
+#endif
     const g2_nav_pb_mini_map_t *in = &msg->u.mini_map;
     uint32_t session_id = in->session_id;
     uint32_t total_size = in->total_size;
@@ -564,6 +577,16 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
     uint32_t size = in->size;
 
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x5ab1a2: no session buffers, so the fragment is acknowledged with status 0 and dropped. */
+    if (NAV_SESSION_MINI_MAP_DATA == NULL || NAV_SESSION_UI_DATA == NULL) {
+        (void)osMutexRelease(g2_navigation_mutex);
+        NAV_LOG(2u, 1044u, 0x08400000u, msg_mini_not_running, fragment_index);
+        return navigation_send_type_8_shared(magic, 0u, session_id, total_size, compress_mode, fragment_index,
+                                             param);
+    }
+    cache = (g2_nav_mini_map_cache_t *)(void *)NAV_SESSION_MINI_MAP_DATA;
+#endif
     if (cache->received == 0u && cache->fragment_index == 0u) {
         if (in->fragment_index != 0u) {
             NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 1100u, G2_FW_SINCE(2, 2, 10, 10, 1091u, G2_FW_SINCE(2, 2, 9, 22, 1084u, 0x393u))), 0x08400000u, msg_mini_first_index, fragment_index);
@@ -635,7 +658,11 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
 
 static int32_t nav_rx_max_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
 {
-    g2_nav_max_map_cache_t *cache = (g2_nav_max_map_cache_t *)(void *)g2_nav_buf_202e4fc8;
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    g2_nav_max_map_cache_t *cache;
+#else
+    g2_nav_max_map_cache_t *cache = (g2_nav_max_map_cache_t *)(void *)NAV_SESSION_MAX_MAP_DATA;
+#endif
     const g2_nav_pb_max_map_t *in = &msg->u.max_map;
     uint32_t session_id = in->session_id;
     uint32_t total_size = in->total_size;
@@ -644,6 +671,16 @@ static int32_t nav_rx_max_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
     uint32_t param = in->param_14;
 
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x5ab8b2: no session buffers, so the fragment is acknowledged with status 0 and dropped. */
+    if (NAV_SESSION_MAX_MAP_DATA == NULL || NAV_SESSION_UI_DATA == NULL) {
+        (void)osMutexRelease(g2_navigation_mutex);
+        NAV_LOG(2u, 1187u, 0x08400000u, msg_max_not_running, fragment_index);
+        return navigation_send_type_9_shared(magic, 0u, session_id, total_size, compress_mode, fragment_index,
+                                             param);
+    }
+    cache = (g2_nav_max_map_cache_t *)(void *)NAV_SESSION_MAX_MAP_DATA;
+#endif
     if (cache->received == 0u && cache->fragment_index == 0u) {
         if (in->fragment_index != 0u) {
             NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 1227u, G2_FW_SINCE(2, 2, 10, 10, 1210u, G2_FW_SINCE(2, 2, 9, 22, 1203u, 0x40au))), 0x08000000u, msg_max_error);

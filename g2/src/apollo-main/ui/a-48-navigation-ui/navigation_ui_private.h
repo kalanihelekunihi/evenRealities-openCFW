@@ -402,11 +402,7 @@ extern void *g2_navigation_mode_items_20074160[NAV_MODE_COUNT];              /* 
 extern uint8_t g2_nav_buf_200f4784[0x40];           /* RAM 0x200f4784 */
 extern uint8_t g2_navigation_max_map_buf_202a6670[NAV_MAX_MAP_L8_SIZE]; /* RAM 0x202a6670 L8 pixels */
 extern nav_image_dsc_t g2_navigation_max_map_dsc_20073aac; /* RAM 0x20073aac */
-extern g2_navigation_ui_data_t g2_navigation_ui_data_202c0d70;          /* RAM 0x202c0d70 */
-extern uint8_t g2_nav_buf_202e4fc8[0xea7c];         /* RAM 0x202e4fc8 */
-extern uint8_t g2_navigation_max_map_decode_202f3a44[NAV_MAX_MAP_SIZE]; /* RAM 0x202f3a44 BMP */
-extern uint8_t g2_nav_buf_20329600[0x4674];         /* RAM 0x20329600 */
-extern uint8_t g2_navigation_mini_map_decode_2032dc74[NAV_MINI_MAP_SIZE]; /* RAM 0x2032dc74 BMP */
+#include "navigation_session_buffers.h"
 extern g2_navigation_location_list_t g2_navigation_location_list_20376c38;          /* RAM 0x20376c38 */
 extern g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0;          /* RAM 0x2037bdd0 */
 extern const void *audio_uart_ring_primary_head_cell; /* RAM 0x200746dc: active lv_font_t * */

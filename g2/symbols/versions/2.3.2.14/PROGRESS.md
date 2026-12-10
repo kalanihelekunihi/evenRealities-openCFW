@@ -731,3 +731,28 @@ g2_navigation_ui_data_202c0d70, g2_nav_buf_202e4fc8, g2_navigation_max_map_decod
 g2_navigation_mini_map_decode_2032dc74, g2_nav_rotated_img_gray_2030b400 and g2_nav_rotated_img_canvas_20312500.
 Porting the navigation session allocation frees these 292296 bytes. With today's 83308 bytes free, that covers the
 +307200 pool growth even before the BMP and prep-note moves.
+
+## Navigation session buffers on the file heap (2026-12-10 12:26 CST)
+
+Ported for 2.3.2.14 only (every change is under G2_FW_AT_LEAST(2, 3, 2, 14); older builds byte-identical):
+- New functions in navigation_ui_reflash_page_handler.c, after navigation_ui_request_exit as in stock:
+  navigation_session_buffers_allocated (0x567f1e, name ours), navigation_session_malloc (0x567f26),
+  navigation_session_buffers_alloc_locked (0x567f9a) and navigation_session_buffers_free_locked (0x5680de).
+  The malloc logs "nav session buffer %s malloc %u bytes failed" (line 180) and then asserts like stock
+  (ulSetInterruptMask, store to 0xffffffff, spin). The alloc returns early with "already allocated, reuse" (line
+  190), allocates the seven buffers in stock order, sets the flag, clears only the two decode buffers and logs
+  the 292296-byte total (line 208). The free returns silently when nothing is allocated; otherwise it copies the
+  seven pointers, clears the cells and the flag, frees all seven and logs "nav session buffers freed" (line 233).
+- Callers: the startup page allocates right after taking the navigation mutex (0x568b52); the exit page frees
+  under the mutex at its end (0x570584). create_map_page (line 1025), store_mini_map_data (2138),
+  store_max_map_data (2170) and the reflash handler (2555, "drop cmd %d") refuse to run without the buffers.
+  The data handler drops mini / max map fragments that arrive without the buffers (lines 1044 / 1187): it
+  releases the mutex, logs, and acknowledges with status 0. navigation_update_rotated_img returns -1 when
+  img_input / img_rotated are missing (line 4573).
+- Every other user reads the pointer cell through the NAV_SESSION_* names in the new
+  ui/a-48-navigation-ui/navigation_session_buffers.h (static buffers for older versions).
+- RAM: the seven statics (292296 bytes) are gone from the 2.3.2.14 link. SSRAM use is now 0x2a44b4 of 0x300000,
+  leaving 0x5bb4c (375628) bytes, enough for the +0x4b000 pool growth.
+- heap_moves.tsv: the seven nav rows are done.
+- Not exercised: I did not drive the navigation app in the simulator; the four sims cover boot and DFU only.
+Bar w30 (code) and w31 (with these notes) green.

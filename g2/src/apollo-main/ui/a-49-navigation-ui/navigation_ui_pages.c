@@ -179,9 +179,7 @@ extern uint8_t g2_navigation_ui_state_20074fed;                     /* RAM 0x200
 extern uint8_t g2_navigation_location_animating_20074fe8;           /* RAM 0x20074fe8 */
 extern uint8_t g2_navigation_mode_animating_20074fe9;               /* RAM 0x20074fe9 */
 extern g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0;    /* RAM 0x2037bdd0 */
-extern g2_navigation_ui_data_t g2_navigation_ui_data_202c0d70;      /* RAM 0x202c0d70 */
-extern uint8_t g2_navigation_mini_map_decode_2032dc74[NAV_MINI_MAP_SIZE]; /* RAM 0x2032dc74 */
-extern uint8_t g2_navigation_max_map_decode_202f3a44[NAV_MAX_MAP_SIZE];   /* RAM 0x202f3a44 */
+#include "../a-48-navigation-ui/navigation_session_buffers.h"
 
 /* Location type icons, 24x24 lv_image_dsc_t in ROM. */
 extern const uint8_t g2_navigation_icon_type1_76e654[]; /* ROM 0x76e654 */
@@ -350,6 +348,14 @@ static const char input_exit_sent_short[] =
     "[navigation.ui]systemClose application send exit command to UI: ret = %d\n"; /* ROM 0x6f4864 */
 
 static const char mini_fn[] = "store_mini_map_data"; /* ROM 0x7813f4 */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+static const char mini_no_buffers[] = "store_mini_map_data: session buffers not allocated"; /* 2.3.2.14 ROM 0x77b080 */
+static const char mini_no_buffers_s[] =
+    "[navigation.ui]store_mini_map_data: session buffers not allocated"; /* 2.3.2.14 ROM 0x74b7d4 */
+static const char max_no_buffers[] = "store_max_map_data: session buffers not allocated"; /* 2.3.2.14 ROM 0x77b0b4 */
+static const char max_no_buffers_s[] =
+    "[navigation.ui]store_max_map_data: session buffers not allocated"; /* 2.3.2.14 ROM 0x74b818 */
+#endif
 static const char mini_start[] = "rle_decompress mini map data"; /* ROM 0x7626d0 */
 static const char mini_start_short[] = "[navigation.ui]rle_decompress mini map data"; /* ROM 0x7405d4 */
 static const char mini_size[] = "mini_map_size = %d"; /* ROM 0x781408 */
@@ -825,7 +831,7 @@ void navigation_ui_sync_navigation_info_5495a8(void)
 #else
     g2_navigation_info_t *src = &g2_navigation_info_staging_2037bdd0;
 #endif
-    g2_navigation_info_t *dst = &g2_navigation_ui_data_202c0d70.info;
+    g2_navigation_info_t *dst = &NAV_SESSION_UI_DATA->info;
 
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
     if (src->valid == 1u) {
@@ -840,8 +846,8 @@ void navigation_ui_sync_navigation_info_5495a8(void)
         dst->navigate_work_method = src->navigate_work_method;
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
         /* 2.2.10.10 0x56401a: the map reflash index goes to the tail of the UI record. */
-        g2_navigation_ui_data_202c0d70.basic_info_has_index = stage->has_index;
-        g2_navigation_ui_data_202c0d70.basic_info_index = stage->index;
+        NAV_SESSION_UI_DATA->basic_info_has_index = stage->has_index;
+        NAV_SESSION_UI_DATA->basic_info_index = stage->index;
         (void)aeabi_memset_43c0e4(stage, sizeof *stage, 0);
 #else
         (void)aeabi_memset_43c0e4(src, sizeof *src, 0);
@@ -855,10 +861,16 @@ void navigation_ui_sync_navigation_info_5495a8(void)
 /* Unpacks the received mini map into its 18000-byte decode buffer. */
 void store_mini_map_data_549708(void)
 {
-    g2_navigation_ui_data_t *nav = &g2_navigation_ui_data_202c0d70;
-    uint8_t *decode = g2_navigation_mini_map_decode_2032dc74;
+    g2_navigation_ui_data_t *nav = NAV_SESSION_UI_DATA;
+    uint8_t *decode = NAV_SESSION_MINI_MAP_DECODE;
     uint32_t len;
 
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    if (navigation_session_buffers_allocated() == 0u) { /* 2.3.2.14 0x56c5fe */
+        NAV_LOG0(1u, mini_fn, 2138u, mini_no_buffers, mini_no_buffers_s);
+        return;
+    }
+#endif
     if (nav->mini_map_ready != 1u)
         return;
     NAV_LOG0(4u, mini_fn, G2_FW_SINCE(2, 3, 2, 14, 2143u, G2_FW_SINCE(2, 2, 10, 10, 2058u, G2_FW_SINCE(2, 2, 9, 22, 0x7feu, 0x7b2u))), mini_start, mini_start_short);
@@ -892,10 +904,16 @@ void store_mini_map_data_549708(void)
 /* Unpacks the received full-size map into its 60000-byte decode buffer. */
 void store_max_map_data_549994(void)
 {
-    g2_navigation_ui_data_t *nav = &g2_navigation_ui_data_202c0d70;
-    uint8_t *decode = g2_navigation_max_map_decode_202f3a44;
+    g2_navigation_ui_data_t *nav = NAV_SESSION_UI_DATA;
+    uint8_t *decode = NAV_SESSION_MAX_MAP_DECODE;
     uint32_t len;
 
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    if (navigation_session_buffers_allocated() == 0u) { /* 2.3.2.14 0x56c91a */
+        NAV_LOG0(1u, max_fn, 2170u, max_no_buffers, max_no_buffers_s);
+        return;
+    }
+#endif
     if (nav->max_map_ready != 1u)
         return;
     (void)aeabi_memset_43c0e4(decode, NAV_MAX_MAP_SIZE, 0);

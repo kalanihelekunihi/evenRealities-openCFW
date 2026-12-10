@@ -67,8 +67,15 @@ typedef struct {
 } nav_rot_image_dsc_t;
 _Static_assert(sizeof(nav_rot_image_dsc_t) == 0x1c, "lv_image_dsc_t");
 
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+extern uint8_t *g2_nav_img_input_20077c68;   /* 2.3.2.14 RAM 0x20077c68 "img_input", decoded L8 (file heap) */
+extern uint8_t *g2_nav_img_rotated_20077c6c; /* 2.3.2.14 RAM 0x20077c6c "img_rotated" (file heap) */
+#else
 extern uint8_t g2_nav_rotated_img_gray_2030b400[ROT_SRC * ROT_SRC];    /* RAM 0x2030b400 decoded L8 */
 extern uint8_t g2_nav_rotated_img_canvas_20312500[ROT_SRC * ROT_SRC];  /* RAM 0x20312500 rotated */
+#define ROT_GRAY g2_nav_rotated_img_gray_2030b400
+#define ROT_CANVAS g2_nav_rotated_img_canvas_20312500
+#endif
 extern uint8_t g2_nav_rotated_img_out_20339bb0[ROT_OUT * ROT_OUT];     /* RAM 0x20339bb0 shown pixels */
 extern nav_rot_image_dsc_t g2_nav_rotated_img_dsc_20073ac8;            /* RAM 0x20073ac8 */
 
@@ -125,6 +132,11 @@ static const char created[] = "Created rotated image object: %dx%d at (%d,%d)"; 
 static const char created_s[] = "[navigation.ui]Created rotated image object: %dx%d at (%d,%d)"; /* ROM 0x70d364 */
 
 static const char fn_update[] = "navigation_update_rotated_img"; /* ROM 0x762810 */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+static const char rot_no_buffers[] = "rotate buffers not allocated (navigation not running)"; /* 2.3.2.14 ROM 0x76eb40 */
+static const char rot_no_buffers_s[] =
+    "[navigation.ui]rotate buffers not allocated (navigation not running)"; /* 2.3.2.14 ROM 0x7415fc */
+#endif
 static const char bad_params[] = "Invalid parameters for updating rotated image"; /* ROM 0x735d14 */
 static const char bad_params_s[] = "[navigation.ui]Invalid parameters for updating rotated image"; /* ROM 0x70d3a4 */
 static const char bad_signature[] = "Invalid BMP signature"; /* ROM 0x779904 */
@@ -234,6 +246,17 @@ int32_t navigation_update_rotated_img_54e660(void *img, const uint8_t *bmp, int3
     palette = bmp + offsetof(nav_rot_bmp_header_t, palette);
     pixels = bmp + hdr->data_offset;
     stride = (bpp == 4u) ? (((w + 1) / 2 + 3) / 4) * 4 : ((w + 3) / 4) * 4;
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x572b46: both buffers come from the navigation session. */
+    uint8_t *const rot_gray = g2_nav_img_input_20077c68;
+    uint8_t *const rot_canvas = g2_nav_img_rotated_20077c6c;
+    if (rot_gray == NULL || rot_canvas == NULL) {
+        NAV_LOG(1, fn_update, 4573u, LOG_FLAGS(1, 0), rot_no_buffers, rot_no_buffers_s);
+        return -1;
+    }
+#define ROT_GRAY rot_gray
+#define ROT_CANVAS rot_canvas
+#endif
     for (int32_t yy = 0; yy < h; yy++) {
         for (int32_t xx = 0; xx < w; xx++) {
             int32_t row = hdr->height > 0 ? (h - 1) - yy : yy;
@@ -246,13 +269,13 @@ int32_t navigation_update_rotated_img_54e660(void *img, const uint8_t *bmp, int3
             }
             if (index >= palette_size)
                 index = 0u;
-            g2_nav_rotated_img_gray_2030b400[w * yy + xx] = color_to_gray_5456d6(
+            ROT_GRAY[w * yy + xx] = color_to_gray_5456d6(
                 audio_uart_page_441068(palette[index * 4u + 2u], palette[index * 4u + 1u], palette[index * 4u]));
         }
     }
 
     /* Inverse-map every canvas pixel into the source (nearest neighbour); white fill. */
-    (void)aeabi_memset_43c0e4(g2_nav_rotated_img_canvas_20312500, sizeof g2_nav_rotated_img_canvas_20312500, 0xff);
+    (void)aeabi_memset_43c0e4(ROT_CANVAS, ROT_SRC * ROT_SRC, 0xff);
     rad = ((float)angle * ROT_PI) / ROT_DECIDEG_HALF_TURN;
     c = audio_uart_float_trig_mode1_50968c(rad);
     s = audio_uart_float_trig_mode0_509690(rad);
@@ -263,13 +286,13 @@ int32_t navigation_update_rotated_img_54e660(void *img, const uint8_t *bmp, int3
             int32_t sx = (int32_t)(dx * c + dy * s + ROT_CENTER);
             int32_t sy = (int32_t)(dy * c - dx * s + ROT_CENTER);
             if ((uint32_t)sx < ROT_SRC && (uint32_t)sy < ROT_SRC)
-                g2_nav_rotated_img_canvas_20312500[yy * ROT_SRC + xx] =
-                    g2_nav_rotated_img_gray_2030b400[sy * ROT_SRC + sx];
+                ROT_CANVAS[yy * ROT_SRC + xx] =
+                    ROT_GRAY[sy * ROT_SRC + sx];
         }
     }
     for (int32_t yy = 0; yy < ROT_OUT; yy++)
         for (int32_t xx = 0; xx < ROT_OUT; xx++)
-            out[yy * ROT_OUT + xx] = g2_nav_rotated_img_canvas_20312500[(yy + ROT_CROP) * ROT_SRC + xx + ROT_CROP];
+            out[yy * ROT_OUT + xx] = ROT_CANVAS[(yy + ROT_CROP) * ROT_SRC + xx + ROT_CROP];
 
     range[0] = (uint32_t)(uintptr_t)out;
     range[1] = ROT_OUT * ROT_OUT;

@@ -261,11 +261,7 @@ extern uint8_t g2_nav_animation_running_20074fec;          /* RAM 0x20074fec */
 extern uint8_t g2_navigation_ui_state_20074fed;            /* RAM 0x20074fed */
 extern uint8_t g2_nav_compass_shown_20074fee;              /* RAM 0x20074fee */
 extern uint8_t g2_nav_buf_200f4784[0x40];                  /* RAM 0x200f4784 selected location name */
-extern g2_navigation_ui_data_t g2_navigation_ui_data_202c0d70;         /* RAM 0x202c0d70 */
-extern uint8_t g2_nav_buf_202e4fc8[0xea7c];                /* RAM 0x202e4fc8 */
-extern uint8_t g2_navigation_max_map_decode_202f3a44[NAV_MAX_MAP_SIZE]; /* RAM 0x202f3a44 */
-extern uint8_t g2_nav_buf_20329600[0x4674];                /* RAM 0x20329600 */
-extern uint8_t g2_navigation_mini_map_decode_2032dc74[NAV_MINI_MAP_SIZE]; /* RAM 0x2032dc74 */
+#include "../a-48-navigation-ui/navigation_session_buffers.h"
 extern g2_navigation_location_list_t g2_navigation_location_list_20376c38; /* RAM 0x20376c38 (0x55c cleared) */
 extern g2_navigation_info_staging_t g2_navigation_info_staging_2037bdd0;       /* RAM 0x2037bdd0 */
 
@@ -429,6 +425,87 @@ void navigation_ui_request_exit_55d3ae(void)
             NAV_EXIT_LOG(1u, fn_request_exit, G2_FW_SINCE(2, 3, 2, 14, 127u, G2_FW_SINCE(2, 2, 10, 10, 126u, 123u)), 0x04400000u, "stop foreground app(%d) failed", foreground);
     }
     navigation_ui_start_exit_fadeout_55d34a();
+}
+#endif
+
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+/* ---- 2.3.2.14 navigation_ui.c session buffers (new, 0x567f1e..0x5681ae) ----
+ * The startup page allocates the seven buffers with the navigation mutex held, the exit page frees them.
+ * A failed allocation is logged, then asserts. */
+extern void *file_heap_allocate(uint32_t size); /* 2.3.2.14 0x47ec6a */
+extern void file_heap_free(void *buffer);       /* 2.3.2.14 0x47ecae */
+extern uint32_t ulSetInterruptMask(void);       /* 2.3.2.14 0x63322c */
+static const char fn_session_malloc[] = "navigation_session_malloc";              /* 2.3.2.14 ROM 0x7c9664 */
+static const char fn_session_alloc[] = "navigation_session_buffers_alloc_locked"; /* 2.3.2.14 ROM 0x7a15bc */
+static const char fn_session_free[] = "navigation_session_buffers_free_locked";   /* 2.3.2.14 ROM 0x7a15e4 */
+
+/* 2.3.2.14 0x567f1e (name ours): byte 0x20078677. */
+uint8_t navigation_session_buffers_allocated(void)
+{
+    return g2_nav_session_buffers_allocated_20078677;
+}
+
+/* 2.3.2.14 0x567f26 navigation_session_malloc */
+void *navigation_session_malloc(uint32_t size, const char *name)
+{
+    void *buffer = file_heap_allocate(size);
+
+    if (buffer == NULL)
+        NAV_EXIT_LOG(1u, fn_session_malloc, 180u, 0x04800000u, "nav session buffer %s malloc %u bytes failed", name, size);
+    if (buffer == NULL) { /* configASSERT */
+        (void)ulSetInterruptMask();
+        *(volatile uint32_t *)(uintptr_t)0xffffffffu = 0u;
+        for (;;) {
+        }
+    }
+    return buffer;
+}
+
+/* 2.3.2.14 0x567f9a navigation_session_buffers_alloc_locked: only the two decode buffers are cleared here. */
+void navigation_session_buffers_alloc_locked(void)
+{
+    if (g2_nav_session_buffers_allocated_20078677 != 0u) {
+        NAV_EXIT_LOG(2u, fn_session_alloc, 190u, 0x08000000u, "nav session buffers already allocated, reuse");
+        return;
+    }
+    g2_nav_mini_map_data_20077c54 = navigation_session_malloc(0x4674u, "mini_map_data");
+    g2_nav_max_map_data_20077c58 = navigation_session_malloc(0xea7cu, "max_map_data");
+    g2_nav_disp_origin_data_20077c5c = navigation_session_malloc(0x13260u, "disp_origin_data");
+    g2_nav_mini_map_decode_20077c60 = navigation_session_malloc(18000u, "mini_map_decode");
+    g2_nav_max_map_decode_20077c64 = navigation_session_malloc(60000u, "max_map_decode");
+    g2_nav_img_input_20077c68 = navigation_session_malloc(28900u, "img_input");
+    g2_nav_img_rotated_20077c6c = navigation_session_malloc(28900u, "img_rotated");
+    g2_nav_session_buffers_allocated_20078677 = 1u;
+    (void)aeabi_memset_43c0e4(g2_nav_mini_map_decode_20077c60, 18000u, 0);
+    (void)aeabi_memset_43c0e4(g2_nav_max_map_decode_20077c64, 60000u, 0);
+    NAV_EXIT_LOG(3u, fn_session_alloc, 208u, 0x0c400000u, "nav session buffers allocated, %u bytes total", 0x475c8u);
+}
+
+/* 2.3.2.14 0x5680de navigation_session_buffers_free_locked: the cells and the flag are cleared before the frees. */
+void navigation_session_buffers_free_locked(void)
+{
+    void *buffers[7];
+
+    if (g2_nav_session_buffers_allocated_20078677 == 0u)
+        return;
+    buffers[0] = g2_nav_mini_map_data_20077c54;
+    buffers[1] = g2_nav_max_map_data_20077c58;
+    buffers[2] = g2_nav_disp_origin_data_20077c5c;
+    buffers[3] = g2_nav_mini_map_decode_20077c60;
+    buffers[4] = g2_nav_max_map_decode_20077c64;
+    buffers[5] = g2_nav_img_input_20077c68;
+    buffers[6] = g2_nav_img_rotated_20077c6c;
+    g2_nav_mini_map_data_20077c54 = NULL;
+    g2_nav_max_map_data_20077c58 = NULL;
+    g2_nav_disp_origin_data_20077c5c = NULL;
+    g2_nav_mini_map_decode_20077c60 = NULL;
+    g2_nav_max_map_decode_20077c64 = NULL;
+    g2_nav_img_input_20077c68 = NULL;
+    g2_nav_img_rotated_20077c6c = NULL;
+    g2_nav_session_buffers_allocated_20078677 = 0u;
+    for (uint32_t i = 0u; i < 7u; i++)
+        file_heap_free(buffers[i]);
+    NAV_EXIT_LOG(3u, fn_session_free, 233u, 0x0c000000u, "nav session buffers freed");
 }
 #endif
 
@@ -686,7 +763,7 @@ static void navigation_state_cb_561c24(int32_t which)
 /* 2.2.9.22 0x561e60 navigation_ui_rebuild_map_page_from_cache: 1 when the map page was rebuilt. */
 int32_t navigation_ui_rebuild_map_page_from_cache_561e60(void)
 {
-    g2_navigation_ui_data_t *const nav = &g2_navigation_ui_data_202c0d70;
+    g2_navigation_ui_data_t *const nav = NAV_SESSION_UI_DATA;
     if (g2_navigation_map_cache_ready_922 == 0u || nav->info.valid != 1u) {
         NAV_FN_LOG(2u, fn_rebuild, G2_FW_SINCE(2, 3, 2, 14, 2438u, G2_FW_SINCE(2, 2, 10, 10, 2348u, 0x920u)), 0x08800000u,
                    "rebuild map page: cache unavailable (ready=%d, basic_valid=%d)", g2_navigation_map_cache_ready_922,
@@ -783,6 +860,14 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                    (uint32_t)length);
         return -1;
     }
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* 2.3.2.14 0x56d3ae: every command is dropped while the session buffers are not allocated. */
+    if (navigation_session_buffers_allocated() == 0u) {
+        NAV_FN_LOG(2u, fn_reflash, 2555u, 0x08400000u,
+                   "navigation_ui_reflash_page_handler: session buffers not allocated, drop cmd %d", (uint32_t)data[0]);
+        return -1;
+    }
+#endif
 
     const uint8_t cmd = data[0];
     uint8_t input = data[1]; /* address taken: queued in the list FIFO */
@@ -820,7 +905,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2591u, G2_FW_SINCE(2, 2, 10, 10, 2497u, 0x9b5u)), 0x0c800000u, "switch transport method response: status=%d, method=%d",
                    (uint32_t)status, method);
         if (status == 0u && method - 1u < 2u) {
-            g2_navigation_ui_data_202c0d70.info.navigate_work_method = method;
+            NAV_SESSION_UI_DATA->info.navigate_work_method = method;
             if (audio_uart_device_role_get() == 1u) {
                 NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2595u, G2_FW_SINCE(2, 2, 10, 10, 2501u, 0x9b9u)), 0x0c000000u, "switch transport method response: success");
                 menu_item_report_done_46888c(navigation_menu_req_get_561c0c());
@@ -840,7 +925,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                 if (navigation_ui_rebuild_map_page_from_cache_561e60() != 0) {
                     NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2609u, G2_FW_SINCE(2, 3, 0, 24, 2515u, G2_FW_SINCE(2, 2, 10, 10, 2514u, 0x9c6u))), 0x0c000000u,
                                "switch transport method response: rebuild map page from cache");
-                    g2_nav_compass_shown_20074fee = g2_navigation_ui_data_202c0d70.mini_map_ready;
+                    g2_nav_compass_shown_20074fee = NAV_SESSION_UI_DATA->mini_map_ready;
                 } else {
                     NAV_FN_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2612u, G2_FW_SINCE(2, 3, 0, 24, 2518u, G2_FW_SINCE(2, 2, 10, 10, 2517u, 0x9c9u))), 0x0c000000u,
                                "switch transport method response: jump to error page");
@@ -1194,11 +1279,11 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
             /* 2.2.10.10 0x566662: once the map state has been entered, a basic info whose map reflash index is
              * ahead of the last index the map state took is dropped here (no map page is built for it). */
-            if (g2_navigation_ui_data_202c0d70.basic_info_has_index == 1u && g2_navigation_map_state_seen_1010 == 1u) {
+            if (NAV_SESSION_UI_DATA->basic_info_has_index == 1u && g2_navigation_map_state_seen_1010 == 1u) {
                 NAV_FN_LOG(4u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 3047u, G2_FW_SINCE(2, 3, 0, 24, 2953u, 0xb88u)), 0x10800000u,
                            "navigation_ui_reflash_page_handler: basic info index is %d, navigation_map_reflash_index is %d",
-                           g2_navigation_ui_data_202c0d70.basic_info_index, g2_navigation_map_reflash_index_1010);
-                if (g2_navigation_map_reflash_index_1010 < g2_navigation_ui_data_202c0d70.basic_info_index) {
+                           NAV_SESSION_UI_DATA->basic_info_index, g2_navigation_map_reflash_index_1010);
+                if (g2_navigation_map_reflash_index_1010 < NAV_SESSION_UI_DATA->basic_info_index) {
                     NAV_FN_LOG(4u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 3049u, G2_FW_SINCE(2, 3, 0, 24, 2955u, 0xb8au)), 0x10000000u,
                                "navigation_ui_reflash_page_handler: basic info index is greater than navigation_map_reflash_index, skip");
                     return 0;
@@ -1219,7 +1304,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             /* 2.2.9.22 0x563db8: cache valid, map menu, and the travel mode the route came back with. */
             g2_navigation_map_cache_ready_922 = 1u;
             nav_map_menu_register();
-            const uint32_t method = g2_navigation_ui_data_202c0d70.info.navigate_work_method;
+            const uint32_t method = NAV_SESSION_UI_DATA->info.navigate_work_method;
             if (method == NAV_MODE_WALK || method == NAV_MODE_BIKE) {
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
                 /* 2.3.0.24 0x569c42: the pending switch request (if any) must match the route's mode */
@@ -1252,7 +1337,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         if (cmd == NAV_CMD_MINI_MAP_FILE) {
             NAV_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 3104u, G2_FW_SINCE(2, 3, 0, 24, 3010u, G2_FW_SINCE(2, 2, 10, 10, 3003u, G2_FW_SINCE(2, 2, 9, 22, 0xba6u, 0x9ebu)))), 0x10000000u, msg_mini_map_file);
             store_mini_map_data_549708();
-            if (g2_navigation_ui_data_202c0d70.mini_map_ready == 1u) {
+            if (NAV_SESSION_UI_DATA->mini_map_ready == 1u) {
                 if (g2_nav_a_loading_label_200747ec != NULL &&
                     NAV_VALID_BEFORE_922(g2_nav_a_loading_label_200747ec))
                     audio_uart_page_43ded4(g2_nav_a_loading_label_200747ec, LV_OBJ_FLAG_HIDDEN);
@@ -1262,14 +1347,14 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         if (cmd == NAV_CMD_MAX_MAP_FILE) {
             NAV_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 3117u, G2_FW_SINCE(2, 3, 0, 24, 3023u, G2_FW_SINCE(2, 2, 10, 10, 3016u, G2_FW_SINCE(2, 2, 9, 22, 0xbb3u, 0x9f7u)))), 0x10000000u, msg_max_map_file);
             store_max_map_data_549994();
-            if (g2_navigation_ui_data_202c0d70.max_map_ready == 1u) {
+            if (NAV_SESSION_UI_DATA->max_map_ready == 1u) {
                 if (g2_nav_b_loading_label_20074780 != NULL &&
                     NAV_VALID_BEFORE_922(g2_nav_b_loading_label_20074780))
                     audio_uart_page_43ded4(g2_nav_b_loading_label_20074780, LV_OBJ_FLAG_HIDDEN);
                 if (g2_nav_max_map_img_2007477c != NULL &&
                     NAV_VALID_BEFORE_922(g2_nav_max_map_img_2007477c))
                     (void)navigation_set_max_map_data_5458a2(g2_nav_max_map_img_2007477c,
-                                                             g2_navigation_max_map_decode_202f3a44);
+                                                             NAV_SESSION_MAX_MAP_DECODE);
             }
         }
         if (cmd == NAV_CMD_ERROR_INFO) {
@@ -1374,11 +1459,11 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             navigation_ui_sync_navigation_info_5495a8();
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
             /* 2.2.10.10 0x566ffc: the map state takes the index of each basic info that carries one. */
-            if (g2_navigation_ui_data_202c0d70.basic_info_has_index == 1u) {
+            if (NAV_SESSION_UI_DATA->basic_info_has_index == 1u) {
                 NAV_FN_LOG(4u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 3247u, G2_FW_SINCE(2, 3, 0, 24, 3153u, 0xc4au)), 0x10400000u,
                            "navigation_ui_reflash_page_handler: basic info index is %d",
-                           g2_navigation_ui_data_202c0d70.basic_info_index);
-                g2_navigation_map_reflash_index_1010 = g2_navigation_ui_data_202c0d70.basic_info_index;
+                           NAV_SESSION_UI_DATA->basic_info_index);
+                g2_navigation_map_reflash_index_1010 = NAV_SESSION_UI_DATA->basic_info_index;
             }
 #endif
             navigation_send_type_7_shared(input, 0u);
@@ -1387,10 +1472,10 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         if (cmd == NAV_CMD_MINI_MAP_FILE) {
             NAV_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 3255u, G2_FW_SINCE(2, 3, 0, 24, 3161u, G2_FW_SINCE(2, 2, 10, 10, 3154u, G2_FW_SINCE(2, 2, 9, 22, 0xc39u, 0xa4cu)))), 0x10000000u, msg_mini_map_file);
             store_mini_map_data_549708();
-            if (g2_navigation_ui_data_202c0d70.mini_map_ready == 1u) {
+            if (NAV_SESSION_UI_DATA->mini_map_ready == 1u) {
                 /* LVGL rotation is in 0.1 degree: 3600 - heading * 10. */
                 (void)navigation_update_rotated_img_54e660(g2_nav_a_compass_img_200747e8,
-                                                           g2_navigation_mini_map_decode_2032dc74,
+                                                           NAV_SESSION_MINI_MAP_DECODE,
                                                            0xaa, 0xaa,
                                                            g2_nav_compass_heading_2007480c * -10 + 0xe10,
                                                            4u);
@@ -1403,9 +1488,9 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
         if (cmd == NAV_CMD_MAX_MAP_FILE) {
             NAV_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 3285u, G2_FW_SINCE(2, 3, 0, 24, 3191u, G2_FW_SINCE(2, 2, 10, 10, 3184u, G2_FW_SINCE(2, 2, 9, 22, 0xc57u, 0xa6au)))), 0x10000000u, msg_max_map_file);
             store_max_map_data_549994();
-            if (g2_navigation_ui_data_202c0d70.max_map_ready == 1u) {
+            if (NAV_SESSION_UI_DATA->max_map_ready == 1u) {
                 (void)navigation_set_max_map_data_5458a2(g2_nav_max_map_img_2007477c,
-                                                         g2_navigation_max_map_decode_202f3a44);
+                                                         NAV_SESSION_MAX_MAP_DECODE);
                 audio_uart_page_43ded4(g2_nav_b_loading_label_20074780, LV_OBJ_FLAG_HIDDEN);
             }
         }
@@ -1435,11 +1520,11 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                     NAV_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 3320u, G2_FW_SINCE(2, 3, 0, 24, 3226u, G2_FW_SINCE(2, 2, 10, 10, 3219u, G2_FW_SINCE(2, 2, 9, 22, 0xc7au, 0xa8du)))), 0x10400000u, msg_update_compass_value,
                             g2_nav_compass_heading_2007480c);
                 }
-                if (g2_navigation_ui_data_202c0d70.mini_map_ready == 1u &&
+                if (NAV_SESSION_UI_DATA->mini_map_ready == 1u &&
                     g2_nav_compass_shown_20074fee == 1u && g2_nav_compass_enabled_20074808 == 1u) {
                     NAV_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 3324u, G2_FW_SINCE(2, 3, 0, 24, 3230u, G2_FW_SINCE(2, 2, 10, 10, 3223u, G2_FW_SINCE(2, 2, 9, 22, 0xc7eu, 0xa91u)))), 0x10000000u, msg_update_rotated_img);
                     (void)navigation_update_rotated_img_54e660(g2_nav_a_compass_img_200747e8,
-                                                               g2_navigation_mini_map_decode_2032dc74,
+                                                               NAV_SESSION_MINI_MAP_DECODE,
                                                                0xaa, 0xaa,
                                                                g2_nav_compass_heading_2007480c * -10 + 0xe10,
                                                                4u);
@@ -1481,8 +1566,8 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
             g2_nav_var_20074758 = 0u;
             (void)aeabi_memset_43c0e4(&g2_navigation_location_list_20376c38, 0x55c, 0);
             (void)aeabi_memset_43c0e4(&g2_navigation_info_staging_2037bdd0, G2_FW_SINCE(2, 2, 10, 10, 0x194, 0x18c), 0);
-            (void)aeabi_memset_43c0e4(g2_nav_buf_20329600, 0x4674, 0);
-            (void)aeabi_memset_43c0e4(g2_nav_buf_202e4fc8, 0xea7c, 0);
+            (void)aeabi_memset_43c0e4(NAV_SESSION_MINI_MAP_DATA, 0x4674, 0);
+            (void)aeabi_memset_43c0e4(NAV_SESSION_MAX_MAP_DATA, 0xea7c, 0);
             (void)osMutexRelease(g2_navigation_mutex);
         }
         if (cmd == NAV_CMD_SYSTEM_EXIT)
