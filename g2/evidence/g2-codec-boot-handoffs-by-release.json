@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "scope": "Stock codec BINH A and B stage-1 application handoff across ten stock releases.",
+  "prior_static_evidence": {
+    "path": "g2/evidence/g2-20261112-p1-codec-alternate-destination-index.json",
+    "sha256": "eb5a7d54919cd7722c5aa5cd6dbc10c739bbf674f4ddec613f8df258c48ff085"
+  },
+  "type2_placement_evidence": {
+    "path": "g2/evidence/g2-codec-install-readback-by-release.json",
+    "sha256": "832776228d0b56ba7a6a191c977210f41125c70be9546de15715e329a8281755"
+  },
+  "engine": {
+    "emulator": "qemu-cskyv2 8.2.94",
+    "cpu": "ck804ef",
+    "upstream_commit": "3287d345c7f5d60d5c8774d90752f5f710744f85",
+    "guest_sha256": "182569caa2af6f75aaf31c828a077b7937d50cc6ed514aad68c5a81034604e88"
+  },
+  "conditions": {
+    "alternate_marker": "0xaabbccdd",
+    "normal_marker_used": "0xaabbccdc",
+    "modeled_package_base": "Zero for A and for the B alternate route. The packaged BINH B header offset for B normal.",
+    "reader_model": "Provides the authenticated type-2 image at flash offset zero. Nonempty out-of-bounds requests return failure without modifying memory. Empty requests are recorded and return zero.",
+    "handoff_model": "Native bodies invoke a sink at the actual entry address and the sink verifies the boot-state pointer. The two I/D memory apertures are separate in this harness."
+  },
+  "identities": [
+    {
+      "representative_release": "2.2.6.10",
+      "releases": [
+        "2.2.6.10",
+        "2.2.7.14",
+        "2.2.8.4",
+        "2.2.9.22",
+        "2.2.10.10",
+        "2.3.0.24",
+        "2.3.2.14"
+      ],
+      "codec_fwpk_sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+      "type2_flash_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+      "packaged_backup_length_offset": "0x323b0",
+      "packaged_backup_sram_offset": "0x323b4",
+      "stage1_loader_bodies": {
+        "a": {
+          "stage1_sha256": "9546164f32680de47fa99ba85ba08a3c538822260957de6c1baee772638da464",
+          "loader_and_literal_span": [
+            "0x10000a2c",
+            "0x10000acc"
+          ],
+          "loader_and_literal_sha256": "c4ecd8fec9808bb66593c9e567c964d2299f65408e08a2ecd249b932447b9e8b"
+        },
+        "b": {
+          "stage1_sha256": "a80924ccf78205ef1761c4f568d4ce31f909635bf3ad7eecfaed250ad801626c",
+          "loader_and_literal_span": [
+            "0x10000d4c",
+            "0x10000df0"
+          ],
+          "loader_and_literal_sha256": "bbfc8ca77f6097c3a8deb096278f10d9266e2e95187871e1dc5b6c57734daaaf"
+        }
+      },
+      "alternate_decoder_checks": {
+        "a": {
+          "0x10000a4c": {
+            "encoding": "03eaecc8",
+            "instruction": "movi r3, 51436"
+          },
+          "0x10000a66": {
+            "encoding": "02ea8c40",
+            "instruction": "movi r2, 16524"
+          },
+          "0x10000a7e": {
+            "encoding": "cd7b",
+            "instruction": "jsr r3"
+          }
+        },
+        "b": {
+          "0x10000d9a": {
+            "encoding": "03eaecc8",
+            "instruction": "movi r3, 51436"
+          },
+          "0x10000db6": {
+            "encoding": "0032",
+            "instruction": "movi r2, 0"
+          },
+          "0x10000dc8": {
+            "encoding": "cd7b",
+            "instruction": "jsr r3"
+          }
+        }
+      },
+      "replays": [
+        {
+          "route": "A normal",
+          "length_word_offset": "0x3000",
+          "length_word": "0x8e84",
+          "transfer_flash_offset": "0xbe88",
+          "destination": "0x10023400",
+          "transfer_bytes": 14716,
+          "entry_state_slot": "0x2002e938",
+          "called_entry": "0x10023500",
+          "reader_result": 0,
+          "activated_payload_sha256": "53860d6974097ad494c6697df52f95b796360131fab63cd8bfd7efc9c5596de8"
+        },
+        {
+          "route": "A alternate",
+          "length_word_offset": "0x323b0",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x323b4",
+          "destination": "0x20003000",
+          "transfer_bytes": 82060,
+          "entry_state_slot": "0x2002e938",
+          "called_entry": "0x10003100",
+          "reader_result": 0,
+          "activated_payload_sha256": "d23fb40126b434e3c47a605997d25210a3cb80302bad7d6c302aaf790627a941"
+        },
+        {
+          "route": "B normal",
+          "length_word_offset": "0x323b0",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x323b4",
+          "destination": "0x10003000",
+          "transfer_bytes": 82060,
+          "entry_state_slot": "0x2002d3e4",
+          "called_entry": "0x10003100",
+          "reader_result": 0,
+          "activated_payload_sha256": "d23fb40126b434e3c47a605997d25210a3cb80302bad7d6c302aaf790627a941"
+        },
+        {
+          "route": "B alternate",
+          "length_word_offset": "0x323b0",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x323b4",
+          "destination": "0x20000000",
+          "transfer_bytes": 0,
+          "entry_state_slot": "0x2002d3e4",
+          "called_entry": "0x10000100",
+          "reader_result": 0
+        },
+        {
+          "route": "A normal with read failure",
+          "length_word_offset": "0x3000",
+          "length_word": "0x8e84",
+          "transfer_flash_offset": "0xbe88",
+          "destination": "0x10023400",
+          "transfer_bytes": 14716,
+          "entry_state_slot": "0x2002e938",
+          "called_entry": "0x10023500",
+          "reader_result": 1
+        }
+      ]
+    },
+    {
+      "representative_release": "2.4.0.24",
+      "releases": [
+        "2.4.0.24"
+      ],
+      "codec_fwpk_sha256": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e",
+      "type2_flash_sha256": "586377db58d8b7d494dfcaa23e5be2b8b036966cef75eef4755e065d38f38ecd",
+      "packaged_backup_length_offset": "0x32954",
+      "packaged_backup_sram_offset": "0x32958",
+      "stage1_loader_bodies": {
+        "a": {
+          "stage1_sha256": "898d9db3c48cb4a8b5cea0a56a01ec48305541036c25880a335b313b150c25a0",
+          "loader_and_literal_span": [
+            "0x10000a2c",
+            "0x10000acc"
+          ],
+          "loader_and_literal_sha256": "5a136e1e4f1322dd6f0581c2f428688a2a22210122c4b1327e0bc40e05d084ff"
+        },
+        "b": {
+          "stage1_sha256": "a61966b6aa00b686639a329ecafa6e1500603c360ce9aad7dc2ff645e3604640",
+          "loader_and_literal_span": [
+            "0x10000d4c",
+            "0x10000df0"
+          ],
+          "loader_and_literal_sha256": "8c2c6cb6e20e2dd0fff992e147b88e450c20605ebbdc46d097b60a2accf85041"
+        }
+      },
+      "alternate_decoder_checks": {
+        "a": {
+          "0x10000a4c": {
+            "encoding": "03ea55ca",
+            "instruction": "movi r3, 51797"
+          },
+          "0x10000a66": {
+            "encoding": "02ea7c46",
+            "instruction": "movi r2, 18044"
+          },
+          "0x10000a7e": {
+            "encoding": "cd7b",
+            "instruction": "jsr r3"
+          }
+        },
+        "b": {
+          "0x10000d9a": {
+            "encoding": "03ea55ca",
+            "instruction": "movi r3, 51797"
+          },
+          "0x10000db6": {
+            "encoding": "0032",
+            "instruction": "movi r2, 0"
+          },
+          "0x10000dc8": {
+            "encoding": "cd7b",
+            "instruction": "jsr r3"
+          }
+        }
+      },
+      "replays": [
+        {
+          "route": "A normal",
+          "length_word_offset": "0x3000",
+          "length_word": "0x9428",
+          "transfer_flash_offset": "0xc42c",
+          "destination": "0x10023400",
+          "transfer_bytes": 14716,
+          "entry_state_slot": "0x2002e93c",
+          "called_entry": "0x10023500",
+          "reader_result": 0,
+          "activated_payload_sha256": "910a94e0c1995a70ceb2468091aa2389b21cad86b6ab9d910e97f485d9d3d8c1"
+        },
+        {
+          "route": "A alternate",
+          "length_word_offset": "0x32954",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x32958",
+          "destination": "0x20003000",
+          "transfer_bytes": 83580,
+          "entry_state_slot": "0x2002e93c",
+          "called_entry": "0x10003100",
+          "reader_result": 0,
+          "activated_payload_sha256": "aa2b6e24a387ded3626b2e7fb4a02d5261dcfa937870783cf8d1ec90c80b4f20"
+        },
+        {
+          "route": "B normal",
+          "length_word_offset": "0x32954",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x32958",
+          "destination": "0x10003000",
+          "transfer_bytes": 83580,
+          "entry_state_slot": "0x2002d9d8",
+          "called_entry": "0x10003100",
+          "reader_result": 0,
+          "activated_payload_sha256": "aa2b6e24a387ded3626b2e7fb4a02d5261dcfa937870783cf8d1ec90c80b4f20"
+        },
+        {
+          "route": "B alternate",
+          "length_word_offset": "0x32954",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x32958",
+          "destination": "0x20000000",
+          "transfer_bytes": 0,
+          "entry_state_slot": "0x2002d9d8",
+          "called_entry": "0x10000100",
+          "reader_result": 0
+        },
+        {
+          "route": "A normal with read failure",
+          "length_word_offset": "0x3000",
+          "length_word": "0x9428",
+          "transfer_flash_offset": "0xc42c",
+          "destination": "0x10023400",
+          "transfer_bytes": 14716,
+          "entry_state_slot": "0x2002e93c",
+          "called_entry": "0x10023500",
+          "reader_result": 1
+        }
+      ]
+    },
+    {
+      "representative_release": "2.4.1.4",
+      "releases": [
+        "2.4.1.4"
+      ],
+      "codec_fwpk_sha256": "657e349272a7e509973701c6bc48e2a3f9cd25ad93d38018c06e71a2e092a4f1",
+      "type2_flash_sha256": "844271176d370e4d915cb2ab0b62d1f221a5925b3f60571f8f680ac918c9dce5",
+      "packaged_backup_length_offset": "0x32a54",
+      "packaged_backup_sram_offset": "0x32a58",
+      "stage1_loader_bodies": {
+        "a": {
+          "stage1_sha256": "59c0c2e8d047a53cb5cd3ea31d92fa420f9ca39666033e6d0f86a03fbde7b90f",
+          "loader_and_literal_span": [
+            "0x10000a2c",
+            "0x10000acc"
+          ],
+          "loader_and_literal_sha256": "9820eed5f502c269eab025f8f6da80e456e817caddffde8688b63b639a74f5d0"
+        },
+        "b": {
+          "stage1_sha256": "22135ad12df44066bbc49804c287b805d62b5104bd0e70231c937e1566ae8d3d",
+          "loader_and_literal_span": [
+            "0x10000d4c",
+            "0x10000df0"
+          ],
+          "loader_and_literal_sha256": "fe0b1fcb73044f8a55e030b02dfda6a08459b209bf9758d4d1e79ebdc31d9fcc"
+        }
+      },
+      "alternate_decoder_checks": {
+        "a": {
+          "0x10000a4c": {
+            "encoding": "03ea95ca",
+            "instruction": "movi r3, 51861"
+          },
+          "0x10000a66": {
+            "encoding": "02ea7c46",
+            "instruction": "movi r2, 18044"
+          },
+          "0x10000a7e": {
+            "encoding": "cd7b",
+            "instruction": "jsr r3"
+          }
+        },
+        "b": {
+          "0x10000d9a": {
+            "encoding": "03ea95ca",
+            "instruction": "movi r3, 51861"
+          },
+          "0x10000db6": {
+            "encoding": "0032",
+            "instruction": "movi r2, 0"
+          },
+          "0x10000dc8": {
+            "encoding": "cd7b",
+            "instruction": "jsr r3"
+          }
+        }
+      },
+      "replays": [
+        {
+          "route": "A normal",
+          "length_word_offset": "0x3000",
+          "length_word": "0x9528",
+          "transfer_flash_offset": "0xc52c",
+          "destination": "0x10023400",
+          "transfer_bytes": 14716,
+          "entry_state_slot": "0x2002e93c",
+          "called_entry": "0x10023500",
+          "reader_result": 0,
+          "activated_payload_sha256": "d784f4883c0eab98b97b89e3ff535d0c09b5a65f9a5495afaed49bbf757473d5"
+        },
+        {
+          "route": "A alternate",
+          "length_word_offset": "0x32a54",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x32a58",
+          "destination": "0x20003000",
+          "transfer_bytes": 83580,
+          "entry_state_slot": "0x2002e93c",
+          "called_entry": "0x10003100",
+          "reader_result": 0,
+          "activated_payload_sha256": "de2feb6e60f6de89333d944e215a95875191745d0ca9463d8cf980b50750f54f"
+        },
+        {
+          "route": "B normal",
+          "length_word_offset": "0x32a54",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x32a58",
+          "destination": "0x10003000",
+          "transfer_bytes": 83580,
+          "entry_state_slot": "0x2002d9d8",
+          "called_entry": "0x10003100",
+          "reader_result": 0,
+          "activated_payload_sha256": "de2feb6e60f6de89333d944e215a95875191745d0ca9463d8cf980b50750f54f"
+        },
+        {
+          "route": "B alternate",
+          "length_word_offset": "0x32a54",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x32a58",
+          "destination": "0x20000000",
+          "transfer_bytes": 0,
+          "entry_state_slot": "0x2002d9d8",
+          "called_entry": "0x10000100",
+          "reader_result": 0
+        },
+        {
+          "route": "A normal with read failure",
+          "length_word_offset": "0x3000",
+          "length_word": "0x9528",
+          "transfer_flash_offset": "0xc52c",
+          "destination": "0x10023400",
+          "transfer_bytes": 14716,
+          "entry_state_slot": "0x2002e93c",
+          "called_entry": "0x10023500",
+          "reader_result": 1
+        }
+      ]
+    },
+    {
+      "representative_release": "2.5.0.14",
+      "releases": [
+        "2.5.0.14"
+      ],
+      "codec_fwpk_sha256": "e5991247f9119b3f18d79af71f38c7ec744b323adea8ae01853fe3debaa0d4eb",
+      "type2_flash_sha256": "4a2246198a2bc379e8c6c66e6269de945a4899a4bea1a314ea56c7e15b2b4c49",
+      "packaged_backup_length_offset": "0x32c6c",
+      "packaged_backup_sram_offset": "0x32c70",
+      "stage1_loader_bodies": {
+        "a": {
+          "stage1_sha256": "f4539f3d7012a0687f13c688eae8df7161f4ccdbdb2f097817c383588e9684b4",
+          "loader_and_literal_span": [
+            "0x10000a2c",
+            "0x10000acc"
+          ],
+          "loader_and_literal_sha256": "672d962eef30b7f24cd999978e6f44d828f2e60edeceff4e8d193fb27b72bba7"
+        },
+        "b": {
+          "stage1_sha256": "2201651e3da2916725a485963b71a017eb64c667ce2d0bdb9d289a2173be9c01",
+          "loader_and_literal_span": [
+            "0x10000d4c",
+            "0x10000df0"
+          ],
+          "loader_and_literal_sha256": "4408c816defeb2cf569961540f61f413f7932baef56095ff06f93b3cbc860a41"
+        }
+      },
+      "alternate_decoder_checks": {
+        "a": {
+          "0x10000a4c": {
+            "encoding": "03ea2fcb",
+            "instruction": "movi r3, 52015"
+          },
+          "0x10000a66": {
+            "encoding": "02ea7c46",
+            "instruction": "movi r2, 18044"
+          },
+          "0x10000a7e": {
+            "encoding": "cd7b",
+            "instruction": "jsr r3"
+          }
+        },
+        "b": {
+          "0x10000d9a": {
+            "encoding": "03ea2fcb",
+            "instruction": "movi r3, 52015"
+          },
+          "0x10000db6": {
+            "encoding": "0032",
+            "instruction": "movi r2, 0"
+          },
+          "0x10000dc8": {
+            "encoding": "cd7b",
+            "instruction": "jsr r3"
+          }
+        }
+      },
+      "replays": [
+        {
+          "route": "A normal",
+          "length_word_offset": "0x3000",
+          "length_word": "0x9740",
+          "transfer_flash_offset": "0xc744",
+          "destination": "0x10023400",
+          "transfer_bytes": 14716,
+          "entry_state_slot": "0x2002e948",
+          "called_entry": "0x10023500",
+          "reader_result": 0,
+          "activated_payload_sha256": "2ec23ed562cb0017a157288eb4b56157fbe6c4fc1adaa28e23ed1177751eb208"
+        },
+        {
+          "route": "A alternate",
+          "length_word_offset": "0x32cbc",
+          "length_word": "0x10003240",
+          "transfer_flash_offset": "0x10035f00",
+          "destination": "0x20003000",
+          "transfer_bytes": 83580,
+          "entry_state_slot": "0x2002e948",
+          "called_entry": "0x10003100",
+          "reader_result": 1
+        },
+        {
+          "route": "B normal",
+          "length_word_offset": "0x32c6c",
+          "length_word": "0x0",
+          "transfer_flash_offset": "0x32c70",
+          "destination": "0x10003000",
+          "transfer_bytes": 83580,
+          "entry_state_slot": "0x2002d9d8",
+          "called_entry": "0x10003100",
+          "reader_result": 0,
+          "activated_payload_sha256": "f8d485b4616cfdd083e0b0c12d0f1dedf3919f2ef1f89a2b9e93baceb09d23af"
+        },
+        {
+          "route": "B alternate",
+          "length_word_offset": "0x32cbc",
+          "length_word": "0x10003240",
+          "transfer_flash_offset": "0x10035f00",
+          "destination": "0x20000000",
+          "transfer_bytes": 0,
+          "entry_state_slot": "0x2002d9d8",
+          "called_entry": "0x10000100",
+          "reader_result": 0
+        },
+        {
+          "route": "A normal with read failure",
+          "length_word_offset": "0x3000",
+          "length_word": "0x9740",
+          "transfer_flash_offset": "0xc744",
+          "destination": "0x10023400",
+          "transfer_bytes": 14716,
+          "entry_state_slot": "0x2002e948",
+          "called_entry": "0x10023500",
+          "reader_result": 1
+        }
+      ]
+    }
+  ],
+  "release_2_5_0_14_alternate_mismatch": {
+    "release": "2.5.0.14",
+    "fint_backup_base": "0x2fc6c",
+    "fint_validated": true,
+    "packaged_backup_length_offset": "0x32c6c",
+    "encoded_alternate_length_offset": "0x32cbc",
+    "difference_bytes": 80,
+    "alternate_read_word": "0x10003240",
+    "alternate_transfer_flash_offset": "0x10035f00",
+    "bytes_requested_by_A_alternate": 83580,
+    "required_correction_word_to_read_packaged_backup": "0xffffffb0",
+    "matching_aligned_words_in_type2_flash_image": 0
+  },
+  "locked_c_comparison": {
+    "release": "2.2.6.10",
+    "cases": 5,
+    "result": "Same normalized observations as native BINH A and B loaders.",
+    "sources": [
+      {
+        "path": "g2/src/codec/image-a-stage1/main_stage1_loader.c",
+        "sha256": "249ecc4a405c33c53efdc3b37382cecd2d474f4a33b51a2a97914fe1706a7322"
+      },
+      {
+        "path": "g2/src/codec/image-b-stage1/backup_stage1_loader.c",
+        "sha256": "6707f5a870487f38a159e75810eba087220afdfbc1755a9574dd72bc1a2c42ee"
+      }
+    ],
+    "source_guest_sha256": "a77efe8e7805394b239a02c72fe74874aa5e56f06593363ef4aaa9a86ffaa5f9",
+    "compiler_note": "The existing BINH B candidate produced an incompatible-pointer-type warning for the boot-info value. No source was changed."
+  },
+  "limits": [
+    "Replay starts at each loader with explicit mode input. The pre-loader branch and hardware runtime reachability remain outside the check.",
+    "Modeled flash offset is derived from the authenticated stock installer and codec receiver results. The run does not execute the physical SPI reader, prove I/D aliasing, or execute stage 2 beyond the observed entry.",
+    "The read-failure injection checks the software loader continuation only. Physical failure return semantics may differ."
+  ]
+}

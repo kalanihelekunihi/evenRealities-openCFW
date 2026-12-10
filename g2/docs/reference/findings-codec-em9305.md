@@ -151,6 +151,22 @@ file-only, so runtime PC = file offset + `0x0fffffe8`. Static facts:
 Source: `CSC/codec/image_b_sram_candidate/stock-stage1-loader-contract.md`,
 `CSC/codec/image_b_stage1_candidate/README.md`.
 
+Native CK804EF replay across the four distinct stock codec images
+confirmed both normal loader handoffs and both branches selected by
+the retained alternate marker. The existing 2.2.6.10 C loaders matched
+the five checked cases, including a modeled read failure.
+
+In 2.5.0.14 the alternate loaders read the length word at `0x32CBC`,
+80 bytes after the packaged BINH B length field at `0x32C6C`. The
+alternate read therefore yields `0x10003240` and computes
+`0x10035F00` as the next flash offset in the zero-based type-2 model.
+The B-normal route reads the packaged length field and copies 83,580
+bytes from `0x32C70`. With the alternate marker, the A loader still
+calls `0x10003100` after the modeled flash reader reports failure.
+Runtime selection of the alternate marker and physical alias behavior
+remain unverified.
+[Cross-release boot handoff replays](../../evidence/g2-codec-boot-handoffs-by-release.json)
+
 **IRAM/DRAM alias.** Image B has no stage-2 data-copy loop. Its last 300
 bytes at `0x10016f60..0x1001708c` are consumed as DRAM
 `0x20016f60..0x2001708c`. Image-A XIP code likewise names its data at
