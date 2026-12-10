@@ -3,6 +3,7 @@
  */
 #include <stdint.h>
 #include "pb_encode.h"
+#include "../../include/g2_fw_version.h"
 
 extern uint8_t audio_even_ai_tx_buffer_2037c4a0[256];
 extern uint8_t audio_even_ai_proto_message_200f5884[0x20c];
@@ -18,8 +19,19 @@ static const char path[] = G2_STOCK_ROOT "\\platform\\protocols\\pb_service_even
 static const char function[] = "APP_PbTxEncodeEvenAICommResp";
 static const char length_text[] = "txLen = %d";
 static const char length_short[] = "[pb.evenai]txLen = %d";
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* Stock loads the texts without the trailing newline (the other pb_service_even_ai.c encoders use the newline text).
+ * 2.2.9.22: 0x4f8562 / 0x4f8594
+ * 2.2.10.10: 0x4fae06 / 0x4fae38
+ * 2.3.0.24: 0x4fc5a2 / 0x4fc5d4
+ * 2.3.2.14: 0x4fdac6 / 0x4fdaf8
+ * Older builds keep the newline text (old-version list for Kalani; stock 6.10/7.14/8.4 also have none). */
+static const char error_text[] = "Encoding failed: %s";
+static const char error_short[] = "[pb.evenai]Encoding failed: %s";
+#else
 static const char error_text[] = "Encoding failed: %s\n";
 static const char error_short[] = "[pb.evenai]Encoding failed: %s\n";
+#endif
 static const char none[] = "(none)";
 
 /* Stock 0x4E5338 (APP_PbTxEncodeEvenAICommResp) */

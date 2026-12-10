@@ -126,3 +126,23 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
 - New references from w4 on: v230024/ref922-w4.bin (sha256 de2378265a9639ae...), v230024/ref1010-w4.bin
   (sha256 d0e9fa62590adae2...), v230214/ref230-w4.bin (sha256 6227c621b4d72b8d...). bar.sh compares against them; the
   earlier refs stay (ref922-u42, ref1010-u54, ref230-u55 = v2.3.0.24 tag build).
+
+### 2026-12-10 05:35 CST: APP_PbTxEncodeEvenAICommResp "Encoding failed" text (922 / 1010 / 230)
+
+- Found by the same logchk 2.3.0.24 run: our pb_service_even_ai.c line-899 site printed "Encoding failed: %s\n";
+  stock prints "Encoding failed: %s" (no newline; the other pb_service_even_ai.c encoders use the newline text).
+  scratch/fnstrs.py shows the no-newline text and its [pb.evenai] short form inside the stock function in every
+  image: 6.10 0x4e539e/0x4e53d0, 7.14 0x4e9e4e/0x4e9e80, 8.4 0x4e9e72/0x4e9ea4, 922 0x4f8562/0x4f8594,
+  1010 0x4fae06/0x4fae38, 230 0x4fc5a2/0x4fc5d4, 232 0x4fdac6/0x4fdaf8.
+- Fix (edits/e07.py): app/even-ai/even_ai_common_response_4e5338.c uses the no-newline texts under
+  G2_FW_AT_LEAST(2, 2, 9, 22) (and now includes g2_fw_version.h). 8.4 / 7.14 / 6.10 unchanged (old-version list item 9).
+- Object gate (scratch/objsha-*-w4/w5.txt): in the 922, 1010, 230 and 232 builds only
+  even_ai_common_response_4e5338.c.o (and the composed g2-apollo-main.o) changed. Bin gate: same sizes; the two
+  shorter strings shift the rodata after them, so more bytes differ than for the w4 fix (230: 10423, 1010: 10110,
+  922: 101797, 232: 10423). Classified against the FUNC symbols of each new ELF: every differing byte inside a
+  function is a movw/movt immediate or a literal-pool word (230: 367 + 7, 1010: 368 + 7, 922: 2863 + 372,
+  232: 367 + 7); all others are data/rodata. No other instruction differs. logchk 2.3.0.24: 1 bad -> 0 bad.
+- Bar w5 (05:24-05:31 CST, prev w4): 922 / 1010 / 230 CHANGED VS REF w4 (expected, gate PASS); 8.4/7.14/6.10 SAME;
+  identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME, faults 0.
+- New references from w5 on: v230024/ref922-w5.bin (sha256 2c0c72ca9d730a9a...), v230024/ref1010-w5.bin
+  (sha256 82e6e7e9d6326d57...), v230214/ref230-w5.bin (sha256 cbb9cacd018b6ebd...). The w4 refs are kept.
