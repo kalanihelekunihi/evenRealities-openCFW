@@ -134,6 +134,15 @@ This applies the correction already recorded in the version's
 `functions.tsv` and `PROGRESS.md` to the maintained symbol table.
 [Teleprompt boundary review](../../evidence/g2-apollo-22714-teleprompt-boundary-review.json)
 
+The broad 2.2.7.14 line-view row `0x00590198..0x0059077C` has been
+split into ten named teleprompt line-view functions. Each begins at a
+decoded Thumb instruction, ends at a return, and matches its stock-byte
+hash. The four-byte zero pad `0x005904E4..0x005904E8` and the
+`0x00590726..0x0059077C` literal/data region remain gaps between or after
+function rows; the latter is targeted by a PC-relative load in the
+rebalance function.
+[Line-view boundary review](../../evidence/g2-apollo-22714-line-view-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
