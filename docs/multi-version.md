@@ -94,8 +94,14 @@ for 27 of the 37 remaining overlapping rows. In all ten stock releases,
 routines. Using the enclosing range as one body produced 21 overlap rows
 across the three later comparisons. The other six are shared code through
 the aligned `__aeabi_memcpy4` entry and the `op_i` return used by `op_n`.
-The three ALS return candidates and seven other overlaps still need
-ownership review.
+The [shared-entry audit](../g2/evidence/g2-apollo-shared-entries.json)
+accounts for seven more overlaps. The firmware's default ATT callback
+table gives distinct addresses for two identical empty callbacks. The
+onboarding touch-tips caller identifies its animation getter, while the
+later text-stream getter address remains unresolved. Decoded group
+descriptors distinguish the EFS and NUS wrappers in 2.5.0.14. The three
+other nested ranges are reachable from their enclosing function. The
+three ALS return candidates still lack evidence of independent entries.
 
 The stock `iar_expf` routine returned identical bits and set errno in the
 same cases across 151 inputs per release. The linked Apollo Cortex-M55
@@ -113,6 +119,10 @@ fault status. A Cortex-M7 diagnostic build also matched under Unicorn.
    `apollo_main.tsv`) with every carried name at its new address. Reviewed rows (functions reduced to C
    and verified) live in `g2/symbols/versions/<ver>/named.tsv` and replace the generated rows.
    `apollo_main.tsv` stays the 2.2.6.10 table and is not edited for later releases.
+   The 2.4.0.24 through 2.5.0.14 `named.tsv` files carry the callback,
+   onboarding, and group-wrapper address corrections from the shared-entry
+   audit. Pass the new release's table with `--named` when generating its
+   symbol map.
 3. **Source.** C stays shared. Where a release changes behaviour, the code is selected at compile time
    with `G2_FW_AT_LEAST(a, b, c, d)` from `g2/src/apollo-main/include/g2_fw_version.h`; identity strings
    (version, git describe, build date and the per-unit `__TIME__` values) come from the same header.

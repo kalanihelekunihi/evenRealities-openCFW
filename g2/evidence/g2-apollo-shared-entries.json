@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "scope": "Specific Apollo overlaps from the later-release boundary audit",
+  "releases": {
+    "2.3.2.14": {
+      "app_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "att_default_table": {
+        "initializer_literal_address": "0x4c6f84",
+        "address": "0x7e4748",
+        "data_callback": "0x4c6c5c",
+        "connection_callback": "0x4c6c58"
+      },
+      "onboarding_animation": {
+        "span": [
+          "0x530104",
+          "0x53013c"
+        ],
+        "touch_tips_callsites": [
+          "0x4bc0aa"
+        ]
+      },
+      "text_stream_classification": "Distinct older source span; later text-stream target not independently located.",
+      "text_stream_span": [
+        "0x577a74",
+        "0x577aac"
+      ],
+      "animation_enable_word_addresses": [
+        "0x2007869e",
+        "0x20078634"
+      ],
+      "service_wrappers": {
+        "efs": {
+          "add_entry": "0x55969c",
+          "register_entry": "0x5596a6",
+          "descriptor_ram_address": "0x20006b20",
+          "descriptor_sha256": "041fbfdbc9a677d45ccf73dd246a29c690f53a0c2fa0918c97dde9f155d7b1fc",
+          "replay": {
+            "add_group_argument_matches": true,
+            "callback_slots_match": true,
+            "other_descriptor_bytes_unchanged": true
+          }
+        },
+        "nus": {
+          "add_entry": "0x5596b4",
+          "register_entry": "0x5596be",
+          "descriptor_ram_address": "0x20006ba0",
+          "descriptor_sha256": "d706599ef7807efbe0605988820669b4dad14fe05ea4049242d74675dd5385a8",
+          "replay": {
+            "add_group_argument_matches": true,
+            "callback_slots_match": true,
+            "other_descriptor_bytes_unchanged": true
+          }
+        }
+      },
+      "even_ai_page_init_log_anchor": {
+        "label_address": "0x7e3928",
+        "literal_address": "0x4ffd44",
+        "load_address": "0x4ffc10"
+      }
+    },
+    "2.4.0.24": {
+      "app_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "att_default_table": {
+        "initializer_literal_address": "0x4dd954",
+        "address": "0x7aef34",
+        "data_callback": "0x4dd62c",
+        "connection_callback": "0x4dd628"
+      },
+      "onboarding_animation": {
+        "span": [
+          "0x55d430",
+          "0x55d468"
+        ],
+        "touch_tips_callsites": [
+          "0x4ccbda"
+        ]
+      },
+      "interior_smp_span": {
+        "enclosing_bounds": [
+          "0x483868",
+          "0x4842d6"
+        ],
+        "interior_bounds": [
+          "0x483982",
+          "0x483cc2"
+        ],
+        "confirmed_reachable_from_enclosing_entry": true,
+        "path_instruction_count": 29,
+        "trailing_path_addresses": [
+          "0x483956",
+          "0x48395a",
+          "0x48395c",
+          "0x483982"
+        ],
+        "classification_limit": "Reachability from within the enclosing body; no independent entry is inferred."
+      },
+      "service_wrappers": {
+        "efs": {
+          "add_entry": "0x56bfdc",
+          "register_entry": "0x56bfe6",
+          "descriptor_ram_address": "0x20006c5c",
+          "descriptor_sha256": "33c85fa2603cf25f92d3baa48fbf9d8f243ead895114509960403657ee2da69e",
+          "replay": {
+            "add_group_argument_matches": true,
+            "callback_slots_match": true,
+            "other_descriptor_bytes_unchanged": true
+          }
+        },
+        "nus": {
+          "add_entry": "0x56bff4",
+          "register_entry": "0x56bffe",
+          "descriptor_ram_address": "0x20006cdc",
+          "descriptor_sha256": "480c2eff52a8bfe6090a10a1537089b00f89fd7b6d3e2f63a1fbe408abc39ea3",
+          "replay": {
+            "add_group_argument_matches": true,
+            "callback_slots_match": true,
+            "other_descriptor_bytes_unchanged": true
+          }
+        }
+      },
+      "even_ai_page_init_log_anchor": {
+        "label_address": "0x7ae0e0",
+        "literal_address": "0x529460",
+        "load_address": "0x5293ae"
+      },
+      "named_overlay": {
+        "path": "g2/symbols/versions/2.4.0.24/named.tsv",
+        "sha256": "489ec9dddc267f887caa3d2225867140df1250517f34068c6e26cbfbf6b2c18e",
+        "confirmed_rows": 7,
+        "result_symbols_sha256": "3a44ee9c75a1be26af53a8c291b7c70df241d9119109e4b1b85be22d64e5b697"
+      }
+    },
+    "2.4.1.4": {
+      "app_sha256": "4a782b7ae2e988c992224c9950f309dc6dacef2b00c288589680d40a30bec265",
+      "att_default_table": {
+        "initializer_literal_address": "0x4de960",
+        "address": "0x7b2798",
+        "data_callback": "0x4de638",
+        "connection_callback": "0x4de634"
+      },
+      "onboarding_animation": {
+        "span": [
+          "0x55f0c4",
+          "0x55f0fc"
+        ],
+        "touch_tips_callsites": [
+          "0x4cd92e"
+        ]
+      },
+      "interior_smp_span": {
+        "enclosing_bounds": [
+          "0x4843ac",
+          "0x484e1a"
+        ],
+        "interior_bounds": [
+          "0x4844c6",
+          "0x484806"
+        ],
+        "confirmed_reachable_from_enclosing_entry": true,
+        "path_instruction_count": 29,
+        "trailing_path_addresses": [
+          "0x48449a",
+          "0x48449e",
+          "0x4844a0",
+          "0x4844c6"
+        ],
+        "classification_limit": "Reachability from within the enclosing body; no independent entry is inferred."
+      },
+      "service_wrappers": {
+        "efs": {
+          "add_entry": "0x56dcc4",
+          "register_entry": "0x56dcce",
+          "descriptor_ram_address": "0x20006c68",
+          "descriptor_sha256": "4e3edcc6c0f078ae23e8cf5f6b39a9db4c155881a8873cf3e9ca904792a242c9",
+          "replay": {
+            "add_group_argument_matches": true,
+            "callback_slots_match": true,
+            "other_descriptor_bytes_unchanged": true
+          }
+        },
+        "nus": {
+          "add_entry": "0x56dcdc",
+          "register_entry": "0x56dce6",
+          "descriptor_ram_address": "0x20006ce8",
+          "descriptor_sha256": "4685b7a87a1443d1bc32ee1b56d10f314704436b75d183f138d121b611490c04",
+          "replay": {
+            "add_group_argument_matches": true,
+            "callback_slots_match": true,
+            "other_descriptor_bytes_unchanged": true
+          }
+        }
+      },
+      "even_ai_page_init_log_anchor": {
+        "label_address": "0x7b1904",
+        "literal_address": "0x52b0cc",
+        "load_address": "0x52b01a"
+      },
+      "named_overlay": {
+        "path": "g2/symbols/versions/2.4.1.4/named.tsv",
+        "sha256": "d26003028fa09f8b49a016020aeb92b1854d2d8710cf8f985937e908d8142572",
+        "confirmed_rows": 7,
+        "result_symbols_sha256": "6e054b2521c863ed04fc5281cf86bc641bfd5e6a50b7cf9e76c3badbce4a175b"
+      }
+    },
+    "2.5.0.14": {
+      "app_sha256": "5cb266685333d6dd69f0ca7c5c60b1a8592fe346a3ee8918e1335b8006e79904",
+      "att_default_table": {
+        "initializer_literal_address": "0x4e0094",
+        "address": "0x7c8a00",
+        "data_callback": "0x4dfd6c",
+        "connection_callback": "0x4dfd68"
+      },
+      "onboarding_animation": {
+        "span": [
+          "0x566094",
+          "0x5660cc"
+        ],
+        "touch_tips_callsites": [
+          "0x4ceec2"
+        ]
+      },
+      "interior_smp_span": {
+        "enclosing_bounds": [
+          "0x484e68",
+          "0x4858d6"
+        ],
+        "interior_bounds": [
+          "0x484f82",
+          "0x4852c2"
+        ],
+        "confirmed_reachable_from_enclosing_entry": true,
+        "path_instruction_count": 29,
+        "trailing_path_addresses": [
+          "0x484f56",
+          "0x484f5a",
+          "0x484f5c",
+          "0x484f82"
+        ],
+        "classification_limit": "Reachability from within the enclosing body; no independent entry is inferred."
+      },
+      "service_wrappers": {
+        "efs": {
+          "add_entry": "0x574cd4",
+          "register_entry": "0x574cde",
+          "descriptor_ram_address": "0x2000707c",
+          "descriptor_sha256": "9a3db9050e4e93ddb67ddaefe052021db082d714118e48fe79f700b40bc5a980",
+          "replay": {
+            "add_group_argument_matches": true,
+            "callback_slots_match": true,
+            "other_descriptor_bytes_unchanged": true
+          }
+        },
+        "nus": {
+          "add_entry": "0x574cec",
+          "register_entry": "0x574cf6",
+          "descriptor_ram_address": "0x20007110",
+          "descriptor_sha256": "1d0414cd3b84d15fefc6c9667f6f85fe150060c21bce7f6446a41316fdfe9fef",
+          "replay": {
+            "add_group_argument_matches": true,
+            "callback_slots_match": true,
+            "other_descriptor_bytes_unchanged": true
+          }
+        }
+      },
+      "even_ai_page_init_log_anchor": {
+        "label_address": "0x7c7a70",
+        "literal_address": "0x52f170",
+        "load_address": "0x52f0c2"
+      },
+      "named_overlay": {
+        "path": "g2/symbols/versions/2.5.0.14/named.tsv",
+        "sha256": "e278dff4388e8dcbfa7b329a1c1ee4c9be8a9672d9229f686c7537eb92dab982",
+        "confirmed_rows": 7,
+        "result_symbols_sha256": "a5ce9ec4e5863c769d26edb1fd6e30240bee509e1efc5ec49484ea65bf231a05"
+      }
+    }
+  },
+  "als_limit": "The later two-byte return row has no resolved independent entry identity. The 2.3.2.14 source candidate was at the same address as the later 2.4.0.24 return, outside the 2.3.2.14 ALS body.",
+  "wrapper_test_scope": "Unicorn observed the ordinary group argument at the registration callee and checked the two callback stores using synthetic values. No full GATT transaction was run.",
+  "linked_c_candidate": {
+    "elf_sha256": "b47880a8b78e1bda5d457bfcb870997abd6387954391443b5226ff502fa2432d",
+    "wrappers": {
+      "efs": {
+        "add_group_argument_matches": true,
+        "callback_slots_match": true,
+        "other_descriptor_bytes_unchanged": true
+      },
+      "nus": {
+        "add_group_argument_matches": true,
+        "callback_slots_match": true,
+        "other_descriptor_bytes_unchanged": true
+      }
+    }
+  },
+  "later_overlap_accounting": {
+    "explained_by_previous_split_body_audit": 27,
+    "explained_by_this_audit": 7,
+    "unresolved_als_return_candidates": 3
+  },
+  "text_stream_limit": "The page initializer log label remains in later images. The old direct call to the text-stream getter is not carried forward as a verified match."
+}

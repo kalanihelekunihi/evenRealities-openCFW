@@ -1,0 +1,8 @@
+address	end	name	module	confidence	evidence
+0x004DD628	0x004DD62A	attEmptyConnCback	packetcraft-cordio-att-main	Strong	g2/evidence/g2-apollo-shared-entries.json; named slot of the default ATT callback table and exact return instruction
+0x004DD62C	0x004DD62E	attEmptyDataCback	packetcraft-cordio-att-main	Strong	g2/evidence/g2-apollo-shared-entries.json; named slot of the default ATT callback table and exact return instruction
+0x0055D430	0x0055D468	onboarding_animation_get_phase_image	g2/src/apollo-main/ui/a-43-onboarding-animation/onboarding_animation.c	Strong	g2/evidence/g2-apollo-shared-entries.json; direct call from the relocated onboarding touch-tips function
+0x0056BFDC	0x0056BFE6	svc_efs_add_group	g2/src/apollo-main/ble/C2-even-services/svc_even_groups.c	Strong	g2/evidence/g2-apollo-shared-entries.json; distinct initialized group descriptor and stock versus linked C wrapper replay
+0x0056BFE6	0x0056BFF4	svc_efs_cback_register	g2/src/apollo-main/ble/C2-even-services/svc_even_groups.c	Strong	g2/evidence/g2-apollo-shared-entries.json; distinct initialized group descriptor and stock versus linked C wrapper replay
+0x0056BFF4	0x0056BFFE	svc_nus_add_group	g2/src/apollo-main/ble/C2-even-services/svc_even_groups.c	Strong	g2/evidence/g2-apollo-shared-entries.json; distinct initialized group descriptor and stock versus linked C wrapper replay
+0x0056BFFE	0x0056C00C	svc_nus_cback_register	g2/src/apollo-main/ble/C2-even-services/svc_even_groups.c	Strong	g2/evidence/g2-apollo-shared-entries.json; distinct initialized group descriptor and stock versus linked C wrapper replay
