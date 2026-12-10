@@ -98,3 +98,31 @@
   (send_begin / user_response / mac_role), helpers taking a line parameter, and sites in functions with real changes.
 - Tracker track7-e: changed-todo 435, changed-done 17, const-todo 160, const-done 54, const-noC 18, removed-todo 53,
   removed-heur 9 (heuristic-only: files that now carry a 2.3.2.14 guard; not counted as done), callee-todo 42.
+
+## Post-tag fixes
+
+Verified stock mismatches in our 2.2.9.22 / 2.2.10.10 / 2.3.0.24 builds found during the 2.3.2.14 port (standing
+rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0.24 are not moved).
+
+### 2026-12-10 05:20 CST: Async_GraphicsDev_Deinit_Force clear-screen error text (922 / 1010 / 230)
+
+- Found by logchk 2.3.0.24 on the new stock tables (logs/all230.txt): our 431 site printed
+  "Error - Failed to send ASYNC_DISPLAY_DEVICE_CLEAR_SCREEN_COMMAND.\r\n" (the line-305 display-manager text with the
+  period); stock prints the text without the period. scratch/fnstrs.py (strings loaded inside the stock function)
+  shows the no-period text and its [task.displaydrvmgr] short form in every stock image: 6.10 0x4743e0/0x474406,
+  7.14 0x474c2c/0x474c52, 8.4 0x474c50/0x474c76, 922 0x47a130/0x47a156, 1010 0x47b3cc/0x47b3f2,
+  230 0x47afd4/0x47affa, 232 0x47ac14/0x47ac3a.
+- Fix (edits/e06.py): app/deinit-force/display_deinit_force_47432c.c uses the no-period texts under
+  G2_FW_AT_LEAST(2, 2, 9, 22). 8.4 / 7.14 / 6.10 keep the period text and stay byte-identical (old-version list item 8).
+- Object gate (scratch/objsha-*-w3/w4.txt): in each of the 922, 1010, 230 and 232 builds only
+  display_deinit_force_47432c.c.o (and the composed g2-apollo-main.o) changed; its .text is the same size, the two
+  rodata strings are 1 byte shorter. Bin gate: same sizes; 534-535 bytes differ, all address consequences of the two
+  shorter strings: 3 movw string immediates in audio_wear_child_47432c, 2 in audio_display_manager_clear_473e2e, one
+  entry each in the audio_wear_child_474100 messages / short_messages tables, and the 543-byte rodata run after
+  clear_error (texts shifted by 1 then 2 bytes). logchk 2.3.0.24: 2 bad -> 1 bad.
+- Bar w4 (05:12-05:19 CST, prev w3): 922 CHANGED VS REF u42, 1010 CHANGED VS REF u54, 230 CHANGED VS REF u55 (all
+  expected, gate PASS); 8.4/7.14/6.10 SAME; identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0,
+  DFU_SAME, faults 0.
+- New references from w4 on: v230024/ref922-w4.bin (sha256 de2378265a9639ae...), v230024/ref1010-w4.bin
+  (sha256 d0e9fa62590adae2...), v230214/ref230-w4.bin (sha256 6227c621b4d72b8d...). bar.sh compares against them; the
+  earlier refs stay (ref922-u42, ref1010-u54, ref230-u55 = v2.3.0.24 tag build).

@@ -22,11 +22,25 @@ static const char path[] = G2_STOCK_ROOT "\\platform\\display_mgr\\displaydrv_ma
 static const char function[] = "Async_GraphicsDev_Deinit_Force";
 static const char idle_message[] = "hardware is not initialized, no need to deinitialize";
 static const char start_message[] = "Async_GraphicsDev_Deinit_Force";
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+/* Stock loads the text without the period (the period text belongs to the display-manager state table, line 305).
+ * 2.2.9.22: 0x47a130 / 0x47a156
+ * 2.2.10.10: 0x47b3cc / 0x47b3f2
+ * 2.3.0.24: 0x47afd4 / 0x47affa
+ * 2.3.2.14: 0x47ac14 / 0x47ac3a
+ * Older builds keep the period text (old-version list for Kalani; stock 6.10/7.14/8.4 also have no period). */
+static const char clear_error[] = "Error - Failed to send ASYNC_DISPLAY_DEVICE_CLEAR_SCREEN_COMMAND\r\n";
+#else
 static const char clear_error[] = "Error - Failed to send ASYNC_DISPLAY_DEVICE_CLEAR_SCREEN_COMMAND.\r\n";
+#endif
 static const char power_error[] = "Error - Failed to send ASYNC_DISPLAY_DEVICE_POWER_DOWN_COMMAND\r\n";
 static const char idle_short[] = "[task.displaydrvmgr]hardware is not initialized, no need to deinitialize";
 static const char start_short[] = "[task.displaydrvmgr]Async_GraphicsDev_Deinit_Force";
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+static const char clear_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_DISPLAY_DEVICE_CLEAR_SCREEN_COMMAND\r\n";
+#else
 static const char clear_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_DISPLAY_DEVICE_CLEAR_SCREEN_COMMAND.\r\n";
+#endif
 static const char power_short[] = "[task.displaydrvmgr]Error - Failed to send ASYNC_DISPLAY_DEVICE_POWER_DOWN_COMMAND\r\n";
 
 static void log_branch(uint8_t severity, uint32_t line, const char *message,
