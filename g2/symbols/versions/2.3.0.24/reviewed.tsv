@@ -212,3 +212,65 @@ new_address	name	verdict	note
 0x00439CA4	math_errno_domain_set_veneer	removed row (tracker artifact)	IAR linker veneer, no source: 2.3.0.24 has no ldr.w pc veneer to math_errno_domain_set 0x439ca4 (byte pattern absent); fmodf moved to 0x522f30
 0x00598DE8	FUN_0057f880	removed row (tracker artifact)	literal pool, not code: 2.2.10.10 0x59585c..0x595868 is the pool before __NVIC_EnableIRQ; the 2.3.0.24 pool is before 0x598df4
 0x0060BCE8	terminal_status_apply_list	removed row (tracker artifact)	present at 2.3.0.24 0x60bce8 (position helper 0x60bc76) with the TUI_OFF slots (+0x230, +0x26f); already ported in terminal_status_apply_list_5ec3c0.c (our 230 ELF reads #560/#623)
+0x004B4C24	APP_MasterAdvStarveEpisodeEnd	ported	uc230 vs 2.2.10.10 0x4b421c: only log line 3570->3650 differs; 3650 is in display_ring_publish_link_ready.c (version-guarded branch)
+0x004B4C90	_reconnEnterDense	ported	uc230 vs 2.2.10.10 0x4b4288: only log lines differ (3659, 3664), both in app_ble_central_events.c
+0x004B4DA0	_reconnEnterGuard	ported	uc230 vs 2.2.10.10 0x4b4398: only log line 3605->3685 differs, in app_ble_central_events.c
+0x004B4E60	_reconnStop	ported	uc230 vs 2.2.10.10 0x4b4458: only log line 3650->3730 differs, in app_ble_central_events.c
+0x004B4EFC	moved_1010_0x4b44f4	equivalent	uc230 vs 2.2.10.10 0x4b44f4: CLEAN (72 B -> 72 B); ported in app_ble_central_proc_msg.c
+0x004B4F44	_reconnDenseTimeoutEvt	ported	uc230 vs 2.2.10.10 0x4b453c: event 0xc1->0xc2 (EVEN_MASTER_RECONN_DENSE_TIMEOUT_EVT) and log line 3765, both in app_ble_central_events.c
+0x004D2584	dmAdvActStop	equivalent	uc230 vs 2.2.10.10 0x4d1660 (moved_922_0x4cdec8): only adr pool offsets differ; log lines 200/208 unchanged (display_ble_dm_adv_msg_4ba6ac.c)
+0x004B5054	ble_reconn_kick_post_4b2774	ported	uc230 vs 2.2.10.10 0x4b464c: only event 0xc1->0xc2 differs; app_ble_central_events.c uses EVEN_MASTER_RECONN_DENSE_TIMEOUT_EVT
+0x004B50B6	moved_1010_0x4b46ae	equivalent	uc230 vs 2.2.10.10 0x4b46ae: CLEAN (22 B getter); ported in display_ble_slave_proc_msg.c
+0x004B50E0	ble_ring_cparam_post_4b2800	ported	uc230 vs 2.2.10.10 0x4b46d8: only event 0xc0->0xc1 differs; app_ble_central_events.c has G2_FW_SINCE(2, 3, 0, 24, 0xc1u, 0xc0u)
+0x004B5140	ble_ring_cparam_on_wear_4b285c	ported	uc230 vs 2.2.10.10 0x4b4738: adds the wear-state stores (2 worn / 1 unworn, RAM 0x200783d9); ported as g2_ring_cparam_wear_state in app_ble_central_events.c
+0x004B51A4	APP_BleScanRestoreAdvIfNeeded	ported	uc230 vs 2.2.10.10 0x4b478c: only log lines 3887/3891 differ, both in app_ble_central_events.c
+0x004B0110	_masterScan	ported	uc230 vs 2.2.10.10 0x4af99c: only log lines 1322/1332/1341/1346 differ, all in app_ble_central_scan.c
+0x00464E48	FUN_004692ac	tracker artifact (truncated split)	tail of the menu UI event handler at 0x464ad8 (tracker size 874, 2.2.10.10 body 1412 B); its log lines 3759/3771 are in menu_page_ui.c (version-guarded branch)
+0x004AFAC0	_ringStallDisarm	ported	uc230 vs 2.2.10.10 0x4af34c: only log line 1047->1066 differs, in app_ble_central_events.c
+0x004AFB2C	_ringStallOnRx	ported	uc230 vs 2.2.10.10 0x4af3b8: only log line 1065->1084 differs, in app_ble_central_events.c
+0x004AFBC8	_ringStallTick	ported	uc230 vs 2.2.10.10 0x4af454: only log line 1090->1109 differs, in app_ble_central_events.c
+0x004B49E8	_advStarveDeadline	ported	uc230 vs 2.2.10.10 0x4b3fe0: only log line 3468->3548 differs, in app_ble_central_proc_msg.c
+0x004B173C	_bleMasterGetCB	ported	uc230 vs 2.2.10.10 0x4b0fc8: only log lines 2050/2051 differ, in app_ble_central_proc_msg.c
+0x004B18B0	_bleMasterGetCB	tracker artifact (literal pool)	literal pool after _bleMasterGetCB (ROM and RAM words); the push at 0x4b18b0 is pool data
+0x0059F10C	prvCommand_AT_LOGTYPE	tracker artifact (truncated split)	tail of prvCommand_AT_LOGTYPE 0x59ee5e (tracker size 686, 2.2.10.10 body 982 B); exact mnemonic match with 2.2.10.10 0x59bb1c inside that function
+0x0059414C	pt_ota_transmit_file	tracker artifact (truncated split)	tail of pt_ota_transmit_file 0x593fb8 (tracker size 404, 2.2.10.10 body 756 B); its log lines 3153/3159 are in pt_procsr_cmds.c (version-guarded branch)
+0x0046F894	SVC_Settings_DumpSettingConfig	tracker artifact (truncated split)	tail of SVC_Settings_DumpSettingConfig 0x46f568 (tracker size 812); lines 182..186 are in the version-guarded branch of settings_dump_config.c (lines 171..186)
+0x004AE95E	RING_ConnectPolicyResetRingConnectInfoThrottle	equivalent	uc230 vs 2.2.10.10 0x4ae1ea (moved_922_0x4aceb6): CLEAN; line 260 (0x104) as in ring_connect_policy_throttle.c
+0x004BA4AC	semantic_set_state_20074674	equivalent	uc230 vs 2.2.10.10 0x4b95d4: CLEAN (244 B); 0x4ba4a0..0x4ba4ac is pool
+0x0047F2D4	Thread_MsgEfsNotifyByBle	tracker artifact (literal pool)	literal pool after Thread_MsgEfsNotifyByBle 0x47f1fe (ROM string and RAM pointers), not code
+0x0045F5B0	menu_process_pending_fifo	ported	uc230 vs 2.2.10.10 0x463d3c (moved_922_0x4639bc): only log line 894->895 differs, in menu_page.c
+0x004658CC	moved_1010_0x46a0a0	equivalent	uc230 vs 2.2.10.10 0x46a0a0: CLEAN (176 B); ported in generic_animation.c / display_thread.c
+0x004B4720	moved_1010_0x4b3d18	equivalent	uc230 vs 2.2.10.10 0x4b3d18: CLEAN (32 B); ported in app_ble_central_events.c
+0x004B4740	APP_MasterResetRetryConnectCnt	ported	uc230 vs 2.2.10.10 0x4b3d38 (moved_922_0x4b21e0): only log line 3383->3463 differs, in display_ble_master_connect_state_children.c
+0x00464558	menu_submenu_get_switch	ported	uc230 vs 2.2.10.10 0x468d3c (moved_922_0x4689bc): only log line 3353->3375 differs, in menu_page.c
+0x00554946	smprStateStr	tracker artifact (literal pool)	pointer table / literal pool after smprStateStr 0x554800 (the pushes at 0x554954..0x5549b4 are table words)
+0x004B0036	_bleMasterScanStop	tracker artifact (truncated split)	tail of _bleMasterScanStop 0x4afeec (tracker size 330, 2.2.10.10 body 688 B); its log line 1314 is in app_ble_central_scan.c
+0x004B4818	APP_BleScanRetryInc	ported	uc230 vs 2.2.10.10 0x4b3e10 (moved_922_0x4b22b8): only log line 3398->3478 differs, in app_ble_central_events.c
+0x004B4878	moved_1010_0x4b3e70	equivalent	uc230 vs 2.2.10.10 0x4b3e70: CLEAN (20 B getter); ported in app_ble_central_events.c
+0x004AEC7E	ble_master_retarget_fallback_4ae50a	ported	uc230 vs 2.2.10.10 0x4ae50a: only event 0xcd->0xce differs; EVEN_MASTER_RETARGET_FALLBACK_EVT in app_ble_central_proc_msg.c
+0x004AECB4	moved_1010_0x4ae540	ported	uc230 vs 2.2.10.10 0x4ae540: only timer event 0xcc->0xcd differs; EVEN_MASTER_CANCEL_GUARD_EVT in app_ble_central_proc_msg.c
+0x004C435E	SVC_ReadPSNFromOTP	tracker artifact (literal pool)	literal pool after SVC_ReadPSNFromOTP 0x4c40d0, not code
+0x004B491C	APP_BleSceneRetryReset	ported	uc230 vs 2.2.10.10 0x4b3dac (moved_922_0x4b2254): only log line 3391->3495 differs, in app_ble_central_events.c
+0x00460016	FUN_0046422c	tracker artifact (truncated split)	tail of the menu data handler 0x45fd4a (tracker size 716); its log line 1149 is in menu_page.c
+0x004700C2	SVC_Settings_AutoBrightnessOpen	tracker artifact (truncated split)	tail of SVC_Settings_AutoBrightnessOpen 0x470050 (tracker size 114, 2.2.10.10 body 208 B); line 388 in display_auto_brightness.c
+0x00610A58	translate_data_get_dst_text	ported	translate_data_get_dst_text (4 B, RAM 0x20116230) plus pool; ported as translate_data_get_dst_text_59ea14
+0x0045FCFC	Menu_common_data_handler	tracker artifact (truncated split)	tail of Menu_common_data_handler 0x45fbc2 (tracker size 314, 2.2.10.10 body 1046 B)
+0x0046D414	onboarding_active_flag	tracker artifact (literal pool)	literal pool after onboarding_active_flag 0x46d378, not code
+0x004E574E	system_alert_ui_event_handler	tracker artifact (literal pool)	literal pool after system_alert_ui_event_handler 0x4e5628, not code
+0x005D9D82	am_device_mspi_hongshi_read_sn	tracker artifact (truncated split)	tail of am_device_mspi_hongshi_read_sn 0x5d9ba8 (tracker size 474, 2.2.10.10 body 624 B)
+0x004629B6	moved_1010_0x46719a	equivalent	uc230 vs 2.2.10.10 0x46719a: CLEAN (62 B); 2.2.9.22 0x466e1a in menu_page.c
+0x00464436	menu_item_report_value_46889a	equivalent	uc230 vs 2.2.10.10 0x468c1a: CLEAN (16 B wrapper); menu_page.c
+0x00464446	menu_item_report_failed_4688aa	equivalent	uc230 vs 2.2.10.10 0x468c2a: CLEAN (16 B wrapper); menu_page.c
+0x0049414C	lv_draw_unit_draw_letter	tracker artifact (literal pool)	literal pool after lv_draw_unit_draw_letter 0x493f7e, not code
+0x004AF05E	moved_922_0x4ad3e6	equivalent	uc230 vs 2.2.10.10 0x4ae8ea (moved_922_0x4ad3e6): CLEAN (40 B)
+0x004AF148	ble_master_post_evt_c5_4ad4d0	ported	uc230 vs 2.2.10.10 0x4ae9d4: only event 0xc5->0xc6 differs; app_ble_central_events.c has G2_FW_SINCE(2, 3, 0, 24, 0xc6u, 0xc5u)
+0x00470032	settings_set_auto_brightness	tracker artifact (literal pool)	literal pool after settings_set_auto_brightness 0x470020, not code
+0x004EEE7E	system_close_ReflashEventHandler	tracker artifact (literal pool)	literal pool after system_close_ReflashEventHandler 0x4eece0, not code
+0x0058F880	enter_mic_recording_mode	tracker artifact (truncated split)	tail of enter_mic_recording_mode 0x58f5f0 (tracker size 656); line 1420 is in pt_procsr_mic.c
+0x00554958	smprStateStr	tracker artifact (literal pool)	ROM string-pointer table 0x554944..0x5549d0 (words 0x7bb4ec..0x7c4aa0) used by smprStateStr; words 0xb5xx look like pushes, not code
+0x0055498C	smprStateStr	tracker artifact (literal pool)	ROM string-pointer table 0x554944..0x5549d0 (words 0x7bb4ec..0x7c4aa0) used by smprStateStr; words 0xb5xx look like pushes, not code
+0x005549B4	smprStateStr	tracker artifact (literal pool)	ROM string-pointer table 0x554944..0x5549d0 (words 0x7bb4ec..0x7c4aa0) used by smprStateStr; words 0xb5xx look like pushes, not code
+0x004B173C	_bleMasterGetCB	removed row: found at 0x4b173c	present in stock 230 at 0x4b173c (372 B + pool 0x4b18b0): uc230 vs 1010 0x4b0fc8 differs only in log lines 2050/2051, ported in app_ble_central_proc_msg.c
+0x004B4720	FUN_004b3d18	removed row: found at 0x4b4720	1010 span 0x4b3d18..0x4b3e88 is 230 0x4b4720..0x4b4890: getter 0x4b4720 (CLEAN), APP_MasterResetRetryConnectCnt 0x4b4740, APP_BleScanRetryReset 0x4b47b4, APP_BleScanRetryInc 0x4b4818, getter 0x4b4878; only log lines differ
+0x004B491C	FUN_004b3f14	removed row: found at 0x4b491c	1010 span 0x4b3f14..0x4b44f4 is 230 0x4b491c..0x4b4efc: APP_BleSceneRetryReset, _advStarveDeadline, APP_MasterAdvStarveEpisodeEnd, _reconnEnterDense/Guard, _reconnStop; uc230 shows only log lines
+0x004B50B6	FUN_004b46ae	removed row: found at 0x4b50b6	1010 span 0x4b46ae..0x4b48d4 is 230 0x4b50b6..0x4b52ec: getter (CLEAN), ble_ring_cparam_post (event 0xc1), wear hook (flag stores), APP_BleScanRestoreAdvIfNeeded; all ported

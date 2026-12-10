@@ -1355,7 +1355,35 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 
 - The 230 logchk (scratch/logchk-a96.txt) had 31 bad lines in three files: dm_conn.c 14, imu_icm45608.c 13,
   elog.c 4. The 1010 logchk (scratch/logchk-2.2.10.10-b.txt) had the same three plus one sync_interface_api.c
-  line (fixed as a post-tag fix, see "## 2026-12-10 01:00 CST: dm_conn.c trace lines through a sources.json #line override (vendor file untouched)
+  line (fixed as a post-tag fix, see "## Post-tag fixes").
+- imu_icm45608.c (our source, g2/src/apollo-main/drivers/peripherals/imu-icm45608/): logchk artifact, no change.
+  The stock line index (scratch/evenai/all230.txt) holds only 9 of the "IMU Error: At %s (line %d)" sites, the ones
+  whose line is a mov.w modified immediate (516, 544, 564, ...); sites loaded with movw are missing. Reading every
+  site in stock DRV_IMUSetSensorParameters in order (scratch/imuseq.py) gives 516 525 530 544 551 559 564 570 578
+  582 593 620 631 667 677 688 700 729 748 759 781 792 for 230 (0x4b6d98) and 493 502 507 521 528 536 541 547 555
+  559 570 597 608 644 654 665 677 706 725 736 758 769 for 1010 (0x4b6334), which are exactly our 230 and
+  1010/922 arms in imu_icm45608_fp.c. (511/534 are the separate magnetometer log; 350/1400 are not lines.)
+- elog.c (vendored: third-party/upstream/easylogger, generated through g2/src/sources.json): logchk artifact, no
+  change. The "(%s) has assert failed at %s:%ld." line in each stock function is elog_set_fmt 321 (0x43da64),
+  elog_set_filter_lvl 347 (0x43dace), elog_get_filter_tag_lvl 481 (0x43dbd8), get_fmt_enabled 743 (0x43e0a4),
+  the same in stock 922, 1010 and 230 and the same as ours. The stock index only recovered 278/290/572.
+- dm_conn.c: BLOCKER for Kalani (vendored, left pristine). Built from the generated copy of
+  third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c
+  (g2/src/sources.json "generated" entry, 26 replace pairs). Seven trace lines differ from stock, each used twice
+  (plain + compressed), and stock 922, 1010 and 230 agree on every value:
+  dmConnCcbAlloc "dmConnCcbAlloc %d" ours 187 / stock 190; "dmConnCcbAlloc failed" 193 / 196;
+  dmConnCcbByHandle "not found 0x%04x" 236 / 239; dmConnCcbByBdAddr "dmConnIdByBdAddr not found" 263 / 266;
+  DmConnPeerRpa "Invalid connId" 1683 / 1681; DmConnLocalRpa "Invalid connId" 1705 / 1702;
+  DmConnSetIdle "connId=%d idleMask" 1759 / 1757. (Stock sites 155, 212, 625, 633 are not flagged.)
+  Stock functions: 922 0x4ca030/0x4ca448/0x4ca5c8, 1010 0x4cc394/0x4cc7ac/0x4cc92c, 230 0x4cd2b8/0x4cd6d0/0x4cd850.
+  Suggested override: add replace pairs to the dm_conn.c generated entry in g2/src/sources.json that put a
+  "#line N" directive before each differing trace call (190, 196, 239, 266, 1681, 1702, 1757) and restore the
+  numbering after it, so the vendor file stays untouched. This changes the 922 and older images too, so it needs
+  your decision (and new refs) rather than a 230-only commit.
+- With this, every remaining 230 logchk bad line is explained: 13 imu and 4 elog are index artifacts; the 14
+  dm_conn lines are the vendored blocker above.
+
+## 2026-12-10 01:00 CST: dm_conn.c trace lines through a sources.json #line override (vendor file untouched)
 
 - Kalani decided the dm_conn.c item from the 00:47 section (no longer a blocker): override the lines in the
   existing g2/src/sources.json "generated" entry for cordio/ble-host/sources/stack/dm/dm_conn.c, so the vendor file
@@ -1413,34 +1441,6 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF u42; 1010 SAME AS REF u42; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
-
-## Post-tag fixes").
-- imu_icm45608.c (our source, g2/src/apollo-main/drivers/peripherals/imu-icm45608/): logchk artifact, no change.
-  The stock line index (scratch/evenai/all230.txt) holds only 9 of the "IMU Error: At %s (line %d)" sites, the ones
-  whose line is a mov.w modified immediate (516, 544, 564, ...); sites loaded with movw are missing. Reading every
-  site in stock DRV_IMUSetSensorParameters in order (scratch/imuseq.py) gives 516 525 530 544 551 559 564 570 578
-  582 593 620 631 667 677 688 700 729 748 759 781 792 for 230 (0x4b6d98) and 493 502 507 521 528 536 541 547 555
-  559 570 597 608 644 654 665 677 706 725 736 758 769 for 1010 (0x4b6334), which are exactly our 230 and
-  1010/922 arms in imu_icm45608_fp.c. (511/534 are the separate magnetometer log; 350/1400 are not lines.)
-- elog.c (vendored: third-party/upstream/easylogger, generated through g2/src/sources.json): logchk artifact, no
-  change. The "(%s) has assert failed at %s:%ld." line in each stock function is elog_set_fmt 321 (0x43da64),
-  elog_set_filter_lvl 347 (0x43dace), elog_get_filter_tag_lvl 481 (0x43dbd8), get_fmt_enabled 743 (0x43e0a4),
-  the same in stock 922, 1010 and 230 and the same as ours. The stock index only recovered 278/290/572.
-- dm_conn.c: BLOCKER for Kalani (vendored, left pristine). Built from the generated copy of
-  third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c
-  (g2/src/sources.json "generated" entry, 26 replace pairs). Seven trace lines differ from stock, each used twice
-  (plain + compressed), and stock 922, 1010 and 230 agree on every value:
-  dmConnCcbAlloc "dmConnCcbAlloc %d" ours 187 / stock 190; "dmConnCcbAlloc failed" 193 / 196;
-  dmConnCcbByHandle "not found 0x%04x" 236 / 239; dmConnCcbByBdAddr "dmConnIdByBdAddr not found" 263 / 266;
-  DmConnPeerRpa "Invalid connId" 1683 / 1681; DmConnLocalRpa "Invalid connId" 1705 / 1702;
-  DmConnSetIdle "connId=%d idleMask" 1759 / 1757. (Stock sites 155, 212, 625, 633 are not flagged.)
-  Stock functions: 922 0x4ca030/0x4ca448/0x4ca5c8, 1010 0x4cc394/0x4cc7ac/0x4cc92c, 230 0x4cd2b8/0x4cd6d0/0x4cd850.
-  Suggested override: add replace pairs to the dm_conn.c generated entry in g2/src/sources.json that put a
-  "#line N" directive before each differing trace call (190, 196, 239, 266, 1681, 1702, 1757) and restore the
-  numbering after it, so the vendor file stays untouched. This changes the 922 and older images too, so it needs
-  your decision (and new refs) rather than a 230-only commit.
-- With this, every remaining 230 logchk bad line is explained: 13 imu and 4 elog are index artifacts; the 14
-  dm_conn lines are the vendored blocker above.
 
 ## 2026-12-10 01:40 CST: event-loop table-full log, display CLI registrar and split rows (16 rows)
 
@@ -1546,6 +1546,36 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   callee-todo 3 (verified artifacts, see 01:40); added covered 80 -> 81 of 120 units, uncovered 39 (8690 bytes).
 - Bar u47 (02:03-02:10 CST): green; 922 and 1010 bins SAME AS REF u42, older builds SAME, identdiff 0 bytes,
   48 NEWEMPTY, 230 links (3864248 bytes), all three paired sims RC=0, DFU_SAME, faults 0.
+
+## 2026-12-10 02:45 CST: added units (39 uncovered -> 0)
+
+- Method (v230024/scratch/remfind/pieces.py, uc230.py): split each uncovered unit the way track6 does (BL targets and
+  push/stmdb-lr prologues), pair each piece with a 2.2.10.10 piece (exact mnemonic run, or the best normalised diff
+  within 0x1000 of the addrmap estimate) and diff them with the unitcheck.py normalisation used for 2.2.10.10
+  (branch targets, pc-relative loads, .w widths and log-line immediates dropped; each side cut at its last return).
+  Every residual was then checked against our source (log lines and event ids in a version-guarded branch).
+- Result, 58 reviewed.tsv rows (edits/e32a.py, e32b.py), existing rows unedited:
+  - equivalent (CLEAN vs 2.2.10.10, already ported there): 12 pieces, e.g. RING_ConnectPolicyResetRingConnectInfoThrottle,
+    semantic_set_state, the menu report wrappers (2.2.9.22 0x46889a/0x4688aa), ble_master getters, dmAdvActStop
+    (only adr pool offsets).
+  - ported (residual is log lines or the +1 event-id shift, all present in our version-guarded branches): 24
+    pieces in app_ble_central_*.c, menu_page.c, display_ble_master_connect_state_children.c and
+    translate_text_getters_59ea10.c; one real logic change, the CPARAM wear-state stores in
+    ble_ring_cparam_on_wear (0x4b5140), was already ported (g2_ring_cparam_wear_state).
+  - truncated split (unit starts exactly at the end of a short functions.tsv row whose 2.2.10.10 body is longer; the
+    tail's log lines are in our port): 10 units (menu handlers, settings dump, auto-brightness open,
+    _bleMasterScanStop, pt_ota_transmit_file, prvCommand_AT_LOGTYPE, hongshi read_sn, enter_mic_recording_mode).
+  - literal pool / pointer table, not code: 12 rows (8 whole units plus the pool piece after _bleMasterGetCB;
+    smprStateStr's ROM string-pointer table needs one row per false prologue).
+- Removed rows that were closed only by the file-guard heuristic (01:00 central batch: _bleMasterGetCB,
+  FUN_004b3d18, FUN_004b3f14, FUN_004b46ae) now have "removed row: found at" rows (edits/e33b.py): each 1010 span
+  is present in stock at 0x4b173c, 0x4b4720, 0x4b491c and 0x4b50b6 with only log-line or event-id differences.
+- PROGRESS repair: the 01:00 and 01:15 sections had been inserted inside the last sentence of the 00:47 section;
+  they are moved back after it, text unchanged.
+- Tracker (track6-be vs track6-bd): added covered 81 -> 120 of 120 units (uncovered 39 -> 0, 8690 -> 0 bytes; pieces
+  uncredited 0). Other buckets unchanged: changed-todo 0, const-todo 0, removed-todo 0, callee-todo 3.
+- Bar u48 (02:21-02:27 CST): green; 922 and 1010 bins SAME AS REF u42, older builds SAME, identdiff 0 bytes,
+  48 NEWEMPTY, 230 bin identical to u47 (no source change), all three paired sims RC=0, DFU_SAME, faults 0.
 
 ## Post-tag fixes
 
