@@ -1355,7 +1355,41 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 
 - The 230 logchk (scratch/logchk-a96.txt) had 31 bad lines in three files: dm_conn.c 14, imu_icm45608.c 13,
   elog.c 4. The 1010 logchk (scratch/logchk-2.2.10.10-b.txt) had the same three plus one sync_interface_api.c
-  line (fixed as a post-tag fix, see "## Post-tag fixes").
+  line (fixed as a post-tag fix, see "## 2026-12-10 01:00 CST: dm_conn.c trace lines through a sources.json #line override (vendor file untouched)
+
+- Kalani decided the dm_conn.c item from the 00:47 section (no longer a blocker): override the lines in the
+  existing g2/src/sources.json "generated" entry for cordio/ble-host/sources/stack/dm/dm_conn.c, so the vendor file
+  third-party/local-vendor/.../stack/dm/dm_conn.c stays pristine.
+- Stock check, all images: 6.10 (0x4b5c78/0x4b601c/0x4b6170/0x4b6f28/0x4b707c/0x4b71dc), 7.14 (0x4b8138...),
+  8.4 (0x4b815c...), 922, 1010 and 230 all log 190, 196, 239, 266, 1681, 1702, 1757. Ours had 187, 193, 236, 263,
+  1683, 1705, 1759 in every build. So 8.4, 7.14 and 6.10 also differ from stock; they are left unchanged
+  (Kalani's list).
+- Fix (edits/e26a.py, corrected by edits/e26b.py before any bar): seven new replace pairs (33 in the entry now).
+  Each puts, before one trace call:
+  "#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L" / "#line stock-3" / "#else" / "#line ours-1" /
+  "#endif", and "#line ours+1" after it. The lines of the skipped group still count, hence stock-3 (checked with
+  clang -E in scratch/linetest/t.c: 190 for 2.3.0.24, 187 for 2.2.8.4, and the next line back at 188). This is the
+  same guard form the other cordio replace pairs in sources.json use. Builds before 2.2.9.22 keep their numbering.
+- 230 check (qb-a99): dmConnCcbAlloc 190/196, dmConnCcbByHandle 239, dmConnCcbByBdAddr 266, DmConnPeerRpa 1681,
+  DmConnLocalRpa 1702, DmConnSetIdle 1757 in our ELF. (scratch/ourlog.py reads physical source lines, so it can't
+  see #line; the ELF and the gate are the evidence.)
+- Gate (scratch/dmfix/bdiff6.py, PAIRS 187:190 193:196 236:239 263:266 1683:1681 1705:1702 1759:1757, every
+  changed byte must be inside one of these immediates, each value the same number of times; a 32-bit movw <-> mov.w swap is allowed as in the u27 gate, since
+  266 = 0x10a is a modified immediate and stock also uses mov.w #266 at 230 0x4cd8a4 and 922 0x4ca61c). Outputs
+  scratch/dmfix/bdiff922-u42.out, bdiff1010-u42.out, bdiff230-u42.out: in each image 40 bytes differ, all inside 28
+  instructions, each of the 7 stock values exactly 4 times (2 plain + 2 compressed sites per line). No other byte
+  differs. GATE PASS for 922, 1010 and 230. (The first gate run, before the movw/mov.w rule, flagged only the four
+  263 -> 266 encoding swaps.)
+- Bar u42 (00:59-01:06 CST, log v230024/bar-u42.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 CHANGED VS REF u41 and 1010 CHANGED VS REF u41 (expected, gate PASS for both);
+  8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved);
+  paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230). Tracker unchanged (track6-ay = track6-ax).
+- New references from u42 on: v230024/ref922-u42.bin (sha256 e7e6d023dd662ba6...) and v230024/ref1010-u42.bin
+  (sha256 c35e27fae221d41c...). bar.sh now compares against them (previous script kept as bar-pre-u42.sh.txt).
+  Tags are not moved.
+- With this, the 230 logchk bad lines left are the 13 imu and 4 elog index artifacts explained at 00:47.
+
+## Post-tag fixes").
 - imu_icm45608.c (our source, g2/src/apollo-main/drivers/peripherals/imu-icm45608/): logchk artifact, no change.
   The stock line index (scratch/evenai/all230.txt) holds only 9 of the "IMU Error: At %s (line %d)" sites, the ones
   whose line is a mov.w modified immediate (516, 544, 564, ...); sites loaded with movw are missing. Reading every
@@ -1472,3 +1506,10 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (sha256 cf1bbb04872c5b40...). bar.sh now compares against them (previous script kept as bar-pre-u41.sh.txt).
   Tags are not moved.
 - For Kalani: 8.4 and 7.14 terminal_request_display also log 121 where stock logs 124 (left unchanged).
+
+### 2026-12-10 01:00 CST: dm_conn.c trace lines in 2.2.9.22 / 2.2.10.10 (Kalani's decision, with the 230 port)
+
+- Same change as the 01:00 section above (sources.json #line override, guarded >= 2.2.9.22): seven trace lines and
+  their compressed twins in 922 and 1010 move to the stock values. Gate, bar and new refs are listed there.
+- For Kalani: our 8.4, 7.14 and 6.10 builds keep 187/193/236/263/1683/1705/1759 where stock has
+  190/196/239/266/1681/1702/1757 (left unchanged).

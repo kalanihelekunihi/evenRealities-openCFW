@@ -44579,6 +44579,34 @@
     [
      "static const dmFcnIf_t dmConnUpdFcnIf =",
      "const dmFcnIf_t dmConnUpdFcnIf ="
+    ],
+    [
+     "      DM_TRACE_ALLOC1(\"dmConnCcbAlloc %d\", pCcb->connId);\n",
+     "#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L /* opencfw G2: stock trace line 190 (6.10..2.3.0.24) */\n#line 187\n#else\n#line 186\n#endif\n      DM_TRACE_ALLOC1(\"dmConnCcbAlloc %d\", pCcb->connId);\n#line 188\n"
+    ],
+    [
+     "  DM_TRACE_ERR0(\"dmConnCcbAlloc failed\");\n",
+     "#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L /* opencfw G2: stock trace line 196 (6.10..2.3.0.24) */\n#line 193\n#else\n#line 192\n#endif\n  DM_TRACE_ERR0(\"dmConnCcbAlloc failed\");\n#line 194\n"
+    ],
+    [
+     "  DM_TRACE_WARN1(\"dmConnCcbByHandle not found 0x%04x\", handle);\n",
+     "#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L /* opencfw G2: stock trace line 239 (6.10..2.3.0.24) */\n#line 236\n#else\n#line 235\n#endif\n  DM_TRACE_WARN1(\"dmConnCcbByHandle not found 0x%04x\", handle);\n#line 237\n"
+    ],
+    [
+     "  DM_TRACE_INFO0(\"dmConnIdByBdAddr not found\");\n",
+     "#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L /* opencfw G2: stock trace line 266 (6.10..2.3.0.24) */\n#line 263\n#else\n#line 262\n#endif\n  DM_TRACE_INFO0(\"dmConnIdByBdAddr not found\");\n#line 264\n"
+    ],
+    [
+     "    DM_TRACE_WARN1(\"Invalid connId in DmConnPeerRpa: %d\", connId);\n",
+     "#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L /* opencfw G2: stock trace line 1681 (6.10..2.3.0.24) */\n#line 1678\n#else\n#line 1682\n#endif\n    DM_TRACE_WARN1(\"Invalid connId in DmConnPeerRpa: %d\", connId);\n#line 1684\n"
+    ],
+    [
+     "    DM_TRACE_WARN1(\"Invalid connId in DmConnLocalRpa: %d\", connId);\n",
+     "#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L /* opencfw G2: stock trace line 1702 (6.10..2.3.0.24) */\n#line 1699\n#else\n#line 1704\n#endif\n    DM_TRACE_WARN1(\"Invalid connId in DmConnLocalRpa: %d\", connId);\n#line 1706\n"
+    ],
+    [
+     "  DM_TRACE_INFO2(\"connId=%d idleMask=0x%04x\", connId, dmConnCb.ccb[connId-1].idleMask);\n",
+     "#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2020922L /* opencfw G2: stock trace line 1757 (6.10..2.3.0.24) */\n#line 1754\n#else\n#line 1758\n#endif\n  DM_TRACE_INFO2(\"connId=%d idleMask=0x%04x\", connId, dmConnCb.ccb[connId-1].idleMask);\n#line 1760\n"
     ]
    ],
    "provision": "third-party/README.md (Cordio r20.05c submodule; AmbiqSuite R3.2.0 local vendor tree)"
