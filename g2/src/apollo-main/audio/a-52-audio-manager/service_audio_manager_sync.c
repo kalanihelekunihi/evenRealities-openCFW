@@ -86,17 +86,19 @@ static int compact_log_enabled(void)
     return (audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u;
 }
 
+/* 2.3.0.24 0x56e46c (AUDM_SendSyncMsgToPeer): only the service_audio_manager.c log lines move. */
 void AUDM_SendSyncMsgToPeer(uint8_t msg_id)
 {
     uint8_t payload = msg_id;
 
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, send_function, 0x72u, send_msg, (uint32_t)msg_id);
+        audio_log_extended(3u, module, path, send_function, G2_FW_SINCE(2, 3, 0, 24, 0x77u, 0x72u), send_msg, (uint32_t)msg_id);
     if (compact_log_enabled())
         (void)compress_log_output(0x0c400000u, send_short, send_short, (uint32_t)msg_id);
     (void)audio_uart_request_send(AUDM_SYNC_SERVICE, &payload, 1u, 0u);
 }
 
+/* 2.3.0.24 0x56e4cc (AUDM_HandlePeerSyncMsg): only the service_audio_manager.c log lines move (its codec-upgrade callee is the same body as in 2.2.10.10). */
 void AUDM_HandlePeerSyncMsg(uint8_t msg_id)
 {
     switch (msg_id) {
@@ -104,7 +106,7 @@ void AUDM_HandlePeerSyncMsg(uint8_t msg_id)
         if (audio_uart_device_role_get() != AUDM_ROLE_SLAVE)
             return;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, handle_function, 0x80u, slave_close);
+            audio_log_extended(3u, module, path, handle_function, G2_FW_SINCE(2, 3, 0, 24, 0x85u, 0x80u), slave_close);
         if (compact_log_enabled())
             (void)compress_log_output(0x0c000000u, slave_close_short, slave_close_short);
         (void)audio_dsp_disable();
@@ -114,7 +116,7 @@ void AUDM_HandlePeerSyncMsg(uint8_t msg_id)
         if (audio_uart_device_role_get() != AUDM_ROLE_MASTER)
             return;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, handle_function, 0x88u, master_closed);
+            audio_log_extended(3u, module, path, handle_function, G2_FW_SINCE(2, 3, 0, 24, 0x8du, 0x88u), master_closed);
         if (compact_log_enabled())
             (void)compress_log_output(0x0c000000u, master_closed_short, master_closed_short);
         (void)SVC_CodecCheckAndUpgrade(0u);
@@ -125,7 +127,7 @@ void AUDM_HandlePeerSyncMsg(uint8_t msg_id)
         if (audio_uart_device_role_get() != AUDM_ROLE_SLAVE)
             return;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, handle_function, 0x91u, slave_reopen);
+            audio_log_extended(3u, module, path, handle_function, G2_FW_SINCE(2, 3, 0, 24, 0x96u, 0x91u), slave_reopen);
         if (compact_log_enabled())
             (void)compress_log_output(0x0c000000u, slave_reopen_short, slave_reopen_short);
         (void)audio_dsp_enable();
@@ -135,14 +137,14 @@ void AUDM_HandlePeerSyncMsg(uint8_t msg_id)
             g2_audm_master_initialized_2007500f != 0u)
             return;
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, handle_function, 0x9cu, master_request);
+            audio_log_extended(3u, module, path, handle_function, G2_FW_SINCE(2, 3, 0, 24, 0xa1u, 0x9cu), master_request);
         if (compact_log_enabled())
             (void)compress_log_output(0x0c000000u, master_request_short, master_request_short);
         AUDM_SendSyncMsgToPeer(AUDM_SYNC_REQUEST_CLOSE_DMIC);
         return;
     default:
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, handle_function, 0xa2u, unknown_msg,
+            audio_log_extended(2u, module, path, handle_function, G2_FW_SINCE(2, 3, 0, 24, 0xa7u, 0xa2u), unknown_msg,
                                (uint32_t)msg_id);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, unknown_short, unknown_short, (uint32_t)msg_id);
@@ -150,6 +152,7 @@ void AUDM_HandlePeerSyncMsg(uint8_t msg_id)
     }
 }
 
+/* 2.3.0.24 0x56e666 (AUDM_Init): only the service_audio_manager.c log lines move (its codec-upgrade callee is the same body as in 2.2.10.10). */
 int32_t AUDM_Init(void)
 {
     uint8_t role;
@@ -165,7 +168,7 @@ int32_t AUDM_Init(void)
         AUDM_SendSyncMsgToPeer(AUDM_SYNC_REQUEST_CLOSE_DMIC);
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, init_function, 0xbdu, init_msg, (uint32_t)role);
+        audio_log_extended(3u, module, path, init_function, G2_FW_SINCE(2, 3, 0, 24, 0xc2u, 0xbdu), init_msg, (uint32_t)role);
     if (compact_log_enabled())
         (void)compress_log_output(0x0c400000u, init_short, init_short, (uint32_t)role);
     return 0;

@@ -44,6 +44,7 @@ static int32_t config_word(const uint8_t *config, uint32_t offset)
  * heading, push the clamped [-90, 90] head-up angle to the sensor hub and
  * refresh the setting app. The HUB parameter's second word comes from a zero
  * ROM initializer (0x78e69c). */
+/* 2.3.0.24 0x46d1d8 (setting_page_event_handler): line-only renumber 734->730 (wrapped with G2_FW_SINCE) */
 uint32_t setting_page_event_handler_467d68(uint32_t unused0, uint32_t unused1, uint32_t event, void *data)
 {
     (void)unused0;
@@ -55,7 +56,7 @@ uint32_t setting_page_event_handler_467d68(uint32_t unused0, uint32_t unused1, u
         uint8_t *config = audio_settings_get_config_46b44c();
         *(int32_t *)(void *)(config + SETTINGS_HEAD_UP_HEADING) = semantic_get_heading_degrees();
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, page_fn, 0x2deu, clicked_fmt,
+            audio_log_extended(3u, module_tag, source_file, page_fn, G2_FW_SINCE(2, 3, 0, 24, 0x2dau, 0x2deu), clicked_fmt,
                                config_word(audio_settings_get_config_46b44c(), SETTINGS_HEAD_UP_HEADING));
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x0c400000u, clicked_short, clicked_short,

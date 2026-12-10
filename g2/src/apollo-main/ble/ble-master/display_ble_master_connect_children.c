@@ -70,6 +70,7 @@ static const uint8_t schedule_cleared_target[6]={0xffu,0xffu,0xffu,0xffu,0xffu,0
 static const char schedule_function[]="_masterScheduleConnectWithRetryFlag";
 #endif
 /* Stock 0x004A2618 (central_schedule_master_connect_004a2618) */
+/* 2.3.0.24 0x4b554c (central_schedule_master_connect_004a2618): only the app_ble_central.c log lines move. */
 void audio_ble_master_schedule_connect(uint32_t delay,uint8_t use_alternate_event) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     /* 2.2.9.22 0x4b2c60 / 2.2.10.10 0x4b4b30: an unpaired (all-0xff) target is never scheduled. */

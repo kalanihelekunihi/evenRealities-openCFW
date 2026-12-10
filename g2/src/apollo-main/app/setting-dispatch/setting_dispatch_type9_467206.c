@@ -15,17 +15,18 @@ static const char compact[]="[setting]Received universal unit setting: unit_form
 __attribute__((noinline)) uint8_t *audio_setting_unit_record_get_466010(void) {
     return audio_uart_hand_record;
 }
+/* 2.3.0.24 0x46c678 (setting_handle_unit_setting): only the setting.c log lines move. */
 void audio_setting_dispatch_type9_467206(const uint32_t *data) {
     if(data==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,0x1e9u,null_message);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x1e5u, 0x1e9u),null_message);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08000000u,null_short,null_short);
         return;
     }
     uint8_t *record=audio_setting_unit_record_get_466010();
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,0x1f4u,message,
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x1f0u, 0x1f4u),message,
                            data[0],data[1],data[2],data[3],data[4]);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0d400000u,compact,compact,

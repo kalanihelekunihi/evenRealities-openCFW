@@ -320,17 +320,18 @@ static void log_simple(uint32_t line, const char *fn, const char *msg, const cha
         (void)compress_log_output(0x10000000u, compact, compact);
 }
 
+/* 2.3.0.24 0x4edf9c (system_close_page_event_handler): only the systemClose.c log lines move. */
 uint32_t system_close_page_event_handler(void *page, uint32_t arg, uint32_t code,
                                          const g2_system_close_event_t *event)
 {
     (void)page;
     (void)arg;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, page_event_fn, 0xf2u, event_msg, code);
+        audio_log_extended(4u, module_tag, source_file, page_event_fn, G2_FW_SINCE(2, 3, 0, 24, 0xf3u, 0xf2u), event_msg, code);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, event_short, event_short, code);
     if (code == SC_CODE_CLICK) {
-        log_simple(0xf4u, page_event_fn, clicked_msg, clicked_short);
+        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0xf5u, 0xf4u), page_event_fn, clicked_msg, clicked_short);
         if (audio_uart_device_role_get() == 2u)
             return 1u;
         if (audio_uart_device_role_get() == 1u)
@@ -344,14 +345,14 @@ uint32_t system_close_page_event_handler(void *page, uint32_t arg, uint32_t code
         return 1u;
     }
     if (code == SC_CODE_SCROLL_UP) {
-        log_simple(0x105u, page_event_fn, scroll_up_event_msg, scroll_up_event_short);
+        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x106u, 0x105u), page_event_fn, scroll_up_event_msg, scroll_up_event_short);
         if (audio_uart_device_role_get() == 2u)
             return 1u;
         (void)system_close_dispatch_page_action_00469e66(SC_CODE_SCROLL_UP, event);
         return 1u;
     }
     if (code == SC_CODE_SCROLL_DOWN) {
-        log_simple(0x10du, page_event_fn, scroll_down_event_msg, scroll_down_event_short);
+        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x10eu, 0x10du), page_event_fn, scroll_down_event_msg, scroll_down_event_short);
         if (audio_uart_device_role_get() == 2u)
             return 1u;
         (void)system_close_dispatch_page_action_00469e66(SC_CODE_SCROLL_DOWN, event);
@@ -362,7 +363,7 @@ uint32_t system_close_page_event_handler(void *page, uint32_t arg, uint32_t code
     if (code == SC_CODE_4E)
         return 1u;
     if (code == SC_CODE_IMU_REFLASH) {
-        log_simple(0x11cu, page_event_fn, imu_msg, imu_short);
+        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x11du, 0x11cu), page_event_fn, imu_msg, imu_short);
         return 1u;
     }
     return 1u;
@@ -431,11 +432,12 @@ void system_close_option_position_0046a2ca(void)
 }
 
 /* Completed callback of the selection animation: replay one queued input code. */
+/* 2.3.0.24 0x4ee3d2 (sc_selection_change_anim_ready_cb): only the systemClose.c log lines move. */
 void sc_selection_change_anim_ready_cb(void *anim)
 {
     (void)anim;
     uint8_t event[10];
-    log_simple(0x176u, anim_ready_fn, anim_done_msg, anim_done_short);
+    log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x177u, 0x176u), anim_ready_fn, anim_done_msg, anim_done_short);
     g2_system_close_anim_busy = 0u;
     if (system_close_fifo_empty_00469c98() != 0u)
         return;
@@ -443,7 +445,7 @@ void sc_selection_change_anim_ready_cb(void *anim)
     audio_uart_buffer_zero(event, sizeof event, 0u);
     (void)system_close_fifo_pop_00469cac(event, 5u);
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, anim_ready_fn, 0x17du, pop_msg, event[0]);
+        audio_log_extended(4u, module_tag, source_file, anim_ready_fn, G2_FW_SINCE(2, 3, 0, 24, 0x17eu, 0x17du), pop_msg, event[0]);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, pop_short, pop_short, event[0]);
     if (event[0] == SC_CODE_CLICK)
@@ -479,6 +481,7 @@ static void highlight(void *option, int32_t index)
 }
 
 /* Put the arrow 8 px left of the selected option and grey out the others. */
+/* 2.3.0.24 0x4ee534 (system_close_update_selection): only the systemClose.c log lines move. */
 void system_close_update_selection(void)
 {
     if (g2_system_close_arrow == NULL)
@@ -504,7 +507,7 @@ void system_close_update_selection(void)
         y = (sh - ah) / 2 + sy;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, update_fn, 0x1c3u, update_msg,
+        audio_log_extended(4u, module_tag, source_file, update_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1c4u, 0x1c3u), update_msg,
                            g2_system_close_selected_index, x, y);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10c00000u, update_short, update_short,
@@ -518,30 +521,32 @@ void system_close_update_selection(void)
         highlight(g2_system_close_option2, 2);
 }
 
+/* 2.3.0.24 0x4ee6cc (system_close_handle_scroll_up): only the systemClose.c log lines move. */
 void system_close_handle_scroll_up(void)
 {
     if (g2_system_close_item_count - 1 <= g2_system_close_selected_index) {
-        log_simple(0x1e2u, up_fn, up_last_msg, up_last_short);
+        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x1e3u, 0x1e2u), up_fn, up_last_msg, up_last_short);
         return;
     }
     g2_system_close_selected_index++;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, up_fn, 0x1ddu, up_msg, g2_system_close_selected_index);
+        audio_log_extended(4u, module_tag, source_file, up_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1deu, 0x1ddu), up_msg, g2_system_close_selected_index);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, up_short, up_short, g2_system_close_selected_index);
     system_close_update_selection();
     system_close_process_next_event_0046a4e2();
 }
 
+/* 2.3.0.24 0x4ee778 (system_close_handle_scroll_down): only the systemClose.c log lines move. */
 void system_close_handle_scroll_down(void)
 {
     if (g2_system_close_selected_index < 1) {
-        log_simple(0x1f0u, down_fn, down_first_msg, down_first_short);
+        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x1f1u, 0x1f0u), down_fn, down_first_msg, down_first_short);
         return;
     }
     g2_system_close_selected_index--;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, down_fn, 0x1ebu, down_msg, g2_system_close_selected_index);
+        audio_log_extended(4u, module_tag, source_file, down_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1ecu, 0x1ebu), down_msg, g2_system_close_selected_index);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, down_short, down_short, g2_system_close_selected_index);
     system_close_update_selection();
@@ -558,21 +563,22 @@ static void log_choice(uint8_t level, uint32_t compact_level, uint32_t line, con
 
 /* Master only acts: NO closes the page, YES closes it and asks the peers to power off
  * (input event 6/0x0f, 500 ms). MINI (three-item style) is logged only. */
+/* 2.3.0.24 0x4ee840 (system_close_handle_click): only the systemClose.c log lines move. */
 void system_close_handle_click(void)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, click_fn, 0x1f8u, click_msg,
+        audio_log_extended(4u, module_tag, source_file, click_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1f9u, 0x1f8u), click_msg,
                            g2_system_close_selected_index, g2_system_close_item_count);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10800000u, click_short, click_short,
                                   g2_system_close_selected_index, g2_system_close_item_count);
     if (g2_system_close_item_count == 2) {
         if (g2_system_close_selected_index == 0) {
-            log_choice(3u, 0x0c000000u, 0x1feu, no_msg, no_short);
+            log_choice(3u, 0x0c000000u, G2_FW_SINCE(2, 3, 0, 24, 0x1ffu, 0x1feu), no_msg, no_short);
             if (audio_uart_device_role_get() == 1u)
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
         } else if (g2_system_close_selected_index == 1) {
-            log_choice(3u, 0x0c000000u, 0x203u, yes_msg, yes_short);
+            log_choice(3u, 0x0c000000u, G2_FW_SINCE(2, 3, 0, 24, 0x204u, 0x203u), yes_msg, yes_short);
             if (audio_uart_device_role_get() == 1u) {
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
                 (void)async_send_input_event_to_peers_45accc(6u, 0x0fu, 0u, 500u);
@@ -580,13 +586,13 @@ void system_close_handle_click(void)
         }
     } else if (g2_system_close_item_count == 3) {
         if (g2_system_close_selected_index == 0) {
-            log_choice(4u, 0x10000000u, 0x20cu, no_msg, no_short);
+            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 0, 24, 0x20du, 0x20cu), no_msg, no_short);
             if (audio_uart_device_role_get() == 1u)
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
         } else if (g2_system_close_selected_index == 1) {
-            log_choice(4u, 0x10000000u, 0x211u, mini_msg, mini_short);
+            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 0, 24, 0x212u, 0x211u), mini_msg, mini_short);
         } else if (g2_system_close_selected_index == 2) {
-            log_choice(4u, 0x10000000u, 0x214u, yes_msg, yes_short);
+            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 0, 24, 0x215u, 0x214u), yes_msg, yes_short);
             if (audio_uart_device_role_get() == 1u) {
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
                 (void)async_send_input_event_to_peers_45accc(6u, 0x0fu, 0u, 500u);
@@ -609,10 +615,11 @@ static void *option_label(const char *key)
 }
 
 /* Style 1 gets NO/YES labels; any other style only sets item_count = 3. */
+/* 2.3.0.24 0x4eeae0 (system_close_create_options): only the systemClose.c log lines move. */
 void system_close_create_options(uint32_t style)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, options_fn, 0x220u, options_msg, style);
+        audio_log_extended(4u, module_tag, source_file, options_fn, G2_FW_SINCE(2, 3, 0, 24, 0x221u, 0x220u), options_msg, style);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, options_short, options_short, style);
     g2_system_close_item_count = style == 1u ? 2 : 3;
@@ -625,7 +632,7 @@ void system_close_create_options(uint32_t style)
     }
     g2_system_close_selected_index = 0;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, options_fn, 0x25bu, created_msg,
+        audio_log_extended(4u, module_tag, source_file, options_fn, G2_FW_SINCE(2, 3, 0, 24, 0x25cu, 0x25bu), created_msg,
                            g2_system_close_item_count, g2_system_close_selected_index);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10800000u, created_short, created_short,
@@ -634,19 +641,20 @@ void system_close_create_options(uint32_t style)
 
 /* Refresh with no data builds the popup for the requested style; a refresh record
  * {0, code, ...} is executed now or queued while the selection animation runs. */
+/* 2.3.0.24 0x4eece0 (system_close_ReflashEventHandler): only the systemClose.c log lines move. */
 void system_close_ReflashEventHandler(const uint8_t *data, uint32_t length)
 {
     if (data == NULL || length == 0u) {
         uint8_t style = audio_system_close_selected_20075026;
         if (style != 1u) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(2u, module_tag, source_file, reflash_fn, 0x28au, unknown_msg, style);
+                audio_log_extended(2u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x28bu, 0x28au), unknown_msg, style);
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                 (void)compress_log_output(0x08400000u, unknown_short, unknown_short, style);
             return;
         }
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, reflash_fn, 0x263u, reflash_msg);
+            audio_log_extended(4u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x264u, 0x263u), reflash_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, reflash_short, reflash_short);
         audio_uart_page_44d878(g2_system_close_container);
@@ -706,11 +714,12 @@ static void reset_page_state(void)
     g2_system_close_option1 = NULL;
 }
 
+/* 2.3.0.24 0x4eeee2 (system_close_ui_event_handler): only the systemClose.c log lines move. */
 uint32_t system_close_ui_event_handler(uint32_t event, const uint8_t *data, uint32_t length, void *parent)
 {
     if (event == 2u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, ui_fn, 0x2c9u, startup_msg);
+            audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 0x2cau, 0x2c9u), startup_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, startup_short, startup_short);
         g2_system_close_anim_busy = 0u;
@@ -723,7 +732,7 @@ uint32_t system_close_ui_event_handler(uint32_t event, const uint8_t *data, uint
         /* periodic tick: nothing to do */
     } else if (event == 5u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, ui_fn, 0x2d9u, exit_msg);
+            audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 0x2dau, 0x2d9u), exit_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, exit_short, exit_short);
         g2_system_close_anim_busy = 0u;

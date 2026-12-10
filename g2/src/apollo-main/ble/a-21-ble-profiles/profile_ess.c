@@ -66,7 +66,7 @@ uint32_t APP_BleEssSendDataMsg(const uint8_t *data, uint16_t length)
     g2_profile_send_msg_t *msg = (g2_profile_send_msg_t *)WsfMsgAlloc(12u);
     if (msg == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module_tag, source_file, send_fn, 0xe2u, alloc_fail);
+            audio_log_extended(1u, module_tag, source_file, send_fn, G2_FW_SINCE(2, 3, 0, 24, 0xf8u, 0xe2u), alloc_fail);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x04000000u, alloc_fail_short, alloc_fail_short);
         thread_ble_wsf_tx_complete_notify();

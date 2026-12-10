@@ -61,21 +61,22 @@ void audio_event_loop_push_delayed(void (*callback)(void),uint32_t argument,uint
         audio_event_loop_delayed_slots[128u+index]=elapsed+delay;
     }
     if(audio_file_mutex_release(mutex)!=0)
-        log_error(push_function,272u,push_unlock,push_unlock_short);
+        log_error(push_function,G2_FW_SINCE(2, 3, 0, 24, 278u, 272u),push_unlock,push_unlock_short);
     if(index<64u) {
         (void)audio_timer_stop(audio_event_loop_timer);
         audio_event_loop_timer_callback(elapsed|0xff000000u);
     }
 }
 /* Stock 0x00476ACE (fw_event_loop_remove_delayed) */
+/* 2.3.0.24 0x458d86 (fw_evt_loop_remove_delayed): only the fw_event_loop.c log lines move. */
 uint32_t audio_event_loop_remove_delayed(void (*callback)(void)) {
     if(audio_event_loop_thread_handle==0) {
-        log_error(remove_function,286u,remove_wait,remove_wait_short);
+        log_error(remove_function,G2_FW_SINCE(2, 3, 0, 24, 292u, 286u),remove_wait,remove_wait_short);
         return 0u;
     }
     void *mutex=audio_event_loop_mutex;
     if(audio_file_mutex_acquire(mutex,UINT32_MAX)!=0)
-        log_error(remove_function,292u,remove_lock,remove_lock_short);
+        log_error(remove_function,G2_FW_SINCE(2, 3, 0, 24, 298u, 292u),remove_lock,remove_lock_short);
     uint32_t removed=0u;
     for(uint32_t i=0;i<64u;i++) {
         if(audio_event_loop_delayed_slots[i]==(uint32_t)(uintptr_t)callback) {
@@ -83,7 +84,7 @@ uint32_t audio_event_loop_remove_delayed(void (*callback)(void)) {
         }
     }
     if(audio_file_mutex_release(mutex)!=0)
-        log_error(remove_function,302u,remove_unlock,remove_unlock_short);
+        log_error(remove_function,G2_FW_SINCE(2, 3, 0, 24, 308u, 302u),remove_unlock,remove_unlock_short);
     if(removed!=0u) {
         uint32_t elapsed=g2_flashdb_candidate_tick()-audio_event_loop_base_tick;
         (void)audio_timer_stop(audio_event_loop_timer);

@@ -13,6 +13,7 @@ static const char function[] = "AUDM_common_data_handler";
 static const char message[] = "invalid audio sync data: raw_data=%p, len=%d";
 static const char compact[] = "[service.audio.manager]invalid audio sync data: raw_data=%p, len=%d";
 
+/* 2.3.0.24 0x56e6ea (AUDM_common_data_handler): only the service_audio_manager.c log lines move. */
 uint32_t audio_uart_registry_callback_54f912(uint32_t unused,
                                                uint32_t payload,
                                                uint32_t length) {
@@ -22,7 +23,7 @@ uint32_t audio_uart_registry_callback_54f912(uint32_t unused,
         return 0u;
     }
     if((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(1u, module, path, function, 0xccu, message,
+        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0xd1u, 0xccu), message,
                            (const void *)(uintptr_t)payload, length);
     if((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x04800000u, compact, compact,

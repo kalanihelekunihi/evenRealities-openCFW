@@ -22,6 +22,7 @@ static uint32_t get32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8u) |
         ((uint32_t)p[2] << 16u) | ((uint32_t)p[3] << 24u);
 }
+/* 2.3.0.24 0x45def4 (page_manager_container_event_cb): only the page_manager.c log lines move. */
 static void gate_warn(uint32_t code) {
     static const char module[] = "page.mgr";
     static const char path[] =
@@ -30,7 +31,7 @@ static void gate_warn(uint32_t code) {
     static const char message[] = "enqueue page event failed, code=0x%X";
     static const char compact[] = "[page.mgr]enqueue page event failed, code=0x%X";
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, function, 0x481u, message, code);
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x497u, 0x481u), message, code);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08400000u, compact, compact, code);
 }

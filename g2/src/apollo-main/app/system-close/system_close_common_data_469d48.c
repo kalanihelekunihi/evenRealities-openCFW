@@ -49,7 +49,7 @@ uint32_t audio_uart_registry_callback_469d48(uint32_t ignored,
         (void)audio_system_close_active_app_get_443504(&app, &status);
         if (status != 0u || (app != 8u && app != 11u && app != 5u &&
             app != 6u && app != 0xe0u && app != 0xffeu)) {
-            log_bad(0xa3u, app_message, app_short, app);
+            log_bad(G2_FW_SINCE(2, 3, 0, 24, 0xa4u, 0xa3u), app_message, app_short, app);
             return UINT32_MAX;
         }
         (void)audio_system_alert_command_45a8ee(0x22u, 0u, 0u, 100u);

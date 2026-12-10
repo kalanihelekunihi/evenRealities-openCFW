@@ -375,6 +375,7 @@ static void _stormEmitSummaryFrom(const g2_ble_storm_922_t *st) {
 }
 
 /* 0x4AD432 */
+/* 2.3.0.24 0x4af0aa (FUN_004ae936): only the app_ble_central.c log lines move. */
 void _stormEmitExit(const g2_ble_storm_922_t *st, const char *by) {
     MASTER_LOG(2u, fn_storm_exit, G2_FW_SINCE(2, 3, 0, 24, 730u, G2_FW_SINCE(2, 2, 10, 10, 711u, 596u)), 0x08800000u, "[STORM] EXIT by=%s at=%u",
                by!=NULL ? by : "", osKernelGetTickCount());
@@ -1026,6 +1027,7 @@ uint8_t ble_ring_touch_active_4ade08(void) {
 
 /* 0x4B2F10 (ring task timer, 3 s after service discovery / pairing): warn when the glasses-status ack has not
  * arrived yet, then publish the link (0x4b2dae). */
+/* 2.3.0.24 0x4b57e8 (FUN_004b2f10): only the app_ble_central.c log lines move. */
 void APP_MasterPublishRingLinkReadyEvt(void) {
     if(ble_ring_touch_active_4ade08()!=0u) {
         MASTER_LOG(1u, fn_publish_evt, G2_FW_SINCE(2, 3, 0, 24, 4046u, G2_FW_SINCE(2, 2, 10, 10, 3963u, 3399u)), 0x04000000u,

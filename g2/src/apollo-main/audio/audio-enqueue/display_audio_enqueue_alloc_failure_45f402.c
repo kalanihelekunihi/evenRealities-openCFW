@@ -22,7 +22,7 @@ static const char emergency_module[] = "elog";
 
 void audio_uart_display_audio_allocation_fatal_45f402(void) {
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(1u, module, path, function, 0x1ecu, message);
+        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x202u, 0x1ecu), message);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x04000000u, compact, compact);
     if (g2_extended_log_fatal_callback == 0) {

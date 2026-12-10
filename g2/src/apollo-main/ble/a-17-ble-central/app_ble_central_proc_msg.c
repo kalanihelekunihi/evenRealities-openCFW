@@ -279,6 +279,7 @@ void ble_master_retarget_fallback_4ae50a(void)
 }
 
 /* 0x4ae3d8 */
+/* 2.3.0.24 0x4aeb4c (FUN_004ae3d8): only the app_ble_central.c log lines move. */
 static void _retargetPendingConsume(const char *reason)
 {
     if (ble_master_retarget_pending == 0u)

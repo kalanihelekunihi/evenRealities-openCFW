@@ -98,7 +98,7 @@ static void log_policy(uint8_t old_hand, uint8_t new_hand)
 {
     if ((audio_log_flags() & 2u) != 0u) {
         const char *role = audio_uart_device_role_get() == 1u ? "RIGHT" : "LEFT";
-        audio_log_extended(3u, module, path, function, 0x277u,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x273u, 0x277u),
                            policy, old_hand, new_hand, role);
     }
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u) {
@@ -109,13 +109,13 @@ static void log_policy(uint8_t old_hand, uint8_t new_hand)
 }
 static void log_mac_changed(const uint8_t *old_address, const uint8_t *new_address)
 {
-    log3(3u, 0x265u, old_high, 0x0cc00000u, old_high_short,
+    log3(3u, G2_FW_SINCE(2, 3, 0, 24, 0x261u, 0x265u), old_high, 0x0cc00000u, old_high_short,
          old_address[5], old_address[4], old_address[3]);
-    log3(3u, 0x269u, old_low, 0x0cc00000u, old_low_short,
+    log3(3u, G2_FW_SINCE(2, 3, 0, 24, 0x265u, 0x269u), old_low, 0x0cc00000u, old_low_short,
          old_address[2], old_address[1], old_address[0]);
-    log3(3u, 0x26du, new_high, 0x0cc00000u, new_high_short,
+    log3(3u, G2_FW_SINCE(2, 3, 0, 24, 0x269u, 0x26du), new_high, 0x0cc00000u, new_high_short,
          new_address[5], new_address[4], new_address[3]);
-    log3(3u, 0x271u, new_low, 0x0cc00000u, new_low_short,
+    log3(3u, G2_FW_SINCE(2, 3, 0, 24, 0x26du, 0x271u), new_low, 0x0cc00000u, new_low_short,
          new_address[2], new_address[1], new_address[0]);
 }
 static void log_mac_size(uint32_t line, uint16_t size)
@@ -126,10 +126,11 @@ static void log_mac_size(uint32_t line, uint16_t size)
         log1(2u, line, bad_size, 0x08400000u, bad_size_short, (uint32_t)size);
 }
 
+/* 2.3.0.24 0x46c9b0 (setting_handle_dominant_hand): line-only renumber (lines wrapped with G2_FW_SINCE) */
 void audio_setting_dispatch_type11_467540(const uint8_t *data)
 {
     if (data == 0) {
-        log0(2u, 0x233u, null_message, 0x08000000u, null_short);
+        log0(2u, G2_FW_SINCE(2, 3, 0, 24, 0x22fu, 0x233u), null_message, 0x08000000u, null_short);
         return;
     }
     uint8_t *record = audio_setting_unit_record_get_466010();
@@ -137,7 +138,7 @@ void audio_setting_dispatch_type11_467540(const uint8_t *data)
     /* stock 0x4675a2/0x4675de/0x4675f6/0x4679ac: ldrh [r4,#4] (zero-extended, never sxth) */
     const uint16_t mac_size = (uint16_t)(data[4] | (uint16_t)(data[5] << 8));
     const uint8_t *new_address = data + 6u;
-    log2(3u, 0x23cu, received, 0x0c800000u, received_short,
+    log2(3u, G2_FW_SINCE(2, 3, 0, 24, 0x238u, 0x23cu), received, 0x0c800000u, received_short,
          desired, (uint32_t)mac_size);
     const uint8_t previous = record[11];
     uint32_t mac_changed = 0u;
@@ -150,10 +151,10 @@ void audio_setting_dispatch_type11_467540(const uint8_t *data)
     uint32_t connect_delay = 4000u;
     if (mac_changed != 0u && audio_ring_address_is_unset_4a26e8(record + 12u) != 0u) {
         connect_delay = 8000u;
-        log1(3u, 0x281u, recovered, 0x0c400000u, recovered_short, 8000u);
+        log1(3u, G2_FW_SINCE(2, 3, 0, 24, 0x27du, 0x281u), recovered, 0x0c400000u, recovered_short, 8000u);
     }
     if (outcome == 2u) {
-        log1(2u, 0x2a6u, rejected, 0x08400000u, rejected_short, previous);
+        log1(2u, G2_FW_SINCE(2, 3, 0, 24, 0x2a2u, 0x2a6u), rejected, 0x08400000u, rejected_short, previous);
         return;
     }
     if (outcome != 0u && outcome >= 2u)
@@ -161,9 +162,9 @@ void audio_setting_dispatch_type11_467540(const uint8_t *data)
     record[11] = desired;
     if (mac_size == 6) {
         (void)audio_queue_copy_bytes(record + 12u, new_address, 6u);
-        log6(outcome == 0u ? 0x286u : 0x293u, record + 12u);
+        log6(outcome == 0u ? G2_FW_SINCE(2, 3, 0, 24, 0x282u, 0x286u) : G2_FW_SINCE(2, 3, 0, 24, 0x28fu, 0x293u), record + 12u);
     } else {
-        log_mac_size(outcome == 0u ? 0x286u : 0x293u, mac_size);
+        log_mac_size(outcome == 0u ? G2_FW_SINCE(2, 3, 0, 24, 0x282u, 0x286u) : G2_FW_SINCE(2, 3, 0, 24, 0x28fu, 0x293u), mac_size);
     }
     audio_ble_master_set_target_hand_4a2068(record + 12u, 0, 0u);
     audio_uart_ring_unpair_publish_hand_4661a6();
@@ -176,7 +177,7 @@ void audio_setting_dispatch_type11_467540(const uint8_t *data)
     } else {
         const char *kind = mac_changed != 0u ? ", ring mac changed" : " only";
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, module, path, function, 0x29au, unchanged, kind);
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x296u, 0x29au), unchanged, kind);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x0c400000u, unchanged_short, unchanged_short, kind);
         audio_ble_master_hand_changed_4a2948(desired, 0u, mac_changed ^ 1u);

@@ -137,6 +137,7 @@ uint32_t service_audio_pcm_sample_bytes(uint8_t format)
 
 /* Encode whole LC3 frames of one channel; pcm_bytes must be a multiple of
  * the interleaved frame size. Returns 0 or -1. */
+/* 2.3.0.24 0x5992c8 (SVC_Lc3EncodeMono): only the service_audio.c log lines move. */
 int32_t SVC_Lc3EncodeMono(const void *pcm, uint32_t pcm_bytes, void *out, uint32_t *out_bytes, void *encoder)
 {
     static const char fn[] = "SVC_Lc3EncodeMono"; /* ROM 0x782e20 */
@@ -151,18 +152,18 @@ int32_t SVC_Lc3EncodeMono(const void *pcm, uint32_t pcm_bytes, void *out, uint32
     sa_lc3_encoder_t *parms = (sa_lc3_encoder_t *)encoder;
 
     if (pcm == NULL || out == NULL || out_bytes == NULL || parms == NULL) {
-        SA_LOGN(1, 4, fn, 0x7cu, null_param, null_param_c, pcm, out, out_bytes, parms);
+        SA_LOGN(1, 4, fn, G2_FW_SINCE(2, 3, 0, 24, 0x80u, 0x7cu), null_param, null_param_c, pcm, out, out_bytes, parms);
         return -1;
     }
     int32_t frame_samples = lc3_frame_samples(parms->dt_us, parms->sr_hz);
     int32_t nbytes = lc3_frame_bytes(parms->dt_us, parms->bitrate);
     if (frame_samples < 1 || nbytes < SA_MIN_FRAME_BYTES) {
-        SA_LOGN(1, 2, fn, 0x84u, bad_frame, bad_frame_c, frame_samples, nbytes);
+        SA_LOGN(1, 2, fn, G2_FW_SINCE(2, 3, 0, 24, 0x88u, 0x84u), bad_frame, bad_frame_c, frame_samples, nbytes);
         return -1;
     }
     uint32_t sample_bytes = service_audio_pcm_sample_bytes(parms->pcm_format);
     if (sample_bytes == 0u) {
-        SA_LOGN(1, 1, fn, 0x8bu, bad_format, bad_format_c, parms->pcm_format);
+        SA_LOGN(1, 1, fn, G2_FW_SINCE(2, 3, 0, 24, 0x8fu, 0x8bu), bad_format, bad_format_c, parms->pcm_format);
         return -1;
     }
     if (parms->encoder == NULL)
@@ -187,7 +188,7 @@ int32_t SVC_Lc3EncodeMono(const void *pcm, uint32_t pcm_bytes, void *out, uint32
         }
         int32_t ret = lc3_encode(parms->encoder, parms->pcm_format, channel_pcm, stride, nbytes, dst);
         if (ret != 0) {
-            SA_LOGN(1, 2, fn, 0xb0u, enc_fail, enc_fail_c, frame, ret);
+            SA_LOGN(1, 2, fn, G2_FW_SINCE(2, 3, 0, 24, 0xb4u, 0xb0u), enc_fail, enc_fail_c, frame, ret);
             return -1;
         }
         src += frame_bytes;
@@ -256,6 +257,7 @@ const char *service_audio_recording_basename_get(uint8_t source)
 
 /* Stock create_new_file: close the current file and open the next one ("wb").
  * Returns 0 or -1. */
+/* 2.3.0.24 0x59998a (create_new_file): only the service_audio.c log lines move. */
 int32_t service_audio_recording_open_next(uint8_t source)
 {
     static const char fn[] = "create_new_file"; /* ROM 0x7886f0 */
@@ -279,7 +281,7 @@ int32_t service_audio_recording_open_next(uint8_t source)
     service_audio_format_recording_path(source, rows[source].index, path, SA_PATH_LEN);
     rows[source].file = file_open(path, write_mode);
     if (rows[source].file == NULL) {
-        SA_LOG0(1, fn, 0x146u, open_fail, open_fail_c);
+        SA_LOG0(1, fn, G2_FW_SINCE(2, 3, 0, 24, 0x153u, 0x146u), open_fail, open_fail_c);
         return -1;
     }
     rows[source].written = 0u;
@@ -287,6 +289,7 @@ int32_t service_audio_recording_open_next(uint8_t source)
 }
 
 /* Stock check_file_path: create /audio/ when it does not exist. */
+/* 2.3.0.24 0x599a8e (check_file_path): only the service_audio.c log lines move. */
 void service_audio_recording_directory_prepare(void)
 {
     static const char fn[] = "check_file_path"; /* ROM 0x788700 */
@@ -296,7 +299,7 @@ void service_audio_recording_directory_prepare(void)
 
     if (lfs_stat_4cfa8a(audio_file_lfs_context, audio_dir, info) == SA_LFS_ERR_NOENT &&
         audio_file_lfs_mkdir_4cfc5c(audio_file_lfs_context, audio_dir) != 0)
-        SA_LOG0(1, fn, 0x155u, mkdir_fail, mkdir_fail_c);
+        SA_LOG0(1, fn, G2_FW_SINCE(2, 3, 0, 24, 0x162u, 0x155u), mkdir_fail, mkdir_fail_c);
 }
 
 /* Reset the row and pick the first file index whose file is absent ("rb"
@@ -329,6 +332,7 @@ void service_audio_recording_start(uint8_t source)
 
 /* Append PCM/LC3 bytes to the source's recording, rotating at 1 MiB. A short
  * write closes the file; the next call opens a new one. */
+/* 2.3.0.24 0x599bb8 (SVC_PcmRecoderProcess): only the service_audio.c log lines move. */
 void SVC_PcmRecoderProcess(uint8_t source, const void *data, uint32_t bytes)
 {
     static const char fn[] = "SVC_PcmRecoderProcess"; /* ROM 0x77b35c */
@@ -344,7 +348,7 @@ void SVC_PcmRecoderProcess(uint8_t source, const void *data, uint32_t bytes)
         service_audio_recording_start(source);
     if ((rows[source].file == NULL || bytes + rows[source].written > SA_RECORD_FILE_LIMIT) &&
         service_audio_recording_open_next(source) != 0) {
-        SA_LOG0(1, fn, 0x18au, new_fail, new_fail_c);
+        SA_LOG0(1, fn, G2_FW_SINCE(2, 3, 0, 24, 0x197u, 0x18au), new_fail, new_fail_c);
         return;
     }
     uint32_t written = file_write(data, 1u, bytes, rows[source].file);
@@ -352,7 +356,7 @@ void SVC_PcmRecoderProcess(uint8_t source, const void *data, uint32_t bytes)
         rows[source].written = bytes + rows[source].written;
         return;
     }
-    SA_LOGN(1, 1, fn, 0x197u, write_fail, write_fail_c, source);
+    SA_LOGN(1, 1, fn, G2_FW_SINCE(2, 3, 0, 24, 0x1a4u, 0x197u), write_fail, write_fail_c, source);
     (void)file_close(rows[source].file);
     rows[source].file = NULL;
 }

@@ -279,6 +279,7 @@ void AUD_CodecAudioCheck(const g2_aud_msg_t *msg)
 
 /* Stop request (flag 0x800000): acknowledge to the thread manager first,
  * release timer and queue, then park forever. */
+/* 2.3.0.24 0x559d3a (AUD_ThreadExit): only the thread_audio.c log lines move. */
 void AUD_ThreadExit(void)
 {
     audio_uart_ring_sync_exit_4c9c3c(AUD_THREAD_INDEX);
@@ -290,9 +291,9 @@ void AUD_ThreadExit(void)
     if (AUD_CONTEXT->queue != NULL) {
         (void)osMessageQueueDelete(AUD_CONTEXT->queue);
         AUD_CONTEXT->queue = NULL;
-        AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 2, 7, 14, 617u, 602u), queue_deleted, queue_deleted_s);
+        AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 3, 0, 24, 612u, G2_FW_SINCE(2, 2, 7, 14, 617u, 602u)), queue_deleted, queue_deleted_s);
     }
-    AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 2, 7, 14, 620u, 605u), thread_exit, thread_exit_s);
+    AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 3, 0, 24, 615u, G2_FW_SINCE(2, 2, 7, 14, 620u, 605u)), thread_exit, thread_exit_s);
     for (;;)
         (void)osDelay(0xffffffffu);
 }

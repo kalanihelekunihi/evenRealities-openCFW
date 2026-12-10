@@ -66,7 +66,7 @@ uint8_t eusWriteCallback(uint8_t conn_id, uint16_t handle, uint8_t operation,
     uint32_t status = TPL_ReceivePacket(0u, value, length);
     if (status != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module_tag, source_file, write_fn, 0x93u, rx_state, status);
+            audio_log_extended(1u, module_tag, source_file, write_fn, G2_FW_SINCE(2, 3, 0, 24, 0x9bu, 0x93u), rx_state, status);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x04400000u, rx_state_short, rx_state_short, status);
     }
@@ -74,19 +74,20 @@ uint8_t eusWriteCallback(uint8_t conn_id, uint16_t handle, uint8_t operation,
     return 0u;
 }
 
+/* 2.3.0.24 0x4d6a42 (APP_BleEusSendDataMsg): only the profile_eus.c log lines move (callees checked: same bodies at their 2.3.0.24 addresses). */
 uint32_t APP_BleEusSendDataMsg(const uint8_t *data, uint16_t length)
 {
     uint8_t *cb = audio_ble_eus_handler_state;
     uint8_t conn_state = profile_get_conn_state_byte();
     if (semantic_OtaTransferActive() != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module_tag, source_file, send_fn, 0xd0u, ota_busy);
+            audio_log_extended(4u, module_tag, source_file, send_fn, G2_FW_SINCE(2, 3, 0, 24, 0xd8u, 0xd0u), ota_busy);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x10000000u, ota_busy_short, ota_busy_short);
         return 0u;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module_tag, source_file, send_fn, 0xd8u, ccc_state,
+        audio_log_extended(4u, module_tag, source_file, send_fn, G2_FW_SINCE(2, 3, 0, 24, 0xe0u, 0xd8u), ccc_state,
                            cb[2], conn_state, cb[0]);
     if (LOG_COMPACT_ON())
         (void)compress_log_output(0x10c00000u, ccc_state_short, ccc_state_short,
@@ -97,7 +98,7 @@ uint32_t APP_BleEusSendDataMsg(const uint8_t *data, uint16_t length)
     g2_profile_send_msg_t *msg = (g2_profile_send_msg_t *)WsfMsgAlloc(12u);
     if (msg == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module_tag, source_file, send_fn, 0xe9u, alloc_fail);
+            audio_log_extended(1u, module_tag, source_file, send_fn, G2_FW_SINCE(2, 3, 0, 24, 0xf1u, 0xe9u), alloc_fail);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x04000000u, alloc_fail_short, alloc_fail_short);
         thread_ble_wsf_tx_complete_notify();
@@ -108,7 +109,7 @@ uint32_t APP_BleEusSendDataMsg(const uint8_t *data, uint16_t length)
     msg->data = data;
     msg->length = length;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module_tag, source_file, send_fn, 0xe1u, send_hex, cb[1]);
+        audio_log_extended(4u, module_tag, source_file, send_fn, G2_FW_SINCE(2, 3, 0, 24, 0xe9u, 0xe1u), send_hex, cb[1]);
     if (LOG_COMPACT_ON())
         (void)compress_log_output(0x10400000u, send_hex_short, send_hex_short, cb[1]);
     WsfMsgSend(cb[1], msg);
@@ -116,12 +117,13 @@ uint32_t APP_BleEusSendDataMsg(const uint8_t *data, uint16_t length)
 }
 
 /* Same post without the tx-ready wait, logging or allocation-failure notify. */
+/* 2.3.0.24 0x4d6b9c (APP_BleEusDirectSendDataMsg): only the profile_eus.c log lines move. */
 uint32_t APP_BleEusDirectSendDataMsg(const uint8_t *data, uint16_t length)
 {
     uint8_t *cb = audio_ble_eus_handler_state;
     if (semantic_OtaTransferActive() != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module_tag, source_file, direct_fn, 0xf6u, ota_busy);
+            audio_log_extended(4u, module_tag, source_file, direct_fn, G2_FW_SINCE(2, 3, 0, 24, 0xfeu, 0xf6u), ota_busy);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x10000000u, ota_busy_short, ota_busy_short);
         return 0u;

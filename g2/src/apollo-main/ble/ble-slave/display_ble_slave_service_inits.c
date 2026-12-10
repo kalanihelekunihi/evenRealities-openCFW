@@ -57,9 +57,10 @@ void symbol(uint8_t handler) { \
     state[1]=handler;state[0]=0u;state[2]=0u;state[3]=0u; \
 }
 /* Stock 0x4BDF98 (APP_BleEusHandlerInit) */
+/* 2.3.0.24 0x4d69e6 (APP_BleEusHandlerInit): only the profile_eus.c log lines move. */
 PROFILE_INIT(audio_ble_eus_handler_init,audio_ble_eus_handler_state,"profile.eus",
  G2_STOCK_ROOT "\\platform\\ble\\profiles\\eus\\profile_eus.c",
- "APP_BleEusHandlerInit","EusHandlerInit",0xa7u,"[profile.eus]EusHandlerInit")
+ "APP_BleEusHandlerInit","EusHandlerInit",G2_FW_SINCE(2, 3, 0, 24, 0xafu, 0xa7u),"[profile.eus]EusHandlerInit")
 /* Stock 0x4BE2D6 (APP_BleEssHandlerInit) */
 void audio_ble_ess_handler_init(uint8_t handler) {
     audio_ble_ess_handler_state[1]=handler;

@@ -1133,6 +1133,65 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-09 23:38 CST: line-only batch (setting, system_close, audio service/manager, page_manager, EUS/ESS, event loop, codec thread, central cites)
+
+- Method: whole-image line map (scratch/evenai/maps-all.json, pmap over every stock path) plus scratch/cls.py, which
+  compares the live code of each open row 1010 vs 230 after normalisation (mov forms, bl targets through
+  functions.tsv/remap.tsv, strings by text, non-address pool literals by value) and sorts rows into line / lineconst /
+  pool / other. Only rows whose sole live difference is log line numbers were taken here; rows with any other change
+  stay for their own logic commits. edits/linewrap.py wraps each 1010 value as G2_FW_SINCE(2, 3, 0, 24, new, old)
+  (skips regions inactive at 1010 or 230); edits/cite2.py puts the cite before the C function holding the lines.
+- Wraps (117 lines) and cites (46 function starts, each a stock 230 function start):
+  - setting.c (43 lines, 14 files): setting_handle_gesture_control_list, setting_handle_app_control_device,
+    setting_handle_brightness_setting, setting_data_recv_handler, setting_handle_device_receive_info,
+    setting_handle_unit_setting, Setting_common_data_handler, setting_handle_x/y_coordinate_setting,
+    setting_handle_silent_mode_setting, setting_handle_advanced_setting, setting_handle_dominant_hand 0x46c9b0
+    (12 lines 563->559 .. 678->674), setting_page_event_handler 0x46d1d8 (734->730).
+  - systemClose.c (25 lines): system_close handle_click, ui_event_handler, page_event_handler, create_options,
+    ReflashEventHandler, update_selection, sc_selection_change_anim_ready_cb, handle_scroll_down/up.
+  - service_audio.c (14): SVC_Lc3EncodeMono, SVC_PcmAppRegister, SVC_PcmAppUnregister, SVC_PcmRecoderProcess,
+    create_new_file, check_file_path.
+  - service_audio_manager.c (16): AUDM_appRelease, AUDM_common_data_handler, AUDM_SendSyncMsgToPeer, AUDM_Init,
+    AUDM_HandlePeerSyncMsg.
+  - page_manager.c (5 + assert line 0x198 -> 430 and 2 more sites in display_page_manager_new.c):
+    page_manager_container_event_cb, PageManager_SetAnimationMode.
+  - profile_eus.c (5 + 0xa7 -> 175 in display_ble_slave_service_inits.c + 0xe1 -> 0xe9 in profile_eus.c; the stock
+    log table misses formats with a tab, so that one was checked by hand): APP_BleEusDirectSendDataMsg,
+    APP_BleEusSendDataMsg, APP_BleEusHandlerInit (cite before the PROFILE_INIT use). profile_ess.c 1 line.
+  - fw_event_loop.c (4): fw_evt_loop_remove_delayed. thread_audio.c (2): AUD_ThreadExit.
+  - app_ble_central.c (lines already wrapped in 164d81401, cites only): _bleMasterScanStop, FUN_004ae154,
+    FUN_004ae3d8, central_schedule_master_connect_004a2618, FUN_004b2f10, FUN_004ae936.
+- Not taken (real logic, own commits next): system_close_common_data_handler (adds app id 0x30 to the running-app
+  check), AUDM_appAcquire (new bl 0x47e6b0 on first acquire), page_manager_init / slide / close events,
+  SVC_PcmAppProcessData, fw_evt_loop_push_delayed, essWriteCallback / APP_BleEssSendDataMsg / APP_BleEusWriteCb,
+  thread_ble_msgtx, profile_ancc, logger_setting (consts 0 -> 1). menu_page_ui.c 1777 was NOT wrapped: our
+  content-height log only shares the value with stock 1777 "Animation in progress".
+- Tracker artifacts found in this batch (evidence; reviewed.tsv rows added, existing rows unedited):
+  - File-guard flips (track6-an flipped these two removed rows only through the file-guard heuristic; not counted
+    as done on that basis). Both are present in stock 230, so the removed label is wrong:
+    - setting_page_event_handler (1010 0x46d4f8, 226 B): 230 0x46d1d8 (name string 0x7a77c4 via pool 0x46d43c);
+      cls: only line 734 -> 730, which is wrapped and cited. Counts as ported.
+    - thread_ble_wsf_tx_complete_notify (1010 0x4e2eda, 242 B): 230 0x51d8d4 (name string 0x78fba0 via pool
+      0x51d9b8); cls 0 line / 0 const / 0 other, fdx shows only path strings and the pool after the return. Same
+      code, nothing to port. This also closes the added unit 0x51d8d4.
+  - Mis-pair: SVC_CodecCheckAndUpgrade. functions.tsv pairs 230 0x598944 with 1010 0x595448; the matching 1010 body
+    is 0x5953b8 (1200 B, cls 0/0/0, log lines 772..835 identical). Nothing to port. (An earlier draft cite comment
+    in service_audio_manager_sync.c carried 0x598944 and credited the row by accident; the address was removed and
+    the row is closed only by its reviewed.tsv entry.)
+- live.py fix: an "ldmia.w sp!, {...}" whose register list objdump truncates was not seen as a return, so
+  literal-pool bytes after it were decoded as code (setting_handle_dominant_hand looked like "other"). Truncated
+  sp! pops now end the path; cls recount: 17 line, 17 lineconst, 79 other, 79 pool.
+- Log check (scratch/ourlog.py + logchk.py on our 230 build qb-a89): bad 85 / good 1588, none in the modules above
+  (remaining flags: app_ble.c, dm_conn.c, elog.c asserts, imu_icm45608.c shared "line %d", profile_ancc.c,
+  thread_ble_msgtx.c, all still open).
+- Tracker (track6-ao vs track6-am): changed-done 351 -> 360, changed-todo 123 -> 116, changed-noC 45 -> 43,
+  const-done 104 -> 141, const-todo 51 -> 22, const-noC 16 -> 8, removed-todo 15 -> 13, removed-handled 137 -> 139
+  (both through reviewed.tsv, see above), added units uncovered 45 -> 44.
+- Bar u35 (23:32-23:38 CST, log v230024/bar-u35.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

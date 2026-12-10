@@ -28,18 +28,19 @@ static const char removed[] = "PCM app unregistered: ID=%d";
 static const char simple_removed[] = "[svc.audio]PCM app unregistered: ID=%d";
 
 /* Stock 0x0057ACD0 (SVC_PcmAppUnregister) */
+/* 2.3.0.24 0x599658 (SVC_PcmAppUnregister): only the service_audio.c log lines move. */
 int32_t audio_unregister(uint32_t app_id, uint32_t index) {
     struct g2_pcm_registration_slot *slot = &g2_pcm_registration_rows[(uint8_t)index];
     if (slot->active == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, file, function, 216u, none);
+            audio_log_extended(2u, module, file, function, G2_FW_SINCE(2, 3, 0, 24, 220u, 216u), none);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08000000u, simple_none, simple_none);
         return 0;
     }
     if (slot->app_id == app_id) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, file, function, 225u, removed, app_id);
+            audio_log_extended(3u, module, file, function, G2_FW_SINCE(2, 3, 0, 24, 229u, 225u), removed, app_id);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x0c400000u, simple_removed, simple_removed, app_id);
         slot->app_id = 0u;
@@ -48,7 +49,7 @@ int32_t audio_unregister(uint32_t app_id, uint32_t index) {
         return 0;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module, file, function, 221u, mismatch,
+        audio_log_extended(2u, module, file, function, G2_FW_SINCE(2, 3, 0, 24, 225u, 221u), mismatch,
                            app_id, slot->app_id);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x08800000u, simple_mismatch, simple_mismatch,

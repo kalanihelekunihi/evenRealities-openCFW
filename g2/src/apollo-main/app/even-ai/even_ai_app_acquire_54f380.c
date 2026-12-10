@@ -43,7 +43,7 @@ uint32_t audio_even_ai_app_acquire_54f380(uint32_t app, uint32_t unused2,
     app = (uint8_t)app;
     if (app == 0u || app >= 8u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 0x2bu, invalid,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x2cu, 0x2bu), invalid,
                                unused3, logged4);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, invalid_short, invalid_short);
@@ -51,7 +51,7 @@ uint32_t audio_even_ai_app_acquire_54f380(uint32_t app, uint32_t unused2,
     }
     if (g2_audio_app_acquired[app] == 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 0x30u, already,
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x31u, 0x30u), already,
                                app, logged4);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x08400000u, already_short,
@@ -60,7 +60,7 @@ uint32_t audio_even_ai_app_acquire_54f380(uint32_t app, uint32_t unused2,
     }
     g2_audio_app_acquired[app] = 1u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 0x35u, acquired,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x36u, 0x35u), acquired,
                            app, audio_even_ai_app_count_54f364());
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x0c800000u, acquired_short,
@@ -71,7 +71,7 @@ uint32_t audio_even_ai_app_acquire_54f380(uint32_t app, uint32_t unused2,
         audio_app_codec_enable_53ca32(1u);
         audio_app_stream_enable_53ca10(1u);
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, 0x3cu, first);
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x41u, 0x3cu), first);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x0c000000u, first_short, first_short);
     }

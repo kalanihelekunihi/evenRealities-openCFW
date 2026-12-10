@@ -22,10 +22,11 @@ static const char processing_short[] = "[setting]Processing APP request";
 static const char local_failure[] = "setting respond with local data serialize failed: %d";
 static const char local_failure_short[] = "[setting]setting respond with local data serialize failed: %d";
 
+/* 2.3.0.24 0x46bde8 (setting_data_recv_handler): only the setting.c log lines move. */
 uint32_t audio_setting_process_data_466976(const uint8_t *message) {
     if (message == 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u,module,path,function,0x7du,null_message);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x79u, 0x7du),null_message);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08000000u,null_short,null_short);
@@ -37,7 +38,7 @@ uint32_t audio_setting_process_data_466976(const uint8_t *message) {
         uint32_t error=audio_setting_serialize_response_49b900();
         if (error != 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(4u,module,path,function,0x88u,app_failure,error);
+                audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x84u, 0x88u),app_failure,error);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x10400000u,app_failure_short,
@@ -45,14 +46,14 @@ uint32_t audio_setting_process_data_466976(const uint8_t *message) {
         }
     } else if (kind == 4u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u,module,path,function,0x8bu,processing);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x87u, 0x8bu),processing);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10000000u,processing_short,processing_short);
         uint32_t error=audio_setting_serialize_local_response_49ba58();
         if (error != 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(4u,module,path,function,0x90u,local_failure,error);
+                audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x8cu, 0x90u),local_failure,error);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)
                 (void)compressed_log_output(0x10400000u,local_failure_short,

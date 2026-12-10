@@ -23,18 +23,19 @@ static void log_empty(uint32_t line,const char *message,const char *compact) {
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x08000000u,compact,compact);
 }
+/* 2.3.0.24 0x46c778 (setting_handle_gesture_control_list): only the setting.c log lines move. */
 void audio_setting_dispatch_type10_467308(const uint8_t *data) {
     if(data==0) {
-        log_empty(0x208u,null_message,null_compact);
+        log_empty(G2_FW_SINCE(2, 3, 0, 24, 0x204u, 0x208u),null_message,null_compact);
         return;
     }
     uint8_t count=data[0];
     if(count==0u) {
-        log_empty(0x20fu,empty_message,empty_compact);
+        log_empty(G2_FW_SINCE(2, 3, 0, 24, 0x20bu, 0x20fu),empty_message,empty_compact);
         return;
     }
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,0x213u,count_message,count);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x20fu, 0x213u),count_message,count);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c400000u,count_compact,count_compact,count);
     for(uint32_t index=0;index<count;index++) {
@@ -47,7 +48,7 @@ void audio_setting_dispatch_type10_467308(const uint8_t *data) {
     }
     uint8_t *record=audio_setting_unit_record_get_466010();
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,0x227u,updated_message,
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x223u, 0x227u),updated_message,
                            record[5],record[6],record[7],record[8],record[9],record[10]);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0d800000u,updated_compact,updated_compact,

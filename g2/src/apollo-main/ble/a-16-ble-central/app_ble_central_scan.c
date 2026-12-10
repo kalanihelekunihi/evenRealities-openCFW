@@ -193,6 +193,7 @@ extern void fw_event_loop_push_delayed(void (*callback)(void), uint32_t argument
 extern uint32_t fw_event_loop_remove_delayed(void (*callback)(void));
 #endif
 /* DM_SCAN_START_IND: mark scanning and reset the best-RSSI candidate. */
+/* 2.3.0.24 0x4afdfc (FUN_004ae154): only the app_ble_central.c log lines move. */
 void ring_master_scan_start(const g2_scan_report_t *msg)
 {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -256,6 +257,7 @@ static const char guard_hit_deferred_short[] =
 extern uint8_t ble_storm_note_suppressed_4ad1c0(void);              /* 922 0x4ad1c0 */
 extern void ble_scan_duty_set_4ae0f0(uint8_t low_duty);            /* 922 0x4ae0f0 */
 #define SCAN_RETRY_LIMIT_922 51u
+/* 2.3.0.24 0x4afeec (_bleMasterScanStop): only the app_ble_central.c log lines move. */
 void _bleMasterScanStop(const g2_scan_report_t *msg)
 {
     if (msg->status != 0u) {

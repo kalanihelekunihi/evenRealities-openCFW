@@ -27,10 +27,11 @@ static uint16_t load16(const uint8_t *p) {return (uint16_t)p[0]|((uint16_t)p[1]<
 static uint32_t load32(const uint8_t *p) {
     return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);
 }
+/* 2.3.0.24 0x46bf2e (setting_handle_device_receive_info): only the setting.c log lines move. */
 void audio_setting_dispatch_message_466abc(uint8_t *message) {
     if(message==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,0x9du,null_message);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x99u, 0x9du),null_message);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08000000u,null_short,null_short);
         return;
@@ -52,7 +53,7 @@ void audio_setting_dispatch_message_466abc(uint8_t *message) {
     case 12u:audio_setting_dispatch_type12_467c34(field);break;
     default:
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,0xe0u,unknown,type);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0xdcu, 0xe0u),unknown,type);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,unknown_short,unknown_short,type);
         break;
