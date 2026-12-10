@@ -1192,6 +1192,36 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-09 23:46 CST: pool-only rows closed as tracker artifacts (79 reviewed.tsv rows)
+
+- These 79 open rows (61 changed-todo, 17 changed-noC, 1 callee-todo) differ from 2.2.10.10 only in literal pools and
+  string/RAM addresses; the live code is the same, so there is nothing to port. Each has a reviewed.tsv
+  "equivalent" row (230 address, 1010 address, evidence); no existing row edited. Four independent checks, all
+  scripts and outputs under build/ws-app-20261122/v230024/scratch:
+  - cls.py (with the u35 live.py fix): recursive live-code walk from the function start (tbb/tbh tables, pools
+    skipped), normalised; 0 line, 0 const, 0 other differences for all 79 (cls-an.txt).
+  - poolchk.py: bl targets that functions.tsv/remap.tsv cannot map (7 in total) compared by callee body (first 96
+    bytes, normalised): all the same (poolchk.txt).
+  - poolptr.py: flash literals loaded by live code: function pointers mapped and compared, flash data compared by
+    content (poolptr.txt). Two flags, both checked by hand: ModuleConfigureService_common_data_handler loads the
+    message_notify.timer descriptor (0x7a6754 -> 0x7b0460), same bytes apart from pointers to identical
+    descriptor/string data; navigation_ui_create_mode_list_page's 0x444444 is a colour constant.
+  - poollin.py: linear normalised diff (fdx.py) over the tracker size; no non-string difference falls on a live
+    instruction except two explained cases: FUN_0047efe4 (bl 0x6174f4 -> 0x61ba9c is the mapped callee) and
+    thread_manager_deinit (functions.tsv 1010 size is 16, the body is 48 B and the same as 230; cls over 48 B shows
+    no difference).
+- Low live coverage vs tracker size (45 rows under 85%) was checked: the tracker sizes include trailing pools and
+  padding; poollin finds no code difference beyond the live end.
+- thread_manager_deinit stays listed as callee-todo: the callee audit reads the truncated 16-byte 1010 size, so the
+  logging calls look inserted. Tracker artifact (wrong size), no change to callee_pairs.tsv (a pair for
+  audio_log_policy_get would hide real inserts elsewhere). Listed in the close-out as a verified artifact.
+- Tracker (track6-ap vs track6-ao): changed-done 360 -> 438, changed-todo 116 -> 55, changed-noC 43 -> 26; other
+  buckets unchanged.
+- Bar u36 (23:40-23:46 CST, log v230024/bar-u36.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)
