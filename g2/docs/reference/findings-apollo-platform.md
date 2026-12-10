@@ -231,6 +231,13 @@ stock span is `0x004A7FA8..0x004A80BC`, including the data tail,
 matching the reviewed 2.2.7.14 span shifted by `0x24`.
 [2.2.8.4 IMU stop boundary review](../../evidence/g2-apollo-2284-imu-stop-boundary-review.json)
 
+Both 2.2.7.14 and 2.2.8.4 had interior splits in the bootloader flag
+and following bond-record diagnostic functions. In 2.2.8.4, the actual
+spans are `0x00479720..0x00479884` and
+`0x00479884..0x0047A30C`; the two 2.2.7.14 spans begin `0x24`
+earlier. Each includes its stock data tail up to the next prologue.
+[OTA and bond-record boundary review](../../evidence/g2-apollo-ota-bond-record-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

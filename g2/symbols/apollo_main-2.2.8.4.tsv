@@ -1595,10 +1595,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00479130	0x004795F4	1220	APP_ConnectParamHandler	g2-app-connect-params	Inferred	2.2.8.4: changed from 2.2.7.14 0x0047910C sim 0.849	43a2094dd14580af93188264e5f35c94b68df3f4b6bcdb955b9704862c8782d2
 0x004795F4	0x00479664	112	FUN_004795d0		Unverified	2.2.8.4: moved from 2.2.7.14 0x004795D0	e3bb244c3428730aa8b127a124a97478a8b64242e33b33155a432be401ab157b
 0x00479664	0x00479720	188	_evenEraseAllBondInfo	first-party	Strong	2.2.8.4: moved from 2.2.7.14 0x00479640	f7af48de793c3472fe13f364a2605ee0a15f46dc59544bbaaefa79ea28e0347c
-0x00479720	0x0047978A	106	OTA_FileSystemSetBootloaderFlag	first-party	Inferred	2.2.8.4: moved from 2.2.7.14 0x004796FC	eb1f198f5a750eb7993d3c98faa59c2711434178039d52658827dbc7395bd1cb
-0x0047978A	0x00479884	250	FUN_0047978a		Unverified	2.2.8.4: added (new-body)	0ccfb1c3ad7956a97c5d591d5e3f1498caf1482b7ae3ece14671b6778cba6fd7
-0x00479884	0x00479B12	654	FUN_00479766		Unverified	2.2.8.4: changed from 2.2.7.14 0x00479766 sim 0.813	c113a5e086e7a78869e1c0ddf84d702f33ed36dc12bbfd07368179baab54e60e
-0x00479B12	0x0047A30C	2042	PrintSmpDbRecord	first-party	Inferred	2.2.8.4: changed from 2.2.7.14 0x00479AEE sim 0.983	ff16871548db01c0bf6c55dae36573aa648638a99879ae18aaf4ba1cb1c07cb9
+0x00479720	0x00479884	356	OTA_FileSystemSetBootloaderFlag	first-party	Inferred	2.2.8.4: reviewed full function with data tail; removed interior split	250a6ed5f9d3741a29b302c459db6170120157dc06266538e67f611651c7c28f
+0x00479884	0x0047A30C	2696	PrintSmpDbRecord	first-party	Inferred	2.2.8.4: reviewed full function with data tail; removed interior split	5f4f02d5cb224c70e90851e7c36cfe6726b8aa74610fc71355d4ffba6df994fb
 0x0047A30C	0x0047A4F4	488	AppLoadResList	first-party	Inferred	2.2.8.4: changed from 2.2.7.14 0x0047A2E8 sim 0.787	46148fe652454f152e88ec2092bf033f9b0a78399603d3580b3325afb91d5b98
 0x0047A4F4	0x0047AA14	1312	_CopyRecListFromNvmToRam	first-party	Inferred	2.2.8.4: moved from 2.2.7.14 0x0047A4D0	0d1509db3af40efaf85d368577e4822741ad244a853713bb9851217ba00d358b
 0x0047AA14	0x0047AB8C	376	_updateOneRecordToNVM	first-party	Inferred	2.2.8.4: changed from 2.2.7.14 0x0047A9F0 sim 0.807	12afebe29f62537abd137fdc31f2e2b801ff992c244f498462eb1ed4576571c7

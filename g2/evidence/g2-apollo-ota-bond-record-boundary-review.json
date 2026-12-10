@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "Stock Apollo bootloader flag and bond-record diagnostic boundaries in 2.2.7.14 and 2.2.8.4",
+  "image_base": "0x00438000",
+  "images": {
+    "2.2.7.14": {
+      "sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "functions": [
+        {"start": "0x004796FC", "end": "0x00479860", "name": "OTA_FileSystemSetBootloaderFlag", "size": 356, "stock_sha256": "8a2b2b2af65be8a8714b5d2c43060625c0c50a6cf1e6d0241b4c300544a32cdd"},
+        {"start": "0x00479860", "end": "0x0047A2E8", "name": "PrintSmpDbRecord", "size": 2696, "stock_sha256": "5dea357782d1654aa1711a6702e1c7d48177edb60dcfd5b012e6e034de26fa19"}
+      ],
+      "removed_interior_starts": ["0x00479766", "0x00479AEE"]
+    },
+    "2.2.8.4": {
+      "sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "functions": [
+        {"start": "0x00479720", "end": "0x00479884", "name": "OTA_FileSystemSetBootloaderFlag", "size": 356, "stock_sha256": "250a6ed5f9d3741a29b302c459db6170120157dc06266538e67f611651c7c28f"},
+        {"start": "0x00479884", "end": "0x0047A30C", "name": "PrintSmpDbRecord", "size": 2696, "stock_sha256": "5f4f02d5cb224c70e90851e7c36cfe6726b8aa74610fc71355d4ffba6df994fb"}
+      ],
+      "removed_interior_starts": ["0x0047978A", "0x00479B12"]
+    }
+  },
+  "review": [
+    "The bootloader flag function begins with push at 0x00479720 in 2.2.8.4 and returns at 0x00479824. Its old maintained end 0x0047978A is interior code. The bytes through the next prologue at 0x00479884 are its data tail.",
+    "The following function begins with push at 0x00479884 and returns at 0x0047A2D4 in 2.2.8.4. The old PrintSmpDbRecord start 0x00479B12 is interior code; the next AppLoadResList prologue is at 0x0047A30C.",
+    "The corresponding 2.2.7.14 boundaries are exactly 0x24 earlier, and both spans have the same lengths in both stock images.",
+    "PrintSmpDbRecord remains an inferred name; this review validates the function boundary rather than the name."
+  ],
+  "limits": [
+    "This local correction is not full pseudocode or C-source proof.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

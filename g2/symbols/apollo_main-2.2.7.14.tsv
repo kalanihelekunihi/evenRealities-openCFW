@@ -1595,9 +1595,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0047910C	0x004795D0	1220	APP_ConnectParamHandler	g2-app-connect-params	Inferred	2.2.7.14: changed from 2.2.6.10 0x004782DC sim 0.857	31549b779ed72de41d58ed7ec4eb535c94092a9563cbfee63f6950e959b1e7d7
 0x004795D0	0x00479640	112	FUN_004795d0		Unverified	2.2.7.14: added (new-body)	68c61a16a89166a3eb03fecfb93faaf09662945687cef31f23db852c16f2461d
 0x00479640	0x004796FC	188	_evenEraseAllBondInfo	first-party	Strong	2.2.7.14: changed-const from 2.2.6.10 0x004787A4 sim 1.000	210282fb94f7275f86a1911e15a637771469e876acbe240b5ffd062a36dfafc9
-0x004796FC	0x00479766	106	OTA_FileSystemSetBootloaderFlag	first-party	Inferred	2.2.7.14: changed from 2.2.6.10 0x00478860 sim 0.588	72005dc40530f2d2c23e06c7a1fe104296a9f04df292cb8366b9937806dd2955
-0x00479766	0x00479AEE	904	FUN_00479766		Unverified	2.2.7.14: added (new-body)	ebf4161e3f18f4aa85df58f48c2e4d041ff80e9c7aac069871344a5aa3a627fc
-0x00479AEE	0x0047A2E8	2042	PrintSmpDbRecord	first-party	Inferred	2.2.7.14: changed from 2.2.6.10 0x004789B0 sim 0.823	7c51acfb9feac0f3579ea6db3c7194f95ea0f3d6111e53f1653f3bb955e9d69a
+0x004796FC	0x00479860	356	OTA_FileSystemSetBootloaderFlag	first-party	Inferred	2.2.7.14: reviewed full function with data tail; removed interior split	8a2b2b2af65be8a8714b5d2c43060625c0c50a6cf1e6d0241b4c300544a32cdd
 0x0047A2E8	0x0047A4D0	488	AppLoadResList	first-party	Strong	2.2.7.14: changed-const from 2.2.6.10 0x00479418 sim 0.787	4789bbe3e987a270bade101ec93b6a12927a1bedd7c73b1f2b54f7a67276ecc9
 0x0047A4D0	0x0047A9F0	1312	_CopyRecListFromNvmToRam	first-party	Inferred	2.2.7.14: changed from 2.2.6.10 0x004795DC sim 0.716	d34085709f4daac376cb065c92820aed620dd1db7e4b1a05ad5894efe0f35e18
 0x0047A9F0	0x0047AB68	376	_updateOneRecordToNVM	first-party	Inferred	2.2.7.14: changed from 2.2.6.10 0x004799A8 sim 0.788	2ba8177cea8e4611d67575a663bb1c7f1eae03b4546c4b19c2db3fef39645f69
