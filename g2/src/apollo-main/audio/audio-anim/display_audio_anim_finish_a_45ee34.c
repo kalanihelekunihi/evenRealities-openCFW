@@ -24,11 +24,12 @@ static void store32(uint8_t *p, uint32_t value) {
 
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
 /* 2.3.0.24 0x45d320 (new): before a queued page is shown, the owner's active view (state byte +32 == 1) gets
- * event 0x52 with a pointer to the next page's first word. Called from both anim completion callbacks. */
+ * event 0x52 with a pointer to the next page's first word. Called from both anim completion callbacks.
+ * 2.3.2.14 0x45c6ce: state byte +36, next link +40 (page entries grow by 4). */
 void audio_uart_page_notify_active_45d320(uint8_t *owner, uint32_t next) {
     uint8_t *current = (uint8_t *)(uintptr_t)load32(owner + 12u);
-    while (current != 0 && current[32] != 1u)
-        current = (uint8_t *)(uintptr_t)load32(current + 36u);
+    while (current != 0 && current[G2_FW_SINCE(2, 3, 2, 14, 36u, 32u)] != 1u)
+        current = (uint8_t *)(uintptr_t)load32(current + G2_FW_SINCE(2, 3, 2, 14, 40u, 36u));
     if (current == 0) return;
     uint32_t callback = load32(current + 24u);
     if (callback != 0u)

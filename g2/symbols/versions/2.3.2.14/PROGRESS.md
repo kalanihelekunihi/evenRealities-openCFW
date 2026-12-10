@@ -505,7 +505,7 @@ Not changed here (later steps):
 - FUN_005e6736 "Encoding failed: %s" 141 / 208 / 240: same lines in 2.3.0.24 and 2.3.2.14; ours passes them through
   log_encode_failed (ourlog does not resolve helper sites).
 
-## credit232 hand-check inputs (2026-12-10 10:15 CST)
+## credit232 hand-check inputs (2026-12-10 10:02 CST)
 
 - credit232.py now reads scratch/strnoise-2.3.2.14.tsv: string deltas checked by hand with scratch/litpair.py (raw
   pc-literal values in code order, with the bytes at each value). 13 rows are noise: pb field tables, queue / task
@@ -520,3 +520,24 @@ Not changed here (later steps):
   const-done 39, const-todo 11, const-noC 1 (12 changed-const rows now count through credit232 as changed-done);
   removed-todo 22, removed-heur 40 (heuristic-only, not done), removed-noC 23, removed-remapped 70; callee-todo 42,
   callee-ok 10.
+
+## credit232 const-real walk, batch 1 (2026-12-10 10:10 CST)
+
+- Each const-real row was mapped to our function through the functions.tsv chain down to 2.2.6.10 (our names carry
+  the 6.10 address), and its stock immediates checked against our own 2.3.0.24 -> 2.3.2.14 differences
+  (scratch/ourimm.py; inputs scratch/constok-2.3.2.14.tsv, read by credit232.py).
+- Found: audio_uart_page_notify_active_45d320 (audio/audio-anim/display_audio_anim_finish_a_45ee34.c) still used the
+  2.3.0.24 entry offsets in our 2.3.2.14 build. A (a3b7c50d3) missed it, and the moved-address gate cannot catch it
+  because the function's bytes did not change. Now state byte +36 and next link +40 under 2.3.2.14.
+  - 2.3.2.14 stock: 0x45c6ce (ldr [r0, #40], ldrb [r0, #36]).
+  I checked the audio/ tree for other unguarded entry offsets: the remaining +32 / +36 uses are the page-context hook
+  (context +0x20) and manager-state fields (call_ui_event_callback_by_id, display_audio_release state+36), which do
+  not change in stock.
+- Mapped and matching: the 13 page-manager rows (A) and the 4 universal-setting record rows (04:45 entry).
+- svc_universal_setting_get_date_format / _distance_unit / _temperature_unit and the next getter: functions.tsv pairs
+  each with the following stock getter. Our getters keep their offsets, which is right (see the 04:45 entry and
+  callee_pairs.tsv).
+  - 2.3.0.24: getter run 0x4882b2 (+1), 0x4882b8 (+2), 0x4882be (+3), 0x4882c4 (+24), 0x4882ca (+4), 0x4882d0 (+11).
+  - 2.3.2.14: getter run 0x488e92 (+1), 0x488e9a (+2), 0x488ea2 (+3), 0x488eaa (+28), 0x488eb2 (+4), 0x488eba (+11).
+- Left (const-real): lv_i18n_get_singular_id, onboarding / evenhub_loading page handlers (275 -> 279),
+  APP_MasterHanderInit, AUDM_* / prvCommand_audm (8 -> 9), teleprompt_* rows, FUN_0059123c, FUN_004ae9fc.
