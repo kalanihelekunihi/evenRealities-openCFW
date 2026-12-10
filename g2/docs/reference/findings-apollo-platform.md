@@ -151,6 +151,15 @@ because later named candidates are separated by code-or-data gaps that
 need review.
 [Line-cache prefix boundary review](../../evidence/g2-apollo-22714-line-cache-prefix-boundary-review.json)
 
+The former residual `0x00591B92..0x005927A0` has now been separated into
+six more named line-cache functions and seven literal/data regions. Each
+function ends at a Thumb return and matches its stock hash. Across the
+seven gaps, 95 aligned words have flash- or RAM-like addresses and 195
+PC-relative loads from outside the gaps target them; two gaps also begin
+with zero alignment padding. The data regions remain outside function
+symbol rows.
+[Line-cache suffix boundary review](../../evidence/g2-apollo-22714-line-cache-suffix-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

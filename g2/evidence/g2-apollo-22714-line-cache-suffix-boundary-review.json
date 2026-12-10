@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed the six remaining named line-cache functions in the 2.2.7.14 Apollo residual and identified seven intervening data regions by PC-relative loads and pointer-like words.",
+  "input_pins": {
+    "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "maintained_symbols_sha256_after_split": "22c99fe1808ef811eb47f07797283cc9fc0418a83e3ff8055d0702dd18263a64",
+    "named_symbols_sha256": "a4dd0a321fa83a102b9c53c8254ce190ce437d510653ed99c08a1991a1c93214",
+    "prefix_review_evidence": "g2/evidence/g2-apollo-22714-line-cache-prefix-boundary-review.json"
+  },
+  "prior_residual_row": {
+    "address": "0x00591B92",
+    "end": "0x005927A0",
+    "size": "3086",
+    "name": "FUN_00591b92",
+    "stock_sha256": "da5d639cd3cfef06b77b89fa5d240ed27a4602e1ef7890f16637f5116058ba45"
+  },
+  "reviewed_rows": [
+    {
+      "address": "0x00591BA4",
+      "end": "0x00591D68",
+      "size": 452,
+      "name": "teleprompt_line_cache_init",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "cc8c5f20c9d75c15081c061890ccdb4c3024282d4586bba68e85346057744694",
+      "terminal_return_address": "0x00591D64"
+    },
+    {
+      "address": "0x00591D8C",
+      "end": "0x00591F44",
+      "size": 440,
+      "name": "teleprompt_line_cache_deinit",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "e30ed8b89a54a8884169eded272c9913882322a790e414788447df2fcc4b9364",
+      "terminal_return_address": "0x00591F42"
+    },
+    {
+      "address": "0x00591F98",
+      "end": "0x00592378",
+      "size": 992,
+      "name": "teleprompt_line_cache_on_page_data",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "8a3940843abba0c1a6850349aedce62ed8a0aa7564f8149dc259a21f0c52e02e",
+      "terminal_return_address": "0x00592374"
+    },
+    {
+      "address": "0x00592380",
+      "end": "0x00592422",
+      "size": 162,
+      "name": "teleprompt_line_cache_get_line",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "89bc79cfe6c759d91817b1076955bb46b3f97c44c2ce9dfba1cc04557ae63624",
+      "terminal_return_address": "0x0059241E"
+    },
+    {
+      "address": "0x00592428",
+      "end": "0x00592468",
+      "size": 64,
+      "name": "teleprompt_line_cache_page_loaded",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "45089314e2f7ab772de504df5e2f63cd2b1da413885fcc878d62815176f6c875",
+      "terminal_return_address": "0x00592466"
+    },
+    {
+      "address": "0x00592490",
+      "end": "0x005926E0",
+      "size": 592,
+      "name": "teleprompt_line_cache_set_focus",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "baa1aa634b5e62ae5433cbde8d92cd891a51cb4dcdbf5a64079fcb4b590a7ff4",
+      "terminal_return_address": "0x005926DC"
+    }
+  ],
+  "nonfunction_regions": [
+    {
+      "address": "0x00591B92",
+      "end": "0x00591BA4",
+      "size": 18,
+      "sha256": "dc302c08cafac73087fc34ae09d52c3246f253f8a2ec592713d2d8a873a26158",
+      "zero_padding_bytes": 2,
+      "pointer_like_words": 4,
+      "pc_relative_load_refs": 15,
+      "example_ref": {
+        "instruction": "0x00591440",
+        "target": "0x00591BA0"
+      }
+    },
+    {
+      "address": "0x00591D68",
+      "end": "0x00591D8C",
+      "size": 36,
+      "sha256": "094eaa2df5d71d373ef850fc8fdc3481a28f328cde6a9c3e21728297556063e7",
+      "zero_padding_bytes": 0,
+      "pointer_like_words": 9,
+      "pc_relative_load_refs": 22,
+      "example_ref": {
+        "instruction": "0x00591432",
+        "target": "0x00591D88"
+      }
+    },
+    {
+      "address": "0x00591F44",
+      "end": "0x00591F98",
+      "size": 84,
+      "sha256": "1a6292b364163f38964d1b7f6da00454ad358818ca1eb78595b82c0e89d675e9",
+      "zero_padding_bytes": 0,
+      "pointer_like_words": 21,
+      "pc_relative_load_refs": 35,
+      "example_ref": {
+        "instruction": "0x00591380",
+        "target": "0x00591F48"
+      }
+    },
+    {
+      "address": "0x00592378",
+      "end": "0x00592380",
+      "size": 8,
+      "sha256": "bf420b9fb4ad881ab4c0d01d8c9c78ecfcb910db0bd24dde9b3cf793929e93d7",
+      "zero_padding_bytes": 0,
+      "pointer_like_words": 2,
+      "pc_relative_load_refs": 2,
+      "example_ref": {
+        "instruction": "0x0059173E",
+        "target": "0x00592378"
+      }
+    },
+    {
+      "address": "0x00592422",
+      "end": "0x00592428",
+      "size": 6,
+      "sha256": "62df9c98fd0631c5106d7e82904acb557e3d892828e65e97be461697f191d90a",
+      "zero_padding_bytes": 2,
+      "pointer_like_words": 1,
+      "pc_relative_load_refs": 1,
+      "example_ref": {
+        "instruction": "0x005918DE",
+        "target": "0x00592424"
+      }
+    },
+    {
+      "address": "0x00592468",
+      "end": "0x00592490",
+      "size": 40,
+      "sha256": "3d72bf32f114c9e53adce1596f5bd28f03cc62f61e5ac3b71573242d98723165",
+      "zero_padding_bytes": 0,
+      "pointer_like_words": 10,
+      "pc_relative_load_refs": 13,
+      "example_ref": {
+        "instruction": "0x005917F0",
+        "target": "0x00592468"
+      }
+    },
+    {
+      "address": "0x005926E0",
+      "end": "0x005927A0",
+      "size": 192,
+      "sha256": "8b2f9934ae1a85b9ae4b77c0f0c768cfaac80186a21bf6f55f044fe65e6888ca",
+      "zero_padding_bytes": 0,
+      "pointer_like_words": 48,
+      "pc_relative_load_refs": 107,
+      "example_ref": {
+        "instruction": "0x00591B68",
+        "target": "0x005926E0"
+      }
+    }
+  ],
+  "summary": {
+    "functions": 6,
+    "data_regions": 7,
+    "pointer_like_words": 95,
+    "external_pc_relative_load_refs": 195
+  },
+  "limits": [
+    "Function names and modules follow the existing named table; this is stock boundary evidence, not complete pseudocode or C-source equivalence.",
+    "Pointer-like values and literal-load references establish data classification for these gaps, not behavior of hardware or a booted source image.",
+    "No C source, simulator boot, or hardware test was produced."
+  ]
+}
