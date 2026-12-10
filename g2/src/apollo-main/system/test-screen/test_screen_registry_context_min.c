@@ -25,14 +25,20 @@ struct test_screen_page_context {
     uint8_t bytes[4];              /* +0x14 */
     uint32_t (*handler)(void);     /* +0x18 page event handler */
     const char *name;              /* +0x1c */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    void (*anim_hook)(void *, uint8_t, void *); /* +0x20 2.3.2.14 custom page animation, 0 */
+#define TS_HOOK_INIT , 0
+#else
+#define TS_HOOK_INIT
+#endif
 };
 struct test_screen_page_context audio_uart_registry_context_20003080 = {
-    {0x10fu, 0u, 0u, 0u, 0u}, {0x00u, 0x00u, 0x64u, 0x01u}, semantic_gray_screen_predicate_true, 0};
+    {0x10fu, 0u, 0u, 0u, 0u}, {0x00u, 0x00u, 0x64u, 0x01u}, semantic_gray_screen_predicate_true, 0 TS_HOOK_INIT};
 struct test_screen_page_context audio_uart_registry_context_200030a0 = {
-    {0x10bu, 0u, 0u, 0u, 0u}, {0x00u, 0x00u, 0x64u, 0x01u}, semantic_production_test_predicate_true, 0};
+    {0x10bu, 0u, 0u, 0u, 0u}, {0x00u, 0x00u, 0x64u, 0x01u}, semantic_production_test_predicate_true, 0 TS_HOOK_INIT};
 
-_Static_assert(sizeof(audio_uart_registry_context_20003080) == 32u, "gray-screen page context");
-_Static_assert(sizeof(audio_uart_registry_context_200030a0) == 32u, "production-test page context");
+_Static_assert(sizeof(audio_uart_registry_context_20003080) == G2_FW_SINCE(2, 3, 2, 14, 36u, 32u), "gray-screen page context");
+_Static_assert(sizeof(audio_uart_registry_context_200030a0) == G2_FW_SINCE(2, 3, 2, 14, 36u, 32u), "production-test page context");
 #else
 /* stock .data init word0 = registry id (0x10f / 0x10b) */
 uint32_t audio_uart_registry_context_20003080[2] = {0x10fu, 0u};

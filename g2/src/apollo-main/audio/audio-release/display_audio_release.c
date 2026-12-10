@@ -23,7 +23,7 @@ void audio_uart_display_audio_release(uint32_t address)
         while (node!=0u) {
             uint8_t *const entry=(uint8_t *)(uintptr_t)node;
             (void)audio_uart_lv_style_unlink_450500((void *)(uintptr_t)read_word(entry,4u),0);
-            node=read_word(entry,G2_FW_SINCE(2, 2, 9, 22, 36u, 32u));
+            node=read_word(entry,G2_FW_SINCE(2, 3, 2, 14, 40u, G2_FW_SINCE(2, 2, 9, 22, 36u, 32u)));
         }
     }
     audio_uart_display_event_remove_callback((void *)(uintptr_t)read_word(state,24u),
@@ -38,7 +38,7 @@ void audio_uart_display_audio_release(uint32_t address)
         uint32_t node=read_word(state,8u+list*4u);
         while (node!=0u) {
             uint8_t *const entry=(uint8_t *)(uintptr_t)node;
-            uint32_t next=read_word(entry,G2_FW_SINCE(2, 2, 9, 22, 36u, 32u));
+            uint32_t next=read_word(entry,G2_FW_SINCE(2, 3, 2, 14, 40u, G2_FW_SINCE(2, 2, 9, 22, 36u, 32u)));
             audio_file_heap_free(entry);
             node=next;
         }

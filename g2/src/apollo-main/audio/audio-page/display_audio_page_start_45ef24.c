@@ -1,5 +1,9 @@
-/* Apollo audio display animation start, stock 0x45ef24..0x45f159. */
+/* Apollo audio display animation start, stock 0x45ef24..0x45f159.
+ * 2.3.2.14 (display_audio_start 0x45c8c8): a page config with a +0x20 custom-animation hook hands the
+ * prepared animation to it (finish callback page_manager_close_event when closing a stacked page, else
+ * page_anim_ready_cb) and starts it; no built-in slide / fade (0x45c916..0x45c946, 0x45cb26). */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern void audio_uart_lv_anim_init_4503d6(void *);
 extern void audio_uart_lv_anim_values_4506ce(void *, int32_t, int32_t);
@@ -46,6 +50,17 @@ void audio_uart_display_audio_start_45ef24(void *entry, uint32_t forward) {
         (void *)(uintptr_t)page);
     if (owner != 0) owner[0xe8u] = 1u;
     audio_uart_display_audio_prepare_45bbb6();
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    uint32_t hook = get32(e + 32u);
+    if (hook != 0u) {
+        animation.words[4] = (uint32_t)(uintptr_t)((uint8_t)forward == 0u && e[11] == 1u ?
+            audio_uart_display_anim_finish_d_45ed91 :
+            audio_uart_display_anim_finish_c_45eccb);
+        ((void (*)(void *, uint8_t, void *))(uintptr_t)hook)(entry, (uint8_t)forward, &animation);
+        audio_uart_lv_anim_start_450408(&animation);
+        return;
+    }
+#endif
     int32_t percent = (int16_t)((uint16_t)e[20] | ((uint16_t)e[21] << 8u));
     int32_t from = 0;
     int32_t to = 0;

@@ -64,8 +64,14 @@ typedef struct {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     const char *name;       /* +0x1c page name, 0 in the init image (contexts are 0x20 bytes) */
 #endif
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    void (*anim_hook)(void *, uint8_t, void *); /* +0x20 custom page animation, 0 (contexts 0x24 bytes) */
+#endif
 } g2_ui_registry_context_t;
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+#define REG_CTX_NAME_INIT , 0, 0
+_Static_assert(sizeof(g2_ui_registry_context_t) == 36u, "registry context stride");
+#elif G2_FW_AT_LEAST(2, 2, 9, 22)
 #define REG_CTX_NAME_INIT , 0
 _Static_assert(sizeof(g2_ui_registry_context_t) == 32u, "registry context stride");
 #else

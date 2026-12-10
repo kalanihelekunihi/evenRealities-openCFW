@@ -28,9 +28,9 @@ void audio_uart_display_audio_allocation_fatal_45f402(void) {
     if (g2_extended_log_fatal_callback == 0) {
         audio_log_extended(0u, emergency_module, path, function, G2_FW_SINCE(2, 3, 2, 14, 526u, G2_FW_SINCE(2, 3, 0, 24, 0x203u, 0x1edu)),
                            assertion, g2_audio_page_registration_template_45f678,
-                           function, G2_FW_SINCE(2, 3, 0, 24, 0x203u, 0x1edu));
+                           function, G2_FW_SINCE(2, 3, 2, 14, 526u, G2_FW_SINCE(2, 3, 0, 24, 0x203u, 0x1edu)));
         for (;;) audio_ble_radio_ready_44b0ae();
     }
     g2_extended_log_fatal_callback(
-        g2_audio_page_registration_template_45f678, function, G2_FW_SINCE(2, 3, 0, 24, 0x203u, 0x1edu));
+        g2_audio_page_registration_template_45f678, function, G2_FW_SINCE(2, 3, 2, 14, 526u, G2_FW_SINCE(2, 3, 0, 24, 0x203u, 0x1edu)));
 }

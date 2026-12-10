@@ -22,11 +22,18 @@ struct conversate_page_context {
     uint8_t bytes[0x18];                                                   /* +0x00 */
     uint32_t (*handler)(uint32_t, uint32_t, uint32_t, const uint32_t *);   /* +0x18 */
     const char *name;                                                      /* +0x1c */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    void (*anim_hook)(void *, uint8_t, void *);                            /* +0x20 2.3.2.14, 0 */
+#define CV_HOOK_INIT , 0
+#else
+#define CV_HOOK_INIT
+#endif
 };
 __attribute__((used, section(".g2_conversate_registry_context_200004d8")))
 struct conversate_page_context audio_uart_registry_context_200004d8 = {
-    {0x0bu, [0x17] = 0x01u}, conversate_page_event_handler_5b05d0, 0};
-_Static_assert(sizeof(audio_uart_registry_context_200004d8) == 32u, "conversate page context");
+    {0x0bu, [0x17] = 0x01u}, conversate_page_event_handler_5b05d0, 0 CV_HOOK_INIT};
+_Static_assert(sizeof(audio_uart_registry_context_200004d8) == G2_FW_SINCE(2, 3, 2, 14, 36u, 32u),
+               "conversate page context");
 #else
 __attribute__((used, section(".g2_conversate_registry_context_200004d8")))
 uint8_t audio_uart_registry_context_200004d8[8] = {0x0bu}; /* stock .data init 0x200004d8 = 0b 00 00 00 00 00 00 00 */

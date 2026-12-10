@@ -19,7 +19,7 @@ void *audio_uart_display_audio_find_45f840(void *state,uint32_t id)
         uint8_t *entry=*(uint8_t **)((uint8_t *)state+i);
         while (entry!=0) {
             if (*(uint32_t *)(void *)entry==id) return entry;
-            entry=*(uint8_t **)(void *)(entry+G2_FW_SINCE(2, 2, 9, 22, 36u, 32u));
+            entry=*(uint8_t **)(void *)(entry+G2_FW_SINCE(2, 3, 2, 14, 40u, G2_FW_SINCE(2, 2, 9, 22, 36u, 32u)));
         }
     }
     return 0;

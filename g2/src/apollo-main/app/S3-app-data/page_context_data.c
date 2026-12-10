@@ -26,8 +26,14 @@ typedef struct {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     const char *name;      /* +0x1c page name, 0 in the init image */
 #endif
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    void (*anim_hook)(void *, uint8_t, void *); /* +0x20 custom page animation, 0 in the init image */
+#endif
 } g2_app_page_context_t;
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+#define APP_CTX_NAME_INIT , 0, 0
+_Static_assert(sizeof(g2_app_page_context_t) == 0x24u, "registry page context");
+#elif G2_FW_AT_LEAST(2, 2, 9, 22)
 #define APP_CTX_NAME_INIT , 0
 _Static_assert(sizeof(g2_app_page_context_t) == 0x20u, "registry page context");
 #else

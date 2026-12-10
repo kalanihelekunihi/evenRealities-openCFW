@@ -21,8 +21,14 @@ typedef struct {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     const char *name;     /* +0x1c 2.2.9.22: page name, set by the app on INIT (navigation 0x59e034) */
 #endif
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    void (*anim_hook)(void *, uint8_t, void *); /* +0x20 2.3.2.14: custom page animation (display_audio_start) */
+#endif
 } g2_ui_page_context_t;
-#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+#define CTX_NAME_INIT , 0, 0
+_Static_assert(sizeof(g2_ui_page_context_t) == 0x24u, "registry page context");
+#elif G2_FW_AT_LEAST(2, 2, 9, 22)
 #define CTX_NAME_INIT , 0
 _Static_assert(sizeof(g2_ui_page_context_t) == 0x20u, "registry page context");
 #else

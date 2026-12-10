@@ -449,3 +449,32 @@ credit232: log-done 264 (+19), equiv 33 (+2), log-unres 3, const-real 36, str-to
 Tracker track7-h: changed-done 266, changed-todo 344, changed-noC 56, changed-remapped 41, remap-done 54;
 const-done 45, const-todo 15, const-noC 3; removed-todo 22, removed-heur 40 (heuristic-only, not done), removed-noC
 23, removed-remapped 70; callee-todo 42, callee-ok 10.
+
+## Page manager entry layout and animation hook (2026-12-10 08:45 CST)
+
+Stock 2.3.2.14 page contexts are 0x24 bytes (pagecfg 232: 0x24 stride; 2.3.0.24 and older: 0x20). The new word at
++0x20 is an optional animation hook. Stock 2.3.2.14 display_audio_page_start checks it after prepare_45bbb6:
+- 2.3.2.14 0x45c916..0x45c946: if ctx+0x20 is set, animation words[4] = finish_d (when !forward and entry[11] == 1)
+  else finish_c, then hook(entry, forward, &animation), lv_anim_start, return; the old path is at 0x45cb26.
+Page manager entries grow by 4 with it in 2.3.2.14 (the layout fields after +32 move by +4; the allocation is 48
+bytes, not 44).
+
+Change (2.3.2.14 only, G2_FW_SINCE(2, 3, 2, 14, ...)):
+- 30 layout sites in the 13 display_audio_* files (anim_finish a / b / c / d, enqueue, activate, queue, ready,
+  remove, selectors, release, stop_children, unique) take the 2.3.2.14 offsets.
+- display_audio_page_start_45ef24.c: the hook path above.
+- display_audio_enqueue_alloc_failure_45f402.c: the two remaining assert sites use line 526 (2.3.2.14 stock).
+- anim_hook +0x20 in the registry / page / display / test-screen / Conversate contexts (asserted size 0x24, hook 0).
+
+Gate (moved-address, scratch/movegate2.py on the quick-build ELFs; mg2-232-b22.out):
+- 2.2.9.22 / 2.2.10.10 / 2.3.0.24 bins identical to the w17 refs (and again in bar w18).
+- 2.3.2.14: 23 contexts GROWN 32 -> 36, old 32 bytes equal after mapping, tail 0; display_audio_page_start 434 -> 474;
+  residual symbol bytes only in the edited functions. Their disassembly diffs show only the +4 offsets (32 -> 36,
+  36 -> 40, alloc 44 -> 48, copy 32 -> 36, link bytes 37..43 -> 41..47), the assert line 515 -> 526, the hook and a
+  register / nop shuffle. The 1 gap residual is the region-table word whose value 0x2002d560 is both the .data end
+  and the ucHeap start (moved with .data).
+- Bar w18: 922 / 1010 / 230 SAME AS REF w17, 8.4 / 7.14 / 6.10 SAME, identdiff 0, 48 NEWEMPTY, 4 sims RC=0 DFU_SAME
+  faults 0.
+
+Later (registry work): our 0x113 context in the 2.3.2.14 build keeps the values of the older stock builds.
+- 2.3.2.14 stock: app 0x113 has its name set (0x7eeabc); app 0x117 carries what app 0x113 held before.
