@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed three contiguous PMIC common helpers in the 2.2.7.14 Apollo stock image.",
+  "input_pins": {
+    "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "maintained_symbols_sha256_after_split": "eca28437b1feb44409a2e5f16e607b0c3cb033c8c097850fe6640fafcee3f9f2",
+    "named_symbols_sha256": "a4dd0a321fa83a102b9c53c8254ce190ce437d510653ed99c08a1991a1c93214",
+    "prior_census_evidence": "g2/evidence/g2-apollo-22714-symbol-census-delta.json"
+  },
+  "prior_maintained_row": {
+    "address": "0x00594A58",
+    "end": "0x00594B14",
+    "size": "188",
+    "name": "FUN_00594a58",
+    "stock_sha256": "bf689c932f32c4ecb62e70d259afc8dac422250bd66e9da73ba9fc23fe611d56"
+  },
+  "reviewed_rows": [
+    {
+      "address": "0x00594A58",
+      "end": "0x00594AAE",
+      "size": 86,
+      "name": "npmx_common_round_get",
+      "module": "third-party/upstream/npmx/drivers/src/npmx_common.c",
+      "confidence": "Inferred",
+      "stock_sha256": "9a8666e0f1f4ab97202718451004e38da6d267f77f9dd8afbc4bacdf10df045d",
+      "terminal_return_address": "0x00594AAC",
+      "zero_pad_after_return": 0
+    },
+    {
+      "address": "0x00594AAE",
+      "end": "0x00594AC4",
+      "size": 22,
+      "name": "npmx_common_fabs_get",
+      "module": "third-party/upstream/npmx/drivers/src/npmx_common.c",
+      "confidence": "Inferred",
+      "stock_sha256": "b9922e3c45476592444b0de0d69d28871dc00be71dbb4418fb8b08eb5fde8758",
+      "terminal_return_address": "0x00594AC0",
+      "zero_pad_after_return": 2
+    },
+    {
+      "address": "0x00594AC4",
+      "end": "0x00594B14",
+      "size": 80,
+      "name": "npmx_common_exp_get",
+      "module": "third-party/upstream/npmx/drivers/src/npmx_common.c",
+      "confidence": "Inferred",
+      "stock_sha256": "4a2657d407ec33f78b980ac42c7598be5e4a10a277043fe7dc7f460dd58f0281",
+      "terminal_return_address": "0x00594B12",
+      "zero_pad_after_return": 0
+    }
+  ],
+  "limits": [
+    "Names and modules follow the existing named table; full pseudocode and C-source equivalence are not established.",
+    "The two-byte zero pad after the middle helper remains inside its stock span.",
+    "No source-only simulator boot or hardware test is claimed."
+  ]
+}

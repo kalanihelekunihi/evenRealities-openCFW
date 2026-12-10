@@ -160,6 +160,13 @@ with zero alignment padding. The data regions remain outside function
 symbol rows.
 [Line-cache suffix boundary review](../../evidence/g2-apollo-22714-line-cache-suffix-boundary-review.json)
 
+The 2.2.7.14 PMIC common-helper aggregate
+`0x00594A58..0x00594B14` has been split into round, absolute-value,
+and exponential helpers. Each span matches the stock bytes and has a
+Thumb return. A two-byte zero pad after the middle helper remains in
+its recorded span.
+[PMIC common-helper boundary review](../../evidence/g2-apollo-22714-pmic-common-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
