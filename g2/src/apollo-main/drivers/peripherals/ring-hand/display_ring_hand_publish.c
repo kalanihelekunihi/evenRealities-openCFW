@@ -1,5 +1,8 @@
-/* Native service universal setting sync 0x4661a6. */
+/* Native service universal setting sync 0x4661a6.
+ * Stock 2.3.2.14 svc_universal_setting_sync_config_send 0x488ad2: 52-byte packet, record parts at +2, +0x1c and
+ * +0x28 (G2_US_HI); log lines unchanged. */
 #include <stdint.h>
+#include "g2_kvdb.h"
 extern uint8_t audio_uart_hand_record[0x30u]; /* literal 0x4667ec -> RAM 0x200736d4 */
 extern uint8_t audio_uart_device_role_get(void); /* selected 0x45a568 */
 extern void audio_uart_buffer_zero(void *,uint32_t,uint32_t); /* selected 0x43c0e4 */
@@ -17,18 +20,18 @@ static const char function[]="svc_universal_setting_sync_config_send";
   (void)compressed_log_output(mask,compact,compact,##__VA_ARGS__); \
 } while(0)
 void audio_uart_ring_unpair_publish_hand_4661a6(void) {
-    uint8_t packet[0x30u];
+    uint8_t packet[G2_US_HI(0x30u)];
     audio_uart_buffer_zero(packet,sizeof(packet),0u);
     packet[0]=audio_uart_device_role_get()!=1u;
-    (void)audio_queue_copy_bytes(packet+2u,audio_uart_hand_record,0x14u);
-    (void)audio_queue_copy_bytes(packet+0x18u,audio_uart_hand_record+0x14u,0x0cu);
-    (void)audio_queue_copy_bytes(packet+0x24u,audio_uart_hand_record+0x20u,0x0cu);
-    (void)audio_settings_send_peer_packet(0x10du,packet,0x30u,0u,5u);
+    (void)audio_queue_copy_bytes(packet+2u,audio_uart_hand_record,G2_US_HI(0x14u));
+    (void)audio_queue_copy_bytes(packet+G2_US_HI(0x18u),audio_uart_hand_record+G2_US_HI(0x14u),0x0cu);
+    (void)audio_queue_copy_bytes(packet+G2_US_HI(0x24u),audio_uart_hand_record+G2_US_HI(0x20u),0x0cu);
+    (void)audio_settings_send_peer_packet(0x10du,packet,G2_US_HI(0x30u),0u,5u);
     const uint8_t *r=audio_uart_hand_record;
     LOG(0x8bu,0x11c00000u,
         "Send universal setting sync, type=%d, metric_unit=%d, date_format=%d, distance_unit=%d, temperature_unit=%d, time_format=%d, dominant_hand=%d",
         "[srv_universal_setting]Send universal setting sync, type=%d, metric_unit=%d, date_format=%d, distance_unit=%d, temperature_unit=%d, time_format=%d, dominant_hand=%d",
-        packet[0],r[1],r[2],r[3],r[4],*(const uint32_t *)(const void *)(r+0x18u),r[0x0bu]);
+        packet[0],r[1],r[2],r[3],r[4],*(const uint32_t *)(const void *)(r+G2_US_HI(0x18u)),r[0x0bu]);
     LOG(0x92u,0x11800000u,
         "screen_off_apptypes=[%d,%d,%d], screen_on_apptypes=[%d,%d,%d]",
         "[srv_universal_setting]screen_off_apptypes=[%d,%d,%d], screen_on_apptypes=[%d,%d,%d]",

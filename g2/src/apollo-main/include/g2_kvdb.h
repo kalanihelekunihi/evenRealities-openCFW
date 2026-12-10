@@ -45,16 +45,28 @@ typedef struct {
 } g2_kvdb_word_record_t;
 _Static_assert(sizeof(g2_kvdb_word_record_t) == 12, "12-byte KV record");
 
+/* kvUniversalSetting. Stock 2.3.2.14 SVC_KvdbWriteUniversalSetting 0x4e8edc: the record grows to 24 bytes,
+ * version 6; four shortcut bytes at +0x12..+0x15 push the CRC to +0x16. */
 typedef struct {
-    uint8_t version;      /* +0x00 current 3 */
+    uint8_t version;      /* +0x00 current 3 (6 from 2.3.2.14) */
     uint8_t field_01[3];  /* +0x01 */
     uint32_t field_04;    /* +0x04 default 1 */
     uint32_t field_08;    /* +0x08 default 0 */
     uint32_t field_0c;    /* +0x0c default 0xffffffff */
     uint16_t field_10;    /* +0x10 default 0xffff */
-    uint16_t crc;         /* +0x12 over +0x00..+0x11 */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    uint8_t shortcut_glasses_target;          /* +0x12 default 0 */
+    uint8_t shortcut_glasses_application;     /* +0x13 default 1 */
+    uint8_t shortcut_ring_application;        /* +0x14 default 0 */
+    uint8_t shortcut_ring_display_off_enable; /* +0x15 default 0 */
+#endif
+    uint16_t crc;         /* +0x12 (+0x16) over the bytes before it */
 } g2_kvdb_universal_setting_t;
-_Static_assert(sizeof(g2_kvdb_universal_setting_t) == 20, "kvUniversalSetting");
+_Static_assert(sizeof(g2_kvdb_universal_setting_t) == G2_FW_SINCE(2, 3, 2, 14, 24u, 20u), "kvUniversalSetting");
+/* The universal-setting working record (kvUniversalSetting, then the kvTimeFormat and kvTemperatureUnit
+ * records) and its peer sync packet: every offset from the old CRC (+0x12) up moves by the 4 shortcut bytes. */
+#define G2_US_SHIFT G2_FW_SINCE(2, 3, 2, 14, 4u, 0u)
+#define G2_US_HI(off) ((off) + G2_US_SHIFT)
 
 typedef struct {
     uint8_t version;      /* +0x00 current 4 */

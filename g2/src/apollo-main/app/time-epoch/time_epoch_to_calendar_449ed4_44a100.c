@@ -5,6 +5,7 @@
  * the stock frame, so they carry stack contents; this C leaves them as the
  * caller had them. 0x44a100 is a plain wrapper around it. */
 #include <stdint.h>
+#include "g2_kvdb.h"
 
 extern uint8_t audio_uart_hand_record[0x30u];
 
@@ -60,5 +61,5 @@ void audio_time_epoch_to_calendar_44a100(uint32_t seconds, void *record)
 
 uint32_t audio_time_format_mode_46650c(void)
 {
-    return *(const uint32_t *)(const void *)(audio_uart_hand_record + 24u);
+    return *(const uint32_t *)(const void *)(audio_uart_hand_record + G2_US_HI(24u)); /* 2.3.2.14 0x488eaa: +0x1c */
 }

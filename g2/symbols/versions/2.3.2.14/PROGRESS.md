@@ -54,3 +54,24 @@
   AS REF u54; 230 SAME AS REF u55; 8.4/7.14/6.10 SAME; SAMEDIFF (identdiff empty, 48 NEWEMPTY); all build/link
   rc=0 (19 unresolved); 2.3.2.14 linked 3864288 bytes; paired sims RC=0, DFU_SAME, faults 0 for 922, 1010, 230 and
   2.3.2.14.
+
+## 2026-12-10 04:45 CST: universal-setting record layout (kvUniversalSetting 24 bytes)
+
+- kvUniversalSetting grows 20 -> 24 bytes, record version 3 -> 6, CRC span 0x12 -> 0x16. Four new
+  bytes at +0x12..+0x15: shortcut_glasses_target (default 0), shortcut_glasses_application
+  (default 1), shortcut_ring_application (default 0), shortcut_ring_display_off_enable (default 0).
+  Evidence: 2.3.2.14 RAM-init default record (lz77 entry 0x7b58dc) `06 00 00 00 01 00 00 00 00 00 00 00
+  ff ff ff ff ff ff 00 01 00 00 00 00`; default kv node at RAM 0x2000674c has length 0x18;
+  SVC_KvdbWriteUniversalSetting 0x4e8dec / 0x4e8e00 / 0x4e8edc use 24-byte copies and strh +22.
+- The working hand record (0x20076468) shifts every field after the kv record by 4: time-format
+  record at +28 (getter 0x488eaa), temperature record at +40, CRCs at +22/+32/+44 (0x488942),
+  sync packet 52 bytes (0x488ad2), compare adds memcmp(record+20, saved+18, 4) (0x488c98),
+  sync receive rejects payload length != 52 with "invalid universal setting sync length: %u"
+  (0x488d54), setting dispatch type 9 at record+0x1c (0x46cd60), gesture apptype (0x488f3c).
+- New getters 0x48900e / 0x489014 / 0x48901a / 0x489020 (the last returns != 0); their callers in the
+  shortcut subsystem are ported later.
+- Expressed as G2_US_HI(off) = off + G2_FW_SINCE(2, 3, 2, 14, 4u, 0u) in include/g2_kvdb.h; track7
+  treats a file using G2_US_HI as 2.3.2.14-guarded (same rule as G2_LIVE_HI for 2.3.0.24).
+- callee_pairs.tsv: the six 3-instruction record getters 230 0x4882b2..0x4882d0 pair with 232
+  0x488e92..0x488eba (tracker-pair; same accessor, time-format word +24 -> +28).
+- Tracker track7-d: changed-todo 436, changed-done 16, callee-todo 42, callee-ok 10.

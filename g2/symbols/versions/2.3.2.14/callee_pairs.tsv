@@ -1,1 +1,7 @@
 old_target	new_target	verdict	note
+0x004882B2	0x00488E92	tracker-pair	universal-setting record getter, 3 instructions: ldr r0,=hand record (230 0x20076650 / 232 0x20076468); ldrb [rec,#1]; bx lr. Same accessor, re-laid-out getter block; functions.tsv name pairing is shifted
+0x004882B8	0x00488E9A	tracker-pair	universal-setting record getter, 3 instructions: ldr r0,=hand record (230 0x20076650 / 232 0x20076468); ldrb [rec,#2]; bx lr. Same accessor, re-laid-out getter block; functions.tsv name pairing is shifted
+0x004882BE	0x00488EA2	tracker-pair	universal-setting record getter, 3 instructions: ldr r0,=hand record (230 0x20076650 / 232 0x20076468); ldrb [rec,#3]; bx lr. Same accessor, re-laid-out getter block; functions.tsv name pairing is shifted
+0x004882C4	0x00488EAA	tracker-pair	universal-setting record getter, 3 instructions: ldr r0,=hand record (230 0x20076650 / 232 0x20076468); ldr [rec,#24] -> ldr [rec,#28] (time format word, +4 universal-setting shift); bx lr. Same accessor, re-laid-out getter block; functions.tsv name pairing is shifted
+0x004882CA	0x00488EB2	tracker-pair	universal-setting record getter, 3 instructions: ldr r0,=hand record (230 0x20076650 / 232 0x20076468); ldrb [rec,#4]; bx lr. Same accessor, re-laid-out getter block; functions.tsv name pairing is shifted
+0x004882D0	0x00488EBA	tracker-pair	universal-setting record getter, 3 instructions: ldr r0,=hand record (230 0x20076650 / 232 0x20076468); ldrb [rec,#11]; bx lr. Same accessor, re-laid-out getter block; functions.tsv name pairing is shifted

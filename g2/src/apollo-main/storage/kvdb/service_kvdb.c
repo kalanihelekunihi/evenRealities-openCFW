@@ -142,7 +142,7 @@ static g2_kvdb_default_node_t default_kv_table[KVDB_DEFAULT_NODES] = { /* RAM 0x
     { key_time, &g2_kvdb_time_record, 12u },
     { key_time_format, &g2_kvdb_time_format_record, 12u },
     { key_temperature_unit, &g2_kvdb_temperature_unit_record, 12u },
-    { key_universal_setting, &g2_kvdb_universal_setting_record, 20u },
+    { key_universal_setting, &g2_kvdb_universal_setting_record, sizeof(g2_kvdb_universal_setting_t) }, /* 24 in stock 2.3.2.14 (RAM 0x2000674c) */
     { key_setting, &g2_kvdb_setting_record, 28u },
     { key_onboarding, (void *)(uintptr_t)&g2_onboarding_flag, 1u },
     { key_ring, &g2_kvdb_ring_record, 24u },

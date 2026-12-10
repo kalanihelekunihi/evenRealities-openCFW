@@ -4,6 +4,7 @@
  * other record words were not initialized in the native stack frame;
  * final equivalence for those bytes remains an explicit gate. */
 #include <stdint.h>
+#include "g2_kvdb.h"
 
 extern uint8_t audio_uart_hand_record[0x30u]; /* native 0x200736d4 */
 
@@ -32,7 +33,7 @@ void audio_time_epoch_to_calendar_449fda(uint32_t seconds, void *record)
     uint32_t minute = (subday / 60u) % 60u;
     uint32_t hour = subday / 3600u;
     const volatile uint32_t *clock_mode =
-        (const volatile uint32_t *)(const void *)(audio_uart_hand_record + 24u);
+        (const volatile uint32_t *)(const void *)(audio_uart_hand_record + G2_US_HI(24u)); /* 2.3.2.14 getter 0x488eaa: +0x1c */
     if (*clock_mode == 1u) {
         hour %= 12u;
         if (hour == 0u) hour = 12u;

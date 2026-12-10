@@ -16,7 +16,10 @@
  *   +0x14 kvTimeFormat (12 bytes, word +0x18 time_format, CRC at +0x1c)
  *   +0x20 kvTemperatureUnit (12 bytes, word +0x24, CRC at +0x28)
  * The settings-manager block at RAM 0x200036fc points (+0x0c, +0x10, +0x14)
- * at the KV store's RAM copy of each record. */
+ * at the KV store's RAM copy of each record.
+ * Stock 2.3.2.14: kvUniversalSetting is 24 bytes (shortcut bytes +0x12..+0x15, CRC +0x16), kvTimeFormat at +0x18
+ * and kvTemperatureUnit at +0x24 (G2_US_HI); save_to_kv 0x4889a8, getters 0x488e92 0x488e9a 0x488ea2 0x488eb2
+ * 0x488eba, get_gesture_apptype 0x488ec2 (line 298), new shortcut getters 0x48900e 0x489014 0x48901a 0x489020. */
 #include <stdint.h>
 #include "g2_kvdb.h"
 
@@ -26,11 +29,12 @@
 #define US_TEMPERATURE_UNIT 0x04u
 #define US_SCREEN_OFF_APPS  0x05u
 #define US_SCREEN_ON_APPS   0x08u
-#define US_CRC              0x12u
-#define US_TIME_FORMAT_REC  0x14u
-#define US_TIME_FORMAT_CRC  0x1cu
-#define US_TEMP_UNIT_REC    0x20u
-#define US_TEMP_UNIT_CRC    0x28u
+#define US_CRC              G2_US_HI(0x12u)
+#define US_TIME_FORMAT_REC  G2_US_HI(0x14u)
+#define US_TIME_FORMAT_CRC  G2_US_HI(0x1cu)
+#define US_TEMP_UNIT_REC    G2_US_HI(0x20u)
+#define US_TEMP_UNIT_CRC    G2_US_HI(0x28u)
+#define US_RECORD_SIZE      G2_US_HI(0x14u)
 
 #define MANAGER_TIME_FORMAT 0x0cu
 #define MANAGER_TEMP_UNIT   0x10u
@@ -84,7 +88,7 @@ uint32_t svc_universal_setting_save_to_kv_46607c(void)
     uint8_t *persisted = (uint8_t *)(uintptr_t)manager_record(MANAGER_UNIVERSAL);
     if (crc_at(persisted, US_CRC) != crc_at(working, US_CRC)) {
         (void)SVC_KvdbWriteUniversalSetting((const g2_kvdb_universal_setting_t *)(const void *)working);
-        (void)audio_queue_copy_bytes(working, persisted, 0x14u);
+        (void)audio_queue_copy_bytes(working, persisted, US_RECORD_SIZE);
         log_saved(0x4eu, save_setting, save_setting_short);
     }
     persisted = (uint8_t *)(uintptr_t)manager_record(MANAGER_TIME_FORMAT);
@@ -129,7 +133,7 @@ uint8_t universal_setting_startup_apptype_46651e(uint8_t screen_on, uint8_t oper
 {
     if (operation_type >= 3u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, get_gesture_fn, G2_FW_SINCE(2, 2, 9, 22, 0x11eu, 0x11du), invalid_op,
+            audio_log_extended(2u, module_tag, source_file, get_gesture_fn, G2_FW_SINCE(2, 3, 2, 14, 298u, G2_FW_SINCE(2, 2, 9, 22, 0x11eu, 0x11du)), invalid_op,
                                (uint32_t)operation_type);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08400000u, invalid_op_short, invalid_op_short,
@@ -140,3 +144,27 @@ uint8_t universal_setting_startup_apptype_46651e(uint8_t screen_on, uint8_t oper
         return audio_uart_hand_record[US_SCREEN_ON_APPS + operation_type];
     return audio_uart_hand_record[US_SCREEN_OFF_APPS + operation_type];
 }
+
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+/* Stock 2.3.2.14 0x48900e, 0x489014, 0x48901a, 0x489020: the shortcut settings (svc_universal_setting_init logs
+ * them as glasses_target, glasses_application, ring_application, ring_display_off_enable). */
+uint8_t svc_universal_setting_get_shortcut_glasses_target(void)
+{
+    return audio_uart_hand_record[0x12u];
+}
+
+uint8_t svc_universal_setting_get_shortcut_glasses_application(void)
+{
+    return audio_uart_hand_record[0x13u];
+}
+
+uint8_t svc_universal_setting_get_shortcut_ring_application(void)
+{
+    return audio_uart_hand_record[0x14u];
+}
+
+uint8_t svc_universal_setting_get_shortcut_ring_display_off_enable(void)
+{
+    return audio_uart_hand_record[0x15u] != 0u;
+}
+#endif
