@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "Three stock 2.2.8.4 Apollo PMIC common-helper function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+  "functions": [
+    {
+      "start": "0x00594A90",
+      "end": "0x00594AE6",
+      "name": "npmx_common_round_get",
+      "stock_sha256": "9a8666e0f1f4ab97202718451004e38da6d267f77f9dd8afbc4bacdf10df045d",
+      "old_address": "0x00594A58"
+    },
+    {
+      "start": "0x00594AE6",
+      "end": "0x00594AFC",
+      "name": "npmx_common_fabs_get",
+      "stock_sha256": "b9922e3c45476592444b0de0d69d28871dc00be71dbb4418fb8b08eb5fde8758",
+      "old_address": "0x00594AAE"
+    },
+    {
+      "start": "0x00594AFC",
+      "end": "0x00594B4C",
+      "name": "npmx_common_exp_get",
+      "stock_sha256": "4a2657d407ec33f78b980ac42c7598be5e4a10a277043fe7dc7f460dd58f0281",
+      "old_address": "0x00594AC4"
+    }
+  ],
+  "review": [
+    "The round, fabs, and exp helpers have separate starts and returns in the stock image.",
+    "Each function has the same span as its reviewed 2.2.7.14 counterpart shifted by 0x38, and the adjacent release diff classifies all three as moved with call-graph consistency.",
+    "The following npmx_common_ln_get starts at 0x00594B4C."
+  ],
+  "limits": [
+    "This local split does not establish complete pseudocode or C-source coverage.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

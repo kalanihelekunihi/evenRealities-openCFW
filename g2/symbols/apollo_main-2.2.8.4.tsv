@@ -7238,7 +7238,9 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0059491A	0x00594954	58	am_hal_uart_interrupt_status_get	AmbiqSuite SDK5 mcu/apollo510/hal/mcu/am_hal_uart.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005948E2	d2a8d31be1192d40a4240d1f392856b268a0005cf45bcc7f3fb769c0e17d518b
 0x0059496C	0x00594A1C	176	am_hal_uart_interrupt_service	AmbiqSuite SDK5 mcu/apollo510/hal/mcu/am_hal_uart.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00594934	44cffdc339045649c00a8a82a5ff9cddbfd6d014c8ee31100cae2936bae22612
 0x00594A54	0x00594A90	60	npmx_common_div_round_closest	npmx/drivers/src/npmx_common.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00594A1C	0549b31f6f6ed7366045ad9cf01efd49656703bf8f91847188c68ceb5c8daa7f
-0x00594A90	0x00594B4C	188	FUN_00594a58		Unverified	2.2.8.4: moved from 2.2.7.14 0x00594A58	bf689c932f32c4ecb62e70d259afc8dac422250bd66e9da73ba9fc23fe611d56
+0x00594A90	0x00594AE6	86	npmx_common_round_get	third-party/upstream/npmx/drivers/src/npmx_common.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00594A58	9a8666e0f1f4ab97202718451004e38da6d267f77f9dd8afbc4bacdf10df045d
+0x00594AE6	0x00594AFC	22	npmx_common_fabs_get	third-party/upstream/npmx/drivers/src/npmx_common.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00594AAE	b9922e3c45476592444b0de0d69d28871dc00be71dbb4418fb8b08eb5fde8758
+0x00594AFC	0x00594B4C	80	npmx_common_exp_get	third-party/upstream/npmx/drivers/src/npmx_common.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x00594AC4	4a2657d407ec33f78b980ac42c7598be5e4a10a277043fe7dc7f460dd58f0281
 0x00594B4C	0x00594BD8	140	npmx_common_ln_get	npmx/drivers/src/npmx_common.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00594B14	bf666cac3d80b9f772e95f104c607d171ed09ce1ebf7d564dd8f91bcf00c885e
 0x00594BD8	0x00594BE2	10	npmx_errlog_get	npmx/drivers/src/npmx_errlog.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00594BA0	2cb92605fe4efc4f8e63f28a066300482f873c228c023b41c4fc5e5361149e52
 0x00594BE2	0x00594C38	86	npmx_errlog_scratch_set	npmx/drivers/src/npmx_errlog.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00594BAA	32a3d9676944fe3dd36c4d65305b9b9ca28131af2ac4e3b852bd2db7dc752228

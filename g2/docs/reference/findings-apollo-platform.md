@@ -270,6 +270,12 @@ reviewed 2.2.7.14 starts and ends shifted by `0x38`. Seven data
 gaps, including the trailing region, remain outside those rows.
 [2.2.8.4 line-cache boundary review](../../evidence/g2-apollo-2284-line-cache-boundary-review.json)
 
+The 2.2.8.4 PMIC common-helper aggregate
+`0x00594A90..0x00594B4C` resolves into the round, fabs, and exp
+helpers, each matching its reviewed 2.2.7.14 span shifted by
+`0x38`.
+[2.2.8.4 PMIC common-helper boundary review](../../evidence/g2-apollo-2284-pmic-common-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
