@@ -230,6 +230,41 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
   8.4/7.14/6.10 SAME; identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME, faults 0.
 - New reference from w14 on: v230214/ref230-w14.bin (sha256 ba3e69f79029bc0b...); ref922-w8 and ref1010-w9 stay.
 
+### 2026-12-10 07:56 CST: registry page contexts are 32 bytes (922 / 1010 / 230; bar w15; new refs w15)
+
+- Stock check (scratch/pagecfg.py 922 / 1010 / 230, init images unpacked by scratch/lz77init.py): every stock
+  registry page context is 0x20 bytes (stride to the next context, e.g. 922 0x20003344 / 0x20003364 / 0x20003384;
+  +0x1c name = 0 in the init image). Bytes +0..+0x17 equal ours for every context; +0x18 is each version's handler.
+  Ours were short: 12 contexts of 28 bytes (g2_app_page_context_t, page_context_data.c; g2_ui_registry_context_t,
+  display_data.c) and 3 "observed minimum" objects of 8 bytes (Conversate 0x0b, gray screen 0x10f, production
+  test 0x10b). The page manager copies 32 bytes from each context in 922+, so it read past the short objects.
+- Stock RAM of the three 8-byte contexts:
+  - 2.2.9.22: Conversate 0x20000508, gray 0x20003794, production 0x200037b8
+  - 2.2.10.10: Conversate 0x20000508, gray 0x20003794, production 0x200037b8
+  - 2.3.0.24: Conversate 0x20000508, gray 0x20003ef0, production 0x20003f14
+- Fix (edits/e17.py, e17b.py): from 2.2.9.22 on, the 28-byte types get +0x1c name (0) and the three 8-byte objects
+  become full 32-byte contexts with the stock init bytes (Conversate +0x17 = 0x01; gray / production +0x16 = 0x64,
+  +0x17 = 0x01). The +0x18 handler of these three stays 0 here (wired in its own commit). The Conversate object
+  keeps its section (.g2_conversate_registry_context_200004d8, placed by the generic writable .g2_* rule in .data;
+  nothing pins it). 8.4 and older unchanged (old-version item 12).
+- Moved-address gate (scratch/movegate.py PRE POST; PRE = the w14 ELFs that equal ref922-w8 / ref1010-w9 /
+  ref230-w14; POST = the w15 ELFs):
+  - Map diff: exactly 15 size changes, all of them the contexts (12 x 28->32, 3 x 8->32; +120 bytes); every other
+    .data / .dtcm_heap / .dtcm_bss symbol (922 1507, 1010 1524, 230 1526) moves by exactly the running total of
+    growth before it (0 mismatches); .dtcm_heap and .dtcm_bss start +120; no other section changes.
+  - Relocation check: .text / .itcm_text / .ARM.exidx same size; every differing literal word and MOVW/MOVT pair is
+    an old moved-range address mapped to its new address (922 2781 words + 1265 pairs, 1010 2787 + 1319, 230 2788
+    + 1323), 0 residual bytes, 0 stale pairs. Three pairs needed a far or shared MOVT
+    (g2_log_transport_vformat_unbounded, layout2_deinit_5b96b4, _buzzerPlayVoice); one in-range constant is
+    not an address (pt_cmd_1B_handler 0x20030120 = response bytes 20 01 03 20, unchanged). .data: after mapping,
+    identical except the inserted context bytes (0 byte diffs). The region-table end words (dtcm_bss end) map too.
+  - Output: v230214/scratch/movegate-922-w15.out, movegate-1010-w15.out, movegate-230-w15.out. After the build
+    pagecfg shows all contexts 32 bytes and equal to stock except +0x18 (922 22, 1010 22, 230 23).
+- Bar w15 (07:48-07:55 CST, prev w14): 922 / 1010 / 230 CHANGED vs refs (expected); 8.4/7.14/6.10 SAME; identdiff
+  0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME, faults 0.
+- New references from w15 on: v230214/ref922-w15.bin (sha256 96c4a07b8e3c015c...), ref1010-w15.bin (a881bb04b75fb3d1...),
+  ref230-w15.bin (aa873f89b8adbaf8...).
+
 ## Log lines batch 2 (2026-12-10)
 
 - shiftlines pass d (sites in files that define the site's function; 32 rewrites, `shift-e-apply.out`) and pass e

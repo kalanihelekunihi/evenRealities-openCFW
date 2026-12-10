@@ -8,6 +8,7 @@
  * range 0x20004558..0x20075048. Placement at the stock addresses is a linker
  * gate; this file only owns the objects. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 /* ---- displaydrv_manager.c ---------------------------------------------- */
 
@@ -60,8 +61,17 @@ typedef struct {
     uint32_t reserved[3];   /* +0x08 */
     uint8_t flags[4];       /* +0x14 */
     uint32_t (*input)(uint32_t, uint32_t, uint32_t, const uint8_t *); /* +0x18 */
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+    const char *name;       /* +0x1c page name, 0 in the init image (contexts are 0x20 bytes) */
+#endif
 } g2_ui_registry_context_t;
+#if G2_FW_AT_LEAST(2, 2, 9, 22)
+#define REG_CTX_NAME_INIT , 0
+_Static_assert(sizeof(g2_ui_registry_context_t) == 32u, "registry context stride");
+#else
+#define REG_CTX_NAME_INIT
 _Static_assert(sizeof(g2_ui_registry_context_t) == 28u, "registry context stride");
+#endif
 
 extern uint32_t legal_regulatory_input_handler_5bf146(uint32_t, uint32_t, uint32_t,
                                                       const uint8_t *); /* 0x5bf146 */
@@ -72,12 +82,12 @@ extern uint32_t semantic_distortion_predicate_true_5cf32c(uint32_t, uint32_t, ui
  * 09 01 00 00 | 0 x4 | 00 00 00 01 | 0x005bf147. */
 g2_ui_registry_context_t audio_uart_registry_context_200014cc = {
     0x109u, 0u, {0u, 0u, 0u}, {0x00u, 0x00u, 0x00u, 0x01u},
-    legal_regulatory_input_handler_5bf146,
+    legal_regulatory_input_handler_5bf146 REG_CTX_NAME_INIT
 };
 
 /* RAM 0x20003064 (.data), PdtDistortionTest page 0x110:
  * 10 01 00 00 | 0 x4 | 00 00 64 01 | 0x005cf32d. */
 g2_ui_registry_context_t audio_uart_registry_context_20003064 = {
     0x110u, 0u, {0u, 0u, 0u}, {0x00u, 0x00u, 0x64u, 0x01u},
-    semantic_distortion_predicate_true_5cf32c,
+    semantic_distortion_predicate_true_5cf32c REG_CTX_NAME_INIT
 };

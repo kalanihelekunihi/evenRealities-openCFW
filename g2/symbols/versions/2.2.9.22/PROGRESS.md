@@ -3955,10 +3955,18 @@ already handled for 2.2.9.22 only; the older builds are untouched (byte-identica
 | 9 | APP_PbTxEncodeEvenAICommResp | encode-failure log uses "Encoding failed: %s\n" (the text of the other pb_service_even_ai.c encoders); stock prints "Encoding failed: %s" without the newline, long and [pb.evenai] short form; log only | 0x4e539e | 0x4e9e4e | 0x4e9e72 | 0x4f8562 (fixed Dec 10 05:35 for 922/1010/230/232) | app/even-ai/even_ai_common_response_4e5338.c audio_even_ai_encode_common |
 | 10 | pt_cmd_1A_handler | audio-retry logs "audio data transf failed, seeking back in cache" / "Cannot seek before cache start, reset to beginning" use the 6.10 lines 1664 / 1670 (0x680 / 0x686); stock 7.14 and 8.4 use 1659 / 1665 like 922 (our gate starts at 2.2.9.22); log only | n/a (matches) | 0x576e7e / 0x576ed6 | 0x576ea2 / 0x576efa | 0x58a256 / 0x58a2ae (matches) | app/a-56-pt-protocol/pt_procsr_mic.c |
 | 11 | terminal_request_display (pre-2.3.0.24 arm) | inlined RequestDisplayReflash log "REQUEST_DISPLAY_REFLASH applictionID = %d,length = %d" uses line 121; stock 7.14 and 8.4 use 124 like 922 (our gate starts at 2.2.9.22; display_master_requests.c already gates 124 from 2.2.7.14); log only | n/a (matches) | 0x464fae | 0x464fca | 0x46a45a (matches) | drivers/display/terminal-request/terminal_request_display.c |
+| 12 | Registry page contexts Conversate 0x0b, gray screen 0x10f, production test 0x10b | our objects are 8 bytes ("observed minimum"); stock contexts are 28 bytes with +0x14..+0x17 bytes (Conversate 00 00 00 01, gray / production 00 00 64 01) and a +0x18 page event handler; the page manager copies 28 bytes, so it reads past our objects (garbage handler word). Stock handlers per version below the table | 0x200004d8 / 0x20003080 / 0x200030a0 | 0x200004d8 / 0x20003080 / 0x200030a0 | 0x200004d8 / 0x20003434 / 0x20003454 | 32-byte contexts, Dec 10 07:56 CST | app/conversate-ui/conversate_ui_callback_ram_20261016.c, system/test-screen/test_screen_registry_context_min.c |
 - Item 7 is fixed in our 1010 build (Dec 10 03:55 CST, post-tag fix with object gate; see "Post-tag fixes" in the newest version's PROGRESS.md).
 - Item 8 is fixed in our 922, 1010, 230 and 232 builds (Dec 10 05:20 CST, post-tag fix with object gate; see "Post-tag fixes" in 2.3.2.14 PROGRESS.md). 8.4/7.14/6.10 unchanged.
 - Item 9 is fixed in our 922, 1010, 230 and 232 builds (Dec 10 05:35 CST, post-tag fix with object gate; see "Post-tag fixes" in 2.3.2.14 PROGRESS.md). 8.4/7.14/6.10 unchanged.
 - Items 10 and 11 (found Dec 10 06:25 CST by the per-version log check with the new stock tables, scratch/logchk2.2.8.4-k.txt / logchk2.2.7.14-k.txt) affect only our 7.14 and 8.4 builds; not fixed (old builds stay byte-identical).
+- Item 12 (found Dec 10 07:40 CST with scratch/oldctx.py on the stock 6.10 / 7.14 / 8.4 images; output in
+  build/ws-app-20261122/v230214/scratch/oldctx-*.out): the other old contexts are 28 bytes in ours and stock. Fixed
+  for 922 / 1010 / 230 / 232 (contexts 32 bytes; see "Post-tag fixes" in 2.3.2.14 PROGRESS.md); 8.4/7.14/6.10 unchanged.
+  Stock +0x18 handlers (Conversate / gray / production):
+  - 2.2.6.10: 0x5b05d0 / 0x5cf67a / 0x5cf7ee
+  - 2.2.7.14: 0x5b694c / 0x5d59f6 / 0x5d5b6a
+  - 2.2.8.4: 0x5b6984 / 0x5d5a2e / 0x5d5ba2
 - Cordio vendor TUs built by include (hci_evt.c via source_linked_decoders.c) have WSF_TRACE_ENABLED off, so the stock WSF trace arms (e.g. hciEvtProcessMsg "cte req failed....", line 2831) are missing in 8.4/7.14/6.10 too (found Dec 8 12:40). 922 ported in bar js; old versions unchanged.
 
 ## Strong rows for Kalani (functions.tsv 2.2.9.22, NOT edited; evidence per row)
