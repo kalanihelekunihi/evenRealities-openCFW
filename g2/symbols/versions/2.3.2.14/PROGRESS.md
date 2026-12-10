@@ -147,6 +147,30 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
 - New references from w5 on: v230024/ref922-w5.bin (sha256 2c0c72ca9d730a9a...), v230024/ref1010-w5.bin
   (sha256 82e6e7e9d6326d57...), v230214/ref230-w5.bin (sha256 cbb9cacd018b6ebd...). The w4 refs are kept.
 
+### 2026-12-10 06:10 CST: terminal content upsert session mismatch text (230)
+
+- Found while checking the stock-log extraction (scratch/stocklog.py) for our two formats absent from stock
+  2.3.2.14: the extraction was right for this site (230 0x6078f8 / 232 0x61efc0, line 411). Stock prints
+  "... sync_active=%u sync=%lu" in both texts (230: 0x702e28 and [terminal.pb] 0x6fadf0; 232: 0x71e3bc / 0x7161f8);
+  our C printed "sync_session=%lu". The logchk "not-in-stock" bucket hid it (not counted as bad).
+- Fix (edits/e10.py): app/terminal-command/terminal_pb_msg_handler_230.c uses the stock texts. The file is
+  G2_FW_AT_LEAST(2, 3, 0, 24) as a whole, so 922 / 1010 and older do not compile it (no old-version list item).
+- Object gate (scratch/objsha-*-w6/w7.txt): only terminal_pb_msg_handler_230.c.o (and the composed g2-apollo-main.o)
+  changed in the 230 and 232 builds; 922 / 1010 objects unchanged. The previous object was rebuilt from HEAD with the
+  build's own argv (scratch/gate10/; the rebuilt current object reproduces the build's sha 5ddbf00f): .text and
+  relocations identical (objdump -dr), only the two rodata strings are 8 bytes shorter each. The 230 bin is 16 bytes
+  shorter (3864280 -> 3864264); all other differences are the resulting address shifts.
+- Bar w7 (05:52-05:59 CST, prev w6): 922 / 1010 SAME AS REF w5, 230 CHANGED VS REF w5 (expected, gate PASS);
+  8.4/7.14/6.10 SAME; identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME, faults 0.
+- New 230 reference from w7 on: v230214/ref230-w7.bin (sha256 3f4fee7f7e10e9c4...); ref922-w5 / ref1010-w5 stay.
+  logchk 2.3.0.24 (scratch/logchk230-j.txt): 0 bad / 1996 good / 0 not-in-stock.
+- Stock-log extraction v2 (same check): the tracepoint "merge file list" site was a real extraction miss (line 518
+  held in callee-saved r6 since 0x624c02, outside the 24-instruction window); one conversate_pb_msg_handler.c "%s"
+  site loaded its format with adr; and one app_disc.c line-620 site was mis-attributed ("UUID128:" from a stale
+  register; stock loads " " by adr). stocklog.py now traces registers back to the function's push and reads adr
+  strings: 230 6803 -> 6804 sites (+2, 1 corrected), 232 7097 -> 7098 (+2, 1 corrected). The 6 elog calls still
+  skipped per image pass a runtime format (a parameter or a stack buffer).
+
 ## Log lines batch 2 (2026-12-10)
 
 - shiftlines pass d (sites in files that define the site's function; 32 rewrites, `shift-e-apply.out`) and pass e

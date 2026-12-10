@@ -391,9 +391,9 @@ uint32_t audio_terminal_action_content_upsert_607798(const void *payload, uint32
     static const char text[] = "terminal rx content text: \"%.*s\"";
     static const char text_short[] = "[terminal.pb]terminal rx content text: \"%.*s\"";
     static const char mismatch[] =
-        "terminal content upsert session mismatch: rx=%lu current=%lu bound=%lu sync_active=%u sync_session=%lu";
+        "terminal content upsert session mismatch: rx=%lu current=%lu bound=%lu sync_active=%u sync=%lu";
     static const char mismatch_short[] =
-        "[terminal.pb]terminal content upsert session mismatch: rx=%lu current=%lu bound=%lu sync_active=%u sync_session=%lu";
+        "[terminal.pb]terminal content upsert session mismatch: rx=%lu current=%lu bound=%lu sync_active=%u sync=%lu";
     (void)length;
     const uint8_t *data = payload;
     uint16_t index = 0xffffu;
