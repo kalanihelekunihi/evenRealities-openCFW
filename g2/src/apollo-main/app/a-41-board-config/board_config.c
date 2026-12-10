@@ -108,6 +108,10 @@ void board_config_empty_hook_509132(void);
 void board_hw_version_detect_509134(void);
 int32_t board_init_5093ac(void);
 int32_t board_power_init_5093d4(void);
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+void BSP_HwVersionFallbackByBoardSn(const char *bsn);
+extern uint32_t g2_log_module_length(const char *text); /* strlen */
+#endif
 
 static const char module_tag[] = "BSP"; /* ROM 0x509468 */
 static const char source_file[] =
@@ -256,6 +260,44 @@ int32_t board_init_5093ac(void)
     (void)hal_uart_power_on_55e5bc(1u);
     return 0;
 }
+
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+/* 2.3.2.14 adds BSP_HwVersionFallbackByBoardSn (stock 2.3.2.14 0x528698, between
+ * board_init and power_init; one caller, thread_manager_storage_init 0x4dd224).
+ * When the ADC probe left hw_version at 0xff it picks a version from the board
+ * serial: BSN[6..7] == "SS" means DVT3 / Hongshi (6), anything else DVT2 / JBD (5).
+ * Stock 2.3.2.14 strings: fn 0x7b6c6c, DVT3 0x73dc54 / 0x72db70, DVT2 0x747418 / 0x735444. */
+static const char fn_hw_fallback[] = "BSP_HwVersionFallbackByBoardSn";
+static const char hw_fallback_dvt3_fmt[] = "ADC hardware version invalid (adc=%u), BSN=%s, fallback to DVT3/Hongshi";
+static const char hw_fallback_dvt3_short[] = "[BSP]ADC hardware version invalid (adc=%u), BSN=%s, fallback to DVT3/Hongshi";
+static const char hw_fallback_dvt2_fmt[] = "ADC hardware version invalid (adc=%u), BSN=%s, fallback to DVT2/JBD";
+static const char hw_fallback_dvt2_short[] = "[BSP]ADC hardware version invalid (adc=%u), BSN=%s, fallback to DVT2/JBD";
+static const char hw_fallback_null[] = "NULL";
+
+void BSP_HwVersionFallbackByBoardSn(const char *bsn)
+{
+    g2_board_info_t *info = &audio_ble_hci_radio_mode_cells_20074368;
+    if (info->hw_version != 0xffu)
+        return;
+    if (bsn != NULL && g2_log_module_length(bsn) >= 8u && bsn[6] == 'S' && bsn[7] == 'S') {
+        info->hw_version = 6u;
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(2u, module_tag, source_file, fn_hw_fallback, 390u, hw_fallback_dvt3_fmt,
+                               (uint32_t)info->hw_adc_mv, bsn);
+        if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+            (void)compress_log_output(0x08800000u, hw_fallback_dvt3_short, hw_fallback_dvt3_short,
+                                      (uint32_t)info->hw_adc_mv, bsn);
+        return;
+    }
+    info->hw_version = 5u;
+    if ((audio_log_flags() & 2u) != 0u)
+        audio_log_extended(2u, module_tag, source_file, fn_hw_fallback, 394u, hw_fallback_dvt2_fmt,
+                           (uint32_t)info->hw_adc_mv, bsn != NULL ? bsn : hw_fallback_null);
+    if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
+        (void)compress_log_output(0x08800000u, hw_fallback_dvt2_short, hw_fallback_dvt2_short,
+                                  (uint32_t)info->hw_adc_mv, bsn != NULL ? bsn : hw_fallback_null);
+}
+#endif
 
 /* power_init: bring up the charger / fuel-gauge family the board reports. */
 int32_t board_power_init_5093d4(void)

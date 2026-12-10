@@ -554,3 +554,23 @@ Gate (qb-b25): 922 / 1010 / 230 bins identical to the w17 refs. 2.3.2.14 movegat
 (scratch/mg2-232-b25.out): 0 lost, residual bytes only the four 8 -> 9 immediates (release bound x2, AUDM_Init
 memset, cli loop). Size changes: the count and acquire helpers (80 -> 88, 662 -> 686; GCC code for the 9 bound).
 .bss: the array grows 8 -> 9 bytes and the next .bss symbols move by 1; every reference maps.
+
+## Board hardware-version fallback by board serial (2026-12-10 10:31 CST)
+
+Found by the credit232 cmp-todo walk (row thread_manager_storage_init, 20 -> 30 bytes: one new call).
+2.3.2.14 adds BSP_HwVersionFallbackByBoardSn (board_config.c lines 390 / 394, level 2, tag BSP). It runs in
+thread_manager_storage_init after SVC_FlashDBInit with SVC_NvdbGetSysData(1) (the board serial). If the ADC probe
+left hw_version at 0xff, BSN[6..7] == "SS" selects 6 (DVT3 / Hongshi); anything else, a short serial or NULL selects
+5 (DVT2 / JBD). Both arms log adc mV and the serial ("NULL" when absent).
+- 2.3.2.14 stock: fallback 0x528698 (206 bytes, between board_init and power_init), its only caller 0x4dd224,
+  strlen 0x44bb9c, board info 0x20077758 (+1 hw_version, +2 adc mV).
+- 2.3.2.14 stock strings: fn 0x7b6c6c, DVT3 0x73dc54 / 0x72db70, DVT2 0x747418 / 0x735444.
+- board_hw_version_detect (602 -> 620) and power_init (114 -> 248) were read with showrow: the same code, and the size
+  differences are the fallback pool placement. power_init line 418 was already guarded.
+Change: app/a-41-board-config/board_config.c (new function, 2.3.2.14 only) and
+system/a-22-thread-manager/thread_manager.c (the call, 2.3.2.14 only).
+Gate (qb-b26): 2.3.2.14 movegate2 against w21 (scratch/mg2-232-b26.out): 0 lost, 7 new symbols (the function and
+its strings), storage_init 22 -> 32. Residuals: only the bl operands in thread_task_exit / thread_manager_task /
+thread_notify_event_handler, which follow OUTLINED_FUNCTION_1 / _2 trading bodies (callers reach the same body).
+credit232: the cmpok input (scratch/cmpok-2.3.2.14.tsv) covers page_manager_register (malloc 44 -> 48 seen in the
+call window).

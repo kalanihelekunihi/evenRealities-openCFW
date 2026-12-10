@@ -102,6 +102,10 @@ extern uint32_t DRV_Mx25u25643g_init_46fe38(void);
 extern void SVC_FlashDBInit(void);
 extern int littlefs_init_47627e(void);
 extern void elog_async_ext_flieStore_Init(void); /* 0x448e48 */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+extern uint8_t *display_driver_brightness_ratio_cell_4af73a(uint32_t index); /* SVC_NvdbGetSysData */
+extern void BSP_HwVersionFallbackByBoardSn(const char *bsn);
+#endif
 extern void audio_event_loop_initialize(void);   /* fw_event_loop_initialize 0x4764e0 */
 extern void fw_event_loop_push_delayed(void (*callback)(void), uint32_t argument, uint32_t delay_ms);
 extern void service_time_sync_callback(void);
@@ -191,6 +195,10 @@ void thread_manager_storage_init_4c9508(void)
 {
     (void)DRV_Mx25u25643g_init_46fe38();
     SVC_FlashDBInit();
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+    /* Stock 2.3.2.14 0x4dd21c: board-serial fallback for an unknown hw_version (index 1 = BSN). */
+    BSP_HwVersionFallbackByBoardSn((const char *)display_driver_brightness_ratio_cell_4af73a(1u));
+#endif
     (void)littlefs_init_47627e();
     elog_async_ext_flieStore_Init();
 }
