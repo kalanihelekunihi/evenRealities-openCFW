@@ -33,6 +33,7 @@ static const char para_null_c[] = "[pt_protocol_procsr]%s para is NULL\n"; /* RO
 static int log_extended_on(void) { return (audio_log_flags() & 2u) != 0u; }
 static int log_compressed_on(void) { return (audio_log_flags() & 1u) || (audio_log_flags() & 4u); }
 
+/* 2.3.0.24 stock get_lux_info 0x5908bc. */
 uint32_t pt_cmd_1B_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, uint8_t *rsp_len)
 {
     static const char fn[] = "get_lux_info"; /* ROM 0x788480 */
@@ -45,12 +46,12 @@ uint32_t pt_cmd_1B_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     uint32_t value;
 
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn, G2_FW_SINCE(2, 2, 7, 14, 0x70du, 0x712u), join);
+        audio_log_extended(3u, module_tag, source_file, fn, G2_FW_SINCE(2, 3, 0, 24, 1814u, G2_FW_SINCE(2, 2, 7, 14, 0x70du, 0x712u)), join);
     if (log_compressed_on())
         (void)compress_log_output(0x0c000000u, join_c, join_c);
     if (rsp == NULL || rsp_len == NULL || payload == NULL || length < 4u) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn, G2_FW_SINCE(2, 2, 7, 14, 0x710u, 0x715u), para_null, fn);
+            audio_log_extended(1u, module_tag, source_file, fn, G2_FW_SINCE(2, 3, 0, 24, 1817u, G2_FW_SINCE(2, 2, 7, 14, 0x710u, 0x715u)), para_null, fn);
         if (log_compressed_on())
             (void)compress_log_output(0x04400000u, para_null_c, para_null_c, fn);
         return 0xffffffffu; /* -1 */
@@ -64,7 +65,7 @@ uint32_t pt_cmd_1B_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     double lux = pt_als_raw_lux_get_58f8e4();
     value = (uint32_t)iar_round_58f970(lux); /* VCVT.U32: negative (-1.0 = sensor off) saturates to 0 */
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn, G2_FW_SINCE(2, 2, 7, 14, 0x71eu, 0x723u), raw_msg, lux);
+        audio_log_extended(3u, module_tag, source_file, fn, G2_FW_SINCE(2, 3, 0, 24, 1831u, G2_FW_SINCE(2, 2, 7, 14, 0x71eu, 0x723u)), raw_msg, lux);
     if (log_compressed_on())
         (void)compress_log_output(0x0c400000u, raw_msg_c, raw_msg_c, lux);
     for (uint32_t i = 0; i < 4u; i++)
@@ -75,7 +76,7 @@ uint32_t pt_cmd_1B_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     double adjusted = (double)(int32_t)SYS_DT->lux_base * lux / PT_LUX_CALIBRATION_SCALE;
     value = (uint32_t)iar_round_58f970(adjusted);
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn, G2_FW_SINCE(2, 2, 7, 14, 0x72du, 0x732u), adj_msg, adjusted);
+        audio_log_extended(3u, module_tag, source_file, fn, G2_FW_SINCE(2, 3, 0, 24, 1846u, G2_FW_SINCE(2, 2, 7, 14, 0x72du, 0x732u)), adj_msg, adjusted);
     if (log_compressed_on())
         (void)compress_log_output(0x0c400000u, adj_msg_c, adj_msg_c, adjusted);
     for (uint32_t i = 0; i < 4u; i++)

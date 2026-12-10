@@ -860,3 +860,35 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 20:10 CST: pt_protocol_procsr (all 256 log lines, handler cites)
+
+- All 256 product-test log lines move in 2.3.0.24: stock 1010 lines <= 400 by +3, 861..3505 by +9, >= 3519 by +34
+  (a new get_panel_temp body sits between them). Every call in the 7 files (a-55 pt_protocol_procsr.c, a-56
+  device/lux/mic, a-57 calib/cmds, a-58 box_panel) was matched to stock 1010 by format string and wrapped with
+  the stock 2.3.0.24 value; 256 wrapped, none unmatched, no stock line left over.
+- Each handler gets a "2.3.0.24 stock <name> 0x..." cite at its real 2.3.0.24 start (taken from the 2.3.0.24
+  dispatcher's per-command literals), plus dispatch 0x58dd40, pt_execute_operation 0x58e1dc, product_mode_config
+  0x58e4bc, calculate_rtc_time_diff_seconds 0x58da18 and get_file_size_by_fp 0x58dada.
+- Whole-module stock 1010 vs 2.3.0.24 compare (bl targets, immediates, strings; literal pools excluded): besides the
+  lines, the only changes are the version string (already handled by G2_FW_VERSION_STR and the 12-byte copy) and the
+  new command 0x7a -> get_panel_temp (stock 0x5956a8, added). get_panel_temp calls uled_get_panel_temp (stock
+  0x4e4210, added), which uses a new uled driver get_temp hook at ops +60, so command 0x7a is deferred to the
+  uled/hongshi batch; until then 2.3.0.24 answers 0x7a as an unknown command.
+- Wrong splits (left changed-todo; cited at the real starts): get_battery_info row 0x58e88c (real 0x58e878),
+  set_canvas_pos_info 0x58eb7c (0x58eac0), get_imu_info 0x58f116 (0x58f030), get_device_id 0x593156 (0x5930b8),
+  pt_box_ota_firmware_check 0x59454a (0x5943a8). The added head spans 0x58f030 and 0x5930b8 are credited by those
+  real-start cites.
+- 20 lines where our 922/1010 source differs from stock 922/1010 by +5 (panel_resume, mic cache, get_device_id,
+  font version/CRC, gray screen): the 2.3.0.24 values come from stock; the pre-2.3.0.24 values are unchanged here
+  and are fixed in the following post-tag-fix commit.
+- The edit script is v230024/edits/e18a.py (dry run first). qb-a72 green. Line check (v230024/scratch/pt/lcheck.py)
+  matches the stock 2.3.0.24 line multiset in all 70 functions (two show an extra 1000, the osDelay(1000) argument).
+  Our 1010 vs 2.3.0.24 objects (ocmp.py) differ only in line immediates, movw/movt address halves and scheduling.
+- Tracker (track6-af): changed-todo 231 -> 176, changed-done 236 -> 292, const-todo 84 -> 80, const-done 69 -> 73,
+  removed-todo 22 -> 21, removed-handled 130 -> 131, added covered 66 -> 68 of 120. get_font_version stays const-todo
+  until the post-tag fix (its old value is the +5 one).
+- Bar u26 (20:07-20:14 CST, log v230024/bar-u26.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).

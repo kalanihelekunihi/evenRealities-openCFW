@@ -19,6 +19,7 @@
  * 0x57..0x5b agree); the comments give the real command byte. */
 #include <stdint.h>
 #include <stddef.h>
+#include "../../include/g2_fw_version.h"
 
 #define PT_HDR0              0x5au
 #define PT_HDR1              0xa5u
@@ -199,6 +200,7 @@ static const char *const wipe_files[3] = {path_ota, path_rear_mic, path_front_mi
     } while (0)
 
 /* Seconds from start to end h:m:s, wrapping once across midnight. */
+/* 2.3.0.24 stock calculate_rtc_time_diff_seconds 0x58da18. */
 int32_t calculate_rtc_time_diff_seconds_56f178(const g2_pt_time_t *end, const g2_pt_time_t *start)
 {
     if (start == NULL || end == NULL)
@@ -208,7 +210,7 @@ int32_t calculate_rtc_time_diff_seconds_56f178(const g2_pt_time_t *end, const g2
     if (end_s < start_s)
         end_s += PT_DAY_SECONDS;
     int32_t diff = (int32_t)(end_s - start_s);
-    LOG_E(2u, fn_time_diff, 0x140u, time_diff, diff, start->hour, start->minute, start->second,
+    LOG_E(2u, fn_time_diff, G2_FW_SINCE(2, 3, 0, 24, 323u, 0x140u), time_diff, diff, start->hour, start->minute, start->second,
           end->hour, end->minute, end->second);
     LOG_C(0x09c00000u, time_diff_s, diff, start->hour, start->minute, start->second, end->hour,
           end->minute, end->second);
@@ -216,34 +218,35 @@ int32_t calculate_rtc_time_diff_seconds_56f178(const g2_pt_time_t *end, const g2
 }
 
 /* File size via tell/seek-end/tell, restoring the position; -1 on failure. */
+/* 2.3.0.24 stock get_file_size_by_fp 0x58dada. */
 int32_t get_file_size_by_fp_56f23a(void *fp)
 {
     if (fp == NULL) {
-        LOG_E(1u, fn_file_size, 0x14au, fp_null);
+        LOG_E(1u, fn_file_size, G2_FW_SINCE(2, 3, 0, 24, 333u, 0x14au), fp_null);
         LOG_C(0x04000000u, fp_null_s);
         return -1;
     }
     int32_t position = file_tell(fp);
     if (position < 0) {
-        LOG_E(1u, fn_file_size, 0x150u, tell_cur_fail);
+        LOG_E(1u, fn_file_size, G2_FW_SINCE(2, 3, 0, 24, 339u, 0x150u), tell_cur_fail);
         LOG_C(0x04000000u, tell_cur_fail_s);
         return -1;
     }
     if (file_seek(fp, 0, 2) != 0) {
-        LOG_E(1u, fn_file_size, 0x155u, seek_end_fail);
+        LOG_E(1u, fn_file_size, G2_FW_SINCE(2, 3, 0, 24, 344u, 0x155u), seek_end_fail);
         LOG_C(0x04000000u, seek_end_fail_s);
         return -1;
     }
     int32_t size = file_tell(fp);
     if (size < 0) {
-        LOG_E(1u, fn_file_size, 0x15bu, tell_size_fail);
+        LOG_E(1u, fn_file_size, G2_FW_SINCE(2, 3, 0, 24, 350u, 0x15bu), tell_size_fail);
         LOG_C(0x04000000u, tell_size_fail_s);
     }
     if (file_seek(fp, position, 0) != 0) {
-        LOG_E(2u, fn_file_size, 0x15fu, restore_fail);
+        LOG_E(2u, fn_file_size, G2_FW_SINCE(2, 3, 0, 24, 354u, 0x15fu), restore_fail);
         LOG_C(0x08000000u, restore_fail_s);
     }
-    LOG_E(3u, fn_file_size, 0x161u, size_fmt, size);
+    LOG_E(3u, fn_file_size, G2_FW_SINCE(2, 3, 0, 24, 356u, 0x161u), size_fmt, size);
     LOG_C(0x0c400000u, size_fmt_s, size);
     return size;
 }
@@ -274,11 +277,12 @@ int32_t pt_response_checksum(uint8_t *frame, uint8_t *length)
     return 0;
 }
 
+/* 2.3.0.24 stock process_pt_protocol 0x58dd40. */
 uint32_t pt_protocol_dispatch(const uint8_t *payload, uint8_t length, uint8_t *response,
                               uint8_t *response_length)
 {
     if (payload == NULL || length == 0u || response == NULL || response_length == NULL) {
-        LOG_E(1u, fn_process, 399u, para_error, fn_process);
+        LOG_E(1u, fn_process, G2_FW_SINCE(2, 3, 0, 24, 402u, 399u), para_error, fn_process);
         LOG_C(0x04400000u, para_error_s, fn_process);
         return (uint32_t)PT_ERR_PARAM;
     }
@@ -389,20 +393,21 @@ uint32_t pt_protocol_dispatch(const uint8_t *payload, uint8_t length, uint8_t *r
 }
 
 /* Deferred action after the framed response for response[4] was sent. */
+/* 2.3.0.24 stock pt_execute_operation 0x58e1dc. */
 uint32_t pt_production_mode_orchestrate(const uint8_t *payload, uint8_t length, const uint8_t *response,
                                         uint8_t response_length)
 {
     (void)length;
     uint8_t idx = PT_DATA_START;
     if (payload == NULL || response == NULL || response_length < idx) {
-        LOG_E(1u, fn_execute, 0x35du, para_error, fn_execute);
+        LOG_E(1u, fn_execute, G2_FW_SINCE(2, 3, 0, 24, 870u, 0x35du), para_error, fn_execute);
         LOG_C(0x04400000u, para_error_s, fn_execute);
         return (uint32_t)PT_ERR_PARAM;
     }
 
     switch (response[idx]) {
     case 0x01: /* product mode set: reset when the status byte is 0 */
-        LOG_E(3u, fn_execute, 0x366u, send_value, response[idx + 3u], response[idx + 4u]);
+        LOG_E(3u, fn_execute, G2_FW_SINCE(2, 3, 0, 24, 879u, 0x366u), send_value, response[idx + 3u], response[idx + 4u]);
         LOG_C(0x0c800000u, send_value_s, response[idx + 3u], response[idx + 4u]);
         if (response[idx + 4u] == 0u) {
             (void)osDelay(1000u);
@@ -417,16 +422,16 @@ uint32_t pt_production_mode_orchestrate(const uint8_t *payload, uint8_t length, 
         for (uint32_t i = 0u; i < 3u; i++) {
             void *fp = file_open(paths[i], read_mode);
             if (fp == NULL) {
-                LOG_E(3u, fn_execute, 0x3a5u, no_file, paths[i]);
+                LOG_E(3u, fn_execute, G2_FW_SINCE(2, 3, 0, 24, 942u, 0x3a5u), no_file, paths[i]);
                 LOG_C(0x0c400000u, no_file_s, paths[i]);
                 continue;
             }
             (void)file_close(fp);
             if (file_remove(paths[i]) == 0) {
-                LOG_E(3u, fn_execute, 0x39cu, delete_ok, paths[i]);
+                LOG_E(3u, fn_execute, G2_FW_SINCE(2, 3, 0, 24, 933u, 0x39cu), delete_ok, paths[i]);
                 LOG_C(0x0c400000u, delete_ok_s, paths[i]);
             } else {
-                LOG_E(1u, fn_execute, 0x3a0u, delete_fail, paths[i]);
+                LOG_E(1u, fn_execute, G2_FW_SINCE(2, 3, 0, 24, 937u, 0x3a0u), delete_fail, paths[i]);
                 LOG_C(0x04400000u, delete_fail_s, paths[i]);
             }
         }
@@ -470,13 +475,14 @@ uint32_t pt_production_mode_orchestrate(const uint8_t *payload, uint8_t length, 
 
 /* Command 0x01: request byte 4 selects product mode 0/1. Response status
  * byte 4: 0 changed, 4 already set, 3 invalid value. */
+/* 2.3.0.24 stock product_mode_config 0x58e4bc. */
 uint32_t pt_cmd_01_handler(const uint8_t *request, uint8_t length, uint8_t *response,
                            uint8_t *response_length)
 {
-    LOG_E(3u, fn_mode_config, 0x3cfu, mode_join);
+    LOG_E(3u, fn_mode_config, G2_FW_SINCE(2, 3, 0, 24, 984u, 0x3cfu), mode_join);
     LOG_C(0x0c000000u, mode_join_s);
     if (response == NULL || response_length == NULL || request == NULL || length < 5u) {
-        LOG_E(1u, fn_mode_config, 0x3d2u, para_null, fn_mode_config);
+        LOG_E(1u, fn_mode_config, G2_FW_SINCE(2, 3, 0, 24, 987u, 0x3d2u), para_null, fn_mode_config);
         LOG_C(0x04400000u, para_null_s, fn_mode_config);
         return (uint32_t)PT_ERR_PARAM;
     }
@@ -494,7 +500,7 @@ uint32_t pt_cmd_01_handler(const uint8_t *request, uint8_t length, uint8_t *resp
             productModeUpdate(mode);
         }
     } else {
-        LOG_E(2u, fn_mode_config, 0x3dfu, bad_value, fn_mode_config, 0x3dfu);
+        LOG_E(2u, fn_mode_config, G2_FW_SINCE(2, 3, 0, 24, 1000u, 0x3dfu), bad_value, fn_mode_config, 0x3dfu);
         LOG_C(0x08800000u, bad_value_s, fn_mode_config, 0x3dfu);
         response[i++] = 3u;
     }
