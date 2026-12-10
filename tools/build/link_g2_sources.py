@@ -142,7 +142,7 @@ def check_inputs(source_out: Path, report: dict) -> None:
     g2 = report["devices"]["g2"]
     if g2["manifest_changed_during_build"]:
         raise RuntimeError("manifest changed during source compilation")
-    if digest(ROOT / "g2/src/sources.json") != g2["manifest_sha256"]:
+    if digest(ROOT / g2.get("manifest", "g2/src/sources.json")) != g2["manifest_sha256"]:
         raise RuntimeError("G2 source manifest changed since compilation")
     stage1_clock_header = ROOT / "g2/src/codec/image-a-stage1/clk_priv_stage1.h"
     if digest(stage1_clock_header) != "09778135f1c0ffd7f969904ddf0443658464c7810fc4e3cdd5e450c35dbba2c2":
@@ -154,9 +154,9 @@ def check_inputs(source_out: Path, report: dict) -> None:
             raise RuntimeError(f"source changed since compilation: {source}")
 
 
-def arm_link(payload: str, obj: Path, out: Path, log: Path) -> None:
+def arm_link(payload: str, obj: Path, out: Path, log: Path, main_script: str | None = None) -> None:
     if payload == "g2-apollo-main":
-        script = "g2/src/apollo-main/link/g2-apollo-main.ld"
+        script = main_script or "g2/src/apollo-main/link/g2-apollo-main.ld"
         cpu = ["-mcpu=cortex-m55", "-mthumb", "-mfloat-abi=hard", "-mfpu=fpv5-d16"]
         extras = []
     elif payload == "g2-apollo-bootloader":
@@ -394,7 +394,12 @@ def main() -> int:
                         help="JSON provenance for --codec-a-weights; recorded in the link receipt")
     parser.add_argument("--bundle-candidate", action="store_true",
                         help="assemble all seven linked payloads into a six-component G2 OTA candidate")
+    parser.add_argument("--apollo-main-ld",
+                        help="repository-relative linker script for g2-apollo-main with the configured "
+                             "dedicated regions (written by tools/config/opencfw_config.py generate)")
     args = parser.parse_args()
+    if args.apollo_main_ld and not (ROOT / args.apollo_main_ld).is_file():
+        parser.error("--apollo-main-ld must name a file inside the repository")
     if args.codec_a_weights and args.codec_a_weights_from_source:
         parser.error("choose either external or C-compiled codec A weights")
     if bool(args.codec_a_weights or args.codec_a_weights_from_source) != bool(args.codec_a_weights_provenance):
@@ -443,7 +448,7 @@ def main() -> int:
         log = out / "link.log"
         log.write_text("")
         if payload in ("g2-apollo-main", "g2-apollo-bootloader", "g2-case", "g2-touch"):
-            arm_link(payload, obj, out, log)
+            arm_link(payload, obj, out, log, args.apollo_main_ld)
         else:
             stage1 = codec_b_stage1_objects(source_out, report) if payload == "g2-codec-b" else None
             docker_link(payload, obj, out, log, stage1)

@@ -39,8 +39,12 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+MANIFEST_OVERRIDE = {}
+
+
 def manifest_path(device):
-    return ROOT / device / "src" / "sources.json"
+    """The tracked manifest, or the generated one `--manifest` names (tools/config)."""
+    return MANIFEST_OVERRIDE.get(device, ROOT / device / "src" / "sources.json")
 
 
 def load(device):
@@ -455,7 +459,8 @@ def build(args):
         if manifest_changed:
             print(f"{device}: source manifest changed during the build; rerun with stable inputs", flush=True)
             failed = True
-        report["devices"][device] = {"manifest_sha256": manifest_sha256,
+        report["devices"][device] = {"manifest": manifest_path(device).relative_to(ROOT).as_posix(),
+                                     "manifest_sha256": manifest_sha256,
                                      "manifest_changed_during_build": manifest_changed, "generated": generated,
                                      "payloads": payloads, "units": rows,
                                      "normal_svc": args.normal_svc,
@@ -509,6 +514,9 @@ def main():
     p.add_argument("--out", type=Path, default=ROOT / "build/sources")
     p.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     p.add_argument("--no-compose", action="store_true", help="skip the per-payload relocatable link")
+    p.add_argument("--manifest", type=Path,
+                   help="build from this manifest instead of <device>/src/sources.json; requires build --device "
+                        "(written by tools/config/opencfw_config.py generate)")
     p.add_argument("--normal-svc", action="store_true",
                    help="compile R1 Nordic SVC calls as external C functions; source-composition probe only")
     p.add_argument("--cordio-rtc0", action="store_true",
@@ -519,6 +527,13 @@ def main():
         p.error("--normal-svc requires build --device r1")
     if args.cordio_rtc0 and not args.normal_svc:
         p.error("--cordio-rtc0 requires --normal-svc")
+    if args.manifest:
+        manifest = (ROOT / args.manifest).resolve()
+        if args.command != "build" or not args.device:
+            p.error("--manifest requires build --device")
+        if not manifest.is_file() or not manifest.is_relative_to(ROOT):
+            p.error("--manifest must name a file inside the repository")
+        MANIFEST_OVERRIDE[args.device] = manifest
     if args.command == "build":
         if args.out.exists() and any(args.out.iterdir()):
             p.error(f"{args.out} is not empty; choose a fresh output directory")

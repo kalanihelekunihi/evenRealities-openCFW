@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "community-init-hook",
+  "title": "Call community init hooks after the stock init table",
+  "help": "Adds one call to opencfw_community_init() at the end of auto_init_table_run. Without this patch community components are linked only where other code references them, and their init hooks never run. The call happens in main() before the scheduler starts: create tasks and timers there, do not block. Not validated on hardware.",
+  "device": "g2",
+  "author": "openCFW",
+  "license": "MIT",
+  "default": false,
+  "patches": ["0001-call-community-init.patch"],
+  "depends": [],
+  "conflicts": [],
+  "resources": {}
+}

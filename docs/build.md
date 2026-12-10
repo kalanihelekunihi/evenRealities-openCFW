@@ -57,6 +57,7 @@ licensing terms and boundaries.
 | `make -C r1 vendor-audit ...` | authenticates the fetched R1 archives and FreeRTOS/CMSIS/CmBacktrace submodules | fetched cache, initialised submodules |
 | `./make.sh third-party` | checks every initialised submodule is at its pinned commit | nothing |
 | `./make.sh tools` | lists the pinned analysis tools | nothing |
+| `./make.sh menuconfig`, `config-check`, `config-build` | choose G2 main-application components, dedicated flash/RAM regions and community code, check them against the hardware limits, and build the result; see [`menuconfig.md`](menuconfig.md) | a terminal; a stock `sources` build for the dependency and size checks |
 
 `g2-reference` proves the container format and payload identities. It does not
 reconstruct source. `build`, `g2-build`, and `r1-build` compile selected source

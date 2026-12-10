@@ -5698,11 +5698,16 @@ uint g2c_nema_vg_arc_seg_51b8f0(float a,float b,float c,float d,float e)
   float fVar18;
   float fVar19;
   float fVar20;
-  float afStack_1f4 [3];
-  uint uStack_1e8;
-  float fStack_1e4;
-  float fStack_1e0;
-  float afStack_1dc [97];
+  /* Ghidra split one stock stack buffer (entry-SP offsets 0x1f4 downward) into separate locals, but the code below indexes it as one
+   * array (afStack_1f4 + 6, afStack_1f4[iVar7 * 2], path_transform(afStack_1f4 + 4, ...)): out of bounds on the small object, so clang placed
+   * the pieces freely and the writes smashed the saved registers (accg1127-a: fault at this function's epilogue, first emitted vertex
+   * changed with -O2/-Oz). One contiguous block with the stock offsets, same pattern as g2c_frame_5639e8. */
+  float afStack_1f4 [3 + 1 + 1 + 1 + 97] __attribute__((aligned(8)));
+  typedef uint __attribute__((may_alias)) g2c_fa_u1e8;
+#define uStack_1e8 (*(g2c_fa_u1e8 *)(void *)&afStack_1f4[3])
+#define fStack_1e4 afStack_1f4[4]
+#define fStack_1e0 afStack_1f4[5]
+#define afStack_1dc (afStack_1f4 + 6)
   
   piVar5 = (((int *)&audio_uart_nema_vg_context_cell));
   iVar8 = *(((int *)&audio_uart_nema_vg_context_cell));
@@ -5925,6 +5930,10 @@ LAB_0051b9d8:
   audio_uart_nema_stencil_restore_5226b2(uVar6);
   return 0;
 }
+#undef uStack_1e8
+#undef fStack_1e4
+#undef fStack_1e0
+#undef afStack_1dc
 
   
 
@@ -5956,11 +5965,16 @@ uint g2c_nema_vg_arc_seg2_51bf7c(float a,float b,float c,float d,float e)
   float fVar18;
   float fVar19;
   float fVar20;
-  float afStack_1f4 [3];
-  uint uStack_1e8;
-  float fStack_1e4;
-  float fStack_1e0;
-  float afStack_1dc [97];
+  /* Ghidra split one stock stack buffer (entry-SP offsets 0x1f4 downward) into separate locals, but the code below indexes it as one
+   * array (afStack_1f4 + 6, afStack_1f4[iVar7 * 2], path_transform(afStack_1f4 + 4, ...)): out of bounds on the small object, so clang placed
+   * the pieces freely and the writes smashed the saved registers (accg1127-a: fault at this function's epilogue, first emitted vertex
+   * changed with -O2/-Oz). One contiguous block with the stock offsets, same pattern as g2c_frame_5639e8. */
+  float afStack_1f4 [3 + 1 + 1 + 1 + 97] __attribute__((aligned(8)));
+  typedef uint __attribute__((may_alias)) g2c_fa_u1e8;
+#define uStack_1e8 (*(g2c_fa_u1e8 *)(void *)&afStack_1f4[3])
+#define fStack_1e4 afStack_1f4[4]
+#define fStack_1e0 afStack_1f4[5]
+#define afStack_1dc (afStack_1f4 + 6)
   
   piVar4 = (((int *)&audio_uart_nema_vg_context_cell));
   iVar7 = *(((int *)&audio_uart_nema_vg_context_cell));
@@ -6180,6 +6194,10 @@ LAB_0051c05e:
   audio_uart_nema_stencil_restore_5226b2(uVar5);
   return 0;
 }
+#undef uStack_1e8
+#undef fStack_1e4
+#undef fStack_1e0
+#undef afStack_1dc
 
   
 
@@ -6218,10 +6236,14 @@ uint g2c_nema_vg_arc_seg3_51c5ec(float a,float b,float c,float d,float e)
   float fVar20;
   float fVar21;
   float fVar22;
-  float afStack_1f4 [4];
-  float fStack_1e4;
-  float fStack_1e0;
-  float afStack_1dc [97];
+  /* Ghidra split one stock stack buffer (entry-SP offsets 0x1f4 downward) into separate locals, but the code below indexes it as one
+   * array (afStack_1f4 + 6, afStack_1f4[iVar7 * 2], path_transform(afStack_1f4 + 4, ...)): out of bounds on the small object, so clang placed
+   * the pieces freely and the writes smashed the saved registers (accg1127-a: fault at this function's epilogue, first emitted vertex
+   * changed with -O2/-Oz). One contiguous block with the stock offsets, same pattern as g2c_frame_5639e8. */
+  float afStack_1f4 [4 + 1 + 1 + 97] __attribute__((aligned(8)));
+#define fStack_1e4 afStack_1f4[4]
+#define fStack_1e0 afStack_1f4[5]
+#define afStack_1dc (afStack_1f4 + 6)
   
   piVar5 = (((int *)&audio_uart_nema_vg_context_cell));
   iVar9 = *(((int *)&audio_uart_nema_vg_context_cell));
@@ -6337,7 +6359,7 @@ LAB_0051c810:
           fVar18 = -fVar18;
           fStack_1e4 = fVar17 - fVar20 * fVar21;
           fStack_1e0 = fVar22 - fVar14 * fVar21;
-          fVar16 = (float)(iVar9 - 1);
+          fVar16 = g2c_bits_to_float((uint)(iVar9 - 1)); /* stock 0x51c986 subs r7,r5,#1: an int count (str [sp], and #3 / lsr #2 loop trips, path_transform arg r1), not (float)(n-1) whose bits made ~2^28 trips */
           if (1 < iVar9) {
             pfVar7 = afStack_1f4 + 6;
             for (uVar6 = (uint)g2c_float_to_bits(fVar16) & 3; uVar6 != 0; uVar6 = uVar6 - 1) {
@@ -6395,7 +6417,7 @@ LAB_0051c810:
       fVar20 = -fVar20;
       fStack_1e4 = fVar14 - fVar16 * fVar21;
       fStack_1e0 = fVar22 - fVar13 * fVar21;
-      fVar18 = (float)(iVar9 - 1);
+      fVar18 = g2c_bits_to_float((uint)(iVar9 - 1)); /* stock 0x51cb8e subs r7,r5,#1: an int count (str [sp], and #3 / lsr #2 loop trips, path_transform arg r1), not (float)(n-1) whose bits made ~2^28 trips */
       if (1 < iVar9) {
         pfVar7 = afStack_1f4 + 6;
         for (uVar6 = (uint)g2c_float_to_bits(fVar18) & 3; uVar6 != 0; uVar6 = uVar6 - 1) {
@@ -6493,7 +6515,7 @@ LAB_0051cd0a:
         fVar17 = audio_uart_nema_sin_52405c(fVar13);
         fStack_1e4 = fVar14 - fVar16 * fVar21;
         fStack_1e0 = fVar22 - fVar20 * fVar21;
-        fVar13 = (float)(iVar9 - 1);
+        fVar13 = g2c_bits_to_float((uint)(iVar9 - 1)); /* stock 0x51cf56 subs r7,r5,#1: an int count (str [sp], and #3 / lsr #2 loop trips, path_transform arg r1), not (float)(n-1) whose bits made ~2^28 trips */
         if (1 < iVar9) {
           pfVar7 = afStack_1f4 + 6;
           for (uVar6 = (uint)g2c_float_to_bits(fVar13) & 3; uVar6 != 0; uVar6 = uVar6 - 1) {
@@ -6549,7 +6571,7 @@ LAB_0051cd0a:
     fVar20 = audio_uart_nema_sin_52405c(fVar16);
     fStack_1e4 = fVar14 - fVar13 * fVar21;
     fStack_1e0 = fVar22 - fVar18 * fVar21;
-    fVar16 = (float)(iVar9 - 1);
+    fVar16 = g2c_bits_to_float((uint)(iVar9 - 1)); /* stock 0x51d15e subs r7,r5,#1: an int count (str [sp], and #3 / lsr #2 loop trips, path_transform arg r1), not (float)(n-1) whose bits made ~2^28 trips */
     if (1 < iVar9) {
       pfVar7 = afStack_1f4 + 6;
       for (uVar6 = (uint)g2c_float_to_bits(fVar16) & 3; uVar6 != 0; uVar6 = uVar6 - 1) {
@@ -6665,6 +6687,9 @@ LAB_0051cd56:
   audio_uart_nema_stencil_restore_5226b2(uVar6);
   return 0;
 }
+#undef fStack_1e4
+#undef fStack_1e0
+#undef afStack_1dc
 
   
 
@@ -11804,15 +11829,20 @@ uint g2c_nema_vg_path_bounds_5639e8(float a,float b,float c,float d)
   float fVar22;
   float fVar23;
   float fVar24;
-  float a_01;
+  /* a_01/b_00/c_01/d_01/e/e_00 are the s0-s4 argument slots stock leaves untouched before bl 0x51b8f0 (arc_seg, 0x563f28),
+   * bl 0x51bf7c (arc_seg2, 0x563f08 / 0x563ec4) and bl 0x51c5ec (arc_seg3, 0x563e9a). Stock reloads none of them there (s0-s4 hold
+   * whatever the preceding code or stencil_restore left), and a CFG liveness walk of all three callees (stock.app.bin,
+   * 0x51b8f0-0x51d2dc) finds no read of incoming s0-s7 before it is written, so the value is dead. Give them a defined 0.0f
+   * instead of an uninitialised read (clang -Wuninitialized flagged lines 12100/12117; accg1127-a shows this alone does not change the diff). */
+  float a_01 = 0.0f;
   float fVar25;
-  float b_00;
-  float c_01;
+  float b_00 = 0.0f;
+  float c_01 = 0.0f;
   float fVar26;
-  float d_01;
+  float d_01 = 0.0f;
   float d_02;
-  float e;
-  float e_00;
+  float e = 0.0f;
+  float e_00 = 0.0f;
   float fVar27;
   float fVar28;
   float fVar29;

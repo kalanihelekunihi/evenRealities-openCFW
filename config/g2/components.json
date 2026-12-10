@@ -1,0 +1,289 @@
+{
+ "schema": 1,
+ "device": "g2",
+ "payload": "g2-apollo-main",
+ "description": "Components of the G2 main application as `make menuconfig` presents them. A component is a set of units in g2/src/sources.json selected by regular expressions on the unit's source path; the first matching component owns the unit. Units no pattern matches belong to `core-other`, which is essential.",
+ "categories": [
+  {
+   "id": "apps",
+   "title": "Applications and pages"
+  },
+  {
+   "id": "connectivity",
+   "title": "Connectivity"
+  },
+  {
+   "id": "developer",
+   "title": "Factory and developer tools"
+  },
+  {
+   "id": "core",
+   "title": "Core system (essential)"
+  }
+ ],
+ "components": [
+  {
+   "id": "terminal",
+   "category": "apps",
+   "title": "Terminal (agent session UI)",
+   "help": "Terminal pages, protobuf service 0x30 and its timers.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*terminal[^/]*/",
+    "/apollo-main/(?:[^/]+/)*td-[^/]*/"
+   ]
+  },
+  {
+   "id": "conversate",
+   "category": "apps",
+   "title": "Conversate",
+   "help": "Conversate pages, prep notes and protobuf service 0x0B.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*conversate[^/]*/"
+   ]
+  },
+  {
+   "id": "teleprompt",
+   "category": "apps",
+   "title": "Teleprompter",
+   "help": "Teleprompter pages and protobuf service 0x06.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*teleprompt[^/]*/"
+   ]
+  },
+  {
+   "id": "quicklist",
+   "category": "apps",
+   "title": "QuickList",
+   "help": "QuickList pages and protobuf service 0x0C.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*quicklist[^/]*/"
+   ]
+  },
+  {
+   "id": "translate",
+   "category": "apps",
+   "title": "Translate",
+   "help": "Translate pages, state machine and protobuf service 0x05.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*translate[^/]*/"
+   ]
+  },
+  {
+   "id": "even-ai",
+   "category": "apps",
+   "title": "Even AI",
+   "help": "Even AI pages, timers and protobuf service 0x07.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*even-ai[^/]*/"
+   ]
+  },
+  {
+   "id": "navigation",
+   "category": "apps",
+   "title": "Navigation",
+   "help": "Turn-by-turn navigation pages and data.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*navigation[^/]*/"
+   ]
+  },
+  {
+   "id": "health",
+   "category": "apps",
+   "title": "Health",
+   "help": "Health pages, data manager and protobuf service 0x0E.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*health[^/]*/"
+   ]
+  },
+  {
+   "id": "onboarding",
+   "category": "apps",
+   "title": "Onboarding",
+   "help": "First-run onboarding pages and protobuf service 0x10.",
+   "risk_note": "A factory-reset temple enters onboarding first; without it the first-run path is untested.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*onboarding[^/]*/"
+   ]
+  },
+  {
+   "id": "evenhub",
+   "category": "apps",
+   "title": "EvenHub containers",
+   "help": "EvenHub page containers, data parser and decompressor used by phone-defined pages.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*evenhub[^/]*/"
+   ]
+  },
+  {
+   "id": "dashboard",
+   "category": "apps",
+   "title": "Dashboard and widgets",
+   "help": "Dashboard home screen, watch faces and the news, stock, calendar and weather widgets.",
+   "risk_note": "The dashboard is the home screen. Removing it leaves no page to return to unless a replacement registers one.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*(dashboard|watchface|widget|news|stock-page|calendar|weather)[^/]*/"
+   ]
+  },
+  {
+   "id": "notification",
+   "category": "apps",
+   "title": "Notifications (ANCS and Android)",
+   "help": "ANCS client, Android notification relay, message list and the app whitelist service 0x04.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*(ancc|message-notify|android-notify|msg-notif|service-whitelist)[^/]*/"
+   ]
+  },
+  {
+   "id": "legal",
+   "category": "apps",
+   "title": "Legal and regulatory screen",
+   "help": "On-device regulatory information page.",
+   "risk_note": "Regulatory marks shown on this page may be required where the device is sold.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*legal-regulatory[^/]*/"
+   ]
+  },
+  {
+   "id": "ring",
+   "category": "connectivity",
+   "title": "R1 ring link",
+   "help": "BLE central role towards the R1 ring, ring policy and input relay (protobuf service 0x91).",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*(ring-policy|ble-ring|input-ring)[^/]*/"
+   ]
+  },
+  {
+   "id": "production-test",
+   "category": "developer",
+   "title": "Production test",
+   "help": "Factory product-test protocol, aging test and PDT screens.",
+   "risk_note": "Factory calibration and the product-test recovery commands live here.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*(pt-protocol|aging-test|pdt-screens|product-test|ux-production|thread-ble-production|als-pt|test-screen)[^/]*/"
+   ]
+  },
+  {
+   "id": "console",
+   "category": "developer",
+   "title": "AT commands and CLI",
+   "help": "AT command set, FreeRTOS+CLI commands, UART shell and the system monitor.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*(at-core|at-port|at-commands|ble-at|cli-commands|cli-support|freertos-plus-cli|uart-shell|system-monitor)[^/]*/"
+   ]
+  },
+  {
+   "id": "core-update",
+   "category": "core",
+   "title": "OTA update, file transfer and self-recovery",
+   "essential": true,
+   "help": "Even OTA service, EFS file transfer, OTA flag handling and self-recovery arming.",
+   "essential_reason": "The bootloader installs images that the application staged in NOR flash, and wired recovery also runs through the application. Without this path a booted image can never be replaced.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*(ota|efs|pb-file|frame-transfer|self-recovery)[^/]*/"
+   ]
+  },
+  {
+   "id": "core-watchdog",
+   "category": "core",
+   "title": "Watchdog and fault handling",
+   "essential": true,
+   "help": "MCU watchdog service, fault handlers, crash record and CmBacktrace.",
+   "essential_reason": "board_init starts the watchdog; nothing else services it, so the temple would reset in a loop.",
+   "match": [
+    "/apollo-main/(?:[^/]+/)*[^/]*(watchdog|fault-|crash-record|cmbacktrace)[^/]*/"
+   ]
+  },
+  {
+   "id": "core-ble",
+   "category": "core",
+   "title": "BLE host stack and Even services",
+   "essential": true,
+   "help": "Cordio host, HCI transport to the EM9305, SMP, GATT profiles and the phone transport.",
+   "essential_reason": "BLE is the only update and control channel to the phone.",
+   "match": [
+    "/apollo-main/ble/",
+    "/apollo-main/app/[^/]*(tpl-|transport-protocol|packet-pack)",
+    "/apollo-common/(radio|wsf)"
+   ]
+  },
+  {
+   "id": "core-storage",
+   "category": "core",
+   "title": "Storage (NOR, littlefs, FlashDB)",
+   "essential": true,
+   "help": "MX25U25643G driver, FAL, littlefs port, kvdb and NVdb services.",
+   "essential_reason": "Settings, bonds, calibration and staged OTA images are read from here during boot.",
+   "match": [
+    "/apollo-main/storage/",
+    "/apollo-main/drivers/(flash|p-11-fal|a-12-mx25u-helpers)",
+    "/apollo-common/ambiq-mspi"
+   ]
+  },
+  {
+   "id": "core-power",
+   "category": "core",
+   "title": "Power, charger and case link",
+   "essential": true,
+   "help": "nPM1300/BQ charger family, fuel gauge, case UART and box detection.",
+   "essential_reason": "power_init runs in the boot path and battery protection depends on it.",
+   "match": [
+    "/apollo-main/drivers/(power|a-43-npmx-glue|a-19-box-detect)",
+    "/apollo-main/app/(case-|box-detect|charge-callback)",
+    "/apollo-common/power-domain"
+   ]
+  },
+  {
+   "id": "core-display",
+   "category": "core",
+   "title": "Display, graphics and UI framework",
+   "essential": true,
+   "help": "uLED panel driver, NemaGFX, LVGL, FreeType, page manager and menu/settings pages.",
+   "essential_reason": "The display thread and page manager are started unconditionally by the init table.",
+   "match": [
+    "/apollo-main/graphics/",
+    "/apollo-main/ui/",
+    "/apollo-main/drivers/display",
+    "/apollo-main/app/page-"
+   ]
+  },
+  {
+   "id": "core-audio",
+   "category": "core",
+   "title": "Audio pipeline and codec host",
+   "essential": true,
+   "help": "GX8002 host link, PCM pipeline and audio manager.",
+   "essential_reason": "The codec host loads the GX8002 firmware at boot and shares state with the BLE audio path.",
+   "match": [
+    "/apollo-main/audio/",
+    "/apollo-main/drivers/(codec-host|p-10-codec-porting)",
+    "/apollo-common/audio-"
+   ]
+  },
+  {
+   "id": "core-platform",
+   "category": "core",
+   "title": "Platform (startup, RTOS, HAL, runtime)",
+   "essential": true,
+   "help": "Vector table, startup, FreeRTOS port, Ambiq HAL glue, libc and IAR runtime replacements.",
+   "essential_reason": "Reset cannot reach main without it.",
+   "match": [
+    "/apollo-main/(runtime|rtos|hal)/",
+    "/apollo-common/",
+    "^third-party/",
+    "^vendor-cache/",
+    "^\\{gen\\}/"
+   ]
+  },
+  {
+   "id": "core-other",
+   "category": "core",
+   "title": "Remaining system services",
+   "essential": true,
+   "help": "Settings, sync between temples, input, logging, drivers and every unit no other component claims.",
+   "essential_reason": "Not yet split into separately removable parts.",
+   "match": [
+    ".*"
+   ]
+  }
+ ]
+}

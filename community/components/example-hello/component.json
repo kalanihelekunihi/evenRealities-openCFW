@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "example-hello",
+  "title": "Example: boot counter in a dedicated RAM region",
+  "help": "Smallest useful component: an init hook, one option and one dedicated memory region. Copy it with `make community-new KIND=component ID=<name>`.",
+  "device": "g2",
+  "payload": "g2-apollo-main",
+  "author": "openCFW",
+  "license": "MIT",
+  "default": false,
+  "sources": ["main.c"],
+  "include_dirs": [],
+  "flags": [],
+  "depends": ["community-init-hook"],
+  "conflicts": [],
+  "provides": [],
+  "options": [
+    {"key": "STEP", "type": "int", "default": 1, "min": 1, "max": 255, "help": "Added to the counter on every boot."}
+  ],
+  "init": {"function": "example_hello_init", "priority": 100},
+  "resources": {
+    "tasks": [],
+    "heap_bytes": 0,
+    "memory": [{"name": "example_hello", "region": "SSRAM", "size": 4096}],
+    "irq": [],
+    "gpio": [],
+    "i2c": [],
+    "buses": [],
+    "ble": {"pb_services": [], "wsf_events": []},
+    "ui_apps": [],
+    "tinyframe_types": []
+  }
+}

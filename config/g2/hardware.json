@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "device": "g2",
+  "description": "Even Realities G2 hardware limits that `make config-check` enforces. Every number cites the repository reference it came from. Edit this file only when the reference changes.",
+  "payload": "g2-apollo-main",
+  "linker_script": "g2/src/apollo-main/link/g2-apollo-main.ld",
+  "cpu": {
+    "name": "Ambiq Apollo510B, Arm Cortex-M55",
+    "evidence": "g2/docs/reference/memory-map.md section 1; g2/src/sources.json profile g2-apollo-main-1",
+    "required_flags": ["-mthumb", "-mfloat-abi=hard", "-mfpu=fpv5-d16"],
+    "required_cpu": "-mcpu=cortex-m55+nomve",
+    "forbidden_flag_prefixes": ["-mcpu=", "-march=", "-mfloat-abi=", "-mfpu=", "-mthumb", "-marm", "--target=", "-fshort-enums", "-fno-short-enums", "-fshort-wchar"],
+    "rtos": {
+      "name": "FreeRTOS, heap_4",
+      "evidence": "g2/docs/reference/libraries.md; g2/config-recovered/freertos-kernel/g2-config/FreeRTOSConfig.h",
+      "max_priorities": 56,
+      "tick_rate_hz": 1024,
+      "heap_bytes": 192512,
+      "min_task_stack_bytes": 1024,
+      "community_heap_warn_fraction": 0.1,
+      "community_heap_error_fraction": 0.25
+    },
+    "irq": {
+      "evidence": "docs/hardware/g2-glasses.md section 3",
+      "count": 256,
+      "min_priority_value": 4,
+      "stock": {
+        "15": "UART0 (peer temple TinyFrame)",
+        "18": "UART3 (GX8002 codec control; inferred from IRQ = module + 15)",
+        "20": "MSPI0 (display panel)",
+        "21": "MSPI1 (NOR flash)",
+        "44": "I2S0 (codec audio)",
+        "48": "PDM0 (microphones)"
+      }
+    }
+  },
+  "memory": {
+    "evidence": "g2/src/apollo-main/link/g2-apollo-main.ld; g2/docs/reference/memory-map.md section 2; docs/hardware/g2-glasses.md section 8",
+    "regions": {
+      "ITCM": {"origin": "0x00000058", "length": "0x0003FFA8", "kind": "ram", "title": "ITCM (code that runs from RAM)", "reservable": false},
+      "MRAM": {"origin": "0x00438000", "length": "0x003C6000", "kind": "flash", "title": "MRAM main application image", "reservable": true, "reserve_align": "0x2000",
+               "note": "Ends at the bootloader update flag 0x007FE000. The linker script declares 0x003C8000 and asserts the image stays below the flag page."},
+      "DTCM": {"origin": "0x20000000", "length": "0x0007D000", "kind": "ram", "title": "DTCM (fast RAM: .data, FreeRTOS heap, pinned state)", "reservable": true, "reserve_align": "0x100"},
+      "STACK": {"origin": "0x2007D000", "length": "0x00002B00", "kind": "ram", "title": "Main stack (MSPLIM is fixed at 0x2007D000 by the reset handler)", "reservable": false},
+      "SSRAM": {"origin": "0x20080000", "length": "0x00300000", "kind": "ram", "title": "System SRAM (.bss, large buffers, frame buffers)", "reservable": true, "reserve_align": "0x1000"}
+    },
+    "warn_free_fraction": 0.02,
+    "fixed": [
+      {"name": "Ambiq secure bootloader", "start": "0x00400000", "end": "0x00410000", "space": "mram", "rule": "never written; not part of EVENOTA"},
+      {"name": "Even bootloader partition", "start": "0x00410000", "end": "0x00438000", "space": "mram", "rule": "the main image must not extend below 0x00438000; the bootloader jumps to the vector table there"},
+      {"name": "Bootloader update flag", "start": "0x007FE000", "end": "0x007FE010", "space": "mram", "rule": "shared with the bootloader; arming it without a staged image leaves the temple in the bootloader"},
+      {"name": "Uncharacterised MRAM tail", "start": "0x007FE010", "end": "0x007FF000", "space": "mram", "rule": "owner unknown; do not allocate"},
+      {"name": "Cordio bond records", "start": "0x007FF000", "end": "0x007FFA00", "space": "mram", "rule": "ten 256-byte rows shared across firmware versions"}
+    ],
+    "nor": {
+      "name": "MX25U25643G, 32 MiB, MSPI1, XIP window 0x80000000",
+      "size": "0x02000000",
+      "sector": "0x1000",
+      "partitions": [
+        {"name": "uncharacterised (resources, staged images)", "start": "0x00000000", "end": "0x01400000", "known": false},
+        {"name": "littlefs (/firmware /ota /user /log /audio)", "start": "0x01400000", "end": "0x01FC0000", "known": true},
+        {"name": "FlashDB kvdb (sysenv)", "start": "0x01FC0000", "end": "0x01FF8000", "known": true},
+        {"name": "FlashDB NVdb (factory calibration, MAC, serial)", "start": "0x01FF8000", "end": "0x02000000", "known": true}
+      ]
+    }
+  },
+  "ota": {
+    "evidence": "docs/hardware/g2-glasses.md sections 8.2 and 8.3; g2/docs/reference/bootloader-recovery-path.md",
+    "note": "The bootloader installs the main image from NOR storage, single slot, no rollback. Wired recovery also runs through the application. An image that boots but cannot receive an OTA cannot be replaced.",
+    "stock_main_image_bytes": 3523364,
+    "max_main_image_bytes": 3956736
+  },
+  "comms": {
+    "evidence": "g2/docs/reference/protocols.md; docs/hardware/g2-glasses.md sections 3 and 4",
+    "ble": {
+      "max_connections": 3,
+      "att_mtu": 247,
+      "acl_rx_bytes": 251,
+      "wsf_pool_bytes": 10560,
+      "transport_max_payload": 4096,
+      "transport_rx_contexts": 4,
+      "pb_services": {
+        "0x04": "notification", "0x05": "translate", "0x06": "teleprompt", "0x07": "even-ai",
+        "0x09": "setting", "0x0B": "conversate", "0x0C": "quicklist", "0x0E": "health",
+        "0x10": "onboarding", "0x30": "terminal", "0x80": "dev-config / pair-mgr / dev-setting",
+        "0x81": "glasses-case", "0x91": "ring",
+        "0xC0": "file/OTA command", "0xC1": "file/OTA command", "0xC2": "file/OTA command", "0xC3": "file/OTA command",
+        "0xC4": "file/OTA command", "0xC5": "file/OTA command", "0xC6": "file/OTA command", "0xC7": "file/OTA command"
+      },
+      "wsf_events": {"start": "0xA0", "end": "0xBC", "owner": "stock product BLE events"},
+      "provider_handles": {"first": "0x0824", "last": "0x08A4", "owner": "stock OTA/EUS/ESS/EFS/NUS provider handles (recorded for reference; not checked)"}
+    },
+    "ui_apps": {
+      "evidence": "g2/src/apollo-main/system/ui-registry/ui_registry_table.c",
+      "note": "UI registry ids. Stock uses 0x100..0x1FF; the generator reads the ids in use from the registry source."
+    },
+    "tinyframe": {"max_payload": 24576, "stock_types": {"0x0103": "BLE status", "0x0105": "charger SOC sync"}},
+    "i2c": {
+      "2": {"instance": "IOM2", "pads": [25, 26], "rate_hz": 400000, "devices": {"0x45": "OPT3007 ambient light"}},
+      "4": {"instance": "IOM4", "pads": [34, 35], "rate_hz": 1000000, "devices": {"0x69": "ICM-45608 IMU", "0x1E": "magnetometer (behind the IMU)"}},
+      "5": {"instance": "IOM5", "pads": [47, 48], "rate_hz": 400000, "devices": {"0x0C": "CY8C4046FNI touch"}},
+      "7": {"instance": "IOM7", "pads": [22, 23], "rate_hz": 400000, "devices": {"0x6B": "nPM1300", "0x6A": "BQ25180", "0x55": "BQ27427"}}
+    },
+    "reserved_buses": {
+      "IOM6": "SPI HCI to the EM9305 BLE controller",
+      "MSPI0": "display panel",
+      "MSPI1": "NOR flash (XIP)",
+      "UART0": "peer temple TinyFrame link",
+      "UART3": "GX8002 codec control and firmware load",
+      "I2S0": "codec audio",
+      "PDM0": "microphones"
+    },
+    "gpio": {
+      "pads_bonded": 96,
+      "stock": {
+        "4": "nPM1300 IRQ", "7": "board output", "9": "board output", "10": "board output", "11": "board output",
+        "15": "BLE controller", "16": "hardware-id ADC", "22": "I2C7 SCL", "23": "I2C7 SDA", "25": "I2C2 SCL", "26": "I2C2 SDA",
+        "27": "touch attention", "29": "GX8002 event", "34": "I2C4 SCL", "35": "I2C4 SDA", "38": "IMU INT1",
+        "45": "board output", "47": "I2C5 SCL", "48": "I2C5 SDA", "49": "MSPI1 CE0", "50": "PDM0", "51": "PDM0",
+        "64": "display (inferred)", "65": "display (inferred)", "66": "display (inferred)", "67": "display (inferred)",
+        "68": "board output", "69": "display (inferred)", "72": "display (inferred)", "73": "display (inferred)",
+        "93": "BLE controller", "95": "MSPI1 D0", "96": "MSPI1 D1", "97": "MSPI1 D2", "98": "MSPI1 D3",
+        "103": "MSPI1 SCK", "104": "MSPI1 DQS", "117": "BLE controller", "128": "board output", "129": "board output",
+        "134": "codec/sensor rail", "136": "BLE controller", "142": "board output", "143": "GX8002 power", "144": "board output",
+        "145": "buzzer PWM", "146": "GX8002 power", "147": "board output", "149": "BLE controller"
+      }
+    }
+  }
+}

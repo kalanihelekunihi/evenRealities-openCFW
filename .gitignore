@@ -15,6 +15,9 @@
 build/
 _build/
 
+# Local `make menuconfig` choices (tools/config). Generated inputs go to build/config/.
+/.config.json
+
 # Toolchain/host/probe build variants: build-linux, build-console-apple-a,
 # build-task3-linux-probe, ...
 build-*/

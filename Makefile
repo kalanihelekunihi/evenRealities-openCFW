@@ -59,6 +59,17 @@ help:
 	@echo 'R1 vendor archives: third-party/fetched/README.md; images: r1/blobs/official/*/PROVENANCE.md.'
 	@echo 'G2 targets need the official OTA blobs; see g2/blobs/official/*/PROVENANCE.md.'
 	@echo
+	@echo 'Configuration (G2 main application; docs/menuconfig.md):'
+	@echo '  menuconfig       choose components, dedicated flash/RAM regions and community code'
+	@echo '  defconfig        return .config.json to the stock configuration'
+	@echo '  config-show      print the values that differ from stock (ALL=1 for every key)'
+	@echo '  config-check     check the configuration against the G2 hardware limits (ELF=image for exact sizes)'
+	@echo '  config-deps      list every reference into the disabled components'
+	@echo '  config-generate  write the manifest, linker script and header under build/config/g2/'
+	@echo '  config-build     generate, compile and link the configured main image, then check it'
+	@echo '  config-test      unit tests for tools/config'
+	@echo '  community-list   community components and patches; community-new KIND=component|patch ID=name'
+	@echo
 	@echo 'Tooling:'
 	@echo '  tools            list the pinned analysis tools (tools/bootstrap)'
 	@echo '  cut-verify       reassemble every payload from its region manifest, byte-identically'
@@ -197,3 +208,30 @@ hybrid-test:
 .PHONY: coverage
 coverage:
 	$(PYTHON) tools/build/report_coverage.py "$(HYBRID_OUT)/coverage.json"
+
+# --- configuration (docs/menuconfig.md) --------------------------------------
+
+CONFIG_TOOL := $(PYTHON) tools/config/opencfw_config.py
+CONFIG_BUILD_OUT ?= build/config-build
+.PHONY: menuconfig defconfig config-show config-check config-deps config-generate config-build \
+        config-test community-list community-new
+menuconfig:
+	$(CONFIG_TOOL) menuconfig
+defconfig:
+	$(CONFIG_TOOL) defconfig
+config-show:
+	$(CONFIG_TOOL) show $(if $(ALL),--all)
+config-check:
+	$(CONFIG_TOOL) check $(if $(ELF),--elf "$(ELF)") $(if $(STRICT),--strict)
+config-deps:
+	$(CONFIG_TOOL) deps
+config-generate:
+	$(CONFIG_TOOL) generate
+config-build:
+	$(CONFIG_TOOL) build --out "$(CONFIG_BUILD_OUT)"
+config-test:
+	$(PYTHON) -m unittest discover -s tools/config -p 'test_*.py'
+community-list:
+	$(CONFIG_TOOL) community list
+community-new:
+	$(CONFIG_TOOL) community new "$(KIND)" "$(ID)"
