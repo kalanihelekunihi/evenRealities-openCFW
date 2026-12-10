@@ -22,8 +22,8 @@
 
 /* Stock build workspace: s200_ap510b_iar_git, except 2.2.8.4 and 2.2.10.10, which were built from
  * s200_ap510b_iar (every embedded source path; 2.2.9.22 is on _iar_git, 2.2.10.10 has 363 _iar paths
- * and no _iar_git one; 2.3.0.24 is back on _iar_git, 364 paths). Source path literals are written
- * G2_STOCK_ROOT "\\dir\\file.c". */
+ * and no _iar_git one; 2.3.0.24 is back on _iar_git, 364 paths; 2.3.2.14 too, 377 paths). Source path
+ * literals are written G2_STOCK_ROOT "\\dir\\file.c". */
 #if (G2_FW_AT_LEAST(2, 2, 8, 4) && !G2_FW_AT_LEAST(2, 2, 9, 22)) || \
     (G2_FW_AT_LEAST(2, 2, 10, 10) && !G2_FW_AT_LEAST(2, 3, 0, 24))
 #define G2_STOCK_ROOT "D:\\01_workspace\\s200_ap510b_iar"
@@ -73,6 +73,13 @@
 #define G2_FW_BUILD_TIME_SENSOR_HUB "17:12:31"                         /* 0x7C2958 */
 #define G2_FW_BUILD_TIME_MAIN_CONFIG "17:12:36"                        /* 0x7C3D14 */
 #define G2_FW_BUILD_TIME_CLI_SYSINFO "17:12:16"                        /* 0x7C4110 */
+#elif G2_FW_VERSION == G2_FW_CODE(2, 3, 2, 14)
+#define G2_FW_VERSION_STR "2.3.2.14"                                   /* 0x7EA42C, 0x7EA774, ... */
+#define G2_FW_GIT_DESCRIBE "dev/v2.3.2:v2.3.2.14-0-g2eb039414425"      /* 0x7A101C, 0x7A34AC */
+#define G2_FW_BUILD_DATE "Sep 29 2026"                                 /* 0x7EA780, 0x7EBC68, 0x7EC0E8 */
+#define G2_FW_BUILD_TIME_SENSOR_HUB "10:18:15"                         /* 0x7EA78C */
+#define G2_FW_BUILD_TIME_MAIN_CONFIG "10:18:01"                        /* 0x7EBC74 */
+#define G2_FW_BUILD_TIME_CLI_SYSINFO "10:17:58"                        /* 0x7EC0F4 */
 #else
 #error "G2_FW_VERSION names a stock release this tree does not reproduce yet"
 #endif

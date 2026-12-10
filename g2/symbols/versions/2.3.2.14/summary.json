@@ -1,0 +1,38 @@
+{
+ "old_version": "2.3.0.24",
+ "new_version": "2.3.2.14",
+ "old_image": {
+  "size": 3758688,
+  "sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5"
+ },
+ "new_image": {
+  "size": 3922604,
+  "sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c"
+ },
+ "code_end_old": "0x61bc2e",
+ "functions_all_rows": {
+  "unchanged": 61,
+  "moved": 8580,
+  "changed": 538,
+  "changed-const": 232,
+  "removed": 155,
+  "moved-ref": 10
+ },
+ "functions_code": {
+  "unchanged": 61,
+  "moved": 8579,
+  "changed": 538,
+  "changed-const": 232,
+  "removed": 155,
+  "moved-ref": 10
+ },
+ "added_bodies": 209,
+ "added_bytes": 155906,
+ "changed_bytes_old": 322316,
+ "strings": {
+  "old": 16539,
+  "new": 17387,
+  "added": 946,
+  "removed": 98
+ }
+}

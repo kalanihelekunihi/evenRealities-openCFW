@@ -1,0 +1,112 @@
+old_address	old_size	new_address	new_size	name	replaces	note
+0x0044AB40	724	0x0044AAB8	724	FUN_0044a9c0	0x0044AB40	prologue: functions.tsv paired 0x0044AC38; insns old 299 new 298 equal 272
+0x0045855E	482	0x0047EC6A	574	FUN_00458382	0x0045855E	prologue: functions.tsv removed; insns old 200 new 235 equal 160
+0x0045ECF8	2232	0x0045E214	2236	FUN_00463484	0x0045ECF8	prologue: functions.tsv paired 0x0045E6FC; insns old 814 new 815 equal 780
+0x0045F5B0	200	0x0045EAD0	204	FUN_0045f5b0	0x0045F5B0	prologue: functions.tsv paired 0x0045EB00; insns old 75 new 76 equal 74
+0x00462488	1326	0x00461ACC	1326	FUN_004668ec	0x00462488	prologue: functions.tsv paired 0x00461CA4; insns old 505 new 507 equal 482
+0x00463470	1712	0x00462CE0	1752	FUN_004678d4	0x00463470	prologue: functions.tsv paired 0x00462F68; insns old 621 new 639 equal 592
+0x00463C30	1304	0x004634C8	1292	FUN_00468414	0x00463C30	prologue: functions.tsv paired 0x004636F0; insns old 491 new 495 equal 447
+0x0046416A	702	0x004639F6	702	FUN_0046894e	0x0046416A	prologue: functions.tsv paired 0x00463B48; insns old 259 new 259 equal 252
+0x00464604	546	0x00463E90	546	FUN_00468de8	0x00464604	prologue: functions.tsv paired 0x00463F8C; insns old 210 new 210 equal 198
+0x0046C5B0	100	0x0046CC6E	110	setting_handle_silent_mode_setting	0x0046C5B0	prologue: functions.tsv paired 0x0046CCA0; insns old 39 new 44 equal 38
+0x0046D1D8	226	0x0046D8B0	264	setting_page_event_handler	0x0046D1D8	prologue: functions.tsv paired 0x0046D780; insns old 92 new 110 equal 91
+0x00474CEC	1872	0x004753CC	1872	FUN_00473f82	0x00474CEC	prologue: functions.tsv paired 0x00475640; insns old 728 new 726 equal 654
+0x00478CC0	148	0x004DE47C	148	RING_GlassesHeartbeatProcess	0x00478CC0	prologue: functions.tsv removed; insns old 53 new 53 equal 52
+0x00478D54	138	0x004DE510	138	RING_TouchAlgoReportTimeProcess	0x00478D54	prologue: functions.tsv removed; insns old 49 new 49 equal 48
+0x00479012	154	0x004DE85C	154	RING_SetPhyProcess	0x00479012	prologue: functions.tsv removed; insns old 64 new 64 equal 63
+0x004790B8	98	0x004DE902	98	RING_CmdHID	0x004790B8	prologue: functions.tsv removed; insns old 36 new 36 equal 35
+0x0047911A	316	0x004DE964	316	RING_CmdTouchUpdata	0x0047911A	prologue: functions.tsv removed; insns old 135 new 135 equal 134
+0x00479256	246	0x004DEAA0	246	RING_CmdBatteryReport	0x00479256	prologue: functions.tsv removed; insns old 85 new 85 equal 83
+0x0047935E	226	0x004DEBA8	226	RING_CmdWearStatus	0x0047935E	prologue: functions.tsv removed; insns old 85 new 85 equal 83
+0x00479440	828	0x004DEC8A	842	RING_CmdPackageParse	0x00479440	prologue: functions.tsv removed; insns old 346 new 356 equal 254
+0x0047D6CC	1204	0x0047D30C	1204	FUN_0047d6cc	0x0047D6CC	prologue: functions.tsv paired 0x0047D46C; insns old 515 new 509 equal 372
+0x004882D6	1236	0x00488EC2	1334	FUN_00486b3e	0x004882D6	prologue: functions.tsv paired 0x00489032; insns old 531 new 574 equal 417
+0x004A571A	404	0x004A017A	400	SVC_ANCC_AddNotification	0x004A571A	prologue: functions.tsv paired 0x004A020C; insns old 146 new 146 equal 142
+0x004AEF1A	324	0x004A9A42	324	FUN_004ae7a6	0x004AEF1A	prologue: functions.tsv paired 0x004A9AA4; insns old 126 new 126 equal 124
+0x004AF170	2384	0x004A9C98	2384	FUN_004ae9fc	0x004AF170	prologue: functions.tsv paired 0x004AA0E4; insns old 883 new 881 equal 795
+0x004AFAC0	472	0x004AA5E8	472	FUN_004afac0	0x004AFAC0	prologue: functions.tsv paired 0x004AA6F0; insns old 185 new 183 equal 161
+0x004B0A10	1320	0x004AB538	1320	FUN_004b029c	0x004B0A10	prologue: functions.tsv paired 0x004AB838; insns old 511 new 508 equal 428
+0x004B4720	364	0x004AF21C	336	FUN_004b3d18	0x004B4720	fnstr: functions.tsv removed; insns old 134 new 120 equal 105
+0x004B491C	1504	0x004AF3F8	1504	FUN_004b3f14	0x004B491C	fnstr: functions.tsv removed; insns old 566 new 568 equal 501
+0x004B58F0	1804	0x004B0500	1816	FUN_004b3020	0x004B58F0	prologue: functions.tsv paired 0x004B0778; insns old 674 new 676 equal 560
+0x004BC908	802	0x004B9134	872	FUN_004b99e8	0x004BC908	prologue: functions.tsv paired 0x004B9150; insns old 301 new 338 equal 293
+0x004BCC64	72	0x004B94D6	70	FUN_004b9d44	0x004BCC64	prologue: functions.tsv paired 0x004B94F6; insns old 31 new 31 equal 30
+0x004CB4C6	5490	0x004C833E	5490	FUN_004c8482	0x004CB4C6	prologue: functions.tsv paired 0x004C83F4; insns old 2019 new 2015 equal 1892
+0x004D8334	508	0x004D51AC	508	_ancsAnccAttrCback	0x004D8334	prologue: functions.tsv paired 0x004D5248; insns old 201 new 202 equal 165
+0x004DE418	576	0x00521DDC	576	APP_BleRingSendDataMsg	0x004DE418	prologue: functions.tsv removed; insns old 260 new 260 equal 160
+0x004DE754	252	0x00558CFC	256	_thread_msg_handler	0x004DE754	prologue: functions.tsv removed; insns old 105 new 107 equal 103
+0x004DE850	256	0x00558DFC	256	app_ring_enable_touch	0x004DE850	prologue: functions.tsv removed; insns old 89 new 89 equal 89
+0x004DE950	78	0x00558EFC	78	app_ring_disable_touch	0x004DE950	prologue: functions.tsv removed; insns old 26 new 26 equal 26
+0x004DE99E	76	0x00558F4A	76	_ring_enable_pair	0x004DE99E	prologue: functions.tsv removed; insns old 25 new 25 equal 25
+0x004DE9EA	768	0x00558F96	768	_thread_notify_event_handler	0x004DE9EA	prologue: functions.tsv removed; insns old 256 new 256 equal 256
+0x004DECEA	152	0x00559296	152	_thread_exit	0x004DECEA	prologue: functions.tsv removed; insns old 58 new 58 equal 58
+0x004DED82	78	0x0055932E	78	Thread_SendEvtToRingTask	0x004DED82	prologue: functions.tsv removed; insns old 31 new 31 equal 31
+0x004DF5AA	228	0x00563BC2	228	INPM_TouchTracepoint	0x004DF5AA	prologue: functions.tsv removed; insns old 80 new 80 equal 79
+0x004DF68E	1386	0x00563CA6	1360	INPM_EventRecvHandler	0x004DF68E	prologue: functions.tsv removed; insns old 538 new 549 equal 347
+0x004DFBF8	364	0x00532650	364	DEV_ResourceInit	0x004DFBF8	prologue: functions.tsv removed; insns old 125 new 125 equal 121
+0x004DFDDC	140	0x00532834	140	DEV_MessageProcesser	0x004DFDDC	prologue: functions.tsv removed; insns old 54 new 54 equal 53
+0x004DFE68	132	0x005328C0	132	DEV_SendMessage	0x004DFE68	prologue: functions.tsv removed; insns old 51 new 51 equal 50
+0x004DFFCC	92	0x00532A24	92	DEV_RingBatteryReportProcess	0x004DFFCC	prologue: functions.tsv removed; insns old 33 new 33 equal 32
+0x004E00EC	308	0x00532B44	322	DEV_CheckBatInfo	0x004E00EC	prologue: functions.tsv removed; insns old 116 new 126 equal 85
+0x004E0220	516	0x00532C86	516	FUN_004dc34c	0x004E0220	prologue: functions.tsv removed; insns old 212 new 212 equal 211
+0x004E0424	148	0x00532E8A	148	DEV_CheckBoxOtaTimeout	0x004E0424	prologue: functions.tsv removed; insns old 54 new 54 equal 53
+0x004E05FC	72	0x00533064	80	device_mgr_fn_004c6a56	0x004E05FC	prologue: functions.tsv removed; insns old 27 new 31 equal 27
+0x004EE778	200	0x004EF850	216	system_close_handle_scroll_down	0x004EE778	prologue: functions.tsv paired 0x004EF8A6; insns old 76 new 79 equal 55
+0x004FE864	3392	0x004FFE62	3414	FUN_004fe864	0x004FE864	fnstr: functions.tsv removed; insns old 1305 new 1308 equal 1016
+0x00503418	344	0x00504FB4	356	StockInputEventHandler	0x00503418	prologue: functions.tsv paired 0x00505040; insns old 145 new 151 equal 144
+0x00518774	3336	0x0051D6D8	3384	FUN_005139b0	0x00518774	prologue: functions.tsv removed; insns old 1241 new 1251 equal 1102
+0x005230D6	3890	0x00528C0A	3898	FUN_005230d6	0x005230D6	prologue: functions.tsv removed; insns old 1502 new 1499 equal 1393
+0x00524D9A	2370	0x0052A19E	2422	FUN_0051ec16	0x00524D9A	prologue: functions.tsv removed; insns old 884 new 903 equal 871
+0x0052570E	978	0x0052AB46	1066	FUN_0051f58a	0x0052570E	prologue: functions.tsv paired 0x0052ABCC; insns old 398 new 434 equal 378
+0x00559222	94	0x0058714E	94	AUD_CodecAudioCheckTimerStart	0x00559222	prologue: functions.tsv removed; insns old 33 new 33 equal 32
+0x005592A8	170	0x005871D4	170	AUD_ThreadInit	0x005592A8	prologue: functions.tsv removed; insns old 59 new 59 equal 57
+0x00559352	260	0x0058727E	260	AUD_ResourceInit	0x00559352	prologue: functions.tsv removed; insns old 91 new 91 equal 88
+0x0055948E	130	0x005873BC	128	AUD_ThreadHandler	0x0055948E	fnstr: functions.tsv removed; insns old 44 new 43 equal 42
+0x00559510	140	0x0058743C	140	AUD_MessageProcesser	0x00559510	prologue: functions.tsv removed; insns old 54 new 54 equal 53
+0x0055959C	122	0x005874C8	122	AUD_SendMessage	0x0055959C	prologue: functions.tsv removed; insns old 45 new 45 equal 44
+0x00559656	370	0x00587582	370	AUD_PdmCtr	0x00559656	prologue: functions.tsv removed; insns old 140 new 140 equal 138
+0x00559A2E	474	0x0058795E	474	AUD_CodecIntNotify	0x00559A2E	fnstr: functions.tsv removed; insns old 174 new 174 equal 163
+0x00559C22	146	0x00587B52	146	AUD_PeerSyncMsg	0x00559C22	fnstr: functions.tsv removed; insns old 58 new 58 equal 56
+0x00562F7C	414	0x00567D92	404	FUN_0055d338	0x00562F7C	fnstr: functions.tsv paired 0x00567DF6; insns old 154 new 148 equal 141
+0x00563888	1988	0x00568994	1988	navigation_ui_startup_page_create	0x00563888	prologue: functions.tsv paired 0x00568BC6; insns old 687 new 687 equal 669
+0x00572E8A	904	0x00578392	912	FUN_0056ceda	0x00572E8A	prologue: functions.tsv removed; insns old 325 new 327 equal 318
+0x00575534	1412	0x0057AA88	1556	FUN_0056f584	0x00575534	fnstr: functions.tsv paired 0x0057AC04; insns old 505 new 558 equal 454
+0x00596EFE	582	0x005AF73E	582	get_firmware_package_version	0x00596EFE	prologue: functions.tsv removed; insns old 223 new 225 equal 203
+0x00597AD4	1320	0x005B0314	1320	download_bootimg_stage2	0x00597AD4	prologue: functions.tsv removed; insns old 468 new 468 equal 407
+0x00598E60	48	0x005BC830	48	gx8002_i2s_isr	0x00598E60	prologue: functions.tsv removed; insns old 18 new 18 equal 18
+0x00598E90	180	0x005BC860	180	DRV_Gx8002_PowerOn	0x00598E90	prologue: functions.tsv removed; insns old 66 new 66 equal 66
+0x00598F44	154	0x005BC914	154	DRV_Gx8002_PowerOff	0x00598F44	prologue: functions.tsv removed; insns old 62 new 62 equal 62
+0x00598FE4	216	0x005BC9B4	216	DRV_Gx8002_I2SInit	0x00598FE4	prologue: functions.tsv removed; insns old 84 new 84 equal 84
+0x005990BC	172	0x005BCA8C	172	DRV_Gx8002_I2SDeinit	0x005990BC	fnstr: functions.tsv removed; insns old 68 new 68 equal 68
+0x00599168	46	0x005BCB38	46	gx8002_i2s_rx_buffer_get	0x00599168	prologue: functions.tsv removed; insns old 19 new 19 equal 19
+0x005992C8	568	0x005AC158	568	SVC_Lc3EncodeMono	0x005992C8	prologue: functions.tsv removed; insns old 206 new 206 equal 202
+0x00599500	344	0x005AC390	344	SVC_PcmAppRegister	0x00599500	prologue: functions.tsv removed; insns old 130 new 130 equal 127
+0x00599658	296	0x005AC4E8	296	SVC_PcmAppUnregister	0x00599658	prologue: functions.tsv removed; insns old 112 new 112 equal 109
+0x0059998A	260	0x005AC7D2	260	create_new_file	0x0059998A	prologue: functions.tsv removed; insns old 114 new 114 equal 113
+0x00599A8E	98	0x005AC8D6	98	check_file_path	0x00599A8E	prologue: functions.tsv removed; insns old 39 new 39 equal 38
+0x00599BB8	286	0x005ACA00	286	SVC_PcmRecoderProcess	0x00599BB8	prologue: functions.tsv removed; insns old 121 new 121 equal 119
+0x0059F754	156	0x005A48D8	156	prvCommand_audm	0x0059F754	prologue: functions.tsv paired 0x005A486A; insns old 60 new 60 equal 59
+0x005A78A4	2768	0x005B33A0	3160	FUN_005a161c	0x005A78A4	fnstr: functions.tsv removed; insns old 1070 new 1207 equal 928
+0x005AA7BE	5158	0x005B6592	5490	FUN_0059137a	0x005AA7BE	fnstr: functions.tsv removed; insns old 1948 new 2061 equal 1555
+0x005ABC0E	396	0x005B17B0	396	teleprompt_machine_handler	0x005ABC0E	fnstr: functions.tsv paired 0x005B6904; insns old 145 new 145 equal 140
+0x005AC2E0	78	0x005B1EEE	78	teleprompt_action_app_resume	0x005AC2E0	fnstr: functions.tsv paired 0x005B6A70; insns old 28 new 28 equal 27
+0x005AC32E	142	0x005B1F3C	140	FUN_00593008	0x005AC32E	prologue: functions.tsv removed; insns old 51 new 51 equal 49
+0x005AC4DA	166	0x005B2180	170	teleprompt_action_page_data	0x005AC4DA	prologue: functions.tsv paired 0x005B6D70; insns old 64 new 64 equal 60
+0x005AC5D4	396	0x005B2290	396	teleprompt_action_ai_sync	0x005AC5D4	prologue: functions.tsv paired 0x005B70C8; insns old 144 new 144 equal 130
+0x005B0F56	336	0x005C173A	340	algo_front_data_preprocess	0x005B0F56	fnstr: functions.tsv removed; insns old 110 new 110 equal 104
+0x005B10A6	342	0x005C188E	336	SVC_SSRProcess	0x005B10A6	fnstr: functions.tsv removed; insns old 120 new 118 equal 105
+0x005B1250	728	0x005C1A30	728	service_algo_cross_correlation	0x005B1250	prologue: functions.tsv removed; insns old 233 new 233 equal 233
+0x005B1528	88	0x005C1D08	88	service_algo_source_angle	0x005B1528	prologue: functions.tsv removed; insns old 30 new 30 equal 30
+0x005CC904	3388	0x005DD3F2	3234	FUN_005c71b0	0x005CC904	fnstr: functions.tsv paired 0x005DDBD4; insns old 1318 new 1260 equal 1071
+0x005CFE34	356	0x005DED86	372	conversate_prep_note_line_layout_rebuild	0x005CFE34	prologue: functions.tsv removed; insns old 135 new 140 equal 124
+0x005CFF98	90	0x005DEEFA	90	conversate_prep_note_layout_rebuild	0x005CFF98	prologue: functions.tsv removed; insns old 33 new 33 equal 32
+0x005CFFF2	336	0x005DEF54	336	conversate_transcribe_data_update	0x005CFFF2	fnstr: functions.tsv removed; insns old 113 new 113 equal 112
+0x005D0142	86	0x005DF0A4	88	conversate_transcribe_data_deinit	0x005D0142	prologue: functions.tsv removed; insns old 29 new 29 equal 28
+0x005D01AC	92	0x005DF110	94	conversate_prep_note_list_data_update	0x005D01AC	fnstr: functions.tsv removed; insns old 32 new 32 equal 31
+0x005D0222	234	0x005DF188	248	conversate_prep_note_data_update	0x005D0222	fnstr: functions.tsv removed; insns old 82 new 88 equal 63
+0x005D2268	680	0x005E2F08	680	FUN_005ccb14	0x005D2268	fnstr: functions.tsv paired 0x005E2FCC; insns old 297 new 306 equal 189
+0x005EC30C	696	0x00602AD0	696	FUN_005ec30c	0x005EC30C	fnstr: functions.tsv paired 0x00602B68; insns old 299 new 305 equal 194
+0x005EC8CA	1006	0x0060308E	1006	FUN_005e6736	0x005EC8CA	fnstr: functions.tsv paired 0x006031C0; insns old 420 new 417 equal 360
+0x00601AF8	690	0x006190E4	690	FUN_00601af8	0x00601AF8	prologue: functions.tsv paired 0x006191C4; insns old 255 new 255 equal 253
+0x006075B6	1030	0x0061EC7E	1030	FUN_006075b6	0x006075B6	prologue: functions.tsv paired 0x0061EE60; insns old 410 new 398 equal 350
+0x0060D9E8	2840	0x006250B4	3036	FUN_00606758	0x0060D9E8	fnstr: functions.tsv paired 0x0062540A; insns old 1085 new 1158 equal 946
