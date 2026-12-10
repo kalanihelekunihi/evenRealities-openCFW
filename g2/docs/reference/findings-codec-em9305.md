@@ -361,7 +361,13 @@ cumulative byte offset through its flash descriptor. Its default
 descriptor uses the supplied offset directly, and its writer splits at
 256-byte page boundaries. A software flash model reproduced all three
 model-read spans for every release.
-[Cross-release flash placement evidence](../../evidence/g2-codec-install-readback-by-release.json)
+
+The stock file reader also selected the exact type-2 span from each
+release's authenticated FWPK under a modeled filesystem. Flipping one
+data bit while keeping the recorded CRC caused every reader to reject
+the image, release both buffers, and close the file. The accepted
+payload hashes match the flash transmitter's output.
+[Cross-release package, transmitter, and flash placement evidence](../../evidence/g2-codec-install-readback-by-release.json)
 
 **XIP data tail from `0x1020a8aa`.** Ghidra labels 23 data items here as
 "functions" (static):

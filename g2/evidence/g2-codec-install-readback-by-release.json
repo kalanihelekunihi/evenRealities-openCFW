@@ -12,6 +12,13 @@
     "cases": 20,
     "negative_case": "Failed first chunk finish-token check. The first chunk reaches the boundary without a second chunk or success return."
   },
+  "package_reader_replay": {
+    "engine": "Unicorn ARM Thumb M-class",
+    "executed": "Authenticated load_firmware_from_package body reads the complete type-1 and type-2 records in every release. The selected type-2 bytes match the stock transmitter payload by SHA-256.",
+    "modeled_calls": "Read-only in-memory file, heap, buffer operations, logging state, and independent IEEE CRC-32 implementation at the CRC callback.",
+    "cases": 20,
+    "negative_case": "Flip one data bit in the type-2 image while preserving the stored CRC. Every run reads the same spans, rejects the changed checksum, releases both allocations, closes the modeled file, and clears the stored flash pointer."
+  },
   "codec_stage2": {
     "sha256": "4aacc9e5bf45001bef99785b62302e88bd0b5e6bf4d6186fd7033b1eaeb05b0d",
     "route": "The common UART stage-2 parser passes the decimal base and cumulative offset to the stock descriptor. Its zero optional translator slot selects identity; the direct write callback checks flash bounds before the paged writer.",
@@ -124,6 +131,105 @@
         "native_crc32": "456cdac2",
         "result": "0xffffffff"
       },
+      "package_reader": {
+        "stock_function_span": [
+          "0x577d7c",
+          "0x578530"
+        ],
+        "stock_function_sha256": "1e7cd6eea53b6a79aff2beb6ef7df4c9d2eb16d063e9a08da3213b7fc27392a2",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 287808,
+          "flash_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "c2da6c45"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 287808,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "b5dd5cd3"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
+      },
       "receiver_route_model": {
         "page_program_count": 1125,
         "final_checksum": "c2da6c45",
@@ -183,6 +289,105 @@
         "stream_sha256": "d93b67581695cf338ee058718e51c71f5a5e54b024faa4f8aecf72809d792082",
         "native_crc32": "456cdac2",
         "result": "0xffffffff"
+      },
+      "package_reader": {
+        "stock_function_span": [
+          "0x57d148",
+          "0x57d8fc"
+        ],
+        "stock_function_sha256": "06063c6eea54083d009849e9f4fd6160995cacae0b3963d697be652c3212f6e2",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 287808,
+          "flash_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "c2da6c45"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 287808,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "b5dd5cd3"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
       },
       "receiver_route_model": {
         "page_program_count": 1125,
@@ -244,6 +449,105 @@
         "native_crc32": "456cdac2",
         "result": "0xffffffff"
       },
+      "package_reader": {
+        "stock_function_span": [
+          "0x57d16c",
+          "0x57d920"
+        ],
+        "stock_function_sha256": "69212329fbcdb862254f0078c3fcc07379744f7d07cab9b5c42c3816c747d1b1",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 287808,
+          "flash_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "c2da6c45"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 287808,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "b5dd5cd3"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
+      },
       "receiver_route_model": {
         "page_program_count": 1125,
         "final_checksum": "c2da6c45",
@@ -303,6 +607,105 @@
         "stream_sha256": "d93b67581695cf338ee058718e51c71f5a5e54b024faa4f8aecf72809d792082",
         "native_crc32": "456cdac2",
         "result": "0xffffffff"
+      },
+      "package_reader": {
+        "stock_function_span": [
+          "0x590520",
+          "0x590cd4"
+        ],
+        "stock_function_sha256": "6ee43d747dc34cae95e4c819802e3d46dfbdb95763ff71b93ec0e1572b68c9c6",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 287808,
+          "flash_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "c2da6c45"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 287808,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "b5dd5cd3"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
       },
       "receiver_route_model": {
         "page_program_count": 1125,
@@ -364,6 +767,105 @@
         "native_crc32": "456cdac2",
         "result": "0xffffffff"
       },
+      "package_reader": {
+        "stock_function_span": [
+          "0x593124",
+          "0x5938d8"
+        ],
+        "stock_function_sha256": "b37152b2645ca358f785eb15d777651ed60ea100d3af7982ff8cff2a97f4a5b5",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 287808,
+          "flash_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "c2da6c45"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 287808,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "b5dd5cd3"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
+      },
       "receiver_route_model": {
         "page_program_count": 1125,
         "final_checksum": "c2da6c45",
@@ -423,6 +925,105 @@
         "stream_sha256": "d93b67581695cf338ee058718e51c71f5a5e54b024faa4f8aecf72809d792082",
         "native_crc32": "456cdac2",
         "result": "0xffffffff"
+      },
+      "package_reader": {
+        "stock_function_span": [
+          "0x5966b0",
+          "0x596e64"
+        ],
+        "stock_function_sha256": "b7283b4e2abac194fb76a88fd856e86ff06d899aad331caba1a239ce8f91cb65",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 287808,
+          "flash_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "c2da6c45"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 287808,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "b5dd5cd3"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
       },
       "receiver_route_model": {
         "page_program_count": 1125,
@@ -484,6 +1085,105 @@
         "native_crc32": "456cdac2",
         "result": "0xffffffff"
       },
+      "package_reader": {
+        "stock_function_span": [
+          "0x5aeef0",
+          "0x5af6a4"
+        ],
+        "stock_function_sha256": "08a8fd3a1b8a105f0a93fda8cb2b5e4e43c57b93986b5b2a4977db3fc92a2e61",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 287808,
+          "flash_sha256": "60adadb83f3cc544c4f80729b01c20d5f94dc54dcbca254f7e7ca3f45b1b115f",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "c2da6c45"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 287808,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              287808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "b5dd5cd3"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
+      },
       "receiver_route_model": {
         "page_program_count": 1125,
         "final_checksum": "c2da6c45",
@@ -543,6 +1243,105 @@
         "stream_sha256": "6c1dc6d9cf71d84ca4739c963e3c3ead25c8c8125bae31aa2fe167599dedd0e0",
         "native_crc32": "60bf5001",
         "result": "0xffffffff"
+      },
+      "package_reader": {
+        "stock_function_span": [
+          "0x599208",
+          "0x5999bc"
+        ],
+        "stock_function_sha256": "a74cf86df3c79ae3de2824b7d9be06cd9bfa21b1ec4eb72a8c27aa1d3235526b",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 290808,
+          "flash_sha256": "586377db58d8b7d494dfcaa23e5be2b8b036966cef75eef4755e065d38f38ecd",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              290808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "0150bf60"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 290808,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              290808
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "76578ff6"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
       },
       "receiver_route_model": {
         "page_program_count": 1136,
@@ -604,6 +1403,105 @@
         "native_crc32": "fc1c7344",
         "result": "0xffffffff"
       },
+      "package_reader": {
+        "stock_function_span": [
+          "0x59b030",
+          "0x59b7e4"
+        ],
+        "stock_function_sha256": "03bf76e84ca66ec9914784ba0433a027e39ad6b21065cf4c9ee2b1edf66de836",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 291064,
+          "flash_sha256": "844271176d370e4d915cb2ab0b62d1f221a5925b3f60571f8f680ac918c9dce5",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              291064
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "44731cfc"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 291064,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              291064
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "33742c6a"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
+      },
       "receiver_route_model": {
         "page_program_count": 1137,
         "final_checksum": "44731cfc",
@@ -664,6 +1562,105 @@
         "native_crc32": "1d76bf2f",
         "result": "0xffffffff"
       },
+      "package_reader": {
+        "stock_function_span": [
+          "0x5a3168",
+          "0x5a391c"
+        ],
+        "stock_function_sha256": "4ea66425e06f4e6f4e880dd623af06d900814cc926e3e71747114b0c1b72c6ca",
+        "accepted": {
+          "result": "0x0",
+          "flash_length": 291600,
+          "flash_sha256": "4a2246198a2bc379e8c6c66e6269de945a4899a4bea1a314ea56c7e15b2b4c49",
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              291600
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "2fbf761d"
+          ],
+          "remaining_allocations": 2,
+          "file_open_at_return": false
+        },
+        "crc_rejected": {
+          "result": "0xffffffff",
+          "flash_length": 291600,
+          "flash_sha256": null,
+          "file_reads": [
+            [
+              "read",
+              0,
+              16
+            ],
+            [
+              "read",
+              16,
+              16
+            ],
+            [
+              "read",
+              32,
+              16
+            ],
+            [
+              "seek",
+              48
+            ],
+            [
+              "read",
+              48,
+              38236
+            ],
+            [
+              "seek",
+              38284
+            ],
+            [
+              "read",
+              38284,
+              291600
+            ]
+          ],
+          "compared_crc32": [
+            "307e8a10",
+            "58b8468b"
+          ],
+          "remaining_allocations": 0,
+          "file_open_at_return": false
+        }
+      },
       "receiver_route_model": {
         "page_program_count": 1140,
         "final_checksum": "2fbf761d",
@@ -673,7 +1670,7 @@
     }
   },
   "limits": [
-    "The Apollo replay seeds the authenticated type-2 image as the selected file segment. It does not exercise the whole service boot or filesystem path.",
+    "Apollo file-reader and transmitter replays run separately and match at the type-2 payload hash. The complete service boot and actual storage are outside the replay.",
     "The codec UART stage-2 dispatch and page write mapping are statically inspected. The NOR image and readback are software models with successful descriptor setup and writes.",
     "Physical flash state, UART timing, and accelerator execution remain unverified."
   ]
