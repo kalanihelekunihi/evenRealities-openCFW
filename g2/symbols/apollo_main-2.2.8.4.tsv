@@ -5812,7 +5812,9 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00545B82	0x00546510	2446	lv_draw_ambiq_box_shadow	ambiq-lvgl/src/draw/ambiq/lv_draw_ambiq_box_shadow.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00545B5E	14acfdffe41e49f8c440815f1e4511fc175f06c06d104997c9ce2dab010cb349
 0x00546528	0x0054653A	18	lv_area_copy	LVGL/src/misc/lv_area.h	Strong	2.2.8.4: moved from 2.2.7.14 0x00546504	f73e45d66d1de715a1cb3942d89782eb1b96f870340fc063782c50ee367fc9a6
 0x0054653C	0x00546A00	1220	lv_draw_ambiq_mask_rect	ambiq-lvgl/src/draw/ambiq/lv_draw_ambiq_mask_rect.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00546518	0860fcefd6667a7f6e9aeb6b03f5f46c00956d25844df73fe60782f60952cfcb
-0x00546A1C	0x00546ACA	174	FUN_005469f8		Unverified	2.2.8.4: moved from 2.2.7.14 0x005469F8	7929126ef1eda34c7ef63534c04d6facfbdb97cd99299cfa6420bdcff1e7b054
+0x00546A1C	0x00546A50	52	flashdb_trace_window_take	g2/src/apollo-main/drivers/flash/fal-norflash/fal-norflash-read.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005469F8	9bcb3ebf186b2bb4b2df20b26128075f41e1b9e1fb9f56fffd95f67a18ad3997
+0x00546A50	0x00546A94	68	flashdb_trace_op_error	g2/src/apollo-main/drivers/flash/fal-norflash/fal-norflash-read.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00546A2C	efb24042b70a02793b788358c9c08291eecea305feac4b9299e2c0cef67b740e
+0x00546A94	0x00546ACA	54	flashdb_trace_kv_error	g2/src/apollo-main/drivers/flash/fal-norflash/fal-norflash-read.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00546A70	7fe29b80cd7db32d4202a372067e19b091c491c3e0e5adc78a0c972fbe2b261b
 0x00546ACA	0x00546ACE	4	_flashDBInit	g2-service-db-api	Strong	2.2.8.4: moved from 2.2.7.14 0x00546AA6	a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4
 0x00546ACE	0x00546B30	98	_flashDBRead	g2-service-db-api	Inferred	2.2.8.4: moved from 2.2.7.14 0x00546AAA	17b68084be3e5833e0ecfbceb2a48c05f68f6704805f8617684ce81e22ee1e57
 0x00546B30	0x00546B92	98	_flashDBWrite	g2-service-db-api	Inferred	2.2.8.4: moved from 2.2.7.14 0x00546B0C	75f2640f2bd3100745253929b31038141e96e55f178477239f4fb88a22d4435e

@@ -246,6 +246,12 @@ and `0x00516308`. Each boundary is `0x24` later in 2.2.8.4;
 the names remain generic pending semantic review.
 [PMIC callback boundary review](../../evidence/g2-apollo-pmic-callback-boundary-review.json)
 
+The 2.2.8.4 FlashDB trace aggregate
+`0x00546A1C..0x00546ACA` contains three separately returning
+helpers. Their boundaries and order match the reviewed 2.2.7.14
+helpers shifted by `0x24`.
+[2.2.8.4 FlashDB boundary review](../../evidence/g2-apollo-2284-flashdb-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
