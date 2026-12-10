@@ -26,6 +26,10 @@ static const char push_lock[]="[fw_evt_loop_push_delayed]fw_event lock fail";
 static const char push_lock_short[]="[evtloop][fw_evt_loop_push_delayed]fw_event lock fail";
 static const char push_unlock[]="[fw_evt_loop_push_delayed]fw_event unlock fail";
 static const char push_unlock_short[]="[evtloop][fw_evt_loop_push_delayed]fw_event unlock fail";
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char push_full[]="[fw_evt_loop_push_delayed]table full(%d), event 0x%x dropped";
+static const char push_full_short[]="[evtloop][fw_evt_loop_push_delayed]table full(%d), event 0x%x dropped";
+#endif
 static const char remove_wait[]="fw_evt_loop_thread_id == NULL\r\n";
 static const char remove_wait_short[]="[evtloop]fw_evt_loop_thread_id == NULL\r\n";
 static const char remove_lock[]="[fw_evt_loop_remove_delayed]fw_event lock fail";
@@ -39,6 +43,7 @@ static void log_error(const char *function,uint32_t line,const char *message,con
         (void)compressed_log_output(0x04000000u,short_message,short_message);
 }
 /* Stock 0x0047697E (fw_event_loop_push_delayed) */
+/* 2.3.0.24 0x458be6 (fw_evt_loop_push_delayed): a full table logs line 275 with the dropped callback; unlock line 278 */
 void audio_event_loop_push_delayed(void (*callback)(void),uint32_t argument,uint32_t delay) {
     if(audio_event_loop_thread_handle==0) {
         log_error(push_function,239u,push_wait,push_wait_short);
@@ -60,6 +65,14 @@ void audio_event_loop_push_delayed(void (*callback)(void),uint32_t argument,uint
         elapsed=g2_flashdb_candidate_tick()-audio_event_loop_base_tick;
         audio_event_loop_delayed_slots[128u+index]=elapsed+delay;
     }
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    else {
+        if((audio_log_flags()&2u)!=0u)
+            audio_log_extended(1u,module,path,push_function,275u,push_full,64u,(uint32_t)(uintptr_t)callback);
+        if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
+            (void)compressed_log_output(0x04800000u,push_full_short,push_full_short,64u,(uint32_t)(uintptr_t)callback);
+    }
+#endif
     if(audio_file_mutex_release(mutex)!=0)
         log_error(push_function,G2_FW_SINCE(2, 3, 0, 24, 278u, 272u),push_unlock,push_unlock_short);
     if(index<64u) {

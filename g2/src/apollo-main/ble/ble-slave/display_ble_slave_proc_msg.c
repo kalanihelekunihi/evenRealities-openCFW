@@ -246,6 +246,7 @@ static uint8_t ble_slave_close_stage_46e188(uint8_t reason)
 }
 #endif
 /* Stock 0x0046E098 (_bleSlaveProcMsg); 2.2.7.14 0x46e748 (functions.tsv lists it from 0x46eb06) */
+/* 2.3.0.24 0x472590 (_bleSlaveProcMsg, row FUN_00472088): app events from 0xba up move by one (0xc7/0xcc etc.) */
 void audio_ble_adv_message_preprocess(void *raw) {
  uint8_t *m=(uint8_t *)raw;
  uint8_t event=m[2u],emit=0u,dm,app,id;

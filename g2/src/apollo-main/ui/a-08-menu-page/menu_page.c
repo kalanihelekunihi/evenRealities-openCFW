@@ -1163,6 +1163,7 @@ static void menu_fill_fixed_item_922(g2_menu_page_item_t *item, const char *key,
     item->text_res = text_res;
 }
 
+/* 2.3.0.24 0x45f1e0 (menu_fill_custom_top_level, row FUN_00463484): lines 795/811 */
 void menu_fill_custom_top_level_4635ec(const g2_menu_node_922_t *nodes, int32_t count, uint32_t flags)
 {
     uint8_t used[40];

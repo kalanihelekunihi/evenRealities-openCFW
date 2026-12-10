@@ -330,6 +330,7 @@ extern void ble_reconn_guard_or_restore_4b2618(void);       /* 2.2.10.10 0x4b44f
 #endif
 
 /* 0x4AED10: open the ring link (scan_hit: from a scan report). Returns the connection id or 0. */
+/* 2.3.0.24 0x4b0f38 (_ringConnOpenCommon, row FUN_004aed10): only the app_ble_central.c lines move (+19) */
 uint8_t _ringConnOpenCommon(uint8_t scan_hit)
 {
     g2_ble_master_conn_t *conn = audio_ble_master_mode_slot;
@@ -1025,6 +1026,7 @@ static void _ringCancelGuardTimeout(uint16_t gen)
 }
 
 /* 0x4b03a8 (DM_RESET_CMPL_IND) */
+/* 2.3.0.24 0x4b0b1c (row _masterConnectCancel): only lines 1612/1667 move */
 static void _ringCancelGuardOnResetCmpl(void)
 {
     if (audio_ble_ring_link_state != RING_LINK_OPEN_CANCELLED)
@@ -1084,6 +1086,7 @@ static void _ringCancelGuardOnResetCmpl(void)
 static const char fn_cancel_on_ble_task[] = "_masterConnectCancelOnBleTask";
 /* 2.2.10.10 0x4b059c: EVEN_MASTER_CONNECT_CANCEL_EVT body, now a function (also called by the ADV-STARVE deadline
  * handler 0x4b412c). intent: 0 timeout, 1 unpair, 2 switch, 3 retarget. */
+/* 2.3.0.24 0x4b0d10 (row FUN_004b029c): only lines 1738/1742/1757 move */
 void _masterConnectCancelOnBleTask(uint8_t conn_id, uint8_t intent)
 {
     uint8_t ok = 0u, promote = 0u;

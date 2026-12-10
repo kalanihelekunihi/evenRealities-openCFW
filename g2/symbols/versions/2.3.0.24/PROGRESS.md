@@ -1442,6 +1442,41 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 - With this, every remaining 230 logchk bad line is explained: 13 imu and 4 elog are index artifacts; the 14
   dm_conn lines are the vendored blocker above.
 
+## 2026-12-10 01:40 CST: event-loop table-full log, display CLI registrar and split rows (16 rows)
+
+- Ported: fw_evt_loop_push_delayed 0x458be6 (app/event-loop/display_event_loop_delayed.c): when all 64 delayed
+  slots are taken, 2.3.0.24 logs "[fw_evt_loop_push_delayed]table full(%d), event 0x%x dropped" (line 275, level 1,
+  args 64 and the callback; compressed 0x04800000) while it still holds the mutex. The unlock line 278 was already
+  wrapped; the timer restart was already in 2.2.10.10. Our ELF (qb-a101): movw #275, mov.w 0x4800000.
+- Cites at real 2.3.0.24 starts of rows that were already ported: _bleSlaveProcMsg 0x472590 (row FUN_00472088,
+  app events from 0xba up move by one), menu_fill_custom_top_level 0x45f1e0 (row FUN_00463484, lines 795/811),
+  _ringConnOpenCommon 0x4b0f38 (row FUN_004aed10, only the app_ble_central.c lines move), _ringCancelGuardOnResetCmpl
+  0x4b0b1c (row _masterConnectCancel), _masterConnectCancelOnBleTask 0x4b0d10 (row FUN_004b029c),
+  audio_ble_master_disconnect_delayed 0x4b08e4 (row FUN_004b0036), the display CLI registrar 0x59ee5e (row
+  prvCommand_AT_LOGTYPE: the 2.2.10.10 row 0x59b8d2 is the literal pool after cli_register_display_commands
+  0x59b87a; 2.3.0.24 registers the same 14 commands plus show_temp, 15 calls).
+- reviewed.tsv rows (wrong splits or same bodies, evidence in each note): ui_Screen1_screen_init 0x501444,
+  Menu_common_data_handler 0x45fbc2, FUN_0046422c 0x45fd4a, scroll_anim_complete_cb 0x460150, get_device_id
+  0x593156, get_battery_info 0x58e88c, get_imu_info 0x58f116, set_canvas_pos_info 0x58eb7c,
+  pt_box_ota_firmware_check 0x59454a, _bleMasterScanReport 0x4b0398, smpLogByteArray 0x58b368 (1010 real start
+  0x587e74, identical), _Scanf 0x4e57e8 (1010 real start 0x4e4210, only PC-relative table offsets),
+  PB_TxEncodeBleConnectParams 0x4d4ee4 (same body, descriptor pointer only), GX8002_QueryMicState 0x59b5c0 (1010
+  real start 0x597ff8, identical), FUN_00458382 0x458628 (redirect_init; the 1010 row spans four functions).
+- attsHandleValueIndNtf 0x5535dc: BLOCKER for Kalani (vendored, left pristine). Built from
+  third-party/upstream/cordio/ble-host/sources/stack/att/atts_ind.c (g2/src/sources.json entry, no replace pairs).
+  2.3.0.24 adds three callbacks that 2.2.10.10 (0x55023c) does not have, each only for opcode 0x1b
+  (ATT_PDU_VALUE_NTF): when the client is not change-aware, attsExecCallback(connId, handle, 0x12); when
+  WsfMsgAlloc fails, and when attMsgAlloc fails after WsfMsgFree, attsExecCallback(connId, handle, 0x11).
+  Suggested override: replace pairs in that sources.json entry that add an else branch to the
+  attsCsfIsClientChangeAware if, and the two allocation-failure callbacks, all under
+  G2_FW_AT_LEAST(2, 3, 0, 24), so the vendor file stays untouched and 922/1010 stay identical.
+- Tracker (track6-ba vs track6-az): changed-done 471 -> 494, changed-todo 24 -> 1 (attsHandleValueIndNtf, the
+  vendored blocker above).
+- Bar u44 (01:32-01:38 CST, log v230024/bar-u44.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u42; 1010 SAME AS REF u42; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

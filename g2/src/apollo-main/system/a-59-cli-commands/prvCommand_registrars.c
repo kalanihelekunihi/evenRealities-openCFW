@@ -61,6 +61,7 @@ void cli_register_xmodem_command_58183a(void);
 void cli_register_ui_commands_581960(void);
 void cli_register_touch_commands_581d60(void);
 
+/* 2.3.0.24 0x59ee5e (display registrar, row prvCommand_AT_LOGTYPE): the 14 display commands, then show_temp (15 calls) */
 void cli_register_display_commands_580392(void)
 {
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_sync_test_20003578);
