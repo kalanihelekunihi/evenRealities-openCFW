@@ -64,7 +64,7 @@ static const struct pb_msgdesc_candidate pb922_desc_7a0130;
 static const uint32_t pb922_fields_6db1e8[] = { /* ROM 0x6db1e8 */
     0x00011206u, 0x00000000u, 0x00000000u, 0x00000001u,
     0x0001120au, 0x00000000u, 0x00000001u, 0x00000001u,
-    0x0001380eu, 0x00000002u, 0x00000004u, 0x00004084u,
+    0x0001380eu, 0x00000002u, 0x00000004u, G2_FW_SINCE(2, 3, 0, 24, 0x0000408cu, 0x00004084u),
     0x00013812u, 0x00000002u, 0x00000004u, 0x00000001u,
     0x00013816u, 0x00000002u, 0x00000004u, 0x0000102cu,
     0x0001381au, 0x00000002u, 0x00000004u, 0x0000002cu,
@@ -103,13 +103,16 @@ static const uint32_t pb922_fields_6f4dc8[] = { /* ROM 0x6f4dc8 */
     0x00042812u, 0x00000004u, 0x000036e0u, 0x0000002cu,
     0x00011216u, 0x00000000u, 0x00003790u, 0x00000004u,
     0x0001181au, 0x00000004u, 0x00003798u, 0x000008ecu,
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    0x0001121eu, 0x00000004u, 0x00004088u, 0x00000004u, /* 2.3.0.24: has/session id */
+#endif
     0u
 };
 static const struct pb_msgdesc_candidate *const pb922_submsgs_7a88a0[] = { /* ROM 0x7a88a0 */
     &pb922_desc_79fea8, &pb922_desc_79fef0, &pb922_desc_79ff38, &pb922_desc_7a00e8, 0
 };
 static const struct pb_msgdesc_candidate pb922_desc_79ff50 = { /* ROM 0x79ff50 */
-    pb922_fields_6f4dc8, pb922_submsgs_7a88a0, 0, 0, 6u, 0u, 6u
+    pb922_fields_6f4dc8, pb922_submsgs_7a88a0, 0, 0, G2_FW_SINCE(2, 3, 0, 24, 7u, 6u), 0u, G2_FW_SINCE(2, 3, 0, 24, 7u, 6u)
 };
 static const uint32_t pb922_fields_6f1478[] = { /* ROM 0x6f1478 */
     0x00011205u, 0x00040000u,
@@ -336,7 +339,7 @@ static const struct pb_msgdesc_candidate pb922_desc_79ffc8 = { /* ROM 0x79ffc8 *
 static const uint32_t pb922_fields_793bdc[] = { /* ROM 0x793bdc */
     0x40013805u, 0x005c0004u,
     0x40013809u, 0x00180004u,
-    0x4001380du, 0x00140004u,
+    0x4001380du, G2_FW_SINCE(2, 3, 0, 24, 0x00240004u, 0x00140004u),
     0u
 };
 static const struct pb_msgdesc_candidate *const pb922_submsgs_7af7c4[] = { /* ROM 0x7af7c4 */
@@ -376,13 +379,16 @@ static const uint32_t pb922_fields_79fe48[] = { /* ROM 0x79fe48 */
     0x10011208u,
     0x2001180du, 0x000c0004u,
     0x40101210u,
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    0x44181214u, 0x44201218u, /* 2.3.0.24: widget id, session id */
+#endif
     0u
 };
 static const struct pb_msgdesc_candidate *const pb922_submsgs_7b74a8[] = { /* ROM 0x7b74a8 */
     &pb922_desc_79fe30, 0
 };
 static const struct pb_msgdesc_candidate pb922_desc_79fe60 = { /* ROM 0x79fe60 */
-    pb922_fields_79fe48, pb922_submsgs_7b74a8, 0, 0, 4u, 0u, 4u
+    pb922_fields_79fe48, pb922_submsgs_7b74a8, 0, 0, G2_FW_SINCE(2, 3, 0, 24, 6u, 4u), 0u, G2_FW_SINCE(2, 3, 0, 24, 6u, 4u)
 };
 static const uint32_t pb922_fields_7af7b4[] = { /* ROM 0x7af7b4 */
     0x40001404u,
@@ -1007,6 +1013,11 @@ uint32_t g2_evenhub_start_tick; /* RAM 0x200745c8 */
 
 uint32_t g2_evenhub_startup_widget_id; /* RAM 0x200745cc */
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+uint32_t g2_evenhub_session_id; /* 2.3.0.24 RAM 0x20077910 */
+uint8_t g2_evenhub_session_valid; /* 2.3.0.24 RAM 0x2007845a */
+#endif
+
 uint8_t g2_evenhub_foreground; /* RAM 0x20074fc3 */
 
 uint8_t g2_evenhub_timeout_page; /* RAM 0x20074fc4 */
@@ -1015,10 +1026,10 @@ uint8_t g2_evenhub_timeout_page; /* RAM 0x20074fc4 */
 uint8_t g2_evenhub_press_held; /* RAM 0x20077365 */
 #endif
 
-__attribute__((aligned(4))) uint8_t g2_evenhub_tx_buffer_203362c4[G2_FW_SINCE(2, 2, 9, 22, 0x433e, 0x38ec)]; /* RAM 0x203362c4; extern view: uint8_t g2_evenhub_tx_buffer_203362c4[EVENHUB_TX_BUFFER_SIZE]; */
+__attribute__((aligned(4))) uint8_t g2_evenhub_tx_buffer_203362c4[G2_FW_SINCE(2, 3, 0, 24, 0x4344, G2_FW_SINCE(2, 2, 9, 22, 0x433e, 0x38ec))]; /* RAM 0x203362c4; extern view: uint8_t g2_evenhub_tx_buffer_203362c4[EVENHUB_TX_BUFFER_SIZE]; */
 
-__attribute__((aligned(4))) uint8_t g2_evenhub_parser_msg[G2_FW_SINCE(2, 2, 9, 22, 0x4088, 0x3758)]; /* RAM 0x2033d3f0; extern view: evenhub_parser_msg_t g2_evenhub_parser_msg; */
+__attribute__((aligned(4))) uint8_t g2_evenhub_parser_msg[G2_FW_SINCE(2, 3, 0, 24, 0x4090, G2_FW_SINCE(2, 2, 9, 22, 0x4088, 0x3758))]; /* RAM 0x2033d3f0; extern view: evenhub_parser_msg_t g2_evenhub_parser_msg; */
 
-__attribute__((aligned(4))) uint8_t g2_evenhub_tx_msg_20340b48[G2_FW_SINCE(2, 2, 9, 22, 0x4088, 0x3758)]; /* RAM 0x20340b48; extern view: g2_evenhub_tx_msg_t g2_evenhub_tx_msg_20340b48; */
+__attribute__((aligned(4))) uint8_t g2_evenhub_tx_msg_20340b48[G2_FW_SINCE(2, 3, 0, 24, 0x4090, G2_FW_SINCE(2, 2, 9, 22, 0x4088, 0x3758))]; /* RAM 0x20340b48; extern view: g2_evenhub_tx_msg_t g2_evenhub_tx_msg_20340b48; */
 
-__attribute__((aligned(4))) uint8_t g2_evenhub_rx_msg[G2_FW_SINCE(2, 2, 9, 22, 0x4088, 0x3758)]; /* RAM 0x203442a0; extern view: evenhub_msg_t g2_evenhub_rx_msg; */
+__attribute__((aligned(4))) uint8_t g2_evenhub_rx_msg[G2_FW_SINCE(2, 3, 0, 24, 0x4090, G2_FW_SINCE(2, 2, 9, 22, 0x4088, 0x3758))]; /* RAM 0x203442a0; extern view: evenhub_msg_t g2_evenhub_rx_msg; */

@@ -71,6 +71,7 @@ void evenhub_unlock_data_4d9ba6(void)
 
 /* Audio-control acknowledgement: cmd 0xc, which 0xf, word at +4 and byte at +8.
  * Returns 0 on encode failure, else the BLE tx result. */
+/* 2.3.0.24 evenhub_send_audio_ctrl_ack 0x4ef1ae: 0x4090/0x4344 sizes only. */
 int32_t evenhub_send_audio_ctrl_ack_4d9bfe(uint8_t seq, uint8_t cmd, uint32_t value)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -93,6 +94,7 @@ int32_t evenhub_send_audio_ctrl_ack_4d9bfe(uint8_t seq, uint8_t cmd, uint32_t va
 /* evenhub_common_response_cmd: echo cmd/seq with a one-byte status in the
  * submessage selected by which (4, 8, 10, 12 at +4; 15 at +8). Returns -1 for
  * any other which, 0 on encode failure, else the BLE tx result. */
+/* 2.3.0.24 evenhub_common_response_cmd 0x4ef242: 0x4090/0x4344 sizes only. */
 int32_t evenhub_send_reply_4d9c86(uint8_t cmd, uint8_t seq, uint16_t which, uint32_t value)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -129,6 +131,7 @@ int32_t evenhub_send_reply_4d9c86(uint8_t cmd, uint8_t seq, uint16_t which, uint
 /* evenhub_SendSystemEvent_cmd: cmd 0xe, which 0x11. Only the service-mode-1
  * side forwards it through the display sync; returns -3 on encode failure,
  * the service mode when it is not 1, else the sync result. */
+/* 2.3.0.24 evenhub_SendSystemEvent_cmd 0x4ef362: 0x4090/0x4344 sizes only. */
 int32_t evenhub_send_system_event_4d9d9a(uint8_t event, uint32_t value)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -155,6 +158,7 @@ int32_t evenhub_send_system_event_4d9d9a(uint8_t event, uint32_t value)
 /* evenhub_SendMenuStartup_cmd: notify the phone that an EvenHub app was
  * launched from the menu (cmd 0x11, which 0x14). -3 on encode failure.
  * 2.2.9.22 0x4eb5f2 (the functions.tsv row 0x4eb6e4 is MenuItemClick): line 216, lock held to the send. */
+/* 2.3.0.24 evenhub_SendMenuStartup_cmd 0x4ef456: 0x4090/0x4344 sizes only. */
 int32_t evenhub_send_app_startup_4d9e88(uint32_t ext_app_id)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -178,7 +182,8 @@ int32_t evenhub_send_app_startup_4d9e88(uint32_t ext_app_id)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
 /* 2.2.9.22 evenhub_SendMenuItemClick_cmd 0x4eb6e4 (cmd 0x15, which 0x18, item id at +4; line 247) and
  * 2.2.9.22 evenhub_SendMenuSubItemSwitchReq_cmd 0x4eb7ce (cmd 0x16, which 0x19, parent id +4, sub id +8, value +12;
- * line 272), both new; callers are the evenhub_menu callbacks (evenhub_ui_events.c, not wired yet). */
+ * line 272), both new; callers are the evenhub_menu callbacks (evenhub_ui_events.c, not wired yet).
+ * 2.3.0.24 evenhub_SendMenuItemClick_cmd 0x4ef548 and evenhub_SendMenuSubItemSwitchReq_cmd 0x4ef632: 0x4090/0x4344 sizes only. */
 static int32_t evenhub_menu_tx_send(const char *fn, uint32_t line)
 {
     g2_pb_ostream_t stream;
@@ -222,7 +227,23 @@ int32_t evenhub_send_menu_sub_switch_req_4eb7ce(uint32_t parent_id, uint32_t sub
 
 /* evenhub_SendSystemExitEvent_cmd: device event, system submessage, event
  * type 7 with the exit value at +0x18. -3 on encode failure.
- * 2.2.9.22 evenhub_SendSystemExitEvent_cmd 0x4EB9DA: 0x4088/0x433e sizes, unlock after send, line 333. */
+ * 2.2.9.22 evenhub_SendSystemExitEvent_cmd 0x4EB9DA: 0x4088/0x433e sizes, unlock after send, line 333.
+ * 2.3.0.24 evenhub_SendSystemExitEvent_cmd 0x4ef83e (functions.tsv row 0x4ef8a6 starts mid-function): also the
+ * startup widget id and the recorded session id; 0x4090/0x4344 sizes, line 340. */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 0x4ef886 / 0x4efa54: has-widget + startup widget id, then the session id when one is recorded. */
+static void evenhub_sys_put_widget_session(void)
+{
+    uint32_t sid = 0u;
+    evenhub_put_u8(EVENHUB_DEV_SYS_HAS_WIDGET_OFF, 1u);
+    evenhub_put_u32(EVENHUB_DEV_SYS_WIDGET_OFF, evenhub_main_widget_id_4935fe());
+    if (evenhub_main_session_id_get_4a14aa(&sid) != 0) {
+        evenhub_put_u8(EVENHUB_DEV_SYS_HAS_SESSION_OFF, 1u);
+        evenhub_put_u32(EVENHUB_DEV_SYS_SESSION_OFF, sid);
+    }
+}
+#endif
+
 int32_t evenhub_send_system_exit_event_4da078(uint32_t value)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -232,9 +253,12 @@ int32_t evenhub_send_system_exit_event_4da078(uint32_t value)
     evenhub_put_u16(EVENHUB_DEV_WHICH_OFF, 3u);
     evenhub_put_u8(EVENHUB_DEV_SYS_EVENT_OFF, 7u);
     evenhub_put_u32(EVENHUB_DEV_SYS_EXIT_OFF, value);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    evenhub_sys_put_widget_session();
+#endif
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_system_exit, G2_FW_SINCE(2, 2, 9, 22, 333u, 0x116u), 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_system_exit, G2_FW_SINCE(2, 3, 0, 24, 340u, G2_FW_SINCE(2, 2, 9, 22, 333u, 0x116u)), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
         evenhub_tx_end();
         return -3;
@@ -248,7 +272,9 @@ int32_t evenhub_send_system_exit_event_4da078(uint32_t value)
 /* evenhub_SendDeviceEvent_cmd: type 0 system event (sub = event type; for
  * events 0 and 3 the input device 0/1/4 maps to 3/1/2), 1 list container
  * event (index at +0x5c), 2 text container event. -1 for type > 2, -3 on
- * encode failure, else the notify result. */
+ * encode failure, else the notify result.
+ * 2.3.0.24 evenhub_SendDeviceEvent_cmd 0x4ef958 (functions.tsv row 0x4ef9bc starts mid-function): events 9 and
+ * 10 also map the input device; event 6 carries the startup widget id and session id; lines 372/412/418. */
 int32_t evenhub_send_container_event_4da16a(uint8_t type, uint32_t id, const char *name,
                                             uint8_t sub, int32_t index, int16_t extra)
 {
@@ -259,9 +285,13 @@ int32_t evenhub_send_container_event_4da16a(uint8_t type, uint32_t id, const cha
     if (type == 0u) {
         evenhub_put_u16(EVENHUB_DEV_WHICH_OFF, 3u);
         evenhub_put_u8(EVENHUB_DEV_SYS_EVENT_OFF, sub);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        if (sub == 0u || sub == 3u || sub == 9u || sub == 10u) {
+#else
         if (sub == 0u || sub == 3u) {
+#endif
             uint16_t device = (uint16_t)extra;
-            EH_DP_LOG(4u, fn_device_event, G2_FW_SINCE(2, 2, 9, 22, 365u, 0x134u), 0x10400000u, "Input_Device_Type = %d", device);
+            EH_DP_LOG(4u, fn_device_event, G2_FW_SINCE(2, 3, 0, 24, 372u, G2_FW_SINCE(2, 2, 9, 22, 365u, 0x134u)), 0x10400000u, "Input_Device_Type = %d", device);
             if (device == 0u)
                 evenhub_put_u8(EVENHUB_DEV_SYS_DEVICE_OFF, 3u);
             else if (device == 1u)
@@ -271,6 +301,10 @@ int32_t evenhub_send_container_event_4da16a(uint8_t type, uint32_t id, const cha
         }
         if (sub == 7u)
             evenhub_put_u32(EVENHUB_DEV_SYS_EXIT_OFF, 0u);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        if (sub == 6u)
+            evenhub_sys_put_widget_session();
+#endif
     } else if (type == 2u) {
         evenhub_put_u16(EVENHUB_DEV_WHICH_OFF, 2u);
         evenhub_put_u32(EVENHUB_DEV_CTR_ID_OFF, id);
@@ -284,12 +318,12 @@ int32_t evenhub_send_container_event_4da16a(uint8_t type, uint32_t id, const cha
         evenhub_put_u32(EVENHUB_DEV_LIST_INDEX_OFF, (uint32_t)index);
     } else {
         evenhub_unlock_data_4d9ba6();
-        EH_DP_LOG(1u, fn_device_event, G2_FW_SINCE(2, 2, 9, 22, 396u, 0x153u), 0x04400000u, "%d is not a valid container type. exit!", type);
+        EH_DP_LOG(1u, fn_device_event, G2_FW_SINCE(2, 3, 0, 24, 412u, G2_FW_SINCE(2, 2, 9, 22, 396u, 0x153u)), 0x04400000u, "%d is not a valid container type. exit!", type);
         return -1;
     }
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_device_event, G2_FW_SINCE(2, 2, 9, 22, 402u, 0x15au), 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_device_event, G2_FW_SINCE(2, 3, 0, 24, 418u, G2_FW_SINCE(2, 2, 9, 22, 402u, 0x15au)), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
         evenhub_tx_end();
         return -3;
@@ -305,6 +339,7 @@ int32_t evenhub_send_container_event_4da16a(uint8_t type, uint32_t id, const cha
  * event 0x4c goes through the async reflash request with a 300 ms delay.
  * -3 on encode failure, else 0.
  * 2.2.9.22 evenhub_common_device_private_event_cmd 0x4EBD08: delay 100 ms, line 437, sizes/unlock gated. */
+/* 2.3.0.24 evenhub_common_device_private_event_cmd 0x4efbd0: 0x4090/0x4344 sizes, line 453 (delay unchanged). */
 int32_t evenhub_send_input_event_4da382(uint32_t id, const char *name, int32_t event_code, uint32_t data)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -317,7 +352,7 @@ int32_t evenhub_send_input_event_4da382(uint32_t id, const char *name, int32_t e
     evenhub_put_u32(0x1cu, data);
     g2_pb_ostream_t stream;
     if (evenhub_tx_encode(&stream) == 0u) {
-        EH_DP_LOG(1u, fn_private_event, G2_FW_SINCE(2, 2, 9, 22, 437u, 0x17cu), 0x04400000u, "evenhub protobuf encode failed: %s\n",
+        EH_DP_LOG(1u, fn_private_event, G2_FW_SINCE(2, 3, 0, 24, 453u, G2_FW_SINCE(2, 2, 9, 22, 437u, 0x17cu)), 0x04400000u, "evenhub protobuf encode failed: %s\n",
                   stream.errmsg != NULL ? stream.errmsg : none_text);
         evenhub_tx_end();
         return -3;
@@ -339,6 +374,7 @@ int32_t evenhub_send_input_event_4da382(uint32_t id, const char *name, int32_t e
  * plus the five fragment header words of the request and a status byte at
  * +0x2c (4 / 5 from the 0x4da834 parser). Returns 0 on encode failure, else
  * the BLE tx result. */
+/* 2.3.0.24 evenhub_send_image_raw_data_response 0x4efcf4: 0x4090/0x4344 sizes only. */
 int32_t evenhub_send_image_raw_data_response_4da4a4(uint8_t seq, uint8_t status, uint32_t id,
                                                     const char *name, uint32_t session_id,
                                                     uint32_t total_size, uint32_t compress_mode,
@@ -369,6 +405,7 @@ int32_t evenhub_send_image_raw_data_response_4da4a4(uint8_t seq, uint8_t status,
 
 /* Audio-control reply (cmd 0x10, which 0x13) carrying the resulting state.
  * Returns 0 on encode failure, else the BLE tx result. */
+/* 2.3.0.24 evenhub_send_audio_ctrl_reply 0x4efde0 (functions.tsv row 0x4efdfc starts mid-function): 0x4090/0x4344 sizes only. */
 int32_t evenhub_send_audio_ctrl_reply_4da56e(uint8_t seq, uint8_t state)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
@@ -389,9 +426,11 @@ int32_t evenhub_send_audio_ctrl_reply_4da56e(uint8_t seq, uint8_t state)
 
 /* evenhub_response_imu_ctr_cmd: reply to an IMU control request (cmd 0x14,
  * which 0x17). Returns 0 on encode failure, else the BLE tx result. */
+/* 2.2.10.10 functions.tsv row 0x4ee848 (FUN_004ebfb4, 72 B) is the head of this function (entry 0x4ee848, row 0x4ee890 the tail). */
+/* 2.3.0.24 evenhub_response_imu_ctr_cmd 0x4efe80: 0x4090/0x4344 sizes, line 536. */
 int32_t evenhub_response_imu_ctr_4da60c(uint8_t seq, uint32_t status)
 {
-    EH_DP_LOG(4u, fn_imu_ctr, G2_FW_SINCE(2, 2, 9, 22, 520u, 0x1cbu), 0x10400000u, "evenhub_response_imu_ctr_cmd status = %d", status);
+    EH_DP_LOG(4u, fn_imu_ctr, G2_FW_SINCE(2, 3, 0, 24, 536u, G2_FW_SINCE(2, 2, 9, 22, 520u, 0x1cbu)), 0x10400000u, "evenhub_response_imu_ctr_cmd status = %d", status);
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
     msg->cmd = 0x14u;
     msg->seq = seq;
@@ -410,17 +449,18 @@ int32_t evenhub_response_imu_ctr_4da60c(uint8_t seq, uint32_t status)
 
 /* common_imu_setting_cmd: enable == 1 opens the sensor-hub IMU report at
  * report_freq, anything else closes it. Always returns 0. */
+/* 2.3.0.24 common_imu_setting_cmd 0x4f0098: lines 620/623 only. */
 int32_t common_imu_setting_4da720(uint32_t enable, int32_t report_freq)
 {
     if (enable == 1u) {
         (void)HUB_Open(EVENHUB_HUB_IMU);
         int32_t param = report_freq;
         (void)audio_hub_parameter_config_4a6e3c(EVENHUB_HUB_IMU, &param);
-        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 2, 9, 22, 0x25cu, 0x202u), 0x08400000u,
+        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 3, 0, 24, 620u, G2_FW_SINCE(2, 2, 9, 22, 0x25cu, 0x202u)), 0x08400000u,
                   "common_imu_setting_cmd imu_report_en = 1, report_frq = %d", report_freq);
     } else {
         (void)HUB_Close(EVENHUB_HUB_IMU);
-        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 2, 9, 22, 0x25fu, 0x205u), 0x08000000u, "common_imu_setting_cmd imu_report_en = 0");
+        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 3, 0, 24, 623u, G2_FW_SINCE(2, 2, 9, 22, 0x25fu, 0x205u)), 0x08000000u, "common_imu_setting_cmd imu_report_en = 0");
     }
     return 0;
 }

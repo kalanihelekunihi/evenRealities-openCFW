@@ -24,7 +24,8 @@ static inline __attribute__((always_inline)) void evenhub_put_f32(uint32_t offse
 /* Device event, system submessage, event type 8 (IMU data) with the has-IMU
  * flag set and the three axis values. -3 on encode failure, else the notify
  * result.
- * 2.2.9.22 evenhub_SendIMUEvent_cmd 0x4EB8C2: 0x4088/0x433e sizes, unlock after send, line 299. */
+ * 2.2.9.22 evenhub_SendIMUEvent_cmd 0x4EB8C2: 0x4088/0x433e sizes, unlock after send, line 299.
+ * 2.3.0.24 evenhub_SendIMUEvent_cmd 0x4ef726: 0x4090/0x4344 sizes only (line 299 unchanged). */
 EVENHUB_VFP int32_t evenhub_send_imu_event_4d9f6e(float x, float y, float z)
 {
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();

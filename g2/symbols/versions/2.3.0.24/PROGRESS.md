@@ -735,3 +735,63 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 19:15 CST: Even Hub ui + data_parser (create-page session id, message 0x4090, log lines)
+
+- The create packet gains an optional session id: the create body (msg +4) has has_session_id at +0x4084 and
+  session_id at +0x4088. The decoded message grows 0x4088 -> 0x4090 and the tx packet buffer 0x433e -> 0x4344.
+  ui, data_parser and the nanopb graph share these sizes, so they land together.
+- nanopb graph (stock 2.3.0.24 root 0x7ad910 vs 2.2.10.10 root 0x7a424c): only four descriptors differ. The root
+  create field size goes 0x4084 -> 0x408c. The create message gains tag 7 (u32 at +0x4088, 7 fields). The device
+  event's system field grows 0x14 -> 0x24, and the system message gains tags 5/6 (widget id +0x18, session id
+  +0x20; 6 fields). These are version-conditional entries in the 2.2.9.22 tree of evenhub_data.c.
+  pbgraphcmp230 (our root g2_evenhub_pb_msg_fields_77754c vs stock 0x7ad910): 36 descriptors, GRAPH_SAME.
+- evenhub_ui_page_create 0x4a2adc clears the session id and the valid flag (RAM 0x20077910 / 0x2007845a) along
+  with the startup widget id. After decode it records the session when has_session_id is set (0x4a2cb4).
+  The widget log becomes line 869, "... startup widget id is %d, session id %s(%u)" ("valid" / "absent"), with
+  cflags 0xcc00000.
+- New getter 0x4a14aa (evenhub_main_session_id_get_4a14aa): returns 0 for a NULL out pointer or no valid
+  session; otherwise it stores the id and returns 1. The widget-id clear 0x4a14cc also clears both session
+  globals.
+- SendSystemExitEvent 0x4ef83e and SendDeviceEvent event 6 (0x4efa54) add has_widget (+0x1c = 1), the startup
+  widget id (+0x20) and, when the getter succeeds, has_session (+0x24) and the session id (+0x28).
+  SendDeviceEvent also maps the input device for events 9 and 10.
+- evenhub_data_parser 0x4f01a4, same-widget duplicate create (0x4f07aa): after "do nothing", when the incoming
+  create has a session id and none is recorded or it differs, it logs line 725 (level 2, cflags 0x8c00000)
+  "duplicate create with different session_id: incoming=%u recorded_valid=%d recorded=%u, keep recorded".
+- Log lines (stock format pairing, v230024/scratch/eh/map_ui.txt and map_dp.txt):
+  - ui: containers +18; page_create 817 +18, 822/827/835 +20, then +25; rebuild, adapters, timeout page and
+    reflash +25.
+  - data_parser: 333/365 +7, 396..702 +16, 704 on +24; 77..299 unchanged.
+  - The edit scripts are v230024/edits/e14a.py (remap, 203 wraps) and e14b..e14f.py.
+  - The delay G2_FW_SINCE(2, 2, 9, 22, 100u, 300u) and the menu tx lines 247/272 are unchanged.
+- Every other function in the two halves changes only lines, sizes and pool layout (normalized diffs); the
+  reflash call graph is unchanged.
+- const_derived.tsv: eight data_parser senders get their 0x4088/0x433e -> 0x4090/0x4344 pairs from the
+  EVENHUB_TX_* macros in evenhub_data_parser_private.h.
+- Line check (v230024/scratch/eh/lchk-a68.txt): page_create, rebuild, exit event (helper
+  evenhub_sys_put_widget_session), container event (9/10/6), clear, getter, create node, reflash and parser
+  (717/718/725/728, 0x4088/0x408c/0x4090) all OK. The exit-event 0x4090 memset sits in an outlined helper.
+- Wrong splits (functions.tsv not edited):
+  - 2.3.0.24 evenhub_text_event_inject_adapter really starts at 0x4a4194 (588 B); row 0x4a424e (402 B) starts
+    mid-function. added.tsv lists 0x4a4194 as a 186 B new-body.
+  - The removed-todo row FUN_004a3eb0 (2.2.10.10 0x4a51e4, 926 B) is the deferred image-ack helper (2.3.0.24
+    0x4a44f4, 72 B) plus the head of the reflash handler. The 2.2.10.10 reflash row 0x4a5582 is its tail.
+  - 2.3.0.24 SendSystemExitEvent starts at 0x4ef83e (row 0x4ef8a6), SendDeviceEvent at 0x4ef958 (row 0x4ef9bc)
+    and send_audio_ctrl_reply at 0x4efde0 (row 0x4efdfc).
+  - The removed-noC row FUN_004ebfb4 (2.2.10.10 0x4ee848, 72 B) is the head of evenhub_response_imu_ctr_cmd; the
+    2.3.0.24 row 0x4efe80 covers the whole function.
+  - The 2.2.10.10 rows are shifted in the menu senders: 0x4ede86 "FUN_004eb5f2" is SendMenuStartup (2.3.0.24
+    0x4ef456), "evenhub_SendMenuStartup_cmd" 0x4edf78 is MenuItemClick (0x4ef548), and FUN_004eb7ce 0x4ee062 is
+    MenuSubItemSwitchReq (0x4ef632).
+- Tracker (track6-ab):
+  - changed-todo 250 -> 238; changed-done 207 -> 229; changed-noC 62 -> 52.
+  - const-todo 99 -> 89; const-noC 23 -> 18; const-done 49 -> 64.
+  - removed-todo 23 -> 22; removed-noC 24 -> 23.
+  - added covered 61 -> 64 of 120.
+  - Even Hub left: main (page/ui/common data handlers) and the loading page.
+
+- Bar u22 (19:04-19:11 CST, log v230024/bar-u22.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230). The pb graph in the bar's 230 build is GRAPH_SAME against stock 0x7ad910.

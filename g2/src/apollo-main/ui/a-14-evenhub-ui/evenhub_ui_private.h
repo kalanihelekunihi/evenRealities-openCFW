@@ -140,7 +140,8 @@ typedef struct {
 _Static_assert(sizeof(evenhub_image_config_t) == 0x1c, "image config");
 
 /* Decoded EvenHub message (0x3758 bytes, RAM 0x203442a0). */
-#define EVENHUB_MSG_SIZE G2_FW_SINCE(2, 2, 9, 22, 0x4088u, 0x3758u)
+/* 2.3.0.24: 0x4090 (create body grows by has-session/session id; memset 0x4a2bf6). */
+#define EVENHUB_MSG_SIZE G2_FW_SINCE(2, 3, 0, 24, 0x4090u, G2_FW_SINCE(2, 2, 9, 22, 0x4088u, 0x3758u))
 typedef struct {
     uint8_t cmd;                         /* +0x00 */
     uint8_t seq;                         /* +0x01 echoed in every reply */
@@ -154,6 +155,13 @@ typedef struct {
 /* 2.2.9.22: create body +0x3790 (0x4a26b2), then has-menu +0x3794 and menu +0x3798 (rebuild: +0x3790 / +0x3794). */
 #define EVENHUB_MSG_STARTUP_WIDGET(m) (*(const uint32_t *)((const uint8_t *)(m) + G2_FW_SINCE(2, 2, 9, 22, 0x3794, 0x3754)))
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 create body (msg +4) has_session_id +0x4084 and session_id +0x4088 (page_create 0x4a2cb4). */
+#define EVENHUB_MSG_HAS_SESSION(m) (*((const uint8_t *)(m) + 0x4088u))
+#define EVENHUB_MSG_SESSION_ID(m) (*(const uint32_t *)((const uint8_t *)(m) + 0x408cu))
+extern uint32_t g2_evenhub_session_id;   /* 2.3.0.24 RAM 0x20077910 */
+extern uint8_t g2_evenhub_session_valid; /* 2.3.0.24 RAM 0x2007845a */
+#endif
 extern evenhub_msg_t g2_evenhub_rx_msg;                 /* RAM 0x203442a0 */
 extern uint32_t g2_evenhub_startup_widget_id;           /* RAM 0x200745cc */
 extern const uint8_t g2_evenhub_pb_msg_fields_77754c[]; /* ROM 0x77754c nanopb descriptor */

@@ -9,8 +9,9 @@
 
 #define EVENHUB_APP_ID          0xe0u   /* BLE / sync service id */
 /* 2.2.9.22: 0x4088 message (RAM 0x203338cc), 0x433e packet (RAM 0x2032b504). */
-#define EVENHUB_TX_MSG_SIZE     G2_FW_SINCE(2, 2, 9, 22, 0x4088u, 0x3758u)
-#define EVENHUB_TX_BUFFER_SIZE  G2_FW_SINCE(2, 2, 9, 22, 0x433eu, 0x38ecu)
+/* 2.3.0.24: 0x4090 message (RAM 0x203339b8), 0x4344 packet (RAM 0x2032b5e4). */
+#define EVENHUB_TX_MSG_SIZE     G2_FW_SINCE(2, 3, 0, 24, 0x4090u, G2_FW_SINCE(2, 2, 9, 22, 0x4088u, 0x3758u))
+#define EVENHUB_TX_BUFFER_SIZE  G2_FW_SINCE(2, 3, 0, 24, 0x4344u, G2_FW_SINCE(2, 2, 9, 22, 0x433eu, 0x38ecu))
 
 /* Outgoing EvenHub message (RAM 0x20340b48, shares the descriptor of the
  * decoded rx message). The submessage starts at +4; device events carry a
@@ -33,6 +34,10 @@ enum {
     EVENHUB_DEV_SYS_Y_OFF = 0x10,      /* f32 */
     EVENHUB_DEV_SYS_Z_OFF = 0x14,      /* f32 */
     EVENHUB_DEV_SYS_EXIT_OFF = 0x18,   /* u32 */
+    EVENHUB_DEV_SYS_HAS_WIDGET_OFF = 0x1c,  /* 2.3.0.24 u8 */
+    EVENHUB_DEV_SYS_WIDGET_OFF = 0x20,      /* 2.3.0.24 u32 startup widget id */
+    EVENHUB_DEV_SYS_HAS_SESSION_OFF = 0x24, /* 2.3.0.24 u8 */
+    EVENHUB_DEV_SYS_SESSION_OFF = 0x28,     /* 2.3.0.24 u32 session id */
     EVENHUB_DEV_CTR_ID_OFF = 0x08,     /* u32 container id (list / text) */
     EVENHUB_DEV_CTR_NAME_OFF = 0x0c,   /* char[16] container name */
     EVENHUB_DEV_TEXT_EVENT_OFF = 0x1c, /* u8 */
@@ -66,6 +71,10 @@ extern uint32_t Thread_MsgPbNotifyByBle(uint8_t type, uint8_t command, const voi
 /* evenhub_lock_data / evenhub_unlock_data (evenhub_data_parser.c). */
 void evenhub_lock_data_4d9b4a(void);
 void evenhub_unlock_data_4d9ba6(void);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern uint32_t evenhub_main_widget_id_4935fe(void);
+extern int32_t evenhub_main_session_id_get_4a14aa(uint32_t *out);
+#endif
 
 #define EVENHUB_PARSER_MODULE "evenhub.data_parser" /* ROM 0x77f3b0 */
 #define EVENHUB_PARSER_SOURCE G2_STOCK_ROOT "\\app\\gui\\EvenHub\\evenhub_data_parser.c" /* ROM 0x6f3434 */
