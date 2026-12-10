@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "scope": "Official archived G2 touch FWPKs and stock post-hardware-init RAM setup replay",
+  "image_families": {
+    "2.2.6.10": {
+      "releases": [
+        "2.2.6.10",
+        "2.2.7.14",
+        "2.2.8.4"
+      ],
+      "fwpk_sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+      "reset": "0x4675",
+      "emulated_from": "0x467e",
+      "emulated_to": "0x3464",
+      "copy_table": [
+        "0xb578",
+        "0xb584"
+      ],
+      "zero_table": [
+        "0xb584",
+        "0xb58c"
+      ],
+      "copy_records": [
+        {
+          "source": "0x3300",
+          "destination": "0x20000400",
+          "bytes": 192,
+          "source_sha256": "62575e83fb7b4718742d51d7b5e007ef00a51604b7ed801f4e59a748956e8261"
+        },
+        {
+          "source": "0xb58c",
+          "destination": "0x200004c0",
+          "bytes": 964,
+          "source_sha256": "201d8c71916eb1169ef32e05464ea73b4dd535f018f97b84441919ba4091233d"
+        }
+      ],
+      "zero_records": [
+        {
+          "destination": "0x200008a8",
+          "bytes": 1712
+        }
+      ],
+      "replay": [
+        {
+          "ram_fill": 0,
+          "observed_ram_bytes": 2868,
+          "observed_stack_scratch_bytes": 8
+        },
+        {
+          "ram_fill": 165,
+          "observed_ram_bytes": 2868,
+          "observed_stack_scratch_bytes": 8
+        }
+      ],
+      "fwpk_bytes": 34464,
+      "embedded_version": "2.2.0.1",
+      "initial_sp": "0x20002000",
+      "programmed_start": "0x3300",
+      "programmed_end_exclusive": "0xb97c",
+      "programming_crc": "0xf75cf6f4",
+      "representative_bundle_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+    },
+    "2.2.9.22": {
+      "releases": [
+        "2.2.9.22",
+        "2.2.10.10",
+        "2.3.0.24",
+        "2.3.2.14",
+        "2.4.0.24",
+        "2.4.1.4",
+        "2.5.0.14"
+      ],
+      "fwpk_sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+      "reset": "0x4755",
+      "emulated_from": "0x475e",
+      "emulated_to": "0x3464",
+      "copy_table": [
+        "0xb690",
+        "0xb69c"
+      ],
+      "zero_table": [
+        "0xb69c",
+        "0xb6a4"
+      ],
+      "copy_records": [
+        {
+          "source": "0x3300",
+          "destination": "0x20000400",
+          "bytes": 192,
+          "source_sha256": "7d0a5016a35eefadfd1e82e581800fdefae27ba3b12dcd75f8a4d91d713214ad"
+        },
+        {
+          "source": "0xb6a4",
+          "destination": "0x200004c0",
+          "bytes": 964,
+          "source_sha256": "cd88af6f84ce5b4187e7a8752e3c091b63e7509b1c560f68dc7e37a1ce2d97ce"
+        }
+      ],
+      "zero_records": [
+        {
+          "destination": "0x200008a8",
+          "bytes": 1740
+        }
+      ],
+      "replay": [
+        {
+          "ram_fill": 0,
+          "observed_ram_bytes": 2896,
+          "observed_stack_scratch_bytes": 8
+        },
+        {
+          "ram_fill": 165,
+          "observed_ram_bytes": 2896,
+          "observed_stack_scratch_bytes": 8
+        }
+      ],
+      "fwpk_bytes": 34720,
+      "embedded_version": "2.2.9.0",
+      "initial_sp": "0x20002000",
+      "programmed_start": "0x3300",
+      "programmed_end_exclusive": "0xba7c",
+      "programming_crc": "0x955b5f5e",
+      "representative_bundle_sha256": "a03fbea9f68a9de6bc271daabb9f3a41c59053d1086622c76a4e990f829cc561"
+    }
+  },
+  "exact_span_comparison": {
+    "index": "g2/symbols/touch.tsv",
+    "index_sha256": "dd4a1b94b03faf2f434f01f75a6237ecb384d6ba50da406cf22d6bb40de4cfd0",
+    "minimum_span_bytes": 16,
+    "rows": 302,
+    "compared": 229,
+    "unique_exact_matches": 203,
+    "no_exact_match": 22,
+    "shorter_than_minimum": 55,
+    "older_digest_mismatch": 11,
+    "missing_coordinates_or_digest": 7,
+    "multiple_exact_matches": 4,
+    "unique_match_displacements": {
+      "+0x0": 3,
+      "+0x94": 1,
+      "+0xbc": 1,
+      "+0xe0": 198
+    }
+  }
+}

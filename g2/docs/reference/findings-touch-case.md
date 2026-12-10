@@ -26,6 +26,33 @@ This file supersedes conflicting statements in `protocols.md` §7/§9, `toolchai
 | Vectors | SP `0x20002000`, reset `0x4675`; IRQ8 (MSCLP, prio 3) and IRQ7 (SCB1 I2C) used | [touch-reset-layout-candidate-20261010], [touch-scan-isr-closure-2026-10-08] |
 | Peripheral bases | SCB0 `0x40240000`, SCB1 `0x40250000` (host I2C), MSCLP `0x40290000`, CPUSS SYSREQ/SYSARG `0x40100004/0x40100008`, SRSS `0x400300xx`, GPIO P4 `0x40040400` | [touch-mmio-cycle-2026-10-05/upstream/REPORT.md], [touch-flash-provider-2026-10-08] |
 
+#### Stock release boundary at 2.2.9.22
+
+The ten archived official G2 bundles from 2.2.6.10 through 2.5.0.14 contain
+two touch FWPKs. The locked FWPK above is shared by 2.2.6.10, 2.2.7.14 and
+2.2.8.4. Every archived release starting at 2.2.9.22 carries embedded version
+2.2.9.0, 34,720 bytes, SHA-256
+`c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2`.
+
+| Startup field | 2.2.6.10 through 2.2.8.4 | 2.2.9.22 through 2.5.0.14 |
+|---|---|---|
+| Reset vector | `0x4675` | `0x4755` |
+| Copy descriptor address | `0xB578` | `0xB690` |
+| Initialized data in flash | `0xB58C`, 964 B | `0xB6A4`, 964 B |
+| Zero-fill length from `0x200008A8` | 1,712 B | 1,740 B |
+
+Unicorn replay began after the hardware initialization calls and ended at
+`0x3464`. Both images copied 192 vector bytes to `0x20000400`, set VTOR to
+that address, copied initialized data to `0x200004C0`, and cleared the exact
+zero-fill span with SRAM starting at both `0x00` and `0xA5`.
+
+Of 229 indexed spans at least 16 bytes long with verified locked digests,
+203 have a unique exact match in the later image. Of those, 198 moved by
+`0xE0`. Four spans have multiple exact matches. The other 22 need further
+comparison, including embedded addresses and branch relocations. The
+[release inventory](../../evidence/g2-touch-controller-by-release.json)
+records both image pins, the replay bounds, and the span counts.
+
 ### 1.2 Toolchain and library identification (supersedes `toolchains.md` §5 / `libraries.md` §5)
 
 The touch image is a ModusToolbox-style GCC build: Infineon PDL + CAPSENSE (MSCLP/LP), Emulated EEPROM + block-storage, newlib-nano, libgcc, GCC crtbegin/crti/crtn.
