@@ -56,7 +56,7 @@ void audio_ble_handler_4b7d32(uint8_t handler,void *message) {
     } else if((uint32_t)(event-0x20u)<0x5cu) {
         uint16_t connection=(uint16_t)bytes[0]|(uint16_t)((uint16_t)bytes[1]<<8);
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 1426u, G2_FW_SINCE(2, 2, 9, 22, 1324u, G2_FW_SINCE(2, 2, 7, 14, 0x32eu, 0x28bu))),dm_message,
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 0x5b5u, G2_FW_SINCE(2, 2, 10, 10, 1426u, G2_FW_SINCE(2, 2, 9, 22, 1324u, G2_FW_SINCE(2, 2, 7, 14, 0x32eu, 0x28bu)))),dm_message,
                                (uint32_t)connection,(uint32_t)audio_dm_conn_role((uint8_t)connection));
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10800000u,dm_message_short,dm_message_short,
@@ -91,7 +91,7 @@ void audio_ble_handler_4b7d32(uint8_t handler,void *message) {
                 audio_ble_comm_slave_dispatch(message);
             } else {
                 if(audio_log_flags()&2u)
-                    audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 1466u, G2_FW_SINCE(2, 2, 9, 22, 1351u, G2_FW_SINCE(2, 2, 7, 14, 0x33du, 0x29au))),block_message);
+                    audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 0x5ddu, G2_FW_SINCE(2, 2, 10, 10, 1466u, G2_FW_SINCE(2, 2, 9, 22, 1351u, G2_FW_SINCE(2, 2, 7, 14, 0x33du, 0x29au)))),block_message);
                 if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                     (void)compressed_log_output(0x0c000000u,block_message_short,block_message_short);
             }

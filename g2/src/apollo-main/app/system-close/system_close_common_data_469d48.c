@@ -30,6 +30,7 @@ static void log_bad(uint32_t line, const char *message, const char *compact,
         (void)compressed_log_output(0x08400000u, compact, compact, value);
 }
 
+/* 2.3.0.24 0x4edd3c (system_close_common_data_handler): app id 0x30 also allowed (cmp #48 between 6 and 0xe0); line 163 -> 164 */
 uint32_t audio_uart_registry_callback_469d48(uint32_t ignored,
                                                const uint8_t *payload,
                                                uint32_t length,
@@ -48,7 +49,11 @@ uint32_t audio_uart_registry_callback_469d48(uint32_t ignored,
         uint32_t app = 0u, status = 0u;
         (void)audio_system_close_active_app_get_443504(&app, &status);
         if (status != 0u || (app != 8u && app != 11u && app != 5u &&
-            app != 6u && app != 0xe0u && app != 0xffeu)) {
+            app != 6u &&
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+            app != 0x30u &&
+#endif
+            app != 0xe0u && app != 0xffeu)) {
             log_bad(G2_FW_SINCE(2, 3, 0, 24, 0xa4u, 0xa3u), app_message, app_short, app);
             return UINT32_MAX;
         }

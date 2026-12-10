@@ -157,13 +157,23 @@ void bleDmCback(const void *event)
 }
 
 /* 0x4b74f0 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void Thread_MsgEssTxDone(void); /* 2.3.0.24 0x47e654 */
+#endif
+/* 2.3.0.24 0x4caaa6 (bleAttCback): when no message can be allocated for an ESS handle-value confirm
+ * (event 0x12, handle 0x864) the ESS ring is released here so it does not stall. */
 void bleAttCback(const void *event)
 {
     const ble_att_evt_t *evt = (const ble_att_evt_t *)event;
     ble_att_evt_t *msg = (ble_att_evt_t *)WsfMsgAlloc((uint16_t)(evt->valueLen + sizeof(ble_att_evt_t)));
 
-    if (msg == NULL)
+    if (msg == NULL) {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        if (evt->hdr.event == 0x12u && evt->handle == 0x864u)
+            Thread_MsgEssTxDone();
+#endif
         return;
+    }
     audio_uart_checksum_copy(msg, evt, sizeof(ble_att_evt_t));
     msg->pValue = (uint8_t *)(msg + 1);
     audio_uart_checksum_copy(msg->pValue, evt->pValue, evt->valueLen);

@@ -16,7 +16,7 @@ void audio_ble_slave_security_state(uint8_t state) {
     static const char message[]="RPC_SystemBleStatusSync state = %d";
     static const char short_message[]="[ble.comm]RPC_SystemBleStatusSync state = %d";
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 2, 10, 10, 1870u, G2_FW_SINCE(2, 2, 9, 22, 1645u, G2_FW_SINCE(2, 2, 7, 14, 1118u, 952u))),message,state);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 1909u, G2_FW_SINCE(2, 2, 10, 10, 1870u, G2_FW_SINCE(2, 2, 9, 22, 1645u, G2_FW_SINCE(2, 2, 7, 14, 1118u, 952u)))),message,state);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,short_message,short_message,state);
     uint8_t payload[8];

@@ -201,11 +201,20 @@ int32_t SVC_Lc3EncodeMono(const void *pcm, uint32_t pcm_bytes, void *out, uint32
 /* PCM frame sink for the codec (0) and PDM (1) threads: a registered
  * consumer for that source gets the raw frame; otherwise source 0 is run
  * through the front-end algorithm, LC3-encoded and streamed over BLE. */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void Thread_MsgEssFifoStats(uint16_t *pending, uint16_t *high_water, uint32_t *dropped); /* 2.3.0.24 0x47e6d0 */
+#endif
+/* 2.3.0.24 0x599780 (SVC_PcmAppProcessData): ESS ring statistics added to the 40-packet log; line 274 -> 287. */
 void SVC_PcmAppProcessData(uint8_t source, const uint8_t *buffer, uint32_t length)
 {
     static const char fn[] = "SVC_PcmAppProcessData"; /* ROM 0x77b344 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    static const char stats[] = "[%d] pcm size=%d, lc3 size=%d, ssr=%d, tdoa=%d, total use time=%dms, ess pend=%u hwm=%u drop_old=%u";
+    static const char stats_c[] = "[svc.audio][%d] pcm size=%d, lc3 size=%d, ssr=%d, tdoa=%d, total use time=%dms, ess pend=%u hwm=%u drop_old=%u";
+#else
     static const char stats[] = "[%d] pcm size=%d, lc3 size=%d, ssr=%d, tdoa=%d, total use time=%dms"; /* ROM 0x70544c */
     static const char stats_c[] = "[svc.audio][%d] pcm size=%d, lc3 size=%d, ssr=%d, tdoa=%d, total use time=%dms"; /* ROM 0x6ef728 */
+#endif
     static const char dump_name[] = "lc3_data"; /* ROM 0x78be28 */
     const sa_pcm_registration_t *rows = (const sa_pcm_registration_t *)(void *)g2_pcm_registration_rows;
 
@@ -234,8 +243,18 @@ void SVC_PcmAppProcessData(uint8_t source, const uint8_t *buffer, uint32_t lengt
     packet[SA_PACKET_SEQ] = g2_audio_lc3_packet_seq_2007500e;
     g2_audio_lc3_packet_seq_2007500e = (uint8_t)(g2_audio_lc3_packet_seq_2007500e + 1u);
     if (((int32_t)g2_audio_lc3_packet_seq_2007500e - 1) % SA_LOG_EVERY == 0) {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        /* 2.3.0.24: the statistics line also reports the msgtx ESS ring (pending, high-water, dropped-oldest). */
+        uint16_t ess_pending = 0u, ess_high_water = 0u;
+        uint32_t ess_dropped = 0u;
+        Thread_MsgEssFifoStats(&ess_pending, &ess_high_water, &ess_dropped);
+        SA_LOGN(3, 9, fn, 0x11fu, stats, stats_c, (int32_t)g2_audio_lc3_packet_seq_2007500e - 1, length,
+                lc3_bytes, ssr, tdoa, osKernelGetTickCount() - start, (uint32_t)ess_pending,
+                (uint32_t)ess_high_water, ess_dropped);
+#else
         SA_LOGN(3, 6, fn, 0x112u, stats, stats_c, (int32_t)g2_audio_lc3_packet_seq_2007500e - 1, length,
                 lc3_bytes, ssr, tdoa, osKernelGetTickCount() - start);
+#endif
         elog_hexdump_43dacc(dump_name, 8u, packet, 8u);
     }
     (void)Thread_MsgStreamingNotifyByBle(packet, SA_PACKET_LEN);

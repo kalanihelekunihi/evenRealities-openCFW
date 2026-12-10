@@ -7,6 +7,9 @@ extern void audio_log_extended(uint8_t, const char *, const char *, const char *
                                uint32_t, const char *, ...);
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
 extern void audio_app_first_hardware_prepare_57a926(const void *);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void Thread_MsgEssFifoFlush(void); /* 2.3.0.24 0x47e6b0 */
+#endif
 extern void audio_app_codec_enable_53ca32(uint32_t);
 extern void audio_app_stream_enable_53ca10(uint32_t);
 extern uint8_t g2_audio_first_hardware_context_20108948[]; /* RAM 0x20108948 LC3 encoder record */
@@ -35,6 +38,8 @@ uint8_t audio_even_ai_app_count_54f364(void) {
     return count;
 }
 
+/* 2.3.0.24 0x56e154 (AUDM_appAcquire): the first acquire drops any ESS frames still queued from the last
+ * session before the LC3 encoder is set up. */
 uint32_t audio_even_ai_app_acquire_54f380(uint32_t app, uint32_t unused2,
                                             uint32_t unused3, uint32_t logged4) {
     (void)unused2;
@@ -67,6 +72,9 @@ uint32_t audio_even_ai_app_acquire_54f380(uint32_t app, uint32_t unused2,
                                     acquired_short, app,
                                     audio_even_ai_app_count_54f364());
     if (audio_even_ai_app_count_54f364() == 1u) {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        Thread_MsgEssFifoFlush();
+#endif
         audio_app_first_hardware_prepare_57a926(g2_audio_first_hardware_context_20108948);
         audio_app_codec_enable_53ca32(1u);
         audio_app_stream_enable_53ca10(1u);

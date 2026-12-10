@@ -20,25 +20,27 @@ static const char cmd[]="------not as cmd role------";
 static const char cmd_short[]="[ble.msgtx]------not as cmd role------";
 /* type/command arrive as full words from callers declaring uint32_t; they
  * are narrowed here (as the removed 0x475c1a forwarder did). */
+/* 2.3.0.24 0x47f024 (Thread_MsgPbNotifyByBle): log lines moved (452/464/469 -> 689/701/706); the stock
+ * "not auth" branch (line 456 -> 693) is dead code behind a constant and has no C counterpart. */
 uint32_t audio_settings_notify_ble(uint32_t type,uint32_t command,
                                    const void *payload,uint32_t length) {
     if(audio_ota_transfer_active()!=0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,452u,ota);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 689u, 452u),ota);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,ota_short,ota_short);
         return 0u;
     }
     if(audio_app_is_left_slave_role()!=0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,464u,left);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 701u, 464u),left);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,left_short,left_short);
         return 8u;
     }
     if(audio_app_is_local_slave_cmd_role()==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,469u,cmd);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 706u, 469u),cmd);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,cmd_short,cmd_short);
         return 8u;

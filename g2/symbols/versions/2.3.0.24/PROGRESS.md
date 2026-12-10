@@ -1222,6 +1222,58 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-10 00:05 CST: system_close app 0x30, ESS tx ring in thread_ble_msgtx (with AUDM_appAcquire flush), app_ble.c lines
+
+- system_close_common_data_handler (0x4edd3c): app id 0x30 is also accepted (stock range check app-5 <= 43 covers 48).
+  New condition under G2_FW_AT_LEAST(2, 3, 0, 24) in system_close_common_data_469d48.c.
+- ESS tx ring (new in 2.3.0.24, thread_ble_msgtx.c; all new code under G2_FW_AT_LEAST(2, 3, 0, 24)). Stock 2.3.0.24
+  replaced the ESS node in the msgtx queue (and the "ESS queue full" drop) with a 16-slot ring of {u16 length; u8
+  data[212]} drained by the msgtx thread. Functions (real starts, callers found with bl xrefs in the whole-image
+  disassembly scratch/full-2.3.0.24.dis): _essFifoPush 0x47e498 (len 0 or > 212 logs line 0x8b and returns
+  UINT32_MAX; when full it drops the oldest), _essFifoDrain 0x47e596, Thread_MsgEssSendDirect 0x47e610,
+  Thread_MsgEssTxDone 0x47e654 (busy--, flag 0x400000 to the msgtx thread), Thread_MsgEssFifoReset 0x47e684,
+  Thread_MsgEssFifoFlush 0x47e6b0, Thread_MsgEssFifoStats 0x47e6d0. RAM in stock: ring 0x2036e4e0, head/tail/count/
+  busy/peak 0x200784e7..0x200784eb, dropped 0x20077eb0.
+  - Callers ported: _dispatchMsgTxByBle (piping 1 pushes into the ring and sets flag 0x400000), threadBleMsgTxQueueDrain
+    (drains the ring after each node and when the queue is empty), _bleCommProcMsg (case 0x12 on handle 0x864 ->
+    TxDone; case 0x28 -> FifoReset when DmConnRole is 1), bleAttCback (alloc failure on handle 0x864 -> TxDone),
+    essWriteCallback (echo via SendDirect, "ESS echo dropped: tx slot busy" line 0x99), APP_BleEssStateReset (new,
+    0x4d6d86), APP_BleEssSendDataMsg (WsfMsgAlloc(length + 12), data copied after the header),
+    Thread_BleMsgtxQueueClear (FifoReset + EssStateReset for side 1), AUDM_appAcquire (FifoFlush before the first
+    hardware prepare), SVC_PcmAppProcessData (stats log line 0x11f with ess pend/hwm/drop_old).
+  - threadBleWsfWaitOnce is gone in 2.3.0.24 (its only 2.2.10.10 caller was the msgtx ESS path at 0x47e392); it is
+    guarded #if !2.3.0.24 in thread_ble_wsf.c. The removed row flips because the symbol is no longer linked in our
+    2.3.0.24 build (in 1010, not in 230): ported by removal, not a file-guard heuristic flip.
+  - The ESS changes land in one commit (coupled layout).
+- Lines: thread_ble_msgtx.c (0x67..0x207 -> 0x142..0x2f4), display_ble_msg_tx.c (305..393 -> 540..630),
+  ble_queue_clear.c (0x10f/0x114/0x123 -> 0x1ee/0x1f3/0x202), PbNotify/PbTx/notify-direct lines, and all app_ble.c
+  lines from the whole-image map (edits/linewrap.py -w): 28 in display_ble_comm_proc_msg.c (incl. FUN_004c7926
+  163 -> 164) plus 9 in app_ble_accessors.c, display_ble_comm_handler.c, display_ble_comm_proc_children.c,
+  display_ble_connect_timeout_check.c, display_ble_stack_init.c, app_ble_hw_error_reset_4b8224.c. linewrap reports
+  0 missing for app_ble.c.
+- Verified tracker artifacts in this batch (evidence in reviewed.tsv / const_derived.tsv):
+  - wrong split: _dispatchMsgTxByBle, functions.tsv 230 0x47eb04 is inside the function; real start 0x47ea66 (push
+    after the pop at 0x47ea64). fdx 1010 0x47e5de/1002 vs 0x47ea66/932 shows only the ported changes. reviewed.tsv.
+  - wrong split: FUN_004c8482, the 1010 row (0x4ca5d0, 5444 B) spans several functions. 0x4ca5d0 pairs with
+    0x4cb4c6 (fdx 184/182 B: literal pool only) and _bleCommProcMsg 0x4ca688 pairs with 0x4cb57c (cls: app_ble.c
+    lines, consts 191/195 already ported, the ESS hooks). Cited at 0x4cb57c, a real function start.
+  - mis-pair: Thread_MsgEfsNotifyByBle, functions.tsv pairs 1010 0x47edfc with 0x47f1fe (Thread_MsgEfsTxByBle,
+    remap.tsv). Real EfsNotify 0x47f26c, fdx 104/104 B: line 519 -> 756 and the path only, ported; EfsTx 509 -> 746
+    ported. const_derived.tsv rows for the false pairs 1 -> 0, 8 -> 0, 519 -> 746.
+  - dead code in stock: Thread_MsgPbNotifyByBle 456 -> 693 and Thread_MsgPbTxByBle 432 -> 669 are "not auth" logs
+    behind a constant (movs r0,#1; cmp r0,#0; bne at 0x47f07a / 0x47ef5a always skips them). No C counterpart;
+    const_derived.tsv rows.
+- Quick builds: qb-a90 failed (-Werror unused handler_fn, fixed), qb-a91..a93 rc=0 (19 unresolved).
+- logchk 230 (scratch/logchk-a93.txt): 45 bad / 1629 good (msgtx and app_ble.c now 0 bad). Left: dm_conn.c 14,
+  profile_ancc.c 14, imu_icm45608.c 13, elog.c 4.
+- Tracker (track6-at vs track6-ap): changed-done 438 -> 448, changed-todo 55 -> 47, changed-noC 26 -> 24, const-done
+  141 -> 150, const-todo 22 -> 13, removed-todo 13 -> 12, removed-handled 139 -> 140; added units covered 76 -> 78
+  of 120.
+- Bar u37 (00:03-00:10 CST, log v230024/bar-u37.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

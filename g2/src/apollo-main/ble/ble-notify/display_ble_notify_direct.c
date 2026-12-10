@@ -5,6 +5,7 @@ extern uint32_t audio_ble_msg_tx(uint8_t,uint8_t,uint8_t,uint8_t,const void *,ui
 extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,...);
+/* 2.3.0.24 0x47ee7c (Thread_MsgPbNotifyByBleDirect): log lines moved (wrapped with G2_FW_SINCE) */
 uint32_t audio_ble_notify_direct_475aa6(uint8_t type,uint8_t command,const void *payload,uint16_t length)
 {
     static const char module[]="ble.msgtx";
@@ -14,7 +15,7 @@ uint32_t audio_ble_notify_direct_475aa6(uint8_t type,uint8_t command,const void 
     static const char compact[]="[ble.msgtx]OTA is going, pb notify direct failed";
     if (audio_ota_transfer_active()!=0u) {
         if (audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,0x1a2u,message);
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 0x28fu, 0x1a2u),message);
         uint32_t flags=audio_log_flags();
         if ((flags&1u)||((flags=audio_log_flags())&4u))
             (void)compressed_log_output(0x10000000u,compact,compact);

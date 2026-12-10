@@ -113,7 +113,9 @@ void threadBleWsfEnter(void);
 void threadBleWsfReady(void);
 void threadBleWsfInit(void);
 void threadBleWsfDeinit(void);
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
 uint32_t threadBleWsfWaitOnce(uint32_t timeout);
+#endif
 
 /* "_thread_resource_init" recurs in other stock thread_*.c files; static. */
 static void _thread_resource_init(void);
@@ -192,8 +194,11 @@ void threadBleWsfDeinit(void)
     }
 }
 
-/* 0x4d0c2c: one bounded take of the TX-ready semaphore; 1 when taken. */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 0x4d0c2c: one bounded take of the TX-ready semaphore; 1 when taken.
+ * Gone in 2.3.0.24: its only caller, the msgtx ESS send, now uses the msgtx ESS ring. */
 uint32_t threadBleWsfWaitOnce(uint32_t timeout)
 {
     return audio_ble_take_tx_ready((uint16_t)timeout);
 }
+#endif

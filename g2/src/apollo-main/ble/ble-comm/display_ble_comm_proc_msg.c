@@ -6,6 +6,11 @@ extern void audio_log_extended(uint8_t,const char *,const char *,const char *,ui
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern uint8_t DmConnRole(uint8_t);
 extern void audio_ble_tx_complete_notify(void); /* thread_ble_wsf_tx_complete_notify */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void Thread_MsgEssTxDone(void);    /* 2.3.0.24 0x47e654 */
+extern void Thread_MsgEssFifoReset(void); /* 2.3.0.24 0x47e684 */
+#define ESS_VALUE_HANDLE 0x864u
+#endif
 extern void attsCsfSetHashUpdateStatus(uint8_t);
 extern const uint8_t audio_ble_comm_profile_table[]; /* ROM 0x78c9a4 */
 extern void DmSecGenerateEccKeyReq(void);
@@ -97,6 +102,9 @@ static uint16_t half(const uint8_t *p) {return (uint16_t)(p[0]|((uint16_t)p[1]<<
 } while(0)
 /* Stock 0x4B75CE (bleProcMsg); 2.2.7.14 0x4bb4ac: link diagnostics, MIC-failure self-heal,
  * discovery watchdog close on disconnect, lines move. */
+/* 2.3.0.24 0x4cb57c (FUN_004c8482, _bleCommProcMsg): ESS confirm / disconnect hooks for the msgtx ESS ring
+ * (case 0x12, 0x28) and the app_ble.c log lines (wrapped with G2_FW_SINCE).
+ * Its 2.2.10.10 body is 0x4ca688 (the functions.tsv old row 0x4ca5d0 spans several functions). */
 void audio_ble_comm_message_release(void *raw) {
  uint8_t *m=(uint8_t *)raw;
  uint8_t event=m[2u],conn=m[0u],emit=0u;
@@ -110,6 +118,11 @@ void audio_ble_comm_message_release(void *raw) {
 #endif
  switch(event) {
  case 0x12u:
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+  /* 2.3.0.24: a confirm for the ESS value handle releases the ESS ring, not the WSF semaphore. */
+  if(half(m+10u)==ESS_VALUE_HANDLE)Thread_MsgEssTxDone();
+  else
+#endif
   audio_ble_tx_complete_notify();
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
   if(m[3u]==0u) {
@@ -118,13 +131,13 @@ void audio_ble_comm_message_release(void *raw) {
   } else
 #endif
   if(m[3u]==0x72u) {
-   LOG(2u,G2_FW_SINCE(2, 2, 10, 10, 929u, G2_FW_SINCE(2, 2, 9, 22, 890u, G2_FW_SINCE(2, 2, 7, 14, 0x1d2u, 0x187u))),0x08400000u,"ATTS_HANDLE_VALUE_CNF status overflow connId %d",
+   LOG(2u,G2_FW_SINCE(2, 3, 0, 24, 0x3bau, G2_FW_SINCE(2, 2, 10, 10, 929u, G2_FW_SINCE(2, 2, 9, 22, 890u, G2_FW_SINCE(2, 2, 7, 14, 0x1d2u, 0x187u)))),0x08400000u,"ATTS_HANDLE_VALUE_CNF status overflow connId %d",
     "[ble.comm]ATTS_HANDLE_VALUE_CNF status overflow connId %d",conn);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
    ble_diag_stall_begin(2u,0u,0xffu);
 #endif
   } else if(m[3u]) {
-   LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 936u, G2_FW_SINCE(2, 2, 9, 22, 897u, G2_FW_SINCE(2, 2, 7, 14, 0x1d9u, 0x18bu))),0x04800000u,"!!!!ERROR: ATTS_HANDLE_VALUE_CNF status %d connId %d",
+   LOG(1u,G2_FW_SINCE(2, 3, 0, 24, 0x3c1u, G2_FW_SINCE(2, 2, 10, 10, 936u, G2_FW_SINCE(2, 2, 9, 22, 897u, G2_FW_SINCE(2, 2, 7, 14, 0x1d9u, 0x18bu)))),0x04800000u,"!!!!ERROR: ATTS_HANDLE_VALUE_CNF status %d connId %d",
     "[ble.comm]!!!!ERROR: ATTS_HANDLE_VALUE_CNF status %d connId %d",m[3u],conn);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
    if(half(m+10u)==0x12u)ble_diag_gatt_error(ble_comm_link_of_conn(conn),m[3u],0x12u,half(m+10u),0u);
@@ -161,7 +174,7 @@ void audio_ble_comm_message_release(void *raw) {
   if(record) {
    audio_ble_pair_record_clear_a(record,0u);
    audio_ble_pair_record_clear_b(record,0u);
-   LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1004u, G2_FW_SINCE(2, 2, 9, 22, 948u, G2_FW_SINCE(2, 2, 7, 14, 0x20cu, 0x1b2u))),0x10000000u,
+   LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 0x405u, G2_FW_SINCE(2, 2, 10, 10, 1004u, G2_FW_SINCE(2, 2, 9, 22, 948u, G2_FW_SINCE(2, 2, 7, 14, 0x20cu, 0x1b2u)))),0x10000000u,
     "[Service Discovery] Reset discovery status to force re-discovery on connection",
     "[ble.comm][Service Discovery] Reset discovery status to force re-discovery on connection");
   }
@@ -170,6 +183,10 @@ void audio_ble_comm_message_release(void *raw) {
  case 0x28u:
   audio_ble_encrypt_tick_200742f4=0u;
   audio_ble_tx_complete_notify();
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+  /* 2.3.0.24: a phone (slave-role) disconnect empties the ESS ring. */
+  if(DmConnRole(conn)==1u)Thread_MsgEssFifoReset();
+#endif
   audio_event_loop_remove_delayed((void (*)(void))audio_ble_comm_disconnect_delayed);
   audio_event_loop_remove_delayed(audio_ble_comm_link_delayed);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -183,13 +200,13 @@ void audio_ble_comm_message_release(void *raw) {
   /* 0x4c87b2: master-role closes stay quiet during a reconnect storm. */
   if(DmConnRole(conn)!=0u||ble_storm_active_4ad1ee()==0u)
 #endif
-  LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 1094u, G2_FW_SINCE(2, 2, 9, 22, 1021u, G2_FW_SINCE(2, 2, 7, 14, 0x238u, 0x1dbu))),0x04c00000u,
+  LOG(1u,G2_FW_SINCE(2, 3, 0, 24, 0x469u, G2_FW_SINCE(2, 2, 10, 10, 1094u, G2_FW_SINCE(2, 2, 9, 22, 1021u, G2_FW_SINCE(2, 2, 7, 14, 0x238u, 0x1dbu)))),0x04c00000u,
    "DM_CONN_CLOSE_IND disconnect connId = %d, Connection closed reason 0x%02x - %s",
    "[ble.comm]DM_CONN_CLOSE_IND disconnect connId = %d, Connection closed reason 0x%02x - %s",
    conn,m[8u],audio_ble_disconnect_reason(m[8u]));
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
   if(m[8u]==0x3du) {
-   LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 1106u, G2_FW_SINCE(2, 2, 9, 22, 1033u, G2_FW_SINCE(2, 2, 7, 14, 0x23cu, 0x1dfu))),0x04400000u,
+   LOG(1u,G2_FW_SINCE(2, 3, 0, 24, 0x475u, G2_FW_SINCE(2, 2, 10, 10, 1106u, G2_FW_SINCE(2, 2, 9, 22, 1033u, G2_FW_SINCE(2, 2, 7, 14, 0x23cu, 0x1dfu)))),0x04400000u,
     "DM_CONN_CLOSE_IND connId = %d conn close reason HCI_ERR_MIC_FAILURE",
     "[ble.comm]DM_CONN_CLOSE_IND connId = %d conn close reason HCI_ERR_MIC_FAILURE",conn);
    /* MIC failure self-heal: five in a row on one bond clear the record. */
@@ -198,16 +215,16 @@ void audio_ble_comm_message_release(void *raw) {
    if(record) {
     ble_comm_mic_fail_t *slot=ble_comm_mic_fail_slot((uint32_t)(uintptr_t)record,1u);
     if(slot->count<MIC_FAIL_LIMIT)slot->count++;
-    LOG(2u,G2_FW_SINCE(2, 2, 10, 10, 1119u, G2_FW_SINCE(2, 2, 9, 22, 1046u, 0x249u)),0x08c00000u,"MIC failure streak %d/%d for dbHdl %p",
+    LOG(2u,G2_FW_SINCE(2, 3, 0, 24, 0x482u, G2_FW_SINCE(2, 2, 10, 10, 1119u, G2_FW_SINCE(2, 2, 9, 22, 1046u, 0x249u))),0x08c00000u,"MIC failure streak %d/%d for dbHdl %p",
      "[ble.comm]MIC failure streak %d/%d for dbHdl %p",slot->count,MIC_FAIL_LIMIT,record);
     if(slot->count>=MIC_FAIL_LIMIT) {
-     LOG(2u,G2_FW_SINCE(2, 2, 10, 10, 1122u, G2_FW_SINCE(2, 2, 9, 22, 1049u, 0x24cu)),0x08000000u,
+     LOG(2u,G2_FW_SINCE(2, 3, 0, 24, 0x485u, G2_FW_SINCE(2, 2, 10, 10, 1122u, G2_FW_SINCE(2, 2, 9, 22, 1049u, 0x24cu))),0x08000000u,
       "MIC failure threshold reached - clearing bond record and reloading resolving list",
       "[ble.comm]MIC failure threshold reached - clearing bond record and reloading resolving list");
      cleared=audio_ble_pair_failure_clear(conn)?1u:0u;
      if(cleared)ble_comm_mic_fail_release((uint32_t)(uintptr_t)record);
      else
-      LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 1130u, G2_FW_SINCE(2, 2, 9, 22, 1057u, 0x254u)),0x04400000u,
+      LOG(1u,G2_FW_SINCE(2, 3, 0, 24, 0x48du, G2_FW_SINCE(2, 2, 10, 10, 1130u, G2_FW_SINCE(2, 2, 9, 22, 1057u, 0x254u))),0x04400000u,
        "MIC self-heal FAILED: record not cleared (connId=%d) - keeping streak for escalation",
        "[ble.comm]MIC self-heal FAILED: record not cleared (connId=%d) - keeping streak for escalation",conn);
     }
@@ -228,7 +245,7 @@ void audio_ble_comm_message_release(void *raw) {
   break;
  case 0x2au:
   DmSecGenerateEccKeyReq();
-  LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1167u, G2_FW_SINCE(2, 2, 9, 22, 1094u, G2_FW_SINCE(2, 2, 7, 14, 0x279u, 0x1f1u))),0x10400000u,"DM_SEC_PAIR_CMPL_IND connId = %d",
+  LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 0x4b2u, G2_FW_SINCE(2, 2, 10, 10, 1167u, G2_FW_SINCE(2, 2, 9, 22, 1094u, G2_FW_SINCE(2, 2, 7, 14, 0x279u, 0x1f1u)))),0x10400000u,"DM_SEC_PAIR_CMPL_IND connId = %d",
    "[ble.comm]DM_SEC_PAIR_CMPL_IND connId = %d",conn);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
   if(conn && DmConnRole(conn)==1u)app_ble_enc_flag_set_474702(0u); /* 0x4c8ad2 */
@@ -239,7 +256,7 @@ void audio_ble_comm_message_release(void *raw) {
   record=audio_ble_pair_record(conn);
   if(record) {
    audio_ble_pair_complete_prepare(record);
-   LOG(3u,G2_FW_SINCE(2, 2, 10, 10, 1179u, G2_FW_SINCE(2, 2, 9, 22, 1104u, G2_FW_SINCE(2, 2, 7, 14, 0x280u, 0x1f7u))),0x0c000000u,
+   LOG(3u,G2_FW_SINCE(2, 3, 0, 24, 0x4beu, G2_FW_SINCE(2, 2, 10, 10, 1179u, G2_FW_SINCE(2, 2, 9, 22, 1104u, G2_FW_SINCE(2, 2, 7, 14, 0x280u, 0x1f7u)))),0x0c000000u,
     "Pairing completed - updated record timestamp for LRU management",
     "[ble.comm]Pairing completed - updated record timestamp for LRU management");
    audio_ble_pair_complete_commit();
@@ -256,7 +273,7 @@ void audio_ble_comm_message_release(void *raw) {
    app_ble_enc_flag_set_474702(0u);
   }
 #endif
-  LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 1245u, G2_FW_SINCE(2, 2, 9, 22, 1153u, G2_FW_SINCE(2, 2, 7, 14, 0x2a0u, 0x212u))),0x04800000u,
+  LOG(1u,G2_FW_SINCE(2, 3, 0, 24, 0x500u, G2_FW_SINCE(2, 2, 10, 10, 1245u, G2_FW_SINCE(2, 2, 9, 22, 1153u, G2_FW_SINCE(2, 2, 7, 14, 0x2a0u, 0x212u)))),0x04800000u,
    "DM_SEC_PAIR_FAIL_IND: status = 0x%02x - %s",
    "[ble.comm]DM_SEC_PAIR_FAIL_IND: status = 0x%02x - %s",
    m[3u],audio_ble_pair_failure_reason(m[3u]));
@@ -271,7 +288,7 @@ void audio_ble_comm_message_release(void *raw) {
   break;
  case 0x2cu:
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
-  LOG(3u,G2_FW_SINCE(2, 2, 10, 10, 1261u, G2_FW_SINCE(2, 2, 9, 22, 1169u, 0x2b0u)),0x0c800000u,"DM_SEC_ENCRYPT_IND: connId = %d, status = 0x%02x",
+  LOG(3u,G2_FW_SINCE(2, 3, 0, 24, 0x510u, G2_FW_SINCE(2, 2, 10, 10, 1261u, G2_FW_SINCE(2, 2, 9, 22, 1169u, 0x2b0u))),0x0c800000u,"DM_SEC_ENCRYPT_IND: connId = %d, status = 0x%02x",
    "[ble.comm]DM_SEC_ENCRYPT_IND: connId = %d, status = 0x%02x",conn,m[3u]);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
   if(m[3u]==0u && conn && DmConnRole(conn)==1u)APP_BleEncTimeoutCancel(); /* 0x4c8d66 */
@@ -286,7 +303,7 @@ void audio_ble_comm_message_release(void *raw) {
   if(record) {
    audio_ble_pair_record_clear_a(record,0u);
    audio_ble_pair_record_clear_b(record,0u);
-   LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1281u, G2_FW_SINCE(2, 2, 9, 22, 1189u, G2_FW_SINCE(2, 2, 7, 14, 0x2bfu, 0x222u))),0x10000000u,
+   LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 0x524u, G2_FW_SINCE(2, 2, 10, 10, 1281u, G2_FW_SINCE(2, 2, 9, 22, 1189u, G2_FW_SINCE(2, 2, 7, 14, 0x2bfu, 0x222u)))),0x10000000u,
     "[Service Discovery] Reset discovery status after encryption to force re-discovery",
     "[ble.comm][Service Discovery] Reset discovery status after encryption to force re-discovery");
   }
@@ -297,7 +314,7 @@ void audio_ble_comm_message_release(void *raw) {
   audio_ble_slave_security_state(1u);
   if(pairMgrSecAuthFlagGet()==0u) {
    pairMgrSecAuthFlagSet(1u);
-   LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1297u, G2_FW_SINCE(2, 2, 9, 22, 1205u, G2_FW_SINCE(2, 2, 7, 14, 0x2cfu, 0x232u))),0x10400000u,
+   LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 0x534u, G2_FW_SINCE(2, 2, 10, 10, 1297u, G2_FW_SINCE(2, 2, 9, 22, 1205u, G2_FW_SINCE(2, 2, 7, 14, 0x2cfu, 0x232u)))),0x10400000u,
     "DM_SEC_ENCRYPT_IND connId = %d encrypted PB_TxEncodeNotifySecAuth not get sec auth flag wait",
     "[ble.comm]DM_SEC_ENCRYPT_IND connId = %d encrypted PB_TxEncodeNotifySecAuth not get sec auth flag wait",conn);
   } else {
@@ -305,7 +322,7 @@ void audio_ble_comm_message_release(void *raw) {
    audio_event_loop_push_delayed((void (*)(void))audio_ble_comm_recovery_delayed,1u,200u);
    audio_event_loop_push_delayed((void (*)(void))audio_ble_comm_recovery_delayed,1u,1000u);
    audio_event_loop_push_delayed((void (*)(void))audio_ble_comm_recovery_delayed,1u,2000u);
-   LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1294u, G2_FW_SINCE(2, 2, 9, 22, 1202u, G2_FW_SINCE(2, 2, 7, 14, 0x2ccu, 0x22fu))),0x10400000u,
+   LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 0x531u, G2_FW_SINCE(2, 2, 10, 10, 1294u, G2_FW_SINCE(2, 2, 9, 22, 1202u, G2_FW_SINCE(2, 2, 7, 14, 0x2ccu, 0x22fu)))),0x10400000u,
     "DM_SEC_ENCRYPT_IND connId = %d encrypted PB_TxEncodeNotifySecAuth get sec auth flag will notify",
     "[ble.comm]DM_SEC_ENCRYPT_IND connId = %d encrypted PB_TxEncodeNotifySecAuth get sec auth flag will notify",conn);
   }
@@ -331,7 +348,7 @@ void audio_ble_comm_message_release(void *raw) {
   /* stock passes DmConnRole(conn)==0 as a fourth argument, which 0x4ba4c0 / 0x4d0064 ignore */
 #endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-  LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 1333u, 1236u),0x04c00000u,"[SEC] encrypt fail connId=%d role=%d status=%x",
+  LOG(1u,G2_FW_SINCE(2, 3, 0, 24, 1368u, G2_FW_SINCE(2, 2, 10, 10, 1333u, 1236u)),0x04c00000u,"[SEC] encrypt fail connId=%d role=%d status=%x",
    "[ble.comm][SEC] encrypt fail connId=%d role=%d status=%x",conn,DmConnRole(conn),m[3u]);
 #endif
   emit=13u;
@@ -339,7 +356,7 @@ void audio_ble_comm_message_release(void *raw) {
  case 0x2eu:audio_ble_pair_key_process(raw);break;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
  case 0x31u:
-  LOG(3u,G2_FW_SINCE(2, 2, 10, 10, 1227u, 1135u),0x0c400000u,"DM_SEC_PAIR_IND connId = %d","[ble.comm]DM_SEC_PAIR_IND connId = %d",conn);
+  LOG(3u,G2_FW_SINCE(2, 3, 0, 24, 1262u, G2_FW_SINCE(2, 2, 10, 10, 1227u, 1135u)),0x0c400000u,"DM_SEC_PAIR_IND connId = %d","[ble.comm]DM_SEC_PAIR_IND connId = %d",conn);
   if(conn && DmConnRole(conn)==1u) { /* 0x4c8c1c */
    APP_BleEncOnSmpStart();
    app_ble_enc_flag_set_474702(1u);
@@ -352,11 +369,11 @@ void audio_ble_comm_message_release(void *raw) {
   break;
  case 0x35u:audio_ble_pair_key_ready(raw);break;
  case 0x3cu:
-  LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1355u, G2_FW_SINCE(2, 2, 9, 22, 1258u, G2_FW_SINCE(2, 2, 7, 14, 0x2f4u, 0x251u))),0x10400000u,"Clear resolving list status 0x%02x",
+  LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 0x56eu, G2_FW_SINCE(2, 2, 10, 10, 1355u, G2_FW_SINCE(2, 2, 9, 22, 1258u, G2_FW_SINCE(2, 2, 7, 14, 0x2f4u, 0x251u)))),0x10400000u,"Clear resolving list status 0x%02x",
    "[ble.comm]Clear resolving list status 0x%02x",m[3u]);
   break;
  case 0x46u:
-  LOG(3u,G2_FW_SINCE(2, 2, 10, 10, 1155u, G2_FW_SINCE(2, 2, 9, 22, 1082u, G2_FW_SINCE(2, 2, 7, 14, 0x26du, 0x1ecu))),0x0cc00000u,"DM_PHY_UPDATE_IND status: %d, RX: %d, TX: %d",
+  LOG(3u,G2_FW_SINCE(2, 3, 0, 24, 0x4a6u, G2_FW_SINCE(2, 2, 10, 10, 1155u, G2_FW_SINCE(2, 2, 9, 22, 1082u, G2_FW_SINCE(2, 2, 7, 14, 0x26du, 0x1ecu)))),0x0cc00000u,"DM_PHY_UPDATE_IND status: %d, RX: %d, TX: %d",
    "[ble.comm]DM_PHY_UPDATE_IND status: %d, RX: %d, TX: %d",m[4u],m[9u],m[8u]);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
   if(m[4u])ble_diag_link_event(ble_comm_link_of_conn(conn),1u,ble_comm_mic_fail_class(m[4u]),m[4u],0u);
@@ -364,7 +381,7 @@ void audio_ble_comm_message_release(void *raw) {
   break;
  case 0x79u:emit=30u;break;
  case 0xa5u:
-  LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1189u, G2_FW_SINCE(2, 2, 9, 22, 1114u, G2_FW_SINCE(2, 2, 7, 14, 0x28au, 0x201u))),0x10400000u,"EVEN_START_SERVICE_DISCOVERY_EVT connId = %d",
+  LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 0x4c8u, G2_FW_SINCE(2, 2, 10, 10, 1189u, G2_FW_SINCE(2, 2, 9, 22, 1114u, G2_FW_SINCE(2, 2, 7, 14, 0x28au, 0x201u)))),0x10400000u,"EVEN_START_SERVICE_DISCOVERY_EVT connId = %d",
    "[ble.comm]EVEN_START_SERVICE_DISCOVERY_EVT connId = %d",conn);
   if(conn)audio_ble_service_discovery_start(conn);
   break;
@@ -373,7 +390,7 @@ void audio_ble_comm_message_release(void *raw) {
   /* 2.2.10.10 0x4cad12: a manual request whose generation is stale (a reset ran since) is dropped;
    * the restart now shuts the radio down and waits 100 ms before booting it. */
   if(!app_ble_recov_claim_4cb8e0(half(m))) {
-   LOG(2u,1204u,0x08000000u,"manual recovery dropped: reset already executed since request",
+   LOG(2u,G2_FW_SINCE(2, 3, 0, 24, 1239u, 1204u),0x08000000u,"manual recovery dropped: reset already executed since request",
     "[ble.comm]manual recovery dropped: reset already executed since request");
    break;
   }
@@ -390,7 +407,7 @@ void audio_ble_comm_message_release(void *raw) {
 #endif
   HciDrvRadioBoot(0u);DmDevReset();break;
  case BLE_COMM_WSF_RUNNING_EVT:
-  LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1363u, G2_FW_SINCE(2, 2, 9, 22, 1266u, G2_FW_SINCE(2, 2, 7, 14, 0x2fcu, 0x259u))),0x10800000u,"BLE WSF is Running, SConnId = %d, MConnId = %d",
+  LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 0x576u, G2_FW_SINCE(2, 2, 10, 10, 1363u, G2_FW_SINCE(2, 2, 9, 22, 1266u, G2_FW_SINCE(2, 2, 7, 14, 0x2fcu, 0x259u)))),0x10800000u,"BLE WSF is Running, SConnId = %d, MConnId = %d",
    "[ble.comm]BLE WSF is Running, SConnId = %d, MConnId = %d",
    audio_ble_comm_state[0x54u],audio_ble_comm_state[0x55u]);
   audio_uart_display_connected();
@@ -424,6 +441,7 @@ uint8_t ble_comm_mic_fail_class(uint8_t reason) {
 
 /* 2.2.7.14 0x4bb252 _micFailSlot: the slot tracking db_hdl; with alloc, a free slot (or the one with
  * the lowest count, evicted) is claimed for it. 2.2.9.22 0x4c7926: evict line 160 (was 159). */
+/* 2.3.0.24 0x4ca936 (FUN_004c7926): line 163 -> 164 (wrapped with G2_FW_SINCE). */
 ble_comm_mic_fail_t *ble_comm_mic_fail_slot(uint32_t db_hdl,uint8_t alloc) {
  ble_comm_mic_fail_t *free_slot=0,*min_slot=&ble_comm_mic_fail_slots[0];
  for(uint8_t i=0u;i<4u;i++) {
@@ -435,7 +453,7 @@ ble_comm_mic_fail_t *ble_comm_mic_fail_slot(uint32_t db_hdl,uint8_t alloc) {
  if(free_slot==0) {
   free_slot=min_slot;
   if(audio_log_flags()&2u)
-   audio_log_extended(2u,module,path,mic_function,G2_FW_SINCE(2, 2, 10, 10, 163u, G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x9fu)),"MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
+   audio_log_extended(2u,module,path,mic_function,G2_FW_SINCE(2, 3, 0, 24, 0xa4u, G2_FW_SINCE(2, 2, 10, 10, 163u, G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x9fu))),"MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
     free_slot->db_hdl,free_slot->count);
   if((audio_log_flags()&1u)||(audio_log_flags()&4u))
    (void)compressed_log_output(0x08800000u,"[ble.comm]MIC fail track full - evicting slot (dbHdl %p, cnt %d)",
@@ -595,7 +613,7 @@ void ble_att_agg_tick(void) {
  if(nact||dact||drec) {
   uint32_t n=(uint32_t)nact|((uint32_t)(dact<0x1000u?dact:0xfffu)<<8)|((uint32_t)(drec<0x1000u?drec:0xfffu)<<20);
   if(audio_log_flags()&2u)
-   audio_log_extended(2u,module,path,agg_function,G2_FW_SINCE(2, 2, 10, 10, 746u, 707u),
+   audio_log_extended(2u,module,path,agg_function,G2_FW_SINCE(2, 3, 0, 24, 761u, G2_FW_SINCE(2, 2, 10, 10, 746u, 707u)),
     "[ATT] agg n=%08x act=%08x evt=%08x hdl=%08x hdlHi=%08x fst=%08x sta=%08x cnt=%08x",n,
     att_agg_pack(a_act),att_agg_pack(a_evt),att_agg_pack(a_hdl),att_agg_pack(a_hi),att_agg_pack(a_fst),
     att_agg_pack(a_sta),att_agg_pack(a_cnt));
@@ -608,7 +626,7 @@ void ble_att_agg_tick(void) {
  }
  if(nrec) {
   if(audio_log_flags()&2u)
-   audio_log_extended(3u,module,path,agg_function,G2_FW_SINCE(2, 2, 10, 10, 762u, 723u),
+   audio_log_extended(3u,module,path,agg_function,G2_FW_SINCE(2, 3, 0, 24, 777u, G2_FW_SINCE(2, 2, 10, 10, 762u, 723u)),
     "[ATT] agg rec=%d act=%08x evt=%08x hdl=%08x hdlHi=%08x fst=%08x sta=%08x cnt=%08x",nrec,
     att_agg_pack(r_act),att_agg_pack(r_evt),att_agg_pack(r_hdl),att_agg_pack(r_hi),att_agg_pack(r_fst),
     att_agg_pack(r_sta),att_agg_pack(r_cnt));
