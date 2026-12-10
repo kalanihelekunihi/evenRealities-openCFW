@@ -352,6 +352,17 @@ contents, data returned by the controller, and accelerator execution
 remain unverified.
 [Flash read transactions](../../evidence/g2-codec-kws-flash-reads-by-release.json)
 
+The stock Apollo flash routine for each release sends the type-2 image
+from address zero in 8,192-byte chunks, with a final shorter chunk.
+Ten software replays reproduced the full image and its native CRC.
+Ten further runs stopped after the first chunk when its acknowledgment
+failed. The shared codec UART boot stage dispatches the base address and
+cumulative byte offset through its flash descriptor. Its default
+descriptor uses the supplied offset directly, and its writer splits at
+256-byte page boundaries. A software flash model reproduced all three
+model-read spans for every release.
+[Cross-release flash placement evidence](../../evidence/g2-codec-install-readback-by-release.json)
+
 **XIP data tail from `0x1020a8aa`.** Ghidra labels 23 data items here as
 "functions" (static):
 
