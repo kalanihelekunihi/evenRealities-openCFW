@@ -386,6 +386,14 @@ UART segment and the auxiliary region between BINH images byte-identical.
 Both BINH stage-1 bodies and both stage-2 images change. The type-2 FWPK
 record also gains a 36-byte `FINT` footer at the end of BINH B.
 
+Direct archive SHA-256 checks across all ten stock releases identify four
+distinct codec payloads, two touch payloads, one BLE payload, one case
+payload, eight Apollo bootloader payloads and ten Apollo application
+payloads. The custom SybilSight 2.3.0.24 archive is excluded from this
+stock-release comparison. These are component identities, not source
+reconstruction or boot results.
+[Cross-release component identities](../../evidence/g2-stock-release-component-identities.json)
+
 | Stock G2 release | BINH revision | BINH B offset | Footer offset | CRC-32 of A region | CRC-32 of B region | CRC-32 of footer |
 |---|---:|---:|---:|---:|---:|---:|
 | 2.4.0.24 | `0x204` | `0x2F954` | `0x46FD4` | `A7673422` | `BA4F3473` | `91D31243` |

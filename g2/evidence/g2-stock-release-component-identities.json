@@ -1,0 +1,491 @@
+{
+  "archive_root": "/Users/kalani/Repo/SybilSight-webflasher/dist/firmware-updates/source-files",
+  "distinct_component_identities": {
+    "firmware/ble_em9305.bin": 1,
+    "firmware/box.bin": 1,
+    "firmware/codec.bin": 4,
+    "firmware/touch.bin": 2,
+    "ota/s200_bootloader.bin": 8,
+    "ota/s200_firmware_ota.bin": 10
+  },
+  "excluded_custom_archive": {
+    "base_version": "2.3.0.24",
+    "channel": "custom",
+    "directory": "2.3.0.24-97dcac92482b",
+    "metadata_sha256": "68abad77f74cfabc252bead7ab2620540132734e4db73c743a5fcf7954b81a2b"
+  },
+  "limits": [
+    "This report does not parse the bundles or independently prove the extracted component files are byte-for-byte contents of each bundle.",
+    "No source-only build, simulator boot, or physical boot is inferred."
+  ],
+  "releases": [
+    {
+      "bundle": {
+        "bytes": 4301227,
+        "file": "e28738432d7b612d625331b00383149b.bin",
+        "sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+      },
+      "changed_from_previous_release": [
+        "firmware/codec.bin",
+        "firmware/ble_em9305.bin",
+        "firmware/touch.bin",
+        "firmware/box.bin",
+        "ota/s200_bootloader.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "d2ee5d7cfdc7e455ee1e73f83f531e021ac0d3c67d2411048647dd29a0f19a6d",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 326092,
+          "identity": "firmware/codec.bin@2.2.6.10",
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34464,
+          "identity": "firmware/touch.bin@2.2.6.10",
+          "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 148599,
+          "identity": "ota/s200_bootloader.bin@2.2.6.10",
+          "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3523396,
+          "identity": "ota/s200_firmware_ota.bin@2.2.6.10",
+          "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+        }
+      },
+      "metadata_sha256": "aa6a6098fdd8e167ce552540923227366b086c733038338e95723711c04db594",
+      "version": "2.2.6.10"
+    },
+    {
+      "bundle": {
+        "bytes": 4335715,
+        "file": "ededa3729ef16cb2948fa54c44e1dd09.bin",
+        "sha256": "0fced0aebcc6c88db6f76dba34f91b805d842a5fc297bfd7fa6d6a34ec83cecb"
+      },
+      "changed_from_previous_release": [
+        "ota/s200_bootloader.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "255f83293376b3729c022f1fa00fcfd2087e25c779f1d797817d3d6b299dc008",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 326092,
+          "identity": "firmware/codec.bin@2.2.6.10",
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34464,
+          "identity": "firmware/touch.bin@2.2.6.10",
+          "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 148599,
+          "identity": "ota/s200_bootloader.bin@2.2.7.14",
+          "sha256": "45e87ebf66f4836087e97a942f4e5e63be8378e78ad052fee6c7204db39ff633"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3557884,
+          "identity": "ota/s200_firmware_ota.bin@2.2.7.14",
+          "sha256": "8e25fcdadac1efadf8ef97e35086487b673d079f5fd229e56443ac42a5d55c31"
+        }
+      },
+      "metadata_sha256": "b11726ba37afdcefdc648349e2ccbd60d3563b1026d5eafb01184578feab9781",
+      "version": "2.2.7.14"
+    },
+    {
+      "bundle": {
+        "bytes": 4342507,
+        "file": "d495a1dffb919795e95135e144345f04.bin",
+        "sha256": "df7b8bd18727765eba73be5ab836e0ee4cfd17b5e680046003b8d608d2fbfda7"
+      },
+      "changed_from_previous_release": [
+        "ota/s200_bootloader.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "9e1bc8ffdb0188e8b34e4b1228b41d9090d2ff45a6489eb4a62516ae180135b7",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 326092,
+          "identity": "firmware/codec.bin@2.2.6.10",
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34464,
+          "identity": "firmware/touch.bin@2.2.6.10",
+          "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 148547,
+          "identity": "ota/s200_bootloader.bin@2.2.8.4",
+          "sha256": "89689821273fcea31659d0b38983be78ffd7b7877bbe651a3722656d55d934aa"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3564728,
+          "identity": "ota/s200_firmware_ota.bin@2.2.8.4",
+          "sha256": "776fb77e508955ef7c56cb48945cf96bd30f937c3bb36d916d41e3ebad203a26"
+        }
+      },
+      "metadata_sha256": "2efb1bee3cb394fbaa3a43c947ef085ca00b0182def1a5f5faf97191abcd680d",
+      "version": "2.2.8.4"
+    },
+    {
+      "bundle": {
+        "bytes": 4476518,
+        "file": "fc250b05e98a9ff998b4b68f5f99f994.bin",
+        "sha256": "a03fbea9f68a9de6bc271daabb9f3a41c59053d1086622c76a4e990f829cc561"
+      },
+      "changed_from_previous_release": [
+        "firmware/touch.bin",
+        "ota/s200_bootloader.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "e3c9256d1bb5b12663ef0af3105e0bef1278f9d66d7796be4486513b0fde8d1e",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 326092,
+          "identity": "firmware/codec.bin@2.2.6.10",
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34720,
+          "identity": "firmware/touch.bin@2.2.9.22",
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 149746,
+          "identity": "ota/s200_bootloader.bin@2.2.9.22",
+          "sha256": "0d6837c3eb3153303e408ec02bc7f67ecbe77095c4f12e80bf9b45cabd3cf11e"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3697284,
+          "identity": "ota/s200_firmware_ota.bin@2.2.9.22",
+          "sha256": "35844c95c6ffe62baca961d396c870225cdc91372f253abaece40c3e99a1c3d2"
+        }
+      },
+      "metadata_sha256": "d83672d89d4ad952459cb0468b315fe763812558c8116ed41d9aaa6153a5881a",
+      "version": "2.2.9.22"
+    },
+    {
+      "bundle": {
+        "bytes": 4493065,
+        "file": "5d2abaf086ad7cc4709cad679b7b24d1.bin",
+        "sha256": "927879057685a4147c6ba1fe33e5f3740d3cc48f87141a9039204d94516e65b8"
+      },
+      "changed_from_previous_release": [
+        "ota/s200_bootloader.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "ea7d136c407a096e6a6b21571948c048ea928fe4867b0343074fc1e8ca56a90d",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 326092,
+          "identity": "firmware/codec.bin@2.2.6.10",
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34720,
+          "identity": "firmware/touch.bin@2.2.9.22",
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 149693,
+          "identity": "ota/s200_bootloader.bin@2.2.10.10",
+          "sha256": "423c23ce481f1690e4d0028126e495a319726efe26c36f9037105fed68791a93"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3713884,
+          "identity": "ota/s200_firmware_ota.bin@2.2.10.10",
+          "sha256": "6ff47ca0cf9efa222e4e96bff85a87921a0e2fff657d7b51aab7a1a8da7d847b"
+        }
+      },
+      "metadata_sha256": "9da28c240722735b35a26d264bffb9aef0230b811efeca155577465993101221",
+      "version": "2.2.10.10"
+    },
+    {
+      "bundle": {
+        "bytes": 4537963,
+        "file": "1dbdf37b03a1169c384945e94d671371.bin",
+        "sha256": "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979"
+      },
+      "changed_from_previous_release": [
+        "ota/s200_bootloader.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "c64c667462353763e4d6b35e9e374eac3a913ddaa71c0e19be3a0b33e737028b",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 326092,
+          "identity": "firmware/codec.bin@2.2.6.10",
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34720,
+          "identity": "firmware/touch.bin@2.2.9.22",
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 149755,
+          "identity": "ota/s200_bootloader.bin@2.3.0.24",
+          "sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3758720,
+          "identity": "ota/s200_firmware_ota.bin@2.3.0.24",
+          "sha256": "c07813ceaf7ed16502e94406c957eb8cf9d6e8a94ac4ba9bafaefa50ebc9ff46"
+        }
+      },
+      "metadata_sha256": "7ca79e5ec891aab85df62e0e6619c7f5d78640b457c43b48b7e039aa68d80dd4",
+      "version": "2.3.0.24"
+    },
+    {
+      "bundle": {
+        "bytes": 4701884,
+        "file": "7892790e40cffbae6db8a635b335e17f.bin",
+        "sha256": "26b6067665a441b779c47f6b95427b8b4bb5f502aaf527466dadce628aeb00b2"
+      },
+      "changed_from_previous_release": [
+        "ota/s200_bootloader.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "4a151d5f377cecd4284491f911c0a753b5076c7be6c7a2ff3d0f358dff79ad54",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 326092,
+          "identity": "firmware/codec.bin@2.2.6.10",
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34720,
+          "identity": "firmware/touch.bin@2.2.9.22",
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 149760,
+          "identity": "ota/s200_bootloader.bin@2.3.2.14",
+          "sha256": "22a2b98e606b4d296e957a3a8b600a2158497638d79485c817c2025536329ba7"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3922636,
+          "identity": "ota/s200_firmware_ota.bin@2.3.2.14",
+          "sha256": "d6d29ec6a6d7d3f7e0abb260c54493e2e5dd0ed978346dc41061ee6522d40fc6"
+        }
+      },
+      "metadata_sha256": "70505f4b0e67158fb87ee944beb787ce719b33a78601b6b506a6b5da5947fc46",
+      "version": "2.3.2.14"
+    },
+    {
+      "bundle": {
+        "bytes": 4482361,
+        "file": "a0d486afe862a9121657477b98667c95.bin",
+        "sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05"
+      },
+      "changed_from_previous_release": [
+        "firmware/codec.bin",
+        "ota/s200_bootloader.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "241f89f5691cd7b4138254c54f84489a4c8c4f3749f905a297fb0cef00df12a5",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 329092,
+          "identity": "firmware/codec.bin@2.4.0.24",
+          "sha256": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34720,
+          "identity": "firmware/touch.bin@2.2.9.22",
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 149773,
+          "identity": "ota/s200_bootloader.bin@2.4.0.24",
+          "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3700100,
+          "identity": "ota/s200_firmware_ota.bin@2.4.0.24",
+          "sha256": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298"
+        }
+      },
+      "metadata_sha256": "8d1df7adcfa06bb1a7972811aa4263c574880a39a9d37b1dc8f109ad388dc3dd",
+      "version": "2.4.0.24"
+    },
+    {
+      "bundle": {
+        "bytes": 4497309,
+        "file": "25574db9f32a7b111cf5e93b1a366c46.bin",
+        "sha256": "1706cf2fecf787a101a97e0abeb7646b55a5964cbcf1cb1c2015564d48bbe306"
+      },
+      "changed_from_previous_release": [
+        "firmware/codec.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "5fc56eeb4e4a46e969615661f81e821d1529251d05322b0022bffc0017ac9c05",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 329348,
+          "identity": "firmware/codec.bin@2.4.1.4",
+          "sha256": "657e349272a7e509973701c6bc48e2a3f9cd25ad93d38018c06e71a2e092a4f1"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34720,
+          "identity": "firmware/touch.bin@2.2.9.22",
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 149773,
+          "identity": "ota/s200_bootloader.bin@2.4.0.24",
+          "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3714792,
+          "identity": "ota/s200_firmware_ota.bin@2.4.1.4",
+          "sha256": "2c158cad4ebf494bde29d142ce7f3c0e2158a41a333156fbd55726851d6274dc"
+        }
+      },
+      "metadata_sha256": "856e828fb020ba0efadafea9baad9646ab9ed94a8516159e324912741f4a1a1d",
+      "version": "2.4.1.4"
+    },
+    {
+      "bundle": {
+        "bytes": 4591169,
+        "file": "c012331bc3a6f6842c0a999cf7df27c5.bin",
+        "sha256": "f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e"
+      },
+      "changed_from_previous_release": [
+        "firmware/codec.bin",
+        "ota/s200_firmware_ota.bin"
+      ],
+      "checksum_manifest_sha256": "b4190fa4b2c27074d6686dc59a2af20f31113ae0c9a58776c35ce84d5f744da5",
+      "components": {
+        "firmware/ble_em9305.bin": {
+          "bytes": 211948,
+          "identity": "firmware/ble_em9305.bin@2.2.6.10",
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+        },
+        "firmware/box.bin": {
+          "bytes": 55784,
+          "identity": "firmware/box.bin@2.2.6.10",
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+        },
+        "firmware/codec.bin": {
+          "bytes": 329884,
+          "identity": "firmware/codec.bin@2.5.0.14",
+          "sha256": "e5991247f9119b3f18d79af71f38c7ec744b323adea8ae01853fe3debaa0d4eb"
+        },
+        "firmware/touch.bin": {
+          "bytes": 34720,
+          "identity": "firmware/touch.bin@2.2.9.22",
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2"
+        },
+        "ota/s200_bootloader.bin": {
+          "bytes": 149773,
+          "identity": "ota/s200_bootloader.bin@2.4.0.24",
+          "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+        },
+        "ota/s200_firmware_ota.bin": {
+          "bytes": 3808116,
+          "identity": "ota/s200_firmware_ota.bin@2.5.0.14",
+          "sha256": "9cdff7b287143c97ab47defa8f39a13b9aa5899c0b2847420770861d28ebffd9"
+        }
+      },
+      "metadata_sha256": "f7a876b570d211bfcccf6605a378b4cca8ccec75fea99a98770442be813f4409",
+      "version": "2.5.0.14"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Direct SHA-256 and length checks of ten official-pinned archive bundles and six extracted component files per release; metadata identity only, no source or boot claim."
+}
