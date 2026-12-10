@@ -224,7 +224,7 @@ void device_mgr_fn_004c6240(void)
         (void)compress_log_output(0x10000000u, thread_init_short, thread_init_short);
     audio_device_manager_state.thread = osThreadNew(device_mgr_fn_004c64c8, NULL, &device_mgr_thread_attr);
     if (audio_device_manager_state.thread == NULL) {
-        LOG_EXT(1u, fn_thread_init, G2_FW_SINCE(2, 2, 9, 22, 176u, G2_FW_SINCE(2, 2, 7, 14, 0x95u, 0x8fu)), thread_fail);
+        LOG_EXT(1u, fn_thread_init, G2_FW_SINCE(2, 3, 2, 14, 182u, G2_FW_SINCE(2, 2, 9, 22, 176u, G2_FW_SINCE(2, 2, 7, 14, 0x95u, 0x8fu))), thread_fail);
         if (LOG_ON())
             (void)compress_log_output(0x04000000u, thread_fail_short, thread_fail_short);
     } else {
@@ -282,7 +282,7 @@ void device_mgr_fn_004c6510(const g2_dev_msg_t *msg)
         }
     }
     if (i == DEV_MSG_ROUTES) {
-        LOG_EXT(1u, fn_processer, G2_FW_SINCE(2, 2, 9, 22, 0x119u, G2_FW_SINCE(2, 2, 7, 14, 0xfeu, 0xf8u)), bad_msg, id);
+        LOG_EXT(1u, fn_processer, G2_FW_SINCE(2, 3, 2, 14, 287u, G2_FW_SINCE(2, 2, 9, 22, 0x119u, G2_FW_SINCE(2, 2, 7, 14, 0xfeu, 0xf8u))), bad_msg, id);
         if (LOG_ON())
             (void)compress_log_output(0x04400000u, bad_msg_short, bad_msg_short, id);
     }
@@ -338,7 +338,7 @@ void device_mgr_fn_004c6638(const g2_dev_msg_t *msg)
 void device_mgr_fn_004c66f0(const g2_dev_msg_t *msg)
 {
     if (msg == NULL || msg->length < 2u) {
-        LOG_EXT(2u, fn_ring_bat, G2_FW_SINCE(2, 2, 9, 22, 0x174u, G2_FW_SINCE(2, 2, 7, 14, 0x159u, 0x151u)), ring_bat_bad);
+        LOG_EXT(2u, fn_ring_bat, G2_FW_SINCE(2, 3, 2, 14, 378u, G2_FW_SINCE(2, 2, 9, 22, 0x174u, G2_FW_SINCE(2, 2, 7, 14, 0x159u, 0x151u))), ring_bat_bad);
         if (LOG_ON())
             (void)compress_log_output(0x08000000u, ring_bat_bad_short, ring_bat_bad_short);
         return;
@@ -505,7 +505,7 @@ void device_mgr_fn_004c6810(void)
     if (*board == BOARD_CHARGER_NPM1300) {
         uint32_t err = npmx_interrupt_handler_510fe2(&g2_npmx_instance);
         if (err != NPMX_SUCCESS) {
-            LOG_EXT(1u, fn_bat_info, G2_FW_SINCE(2, 2, 9, 22, 0x1b8u, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x195u)), npmx_fail, err);
+            LOG_EXT(1u, fn_bat_info, G2_FW_SINCE(2, 3, 2, 14, 446u, G2_FW_SINCE(2, 2, 9, 22, 0x1b8u, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x195u))), npmx_fail, err);
             if (LOG_ON())
                 (void)compress_log_output(0x04400000u, npmx_fail_short, npmx_fail_short, err);
         }
@@ -575,7 +575,7 @@ void device_mgr_fn_004c691c(void)
     elapsed = xTaskGetTickCount() / 1000u - g2_dev_box_ota_start_s;
     if (elapsed < 181u)
         return;
-    LOG_EXT(1u, fn_box_ota, G2_FW_SINCE(2, 2, 9, 22, 0x253u, G2_FW_SINCE(2, 2, 7, 14, 0x1e1u, 0x1b8u)), box_ota_timeout);
+    LOG_EXT(1u, fn_box_ota, G2_FW_SINCE(2, 3, 2, 14, 623u, G2_FW_SINCE(2, 2, 9, 22, 0x253u, G2_FW_SINCE(2, 2, 7, 14, 0x1e1u, 0x1b8u))), box_ota_timeout);
     if (LOG_ON())
         (void)compress_log_output(0x04000000u, box_ota_timeout_short, box_ota_timeout_short);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -698,14 +698,14 @@ void device_mgr_fn_004c6ad8(void)
             g2_dev_calendar_t now;
             g2_dev_aging_soc10_ticks = 0u;
             g2_dev_aging_soc10_recorded = 1u;
-            LOG_EXT(2u, fn_aging, G2_FW_SINCE(2, 2, 9, 22, 735u, G2_FW_SINCE(2, 2, 7, 14, 0x26du, 0x235u)), aging_flag, g2_dev_aging_soc10_recorded);
+            LOG_EXT(2u, fn_aging, G2_FW_SINCE(2, 3, 2, 14, 763u, G2_FW_SINCE(2, 2, 9, 22, 735u, G2_FW_SINCE(2, 2, 7, 14, 0x26du, 0x235u))), aging_flag, g2_dev_aging_soc10_recorded);
             if (LOG_ON())
                 (void)compress_log_output(0x08400000u, aging_flag_short, aging_flag_short,
                                           g2_dev_aging_soc10_recorded);
             service_time_current_calendar_get(&now);
             (void)audio_uart_display_area_copy_439c04(display_driver_ratio_cells_20003994 + 0x80u, &now, sizeof(now));
             rec = (const g2_dev_calendar_t *)(const void *)(display_driver_ratio_cells_20003994 + 0x80u);
-            LOG_EXT(2u, fn_aging, G2_FW_SINCE(2, 2, 9, 22, 739u, G2_FW_SINCE(2, 2, 7, 14, 0x271u, 0x239u)), aging_time, rec->year, rec->month, rec->day, rec->hour,
+            LOG_EXT(2u, fn_aging, G2_FW_SINCE(2, 3, 2, 14, 767u, G2_FW_SINCE(2, 2, 9, 22, 739u, G2_FW_SINCE(2, 2, 7, 14, 0x271u, 0x239u))), aging_time, rec->year, rec->month, rec->day, rec->hour,
                     rec->minute, rec->second);
             if (LOG_ON())
                 (void)compress_log_output(0x09800000u, aging_time_short, aging_time_short, rec->year,

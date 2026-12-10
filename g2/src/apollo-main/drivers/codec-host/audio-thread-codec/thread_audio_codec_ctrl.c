@@ -149,9 +149,9 @@ void AUD_ThreadInit(void)
 {
     AUD_CONTEXT->thread = osThreadNew(AUD_ThreadHandler, NULL, &audio_thread_attr);
     if (AUD_CONTEXT->thread == NULL)
-        AUD_LOG(1u, 0x04000000u, fn_init, G2_FW_SINCE(2, 2, 7, 14, 186u, 184u), thread_fail, thread_fail_s);
+        AUD_LOG(1u, 0x04000000u, fn_init, G2_FW_SINCE(2, 3, 2, 14, 187u, G2_FW_SINCE(2, 2, 7, 14, 186u, 184u)), thread_fail, thread_fail_s);
     else
-        AUD_LOG(4u, 0x10400000u, fn_init, G2_FW_SINCE(2, 2, 7, 14, 188u, 186u), thread_ok, thread_ok_s, AUD_CONTEXT->thread);
+        AUD_LOG(4u, 0x10400000u, fn_init, G2_FW_SINCE(2, 3, 2, 14, 189u, G2_FW_SINCE(2, 2, 7, 14, 188u, 186u)), thread_ok, thread_ok_s, AUD_CONTEXT->thread);
 }
 
 /* Queue 50 x 12 bytes (heap), one-shot 2000-tick codec check timer. */
@@ -159,13 +159,13 @@ void AUD_ResourceInit(void)
 {
     AUD_CONTEXT->queue = osMessageQueueNew(50u, sizeof(g2_aud_msg_t), NULL);
     if (AUD_CONTEXT->queue == NULL)
-        AUD_LOG(1u, 0x04000000u, fn_resource, G2_FW_SINCE(2, 2, 7, 14, 196u, 194u), queue_fail, queue_fail_s);
+        AUD_LOG(1u, 0x04000000u, fn_resource, G2_FW_SINCE(2, 3, 2, 14, 197u, G2_FW_SINCE(2, 2, 7, 14, 196u, 194u)), queue_fail, queue_fail_s);
     else
-        AUD_LOG(4u, 0x10400000u, fn_resource, G2_FW_SINCE(2, 2, 7, 14, 198u, 196u), queue_ok, queue_ok_s, AUD_CONTEXT->queue);
+        AUD_LOG(4u, 0x10400000u, fn_resource, G2_FW_SINCE(2, 3, 2, 14, 199u, G2_FW_SINCE(2, 2, 7, 14, 198u, 196u)), queue_ok, queue_ok_s, AUD_CONTEXT->queue);
     g2_audio_codec_check_timer = osTimerNew(audio_watchdog_tick, 0u /* osTimerOnce */, NULL,
                                             &codec_check_timer_attr);
     if (g2_audio_codec_check_timer == NULL)
-        AUD_LOG(1u, 0x04000000u, fn_resource, G2_FW_SINCE(2, 2, 7, 14, 203u, 201u), timer_fail, timer_fail_s);
+        AUD_LOG(1u, 0x04000000u, fn_resource, G2_FW_SINCE(2, 3, 2, 14, 204u, G2_FW_SINCE(2, 2, 7, 14, 203u, 201u)), timer_fail, timer_fail_s);
 }
 
 /* Type-2 handler: msg->value is the tick at which the I2S ISR posted. Blocks
@@ -200,7 +200,7 @@ void AUD_PdmCtr(const g2_aud_msg_t *msg)
 {
     uint32_t value = msg->value;
 
-    AUD_LOG(3u, 0x0c400000u, fn_pdm, G2_FW_SINCE(2, 2, 7, 14, 357u, 349u), pdm_ctr, pdm_ctr_s, (uint8_t)value);
+    AUD_LOG(3u, 0x0c400000u, fn_pdm, G2_FW_SINCE(2, 3, 2, 14, 358u, G2_FW_SINCE(2, 2, 7, 14, 357u, 349u)), pdm_ctr, pdm_ctr_s, (uint8_t)value);
     if (audio_uart_command_pending() == 1u && g2_audio_pdm_variant == 0u) {
         if ((uint8_t)value != 0u)
             DRV_PdmProductionInit();
@@ -222,7 +222,7 @@ void AUD_CodecCtr(const g2_aud_msg_t *msg)
 {
     uint32_t value = msg->value;
 
-    AUD_LOG(3u, 0x0c400000u, fn_codec, G2_FW_SINCE(2, 2, 7, 14, 390u, 382u), codec_ctr, codec_ctr_s, (uint8_t)value);
+    AUD_LOG(3u, 0x0c400000u, fn_codec, G2_FW_SINCE(2, 3, 2, 14, 391u, G2_FW_SINCE(2, 2, 7, 14, 390u, 382u)), codec_ctr, codec_ctr_s, (uint8_t)value);
     if (audio_uart_command_pending() == 1u) {
         aud_codec_route_control((uint8_t)value);
         return;
@@ -273,7 +273,7 @@ void AUD_CodecAudioCheck(const g2_aud_msg_t *msg)
 #endif
         audio_watchdog_emit_type0(2u);
     } else {
-        AUD_LOG(3u, 0x0c400000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 447u, 432u), check_pass, check_pass_s, count);
+        AUD_LOG(3u, 0x0c400000u, fn_check, G2_FW_SINCE(2, 3, 2, 14, 449u, G2_FW_SINCE(2, 2, 7, 14, 447u, 432u)), check_pass, check_pass_s, count);
     }
 }
 
@@ -291,9 +291,9 @@ void AUD_ThreadExit(void)
     if (AUD_CONTEXT->queue != NULL) {
         (void)osMessageQueueDelete(AUD_CONTEXT->queue);
         AUD_CONTEXT->queue = NULL;
-        AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 3, 0, 24, 612u, G2_FW_SINCE(2, 2, 7, 14, 617u, 602u)), queue_deleted, queue_deleted_s);
+        AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 3, 2, 14, 614u, G2_FW_SINCE(2, 3, 0, 24, 612u, G2_FW_SINCE(2, 2, 7, 14, 617u, 602u))), queue_deleted, queue_deleted_s);
     }
-    AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 3, 0, 24, 615u, G2_FW_SINCE(2, 2, 7, 14, 620u, 605u)), thread_exit, thread_exit_s);
+    AUD_LOG(4u, 0x10000000u, fn_exit, G2_FW_SINCE(2, 3, 2, 14, 617u, G2_FW_SINCE(2, 3, 0, 24, 615u, G2_FW_SINCE(2, 2, 7, 14, 620u, 605u))), thread_exit, thread_exit_s);
     for (;;)
         (void)osDelay(0xffffffffu);
 }

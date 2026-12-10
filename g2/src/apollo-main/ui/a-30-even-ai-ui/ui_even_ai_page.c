@@ -471,7 +471,7 @@ void even_ai_answer_text_reflash(void)
     aeabi_memset_43c0e4(text, TEXT_BUF_LEN, 0);
     audio_queue_copy_bytes(text, SERVICE_TEXT, SERVICE_TEXT_LEN);
     if (SERVICE_DIRECT != 0u) {
-        EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x7e2u, G2_FW_SINCE(2, 2, 9, 22, 0x7eau, 0x7e8u)), 0x0c000000u, reply_direct, reply_direct_short);
+        EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2020u, G2_FW_SINCE(2, 3, 0, 24, 0x7e2u, G2_FW_SINCE(2, 2, 9, 22, 0x7eau, 0x7e8u))), 0x0c000000u, reply_direct, reply_direct_short);
         audio_even_ai_state_lock_4e1fa6();
         if (even_ai_add_answer(audio_text_stream_pending_text_552ce8(
                                    audio_even_ai_text_stream_handle_20074c04),
@@ -481,7 +481,7 @@ void even_ai_answer_text_reflash(void)
         even_ai_layout_refresh();
         return;
     }
-    EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x7d3u, G2_FW_SINCE(2, 2, 9, 22, 0x7dbu, 0x7d9u)), 0x0c000000u, reply_stream, reply_stream_short);
+    EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2005u, G2_FW_SINCE(2, 3, 0, 24, 0x7d3u, G2_FW_SINCE(2, 2, 9, 22, 0x7dbu, 0x7d9u))), 0x0c000000u, reply_stream, reply_stream_short);
     if (even_ai_add_answer(empty_text, NULL, 0xffu, 0u, 0u) != 0u)
         (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_REPLY);
     g2_even_ai_current_streaming_node = g2_even_ai_dialogs.tail;
@@ -527,7 +527,7 @@ void even_ai_ui_reflash(void *page)
     switch (SERVICE_MODE) {
     case EVEN_AI_MODE_WAKE:
         if (SERVICE_SUB == 1u)
-            EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x800u, G2_FW_SINCE(2, 2, 9, 22, 0x808u, 0x806u)), 0x0c000000u, wake_up, wake_up_short);
+            EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2050u, G2_FW_SINCE(2, 3, 0, 24, 0x800u, G2_FW_SINCE(2, 2, 9, 22, 0x808u, 0x806u))), 0x0c000000u, wake_up, wake_up_short);
         else if (SERVICE_SUB != 2u)
             return;
         if (g2_even_ai_dialogs.count == 0u)
@@ -544,12 +544,12 @@ void even_ai_ui_reflash(void *page)
         const char *text = audio_text_stream_pending_text_552ce8(audio_even_ai_text_stream_handle_20074c04);
         if (text == NULL || text[0] == '\0') {
             audio_even_ai_state_unlock_4e1fbe();
-            EVEN_AI_LOG(2u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x86au, 0x872u), 0x08000000u, ask_empty, ask_empty_short);
+            EVEN_AI_LOG(2u, ui_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2156u, G2_FW_SINCE(2, 3, 0, 24, 0x86au, 0x872u)), 0x08000000u, ask_empty, ask_empty_short);
             return;
         }
         if (SERVICE_DIRECT == 0u) {
             audio_even_ai_state_unlock_4e1fbe();
-            EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x874u, 0x87cu), 0x0c000000u, ask_stream, ask_stream_short);
+            EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2166u, G2_FW_SINCE(2, 3, 0, 24, 0x874u, 0x87cu)), 0x0c000000u, ask_stream, ask_stream_short);
             if (even_ai_add_question(empty_text, 0u) != 0u)
                 (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_ASK);
             g2_even_ai_current_streaming_node = g2_even_ai_dialogs.tail;
@@ -558,7 +558,7 @@ void even_ai_ui_reflash(void *page)
             even_ai_stream_on_auto_reflash();
             return;
         }
-        EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x881u, 0x889u), 0x0c000000u, ask_direct, ask_direct_short);
+        EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2179u, G2_FW_SINCE(2, 3, 0, 24, 0x881u, 0x889u)), 0x0c000000u, ask_direct, ask_direct_short);
         if (even_ai_add_question(text, 0u) != 0u)
             (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_ASK);
         audio_even_ai_state_unlock_4e1fbe();
@@ -593,7 +593,7 @@ void even_ai_ui_reflash(void *page)
             even_ai_gray_question((uint8_t)(g2_even_ai_dialogs.count - 1u));
             return;
         }
-        EVEN_AI_LOG(2u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x89du, G2_FW_SINCE(2, 2, 9, 22, 0x8a5u, 0x896u)), 0x08000000u, analyse_none, analyse_none_short);
+        EVEN_AI_LOG(2u, ui_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2207u, G2_FW_SINCE(2, 3, 0, 24, 0x89du, G2_FW_SINCE(2, 2, 9, 22, 0x8a5u, 0x896u))), 0x08000000u, analyse_none, analyse_none_short);
         return;
 
     case EVEN_AI_MODE_REPLY:
@@ -773,7 +773,7 @@ void even_ai_page_init(void *page)
 
     if (text_stream_animation_presets_init(root, 1u) != 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module_tag, source_file, page_init_fn, G2_FW_SINCE(2, 3, 0, 24, 0x9e1u, G2_FW_SINCE(2, 2, 9, 22, 0x9e9u, 0x9dau)), anim_init_failed);
+            audio_log_extended(2u, module_tag, source_file, page_init_fn, G2_FW_SINCE(2, 3, 2, 14, 2531u, G2_FW_SINCE(2, 3, 0, 24, 0x9e1u, G2_FW_SINCE(2, 2, 9, 22, 0x9e9u, 0x9dau))), anim_init_failed);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, anim_init_failed_short, anim_init_failed_short);
         return;

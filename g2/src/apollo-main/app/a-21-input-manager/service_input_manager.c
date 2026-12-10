@@ -279,7 +279,7 @@ void INPM_TouchTracepoint_4c5c6e(uint16_t dev_type, uint32_t event_id, uint32_t 
             record[1] = dev_type;
             audio_uart_ring_wear_persist_48eb32(0x30101u, 2u, record);
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(3u, module_tag, source_file, tracepoint_fn, G2_FW_SINCE(2, 3, 0, 24, 0xf6u, G2_FW_SINCE(2, 2, 9, 22, 0xfcu, 0xfau)), tp_glasses,
+                audio_log_extended(3u, module_tag, source_file, tracepoint_fn, G2_FW_SINCE(2, 3, 2, 14, 248u, G2_FW_SINCE(2, 3, 0, 24, 0xf6u, G2_FW_SINCE(2, 2, 9, 22, 0xfcu, 0xfau))), tp_glasses,
                                    duration, (uint32_t)dev_type);
             if (LOG_COMPACT_ON())
                 (void)compress_log_output(0x0c800000u, tp_glasses_short, tp_glasses_short,
@@ -330,7 +330,7 @@ uint32_t audio_uart_registry_callback_4c5dbc(uint32_t id, const void *data, uint
         if ((audio_log_flags() & 2u) != 0u) {
             const char *event_name = inpm_event_id_name_4c5892(event.event_id);
             const char *dev_name = inpm_dev_type_name_4c58ee(event.dev_type);
-            audio_log_extended(3u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 0, 24, 0x113u, G2_FW_SINCE(2, 2, 9, 22, 0x119u, G2_FW_SINCE(2, 2, 7, 14, 0x117u, 0x122u))), roll_text,
+            audio_log_extended(3u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 2, 14, 277u, G2_FW_SINCE(2, 3, 0, 24, 0x113u, G2_FW_SINCE(2, 2, 9, 22, 0x119u, G2_FW_SINCE(2, 2, 7, 14, 0x117u, 0x122u)))), roll_text,
                                dev_name, event.dev_type, event_name, event.event_id,
                                event.diffx, event.speed);
         }
@@ -345,7 +345,7 @@ uint32_t audio_uart_registry_callback_4c5dbc(uint32_t id, const void *data, uint
         if ((audio_log_flags() & 2u) != 0u) {
             const char *event_name = inpm_event_id_name_4c5892(event.event_id);
             const char *dev_name = inpm_dev_type_name_4c58ee(event.dev_type);
-            audio_log_extended(3u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 0, 24, 0x119u, G2_FW_SINCE(2, 2, 9, 22, 0x11fu, G2_FW_SINCE(2, 2, 7, 14, 0x11du, 0x128u))), event_text,
+            audio_log_extended(3u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 2, 14, 283u, G2_FW_SINCE(2, 3, 0, 24, 0x119u, G2_FW_SINCE(2, 2, 9, 22, 0x11fu, G2_FW_SINCE(2, 2, 7, 14, 0x11du, 0x128u)))), event_text,
                                dev_name, event.dev_type, event_name, event.event_id);
         }
         if (LOG_COMPACT_ON()) {
@@ -361,19 +361,19 @@ uint32_t audio_uart_registry_callback_4c5dbc(uint32_t id, const void *data, uint
 
     if (g2_inpm_current_dev_type == INPM_DEV_NONE || g2_inpm_current_dev_type == event.dev_type) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 0, 24, 0x126u, G2_FW_SINCE(2, 2, 9, 22, 0x12cu, G2_FW_SINCE(2, 2, 7, 14, 0x12au, 0x135u))), owner_text,
+            audio_log_extended(4u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 2, 14, 296u, G2_FW_SINCE(2, 3, 0, 24, 0x126u, G2_FW_SINCE(2, 2, 9, 22, 0x12cu, G2_FW_SINCE(2, 2, 7, 14, 0x12au, 0x135u)))), owner_text,
                                g2_inpm_current_dev_type);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x10400000u, owner_short, owner_short,
                                       g2_inpm_current_dev_type);
     } else if (now - g2_inpm_last_inject_tick >= 1001u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 0, 24, 0x12bu, G2_FW_SINCE(2, 2, 9, 22, 0x131u, G2_FW_SINCE(2, 2, 7, 14, 0x12fu, 0x13au))), timeout_text);
+            audio_log_extended(4u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 2, 14, 301u, G2_FW_SINCE(2, 3, 0, 24, 0x12bu, G2_FW_SINCE(2, 2, 9, 22, 0x131u, G2_FW_SINCE(2, 2, 7, 14, 0x12fu, 0x13au)))), timeout_text);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x10000000u, timeout_short, timeout_short);
     } else {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 0, 24, 0x130u, G2_FW_SINCE(2, 2, 9, 22, 0x136u, G2_FW_SINCE(2, 2, 7, 14, 0x134u, 0x13fu))), busy_text);
+            audio_log_extended(2u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 2, 14, 306u, G2_FW_SINCE(2, 3, 0, 24, 0x130u, G2_FW_SINCE(2, 2, 9, 22, 0x136u, G2_FW_SINCE(2, 2, 7, 14, 0x134u, 0x13fu)))), busy_text);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x08000000u, busy_short, busy_short);
         return 0u;
@@ -386,14 +386,14 @@ uint32_t audio_uart_registry_callback_4c5dbc(uint32_t id, const void *data, uint
 
     if (inpm_both_long_press_active_4c5c30() != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 0, 24, 0x142u, G2_FW_SINCE(2, 2, 9, 22, 0x148u, G2_FW_SINCE(2, 2, 7, 14, 0x146u, 0x151u))), reject_text);
+            audio_log_extended(2u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 2, 14, 324u, G2_FW_SINCE(2, 3, 0, 24, 0x142u, G2_FW_SINCE(2, 2, 9, 22, 0x148u, G2_FW_SINCE(2, 2, 7, 14, 0x146u, 0x151u)))), reject_text);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x08000000u, reject_short, reject_short);
         return 0u;
     }
     if (SVC_Settings_InputEventCheck() == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 0, 24, 0x148u, G2_FW_SINCE(2, 2, 9, 22, 0x14eu, G2_FW_SINCE(2, 2, 7, 14, 0x14cu, 0x157u))), check_failed);
+            audio_log_extended(2u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 2, 14, 330u, G2_FW_SINCE(2, 3, 0, 24, 0x148u, G2_FW_SINCE(2, 2, 9, 22, 0x14eu, G2_FW_SINCE(2, 2, 7, 14, 0x14cu, 0x157u)))), check_failed);
         if (LOG_COMPACT_ON())
             (void)compress_log_output(0x08000000u, check_failed_short, check_failed_short);
         return 0u;
@@ -403,7 +403,7 @@ uint32_t audio_uart_registry_callback_4c5dbc(uint32_t id, const void *data, uint
         return 0u;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(4u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 0, 24, 0x152u, G2_FW_SINCE(2, 2, 9, 22, 0x158u, G2_FW_SINCE(2, 2, 7, 14, 0x156u, 0x161u))), peers_text,
+        audio_log_extended(4u, module_tag, source_file, recv_fn, G2_FW_SINCE(2, 3, 2, 14, 340u, G2_FW_SINCE(2, 3, 0, 24, 0x152u, G2_FW_SINCE(2, 2, 9, 22, 0x158u, G2_FW_SINCE(2, 2, 7, 14, 0x156u, 0x161u)))), peers_text,
                            event.dev_type, event.event_id,
                            inpm_pack_event_value_4c5886(event.diffx, event.speed));
     if (LOG_COMPACT_ON())

@@ -59,18 +59,18 @@ int32_t _nvdbUpdataSensorCaldata(void)
 {
     g2_nvdb_sensor_caldata_t stored;
     g2_nvdb_sensor_caldata_t *rec = &g2_nvdb_sensor_caldata;
-    LOG(2u, update_fn, 0x3eu, 0x08000000u, debug_only, debug_only_short);
+    LOG(2u, update_fn, G2_FW_SINCE(2, 3, 2, 14, 74u, 0x3eu), 0x08000000u, debug_only, debug_only_short);
     if (SVC_NvdbRead(key_scald, &stored, 0x5cu) > 0) {
-        LOG(4u, update_fn, 0x41u, 0x10800000u, version_fmt, version_short,
+        LOG(4u, update_fn, G2_FW_SINCE(2, 3, 2, 14, 77u, 0x41u), 0x10800000u, version_fmt, version_short,
             (uint32_t)stored.version, 1u);
-        LOG(4u, update_fn, 0x42u, 0x10800000u, crc_fmt, crc_short,
+        LOG(4u, update_fn, G2_FW_SINCE(2, 3, 2, 14, 78u, 0x42u), 0x10800000u, crc_fmt, crc_short,
             (uint32_t)stored.crc, (uint32_t)rec->crc);
         if (stored.crc != rec->crc && stored.version == 0u)
             nvdbSensorCaldataUpdate(rec->vec0, rec->vec1, rec->quat0, rec->quat1,
                                     rec->scalar, rec->vec6);
         return 0;
     }
-    LOG(4u, update_fn, 0x49u, 0x10400000u, first_write, first_write_short, (uint32_t)rec->crc);
+    LOG(4u, update_fn, G2_FW_SINCE(2, 3, 2, 14, 85u, 0x49u), 0x10400000u, first_write, first_write_short, (uint32_t)rec->crc);
     nvdbSensorCaldataUpdate(rec->vec0, rec->vec1, rec->quat0, rec->quat1, rec->scalar, rec->vec6);
     return 0;
 }

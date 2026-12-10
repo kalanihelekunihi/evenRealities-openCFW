@@ -266,7 +266,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
     if (cid == OTA_CID_START) {
         g2_ota_start_tick = osKernelGetTickCount();
         _RPC_SystemOtaStatusSync(1u);
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x4e9u, G2_FW_SINCE(2, 2, 7, 14, 0x462u, 0x40bu)), 0x10400000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1250u, G2_FW_SINCE(2, 2, 9, 22, 0x4e9u, G2_FW_SINCE(2, 2, 7, 14, 0x462u, 0x40bu))), 0x10400000u,
                 "eOTATransmitCID_OTA_TRANSMIT_START = %d ms", g2_ota_start_tick); /* ROM 0x740d38 / 0x720e88 */
         if (audio_ble_ota_sync_enabled == 0u) {
             (void)audio_event_loop_remove_delayed(RPC_SystemTimeSync);
@@ -288,7 +288,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
                     "file is open, close file first"); /* ROM 0x762c30 / 0x740d64 */
             OTA_FILE_CLOSE(&xfer->file, err);
             if (err < 0) {
-                OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x4feu, G2_FW_SINCE(2, 2, 7, 14, 0x46du, 0x416u)), 0x04800000u,
+                OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1271u, G2_FW_SINCE(2, 2, 9, 22, 0x4feu, G2_FW_SINCE(2, 2, 7, 14, 0x46du, 0x416u))), 0x04800000u,
                         "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
                 ota_trace_event_4448f4(0xffu, 10u, 7u);
@@ -300,7 +300,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
         (void)aeabi_memset_43c0e4(xfer, sizeof *xfer, 0);
         (void)aeabi_memset_43c0e4(session, sizeof *session, 0);
         if (_otaFsHealthCheckAndHeal() != 0) {
-            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x50au, G2_FW_SINCE(2, 2, 7, 14, 0x479u, 0x421u)), 0x04000000u,
+            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1283u, G2_FW_SINCE(2, 2, 9, 22, 0x50au, G2_FW_SINCE(2, 2, 7, 14, 0x479u, 0x421u))), 0x04000000u,
                     "OTA: fs heal failed, refuse this OTA"); /* ROM 0x74bedc / 0x72b8e4 */
             _evenOtaReplyToAPP(OTA_CMD_CONTROL, 0u, 10u);
             return;
@@ -324,13 +324,13 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
     }
 
     if (cid == OTA_CID_RESULT_CHECK) {
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x5d1u, G2_FW_SINCE(2, 2, 7, 14, 0x535u, 0x4cfu)), 0x10000000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1482u, G2_FW_SINCE(2, 2, 9, 22, 0x5d1u, G2_FW_SINCE(2, 2, 7, 14, 0x535u, 0x4cfu))), 0x10000000u,
                 "eOTATransmitCID_OTA_TRANSMIT_RESULT_CHECK"); /* ROM 0x740e98 / 0x720ef8 */
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x5d2u, G2_FW_SINCE(2, 2, 7, 14, 0x536u, 0x4d0u)), 0x10800000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1483u, G2_FW_SINCE(2, 2, 9, 22, 0x5d2u, G2_FW_SINCE(2, 2, 7, 14, 0x536u, 0x4d0u))), 0x10800000u,
                 "calc bin crc 0x%x(0x%x)", xfer->calc_crc, session->fw_crc); /* ROM 0x779e2c / 0x74bf7c */
         switch (session->fw_data_type) {
         case OTA_TYPE_GLASSES_FIRMWARE:
-            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x5d5u, G2_FW_SINCE(2, 2, 7, 14, 0x539u, 0x4d3u)), 0x10000000u,
+            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1486u, G2_FW_SINCE(2, 2, 9, 22, 0x5d5u, G2_FW_SINCE(2, 2, 7, 14, 0x539u, 0x4d3u))), 0x10000000u,
                     "eOTATransmitType_GLASSES_FIRMWARE"); /* ROM 0x75744c / 0x736374 */
             if (session->storage_type == OTA_STORAGE_MRAM) {
                 if (xfer->calc_crc == session->fw_crc) {
@@ -338,7 +338,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
                     ota_trace_elapsed_444976();
 #endif
                     _evenOtaReplyToAPP(OTA_CMD_CONTROL, 3u, 8u);
-                    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x5dbu, G2_FW_SINCE(2, 2, 7, 14, 0x53fu, 0x4d8u)), 0x10000000u,
+                    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1492u, G2_FW_SINCE(2, 2, 9, 22, 0x5dbu, G2_FW_SINCE(2, 2, 7, 14, 0x53fu, 0x4d8u))), 0x10000000u,
                             "crc verify success"); /* ROM 0x78169c / 0x762d30 */
                     g2_ota_crc_failed = 0u;
                     semantic_OtaCommitDescriptor();
@@ -348,7 +348,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
                     }
                     _evenOtaReplyToAPP(OTA_CMD_CONTROL, 4u, 9u);
                 } else {
-                    OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x5e6u, G2_FW_SINCE(2, 2, 7, 14, 0x54au, 0x4e3u)), 0x04000000u,
+                    OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1503u, G2_FW_SINCE(2, 2, 9, 22, 0x5e6u, G2_FW_SINCE(2, 2, 7, 14, 0x54au, 0x4e3u))), 0x04000000u,
                             "crc verify failed"); /* ROM 0x7816b0 / 0x762d50 */
                     g2_ota_crc_failed = 1u;
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -362,7 +362,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
                 xfer->calc_crc = 0u;
                 g2_ota_flash_ops = &g2_ota_mram_flash_ops;
             } else if (session->storage_type == OTA_STORAGE_EXTERNAL_FLASH) {
-                OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x5f2u, G2_FW_SINCE(2, 2, 7, 14, 0x556u, 0x4eeu)), 0x10800000u,
+                OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1515u, G2_FW_SINCE(2, 2, 9, 22, 0x5f2u, G2_FW_SINCE(2, 2, 7, 14, 0x556u, 0x4eeu))), 0x10800000u,
                         "External flash CRC verification: calculated=0x%x, expected=0x%x", /* ROM 0x70d6e4 / 0x6eec88 */
                         xfer->calc_crc, session->fw_crc);
                 if (xfer->calc_crc == session->fw_crc) {
@@ -370,12 +370,12 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
                     ota_trace_elapsed_444976();
 #endif
                     _evenOtaReplyToAPP(OTA_CMD_CONTROL, 3u, 8u);
-                    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x5f7u, G2_FW_SINCE(2, 2, 7, 14, 0x55bu, 0x4f2u)), 0x10000000u,
+                    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1520u, G2_FW_SINCE(2, 2, 9, 22, 0x5f7u, G2_FW_SINCE(2, 2, 7, 14, 0x55bu, 0x4f2u))), 0x10000000u,
                             "External flash crc verify success"); /* ROM 0x757470 / 0x7363a4 */
                     g2_ota_crc_failed = 0u;
                     _evenOtaReplyToAPP(OTA_CMD_CONTROL, 4u, 9u);
                 } else {
-                    OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x5fbu, G2_FW_SINCE(2, 2, 7, 14, 0x55fu, 0x4f6u)), 0x04000000u,
+                    OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1524u, G2_FW_SINCE(2, 2, 9, 22, 0x5fbu, G2_FW_SINCE(2, 2, 7, 14, 0x55fu, 0x4f6u))), 0x04000000u,
                             "External flash crc verify failed"); /* ROM 0x757494 / 0x7363d4 */
                     g2_ota_crc_failed = 1u;
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -388,22 +388,22 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
             }
             break;
         case OTA_TYPE_FONT:
-            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x60du, G2_FW_SINCE(2, 2, 7, 14, 0x571u, 0x507u)), 0x10000000u, "eOTATransmitType_FONT"); /* ROM 0x779e44 / 0x7574b8 */
+            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1542u, G2_FW_SINCE(2, 2, 9, 22, 0x60du, G2_FW_SINCE(2, 2, 7, 14, 0x571u, 0x507u))), 0x10000000u, "eOTATransmitType_FONT"); /* ROM 0x779e44 / 0x7574b8 */
             break;
         case OTA_TYPE_BOOTLOADER:
-            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x608u, G2_FW_SINCE(2, 2, 7, 14, 0x56cu, 0x502u)), 0x10000000u, "eOTATransmitType_BOOTLOADER"); /* ROM 0x76f2cc / 0x740ec4 */
+            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1537u, G2_FW_SINCE(2, 2, 9, 22, 0x608u, G2_FW_SINCE(2, 2, 7, 14, 0x56cu, 0x502u))), 0x10000000u, "eOTATransmitType_BOOTLOADER"); /* ROM 0x76f2cc / 0x740ec4 */
             break;
         case OTA_TYPE_AUDIO_BIN:
-            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x617u, G2_FW_SINCE(2, 2, 7, 14, 0x57bu, 0x511u)), 0x10000000u, "eOTATransmitType_AUDIO_BIN"); /* ROM 0x76f304 / 0x74bfcc */
+            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1552u, G2_FW_SINCE(2, 2, 9, 22, 0x617u, G2_FW_SINCE(2, 2, 7, 14, 0x57bu, 0x511u))), 0x10000000u, "eOTATransmitType_AUDIO_BIN"); /* ROM 0x76f304 / 0x74bfcc */
             break;
         case OTA_TYPE_TOUCH_BIN:
-            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x612u, G2_FW_SINCE(2, 2, 7, 14, 0x576u, 0x50cu)), 0x10000000u, "eOTATransmitType_TOUCH_BIN"); /* ROM 0x76f2e8 / 0x74bfa4 */
+            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1547u, G2_FW_SINCE(2, 2, 9, 22, 0x612u, G2_FW_SINCE(2, 2, 7, 14, 0x576u, 0x50cu))), 0x10000000u, "eOTATransmitType_TOUCH_BIN"); /* ROM 0x76f2e8 / 0x74bfa4 */
             break;
         case OTA_TYPE_BOX:
-            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x621u, G2_FW_SINCE(2, 2, 7, 14, 0x585u, 0x51bu)), 0x10000000u, "eOTATransmitType_BOX"); /* ROM 0x779e5c / 0x7574dc */
+            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1562u, G2_FW_SINCE(2, 2, 9, 22, 0x621u, G2_FW_SINCE(2, 2, 7, 14, 0x585u, 0x51bu))), 0x10000000u, "eOTATransmitType_BOX"); /* ROM 0x779e5c / 0x7574dc */
             break;
         case OTA_TYPE_BLE9305_BIN:
-            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x61cu, G2_FW_SINCE(2, 2, 7, 14, 0x580u, 0x516u)), 0x10000000u, "eOTATransmitType_BLE9305_BIN"); /* ROM 0x762d70 / 0x740ef0 */
+            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1557u, G2_FW_SINCE(2, 2, 9, 22, 0x61cu, G2_FW_SINCE(2, 2, 7, 14, 0x580u, 0x516u))), 0x10000000u, "eOTATransmitType_BLE9305_BIN"); /* ROM 0x762d70 / 0x740ef0 */
             break;
         default:
             break;
@@ -416,7 +416,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
                 return;
             if (xfer->calc_crc == session->fw_crc) {
                 g2_ota_crc_failed = 0u;
-                OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x661u, G2_FW_SINCE(2, 2, 7, 14, 0x5c4u, 0x555u)), 0x10000000u,
+                OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1626u, G2_FW_SINCE(2, 2, 9, 22, 0x661u, G2_FW_SINCE(2, 2, 7, 14, 0x5c4u, 0x555u))), 0x10000000u,
                         "eOTATransmitType_EXTERNAL_FLASH crc verify success"); /* ROM 0x72ba1c / 0x70d764 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
                 if (session->fw_data_type != 0u)
@@ -425,7 +425,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
                 _evenOtaReplyToAPP(OTA_CMD_CONTROL, 3u, 8u);
             } else {
                 g2_ota_crc_failed = 1u;
-                OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x66au, G2_FW_SINCE(2, 2, 7, 14, 0x5cdu, 0x55au)), 0x10000000u,
+                OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1635u, G2_FW_SINCE(2, 2, 9, 22, 0x66au, G2_FW_SINCE(2, 2, 7, 14, 0x5cdu, 0x55au))), 0x10000000u,
                         "eOTATransmitType_EXTERNAL_FLASH crc verify failed"); /* ROM 0x72ba50 / 0x70d7a4 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
                 if (session->fw_data_type != 0u)
@@ -440,7 +440,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
         }
 
         if (xfer->is_open != 1u) {
-            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x634u, G2_FW_SINCE(2, 2, 7, 14, 0x598u, 0x52du)), 0x04400000u,
+            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1581u, G2_FW_SINCE(2, 2, 9, 22, 0x634u, G2_FW_SINCE(2, 2, 7, 14, 0x598u, 0x52du))), 0x04400000u,
                     "ERR-File not opened, cannot close %s", path); /* ROM 0x74bff4 / 0x72b9e8 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             ota_trace_event_4448f4(session->fw_data_type, 7u, 12u);
@@ -459,7 +459,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
             return;
         }
         xfer->is_open = 0u;
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x639u, G2_FW_SINCE(2, 2, 7, 14, 0x59du, 0x531u)), 0x10c00000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1586u, G2_FW_SINCE(2, 2, 9, 22, 0x639u, G2_FW_SINCE(2, 2, 7, 14, 0x59du, 0x531u))), 0x10c00000u,
                 "offset = %d, recvTotalLen = %d,fileSize = %d", /* ROM 0x736404 / 0x717230 */
                 session->offset, xfer->recv_total, xfer->file_size);
         if (xfer->calc_crc == session->fw_crc) {
@@ -482,7 +482,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
             } else if (session->fw_data_type == OTA_TYPE_BOOTLOADER) {
                 int32_t status = _evenOtaBootloaderWriteFile2MRAM(path, session->fw_addr);
                 if (status != 0) {
-                    OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x64eu, G2_FW_SINCE(2, 2, 7, 14, 0x5b1u, 0x544u)), 0x04400000u,
+                    OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1607u, G2_FW_SINCE(2, 2, 9, 22, 0x64eu, G2_FW_SINCE(2, 2, 7, 14, 0x5b1u, 0x544u))), 0x04400000u,
                             "ERR-Write bootloader to internal MRAM failed %d", status); /* ROM 0x736434 / 0x70d724 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
                     ota_trace_event_4448f4(session->fw_data_type, 7u, 8u);
@@ -508,11 +508,11 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
     if (cid != OTA_CID_INFORMATION)
         return;
 
-    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x523u, G2_FW_SINCE(2, 2, 7, 14, 0x488u, 0x430u)), 0x10400000u,
+    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1308u, G2_FW_SINCE(2, 2, 9, 22, 0x523u, G2_FW_SINCE(2, 2, 7, 14, 0x488u, 0x430u))), 0x10400000u,
             "eOTATransmitCID_OTA_TRANSMIT_INFORMATION = %d", len); /* ROM 0x736284 / 0x717014 */
     xfer->recv_total = 0u;
     if (len != OTA_HEADER_LENGTH) {
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x527u, G2_FW_SINCE(2, 2, 7, 14, 0x48cu, 0x434u)), 0x10000000u, "header too short\n"); /* ROM 0x7815e8 / 0x762c50 */
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1312u, G2_FW_SINCE(2, 2, 9, 22, 0x527u, G2_FW_SINCE(2, 2, 7, 14, 0x48cu, 0x434u))), 0x10000000u, "header too short\n"); /* ROM 0x7815e8 / 0x762c50 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         ota_trace_event_4448f4(0xffu, 1u, 4u);
 #endif
@@ -528,13 +528,13 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
     OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x536u, G2_FW_SINCE(2, 2, 7, 14, 0x49bu, 0x442u)), 0x10400000u, "encrypted = 0x%x", session->encrypted); /* ROM 0x7815fc / 0x762c70 */
     OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x537u, G2_FW_SINCE(2, 2, 7, 14, 0x49cu, 0x443u)), 0x10400000u, "version = 0x%x", session->version); /* ROM 0x787bc0 / 0x76f1ec */
     OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x538u, G2_FW_SINCE(2, 2, 7, 14, 0x49du, 0x444u)), 0x10400000u, "fwLength = 0x%x", session->fw_length); /* ROM 0x787bd0 / 0x762c90 */
-    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x539u, G2_FW_SINCE(2, 2, 7, 14, 0x49eu, 0x445u)), 0x10400000u, "fwCrc = 0x%x", session->fw_crc); /* ROM 0x787be0 / 0x76f208 */
-    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x53au, G2_FW_SINCE(2, 2, 7, 14, 0x49fu, 0x446u)), 0x10400000u, "fwStartAddr = 0x%x", session->fw_start_addr); /* ROM 0x781610 / 0x762cb0 */
-    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x53bu, G2_FW_SINCE(2, 2, 7, 14, 0x4a0u, 0x447u)), 0x10400000u, "fwDataType = 0x%x", session->fw_data_type); /* ROM 0x781624 / 0x762cd0 */
-    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x53cu, G2_FW_SINCE(2, 2, 7, 14, 0x4a1u, 0x448u)), 0x10400000u, "storageType = 0x%x", session->storage_type); /* ROM 0x781638 / 0x762cf0 */
-    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x53du, G2_FW_SINCE(2, 2, 7, 14, 0x4a2u, 0x449u)), 0x10400000u, "imageId = 0x%x", session->image_id); /* ROM 0x787bf0 / 0x76f224 */
+    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1330u, G2_FW_SINCE(2, 2, 9, 22, 0x539u, G2_FW_SINCE(2, 2, 7, 14, 0x49eu, 0x445u))), 0x10400000u, "fwCrc = 0x%x", session->fw_crc); /* ROM 0x787be0 / 0x76f208 */
+    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1331u, G2_FW_SINCE(2, 2, 9, 22, 0x53au, G2_FW_SINCE(2, 2, 7, 14, 0x49fu, 0x446u))), 0x10400000u, "fwStartAddr = 0x%x", session->fw_start_addr); /* ROM 0x781610 / 0x762cb0 */
+    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1332u, G2_FW_SINCE(2, 2, 9, 22, 0x53bu, G2_FW_SINCE(2, 2, 7, 14, 0x4a0u, 0x447u))), 0x10400000u, "fwDataType = 0x%x", session->fw_data_type); /* ROM 0x781624 / 0x762cd0 */
+    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1333u, G2_FW_SINCE(2, 2, 9, 22, 0x53cu, G2_FW_SINCE(2, 2, 7, 14, 0x4a1u, 0x448u))), 0x10400000u, "storageType = 0x%x", session->storage_type); /* ROM 0x781638 / 0x762cf0 */
+    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1334u, G2_FW_SINCE(2, 2, 9, 22, 0x53du, G2_FW_SINCE(2, 2, 7, 14, 0x4a2u, 0x449u))), 0x10400000u, "imageId = 0x%x", session->image_id); /* ROM 0x787bf0 / 0x76f224 */
     OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x53eu, G2_FW_SINCE(2, 2, 7, 14, 0x4a3u, 0x44au)), 0x10400000u, "filePath = %s", path); /* ROM 0x787c00 / 0x76f240 */
-    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x53fu, G2_FW_SINCE(2, 2, 7, 14, 0x4a4u, 0x44bu)), 0x10000000u,
+    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1336u, G2_FW_SINCE(2, 2, 9, 22, 0x53fu, G2_FW_SINCE(2, 2, 7, 14, 0x4a4u, 0x44bu))), 0x10000000u,
             "============= fw header end ==============="); /* ROM 0x740d90 / 0x71708c */
 
     switch (session->fw_data_type) {
@@ -549,7 +549,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
             uint8_t ok;
             g2_ota_write_cache.fill = 0u;
             ok = _evenOtaSetFwAddr();
-            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x54cu, G2_FW_SINCE(2, 2, 7, 14, 0x4b1u, 0x458u)), 0x10800000u,
+            OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1349u, G2_FW_SINCE(2, 2, 9, 22, 0x54cu, G2_FW_SINCE(2, 2, 7, 14, 0x4b1u, 0x458u))), 0x10800000u,
                     "OTA process start from beginning addr 0x%x, bResult = %d", /* ROM 0x7170c8 / 0x6fbbac */
                     session->fw_addr, ok);
             if (ok == 0u) {
@@ -565,7 +565,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
     case OTA_TYPE_FONT:
         target = path;
         (void)_evenOtaSetFwAddr();
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x561u, G2_FW_SINCE(2, 2, 7, 14, 0x4c6u, 0x46cu)), 0x10400000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1370u, G2_FW_SINCE(2, 2, 9, 22, 0x561u, G2_FW_SINCE(2, 2, 7, 14, 0x4c6u, 0x46cu))), 0x10400000u,
                 "eOTATransmitType_FONT pTargetPath = %s", path); /* ROM 0x74bf04 / 0x72b94c */
         break;
     case OTA_TYPE_BOOTLOADER:
@@ -576,32 +576,32 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
         break;
     case OTA_TYPE_AUDIO_BIN:
         target = path_codec;
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x56du, G2_FW_SINCE(2, 2, 7, 14, 0x4d2u, 0x478u)), 0x10400000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1382u, G2_FW_SINCE(2, 2, 9, 22, 0x56du, G2_FW_SINCE(2, 2, 7, 14, 0x4d2u, 0x478u))), 0x10400000u,
                 "eOTATransmitType_AUDIO_BIN pTargetPath = %s", target); /* ROM 0x740de8 / 0x71717c */
         break;
     case OTA_TYPE_TOUCH_BIN:
         target = path_touch;
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x567u, G2_FW_SINCE(2, 2, 7, 14, 0x4ccu, 0x472u)), 0x10400000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1376u, G2_FW_SINCE(2, 2, 9, 22, 0x567u, G2_FW_SINCE(2, 2, 7, 14, 0x4ccu, 0x472u))), 0x10400000u,
                 "eOTATransmitType_TOUCH_BIN pTargetPath = %s", target); /* ROM 0x740dbc / 0x717140 */
         break;
     case OTA_TYPE_BOX:
         target = path_box;
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x579u, G2_FW_SINCE(2, 2, 7, 14, 0x4deu, 0x484u)), 0x10400000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1394u, G2_FW_SINCE(2, 2, 9, 22, 0x579u, G2_FW_SINCE(2, 2, 7, 14, 0x4deu, 0x484u))), 0x10400000u,
                 "eOTATransmitType_BOX pTargetPath = %s", target); /* ROM 0x74bf2c / 0x72b980 */
         break;
     case OTA_TYPE_BLE9305_BIN:
         target = path_em9305;
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x573u, G2_FW_SINCE(2, 2, 7, 14, 0x4d8u, 0x47eu)), 0x10400000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1388u, G2_FW_SINCE(2, 2, 9, 22, 0x573u, G2_FW_SINCE(2, 2, 7, 14, 0x4d8u, 0x47eu))), 0x10400000u,
                 "eOTATransmitType_BLE9305_BIN pTargetPath = %s", target); /* ROM 0x736314 / 0x7171b8 */
         break;
     case OTA_TYPE_OTHER_BIN:
         target = path;
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x57fu, G2_FW_SINCE(2, 2, 7, 14, 0x4e4u, 0x48au)), 0x10400000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1400u, G2_FW_SINCE(2, 2, 9, 22, 0x57fu, G2_FW_SINCE(2, 2, 7, 14, 0x4e4u, 0x48au))), 0x10400000u,
                 "eOTATransmitType_OTHER_BIN pTargetPath = %s", path); /* ROM 0x740e14 / 0x7171f4 */
         break;
     default:
         target = path;
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x585u, G2_FW_SINCE(2, 2, 7, 14, 0x4eau, 0x490u)), 0x10400000u,
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1406u, G2_FW_SINCE(2, 2, 9, 22, 0x585u, G2_FW_SINCE(2, 2, 7, 14, 0x4eau, 0x490u))), 0x10400000u,
                 "other type pTargetPath = %s", path); /* ROM 0x76f278 / 0x740e40 */
         break;
     }
@@ -611,17 +611,17 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
          * and unknown types compare the path with itself. */
         if (target == NULL ||
             audio_ble_hci_vendor_compare_44b610(path, target, g2_log_module_length(target)) != 0) {
-            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x5a8u, G2_FW_SINCE(2, 2, 7, 14, 0x50du, 0x4b0u)), 0x04400000u, "path error %s", path); /* ROM 0x787c10 / 0x76f2b0 */
+            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1441u, G2_FW_SINCE(2, 2, 9, 22, 0x5a8u, G2_FW_SINCE(2, 2, 7, 14, 0x50du, 0x4b0u))), 0x04400000u, "path error %s", path); /* ROM 0x787c10 / 0x76f2b0 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             ota_trace_event_4448f4(session->fw_data_type, 1u, 6u);
 #endif
             _evenOtaReplyToAPP(OTA_CMD_CONTROL, 1u, 1u);
             return;
         }
-        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x58bu, G2_FW_SINCE(2, 2, 7, 14, 0x4f0u, 0x496u)), 0x10400000u, "pTargetPath = %s", path); /* ROM 0x781688 / 0x762d10 */
+        OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1412u, G2_FW_SINCE(2, 2, 9, 22, 0x58bu, G2_FW_SINCE(2, 2, 7, 14, 0x4f0u, 0x496u))), 0x10400000u, "pTargetPath = %s", path); /* ROM 0x781688 / 0x762d10 */
         err = file_remove(path);
         if (err < 0 && err != OTA_LFS_ERR_NOENT)
-            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x58fu, G2_FW_SINCE(2, 2, 7, 14, 0x4f4u, 0x49au)), 0x04800000u,
+            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1416u, G2_FW_SINCE(2, 2, 9, 22, 0x58fu, G2_FW_SINCE(2, 2, 7, 14, 0x4f4u, 0x49au))), 0x04800000u,
                     "ERR-Delete failed %s : %d", path, err); /* ROM 0x76f294 / 0x74bf54 */
 
         /* Create (or truncate) the file, close it, then reopen read/write. */
@@ -644,7 +644,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
         }
         OTA_FILE_CLOSE(&xfer->file, err);
         if (err < 0) {
-            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x59au, G2_FW_SINCE(2, 2, 7, 14, 0x4ffu, 0x4a4u)), 0x04800000u,
+            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1427u, G2_FW_SINCE(2, 2, 9, 22, 0x59au, G2_FW_SINCE(2, 2, 7, 14, 0x4ffu, 0x4a4u))), 0x04800000u,
                     "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             ota_trace_event_4448f4(session->fw_data_type, 6u, 7u);
@@ -660,7 +660,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
             xfer->is_open = 1u;
         }
         if (ret < 0) {
-            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x5a2u, G2_FW_SINCE(2, 2, 7, 14, 0x507u, 0x4abu)), 0x04800000u,
+            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1435u, G2_FW_SINCE(2, 2, 9, 22, 0x5a2u, G2_FW_SINCE(2, 2, 7, 14, 0x507u, 0x4abu))), 0x04800000u,
                     "ERR-Open failed %s : %d", path, ret); /* ROM 0x779d3c / 0x74bd9c */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             ota_trace_event_4448f4(session->fw_data_type, 6u, 7u);
@@ -672,7 +672,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
         /* The path carries the XIP address as "0x..."; accept 0x80000000..0x82000000. */
         uint32_t xip_addr = semantic_OtaParseHexAddress(path);
         if (xip_addr + 0x80000000u >= 0x02000001u) {
-            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x5b2u, G2_FW_SINCE(2, 2, 7, 14, 0x517u, 0x4b9u)), 0x04400000u,
+            OTA_LOG(cmd_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1451u, G2_FW_SINCE(2, 2, 9, 22, 0x5b2u, G2_FW_SINCE(2, 2, 7, 14, 0x517u, 0x4b9u))), 0x04400000u,
                     "ERR-Find hex from string failed %s", path); /* ROM 0x757428 / 0x736344 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             ota_trace_event_4448f4(session->fw_data_type, 1u, 5u);
@@ -690,7 +690,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     ota_accepted_rx_mark(0u); /* 2.2.9.22 0x4482cc */
 #endif
-    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x5bdu, G2_FW_SINCE(2, 2, 7, 14, 0x521u, 0x4c2u)), 0x10000000u,
+    OTA_LOG(cmd_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1462u, G2_FW_SINCE(2, 2, 9, 22, 0x5bdu, G2_FW_SINCE(2, 2, 7, 14, 0x521u, 0x4c2u))), 0x10000000u,
             "eOTATransmitCID_OTA_TRANSMIT_INFORMATION success"); /* ROM 0x72b9b4 / 0x70d6a4 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     /* 2.2.7.14: new session, tracepoint 0x70105 {type, storage, length, version}. */
@@ -721,13 +721,13 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
 
     switch (session->fw_data_type) {
     case OTA_TYPE_GLASSES_FIRMWARE:
-        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x687u, G2_FW_SINCE(2, 2, 7, 14, 0x5eau, 0x574u)), 0x10000000u,
+        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1664u, G2_FW_SINCE(2, 2, 9, 22, 0x687u, G2_FW_SINCE(2, 2, 7, 14, 0x5eau, 0x574u))), 0x10000000u,
                 "eOTATransmitType_GLASSES_FIRMWARE"); /* ROM 0x75744c / 0x736374 */
         if (session->offset == 0u)
             (void)audio_queue_copy_bytes(session->image_head, data, sizeof session->image_head);
         if (session->storage_type == OTA_STORAGE_MRAM) {
             if (session->state != 1u || session->fw_addr == 0u) {
-                OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x696u, G2_FW_SINCE(2, 2, 7, 14, 0x5f9u, 0x583u)), 0x04800000u,
+                OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1679u, G2_FW_SINCE(2, 2, 9, 22, 0x696u, G2_FW_SINCE(2, 2, 7, 14, 0x5f9u, 0x583u))), 0x04800000u,
                         "OTA raw data dropped: session not ready (state=%d, addr=0x%x)", /* ROM 0x70d7e4 / 0x6f4eec */
                         session->state, session->fw_addr);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -749,22 +749,22 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
         }
         break;
     case OTA_TYPE_FONT:
-        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x6c3u, G2_FW_SINCE(2, 2, 7, 14, 0x625u, 0x5adu)), 0x10000000u, "eOTATransmitType_FONT"); /* ROM 0x779e44 / 0x7574b8 */
+        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1724u, G2_FW_SINCE(2, 2, 9, 22, 0x6c3u, G2_FW_SINCE(2, 2, 7, 14, 0x625u, 0x5adu))), 0x10000000u, "eOTATransmitType_FONT"); /* ROM 0x779e44 / 0x7574b8 */
         break;
     case OTA_TYPE_BOOTLOADER:
-        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x6beu, G2_FW_SINCE(2, 2, 7, 14, 0x620u, 0x5a8u)), 0x10000000u, "eOTATransmitType_BOOTLOADER"); /* ROM 0x76f2cc / 0x740ec4 */
+        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1719u, G2_FW_SINCE(2, 2, 9, 22, 0x6beu, G2_FW_SINCE(2, 2, 7, 14, 0x620u, 0x5a8u))), 0x10000000u, "eOTATransmitType_BOOTLOADER"); /* ROM 0x76f2cc / 0x740ec4 */
         break;
     case OTA_TYPE_AUDIO_BIN:
-        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x6cdu, G2_FW_SINCE(2, 2, 7, 14, 0x62fu, 0x5b7u)), 0x10000000u, "eOTATransmitType_AUDIO_BIN"); /* ROM 0x76f304 / 0x74bfcc */
+        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1734u, G2_FW_SINCE(2, 2, 9, 22, 0x6cdu, G2_FW_SINCE(2, 2, 7, 14, 0x62fu, 0x5b7u))), 0x10000000u, "eOTATransmitType_AUDIO_BIN"); /* ROM 0x76f304 / 0x74bfcc */
         break;
     case OTA_TYPE_TOUCH_BIN:
-        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x6c8u, G2_FW_SINCE(2, 2, 7, 14, 0x62au, 0x5b2u)), 0x10000000u, "eOTATransmitType_TOUCH_BIN"); /* ROM 0x76f2e8 / 0x74bfa4 */
+        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1729u, G2_FW_SINCE(2, 2, 9, 22, 0x6c8u, G2_FW_SINCE(2, 2, 7, 14, 0x62au, 0x5b2u))), 0x10000000u, "eOTATransmitType_TOUCH_BIN"); /* ROM 0x76f2e8 / 0x74bfa4 */
         break;
     case OTA_TYPE_BOX:
-        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x6d7u, G2_FW_SINCE(2, 2, 7, 14, 0x639u, 0x5c1u)), 0x10000000u, "eOTATransmitType_BOX_BIN"); /* ROM 0x76f320 / 0x74c01c */
+        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1744u, G2_FW_SINCE(2, 2, 9, 22, 0x6d7u, G2_FW_SINCE(2, 2, 7, 14, 0x639u, 0x5c1u))), 0x10000000u, "eOTATransmitType_BOX_BIN"); /* ROM 0x76f320 / 0x74c01c */
         break;
     case OTA_TYPE_BLE9305_BIN:
-        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x6d2u, G2_FW_SINCE(2, 2, 7, 14, 0x634u, 0x5bcu)), 0x10000000u, "eOTATransmitType_BLE9305_BIN"); /* ROM 0x762d70 / 0x740ef0 */
+        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1739u, G2_FW_SINCE(2, 2, 9, 22, 0x6d2u, G2_FW_SINCE(2, 2, 7, 14, 0x634u, 0x5bcu))), 0x10000000u, "eOTATransmitType_BLE9305_BIN"); /* ROM 0x762d70 / 0x740ef0 */
         break;
     default:
         break;
@@ -785,12 +785,12 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
                 verified = g2_lfs_memcmp(g2_ota_verify_buffer, data, len) == 0;
             } else {
                 verified = false;
-                OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x6ecu, G2_FW_SINCE(2, 2, 7, 14, 0x64eu, 0x5d6u)), 0x04800000u,
+                OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1765u, G2_FW_SINCE(2, 2, 9, 22, 0x6ecu, G2_FW_SINCE(2, 2, 7, 14, 0x64eu, 0x5d6u))), 0x04800000u,
                         "File read failed: expected %d, actual %d", len, count); /* ROM 0x740f1c / 0x720f68 */
             }
         } else {
             verified = false;
-            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x6f0u, G2_FW_SINCE(2, 2, 7, 14, 0x652u, 0x5dau)), 0x04800000u,
+            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1769u, G2_FW_SINCE(2, 2, 9, 22, 0x6f0u, G2_FW_SINCE(2, 2, 7, 14, 0x652u, 0x5dau))), 0x04800000u,
                     "File write failed: expected %d, actual %d", len, count); /* ROM 0x740f48 / 0x720fa0 */
         }
         (void)osKernelGetTickCount();
@@ -809,7 +809,7 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
         }
         err = file_remove(xfer->path);
         if (err < 0 && err != OTA_LFS_ERR_NOENT)
-            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x715u, G2_FW_SINCE(2, 2, 7, 14, 0x676u, 0x5feu)), 0x04800000u,
+            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1806u, G2_FW_SINCE(2, 2, 9, 22, 0x715u, G2_FW_SINCE(2, 2, 7, 14, 0x676u, 0x5feu))), 0x04800000u,
                     "ERR-Delete failed after write err %s : %d", xfer->path, err); /* ROM 0x740fcc / 0x721010 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         ota_trace_event_4448f4(session->fw_data_type, 6u, 9u);
@@ -828,18 +828,18 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
         uint32_t erase_status;
         int32_t status;
 
-        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x727u, G2_FW_SINCE(2, 2, 7, 14, 0x688u, 0x60eu)), 0x10c00000u,
+        OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1824u, G2_FW_SINCE(2, 2, 9, 22, 0x727u, G2_FW_SINCE(2, 2, 7, 14, 0x688u, 0x60eu))), 0x10c00000u,
                 "XIP data start at 0x%x, offset = %x, len = %x", /* ROM 0x736464 / 0x71726c */
                 address, session->offset, len);
         /* Erase the 4 KiB sector this packet starts on (only when aligned:
          * a mid-sector start was erased with the previous packet) and every
          * further sector boundary up to and including the end address. */
         if ((address & (OTA_CHUNK - 1u)) == 0u) {
-            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x734u, G2_FW_SINCE(2, 2, 7, 14, 0x695u, 0x61bu)), 0x10400000u,
+            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1837u, G2_FW_SINCE(2, 2, 9, 22, 0x734u, G2_FW_SINCE(2, 2, 7, 14, 0x695u, 0x61bu))), 0x10400000u,
                     "Target address is 4K aligned, erasing sector at 0x%x", address); /* ROM 0x721048 / 0x7044e4 */
             erase_status = g2_norflash_erase_lower_47075c(address);
             if (erase_status != 0u) {
-                OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x737u, G2_FW_SINCE(2, 2, 7, 14, 0x698u, 0x61eu)), 0x04800000u,
+                OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1840u, G2_FW_SINCE(2, 2, 9, 22, 0x737u, G2_FW_SINCE(2, 2, 7, 14, 0x698u, 0x61eu))), 0x04800000u,
                         "External flash sector erase failed at 0x%x, result=%d", /* ROM 0x721080 / 0x704528 */
                         address, erase_status);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -848,17 +848,17 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
                 _evenOtaReplyToAPP(OTA_CMD_RAW_DATA, 2u, 6u);
                 return;
             }
-            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x73cu, G2_FW_SINCE(2, 2, 7, 14, 0x69du, 0x622u)), 0x10400000u,
+            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1845u, G2_FW_SINCE(2, 2, 9, 22, 0x73cu, G2_FW_SINCE(2, 2, 7, 14, 0x69du, 0x622u))), 0x10400000u,
                     "Successfully erased sector at 0x%x", address); /* ROM 0x757500 / 0x736494 */
             erased = 1u;
         }
         if (sector < last_sector) {
             for (sector += OTA_CHUNK; sector <= last_sector; sector += OTA_CHUNK) {
-                OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x745u, G2_FW_SINCE(2, 2, 7, 14, 0x6a6u, 0x62bu)), 0x10400000u,
+                OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1854u, G2_FW_SINCE(2, 2, 9, 22, 0x745u, G2_FW_SINCE(2, 2, 7, 14, 0x6a6u, 0x62bu))), 0x10400000u,
                         "Target address crosses 4K boundary, erasing sector at 0x%x", sector); /* ROM 0x7172a8 / 0x6fbc3c */
                 erase_status = g2_norflash_erase_lower_47075c(sector);
                 if (erase_status != 0u) {
-                    OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x748u, G2_FW_SINCE(2, 2, 7, 14, 0x6a9u, 0x62eu)), 0x04800000u,
+                    OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1857u, G2_FW_SINCE(2, 2, 9, 22, 0x748u, G2_FW_SINCE(2, 2, 7, 14, 0x6a9u, 0x62eu))), 0x04800000u,
                             "External flash sector erase failed at 0x%x, result=%d", /* ROM 0x721080 / 0x704528 */
                             sector, erase_status);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
@@ -873,15 +873,15 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
             }
         }
         if (erased == 0u)
-            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x754u, G2_FW_SINCE(2, 2, 7, 14, 0x6b5u, 0x639u)), 0x10000000u,
+            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1869u, G2_FW_SINCE(2, 2, 9, 22, 0x754u, G2_FW_SINCE(2, 2, 7, 14, 0x6b5u, 0x639u))), 0x10000000u,
                     "No sectors need to be erased for this packet"); /* ROM 0x7364c4 / 0x7172e4 */
         else
-            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x756u, G2_FW_SINCE(2, 2, 7, 14, 0x6b7u, 0x63bu)), 0x10400000u,
+            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1871u, G2_FW_SINCE(2, 2, 9, 22, 0x756u, G2_FW_SINCE(2, 2, 7, 14, 0x6b7u, 0x63bu))), 0x10400000u,
                     "Total erased %d sectors for this packet", erased); /* ROM 0x74c044 / 0x7210b8 */
 
         status = norflash_write_4709c0((int32_t)address, data, len);
         if (status != 0) {
-            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x75cu, G2_FW_SINCE(2, 2, 7, 14, 0x6bdu, 0x641u)), 0x04800000u,
+            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1877u, G2_FW_SINCE(2, 2, 9, 22, 0x75cu, G2_FW_SINCE(2, 2, 7, 14, 0x6bdu, 0x641u))), 0x04800000u,
                     "External flash write failed at 0x%x, result=%d", address, status); /* ROM 0x7364f4 / 0x717320 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             ota_trace_event_4448f4(session->fw_data_type, 6u, 10u);
@@ -891,7 +891,7 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
         }
         status = OTA_NOR_READ((int32_t)address, readback, len);
         if (status != 0) {
-            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x766u, G2_FW_SINCE(2, 2, 7, 14, 0x6c7u, 0x64au)), 0x04800000u,
+            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1887u, G2_FW_SINCE(2, 2, 9, 22, 0x766u, G2_FW_SINCE(2, 2, 7, 14, 0x6c7u, 0x64au))), 0x04800000u,
                     "External flash read verify failed at 0x%x, result=%d", address, status); /* ROM 0x7210f0 / 0x70456c */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             ota_trace_event_4448f4(session->fw_data_type, 6u, 10u);
@@ -900,7 +900,7 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
             return;
         }
         if (g2_lfs_memcmp(readback, data, len) != 0) {
-            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x76eu, G2_FW_SINCE(2, 2, 7, 14, 0x6cfu, 0x651u)), 0x04400000u,
+            OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1895u, G2_FW_SINCE(2, 2, 9, 22, 0x76eu, G2_FW_SINCE(2, 2, 7, 14, 0x6cfu, 0x651u))), 0x04400000u,
                     "External flash write verify failed at 0x%x", address); /* ROM 0x740ff8 / 0x721128 */
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
             ota_trace_event_4448f4(session->fw_data_type, 6u, 10u);
@@ -913,7 +913,7 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
             uint32_t elapsed;
             OTA_CHUNK_ACCEPT(xfer, session, data, len);
             elapsed = end_tick - start_tick;
-            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x789u, G2_FW_SINCE(2, 2, 7, 14, 0x6e9u, 0x66au)), 0x11000000u,
+            OTA_LOG(raw_parse_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1922u, G2_FW_SINCE(2, 2, 9, 22, 0x789u, G2_FW_SINCE(2, 2, 7, 14, 0x6e9u, 0x66au))), 0x11000000u,
                     "External flash OTA update %d%% eclipse time: %d ms speed : %d(%d) KB/S", /* ROM 0x6fbc84 / 0x6e901c */
                     xfer->progress, elapsed, (((uint32_t)len * 1000u) >> 10) / elapsed,
                     ((xfer->recv_total * 1000u) >> 10) / elapsed);
@@ -941,31 +941,31 @@ uint8_t ota_file_calculate_crc_447a60(void **file, const char *path, uint32_t *s
         g2_ota_transfer.is_open = 1u;
     }
     if (ret < 0) {
-        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x796u, G2_FW_SINCE(2, 2, 7, 14, 0x6f6u, 0x677u)), 0x04800000u,
+        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1935u, G2_FW_SINCE(2, 2, 9, 22, 0x796u, G2_FW_SINCE(2, 2, 7, 14, 0x6f6u, 0x677u))), 0x04800000u,
                 "ERR-Open failed %s : %d", path, ret); /* ROM 0x779d3c / 0x74bd9c */
         return 0u;
     }
 
     length = semantic_OtaFileSize(*file);
     if (length < 0) {
-        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x79cu, G2_FW_SINCE(2, 2, 7, 14, 0x6fcu, 0x67du)), 0x04800000u,
+        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1941u, G2_FW_SINCE(2, 2, 9, 22, 0x79cu, G2_FW_SINCE(2, 2, 7, 14, 0x6fcu, 0x67du))), 0x04800000u,
                 "ERR-get size failed %s : %d", path, length); /* ROM 0x76f358 / 0x741024 */
         OTA_FILE_CLOSE(file, err);
         if (err < 0)
-            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x79fu, G2_FW_SINCE(2, 2, 7, 14, 0x6ffu, 0x680u)), 0x04800000u,
+            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1944u, G2_FW_SINCE(2, 2, 9, 22, 0x79fu, G2_FW_SINCE(2, 2, 7, 14, 0x6ffu, 0x680u))), 0x04800000u,
                     "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
         return 0u;
     }
     *size = (uint32_t)length;
-    OTA_LOG(crc_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x7a5u, G2_FW_SINCE(2, 2, 7, 14, 0x705u, 0x686u)), 0x10400000u, "File size: %ld bytes\n", *size); /* ROM 0x779e74 / 0x757524 */
+    OTA_LOG(crc_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1950u, G2_FW_SINCE(2, 2, 9, 22, 0x7a5u, G2_FW_SINCE(2, 2, 7, 14, 0x705u, 0x686u))), 0x10400000u, "File size: %ld bytes\n", *size); /* ROM 0x779e74 / 0x757524 */
 
     for (uint32_t i = 0u; i < (*size >> 12); i++) {
         count = file_read(g2_ota_verify_buffer, 1u, OTA_CHUNK, *file);
         if (count != OTA_CHUNK) {
-            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7aau, G2_FW_SINCE(2, 2, 7, 14, 0x70au, 0x68bu)), 0x04400000u, "read failed %d", count); /* ROM 0x787c20 / 0x76f374 */
+            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1955u, G2_FW_SINCE(2, 2, 9, 22, 0x7aau, G2_FW_SINCE(2, 2, 7, 14, 0x70au, 0x68bu))), 0x04400000u, "read failed %d", count); /* ROM 0x787c20 / 0x76f374 */
             OTA_FILE_CLOSE(file, err);
             if (err < 0)
-                OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7adu, G2_FW_SINCE(2, 2, 7, 14, 0x70du, 0x68eu)), 0x04800000u,
+                OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1958u, G2_FW_SINCE(2, 2, 9, 22, 0x7adu, G2_FW_SINCE(2, 2, 7, 14, 0x70du, 0x68eu))), 0x04800000u,
                         "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
             return 0u;
         }
@@ -976,11 +976,11 @@ uint8_t ota_file_calculate_crc_447a60(void **file, const char *path, uint32_t *s
     if (rest != 0u) {
         count = file_read(g2_ota_verify_buffer, 1u, rest, *file);
         if (count != rest) {
-            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7b8u, G2_FW_SINCE(2, 2, 7, 14, 0x718u, 0x699u)), 0x04800000u,
+            OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1969u, G2_FW_SINCE(2, 2, 9, 22, 0x7b8u, G2_FW_SINCE(2, 2, 7, 14, 0x718u, 0x699u))), 0x04800000u,
                     "read failed %d(%d)", count, rest); /* ROM 0x7816ec / 0x762d90 */
             OTA_FILE_CLOSE(file, err);
             if (err < 0)
-                OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7bbu, G2_FW_SINCE(2, 2, 7, 14, 0x71bu, 0x69cu)), 0x04800000u,
+                OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1972u, G2_FW_SINCE(2, 2, 9, 22, 0x7bbu, G2_FW_SINCE(2, 2, 7, 14, 0x71bu, 0x69cu))), 0x04800000u,
                         "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
             return 0u;
         }
@@ -989,9 +989,9 @@ uint8_t ota_file_calculate_crc_447a60(void **file, const char *path, uint32_t *s
 
     OTA_FILE_CLOSE(file, err);
     if (err < 0)
-        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x7c3u, G2_FW_SINCE(2, 2, 7, 14, 0x723u, 0x6a4u)), 0x04800000u,
+        OTA_LOG(crc_fn, 1u, G2_FW_SINCE(2, 3, 2, 14, 1980u, G2_FW_SINCE(2, 2, 9, 22, 0x7c3u, G2_FW_SINCE(2, 2, 7, 14, 0x723u, 0x6a4u))), 0x04800000u,
                 "ERR-Close failed %s : %d", path, err); /* ROM 0x76f128 / 0x74bdc4 */
-    OTA_LOG(crc_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x7c5u, G2_FW_SINCE(2, 2, 7, 14, 0x725u, 0x6a6u)), 0x10c00000u,
+    OTA_LOG(crc_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 1982u, G2_FW_SINCE(2, 2, 9, 22, 0x7c5u, G2_FW_SINCE(2, 2, 7, 14, 0x725u, 0x6a6u))), 0x10c00000u,
             "filePath = %s, fileSize = %d, calc CRC = 0x%x", path, *size, *crc); /* ROM 0x736524 / 0x71735c */
     return 1u;
 }

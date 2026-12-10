@@ -576,7 +576,7 @@ g2_msg_tile_binding_t *msg_tile_binding_find_by_msg_54ffb4(const g2_ancc_record_
 {
     if (msg == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_find_by_msg, 0x1c5u, msg_node_null, msg);
+            audio_log_extended(2u, module, path, fn_find_by_msg, G2_FW_SINCE(2, 3, 2, 14, 454u, 0x1c5u), msg_node_null, msg);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, msg_node_null_short, msg_node_null_short, msg);
         return NULL;
@@ -587,7 +587,7 @@ g2_msg_tile_binding_t *msg_tile_binding_find_by_msg_54ffb4(const g2_ancc_record_
             return row;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, fn_find_by_msg, 0x1ceu, msg_node_missing, msg);
+        audio_log_extended(2u, module, path, fn_find_by_msg, G2_FW_SINCE(2, 3, 2, 14, 463u, 0x1ceu), msg_node_missing, msg);
     if (compact_log_enabled())
         (void)compress_log_output(0x08400000u, msg_node_missing_short, msg_node_missing_short, msg);
     return NULL;
@@ -597,7 +597,7 @@ g2_msg_tile_binding_t *msg_tile_binding_find_by_index_550086(uint8_t msg_index)
 {
     if (msg_index >= MSG_NOTIF_MAX_BINDINGS) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_find_by_index, 0x1d5u, msg_index_range,
+            audio_log_extended(2u, module, path, fn_find_by_index, G2_FW_SINCE(2, 3, 2, 14, 470u, 0x1d5u), msg_index_range,
                                (uint32_t)msg_index);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, msg_index_range_short, msg_index_range_short,
@@ -610,7 +610,7 @@ g2_msg_tile_binding_t *msg_tile_binding_find_by_index_550086(uint8_t msg_index)
             return row;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, fn_find_by_index, 0x1deu, msg_index_missing,
+        audio_log_extended(2u, module, path, fn_find_by_index, G2_FW_SINCE(2, 3, 2, 14, 479u, 0x1deu), msg_index_missing,
                            (uint32_t)msg_index);
     if (compact_log_enabled())
         (void)compress_log_output(0x08400000u, msg_index_missing_short, msg_index_missing_short,
@@ -622,7 +622,7 @@ int16_t msg_tile_index_find_by_msg_index_550170(uint8_t msg_index)
 {
     if (msg_index >= MSG_NOTIF_MAX_BINDINGS) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_tile_by_msg_index, 0x1e5u, msg_index_range,
+            audio_log_extended(2u, module, path, fn_tile_by_msg_index, G2_FW_SINCE(2, 3, 2, 14, 486u, 0x1e5u), msg_index_range,
                                (uint32_t)msg_index);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, msg_index_range_short, msg_index_range_short,
@@ -635,7 +635,7 @@ int16_t msg_tile_index_find_by_msg_index_550170(uint8_t msg_index)
             return (int16_t)row->tile_index;
     }
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, fn_tile_by_msg_index, 0x1eeu, msg_index_missing,
+        audio_log_extended(2u, module, path, fn_tile_by_msg_index, G2_FW_SINCE(2, 3, 2, 14, 495u, 0x1eeu), msg_index_missing,
                            (uint32_t)msg_index);
     if (compact_log_enabled())
         (void)compress_log_output(0x08400000u, msg_index_missing_short, msg_index_missing_short,
@@ -648,7 +648,7 @@ int16_t msg_index_find_by_tile_index_55025c(uint8_t tile_index)
 {
     if (tile_index >= MSG_NOTIF_VISIBLE_DOTS) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_msg_by_tile_index, 0x1f5u, tile_index_range,
+            audio_log_extended(2u, module, path, fn_msg_by_tile_index, G2_FW_SINCE(2, 3, 2, 14, 502u, 0x1f5u), tile_index_range,
                                (uint32_t)tile_index);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, tile_index_range_short, tile_index_range_short,
@@ -657,7 +657,7 @@ int16_t msg_index_find_by_tile_index_55025c(uint8_t tile_index)
     }
     if (g2_msg_tile_bindings_20071db8[tile_index].valid == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_msg_by_tile_index, 0x1fdu, tile_index_missing,
+            audio_log_extended(2u, module, path, fn_msg_by_tile_index, G2_FW_SINCE(2, 3, 2, 14, 510u, 0x1fdu), tile_index_missing,
                                (uint32_t)tile_index);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, tile_index_missing_short,
@@ -707,7 +707,7 @@ void msg_notif_scroll_anim_ready_cb_550432(void *anim)
 
     (void)anim;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_scroll_ready, 0x2a1u, scroll_done);
+        audio_log_extended(3u, module, path, fn_scroll_ready, G2_FW_SINCE(2, 3, 2, 14, 674u, 0x2a1u), scroll_done);
     if (compact_log_enabled())
         (void)compress_log_output(0x0c000000u, scroll_done_short, scroll_done_short);
     if (g2_msg_notif_delete_tile_20004554 >= 0) {
@@ -728,7 +728,7 @@ void msg_notif_scroll_anim_ready_cb_550432(void *anim)
     (void)aeabi_memset_43c0e4(record, sizeof record, 0);
     if (ui_common_api_fn_00509e14(fifo, record, 6u) < 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_scroll_ready, 0x2ecu, fifo_pop_failed);
+            audio_log_extended(2u, module, path, fn_scroll_ready, G2_FW_SINCE(2, 3, 2, 14, 750u, 0x2ecu), fifo_pop_failed);
         if (compact_log_enabled())
             (void)compress_log_output(0x08000000u, fifo_pop_failed_short, fifo_pop_failed_short);
         return;
@@ -784,7 +784,7 @@ void msg_notif_bounce_transform_anim_ready_cb_5505ea(void *anim)
 
     (void)anim;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_bounce_ready, 0x30cu, bounce_back);
+        audio_log_extended(3u, module, path, fn_bounce_ready, G2_FW_SINCE(2, 3, 2, 14, 782u, 0x30cu), bounce_back);
     if (compact_log_enabled())
         (void)compress_log_output(0x0c000000u, bounce_back_short, bounce_back_short);
     audio_uart_lv_anim_init_4503d6(&a);
@@ -832,7 +832,7 @@ void msg_notif_execute_bounce_effect_550708(int32_t direction)
         return;
     g2_msg_notif_anim_busy = MSG_NOTIF_ANIM_BOUNCE;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_bounce, 0x340u, bounce_effect, direction,
+        audio_log_extended(3u, module, path, fn_bounce, G2_FW_SINCE(2, 3, 2, 14, 834u, 0x340u), bounce_effect, direction,
                            g2_msg_notif_original_y_20074cd4, target);
     if (compact_log_enabled())
         (void)compress_log_output(0x0cc00000u, bounce_effect_short, bounce_effect_short, direction,
@@ -907,7 +907,7 @@ void msg_notif_jump_to_message_absolute_550968(uint32_t index)
     count = (int32_t)audio_settings_unread_message_count();
     if (count == 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_jump, 0x399u, no_messages);
+            audio_log_extended(2u, module, path, fn_jump, G2_FW_SINCE(2, 3, 2, 14, 923u, 0x399u), no_messages);
         if (compact_log_enabled())
             (void)compress_log_output(0x08000000u, no_messages_short, no_messages_short);
         g2_msg_notif_anim_busy = MSG_NOTIF_ANIM_IDLE;
@@ -915,7 +915,7 @@ void msg_notif_jump_to_message_absolute_550968(uint32_t index)
     }
     if (target < 0 || target >= count) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_jump, 0x3a0u, target_range, target, count - 1);
+            audio_log_extended(2u, module, path, fn_jump, G2_FW_SINCE(2, 3, 2, 14, 930u, 0x3a0u), target_range, target, count - 1);
         if (compact_log_enabled())
             (void)compress_log_output(0x08800000u, target_range_short, target_range_short, target,
                                       count - 1);
@@ -926,7 +926,7 @@ void msg_notif_jump_to_message_absolute_550968(uint32_t index)
     target_tile = msg_tile_index_find_by_msg_index_550170((uint8_t)target);
     if (target_tile < 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_jump, 0x3a8u, target_missing, target);
+            audio_log_extended(2u, module, path, fn_jump, G2_FW_SINCE(2, 3, 2, 14, 938u, 0x3a8u), target_missing, target);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, target_missing_short, target_missing_short,
                                       target);
@@ -1165,7 +1165,7 @@ void msg_indicator_fade_complete_cb_551018(void *anim)
     deleted = msg_index_find_by_tile_index_55025c((uint8_t)g2_msg_notif_delete_tile_20004554);
     if (deleted < 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_fade_complete, 0x534u, delete_missing,
+            audio_log_extended(2u, module, path, fn_fade_complete, G2_FW_SINCE(2, 3, 2, 14, 1336u, 0x534u), delete_missing,
                                (int32_t)g2_msg_notif_delete_tile_20004554);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, delete_missing_short, delete_missing_short,
@@ -1236,7 +1236,7 @@ void msg_notif_remove_current_message_551240(void)
     if (row == NULL || row->valid == 0u)
         return;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_remove_current, 0x58eu, remove_msg,
+        audio_log_extended(3u, module, path, fn_remove_current, G2_FW_SINCE(2, 3, 2, 14, 1426u, 0x58eu), remove_msg,
                            (uint32_t)row->msg_index);
     if (compact_log_enabled())
         (void)compress_log_output(0x0c400000u, remove_msg_short, remove_msg_short,
@@ -1264,7 +1264,7 @@ void msg_notif_hide_message_55131c(g2_ancc_record_t *msg)
     row = msg_tile_binding_find_by_msg_54ffb4(msg);
     if (row == NULL || row->valid == 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_hide, 0x5aau, binding_missing, msg);
+            audio_log_extended(2u, module, path, fn_hide, G2_FW_SINCE(2, 3, 2, 14, 1454u, 0x5aau), binding_missing, msg);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, binding_missing_short, binding_missing_short, msg);
         return;
@@ -1272,7 +1272,7 @@ void msg_notif_hide_message_55131c(g2_ancc_record_t *msg)
     item = &ui->items[row->tile_index];
     if (item->tile == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, fn_hide, 0x5b1u, item_null,
+            audio_log_extended(2u, module, path, fn_hide, G2_FW_SINCE(2, 3, 2, 14, 1461u, 0x5b1u), item_null,
                                (uint32_t)row->tile_index);
         if (compact_log_enabled())
             (void)compress_log_output(0x08400000u, item_null_short, item_null_short,
@@ -1360,7 +1360,7 @@ g2_msg_notif_content_t *msg_notif_create_content_obj_5514f0(void *parent,
 {
     if (parent == NULL || content == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, fn_create_content, 0x642u, content_null);
+            audio_log_extended(1u, module, path, fn_create_content, G2_FW_SINCE(2, 3, 2, 14, 1606u, 0x642u), content_null);
         if (compact_log_enabled())
             (void)compress_log_output(0x04000000u, content_null_short, content_null_short);
         return NULL;
@@ -1429,7 +1429,7 @@ g2_msg_notif_item_t *msg_notif_create_msg_item_551814(void *tileview, uint8_t in
 
     if (tileview == NULL || item == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, fn_create_item, 0x6c0u, item_args_null);
+            audio_log_extended(1u, module, path, fn_create_item, G2_FW_SINCE(2, 3, 2, 14, 1732u, 0x6c0u), item_args_null);
         if (compact_log_enabled())
             (void)compress_log_output(0x04000000u, item_args_null_short, item_args_null_short);
         return NULL;
@@ -1438,7 +1438,7 @@ g2_msg_notif_item_t *msg_notif_create_msg_item_551814(void *tileview, uint8_t in
     item->tile = lv_tileview_add_tile_50ff0e(tileview, 0u, index, LV_DIR_VER);
     if (item->tile == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, fn_create_item, 0x6cau, tile_failed,
+            audio_log_extended(1u, module, path, fn_create_item, G2_FW_SINCE(2, 3, 2, 14, 1742u, 0x6cau), tile_failed,
                                (uint32_t)index);
         if (compact_log_enabled())
             (void)compress_log_output(0x04400000u, tile_failed_short, tile_failed_short,
@@ -1485,7 +1485,7 @@ g2_msg_notif_item_t *msg_notif_create_msg_item_551814(void *tileview, uint8_t in
 
     if (msg_notif_create_content_obj_5514f0(item->card, &item->content) == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, fn_create_item, 0x6fdu, content_failed,
+            audio_log_extended(1u, module, path, fn_create_item, G2_FW_SINCE(2, 3, 2, 14, 1793u, 0x6fdu), content_failed,
                                (uint32_t)index);
         if (compact_log_enabled())
             (void)compress_log_output(0x04400000u, content_failed_short, content_failed_short,

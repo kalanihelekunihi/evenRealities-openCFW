@@ -224,14 +224,14 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
         if (g2_nav_fadeout_pending_2007472c == 1u) {
             g2_nav_opacity_lowered_20074724 = 0u;
             if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
-                log_line(page_event_fn, 3u, 0x98u, 0x0c000000u, stop_again_msg, stop_again_msg_short);
+                log_line(page_event_fn, 3u, G2_FW_SINCE(2, 3, 2, 14, 155u, 0x98u), 0x0c000000u, stop_again_msg, stop_again_msg_short);
                 audio_system_alert_close_464c36(NAV_APP_ID, 0u, 0u, 0u);
             }
             return 1u;
         }
 #endif
         if (g2_navigation_page_root_20074718 != NULL && g2_nav_opacity_lowered_20074724 == 1u) {
-            log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x92u), 0x10000000u, opa_100_msg, opa_100_msg_short);
+            log_line(page_event_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 163u, G2_FW_SINCE(2, 2, 9, 22, 0xa0u, 0x92u)), 0x10000000u, opa_100_msg, opa_100_msg_short);
             audio_uart_display_audio_reset_441488(g2_navigation_page_root_20074718, LV_OPA_COVER, 0u);
             g2_nav_opacity_lowered_20074724 = 0u;
         }
@@ -261,20 +261,20 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_IMU_REFLASH) {
-        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xcbu, 0xbbu), 0x10000000u, imu_reflash_msg, imu_reflash_msg_short);
+        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 221u, G2_FW_SINCE(2, 2, 9, 22, 0xcbu, 0xbbu)), 0x10000000u, imu_reflash_msg, imu_reflash_msg_short);
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_IMU_COMPASS) {
-        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xd3u, 0xc3u), 0x10000000u, imu_compass_msg, imu_compass_msg_short);
+        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 229u, G2_FW_SINCE(2, 2, 9, 22, 0xd3u, 0xc3u)), 0x10000000u, imu_compass_msg, imu_compass_msg_short);
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_IMU_COMPASS_50) {
         /* Same "IMU compass Event." strings as 0x41, own line number. */
-        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xdbu, 0xcbu), 0x10000000u, imu_compass_msg, imu_compass_msg_short);
+        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 237u, G2_FW_SINCE(2, 2, 9, 22, 0xdbu, 0xcbu)), 0x10000000u, imu_compass_msg, imu_compass_msg_short);
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     } else if (event == PAGE_EVENT_SYSTEM_EXIT_NOTIFY) {
-        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0xe3u, 0xd3u), 0x10000000u, exit_notify_msg, exit_notify_msg_short);
+        log_line(page_event_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 245u, G2_FW_SINCE(2, 2, 9, 22, 0xe3u, 0xd3u)), 0x10000000u, exit_notify_msg, exit_notify_msg_short);
         if (display_driver_uled_mode_45a568() != DEVICE_ROLE_SINGLE)
             (void)NavigationInputEventHandler_548f80(event, data);
     }
@@ -382,7 +382,7 @@ int32_t audio_uart_registry_callback_58607a(int32_t event, const uint8_t *payloa
     if (event == UI_EVENT_TYPE_INIT) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         navigation_menu_req_reset_56217a();
-        log_line(ui_event_fn, 4u, 0x180u, 0x10000000u, ui_init_msg, ui_init_msg_short);
+        log_line(ui_event_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 402u, 0x180u), 0x10000000u, ui_init_msg, ui_init_msg_short);
         menu_set_custom_46319e(NULL, 0u, NAV_APP_ID, 1u);
         *(const char **)(void *)(&audio_uart_registry_context_20002ce0 + 0x1c) = nav_page_name;
 #else
@@ -413,7 +413,7 @@ int32_t audio_uart_registry_callback_58607a(int32_t event, const uint8_t *payloa
         g2_nav_session_report_t report;
         uint32_t elapsed;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
-        log_line(ui_event_fn, 3u, 0x1f7u, 0x0c000000u, ui_exit_msg, ui_exit_msg_short);
+        log_line(ui_event_fn, 3u, G2_FW_SINCE(2, 3, 2, 14, 521u, 0x1f7u), 0x0c000000u, ui_exit_msg, ui_exit_msg_short);
         menu_clear_custom_463388(NAV_APP_ID);
         navigation_menu_req_reset_56217a();
 #else

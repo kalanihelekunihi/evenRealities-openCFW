@@ -251,3 +251,16 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
   teleprompt_file_list.c 14) are function changes, ported with their rows.
 - Still open: about 190 of our sites are not statically resolved (helper-wrapped log calls); their stock lines
   are checked next from the source side (scratch/synbad.py + shiftlines OLX).
+
+## Log lines batch 4: helper-wrapped sites (2026-12-10 06:50 CST)
+
+- Many of our log statements pass the line to a file-local helper or macro (MENU_LOG, NAV log helpers, ...), so
+  the ELF has one unresolvable elog call per helper and logchk cannot see the call sites. scratch/synbad.py builds
+  synthetic logchk rows for stock 2.3.2.14 sites our ELF does not resolve: same number of stock 230 and 232 sites
+  for the (format, file), paired by sorted position, the pair also in the file's format alignment (pmap232
+  'equal' runs), old lines that are also a 232 line of the same file left out. shiftlines (OLX=scratch/synbad-ol.txt;
+  scratch/shift-h-apply.out) rewrote 1359 arguments in 69 files (navigation_ui_reflash_page_handler.c 94,
+  ota_service_file_parse.c 78, evenhub_ui_page.c 77, app_ble_central_proc_msg.c 68, ...).
+- logchk 2.3.2.14 unchanged at 9 bad / 2609 good (scratch/logchk2.3.2.14-n.txt). New check scratch/helperchk.py
+  (format loads with a nearby line immediate): 2.3.0.24 build 6109 ok / 0 suspect; 2.3.2.14 after this batch
+  5907 ok / 179 suspect (scratch/helperchk-232-a.txt), handled in batch 5.

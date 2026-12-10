@@ -282,30 +282,30 @@ void audio_uart_master_scheduler_thread(void *argument)
     if (g2_disp_start_blocking_mutex == NULL) {
         g2_disp_start_blocking_mutex = osMutexNew(&disp_start_mutex_attr);
         if (g2_disp_start_blocking_mutex == NULL)
-            log0(1u, G2_FW_SINCE(2, 2, 7, 14, 0x30bu, 0x307u), e_mutex_failed, c_mutex_failed);
+            log0(1u, G2_FW_SINCE(2, 3, 2, 14, 780u, G2_FW_SINCE(2, 2, 7, 14, 0x30bu, 0x307u)), e_mutex_failed, c_mutex_failed);
     }
     if (g2_disp_start_blocking_timer == NULL) {
         g2_disp_start_blocking_timer = osTimerNew(DispStartBlocking_TimerCb_45bc06, 0u, NULL, NULL);
         if (g2_disp_start_blocking_timer == NULL)
-            log0(1u, G2_FW_SINCE(2, 2, 7, 14, 0x311u, 0x30du), e_timer_failed, c_timer_failed);
+            log0(1u, G2_FW_SINCE(2, 3, 2, 14, 786u, G2_FW_SINCE(2, 2, 7, 14, 0x311u, 0x30du)), e_timer_failed, c_timer_failed);
     }
 
     for (;;) {
         packet = NULL;
         if (osMessageQueueGet(audio_uart_master_schedule_queue, &packet, NULL, UINT32_MAX) != 0)
             continue;
-        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x318u, 0x314u), e_packet_ptr, c_packet_ptr, (uint32_t)(uintptr_t)packet);
+        log1(4u, G2_FW_SINCE(2, 3, 2, 14, 793u, G2_FW_SINCE(2, 2, 7, 14, 0x318u, 0x314u)), e_packet_ptr, c_packet_ptr, (uint32_t)(uintptr_t)packet);
         if (packet == NULL) {
-            log0(2u, G2_FW_SINCE(2, 2, 7, 14, 0x31au, 0x316u), e_null_data, c_null_data);
+            log0(2u, G2_FW_SINCE(2, 3, 2, 14, 795u, G2_FW_SINCE(2, 2, 7, 14, 0x31au, 0x316u)), e_null_data, c_null_data);
             continue;
         }
-        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x31fu, 0x31bu), e_event_type, c_event_type, packet->type);
+        log1(4u, G2_FW_SINCE(2, 3, 2, 14, 800u, G2_FW_SINCE(2, 2, 7, 14, 0x31fu, 0x31bu)), e_event_type, c_event_type, packet->type);
         log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x320u, 0x31cu), e_length, c_length, packet->size);
         for (int32_t i = 0; i < (int32_t)packet->size; i++) {
             /* per-byte dump compiled out in stock; the empty loop remains */
         }
         uint16_t command_word = (uint16_t)(packet->payload[0] | (packet->payload[1] << 8));
-        log1(4u, G2_FW_SINCE(2, 2, 7, 14, 0x326u, 0x322u), e_packet_cmd, c_packet_cmd, command_word);
+        log1(4u, G2_FW_SINCE(2, 3, 2, 14, 807u, G2_FW_SINCE(2, 2, 7, 14, 0x326u, 0x322u)), e_packet_cmd, c_packet_cmd, command_word);
         uint8_t command = (uint8_t)(command_word >> 8);
 
         if (g2_sync_system_disp_status == 0u) {
@@ -323,20 +323,20 @@ void audio_uart_master_scheduler_thread(void *argument)
                     if (forward(&packet, SSM23(825u, G2_FW_SINCE(2, 2, 7, 14, 0x337u, 0x333u))) == 0) {
                         current_app = payload->app_id;
                         pending = 0u;
-                        log0(3u, SSM23(833u, G2_FW_SINCE(2, 2, 7, 14, 0x33fu, 0x33bu)), e_startup_done, c_startup_done);
+                        log0(3u, G2_FW_SINCE(2, 3, 2, 14, 834u, SSM23(833u, G2_FW_SINCE(2, 2, 7, 14, 0x33fu, 0x33bu))), e_startup_done, c_startup_done);
                         g2_sync_system_disp_status = 1u;
                         audio_uart_display_audio_finalize();
                         g2_sync_schedule_startup_word = 0u;
                     }
                 } else {
-                    log0(3u, SSM23(838u, G2_FW_SINCE(2, 2, 7, 14, 0x344u, 0x340u)), e_launch_failed, c_launch_failed);
+                    log0(3u, G2_FW_SINCE(2, 3, 2, 14, 839u, SSM23(838u, G2_FW_SINCE(2, 2, 7, 14, 0x344u, 0x340u))), e_launch_failed, c_launch_failed);
                     if (g2_disp_start_blocking_flag == 1u)
-                        log0(3u, SSM23(840u, G2_FW_SINCE(2, 2, 7, 14, 0x346u, 0x342u)), e_blocking_set, c_blocking_set);
+                        log0(3u, G2_FW_SINCE(2, 3, 2, 14, 841u, SSM23(840u, G2_FW_SINCE(2, 2, 7, 14, 0x346u, 0x342u))), e_blocking_set, c_blocking_set);
                     packet_free(packet);
                 }
             } else if (command == CMD_INPUT) {
                 if (SVC_Settings_AppLaunchCheck() != 1u) {
-                    log0(3u, SSM23(921u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x39eu, 0x39au))), e_launch_failed, c_launch_failed);
+                    log0(3u, G2_FW_SINCE(2, 3, 2, 14, 948u, SSM23(921u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x39eu, 0x39au)))), e_launch_failed, c_launch_failed);
                     packet_free(packet);
                     continue;
                 }
@@ -357,7 +357,7 @@ void audio_uart_master_scheduler_thread(void *argument)
                 } else
 #endif
                 if (payload->event == INPUT_DOUBLE_CLICK) {
-                    log0(3u, SSM23(869u, G2_FW_SINCE(2, 2, 7, 14, 0x361u, 0x35du)), e_double_click, c_double_click);
+                    log0(3u, G2_FW_SINCE(2, 3, 2, 14, 870u, SSM23(869u, G2_FW_SINCE(2, 2, 7, 14, 0x361u, 0x35du))), e_double_click, c_double_click);
                     packet_free(packet);
                     audio_uart_master_display_start(APP_ID_DASHBOARD, NULL, 0u, 0u);
                     current_app = APP_ID_DASHBOARD;
@@ -365,23 +365,23 @@ void audio_uart_master_scheduler_thread(void *argument)
                 } else if (payload->event == INPUT_IMU_LOOKUP) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
                     /* 2.2.9.22 0x45f150: level 3, and a disabled IMU startup is logged. */
-                    log0(3u, SSM23(877u, 873u), e_imu_lookup, c_imu_lookup);
+                    log0(3u, G2_FW_SINCE(2, 3, 2, 14, 878u, SSM23(877u, 873u)), e_imu_lookup, c_imu_lookup);
                     packet_free(packet);
                     if (imu_startup_enable_get_45ba3c() > 0u) {
                         if (display_input_gated_442d64() == 0u) {
-                            log0(3u, SSM23(882u, 878u), e_imu_dashboard, c_imu_dashboard);
+                            log0(3u, G2_FW_SINCE(2, 3, 2, 14, 883u, SSM23(882u, 878u)), e_imu_dashboard, c_imu_dashboard);
                             audio_uart_master_display_start(APP_ID_DASHBOARD, NULL, 0u, 0u);
                             current_app = APP_ID_DASHBOARD;
                             pending = 0u;
                         } else {
-                            log0(3u, SSM23(888u, 884u), e_onboarding, c_onboarding);
+                            log0(3u, G2_FW_SINCE(2, 3, 2, 14, 889u, SSM23(888u, 884u)), e_onboarding, c_onboarding);
                         }
                     } else {
-                        log0(2u, SSM23(892u, 888u), e_imu_disabled, c_imu_disabled);
+                        log0(2u, G2_FW_SINCE(2, 3, 2, 14, 893u, SSM23(892u, 888u)), e_imu_disabled, c_imu_disabled);
                     }
                 } else if (payload->event == INPUT_CLICK_LONG_PRESS) {
                     /* 2.2.9.22 0x45f29e: replaces the long-press/getStartUpAppID path; menu only. */
-                    log0(4u, SSM23(900u, 896u), e_click_long, c_click_long);
+                    log0(4u, G2_FW_SINCE(2, 3, 2, 14, 901u, SSM23(900u, 896u)), e_click_long, c_click_long);
                     packet_free(packet);
                     current_app = APP_ID_MENU;
                     audio_uart_master_display_start(APP_ID_MENU, NULL, 0u, 0u);
@@ -421,10 +421,10 @@ void audio_uart_master_scheduler_thread(void *argument)
 #endif
                 } else {
                     packet_free(packet);
-                    log0(4u, SSM23(917u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x396u))), e_idle_input_only, c_idle_input_only);
+                    log0(4u, G2_FW_SINCE(2, 3, 2, 14, 944u, SSM23(917u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x396u)))), e_idle_input_only, c_idle_input_only);
                 }
             } else if (command == CMD_PAGE_STARTUP) {
-                log0(3u, SSM23(928u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3a5u, 0x3a1u))), e_page_startup, c_page_startup);
+                log0(3u, G2_FW_SINCE(2, 3, 2, 14, 955u, SSM23(928u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3a5u, 0x3a1u)))), e_page_startup, c_page_startup);
                 g2_sync_system_disp_status = 1u;
                 audio_uart_display_audio_finalize();
                 current_app = (uint16_t)(packet->payload[2] | (packet->payload[3] << 8));
@@ -432,7 +432,7 @@ void audio_uart_master_scheduler_thread(void *argument)
                 packet_free(packet);
                 g2_sync_schedule_startup_word = 0u;
             } else {
-                log1(2u, SSM23(938u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3afu, 0x3abu))), e_idle_unsupported, c_idle_unsupported, command_word);
+                log1(2u, G2_FW_SINCE(2, 3, 2, 14, 965u, SSM23(938u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3afu, 0x3abu)))), e_idle_unsupported, c_idle_unsupported, command_word);
                 packet_free(packet);
             }
         } else if (g2_sync_system_disp_status == 1u) {
@@ -440,8 +440,8 @@ void audio_uart_master_scheduler_thread(void *argument)
                 packet->type = SYNC_TYPE_DISPLAY;
                 const sync_payload_t *payload = (const sync_payload_t *)packet->payload;
                 if (payload->app_id == current_app) {
-                    log1(4u, SSM23(951u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3bcu, 0x3b8u))), e_start_app, c_start_app, current_app);
-                    log1(4u, SSM23(952u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3bdu, 0x3b9u))), e_same_app, c_same_app, payload->app_id);
+                    log1(4u, G2_FW_SINCE(2, 3, 2, 14, 981u, SSM23(951u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3bcu, 0x3b8u)))), e_start_app, c_start_app, current_app);
+                    log1(4u, G2_FW_SINCE(2, 3, 2, 14, 982u, SSM23(952u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3bdu, 0x3b9u)))), e_same_app, c_same_app, payload->app_id);
                     packet_free(packet);
                 } else
 #if !G2_FW_AT_LEAST(2, 3, 0, 24)
@@ -453,35 +453,35 @@ void audio_uart_master_scheduler_thread(void *argument)
                 {
                     int32_t status = osMessageQueuePut(g2_uart_send_queue, &packet, 0u, 2000u);
                     if (status != 0) {
-                        log1(2u, SSM23(967u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3cau, 0x3c6u))), e_put_failed, c_put_failed, (uint32_t)status);
+                        log1(2u, G2_FW_SINCE(2, 3, 2, 14, 997u, SSM23(967u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3cau, 0x3c6u)))), e_put_failed, c_put_failed, (uint32_t)status);
                         packet_free(packet);
                     } else {
                         if (pending == 0u)
                             pending++;
                         (void)osEventFlagsSet(g2_uart_thread_event, 2u);
-                        log1(4u, SSM23(976u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3d3u, 0x3cfu))), e_restart, c_restart, payload->app_id);
+                        log1(4u, G2_FW_SINCE(2, 3, 2, 14, 1006u, SSM23(976u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3d3u, 0x3cfu)))), e_restart, c_restart, payload->app_id);
                     }
                 }
             } else if (command == CMD_REFRESH) {
                 packet->type = SYNC_TYPE_DISPLAY;
                 if (forward(&packet, SSM23(982u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3d9u, 0x3d5u)))) == 0)
-                    log0(4u, SSM23(988u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3dfu, 0x3dbu))), e_refresh_done, c_refresh_done);
+                    log0(4u, G2_FW_SINCE(2, 3, 2, 14, 1018u, SSM23(988u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3dfu, 0x3dbu)))), e_refresh_done, c_refresh_done);
             } else if (command == CMD_EXIT || command == CMD_EXIT_ALT) {
                 packet->type = SYNC_TYPE_DISPLAY;
                 const sync_payload_t *payload = (const sync_payload_t *)packet->payload;
                 if (forward(&packet, SSM23(994u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3e5u, 0x3e1u)))) == 0) {
                     if (pending == 0u) {
-                        log1(4u, SSM23(1002u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3edu, 0x3e9u))), e_exit_cmd, c_exit_cmd, payload->app_id);
+                        log1(4u, G2_FW_SINCE(2, 3, 2, 14, 1032u, SSM23(1002u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3edu, 0x3e9u)))), e_exit_cmd, c_exit_cmd, payload->app_id);
                         if (current_app == payload->app_id || payload->app_id == 0u) {
                             g2_sync_system_disp_status = 0u;
                             current_app = 0u;
                         } else {
-                            log1(2u, SSM23(1008u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3f3u, 0x3efu))), e_exit_error, c_exit_error, payload->app_id);
+                            log1(2u, G2_FW_SINCE(2, 3, 2, 14, 1038u, SSM23(1008u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3f3u, 0x3efu)))), e_exit_error, c_exit_error, payload->app_id);
                         }
                     }
                     if (pending != 0u)
                         pending--;
-                    log0(4u, SSM23(1015u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3fau, 0x3f6u))), e_exit_done, c_exit_done);
+                    log0(4u, G2_FW_SINCE(2, 3, 2, 14, 1045u, SSM23(1015u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x3fau, 0x3f6u)))), e_exit_done, c_exit_done);
                 }
             } else if (command == CMD_INPUT) {
                 packet->type = SYNC_TYPE_INPUT;
@@ -492,11 +492,11 @@ void audio_uart_master_scheduler_thread(void *argument)
                     log0(3u, SSM23(1024u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x403u, 0x3ffu))), e_input_closed, c_input_closed);
                     packet_free(packet);
                 } else if (forward(&packet, SSM23(1031u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x40au, 0x406u)))) == 0) {
-                    log0(4u, SSM23(1037u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x410u, 0x40cu))), e_data_done, c_data_done);
+                    log0(4u, G2_FW_SINCE(2, 3, 2, 14, 1067u, SSM23(1037u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x410u, 0x40cu)))), e_data_done, c_data_done);
                     g2_sync_system_disp_status = 1u;
                 }
             } else if (command == CMD_PAGE_CLOSE) {
-                log0(3u, SSM23(1041u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x414u, 0x410u))), e_page_close, c_page_close);
+                log0(3u, G2_FW_SINCE(2, 3, 2, 14, 1071u, SSM23(1041u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x414u, 0x410u)))), e_page_close, c_page_close);
                 packet_free(packet);
                 g2_sync_system_disp_status = 0u;
                 current_app = 0u;
@@ -507,7 +507,7 @@ void audio_uart_master_scheduler_thread(void *argument)
             if (packet->payload != NULL)
                 file_heap_free(packet->payload);
             file_heap_free(packet);
-            log0(1u, SSM23(1062u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x429u, 0x425u))), e_status_invalid, c_status_invalid);
+            log0(1u, G2_FW_SINCE(2, 3, 2, 14, 1092u, SSM23(1062u, SSM_L(G2_FW_SINCE(2, 2, 7, 14, 0x429u, 0x425u)))), e_status_invalid, c_status_invalid);
         }
     }
 }

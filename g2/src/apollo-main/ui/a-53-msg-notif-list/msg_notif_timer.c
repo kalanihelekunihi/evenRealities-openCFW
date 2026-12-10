@@ -66,7 +66,7 @@ void msg_notif_timer_mgr_init_5528b8(void)
     (void)aeabi_memset_43c0e4(t, sizeof(*t), 0);
     t->state = MSG_NOTIF_TIMER_IDLE;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_init, 0x16u, msg_init);
+        audio_log_extended(4u, module_tag, source_file, fn_init, G2_FW_SINCE(2, 3, 2, 14, 23u, 0x16u), msg_init);
     if (log_compressed_on())
         (void)compress_log_output(0x10000000u, msg_init_short, msg_init_short);
 }
@@ -75,7 +75,7 @@ void msg_notif_timer_mgr_deinit_552906(void)
 {
     g2_msg_notif_timer_2007405c.state = MSG_NOTIF_TIMER_IDLE;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_deinit, 0x1cu, msg_deinit);
+        audio_log_extended(4u, module_tag, source_file, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 29u, 0x1cu), msg_deinit);
     if (log_compressed_on())
         (void)compress_log_output(0x10000000u, msg_deinit_short, msg_deinit_short);
 }
@@ -90,7 +90,7 @@ void msg_notif_timer_mgr_start_552948(uint32_t timeout_ms)
     t->timeout_ms = timeout_ms;
     t->state = MSG_NOTIF_TIMER_RUNNING;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_start, 0x2au, msg_start, timeout_ms);
+        audio_log_extended(4u, module_tag, source_file, fn_start, G2_FW_SINCE(2, 3, 2, 14, 43u, 0x2au), msg_start, timeout_ms);
     if (log_compressed_on())
         (void)compress_log_output(0x10400000u, msg_start_short, msg_start_short, timeout_ms);
 }
@@ -99,7 +99,7 @@ void msg_notif_timer_mgr_stop_5529a2(void)
 {
     g2_msg_notif_timer_2007405c.state = MSG_NOTIF_TIMER_IDLE;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_stop, 0x30u, msg_stop);
+        audio_log_extended(4u, module_tag, source_file, fn_stop, G2_FW_SINCE(2, 3, 2, 14, 49u, 0x30u), msg_stop);
     if (log_compressed_on())
         (void)compress_log_output(0x10000000u, msg_stop_short, msg_stop_short);
 }
@@ -116,7 +116,7 @@ uint32_t msg_notif_timer_mgr_check_timeout_5529e4(void)
         return 0u;
     t->state = MSG_NOTIF_TIMER_EXPIRED;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_check, 0x3eu, msg_check, elapsed);
+        audio_log_extended(4u, module_tag, source_file, fn_check, G2_FW_SINCE(2, 3, 2, 14, 63u, 0x3eu), msg_check, elapsed);
     if (log_compressed_on())
         (void)compress_log_output(0x10400000u, msg_check_short, msg_check_short, elapsed);
     return 1u;

@@ -159,14 +159,14 @@ void message_notify_ui_reflash_551ed8(void *page, uint8_t mode)
     ensure_event_fifo(fn_reflash, 0x7e9u);
     if (page == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_reflash, 0x7f0u, root_null);
+            audio_log_extended(1u, module_tag, source_file, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2036u, 0x7f0u), root_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, root_null_short, root_null_short);
         return;
     }
     if (ui->tileview == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_reflash, 0x7f6u, tileview_null);
+            audio_log_extended(1u, module_tag, source_file, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2042u, 0x7f6u), tileview_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, tileview_null_short, tileview_null_short);
         return;
@@ -239,7 +239,7 @@ void message_notify_page_init_55225c(void *page)
 
     if (page == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_page_init, 0x87eu, root_null);
+            audio_log_extended(1u, module_tag, source_file, fn_page_init, G2_FW_SINCE(2, 3, 2, 14, 2178u, 0x87eu), root_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, root_null_short, root_null_short);
         return;
@@ -364,7 +364,7 @@ void message_notify_page_init_55225c(void *page)
     for (uint8_t i = 0u; i < MSG_NOTIF_ITEM_SLOTS; i++) {
         if (msg_notif_create_msg_item_551814(ui->tileview, i, &ui->items[i]) == NULL) {
             if (log_extended_on())
-                audio_log_extended(1u, module_tag, source_file, fn_page_init, 0x911u, item_fail, i);
+                audio_log_extended(1u, module_tag, source_file, fn_page_init, G2_FW_SINCE(2, 3, 2, 14, 2325u, 0x911u), item_fail, i);
             if (log_compressed_on())
                 (void)compress_log_output(0x04400000u, item_fail_short, item_fail_short, i);
         } else {

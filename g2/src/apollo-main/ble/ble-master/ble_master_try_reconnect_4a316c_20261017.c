@@ -76,12 +76,12 @@ int32_t audio_uart_box_reconnect_attempt_4a316c(uint32_t scene_arg)
     }
     uint8_t link=audio_ble_ring_link_state;
     if (link==1u) {
-        log_plain(G2_FW_SINCE(2, 3, 0, 24, 4468u, G2_FW_SINCE(2, 2, 10, 10, 4385u, G2_FW_SINCE(2, 2, 9, 22, 3817u, G2_FW_SINCE(2, 2, 7, 14, 0x6d7u, 0x62au)))),"[Ring] Scene: OPENING in progress, skip",
+        log_plain(G2_FW_SINCE(2, 3, 2, 14, 4489u, G2_FW_SINCE(2, 3, 0, 24, 4468u, G2_FW_SINCE(2, 2, 10, 10, 4385u, G2_FW_SINCE(2, 2, 9, 22, 3817u, G2_FW_SINCE(2, 2, 7, 14, 0x6d7u, 0x62au))))),"[Ring] Scene: OPENING in progress, skip",
                   "[ble.master][Ring] Scene: OPENING in progress, skip");
         return 0;
     }
     if (link==6u) {
-        log_plain(G2_FW_SINCE(2, 3, 0, 24, 4471u, G2_FW_SINCE(2, 2, 10, 10, 4388u, G2_FW_SINCE(2, 2, 9, 22, 3820u, G2_FW_SINCE(2, 2, 7, 14, 0x6dau, 0x62du)))),"[Ring] Scene: UNPAIRING in progress, skip",
+        log_plain(G2_FW_SINCE(2, 3, 2, 14, 4492u, G2_FW_SINCE(2, 3, 0, 24, 4471u, G2_FW_SINCE(2, 2, 10, 10, 4388u, G2_FW_SINCE(2, 2, 9, 22, 3820u, G2_FW_SINCE(2, 2, 7, 14, 0x6dau, 0x62du))))),"[Ring] Scene: UNPAIRING in progress, skip",
                   "[ble.master][Ring] Scene: UNPAIRING in progress, skip");
         return 0;
     }

@@ -215,7 +215,7 @@ int32_t send_page_state_to_app_4ffef8(const g2_page_state_t *state)
         LOG_C(0x04400000u, send_failed_short, send_failed_short, ret);
         return -1;
     }
-    LOG_E(4u, send_fn, 0xa5u, send_ok);
+    LOG_E(4u, send_fn, G2_FW_SINCE(2, 3, 2, 14, 179u, 0xa5u), send_ok);
     LOG_C(0x10000000u, send_ok_short, send_ok_short);
     return 0;
 }
@@ -228,7 +228,7 @@ int32_t page_state_sync_dashboard_main_5000cc(uint32_t tile_index, uint8_t widge
     g2_page_state.value = tile_index;
     g2_page_state.u.widget = widget;
     ret = send_page_state_to_app_4ffef8(&g2_page_state);
-    LOG_E(4u, main_fn, 0xb4u, main_synced, tile_index, widget);
+    LOG_E(4u, main_fn, G2_FW_SINCE(2, 3, 2, 14, 194u, 0xb4u), main_synced, tile_index, widget);
     LOG_C(0x10800000u, main_synced_short, main_synced_short, tile_index, widget);
     return ret;
 }
@@ -240,7 +240,7 @@ int32_t page_state_sync_stock_expanded_50012e(uint32_t page)
     g2_page_state.type = PAGE_STATE_STOCK_EXPANDED;
     g2_page_state.value = page;
     ret = send_page_state_to_app_4ffef8(&g2_page_state);
-    LOG_E(4u, stock_fn, 0xd0u, stock_synced, page);
+    LOG_E(4u, stock_fn, G2_FW_SINCE(2, 3, 2, 14, 222u, 0xd0u), stock_synced, page);
     LOG_C(0x10400000u, stock_synced_short, stock_synced_short, page);
     return ret;
 }
@@ -288,7 +288,7 @@ int32_t page_state_sync_health_expanded_50029c(uint32_t page)
     g2_page_state.type = PAGE_STATE_HEALTH_EXPANDED;
     g2_page_state.value = page;
     ret = send_page_state_to_app_4ffef8(&g2_page_state);
-    LOG_E(4u, health_fn, 0x10fu, health_synced, page);
+    LOG_E(4u, health_fn, G2_FW_SINCE(2, 3, 2, 14, 285u, 0x10fu), health_synced, page);
     LOG_C(0x10400000u, health_synced_short, health_synced_short, page);
     return ret;
 }

@@ -511,9 +511,9 @@ int32_t News_Widget_init_Reflash_4efffc(void)
     (void)osMutexRelease(g2_dashboard_mutex_200743a8);
 
     if (valid == 0) {
-        NEWS_LOG(4u, fn_reflash, 0xb5u, 0x10000000u, no_news, no_news_short);
+        NEWS_LOG(4u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 193u, 0xb5u), 0x10000000u, no_news, no_news_short);
         if (g2_dashboard_tiles[g2_news_tile_index_2000432c][1] == NULL) {
-            NEWS_LOG(1u, fn_reflash, 0xb9u, 0x04800000u, tile_null_label, tile_null_label_short,
+            NEWS_LOG(1u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 197u, 0xb9u), 0x04800000u, tile_null_label, tile_null_label_short,
                      g2_news_tile_index_2000432c, g2_news_tile_index_2000432c + 1);
             return -1;
         }
@@ -523,7 +523,7 @@ int32_t News_Widget_init_Reflash_4efffc(void)
         icon_row_image(row, news_icon_76e7c0);
         void *label = audio_lv_label_create_499416(row);
         if (label == NULL) {
-            NEWS_LOG(1u, fn_reflash, 0xeau, 0x04000000u, label_failed, label_failed_short);
+            NEWS_LOG(1u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 246u, 0xeau), 0x04000000u, label_failed, label_failed_short);
             return -1;
         }
         audio_lv_label_text_49942e(label, localized(id_no_news_1));
@@ -531,7 +531,7 @@ int32_t News_Widget_init_Reflash_4efffc(void)
         audio_lv_style_color_44140e(label, audio_lv_color_44104c(COLOR_WHITE), LV_PART_MAIN);
         label = audio_lv_label_create_499416(box);
         if (label == NULL) {
-            NEWS_LOG(1u, fn_reflash, 0xf3u, 0x04000000u, label_failed, label_failed_short);
+            NEWS_LOG(1u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 255u, 0xf3u), 0x04000000u, label_failed, label_failed_short);
             return -1;
         }
         audio_lv_label_text_49942e(label, localized(id_no_news_2));
@@ -543,7 +543,7 @@ int32_t News_Widget_init_Reflash_4efffc(void)
     }
 
     if (g2_dashboard_tiles[g2_news_tile_index_2000432c][1] == NULL) {
-        NEWS_LOG(1u, fn_reflash, 0x101u, 0x04800000u, tile_null_widgets, tile_null_widgets_short,
+        NEWS_LOG(1u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 269u, 0x101u), 0x04800000u, tile_null_widgets, tile_null_widgets_short,
                  g2_news_tile_index_2000432c, g2_news_tile_index_2000432c + 1);
         return -1;
     }
@@ -584,9 +584,9 @@ int32_t News_Widget_init_Reflash_4efffc(void)
         }
         audio_uart_page_43f66c(item);
         int32_t h = audio_uart_lv_obj_height_43fdda(item);
-        NEWS_LOG(3u, fn_reflash, 0x199u, 0x0c400000u, item_height, item_height_short, h);
+        NEWS_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 421u, 0x199u), 0x0c400000u, item_height, item_height_short, h);
         y = h + y + 0x19;
-        NEWS_LOG(3u, fn_reflash, 0x19du, 0x0c400000u, current_y, current_y_short, y);
+        NEWS_LOG(3u, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 425u, 0x19du), 0x0c400000u, current_y, current_y_short, y);
         shown++;
         if (y > TILE_H_LIMIT)
             break;
@@ -604,7 +604,7 @@ int32_t Widget_News_init_4f091c(int32_t index)
         g2_news_widget_state_20074e64 = 0;
         return 0;
     }
-    NEWS_LOG(1u, fn_init, 0x1b0u, 0x04400000u, bad_index, bad_index_short, g2_news_tile_index_2000432c);
+    NEWS_LOG(1u, fn_init, G2_FW_SINCE(2, 3, 2, 14, 444u, 0x1b0u), 0x04400000u, bad_index, bad_index_short, g2_news_tile_index_2000432c);
     return -1;
 }
 
@@ -669,7 +669,7 @@ void widget_news_show_item_border_4f0e18(int32_t index)
 {
     if (index >= 0 && index < g2_news_item_count_20074e7c && g2_news_items_20073d9c[index] != NULL) {
         audio_uart_page_44130c(g2_news_items_20073d9c[index], 0xffu, LV_PART_MAIN);
-        NEWS_LOG(4u, fn_show_border, 0x276u, 0x10400000u, show_border, show_border_short, index);
+        NEWS_LOG(4u, fn_show_border, G2_FW_SINCE(2, 3, 2, 14, 642u, 0x276u), 0x10400000u, show_border, show_border_short, index);
     }
 }
 
@@ -677,7 +677,7 @@ void widget_news_hide_item_border_4f0e94(int32_t index)
 {
     if (index >= 0 && index < g2_news_item_count_20074e7c && g2_news_items_20073d9c[index] != NULL) {
         audio_uart_page_44130c(g2_news_items_20073d9c[index], 0u, LV_PART_MAIN);
-        NEWS_LOG(4u, fn_hide_border, 0x281u, 0x10400000u, hide_border, hide_border_short, index);
+        NEWS_LOG(4u, fn_hide_border, G2_FW_SINCE(2, 3, 2, 14, 653u, 0x281u), 0x10400000u, hide_border, hide_border_short, index);
     }
 }
 
@@ -702,7 +702,7 @@ static void replay_pending_event(const char *fn, uint32_t line)
 void widget_news_scroll_anim_ready_cb_4f0f26(void *anim)
 {
     (void)anim;
-    NEWS_LOG(4u, fn_scroll_ready, 0x294u, 0x10400000u, scroll_ready, scroll_ready_short,
+    NEWS_LOG(4u, fn_scroll_ready, G2_FW_SINCE(2, 3, 2, 14, 672u, 0x294u), 0x10400000u, scroll_ready, scroll_ready_short,
              g2_news_selected_index_20074e78);
     widget_news_show_item_border_4f0e18(g2_news_selected_index_20074e78);
     g2_news_anim_running_20074e88 = 0;
@@ -712,7 +712,7 @@ void widget_news_scroll_anim_ready_cb_4f0f26(void *anim)
 void widget_news_scroll_anim_ready_no_border_cb_4f101c(void *anim)
 {
     (void)anim;
-    NEWS_LOG(4u, fn_scroll_ready_nb, 0x2a5u, 0x10000000u, scroll_ready_nb, scroll_ready_nb_short);
+    NEWS_LOG(4u, fn_scroll_ready_nb, G2_FW_SINCE(2, 3, 2, 14, 689u, 0x2a5u), 0x10000000u, scroll_ready_nb, scroll_ready_nb_short);
     g2_news_anim_running_20074e88 = 0;
     replay_pending_event(fn_scroll_ready_nb, 0x2a8u);
 }
@@ -720,7 +720,7 @@ void widget_news_scroll_anim_ready_no_border_cb_4f101c(void *anim)
 void widget_news_bounce_ready_cb_4f10ee(void *anim)
 {
     (void)anim;
-    NEWS_LOG(4u, fn_bounce_ready, 0x2b5u, 0x10000000u, bounce_ready, bounce_ready_short);
+    NEWS_LOG(4u, fn_bounce_ready, G2_FW_SINCE(2, 3, 2, 14, 705u, 0x2b5u), 0x10000000u, bounce_ready, bounce_ready_short);
     g2_news_anim_running_20074e88 = 0;
     replay_pending_event(fn_bounce_ready, 0x2b8u);
 }
@@ -731,7 +731,7 @@ void widget_news_bounce_at_top_4f11c0(void)
     g2_lv_anim_t a;
     if (g2_news_scroll_container_20074e74 == NULL)
         return;
-    NEWS_LOG(4u, fn_bounce, 0x2c8u, 0x10000000u, bounce, bounce_short);
+    NEWS_LOG(4u, fn_bounce, G2_FW_SINCE(2, 3, 2, 14, 724u, 0x2c8u), 0x10000000u, bounce, bounce_short);
     audio_uart_lv_anim_init_4503d6(&a);
     a.var = g2_news_scroll_container_20074e74;
     a.exec_cb = audio_uart_page_43f142; /* lv_obj_set_y */
@@ -770,7 +770,7 @@ void widget_news_expand_anim_exec_cb_4f1280(void *obj, int32_t v)
 void widget_news_expand_anim_ready_cb_4f12f6(void *anim)
 {
     (void)anim;
-    NEWS_LOG(3u, fn_expand_ready, G2_FW_SINCE(2, 2, 10, 10, 788u, 0x312u), 0x0c000000u, expand_ready, expand_ready_short);
+    NEWS_LOG(3u, fn_expand_ready, G2_FW_SINCE(2, 3, 2, 14, 800u, G2_FW_SINCE(2, 2, 10, 10, 788u, 0x312u)), 0x0c000000u, expand_ready, expand_ready_short);
     if (g2_news_expand_container_20074ea0 != NULL) {
         audio_lv_object_position_43f09a(g2_news_expand_container_20074ea0, 0, 0);
         audio_lv_object_size_call_43f4c0(g2_news_expand_container_20074ea0, SCREEN_W, SCREEN_H);
@@ -784,7 +784,7 @@ void widget_news_expand_anim_ready_cb_4f12f6(void *anim)
 void widget_news_collapse_anim_ready_cb_4f13a0(void *anim)
 {
     (void)anim;
-    NEWS_LOG(3u, fn_collapse_ready, G2_FW_SINCE(2, 2, 10, 10, 808u, 0x326u), 0x0c000000u, collapse_ready, collapse_ready_short);
+    NEWS_LOG(3u, fn_collapse_ready, G2_FW_SINCE(2, 3, 2, 14, 820u, G2_FW_SINCE(2, 2, 10, 10, 808u, 0x326u)), 0x0c000000u, collapse_ready, collapse_ready_short);
     if (g2_news_expand_container_20074ea0 != NULL) {
         audio_lv_delete_44d7b8(g2_news_expand_container_20074ea0);
         g2_news_expand_container_20074ea0 = NULL;
@@ -802,7 +802,7 @@ void widget_news_collapse_anim_ready_cb_4f13a0(void *anim)
     g2_news_expanded_20074e68 = 0;
     g2_news_anim_running_20074e88 = 0;
     g2_news_expanding_20074e94 = 0;
-    NEWS_LOG(3u, fn_collapse_ready, G2_FW_SINCE(2, 2, 10, 10, 833u, 0x33fu), 0x0c400000u, restored, restored_short,
+    NEWS_LOG(3u, fn_collapse_ready, G2_FW_SINCE(2, 3, 2, 14, 845u, G2_FW_SINCE(2, 2, 10, 10, 833u, 0x33fu)), 0x0c400000u, restored, restored_short,
              g2_news_selected_index_20074e78);
     replay_pending_event(fn_collapse_ready, G2_FW_SINCE(2, 2, 10, 10, 836u, 0x342u));
 }
@@ -813,17 +813,17 @@ void widget_news_start_expand_4f1544(void)
 {
     g2_lv_anim_t a;
     if (g2_news_scroll_container_20074e74 == NULL || g2_news_item_count_20074e7c == 0) {
-        NEWS_LOG(2u, fn_expand, G2_FW_SINCE(2, 2, 10, 10, 849u, 0x34fu), 0x08000000u, expand_not_ready, expand_not_ready_short);
+        NEWS_LOG(2u, fn_expand, G2_FW_SINCE(2, 3, 2, 14, 861u, G2_FW_SINCE(2, 2, 10, 10, 849u, 0x34fu)), 0x08000000u, expand_not_ready, expand_not_ready_short);
         return;
     }
     if (g2_news_selected_index_20074e78 < 0 || g2_news_selected_index_20074e78 >= g2_news_item_count_20074e7c) {
-        NEWS_LOG(2u, fn_expand, G2_FW_SINCE(2, 2, 10, 10, 853u, 0x353u), 0x08400000u, expand_bad_index, expand_bad_index_short,
+        NEWS_LOG(2u, fn_expand, G2_FW_SINCE(2, 3, 2, 14, 865u, G2_FW_SINCE(2, 2, 10, 10, 853u, 0x353u)), 0x08400000u, expand_bad_index, expand_bad_index_short,
                  g2_news_selected_index_20074e78);
         return;
     }
     void *item = g2_news_items_20073d9c[g2_news_selected_index_20074e78];
     if (item == NULL) {
-        NEWS_LOG(2u, fn_expand, G2_FW_SINCE(2, 2, 10, 10, 859u, 0x359u), 0x08000000u, expand_null_item, expand_null_item_short);
+        NEWS_LOG(2u, fn_expand, G2_FW_SINCE(2, 3, 2, 14, 871u, G2_FW_SINCE(2, 2, 10, 10, 859u, 0x359u)), 0x08000000u, expand_null_item, expand_null_item_short);
         return;
     }
     int32_t scroll_y = audio_uart_lv_obj_y_44e498(g2_news_scroll_container_20074e74);
@@ -840,7 +840,7 @@ void widget_news_start_expand_4f1544(void)
     g2_news_expand_w_20074ed0 = audio_uart_lv_obj_width_43fd9e(item);
     g2_news_expand_h_20074ed4 = audio_uart_lv_obj_height_43fdda(item);
     g2_news_expand_index_20074ed8 = g2_news_selected_index_20074e78;
-    NEWS_LOG(3u, fn_expand, G2_FW_SINCE(2, 2, 10, 10, 889u, 0x377u), 0x0d400000u, expand_from, expand_from_short, g2_news_expand_x_20074ec8,
+    NEWS_LOG(3u, fn_expand, G2_FW_SINCE(2, 3, 2, 14, 901u, G2_FW_SINCE(2, 2, 10, 10, 889u, 0x377u)), 0x0d400000u, expand_from, expand_from_short, g2_news_expand_x_20074ec8,
              g2_news_expand_y_20074ecc, g2_news_expand_w_20074ed0, g2_news_expand_h_20074ed4,
              g2_news_expand_index_20074ed8);
     if (g2_news_scroll_container_20074e74 != NULL)
@@ -848,7 +848,7 @@ void widget_news_start_expand_4f1544(void)
 
     g2_news_expand_container_20074ea0 = audio_uart_page_43de82(g2_dashboard_focus_frame);
     if (g2_news_expand_container_20074ea0 == NULL) {
-        NEWS_LOG(1u, fn_expand, G2_FW_SINCE(2, 2, 10, 10, 899u, 0x381u), 0x04000000u, expand_create_failed, expand_create_failed_short);
+        NEWS_LOG(1u, fn_expand, G2_FW_SINCE(2, 3, 2, 14, 911u, G2_FW_SINCE(2, 2, 10, 10, 899u, 0x381u)), 0x04000000u, expand_create_failed, expand_create_failed_short);
         if (g2_news_scroll_container_20074e74 != NULL)
             audio_lv_object_clear_flag_43dfa4(g2_news_scroll_container_20074e74, LV_OBJ_FLAG_HIDDEN);
         return;
@@ -881,10 +881,10 @@ void widget_news_start_collapse_4f18ac(void)
 {
     g2_lv_anim_t a;
     if (g2_news_expand_container_20074ea0 == NULL) {
-        NEWS_LOG(2u, fn_collapse, G2_FW_SINCE(2, 2, 10, 10, 940u, 0x3aau), 0x08000000u, collapse_null, collapse_null_short);
+        NEWS_LOG(2u, fn_collapse, G2_FW_SINCE(2, 3, 2, 14, 952u, G2_FW_SINCE(2, 2, 10, 10, 940u, 0x3aau)), 0x08000000u, collapse_null, collapse_null_short);
         return;
     }
-    NEWS_LOG(3u, fn_collapse, G2_FW_SINCE(2, 2, 10, 10, 945u, 0x3afu), 0x0d000000u, collapse_to, collapse_to_short, g2_news_expand_x_20074ec8,
+    NEWS_LOG(3u, fn_collapse, G2_FW_SINCE(2, 3, 2, 14, 957u, G2_FW_SINCE(2, 2, 10, 10, 945u, 0x3afu)), 0x0d000000u, collapse_to, collapse_to_short, g2_news_expand_x_20074ec8,
              g2_news_expand_y_20074ecc, g2_news_expand_w_20074ed0, g2_news_expand_h_20074ed4);
     audio_uart_page_44d878(g2_news_expand_container_20074ea0);
     g2_news_detail_20074ea4 = 0u;

@@ -532,7 +532,7 @@ void *teleprompt_ui_button_create_5555a4(void *parent, const void *icon, const c
     audio_uart_page_44140e(label, audio_uart_page_44104c(0x444444u), 0u);
 
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_button_create, G2_FW_SINCE(2, 2, 9, 22, 0x441u, G2_FW_SINCE(2, 2, 7, 14, 0x356u, 0x488u)), m_button_done, text);
+        audio_log_extended(4u, module_tag, source_file, fn_button_create, G2_FW_SINCE(2, 3, 2, 14, 1092u, G2_FW_SINCE(2, 2, 9, 22, 0x441u, G2_FW_SINCE(2, 2, 7, 14, 0x356u, 0x488u))), m_button_done, text);
     if (log_compressed_on())
         (void)compress_log_output(0x10400000u, s_button_done, s_button_done, text);
     return button;
@@ -565,7 +565,7 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
 
     if (UX_GetSystemBLEStatus() == 0u) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 2, 9, 22, 0x478u, G2_FW_SINCE(2, 2, 7, 14, 0x38du, 0x4bfu)), m_ble_lost);
+            audio_log_extended(1u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 3, 2, 14, 1148u, G2_FW_SINCE(2, 2, 9, 22, 0x478u, G2_FW_SINCE(2, 2, 7, 14, 0x38du, 0x4bfu))), m_ble_lost);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, s_ble_lost, s_ble_lost);
         ui->start_timestamp = 0u;
@@ -583,7 +583,7 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
     ui->menu_list = 0;
     audio_uart_page_58c238(g2_teleprompt_root_20074a7c, 250u, 0u);
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 2, 9, 22, 0x485u, G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x4ccu)), m_menu_loading);
+        audio_log_extended(4u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 3, 2, 14, 1161u, G2_FW_SINCE(2, 2, 9, 22, 0x485u, G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x4ccu))), m_menu_loading);
     if (log_compressed_on())
         (void)compress_log_output(0x10000000u, s_menu_loading, s_menu_loading);
 
@@ -595,7 +595,7 @@ int32_t teleprompt_ui_action_display_menu_page_555758(uint8_t state, uint32_t ar
     if (display_driver_uled_mode_45a568() == 1u) {
         (void)APP_PbTxEncodeFileListRequest(request);
         if (log_extended_on())
-            audio_log_extended(3u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 2, 9, 22, 0x48fu, G2_FW_SINCE(2, 2, 7, 14, 0x3a0u, 0x4d2u)), m_request_list);
+            audio_log_extended(3u, module_tag, source_file, fn_display_menu, G2_FW_SINCE(2, 3, 2, 14, 1171u, G2_FW_SINCE(2, 2, 9, 22, 0x48fu, G2_FW_SINCE(2, 2, 7, 14, 0x3a0u, 0x4d2u))), m_request_list);
         if (log_compressed_on())
             (void)compress_log_output(0x0c000000u, s_request_list, s_request_list);
     }
@@ -632,7 +632,7 @@ int32_t teleprompt_ui_action_main_page_create_5558d4(uint8_t state, uint32_t arg
 
     ui->content = audio_uart_page_43de82(ui->root);
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_main_create, G2_FW_SINCE(2, 2, 9, 22, 0x4b9u, 0x3cau), m_display_size,
+        audio_log_extended(4u, module_tag, source_file, fn_main_create, G2_FW_SINCE(2, 3, 2, 14, 1213u, G2_FW_SINCE(2, 2, 9, 22, 0x4b9u, 0x3cau)), m_display_size,
                            doc->display_width, lines);
     if (log_compressed_on())
         (void)compress_log_output(0x10800000u, s_display_size, s_display_size, doc->display_width, lines);
@@ -817,7 +817,7 @@ int32_t teleprompt_ui_action_display_main_page_555c04(uint8_t state, uint32_t ar
     ui->last_scroll_y = audio_uart_lv_obj_y_44e498(ui->content);
     teleprompt_line_view_rebalance();
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_display_main, G2_FW_SINCE(2, 2, 9, 22, 0x504u, 0x423u), m_start_gline, gline);
+        audio_log_extended(3u, module_tag, source_file, fn_display_main, G2_FW_SINCE(2, 3, 2, 14, 1288u, G2_FW_SINCE(2, 2, 9, 22, 0x504u, 0x423u)), m_start_gline, gline);
     if (log_compressed_on())
         (void)compress_log_output(0x0c400000u, s_start_gline, s_start_gline, gline);
     if (state == TELEPROMPT_STATE_MAIN)
@@ -1534,7 +1534,7 @@ int32_t teleprompt_ui_action_end_session_56f584(uint8_t state, uint32_t arg)
     (void)state;
     (void)arg;
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_end_session, 0x743u, m_end_session);
+        audio_log_extended(3u, module_tag, source_file, fn_end_session, G2_FW_SINCE(2, 3, 2, 14, 1868u, 0x743u), m_end_session);
     if (log_compressed_on())
         (void)compress_log_output(0x0c000000u, s_end_session, s_end_session);
     teleprompt_line_cache_deinit();
@@ -1569,7 +1569,7 @@ int32_t teleprompt_ui_action_end_session_56f584(uint8_t state, uint32_t arg)
         (void)aeabi_memset_43c0e4(request, sizeof request, 0);
         (void)APP_PbTxEncodeFileListRequest(request);
         if (log_extended_on())
-            audio_log_extended(3u, module_tag, source_file, fn_end_session, 0x772u, m_end_request);
+            audio_log_extended(3u, module_tag, source_file, fn_end_session, G2_FW_SINCE(2, 3, 2, 14, 1915u, 0x772u), m_end_request);
         if (log_compressed_on())
             (void)compress_log_output(0x0c000000u, s_end_request, s_end_request);
     }
@@ -1585,7 +1585,7 @@ int32_t teleprompt_ui_action_mode_applied_56f6f8(uint8_t state, uint32_t arg)
     (void)arg;
     if (ui->mode_req == 0u) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_mode_applied, 0x783u, m_ok_no_req);
+            audio_log_extended(2u, module_tag, source_file, fn_mode_applied, G2_FW_SINCE(2, 3, 2, 14, 1932u, 0x783u), m_ok_no_req);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_ok_no_req, s_ok_no_req);
         return -1;
@@ -1594,7 +1594,7 @@ int32_t teleprompt_ui_action_mode_applied_56f6f8(uint8_t state, uint32_t arg)
     int16_t m = ui->mode_pending;
     if ((uint8_t)m >= 3u) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_mode_applied, 0x78au, m_bad_pending, (int32_t)m);
+            audio_log_extended(2u, module_tag, source_file, fn_mode_applied, G2_FW_SINCE(2, 3, 2, 14, 1939u, 0x78au), m_bad_pending, (int32_t)m);
         if (log_compressed_on())
             (void)compress_log_output(0x08400000u, s_bad_pending, s_bad_pending, (int32_t)m);
         if (display_driver_uled_mode_45a568() == 1u)
@@ -1629,7 +1629,7 @@ int32_t teleprompt_ui_action_mode_applied_56f6f8(uint8_t state, uint32_t arg)
     mode_request_clear(ui);
     const char *audio = (uint8_t)m == 0u ? audio_on : audio_off;
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_mode_applied, 0x7c8u, m_applied, (int32_t)m, audio);
+        audio_log_extended(3u, module_tag, source_file, fn_mode_applied, G2_FW_SINCE(2, 3, 2, 14, 2001u, 0x7c8u), m_applied, (int32_t)m, audio);
     if (log_compressed_on())
         (void)compress_log_output(0x0c800000u, s_applied, s_applied, (int32_t)m, audio);
     return 0;
@@ -1643,7 +1643,7 @@ int32_t teleprompt_ui_action_mode_failed_56f8fc(uint8_t state, uint32_t arg)
     (void)arg;
     if (ui->mode_req == 0u) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_mode_failed, 0x7d3u, m_fail_no_req);
+            audio_log_extended(2u, module_tag, source_file, fn_mode_failed, G2_FW_SINCE(2, 3, 2, 14, 2012u, 0x7d3u), m_fail_no_req);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_fail_no_req, s_fail_no_req);
         return -1;
@@ -1662,7 +1662,7 @@ int32_t teleprompt_ui_action_mode_applied_menu_56f998(uint8_t state, uint32_t ar
     (void)arg;
     if (ui->mode_req == 0u) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_mode_applied_menu, 0x7ebu, m_ok_no_req);
+            audio_log_extended(2u, module_tag, source_file, fn_mode_applied_menu, G2_FW_SINCE(2, 3, 2, 14, 2036u, 0x7ebu), m_ok_no_req);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_ok_no_req, s_ok_no_req);
         return -1;
@@ -1671,7 +1671,7 @@ int32_t teleprompt_ui_action_mode_applied_menu_56f998(uint8_t state, uint32_t ar
     int16_t m = ui->mode_pending;
     if ((uint8_t)m >= 3u) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_mode_applied_menu, 0x7f2u, m_bad_pending_menu, (int32_t)m);
+            audio_log_extended(2u, module_tag, source_file, fn_mode_applied_menu, G2_FW_SINCE(2, 3, 2, 14, 2043u, 0x7f2u), m_bad_pending_menu, (int32_t)m);
         if (log_compressed_on())
             (void)compress_log_output(0x08400000u, s_bad_pending_menu, s_bad_pending_menu, (int32_t)m);
         if (display_driver_uled_mode_45a568() == 1u)
@@ -1700,7 +1700,7 @@ int32_t teleprompt_ui_action_gif_complete_556c44(uint8_t state, uint32_t arg)
     (void)arg;
     if (g2_teleprompt_fsm_ctrl.doc.mode != TELEPROMPT_MODE_AI) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_gif_complete, G2_FW_SINCE(2, 2, 9, 22, 0x815u, G2_FW_SINCE(2, 2, 7, 14, 0x64du, 0x7c0u)), m_gif_not_ai);
+            audio_log_extended(2u, module_tag, source_file, fn_gif_complete, G2_FW_SINCE(2, 3, 2, 14, 2106u, G2_FW_SINCE(2, 2, 9, 22, 0x815u, G2_FW_SINCE(2, 2, 7, 14, 0x64du, 0x7c0u))), m_gif_not_ai);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_gif_not_ai, s_gif_not_ai);
         return 0;
@@ -1857,7 +1857,7 @@ void teleprompt_ui_height_anim_exec_cb_557104(void *obj, int32_t height)
         return;
     }
     if (log_extended_on())
-        audio_log_extended(2u, module_tag, source_file, fn_height_anim, G2_FW_SINCE(2, 2, 9, 22, 0x82bu, G2_FW_SINCE(2, 2, 7, 14, 0x663u, 0x853u)), m_anim_invalid);
+        audio_log_extended(2u, module_tag, source_file, fn_height_anim, G2_FW_SINCE(2, 3, 2, 14, 2128u, G2_FW_SINCE(2, 2, 9, 22, 0x82bu, G2_FW_SINCE(2, 2, 7, 14, 0x663u, 0x853u))), m_anim_invalid);
     if (log_compressed_on())
         (void)compress_log_output(0x08000000u, s_anim_invalid, s_anim_invalid);
 }
@@ -1883,7 +1883,7 @@ void teleprompt_ui_collapse_animate_5571a8(uint8_t collapse)
     g2_teleprompt_ui_t *ui = &g2_teleprompt_ui_window;
     if (ui->content == 0) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_collapse, G2_FW_SINCE(2, 2, 9, 22, 0x845u, G2_FW_SINCE(2, 2, 7, 14, 0x67du, 0x869u)), m_collapse_skip);
+            audio_log_extended(2u, module_tag, source_file, fn_collapse, G2_FW_SINCE(2, 3, 2, 14, 2154u, G2_FW_SINCE(2, 2, 9, 22, 0x845u, G2_FW_SINCE(2, 2, 7, 14, 0x67du, 0x869u))), m_collapse_skip);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_collapse_skip, s_collapse_skip);
         return;
@@ -1913,7 +1913,7 @@ int32_t teleprompt_ui_action_update_elapsed_time_557280(uint8_t state, uint32_t 
 
     if (ui->title_bar == 0) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 2, 9, 22, 0x867u, G2_FW_SINCE(2, 2, 7, 14, 0x69fu, 0x88bu)), m_title_null);
+            audio_log_extended(2u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 3, 2, 14, 2188u, G2_FW_SINCE(2, 2, 9, 22, 0x867u, G2_FW_SINCE(2, 2, 7, 14, 0x69fu, 0x88bu))), m_title_null);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_title_null, s_title_null);
         return 0;
@@ -1921,7 +1921,7 @@ int32_t teleprompt_ui_action_update_elapsed_time_557280(uint8_t state, uint32_t 
     void *time_label = audio_uart_lv_child_get_44dce2(ui->title_bar, 0);
     if (time_label == 0) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 2, 9, 22, 0x86eu, G2_FW_SINCE(2, 2, 7, 14, 0x6a6u, 0x892u)), m_time_null);
+            audio_log_extended(2u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 3, 2, 14, 2195u, G2_FW_SINCE(2, 2, 9, 22, 0x86eu, G2_FW_SINCE(2, 2, 7, 14, 0x6a6u, 0x892u))), m_time_null);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, s_time_null, s_time_null);
         return 0;
@@ -1931,7 +1931,7 @@ int32_t teleprompt_ui_action_update_elapsed_time_557280(uint8_t state, uint32_t 
     uint32_t seconds = elapsed_sec % 60u;
     audio_lv_label_set_text_fmt_49954c(time_label, elapsed_fmt, localized(id_elapsed), hours, minutes, seconds);
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 2, 9, 22, 0x87du, G2_FW_SINCE(2, 2, 7, 14, 0x6b5u, 0x8a1u)), m_elapsed, localized(id_elapsed),
+        audio_log_extended(4u, module_tag, source_file, fn_elapsed, G2_FW_SINCE(2, 3, 2, 14, 2210u, G2_FW_SINCE(2, 2, 9, 22, 0x87du, G2_FW_SINCE(2, 2, 7, 14, 0x6b5u, 0x8a1u))), m_elapsed, localized(id_elapsed),
                            hours, minutes, seconds, ui->start_timestamp, elapsed_sec);
     if (log_compressed_on())
         (void)compress_log_output(0x11800000u, s_elapsed, s_elapsed, localized(id_elapsed), hours, minutes,

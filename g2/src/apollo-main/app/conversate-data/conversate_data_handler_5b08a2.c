@@ -41,7 +41,7 @@ uint32_t audio_conversate_data_handler_5b08a2(void *message_ptr) {
         case 4u: return audio_conversate_dispatch_5b4904(3u, payload, 0x410u);
         case 5u: return audio_conversate_dispatch_5b4904(5u, payload, 0x410u);
         default:
-            log_unknown(G2_FW_SINCE(2, 2, 10, 10, 379u, 375u), unknown_ctrl, unknown_ctrl_short, message[4]);
+            log_unknown(G2_FW_SINCE(2, 3, 2, 14, 416u, G2_FW_SINCE(2, 2, 10, 10, 379u, 375u)), unknown_ctrl, unknown_ctrl_short, message[4]);
             return 1u;
         }
     case 3u: return audio_conversate_dispatch_5b4904(8u, payload, 0xe28u);

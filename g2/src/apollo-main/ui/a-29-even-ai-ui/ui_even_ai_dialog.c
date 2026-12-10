@@ -312,7 +312,7 @@ void even_ai_show_listening_text(void) {
         return;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module_tag, source_file, show_fn, G2_FW_SINCE(2, 3, 0, 24, 0x541u, 0x549u), listening_msg);
+        audio_log_extended(1u, module_tag, source_file, show_fn, G2_FW_SINCE(2, 3, 2, 14, 1347u, G2_FW_SINCE(2, 3, 0, 24, 0x541u, 0x549u)), listening_msg);
     if (LOG_COMPRESSED())
         (void)compress_log_output(0x04000000u, listening_short, listening_short);
 }
@@ -326,7 +326,7 @@ void even_ai_hide_listening_text(void) {
         return;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module_tag, source_file, hide_fn, G2_FW_SINCE(2, 3, 0, 24, 0x54au, 0x552u), listening_msg);
+        audio_log_extended(1u, module_tag, source_file, hide_fn, G2_FW_SINCE(2, 3, 2, 14, 1356u, G2_FW_SINCE(2, 3, 0, 24, 0x54au, 0x552u)), listening_msg);
     if (LOG_COMPRESSED())
         (void)compress_log_output(0x04000000u, listening_short, listening_short);
 }
@@ -384,7 +384,7 @@ uint32_t even_ai_add_question(const char *text, uint8_t new_dialog) {
         node = even_ai_create_dialog_node();
         if (node == NULL) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(1u, module_tag, source_file, add_fn, G2_FW_SINCE(2, 3, 0, 24, 0x59cu, 0x5a4u), create_msg);
+                audio_log_extended(1u, module_tag, source_file, add_fn, G2_FW_SINCE(2, 3, 2, 14, 1438u, G2_FW_SINCE(2, 3, 0, 24, 0x59cu, 0x5a4u)), create_msg);
             if (LOG_COMPRESSED())
                 (void)compress_log_output(0x04000000u, create_short, create_short);
             return 1u;

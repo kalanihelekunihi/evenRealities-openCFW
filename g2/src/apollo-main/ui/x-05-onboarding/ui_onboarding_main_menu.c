@@ -947,7 +947,7 @@ void Onboarding_SaveAppProcessRequest_4b9c20(const uint8_t *data, uint32_t len)
     route = data[3];
     if (data[1] != 2u || route == 0u || route >= 3u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, onbh_tag, onbh_file, onbh_save_fn, 529u, onbh_invalid, data[1], route);
+            audio_log_extended(2u, onbh_tag, onbh_file, onbh_save_fn, G2_FW_SINCE(2, 3, 2, 14, 814u, 529u), onbh_invalid, data[1], route);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08800000u, onbh_invalid_s, onbh_invalid_s, data[1], route);
         return;
@@ -957,7 +957,7 @@ void Onboarding_SaveAppProcessRequest_4b9c20(const uint8_t *data, uint32_t len)
     g2_onboarding_app_request_200770d0.substep = data[2];
     g2_onboarding_app_request_200770d0.route = route;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, onbh_tag, onbh_file, onbh_save_fn, 538u, onbh_saved,
+        audio_log_extended(3u, onbh_tag, onbh_file, onbh_save_fn, G2_FW_SINCE(2, 3, 2, 14, 823u, 538u), onbh_saved,
                            g2_onboarding_app_request_200770d0.substep, route);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c800000u, onbh_saved_s, onbh_saved_s, g2_onboarding_app_request_200770d0.substep,
@@ -1611,7 +1611,7 @@ void Onboarding_ShowTouchTips_4bbab8(uint8_t substep)
     default:
         onboarding_apply_layout_4b9a04(ONB_L(0));
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, onbh_tag, onbh_file, onbh_tips_fn, 2919u, onbh_tips_unknown, (uint32_t)substep);
+            audio_log_extended(2u, onbh_tag, onbh_file, onbh_tips_fn, G2_FW_SINCE(2, 3, 2, 14, 3392u, 2919u), onbh_tips_unknown, (uint32_t)substep);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08400000u, onbh_tips_unknown_s, onbh_tips_unknown_s, (uint32_t)substep);
         break;
@@ -1656,7 +1656,7 @@ void Onboarding_ProcessStart_4bb6e0(void)
         break;
     default:
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, onbh_tag, onbh_file, onbh_start_fn, 2578u, onbh_start_unknown,
+            audio_log_extended(2u, onbh_tag, onbh_file, onbh_start_fn, G2_FW_SINCE(2, 3, 2, 14, 3050u, 2578u), onbh_start_unknown,
                                (uint32_t)g2_onboarding_process[0]);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08400000u, onbh_start_unknown_s, onbh_start_unknown_s,
@@ -1695,7 +1695,7 @@ void Onboarding_ProcessNext_4bb7a0(void)
                     onboarding_app_current_advance_4b9d56();
             } else {
                 if ((audio_log_flags() & 2u) != 0u)
-                    audio_log_extended(2u, onbh_tag, onbh_file, onbh_next_fn, 2627u, onbh_next_none,
+                    audio_log_extended(2u, onbh_tag, onbh_file, onbh_next_fn, G2_FW_SINCE(2, 3, 2, 14, 3099u, 2627u), onbh_next_none,
                                        (uint32_t)g2_onboarding_app_current_200770d4[0], (uint32_t)g2_onboarding_process[1]);
                 if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
                     (void)compress_log_output(0x08800000u, onbh_next_none_s, onbh_next_none_s,
@@ -1713,7 +1713,7 @@ void Onboarding_ProcessNext_4bb7a0(void)
         break;
     default:
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, onbh_tag, onbh_file, onbh_next_fn, 2643u, onbh_start_unknown,
+            audio_log_extended(2u, onbh_tag, onbh_file, onbh_next_fn, G2_FW_SINCE(2, 3, 2, 14, 3115u, 2643u), onbh_start_unknown,
                                (uint32_t)g2_onboarding_process[0]);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08400000u, onbh_start_unknown_s, onbh_start_unknown_s,
@@ -1879,7 +1879,7 @@ int32_t onboarding_tileview_ext_4ba8fc(const uint8_t *data, uint32_t len)
 {
     if (len == 0u || data == NULL) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, onbh_tag, onbh_file, onbh_tileview_fn, 1670u, onbh_bad_args, len, data);
+            audio_log_extended(1u, onbh_tag, onbh_file, onbh_tileview_fn, G2_FW_SINCE(2, 3, 2, 14, 2058u, 1670u), onbh_bad_args, len, data);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x04800000u, onbh_bad_args_s, onbh_bad_args_s, len, data);
         return 0;
@@ -1902,7 +1902,7 @@ int32_t onboarding_tileview_ext_4ba8fc(const uint8_t *data, uint32_t len)
         return onboarding_stock_page_reflash_5233c0(data + 1, len - 1u);
     case 8u:
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, onbh_tag, onbh_file, onbh_tileview_fn, 1724u, onbh_timeout);
+            audio_log_extended(3u, onbh_tag, onbh_file, onbh_tileview_fn, G2_FW_SINCE(2, 3, 2, 14, 2112u, 1724u), onbh_timeout);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x0c000000u, onbh_timeout_s, onbh_timeout_s);
         ui_onboarding_main_sub_004A96DC(1u);
@@ -1977,7 +1977,7 @@ int32_t Onboarding_ReflashEventHandler_4bb0d8(const uint8_t *data, uint32_t len)
         break;
     case 7u:
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, onbh_tag, onbh_file, onbh_reflash_fn, 2260u, onbh_time, (uint32_t)data[1],
+            audio_log_extended(3u, onbh_tag, onbh_file, onbh_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2685u, 2260u), onbh_time, (uint32_t)data[1],
                                (uint32_t)data[2]);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x0c800000u, onbh_time_s, onbh_time_s, (uint32_t)data[1], (uint32_t)data[2]);
@@ -1994,7 +1994,7 @@ int32_t Onboarding_ReflashEventHandler_4bb0d8(const uint8_t *data, uint32_t len)
         break;
     case 8u:
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(3u, onbh_tag, onbh_file, onbh_reflash_fn, 2274u, onbh_timeout);
+            audio_log_extended(3u, onbh_tag, onbh_file, onbh_reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2699u, 2274u), onbh_timeout);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x0c000000u, onbh_timeout_s, onbh_timeout_s);
         ui_onboarding_main_sub_004A96DC(1u);
@@ -2053,7 +2053,7 @@ void onboarding_menu_init_4bcb44(void *parent)
     if (onboarding_menu2_init_51f180(parent) == 0)
         return;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(1u, onbh_tag, onbh_file, onbh_menu_init_fn, 3338u, onbh_menu_init_fail);
+        audio_log_extended(1u, onbh_tag, onbh_file, onbh_menu_init_fn, G2_FW_SINCE(2, 3, 2, 14, 3818u, 3338u), onbh_menu_init_fail);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x04000000u, onbh_menu_init_fail_s, onbh_menu_init_fail_s);
 }
@@ -2105,7 +2105,7 @@ void ui_onboarding_main_create_4bcb94(void *display)
     ui_onboarding_main_view_create_4ab08c(g2_onboarding_root_obj);
     if (onboarding_translate_page_init_51f610(g2_onboarding_root_obj) != 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, onbh_tag, onbh_file, onbh_page_init_fn, 3381u, onbh_translate_fail);
+            audio_log_extended(1u, onbh_tag, onbh_file, onbh_page_init_fn, G2_FW_SINCE(2, 3, 2, 14, 3866u, 3381u), onbh_translate_fail);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x04000000u, onbh_translate_fail_s, onbh_translate_fail_s);
     }

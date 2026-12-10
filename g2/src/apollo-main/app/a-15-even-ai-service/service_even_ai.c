@@ -198,7 +198,7 @@ void service_even_ai_fn_0049832e(uint32_t event, uint32_t arg)
             return;
         }
         if (service_even_ai_fn_00497de6() != 0u) {
-            log0(2u, ctrl_fn, 374u, debounced, debounced_short);
+            log0(2u, ctrl_fn, G2_FW_SINCE(2, 3, 2, 14, 387u, 374u), debounced, debounced_short);
             return;
         }
         g2_even_ai_last_wakeup_tick = osKernelGetTickCount();
@@ -232,7 +232,7 @@ void service_even_ai_fn_00498528(uint32_t vad)
     if ((uint8_t)vad != 1u && (uint8_t)vad != 2u) {
         if ((uint8_t)vad != 3u)
             return;
-        log0(2u, vad_fn, 424u, vad_timeout, vad_timeout_short);
+        log0(2u, vad_fn, G2_FW_SINCE(2, 3, 2, 14, 437u, 424u), vad_timeout, vad_timeout_short);
     }
     g2_even_ai_short_frame_t frame = vad_frame_init;
     frame.value = (uint8_t)vad;

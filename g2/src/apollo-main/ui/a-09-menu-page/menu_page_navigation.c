@@ -240,7 +240,7 @@ static void menu_launch_ext_app(const g2_menu_page_item_t *item)
     const uint32_t app_id = (uint32_t)item->app_id;
     uint8_t payload[64];
 
-    MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1487u, G2_FW_SINCE(2, 2, 10, 10, 1478u, G2_FW_SINCE(2, 2, 9, 22, 1479u, 0x36fu))), 0xc400000u, ext_msg, ext_msg_s, item->app_id);
+    MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1504u, G2_FW_SINCE(2, 3, 0, 24, 1487u, G2_FW_SINCE(2, 2, 10, 10, 1478u, G2_FW_SINCE(2, 2, 9, 22, 1479u, 0x36fu)))), 0xc400000u, ext_msg, ext_msg_s, item->app_id);
     /* Stock clears the payload twice (initialiser plus memset). */
     audio_uart_buffer_zero(payload, sizeof payload, 0u);
     audio_uart_buffer_zero(payload, sizeof payload, 0u);
@@ -258,12 +258,12 @@ static void menu_launch_ext_app(const g2_menu_page_item_t *item)
     if (top == NULL) {
         (void)audio_system_alert_command_45a8ee(APP_EVENHUB_LOADING, payload, sizeof payload, 500u);
     } else if ((uint32_t)*top == APP_EVENHUB_LOADING) {
-        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1505u, G2_FW_SINCE(2, 2, 10, 10, 1496u, G2_FW_SINCE(2, 2, 9, 22, 1497u, 0x381u))), 0x10000000u, hub_loading_msg, hub_loading_msg_s);
+        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1522u, G2_FW_SINCE(2, 3, 0, 24, 1505u, G2_FW_SINCE(2, 2, 10, 10, 1496u, G2_FW_SINCE(2, 2, 9, 22, 1497u, 0x381u)))), 0x10000000u, hub_loading_msg, hub_loading_msg_s);
         const uint32_t widget = evenhub_loading_widget_id_492ce6();
         if (widget == app_id) {
-            MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1508u, G2_FW_SINCE(2, 2, 10, 10, 1499u, G2_FW_SINCE(2, 2, 9, 22, 1500u, 0x384u))), 0xc400000u, hub_loading_same, hub_loading_same_s, widget);
+            MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1525u, G2_FW_SINCE(2, 3, 0, 24, 1508u, G2_FW_SINCE(2, 2, 10, 10, 1499u, G2_FW_SINCE(2, 2, 9, 22, 1500u, 0x384u)))), 0xc400000u, hub_loading_same, hub_loading_same_s, widget);
         } else {
-            MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1510u, G2_FW_SINCE(2, 2, 10, 10, 1501u, G2_FW_SINCE(2, 2, 9, 22, 1502u, 0x386u))), 0xc800000u, hub_loading_restart, hub_loading_restart_s,
+            MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1527u, G2_FW_SINCE(2, 3, 0, 24, 1510u, G2_FW_SINCE(2, 2, 10, 10, 1501u, G2_FW_SINCE(2, 2, 9, 22, 1502u, 0x386u)))), 0xc800000u, hub_loading_restart, hub_loading_restart_s,
                      widget, app_id);
             audio_system_alert_close_464c36(APP_EVENHUB_LOADING, 0u, 0u, 0u);
             (void)audio_system_alert_command_45a8ee(APP_EVENHUB_LOADING, payload, sizeof payload, 500u);
@@ -271,12 +271,12 @@ static void menu_launch_ext_app(const g2_menu_page_item_t *item)
             audio_uart_ring_wear_persist_48eb32(LAUNCH_RECORD_KEY, 2u, &record);
         }
     } else if ((uint32_t)*top == APP_EVENHUB_MAIN) {
-        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1516u, G2_FW_SINCE(2, 2, 10, 10, 1507u, G2_FW_SINCE(2, 2, 9, 22, 1508u, 0x38cu))), 0x10000000u, hub_main_msg, hub_main_msg_s);
+        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1533u, G2_FW_SINCE(2, 3, 0, 24, 1516u, G2_FW_SINCE(2, 2, 10, 10, 1507u, G2_FW_SINCE(2, 2, 9, 22, 1508u, 0x38cu)))), 0x10000000u, hub_main_msg, hub_main_msg_s);
         const uint32_t widget = evenhub_main_widget_id_4935fe();
         if (widget == app_id) {
-            MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1519u, G2_FW_SINCE(2, 2, 10, 10, 1510u, G2_FW_SINCE(2, 2, 9, 22, 1511u, 0x38fu))), 0xc400000u, hub_main_same, hub_main_same_s, widget);
+            MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1536u, G2_FW_SINCE(2, 3, 0, 24, 1519u, G2_FW_SINCE(2, 2, 10, 10, 1510u, G2_FW_SINCE(2, 2, 9, 22, 1511u, 0x38fu)))), 0xc400000u, hub_main_same, hub_main_same_s, widget);
         } else {
-            MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1521u, G2_FW_SINCE(2, 2, 10, 10, 1512u, G2_FW_SINCE(2, 2, 9, 22, 1513u, 0x391u))), 0xc800000u, hub_main_restart, hub_main_restart_s,
+            MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1538u, G2_FW_SINCE(2, 3, 0, 24, 1521u, G2_FW_SINCE(2, 2, 10, 10, 1512u, G2_FW_SINCE(2, 2, 9, 22, 1513u, 0x391u)))), 0xc800000u, hub_main_restart, hub_main_restart_s,
                      widget, app_id);
             audio_system_alert_close_464c36(APP_EVENHUB_MAIN, 0u, 0u, 0u);
             (void)audio_system_alert_command_45a8ee(APP_EVENHUB_LOADING, payload, sizeof payload, 500u);
@@ -338,13 +338,13 @@ static const char cm_close_s[] = "[menu.page]MENU: Close app selected"; /* 922 R
 static void menu_select_custom_922(const g2_menu_page_item_t *item)
 {
     if (item->children != NULL && item->child_count != 0u) {
-        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1541u, G2_FW_SINCE(2, 2, 10, 10, 1532u, 1533u)), 0xc800000u, cm_enter, cm_enter_s, g2_menu_current_index,
+        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1558u, G2_FW_SINCE(2, 3, 0, 24, 1541u, G2_FW_SINCE(2, 2, 10, 10, 1532u, 1533u))), 0xc800000u, cm_enter, cm_enter_s, g2_menu_current_index,
                  item->child_count);
         menu_enter_submenu_468094(g2_menu_current_index);
         return;
     }
     if (item->node_word16 == 0u) {
-        MENU_LOG(2u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1565u, G2_FW_SINCE(2, 2, 10, 10, 1556u, 1557u)), 0x8400000u, cm_none, cm_none_s, item->text);
+        MENU_LOG(2u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1587u, G2_FW_SINCE(2, 3, 0, 24, 1565u, G2_FW_SINCE(2, 2, 10, 10, 1556u, 1557u))), 0x8400000u, cm_none, cm_none_s, item->text);
         return;
     }
     if (g2_menu_view_mode_922 == 1u) {
@@ -353,7 +353,7 @@ static void menu_select_custom_922(const g2_menu_page_item_t *item)
             const g2_menu_sub_state_head_922_t *st = menu_sub_state_get_462dd2(open, 0u);
             /* A single-choice row that is already the selected (and not loading) one. */
             if (st != NULL && st->loading == 0u && st->sel[0] == (int8_t)(g2_menu_current_index - 1)) {
-                MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1553u, G2_FW_SINCE(2, 2, 10, 10, 1544u, 1545u)), 0xc000000u, cm_checked, cm_checked_s);
+                MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1570u, G2_FW_SINCE(2, 3, 0, 24, 1553u, G2_FW_SINCE(2, 2, 10, 10, 1544u, 1545u))), 0xc000000u, cm_checked, cm_checked_s);
                 return;
             }
         }
@@ -376,7 +376,7 @@ static void menu_select_exit_action_922(uint8_t action)
 
 static void menu_select_current(void)
 {
-    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1469u, G2_FW_SINCE(2, 2, 10, 10, 1460u, G2_FW_SINCE(2, 2, 9, 22, 1461u, 0x35du))), 0x10800000u, selected_msg, selected_msg_s,
+    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1486u, G2_FW_SINCE(2, 3, 0, 24, 1469u, G2_FW_SINCE(2, 2, 10, 10, 1460u, G2_FW_SINCE(2, 2, 9, 22, 1461u, 0x35du)))), 0x10800000u, selected_msg, selected_msg_s,
              MENU_ITEM_TR(g2_menu_current_index), g2_menu_display_items[g2_menu_current_index].text_res);
 
     /* Press feedback: scale the row 320 -> 360 (256 = 100 %) and back, 150 ms each way. */
@@ -440,7 +440,7 @@ static void menu_select_current(void)
             if (top == NULL) {
                 (void)audio_system_alert_command_45a8ee(APP_DASHBOARD, NULL, 0u, 500u);
             } else if ((uint32_t)*top == APP_DASHBOARD) {
-                MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1720u, G2_FW_SINCE(2, 2, 10, 10, 1711u, G2_FW_SINCE(2, 2, 9, 22, 1712u, 0x410u))), 0xc000000u, dashboard_running, dashboard_running_s);
+                MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1747u, G2_FW_SINCE(2, 3, 0, 24, 1720u, G2_FW_SINCE(2, 2, 10, 10, 1711u, G2_FW_SINCE(2, 2, 9, 22, 1712u, 0x410u)))), 0xc000000u, dashboard_running, dashboard_running_s);
             } else {
                 (void)audio_system_alert_command_45a8ee(APP_DASHBOARD, NULL, 0u, 500u);
             }
@@ -464,7 +464,7 @@ static void menu_select_current(void)
                 audio_uart_ring_wear_persist_48eb32(LAUNCH_RECORD_KEY, 2u, &record);
                 (void)audio_system_alert_command_45a8ee(APP_TERMINAL, NULL, 0u, 500u);
             } else {
-                MENU_LOG(3u, inject_fn, 1757u, 0xc000000u, terminal_running, terminal_running_s);
+                MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1784u, 1757u), 0xc000000u, terminal_running, terminal_running_s);
             }
         }
         break;
@@ -477,19 +477,19 @@ static void menu_select_current(void)
         menu_select_custom_922(item);
         break;
     case MENU_ACTION_BACK:
-        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1571u, G2_FW_SINCE(2, 2, 10, 10, 1562u, 1563u)), 0xc000000u, cm_back, cm_back_s);
+        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1593u, G2_FW_SINCE(2, 3, 0, 24, 1571u, G2_FW_SINCE(2, 2, 10, 10, 1562u, 1563u))), 0xc000000u, cm_back, cm_back_s);
         menu_leave_submenu_468cc0();
         break;
     case MENU_ACTION_DISPLAY_OFF:
-        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1579u, G2_FW_SINCE(2, 2, 10, 10, 1570u, 1571u)), 0xc000000u, cm_off, cm_off_s);
+        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1601u, G2_FW_SINCE(2, 3, 0, 24, 1579u, G2_FW_SINCE(2, 2, 10, 10, 1570u, 1571u))), 0xc000000u, cm_off, cm_off_s);
         menu_select_exit_action_922(1u);
         break;
     case MENU_ACTION_CLOSE_APP:
-        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1600u, G2_FW_SINCE(2, 2, 10, 10, 1591u, 1592u)), 0xc000000u, cm_close, cm_close_s);
+        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1624u, G2_FW_SINCE(2, 3, 0, 24, 1600u, G2_FW_SINCE(2, 2, 10, 10, 1591u, 1592u))), 0xc000000u, cm_close, cm_close_s);
         menu_select_exit_action_922(2u);
         break;
     case MENU_ACTION_BRIGHTNESS:
-        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1590u, G2_FW_SINCE(2, 2, 10, 10, 1581u, 1582u)), 0xc000000u, cm_bright, cm_bright_s);
+        MENU_LOG(3u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1613u, G2_FW_SINCE(2, 3, 0, 24, 1590u, G2_FW_SINCE(2, 2, 10, 10, 1581u, 1582u))), 0xc000000u, cm_bright, cm_bright_s);
         menu_select_exit_action_922(3u);
         break;
 #endif
@@ -517,11 +517,11 @@ static const char wrap_first_msg_s[] =
 void menu_inject_event_461620(uint8_t event)
 {
     if (g2_menu_focus_anim_obj == NULL) {
-        MENU_LOG(2u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1352u, G2_FW_SINCE(2, 2, 10, 10, 1343u, G2_FW_SINCE(2, 2, 9, 22, 1344u, 0x2e8u))), 0x8000000u, not_init, not_init_s);
+        MENU_LOG(2u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1369u, G2_FW_SINCE(2, 3, 0, 24, 1352u, G2_FW_SINCE(2, 2, 10, 10, 1343u, G2_FW_SINCE(2, 2, 9, 22, 1344u, 0x2e8u)))), 0x8000000u, not_init, not_init_s);
         return;
     }
     if (g2_menu_anim_in_progress != 0u) {
-        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1358u, G2_FW_SINCE(2, 2, 10, 10, 1349u, G2_FW_SINCE(2, 2, 9, 22, 1350u, 0x2eeu))), 0x10000000u, busy, busy_s);
+        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1375u, G2_FW_SINCE(2, 3, 0, 24, 1358u, G2_FW_SINCE(2, 2, 10, 10, 1349u, G2_FW_SINCE(2, 2, 9, 22, 1350u, 0x2eeu)))), 0x10000000u, busy, busy_s);
         return;
     }
 
@@ -530,7 +530,7 @@ void menu_inject_event_461620(uint8_t event)
         if (g2_menu_current_index < 1) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
             /* 2.2.9.22 0x464e7a: wrap to the last row instead of the rubber band. */
-            MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1408u, G2_FW_SINCE(2, 2, 10, 10, 1399u, 1400u)), 0x10000000u, wrap_last_msg, wrap_last_msg_s);
+            MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1425u, G2_FW_SINCE(2, 3, 0, 24, 1408u, G2_FW_SINCE(2, 2, 10, 10, 1399u, 1400u))), 0x10000000u, wrap_last_msg, wrap_last_msg_s);
             menu_scroll_to_opposite_end_4649d0(1u);
 #else
             MENU_LOG(2u, inject_fn, 0x320u, 0x8000000u, first_msg, first_msg_s);
@@ -544,13 +544,13 @@ void menu_inject_event_461620(uint8_t event)
                      focus, g2_menu_scroll_offset);
             if (focus >= 3) {
                 g2_menu_current_index--;
-                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1374u, G2_FW_SINCE(2, 2, 10, 10, 1365u, G2_FW_SINCE(2, 2, 9, 22, 1366u, 0x2feu))), 0x10400000u, focus_msg, focus_msg_s,
+                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1391u, G2_FW_SINCE(2, 3, 0, 24, 1374u, G2_FW_SINCE(2, 2, 10, 10, 1365u, G2_FW_SINCE(2, 2, 9, 22, 1366u, 0x2feu)))), 0x10400000u, focus_msg, focus_msg_s,
                          g2_menu_current_index);
                 menu_move_focus();
             } else if (focus == 2) {
                 if (g2_menu_scroll_offset < 1) {
                     g2_menu_current_index--;
-                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1393u, G2_FW_SINCE(2, 2, 10, 10, 1384u, G2_FW_SINCE(2, 2, 9, 22, 1385u, 0x311u))), 0x10400000u, top_msg, top_msg_s,
+                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1410u, G2_FW_SINCE(2, 3, 0, 24, 1393u, G2_FW_SINCE(2, 2, 10, 10, 1384u, G2_FW_SINCE(2, 2, 9, 22, 1385u, 0x311u)))), 0x10400000u, top_msg, top_msg_s,
                              g2_menu_current_index);
                     menu_move_focus();
                 } else {
@@ -563,7 +563,7 @@ void menu_inject_event_461620(uint8_t event)
                 }
             } else {
                 g2_menu_current_index--;
-                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1401u, G2_FW_SINCE(2, 2, 10, 10, 1392u, G2_FW_SINCE(2, 2, 9, 22, 1393u, 0x319u))), 0x10400000u, focus_msg, focus_msg_s,
+                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1418u, G2_FW_SINCE(2, 3, 0, 24, 1401u, G2_FW_SINCE(2, 2, 10, 10, 1392u, G2_FW_SINCE(2, 2, 9, 22, 1393u, 0x319u)))), 0x10400000u, focus_msg, focus_msg_s,
                          g2_menu_current_index);
                 menu_move_focus();
             }
@@ -574,7 +574,7 @@ void menu_inject_event_461620(uint8_t event)
         if (g2_menu_current_index >= g2_menu_item_count - 1) {
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
             /* 2.2.9.22 0x4650ee: wrap to the first row instead of the rubber band. */
-            MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1461u, G2_FW_SINCE(2, 2, 10, 10, 1452u, 1453u)), 0x10000000u, wrap_first_msg, wrap_first_msg_s);
+            MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1478u, G2_FW_SINCE(2, 3, 0, 24, 1461u, G2_FW_SINCE(2, 2, 10, 10, 1452u, 1453u))), 0x10000000u, wrap_first_msg, wrap_first_msg_s);
             menu_scroll_to_opposite_end_4649d0(0u);
 #else
             MENU_LOG(2u, inject_fn, 0x355u, 0x8000000u, last_msg, last_msg_s);
@@ -584,11 +584,11 @@ void menu_inject_event_461620(uint8_t event)
         }
         {
             const int32_t focus = g2_menu_current_index - g2_menu_scroll_offset;
-            MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1419u, G2_FW_SINCE(2, 2, 10, 10, 1410u, G2_FW_SINCE(2, 2, 9, 22, 1411u, 0x32bu))), 0x10c00000u, down_msg, down_msg_s, g2_menu_current_index,
+            MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1436u, G2_FW_SINCE(2, 3, 0, 24, 1419u, G2_FW_SINCE(2, 2, 10, 10, 1410u, G2_FW_SINCE(2, 2, 9, 22, 1411u, 0x32bu)))), 0x10c00000u, down_msg, down_msg_s, g2_menu_current_index,
                      focus, g2_menu_scroll_offset);
             if (focus < 2) {
                 g2_menu_current_index++;
-                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1424u, G2_FW_SINCE(2, 2, 10, 10, 1415u, G2_FW_SINCE(2, 2, 9, 22, 1416u, 0x330u))), 0x10400000u, focus_msg, focus_msg_s,
+                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1441u, G2_FW_SINCE(2, 3, 0, 24, 1424u, G2_FW_SINCE(2, 2, 10, 10, 1415u, G2_FW_SINCE(2, 2, 9, 22, 1416u, 0x330u)))), 0x10400000u, focus_msg, focus_msg_s,
                          g2_menu_current_index);
                 menu_move_focus();
             } else if (focus == 2) {
@@ -599,18 +599,18 @@ void menu_inject_event_461620(uint8_t event)
                     g2_menu_scroll_offset++;
                     g2_menu_current_index++;
                     const int32_t target = menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index);
-                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1439u, G2_FW_SINCE(2, 2, 10, 10, 1430u, G2_FW_SINCE(2, 2, 9, 22, 1431u, 0x33fu))), 0x10c00000u, scroll_msg, scroll_msg_s,
+                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1456u, G2_FW_SINCE(2, 3, 0, 24, 1439u, G2_FW_SINCE(2, 2, 10, 10, 1430u, G2_FW_SINCE(2, 2, 9, 22, 1431u, 0x33fu)))), 0x10c00000u, scroll_msg, scroll_msg_s,
                              g2_menu_current_index, g2_menu_scroll_offset, target);
                     menu_scroll_content(target);
                 } else {
                     g2_menu_current_index++;
-                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1446u, G2_FW_SINCE(2, 2, 10, 10, 1437u, G2_FW_SINCE(2, 2, 9, 22, 1438u, 0x346u))), 0x10400000u, bottom_msg, bottom_msg_s,
+                    MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1463u, G2_FW_SINCE(2, 3, 0, 24, 1446u, G2_FW_SINCE(2, 2, 10, 10, 1437u, G2_FW_SINCE(2, 2, 9, 22, 1438u, 0x346u)))), 0x10400000u, bottom_msg, bottom_msg_s,
                              g2_menu_current_index);
                     menu_move_focus();
                 }
             } else {
                 g2_menu_current_index++;
-                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1454u, G2_FW_SINCE(2, 2, 10, 10, 1445u, G2_FW_SINCE(2, 2, 9, 22, 1446u, 0x34eu))), 0x10400000u, focus_msg, focus_msg_s,
+                MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1471u, G2_FW_SINCE(2, 3, 0, 24, 1454u, G2_FW_SINCE(2, 2, 10, 10, 1445u, G2_FW_SINCE(2, 2, 9, 22, 1446u, 0x34eu)))), 0x10400000u, focus_msg, focus_msg_s,
                          g2_menu_current_index);
                 menu_move_focus();
             }
@@ -622,11 +622,11 @@ void menu_inject_event_461620(uint8_t event)
         break;
 
     case MENU_EVENT_CANCEL:
-        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1777u, G2_FW_SINCE(2, 2, 10, 10, 1755u, G2_FW_SINCE(2, 2, 9, 22, 1756u, 0x43cu))), 0x10000000u, cancel_msg, cancel_msg_s);
+        MENU_LOG(4u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1812u, G2_FW_SINCE(2, 3, 0, 24, 1777u, G2_FW_SINCE(2, 2, 10, 10, 1755u, G2_FW_SINCE(2, 2, 9, 22, 1756u, 0x43cu)))), 0x10000000u, cancel_msg, cancel_msg_s);
         break;
 
     default:
-        MENU_LOG(2u, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 1780u, G2_FW_SINCE(2, 2, 10, 10, 1758u, G2_FW_SINCE(2, 2, 9, 22, 1759u, 0x43fu))), 0x8400000u, unknown_msg, unknown_msg_s, event);
+        MENU_LOG(2u, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 1815u, G2_FW_SINCE(2, 3, 0, 24, 1780u, G2_FW_SINCE(2, 2, 10, 10, 1758u, G2_FW_SINCE(2, 2, 9, 22, 1759u, 0x43fu)))), 0x8400000u, unknown_msg, unknown_msg_s, event);
         break;
     }
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -643,20 +643,20 @@ void menu_inject_event_461620(uint8_t event)
 void menu_inject_event_absolute_462594(int32_t index)
 {
     if (g2_menu_focus_anim_obj == NULL) {
-        MENU_LOG(2u, absolute_fn, G2_FW_SINCE(2, 3, 0, 24, 1793u, G2_FW_SINCE(2, 2, 10, 10, 1771u, G2_FW_SINCE(2, 2, 9, 22, 0x6ecu, 0x447u))), 0x8000000u, not_init, not_init_s);
+        MENU_LOG(2u, absolute_fn, G2_FW_SINCE(2, 3, 2, 14, 1828u, G2_FW_SINCE(2, 3, 0, 24, 1793u, G2_FW_SINCE(2, 2, 10, 10, 1771u, G2_FW_SINCE(2, 2, 9, 22, 0x6ecu, 0x447u)))), 0x8000000u, not_init, not_init_s);
         return;
     }
     if (g2_menu_anim_in_progress != 0u) {
-        MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 3, 0, 24, 1799u, G2_FW_SINCE(2, 2, 10, 10, 1777u, G2_FW_SINCE(2, 2, 9, 22, 0x6f2u, 0x44du))), 0x10000000u, abs_busy, abs_busy_s);
+        MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 3, 2, 14, 1834u, G2_FW_SINCE(2, 3, 0, 24, 1799u, G2_FW_SINCE(2, 2, 10, 10, 1777u, G2_FW_SINCE(2, 2, 9, 22, 0x6f2u, 0x44du)))), 0x10000000u, abs_busy, abs_busy_s);
         return;
     }
     if (index < 0 || index >= g2_menu_item_count) {
-        MENU_LOG(2u, absolute_fn, G2_FW_SINCE(2, 3, 0, 24, 1805u, G2_FW_SINCE(2, 2, 10, 10, 1783u, G2_FW_SINCE(2, 2, 9, 22, 0x6f8u, 0x453u))), 0x8800000u, abs_invalid, abs_invalid_s, index,
+        MENU_LOG(2u, absolute_fn, G2_FW_SINCE(2, 3, 2, 14, 1840u, G2_FW_SINCE(2, 3, 0, 24, 1805u, G2_FW_SINCE(2, 2, 10, 10, 1783u, G2_FW_SINCE(2, 2, 9, 22, 0x6f8u, 0x453u)))), 0x8800000u, abs_invalid, abs_invalid_s, index,
                  g2_menu_item_count - 1);
         return;
     }
     if (index == g2_menu_current_index) {
-        MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 3, 0, 24, 1811u, G2_FW_SINCE(2, 2, 10, 10, 1789u, G2_FW_SINCE(2, 2, 9, 22, 0x6feu, 0x459u))), 0x10800000u, abs_same, abs_same_s, index,
+        MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 3, 2, 14, 1846u, G2_FW_SINCE(2, 3, 0, 24, 1811u, G2_FW_SINCE(2, 2, 10, 10, 1789u, G2_FW_SINCE(2, 2, 9, 22, 0x6feu, 0x459u)))), 0x10800000u, abs_same, abs_same_s, index,
                  MENU_ITEM_TR(index));
         return;
     }
@@ -666,7 +666,7 @@ void menu_inject_event_absolute_462594(int32_t index)
     menu_scroll_window_for(index);
     g2_menu_anim_in_progress = 1u;
     const int32_t target = menu_calculate_scroll_position_for_item_460d6c(index);
-    MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 3, 0, 24, 1835u, G2_FW_SINCE(2, 2, 10, 10, 1813u, G2_FW_SINCE(2, 2, 9, 22, 0x716u, 0x471u))), 0x11800000u, abs_jump, abs_jump_s, old, MENU_ITEM_TR(old),
+    MENU_LOG(4u, absolute_fn, G2_FW_SINCE(2, 3, 2, 14, 1870u, G2_FW_SINCE(2, 3, 0, 24, 1835u, G2_FW_SINCE(2, 2, 10, 10, 1813u, G2_FW_SINCE(2, 2, 9, 22, 0x716u, 0x471u)))), 0x11800000u, abs_jump, abs_jump_s, old, MENU_ITEM_TR(old),
              index, MENU_ITEM_TR(index), g2_menu_scroll_offset, target);
     menu_scroll_anim_start_460fc6(g2_menu_list_obj, target, 200);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -713,7 +713,7 @@ void menu_scroll_to_opposite_end_4649d0(uint8_t to_last)
 int32_t menu_find_item_by_name_4628c4(const char *item_name)
 {
     if (item_name == NULL) {
-        MENU_LOG(2u, find_fn, G2_FW_SINCE(2, 3, 0, 24, 1885u, G2_FW_SINCE(2, 2, 10, 10, 1863u, G2_FW_SINCE(2, 2, 9, 22, 0x748u, 0x49eu))), 0x8000000u, find_null, find_null_s);
+        MENU_LOG(2u, find_fn, G2_FW_SINCE(2, 3, 2, 14, 1920u, G2_FW_SINCE(2, 3, 0, 24, 1885u, G2_FW_SINCE(2, 2, 10, 10, 1863u, G2_FW_SINCE(2, 2, 9, 22, 0x748u, 0x49eu)))), 0x8000000u, find_null, find_null_s);
         return -1;
     }
     menu_page_mutex_lock_46018e();
@@ -721,14 +721,14 @@ int32_t menu_find_item_by_name_4628c4(const char *item_name)
         const char *wanted = MENU_TR(item_name);
         const char *text = MENU_ITEM_TR(i);
         if (audio_uart_font_path_compare(text, wanted) == 0) {
-            MENU_LOG(4u, find_fn, G2_FW_SINCE(2, 3, 0, 24, 1892u, G2_FW_SINCE(2, 2, 10, 10, 1870u, G2_FW_SINCE(2, 2, 9, 22, 0x74fu, 0x4a5u))), 0x10c00000u, find_hit, find_hit_s, item_name,
+            MENU_LOG(4u, find_fn, G2_FW_SINCE(2, 3, 2, 14, 1927u, G2_FW_SINCE(2, 3, 0, 24, 1892u, G2_FW_SINCE(2, 2, 10, 10, 1870u, G2_FW_SINCE(2, 2, 9, 22, 0x74fu, 0x4a5u)))), 0x10c00000u, find_hit, find_hit_s, item_name,
                      g2_menu_display_items[i].text_res, i);
             menu_page_mutex_unlock_4601ea();
             return i;
         }
     }
     menu_page_mutex_unlock_4601ea();
-    MENU_LOG(2u, find_fn, G2_FW_SINCE(2, 3, 0, 24, 1899u, G2_FW_SINCE(2, 2, 10, 10, 1877u, G2_FW_SINCE(2, 2, 9, 22, 0x756u, 0x4acu))), 0x8400000u, find_miss, find_miss_s, item_name);
+    MENU_LOG(2u, find_fn, G2_FW_SINCE(2, 3, 2, 14, 1934u, G2_FW_SINCE(2, 3, 0, 24, 1899u, G2_FW_SINCE(2, 2, 10, 10, 1877u, G2_FW_SINCE(2, 2, 9, 22, 0x756u, 0x4acu)))), 0x8400000u, find_miss, find_miss_s, item_name);
     return -1;
 }
 
@@ -738,7 +738,7 @@ int32_t menu_find_item_by_name_4628c4(const char *item_name)
 void menu_jump_to_item_instant_462a7c(int32_t index)
 {
     if (g2_menu_focus_anim_obj == NULL) {
-        MENU_LOG(2u, jump_fn, G2_FW_SINCE(2, 3, 0, 24, 1932u, G2_FW_SINCE(2, 2, 10, 10, 1910u, G2_FW_SINCE(2, 2, 9, 22, 0x777u, 0x4ccu))), 0x8000000u, not_init, not_init_s);
+        MENU_LOG(2u, jump_fn, G2_FW_SINCE(2, 3, 2, 14, 1967u, G2_FW_SINCE(2, 3, 0, 24, 1932u, G2_FW_SINCE(2, 2, 10, 10, 1910u, G2_FW_SINCE(2, 2, 9, 22, 0x777u, 0x4ccu)))), 0x8000000u, not_init, not_init_s);
         return;
     }
     /* 2.2.9.22 0x466416: the bound became index < 0 || index >= count. */
@@ -747,7 +747,7 @@ void menu_jump_to_item_instant_462a7c(int32_t index)
         return;
     }
     if (index == g2_menu_current_index) {
-        MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 3, 0, 24, 1945u, G2_FW_SINCE(2, 2, 10, 10, 1923u, G2_FW_SINCE(2, 2, 9, 22, 0x784u, 0x4d9u))), 0x10800000u, jump_same, jump_same_s, MENU_ITEM_TR(index), index);
+        MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 3, 2, 14, 1980u, G2_FW_SINCE(2, 3, 0, 24, 1945u, G2_FW_SINCE(2, 2, 10, 10, 1923u, G2_FW_SINCE(2, 2, 9, 22, 0x784u, 0x4d9u)))), 0x10800000u, jump_same, jump_same_s, MENU_ITEM_TR(index), index);
         menu_update_item_styles_462db6();
         menu_item_styles_hook_462db4();
         return;
@@ -757,12 +757,12 @@ void menu_jump_to_item_instant_462a7c(int32_t index)
     g2_menu_current_index = index;
     menu_scroll_window_for(index);
     const int32_t target = menu_calculate_scroll_position_for_item_460d6c(index);
-    MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 3, 0, 24, 1971u, G2_FW_SINCE(2, 2, 10, 10, 1949u, G2_FW_SINCE(2, 2, 9, 22, 0x79eu, 0x4f3u))), 0x11800000u, jump_msg, jump_msg_s, old, MENU_ITEM_TR(old), index,
+    MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 3, 2, 14, 2006u, G2_FW_SINCE(2, 3, 0, 24, 1971u, G2_FW_SINCE(2, 2, 10, 10, 1949u, G2_FW_SINCE(2, 2, 9, 22, 0x79eu, 0x4f3u)))), 0x11800000u, jump_msg, jump_msg_s, old, MENU_ITEM_TR(old), index,
              MENU_ITEM_TR(index), g2_menu_scroll_offset, target);
     audio_uart_lv_scroll_to_y_44ea04(g2_menu_list_obj, target, 0u);
     menu_update_item_styles_462db6();
     menu_item_styles_hook_462db4();
-    MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 3, 0, 24, 1982u, G2_FW_SINCE(2, 2, 10, 10, 1960u, G2_FW_SINCE(2, 2, 9, 22, 0x7a9u, 0x4feu))), 0x10800000u, jump_done, jump_done_s,
+    MENU_LOG(4u, jump_fn, G2_FW_SINCE(2, 3, 2, 14, 2017u, G2_FW_SINCE(2, 3, 0, 24, 1982u, G2_FW_SINCE(2, 2, 10, 10, 1960u, G2_FW_SINCE(2, 2, 9, 22, 0x7a9u, 0x4feu)))), 0x10800000u, jump_done, jump_done_s,
              MENU_ITEM_TR(g2_menu_current_index), g2_menu_current_index);
 }
 

@@ -257,11 +257,11 @@ const char *teleprompt_event_name_58c892(uint8_t event)
 int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint32_t len)
 {
     if (event >= TELEPROMPT_EVENT_COUNT) {
-        TP_LOG(1u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x63u, G2_FW_SINCE(2, 2, 7, 14, 0x61u, 0x60u)), ev_invalid, 0x04000000u, ev_invalid_c);
+        TP_LOG(1u, fn_handler, G2_FW_SINCE(2, 3, 2, 14, 133u, G2_FW_SINCE(2, 2, 9, 22, 0x63u, G2_FW_SINCE(2, 2, 7, 14, 0x61u, 0x60u))), ev_invalid, 0x04000000u, ev_invalid_c);
         return -1;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 103u, G2_FW_SINCE(2, 2, 7, 14, 101u, 100u)), ev_recv, event,
+        audio_log_extended(3u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 3, 2, 14, 137u, G2_FW_SINCE(2, 2, 9, 22, 103u, G2_FW_SINCE(2, 2, 7, 14, 101u, 100u))), ev_recv, event,
                            teleprompt_event_name_58c892(event));
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c800000u, ev_recv_c, ev_recv_c, event, teleprompt_event_name_58c892(event));
@@ -269,7 +269,7 @@ int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint3
     teleprompt_action_t action = teleprompt_actions[event];
     if (action == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x6eu, G2_FW_SINCE(2, 2, 7, 14, 0x6cu, 0x6bu)), ev_no_action, event,
+            audio_log_extended(2u, module_tag, source_file, fn_handler, G2_FW_SINCE(2, 3, 2, 14, 144u, G2_FW_SINCE(2, 2, 9, 22, 0x6eu, G2_FW_SINCE(2, 2, 7, 14, 0x6cu, 0x6bu))), ev_no_action, event,
                                teleprompt_event_name_58c892(event));
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08800000u, ev_no_action_c, ev_no_action_c, event,
@@ -278,7 +278,7 @@ int32_t teleprompt_machine_handler_58c89e(uint8_t event, const void *data, uint3
     }
     int32_t ret = action(&g2_teleprompt_fsm_ctrl, data, len);
     if (ret != 0)
-        TP_LOG(2u, fn_handler, G2_FW_SINCE(2, 2, 9, 22, 0x75u, G2_FW_SINCE(2, 2, 7, 14, 0x73u, 0x72u)), ev_failed, 0x08000000u, ev_failed_c);
+        TP_LOG(2u, fn_handler, G2_FW_SINCE(2, 3, 2, 14, 151u, G2_FW_SINCE(2, 2, 9, 22, 0x75u, G2_FW_SINCE(2, 2, 7, 14, 0x73u, 0x72u))), ev_failed, 0x08000000u, ev_failed_c);
     return ret;
 }
 
@@ -293,7 +293,7 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     (void)len;
 
     if (start == NULL) {
-        TP_LOG(1u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0x88u, G2_FW_SINCE(2, 2, 7, 14, 0x86u, 0x85u)), st_null, 0x04000000u, st_null_c);
+        TP_LOG(1u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 170u, G2_FW_SINCE(2, 2, 9, 22, 0x88u, G2_FW_SINCE(2, 2, 7, 14, 0x86u, 0x85u))), st_null, 0x04000000u, st_null_c);
         return -1;
     }
 
@@ -308,11 +308,11 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     } else if (state == TELEPROMPT_UI_MENU) {
         (void)teleprompt_controller_post_589b68(TELEPROMPT_CTRL_SHOW_MAIN, 0u);
     } else if (state == TELEPROMPT_UI_MAIN) {
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0x99u, G2_FW_SINCE(2, 2, 7, 14, 0x97u, 0x96u)), st_running, 0x08000000u, st_running_c);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 197u, G2_FW_SINCE(2, 2, 9, 22, 0x99u, G2_FW_SINCE(2, 2, 7, 14, 0x97u, 0x96u))), st_running, 0x08000000u, st_running_c);
         return 0;
     } else {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0x9cu, G2_FW_SINCE(2, 2, 7, 14, 0x9au, 0x99u)), st_bad_state, state,
+            audio_log_extended(1u, module_tag, source_file, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 200u, G2_FW_SINCE(2, 2, 9, 22, 0x9cu, G2_FW_SINCE(2, 2, 7, 14, 0x9au, 0x99u))), st_bad_state, state,
                                teleprompt_ui_state_name_5540bc(state));
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04800000u, st_bad_state_c, st_bad_state_c, state,
@@ -329,7 +329,7 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         /* 2.2.9.22 0x5a5bc4..0x5a5c58: ten arguments, count 10 in the compressed header. */
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, fn_app_start, 0xadu, st_config, cfg->mode,
+            audio_log_extended(3u, module_tag, source_file, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 217u, 0xadu), st_config, cfg->mode,
                                cfg->start_page, cfg->start_line, cfg->total_pages, cfg->total_lines,
                                cfg->display_width, cfg->scroll_interval_ms, cfg->countdown_seconds,
                                cfg->display_lines, cfg->scroll_mode);
@@ -358,20 +358,20 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
 
     if (cfg->mode > 2u) {
         cfg->mode = 1u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xb3u, G2_FW_SINCE(2, 2, 7, 14, 0xb1u, 0xb0u)), st_mode, 0x08400000u, st_mode_c, cfg->mode);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 223u, G2_FW_SINCE(2, 2, 9, 22, 0xb3u, G2_FW_SINCE(2, 2, 7, 14, 0xb1u, 0xb0u))), st_mode, 0x08400000u, st_mode_c, cfg->mode);
     }
     if (cfg->start_page > cfg->total_pages - 1u) {
         cfg->start_page = 0u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xb8u, G2_FW_SINCE(2, 2, 7, 14, 0xb6u, 0xb5u)), st_page, 0x08400000u, st_page_c, cfg->start_page);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 228u, G2_FW_SINCE(2, 2, 9, 22, 0xb8u, G2_FW_SINCE(2, 2, 7, 14, 0xb6u, 0xb5u))), st_page, 0x08400000u, st_page_c, cfg->start_page);
     }
     if (cfg->start_line > G2_FW_SINCE(2, 2, 7, 14, 9u, 30u)) {
         cfg->start_line = 0u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xbdu, G2_FW_SINCE(2, 2, 7, 14, 0xbbu, 0xbau)), st_line, 0x08400000u, st_line_c, cfg->start_line);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 233u, G2_FW_SINCE(2, 2, 9, 22, 0xbdu, G2_FW_SINCE(2, 2, 7, 14, 0xbbu, 0xbau))), st_line, 0x08400000u, st_line_c, cfg->start_line);
     }
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
     if (cfg->total_lines == 0u || cfg->total_pages * 10u < cfg->total_lines) {
         cfg->total_lines = cfg->total_pages * 10u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xc4u, 0xc2u), st_total, 0x08400000u, st_total_c, cfg->total_lines);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 240u, G2_FW_SINCE(2, 2, 9, 22, 0xc4u, 0xc2u)), st_total, 0x08400000u, st_total_c, cfg->total_lines);
     }
     if (cfg->total_lines > 0xffffu) {
         cfg->total_lines = 0xffffu;
@@ -380,11 +380,11 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
 #endif
     if (cfg->display_width == 0u) {
         cfg->display_width = 567u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xcdu, G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xbfu)), st_width, 0x08400000u, st_width_c, cfg->display_width);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 249u, G2_FW_SINCE(2, 2, 9, 22, 0xcdu, G2_FW_SINCE(2, 2, 7, 14, 0xcbu, 0xbfu))), st_width, 0x08400000u, st_width_c, cfg->display_width);
     }
     if (cfg->display_lines - 5u > 4u) {
         cfg->display_lines = 5u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xd3u, G2_FW_SINCE(2, 2, 7, 14, 0xd1u, 0xc5u)), st_lines, 0x08400000u, st_lines_c, cfg->display_lines);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 255u, G2_FW_SINCE(2, 2, 9, 22, 0xd3u, G2_FW_SINCE(2, 2, 7, 14, 0xd1u, 0xc5u))), st_lines, 0x08400000u, st_lines_c, cfg->display_lines);
     }
     if (cfg->scroll_mode > 2u) {
         cfg->scroll_mode = 0u;
@@ -392,7 +392,7 @@ int32_t teleprompt_action_app_start_58ca2a(g2_teleprompt_fsm_ctrl_t *ctrl, const
     }
     if (cfg->scroll_interval_ms < 800u) {
         cfg->scroll_interval_ms = 800u;
-        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 2, 9, 22, 0xdeu, G2_FW_SINCE(2, 2, 7, 14, 0xdcu, 0xd0u)), st_interval, 0x08400000u, st_interval_c, cfg->scroll_interval_ms);
+        TP_LOG(2u, fn_app_start, G2_FW_SINCE(2, 3, 2, 14, 266u, G2_FW_SINCE(2, 2, 9, 22, 0xdeu, G2_FW_SINCE(2, 2, 7, 14, 0xdcu, 0xd0u))), st_interval, 0x08400000u, st_interval_c, cfg->scroll_interval_ms);
     }
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     /* 2.2.9.22 0x5a5f62: AI mode takes the audio path, every other mode releases it. */
@@ -440,7 +440,7 @@ int32_t teleprompt_action_app_exit_58cf12(g2_teleprompt_fsm_ctrl_t *ctrl, const 
     (void)len;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     uint32_t err = data != NULL ? ((const uint8_t *)data)[0x2c] : 0u;
-    TP_LOG(3u, fn_app_exit, 0x115u, exit_err, 0x0c400000u, exit_err_c, err);
+    TP_LOG(3u, fn_app_exit, G2_FW_SINCE(2, 3, 2, 14, 321u, 0x115u), exit_err, 0x0c400000u, exit_err_c, err);
 #endif
     (void)aeabi_memset_43c0e4(&g2_teleprompt_fsm_ctrl, sizeof g2_teleprompt_fsm_ctrl, 0);
     if (display_driver_uled_mode_45a568() == DEVICE_ROLE_MASTER) {
@@ -461,7 +461,7 @@ int32_t teleprompt_action_file_list_58cf50(g2_teleprompt_fsm_ctrl_t *ctrl, const
     (void)ctrl;
     (void)len;
     if (data == NULL) {
-        TP_LOG(1u, fn_file_list, G2_FW_SINCE(2, 2, 9, 22, 0x128u, G2_FW_SINCE(2, 2, 7, 14, 0x11bu, 0x10fu)), fl_null, 0x04000000u, fl_null_c);
+        TP_LOG(1u, fn_file_list, G2_FW_SINCE(2, 3, 2, 14, 340u, G2_FW_SINCE(2, 2, 9, 22, 0x128u, G2_FW_SINCE(2, 2, 7, 14, 0x11bu, 0x10fu))), fl_null, 0x04000000u, fl_null_c);
         return -1;
     }
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -501,11 +501,11 @@ int32_t teleprompt_action_mode_switch_rsp_5a66cc(g2_teleprompt_fsm_ctrl_t *ctrl,
     (void)ctrl;
     (void)len;
     if (rsp == NULL) {
-        TP_LOG(1u, fn_mode_switch_rsp, 0x1c4u, msr_null, 0x04000000u, msr_null_c);
+        TP_LOG(1u, fn_mode_switch_rsp, G2_FW_SINCE(2, 3, 2, 14, 512u, 0x1c4u), msr_null, 0x04000000u, msr_null_c);
         return -1;
     }
     uint8_t ok = rsp[0] == 0u ? 1u : 0u;
-    TP_LOG(3u, fn_mode_switch_rsp, 0x1c9u, msr_rsp, 0x0c400000u, msr_rsp_c, rsp[0]);
+    TP_LOG(3u, fn_mode_switch_rsp, G2_FW_SINCE(2, 3, 2, 14, 517u, 0x1c9u), msr_rsp, 0x0c400000u, msr_rsp_c, rsp[0]);
     (void)teleprompt_controller_post_589b68(ok != 0u ? TELEPROMPT_CTRL_MODE_APPLIED : TELEPROMPT_CTRL_MODE_FAILED, 0u);
     return 0;
 }

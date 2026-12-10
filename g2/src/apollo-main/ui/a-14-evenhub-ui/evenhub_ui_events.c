@@ -91,26 +91,26 @@ int32_t evenhub_inject_event_to_container_494610(evenhub_manager_t *mgr, int32_t
     int32_t ret;
 
     if (mgr == NULL) {
-        EH_LOG(1, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 722u, G2_FW_SINCE(2, 2, 9, 22, 0x2c0u, 0x2bb)), 0x4000000u, inject_null, inject_null_s);
+        EH_LOG(1, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 724u, G2_FW_SINCE(2, 3, 0, 24, 722u, G2_FW_SINCE(2, 2, 9, 22, 0x2c0u, 0x2bb))), 0x4000000u, inject_null, inject_null_s);
         return -1;
     }
     if (mgr->bound == 0u) {
-        EH_LOG(4, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 728u, G2_FW_SINCE(2, 2, 9, 22, 0x2c6u, 0x2c1)), 0x10400000u, inject_unbound, inject_unbound_s, event_code);
+        EH_LOG(4, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 730u, G2_FW_SINCE(2, 3, 0, 24, 728u, G2_FW_SINCE(2, 2, 9, 22, 0x2c6u, 0x2c1))), 0x10400000u, inject_unbound, inject_unbound_s, event_code);
         return -1;
     }
     if (mgr->bound_cb == NULL) {
-        EH_LOG(1, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 734u, G2_FW_SINCE(2, 2, 9, 22, 0x2ccu, 0x2c7)), 0x4000000u, inject_no_cb, inject_no_cb_s);
+        EH_LOG(1, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 736u, G2_FW_SINCE(2, 3, 0, 24, 734u, G2_FW_SINCE(2, 2, 9, 22, 0x2ccu, 0x2c7))), 0x4000000u, inject_no_cb, inject_no_cb_s);
         return -1;
     }
     if (mgr->bound_handle == NULL) {
-        EH_LOG(1, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 740u, G2_FW_SINCE(2, 2, 9, 22, 0x2d2u, 0x2cd)), 0x4000000u, inject_no_handle, inject_no_handle_s);
+        EH_LOG(1, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 742u, G2_FW_SINCE(2, 3, 0, 24, 740u, G2_FW_SINCE(2, 2, 9, 22, 0x2d2u, 0x2cd))), 0x4000000u, inject_no_handle, inject_no_handle_s);
         return -1;
     }
-    EH_LOG(4, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 748u, G2_FW_SINCE(2, 2, 9, 22, 0x2dau, 0x2d5)), 0x11000000u, inject_msg, inject_msg_s, event_code, mgr->bound_id,
+    EH_LOG(4, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 750u, G2_FW_SINCE(2, 3, 0, 24, 748u, G2_FW_SINCE(2, 2, 9, 22, 0x2dau, 0x2d5))), 0x11000000u, inject_msg, inject_msg_s, event_code, mgr->bound_id,
            mgr->bound_name, mgr->bound_type);
     ret = mgr->bound_cb(mgr->bound_handle, event_code, data, mgr->bound_user);
     if (ret != 0)
-        EH_LOG(4, inject_fn, G2_FW_SINCE(2, 3, 0, 24, 759u, G2_FW_SINCE(2, 2, 9, 22, 0x2e5u, 0x2e0)), 0x10400000u, inject_ret, inject_ret_s, ret);
+        EH_LOG(4, inject_fn, G2_FW_SINCE(2, 3, 2, 14, 761u, G2_FW_SINCE(2, 3, 0, 24, 759u, G2_FW_SINCE(2, 2, 9, 22, 0x2e5u, 0x2e0))), 0x10400000u, inject_ret, inject_ret_s, ret);
     return ret;
 }
 
@@ -119,9 +119,9 @@ int32_t evenhub_inject_event_to_container_494610(evenhub_manager_t *mgr, int32_t
 int32_t common_list_event_callback_4949c0(int32_t selected_index, const char *item_name,
                                           evenhub_manager_t *mgr)
 {
-    EH_LOG(4, list_cb_fn, G2_FW_SINCE(2, 3, 0, 24, 809u, G2_FW_SINCE(2, 2, 9, 22, 0x317u, 0x312)), 0x10800000u, list_cb_msg, list_cb_msg_s, selected_index, item_name);
+    EH_LOG(4, list_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 811u, G2_FW_SINCE(2, 3, 0, 24, 809u, G2_FW_SINCE(2, 2, 9, 22, 0x317u, 0x312))), 0x10800000u, list_cb_msg, list_cb_msg_s, selected_index, item_name);
     if (mgr == NULL) {
-        EH_LOG(1, list_cb_fn, G2_FW_SINCE(2, 3, 0, 24, 812u, G2_FW_SINCE(2, 2, 9, 22, 0x31au, 0x315)), 0x4000000u, list_cb_null, list_cb_null_s);
+        EH_LOG(1, list_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 814u, G2_FW_SINCE(2, 3, 0, 24, 812u, G2_FW_SINCE(2, 2, 9, 22, 0x31au, 0x315))), 0x4000000u, list_cb_null, list_cb_null_s);
         return -1;
     }
     (void)evenhub_send_container_event_4da16a(1u, mgr->bound_id, mgr->bound_name, 0u,
@@ -133,9 +133,9 @@ int32_t common_list_event_callback_4949c0(int32_t selected_index, const char *it
 /* 2.3.0.24 common_text_event_callback 0x4a2958: log lines +18 only. */
 int32_t common_text_event_callback_494a78(uint8_t is_top, evenhub_manager_t *mgr)
 {
-    EH_LOG(4, text_cb_fn, G2_FW_SINCE(2, 3, 0, 24, 821u, G2_FW_SINCE(2, 2, 9, 22, 0x323u, 0x31e)), 0x10400000u, text_cb_msg, text_cb_msg_s, is_top);
+    EH_LOG(4, text_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 823u, G2_FW_SINCE(2, 3, 0, 24, 821u, G2_FW_SINCE(2, 2, 9, 22, 0x323u, 0x31e))), 0x10400000u, text_cb_msg, text_cb_msg_s, is_top);
     if (mgr == NULL) {
-        EH_LOG(1, text_cb_fn, G2_FW_SINCE(2, 3, 0, 24, 824u, G2_FW_SINCE(2, 2, 9, 22, 0x326u, 0x321)), 0x4000000u, text_cb_null, text_cb_null_s);
+        EH_LOG(1, text_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 826u, G2_FW_SINCE(2, 3, 0, 24, 824u, G2_FW_SINCE(2, 2, 9, 22, 0x326u, 0x321))), 0x4000000u, text_cb_null, text_cb_null_s);
         return -1;
     }
     (void)evenhub_send_container_event_4da16a(2u, mgr->bound_id, mgr->bound_name,
@@ -152,24 +152,24 @@ int32_t evenhub_list_event_inject_adapter_495f9a(void *handle, int32_t event_cod
     uint32_t payload;
 
     if (audio_uart_service_mode() == EVENHUB_ROLE_SLAVE) {
-        EH_LOG(4, list_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1364u, G2_FW_SINCE(2, 2, 9, 22, 0x53bu, 0x527)), 0x10000000u, ad_slave, ad_slave_s);
+        EH_LOG(4, list_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1379u, G2_FW_SINCE(2, 3, 0, 24, 1364u, G2_FW_SINCE(2, 2, 9, 22, 0x53bu, 0x527))), 0x10000000u, ad_slave, ad_slave_s);
         return 0;
     }
     if (handle == NULL) {
-        EH_LOG(1, list_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1370u, G2_FW_SINCE(2, 2, 9, 22, 0x541u, 0x52d)), 0x4000000u, list_ad_no_handle, list_ad_no_handle_s);
+        EH_LOG(1, list_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1385u, G2_FW_SINCE(2, 3, 0, 24, 1370u, G2_FW_SINCE(2, 2, 9, 22, 0x541u, 0x52d))), 0x4000000u, list_ad_no_handle, list_ad_no_handle_s);
         return -1;
     }
     if (*((const uint8_t *)handle + 0x57c) == 1u) { /* list scroll animation running */
-        EH_LOG(4, list_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1375u, G2_FW_SINCE(2, 2, 9, 22, 0x546u, 0x532)), 0x10000000u, ad_busy, ad_busy_s);
+        EH_LOG(4, list_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1390u, G2_FW_SINCE(2, 3, 0, 24, 1375u, G2_FW_SINCE(2, 2, 9, 22, 0x546u, 0x532))), 0x10000000u, ad_busy, ad_busy_s);
         return 0;
     }
     if (mgr == NULL) {
-        EH_LOG(1, list_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1381u, G2_FW_SINCE(2, 2, 9, 22, 0x54cu, 0x538)), 0x4000000u, ad_null, ad_null_s);
+        EH_LOG(1, list_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1396u, G2_FW_SINCE(2, 3, 0, 24, 1381u, G2_FW_SINCE(2, 2, 9, 22, 0x54cu, 0x538))), 0x4000000u, ad_null, ad_null_s);
         return -1;
     }
     if (event_code != EVENHUB_EVENT_SCROLL_UP && event_code != EVENHUB_EVENT_SCROLL_DOWN &&
         event_code != EVENHUB_EVENT_CLICK) {
-        EH_LOG(2, list_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1386u, G2_FW_SINCE(2, 2, 9, 22, 0x551u, 0x53d)), 0x8400000u, list_ad_unknown, list_ad_unknown_s, event_code);
+        EH_LOG(2, list_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1401u, G2_FW_SINCE(2, 3, 0, 24, 1386u, G2_FW_SINCE(2, 2, 9, 22, 0x551u, 0x53d))), 0x8400000u, list_ad_unknown, list_ad_unknown_s, event_code);
         return 1;
     }
     payload = EVENHUB_EVENT_PAYLOAD(data);
@@ -186,23 +186,23 @@ int32_t evenhub_text_event_inject_adapter_4961e4(void *handle, int32_t event_cod
     uint32_t payload;
 
     if (audio_uart_service_mode() == EVENHUB_ROLE_SLAVE) {
-        EH_LOG(4, text_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1410u, G2_FW_SINCE(2, 2, 9, 22, 0x569u, 0x555)), 0x10000000u, ad_slave, ad_slave_s);
+        EH_LOG(4, text_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1425u, G2_FW_SINCE(2, 3, 0, 24, 1410u, G2_FW_SINCE(2, 2, 9, 22, 0x569u, 0x555))), 0x10000000u, ad_slave, ad_slave_s);
         return 0;
     }
     if (handle == NULL) {
-        EH_LOG(1, text_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1416u, G2_FW_SINCE(2, 2, 9, 22, 0x56fu, 0x55b)), 0x4000000u, text_ad_no_handle, text_ad_no_handle_s);
+        EH_LOG(1, text_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1431u, G2_FW_SINCE(2, 3, 0, 24, 1416u, G2_FW_SINCE(2, 2, 9, 22, 0x56fu, 0x55b))), 0x4000000u, text_ad_no_handle, text_ad_no_handle_s);
         return -1;
     }
     if (*((const uint8_t *)handle + 0x13) == 1u) { /* text scroll animation running */
-        EH_LOG(4, text_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1421u, G2_FW_SINCE(2, 2, 9, 22, 0x574u, 0x560)), 0x10000000u, ad_busy, ad_busy_s);
+        EH_LOG(4, text_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1436u, G2_FW_SINCE(2, 3, 0, 24, 1421u, G2_FW_SINCE(2, 2, 9, 22, 0x574u, 0x560))), 0x10000000u, ad_busy, ad_busy_s);
         return 0;
     }
     if (mgr == NULL) {
-        EH_LOG(1, text_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1428u, G2_FW_SINCE(2, 2, 9, 22, 0x57bu, 0x567)), 0x4000000u, ad_null, ad_null_s);
+        EH_LOG(1, text_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1443u, G2_FW_SINCE(2, 3, 0, 24, 1428u, G2_FW_SINCE(2, 2, 9, 22, 0x57bu, 0x567))), 0x4000000u, ad_null, ad_null_s);
         return -1;
     }
     if (event_code != EVENHUB_EVENT_SCROLL_UP && event_code != EVENHUB_EVENT_SCROLL_DOWN) {
-        EH_LOG(4, text_ad_fn, G2_FW_SINCE(2, 3, 0, 24, 1434u, G2_FW_SINCE(2, 2, 9, 22, 0x581u, 0x56d)), 0x10400000u, text_ad_unknown, text_ad_unknown_s, event_code);
+        EH_LOG(4, text_ad_fn, G2_FW_SINCE(2, 3, 2, 14, 1449u, G2_FW_SINCE(2, 3, 0, 24, 1434u, G2_FW_SINCE(2, 2, 9, 22, 0x581u, 0x56d))), 0x10400000u, text_ad_unknown, text_ad_unknown_s, event_code);
         return 1;
     }
     payload = EVENHUB_EVENT_PAYLOAD(data);

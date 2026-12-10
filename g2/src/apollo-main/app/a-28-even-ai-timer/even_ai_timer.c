@@ -82,7 +82,7 @@ void even_ai_common_timer_mgr_deinit(void) {
     g2_even_ai_timer_t *t = COMMON_TIMER;
     t->armed = 0u;
     t->state = 0u;
-    TIMER_LOG(4u, common_deinit_fn, G2_FW_SINCE(2, 2, 7, 14, 0x28u, 0x23u), common_deinit_msg, 0x10000000u, common_deinit_short);
+    TIMER_LOG(4u, common_deinit_fn, G2_FW_SINCE(2, 3, 2, 14, 41u, G2_FW_SINCE(2, 2, 7, 14, 0x28u, 0x23u)), common_deinit_msg, 0x10000000u, common_deinit_short);
 }
 
 bool even_ai_common_timer_mgr_check_timeout(void) {
@@ -147,14 +147,14 @@ void even_ai_heartbeat_timer_mgr_deinit(void) {
     g2_even_ai_timer_t *t = HEARTBEAT_TIMER;
     t->armed = 0u;
     t->state = 0u;
-    TIMER_LOG(4u, hb_deinit_fn, G2_FW_SINCE(2, 2, 7, 14, 0xb4u, 0xafu), hb_deinit_msg, 0x10000000u, hb_deinit_short);
+    TIMER_LOG(4u, hb_deinit_fn, G2_FW_SINCE(2, 3, 2, 14, 181u, G2_FW_SINCE(2, 2, 7, 14, 0xb4u, 0xafu)), hb_deinit_msg, 0x10000000u, hb_deinit_short);
 }
 
 void even_ai_heartbeat_timer_mgr_stop(void) {
     g2_even_ai_timer_t *t = HEARTBEAT_TIMER;
     t->armed = 0u;
     t->state = 0u;
-    TIMER_LOG(4u, hb_stop_fn, G2_FW_SINCE(2, 2, 7, 14, 0xcau, 0xc5u), hb_stop_msg, 0x10000000u, hb_stop_short);
+    TIMER_LOG(4u, hb_stop_fn, G2_FW_SINCE(2, 3, 2, 14, 203u, G2_FW_SINCE(2, 2, 7, 14, 0xcau, 0xc5u)), hb_stop_msg, 0x10000000u, hb_stop_short);
 }
 
 bool even_ai_heartbeat_timer_mgr_check_timeout(void) {

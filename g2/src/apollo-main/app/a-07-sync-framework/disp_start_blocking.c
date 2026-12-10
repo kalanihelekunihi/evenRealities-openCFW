@@ -94,7 +94,7 @@ void DispStartBlocking_TimerCb_45bc06(void *argument)
     } else {
         g2_disp_start_blocking_flag = 0u;
     }
-    log0(fn_timer_cb, 3u, G2_FW_SINCE(2, 2, 7, 14, 0x2b7u, 0x2b3u), e_expired, c_expired);
+    log0(fn_timer_cb, 3u, G2_FW_SINCE(2, 3, 2, 14, 696u, G2_FW_SINCE(2, 2, 7, 14, 0x2b7u, 0x2b3u)), e_expired, c_expired);
 }
 
 /* Returns 0 when armed, -1 when already blocking or on RTOS failure,
@@ -102,17 +102,17 @@ void DispStartBlocking_TimerCb_45bc06(void *argument)
 int32_t DispStartBlockingEn_45bca0(uint32_t timeout_ms)
 {
     if (audio_uart_device_role_get() == DEVICE_ROLE_SLAVE) {
-        log0(fn_enable, 3u, G2_FW_SINCE(2, 2, 7, 14, 0x2c1u, 0x2bdu), e_slave_block, c_slave_block);
+        log0(fn_enable, 3u, G2_FW_SINCE(2, 3, 2, 14, 706u, G2_FW_SINCE(2, 2, 7, 14, 0x2c1u, 0x2bdu)), e_slave_block, c_slave_block);
         return -2;
     }
     if (g2_disp_start_blocking_timer == NULL || g2_disp_start_blocking_mutex == NULL) {
-        log0(fn_enable, 2u, G2_FW_SINCE(2, 2, 7, 14, 0x2c5u, 0x2c1u), e_not_ready, c_not_ready);
+        log0(fn_enable, 2u, G2_FW_SINCE(2, 3, 2, 14, 710u, G2_FW_SINCE(2, 2, 7, 14, 0x2c5u, 0x2c1u)), e_not_ready, c_not_ready);
         return -1;
     }
     if (timeout_ms >= DISP_START_BLOCKING_MAX_MS + 1u)
         timeout_ms = DISP_START_BLOCKING_MAX_MS;
     if (osMutexAcquire(g2_disp_start_blocking_mutex, UINT32_MAX) != 0) {
-        log0(fn_enable, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2ceu, 0x2cau), e_en_mutex, c_en_mutex);
+        log0(fn_enable, 1u, G2_FW_SINCE(2, 3, 2, 14, 719u, G2_FW_SINCE(2, 2, 7, 14, 0x2ceu, 0x2cau)), e_en_mutex, c_en_mutex);
         return -1;
     }
     int32_t result = 0;
@@ -122,11 +122,11 @@ int32_t DispStartBlockingEn_45bca0(uint32_t timeout_ms)
         g2_disp_start_blocking_flag = 1u;
         int32_t status = osTimerStart(g2_disp_start_blocking_timer, timeout_ms);
         if (status != 0) {
-            log1(fn_enable, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2d9u, 0x2d5u), e_start_failed, c_start_failed, (uint32_t)status);
+            log1(fn_enable, 1u, G2_FW_SINCE(2, 3, 2, 14, 730u, G2_FW_SINCE(2, 2, 7, 14, 0x2d9u, 0x2d5u)), e_start_failed, c_start_failed, (uint32_t)status);
             g2_disp_start_blocking_flag = 0u;
             result = -1;
         } else {
-            log1(fn_enable, 3u, G2_FW_SINCE(2, 2, 7, 14, 0x2ddu, 0x2d9u), e_timeout, c_timeout, timeout_ms);
+            log1(fn_enable, 3u, G2_FW_SINCE(2, 3, 2, 14, 734u, G2_FW_SINCE(2, 2, 7, 14, 0x2ddu, 0x2d9u)), e_timeout, c_timeout, timeout_ms);
         }
     }
     (void)osMutexRelease(g2_disp_start_blocking_mutex);
@@ -136,7 +136,7 @@ int32_t DispStartBlockingEn_45bca0(uint32_t timeout_ms)
 void DispStartBlockingCancel_45be6c(void)
 {
     if (audio_uart_device_role_get() == DEVICE_ROLE_SLAVE) {
-        log0(fn_cancel, 3u, G2_FW_SINCE(2, 2, 7, 14, 0x2e8u, 0x2e4u), e_slave_cancel, c_slave_cancel);
+        log0(fn_cancel, 3u, G2_FW_SINCE(2, 3, 2, 14, 745u, G2_FW_SINCE(2, 2, 7, 14, 0x2e8u, 0x2e4u)), e_slave_cancel, c_slave_cancel);
         return;
     }
     if (g2_disp_start_blocking_mutex == NULL) {
@@ -144,7 +144,7 @@ void DispStartBlockingCancel_45be6c(void)
         return;
     }
     if (osMutexAcquire(g2_disp_start_blocking_mutex, UINT32_MAX) != 0) {
-        log0(fn_cancel, 1u, G2_FW_SINCE(2, 2, 7, 14, 0x2f0u, 0x2ecu), e_cancel_mutex, c_cancel_mutex);
+        log0(fn_cancel, 1u, G2_FW_SINCE(2, 3, 2, 14, 753u, G2_FW_SINCE(2, 2, 7, 14, 0x2f0u, 0x2ecu)), e_cancel_mutex, c_cancel_mutex);
         g2_disp_start_blocking_flag = 0u;
         return;
     }
@@ -153,5 +153,5 @@ void DispStartBlockingCancel_45be6c(void)
         (void)osTimerStop(g2_disp_start_blocking_timer);
     g2_disp_start_blocking_flag = 0u;
     (void)osMutexRelease(g2_disp_start_blocking_mutex);
-    log0(fn_cancel, 4u, G2_FW_SINCE(2, 2, 7, 14, 0x2fbu, 0x2f7u), e_cancelled, c_cancelled);
+    log0(fn_cancel, 4u, G2_FW_SINCE(2, 3, 2, 14, 764u, G2_FW_SINCE(2, 2, 7, 14, 0x2fbu, 0x2f7u)), e_cancelled, c_cancelled);
 }

@@ -281,13 +281,13 @@ void dashboard_lp_hint_on_long_press(void)
         lp_press_count = 0u;
     }
     if (lp_press_count >= LP_HINT_PRESSES) {
-        log0(4u, lp_fn, 99u, lp_dropped, lp_dropped_short);
+        log0(4u, lp_fn, G2_FW_SINCE(2, 3, 2, 14, 101u, 99u), lp_dropped, lp_dropped_short);
         return;
     }
     lp_press_count++;
     if (lp_press_count != LP_HINT_PRESSES)
         return;
-    log2(3u, lp_fn, 105u, lp_show, lp_show_short, LP_HINT_PRESSES, LP_HINT_WINDOW_MS);
+    log2(3u, lp_fn, G2_FW_SINCE(2, 3, 2, 14, 107u, 105u), lp_show, lp_show_short, LP_HINT_PRESSES, LP_HINT_WINDOW_MS);
     const char *text = audio_uart_page_45fffe(lp_hint_id, audio_uart_page_460084(lp_hint_id));
     if (system_hint_show(text, &lp_hint_icon) != 0)
         log0(2u, lp_fn, 107u, lp_failed, lp_failed_short);
@@ -332,7 +332,7 @@ void dashboard_data_reset_49c0b0(void)
 /* 2.3.0.24 0x4ab0d0 (functions.tsv splits it at the serialize call): lines 222/236/239. */
 void dashboard_send_notification_status_to_app_49c146(uint32_t unread_count)
 {
-    log1(4u, send_fn, G2_FW_SINCE(2, 3, 0, 24, 222u, G2_FW_SINCE(2, 2, 9, 22, 171u, 138u)), send_msg, send_msg_short, unread_count);
+    log1(4u, send_fn, G2_FW_SINCE(2, 3, 2, 14, 228u, G2_FW_SINCE(2, 3, 0, 24, 222u, G2_FW_SINCE(2, 2, 9, 22, 171u, 138u))), send_msg, send_msg_short, unread_count);
     g2_dashboard_app_msg_t msg;
     audio_uart_lv_memzero_48949c(&msg, sizeof(msg));
     msg.package_id = g2_dashboard_package_id;
@@ -342,15 +342,15 @@ void dashboard_send_notification_status_to_app_49c146(uint32_t unread_count)
     msg.payload[0] = unread_count;
     int32_t ret = dashboard_send_to_app_serialize_4ff09c(&msg);
     if (ret != 0)
-        log1(3u, send_fn, G2_FW_SINCE(2, 3, 0, 24, 236u, G2_FW_SINCE(2, 2, 9, 22, 185u, 152u)), send_failed, send_failed_short, (uint32_t)ret);
+        log1(3u, send_fn, G2_FW_SINCE(2, 3, 2, 14, 242u, G2_FW_SINCE(2, 3, 0, 24, 236u, G2_FW_SINCE(2, 2, 9, 22, 185u, 152u))), send_failed, send_failed_short, (uint32_t)ret);
     else
-        log2(4u, send_fn, G2_FW_SINCE(2, 3, 0, 24, 239u, G2_FW_SINCE(2, 2, 9, 22, 188u, 155u)), send_ok, send_ok_short, msg.package_id, unread_count);
+        log2(4u, send_fn, G2_FW_SINCE(2, 3, 2, 14, 245u, G2_FW_SINCE(2, 3, 0, 24, 239u, G2_FW_SINCE(2, 2, 9, 22, 188u, 155u))), send_ok, send_ok_short, msg.package_id, unread_count);
 }
 
 void dashboard_send_initial_notification_status_to_app_49c25a(void)
 {
     uint32_t unread_count = audio_settings_unread_message_count();
-    log1(4u, initial_fn, G2_FW_SINCE(2, 3, 0, 24, 251u, G2_FW_SINCE(2, 2, 9, 22, 200u, 167u)), initial_msg, initial_msg_short, unread_count);
+    log1(4u, initial_fn, G2_FW_SINCE(2, 3, 2, 14, 257u, G2_FW_SINCE(2, 3, 0, 24, 251u, G2_FW_SINCE(2, 2, 9, 22, 200u, 167u))), initial_msg, initial_msg_short, unread_count);
     dashboard_send_notification_status_to_app_49c146(unread_count);
 }
 
@@ -359,17 +359,17 @@ void dashboard_send_initial_notification_status_to_app_49c25a(void)
 void dashboard_msg_count_callback_49c2b0(uint32_t event_type, const uint8_t *data)
 {
     if (data == NULL) {
-        log0(1u, msg_count_fn, G2_FW_SINCE(2, 3, 0, 24, 265u, G2_FW_SINCE(2, 2, 9, 22, 214u, 181u)), msg_count_null, msg_count_null_short);
+        log0(1u, msg_count_fn, G2_FW_SINCE(2, 3, 2, 14, 271u, G2_FW_SINCE(2, 3, 0, 24, 265u, G2_FW_SINCE(2, 2, 9, 22, 214u, 181u))), msg_count_null, msg_count_null_short);
         return;
     }
     uint8_t count = data[0];
-    log2(4u, msg_count_fn, G2_FW_SINCE(2, 3, 0, 24, 270u, G2_FW_SINCE(2, 2, 9, 22, 219u, 186u)), msg_count_msg, msg_count_msg_short, event_type, count);
+    log2(4u, msg_count_fn, G2_FW_SINCE(2, 3, 2, 14, 276u, G2_FW_SINCE(2, 3, 0, 24, 270u, G2_FW_SINCE(2, 2, 9, 22, 219u, 186u))), msg_count_msg, msg_count_msg_short, event_type, count);
     if ((uint8_t)audio_uart_service_mode() == 1u && audio_log_wake_allowed() == 1u &&
         audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
         dashboard_send_notification_status_to_app_49c146(count);
         uint8_t frame = update_msg_count;
         uint32_t ret = audio_uart_master_display_refresh(1u, &frame, 1u, 0u);
-        log1(4u, msg_count_fn, G2_FW_SINCE(2, 3, 0, 24, 280u, G2_FW_SINCE(2, 2, 9, 22, 229u, 196u)), update_ret, update_ret_short, ret);
+        log1(4u, msg_count_fn, G2_FW_SINCE(2, 3, 2, 14, 286u, G2_FW_SINCE(2, 3, 0, 24, 280u, G2_FW_SINCE(2, 2, 9, 22, 229u, 196u))), update_ret, update_ret_short, ret);
     }
 }
 
@@ -378,27 +378,27 @@ void dashboard_msg_count_callback_49c2b0(uint32_t event_type, const uint8_t *dat
 void dashboard_battery_callback_49c3d8(uint32_t event_type, const uint32_t *data)
 {
     if (data == NULL) {
-        log0(1u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 292u, G2_FW_SINCE(2, 2, 9, 22, 241u, 208u)), battery_null, battery_null_short);
+        log0(1u, battery_fn, G2_FW_SINCE(2, 3, 2, 14, 298u, G2_FW_SINCE(2, 3, 0, 24, 292u, G2_FW_SINCE(2, 2, 9, 22, 241u, 208u))), battery_null, battery_null_short);
         return;
     }
     uint32_t value = *data;
-    log2(4u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 297u, G2_FW_SINCE(2, 2, 9, 22, 246u, 213u)), battery_msg, battery_msg_short, event_type, value);
+    log2(4u, battery_fn, G2_FW_SINCE(2, 3, 2, 14, 303u, G2_FW_SINCE(2, 3, 0, 24, 297u, G2_FW_SINCE(2, 2, 9, 22, 246u, 213u))), battery_msg, battery_msg_short, event_type, value);
     if (event_type == 0u) {
         if (audio_uart_device_role_get() == 1u && audio_log_wake_allowed() == 1u &&
             audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
             uint8_t frame = update_battery_level;
             uint32_t ret = audio_uart_master_display_refresh(1u, &frame, 1u, 0u);
-            log1(4u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 305u, G2_FW_SINCE(2, 2, 9, 22, 254u, 221u)), update_ret, update_ret_short, ret);
+            log1(4u, battery_fn, G2_FW_SINCE(2, 3, 2, 14, 311u, G2_FW_SINCE(2, 3, 0, 24, 305u, G2_FW_SINCE(2, 2, 9, 22, 254u, 221u))), update_ret, update_ret_short, ret);
         }
     } else if (event_type == 1u) {
         if (audio_uart_device_role_get() == 1u && audio_log_wake_allowed() == 1u &&
             audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
             uint8_t frame = update_battery_charge;
             uint32_t ret = audio_uart_master_display_refresh(1u, &frame, 1u, 0u);
-            log1(4u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 314u, G2_FW_SINCE(2, 2, 9, 22, 263u, 230u)), update_ret, update_ret_short, ret);
+            log1(4u, battery_fn, G2_FW_SINCE(2, 3, 2, 14, 320u, G2_FW_SINCE(2, 3, 0, 24, 314u, G2_FW_SINCE(2, 2, 9, 22, 263u, 230u))), update_ret, update_ret_short, ret);
         }
     } else {
-        log1(2u, battery_fn, G2_FW_SINCE(2, 3, 0, 24, 319u, G2_FW_SINCE(2, 2, 9, 22, 268u, 235u)), battery_unknown, battery_unknown_short, event_type);
+        log1(2u, battery_fn, G2_FW_SINCE(2, 3, 2, 14, 325u, G2_FW_SINCE(2, 3, 0, 24, 319u, G2_FW_SINCE(2, 2, 9, 22, 268u, 235u))), battery_unknown, battery_unknown_short, event_type);
     }
 }
 
@@ -410,7 +410,7 @@ uint8_t dashboard_ring_battery_level_get_49c5bc(void)
 /* Ring battery callback: on event 0 push {0x13, 4, level} to the dashboard app. */
 void dashboard_ring_battery_callback_49c5c4(uint32_t event_type, const uint8_t *data)
 {
-    log2(3u, ring_fn, G2_FW_SINCE(2, 3, 0, 24, 335u, G2_FW_SINCE(2, 2, 9, 22, 284u, 251u)), ring_msg, ring_msg_short, event_type, data[0]);
+    log2(3u, ring_fn, G2_FW_SINCE(2, 3, 2, 14, 341u, G2_FW_SINCE(2, 3, 0, 24, 335u, G2_FW_SINCE(2, 2, 9, 22, 284u, 251u))), ring_msg, ring_msg_short, event_type, data[0]);
     if (event_type == 0u && audio_log_wake_allowed() == 1u &&
         audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
         uint8_t frame[3];
@@ -425,24 +425,24 @@ void dashboard_ring_battery_callback_49c5c4(uint32_t event_type, const uint8_t *
 
 void dashboard_clear_stock_ui_data_49c668(void)
 {
-    log0(4u, stock_fn, G2_FW_SINCE(2, 3, 0, 24, 353u, G2_FW_SINCE(2, 2, 9, 22, 302u, 269u)), stock_begin, stock_begin_short);
+    log0(4u, stock_fn, G2_FW_SINCE(2, 3, 2, 14, 359u, G2_FW_SINCE(2, 3, 0, 24, 353u, G2_FW_SINCE(2, 2, 9, 22, 302u, 269u))), stock_begin, stock_begin_short);
     stock_page_clear_4e9fde();
     audio_uart_buffer_zero(g2_dashboard_stock_data_a, sizeof(g2_dashboard_stock_data_a), 0u);
     audio_uart_buffer_zero(g2_dashboard_stock_data_b, sizeof(g2_dashboard_stock_data_b), 0u);
     audio_uart_buffer_zero(g2_dashboard_stock_data_c, sizeof(g2_dashboard_stock_data_c), 0u);
-    log0(4u, stock_fn, G2_FW_SINCE(2, 3, 0, 24, 365u, G2_FW_SINCE(2, 2, 9, 22, 314u, 281u)), stock_done, stock_done_short);
+    log0(4u, stock_fn, G2_FW_SINCE(2, 3, 2, 14, 371u, G2_FW_SINCE(2, 3, 0, 24, 365u, G2_FW_SINCE(2, 2, 9, 22, 314u, 281u))), stock_done, stock_done_short);
 }
 
 void dashboard_clear_calendar_ui_data_49c728(void)
 {
-    log0(4u, calendar_fn, G2_FW_SINCE(2, 3, 0, 24, 373u, G2_FW_SINCE(2, 2, 9, 22, 322u, 289u)), calendar_begin, calendar_begin_short);
+    log0(4u, calendar_fn, G2_FW_SINCE(2, 3, 2, 14, 379u, G2_FW_SINCE(2, 3, 0, 24, 373u, G2_FW_SINCE(2, 2, 9, 22, 322u, 289u))), calendar_begin, calendar_begin_short);
     (void)osMutexAcquire(g2_dashboard_mutex, UINT32_MAX);
     *(uint16_t *)(void *)g2_dashboard_calendar_events = 0u;
     audio_uart_buffer_zero(g2_dashboard_calendar_events + 4, 0x1080u, 0u);
     audio_uart_buffer_zero(g2_dashboard_calendar_data_a, sizeof(g2_dashboard_calendar_data_a), 0u);
     audio_uart_buffer_zero(g2_dashboard_calendar_data_b, sizeof(g2_dashboard_calendar_data_b), 0u);
     (void)osMutexRelease(g2_dashboard_mutex);
-    log0(4u, calendar_fn, G2_FW_SINCE(2, 3, 0, 24, 389u, G2_FW_SINCE(2, 2, 9, 22, 338u, 305u)), calendar_done, calendar_done_short);
+    log0(4u, calendar_fn, G2_FW_SINCE(2, 3, 2, 14, 395u, G2_FW_SINCE(2, 3, 0, 24, 389u, G2_FW_SINCE(2, 2, 9, 22, 338u, 305u))), calendar_done, calendar_done_short);
 }
 
 /* White tile indicators -> grey, opaque. */
@@ -457,7 +457,7 @@ void darken_tile_indicators_49c7fe(void)
             continue;
         audio_uart_page_44127e(tile, audio_uart_page_44104c(DASHBOARD_GREY), 0u);
         audio_uart_page_44129e(tile, 0xffu, 0u);
-        log1(4u, darken_tiles_fn, G2_FW_SINCE(2, 3, 0, 24, 425u, G2_FW_SINCE(2, 2, 9, 22, 374u, 341u)), darken_tile_msg, darken_tile_msg_short, (uint32_t)i);
+        log1(4u, darken_tiles_fn, G2_FW_SINCE(2, 3, 2, 14, 431u, G2_FW_SINCE(2, 3, 0, 24, 425u, G2_FW_SINCE(2, 2, 9, 22, 374u, 341u))), darken_tile_msg, darken_tile_msg_short, (uint32_t)i);
     }
 }
 
@@ -473,7 +473,7 @@ void resume_tile_indicators_49c89e(void)
             continue;
         audio_uart_page_44127e(tile, audio_uart_page_44104c(DASHBOARD_WHITE), 0u);
         audio_uart_page_44129e(tile, 0xffu, 0u);
-        log1(4u, resume_tiles_fn, G2_FW_SINCE(2, 3, 0, 24, 440u, G2_FW_SINCE(2, 2, 9, 22, 389u, 356u)), resume_tile_msg, resume_tile_msg_short, (uint32_t)i);
+        log1(4u, resume_tiles_fn, G2_FW_SINCE(2, 3, 2, 14, 446u, G2_FW_SINCE(2, 3, 0, 24, 440u, G2_FW_SINCE(2, 2, 9, 22, 389u, 356u))), resume_tile_msg, resume_tile_msg_short, (uint32_t)i);
     }
 }
 
@@ -497,13 +497,13 @@ void darken_widget_colors_recursive_49c93e(void *obj)
                 if (image_cf(&header) >= LV_CF_I1 && image_cf(&header) <= LV_CF_I8) {
                     lv_obj_set_style_image_recolor_4413de(obj, audio_uart_page_441068(0x33u, 0x33u, 0x33u), 0u);
                     lv_obj_set_style_image_recolor_opa_4413fe(obj, 0xffu, 0u);
-                    log1(4u, darken_fn, G2_FW_SINCE(2, 3, 0, 24, 481u, G2_FW_SINCE(2, 2, 9, 22, 430u, 397u)), indexed_dark, indexed_dark_short, image_cf(&header));
+                    log1(4u, darken_fn, G2_FW_SINCE(2, 3, 2, 14, 487u, G2_FW_SINCE(2, 3, 0, 24, 481u, G2_FW_SINCE(2, 2, 9, 22, 430u, 397u))), indexed_dark, indexed_dark_short, image_cf(&header));
                 } else if (image_cf(&header) == LV_CF_L8) {
                     audio_uart_page_4413ce(obj, 0x40u, 0u);
-                    log1(4u, darken_fn, G2_FW_SINCE(2, 3, 0, 24, 485u, G2_FW_SINCE(2, 2, 9, 22, 434u, 401u)), l8_dark, l8_dark_short, image_cf(&header));
+                    log1(4u, darken_fn, G2_FW_SINCE(2, 3, 2, 14, 491u, G2_FW_SINCE(2, 3, 0, 24, 485u, G2_FW_SINCE(2, 2, 9, 22, 434u, 401u))), l8_dark, l8_dark_short, image_cf(&header));
                 }
             } else {
-                log0(2u, darken_fn, G2_FW_SINCE(2, 3, 0, 24, 490u, G2_FW_SINCE(2, 2, 9, 22, 439u, 406u)), no_info, no_info_short);
+                log0(2u, darken_fn, G2_FW_SINCE(2, 3, 2, 14, 496u, G2_FW_SINCE(2, 3, 0, 24, 490u, G2_FW_SINCE(2, 2, 9, 22, 439u, 406u))), no_info, no_info_short);
             }
         }
     }
@@ -534,13 +534,13 @@ void resume_widget_colors_recursive_49cb50(void *obj)
                 if (image_cf(&header) >= LV_CF_I1 && image_cf(&header) <= LV_CF_I8) {
                     lv_obj_set_style_image_recolor_4413de(obj, audio_uart_page_441068(0xffu, 0xffu, 0xffu), 0u);
                     lv_obj_set_style_image_recolor_opa_4413fe(obj, 0xffu, 0u);
-                    log1(4u, resume_fn, G2_FW_SINCE(2, 3, 0, 24, 536u, G2_FW_SINCE(2, 2, 9, 22, 485u, 452u)), indexed_resume, indexed_resume_short, image_cf(&header));
+                    log1(4u, resume_fn, G2_FW_SINCE(2, 3, 2, 14, 542u, G2_FW_SINCE(2, 3, 0, 24, 536u, G2_FW_SINCE(2, 2, 9, 22, 485u, 452u))), indexed_resume, indexed_resume_short, image_cf(&header));
                 } else if (image_cf(&header) == LV_CF_L8) {
                     audio_uart_page_4413ce(obj, 0xffu, 0u);
-                    log1(4u, resume_fn, G2_FW_SINCE(2, 3, 0, 24, 540u, G2_FW_SINCE(2, 2, 9, 22, 489u, 456u)), l8_resume, l8_resume_short, image_cf(&header));
+                    log1(4u, resume_fn, G2_FW_SINCE(2, 3, 2, 14, 546u, G2_FW_SINCE(2, 3, 0, 24, 540u, G2_FW_SINCE(2, 2, 9, 22, 489u, 456u))), l8_resume, l8_resume_short, image_cf(&header));
                 }
             } else {
-                log0(2u, resume_fn, G2_FW_SINCE(2, 3, 0, 24, 545u, G2_FW_SINCE(2, 2, 9, 22, 494u, 461u)), no_info, no_info_short);
+                log0(2u, resume_fn, G2_FW_SINCE(2, 3, 2, 14, 551u, G2_FW_SINCE(2, 3, 0, 24, 545u, G2_FW_SINCE(2, 2, 9, 22, 494u, 461u))), no_info, no_info_short);
             }
         }
     }

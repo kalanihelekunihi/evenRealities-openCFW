@@ -566,7 +566,7 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
     if (cache->received == 0u && cache->fragment_index == 0u) {
         if (in->fragment_index != 0u) {
-            NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 1091u, G2_FW_SINCE(2, 2, 9, 22, 1084u, 0x393u)), 0x08400000u, msg_mini_first_index, fragment_index);
+            NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 1100u, G2_FW_SINCE(2, 2, 10, 10, 1091u, G2_FW_SINCE(2, 2, 9, 22, 1084u, 0x393u))), 0x08400000u, msg_mini_first_index, fragment_index);
             (void)navigation_send_type_8_shared(magic, NAV_STATUS_ERROR, session_id, total_size,
                                                 compress_mode, fragment_index, param);
         } else {
@@ -578,7 +578,7 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
             cache->fragment_index = fragment_index;
             cache->param_1c = param;
             if (size > NAV_MINI_MAP_SIZE) {
-                NAV_LOG(1u, G2_FW_SINCE(2, 2, 10, 10, 1052u, G2_FW_SINCE(2, 2, 9, 22, 1045u, 0x36cu)), 0x04800000u, msg_mini_first_overflow, size, NAV_MINI_MAP_SIZE);
+                NAV_LOG(1u, G2_FW_SINCE(2, 3, 2, 14, 1061u, G2_FW_SINCE(2, 2, 10, 10, 1052u, G2_FW_SINCE(2, 2, 9, 22, 1045u, 0x36cu))), 0x04800000u, msg_mini_first_overflow, size, NAV_MINI_MAP_SIZE);
                 (void)navigation_send_type_8_shared(magic, NAV_STATUS_ERROR, session_id, total_size,
                                                     compress_mode, fragment_index, param);
                 (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
@@ -591,7 +591,7 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
                                                 cache->fragment_index, cache->param_1c);
             if (cache->received == total_size) {
                 nav_mini_map_publish(cache);
-                NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 1078u, G2_FW_SINCE(2, 2, 9, 22, 1071u, 0x386u)), 0x0c800000u, msg_mini_single, cache->total_size,
+                NAV_LOG(3u, G2_FW_SINCE(2, 3, 2, 14, 1087u, G2_FW_SINCE(2, 2, 10, 10, 1078u, G2_FW_SINCE(2, 2, 9, 22, 1071u, 0x386u))), 0x0c800000u, msg_mini_single, cache->total_size,
                         cache->compress_mode);
                 (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
                 (void)nav_forward_reflash(NAV_RX_MINI_MAP, magic, 6u, 200u);
@@ -606,24 +606,24 @@ static int32_t nav_rx_mini_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
             (void)navigation_send_type_8_shared(magic, NAV_STATUS_OK, cache->session_id,
                                                 cache->total_size, cache->compress_mode,
                                                 cache->fragment_index, param);
-            NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 1127u, G2_FW_SINCE(2, 2, 9, 22, 1120u, 0x3b7u)), 0x0cc00000u, msg_mini_fragment, cache->fragment_index,
+            NAV_LOG(3u, G2_FW_SINCE(2, 3, 2, 14, 1136u, G2_FW_SINCE(2, 2, 10, 10, 1127u, G2_FW_SINCE(2, 2, 9, 22, 1120u, 0x3b7u))), 0x0cc00000u, msg_mini_fragment, cache->fragment_index,
                     cache->total_size, cache->received);
             if (cache->received == cache->total_size) {
-                NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 1129u, G2_FW_SINCE(2, 2, 9, 22, 1122u, 0x3b9u)), 0x0c400000u, msg_mini_multi, cache->total_size);
+                NAV_LOG(3u, G2_FW_SINCE(2, 3, 2, 14, 1138u, G2_FW_SINCE(2, 2, 10, 10, 1129u, G2_FW_SINCE(2, 2, 9, 22, 1122u, 0x3b9u))), 0x0c400000u, msg_mini_multi, cache->total_size);
                 nav_mini_map_publish(cache);
                 (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
                 (void)nav_forward_reflash(NAV_RX_MINI_MAP, magic, 6u, 200u);
             }
         } else {
-            NAV_LOG(1u, G2_FW_SINCE(2, 2, 10, 10, 1148u, G2_FW_SINCE(2, 2, 9, 22, 1141u, 0x3ccu)), 0x04000000u, msg_mini_overflow);
+            NAV_LOG(1u, G2_FW_SINCE(2, 3, 2, 14, 1157u, G2_FW_SINCE(2, 2, 10, 10, 1148u, G2_FW_SINCE(2, 2, 9, 22, 1141u, 0x3ccu))), 0x04000000u, msg_mini_overflow);
             (void)navigation_send_type_8_shared(magic, NAV_STATUS_ERROR, cache->session_id,
                                                 cache->total_size, cache->compress_mode,
                                                 fragment_index, param);
             (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
         }
     } else {
-        NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 1102u, G2_FW_SINCE(2, 2, 9, 22, 1095u, 0x39eu)), 0x08000000u, msg_mini_mismatch);
-        NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 1104u, G2_FW_SINCE(2, 2, 9, 22, 1097u, 0x3a0u)), 0x09000000u, msg_mini_session, session_id, total_size, compress_mode,
+        NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 1111u, G2_FW_SINCE(2, 2, 10, 10, 1102u, G2_FW_SINCE(2, 2, 9, 22, 1095u, 0x39eu))), 0x08000000u, msg_mini_mismatch);
+        NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 1113u, G2_FW_SINCE(2, 2, 10, 10, 1104u, G2_FW_SINCE(2, 2, 9, 22, 1097u, 0x3a0u))), 0x09000000u, msg_mini_session, session_id, total_size, compress_mode,
                 fragment_index);
         (void)navigation_send_type_8_shared(magic, NAV_STATUS_ERROR, cache->session_id,
                                             cache->total_size, cache->compress_mode,
@@ -646,8 +646,8 @@ static int32_t nav_rx_max_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
     if (cache->received == 0u && cache->fragment_index == 0u) {
         if (in->fragment_index != 0u) {
-            NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 1210u, G2_FW_SINCE(2, 2, 9, 22, 1203u, 0x40au)), 0x08000000u, msg_max_error);
-            NAV_LOG(2u, G2_FW_SINCE(2, 2, 10, 10, 1212u, G2_FW_SINCE(2, 2, 9, 22, 1205u, 0x40cu)), 0x09000000u, msg_max_session, session_id, total_size,
+            NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 1227u, G2_FW_SINCE(2, 2, 10, 10, 1210u, G2_FW_SINCE(2, 2, 9, 22, 1203u, 0x40au))), 0x08000000u, msg_max_error);
+            NAV_LOG(2u, G2_FW_SINCE(2, 3, 2, 14, 1229u, G2_FW_SINCE(2, 2, 10, 10, 1212u, G2_FW_SINCE(2, 2, 9, 22, 1205u, 0x40cu))), 0x09000000u, msg_max_session, session_id, total_size,
                     compress_mode, fragment_index);
             (void)navigation_send_type_9_shared(magic, NAV_STATUS_ERROR, session_id, total_size,
                                                 compress_mode, fragment_index, param);
@@ -677,16 +677,16 @@ static int32_t nav_rx_max_map(const g2_nav_pb_msg_t *msg, uint8_t magic)
             (void)navigation_send_type_9_shared(magic, NAV_STATUS_OK, cache->session_id,
                                                 cache->total_size, cache->compress_mode,
                                                 cache->fragment_index, param);
-            NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 1248u, G2_FW_SINCE(2, 2, 9, 22, 1241u, 0x430u)), 0x0c800000u, msg_max_fragment, cache->fragment_index,
+            NAV_LOG(3u, G2_FW_SINCE(2, 3, 2, 14, 1265u, G2_FW_SINCE(2, 2, 10, 10, 1248u, G2_FW_SINCE(2, 2, 9, 22, 1241u, 0x430u))), 0x0c800000u, msg_max_fragment, cache->fragment_index,
                     cache->total_size);
             if (cache->received == cache->total_size) {
-                NAV_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 1251u, G2_FW_SINCE(2, 2, 9, 22, 1244u, 0x433u)), 0x0c400000u, msg_max_all, cache->total_size);
+                NAV_LOG(3u, G2_FW_SINCE(2, 3, 2, 14, 1268u, G2_FW_SINCE(2, 2, 10, 10, 1251u, G2_FW_SINCE(2, 2, 9, 22, 1244u, 0x433u))), 0x0c400000u, msg_max_all, cache->total_size);
                 nav_max_map_publish(cache);
                 (void)aeabi_memset_43c0e4(cache, sizeof *cache, 0);
                 (void)nav_forward_reflash(NAV_RX_MAX_MAP, magic, 6u, 200u);
             }
         } else {
-            NAV_LOG(1u, G2_FW_SINCE(2, 2, 10, 10, 1273u, G2_FW_SINCE(2, 2, 9, 22, 1266u, 0x449u)), 0x04000000u, msg_max_overflow);
+            NAV_LOG(1u, G2_FW_SINCE(2, 3, 2, 14, 1290u, G2_FW_SINCE(2, 2, 10, 10, 1273u, G2_FW_SINCE(2, 2, 9, 22, 1266u, 0x449u))), 0x04000000u, msg_max_overflow);
             (void)navigation_send_type_9_shared(magic, NAV_STATUS_ERROR, cache->session_id,
                                                 cache->total_size, cache->compress_mode,
                                                 fragment_index, param);

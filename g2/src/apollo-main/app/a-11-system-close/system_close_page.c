@@ -327,11 +327,11 @@ uint32_t system_close_page_event_handler(void *page, uint32_t arg, uint32_t code
     (void)page;
     (void)arg;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, page_event_fn, G2_FW_SINCE(2, 3, 0, 24, 0xf3u, 0xf2u), event_msg, code);
+        audio_log_extended(4u, module_tag, source_file, page_event_fn, G2_FW_SINCE(2, 3, 2, 14, 262u, G2_FW_SINCE(2, 3, 0, 24, 0xf3u, 0xf2u)), event_msg, code);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, event_short, event_short, code);
     if (code == SC_CODE_CLICK) {
-        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0xf5u, 0xf4u), page_event_fn, clicked_msg, clicked_short);
+        log_simple(G2_FW_SINCE(2, 3, 2, 14, 264u, G2_FW_SINCE(2, 3, 0, 24, 0xf5u, 0xf4u)), page_event_fn, clicked_msg, clicked_short);
         if (audio_uart_device_role_get() == 2u)
             return 1u;
         if (audio_uart_device_role_get() == 1u)
@@ -352,7 +352,7 @@ uint32_t system_close_page_event_handler(void *page, uint32_t arg, uint32_t code
         return 1u;
     }
     if (code == SC_CODE_SCROLL_DOWN) {
-        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x10eu, 0x10du), page_event_fn, scroll_down_event_msg, scroll_down_event_short);
+        log_simple(G2_FW_SINCE(2, 3, 2, 14, 289u, G2_FW_SINCE(2, 3, 0, 24, 0x10eu, 0x10du)), page_event_fn, scroll_down_event_msg, scroll_down_event_short);
         if (audio_uart_device_role_get() == 2u)
             return 1u;
         (void)system_close_dispatch_page_action_00469e66(SC_CODE_SCROLL_DOWN, event);
@@ -363,7 +363,7 @@ uint32_t system_close_page_event_handler(void *page, uint32_t arg, uint32_t code
     if (code == SC_CODE_4E)
         return 1u;
     if (code == SC_CODE_IMU_REFLASH) {
-        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x11du, 0x11cu), page_event_fn, imu_msg, imu_short);
+        log_simple(G2_FW_SINCE(2, 3, 2, 14, 304u, G2_FW_SINCE(2, 3, 0, 24, 0x11du, 0x11cu)), page_event_fn, imu_msg, imu_short);
         return 1u;
     }
     return 1u;
@@ -437,7 +437,7 @@ void sc_selection_change_anim_ready_cb(void *anim)
 {
     (void)anim;
     uint8_t event[10];
-    log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x177u, 0x176u), anim_ready_fn, anim_done_msg, anim_done_short);
+    log_simple(G2_FW_SINCE(2, 3, 2, 14, 443u, G2_FW_SINCE(2, 3, 0, 24, 0x177u, 0x176u)), anim_ready_fn, anim_done_msg, anim_done_short);
     g2_system_close_anim_busy = 0u;
     if (system_close_fifo_empty_00469c98() != 0u)
         return;
@@ -507,7 +507,7 @@ void system_close_update_selection(void)
         y = (sh - ah) / 2 + sy;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, update_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1c4u, 0x1c3u), update_msg,
+        audio_log_extended(4u, module_tag, source_file, update_fn, G2_FW_SINCE(2, 3, 2, 14, 490u, G2_FW_SINCE(2, 3, 0, 24, 0x1c4u, 0x1c3u)), update_msg,
                            g2_system_close_selected_index, x, y);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10c00000u, update_short, update_short,
@@ -525,12 +525,12 @@ void system_close_update_selection(void)
 void system_close_handle_scroll_up(void)
 {
     if (g2_system_close_item_count - 1 <= g2_system_close_selected_index) {
-        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x1e3u, 0x1e2u), up_fn, up_last_msg, up_last_short);
+        log_simple(G2_FW_SINCE(2, 3, 2, 14, 521u, G2_FW_SINCE(2, 3, 0, 24, 0x1e3u, 0x1e2u)), up_fn, up_last_msg, up_last_short);
         return;
     }
     g2_system_close_selected_index++;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, up_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1deu, 0x1ddu), up_msg, g2_system_close_selected_index);
+        audio_log_extended(4u, module_tag, source_file, up_fn, G2_FW_SINCE(2, 3, 2, 14, 516u, G2_FW_SINCE(2, 3, 0, 24, 0x1deu, 0x1ddu)), up_msg, g2_system_close_selected_index);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, up_short, up_short, g2_system_close_selected_index);
     system_close_update_selection();
@@ -541,12 +541,12 @@ void system_close_handle_scroll_up(void)
 void system_close_handle_scroll_down(void)
 {
     if (g2_system_close_selected_index < 1) {
-        log_simple(G2_FW_SINCE(2, 3, 0, 24, 0x1f1u, 0x1f0u), down_fn, down_first_msg, down_first_short);
+        log_simple(G2_FW_SINCE(2, 3, 2, 14, 535u, G2_FW_SINCE(2, 3, 0, 24, 0x1f1u, 0x1f0u)), down_fn, down_first_msg, down_first_short);
         return;
     }
     g2_system_close_selected_index--;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, down_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1ecu, 0x1ebu), down_msg, g2_system_close_selected_index);
+        audio_log_extended(4u, module_tag, source_file, down_fn, G2_FW_SINCE(2, 3, 2, 14, 530u, G2_FW_SINCE(2, 3, 0, 24, 0x1ecu, 0x1ebu)), down_msg, g2_system_close_selected_index);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, down_short, down_short, g2_system_close_selected_index);
     system_close_update_selection();
@@ -567,14 +567,14 @@ static void log_choice(uint8_t level, uint32_t compact_level, uint32_t line, con
 void system_close_handle_click(void)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, click_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1f9u, 0x1f8u), click_msg,
+        audio_log_extended(4u, module_tag, source_file, click_fn, G2_FW_SINCE(2, 3, 2, 14, 551u, G2_FW_SINCE(2, 3, 0, 24, 0x1f9u, 0x1f8u)), click_msg,
                            g2_system_close_selected_index, g2_system_close_item_count);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10800000u, click_short, click_short,
                                   g2_system_close_selected_index, g2_system_close_item_count);
     if (g2_system_close_item_count == 2) {
         if (g2_system_close_selected_index == 0) {
-            log_choice(3u, 0x0c000000u, G2_FW_SINCE(2, 3, 0, 24, 0x1ffu, 0x1feu), no_msg, no_short);
+            log_choice(3u, 0x0c000000u, G2_FW_SINCE(2, 3, 2, 14, 557u, G2_FW_SINCE(2, 3, 0, 24, 0x1ffu, 0x1feu)), no_msg, no_short);
             if (audio_uart_device_role_get() == 1u)
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
         } else if (g2_system_close_selected_index == 1) {
@@ -586,13 +586,13 @@ void system_close_handle_click(void)
         }
     } else if (g2_system_close_item_count == 3) {
         if (g2_system_close_selected_index == 0) {
-            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 0, 24, 0x20du, 0x20cu), no_msg, no_short);
+            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 569u, G2_FW_SINCE(2, 3, 0, 24, 0x20du, 0x20cu)), no_msg, no_short);
             if (audio_uart_device_role_get() == 1u)
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
         } else if (g2_system_close_selected_index == 1) {
             log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 0, 24, 0x212u, 0x211u), mini_msg, mini_short);
         } else if (g2_system_close_selected_index == 2) {
-            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 0, 24, 0x215u, 0x214u), yes_msg, yes_short);
+            log_choice(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 575u, G2_FW_SINCE(2, 3, 0, 24, 0x215u, 0x214u)), yes_msg, yes_short);
             if (audio_uart_device_role_get() == 1u) {
                 audio_system_alert_close_464c36(SC_APP_ID, 0u, 0u, 0u);
                 (void)async_send_input_event_to_peers_45accc(6u, 0x0fu, 0u, 500u);
@@ -619,7 +619,7 @@ static void *option_label(const char *key)
 void system_close_create_options(uint32_t style)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, options_fn, G2_FW_SINCE(2, 3, 0, 24, 0x221u, 0x220u), options_msg, style);
+        audio_log_extended(4u, module_tag, source_file, options_fn, G2_FW_SINCE(2, 3, 2, 14, 587u, G2_FW_SINCE(2, 3, 0, 24, 0x221u, 0x220u)), options_msg, style);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, options_short, options_short, style);
     g2_system_close_item_count = style == 1u ? 2 : 3;
@@ -632,7 +632,7 @@ void system_close_create_options(uint32_t style)
     }
     g2_system_close_selected_index = 0;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, options_fn, G2_FW_SINCE(2, 3, 0, 24, 0x25cu, 0x25bu), created_msg,
+        audio_log_extended(4u, module_tag, source_file, options_fn, G2_FW_SINCE(2, 3, 2, 14, 649u, G2_FW_SINCE(2, 3, 0, 24, 0x25cu, 0x25bu)), created_msg,
                            g2_system_close_item_count, g2_system_close_selected_index);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10800000u, created_short, created_short,
@@ -654,7 +654,7 @@ void system_close_ReflashEventHandler(const uint8_t *data, uint32_t length)
             return;
         }
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x264u, 0x263u), reflash_msg);
+            audio_log_extended(4u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 657u, G2_FW_SINCE(2, 3, 0, 24, 0x264u, 0x263u)), reflash_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, reflash_short, reflash_short);
         audio_uart_page_44d878(g2_system_close_container);
@@ -719,7 +719,7 @@ uint32_t system_close_ui_event_handler(uint32_t event, const uint8_t *data, uint
 {
     if (event == 2u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 0x2cau, 0x2c9u), startup_msg);
+            audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 3, 2, 14, 744u, G2_FW_SINCE(2, 3, 0, 24, 0x2cau, 0x2c9u)), startup_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, startup_short, startup_short);
         g2_system_close_anim_busy = 0u;
@@ -732,7 +732,7 @@ uint32_t system_close_ui_event_handler(uint32_t event, const uint8_t *data, uint
         /* periodic tick: nothing to do */
     } else if (event == 5u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 0x2dau, 0x2d9u), exit_msg);
+            audio_log_extended(4u, module_tag, source_file, ui_fn, G2_FW_SINCE(2, 3, 2, 14, 761u, G2_FW_SINCE(2, 3, 0, 24, 0x2dau, 0x2d9u)), exit_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, exit_short, exit_short);
         g2_system_close_anim_busy = 0u;

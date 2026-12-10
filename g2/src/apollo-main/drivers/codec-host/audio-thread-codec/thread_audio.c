@@ -128,7 +128,7 @@ void AUD_ThreadHandler(void *argument)
             aud_thread_flag_dispatch(flags);
             continue;
         }
-        AUD_LOG(1u, 0x04000000u, fn_handler, G2_FW_SINCE(2, 2, 7, 14, 254u, 252u), notify_error, notify_error_s);
+        AUD_LOG(1u, 0x04000000u, fn_handler, G2_FW_SINCE(2, 3, 2, 14, 255u, G2_FW_SINCE(2, 2, 7, 14, 254u, 252u)), notify_error, notify_error_s);
     }
 }
 
@@ -146,7 +146,7 @@ void AUD_MessageProcesser(const g2_aud_msg_t *msg)
         }
     }
     if (row == 8u)
-        AUD_LOG(1u, 0x04400000u, fn_processer, G2_FW_SINCE(2, 2, 7, 14, 271u, 269u), bad_id, bad_id_s, (uint16_t)type);
+        AUD_LOG(1u, 0x04400000u, fn_processer, G2_FW_SINCE(2, 3, 2, 14, 272u, G2_FW_SINCE(2, 2, 7, 14, 271u, 269u)), bad_id, bad_id_s, (uint16_t)type);
 }
 
 /* 0x53c6b2: called from the I2S ISR (0x57a4d8) on RX DMA completion. */
@@ -226,25 +226,25 @@ void AUD_CodecIntNotify(const g2_aud_msg_t *msg)
 
     (void)msg;
     if (gx8002_power_state_get() == 0u) {
-        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 485u, 470u), int_power, int_power_s);
+        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 3, 2, 14, 487u, G2_FW_SINCE(2, 2, 7, 14, 485u, 470u)), int_power, int_power_s);
         return;
     }
     /* level is left unwritten (stale stack byte in stock) if the read fails. */
     (void)hal_gpio_input_get_53a590(AUD_CODEC_INT_PIN, &level);
     if (level != 0u) {
-        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 492u, 477u), int_level, int_level_s);
+        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 3, 2, 14, 494u, G2_FW_SINCE(2, 2, 7, 14, 492u, 477u)), int_level, int_level_s);
         return;
     }
     (void)audio_transaction_init();
     audio_uart_buffer_zero(&event, sizeof event, 0u);
     status = GX8002_GetVoiceEvent(&event);
     if (status != 0) {
-        AUD_LOG(1u, 0x04400000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 502u, 487u), int_parse, int_parse_s, status);
+        AUD_LOG(1u, 0x04400000u, fn_int, G2_FW_SINCE(2, 3, 2, 14, 504u, G2_FW_SINCE(2, 2, 7, 14, 502u, 487u)), int_parse, int_parse_s, status);
         return;
     }
     audio_transaction_cleanup();
     if (audio_wear_child_46b0ec() == 0u) {
-        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 2, 7, 14, 509u, 494u), int_input, int_input_s);
+        AUD_LOG(2u, 0x08000000u, fn_int, G2_FW_SINCE(2, 3, 2, 14, 511u, G2_FW_SINCE(2, 2, 7, 14, 509u, 494u)), int_input, int_input_s);
         return;
     }
 #if !G2_FW_AT_LEAST(2, 3, 0, 24) /* 2.3.0.24 AUD_CodecIntNotify 0x559a2e: terminal mode is gone, no check */
@@ -260,7 +260,7 @@ void AUD_CodecIntNotify(const g2_aud_msg_t *msg)
             service_even_ai_fn_00498528(1u);
         else if (event.value == 0u)
             service_even_ai_fn_00498528(2u);
-        AUD_LOG(2u, 0x08400000u, fn_int, G2_FW_SINCE(2, 3, 0, 24, 526u, G2_FW_SINCE(2, 2, 7, 14, 531u, 516u)), int_vad, int_vad_s, event.value);
+        AUD_LOG(2u, 0x08400000u, fn_int, G2_FW_SINCE(2, 3, 2, 14, 528u, G2_FW_SINCE(2, 3, 0, 24, 526u, G2_FW_SINCE(2, 2, 7, 14, 531u, 516u))), int_vad, int_vad_s, event.value);
     }
 }
 
@@ -279,7 +279,7 @@ void AUD_PeerSyncMsg(const g2_aud_msg_t *msg)
     uint32_t value;
 
     if (msg == NULL) {
-        AUD_LOG(1u, 0x04000000u, fn_peer, G2_FW_SINCE(2, 3, 0, 24, 549u, G2_FW_SINCE(2, 2, 7, 14, 554u, 539u)), peer_null, peer_null_s);
+        AUD_LOG(1u, 0x04000000u, fn_peer, G2_FW_SINCE(2, 3, 2, 14, 551u, G2_FW_SINCE(2, 3, 0, 24, 549u, G2_FW_SINCE(2, 2, 7, 14, 554u, 539u))), peer_null, peer_null_s);
         return;
     }
     value = msg->value;

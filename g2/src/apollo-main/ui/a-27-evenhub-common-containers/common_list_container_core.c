@@ -606,7 +606,7 @@ void common_list_destroy_4de17c(common_list_t *list)
         list->fifo = NULL;
     }
     file_heap_free(list);
-    CC_LOG(3, fn_destroy, 0x303u, 0xc000000u, de_done, de_done_s);
+    CC_LOG(3, fn_destroy, G2_FW_SINCE(2, 3, 2, 14, 775u, 0x303u), 0xc000000u, de_done, de_done_s);
 }
 
 /* Focus moves that do not scroll: drop the old border, restyle, block input for 200 ms. */
@@ -643,28 +643,28 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
     int32_t max_scroll;
 
     if (list == NULL) {
-        CC_LOG(1, fn_inject, 0x310u, 0x4000000u, ie_null, ie_null_s);
+        CC_LOG(1, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 788u, 0x310u), 0x4000000u, ie_null, ie_null_s);
         return -1;
     }
     if (list->scroll_container == NULL || list->content_container == NULL) {
-        CC_LOG(2, fn_inject, 0x315u, 0x8000000u, ie_not_init, ie_not_init_s);
+        CC_LOG(2, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 793u, 0x315u), 0x8000000u, ie_not_init, ie_not_init_s);
         return -1;
     }
     if (event != COMMON_LIST_EVENT_CLICK && event != COMMON_LIST_EVENT_DOWN &&
         event != COMMON_LIST_EVENT_UP) {
-        CC_LOG(2, fn_inject, 0x31bu, 0x8400000u, ie_unknown, ie_unknown_s, event);
+        CC_LOG(2, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 799u, 0x31bu), 0x8400000u, ie_unknown, ie_unknown_s, event);
         return 1;
     }
     if (list->anim_busy != 0u) {
-        CC_LOG(4, fn_inject, 0x321u, 0x10400000u, ie_busy, ie_busy_s, event);
+        CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 805u, 0x321u), 0x10400000u, ie_busy, ie_busy_s, event);
         if (ui_common_api_fn_00509ca2(list->fifo, &event, 1u) != 0) {
-            CC_LOG(2, fn_inject, 0x324u, 0x8000000u, ie_push_fail, ie_push_fail_s);
+            CC_LOG(2, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 808u, 0x324u), 0x8000000u, ie_push_fail, ie_push_fail_s);
             return -1;
         }
         return 0;
     }
     if (list->item_count < 1) {
-        CC_LOG(2, fn_inject, 0x32cu, 0x8000000u, ie_no_items, ie_no_items_s);
+        CC_LOG(2, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 816u, 0x32cu), 0x8000000u, ie_no_items, ie_no_items_s);
         return -1;
     }
 
@@ -675,7 +675,7 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
             if (list->current_index > 0) {
                 CL_MOVE_FOCUS(list, -1, 0x339u, ie_up_ns, ie_up_ns_s);
             } else {
-                CC_LOG(4, fn_inject, 0x33eu, 0x10000000u, ie_up_rb, ie_up_rb_s);
+                CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 834u, 0x33eu), 0x10000000u, ie_up_rb, ie_up_rb_s);
                 list->anim_busy = 1u;
                 common_list_trigger_rubber_band_4dd1c4(list, 1u);
             }
@@ -684,20 +684,20 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
             if (list->current_index < list->item_count - 1) {
                 CL_MOVE_FOCUS(list, 1, 0x348u, ie_down_ns, ie_down_ns_s);
             } else {
-                CC_LOG(4, fn_inject, 0x34du, 0x10000000u, ie_down_rb, ie_down_rb_s);
+                CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 849u, 0x34du), 0x10000000u, ie_down_rb, ie_down_rb_s);
                 list->anim_busy = 1u;
                 common_list_trigger_rubber_band_4dd1c4(list, 0u);
             }
             break;
         case COMMON_LIST_EVENT_CLICK:
-            CC_LOG(3, fn_inject, 0x355u, 0xc800000u, ie_selected, ie_selected_s,
+            CC_LOG(3, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 857u, 0x355u), 0xc800000u, ie_selected, ie_selected_s,
                    list->current_index, list->names[list->current_index]);
             if (list->event_cb != NULL)
                 (void)list->event_cb(list->current_index, list->names[list->current_index],
                                      list->user_data);
             break;
         default:
-            CC_LOG(2, fn_inject, 0x361u, 0x8400000u, ie_unknown, ie_unknown_s, event);
+            CC_LOG(2, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 869u, 0x361u), 0x8400000u, ie_unknown, ie_unknown_s, event);
             break;
         }
         return 0;
@@ -709,7 +709,7 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
     switch (event) {
     case COMMON_LIST_EVENT_UP:
         if (list->current_index > 0) {
-            CC_LOG(4, fn_inject, 0x375u, 0x11000000u, ie_up, ie_up_s, list->current_index,
+            CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 889u, 0x375u), 0x11000000u, ie_up, ie_up_s, list->current_index,
                    focus_pos, list->scroll_offset, visible);
             if (focus_pos > 1) {
                 CL_MOVE_FOCUS(list, -1, 0x37bu, ie_move, ie_move_s);
@@ -722,14 +722,14 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
                 CL_MOVE_FOCUS(list, -1, 0x398u, ie_move, ie_move_s);
             }
         } else {
-            CC_LOG(4, fn_inject, 0x39fu, 0x10000000u, ie_up_rb, ie_up_rb_s);
+            CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 931u, 0x39fu), 0x10000000u, ie_up_rb, ie_up_rb_s);
             list->anim_busy = 1u;
             common_list_trigger_rubber_band_4dd1c4(list, 1u);
         }
         break;
     case COMMON_LIST_EVENT_DOWN:
         if (list->current_index < list->item_count - 1) {
-            CC_LOG(4, fn_inject, 0x3a9u, 0x11000000u, ie_down, ie_down_s, list->current_index,
+            CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 941u, 0x3a9u), 0x11000000u, ie_down, ie_down_s, list->current_index,
                    focus_pos, list->scroll_offset, visible);
             if (focus_pos < visible - 2) {
                 CL_MOVE_FOCUS(list, 1, 0x3afu, ie_move, ie_move_s);
@@ -745,20 +745,20 @@ int32_t common_list_container_inject_event_4de354(common_list_t *list, uint8_t e
                 CL_MOVE_FOCUS(list, 1, 0x3cfu, ie_move, ie_move_s);
             }
         } else {
-            CC_LOG(4, fn_inject, 0x3d6u, 0x10000000u, ie_down_rb, ie_down_rb_s);
+            CC_LOG(4, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 986u, 0x3d6u), 0x10000000u, ie_down_rb, ie_down_rb_s);
             list->anim_busy = 1u;
             common_list_trigger_rubber_band_4dd1c4(list, 0u);
         }
         break;
     case COMMON_LIST_EVENT_CLICK:
-        CC_LOG(3, fn_inject, 0x3deu, 0xc800000u, ie_selected, ie_selected_s, list->current_index,
+        CC_LOG(3, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 994u, 0x3deu), 0xc800000u, ie_selected, ie_selected_s, list->current_index,
                list->names[list->current_index]);
         if (list->event_cb != NULL)
             (void)list->event_cb(list->current_index, list->names[list->current_index],
                                  list->user_data);
         break;
     default:
-        CC_LOG(2, fn_inject, 0x3eau, 0x8400000u, ie_unknown, ie_unknown_s, event);
+        CC_LOG(2, fn_inject, G2_FW_SINCE(2, 3, 2, 14, 1006u, 0x3eau), 0x8400000u, ie_unknown, ie_unknown_s, event);
         break;
     }
     return 0;

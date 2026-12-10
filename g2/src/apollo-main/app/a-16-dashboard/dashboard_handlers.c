@@ -253,7 +253,7 @@ int32_t dashboard_sync_tile_index_to_peer(uint32_t tile)
     ret = (int32_t)audio_uart_handshake_send(1u, msg, 2u, 0u, 5u);
     if (ret != 0) {
         if (LOG_EXT_ON())
-            audio_log_extended(2u, module_tag, source_file, tile_sync_fn, G2_FW_SINCE(2, 3, 0, 24, 163u, 112u), tile_sync_failed, msg[1], ret);
+            audio_log_extended(2u, module_tag, source_file, tile_sync_fn, G2_FW_SINCE(2, 3, 2, 14, 168u, G2_FW_SINCE(2, 3, 0, 24, 163u, 112u)), tile_sync_failed, msg[1], ret);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x08800000u, tile_sync_failed_short, tile_sync_failed_short, msg[1], ret);
     }
@@ -281,7 +281,7 @@ static void dashboard_time_message(uint8_t msg[4], uint32_t hour, uint32_t minut
 uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *data, uint32_t length)
 {
     if (LOG_EXT_ON())
-        audio_log_extended(4u, module_tag, source_file, data_handler_fn, DCDH_L(0x320u), recv_data, length, data);
+        audio_log_extended(4u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 890u, DCDH_L(0x320u)), recv_data, length, data);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x10800000u, recv_data_short, recv_data_short, length, data);
     dashboard_data_mutex_init_49c09a();
@@ -307,7 +307,7 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
         return 0u;
     if (data[0] == DASHBOARD_NEWS_LOAD_CACHE_NEWS_DATA_EVENT) {
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, data_handler_fn, DCDH_L(0x34bu), load_news);
+            audio_log_extended(3u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 933u, DCDH_L(0x34bu)), load_news);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c000000u, load_news_short, load_news_short);
         load_news_cache_data_to_disp_buffer_4fdf74(g2_dashboard_news_cache_20132f74);
@@ -317,7 +317,7 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
             msg[0] = DASHBOARD_MSG_NEWS_CACHE;
             int32_t ret = async_request_display_reflash_45aaca(DASHBOARD_APP, msg, 1u, 100u);
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, data_handler_fn, DCDH_L(0x355u), news_sent, ret);
+                audio_log_extended(4u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 943u, DCDH_L(0x355u)), news_sent, ret);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10400000u, news_sent_short, news_sent_short, ret);
         }
@@ -334,13 +334,13 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
             msg[0] = DASHBOARD_MSG_CLEAR_ALL;
             int32_t ret = async_request_display_reflash_45aaca(DASHBOARD_APP, msg, 1u, 100u);
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, data_handler_fn, DCDH_L(0x365u), news_sent, ret);
+                audio_log_extended(4u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 963u, DCDH_L(0x365u)), news_sent, ret);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10400000u, news_sent_short, news_sent_short, ret);
         }
     } else if (data[0] == DASHBOARD_RING_STATUS_CHANGE_EVENT) {
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, data_handler_fn, DCDH_L(0x36bu), ring_change);
+            audio_log_extended(3u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 969u, DCDH_L(0x36bu)), ring_change);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c000000u, ring_change_short, ring_change_short);
         if (dashboard_ui_ready()) {
@@ -356,7 +356,7 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
         if (audio_uart_device_role_get() == ROLE_2 && length >= 2u) {
             g2_dashboard_pending_peer_tile = data[1];
             if (LOG_EXT_ON())
-                audio_log_extended(3u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 979u, 928u), tile_sync_event,
+                audio_log_extended(3u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 989u, G2_FW_SINCE(2, 3, 0, 24, 979u, 928u)), tile_sync_event,
                                    g2_dashboard_pending_peer_tile);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x0c400000u, tile_sync_event_short, tile_sync_event_short,
@@ -408,7 +408,7 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
         if (param != NULL)
             foreground_id = *param;
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1001u, G2_FW_SINCE(2, 2, 9, 22, 950u, 0x38au)), foreground, foreground_id);
+            audio_log_extended(3u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1011u, G2_FW_SINCE(2, 3, 0, 24, 1001u, G2_FW_SINCE(2, 2, 9, 22, 950u, 0x38au))), foreground, foreground_id);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c400000u, foreground_short, foreground_short, foreground_id);
         /* Another application came to the foreground: dim the dashboard. */
@@ -423,7 +423,7 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
 #endif
             ) {
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1003u, G2_FW_SINCE(2, 2, 9, 22, 952u, 0x38cu)), darken);
+                audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1013u, G2_FW_SINCE(2, 3, 0, 24, 1003u, G2_FW_SINCE(2, 2, 9, 22, 952u, 0x38cu))), darken);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10000000u, darken_short, darken_short);
             darken_tile_indicators_49c7fe();
@@ -452,7 +452,7 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
         /* Stock also loads param[3] here and discards it. */
         if (g2_dashboard_root_200743b8 != NULL && g2_dashboard_widgets_darkened_200743b4 == 1u) {
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1036u, G2_FW_SINCE(2, 2, 9, 22, 968u, 0x39cu)), resume);
+                audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1046u, G2_FW_SINCE(2, 3, 0, 24, 1036u, G2_FW_SINCE(2, 2, 9, 22, 968u, 0x39cu))), resume);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10000000u, resume_short, resume_short);
             resume_tile_indicators_49c89e();
@@ -494,7 +494,7 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
     }
     if (event == PAGE_EVENT_IMU_REFLASH) {
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1118u, G2_FW_SINCE(2, 2, 9, 22, 1044u, 1000u)), imu_reflash);
+            audio_log_extended(4u, module_tag, source_file, page_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1130u, G2_FW_SINCE(2, 3, 0, 24, 1118u, G2_FW_SINCE(2, 2, 9, 22, 1044u, 1000u))), imu_reflash);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, imu_reflash_short, imu_reflash_short);
     }
@@ -518,14 +518,14 @@ void BleConnectStatusNotifyCallback_49e486(uint32_t event, const void *payload)
 {
     const uint8_t *data = payload;
     if (LOG_EXT_ON())
-        audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 3, 0, 24, 1176u, G2_FW_SINCE(2, 2, 9, 22, 0x44eu, 0x422u)), ble_event, event);
+        audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 1188u, G2_FW_SINCE(2, 3, 0, 24, 1176u, G2_FW_SINCE(2, 2, 9, 22, 0x44eu, 0x422u))), ble_event, event);
     if (LOG_CMP_ON())
         (void)compress_log_output(0x0c400000u, ble_event_short, ble_event_short, event);
     if (event == 0u) {
         uint8_t state = data[0];
         uint8_t msg[2];
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 3, 0, 24, 1179u, G2_FW_SINCE(2, 2, 9, 22, 0x451u, 0x425u)), ble_data, state);
+            audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 1191u, G2_FW_SINCE(2, 3, 0, 24, 1179u, G2_FW_SINCE(2, 2, 9, 22, 0x451u, 0x425u))), ble_data, state);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c400000u, ble_data_short, ble_data_short, state);
         audio_uart_buffer_zero(msg, sizeof msg, 0u);
@@ -537,7 +537,7 @@ void BleConnectStatusNotifyCallback_49e486(uint32_t event, const void *payload)
         uint8_t state = data[0];
         uint8_t msg[3];
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 3, 0, 24, 1187u, G2_FW_SINCE(2, 2, 9, 22, 0x459u, 0x42du)), ble_data, state);
+            audio_log_extended(3u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 1199u, G2_FW_SINCE(2, 3, 0, 24, 1187u, G2_FW_SINCE(2, 2, 9, 22, 0x459u, 0x42du))), ble_data, state);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c400000u, ble_data_short, ble_data_short, state);
         audio_uart_buffer_zero(msg, sizeof msg, 0u);
@@ -549,7 +549,7 @@ void BleConnectStatusNotifyCallback_49e486(uint32_t event, const void *payload)
             msg[1] = 1u;
         } else {
             if (LOG_EXT_ON())
-                audio_log_extended(2u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 3, 0, 24, 1196u, G2_FW_SINCE(2, 2, 9, 22, 0x462u, 0x436u)), ble_unsupported, state);
+                audio_log_extended(2u, module_tag, source_file, ble_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 1208u, G2_FW_SINCE(2, 3, 0, 24, 1196u, G2_FW_SINCE(2, 2, 9, 22, 0x462u, 0x436u))), ble_unsupported, state);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x08400000u, ble_unsupported_short, ble_unsupported_short, state);
             return;
@@ -571,7 +571,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
         dashboard_lp_hint_reset();
 #endif
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1210u, G2_FW_SINCE(2, 2, 9, 22, 1135u, 0x443u)), ui_init);
+            audio_log_extended(4u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1222u, G2_FW_SINCE(2, 3, 0, 24, 1210u, G2_FW_SINCE(2, 2, 9, 22, 1135u, 0x443u))), ui_init);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, ui_init_short, ui_init_short);
         *(uint32_t *)(void *)(settings_get_config() + G2_LIVE_HI(0x34u)) = 1u;
@@ -603,12 +603,12 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
                 int32_t rc = audio_uart_master_display_refresh(DASHBOARD_APP, clear_msg, 2u, 0u);
                 if (rc != 0) {
                     if (LOG_EXT_ON())
-                        audio_log_extended(2u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1246u, 1171u), hl_sync_fail, rc);
+                        audio_log_extended(2u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1258u, G2_FW_SINCE(2, 3, 0, 24, 1246u, 1171u)), hl_sync_fail, rc);
                     if (LOG_CMP_ON())
                         (void)compress_log_output(0x08400000u, hl_sync_fail_short, hl_sync_fail_short, rc);
                 } else {
                     if (LOG_EXT_ON())
-                        audio_log_extended(3u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1248u, 1173u), hl_stale_clear);
+                        audio_log_extended(3u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1260u, G2_FW_SINCE(2, 3, 0, 24, 1248u, 1173u)), hl_stale_clear);
                     if (LOG_CMP_ON())
                         (void)compress_log_output(0x0c000000u, hl_stale_clear_short, hl_stale_clear_short);
                 }
@@ -622,7 +622,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
             if (auto_close == AUTO_CLOSE_DISABLED) {
                 g2_dashboard_auto_close_enabled_200743d8 = 0u;
                 if (LOG_EXT_ON())
-                    audio_log_extended(3u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1268u, G2_FW_SINCE(2, 2, 9, 22, 1193u, 0x46eu)), no_auto_close);
+                    audio_log_extended(3u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1281u, G2_FW_SINCE(2, 3, 0, 24, 1268u, G2_FW_SINCE(2, 2, 9, 22, 1193u, 0x46eu))), no_auto_close);
                 if (LOG_CMP_ON())
                     (void)compress_log_output(0x0c000000u, no_auto_close_short, no_auto_close_short);
             } else {
@@ -660,7 +660,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
                 uint8_t msg[2];
                 g2_dashboard_auto_close_fired_20074fa3 = 1u;
                 if (LOG_EXT_ON())
-                    audio_log_extended(3u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1300u, G2_FW_SINCE(2, 2, 9, 22, 1225u, 0x484u)), auto_close_exit);
+                    audio_log_extended(3u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1313u, G2_FW_SINCE(2, 3, 0, 24, 1300u, G2_FW_SINCE(2, 2, 9, 22, 1225u, 0x484u))), auto_close_exit);
                 if (LOG_CMP_ON())
                     (void)compress_log_output(0x0c000000u, auto_close_exit_short, auto_close_exit_short);
                 audio_uart_buffer_zero(msg, sizeof msg, 0u);
@@ -693,7 +693,7 @@ int32_t Dashboard_ui_event_handler_49e68c(int32_t event, uint32_t arg1, uint32_t
     }
     if (event == UI_EVENT_TYPE_EXIT) {
         if (LOG_EXT_ON())
-            audio_log_extended(4u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 0, 24, 1343u, G2_FW_SINCE(2, 2, 9, 22, 1268u, 0x4afu)), ui_exit);
+            audio_log_extended(4u, module_tag, source_file, ui_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 1366u, G2_FW_SINCE(2, 3, 0, 24, 1343u, G2_FW_SINCE(2, 2, 9, 22, 1268u, 0x4afu))), ui_exit);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x10000000u, ui_exit_short, ui_exit_short);
 #if G2_FW_AT_LEAST(2, 3, 0, 24)

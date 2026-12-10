@@ -221,7 +221,7 @@ uint8_t line_cache_lock(void)
         return 1u;
     if (osMutexAcquire(g2_teleprompt_line_mutex, 0xffffffffu) == 0)
         return 1u;
-    TP_LOG(1u, fn_lock, 0x62u, lock_failed, 0x04000000u, lock_failed_c);
+    TP_LOG(1u, fn_lock, G2_FW_SINCE(2, 3, 2, 14, 100u, 0x62u), lock_failed, 0x04000000u, lock_failed_c);
     return 0u;
 }
 
@@ -239,10 +239,10 @@ int32_t line_cache_preload_timer_ensure_created(void)
         return 0;
     g2_teleprompt_line_timer = osTimerNew(line_cache_preload_timer_callback, 0u, NULL, &preload_timer_attr);
     if (g2_teleprompt_line_timer == NULL) {
-        TP_LOG(1u, fn_timer_create, 0x78u, timer_create_failed, 0x04000000u, timer_create_failed_c);
+        TP_LOG(1u, fn_timer_create, G2_FW_SINCE(2, 3, 2, 14, 122u, 0x78u), timer_create_failed, 0x04000000u, timer_create_failed_c);
         return -1;
     }
-    TP_LOG(3u, fn_timer_create, 0x7bu, timer_created, 0x0c000000u, timer_created_c);
+    TP_LOG(3u, fn_timer_create, G2_FW_SINCE(2, 3, 2, 14, 125u, 0x7bu), timer_created, 0x0c000000u, timer_created_c);
     return 0;
 }
 
@@ -286,31 +286,31 @@ int32_t request_page_data_locked(uint32_t page, uint8_t start_timer)
     teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
 
     if (page >= ctx->total_pages) {
-        TP_LOG(1u, fn_request_locked, 0xa0u, invalid_page, 0x04800000u, invalid_page_c, page, ctx->total_pages - 1u);
+        TP_LOG(1u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 165u, 0xa0u), invalid_page, 0x04800000u, invalid_page_c, page, ctx->total_pages - 1u);
         return -1;
     }
 
     uint32_t slot = line_cache_page_to_slot(page);
     if (line_cache_slot_loaded(slot, page)) {
-        TP_LOG(3u, fn_request_locked, 0xa6u, req_loaded, 0x0c800000u, req_loaded_c, page, slot);
+        TP_LOG(3u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 171u, 0xa6u), req_loaded, 0x0c800000u, req_loaded_c, page, slot);
         return 0;
     }
 
     uint32_t now = osKernelGetTickCount();
     teleprompt_line_slot_t *s = &ctx->slot[slot];
     if (s->request_tick != 0u && s->page_id == page && now - s->request_tick < REQUEST_DEBOUNCE_TICKS) {
-        TP_LOG(4u, fn_request_locked, 0xb0u, req_debounce, 0x10c00000u, req_debounce_c, page, slot,
+        TP_LOG(4u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 181u, 0xb0u), req_debounce, 0x10c00000u, req_debounce_c, page, slot,
                now - s->request_tick);
         return 0;
     }
 
     if (s->state == SLOT_REQUESTED && s->page_id == page) {
         if (!line_cache_loading_timed_out(slot, page, now)) {
-            TP_LOG(3u, fn_request_locked, 0xb6u, req_loading, 0x0c800000u, req_loading_c, page, slot);
+            TP_LOG(3u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 187u, 0xb6u), req_loading, 0x0c800000u, req_loading_c, page, slot);
             return 0;
         }
         uint32_t elapsed = now - s->request_tick;
-        TP_LOG(2u, fn_request_locked, 0xbau, req_retry, 0x08c00000u, req_retry_c, page, slot, elapsed);
+        TP_LOG(2u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 191u, 0xbau), req_retry, 0x08c00000u, req_retry_c, page, slot, elapsed);
     } else {
         if (s->state != SLOT_EMPTY && s->page_id == page) {
             TP_LOG(1u, fn_request_locked, 0xbfu, req_bad_flag, 0x04c00000u, req_bad_flag_c, page, slot, s->state);
@@ -323,11 +323,11 @@ int32_t request_page_data_locked(uint32_t page, uint8_t start_timer)
     uint32_t request = page;
     (void)APP_PbTxEncodePageDataRequest(&request);
     s->request_tick = now;
-    TP_LOG(3u, fn_request_locked, 0xc6u, req_sent, 0x0c800000u, req_sent_c, page, slot);
+    TP_LOG(3u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 203u, 0xc6u), req_sent, 0x0c800000u, req_sent_c, page, slot);
 
     if (start_timer != 0u && line_cache_preload_timer_ensure_created() == 0 &&
         osTimerStart(g2_teleprompt_line_timer, PRELOAD_TIMER_TICKS) != 0)
-        TP_LOG(2u, fn_request_locked, 0xcau, req_timer_failed, 0x08400000u, req_timer_failed_c, page);
+        TP_LOG(2u, fn_request_locked, G2_FW_SINCE(2, 3, 2, 14, 207u, 0xcau), req_timer_failed, 0x08400000u, req_timer_failed_c, page);
     return 0;
 }
 
@@ -335,11 +335,11 @@ int32_t request_page_data_locked(uint32_t page, uint8_t start_timer)
 int32_t teleprompt_request_page_data(uint32_t page, uint8_t start_timer)
 {
     if (display_driver_uled_mode_45a568() != DEVICE_ROLE_MASTER) {
-        TP_LOG(4u, fn_request, 0xd3u, req_not_master, 0x10400000u, req_not_master_c, page);
+        TP_LOG(4u, fn_request, G2_FW_SINCE(2, 3, 2, 14, 216u, 0xd3u), req_not_master, 0x10400000u, req_not_master_c, page);
         return 0;
     }
     if (!line_cache_lock()) {
-        TP_LOG(1u, fn_request, 0xd7u, req_lock_failed, 0x04400000u, req_lock_failed_c, page);
+        TP_LOG(1u, fn_request, G2_FW_SINCE(2, 3, 2, 14, 220u, 0xd7u), req_lock_failed, 0x04400000u, req_lock_failed_c, page);
         return -1;
     }
     int32_t ret = request_page_data_locked(page, start_timer);
@@ -384,7 +384,7 @@ void ready_range_notify_app(uint32_t first, uint32_t last)
     uint32_t range[2];
     range[0] = first;
     range[1] = last;
-    TP_LOG(3u, fn_notify, 0x108u, notify_msg, 0x0c800000u, notify_msg_c, first, last);
+    TP_LOG(3u, fn_notify, G2_FW_SINCE(2, 3, 2, 14, 269u, 0x108u), notify_msg, 0x0c800000u, notify_msg_c, first, last);
     (void)APP_PbTxEncodePageLoadDone(range);
 }
 
@@ -430,13 +430,13 @@ void line_cache_preload_timer_callback(void *argument)
 {
     (void)argument;
     if (!line_cache_lock()) {
-        TP_LOG(1u, fn_timer_cb, 0x140u, cb_lock_failed, 0x04000000u, cb_lock_failed_c);
+        TP_LOG(1u, fn_timer_cb, G2_FW_SINCE(2, 3, 2, 14, 325u, 0x140u), cb_lock_failed, 0x04000000u, cb_lock_failed_c);
         return;
     }
     if (line_cache_range_ready()) {
         uint32_t first = 0u, last = 0u;
         uint8_t changed = line_cache_take_ready_range(&first, &last);
-        TP_LOG(4u, fn_timer_cb, 0x147u, cb_complete, 0x10000000u, cb_complete_c);
+        TP_LOG(4u, fn_timer_cb, G2_FW_SINCE(2, 3, 2, 14, 337u, 0x147u), cb_complete, 0x10000000u, cb_complete_c);
         line_cache_unlock();
         if (changed)
             ready_range_notify_app(first, last);
@@ -450,7 +450,7 @@ void line_cache_preload_timer_callback(void *argument)
         return;
     }
     if (osTimerStart(g2_teleprompt_line_timer, PRELOAD_TIMER_TICKS) != 0)
-        TP_LOG(2u, fn_timer_cb, 0x159u, cb_restart_failed, 0x08000000u, cb_restart_failed_c);
+        TP_LOG(2u, fn_timer_cb, G2_FW_SINCE(2, 3, 2, 14, 355u, 0x159u), cb_restart_failed, 0x08000000u, cb_restart_failed_c);
     line_cache_unlock();
 }
 
@@ -469,7 +469,7 @@ void teleprompt_line_cache_init(uint32_t total_pages, uint32_t total_lines, uint
     teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
 
     if (total_pages == 0u || total_lines == 0u || display_lines == 0u) {
-        TP_LOG(1u, fn_init, 0x16eu, init_invalid, 0x04c00000u, init_invalid_c, total_pages, total_lines,
+        TP_LOG(1u, fn_init, G2_FW_SINCE(2, 3, 2, 14, 415u, 0x16eu), init_invalid, 0x04c00000u, init_invalid_c, total_pages, total_lines,
                display_lines);
         return;
     }
@@ -492,7 +492,7 @@ void teleprompt_line_cache_init(uint32_t total_pages, uint32_t total_lines, uint
     ctx->ready_end = ready_end;
     ctx->initialized = 1u;
     line_cache_unlock();
-    TP_LOG(3u, fn_init, 0x186u, init_ok, 0x0d400000u, init_ok_c, total_pages, total_lines, display_lines,
+    TP_LOG(3u, fn_init, G2_FW_SINCE(2, 3, 2, 14, 438u, 0x186u), init_ok, 0x0d400000u, init_ok_c, total_pages, total_lines, display_lines,
            ready_start, ready_end);
 }
 
@@ -502,19 +502,19 @@ void teleprompt_line_cache_deinit(void)
     teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
 
     if (g2_teleprompt_line_mutex == NULL) {
-        TP_LOG(4u, fn_deinit, 0x18cu, deinit_skip, 0x10000000u, deinit_skip_c);
+        TP_LOG(4u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 444u, 0x18cu), deinit_skip, 0x10000000u, deinit_skip_c);
         return;
     }
     if (!line_cache_lock()) {
-        TP_LOG(1u, fn_deinit, 0x190u, deinit_lock_failed, 0x04000000u, deinit_lock_failed_c);
+        TP_LOG(1u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 448u, 0x190u), deinit_lock_failed, 0x04000000u, deinit_lock_failed_c);
         return;
     }
     if (ctx->initialized == 0u) {
         line_cache_unlock();
-        TP_LOG(4u, fn_deinit, 0x195u, deinit_skip, 0x10000000u, deinit_skip_c);
+        TP_LOG(4u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 453u, 0x195u), deinit_skip, 0x10000000u, deinit_skip_c);
         return;
     }
-    TP_LOG(3u, fn_deinit, 0x198u, deinit_begin, 0x0c000000u, deinit_begin_c);
+    TP_LOG(3u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 456u, 0x198u), deinit_begin, 0x0c000000u, deinit_begin_c);
     line_cache_preload_timer_stop();
     if (g2_teleprompt_line_timer != NULL) {
         (void)osTimerDelete(g2_teleprompt_line_timer);
@@ -526,7 +526,7 @@ void teleprompt_line_cache_deinit(void)
         (void)osMutexDelete(g2_teleprompt_line_mutex);
         g2_teleprompt_line_mutex = NULL;
     }
-    TP_LOG(3u, fn_deinit, 0x1a4u, deinit_done, 0x0c000000u, deinit_done_c);
+    TP_LOG(3u, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 461u, 0x1a4u), deinit_done, 0x0c000000u, deinit_done_c);
 }
 
 /* 0x591f98: store a received PageData, split into lines at '\n'. 1 when stored. */
@@ -537,11 +537,11 @@ uint8_t teleprompt_line_cache_on_page_data(const g2_teleprompt_page_t *page_data
     uint32_t first = 0u, last = 0u;
 
     if (page_data == NULL) {
-        TP_LOG(1u, fn_update, 0x1aeu, update_null, 0x04000000u, update_null_c);
+        TP_LOG(1u, fn_update, G2_FW_SINCE(2, 3, 2, 14, 471u, 0x1aeu), update_null, 0x04000000u, update_null_c);
         return 0u;
     }
     if (!line_cache_lock()) {
-        TP_LOG(1u, fn_update, 0x1b2u, update_lock_failed, 0x04000000u, update_lock_failed_c);
+        TP_LOG(1u, fn_update, G2_FW_SINCE(2, 3, 2, 14, 475u, 0x1b2u), update_lock_failed, 0x04000000u, update_lock_failed_c);
         return 0u;
     }
     if (ctx->initialized == 0u) {
@@ -557,7 +557,7 @@ uint8_t teleprompt_line_cache_on_page_data(const g2_teleprompt_page_t *page_data
     uint32_t slot = line_cache_page_to_slot(page);
     teleprompt_line_slot_t *s = &ctx->slot[slot];
     if (line_cache_slot_loaded(slot, page)) {
-        TP_LOG(4u, fn_update, 0x1c4u, update_loaded, 0x10800000u, update_loaded_c, page, slot);
+        TP_LOG(4u, fn_update, G2_FW_SINCE(2, 3, 2, 14, 493u, 0x1c4u), update_loaded, 0x10800000u, update_loaded_c, page, slot);
         line_cache_unlock();
         return 0u;
     }
@@ -579,11 +579,11 @@ uint8_t teleprompt_line_cache_on_page_data(const g2_teleprompt_page_t *page_data
     if (line_start < size && (int)s->line_count < (int)LINES_PER_PAGE)
         s->line_off[s->line_count++] = line_start;
     if (s->line_count != page_data->field_04)
-        TP_LOG(2u, fn_update, 0x1e0u, update_mismatch, 0x08c00000u, update_mismatch_c, page, s->line_count,
+        TP_LOG(2u, fn_update, G2_FW_SINCE(2, 3, 2, 14, 521u, 0x1e0u), update_mismatch, 0x08c00000u, update_mismatch_c, page, s->line_count,
                page_data->field_04);
     s->page_id = page;
     s->state = SLOT_LOADED;
-    TP_LOG(3u, fn_update, 0x1e7u, update_ok, 0x0d000000u, update_ok_c, page, slot, s->line_count,
+    TP_LOG(3u, fn_update, G2_FW_SINCE(2, 3, 2, 14, 528u, 0x1e7u), update_ok, 0x0d000000u, update_ok_c, page, slot, s->line_count,
            page_data->text_size);
 
     if (ctx->ready_done == 0u) {
@@ -602,7 +602,7 @@ uint8_t teleprompt_line_cache_on_page_data(const g2_teleprompt_page_t *page_data
     uint8_t changed = line_cache_take_ready_range(&first, &last);
     line_cache_unlock();
     if (ready) {
-        TP_LOG(3u, fn_update, 0x1fcu, update_ready, 0x0c000000u, update_ready_c);
+        TP_LOG(3u, fn_update, G2_FW_SINCE(2, 3, 2, 14, 549u, 0x1fcu), update_ready, 0x0c000000u, update_ready_c);
         (void)teleprompt_controller_post_589b68(TELEPROMPT_EVT_LOADING_DONE, 0u);
     }
     if (changed)
@@ -658,7 +658,7 @@ void teleprompt_line_cache_set_focus(uint32_t top_gline)
     teleprompt_line_ctx_t *ctx = &g2_teleprompt_line_ctx;
 
     if (!line_cache_lock()) {
-        TP_LOG(1u, fn_set_focus, 0x22fu, focus_lock_failed, 0x04000000u, focus_lock_failed_c);
+        TP_LOG(1u, fn_set_focus, G2_FW_SINCE(2, 3, 2, 14, 600u, 0x22fu), focus_lock_failed, 0x04000000u, focus_lock_failed_c);
         return;
     }
     if (ctx->initialized == 0u || ctx->total_pages == 0u) {
@@ -681,7 +681,7 @@ void teleprompt_line_cache_set_focus(uint32_t top_gline)
 
     uint32_t start, end, view_first, view_last;
     line_cache_ensure_range(&start, &end, &view_first, &view_last);
-    TP_LOG(3u, fn_set_focus, 0x24du, focus_set, 0x0d400000u, focus_set_c, top_gline, view_first, view_last,
+    TP_LOG(3u, fn_set_focus, G2_FW_SINCE(2, 3, 2, 14, 630u, 0x24du), focus_set, 0x0d400000u, focus_set_c, top_gline, view_first, view_last,
            start, end);
 
     uint32_t view_requests = 0u;
@@ -705,8 +705,8 @@ void teleprompt_line_cache_set_focus(uint32_t top_gline)
     uint8_t changed = line_cache_take_ready_range(&first, &last);
     if (line_cache_preload_timer_ensure_created() == 0 &&
         osTimerStart(g2_teleprompt_line_timer, PRELOAD_TIMER_TICKS) != 0)
-        TP_LOG(2u, fn_set_focus, 0x268u, focus_timer_failed, 0x08000000u, focus_timer_failed_c);
-    TP_LOG(3u, fn_set_focus, 0x26bu, focus_done, 0x0c800000u, focus_done_c, view_requests, preload_requests);
+        TP_LOG(2u, fn_set_focus, G2_FW_SINCE(2, 3, 2, 14, 657u, 0x268u), focus_timer_failed, 0x08000000u, focus_timer_failed_c);
+    TP_LOG(3u, fn_set_focus, G2_FW_SINCE(2, 3, 2, 14, 660u, 0x26bu), focus_done, 0x0c800000u, focus_done_c, view_requests, preload_requests);
     line_cache_unlock();
     if (changed)
         ready_range_notify_app(first, last);

@@ -107,17 +107,17 @@ int32_t stock_get_container_index_4ebf20(void)
  * it too or queue a refresh event while it is busy. */
 int32_t Stock_Page_Reflash_4ebf5c(const void *data)
 {
-    STOCK_LOG(4u, 0x10400000u, 0x4f9u, fn_reflash, reflash_count, g2_stock_page_data_201308dc.stock_num);
+    STOCK_LOG(4u, 0x10400000u, G2_FW_SINCE(2, 3, 2, 14, 1296u, 0x4f9u), fn_reflash, reflash_count, g2_stock_page_data_201308dc.stock_num);
     if (g2_stock_widget_init_flag_20074e2c == 0u) {
         STOCK_LOG(2u, 0x08000000u, G2_FW_SINCE(2, 3, 2, 14, 1299u, 0x4fcu), fn_reflash, reflash_uninit);
         return 0;
     }
     if (data == NULL) {
-        STOCK_LOG(1u, 0x04000000u, 0x501u, fn_reflash, reflash_null);
+        STOCK_LOG(1u, 0x04000000u, G2_FW_SINCE(2, 3, 2, 14, 1304u, 0x501u), fn_reflash, reflash_null);
         return -1;
     }
     if (g2_stock_tilelist_index_20004328 >= STOCK_TILE_COUNT) {
-        STOCK_LOG(1u, 0x04400000u, 0x506u, fn_reflash, reflash_bad_index, g2_stock_tilelist_index_20004328);
+        STOCK_LOG(1u, 0x04400000u, G2_FW_SINCE(2, 3, 2, 14, 1309u, 0x506u), fn_reflash, reflash_bad_index, g2_stock_tilelist_index_20004328);
         return -1;
     }
 
@@ -127,11 +127,11 @@ int32_t Stock_Page_Reflash_4ebf5c(const void *data)
 
     if (g2_stock_ext_active_20074e30 == 1u && g2_stock_ext_fifo_20074e34 != NULL &&
         g2_dashboard_focus_frame != NULL) {
-        STOCK_LOG(4u, 0x10000000u, 0x514u, fn_reflash, reflash_ext);
+        STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 1323u, 0x514u), fn_reflash, reflash_ext);
         if (g2_stock_ext_page_20132e48.ext_busy == 0u) {
             audio_uart_page_44d878(g2_dashboard_focus_frame);
             stock_ext_WidgetPage_Create_4eb7b8(g2_dashboard_focus_frame);
-            STOCK_LOG(4u, 0x10000000u, 0x51au, fn_reflash, reflash_ext_done);
+            STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 1329u, 0x51au), fn_reflash, reflash_ext_done);
         } else {
             uint8_t event[5];
             event[0] = STOCK_EXT_EVENT_REFRESH;
@@ -140,10 +140,10 @@ int32_t Stock_Page_Reflash_4ebf5c(const void *data)
             event[3] = 0u;
             event[4] = 0u;
             (void)ui_common_api_fn_00509ca2(g2_stock_ext_fifo_20074e34, event, sizeof event);
-            STOCK_LOG(4u, 0x10400000u, 0x525u, fn_reflash, reflash_fifo, event[0]);
+            STOCK_LOG(4u, 0x10400000u, G2_FW_SINCE(2, 3, 2, 14, 1340u, 0x525u), fn_reflash, reflash_fifo, event[0]);
         }
     }
-    STOCK_LOG(4u, 0x10000000u, 0x529u, fn_reflash, reflash_done);
+    STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 1344u, 0x529u), fn_reflash, reflash_done);
     return 0;
 }
 
@@ -155,7 +155,7 @@ int32_t calculate_stocks_in_container_4ecfc8(int32_t container_index)
 
     for (int32_t i = start; i < start + STOCKS_PER_CONTAINER && i < total; i++)
         count++;
-    STOCK_LOG(4u, 0x11000000u, 0x6fcu, fn_calculate, calc_msg, container_index, count, total, start);
+    STOCK_LOG(4u, 0x11000000u, G2_FW_SINCE(2, 3, 2, 14, 1811u, 0x6fcu), fn_calculate, calc_msg, container_index, count, total, start);
     return count;
 }
 
@@ -163,7 +163,7 @@ int32_t calculate_stocks_in_container_4ecfc8(int32_t container_index)
 void update_separator_lines_visibility_4ed058(g2_stock_ext_page_t *container, int32_t container_index)
 {
     if (container == NULL) {
-        STOCK_LOG(1u, 0x04000000u, 0x708u, fn_separator, sep_null);
+        STOCK_LOG(1u, 0x04000000u, G2_FW_SINCE(2, 3, 2, 14, 1823u, 0x708u), fn_separator, sep_null);
         return;
     }
 
@@ -203,7 +203,7 @@ static void style_dot(void *dot, int32_t index)
 void stock_create_page_dots_4ed12c(void *parent)
 {
     if (parent == NULL) {
-        STOCK_LOG(1u, 0x04000000u, 0x72cu, fn_create_dots, dots_parent_null);
+        STOCK_LOG(1u, 0x04000000u, G2_FW_SINCE(2, 3, 2, 14, 1859u, 0x72cu), fn_create_dots, dots_parent_null);
         return;
     }
 
@@ -224,7 +224,7 @@ void stock_create_page_dots_4ed12c(void *parent)
     const int32_t total_height = (int32_t)total_pages * DOT_SIZE + ((int32_t)total_pages - 1) * DOT_GAP;
     const int32_t start_y = (DOT_AREA_H - total_height) / 2 + DOT_AREA_Y;
     const int32_t dot_x = DOT_X;
-    STOCK_LOG(4u, 0x11000000u, 0x759u, fn_create_dots, dots_layout, total_pages, total_height, start_y, dot_x);
+    STOCK_LOG(4u, 0x11000000u, G2_FW_SINCE(2, 3, 2, 14, 1904u, 0x759u), fn_create_dots, dots_layout, total_pages, total_height, start_y, dot_x);
 
     for (int32_t i = 0; i < (int32_t)total_pages; i++) {
         void **const dots = g2_stock_page_dots_200740e0;
@@ -243,7 +243,7 @@ void stock_update_page_dots_4ed37c(void)
 {
     if (g2_stock_page_dots_count_20074e5c == 0) {
         g2_stock_page_dots_visible_20075042 = 0u;
-        STOCK_LOG(4u, 0x10000000u, 0x780u, fn_update_dots, dots_none);
+        STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 1943u, 0x780u), fn_update_dots, dots_none);
         return;
     }
     g2_stock_page_dots_visible_20075042 = 1u;
@@ -256,38 +256,38 @@ void stock_update_page_dots_4ed37c(void)
 
 void stock_ext_page_cleanup_4ed440(void)
 {
-    STOCK_LOG(4u, 0x10000000u, 0x79eu, fn_cleanup, cleanup_begin);
+    STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 1973u, 0x79eu), fn_cleanup, cleanup_begin);
     g2_stock_ext_page_20132e48.ext_busy = 0u;
     g2_stock_ext_active_20074e30 = 0u;
     if (g2_stock_ext_fifo_20074e34 != NULL) {
         ui_common_api_fn_00509c96(g2_stock_ext_fifo_20074e34);
         g2_stock_ext_fifo_20074e34 = NULL;
-        STOCK_LOG(4u, 0x10000000u, 0x7a7u, fn_cleanup, cleanup_fifo);
+        STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 1982u, 0x7a7u), fn_cleanup, cleanup_fifo);
     }
     for (int32_t i = 0; i < (int32_t)STOCK_PAGE_DOTS_MAX; i++)
         g2_stock_page_dots_200740e0[i] = NULL;
     g2_stock_page_dots_count_20074e5c = 0;
-    STOCK_LOG(4u, 0x10000000u, 0x7b0u, fn_cleanup, cleanup_done);
+    STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 1991u, 0x7b0u), fn_cleanup, cleanup_done);
 }
 
 /* Drops the non-expanded widgets' pointers (the objects themselves are
  * deleted with the tile) and reports the expanded frame state. */
 void stock_switch_to_expanded_container_4ed52e(void)
 {
-    STOCK_LOG(4u, 0x10000000u, 0x7b8u, fn_switch, switch_begin);
+    STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 1999u, 0x7b8u), fn_switch, switch_begin);
     if (g2_stock_container_frame_20074e3c != NULL) {
         g2_stock_container_frame_20074e3c = NULL;
-        STOCK_LOG(4u, 0x10000000u, 0x7bdu, fn_switch, switch_frame);
+        STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 2004u, 0x7bdu), fn_switch, switch_frame);
     }
     g2_stock_no_data_icon_20074e44 = NULL;
     g2_stock_no_data_label1_20074e48 = NULL;
     g2_stock_no_data_label2_20074e4c = NULL;
-    STOCK_LOG(4u, 0x10000000u, 0x7c4u, fn_switch, switch_no_data);
+    STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 2011u, 0x7c4u), fn_switch, switch_no_data);
     if (g2_stock_ext_container_frame_20074e40 == NULL)
         STOCK_LOG(2u, 0x08000000u, G2_FW_SINCE(2, 3, 2, 14, 2015u, 0x7c8u), fn_switch, switch_ext_null);
     else
-        STOCK_LOG(4u, 0x10000000u, 0x7cau, fn_switch, switch_ext_ok);
-    STOCK_LOG(4u, 0x10400000u, 0x7ceu, fn_switch, switch_dots, g2_stock_page_dots_count_20074e5c);
+        STOCK_LOG(4u, 0x10000000u, G2_FW_SINCE(2, 3, 2, 14, 2017u, 0x7cau), fn_switch, switch_ext_ok);
+    STOCK_LOG(4u, 0x10400000u, G2_FW_SINCE(2, 3, 2, 14, 2021u, 0x7ceu), fn_switch, switch_dots, g2_stock_page_dots_count_20074e5c);
 }
 
 void stock_page_reset_state_4ed6c4(void)

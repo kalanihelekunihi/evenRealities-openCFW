@@ -322,12 +322,12 @@ void onboarding_news_scroll_content_anim_ready_cb_50be4c(void *anim)
     g2_onboarding_news_anim_obj_20074d8c = NULL;
     obj = a->var;
     if (obj == NULL || audio_terminal_ui_object_valid_43e2ea(obj) == 0u) {
-        log0(2u, content_ready_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7aeu, 0x7a2u), content_invalid, content_invalid_short);
+        log0(2u, content_ready_fn, G2_FW_SINCE(2, 3, 2, 14, 1990u, G2_FW_SINCE(2, 2, 9, 22, 0x7aeu, 0x7a2u)), content_invalid, content_invalid_short);
         g2_onboarding_news_animating_20074d94 = 0;
         return;
     }
     if (g2_onboarding_stock_flag_20074db8 == 0) {
-        log0(2u, content_ready_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7b5u, 0x7a9u), widget_closed, widget_closed_short);
+        log0(2u, content_ready_fn, G2_FW_SINCE(2, 3, 2, 14, 1997u, G2_FW_SINCE(2, 2, 9, 22, 0x7b5u, 0x7a9u)), widget_closed, widget_closed_short);
         g2_onboarding_news_animating_20074d94 = 0;
         return;
     }
@@ -366,7 +366,7 @@ void onboarding_news_container_switch_anim_ready_cb_50bfb0(void *a)
     m->is_switching = 0u;
     g2_onboarding_news_animating_20074d94 = 0;
     if (g2_onboarding_stock_flag_20074db8 == 0) {
-        log0(2u, switch_ready_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7ffu, 0x7f3u), widget_closed, widget_closed_short);
+        log0(2u, switch_ready_fn, G2_FW_SINCE(2, 3, 2, 14, 2071u, G2_FW_SINCE(2, 2, 9, 22, 0x7ffu, 0x7f3u)), widget_closed, widget_closed_short);
         return;
     }
     for (i = 0; i < NEWS_CONTAINERS; i++) {
@@ -394,7 +394,7 @@ void onboarding_news_scroll_anim_exec_cb_50c150(void *obj, int32_t y)
         audio_uart_lv_scroll_to_y_44ea04(obj, y, 0u);
         return;
     }
-    log0(2u, exec_fn, G2_FW_SINCE(2, 2, 9, 22, 0x838u, 0x82cu), exec_invalid, exec_invalid_short);
+    log0(2u, exec_fn, G2_FW_SINCE(2, 3, 2, 14, 2128u, G2_FW_SINCE(2, 2, 9, 22, 0x838u, 0x82cu)), exec_invalid, exec_invalid_short);
     g2_onboarding_news_anim_obj_20074d8c = NULL;
 }
 
@@ -406,7 +406,7 @@ void onboarding_news_scroll_content_with_anim_50c1c0(void *obj, int32_t target_y
     if (obj == NULL)
         return;
     if (audio_terminal_ui_object_valid_43e2ea(obj) == 0u) {
-        log0(2u, with_anim_fn, G2_FW_SINCE(2, 2, 9, 22, 0x849u, 0x83du), with_anim_invalid, with_anim_invalid_short);
+        log0(2u, with_anim_fn, G2_FW_SINCE(2, 3, 2, 14, 2145u, G2_FW_SINCE(2, 2, 9, 22, 0x849u, 0x83du)), with_anim_invalid, with_anim_invalid_short);
         return;
     }
     g2_onboarding_news_anim_kind_2007503e = 1u;
@@ -430,7 +430,7 @@ void onboarding_news_scroll_discard_read_news_from_fifo_50c288(void)
     ok = onboarding_news_fifo_pop_50b18c(&g2_onboarding_news_record_20061110);
     (void)osMutexRelease(g2_onboarding_mutex);
     if (ok == 0u)
-        log0(2u, discard_fn, G2_FW_SINCE(2, 2, 9, 22, 0x899u, 0x88du), discard_failed, discard_failed_short);
+        log0(2u, discard_fn, G2_FW_SINCE(2, 3, 2, 14, 2225u, G2_FW_SINCE(2, 2, 9, 22, 0x899u, 0x88du)), discard_failed, discard_failed_short);
 }
 
 /* Loads FIFO entry base_index into container c. Returns 1 on success. */
@@ -448,7 +448,7 @@ uint32_t onboarding_news_scroll_load_next_available_news_50c314(g2_onboarding_ne
     ok = onboarding_news_fifo_peek_50b19a(&g2_onboarding_news_record_20061110, (uint16_t)base_index);
     (void)osMutexRelease(g2_onboarding_mutex);
     if (ok == 0u) {
-        log1(2u, load_next_fn, G2_FW_SINCE(2, 2, 9, 22, 0x8bcu, 0x8b0u), load_next_failed, load_next_failed_short, (uint32_t)base_index);
+        log1(2u, load_next_fn, G2_FW_SINCE(2, 3, 2, 14, 2260u, G2_FW_SINCE(2, 2, 9, 22, 0x8bcu, 0x8b0u)), load_next_failed, load_next_failed_short, (uint32_t)base_index);
         return 0u;
     }
     onboarding_news_scroll_load_news_data_50b438(c, base_index);
@@ -474,7 +474,7 @@ int32_t onboarding_news_scroll_clamp_target_y_50c3f4(void *scroll_obj, int32_t t
     if (scroll_obj == NULL)
         return target_y;
     if (audio_terminal_ui_object_valid_43e2ea(scroll_obj) == 0u) {
-        log0(2u, clamp_fn, G2_FW_SINCE(2, 2, 9, 22, 0x8d5u, 0x8c9u), clamp_invalid, clamp_invalid_short);
+        log0(2u, clamp_fn, G2_FW_SINCE(2, 3, 2, 14, 2285u, G2_FW_SINCE(2, 2, 9, 22, 0x8d5u, 0x8c9u)), clamp_invalid, clamp_invalid_short);
         return target_y;
     }
     y = audio_uart_lv_obj_y_44e498(scroll_obj);
@@ -526,7 +526,7 @@ uint32_t onboarding_news_scroll_can_scroll_down_50c528(void)
     int32_t index;
 
     if (c == NULL) {
-        log0(2u, down_fn, G2_FW_SINCE(2, 2, 9, 22, 0x927u, 0x91bu), down_none, down_none_short);
+        log0(2u, down_fn, G2_FW_SINCE(2, 3, 2, 14, 2367u, G2_FW_SINCE(2, 2, 9, 22, 0x927u, 0x91bu)), down_none, down_none_short);
         return 0u;
     }
     if (c->data_loaded == 0u) {
@@ -534,10 +534,10 @@ uint32_t onboarding_news_scroll_can_scroll_down_50c528(void)
         if (index < 0)
             return 0u;
         if (onboarding_news_scroll_load_next_available_news_50c314(c, index) == 0u) {
-            log1(2u, down_fn, G2_FW_SINCE(2, 2, 9, 22, 0x938u, 0x92cu), down_failed, down_failed_short, (uint32_t)index);
+            log1(2u, down_fn, G2_FW_SINCE(2, 3, 2, 14, 2384u, G2_FW_SINCE(2, 2, 9, 22, 0x938u, 0x92cu)), down_failed, down_failed_short, (uint32_t)index);
             return 0u;
         }
-        log1(3u, down_fn, G2_FW_SINCE(2, 2, 9, 22, 0x935u, 0x929u), down_loaded, down_loaded_short, (uint32_t)index);
+        log1(3u, down_fn, G2_FW_SINCE(2, 3, 2, 14, 2381u, G2_FW_SINCE(2, 2, 9, 22, 0x935u, 0x929u)), down_loaded, down_loaded_short, (uint32_t)index);
     }
     return c->data_loaded != 0u ? 1u : 0u;
 }
@@ -547,7 +547,7 @@ uint32_t onboarding_news_scroll_can_scroll_up_50c654(void)
     g2_onboarding_news_container_t *c = onboarding_news_find_container_at_50c476(NEWS_POS_PREV);
 
     if (c == NULL) {
-        log0(2u, up_fn, G2_FW_SINCE(2, 2, 9, 22, 0x954u, 0x948u), up_none, up_none_short);
+        log0(2u, up_fn, G2_FW_SINCE(2, 3, 2, 14, 2412u, G2_FW_SINCE(2, 2, 9, 22, 0x954u, 0x948u)), up_none, up_none_short);
         return 0u;
     }
     return c->data_loaded;
@@ -564,7 +564,7 @@ void onboarding_news_scroll_reset_content_position_50c6e2(g2_onboarding_news_con
     if (c == NULL || c->data_loaded == 0u || c->content_scroll == NULL)
         return;
     if (audio_terminal_ui_object_valid_43e2ea(c->content_scroll) == 0u) {
-        log0(2u, reset_fn, G2_FW_SINCE(2, 2, 9, 22, 0x97au, 0x96eu), reset_invalid, reset_invalid_short);
+        log0(2u, reset_fn, G2_FW_SINCE(2, 3, 2, 14, 2450u, G2_FW_SINCE(2, 2, 9, 22, 0x97au, 0x96eu)), reset_invalid, reset_invalid_short);
         c->content_scroll = NULL;
         return;
     }

@@ -361,21 +361,21 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
 
     if (event >= TP_UI_EVENTS) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 9, 22, 0x1cfu, G2_FW_SINCE(2, 2, 7, 14, 0xdeu, 0xf6u)), ev_invalid, event);
+            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 3, 2, 14, 466u, G2_FW_SINCE(2, 2, 9, 22, 0x1cfu, G2_FW_SINCE(2, 2, 7, 14, 0xdeu, 0xf6u))), ev_invalid, event);
         if (log_compressed_on())
             (void)compress_log_output(0x04400000u, ev_invalid_short, ev_invalid_short, event);
         return;
     }
     if (event == TP_UI_EV_ELAPSED) {
         if (log_extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 9, 22, 0x1d4u, G2_FW_SINCE(2, 2, 7, 14, 0xe3u, 0xfbu)), ev_fmt, TP_UI_EV_ELAPSED,
+            audio_log_extended(4u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 3, 2, 14, 471u, G2_FW_SINCE(2, 2, 9, 22, 0x1d4u, G2_FW_SINCE(2, 2, 7, 14, 0xe3u, 0xfbu))), ev_fmt, TP_UI_EV_ELAPSED,
                                teleprompt_ui_event_name_5540d6(TP_UI_EV_ELAPSED));
         if (log_compressed_on())
             (void)compress_log_output(0x10800000u, ev_fmt_short, ev_fmt_short, TP_UI_EV_ELAPSED,
                                       teleprompt_ui_event_name_5540d6(TP_UI_EV_ELAPSED));
     } else {
         if (log_extended_on())
-            audio_log_extended(3u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 9, 22, 0x1d6u, G2_FW_SINCE(2, 2, 7, 14, 0xe5u, 0xfdu)), ev_fmt, event,
+            audio_log_extended(3u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 3, 2, 14, 473u, G2_FW_SINCE(2, 2, 9, 22, 0x1d6u, G2_FW_SINCE(2, 2, 7, 14, 0xe5u, 0xfdu))), ev_fmt, event,
                                teleprompt_ui_event_name_5540d6(event));
         if (log_compressed_on())
             (void)compress_log_output(0x0c800000u, ev_fmt_short, ev_fmt_short, event,
@@ -383,7 +383,7 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
     }
     if (ui->state >= TP_UI_STATES) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 9, 22, 0x1dbu, G2_FW_SINCE(2, 2, 7, 14, 0xeau, 0x102u)), st_invalid, ui->state);
+            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 3, 2, 14, 478u, G2_FW_SINCE(2, 2, 9, 22, 0x1dbu, G2_FW_SINCE(2, 2, 7, 14, 0xeau, 0x102u))), st_invalid, ui->state);
         if (log_compressed_on())
             (void)compress_log_output(0x04400000u, st_invalid_short, st_invalid_short, ui->state);
         return;
@@ -402,7 +402,7 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
     }
     if (entry->action(ui->state, arg) != 0) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 9, 22, 0x1fau, G2_FW_SINCE(2, 2, 7, 14, 0x109u, 0x121u)), act_fail);
+            audio_log_extended(1u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 3, 2, 14, 509u, G2_FW_SINCE(2, 2, 9, 22, 0x1fau, G2_FW_SINCE(2, 2, 7, 14, 0x109u, 0x121u))), act_fail);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, act_fail_short, act_fail_short);
         return;
@@ -410,7 +410,7 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
     uint8_t from = ui->state;
     if (from != entry->next_state) {
         if (log_extended_on())
-            audio_log_extended(3u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 9, 22, 0x1f3u, G2_FW_SINCE(2, 2, 7, 14, 0x102u, 0x11au)), st_change, ui->state,
+            audio_log_extended(3u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 3, 2, 14, 502u, G2_FW_SINCE(2, 2, 9, 22, 0x1f3u, G2_FW_SINCE(2, 2, 7, 14, 0x102u, 0x11au))), st_change, ui->state,
                                teleprompt_ui_state_name_5540bc(ui->state), entry->next_state,
                                teleprompt_ui_state_name_5540bc(entry->next_state));
         if (log_compressed_on())
@@ -643,7 +643,7 @@ void teleprompt_menu_cb_56d198(int32_t mode, void *slot)
     if (master != 0u && g2_teleprompt_ui_window.mode_req != 0u) {
         (void)APP_PbTxEncodeModeSwitchRequest((uint8_t)mode);
         if (log_extended_on())
-            audio_log_extended(3u, module_tag, source_file, fn_menu_cb, 0x14eu, m_menu_cb, mode);
+            audio_log_extended(3u, module_tag, source_file, fn_menu_cb, G2_FW_SINCE(2, 3, 2, 14, 336u, 0x14eu), m_menu_cb, mode);
         if (log_compressed_on())
             (void)compress_log_output(0x0c400000u, s_menu_cb, s_menu_cb, mode);
     }
@@ -657,7 +657,7 @@ void teleprompt_ui_init_55448e(void *parent)
 
     if (parent == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_init, G2_FW_SINCE(2, 2, 9, 22, 0x206u, G2_FW_SINCE(2, 2, 7, 14, 0x115u, 0x12du)), parent_null);
+            audio_log_extended(1u, module_tag, source_file, fn_init, G2_FW_SINCE(2, 3, 2, 14, 521u, G2_FW_SINCE(2, 2, 9, 22, 0x206u, G2_FW_SINCE(2, 2, 7, 14, 0x115u, 0x12du))), parent_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, parent_null_short, parent_null_short);
         return;
@@ -689,7 +689,7 @@ void teleprompt_ui_init_55448e(void *parent)
     teleprompt_timer_mgr_init_589152();
     audio_terminal_list_anim_init_58966c();
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_init, G2_FW_SINCE(2, 2, 9, 22, 0x22bu, G2_FW_SINCE(2, 2, 7, 14, 0x140u, 0x158u)), init_done);
+        audio_log_extended(3u, module_tag, source_file, fn_init, G2_FW_SINCE(2, 3, 2, 14, 558u, G2_FW_SINCE(2, 2, 9, 22, 0x22bu, G2_FW_SINCE(2, 2, 7, 14, 0x140u, 0x158u))), init_done);
     if (log_compressed_on())
         (void)compress_log_output(0x0c000000u, init_done_short, init_done_short);
 }
@@ -705,7 +705,7 @@ void teleprompt_ui_deinit_55462e(void)
     audio_terminal_ui_stop_voice_5896b4();
     (void)aeabi_memset_43c0e4(&g2_teleprompt_ui_window, sizeof(g2_teleprompt_ui_window), 0);
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_deinit, G2_FW_SINCE(2, 2, 9, 22, 0x23au, G2_FW_SINCE(2, 2, 7, 14, 0x14eu, 0x166u)), deinit_done);
+        audio_log_extended(3u, module_tag, source_file, fn_deinit, G2_FW_SINCE(2, 3, 2, 14, 573u, G2_FW_SINCE(2, 2, 9, 22, 0x23au, G2_FW_SINCE(2, 2, 7, 14, 0x14eu, 0x166u))), deinit_done);
     if (log_compressed_on())
         (void)compress_log_output(0x0c000000u, deinit_done_short, deinit_done_short);
 }
@@ -732,7 +732,7 @@ int32_t common_ui_get_scroll_y_5546be(void *obj, int32_t offset, int32_t speed, 
 
     if (obj == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x25bu, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x187u)), scroll_null);
+            audio_log_extended(1u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 3, 2, 14, 606u, G2_FW_SINCE(2, 2, 9, 22, 0x25bu, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x187u))), scroll_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, scroll_null_short, scroll_null_short);
         return 0;
@@ -753,28 +753,28 @@ int32_t common_ui_get_scroll_y_5546be(void *obj, int32_t offset, int32_t speed, 
         target = current;
 
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x27cu, G2_FW_SINCE(2, 2, 7, 14, 0x190u, 0x1a8u)), scroll_fmt, offset, speed, current,
+        audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 3, 2, 14, 639u, G2_FW_SINCE(2, 2, 9, 22, 0x27cu, G2_FW_SINCE(2, 2, 7, 14, 0x190u, 0x1a8u))), scroll_fmt, offset, speed, current,
                            max, target);
     if (log_compressed_on())
         (void)compress_log_output(0x11400000u, scroll_fmt_short, scroll_fmt_short, offset, speed, current, max,
                                   target);
     if (max < 1) {
         if (log_extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x27eu, G2_FW_SINCE(2, 2, 7, 14, 0x192u, 0x1aau)), no_scroll);
+            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 3, 2, 14, 641u, G2_FW_SINCE(2, 2, 9, 22, 0x27eu, G2_FW_SINCE(2, 2, 7, 14, 0x192u, 0x1aau))), no_scroll);
         if (log_compressed_on())
             (void)compress_log_output(0x10000000u, no_scroll_short, no_scroll_short);
         return 0;
     }
     if (target < 0) {
         if (log_extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x284u, G2_FW_SINCE(2, 2, 7, 14, 0x198u, 0x1b0u)), clamp_min, target);
+            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 3, 2, 14, 647u, G2_FW_SINCE(2, 2, 9, 22, 0x284u, G2_FW_SINCE(2, 2, 7, 14, 0x198u, 0x1b0u))), clamp_min, target);
         if (log_compressed_on())
             (void)compress_log_output(0x10400000u, clamp_min_short, clamp_min_short, target);
         return 0;
     }
     if (max < target) {
         if (log_extended_on())
-            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 2, 9, 22, 0x289u, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x1b5u)), clamp_max, target, max);
+            audio_log_extended(4u, module_tag, source_file, fn_get_scroll_y, G2_FW_SINCE(2, 3, 2, 14, 652u, G2_FW_SINCE(2, 2, 9, 22, 0x289u, G2_FW_SINCE(2, 2, 7, 14, 0x19du, 0x1b5u))), clamp_max, target, max);
         if (log_compressed_on())
             (void)compress_log_output(0x10800000u, clamp_max_short, clamp_max_short, target, max);
         return max;
@@ -1018,7 +1018,7 @@ void teleprompt_ui_scroll_bar_set_value_55a734(int32_t top)
     if (y < 0)
         y = 0;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_bar_update, G2_FW_SINCE(2, 2, 9, 22, 0x313u, 0x227u), bar_update_fmt, top,
+        audio_log_extended(4u, module_tag, source_file, fn_bar_update, G2_FW_SINCE(2, 3, 2, 14, 790u, G2_FW_SINCE(2, 2, 9, 22, 0x313u, 0x227u)), bar_update_fmt, top,
                            ctrl->total_lines, visible, scrollable, y, travel);
     if (log_compressed_on())
         (void)compress_log_output(0x11800000u, bar_update_fmt_short, bar_update_fmt_short, top,
@@ -1087,7 +1087,7 @@ int32_t teleprompt_ui_get_scroll_y_by_offset_55a538(void *obj, int32_t offset, i
 
     if (obj == NULL || ui->line_box == NULL) {
         if (log_extended_on())
-            audio_log_extended(1u, module_tag, source_file, fn_by_offset, G2_FW_SINCE(2, 2, 9, 22, 0x29fu, 0x1b3u), by_offset_null);
+            audio_log_extended(1u, module_tag, source_file, fn_by_offset, G2_FW_SINCE(2, 3, 2, 14, 674u, G2_FW_SINCE(2, 2, 9, 22, 0x29fu, 0x1b3u)), by_offset_null);
         if (log_compressed_on())
             (void)compress_log_output(0x04000000u, by_offset_null_short, by_offset_null_short);
         return 0;
@@ -1113,7 +1113,7 @@ int32_t teleprompt_ui_get_scroll_y_by_offset_55a538(void *obj, int32_t offset, i
     if (max < target)
         target = max;
     if (log_extended_on())
-        audio_log_extended(4u, module_tag, source_file, fn_by_offset, G2_FW_SINCE(2, 2, 9, 22, 0x2c3u, 0x1d7u), by_offset_fmt, offset, speed, base, max,
+        audio_log_extended(4u, module_tag, source_file, fn_by_offset, G2_FW_SINCE(2, 3, 2, 14, 710u, G2_FW_SINCE(2, 2, 9, 22, 0x2c3u, 0x1d7u)), by_offset_fmt, offset, speed, base, max,
                            target);
     if (log_compressed_on())
         (void)compress_log_output(0x11400000u, by_offset_fmt_short, by_offset_fmt_short, offset, speed, base, max,
@@ -1277,7 +1277,7 @@ void teleprompt_ui_scroll_sync_send_5553c8(void)
     sync.mode = 0u;
 #endif
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_sync_send, G2_FW_SINCE(2, 2, 9, 22, 0x3fau, 0x30fu), sync2_fmt, sync.page_id, sync.line_id);
+        audio_log_extended(3u, module_tag, source_file, fn_sync_send, G2_FW_SINCE(2, 3, 2, 14, 1021u, G2_FW_SINCE(2, 2, 9, 22, 0x3fau, 0x30fu)), sync2_fmt, sync.page_id, sync.line_id);
     if (log_compressed_on())
         (void)compress_log_output(0x0c800000u, sync2_fmt_short, sync2_fmt_short, sync.page_id, sync.line_id);
     APP_PbTxEncodeScrollSync(&sync);

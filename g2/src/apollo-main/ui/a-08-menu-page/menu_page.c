@@ -248,7 +248,7 @@ void menu_page_mutex_lock_46018e(void)
 {
     if (g2_menu_page_mutex == NULL) {
         /* "menu_lock_data: mutex is NULL" ROM 0x762210 / 0x73ff20 */
-        MENU_LOG(fn_lock, 1u, G2_FW_SINCE(2, 2, 10, 10, 79u, G2_FW_SINCE(2, 2, 9, 22, 0x50u, 0x4du)), 0x04000000u, "menu_lock_data: mutex is NULL");
+        MENU_LOG(fn_lock, 1u, G2_FW_SINCE(2, 3, 2, 14, 82u, G2_FW_SINCE(2, 2, 10, 10, 79u, G2_FW_SINCE(2, 2, 9, 22, 0x50u, 0x4du))), 0x04000000u, "menu_lock_data: mutex is NULL");
         return;
     }
     (void)osMutexAcquire(g2_menu_page_mutex, 0xffffffffu);
@@ -259,7 +259,7 @@ void menu_page_mutex_unlock_4601ea(void)
 {
     if (g2_menu_page_mutex == NULL) {
         /* ROM 0x762230 / 0x73ff4c */
-        MENU_LOG(fn_unlock, 1u, G2_FW_SINCE(2, 2, 10, 10, 88u, G2_FW_SINCE(2, 2, 9, 22, 0x59u, 0x56u)), 0x04000000u, "menu_unlock_data: mutex is NULL");
+        MENU_LOG(fn_unlock, 1u, G2_FW_SINCE(2, 3, 2, 14, 91u, G2_FW_SINCE(2, 2, 10, 10, 88u, G2_FW_SINCE(2, 2, 9, 22, 0x59u, 0x56u))), 0x04000000u, "menu_unlock_data: mutex is NULL");
         return;
     }
     (void)osMutexRelease(g2_menu_page_mutex);
@@ -323,7 +323,7 @@ void menu_set_anim_time_46036a(uint8_t anim_time)
 void resume_menu_anim_time_460374(void)
 {
     /* ROM 0x76e018 / 0x74b234 */
-    MENU_LOG(fn_resume, 3u, G2_FW_SINCE(2, 3, 0, 24, 939u, G2_FW_SINCE(2, 2, 10, 10, 938u, G2_FW_SINCE(2, 2, 9, 22, 0x3abu, 0x117u))), 0x0c400000u, "resume menu anim time to %d", MENU_ANIM_TIME_RESUME);
+    MENU_LOG(fn_resume, 3u, G2_FW_SINCE(2, 3, 2, 14, 954u, G2_FW_SINCE(2, 3, 0, 24, 939u, G2_FW_SINCE(2, 2, 10, 10, 938u, G2_FW_SINCE(2, 2, 9, 22, 0x3abu, 0x117u)))), 0x0c400000u, "resume menu anim time to %d", MENU_ANIM_TIME_RESUME);
     audio_uart_registry_context_20002ca8.anim_time = MENU_ANIM_TIME_RESUME;
     if (audio_uart_display_audio_handle != 0u) {
         g2_page_entry_t *entry = (g2_page_entry_t *)audio_uart_display_audio_find_45f840(
@@ -331,7 +331,7 @@ void resume_menu_anim_time_460374(void)
         if (entry != NULL) {
             entry->anim_time = MENU_ANIM_TIME_RESUME;
             /* ROM 0x74b25c / 0x72ab14 */
-            MENU_LOG(fn_resume, 4u, G2_FW_SINCE(2, 3, 0, 24, 947u, G2_FW_SINCE(2, 2, 10, 10, 946u, G2_FW_SINCE(2, 2, 9, 22, 0x3b3u, 0x11fu))), 0x10000000u, "update registered page anim_time to 250");
+            MENU_LOG(fn_resume, 4u, G2_FW_SINCE(2, 3, 2, 14, 962u, G2_FW_SINCE(2, 3, 0, 24, 947u, G2_FW_SINCE(2, 2, 10, 10, 946u, G2_FW_SINCE(2, 2, 9, 22, 0x3b3u, 0x11fu)))), 0x10000000u, "update registered page anim_time to 250");
         }
     }
 }
@@ -384,7 +384,7 @@ uint32_t menu_response_info_cmd_4604c2(uint8_t magic_random, uint8_t status)
     (void)audio_uart_display_area_copy_439c04(&stream, &tmp, sizeof stream);
     if (audio_pb_encode(&stream, g2_menu_pb_msgdesc, msg) == 0u) {
         /* ROM 0x73ff78 / 0x720360 */
-        MENU_LOG(fn_response, 1u, G2_FW_SINCE(2, 3, 0, 24, 987u, G2_FW_SINCE(2, 2, 10, 10, 986u, G2_FW_SINCE(2, 2, 9, 22, 0x3dbu, 0x147u))), 0x04000000u, "menu page response info cmd encode failed");
+        MENU_LOG(fn_response, 1u, G2_FW_SINCE(2, 3, 2, 14, 1002u, G2_FW_SINCE(2, 3, 0, 24, 987u, G2_FW_SINCE(2, 2, 10, 10, 986u, G2_FW_SINCE(2, 2, 9, 22, 0x3dbu, 0x147u)))), 0x04000000u, "menu page response info cmd encode failed");
         return 0u;
     }
     return Thread_MsgPbTxByBle(1u, 3u, g2_menu_encode_buffer, (uint16_t)stream.bytes_written);
@@ -400,7 +400,7 @@ void menu_configure_value_save_to_flash_460580(void)
     MENU_LOG(fn_save, 3u, G2_FW_SINCE(2, 3, 2, 14, 1020u, G2_FW_SINCE(2, 3, 0, 24, 1005u, G2_FW_SINCE(2, 2, 10, 10, 1004u, G2_FW_SINCE(2, 2, 9, 22, 0x3edu, 0x158u)))), 0x0c000000u, "MenuConfigureValueSaveToFlash");
     if (SVC_KvdbWriteMenuConfigureValue() != 0) {
         /* ROM 0x74b284 / 0x735594 */
-        MENU_LOG(fn_save, 1u, G2_FW_SINCE(2, 3, 0, 24, 1008u, G2_FW_SINCE(2, 2, 10, 10, 1007u, G2_FW_SINCE(2, 2, 9, 22, 0x3f0u, 0x15bu))), 0x04000000u, "MenuConfigureValueSaveToFlash failed");
+        MENU_LOG(fn_save, 1u, G2_FW_SINCE(2, 3, 2, 14, 1023u, G2_FW_SINCE(2, 3, 0, 24, 1008u, G2_FW_SINCE(2, 2, 10, 10, 1007u, G2_FW_SINCE(2, 2, 9, 22, 0x3f0u, 0x15bu)))), 0x04000000u, "MenuConfigureValueSaveToFlash failed");
     }
     g2_menu_configure_dirty = 0;
 }
@@ -413,17 +413,17 @@ void menu_configure_value_save_to_flash_460580(void)
 uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data, uint32_t len)
 {
     /* ROM 0x762290 / 0x74b2ac */
-    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 0, 24, 1058u, G2_FW_SINCE(2, 2, 10, 10, 1057u, G2_FW_SINCE(2, 2, 9, 22, 0x422u, 0x182u))), 0x10400000u, "menu page recv data len = %d", len);
+    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 2, 14, 1073u, G2_FW_SINCE(2, 3, 0, 24, 1058u, G2_FW_SINCE(2, 2, 10, 10, 1057u, G2_FW_SINCE(2, 2, 9, 22, 0x422u, 0x182u)))), 0x10400000u, "menu page recv data len = %d", len);
     menu_page_mutex_init_460178();
 
     if (source == MENU_SRC_UI) {
         /* ROM 0x74b2d4 / 0x72ab48 */
-        MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 0, 24, 1061u, G2_FW_SINCE(2, 2, 10, 10, 1060u, G2_FW_SINCE(2, 2, 9, 22, 0x425u, 0x185u))), 0x10400000u, "menu page recv data from UI, len = %d", len);
+        MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 2, 14, 1076u, G2_FW_SINCE(2, 3, 0, 24, 1061u, G2_FW_SINCE(2, 2, 10, 10, 1060u, G2_FW_SINCE(2, 2, 9, 22, 0x425u, 0x185u)))), 0x10400000u, "menu page recv data from UI, len = %d", len);
         if (len == 2u) {
             uint8_t anim_time = data[1];
             if (data[0] == 0u) {
                 /* ROM 0x76e050 / 0x75699c */
-                MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 0, 24, 1067u, G2_FW_SINCE(2, 2, 10, 10, 1066u, G2_FW_SINCE(2, 2, 9, 22, 0x42bu, 0x18bu))), 0x10400000u, "set menu anim time to %d", anim_time);
+                MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 2, 14, 1082u, G2_FW_SINCE(2, 3, 0, 24, 1067u, G2_FW_SINCE(2, 2, 10, 10, 1066u, G2_FW_SINCE(2, 2, 9, 22, 0x42bu, 0x18bu)))), 0x10400000u, "set menu anim time to %d", anim_time);
                 menu_set_anim_time_46036a(anim_time);
             }
         }
@@ -433,7 +433,7 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
         return 0u;
 
     /* ROM 0x74b2fc / 0x72ab7c */
-    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 0, 24, 1075u, G2_FW_SINCE(2, 2, 10, 10, 1074u, G2_FW_SINCE(2, 2, 9, 22, 0x433u, 0x193u))), 0x10400000u, "menu page recv data from BLE, len = %d", len);
+    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 2, 14, 1090u, G2_FW_SINCE(2, 3, 0, 24, 1075u, G2_FW_SINCE(2, 2, 10, 10, 1074u, G2_FW_SINCE(2, 2, 9, 22, 0x433u, 0x193u)))), 0x10400000u, "menu page recv data from BLE, len = %d", len);
     g2_menu_pb_msg_t *msg = &g2_menu_decode_msg;
     g2_pb_istream_t tmp;
     g2_pb_istream_t stream;
@@ -442,7 +442,7 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
     (void)audio_uart_display_area_copy_439c04(&stream, &tmp, sizeof stream);
     if ((uint8_t)audio_uart_pb_decode(&stream, g2_menu_pb_msgdesc, msg) == 0u) {
         /* ROM 0x7569c0 / 0x73ffd0 */
-        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 0, 24, 1080u, G2_FW_SINCE(2, 2, 10, 10, 1079u, G2_FW_SINCE(2, 2, 9, 22, 0x438u, 0x198u))), 0x04400000u, "menu protobuf decode failed: %s\n",
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 2, 14, 1095u, G2_FW_SINCE(2, 3, 0, 24, 1080u, G2_FW_SINCE(2, 2, 10, 10, 1079u, G2_FW_SINCE(2, 2, 9, 22, 0x438u, 0x198u)))), 0x04400000u, "menu protobuf decode failed: %s\n",
                  stream.errmsg != NULL ? stream.errmsg : str_none);
         return 0xffffffffu;
     }
@@ -451,18 +451,18 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
     uint8_t magic = msg->magic_random;
     uint16_t which = msg->which_msg_ctx;
     /* ROM 0x6ee418 / 0x6e4220 */
-    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 0, 24, 1086u, G2_FW_SINCE(2, 2, 10, 10, 1085u, G2_FW_SINCE(2, 2, 9, 22, 0x43eu, 0x19eu))), 0x10c00000u,
+    MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 2, 14, 1101u, G2_FW_SINCE(2, 3, 0, 24, 1086u, G2_FW_SINCE(2, 2, 10, 10, 1085u, G2_FW_SINCE(2, 2, 9, 22, 0x43eu, 0x19eu)))), 0x10c00000u,
              "menu page recv data from BLE, cmd = %d, magicRandom = %d, which_Msg_Ctx = %d",
              cmd, magic, which);
     if (cmd != 0u) {
         /* ROM 0x7355f4 / 0x7163a8 */
-        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 0, 24, 1149u, G2_FW_SINCE(2, 2, 10, 10, 1140u, G2_FW_SINCE(2, 2, 9, 22, 0x475u, 0x1cfu))), 0x04400000u, "menu page recv data from BLE, unknown cmd = %d", cmd);
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 2, 14, 1164u, G2_FW_SINCE(2, 3, 0, 24, 1149u, G2_FW_SINCE(2, 2, 10, 10, 1140u, G2_FW_SINCE(2, 2, 9, 22, 0x475u, 0x1cfu)))), 0x04400000u, "menu page recv data from BLE, unknown cmd = %d", cmd);
         return 0u;
     }
     if (which != MENU_CTX_SEND_DATA) {
         (void)menu_response_info_cmd_4604c2(magic, 1u);
         /* ROM 0x6e8a88 / 0x6ddc54 */
-        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 0, 24, 1143u, G2_FW_SINCE(2, 2, 10, 10, 1134u, G2_FW_SINCE(2, 2, 9, 22, 0x46fu, 0x1c9u))), 0x04400000u,
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 2, 14, 1158u, G2_FW_SINCE(2, 3, 0, 24, 1143u, G2_FW_SINCE(2, 2, 10, 10, 1134u, G2_FW_SINCE(2, 2, 9, 22, 0x46fu, 0x1c9u)))), 0x04400000u,
                  "menu page recv data from BLE, which_Msg_Ctx is not sendData_tag, which_Msg_Ctx = %d",
                  which);
         return 0xffffffffu;
@@ -470,7 +470,7 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
 
     if (msg->ctx.send_data.item_count != msg->ctx.send_data.item_total_num) {
         /* ROM 0x6db100 / 0x6d7a44 */
-        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 0, 24, 1094u, G2_FW_SINCE(2, 2, 10, 10, 1093u, G2_FW_SINCE(2, 2, 9, 22, 0x446u, 0x1a6u))), 0x04800000u,
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 2, 14, 1109u, G2_FW_SINCE(2, 3, 0, 24, 1094u, G2_FW_SINCE(2, 2, 10, 10, 1093u, G2_FW_SINCE(2, 2, 9, 22, 0x446u, 0x1a6u)))), 0x04800000u,
                  "menu page recv data from BLE, item_count != item_total_num, item_count = %d, item_total_num = %d",
                  msg->ctx.send_data.item_count, msg->ctx.send_data.item_total_num);
         (void)menu_response_info_cmd_4604c2(magic, 1u);
@@ -479,7 +479,7 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     if (msg->ctx.send_data.item_count == 0u) {
         /* 2.2.9.22 0x4640ec: ROM 'menu page recv data from BLE, item_count == 0, reject' */
-        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 0, 24, 1100u, G2_FW_SINCE(2, 2, 10, 10, 1099u, 1100u)), 0x04000000u, "menu page recv data from BLE, item_count == 0, reject");
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 2, 14, 1115u, G2_FW_SINCE(2, 3, 0, 24, 1100u, G2_FW_SINCE(2, 2, 10, 10, 1099u, 1100u))), 0x04000000u, "menu page recv data from BLE, item_count == 0, reject");
         (void)menu_response_info_cmd_4604c2(magic, 1u);
         return 0xffffffffu;
     }
@@ -500,19 +500,19 @@ uint32_t audio_uart_registry_callback_460638(int32_t source, const uint8_t *data
             (void)audio_queue_copy_bytes(dst->text, src->text_name, g2_log_module_length(src->text_name));
         } else if (menu_builtin_app_info_get_460450(src->app_id, &dst->icon, dst->text,
                                                     &dst->text_res, &dst->app_type) != 0) {
-            MENU_LOG(fn_handler, 2u, 1113u, 0x08400000u,
+            MENU_LOG(fn_handler, 2u, G2_FW_SINCE(2, 3, 2, 14, 1128u, 1113u), 0x08400000u,
                      "menu page recv data from BLE, builtin app not registered, skip app_id = %d", src->app_id);
             continue;
         } else {
-            MENU_LOG(fn_handler, 4u, 1116u, 0x10400000u, "builtin app registered, app_id = %d", src->app_id);
+            MENU_LOG(fn_handler, 4u, G2_FW_SINCE(2, 3, 2, 14, 1131u, 1116u), 0x10400000u, "builtin app registered, app_id = %d", src->app_id);
             dst->app_id = src->app_id;
         }
-        MENU_LOG(fn_handler, 3u, 1125u, 0x0cc00000u, "text = %s,app_id = %d,app_type = %d",
+        MENU_LOG(fn_handler, 3u, G2_FW_SINCE(2, 3, 2, 14, 1140u, 1125u), 0x0cc00000u, "text = %s,app_id = %d,app_type = %d",
                  ITEM_TEXT(dst), dst->app_id, dst->app_type);
         kept++;
     }
     if (kept == 0) {
-        MENU_LOG(fn_handler, 1u, 1130u, 0x04000000u,
+        MENU_LOG(fn_handler, 1u, G2_FW_SINCE(2, 3, 2, 14, 1145u, 1130u), 0x04000000u,
                  "menu page recv data from BLE, no valid item after filtering, reject");
         menu_page_mutex_unlock_4601ea();
         (void)menu_response_info_cmd_4604c2(magic, 1u);
@@ -574,7 +574,7 @@ int32_t menu_calculate_scroll_position_for_item_460d6c(int32_t item_index)
     if (target < 0)
         target = 0;
     /* ROM 0x6e8adc / 0x6ddcb4 */
-    MENU_LOG(fn_calc, 4u, G2_FW_SINCE(2, 3, 0, 24, 1191u, G2_FW_SINCE(2, 2, 10, 10, 1182u, G2_FW_SINCE(2, 2, 9, 22, 0x49fu, 0x1f9u))), 0x11000000u,
+    MENU_LOG(fn_calc, 4u, G2_FW_SINCE(2, 3, 2, 14, 1206u, G2_FW_SINCE(2, 3, 0, 24, 1191u, G2_FW_SINCE(2, 2, 10, 10, 1182u, G2_FW_SINCE(2, 2, 9, 22, 0x49fu, 0x1f9u)))), 0x11000000u,
              "Calculate scroll: item_index=%d, scroll_offset=%d, target_scroll=%d, max_scroll=%d",
              item_index, g2_menu_scroll_offset, target, max_scroll);
     return target;
@@ -619,7 +619,7 @@ void menu_scroll_anim_complete_cb_460e24(void)
     int32_t scroll = audio_uart_lv_scroll_top_44e4aa(g2_menu_list_obj);
     int32_t expected = menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index);
     /* ROM 0x7163e4 / 0x6fb4ec */
-    MENU_LOG(fn_scroll_done, 4u, G2_FW_SINCE(2, 3, 0, 24, 1202u, G2_FW_SINCE(2, 2, 10, 10, 1193u, G2_FW_SINCE(2, 2, 9, 22, 0x4aau, 0x204u))), 0x11000000u,
+    MENU_LOG(fn_scroll_done, 4u, G2_FW_SINCE(2, 3, 2, 14, 1217u, G2_FW_SINCE(2, 3, 0, 24, 1202u, G2_FW_SINCE(2, 2, 10, 10, 1193u, G2_FW_SINCE(2, 2, 9, 22, 0x4aau, 0x204u)))), 0x11000000u,
              "Animation complete: index=%d (%s), scroll=%d, expected=%d",
              g2_menu_current_index, ITEM_TEXT(&g2_menu_display_items[g2_menu_current_index]),
              scroll, expected);
@@ -694,7 +694,7 @@ void menu_focus_change_anim_ready_cb_4611d6(void *anim)
 {
     (void)anim;
     /* ROM 0x7622f0 / 0x740054 */
-    MENU_LOG(fn_focus_done, 4u, G2_FW_SINCE(2, 3, 0, 24, 1271u, G2_FW_SINCE(2, 2, 10, 10, 1262u, G2_FW_SINCE(2, 2, 9, 22, 0x4efu, 0x272u))), 0x10000000u, "Focus change animation complete");
+    MENU_LOG(fn_focus_done, 4u, G2_FW_SINCE(2, 3, 2, 14, 1287u, G2_FW_SINCE(2, 3, 0, 24, 1271u, G2_FW_SINCE(2, 2, 10, 10, 1262u, G2_FW_SINCE(2, 2, 9, 22, 0x4efu, 0x272u)))), 0x10000000u, "Focus change animation complete");
     g2_menu_anim_in_progress = 0u;
     if (!menu_event_fifo_is_empty_4602b6()) {
         uint8_t event[10];
@@ -909,7 +909,7 @@ g2_menu_sub_state_922_t *menu_sub_state_get_462dd2(const g2_menu_node_922_t *nod
             return &g2_menu_sub_states_922[i];
         }
     }
-    MENU_LOG(fn_sub_state_get, 2u, G2_FW_SINCE(2, 3, 0, 24, 456u, G2_FW_SINCE(2, 2, 10, 10, 455u, 456u)), 0x08000000u, "menu_sub_state_get: table full, reuse slot 0");
+    MENU_LOG(fn_sub_state_get, 2u, G2_FW_SINCE(2, 3, 2, 14, 470u, G2_FW_SINCE(2, 3, 0, 24, 456u, G2_FW_SINCE(2, 2, 10, 10, 455u, 456u))), 0x08000000u, "menu_sub_state_get: table full, reuse slot 0");
     menu_sub_state_fresh(&g2_menu_sub_states_922[0], node);
     return &g2_menu_sub_states_922[0];
 }
@@ -967,12 +967,12 @@ void menu_session_realign_462fb4(void)
 {
     menu_event_fifo_reset_460344();
     if (menu_sub_states_any_loading_462f28() != 0u) {
-        MENU_LOG(fn_session_realign, 2u, G2_FW_SINCE(2, 3, 0, 24, 600u, G2_FW_SINCE(2, 2, 10, 10, 599u, 600u)), 0x08400000u,
+        MENU_LOG(fn_session_realign, 2u, G2_FW_SINCE(2, 3, 2, 14, 614u, G2_FW_SINCE(2, 3, 0, 24, 600u, G2_FW_SINCE(2, 2, 10, 10, 599u, 600u))), 0x08400000u,
                  "menu req realign skipped: loading in flight (req=%u)", g2_menu_req_922);
         return;
     }
     if (g2_menu_req_922 != 1u)
-        MENU_LOG(fn_session_realign, 3u, G2_FW_SINCE(2, 3, 0, 24, 604u, G2_FW_SINCE(2, 2, 10, 10, 603u, 604u)), 0x0c400000u, "menu req realign: %u -> 1", g2_menu_req_922);
+        MENU_LOG(fn_session_realign, 3u, G2_FW_SINCE(2, 3, 2, 14, 618u, G2_FW_SINCE(2, 3, 0, 24, 604u, G2_FW_SINCE(2, 2, 10, 10, 603u, 604u))), 0x0c400000u, "menu req realign: %u -> 1", g2_menu_req_922);
     g2_menu_req_922 = 1u;
 }
 
@@ -1020,7 +1020,7 @@ void menu_apply_pending_custom_463104(void)
     menu_custom_install_463070(g2_menu_pending_nodes_922, g2_menu_pending_count_922,
                                g2_menu_pending_owner_922, g2_menu_pending_hide_922);
     menu_page_mutex_unlock_4601ea();
-    MENU_LOG(fn_apply_pending, 3u, G2_FW_SINCE(2, 3, 0, 24, 656u, G2_FW_SINCE(2, 2, 10, 10, 655u, 656u)), 0x0c800000u,
+    MENU_LOG(fn_apply_pending, 3u, G2_FW_SINCE(2, 3, 2, 14, 670u, G2_FW_SINCE(2, 3, 0, 24, 656u, G2_FW_SINCE(2, 2, 10, 10, 655u, 656u))), 0x0c800000u,
              "menu_set_custom: pending tree applied (owner_sid=%d, count=%d)",
              g2_menu_pending_owner_922, g2_menu_pending_count_922);
 }
@@ -1032,7 +1032,7 @@ void menu_set_custom_46319e(const g2_menu_node_922_t *nodes, uint8_t count, uint
                             uint8_t hide)
 {
     if ((hide & 0xfeu) != 0u) {
-        MENU_LOG(fn_set_custom, 2u, G2_FW_SINCE(2, 3, 0, 24, 665u, G2_FW_SINCE(2, 2, 10, 10, 664u, 665u)), 0x08400000u,
+        MENU_LOG(fn_set_custom, 2u, G2_FW_SINCE(2, 3, 2, 14, 679u, G2_FW_SINCE(2, 3, 0, 24, 665u, G2_FW_SINCE(2, 2, 10, 10, 664u, 665u))), 0x08400000u,
                  "menu_set_custom: unknown fixed_hide bits 0x%02X ignored", hide);
         hide &= 1u;
     }
@@ -1044,7 +1044,7 @@ void menu_set_custom_46319e(const g2_menu_node_922_t *nodes, uint8_t count, uint
         g2_menu_custom_active_922 = 1u;
         g2_menu_custom_hide_922 = hide;
         menu_page_mutex_unlock_4601ea();
-        MENU_LOG(fn_set_custom, 3u, G2_FW_SINCE(2, 3, 0, 24, 684u, G2_FW_SINCE(2, 2, 10, 10, 683u, 684u)), 0x0cc00000u,
+        MENU_LOG(fn_set_custom, 3u, G2_FW_SINCE(2, 3, 2, 14, 698u, G2_FW_SINCE(2, 3, 0, 24, 684u, G2_FW_SINCE(2, 2, 10, 10, 683u, 684u))), 0x0cc00000u,
                  "menu_set_custom: same tree re-register, owner_sid=%d, count=%d, hide=0x%02X",
                  owner_sid, count, hide);
         return;
@@ -1056,13 +1056,13 @@ void menu_set_custom_46319e(const g2_menu_node_922_t *nodes, uint8_t count, uint
         g2_menu_pending_hide_922 = hide;
         g2_menu_pending_set_922 = 1u;
         menu_page_mutex_unlock_4601ea();
-        MENU_LOG(fn_set_custom, 3u, G2_FW_SINCE(2, 3, 0, 24, 696u, G2_FW_SINCE(2, 2, 10, 10, 695u, 696u)), 0x0c800000u,
+        MENU_LOG(fn_set_custom, 3u, G2_FW_SINCE(2, 3, 2, 14, 710u, G2_FW_SINCE(2, 3, 0, 24, 696u, G2_FW_SINCE(2, 2, 10, 10, 695u, 696u))), 0x0c800000u,
                  "menu_set_custom: deferred until loading done (owner_sid=%d, count=%d)", owner_sid, count);
         return;
     }
     menu_custom_install_463070(nodes, count, owner_sid, hide);
     menu_page_mutex_unlock_4601ea();
-    MENU_LOG(fn_set_custom, 3u, G2_FW_SINCE(2, 3, 0, 24, 702u, G2_FW_SINCE(2, 2, 10, 10, 701u, 702u)), 0x0cc00000u,
+    MENU_LOG(fn_set_custom, 3u, G2_FW_SINCE(2, 3, 2, 14, 716u, G2_FW_SINCE(2, 3, 0, 24, 702u, G2_FW_SINCE(2, 2, 10, 10, 701u, 702u))), 0x0cc00000u,
              "menu_set_custom: owner_sid=%d, count=%d, hide=0x%02X", owner_sid, count, hide);
 }
 
@@ -1082,9 +1082,9 @@ void menu_clear_custom_463388(uint32_t owner_sid)
         g2_menu_custom_aux2_922 = 0u;
         g2_menu_timeout_ms_922 = 6000u;
         menu_sub_states_reset_462edc();
-        MENU_LOG(fn_clear_custom, 3u, G2_FW_SINCE(2, 3, 0, 24, 724u, G2_FW_SINCE(2, 2, 10, 10, 723u, 724u)), 0x0c400000u, "menu_clear_custom: owner_sid=%d cleared", owner_sid);
+        MENU_LOG(fn_clear_custom, 3u, G2_FW_SINCE(2, 3, 2, 14, 738u, G2_FW_SINCE(2, 3, 0, 24, 724u, G2_FW_SINCE(2, 2, 10, 10, 723u, 724u))), 0x0c400000u, "menu_clear_custom: owner_sid=%d cleared", owner_sid);
     } else {
-        MENU_LOG(fn_clear_custom, 2u, G2_FW_SINCE(2, 3, 0, 24, 726u, G2_FW_SINCE(2, 2, 10, 10, 725u, 726u)), 0x08800000u,
+        MENU_LOG(fn_clear_custom, 2u, G2_FW_SINCE(2, 3, 2, 14, 740u, G2_FW_SINCE(2, 3, 0, 24, 726u, G2_FW_SINCE(2, 2, 10, 10, 725u, 726u))), 0x08800000u,
                  "menu_clear_custom: owner_sid=%d mismatch (cur owner=%d), ignored",
                  owner_sid, g2_menu_custom_owner_922);
     }
@@ -1113,7 +1113,7 @@ void menu_fill_items_from_nodes_46347c(const g2_menu_node_922_t *nodes, int32_t 
     }
     if ((int32_t)MENU_ITEM_MAX - n < count) {
         /* 2.2.9.22 ROM 0x719a0c / 0x704e2c */
-        MENU_LOG(fn_fill_items, 1u, G2_FW_SINCE(2, 3, 0, 24, 750u, G2_FW_SINCE(2, 2, 10, 10, 749u, 750u)), 0x04800000u,
+        MENU_LOG(fn_fill_items, 1u, G2_FW_SINCE(2, 3, 2, 14, 764u, G2_FW_SINCE(2, 3, 0, 24, 750u, G2_FW_SINCE(2, 2, 10, 10, 749u, 750u))), 0x04800000u,
                  "menu_fill_items_from_nodes: count %d exceeds capacity, truncate to %d",
                  count, (int32_t)MENU_ITEM_MAX - n);
         count = (int32_t)MENU_ITEM_MAX - n;
@@ -1185,7 +1185,7 @@ void menu_fill_custom_top_level_4635ec(const g2_menu_node_922_t *nodes, int32_t 
     n = (nodes != NULL) ? count : 0;
     if ((int32_t)MENU_ITEM_MAX - fixed < n) {
         /* 2.2.9.22 ROM 0x723068 / 0x711ec4 */
-        MENU_LOG(fn_fill_top, 1u, G2_FW_SINCE(2, 3, 0, 24, 795u, G2_FW_SINCE(2, 2, 10, 10, 794u, 795u)), 0x04800000u,
+        MENU_LOG(fn_fill_top, 1u, G2_FW_SINCE(2, 3, 2, 14, 809u, G2_FW_SINCE(2, 3, 0, 24, 795u, G2_FW_SINCE(2, 2, 10, 10, 794u, 795u))), 0x04800000u,
                  "menu_fill_custom_top_level: middle count %d exceeds %d, truncate",
                  count, (int32_t)MENU_ITEM_MAX - fixed);
         n = (int32_t)MENU_ITEM_MAX - fixed;
@@ -1200,7 +1200,7 @@ void menu_fill_custom_top_level_4635ec(const g2_menu_node_922_t *nodes, int32_t 
         if (total < (int32_t)pos || used[pos - 1u] != 0u) {
             bad = true;
             /* 2.2.9.22 ROM 0x6f1a60 / 0x6eff8c */
-            MENU_LOG(fn_fill_top, 1u, G2_FW_SINCE(2, 3, 0, 24, 811u, G2_FW_SINCE(2, 2, 10, 10, 810u, 811u)), 0x04800000u,
+            MENU_LOG(fn_fill_top, 1u, G2_FW_SINCE(2, 3, 2, 14, 825u, G2_FW_SINCE(2, 3, 0, 24, 811u, G2_FW_SINCE(2, 2, 10, 10, 810u, 811u))), 0x04800000u,
                      "menu_fill_custom_top_level: bad position %d on item %d (conflict/out-of-range), fallback to default order",
                      pos, i);
             break;
@@ -1486,7 +1486,7 @@ void menu_render_sub_states_466ac4(void)
                 generic_animation_start_463ea6(g2_menu_loading_anim_922);
             } else {
                 /* 2.2.9.22 ROM 0x75a698 / 0x737f40 */
-                MENU_LOG(fn_render_sub, 1u, G2_FW_SINCE(2, 3, 0, 24, 2303u, G2_FW_SINCE(2, 2, 10, 10, 2281u, 2282u)), 0x04000000u, "menu: create loading animation failed (HEAP?)");
+                MENU_LOG(fn_render_sub, 1u, G2_FW_SINCE(2, 3, 2, 14, 2338u, G2_FW_SINCE(2, 3, 0, 24, 2303u, G2_FW_SINCE(2, 2, 10, 10, 2281u, 2282u))), 0x04000000u, "menu: create loading animation failed (HEAP?)");
             }
         } else if (state2_here) {
             menu_row_status_image_922(slot, row, (opt != NULL && opt->icon != NULL) ? opt->icon : (const void *)&g2_img_dsc_922_79d080);
@@ -1533,7 +1533,7 @@ void menu_submenu_set_switch_4688ee(const g2_menu_node_922_t *node, int32_t idx,
     g2_menu_sub_state_922_t *st;
     if (menu_node_is_switch_group_462d66(node) == 0u || idx < 0 || idx >= (int32_t)node->child_count || idx >= 8) {
         /* 2.2.9.22 ROM 0x766068 / 0x7435b4 */
-        MENU_LOG(fn_set_switch, 2u, G2_FW_SINCE(2, 3, 0, 24, 3345u, G2_FW_SINCE(2, 2, 10, 10, 3323u, 3324u)), 0x08400000u, "menu_submenu_set_switch: bad args (idx=%d)", idx);
+        MENU_LOG(fn_set_switch, 2u, G2_FW_SINCE(2, 3, 2, 14, 3486u, G2_FW_SINCE(2, 3, 0, 24, 3345u, G2_FW_SINCE(2, 2, 10, 10, 3323u, 3324u))), 0x08400000u, "menu_submenu_set_switch: bad args (idx=%d)", idx);
         return;
     }
     st = menu_sub_state_get_462dd2(node, 1u);
@@ -1555,7 +1555,7 @@ uint8_t menu_submenu_get_switch_4689bc(const g2_menu_node_922_t *node, int32_t i
     const g2_menu_sub_state_922_t *st;
     if (menu_node_is_switch_group_462d66(node) == 0u || idx < 0 || idx >= (int32_t)node->child_count || idx >= 8) {
         /* 2.2.9.22 ROM 0x766094 / 0x7435ec */
-        MENU_LOG(fn_get_switch, 2u, G2_FW_SINCE(2, 3, 0, 24, 3375u, G2_FW_SINCE(2, 2, 10, 10, 3353u, 3354u)), 0x08400000u, "menu_submenu_get_switch: bad args (idx=%d)", idx);
+        MENU_LOG(fn_get_switch, 2u, G2_FW_SINCE(2, 3, 2, 14, 3516u, G2_FW_SINCE(2, 3, 0, 24, 3375u, G2_FW_SINCE(2, 2, 10, 10, 3353u, 3354u))), 0x08400000u, "menu_submenu_get_switch: bad args (idx=%d)", idx);
         return 0u;
     }
     st = menu_sub_state_get_462dd2(node, 1u);
@@ -1580,13 +1580,13 @@ uint32_t menu_cb_begin_loading_4685ce(void)
 
     if (g2_menu_view_flag_922 == 0u || g2_menu_view_mode_922 != 1u) {
         /* 2.2.9.22 ROM 0x74357c / 0x723244 */
-        MENU_LOG(fn_begin_loading, 2u, G2_FW_SINCE(2, 3, 0, 24, 3240u, G2_FW_SINCE(2, 2, 10, 10, 3218u, 3219u)), 0x08000000u, "menu_cb_begin_loading ignored: not in a custom submenu");
+        MENU_LOG(fn_begin_loading, 2u, G2_FW_SINCE(2, 3, 2, 14, 3381u, G2_FW_SINCE(2, 3, 0, 24, 3240u, G2_FW_SINCE(2, 2, 10, 10, 3218u, 3219u))), 0x08000000u, "menu_cb_begin_loading ignored: not in a custom submenu");
         return 0u;
     }
     child = g2_menu_current_index - 1;
     if (child < 0) {
         /* 2.2.9.22 ROM 0x7722b8 / 0x74efe0 */
-        MENU_LOG(fn_begin_loading, 2u, G2_FW_SINCE(2, 3, 0, 24, 3245u, G2_FW_SINCE(2, 2, 10, 10, 3223u, 3224u)), 0x08000000u, "menu_cb_begin_loading ignored: Back row");
+        MENU_LOG(fn_begin_loading, 2u, G2_FW_SINCE(2, 3, 2, 14, 3386u, G2_FW_SINCE(2, 3, 0, 24, 3245u, G2_FW_SINCE(2, 2, 10, 10, 3223u, 3224u))), 0x08000000u, "menu_cb_begin_loading ignored: Back row");
         return 0u;
     }
     st = menu_sub_state_get_462dd2((const g2_menu_node_922_t *)(uintptr_t)g2_menu_sub_state_aux_922, 1u);
@@ -1603,7 +1603,7 @@ uint32_t menu_cb_begin_loading_4685ce(void)
     st->req_id = req;
     st->deadline = lv_tick_get() + g2_menu_timeout_ms_922;
     /* 2.2.9.22 ROM 0x7722e0 / 0x75a728 */
-    MENU_LOG(fn_begin_loading, 3u, G2_FW_SINCE(2, 3, 0, 24, 3263u, G2_FW_SINCE(2, 2, 10, 10, 3241u, 3242u)), 0x0c800000u, "menu begin loading: child=%d, req=%u", child, req);
+    MENU_LOG(fn_begin_loading, 3u, G2_FW_SINCE(2, 3, 2, 14, 3404u, G2_FW_SINCE(2, 3, 0, 24, 3263u, G2_FW_SINCE(2, 2, 10, 10, 3241u, 3242u))), 0x0c800000u, "menu begin loading: child=%d, req=%u", child, req);
     menu_render_sub_states_466ac4();
     return req;
 }
@@ -1618,12 +1618,12 @@ void menu_report_result_468720(uint32_t req, uint8_t done, uint8_t value, uint8_
 
     if (req == 0u) {
         /* 2.2.9.22 ROM 0x78a328 / 0x76603c */
-        MENU_LOG(fn_report_result, 2u, G2_FW_SINCE(2, 3, 0, 24, 3273u, G2_FW_SINCE(2, 2, 10, 10, 3251u, 3252u)), 0x08000000u, "menu_item_report_*: invalid req");
+        MENU_LOG(fn_report_result, 2u, G2_FW_SINCE(2, 3, 2, 14, 3414u, G2_FW_SINCE(2, 3, 0, 24, 3273u, G2_FW_SINCE(2, 2, 10, 10, 3251u, 3252u))), 0x08000000u, "menu_item_report_*: invalid req");
         return;
     }
     if (audio_uart_device_role_get() != 1u) {
         /* 2.2.9.22 ROM 0x723288 / 0x70b458 */
-        MENU_LOG(fn_report_result, 2u, G2_FW_SINCE(2, 3, 0, 24, 3308u, G2_FW_SINCE(2, 2, 10, 10, 3286u, 3287u)), 0x08000000u,
+        MENU_LOG(fn_report_result, 2u, G2_FW_SINCE(2, 3, 2, 14, 3449u, G2_FW_SINCE(2, 3, 0, 24, 3308u, G2_FW_SINCE(2, 2, 10, 10, 3286u, 3287u))), 0x08000000u,
                  "menu_item_report_* called on slave; ignored. Master-gate the call.");
         return;
     }
@@ -1690,7 +1690,7 @@ void menu_check_deadlines_468a68(void)
         }
         req = st->req_id;
         /* 2.2.9.22 ROM 0x78a348 / 0x772308 */
-        MENU_LOG(fn_check_deadlines, 2u, G2_FW_SINCE(2, 3, 0, 24, 3417u, G2_FW_SINCE(2, 2, 10, 10, 3395u, 3396u)), 0x08400000u, "menu loading timeout: req=%u", req);
+        MENU_LOG(fn_check_deadlines, 2u, G2_FW_SINCE(2, 3, 2, 14, 3558u, G2_FW_SINCE(2, 3, 0, 24, 3417u, G2_FW_SINCE(2, 2, 10, 10, 3395u, 3396u))), 0x08400000u, "menu loading timeout: req=%u", req);
         st->req_id = 0u;
         if ((uint32_t)(uintptr_t)st->node == g2_menu_sub_state_aux_922 && g2_menu_view_mode_922 == 1u) {
             st->loading = 2u;
@@ -1734,7 +1734,7 @@ void menu_run_pending_exit_action_468b64(void)
     g2_menu_pending_exit_922 = 0u;
     if (action == 1u) {
         /* 2.2.9.22 ROM 0x7a2608 / 0x77e1dc */
-        MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 3, 0, 24, 3454u, G2_FW_SINCE(2, 2, 10, 10, 3432u, 3431u)), 0x0c000000u, "MENU: display off now");
+        MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 3, 2, 14, 3595u, G2_FW_SINCE(2, 3, 0, 24, 3454u, G2_FW_SINCE(2, 2, 10, 10, 3432u, 3431u))), 0x0c000000u, "MENU: display off now");
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
         display_fade_out_start_469f6e(); /* 2.2.10.10 0x468f3c: fade to black, then power down */
 #else
@@ -1743,13 +1743,13 @@ void menu_run_pending_exit_action_468b64(void)
         g2_menu_display_off_922 = 1u;
     } else if (action == 2u) {
         /* 2.2.9.22 ROM 0x78a388 / 0x7660c0 */
-        MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 3, 0, 24, 3474u, G2_FW_SINCE(2, 2, 10, 10, 3452u, 3451u)), 0x0c000000u, "MENU: send system exit notify");
+        MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 3, 2, 14, 3615u, G2_FW_SINCE(2, 3, 0, 24, 3474u, G2_FW_SINCE(2, 2, 10, 10, 3452u, 3451u))), 0x0c000000u, "MENU: send system exit notify");
         if (audio_uart_device_role_get() == 1u)
             (void)async_send_input_event_to_peers_45accc(6u, 15u, 0u, 500u);
     } else if (action == 3u) {
         if (audio_uart_device_role_get() == 1u) {
             /* 2.2.9.22 ROM 0x796898 / 0x772330 */
-            MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 3, 0, 24, 3482u, G2_FW_SINCE(2, 2, 10, 10, 3460u, 3459u)), 0x0c000000u, "MENU: open brightness app");
+            MENU_LOG(fn_pending_exit, 3u, G2_FW_SINCE(2, 3, 2, 14, 3623u, G2_FW_SINCE(2, 3, 0, 24, 3482u, G2_FW_SINCE(2, 2, 10, 10, 3460u, 3459u))), 0x0c000000u, "MENU: open brightness app");
             (void)audio_system_alert_command_45a8ee(0x111u, 0u, 0u, 300u);
         }
     }
@@ -1859,7 +1859,7 @@ void menu_enter_submenu_468094(int32_t index)
 
     if (g2_menu_view_flag_922 == 0u) {
         /* 2.2.9.22 ROM 0x75a6f8 / 0x737ff4 */
-        MENU_LOG(fn_enter_submenu, 2u, G2_FW_SINCE(2, 3, 0, 24, 3087u, G2_FW_SINCE(2, 2, 10, 10, 3065u, 3066u)), 0x08000000u, "menu_enter_submenu ignored: not in custom menu");
+        MENU_LOG(fn_enter_submenu, 2u, G2_FW_SINCE(2, 3, 2, 14, 3228u, G2_FW_SINCE(2, 3, 0, 24, 3087u, G2_FW_SINCE(2, 2, 10, 10, 3065u, 3066u))), 0x08000000u, "menu_enter_submenu ignored: not in custom menu");
         return;
     }
     if (index < 0 || index >= g2_menu_item_count)
@@ -1871,7 +1871,7 @@ void menu_enter_submenu_468094(int32_t index)
         return;
     if (menu_node_is_switch_group_462d66((const g2_menu_node_922_t *)item->node) != 0u && count >= 9) {
         /* 2.2.9.22 ROM 0x723200 / 0x712040 */
-        MENU_LOG(fn_enter_submenu, 1u, G2_FW_SINCE(2, 3, 0, 24, 3101u, G2_FW_SINCE(2, 2, 10, 10, 3079u, 3080u)), 0x04800000u,
+        MENU_LOG(fn_enter_submenu, 1u, G2_FW_SINCE(2, 3, 2, 14, 3242u, G2_FW_SINCE(2, 3, 0, 24, 3101u, G2_FW_SINCE(2, 2, 10, 10, 3079u, 3080u))), 0x04800000u,
                  "menu: switch submenu %d children exceed capacity, truncate to %d", count, 8);
         count = 8;
     }
@@ -1994,7 +1994,7 @@ void menu_consume_nav_intent_4681f8(void)
             menu_leave_submenu_468cc0();
         } else {
             /* 2.2.9.22 ROM 0x74efac / 0x72d210 */
-            MENU_LOG(fn_consume_nav, 2u, G2_FW_SINCE(2, 3, 0, 24, 3136u, G2_FW_SINCE(2, 2, 10, 10, 3114u, 3115u)), 0x08000000u,
+            MENU_LOG(fn_consume_nav, 2u, G2_FW_SINCE(2, 3, 2, 14, 3277u, G2_FW_SINCE(2, 3, 0, 24, 3136u, G2_FW_SINCE(2, 2, 10, 10, 3114u, 3115u))), 0x08000000u,
                      "menu_cb_request_back ignored: already at top level");
         }
     } else if (mode == 2u) {
@@ -2029,7 +2029,7 @@ void menu_apply_result_4682bc(uint32_t req, uint8_t done, uint8_t err_index, uin
         g2_menu_sub_state_922_t *cand = (node != NULL) ? menu_sub_state_get_462dd2(node, 0u) : NULL;
         if (cand != NULL && cand->loading == 1u && cand->sel[1] == (int8_t)child) {
             /* 2.2.9.22 ROM 0x6fffcc / 0x6f5b10 */
-            MENU_LOG(fn_apply_result, 1u, G2_FW_SINCE(2, 3, 0, 24, 3186u, G2_FW_SINCE(2, 2, 10, 10, 3164u, 3165u)), 0x05000000u,
+            MENU_LOG(fn_apply_result, 1u, G2_FW_SINCE(2, 3, 2, 14, 3327u, G2_FW_SINCE(2, 3, 0, 24, 3186u, G2_FW_SINCE(2, 2, 10, 10, 3164u, 3165u))), 0x05000000u,
                      "menu token desync: bcast req=%u, local req=%u (parent=%u child=%u), recovered by index",
                      req, cand->req_id, parent, child);
             st = cand;
@@ -2037,7 +2037,7 @@ void menu_apply_result_4682bc(uint32_t req, uint8_t done, uint8_t err_index, uin
     }
     if (st == NULL) {
         /* 2.2.9.22 ROM 0x71208c / 0x700024 */
-        MENU_LOG(fn_apply_result, 1u, G2_FW_SINCE(2, 3, 0, 24, 3192u, G2_FW_SINCE(2, 2, 10, 10, 3170u, 3171u)), 0x04c00000u,
+        MENU_LOG(fn_apply_result, 1u, G2_FW_SINCE(2, 3, 2, 14, 3333u, G2_FW_SINCE(2, 3, 0, 24, 3192u, G2_FW_SINCE(2, 2, 10, 10, 3170u, 3171u))), 0x04c00000u,
                  "menu result dropped: req=%u, no matching LOADING slot (parent=%u child=%u)", req, parent, child);
         return;
     }
@@ -2048,12 +2048,12 @@ void menu_apply_result_4682bc(uint32_t req, uint8_t done, uint8_t err_index, uin
             else
                 st->switch_mask = (uint8_t)(st->switch_mask & ~(1u << st->sel[1]));
             /* 2.2.9.22 ROM 0x765fb8 / 0x743544 */
-            MENU_LOG(fn_apply_result, 3u, G2_FW_SINCE(2, 3, 0, 24, 3205u, G2_FW_SINCE(2, 2, 10, 10, 3183u, 3184u)), 0x0c800000u, "menu result: switch success, child=%d on=%d",
+            MENU_LOG(fn_apply_result, 3u, G2_FW_SINCE(2, 3, 2, 14, 3346u, G2_FW_SINCE(2, 3, 0, 24, 3205u, G2_FW_SINCE(2, 2, 10, 10, 3183u, 3184u))), 0x0c800000u, "menu result: switch success, child=%d on=%d",
                      st->sel[1], on);
         } else {
             st->sel[0] = st->sel[1];
             /* 2.2.9.22 ROM 0x77e1b8 / 0x765fe4 */
-            MENU_LOG(fn_apply_result, 3u, G2_FW_SINCE(2, 3, 0, 24, 3208u, G2_FW_SINCE(2, 2, 10, 10, 3186u, 3187u)), 0x0c400000u, "menu result: success, checked=%d", st->sel[0]);
+            MENU_LOG(fn_apply_result, 3u, G2_FW_SINCE(2, 3, 2, 14, 3349u, G2_FW_SINCE(2, 3, 0, 24, 3208u, G2_FW_SINCE(2, 2, 10, 10, 3186u, 3187u))), 0x0c400000u, "menu result: success, checked=%d", st->sel[0]);
         }
         st->loading = 0u;
         st->sel[1] = -1;
@@ -2065,7 +2065,7 @@ void menu_apply_result_4682bc(uint32_t req, uint8_t done, uint8_t err_index, uin
         st->deadline = lv_tick_get() + 1000u;
         st->req_id = 0u;
         /* 2.2.9.22 ROM 0x78a308 / 0x766010 */
-        MENU_LOG(fn_apply_result, 3u, G2_FW_SINCE(2, 3, 0, 24, 3219u, G2_FW_SINCE(2, 2, 10, 10, 3197u, 3198u)), 0x0c400000u, "menu result: fail, err_index=%d", err_index);
+        MENU_LOG(fn_apply_result, 3u, G2_FW_SINCE(2, 3, 2, 14, 3360u, G2_FW_SINCE(2, 3, 0, 24, 3219u, G2_FW_SINCE(2, 2, 10, 10, 3197u, 3198u))), 0x0c400000u, "menu result: fail, err_index=%d", err_index);
     }
     menu_render_sub_states_466ac4();
     menu_apply_pending_custom_463104();

@@ -283,7 +283,7 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
         audio_even_ai_timer_start_all_4e31a0(G2_FW_SINCE(2, 3, 0, 24, 60000u, 10000u));
         if (state[0] != action) {
             if (action == 5u)
-                log_event(3u, G2_FW_SINCE(2, 2, 9, 22, 0x1b7u, 0x1aau), 0x0c000000u, stop_text, stop_short,
+                log_event(3u, G2_FW_SINCE(2, 3, 2, 14, 443u, G2_FW_SINCE(2, 2, 9, 22, 0x1b7u, 0x1aau)), 0x0c000000u, stop_text, stop_short,
                           0u, 0u, 0u, 0);
             audio_even_ai_stop_current_streaming_4e557c(1u);
             clear_bytes(audio_even_ai_text_pending_200f39b4, 0x400u);

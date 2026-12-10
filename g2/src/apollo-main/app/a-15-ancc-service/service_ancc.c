@@ -159,12 +159,12 @@ void service_ancc_init(void)
     if (audio_settings_ancc_mutex == NULL) {
         audio_settings_ancc_mutex = osMutexNew(NULL);
         if (audio_settings_ancc_mutex == NULL) {
-            log0(1u, init_fn, G2_FW_SINCE(2, 3, 0, 24, 98u, 99u), create_failed, create_failed_short);
+            log0(1u, init_fn, G2_FW_SINCE(2, 3, 2, 14, 99u, G2_FW_SINCE(2, 3, 0, 24, 98u, 99u)), create_failed, create_failed_short);
             return;
         }
     }
     if (osMutexAcquire(audio_settings_ancc_mutex, 1000u) != 0) {
-        log0(1u, init_fn, G2_FW_SINCE(2, 3, 0, 24, 105u, 106u), init_acquire, init_acquire_short);
+        log0(1u, init_fn, G2_FW_SINCE(2, 3, 2, 14, 106u, G2_FW_SINCE(2, 3, 0, 24, 105u, 106u)), init_acquire, init_acquire_short);
         return;
     }
     audio_uart_buffer_zero(g2_audio_ancc_records_20104c54, sizeof(g2_ancc_record_t) * ANCC_RECORD_COUNT, 0u);
@@ -179,11 +179,11 @@ g2_ancc_record_t *service_ancc_record_find(uint8_t index)
 {
     void *mutex = audio_settings_ancc_mutex;
     if (mutex == NULL) {
-        log0(1u, find_fn, G2_FW_SINCE(2, 3, 0, 24, 196u, 197u), no_mutex, no_mutex_short);
+        log0(1u, find_fn, G2_FW_SINCE(2, 3, 2, 14, 197u, G2_FW_SINCE(2, 3, 0, 24, 196u, 197u)), no_mutex, no_mutex_short);
         return NULL;
     }
     if (osMutexAcquire(mutex, UINT32_MAX) != 0) {
-        log0(1u, find_fn, G2_FW_SINCE(2, 3, 0, 24, 201u, 202u), find_acquire, find_acquire_short);
+        log0(1u, find_fn, G2_FW_SINCE(2, 3, 2, 14, 202u, G2_FW_SINCE(2, 3, 0, 24, 201u, 202u)), find_acquire, find_acquire_short);
         return NULL;
     }
     if (index >= audio_settings_ancc_count) {
@@ -212,11 +212,11 @@ g2_ancc_record_t *service_ancc_record_find(uint8_t index)
 g2_ancc_record_t *service_ancc_record_allocate(void)
 {
     if (audio_settings_ancc_mutex == NULL) {
-        log0(1u, add_fn, G2_FW_SINCE(2, 3, 0, 24, 234u, 235u), no_mutex, no_mutex_short);
+        log0(1u, add_fn, G2_FW_SINCE(2, 3, 2, 14, 235u, G2_FW_SINCE(2, 3, 0, 24, 234u, 235u)), no_mutex, no_mutex_short);
         return NULL;
     }
     if (osMutexAcquire(audio_settings_ancc_mutex, UINT32_MAX) != 0) {
-        log0(1u, add_fn, G2_FW_SINCE(2, 3, 0, 24, 239u, 240u), add_acquire, add_acquire_short);
+        log0(1u, add_fn, G2_FW_SINCE(2, 3, 2, 14, 240u, G2_FW_SINCE(2, 3, 0, 24, 239u, 240u)), add_acquire, add_acquire_short);
         return NULL;
     }
     g2_ancc_record_t *table = records();
@@ -263,11 +263,11 @@ void service_ancc_record_remove(g2_ancc_record_t *record)
     if (record == NULL)
         return;
     if (audio_settings_ancc_mutex == NULL) {
-        log0(1u, remove_fn, G2_FW_SINCE(2, 3, 0, 24, 310u, 311u), no_mutex, no_mutex_short);
+        log0(1u, remove_fn, G2_FW_SINCE(2, 3, 2, 14, 311u, G2_FW_SINCE(2, 3, 0, 24, 310u, 311u)), no_mutex, no_mutex_short);
         return;
     }
     if (osMutexAcquire(audio_settings_ancc_mutex, UINT32_MAX) != 0) {
-        log0(1u, remove_fn, G2_FW_SINCE(2, 3, 0, 24, 315u, 316u), remove_acquire, remove_acquire_short);
+        log0(1u, remove_fn, G2_FW_SINCE(2, 3, 2, 14, 316u, G2_FW_SINCE(2, 3, 0, 24, 315u, 316u)), remove_acquire, remove_acquire_short);
         return;
     }
     g2_ancc_record_t *previous = NULL;
@@ -300,17 +300,17 @@ void service_ancc_record_remove(g2_ancc_record_t *record)
 void service_ancc_notification_process(const void *message, uint16_t length)
 {
     if (message == NULL || length == 0u) {
-        log0(1u, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 398u, 399u), invalid_msg, invalid_msg_short);
+        log0(1u, treat_fn, G2_FW_SINCE(2, 3, 2, 14, 399u, G2_FW_SINCE(2, 3, 0, 24, 398u, 399u)), invalid_msg, invalid_msg_short);
         return;
     }
     g2_ancc_record_t *record = service_ancc_record_allocate();
     if (record == NULL) {
-        log0(1u, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 404u, 405u), add_failed, add_failed_short);
+        log0(1u, treat_fn, G2_FW_SINCE(2, 3, 2, 14, 405u, G2_FW_SINCE(2, 3, 0, 24, 404u, 405u)), add_failed, add_failed_short);
         return;
     }
     (void)audio_queue_copy_bytes(record, message, sizeof(g2_ancc_notification_t));
     record->used = 1u;
-    log0(3u, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 410u, 411u), received, received_short);
+    log0(3u, treat_fn, G2_FW_SINCE(2, 3, 2, 14, 411u, G2_FW_SINCE(2, 3, 0, 24, 410u, 411u)), received, received_short);
     if (audio_log_flags() & 2u)
         audio_log_extended(3u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 2, 14, 417u, G2_FW_SINCE(2, 3, 0, 24, 416u, 417u)), app_id_fmt,
                            record->notif.app_identifier);

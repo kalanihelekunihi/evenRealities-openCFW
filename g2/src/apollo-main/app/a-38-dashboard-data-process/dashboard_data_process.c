@@ -413,7 +413,7 @@ static uint8_t dashboard_parse_send_news(void)
         DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 650u, 0x288u), 2u, m_range, t_range, P32(sub, 0x0c), 4u);
         status = 1u;
     } else if ((idx = P32(sub, 0x0c)) >= NEWS_SESSION_MAX) {
-        DP_LOG(1u, fn_parse, 0x28eu, 2u, m_range, t_range, P32(sub, 0x0c), 4u);
+        DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 656u, 0x28eu), 2u, m_range, t_range, P32(sub, 0x0c), 4u);
         status = 1u;
     } else {
         (void)osMutexAcquire(g2_dashboard_mutex_200743a8, WAIT_FOREVER);

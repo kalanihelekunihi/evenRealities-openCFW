@@ -454,22 +454,22 @@ int32_t common_image_container_set_data_4dc5ae(common_image_handle_t *h, const u
     range[0] = (uint32_t)(uintptr_t)h->image_buf;
     range[1] = h->buf_size;
     (void)audio_uart_cache_clean_range_47510e(range);
-    IMG_LOG(4, fn_set_data, 0x140, 0x10800000u, s_cache, s_cache_s, range[0], range[1]);
+    IMG_LOG(4, fn_set_data, G2_FW_SINCE(2, 3, 2, 14, 338u, 0x140), 0x10800000u, s_cache, s_cache_s, range[0], range[1]);
 
     image_dsc_fill(h);
     audio_uart_page_498680(h->image, &h->dsc);
     audio_uart_page_invalidate_440656(h->image);
-    IMG_LOG(4, fn_set_data, 0x154, 0x10000000u, s_updated, s_updated_s);
+    IMG_LOG(4, fn_set_data, G2_FW_SINCE(2, 3, 2, 14, 358u, 0x154), 0x10000000u, s_updated, s_updated_s);
     return 0;
 }
 
 void common_image_destroy_4dca3c(common_image_handle_t *h)
 {
     if (h == NULL) {
-        IMG_LOG(2, fn_destroy, 0x15e, 0x8000000u, s_null, s_null_s);
+        IMG_LOG(2, fn_destroy, G2_FW_SINCE(2, 3, 2, 14, 368u, 0x15e), 0x8000000u, s_null, s_null_s);
         return;
     }
-    IMG_LOG(4, fn_destroy, 0x162, 0x10400000u, s_destroying, s_destroying_s, h);
+    IMG_LOG(4, fn_destroy, G2_FW_SINCE(2, 3, 2, 14, 372u, 0x162), 0x10400000u, s_destroying, s_destroying_s, h);
     if (h->obj != NULL) {
         audio_uart_page_delete_event_filter_44d7b8(h->obj); /* also deletes the child image */
         h->obj = NULL;
@@ -478,15 +478,15 @@ void common_image_destroy_4dca3c(common_image_handle_t *h)
     if (h->rev_buf != NULL) {
         file_heap_free(h->rev_buf);
         h->rev_buf = NULL;
-        IMG_LOG(4, fn_destroy, 0x16f, 0x10000000u, s_rev_freed, s_rev_freed_s);
+        IMG_LOG(4, fn_destroy, G2_FW_SINCE(2, 3, 2, 14, 385u, 0x16f), 0x10000000u, s_rev_freed, s_rev_freed_s);
     }
     if (h->image_buf != NULL) {
         file_heap_free(h->image_buf);
         h->image_buf = NULL;
-        IMG_LOG(4, fn_destroy, 0x176, 0x10000000u, s_buf_freed, s_buf_freed_s);
+        IMG_LOG(4, fn_destroy, G2_FW_SINCE(2, 3, 2, 14, 392u, 0x176), 0x10000000u, s_buf_freed, s_buf_freed_s);
     }
     file_heap_free(h);
-    IMG_LOG(4, fn_destroy, 0x17b, 0x10000000u, s_destroyed, s_destroyed_s);
+    IMG_LOG(4, fn_destroy, G2_FW_SINCE(2, 3, 2, 14, 397u, 0x17b), 0x10000000u, s_destroyed, s_destroyed_s);
 }
 
 /* lv_color_make(level, level, level). Missing from the function inventory (0x4dcc80..0x4dcc98). */

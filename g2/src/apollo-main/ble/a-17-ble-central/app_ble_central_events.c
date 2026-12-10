@@ -71,7 +71,7 @@ static const char fn_read_rssi[] = "APP_MasterReadRssiEvent";               /* 2
 /* 2.3.0.24 0x4b4280 (APP_MasterUnpairDevEvent): only the app_ble_central.c log lines move. */
 void APP_MasterUnpairDevEvent(const void *device)
 {
-    MASTER_LOG(4u, fn_unpair_dev, G2_FW_SINCE(2, 3, 0, 24, 3289u, G2_FW_SINCE(2, 2, 10, 10, 3209u, G2_FW_SINCE(2, 2, 9, 22, 2822u, G2_FW_SINCE(2, 2, 7, 14, 0x4f7u, 0x455u)))), 0x10400000u, "state = 0x%x", device);
+    MASTER_LOG(4u, fn_unpair_dev, G2_FW_SINCE(2, 3, 2, 14, 3286u, G2_FW_SINCE(2, 3, 0, 24, 3289u, G2_FW_SINCE(2, 2, 10, 10, 3209u, G2_FW_SINCE(2, 2, 9, 22, 2822u, G2_FW_SINCE(2, 2, 7, 14, 0x4f7u, 0x455u))))), 0x10400000u, "state = 0x%x", device);
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_UNPAIR_DEV_EVT;
@@ -87,7 +87,7 @@ void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
 {
     g2_even_master_msg_t *msg;
     if (conn_id != 0u && (msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg)) != NULL) {
-        MASTER_LOG(3u, fn_unpair_conn, G2_FW_SINCE(2, 3, 0, 24, 3310u, G2_FW_SINCE(2, 2, 10, 10, 3230u, G2_FW_SINCE(2, 2, 9, 22, 2843u, G2_FW_SINCE(2, 2, 7, 14, 0x50cu, 0x46au)))), 0x0c400000u, "APP_MasterUnpairConnIdEvent: connId=%d", conn_id);
+        MASTER_LOG(3u, fn_unpair_conn, G2_FW_SINCE(2, 3, 2, 14, 3307u, G2_FW_SINCE(2, 3, 0, 24, 3310u, G2_FW_SINCE(2, 2, 10, 10, 3230u, G2_FW_SINCE(2, 2, 9, 22, 2843u, G2_FW_SINCE(2, 2, 7, 14, 0x50cu, 0x46au))))), 0x0c400000u, "APP_MasterUnpairConnIdEvent: connId=%d", conn_id);
         msg->event = EVEN_MASTER_DISCONNECT_EVT;
         msg->param = conn_id;
         msg->value = DISC_FLAGS_UNPAIR_LOCAL;
@@ -99,7 +99,7 @@ void APP_MasterUnpairConnIdEvent(uint8_t conn_id)
 /* 2.3.0.24 0x4b4578 (APP_MasterScanEvent): only the app_ble_central.c log lines move. */
 void APP_MasterScanEvent(uint8_t state)
 {
-    MASTER_LOG(4u, fn_scan, G2_FW_SINCE(2, 3, 0, 24, 3389u, G2_FW_SINCE(2, 2, 10, 10, 3309u, G2_FW_SINCE(2, 2, 9, 22, 2917u, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x498u)))), 0x10400000u, "state = 0x%x", state);
+    MASTER_LOG(4u, fn_scan, G2_FW_SINCE(2, 3, 2, 14, 3386u, G2_FW_SINCE(2, 3, 0, 24, 3389u, G2_FW_SINCE(2, 2, 10, 10, 3309u, G2_FW_SINCE(2, 2, 9, 22, 2917u, G2_FW_SINCE(2, 2, 7, 14, 0x53au, 0x498u))))), 0x10400000u, "state = 0x%x", state);
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_SCAN_EVT;
@@ -125,7 +125,7 @@ uint16_t APP_BleReconnRetryGet(void);
 /* 2.3.0.24 0x4b6300 (APP_MasterCancelRingConnectRetry): only the app_ble_central.c log lines move. */
 void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
 {
-    MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 3, 0, 24, 4401u, G2_FW_SINCE(2, 2, 10, 10, 4318u, G2_FW_SINCE(2, 2, 9, 22, 3750u, G2_FW_SINCE(2, 2, 7, 14, 0x694u, 0x5e7u)))), 0x0d000000u,
+    MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 3, 2, 14, 4422u, G2_FW_SINCE(2, 3, 0, 24, 4401u, G2_FW_SINCE(2, 2, 10, 10, 4318u, G2_FW_SINCE(2, 2, 9, 22, 3750u, G2_FW_SINCE(2, 2, 7, 14, 0x694u, 0x5e7u))))), 0x0d000000u,
                "APP_MasterCancelRingConnectRetry: disconnectIfConnected=%d, retryCnt=%d, MConnId=%d state=%s",
                disconnect_if_connected, CANCEL_RETRY_CNT, audio_ble_master_context->conn_id,
                _ringLinkStateName(audio_ble_ring_link_state));
@@ -136,7 +136,7 @@ void APP_MasterCancelRingConnectRetry(uint8_t disconnect_if_connected)
     APP_MasterResetSceneConnectPending();
     if (disconnect_if_connected != 0u && audio_ble_master_context != NULL &&
         audio_ble_master_context->conn_id != 0u) {
-        MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 3, 0, 24, 4408u, G2_FW_SINCE(2, 2, 10, 10, 4325u, G2_FW_SINCE(2, 2, 9, 22, 3757u, G2_FW_SINCE(2, 2, 7, 14, 0x69bu, 0x5eeu)))), 0x0c000000u, "APP_MasterCancelRingConnectRetry: disconnect local ring");
+        MASTER_LOG(3u, fn_cancel, G2_FW_SINCE(2, 3, 2, 14, 4429u, G2_FW_SINCE(2, 3, 0, 24, 4408u, G2_FW_SINCE(2, 2, 10, 10, 4325u, G2_FW_SINCE(2, 2, 9, 22, 3757u, G2_FW_SINCE(2, 2, 7, 14, 0x69bu, 0x5eeu))))), 0x0c000000u, "APP_MasterCancelRingConnectRetry: disconnect local ring");
         (void)auth_mode_set(0u);
         fw_event_loop_push_delayed((void (*)(void))APP_MasterConnectEvent, DISC_FLAGS_LOCAL, 0u);
     }
@@ -149,7 +149,7 @@ enum { EVEN_MASTER_READ_RSSI_EVT = 0xb3 };
 /* 2.2.9.22 0x4B20A4: when WsfMsgAlloc fails, it re-arms itself in 10 s; line 1352 -> 2931. */
 void APP_MasterReadRssiEvent(void)
 {
-    MASTER_LOG(4u, fn_read_rssi, G2_FW_SINCE(2, 3, 0, 24, 3403u, G2_FW_SINCE(2, 2, 10, 10, 3323u, G2_FW_SINCE(2, 2, 9, 22, 2931u, 1352u))), 0x10000000u, "APP_MasterReadRssiEvent triggered");
+    MASTER_LOG(4u, fn_read_rssi, G2_FW_SINCE(2, 3, 2, 14, 3400u, G2_FW_SINCE(2, 3, 0, 24, 3403u, G2_FW_SINCE(2, 2, 10, 10, 3323u, G2_FW_SINCE(2, 2, 9, 22, 2931u, 1352u)))), 0x10000000u, "APP_MasterReadRssiEvent triggered");
     g2_even_master_msg_t *msg = (g2_even_master_msg_t *)WsfMsgAlloc(sizeof *msg);
     if (msg != NULL) {
         msg->event = EVEN_MASTER_READ_RSSI_EVT;
@@ -282,7 +282,7 @@ static const char fn_stall_tick[] = "_ringStallTick";        /* ROM 0x7ae5a4 */
 void _ringStallArmOnBleTask(void) {
     uint32_t now=osKernelGetTickCount();
     if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id==0u || audio_ble_ring_link_state!=2u) {
-        MASTER_LOG(3u, fn_stall_arm, G2_FW_SINCE(2, 3, 0, 24, 791u, G2_FW_SINCE(2, 2, 10, 10, 772u, 657u)), 0x0c400000u, "[STALL] arm skipped (stale): state=%s",
+        MASTER_LOG(3u, fn_stall_arm, G2_FW_SINCE(2, 3, 2, 14, 790u, G2_FW_SINCE(2, 3, 0, 24, 791u, G2_FW_SINCE(2, 2, 10, 10, 772u, 657u))), 0x0c400000u, "[STALL] arm skipped (stale): state=%s",
                    _ringLinkStateName(audio_ble_ring_link_state));
         return;
     }
@@ -298,7 +298,7 @@ void _ringStallArmOnBleTask(void) {
     g2_ring_stall_miss_rounds=0u;
     g2_ring_stall_armed=1u;
     WsfTimerStartMs(g2_ring_stall_timer,RING_STALL_CHECK_MS);
-    MASTER_LOG(3u, fn_stall_arm, G2_FW_SINCE(2, 3, 0, 24, 815u, G2_FW_SINCE(2, 2, 10, 10, 796u, 681u)), 0x0c800000u, "[STALL] armed (thresh=%ums check=%ums)",
+    MASTER_LOG(3u, fn_stall_arm, G2_FW_SINCE(2, 3, 2, 14, 814u, G2_FW_SINCE(2, 3, 0, 24, 815u, G2_FW_SINCE(2, 2, 10, 10, 796u, 681u))), 0x0c800000u, "[STALL] armed (thresh=%ums check=%ums)",
                RING_STALL_THRESH_MS, RING_STALL_CHECK_MS);
 }
 
@@ -309,7 +309,7 @@ void _ringStallDisarm(void) {
     g2_ring_stall_armed=0u;
     g2_ring_stall_stalled=0u;
     g2_ring_stall_miss_rounds=0u;
-    MASTER_LOG(3u, fn_stall_disarm, G2_FW_SINCE(2, 3, 0, 24, 1066u, G2_FW_SINCE(2, 2, 10, 10, 1047u, 932u)), 0x0c000000u, "[STALL] disarmed");
+    MASTER_LOG(3u, fn_stall_disarm, G2_FW_SINCE(2, 3, 2, 14, 1065u, G2_FW_SINCE(2, 3, 0, 24, 1066u, G2_FW_SINCE(2, 2, 10, 10, 1047u, 932u))), 0x0c000000u, "[STALL] disarmed");
 }
 
 /* 0x4ADE8C (2.2.10.10 0x4af3b8): a GATT read response / notification / indication arrived (status 0x71 does not count). */
@@ -320,7 +320,7 @@ void _ringStallOnRx(uint8_t status) {
     uint32_t stalled_ms=g2_ring_stall_last_rx_tick-g2_ring_stall_since_tick;
     g2_ring_stall_stalled=0u;
     g2_ring_stall_miss_rounds=0u;
-    MASTER_LOG(3u, fn_stall_rx, G2_FW_SINCE(2, 3, 0, 24, 1084u, G2_FW_SINCE(2, 2, 10, 10, 1065u, 950u)), 0x0c400000u, "[STALL] recovered after %ums", stalled_ms);
+    MASTER_LOG(3u, fn_stall_rx, G2_FW_SINCE(2, 3, 2, 14, 1083u, G2_FW_SINCE(2, 3, 0, 24, 1084u, G2_FW_SINCE(2, 2, 10, 10, 1065u, 950u))), 0x0c400000u, "[STALL] recovered after %ums", stalled_ms);
     (void)compress_log_flush_kick_43d2ca();
 }
 
@@ -335,7 +335,7 @@ void _ringStallTick(void) {
         if(g2_ring_stall_stalled==0u) {
             g2_ring_stall_stalled=1u;
             g2_ring_stall_since_tick=now;
-            MASTER_LOG(2u, fn_stall_tick, G2_FW_SINCE(2, 3, 0, 24, 1109u, G2_FW_SINCE(2, 2, 10, 10, 1090u, 975u)), 0x08800000u,
+            MASTER_LOG(2u, fn_stall_tick, G2_FW_SINCE(2, 3, 2, 14, 1108u, G2_FW_SINCE(2, 3, 0, 24, 1109u, G2_FW_SINCE(2, 2, 10, 10, 1090u, 975u))), 0x08800000u,
                        "[STALL] link stalled: last_rx_age_s=%u miss_rounds=%u", age/1000u, g2_ring_stall_miss_rounds);
             ble_diag_gatt_stall(2u); /* 0x4adfc0 */
             (void)compress_log_flush_kick_43d2ca();
@@ -356,7 +356,7 @@ static uint8_t storm_sat8(uint16_t v) { return v >= 0x100u ? 0xffu : (uint8_t)v;
 
 /* 0x4AD29E (2.2.10.10 0x4ae7a6: same body, log line 640 only) */
 static void _stormEmitAndFlush_enter(uint16_t fail_rounds, uint32_t tick) {
-    MASTER_LOG(2u, fn_storm_enter, G2_FW_SINCE(2, 3, 0, 24, 659u, G2_FW_SINCE(2, 2, 10, 10, 640u, 525u)), 0x08800000u, "[STORM] ENTER fail-rounds=%u tick=%u", fail_rounds, tick);
+    MASTER_LOG(2u, fn_storm_enter, G2_FW_SINCE(2, 3, 2, 14, 658u, G2_FW_SINCE(2, 3, 0, 24, 659u, G2_FW_SINCE(2, 2, 10, 10, 640u, 525u))), 0x08800000u, "[STORM] ENTER fail-rounds=%u tick=%u", fail_rounds, tick);
     (void)compress_log_flush_kick_43d2ca();
 }
 
@@ -369,7 +369,7 @@ static void _stormEmitSummaryFrom(const g2_ble_storm_922_t *st) {
     uint32_t c3=st->overflow!=0u ? 0xffu : storm_sat8(st->count[3]);
     uint32_t rc=(uint32_t)storm_sat8(st->count[0]) | ((uint32_t)storm_sat8(st->count[1])<<8) |
                 ((uint32_t)storm_sat8(st->count[2])<<16) | (c3<<24);
-    MASTER_LOG(2u, fn_storm_summary, G2_FW_SINCE(2, 3, 0, 24, 687u, G2_FW_SINCE(2, 2, 10, 10, 668u, 553u)), 0x09c00000u,
+    MASTER_LOG(2u, fn_storm_summary, G2_FW_SINCE(2, 3, 2, 14, 686u, G2_FW_SINCE(2, 3, 0, 24, 687u, G2_FW_SINCE(2, 2, 10, 10, 668u, 553u))), 0x09c00000u,
                "[STORM] attempts=%u suppressed=%u first=%u last=%u rv=%08x rc=%08x retryCnt=%u",
                st->attempts, st->suppressed, st->first_tick, st->last_tick, rv, rc, st->retry_cnt);
     (void)compress_log_flush_kick_43d2ca();
@@ -378,7 +378,7 @@ static void _stormEmitSummaryFrom(const g2_ble_storm_922_t *st) {
 /* 0x4AD432 */
 /* 2.3.0.24 0x4af0aa (FUN_004ae936): only the app_ble_central.c log lines move. */
 void _stormEmitExit(const g2_ble_storm_922_t *st, const char *by) {
-    MASTER_LOG(2u, fn_storm_exit, G2_FW_SINCE(2, 3, 0, 24, 730u, G2_FW_SINCE(2, 2, 10, 10, 711u, 596u)), 0x08800000u, "[STORM] EXIT by=%s at=%u",
+    MASTER_LOG(2u, fn_storm_exit, G2_FW_SINCE(2, 3, 2, 14, 729u, G2_FW_SINCE(2, 3, 0, 24, 730u, G2_FW_SINCE(2, 2, 10, 10, 711u, 596u))), 0x08800000u, "[STORM] EXIT by=%s at=%u",
                by!=NULL ? by : "", osKernelGetTickCount());
     _stormEmitSummaryFrom(st);
 }
@@ -432,7 +432,7 @@ void ble_storm_note_failure_4adffc(uint8_t reason) {
 /* 0x4B2328: reset the reconnect retry count (logged unless a storm is active). */
 void APP_BleReconnRetryReset(void) {
     if(audio_ble_master_connect_wait!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_retry_reset, G2_FW_SINCE(2, 3, 0, 24, 3485u, G2_FW_SINCE(2, 2, 10, 10, 3405u, 3013u)), 0x0c400000u, "[RECONN] retry reset (was %d)",
+        MASTER_LOG(3u, fn_retry_reset, G2_FW_SINCE(2, 3, 2, 14, 3482u, G2_FW_SINCE(2, 3, 0, 24, 3485u, G2_FW_SINCE(2, 2, 10, 10, 3405u, 3013u))), 0x0c400000u, "[RECONN] retry reset (was %d)",
                    audio_ble_master_connect_wait);
     audio_ble_master_connect_wait=0u;
 }
@@ -477,14 +477,14 @@ void ble_scan_duty_set_4ae0f0(uint8_t low_duty) {
 /* 2.3.0.24 0x4b47b4 (APP_BleScanRetryReset, row APP_MasterResetRetryConnectCnt): line 3471 */
 void APP_BleScanRetryReset(void) {
     if(g2_ble_scan_retry!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_scan_retry_reset, G2_FW_SINCE(2, 3, 0, 24, 3471u, G2_FW_SINCE(2, 2, 10, 10, 3391u, 2999u)), 0x0c400000u, "[SCAN] retry reset (was %d)", g2_ble_scan_retry);
+        MASTER_LOG(3u, fn_scan_retry_reset, G2_FW_SINCE(2, 3, 2, 14, 3468u, G2_FW_SINCE(2, 3, 0, 24, 3471u, G2_FW_SINCE(2, 2, 10, 10, 3391u, 2999u))), 0x0c400000u, "[SCAN] retry reset (was %d)", g2_ble_scan_retry);
     g2_ble_scan_retry=0u;
 }
 /* 0x4B22B8 (2.2.10.10 0x4b3e10) */
 void APP_BleScanRetryInc(void) {
     g2_ble_scan_retry++;
     if(ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_scan_retry_inc, G2_FW_SINCE(2, 3, 0, 24, 3478u, G2_FW_SINCE(2, 2, 10, 10, 3398u, 3006u)), 0x0c400000u, "[SCAN] retry=%d", g2_ble_scan_retry);
+        MASTER_LOG(3u, fn_scan_retry_inc, G2_FW_SINCE(2, 3, 2, 14, 3475u, G2_FW_SINCE(2, 3, 0, 24, 3478u, G2_FW_SINCE(2, 2, 10, 10, 3398u, 3006u))), 0x0c400000u, "[SCAN] retry=%d", g2_ble_scan_retry);
 }
 uint16_t APP_BleScanRetryGet(void) { return g2_ble_scan_retry; }            /* 0x4B2318 (2.2.10.10 0x4b3e70) */
 void APP_BleReconnRetryInc(void) { audio_ble_master_connect_wait++; }       /* 0x4B238C (2.2.10.10 0x4b3eec) */
@@ -492,7 +492,7 @@ uint16_t APP_BleReconnRetryGet(void) { return audio_ble_master_connect_wait; } /
 /* 0x4B23B8 (2.2.10.10 0x4b3f14) */
 void APP_BleSceneRetryReset(void) {
     if(g2_ble_scene_retry!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_scene_retry_reset, G2_FW_SINCE(2, 3, 0, 24, 3495u, G2_FW_SINCE(2, 2, 10, 10, 3415u, 3023u)), 0x0c400000u, "[SCENE] retry reset (was %d)", g2_ble_scene_retry);
+        MASTER_LOG(3u, fn_scene_retry_reset, G2_FW_SINCE(2, 3, 2, 14, 3492u, G2_FW_SINCE(2, 3, 0, 24, 3495u, G2_FW_SINCE(2, 2, 10, 10, 3415u, 3023u))), 0x0c400000u, "[SCENE] retry reset (was %d)", g2_ble_scene_retry);
     g2_ble_scene_retry=0u;
 }
 void APP_BleSceneRetryInc(void) { g2_ble_scene_retry++; }                 /* 0x4B2420 (2.2.10.10 0x4b3f74) */
@@ -513,13 +513,13 @@ void _reconnEnterDense(void) {
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
     if(ble_master_adv_starve_blocks_4b4184()!=0u) { /* 2.2.10.10 0x4b4288 */
         if(ble_storm_note_suppressed_4ad1c0()==0u)
-            MASTER_LOG(3u, fn_enter_dense, G2_FW_SINCE(2, 3, 0, 24, 3659u, 3579u), 0x0c000000u, "[RECONN] dense blocked (adv-starve) -> guard");
+            MASTER_LOG(3u, fn_enter_dense, G2_FW_SINCE(2, 3, 2, 14, 3656u, G2_FW_SINCE(2, 3, 0, 24, 3659u, 3579u)), 0x0c000000u, "[RECONN] dense blocked (adv-starve) -> guard");
         _reconnEnterGuard();
         return;
     }
 #endif
     if(g2_reconn_mode!=1u && ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_enter_dense, G2_FW_SINCE(2, 3, 0, 24, 3664u, G2_FW_SINCE(2, 2, 10, 10, 3584u, 3034u)), 0x0c400000u, "[RECONN] enter dense (from %d)", g2_reconn_mode);
+        MASTER_LOG(3u, fn_enter_dense, G2_FW_SINCE(2, 3, 2, 14, 3661u, G2_FW_SINCE(2, 3, 0, 24, 3664u, G2_FW_SINCE(2, 2, 10, 10, 3584u, 3034u))), 0x0c400000u, "[RECONN] enter dense (from %d)", g2_reconn_mode);
     g2_reconn_mode=1u;
     ble_scan_duty_set_4ae0f0(0u);
     (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
@@ -529,7 +529,7 @@ void _reconnEnterDense(void) {
 /* 0x4B24D8: dense -> guard: low-duty scan (started here if not scanning), then let ADV back. */
 void _reconnEnterGuard(void) {
     if(ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_enter_guard, G2_FW_SINCE(2, 3, 0, 24, 3685u, G2_FW_SINCE(2, 2, 10, 10, 3605u, 3055u)), 0x0c800000u, "[RECONN] dense->guard (low duty %d/%dms)", 60, 1000);
+        MASTER_LOG(3u, fn_enter_guard, G2_FW_SINCE(2, 3, 2, 14, 3682u, G2_FW_SINCE(2, 3, 0, 24, 3685u, G2_FW_SINCE(2, 2, 10, 10, 3605u, 3055u))), 0x0c800000u, "[RECONN] dense->guard (low duty %d/%dms)", 60, 1000);
     g2_reconn_mode=2u;
     (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
     audio_ble_master_cancel_retry();
@@ -555,7 +555,7 @@ void _reconnStop(const char *by) {
         APP_MasterAdvStarveEpisodeEnd(by);
 #endif
     if(was!=0u && ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_reconn_stop, G2_FW_SINCE(2, 3, 0, 24, 3730u, G2_FW_SINCE(2, 2, 10, 10, 3650u, 3092u)), 0x0c400000u, "[RECONN] stop -> idle (%s)", by);
+        MASTER_LOG(3u, fn_reconn_stop, G2_FW_SINCE(2, 3, 2, 14, 3727u, G2_FW_SINCE(2, 3, 0, 24, 3730u, G2_FW_SINCE(2, 2, 10, 10, 3650u, 3092u))), 0x0c400000u, "[RECONN] stop -> idle (%s)", by);
     ble_storm_exit_4ad4a8(by);
 }
 
@@ -583,7 +583,7 @@ void _reconnDenseTimeoutEvt(void) {
         }
     }
     if(ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(2u, fn_dense_timeout, G2_FW_SINCE(2, 3, 0, 24, 3765u, G2_FW_SINCE(2, 2, 10, 10, 3685u, 3127u)), 0x08000000u, "[RECONN] dense timeout msg alloc failed, re-arm 1s");
+        MASTER_LOG(2u, fn_dense_timeout, G2_FW_SINCE(2, 3, 2, 14, 3762u, G2_FW_SINCE(2, 3, 0, 24, 3765u, G2_FW_SINCE(2, 2, 10, 10, 3685u, 3127u))), 0x08000000u, "[RECONN] dense timeout msg alloc failed, re-arm 1s");
     (void)fw_event_loop_remove_delayed(_reconnDenseTimeoutEvt);
     fw_event_loop_push_delayed(_reconnDenseTimeoutEvt,0u,1000u);
 }
@@ -595,13 +595,13 @@ void APP_BleScanRestoreAdvIfNeeded(void) {
     uint8_t *ctx=master_ctx_bytes();
     if((ctx[0x58u]!=0u && g2_reconn_mode!=2u) || audio_ble_master_open_connection!=0u ||
        audio_ble_ring_link_state==1u || audio_ble_ring_link_state==5u) {
-        MASTER_LOG(4u, fn_restore_adv, G2_FW_SINCE(2, 3, 0, 24, 3887u, G2_FW_SINCE(2, 2, 10, 10, 3804u, 3246u)), 0x10800000u, "[LE] restore skip (central busy: scan=%d, link=%s)",
+        MASTER_LOG(4u, fn_restore_adv, G2_FW_SINCE(2, 3, 2, 14, 3908u, G2_FW_SINCE(2, 3, 0, 24, 3887u, G2_FW_SINCE(2, 2, 10, 10, 3804u, 3246u))), 0x10800000u, "[LE] restore skip (central busy: scan=%d, link=%s)",
                    ctx[0x58u], _ringLinkStateName(audio_ble_ring_link_state));
         return;
     }
     (void)APP_BleAdvUnsuppress(BLE_ADV_SUPPRESS_SCAN_WINDOW);
     if(ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_restore_adv, G2_FW_SINCE(2, 3, 0, 24, 3891u, G2_FW_SINCE(2, 2, 10, 10, 3808u, 3250u)), 0x0c000000u, "[LE] scan->adv restore");
+        MASTER_LOG(3u, fn_restore_adv, G2_FW_SINCE(2, 3, 2, 14, 3912u, G2_FW_SINCE(2, 3, 0, 24, 3891u, G2_FW_SINCE(2, 2, 10, 10, 3808u, 3250u))), 0x0c000000u, "[LE] scan->adv restore");
     (void)APP_BleAdvRecover();
 }
 /* 0x4B26F8: load the stored ring MAC (hand record +12) as the connect target "EVEN R1";
@@ -659,12 +659,12 @@ void ble_master_reconn_evt_c1(uint16_t param) {
     }
     if(audio_uart_ring_active()==0u || ctx[0x55u]!=0u) return;
     if(g2_reconn_mode==1u) {
-        MASTER_LOG(4u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 0, 24, 2897u, G2_FW_SINCE(2, 2, 10, 10, 2835u, 2458u)), 0x10400000u, "[RECONN] kick ignored (already dense), reason=%s",
+        MASTER_LOG(4u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2892u, G2_FW_SINCE(2, 3, 0, 24, 2897u, G2_FW_SINCE(2, 2, 10, 10, 2835u, 2458u))), 0x10400000u, "[RECONN] kick ignored (already dense), reason=%s",
                    reconn_kick_name(param));
         return;
     }
     if(ble_storm_note_suppressed_4ad1c0()==0u)
-        MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 0, 24, 2903u, G2_FW_SINCE(2, 2, 10, 10, 2841u, 2464u)), 0x0c400000u, "[RECONN] event reset->dense reason=%s",
+        MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2898u, G2_FW_SINCE(2, 3, 0, 24, 2903u, G2_FW_SINCE(2, 2, 10, 10, 2841u, 2464u))), 0x0c400000u, "[RECONN] event reset->dense reason=%s",
                    reconn_kick_name(param));
     if(g2_reconn_mode==2u && ctx[0x58u]!=0u) {
         ctx[0x59u]=0u;
@@ -749,7 +749,7 @@ void ble_master_ring_cparam_evt_c0(uint16_t param) {
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
     /* 2.3.0.24: an idle request within 30 s of the link opening comes from a stale wear timer. */
     if(desired==1u && osKernelGetTickCount()-g2_ring_link_open_tick<30000u) {
-        MASTER_LOG(3u, fn_master_proc_msg, 2953u, 0x0c400000u, "[CPARAM] ring idle req from stale timer (link age %ums), skip",
+        MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2950u, 2953u), 0x0c400000u, "[CPARAM] ring idle req from stale timer (link age %ums), skip",
                    osKernelGetTickCount()-g2_ring_link_open_tick);
         return;
     }
@@ -794,15 +794,15 @@ void ble_master_ring_cparam_update_done(uint8_t status, uint16_t interval) {
             if(g2_ring_cparam_current==0u) return;
             g2_ring_cparam_current=0u;
             if(APP_BleFastBudgetAcquire(1u)!=0)
-                MASTER_LOG(2u, fn_master_proc_msg, 2352u, 0x08000000u, "[CPARAM] ring peer-initiated track exceeds budget");
-            MASTER_LOG(3u, fn_master_proc_msg, 2354u, 0x0c000000u, "[CPARAM] ring peer conn update reconciled: phys=track");
+                MASTER_LOG(2u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2347u, 2352u), 0x08000000u, "[CPARAM] ring peer-initiated track exceeds budget");
+            MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2349u, 2354u), 0x0c000000u, "[CPARAM] ring peer conn update reconciled: phys=track");
         } else if(interval>=72u) {
             if(g2_ring_cparam_current==1u) return;
             g2_ring_cparam_current=1u;
             APP_BleFastBudgetRelease(1u);
-            MASTER_LOG(3u, fn_master_proc_msg, 2360u, 0x0c000000u, "[CPARAM] ring peer conn update reconciled: phys=idle");
+            MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2355u, 2360u), 0x0c000000u, "[CPARAM] ring peer conn update reconciled: phys=idle");
         } else {
-            MASTER_LOG(2u, fn_master_proc_msg, 2364u, 0x08400000u, "[CPARAM] ring peer update in gap (intv=%d), mode/budget unchanged", interval);
+            MASTER_LOG(2u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2359u, 2364u), 0x08400000u, "[CPARAM] ring peer update in gap (intv=%d), mode/budget unchanged", interval);
         }
 #endif
         return;
@@ -890,7 +890,7 @@ static const char fn_publish_evt[] = "APP_MasterPublishRingLinkReadyEvt"; /* ROM
 /* 0x4AD664 (2.2.10.10 0x4aeb68) (event 0xc8, and directly from DM_SEC_ENCRYPT_IND via 0x4ade00). */
 void _ringTouchArmOnBleTask(void) {
     if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id==0u || audio_ble_ring_link_state!=2u) {
-        MASTER_LOG(3u, fn_touch_arm, G2_FW_SINCE(2, 3, 0, 24, 843u, G2_FW_SINCE(2, 2, 10, 10, 824u, 709u)), 0x0c400000u, "[Ring Touch] arm skipped (stale): state=%s",
+        MASTER_LOG(3u, fn_touch_arm, G2_FW_SINCE(2, 3, 2, 14, 842u, G2_FW_SINCE(2, 3, 0, 24, 843u, G2_FW_SINCE(2, 2, 10, 10, 824u, 709u))), 0x0c400000u, "[Ring Touch] arm skipped (stale): state=%s",
                    _ringLinkStateName(audio_ble_ring_link_state));
         return;
     }
@@ -907,12 +907,12 @@ void _ringTouchArmOnBleTask(void) {
     if(g2_ring_touch_seen_gen!=g2_ring_target_generation) {
         g2_ring_touch_seen_gen=g2_ring_target_generation;
         g2_ring_touch_drop_rounds=0u;
-        MASTER_LOG(3u, fn_touch_arm, G2_FW_SINCE(2, 3, 0, 24, 869u, G2_FW_SINCE(2, 2, 10, 10, 850u, 735u)), 0x0c000000u, "[Ring Touch] target changed, drop rounds reset");
+        MASTER_LOG(3u, fn_touch_arm, G2_FW_SINCE(2, 3, 2, 14, 868u, G2_FW_SINCE(2, 3, 0, 24, 869u, G2_FW_SINCE(2, 2, 10, 10, 850u, 735u))), 0x0c000000u, "[Ring Touch] target changed, drop rounds reset");
     }
     g2_ring_touch_armed_gen=g2_ring_target_generation;
     g2_ring_touch_active=1u;
     WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_TIMEOUT_MS);
-    MASTER_LOG(3u, fn_touch_arm, G2_FW_SINCE(2, 3, 0, 24, 876u, G2_FW_SINCE(2, 2, 10, 10, 857u, 742u)), 0x0d000000u, "[Ring Touch] armed on connId=%d epoch=%u (timeout=%ums retryMax=%u)",
+    MASTER_LOG(3u, fn_touch_arm, G2_FW_SINCE(2, 3, 2, 14, 875u, G2_FW_SINCE(2, 3, 0, 24, 876u, G2_FW_SINCE(2, 2, 10, 10, 857u, 742u))), 0x0d000000u, "[Ring Touch] armed on connId=%d epoch=%u (timeout=%ums retryMax=%u)",
                touch_conn_id, g2_ring_touch_epoch, RING_TOUCH_TIMEOUT_MS, RING_TOUCH_RETRY_MAX);
 }
 
@@ -920,10 +920,10 @@ void _ringTouchArmOnBleTask(void) {
 void APP_MasterRingTouchAckOnBleTask(void) {
     if(g2_ring_touch_active==0u) return;
     if(touch_closing!=0u) {
-        MASTER_LOG(2u, fn_touch_ack, G2_FW_SINCE(2, 3, 0, 24, 888u, G2_FW_SINCE(2, 2, 10, 10, 869u, 754u)), 0x08000000u, "[Ring Touch] ack arrived after close was issued, ignored");
+        MASTER_LOG(2u, fn_touch_ack, G2_FW_SINCE(2, 3, 2, 14, 887u, G2_FW_SINCE(2, 3, 0, 24, 888u, G2_FW_SINCE(2, 2, 10, 10, 869u, 754u))), 0x08000000u, "[Ring Touch] ack arrived after close was issued, ignored");
         return;
     }
-    MASTER_LOG(3u, fn_touch_ack, G2_FW_SINCE(2, 3, 0, 24, 892u, G2_FW_SINCE(2, 2, 10, 10, 873u, 758u)), 0x0c800000u, "[Ring Touch] ack received on connId=%d after %u resend(s)",
+    MASTER_LOG(3u, fn_touch_ack, G2_FW_SINCE(2, 3, 2, 14, 891u, G2_FW_SINCE(2, 3, 0, 24, 892u, G2_FW_SINCE(2, 2, 10, 10, 873u, 758u))), 0x0c800000u, "[Ring Touch] ack received on connId=%d after %u resend(s)",
                touch_conn_id, touch_resends);
     g2_ring_touch_drop_rounds=0u;
     ble_ring_touch_reset_4ad61c();
@@ -933,20 +933,20 @@ void APP_MasterRingTouchAckOnBleTask(void) {
 void _ringTouchTick(void) {
     if(g2_ring_touch_active==0u) return;
     if(g2_ring_touch_armed_gen!=g2_ring_target_generation) {
-        MASTER_LOG(3u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 912u, G2_FW_SINCE(2, 2, 10, 10, 893u, 778u)), 0x0c800000u, "[Ring Touch] tick dropped (target changed): armedGen=%u nowGen=%u",
+        MASTER_LOG(3u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 911u, G2_FW_SINCE(2, 3, 0, 24, 912u, G2_FW_SINCE(2, 2, 10, 10, 893u, 778u))), 0x0c800000u, "[Ring Touch] tick dropped (target changed): armedGen=%u nowGen=%u",
                    g2_ring_touch_armed_gen, g2_ring_target_generation);
         ble_ring_touch_reset_4ad61c();
         return;
     }
     if(g2_ring_touch_epoch!=ble_ring_epoch_4d9dd8()) {
-        MASTER_LOG(3u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 921u, G2_FW_SINCE(2, 2, 10, 10, 902u, 787u)), 0x0c800000u, "[Ring Touch] tick dropped (epoch changed): armed=%u now=%u",
+        MASTER_LOG(3u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 920u, G2_FW_SINCE(2, 3, 0, 24, 921u, G2_FW_SINCE(2, 2, 10, 10, 902u, 787u))), 0x0c800000u, "[Ring Touch] tick dropped (epoch changed): armed=%u now=%u",
                    g2_ring_touch_epoch, ble_ring_epoch_4d9dd8());
         ble_ring_touch_reset_4ad61c();
         return;
     }
     if(audio_ble_master_context==NULL || audio_ble_master_context->conn_id!=touch_conn_id ||
        audio_ble_ring_link_state!=2u) {
-        MASTER_LOG(3u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 934u, G2_FW_SINCE(2, 2, 10, 10, 915u, 800u)), 0x0cc00000u, "[Ring Touch] tick dropped (relinked/gone): armed=%d now=%d state=%s",
+        MASTER_LOG(3u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 933u, G2_FW_SINCE(2, 3, 0, 24, 934u, G2_FW_SINCE(2, 2, 10, 10, 915u, 800u))), 0x0cc00000u, "[Ring Touch] tick dropped (relinked/gone): armed=%d now=%d state=%s",
                    touch_conn_id, audio_ble_master_context!=NULL ? audio_ble_master_context->conn_id : 0u,
                    _ringLinkStateName(audio_ble_ring_link_state));
         ble_ring_touch_reset_4ad61c();
@@ -955,13 +955,13 @@ void _ringTouchTick(void) {
     if(touch_closing!=0u) {
         if(touch_close_try<RING_TOUCH_RETRY_MAX) {
             touch_close_try++;
-            MASTER_LOG(2u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 951u, G2_FW_SINCE(2, 2, 10, 10, 932u, 817u)), 0x08c00000u, "[Ring Touch] close not effective, retry %u/%u on connId=%d",
+            MASTER_LOG(2u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 950u, G2_FW_SINCE(2, 3, 0, 24, 951u, G2_FW_SINCE(2, 2, 10, 10, 932u, 817u))), 0x08c00000u, "[Ring Touch] close not effective, retry %u/%u on connId=%d",
                        touch_close_try, RING_TOUCH_RETRY_MAX, touch_conn_id);
             app_conn_close_4bb04a(touch_conn_id);
             WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_TIMEOUT_MS);
             return;
         }
-        MASTER_LOG(1u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 958u, G2_FW_SINCE(2, 2, 10, 10, 939u, 824u)), 0x04c00000u,
+        MASTER_LOG(1u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 957u, G2_FW_SINCE(2, 3, 0, 24, 958u, G2_FW_SINCE(2, 2, 10, 10, 939u, 824u))), 0x04c00000u,
                    "[Ring Touch] close ineffective after %u tries on connId=%d, fall back to %us nagging",
                    RING_TOUCH_RETRY_MAX, touch_conn_id, RING_TOUCH_NAG_S);
         touch_closing=0u;
@@ -975,10 +975,10 @@ void _ringTouchTick(void) {
     if(touch_resends<RING_TOUCH_RETRY_MAX) {
         if(audio_uart_display_housekeep()==0) {
             touch_resends++;
-            MASTER_LOG(2u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 981u, G2_FW_SINCE(2, 2, 10, 10, 962u, 847u)), 0x08800000u, "[Ring Touch] no ack, resend glasses status %u/%u",
+            MASTER_LOG(2u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 980u, G2_FW_SINCE(2, 3, 0, 24, 981u, G2_FW_SINCE(2, 2, 10, 10, 962u, 847u))), 0x08800000u, "[Ring Touch] no ack, resend glasses status %u/%u",
                        touch_resends, RING_TOUCH_RETRY_MAX);
         } else {
-            MASTER_LOG(2u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 983u, G2_FW_SINCE(2, 2, 10, 10, 964u, 849u)), 0x08000000u, "[Ring Touch] resend post to ring task failed, not counted");
+            MASTER_LOG(2u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 982u, G2_FW_SINCE(2, 3, 0, 24, 983u, G2_FW_SINCE(2, 2, 10, 10, 964u, 849u))), 0x08000000u, "[Ring Touch] resend post to ring task failed, not counted");
         }
         WsfTimerStartMs(g2_ring_touch_timer,RING_TOUCH_TIMEOUT_MS);
         return;
@@ -987,7 +987,7 @@ void _ringTouchTick(void) {
     (void)compress_log_flush_kick_43d2ca();
     if(g2_ring_touch_drop_rounds>=RING_TOUCH_RETRY_MAX) {
         touch_nagging=1u;
-        MASTER_LOG(1u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 1008u, G2_FW_SINCE(2, 2, 10, 10, 989u, 874u)), 0x04c00000u,
+        MASTER_LOG(1u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 1007u, G2_FW_SINCE(2, 3, 0, 24, 1008u, G2_FW_SINCE(2, 2, 10, 10, 989u, 874u))), 0x04c00000u,
                    "[Ring Touch] drop limit (%u) reached \xe2\x80\x94 stop closing, fall back to %us nagging on connId=%d",
                    RING_TOUCH_RETRY_MAX, RING_TOUCH_NAG_S, touch_conn_id);
         (void)audio_uart_display_housekeep();
@@ -995,7 +995,7 @@ void _ringTouchTick(void) {
         return;
     }
     g2_ring_touch_drop_rounds++;
-    MASTER_LOG(1u, fn_touch_tick, G2_FW_SINCE(2, 3, 0, 24, 1017u, G2_FW_SINCE(2, 2, 10, 10, 998u, 883u)), 0x05000000u,
+    MASTER_LOG(1u, fn_touch_tick, G2_FW_SINCE(2, 3, 2, 14, 1016u, G2_FW_SINCE(2, 3, 0, 24, 1017u, G2_FW_SINCE(2, 2, 10, 10, 998u, 883u))), 0x05000000u,
                "[Ring Touch] no ack after %u resends, closing ring link connId=%d (drop round %u/%u)",
                RING_TOUCH_RETRY_MAX, touch_conn_id, g2_ring_touch_drop_rounds, RING_TOUCH_RETRY_MAX);
     touch_closing=1u;
@@ -1013,7 +1013,7 @@ void APP_MasterRingTouchArm(void) {
         WsfMsgSend(audio_ble_master_context->handler_id,msg);
         return;
     }
-    MASTER_LOG(2u, fn_touch_post, G2_FW_SINCE(2, 3, 0, 24, 1040u, G2_FW_SINCE(2, 2, 10, 10, 1021u, 906u)), 0x08000000u,
+    MASTER_LOG(2u, fn_touch_post, G2_FW_SINCE(2, 3, 2, 14, 1039u, G2_FW_SINCE(2, 3, 0, 24, 1040u, G2_FW_SINCE(2, 2, 10, 10, 1021u, 906u))), 0x08000000u,
                "[Ring Touch] arm post dropped (wsf msg alloc), encrypt-side arm still applies");
 }
 
@@ -1032,7 +1032,7 @@ uint8_t ble_ring_touch_active_4ade08(void) {
 /* 2.3.0.24 0x4b57e8 (FUN_004b2f10): only the app_ble_central.c log lines move. */
 void APP_MasterPublishRingLinkReadyEvt(void) {
     if(ble_ring_touch_active_4ade08()!=0u) {
-        MASTER_LOG(1u, fn_publish_evt, G2_FW_SINCE(2, 3, 0, 24, 4046u, G2_FW_SINCE(2, 2, 10, 10, 3963u, 3399u)), 0x04000000u,
+        MASTER_LOG(1u, fn_publish_evt, G2_FW_SINCE(2, 3, 2, 14, 4067u, G2_FW_SINCE(2, 3, 0, 24, 4046u, G2_FW_SINCE(2, 2, 10, 10, 3963u, 3399u))), 0x04000000u,
                    "[Ring Connection] publish WITHOUT glasses-status ack: touch may be dead on this link");
         (void)compress_log_flush_kick_43d2ca();
     }
@@ -1096,7 +1096,7 @@ void APP_MasterOnPeerRingUnpairReq(const uint8_t *ring_id, uint8_t flag) {
     if(ring_id==NULL) return;
     msg=(uint8_t *)WsfMsgAlloc(18u);
     if(msg==NULL) {
-        MASTER_LOG(1u, fn_peer_unpair_req, G2_FW_SINCE(2, 3, 0, 24, 3275u, G2_FW_SINCE(2, 2, 10, 10, 3195u, 2808u)), 0x04000000u, "[RingUnpair] peer req: WsfMsgAlloc failed, dropped");
+        MASTER_LOG(1u, fn_peer_unpair_req, G2_FW_SINCE(2, 3, 2, 14, 3272u, G2_FW_SINCE(2, 3, 0, 24, 3275u, G2_FW_SINCE(2, 2, 10, 10, 3195u, 2808u))), 0x04000000u, "[RingUnpair] peer req: WsfMsgAlloc failed, dropped");
         return;
     }
     msg[2]=G2_FW_SINCE(2, 3, 0, 24, 0xc8u, 0xc7u);
