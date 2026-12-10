@@ -213,6 +213,23 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
 - New references from w9 on: v230024/ref1010-w9.bin (sha256 3065735023ce0327...), v230214/ref230-w9.bin
   (sha256 22f4d15950ac6b15...); ref922-w8 stays.
 
+### 2026-12-10 07:35 CST: terminal_action_lock / terminal_action_unlock failure logs (230)
+
+- Found while walking the credit232 log-unres rows: stock 230 terminal_action_lock 0x601e12 / terminal_action_unlock
+  0x601ecc (232 0x6193fe / 0x6194b8, same code apart from the lines) log "terminal action mutex init failed" (level
+  1, line 168, compact 0x04000000), "terminal action mutex acquire failed: %d" (175, compact 0x04400000 with the
+  result) and "terminal action mutex release failed: %d" (186); 232 lines 171 / 178 / 189. Ours
+  (drivers/peripherals/registry-ring/registry_ring_connect_mutex_5e438e.c) kept the 922 form (48 / 20 bytes, no logs)
+  for 230 and 232. Return values unchanged (init failure 0, acquire failure 0, success 1).
+- Fix (edits/e16.py): the 2.3.0.24 bodies under G2_FW_AT_LEAST(2, 3, 0, 24), lines G2_FW_SINCE(2, 3, 2, 14, ...).
+  922 and older unchanged (stock 922 has no such logs; no old-version list item).
+- Gate: scratch/objgate.py on the file: 6.10 / 9.22 / 10.10 objects reproduce and equal HEAD (0 text / reloc diff
+  lines); 2.3.0.24 and 2.3.2.14 differ only in this object (the two wrappers grow, strings added). 230 logchk: good
+  2620 (+3), bad 8 (vendored); 232 logchk good 2613 (+3).
+- Bar w14 (07:24-07:32 CST, prev w13): 922 SAME AS REF w8, 1010 SAME AS REF w9, 230 CHANGED VS REF w9 (expected);
+  8.4/7.14/6.10 SAME; identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME, faults 0.
+- New reference from w14 on: v230214/ref230-w14.bin (sha256 ba3e69f79029bc0b...); ref922-w8 and ref1010-w9 stay.
+
 ## Log lines batch 2 (2026-12-10)
 
 - shiftlines pass d (sites in files that define the site's function; 32 rewrites, `shift-e-apply.out`) and pass e
