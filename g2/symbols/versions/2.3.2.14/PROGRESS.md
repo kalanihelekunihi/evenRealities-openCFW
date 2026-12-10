@@ -672,3 +672,39 @@ roundtrip.py and the allocator-trace probes) are bound to the canonical stock 2.
 firmware.lock.json, whose phone inputs and hooks are fixed to that image. They cannot load our 2.3.2.14 build.
 So the teleprompt start and exit paths, allocation failures and leaks were not exercised. The heap fit above is
 static only: free-heap headroom at teleprompt start is not measured.
+
+## Stock static-RAM to heap moves, inventory for the heap growth (2026-12-10 11:32 CST)
+
+Decision (Kalani, 11:26): keep our 0x70800 pool for now; the 2.3.2.14 pool must be 0xbb800 before the tag. The
+list is in heap_moves.tsv (one row per object; columns: stock_old_ram is the 2.3.0.24 address, stock_new_home
+and owner_new are 2.3.2.14). track7 counts it as heap-todo / heap-done / heap-grow, and the tag gate needs
+heap-todo 0.
+Method (scratch/ramdelta.py, gapobjs.py, ramrefs.py): RAM literals of the paired functions give an old -> new RAM
+map. The steps in (new - old) locate removed or resized objects, and each gap is split at the objects the old
+code still loads. An object that maps to a DTCM cell (below 0x20080000) became a heap pointer.
+Below the old pool (0x2020219c; the new pool starts 0x2056c lower), net -132460 bytes:
+- bmp: nine 0x1ff8-byte stock BMP buffers at 0x200bac20 (73656 bytes). The new get_stock_bmp_array
+  0x51c190 mallocs 8191 bytes per index into a slot table. Owner row draw_stock_bmp_by_index 0x005176C4.
+- prepnote-layout / prepnote-text: 0x200d8a44 (28012 bytes) and 0x200df7b0 (14004 bytes). The new
+  conversate_prep_note_buffers_alloc 0x5deb5a mallocs 28012 and 14001 bytes. Owner rows: the removed
+  conversate_prep_note_* rows 0x005CFE34..0x005D05AA.
+- tp-linecache / tp-filelist: 21244 + 3924 bytes, done in e37d184d3.
+- grow-below: +8380 bytes of stock growth (menu event fifo and menu config, quicklist event, new window code).
+  These are not moves.
+- Sum: 73656 + 28012 + 14004 + 21244 + 3924 - 8380 = 132460 = 0x2056c.
+Above the old pool (old pool end 0x2027299c), net -295112 bytes (stock total SSRAM use falls by 0x1d634 despite
+the larger pool):
+- Navigation map buffers 78432 (0x202ba09c), 60000 (0x202ecd78) and 18000 (0x20326f94) became the heap
+  pointers 0x20077c5c / 0x20077c64 / 0x20077c60, allocated in the 0x567df6 row.
+- Navigation buffers 60028 (0x202de2fc), 18036 (0x20322920) and the rotated-image buffers 28928 (0x20304720) and
+  28900 (0x2030b820) are gone from static RAM; their heap pointers are not identified yet.
+- The evenhub page buffer at 0x20337a48 shrank by 16384 and stays static; dash-62038 is a 5312-byte
+  Dashboard_common_data_handler buffer that left static RAM.
+- grow-above: +18908 bytes of growth.
+- Sum: 78432 + 60028 + 60000 + 28928 + 28900 + 18036 + 18000 + 16384 + 5312 - 18908 = 295112 = 0x480c8.
+Sizes marked "to the next object" in the tsv include alignment.
+RAM budget for our build: our 2.3.2.14 link has 83308 bytes of SSRAM free and the pool needs +307200. The
+below-pool moves still to port free 115672 bytes, which is not enough alone. Some of the above-pool navigation
+moves (or the rest) have to land before the pool can grow. Each move is ported with its owning function; the
+pool commit comes last and is gated by a map check and the sims.
+Tracker track7-m: as track7-l plus heap-todo 13, heap-done 2, heap-grow 2.
