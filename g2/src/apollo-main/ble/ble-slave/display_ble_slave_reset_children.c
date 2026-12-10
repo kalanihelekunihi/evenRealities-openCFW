@@ -10,11 +10,12 @@ extern uint32_t audio_log_flags(void);
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 /* Stock 0x4BF6C4 (_anccResetStateMachine) */
+/* 2.3.0.24 0x4d8bb0 (_anccResetStateMachine): profile_ancc.c log lines only */
 void audio_ble_ancc_reset_state_machine(void) {
     if(audio_log_flags()&2u)
       audio_log_extended(4u,"ble.ancc",
         G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c",
-        "_anccResetStateMachine",G2_FW_SINCE(2, 2, 10, 10, 871u, G2_FW_SINCE(2, 2, 9, 22, 0x35du, G2_FW_SINCE(2, 2, 7, 14, 0x359u, 0x2ecu))),"Resetting ANCS state machine");
+        "_anccResetStateMachine",G2_FW_SINCE(2, 3, 0, 24, 0x456u, G2_FW_SINCE(2, 2, 10, 10, 871u, G2_FW_SINCE(2, 2, 9, 22, 0x35du, G2_FW_SINCE(2, 2, 7, 14, 0x359u, 0x2ecu)))),"Resetting ANCS state machine");
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
       (void)compressed_log_output(0x10000000u,
         "[ble.ancc]Resetting ANCS state machine","[ble.ancc]Resetting ANCS state machine");

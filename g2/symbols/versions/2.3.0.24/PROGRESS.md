@@ -1274,6 +1274,29 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-10 00:15 CST: profile_ancc.c log lines (line-only batch)
+
+- All profile_ancc.c log lines wrapped from the whole-image map (edits/linewrap.py -w, 25 lines, 0 missing) in
+  profile_ancc_discover.c, display_ble_ancc_{app_attribute,attr_parser,notification,parser_children,remaining,
+  value_update}.c and display_ble_slave_reset_children.c.
+- Line-only rows cited at their real 2.3.0.24 starts (edits/cite2.py; push/stmdb checked at each address):
+  APP_BleAnccSvcDiscover 0x4d8d24, _anccResetStateMachine 0x4d8bb0, AncsGetAppAttribute 0x4d76a2,
+  _rxSyncEventCallback 0x4d7840, _anccNotiRemoveCback 0x4d793c, _anccNtfValueUpdate 0x4d798c,
+  _anccSendCompleteNotificationMsg 0x4d78de, _anccGetNextNotificationHandler 0x4d7564, _ancsValueUpdate 0x4d7bec,
+  FUN_004c3844 0x4d88b0. cls.py "consts" on these rows (e.g. 884 -> 784, 724 -> 1256, 540 -> 1068) are all
+  pc-relative literal offsets (ldr rN, [pc, #imm]), not program constants.
+- Left for the next (logic) commit: _anccAttrHandler and _ancsAnccAttrCback, which carry the new 2.3.0.24 ANCS
+  stale/duplicate notification filter (_anccShouldFilterMissedCall, _anccShouldFilterNormalNotification and helpers,
+  0x4d7cd2..0x4d8332).
+- logchk 230 (scratch/logchk-a94.txt): 31 bad / 1643 good; profile_ancc.c now 0 bad. Left: dm_conn.c 14,
+  imu_icm45608.c 13, elog.c 4.
+- Tracker (track6-av vs track6-at): changed-done 448 -> 451, changed-todo 47 -> 44, const-done 150 -> 157,
+  const-todo 13 -> 6.
+- Bar u38 (00:14-00:20 CST, log v230024/bar-u38.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

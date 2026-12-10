@@ -21,6 +21,7 @@ static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8)
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
 /* 2.2.7.14 0x4c2d78 _ancsGetAppAttribute: the app ID must be NUL-terminated
  * within 64 bytes, otherwise the request is dropped. */
+/* 2.3.0.24 0x4d76a2 (AncsGetAppAttribute): profile_ancc.c log lines only */
 void audio_ble_ancc_get_app_attribute_4bebc4(uint32_t handle_list,const char *app_id){
     const uint8_t *handles=(const uint8_t *)(uintptr_t)handle_list;
     uint8_t packet[67];
@@ -32,7 +33,7 @@ void audio_ble_ancc_get_app_attribute_4bebc4(uint32_t handle_list,const char *ap
         static const char msg[]="ANCS app identifier missing terminator";
         static const char msg_short[]="[ble.ancc]ANCS app identifier missing terminator";
         if(audio_log_flags()&2u)
-            audio_log_extended(2u,module,path,"_ancsGetAppAttribute",G2_FW_SINCE(2, 2, 9, 22, 326u, 322u),msg);
+            audio_log_extended(2u,module,path,"_ancsGetAppAttribute",G2_FW_SINCE(2, 3, 0, 24, 334u, G2_FW_SINCE(2, 2, 9, 22, 326u, 322u)),msg);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x08000000u,msg_short,msg_short);
         return;
@@ -59,18 +60,19 @@ void audio_ble_ancc_get_app_attribute_4bebc4(uint32_t handle_list,const char *ap
 }
 
 #endif
+/* 2.3.0.24 0x4d7840 (_rxSyncEventCallback): profile_ancc.c log lines only */
 uint32_t audio_ble_ancc_rx_sync_callback_4bed0e(uint32_t status){
     static const char status_msg[]="SyncStatus = %d";
     static const char status_short[]="[ble.ancc]SyncStatus = %d";
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,path,"_rxSyncEventCallback",G2_FW_SINCE(2, 2, 9, 22, 0x180u, G2_FW_SINCE(2, 2, 7, 14, 0x17cu, 0x174u)),status_msg,status);
+        audio_log_extended(4u,module,path,"_rxSyncEventCallback",G2_FW_SINCE(2, 3, 0, 24, 0x188u, G2_FW_SINCE(2, 2, 9, 22, 0x180u, G2_FW_SINCE(2, 2, 7, 14, 0x17cu, 0x174u))),status_msg,status);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,status_short,status_short,status);
     if(status!=0u){
         static const char error[]="!!!!!!!!!!!!!!!Dual-Glasses Communication ERROR = %d!!!!!!!!!!!!!!!";
         static const char error_short[]="[ble.ancc]!!!!!!!!!!!!!!!Dual-Glasses Communication ERROR = %d!!!!!!!!!!!!!!!";
         if(audio_log_flags()&2u)
-            audio_log_extended(1u,module,path,"_rxSyncEventCallback",G2_FW_SINCE(2, 2, 9, 22, 0x182u, G2_FW_SINCE(2, 2, 7, 14, 0x17eu, 0x176u)),error,status);
+            audio_log_extended(1u,module,path,"_rxSyncEventCallback",G2_FW_SINCE(2, 3, 0, 24, 0x18au, G2_FW_SINCE(2, 2, 9, 22, 0x182u, G2_FW_SINCE(2, 2, 7, 14, 0x17eu, 0x176u))),error,status);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04400000u,error_short,error_short,status);
     }

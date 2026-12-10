@@ -13,6 +13,7 @@ extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 extern void audio_ble_ancc_notification_value_update_4bee5a(uint8_t *,const uint8_t *);
 static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8);}
 
+/* 2.3.0.24 0x4d7bec (_ancsValueUpdate): profile_ancc.c log lines only */
 void audio_ble_ancc_value_update_4befce(const void *raw) {
     const uint8_t *event=(const uint8_t *)raw;
     const uint8_t *handles=audio_ble_ancc_service_context;
@@ -25,7 +26,7 @@ void audio_ble_ancc_value_update_4befce(const void *raw) {
         static const char message[]="connect time is less than 5000ms, can't rx msg";
         static const char compact[]="[ble.ancc]connect time is less than 5000ms, can't rx msg";
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,"ble.ancc",path,"_ancsValueUpdate",G2_FW_SINCE(2, 2, 10, 10, 503u, G2_FW_SINCE(2, 2, 9, 22, 0x1edu, G2_FW_SINCE(2, 2, 7, 14, 0x1e9u, 0x1d4u))),message);
+            audio_log_extended(4u,"ble.ancc",path,"_ancsValueUpdate",G2_FW_SINCE(2, 3, 0, 24, 0x1ffu, G2_FW_SINCE(2, 2, 10, 10, 503u, G2_FW_SINCE(2, 2, 9, 22, 0x1edu, G2_FW_SINCE(2, 2, 7, 14, 0x1e9u, 0x1d4u)))),message);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10000000u,compact,compact);
     }else audio_ble_ancc_notification_value_update_4bee5a(audio_ble_ancc_service_context,event);

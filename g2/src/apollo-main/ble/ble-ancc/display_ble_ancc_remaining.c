@@ -10,13 +10,14 @@ extern void *WsfMsgAlloc(uint16_t);
 extern void WsfMsgSend(uint8_t,void *);
 extern void audio_ble_attc_write_request(uint8_t,uint16_t,uint16_t,const uint8_t *); /* native 0x4b579c */
 
+/* 2.3.0.24 0x4d7564 (_anccGetNextNotificationHandler): profile_ancc.c log lines only */
 void audio_ble_ancc_get_next_delayed_4bea7a(uint32_t event) {
     static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\profiles\\ancc\\profile_ancc.c";
     static const char fn[]="_anccGetNextNotificationHandler";
     static const char message[]="_anccGetNextNotificationHandler %d";
     static const char compact[]="[ble.ancc]_anccGetNextNotificationHandler %d";
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,"ble.ancc",path,fn,G2_FW_SINCE(2, 2, 9, 22, 0xddu, G2_FW_SINCE(2, 2, 7, 14, 0xd9u, 0xd4u)),message,event&0xffu);
+        audio_log_extended(4u,"ble.ancc",path,fn,G2_FW_SINCE(2, 3, 0, 24, 0xe5u, G2_FW_SINCE(2, 2, 9, 22, 0xddu, G2_FW_SINCE(2, 2, 7, 14, 0xd9u, 0xd4u))),message,event&0xffu);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,compact,compact,event&0xffu);
     uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);

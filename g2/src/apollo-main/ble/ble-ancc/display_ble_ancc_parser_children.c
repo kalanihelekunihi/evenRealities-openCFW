@@ -18,11 +18,12 @@ static uint16_t rd16(const uint8_t *p){return (uint16_t)p[0]|((uint16_t)p[1]<<8)
 static uint32_t rd32(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|
     ((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}
 
+/* 2.3.0.24 0x4d78de (_anccSendCompleteNotificationMsg): profile_ancc.c log lines only */
 void audio_ble_ancc_send_complete_4bedac(const uint8_t *payload,uint32_t length){
     static const char msg[]="Send Complete Notification Msg";
     static const char compact[]="[ble.ancc]Send Complete Notification Msg";
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,path,"_anccSendCompleteNotificationMsg",G2_FW_SINCE(2, 2, 9, 22, 0x18au, G2_FW_SINCE(2, 2, 7, 14, 0x186u, 0x17eu)),msg);
+        audio_log_extended(4u,module,path,"_anccSendCompleteNotificationMsg",G2_FW_SINCE(2, 3, 0, 24, 0x192u, G2_FW_SINCE(2, 2, 9, 22, 0x18au, G2_FW_SINCE(2, 2, 7, 14, 0x186u, 0x17eu))),msg);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10000000u,compact,compact); /* stock 0x4bedec: r1 = r2 = 0x7418e8 */
     (void)audio_ble_send_status_message(0x101u,payload,length&0xffffu,
@@ -64,7 +65,7 @@ void audio_ble_ancc_attr_callback_4bf06c(uint8_t *active){
             static const char msg[]="Requesting app attribute for app_id: %s";
             static const char compact[]="[ble.ancc]Requesting app attribute for app_id: %s";
             if(audio_log_flags()&2u)
-                audio_log_extended(4u,module,path,"_ancsAnccAttrCback",G2_FW_SINCE(2, 2, 10, 10, 551u, G2_FW_SINCE(2, 2, 9, 22, 541u, 537u)),msg,s+0x31cu);
+                audio_log_extended(4u,module,path,"_ancsAnccAttrCback",G2_FW_SINCE(2, 3, 0, 24, 788u, G2_FW_SINCE(2, 2, 10, 10, 551u, G2_FW_SINCE(2, 2, 9, 22, 541u, 537u))),msg,s+0x31cu);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x10400000u,compact,compact,s+0x31cu);
             audio_ble_ancc_get_app_attribute_4bebc4(rd32(s+4u),(const char *)(s+0x31cu));

@@ -84,16 +84,16 @@ static uint32_t ancc_parse_app_attributes(void){
     uint16_t attr_len=(uint16_t)(buf[i+1u]|(buf[i+2u]<<8));
     i=(uint16_t)(i+3u);
     if(attr_id!=0u){
-        log1f(fn_app,2u,G2_FW_SINCE(2, 2, 10, 10, 652u, G2_FW_SINCE(2, 2, 9, 22, 642u, 638u)),"Unsupported ANCS app attribute id: %u",0x08400000u,
+        log1f(fn_app,2u,G2_FW_SINCE(2, 3, 0, 24, 889u, G2_FW_SINCE(2, 2, 10, 10, 652u, G2_FW_SINCE(2, 2, 9, 22, 642u, 638u))),"Unsupported ANCS app attribute id: %u",0x08400000u,
               "[ble.ancc]Unsupported ANCS app attribute id: %u",attr_id);
         audio_ble_ancc_reset_state_machine();return 1u;
     }
     if(count<(uint32_t)attr_len+i)return 0u;
     ancc_copy_cstr(cache+0x48u,32u,buf+i,attr_len);
     uint8_t type=(cache[5u]==0u||cache[5u]==1u) ? audio_ble_ancc_whitelist_type_4d67b8(cache+8u) : 2u;
-    log1f(fn_app,4u,G2_FW_SINCE(2, 2, 10, 10, 671u, G2_FW_SINCE(2, 2, 9, 22, 661u, 657u)),"appType is %d",0x10400000u,"[ble.ancc]appType is %d",type);
+    log1f(fn_app,4u,G2_FW_SINCE(2, 3, 0, 24, 908u, G2_FW_SINCE(2, 2, 10, 10, 671u, G2_FW_SINCE(2, 2, 9, 22, 661u, 657u))),"appType is %d",0x10400000u,"[ble.ancc]appType is %d",type);
     if(type==1u){
-        log2f(fn_app,3u,G2_FW_SINCE(2, 2, 10, 10, 684u, G2_FW_SINCE(2, 2, 9, 22, 674u, 670u)),"ANCS app(%s) name(%s) not on whitelist, ignore!!!!",0x0c800000u,
+        log2f(fn_app,3u,G2_FW_SINCE(2, 3, 0, 24, 921u, G2_FW_SINCE(2, 2, 10, 10, 684u, G2_FW_SINCE(2, 2, 9, 22, 674u, 670u))),"ANCS app(%s) name(%s) not on whitelist, ignore!!!!",0x0c800000u,
               "[ble.ancc]ANCS app(%s) name(%s) not on whitelist, ignore!!!!",cache+8u,cache+0x48u);
         audio_ble_ancc_not_whitelisted_4d71bc(cache+8u,cache+0x48u);
         audio_uart_buffer_zero(cache,0x2fcu,0u);
@@ -101,23 +101,24 @@ static uint32_t ancc_parse_app_attributes(void){
     }
     if(type==2u||type==3u){
         if(type==3u)
-            log2f(fn_app,3u,G2_FW_SINCE(2, 2, 10, 10, 679u, G2_FW_SINCE(2, 2, 9, 22, 669u, 665u)),"ANCS app(%s) name(%s) is on whitelist sched",0x0c800000u,
+            log2f(fn_app,3u,G2_FW_SINCE(2, 3, 0, 24, 916u, G2_FW_SINCE(2, 2, 10, 10, 679u, G2_FW_SINCE(2, 2, 9, 22, 669u, 665u))),"ANCS app(%s) name(%s) is on whitelist sched",0x0c800000u,
                   "[ble.ancc]ANCS app(%s) name(%s) is on whitelist sched",cache+8u,cache+0x48u);
         else
-            log2f(fn_app,3u,G2_FW_SINCE(2, 2, 10, 10, 674u, G2_FW_SINCE(2, 2, 9, 22, 664u, 660u)),"ANCS app(%s) name(%s) is on whitelist notify",0x0c800000u,
+            log2f(fn_app,3u,G2_FW_SINCE(2, 3, 0, 24, 911u, G2_FW_SINCE(2, 2, 10, 10, 674u, G2_FW_SINCE(2, 2, 9, 22, 664u, 660u))),"ANCS app(%s) name(%s) is on whitelist notify",0x0c800000u,
                   "[ble.ancc]ANCS app(%s) name(%s) is on whitelist notify",cache+8u,cache+0x48u);
         audio_ble_ancc_send_complete_4bedac(cache,0x2fcu);
         audio_uart_buffer_zero(cache,0x2fcu,0u);
-        log0f(fn_app,4u,G2_FW_SINCE(2, 2, 10, 10, 703u, G2_FW_SINCE(2, 2, 9, 22, 693u, 689u)),"Resetting state machine after app attribute processing",0x10000000u,
+        log0f(fn_app,4u,G2_FW_SINCE(2, 3, 0, 24, 942u, G2_FW_SINCE(2, 2, 10, 10, 703u, G2_FW_SINCE(2, 2, 9, 22, 693u, 689u))),"Resetting state machine after app attribute processing",0x10000000u,
               "[ble.ancc]Resetting state machine after app attribute processing");
         audio_ble_ancc_reset_state_machine();return 1u;
     }
-    log0f(fn_app,3u,G2_FW_SINCE(2, 2, 10, 10, 692u, G2_FW_SINCE(2, 2, 9, 22, 682u, 678u)),"unknown appType, ignore!!!!",0x0c800000u,"[ble.ancc]unknown appType, ignore!!!!");
+    log0f(fn_app,3u,G2_FW_SINCE(2, 3, 0, 24, 929u, G2_FW_SINCE(2, 2, 10, 10, 692u, G2_FW_SINCE(2, 2, 9, 22, 682u, 678u))),"unknown appType, ignore!!!!",0x0c800000u,"[ble.ancc]unknown appType, ignore!!!!");
     audio_ble_ancc_reset_state_machine();return 1u;
 }
 /* 2.2.9.22 0x4d4ac0: log lines only (716/801/847). */
 /* 2.2.7.14 0x4c3844 _anccAttrHandler: 0x400-byte reassembly buffer; app attribute
  * responses are reassembled (state 3) and parsed by _anccParseAppAttributes. */
+/* 2.3.0.24 0x4d88b0 (FUN_004c3844): profile_ancc.c log lines only */
 uint32_t audio_ble_ancc_attr_handler_4bf228(const uint8_t *input,uint16_t length){
     if(input==0||length==0u){audio_ble_ancc_reset_state_machine();return 0u;}
     uint8_t *s=audio_ble_ancc_state;
@@ -126,7 +127,7 @@ uint32_t audio_ble_ancc_attr_handler_4bf228(const uint8_t *input,uint16_t length
         s[0x16u]=input[0u];
         if(s[0x16u]==0u){
             if(length<5u){
-                log1(2u,G2_FW_SINCE(2, 2, 10, 10, 726u, G2_FW_SINCE(2, 2, 9, 22, 716u, 712u)),"ANCS notification attribute response too short: %u",0x08400000u,
+                log1(2u,G2_FW_SINCE(2, 3, 0, 24, 965u, G2_FW_SINCE(2, 2, 10, 10, 726u, G2_FW_SINCE(2, 2, 9, 22, 716u, 712u))),"ANCS notification attribute response too short: %u",0x08400000u,
                      "[ble.ancc]ANCS notification attribute response too short: %u",length);
                 audio_ble_ancc_reset_state_machine();return 0u;
             }
@@ -154,7 +155,7 @@ uint32_t audio_ble_ancc_attr_handler_4bf228(const uint8_t *input,uint16_t length
         s[10u]=1u;return 1u;
     }else if(state==3u){
         if((uint32_t)rd16(s+0x0cu)+(uint32_t)length>=0x401u){
-            log1(2u,G2_FW_SINCE(2, 2, 10, 10, 857u, G2_FW_SINCE(2, 2, 9, 22, 847u, 843u)),"ANCS app attribute response overflow: %u",0x08400000u,
+            log1(2u,G2_FW_SINCE(2, 3, 0, 24, 1096u, G2_FW_SINCE(2, 2, 10, 10, 857u, G2_FW_SINCE(2, 2, 9, 22, 847u, 843u))),"ANCS app attribute response overflow: %u",0x08400000u,
                  "[ble.ancc]ANCS app attribute response overflow: %u",length);
             audio_ble_ancc_reset_state_machine();return 0u;
         }
@@ -173,7 +174,7 @@ uint32_t audio_ble_ancc_attr_handler_4bf228(const uint8_t *input,uint16_t length
     audio_ble_ancc_attr_callback_4bf06c(s+8u);
     wr16(s+0xeu,(uint16_t)(rd16(s+0xeu)+rd16(s+0x10u)));
     if(rd16(s+0x14u)<8u)return 1u;
-    log0(4u,G2_FW_SINCE(2, 2, 10, 10, 811u, G2_FW_SINCE(2, 2, 9, 22, 801u, 797u)),"Notification attributes processing completed, resetting state machine",0x10000000u,
+    log0(4u,G2_FW_SINCE(2, 3, 0, 24, 1050u, G2_FW_SINCE(2, 2, 10, 10, 811u, G2_FW_SINCE(2, 2, 9, 22, 801u, 797u))),"Notification attributes processing completed, resetting state machine",0x10000000u,
          "[ble.ancc]Notification attributes processing completed, resetting state machine");
     audio_ble_ancc_reset_state_machine();
     audio_ble_ancc_perform_action_4beb82(rd32(s+4u),rd32(s+0x18u),1u);
