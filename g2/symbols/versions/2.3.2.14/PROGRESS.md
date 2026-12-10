@@ -292,6 +292,25 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
 - New references from w16 on: v230214/ref922-w16.bin (sha256 cb925c3a4497b568...), ref1010-w16.bin (840dfb162f0c57ee...),
   ref230-w16.bin (a4970673cb0fcb9e...).
 
+### 2026-12-10 08:30 CST: gray-screen / production-test page context +0x18 handlers (922 / 1010 / 230; bar w17; new refs w17)
+
+- Stock reaches them the same way as the Conversate handler (page_manager_container_event_cb, three +0x18 calls).
+  Stock handlers (gray / production), each "movs r0,#1; bx lr":
+  - 2.2.9.22: 0x5e6eea / 0x5e705e
+  - 2.2.10.10: 0x5e9bda / 0x5e9d4e
+  - 2.3.0.24: 0x5ed07e / 0x5ed1f2
+  Ours left +0x18 at 0, so semantic_gray_screen_predicate_true / semantic_production_test_predicate_true
+  (ui/p-16-pdt-screens/pdt_screen_helpers.c) were not linked.
+- Fix (edits/e19.py): from 2.2.9.22 on both contexts are structs (page words, bytes, handler, name) with the
+  handlers at +0x18; other code still views them as uint32_t[]. 8.4 and older unchanged (old-version item 12).
+- Gate (scratch/movegate2.py, w16 ELFs vs w17 ELFs): all symbols matched, 0 residual bytes; new: the two 4-byte
+  functions; the only intended data changes are the two +0x18 words; gap changes are the insertion point and
+  zero padding. Output: v230214/scratch/mg2-922-w17.out, mg2-1010-w17.out, mg2-230-w17.out.
+- Bar w17 (08:13-08:20 CST, prev w16): 922 / 1010 / 230 CHANGED vs refs w16 (expected); 8.4/7.14/6.10 SAME;
+  identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0, DFU_SAME, faults 0.
+- New references from w17 on: v230214/ref922-w17.bin (sha256 e59c0a1110b13fe2...), ref1010-w17.bin (cf25aab0919ed25a...),
+  ref230-w17.bin (60ef973c53da57be...).
+
 ## Log lines batch 2 (2026-12-10)
 
 - shiftlines pass d (sites in files that define the site's function; 32 rewrites, `shift-e-apply.out`) and pass e
