@@ -756,3 +756,15 @@ Ported for 2.3.2.14 only (every change is under G2_FW_AT_LEAST(2, 3, 2, 14); old
 - heap_moves.tsv: the seven nav rows are done.
 - Not exercised: I did not drive the navigation app in the simulator; the four sims cover boot and DFU only.
 Bar w30 (code) and w31 (with these notes) green.
+
+## File TLSF pool 0xbb800 for 2.3.2.14 (2026-12-10 12:35 CST)
+
+One coupled change, 2.3.2.14 only (G2_FW_SINCE(2, 3, 2, 14, 0xbb800u, 0x70800u)): the backing array
+g2_file_tlsf_backing_20208e70 and its _Static_assert, the zero + g2_tlsf_create_with_pool size in
+audio_file_tlsf_pool_init_5eda64 (stock tlsf_adapter_init 0x623a68, literal 0x623ac4), and FREE_POOL_BYTES in the
+CLI "free" handler (stock literal 0x5a3c2c, loaded at 0x5a3214).
+Map check (scratch/heapmapcheck.py, mapcheck-b30.out): backing 0xbb800 at 0x200b3960; SSRAM .bss + .noinit end
+at 0x2036f4b4 of 0x20380000, 0x10b4c (68428) bytes left; both functions build 0xbb800 and no 0x70800. The same
+check on the w30 2.3.2.14 ELF still shows 0x70800, and the older builds are unchanged (bar).
+heap_moves.tsv: pool done. Still todo: bmp, prepnote-layout, prepnote-text, evenhub-shrink and dash-62038 (a
+static shrink); each is ported when its function comes up.

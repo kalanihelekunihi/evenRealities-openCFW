@@ -15,4 +15,4 @@ nav-minimap	above-pool	0x20326f94	18000	heap mini_map_decode 18000 B, pointer 0x
 evenhub-shrink	above-pool	0x20337a48	16384	static, 0x4000 smaller	evenhub page buffer	evenhub_ui_page_create 0x004A2ADC (changed-todo)	todo	shrink, not a move
 dash-62038	above-pool	0x20362038	5312	static at 0x20353400, smaller (fields +0x14b3..+0x14b9 now +0x813..+0x819, -3232 B)	Dashboard_common_data_handler 0x4a7860	Dashboard_common_data_handler 0x004ACD9C (changed-todo)	todo	shrink and link-order move, not a heap move; 5312 = the old object to the next one
 grow-above	above-pool	0x2033fad8..0x2037a91c	-18908	static (new or larger objects)	various	-	grow	stock growth, not a move: +16, +10240, +8652 in small steps
-pool	pool	0x2020219c	-307200	TLSF pool 0x70800 -> 0xbb800 at 0x201e1c30	tlsf_adapter_init 0x623a68	file_tlsf_pool_init (ours storage/file-tlsf)	todo	one coupled commit once our static RAM allows it
+pool	pool	0x2020219c	-307200	TLSF pool 0x70800 -> 0xbb800 at 0x201e1c30	tlsf_adapter_init 0x623a68	file_tlsf_pool_init (ours storage/file-tlsf)	done	one coupled commit once our static RAM allows it

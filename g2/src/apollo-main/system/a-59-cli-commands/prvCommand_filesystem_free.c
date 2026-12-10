@@ -9,13 +9,14 @@
  * rows.
  *
  * "free" reports the file/codec TLSF heap (cell RAM 0x20074abc), a
- * 0x70800-byte (450 KiB) pool. Its "TLSF Overhead" line is
+ * 0x70800-byte (450 KiB) pool, 0xbb800 bytes (750 KiB) from 2.3.2.14. Its "TLSF Overhead" line is
  * tlsf_pool_overhead() plus tlsf_size(), the latter folded to 0xc74. */
 #include <stddef.h>
 #include <stdint.h>
 #include "cli_commands.h"
+#include "../../include/g2_fw_version.h"
 
-#define FREE_POOL_BYTES 0x70800u      /* 460800 */
+#define FREE_POOL_BYTES G2_FW_SINCE(2, 3, 2, 14, 0xbb800u, 0x70800u) /* 768000 from 2.3.2.14 (0x5a3c2c), else 460800 */
 #define FREE_TLSF_CONTROL_BYTES 0xc74u /* tlsf_size(): sizeof(control_t) */
 #define FREE_WARN_PERCENT 91          /* > 90 % */
 #define FREE_CAUTION_PERCENT 76       /* > 75 % */
