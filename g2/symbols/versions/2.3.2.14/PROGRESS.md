@@ -650,3 +650,25 @@ there):
 - Tracker track7-k (before this change): changed-done 308, changed-todo 318, changed-noC 54, changed-remapped 41,
   remap-done 60; const-done 38, const-todo 10, const-noC 1; removed-todo 22, removed-heur 40, removed-noC 23,
   removed-remapped 70; callee-todo 42, callee-ok 10.
+
+## File heap size check after the teleprompt heap change (2026-12-10 11:20 CST)
+
+Question: can our 2.3.2.14 file heap hold the new teleprompt allocations (0x52fc + 0xf54 = 0x6250 bytes)?
+- Stock 2.3.2.14 tlsf_adapter_init (0x623a68, fn string 0x7e3568) zeroes and creates the TLSF pool with
+  0xbb800 bytes (768000) at 0x201e1c30; the pool handle is at 0x20078088.
+- The older stock pool is 0x70800 bytes (460800). Its tlsf_adapter_init is at 0x60c3a0, the backing is at
+  0x2020219c and the handle is at 0x20077ed0.
+- Ours: storage/file-tlsf/file_tlsf_pool_init_5eda64.c and file_tlsf_backing_ram.c use 0x70800 in every build,
+  2.3.2.14 included. So our 2.3.2.14 heap is 0x4b000 bytes (307200) smaller than stock. It is not the same size.
+- Room: our 2.3.2.14 link uses 0x2eba94 of the 0x300000-byte SSRAM region (.bss + .noinit end at 0x2036ba94),
+  leaving 0x1456c bytes (83308). That is enough for the 0x6250 bytes, but not for stock's +0x4b000 growth unless
+  the static buffers that stock 2.3.2.14 moved off .bss are ported first (its .bss below the pool shrank by
+  0x2056c; the teleprompt pair accounts for 0x6250 of that, and our .bss shrank by 0x6240 with it).
+- Not changed in this entry: growing the pool needs that RAM budget and a version-gated backing size; it is a
+  separate change.
+Simulator: the bar sims (paired.sh) boot our build to the advertising / display / DFU checks only. The emulator
+teleprompter recipes (g2-firmware-emulator scripts/probe-teleprompter-lifetime.py, probe-stock-teleprompter-
+roundtrip.py and the allocator-trace probes) are bound to the canonical stock 2.2.9.22 image in
+firmware.lock.json, whose phone inputs and hooks are fixed to that image. They cannot load our 2.3.2.14 build.
+So the teleprompt start and exit paths, allocation failures and leaks were not exercised. The heap fit above is
+static only: free-heap headroom at teleprompt start is not measured.
