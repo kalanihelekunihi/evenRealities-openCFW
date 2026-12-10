@@ -716,3 +716,22 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 17:45 CST: "hint" CLI command (the other system_hint_show caller)
+
+- 0x5a14a4 is inside a new CLI interpreter at 0x5a1474: `hint <text>` takes parameter 1 (the rest of the line,
+  spaces allowed). With no text or an empty one it prints "hint: missing text" and "Usage: hint <text>".
+  Otherwise it calls system_hint_show(text, warning icon 0x7aa608: 24x24 L8, pixels 0x6dd3e0) and prints
+  "hint: sent \"%s\"" or "hint: failed ret=%ld". It returns 0.
+- The added unit 0x5a14c2 is the onboarding registrar, which now also registers the "hint" descriptor
+  (RAM 0x200042f0: "hint", help 0x6f4b30, handler 0x5a1475, -1 parameters; read from the lz77 .data image).
+- C (2.3.0.24 only): cli_cmd_hint and the icon in prvCommand_device.c, g2_cli_cmd_hint in cli_commands_data.c,
+  second registration in cli_register_onboarding_command_584430 (cli_command_register.c now includes
+  g2_fw_version.h).
+- 922/1010 old-version list (2.2.9.22/PROGRESS.md) item 7: the 2.2.10.10 dashboard 0x111 dimming difference.
+- Tracker (track6-z): added covered 60 -> 61 of 120 (uncovered 14070 B); buckets unchanged.
+
+- Bar u21 (17:45-17:52 CST, log v230024/bar-u21.log, TOOLCHECK line first: tools/build sha 6a8df74c unchanged,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).

@@ -12,6 +12,7 @@
  *   0x20003328 "gpio"          -> 0x58402a, 2       0x200034b8 "get"         -> 0x5844fe, -1
  *   0x20003174 "box_force_out" -> 0x584128, 1 */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 typedef struct {
     const char *command;   /* +0x0 */
@@ -64,9 +65,16 @@ void cli_register_set_language_command_584320(void)
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_set_language_20003458);
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern g2_cli_command_definition_t g2_cli_cmd_hint; /* 2.3.0.24 RAM 0x200042f0 */
+#endif
+/* 2.3.0.24 0x5a14c2: registers "onboarding" and then "hint". */
 void cli_register_onboarding_command_584430(void)
 {
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_onboarding_20003478);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_hint);
+#endif
 }
 
 void cli_register_get_command_584702(void)

@@ -487,6 +487,17 @@ g2_cli_command_t g2_cli_cmd_onboarding_20003478 __attribute__((aligned(4))) = {
     "  onboarding setFlag <0|1> - Set onboarding flag (e.g., onboarding setFl"
     "ag 1)\r\n",
     cli_cmd_onboarding_58435c, -1};
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 RAM 0x200042f0 (after onboarding 0x200042e0); command ROM 0x7c6e2c, help ROM 0x6f4b30 */
+int32_t cli_cmd_hint(char *, size_t, const char *); /* 2.3.0.24 0x5a1474 */
+g2_cli_command_t g2_cli_cmd_hint __attribute__((aligned(4))) = {
+    "hint",
+    "\r\n"
+    "hint <text>:\r\n"
+    " Show a SystemHint toast (warning icon) with the given text\r\n"
+    "  text may contain spaces, max 127 bytes (e.g., hint Try tap then long-press)\r\n",
+    cli_cmd_hint, -1};
+#endif
 /* RAM 0x20003488; command ROM 0x78f354, help ROM 0x736fa4 */
 g2_cli_command_t g2_cli_cmd_pdm_20003488 __attribute__((aligned(4))) = {
     "pdm",
