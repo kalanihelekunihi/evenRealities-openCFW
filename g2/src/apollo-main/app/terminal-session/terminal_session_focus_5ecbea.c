@@ -39,9 +39,16 @@ __attribute__((noinline)) void audio_terminal_pb_list_focus_5cf0ba(uint32_t focu
                                                sequence & 0xffu, 1u);
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 has no UI wrapper: terminal_session_focus 0x60a384 calls APP_PbTerminalTxEncodeListFocus 0x5ec1dc
+ * directly (bl at 0x60a3ae), so the old name is an alias of the encoder. */
+__typeof__(audio_terminal_pb_list_focus_5cf0ba) audio_terminal_list_focus_5e5490
+    __attribute__((alias("audio_terminal_pb_list_focus_5cf0ba")));
+#else
 __attribute__((noinline)) void audio_terminal_list_focus_5e5490(uint32_t focused) {
     audio_terminal_pb_list_focus_5cf0ba(focused);
 }
+#endif
 
 void audio_terminal_session_focus_5ecbea(int32_t index) {
     const int32_t selected = (int16_t)index;

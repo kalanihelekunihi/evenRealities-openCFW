@@ -1605,6 +1605,39 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   sims RC=0 DFU_SAME faults 0, 2.3.0.24 linked 3864232 bytes, composed unresolved back to 19 (1290 before
   aliases); audio_td_counter_b_get absent from the 2.3.0.24 ELF (qb-a107).
 
+## 2026-12-10 03:05 CST: file-guard-only removed rows, group 2 (57 with no name match in our builds)
+
+- These 57 rows matched no symbol name in our 2.3.0.24 or 1010 ELF. scratch/g2map.py follows each row back
+  through the functions.tsv chains to the citing source and the C function there, and reports whether that
+  function is linked in each build. Stock status comes from strfn.py (name strings), pairdiff.py, the stock
+  callers (scratch/bls.py) and the terminal UI FSM table.
+- Found in stock (removed label wrong), 29: the sync framework thread, receive handler and 10 listeners
+  (0x4678a4..0x469b18; strfn) plus the sync timeout callback 0x468870; FUN_004a3eb0 at 0x4a44f4,
+  set_buzzer_base 0x595484, hongshi setBrightness 0x5d9830, Terminal_common_data_handler 0x602162,
+  Terminal_ui_event_handler 0x6022f2, terminal_ui_stop 0x605b10, apply_ble_state 0x603d34,
+  session_id_changed 0x603d58, status_list_refresh 0x60c0a6 and 7 td_* functions of the rewritten store.
+  All of them are already ported and linked in our build.
+- Wrong splits (tracker artifact), 4: FUN_00464e48 (tail of FUN_00464d50), SVC_Settings_GetMaxLum (body of
+  the row at 0x47028c), FUN_004ebfb4 (head of evenhub_response_imu_ctr_cmd 0x4efe80) and FUN_0047a2e2 (one
+  7818-B row over 14 functions of the connect-param module, ported in the 2.3.0.24 block of app_connect_params.c).
+- Replaced, 2: APP_ConnectParamESSSetFastMode by ble_state_skip_manual_start 0x47d6cc (intent queue), and
+  td_record_status_write by td_record_status_set 0x60294e.
+- Inlined in stock, 3: td_temp_record_clear and td_temp_record_invalidate (in td_flag_set_with_reset
+  0x6029c2) and terminal_list_focus_publish. Our build still linked the list-focus wrapper. Fixed (edits/e35a.py):
+  for 2.3.0.24 the wrapper name is an alias of the ListFocus encoder, as stock 0x60a384 calls 0x5ec1dc directly
+  (qb-a108 ELF: both names at one address, terminal_session_focus branches to the encoder). 922 and 1010 keep the wrapper.
+- Removed in 2.3.0.24, 19: the terminal-mode setting (settings_set_terminal_mode, SVC_KvdbWriteTerminalMode,
+  terminal_action_mode_sync and its only callee input_msg_send_id4); 8 terminal UI FSM actions that are not
+  in the 2.3.0.24 table 0x676c68 (BLE disconnected / host lost banners, request_display_ble, agent_reset,
+  content_update, session_list_close); terminal_display_exit_sync, td_counter_a_get, both output-tracking resets,
+  state_is_processing, cached_session_status and runtime_event_callback, whose callers are gone or no longer call them.
+  None of their strings remain in code (strfn) and none of our ports are linked in our 2.3.0.24 build.
+- 57 reviewed.tsv rows (edits/e35b.py).
+- Tracker (track6-bg): counts unchanged (removed-handled 152, removed-noC 23, removed-remapped 9);
+  heuristic-only flips 80 -> 23 (scratch/track6dbg.py).
+- Bar u51 (03:03-03:09, prev u50): green. 922 and 1010 BIN SAME AS REF u42, older builds SAME, all three
+  sims RC=0 DFU_SAME faults 0, 2.3.0.24 linked 3864232 bytes, composed unresolved 19 (1290 before aliases).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)
