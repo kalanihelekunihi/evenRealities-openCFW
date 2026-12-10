@@ -143,6 +143,14 @@ function rows; the latter is targeted by a PC-relative load in the
 rebalance function.
 [Line-view boundary review](../../evidence/g2-apollo-22714-line-view-boundary-review.json)
 
+The first twelve functions in the 2.2.7.14 line-cache aggregate form a
+contiguous reviewed prefix `0x0059137A..0x00591B92`. Their starts,
+returns, and stock hashes were checked. The remaining
+`0x00591B92..0x005927A0` bytes stay in one unverified residual row
+because later named candidates are separated by code-or-data gaps that
+need review.
+[Line-cache prefix boundary review](../../evidence/g2-apollo-22714-line-cache-prefix-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

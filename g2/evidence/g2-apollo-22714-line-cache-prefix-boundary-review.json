@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed contiguous prefix of the 2.2.7.14 Apollo teleprompt line-cache aggregate; retained all unreviewed suffix bytes as an opaque residual row.",
+  "input_pins": {
+    "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "maintained_symbols_sha256_after_split": "9341cb348b31abd0f10fb9382295f59258ad3e1574a9a9a45f37ec92a2c676ce",
+    "named_symbols_sha256": "a4dd0a321fa83a102b9c53c8254ce190ce437d510653ed99c08a1991a1c93214",
+    "prior_census_evidence": "g2/evidence/g2-apollo-22714-symbol-census-delta.json"
+  },
+  "prior_maintained_row": {
+    "address": "0x0059137A",
+    "end": "0x005927A0",
+    "size": "5158",
+    "name": "FUN_0059137a",
+    "stock_sha256": "1b1922589d9b113ceaed91784acd64de216254657bb5eeaf0e951251d49d9da8"
+  },
+  "reviewed_prefix_rows": [
+    {
+      "address": "0x0059137A",
+      "end": "0x005913A4",
+      "size": 42,
+      "name": "line_cache_slot_loaded",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "8b067452ff41ea433f158b86787604cffb2402e35f3a2716e2ac68d146be3868",
+      "last_return_address": "0x005913A2",
+      "last_instruction_address": "0x005913A2"
+    },
+    {
+      "address": "0x005913A4",
+      "end": "0x0059140A",
+      "size": 102,
+      "name": "line_cache_ensure_range",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "838cb3b21461877152738657c04c845bddfc832c62cca5d8515259d79134077c",
+      "last_return_address": "0x00591408",
+      "last_instruction_address": "0x00591408"
+    },
+    {
+      "address": "0x0059140A",
+      "end": "0x0059175A",
+      "size": 848,
+      "name": "request_page_data_locked",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "6ae0b0a2d1410c4e7d6663d053a7dbe066d679f96db29e60bd4ad7ca65362778",
+      "last_return_address": "0x005916EA",
+      "last_instruction_address": "0x00591758"
+    },
+    {
+      "address": "0x0059175A",
+      "end": "0x0059181A",
+      "size": 192,
+      "name": "teleprompt_request_page_data",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "0049961676efad2b7daf4e00d43859fe91adb02210441c61e8b90251983e3eb6",
+      "last_return_address": "0x00591818",
+      "last_instruction_address": "0x00591818"
+    },
+    {
+      "address": "0x0059181A",
+      "end": "0x0059184E",
+      "size": 52,
+      "name": "line_cache_range_ready",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "52115a5b598f5d560ed9e060111fcd8fc80ab70e918e56f6c2d3016bb0d09d99",
+      "last_return_address": "0x0059184C",
+      "last_instruction_address": "0x0059184C"
+    },
+    {
+      "address": "0x0059184E",
+      "end": "0x005918BA",
+      "size": 108,
+      "name": "line_cache_take_ready_range",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "8678cabb57e0bfff5d5d6810abc822bf7e19d2ae659d4a6b9587dfd1021bdc07",
+      "last_return_address": "0x005918B8",
+      "last_instruction_address": "0x005918B8"
+    },
+    {
+      "address": "0x005918BA",
+      "end": "0x0059191A",
+      "size": 96,
+      "name": "ready_range_notify_app",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "c8dceddadd18d5565e6e32ecde3af1ace9cfcffe7d79a90798e099b6006b11c9",
+      "last_return_address": "0x00591918",
+      "last_instruction_address": "0x00591918"
+    },
+    {
+      "address": "0x0059191A",
+      "end": "0x00591966",
+      "size": 76,
+      "name": "line_cache_loading_timed_out",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "d897609a2c7be8e42b2bd774b5e6132743c56d3ecd50ee855502c9db61a7c833",
+      "last_return_address": "0x00591964",
+      "last_instruction_address": "0x00591964"
+    },
+    {
+      "address": "0x00591966",
+      "end": "0x005919CC",
+      "size": 102,
+      "name": "line_cache_find_requestable",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "388b335a2b9a4789a7653df407fa73451f955a3a98e57fbca78472c6c53c349e",
+      "last_return_address": "0x005919C8",
+      "last_instruction_address": "0x005919C8"
+    },
+    {
+      "address": "0x005919CC",
+      "end": "0x00591A08",
+      "size": 60,
+      "name": "line_cache_find_next_request",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "695cb67d75afdf7467439230e0beb8ba2ab909af4a0262fac102cc345c802bd1",
+      "last_return_address": "0x00591A06",
+      "last_instruction_address": "0x00591A06"
+    },
+    {
+      "address": "0x00591A08",
+      "end": "0x00591B7E",
+      "size": 374,
+      "name": "line_cache_preload_timer_callback",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "e0d11ac3c2cfe9d1835e9d24a8358b1e664f5645e9d7e4002361a199cbcb861f",
+      "last_return_address": "0x00591B7C",
+      "last_instruction_address": "0x00591B7C"
+    },
+    {
+      "address": "0x00591B7E",
+      "end": "0x00591B92",
+      "size": 20,
+      "name": "line_cache_preload_timer_stop",
+      "module": "g2/src/apollo-main/app/a-62-teleprompt/teleprompt_line_cache.c",
+      "confidence": "Strong",
+      "stock_sha256": "1c9db340a157979b1c6e4dca111201166e8857d2d9b8f90463f5dccfe9059e9f",
+      "last_return_address": "0x00591B90",
+      "last_instruction_address": "0x00591B90"
+    }
+  ],
+  "unreviewed_residual_row": {
+    "address": "0x00591B92",
+    "end": "0x005927A0",
+    "size": "3086",
+    "name": "FUN_00591b92",
+    "confidence": "Unverified",
+    "stock_sha256": "da5d639cd3cfef06b77b89fa5d240ed27a4602e1ef7890f16637f5116058ba45"
+  },
+  "notes": [
+    "All twelve starts are decoded Thumb instruction boundaries and each span contains a terminal return.",
+    "request_page_data_locked has a branch after its last return that targets code inside the same span; it is not treated as a new function.",
+    "The first gap after the reviewed prefix begins at 0x00591B92, so the remainder stays opaque pending code-versus-data review."
+  ],
+  "limits": [
+    "Candidate names and modules come from the separate named table; this does not satisfy whole-artifact pseudocode or independent-review gates.",
+    "The residual contains later named candidates and gaps that need their own review.",
+    "No C implementation, source-only simulator boot, or hardware test is claimed."
+  ]
+}
