@@ -670,7 +670,7 @@ static void navigation_state_cb_561c24(int32_t which)
             aeabi_memset_43c0e4(msg, sizeof msg, 0);
             msg[0] = NAV_CMD_MODE_CHANGE;
             const uint32_t ret = audio_uart_master_display_refresh(NAV_APP_ID, msg, 6u, 0u);
-            NAV_FN_LOG(4u, fn_state_cb, G2_FW_SINCE(2, 3, 0, 24, 2281u, 0x8ddu), 0x10400000u,
+            NAV_FN_LOG(4u, fn_state_cb, G2_FW_SINCE(2, 2, 10, 10, 2281u, 0x8ddu), 0x10400000u,
                        "navigation_state_cb: send running mode change to UI: ret = %d\n", ret);
         } else if (g2_navigation_menu_req_20076b1c != 0u) {
             (void)navigation_notify_request_switch_transport_method_59ea82((uint32_t)which - 1u);
@@ -1068,7 +1068,7 @@ int32_t navigation_ui_reflash_page_handler_549c24(const uint8_t *data, uint16_t 
                         msg[4] = 0u;
                         msg[5] = 0u;
                         uint32_t ret = audio_uart_master_display_refresh(NAV_APP_ID, msg, 6u, 0u);
-                        NAV_LOG(4u, G2_FW_SINCE(2, 3, 0, 24, 2772u, G2_FW_SINCE(2, 2, 9, 22, 0xac7u, 0x924u)), 0x10400000u, msg_force_calib_ret, ret);
+                        NAV_LOG(4u, G2_FW_SINCE(2, 3, 0, 24, 2772u, G2_FW_SINCE(2, 2, 10, 10, 2771u, G2_FW_SINCE(2, 2, 9, 22, 0xac7u, 0x924u))), 0x10400000u, msg_force_calib_ret, ret);
                     }
                 }
             } else if (input == NAV_INPUT_SCROLL_UP) {

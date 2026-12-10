@@ -319,7 +319,7 @@ int32_t navigation_ui_startup_page_create_545d18(void *parent, const uint8_t *ms
     sync[4] = 0u;
     sync[5] = 0u;
     ret = audio_uart_master_display_refresh(NAV_SYNC_APP, sync, 6u, 0u);
-    NAV_LOG(4, s_startup_fn, G2_FW_SINCE(2, 3, 0, 24, 789u, G2_FW_SINCE(2, 2, 9, 22, 0x30f, 0x2d4)), 0x10400000u, s_calib_sent, s_calib_sent_s, ret);
+    NAV_LOG(4, s_startup_fn, G2_FW_SINCE(2, 2, 10, 10, 789u, G2_FW_SINCE(2, 2, 9, 22, 0x30f, 0x2d4)), 0x10400000u, s_calib_sent, s_calib_sent_s, ret);
     return 0;
 }
 

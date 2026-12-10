@@ -996,3 +996,25 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   refs are kept as ref922-t59.bin / ref922.bin and tag1010.bin. Tags v2.2.9.22 and v2.2.10.10 are not moved;
   the tagged images stay as they were tagged.
 - Tracker (track6-ag): get_font_version const-todo -> const-done (const-todo 80 -> 79, const-done 73 -> 74).
+
+### 2026-12-09 21:55 CST: navigation_ui.c lines in 2.2.10.10 (verified post-tag fix, standing rule)
+
+- Three navigation_ui.c log lines in our 2.2.10.10 build still had the 2.2.9.22 values. Stock values at each
+  site (scratch/navfix/sref.py, which reads the line loaded next to each format string in every stock image):
+  force calib 2340 (6.10/7.14/8.4), 2759 (922), 2771 (1010); startup calib 724 (6.10/7.14/8.4), 783 (922),
+  789 (1010); state_cb mode change: absent in 6.10/7.14/8.4, 2269 (922), 2281 (1010). Our 922 and older builds
+  already match stock, so only the 1010 arm changed; 922 needs no new reference.
+- Fix (edits/e22a.py): navigation_ui_reflash_page_handler.c force calib becomes
+  G2_FW_SINCE(2, 3, 0, 24, 2772u, G2_FW_SINCE(2, 2, 10, 10, 2771u, G2_FW_SINCE(2, 2, 9, 22, 0xac7u, 0x924u)))
+  and state_cb becomes G2_FW_SINCE(2, 2, 10, 10, 2281u, 0x8ddu); navigation_ui_pages.c startup calib becomes
+  G2_FW_SINCE(2, 2, 10, 10, 789u, G2_FW_SINCE(2, 2, 9, 22, 0x30f, 0x2d4)). The 2.3.0.24 values are unchanged.
+- Gate (scratch/navfix/bdiff3.py; qb-a77 output bdiff1010-qb.out, bar output bdiff1010-u30.out): same size, 3 bytes
+  differ, all inside 3 instructions: 0x522f84 movw r0,#783 -> #789, 0x525a2a #2269 -> #2281, 0x527b6c
+  #2759 -> #2771. No other byte differs. GATE PASS.
+- Bar u30 (21:39-21:51 CST, log v230024/bar-u30.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 CHANGED VS REF u27 (expected, gate PASS); all build/link rc=0 (19 unresolved); paired sims
+  RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+- New 1010 reference from u30 on: v230024/ref1010-u30.bin (sha256 30b386cd04d19c81...). bar.sh now compares 1010
+  against it (previous script kept as bar-pre-u30.sh.txt); 922 stays on ref922-u27.bin. Tags are not moved.
+- For Kalani: verified 1010 mismatch fixed under the standing rule; nothing in 8.4 or older needed adding.
