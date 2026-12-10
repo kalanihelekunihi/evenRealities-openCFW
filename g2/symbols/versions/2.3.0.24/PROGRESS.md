@@ -1577,6 +1577,34 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 - Bar u48 (02:21-02:27 CST): green; 922 and 1010 bins SAME AS REF u42, older builds SAME, identdiff 0 bytes,
   48 NEWEMPTY, 230 bin identical to u47 (no source change), all three paired sims RC=0, DFU_SAME, faults 0.
 
+## 2026-12-10 02:40 CST: file-guard-only removed rows, group 1 (21 still linked in our 2.3.0.24 build)
+
+- Background: 101 removed rows counted as handled only because a citing file has a 2.3.0.24 guard
+  (scratch/track6dbg.py prints them; lists in scratch/heurflip*.txt). They are not counted as done until checked.
+  This group is the 21 whose name still matched a symbol in our 2.3.0.24 ELF, i.e. the ones that could add code.
+- Method: scratch/remfind/pairdiff.py diffs each 1010 body against the stock 2.3.0.24 code at the address our
+  port cites (unitcheck normalisation), plus a caller search in the stock disassembly for the wrappers.
+- Found in stock (removed label wrong), 17: hub_calib_init_wrapper (CLEAN), cli_register_display_commands (the
+  display registrar, 01:40), terminal_ui_input_filter, and 14 td_* / terminal_data functions that 2.3.0.24
+  rewrote for the open-context store (same functions, new offsets), all ported in terminal_data_230.c or
+  td_current_session_index.c (td_has_active_session is replaced by the open-context-applied getter).
+- Inlined in stock, 4:
+  - terminal_ui_event: no wrapper in stock; our wrapper is not linked (the name check had matched
+    audio_terminal_ui_event_name). No change.
+  - terminal_select_output_mode: no wrapper in stock; our function of that name is the phrase pick itself. No change.
+  - td_counter_b_get and terminal_status_publish: our build still had them as separate functions. Fixed
+    (edits/e34a.py): terminal_elapsed_refresh_5e4902.c loads the session inline for 2.3.0.24, so the helper has no linked caller
+    and is dropped at link time (a first try also guarded it out, which left two unlinked objects with an
+    unresolved reference, composed unresolved 19 -> 20 in bar u49; undone by edits/e34d.py), and audio_terminal_status_publish_5e5498 is an alias of
+    the overlay-focus encoder for 2.3.0.24, so the three callers branch to the encoder directly (qb-a106 ELF:
+    counter_b_get absent, three b.w to audio_terminal_pb_overlay_focus_5cf134).
+- 21 reviewed.tsv rows "removed row: found at / replaced at / inlined" (edits/e34b.py).
+- Tracker (track6-bf): counts unchanged (removed-handled 152, removed-noC 23, removed-remapped 9; these rows
+  were already counted by the file-guard heuristic); heuristic-only flips 101 -> 80 (scratch/track6dbg.py).
+- Bar u50 (02:42-02:48, prev u49): green. 922 and 1010 BIN SAME AS REF u42, older builds SAME, all three
+  sims RC=0 DFU_SAME faults 0, 2.3.0.24 linked 3864232 bytes, composed unresolved back to 19 (1290 before
+  aliases); audio_td_counter_b_get absent from the 2.3.0.24 ELF (qb-a107).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

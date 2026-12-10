@@ -274,3 +274,24 @@ new_address	name	verdict	note
 0x004B4720	FUN_004b3d18	removed row: found at 0x4b4720	1010 span 0x4b3d18..0x4b3e88 is 230 0x4b4720..0x4b4890: getter 0x4b4720 (CLEAN), APP_MasterResetRetryConnectCnt 0x4b4740, APP_BleScanRetryReset 0x4b47b4, APP_BleScanRetryInc 0x4b4818, getter 0x4b4878; only log lines differ
 0x004B491C	FUN_004b3f14	removed row: found at 0x4b491c	1010 span 0x4b3f14..0x4b44f4 is 230 0x4b491c..0x4b4efc: APP_BleSceneRetryReset, _advStarveDeadline, APP_MasterAdvStarveEpisodeEnd, _reconnEnterDense/Guard, _reconnStop; uc230 shows only log lines
 0x004B50B6	FUN_004b46ae	removed row: found at 0x4b50b6	1010 span 0x4b46ae..0x4b48d4 is 230 0x4b50b6..0x4b52ec: getter (CLEAN), ble_ring_cparam_post (event 0xc1), wear hook (flag stores), APP_BleScanRestoreAdvIfNeeded; all ported
+0x004BA91E	hub_calib_init_wrapper	removed row: found at 0x4ba91e	pairdiff CLEAN (8 B, same code); our wrapper is the same function
+0x0059EE5E	cli_register_display_commands	removed row: found at 0x59ee5e	the display CLI registrar (tracker row prvCommand_AT_LOGTYPE); ported in prvCommand_registrars.c (01:40 section)
+0x00602744	td_ring_index_wrap	removed row: found at 0x602744	only the ring size constant 0x8502 -> 0x8202 differs; ported in terminal_data_230.c
+0x00603004	td_session_ring_reset	removed row: found at 0x603004	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c (session argument, armed tick)
+0x00603048	td_ring_reset_wrapper	removed row: found at 0x603048	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c (adds the dirty flag store)
+0x0060284E	td_active_session	removed row: found at 0x60284e	only the store offsets differ (0xa1d9 -> 0xa254, 0x9560 -> 0x9534); ported in terminal_data_230.c
+0x00602940	td_record_status_read	removed row: found at 0x602940	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c
+0x0060294E	td_record_status_set	removed row: found at 0x60294e	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c (entered flag out-parameter)
+0x006029C2	td_flag_set_with_reset	removed row: found at 0x6029c2	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c (temporary-session record)
+0x00602A62	td_record_timer_clear	removed row: found at 0x602a62	only the record offset 0x88 -> 0x90 differs; ported in terminal_data_230.c
+0x00602A74	td_record_elapsed_get	removed row: found at 0x602a74	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c (record offset 0x90)
+0x00602AB6	td_ring_write	removed row: found at 0x602ab6	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c
+0x00602E7A	td_session_bind_store	removed row: found at 0x602e7a	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c (plain store, no flag)
+0x00602ED6	terminal_data_append_agent_content	removed row: found at 0x602ed6	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c (content ring at +0x1050)
+0x00602FF2	td_session_struct_copy_out	removed row: found at 0x602ff2	rewritten for the open-context store layout (pairdiff: same function, new offsets); ported in terminal_data_230.c (no null check)
+0x0060A230	td_has_active_session	removed row: replaced at 0x60a230	replaced by the open-context-applied flag getter (store +0xa255); ported in td_current_session_index.c
+0x00603244	td_counter_b_get	removed row: inlined	inlined in terminal_elapsed_refresh 0x603244 (load of store +0x9534), its only caller; our elapsed refresh now loads inline and the helper is not built (e34a)
+0x00602062	terminal_ui_input_filter	removed row: found at 0x602062	rewritten (dim/undim/wear keys); ported in the version-guarded branch of terminal_ui_input.c
+0x00000000	terminal_ui_event	removed row: inlined	no wrapper: callers call APP_PbTerminalTxEncodeDisplayStateNotify 0x5ec112 directly (8 sites); our wrapper audio_terminal_ui_event_5e5484 is not linked in our build (the name check matched audio_terminal_ui_event_name)
+0x00000000	terminal_status_publish	removed row: inlined	no wrapper: callers call APP_PbTerminalTxEncodeOverlayFocus 0x5ec264 directly (0x609fec, 0x60bb30, 0x60c0d4); our name is now an alias of the encoder (e34a), so callers branch to it directly
+0x006088F0	terminal_select_output_mode	removed row: inlined	no wrapper: 0x6033a8 calls the phrase pick 0x6088f0 directly; our audio_terminal_select_output_mode_5ea2a8 in this build is that pick, not a wrapper

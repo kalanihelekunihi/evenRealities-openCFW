@@ -46,7 +46,14 @@ void audio_terminal_pb_overlay_focus_5cf134(uint32_t overlay,
         (uint8_t)(audio_terminal_message_sequence + 1u), 1u);
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 has no publish wrapper: callers call APP_PbTerminalTxEncodeOverlayFocus 0x5ec264 directly (0x609fec,
+ * 0x60bb30, 0x60c0d4). The encoder narrows overlay itself, so the old name is an alias. */
+__typeof__(audio_terminal_pb_overlay_focus_5cf134) audio_terminal_status_publish_5e5498
+    __attribute__((alias("audio_terminal_pb_overlay_focus_5cf134")));
+#else
 void audio_terminal_status_publish_5e5498(uint32_t overlay,
                                             uint32_t focused_index) {
     audio_terminal_pb_overlay_focus_5cf134((uint8_t)overlay, focused_index);
 }
+#endif
