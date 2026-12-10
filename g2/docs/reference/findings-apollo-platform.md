@@ -358,6 +358,13 @@ symbol gaps: `ble_comm_mic_fail_class` at
 unnamed pending review.
 [2.2.9.22 BLE communication gap review](../../evidence/g2-apollo-22922-ble-comm-gap-review.json)
 
+Seven 2.2.9.22 BLE diagnostic functions from
+`0x004CBA08..0x004CBACC` map as moved from reviewed 2.2.8.4
+functions. The first row is `ble_diag_now`; the next six were absent
+from maintained symbol gaps. The changed function starting at
+`0x004CBACC` remains unnamed pending review.
+[2.2.9.22 BLE diagnostic prefix review](../../evidence/g2-apollo-22922-ble-diag-prefix-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`

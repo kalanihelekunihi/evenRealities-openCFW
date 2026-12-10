@@ -3227,7 +3227,13 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CB934	0x004CB956	34	DmConnCheckIdle	packetcraft-cordio-dm-conn	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9886	248044906e30f26f4a462ee5f8cf84c642ac9f7a8c93dfaefac15515876fca43
 0x004CB956	0x004CB97A	36	DmConnRole	packetcraft-cordio-dm-conn	Strong	2.2.9.22: moved from 2.2.8.4 0x004B98A8	aa08098f8c152a022a9e29fe6b36a3f1b9369f5a2e41944aa9a45bde69147b74
 0x004CB97A	0x004CB9B8	62	vendorCcbInitLike	packetcraft-cordio-dm-conn	Strong	2.2.9.22: moved from 2.2.8.4 0x004B98CC	92b77f03a2e5c086fd0b3a750cf98b3564397a598adc7dfc848352e5fb450d2e
-0x004CBA08	0x004CBA10	8	FUN_004cba08		Unverified	2.2.9.22: added (new-body)	9c6811608dfab8b11fbde8befe8a87a6dcfaa316d30cb4b47c1a8e36a0e03048
+0x004CBA08	0x004CBA10	8	ble_diag_now	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved reviewed BLE diagnostic function	9c6811608dfab8b11fbde8befe8a87a6dcfaa316d30cb4b47c1a8e36a0e03048
+0x004CBA10	0x004CBA1E	14	ble_diag_inc8	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9964	53d447000cd4e611c7172a21bf14e3b4accc6013216545c2085c53b47cb545a3
+0x004CBA1E	0x004CBA30	18	ble_diag_inc16	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9972	eb55aa333bbba039a8865b3fbab4564d9ec072586251a5c416edcb3506f638d4
+0x004CBA30	0x004CBA46	22	ble_diag_add16	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9984	3afee5d42b571d1afd12d883c9139beb9c9992e8b7e4c0b70575b1d2b189b02f
+0x004CBA46	0x004CBA56	16	ble_diag_inc32	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B999A	39a9cc871b40f76b6e70fc23c8c789308b13949bad2a8505c2c29f9c74fed950
+0x004CBA56	0x004CBA72	28	ble_diag_role_of	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B99AA	ac6b47a318839849047fe4b8a045a1f0eeef253595907f2bb896c3b99cfeeb9f
+0x004CBA72	0x004CBACC	90	ble_diag_emit	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B99C6	e50336e7965725f2b6dea9660178007ae6daeecd3892152e70885fcc9fcabd63
 0x004CBACC	0x004CBB2C	96	FUN_004cbacc		Unverified	2.2.9.22: added (new-body)	85079134a5263f055334614095b5e11163c0c77df542bc67765270cb3dc466a0
 0x004CBB3E	0x004CBC7E	320	FUN_004cbb3e		Unverified	2.2.9.22: added (new-body)	58507e28191577890bbb65811769364237eaa3384d13690cc36a4c5602973310
 0x004CBC7E	0x004CBCBC	62	bleDelayedStartCback	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BB476 sim 0.471	d5c6b8d4989f63f72347372996e84a90d7d0b7f891ddaa8b690acd62afe2b38a
