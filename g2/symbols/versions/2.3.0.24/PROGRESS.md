@@ -1527,6 +1527,26 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved);
   paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230); 230 image +40 bytes.
 
+## 2026-12-10 02:05 CST: removed-todo rows (12)
+
+- Ported removals (2.3.0.24 guards):
+  - terminal_mode_set: 2.3.0.24 terminal_reset_mode 0x609262 calls terminal_event_emit(mode, 0xffff, 0) itself,
+    so terminal_reset_mode_display_20261016.c gets a 2.3.0.24 arm and terminal_mode_set_5eae1e.c is not built
+    for 2.3.0.24. Our ELF (qb-a105): uxtb, movw #65535, movs r2 #0, b.w audio_terminal_event_emit_5eadd4.
+  - terminal_agent_trigger_token (terminal_agent_tokens.c): not built for 2.3.0.24. Its only caller is the
+    older terminal command handler (terminal_command_5e9390.c, already excluded for 2.3.0.24); the 2.3.0.24
+    token is computed inline (0x602050, 0x607738) in code already ported in terminal_pb_msg_handler_230.c.
+- reviewed.tsv "removed row" rows (tracker artifacts, evidence in each note): FUN_0043d0f6 (unchanged at the
+  same address), uart_tf_tick_while_rx_sem (0x468a24), FUN_00460016 (wrong split inside _PeerData_Listener,
+  0x468acc, ported), FUN_00469ea4 (pool + display_fade_mask_create etc., identical at 0x4656d8), TF_WriteImpl
+  (0x4fe804), FUN_0050ea94 (literal pool), FUN_0056d7a2 (teleprompt_ui_deinit 0x573752), math_errno_domain_set
+  veneer (IAR linker veneer; none in 2.3.0.24), FUN_0057f880 (literal pool), terminal_status_apply_list
+  (0x60bce8, already ported with TUI_OFF).
+- Tracker (track6-bd vs track6-bc): removed-todo 12 -> 0 (removed-handled 152); changed-todo 0, const-todo 0,
+  callee-todo 3 (verified artifacts, see 01:40); added covered 80 -> 81 of 120 units, uncovered 39 (8690 bytes).
+- Bar u47 (02:03-02:10 CST): green; 922 and 1010 bins SAME AS REF u42, older builds SAME, identdiff 0 bytes,
+  48 NEWEMPTY, 230 links (3864248 bytes), all three paired sims RC=0, DFU_SAME, faults 0.
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

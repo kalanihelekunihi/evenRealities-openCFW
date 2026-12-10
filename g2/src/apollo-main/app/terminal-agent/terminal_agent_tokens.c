@@ -1,5 +1,6 @@
 /* Native terminal agent event-token helpers 0x5e5166 and 0x5e51b0. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 
 extern void *audio_terminal_agent_session_ptr; /* RAM 0x2006e0d4, state-base +4 */
 extern uint8_t audio_terminal_agent_special_flag; /* RAM 0x2006e35c, +0x28c */
@@ -18,7 +19,11 @@ uint32_t audio_terminal_agent_text_token(uint8_t kind, uint16_t length) {
            (scroll & 0xffffu);
 }
 
-/* Stock 0x5E51B0 (terminal_agent_trigger_token) */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
+/* Stock 0x5E51B0 (terminal_agent_trigger_token). */
+/* Not in 2.3.0.24: its only caller, the older terminal command handler, is not built there, and the token
+ * is computed inline at 0x602050 ((flags & 7) | tick << 4) and 0x607738 (plus bit 3). */
 uint32_t audio_terminal_agent_trigger_token(uint32_t flags, uint32_t tick) {
     return (flags & 15u) | (tick << 4);
 }
+#endif
