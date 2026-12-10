@@ -1722,6 +1722,141 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   AS REF u42, older builds SAME, object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY), all three sims RC=0 DFU_SAME
   faults 0, 2.3.0.24 linked 3864280 bytes (+48), composed unresolved 19 (1290 before aliases).
 
+## 2026-12-10 04:10 CST: close-out for the v2.3.0.24 tag
+
+- Tracker (track6-bj, build/vdiff/2.3.0.24/track6.py -v -p): changed 519 done, 0 todo, 0 noC; const 171 done, 0 todo,
+  0 noC; removed 175 handled and 9 remapped, 0 todo, 0 noC; callees 55 ok and 3 listed artifacts (below); added
+  120/120 units covered, 0 bytes uncredited.
+- Heuristic-only flips (file-guard counted, not checked): 0 (scratch/track6dbg.py, heurflip-bj.txt). All 101 rows
+  that started in this class now have a checked reviewed.tsv verdict (groups 1-3). None are counted as done on
+  the heuristic alone.
+- Log lines: the 230 logchk has no unexplained bad line (13 imu and 4 elog index artifacts, 00:47 section; dm_conn
+  decided and fixed at 01:00). The unguarded-file check (03:50 section) has no hit in a linked file.
+- Blockers: none.
+- Tracker limitation: a reviewed.tsv row does not clear const-noC (a const row needs a cite). Every const row now
+  has a cite, so const-noC is 0 anyway.
+
+### Verified tracker artifacts (evidence in the sections named and in each reviewed.tsv note)
+
+- Wrong splits (42; the row starts inside or spans other functions; the real start is in the note):
+    _bleMasterScanReport, _dispatchMsgTxByBle, _Scanf, APP_MasterUnpairConnIdEvent,
+    APP_PbTerminalTxEncodeQueryReply, APP_PbTerminalTxEncodeSessionSwitchRequest,
+    dashboard_send_notification_status_to_app, FUN_0043d754, FUN_0045f884, FUN_00460016, FUN_0046006e,
+    FUN_00460150, FUN_0046422c, FUN_00464642, FUN_00469ea4, FUN_0046f88c, FUN_00473f82, FUN_004ab142,
+    FUN_004b4f5e, FUN_0055e710, FUN_00560054, FUN_00577b7c, FUN_0059bfba, FUN_00606758, get_battery_info,
+    get_device_id, get_imu_info, GX8002_QueryMicState, HUB_IMUCollectionHandler, hub_thread_entry,
+    INP_ThreadHandler, INPM_EventRecvHandler, Menu_common_data_handler, navigation_ui_create_map_page,
+    navigation_ui_reflash_page_handler, pt_box_ota_firmware_check, scroll_anim_complete_cb, set_canvas_pos_info,
+    smpLogByteArray, teleprompt_ui_deinit, tracepoint_handle_ble_data, ui_Screen1_Deinit.
+- Truncated splits (10; tracker size shorter than the body, compared at full length):
+    _bleMasterScanStop, am_device_mspi_hongshi_read_sn, enter_mic_recording_mode, FUN_0046422c, FUN_004692ac,
+    Menu_common_data_handler, prvCommand_AT_LOGTYPE, pt_ota_transmit_file, SVC_Settings_AutoBrightnessOpen,
+    SVC_Settings_DumpSettingConfig.
+- Mis-pairs (6; functions.tsv pairs a different function; the real counterpart is cited or ported):
+    am_devices_mspi_a6ng_init, APP_MasterResetRetryConnectCnt, APP_PbTerminalTxEncodeNewSessionRequest,
+    FUN_00458382, FUN_004b453c, SVC_CodecCheckAndUpgrade.
+  Also the chain-map a6ng_init/a6ng_term rows (jbd4010 code; the real functions are cited, 20:55 section).
+- Pool-only (113; only literal-pool words differ, or the row is pool data): from the 23:46 batch (79), the
+  01:15/01:40/01:45 sections and the noC review.
+    _bleMasterGetCB, APP_IsLocalSlaveAsCmdRole, AppDbClearRecordByMacAddr, AppDbResetAllTimestamps,
+    AppDbResolveAndConnectByAddr, AppSlaveInit, audio_terminal_action_content_upsert,
+    audio_terminal_action_session_change, BoxDetect_common_data_handler,
+    central_cancel_connect_retry_work_004a17f4, Conversate_common_data_handler, Dashboard_Fadeout_Anim_Start,
+    Dashboard_InputEventWarp, DEV_AgingRecordSocTo10Time, disable_lsdw2_voltage, DispStartBlocking_TimerCb,
+    dmAdvActStop, download_bootimg_stage2, download_flashimg, DRV_ALSManualSetBrightness,
+    DRV_ALSTimerHandlerAdjust, DRV_ALSTimerHandlerStart, even_ai_heartbeat_timer_mgr_process_timeout,
+    even_ai_reflash_event_handler, EvenAI_ui_event_handler, FUN_0044acc0, FUN_0044f886, FUN_00474f2c,
+    FUN_0047978a, FUN_0047efe4, FUN_0047f45c, FUN_0048504a, FUN_004a03a0, FUN_004b5248, FUN_004bcd30,
+    FUN_004bdd12, FUN_004d1a48, FUN_004e038e, FUN_004fc570, FUN_0050ea94, FUN_0055b6d0, FUN_0055db4c,
+    FUN_0057f880, FUN_00594440, FUN_005a3bf0, FUN_005bebce, FUN_005c0dc0, FUN_005d9c20,
+    get_firmware_package_version, GX8002_DMICCtrl, GX8002_I2SOutputCtrl, GX8002_SwitchWakeupMode, index_change,
+    inv_arc_area, jump_to_tile_absolute, lv_arc_constructor, lv_arc_get_knob_offset, lv_dpx,
+    lv_draw_unit_draw_letter, ModuleConfigureService_common_data_handler, mx25u25643g_sector_erase,
+    navigation_ui_create_mode_list_page, navigation_ui_sync_navigation_info, NewsWidgetInputEventHandler,
+    onboarding_active_flag, onboarding_news_ext_event_handler, onboarding_news_page_fifo_peek_at,
+    onboarding_news_page_fifo_pop, onboarding_page_event_handler, Onboarding_Stock_Page_Reflash,
+    onboarding_stock_switch_to_widget_container, parse_bootimg_header, product_log_init,
+    Quicklist_ext_Widget_init, quicklist_prepare_fade_animation_for_new_item,
+    quicklist_scroll_content_with_anim_ready_cb, QuicklistInputEventHandler, ring_task_msg_send,
+    RPC_OnboardingProcessSyncToPeer, SecAesInit, SecEccInit, setting_page_event_handler,
+    settings_set_auto_brightness, smprStateStr, store_max_map_data, SVC_CodecDfu, SVC_CodecDMICClose,
+    SVC_CodecMicDelay1Bit, SVC_I2SOutputCtrl, SVC_ReadPSNFromOTP, SVC_SetMicGain, SVC_SwitchWakeupMode,
+    system_alert_ui_event_handler, system_close_ReflashEventHandler, terminal_input_content_sync_pending,
+    terminal_ui_stop_service_a, thread_ble_wsf_tx_complete_notify, thread_manager_deinit,
+    Thread_MsgEfsNotifyByBle, tileview_ext_event_handler, tt_face_load_hhea, uart_tf_tick_while_rx_sem,
+    ui_onboarding_main_sub_004A8E6C, ui_onboarding_main_sub_004A915C, ui_onboarding_main_sub_004A9198,
+    ui_onboarding_main_sub_004A9E48, widget_news_create_item, zcfree.
+- Moved, present in stock (7; tracker pairing gaps, labelled removed):
+    float_remainder_bits, fmodf, FUN_0047e604, FUN_004ae1ea, FUN_004cd7c4, FUN_004cfcd0, hub_imu_register_write.
+- File-guard flips (102 rows, 101 names checked in the 02:50/03:05/03:20 sections). Group 1: 17 found in stock,
+  4 inlined in stock. Group 2: 29 found, 4 wrong splits, 2 replaced, 3 inlined, 19 removed. Group 3: 4 found,
+  13 inlined in stock, 6 removed.
+    _MasterDisplayCmd_Listener, _MasterDisplayCmd_TimeoutListener, _MasterInputEventDataCmd_Listener,
+    _MasterInputEventDataCmd_TimeoutListener, _PeerData_Listener, _PeerData_TimeoutListener,
+    _SlaveScheduleModuleDataCmd_Listener, _SlaveScheduleModuleDataCmd_TimeoutListener,
+    _SyncScheduleManagerThreadHandler, _UserDataCmd_Listener, _UserDataCmd_TimeoutListener,
+    am_devices_mspi_hongshi_setBrightness, cli_register_display_commands, FUN_00464e48, FUN_0047a2e2,
+    FUN_0047c18c, FUN_004a3eb0, FUN_004ebfb4, FUN_0057bfa0, FUN_005fe884, FUN_005ff802, hub_calib_init_wrapper,
+    input_msg_send_id4, semantic_terminal_cached_session_status, semantic_terminal_reset_output_tracking,
+    semantic_terminal_runtime_event_callback, semantic_terminal_state_is_processing, settings_set_terminal_mode,
+    SVC_KvdbWriteTerminalMode, SVC_Settings_GetMaxLum, SyncModuleReceivedDataHandler, td_active_session,
+    td_counter_a_get, td_counter_b_get, td_current_record, td_find_record_index, td_flag_b_get,
+    td_flag_set_with_reset, td_has_active_session, td_last_session_record, td_notify_state_clear,
+    td_record_build_from_event, td_record_elapsed_get, td_record_in_use_get, td_record_status_get,
+    td_record_status_read, td_record_status_set, td_record_status_write, td_record_timer_clear,
+    td_ring_index_wrap, td_ring_ptr, td_ring_reset_wrapper, td_ring_write, td_session_bind_store,
+    td_session_find_by_id, td_session_record_at, td_session_ring_append, td_session_ring_reset,
+    td_session_struct_clear, td_session_struct_copy_out, td_session_struct_ptr, td_state_ptr, td_state_ptr_alias1,
+    td_state_ptr_alias2, td_state_reset, td_state_sync, td_temp_record_clear, td_temp_record_invalidate,
+    terminal_action_mode_sync, terminal_agent_trigger_token, terminal_data_append_agent_content,
+    terminal_data_bind_temp_session_response_timer, terminal_data_dismiss_query_notification,
+    terminal_data_start_response_timer, terminal_display_exit_sync, terminal_handle_session_await_user,
+    terminal_list_focus_publish, terminal_message_session_matches, terminal_mode_set,
+    terminal_query_reply_handler, terminal_refresh_session_list_if_visible, terminal_reset_first,
+    terminal_select_output_mode, terminal_session_switch_event, terminal_set_output, terminal_status_list_refresh,
+    terminal_status_publish, terminal_ui_action_agent_reset, terminal_ui_action_content_update,
+    terminal_ui_action_session_id_changed, terminal_ui_action_session_list_close, terminal_ui_apply_ble_state,
+    terminal_ui_event, Terminal_ui_event_handler, terminal_ui_input_filter, terminal_ui_request_display_ble,
+    terminal_ui_show_ble_disconnected, terminal_ui_show_host_connection_lost,
+    terminal_ui_show_host_connection_lost_2line, terminal_ui_stop_show_ble_disconnected,
+    uart_sync_sem_release_notify_45d302.
+- Callee-todo artifacts (3): navigation_ui_create_map_page (the older row size is short; at full length the
+  bodies match, 21:20 section); am_devices_mspi_a6ng_init (mis-paired with jbd4010 code; the real init is cited,
+  01:45 section); thread_manager_deinit (the older size is a truncated 16 bytes; the 48-byte body is pool-only, 23:46 section).
+- Inlined by our compiler, with no separate symbol, same behaviour: td_find_record_index, td_current_record,
+  td_session_find_by_id and td_state_sync (03:20 section). The list-focus and status-publish wrappers are aliases
+  for the newest version (02:50 and 03:05 sections).
+
+### Other verdicts in reviewed.tsv
+
+- ported 74, equivalent 34, removed / replaced / inlined in stock 36 (each with stock evidence in the note).
+
+### Kalani's list (8.4 and older, left unchanged)
+
+- dm_conn.c trace lines in 8.4, 7.14 and 6.10: ours 187/193/236/263/1683/1705/1759, stock 190/196/239/266/1681/
+  1702/1757 (01:00 sections).
+- terminal_request_display reflash line in 8.4 and 7.14: ours 121, stock 124 (post-tag fix 00:50).
+- Product-test log lines in 8.4 and 7.14 (20 lines, ours stock+5), and whether 7.14 needs its own guard
+  (post-tag fix 20:32).
+- The rest of the open list in 2.2.9.22/PROGRESS.md ("Old-version C vs stock"), items 1-6. Item 7 (1010
+  dashboard 0x111) was fixed post-tag at 03:55.
+- functions.tsv rows not edited: the wrong and mis-paired rows above, plus the earlier "Wrong rows for
+  Kalani" lists.
+- Post-tag fixes to 922/1010 since the v2.2.10.10 tag (each with a gate, a bar and a new ref): pt lines (20:32),
+  navigation_ui.c lines (21:55), ring-touch drop-limit line (22:30), terminal_request_display line (00:50),
+  dm_conn.c lines (01:00), dashboard 0x111 test (03:55). The current refs are ref922-u42.bin and ref1010-u54.bin.
+
+### Not exercisable in the simulator (verified by disassembly and object checks only)
+
+- Everything in the v2.2.9.22 tag notes (2.2.9.22/PROGRESS.md), plus these newer paths: terminal app sessions
+  (pb messages, open-context store, overlays), the system hint app 0x113 and the "hint" CLI, the dual heading app
+  0x112 and the IMU compass path, connection-parameter intents and the slow fallback timer, the EUS security gate,
+  ANCS duplicate filter, the PSN OTP read/write ("S2"/"P1"), tracepoint file pull, and the i18n packs.
+- Bar u55 (04:03-04:09 CST, prev u54, log v230024/bar-u55.log, TOOLCHECK line first): 922 SAME AS REF u42; 1010 SAME
+  AS REF u54; 8.4/7.14/6.10 SAME; SAMEDIFF (identdiff empty, 48 NEWEMPTY); newest-version bin 3864280 bytes, equal to
+  bin230-u54; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, newest). This is
+  the bar for the tag proposal; the tag itself is left to Kalani.
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)
