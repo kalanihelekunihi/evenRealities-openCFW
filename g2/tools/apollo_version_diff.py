@@ -194,6 +194,24 @@ def strings(img, minlen=6):
         out.setdefault(m.group()[:-1], m.start() + BASE)
     return out
 
+def merge_spans(spans):
+    merged = []
+    for start, end in sorted(spans):
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+def unoccupied_end(start, end, occupied):
+    """Clip a candidate at the first occupied address in merged ranges."""
+    i = bisect.bisect_right(occupied, (start, float('inf')))
+    if i and start < occupied[i - 1][1]:
+        return start
+    return min(end, occupied[i][0]) if i < len(occupied) else end
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--old-ota', required=True); ap.add_argument('--new-ota', required=True)
@@ -203,6 +221,8 @@ def main():
     ap.add_argument('--named', help='TSV of reviewed new-image rows (address end name module confidence evidence) '
                     'that replace the generated FUN_ rows they overlap')
     ap.add_argument('--code-end', type=lambda x: int(x, 0), default=None)
+    ap.add_argument('--exclude-matched-spans', action='store_true',
+                    help='exclude matched code spans from speculative gap pairing and added-body discovery')
     a = ap.parse_args()
     A = open(a.old_ota, 'rb').read()[32:]; B = open(a.new_ota, 'rb').read()[32:]
     os.makedirs(a.out_dir, exist_ok=True)
@@ -314,6 +334,7 @@ def main():
     lis = set(); k = idx[-1] if idx else None
     while k is not None: lis.add(id(matched[k])); k = prevx[k]
     isanchor = lambda f: f.b is not None and id(f) in lis
+    occupied = merge_spans((f.b, f.b + f.bsize) for f in matched) if a.exclude_matched_spans else []
     # walk old code in order, grouping unmatched functions between layout anchors
     i = 0
     while i < len(code_old):
@@ -332,12 +353,22 @@ def main():
         segs = [s for s in starts if lo <= s < hi]
         if not segs or segs[0] > lo + 16: segs = [lo] + segs
         bodies = [(s, (segs[k + 1] if k + 1 < len(segs) else hi)) for k, s in enumerate(segs)]
+        if a.exclude_matched_spans:
+            bodies = [(s, unoccupied_end(s, e, occupied)) for s, e in bodies]
         bodies = [(s, e) for s, e in bodies if e - s >= 2 and any(B[s - BASE:e - BASE])]
         bstarts = [s for s, e in bodies]
         for f in group:
             for s0 in bstarts:
-                if masked_eq(A, B, f, s0): f.cls = 'moved'; f.b = s0; f.bsize = f.size; f.note = 'gap-match'; break
+                if a.exclude_matched_spans and unoccupied_end(s0, s0 + f.size, occupied) != s0 + f.size:
+                    continue
+                if masked_eq(A, B, f, s0):
+                    f.cls = 'moved'; f.b = s0; f.bsize = f.size; f.note = 'gap-match'
+                    if a.exclude_matched_spans:
+                        occupied = merge_spans([*occupied, (s0, s0 + f.size)])
+                    break
         bodies = [(s, e) for s, e in bodies if s not in {f.b for f in group}]
+        if a.exclude_matched_spans:
+            bodies = [(s, stop) for s, e in bodies if (stop := unoccupied_end(s, e, occupied)) - s >= 2]
         rest = [f for f in group if f.b is None]
         if not rest:
             i = j; continue
@@ -359,12 +390,18 @@ def main():
                 if sim[x][y] >= 0.45 and sim[x][y] + dp[x + 1][y + 1] > best[0]: best = (sim[x][y] + dp[x + 1][y + 1], 'p')
                 dp[x][y] = best[0]; bt[x, y] = best[1]
         x = y = 0
+        paired = []
         while x < n and y < m:
             k = bt[x, y]
             if k == 'p':
-                f = group[x]; f.cls = 'changed'; f.b = bodies[y][0]; f.bsize = bodies[y][1] - bodies[y][0]; f.sim = round(sim[x][y], 3); x += 1; y += 1
+                f = group[x]; f.cls = 'changed'; f.b = bodies[y][0]; f.bsize = bodies[y][1] - bodies[y][0]; f.sim = round(sim[x][y], 3)
+                if a.exclude_matched_spans:
+                    paired.append(bodies[y])
+                x += 1; y += 1
             elif k == 'o': x += 1
             else: y += 1
+        if paired:
+            occupied = merge_spans([*occupied, *paired])
         used = {f.b for f in group if f.b is not None}
         for f in group:
             if f.b is None: f.cls = 'removed'
@@ -392,6 +429,8 @@ def main():
         if q >= 0 and cov[q][0] <= s0 < cov[q][1]: continue
         q2 = bisect.bisect_right(cstarts, s0)
         if q2 < len(cov): e0 = min(e0, cov[q2][0])
+        if a.exclude_matched_spans:
+            e0 = unoccupied_end(s0, e0, occupied)
         if e0 - s0 >= 4 and any(B[s0 - BASE:e0 - BASE].strip(b'\0').strip(b'\xff')): rawb.append((s0, e0))
     if os.environ.get('VDIFF_DEBUG'):
         x = int(os.environ['VDIFF_DEBUG'], 16); q = bisect.bisect_right(cstarts, x) - 1
@@ -414,7 +453,9 @@ def main():
     # merge adjacent added bodies
     mg = []
     for s0, e0, w in sorted(added):
-        if mg and s0 <= mg[-1][1] + 4: mg[-1] = (mg[-1][0], max(e0, mg[-1][1]), w)
+        if mg and s0 <= mg[-1][1] + 4 and (
+            not a.exclude_matched_spans or unoccupied_end(mg[-1][0], e0, occupied) == e0
+        ): mg[-1] = (mg[-1][0], max(e0, mg[-1][1]), w)
         else: mg.append((s0, e0, w))
     added = mg
     # data rows (rodata objects after the code) by exact content search

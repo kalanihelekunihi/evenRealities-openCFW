@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "scope": "Stock Apollo main gap comparisons. Candidate overlaps from the initial byte and relocation matches can still need review.",
+  "tool": "g2/tools/apollo_version_diff.py",
+  "sha256": "876de0dca46cb0859cb66b6f4ffcda132f8fc6318f62efa17bef68a0de6a765e",
+  "option": "--exclude-matched-spans",
+  "objdump": "GNU objdump (GNU Binutils) 2.47.20260726",
+  "regression_witness": {
+    "legacy": {
+      "WsfTimerInit": {
+        "old_address": "0x004D0978",
+        "new_address": "0x004D7C44",
+        "class": "moved"
+      },
+      "lv_freetype_italic_transform": {
+        "old_address": "0x004C30E0",
+        "new_address": "0x004D7C44",
+        "class": "changed"
+      }
+    },
+    "exclude_matched_spans": {
+      "WsfTimerInit": {
+        "old_address": "0x004D0978",
+        "new_address": "0x004D7C44",
+        "class": "moved"
+      },
+      "lv_freetype_italic_transform": {
+        "old_address": "0x004C30E0",
+        "new_address": "",
+        "class": "removed"
+      }
+    }
+  },
+  "comparisons": {
+    "2.4.0.24": {
+      "legacy": {
+        "previous_version": "2.3.2.14",
+        "mapped_candidate_rows": 8257,
+        "rows_with_repeated_starts": 34,
+        "overlapping_rows": 33,
+        "gap_matches_and_pairs": 562,
+        "added_body_candidates": 217,
+        "runtime_image_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "artifact_sha256": {
+          "addrmap.tsv": "5352443af8a3793e4ee1539bf37b1b85079ca23c3ae36d12d4e1f47e68b6e49b",
+          "symbols.tsv": "0cfc3537cc80d0a8d4f2bc5807e3449423eca127c8495f9427e3aeed66a694bb",
+          "functions.tsv": "d62cfeedd79e7750a766b59a86c5ec8ebe9f6a063a6e5ec649830f64447ee258",
+          "added.tsv": "73af71db2a1f6f7085ce74c5dd6df0d851d888627a8013d38398377ec3e6a094",
+          "summary.json": "e3d7e58bb709aa7d00e0b15d71a5a2c1a414a45f6e4249a2a61a4d9f6584f66c"
+        }
+      },
+      "exclude_matched_spans": {
+        "previous_version": "2.3.2.14",
+        "mapped_candidate_rows": 8250,
+        "rows_with_repeated_starts": 4,
+        "overlapping_rows": 13,
+        "gap_matches_and_pairs": 555,
+        "added_body_candidates": 217,
+        "runtime_image_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+        "artifact_sha256": {
+          "addrmap.tsv": "7c325872af19e1bc621b18800b243e34f58c0c5cea7010dc665f61de3063771d",
+          "symbols.tsv": "1de3adab5fffe0705a1c2ed8453947e80fd049c1264113f352f81b25ffdd62dd",
+          "functions.tsv": "5c394a5d721b9d0853e7544e0eff3d713ee0ace5180c7a3b6a875424fd878602",
+          "added.tsv": "14bdd86e7d17ca2f0e5fc3c54fada6c37386ca3779f9fbb2d3ec99e3b5b39f0c",
+          "summary.json": "5193cad5b2b553bc7b8ac7cfde9485097893877a3abc8081a1b90ee78f629900"
+        },
+        "old_code_search_cutoff": "0x6333be",
+        "old_symbols_sha256": "ce8bbccb07424c715614497d1f87ca179cd9dea08f28c1912d56c5ba33e55d86"
+      }
+    },
+    "2.4.1.4": {
+      "legacy": {
+        "previous_version": "2.4.0.24",
+        "mapped_candidate_rows": 8297,
+        "rows_with_repeated_starts": 0,
+        "overlapping_rows": 14,
+        "gap_matches_and_pairs": 329,
+        "added_body_candidates": 82,
+        "runtime_image_sha256": "4a782b7ae2e988c992224c9950f309dc6dacef2b00c288589680d40a30bec265",
+        "artifact_sha256": {
+          "addrmap.tsv": "74b37251b0246171a23e2f93e9f231a56fe6afd7308a0bb7df69ef5509e748c2",
+          "symbols.tsv": "8ebf34e0fe1a718bd1618da26ab3fbfcfd509deca882e146c311e68713f75049",
+          "functions.tsv": "924a8a480d7b28aa3ea048860e7f8fc0083d9848ad0a38a9b9c1ed9f85d14639",
+          "added.tsv": "109d2d79de3580d5c3b4068ddae2f4934303d94291b30f3026b8fd58e6243318",
+          "summary.json": "f8e68564624c3707c574e61eda5b0ea6130a0a0dbdcae1ee63dea25645baed29"
+        }
+      },
+      "exclude_matched_spans": {
+        "previous_version": "2.4.0.24",
+        "mapped_candidate_rows": 8307,
+        "rows_with_repeated_starts": 0,
+        "overlapping_rows": 11,
+        "gap_matches_and_pairs": 331,
+        "added_body_candidates": 81,
+        "runtime_image_sha256": "4a782b7ae2e988c992224c9950f309dc6dacef2b00c288589680d40a30bec265",
+        "artifact_sha256": {
+          "addrmap.tsv": "5500d98178fc30c2982f920b173128dcb44fafaa248b7169b3a5b3f693c463cd",
+          "symbols.tsv": "301a5afa4f2e9ddf979b69c32fb0f7efc884e00a946293ced3fb228d9684af17",
+          "functions.tsv": "520ae8559860db842deb2b41b79f6c5565125a7a56917deef4771e9611685ba4",
+          "added.tsv": "af54ea09cb99675e6c2cf544adb11b36bf778e333217abbf5195ddb0ea7ac230",
+          "summary.json": "6debfb7bc2ad71a84ca3a0272b339683b6762b769cecba1d70cbdfe1b2ffaf73"
+        },
+        "old_code_search_cutoff": "0x60bb70",
+        "old_symbols_sha256": "1de3adab5fffe0705a1c2ed8453947e80fd049c1264113f352f81b25ffdd62dd"
+      }
+    },
+    "2.5.0.14": {
+      "legacy": {
+        "previous_version": "2.4.1.4",
+        "mapped_candidate_rows": 8525,
+        "rows_with_repeated_starts": 4,
+        "overlapping_rows": 16,
+        "gap_matches_and_pairs": 691,
+        "added_body_candidates": 301,
+        "runtime_image_sha256": "5cb266685333d6dd69f0ca7c5c60b1a8592fe346a3ee8918e1335b8006e79904",
+        "artifact_sha256": {
+          "addrmap.tsv": "2da7c6f315dab9e1942fe3be0f91441e8e8698595c21e6d477fdc2d40c0a8f04",
+          "symbols.tsv": "8828d8b05f4b938d7bffc22cd58fd0871d7274c0da1596f2bf9281940089272a",
+          "functions.tsv": "abc71bc998f2ad8c4a164fcf9b426b206079494a4ea6d15453303a257f269bef",
+          "added.tsv": "4b782cbbe3e882301a7dbd44417f3080a7e2f17180dbe074186a1576d6f42f2a",
+          "summary.json": "a061685b2ef2b03742314e159f45cb077a0dd10e4d721ab7d82dc88bb1836189"
+        }
+      },
+      "exclude_matched_spans": {
+        "previous_version": "2.4.1.4",
+        "mapped_candidate_rows": 8534,
+        "rows_with_repeated_starts": 4,
+        "overlapping_rows": 13,
+        "gap_matches_and_pairs": 691,
+        "added_body_candidates": 299,
+        "runtime_image_sha256": "5cb266685333d6dd69f0ca7c5c60b1a8592fe346a3ee8918e1335b8006e79904",
+        "artifact_sha256": {
+          "addrmap.tsv": "08ab9e21dc74d142ac639c1deae90d3f0c28b82d900de27dc4e8d2da6fc957d1",
+          "symbols.tsv": "b577794d445ba49869ab530cc9d92bd58b27a8e9d4316e3e649f25a6952bb17c",
+          "functions.tsv": "64b2b369991efc4a4b5f460777fd24fa001ee51af2ca513e4b3dc77cc1ae1c37",
+          "added.tsv": "ab87ff0dd41a57202eff5feeb005089a0702e4236a79fd72252e5d528acd4cd4",
+          "summary.json": "47a5265c0884b16c2ef756f10034b4d0f7bc3b309219cce5aec34532f5413dea"
+        },
+        "old_code_search_cutoff": "0x60d970",
+        "old_symbols_sha256": "301a5afa4f2e9ddf979b69c32fb0f7efc884e00a946293ced3fb228d9684af17"
+      }
+    }
+  },
+  "replay": {
+    "baseline_receipt": "g2/evidence/g2-apollo-release-boundary-comparisons.json",
+    "first_symbol_seed": "Unmodified candidate symbols.tsv from the 2.3.2.14 legacy comparison.",
+    "verification": [
+      "Every speculative gap match and added range was disjoint from other reported function spans in all three stock replays.",
+      "The default mode regenerated the 2.3.2.14 summary and all five TSV outputs byte for byte.",
+      "A synthetic Thumb fixture reproduced an overlap with an out-of-order match and checked that the opt-in mode prevented it."
+    ]
+  }
+}

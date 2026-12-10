@@ -80,6 +80,13 @@ The cutoffs bound the comparison search. Classifications from masked
 instructions and gap pairing still need review against the stock bytes and
 references before use as function boundaries.
 
+For new comparisons, pass `--exclude-matched-spans` to keep speculative gap
+matches and added regions outside spans claimed by earlier matches. The
+[overlap audit](../g2/evidence/g2-apollo-release-gap-occupancy.json) records
+the result for 2.4.0.24, 2.4.1.4, and 2.5.0.14. Initial relocation matches
+can still share addresses or ranges. Omit the flag to reproduce the earlier
+comparison receipt.
+
 ## How a release is carried
 
 1. **Diff.** `g2/tools/apollo_version_diff.py` matches every row of the previous release's symbol
