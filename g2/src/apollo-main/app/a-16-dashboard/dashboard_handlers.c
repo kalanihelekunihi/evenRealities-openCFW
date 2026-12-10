@@ -414,8 +414,12 @@ uint32_t dashboard_page_event_handler_49e144(uint32_t arg0, uint32_t arg1, int32
         /* Another application came to the foreground: dim the dashboard. */
         if (g2_dashboard_root_200743b8 != NULL && foreground_id != 0 &&
             foreground_id != (int32_t)FOREGROUND_DASHBOARD
+#if G2_FW_AT_LEAST(2, 2, 10, 10)
+            /* stock 2.2.10.10 0x4acb8a: the brightness app does not dim the dashboard (none in 2.2.9.22) */
+            && foreground_id != 0x111
+#endif
 #if G2_FW_AT_LEAST(2, 3, 0, 24)
-            && foreground_id != FOREGROUND_BRIGHTNESS && foreground_id != FOREGROUND_SYSTEM_HINT
+            && foreground_id != FOREGROUND_SYSTEM_HINT
 #endif
             ) {
             if (LOG_EXT_ON())

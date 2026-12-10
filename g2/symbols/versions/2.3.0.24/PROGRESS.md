@@ -1818,3 +1818,25 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   their compressed twins in 922 and 1010 move to the stock values. Gate, bar and new refs are listed there.
 - For Kalani: our 8.4, 7.14 and 6.10 builds keep 187/193/236/263/1683/1705/1759 where stock has
   190/196/239/266/1681/1702/1757 (left unchanged).
+
+### 2026-12-10 03:55 CST: dashboard 0x111 no-dim test in 2.2.10.10 (verified post-tag fix, standing rule)
+
+- Old-version list item 7 (2.2.9.22/PROGRESS.md) was still open: stock 1010 dashboard_page_event_handler skips the
+  darken for foreground 0x111 (movw r0,#273 / cmp / beq at 0x4acb8a, after the 0 and 0x21 tests); our 1010 build
+  had the test only in the newest-version arm. Stock 922 has no such test (0x4ab84e), so 922 and older already match.
+- Fix (edits/e38a.py, e38b.py): app/a-16-dashboard/dashboard_handlers.c now tests 0x111 under
+  G2_FW_AT_LEAST(2, 2, 10, 10) and keeps the 0x113 test in the newest-version arm.
+- Gate (scratch/dash1010/: objhash-before/after.txt, gate.py, gate1010.out): in the 1010 build only
+  dashboard_handlers.c.o (and the composed g2-apollo-main.o) changed among 2739 objects. In that object, with branch
+  targets and pc literals normalized, the only change is in dashboard_page_event_handler_49e144: "cbz r4" becomes
+  "movw r0,#273; cmp r4,r0; it ne; cmpne r4,#0; beq" (the 0 and 0x111 tests combined), and one alignment nop is gone.
+  The 922 and newest-version objects are byte-identical to before (cmp). The 1010 image grows and shifts after the
+  function, so there is no byte-level image gate.
+- Bar u54 (03:55-04:01 CST, prev u53, log v230024/bar-u54.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u42; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 CHANGED VS REF u42 (expected; the bar's 1010 objects equal the gated quick build, objhash-u54.txt),
+  linked 3827740 bytes (+16); newest-version bin unchanged (bin230-u54 = bin230-u53); all build/link rc=0
+  (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, newest).
+- New 1010 reference from u54 on: v230024/ref1010-u54.bin (sha256 7c8bfe28c44faa51...). bar.sh now compares 1010
+  against it (previous script kept as bar-pre-u54.sh.txt); 922 stays on ref922-u42.bin. Tags are not moved.
+- For Kalani: verified 1010 mismatch fixed under the standing rule; nothing in 8.4 or older needed adding.
