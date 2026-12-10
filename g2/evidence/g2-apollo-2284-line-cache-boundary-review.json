@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "scope": "Eighteen stock 2.2.8.4 Apollo teleprompt line-cache function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+  "functions": [
+    {
+      "start": "0x005913B2",
+      "end": "0x005913DC",
+      "name": "line_cache_slot_loaded",
+      "stock_sha256": "8b067452ff41ea433f158b86787604cffb2402e35f3a2716e2ac68d146be3868",
+      "old_address": "0x0059137A"
+    },
+    {
+      "start": "0x005913DC",
+      "end": "0x00591442",
+      "name": "line_cache_ensure_range",
+      "stock_sha256": "838cb3b21461877152738657c04c845bddfc832c62cca5d8515259d79134077c",
+      "old_address": "0x005913A4"
+    },
+    {
+      "start": "0x00591442",
+      "end": "0x00591792",
+      "name": "request_page_data_locked",
+      "stock_sha256": "cf4e39b5c905da8a2445b8a7240eefb0b2ee105d551d129a41b65c1ef50db8cb",
+      "old_address": "0x0059140A"
+    },
+    {
+      "start": "0x00591792",
+      "end": "0x00591852",
+      "name": "teleprompt_request_page_data",
+      "stock_sha256": "402394bfa34be7fe827d7eb8b53e80cb1447898683f6e21419adb15e5fcfda21",
+      "old_address": "0x0059175A"
+    },
+    {
+      "start": "0x00591852",
+      "end": "0x00591886",
+      "name": "line_cache_range_ready",
+      "stock_sha256": "52115a5b598f5d560ed9e060111fcd8fc80ab70e918e56f6c2d3016bb0d09d99",
+      "old_address": "0x0059181A"
+    },
+    {
+      "start": "0x00591886",
+      "end": "0x005918F2",
+      "name": "line_cache_take_ready_range",
+      "stock_sha256": "8678cabb57e0bfff5d5d6810abc822bf7e19d2ae659d4a6b9587dfd1021bdc07",
+      "old_address": "0x0059184E"
+    },
+    {
+      "start": "0x005918F2",
+      "end": "0x00591952",
+      "name": "ready_range_notify_app",
+      "stock_sha256": "e1ed36184e3d718aa3b93559e8d44866125a7449f8e94a85ad82f59cebedca83",
+      "old_address": "0x005918BA"
+    },
+    {
+      "start": "0x00591952",
+      "end": "0x0059199E",
+      "name": "line_cache_loading_timed_out",
+      "stock_sha256": "d897609a2c7be8e42b2bd774b5e6132743c56d3ecd50ee855502c9db61a7c833",
+      "old_address": "0x0059191A"
+    },
+    {
+      "start": "0x0059199E",
+      "end": "0x00591A04",
+      "name": "line_cache_find_requestable",
+      "stock_sha256": "388b335a2b9a4789a7653df407fa73451f955a3a98e57fbca78472c6c53c349e",
+      "old_address": "0x00591966"
+    },
+    {
+      "start": "0x00591A04",
+      "end": "0x00591A40",
+      "name": "line_cache_find_next_request",
+      "stock_sha256": "5c2135e8cec51e462dcaddce5a20a007a4923086e17384fe43507227964150e7",
+      "old_address": "0x005919CC"
+    },
+    {
+      "start": "0x00591A40",
+      "end": "0x00591BB6",
+      "name": "line_cache_preload_timer_callback",
+      "stock_sha256": "e282d07f958719024aebdb23676c2bf5abeffe7f645d1f9c9ba1c73156bb82a3",
+      "old_address": "0x00591A08"
+    },
+    {
+      "start": "0x00591BB6",
+      "end": "0x00591BCA",
+      "name": "line_cache_preload_timer_stop",
+      "stock_sha256": "da2a7c4a6f510db234e4c41f8716f4679d1e714fbdb07e57697911b6bc8d432e",
+      "old_address": "0x00591B7E"
+    },
+    {
+      "start": "0x00591BDC",
+      "end": "0x00591DA0",
+      "name": "teleprompt_line_cache_init",
+      "stock_sha256": "7c14b78838f72704da791dd08f87ff411d8d192225c711b639abf8884f983cc6",
+      "old_address": "0x00591BA4"
+    },
+    {
+      "start": "0x00591DC4",
+      "end": "0x00591F7C",
+      "name": "teleprompt_line_cache_deinit",
+      "stock_sha256": "33e964b7fab943d467a93323997c431f2539f110c3e27ab404f5ca6f6aee1369",
+      "old_address": "0x00591D8C"
+    },
+    {
+      "start": "0x00591FD0",
+      "end": "0x005923B0",
+      "name": "teleprompt_line_cache_on_page_data",
+      "stock_sha256": "aadf5578c56ac85e8d3986407359c3ca476747d776f2eb7ce31eea0bca7fa5ae",
+      "old_address": "0x00591F98"
+    },
+    {
+      "start": "0x005923B8",
+      "end": "0x0059245A",
+      "name": "teleprompt_line_cache_get_line",
+      "stock_sha256": "0a8225429afecab2c80b6e96965ad67fc00d6057b1e723f6403c8a06ce2e1c81",
+      "old_address": "0x00592380"
+    },
+    {
+      "start": "0x00592460",
+      "end": "0x005924A0",
+      "name": "teleprompt_line_cache_page_loaded",
+      "stock_sha256": "45089314e2f7ab772de504df5e2f63cd2b1da413885fcc878d62815176f6c875",
+      "old_address": "0x00592428"
+    },
+    {
+      "start": "0x005924C8",
+      "end": "0x00592718",
+      "name": "teleprompt_line_cache_set_focus",
+      "stock_sha256": "816d9b1a30a876635a72dd39dccf11b09782d65dcc0c97aae9f2547bc7a307d7",
+      "old_address": "0x00592490"
+    }
+  ],
+  "data_gaps": [
+    {
+      "start": "0x00591BCA",
+      "end": "0x00591BDC",
+      "sha256": "6c56a15188861ed93760a71c8494a11697c90b8a2eafa0728060ba1b209092da"
+    },
+    {
+      "start": "0x00591DA0",
+      "end": "0x00591DC4",
+      "sha256": "34bea3230165cf832223ef1baa279bbed22195a92bf43d71af6830d75cb1ff1b"
+    },
+    {
+      "start": "0x00591F7C",
+      "end": "0x00591FD0",
+      "sha256": "c7edbb722679e06c7abfc658eac18f5608580554045d90acbcfb06f93baabab7"
+    },
+    {
+      "start": "0x005923B0",
+      "end": "0x005923B8",
+      "sha256": "f6c1d5f716f968a80daa4084fc8ffb7b9697b7c73597d299165d7a9967a4836a"
+    },
+    {
+      "start": "0x0059245A",
+      "end": "0x00592460",
+      "sha256": "645e1acc633cfcb0957204b9477cb1a0221d88108cc87924773c9dcc5249c554"
+    },
+    {
+      "start": "0x005924A0",
+      "end": "0x005924C8",
+      "sha256": "8f864512a56a96d6fea01bee80770d36f36718b274562cd84a28addd994d27bc"
+    },
+    {
+      "start": "0x00592718",
+      "end": "0x005927D8",
+      "sha256": "9e0ef0ed714a1cf18d69fc7d48aa03271b4217286f7f3a5ccb1011423ee4c692"
+    }
+  ],
+  "review": [
+    "All eighteen function starts and ends correspond to reviewed 2.2.7.14 line-cache functions shifted by 0x38.",
+    "The adjacent release diff classifies all eighteen as moved with call-graph consistency.",
+    "Seven gaps, including the tail to the following function, remain outside function rows and were hashed against the stock image."
+  ],
+  "limits": [
+    "This boundary port is not complete pseudocode or C-source proof.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

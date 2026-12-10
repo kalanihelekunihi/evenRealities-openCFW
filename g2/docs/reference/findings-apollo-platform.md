@@ -264,6 +264,12 @@ reviewed 2.2.7.14 boundaries shifted by `0x38`. A four-byte gap and
 the trailing data region remain outside their function rows.
 [2.2.8.4 line-view boundary review](../../evidence/g2-apollo-2284-line-view-boundary-review.json)
 
+The 2.2.8.4 line-cache aggregate
+`0x005913B2..0x005927D8` contains eighteen functions matching the
+reviewed 2.2.7.14 starts and ends shifted by `0x38`. Seven data
+gaps, including the trailing region, remain outside those rows.
+[2.2.8.4 line-cache boundary review](../../evidence/g2-apollo-2284-line-cache-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
