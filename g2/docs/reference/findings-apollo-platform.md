@@ -225,6 +225,12 @@ The gap includes `ble_diag_stall_pack` at
 `0x004BA924..0x004BA934`.
 [2.2.8.4 BLE diagnostic boundary review](../../evidence/g2-apollo-2284-ble-diagnostic-boundary-review.json)
 
+The maintained 2.2.8.4 IMU stop routine had a false split at
+`0x004A8098`, inside its final store and return sequence. Its full
+stock span is `0x004A7FA8..0x004A80BC`, including the data tail,
+matching the reviewed 2.2.7.14 span shifted by `0x24`.
+[2.2.8.4 IMU stop boundary review](../../evidence/g2-apollo-2284-imu-stop-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
