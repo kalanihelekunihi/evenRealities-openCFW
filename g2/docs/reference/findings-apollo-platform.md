@@ -289,6 +289,12 @@ The 2.2.8.4 `teleprompt_action_page_data` function spans
 interior arithmetic; the function returns at `0x005931C8`.
 [2.2.8.4 page-data action boundary review](../../evidence/g2-apollo-2284-page-data-action-boundary-review.json)
 
+In 2.2.8.4, `layout1_refresh_kind3_slots` spans
+`0x005BEC06..0x005BEC34`; `layout1_set_ble_connected` then spans
+`0x005BEC34..0x005BEDA4`, including its data tail. The maintained
+starts at `0x005BECC8` and `0x005BED5E` were interior fragments.
+[2.2.8.4 layout slots boundary review](../../evidence/g2-apollo-2284-layout-slots-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
