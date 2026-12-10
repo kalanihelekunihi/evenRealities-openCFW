@@ -708,3 +708,26 @@ below-pool moves still to port free 115672 bytes, which is not enough alone. Som
 moves (or the rest) have to land before the pool can grow. Each move is ported with its owning function; the
 pool commit comes last and is gated by a map check and the sims.
 Tracker track7-m: as track7-l plus heap-todo 13, heap-done 2, heap-grow 2.
+
+## Heap pointers for the remaining navigation and dashboard rows (2026-12-10 11:52 CST)
+
+Found from the stock bytes (heap_moves.tsv updated; the rows stay todo until ported):
+- All seven navigation buffers come from one new function, navigation_session_buffers_alloc_locked (0x567f9a,
+  fn string 0x7a15bc). It calls navigation_session_malloc (0x567f26, fn string 0x7c9664; "nav session buffer
+  %s malloc %u bytes failed") once per buffer and logs "nav session buffers allocated, %u bytes total" with
+  0x475c8 (292296). The buffers (name string, size, pointer cell):
+  mini_map_data 18036 0x20077c54; max_map_data 60028 0x20077c58; disp_origin_data 78432 0x20077c5c;
+  mini_map_decode 18000 0x20077c60; max_map_decode 60000 0x20077c64; img_input 28900 0x20077c68;
+  img_rotated 28900 0x20077c6c.
+- The old addresses: max_map_data was 0x202de2fc, mini_map_data 0x20322920, img_input 0x20304720 and img_rotated
+  0x2030b820 (pairing from navigation_update_rotated_img literal order). The 28928-byte gap after img_input is
+  28900 bytes plus 28 bytes of alignment.
+- dash-62038 is not a heap move. Dashboard_common_data_handler (new 0x4a7860) still loads a static buffer, now
+  at 0x20353400 later in link order. Its fields at +0x14b3..+0x14b9 are now at +0x813..+0x819, so the object
+  shrank by about 3232 bytes. The row stays todo as a struct shrink; the re-inserted object is part of the
+  grow-above total.
+Our counterparts, the same seven sizes as statics in our 2.3.2.14 link (292296 bytes):
+g2_navigation_ui_data_202c0d70, g2_nav_buf_202e4fc8, g2_navigation_max_map_decode_202f3a44, g2_nav_buf_20329600,
+g2_navigation_mini_map_decode_2032dc74, g2_nav_rotated_img_gray_2030b400 and g2_nav_rotated_img_canvas_20312500.
+Porting the navigation session allocation frees these 292296 bytes. With today's 83308 bytes free, that covers the
++307200 pool growth even before the BMP and prep-note moves.
