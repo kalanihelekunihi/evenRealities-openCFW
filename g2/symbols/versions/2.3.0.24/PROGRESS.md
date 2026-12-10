@@ -1505,6 +1505,28 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-10 01:55 CST: attsHandleValueIndNtf notification callbacks (atts_ind.c override)
+
+- Decided by Kalani (01:52): override atts_ind.c the same way as dm_conn.c; the vendor file stays pristine.
+- Correction to the 01:40 entry: the atts_ind.c entry already uses the generated-copy form ({gen} source, a
+  "generated" entry from third-party/upstream/cordio/.../atts_ind.c with its own replace pairs for AttsIndClear and
+  the hand-copy exclusions). It did not compile the vendor file directly, so the form switch was not needed and
+  there was no separate first step.
+- Two replace pairs added in front of that entry's list, each under
+  #if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2030024L, for notifications only (opcode ATT_PDU_VALUE_NTF 0x1b),
+  as in stock 2.3.0.24 0x5535dc: client not change-aware -> attsExecCallback(connId, handle, 0x12) (0x553656);
+  attMsgAlloc failure after WsfMsgFree -> 0x11 (0x553724); WsfMsgAlloc failure -> 0x11 (0x55373c). After each
+  #endif a #line directive (495, 497, 505) puts the numbering back to the generated copy's original lines, so the
+  ATT trace lines after the function stay put in every build.
+- Our ELF (qb-a103): attsHandleValueIndNtf has the three cmp #27 / movs r2 #18, #17, #17 paths beside the 0x77 and
+  0x71 callbacks.
+- reviewed.tsv row 0x5535dc (ported through the generated entry; the copy is not in the source tree, so no cite).
+- Tracker (track6-bc vs track6-bb): changed-done 494 -> 495, changed-todo 1 -> 0.
+- Bar u46 (01:54-02:00 CST, log v230024/bar-u46.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u42 and 1010 SAME AS REF u42 (byte-identical with the new pairs);
+  8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved);
+  paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230); 230 image +40 bytes.
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

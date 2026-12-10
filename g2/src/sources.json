@@ -45051,6 +45051,14 @@
    "from": "third-party/upstream/cordio/ble-host/sources/stack/att/atts_ind.c",
    "replace": [
     [
+     "              WsfMsgFree(pMsg);\n            }\n          }\n        }\n        /* packet length exceeds MTU size */",
+     "              WsfMsgFree(pMsg);\n#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2030024L /* opencfw G2: 2.3.0.24 0x553724 notification resources callback */\n              if (opcode == ATT_PDU_VALUE_NTF)\n              {\n                attsExecCallback(connId, handle, 0x11);\n              }\n#endif\n#line 495\n            }\n          }\n#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2030024L /* opencfw G2: 2.3.0.24 0x55373c WsfMsgAlloc failure callback */\n          else if (opcode == ATT_PDU_VALUE_NTF)\n          {\n            attsExecCallback(connId, handle, 0x11);\n          }\n#endif\n#line 497\n        }\n        /* packet length exceeds MTU size */"
+    ],
+    [
+     "          attsExecCallback(connId, handle, ATT_ERR_MTU_EXCEEDED);\n        }\n      }\n",
+     "          attsExecCallback(connId, handle, ATT_ERR_MTU_EXCEEDED);\n        }\n      }\n#if defined(G2_FW_VERSION) && G2_FW_VERSION >= 2030024L /* opencfw G2: 2.3.0.24 0x553656 client not change-aware callback */\n      else if (opcode == ATT_PDU_VALUE_NTF)\n      {\n        attsExecCallback(connId, handle, 0x12);\n      }\n#endif\n#line 505\n"
+    ],
+    [
      "    for (i = 0; i < ATT_BEARER_MAX; i++)\n    {\n      /* get server control block directly */\n      pAttsCcb = &attsCb.ccb[pCcb->connId - 1][i];",
      "    for (i = 0; i < ATT_BEARER_MAX; i++)\n    {\n      if (pCcb->connId == DM_CONN_ID_NONE)\n      {\n        ATT_TRACE_WARN1(\"Invalid pCcb->connId in AttsIndClear: %d\", pCcb->connId);\n        return;\n      }\n\n      /* get server control block directly */\n      pAttsCcb = &attsCb.ccb[pCcb->connId - 1][i];"
     ],
