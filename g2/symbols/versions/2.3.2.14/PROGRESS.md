@@ -778,8 +778,18 @@ matching display frames and zero CFSR/HFSR. The reported call counts were
 31 stock versus 30 rebuilt from `secCmacProcessBlock`, plus one subkey
 call on each side.
 
-For 2.3.2.14, the `SecCmac` entry hook observed a 494-byte GATT database
-hash input from the stock `AttsHashDatabaseString` call and 471 bytes from
-the rebuilt call. Identify the differing serialized attributes before
-changing their declarations or registration. The traces establish the
-size difference in the hashed table under this simulator fixture.
+Reading the serialized GATT database at `SecCmac` in Renode found the
+same single difference in both versions. Stock hashes 494 bytes and the
+rebuild hashes 471. The extra 23-byte record declares the EUS
+characteristic `00002760-08c2-11e1-9073-0e8ac72e5403` at handle `0x0846`,
+with Write property `0x08` and value handle `0x0847`. All other serialized
+attributes matched by handle, type, and value.
+
+The stock table ends at `0x0847` from 2.3.0.24 through 2.5.0.14. The
+five earlier stock releases end at `0x0845`, as does the current
+rebuild. For 2.3.2.14, the stock group is at `0x20006B48` and its
+attribute list is at `0x712EB0`. The value row stores a one-byte initial
+zero and has maximum length one, a 128-bit UUID, a write callback, and
+an encrypted-write requirement. The first-party callback for
+`0x0847` is already present in `profile_eus.c`.
+[Archive inventory and simulator hashes](../../../evidence/g2-eus-gatt-database-inventory.json)

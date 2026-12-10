@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "scope": "EUS group registration metadata and a GATT hash-input comparison under a synthetic Renode boot fixture.",
+  "emulator": {
+    "git_head": "f30527c0b7e6fa6e9be06e7067e49468197fa258",
+    "binary_sha256": "8abfa96c8fefd282ef953b1afb9e136bd19751e6b96dc79a80733e4fe4980133",
+    "used_working_checkout": true
+  },
+  "archive": {
+    "2.2.6.10": {
+      "bundle_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+      "group": "0x20003b4c",
+      "table": "0x006dea34",
+      "start": "0x0840",
+      "end": "0x0845"
+    },
+    "2.2.7.14": {
+      "bundle_sha256": "0fced0aebcc6c88db6f76dba34f91b805d842a5fc297bfd7fa6d6a34ec83cecb",
+      "group": "0x20003b5c",
+      "table": "0x006e5a44",
+      "start": "0x0840",
+      "end": "0x0845"
+    },
+    "2.2.8.4": {
+      "bundle_sha256": "df7b8bd18727765eba73be5ab836e0ee4cfd17b5e680046003b8d608d2fbfda7",
+      "group": "0x20003f10",
+      "table": "0x006e4d20",
+      "start": "0x0840",
+      "end": "0x0845"
+    },
+    "2.2.9.22": {
+      "bundle_sha256": "a03fbea9f68a9de6bc271daabb9f3a41c59053d1086622c76a4e990f829cc561",
+      "group": "0x200041d4",
+      "table": "0x006f992c",
+      "start": "0x0840",
+      "end": "0x0845"
+    },
+    "2.2.10.10": {
+      "bundle_sha256": "927879057685a4147c6ba1fe33e5f3740d3cc48f87141a9039204d94516e65b8",
+      "group": "0x200041d4",
+      "table": "0x006fb818",
+      "start": "0x0840",
+      "end": "0x0845"
+    },
+    "2.3.0.24": {
+      "bundle_sha256": "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979",
+      "group": "0x2000494c",
+      "table": "0x006f7b94",
+      "start": "0x0840",
+      "end": "0x0847",
+      "uuid": "00002760-08c2-11e1-9073-0e8ac72e5403",
+      "maximum": 1,
+      "settings": "0x03",
+      "permissions": "0x90"
+    },
+    "2.3.2.14": {
+      "bundle_sha256": "26b6067665a441b779c47f6b95427b8b4bb5f502aaf527466dadce628aeb00b2",
+      "group": "0x20006b48",
+      "table": "0x00712eb0",
+      "start": "0x0840",
+      "end": "0x0847",
+      "uuid": "00002760-08c2-11e1-9073-0e8ac72e5403",
+      "maximum": 1,
+      "settings": "0x03",
+      "permissions": "0x90"
+    },
+    "2.4.0.24": {
+      "bundle_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "group": "0x20006c84",
+      "table": "0x006d9350",
+      "start": "0x0840",
+      "end": "0x0847",
+      "uuid": "00002760-08c2-11e1-9073-0e8ac72e5403",
+      "maximum": 1,
+      "settings": "0x03",
+      "permissions": "0x90"
+    },
+    "2.4.1.4": {
+      "bundle_sha256": "1706cf2fecf787a101a97e0abeb7646b55a5964cbcf1cb1c2015564d48bbe306",
+      "group": "0x20006c90",
+      "table": "0x006dba80",
+      "start": "0x0840",
+      "end": "0x0847",
+      "uuid": "00002760-08c2-11e1-9073-0e8ac72e5403",
+      "maximum": 1,
+      "settings": "0x03",
+      "permissions": "0x90"
+    },
+    "2.5.0.14": {
+      "bundle_sha256": "f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e",
+      "group": "0x200070b8",
+      "table": "0x006eae1c",
+      "start": "0x0840",
+      "end": "0x0847",
+      "uuid": "00002760-08c2-11e1-9073-0e8ac72e5403",
+      "maximum": 1,
+      "settings": "0x03",
+      "permissions": "0x90"
+    }
+  },
+  "simulator": {
+    "2.3.0.24": {
+      "source_baseline": "09ce87912",
+      "rebuilt_apollo_main_sha256": "60ef973c53da57be39dc9e3bc2f9d047a5d37418b474af097c86907e8ba7c1a7",
+      "bootloader": "same stock bootloader held constant for both runs",
+      "stock": {
+        "sha256": "beafa3cc068a120ff7f174a819d6370bddfe935d34edaa2809f604cf8001404e",
+        "size": 494
+      },
+      "rebuild": {
+        "sha256": "936d26383cb345ef5e4af50fe4208b0260b6315fde9bbb6d9968f3d2eaf634a1",
+        "size": 471
+      },
+      "stock_only": {
+        "0x0846": {
+          "uuid": "0x2803",
+          "value_hex": "08470803542ec78a0e7390e111c20860270000",
+          "span": [
+            261,
+            284
+          ]
+        }
+      },
+      "rebuild_only": {},
+      "different": {}
+    },
+    "2.3.2.14": {
+      "source_baseline": "09ce87912",
+      "rebuilt_apollo_main_sha256": "59f3f688f27f6f8fbe6ece2314d76ea33551b197a6ddf9e97c3f59d860f266eb",
+      "bootloader": "same stock bootloader held constant for both runs",
+      "stock": {
+        "sha256": "beafa3cc068a120ff7f174a819d6370bddfe935d34edaa2809f604cf8001404e",
+        "size": 494
+      },
+      "rebuild": {
+        "sha256": "936d26383cb345ef5e4af50fe4208b0260b6315fde9bbb6d9968f3d2eaf634a1",
+        "size": 471
+      },
+      "stock_only": {
+        "0x0846": {
+          "uuid": "0x2803",
+          "value_hex": "08470803542ec78a0e7390e111c20860270000",
+          "span": [
+            261,
+            284
+          ]
+        }
+      },
+      "rebuild_only": {},
+      "different": {}
+    }
+  }
+}
