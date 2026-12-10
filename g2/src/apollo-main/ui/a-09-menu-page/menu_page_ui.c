@@ -159,6 +159,7 @@ extern uint8_t menu_sub_state_loading_466e1a(void);
 static const char key_fn[] = "MenuEventHandler"; /* 2.2.9.22 ROM 0x7aa830 */
 #endif
 
+/* 2.3.0.24 0x4629f4: same code, line 2360. */
 int32_t menu_key_event_send_462f38(uint32_t key, const void *context)
 {
     uint8_t event[6];
@@ -171,7 +172,7 @@ int32_t menu_key_event_send_462f38(uint32_t key, const void *context)
     if (menu_sub_state_loading_466e1a() != 0u &&
         (key == MENU_KEY_DOWN || key == MENU_KEY_UP || key == MENU_KEY_ABSOLUTE || key == MENU_KEY_SELECT)) {
         /* 2.2.9.22 ROM 0x74ef78 / 0x737f7c */
-        MENU_LOG(4u, key_fn, G2_FW_SINCE(2, 2, 10, 10, 2338u, 2339u), 0x10400000u, "menu input dropped: loading in progress, code=%d",
+        MENU_LOG(4u, key_fn, G2_FW_SINCE(2, 3, 0, 24, 2360u, G2_FW_SINCE(2, 2, 10, 10, 2338u, 2339u)), 0x10400000u, "menu input dropped: loading in progress, code=%d",
                  "[menu.page]menu input dropped: loading in progress, code=%d", key);
         return 0;
     }
@@ -260,7 +261,8 @@ static const char case1_len_msg_s[] = "[menu.page]menu reflash case1: bad len %d
 
 /* Packet types: 0 = key {0, code, arg, ...} (6+ bytes), 1 = jump {1, 0xf0, le32 index},
  * 2 = sub-menu item result {2, le32 req, done, err_index, [on], [parent, child]} (7+ bytes),
- * 3 = loading-animation frame sync {3, frame} from the master. */
+ * 3 = loading-animation frame sync {3, frame} from the master.
+ * 2.3.0.24 0x462b68: same code, lines 2499..2587. */
 int32_t menu_reflash_event_handler_46302c(const uint8_t *data, uint32_t len)
 {
     if (data == NULL || len == 0u)
@@ -268,7 +270,7 @@ int32_t menu_reflash_event_handler_46302c(const uint8_t *data, uint32_t len)
     switch (data[0]) {
     case 2u: {
         if (len < 7u) {
-            MENU_LOG(1u, reflash_fn, G2_FW_SINCE(2, 2, 10, 10, 2477u, 2478u), 0x4400000u, result_len_msg, result_len_msg_s, len);
+            MENU_LOG(1u, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 2499u, G2_FW_SINCE(2, 2, 10, 10, 2477u, 2478u)), 0x4400000u, result_len_msg, result_len_msg_s, len);
             return 0;
         }
         const uint32_t req = (uint32_t)data[1] | ((uint32_t)data[2] << 8) | ((uint32_t)data[3] << 16) |
@@ -292,13 +294,13 @@ int32_t menu_reflash_event_handler_46302c(const uint8_t *data, uint32_t len)
         return 0;
     case 0u: {
         if (len < 6u) {
-            MENU_LOG(2u, reflash_fn, G2_FW_SINCE(2, 2, 10, 10, 2509u, 2510u), 0x8400000u, case0_len_msg, case0_len_msg_s, len);
+            MENU_LOG(2u, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 2531u, G2_FW_SINCE(2, 2, 10, 10, 2509u, 2510u)), 0x8400000u, case0_len_msg, case0_len_msg_s, len);
             return 0;
         }
         const uint8_t code = data[1];
         const uint8_t arg = data[2];
         if (g2_menu_anim_in_progress != 0u) {
-            MENU_LOG(3u, reflash_fn, G2_FW_SINCE(2, 2, 10, 10, 2515u, 2516u), 0xc400000u, animating_msg, animating_msg_s, code);
+            MENU_LOG(3u, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 2537u, G2_FW_SINCE(2, 2, 10, 10, 2515u, 2516u)), 0xc400000u, animating_msg, animating_msg_s, code);
             (void)menu_event_fifo_push_460242(data + 1, 5u);
             return 0;
         }
@@ -322,20 +324,20 @@ int32_t menu_reflash_event_handler_46302c(const uint8_t *data, uint32_t len)
                 audio_system_alert_close_464c36(MENU_PAGE_ID, 0u, 0u, 0u);
             break;
         default:
-            MENU_LOG(2u, reflash_fn, G2_FW_SINCE(2, 2, 10, 10, 2547u, 2548u), 0x8400000u, unknown_msg, unknown_msg_s, code);
+            MENU_LOG(2u, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 2569u, G2_FW_SINCE(2, 2, 10, 10, 2547u, 2548u)), 0x8400000u, unknown_msg, unknown_msg_s, code);
             break;
         }
         break;
     }
     case 1u: {
         if (len < 6u) {
-            MENU_LOG(2u, reflash_fn, G2_FW_SINCE(2, 2, 10, 10, 2554u, 2555u), 0x8400000u, case1_len_msg, case1_len_msg_s, len);
+            MENU_LOG(2u, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 2576u, G2_FW_SINCE(2, 2, 10, 10, 2554u, 2555u)), 0x8400000u, case1_len_msg, case1_len_msg_s, len);
             return 0;
         }
         const uint32_t index = (uint32_t)data[2] | ((uint32_t)data[3] << 8) | ((uint32_t)data[4] << 16) |
                                ((uint32_t)data[5] << 24);
         if (data[1] == MENU_INDEX_JUMP_EVENT) {
-            MENU_LOG(4u, reflash_fn, G2_FW_SINCE(2, 2, 10, 10, 2565u, 2566u), 0x10400000u, jump_msg, jump_msg_s, index);
+            MENU_LOG(4u, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 2587u, G2_FW_SINCE(2, 2, 10, 10, 2565u, 2566u)), 0x10400000u, jump_msg, jump_msg_s, index);
             menu_refresh_custom_468d8c();
             if (g2_menu_view_flag_922 == 0u)
                 menu_jump_to_item_instant_462a7c((int32_t)index);
@@ -584,7 +586,8 @@ void *menu_row_slot_create_4668ec(void *row, int32_t x, int32_t width)
  * - a row without an icon gets a hidden 0x0 placeholder (so the label stays child 1), and
  *   its label sits at x=16;
  * - every row gets a right-hand slot (0x4668ec).
- * The caller sets the current index and scroll offset. */
+ * The caller sets the current index and scroll offset.
+ * 2.3.0.24 0x462f66: same code, line 2804. */
 void menu_build_level_objects_4673ca(void *parent)
 {
     int32_t width = 0;
@@ -696,7 +699,7 @@ void menu_build_level_objects_4673ca(void *parent)
                                      menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index), 0u);
     menu_update_item_styles_462db6();
     menu_item_styles_hook_462db4();
-    MENU_LOG(4u, build_fn, G2_FW_SINCE(2, 2, 10, 10, 2782u, 2783u), 0x11000000u, build_msg, build_msg_s, g2_menu_item_count, width,
+    MENU_LOG(4u, build_fn, G2_FW_SINCE(2, 3, 0, 24, 2804u, G2_FW_SINCE(2, 2, 10, 10, 2782u, 2783u)), 0x11000000u, build_msg, build_msg_s, g2_menu_item_count, width,
              g2_menu_current_index, g2_menu_scroll_offset);
 }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
@@ -914,7 +917,7 @@ void menu_build_custom_level_467b34(int32_t x)
                                      menu_calculate_scroll_position_for_item_460d6c(g2_menu_current_index), 0u);
     menu_update_item_styles_462db6();
     menu_item_styles_hook_462db4();
-    MENU_LOG(4u, custom_fn, G2_FW_SINCE(2, 2, 10, 10, 3001u, 3002u), 0x11800000u, custom_msg, custom_msg_s, g2_menu_item_count, row_width,
+    MENU_LOG(4u, custom_fn, G2_FW_SINCE(2, 3, 0, 24, 3023u, G2_FW_SINCE(2, 2, 10, 10, 3001u, 3002u)), 0x11800000u, custom_msg, custom_msg_s, g2_menu_item_count, row_width,
              g2_menu_text_width_922, x, g2_menu_current_index, g2_menu_scroll_offset);
 }
 #endif /* G2_FW_AT_LEAST(2, 2, 9, 22) */
@@ -946,7 +949,7 @@ static const char orphan_msg_s[] =
 
 static void menu_page_init_922(void *parent)
 {
-    MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3627u, 3625u), 0x10000000u, init_msg, init_msg_s);
+    MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 3656u, G2_FW_SINCE(2, 2, 10, 10, 3627u, 3625u)), 0x10000000u, init_msg, init_msg_s);
     menu_session_realign_462fb4();
     g2_menu_display_off_922 = 0u;
     menu_page_mutex_init_460178();
@@ -961,17 +964,17 @@ static void menu_page_init_922(void *parent)
     g2_menu_view_flag_922 =
         (g2_menu_custom_owner_922 != 0u && g2_menu_custom_owner_922 == (uint32_t)top_sid) ? 1u : 0u;
     if (g2_menu_view_flag_922 != 0u) {
-        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3647u, 3645u), 0xc800000u, custom_items_msg, custom_items_msg_s, g2_menu_custom_owner_922,
+        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 3676u, G2_FW_SINCE(2, 2, 10, 10, 3647u, 3645u)), 0xc800000u, custom_items_msg, custom_items_msg_s, g2_menu_custom_owner_922,
                  g2_menu_custom_count_922);
         menu_fill_custom_top_level_4635ec(g2_menu_custom_nodes_922, g2_menu_custom_count_922,
                                           g2_menu_custom_hide_922);
         g2_menu_custom_active_922 = 0u;
     } else if (g2_menu_use_ext_items == 0) {
-        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3651u, 3649u), 0xc000000u, default_msg, default_msg_s);
+        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 3680u, G2_FW_SINCE(2, 2, 10, 10, 3651u, 3649u)), 0xc000000u, default_msg, default_msg_s);
         g2_menu_item_count = G2_MENU_DEFAULT_ITEM_COUNT;
         (void)audio_queue_copy_bytes(g2_menu_display_items, g2_menu_builtin_apps, sizeof g2_menu_builtin_apps);
     } else {
-        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3655u, 3653u), 0xc000000u, ext_msg, ext_msg_s);
+        MENU_LOG(3u, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 3684u, G2_FW_SINCE(2, 2, 10, 10, 3655u, 3653u)), 0xc000000u, ext_msg, ext_msg_s);
         g2_menu_item_count = g2_menu_ext_item_count;
         (void)audio_queue_copy_bytes(g2_menu_display_items, g2_menu_page_items,
                                      (uint32_t)g2_menu_ext_item_count * sizeof(g2_menu_page_item_t));
@@ -1028,7 +1031,7 @@ static void menu_page_tick_922(void)
                 }
             }
         } else {
-            MENU_LOG(2u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3724u, 3722u), 0x8000000u, orphan_msg, orphan_msg_s);
+            MENU_LOG(2u, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 3753u, G2_FW_SINCE(2, 2, 10, 10, 3724u, 3722u)), 0x8000000u, orphan_msg, orphan_msg_s);
             menu_loading_anim_stop_4669a0();
         }
     }
@@ -1037,14 +1040,14 @@ static void menu_page_tick_922(void)
 
 static void menu_page_exit_922(void)
 {
-    MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3730u, 3728u), 0x10000000u, exit_msg, exit_msg_s);
+    MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 3759u, G2_FW_SINCE(2, 2, 10, 10, 3730u, 3728u)), 0x10000000u, exit_msg, exit_msg_s);
     menu_loading_anim_stop_4669a0();
     g2_menu_sub_state_aux_922 = 0u;
     g2_menu_anim_in_progress = 0u;
     if (g2_menu_content_container != NULL) {
         (void)audio_uart_lv_style_unlink_450500(g2_menu_content_container, NULL);
         audio_uart_page_43f142(g2_menu_content_container, 0);
-        MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 2, 10, 10, 3742u, 3740u), 0x10000000u, reset_msg, reset_msg_s);
+        MENU_LOG(4u, ui_fn, G2_FW_SINCE(2, 3, 0, 24, 3771u, G2_FW_SINCE(2, 2, 10, 10, 3742u, 3740u)), 0x10000000u, reset_msg, reset_msg_s);
     }
     if (g2_menu_list_obj != NULL) {
         (void)audio_uart_lv_style_unlink_450500(g2_menu_list_obj, NULL);

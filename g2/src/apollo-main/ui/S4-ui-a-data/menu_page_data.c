@@ -17,8 +17,12 @@ extern const struct g2_icon_descriptor g2_img_dsc_76e638;
 extern const struct g2_icon_descriptor g2_img_dsc_76b6f8;
 extern const struct g2_icon_descriptor g2_img_dsc_76a94c;
 extern const struct g2_icon_descriptor g2_img_dsc_771dac;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern const struct g2_icon_descriptor g2_img_dsc_230_7a8bc8; /* 2.3.0.24 ROM 0x7a8bc8 */
+#endif
 /* ROM 0x6c2198: eight built-in menu rows {icon, i18n key, action id, app_type,
- * icon_num, app_id}; extern view g2_menu_page_item_t[8] (0x34 bytes each). */
+ * icon_num, app_id}; extern view g2_menu_page_item_t[8] (0x34 bytes each).
+ * 2.3.0.24 ROM 0x6cbb64: nine rows; the new last row is ID_MENU_TERMINAL (action 9, app_id 0x30). */
 const struct {
     const void *icon;
     char text[32];
@@ -33,7 +37,7 @@ const struct {
 #else
 #define G2_MENU_BUILTIN_TAIL
 #endif
-} g2_menu_builtin_apps[8] = {
+} g2_menu_builtin_apps[G2_FW_SINCE(2, 3, 0, 24, 9, 8)] = {
     {&g2_img_dsc_76e7dc, "ID_MENU_NOTIFICATIONS", 1u, 0u, {0u, 0u, 0u}, 0, 4 G2_MENU_BUILTIN_TAIL},
     {&g2_img_dsc_76a24c, "ID_MENU_CONVERSATE", 2u, 0u, {0u, 0u, 0u}, 0, 11 G2_MENU_BUILTIN_TAIL},
     {&g2_img_dsc_772960, "ID_MENU_TELEPROMPT", 3u, 0u, {0u, 0u, 0u}, 0, 6 G2_MENU_BUILTIN_TAIL},
@@ -42,6 +46,9 @@ const struct {
     {&g2_img_dsc_76b6f8, "ID_MENU_EVEN_AI", 6u, 0u, {0u, 0u, 0u}, 0, 7 G2_MENU_BUILTIN_TAIL},
     {&g2_img_dsc_76a94c, "ID_MENU_DASHBOARD", 7u, 0u, {0u, 0u, 0u}, 0, 1 G2_MENU_BUILTIN_TAIL},
     {&g2_img_dsc_771dac, "ID_MENU_SILENT_MODE", 8u, 0u, {0u, 0u, 0u}, 0, 266 G2_MENU_BUILTIN_TAIL},
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    {&g2_img_dsc_230_7a8bc8, "ID_MENU_TERMINAL", 9u, 0u, {0u, 0u, 0u}, 0, 0x30 G2_MENU_BUILTIN_TAIL},
+#endif
 };
 
 struct pb_msgdesc_candidate {

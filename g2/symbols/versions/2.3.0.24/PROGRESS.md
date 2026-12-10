@@ -968,6 +968,45 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   48 NEWEMPTY); 1010 SAME AS REF u27; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-09 22:05 CST: menu (terminal built-in row, data-handler filtering, terminal select case, lines)
+
+- menu_page.c log lines (scratch/menu/f1010.txt / f230.txt, falign.py; 127 stock 1010 sites, 128 in 2.3.0.24): up to
+  88 unchanged, 455..1099 +1, 1134..1711 +9, 1755..3460 +22, 3627 and later +29. edits/e23a.py wraps 121
+  G2_FW_SINCE(2, 2, 10, 10, ...) arms (menu_page.c 54, menu_page_navigation.c 51, menu_page_ui.c 16). Every stock
+  1010 value is present in our sources and none is extra, so our 1010 menu lines match stock (no post-tag fix).
+- Built-in apps (ROM 0x6cbb64, 0x48-byte rows): a ninth row ID_MENU_TERMINAL (action 9, app_type 0, icon_num 0,
+  app_id 0x30) with icon 0x7a8bc8 (24x24 L8, pixels 0x6dc660, new in ui_image_assets_data.c). The count is
+  G2_FW_SINCE(2, 3, 0, 24, 9, 8) everywhere it is used: the table size (menu_page_data.c), MENU_BUILTIN_COUNT
+  (menu_builtin_app_info_get 0x45f758, loop bound 9) and G2_MENU_DEFAULT_ITEM_COUNT (default-items path: count 9,
+  memcpy 648 bytes, as stock 0x464c4a). Older builds keep 8 rows; quick builds qb-a79 (1010) and qb-a80 (922) are
+  byte-identical to ref1010-u30 / ref922-u27.
+- Menu_common_data_handler (0x45f9f4): a builtin app that is not registered is now skipped with log 1113 instead of
+  rejecting the whole request (1010 line 1110); a registered one logs 1116, each kept row logs 1125, and only kept
+  rows are counted (ext_count = kept). With no kept rows it logs 1130, unlocks, responds 1 and returns -1. The 1010
+  per-item log at the top of the loop (1106) is gone. The pre-2.3.0.24 loop is kept unchanged in the #else arm.
+- menu_inject_event (0x460698): new terminal case (action 9). On the master: close request, then unless the top page
+  is 0x30, persist the launch record {5, 1} (key 0x40101, ROM 0x7c6894) and start app 0x30 (500 ms); otherwise log
+  1757 "Terminal is already running". The record is written before the launch, unlike menu_launch_app.
+- Checked, nothing to port: 0x46482e (menu_display_off) and 0x46484c (display restore, calls the fade-in 0x465820) are
+  already in menu_page.c; the 0x4605b4..0x460694 tail and the 0x462b5c / 0x463e28 compare hunks are literal pools;
+  menu_scroll_anim_start differs only in ldr widths.
+- Cited (real 2.3.0.24 starts with line moves or logic changes): resume_menu_anim_time 0x45f698,
+  menu_builtin_app_info_get 0x45f758, menu_response_info_cmd 0x45f7f0, MenuConfigureValueSaveToFlash 0x45f8c4,
+  Menu_common_data_handler 0x45f9f4 (row FUN_00464184, a correct pair: 1010 0x464184 is the handler start),
+  menu_inject_event 0x460698, menu_inject_event_absolute 0x461a54, menu_find_item_by_name 0x461dac,
+  menu_jump_to_item_instant 0x461f60, menu_key_event_send 0x4629f4, Menu_ReflashEventHandler 0x462b68 and the
+  level builder 0x462f66 (row "Menu_ui_event_handler"; it is menu_build_level_objects).
+- Wrong splits left as todo (not cited): FUN_00463484 (230 0x45f1e0 is menu_fill_custom_top_level, not
+  menu_apply_pending_custom), FUN_0046422c 0x45fd4a and Menu_common_data_handler 0x45fbc2 (both inside the handler),
+  calculate_scroll_position_for_item 0x46006e (real start 0x46006c), scroll_anim_complete_cb 0x460150 (real start
+  0x46012c).
+- Tracker (track6-aj): changed-done 313 -> 325, changed-todo 156 -> 146, changed-noC 50 -> 48, const-done 86 -> 87,
+  const-noC 17 -> 16 (focus_change_anim_ready_cb consts 1262/1269 -> 1271/1278).
+- Bar u31 (22:04-22:11 CST, log v230024/bar-u31.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS REF u30; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

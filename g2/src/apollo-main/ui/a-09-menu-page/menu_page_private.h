@@ -31,7 +31,7 @@ _Static_assert(sizeof(g2_menu_page_item_t) == G2_FW_SINCE(2, 2, 9, 22, 0x48, 0x3
 
 /* 2.2.9.22: 40 rows (display 0x20063260 / configured 0x20063da0, 40 x 0x48). */
 #define G2_MENU_ITEM_MAX G2_FW_SINCE(2, 2, 9, 22, 40, 20)
-#define G2_MENU_DEFAULT_ITEM_COUNT 8
+#define G2_MENU_DEFAULT_ITEM_COUNT G2_FW_SINCE(2, 3, 0, 24, 9, 8) /* 2.3.0.24: terminal row added */
 #define G2_MENU_VISIBLE_ROWS 5
 
 /* LVGL 9 lv_anim_t as laid out in the stock build (0x60 bytes). */
