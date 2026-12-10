@@ -14,8 +14,10 @@ extern void audio_app_codec_enable_53ca32(uint32_t);
 extern void audio_app_stream_enable_53ca10(uint32_t);
 extern uint8_t g2_audio_first_hardware_context_20108948[]; /* RAM 0x20108948 LC3 encoder record */
 
-/* Eight stock byte slots begin at 0x20074180; final placement remains gated. */
-uint8_t g2_audio_app_acquired[8];
+/* Eight stock byte slots begin at 0x20074180; final placement remains gated.
+ * 2.3.2.14 AUDM_activeAppCount 0x5735c4 / AUDM_appAcquire 0x5735e0: nine slots (loop and bound 9). */
+#define AUDM_APP_SLOTS G2_FW_SINCE(2, 3, 2, 14, 9u, 8u)
+uint8_t g2_audio_app_acquired[AUDM_APP_SLOTS];
 static const char module[] = "service.audio.manager";
 static const char path[] =
     G2_STOCK_ROOT "\\platform\\audio\\service_audio_manager.c";
@@ -32,7 +34,7 @@ static const char first_short[] =
 
 uint8_t audio_even_ai_app_count_54f364(void) {
     uint8_t count = 0u;
-    for (uint32_t index = 0; index < 8u; ++index)
+    for (uint32_t index = 0; index < AUDM_APP_SLOTS; ++index)
         if (g2_audio_app_acquired[index] == 1u)
             ++count;
     return count;
@@ -46,7 +48,7 @@ uint32_t audio_even_ai_app_acquire_54f380(uint32_t app, uint32_t unused2,
     if (audio_uart_device_role_get() != 2u)
         return 0u;
     app = (uint8_t)app;
-    if (app == 0u || app >= 8u) {
+    if (app == 0u || app >= AUDM_APP_SLOTS) {
         if (audio_log_flags() & 2u)
             audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x2cu, 0x2bu), invalid,
                                unused3, logged4);

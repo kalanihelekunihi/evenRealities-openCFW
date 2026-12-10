@@ -541,3 +541,16 @@ Not changed here (later steps):
   - 2.3.2.14: getter run 0x488e92 (+1), 0x488e9a (+2), 0x488ea2 (+3), 0x488eaa (+28), 0x488eb2 (+4), 0x488eba (+11).
 - Left (const-real): lv_i18n_get_singular_id, onboarding / evenhub_loading page handlers (275 -> 279),
   APP_MasterHanderInit, AUDM_* / prvCommand_audm (8 -> 9), teleprompt_* rows, FUN_0059123c, FUN_004ae9fc.
+
+## Audio manager app slots 8 -> 9 (2026-12-10 10:20 CST)
+
+Stock 2.3.2.14 keeps nine audio-manager app slots (2.3.0.24: eight); found by the const-real walk (rows
+AUDM_activeAppCount, AUDM_appAcquire, AUDM_appRelease, AUDM_Init, prvCommand_audm: imm 8 -> 9).
+- 2.3.2.14 stock: AUDM_activeAppCount 0x5735c4 (loop to 9), AUDM_appAcquire 0x5735e0 and AUDM_appRelease 0x573772
+  (cmp #9 / bge), AUDM_Init 0x573af2 (memset 9), prvCommand_audm 0x5a48d8 (status loop to 9).
+Change: AUDM_APP_SLOTS = G2_FW_SINCE(2, 3, 2, 14, 9, 8) for g2_audio_app_acquired and its users
+(even_ai_app_acquire_54f380.c, even_ai_app_release_54f50e.c, service_audio_manager_sync.c, prvCommand_audio.c).
+Gate (qb-b25): 922 / 1010 / 230 bins identical to the w17 refs. 2.3.2.14 movegate2 against w20
+(scratch/mg2-232-b25.out): 0 lost, residual bytes only the four 8 -> 9 immediates (release bound x2, AUDM_Init
+memset, cli loop). Size changes: the count and acquire helpers (80 -> 88, 662 -> 686; GCC code for the 9 bound).
+.bss: the array grows 8 -> 9 bytes and the next .bss symbols move by 1; every reference maps.

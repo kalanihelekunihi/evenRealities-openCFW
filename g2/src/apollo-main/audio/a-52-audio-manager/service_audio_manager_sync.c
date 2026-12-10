@@ -32,7 +32,8 @@ enum {
 
 #define AUDM_SYNC_SERVICE 0x10cu
 
-extern uint8_t g2_audio_app_acquired[8];         /* RAM 0x20074180 */
+/* 2.3.2.14 AUDM_Init 0x573af2: memset of nine slots. */
+extern uint8_t g2_audio_app_acquired[G2_FW_SINCE(2, 3, 2, 14, 9u, 8u)]; /* RAM 0x20074180 */
 /* Set once the master has finished the codec check after the DMIC handshake. */
 uint8_t g2_audm_master_initialized_2007500f;     /* RAM 0x2007500f */
 

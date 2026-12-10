@@ -15,7 +15,8 @@
 #include <stdint.h>
 #include "../a-59-cli-commands/cli_commands.h"
 
-#define AUDM_APP_SLOTS 8
+/* 2.3.2.14 prvCommand_audm 0x5a48d8: status loop to 9. */
+#define AUDM_APP_SLOTS G2_FW_SINCE(2, 3, 2, 14, 9, 8)
 #define CODEC_MIC_GAIN_MAX 48
 #define CODEC_MIC_STATE_TIMEOUT_MS 200u
 #define CODEC_VERSION_TIMEOUT_MS 1000u
@@ -25,7 +26,7 @@ extern int32_t atoi_48d868(const char *text);
 extern void *aeabi_memset_43c0e4(void *dst, uint32_t len, int32_t value);
 extern int32_t AUDM_appAcquire(uint32_t user); /* 0x54f380 */
 extern int32_t AUDM_appRelease(uint32_t user); /* 0x54f50e */
-extern uint8_t g2_audio_app_acquired[8];       /* RAM 0x20074180 */
+extern uint8_t g2_audio_app_acquired[AUDM_APP_SLOTS]; /* RAM 0x20074180 */
 extern void aud_send_message_type0(uint32_t value); /* 0x53ca10 */
 extern void aud_send_message_type4(uint8_t value);  /* 0x53ca54 */
 extern int32_t GX8002_QueryMicState(uint16_t *state, uint32_t timeout); /* 0x57cb60 */

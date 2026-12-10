@@ -6,7 +6,9 @@ extern uint32_t audio_log_flags(void); /* 0x43d0ce */
 extern void audio_log_extended(uint8_t, const char *, const char *, const char *,
                                uint32_t, const char *, ...); /* 0x43d574 */
 extern uint32_t compressed_log_output(uint32_t, const char *, const char *, ...);
-extern uint8_t g2_audio_app_acquired[8]; /* stock 0x20074180 */
+/* 2.3.2.14 AUDM_appRelease 0x573772: nine slots (bound 9). */
+#define AUDM_APP_SLOTS G2_FW_SINCE(2, 3, 2, 14, 9u, 8u)
+extern uint8_t g2_audio_app_acquired[AUDM_APP_SLOTS]; /* stock 0x20074180 */
 extern uint8_t audio_even_ai_app_count_54f364(void);
 extern void audio_app_codec_enable_53ca32(uint32_t enabled);
 extern void audio_app_stream_enable_53ca10(uint32_t enabled);
@@ -28,7 +30,7 @@ uint32_t audio_terminal_reset_mode_notice_54f50e(uint32_t raw_app) {
     if (audio_uart_device_role_get() != 2u)
         return 0u;
     uint8_t app = (uint8_t)raw_app;
-    if (app == 0u || app >= 8u) {
+    if (app == 0u || app >= AUDM_APP_SLOTS) {
         if ((audio_log_flags() & 2u) != 0u)
             audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x4du, 0x48u), invalid);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
