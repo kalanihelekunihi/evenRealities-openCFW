@@ -78,6 +78,14 @@ store them in the reverse order. The compressed spans abut in each image.
 The trailing bytes are outside all three encoded spans and end at a
 four-byte boundary. [Per-release spans and hashes](../../evidence/g2-apollo-main-startup-by-release.json)
 
+A fresh 2.2.6.10-to-2.2.7.14 Apollo application comparison found 101
+candidate starts absent from the maintained 2.2.7.14 symbol TSV. One hundred
+have exact entries in the separate named table, and 98 fall within
+eleven broad maintained ranges. All 101 candidate spans match their stock
+byte hashes. The broad ranges still need boundary review before the symbol
+census can be corrected; these counts do not establish pseudocode coverage.
+[First-release symbol census delta](../../evidence/g2-apollo-22714-symbol-census-delta.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`
