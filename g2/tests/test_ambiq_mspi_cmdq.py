@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 import subprocess,tempfile,unittest,shutil,json,hashlib
 from pathlib import Path
+from tests.test_touch_scb_simulator import module as elf_reader
 ROOT=Path(__file__).resolve().parents[1]
 class CmdqBuild(unittest.TestCase):
  def test_real_provider_link(self):
@@ -25,17 +26,25 @@ class CmdqBuild(unittest.TestCase):
   self.assertIn('Copyright (c) 2025, Ambiq Micro, Inc.',source)
 
  def test_architectural_profile_and_interrupt_excerpt(self):
+  component = ROOT / 'src/apollo-common/ambiq-mspi'
+  provenance = json.loads((component / 'INTERRUPT_MASK_PROVENANCE.json').read_text())
+  upstream = ROOT.parent / 'third-party/upstream/ambiqhal-apollo510' / provenance['upstream_path']
+  upstream_bytes = upstream.read_bytes()
+  self.assertEqual(hashlib.sha256(upstream_bytes).hexdigest(), provenance['source_sha256'])
   with tempfile.TemporaryDirectory() as folder:
    subprocess.run(['make','ambiq-critical-simulator','AMBIQ_CRITICAL_DIR='+folder],cwd=ROOT,check=True,capture_output=True)
-   nm=shutil.which('arm-none-eabi-nm')
-   if not nm:self.skipTest('arm-none-eabi-nm missing')
-   symbols=subprocess.run([nm,folder+'/ambiq_mspi.elf'],check=True,capture_output=True,text=True).stdout
-   self.assertRegex(symbols,r'\bT am_hal_interrupt_master_disable\n')
-  component=ROOT/'src/apollo-common/ambiq-mspi'
-  source=(component/'ambiq_interrupt_mask.c').read_text()
-  provenance=json.loads((component/'INTERRUPT_MASK_PROVENANCE.json').read_text())
-  i=source.index('uint32_t __attribute__((naked))\nam_hal_interrupt_master_disable(void)');j=source.index('\n}',i)+2
-  self.assertEqual(hashlib.sha256(source[i:j].encode()).hexdigest(),provenance['unchanged_gcc_function_text_sha256'])
+   _, segments, symbols = elf_reader.elf_info(Path(folder) / 'ambiq_mspi.elf')
+  symbol = provenance['function']
+  entry = symbols[symbol] & ~1
+  self.assertEqual(symbols[symbol], symbols['opencfw_cmdq_critical_enter'])
+  expected = bytes.fromhex(provenance['original_bytes'])
+  bodies = [
+   segment['data'][entry - segment['address']:entry - segment['address'] + len(expected)]
+   for segment in segments
+   if segment['flags'] & 1 and segment['address'] <= entry
+   and entry + len(expected) <= segment['address'] + len(segment['data'])
+  ]
+  self.assertEqual(bodies, [expected])
 
  def test_profile_switch_rebuilds_same_directory(self):
   nm=shutil.which('arm-none-eabi-nm')

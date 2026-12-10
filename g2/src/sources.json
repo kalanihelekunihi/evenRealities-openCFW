@@ -3554,7 +3554,10 @@
  },
  "not_built": {
   "g2/src/apollo-bootloader/link/resident_rom_thumb_set.c": "First-party C-compiled final-link helper, not compose: three .thumb_set absolute symbols give the external resident-ROM entries STT_FUNC Thumb type so ld can pick BL vs BLX. The final-link step builds this C translation unit with the ARM compiler; adding it to the relocatable composition would double-define the compose --defsym copies. It emits no executable body.",
-  "g2/src/apollo-main/drivers/power/npm1300/battery-model/g2c_fuel_gauge_cores.S": "comment-only stub; fuel gauge cores replaced by verified C in g2c_fuel_gauge_leaves.c (g2-20261122-fuel-gauge-*-c.json)"
+  "g2/src/apollo-main/ble/u-01-cordio-variants/atts_ccc_g2.c": "Set-aside G2 Cordio CCC variant. Apollo main builds the generated Cordio atts_ccc.c.",
+  "g2/src/apollo-main/ble/u-07-cordio-variants/atts_ind_g2_533bd0.c": "Set-aside G2 Cordio indication variant. Apollo main builds the generated Cordio atts_ind.c.",
+  "g2/src/apollo-main/drivers/power/npm1300/battery-model/g2c_fuel_gauge_cores.S": "comment-only stub; fuel gauge cores replaced by verified C in g2c_fuel_gauge_leaves.c (g2-20261122-fuel-gauge-*-c.json)",
+  "g2/src/apollo-main/system/g2c-untested-leaves/g2c_untested_leaves.c": "Set-aside leaf candidates pending per-function ownership and test review."
  },
  "units": [
   {

@@ -269,6 +269,7 @@ wsf-radio-simulator-test: wsf-radio-simulator
 # Pinned board GPIO pad configuration; independent of scheduler simulation.
 GPIO_CONFIG_COMPONENT := src/apollo-common/ambiq-gpio-config
 GPIO_CONFIG_SIMULATOR := tests/simulators/ambiq-gpio-config
+CORDIO_WSF := ../third-party/upstream/cordio/wsf
 GPIO_CONFIG_SIM_DIR ?= build/foundation/radio-timer-stop-simulator
 GPIO_CONFIG_SIM_REPORT ?= $(GPIO_CONFIG_SIM_DIR)/comparison.json
 GPIO_CONTROL_SIM_REPORT ?= $(GPIO_CONFIG_SIM_DIR)/control-comparison.json
@@ -283,8 +284,11 @@ ambiq-gpio-config-simulator:
 	$(FOUNDATION_CC) $(GPIO_SIM_CFLAGS) -c $(GPIO_CONFIG_COMPONENT)/gpio_interrupt_control.c -o "$(GPIO_CONFIG_SIM_DIR)/control.o"
 	$(FOUNDATION_CC) $(GPIO_SIM_CFLAGS) -c $(GPIO_CONFIG_COMPONENT)/radio_control.c -o "$(GPIO_CONFIG_SIM_DIR)/radio_control.o"
 	$(FOUNDATION_CC) $(GPIO_SIM_CFLAGS) -c src/apollo-common/wsf-timer/wsf_timer_stop.c -o "$(GPIO_CONFIG_SIM_DIR)/timer.o"
+	$(FOUNDATION_CC) $(GPIO_SIM_CFLAGS) -ffunction-sections -I $(CORDIO_WSF)/include \
+		-DWsfCsEnter=opencfw_wsf_cs_enter -DWsfCsExit=opencfw_wsf_cs_exit \
+		-c $(CORDIO_WSF)/sources/targets/baremetal/wsf_queue.c -o "$(GPIO_CONFIG_SIM_DIR)/queue.o"
 	$(FOUNDATION_CC) $(GPIO_SIM_CFLAGS) -ffunction-sections -fdata-sections -c src/apollo-common/wsf-radio/wsf_radio.c -o "$(GPIO_CONFIG_SIM_DIR)/wsf_port.o"
-	$(SCB_SIM_LD) --gc-sections --undefined=opencfw_radio_timer_gpio_shutdown_phase -T $(GPIO_CONFIG_SIMULATOR)/module.ld -o "$(GPIO_CONFIG_SIM_DIR)/gpio_config.elf" "$(GPIO_CONFIG_SIM_DIR)/config.o" "$(GPIO_CONFIG_SIM_DIR)/state.o" "$(GPIO_CONFIG_SIM_DIR)/board.o" "$(GPIO_CONFIG_SIM_DIR)/control.o" "$(GPIO_CONFIG_SIM_DIR)/radio_control.o" "$(GPIO_CONFIG_SIM_DIR)/timer.o" "$(GPIO_CONFIG_SIM_DIR)/wsf_port.o" "$(GPIO_CONFIG_SIM_DIR)/critical.o"
+	$(SCB_SIM_LD) --gc-sections --undefined=opencfw_radio_timer_gpio_shutdown_phase -T $(GPIO_CONFIG_SIMULATOR)/module.ld -o "$(GPIO_CONFIG_SIM_DIR)/gpio_config.elf" "$(GPIO_CONFIG_SIM_DIR)/config.o" "$(GPIO_CONFIG_SIM_DIR)/state.o" "$(GPIO_CONFIG_SIM_DIR)/board.o" "$(GPIO_CONFIG_SIM_DIR)/control.o" "$(GPIO_CONFIG_SIM_DIR)/radio_control.o" "$(GPIO_CONFIG_SIM_DIR)/timer.o" "$(GPIO_CONFIG_SIM_DIR)/queue.o" "$(GPIO_CONFIG_SIM_DIR)/wsf_port.o" "$(GPIO_CONFIG_SIM_DIR)/critical.o"
 ambiq-gpio-config-simulator-test: ambiq-gpio-config-simulator
 	$(SCB_SIM_PYTHON) $(GPIO_CONFIG_SIMULATOR)/verify.py --elf "$(GPIO_CONFIG_SIM_DIR)/gpio_config.elf" --output "$(GPIO_CONFIG_SIM_REPORT)"
 	$(SCB_SIM_PYTHON) $(GPIO_CONFIG_SIMULATOR)/verify_control.py --elf "$(GPIO_CONFIG_SIM_DIR)/gpio_config.elf" --output "$(GPIO_CONTROL_SIM_REPORT)"

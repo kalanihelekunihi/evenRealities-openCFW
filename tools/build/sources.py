@@ -333,10 +333,16 @@ _SECTION_ROW = re.compile(
     r"\s*\[\s*\d+\]\s+(\S+)\s+(?:PROGBITS|NOBITS)\s+\S+\s+\S+\s+([0-9a-f]+)\s+\S+\s+(\S+)\s+\S+\s+\S+\s+(\d+)\s*$")
 
 
-# Byte-packed parts of one stock record: g2-apollo-main.ld places them right after a byte that starts
-# the record (conversate UI ctx = state byte + extension + tail, stock 0x20071368..), so they must keep
-# alignment 1 (intended correction 2026-12-04, g2/symbols/versions/2.2.9.22/PROGRESS.md).
-_KEEP_PACKED = {".g2_conversate_ui_settings_extension_20071369", ".g2_conversate_ui_deinit_tail_200713fd"}
+# g2-apollo-main.ld places the Conversate extension and tail at byte-aligned
+# offsets in the same stock record. The touch reset-copy layout places the
+# slider position and history at halfword-aligned addresses 0x20000656 and
+# 0x2000065e, respectively.
+_KEEP_PACKED = {
+    ".g2_conversate_ui_settings_extension_20071369",
+    ".g2_conversate_ui_deinit_tail_200713fd",
+    ".touch_init.slider_position",
+    ".bss.touch_lp_history",
+}
 
 
 def align_writable(ld, obj, minimum=4):
