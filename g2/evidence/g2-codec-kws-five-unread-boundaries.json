@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.6.10 codec model weight bytes, shared by the four stock codec image identities; read-footprint boundary reconciliation only.",
+  "source": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/18-npu_kws_weights.bin",
+    "sha256": "397971427d7097180d07eb63f9822904a555e51f7643d946ebb38d71a967f8cf",
+    "bytes": 120800
+  },
+  "input_evidence": [
+    {
+      "path": "g2/evidence/g2-codec-kws-microcommand-reads.json",
+      "sha256": "93767ed6184a4260f359521cee649d06d7e8b43a2117473aeaa8dd871d29649a"
+    },
+    {
+      "path": "g2/evidence/g2-codec-kws-weight-read-footprints.json",
+      "sha256": "16274b00a7fb26d322661a5eb283f62d8dd3f44d90ff904984021cad811eac56"
+    },
+    {
+      "path": "g2/evidence/g2-codec-kws-slot-binding-by-release.json",
+      "sha256": "6e746d678a7ac9794727a8f232db350a606927623f7ef5bed4f2233a9d245e36"
+    }
+  ],
+  "stock_codec_identities": [
+    {
+      "representative_release": "2.2.6.10",
+      "codec_sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+      "weight_codec_span": [
+        110940,
+        231740
+      ],
+      "member_releases": [
+        "2.2.6.10",
+        "2.2.7.14",
+        "2.2.8.4",
+        "2.2.9.22",
+        "2.2.10.10",
+        "2.3.0.24",
+        "2.3.2.14"
+      ]
+    },
+    {
+      "representative_release": "2.4.0.24",
+      "codec_sha256": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e",
+      "weight_codec_span": [
+        112384,
+        233184
+      ],
+      "member_releases": [
+        "2.4.0.24"
+      ]
+    },
+    {
+      "representative_release": "2.4.1.4",
+      "codec_sha256": "657e349272a7e509973701c6bc48e2a3f9cd25ad93d38018c06e71a2e092a4f1",
+      "weight_codec_span": [
+        112640,
+        233440
+      ],
+      "member_releases": [
+        "2.4.1.4"
+      ]
+    },
+    {
+      "representative_release": "2.5.0.14",
+      "codec_sha256": "e5991247f9119b3f18d79af71f38c7ec744b323adea8ae01853fe3debaa0d4eb",
+      "weight_codec_span": [
+        113176,
+        233976
+      ],
+      "member_releases": [
+        "2.5.0.14"
+      ]
+    }
+  ],
+  "unread_boundary_bytes": [
+    {
+      "weight_offset": 9851,
+      "byte": "00",
+      "preceding_packed_record": 144,
+      "preceding_packed_span": [
+        2046,
+        9851
+      ],
+      "preceding_span_bytes": 7805,
+      "next_even_offset": 9852,
+      "neighbor_bytes_hex": "406a00b826",
+      "candidate_role": "one-byte alignment fill after an odd-sized packed operand"
+    },
+    {
+      "weight_offset": 14513,
+      "byte": "00",
+      "preceding_packed_record": 128,
+      "preceding_packed_span": [
+        11900,
+        14513
+      ],
+      "preceding_span_bytes": 2613,
+      "next_even_offset": 14514,
+      "neighbor_bytes_hex": "3158009238",
+      "candidate_role": "one-byte alignment fill after an odd-sized packed operand"
+    },
+    {
+      "weight_offset": 39559,
+      "byte": "00",
+      "preceding_packed_record": 119,
+      "preceding_packed_span": [
+        23504,
+        39559
+      ],
+      "preceding_span_bytes": 16055,
+      "next_even_offset": 39560,
+      "neighbor_bytes_hex": "757900f83f",
+      "candidate_role": "one-byte alignment fill after an odd-sized packed operand"
+    },
+    {
+      "weight_offset": 81775,
+      "byte": "00",
+      "preceding_packed_record": 49,
+      "preceding_packed_span": [
+        66302,
+        81775
+      ],
+      "preceding_span_bytes": 15473,
+      "next_even_offset": 81776,
+      "neighbor_bytes_hex": "5a6c001bcc",
+      "candidate_role": "one-byte alignment fill after an odd-sized packed operand"
+    },
+    {
+      "weight_offset": 118463,
+      "byte": "00",
+      "preceding_packed_record": 2,
+      "preceding_packed_span": [
+        102226,
+        118463
+      ],
+      "preceding_span_bytes": 16237,
+      "next_even_offset": 118464,
+      "neighbor_bytes_hex": "807a002142",
+      "candidate_role": "one-byte alignment fill after an odd-sized packed operand"
+    }
+  ],
+  "conclusion": "All five unread zero bytes immediately follow odd-sized packed-weight spans and precede even offsets. One-byte alignment fill is a candidate interpretation, not an admitted byte classification.",
+  "limits": [
+    "The vendor host trace is conditional and is not proof that all device or firmware consumers leave these bytes unread.",
+    "The five bytes remain unknown in the canonical coverage ledger pending complete consumer review."
+  ]
+}

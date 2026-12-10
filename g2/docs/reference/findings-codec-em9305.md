@@ -358,6 +358,11 @@ occupancy bitmaps. Its depthwise path reads halfwords. These reads account
 for the other 22 slot-6 operands. Across both traces the host accessed
 120,795 of 120,800 bytes. Five zero bytes at the ends of odd-length
 packed weight spans remain unclassified in the draft inventory.
+Direct checks against all four archived codec identities place each of
+these five bytes immediately after an odd-sized packed operand and before
+an even offset. One-byte alignment fill is a candidate interpretation;
+the complete device-consumer review needed to classify them is still open.
+[Five unread boundary bytes](../../evidence/g2-codec-kws-five-unread-boundaries.json)
 The vendor model uses a 32-wide tile. All four codec images write the
 `0xFFFFFFFE` continuation sentinel to the `0x10088` slot-8 descriptor.
 The host replay uses the corresponding 64-bit value.
