@@ -167,6 +167,17 @@ Thumb return. A two-byte zero pad after the middle helper remains in
 its recorded span.
 [PMIC common-helper boundary review](../../evidence/g2-apollo-22714-pmic-common-boundary-review.json)
 
+The remaining genuine generated-only starts from the first-release
+Apollo comparison have been reconciled: `ble_diag_stall_pack` is a
+16-byte function between the BLE ranges; `draw_letter_cb` begins at
+`0x005457EC`, before the old maintained row; and
+`Teleprompt_common_data_handler` begins at `0x0058F852` and spans two
+old fragments. Their corrected spans match stock bytes. Two starts still
+reported by the old ported TSV are stale interior/data candidates, not
+additional functions; this does not resolve the maintained-only starts
+or other symbol-table discrepancies.
+[Final generated-only start review](../../evidence/g2-apollo-22714-final-generated-only-start-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

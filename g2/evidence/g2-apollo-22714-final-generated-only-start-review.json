@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "Closed three genuine generated-only Apollo starts in the first 2.2.6.10 to 2.2.7.14 stock comparison: one omitted BLE function and two stale maintained extents.",
+  "input_pins": {
+    "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "maintained_symbols_sha256_after_correction": "da1ac513db882701b8b9079ab2ce4321daa2d8aa63e0c4b7fbf80e9e1fdb4da8",
+    "named_symbols_sha256": "a4dd0a321fa83a102b9c53c8254ce190ce437d510653ed99c08a1991a1c93214",
+    "prior_census_evidence": "g2/evidence/g2-apollo-22714-symbol-census-delta.json"
+  },
+  "replaced_maintained_rows": [
+    {
+      "address": "0x00545844",
+      "end": "0x00545B4C",
+      "name": "FUN_00545844",
+      "stock_sha256": "cc4c390eff708598265a9a485b5377a1d2d3054ac5dbe3814be1e496056c90df"
+    },
+    {
+      "address": "0x0058F88C",
+      "end": "0x0058F894",
+      "name": "FUN_0058f88c",
+      "stock_sha256": "9e8bf3a71c1e1be8f4d0ddd1c0ecb3eda685152e65fb889fcaf62cef90c76cfe"
+    },
+    {
+      "address": "0x0058F8DE",
+      "end": "0x0058F99C",
+      "name": "Teleprompt_common_data_handler",
+      "stock_sha256": "56e83bef5cfd680e6c6a16b3eba2bf543e90a2b85be73e2e837829d124b07ea3"
+    }
+  ],
+  "reviewed_rows": [
+    {
+      "address": "0x004BA900",
+      "end": "0x004BA910",
+      "size": 16,
+      "name": "ble_diag_stall_pack",
+      "module": "g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c",
+      "confidence": "Strong",
+      "stock_sha256": "5253485c728919595e5a0b78b2354dbb964f271d59b7e1832be3765298a982ce",
+      "terminal_return_address": "0x004BA90E",
+      "bytes_after_return": 0
+    },
+    {
+      "address": "0x005457EC",
+      "end": "0x00545B4C",
+      "size": 864,
+      "name": "draw_letter_cb",
+      "module": "g2/src/apollo-main/graphics/ambiq-buffer-handlers/label_pixel.c",
+      "confidence": "Inferred",
+      "stock_sha256": "177aaa6199bf4c81b7cc0fffb16f22dc3eb85b19c5f15569e8a4b91cfb0ec1c4",
+      "terminal_return_address": "0x00545B0E",
+      "bytes_after_return": 58
+    },
+    {
+      "address": "0x0058F852",
+      "end": "0x0058F99C",
+      "size": 330,
+      "name": "Teleprompt_common_data_handler",
+      "module": "g2/src/apollo-main/app/a-61-teleprompt/teleprompt.c",
+      "confidence": "Strong",
+      "stock_sha256": "44e3013c8df98d4bc504b9734d4a82edfeed4d290b20beaa5224a02c97b1cf82",
+      "terminal_return_address": "0x0058F998",
+      "bytes_after_return": 0
+    }
+  ],
+  "specific_evidence": [
+    "0x004BA900..0x004BA910 is a Thumb byte/halfword packer ending in bx lr at 0x004BA90E, between the two reviewed BLE aggregates.",
+    "draw_letter_cb starts with a register-save prologue at 0x005457EC; the old maintained row began inside this function at 0x00545844. The function returns at 0x00545B0E and its remaining bytes include literal data targeted by PC-relative loads, including 0x00545816 to 0x00545B34.",
+    "Teleprompt_common_data_handler starts with a register-save prologue at 0x0058F852 and returns at 0x0058F998; the old maintained table split the same function into two fragments."
+  ],
+  "limits": [
+    "The old ported candidates at 0x00587A82 and 0x0058F8DE remain false positives; they are the teleprompt data gap and an interior point of Teleprompt_common_data_handler, respectively.",
+    "This closes the first-release generated-only candidate starts, not all symbol discrepancies or whole-artifact pseudocode review.",
+    "No new C source, source-only simulator boot, or hardware test is claimed."
+  ],
+  "candidate_census_after_correction": {
+    "remaining_generated_only_starts": [
+      "0x00587A82",
+      "0x0058F8DE"
+    ],
+    "classifications": [
+      "0x00587A82 is the preceding teleprompt literal/string gap; corrected handler begins 0x00587A88.",
+      "0x0058F8DE is inside Teleprompt_common_data_handler, whose verified start is 0x0058F852."
+    ],
+    "genuine_generated_only_starts": 0
+  }
+}
