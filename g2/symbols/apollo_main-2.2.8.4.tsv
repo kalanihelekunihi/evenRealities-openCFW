@@ -7198,8 +7198,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00593002	0x00593040	62	teleprompt_action_app_exit	g2/src/apollo-main/app/a-62-teleprompt/teleprompt_fsm.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00592FCA	2af393db8c70e33e7810b4e95d3f901728fb731a5e3842ec59c3d9bd237cabf4
 0x00593040	0x0059308E	78	FUN_00593008		Unverified	2.2.8.4: moved from 2.2.7.14 0x00593008	72172e7e922fe58093682d63681163f43ffda737d3f980ba42567b40a5695bd5
 0x0059308E	0x005930E8	90	teleprompt_action_file_list	g2-teleprompt-fsm	Inferred	2.2.8.4: moved from 2.2.7.14 0x00593056	b0f1e61d061fdea671daa983a270bd15f5791a24ea11e890ec79ed6bfa124931
-0x005930E8	0x0059318E	166	teleprompt_action_page_data	g2-teleprompt-fsm	Inferred	2.2.8.4: moved from 2.2.7.14 0x005930B0	886e175721aa778d5a0107e2ea34ed9a31b43ae82b40bd60803d5532cd65b43a
-0x0059318E	0x005931CA	60	FUN_00593156		Unverified	2.2.8.4: moved from 2.2.7.14 0x00593156	2d1d823266c6f3dba86da02fc4081810fdcc394e9926bfef252aed8931e37cbb
+0x005930E8	0x005931CA	226	teleprompt_action_page_data	g2-teleprompt-fsm	Inferred	2.2.8.4: reviewed full teleprompt page-data action; removed interior split	951375a9bd70d6e7c11df291dd40b73fa7d32d550ad014da1a3da34f1a65bb61
 0x005931CA	0x00593338	366	teleprompt_action_ai_sync	g2-teleprompt-fsm	Strong	2.2.8.4: moved from 2.2.7.14 0x00593192	d761704eda610213a59265fdea38a4d1755a94f9bd38b626dad2bbc920ebde75
 0x00593338	0x00593404	204	teleprompt_action_scroll_sync	g2-teleprompt-fsm	Strong	2.2.8.4: moved from 2.2.7.14 0x00593300	4d6e2efea6b0a6beb82fa8f6f0c71af1644ca425bdfdad377cda551d0d7e3f6a
 0x00593404	0x00593628	548	teleprompt_action_heartbeat	g2-teleprompt-fsm	Strong	2.2.8.4: moved from 2.2.7.14 0x005933CC	3c315bb4c7fa8b594c503c113663485762730f06a197ef6ae1cdabfcf4e614b7

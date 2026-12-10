@@ -284,6 +284,11 @@ The 2.2.8.4 teleprompt CLI starts at its prologue
 interior fragments.
 [2.2.8.4 teleprompt boundary review](../../evidence/g2-apollo-2284-teleprompt-boundary-review.json)
 
+The 2.2.8.4 `teleprompt_action_page_data` function spans
+`0x005930E8..0x005931CA`. Its old split at `0x0059318E` was
+interior arithmetic; the function returns at `0x005931C8`.
+[2.2.8.4 page-data action boundary review](../../evidence/g2-apollo-2284-page-data-action-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.8.4 Apollo teleprompt page-data action boundary",
+  "image_base": "0x00438000",
+  "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+  "function": {
+    "start": "0x005930E8",
+    "end": "0x005931CA",
+    "name": "teleprompt_action_page_data",
+    "stock_sha256": "951375a9bd70d6e7c11df291dd40b73fa7d32d550ad014da1a3da34f1a65bb61",
+    "terminal_pop_pc": "0x005931C8",
+    "corresponding_2_2_7_14_span": "0x005930B0..0x00593192"
+  },
+  "rejected_interior_start": "0x0059318E",
+  "review": [
+    "The function begins with a push at 0x005930E8 and returns through pop to pc at 0x005931C8.",
+    "The former maintained start 0x0059318E is a movs inside the page-data arithmetic and control flow, not a prologue.",
+    "The complete function has the same span as the reviewed 2.2.7.14 version shifted by 0x38."
+  ],
+  "limits": [
+    "This local correction is not complete pseudocode or C-source proof.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
