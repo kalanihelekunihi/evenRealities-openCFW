@@ -324,9 +324,15 @@ offset `0x70`, the payload of the `0x10086` base-address record. The
 vendor host parser resolves opcode `0x86` to slot 6. The stock command
 list uses slot 6 for 83 input operands.
 
-The physical flash aperture, actual accelerator execution, and tensor
-access extents remain open.
 [Slot binding and release evidence](../../evidence/g2-codec-kws-slot-binding-by-release.json)
+
+The pinned vendor x86 parser and calculator read 61 of those operands
+across 43 batch-normalization and tensor arithmetic records. The traced
+halfword reads cover 8,568 distinct weight bytes, including the final
+2,336 bytes. The trace substitutes arithmetic results to isolate indexing.
+The draft inventory leaves 112,232 weight bytes unclassified. The other
+22 operands, physical flash aperture, and accelerator execution remain open.
+[Vendor host weight read evidence](../../evidence/g2-codec-kws-weight-read-footprints.json)
 
 **XIP data tail from `0x1020a8aa`.** Ghidra labels 23 data items here as
 "functions" (static):

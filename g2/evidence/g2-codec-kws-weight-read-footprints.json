@@ -1,0 +1,788 @@
+{
+  "schema_version": 1,
+  "scope": "Conditional slot-6 halfword read footprints under the pinned vendor x86 command parser and calculator",
+  "slot_binding_evidence": {
+    "path": "g2/evidence/g2-codec-kws-slot-binding-by-release.json",
+    "sha256": "6e746d678a7ac9794727a8f232db350a606927623f7ef5bed4f2233a9d245e36"
+  },
+  "common_command_sha256": "c38ed6d22c7c0b6178288678364acd10bd5730aa382c1e19a32f6cf2bd1430b9",
+  "common_weight_sha256": "397971427d7097180d07eb63f9822904a555e51f7643d946ebb38d71a967f8cf",
+  "vendor_archive": "third-party/upstream/nationalchip-gxdnn/grus/lib/libcmodel.a",
+  "vendor_archive_sha256": "70a18015d1eaa07870a9635db0b442a1a350170aabe14367ed61f4ea188f8653",
+  "vendor_parser_object_sha256": "f842f73010fe0429e1031ea59befba14fa31186746a7a484baae7f4f2ae655c0",
+  "vendor_calculator_object_sha256": "32a6be8ec28e801dcb8be5a154da2798be2ff337b0b42ca2dec2b78911e066c2",
+  "records": [
+    {
+      "record_index": 0,
+      "operation": "tensor_vector",
+      "slot6_reads": 520,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            118544,
+            118624
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 1,
+      "operation": "tensor_vector",
+      "slot6_reads": 520,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            118464,
+            118544
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 3,
+      "operation": "tensor_vector",
+      "slot6_reads": 320,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            118624,
+            118752
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 4,
+      "operation": "tensor_vector",
+      "slot6_reads": 160,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            118752,
+            118816
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 5,
+      "operation": "bn",
+      "slot6_reads": 640,
+      "reads_by_operand": {
+        "scale": [
+          [
+            98194,
+            98322
+          ]
+        ],
+        "bias": [
+          [
+            98002,
+            98130
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 6,
+      "operation": "bn",
+      "slot6_reads": 320,
+      "reads_by_operand": {
+        "scale": [
+          [
+            98322,
+            98386
+          ]
+        ],
+        "bias": [
+          [
+            98130,
+            98194
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 12,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            118816,
+            118944
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 13,
+      "operation": "tensor_vector",
+      "slot6_reads": 32,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            118944,
+            119008
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 14,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            96850,
+            96978
+          ]
+        ],
+        "bias": [
+          [
+            96658,
+            96786
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 15,
+      "operation": "bn",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "scale": [
+          [
+            96978,
+            97042
+          ]
+        ],
+        "bias": [
+          [
+            96786,
+            96850
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 19,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            119008,
+            119136
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 20,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            119136,
+            119264
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 21,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            84592,
+            84720
+          ]
+        ],
+        "bias": [
+          [
+            84336,
+            84464
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 22,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            84720,
+            84848
+          ]
+        ],
+        "bias": [
+          [
+            84464,
+            84592
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 44,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            119264,
+            119392
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 45,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            119392,
+            119520
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 46,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            82032,
+            82160
+          ]
+        ],
+        "bias": [
+          [
+            81776,
+            81904
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 47,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            82160,
+            82288
+          ]
+        ],
+        "bias": [
+          [
+            81904,
+            82032
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 50,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            119520,
+            119648
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 51,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            119648,
+            119776
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 52,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            63998,
+            64126
+          ]
+        ],
+        "bias": [
+          [
+            63742,
+            63870
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 53,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            64126,
+            64254
+          ]
+        ],
+        "bias": [
+          [
+            63870,
+            63998
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 78,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            119776,
+            119904
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 79,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            119904,
+            120032
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 80,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            61182,
+            61310
+          ]
+        ],
+        "bias": [
+          [
+            60926,
+            61054
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 81,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            61310,
+            61438
+          ]
+        ],
+        "bias": [
+          [
+            61054,
+            61182
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 84,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            120032,
+            120160
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 85,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            120160,
+            120288
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 86,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            42888,
+            43016
+          ]
+        ],
+        "bias": [
+          [
+            42632,
+            42760
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 87,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            43016,
+            43144
+          ]
+        ],
+        "bias": [
+          [
+            42760,
+            42888
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 114,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            120288,
+            120416
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 115,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            120416,
+            120544
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 116,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            39816,
+            39944
+          ]
+        ],
+        "bias": [
+          [
+            39560,
+            39688
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 117,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            39944,
+            40072
+          ]
+        ],
+        "bias": [
+          [
+            39688,
+            39816
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 120,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            120544,
+            120672
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 121,
+      "operation": "tensor_vector",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            120672,
+            120800
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 122,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            21200,
+            21328
+          ]
+        ],
+        "bias": [
+          [
+            20944,
+            21072
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 123,
+      "operation": "bn",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "scale": [
+          [
+            21328,
+            21456
+          ]
+        ],
+        "bias": [
+          [
+            21072,
+            21200
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 127,
+      "operation": "tensor_tensor",
+      "slot6_reads": 42,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            14514,
+            14598
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 129,
+      "operation": "tensor_tensor",
+      "slot6_reads": 64,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            11260,
+            11388
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 141,
+      "operation": "tensor_tensor",
+      "slot6_reads": 704,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            9852,
+            11260
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 145,
+      "operation": "tensor_tensor",
+      "slot6_reads": 128,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            766,
+            1022
+          ]
+        ]
+      }
+    },
+    {
+      "record_index": 148,
+      "operation": "tensor_tensor",
+      "slot6_reads": 2,
+      "reads_by_operand": {
+        "source_b": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "command_records_traced": 43,
+    "comparison_runs": 86,
+    "slot6_operands_traced": 61,
+    "slot6_read_instructions": 6396,
+    "distinct_traced_bytes": 8568,
+    "distinct_traced_bytes_by_operation": {
+      "tensor_vector": 2336,
+      "bn": 4352,
+      "tensor_tensor": 1880
+    },
+    "merged_slot6_byte_spans": [
+      [
+        0,
+        4
+      ],
+      [
+        766,
+        1022
+      ],
+      [
+        9852,
+        11388
+      ],
+      [
+        14514,
+        14598
+      ],
+      [
+        20944,
+        21456
+      ],
+      [
+        39560,
+        40072
+      ],
+      [
+        42632,
+        43144
+      ],
+      [
+        60926,
+        61438
+      ],
+      [
+        63742,
+        64254
+      ],
+      [
+        81776,
+        82288
+      ],
+      [
+        84336,
+        84848
+      ],
+      [
+        96658,
+        97042
+      ],
+      [
+        98002,
+        98386
+      ],
+      [
+        118464,
+        120800
+      ]
+    ],
+    "span_hashes": [
+      "207b3b52ae6d6aa19eec24850791d3b1a0623128a989021de51493f189ee5f45",
+      "aeddc13b41ac843b2758a6b80aaa8b319b54a5d991d8dea9a877cea832d121fe",
+      "14ca0cc253a69def19c2903ca505ac0f78a941cd285ef7bd5d6f27929c45b54f",
+      "d958435fd2ecebf35506e33374c18b13234f5d177c15749fa9e80a8180f1fb55",
+      "1a4b7e0c1ad2b8802fbc1808d5a3f124dd24f145925ed4bbb8a39cdf58c62300",
+      "7b8a0a39b672e841330f911ede1a34b0f8bdcb35deb959ffb5ba3ba4b1012ad6",
+      "b851e5dd64cd0f845127fb124337cdf5395cd6120a49a43e89f0b710457456f0",
+      "6885911bd9b1b85f5f97ca4c23fe46cf871d740d76a18e98bec4c944a6fea91e",
+      "5aa66e96f5c8f4597cb881e1dc809114b7dae3bc1f6b6b3c077d3e6f31059cd7",
+      "fa4d565527dedb46b83e4289cd8bb9791311b4391110decac83bcdde61271ed0",
+      "cc51afd0b930c207394719f094413dadac825aa3ff2ce1d5d94bc96d88b2c9ac",
+      "ef7a12bdf2e694476e7019fad6d66f1aa7b01e46cdb18b3d362269dc144c09fb",
+      "09a5af76d6502d88e599e78ee978cbf95aa18a859c3d36eb218b47462bf40909",
+      "14a2939ddf5746f1e7d684a4123263f75dbe1ae6da201dece7593f498ff99350"
+    ],
+    "untraced_region_bytes": 112232
+  },
+  "limits": [
+    "The harness ran the actual vendor command parsers, address translator and indexing loops. Arithmetic entry points returned binary16 zero and one in separate runs with identical traces. Overflow reporting was inactive so that this proves reads only.",
+    "The command header was consumed by the stock structural decoder. Vendor calculator operand accesses are conditional evidence, with physical accelerator behavior and unresolved header precision fields still open.",
+    "Convolution, depthwise convolution and fully connected weight/bias operands were outside this host trace. Untraced bytes remain unclassified."
+  ],
+  "proposed_inventory_update": {
+    "predecessor_scope_rows": 191,
+    "predecessor_draft_sha256": "83537f004ad60ea6d6fb86a40ee2ba96aab1523ce6b725b2e9d3702c0f76a3af",
+    "changed_views": [
+      "codec:0001b15c:0003893c",
+      "image-coverage:npu_kws_weights"
+    ],
+    "data_intervals_per_view": 14,
+    "intervals_per_view": 27,
+    "data_bytes_per_view": 8568,
+    "unknown_bytes_per_view": 112232,
+    "canonical_admission": "none"
+  }
+}
