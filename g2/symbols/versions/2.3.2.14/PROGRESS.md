@@ -443,6 +443,9 @@ Left (credit232-todo log-unres 3):
   mutex init failed" / "acquire failed: %d" / "release failed: %d"; ours (registry_ring_connect_mutex_5e438e.c) is
   still the 2.2.9.22 form for 230 too. A 230 stock mismatch: its own post-tag commit next.
 - _nvdbUpdataSensorCaldata: our function is not linked in the 2.3.2.14 ELF (no caller); to be traced.
+  Traced Dec 10 09:45 CST: stock has no caller either; it is reached only from an unread 7-entry pointer table
+  (old-version item 13 in 2.2.9.22 PROGRESS.md). No build change.
+  - 2.3.2.14: table 0x7f061c, _nvdbUpdataSensorCaldata 0x529c24.
 
 Results (qb-b14): logchk 2.3.2.14 bad 8 (vendored, old-version item 6) good 2610 not-in-stock 9 (unchanged);
 credit232: log-done 264 (+19), equiv 33 (+2), log-unres 3, const-real 36, str-todo 27, cmp-todo 4.
