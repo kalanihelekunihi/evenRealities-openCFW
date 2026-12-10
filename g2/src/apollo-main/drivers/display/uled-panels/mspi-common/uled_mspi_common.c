@@ -8,6 +8,7 @@
  * quad device configurations it publishes at RAM 0x20074538 / 0x2007453c are
  * swapped in around every QSPI data phase. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include <stddef.h>
 #include "../uled_mspi_request.h"
 
@@ -64,6 +65,7 @@ void mspi_transfer_callback(void *context, uint32_t status)
 
 /* Blocking write in quad mode: reconfigure the device to QSPI, run one PIO
  * transfer, then drop back to serial mode whatever the result. */
+/* 2.3.0.24 stock am_devices_mspi_qspi_write 0x5b9a38. */
 uint32_t am_devices_mspi_qspi_write(g2_uled_mspi_request_t *request)
 {
     uint8_t pio[24];
@@ -78,7 +80,7 @@ uint32_t am_devices_mspi_qspi_write(g2_uled_mspi_request_t *request)
     status = g2_norflash_transfer_4c2098((uint32_t)(uintptr_t)request->handle, pio, MSPI_BLOCKING_TIMEOUT);
     if (status != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, qspi_write_fn, 0xfdu, blocking_failed);
+            audio_log_extended(1u, module_tag, source_file, qspi_write_fn, G2_FW_SINCE(2, 3, 0, 24, 267u, 0xfdu), blocking_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04000000u, blocking_failed_short, blocking_failed_short);
     }

@@ -9,6 +9,7 @@
  * inter-arm sync link (SendDataToBoth / SendDataToPeer). */
 #include <stddef.h>
 #include <stdint.h>
+#include "g2_fw_version.h"
 #include "../a-59-cli-commands/cli_commands.h"
 
 #define SYNC_TEST_APP 1u
@@ -268,3 +269,17 @@ int32_t cli_cmd_single_stop_580376(char *write_buffer, size_t write_buffer_len, 
     (void)audio_uart_slave_display_stop((uint32_t)cli_int_param(command_string, 1u, &length), NULL, 0u);
     return 0;
 }
+
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern int8_t uled_get_panel_temp(void); /* 2.3.0.24 0x4e4210 */
+extern uint32_t am_util_stdio_printf(const char *format, ...); /* Ambiq am_util_stdio */
+/* 2.3.0.24 stock cli_cmd_show_temp 0x59ebb8 (unnamed in stock): "show_temp" prints the panel temperature. */
+int32_t cli_cmd_show_temp(char *write_buffer, size_t write_buffer_len, const char *command_string)
+{
+    (void)write_buffer;
+    (void)write_buffer_len;
+    (void)command_string;
+    (void)am_util_stdio_printf("show_temp: temp = %d C\r\n" /* 2.3.0.24 ROM 0x7a5e2c */, (int32_t)uled_get_panel_temp());
+    return 0;
+}
+#endif

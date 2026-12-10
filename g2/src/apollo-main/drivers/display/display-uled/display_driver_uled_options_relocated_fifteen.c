@@ -2,6 +2,7 @@
  * the other 14 distinct callback addresses remain authenticated native values.
  */
 #include <stdint.h>
+#include "g2_fw_version.h"
 extern void display_driver_uled_option_type0_irq_592658(void);
 extern void display_driver_uled_option_type1_irq_5bbd48(void);
 extern uint32_t display_driver_uled_option_type1_mask_5bcc10(uint32_t);
@@ -39,7 +40,20 @@ extern const unsigned char g2ref_display_driver_uled_type0_frame_lower_592dea[] 
 extern const unsigned char g2ref_am_devices_jbd4010_QSPI_PartialReflash[] __asm__("am_devices_jbd4010_QSPI_PartialReflash"); /* stock 0x592cb4 */
 extern const unsigned char g2ref_am_devices_jbd4010_set_mode[] __asm__("am_devices_jbd4010_set_mode"); /* stock 0x593750 */
 
-const uintptr_t display_driver_uled_option_type1[16] = {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24: the option record gains a get_temp callback at +60 (Hongshi only) and the panel type byte
+ * moves from +60 to +64 (stock tables 0x72bc6c / 0x72bd7c, 68 bytes each). */
+#define ULED_OPTION_WORDS 17
+extern uint8_t am_devices_mspi_hongshi_get_temp(void); /* 2.3.0.24 0x5da6c4 */
+#define ULED_OPTION_TYPE1_TAIL (uintptr_t)&am_devices_mspi_hongshi_get_temp, 0x00000001u
+#define ULED_OPTION_TYPE0_TAIL 0x00000000u, 0x00000000u, 0x00000000u
+#else
+#define ULED_OPTION_WORDS 16
+#define ULED_OPTION_TYPE1_TAIL 0x00000001u
+#define ULED_OPTION_TYPE0_TAIL 0x00000000u, 0x00000000u
+#endif
+
+const uintptr_t display_driver_uled_option_type1[ULED_OPTION_WORDS] = {
     (uintptr_t)&display_driver_uled_option_type1_irq_5bbd48,
     (uintptr_t)g2ref_display_driver_uled_type1_get_5bc76e,
     (uintptr_t)&display_driver_uled_option_type1_setup_5bbd70,
@@ -49,18 +63,18 @@ const uintptr_t display_driver_uled_option_type1[16] = {
     (uintptr_t)g2ref_display_driver_uled_type1_set_offset_5bc4c0, (uintptr_t)g2ref_display_driver_uled_type1_frame_lower_5bcd44, (uintptr_t)g2ref_am_devices_hongshi_QSPI_PartialReflash,
     (uintptr_t)g2ref_am_devices_hongshi_status_check_and_recovery,
     (uintptr_t)&display_driver_uled_option_type1_noop_5bd39c,
-    (uintptr_t)g2ref_display_driver_uled_type1_read_sn_5bc8b4, 0x00000001u
+    (uintptr_t)g2ref_display_driver_uled_type1_read_sn_5bc8b4, ULED_OPTION_TYPE1_TAIL
 };
 
-const uintptr_t display_driver_uled_option_type0[16] = {
+const uintptr_t display_driver_uled_option_type0[ULED_OPTION_WORDS] = {
     (uintptr_t)&display_driver_uled_option_type0_irq_592658,
     (uintptr_t)g2ref_display_driver_uled_type0_get_592f9a,
     (uintptr_t)&display_driver_uled_option_type0_setup_592680,
     (uintptr_t)&display_driver_uled_option_type0_enable_5926b4,
     (uintptr_t)&display_driver_uled_type0_pre_593200, (uintptr_t)&display_driver_uled_type0_finish_59328c, (uintptr_t)g2ref_display_driver_uled_type0_aux_config_592e9c, (uintptr_t)&display_driver_uled_type0_frame_start_5931c0,
     (uintptr_t)g2ref_jbd4010_set_current_6bit, (uintptr_t)g2ref_display_driver_uled_type0_set_offset_592aa8, (uintptr_t)g2ref_display_driver_uled_type0_frame_lower_592dea, (uintptr_t)g2ref_am_devices_jbd4010_QSPI_PartialReflash,
-    (uintptr_t)&display_driver_uled_type0_aux_finish_5936a4, (uintptr_t)g2ref_am_devices_jbd4010_set_mode, 0x00000000u, 0x00000000u
+    (uintptr_t)&display_driver_uled_type0_aux_finish_5936a4, (uintptr_t)g2ref_am_devices_jbd4010_set_mode, ULED_OPTION_TYPE0_TAIL
 };
 
-_Static_assert(sizeof display_driver_uled_option_type1 == 64u, "uLED option size");
-_Static_assert(sizeof display_driver_uled_option_type0 == 64u, "uLED option size");
+_Static_assert(sizeof display_driver_uled_option_type1 == G2_FW_SINCE(2, 3, 0, 24, 68u, 64u), "uLED option size");
+_Static_assert(sizeof display_driver_uled_option_type0 == G2_FW_SINCE(2, 3, 0, 24, 68u, 64u), "uLED option size");

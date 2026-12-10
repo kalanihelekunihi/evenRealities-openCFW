@@ -83,6 +83,9 @@ int32_t cli_cmd_single_start_580276(char *, size_t, const char *); /* 0x580276 *
 int32_t cli_cmd_single_reflash_580292(char *, size_t, const char *); /* 0x580292 */
 int32_t cli_cmd_single_stop_580376(char *, size_t, const char *); /* 0x580376 */
 int32_t cli_cmd_disp_stop_5802fe(char *, size_t, const char *); /* 0x5802fe */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+int32_t cli_cmd_show_temp(char *, size_t, const char *); /* 2.3.0.24 0x59ebb8 */
+#endif
 int32_t cli_cmd_disp_exit_58031e(char *, size_t, const char *); /* 0x58031e */
 int32_t cli_cmd_disp_block_en_58032a(char *, size_t, const char *); /* 0x58032a */
 int32_t cli_cmd_disp_block_cancel_58035e(char *, size_t, const char *); /* 0x58035e */
@@ -579,6 +582,17 @@ g2_cli_command_t g2_cli_cmd_disp_stop_20003508 __attribute__((aligned(4))) = {
     "dispStop:\r\n"
     " close app.ex :dispStop 1 . close Dashboard application\r\n",
     cli_cmd_disp_stop_5802fe, 1};
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24: new display command between dispStop and dispExit (stock RAM 0x20004390, registered last by
+ * the display registrar); command ROM 0x7c41f4, help ROM 0x705e94. The parameter count is in the
+ * compressed .data image; 0 (the handler takes no parameter). */
+g2_cli_command_t g2_cli_cmd_show_temp __attribute__((aligned(4))) = {
+    "show_temp",
+    "\r\n"
+    "show_temp:\r\n"
+    " get hongshi panel temperature in Celsius(reg bank0 0xD8). ex: show_temp\r\n",
+    cli_cmd_show_temp, 0};
+#endif
 /* RAM 0x20003518; command ROM 0x78ba74, help ROM 0x72c208 */
 g2_cli_command_t g2_cli_cmd_disp_exit_20003518 __attribute__((aligned(4))) = {
     "dispExit",

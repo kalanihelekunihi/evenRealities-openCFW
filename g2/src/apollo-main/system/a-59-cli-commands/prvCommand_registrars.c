@@ -43,6 +43,9 @@ extern g2_cli_command_t g2_cli_cmd_alert_20003408;            /* "alert", 1 (hel
 extern g2_cli_command_t g2_cli_cmd_dashboard_layout_20003418; /* "dashboard_layout", variable */
 extern g2_cli_command_t g2_cli_cmd_tp_20003634;               /* "tp", variable */
 extern g2_cli_command_t g2_cli_cmd_weardetect_20003644;       /* "weardetect", variable */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern g2_cli_command_t g2_cli_cmd_show_temp;                /* "show_temp", 0 (2.3.0.24) */
+#endif
 
 #if G2_FW_AT_LEAST(2, 2, 7, 14) && !G2_FW_AT_LEAST(2, 2, 9, 22) /* AT^BTDBG test switches: 2.2.7.14..2.2.8.4 only */
 extern g2_cli_command_t g2_cli_cmd_at_btdbg_20003458;          /* "AT^BTDBG", 2 */
@@ -74,6 +77,9 @@ void cli_register_display_commands_580392(void)
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_single_stop_200034f8);
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_single_reflash_200034e8);
     (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_sinput_20003558);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    (void)freertos_cli_register_command_5847ac(&g2_cli_cmd_show_temp);
+#endif
 }
 
 void cli_register_log_commands_5807c0(void)

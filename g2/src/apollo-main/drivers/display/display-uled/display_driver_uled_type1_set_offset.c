@@ -1,5 +1,6 @@
 /* Apollo S200 Hongshi display offsets at 0x5bc4c0. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -32,6 +33,7 @@ static void log_offset(uint32_t value,uint32_t line,uint32_t detail,
             (const char *)(uintptr_t)compact,value);
 }
 
+/* 2.3.0.24 stock am_devices_hongshi_set_display_offset 0x5d9622. */
 uint32_t display_driver_uled_type1_set_offset_5bc4c0(uint32_t x,
                                                         uint32_t y) {
     uint8_t horizontal = (uint8_t)x;
@@ -44,7 +46,7 @@ uint32_t display_driver_uled_type1_set_offset_5bc4c0(uint32_t x,
 
     const uint32_t xbank = display_driver_uled_type1_read_bank_5bbe80(
         0xefu,0u) & 0xffu;
-    log_offset(xbank,0x214u,(uint32_t)(uintptr_t)"x offset read bank0 reg[EF] : %02X \r\n" /* stock 0x749704 */,(uint32_t)(uintptr_t)"[driver.a6n-g]x offset read bank0 reg[EF] : %02X \r\n" /* stock 0x728dd4 */);
+    log_offset(xbank,G2_FW_SINCE(2, 3, 0, 24, 594u, 0x214u),(uint32_t)(uintptr_t)"x offset read bank0 reg[EF] : %02X \r\n" /* stock 0x749704 */,(uint32_t)(uintptr_t)"[driver.a6n-g]x offset read bank0 reg[EF] : %02X \r\n" /* stock 0x728dd4 */);
     audio_ble_hci_boot_delay_491102(100u);
     (void)display_driver_uled_type1_write_register_5bbdf0(
         0xefu,(uint8_t)(horizontal + (xbank & 0xe0u)),0u);
@@ -56,7 +58,7 @@ uint32_t display_driver_uled_type1_set_offset_5bc4c0(uint32_t x,
 
     const uint32_t ybank = display_driver_uled_type1_read_bank_5bbe80(
         0xf0u,0u) & 0xffu;
-    log_offset(ybank,0x221u,(uint32_t)(uintptr_t)"y offset read bank0 reg[F0] : %02X \r\n" /* stock 0x74972c */,(uint32_t)(uintptr_t)"[driver.a6n-g]y offset read bank0 reg[F0] : %02X \r\n" /* stock 0x728e08 */);
+    log_offset(ybank,G2_FW_SINCE(2, 3, 0, 24, 607u, 0x221u),(uint32_t)(uintptr_t)"y offset read bank0 reg[F0] : %02X \r\n" /* stock 0x74972c */,(uint32_t)(uintptr_t)"[driver.a6n-g]y offset read bank0 reg[F0] : %02X \r\n" /* stock 0x728e08 */);
     audio_ble_hci_boot_delay_491102(100u);
     (void)display_driver_uled_type1_write_register_5bbdf0(
         0xf0u,(uint8_t)(vertical + (ybank & 0xe0u)),0u);
@@ -70,7 +72,7 @@ uint32_t display_driver_uled_type1_set_offset_5bc4c0(uint32_t x,
         g2_flashdb_candidate_log(3u,
             "driver.a6n-g" /* stock 0x785c80 */,
             G2_STOCK_ROOT "\\driver\\uled\\hongshi_a6ng\\drv_mspi_a6ng.c" /* stock 0x6ecca8 */,
-            "am_devices_hongshi_set_display_offset" /* stock 0x7496dc */,0x235u,
+            "am_devices_hongshi_set_display_offset" /* stock 0x7496dc */,G2_FW_SINCE(2, 3, 0, 24, 627u, 0x235u),
             "Display offset set successfully: x=%d, y=%d" /* stock 0x73e3a0 */,horizontal,vertical);
     if ((g2_flashdb_candidate_flags() & 1u) ||
         (g2_flashdb_candidate_flags() & 4u))

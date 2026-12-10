@@ -139,6 +139,9 @@ extern uint32_t pt_cmd_6E_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *
 extern uint32_t pt_cmd_74_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *); /* 0x577794, command 0x6e */
 extern uint32_t pt_cmd_75_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *); /* 0x5778d4, command 0x74 */
 extern uint32_t pt_cmd_77_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *); /* 0x5779e0, command 0x75 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern uint32_t pt_cmd_7A_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *); /* 2.3.0.24 0x5956a8, command 0x7a */
+#endif
 extern uint32_t pt_cmd_F3_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *); /* 0x577afc, command 0x77 */
 extern uint32_t pt_cmd_60_handler(const uint8_t *, uint8_t, uint8_t *, uint8_t *); /* 0x576714, command 0xf3 */
 
@@ -355,6 +358,9 @@ uint32_t pt_protocol_dispatch(const uint8_t *payload, uint8_t length, uint8_t *r
     case 0x74u: handler = pt_cmd_75_handler; break;
     case 0x75u: handler = pt_cmd_77_handler; break;
     case 0x77u: handler = pt_cmd_F3_handler; break;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    case 0x7au: handler = pt_cmd_7A_handler; break;
+#endif
     case 0xf3u: handler = pt_cmd_60_handler; break;
     default: handler = NULL; break;
     }

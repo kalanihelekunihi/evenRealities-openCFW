@@ -1,5 +1,6 @@
 /* Apollo S200 asynchronous JBD4010 QSPI write at 0x59ce1e. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -34,6 +35,7 @@ static void put(uint8_t *p,uint32_t offset,uint32_t value) {
     for (uint32_t i=0;i<4u;i++) p[offset+i]=(uint8_t)(value>>(8u*i));
 }
 
+/* 2.3.0.24 stock am_devices_mspi_qspi_write_async 0x5b9ad2. */
 uint32_t display_driver_uled_qspi_write_async_59ce1e(const void *descriptor) {
     const uint8_t *input=(const uint8_t *)descriptor;
     const void *validation_context="am_devices_mspi_qspi_write_async" /* stock 0x753dbc */;
@@ -61,7 +63,7 @@ uint32_t display_driver_uled_qspi_write_async_59ce1e(const void *descriptor) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"driver.uled_common" /* stock 0x77f0a4 */,
                 G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
-                "am_devices_mspi_qspi_write_async" /* stock 0x753dbc */,0x12au,
+                "am_devices_mspi_qspi_write_async" /* stock 0x753dbc */,G2_FW_SINCE(2, 3, 0, 24, 312u, 0x12au),
                 "Error - Failed to acquire semaphore. code = %d\n" /* stock 0x733854 */,acquired);
         if ((g2_flashdb_candidate_flags() & 1u) ||
             (g2_flashdb_candidate_flags() & 4u))

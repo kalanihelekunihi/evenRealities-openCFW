@@ -893,6 +893,47 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-09 20:55 CST: uled/hongshi driver (get_temp hook at +60, pt 0x7a get_panel_temp, show_temp, lines, traces)
+
+- Option record: 2.3.0.24 adds a get_temp function pointer at +60 (slot 15), and the type byte moves from +60 to
+  +64 (17 words instead of 16). Type 1 (hongshi) fills slot 15 with am_devices_mspi_hongshi_get_temp; type 0 leaves
+  it NULL. uled_driver_identify (0x4e3948) is the only reader of the type byte (ldrb #0x40, ours too); the uled
+  wrappers only use slots below 15. options_relocated_fifteen.c and identify.c take the size and offset from
+  G2_FW_SINCE (edits/e20a.py).
+- New functions: am_devices_mspi_hongshi_get_temp (0x5da6c4: bank0 register sequence, reads 0xD8, temp =
+  reg*5/7-50, line 1244); uled_get_panel_temp (0x4e4210: calls slot 15, or logs line 372 and returns 0);
+  pt_cmd_7A_handler (get_panel_temp, 0x5956a8: lines 3528/3531/3544, reply {0x7a,1,3,1,temp}) dispatched as
+  case 0x7a in pt_protocol_procsr; CLI show_temp (cli_cmd_show_temp 0x59ebb8, descriptor after dispStop,
+  registered last in cli_register_display_commands); the reg 0x40060084 enable flag and setter
+  uled_mspi_quad_reg84_enable_set (0x5b97a6) used by the quad-mode tail (set_quad_mode 0x5b96c0).
+- am_devices_mspi_a6ng_init (0x5d8de4) now checks the mspi_init status (line 262 plus trace), sets the reg84 flag and
+  calls hongshi_init(1).
+- setBrightness was rewritten (0x5d9830, single int32 argument): 11-point curve table and map
+  (0x5d8d70), coarse default read once from reg E7 (capped at 15, line 673), fine/coarse split, NVDB(5)
+  calibration with a 100 fallback (line 704), red reduction, line 726, then E7/E2 writes.
+- Error traces: tracepoint 0x20305 with the 20-byte templates at ROM 0x7b63e8..0x7b64d8. Sites 1-11 are in
+  a6ng_init, PartialReflash, PartialReflash_async (null handle and the new async status check, line 986),
+  status_check (4, 9, 10, 11), read_bank (attempts==3), configure (mismatch, sites 5/6/7) and read_chipId (8).
+- Line moves: serial/quad mode, mspi_init (+14), device_reconfigure (+4), param_validate, read, write,
+  qspi_write, qspi_write_async, read_bank, configure, read_chipId, set_display_offset, PartialReflash(_async),
+  status_recovery and status_check. read_sn's 19-byte serial log loop is gone in 2.3.0.24.
+- Tracker notes (rows not edited): the callee-todo am_devices_mspi_a6ng_init row and the chain-map
+  a6ng_init/a6ng_term rows are mis-paired with jbd4010 code (0x5b201c/0x5b1ff4). The real 2.3.0.24 functions
+  are 0x5d8de4/0x5d8dbc. The "removed" am_devices_mspi_hongshi_setBrightness lives at 0x5d9830. uled_clean_fb_data
+  is matched at the pad 0x4e3e56; the function starts at 0x4e3e58 (body unchanged, cited). The 2.3.0.24
+  cli_register_display_commands sits inside the wrong-split row prvCommand_AT_LOGTYPE (0x59ee5e) and registers
+  15 commands with show_temp last. cli_register_onboarding_command appears removed; that is left for a later batch.
+- Literal-pool-only rows, with no source change and no cite: DRV_ALSManualSetBrightness (0x4c2bd4) and
+  disable_lsdw2_voltage (0x52e570).
+- Assumption: show_temp is registered with 0 parameters (the descriptor matches dispStop's layout).
+- Tracker (track6-ah): changed-done 292 -> 302, const-done 74 -> 84, const-todo 79 -> 70, changed-todo 176 -> 167,
+  removed-todo 21 -> 19, removed-handled 131 -> 133, const-noC 18 -> 17, changed-noC 51 -> 50; added covered
+  68 -> 75 of 120.
+- Bar u28 (20:52-20:59 CST, log v230024/bar-u28.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS REF u27; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

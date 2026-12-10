@@ -1,5 +1,6 @@
 /* Apollo S200 type-0 packet-write submit wrapper at 0x59ccdc. */
 #include <stdint.h>
+#include "g2_fw_version.h"
 /* Stock-RAM literals rewritten to named objects (sim-test wave 2026-10-26,
  * .waves/sim-fix/apply.py): g2ref_X is the linker symbol X. */
 #include <stdint.h>
@@ -18,6 +19,7 @@ extern void g2_flashdb_candidate_log(uint8_t,const char *,const char *,
                                      const char *,uint32_t,const char *,...);
 extern uint32_t audio_log_simple(uint32_t,const char *,const char *,...);
 
+/* 2.3.0.24 stock am_devices_mspi_write 0x5b998e. */
 uint32_t display_driver_uled_type0_packet_write_59ccdc(void *packet) {
     uint8_t scratch[24];
     audio_uart_lv_memzero_48949c(scratch,24u);
@@ -36,7 +38,7 @@ uint32_t display_driver_uled_type0_packet_write_59ccdc(void *packet) {
         if (g2_flashdb_candidate_flags() & 2u)
             g2_flashdb_candidate_log(1u,"driver.uled_common" /* stock 0x77f0a4 */,
                 G2_STOCK_ROOT "\\driver\\uled\\drv_mspi_uled_common.c" /* stock 0x6f9fd4 */,
-                "am_devices_mspi_write" /* stock 0x776e5c */,0xe3u,
+                "am_devices_mspi_write" /* stock 0x776e5c */,G2_FW_SINCE(2, 3, 0, 24, 241u, 0xe3u),
                 "MSPI write transfer failed, status: 0x%08X\r\n" /* stock 0x7337f4 */,result);
         if ((g2_flashdb_candidate_flags() & 1u) ||
             (g2_flashdb_candidate_flags() & 4u))

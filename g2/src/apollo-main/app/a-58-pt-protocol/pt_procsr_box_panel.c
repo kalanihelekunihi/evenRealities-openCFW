@@ -487,6 +487,34 @@ int32_t pt_cmd_65_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     return 0;
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* cmd 0x7a get_panel_temp (new in 2.3.0.24): reply {0x7a, 1, 3, 1, temp}, temp = signed panel
+ * temperature in degrees C from uled_get_panel_temp (0 when the panel driver has no get_temp). */
+extern int8_t uled_get_panel_temp(void); /* 2.3.0.24 0x4e4210 */
+/* 2.3.0.24 stock get_panel_temp 0x5956a8. */
+int32_t pt_cmd_7A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, uint8_t *rsp_len)
+{
+    static const char fn[] = "get_panel_temp"; /* 2.3.0.24 ROM 0x7c0abc */
+    static const char join[] = "join in get_panel_temp"; /* 2.3.0.24 ROM 0x7b1d38 */
+    static const char join_c[] = "[pt_protocol_procsr]join in get_panel_temp"; /* 2.3.0.24 ROM 0x774738 */
+    static const char temp[] = "get_panel_temp: temp = %d C"; /* 2.3.0.24 ROM 0x7a62c4 */
+    static const char temp_c[] = "[pt_protocol_procsr]get_panel_temp: temp = %d C"; /* 2.3.0.24 ROM 0x7686a8 */
+
+    PT_LOG0(3, fn, 3528u, join, join_c);
+    if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
+        PT_PARA_NULL(fn, 3531u);
+        return -1;
+    }
+    uint8_t idx = 0;
+    PT_HEADER(rsp, idx, 0x7au, 3u, 1u);
+    const int8_t value = uled_get_panel_temp();
+    PT_LOGN(3, 1, fn, 3544u, temp, temp_c, (int32_t)value);
+    rsp[idx++] = (uint8_t)value;
+    *rsp_len = idx;
+    return 0;
+}
+#endif
+
 /* cmd 0x65 set_onboarding_status: payload[4] in {0, 1} -> onboarding KVDB
  * entry 0. Status 0 ok, 1 persist failed, 3 invalid value. */
 /* 2.3.0.24 stock set_onboarding_status 0x595800. */
