@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "Corrected 2.2.7.14 teleprompt CLI function boundary and restored its following legalregulatory handler in the maintained Apollo symbol table.",
+  "input_pins": {
+    "new_runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "old_runtime_image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+    "maintained_symbols_sha256_after_correction": "64d78f9fb25f15f871db326437649ad2ff10ab1d24aa14f20122f3f2d06feb48",
+    "named_symbols_sha256_after_correction": "a4dd0a321fa83a102b9c53c8254ce190ce437d510653ed99c08a1991a1c93214",
+    "reviewed_function_delta_sha256": "376ae5f347473c0395a8f455da5528839195c73f70da39656da9e42636ae1b4c"
+  },
+  "prior_maintained_row": {
+    "address": "0x00587A82",
+    "end": "0x00587E2A",
+    "size": "936",
+    "name": "prvCommand_teleprompt",
+    "stock_sha256": "cdead6b2dea0d51b50b82fd68b7aa66cb4199688cb5cd4cc722e339d7297549c"
+  },
+  "preceding_nonfunction_bytes": {
+    "address": "0x00587A82",
+    "end": "0x00587A88",
+    "hex": "000061646400",
+    "interpretation": "zero padding followed by add NUL string; earlier corrected function delta identifies this as preceding literal pool, not the teleprompt function entry"
+  },
+  "reviewed_rows": [
+    {
+      "address": "0x00587A88",
+      "end": "0x00587E10",
+      "size": "904",
+      "name": "prvCommand_teleprompt",
+      "module": "g2/src/apollo-main/system/x-02-cli-commands/prvCommand_teleprompt.c",
+      "confidence": "Strong",
+      "stock_sha256": "2b96e865583db2832f59f05be7543f6eace97e55567ef5fdbab8e0dce45fc5d5"
+    },
+    {
+      "address": "0x00587E10",
+      "end": "0x00587E2A",
+      "size": "26",
+      "name": "prvCommand_legalregulatory",
+      "module": "g2/src/apollo-main/system/x-02-cli-commands/prvCommand_teleprompt.c",
+      "confidence": "Strong",
+      "stock_sha256": "6212086a8b8142c2026baf5c0e3e0709cbaf581517c4209155bd577d124e3f01"
+    }
+  ],
+  "instruction_evidence": [
+    "0x00587A88 starts with a Thumb register-save prologue; its return is the ldmia.w sp!, {..., pc} at 0x00587E0C.",
+    "0x00587E10 starts with a Thumb push {r7, lr} and returns at 0x00587E28 with pop {r1, pc}.",
+    "The 26-byte legalregulatory handler mirrors the old release function at 0x005827B6..0x005827D0 with relocated external calls."
+  ],
+  "limits": [
+    "The earlier versions/2.2.7.14/functions.tsv and PROGRESS.md already identify these two functions; this applies their correction to the maintained symbol table and checks stock bytes.",
+    "The six preceding bytes are retained as a gap between function rows.",
+    "No complete pseudocode review, C-source equivalence, simulator boot, or hardware verification is claimed."
+  ]
+}

@@ -125,6 +125,15 @@ span is contiguous within its aggregate, ends in a Thumb return, and
 matches the stock bytes.
 [FlashDB and PMIC boundary review](../../evidence/g2-apollo-22714-flashdb-pmic-boundary-review.json)
 
+The maintained 2.2.7.14 teleprompt CLI row started six bytes before its
+actual handler and ran through the following legalregulatory handler.
+The corrected starts are `0x00587A88` and `0x00587E10`, respectively;
+both spans end at their Thumb returns and match the stock image. The
+preceding six bytes `0x00587A82..0x00587A88` remain an explicit data gap.
+This applies the correction already recorded in the version's
+`functions.tsv` and `PROGRESS.md` to the maintained symbol table.
+[Teleprompt boundary review](../../evidence/g2-apollo-22714-teleprompt-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
