@@ -1297,6 +1297,40 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-10 00:27 CST: ANCS stale/duplicate notification filter (_anccAttrHandler, _ancsAnccAttrCback)
+
+- New in 2.3.0.24 (nine functions, starts 0x4d7cd2 to 0x4d8320; read with od230.py, all branch targets and literals
+  resolved): before the complete-notification message for a notify/sched app (stock _anccParseAppAttributes, the
+  tracker's _anccAttrHandler row at 0x4d8530), 0x4d8320 sends missed calls (category 2) to
+  _anccShouldFilterMissedCall 0x4d7ee0 and everything else to _anccShouldFilterNormalNotification 0x4d8130; when
+  either returns 1 the message is not sent (the cache is still cleared and the state machine reset).
+  - Date parse 0x4d7d34: strnlen 15 (0x4d7cd2), 'T' at [8], digit fields via 0x4d7cf8, year 2000..2099, month
+    1..12, day 1..days-in-month (ROM table 31,28,31,...; +1 for February when year % 4 == 0), hour < 24,
+    min/sec < 60, then service_time_calendar_to_epoch_wrapper on an am_hal_rtc_time_t (year - 2000 at +12).
+  - Stale: clock valid (now - 1704067200 < 2398377600, i.e. 2024-01-01 .. 2100-01-01), date < now and
+    now - date >= 1801 s. Missed calls with a bad date are not filtered at all (log line 652); normal added
+    notifications with a bad date skip only the age check (line 734, level 4). The age check applies to event 0
+    (added); event 1 (modified) goes straight to the duplicate check; other events and categories 1/2 (normal
+    path) are never filtered.
+  - Duplicate: CRC32 (audio_ble_radio_crc_local_4d34f8) fingerprint over category, then u16 length + bytes of
+    app id (64), date (16), title (64) [+ subtitle (64), message (512) for normal; 0x4d7e44/0x4d7e82/0x4d809c].
+    Two 64-entry u32 rings after the 0x400 buffer (state +0x75c missed, +0x85c normal; count/head bytes
+    +0x95c..+0x95f; the state grows 0x75c -> 0x960 in ancc_runtime_state.c). The uid is not in the fingerprint.
+  - Logs ported with stock levels, compressed codes and lines 652/664/674 (missed) and 729/734/745 (normal).
+- _ancsAnccAttrCback 0x4d8334 also stores the notification uid (entry +0x18) at cache +0, used by the filter logs.
+- Host check (v230024/scratch/ancsflt/test.c, host cc, the real C file included with stubs): date parse
+  (leap year, bad 'T', month 13, short), fresh at 1800 s vs stale at 1801 s, duplicate, modified-same-content,
+  bad date normal/missed, stale/duplicate missed, call categories, removed event, clock unset, ring cap 64: all as
+  read from the stock code.
+- Note: the previous section's "0x4d7cd2..0x4d8332" range should read "starts 0x4d7cd2 to 0x4d8320".
+- logchk 230 (scratch/logchk-a96.txt): 31 bad / 1648 good (the new filter lines match stock).
+- Tracker (track6-aw vs track6-av): changed-done 451 -> 453, changed-todo 44 -> 42; added units covered 78 -> 79.
+  All ANCC rows are now done.
+- Bar u39 (00:26-00:32 CST, log v230024/bar-u39.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

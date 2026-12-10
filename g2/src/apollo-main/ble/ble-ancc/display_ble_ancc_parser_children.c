@@ -48,6 +48,7 @@ static void ancc_copy_cstr(uint8_t *dst,uint16_t cap,const uint8_t *src,uint16_t
     audio_queue_copy_bytes(dst,src,len);
     dst[len]=0u;
 }
+/* 2.3.0.24 0x4d8334 (_ancsAnccAttrCback): also stores the notification uid at cache +0 for the ANCS filter. */
 /* 2.2.7.14 0x4c3320 _ancsAnccAttrCback: every attribute copy is bounded by its
  * cache field (app id 64, title/subtitle 64, message 512, date 16). */
 void audio_ble_ancc_attr_callback_4bf06c(uint8_t *active){
@@ -59,6 +60,11 @@ void audio_ble_ancc_attr_callback_4bf06c(uint8_t *active){
         uint32_t n=g2_log_module_length((const char *)(s+0x31cu));
         ancc_copy_cstr(cache+8u,64u,s+0x31cu,(uint16_t)n);
         uint32_t index=rd16(active);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        /* the ANCS filter logs the notification uid from cache +0 */
+        cache[0u]=active[0x18u+index*12u];cache[1u]=active[0x19u+index*12u];
+        cache[2u]=active[0x1au+index*12u];cache[3u]=active[0x1bu+index*12u];
+#endif
         cache[4u]=active[0x16u+index*12u];
         cache[5u]=active[0x14u+index*12u];
         if((cache[5u]==0u||cache[5u]==1u)&&s[0x31cu]!=0u){
