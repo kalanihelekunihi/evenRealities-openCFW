@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed three 2.2.7.14 Apollo FlashDB and PMIC aggregates; this checks function boundaries and stock bytes, not complete pseudocode or C-source equivalence.",
+  "input_pins": {
+    "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "maintained_symbols_sha256_after_split": "1176bf7c2a8d95b5a59ab012d83fa7b4e95dc34ffde4869e3dc2069bdb5d6c0a",
+    "named_symbols_sha256": "82e7752cea4149c4be2f37f1bdeae560d948892ecf5243aa08507eb76f8f6807",
+    "prior_census_evidence": "g2/evidence/g2-apollo-22714-symbol-census-delta.json"
+  },
+  "aggregates": [
+    {
+      "prior_maintained_row": {
+        "address": "0x005469F8",
+        "end": "0x00546AA6",
+        "size": 174,
+        "name": "FUN_005469f8",
+        "stock_sha256": "33622ee34924cb57d08c50f7951b0c44b126605c18a5d5e3d107cdba7c530a50"
+      },
+      "reviewed_rows": [
+        {
+          "address": "0x005469F8",
+          "end": "0x00546A2C",
+          "size": 52,
+          "name": "flashdb_trace_window_take",
+          "module": "g2/src/apollo-main/drivers/flash/fal-norflash/fal-norflash-read.c",
+          "confidence": "Strong",
+          "stock_sha256": "9bcb3ebf186b2bb4b2df20b26128075f41e1b9e1fb9f56fffd95f67a18ad3997",
+          "terminal_return_address": "0x00546A2A"
+        },
+        {
+          "address": "0x00546A2C",
+          "end": "0x00546A70",
+          "size": 68,
+          "name": "flashdb_trace_op_error",
+          "module": "g2/src/apollo-main/drivers/flash/fal-norflash/fal-norflash-read.c",
+          "confidence": "Strong",
+          "stock_sha256": "88eb9e96a3878610cf9db63613ccb84c795f654c317394a781a2e009f9c95884",
+          "terminal_return_address": "0x00546A6E"
+        },
+        {
+          "address": "0x00546A70",
+          "end": "0x00546AA6",
+          "size": 54,
+          "name": "flashdb_trace_kv_error",
+          "module": "g2/src/apollo-main/drivers/flash/fal-norflash/fal-norflash-read.c",
+          "confidence": "Strong",
+          "stock_sha256": "d79ba0d8b041a6a70c94e6cb1fc8a598472a08976776459e66a50850df346c07",
+          "terminal_return_address": "0x00546AA4"
+        }
+      ]
+    },
+    {
+      "prior_maintained_row": {
+        "address": "0x00564336",
+        "end": "0x00564376",
+        "size": 64,
+        "name": "FUN_00564336",
+        "stock_sha256": "d7a1f2dba3d4f8f637fd8e6ee97460c418ad00c276ce388d3279c83fe6bc22c1"
+      },
+      "reviewed_rows": [
+        {
+          "address": "0x00564336",
+          "end": "0x00564346",
+          "size": 16,
+          "name": "npmx_charger_cold_temperature_set",
+          "module": "third-party/upstream/npmx/drivers/src/npmx_charger.c",
+          "confidence": "Inferred",
+          "stock_sha256": "efb0e0eb53cbb664146907017cd4dd803f6f00167feee2e864c96a2efa4e5ba7",
+          "terminal_return_address": "0x00564344"
+        },
+        {
+          "address": "0x00564346",
+          "end": "0x00564356",
+          "size": 16,
+          "name": "npmx_charger_cool_temperature_set",
+          "module": "third-party/upstream/npmx/drivers/src/npmx_charger.c",
+          "confidence": "Inferred",
+          "stock_sha256": "3c0210118b18be6baf4fb444d575aad9042f32343d08534024baa5140da8f8b5",
+          "terminal_return_address": "0x00564354"
+        },
+        {
+          "address": "0x00564356",
+          "end": "0x00564366",
+          "size": 16,
+          "name": "npmx_charger_warm_temperature_set",
+          "module": "third-party/upstream/npmx/drivers/src/npmx_charger.c",
+          "confidence": "Inferred",
+          "stock_sha256": "2582f7c95d5ac0ed099bef19ef719b81dd0c9daa017d287e20faa46717950461",
+          "terminal_return_address": "0x00564364"
+        },
+        {
+          "address": "0x00564366",
+          "end": "0x00564376",
+          "size": 16,
+          "name": "npmx_charger_hot_temperature_set",
+          "module": "third-party/upstream/npmx/drivers/src/npmx_charger.c",
+          "confidence": "Inferred",
+          "stock_sha256": "1deda6c7abddc28ad9cc5c5d73090b6a7c29734e017ba722edc0b08c792e269f",
+          "terminal_return_address": "0x00564374"
+        }
+      ]
+    },
+    {
+      "prior_maintained_row": {
+        "address": "0x00564940",
+        "end": "0x005649F0",
+        "size": 176,
+        "name": "FUN_00564940",
+        "stock_sha256": "82df746f88358470eb8e347d69c8511eef3022ad2c0b4f6e8ba849c6e0cd2409"
+      },
+      "reviewed_rows": [
+        {
+          "address": "0x00564940",
+          "end": "0x00564994",
+          "size": 84,
+          "name": "npmx_adc_ntc_meas_interval_set",
+          "module": "third-party/upstream/npmx/drivers/src/npmx_adc.c",
+          "confidence": "Inferred",
+          "stock_sha256": "968718520de5609ab410ff3b92526a600073a53208637ecd7d32ca6474b01477",
+          "terminal_return_address": "0x00564992"
+        },
+        {
+          "address": "0x00564994",
+          "end": "0x005649F0",
+          "size": 92,
+          "name": "npmx_adc_die_temp_meas_interval_set",
+          "module": "third-party/upstream/npmx/drivers/src/npmx_adc.c",
+          "confidence": "Inferred",
+          "stock_sha256": "b23799236b2fe093ba38f5bdca3a4b87a76f33c6fe1bcfba979c609a62fc96fb",
+          "terminal_return_address": "0x005649EE"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "aggregates": 3,
+    "rows": 9,
+    "prior_generated_only_starts_resolved": 6
+  },
+  "limits": [
+    "Function names and modules follow the previously prepared named table; no independent full-firmware pseudocode review is claimed.",
+    "No source C, source-only simulator boot, or hardware verification is claimed."
+  ]
+}

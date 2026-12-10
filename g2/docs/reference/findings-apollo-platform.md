@@ -117,6 +117,14 @@ the complete word at `0x004BB224..0x004BB228`, and
 span hashes to the stock image and contains a terminal return.
 [BLE tail boundary review](../../evidence/g2-apollo-22714-ble-tail-boundary-review.json)
 
+Three smaller 2.2.7.14 aggregates have been split into nine functions:
+three FlashDB trace-window functions at `0x005469F8..0x00546AA6`, four
+PMIC charger-temperature setters at `0x00564336..0x00564376`, and two
+PMIC ADC interval setters at `0x00564940..0x005649F0`. Every recorded
+span is contiguous within its aggregate, ends in a Thumb return, and
+matches the stock bytes.
+[FlashDB and PMIC boundary review](../../evidence/g2-apollo-22714-flashdb-pmic-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
