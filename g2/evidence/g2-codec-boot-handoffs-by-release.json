@@ -13,7 +13,7 @@
     "emulator": "qemu-cskyv2 8.2.94",
     "cpu": "ck804ef",
     "upstream_commit": "3287d345c7f5d60d5c8774d90752f5f710744f85",
-    "guest_sha256": "182569caa2af6f75aaf31c828a077b7937d50cc6ed514aad68c5a81034604e88"
+    "guest_sha256": "52306f555ba676949f775fa20394b07dc2c65f500541edaf10eadff24e6a1623"
   },
   "conditions": {
     "alternate_marker": "0xaabbccdd",
@@ -501,6 +501,318 @@
       ]
     }
   ],
+  "stage2_marker_writers": {
+    "cases": 24,
+    "guest_sha256": "e1fff2f2151b1b14257729465ac2e94009b647046cf941ae9fbf8a02bf66e3bd",
+    "model": "Native writer bodies run from the stock XIP and SRAM images. Logging, cache maintenance and reboot are returnable hooks. Only the marker store and call arguments are observed.",
+    "identities": {
+      "2.2.6.10": [
+        {
+          "image": "A XIP",
+          "image_sha256": "49c9aed0126493220a3e48827c267d5e94f64d51d9ede0ccc3e84b8946744584",
+          "native_function_span": [
+            "0x10207a80",
+            "0x10207ab8"
+          ],
+          "native_function_sha256": "19ac26a553c14b061873c9346ce4f7176383ddd79c5b9ad2046b0b8fe76c8ef9",
+          "modeled_calls": [
+            "0x10206c24",
+            "0x10025664",
+            "0x102067b8"
+          ],
+          "cases": [
+            {
+              "before": "0x0",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdd",
+              "after": "0x0",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdc",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            }
+          ]
+        },
+        {
+          "image": "B SRAM",
+          "image_sha256": "d23fb40126b434e3c47a605997d25210a3cb80302bad7d6c302aaf790627a941",
+          "native_function_span": [
+            "0x1000aad0",
+            "0x1000ab10"
+          ],
+          "native_function_sha256": "830a18e01a28caafc63831f7481d6b181261c13a3e7f650f0c33d7beb99974c5",
+          "modeled_calls": [
+            "0x10009934",
+            "0x10004e74",
+            "0x10008868"
+          ],
+          "cases": [
+            {
+              "before": "0x0",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdd",
+              "after": "0x0",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdc",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            }
+          ]
+        }
+      ],
+      "2.4.0.24": [
+        {
+          "image": "A XIP",
+          "image_sha256": "658bf13c186d32835ecb34f16983f990cbe2f72e86d3cd73ba9592c4c7df33ba",
+          "native_function_span": [
+            "0x10207a80",
+            "0x10207ab8"
+          ],
+          "native_function_sha256": "19ac26a553c14b061873c9346ce4f7176383ddd79c5b9ad2046b0b8fe76c8ef9",
+          "modeled_calls": [
+            "0x10206c24",
+            "0x10025664",
+            "0x102067b8"
+          ],
+          "cases": [
+            {
+              "before": "0x0",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdd",
+              "after": "0x0",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdc",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            }
+          ]
+        },
+        {
+          "image": "B SRAM",
+          "image_sha256": "aa2b6e24a387ded3626b2e7fb4a02d5261dcfa937870783cf8d1ec90c80b4f20",
+          "native_function_span": [
+            "0x1000aad0",
+            "0x1000ab10"
+          ],
+          "native_function_sha256": "c200f641cf9cd539eb815247106a7848913a79ab3bd64178ef6c01ee1628bff7",
+          "modeled_calls": [
+            "0x10009934",
+            "0x10004e74",
+            "0x10008868"
+          ],
+          "cases": [
+            {
+              "before": "0x0",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdd",
+              "after": "0x0",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdc",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            }
+          ]
+        }
+      ],
+      "2.4.1.4": [
+        {
+          "image": "A XIP",
+          "image_sha256": "1055c349c4f5b6b0a0166749d83ae527cf912d3293e3ea77b41b6a46cb64dc27",
+          "native_function_span": [
+            "0x10207af8",
+            "0x10207b30"
+          ],
+          "native_function_sha256": "6b30707878ecaf5dfea8539671deca1563fcc3a43c5f14c232860296425045b4",
+          "modeled_calls": [
+            "0x10206c9c",
+            "0x10025664",
+            "0x10206830"
+          ],
+          "cases": [
+            {
+              "before": "0x0",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdd",
+              "after": "0x0",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdc",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            }
+          ]
+        },
+        {
+          "image": "B SRAM",
+          "image_sha256": "de2feb6e60f6de89333d944e215a95875191745d0ca9463d8cf980b50750f54f",
+          "native_function_span": [
+            "0x1000aad0",
+            "0x1000ab10"
+          ],
+          "native_function_sha256": "c200f641cf9cd539eb815247106a7848913a79ab3bd64178ef6c01ee1628bff7",
+          "modeled_calls": [
+            "0x10009934",
+            "0x10004e74",
+            "0x10008868"
+          ],
+          "cases": [
+            {
+              "before": "0x0",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdd",
+              "after": "0x0",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdc",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            }
+          ]
+        }
+      ],
+      "2.5.0.14": [
+        {
+          "image": "A XIP",
+          "image_sha256": "b9974a9de5f011b28ceed5205878a2ddc1454fb5ad4dab30f9ba70c64f3d5740",
+          "native_function_span": [
+            "0x10207af8",
+            "0x10207b30"
+          ],
+          "native_function_sha256": "6b30707878ecaf5dfea8539671deca1563fcc3a43c5f14c232860296425045b4",
+          "modeled_calls": [
+            "0x10206c9c",
+            "0x10025664",
+            "0x10206830"
+          ],
+          "cases": [
+            {
+              "before": "0x0",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdd",
+              "after": "0x0",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdc",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            }
+          ]
+        },
+        {
+          "image": "B SRAM",
+          "image_sha256": "f8d485b4616cfdd083e0b0c12d0f1dedf3919f2ef1f89a2b9e93baceb09d23af",
+          "native_function_span": [
+            "0x1000aad0",
+            "0x1000ab10"
+          ],
+          "native_function_sha256": "c200f641cf9cd539eb815247106a7848913a79ab3bd64178ef6c01ee1628bff7",
+          "modeled_calls": [
+            "0x10009934",
+            "0x10004e74",
+            "0x10008868"
+          ],
+          "cases": [
+            {
+              "before": "0x0",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdd",
+              "after": "0x0",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            },
+            {
+              "before": "0xaabbccdc",
+              "after": "0xaabbccdd",
+              "cache_address": "0x20033ffc",
+              "cache_bytes": 16,
+              "called_reboot": true
+            }
+          ]
+        }
+      ]
+    },
+    "limits": "These replays exercise the writers directly. They do not establish the hardware cache and reset retention behavior or how often stock enters the alternate route."
+  },
   "release_2_5_0_14_alternate_mismatch": {
     "release": "2.5.0.14",
     "fint_backup_base": "0x2fc6c",
@@ -528,7 +840,7 @@
         "sha256": "6707f5a870487f38a159e75810eba087220afdfbc1755a9574dd72bc1a2c42ee"
       }
     ],
-    "source_guest_sha256": "a77efe8e7805394b239a02c72fe74874aa5e56f06593363ef4aaa9a86ffaa5f9",
+    "source_guest_sha256": "93497365dc8441ced5e2ebf996ae12e4026ddf6f54065235e70fc2d737fbc01d",
     "compiler_note": "The existing BINH B candidate produced an incompatible-pointer-type warning for the boot-info value. No source was changed."
   },
   "limits": [

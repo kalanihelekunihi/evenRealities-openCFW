@@ -163,8 +163,12 @@ alternate read therefore yields `0x10003240` and computes
 The B-normal route reads the packaged length field and copies 83,580
 bytes from `0x32C70`. With the alternate marker, the A loader still
 calls `0x10003100` after the modeled flash reader reports failure.
-Runtime selection of the alternate marker and physical alias behavior
-remain unverified.
+
+In 24 direct CK804EF replays, the stock A and B marker writers cleared
+an existing alternate marker or set it from any of the other tested
+values. Each writer requested a 16-byte cache clean at the marker
+address before calling reboot. Hardware retention across reset and
+physical alias behavior remain unverified.
 [Cross-release boot handoff replays](../../evidence/g2-codec-boot-handoffs-by-release.json)
 
 **IRAM/DRAM alias.** Image B has no stage-2 data-copy loop. Its last 300
