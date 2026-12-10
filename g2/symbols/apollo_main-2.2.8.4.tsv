@@ -4791,7 +4791,11 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00515F8A	0x00515FF0	102	npmx_int_pin_configure	g2-npmx-main-driver	Strong	2.2.8.4: moved from 2.2.7.14 0x00515F66	7e384eaee30819238c9ead9dc74d23db651c17fa4419f06be72574a8ae8096e3
 0x00515FF0	0x00516038	72	watchdog_timer_callback	g2-npmx-main-driver	Strong	2.2.8.4: moved from 2.2.7.14 0x00515FCC	1ca9dd0ad85b93fcc106f6ddb82d6c90db4ec834d99e282f2d23661ee90692da
 0x00516038	0x005160E6	174	vbusin_voltage_callback	g2-npmx-main-driver	Strong	2.2.8.4: moved from 2.2.7.14 0x00516014	d1d25d68c41890c7badc930102ec894f0d5ad3a90c59b368230cbe1e5b0edefc
-0x00516308	0x005164BC	436	FUN_005160c2		Unverified	2.2.8.4: changed from 2.2.7.14 0x005160C2 sim 0.497	6042bf42d16b9be22e1ae47ef0a58204eace9e082c800b4373968413e5616d9f
+0x005160E6	0x00516160	122	FUN_005160e6		Unverified	2.2.8.4: reviewed PMIC callback-region function boundary	ae81e1ba1962ee4198afe08684df11d6b3429fe30c3585482a1dc97e66f76388
+0x00516160	0x0051621E	190	FUN_00516160		Unverified	2.2.8.4: reviewed PMIC callback-region function boundary	e34a62e0c092dc561faad53cae0e3959e5e7b8a36d02f7ed85e09f9a6718f696
+0x0051621E	0x0051626A	76	FUN_0051621e		Unverified	2.2.8.4: reviewed PMIC callback-region function boundary	b7c2717c21779b92e81aa9a3bbf4d9d1c3d877e4ea0b19c09801ba7bb3c84118
+0x0051626C	0x00516306	154	FUN_0051626c		Unverified	2.2.8.4: reviewed PMIC callback-region function boundary	38037bac8e4cad32e5491b76bce1b4b674435d8b178aa81aa77b82af5238299a
+0x00516308	0x005164BC	436	FUN_00516308		Unverified	2.2.8.4: reviewed PMIC callback-region function boundary	6042bf42d16b9be22e1ae47ef0a58204eace9e082c800b4373968413e5616d9f
 0x005164BC	0x00516CF0	2100	npmx_application_configure	g2-npmx-main-driver	Inferred	2.2.8.4: moved from 2.2.7.14 0x00516498	dbdba7055259d2adaede745d84ad706e962fbf8ced5c594afc77cdf987391efe
 0x00516CF0	0x00516D60	112	npmx_watchdog_enable	g2-npmx-main-driver	Strong	2.2.8.4: moved from 2.2.7.14 0x00516CCC	cb7c791b28d103c4bbb7ce2d862df42490824960fc84da0874caa7c250c8397d
 0x00516D60	0x00516D68	8	ble_hci_radio_state_prepare	g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_mode.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00516D3C	49c7a5590c8da608f502b4782f355de331a48f3e5cc64ce3ec74546074142a97

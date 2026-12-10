@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "scope": "Stock Apollo PMIC callback-region function boundaries in 2.2.7.14 and 2.2.8.4",
+  "image_base": "0x00438000",
+  "versions": {
+    "2.2.7.14": {
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "functions": [
+        {
+          "start": "0x005160C2",
+          "end": "0x0051613C",
+          "name": "FUN_005160c2",
+          "stock_sha256": "44c7abf4d99a76efef51ecc9bc0aa992be8d35b934db537166fe7e99aac55799"
+        },
+        {
+          "start": "0x0051613C",
+          "end": "0x005161FA",
+          "name": "FUN_0051613c",
+          "stock_sha256": "74c3595365c473fddfdf622f4ddb6918f2b5591ba7f5e7506d78e99dad07b6e2"
+        },
+        {
+          "start": "0x005161FA",
+          "end": "0x00516246",
+          "name": "FUN_005161fa",
+          "stock_sha256": "b7c2717c21779b92e81aa9a3bbf4d9d1c3d877e4ea0b19c09801ba7bb3c84118"
+        },
+        {
+          "start": "0x00516248",
+          "end": "0x005162E2",
+          "name": "FUN_00516248",
+          "stock_sha256": "38037bac8e4cad32e5491b76bce1b4b674435d8b178aa81aa77b82af5238299a"
+        },
+        {
+          "start": "0x005162E4",
+          "end": "0x00516498",
+          "name": "FUN_005162e4",
+          "stock_sha256": "66c07fb337d3486e25a2ab1eed58b4725f9e31c6bb1247aee49792723095b134"
+        }
+      ],
+      "alignment_gaps": [
+        {
+          "start": "0x00516246",
+          "end": "0x00516248",
+          "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        },
+        {
+          "start": "0x005162E2",
+          "end": "0x005162E4",
+          "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        }
+      ]
+    },
+    "2.2.8.4": {
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "functions": [
+        {
+          "start": "0x005160E6",
+          "end": "0x00516160",
+          "name": "FUN_005160e6",
+          "stock_sha256": "ae81e1ba1962ee4198afe08684df11d6b3429fe30c3585482a1dc97e66f76388"
+        },
+        {
+          "start": "0x00516160",
+          "end": "0x0051621E",
+          "name": "FUN_00516160",
+          "stock_sha256": "e34a62e0c092dc561faad53cae0e3959e5e7b8a36d02f7ed85e09f9a6718f696"
+        },
+        {
+          "start": "0x0051621E",
+          "end": "0x0051626A",
+          "name": "FUN_0051621e",
+          "stock_sha256": "b7c2717c21779b92e81aa9a3bbf4d9d1c3d877e4ea0b19c09801ba7bb3c84118"
+        },
+        {
+          "start": "0x0051626C",
+          "end": "0x00516306",
+          "name": "FUN_0051626c",
+          "stock_sha256": "38037bac8e4cad32e5491b76bce1b4b674435d8b178aa81aa77b82af5238299a"
+        },
+        {
+          "start": "0x00516308",
+          "end": "0x005164BC",
+          "name": "FUN_00516308",
+          "stock_sha256": "6042bf42d16b9be22e1ae47ef0a58204eace9e082c800b4373968413e5616d9f"
+        }
+      ],
+      "alignment_gaps": [
+        {
+          "start": "0x0051626A",
+          "end": "0x0051626C",
+          "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        },
+        {
+          "start": "0x00516306",
+          "end": "0x00516308",
+          "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+        }
+      ]
+    }
+  },
+  "review": [
+    "In each image the first, second, third, and fifth spans begin with a Thumb push saving lr, and each has its own pop-to-pc return. The fourth span is a leaf using floating-point comparisons and returns with bx lr.",
+    "The two-byte gaps before the fourth and fifth spans are alignment, not separate functions.",
+    "Every 2.2.8.4 start and end is 0x24 after its 2.2.7.14 counterpart, and all listed stock byte hashes match the extracted images.",
+    "Function names remain generic because the broad named candidate does not identify five separate providers."
+  ],
+  "limits": [
+    "This local split is not complete pseudocode or C-source proof.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

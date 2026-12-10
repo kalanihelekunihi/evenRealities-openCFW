@@ -238,6 +238,14 @@ spans are `0x00479720..0x00479884` and
 earlier. Each includes its stock data tail up to the next prologue.
 [OTA and bond-record boundary review](../../evidence/g2-apollo-ota-bond-record-boundary-review.json)
 
+The broad PMIC callback region beginning at `0x005160C2` in
+2.2.7.14 resolves into five functions separated by two alignment
+gaps. The corresponding 2.2.8.4 starts are
+`0x005160E6`, `0x00516160`, `0x0051621E`, `0x0051626C`,
+and `0x00516308`. Each boundary is `0x24` later in 2.2.8.4;
+the names remain generic pending semantic review.
+[PMIC callback boundary review](../../evidence/g2-apollo-pmic-callback-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
