@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed 2.2.7.14 Apollo case-state boundary split; not complete pseudocode or source-equivalent firmware.",
+  "input_pins": {
+    "new_runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "old_runtime_image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+    "maintained_symbols_sha256_after_split": "a59f6a2b9e7aab3da6057bcf1bf835c8a8fbc0d337aeddeb1cfefe95ef5171c7",
+    "named_symbols_sha256": "07ec79424880086fd1bfa550ba5251a164d16287a34d5a8d9d4d6d6ad95e7a52",
+    "prior_census_evidence": "g2/evidence/g2-apollo-22714-symbol-census-delta.json"
+  },
+  "prior_maintained_row": {
+    "address": "0x004AE490",
+    "end": "0x004AE4F0",
+    "name": "FUN_004ae490",
+    "stock_sha256": "597579dad06d193ae2cecf9fb95d1e119a0e4c847269c9016d4e4748ede3fede"
+  },
+  "reviewed_rows": [
+    {
+      "address": "0x004AE490",
+      "end": "0x004AE4E8",
+      "size": 88,
+      "name": "box_detect_set_case_info",
+      "confidence": "Strong",
+      "stock_sha256": "31fabe79e8975e7b945cb88736d9b2ed535334246c66f3f3519405fb528fa986",
+      "module": "g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c"
+    },
+    {
+      "address": "0x004AE4E8",
+      "end": "0x004AE4F0",
+      "size": 8,
+      "name": "box_detect_get_soc",
+      "confidence": "Strong",
+      "stock_sha256": "96f578c73978570c25f484cc00b7bab1672290c5935ea9b84a18cbdb38be0261",
+      "module": "g2/src/apollo-main/drivers/a-19-box-detect/box_detect_case_state.c",
+      "prior_release_address": "0x004AC726",
+      "prior_release_stock_sha256": "29e17076bb407da3bd05db0732f93e2b7fb24079dc9e06ffdf5f45a60b80eb55"
+    }
+  ],
+  "instruction_evidence": [
+    "0x004AE490 begins with a Thumb push prologue; 0x004AE4E6 is its pop-to-pc return.",
+    "0x004AE4E8 begins with a literal load, then reads byte zero of the case-state record and returns via bx lr at 0x004AE4EE.",
+    "The new setter compares and writes three case-state bytes at offsets +0,+1,+2; this replaces separate prior-release setters.",
+    "The new getter has the same load-byte-zero/return shape as prior-release 0x004AC726, with a relocated literal pool."
+  ],
+  "limits": [
+    "The new setter name is from the separate named table and its source module reflects historical 2.2.6.10 C; no new 2.2.7.14 source has been implemented.",
+    "The old broad-row census and other boundaries remain independently reviewable.",
+    "No source-only simulator boot or full corpus review is claimed."
+  ]
+}

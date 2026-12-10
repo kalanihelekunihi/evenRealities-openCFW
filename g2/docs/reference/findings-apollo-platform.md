@@ -86,6 +86,21 @@ byte hashes. The broad ranges still need boundary review before the symbol
 census can be corrected; these counts do not establish pseudocode coverage.
 [First-release symbol census delta](../../evidence/g2-apollo-22714-symbol-census-delta.json)
 
+The `0x0047ECC6..0x0047EE12` aggregate has since been reviewed and split
+into `tracepoint_write_state`, `tracepoint_read_state`, and
+`tracepoint_pull_backend_init` in the maintained 2.2.7.14 symbol table.
+Their starts, returns, internal calls, contiguous byte spans, and stock
+hashes support the split. The census counts above describe the table before
+this correction; other differences still require review.
+[Tracepoint boundary review](../../evidence/g2-apollo-22714-tracepoint-boundary-review.json)
+
+The `0x004AE490..0x004AE4F0` aggregate has also been split into the new
+`box_detect_set_case_info` function and the relocated `box_detect_get_soc`
+getter. The setter returns at `0x004AE4E6`; the getter starts at
+`0x004AE4E8`, reads byte zero of the case-state record, and returns at
+`0x004AE4EE`. Both new spans match the authenticated stock image.
+[Case-state boundary review](../../evidence/g2-apollo-22714-case-state-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

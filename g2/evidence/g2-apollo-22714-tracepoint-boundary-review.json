@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed split of one broad 2.2.7.14 Apollo symbol row; this is function-boundary evidence, not complete pseudocode or source equivalence.",
+  "input_pins": {
+    "new_runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "old_runtime_image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+    "maintained_symbols_sha256_after_split": "a59f6a2b9e7aab3da6057bcf1bf835c8a8fbc0d337aeddeb1cfefe95ef5171c7",
+    "named_symbols_sha256": "07ec79424880086fd1bfa550ba5251a164d16287a34d5a8d9d4d6d6ad95e7a52",
+    "prior_census_evidence": "g2/evidence/g2-apollo-22714-symbol-census-delta.json"
+  },
+  "prior_maintained_row": {
+    "address": "0x0047ECC6",
+    "end": "0x0047EE12",
+    "name": "FUN_0047ecc6",
+    "stock_sha256": "5dcf7cc01218a83394556b7d9c46db2ae0540dddd493ce2323e7d599ba73f685"
+  },
+  "reviewed_rows": [
+    {
+      "release": "2.2.7.14",
+      "address": "0x0047ECC6",
+      "end": "0x0047ED2A",
+      "size": 100,
+      "name": "tracepoint_write_state",
+      "confidence": "Inferred",
+      "stock_sha256": "609801bc6972ab3ffbfd92a6ba0f91643865c7b1b2b503d54717e6511e81ed0d",
+      "old_release_address": "0x0047DF28",
+      "old_release_end": "0x0047DF8A",
+      "old_release_stock_sha256": "e30169e00764a22d1fd618a7aec6f85533828e2cd7b58ec1e67e7db957393ae5",
+      "module": "g2/src/apollo-main/system/log/tracepoint-write/tracepoint_write_state_47df28.c"
+    },
+    {
+      "release": "2.2.7.14",
+      "address": "0x0047ED2A",
+      "end": "0x0047ED92",
+      "size": 104,
+      "name": "tracepoint_read_state",
+      "confidence": "Inferred",
+      "stock_sha256": "2f07ec1fba2db99f92ddc0cb541dbdb9d6e4cb62991cc704b167a949b7145628",
+      "old_release_address": "0x0047DF8A",
+      "old_release_end": "0x0047DFEC",
+      "old_release_stock_sha256": "3b0e7de9c006fb6afd55a02a02b2a96954723d37881e5596d7d629f12800aa0b",
+      "module": "g2/src/apollo-main/system/log/tracepoint-read/tracepoint_read_state_47df8a.c"
+    },
+    {
+      "release": "2.2.7.14",
+      "address": "0x0047ED92",
+      "end": "0x0047EE12",
+      "size": 128,
+      "name": "tracepoint_pull_backend_init",
+      "confidence": "Inferred",
+      "stock_sha256": "74be25e6ad3013222a8603c11fc25b0447ffb7e63e32eb5807dc2c5df62f0662",
+      "old_release_address": "0x0047DFEC",
+      "old_release_end": "0x0047E06A",
+      "old_release_stock_sha256": "6a81147a0a9b2e4cb77c59cff40de33e01950c7c33fecff23b3d011be43e94fe",
+      "module": "g2/src/apollo-main/system/log/tracepoint-pull/tracepoint_pull_backend_init_47dfec.c"
+    }
+  ],
+  "instruction_evidence": [
+    "All three starts decode as Thumb push prologues; 0x0047ED26, 0x0047ED90 and 0x0047EE10 are terminal pop-to-pc instructions.",
+    "The middle function has its own entry at 0x0047ED2A and is called from 0x0047EDAC in the third function.",
+    "The third function calls the first from 0x0047EE00; its calls to the file list and CRC functions also target named moved entries.",
+    "Old 2.2.6.10 starts and body control flow were checked by arm-none-eabi-objdump; the first function has a two-byte pad at 0x0047ED28 in the new image."
+  ],
+  "limits": [
+    "Names and boundaries remain Inferred in the source tables pending full independent corpus review.",
+    "This corrects one broad row only. The other generated-versus-maintained differences in the first-release and following-release censuses remain to be reviewed.",
+    "No C source was changed, no source-only firmware build or simulator boot was claimed."
+  ]
+}
