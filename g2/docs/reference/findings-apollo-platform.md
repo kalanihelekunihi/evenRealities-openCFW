@@ -309,6 +309,12 @@ bytes. The previously maintained entries at `0x004D5E48` and
 `0x004D5E6C` candidate was interior too.
 [_Scanf entry boundary review](../../evidence/g2-apollo-scanf-entry-boundary-review.json)
 
+The 2.2.8.4 `draw_letter_cb` begins at
+`0x00545810`, after two alignment bytes, and runs through
+`0x00545B70` including its data tail. Both `0x00545844` and
+`0x00545868` were interior candidate starts.
+[2.2.8.4 draw-letter boundary review](../../evidence/g2-apollo-2284-draw-letter-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
