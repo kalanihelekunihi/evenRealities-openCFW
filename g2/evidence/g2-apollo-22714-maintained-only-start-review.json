@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scope": "Reconciled the two remaining maintained-only Apollo starts from the first stock release comparison, correcting two interior fragments and the layout handler name.",
+  "input_pins": {
+    "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "maintained_symbols_sha256_after_correction": "6c4836d7e52634c5c5b9c893105de34c10a924be6ef410b51f287ceb595d78f5",
+    "named_symbols_sha256": "a4dd0a321fa83a102b9c53c8254ce190ce437d510653ed99c08a1991a1c93214",
+    "prior_census_evidence": "g2/evidence/g2-apollo-22714-symbol-census-delta.json"
+  },
+  "replaced_maintained_rows": [
+    {
+      "address": "0x005930B0",
+      "end": "0x00593156",
+      "name": "teleprompt_action_page_data",
+      "stock_sha256": "a248e4e7a921edc1a8f119e7b23d2c2b3afacfe086620e93708ffafc3a03a02d"
+    },
+    {
+      "address": "0x00593156",
+      "end": "0x00593192",
+      "name": "FUN_00593156",
+      "stock_sha256": "2d1d823266c6f3dba86da02fc4081810fdcc394e9926bfef252aed8931e37cbb"
+    },
+    {
+      "address": "0x005BEBCE",
+      "end": "0x005BEBFC",
+      "name": "FUN_005bebce",
+      "stock_sha256": "c55328235ebada365648107d4f0684d1f0095328a2dd4acebf3613c96a46ca2e"
+    },
+    {
+      "address": "0x005BEBFC",
+      "end": "0x005BEC90",
+      "name": "layout1_refresh_kind3_slots",
+      "stock_sha256": "49c4a8547ccd22c5094c8d1cdc30990557004ccb3f51388f04d0d01bbfa1fd8c"
+    },
+    {
+      "address": "0x005BEC90",
+      "end": "0x005BED6C",
+      "name": "FUN_005bec90",
+      "stock_sha256": "4f14d9d28e3c63e5d43e1117501de84a1893f2549b6a3e1c9dd1021d3a65cf81"
+    }
+  ],
+  "reviewed_rows": [
+    {
+      "address": "0x005930B0",
+      "end": "0x00593192",
+      "size": 226,
+      "name": "teleprompt_action_page_data",
+      "module": "g2/src/apollo-main/app/p-09-teleprompt/teleprompt_fsm_actions.c",
+      "confidence": "Strong",
+      "stock_sha256": "ba7efe3b0d34b7a4331fca8fa96bab53f55df7b29254f8ce6748891223b853c0",
+      "terminal_return_address": "0x00593190",
+      "bytes_after_return": 0
+    },
+    {
+      "address": "0x005BEBCE",
+      "end": "0x005BEBFC",
+      "size": 46,
+      "name": "layout1_refresh_kind3_slots",
+      "module": "g2/src/apollo-main/ui/x-03-watchface/dashboard_watchface_layout1_slots.c",
+      "confidence": "Inferred",
+      "stock_sha256": "c55328235ebada365648107d4f0684d1f0095328a2dd4acebf3613c96a46ca2e",
+      "terminal_return_address": "0x005BEBDA",
+      "bytes_after_return": 32
+    },
+    {
+      "address": "0x005BEBFC",
+      "end": "0x005BED6C",
+      "size": 368,
+      "name": "layout1_set_ble_connected",
+      "module": "g2/src/apollo-main/ui/x-03-watchface/dashboard_watchface_layout1_slots.c",
+      "confidence": "Inferred",
+      "stock_sha256": "94a72235021ef88f63732a4e120f895fe68e0aafa6b01fe46eee4082453c0533",
+      "terminal_return_address": "0x005BED00",
+      "bytes_after_return": 106
+    }
+  ],
+  "candidate_start_census_after_correction": {
+    "maintained_only": [
+      "0x00587E10"
+    ],
+    "ported_only": [
+      "0x00587A82",
+      "0x0058F8DE"
+    ],
+    "interpretation": "The maintained-only start is the verified legalregulatory handler omitted by the heuristic port; both ported-only starts are previously reviewed false positives. No unclassified start remains from this comparison."
+  },
+  "specific_evidence": [
+    "teleprompt_action_page_data begins with push at 0x005930B0 and ends with pop-to-pc at 0x00593190; 0x00593156 is interior arithmetic and branching.",
+    "layout1_refresh_kind3_slots starts with push at 0x005BEBCE; its short body returns before an aligned literal tail ending at 0x005BEBFC.",
+    "layout1_set_ble_connected starts with push at 0x005BEBFC, returns at 0x005BED00, and has a literal tail through 0x005BED6C. 0x005BEC90 is interior code.",
+    "The previously named table assigns the two layout names to their corrected starts; the maintained table had attached refresh_kind3_slots to the following BLE-connected handler."
+  ],
+  "limits": [
+    "Start-address reconciliation is not complete function-boundary, pseudocode, or C-source proof. Other release comparisons still need review.",
+    "The layout spans retain their stock literal/data tails, including one non-pointer constant.",
+    "No source-only simulator boot or hardware test is claimed."
+  ]
+}

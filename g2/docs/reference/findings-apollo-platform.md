@@ -178,6 +178,17 @@ additional functions; this does not resolve the maintained-only starts
 or other symbol-table discrepancies.
 [Final generated-only start review](../../evidence/g2-apollo-22714-final-generated-only-start-review.json)
 
+The last two maintained-only starts from that comparison were interior
+fragments. `teleprompt_action_page_data` runs
+`0x005930B0..0x00593192`, encompassing the old `FUN_00593156` row.
+At `0x005BEBCE..0x005BED6C`, the two layout functions had been
+misnamed and split: the short refresh helper comes first, followed by
+`layout1_set_ble_connected`, which encompasses old `FUN_005bec90`.
+After correction, the only start-set differences are the known
+legalregulatory handler omitted by the heuristic port and its two
+already classified false positives.
+[Maintained-only start review](../../evidence/g2-apollo-22714-maintained-only-start-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The first two boundaries have 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
