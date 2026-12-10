@@ -302,6 +302,13 @@ still unnamed function occupies `0x005D29B0..0x005D2A60`.
 The 2.2.7.14 pair starts `0x38` earlier.
 [Spinbox boundary review](../../evidence/g2-apollo-spinbox-boundary-review.json)
 
+`_Scanf` starts with a full prologue at `0x004D5D90` in 2.2.7.14
+and `0x004D5DB4` in 2.2.8.4, immediately after two alignment
+bytes. The previously maintained entries at `0x004D5E48` and
+`0x004D5E80` were interior parser instructions; the ported
+`0x004D5E6C` candidate was interior too.
+[_Scanf entry boundary review](../../evidence/g2-apollo-scanf-entry-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

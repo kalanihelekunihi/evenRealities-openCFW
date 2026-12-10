@@ -3682,7 +3682,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004D5D64	0x004D5D76	18	scan_get_counted	g2/src/apollo-main/runtime/a-24-iar-dlib/iar_dlib_a24.c	Strong	2.2.8.4: moved from 2.2.7.14 0x004D5D40	523b56a46842457e9195baea9b8f765242c6c38b2ca341e9750782a7826e8c1e
 0x004D5D76	0x004D5D98	34	scan_get_char	g2/src/apollo-main/runtime/a-24-iar-dlib/iar_dlib_a24.c	Strong	2.2.8.4: moved from 2.2.7.14 0x004D5D52	766dd5551d97bc0247cf2a3c6425c8c447bd0bdc4a8d3d9d5c1046f47d1d5809
 0x004D5D98	0x004D5DB2	26	scan_unget_char	g2/src/apollo-main/runtime/a-24-iar-dlib/iar_dlib_a24.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x004D5D74	01c31a0debb5238adc3228cb46179632b653a25087127624b3d7d61a94448818
-0x004D5E80	0x004D688E	2574	_Scanf	iar-dlib	Inferred	2.2.8.4: changed from 2.2.7.14 0x004D5E48 sim 0.995	77caa6aef42a456718ef6070ae881523d959cd147f1c10635f68d6acf6b0425b
+0x004D5DB4	0x004D688E	2778	_Scanf	iar-dlib	Inferred	2.2.8.4: reviewed full Scanf entry and stock span	4b9000750227fae3dbd4922521e582a81f364b978d4ad5574293fe088180c02a
 0x004D688E	0x004D68D4	70	scan_set_contains	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x004D686A	154d24d2cf8f15fed12b16d091a734a70d216ceda6fabb0978cadb522139a2c2
 0x004D68D4	0x004D6AE0	524	getstr	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	2.2.8.4: moved from 2.2.7.14 0x004D68B0 sim 0.993	7af5b3a098135b92de98f371a2d965bd58fefc8fd3d188cbdc37f7908e7407bb
 0x004D6AE0	0x004D6BBC	220	dmSecHciHandler	packetcraft-cordio-dm-sec	Strong	2.2.8.4: moved from 2.2.7.14 0x004D6ABC	7b575b655fee5a867220a8da81f35d829945e1cfea428d0234a204cdc9e342a1

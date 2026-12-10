@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "scope": "Stock Apollo _Scanf entry boundary in 2.2.7.14 and 2.2.8.4",
+  "image_base": "0x00438000",
+  "versions": {
+    "2.2.7.14": {
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "function": {
+        "start": "0x004D5D90",
+        "end": "0x004D686A",
+        "name": "_Scanf",
+        "stock_sha256": "76a68f4aad63a4c3d52d2f62a4679f070dbbc97a0e521fce3995b121a3472bf1"
+      },
+      "preceding_alignment_gap": {
+        "start": "0x004D5D8E",
+        "end": "0x004D5D90",
+        "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+      },
+      "rejected_interior_start": "0x004D5E48"
+    },
+    "2.2.8.4": {
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "function": {
+        "start": "0x004D5DB4",
+        "end": "0x004D688E",
+        "name": "_Scanf",
+        "stock_sha256": "4b9000750227fae3dbd4922521e582a81f364b978d4ad5574293fe088180c02a"
+      },
+      "preceding_alignment_gap": {
+        "start": "0x004D5DB2",
+        "end": "0x004D5DB4",
+        "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+      },
+      "rejected_interior_start": "0x004D5E80"
+    }
+  },
+  "review": [
+    "The preceding scan_unget_char helper returns before a two-byte alignment gap. _Scanf begins with push.w and a 0x68-byte stack allocation at 0x004D5D90 in 2.2.7.14 and 0x004D5DB4 in 2.2.8.4.",
+    "The earlier candidate and maintained starts in the 0x004D5E00 range are interior comparisons and branches in the same parser; the function continues to the existing end.",
+    "The 2.2.8.4 prologue and all subsequent code in this region are 0x24 after 2.2.7.14."
+  ],
+  "limits": [
+    "This corrects the entry boundary; it does not establish complete pseudocode or C-source proof.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
