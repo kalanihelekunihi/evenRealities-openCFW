@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.9.22 Apollo Korean plural callback boundary",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x004629EA",
+    "end": "0x004629EE",
+    "name": "ko_plural_fn",
+    "stock_sha256": "8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40",
+    "instructions": [
+      "movs r0, #5",
+      "bx lr"
+    ]
+  },
+  "review": [
+    "The four-byte callback has its own return between the ja and zh_cn plural callbacks.",
+    "Its bytes match the reviewed 2.2.8.4 ko_plural_fn stub and the adjacent release diff maps the old function to this address."
+  ],
+  "limits": [
+    "This resolves one local start, not whole-image pseudocode or source completeness.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

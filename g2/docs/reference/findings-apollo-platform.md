@@ -332,6 +332,12 @@ truncates data tails. All 9,742 maintained spans match stock bytes;
 this is a local census reconciliation, not whole-firmware coverage.
 [Reviewed 2.2.8.4 symbol census](../../evidence/g2-apollo-2284-reviewed-symbol-census-delta.json)
 
+The next stock release, 2.2.9.22, also has a separate four-byte
+`ko_plural_fn` callback at `0x004629EA..0x004629EE`. Its maintained
+table had omitted the entry between the Japanese and Chinese
+callbacks.
+[2.2.9.22 Korean plural callback review](../../evidence/g2-apollo-22922-korean-plural-boundary-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`
