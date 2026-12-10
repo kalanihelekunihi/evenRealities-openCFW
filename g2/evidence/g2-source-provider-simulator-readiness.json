@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "scope": "Current source-provider and default Renode boot-input provenance; read-only inspection, no simulator boot claim.",
+  "reference_build": {
+    "report_path": "g2/build/goal-stock-reference-g1-npu-refresh/build-report.json",
+    "report_sha256": "7e7cc55010aa137f243609de7ed8ff81a9b5a0c1a846821854dce60c17af4af3",
+    "provider_mode": "official_blob",
+    "provider_count": 6,
+    "package_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+  },
+  "source_candidate_manifest": {
+    "path": "g2/manifests/g2-2.2.6.10-core-source.json",
+    "sha256": "35d0e79d48014d79077e9c198277242542687e721382af3de3f3211cf706d456",
+    "extends": "g2-2.2.6.10.json",
+    "components": [
+      {
+        "component": "codec",
+        "provider_kind": "official_blob"
+      },
+      {
+        "component": "ble_em9305",
+        "provider_kind": "source_build",
+        "provider_path": "components/em9305/source_overlay/build/firmware_ble_em9305.bin",
+        "provider_exists": false,
+        "source_owned_bytes": 1174,
+        "opaque_base_bytes": 210584,
+        "generated_patch_site_bytes": 1102,
+        "generated_container_bytes": 124
+      },
+      {
+        "component": "touch",
+        "provider_kind": "official_blob"
+      },
+      {
+        "component": "case",
+        "provider_kind": "official_blob"
+      },
+      {
+        "component": "apollo_bootloader",
+        "provider_kind": "source_build",
+        "provider_path": "components/bootloader/core_overlay/build/ota_s200_bootloader.bin",
+        "provider_exists": false,
+        "source_owned_bytes": 65715,
+        "opaque_base_bytes": 81279,
+        "generated_patch_site_bytes": 16830
+      },
+      {
+        "component": "apollo_main",
+        "provider_kind": "source_build",
+        "provider_path": "components/apollo_main/core_overlay/build/ota_s200_firmware_ota.bin",
+        "provider_exists": false
+      }
+    ],
+    "verify_exit_code": 1,
+    "verify_error": "openCFW: error: cannot read ble_em9305 provider: [Errno 2] No such file or directory: '/Users/kalani/Repo/evenRealities-openCFW/g2/components/em9305/source_overlay/build/firmware_ble_em9305.bin'"
+  },
+  "manifest_inventory": {
+    "names": [
+      "g2-2.2.6.10-core-source.json",
+      "g2-2.2.6.10.json",
+      "g2-2.2.9.22.json"
+    ],
+    "stock_release_count": 10,
+    "release_matrix_sha256": "73b16af08edb8e11560290518adb862417cac866e6199f67a473382f5304a94a"
+  },
+  "emulator_default": {
+    "root": "/Users/kalani/Repo/g2-firmware-emulator",
+    "lock_path": "firmware.lock.json",
+    "lock_sha256": "9232da2e0fcf69d1897e60a0fea7ad4c47464e77103ae34691105e756da122a5",
+    "release": "s200_v2.2.9.22",
+    "mainapp_path": "artifacts/mainapp.bin",
+    "mainapp_sha256": "f0bf809a51b37ae3288e32025d5899479c427d9e016fdbbedf49acd532ceb0d7",
+    "boot_script_sha256": "3b5c53ff3412bd883a31902bb11a5c1a7ef0b588a2461ca8b266160ab31806a0",
+    "launcher_sha256": "67261d643fc0c7781e9ff4bba190ad5dd787bf93e691ad3e4f352c1c872bcd20",
+    "loads_mainapp_artifact": true
+  },
+  "conclusion": "The byte-identical reference package uses six official blobs. The historical three-provider source overlay cannot be verified because its pre-consolidation output paths are absent. Three manifest files cover two of the ten stock versions. The default emulator main application is the pinned patched 2.2.9.22 input. No current source-only bundle or source-only simulator boot is established.",
+  "limits": [
+    "The source overlay manifest is historical and its source-owned counters are recorded claims, not current artifact measurements.",
+    "This check does not run Renode or establish physical-device behavior."
+  ]
+}

@@ -411,7 +411,17 @@ Other points:
 - **Packaging.** The reference package is still 100% `official_blob`
   (4,300,283 / 4,300,283).
 - **Builds.** No payload has a complete source build (0 of 6 components), and no
-  byte-identical bundle exists.
+  byte-identical source-built bundle exists.
+
+A current provenance check confirms the byte-identical 2.2.6.10 reference
+repack still selects six official-blob providers. The historical
+`g2-2.2.6.10-core-source.json` overlay names three source-build provider
+outputs under removed `g2/components/` paths, so it cannot currently verify.
+The three current manifest files name only two of the ten archived stock
+releases.
+The simulator's default main application is the separately pinned patched
+2.2.9.22 input. None of these runs establishes a source-only simulator boot.
+[Current provider and simulator input audit](../../evidence/g2-source-provider-simulator-readiness.json)
 - **EM archive match.** The EM9305 relocation-normalized archive match covers
   157,122 / 210,888 bytes (74.50%, 1,494 functions). That is archive matching, not
   source recovery.
