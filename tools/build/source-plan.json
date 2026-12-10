@@ -1048,7 +1048,8 @@
         "-ffunction-sections",
         "-fdata-sections",
         "-mfpu=fpv5-sp-d16",
-        "-mfloat-abi=softfp"
+        "-mfloat-abi=softfp",
+        "-I{root}/g2/src/apollo-main/include"
       ],
       "regions": [
         {
@@ -1207,7 +1208,9 @@
         "-ffunction-sections",
         "-fdata-sections",
         "-mfpu=fpv5-sp-d16",
-        "-mfloat-abi=softfp"
+        "-mfloat-abi=softfp",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -1255,7 +1258,8 @@
         "-ffunction-sections",
         "-fdata-sections",
         "-mfpu=fpv5-sp-d16",
-        "-mfloat-abi=softfp"
+        "-mfloat-abi=softfp",
+        "-I{root}/g2/src/apollo-main/include"
       ],
       "regions": [
         {
@@ -2302,7 +2306,9 @@
         "-fdata-sections",
         "-mfpu=fpv5-sp-d16",
         "-mfloat-abi=softfp",
-        "-Os"
+        "-Os",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -11189,7 +11195,9 @@
         "-fno-builtin",
         "-O2",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -11289,7 +11297,9 @@
         "-I{root}/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/port/freertos",
         "-I{root}/third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/wsf/sources/util",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -11670,7 +11680,9 @@
         "-Wextra",
         "-Werror",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -11709,7 +11721,9 @@
         "-Wall",
         "-Wextra",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -11793,7 +11807,9 @@
         "-Wextra",
         "-Werror",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -11945,7 +11961,9 @@
         "-Wextra",
         "-Werror",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -11987,7 +12005,9 @@
         "-Wextra",
         "-Werror",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -12021,7 +12041,9 @@
         "-Wextra",
         "-Werror",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -12253,7 +12275,9 @@
         "-Wextra",
         "-Werror",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -12319,7 +12343,9 @@
         "-Wextra",
         "-Werror",
         "-I{root}/g2/src/apollo-main/include",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -12755,7 +12781,9 @@
         "-I{root}/g2/src/apollo-main/storage/u-02-littlefs-config",
         "-I{root}/g2/src/apollo-main/include/upstream-libc",
         "-I{root}/third-party/upstream/littlefs",
-        "-fshort-enums"
+        "-fshort-enums",
+        "-include",
+        "{root}/g2/src/apollo-main/include/g2_fw_version.h"
       ],
       "regions": [
         {
@@ -13761,7 +13789,8 @@
         "-fno-strict-aliasing",
         "-Wall",
         "-Wextra",
-        "-Werror"
+        "-Werror",
+        "-I{root}/g2/src/em9305/qpc-scheduler"
       ],
       "compiler_path": "{root}/vendor-cache/g2/arc-gnu-2026.03/toolchain/arc_gnu_prebuilt_elf32_le_linux_install/arc-multilib-elf32/bin/arc-elf32-gcc",
       "compiler_sha256": "2e0d1e21ebb287b06bffb95f8caa9e7b58f5680e8e6b13570c762eee6fb37c62",
@@ -13788,14 +13817,6 @@
           "start": 63924,
           "end": 63936,
           "sha256": "b7563065d9b3351e4c7cd2fe6bb2d9c456d0d6b1a23f1de16e7565e95d6c59e8",
-          "evidence": "g2/symbols/ble_em9305.tsv"
-        },
-        {
-          "payload": "g2-em9305",
-          "symbol": "opencfw_em9305_vendor_command_30db24",
-          "start": 47944,
-          "end": 47958,
-          "sha256": "3f4a29a9469e173a438676d9b71e387a65ae9a31f8eed3cbe61a0aa31621f2df",
           "evidence": "g2/symbols/ble_em9305.tsv"
         }
       ]
@@ -13923,7 +13944,8 @@
         "-fno-strict-aliasing",
         "-Wall",
         "-Wextra",
-        "-Werror"
+        "-Werror",
+        "-I{root}/g2/src/em9305/qpc-scheduler"
       ],
       "compiler_path": "{root}/vendor-cache/g2/arc-gnu-2026.03/toolchain/arc_gnu_prebuilt_elf32_le_linux_install/arc-multilib-elf32/bin/arc-elf32-gcc",
       "compiler_sha256": "2e0d1e21ebb287b06bffb95f8caa9e7b58f5680e8e6b13570c762eee6fb37c62",
@@ -13950,22 +13972,6 @@
           "start": 63040,
           "end": 63042,
           "sha256": "5c36fa627b751f9f87419f9e6ed40beb9a3bab13ac1b5ec7506a34d0eb630bc4",
-          "evidence": "g2/symbols/ble_em9305.tsv"
-        },
-        {
-          "payload": "g2-em9305",
-          "symbol": "opencfw_em9305_stock_311ee0",
-          "start": 65284,
-          "end": 65300,
-          "sha256": "ae445ac0459f143e4a4de4d4992b5e1c02a8d8c5b383240a7c81244e23b6a6e0",
-          "evidence": "g2/symbols/ble_em9305.tsv"
-        },
-        {
-          "payload": "g2-em9305",
-          "symbol": "opencfw_em9305_stock_311f70",
-          "start": 65428,
-          "end": 65446,
-          "sha256": "860e1189992c864d58f9f35d0733c5684484bea46fd35ba4d8be4a1acee25d3c",
           "evidence": "g2/symbols/ble_em9305.tsv"
         }
       ]
@@ -15957,7 +15963,8 @@
         "-Wall",
         "-Wextra",
         "-Werror",
-        "-ffunction-sections"
+        "-ffunction-sections",
+        "-I{root}/g2/src/em9305/qpc-scheduler"
       ],
       "compiler_path": "{root}/vendor-cache/g2/arc-gnu-2026.03/toolchain/arc_gnu_prebuilt_elf32_le_linux_install/arc-multilib-elf32/bin/arc-elf32-gcc",
       "compiler_sha256": "2e0d1e21ebb287b06bffb95f8caa9e7b58f5680e8e6b13570c762eee6fb37c62",
@@ -16012,19 +16019,6 @@
             "opencfw_em9305_init_lower_3079c4": 3176900
           },
           "address": 3193328,
-          "binding_evidence": "g2/symbols/ble_em9305.tsv"
-        },
-        {
-          "payload": "g2-em9305",
-          "symbol": "opencfw_em9305_init_lower_307d64",
-          "start": 23944,
-          "end": 23960,
-          "sha256": "38561fc529c82682baff0731b072f5c8ece675e2dbbac44907e0eae4b41e4aee",
-          "evidence": "g2/symbols/ble_em9305.tsv",
-          "bindings": {
-            "opencfw_em9305_init_phy_state_321150": 3281232
-          },
-          "address": 3177828,
           "binding_evidence": "g2/symbols/ble_em9305.tsv"
         },
         {
@@ -16087,7 +16081,8 @@
         "-Wall",
         "-Wextra",
         "-Werror",
-        "-ffunction-sections"
+        "-ffunction-sections",
+        "-I{root}/g2/src/em9305/qpc-scheduler"
       ],
       "compiler_path": "{root}/vendor-cache/g2/arc-gnu-2026.03/toolchain/arc_gnu_prebuilt_elf32_le_linux_install/arc-multilib-elf32/bin/arc-elf32-gcc",
       "compiler_sha256": "2e0d1e21ebb287b06bffb95f8caa9e7b58f5680e8e6b13570c762eee6fb37c62",

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "release": "2.2.6.10",
+  "scope": "Locked stock OTA and hybrid source-provider replay. Whole-firmware source completeness is open.",
+  "bundle": {
+    "file": "g2-openCFW-s200_v2.2.6.10.evenota.bin",
+    "size": 4301227,
+    "sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+  },
+  "source_plan": {
+    "path": "tools/build/source-plan.json",
+    "sha256": "5a5920bfd3c7ce6bf04cb96c98bd1d8eed333b88c50420912e8945562ff36e97",
+    "previous_sha256": "d66e3ff67c08c59e384e88f6e1121ee7633050df99fd47aaeafabbeb820cff41",
+    "compiled_units": 147
+  },
+  "payloads": {
+    "g2-apollo-bootloader": {
+      "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+      "bytes": 148599,
+      "source_built_bytes": 34,
+      "exact_source_regions": 6
+    },
+    "g2-apollo-main": {
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863",
+      "bytes": 3523396,
+      "source_built_bytes": 654,
+      "exact_source_regions": 106
+    },
+    "g2-case": {
+      "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+      "bytes": 55784,
+      "source_built_bytes": 58,
+      "exact_source_regions": 3
+    },
+    "g2-codec": {
+      "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+      "bytes": 326092,
+      "source_built_bytes": 1216,
+      "exact_source_regions": 70
+    },
+    "g2-em9305": {
+      "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+      "bytes": 211948,
+      "source_built_bytes": 118,
+      "exact_source_regions": 23
+    },
+    "g2-touch": {
+      "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+      "bytes": 34464,
+      "source_built_bytes": 7090,
+      "exact_source_regions": 104
+    }
+  },
+  "provenance_counts": {
+    "c_compiled_executable": 7140,
+    "assembly_source_executable": 0,
+    "compiled_non_executable_data": 696,
+    "compiled_unclassified": 1334,
+    "pulled_executable_confirmed": 4660,
+    "pulled_non_executable_confirmed": 786963,
+    "pulled_compressed_initializers": 20300,
+    "pulled_unclassified": 3479190,
+    "generated_non_executable_container": 944
+  },
+  "unqualified_regions_retained_from_stock": [
+    {
+      "symbol": "opencfw_em9305_vendor_command_30db24",
+      "start": 47944,
+      "end": 47958,
+      "sha256": "3f4a29a9469e173a438676d9b71e387a65ae9a31f8eed3cbe61a0aa31621f2df",
+      "reason": "14-byte candidate now requires an unqualified RAM relocation."
+    },
+    {
+      "symbol": "opencfw_em9305_stock_311ee0",
+      "start": 65284,
+      "end": 65300,
+      "sha256": "ae445ac0459f143e4a4de4d4992b5e1c02a8d8c5b383240a7c81244e23b6a6e0",
+      "reason": "16-byte candidate now requires two unqualified RAM relocations."
+    },
+    {
+      "symbol": "opencfw_em9305_stock_311f70",
+      "start": 65428,
+      "end": 65446,
+      "sha256": "860e1189992c864d58f9f35d0733c5684484bea46fd35ba4d8be4a1acee25d3c",
+      "reason": "12-byte candidate for an 18-byte stock span also needs a RAM relocation."
+    },
+    {
+      "symbol": "opencfw_em9305_init_lower_307d64",
+      "start": 23944,
+      "end": 23960,
+      "sha256": "38561fc529c82682baff0731b072f5c8ece675e2dbbac44907e0eae4b41e4aee",
+      "reason": "22-byte candidate for a 16-byte stock span also needs RAM relocations."
+    }
+  ],
+  "source_checks": {
+    "core_test": {
+      "suites": 39,
+      "tests_run": 224,
+      "skips": 6
+    },
+    "hybrid_tool_tests": 29,
+    "reference_repack_matches_stock": true,
+    "manifest_check_passed": true
+  },
+  "pinned_hal_header_replay": {
+    "pinned_header_sha256": "54ce1a2242e3d48ca14ad6f49c14e28667975314f7ef06f071f362404afb073f",
+    "symbols": [
+      "am_hal_triple_read"
+    ]
+  },
+  "simulator": {
+    "scope": "Apollo boot and app with synthetic peripherals, stock controller payload and NOR fixture.",
+    "virtual_seconds": 8,
+    "fields": {
+      "INITIAL_BOOTLOADER_PC": "0x43291a",
+      "END_PC": "0x44adfa",
+      "CFSR": "0x00000000",
+      "HFSR": "0x00000000",
+      "HOST_PACKET_COUNT": "0x0000003A",
+      "UNSUPPORTED_COUNT": "0x00000000",
+      "OTAPOINTER_AFTER_8S": "0x00000000"
+    },
+    "advertising": 1,
+    "display_hashes": [
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+      "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    ],
+    "runtime_sha256": "8abfa96c8fefd282ef953b1afb9e136bd19751e6b96dc79a80733e4fe4980133"
+  }
+}
