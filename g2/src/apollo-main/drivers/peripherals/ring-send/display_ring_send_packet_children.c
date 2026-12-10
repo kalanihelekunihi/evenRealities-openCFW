@@ -55,15 +55,23 @@ int32_t audio_uart_ring_touch_ack_47263c(const uint8_t *packet) {
     }
     return 0;
 }
+/* 2.3.0.24 RING_CmdTouchUpdata 0x47911a: touch type 10, line 505. */
 int32_t audio_uart_ring_touch_report_47269e(const uint8_t *packet,uint16_t length) {
     if(packet==0)return -1;
     if(length>7u) {
         uint32_t tick=word(packet+7u);
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        /* 2.3.0.24 0x479132: type 10 skips the 100 ms debounce and leaves the last tick alone. */
+        if(packet[4]!=8u && packet[4]!=10u && audio_uart_ring_touch_tick!=0u &&
+           tick-audio_uart_ring_touch_tick<100u)return 0;
+        if(packet[4]!=10u)audio_uart_ring_touch_tick=tick;
+#else
         if(packet[4]!=8u && audio_uart_ring_touch_tick!=0u &&
            tick-audio_uart_ring_touch_tick<100u)return 0;
         audio_uart_ring_touch_tick=tick;
+#endif
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,touch_fn,500u,touch_fmt,tick,packet[4]);
+            audio_log_extended(4u,module,path,touch_fn,G2_FW_SINCE(2, 3, 0, 24, 505u, 500u),touch_fmt,tick,packet[4]);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10800000u,touch_short,touch_short,tick,packet[4]);
     }
@@ -75,16 +83,20 @@ int32_t audio_uart_ring_touch_report_47269e(const uint8_t *packet,uint16_t lengt
         case 4u: audio_uart_ring_touch_event_4c5916(4u,5u,packet[5],packet[6]);break;
         case 5u: audio_uart_ring_touch_event_4c5916(4u,4u,packet[5],packet[6]);break;
         case 8u: audio_uart_ring_touch_event_4c5916(4u,14u,0u,0u);break; case 9u: if(G2_FW_AT_LEAST(2, 2, 9, 22)) audio_uart_ring_touch_event_4c5916(4u,17u,0u,0u);break; /* 2.2.9.22 0x47829a adds type 9 -> event 17 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        case 10u: audio_uart_ring_touch_event_4c5916(4u,13u,0u,0u);break; /* 2.3.0.24 0x479242: type 10 -> event 13 */
+#endif
         default:break;
         }
     }
     return 0;
 }
+/* 2.3.0.24 RING_CmdBatteryReport 0x479256: lines 570/582 only. */
 int32_t audio_uart_ring_device_report_4727aa(const uint8_t *packet,uint16_t length) {
     if(packet==0)return -1;
     if(length<6u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,battery_fn,G2_FW_SINCE(2, 2, 9, 22, 0x230u, 0x22bu),battery_invalid,length);
+            audio_log_extended(2u,module,path,battery_fn,G2_FW_SINCE(2, 3, 0, 24, 570u, G2_FW_SINCE(2, 2, 9, 22, 0x230u, 0x22bu)),battery_invalid,length);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,battery_invalid_short,battery_invalid_short,length);
         return -1;
@@ -92,12 +104,13 @@ int32_t audio_uart_ring_device_report_4727aa(const uint8_t *packet,uint16_t leng
     uint8_t event[8]={4u,0u,2u,0u,packet[4],packet[5],0u,0u};
     audio_ble_device_manager_send(event);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,battery_fn,G2_FW_SINCE(2, 2, 9, 22, 0x23cu, 0x237u),battery_recv,packet[4],packet[5]);
+        audio_log_extended(3u,module,path,battery_fn,G2_FW_SINCE(2, 3, 0, 24, 582u, G2_FW_SINCE(2, 2, 9, 22, 0x23cu, 0x237u)),battery_recv,packet[4],packet[5]);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c800000u,battery_recv_short,battery_recv_short,
                                     packet[4],packet[5]);
     return 0;
 }
+/* 2.3.0.24 RING_CmdWearStatus 0x47935e: lines 606/610 only. */
 void audio_uart_ring_wear_report_4728b2(const uint8_t *packet) {
     uint8_t worn=packet[4]!=0u;
     if(worn==audio_uart_ring_worn)return;
@@ -105,14 +118,14 @@ void audio_uart_ring_wear_report_4728b2(const uint8_t *packet) {
     if(worn!=0u) {
         audio_uart_ring_wear_tick=g2_flashdb_candidate_tick();
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,wear_fn,G2_FW_SINCE(2, 2, 9, 22, 0x254u, 0x24fu),wear_on);
+            audio_log_extended(3u,module,path,wear_fn,G2_FW_SINCE(2, 3, 0, 24, 606u, G2_FW_SINCE(2, 2, 9, 22, 0x254u, 0x24fu)),wear_on);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0c000000u,wear_on_short,wear_on_short);
     } else if(audio_uart_ring_wear_tick!=0u) {
         uint32_t duration=g2_flashdb_candidate_tick()-audio_uart_ring_wear_tick;
         audio_uart_ring_wear_persist_48eb32(0x60102u,1u,&duration);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,wear_fn,G2_FW_SINCE(2, 2, 9, 22, 0x258u, 0x253u),wear_duration,duration);
+            audio_log_extended(3u,module,path,wear_fn,G2_FW_SINCE(2, 3, 0, 24, 610u, G2_FW_SINCE(2, 2, 9, 22, 0x258u, 0x253u)),wear_duration,duration);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0c400000u,wear_duration_short,wear_duration_short,duration);
         audio_uart_ring_wear_tick=0u;

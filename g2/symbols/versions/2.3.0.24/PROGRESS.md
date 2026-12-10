@@ -819,3 +819,17 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## 2026-12-09 19:35 CST: ring service (touch type 10, battery/wear/dispatcher lines)
+
+- RING_CmdTouchUpdata 0x47911a: touch type 10 skips the 100 ms debounce (0x479132) and does not update the last
+  touch tick. It maps to input event 13 (0x479242). The log line moves 500 -> 505.
+- RING_CmdBatteryReport 0x479256 (lines 570/582), RING_CmdWearStatus 0x47935e (606/610) and RING_CmdPackageParse
+  0x479440 (641..712, +10): lines only. Call graphs and the dispatch are unchanged.
+- The edit script is v230024/edits/e16a.py; the line check on all four functions is OK.
+- Tracker (track6-ad): changed-todo 234 -> 232, changed-done 233 -> 235, const-todo 88 -> 86, const-done
+  65 -> 67. No ring-service rows are left.
+- Bar u24 (19:29-19:44 CST, log v230024/bar-u24.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
