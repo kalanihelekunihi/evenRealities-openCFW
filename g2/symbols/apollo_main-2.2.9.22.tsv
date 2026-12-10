@@ -3152,7 +3152,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004C76AC	0x004C770A	94	AttcWriteReq	packetcraft-cordio-attc-proc	Strong	2.2.9.22: moved from 2.2.8.4 0x004B7C80	bb9e83beb201a7a97be230a8103c4cc958491eb2852e1fb38b55f69c8b5c191b
 0x004C770A	0x004C7748	62	AttcMtuReq	packetcraft-cordio-attc-proc	Strong	2.2.9.22: moved from 2.2.8.4 0x004B7CDE	19864633636849377adb0d6c41717970f9651fd33d227428254b332f7e8807ab
 0x004C7748	0x004C78FC	436	AttcIndConfirm	packetcraft-cordio-attc-proc	Inferred	2.2.9.22: changed from 2.2.8.4 0x004B7D1C sim 0.877	b28c1bd4c00b18e77b32a929956ad1aa9027010e4f60c6c3dcff02a4e439a937
+0x004C78FC	0x004C7926	42	ble_comm_mic_fail_class	g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BB24C	953698dc706394f3021f457ea86438cb385a7b0157a938a614e6d0906384e196
 0x004C7926	0x004C79F2	204	FUN_004c7926		Unverified	2.2.9.22: added (new-body)	00ccf67debd4d085f7a8eb24810d7c63bfc22b19b43945fa49a8e7a844bee7b7
+0x004C79F2	0x004C7A08	22	ble_comm_mic_fail_release	g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BB338	b17a0aec6cdccce88449753660724d09fd8165a4768af91eaf71537ffde1abb8
+0x004C7A08	0x004C7A1E	22	ble_comm_link_of_conn	g2/src/apollo-main/ble/ble-comm/display_ble_comm_proc_msg.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BB34E	ec259b415bf9c05b7c6f790210ade03642d0564cbad1318f3a14baf2158fa60c
 0x004C7A1E	0x004C7A32	20	bleSubsystemInit	g2-app-ble-startup	Strong	2.2.9.22: moved from 2.2.8.4 0x004BB364	bb609214288765b529595ef820777013c04591e065cb2ebbbe37206909bac1f8
 0x004C7A32	0x004C7A96	100	bleDmCback	g2-app-ble-startup	Strong	2.2.9.22: moved from 2.2.8.4 0x004BB378	faeb4250bd22848fe825067ea3e889ab8ce9419300d1bfa72cfe1d25c0b6c3a4
 0x004C7A96	0x004C7AD8	66	bleAttCback	g2-app-ble-startup	Strong	2.2.9.22: moved from 2.2.8.4 0x004BB3DC	208b6620cdb7f47e071394628dcb184bcfb0c8aa046d68481f655fab693ec528

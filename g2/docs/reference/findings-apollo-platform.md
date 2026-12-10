@@ -350,6 +350,14 @@ functions: the setter ends at `0x004BD9BA`, and the separate
 eight-byte `box_detect_get_soc` runs through `0x004BD9C2`.
 [2.2.9.22 box case boundary review](../../evidence/g2-apollo-22922-box-case-boundary-review.json)
 
+Three 2.2.9.22 BLE communication helpers were absent from maintained
+symbol gaps: `ble_comm_mic_fail_class` at
+`0x004C78FC..0x004C7926`, `ble_comm_mic_fail_release` at
+`0x004C79F2..0x004C7A08`, and `ble_comm_link_of_conn` at
+`0x004C7A08..0x004C7A1E`. The adjacent function remains
+unnamed pending review.
+[2.2.9.22 BLE communication gap review](../../evidence/g2-apollo-22922-ble-comm-gap-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`
