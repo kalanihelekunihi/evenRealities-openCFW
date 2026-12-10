@@ -648,7 +648,7 @@ void system_close_ReflashEventHandler(const uint8_t *data, uint32_t length)
         uint8_t style = audio_system_close_selected_20075026;
         if (style != 1u) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(2u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x28bu, 0x28au), unknown_msg, style);
+                audio_log_extended(2u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 696u, G2_FW_SINCE(2, 3, 0, 24, 0x28bu, 0x28au)), unknown_msg, style);
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                 (void)compress_log_output(0x08400000u, unknown_short, unknown_short, style);
             return;

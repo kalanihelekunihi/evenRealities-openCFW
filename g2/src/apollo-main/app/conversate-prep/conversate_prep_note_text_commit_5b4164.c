@@ -19,7 +19,7 @@ void audio_conversate_prep_note_text_commit_5b4164(const void *text,
                                                     uint32_t length) {
     if (!text || (uint16_t)length == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 147u, message);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 187u, 147u), message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08000000u, short_message, short_message);
         return;

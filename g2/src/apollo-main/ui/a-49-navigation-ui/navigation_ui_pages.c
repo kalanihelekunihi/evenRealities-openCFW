@@ -504,7 +504,7 @@ int32_t navigation_ui_create_location_list_page_5485c4(void)
     lv_obj_set_style_pad_all_545594(content, 0, 0u);
     audio_uart_page_43dfa4(content, LV_OBJ_FLAG_SCROLLABLE);
     (void)audio_uart_lv_style_unlink_450500(content, NULL);
-    NAV_LOG(4u, loc_fn, G2_FW_SINCE(2, 2, 10, 10, 1700u, G2_FW_SINCE(2, 2, 9, 22, 0x69au, 0x646u)), 3, loc_height, loc_height_short, content_h, count,
+    NAV_LOG(4u, loc_fn, G2_FW_SINCE(2, 3, 2, 14, 1781u, G2_FW_SINCE(2, 2, 10, 10, 1700u, G2_FW_SINCE(2, 2, 9, 22, 0x69au, 0x646u))), 3, loc_height, loc_height_short, content_h, count,
             (int32_t)count < 5 ? layout_top_aligned : layout_normal);
 
     (void)osMutexAcquire(g2_navigation_mutex, WAIT_FOREVER);
@@ -885,7 +885,7 @@ void store_mini_map_data_549708(void)
         (void)osMutexRelease(g2_navigation_mutex);
         NAV_LOG(4u, mini_fn, G2_FW_SINCE(2, 2, 10, 10, 2076u, G2_FW_SINCE(2, 2, 9, 22, 0x810u, 0x7c4u)), 1, mini_lz4, mini_lz4_short, len);
     } else {
-        NAV_LOG(2u, mini_fn, G2_FW_SINCE(2, 2, 10, 10, 2078u, G2_FW_SINCE(2, 2, 9, 22, 0x812u, 0x7c6u)), 1, mini_bad, mini_bad_short, nav->mini_map_compress_mode);
+        NAV_LOG(2u, mini_fn, G2_FW_SINCE(2, 3, 2, 14, 2163u, G2_FW_SINCE(2, 2, 10, 10, 2078u, G2_FW_SINCE(2, 2, 9, 22, 0x812u, 0x7c6u))), 1, mini_bad, mini_bad_short, nav->mini_map_compress_mode);
     }
 }
 
@@ -920,6 +920,6 @@ void store_max_map_data_549994(void)
         (void)osMutexRelease(g2_navigation_mutex);
         NAV_LOG(4u, max_fn, G2_FW_SINCE(2, 2, 10, 10, 2102u, G2_FW_SINCE(2, 2, 9, 22, 0x82au, 0x7deu)), 1, max_lz4, max_lz4_short, len);
     } else {
-        NAV_LOG(2u, max_fn, G2_FW_SINCE(2, 2, 10, 10, 2104u, G2_FW_SINCE(2, 2, 9, 22, 0x82cu, 0x7e0u)), 1, max_bad, max_bad_short, nav->max_map_compress_mode);
+        NAV_LOG(2u, max_fn, G2_FW_SINCE(2, 3, 2, 14, 2193u, G2_FW_SINCE(2, 2, 10, 10, 2104u, G2_FW_SINCE(2, 2, 9, 22, 0x82cu, 0x7e0u))), 1, max_bad, max_bad_short, nav->max_map_compress_mode);
     }
 }

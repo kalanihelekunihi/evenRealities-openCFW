@@ -85,7 +85,7 @@ uint32_t audio_uart_send_begin3(uint32_t unused,void *message,
         uart_timeout_callback callback=(uart_timeout_callback)(uintptr_t)callback_word;
         if(audio_uart_timeout_submit(audio_uart_timeout_dispatch,0u,(void *)callback,
                                       0u,0u)!=0u) {
-            log0(1u,G2_FW_SINCE(2, 3, 0, 24, 1343u, G2_FW_SINCE(2, 2, 9, 22, 1337u, G2_FW_SINCE(2, 2, 7, 14, 1346u, 1342u))),0x4000000u,audio_uart_begin_e_submit,
+            log0(1u,G2_FW_SINCE(2, 3, 2, 14, 1373u, G2_FW_SINCE(2, 3, 0, 24, 1343u, G2_FW_SINCE(2, 2, 9, 22, 1337u, G2_FW_SINCE(2, 2, 7, 14, 1346u, 1342u)))),0x4000000u,audio_uart_begin_e_submit,
                  audio_uart_begin_c_submit);
             callback(0u);
         }

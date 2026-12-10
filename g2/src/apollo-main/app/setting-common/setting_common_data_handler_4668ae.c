@@ -26,7 +26,7 @@ int32_t audio_uart_registry_callback_4668ae(uint32_t command,
                                               uint32_t length) {
     if (command == 0u && payload != 0 && length != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x5fu, 0x63u), start_message);
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 96u, G2_FW_SINCE(2, 3, 0, 24, 0x5fu, 0x63u)), start_message);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x10000000u, start_short, start_short);

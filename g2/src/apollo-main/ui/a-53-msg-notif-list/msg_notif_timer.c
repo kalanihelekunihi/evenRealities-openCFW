@@ -127,7 +127,7 @@ void msg_notif_timer_mgr_process_timeout_552a4a(void)
     if (g2_msg_notif_timer_2007405c.state != MSG_NOTIF_TIMER_EXPIRED)
         return;
     if (log_extended_on())
-        audio_log_extended(3u, module_tag, source_file, fn_process, 0x4bu, msg_process);
+        audio_log_extended(3u, module_tag, source_file, fn_process, G2_FW_SINCE(2, 3, 2, 14, 76u, 0x4bu), msg_process);
     if (log_compressed_on())
         (void)compress_log_output(0x0c000000u, msg_process_short, msg_process_short);
     msg_notif_timer_mgr_stop_5529a2();

@@ -262,7 +262,7 @@ int32_t board_power_init_5093d4(void)
 {
     const g2_board_info_t *info = (const g2_board_info_t *)(const void *)audio_ble_hci_radio_mode_state_50938e(3u);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module_tag, source_file, fn_power_init, 0x18eu, hw_version_fmt,
+        audio_log_extended(2u, module_tag, source_file, fn_power_init, G2_FW_SINCE(2, 3, 2, 14, 418u, 0x18eu), hw_version_fmt,
                            (uint32_t)info->hw_version, (uint32_t)info->hw_adc_mv);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x08800000u, hw_version_short, hw_version_short,

@@ -304,10 +304,10 @@ uint32_t system_hint_page_event_handler(uint32_t unused0, uint32_t unused1, uint
         sh_exit_requested = 0u;
         sh_deadline = osKernelGetTickCount() + 4000u;
         sh_visible = 1u;
-        SH_LOG(3u, fn, 373u, 0x0c000000u, "hint enter anim complete");
+        SH_LOG(3u, fn, G2_FW_SINCE(2, 3, 2, 14, 396u, 373u), 0x0c000000u, "hint enter anim complete");
         return 1u;
     case 0x4eu:
-        SH_LOG(3u, fn, 378u, 0x0c000000u, "hint exit anim complete");
+        SH_LOG(3u, fn, G2_FW_SINCE(2, 3, 2, 14, 401u, 378u), 0x0c000000u, "hint exit anim complete");
         if (sh_rendered_seq != sh_seq) {
             sh_render();
             sh_request_show();

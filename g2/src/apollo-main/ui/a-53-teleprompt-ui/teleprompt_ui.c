@@ -391,7 +391,7 @@ void teleprompt_ui_fsm_handler_554170(uint8_t event, uint32_t arg)
     const g2_teleprompt_ui_transition_t *entry = &g2_teleprompt_ui_fsm_table_6a9cf4[ui->state][event];
     if (entry->action == NULL) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 2, 9, 22, 0x1e5u, G2_FW_SINCE(2, 2, 7, 14, 0xf4u, 0x10cu)), no_action, ui->state,
+            audio_log_extended(2u, module_tag, source_file, fn_fsm, G2_FW_SINCE(2, 3, 2, 14, 488u, G2_FW_SINCE(2, 2, 9, 22, 0x1e5u, G2_FW_SINCE(2, 2, 7, 14, 0xf4u, 0x10cu))), no_action, ui->state,
                                teleprompt_ui_state_name_5540bc(ui->state), event,
                                teleprompt_ui_event_name_5540d6(event));
         if (log_compressed_on())
@@ -573,7 +573,7 @@ void teleprompt_menu_timeout_converge_56d0ba(uint32_t req)
     if (req == 0u || req != g2_teleprompt_ui_window.mode_req)
         return;
     if (log_extended_on())
-        audio_log_extended(2u, module_tag, source_file, fn_converge, 0xffu, m_converge, req);
+        audio_log_extended(2u, module_tag, source_file, fn_converge, G2_FW_SINCE(2, 3, 2, 14, 256u, 0xffu), m_converge, req);
     if (log_compressed_on())
         (void)compress_log_output(0x08400000u, s_converge, s_converge, req);
     g2_teleprompt_ui_window.mode_req = 0u;

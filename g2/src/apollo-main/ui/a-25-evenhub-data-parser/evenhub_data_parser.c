@@ -291,7 +291,7 @@ int32_t evenhub_send_container_event_4da16a(uint8_t type, uint32_t id, const cha
         if (sub == 0u || sub == 3u) {
 #endif
             uint16_t device = (uint16_t)extra;
-            EH_DP_LOG(4u, fn_device_event, G2_FW_SINCE(2, 3, 0, 24, 372u, G2_FW_SINCE(2, 2, 9, 22, 365u, 0x134u)), 0x10400000u, "Input_Device_Type = %d", device);
+            EH_DP_LOG(4u, fn_device_event, G2_FW_SINCE(2, 3, 2, 14, 418u, G2_FW_SINCE(2, 3, 0, 24, 372u, G2_FW_SINCE(2, 2, 9, 22, 365u, 0x134u))), 0x10400000u, "Input_Device_Type = %d", device);
             if (device == 0u)
                 evenhub_put_u8(EVENHUB_DEV_SYS_DEVICE_OFF, 3u);
             else if (device == 1u)
@@ -430,7 +430,7 @@ int32_t evenhub_send_audio_ctrl_reply_4da56e(uint8_t seq, uint8_t state)
 /* 2.3.0.24 evenhub_response_imu_ctr_cmd 0x4efe80: 0x4090/0x4344 sizes, line 536. */
 int32_t evenhub_response_imu_ctr_4da60c(uint8_t seq, uint32_t status)
 {
-    EH_DP_LOG(4u, fn_imu_ctr, G2_FW_SINCE(2, 3, 0, 24, 536u, G2_FW_SINCE(2, 2, 9, 22, 520u, 0x1cbu)), 0x10400000u, "evenhub_response_imu_ctr_cmd status = %d", status);
+    EH_DP_LOG(4u, fn_imu_ctr, G2_FW_SINCE(2, 3, 2, 14, 582u, G2_FW_SINCE(2, 3, 0, 24, 536u, G2_FW_SINCE(2, 2, 9, 22, 520u, 0x1cbu))), 0x10400000u, "evenhub_response_imu_ctr_cmd status = %d", status);
     g2_evenhub_tx_msg_t *msg = evenhub_tx_begin();
     msg->cmd = 0x14u;
     msg->seq = seq;
@@ -456,11 +456,11 @@ int32_t common_imu_setting_4da720(uint32_t enable, int32_t report_freq)
         (void)HUB_Open(EVENHUB_HUB_IMU);
         int32_t param = report_freq;
         (void)audio_hub_parameter_config_4a6e3c(EVENHUB_HUB_IMU, &param);
-        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 3, 0, 24, 620u, G2_FW_SINCE(2, 2, 9, 22, 0x25cu, 0x202u)), 0x08400000u,
+        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 3, 2, 14, 666u, G2_FW_SINCE(2, 3, 0, 24, 620u, G2_FW_SINCE(2, 2, 9, 22, 0x25cu, 0x202u))), 0x08400000u,
                   "common_imu_setting_cmd imu_report_en = 1, report_frq = %d", report_freq);
     } else {
         (void)HUB_Close(EVENHUB_HUB_IMU);
-        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 3, 0, 24, 623u, G2_FW_SINCE(2, 2, 9, 22, 0x25fu, 0x205u)), 0x08000000u, "common_imu_setting_cmd imu_report_en = 0");
+        EH_DP_LOG(2u, fn_imu_setting, G2_FW_SINCE(2, 3, 2, 14, 669u, G2_FW_SINCE(2, 3, 0, 24, 623u, G2_FW_SINCE(2, 2, 9, 22, 0x25fu, 0x205u))), 0x08000000u, "common_imu_setting_cmd imu_report_en = 0");
     }
     return 0;
 }

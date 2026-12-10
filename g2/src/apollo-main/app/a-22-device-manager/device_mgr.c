@@ -219,7 +219,7 @@ static const g2_dev_msg_route_t device_mgr_routes[DEV_MSG_ROUTES] = { /* ROM 0x7
 /* DEV_ThreadInit: record init hook, creates the device_mgr thread. */
 void device_mgr_fn_004c6240(void)
 {
-    LOG_EXT(4u, fn_thread_init, G2_FW_SINCE(2, 2, 9, 22, 172u, G2_FW_SINCE(2, 2, 7, 14, 0x91u, 0x8bu)), thread_init_msg);
+    LOG_EXT(4u, fn_thread_init, G2_FW_SINCE(2, 3, 2, 14, 178u, G2_FW_SINCE(2, 2, 9, 22, 172u, G2_FW_SINCE(2, 2, 7, 14, 0x91u, 0x8bu))), thread_init_msg);
     if (LOG_ON())
         (void)compress_log_output(0x10000000u, thread_init_short, thread_init_short);
     audio_device_manager_state.thread = osThreadNew(device_mgr_fn_004c64c8, NULL, &device_mgr_thread_attr);
@@ -228,7 +228,7 @@ void device_mgr_fn_004c6240(void)
         if (LOG_ON())
             (void)compress_log_output(0x04000000u, thread_fail_short, thread_fail_short);
     } else {
-        LOG_EXT(4u, fn_thread_init, G2_FW_SINCE(2, 2, 9, 22, 180u, G2_FW_SINCE(2, 2, 7, 14, 0x99u, 0x93u)), thread_ok, audio_device_manager_state.thread);
+        LOG_EXT(4u, fn_thread_init, G2_FW_SINCE(2, 3, 2, 14, 186u, G2_FW_SINCE(2, 2, 9, 22, 180u, G2_FW_SINCE(2, 2, 7, 14, 0x99u, 0x93u))), thread_ok, audio_device_manager_state.thread);
         if (LOG_ON())
             (void)compress_log_output(0x10400000u, thread_ok_short, thread_ok_short,
                                       audio_device_manager_state.thread);
@@ -479,7 +479,7 @@ void device_mgr_bat_info_log_poll_4dc34c(void)
         st->last_chg = active;
         return;
     }
-    LOG_EXT(3u, fn_bat_log, 0x23cu, bat_log, soc, mv, ma, temp, chg, (uint32_t)disp, st->ma_avg);
+    LOG_EXT(3u, fn_bat_log, G2_FW_SINCE(2, 3, 2, 14, 600u, 0x23cu), bat_log, soc, mv, ma, temp, chg, (uint32_t)disp, st->ma_avg);
     if (LOG_ON())
         (void)compress_log_output(0x0dc00000u, bat_log_short, bat_log_short, soc, mv, ma, temp, chg,
                                   (uint32_t)disp, st->ma_avg);

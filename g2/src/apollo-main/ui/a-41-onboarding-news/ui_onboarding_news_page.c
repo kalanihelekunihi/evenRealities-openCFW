@@ -1058,7 +1058,7 @@ void onboarding_news_scroll_handle_vertical_scroll_50b744(int32_t direction, int
         int32_t target = onboarding_news_scroll_clamp_target_y_50c3f4(cur->content_scroll, y - speed);
         (void)onboarding_news_scroll_calc_anim_time_50a010(speed, distance); /* result unused */
         onboarding_news_scroll_content_with_anim_50c1c0(cur->content_scroll, target, NEWS_SCROLL_ANIM_MS);
-        NEWS_LOG(3u, fn_vertical, G2_FW_SINCE(2, 2, 9, 22, 0x640u, 0x634u), 0x0cc00000u, scrolling_up, scrolling_up_short, y, target,
+        NEWS_LOG(3u, fn_vertical, G2_FW_SINCE(2, 3, 2, 14, 1624u, G2_FW_SINCE(2, 2, 9, 22, 0x640u, 0x634u)), 0x0cc00000u, scrolling_up, scrolling_up_short, y, target,
                  NEWS_SCROLL_ANIM_MS);
     }
 }

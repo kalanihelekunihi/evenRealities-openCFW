@@ -120,7 +120,7 @@ void even_ai_deinit_text_stream_service(void) {
         g2_even_ai_current_streaming_node = NULL;
         g2_even_ai_stream_flag = 0u;
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, deinit_fn, G2_FW_SINCE(2, 3, 0, 24, 0x155u, 0x156u), deinit_msg);
+            audio_log_extended(3u, module_tag, source_file, deinit_fn, G2_FW_SINCE(2, 3, 2, 14, 342u, G2_FW_SINCE(2, 3, 0, 24, 0x155u, 0x156u)), deinit_msg);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x0c000000u, deinit_short, deinit_short);
     }
@@ -139,7 +139,7 @@ void even_ai_stream_init_from_service(uint8_t question) {
     if (audio_even_ai_text_stream_handle_20074c04 == 0u ||
         g2_even_ai_current_streaming_node == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 3, 0, 24, 0x17eu, 0x17fu), null_msg);
+            audio_log_extended(1u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 3, 2, 14, 383u, G2_FW_SINCE(2, 3, 0, 24, 0x17eu, 0x17fu)), null_msg);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x04000000u, null_short, null_short);
         return;
@@ -185,7 +185,7 @@ void even_ai_stream_on_auto_reflash(void) {
     if (audio_even_ai_text_stream_handle_20074c04 == 0u ||
         g2_even_ai_current_streaming_node == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x199u, 0x19au), null_msg);
+            audio_log_extended(1u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 410u, G2_FW_SINCE(2, 3, 0, 24, 0x199u, 0x19au)), null_msg);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x04000000u, null_short, null_short);
         st->phase = 0u;
@@ -220,7 +220,7 @@ void even_ai_stream_on_auto_reflash(void) {
         if (now - st->wait_tick < (uint32_t)audio_even_ai_stream_interval_get_4e550a() * 12u)
             goto out;
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1c1u, 0x1c6u), wait_msg,
+            audio_log_extended(2u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 450u, G2_FW_SINCE(2, 3, 0, 24, 0x1c1u, 0x1c6u)), wait_msg,
                                st->step_count, st->chunk_size);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x08800000u, wait_short, wait_short, st->step_count,
@@ -354,7 +354,7 @@ int32_t even_ai_stream_event_forward(uint32_t code, const g2_lv_event_t *e) {
 int32_t EvenAI_InputEventWarp(const uint8_t *raw, uint32_t len) {
     if (raw == NULL || len == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, warp_fn, G2_FW_SINCE(2, 3, 0, 24, 0x2a8u, 0x2b0u), warp_msg);
+            audio_log_extended(2u, module_tag, source_file, warp_fn, G2_FW_SINCE(2, 3, 2, 14, 681u, G2_FW_SINCE(2, 3, 0, 24, 0x2a8u, 0x2b0u)), warp_msg);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x08000000u, warp_short, warp_short);
         return -1;

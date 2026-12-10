@@ -86,7 +86,7 @@ int32_t WearDetect_DataHandler_49ed04(uint32_t app, const void *data, uint32_t l
     (void)app;
     if (data == 0) {
         if (LOG_EXT_ON())
-            audio_log_extended(2u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 9, 22, 0x90u, 0x89u), invalid_data);
+            audio_log_extended(2u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 3, 2, 14, 143u, G2_FW_SINCE(2, 2, 9, 22, 0x90u, 0x89u)), invalid_data);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x08000000u, invalid_data_short, invalid_data_short);
         return -1;
@@ -96,14 +96,14 @@ int32_t WearDetect_DataHandler_49ed04(uint32_t app, const void *data, uint32_t l
     if (msg.type == WEAR_MSG_STATE) {
         if (msg.value == 0u) {
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 9, 22, 0x99u, 0x92u), invalid_state);
+                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 3, 2, 14, 152u, G2_FW_SINCE(2, 2, 9, 22, 0x99u, 0x92u)), invalid_state);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10000000u, invalid_state_short, invalid_state_short);
             return 0;
         }
         if (audio_uart_lcd_status_cell == msg.value) {
             if (LOG_EXT_ON())
-                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 9, 22, 0x9du, 0x96u), unchanged);
+                audio_log_extended(4u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 3, 2, 14, 156u, G2_FW_SINCE(2, 2, 9, 22, 0x9du, 0x96u)), unchanged);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x10000000u, unchanged_short, unchanged_short);
             return 0;
@@ -117,7 +117,7 @@ int32_t WearDetect_DataHandler_49ed04(uint32_t app, const void *data, uint32_t l
                 uint32_t duration = osKernelGetTickCount() - g2_wear_detect_worn_tick_20074ee8;
                 audio_uart_ring_wear_persist_48eb32(TP_WEAR_GLASSES_REMOVE, 1u, &duration);
                 if (LOG_EXT_ON())
-                    audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 9, 22, 0xaau, 0xa3u), removed, duration);
+                    audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 3, 2, 14, 169u, G2_FW_SINCE(2, 2, 9, 22, 0xaau, 0xa3u)), removed, duration);
                 if (LOG_CMP_ON())
                     (void)compress_log_output(0x0c400000u, removed_short, removed_short, duration);
                 g2_wear_detect_worn_tick_20074ee8 = 0u;
@@ -130,7 +130,7 @@ int32_t WearDetect_DataHandler_49ed04(uint32_t app, const void *data, uint32_t l
         uint32_t role = msg.value >> 16;
         uint32_t state = msg.value;
         if (LOG_EXT_ON())
-            audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 2, 9, 22, 0xb4u, 0xadu), sensor_sync,
+            audio_log_extended(3u, module_tag, source_file, handler_fn, G2_FW_SINCE(2, 3, 2, 14, 179u, G2_FW_SINCE(2, 2, 9, 22, 0xb4u, 0xadu)), sensor_sync,
                                (uint16_t)role, (uint16_t)state);
         if (LOG_CMP_ON())
             (void)compress_log_output(0x0c800000u, sensor_sync_short, sensor_sync_short,

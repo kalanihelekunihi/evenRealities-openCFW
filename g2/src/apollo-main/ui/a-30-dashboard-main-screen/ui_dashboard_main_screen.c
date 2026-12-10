@@ -808,7 +808,7 @@ static void time_display_event(const uint8_t *data, uint32_t len, const char *fu
 void tileview_ext_event_handler_4e84b0(const uint8_t *data, uint32_t len)
 {
     if (len == 0u || data == NULL) {
-        DASH_LOG(1u, ext_fn, G2_FW_SINCE(2, 2, 9, 22, 0x463u, 0x455u), 0x04800000u, ext_bad_args, ext_bad_args_short, len, data);
+        DASH_LOG(1u, ext_fn, G2_FW_SINCE(2, 3, 2, 14, 1132u, G2_FW_SINCE(2, 2, 9, 22, 0x463u, 0x455u)), 0x04800000u, ext_bad_args, ext_bad_args_short, len, data);
         return;
     }
     switch (data[0]) {

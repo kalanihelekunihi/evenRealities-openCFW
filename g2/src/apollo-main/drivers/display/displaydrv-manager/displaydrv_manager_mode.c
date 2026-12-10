@@ -64,7 +64,7 @@ uint32_t display_device_mode_set_473bc4(uint8_t mode)
     if (osMessageQueuePut(audio_display_driver_manager.queue, &message, 0u, 1000u) == 0)
         return 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(2u, module_tag, source_file, mode_set_fn, G2_FW_SINCE(2, 2, 7, 14, 0xc2u, 0xc1u), send_failed);
+        audio_log_extended(2u, module_tag, source_file, mode_set_fn, G2_FW_SINCE(2, 3, 2, 14, 195u, G2_FW_SINCE(2, 2, 7, 14, 0xc2u, 0xc1u)), send_failed);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x08000000u, send_failed_short, send_failed_short);
     return UINT32_MAX;

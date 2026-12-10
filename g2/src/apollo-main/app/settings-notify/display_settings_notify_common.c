@@ -52,7 +52,7 @@ uint32_t audio_settings_notify_common(uint8_t *packet) {
     audio_settings_notify_magic++;
     store32(audio_settings_notify_staging+4u,audio_settings_notify_magic);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,376u,notify_message,
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 386u, 376u),notify_message,
                            audio_settings_notify_staging[0],audio_settings_notify_magic);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,notify_short,notify_short,

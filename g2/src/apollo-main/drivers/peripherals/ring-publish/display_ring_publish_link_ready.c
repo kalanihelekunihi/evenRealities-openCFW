@@ -58,7 +58,7 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     if(audio_ble_master_link_ready!=0u)return;
     if(audio_ble_ring_link_state!=2u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 3990u, G2_FW_SINCE(2, 2, 10, 10, 3907u, G2_FW_SINCE(2, 2, 9, 22, 3349u, G2_FW_SINCE(2, 2, 7, 14, 0x5c3u, 0x521u)))),state_skipped,
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 4011u, G2_FW_SINCE(2, 3, 0, 24, 3990u, G2_FW_SINCE(2, 2, 10, 10, 3907u, G2_FW_SINCE(2, 2, 9, 22, 3349u, G2_FW_SINCE(2, 2, 7, 14, 0x5c3u, 0x521u))))),state_skipped,
                                audio_ble_ring_link_state_name(audio_ble_ring_link_state));
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,state_skipped_short,state_skipped_short,

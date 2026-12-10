@@ -18,7 +18,7 @@ uint32_t audio_conversate_action_5b4cc8(void *context, void *arg1, void *arg2) {
     (void)arg1;
     (void)arg2;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 198u, 176u), message);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 203u, G2_FW_SINCE(2, 2, 9, 22, 198u, 176u)), message);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c000000u, short_message, short_message);
     return 0u;

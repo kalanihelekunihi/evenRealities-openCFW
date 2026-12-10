@@ -232,3 +232,22 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
   NULL', conversate_tag_data.c:101, terminal_pb_msg_handler.c:411 (upsert session mismatch), app_disc.c:620 ' ',
   system_hint.c:267 (sh_render), tracepoint_setting.c:518, service_nvdb_sensor_caldata.c:176,
   dashboard_data_process.c:1721.
+
+## Log lines batch 3 (2026-12-10 06:40 CST)
+
+- Tools: scratch/ourlog.py now follows pc-literal loads and ip/lr registers (232 sites resolved 1998 -> 2627,
+  unresolved 819 -> 190); scratch/stocklog.py v2 (registers traced to the function's push, adr strings); stock tables
+  for every version (scratch/stocklogx.py). Per-version log check with the w9 builds (scratch/logchk<ver>-l.txt):
+  922, 1010 and 230 each 8 bad, all vendored Cordio AppHandler / dm_conn.c lines (old-version item 6, Kalani's
+  Dec 9 decision).
+- 2.3.2.14 fixes: shiftlines (scratch/shift-g-apply.out) 161 rewrites in 88 files; edits/e11.py
+  (conversate_pb_msg_handler.c "%s" packet site 437 -> 442, found by stocklog v2's adr strings); edits/e14.py
+  (5 conversate_tag_auto_pop_check note() sites, conversate_tag_data.c run -4).
+- logchk 2.3.2.14 (scratch/logchk2.3.2.14-m.txt): 9 bad / 2609 good, was 176 bad on the new resolution. Left: the 8
+  vendored lines above, and teleprompt_file_list.c 19 -> 40, which is a changed function in 2.3.2.14 (new
+  allocation-failure / unavailable logs replace "file_list is NULL"); it is ported with its row. The 9 formats
+  absent from stock 2.3.2.14 (conversate_comm_data.c 264 / 288, conversate_tag_data.c 101, system_hint.c 267,
+  service_nvdb_sensor_caldata.c 176, service_even_ai.c 366, dashboard_data_process.c 1721, service_audio.c 287,
+  teleprompt_file_list.c 14) are function changes, ported with their rows.
+- Still open: about 190 of our sites are not statically resolved (helper-wrapped log calls); their stock lines
+  are checked next from the source side (scratch/synbad.py + shiftlines OLX).

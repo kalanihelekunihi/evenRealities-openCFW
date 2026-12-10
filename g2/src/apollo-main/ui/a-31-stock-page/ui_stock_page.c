@@ -808,7 +808,7 @@ int32_t StockInputEventHandler_4eb33c(int32_t code, const void *event)
     if (code == STOCK_EVT_CLICK || code == STOCK_EVT_DOUBLE_CLICK) {
         if (g2_stock_scroll.is_animating != 0u) {
             if (code == STOCK_EVT_CLICK)
-                log0(4u, input_fn, 0x362u, input_busy, input_busy_short);
+                log0(4u, input_fn, G2_FW_SINCE(2, 3, 2, 14, 889u, 0x362u), input_busy, input_busy_short);
             return 0;
         }
         msg[0] = 0u;

@@ -420,7 +420,7 @@ void _evenOtaReplyToAPP(uint8_t cmd, uint8_t subcommand, uint8_t status)
     audio_uart_buffer_zero(payload, sizeof payload, 0u);
     payload[0] = subcommand;
     payload[1] = status;
-    OTA_LOG(ELOG_D, fn_reply, G2_FW_SINCE(2, 2, 9, 22, 0x3e1u, G2_FW_SINCE(2, 2, 7, 14, 0x36au, 0x328u)), s_status, CLOG_D1, c_status, (uint32_t)status);
+    OTA_LOG(ELOG_D, fn_reply, G2_FW_SINCE(2, 3, 2, 14, 986u, G2_FW_SINCE(2, 2, 9, 22, 0x3e1u, G2_FW_SINCE(2, 2, 7, 14, 0x36au, 0x328u))), s_status, CLOG_D1, c_status, (uint32_t)status);
     if (audio_ble_ota_sync_enabled == 0u)
         (void)Thread_MsgTransport3TxByBle(1u, cmd, payload, 2u);
 }
@@ -451,7 +451,7 @@ int32_t _evenOtaBootloaderWriteFile2MRAM(const char *path, uint32_t address)
     uint32_t started;
     int32_t size;
 
-    OTA_LOG(ELOG_I, fn_write_mram, G2_FW_SINCE(2, 2, 9, 22, 0x416u, G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x358u)), s_mram_start, CLOG_I2, c_mram_start, path, address);
+    OTA_LOG(ELOG_I, fn_write_mram, G2_FW_SINCE(2, 3, 2, 14, 1039u, G2_FW_SINCE(2, 2, 9, 22, 0x416u, G2_FW_SINCE(2, 2, 7, 14, 0x39au, 0x358u))), s_mram_start, CLOG_I2, c_mram_start, path, address);
     started = osKernelGetTickCount();
     g2_ota_transfer.file = file_open(path, semantic_OtaSelectFlashOps(OTA_LFS_O_RDONLY));
     g2_ota_transfer.is_open = g2_ota_transfer.file != NULL ? 1u : 0u;
@@ -477,7 +477,7 @@ int32_t _evenOtaBootloaderWriteFile2MRAM(const char *path, uint32_t address)
         g2_ota_transfer.file = NULL;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(ELOG_I, ota_tag, ota_path, fn_write_mram, G2_FW_SINCE(2, 2, 9, 22, 0x43fu, G2_FW_SINCE(2, 2, 7, 14, 0x3c3u, 0x381u)), s_mram_done,
+        audio_log_extended(ELOG_I, ota_tag, ota_path, fn_write_mram, G2_FW_SINCE(2, 3, 2, 14, 1080u, G2_FW_SINCE(2, 2, 9, 22, 0x43fu, G2_FW_SINCE(2, 2, 7, 14, 0x3c3u, 0x381u))), s_mram_done,
                            osKernelGetTickCount() - started);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(CLOG_I1, c_mram_done, c_mram_done, osKernelGetTickCount() - started);
@@ -546,7 +546,7 @@ out:
     if (readback != NULL)
         file_heap_free(readback);
     if (rc == 0)
-        OTA_LOG(ELOG_D, fn_probe, G2_FW_SINCE(2, 2, 9, 22, 0x4abu, G2_FW_SINCE(2, 2, 7, 14, 0x42fu, 0x3dcu)), s_probe_pass, CLOG_D0, c_probe_pass);
+        OTA_LOG(ELOG_D, fn_probe, G2_FW_SINCE(2, 3, 2, 14, 1188u, G2_FW_SINCE(2, 2, 9, 22, 0x4abu, G2_FW_SINCE(2, 2, 7, 14, 0x42fu, 0x3dcu))), s_probe_pass, CLOG_D0, c_probe_pass);
     else
         OTA_LOG(ELOG_W, fn_probe, G2_FW_SINCE(2, 2, 9, 22, 0x4adu, G2_FW_SINCE(2, 2, 7, 14, 0x431u, 0x3deu)), s_probe_fail, CLOG_W0, c_probe_fail);
     return rc;

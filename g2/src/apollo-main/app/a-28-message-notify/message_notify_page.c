@@ -145,7 +145,7 @@ uint32_t message_notify_reflash_event_handler_4e1cc4(const uint8_t *data, uint32
         }
     } else if (data[0] == MSG_NOTIF_EVENT_BASICINFO_UPDATE) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, page_tag, page_file, reflash_fn, 0xebu, basicinfo_msg, data[1]);
+            audio_log_extended(3u, page_tag, page_file, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 240u, 0xebu), basicinfo_msg, data[1]);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x0c400000u, basicinfo_short, basicinfo_short, data[1]);
         if (data[1] == 1u) {
@@ -167,7 +167,7 @@ uint32_t audio_uart_registry_callback_4e1dd4(uint32_t event, const uint8_t *data
 
     if (event == UI_EVENT_TYPE_INIT) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, page_tag, page_file, ui_event_fn, 0x103u, init_msg);
+            audio_log_extended(4u, page_tag, page_file, ui_event_fn, G2_FW_SINCE(2, 3, 2, 14, 264u, 0x103u), init_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10000000u, init_short, init_short);
         audio_uart_buffer_zero(state, 3u, 0u);
@@ -205,7 +205,7 @@ uint32_t audio_uart_registry_callback_4e1dd4(uint32_t event, const uint8_t *data
             msg_notif_timer_mgr_process_timeout_552a4a();
     } else if (event == UI_EVENT_TYPE_EXIT) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, page_tag, page_file, ui_event_fn, 0x134u, exit_msg);
+            audio_log_extended(3u, page_tag, page_file, ui_event_fn, G2_FW_SINCE(2, 3, 2, 14, 318u, 0x134u), exit_msg);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x0c000000u, exit_short, exit_short);
         msg_notif_timer_mgr_deinit_552906();

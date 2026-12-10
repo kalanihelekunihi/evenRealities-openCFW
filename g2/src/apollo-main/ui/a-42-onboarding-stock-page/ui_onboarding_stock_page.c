@@ -354,7 +354,7 @@ uint32_t ui_onboarding_stock_sub_0050CA56(g2_onboarding_stock_record_t *out, uin
         return 0u;
     }
     if (index >= g2_onboarding_stock_count_2012a020) {
-        log2(2u, peek_fn, G2_FW_SINCE(2, 2, 9, 22, 0xc6u, 0xc0u), peek_range, peek_range_short, index, g2_onboarding_stock_count_2012a020);
+        log2(2u, peek_fn, G2_FW_SINCE(2, 3, 2, 14, 223u, G2_FW_SINCE(2, 2, 9, 22, 0xc6u, 0xc0u)), peek_range, peek_range_short, index, g2_onboarding_stock_count_2012a020);
         return 0u;
     }
     (void)audio_queue_copy_bytes(out, &g2_onboarding_stock_data_201280a0[index], sizeof(*out));

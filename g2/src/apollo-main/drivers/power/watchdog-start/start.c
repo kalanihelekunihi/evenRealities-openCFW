@@ -27,7 +27,7 @@ void audio_watchdog_start(void) {
     if (timer == 0 || osTimerStart(timer, 2000u) == 0)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 2, 7, 14, 148u, 146u), failure);
+        audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 3, 2, 14, 149u, G2_FW_SINCE(2, 2, 7, 14, 148u, 146u)), failure);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x04000000u, simple_failure, simple_failure);
 }

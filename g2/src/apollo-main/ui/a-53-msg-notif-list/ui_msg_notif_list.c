@@ -175,7 +175,7 @@ void message_notify_ui_reflash_551ed8(void *page, uint8_t mode)
     uint8_t count = (uint8_t)audio_settings_unread_message_count();
     if (count > MSG_NOTIF_MAX_NUM) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_reflash, 0x800u, count_limit, count,
+            audio_log_extended(2u, module_tag, source_file, fn_reflash, G2_FW_SINCE(2, 3, 2, 14, 2052u, 0x800u), count_limit, count,
                                MSG_NOTIF_MAX_NUM);
         if (log_compressed_on())
             (void)compress_log_output(0x08800000u, count_limit_short, count_limit_short, count,

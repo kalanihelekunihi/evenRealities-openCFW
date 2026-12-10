@@ -240,7 +240,7 @@ int32_t News_Widget_ext_init_4f4670(void *parent)
         NEWS_LOG(1u, G2_FW_SINCE(2, 2, 10, 10, 2136u, 2134u), 0x04000000u, fifo_failed, fifo_failed_short);
         return -1;
     }
-    NEWS_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2139u, 2137u), 0x10000000u, fifo_created, fifo_created_short);
+    NEWS_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 2162u, G2_FW_SINCE(2, 2, 10, 10, 2139u, 2137u)), 0x10000000u, fifo_created, fifo_created_short);
 
     g2_news_list_page_20074e70 = NULL;
     g2_news_scroll_container_20074e74 = NULL;
@@ -331,7 +331,7 @@ int32_t News_Widget_ext_init_4f4670(void *parent)
             end_h = audio_uart_lv_obj_height_43fdda(g2_news_end_item_20074e80);
             content_h = end_h + content_h;
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(3u, module_tag, source_file, fn_ext_init, G2_FW_SINCE(2, 2, 10, 10, 2260u, G2_FW_SINCE(2, 2, 9, 22, 2258u, 2252u)), end_created,
+                audio_log_extended(3u, module_tag, source_file, fn_ext_init, G2_FW_SINCE(2, 3, 2, 14, 2283u, G2_FW_SINCE(2, 2, 10, 10, 2260u, G2_FW_SINCE(2, 2, 9, 22, 2258u, 2252u))), end_created,
                                    audio_uart_lv_obj_y_43fce0(g2_news_end_item_20074e80), end_h,
                                    content_h);
             if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
@@ -361,7 +361,7 @@ int32_t News_Widget_ext_init_4f4670(void *parent)
         void *icon;
         void *label;
 
-        NEWS_LOG(4u, G2_FW_SINCE(2, 2, 10, 10, 2282u, G2_FW_SINCE(2, 2, 9, 22, 2280u, 2274u)), 0x10000000u, no_news, no_news_short);
+        NEWS_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 2305u, G2_FW_SINCE(2, 2, 10, 10, 2282u, G2_FW_SINCE(2, 2, 9, 22, 2280u, 2274u))), 0x10000000u, no_news, no_news_short);
         mask = audio_uart_page_43de82(parent);
         g2_news_list_page_20074e70 = mask;
         if (mask == NULL) {
@@ -403,7 +403,7 @@ int32_t News_Widget_ext_init_4f4670(void *parent)
 
     g2_news_widget_state_20074e64 = 1;
     notifyAppNewsStatus_4fe1b4(0u, 0u);
-    NEWS_LOG(3u, G2_FW_SINCE(2, 2, 10, 10, 2349u, G2_FW_SINCE(2, 2, 9, 22, 2347u, 2337u)), 0x0c400000u, init_done, init_done_short, g2_news_item_count_20074e7c);
+    NEWS_LOG(3u, G2_FW_SINCE(2, 3, 2, 14, 2372u, G2_FW_SINCE(2, 2, 10, 10, 2349u, G2_FW_SINCE(2, 2, 9, 22, 2347u, 2337u))), 0x0c400000u, init_done, init_done_short, g2_news_item_count_20074e7c);
     return 0;
 }
 

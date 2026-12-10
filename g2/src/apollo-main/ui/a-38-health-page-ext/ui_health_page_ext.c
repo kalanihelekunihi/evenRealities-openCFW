@@ -316,7 +316,7 @@ int32_t HealthInputEventHandler_4fc1dc(uint32_t code, const g2_health_input_even
     const int32_t *v;
 
     if (g2_health_is_animating == 1) {
-        HP_LOG0(3u, G2_FW_SINCE(2, 2, 9, 22, 0x39du, 0x397u), fn_input, m_animating, t_animating);
+        HP_LOG0(3u, G2_FW_SINCE(2, 3, 2, 14, 927u, G2_FW_SINCE(2, 2, 9, 22, 0x39du, 0x397u)), fn_input, m_animating, t_animating);
         return 0;
     }
     if (code == HEALTH_EVT_TAP || code == HEALTH_EVT_DOUBLE_TAP || code == HEALTH_EVT_FADEOUT) {

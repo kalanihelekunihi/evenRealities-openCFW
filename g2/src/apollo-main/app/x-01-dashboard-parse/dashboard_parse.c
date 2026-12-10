@@ -305,7 +305,7 @@ uint32_t dashboard_parse_widget_data_4fdad4(const uint8_t *widget, uint8_t *pars
 
 void clear_news_cache_data_to_disp_buffer_4fdf08(void)
 {
-    DP_LOG(3u, fn_clear, 0x192u, 0u, m_clear, t_clear);
+    DP_LOG(3u, fn_clear, G2_FW_SINCE(2, 3, 2, 14, 404u, 0x192u), 0u, m_clear, t_clear);
     (void)osMutexAcquire(g2_dashboard_mutex_200743a8, WAIT_FOREVER);
     (void)aeabi_memset_43c0e4(g2_news_staging_203024a4, sizeof g2_news_staging_203024a4, 0);
     (void)osMutexRelease(g2_dashboard_mutex_200743a8);
@@ -319,7 +319,7 @@ uint32_t load_news_cache_data_to_disp_buffer_4fdf74(uint8_t *news_widget_data)
     g2_news_disp_record_t *d;
 
     if (news_widget_data == NULL) {
-        DP_LOG(1u, fn_load, 0x19du, 0u, m_load_null, t_load_null);
+        DP_LOG(1u, fn_load, G2_FW_SINCE(2, 3, 2, 14, 415u, 0x19du), 0u, m_load_null, t_load_null);
         return 0u;
     }
     (void)osMutexAcquire(g2_dashboard_mutex_200743a8, WAIT_FOREVER);

@@ -74,14 +74,14 @@ uint32_t audio_uart_send_begin4(uint32_t unused,void *message,
              audio_uart_begin_c_userdata);
         return 3u;
     }
-    log0(4u,G2_FW_SINCE(2, 3, 0, 24, 1176u, G2_FW_SINCE(2, 2, 9, 22, 1170u, G2_FW_SINCE(2, 2, 7, 14, 1179u, 1175u))),0x10000000u,audio_uart_begin4_e_received,
+    log0(4u,G2_FW_SINCE(2, 3, 2, 14, 1206u, G2_FW_SINCE(2, 3, 0, 24, 1176u, G2_FW_SINCE(2, 2, 9, 22, 1170u, G2_FW_SINCE(2, 2, 7, 14, 1179u, 1175u)))),0x10000000u,audio_uart_begin4_e_received,
          audio_uart_begin4_c_received);
     uint32_t callback_word=word(message,20u);
     if(callback_word!=0u) {
         uart_timeout_callback callback=(uart_timeout_callback)(uintptr_t)callback_word;
         if(audio_uart_timeout_submit(audio_uart_timeout_dispatch,0u,(void *)callback,
                                       0u,0u)!=0u) {
-            log0(1u,G2_FW_SINCE(2, 3, 0, 24, 1179u, G2_FW_SINCE(2, 2, 9, 22, 1173u, G2_FW_SINCE(2, 2, 7, 14, 1182u, 1178u))),0x4000000u,audio_uart_begin_e_submit,
+            log0(1u,G2_FW_SINCE(2, 3, 2, 14, 1209u, G2_FW_SINCE(2, 3, 0, 24, 1179u, G2_FW_SINCE(2, 2, 9, 22, 1173u, G2_FW_SINCE(2, 2, 7, 14, 1182u, 1178u)))),0x4000000u,audio_uart_begin_e_submit,
                  audio_uart_begin_c_submit);
             callback(0u);
         }

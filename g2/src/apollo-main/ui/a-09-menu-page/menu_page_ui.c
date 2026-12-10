@@ -270,7 +270,7 @@ int32_t menu_reflash_event_handler_46302c(const uint8_t *data, uint32_t len)
     switch (data[0]) {
     case 2u: {
         if (len < 7u) {
-            MENU_LOG(1u, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 2499u, G2_FW_SINCE(2, 2, 10, 10, 2477u, 2478u)), 0x4400000u, result_len_msg, result_len_msg_s, len);
+            MENU_LOG(1u, reflash_fn, G2_FW_SINCE(2, 3, 2, 14, 2534u, G2_FW_SINCE(2, 3, 0, 24, 2499u, G2_FW_SINCE(2, 2, 10, 10, 2477u, 2478u))), 0x4400000u, result_len_msg, result_len_msg_s, len);
             return 0;
         }
         const uint32_t req = (uint32_t)data[1] | ((uint32_t)data[2] << 8) | ((uint32_t)data[3] << 16) |

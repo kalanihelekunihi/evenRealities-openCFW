@@ -1234,7 +1234,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
 #endif
             uint16_t intv = (uint16_t)(m[16] | (m[17] << 8)), lat = (uint16_t)(m[18] | (m[19] << 8)),
                      sto = (uint16_t)(m[20] | (m[21] << 8));
-            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 3, 0, 24, 2238u, G2_FW_SINCE(2, 2, 10, 10, 2205u, 1831u)), 0x0d000000u,
+            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2233u, G2_FW_SINCE(2, 3, 0, 24, 2238u, G2_FW_SINCE(2, 2, 10, 10, 2205u, 1831u))), 0x0d000000u,
                        "ring conn open connInterval=%d (%d ms) latency=%d supTimeout=%d ms",
                        intv, (int32_t)intv * 1250 / 1000, lat, (int32_t)sto * 10000 / 1000);
         }
@@ -1300,7 +1300,7 @@ void _masterProcMsg(const g2_master_msg_t *msg)
         {   /* 922 0x4afbb0: adds latency and supTimeout (ms) to the update log. */
             const uint8_t *m = (const uint8_t *)(const void *)msg;
             uint16_t lat = (uint16_t)(m[10] | (m[11] << 8)), sto = (uint16_t)(m[12] | (m[13] << 8));
-            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 3, 0, 24, 2274u, G2_FW_SINCE(2, 2, 10, 10, 2241u, 1867u)), 0x0d400000u,
+            MASTER_LOG(3u, fn_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2269u, G2_FW_SINCE(2, 3, 0, 24, 2274u, G2_FW_SINCE(2, 2, 10, 10, 2241u, 1867u))), 0x0d400000u,
                        "ring conn update status=0x%02x connInterval=%d (%d ms) latency=%d supTimeout=%d ms",
                        msg->update.status, msg->update.conn_interval,
                        (int32_t)msg->update.conn_interval * 1250 / 1000, lat, (int32_t)sto * 10000 / 1000);

@@ -38,7 +38,7 @@ uint32_t audio_setting_response_encode_49b3d4(uint8_t *output,uint32_t *length) 
     audio_settings_notify_staging[0]=1u;
     store32(audio_settings_notify_staging+4u,audio_settings_response_magic_20074864);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x97u,command_message,
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 161u, 0x97u),command_message,
                            audio_settings_notify_staging[0],audio_settings_response_magic_20074864);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,command_short,command_short,

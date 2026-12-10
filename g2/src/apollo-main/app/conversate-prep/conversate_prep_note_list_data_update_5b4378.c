@@ -23,7 +23,7 @@ static const char null_short[] = "[conversate.data]prep_note_list is NULL";
 void audio_conversate_prep_note_list_update_5b4378(const void *input) {
     if (!input) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 244u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 284u, 244u),
                                null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);

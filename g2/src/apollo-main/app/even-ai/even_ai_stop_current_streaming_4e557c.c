@@ -34,7 +34,7 @@ void audio_even_ai_stop_current_streaming_4e557c(uint32_t mode) {
         audio_even_ai_stream_display_state_20073a1c[0] = 0u;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x147u, 0x148u), message);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 328u, G2_FW_SINCE(2, 3, 0, 24, 0x147u, 0x148u)), message);
     uint32_t flags = audio_log_flags();
     if ((flags & 1u) || (!(flags & 1u) && (audio_log_flags() & 4u)))
         (void)compressed_log_output(0x0c000000u, short_message,

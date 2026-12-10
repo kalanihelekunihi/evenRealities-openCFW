@@ -663,7 +663,7 @@ void svc_compress_log_sync_to_files(void)
             (void)compress_log_drain_owned_43d1da(8u, 0u, &bytes);
             if (bytes != 0u) {
                 if (audio_log_flags() & 2u)
-                    audio_log_extended(4u, module_tag, source_file, sync_fn, 1056u, sync_bytes, bytes);
+                    audio_log_extended(4u, module_tag, source_file, sync_fn, G2_FW_SINCE(2, 3, 2, 14, 1039u, 1056u), sync_bytes, bytes);
                 if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                     (void)compress_log_output(0x10400000u, sync_bytes_short, sync_bytes_short, bytes);
             }
@@ -680,18 +680,18 @@ uint8_t svc_compress_log_force_sync_to_files(void)
         return 1u;
     if (audio_log_lock(g2_clog_consumer_mutex, CLOG_LOCK_TIMEOUT) != 1) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, force_fn, 1079u, force_busy);
+            audio_log_extended(2u, module_tag, source_file, force_fn, G2_FW_SINCE(2, 3, 2, 14, 1062u, 1079u), force_busy);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08000000u, force_busy_short, force_busy_short);
         return 1u;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, force_fn, 1083u, force_start);
+        audio_log_extended(3u, module_tag, source_file, force_fn, G2_FW_SINCE(2, 3, 2, 14, 1066u, 1083u), force_start);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c000000u, force_start_short, force_start_short);
     uint8_t ok = compress_log_drain_owned_43d1da(8u, 1u, &total);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, force_fn, 1088u, force_ok, (uint32_t)ok, total);
+        audio_log_extended(3u, module_tag, source_file, force_fn, G2_FW_SINCE(2, 3, 2, 14, 1071u, 1088u), force_ok, (uint32_t)ok, total);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c800000u, force_ok_short, force_ok_short, (uint32_t)ok, total);
     audio_log_unlock(g2_clog_consumer_mutex);

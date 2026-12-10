@@ -87,7 +87,7 @@ void async_reflash_application_data_handler_cb_45a9e6(uint32_t application,
     uint32_t delay = read_le32(bytes);
     audio_uart_task_delay(delay);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_reflash_cb, G2_FW_SINCE(2, 2, 7, 14, 241u, 239u), e_delay, delay,
+        audio_log_extended(3u, module, path, fn_reflash_cb, G2_FW_SINCE(2, 3, 2, 14, 242u, G2_FW_SINCE(2, 2, 7, 14, 241u, 239u)), e_delay, delay,
                            application);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c800000u, c_delay, c_delay, delay, application);
@@ -148,7 +148,7 @@ void async_send_input_event_to_peers_data_handler_cb_45abc4(uint32_t application
     uint32_t arg1 = read_le32(bytes + 10u);
     audio_uart_task_delay(delay);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, fn_input_cb, G2_FW_SINCE(2, 2, 7, 14, 285u, 282u), e_delay, delay,
+        audio_log_extended(3u, module, path, fn_input_cb, G2_FW_SINCE(2, 3, 2, 14, 286u, G2_FW_SINCE(2, 2, 7, 14, 285u, 282u)), e_delay, delay,
                            application);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compress_log_output(0x0c800000u, c_delay, c_delay, delay, application);

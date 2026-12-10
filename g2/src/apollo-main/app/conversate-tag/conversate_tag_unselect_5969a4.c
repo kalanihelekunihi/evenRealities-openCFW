@@ -20,7 +20,7 @@ void audio_conversate_tag_unselect_5969a4(void) {
     volatile uint8_t *const state = audio_conversate_tag_storage_state_200e3af4;
     if (state[10] == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 0x1b8u, missing);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 436u, 0x1b8u), missing);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x08000000u, missing_compact, missing_compact);
         return;
@@ -28,7 +28,7 @@ void audio_conversate_tag_unselect_5969a4(void) {
     *(volatile uint32_t *)(void *)(state + 4u) =
         *(const volatile uint32_t *)(const void *)state;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0x1bdu, success);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 441u, 0x1bdu), success);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10000000u, success_compact, success_compact);
 }

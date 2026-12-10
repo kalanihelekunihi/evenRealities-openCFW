@@ -203,7 +203,7 @@ void ring_master_scan_start(const g2_scan_report_t *msg)
         ble_diag_ring_scan_start(msg->status);
         if (ble_storm_note_suppressed_4ad1c0() == 0u) {
             if (LOG_EXT_ON())
-                audio_log_extended(1u, module_tag, source_file, "_bleMasterScanStart", G2_FW_SINCE(2, 3, 0, 24, 1242u, G2_FW_SINCE(2, 2, 10, 10, 1223u, 1108u)),
+                audio_log_extended(1u, module_tag, source_file, "_bleMasterScanStart", G2_FW_SINCE(2, 3, 2, 14, 1241u, G2_FW_SINCE(2, 3, 0, 24, 1242u, G2_FW_SINCE(2, 2, 10, 10, 1223u, 1108u))),
                                    "[SCAN] start failed status=0x%02x", msg->status);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x04400000u, "[ble.master][SCAN] start failed status=0x%02x",
@@ -263,7 +263,7 @@ void _bleMasterScanStop(const g2_scan_report_t *msg)
     if (msg->status != 0u) {
         if (ble_storm_note_suppressed_4ad1c0() == 0u) {
             if (LOG_EXT_ON())
-                audio_log_extended(1u, module_tag, source_file, scan_stop_fn, G2_FW_SINCE(2, 3, 0, 24, 1314u, G2_FW_SINCE(2, 2, 10, 10, 1295u, 1173u)),
+                audio_log_extended(1u, module_tag, source_file, scan_stop_fn, G2_FW_SINCE(2, 3, 2, 14, 1313u, G2_FW_SINCE(2, 3, 0, 24, 1314u, G2_FW_SINCE(2, 2, 10, 10, 1295u, 1173u))),
                                    "[SCAN] stop failed status=0x%02x, force scanState reset", msg->status);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x04400000u, "[ble.master][SCAN] stop failed status=0x%02x, force scanState reset",
@@ -302,7 +302,7 @@ void _bleMasterScanStop(const g2_scan_report_t *msg)
     if (ble_master_adv_starve_gap_4b41ac(0u) != 0u) { /* 2.2.10.10 0x4af878 */
         if (ble_storm_note_suppressed_4ad1c0() == 0u) {
             if (LOG_EXT_ON())
-                audio_log_extended(3u, module_tag, source_file, scan_stop_fn, G2_FW_SINCE(2, 3, 0, 24, 1290u, 1271u), guard_hit_deferred);
+                audio_log_extended(3u, module_tag, source_file, scan_stop_fn, G2_FW_SINCE(2, 3, 2, 14, 1289u, G2_FW_SINCE(2, 3, 0, 24, 1290u, 1271u)), guard_hit_deferred);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x0c000000u, guard_hit_deferred_short, guard_hit_deferred_short);
         }

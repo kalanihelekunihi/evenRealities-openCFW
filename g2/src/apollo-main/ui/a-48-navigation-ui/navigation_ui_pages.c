@@ -150,7 +150,7 @@ int32_t navigation_ui_startup_page_create_545d18(void *parent, const uint8_t *ms
     if (g2_nav_event_fifo_20074734 == NULL) {
         g2_nav_event_fifo_20074734 = ui_common_api_fn_00509c1c();
         if (g2_nav_event_fifo_20074734 == NULL) {
-            NAV_LOG(1, s_startup_fn, G2_FW_SINCE(2, 2, 10, 10, 596u, G2_FW_SINCE(2, 2, 9, 22, 0x251, 0x217)), 0x4000000u, s_fifo_fail, s_fifo_fail_s);
+            NAV_LOG(1, s_startup_fn, G2_FW_SINCE(2, 3, 2, 14, 672u, G2_FW_SINCE(2, 2, 10, 10, 596u, G2_FW_SINCE(2, 2, 9, 22, 0x251, 0x217))), 0x4000000u, s_fifo_fail, s_fifo_fail_s);
             return -1;
         }
     }
@@ -219,7 +219,7 @@ int32_t navigation_ui_startup_page_create_545d18(void *parent, const uint8_t *ms
     g2_navigation_b_text_88_label_2007476c = NULL;
     g2_navigation_b_text_108_label_20074778 = NULL;
     if (g2_nav_calibrate_anim_20074750 != NULL) {
-        NAV_LOG(2, s_startup_fn, G2_FW_SINCE(2, 2, 10, 10, 675u, G2_FW_SINCE(2, 2, 9, 22, 0x29d, 0x262)), 0x8000000u, s_anim_left, s_anim_left_s);
+        NAV_LOG(2, s_startup_fn, G2_FW_SINCE(2, 3, 2, 14, 752u, G2_FW_SINCE(2, 2, 10, 10, 675u, G2_FW_SINCE(2, 2, 9, 22, 0x29d, 0x262))), 0x8000000u, s_anim_left, s_anim_left_s);
         generic_animation_destroy_463e1c(g2_nav_calibrate_anim_20074750, 0u);
     }
     g2_nav_calibrate_anim_20074750 = NULL;
@@ -411,7 +411,7 @@ int32_t navigation_ui_create_calibrate_compass_page_546620(void)
     (void)audio_queue_copy_bytes(config.bg_color, &color, 3u);
     g2_nav_calibrate_anim_20074750 = generic_animation_create_463c68(g2_navigation_calibrate_page_20074800, &config);
     if (g2_nav_calibrate_anim_20074750 == NULL) {
-        NAV_LOG(1, s_calib_fn, G2_FW_SINCE(2, 2, 10, 10, 935u, G2_FW_SINCE(2, 2, 9, 22, 0x39du, 0x362)), 0x4000000u, s_calib_anim_fail, s_calib_anim_fail_s);
+        NAV_LOG(1, s_calib_fn, G2_FW_SINCE(2, 3, 2, 14, 1012u, G2_FW_SINCE(2, 2, 10, 10, 935u, G2_FW_SINCE(2, 2, 9, 22, 0x39du, 0x362))), 0x4000000u, s_calib_anim_fail, s_calib_anim_fail_s);
     } else {
         audio_uart_page_43f09a(g2_nav_calibrate_anim_20074750->image, 0x110, 0x6d);
         generic_animation_start_463ea6(g2_nav_calibrate_anim_20074750);

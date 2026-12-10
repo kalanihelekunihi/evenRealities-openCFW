@@ -119,7 +119,7 @@ uint32_t conversate_action_lang_switch_rsp_5ccb14(void *context, void *arg1, voi
     }
     const uint8_t ok = rsp[0] == 0u ? 1u : 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, fn_lang_rsp, 478u, lang_rsp, rsp[0]);
+        audio_log_extended(3u, module, path, fn_lang_rsp, G2_FW_SINCE(2, 3, 2, 14, 483u, 478u), lang_rsp, rsp[0]);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c400000u, lang_rsp_short, lang_rsp_short, rsp[0]);
     audio_conversate_report_5b02e4(ok != 0u ? 23u : 24u, 0u);
@@ -144,7 +144,7 @@ uint32_t conversate_action_interface_switch_rsp_5ccbd8(void *context, void *arg1
     const uint8_t transcribe = rsp[1] != 0u ? 1u : 0u;
     const uint8_t ai_cue = rsp[2] != 0u ? 1u : 0u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, fn_iface_rsp, 507u, iface_rsp, rsp[0], rsp[1], rsp[2]);
+        audio_log_extended(3u, module, path, fn_iface_rsp, G2_FW_SINCE(2, 3, 2, 14, 512u, 507u), iface_rsp, rsp[0], rsp[1], rsp[2]);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0cc00000u, iface_rsp_short, iface_rsp_short, rsp[0], rsp[1], rsp[2]);
     const uint32_t value = ok != 0u ? (uint32_t)transcribe | ((uint32_t)ai_cue << 1) : 0u;

@@ -41,25 +41,25 @@ uint32_t audio_conversate_tag_ai_cue_enabled_5967bc(void) {
         ((uintptr_t)audio_conversate_ui_settings_extension_20071369 - 1u);
     const uint8_t *const storage = audio_conversate_tag_storage_state_200e3af4;
     if (ui[0x8cu] == 0u) {
-        note(4u, 0x17du, 0x10000000u, display_off, display_off_short);
+        note(4u, G2_FW_SINCE(2, 3, 2, 14, 377u, 0x17du), 0x10000000u, display_off, display_off_short);
         return 0u;
     }
     if (ui[0x8eu] == 0u) {
-        note(4u, 0x182u, 0x10000000u, auto_off, auto_off_short);
+        note(4u, G2_FW_SINCE(2, 3, 2, 14, 382u, 0x182u), 0x10000000u, auto_off, auto_off_short);
         return 0u;
     }
     if (storage[10] == 0u) {
-        note(2u, 0x187u, 0x08000000u, no_storage, no_storage_short);
+        note(2u, G2_FW_SINCE(2, 3, 2, 14, 387u, 0x187u), 0x08000000u, no_storage, no_storage_short);
         return 0u;
     }
     const uint32_t head = *(const uint32_t *)(const void *)storage;
     if (head == 0u) {
-        note(2u, 0x18cu, 0x08000000u, no_head, no_head_short);
+        note(2u, G2_FW_SINCE(2, 3, 2, 14, 392u, 0x18cu), 0x08000000u, no_head, no_head_short);
         return 0u;
     }
     const uint32_t displayed = *(const uint32_t *)(const void *)(storage + 4u);
     if (displayed != head)
         return 1u;
-    note(4u, 0x191u, 0x10000000u, head_same, head_same_short);
+    note(4u, G2_FW_SINCE(2, 3, 2, 14, 397u, 0x191u), 0x10000000u, head_same, head_same_short);
     return 0u;
 }

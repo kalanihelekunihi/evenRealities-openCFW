@@ -109,7 +109,7 @@ int32_t Stock_Page_Reflash_4ebf5c(const void *data)
 {
     STOCK_LOG(4u, 0x10400000u, 0x4f9u, fn_reflash, reflash_count, g2_stock_page_data_201308dc.stock_num);
     if (g2_stock_widget_init_flag_20074e2c == 0u) {
-        STOCK_LOG(2u, 0x08000000u, 0x4fcu, fn_reflash, reflash_uninit);
+        STOCK_LOG(2u, 0x08000000u, G2_FW_SINCE(2, 3, 2, 14, 1299u, 0x4fcu), fn_reflash, reflash_uninit);
         return 0;
     }
     if (data == NULL) {
@@ -208,7 +208,7 @@ void stock_create_page_dots_4ed12c(void *parent)
     }
 
     const uint16_t total_stocks = stock_page_get_count_4e9fd6();
-    STOCK_LOG(3u, 0x0c400000u, 0x732u, fn_create_dots, dots_total, total_stocks);
+    STOCK_LOG(3u, 0x0c400000u, G2_FW_SINCE(2, 3, 2, 14, 1865u, 0x732u), fn_create_dots, dots_total, total_stocks);
 
     uint16_t total_pages = (uint16_t)(((int32_t)total_stocks + 2) / 3);
     if (total_pages < 2u) {
@@ -284,7 +284,7 @@ void stock_switch_to_expanded_container_4ed52e(void)
     g2_stock_no_data_label2_20074e4c = NULL;
     STOCK_LOG(4u, 0x10000000u, 0x7c4u, fn_switch, switch_no_data);
     if (g2_stock_ext_container_frame_20074e40 == NULL)
-        STOCK_LOG(2u, 0x08000000u, 0x7c8u, fn_switch, switch_ext_null);
+        STOCK_LOG(2u, 0x08000000u, G2_FW_SINCE(2, 3, 2, 14, 2015u, 0x7c8u), fn_switch, switch_ext_null);
     else
         STOCK_LOG(4u, 0x10000000u, 0x7cau, fn_switch, switch_ext_ok);
     STOCK_LOG(4u, 0x10400000u, 0x7ceu, fn_switch, switch_dots, g2_stock_page_dots_count_20074e5c);

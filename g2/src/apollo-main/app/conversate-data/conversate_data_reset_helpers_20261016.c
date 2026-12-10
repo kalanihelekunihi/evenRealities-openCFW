@@ -24,7 +24,7 @@ void audio_conversate_transcribe_reset_5b430e(void) {
     audio_uart_buffer_zero(audio_conversate_prep_note_ram_200d7630 + 0x88u,
                            0x100au, 0u);
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 219u, message);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 259u, 219u), message);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x10000000u, short_message, short_message);
 }

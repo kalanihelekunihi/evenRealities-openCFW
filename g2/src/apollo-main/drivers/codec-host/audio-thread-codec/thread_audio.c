@@ -283,7 +283,7 @@ void AUD_PeerSyncMsg(const g2_aud_msg_t *msg)
         return;
     }
     value = msg->value;
-    AUD_LOG(4u, 0x10400000u, fn_peer, G2_FW_SINCE(2, 3, 0, 24, 556u, G2_FW_SINCE(2, 2, 7, 14, 561u, 546u)), peer_msg, peer_msg_s, (uint8_t)value);
+    AUD_LOG(4u, 0x10400000u, fn_peer, G2_FW_SINCE(2, 3, 2, 14, 558u, G2_FW_SINCE(2, 3, 0, 24, 556u, G2_FW_SINCE(2, 2, 7, 14, 561u, 546u))), peer_msg, peer_msg_s, (uint8_t)value);
     AUDM_HandlePeerSyncMsg((uint8_t)value);
 }
 

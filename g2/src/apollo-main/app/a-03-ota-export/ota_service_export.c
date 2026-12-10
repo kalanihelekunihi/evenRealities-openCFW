@@ -169,7 +169,7 @@ static void export_start(g2_ota_export_t *xfer, const uint8_t *data, uint32_t le
         APP_ConnectParamOTASetFastMode();
     }
     if (xfer->is_open == 1u) {
-        OTA_LOG(export_fn, 2u, G2_FW_SINCE(2, 2, 9, 22, 0x7e1u, G2_FW_SINCE(2, 2, 7, 14, 0x741u, 0x6c2u)), 0x08000000u,
+        OTA_LOG(export_fn, 2u, G2_FW_SINCE(2, 3, 2, 14, 2010u, G2_FW_SINCE(2, 2, 9, 22, 0x7e1u, G2_FW_SINCE(2, 2, 7, 14, 0x741u, 0x6c2u))), 0x08000000u,
                 "file is open, close file first"); /* ROM 0x762c30 / 0x740d64 */
         int32_t close_err = close_export_file(xfer);
         if (close_err < 0) {
@@ -252,7 +252,7 @@ static void export_next_chunk(g2_ota_export_t *xfer)
         xfer->progress = (uint8_t)(scaled / xfer->file_size);
     }
     g2_ota_last_tick = osKernelGetTickCount();
-    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x845u, G2_FW_SINCE(2, 2, 7, 14, 0x7a5u, 0x726u)), 0x10c00000u,
+    OTA_LOG(export_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 2110u, G2_FW_SINCE(2, 2, 9, 22, 0x845u, G2_FW_SINCE(2, 2, 7, 14, 0x7a5u, 0x726u))), 0x10c00000u,
             "export file %d%% eclipse time: %d ms speed : %d KB/S", /* ROM 0x721160 / 0x7045b0 */
             xfer->progress, g2_ota_last_tick - g2_ota_start_tick,
             ((xfer->sent_total * 1000u) >> 10) / (g2_ota_last_tick - g2_ota_start_tick));
@@ -264,7 +264,7 @@ static void export_next_chunk(g2_ota_export_t *xfer)
         return;
 
     xfer->export_active = 0u;
-    OTA_LOG(export_fn, 3u, G2_FW_SINCE(2, 2, 9, 22, 0x84bu, G2_FW_SINCE(2, 2, 7, 14, 0x7abu, 0x72cu)), 0x0c400000u, "file tx SUCCESS %s", xfer->path); /* ROM 0x781728 / 0x762df0 */
+    OTA_LOG(export_fn, 3u, G2_FW_SINCE(2, 3, 2, 14, 2116u, G2_FW_SINCE(2, 2, 9, 22, 0x84bu, G2_FW_SINCE(2, 2, 7, 14, 0x7abu, 0x72cu))), 0x0c400000u, "file tx SUCCESS %s", xfer->path); /* ROM 0x781728 / 0x762df0 */
     int32_t err = close_export_file(xfer);
     if (err < 0) {
         OTA_LOG(export_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x84eu, G2_FW_SINCE(2, 2, 7, 14, 0x7aeu, 0x72fu)), 0x04800000u,
@@ -423,7 +423,7 @@ void OTA_SetInterface(uint8_t interface)
 {
     audio_ble_ota_sync_enabled = interface;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, set_interface_fn, G2_FW_SINCE(2, 2, 9, 22, 0x96au, G2_FW_SINCE(2, 2, 7, 14, 0x85cu, 0x7c6u)),
+        audio_log_extended(4u, module_tag, source_file, set_interface_fn, G2_FW_SINCE(2, 3, 2, 14, 2403u, G2_FW_SINCE(2, 2, 9, 22, 0x96au, G2_FW_SINCE(2, 2, 7, 14, 0x85cu, 0x7c6u))),
                            "OTA interface set to: %s", /* ROM 0x76f3ac */
                            interface == OTA_INTERFACE_UART ? name_uart : name_ble);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))

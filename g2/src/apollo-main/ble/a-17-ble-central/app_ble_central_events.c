@@ -756,7 +756,7 @@ void ble_master_ring_cparam_evt_c0(uint16_t param) {
 #endif
     if(g2_ring_cparam_inflight!=0xffu) {
         g2_ring_cparam_queued=(uint8_t)param;
-        MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 0, 24, 2961u, G2_FW_SINCE(2, 2, 10, 10, 2881u, 2498u)), 0x0c400000u, "[CPARAM] ring update in flight, desired=%s queued",
+        MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2958u, G2_FW_SINCE(2, 3, 0, 24, 2961u, G2_FW_SINCE(2, 2, 10, 10, 2881u, 2498u))), 0x0c400000u, "[CPARAM] ring update in flight, desired=%s queued",
                    desired==0u ? "track" : "idle");
         return;
     }
@@ -813,9 +813,9 @@ void ble_master_ring_cparam_update_done(uint8_t status, uint16_t interval) {
     if(achieved!=0u) {
         g2_ring_cparam_current=req;
         if(g2_ring_cparam_current==1u) APP_BleFastBudgetRelease(1u);
-        MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 0, 24, 2314u, G2_FW_SINCE(2, 2, 10, 10, 2281u, 1907u)), 0x0c400000u, "[CPARAM] ring %s confirmed", req==0u ? "track" : "idle");
+        MASTER_LOG(3u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2309u, G2_FW_SINCE(2, 3, 0, 24, 2314u, G2_FW_SINCE(2, 2, 10, 10, 2281u, 1907u))), 0x0c400000u, "[CPARAM] ring %s confirmed", req==0u ? "track" : "idle");
     } else {
-        MASTER_LOG(2u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 0, 24, 2319u, G2_FW_SINCE(2, 2, 10, 10, 2286u, 1912u)), 0x08c00000u, "[CPARAM] ring %s update not achieved (status=0x%02x intv=%d)",
+        MASTER_LOG(2u, fn_master_proc_msg, G2_FW_SINCE(2, 3, 2, 14, 2314u, G2_FW_SINCE(2, 3, 0, 24, 2319u, G2_FW_SINCE(2, 2, 10, 10, 2286u, 1912u))), 0x08c00000u, "[CPARAM] ring %s update not achieved (status=0x%02x intv=%d)",
                    req==0u ? "track" : "idle", status, interval);
         if(req==0u) APP_BleFastBudgetRelease(1u);
     }

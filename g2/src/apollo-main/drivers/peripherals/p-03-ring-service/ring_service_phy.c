@@ -37,7 +37,7 @@ uint32_t ring_set_phy_process_472596(uint8_t conn_id)
     uint16_t phy_options = RING_PHY_OPTIONS_S8;
 
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, set_phy_fn, 0x1b8u, set_phy_msg,
+        audio_log_extended(3u, module_tag, source_file, set_phy_fn, G2_FW_SINCE(2, 3, 2, 14, 483u, 0x1b8u), set_phy_msg,
                            (uint32_t)conn_id, (uint32_t)tx_phys, (uint32_t)rx_phys, (uint32_t)phy_options);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0d000000u, set_phy_short, set_phy_short,

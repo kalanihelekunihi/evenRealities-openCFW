@@ -20,7 +20,7 @@ uint32_t audio_conversate_tag_storage_count_59674e(void) {
     if (state[10] != 0u)
         return *(const uint16_t *)(const void *)(state + 8u);
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, source, function, 0x133u,
+        audio_log_extended(1u, module, source, function, G2_FW_SINCE(2, 3, 2, 14, 303u, 0x133u),
                            uninitialized);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x04000000u, uninitialized_short,

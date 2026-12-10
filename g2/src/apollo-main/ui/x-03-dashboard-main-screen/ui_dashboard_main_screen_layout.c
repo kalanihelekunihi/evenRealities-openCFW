@@ -121,7 +121,7 @@ void dashboard_apply_layout_4e75e2(const g2_dashboard_layout_t *layout)
         g2_dashboard_widget_types_20004224[i] = layout->widget_type[i];
 
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module_tag, source_file, fn_apply_geo, 173u, geo_text,
+        audio_log_extended(3u, module_tag, source_file, fn_apply_geo, G2_FW_SINCE(2, 3, 2, 14, 175u, 173u), geo_text,
                            (uint32_t)layout->base_pos, (uint32_t)layout->widget_count,
                            cfg->has_widget, cfg->watchface_x, cfg->widget_col_x);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)

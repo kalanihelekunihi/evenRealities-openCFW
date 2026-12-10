@@ -183,7 +183,7 @@ void AUD_CodecDmaInt(const g2_aud_msg_t *msg)
         g2_audio_codec_dma_count = g2_audio_codec_dma_count + 1u;
         (void)SVC_PcmAppProcessData(0u, buffer, length);
     } else {
-        AUD_LOG(2u, 0x08400000u, fn_dma, G2_FW_SINCE(2, 2, 7, 14, 315u, 313u), dma_late, dma_late_s, age);
+        AUD_LOG(2u, 0x08400000u, fn_dma, G2_FW_SINCE(2, 3, 2, 14, 316u, G2_FW_SINCE(2, 2, 7, 14, 315u, 313u)), dma_late, dma_late_s, age);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         /* 2.2.7.14 0x542210: payload template ROM 0x76e76c = {2, 0, ...}. */
         uint32_t n = aud_trace_window_hit_541d2c(&aud_dma_late_window, 60u);
@@ -261,7 +261,7 @@ void AUD_CodecAudioCheck(const g2_aud_msg_t *msg)
     count = g2_audio_codec_dma_count;
     g2_audio_codec_dma_count = 0u;
     if (count < AUD_CODEC_CHECK_MIN_BLOCKS) {
-        AUD_LOG(2u, 0x08c00000u, fn_check, G2_FW_SINCE(2, 2, 7, 14, 437u, 429u), check_fail, check_fail_s, count,
+        AUD_LOG(2u, 0x08c00000u, fn_check, G2_FW_SINCE(2, 3, 2, 14, 439u, G2_FW_SINCE(2, 2, 7, 14, 437u, 429u)), check_fail, check_fail_s, count,
                 AUD_CODEC_CHECK_MIN_BLOCKS, AUD_CODEC_CHECK_TICKS);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
         /* 2.2.7.14 0x54248e: payload template ROM 0x76e78c = {1, 0, ...}. */

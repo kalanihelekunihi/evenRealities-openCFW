@@ -207,7 +207,7 @@ int32_t teleprompt_action_mutex_init_internal_5899a4(void)
             TP_LOG(1u, fn_mutex_init, G2_FW_SINCE(2, 2, 9, 22, 0x51u, G2_FW_SINCE(2, 2, 7, 14, 0x4fu, 0x4eu)), 0x04000000u, msg_mutex_failed);
             return -1;
         }
-        TP_LOG(4u, fn_mutex_init, G2_FW_SINCE(2, 2, 9, 22, 0x54u, G2_FW_SINCE(2, 2, 7, 14, 0x52u, 0x51u)), 0x10000000u, msg_mutex_created);
+        TP_LOG(4u, fn_mutex_init, G2_FW_SINCE(2, 3, 2, 14, 88u, G2_FW_SINCE(2, 2, 9, 22, 0x54u, G2_FW_SINCE(2, 2, 7, 14, 0x52u, 0x51u))), 0x10000000u, msg_mutex_created);
     }
     return 0;
 }
@@ -254,7 +254,7 @@ uint32_t teleprompt_controller_post_589b68(uint8_t event, uint32_t arg)
         return 0u;
     }
     if (event == TP_REQ_ELAPSED)
-        TP_LOG(4u, fn_request_display, G2_FW_SINCE(2, 2, 9, 22, 0x8au, G2_FW_SINCE(2, 2, 7, 14, 0x88u, 0x87u)), 0x10c00000u, msg_request, TP_REQ_ELAPSED,
+        TP_LOG(4u, fn_request_display, G2_FW_SINCE(2, 3, 2, 14, 142u, G2_FW_SINCE(2, 2, 9, 22, 0x8au, G2_FW_SINCE(2, 2, 7, 14, 0x88u, 0x87u))), 0x10c00000u, msg_request, TP_REQ_ELAPSED,
                teleprompt_ui_event_name_5540d6(TP_REQ_ELAPSED), arg);
     else
         TP_LOG(3u, fn_request_display, G2_FW_SINCE(2, 2, 9, 22, 0x8cu, G2_FW_SINCE(2, 2, 7, 14, 0x8au, 0x89u)), 0x0cc00000u, msg_request, event,

@@ -120,12 +120,12 @@ uint32_t service_even_ai_fn_00497de6(void)
 int32_t service_even_ai_fn_00497e08(int32_t status)
 {
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module_tag, source_file, sync_cb_fn, 75u, sync_status, status);
+        audio_log_extended(4u, module_tag, source_file, sync_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 76u, 75u), sync_status, status);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x10400000u, sync_status_short, sync_status_short, status);
     if (status != 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, sync_cb_fn, 77u, sync_error, status);
+            audio_log_extended(1u, module_tag, source_file, sync_cb_fn, G2_FW_SINCE(2, 3, 2, 14, 78u, 77u), sync_error, status);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04400000u, sync_error_short, sync_error_short, status);
     }
@@ -185,7 +185,7 @@ void service_even_ai_fn_0049832e(uint32_t event, uint32_t arg)
                 uint8_t silent = (uint8_t)get_silent_mode_ui_showing();
                 uint8_t calibration = onboarding_active_flag_467f08();
                 uint32_t onboarding = onboarding_should_run();
-                audio_log_extended(2u, module_tag, source_file, ctrl_fn, 368u, ctrl_blocked_ui,
+                audio_log_extended(2u, module_tag, source_file, ctrl_fn, G2_FW_SINCE(2, 3, 2, 14, 381u, 368u), ctrl_blocked_ui,
                                    onboarding, calibration, silent);
             }
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u)) {

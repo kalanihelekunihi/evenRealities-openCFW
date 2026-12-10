@@ -312,13 +312,13 @@ void service_ancc_notification_process(const void *message, uint16_t length)
     record->used = 1u;
     log0(3u, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 410u, 411u), received, received_short);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 416u, 417u), app_id_fmt,
+        audio_log_extended(3u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 2, 14, 417u, G2_FW_SINCE(2, 3, 0, 24, 416u, 417u)), app_id_fmt,
                            record->notif.app_identifier);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, app_id_short, app_id_short,
                                   record->notif.app_identifier);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 417u, 418u), app_name_fmt,
+        audio_log_extended(3u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 2, 14, 418u, G2_FW_SINCE(2, 3, 0, 24, 417u, 418u)), app_name_fmt,
                            record->notif.display_name);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compress_log_output(0x0c400000u, app_name_short, app_name_short,
@@ -332,7 +332,7 @@ void service_ancc_notification_process(const void *message, uint16_t length)
         return;
     if (onboarding_active_flag_467f08() == 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 0, 24, 531u, 532u), calib_warn,
+            audio_log_extended(2u, module_tag, source_file, treat_fn, G2_FW_SINCE(2, 3, 2, 14, 532u, G2_FW_SINCE(2, 3, 0, 24, 531u, 532u)), calib_warn,
                                (uint32_t)onboarding_active_flag_467f08());
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x08400000u, calib_warn_short, calib_warn_short,

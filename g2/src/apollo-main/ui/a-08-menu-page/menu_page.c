@@ -397,7 +397,7 @@ void menu_configure_value_save_to_flash_460580(void)
     if (g2_menu_configure_dirty != 1)
         return;
     /* ROM 0x762270 / 0x73ffa4 */
-    MENU_LOG(fn_save, 3u, G2_FW_SINCE(2, 3, 0, 24, 1005u, G2_FW_SINCE(2, 2, 10, 10, 1004u, G2_FW_SINCE(2, 2, 9, 22, 0x3edu, 0x158u))), 0x0c000000u, "MenuConfigureValueSaveToFlash");
+    MENU_LOG(fn_save, 3u, G2_FW_SINCE(2, 3, 2, 14, 1020u, G2_FW_SINCE(2, 3, 0, 24, 1005u, G2_FW_SINCE(2, 2, 10, 10, 1004u, G2_FW_SINCE(2, 2, 9, 22, 0x3edu, 0x158u)))), 0x0c000000u, "MenuConfigureValueSaveToFlash");
     if (SVC_KvdbWriteMenuConfigureValue() != 0) {
         /* ROM 0x74b284 / 0x735594 */
         MENU_LOG(fn_save, 1u, G2_FW_SINCE(2, 3, 0, 24, 1008u, G2_FW_SINCE(2, 2, 10, 10, 1007u, G2_FW_SINCE(2, 2, 9, 22, 0x3f0u, 0x15bu))), 0x04000000u, "MenuConfigureValueSaveToFlash failed");

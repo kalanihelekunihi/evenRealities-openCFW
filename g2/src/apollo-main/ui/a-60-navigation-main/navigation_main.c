@@ -200,7 +200,7 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
         if (data != NULL)
             foreground_id = *data;
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, page_event_fn, G2_FW_SINCE(2, 2, 9, 22, 0x87u, 0x85u),
+            audio_log_extended(3u, module_tag, source_file, page_event_fn, G2_FW_SINCE(2, 3, 2, 14, 138u, G2_FW_SINCE(2, 2, 9, 22, 0x87u, 0x85u)),
                                fg_id_fmt, foreground_id);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x0c400000u, fg_id_fmt_short, fg_id_fmt_short, foreground_id);

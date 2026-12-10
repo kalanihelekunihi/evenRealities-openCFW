@@ -59,7 +59,7 @@ uint32_t audio_settings_build_full_status(uint8_t *packet) {
     uint8_t *left_version=config+G2_LIVE_HI(0x44u);
     if(left_version[0]==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,209u,left_empty);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 219u, 209u),left_empty);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08000000u,left_empty_short,left_empty_short);
         audio_settings_request_left_version();

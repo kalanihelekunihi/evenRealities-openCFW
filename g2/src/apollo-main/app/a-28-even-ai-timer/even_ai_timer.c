@@ -103,7 +103,7 @@ void even_ai_common_timer_mgr_process_timeout(void) {
 
     if (COMMON_TIMER->state != TIMER_EXPIRED)
         return;
-    TIMER_LOG(3u, common_timeout_fn, G2_FW_SINCE(2, 2, 7, 14, 0x5au, 0x55u), common_timeout_msg, 0x0c000000u, common_timeout_short);
+    TIMER_LOG(3u, common_timeout_fn, G2_FW_SINCE(2, 3, 2, 14, 91u, G2_FW_SINCE(2, 2, 7, 14, 0x5au, 0x55u)), common_timeout_msg, 0x0c000000u, common_timeout_short);
     audio_even_ai_common_timer_stop_4e2e86();
 
     const uint8_t *ready = audio_even_ai_ready_state_2006f138;
@@ -172,7 +172,7 @@ bool even_ai_heartbeat_timer_mgr_check_timeout(void) {
 void even_ai_heartbeat_timer_mgr_process_timeout(void) {
     if (HEARTBEAT_TIMER->state != TIMER_EXPIRED)
         return;
-    TIMER_LOG(3u, hb_timeout_fn, G2_FW_SINCE(2, 2, 7, 14, 0xe6u, 0xe1u), hb_timeout_msg, 0x0c000000u, hb_timeout_short);
+    TIMER_LOG(3u, hb_timeout_fn, G2_FW_SINCE(2, 3, 2, 14, 231u, G2_FW_SINCE(2, 2, 7, 14, 0xe6u, 0xe1u)), hb_timeout_msg, 0x0c000000u, hb_timeout_short);
     even_ai_heartbeat_timer_mgr_stop();
     service_even_ai_fn_0049832e(3u, 0u);
 }

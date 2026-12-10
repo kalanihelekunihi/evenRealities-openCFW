@@ -100,7 +100,7 @@ static void delay_refresh(void) {
 static void shutdown_display(void) {
     static const char e[]="display thread switch display close ,release resouce...";
     static const char c[]="[display_thread]display thread switch display close ,release resouce...";
-    log0(3u,G2_FW_SINCE(2, 3, 0, 24, 1004u, G2_FW_SINCE(2, 2, 10, 10, 933u, G2_FW_SINCE(2, 2, 9, 22, 0x345u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x345u, 0x343u)))),e,c);
+    log0(3u,G2_FW_SINCE(2, 3, 2, 14, 1120u, G2_FW_SINCE(2, 3, 0, 24, 1004u, G2_FW_SINCE(2, 2, 10, 10, 933u, G2_FW_SINCE(2, 2, 9, 22, 0x345u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x345u, 0x343u))))),e,c);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     menu_display_off_clear_468cac(); /* 2.2.9.22 0x4458b4: clear the menu display-off flag first */
 #endif

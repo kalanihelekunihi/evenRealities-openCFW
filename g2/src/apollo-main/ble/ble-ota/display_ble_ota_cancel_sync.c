@@ -138,7 +138,7 @@ uint8_t ota_ble_transfer_active_4464e0(void) {
 /* Stock 0x444E90 (_RPC_SystemOtaStatusSync) */
 void audio_ble_rpc_ota_status_sync(uint32_t status) {
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,name,G2_FW_SINCE(2, 2, 9, 22, 1003u, G2_FW_SINCE(2, 2, 7, 14, 0x374u, 0x332u)),format,status&0xffu);
+        audio_log_extended(4u,module,path,name,G2_FW_SINCE(2, 3, 2, 14, 996u, G2_FW_SINCE(2, 2, 9, 22, 1003u, G2_FW_SINCE(2, 2, 7, 14, 0x374u, 0x332u))),format,status&0xffu);
     uint32_t flags=audio_log_flags();
     if((flags&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,compact,compact,status&0xffu);

@@ -196,7 +196,7 @@ int32_t teleprompt_action_ai_sync_58d0d0(g2_teleprompt_fsm_ctrl_t *ctrl, const g
     }
     if (teleprompt_ui_state_get_5540b2() != TELEPROMPT_UI_MAIN) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 2, 9, 22, 391u, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x15fu)), ai_not_main);
+            audio_log_extended(2u, module_tag, source_file, fn_ai_sync, G2_FW_SINCE(2, 3, 2, 14, 451u, G2_FW_SINCE(2, 2, 9, 22, 391u, G2_FW_SINCE(2, 2, 7, 14, 0x16fu, 0x15fu))), ai_not_main);
         if (log_compressed_on())
             (void)compress_log_output(0x08000000u, ai_not_main_short, ai_not_main_short);
         return 0;
@@ -248,7 +248,7 @@ int32_t teleprompt_action_heartbeat_58d2f4(g2_teleprompt_fsm_ctrl_t *ctrl, const
     uint8_t state = teleprompt_ui_state_get_5540b2();
     if (state == 0u || state == 3u) {
         if (log_extended_on())
-            audio_log_extended(2u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 2, 9, 22, 0x1b4u, G2_FW_SINCE(2, 2, 7, 14, 0x19cu, 0x18cu)), hb_bad_state,
+            audio_log_extended(2u, module_tag, source_file, fn_heartbeat, G2_FW_SINCE(2, 3, 2, 14, 496u, G2_FW_SINCE(2, 2, 9, 22, 0x1b4u, G2_FW_SINCE(2, 2, 7, 14, 0x19cu, 0x18cu))), hb_bad_state,
                                state, teleprompt_ui_state_name_5540bc(state));
         if (log_compressed_on())
             (void)compress_log_output(0x08800000u, hb_bad_state_short, hb_bad_state_short,

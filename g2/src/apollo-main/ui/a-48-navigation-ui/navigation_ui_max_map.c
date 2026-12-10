@@ -65,7 +65,7 @@ int32_t StartIMUCompassFunc_5455e4(void)
     param[1] = 5;
     if (audio_hub_parameter_config_4a6e3c(NAV_HUB_FUNC_COMPASS, param) != 0u)
         return -1;
-    NAV_LOG(3, s_start_fn, G2_FW_SINCE(2, 2, 10, 10, 328u, G2_FW_SINCE(2, 2, 9, 22, 0x145u, 0x10b)), 0xc000000u, s_start_ok, s_start_ok_s);
+    NAV_LOG(3, s_start_fn, G2_FW_SINCE(2, 3, 2, 14, 404u, G2_FW_SINCE(2, 2, 10, 10, 328u, G2_FW_SINCE(2, 2, 9, 22, 0x145u, 0x10b))), 0xc000000u, s_start_ok, s_start_ok_s);
     return 0;
 }
 

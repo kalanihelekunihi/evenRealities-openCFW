@@ -268,7 +268,7 @@ uint32_t even_ai_add_answer(const char *text, const void *icon, uint8_t bar_valu
         }
         node = even_ai_create_dialog_node();
         if (node == NULL) {
-            EVEN_AI_LOG(1u, add_answer_fn, G2_FW_SINCE(2, 3, 0, 24, 0x686u, G2_FW_SINCE(2, 2, 9, 22, 0x68eu, 0x68du)), 0x04000000u, create_failed, create_failed_short);
+            EVEN_AI_LOG(1u, add_answer_fn, G2_FW_SINCE(2, 3, 2, 14, 1672u, G2_FW_SINCE(2, 3, 0, 24, 0x686u, G2_FW_SINCE(2, 2, 9, 22, 0x68eu, 0x68du))), 0x04000000u, create_failed, create_failed_short);
             return 1u;
         }
         even_ai_dialog_index_set(node);
@@ -392,7 +392,7 @@ g2_even_ai_dialog_node_t *even_ai_create_dialog_node(void)
             return node;
         }
     }
-    EVEN_AI_LOG(1u, create_node_fn, G2_FW_SINCE(2, 3, 0, 24, 0x73bu, G2_FW_SINCE(2, 2, 9, 22, 0x743u, 0x741u)), 0x04000000u, pool_exhausted, pool_exhausted_short);
+    EVEN_AI_LOG(1u, create_node_fn, G2_FW_SINCE(2, 3, 2, 14, 1853u, G2_FW_SINCE(2, 3, 0, 24, 0x73bu, G2_FW_SINCE(2, 2, 9, 22, 0x743u, 0x741u))), 0x04000000u, pool_exhausted, pool_exhausted_short);
     return NULL;
 }
 

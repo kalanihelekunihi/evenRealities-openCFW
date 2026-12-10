@@ -63,7 +63,7 @@ uint32_t audio_conversate_action_5b5428(const void *context, const void *arg1,
         audio_log_simple(0x0c800000u, received_short, received_short,
                          length, end_flag);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 437u, 390u), "%s", packet + 2);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 442u, G2_FW_SINCE(2, 2, 9, 22, 437u, 390u)), "%s", packet + 2);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c400000u, text_short, text_short, packet + 2);
     audio_conversate_transcribe_update_5b41be(arg1);

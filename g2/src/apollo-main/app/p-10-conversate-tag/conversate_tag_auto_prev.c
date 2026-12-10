@@ -45,7 +45,7 @@ TagNode *conversate_tag_get_data_by_auto_disp_node_prev_596930(void)
         (g2_conversate_tag_cursor_t *)(void *)audio_conversate_tag_storage_state_200e3af4;
     if (cursor->auto_disp == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, function_name, 422u, restart);
+            audio_log_extended(3u, module_tag, source_file, function_name, G2_FW_SINCE(2, 3, 2, 14, 418u, 422u), restart);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x0c000000u, restart_short, restart_short);
         cursor->auto_disp = cursor->head;

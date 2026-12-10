@@ -437,7 +437,7 @@ uint32_t layout4_cfg_valid_5bafc4(const g2_layout4_cfg_t *cfg)
         return 0u;
     }
     if (cfg->kind != 4u) {
-        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 441u, 403u), m_kind, (uint32_t)cfg->kind, 4u);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 2, 14, 437u, G2_FW_SINCE(2, 3, 0, 24, 441u, 403u)), m_kind, (uint32_t)cfg->kind, 4u);
         L4_SHORT(0x04800000u, t_kind, (uint32_t)cfg->kind, 4u);
         return 0u;
     }
@@ -447,17 +447,17 @@ uint32_t layout4_cfg_valid_5bafc4(const g2_layout4_cfg_t *cfg)
         return 0u;
     }
     if (cfg->clock_count > LAYOUT4_MAX_CLOCKS) {
-        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 454u, 416u), m_count_max, (uint32_t)cfg->clock_count, LAYOUT4_MAX_CLOCKS);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 2, 14, 450u, G2_FW_SINCE(2, 3, 0, 24, 454u, 416u)), m_count_max, (uint32_t)cfg->clock_count, LAYOUT4_MAX_CLOCKS);
         L4_SHORT(0x04800000u, t_count_max, (uint32_t)cfg->clock_count, LAYOUT4_MAX_CLOCKS);
         return 0u;
     }
     if (cfg->name_count != cfg->clock_count) {
-        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 459u, 421u), m_names, (uint32_t)cfg->name_count, (uint32_t)cfg->clock_count);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 2, 14, 455u, G2_FW_SINCE(2, 3, 0, 24, 459u, 421u)), m_names, (uint32_t)cfg->name_count, (uint32_t)cfg->clock_count);
         L4_SHORT(0x04800000u, t_names, (uint32_t)cfg->name_count, (uint32_t)cfg->clock_count);
         return 0u;
     }
     if (cfg->offset_count != cfg->clock_count) {
-        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 464u, 426u), m_offsets, (uint32_t)cfg->offset_count,
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 2, 14, 460u, G2_FW_SINCE(2, 3, 0, 24, 464u, 426u)), m_offsets, (uint32_t)cfg->offset_count,
                (uint32_t)cfg->clock_count);
         L4_SHORT(0x04800000u, t_offsets, (uint32_t)cfg->offset_count, (uint32_t)cfg->clock_count);
         return 0u;

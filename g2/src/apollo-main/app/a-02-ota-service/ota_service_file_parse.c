@@ -279,12 +279,12 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
             ota_rx_disarm_4463b2();
             (void)audio_event_loop_remove_delayed(OTA_WATCHDOG_CHECK);
             audio_event_loop_push_delayed(OTA_WATCHDOG_CHECK, ota_watchdog_epoch_922, 10000u);
-            OTA_LOG(cmd_parse_fn, 3u, 1272u, 0x0cc00000u,
+            OTA_LOG(cmd_parse_fn, 3u, G2_FW_SINCE(2, 3, 2, 14, 1265u, 1272u), 0x0cc00000u,
                     "OTA watchdog armed: epoch=%u, xfer=%us, localProc=%us", ota_watchdog_epoch_922, 90u, 300u);
 #endif
         }
         if (xfer->is_open == 1u) {
-            OTA_LOG(cmd_parse_fn, 2u, G2_FW_SINCE(2, 2, 9, 22, 0x4fbu, G2_FW_SINCE(2, 2, 7, 14, 0x46au, 0x413u)), 0x08000000u,
+            OTA_LOG(cmd_parse_fn, 2u, G2_FW_SINCE(2, 3, 2, 14, 1268u, G2_FW_SINCE(2, 2, 9, 22, 0x4fbu, G2_FW_SINCE(2, 2, 7, 14, 0x46au, 0x413u))), 0x08000000u,
                     "file is open, close file first"); /* ROM 0x762c30 / 0x740d64 */
             OTA_FILE_CLOSE(&xfer->file, err);
             if (err < 0) {
@@ -681,7 +681,7 @@ void _fileCmdParse(uint8_t cid, const uint8_t *data, uint32_t len)
             return;
         }
         session->fw_addr = xip_addr & 0x7fffffffu;
-        OTA_LOG(cmd_parse_fn, 2u, G2_FW_SINCE(2, 2, 9, 22, 0x5b8u, G2_FW_SINCE(2, 2, 7, 14, 0x51du, 0x4beu)), 0x08800000u,
+        OTA_LOG(cmd_parse_fn, 2u, G2_FW_SINCE(2, 3, 2, 14, 1457u, G2_FW_SINCE(2, 2, 9, 22, 0x5b8u, G2_FW_SINCE(2, 2, 7, 14, 0x51du, 0x4beu))), 0x08800000u,
                 "xipAddr = 0x%x, newFwFlashInfo.addr = 0x%x", /* ROM 0x740e6c / 0x720ec0 */
                 xip_addr, session->fw_addr);
     }
@@ -739,7 +739,7 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
             if (semantic_OtaBufferedFlashWrite(len, data, session->offset + session->fw_addr,
                                                (uint8_t)(len + session->offset == session->fw_length)) == 1u) {
                 OTA_CHUNK_ACCEPT(xfer, session, data, len);
-                OTA_SPEED_LOG(G2_FW_SINCE(2, 2, 9, 22, 0x6b2u, G2_FW_SINCE(2, 2, 7, 14, 0x614u, 0x59du)), xfer, len);
+                OTA_SPEED_LOG(G2_FW_SINCE(2, 3, 2, 14, 1707u, G2_FW_SINCE(2, 2, 9, 22, 0x6b2u, G2_FW_SINCE(2, 2, 7, 14, 0x614u, 0x59du))), xfer, len);
             } else {
 #if G2_FW_AT_LEAST(2, 2, 7, 14)
                 ota_trace_event_4448f4(session->fw_data_type, 6u, 8u);
@@ -796,7 +796,7 @@ void _fileRawDataParse(const uint8_t *data, uint16_t len)
         (void)osKernelGetTickCount();
         if (verified) {
             OTA_CHUNK_ACCEPT(xfer, session, data, len);
-            OTA_SPEED_LOG(G2_FW_SINCE(2, 2, 9, 22, 0x703u, G2_FW_SINCE(2, 2, 7, 14, 0x664u, 0x5ecu)), xfer, len);
+            OTA_SPEED_LOG(G2_FW_SINCE(2, 3, 2, 14, 1788u, G2_FW_SINCE(2, 2, 9, 22, 0x703u, G2_FW_SINCE(2, 2, 7, 14, 0x664u, 0x5ecu))), xfer, len);
             return;
         }
         OTA_LOG(raw_parse_fn, 1u, G2_FW_SINCE(2, 2, 9, 22, 0x707u, G2_FW_SINCE(2, 2, 7, 14, 0x668u, 0x5f0u)), 0x04000000u, "OTA read data != write data"); /* ROM 0x76f33c / 0x740f74 */

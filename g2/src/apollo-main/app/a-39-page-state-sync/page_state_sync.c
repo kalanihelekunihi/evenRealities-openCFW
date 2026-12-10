@@ -158,7 +158,7 @@ int32_t send_page_state_to_app_4ffef8(const g2_page_state_t *state)
     int32_t ret;
 
     if (state == NULL) {
-        LOG_E(1u, send_fn, 0x62u, state_null);
+        LOG_E(1u, send_fn, G2_FW_SINCE(2, 3, 2, 14, 100u, 0x62u), state_null);
         LOG_C(0x04000000u, state_null_short, state_null_short);
         return -1;
     }
@@ -211,7 +211,7 @@ int32_t send_page_state_to_app_4ffef8(const g2_page_state_t *state)
 
     ret = dashboard_send_page_state_to_app_4ff7dc(g2_page_state_package_id++, 0u, &msg);
     if (ret != 0) {
-        LOG_E(1u, send_fn, 0xa1u, send_failed, ret);
+        LOG_E(1u, send_fn, G2_FW_SINCE(2, 3, 2, 14, 175u, 0xa1u), send_failed, ret);
         LOG_C(0x04400000u, send_failed_short, send_failed_short, ret);
         return -1;
     }
@@ -274,7 +274,7 @@ int32_t page_state_sync_quicklist_expanded_5001d2(uint32_t count, const uint32_t
     else
         (void)audio_queue_copy_bytes(g2_page_state.u.items, items, n * 4u);
     ret = send_page_state_to_app_4ffef8(&g2_page_state);
-    LOG_E(4u, quicklist_fn, 0x100u, quicklist_synced, count, border, focused,
+    LOG_E(4u, quicklist_fn, G2_FW_SINCE(2, 3, 2, 14, 270u, 0x100u), quicklist_synced, count, border, focused,
           completed ? str_true : str_false);
     LOG_C(0x11000000u, quicklist_synced_short, quicklist_synced_short, count, border, focused,
           completed ? str_true : str_false);

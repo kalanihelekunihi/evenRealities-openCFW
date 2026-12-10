@@ -291,7 +291,7 @@ uint32_t Dashboard_common_data_handler_49ddb8(uint32_t event, const uint8_t *dat
             return 0u;
         if (dashboard_parse_data_package_4fe318(data, length, parsed) == 0u) {
             if (LOG_EXT_ON())
-                audio_log_extended(1u, module_tag, source_file, data_handler_fn, DCDH_L(0x327u), parse_failed);
+                audio_log_extended(1u, module_tag, source_file, data_handler_fn, G2_FW_SINCE(2, 3, 2, 14, 897u, DCDH_L(0x327u)), parse_failed);
             if (LOG_CMP_ON())
                 (void)compress_log_output(0x04000000u, parse_failed_short, parse_failed_short);
             return 0u;

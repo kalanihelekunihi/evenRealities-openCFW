@@ -277,7 +277,7 @@ void even_ai_manage_char_window(void) {
     if (removed == 0u)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, window_fn, G2_FW_SINCE(2, 3, 0, 24, 0x4e6u, 0x4eeu), window_msg, removed,
+        audio_log_extended(3u, module_tag, source_file, window_fn, G2_FW_SINCE(2, 3, 2, 14, 1256u, G2_FW_SINCE(2, 3, 0, 24, 0x4e6u, 0x4eeu)), window_msg, removed,
                            d->total_chars);
     if (LOG_COMPRESSED())
         (void)compress_log_output(0x0c800000u, window_short, window_short, removed,
@@ -421,7 +421,7 @@ void even_ai_gray_question(uint8_t index) {
 
     if (index >= d->count) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, gray_fn, G2_FW_SINCE(2, 3, 0, 24, 0x624u, G2_FW_SINCE(2, 2, 9, 22, 0x62cu, 0x62bu)), gray_msg, index,
+            audio_log_extended(2u, module_tag, source_file, gray_fn, G2_FW_SINCE(2, 3, 2, 14, 1574u, G2_FW_SINCE(2, 3, 0, 24, 0x624u, G2_FW_SINCE(2, 2, 9, 22, 0x62cu, 0x62bu))), gray_msg, index,
                                d->count);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x08800000u, gray_short, gray_short, index, d->count);

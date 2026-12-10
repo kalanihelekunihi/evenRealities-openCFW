@@ -294,7 +294,7 @@ void compress_log_sync_to_files(const uint8_t *data, uint32_t len)
 
 void compress_log_export_timeout_callback(void)
 {
-    CLOG_LOG(timeout_fn, 2u, G2_FW_SINCE(2, 2, 9, 22, 0x1bfu, 0x157u), /* 2.2.9.22 0x443b3c */ 0x08000000u,
+    CLOG_LOG(timeout_fn, 2u, G2_FW_SINCE(2, 3, 2, 14, 443u, G2_FW_SINCE(2, 2, 9, 22, 0x1bfu, 0x157u)), /* 2.2.9.22 0x443b3c */ 0x08000000u,
              "[EXPORT] export timeout, reset sync flag"); /* ROM 0x73cb90 / 0x727984 */
     compress_log_export_active_flag = 0u;
 }
@@ -303,10 +303,10 @@ void compress_log_export_timeout_callback(void)
  * clears the flag if the host never ends the export. */
 void compress_log_export_notify(uint8_t is_start_export)
 {
-    CLOG_LOG(notify_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x1c5u, 0x15du), /* 2.2.9.22 0x443b84 */ 0x10400000u,
+    CLOG_LOG(notify_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 449u, G2_FW_SINCE(2, 2, 9, 22, 0x1c5u, 0x15du)), /* 2.2.9.22 0x443b84 */ 0x10400000u,
              "[EXPORT] export_notify called, is_start_export=%d", is_start_export); /* ROM 0x7279b8 / 0x70a024 */
     if (is_start_export == 1u) {
-        CLOG_LOG(notify_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x1d9u, 0x171u), 0x10000000u,
+        CLOG_LOG(notify_fn, 4u, G2_FW_SINCE(2, 3, 2, 14, 469u, G2_FW_SINCE(2, 2, 9, 22, 0x1d9u, 0x171u)), 0x10000000u,
                  "[EXPORT] start export, set 120s timeout"); /* ROM 0x74846c / 0x7279ec */
         (void)audio_event_loop_remove_delayed(compress_log_export_timeout_callback);
         audio_event_loop_push_delayed(compress_log_export_timeout_callback, 0u, CLOG_EXPORT_TIMEOUT_MS);
