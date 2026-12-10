@@ -46,7 +46,7 @@ void audio_conversate_prep_note_update_5b43ee(const void *input) {
     data[0x1094] = (uint8_t)packets;
     data[0x1095] = (uint8_t)(packets >> 8);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 278u, update_message,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 318u, 278u), update_message,
                            title_size, packets);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c800000u, update_short, update_short,

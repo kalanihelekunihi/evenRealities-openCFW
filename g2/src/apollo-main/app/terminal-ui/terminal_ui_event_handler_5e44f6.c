@@ -64,7 +64,7 @@ uint32_t audio_uart_registry_callback_5e44f6(uint32_t event,
     audio_uart_buffer_zero(incoming, 8u, 0u);
     (void)audio_registry_ring_connect_enter_5e438e(0u);
     if (event == 2u) {
-        log_event(0x15au, startup, startup_short);
+        log_event(G2_FW_SINCE(2, 3, 2, 14, 364u, 0x15au), startup, startup_short);
         audio_terminal_display_start_tick = osKernelGetTickCount();
         incoming[0] = audio_td_state[0xa255u] != 0u ? 2u : 1u;
         audio_tracepoint_reset_pull_478110(0u);
@@ -84,13 +84,13 @@ uint32_t audio_uart_registry_callback_5e44f6(uint32_t event,
         audio_terminal_heartbeat_check_601d18();
         audio_terminal_ui_tick_5e8008();
     } else if (event == 5u) {
-        log_event(0x16eu, shutdown, shutdown_short);
+        log_event(G2_FW_SINCE(2, 3, 2, 14, 384u, 0x16eu), shutdown, shutdown_short);
         menu_clear_custom_463388(0x30u);
         audio_terminal_ui_stop_5e720c();
         (void)audio_terminal_reset_mode_notice_54f50e(6u);
         audio_ble_param_reset_delayed_event(10000u);
         if (audio_td_state[0xa255u] != 0u && audio_uart_device_role_get() == 1u) {
-            log_event(0x174u, notify_exit, notify_exit_short);
+            log_event(G2_FW_SINCE(2, 3, 2, 14, 390u, 0x174u), notify_exit, notify_exit_short);
             (void)audio_terminal_exit_notify_5ebc4c();
         }
         audio_uart_buffer_zero(audio_td_state, 0xa264u, 0u);

@@ -206,7 +206,7 @@ void ota_watchdog_check_44a9ca(uint32_t epoch) {
     ota_watchdog_ticks_922++;
     if(ota_watchdog_ticks_922%6u==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,wd_check_fn,0x924u,wd_tick,epoch,idle,limit,ota_rx_armed_922,
+            audio_log_extended(3u,module,path,wd_check_fn,G2_FW_SINCE(2, 3, 2, 14, 2333u, 0x924u),wd_tick,epoch,idle,limit,ota_rx_armed_922,
                                g2ref_ota_transfer_words[0x64u/4u],g2ref_ota_transfer_words[0x58u/4u]);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0d800000u,wd_tick_short,wd_tick_short,epoch,idle,limit,ota_rx_armed_922,
@@ -215,7 +215,7 @@ void ota_watchdog_check_44a9ca(uint32_t epoch) {
     if(limit<idle) {
         uint32_t post_epoch=epoch;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,wd_check_fn,0x92au,wd_abort,idle,limit,epoch);
+            audio_log_extended(3u,module,path,wd_check_fn,G2_FW_SINCE(2, 3, 2, 14, 2339u, 0x92au),wd_abort,idle,limit,epoch);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0cc00000u,wd_abort_short,wd_abort_short,idle,limit,epoch);
         (void)Thread_MsgRxLocalPost(0x800u,&post_epoch,4u);
@@ -228,7 +228,7 @@ void ota_watchdog_check_44a9ca(uint32_t epoch) {
 void OTA_InactivityAbortIfStillValid(uint32_t epoch) {
     if(epoch!=ota_watchdog_epoch_922 || audio_ble_ota_sync_enabled!=0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,abort_fn,0x940u,abort_epoch,epoch,ota_watchdog_epoch_922,
+            audio_log_extended(3u,module,path,abort_fn,G2_FW_SINCE(2, 3, 2, 14, 2361u, 0x940u),abort_epoch,epoch,ota_watchdog_epoch_922,
                                (uint8_t)audio_ota_self_status(),audio_ble_ota_sync_enabled);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0d000000u,abort_epoch_short,abort_epoch_short,epoch,ota_watchdog_epoch_922,
@@ -241,13 +241,13 @@ void OTA_InactivityAbortIfStillValid(uint32_t epoch) {
     uint32_t limit=ota_rx_armed_922!=0u?300000u:90000u;
     if(idle<=limit) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,module,path,abort_fn,0x949u,abort_fresh,idle,limit);
+            audio_log_extended(3u,module,path,abort_fn,G2_FW_SINCE(2, 3, 2, 14, 2370u, 0x949u),abort_fresh,idle,limit);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0c800000u,abort_fresh_short,abort_fresh_short,idle,limit);
         return;
     }
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(2u,module,path,abort_fn,0x94eu,abort_stale,idle,ota_rx_armed_922,
+        audio_log_extended(2u,module,path,abort_fn,G2_FW_SINCE(2, 3, 2, 14, 2375u, 0x94eu),abort_stale,idle,ota_rx_armed_922,
                            g2ref_ota_transfer_words[0x64u/4u],g2ref_ota_transfer_words[0x58u/4u]);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x09000000u,abort_stale_short,abort_stale_short,idle,ota_rx_armed_922,

@@ -35,7 +35,7 @@ uint32_t audio_setting_local_response_encode_49b7c4(uint8_t *output,uint32_t *le
     if(output==0 || length==0 || *length==0u)return 0u;
     if(audio_settings_build_full_status(audio_settings_notify_staging)==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,0x103u,build_failed);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 269u, 0x103u),build_failed);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,build_failed_short,build_failed_short);
         return 0u;
@@ -48,14 +48,14 @@ uint32_t audio_setting_local_response_encode_49b7c4(uint8_t *output,uint32_t *le
     if(audio_pb_encode(&stream,&audio_settings_status_pb_descriptor,
                        audio_settings_notify_staging)==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,0x10du,encode_failed);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 279u, 0x10du),encode_failed);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,encode_failed_short,encode_failed_short);
         return 0u;
     }
     *length=stream.bytes_written;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x112u,sent,
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 284u, 0x112u),sent,
                            *length,audio_settings_response_magic_20074864);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,sent_short,sent_short,

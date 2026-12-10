@@ -29,7 +29,7 @@ uint32_t audio_conversate_action_5b52e0(void *context, const void *arg1,
     (void)arg2;
     if (!arg1) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 386u, 339u), null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 391u, G2_FW_SINCE(2, 2, 9, 22, 386u, 339u)), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return UINT32_MAX;
@@ -38,12 +38,12 @@ uint32_t audio_conversate_action_5b52e0(void *context, const void *arg1,
     const uint32_t index = *(const uint32_t *)(const void *)packet;
     const uint16_t length = (uint16_t)((uint16_t)packet[4] | ((uint16_t)packet[5] << 8));
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 392u, 345u), received, index, length);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 397u, G2_FW_SINCE(2, 2, 9, 22, 392u, 345u)), received, index, length);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c800000u, received_short, received_short, index, length);
     if (audio_conversate_prep_note_packet_update_5b44d8(packet) != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 396u, 349u), failed, index);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 401u, G2_FW_SINCE(2, 2, 9, 22, 396u, 349u)), failed, index);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04400000u, failed_short, failed_short, index);
         return UINT32_MAX;

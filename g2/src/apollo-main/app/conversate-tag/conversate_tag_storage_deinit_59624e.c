@@ -45,7 +45,7 @@ void audio_conversate_ui_exit_child_59624e(void)
     uint8_t *const state = audio_conversate_tag_storage_state_200e3af4;
     if (state[10] == 0u) return;
     uint16_t count = *(uint16_t *)(void *)(state + 8u);
-    log_count(0xaeu, freeing, freeing_short, count);
+    log_count(G2_FW_SINCE(2, 3, 2, 14, 170u, 0xaeu), freeing, freeing_short, count);
 
     TagNode *node = *(TagNode **)(void *)state;
     if (node != 0) {
@@ -58,12 +58,12 @@ void audio_conversate_ui_exit_child_59624e(void)
             node = next;
             ++freed_count;
         } while (node != 0);
-        log_count(0xc0u, freed, freed_short, (uint16_t)freed_count);
+        log_count(G2_FW_SINCE(2, 3, 2, 14, 188u, 0xc0u), freed, freed_short, (uint16_t)freed_count);
     }
 
     audio_uart_buffer_zero(state, 12u, 0u);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, source, function, 0xc6u, done);
+        audio_log_extended(3u, module, source, function, G2_FW_SINCE(2, 3, 2, 14, 194u, 0xc6u), done);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x0c000000u, done_short, done_short);
 }

@@ -36,7 +36,7 @@ void audio_conversate_prep_note_layout_parse_5b4000(const void *input,
     uint16_t raw_size = (uint16_t)length;
     if (!input || raw_size == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 112u, empty_message);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 152u, 112u), empty_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08000000u, empty_short, empty_short);
         return;
@@ -59,7 +59,7 @@ void audio_conversate_prep_note_layout_parse_5b4000(const void *input,
     set_half(offsets + 2u * (uint16_t)count, (uint16_t)consumed);
     set_half(state + 6u, (uint16_t)count);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 141u, layout_message,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 181u, 141u), layout_message,
                            raw_size, (uint16_t)consumed, (uint16_t)count,
                            width, truncated);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))

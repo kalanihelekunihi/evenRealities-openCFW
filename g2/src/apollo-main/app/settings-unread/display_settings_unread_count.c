@@ -20,14 +20,14 @@ uint32_t audio_settings_unread_message_count(void) {
     void *mutex=audio_settings_ancc_mutex;
     if(mutex==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 175u, 176u),no_mutex);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 176u, G2_FW_SINCE(2, 3, 0, 24, 175u, 176u)),no_mutex);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,no_mutex_short,no_mutex_short);
         return 0u;
     }
     if(audio_file_mutex_acquire(mutex,UINT32_MAX)!=0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 180u, 181u),acquire_fail);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 181u, G2_FW_SINCE(2, 3, 0, 24, 180u, 181u)),acquire_fail);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,acquire_fail_short,acquire_fail_short);
         return 0u;

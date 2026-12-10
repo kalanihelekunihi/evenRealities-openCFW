@@ -589,7 +589,7 @@ static void conversate_interface_menu_cb_5c7d34(int32_t index, void *slot)
     if (master == 0u)
         return;
     (void)APP_PbConversateTxEncodeInterfaceSwitchReq_5c8620(transcribe != 0u ? 1u : 0u, ai_cue != 0u ? 1u : 0u);
-    CM_LOG(3u, fn_icb, 1293u, 0x0cc00000u, m_icb, s_icb, index, (uint32_t)transcribe, (uint32_t)ai_cue);
+    CM_LOG(3u, fn_icb, G2_FW_SINCE(2, 3, 2, 14, 1294u, 1293u), 0x0cc00000u, m_icb, s_icb, index, (uint32_t)transcribe, (uint32_t)ai_cue);
 }
 
 /* ---- 922 end-session actions (stock 0x5c6fd0, 0x5c70f0; FSM events 19/20) ---- */

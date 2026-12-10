@@ -272,7 +272,7 @@ static void sh_request_show(void)
     static const char fn[] = "system_hint_request_show";
     if (audio_uart_device_role_get() != 1u) return;
     if (audio_log_wake_allowed() != 1u) {
-        SH_LOG(4u, fn, 322u, 0x10000000u, "display not running, drop hint");
+        SH_LOG(4u, fn, G2_FW_SINCE(2, 3, 2, 14, 345u, 322u), 0x10000000u, "display not running, drop hint");
         return;
     }
     if (audio_quicklist_refresh_enabled_4434d0(SH_APP_ID) == 1u) return;
@@ -284,7 +284,7 @@ static void sh_request_show(void)
     if (busy) return;
     if (audio_system_alert_command_45a8ee(SH_APP_ID, 0u, 0u, 200u) != 0u) {
         sh_pending = 0u;
-        SH_LOG(1u, fn, 344u, 0x04000000u, "request hint startup failed");
+        SH_LOG(1u, fn, G2_FW_SINCE(2, 3, 2, 14, 367u, 344u), 0x04000000u, "request hint startup failed");
     }
 }
 
@@ -325,11 +325,11 @@ int32_t system_hint_common_data_handler(uint32_t unused, const uint8_t *pkt, uin
     static const char fn[] = "system_hint_common_data_handler";
     (void)unused;
     if (pkt == 0 || len < SH_HDR_LEN + 1u) {
-        SH_LOG(2u, fn, 397u, 0x08400000u, "bad hint packet len=%u", len);
+        SH_LOG(2u, fn, G2_FW_SINCE(2, 3, 2, 14, 420u, 397u), 0x08400000u, "bad hint packet len=%u", len);
         return -1;
     }
     if (pkt[0] != 1u) {
-        SH_LOG(2u, fn, 401u, 0x08400000u, "unknown hint packet id=%u", pkt[0]);
+        SH_LOG(2u, fn, G2_FW_SINCE(2, 3, 2, 14, 424u, 401u), 0x08400000u, "unknown hint packet id=%u", pkt[0]);
         return -1;
     }
     const struct sh_image_dsc *icon = sh_icon_resolve(pkt);
@@ -351,7 +351,7 @@ uint32_t system_hint_ui_event_handler(uint32_t event, const uint8_t *data, uint3
 {
     static const char fn[] = "system_hint_ui_event_handler";
     if (event == 2u) {
-        SH_LOG(4u, fn, 426u, 0x10000000u, "hint DISPLAY_STARTUP");
+        SH_LOG(4u, fn, G2_FW_SINCE(2, 3, 2, 14, 449u, 426u), 0x10000000u, "hint DISPLAY_STARTUP");
         sh_pending = 0u;
         sh_exit_requested = 0u;
         sh_visible = 0u;
@@ -361,13 +361,13 @@ uint32_t system_hint_ui_event_handler(uint32_t event, const uint8_t *data, uint3
         if (data == 0 || length == 0u)
             sh_render();
         else
-            SH_LOG(2u, fn, 436u, 0x08400000u, "unexpected hint reflash packet id=%u", data[0]);
+            SH_LOG(2u, fn, G2_FW_SINCE(2, 3, 2, 14, 459u, 436u), 0x08400000u, "unexpected hint reflash packet id=%u", data[0]);
     } else if (event == 4u) {
         if (sh_visible == 0u) return 0u;
         uint32_t now = osKernelGetTickCount();
         if (sh_rendered_seq != sh_seq) {
             if (audio_uart_device_role_get() == 1u && sh_exit_requested == 0u) {
-                SH_LOG(3u, fn, 447u, 0x0c000000u, "new hint arrived while visible, replay exit/enter anim");
+                SH_LOG(3u, fn, G2_FW_SINCE(2, 3, 2, 14, 470u, 447u), 0x0c000000u, "new hint arrived while visible, replay exit/enter anim");
                 sh_request_exit();
             }
             return 0u;
@@ -375,11 +375,11 @@ uint32_t system_hint_ui_event_handler(uint32_t event, const uint8_t *data, uint3
         /* 2.3.0.24 0x4ff27c: subs/cmp #0/bmi, the timeout fires once (int32_t)(now - deadline) >= 0. */
         if (audio_uart_device_role_get() == 1u && sh_exit_requested == 0u &&
             (int32_t)(now - sh_deadline) >= 0) {
-            SH_LOG(3u, fn, 454u, 0x0c000000u, "hint timeout, auto exit");
+            SH_LOG(3u, fn, G2_FW_SINCE(2, 3, 2, 14, 477u, 454u), 0x0c000000u, "hint timeout, auto exit");
             sh_request_exit();
         }
     } else if (event == 5u) {
-        SH_LOG(3u, fn, 460u, 0x0c000000u, "hint DISPLAY_EXIT");
+        SH_LOG(3u, fn, G2_FW_SINCE(2, 3, 2, 14, 483u, 460u), 0x0c000000u, "hint DISPLAY_EXIT");
         sh_visible = 0u;
         sh_exit_requested = 0u;
     }
@@ -394,7 +394,7 @@ int32_t system_hint_show(const char *text, const void *icon_src)
     uint8_t pkt[SH_HDR_LEN + SH_TEXT_MAX + 1u];
     const struct sh_image_dsc *icon = (const struct sh_image_dsc *)icon_src;
     if (text == 0 || text[0] == 0) {
-        SH_LOG(2u, fn, 472u, 0x08000000u, "hint text empty");
+        SH_LOG(2u, fn, G2_FW_SINCE(2, 3, 2, 14, 495u, 472u), 0x08000000u, "hint text empty");
         return -1;
     }
     audio_uart_buffer_zero(pkt, SH_HDR_LEN, 0u);
@@ -409,7 +409,7 @@ int32_t system_hint_show(const char *text, const void *icon_src)
             sh_put32(pkt + 11, icon->data_size);
             sh_put32(pkt + 15, sh_fnv1a(icon->data, sh_clamp256(icon->data_size)));
         } else {
-            SH_LOG(2u, fn, 490u, 0x08400000u, "hint icon %p is not a const image in MRAM, show text only", icon_src);
+            SH_LOG(2u, fn, G2_FW_SINCE(2, 3, 2, 14, 513u, 490u), 0x08400000u, "hint icon %p is not a const image in MRAM, show text only", icon_src);
         }
     }
     uint32_t n = 0;
@@ -418,7 +418,7 @@ int32_t system_hint_show(const char *text, const void *icon_src)
     pkt[SH_HDR_LEN + n] = 0;
     int32_t ret = audio_uart_input_event_send_464d1c((uint16_t)SH_APP_ID, pkt, (uint16_t)(n + SH_HDR_LEN + 1u), 0u);
     if (ret != 0) {
-        SH_LOG(1u, fn, 504u, 0x04400000u, "hint send to both failed ret=%d", ret);
+        SH_LOG(1u, fn, G2_FW_SINCE(2, 3, 2, 14, 527u, 504u), 0x04400000u, "hint send to both failed ret=%d", ret);
         return -2;
     }
     return 0;

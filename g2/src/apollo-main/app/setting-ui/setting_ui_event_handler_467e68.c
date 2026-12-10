@@ -30,7 +30,7 @@ uint64_t audio_uart_registry_callback_467e68(uint32_t event, uint32_t unused,
     if (event == 2u) {
         if ((audio_log_flags() & 2u) != 0u) {
             parameter = G2_FW_SINCE(2, 3, 0, 24, 769u, 0x305u);
-            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 769u, 0x305u), start_message);
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 828u, G2_FW_SINCE(2, 3, 0, 24, 769u, 0x305u)), start_message);
         }
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)

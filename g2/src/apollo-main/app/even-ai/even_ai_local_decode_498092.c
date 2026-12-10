@@ -47,13 +47,13 @@ static void copy_four(uint8_t *destination, const uint8_t *source_bytes) {
 int32_t audio_even_ai_local_decode_498092(uint32_t data, uint32_t length) {
     const uint8_t *p = (const uint8_t *)(uintptr_t)data;
     if (p == 0 || length == 0u) {
-        log_event(1u, 0x103u, 0x04000000u, invalid, invalid_short, 0u, 0u);
+        log_event(1u, G2_FW_SINCE(2, 3, 2, 14, 265u, 0x103u), 0x04000000u, invalid, invalid_short, 0u, 0u);
         return -1;
     }
     uint8_t *state = audio_even_ai_service_state_2006ed10;
     if (p[0] == 2u) {
         if (p[1] == 1u) {
-            log_event(3u, 0x10eu, 0x0c400000u, startup, startup_short, p[2], 0u);
+            log_event(3u, G2_FW_SINCE(2, 3, 2, 14, 276u, 0x10eu), 0x0c400000u, startup, startup_short, p[2], 0u);
             uint8_t notification[2] = {p[2], 0u};
             (void)audio_even_ai_encode_ctrl_4e3788(0u, notification);
             audio_even_ai_state_lock_4e1fa6();
@@ -68,13 +68,13 @@ int32_t audio_even_ai_local_decode_498092(uint32_t data, uint32_t length) {
             state[0x15] = p[10];
             audio_even_ai_state_unlock_4e1fbe();
         } else if (p[1] == 2u) {
-            log_event(3u, 0x11fu, 0x0c000000u, stop, stop_short, 0u, 0u);
+            log_event(3u, G2_FW_SINCE(2, 3, 2, 14, 293u, 0x11fu), 0x0c000000u, stop, stop_short, 0u, 0u);
             audio_even_ai_state_lock_4e1fa6();
             state[1] = 1u;
             state[2] = 3u;
             audio_even_ai_state_unlock_4e1fbe();
         } else if (p[1] == 3u) {
-            log_event(3u, 0x129u, 0x0c400000u, vad, vad_short, p[2], 0u);
+            log_event(3u, G2_FW_SINCE(2, 3, 2, 14, 303u, 0x129u), 0x0c400000u, vad, vad_short, p[2], 0u);
             uint8_t notification[2] = {p[2], 0u};
             (void)audio_even_ai_encode_vad_4e3b80(0u, notification);
             audio_even_ai_state_lock_4e1fa6();
@@ -87,7 +87,7 @@ int32_t audio_even_ai_local_decode_498092(uint32_t data, uint32_t length) {
         state[1] = p[1];
         state[2] = p[2];
         audio_even_ai_state_unlock_4e1fbe();
-        log_event(3u, 0x13bu, 0x0c800000u, action, action_short, state[1], state[2]);
+        log_event(3u, G2_FW_SINCE(2, 3, 2, 14, 321u, 0x13bu), 0x0c800000u, action, action_short, state[1], state[2]);
     } else {
         return -1;
     }

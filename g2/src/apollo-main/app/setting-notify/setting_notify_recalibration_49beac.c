@@ -29,7 +29,7 @@ void audio_settings_notify_recalibration_status_49beac(uint32_t status) {
     packet[18] = (uint8_t)(status >> 16);
     packet[19] = (uint8_t)(status >> 24);
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(3u, module, path, function, 0x1b0u, message, status);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 442u, 0x1b0u), message, status);
     if ((audio_log_flags() & 1u) != 0u ||
         (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x0c400000u, compact, compact, status);

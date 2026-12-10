@@ -131,7 +131,7 @@ static void handle_start(void) {
     audio_uart_display_active=0u;
     audio_uart_display_mode=0u;
     audio_uart_display_background=0u;
-    log1(3u,G2_FW_SINCE(2, 3, 0, 24, 841u, G2_FW_SINCE(2, 2, 10, 10, 770u, G2_FW_SINCE(2, 2, 9, 22, 0x2a2u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2a2u, 0x2a0u)))),e,c,message_id());
+    log1(3u,G2_FW_SINCE(2, 3, 2, 14, 954u, G2_FW_SINCE(2, 3, 0, 24, 841u, G2_FW_SINCE(2, 2, 10, 10, 770u, G2_FW_SINCE(2, 2, 9, 22, 0x2a2u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2a2u, 0x2a0u))))),e,c,message_id());
     audio_uart_display_service_prepare();
     void *active_screen=audio_uart_display_application_init();
     audio_uart_display_audio_handle=audio_uart_display_audio_new(active_screen);
@@ -167,7 +167,7 @@ static void handle_exit(void) {
     static const char c_bg[]="[display_thread]exit foregroundAppID = %d";
     static const char e_unknown[]="unknow display exit message,id = %d,drop it";
     static const char c_unknown[]="[display_thread]unknow display exit message,id = %d,drop it";
-    log0(4u,G2_FW_SINCE(2, 3, 0, 24, 886u, G2_FW_SINCE(2, 2, 10, 10, 815u, G2_FW_SINCE(2, 2, 9, 22, 0x2cfu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2cfu, 0x2cdu)))),e_msg,c_msg);
+    log0(4u,G2_FW_SINCE(2, 3, 2, 14, 1000u, G2_FW_SINCE(2, 3, 0, 24, 886u, G2_FW_SINCE(2, 2, 10, 10, 815u, G2_FW_SINCE(2, 2, 9, 22, 0x2cfu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2cfu, 0x2cdu))))),e_msg,c_msg);
     uint32_t id=message_id();
     if(audio_uart_display_background!=0u && audio_uart_display_mode==1u &&
        (id==audio_uart_display_background||id==0u)) {
@@ -175,7 +175,7 @@ static void handle_exit(void) {
                                   audio_uart_display_framebuffer,message_length());
         audio_uart_display_audio_stop(audio_uart_display_audio_handle,0u,
                                        audio_uart_display_background);
-        log1(4u,G2_FW_SINCE(2, 3, 0, 24, 890u, G2_FW_SINCE(2, 2, 10, 10, 819u, G2_FW_SINCE(2, 2, 9, 22, 0x2d3u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2d3u, 0x2d1u)))),e_bg,c_bg,audio_uart_display_background);
+        log1(4u,G2_FW_SINCE(2, 3, 2, 14, 1004u, G2_FW_SINCE(2, 3, 0, 24, 890u, G2_FW_SINCE(2, 2, 10, 10, 819u, G2_FW_SINCE(2, 2, 9, 22, 0x2d3u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2d3u, 0x2d1u))))),e_bg,c_bg,audio_uart_display_background);
         audio_uart_display_background=0u;
         delay_refresh();
         audio_uart_display_sync_info();
@@ -183,10 +183,10 @@ static void handle_exit(void) {
     }
     if(audio_uart_display_background!=0u && audio_uart_display_mode==1u &&
        id==audio_uart_display_active) {
-        log0(3u,G2_FW_SINCE(2, 3, 0, 24, 899u, G2_FW_SINCE(2, 2, 10, 10, 828u, G2_FW_SINCE(2, 2, 9, 22, 0x2dcu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2dcu, 0x2dau)))),e_fore,c_fore);
+        log0(3u,G2_FW_SINCE(2, 3, 2, 14, 1014u, G2_FW_SINCE(2, 3, 0, 24, 899u, G2_FW_SINCE(2, 2, 10, 10, 828u, G2_FW_SINCE(2, 2, 9, 22, 0x2dcu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2dcu, 0x2dau))))),e_fore,c_fore);
         return;
     }
-    log0(4u,G2_FW_SINCE(2, 3, 0, 24, 902u, G2_FW_SINCE(2, 2, 10, 10, 831u, G2_FW_SINCE(2, 2, 9, 22, 0x2dfu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2dfu, 0x2ddu)))),e_close,c_close);
+    log0(4u,G2_FW_SINCE(2, 3, 2, 14, 1017u, G2_FW_SINCE(2, 3, 0, 24, 902u, G2_FW_SINCE(2, 2, 10, 10, 831u, G2_FW_SINCE(2, 2, 9, 22, 0x2dfu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2dfu, 0x2ddu))))),e_close,c_close);
     if((id==audio_uart_display_background||id==0u) &&
        audio_uart_display_mode==2u) {
         audio_uart_display_notify(audio_uart_display_background,5u,
@@ -213,7 +213,7 @@ static void handle_exit(void) {
         shutdown_display();
         return;
     }
-    log1(2u,G2_FW_SINCE(2, 3, 0, 24, 922u, G2_FW_SINCE(2, 2, 10, 10, 851u, G2_FW_SINCE(2, 2, 9, 22, 0x2f3u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2f3u, 0x2f1u)))),e_unknown,c_unknown,id);
+    log1(2u,G2_FW_SINCE(2, 3, 2, 14, 1037u, G2_FW_SINCE(2, 3, 0, 24, 922u, G2_FW_SINCE(2, 2, 10, 10, 851u, G2_FW_SINCE(2, 2, 9, 22, 0x2f3u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2f3u, 0x2f1u))))),e_unknown,c_unknown,id);
 }
 static void handle_close_all(void) {
     static const char e[]="display thread switch display close all apps.";
@@ -222,9 +222,9 @@ static void handle_close_all(void) {
     static const char c_fg[]="[display_thread]close foreground appID = %d";
     static const char e_bg[]="close startup background appID = %d";
     static const char c_bg[]="[display_thread]close startup background appID = %d";
-    log0(4u,G2_FW_SINCE(2, 3, 0, 24, 969u, G2_FW_SINCE(2, 2, 10, 10, 898u, G2_FW_SINCE(2, 2, 9, 22, 0x322u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x322u, 0x320u)))),e,c);
+    log0(4u,G2_FW_SINCE(2, 3, 2, 14, 1084u, G2_FW_SINCE(2, 3, 0, 24, 969u, G2_FW_SINCE(2, 2, 10, 10, 898u, G2_FW_SINCE(2, 2, 9, 22, 0x322u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x322u, 0x320u))))),e,c);
     if(audio_uart_display_background!=0u) {
-        log1(4u,G2_FW_SINCE(2, 3, 0, 24, 971u, G2_FW_SINCE(2, 2, 10, 10, 900u, G2_FW_SINCE(2, 2, 9, 22, 0x324u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x324u, 0x322u)))),e_fg,c_fg,audio_uart_display_background);
+        log1(4u,G2_FW_SINCE(2, 3, 2, 14, 1087u, G2_FW_SINCE(2, 3, 0, 24, 971u, G2_FW_SINCE(2, 2, 10, 10, 900u, G2_FW_SINCE(2, 2, 9, 22, 0x324u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x324u, 0x322u))))),e_fg,c_fg,audio_uart_display_background);
         audio_uart_display_notify(audio_uart_display_background,5u,0,0u);
         audio_uart_display_audio_stop(audio_uart_display_audio_handle,0u,
                                        audio_uart_display_background);
@@ -234,7 +234,7 @@ static void handle_close_all(void) {
     if(audio_uart_display_active!=0u &&
        audio_uart_display_active!=audio_uart_display_background &&
        audio_uart_display_mode==1u) {
-        log1(4u,G2_FW_SINCE(2, 3, 0, 24, 982u, G2_FW_SINCE(2, 2, 10, 10, 911u, G2_FW_SINCE(2, 2, 9, 22, 0x32fu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x32fu, 0x32du)))),e_bg,c_bg,audio_uart_display_active);
+        log1(4u,G2_FW_SINCE(2, 3, 2, 14, 1098u, G2_FW_SINCE(2, 3, 0, 24, 982u, G2_FW_SINCE(2, 2, 10, 10, 911u, G2_FW_SINCE(2, 2, 9, 22, 0x32fu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x32fu, 0x32du))))),e_bg,c_bg,audio_uart_display_active);
         audio_uart_display_notify(audio_uart_display_active,5u,0,0u);
         audio_uart_display_active=0u;
     }
@@ -247,7 +247,7 @@ static void handle_close_all(void) {
 static void handle_running(void) {
     static const char e_received[]="received message queue message";
     static const char c_received[]="[display_thread]received message queue message";
-    log0(4u,G2_FW_SINCE(2, 3, 0, 24, 883u, G2_FW_SINCE(2, 2, 10, 10, 812u, G2_FW_SINCE(2, 2, 9, 22, 0x2ccu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2ccu, 0x2cau)))),e_received,c_received);
+    log0(4u,G2_FW_SINCE(2, 3, 2, 14, 997u, G2_FW_SINCE(2, 3, 0, 24, 883u, G2_FW_SINCE(2, 2, 10, 10, 812u, G2_FW_SINCE(2, 2, 9, 22, 0x2ccu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x2ccu, 0x2cau))))),e_received,c_received);
     uint8_t type=audio_uart_display_message[0];
     if(type==5u) {handle_exit();return;}
     if(type==3u) {
@@ -262,7 +262,7 @@ static void handle_running(void) {
     if(type==2u) {
         static const char e[]="display thread switch display upgrade.";
         static const char c[]="[display_thread]display thread switch display upgrade.";
-        log0(3u,G2_FW_SINCE(2, 3, 0, 24, 935u, G2_FW_SINCE(2, 2, 10, 10, 864u, G2_FW_SINCE(2, 2, 9, 22, 0x300u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x300u, 0x2feu)))),e,c);
+        log0(3u,G2_FW_SINCE(2, 3, 2, 14, 1050u, G2_FW_SINCE(2, 3, 0, 24, 935u, G2_FW_SINCE(2, 2, 10, 10, 864u, G2_FW_SINCE(2, 2, 9, 22, 0x300u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x300u, 0x2feu))))),e,c);
         audio_uart_display_service_prepare();
         uint32_t changed=ReStartCommandDataHandler_44264e(message_id(),
                                     audio_uart_display_framebuffer,message_length());
@@ -277,7 +277,7 @@ static void handle_running(void) {
         }
         static const char e[]="input event data handler, display close.";
         static const char c[]="[display_thread]input event data handler, display close.";
-        log0(3u,G2_FW_SINCE(2, 3, 0, 24, 952u, G2_FW_SINCE(2, 2, 10, 10, 881u, G2_FW_SINCE(2, 2, 9, 22, 0x311u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x311u, 0x30fu)))),e,c);
+        log0(3u,G2_FW_SINCE(2, 3, 2, 14, 1067u, G2_FW_SINCE(2, 3, 0, 24, 952u, G2_FW_SINCE(2, 2, 10, 10, 881u, G2_FW_SINCE(2, 2, 9, 22, 0x311u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x311u, 0x30fu))))),e,c);
         audio_uart_display_sync_info();
         audio_uart_display_state[0]=2u;
         audio_uart_display_notify(audio_uart_display_background,5u,0,0u);
@@ -303,11 +303,11 @@ void audio_uart_display_thread(void *argument) {
     static const char c_all[]="[display_thread]display thread switch display close all apps.";
     static const char e_unknown[]="unknow display thread command";
     static const char c_unknown[]="[display_thread]unknow display thread command";
-    log0(3u,G2_FW_SINCE(2, 3, 0, 24, 802u, G2_FW_SINCE(2, 2, 10, 10, 731u, G2_FW_SINCE(2, 2, 9, 22, 0x27bu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x27bu, 0x279u)))),e_start,c_start);
+    log0(3u,G2_FW_SINCE(2, 3, 2, 14, 915u, G2_FW_SINCE(2, 3, 0, 24, 802u, G2_FW_SINCE(2, 2, 10, 10, 731u, G2_FW_SINCE(2, 2, 9, 22, 0x27bu+54u, G2_FW_SINCE(2, 2, 8, 4, 0x27bu, 0x279u))))),e_start,c_start);
     audio_uart_display_service_init();
     clear(audio_uart_display_state,2u);
     if(*(const uint8_t *)audio_uart_display_driver_interface!=1u) {
-        log0(1u,G2_FW_SINCE(2, 3, 0, 24, 807u, G2_FW_SINCE(2, 2, 10, 10, 736u, G2_FW_SINCE(2, 2, 9, 22, 0x280u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x280u, 0x27eu)))),e_driver,c_driver);
+        log0(1u,G2_FW_SINCE(2, 3, 2, 14, 920u, G2_FW_SINCE(2, 3, 0, 24, 807u, G2_FW_SINCE(2, 2, 10, 10, 736u, G2_FW_SINCE(2, 2, 9, 22, 0x280u+54u, G2_FW_SINCE(2, 2, 8, 4, 0x280u, 0x27eu))))),e_driver,c_driver);
         return;
     }
     audio_uart_display_ring_init();
@@ -345,7 +345,7 @@ void audio_uart_display_thread(void *argument) {
             }
         } else if(state==2u) shutdown_display();
         else {
-            log0(2u,G2_FW_SINCE(2, 3, 0, 24, 1028u, G2_FW_SINCE(2, 2, 10, 10, 957u, G2_FW_SINCE(2, 2, 9, 22, 0x35bu+55u, G2_FW_SINCE(2, 2, 8, 4, 0x35bu, 0x359u)))),e_unknown,c_unknown);
+            log0(2u,G2_FW_SINCE(2, 3, 2, 14, 1144u, G2_FW_SINCE(2, 3, 0, 24, 1028u, G2_FW_SINCE(2, 2, 10, 10, 957u, G2_FW_SINCE(2, 2, 9, 22, 0x35bu+55u, G2_FW_SINCE(2, 2, 8, 4, 0x35bu, 0x359u))))),e_unknown,c_unknown);
             driver_call(4u);driver_call(16u);
             SVC_Settings_AutoBrightnessClose();
             clear(audio_uart_display_state,2u);

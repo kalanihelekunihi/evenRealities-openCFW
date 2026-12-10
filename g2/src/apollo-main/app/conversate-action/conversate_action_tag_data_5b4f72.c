@@ -31,7 +31,7 @@ uint32_t audio_conversate_action_5b4f72(void *context, const void *arg1,
     (void)arg2;
     if (!arg1) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 283u, 261u), null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 288u, G2_FW_SINCE(2, 2, 9, 22, 283u, 261u)), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return UINT32_MAX;
@@ -44,21 +44,21 @@ uint32_t audio_conversate_action_5b4f72(void *context, const void *arg1,
     const char *const text = (const char *)(packet + 4);
     const char *const extended = (const char *)(packet + 0x86);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 288u, 266u), received,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 293u, G2_FW_SINCE(2, 2, 9, 22, 288u, 266u)), received,
                            type, length, extended_length, text, extended);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0d400000u, received_short, received_short,
                          type, length, extended_length, text, extended);
     if (type == 0u || type >= 5u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 291u, 269u), bad_type, type);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 296u, G2_FW_SINCE(2, 2, 9, 22, 291u, 269u)), bad_type, type);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04400000u, bad_type_short, bad_type_short, type);
         return UINT32_MAX;
     }
     if (length == 0u || extended_length == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 296u, 274u),
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 301u, G2_FW_SINCE(2, 2, 9, 22, 296u, 274u)),
                                bad_text, text, extended);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04800000u, bad_text_short, bad_text_short,
@@ -67,7 +67,7 @@ uint32_t audio_conversate_action_5b4f72(void *context, const void *arg1,
     }
     if (audio_conversate_store_tag_596360(packet) == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 302u, 280u), store_failed);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 307u, G2_FW_SINCE(2, 2, 9, 22, 302u, 280u)), store_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, store_failed_short, store_failed_short);
         return UINT32_MAX;

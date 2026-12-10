@@ -13,7 +13,7 @@ static const char compact[]="[setting]advanced_setting is valid, kill_all_featur
 /* 2.3.0.24 0x46c614 (setting_handle_advanced_setting): only the setting.c log lines move. */
 void audio_setting_dispatch_type8_4671a2(uint32_t value) {
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x1d2u, 0x1d6u),message,value);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 525u, G2_FW_SINCE(2, 3, 0, 24, 0x1d2u, 0x1d6u)),message,value);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,compact,compact,value);
     if(value==1u && (uint8_t)audio_uart_service_mode()==1u)

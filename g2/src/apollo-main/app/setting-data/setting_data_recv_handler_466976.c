@@ -26,7 +26,7 @@ static const char local_failure_short[] = "[setting]setting respond with local d
 uint32_t audio_setting_process_data_466976(const uint8_t *message) {
     if (message == 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0x79u, 0x7du),null_message);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 122u, G2_FW_SINCE(2, 3, 0, 24, 0x79u, 0x7du)),null_message);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08000000u,null_short,null_short);

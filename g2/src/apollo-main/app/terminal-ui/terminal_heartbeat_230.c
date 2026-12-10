@@ -40,7 +40,7 @@ void audio_terminal_heartbeat_check_601d18(void) {
     if (elapsed<20001u)
         return;
     if ((audio_log_flags()&2u)!=0u)
-        audio_log_extended(1u,module,path,function,0x91u,timeout,elapsed);
+        audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 148u, 0x91u),timeout,elapsed);
     if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x04400000u,timeout_short,timeout_short,elapsed);
     audio_terminal_heartbeat_touch_601d02();

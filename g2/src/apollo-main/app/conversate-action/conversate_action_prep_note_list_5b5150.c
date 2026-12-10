@@ -98,7 +98,7 @@ uint32_t audio_conversate_action_5b5150(void *context, const void *arg1,
             conversate_ui_lang_items_from_list_5c73dc(packet + 0xaaa);
             const uint32_t lang_count = (uint32_t)packet[0xaac] | ((uint32_t)packet[0xaad] << 8);
             if (audio_log_flags() & 2u)
-                audio_log_extended(3u, module, path, function, 344u, menu_cfg, ctx[2], ctx[1], lang_count,
+                audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 349u, 344u), menu_cfg, ctx[2], ctx[1], lang_count,
                                    (const char *)(ctx + 6));
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                 audio_log_simple(0x0d000000u, menu_cfg_short, menu_cfg_short, ctx[2], ctx[1], lang_count,
@@ -107,13 +107,13 @@ uint32_t audio_conversate_action_5b5150(void *context, const void *arg1,
             ctx[6] = 0u;
             conversate_ui_lang_items_from_list_5c73dc(0);
             if (audio_log_flags() & 2u)
-                audio_log_extended(3u, module, path, function, 348u, no_cfg);
+                audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 353u, 348u), no_cfg);
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                 audio_log_simple(0x0c000000u, no_cfg_short, no_cfg_short);
         }
     } else {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 350u, running);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 355u, 350u), running);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08000000u, running_short, running_short);
     }
@@ -121,7 +121,7 @@ uint32_t audio_conversate_action_5b5150(void *context, const void *arg1,
     if (state != 0u && count == 0u && state == 3u && end_session != 0u) {
         /* Back from END_SESSION with nothing left: show "session ended" and exit. */
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, 362u, end_empty);
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 367u, 362u), end_empty);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x0c000000u, end_empty_short, end_empty_short);
         audio_conversate_report_5b02e4(20u, 0u);

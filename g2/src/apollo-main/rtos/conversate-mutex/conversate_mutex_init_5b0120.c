@@ -38,13 +38,13 @@ uint32_t audio_conversate_mutex_init_5b0120(void) {
         (uint32_t)(uintptr_t)audio_uart_mutex_new(&attr);
     if (audio_conversate_action_mutex_20074398 == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 72u, 70u), failed);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 76u, G2_FW_SINCE(2, 2, 9, 22, 72u, 70u)), failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, failed_short, failed_short);
         return UINT32_MAX;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 75u, 73u), created);
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 79u, G2_FW_SINCE(2, 2, 9, 22, 75u, 73u)), created);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x10000000u, created_short, created_short);
     return 0u;

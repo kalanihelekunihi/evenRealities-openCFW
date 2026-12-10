@@ -18,7 +18,7 @@ static const char build_failed_short[]="[pb_service_setting]Failed to build stat
 uint32_t audio_settings_notify_device_status(void) {
     if(audio_uart_device_role_get()!=1u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,400u,not_master);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 410u, 400u),not_master);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,not_master_short,not_master_short);
         return 0u;
@@ -27,7 +27,7 @@ uint32_t audio_settings_notify_device_status(void) {
     audio_uart_buffer_zero(packet,104u,0u);
     if(audio_settings_build_full_status(packet)==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,407u,build_failed);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 417u, 407u),build_failed);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,build_failed_short,build_failed_short);
         return 43u;

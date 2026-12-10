@@ -25,7 +25,7 @@ static const char name_seed[14]={'E','V','E','N',' ','R','1','\0','r','i','n','g
 void audio_ble_master_start_try_connect_ring(void) {
     if(audio_uart_ring_active()==0u) {
         if(audio_log_flags()&2u)
-            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3905u, G2_FW_SINCE(2, 2, 10, 10, 3822u, G2_FW_SINCE(2, 2, 9, 22, 3264u, G2_FW_SINCE(2, 2, 7, 14, 0x57au, 0x4d8u)))),
+            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 2, 14, 3926u, G2_FW_SINCE(2, 3, 0, 24, 3905u, G2_FW_SINCE(2, 2, 10, 10, 3822u, G2_FW_SINCE(2, 2, 9, 22, 3264u, G2_FW_SINCE(2, 2, 7, 14, 0x57au, 0x4d8u))))),
                 "APP_MasterSysStartTryConnectRing: not ring owner role, skip");
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x0c000000u,
@@ -39,7 +39,7 @@ void audio_ble_master_start_try_connect_ring(void) {
     (void)audio_queue_copy_bytes(name,name_seed,14u);
     audio_dump_hex("ringMac",16u,address,6u);
     if(audio_log_flags()&2u)
-        audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3914u, G2_FW_SINCE(2, 2, 10, 10, 3831u, G2_FW_SINCE(2, 2, 9, 22, 3273u, G2_FW_SINCE(2, 2, 7, 14, 0x583u, 0x4e1u)))),
+        audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 2, 14, 3935u, G2_FW_SINCE(2, 3, 0, 24, 3914u, G2_FW_SINCE(2, 2, 10, 10, 3831u, G2_FW_SINCE(2, 2, 9, 22, 3273u, G2_FW_SINCE(2, 2, 7, 14, 0x583u, 0x4e1u))))),
             "ringAddr = %02X:%02X:%02X:%02X:%02X:%02X",
             address[5],address[4],address[3],address[2],address[1],address[0]);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
@@ -51,14 +51,14 @@ void audio_ble_master_start_try_connect_ring(void) {
     for(uint32_t i=0;i<6u;i++) if(address[i]!=0xffu) unset=0u;
     if(unset!=0u) {
         if(audio_log_flags()&2u)
-            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3916u, G2_FW_SINCE(2, 2, 10, 10, 3833u, G2_FW_SINCE(2, 2, 9, 22, 3275u, G2_FW_SINCE(2, 2, 7, 14, 0x585u, 0x4e3u)))),"ringMac is not set");
+            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 2, 14, 3937u, G2_FW_SINCE(2, 3, 0, 24, 3916u, G2_FW_SINCE(2, 2, 10, 10, 3833u, G2_FW_SINCE(2, 2, 9, 22, 3275u, G2_FW_SINCE(2, 2, 7, 14, 0x585u, 0x4e3u))))),"ringMac is not set");
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x0c000000u,"[ble.master]ringMac is not set","[ble.master]ringMac is not set");
         return;
     }
     if(audio_ble_ring_link_state==3u) {
         if(audio_log_flags()&2u)
-            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3920u, G2_FW_SINCE(2, 2, 10, 10, 3837u, G2_FW_SINCE(2, 2, 9, 22, 3279u, G2_FW_SINCE(2, 2, 7, 14, 0x589u, 0x4e7u)))),
+            audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 2, 14, 3941u, G2_FW_SINCE(2, 3, 0, 24, 3920u, G2_FW_SINCE(2, 2, 10, 10, 3837u, G2_FW_SINCE(2, 2, 9, 22, 3279u, G2_FW_SINCE(2, 2, 7, 14, 0x589u, 0x4e7u))))),
                 "APP_MasterSysStartTryConnectRing: LOCAL_DISCONNECTING, skip");
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x0c000000u,
@@ -68,12 +68,12 @@ void audio_ble_master_start_try_connect_ring(void) {
     }
     name[14]='\0';
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3924u, G2_FW_SINCE(2, 2, 10, 10, 3841u, G2_FW_SINCE(2, 2, 9, 22, 3283u, G2_FW_SINCE(2, 2, 7, 14, 0x58du, 0x4ebu)))),"ringName = %s",name);
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 2, 14, 3945u, G2_FW_SINCE(2, 3, 0, 24, 3924u, G2_FW_SINCE(2, 2, 10, 10, 3841u, G2_FW_SINCE(2, 2, 9, 22, 3283u, G2_FW_SINCE(2, 2, 7, 14, 0x58du, 0x4ebu))))),"ringName = %s",name);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10400000u,"[ble.master]ringName = %s","[ble.master]ringName = %s",name);
     audio_ble_master_set_target(address,name,15u);
     if(audio_log_flags()&2u)
-        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3926u, G2_FW_SINCE(2, 2, 10, 10, 3843u, G2_FW_SINCE(2, 2, 9, 22, 3285u, G2_FW_SINCE(2, 2, 7, 14, 0x58fu, 0x4edu)))),"TO CONNECT RING");
+        audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 2, 14, 3947u, G2_FW_SINCE(2, 3, 0, 24, 3926u, G2_FW_SINCE(2, 2, 10, 10, 3843u, G2_FW_SINCE(2, 2, 9, 22, 3285u, G2_FW_SINCE(2, 2, 7, 14, 0x58fu, 0x4edu))))),"TO CONNECT RING");
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10000000u,"[ble.master]TO CONNECT RING","[ble.master]TO CONNECT RING");
     (void)audio_ble_master_auth_mode_set(1u);

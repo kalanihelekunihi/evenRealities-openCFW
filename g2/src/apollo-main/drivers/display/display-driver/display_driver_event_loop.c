@@ -133,7 +133,7 @@ void display_driver_event_loop(void) {
                 (void)display_driver_case3(message.arg[0], message.arg[1], message.arg[2],
                                      message.arg[3], message.arg[4], message.arg[5]);
                 if (audio_log_flags() & 2) audio_log_extended(3, display_driver_task, display_driver_file,
-                                                                         display_driver_function, G2_FW_SINCE(2, 2, 7, 14, 0x117, 0x10d), display_driver_recovery);
+                                                                         display_driver_function, G2_FW_SINCE(2, 3, 2, 14, 287u, G2_FW_SINCE(2, 2, 7, 14, 0x117, 0x10d)), display_driver_recovery);
                 if (audio_log_flags() & 1 || audio_log_flags() & 4)
                     compressed_log_output(0x0c000000, display_driver_compact_recovery, display_driver_compact_recovery);
             }
@@ -143,7 +143,7 @@ void display_driver_event_loop(void) {
             break;
         default:
             if (audio_log_flags() & 2) audio_log_extended(2, display_driver_task, display_driver_file,
-                                                                 display_driver_function, G2_FW_SINCE(2, 2, 7, 14, 0x121, 0x117), display_driver_unknown, message.id);
+                                                                 display_driver_function, G2_FW_SINCE(2, 3, 2, 14, 297u, G2_FW_SINCE(2, 2, 7, 14, 0x121, 0x117)), display_driver_unknown, message.id);
             if (audio_log_flags() & 1 || audio_log_flags() & 4)
                 compressed_log_output(0x08400000, display_driver_compact_unknown,
                                            display_driver_compact_unknown, message.id);

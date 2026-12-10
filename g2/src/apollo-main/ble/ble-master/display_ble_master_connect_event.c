@@ -45,7 +45,7 @@ void audio_ble_master_connect_event(uint32_t event,uint32_t unused1,uint32_t unu
     audio_ble_master_connect_state=0u;
     uint8_t from_retry=(uint8_t)((uint8_t)event>>7);
     uint8_t disconnect_local=(uint8_t)((event>>8)&1u);
-    LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 3170u, G2_FW_SINCE(2, 2, 10, 10, 3090u, G2_FW_SINCE(2, 2, 9, 22, 2703u, G2_FW_SINCE(2, 2, 7, 14, 0x4a6u, 0x404u)))),0x11000000u,
+    LOG(4u,G2_FW_SINCE(2, 3, 2, 14, 3167u, G2_FW_SINCE(2, 3, 0, 24, 3170u, G2_FW_SINCE(2, 2, 10, 10, 3090u, G2_FW_SINCE(2, 2, 9, 22, 2703u, G2_FW_SINCE(2, 2, 7, 14, 0x4a6u, 0x404u))))),0x11000000u,
       "APP_MasterConnectEvent: event=0x%02X, fromRetry=%d, disconnectByLocal=%d, MConnId=%d",
       "[ble.master]APP_MasterConnectEvent: event=0x%02X, fromRetry=%d, disconnectByLocal=%d, MConnId=%d",
       event&0xfe7fu,from_retry,disconnect_local,audio_ble_master_context[0x55u]);
@@ -54,20 +54,20 @@ void audio_ble_master_connect_event(uint32_t event,uint32_t unused1,uint32_t unu
       uint8_t connection=audio_ble_master_context[0x55u];
       audio_ble_master_connection_flag=from_retry;
       if(audio_uart_ring_active()==0u) {
-        LOG_NS(2u,G2_FW_SINCE(2, 3, 0, 24, 3183u, G2_FW_SINCE(2, 2, 10, 10, 3103u, G2_FW_SINCE(2, 2, 9, 22, 2716u, G2_FW_SINCE(2, 2, 7, 14, 0x4afu, 0x40du)))),0x08000000u,
+        LOG_NS(2u,G2_FW_SINCE(2, 3, 2, 14, 3180u, G2_FW_SINCE(2, 3, 0, 24, 3183u, G2_FW_SINCE(2, 2, 10, 10, 3103u, G2_FW_SINCE(2, 2, 9, 22, 2716u, G2_FW_SINCE(2, 2, 7, 14, 0x4afu, 0x40du))))),0x08000000u,
           "APP_MasterConnectEvent: not ring owner role, skip master connect",
           "[ble.master]APP_MasterConnectEvent: not ring owner role, skip master connect");
         audio_ble_master_reset_retry_count();
         audio_ble_master_clear_failure_notify();
         audio_ble_master_connection_flag=0u;
       } else if(audio_ble_ring_link_state==6u) {
-        LOG_NS(3u,G2_FW_SINCE(2, 3, 0, 24, 3194u, G2_FW_SINCE(2, 2, 10, 10, 3114u, G2_FW_SINCE(2, 2, 9, 22, 2727u, G2_FW_SINCE(2, 2, 7, 14, 0x4b8u, 0x416u)))),0x0c000000u,
+        LOG_NS(3u,G2_FW_SINCE(2, 3, 2, 14, 3191u, G2_FW_SINCE(2, 3, 0, 24, 3194u, G2_FW_SINCE(2, 2, 10, 10, 3114u, G2_FW_SINCE(2, 2, 9, 22, 2727u, G2_FW_SINCE(2, 2, 7, 14, 0x4b8u, 0x416u))))),0x0c000000u,
           "APP_MasterConnectEvent: unpair in progress, skip connect",
           "[ble.master]APP_MasterConnectEvent: unpair in progress, skip connect");
         audio_ble_master_clear_failure_notify();
         audio_ble_master_connection_flag=0u;
       } else if(from_retry==0u && audio_ble_master_link_matches_target(audio_ble_master_target_address)!=0u) {
-        LOG(3u,G2_FW_SINCE(2, 3, 0, 24, 3205u, G2_FW_SINCE(2, 2, 10, 10, 3125u, G2_FW_SINCE(2, 2, 9, 22, 2738u, G2_FW_SINCE(2, 2, 7, 14, 0x4c3u, 0x421u)))),0x0c000000u,
+        LOG(3u,G2_FW_SINCE(2, 3, 2, 14, 3202u, G2_FW_SINCE(2, 3, 0, 24, 3205u, G2_FW_SINCE(2, 2, 10, 10, 3125u, G2_FW_SINCE(2, 2, 9, 22, 2738u, G2_FW_SINCE(2, 2, 7, 14, 0x4c3u, 0x421u))))),0x0c000000u,
           "APP_MasterConnectEvent: stable connected to target, notify success",
           "[ble.master]APP_MasterConnectEvent: stable connected to target, notify success");
         audio_ble_master_clear_failure_notify();
@@ -81,12 +81,12 @@ void audio_ble_master_connect_event(uint32_t event,uint32_t unused1,uint32_t unu
         if(connection!=0u && from_retry==0u && audio_dm_conn_role(connection)==0u) {
           const uint8_t *peer=audio_dm_conn_peer_address(connection);
           if(peer!=0 && audio_ble_privacy_compare_address(peer,audio_ble_master_target_address)!=0u) {
-            LOG_NS(3u,G2_FW_SINCE(2, 3, 0, 24, 3222u, G2_FW_SINCE(2, 2, 10, 10, 3142u, G2_FW_SINCE(2, 2, 9, 22, 2755u, G2_FW_SINCE(2, 2, 7, 14, 0x4d4u, 0x432u)))),0x0c000000u,
+            LOG_NS(3u,G2_FW_SINCE(2, 3, 2, 14, 3219u, G2_FW_SINCE(2, 3, 0, 24, 3222u, G2_FW_SINCE(2, 2, 10, 10, 3142u, G2_FW_SINCE(2, 2, 9, 22, 2755u, G2_FW_SINCE(2, 2, 7, 14, 0x4d4u, 0x432u))))),0x0c000000u,
               "APP_MasterConnectEvent: BLE open to target but GATT not ready, wait",
               "[ble.master]APP_MasterConnectEvent: BLE open to target but GATT not ready, wait");
             return;
           }
-          LOG(3u,G2_FW_SINCE(2, 3, 0, 24, 3226u, G2_FW_SINCE(2, 2, 10, 10, 3146u, G2_FW_SINCE(2, 2, 9, 22, 2759u, G2_FW_SINCE(2, 2, 7, 14, 0x4d8u, 0x436u)))),0x0c400000u,
+          LOG(3u,G2_FW_SINCE(2, 3, 2, 14, 3223u, G2_FW_SINCE(2, 3, 0, 24, 3226u, G2_FW_SINCE(2, 2, 10, 10, 3146u, G2_FW_SINCE(2, 2, 9, 22, 2759u, G2_FW_SINCE(2, 2, 7, 14, 0x4d8u, 0x436u))))),0x0c400000u,
             "APP_MasterConnectEvent: connected but Not connected to target, connId=%d, disconnect first then connect to target",
             "[ble.master]APP_MasterConnectEvent: connected but Not connected to target, connId=%d, disconnect first then connect to target",connection);
           (void)audio_event_loop_remove_delayed((void (*)(void))audio_ble_master_disconnect_delayed);
@@ -95,7 +95,7 @@ void audio_ble_master_connect_event(uint32_t event,uint32_t unused1,uint32_t unu
         }
         uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
         if(message!=0) {
-          LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 3242u, G2_FW_SINCE(2, 2, 10, 10, 3162u, G2_FW_SINCE(2, 2, 9, 22, 2775u, G2_FW_SINCE(2, 2, 7, 14, 0x4e0u, 0x43eu)))),0x10000000u,
+          LOG(4u,G2_FW_SINCE(2, 3, 2, 14, 3239u, G2_FW_SINCE(2, 3, 0, 24, 3242u, G2_FW_SINCE(2, 2, 10, 10, 3162u, G2_FW_SINCE(2, 2, 9, 22, 2775u, G2_FW_SINCE(2, 2, 7, 14, 0x4e0u, 0x43eu))))),0x10000000u,
             "APP_MasterConnectEvent: Sending EVEN_MASTER_CONNECT_EVT to protocol stack thread",
             "[ble.master]APP_MasterConnectEvent: Sending EVEN_MASTER_CONNECT_EVT to protocol stack thread");
           message[2]=0xaeu;
@@ -108,7 +108,7 @@ void audio_ble_master_connect_event(uint32_t event,uint32_t unused1,uint32_t unu
       audio_ble_master_connection_flag=0u;
       uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
       if(message!=0) {
-        LOG(4u,G2_FW_SINCE(2, 3, 0, 24, 3253u, G2_FW_SINCE(2, 2, 10, 10, 3173u, G2_FW_SINCE(2, 2, 9, 22, 2786u, G2_FW_SINCE(2, 2, 7, 14, 0x4ebu, 0x449u)))),0x10000000u,
+        LOG(4u,G2_FW_SINCE(2, 3, 2, 14, 3250u, G2_FW_SINCE(2, 3, 0, 24, 3253u, G2_FW_SINCE(2, 2, 10, 10, 3173u, G2_FW_SINCE(2, 2, 9, 22, 2786u, G2_FW_SINCE(2, 2, 7, 14, 0x4ebu, 0x449u))))),0x10000000u,
           "pMsg->hdr.event = EVEN_MASTER_DISCONNECT_EVT",
           "[ble.master]pMsg->hdr.event = EVEN_MASTER_DISCONNECT_EVT");
         message[2]=0xafu;

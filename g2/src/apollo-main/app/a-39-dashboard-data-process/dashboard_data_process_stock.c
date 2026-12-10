@@ -182,22 +182,22 @@ VFP bool validate_stock_data_points_4ff31c(const float *y_coords, uint32_t point
     uint32_t i;
 
     if (y_coords == NULL) {
-        LOG_E(1u, validate_fn, G2_FW_SINCE(2, 2, 7, 14, 0x672u, 0x65cu), y_null);
+        LOG_E(1u, validate_fn, G2_FW_SINCE(2, 3, 2, 14, 1664u, G2_FW_SINCE(2, 2, 7, 14, 0x672u, 0x65cu)), y_null);
         LOG_C(0x04000000u, y_null_short, y_null_short);
         return false;
     }
     if (point_total == 0u) {
-        LOG_E(2u, validate_fn, G2_FW_SINCE(2, 2, 7, 14, 0x677u, 0x661u), total_zero);
+        LOG_E(2u, validate_fn, G2_FW_SINCE(2, 3, 2, 14, 1669u, G2_FW_SINCE(2, 2, 7, 14, 0x677u, 0x661u)), total_zero);
         LOG_C(0x08000000u, total_zero_short, total_zero_short);
         return false;
     }
     if (point_total >= STOCK_POINTS_MAX + 1u) {
-        LOG_E(1u, validate_fn, G2_FW_SINCE(2, 2, 7, 14, 0x67cu, 0x666u), total_big, point_total);
+        LOG_E(1u, validate_fn, G2_FW_SINCE(2, 3, 2, 14, 1674u, G2_FW_SINCE(2, 2, 7, 14, 0x67cu, 0x666u)), total_big, point_total);
         LOG_C(0x04400000u, total_big_short, total_big_short, point_total);
         return false;
     }
     if (high < low) {
-        LOG_E(1u, validate_fn, G2_FW_SINCE(2, 2, 7, 14, 0x681u, 0x66bu), range_bad, (double)high, (double)low);
+        LOG_E(1u, validate_fn, G2_FW_SINCE(2, 3, 2, 14, 1679u, G2_FW_SINCE(2, 2, 7, 14, 0x681u, 0x66bu)), range_bad, (double)high, (double)low);
         LOG_C(0x04800000u, range_bad_short, range_bad_short, (double)high, (double)low);
         return false;
     }
@@ -232,7 +232,7 @@ VFP uint8_t stock_chart_render_4ff4c0(uint32_t index, const float *points, uint3
     if (high <= 0.0f || low < 0.0f || high < low)
         return 0u;
     if (index >= STOCK_CHART_COUNT) {
-        LOG_E(1u, draw_fn, G2_FW_SINCE(2, 2, 7, 14, 0x6a6u, 0x690u), index_bad, index);
+        LOG_E(1u, draw_fn, G2_FW_SINCE(2, 3, 2, 14, 1716u, G2_FW_SINCE(2, 2, 7, 14, 0x6a6u, 0x690u)), index_bad, index);
         LOG_C(0x04400000u, index_bad_short, index_bad_short, index);
         return 0u;
     }
@@ -240,7 +240,7 @@ VFP uint8_t stock_chart_render_4ff4c0(uint32_t index, const float *points, uint3
     bmp = stock_bmp_buffer_by_index_4ff214(index);
     (void)aeabi_memset_43c0e4(bmp, STOCK_BMP_SIZE, 0);
     if (!validate_stock_data_points_4ff31c(points, count, high, low)) {
-        LOG_E(1u, draw_fn, G2_FW_SINCE(2, 2, 7, 14, 0x6b2u, 0x69cu), points_bad, index);
+        LOG_E(1u, draw_fn, G2_FW_SINCE(2, 3, 2, 14, 1724u, G2_FW_SINCE(2, 2, 7, 14, 0x6b2u, 0x69cu)), points_bad, index);
         LOG_C(0x04400000u, points_bad_short, points_bad_short, index);
         return 0u;
     }
@@ -334,7 +334,7 @@ int32_t dashboard_send_page_state_to_app_4ff7dc(uint32_t package_id, uint8_t fla
     g2_dashboard_app_msg_t msg;
 
     if (page_state == NULL) {
-        LOG_E(1u, send_fn, G2_FW_SINCE(2, 2, 7, 14, 0x721u, 0x717u), state_null);
+        LOG_E(1u, send_fn, G2_FW_SINCE(2, 3, 2, 14, 1837u, G2_FW_SINCE(2, 2, 7, 14, 0x721u, 0x717u)), state_null);
         LOG_C(0x04000000u, state_null_short, state_null_short);
         return 1;
     }

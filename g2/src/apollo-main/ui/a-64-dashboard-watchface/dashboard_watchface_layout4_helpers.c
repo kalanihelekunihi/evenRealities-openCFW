@@ -417,7 +417,7 @@ void layout4_format_date_text(uint32_t weekday, uint32_t month, int32_t day, cha
         return;
     buf[0] = '\0';
     if (weekday >= 7u || month - 1u >= 12u) {
-        L4_LOG(2u, fn_date, 420u, m_bad_date, weekday, month); /* 2.3.0.24 stock 0x5d7e80 */
+        L4_LOG(2u, fn_date, G2_FW_SINCE(2, 3, 2, 14, 416u, 420u), m_bad_date, weekday, month); /* 2.3.0.24 stock 0x5d7e80 */
         L4_SHORT(0x08800000u, t_bad_date, weekday, month);
         return;
     }
@@ -432,7 +432,7 @@ void layout4_format_date_text(uint32_t weekday, uint32_t month, int32_t day, cha
 uint32_t layout4_cfg_valid_5bafc4(const g2_layout4_cfg_t *cfg)
 {
     if (cfg == NULL) {
-        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 436u, 398u), m_cfg_null);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 2, 14, 432u, G2_FW_SINCE(2, 3, 0, 24, 436u, 398u)), m_cfg_null);
         L4_SHORT(0x04000000u, t_cfg_null);
         return 0u;
     }
@@ -442,7 +442,7 @@ uint32_t layout4_cfg_valid_5bafc4(const g2_layout4_cfg_t *cfg)
         return 0u;
     }
     if (cfg->clock_count == 0u) {
-        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 0, 24, 449u, 411u), m_count_zero, LAYOUT4_MAX_CLOCKS);
+        L4_LOG(1u, fn_validate, G2_FW_SINCE(2, 3, 2, 14, 445u, G2_FW_SINCE(2, 3, 0, 24, 449u, 411u)), m_count_zero, LAYOUT4_MAX_CLOCKS);
         L4_SHORT(0x04400000u, t_count_zero, LAYOUT4_MAX_CLOCKS);
         return 0u;
     }

@@ -53,7 +53,7 @@ void audio_setting_dispatch_message_466abc(uint8_t *message) {
     case 12u:audio_setting_dispatch_type12_467c34(field);break;
     default:
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 0xdcu, 0xe0u),unknown,type);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 231u, G2_FW_SINCE(2, 3, 0, 24, 0xdcu, 0xe0u)),unknown,type);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,unknown_short,unknown_short,type);
         break;

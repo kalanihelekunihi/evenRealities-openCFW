@@ -31,17 +31,17 @@ static void log_line(uint8_t level,uint32_t line,const char *message,
 /* 2.3.0.24 0x46d0a4 (setting_handle_app_control_device): only the setting.c log lines move. */
 void audio_setting_dispatch_type12_467c34(const uint32_t *control_data) {
     if(control_data==0) {
-        log_line(2u,G2_FW_SINCE(2, 3, 0, 24, 0x2afu, 0x2b3u),null_message,null_compact,0x08000000u,0u,0u);
+        log_line(2u,G2_FW_SINCE(2, 3, 2, 14, 746u, G2_FW_SINCE(2, 3, 0, 24, 0x2afu, 0x2b3u)),null_message,null_compact,0x08000000u,0u,0u);
         return;
     }
     uint32_t turn_on=*control_data;
-    log_line(4u,G2_FW_SINCE(2, 3, 0, 24, 0x2b3u, 0x2b7u),received,received_compact,0x10400000u,turn_on,1u);
+    log_line(4u,G2_FW_SINCE(2, 3, 2, 14, 750u, G2_FW_SINCE(2, 3, 0, 24, 0x2b3u, 0x2b7u)),received,received_compact,0x10400000u,turn_on,1u);
     if(turn_on!=1u)return;
     if(audio_log_wake_allowed()==0u) {
         if((uint8_t)audio_uart_service_mode()!=1u)return;
-        log_line(3u,G2_FW_SINCE(2, 3, 0, 24, 0x2b9u, 0x2bdu),start,start_compact,0x0c000000u,0u,0u);
+        log_line(3u,G2_FW_SINCE(2, 3, 2, 14, 756u, G2_FW_SINCE(2, 3, 0, 24, 0x2b9u, 0x2bdu)),start,start_compact,0x0c000000u,0u,0u);
         audio_setting_display_start_466890();
     } else {
-        log_line(4u,G2_FW_SINCE(2, 3, 0, 24, 0x2bdu, 0x2c1u),running,running_compact,0x10000000u,0u,0u);
+        log_line(4u,G2_FW_SINCE(2, 3, 2, 14, 760u, G2_FW_SINCE(2, 3, 0, 24, 0x2bdu, 0x2c1u)),running,running_compact,0x10000000u,0u,0u);
     }
 }

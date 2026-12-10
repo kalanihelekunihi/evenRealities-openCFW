@@ -63,11 +63,11 @@ void audio_uart_ring_send_packet_472988(const uint8_t *packet,uint32_t length) {
         break;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     case 0x89u:
-        log_message(3u,G2_FW_SINCE(2, 3, 0, 24, 656u, 646u),0x0c000000u,glasses_status_ack,glasses_status_ack_short);
+        log_message(3u,G2_FW_SINCE(2, 3, 2, 14, 699u, G2_FW_SINCE(2, 3, 0, 24, 656u, 646u)),0x0c000000u,glasses_status_ack,glasses_status_ack_short);
         break;
 #endif
     case 0x8au:
-        log_message(3u,G2_FW_SINCE(2, 3, 0, 24, 641u, G2_FW_SINCE(2, 2, 9, 22, 631u, 0x272u)),0x0c000000u,touch_time,touch_time_short);
+        log_message(3u,G2_FW_SINCE(2, 3, 2, 14, 684u, G2_FW_SINCE(2, 3, 0, 24, 641u, G2_FW_SINCE(2, 2, 9, 22, 631u, 0x272u))),0x0c000000u,touch_time,touch_time_short);
         break;
     case 0x8bu:
         (void)audio_uart_ring_device_report_4727aa(packet,(uint16_t)length);
@@ -78,13 +78,13 @@ void audio_uart_ring_send_packet_472988(const uint8_t *packet,uint32_t length) {
     case 0x94u:
         if(packet[4]==0x20u || packet[4]==0x40u) {
             if(packet[4]==0x20u)
-                log_message(1u,G2_FW_SINCE(2, 3, 0, 24, 672u, G2_FW_SINCE(2, 2, 9, 22, 662u, 0x282u)),0x04000000u,alp_error,alp_error_short);
+                log_message(1u,G2_FW_SINCE(2, 3, 2, 14, 715u, G2_FW_SINCE(2, 3, 0, 24, 672u, G2_FW_SINCE(2, 2, 9, 22, 662u, 0x282u))),0x04000000u,alp_error,alp_error_short);
             else
-                log_message(1u,G2_FW_SINCE(2, 3, 0, 24, 676u, G2_FW_SINCE(2, 2, 9, 22, 666u, 0x286u)),0x04000000u,ati_error,ati_error_short);
+                log_message(1u,G2_FW_SINCE(2, 3, 2, 14, 719u, G2_FW_SINCE(2, 3, 0, 24, 676u, G2_FW_SINCE(2, 2, 9, 22, 666u, 0x286u))),0x04000000u,ati_error,ati_error_short);
             reschedule(audio_uart_ring_disable_touch_4c4fe4,100u);
             reschedule(audio_ble_master_followup_delayed,500u);
         } else {
-            log_message(4u,G2_FW_SINCE(2, 3, 0, 24, 685u, G2_FW_SINCE(2, 2, 9, 22, 675u, 0x28fu)),0x10000000u,heartbeat,heartbeat_short);
+            log_message(4u,G2_FW_SINCE(2, 3, 2, 14, 728u, G2_FW_SINCE(2, 3, 0, 24, 685u, G2_FW_SINCE(2, 2, 9, 22, 675u, 0x28fu))),0x10000000u,heartbeat,heartbeat_short);
         }
         break;
     case 0x96u: {
@@ -92,7 +92,7 @@ void audio_uart_ring_send_packet_472988(const uint8_t *packet,uint32_t length) {
         audio_uart_buffer_zero(address,6u,0u);
         audio_uart_ring_target_addr_copy_4a2190(address,0u);
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 712u, G2_FW_SINCE(2, 2, 9, 22, 702u, 0x2aau)),bad_mac,
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 755u, G2_FW_SINCE(2, 3, 0, 24, 712u, G2_FW_SINCE(2, 2, 9, 22, 702u, 0x2aau))),bad_mac,
                                address[5],address[4],address[3],address[2],address[1],address[0]);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x09800000u,bad_mac_short,bad_mac_short,

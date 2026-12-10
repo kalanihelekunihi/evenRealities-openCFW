@@ -53,7 +53,7 @@ uint32_t audio_conversate_prep_note_packet_update_5b44d8(const void *input) {
     uint16_t total = half(state);
     if (!total) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 293u, not_ready_message);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 333u, 293u), not_ready_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08000000u, not_ready_short, not_ready_short);
         return UINT32_MAX;
@@ -62,7 +62,7 @@ uint32_t audio_conversate_prep_note_packet_update_5b44d8(const void *input) {
     uint16_t loaded = half(state + 2u);
     if (index != loaded) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 301u,
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 341u, 301u),
                                order_message, index, loaded);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08800000u, order_short, order_short,
@@ -71,7 +71,7 @@ uint32_t audio_conversate_prep_note_packet_update_5b44d8(const void *input) {
     }
     if (index >= total) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 308u,
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 348u, 308u),
                                invalid_message, index, total);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08800000u, invalid_short, invalid_short,
@@ -97,7 +97,7 @@ uint32_t audio_conversate_prep_note_packet_update_5b44d8(const void *input) {
     if (state[8])
         audio_conversate_prep_note_text_commit_5b4164(text, raw);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 340u, update_message,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 380u, 340u), update_message,
                            index, copied, raw, loaded, total, (uint32_t)state[8]);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0d800000u, update_short, update_short,

@@ -72,7 +72,7 @@ void audio_uart_process_event2(void) {
             log_send(2u,G2_FW_SINCE(2, 3, 0, 24, 0x5e3u, G2_FW_SINCE(2, 2, 9, 22, 0x5ddu, G2_FW_SINCE(2, 2, 7, 14, 0x5e6u, 0x5e2u))) /* 2.2.9.22 0x461034 */,null_message,null_short,0u,0u);
             continue;
         }
-        log_send(4u,G2_FW_SINCE(2, 3, 0, 24, 0x5e6u, G2_FW_SINCE(2, 2, 9, 22, 0x5e0u, G2_FW_SINCE(2, 2, 7, 14, 0x5e9u, 0x5e5u))),receive_message,receive_short,node->size,1u);
+        log_send(4u,G2_FW_SINCE(2, 3, 2, 14, 1540u, G2_FW_SINCE(2, 3, 0, 24, 0x5e6u, G2_FW_SINCE(2, 2, 9, 22, 0x5e0u, G2_FW_SINCE(2, 2, 7, 14, 0x5e9u, 0x5e5u)))),receive_message,receive_short,node->size,1u);
         /* Stock zeroes the 24-byte frame twice: memclr 0x48949c(&f,24), then
          * TF_ClearMsg 0x45a558 (memset 0x43c0e4(&f,24,0)). */
         frame f={0};
@@ -95,15 +95,15 @@ void audio_uart_process_event2(void) {
         uint32_t added=audio_uart_module_multipart_begin(g2_uart_tinyframe,
                               &f,(void *)begin,(void *)end,0x32u);
         if((uint8_t)added==0u) {
-            log_send(2u,G2_FW_SINCE(2, 3, 0, 24, 0x614u, G2_FW_SINCE(2, 2, 9, 22, 0x60eu, G2_FW_SINCE(2, 2, 7, 14, 0x617u, 0x613u))),listener_message,listener_short,0u,0u);
+            log_send(2u,G2_FW_SINCE(2, 3, 2, 14, 1586u, G2_FW_SINCE(2, 3, 0, 24, 0x614u, G2_FW_SINCE(2, 2, 9, 22, 0x60eu, G2_FW_SINCE(2, 2, 7, 14, 0x617u, 0x613u)))),listener_message,listener_short,0u,0u);
             audio_file_heap_free(node->payload);
             audio_file_heap_free(node);
         } else {
             audio_uart_module_multipart_payload(g2_uart_tinyframe,
                                                  node->payload,node->size);
-            log_send(4u,G2_FW_SINCE(2, 3, 0, 24, 0x61du, G2_FW_SINCE(2, 2, 9, 22, 0x617u, G2_FW_SINCE(2, 2, 7, 14, 0x620u, 0x61cu))),payload_message,payload_short,node->size,1u);
+            log_send(4u,G2_FW_SINCE(2, 3, 2, 14, 1595u, G2_FW_SINCE(2, 3, 0, 24, 0x61du, G2_FW_SINCE(2, 2, 9, 22, 0x617u, G2_FW_SINCE(2, 2, 7, 14, 0x620u, 0x61cu)))),payload_message,payload_short,node->size,1u);
             audio_uart_module_multipart_close(g2_uart_tinyframe);
-            log_send(4u,G2_FW_SINCE(2, 3, 0, 24, 0x620u, G2_FW_SINCE(2, 2, 9, 22, 0x61au, G2_FW_SINCE(2, 2, 7, 14, 0x623u, 0x61fu))),close_message,close_short,0u,0u);
+            log_send(4u,G2_FW_SINCE(2, 3, 2, 14, 1598u, G2_FW_SINCE(2, 3, 0, 24, 0x620u, G2_FW_SINCE(2, 2, 9, 22, 0x61au, G2_FW_SINCE(2, 2, 7, 14, 0x623u, 0x61fu)))),close_message,close_short,0u,0u);
         }
     }
 }

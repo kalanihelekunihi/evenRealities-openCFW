@@ -31,7 +31,7 @@ int32_t audio_register(uint32_t app_id, uint32_t mode, uint32_t callback) {
     const uint32_t index = (uint8_t)mode;
     if (index >= 2u || callback == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 3, 0, 24, 195u, 191u), invalid);
+            audio_log_extended(1u, module, file, function, G2_FW_SINCE(2, 3, 2, 14, 193u, G2_FW_SINCE(2, 3, 0, 24, 195u, 191u)), invalid);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, simple_invalid, simple_invalid);
         return -1;
@@ -41,7 +41,7 @@ int32_t audio_register(uint32_t app_id, uint32_t mode, uint32_t callback) {
     if (row[2] != 0u) {
         const uint32_t previous = row[0];
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, file, function, G2_FW_SINCE(2, 3, 0, 24, 202u, 198u),
+            audio_log_extended(2u, module, file, function, G2_FW_SINCE(2, 3, 2, 14, 200u, G2_FW_SINCE(2, 3, 0, 24, 202u, 198u)),
                                replacing, previous);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08400000u, simple_replacing,
@@ -55,7 +55,7 @@ int32_t audio_register(uint32_t app_id, uint32_t mode, uint32_t callback) {
     ((volatile uint8_t *)row)[4] = (uint8_t)mode;
     row[2] = callback;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, file, function, G2_FW_SINCE(2, 3, 0, 24, 212u, 208u),
+        audio_log_extended(3u, module, file, function, G2_FW_SINCE(2, 3, 2, 14, 210u, G2_FW_SINCE(2, 3, 0, 24, 212u, 208u)),
                            registered, app_id, index);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c800000u, simple_registered,

@@ -337,7 +337,7 @@ static uint32_t dashboard_notify_package(const char *fn, uint32_t line)
 
 uint32_t requesetAppUpgradeNewsInfo_4fe0aa(void)
 {
-    DP_LOG(3u, fn_upgrade, 0x1b4u, 0u, m_upgrade, t_upgrade);
+    DP_LOG(3u, fn_upgrade, G2_FW_SINCE(2, 3, 2, 14, 438u, 0x1b4u), 0u, m_upgrade, t_upgrade);
     aeabi_memset_43c0e4(g2_dashboard_tx_buffer, PB_TX_SIZE, 0);
     dashboard_package_reset_4fdd6e(&g2_dashboard_package);
     g2_dashboard_package.command_id = 0x0bu;
@@ -350,7 +350,7 @@ uint32_t requesetAppUpgradeNewsInfo_4fe0aa(void)
 /* The stock trace reuses the "requesetAppUpgradeNewsInfo to app" text. */
 uint32_t notifyAppNewsStatus_4fe1b4(uint8_t status, uint32_t index)
 {
-    DP_LOG(3u, fn_status, 0x1cdu, 0u, m_upgrade, t_upgrade);
+    DP_LOG(3u, fn_status, G2_FW_SINCE(2, 3, 2, 14, 463u, 0x1cdu), 0u, m_upgrade, t_upgrade);
     aeabi_memset_43c0e4(g2_dashboard_tx_buffer, PB_TX_SIZE, 0);
     dashboard_package_reset_4fdd6e(&g2_dashboard_package);
     g2_dashboard_package.command_id = 0x0cu;
@@ -400,9 +400,9 @@ static uint8_t dashboard_parse_send_news(void)
     bool all_valid;
 
     if (P32(sub, 0x04) == 1u) {
-        DP_LOG(3u, fn_parse, 0x279u, 0u, m_no_news, t_no_news);
+        DP_LOG(3u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 635u, 0x279u), 0u, m_no_news, t_no_news);
         if (audio_uart_service_mode() == 1u) {
-            DP_LOG(3u, fn_parse, 0x27bu, 0u, m_master, t_master);
+            DP_LOG(3u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 637u, 0x27bu), 0u, m_master, t_master);
             if (audio_log_wake_allowed() == 1u && audio_quicklist_refresh_enabled_4434d0(1u) == 1u) {
                 aeabi_memset_43c0e4(msg, sizeof msg, 0);
                 msg[0] = 0x0du;
@@ -410,7 +410,7 @@ static uint8_t dashboard_parse_send_news(void)
             }
         }
     } else if (P32(sub, 0x0c) >= NEWS_SESSION_MAX) {
-        DP_LOG(1u, fn_parse, 0x288u, 2u, m_range, t_range, P32(sub, 0x0c), 4u);
+        DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 650u, 0x288u), 2u, m_range, t_range, P32(sub, 0x0c), 4u);
         status = 1u;
     } else if ((idx = P32(sub, 0x0c)) >= NEWS_SESSION_MAX) {
         DP_LOG(1u, fn_parse, 0x28eu, 2u, m_range, t_range, P32(sub, 0x0c), 4u);
@@ -442,7 +442,7 @@ static uint8_t dashboard_parse_send_news(void)
             }
         }
         if (all_valid && audio_uart_service_mode() == 1u) {
-            DP_LOG(3u, fn_parse, 0x2b3u, 0u, m_master, t_master);
+            DP_LOG(3u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 693u, 0x2b3u), 0u, m_master, t_master);
             dashboard_master_event(0x10u, true);
         }
     }
@@ -462,12 +462,12 @@ static uint8_t dashboard_parse_send_news(void)
         g2_pb_ostream_t stream = pb_ostream_from_buffer(g2_dashboard_tx_buffer, PB_TX_SIZE);
 
         if (!pb_encode(&stream, g2_dashboard_package_fields, &g2_dashboard_package)) {
-            DP_LOG(1u, fn_parse, 0x2ceu, 1u, m_news_encode, t_news_encode, PB_ERR(stream));
+            DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 720u, 0x2ceu), 1u, m_news_encode, t_news_encode, PB_ERR(stream));
             return 0u;
         }
         ret = Thread_MsgPbTxByBle(1u, 1u, g2_dashboard_tx_buffer, (uint16_t)stream.bytes_written);
     }
-    DP_LOG(3u, fn_parse, 0x2d4u, 2u, m_news_sent, t_news_sent, status, ret);
+    DP_LOG(3u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 726u, 0x2d4u), 2u, m_news_sent, t_news_sent, status, ret);
     return 1u;
 }
 
@@ -521,14 +521,14 @@ uint8_t dashboard_parse_data_package_4fe318(const uint8_t *data, uint32_t length
     int32_t count;
 
     if (data == NULL || parsed == NULL) {
-        DP_LOG(1u, fn_parse, 0x1eeu, 2u, m_bad_param, t_bad_param, data, parsed);
+        DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 496u, 0x1eeu), 2u, m_bad_param, t_bad_param, data, parsed);
         return 0u;
     }
     dashboard_parsed_data_reset_4fd93c(parsed);
     dashboard_package_reset_4fdd6e(&g2_dashboard_package);
     in = pb_istream_from_buffer(data, length);
     if (!pb_decode(&in, g2_dashboard_package_fields, &g2_dashboard_package)) {
-        DP_LOG(1u, fn_parse, 0x1fcu, 1u, m_decode, t_decode, PB_ERR(in));
+        DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 510u, 0x1fcu), 1u, m_decode, t_decode, PB_ERR(in));
         return 0u;
     }
     g2_dashboard_last_command_id = g2_dashboard_package.command_id;
@@ -546,7 +546,7 @@ uint8_t dashboard_parse_data_package_4fe318(const uint8_t *data, uint32_t length
         g2_news_session_t *table = (g2_news_session_t *)(void *)g2_news_staging_203024a4;
 
         if (g2_dashboard_last_command_id != 7u) {
-            DP_LOG(1u, fn_parse, 0x238u, 0u, m_news_cmd, t_news_cmd);
+            DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 570u, 0x238u), 0u, m_news_cmd, t_news_cmd);
             return 0u;
         }
         P8(parsed, PARSED_NEWS_V2) = 1u;
@@ -571,14 +571,14 @@ uint8_t dashboard_parse_data_package_4fe318(const uint8_t *data, uint32_t length
     }
     case 0x0bu:
         if (g2_dashboard_last_command_id != 9u) {
-            DP_LOG(1u, fn_parse, 0x264u, 2u, m_send_cmd, t_send_cmd, 9u, g2_dashboard_last_command_id);
+            DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 614u, 0x264u), 2u, m_send_cmd, t_send_cmd, 9u, g2_dashboard_last_command_id);
             return 0u;
         }
         P8(parsed, PARSED_NEWS_V2) = 1u;
         return dashboard_parse_send_news();
     case 0x0fu:
         if (g2_dashboard_last_command_id != 0x0du) {
-            DP_LOG(1u, fn_parse, 0x214u, 0u, m_clear_cmd, t_clear_cmd);
+            DP_LOG(1u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 534u, 0x214u), 0u, m_clear_cmd, t_clear_cmd);
             return 0u;
         }
         P8(parsed, PARSED_NEWS_V2) = 1u;
@@ -598,7 +598,7 @@ uint8_t dashboard_parse_data_package_4fe318(const uint8_t *data, uint32_t length
             dashboard_master_event(0x11u, false);
         break;
     default:
-        DP_LOG(3u, fn_parse, 0x335u, 1u, m_unsupported, t_unsupported,
+        DP_LOG(3u, fn_parse, G2_FW_SINCE(2, 3, 2, 14, 823u, 0x335u), 1u, m_unsupported, t_unsupported,
                (uint32_t)g2_dashboard_package.which_payload);
         return 0u;
     }
@@ -637,17 +637,17 @@ uint32_t dashboard_respond_to_app_serialize_4fec98(uint32_t ret)
     uint32_t tx;
 
     if (g2_dashboard_last_command_id == 0u) {
-        DP_LOG(2u, fn_respond, 0x367u, 0u, m_cmd_invalid, t_cmd_invalid);
+        DP_LOG(2u, fn_respond, G2_FW_SINCE(2, 3, 2, 14, 873u, 0x367u), 0u, m_cmd_invalid, t_cmd_invalid);
         return 1u;
     }
     aeabi_memset_43c0e4(buf, sizeof buf, 0);
     result = (uint8_t)(ret != 0u);
     if (ret == 2u) {
-        DP_LOG(3u, fn_respond, 0x373u, 0u, m_deprecated, t_deprecated);
+        DP_LOG(3u, fn_respond, G2_FW_SINCE(2, 3, 2, 14, 885u, 0x373u), 0u, m_deprecated, t_deprecated);
         result = 2u;
     }
     if (dashboard_respond_encode_4fec14(result, buf, &len) == 0u) {
-        DP_LOG(1u, fn_respond, 0x37cu, 0u, m_respond_failed, t_respond_failed);
+        DP_LOG(1u, fn_respond, G2_FW_SINCE(2, 3, 2, 14, 894u, 0x37cu), 0u, m_respond_failed, t_respond_failed);
         return 2u;
     }
     tx = Thread_MsgPbTxByBle(1u, 1u, buf, (uint16_t)len);
@@ -667,7 +667,7 @@ uint32_t dashboard_respond_NewsInfo_to_app_4fedcc(uint32_t ret)
     uint32_t tx;
 
     if (g2_dashboard_last_command_id == 0u) {
-        DP_LOG(2u, fn_newsinfo, 0x398u, 0u, m_cmd_invalid, t_cmd_invalid);
+        DP_LOG(2u, fn_newsinfo, G2_FW_SINCE(2, 3, 2, 14, 922u, 0x398u), 0u, m_cmd_invalid, t_cmd_invalid);
         return 1u;
     }
     aeabi_memset_43c0e4(buf, sizeof buf, 0);
@@ -676,7 +676,7 @@ uint32_t dashboard_respond_NewsInfo_to_app_4fedcc(uint32_t ret)
     g2_dashboard_package.magic_random = g2_dashboard_last_magic;
     g2_dashboard_package.which_payload = 8u;
     if (ret == 2u)
-        DP_LOG(3u, fn_newsinfo, 0x3a5u, 0u, m_deprecated, t_deprecated);
+        DP_LOG(3u, fn_newsinfo, G2_FW_SINCE(2, 3, 2, 14, 935u, 0x3a5u), 0u, m_deprecated, t_deprecated);
     PKG_FIELD32(0x10) = 0x55aau;
     stream = pb_ostream_from_buffer(buf, PB_TX_SIZE);
     if (!pb_encode(&stream, g2_dashboard_package_fields, &g2_dashboard_package))
@@ -755,7 +755,7 @@ uint32_t dashboard_send_to_app_serialize_internal_4fef04(const g2_dashboard_app_
     }
     stream = pb_ostream_from_buffer(buf, *len);
     if (!pb_encode(&stream, g2_dashboard_package_fields, &g2_dashboard_package)) {
-        DP_LOG(1u, fn_send_internal, 0x43bu, 0u, m_send_encode, t_send_encode);
+        DP_LOG(1u, fn_send_internal, G2_FW_SINCE(2, 3, 2, 14, 1085u, 0x43bu), 0u, m_send_encode, t_send_encode);
         return 0u;
     }
     *len = stream.bytes_written;
@@ -770,17 +770,17 @@ uint32_t dashboard_send_to_app_serialize_4ff09c(const g2_dashboard_app_msg_t *ms
     uint32_t ret;
 
     if (msg == NULL) {
-        DP_LOG(1u, fn_send, 0x44fu, 0u, m_send_null, t_send_null);
+        DP_LOG(1u, fn_send, G2_FW_SINCE(2, 3, 2, 14, 1105u, 0x44fu), 0u, m_send_null, t_send_null);
         return 1u;
     }
     aeabi_memset_43c0e4(buf, sizeof buf, 0);
     if (dashboard_send_to_app_serialize_internal_4fef04(msg, buf, &len) == 0u) {
-        DP_LOG(1u, fn_send, 0x458u, 0u, m_send_encode, t_send_encode);
+        DP_LOG(1u, fn_send, G2_FW_SINCE(2, 3, 2, 14, 1114u, 0x458u), 0u, m_send_encode, t_send_encode);
         return 2u;
     }
     ret = Thread_MsgPbNotifyByBle(1u, 1u, buf, (uint16_t)len);
     if (ret == 0u)
         return 0u;
-    DP_LOG(1u, fn_send, 0x460u, 1u, m_ble_fail, t_ble_fail, ret);
+    DP_LOG(1u, fn_send, G2_FW_SINCE(2, 3, 2, 14, 1122u, 0x460u), 1u, m_ble_fail, t_ble_fail, ret);
     return ret;
 }

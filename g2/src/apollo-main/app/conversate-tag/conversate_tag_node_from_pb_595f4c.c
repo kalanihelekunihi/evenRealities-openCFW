@@ -56,7 +56,7 @@ uint32_t audio_conversate_tag_node_from_pb_595f4c(const void *input,
         node->text = (char *)codec_allocate((uint32_t)length + 1u);
         if (!node->text) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(1u, module, path, function, 36u,
+                audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 37u, 36u),
                                    text_failed, (uint32_t)length + 1u);
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
                 audio_log_simple(0x04400000u, text_failed_short,
@@ -76,7 +76,7 @@ uint32_t audio_conversate_tag_node_from_pb_595f4c(const void *input,
         node->extended = (char *)codec_allocate((uint32_t)extended_length + 1u);
         if (!node->extended) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(1u, module, path, function, 52u,
+                audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 53u, 52u),
                                    extended_failed,
                                    (uint32_t)extended_length + 1u);
             if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))

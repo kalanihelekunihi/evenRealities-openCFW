@@ -36,7 +36,7 @@ static const char added_short[] =
 uint32_t audio_conversate_store_tag_596360(const void *tag) {
     if (!tag) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 211u, null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 207u, 211u), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return 0u;
@@ -44,7 +44,7 @@ uint32_t audio_conversate_store_tag_596360(const void *tag) {
     uint8_t *const state = audio_conversate_tag_storage_state_200e3af4;
     if (state[10] == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 216u, uninitialized);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 212u, 216u), uninitialized);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, uninitialized_short, uninitialized_short);
         return 0u;
@@ -52,7 +52,7 @@ uint32_t audio_conversate_store_tag_596360(const void *tag) {
     TagNode *const node = audio_conversate_tag_node_create_5960c2(tag);
     if (!node) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 223u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 219u, 223u),
                                allocation_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, allocation_failed_short,
@@ -77,7 +77,7 @@ uint32_t audio_conversate_store_tag_596360(const void *tag) {
     state[8] = (uint8_t)count;
     state[9] = (uint8_t)(count >> 8);
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 247u, added,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 243u, 247u), added,
                            node->text ? node->text : null_text, count);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x10800000u, added_short, added_short,

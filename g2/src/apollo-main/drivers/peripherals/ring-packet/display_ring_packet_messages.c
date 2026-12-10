@@ -31,7 +31,7 @@ uint32_t audio_uart_ring_message_1000_4722d8(uint16_t value) {
     frame[0]=0u;frame[1]=0x1au;frame[2]=0x8au;frame[3]=1u;
     frame[4]=(uint8_t)value;frame[5]=(uint8_t)(value>>8);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,fn,312u,message);
+        audio_log_extended(4u,module,path,fn,G2_FW_SINCE(2, 3, 2, 14, 313u, 312u),message);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10000000u,short_message,short_message);
     (void)audio_uart_ring_ble_send_data_4c4b7e(frame,6u);

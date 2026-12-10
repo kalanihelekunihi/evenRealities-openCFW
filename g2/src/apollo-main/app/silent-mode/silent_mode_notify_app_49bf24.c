@@ -24,7 +24,7 @@ void audio_silent_mode_notify_app(uint32_t enabled) {
     packet[18]=0u;
     packet[19]=0u;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x1bdu,message,(uint8_t)enabled);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 455u, 0x1bdu),message,(uint8_t)enabled);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,compact,compact,(uint8_t)enabled);
     (void)audio_settings_notify_common(packet);

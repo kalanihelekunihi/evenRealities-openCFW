@@ -67,7 +67,7 @@ uint32_t audio_wear_detect_handle_status_change_49ebb6(uint32_t requested) {
             audio_wear_child_474100();
     } else {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2,2,9,22,134u,0x7fu),invalid,state);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 133u, G2_FW_SINCE(2,2,9,22,134u,0x7fu)),invalid,state);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,invalid_short,invalid_short,state);
     }

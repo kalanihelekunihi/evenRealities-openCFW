@@ -28,7 +28,7 @@ static const char missing_compact[] =
 static void log_mode(uint32_t id) {
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(4u, log_module, log_path, log_function,
-                           G2_FW_SINCE(2, 3, 0, 24, 137u, G2_FW_SINCE(2, 2, 10, 10, 110u, 0x6cu)), mode_message, id);
+                           G2_FW_SINCE(2, 3, 2, 14, 140u, G2_FW_SINCE(2, 3, 0, 24, 137u, G2_FW_SINCE(2, 2, 10, 10, 110u, 0x6cu))), mode_message, id);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x10400000u, mode_compact, mode_compact, id);
 }
@@ -36,7 +36,7 @@ static void log_mode(uint32_t id) {
 static void log_missing(uint32_t id) {
     if ((audio_log_flags() & 2u) != 0u)
         audio_log_extended(2u, log_module, log_path, log_function,
-                           G2_FW_SINCE(2, 3, 0, 24, 147u, G2_FW_SINCE(2, 2, 10, 10, 124u, 0x7au)), missing_message, id);
+                           G2_FW_SINCE(2, 3, 2, 14, 150u, G2_FW_SINCE(2, 3, 0, 24, 147u, G2_FW_SINCE(2, 2, 10, 10, 124u, 0x7au))), missing_message, id);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08400000u, missing_compact,
                                     missing_compact, id);

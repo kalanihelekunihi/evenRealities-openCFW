@@ -45,7 +45,7 @@ void APP_MasterAdvStarveEpisodeEnd(const char *why) {
     ble_master_adv_starve_episode_20077386=(uint8_t)(ble_master_adv_starve_episode_20077386+1u);
     vPortExitCritical();
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,starve_fn,G2_FW_SINCE(2, 3, 0, 24, 3650u, 3570u),starve_end,why);
+        audio_log_extended(4u,module,path,starve_fn,G2_FW_SINCE(2, 3, 2, 14, 3647u, G2_FW_SINCE(2, 3, 0, 24, 3650u, 3570u)),starve_end,why);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,starve_end_short,starve_end_short,why);
 }
@@ -67,7 +67,7 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     }
     if(audio_ble_master_context==0 || audio_ble_master_context[0x55u]==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 3994u, G2_FW_SINCE(2, 2, 10, 10, 3911u, G2_FW_SINCE(2, 2, 9, 22, 3353u, G2_FW_SINCE(2, 2, 7, 14, 0x5c7u, 0x525u)))),no_connection);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 4015u, G2_FW_SINCE(2, 3, 0, 24, 3994u, G2_FW_SINCE(2, 2, 10, 10, 3911u, G2_FW_SINCE(2, 2, 9, 22, 3353u, G2_FW_SINCE(2, 2, 7, 14, 0x5c7u, 0x525u))))),no_connection);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08000000u,no_connection_short);
         return;
@@ -89,7 +89,7 @@ void audio_uart_ring_publish_link_ready_4a271e(void) {
     ble_master_post_evt_c5_4ad4d0(); /* 0x4b2ea6 */
 #endif
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 4022u, G2_FW_SINCE(2, 2, 10, 10, 3939u, G2_FW_SINCE(2, 2, 9, 22, 3375u, G2_FW_SINCE(2, 2, 7, 14, 0x5d6u, 0x531u)))),published);
+        audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 4043u, G2_FW_SINCE(2, 3, 0, 24, 4022u, G2_FW_SINCE(2, 2, 10, 10, 3939u, G2_FW_SINCE(2, 2, 9, 22, 3375u, G2_FW_SINCE(2, 2, 7, 14, 0x5d6u, 0x531u))))),published);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x0c000000u,published_short,published_short);
 }

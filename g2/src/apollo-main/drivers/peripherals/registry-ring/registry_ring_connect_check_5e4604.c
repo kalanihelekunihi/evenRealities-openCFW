@@ -42,7 +42,7 @@ uint32_t audio_registry_ring_connect_check_5e4604(const uint8_t *command) {
     case 255u: route=7u;length=1u;break;     /* HEART_BEAT */
     default:
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(2u,module,path,function,439u,unknown_message,id);
+            audio_log_extended(2u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 457u, 439u),unknown_message,id);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x08400000u,unknown_short,unknown_short,id);
         return UINT32_MAX;

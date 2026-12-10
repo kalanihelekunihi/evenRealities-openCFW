@@ -127,7 +127,7 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
     uint8_t *state = audio_even_ai_ready_state_2006f138;
     uint8_t action = event[1];
     uint8_t kind = event[2];
-    log_event(3u, 0x86u, 0x0c800000u, action_text, action_short,
+    log_event(3u, G2_FW_SINCE(2, 3, 2, 14, 138u, 0x86u), 0x0c800000u, action_text, action_short,
               action, kind, 0u, 0);
     if (action == 1u) {
         if (kind == 1u) {
@@ -203,7 +203,7 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
     }
     if (action == 0u) return;
     if (action == 3u) {
-        log_event(3u, 0x13au, 0x0cc00000u, receive_text, receive_short,
+        log_event(3u, G2_FW_SINCE(2, 3, 2, 14, 318u, 0x13au), 0x0cc00000u, receive_text, receive_short,
                   read16(event + 0x16u), 3u,
                   (uint32_t)(uintptr_t)(event + 0x18u), 0);
         audio_even_ai_state_lock_4e1fa6();
@@ -274,7 +274,7 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
             return;
         }
         if (action == 6u)
-            log_event(3u, G2_FW_SINCE(2, 2, 9, 22, 0x1e0u, 0x1d3u), 0x0c400000u, skill_text, skill_short,
+            log_event(3u, G2_FW_SINCE(2, 3, 2, 14, 484u, G2_FW_SINCE(2, 2, 9, 22, 0x1e0u, 0x1d3u)), 0x0c400000u, skill_text, skill_short,
                       read32(event + 0x0cu), 0u, 0u, 0);
         log_event(3u, action == 5u ? G2_FW_SINCE(2, 2, 9, 22, 0x1aau, 0x19du) : G2_FW_SINCE(2, 2, 9, 22, 0x1e2u, 0x1d5u), 0x0d000000u,
                   final_text, final_short, event[0x12],

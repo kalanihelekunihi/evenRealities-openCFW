@@ -51,7 +51,7 @@ uint32_t audio_conversate_ui_route_5b5bf0(uint32_t state, uint32_t value) {
     /* 2.2.10.10 0x5cff44 (scroll_down 0x5cff2c): list/focus objects must exist (line 234). */
     if (ui_word(0x64u) == 0u || ui_word(0x80u) == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, source, function, 234u, not_ready);
+            audio_log_extended(1u, module, source, function, G2_FW_SINCE(2, 3, 2, 14, 240u, 234u), not_ready);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, not_ready_short,
                                         not_ready_short);
@@ -64,7 +64,7 @@ uint32_t audio_conversate_ui_route_5b5bf0(uint32_t state, uint32_t value) {
         (uint32_t)(*(const uint16_t *)(const void *)replies - 1u);
     if ((int32_t)index >= (int32_t)last) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module, source, function, G2_FW_SINCE(2, 2, 10, 10, 239u, G2_FW_SINCE(2, 2, 9, 22, 0xe5u, 0xe2u)),
+            audio_log_extended(4u, module, source, function, G2_FW_SINCE(2, 3, 2, 14, 245u, G2_FW_SINCE(2, 2, 10, 10, 239u, G2_FW_SINCE(2, 2, 9, 22, 0xe5u, 0xe2u))),
                                bottom, index);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x10400000u, bottom_short,
@@ -75,7 +75,7 @@ uint32_t audio_conversate_ui_route_5b5bf0(uint32_t state, uint32_t value) {
     const uint32_t child = audio_lv_child_44dce2(ui_word(0x64u), index + 1u);
     if (child == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, source, function, G2_FW_SINCE(2, 2, 10, 10, 245u, G2_FW_SINCE(2, 2, 9, 22, 0xebu, 0xe8u)), no_next);
+            audio_log_extended(1u, module, source, function, G2_FW_SINCE(2, 3, 2, 14, 251u, G2_FW_SINCE(2, 2, 10, 10, 245u, G2_FW_SINCE(2, 2, 9, 22, 0xebu, 0xe8u))), no_next);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, no_next_short,
                                         no_next_short);

@@ -50,11 +50,11 @@ uint32_t audio_uart_display_audio_new(void *active_screen) {
     audio_uart_display_page_manager=page;
     if(!page) {
         if(audio_log_flags()&2u)
-            audio_log_extended(1u,module,source,name,G2_FW_SINCE(2, 3, 0, 24, 0x1adu, 0x197u),failure);
+            audio_log_extended(1u,module,source,name,G2_FW_SINCE(2, 3, 2, 14, 440u, G2_FW_SINCE(2, 3, 0, 24, 0x1adu, 0x197u)),failure);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x04000000u,compact,compact);
         if(!audio_uart_display_fatal_handler) {
-            audio_log_extended(0u,assert_module,source,name,G2_FW_SINCE(2, 3, 0, 24, 0x1aeu, 0x198u),
+            audio_log_extended(0u,assert_module,source,name,G2_FW_SINCE(2, 3, 2, 14, 441u, G2_FW_SINCE(2, 3, 0, 24, 0x1aeu, 0x198u)),
                                assert_format,assert_condition,name,G2_FW_SINCE(2, 3, 0, 24, 0x1aeu, 0x198u));
             for(;;)audio_ble_radio_ready_44b0ae();
         }

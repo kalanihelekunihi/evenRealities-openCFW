@@ -112,7 +112,7 @@ uint32_t conversate_action_lang_switch_rsp_5ccb14(void *context, void *arg1, voi
     const uint8_t *const rsp = (const uint8_t *)arg1;
     if (rsp == 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, fn_lang_rsp, 473u, lang_null);
+            audio_log_extended(1u, module, path, fn_lang_rsp, G2_FW_SINCE(2, 3, 2, 14, 478u, 473u), lang_null);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, lang_null_short, lang_null_short);
         return UINT32_MAX;
@@ -135,7 +135,7 @@ uint32_t conversate_action_interface_switch_rsp_5ccbd8(void *context, void *arg1
     const uint8_t *const rsp = (const uint8_t *)arg1;
     if (rsp == 0) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, fn_iface_rsp, 500u, iface_null);
+            audio_log_extended(1u, module, path, fn_iface_rsp, G2_FW_SINCE(2, 3, 2, 14, 505u, 500u), iface_null);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, iface_null_short, iface_null_short);
         return UINT32_MAX;

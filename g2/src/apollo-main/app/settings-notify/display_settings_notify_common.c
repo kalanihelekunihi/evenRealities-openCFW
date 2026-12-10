@@ -35,14 +35,14 @@ static void store32(uint8_t *p,uint32_t v) {p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8)
 uint32_t audio_settings_notify_common(uint8_t *packet) {
     if(audio_uart_device_role_get()!=1u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,359u,not_master);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 369u, 359u),not_master);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,not_master_short,not_master_short);
         return 0u;
     }
     if(packet==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,366u,null_message);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 376u, 366u),null_message);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,null_short,null_short);
         return 1u;
@@ -62,7 +62,7 @@ uint32_t audio_settings_notify_common(uint8_t *packet) {
     if(audio_pb_encode(&stream,&audio_settings_status_pb_descriptor,audio_settings_notify_staging)==0u) {
         const char *why=stream.errmsg!=0?stream.errmsg:none;
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,381u,encode_message,why);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 391u, 381u),encode_message,why);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04400000u,encode_short,encode_short,why);
         return 43u;
@@ -71,7 +71,7 @@ uint32_t audio_settings_notify_common(uint8_t *packet) {
         (void)audio_settings_notify_ble(1u,9u,audio_settings_notify_encode_buffer,
                                         (uint16_t)stream.bytes_written);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,389u,encoded_message,stream.bytes_written);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 399u, 389u),encoded_message,stream.bytes_written);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,encoded_short,encoded_short,stream.bytes_written);
     return 0u;

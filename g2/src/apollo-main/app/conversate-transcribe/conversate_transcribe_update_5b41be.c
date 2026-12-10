@@ -40,7 +40,7 @@ static uint32_t word(const uint8_t *p) {
 void audio_conversate_transcribe_update_5b41be(const void *input) {
     if (!input) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 160u, null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 200u, 160u), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return;

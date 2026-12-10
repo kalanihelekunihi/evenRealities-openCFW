@@ -48,7 +48,7 @@ void audio_setting_dispatch_type1_466bec(const uint8_t *data)
 {
     if (data == (const uint8_t *)0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0xedu, 0xf1u), null_format);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 296u, G2_FW_SINCE(2, 3, 0, 24, 0xedu, 0xf1u)), null_format);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08000000u, null_short, null_short);
@@ -56,16 +56,16 @@ void audio_setting_dispatch_type1_466bec(const uint8_t *data)
     }
     uint32_t type = (uint32_t)data[0] | ((uint32_t)data[1] << 8);
     if (type != 1u && type != 2u && type != 3u && type != 4u) {
-        log_value(G2_FW_SINCE(2, 3, 0, 24, 0x11au, 0x11eu), unknown_format, unknown_short, type, 0x08400000u, 2u);
+        log_value(G2_FW_SINCE(2, 3, 2, 14, 341u, G2_FW_SINCE(2, 3, 0, 24, 0x11au, 0x11eu)), unknown_format, unknown_short, type, 0x08400000u, 2u);
         return;
     }
     uint32_t value = (uint32_t)data[4] | ((uint32_t)data[5] << 8) |
                      ((uint32_t)data[6] << 16) | ((uint32_t)data[7] << 24);
     if (type == 1u) {
-        log_value(G2_FW_SINCE(2, 3, 0, 24, 0xf3u, 0xf7u), auto_format, auto_short, value, 0x0c400000u, 3u);
+        log_value(G2_FW_SINCE(2, 3, 2, 14, 302u, G2_FW_SINCE(2, 3, 0, 24, 0xf3u, 0xf7u)), auto_format, auto_short, value, 0x0c400000u, 3u);
         (void)audio_uart_auto_brightness_configure(value);
     } else if (type == 2u) {
-        log_value(G2_FW_SINCE(2, 3, 0, 24, 0xf8u, 0xfcu), manual_format, manual_short, value, 0x0c400000u, 3u);
+        log_value(G2_FW_SINCE(2, 3, 2, 14, 307u, G2_FW_SINCE(2, 3, 0, 24, 0xf8u, 0xfcu)), manual_format, manual_short, value, 0x0c400000u, 3u);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
         (void)audio_setting_manual_brightness_46c1c8(value, 0u); /* 2.2.9.22 0x46be94 */
 #else
@@ -73,9 +73,9 @@ void audio_setting_dispatch_type1_466bec(const uint8_t *data)
 #endif
     } else if (type == 3u || type == 4u) {
         if (type == 3u)
-            log_value(G2_FW_SINCE(2, 3, 0, 24, 0xfdu, 0x101u), left_format, left_short, value, 0x0c400000u, 3u);
+            log_value(G2_FW_SINCE(2, 3, 2, 14, 312u, G2_FW_SINCE(2, 3, 0, 24, 0xfdu, 0x101u)), left_format, left_short, value, 0x0c400000u, 3u);
         else
-            log_value(G2_FW_SINCE(2, 3, 0, 24, 0x10cu, 0x110u), right_format, right_short, value, 0x0c400000u, 3u);
+            log_value(G2_FW_SINCE(2, 3, 2, 14, 327u, G2_FW_SINCE(2, 3, 0, 24, 0x10cu, 0x110u)), right_format, right_short, value, 0x0c400000u, 3u);
         uint8_t *config = audio_settings_get_config_46b44c();
         config[type == 3u ? 0x16u : 0x17u] = (uint8_t)(value < 11u ? value : 10u);
         config = audio_settings_get_config_46b44c();

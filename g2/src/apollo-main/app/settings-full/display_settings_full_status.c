@@ -36,7 +36,7 @@ static void store32(uint8_t *p,uint32_t v) {p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8)
 uint32_t audio_settings_build_full_status(uint8_t *packet) {
     if(packet==0) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,171u,null_message);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 181u, 171u),null_message);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,null_short,null_short);
         return 0u;
@@ -48,7 +48,7 @@ uint32_t audio_settings_build_full_status(uint8_t *packet) {
         packet[12]=audio_settings_last_message_state[12];
     uint8_t *config=audio_settings_config_live;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,191u,auto_message,config[2],config[1],config[8],config[9]);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 201u, 191u),auto_message,config[2],config[1],config[8],config[9]);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x11000000u,auto_short,auto_short,config[2],config[1],config[8],config[9]);
     store32(packet+0x60u,config[2]);
@@ -65,18 +65,18 @@ uint32_t audio_settings_build_full_status(uint8_t *packet) {
         audio_settings_request_left_version();
     } else (void)audio_settings_copy_text(packet+0x1cu,left_version,11u);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,216u,version_message,packet+0x1cu,packet+0x28u);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 226u, 216u),version_message,packet+0x1cu,packet+0x28u);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,version_short,version_short,packet+0x1cu,packet+0x28u);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,219u,head_message,config[10],word(config+0x0cu),word(config+0x10u));
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 229u, 219u),head_message,config[10],word(config+0x0cu),word(config+0x10u));
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10c00000u,head_short,head_short,config[10],word(config+0x0cu),word(config+0x10u));
     store32(packet+0x34u,config[10]);
     store32(packet+0x38u,word(config+0x0cu));
     store32(packet+0x40u,config[0x14u]);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,225u,device_message,word(config+G2_LIVE_HI(0x34u)),word(config+G2_LIVE_HI(0x38u)),word(config+G2_LIVE_HI(0x3cu)),config[0x15u]);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 235u, 225u),device_message,word(config+G2_LIVE_HI(0x34u)),word(config+G2_LIVE_HI(0x38u)),word(config+G2_LIVE_HI(0x3cu)),config[0x15u]);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x11000000u,device_short,device_short,word(config+G2_LIVE_HI(0x34u)),word(config+G2_LIVE_HI(0x38u)),word(config+G2_LIVE_HI(0x3cu)),config[0x15u]);
     store32(packet+0x44u,word(config+G2_LIVE_HI(0x34u)));
@@ -89,7 +89,7 @@ uint32_t audio_settings_build_full_status(uint8_t *packet) {
     uint32_t unread=audio_settings_unread_message_count();
     store32(packet+0x64u,unread);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,241u,unread_message,unread);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 251u, 241u),unread_message,unread);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10400000u,unread_short,unread_short,unread);
     return 1u;

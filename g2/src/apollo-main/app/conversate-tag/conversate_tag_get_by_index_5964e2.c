@@ -75,7 +75,7 @@ TagNode *audio_conversate_tag_get_by_index_5964e2(uint32_t index) {
     const uint16_t count = half(state, 8u);
     if (selected >= count) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module, source, function, 0x10bu,
+            audio_log_extended(4u, module, source, function, G2_FW_SINCE(2, 3, 2, 14, 263u, 0x10bu),
                                out_of_range, selected, count);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x10800000u,
@@ -109,7 +109,7 @@ TagNode *audio_conversate_tag_get_by_index_5964e2(uint32_t index) {
     if (node->text == 0 || g2_log_module_length(node->text) == 0u) {
         const char *const text = node->text ? node->text : null_text;
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, source, function, 0x125u,
+            audio_log_extended(1u, module, source, function, G2_FW_SINCE(2, 3, 2, 14, 289u, 0x125u),
                                bad_text, text);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04400000u,

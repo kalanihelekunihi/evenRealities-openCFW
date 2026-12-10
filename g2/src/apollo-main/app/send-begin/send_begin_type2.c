@@ -64,10 +64,10 @@ uint32_t audio_uart_send_begin_type2(uint32_t unused,void *message,
     uint32_t data_word=word(message,8u);
     uint32_t node_word=word(message,16u);
     if(data_word==0u) {
-        log0(4u,G2_FW_SINCE(2, 3, 0, 24, 0x560u, G2_FW_SINCE(2, 2, 9, 22, 0x55au, G2_FW_SINCE(2, 2, 7, 14, 0x563u, 0x55fu))),e_null,c_null);
+        log0(4u,G2_FW_SINCE(2, 3, 2, 14, 1406u, G2_FW_SINCE(2, 3, 0, 24, 0x560u, G2_FW_SINCE(2, 2, 9, 22, 0x55au, G2_FW_SINCE(2, 2, 7, 14, 0x563u, 0x55fu)))),e_null,c_null);
         if(node_word!=0u) {
             void *node=(void *)(uintptr_t)node_word;
-            log1(4u,G2_FW_SINCE(2, 3, 0, 24, 0x563u, G2_FW_SINCE(2, 2, 9, 22, 0x55du, G2_FW_SINCE(2, 2, 7, 14, 0x566u, 0x562u))),e_event,c_event,
+            log1(4u,G2_FW_SINCE(2, 3, 2, 14, 1409u, G2_FW_SINCE(2, 3, 0, 24, 0x563u, G2_FW_SINCE(2, 2, 9, 22, 0x55du, G2_FW_SINCE(2, 2, 7, 14, 0x566u, 0x562u)))),e_event,c_event,
                  *(const uint16_t *)(const void *)((const uint8_t *)node+4u));
             release_node(node);
         }
@@ -90,7 +90,7 @@ uint32_t audio_uart_send_begin_type2(uint32_t unused,void *message,
         line_missing=G2_FW_SINCE(2, 3, 0, 24, 0x5adu, G2_FW_SINCE(2, 2, 9, 22, 0x5a7u, G2_FW_SINCE(2, 2, 7, 14, 0x5b0u, 0x5acu)));line_received=G2_FW_SINCE(2, 3, 0, 24, 0x5b4u, G2_FW_SINCE(2, 2, 9, 22, 0x5aeu, G2_FW_SINCE(2, 2, 7, 14, 0x5b7u, 0x5b3u)));line_failed=G2_FW_SINCE(2, 3, 0, 24, 0x5b7u, G2_FW_SINCE(2, 2, 9, 22, 0x5b1u, G2_FW_SINCE(2, 2, 7, 14, 0x5bau, 0x5b6u)));
         e_received=e_exit;c_received=c_exit;
     } else {
-        log1(2u,G2_FW_SINCE(2, 3, 0, 24, 0x5c1u, G2_FW_SINCE(2, 2, 9, 22, 0x5bbu, G2_FW_SINCE(2, 2, 7, 14, 0x5c4u, 0x5c0u))),e_unknown,c_unknown,kind);
+        log1(2u,G2_FW_SINCE(2, 3, 2, 14, 1503u, G2_FW_SINCE(2, 3, 0, 24, 0x5c1u, G2_FW_SINCE(2, 2, 9, 22, 0x5bbu, G2_FW_SINCE(2, 2, 7, 14, 0x5c4u, 0x5c0u)))),e_unknown,c_unknown,kind);
         if(node_word!=0u) release_node((void *)(uintptr_t)node_word);
         return 3u;
     }

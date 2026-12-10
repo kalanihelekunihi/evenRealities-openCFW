@@ -18,7 +18,7 @@ static const char master_source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_centra
 /* 2.3.0.24 0x4b08e4 (_masterConnectCancel, row FUN_004b0036): only lines 1524/1527/1548 move */
 void audio_ble_master_disconnect_delayed(uint32_t connection) {
     if(audio_log_flags()&2u)
-      audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 3, 0, 24, 1524u, G2_FW_SINCE(2, 2, 10, 10, 1505u, G2_FW_SINCE(2, 2, 9, 22, 1383u, G2_FW_SINCE(2, 2, 7, 14, 0x1eeu, 0x1c1u)))),"_masterConnectCancel");
+      audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 3, 2, 14, 1523u, G2_FW_SINCE(2, 3, 0, 24, 1524u, G2_FW_SINCE(2, 2, 10, 10, 1505u, G2_FW_SINCE(2, 2, 9, 22, 1383u, G2_FW_SINCE(2, 2, 7, 14, 0x1eeu, 0x1c1u))))),"_masterConnectCancel");
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
       (void)compressed_log_output(0x10000000u,"[ble.master]_masterConnectCancel","[ble.master]_masterConnectCancel");
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
@@ -46,7 +46,7 @@ void audio_ble_master_disconnect_delayed(uint32_t connection) {
         if (retry < 255u)
             connection = connection + 0x10000u;
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, master_module, master_source, "_masterConnectCancel", G2_FW_SINCE(2, 3, 0, 24, 1548u, 1529u),
+            audio_log_extended(2u, master_module, master_source, "_masterConnectCancel", G2_FW_SINCE(2, 3, 2, 14, 1547u, G2_FW_SINCE(2, 3, 0, 24, 1548u, 1529u)),
                                "[LE] cancel alloc failed, re-post (retry=%lu)", (connection >> 16) & 0xffu);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x08400000u,

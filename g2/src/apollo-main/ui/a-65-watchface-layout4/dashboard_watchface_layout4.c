@@ -240,12 +240,12 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
     uint8_t level;
 
     if (parent == NULL) {
-        L4_LOG(1u, G2_FW_SINCE(2, 3, 0, 24, 530u, 0x1ecu), parent_null);
+        L4_LOG(1u, G2_FW_SINCE(2, 3, 2, 14, 534u, G2_FW_SINCE(2, 3, 0, 24, 530u, 0x1ecu)), parent_null);
         L4_SHORT(0x04000000u, parent_null_short);
         return -1;
     }
     if (layout4_cfg_valid_5bafc4(cfg) == 0u) {
-        L4_LOG(1u, G2_FW_SINCE(2, 3, 0, 24, 536u, 0x1f2u), cfg_invalid);
+        L4_LOG(1u, G2_FW_SINCE(2, 3, 2, 14, 540u, G2_FW_SINCE(2, 3, 0, 24, 536u, 0x1f2u)), cfg_invalid);
         L4_SHORT(0x04000000u, cfg_invalid_short);
         return -1;
     }
@@ -259,7 +259,7 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
         audio_settings_copy_text(g2_layout4_city_names[i], cfg->names[i], 31u);
         g2_layout4_city_names[i][31] = '\0';
     }
-    L4_LOG(3u, G2_FW_SINCE(2, 3, 0, 24, 553u, 0x203u), align_msg, (uint32_t)g2_layout4_align_setting, (uint32_t)g2_layout4_clock_count);
+    L4_LOG(3u, G2_FW_SINCE(2, 3, 2, 14, 557u, G2_FW_SINCE(2, 3, 0, 24, 553u, 0x203u)), align_msg, (uint32_t)g2_layout4_align_setting, (uint32_t)g2_layout4_clock_count);
     L4_SHORT(0x0c800000u, align_short, (uint32_t)g2_layout4_align_setting,
              (uint32_t)g2_layout4_clock_count);
 
@@ -401,7 +401,7 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
     audio_uart_page_43ded4(g2_layout4_battery_icon, LV_OBJ_FLAG_ADV_HITTEST);
     audio_uart_page_43dfa4(g2_layout4_battery_icon, LV_OBJ_FLAG_SCROLLABLE);
     level = ui_common_api_fn_00509f8e();
-    L4_LOG(4u, G2_FW_SINCE(2, 3, 0, 24, 740u, 0x2b4u), battery_msg, (uint32_t)level);
+    L4_LOG(4u, G2_FW_SINCE(2, 3, 2, 14, 738u, G2_FW_SINCE(2, 3, 0, 24, 740u, 0x2b4u)), battery_msg, (uint32_t)level);
     L4_SHORT(0x10400000u, battery_short, (uint32_t)level);
     audio_uart_page_498680(g2_layout4_battery_icon, layout4_glasses_battery_dsc_5baba6(level));
 
@@ -422,7 +422,7 @@ int32_t layout4_create_5bb36c(void *parent, int32_t x, const g2_layout4_cfg_t *c
                          286 - audio_uart_lv_obj_height_43fdda(g2_layout4_status_row));
     layout4_set_ble_icon_5bb1cc(ble);
 
-    L4_LOG(3u, G2_FW_SINCE(2, 3, 0, 24, 766u, 0x2ceu), created_msg, x, ble);
+    L4_LOG(3u, G2_FW_SINCE(2, 3, 2, 14, 764u, G2_FW_SINCE(2, 3, 0, 24, 766u, 0x2ceu)), created_msg, x, ble);
     L4_SHORT(0x0c800000u, created_short, x, ble);
     return 0;
 }

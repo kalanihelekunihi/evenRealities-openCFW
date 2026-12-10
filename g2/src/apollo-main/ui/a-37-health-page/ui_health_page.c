@@ -316,7 +316,7 @@ void health_update_page_indicator_4fb1fa(uint32_t page_index)
     uint32_t i;
 
     if (page_index >= HEALTH_PAGE_COUNT) {
-        HP_LOG1(2u, 0xa3u, fn_indicator, m_bad_page, t_bad_page, page_index);
+        HP_LOG1(2u, G2_FW_SINCE(2, 3, 2, 14, 165u, 0xa3u), fn_indicator, m_bad_page, t_bad_page, page_index);
         return;
     }
     for (i = 0; (int32_t)i < (int32_t)HEALTH_PAGE_COUNT; i++) {
@@ -332,11 +332,11 @@ void health_update_page_indicator_4fb1fa(uint32_t page_index)
 void health_switch_to_page_4fb290(uint32_t target_page_index)
 {
     if (g2_health_scroll_container == NULL) {
-        HP_LOG0(2u, 0xbau, fn_switch, m_no_container, t_no_container);
+        HP_LOG0(2u, G2_FW_SINCE(2, 3, 2, 14, 188u, 0xbau), fn_switch, m_no_container, t_no_container);
         return;
     }
     if (target_page_index >= HEALTH_PAGE_COUNT) {
-        HP_LOG1(2u, 0xbfu, fn_switch, m_bad_target, t_bad_target, target_page_index);
+        HP_LOG1(2u, G2_FW_SINCE(2, 3, 2, 14, 193u, 0xbfu), fn_switch, m_bad_target, t_bad_target, target_page_index);
         return;
     }
     if (target_page_index != g2_health_page_index && g2_health_is_animating == 0) {
@@ -413,7 +413,7 @@ void scroll_container_anim_ready_cb_4fb360(void *anim)
         g2_health_is_animating = 0;
         break;
     default:
-        HP_LOG1(2u, 0x146u, fn_anim_ready, m_unknown_evt, t_unknown_evt, (uint32_t)evt[0]);
+        HP_LOG1(2u, G2_FW_SINCE(2, 3, 2, 14, 328u, 0x146u), fn_anim_ready, m_unknown_evt, t_unknown_evt, (uint32_t)evt[0]);
         break;
     }
 }
@@ -461,14 +461,14 @@ int32_t Health_Page_Reflash_4fb5e8(const uint8_t *data, uint32_t len)
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     if (data != NULL && len != 0u && data[0] == 2u) {
         if (health_data_clear_highlight() != 0u)
-            HP_LOG0(1u, 564u, fn_reflash, m_clear_fail, t_clear_fail);
+            HP_LOG0(1u, G2_FW_SINCE(2, 3, 2, 14, 566u, 564u), fn_reflash, m_clear_fail, t_clear_fail);
     }
 #else
     (void)data;
     (void)len;
 #endif
     if (g2_health_widget_init_flag == 0) {
-        HP_LOG0(2u, G2_FW_SINCE(2, 2, 9, 22, 569u, 0x233u), fn_reflash, m_not_init, t_not_init);
+        HP_LOG0(2u, G2_FW_SINCE(2, 3, 2, 14, 571u, G2_FW_SINCE(2, 2, 9, 22, 569u, 0x233u)), fn_reflash, m_not_init, t_not_init);
         return 0;
     }
     if (g2_dashboard_tiles[g2_health_tile_index].frame != NULL)
@@ -486,7 +486,7 @@ int32_t Health_Page_Reflash_4fb5e8(const uint8_t *data, uint32_t len)
             evt[3] = 0;
             evt[4] = 0;
             (void)ui_common_api_fn_00509ca2(g2_health_ext_fifo, evt, 5u);
-            HP_LOG1(3u, G2_FW_SINCE(2, 2, 9, 22, 590u, 0x248u), fn_reflash, m_queued, t_queued, (uint32_t)evt[0]);
+            HP_LOG1(3u, G2_FW_SINCE(2, 3, 2, 14, 592u, G2_FW_SINCE(2, 2, 9, 22, 590u, 0x248u)), fn_reflash, m_queued, t_queued, (uint32_t)evt[0]);
         }
     }
     return 0;

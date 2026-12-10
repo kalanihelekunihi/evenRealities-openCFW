@@ -50,7 +50,7 @@ uint32_t audio_setting_response_encode_49b3d4(uint8_t *output,uint32_t *length) 
     if(audio_pb_encode(&stream,&audio_settings_status_pb_descriptor,
                        audio_settings_notify_staging)==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,0x9cu,failed);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 166u, 0x9cu),failed);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,failed_short,failed_short);
         return 0u;

@@ -52,7 +52,7 @@ static const char *ring_link_reason_name(uint8_t reason) {
 void audio_ble_set_ring_link_state(uint8_t next,uint8_t reason) {
     if(next==audio_ble_ring_link_state) {
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 392u, G2_FW_SINCE(2, 2, 10, 10, 373u, 282u)),"[RingLink] stay %s reason=%s",
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 2, 14, 391u, G2_FW_SINCE(2, 3, 0, 24, 392u, G2_FW_SINCE(2, 2, 10, 10, 373u, 282u))),"[RingLink] stay %s reason=%s",
                 audio_ble_ring_link_state_name(next),ring_link_reason_name(reason));
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10800000u,
@@ -70,7 +70,7 @@ void audio_ble_set_ring_link_state(uint8_t next,uint8_t reason) {
         return;
     }
     if(audio_log_flags()&2u)
-        audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 423u, G2_FW_SINCE(2, 2, 10, 10, 404u, 312u)),"[RingLink] %u -> %u reason=%u",
+        audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 2, 14, 422u, G2_FW_SINCE(2, 3, 0, 24, 423u, G2_FW_SINCE(2, 2, 10, 10, 404u, 312u))),"[RingLink] %u -> %u reason=%u",
             (uint32_t)audio_ble_ring_link_state,(uint32_t)next,(uint32_t)reason);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x0cc00000u,

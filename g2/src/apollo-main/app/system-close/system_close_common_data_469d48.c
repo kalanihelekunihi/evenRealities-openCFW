@@ -38,7 +38,7 @@ uint32_t audio_uart_registry_callback_469d48(uint32_t ignored,
 {
     (void)ignored; (void)detail;
     if (length != 5u) {
-        log_bad(0x93u, length_message, length_short, length);
+        log_bad(G2_FW_SINCE(2, 3, 2, 14, 154u, 0x93u), length_message, length_short, length);
         return UINT32_MAX;
     }
     audio_system_close_selected_20075026 = payload[0];
@@ -54,7 +54,7 @@ uint32_t audio_uart_registry_callback_469d48(uint32_t ignored,
             app != 0x30u &&
 #endif
             app != 0xe0u && app != 0xffeu)) {
-            log_bad(G2_FW_SINCE(2, 3, 0, 24, 0xa4u, 0xa3u), app_message, app_short, app);
+            log_bad(G2_FW_SINCE(2, 3, 2, 14, 172u, G2_FW_SINCE(2, 3, 0, 24, 0xa4u, 0xa3u)), app_message, app_short, app);
             return UINT32_MAX;
         }
         (void)audio_system_alert_command_45a8ee(0x22u, 0u, 0u, 100u);

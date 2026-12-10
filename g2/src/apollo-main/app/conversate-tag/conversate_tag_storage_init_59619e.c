@@ -25,7 +25,7 @@ uint32_t audio_conversate_tag_storage_init_59619e(void) {
     uint8_t *const state = audio_conversate_tag_storage_state_200e3af4;
     if (state[10] != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, 147u, already);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 143u, 147u), already);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08000000u, already_short, already_short);
         return 1u;
@@ -39,7 +39,7 @@ uint32_t audio_conversate_tag_storage_init_59619e(void) {
     state[9] = 0u;
     state[10] = 1u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 158u, success);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 154u, 158u), success);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c000000u, success_short, success_short);
     return 1u;

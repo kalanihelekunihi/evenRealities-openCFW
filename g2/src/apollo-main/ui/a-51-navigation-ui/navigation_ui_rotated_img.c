@@ -167,20 +167,20 @@ void *navigation_create_rotated_img_54e44c(void *parent, int32_t w, int32_t h, i
     void *img;
 
     if (parent == NULL) {
-        NAV_LOG(1, fn_create, G2_FW_SINCE(2, 3, 0, 24, 4362u, G2_FW_SINCE(2, 2, 10, 10, 4355u, G2_FW_SINCE(2, 2, 9, 22, 0x10e8u, 0xf07u))), LOG_FLAGS(1, 0), bad_parent, bad_parent_s);
+        NAV_LOG(1, fn_create, G2_FW_SINCE(2, 3, 2, 14, 4461u, G2_FW_SINCE(2, 3, 0, 24, 4362u, G2_FW_SINCE(2, 2, 10, 10, 4355u, G2_FW_SINCE(2, 2, 9, 22, 0x10e8u, 0xf07u)))), LOG_FLAGS(1, 0), bad_parent, bad_parent_s);
         return NULL;
     }
     img = audio_uart_page_498668(parent);
     if (img == NULL) {
-        NAV_LOG(1, fn_create, G2_FW_SINCE(2, 3, 0, 24, 4369u, G2_FW_SINCE(2, 2, 10, 10, 4362u, G2_FW_SINCE(2, 2, 9, 22, 0x10efu, 0xf0eu))), LOG_FLAGS(1, 0), no_image, no_image_s);
+        NAV_LOG(1, fn_create, G2_FW_SINCE(2, 3, 2, 14, 4468u, G2_FW_SINCE(2, 3, 0, 24, 4369u, G2_FW_SINCE(2, 2, 10, 10, 4362u, G2_FW_SINCE(2, 2, 9, 22, 0x10efu, 0xf0eu)))), LOG_FLAGS(1, 0), no_image, no_image_s);
         return NULL;
     }
     if (w != ROT_OUT || h != ROT_OUT)
-        NAV_LOG(2, fn_create, G2_FW_SINCE(2, 3, 0, 24, 4376u, G2_FW_SINCE(2, 2, 10, 10, 4369u, G2_FW_SINCE(2, 2, 9, 22, 0x10f6u, 0xf15u))), LOG_FLAGS(2, 4), size_mismatch, size_mismatch_s, ROT_OUT, ROT_OUT, w, h);
+        NAV_LOG(2, fn_create, G2_FW_SINCE(2, 3, 2, 14, 4475u, G2_FW_SINCE(2, 3, 0, 24, 4376u, G2_FW_SINCE(2, 2, 10, 10, 4369u, G2_FW_SINCE(2, 2, 9, 22, 0x10f6u, 0xf15u)))), LOG_FLAGS(2, 4), size_mismatch, size_mismatch_s, ROT_OUT, ROT_OUT, w, h);
     audio_uart_page_43f4c0(img, w, h);
     audio_uart_page_43f09a(img, x, y);
     audio_uart_page_498680(img, NULL);
-    NAV_LOG(4, fn_create, G2_FW_SINCE(2, 3, 0, 24, 4391u, G2_FW_SINCE(2, 2, 10, 10, 4384u, G2_FW_SINCE(2, 2, 9, 22, 0x1105u, 0xf24u))), LOG_FLAGS(4, 4), created, created_s, w, h, x, y);
+    NAV_LOG(4, fn_create, G2_FW_SINCE(2, 3, 2, 14, 4490u, G2_FW_SINCE(2, 3, 0, 24, 4391u, G2_FW_SINCE(2, 2, 10, 10, 4384u, G2_FW_SINCE(2, 2, 9, 22, 0x1105u, 0xf24u)))), LOG_FLAGS(4, 4), created, created_s, w, h, x, y);
     return img;
 }
 
@@ -204,31 +204,31 @@ int32_t navigation_update_rotated_img_54e660(void *img, const uint8_t *bmp, int3
     void *root;
 
     if (img == NULL || bmp == NULL) {
-        NAV_LOG(1, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4415u, G2_FW_SINCE(2, 2, 10, 10, 4408u, G2_FW_SINCE(2, 2, 9, 22, 0x111du, 0xf3cu))), LOG_FLAGS(1, 0), bad_params, bad_params_s);
+        NAV_LOG(1, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4514u, G2_FW_SINCE(2, 3, 0, 24, 4415u, G2_FW_SINCE(2, 2, 10, 10, 4408u, G2_FW_SINCE(2, 2, 9, 22, 0x111du, 0xf3cu)))), LOG_FLAGS(1, 0), bad_params, bad_params_s);
         return -1;
     }
     if (hdr->signature != NAV_BMP_SIGNATURE) {
-        NAV_LOG(1, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4422u, G2_FW_SINCE(2, 2, 10, 10, 4415u, G2_FW_SINCE(2, 2, 9, 22, 0x1124u, 0xf43u))), LOG_FLAGS(1, 0), bad_signature, bad_signature_s);
+        NAV_LOG(1, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4521u, G2_FW_SINCE(2, 3, 0, 24, 4422u, G2_FW_SINCE(2, 2, 10, 10, 4415u, G2_FW_SINCE(2, 2, 9, 22, 0x1124u, 0xf43u)))), LOG_FLAGS(1, 0), bad_signature, bad_signature_s);
         return -1;
     }
     if (hdr->bit_count != bpp) {
-        NAV_LOG(1, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4430u, G2_FW_SINCE(2, 2, 10, 10, 4423u, G2_FW_SINCE(2, 2, 9, 22, 0x112cu, 0xf4bu))), LOG_FLAGS(1, 2), depth_mismatch, depth_mismatch_s, bpp,
+        NAV_LOG(1, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4529u, G2_FW_SINCE(2, 3, 0, 24, 4430u, G2_FW_SINCE(2, 2, 10, 10, 4423u, G2_FW_SINCE(2, 2, 9, 22, 0x112cu, 0xf4bu)))), LOG_FLAGS(1, 2), depth_mismatch, depth_mismatch_s, bpp,
                 (uint32_t)hdr->bit_count);
         return -1;
     }
     if (bpp != 4u && bpp != 8u) {
-        NAV_LOG(1, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4435u, G2_FW_SINCE(2, 2, 10, 10, 4428u, G2_FW_SINCE(2, 2, 9, 22, 0x1131u, 0xf50u))), LOG_FLAGS(1, 1), depth_unsupported, depth_unsupported_s, bpp);
+        NAV_LOG(1, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4534u, G2_FW_SINCE(2, 3, 0, 24, 4435u, G2_FW_SINCE(2, 2, 10, 10, 4428u, G2_FW_SINCE(2, 2, 9, 22, 0x1131u, 0xf50u)))), LOG_FLAGS(1, 1), depth_unsupported, depth_unsupported_s, bpp);
         return -1;
     }
     if (hdr->width != w || iar_abs_509694(hdr->height) != h)
-        NAV_LOG(2, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4442u, G2_FW_SINCE(2, 2, 10, 10, 4435u, G2_FW_SINCE(2, 2, 9, 22, 0x1138u, 0xf57u))), LOG_FLAGS(2, 4), bmp_size_mismatch, bmp_size_mismatch_s, w, h, hdr->width,
+        NAV_LOG(2, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4541u, G2_FW_SINCE(2, 3, 0, 24, 4442u, G2_FW_SINCE(2, 2, 10, 10, 4435u, G2_FW_SINCE(2, 2, 9, 22, 0x1138u, 0xf57u)))), LOG_FLAGS(2, 4), bmp_size_mismatch, bmp_size_mismatch_s, w, h, hdr->width,
                 iar_abs_509694(hdr->height));
-    NAV_LOG(3, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4448u, G2_FW_SINCE(2, 2, 10, 10, 4441u, G2_FW_SINCE(2, 2, 9, 22, 0x113eu, 0xf5du))), LOG_FLAGS(3, 1), colors_used, colors_used_s, hdr->colors_used);
+    NAV_LOG(3, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4547u, G2_FW_SINCE(2, 3, 0, 24, 4448u, G2_FW_SINCE(2, 2, 10, 10, 4441u, G2_FW_SINCE(2, 2, 9, 22, 0x113eu, 0xf5du)))), LOG_FLAGS(3, 1), colors_used, colors_used_s, hdr->colors_used);
     if (bpp == 4u)
         palette_size = hdr->colors_used == 0u ? 16u : hdr->colors_used;
     else
         palette_size = hdr->colors_used == 0u ? 256u : hdr->colors_used;
-    NAV_LOG(3, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4454u, G2_FW_SINCE(2, 2, 10, 10, 4447u, G2_FW_SINCE(2, 2, 9, 22, 0x1144u, 0xf63u))), LOG_FLAGS(3, 1), palette_size_msg, palette_size_msg_s, palette_size);
+    NAV_LOG(3, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4553u, G2_FW_SINCE(2, 3, 0, 24, 4454u, G2_FW_SINCE(2, 2, 10, 10, 4447u, G2_FW_SINCE(2, 2, 9, 22, 0x1144u, 0xf63u)))), LOG_FLAGS(3, 1), palette_size_msg, palette_size_msg_s, palette_size);
 
     /* Palette BMP -> L8 grey, rows top-down, w bytes per row. */
     palette = bmp + offsetof(nav_rot_bmp_header_t, palette);
@@ -291,19 +291,19 @@ int32_t navigation_update_rotated_img_54e660(void *img, const uint8_t *bmp, int3
      * are redrawn in order; otherwise only the image. */
     if (navigation_foreground_layer_active_585cc2() == 0u) {
         audio_uart_page_invalidate_440656(img);
-        NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4608u, G2_FW_SINCE(2, 2, 10, 10, 4601u, G2_FW_SINCE(2, 2, 9, 22, 0x11deu, 0xffdu))), LOG_FLAGS(4, 0), refresh_img, refresh_img_s);
+        NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4708u, G2_FW_SINCE(2, 3, 0, 24, 4608u, G2_FW_SINCE(2, 2, 10, 10, 4601u, G2_FW_SINCE(2, 2, 9, 22, 0x11deu, 0xffdu)))), LOG_FLAGS(4, 0), refresh_img, refresh_img_s);
     } else if ((manager = navigation_page_manager_get_585cba()) == NULL) {
         audio_uart_page_invalidate_440656(img);
-        NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4603u, G2_FW_SINCE(2, 2, 10, 10, 4596u, G2_FW_SINCE(2, 2, 9, 22, 0x11d9u, 0xff8u))), LOG_FLAGS(4, 0), no_manager, no_manager_s);
+        NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4703u, G2_FW_SINCE(2, 3, 0, 24, 4603u, G2_FW_SINCE(2, 2, 10, 10, 4596u, G2_FW_SINCE(2, 2, 9, 22, 0x11d9u, 0xff8u)))), LOG_FLAGS(4, 0), no_manager, no_manager_s);
     } else if ((root = display_page_root_obj_get_45fe04(manager)) == NULL) {
         audio_uart_page_invalidate_440656(img);
-        NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4598u, G2_FW_SINCE(2, 2, 10, 10, 4591u, G2_FW_SINCE(2, 2, 9, 22, 0x11d4u, 0xff3u))), LOG_FLAGS(4, 0), no_root, no_root_s);
+        NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4698u, G2_FW_SINCE(2, 3, 0, 24, 4598u, G2_FW_SINCE(2, 2, 10, 10, 4591u, G2_FW_SINCE(2, 2, 9, 22, 0x11d4u, 0xff3u)))), LOG_FLAGS(4, 0), no_root, no_root_s);
     } else {
         audio_uart_page_invalidate_440656(root);
-        NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4594u, G2_FW_SINCE(2, 2, 10, 10, 4587u, G2_FW_SINCE(2, 2, 9, 22, 0x11d0u, 0xfefu))), LOG_FLAGS(4, 0), refresh_root, refresh_root_s);
+        NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4694u, G2_FW_SINCE(2, 3, 0, 24, 4594u, G2_FW_SINCE(2, 2, 10, 10, 4587u, G2_FW_SINCE(2, 2, 9, 22, 0x11d0u, 0xfefu)))), LOG_FLAGS(4, 0), refresh_root, refresh_root_s);
     }
-    NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4613u, G2_FW_SINCE(2, 2, 10, 10, 4606u, G2_FW_SINCE(2, 2, 9, 22, 0x11e3u, 0x1002u))), LOG_FLAGS(4, 5), rotated, rotated_s, w, h, ROT_OUT, ROT_OUT, angle);
-    NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 0, 24, 4615u, G2_FW_SINCE(2, 2, 10, 10, 4608u, G2_FW_SINCE(2, 2, 9, 22, 0x11e5u, 0x1004u))), LOG_FLAGS(4, 3), samples, samples_s, out[0], out[ROT_OUT * ROT_OUT / 2],
+    NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4713u, G2_FW_SINCE(2, 3, 0, 24, 4613u, G2_FW_SINCE(2, 2, 10, 10, 4606u, G2_FW_SINCE(2, 2, 9, 22, 0x11e3u, 0x1002u)))), LOG_FLAGS(4, 5), rotated, rotated_s, w, h, ROT_OUT, ROT_OUT, angle);
+    NAV_LOG(4, fn_update, G2_FW_SINCE(2, 3, 2, 14, 4715u, G2_FW_SINCE(2, 3, 0, 24, 4615u, G2_FW_SINCE(2, 2, 10, 10, 4608u, G2_FW_SINCE(2, 2, 9, 22, 0x11e5u, 0x1004u)))), LOG_FLAGS(4, 3), samples, samples_s, out[0], out[ROT_OUT * ROT_OUT / 2],
             out[ROT_OUT * ROT_OUT - 1]);
     return 0;
 }

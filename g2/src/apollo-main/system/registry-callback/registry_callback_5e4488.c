@@ -42,7 +42,7 @@ uint32_t audio_uart_registry_callback_5e4488(uint32_t event,
             audio_registry_ring_connect_state=0u;
         } else if (status!=0u) {
             if ((audio_log_flags()&2u)!=0u)
-                audio_log_extended(1u,module,path,function,0x133u,parse_failed,status,(uint32_t)frame[1]);
+                audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 325u, 0x133u),parse_failed,status,(uint32_t)frame[1]);
             if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x04800000u,parse_failed_short,parse_failed_short,
                                             status,(uint32_t)frame[1]);
@@ -50,7 +50,7 @@ uint32_t audio_uart_registry_callback_5e4488(uint32_t event,
         } else {
             uint16_t tag=*(const uint16_t *)(const void *)(frame+2u);
             if ((audio_log_flags()&2u)!=0u)
-                audio_log_extended(3u,module,path,function,0x13du,package,(uint32_t)frame[0],
+                audio_log_extended(3u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 335u, 0x13du),package,(uint32_t)frame[0],
                                    (uint32_t)frame[1],(uint32_t)tag,length);
             if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                 (void)compressed_log_output(0x0d000000u,package_short,package_short,(uint32_t)frame[0],
@@ -60,7 +60,7 @@ uint32_t audio_uart_registry_callback_5e4488(uint32_t event,
                 audio_terminal_heartbeat_touch_601d02();
             } else {
                 if ((audio_log_flags()&2u)!=0u)
-                    audio_log_extended(1u,module,path,function,0x144u,rejected,(uint32_t)frame[0],
+                    audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 342u, 0x144u),rejected,(uint32_t)frame[0],
                                        (uint32_t)frame[1],ret);
                 if ((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
                     (void)compressed_log_output(0x04c00000u,rejected_short,rejected_short,

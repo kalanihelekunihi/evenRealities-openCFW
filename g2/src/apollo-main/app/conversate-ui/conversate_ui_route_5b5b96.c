@@ -43,7 +43,7 @@ uint32_t audio_conversate_ui_route_5b5b96(uint32_t state, uint32_t value) {
     /* 2.2.10.10 0x5cfea8 (scroll_up 0x5cfe86): list/focus objects must exist (line 202). */
     if (word(0x63u) == 0u || word(0x7fu) == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, source, function, 202u, not_ready);
+            audio_log_extended(1u, module, source, function, G2_FW_SINCE(2, 3, 2, 14, 208u, 202u), not_ready);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x04000000u, not_ready_short,
                                         not_ready_short);

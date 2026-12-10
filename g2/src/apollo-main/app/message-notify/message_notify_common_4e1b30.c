@@ -36,7 +36,7 @@ uint32_t audio_uart_registry_callback_4e1b30(uint32_t command,
                                                uint32_t value) {
     (void)value;
     if (audio_log_flags() & 2u)
-        audio_log_extended(4u, module, path, function, 0x4cu,
+        audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 80u, 0x4cu),
                            length_message, length);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         (void)compressed_log_output(0x10400000u, length_compact,
@@ -46,7 +46,7 @@ uint32_t audio_uart_registry_callback_4e1b30(uint32_t command,
                                                           (uint16_t)length);
     } else if (command == 5u && payload[0] == 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, 0x5cu,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 96u, 0x5cu),
                                startup_message, payload[1]);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x0c400000u, startup_compact,

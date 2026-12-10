@@ -33,14 +33,14 @@ uint32_t audio_conversate_action_5b5428(const void *context, const void *arg1,
     (void)arg2;
     if (!arg1) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 421u, 374u), null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 426u, G2_FW_SINCE(2, 2, 9, 22, 421u, 374u)), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return UINT32_MAX;
     }
     if (((const uint8_t *)context)[0] != 1u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 426u, 379u), not_running);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 431u, G2_FW_SINCE(2, 2, 9, 22, 426u, 379u)), not_running);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08000000u, not_running_short, not_running_short);
         return UINT32_MAX;
@@ -48,7 +48,7 @@ uint32_t audio_conversate_action_5b5428(const void *context, const void *arg1,
     const uint8_t state = (uint8_t)audio_conversate_ui_state_get_5b16d0();
     if (state == 0u || state == 6u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 432u, 385u), invalid_state);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 437u, G2_FW_SINCE(2, 2, 9, 22, 432u, 385u)), invalid_state);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x08000000u, invalid_state_short, invalid_state_short);
         return UINT32_MAX;
@@ -57,7 +57,7 @@ uint32_t audio_conversate_action_5b5428(const void *context, const void *arg1,
     const uint16_t length = (uint16_t)((uint16_t)packet[0] | ((uint16_t)packet[1] << 8));
     const uint32_t end_flag = *(const uint32_t *)(const void *)(packet + 0x404u);
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 436u, 389u), received,
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 441u, G2_FW_SINCE(2, 2, 9, 22, 436u, 389u)), received,
                            length, end_flag);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x0c800000u, received_short, received_short,

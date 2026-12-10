@@ -41,10 +41,10 @@ static void log_branch(uint8_t severity, uint32_t line, const char *message,
 uint32_t audio_wear_child_47432c(void)
 {
     if (audio_display_hw_initialized_200744ec == 0u) {
-        log_branch(4u, G2_FW_SINCE(2, 2, 10, 10, 421u, G2_FW_SINCE(2, 2, 7, 14, 0x1a1u, 0x191u)), idle_message, 0x10000000u, idle_short);
+        log_branch(4u, G2_FW_SINCE(2, 3, 2, 14, 429u, G2_FW_SINCE(2, 2, 10, 10, 421u, G2_FW_SINCE(2, 2, 7, 14, 0x1a1u, 0x191u))), idle_message, 0x10000000u, idle_short);
         return 0u;
     }
-    log_branch(3u, G2_FW_SINCE(2, 2, 10, 10, 424u, G2_FW_SINCE(2, 2, 7, 14, 0x1a4u, 0x194u)), start_message, 0x0c000000u, start_short);
+    log_branch(3u, G2_FW_SINCE(2, 3, 2, 14, 432u, G2_FW_SINCE(2, 2, 10, 10, 424u, G2_FW_SINCE(2, 2, 7, 14, 0x1a4u, 0x194u))), start_message, 0x0c000000u, start_short);
     uint32_t packet[9];
     audio_uart_buffer_zero(packet, sizeof packet, 0u);
     packet[8] = 1u;
@@ -56,7 +56,7 @@ uint32_t audio_wear_child_47432c(void)
     }
     packet[0] = 5u;
     if (audio_cmsis_queue_put(queue, packet, 0u, 1000u) != 0) {
-        log_branch(2u, G2_FW_SINCE(2, 2, 10, 10, 437u, G2_FW_SINCE(2, 2, 7, 14, 0x1b1u, 0x1a1u)), power_error, 0x08000000u, power_short);
+        log_branch(2u, G2_FW_SINCE(2, 3, 2, 14, 445u, G2_FW_SINCE(2, 2, 10, 10, 437u, G2_FW_SINCE(2, 2, 7, 14, 0x1b1u, 0x1a1u))), power_error, 0x08000000u, power_short);
         return UINT32_MAX;
     }
     return 0u;

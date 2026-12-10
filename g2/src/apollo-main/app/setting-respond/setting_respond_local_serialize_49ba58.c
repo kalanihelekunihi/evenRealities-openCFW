@@ -25,7 +25,7 @@ static const char sent_short[]="[pb_service_setting][Send Local Data] BLE sent s
 uint32_t audio_setting_serialize_local_response_49ba58(void) {
     if(audio_uart_device_role_get()!=1u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(4u,module,path,function,0x142u,not_master);
+            audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 332u, 0x142u),not_master);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x10000000u,not_master_short,not_master_short);
         return 0u;
@@ -33,7 +33,7 @@ uint32_t audio_setting_serialize_local_response_49ba58(void) {
     uint32_t length=256u;
     if(audio_settings_response_command_id_20074860==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,0x14au,bad_id);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 340u, 0x14au),bad_id);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,bad_id_short,bad_id_short);
         return 1u;
@@ -41,7 +41,7 @@ uint32_t audio_setting_serialize_local_response_49ba58(void) {
     audio_uart_buffer_zero(audio_settings_notify_encode_buffer,256u,0u);
     if(audio_setting_local_response_encode_49b7c4(audio_settings_notify_encode_buffer,&length)==0u) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(1u,module,path,function,0x153u,failed);
+            audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 349u, 0x153u),failed);
         if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x04000000u,failed_short,failed_short);
         return 43u;
@@ -49,7 +49,7 @@ uint32_t audio_setting_serialize_local_response_49ba58(void) {
     if(audio_uart_device_role_get()==1u)
         (void)audio_ring_pb_tx_ble_475b14(1u,9u,audio_settings_notify_encode_buffer,(uint16_t)length);
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x15au,sent);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 356u, 0x15au),sent);
     if((audio_log_flags()&1u)!=0u||(audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10000000u,sent_short,sent_short);
     return 0u;

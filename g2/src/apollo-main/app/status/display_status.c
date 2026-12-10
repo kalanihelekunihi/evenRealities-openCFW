@@ -25,7 +25,7 @@ int32_t audio_uart_display_housekeep(void) {
     if(in_case==1u) status[0]=0u;
     status[1]=(uint8_t)(in_case!=1u&&wear==1u);
     if(audio_log_flags()&2u)
-        audio_log_extended(3u,module,source,fn,0x187u,extended,
+        audio_log_extended(3u,module,source,fn,G2_FW_SINCE(2, 3, 2, 14, 423u, 0x187u),extended,
                            in_case,lcd,imu,wear,status[0],status[1]);
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0xd800000u,compact,compact,

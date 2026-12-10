@@ -49,7 +49,7 @@ uint32_t audio_uart_listener_master0(void *tf,const void *message,
     uint16_t frame=*(const uint16_t *)(const void *)msg;
     uint16_t count=*(const uint16_t *)(const void *)(msg+12u);
     uint8_t kind=data[1u];
-    log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x1a3u, 0x19fu),e_length,c_length,count);
+    log1(4u,G2_FW_SINCE(2, 3, 2, 14, 420u, G2_FW_SINCE(2, 2, 7, 14, 0x1a3u, 0x19fu)),e_length,c_length,count);
     for(uint32_t i=0u;i<count;++i) log2(G2_FW_SINCE(2, 2, 7, 14, 0x1a5u, 0x1a1u),i,data[i]);
     uint16_t id=*(const uint16_t *)(const void *)(data+2u);
     const void *payload=data+8u;
@@ -69,7 +69,7 @@ uint32_t audio_uart_listener_master0(void *tf,const void *message,
     } else if(kind==16u) {
         audio_uart_master_control(0u);line=G2_FW_SINCE(2, 2, 7, 14, 0x1cfu, 0x1cbu);
     } else {
-        log1(2u,G2_FW_SINCE(2, 2, 7, 14, 0x203u, 0x1ffu),e_unknown,c_unknown,
+        log1(2u,G2_FW_SINCE(2, 3, 2, 14, 516u, G2_FW_SINCE(2, 2, 7, 14, 0x203u, 0x1ffu)),e_unknown,c_unknown,
              *(const uint16_t *)(const void *)data);
         return 1u;
     }

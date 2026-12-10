@@ -45,7 +45,7 @@ uint32_t audio_uart_listener_slave2(void *tf,const void *message,
     uint16_t count=*(const uint16_t *)(const void *)(msg+12u);
     uint16_t command=*(const uint16_t *)(const void *)data;
     uint8_t kind=data[1u];
-    log1(4u,G2_FW_SINCE(2, 2, 7, 14, 0x14du, 0x149u),length_text,length_short,count);
+    log1(4u,G2_FW_SINCE(2, 3, 2, 14, 334u, G2_FW_SINCE(2, 2, 7, 14, 0x14du, 0x149u)),length_text,length_short,count);
     uint32_t line;
     const char *full,*short_text;
     if(kind==1u) {line=G2_FW_SINCE(2, 2, 7, 14, 0x151u, 0x14du);full=start_text;short_text=start_short;}
@@ -54,7 +54,7 @@ uint32_t audio_uart_listener_slave2(void *tf,const void *message,
         line=kind==5u?G2_FW_SINCE(2, 2, 7, 14, 0x173u, 0x16fu):G2_FW_SINCE(2, 2, 7, 14, 0x185u, 0x181u);
         full=stop_text;short_text=stop_short;
     } else {
-        log1(2u,G2_FW_SINCE(2, 2, 7, 14, 0x197u, 0x193u),unknown_text,unknown_short,command);
+        log1(2u,G2_FW_SINCE(2, 3, 2, 14, 408u, G2_FW_SINCE(2, 2, 7, 14, 0x197u, 0x193u)),unknown_text,unknown_short,command);
         return 1u;
     }
     log1(4u,line,full,short_text,count);

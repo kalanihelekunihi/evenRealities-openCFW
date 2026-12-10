@@ -24,7 +24,7 @@ uint32_t audio_conversate_enter_5b01ca(void) {
     if (audio_conversate_action_mutex_20074398 == 0u &&
         audio_conversate_mutex_init_5b0120() != 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 90u, 88u), init_failed);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 94u, G2_FW_SINCE(2, 2, 9, 22, 90u, 88u)), init_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, init_short, init_short);
         return 0u;
@@ -33,7 +33,7 @@ uint32_t audio_conversate_enter_5b01ca(void) {
         (void *)(uintptr_t)audio_conversate_action_mutex_20074398, UINT32_MAX);
     if (result == 0) return 1u;
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 97u, 95u),
+        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 101u, G2_FW_SINCE(2, 2, 9, 22, 97u, 95u)),
                            acquire_failed, result);
     if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
         audio_log_simple(0x04400000u, acquire_short, acquire_short, result);

@@ -26,7 +26,7 @@ uint32_t audio_conversate_action_5b4d10(void *context, const void *arg1, void *a
         audio_log_simple(0x0c000000u, short_message, short_message);
     if (!arg1) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 2, 9, 22, 207u, 185u), null_message);
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 212u, G2_FW_SINCE(2, 2, 9, 22, 207u, 185u)), null_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, null_short, null_short);
         return UINT32_MAX;

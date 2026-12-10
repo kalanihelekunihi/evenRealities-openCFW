@@ -29,7 +29,7 @@ uint32_t audio_registry_ring_connect_mutex_init_5e4326(void) {
     audio_registry_ring_connect_mutex_handle=(uint32_t)(uintptr_t)audio_uart_mutex_new(&attr);
     if(audio_registry_ring_connect_mutex_handle!=0u) return 0u;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 0, 24, 157u, 56u),message);
+        audio_log_extended(1u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 160u, G2_FW_SINCE(2, 3, 0, 24, 157u, 56u)),message);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x04000000u,compact,compact);
     return UINT32_MAX;

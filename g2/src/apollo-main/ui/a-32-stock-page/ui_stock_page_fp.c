@@ -82,7 +82,7 @@ static const char fmt_change[] = "%.2f%%";       /* ROM 0x78edbc */
 int32_t is_stock_format_buffer_valid_4ece5c(char *buffer, size_t buffer_size)
 {
     if (buffer == NULL || buffer_size == 0u) {
-        STOCK_LOG(1u, 0x04800000u, 0x6adu, fn_buffer_valid, buffer_invalid, (void *)buffer, buffer_size);
+        STOCK_LOG(1u, 0x04800000u, G2_FW_SINCE(2, 3, 2, 14, 1732u, 0x6adu), fn_buffer_valid, buffer_invalid, (void *)buffer, buffer_size);
         return 0;
     }
     return 1;
@@ -235,17 +235,17 @@ int32_t StockWidget_MainPage_init_4ec2dc(uint32_t tile_index)
     g2_stock_widget_init_flag_20074e2c = 0u;
     g2_stock_tilelist_index_20004328 = tile_index;
     if (g2_stock_tilelist_index_20004328 >= STOCK_TILE_COUNT) {
-        STOCK_LOG(1u, 0x04400000u, 0x539u, fn_init, init_bad_index, g2_stock_tilelist_index_20004328);
+        STOCK_LOG(1u, 0x04400000u, G2_FW_SINCE(2, 3, 2, 14, 1360u, 0x539u), fn_init, init_bad_index, g2_stock_tilelist_index_20004328);
         return -1;
     }
     if (g2_dashboard_tiles[g2_stock_tilelist_index_20004328].frame == NULL) {
-        STOCK_LOG(1u, 0x04400000u, 0x53fu, fn_init, init_no_tile, g2_stock_tilelist_index_20004328);
+        STOCK_LOG(1u, 0x04400000u, G2_FW_SINCE(2, 3, 2, 14, 1366u, 0x53fu), fn_init, init_no_tile, g2_stock_tilelist_index_20004328);
         return -1;
     }
 
     g2_stock_container_frame_20074e3c = audio_uart_page_43de82(g2_dashboard_tiles[g2_stock_tilelist_index_20004328].frame);
     if (g2_stock_container_frame_20074e3c == NULL) {
-        STOCK_LOG(1u, 0x04000000u, 0x547u, fn_init, init_no_frame);
+        STOCK_LOG(1u, 0x04000000u, G2_FW_SINCE(2, 3, 2, 14, 1374u, 0x547u), fn_init, init_no_frame);
         return -1;
     }
     audio_lv_object_position_43f09a(g2_stock_container_frame_20074e3c, FRAME_X, FRAME_Y);
@@ -259,12 +259,12 @@ int32_t StockWidget_MainPage_init_4ec2dc(uint32_t tile_index)
     if (stock_page_get_count_4e9fd6() != 0u) {
         const uint16_t max_index = (uint16_t)(((int32_t)stock_page_get_count_4e9fd6() - 1) / 3);
         if ((int32_t)max_index < stock_get_container_index_4ebf20()) {
-            STOCK_LOG(2u, 0x09000000u, 0x55du, fn_init, init_clamp, stock_get_container_index_4ebf20(), max_index,
+            STOCK_LOG(2u, 0x09000000u, G2_FW_SINCE(2, 3, 2, 14, 1396u, 0x55du), fn_init, init_clamp, stock_get_container_index_4ebf20(), max_index,
                       g2_stock_page_data_201308dc.stock_num, max_index);
             g2_stock_container_index_20074e38 = max_index;
         }
     } else if (stock_get_container_index_4ebf20() != 0) {
-        STOCK_LOG(4u, 0x10400000u, 0x563u, fn_init, init_reset, stock_get_container_index_4ebf20());
+        STOCK_LOG(4u, 0x10400000u, G2_FW_SINCE(2, 3, 2, 14, 1402u, 0x563u), fn_init, init_reset, stock_get_container_index_4ebf20());
         g2_stock_container_index_20074e38 = 0;
     }
     g2_stock_widget_init_flag_20074e2c = 1u;
@@ -288,11 +288,11 @@ int32_t StockWidget_MainPage_init_4ec2dc(uint32_t tile_index)
     if (count < 2)
         audio_lv_object_flag_43ded4(line1, LV_OBJ_FLAG_HIDDEN);
     else
-        STOCK_LOG(4u, 0x10800000u, 0x697u, fn_init, init_line1, container, count);
+        STOCK_LOG(4u, 0x10800000u, G2_FW_SINCE(2, 3, 2, 14, 1710u, 0x697u), fn_init, init_line1, container, count);
     if (count < 3)
         audio_lv_object_flag_43ded4(line2, LV_OBJ_FLAG_HIDDEN);
     else
-        STOCK_LOG(4u, 0x10800000u, 0x69eu, fn_init, init_line2, container, count);
-    STOCK_LOG(4u, 0x10800000u, 0x6a1u, fn_init, init_done, container, count);
+        STOCK_LOG(4u, 0x10800000u, G2_FW_SINCE(2, 3, 2, 14, 1717u, 0x69eu), fn_init, init_line2, container, count);
+    STOCK_LOG(4u, 0x10800000u, G2_FW_SINCE(2, 3, 2, 14, 1720u, 0x6a1u), fn_init, init_done, container, count);
     return 0;
 }

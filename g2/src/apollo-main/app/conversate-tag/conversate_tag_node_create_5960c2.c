@@ -46,7 +46,7 @@ TagNode *audio_conversate_tag_node_create_5960c2(const void *input) {
     node->next = (TagNode *)0;
     if (audio_conversate_tag_node_from_pb_595f4c(input, node) == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module, path, function, 112u,
+            audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 108u, 112u),
                                conversion_failed);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             audio_log_simple(0x04000000u, conversion_failed_short,

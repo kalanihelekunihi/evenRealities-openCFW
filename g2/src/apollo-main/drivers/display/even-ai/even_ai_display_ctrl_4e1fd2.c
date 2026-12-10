@@ -35,7 +35,7 @@ void audio_even_ai_display_ctrl_4e1fd2(uint32_t action, const void *payload,
     switch ((uint8_t)action) {
     case 0u: {
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module, path, function, 0x67u,
+            audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 107u, 0x67u),
                                start_message);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x0c000000u, start_short, start_short);
@@ -54,7 +54,7 @@ void audio_even_ai_display_ctrl_4e1fd2(uint32_t action, const void *payload,
     case 2u: {
         uint8_t enabled = audio_even_ai_service_state_2006ed10[0u];
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module, path, function, 0x7au,
+            audio_log_extended(4u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 126u, 0x7au),
                                stop_message, enabled);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x10400000u, stop_short,

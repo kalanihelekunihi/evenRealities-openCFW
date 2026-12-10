@@ -63,7 +63,7 @@ static void terminal_menu_agent_select(const uint32_t *user) {
     int32_t selected = -1;
     if (audio_td_agent_select_602908(agent) != 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(1u, module, path, select_function, 0x3bu, rejected, agent);
+            audio_log_extended(1u, module, path, select_function, G2_FW_SINCE(2, 3, 2, 14, 62u, 0x3bu), rejected, agent);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x04400000u, rejected_short, rejected_short, agent);
         return;

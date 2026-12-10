@@ -75,3 +75,26 @@
 - callee_pairs.tsv: the six 3-instruction record getters 230 0x4882b2..0x4882d0 pair with 232
   0x488e92..0x488eba (tracker-pair; same accessor, time-format word +24 -> +28).
 - Tracker track7-d: changed-todo 436, changed-done 16, callee-todo 42, callee-ok 10.
+
+## 2026-12-10 05:00 CST: old-record load path check; log lines batch 1
+
+- Load path of an older stored kvUniversalSetting (Kalani's check, 04:46): stock 2.3.2.14 _kvdbUpdataUniversalSetting
+  0x4e8e00 zeroes a 24-byte buffer, reads the blob (a version-3 record fills 20 bytes; +20..+23 stay 0), logs
+  version %d(%d) with 6 and crc 0x%x(0x%x) with the stored +22 halfword against the sealed default record, and when
+  the CRCs differ and the stored version is below 6 calls SVC_KvdbWriteUniversalSetting 0x4e8edc on the default
+  record (copy, version 6, CRC over 22 bytes, blob write of 24 bytes). No field migration: an older record is replaced
+  by the defaults, including the shortcut bytes 0/1/0/0. A failed read (ret < 1) writes the defaults too. Earlier
+  versions take the same path (single version < 6 test). Migration table 0x7a809c is the 2.3.0.24 table in the same
+  order (10 entries), and SVC_KvdbRunMigrations / SVC_KvdbReadAll / SVC_KvdbInit / fdb_kv_get_blob are moved-only,
+  so ReadAll reloads the 24-byte record after the rewrite. Our 841336830 port matches (objdump of our 2.3.2.14
+  _kvdbUpdataUniversalSetting: memset 24, read 24, blt on ret < 1, cmp crc +22 / record +22, version <= 5 -> write).
+  Verdict: already ported, no change.
+- Log lines batch 1: logs/all230.txt and logs/all232.txt (scratch/stocklog.py, every elog_output call in the stock
+  images) and scratch/logchk232.py on our build (scratch/ourlog.py). Before: 520 bad / 1468 good of 1998 resolved
+  2.3.2.14 sites (2.3.0.24: 2 bad). edits/shiftlines.py wrapped 435 log-line expressions as
+  G2_FW_SINCE(2, 3, 2, 14, NEWu, <230 expr>), new line = stock 232 line of the same (format, file) paired by sorted
+  position; only log-call line arguments active for 230. After: 85 bad / 1903 good (+435 good, so every rewrite fixed
+  exactly one site). Remaining 85: offset macros (DL / DCDH_L in the dashboard files), log-string tables
+  (send_begin / user_response / mac_role), helpers taking a line parameter, and sites in functions with real changes.
+- Tracker track7-e: changed-todo 435, changed-done 17, const-todo 160, const-done 54, const-noC 18, removed-todo 53,
+  removed-heur 9 (heuristic-only: files that now carry a 2.3.2.14 guard; not counted as done), callee-todo 42.

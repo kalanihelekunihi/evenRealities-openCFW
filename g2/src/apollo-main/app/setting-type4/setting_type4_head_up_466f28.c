@@ -46,7 +46,7 @@ void audio_setting_dispatch_type4_466f28(const uint8_t *data)
 {
     if (data == (const uint8_t *)0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 358u, 0x16au), null_format);
+            audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 417u, G2_FW_SINCE(2, 3, 0, 24, 358u, 0x16au)), null_format);
         if ((audio_log_flags() & 1u) != 0u ||
             (audio_log_flags() & 4u) != 0u)
             (void)compressed_log_output(0x08000000u, null_short, null_short);
@@ -57,11 +57,11 @@ void audio_setting_dispatch_type4_466f28(const uint8_t *data)
         uint32_t value = (uint32_t)data[4] | ((uint32_t)data[5] << 8) |
                          ((uint32_t)data[6] << 16) | ((uint32_t)data[7] << 24);
         if (type == 1u) {
-            log_value(G2_FW_SINCE(2, 3, 0, 24, 366u, 0x172u), switch_format, switch_short, value,
+            log_value(G2_FW_SINCE(2, 3, 2, 14, 425u, G2_FW_SINCE(2, 3, 0, 24, 366u, 0x172u)), switch_format, switch_short, value,
                       0x0c400000u, 3u);
             audio_settings_get_config_46b44c()[0xau] = (uint8_t)value;
         } else if (type == 2u) {
-            log_value(G2_FW_SINCE(2, 3, 0, 24, 372u, 0x178u), angle_format, angle_short, value,
+            log_value(G2_FW_SINCE(2, 3, 2, 14, 431u, G2_FW_SINCE(2, 3, 0, 24, 372u, 0x178u)), angle_format, angle_short, value,
                       0x0c400000u, 3u);
             uint8_t *config = audio_settings_get_config_46b44c();
             config[0xcu] = (uint8_t)value;
@@ -69,9 +69,9 @@ void audio_setting_dispatch_type4_466f28(const uint8_t *data)
             config[0xeu] = (uint8_t)(value >> 16);
             config[0xfu] = (uint8_t)(value >> 24);
         } else {
-            log_value(G2_FW_SINCE(2, 3, 0, 24, 378u, 0x17eu), calibration_format, calibration_short, value,
+            log_value(G2_FW_SINCE(2, 3, 2, 14, 437u, G2_FW_SINCE(2, 3, 0, 24, 378u, 0x17eu)), calibration_format, calibration_short, value,
                       0x0c400000u, 3u);
-            log_value(G2_FW_SINCE(2, 3, 0, 24, 379u, 0x17fu), showing_format, showing_short,
+            log_value(G2_FW_SINCE(2, 3, 2, 14, 438u, G2_FW_SINCE(2, 3, 0, 24, 379u, 0x17fu)), showing_format, showing_short,
                       audio_uart_calibration_status_2007501c,
                       0x10400000u, 4u);
             if (value == 1u) {

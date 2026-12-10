@@ -42,7 +42,7 @@ int32_t audio_uart_display_flush_view_474066(uint32_t a, uint32_t b,
     if (audio_cmsis_queue_put((void *)(uintptr_t)queue, message, 0u, 1000u) == 0)
         return 0;
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, name, G2_FW_SINCE(2, 2, 7, 14, 0x170u, 0x161u), plain);
+        audio_log_extended(2u, module, path, name, G2_FW_SINCE(2, 3, 2, 14, 376u, G2_FW_SINCE(2, 2, 7, 14, 0x170u, 0x161u)), plain);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08000000u, compact, compact);
 #if G2_FW_AT_LEAST(2, 2, 7, 14)

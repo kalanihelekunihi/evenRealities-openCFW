@@ -79,7 +79,7 @@ int32_t algo_front_data_preprocess(const int16_t *pcm, uint32_t bytes)
 {
     if (pcm == NULL || (bytes & 3u) != 0u || bytes > ALGO_BLOCK_BYTES) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, preprocess_fn, G2_FW_SINCE(2, 2, 7, 14, 80u, 43u), bad_size, bytes);
+            audio_log_extended(1u, module_tag, source_file, preprocess_fn, G2_FW_SINCE(2, 3, 2, 14, 44u, G2_FW_SINCE(2, 2, 7, 14, 80u, 43u)), bad_size, bytes);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04400000u, bad_size_short, bad_size_short, bytes);
         return -1;
@@ -167,14 +167,14 @@ uint16_t SVC_SSRProcess(const int16_t *pcm, uint32_t bytes)
 {
     if (pcm == NULL || bytes == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, ssr_fn, G2_FW_SINCE(2, 2, 7, 14, 136u, 99u), bad_params, pcm, bytes);
+            audio_log_extended(1u, module_tag, source_file, ssr_fn, G2_FW_SINCE(2, 3, 2, 14, 81u, G2_FW_SINCE(2, 2, 7, 14, 136u, 99u)), bad_params, pcm, bytes);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x04800000u, bad_params_short, bad_params_short, pcm, bytes);
         return 0u;
     }
     if (g2_algo_left_energy == 0u || g2_algo_right_energy == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(4u, module_tag, source_file, ssr_fn, G2_FW_SINCE(2, 2, 7, 14, 142u, 105u), wait_window,
+            audio_log_extended(4u, module_tag, source_file, ssr_fn, G2_FW_SINCE(2, 3, 2, 14, 87u, G2_FW_SINCE(2, 2, 7, 14, 142u, 105u)), wait_window,
                                g2_algo_left_energy, g2_algo_right_energy);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compress_log_output(0x10800000u, wait_window_short, wait_window_short,

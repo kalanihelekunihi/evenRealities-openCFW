@@ -16,7 +16,7 @@ uint32_t audio_uart_ring_heartbeat_472244(void) {
     audio_uart_buffer_zero(packet,sizeof(packet),0u);
     packet[0]=0u;packet[1]=0x1au;packet[2]=0x94u;packet[3]=1u;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,function,0x120u,message);
+        audio_log_extended(4u,module,path,function,G2_FW_SINCE(2, 3, 2, 14, 289u, 0x120u),message);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10000000u,compact,compact);
     audio_dump_hex("ring heart",16u,packet,4u);

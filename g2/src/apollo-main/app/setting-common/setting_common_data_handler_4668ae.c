@@ -33,7 +33,7 @@ int32_t audio_uart_registry_callback_4668ae(uint32_t command,
         if ((uint8_t)audio_setting_parse_data_package_49b1f8(
                 payload, length, audio_settings_last_message_state) == 0u) {
             if ((audio_log_flags() & 2u) != 0u)
-                audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x63u, 0x67u),
+                audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 100u, G2_FW_SINCE(2, 3, 0, 24, 0x63u, 0x67u)),
                                    failure_message);
             if ((audio_log_flags() & 1u) != 0u ||
                 (audio_log_flags() & 4u) != 0u)

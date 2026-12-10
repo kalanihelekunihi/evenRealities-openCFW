@@ -19,7 +19,7 @@ uint32_t audio_uart_ring_state_transition_4c9b86(uint32_t index) {
     while((audio_flags_wait(0x800000u,1u,UINT32_MAX)&0x800000u)==0u){}
     uint32_t result=index;
     if((audio_log_flags()&2u)!=0u) {
-        audio_log_extended(3u,module,path,start_fn,G2_FW_SINCE(2, 2, 9, 22, 444u, 433u),start_fmt,(uint8_t)index); /* 2.2.9.22 0x4df860 */
+        audio_log_extended(3u,module,path,start_fn,G2_FW_SINCE(2, 3, 2, 14, 448u, G2_FW_SINCE(2, 2, 9, 22, 444u, 433u)),start_fmt,(uint8_t)index); /* 2.2.9.22 0x4df860 */
         result=433u;
     }
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
@@ -29,7 +29,7 @@ uint32_t audio_uart_ring_state_transition_4c9b86(uint32_t index) {
 uint32_t audio_uart_ring_resource_transition_4c9be2(uint32_t index) {
     uint32_t result=index;
     if((audio_log_flags()&2u)!=0u) {
-        audio_log_extended(3u,module,path,end_fn,G2_FW_SINCE(2, 2, 9, 22, 458u, 447u),end_fmt,(uint8_t)index);
+        audio_log_extended(3u,module,path,end_fn,G2_FW_SINCE(2, 3, 2, 14, 462u, G2_FW_SINCE(2, 2, 9, 22, 458u, 447u)),end_fmt,(uint8_t)index);
         result=447u;
     }
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)

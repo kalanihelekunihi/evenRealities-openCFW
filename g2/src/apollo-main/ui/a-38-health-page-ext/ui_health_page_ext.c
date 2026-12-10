@@ -371,11 +371,11 @@ int32_t health_ext_event_handler_4fc360(const uint8_t *data, uint32_t len)
     uint32_t value;
 
     if (g2_health_ext_widget_init_flag == 0) {
-        HP_LOG0(2u, G2_FW_SINCE(2, 2, 9, 22, 0x3d5u, 0x3cfu), fn_ext_handler, m_ext_not_init, t_ext_not_init);
+        HP_LOG0(2u, G2_FW_SINCE(2, 3, 2, 14, 983u, G2_FW_SINCE(2, 2, 9, 22, 0x3d5u, 0x3cfu)), fn_ext_handler, m_ext_not_init, t_ext_not_init);
         return 0;
     }
     if (len == 0u) {
-        HP_LOG0(2u, G2_FW_SINCE(2, 2, 9, 22, 0x3d9u, 0x3d3u), fn_ext_handler, m_len_zero, t_len_zero);
+        HP_LOG0(2u, G2_FW_SINCE(2, 3, 2, 14, 987u, G2_FW_SINCE(2, 2, 9, 22, 0x3d9u, 0x3d3u)), fn_ext_handler, m_len_zero, t_len_zero);
         return 0;
     }
     switch (data[0]) {
@@ -411,7 +411,7 @@ int32_t health_ext_event_handler_4fc360(const uint8_t *data, uint32_t len)
             g2_health_is_animating = 0;
             break;
         default:
-            HP_LOG1(2u, G2_FW_SINCE(2, 2, 9, 22, 0x434u, 0x42eu), fn_ext_handler, m_unknown_evt, t_unknown_evt, (uint32_t)code);
+            HP_LOG1(2u, G2_FW_SINCE(2, 3, 2, 14, 1078u, G2_FW_SINCE(2, 2, 9, 22, 0x434u, 0x42eu)), fn_ext_handler, m_unknown_evt, t_unknown_evt, (uint32_t)code);
             break;
         }
         break;
@@ -886,7 +886,7 @@ int32_t Health_ext_Widget_init_4fd7b0(void *parent)
     }
     g2_health_ext_fifo = ui_common_api_fn_00509c1c();
     if (g2_health_ext_fifo == NULL) {
-        HP_LOG0(1u, G2_FW_SINCE(2, 2, 9, 22, 0x66cu, 0x65fu), fn_init, m_fifo_failed, t_fifo_failed);
+        HP_LOG0(1u, G2_FW_SINCE(2, 3, 2, 14, 1664u, G2_FW_SINCE(2, 2, 9, 22, 0x66cu, 0x65fu)), fn_init, m_fifo_failed, t_fifo_failed);
         return -1;
     }
     g2_health_is_animating = 0;

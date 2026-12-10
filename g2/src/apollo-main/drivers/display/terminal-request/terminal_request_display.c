@@ -50,7 +50,7 @@ uint32_t audio_terminal_request_display(uint8_t event,uint32_t value) {
     uint8_t mode=audio_terminal_ui_mode_get_6063a4();
     if(audio_quicklist_refresh_enabled_4434d0(48u)==1u || (mode!=0u && mode!=3u)) {
         if((audio_log_flags()&2u)!=0u)
-            audio_log_extended(3u,terminal_module,terminal_path,terminal_function,206u,reflash_message,
+            audio_log_extended(3u,terminal_module,terminal_path,terminal_function,G2_FW_SINCE(2, 3, 2, 14, 209u, 206u),reflash_message,
                                event,audio_terminal_ui_event_name_5e7b2a(event),value);
         if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
             (void)compressed_log_output(0x0cc00000u,reflash_short,reflash_short,
@@ -59,7 +59,7 @@ uint32_t audio_terminal_request_display(uint8_t event,uint32_t value) {
         return 0u;
     }
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(2u,terminal_module,terminal_path,terminal_function,210u,not_running);
+        audio_log_extended(2u,terminal_module,terminal_path,terminal_function,G2_FW_SINCE(2, 3, 2, 14, 213u, 210u),not_running);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x08000000u,not_running_short,not_running_short);
     return 0u;

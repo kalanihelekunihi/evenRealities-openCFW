@@ -45,14 +45,14 @@ static void log_branch(uint8_t severity, uint32_t line, const char *message,
 uint32_t audio_wear_child_474100(void)
 {
     if (audio_display_hw_initialized_200744ec != 0u) {
-        log_branch(4u, G2_FW_SINCE(2, 2, 7, 14, 0x17au, 0x16au), already_message, 0x10000000u, already_short);
+        log_branch(4u, G2_FW_SINCE(2, 3, 2, 14, 386u, G2_FW_SINCE(2, 2, 7, 14, 0x17au, 0x16au)), already_message, 0x10000000u, already_short);
         return 0u;
     }
     if (audio_log_wake_allowed() == 0u) {
-        log_branch(3u, G2_FW_SINCE(2, 2, 7, 14, 0x180u, 0x170u), stopped_message, 0x0c000000u, stopped_short);
+        log_branch(3u, G2_FW_SINCE(2, 3, 2, 14, 392u, G2_FW_SINCE(2, 2, 7, 14, 0x180u, 0x170u)), stopped_message, 0x0c000000u, stopped_short);
         return 0u;
     }
-    log_branch(3u, G2_FW_SINCE(2, 2, 7, 14, 0x184u, 0x174u), start_message, 0x0c000000u, start_short);
+    log_branch(3u, G2_FW_SINCE(2, 3, 2, 14, 396u, G2_FW_SINCE(2, 2, 7, 14, 0x184u, 0x174u)), start_message, 0x0c000000u, start_short);
     uint32_t packet[9];
     audio_uart_buffer_zero(packet, sizeof packet, 0u);
     packet[8] = 1u;

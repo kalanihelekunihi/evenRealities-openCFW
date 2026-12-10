@@ -31,7 +31,7 @@ static void gate_warn(uint32_t code) {
     static const char message[] = "enqueue page event failed, code=0x%X";
     static const char compact[] = "[page.mgr]enqueue page event failed, code=0x%X";
     if ((audio_log_flags() & 2u) != 0u)
-        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x497u, 0x481u), message, code);
+        audio_log_extended(2u, module, path, function, G2_FW_SINCE(2, 3, 2, 14, 1239u, G2_FW_SINCE(2, 3, 0, 24, 0x497u, 0x481u)), message, code);
     if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
         (void)compressed_log_output(0x08400000u, compact, compact, code);
 }
