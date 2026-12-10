@@ -755,6 +755,51 @@ The analysis directories called this body the "extended logger". Its ABI and sta
 
 Sources: `pre-consolidation:g2/analysis/bootloader-completion-2026-10-06/RECOVERY-AND-CHECKLIST.md`, `pre-consolidation:g2/analysis/bootloader-completion-2026-10-06/integrated-status/remaining-providers-current.md`.
 
+**Pointer inventory.** Five windows in the locked 2.2.6.10 bootloader
+suggested Thumb references to `0x42F89C`. At `0x41E5D0`, `0x41E830`,
+`0x41E936`, `0x41EF8C`, and `0x41F022`, the bytes `9D F8 42 00`
+decode to `ldrb.w r0, [sp, #66]`. Both GNU objdump and Capstone agree
+when decoding from the historical function entry at `0x41E47A`.
+Reading those instruction bytes as a little-endian word produced
+`0x0042F89D` and caused the five false positives. This resolves those
+five source windows. The role of the bytes at `0x42F89C` still requires
+its own evidence.
+
+The same sweep identified eleven aligned literal words for three source
+paths. Capstone decoded a PC-relative word load to each literal from the
+historical function ranges. The targets are NUL-terminated ASCII paths
+ending in `lfs.c` at `0x43168C` (seven literals), `tlsf.c` at
+`0x431A04` (two), and `drv_mx25u25643g.c` at `0x431540` (two).
+Those literal values reference data in the bootloader payload.
+Extending that check to the other source paths, diagnostics, assertions,
+and known module labels verified 86 aligned literal words referencing 75
+strings. Capstone identified a PC-relative load for each word, and GNU
+objdump reproduced one load per word. The strings occupy 4,017 distinct
+payload bytes including their NUL terminators. Four candidate literal
+words in this scan still lack an instruction reference.
+
+**Startup transforms across stock releases.** The dispatcher reached by the
+startup branch has the same instruction bytes in all ten archived releases
+from 2.2.6.10 through 2.5.0.14. Its 72-byte table supplies one zero-fill row
+and three decode rows. The decoder is at `0x415326` in each payload and
+has the same instruction bytes. Unicorn replay consumed each full encoded
+span and reproduced the same decoded bytes with zero-filled and
+`0xA5`-filled destination memory.
+
+| Stock release | Dispatcher | Decoded DTCM bytes at `0x20000000` | End of zero fill from `0x20081000` |
+|---|---:|---:|---:|
+| 2.2.6.10 / 2.2.7.14 | `0x43299C` | 1,371 | `0x200F5100` |
+| 2.2.8.4 | `0x432968` | 1,371 | `0x200F5100` |
+| 2.2.9.22 | `0x432D18` | 1,375 | `0x200F5100` |
+| 2.2.10.10 | `0x432CE4` | 1,375 | `0x200F5100` |
+| 2.3.0.24 | `0x432D20` | 1,375 | `0x200F5100` |
+| 2.3.2.14 | `0x432D24` | 1,375 | `0x20140100` |
+| 2.4.0.24 / 2.4.1.4 / 2.5.0.14 | `0x432D34` | 1,375 | `0x20140100` |
+
+Every replay also wrote 24 bytes at `0x40` and 4,096 bytes at
+`0x20080000`. The zero-fill ranges are derived from the descriptor words.
+The replays executed the decoder rows only.
+
 | Area | Stock BL address → role | Src |
 |---|---|---|
 | Kernel/CMSIS | Context guard `0x41602A` (IPSR ≠ 0 rejects; mode `0x418B56` == 1 allows; otherwise PRIMASK/BASEPRI ≠ 0 rejects). State `0x416088` (mode 0 → 3, mode 2 → 2, else word `0x200270D4` == 1). Init `0x416058` and start `0x4160B0` (state 0 → 1 → 2; calls no-op `0x416028`, then scheduler start `0x418148`). Tick `0x4160E8` reads `0x20027148`. Thread new `0x4160FE`. Terminate `0x416200`. Flags set/wait `0x41623A`/`0x4162C4`. Task delay `0x416378`. | `pre-consolidation:g2/analysis/bootloader-source-candidate-20261010/REPORT.md` |

@@ -768,3 +768,18 @@ at 0x2036f4b4 of 0x20380000, 0x10b4c (68428) bytes left; both functions build 0x
 check on the w30 2.3.2.14 ELF still shows 0x70800, and the older builds are unchanged (bar).
 heap_moves.tsv: pool done. Still todo: bmp, prepnote-layout, prepnote-text, evenhub-shrink and dash-62038 (a
 static shrink); each is ported when its function comes up.
+
+## GATT database hash differs during simulator boot
+
+Starting both images from the same stock bootloader in Renode reproduced
+one missing HCI LE Encrypt command (`0x2017`) on the rebuilt Apollo main
+in both stock 2.3.0.24 and 2.3.2.14. Both pairs reached advertising with
+matching display frames and zero CFSR/HFSR. The reported call counts were
+31 stock versus 30 rebuilt from `secCmacProcessBlock`, plus one subkey
+call on each side.
+
+For 2.3.2.14, the `SecCmac` entry hook observed a 494-byte GATT database
+hash input from the stock `AttsHashDatabaseString` call and 471 bytes from
+the rebuilt call. Identify the differing serialized attributes before
+changing their declarations or registration. The traces establish the
+size difference in the hashed table under this simulator fixture.
