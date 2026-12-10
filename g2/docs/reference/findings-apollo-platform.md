@@ -198,6 +198,12 @@ the maintained `0x00446BB8` is inline data and `0x00446C06` is
 interior code. Both maintained tables now use the full stock-byte span.
 [OTA command parser boundary review](../../evidence/g2-apollo-ota-command-parser-boundary-review.json)
 
+The 2.2.8.4 maintained symbol table omitted the four-byte
+`ko_plural_fn` callback at `0x00460396..0x0046039A`. Its named entry
+and `movs r0, #5; bx lr` body distinguish it from the neighboring
+plural callbacks at separate addresses.
+[Korean plural callback boundary review](../../evidence/g2-apollo-2284-korean-plural-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
