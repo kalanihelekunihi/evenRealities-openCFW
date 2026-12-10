@@ -377,6 +377,12 @@ contents, data returned by the controller, and accelerator execution
 remain unverified.
 [Flash read transactions](../../evidence/g2-codec-kws-flash-reads-by-release.json)
 
+The current P1 image-mapping draft now binds the read-offset and slot-binding
+evidence for both model slices. It remains unadmitted: installed NOR contents,
+completed reads and GXNPU execution are external premises, and the required
+accounting review and registry are absent.
+[G1 mapping draft refresh](../../evidence/g2-codec-npu-g1-mapping-candidate-refresh.json)
+
 The stock Apollo flash routine for each release sends the type-2 image
 from address zero in 8,192-byte chunks, with a final shorter chunk.
 Ten software replays reproduced the full image and its native CRC.
