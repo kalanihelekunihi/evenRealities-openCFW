@@ -59,6 +59,27 @@ The date strings begin at `0x7B4AE8`, `0x7B5EA4`, and `0x7B6318` in
 shown above. The embedded source paths use the `s200_ap510b_iar_git` root
 in all three images.
 
+### Apollo boundary comparisons through 2.5.0.14
+
+Run `g2/tools/apollo_version_diff.py` on adjacent stock Apollo FWPKs with
+`--new-symbols` to seed the next pair. Start with
+`g2/symbols/apollo_main-2.3.0.24.tsv` and use these old-image
+`--code-end` values:
+
+| Old release | New release | Search cutoff |
+|---|---|---|
+| 2.3.0.24 | 2.3.2.14 | `0x61BC2E` |
+| 2.3.2.14 | 2.4.0.24 | `0x6333BE` |
+| 2.4.0.24 | 2.4.1.4 | `0x60BB70` |
+| 2.4.1.4 | 2.5.0.14 | `0x60D970` |
+
+The [comparison receipt](../g2/evidence/g2-apollo-release-boundary-comparisons.json)
+pins the runtime images and outputs. It counts spans whose bytes occur once
+in each image, and records repeated starts and overlaps that need review.
+The cutoffs bound the comparison search. Classifications from masked
+instructions and gap pairing still need review against the stock bytes and
+references before use as function boundaries.
+
 ## How a release is carried
 
 1. **Diff.** `g2/tools/apollo_version_diff.py` matches every row of the previous release's symbol

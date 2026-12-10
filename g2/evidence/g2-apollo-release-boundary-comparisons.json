@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "scope": "Stock Apollo main release boundary candidates and independent raw-byte checks",
+  "tool": "g2/tools/apollo_version_diff.py",
+  "tool_sha256": "5504a1d7940a64acf71f502ac2a0512c7fff813d219dbf91c44a7a4ba868a4f5",
+  "seed_symbols": "g2/symbols/apollo_main-2.3.0.24.tsv",
+  "seed_sha256": "0bcb231587ecba47381501a41370e9e88946f3a8e0cf1a68cfaca45d9a50d0a8",
+  "runtime_base": "0x438000",
+  "confirmed_classification": "Each byte-equal unique span was found at exactly one address in each raw application. Its interpretation and boundaries still come from the input inventory.",
+  "method_limit": "Address masking and gap pairing produce candidates. Unmatched and added classifications require boundary review.",
+  "comparisons": [
+    {
+      "old_version": "2.3.0.24",
+      "new_version": "2.3.2.14",
+      "old_runtime_image": {
+        "size": 3758688,
+        "sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5"
+      },
+      "new_runtime_image": {
+        "size": 3922604,
+        "sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c"
+      },
+      "old_code_search_cutoff": "0x61bc2e",
+      "next_boundary_candidate": {
+        "next_code_search_cutoff": "0x6333be",
+        "anchor": {
+          "name": "ambiq_get_path_buffers",
+          "old_address": "0x0061BC14",
+          "new_address": "0x006333A4",
+          "old_size": "26",
+          "new_size": "26",
+          "class": "moved"
+        }
+      },
+      "heuristic_classes": {
+        "unchanged": 61,
+        "moved": 8579,
+        "changed": 538,
+        "changed-const": 232,
+        "removed": 155,
+        "moved-ref": 10
+      },
+      "heuristic_added_regions": 209,
+      "heuristic_added_bytes": 155906,
+      "byte_equal_matches": 3378,
+      "byte_equal_unique_in_both_images_at_least_16_bytes": {
+        "unchanged": 51,
+        "moved": 2363
+      },
+      "candidate_rows_with_repeated_start": 12,
+      "candidate_rows_overlapping_previous_span": 18,
+      "outputs_sha256": {
+        "summary.json": "8e11b95da4553d5f740cbf657b12315738188b330cd0af7e5e17162de5d9bc75",
+        "functions.tsv": "4da5168bcefaeebc1c77aeb7bd352f8ffffcf4e3867092da28ad93251d552e65",
+        "added.tsv": "294c0a252092923e849ef3defe422029bbbd583d208296c7a22b11812039ac04",
+        "addrmap.tsv": "f4489d98dcdc540e7919df76ec68daea30a90b6b7493b7f8b513540283831da8",
+        "strings.tsv": "53158cd5006bb1c6186011427405b50b3b4e084bf7aa70b3528b3c4add510eee",
+        "symbols.tsv": "ce8bbccb07424c715614497d1f87ca179cd9dea08f28c1912d56c5ba33e55d86",
+        "boundary.json": "16078885c3f7305c0504e67824f07ce6eba35fb4c2235d6eccfc14f37a1afa9a"
+      }
+    },
+    {
+      "old_version": "2.3.2.14",
+      "new_version": "2.4.0.24",
+      "old_runtime_image": {
+        "size": 3922604,
+        "sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c"
+      },
+      "new_runtime_image": {
+        "size": 3700068,
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a"
+      },
+      "old_code_search_cutoff": "0x6333be",
+      "next_boundary_candidate": {
+        "next_code_search_cutoff": "0x60bb70",
+        "anchor": {
+          "name": "vClearInterruptMask",
+          "old_address": "0x00633242",
+          "new_address": "0x0060BB62",
+          "old_size": "14",
+          "new_size": "14",
+          "class": "moved"
+        }
+      },
+      "heuristic_classes": {
+        "unchanged": 124,
+        "moved": 7415,
+        "moved-ref": 7,
+        "changed-const": 79,
+        "changed": 414,
+        "removed": 1584
+      },
+      "heuristic_added_regions": 217,
+      "heuristic_added_bytes": 286496,
+      "byte_equal_matches": 2446,
+      "byte_equal_unique_in_both_images_at_least_16_bytes": {
+        "unchanged": 96,
+        "moved": 1608
+      },
+      "candidate_rows_with_repeated_start": 34,
+      "candidate_rows_overlapping_previous_span": 33,
+      "outputs_sha256": {
+        "summary.json": "e3d7e58bb709aa7d00e0b15d71a5a2c1a414a45f6e4249a2a61a4d9f6584f66c",
+        "functions.tsv": "d62cfeedd79e7750a766b59a86c5ec8ebe9f6a063a6e5ec649830f64447ee258",
+        "added.tsv": "73af71db2a1f6f7085ce74c5dd6df0d851d888627a8013d38398377ec3e6a094",
+        "addrmap.tsv": "5352443af8a3793e4ee1539bf37b1b85079ca23c3ae36d12d4e1f47e68b6e49b",
+        "strings.tsv": "f46671ece4882e005dd0adf93f0663db9d819e43c18341534d28a3ffc5644c95",
+        "symbols.tsv": "0cfc3537cc80d0a8d4f2bc5807e3449423eca127c8495f9427e3aeed66a694bb",
+        "boundary.json": "e22c61d4bcb474143cd4c1dbbcbe06cf17494458e1cbe2cf8aacc9f0d91dfd8e"
+      }
+    },
+    {
+      "old_version": "2.4.0.24",
+      "new_version": "2.4.1.4",
+      "old_runtime_image": {
+        "size": 3700068,
+        "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a"
+      },
+      "new_runtime_image": {
+        "size": 3714760,
+        "sha256": "4a782b7ae2e988c992224c9950f309dc6dacef2b00c288589680d40a30bec265"
+      },
+      "old_code_search_cutoff": "0x60bb70",
+      "next_boundary_candidate": {
+        "next_code_search_cutoff": "0x60d970",
+        "anchor": {
+          "name": "vClearInterruptMask",
+          "old_address": "0x0060BB62",
+          "new_address": "0x0060D962",
+          "old_size": "14",
+          "new_size": "14",
+          "class": "moved"
+        }
+      },
+      "heuristic_classes": {
+        "unchanged": 968,
+        "moved": 6932,
+        "changed": 255,
+        "changed-const": 56,
+        "removed": 22,
+        "moved-ref": 3
+      },
+      "heuristic_added_regions": 82,
+      "heuristic_added_bytes": 83684,
+      "byte_equal_matches": 3219,
+      "byte_equal_unique_in_both_images_at_least_16_bytes": {
+        "unchanged": 642,
+        "moved": 1604
+      },
+      "candidate_rows_with_repeated_start": 0,
+      "candidate_rows_overlapping_previous_span": 14,
+      "outputs_sha256": {
+        "summary.json": "f8e68564624c3707c574e61eda5b0ea6130a0a0dbdcae1ee63dea25645baed29",
+        "functions.tsv": "924a8a480d7b28aa3ea048860e7f8fc0083d9848ad0a38a9b9c1ed9f85d14639",
+        "added.tsv": "109d2d79de3580d5c3b4068ddae2f4934303d94291b30f3026b8fd58e6243318",
+        "addrmap.tsv": "74b37251b0246171a23e2f93e9f231a56fe6afd7308a0bb7df69ef5509e748c2",
+        "strings.tsv": "bdf6f71edf8162b43038779bd9ac791803bf1da2f3044ad8d3cdce2c839ae960",
+        "symbols.tsv": "8ebf34e0fe1a718bd1618da26ab3fbfcfd509deca882e146c311e68713f75049",
+        "boundary.json": "1dec4c2c51a5e17505f2122fa852706a25f89b8b661fd3a7eafbe02b91b3407a"
+      }
+    },
+    {
+      "old_version": "2.4.1.4",
+      "new_version": "2.5.0.14",
+      "old_runtime_image": {
+        "size": 3714760,
+        "sha256": "4a782b7ae2e988c992224c9950f309dc6dacef2b00c288589680d40a30bec265"
+      },
+      "new_runtime_image": {
+        "size": 3808084,
+        "sha256": "5cb266685333d6dd69f0ca7c5c60b1a8592fe346a3ee8918e1335b8006e79904"
+      },
+      "old_code_search_cutoff": "0x60d970",
+      "next_boundary_candidate": {
+        "next_code_search_cutoff": "0x61894c",
+        "anchor": {
+          "name": "vClearInterruptMask",
+          "old_address": "0x0060D962",
+          "new_address": "0x0061893E",
+          "old_size": "14",
+          "new_size": "14",
+          "class": "moved"
+        }
+      },
+      "heuristic_classes": {
+        "unchanged": 148,
+        "moved": 7461,
+        "changed": 478,
+        "removed": 73,
+        "changed-const": 126,
+        "moved-ref": 10
+      },
+      "heuristic_added_regions": 301,
+      "heuristic_added_bytes": 162664,
+      "byte_equal_matches": 2632,
+      "byte_equal_unique_in_both_images_at_least_16_bytes": {
+        "unchanged": 119,
+        "moved": 1697
+      },
+      "candidate_rows_with_repeated_start": 4,
+      "candidate_rows_overlapping_previous_span": 16,
+      "outputs_sha256": {
+        "summary.json": "a061685b2ef2b03742314e159f45cb077a0dd10e4d721ab7d82dc88bb1836189",
+        "functions.tsv": "abc71bc998f2ad8c4a164fcf9b426b206079494a4ea6d15453303a257f269bef",
+        "added.tsv": "4b782cbbe3e882301a7dbd44417f3080a7e2f17180dbe074186a1576d6f42f2a",
+        "addrmap.tsv": "2da7c6f315dab9e1942fe3be0f91441e8e8698595c21e6d477fdc2d40c0a8f04",
+        "strings.tsv": "fd44df655060a98126e301801545863b512ef4c4f095a9ad6b79a41d0b0a0929",
+        "symbols.tsv": "8828d8b05f4b938d7bffc22cd58fd0871d7274c0da1596f2bf9281940089272a",
+        "boundary.json": "0107a242af227c46903637aa00972ce076cdcaa2ddc79e88b361cf2d4299476f"
+      }
+    }
+  ],
+  "objdump": "GNU objdump (GNU Binutils) 2.47.20260726",
+  "stock_bundle_sha256": {
+    "2.3.0.24": "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979",
+    "2.3.2.14": "26b6067665a441b779c47f6b95427b8b4bb5f502aaf527466dadce628aeb00b2",
+    "2.4.0.24": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+    "2.4.1.4": "1706cf2fecf787a101a97e0abeb7646b55a5964cbcf1cb1c2015564d48bbe306",
+    "2.5.0.14": "f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e"
+  },
+  "previous_2_3_2_14_outputs_reproduced": [
+    "added.tsv",
+    "addrmap.tsv",
+    "functions.tsv",
+    "strings.tsv",
+    "summary.json"
+  ],
+  "generation": {
+    "argument_sequence": [
+      "--old-ota",
+      "<old Apollo FWPK>",
+      "--new-ota",
+      "<new Apollo FWPK>",
+      "--old-version",
+      "<old version>",
+      "--new-version",
+      "<new version>",
+      "--symbols",
+      "<seed or previous symbols.tsv>",
+      "--code-end",
+      "<old_code_search_cutoff>",
+      "--out-dir",
+      "<fresh build directory>",
+      "--new-symbols",
+      "<fresh build directory>/symbols.tsv"
+    ],
+    "search_cutoffs": "The display-helper end seeded 2.3.0.24 and 2.3.2.14. Later comparisons used the highest mapped end among old rows below the previous cutoff classified as unchanged, moved, or moved-ref.",
+    "comparison_output": "boundary.json records next_boundary_candidate; generated beside the tool outputs."
+  }
+}
