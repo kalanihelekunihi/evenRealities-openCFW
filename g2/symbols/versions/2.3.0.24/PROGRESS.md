@@ -925,11 +925,45 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   15 commands with show_temp last. cli_register_onboarding_command appears removed; that is left for a later batch.
 - Literal-pool-only rows, with no source change and no cite: DRV_ALSManualSetBrightness (0x4c2bd4) and
   disable_lsdw2_voltage (0x52e570).
-- Assumption: show_temp is registered with 0 parameters (the descriptor matches dispStop's layout).
+- show_temp parameter count: verified 0 at 21:05 CST. The stock .data image (lz77init230.py) holds the descriptor at
+  RAM 0x20004390 = {0x7c41f4 "show_temp", help 0x705e94, handler 0x59ebb9, 0}, the record the display registrar adds last.
 - Tracker (track6-ah): changed-done 292 -> 302, const-done 74 -> 84, const-todo 79 -> 70, changed-todo 176 -> 167,
   removed-todo 21 -> 19, removed-handled 131 -> 133, const-noC 18 -> 17, changed-noC 51 -> 50; added covered
   68 -> 75 of 120.
 - Bar u28 (20:52-20:59 CST, log v230024/bar-u28.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 SAME AS REF u27; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
+## 2026-12-09 21:20 CST: navigation (navigation_ui.c line moves, transport-method seed check, 0x113 no-dim id)
+
+- navigation_ui.c log lines (scratch/nav/pl.py, nu1010.txt / nu230.txt; 284 stock 1010 sites, 288 in 2.3.0.24): lines up
+  to 2501 are unchanged, 2507..2954 move +1, the old 2991 becomes 2999, and 2999 and later move +7. There are four new
+  sites: 2504, 2992, 2993 and 2995. edits/e21a.py wraps 172 G2_FW_SINCE(2, 2, 10, 10, ...) arms, plus the 2.2.10.10-only
+  bare lines 0xb88/0xb8a/0xc4a (2953/2955/3153).
+- Reflash handler (2.3.0.24 body 0x568068..0x56afd8; the functions.tsv row 0x569342/7318 is a wrong split, so the row
+  stays changed-noC):
+  - The switch-response success path logs "set checked index: %d" (2504) before selecting method-1 (0x568290).
+  - Map entry (0x569c42): for walk/bike, log the pending method record (2992) and the seed method (2993). Only when
+    the record equals the seed or is 0: log 2995, select method-1, clear the pending method, and consume an in-flight
+    request (2999). 2.2.10.10 consumed the request and selected the mode unconditionally.
+- navigation_page_event_handler (0x5a3e6c): foreground id 0x113 (Even Hub main) also skips the 50% dim (ours folds it
+  to bic #2 / cmp 0x111).
+- Cited (line moves): navigation_inject_event, navigation_update_rotated_img, mode_inject_event, both rubber-band
+  complete callbacks, navigation_create_rotated_img, trigger_mode_rubber_band_effect, navigation_scroll_anim_complete_cb,
+  navigation_ui_exit_page_handler, navigation_mode_select_page_anim_handler (edits/e21b.py), and
+  navigation_page_event_handler.
+- No code change (literal pools only, scratch/nav/fd2.py): navigation_ui_create_mode_list_page, store_max_map_data,
+  navigation_ui_sync_navigation_info, FUN_0055db4c (2.3.0.24 navigation_free_max_map_buffer 0x563790), FUN_00560054
+  (navigation_set_max_map_data; the 2.3.0.24 row starts at the real prologue 0x5633d8). navigation_ui_create_map_page
+  is callee-todo only because the 1010 row size is short (2482): compared at full length (3540 B), the bodies match
+  apart from the lines.
+- For Kalani's list (not changed here): three navigation_ui.c lines in our 2.2.10.10 build differ from stock 2.2.10.10.
+  Force-calibration ret is 2759 (stock 2771), the startup calibration log is 783 (stock 789), and the state_cb
+  mode-change log is 2269 (stock 2281). The 1010 arms are left unchanged so 1010 stays identical to ref u27; the
+  2.3.0.24 arms use the stock values 2772/789/2281.
+- Tracker (track6-ai): changed-done 302 -> 313, changed-todo 167 -> 156, const-done 84 -> 86, const-todo 70 -> 68.
+- Bar u29 (21:15-21:35 CST, log v230024/bar-u29.log, TOOLCHECK line first: tools/build clean at 0059a5613,
   default build unchanged): 922 SAME AS REF u27; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS REF u27; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).

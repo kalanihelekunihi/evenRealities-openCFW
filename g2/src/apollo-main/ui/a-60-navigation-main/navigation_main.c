@@ -20,6 +20,7 @@
 #define DEVICE_ROLE_SINGLE          2u   /* role 2: input events are not forwarded */
 #define SYSTEM_ALERT_APP_ID         0x21u
 #define NAV_FG_NO_DIM_APP_ID_922    0x111u /* 2.2.9.22 0x59dc92: second foreground id that does not dim */
+#define NAV_FG_NO_DIM_APP_ID_230    0x113u /* 2.3.0.24 0x5a3ef6: Even Hub main does not dim either */
 
 enum {
     PAGE_EVENT_INPUT_0A          = 0x0a,
@@ -185,6 +186,7 @@ extern void menu_display_restore_468c92(void);
 #endif
 
 /* 2.2.9.22 0x59dc10 navigation_page_event_handler: 0x111 does not dim, exit-in-progress LEAVE path, wake on double click. */
+/* 2.3.0.24 stock navigation_page_event_handler 0x5a3e6c. */
 uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager, uint32_t event, const uint32_t *data)
 {
     (void)unused;
@@ -205,6 +207,9 @@ uint32_t navigation_page_event_handler_585ce0(uint32_t unused, uint32_t manager,
         if (g2_navigation_page_root_20074718 != NULL && foreground_id != 0u && foreground_id != SYSTEM_ALERT_APP_ID
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
             && foreground_id != NAV_FG_NO_DIM_APP_ID_922
+#endif
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+            && foreground_id != NAV_FG_NO_DIM_APP_ID_230
 #endif
             ) {
             log_line(page_event_fn, 4u, G2_FW_SINCE(2, 2, 9, 22, 0x8au, 0x88u), 0x10000000u, opa_50_msg, opa_50_msg_short);
