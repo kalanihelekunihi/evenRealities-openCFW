@@ -112,6 +112,7 @@ void even_ai_layout_refresh(void) {
     even_ai_relayout_dialogs();
 }
 
+/* 2.3.0.24 0x4fc7fc (even_ai_deinit_text_stream_service): 28-byte stream-state clear and the ui_even_ai.c line move. */
 void even_ai_deinit_text_stream_service(void) {
     if (audio_even_ai_text_stream_handle_20074c04 != 0u) {
         text_stream_destroy(TEXT_STREAM);
@@ -119,11 +120,11 @@ void even_ai_deinit_text_stream_service(void) {
         g2_even_ai_current_streaming_node = NULL;
         g2_even_ai_stream_flag = 0u;
         if (audio_log_flags() & 2u)
-            audio_log_extended(3u, module_tag, source_file, deinit_fn, 0x156u, deinit_msg);
+            audio_log_extended(3u, module_tag, source_file, deinit_fn, G2_FW_SINCE(2, 3, 0, 24, 0x155u, 0x156u), deinit_msg);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x0c000000u, deinit_short, deinit_short);
     }
-    (void)aeabi_memset_43c0e4(audio_even_ai_stream_display_state_20073a1c, 0x20u, 0);
+    (void)aeabi_memset_43c0e4(audio_even_ai_stream_display_state_20073a1c, G2_FW_SINCE(2, 3, 0, 24, 0x1cu, 0x20u), 0);
 }
 
 uint8_t *even_ai_text_stream_service_get(void) {
@@ -131,19 +132,20 @@ uint8_t *even_ai_text_stream_service_get(void) {
 }
 
 /* question != 0 streams into the question label, else into the answer label. */
+/* 2.3.0.24 0x4fc87c (even_ai_stream_init_from_service): 28-byte stream-state clear and the ui_even_ai.c line move. */
 void even_ai_stream_init_from_service(uint8_t question) {
     g2_even_ai_stream_state_t *st = STREAM_STATE;
 
     if (audio_even_ai_text_stream_handle_20074c04 == 0u ||
         g2_even_ai_current_streaming_node == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, init_fn, 0x17fu, null_msg);
+            audio_log_extended(1u, module_tag, source_file, init_fn, G2_FW_SINCE(2, 3, 0, 24, 0x17eu, 0x17fu), null_msg);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x04000000u, null_short, null_short);
         return;
     }
     if (st->phase != 1u)
-        (void)aeabi_memset_43c0e4(st, 0x20u, 0);
+        (void)aeabi_memset_43c0e4(st, G2_FW_SINCE(2, 3, 0, 24, 0x1cu, 0x20u), 0);
     st->phase = 1u;
     st->kind = question != 0u ? 1u : 2u;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -160,16 +162,20 @@ void even_ai_stream_init_from_service(uint8_t question) {
 }
 
 /* End of the visible text: an answer waits in phase 2 for the finish
- * animation (or its 5 s timeout), a question simply stops. */
+ * animation (or its 5 s timeout), a question simply stops. 2.3.0.24 drops the
+ * timeout and its finish_tick store. */
 static inline void stream_answer_finished(g2_even_ai_stream_state_t *st) {
     st->phase = 2u;
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
     st->finish_tick = even_ai_tick_get();
+#endif
     if (audio_even_ai_ready_state_2006f138[9] == 1u)
         (void)even_ai_animation_show_phase_5537cc(0u);
     else
         even_ai_animation_hide_all_55389a();
 }
 
+/* 2.3.0.24 0x4fc91e (even_ai_stream_on_auto_reflash): no finish timeout or finish_tick stores, common timer 60000 ms, ui_even_ai.c lines. */
 void even_ai_stream_on_auto_reflash(void) {
     g2_even_ai_stream_state_t *st = STREAM_STATE;
 
@@ -179,7 +185,7 @@ void even_ai_stream_on_auto_reflash(void) {
     if (audio_even_ai_text_stream_handle_20074c04 == 0u ||
         g2_even_ai_current_streaming_node == NULL) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(1u, module_tag, source_file, reflash_fn, 0x19au, null_msg);
+            audio_log_extended(1u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x199u, 0x19au), null_msg);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x04000000u, null_short, null_short);
         st->phase = 0u;
@@ -188,9 +194,14 @@ void even_ai_stream_on_auto_reflash(void) {
 
     uint32_t now = even_ai_tick_get();
     if (st->phase == 2u) {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        /* 2.3.0.24: only the ready flag ends phase 2 (no 5 s finish timeout). */
+        if (st->kind == 2u && audio_even_ai_ready_state_2006f138[0xc] == 1u) {
+#else
         if (st->kind == 2u &&
             (audio_even_ai_ready_state_2006f138[0xc] == 1u ||
              (st->finish_tick != 0u && now - st->finish_tick > 5000u))) {
+#endif
             st->phase = 0u;
             service_even_ai_fn_00498310(2u);
         }
@@ -209,7 +220,7 @@ void even_ai_stream_on_auto_reflash(void) {
         if (now - st->wait_tick < (uint32_t)audio_even_ai_stream_interval_get_4e550a() * 12u)
             goto out;
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, reflash_fn, 0x1c6u, wait_msg,
+            audio_log_extended(2u, module_tag, source_file, reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x1c1u, 0x1c6u), wait_msg,
                                st->step_count, st->chunk_size);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x08800000u, wait_short, wait_short, st->step_count,
@@ -234,7 +245,7 @@ void even_ai_stream_on_auto_reflash(void) {
         if (node->question_label != NULL &&
             audio_terminal_ui_object_valid_43e2ea(node->question_label) != 0u) {
             audio_lv_label_text_49942e(node->question_label, text);
-            (void)audio_even_ai_common_timer_start_4e2e62(8000u);
+            (void)audio_even_ai_common_timer_start_4e2e62(G2_FW_SINCE(2, 3, 0, 24, 60000u, 8000u));
             even_ai_node_stream_state_init(node, 1u, text_stream_current_length(TEXT_STREAM));
             if (g2_even_ai_dialogs.total_chars > EVEN_AI_CHAR_WINDOW)
                 even_ai_manage_char_window();
@@ -242,7 +253,7 @@ void even_ai_stream_on_auto_reflash(void) {
     } else if (st->kind == 2u && node->answer_label != NULL &&
                audio_terminal_ui_object_valid_43e2ea(node->answer_label) != 0u) {
         audio_lv_label_text_49942e(node->answer_label, text);
-        (void)audio_even_ai_common_timer_start_4e2e62(10000u);
+        (void)audio_even_ai_common_timer_start_4e2e62(G2_FW_SINCE(2, 3, 0, 24, 60000u, 10000u));
         even_ai_node_stream_state_init(node, 0u, text_stream_current_length(TEXT_STREAM));
         if (g2_even_ai_dialogs.total_chars > EVEN_AI_CHAR_WINDOW)
             even_ai_manage_char_window();
@@ -274,6 +285,7 @@ out:
 }
 
 /* Peer sync: jump the local stream to the length the stream owner shows. */
+/* 2.3.0.24 0x4fcbf2 (even_ai_stream_phase_update): the finish_tick store is gone. */
 void even_ai_stream_phase_update(uint8_t kind, uint16_t length) {
     g2_even_ai_stream_state_t *st = STREAM_STATE;
 
@@ -338,10 +350,11 @@ int32_t even_ai_stream_event_forward(uint32_t code, const g2_lv_event_t *e) {
     return 0;
 }
 
+/* 2.3.0.24 0x4fcdfa (EvenAI_InputEventWarp): only the ui_even_ai.c log line moves. */
 int32_t EvenAI_InputEventWarp(const uint8_t *raw, uint32_t len) {
     if (raw == NULL || len == 0u) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, warp_fn, 0x2b0u, warp_msg);
+            audio_log_extended(2u, module_tag, source_file, warp_fn, G2_FW_SINCE(2, 3, 0, 24, 0x2a8u, 0x2b0u), warp_msg);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x08000000u, warp_short, warp_short);
         return -1;

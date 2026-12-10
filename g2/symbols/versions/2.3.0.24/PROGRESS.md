@@ -1007,7 +1007,7 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   48 NEWEMPTY); 1010 SAME AS REF u30; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
-## 2026-12-09 22:55 CST: BLE central (event ids 0xba..0xcd +1, CPARAM link-open/peer-update logic, app_ble_central.c lines)
+## 2026-12-09 22:50 CST: BLE central (event ids 0xba..0xcd +1, CPARAM link-open/peer-update logic, app_ble_central.c lines)
 
 - Event ids. 2.3.0.24 inserts one event id at 0xba (the slow fallback WSF timer that p-04 already implements as
   EVT_SLOW_FALLBACK_TIMER, posted to the slave handler and handled by APP_ConnectParamHandler), so every app event
@@ -1067,13 +1067,68 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   mismatches from boundary splits). Four removed-todo rows became removed-handled only because their files now carry
   a 2.3.0.24 guard: _bleMasterGetCB (still present in 2.3.0.24, string refs at 0x4b1770/0x4b17b8),
   APP_BleSceneRetryReset (FUN_004b3f14; still present, ref 0x4b4948): tracker pairing gaps, not real removals,
-  their bodies covered by the line map. FUN_004b3d18 and FUN_004b46ae flipped the same way and are not checked yet.
+  their bodies covered by the line map. FUN_004b3d18 and FUN_004b46ae flipped the same way; checked against stock
+  2.3.0.24 at 23:00 (see the even_ai section): both are still present, so all four are pairing gaps.
 - Tracker (track6-al vs track6-aj): changed-done 325 -> 341, changed-todo 146 -> 131, changed-noC 48 -> 47,
   const-done 87 -> 94 (const-todo 68 -> 61: _SetRingLinkState, _masterMaybeNotifyRingConnectFailure,
   APP_MasterSetTargetAddrName, FUN_004a3d80 by line pairs; PB_TxEncodeNotifySecAuth 186->187,
   PB_TxEncodeNotifyRingConnectInfo and FUN_004d1830 187->188 by event pairs), removed-handled 133 -> 137
   (removed-todo 19 -> 15, see above).
 - Bar u33 (22:43-22:49 CST, log v230024/bar-u33.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
+## 2026-12-09 23:08 CST: even_ai (stream state 0x20 -> 0x1c, finish timeout removed, 60000 ms timers, ui_even_ai.c lines)
+
+- Heading fix: the BLE central section above was committed at 22:50 CST (164d81401), not 22:55; heading corrected.
+- Removed-row check (central batch follow-up). Both rows still exist in stock 2.3.0.24, so neither is a removal:
+  - FUN_004b3d18 (1010, 368 B): 2.3.0.24 0x4b4720 (getter ldr 0x2007758c / ldrb #85 / bx, then the
+    APP_MasterResetRetryConnectCnt wrapper and APP_BleScanRetryReset/Inc; string refs 0x4b475a, 0x4b4766, 0x4b47e0,
+    0x4b4802, 0x4b4838, 0x4b4844). The functions.tsv row APP_MasterResetRetryConnectCnt at 0x4b47b4 is a mis-split
+    (row left unedited). movchk2: its 3 consts all pair.
+  - FUN_004b46ae (1010, 550 B): 2.3.0.24 0x4b50b6 (getter ldr 0x200783e1 / ldrb / bx, then ble_ring_cparam_post at
+    0x4b50e0 posting 0xc1, and the wear hook at 0x4b5140 with the flag stores ported in 164d81401). Lines 3804 -> 3887
+    and 3808 -> 3891 match map.json; the "204" const is literal-pool noise.
+  - So the four central-batch removed-handled flips (_bleMasterGetCB, FUN_004b3f14/APP_BleSceneRetryReset,
+    FUN_004b3d18, FUN_004b46ae) count through the file-guard heuristic only. The close-out lists them separately and
+    does not count them as done.
+- Stream display state (RAM 0x20073a1c in our layout; stock 1010 0x20075aec, 230 0x20076bf8).
+  The 2.3.0.24 image clears 28 bytes instead of 32 in even_ai_stop_current_streaming, even_ai_deinit_text_stream_service and
+  even_ai_stream_init_from_service, and even_ai_stream_on_auto_reflash / even_ai_stream_phase_update no longer read or
+  store the word at +0x1c (finish_tick). The phase-2 exit is now only the ready flag (state +0xc == 1); the 5 s
+  "finish_tick != 0 && now - finish_tick > 5000" fallback and the three finish_tick stores (two in on_auto_reflash,
+  one in phase_update) are gone. The layout change lands in this one commit: the struct drops finish_tick for
+  2.3.0.24 (ui_even_ai_internal.h, size G2_FW_SINCE(2, 3, 0, 24, 0x1c, 0x20)), the storage
+  (drivers/display/even-ai/even_ai_stream_display_state_ram.c) and the extern in even_ai_stop_current_streaming_4e557c.c
+  shrink to match, all three clears use 0x1c, and the timeout/stores are #if'd out. 2.2.10.10 and older keep 0x20.
+- Timers: the async update (2.3.0.24 0x4f92b6, our audio_even_ai_ready_4e20f2) starts the even_ai timers with 60000
+  ms instead of 8000 (action 3, text) and 10000 (actions 5/6, reply/skill); the stream reflash starts the common timer
+  with 60000 instead of 8000 (question) and 10000 (answer). Action 7 keeps even_ai_action7_timeout_ms (10000/3000).
+- Lines: all 22 ui_even_ai.c log sites move (pmap format alignment, scratch/evenai/maps.json): 307->306, 328->327,
+  342->341, 383->382, 410->409, 454->449, 688->680, 1262->1254, 1353->1345, 1362->1354, 1444->1436, 1580->1572,
+  1678->1670, 1859->1851, 2011->2003, 2026->2018, 2056->2048, 2162->2154, 2172->2164, 2185->2177, 2213->2205,
+  2537->2529. even_ai.c, even_ai_timer.c and pb_service_even_ai.c lines do not move.
+- Stock diffs (scratch/evenai/fdx.py, normalized instruction diff 1010 vs 230, rows.txt): apart from the items above
+  every even_ai row differs only in callee addresses, the ui_even_ai.c path string (G2_STOCK_ROOT) and literal pools
+  after the return (show/hide_listening_text and manage_char_window grow by pool padding only).
+- Cites (function starts, each checked with fdx): even_ai_async_update_data 0x4f92b6, even_ai_init_text_stream_service
+  0x4fc722, even_ai_stop_current_streaming 0x4fc780, even_ai_deinit_text_stream_service 0x4fc7fc,
+  even_ai_stream_init_from_service 0x4fc87c, even_ai_stream_on_auto_reflash 0x4fc91e, even_ai_stream_phase_update
+  0x4fcbf2, EvenAI_InputEventWarp 0x4fcdfa, even_ai_manage_char_window 0x4fd2d4, even_ai_show_listening_text 0x4fd3c6,
+  even_ai_hide_listening_text 0x4fd430, even_ai_add_question 0x4fd4aa, even_ai_gray_question 0x4fd69c,
+  even_ai_add_answer 0x4fd748, even_ai_create_dialog_node 0x4fdb46, even_ai_answer_text_reflash 0x4fdce4,
+  even_ai_ui_reflash 0x4fde3c, even_ai_page_init 0x4fe3c8.
+- reviewed.tsv (pool-only, code identical up to the return): even_ai_reflash_event_handler 0x4f9cce,
+  EvenAI_ui_event_handler 0x4f9e2c, even_ai_heartbeat_timer_mgr_process_timeout 0x4fa2e2.
+- Objdump checks (our 2.3.0.24 build, qb-a86): the three clears pass #28; on_auto_reflash and phase_update have no
+  [#28] access and no 5001 compare; on_auto_reflash and audio_even_ai_ready_4e20f2 load #60000; every compiled line
+  immediate in the 18 cited functions is the 2.3.0.24 value listed above.
+- AUDM_appRelease (consts 72->77, 77->82, 84->89, 88->93) is the audio manager, not even_ai; left for the remaining
+  buckets.
+- Tracker (track6-am vs track6-al): changed-done 341 -> 351, changed-todo 131 -> 123, changed-noC 47 -> 45,
+  const-done 94 -> 104, const-todo 61 -> 51. No removed-handled change, so no heuristic-only flips in this batch.
+- Bar u34 (23:02-23:08 CST, log v230024/bar-u34.log, TOOLCHECK line first: tools/build clean at 0059a5613,
   default build unchanged): 922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).

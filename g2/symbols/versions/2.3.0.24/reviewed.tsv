@@ -90,3 +90,6 @@ new_address	name	verdict	note
 0x00467458	DispStartBlocking_TimerCb	removed row: found at 0x467458	same code as 2.2.10.10 0x45ea7a (fdiff230: pool data only; line 695 unchanged); ours disp_start_blocking.c needs no change
 0x00468A24	uart_tf_tick_while_rx_sem	ported	same code as 2.2.10.10 0x460208 (fdiff230: pool data only); ours g2c_untested_leaves.c needs no change
 0x00469390	_MasterInputEventDataCmd_Listener	ported	interior of _MasterInputEventDataCmd_Listener 0x4692e0..0x4694b4 (false BL-target split); same code as 2.2.10.10 0x460ab8 (fdiff230), lines +6 in send_begin3.c
+0x004F9CCE	even_ai_reflash_event_handler	equivalent	same code as 2.2.10.10 0x4f8532 (fdx: the only differences are the literal pool after the return, RAM and string addresses); ours even_ai_page_events.c needs no change
+0x004F9E2C	EvenAI_ui_event_handler	equivalent	same code as 2.2.10.10 0x4f8690 (fdx: the only differences are the literal pool after the return at 0x4f9f56); no C body (changed-noC), nothing to port
+0x004FA2E2	even_ai_heartbeat_timer_mgr_process_timeout	equivalent	same code as 2.2.10.10 0x4f8b46 (fdx: the only differences are the literal pool after the return at 0x4fa330); no C body (changed-noC), nothing to port

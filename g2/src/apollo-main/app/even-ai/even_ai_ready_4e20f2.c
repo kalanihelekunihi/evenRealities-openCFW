@@ -121,6 +121,7 @@ static void put_text(uint8_t *state, const uint8_t *event,
     }
 }
 
+/* 2.3.0.24 0x4f92b6 (even_ai_async_update_data): the text (action 3) and reply/skill (actions 5, 6) timers run 60000 ms; the log lines are unchanged. */
 void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
     uint8_t *event = audio_even_ai_service_state_2006ed10;
     uint8_t *state = audio_even_ai_ready_state_2006f138;
@@ -206,7 +207,7 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
                   read16(event + 0x16u), 3u,
                   (uint32_t)(uintptr_t)(event + 0x18u), 0);
         audio_even_ai_state_lock_4e1fa6();
-        audio_even_ai_timer_start_all_4e31a0(8000u);
+        audio_even_ai_timer_start_all_4e31a0(G2_FW_SINCE(2, 3, 0, 24, 60000u, 8000u));
         if (state[0] == 1u || state[0] == 4u) {
             const uint8_t *pending = (const uint8_t *)(uintptr_t)
                 audio_text_stream_pending_text_552ce8(text_handle());
@@ -279,7 +280,7 @@ void audio_even_ai_ready_4e20f2(uint32_t no_reply) {
                   final_text, final_short, event[0x12],
                   read16(event + 0x16u), 3u, event + 0x18u);
         audio_even_ai_state_lock_4e1fa6();
-        audio_even_ai_timer_start_all_4e31a0(10000u);
+        audio_even_ai_timer_start_all_4e31a0(G2_FW_SINCE(2, 3, 0, 24, 60000u, 10000u));
         if (state[0] != action) {
             if (action == 5u)
                 log_event(3u, G2_FW_SINCE(2, 2, 9, 22, 0x1b7u, 0x1aau), 0x0c000000u, stop_text, stop_short,

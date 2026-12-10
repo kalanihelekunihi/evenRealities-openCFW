@@ -15,6 +15,7 @@ static const char message[] = "Failed to initialize Even AI text stream service"
 static const char short_message[] =
     "[even_ai.ui]Failed to initialize Even AI text stream service";
 
+/* 2.3.0.24 0x4fc722 (even_ai_init_text_stream_service): only the ui_even_ai.c log line moves. */
 void audio_even_ai_init_text_stream_4e551e(void) {
     if (audio_even_ai_text_stream_handle_20074c04 != 0u)
         return;
@@ -22,7 +23,7 @@ void audio_even_ai_init_text_stream_4e551e(void) {
     if (audio_even_ai_text_stream_handle_20074c04 != 0u)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module, path, function, 0x133u, message);
+        audio_log_extended(1u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x132u, 0x133u), message);
     uint32_t flags = audio_log_flags();
     if ((flags & 1u) || (!(flags & 1u) && (audio_log_flags() & 4u)))
         (void)compressed_log_output(0x04000000u, short_message, short_message);

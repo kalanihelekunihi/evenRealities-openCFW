@@ -236,6 +236,7 @@ static int obj_ok(void *obj)
  * (dropping the oldest when five exist). compact moves the label next to the
  * icon. Returns 1 when a new answer was built or the node allocation failed,
  * 0 when text is NULL or an existing label was updated. */
+/* 2.3.0.24 0x4fd748 (even_ai_add_answer): only the ui_even_ai.c log line moves. */
 uint32_t even_ai_add_answer(const char *text, const void *icon, uint8_t bar_value,
                             uint8_t new_dialog, uint8_t compact)
 {
@@ -267,7 +268,7 @@ uint32_t even_ai_add_answer(const char *text, const void *icon, uint8_t bar_valu
         }
         node = even_ai_create_dialog_node();
         if (node == NULL) {
-            EVEN_AI_LOG(1u, add_answer_fn, G2_FW_SINCE(2, 2, 9, 22, 0x68eu, 0x68du), 0x04000000u, create_failed, create_failed_short);
+            EVEN_AI_LOG(1u, add_answer_fn, G2_FW_SINCE(2, 3, 0, 24, 0x686u, G2_FW_SINCE(2, 2, 9, 22, 0x68eu, 0x68du)), 0x04000000u, create_failed, create_failed_short);
             return 1u;
         }
         even_ai_dialog_index_set(node);
@@ -379,6 +380,7 @@ void even_ai_relayout_dialogs(void)
 }
 
 /* Take the first free slot of the five-node pool, zeroed and marked busy. */
+/* 2.3.0.24 0x4fdb46 (even_ai_create_dialog_node): only the ui_even_ai.c log line moves. */
 g2_even_ai_dialog_node_t *even_ai_create_dialog_node(void)
 {
     for (uint8_t i = 0u; i < EVEN_AI_POOL_SIZE; i++) {
@@ -390,7 +392,7 @@ g2_even_ai_dialog_node_t *even_ai_create_dialog_node(void)
             return node;
         }
     }
-    EVEN_AI_LOG(1u, create_node_fn, G2_FW_SINCE(2, 2, 9, 22, 0x743u, 0x741u), 0x04000000u, pool_exhausted, pool_exhausted_short);
+    EVEN_AI_LOG(1u, create_node_fn, G2_FW_SINCE(2, 3, 0, 24, 0x73bu, G2_FW_SINCE(2, 2, 9, 22, 0x743u, 0x741u)), 0x04000000u, pool_exhausted, pool_exhausted_short);
     return NULL;
 }
 
@@ -459,6 +461,7 @@ g2_even_ai_dialog_node_t *even_ai_dialog_get(uint8_t index)
 
 /* Reply text: either shown at once from the text stream (direct mode) or an
  * empty answer is created and filled by the streaming service. */
+/* 2.3.0.24 0x4fdce4 (even_ai_answer_text_reflash): only the ui_even_ai.c log lines move. */
 void even_ai_answer_text_reflash(void)
 {
     char text[TEXT_BUF_LEN + 3u];
@@ -468,7 +471,7 @@ void even_ai_answer_text_reflash(void)
     aeabi_memset_43c0e4(text, TEXT_BUF_LEN, 0);
     audio_queue_copy_bytes(text, SERVICE_TEXT, SERVICE_TEXT_LEN);
     if (SERVICE_DIRECT != 0u) {
-        EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7eau, 0x7e8u), 0x0c000000u, reply_direct, reply_direct_short);
+        EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x7e2u, G2_FW_SINCE(2, 2, 9, 22, 0x7eau, 0x7e8u)), 0x0c000000u, reply_direct, reply_direct_short);
         audio_even_ai_state_lock_4e1fa6();
         if (even_ai_add_answer(audio_text_stream_pending_text_552ce8(
                                    audio_even_ai_text_stream_handle_20074c04),
@@ -478,7 +481,7 @@ void even_ai_answer_text_reflash(void)
         even_ai_layout_refresh();
         return;
     }
-    EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x7dbu, 0x7d9u), 0x0c000000u, reply_stream, reply_stream_short);
+    EVEN_AI_LOG(3u, answer_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x7d3u, G2_FW_SINCE(2, 2, 9, 22, 0x7dbu, 0x7d9u)), 0x0c000000u, reply_stream, reply_stream_short);
     if (even_ai_add_answer(empty_text, NULL, 0xffu, 0u, 0u) != 0u)
         (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_REPLY);
     g2_even_ai_current_streaming_node = g2_even_ai_dialogs.tail;
@@ -514,6 +517,7 @@ static void error_answer(const char *key, const void *icon, uint8_t compact)
 /* Redraw the page for the current service mode. The page argument is unused
  * by the stock code. */
 /* 2.2.9.22 0x4f9e24: empty-ASK drop (line 0x872) and lines 0x808/0x87c/0x889/0x8a5. */
+/* 2.3.0.24 0x4fde3c (even_ai_ui_reflash): only the ui_even_ai.c log lines move. */
 void even_ai_ui_reflash(void *page)
 {
     (void)page;
@@ -523,7 +527,7 @@ void even_ai_ui_reflash(void *page)
     switch (SERVICE_MODE) {
     case EVEN_AI_MODE_WAKE:
         if (SERVICE_SUB == 1u)
-            EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x808u, 0x806u), 0x0c000000u, wake_up, wake_up_short);
+            EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x800u, G2_FW_SINCE(2, 2, 9, 22, 0x808u, 0x806u)), 0x0c000000u, wake_up, wake_up_short);
         else if (SERVICE_SUB != 2u)
             return;
         if (g2_even_ai_dialogs.count == 0u)
@@ -540,12 +544,12 @@ void even_ai_ui_reflash(void *page)
         const char *text = audio_text_stream_pending_text_552ce8(audio_even_ai_text_stream_handle_20074c04);
         if (text == NULL || text[0] == '\0') {
             audio_even_ai_state_unlock_4e1fbe();
-            EVEN_AI_LOG(2u, ui_reflash_fn, 0x872u, 0x08000000u, ask_empty, ask_empty_short);
+            EVEN_AI_LOG(2u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x86au, 0x872u), 0x08000000u, ask_empty, ask_empty_short);
             return;
         }
         if (SERVICE_DIRECT == 0u) {
             audio_even_ai_state_unlock_4e1fbe();
-            EVEN_AI_LOG(3u, ui_reflash_fn, 0x87cu, 0x0c000000u, ask_stream, ask_stream_short);
+            EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x874u, 0x87cu), 0x0c000000u, ask_stream, ask_stream_short);
             if (even_ai_add_question(empty_text, 0u) != 0u)
                 (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_ASK);
             g2_even_ai_current_streaming_node = g2_even_ai_dialogs.tail;
@@ -554,7 +558,7 @@ void even_ai_ui_reflash(void *page)
             even_ai_stream_on_auto_reflash();
             return;
         }
-        EVEN_AI_LOG(3u, ui_reflash_fn, 0x889u, 0x0c000000u, ask_direct, ask_direct_short);
+        EVEN_AI_LOG(3u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x881u, 0x889u), 0x0c000000u, ask_direct, ask_direct_short);
         if (even_ai_add_question(text, 0u) != 0u)
             (void)even_ai_animation_show_phase_5537cc(EVEN_AI_PHASE_ASK);
         audio_even_ai_state_unlock_4e1fbe();
@@ -589,7 +593,7 @@ void even_ai_ui_reflash(void *page)
             even_ai_gray_question((uint8_t)(g2_even_ai_dialogs.count - 1u));
             return;
         }
-        EVEN_AI_LOG(2u, ui_reflash_fn, G2_FW_SINCE(2, 2, 9, 22, 0x8a5u, 0x896u), 0x08000000u, analyse_none, analyse_none_short);
+        EVEN_AI_LOG(2u, ui_reflash_fn, G2_FW_SINCE(2, 3, 0, 24, 0x89du, G2_FW_SINCE(2, 2, 9, 22, 0x8a5u, 0x896u)), 0x08000000u, analyse_none, analyse_none_short);
         return;
 
     case EVEN_AI_MODE_REPLY:
@@ -681,6 +685,7 @@ void even_ai_ui_reflash(void *page)
  * frame (shifted 8 px towards the wearer's side, -8 on device role 1), the
  * scrollable dialog container and the centred "listening" label, then place
  * the four animation presets at the bottom of the frame. */
+/* 2.3.0.24 0x4fe3c8 (even_ai_page_init): only the ui_even_ai.c log line moves. */
 void even_ai_page_init(void *page)
 {
     g2_even_ai_dialogs_t *d = &g2_even_ai_dialogs;
@@ -768,7 +773,7 @@ void even_ai_page_init(void *page)
 
     if (text_stream_animation_presets_init(root, 1u) != 0) {
         if ((audio_log_flags() & 2u) != 0u)
-            audio_log_extended(2u, module_tag, source_file, page_init_fn, G2_FW_SINCE(2, 2, 9, 22, 0x9e9u, 0x9dau), anim_init_failed);
+            audio_log_extended(2u, module_tag, source_file, page_init_fn, G2_FW_SINCE(2, 3, 0, 24, 0x9e1u, G2_FW_SINCE(2, 2, 9, 22, 0x9e9u, 0x9dau)), anim_init_failed);
         if ((audio_log_flags() & 1u) != 0u || (audio_log_flags() & 4u) != 0u)
             (void)compress_log_output(0x08000000u, anim_init_failed_short, anim_init_failed_short);
         return;

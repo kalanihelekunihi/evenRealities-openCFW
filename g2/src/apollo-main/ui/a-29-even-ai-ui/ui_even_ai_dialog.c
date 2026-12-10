@@ -260,6 +260,7 @@ void even_ai_node_stream_state_update(g2_even_ai_dialog_node_t *node) {
     node->answer_chars = 0u;
 }
 
+/* 2.3.0.24 0x4fd2d4 (even_ai_manage_char_window): only the ui_even_ai.c log line moves. */
 void even_ai_manage_char_window(void) {
     g2_even_ai_dialogs_t *d = &g2_even_ai_dialogs;
     uint16_t removed = 0u;
@@ -276,7 +277,7 @@ void even_ai_manage_char_window(void) {
     if (removed == 0u)
         return;
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module_tag, source_file, window_fn, 0x4eeu, window_msg, removed,
+        audio_log_extended(3u, module_tag, source_file, window_fn, G2_FW_SINCE(2, 3, 0, 24, 0x4e6u, 0x4eeu), window_msg, removed,
                            d->total_chars);
     if (LOG_COMPRESSED())
         (void)compress_log_output(0x0c800000u, window_short, window_short, removed,
@@ -302,6 +303,7 @@ void even_ai_listening_visibility_set(uint8_t arg) {
     d->answer_chars = 0u;
 }
 
+/* 2.3.0.24 0x4fd3c6 (even_ai_show_listening_text): only the ui_even_ai.c log line moves. */
 void even_ai_show_listening_text(void) {
     void *label = g2_even_ai_dialogs.label_listening;
 
@@ -310,11 +312,12 @@ void even_ai_show_listening_text(void) {
         return;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module_tag, source_file, show_fn, 0x549u, listening_msg);
+        audio_log_extended(1u, module_tag, source_file, show_fn, G2_FW_SINCE(2, 3, 0, 24, 0x541u, 0x549u), listening_msg);
     if (LOG_COMPRESSED())
         (void)compress_log_output(0x04000000u, listening_short, listening_short);
 }
 
+/* 2.3.0.24 0x4fd430 (even_ai_hide_listening_text): only the ui_even_ai.c log line moves. */
 void even_ai_hide_listening_text(void) {
     void *label = g2_even_ai_dialogs.label_listening;
 
@@ -323,7 +326,7 @@ void even_ai_hide_listening_text(void) {
         return;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(1u, module_tag, source_file, hide_fn, 0x552u, listening_msg);
+        audio_log_extended(1u, module_tag, source_file, hide_fn, G2_FW_SINCE(2, 3, 0, 24, 0x54au, 0x552u), listening_msg);
     if (LOG_COMPRESSED())
         (void)compress_log_output(0x04000000u, listening_short, listening_short);
 }
@@ -340,6 +343,7 @@ void even_ai_listening_text_toggle(void) {
  * answer objects are deleted; otherwise a new dialog is created (dropping the
  * oldest when five exist). Returns 1 when a label was created or on failure. */
 /* 2.2.9.22 even_ai_add_question 0x4F9492: a new question label is first set to "" (0x4f95e0). */
+/* 2.3.0.24 0x4fd4aa (even_ai_add_question): only the ui_even_ai.c log line moves. */
 uint32_t even_ai_add_question(const char *text, uint8_t new_dialog) {
     if (text == NULL)
         return 0u;
@@ -380,7 +384,7 @@ uint32_t even_ai_add_question(const char *text, uint8_t new_dialog) {
         node = even_ai_create_dialog_node();
         if (node == NULL) {
             if (audio_log_flags() & 2u)
-                audio_log_extended(1u, module_tag, source_file, add_fn, 0x5a4u, create_msg);
+                audio_log_extended(1u, module_tag, source_file, add_fn, G2_FW_SINCE(2, 3, 0, 24, 0x59cu, 0x5a4u), create_msg);
             if (LOG_COMPRESSED())
                 (void)compress_log_output(0x04000000u, create_short, create_short);
             return 1u;
@@ -411,12 +415,13 @@ uint32_t even_ai_add_question(const char *text, uint8_t new_dialog) {
     return 1u;
 }
 
+/* 2.3.0.24 0x4fd69c (even_ai_gray_question): only the ui_even_ai.c log line moves. */
 void even_ai_gray_question(uint8_t index) {
     g2_even_ai_dialogs_t *d = &g2_even_ai_dialogs;
 
     if (index >= d->count) {
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, module_tag, source_file, gray_fn, G2_FW_SINCE(2, 2, 9, 22, 0x62cu, 0x62bu), gray_msg, index,
+            audio_log_extended(2u, module_tag, source_file, gray_fn, G2_FW_SINCE(2, 3, 0, 24, 0x624u, G2_FW_SINCE(2, 2, 9, 22, 0x62cu, 0x62bu)), gray_msg, index,
                                d->count);
         if (LOG_COMPRESSED())
             (void)compress_log_output(0x08800000u, gray_short, gray_short, index, d->count);

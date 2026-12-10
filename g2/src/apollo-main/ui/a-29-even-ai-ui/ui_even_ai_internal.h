@@ -56,9 +56,13 @@ typedef struct {
     uint8_t wait_sync;                   /* +0x14 */
     uint8_t pad15[3];
     uint32_t wait_tick;                  /* +0x18 */
-    uint32_t finish_tick;                /* +0x1c */
+#if !G2_FW_AT_LEAST(2, 3, 0, 24)
+    uint32_t finish_tick;                /* +0x1c (2.3.0.24 drops it with the 5 s finish timeout) */
+#endif
 } g2_even_ai_stream_state_t;
-_Static_assert(sizeof(g2_even_ai_stream_state_t) == 0x20u, "stream state");
+/* 2.3.0.24 clears 0x1c bytes (memset 28 in even_ai_stop_current_streaming and friends). */
+#define G2_EVEN_AI_STREAM_STATE_SIZE G2_FW_SINCE(2, 3, 0, 24, 0x1cu, 0x20u)
+_Static_assert(sizeof(g2_even_ai_stream_state_t) == G2_EVEN_AI_STREAM_STATE_SIZE, "stream state");
 
 /* Height cache at RAM 0x20073f04 for the newest dialog. */
 typedef struct {
@@ -77,7 +81,7 @@ _Static_assert(sizeof(g2_even_ai_layout_cache_t) == 0x10u, "layout cache");
 #define EVEN_AI_SYNC_APP 7u              /* sync interface app id */
 
 extern g2_even_ai_dialogs_t g2_even_ai_dialogs;             /* RAM 0x200739fc */
-extern uint8_t audio_even_ai_stream_display_state_20073a1c[0x20]; /* RAM 0x20073a1c */
+extern uint8_t audio_even_ai_stream_display_state_20073a1c[G2_EVEN_AI_STREAM_STATE_SIZE]; /* RAM 0x20073a1c */
 extern g2_even_ai_layout_cache_t g2_even_ai_layout_cache;   /* RAM 0x20073f04 */
 extern uint8_t g2_even_ai_anim_busy;                        /* RAM 0x2007503a */
 extern void *g2_even_ai_event_fifo;                         /* RAM 0x20074c00 */

@@ -2,7 +2,7 @@
 #include <stdint.h>
 
 extern uint32_t audio_even_ai_text_stream_handle_20074c04;
-extern uint8_t audio_even_ai_stream_display_state_20073a1c[0x20];
+extern uint8_t audio_even_ai_stream_display_state_20073a1c[G2_FW_SINCE(2, 3, 0, 24, 0x1cu, 0x20u)];
 extern void audio_text_stream_stop_552d10(uint32_t);
 extern void audio_text_stream_pause_552d40(uint32_t);
 extern void audio_uart_buffer_zero(void *, uint32_t, uint32_t);
@@ -20,6 +20,7 @@ static const char message[] =
 static const char short_message[] =
     "[even_ai.ui]Stopped current streaming display for phase transition";
 
+/* 2.3.0.24 0x4fc780 (even_ai_stop_current_streaming): 28-byte stream-state clear and the ui_even_ai.c line move. */
 void audio_even_ai_stop_current_streaming_4e557c(uint32_t mode) {
     uint32_t handle = audio_even_ai_text_stream_handle_20074c04;
     if (!handle)
@@ -27,13 +28,13 @@ void audio_even_ai_stop_current_streaming_4e557c(uint32_t mode) {
     if ((uint8_t)mode) {
         audio_text_stream_stop_552d10(handle);
         audio_uart_buffer_zero(audio_even_ai_stream_display_state_20073a1c,
-                               0x20u, 0u);
+                               G2_FW_SINCE(2, 3, 0, 24, 0x1cu, 0x20u), 0u);
     } else {
         audio_text_stream_pause_552d40(handle);
         audio_even_ai_stream_display_state_20073a1c[0] = 0u;
     }
     if (audio_log_flags() & 2u)
-        audio_log_extended(3u, module, path, function, 0x148u, message);
+        audio_log_extended(3u, module, path, function, G2_FW_SINCE(2, 3, 0, 24, 0x147u, 0x148u), message);
     uint32_t flags = audio_log_flags();
     if ((flags & 1u) || (!(flags & 1u) && (audio_log_flags() & 4u)))
         (void)compressed_log_output(0x0c000000u, short_message,
