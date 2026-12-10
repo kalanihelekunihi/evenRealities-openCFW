@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "Four stock 2.2.9.22 Apollo tracepoint function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x00485162",
+      "end": "0x004851C6",
+      "name": "tracepoint_write_state",
+      "stock_sha256": "f2fdcf3ae1da35df06873259f8831279dbc144e4dc3ad7139d6df3eb8443aacb",
+      "old_address": "0x0047ECEA"
+    },
+    {
+      "start": "0x004851C6",
+      "end": "0x0048522E",
+      "name": "tracepoint_read_state",
+      "stock_sha256": "47c63ffc6b60badd40873d50cb3442430f048470d59d089bc28d8af660dc1f90",
+      "old_address": "0x0047ED4E"
+    },
+    {
+      "start": "0x0048522E",
+      "end": "0x004852AE",
+      "name": "tracepoint_pull_backend_init",
+      "stock_sha256": "c1a62f14e29a5f83f97fb986ad0db369c604fbc5f8abde3000088c4e5da8c745",
+      "old_address": "0x0047EDB6"
+    },
+    {
+      "start": "0x004852AE",
+      "end": "0x004852C4",
+      "name": "FUN_0047ee36",
+      "stock_sha256": "60a22d572b8794d51177e9ba006e71ed2df922ee19307405f51e2969319e3e40",
+      "old_address": "0x0047EE36"
+    }
+  ],
+  "intervening_data": {
+    "start": "0x004852C4",
+    "end": "0x004852CC",
+    "sha256": "6c91db96e310809fe23c2f109cb63bdf52d269c9632aad2f328ee850a864d5f7"
+  },
+  "review": [
+    "The four functions each begin with their own push and return through a pop to pc.",
+    "The adjacent release diff maps all four reviewed 2.2.8.4 functions to these stock 2.2.9.22 spans as moved.",
+    "Eight bytes of data remain after the cleanup helper before the next function at 0x004852CC."
+  ],
+  "limits": [
+    "This local split is not complete pseudocode or C-source proof.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
