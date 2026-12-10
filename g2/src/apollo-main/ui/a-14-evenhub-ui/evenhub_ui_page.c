@@ -352,6 +352,21 @@ void *evenhub_ui_create_root_container_494834(void *parent)
 
 /* 2.2.9.22: evenhub_ui_page_create is 0x4a24fc, ported (lines, text config, menu apply). */
 /* 2.3.0.24: evenhub_ui_page_create is 0x4a2adc (session id, message 0x4090, lines +18/+20/+25). */
+#if G2_FW_AT_LEAST(2, 3, 2, 14)
+/* 2.3.2.14 releases the partly built page when a container cannot be created: stock 2.3.2.14 0x49d488
+ * (unbind event container, then destroy the container list), called after the error reply at the six
+ * container-creation failures in page_create (0x49daf2 / 0x49dcb6 / 0x49dd84) and page_rebuild
+ * (0x49e492 / 0x49e674 / 0x49e742). */
+static void evenhub_ui_page_release_containers(evenhub_manager_t *mgr)
+{
+    evenhub_unbind_event_container_494484(mgr);
+    evenhub_container_list_destroy_493d02(mgr);
+}
+#define EH_PAGE_RELEASE(mgr) evenhub_ui_page_release_containers(mgr)
+#else
+#define EH_PAGE_RELEASE(mgr) ((void)0)
+#endif
+
 /* Returns 0, -1 (bad args / decode), -2 (container list) or -3 (container creation). */
 int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_manager_t *mgr)
 {
@@ -424,6 +439,7 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
             if (handle == NULL) {
                 EH_LOG(1, create_fn, G2_FW_SINCE(2, 3, 2, 14, 945u, G2_FW_SINCE(2, 3, 0, 24, 936u, G2_FW_SINCE(2, 2, 9, 22, 911, 0x38a))), 0x4000000u, pc_lc_fail, pc_lc_fail_s);
                 (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 1u);
+                EH_PAGE_RELEASE(mgr);
                 return -3;
             }
             node->ui = handle;
@@ -453,6 +469,7 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
             if (handle == NULL) {
                 EH_LOG(1, create_fn, G2_FW_SINCE(2, 3, 2, 14, 999u, G2_FW_SINCE(2, 3, 0, 24, 989u, G2_FW_SINCE(2, 2, 9, 22, 964, 0x3bf))), 0x4000000u, pc_tc_fail, pc_tc_fail_s);
                 (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 1u);
+                EH_PAGE_RELEASE(mgr);
                 return -3;
             }
             node->ui = handle;
@@ -480,6 +497,7 @@ int32_t evenhub_ui_page_create_494bec(const void *data, int16_t len, evenhub_man
             if (handle == NULL) {
                 EH_LOG(1, create_fn, G2_FW_SINCE(2, 3, 2, 14, 1033u, G2_FW_SINCE(2, 3, 0, 24, 1022u, G2_FW_SINCE(2, 2, 9, 22, 997, 0x3e0))), 0x4000000u, pc_img_fail, pc_img_fail_s);
                 (void)evenhub_send_reply_4d9c86(1u, msg->seq, 4u, 1u);
+                EH_PAGE_RELEASE(mgr);
                 return -3;
             }
             node->ui = handle;
@@ -559,6 +577,7 @@ int32_t evenhub_ui_page_rebuild_4955b4(const void *data, int16_t len, evenhub_ma
             if (handle == NULL) {
                 EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 3, 2, 14, 1156u, G2_FW_SINCE(2, 3, 0, 24, 1144u, G2_FW_SINCE(2, 2, 9, 22, 1119, 0x457))), 0x4000000u, pc_lc_fail, pc_lc_fail_s);
                 (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 7u);
+                EH_PAGE_RELEASE(mgr);
                 return -3;
             }
             node->ui = handle;
@@ -588,6 +607,7 @@ int32_t evenhub_ui_page_rebuild_4955b4(const void *data, int16_t len, evenhub_ma
             if (handle == NULL) {
                 EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 3, 2, 14, 1209u, G2_FW_SINCE(2, 3, 0, 24, 1196u, G2_FW_SINCE(2, 2, 9, 22, 1171, 0x48b))), 0x4000000u, pc_tc_fail, pc_tc_fail_s);
                 (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 7u);
+                EH_PAGE_RELEASE(mgr);
                 return -3;
             }
             node->ui = handle;
@@ -615,6 +635,7 @@ int32_t evenhub_ui_page_rebuild_4955b4(const void *data, int16_t len, evenhub_ma
             if (handle == NULL) {
                 EH_LOG(1, rebuild_fn, G2_FW_SINCE(2, 3, 2, 14, 1242u, G2_FW_SINCE(2, 3, 0, 24, 1228u, G2_FW_SINCE(2, 2, 9, 22, 1203, 0x4ab))), 0x4000000u, pc_img_fail, pc_img_fail_s);
                 (void)evenhub_send_reply_4d9c86(8u, msg->seq, 8u, 7u);
+                EH_PAGE_RELEASE(mgr);
                 return -3;
             }
             node->ui = handle;

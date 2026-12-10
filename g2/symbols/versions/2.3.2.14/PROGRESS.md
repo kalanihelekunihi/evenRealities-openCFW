@@ -574,3 +574,23 @@ its strings), storage_init 22 -> 32. Residuals: only the bl operands in thread_t
 thread_notify_event_handler, which follow OUTLINED_FUNCTION_1 / _2 trading bodies (callers reach the same body).
 credit232: the cmpok input (scratch/cmpok-2.3.2.14.tsv) covers page_manager_register (malloc 44 -> 48 seen in the
 call window).
+
+## EvenHub page release on container-creation failure (2026-12-10 10:42 CST)
+
+Found by the credit232 cmp-todo walk (row evenhub_ui_page_rebuild: a new call after the error reply).
+2.3.2.14 adds a two-call helper (stock 0x49d488, 18 bytes): evenhub_unbind_event_container, then
+evenhub_container_list_destroy. It is called on the manager after the error reply at all six container-creation
+failures (List / Text / Image) before return -3:
+- page_create: 0x49daf2 / 0x49dcb6 / 0x49dd84;
+- page_rebuild: 0x49e492 / 0x49e674 / 0x49e742.
+In 2.3.0.24 the partly built page was left in place.
+Change: ui/a-14-evenhub-ui/evenhub_ui_page.c, evenhub_ui_page_release_containers (2.3.2.14 only) at the six sites.
+GCC merges the three failure tails of each function, so our build has one call per function on the shared path.
+Gate (qb-b27): 2.3.2.14 movegate2 against w22 (scratch/mg2-232-b27.out): 0 lost, 0 residual bytes, the new helper,
+page_create 2244 -> 2252 and page_rebuild 2012 -> 2020.
+Checked by hand, not changes (credit232 inputs scratch/cmpok-2.3.2.14.tsv and scratch/strnoise-2.3.2.14.tsv):
+- StockWidget_MainPage_init: log lines only.
+- FUN_004b3d18: a remap row whose 230 range starts with the getter that 232 keeps at 0x4af1fc.
+- WearDetect_DataHandler, APP_IsLocalSlaveAsCmdRole, smpSmExecute, common_text_event_callback,
+  conversate_action_prep_note_list_update, APP_BleRingSendDataMsg, FUN_005e6736: the string deltas are pool words
+  after the final return.
