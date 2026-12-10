@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "prior_read_evidence": {
+    "path": "g2/evidence/g2-codec-kws-weight-read-footprints.json",
+    "sha256": "16274b00a7fb26d322661a5eb283f62d8dd3f44d90ff904984021cad811eac56"
+  },
+  "common_command_sha256": "c38ed6d22c7c0b6178288678364acd10bd5730aa382c1e19a32f6cf2bd1430b9",
+  "common_weight_sha256": "397971427d7097180d07eb63f9822904a555e51f7643d946ebb38d71a967f8cf",
+  "vendor_archive": {
+    "path": "third-party/upstream/nationalchip-gxdnn/grus/lib/libcmodel.a",
+    "sha256": "70a18015d1eaa07870a9635db0b442a1a350170aabe14367ed61f4ea188f8653"
+  },
+  "scope": [
+    "Ran vendor x86 outer command parsers, decomposers, microcommand generators, microcommand parsers, address translation, and calculator loops.",
+    "Replayed each calculator twice with synthetic arithmetic returns of binary16 zero or one. Verified identical counts and addresses against separate bitmap-popcount and depthwise-halfword calculations.",
+    "Used the 32-wide tile and 0x840-byte work buffer from vendor cm_link_init. Stock sets slot 8 to the 32-bit -2 continuation sentinel, which the harness represents at the vendor host pointer width."
+  ],
+  "slot8_continuation": {
+    "descriptor": "0x10088",
+    "stock_word": "0xfffffffe",
+    "vendor_host_word": "0xfffffffffffffffe",
+    "records": {
+      "2.2.6.10": {
+        "releases": [
+          "2.2.6.10",
+          "2.2.7.14",
+          "2.2.8.4",
+          "2.2.9.22",
+          "2.2.10.10",
+          "2.3.0.24",
+          "2.3.2.14"
+        ],
+        "codec_sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "xip_sha256": "49c9aed0126493220a3e48827c267d5e94f64d51d9ede0ccc3e84b8946744584",
+        "instructions": {
+          "0x102058ea": [
+            "movih",
+            "r24, 1"
+          ],
+          "0x102058ee": [
+            "addi",
+            "r24, r24, 136"
+          ],
+          "0x10205936": [
+            "st.w",
+            "r24, (r3, 0x80)"
+          ],
+          "0x10205dd4": [
+            "movi",
+            "r2, 0"
+          ],
+          "0x10205dda": [
+            "subi",
+            "r2, 2"
+          ],
+          "0x10205dde": [
+            "st.w",
+            "r2, (r3, 0x88)"
+          ],
+          "0x10205e10": [
+            "bsr",
+            "0x10205a00"
+          ]
+        }
+      },
+      "2.4.0.24": {
+        "releases": [
+          "2.4.0.24"
+        ],
+        "codec_sha256": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e",
+        "xip_sha256": "658bf13c186d32835ecb34f16983f990cbe2f72e86d3cd73ba9592c4c7df33ba",
+        "instructions": {
+          "0x102058ea": [
+            "movih",
+            "r24, 1"
+          ],
+          "0x102058ee": [
+            "addi",
+            "r24, r24, 136"
+          ],
+          "0x10205936": [
+            "st.w",
+            "r24, (r3, 0x80)"
+          ],
+          "0x10205dd4": [
+            "movi",
+            "r2, 0"
+          ],
+          "0x10205dda": [
+            "subi",
+            "r2, 2"
+          ],
+          "0x10205dde": [
+            "st.w",
+            "r2, (r3, 0x88)"
+          ],
+          "0x10205e10": [
+            "bsr",
+            "0x10205a00"
+          ]
+        }
+      },
+      "2.4.1.4": {
+        "releases": [
+          "2.4.1.4"
+        ],
+        "codec_sha256": "657e349272a7e509973701c6bc48e2a3f9cd25ad93d38018c06e71a2e092a4f1",
+        "xip_sha256": "1055c349c4f5b6b0a0166749d83ae527cf912d3293e3ea77b41b6a46cb64dc27",
+        "instructions": {
+          "0x10205962": [
+            "movih",
+            "r24, 1"
+          ],
+          "0x10205966": [
+            "addi",
+            "r24, r24, 136"
+          ],
+          "0x102059ae": [
+            "st.w",
+            "r24, (r3, 0x80)"
+          ],
+          "0x10205e4c": [
+            "movi",
+            "r2, 0"
+          ],
+          "0x10205e52": [
+            "subi",
+            "r2, 2"
+          ],
+          "0x10205e56": [
+            "st.w",
+            "r2, (r3, 0x88)"
+          ],
+          "0x10205e88": [
+            "bsr",
+            "0x10205a78"
+          ]
+        }
+      },
+      "2.5.0.14": {
+        "releases": [
+          "2.5.0.14"
+        ],
+        "codec_sha256": "e5991247f9119b3f18d79af71f38c7ec744b323adea8ae01853fe3debaa0d4eb",
+        "xip_sha256": "b9974a9de5f011b28ceed5205878a2ddc1454fb5ad4dab30f9ba70c64f3d5740",
+        "instructions": {
+          "0x10205962": [
+            "movih",
+            "r24, 1"
+          ],
+          "0x10205966": [
+            "addi",
+            "r24, r24, 136"
+          ],
+          "0x102059ae": [
+            "st.w",
+            "r24, (r3, 0x80)"
+          ],
+          "0x10205e4c": [
+            "movi",
+            "r2, 0"
+          ],
+          "0x10205e52": [
+            "subi",
+            "r2, 2"
+          ],
+          "0x10205e56": [
+            "st.w",
+            "r2, (r3, 0x88)"
+          ],
+          "0x10205e88": [
+            "bsr",
+            "0x10205a78"
+          ]
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "record": 2,
+      "operation": "conv2d",
+      "microcommand_count": 150,
+      "microcommands_sha256": "2f53d8af30ce169c461ac090ba48bcbc742e9965314ee993d578289dbf61efe3",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          102226,
+          118463
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          98386,
+          102226
+        ]
+      ],
+      "value_reads": 16237,
+      "bitmap_reads": 30720,
+      "weight_bytes_sha256": "b431dfaea26dc41b251999add0b10d796030ed1c75e656989bc11a843c0c4084",
+      "bitmap_bytes_sha256": "7caa46bad0f769aabd410cabc0a6d722c0589efe68cb01466be94db7a4b73c49"
+    },
+    {
+      "record": 10,
+      "operation": "ds_conv2d",
+      "microcommand_count": 96,
+      "microcommands_sha256": "a77a209bdca46d9c7d6e1bdcf27c9a15260ab755447f03b7424e622d5a60b996",
+      "weight_format": "halfwords",
+      "weight_bytes": [
+        [
+          97042,
+          98002
+        ]
+      ],
+      "bitmap_bytes": [],
+      "value_reads": 480,
+      "bitmap_reads": 0,
+      "weight_bytes_sha256": "5711009a4dbae0310a19565e042ada70b06c8b2cb15f223109c58597d6148f7c"
+    },
+    {
+      "record": 18,
+      "operation": "conv2d",
+      "microcommand_count": 12,
+      "microcommands_sha256": "84e694aa3b108dae6b645f22908e2fed266de453e191d333035da9c31a756222",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          86384,
+          96658
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          84848,
+          86384
+        ]
+      ],
+      "value_reads": 10274,
+      "bitmap_reads": 12288,
+      "weight_bytes_sha256": "d9c1cfefc7250ce08924ded079925474714af5ae73a15779b566df6cbaf95a24",
+      "bitmap_bytes_sha256": "0c0b5f38f9e28e069be362612328ec9c829f6e7648c18363f26ea2d5a6f6b50a"
+    },
+    {
+      "record": 42,
+      "operation": "ds_conv2d",
+      "microcommand_count": 128,
+      "microcommands_sha256": "14bc11549426e5a83b8e1cbd27dc64af02fd7ced565d4da340b4129770c99521",
+      "weight_format": "halfwords",
+      "weight_bytes": [
+        [
+          82288,
+          84336
+        ]
+      ],
+      "bitmap_bytes": [],
+      "value_reads": 1024,
+      "bitmap_reads": 0,
+      "weight_bytes_sha256": "b485416f51aa683172d78bfa4c76b12628111d838c5f20ea494a9c6079424563"
+    },
+    {
+      "record": 49,
+      "operation": "conv2d",
+      "microcommand_count": 16,
+      "microcommands_sha256": "89932188a58c001ae62192d419b70cf9a39a6952f1311c6a90a4da1a570b61fa",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          66302,
+          81775
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          64254,
+          66302
+        ]
+      ],
+      "value_reads": 15473,
+      "bitmap_reads": 16384,
+      "weight_bytes_sha256": "e9a2900114a4424f946a0892ec9b550b079bd31488b5f2f949181cf198e52369",
+      "bitmap_bytes_sha256": "6493d35d02b5d54d7b2acf824d15f6f6ab19e002173b4768eadeab0e398c9c17"
+    },
+    {
+      "record": 76,
+      "operation": "ds_conv2d",
+      "microcommand_count": 128,
+      "microcommands_sha256": "f5325025e7778abe8de6e636dbc54133fa7851ec9f2fa18471f288d354238633",
+      "weight_format": "halfwords",
+      "weight_bytes": [
+        [
+          61438,
+          63742
+        ]
+      ],
+      "bitmap_bytes": [],
+      "value_reads": 1152,
+      "bitmap_reads": 0,
+      "weight_bytes_sha256": "9d28ae4916e07910e24f734045fc6c7758ec8b7320a0d28f084ffed186898091"
+    },
+    {
+      "record": 83,
+      "operation": "conv2d",
+      "microcommand_count": 16,
+      "microcommands_sha256": "9d4e60250d79c553365015b040799db80df2b495351352a3dc0d1fff7b516cf3",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          45192,
+          60926
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          43144,
+          45192
+        ]
+      ],
+      "value_reads": 15734,
+      "bitmap_reads": 16384,
+      "weight_bytes_sha256": "615ffbd70888e069cb78fa6269bf75c01d273d7b33608ee1a024f829bda7352f",
+      "bitmap_bytes_sha256": "967c74fc222fbcc6654967daaa8710183d5a2420f0be5f3b18ec446fb5e6d10a"
+    },
+    {
+      "record": 112,
+      "operation": "ds_conv2d",
+      "microcommand_count": 128,
+      "microcommands_sha256": "edbb26b24dde6128ec0a0e3a0c5eee8d4a1db68167acac8994fcc4849e301799",
+      "weight_format": "halfwords",
+      "weight_bytes": [
+        [
+          40072,
+          42632
+        ]
+      ],
+      "bitmap_bytes": [],
+      "value_reads": 1280,
+      "bitmap_reads": 0,
+      "weight_bytes_sha256": "6262255a5d152bc4baac557185eafa189d6cecbc370ef6f37ecdcd30d43ba556"
+    },
+    {
+      "record": 119,
+      "operation": "conv2d",
+      "microcommand_count": 16,
+      "microcommands_sha256": "5e86e5c2ec9c64182228066009526d0b38cfa151add40505e40da2c834dd2908",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          23504,
+          39559
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          21456,
+          23504
+        ]
+      ],
+      "value_reads": 16055,
+      "bitmap_reads": 16384,
+      "weight_bytes_sha256": "094c20655ca166bf77e4b2070589e3d186cac197b646bd8092e38586615c87e1",
+      "bitmap_bytes_sha256": "0d10bf61146d49ea7da8e47902a0d730a25e3e1f027900f0f561d15beb731ffc"
+    },
+    {
+      "record": 126,
+      "operation": "fc",
+      "microcommand_count": 8,
+      "microcommands_sha256": "46d4e9e29f1267ccf07c093eff3dbbb4ac9000537a355c4fadac55436f99cca5",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          15622,
+          20944
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          14598,
+          15622
+        ]
+      ],
+      "value_reads": 5322,
+      "bitmap_reads": 8192,
+      "weight_bytes_sha256": "dcc04f0c4022d5b1815f120eb41502e2279ea41a3f56ce57bdb65e234897ed54",
+      "bitmap_bytes_sha256": "682a8e59edbcaa3ff4300c322a00b6081b3a6c98c9de99858e9ddc1bce4673b4"
+    },
+    {
+      "record": 128,
+      "operation": "fc",
+      "microcommand_count": 4,
+      "microcommands_sha256": "7e58cc71491110f86384bb011d7c30b2432d3f99320907ae2967753fe5a13b34",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          11900,
+          14513
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          11388,
+          11900
+        ]
+      ],
+      "value_reads": 2613,
+      "bitmap_reads": 4096,
+      "weight_bytes_sha256": "70b55a6e45d50a1a7facf699cbf685bfcddb557a57a28939bc509af04cfa76f4",
+      "bitmap_bytes_sha256": "741ed91d35f50f921910e3c4e3305069888b684572eb7245544e705b7a4c14fb"
+    },
+    {
+      "record": 144,
+      "operation": "fc",
+      "microcommand_count": 8,
+      "microcommands_sha256": "4a73d506911ee8fff7be1b3cfebdc4e4bfafe03566ac2b6004f29ae43b03de6b",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          2046,
+          9851
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          1022,
+          2046
+        ]
+      ],
+      "value_reads": 7805,
+      "bitmap_reads": 8192,
+      "weight_bytes_sha256": "fa5b84be0a80d661247a3630ae75cbcdaf860829c86ba7876e1eda218d49ff16",
+      "bitmap_bytes_sha256": "a3ac68222629eafe0e500aab3defd8e1086eb0e13f6f8004b4004dcf996cd1a1"
+    },
+    {
+      "record": 147,
+      "operation": "fc",
+      "microcommand_count": 4,
+      "microcommands_sha256": "82e62b9b5493ae30e07a06815bd867e9539954de2fa135950742ac46864032c8",
+      "weight_format": "bitmap and packed unsigned bytes",
+      "weight_bytes": [
+        [
+          516,
+          766
+        ]
+      ],
+      "bitmap_bytes": [
+        [
+          4,
+          516
+        ]
+      ],
+      "value_reads": 250,
+      "bitmap_reads": 4096,
+      "weight_bytes_sha256": "bd0665ddfd948882deaa1dd2bfb0a7c29dda0823094e919bde8a14654e776ea1",
+      "bitmap_bytes_sha256": "c6c8a9f71ede2a929c82985e6bc33015a72969608474b86f6d5a18ce79db83ab"
+    }
+  ],
+  "summary": {
+    "command_records_traced": 13,
+    "microcommands_per_sweep": 714,
+    "slot6_operands_traced": 22,
+    "distinct_new_bytes": 112227,
+    "merged_new_read_ranges": [
+      [
+        4,
+        766
+      ],
+      [
+        1022,
+        9851
+      ],
+      [
+        11388,
+        14513
+      ],
+      [
+        14598,
+        20944
+      ],
+      [
+        21456,
+        39559
+      ],
+      [
+        40072,
+        42632
+      ],
+      [
+        43144,
+        60926
+      ],
+      [
+        61438,
+        63742
+      ],
+      [
+        64254,
+        81775
+      ],
+      [
+        82288,
+        84336
+      ],
+      [
+        84848,
+        96658
+      ],
+      [
+        97042,
+        98002
+      ],
+      [
+        98386,
+        118463
+      ]
+    ],
+    "all_slot6_operands_across_both_traces": 83,
+    "distinct_bytes_across_both_traces": 120795,
+    "unread_bytes": [
+      {
+        "offset": 9851,
+        "byte": "00"
+      },
+      {
+        "offset": 14513,
+        "byte": "00"
+      },
+      {
+        "offset": 39559,
+        "byte": "00"
+      },
+      {
+        "offset": 81775,
+        "byte": "00"
+      },
+      {
+        "offset": 118463,
+        "byte": "00"
+      }
+    ]
+  },
+  "proposed_inventory_update": {
+    "predecessor_draft_sha256": "38a437a2b6a3c6354438f0b91d02018d97c839fa200b0f4c9ef6dc861e7a42d3",
+    "coverage_rows": 271,
+    "scope_partitions": 40,
+    "data_bytes_per_weight_view": 120795,
+    "unknown_bytes_per_weight_view": 5,
+    "canonical_admission": "none"
+  },
+  "limits": [
+    "The physical accelerator and flash aperture were not observed. The five unread bytes remain unclassified.",
+    "The host consumer distinguishes the first packed payload of FC and convolution from the occupancy bitmap. The command emitter names that bitmap operand bias. No numeric inference result or stock field-name equivalence is asserted."
+  ]
+}

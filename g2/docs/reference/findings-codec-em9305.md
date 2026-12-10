@@ -330,9 +330,19 @@ The pinned vendor x86 parser and calculator read 61 of those operands
 across 43 batch-normalization and tensor arithmetic records. The traced
 halfword reads cover 8,568 distinct weight bytes, including the final
 2,336 bytes. The trace substitutes arithmetic results to isolate indexing.
-The draft inventory leaves 112,232 weight bytes unclassified. The other
-22 operands, physical flash aperture, and accelerator execution remain open.
 [Vendor host weight read evidence](../../evidence/g2-codec-kws-weight-read-footprints.json)
+
+The vendor host model expands the other 13 records into 714 microcommands.
+Its convolution and fully connected paths read packed weight bytes and
+occupancy bitmaps. Its depthwise path reads halfwords. These reads account
+for the other 22 slot-6 operands. Across both traces the host accessed
+120,795 of 120,800 bytes. Five zero bytes at the ends of odd-length
+packed weight spans remain unclassified in the draft inventory.
+The vendor model uses a 32-wide tile. All four codec images write the
+`0xFFFFFFFE` continuation sentinel to the `0x10088` slot-8 descriptor.
+The host replay uses the corresponding 64-bit value. The physical flash
+aperture and accelerator execution remain open.
+[Microcommand read evidence](../../evidence/g2-codec-kws-microcommand-reads.json)
 
 **XIP data tail from `0x1020a8aa`.** Ghidra labels 23 data items here as
 "functions" (static):
