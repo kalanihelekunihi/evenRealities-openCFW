@@ -340,9 +340,17 @@ for the other 22 slot-6 operands. Across both traces the host accessed
 packed weight spans remain unclassified in the draft inventory.
 The vendor model uses a 32-wide tile. All four codec images write the
 `0xFFFFFFFE` continuation sentinel to the `0x10088` slot-8 descriptor.
-The host replay uses the corresponding 64-bit value. The physical flash
-aperture and accelerator execution remain open.
+The host replay uses the corresponding 64-bit value.
 [Microcommand read evidence](../../evidence/g2-codec-kws-microcommand-reads.json)
+
+After flash discovery succeeds, the resident reader issues one 9,164-byte
+command read and two weight reads of 65,536 and 55,264 bytes. Across all
+four codec images the callback passes each BINH A-relative offset unchanged
+to the SPI controller at `0xA2000064`, following the `0xEB` or `0x6B`
+opcode. Those offsets match the authenticated package spans. Physical flash
+contents, data returned by the controller, and accelerator execution
+remain unverified.
+[Flash read transactions](../../evidence/g2-codec-kws-flash-reads-by-release.json)
 
 **XIP data tail from `0x1020a8aa`.** Ghidra labels 23 data items here as
 "functions" (static):

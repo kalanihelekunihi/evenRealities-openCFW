@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "parent_evidence": {
+    "path": "g2/evidence/g2-codec-kws-slot-binding-by-release.json",
+    "sha256": "6e746d678a7ac9794727a8f232db350a606927623f7ef5bed4f2233a9d245e36"
+  },
+  "scope": "Stock BINH A model-loader reads through the resident SPI flash callback chain, conditional on successful flash discovery.",
+  "flash_runtime_descriptor": {
+    "address": "0x20026504",
+    "probe": "0x1002443c",
+    "read": "0x1002381c"
+  },
+  "word_read_target_slot": "0x20026500",
+  "word_read_target": "0x10023cac",
+  "controller_command_address_register": "0xa2000064",
+  "controller_read_opcodes": [
+    "0xeb",
+    "0x6b"
+  ],
+  "checked_sram_instructions": {
+    "0x10024772": [
+      "lrw",
+      "r16, 0x20026504"
+    ],
+    "0x10024786": [
+      "ld.w",
+      "r12, (r16, 0x0)"
+    ],
+    "0x1002478a": [
+      "jsr",
+      "r12"
+    ],
+    "0x10024544": [
+      "lrw",
+      "r3, 0x10023cac"
+    ],
+    "0x10024548": [
+      "st.w",
+      "r3, (r5, 0x1c)"
+    ],
+    "0x1002455e": [
+      "lrw",
+      "r0, 0x20026504"
+    ],
+    "0x100247ba": [
+      "ld.w",
+      "r12, (r0, 0x4)"
+    ],
+    "0x100247c0": [
+      "mov",
+      "r1, r2"
+    ],
+    "0x100247c6": [
+      "mov",
+      "r2, r3"
+    ],
+    "0x100247c8": [
+      "mov",
+      "r0, r13"
+    ],
+    "0x100247ca": [
+      "jsr",
+      "r12"
+    ],
+    "0x1002381e": [
+      "movi",
+      "r8, 128"
+    ],
+    "0x10023822": [
+      "mov",
+      "r6, r0"
+    ],
+    "0x10023824": [
+      "mov",
+      "r7, r1"
+    ],
+    "0x10023826": [
+      "mov",
+      "r4, r2"
+    ],
+    "0x10023828": [
+      "lsli",
+      "r8, r8, 9"
+    ],
+    "0x10023830": [
+      "lrw",
+      "r9, 0x200264e4"
+    ],
+    "0x1002383c": [
+      "min.s32",
+      "r5, r4, r8"
+    ],
+    "0x10023840": [
+      "mov",
+      "r1, r7"
+    ],
+    "0x10023842": [
+      "mov",
+      "r0, r6"
+    ],
+    "0x10023844": [
+      "mov",
+      "r2, r5"
+    ],
+    "0x10023846": [
+      "ld.w",
+      "r3, (r9, 0x1c)"
+    ],
+    "0x1002384a": [
+      "jsr",
+      "r3"
+    ],
+    "0x1002384c": [
+      "subu",
+      "r4, r5"
+    ],
+    "0x1002384e": [
+      "addu",
+      "r6, r5"
+    ],
+    "0x10023850": [
+      "addu",
+      "r7, r5"
+    ],
+    "0x10023cae": [
+      "mov",
+      "r6, r0"
+    ],
+    "0x10023cb0": [
+      "mov",
+      "r5, r1"
+    ],
+    "0x10023cb2": [
+      "mov",
+      "r4, r2"
+    ],
+    "0x10023cca": [
+      "lsri",
+      "r4, r4, 2"
+    ],
+    "0x10023cd4": [
+      "subi",
+      "r1, r4, 1"
+    ],
+    "0x10023cd6": [
+      "st.w",
+      "r1, (r3, 0x4)"
+    ],
+    "0x10023d02": [
+      "movi",
+      "r2, 235"
+    ],
+    "0x10023d04": [
+      "st.w",
+      "r2, (r3, 0x64)"
+    ],
+    "0x10023d06": [
+      "movi",
+      "r3, 162"
+    ],
+    "0x10023d08": [
+      "lsli",
+      "r3, r3, 24"
+    ],
+    "0x10023d0c": [
+      "st.w",
+      "r6, (r3, 0x64)"
+    ],
+    "0x10023d36": [
+      "movi",
+      "r2, 107"
+    ]
+  },
+  "identities": {
+    "2.2.6.10": {
+      "releases": [
+        "2.2.6.10",
+        "2.2.7.14",
+        "2.2.8.4",
+        "2.2.9.22",
+        "2.2.10.10",
+        "2.3.0.24",
+        "2.3.2.14"
+      ],
+      "codec_sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+      "stage2_sram_sha256": "53860d6974097ad494c6697df52f95b796360131fab63cd8bfd7efc9c5596de8",
+      "binh_a_payload_offset": 38284,
+      "chunks": [
+        {
+          "role": "command",
+          "controller_address_word": "0xf804",
+          "byte_count": 9164,
+          "controller_word_count_minus_one": 2290,
+          "destination": "0x20003304",
+          "codec_payload_span": [
+            101776,
+            110940
+          ],
+          "sha256": "c38ed6d22c7c0b6178288678364acd10bd5730aa382c1e19a32f6cf2bd1430b9"
+        },
+        {
+          "role": "weight",
+          "controller_address_word": "0x11bd0",
+          "byte_count": 65536,
+          "controller_word_count_minus_one": 16383,
+          "destination": "0x200056d0",
+          "codec_payload_span": [
+            110940,
+            176476
+          ],
+          "sha256": "187850bbde2ee050f567c583e606c9b4c05f9c67724cc70ba8c6be47dfc38bb8"
+        },
+        {
+          "role": "weight",
+          "controller_address_word": "0x21bd0",
+          "byte_count": 55264,
+          "controller_word_count_minus_one": 13815,
+          "destination": "0x200156d0",
+          "codec_payload_span": [
+            176476,
+            231740
+          ],
+          "sha256": "6b79a656b35128b75ce37e99b0b057855728f058ae0d7df525e72e5288781c4f"
+        }
+      ]
+    },
+    "2.4.0.24": {
+      "releases": [
+        "2.4.0.24"
+      ],
+      "codec_sha256": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e",
+      "stage2_sram_sha256": "910a94e0c1995a70ceb2468091aa2389b21cad86b6ab9d910e97f485d9d3d8c1",
+      "binh_a_payload_offset": 38284,
+      "chunks": [
+        {
+          "role": "command",
+          "controller_address_word": "0xfda8",
+          "byte_count": 9164,
+          "controller_word_count_minus_one": 2290,
+          "destination": "0x20003304",
+          "codec_payload_span": [
+            103220,
+            112384
+          ],
+          "sha256": "c38ed6d22c7c0b6178288678364acd10bd5730aa382c1e19a32f6cf2bd1430b9"
+        },
+        {
+          "role": "weight",
+          "controller_address_word": "0x12174",
+          "byte_count": 65536,
+          "controller_word_count_minus_one": 16383,
+          "destination": "0x200056d0",
+          "codec_payload_span": [
+            112384,
+            177920
+          ],
+          "sha256": "187850bbde2ee050f567c583e606c9b4c05f9c67724cc70ba8c6be47dfc38bb8"
+        },
+        {
+          "role": "weight",
+          "controller_address_word": "0x22174",
+          "byte_count": 55264,
+          "controller_word_count_minus_one": 13815,
+          "destination": "0x200156d0",
+          "codec_payload_span": [
+            177920,
+            233184
+          ],
+          "sha256": "6b79a656b35128b75ce37e99b0b057855728f058ae0d7df525e72e5288781c4f"
+        }
+      ]
+    },
+    "2.4.1.4": {
+      "releases": [
+        "2.4.1.4"
+      ],
+      "codec_sha256": "657e349272a7e509973701c6bc48e2a3f9cd25ad93d38018c06e71a2e092a4f1",
+      "stage2_sram_sha256": "d784f4883c0eab98b97b89e3ff535d0c09b5a65f9a5495afaed49bbf757473d5",
+      "binh_a_payload_offset": 38284,
+      "chunks": [
+        {
+          "role": "command",
+          "controller_address_word": "0xfea8",
+          "byte_count": 9164,
+          "controller_word_count_minus_one": 2290,
+          "destination": "0x20003304",
+          "codec_payload_span": [
+            103476,
+            112640
+          ],
+          "sha256": "c38ed6d22c7c0b6178288678364acd10bd5730aa382c1e19a32f6cf2bd1430b9"
+        },
+        {
+          "role": "weight",
+          "controller_address_word": "0x12274",
+          "byte_count": 65536,
+          "controller_word_count_minus_one": 16383,
+          "destination": "0x200056d0",
+          "codec_payload_span": [
+            112640,
+            178176
+          ],
+          "sha256": "187850bbde2ee050f567c583e606c9b4c05f9c67724cc70ba8c6be47dfc38bb8"
+        },
+        {
+          "role": "weight",
+          "controller_address_word": "0x22274",
+          "byte_count": 55264,
+          "controller_word_count_minus_one": 13815,
+          "destination": "0x200156d0",
+          "codec_payload_span": [
+            178176,
+            233440
+          ],
+          "sha256": "6b79a656b35128b75ce37e99b0b057855728f058ae0d7df525e72e5288781c4f"
+        }
+      ]
+    },
+    "2.5.0.14": {
+      "releases": [
+        "2.5.0.14"
+      ],
+      "codec_sha256": "e5991247f9119b3f18d79af71f38c7ec744b323adea8ae01853fe3debaa0d4eb",
+      "stage2_sram_sha256": "2ec23ed562cb0017a157288eb4b56157fbe6c4fc1adaa28e23ed1177751eb208",
+      "binh_a_payload_offset": 38284,
+      "chunks": [
+        {
+          "role": "command",
+          "controller_address_word": "0x100c0",
+          "byte_count": 9164,
+          "controller_word_count_minus_one": 2290,
+          "destination": "0x20003304",
+          "codec_payload_span": [
+            104012,
+            113176
+          ],
+          "sha256": "c38ed6d22c7c0b6178288678364acd10bd5730aa382c1e19a32f6cf2bd1430b9"
+        },
+        {
+          "role": "weight",
+          "controller_address_word": "0x1248c",
+          "byte_count": 65536,
+          "controller_word_count_minus_one": 16383,
+          "destination": "0x200056d0",
+          "codec_payload_span": [
+            113176,
+            178712
+          ],
+          "sha256": "187850bbde2ee050f567c583e606c9b4c05f9c67724cc70ba8c6be47dfc38bb8"
+        },
+        {
+          "role": "weight",
+          "controller_address_word": "0x2248c",
+          "byte_count": 55264,
+          "controller_word_count_minus_one": 13815,
+          "destination": "0x200156d0",
+          "codec_payload_span": [
+            178712,
+            233976
+          ],
+          "sha256": "6b79a656b35128b75ce37e99b0b057855728f058ae0d7df525e72e5288781c4f"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "The stock callback passes each model offset unchanged as the SPI address word and checks offsets against the authenticated BINH A data at those offsets.",
+    "Controller configuration, installed flash contents and data returned by a physical transaction were not measured. The result demonstrates native software routing and intended reads."
+  ]
+}
