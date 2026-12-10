@@ -323,6 +323,15 @@ These are differences between a heuristic port and maintained tables;
 each affected boundary needs review before changing either table.
 [Following early-release census deltas](../../evidence/g2-apollo-early-release-symbol-census-deltas.json)
 
+After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
+adjacent-release comparison has nine generated-only starts and ten
+maintained-only starts. All nineteen are classified as interior/data
+heuristic candidates or verified maintained prologues. Four shared
+starts have different ends because the heuristic joins functions or
+truncates data tails. All 9,742 maintained spans match stock bytes;
+this is a local census reconciliation, not whole-firmware coverage.
+[Reviewed 2.2.8.4 symbol census](../../evidence/g2-apollo-2284-reviewed-symbol-census-delta.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed start-set and shared-end differences between heuristic port and maintained stock Apollo 2.2.8.4 symbols",
+  "input_pins": {
+    "old_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+    "new_image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+    "old_symbols_sha256": "75a790961ba086495eeb52bb565c1f7044f45d8ffe3c58df7873c1499fa7c800",
+    "maintained_symbols_sha256": "269e982fbcce3481217ef7c5c8cd50600fc1b2b69f05ef5f3de4240051f93424",
+    "ported_candidate_sha256": "d545791f8bccc5eea270ae2937f90c8f7c56752defdfb1b325bd14974549491f"
+  },
+  "counts": {
+    "maintained_rows": 9742,
+    "ported_rows": 9741,
+    "ported_only_starts": 9,
+    "maintained_only_starts": 10,
+    "shared_starts_different_ends": 4,
+    "maintained_stock_hash_failures": 0
+  },
+  "ported_only": [
+    {
+      "address": "0x00446A72",
+      "candidate_name": "FUN_00446a5a",
+      "classification": "inside OTA command parser"
+    },
+    {
+      "address": "0x0047978A",
+      "candidate_name": "FUN_00479766",
+      "classification": "inside OTA bootloader-flag function"
+    },
+    {
+      "address": "0x004D5E6C",
+      "candidate_name": "_Scanf",
+      "classification": "inside _Scanf"
+    },
+    {
+      "address": "0x004D5E80",
+      "candidate_name": "_Scanf",
+      "classification": "inside _Scanf"
+    },
+    {
+      "address": "0x00545844",
+      "candidate_name": "draw_letter_cb",
+      "classification": "inside draw_letter_cb"
+    },
+    {
+      "address": "0x00545868",
+      "candidate_name": "FUN_00545844",
+      "classification": "inside draw_letter_cb"
+    },
+    {
+      "address": "0x005BECB4",
+      "candidate_name": "layout1_set_ble_connected",
+      "classification": "inside BLE-connected layout handler"
+    },
+    {
+      "address": "0x005BECC8",
+      "candidate_name": "FUN_005bec90",
+      "classification": "inside BLE-connected layout handler"
+    },
+    {
+      "address": "0x005FFA68",
+      "candidate_name": "UX_LocalProductionSyncHandler",
+      "classification": "data after battery sync handler"
+    }
+  ],
+  "maintained_only": [
+    {
+      "address": "0x00479884",
+      "maintained_name": "PrintSmpDbRecord",
+      "classification": "PrintSmpDbRecord prologue"
+    },
+    {
+      "address": "0x004D5DB4",
+      "maintained_name": "_Scanf",
+      "classification": "_Scanf prologue"
+    },
+    {
+      "address": "0x00516160",
+      "maintained_name": "FUN_00516160",
+      "classification": "PMIC callback prologue"
+    },
+    {
+      "address": "0x0051621E",
+      "maintained_name": "FUN_0051621e",
+      "classification": "PMIC callback prologue"
+    },
+    {
+      "address": "0x0051626C",
+      "maintained_name": "FUN_0051626c",
+      "classification": "PMIC leaf entry"
+    },
+    {
+      "address": "0x00516308",
+      "maintained_name": "FUN_00516308",
+      "classification": "PMIC callback prologue"
+    },
+    {
+      "address": "0x00545810",
+      "maintained_name": "draw_letter_cb",
+      "classification": "draw_letter_cb prologue"
+    },
+    {
+      "address": "0x005BEC34",
+      "maintained_name": "layout1_set_ble_connected",
+      "classification": "BLE-connected layout handler prologue"
+    },
+    {
+      "address": "0x005CB348",
+      "maintained_name": "FUN_005cb348",
+      "classification": "separate dropdown helper prologue"
+    },
+    {
+      "address": "0x005D29B0",
+      "maintained_name": "FUN_005d29b0",
+      "classification": "separate spinbox-adjacent helper prologue"
+    }
+  ],
+  "shared_start_different_end": [
+    {
+      "address": "0x005042FC",
+      "ported_end": "0x005043AC",
+      "maintained_end": "0x005043F4",
+      "classification": "heuristic omits data tail; maintained end reaches next prologue"
+    },
+    {
+      "address": "0x005160E6",
+      "ported_end": "0x005164BC",
+      "maintained_end": "0x00516160",
+      "classification": "heuristic combines five PMIC callback-region functions"
+    },
+    {
+      "address": "0x005CB192",
+      "ported_end": "0x005CB3F8",
+      "maintained_end": "0x005CB348",
+      "classification": "heuristic combines dropdown event and following helper"
+    },
+    {
+      "address": "0x005D285A",
+      "ported_end": "0x005D2A60",
+      "maintained_end": "0x005D29B0",
+      "classification": "heuristic combines spinbox update and following helper"
+    }
+  ],
+  "interpretation": "Every start-set difference in this heuristic comparison has a local classification; these counts do not prove function completeness, pseudocode coverage, or source reconstruction.",
+  "limits": [
+    "The ported table is a heuristic comparison artifact and its stale named overrides can create false starts or overlaps.",
+    "The 2.2.8.4 symbol table still needs independent whole-image code and data review under the G2 workflow gates.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
