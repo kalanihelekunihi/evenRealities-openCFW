@@ -605,9 +605,9 @@ int32_t pt_cmd_6B_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char join[] = "join in get_font_version"; /* ROM 0x770858 */
     static const char join_c[] = "[pt_protocol_procsr]join in get_font_version"; /* ROM 0x7378a4 */
 
-    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3667u, 0xe36u), join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3667u, G2_FW_SINCE(2, 2, 9, 22, 3633u, 0xe36u)), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, G2_FW_SINCE(2, 3, 0, 24, 3670u, 0xe39u));
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 3, 0, 24, 3670u, G2_FW_SINCE(2, 2, 9, 22, 3636u, 0xe39u)));
         return -1;
     }
     const uint8_t *name = font_manager_xip_font_name_46d584();
@@ -631,9 +631,9 @@ int32_t pt_cmd_6C_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char join[] = "join in get_font_crc16"; /* ROM 0x77af9c */
     static const char join_c[] = "[pt_protocol_procsr]join in get_font_crc16"; /* ROM 0x7424f0 */
 
-    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3694u, 0xe51u), join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3694u, G2_FW_SINCE(2, 2, 9, 22, 3660u, 0xe51u)), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, G2_FW_SINCE(2, 3, 0, 24, 3697u, 0xe54u));
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 3, 0, 24, 3697u, G2_FW_SINCE(2, 2, 9, 22, 3663u, 0xe54u)));
         return -1;
     }
     uint8_t idx = 0;
@@ -652,9 +652,9 @@ int32_t pt_cmd_6D_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     static const char join[] = "join in calculate_font_crc16"; /* ROM 0x764610 */
     static const char join_c[] = "[pt_protocol_procsr]join in calculate_font_crc16"; /* ROM 0x72cac4 */
 
-    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3713u, 0xe64u), join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3713u, G2_FW_SINCE(2, 2, 9, 22, 3679u, 0xe64u)), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, G2_FW_SINCE(2, 3, 0, 24, 3716u, 0xe67u));
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 3, 0, 24, 3716u, G2_FW_SINCE(2, 2, 9, 22, 3682u, 0xe67u)));
         return -1;
     }
     uint8_t idx = 0;
@@ -704,18 +704,18 @@ int32_t pt_cmd_74_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp, 
     (void)payload;
     (void)length;
 
-    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3764u, 0xe97u), join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3764u, G2_FW_SINCE(2, 2, 9, 22, 3730u, 0xe97u)), join, join_c);
     uint8_t idx = 0;
     PT_HEADER(rsp, idx, 0x6eu, 3u, 1u);
     if (productModeGet() == PT_PRODUCT_TEST_MODE) {
         const uint8_t *state = display_startup_state_get_44347a();
         if (state != NULL && *state == 1u) {
-            PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3777u, 0xea4u), display_active, display_active_c);
+            PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 3777u, G2_FW_SINCE(2, 2, 9, 22, 3743u, 0xea4u)), display_active, display_active_c);
             (void)audio_uart_slave_display_stop(PT_GRAY_SCREEN_APP, NULL, 0u);
         }
         rsp[idx++] = PT_STATUS_OK;
     } else {
-        PT_DENIED(fn, G2_FW_SINCE(2, 3, 0, 24, 3784u, 0xeabu));
+        PT_DENIED(fn, G2_FW_SINCE(2, 3, 0, 24, 3784u, G2_FW_SINCE(2, 2, 9, 22, 3750u, 0xeabu)));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;

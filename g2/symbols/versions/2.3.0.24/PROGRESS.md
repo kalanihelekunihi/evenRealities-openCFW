@@ -892,3 +892,32 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   default build unchanged): 922 SAME AS REF t59; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); 1010 SAME AS TAG; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
+
+## Post-tag fixes
+
+### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)
+
+- 20 product-test log lines were 5 higher than stock in our 2.2.9.22 and 2.2.10.10 builds. Stock 922
+  (2.2.10.10/old.app.bin) and stock 1010 (2.2.10.10/new.app.bin) agree on every value, and lfmt checked each one
+  (scratch/pt/l922.txt, l1010.txt):
+  device panel_resume 1730/1733/1758; mic 1652/1659/1665/1701/1706; cmds 2852/2878/2888;
+  box_panel 3633/3636/3660/3663/3679/3682/3730/3743/3750. Ours were the same values +5.
+- Each wrap is now G2_FW_SINCE(2, 3, 0, 24, <230>u, G2_FW_SINCE(2, 2, 9, 22, <stock>u, <old>u)) (edits/e19a.py).
+  The 2.3.0.24 values and binary are unchanged (bin230-u27 = bin230-u26).
+- Older builds: stock 8.4 and 7.14 also use the stock value (l84.txt, l714.txt); stock 6.10 uses our old +5 value
+  (l610.txt). So our 8.4 and 7.14 builds differ from stock on these 20 lines too (the 7.14 shift has no guard here).
+  Those builds are deliberately left unchanged; the 7.14-guard question is on Kalani's list.
+- Gate (scratch/pt/bdiff.py, outputs bdiff922-u27.out and bdiff1010-u27.out): bins are the same size; 22 bytes differ
+  in each, all inside exactly 20 instructions. Each one is the line move (r0) going from stock+5 to stock, and together
+  they cover the 20 expected values once each. One slot (mic 1664 -> 1659) changes encoding from mov.w #0x680 to
+  movw #1659, because 1664 is a Thumb modified immediate and 1659 is not. Stock 922 has movw r0, #1659 there
+  (0x58a242), and stock 6.10 has mov.w r0, #1664 (0x571a9e). No other byte differs.
+- Bar u27 (20:21-20:32 CST, log v230024/bar-u27.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 CHANGED VS REF t59 and 1010 CHANGED VS TAG (expected, gate PASS for both);
+  8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved);
+  paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+- New references from u27 on: v230024/ref922-u27.bin (sha256 4ecbd6710fd87107...) for 922 and
+  v230024/ref1010-u27.bin (sha256 aa794f67a603f858...) for 1010. bar.sh now compares against them; the old
+  refs are kept as ref922-t59.bin / ref922.bin and tag1010.bin. Tags v2.2.9.22 and v2.2.10.10 are not moved;
+  the tagged images stay as they were tagged.
+- Tracker (track6-ag): get_font_version const-todo -> const-done (const-todo 80 -> 79, const-done 73 -> 74).

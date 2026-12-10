@@ -432,9 +432,9 @@ uint32_t pt_cmd_20_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     static const char join[] = "join in panel_resume"; /* ROM 0x77ad44 */
     static const char join_c[] = "[pt_protocol_procsr]join in panel_resume"; /* ROM 0x7420fc */
 
-    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 1739u, 0x6c7u), join, join_c);
+    PT_LOG0(3, fn, G2_FW_SINCE(2, 3, 0, 24, 1739u, G2_FW_SINCE(2, 2, 9, 22, 1730u, 0x6c7u)), join, join_c);
     if (PT_BAD_ARGS(payload, length, rsp, rsp_len, 4u)) {
-        PT_PARA_NULL(fn, G2_FW_SINCE(2, 3, 0, 24, 1742u, 0x6cau));
+        PT_PARA_NULL(fn, G2_FW_SINCE(2, 3, 0, 24, 1742u, G2_FW_SINCE(2, 2, 9, 22, 1733u, 0x6cau)));
         return 0xffffffffu; /* -1 */
     }
     uint8_t idx = 0;
@@ -444,7 +444,7 @@ uint32_t pt_cmd_20_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         rsp[idx++] = PT_STATUS_OK;
         PT_PANEL_POWER_ON();
     } else {
-        PT_DENIED(fn, G2_FW_SINCE(2, 3, 0, 24, 1767u, 0x6e3u));
+        PT_DENIED(fn, G2_FW_SINCE(2, 3, 0, 24, 1767u, G2_FW_SINCE(2, 2, 9, 22, 1758u, 0x6e3u)));
         rsp[idx++] = PT_STATUS_NOT_TEST_MODE;
     }
     *rsp_len = idx;

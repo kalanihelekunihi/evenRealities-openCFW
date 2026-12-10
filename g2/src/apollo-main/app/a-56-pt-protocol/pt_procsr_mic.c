@@ -338,14 +338,14 @@ uint32_t pt_cmd_1A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         g2_pt_audio_cache_offset_200748d8 = 0u;
         g2_pt_audio_cache_valid_20075006 = 1u;
         (void)g2_strcpy_48d540(g2_pt_audio_cache_path_2007393c, path);
-        PT_LOGN(3, 2, fn, G2_FW_SINCE(2, 3, 0, 24, 1661u, 0x679u), loaded, loaded_c, path, size);
+        PT_LOGN(3, 2, fn, G2_FW_SINCE(2, 3, 0, 24, 1661u, G2_FW_SINCE(2, 2, 9, 22, 1652u, 0x679u)), loaded, loaded_c, path, size);
     }
 
     if (payload[4] == 1u) {
-        PT_LOG0(4, fn, G2_FW_SINCE(2, 3, 0, 24, 1668u, 0x680u), retry, retry_c);
+        PT_LOG0(4, fn, G2_FW_SINCE(2, 3, 0, 24, 1668u, G2_FW_SINCE(2, 2, 9, 22, 1659u, 0x680u)), retry, retry_c);
         if (g2_pt_audio_cache_offset_200748d8 < PT_CHUNK_SIZE) {
             g2_pt_audio_cache_offset_200748d8 = 0u;
-            PT_LOG0(2, fn, G2_FW_SINCE(2, 3, 0, 24, 1674u, 0x686u), rewind, rewind_c);
+            PT_LOG0(2, fn, G2_FW_SINCE(2, 3, 0, 24, 1674u, G2_FW_SINCE(2, 2, 9, 22, 1665u, 0x686u)), rewind, rewind_c);
         } else {
             g2_pt_audio_cache_offset_200748d8 -= PT_CHUNK_SIZE;
         }
@@ -363,7 +363,7 @@ uint32_t pt_cmd_1A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     (void)audio_queue_copy_bytes(rsp + 10, chunk, PT_CHUNK_SIZE);
     if (g2_pt_audio_cache_offset_200748d8 < g2_pt_audio_cache_size_200748d4) {
         rsp[9] = 0u;
-        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 3, 0, 24, 1715u, 0x6afu), remaining, remaining_c,
+        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 3, 0, 24, 1715u, G2_FW_SINCE(2, 2, 9, 22, 1706u, 0x6afu)), remaining, remaining_c,
                 g2_pt_audio_cache_size_200748d4 - g2_pt_audio_cache_offset_200748d8);
     } else {
         rsp[9] = 1u;
@@ -376,7 +376,7 @@ uint32_t pt_cmd_1A_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         g2_pt_audio_cache_offset_200748d8 = 0u;
         (void)aeabi_memset_43c0e4(g2_pt_audio_cache_path_2007393c, PT_CACHE_PATH_SIZE, 0);
         /* Logged after the reset, so the stock total is always 0. */
-        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 3, 0, 24, 1710u, 0x6aau), finished, finished_c, g2_pt_audio_cache_size_200748d4);
+        PT_LOGN(3, 1, fn, G2_FW_SINCE(2, 3, 0, 24, 1710u, G2_FW_SINCE(2, 2, 9, 22, 1701u, 0x6aau)), finished, finished_c, g2_pt_audio_cache_size_200748d4);
     }
     for (int i = 0; i < 0xdc; i++) {
         if ((uint32_t)(i - 5) > 3u)

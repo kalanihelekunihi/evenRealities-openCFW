@@ -704,7 +704,7 @@ uint32_t pt_cmd_47_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     }
     case 5: {
         uint32_t id = uled_safe_get_chip_id();
-        PT_LOGN(3, 1, fn_device_id, G2_FW_SINCE(2, 3, 0, 24, 2861u, 0xb29u), panel_id, panel_id_c, id & 0xffffu);
+        PT_LOGN(3, 1, fn_device_id, G2_FW_SINCE(2, 3, 0, 24, 2861u, G2_FW_SINCE(2, 2, 9, 22, 2852u, 0xb29u)), panel_id, panel_id_c, id & 0xffffu);
         rsp[idx++] = (uint8_t)id;
         rsp[idx++] = (uint8_t)(id >> 8);
         rsp[idx++] = 0u;
@@ -720,7 +720,7 @@ uint32_t pt_cmd_47_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
         uint16_t man = opt3007_manufacturer_id_get_58f922(&map);
         uint32_t did = opt3007_device_id_get_58f92c(&map);
         uint32_t id = (uint32_t)man | (did << 16);
-        PT_LOGN(3, 3, fn_device_id, G2_FW_SINCE(2, 3, 0, 24, 2887u, 0xb43u), als_id, als_id_c, id, (uint32_t)man, did & 0xffffu);
+        PT_LOGN(3, 3, fn_device_id, G2_FW_SINCE(2, 3, 0, 24, 2887u, G2_FW_SINCE(2, 2, 9, 22, 2878u, 0xb43u)), als_id, als_id_c, id, (uint32_t)man, did & 0xffffu);
         rsp[idx++] = (uint8_t)man;
         rsp[idx++] = (uint8_t)(man >> 8);
         rsp[idx++] = (uint8_t)did;
@@ -729,7 +729,7 @@ uint32_t pt_cmd_47_handler(const uint8_t *payload, uint8_t length, uint8_t *rsp,
     }
     case 7: {
         const uint8_t *v = g2_touch_version_bytes;
-        PT_LOGN(3, 4, fn_device_id, G2_FW_SINCE(2, 3, 0, 24, 2897u, 0xb4du), touch_id, touch_id_c, v[0], v[1], v[2], v[3]);
+        PT_LOGN(3, 4, fn_device_id, G2_FW_SINCE(2, 3, 0, 24, 2897u, G2_FW_SINCE(2, 2, 9, 22, 2888u, 0xb4du)), touch_id, touch_id_c, v[0], v[1], v[2], v[3]);
         rsp[idx++] = v[0];
         rsp[idx++] = v[1];
         rsp[idx++] = v[2];
