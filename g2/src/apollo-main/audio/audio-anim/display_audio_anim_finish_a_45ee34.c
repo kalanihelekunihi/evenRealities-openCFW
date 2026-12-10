@@ -22,6 +22,22 @@ static void store32(uint8_t *p, uint32_t value) {
     p[3] = (uint8_t)(value >> 24u);
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+/* 2.3.0.24 0x45d320 (new): before a queued page is shown, the owner's active view (state byte +32 == 1) gets
+ * event 0x52 with a pointer to the next page's first word. Called from both anim completion callbacks. */
+void audio_uart_page_notify_active_45d320(uint8_t *owner, uint32_t next) {
+    uint8_t *current = (uint8_t *)(uintptr_t)load32(owner + 12u);
+    while (current != 0 && current[32] != 1u)
+        current = (uint8_t *)(uintptr_t)load32(current + 36u);
+    if (current == 0) return;
+    uint32_t callback = load32(current + 24u);
+    if (callback != 0u)
+        ((void (*)(void *, void *, uint32_t, uint32_t))(uintptr_t)callback)(
+            current, owner, 0x52u, (uint32_t)(uintptr_t)&next);
+}
+#endif
+
+/* 2.3.0.24 0x45d3f8 (page_manager_slide_event_45ee34): active view notified (0x45d320) before the queued page. */
 /* Stock 0x0045EE34 (page anim completion callback) */
 void audio_uart_display_anim_finish_a_45ee35(void *descriptor) {
     uint8_t *page = (uint8_t *)(uintptr_t)load32((const uint8_t *)descriptor);
@@ -44,8 +60,14 @@ void audio_uart_display_anim_finish_a_45ee35(void *descriptor) {
     if (owner == 0) return;
 
     if (load32(owner + 16u) != 0u) {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        uint32_t next = load32((const uint8_t *)(uintptr_t)load32(owner + 16u));
+#endif
         store32(owner + 16u, 0u);
         owner[20] = 0u;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        audio_uart_page_notify_active_45d320(owner, next);
+#endif
         audio_uart_display_audio_queue_45f58c(owner);
     } else {
         owner[20] = 0u;

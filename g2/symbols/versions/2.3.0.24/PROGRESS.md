@@ -1331,6 +1331,26 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-10 00:35 CST: page manager (active-view notify before a queued page, register assert line, init cite)
+
+- New 2.3.0.24 helper 0x45d320, called from page_manager_slide_event (0x45d3f8) and page_manager_close_event
+  (0x45d346) only (bl xrefs in scratch/full-2.3.0.24.dis): when a page is queued (owner +16), the owner's active
+  view (first in the +12/+36 list with state byte +32 == 1) gets callback(view, owner, 0x52, &next) before
+  display_audio_queue, where next is the first word of the queued entry. Ported as
+  audio_uart_page_notify_active_45d320 in display_audio_anim_finish_a_45ee34.c, called from both callbacks.
+- page_manager_register 0x45d998: the assert line 493 -> 515 (three uses in
+  display_audio_enqueue_alloc_failure_45f402.c) was a bare 0x1ed; now G2_FW_SINCE(2, 3, 0, 24, 0x203u, 0x1edu).
+  The log line 492 -> 514 was already wrapped.
+- page_manager_init 0x45d72c: lines 429/430 already wrapped; the remaining cls difference is the font literal
+  (1010 0x780868, 230 0x78900c), both lv_font_t with the same layout (glyph/bitmap callbacks at the mapped
+  addresses, line height 16, base line 3), so pool only. Cited.
+- Tracker (track6-ax vs track6-aw): changed-done 453 -> 456, changed-todo 42 -> 39, const-done 157 -> 158,
+  const-todo 6 -> 5; added units covered 79 -> 80.
+- Bar u40 (00:35-00:41 CST, log v230024/bar-u40.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged; the run was interrupted at 00:37 while the bar ran, and the bar finished normally):
+  922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

@@ -18,6 +18,10 @@ static void store32(uint8_t *p, uint32_t value) {
     p[3] = (uint8_t)(value >> 24u);
 }
 
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+extern void audio_uart_page_notify_active_45d320(uint8_t *, uint32_t);
+#endif
+/* 2.3.0.24 0x45d346 (page_manager_close_event_45ed90): active view notified (0x45d320) before the queued page. */
 /* Stock 0x0045ED90 (page anim completion callback) */
 void audio_uart_display_anim_finish_d_45ed91(void *descriptor) {
     uint8_t *page = (uint8_t *)(uintptr_t)load32((const uint8_t *)descriptor);
@@ -32,8 +36,14 @@ void audio_uart_display_anim_finish_d_45ed91(void *descriptor) {
     if (owner == 0) return;
 
     if (load32(owner + 16u) != 0u) {
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        uint32_t next = load32((const uint8_t *)(uintptr_t)load32(owner + 16u));
+#endif
         store32(owner + 16u, 0u);
         owner[20] = 0u;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+        audio_uart_page_notify_active_45d320(owner, next);
+#endif
         audio_uart_display_audio_queue_45f58c(owner);
     } else {
         owner[20] = 0u;
