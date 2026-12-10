@@ -217,6 +217,14 @@ eight-byte `box_detect_get_soc` getter. Both separately returning
 functions match their reviewed 2.2.7.14 stock bytes exactly.
 [2.2.8.4 case-information boundary review](../../evidence/g2-apollo-2284-box-case-boundary-review.json)
 
+The two broad 2.2.8.4 BLE diagnostic rows and their intervening gap
+contain 63 reviewed functions. Every start and end moves `0x24` from
+the corresponding 2.2.7.14 function; the adjacent release diff classifies
+all as moved, and every 2.2.8.4 span matches its stock-byte hash.
+The gap includes `ble_diag_stall_pack` at
+`0x004BA924..0x004BA934`.
+[2.2.8.4 BLE diagnostic boundary review](../../evidence/g2-apollo-2284-ble-diagnostic-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and

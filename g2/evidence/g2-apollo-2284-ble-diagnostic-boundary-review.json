@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.8.4 BLE diagnostic and communication function boundaries",
+  "image_base": "0x00438000",
+  "old_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+  "new_image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+  "old_symbol_table_sha256": "931db8d69386bb0e4634ae28cb3f7998e13c5f7224b0a9c289be56de76601791",
+  "ported_candidate_sha256": "89d2103a04dfd3eca386462d117aa27977115b6e4c56e9db63310a4aaa2297b6",
+  "ranges_replaced": [
+    {
+      "start": "0x004B995C",
+      "end": "0x004BA924",
+      "name": "FUN_004b9938"
+    },
+    {
+      "start": "0x004BA934",
+      "end": "0x004BB364",
+      "name": "FUN_004ba910"
+    }
+  ],
+  "reviewed_function_count": 63,
+  "old_to_new_address_delta": 36,
+  "diff_classes": {
+    "moved": 63
+  },
+  "identical_stock_bytes": 53,
+  "relocated_or_other_byte_changes": 10,
+  "functions": [
+    {
+      "address": "0x004B995C",
+      "end": "0x004B9964",
+      "name": "ble_diag_now",
+      "stock_sha256": "911034d8917eee4cf19890a6cd307925b74c3e6e9d6ee95cbfbd12c9d56d3ff1",
+      "old_address": "0x004B9938"
+    },
+    {
+      "address": "0x004B9964",
+      "end": "0x004B9972",
+      "name": "ble_diag_inc8",
+      "stock_sha256": "53d447000cd4e611c7172a21bf14e3b4accc6013216545c2085c53b47cb545a3",
+      "old_address": "0x004B9940"
+    },
+    {
+      "address": "0x004B9972",
+      "end": "0x004B9984",
+      "name": "ble_diag_inc16",
+      "stock_sha256": "eb55aa333bbba039a8865b3fbab4564d9ec072586251a5c416edcb3506f638d4",
+      "old_address": "0x004B994E"
+    },
+    {
+      "address": "0x004B9984",
+      "end": "0x004B999A",
+      "name": "ble_diag_add16",
+      "stock_sha256": "3afee5d42b571d1afd12d883c9139beb9c9992e8b7e4c0b70575b1d2b189b02f",
+      "old_address": "0x004B9960"
+    },
+    {
+      "address": "0x004B999A",
+      "end": "0x004B99AA",
+      "name": "ble_diag_inc32",
+      "stock_sha256": "39a9cc871b40f76b6e70fc23c8c789308b13949bad2a8505c2c29f9c74fed950",
+      "old_address": "0x004B9976"
+    },
+    {
+      "address": "0x004B99AA",
+      "end": "0x004B99C6",
+      "name": "ble_diag_role_of",
+      "stock_sha256": "ac6b47a318839849047fe4b8a045a1f0eeef253595907f2bb896c3b99cfeeb9f",
+      "old_address": "0x004B9986"
+    },
+    {
+      "address": "0x004B99C6",
+      "end": "0x004B9A20",
+      "name": "ble_diag_emit",
+      "stock_sha256": "d1a26309e8f387d0756d874892fcbdeecd656d1be59cb972e940a7497451c5b5",
+      "old_address": "0x004B99A2"
+    },
+    {
+      "address": "0x004B9A20",
+      "end": "0x004B9A64",
+      "name": "ble_diag_emit_link",
+      "stock_sha256": "536bbaf3c5096c28cd2fafe76644ed1efeec8d10ac996d97f159f7238157dd9b",
+      "old_address": "0x004B99FC"
+    },
+    {
+      "address": "0x004B9A64",
+      "end": "0x004B9A76",
+      "name": "ble_diag_link_state",
+      "stock_sha256": "61f6b5fe7feab6af29e9e60903044352ebcc6b97bb65b3e2f79e9aac95d7fbcf",
+      "old_address": "0x004B9A40"
+    },
+    {
+      "address": "0x004B9A76",
+      "end": "0x004B9AB4",
+      "name": "ble_diag_session_begin",
+      "stock_sha256": "03003fcc6e250e98b02851901bb8380d5537d526bf8a36753f697e3f6480b292",
+      "old_address": "0x004B9A52"
+    },
+    {
+      "address": "0x004B9AB4",
+      "end": "0x004B9ADE",
+      "name": "ble_diag_session_mark",
+      "stock_sha256": "638db7907350e0cba61b5dea2703d627828e362c7e9d909d073706d7429d8ab4",
+      "old_address": "0x004B9A90"
+    },
+    {
+      "address": "0x004B9ADE",
+      "end": "0x004B9B4E",
+      "name": "ble_diag_session_report",
+      "stock_sha256": "ec156b0d113eb1ccf36e4059c4323afc6e444d36dfe7d1925040886c8f4b0683",
+      "old_address": "0x004B9ABA"
+    },
+    {
+      "address": "0x004B9B4E",
+      "end": "0x004B9BA6",
+      "name": "ble_diag_hci_cmd_timeout",
+      "stock_sha256": "6a16226d4d1409809e86b0bbe80a7015fa9ee1e78fbf6b0fc870fe82784ea09e",
+      "old_address": "0x004B9B2A"
+    },
+    {
+      "address": "0x004B9BA6",
+      "end": "0x004B9BB2",
+      "name": "ble_diag_hci_recover",
+      "stock_sha256": "161ba7f8c7411f3f1fb96dd61620cc203cf1a0fb614fa6cda20b182c2e50a3bf",
+      "old_address": "0x004B9B82"
+    },
+    {
+      "address": "0x004B9BB2",
+      "end": "0x004B9C18",
+      "name": "ble_diag_hci_error",
+      "stock_sha256": "1ff2cb4428298b538bc40d500c8aff0c8d5e59d36b8f8fba985e9bf6a6d24c8f",
+      "old_address": "0x004B9B8E"
+    },
+    {
+      "address": "0x004B9C18",
+      "end": "0x004B9C76",
+      "name": "ble_diag_reset_begin",
+      "stock_sha256": "e91cbe568ba62f7d750b20fd8ca4b2f3961e440c33e13f54cd21847fa9eb1fdb",
+      "old_address": "0x004B9BF4"
+    },
+    {
+      "address": "0x004B9C76",
+      "end": "0x004B9C8E",
+      "name": "ble_diag_reset_report",
+      "stock_sha256": "ba24b1c24f4b915279ae55d679a27112259737abc0772cf931445dc943bd53a5",
+      "old_address": "0x004B9C52"
+    },
+    {
+      "address": "0x004B9C8E",
+      "end": "0x004B9CF0",
+      "name": "ble_diag_session_end",
+      "stock_sha256": "04b164f3e46a5f28b97f707adb63d574011b03d2b6d6443fc2174e097a48ec93",
+      "old_address": "0x004B9C6A"
+    },
+    {
+      "address": "0x004B9CF0",
+      "end": "0x004B9D16",
+      "name": "ble_diag_radio_boot",
+      "stock_sha256": "e060890724e0cb8d25879678ba048ba695cedea3ce28808c5997973b095f03db",
+      "old_address": "0x004B9CCC"
+    },
+    {
+      "address": "0x004B9D16",
+      "end": "0x004B9D78",
+      "name": "ble_diag_em9305_update",
+      "stock_sha256": "2e9ff8b65d5b03e7a873a10189f6a204a06b323b6b898e59e823d3623b05fa97",
+      "old_address": "0x004B9CF2"
+    },
+    {
+      "address": "0x004B9D78",
+      "end": "0x004B9D98",
+      "name": "ble_diag_link_state_set",
+      "stock_sha256": "6a0900215cef57b08c061ba37f2c4d1b1cfed71b85d5e7d22862931abf7b58c7",
+      "old_address": "0x004B9D54"
+    },
+    {
+      "address": "0x004B9D98",
+      "end": "0x004B9DD4",
+      "name": "ble_diag_connect_start",
+      "stock_sha256": "47660052a2feef5dcb7b8aa298d6d0e12a8bc858232d32090aa65789a226fd9b",
+      "old_address": "0x004B9D74"
+    },
+    {
+      "address": "0x004B9DD4",
+      "end": "0x004B9E14",
+      "name": "ble_diag_link_open",
+      "stock_sha256": "27ce81d689825a7a92f049b3cd9e00f1f860e976dc2905a06b44f8439cb87f57",
+      "old_address": "0x004B9DB0"
+    },
+    {
+      "address": "0x004B9E14",
+      "end": "0x004B9EF4",
+      "name": "ble_diag_link_ready",
+      "stock_sha256": "a958dfe554dfb9a681b11b17905673262877847b4ddf610024d786c05a4d21b6",
+      "old_address": "0x004B9DF0"
+    },
+    {
+      "address": "0x004B9EF4",
+      "end": "0x004B9F66",
+      "name": "ble_diag_count_fail",
+      "stock_sha256": "5d807a6023b04cb3af731aab717bc60c29afa04560d17f92e43e5c3a0b45864d",
+      "old_address": "0x004B9ED0"
+    },
+    {
+      "address": "0x004B9F66",
+      "end": "0x004BA01E",
+      "name": "ble_diag_connect_fail_state",
+      "stock_sha256": "1762e3cbbf32d41943d1ff57d0bc01fdf864fc825efacd8cfe13ae87ed772a59",
+      "old_address": "0x004B9F42"
+    },
+    {
+      "address": "0x004BA01E",
+      "end": "0x004BA036",
+      "name": "ble_diag_connect_fail",
+      "stock_sha256": "52a3956f94d3ce5f6ffe954e4c55bc122f1898d22dad9d5262ceda1f5e92fbf5",
+      "old_address": "0x004B9FFA"
+    },
+    {
+      "address": "0x004BA036",
+      "end": "0x004BA056",
+      "name": "ble_diag_close_class",
+      "stock_sha256": "697306ac10b2ed55883731a67c1e0a4be6ba680da537df2d303efe27e5e5f428",
+      "old_address": "0x004BA012"
+    },
+    {
+      "address": "0x004BA056",
+      "end": "0x004BA1DA",
+      "name": "ble_diag_link_close",
+      "stock_sha256": "193d3ab82d789ad1156cbe39cc10baa92b49e6065fab560a8de850e5234a7ea8",
+      "old_address": "0x004BA032"
+    },
+    {
+      "address": "0x004BA1DA",
+      "end": "0x004BA210",
+      "name": "ble_diag_conn_params_set",
+      "stock_sha256": "0b4c153340725469d9cb2ab677fa1a74a837906aa843093077c64f5675348d4a",
+      "old_address": "0x004BA1B6"
+    },
+    {
+      "address": "0x004BA210",
+      "end": "0x004BA220",
+      "name": "ble_diag_conn_params_get",
+      "stock_sha256": "59094a5abf371f835bae91b258050f6fed97a895a05237f425ad8576a8dc1585",
+      "old_address": "0x004BA1EC"
+    },
+    {
+      "address": "0x004BA220",
+      "end": "0x004BA2AC",
+      "name": "ble_diag_rssi_sample",
+      "stock_sha256": "360496dcebe1398b54e27d523a02371eebf825fc0b1a40428ecdf8eec6c68948",
+      "old_address": "0x004BA1FC"
+    },
+    {
+      "address": "0x004BA2AC",
+      "end": "0x004BA2E6",
+      "name": "ble_diag_link_event",
+      "stock_sha256": "42704c586a659e16f405ac57ccd2d24a208b324ccf9be25fede726c794726d06",
+      "old_address": "0x004BA288"
+    },
+    {
+      "address": "0x004BA2E6",
+      "end": "0x004BA358",
+      "name": "ble_diag_watch_fire",
+      "stock_sha256": "c2215294c76adeb04998d9bfb7252fc03a39024d8f2c8aa06098caf15c0c13c5",
+      "old_address": "0x004BA2C2"
+    },
+    {
+      "address": "0x004BA358",
+      "end": "0x004BA3BE",
+      "name": "ble_diag_watch_arm",
+      "stock_sha256": "add987b521a494f9bdcfd180867b2a6a8026e6f5d4f2bc75193da039f29c0ead",
+      "old_address": "0x004BA334"
+    },
+    {
+      "address": "0x004BA3BE",
+      "end": "0x004BA410",
+      "name": "ble_diag_watch_disarm",
+      "stock_sha256": "af56f55381cf8e35615c6afd01f6794293ca12fef7278557ad1b29e9715bdb84",
+      "old_address": "0x004BA39A"
+    },
+    {
+      "address": "0x004BA410",
+      "end": "0x004BA4B8",
+      "name": "ble_diag_sec_fail",
+      "stock_sha256": "3b8fb2b2293890d34c074ee29e5bd27e490ef242b709d24e9923a7a516e29188",
+      "old_address": "0x004BA3EC"
+    },
+    {
+      "address": "0x004BA4B8",
+      "end": "0x004BA4E4",
+      "name": "ble_diag_sec_start",
+      "stock_sha256": "dfc7362c0ce14520e6e3ad8cc5167e34d16844e698f367d984b36b1d91b18135",
+      "old_address": "0x004BA494"
+    },
+    {
+      "address": "0x004BA4E4",
+      "end": "0x004BA558",
+      "name": "ble_diag_sec_mic_fail",
+      "stock_sha256": "e4f9f60fd7f3a0cd142179bfb65f1cbfa9ae4414286a23e0be894ec12c151080",
+      "old_address": "0x004BA4C0"
+    },
+    {
+      "address": "0x004BA558",
+      "end": "0x004BA59E",
+      "name": "ble_diag_sec_encrypted",
+      "stock_sha256": "dcc528fb2c8d74307902fda85725da8f3710c305cec1c8926ab7214a9157d135",
+      "old_address": "0x004BA534"
+    },
+    {
+      "address": "0x004BA59E",
+      "end": "0x004BA5CC",
+      "name": "ble_diag_bond_cleared",
+      "stock_sha256": "d24e40712d4e62bc4ff6a3adc404b8247768497295465f1ab8f0ece4e913484b",
+      "old_address": "0x004BA57A"
+    },
+    {
+      "address": "0x004BA5CC",
+      "end": "0x004BA62A",
+      "name": "ble_diag_bond_nvm_fail",
+      "stock_sha256": "a25354052758e68cbb1b09a19fdece10ebe7a6aaa3cdcc43ddaac2ea891318ff",
+      "old_address": "0x004BA5A8"
+    },
+    {
+      "address": "0x004BA62A",
+      "end": "0x004BA642",
+      "name": "ble_diag_bond_nvm_write",
+      "stock_sha256": "677374f6e6bb4c458e474105cf45adc23a34970eb0f1768175488b69ff8267c9",
+      "old_address": "0x004BA606"
+    },
+    {
+      "address": "0x004BA642",
+      "end": "0x004BA666",
+      "name": "ble_diag_slave_event",
+      "stock_sha256": "0a5655d30944f48813f56d936c73b8299ff68d1fb52b37acb205976758bebf42",
+      "old_address": "0x004BA61E"
+    },
+    {
+      "address": "0x004BA666",
+      "end": "0x004BA692",
+      "name": "ble_diag_gatt_disc_start",
+      "stock_sha256": "7cffeb93e128b78281cfad6e4a1ff3148a7a4ee35d77e1c967c35eb4ca12a743",
+      "old_address": "0x004BA642"
+    },
+    {
+      "address": "0x004BA692",
+      "end": "0x004BA708",
+      "name": "ble_diag_gatt_disc_fail",
+      "stock_sha256": "7b0e39025aae4c0f7017e453a63f107fa604d6dcd27fe8557cb751441c18725d",
+      "old_address": "0x004BA66E"
+    },
+    {
+      "address": "0x004BA708",
+      "end": "0x004BA74C",
+      "name": "ble_diag_gatt_cccd_write",
+      "stock_sha256": "4c6769d515f50ad796c3f502c30988980586ef87aeffd0b61867b6f0177fc2d6",
+      "old_address": "0x004BA6E4"
+    },
+    {
+      "address": "0x004BA74C",
+      "end": "0x004BA79C",
+      "name": "ble_diag_gatt_rx",
+      "stock_sha256": "15e9661dd7f4463b7a06eed48d8506ff04a7df297248e778314ce9b58b8de793",
+      "old_address": "0x004BA728"
+    },
+    {
+      "address": "0x004BA79C",
+      "end": "0x004BA82E",
+      "name": "ble_diag_gatt_error",
+      "stock_sha256": "7415519ee4ed9a5a49682b5c3a115a2481eaa27eb4578c87615482cc55e2d5c3",
+      "old_address": "0x004BA778"
+    },
+    {
+      "address": "0x004BA82E",
+      "end": "0x004BA864",
+      "name": "ble_diag_ring_scan_start",
+      "stock_sha256": "77069f1249adee7d5fbcd0dfcb5423ee09c9fe11a71ada7869c8dc25310639df",
+      "old_address": "0x004BA80A"
+    },
+    {
+      "address": "0x004BA864",
+      "end": "0x004BA924",
+      "name": "ble_diag_ring_scan_stop",
+      "stock_sha256": "bd9f58ef68f9d6d222db575cd8f1517222deba25372f3a83094a32aaa08ab5ab",
+      "old_address": "0x004BA840"
+    },
+    {
+      "address": "0x004BA924",
+      "end": "0x004BA934",
+      "name": "ble_diag_stall_pack",
+      "stock_sha256": "5253485c728919595e5a0b78b2354dbb964f271d59b7e1832be3765298a982ce",
+      "old_address": "0x004BA900"
+    },
+    {
+      "address": "0x004BA934",
+      "end": "0x004BA942",
+      "name": "ble_diag_stall_tag",
+      "stock_sha256": "a89f1414680225245b956e961b3ddad8f442a653b99e57d9853397b48423c327",
+      "old_address": "0x004BA910"
+    },
+    {
+      "address": "0x004BA942",
+      "end": "0x004BA98C",
+      "name": "ble_diag_stall_count",
+      "stock_sha256": "083ed3bb9db92d6f4fddacd9480b8477c30971e1f6c0bc6beb7b29d523d5a253",
+      "old_address": "0x004BA91E"
+    },
+    {
+      "address": "0x004BA98C",
+      "end": "0x004BAB0C",
+      "name": "ble_diag_stall_begin",
+      "stock_sha256": "a9b0b137b815300269cc9ffea3b908101121f80366b87bf453ad5d0ef5f9af2e",
+      "old_address": "0x004BA968"
+    },
+    {
+      "address": "0x004BAB0C",
+      "end": "0x004BAC48",
+      "name": "ble_diag_stall_end",
+      "stock_sha256": "064af733d54039d1e677f2be23ec854e278b71fc9d497233d1e241dd301efde4",
+      "old_address": "0x004BAAE8"
+    },
+    {
+      "address": "0x004BAC48",
+      "end": "0x004BAC90",
+      "name": "ble_diag_buf_class",
+      "stock_sha256": "bab3b3ee18895782c1e70b603ac1c5b1e035f6fcfe01e6a032fe28c68f5bf941",
+      "old_address": "0x004BAC24"
+    },
+    {
+      "address": "0x004BAC90",
+      "end": "0x004BB196",
+      "name": "ble_diag_flush",
+      "stock_sha256": "d44b374a7857477d70de4d1a0f0a3d9ffb3f5b176c78d51038edcf7ea9266eaa",
+      "old_address": "0x004BAC6C"
+    },
+    {
+      "address": "0x004BB196",
+      "end": "0x004BB24C",
+      "name": "ble_diag_init",
+      "stock_sha256": "1aa4930a8c9b37fb37c52e6821ed38f318ae0ad8b78e1d574f779795794a2244",
+      "old_address": "0x004BB172"
+    },
+    {
+      "address": "0x004BB24C",
+      "end": "0x004BB276",
+      "name": "ble_comm_mic_fail_class",
+      "stock_sha256": "953698dc706394f3021f457ea86438cb385a7b0157a938a614e6d0906384e196",
+      "old_address": "0x004BB228"
+    },
+    {
+      "address": "0x004BB276",
+      "end": "0x004BB338",
+      "name": "ble_comm_mic_fail_slot",
+      "stock_sha256": "790cd961245f99c0ccdbfb6bcf06e5f727236ccd02e0874c7630447b9d4d0ae1",
+      "old_address": "0x004BB252"
+    },
+    {
+      "address": "0x004BB338",
+      "end": "0x004BB34E",
+      "name": "ble_comm_mic_fail_release",
+      "stock_sha256": "86aa8346dfe12ea3f56622e8f2c4dc960caaf06016c2a5d81734cf1a52ded9f8",
+      "old_address": "0x004BB314"
+    },
+    {
+      "address": "0x004BB34E",
+      "end": "0x004BB364",
+      "name": "ble_comm_link_of_conn",
+      "stock_sha256": "b2a595e54875aba20d6c2aa97e8eb81dd54debbb07608172c222bbcd5e10e7f3",
+      "old_address": "0x004BB32A"
+    }
+  ],
+  "review": [
+    "Each candidate boundary has the same span and relative address as a reviewed 2.2.7.14 function; the stock version diff classified all 63 as moved with call-graph consistency.",
+    "Every listed 2.2.8.4 span was checked against the extracted stock image SHA-256; no hash mismatch occurred.",
+    "The formerly unlisted ble_diag_stall_pack at 0x004BA924..0x004BA934 sits between the two old aggregate ranges."
+  ],
+  "limits": [
+    "These are function-boundary and relocation checks, not full pseudocode or C-source proof.",
+    "The stock-byte equality and diff classes do not by themselves establish byte-identical reconstruction.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}
