@@ -113,6 +113,20 @@ four-byte boundary. [Per-release spans and hashes](../../evidence/g2-apollo-main
 
   `pre-consolidation:g2/analysis/sdk-runtime-link-20261010-implementation/REPORT.md`
 
+#### Display reply listener literal-pool alignment
+
+All ten archived Apollo app images have a two-byte zero halfword between
+the terminal return of `SlaveDispalyCommandReplyListener` and its
+word-aligned literal pool. For locked 2.2.6.10 this is runtime
+`[0x45B0F2, 0x45B0F4)`, headerless offsets `[143602, 143604)`, and
+wrapped payload offsets `[143634, 143636)`.
+
+The scans found no references to the halfword in the instruction forms
+and stored address words they checked. The ten releases support a padding
+candidate for the two coverage rows. Computed references, independent
+review, and G1 remain open.
+[Release evidence](../../evidence/g2-apollo-main-tail-alignment-by-release.json)
+
 ### 1.3 Interrupt-masking disciplines (do not interchange)
 
 | Provider | Stock | Behaviour | Src |

@@ -1,0 +1,829 @@
+{
+  "schema_version": 1,
+  "scope": "Stock Apollo listener return-to-literal-pool boundary in ten releases.",
+  "prior_bounded_receipt": "g2/evidence/g2-20261112-p1-apollo-main-tail-literals-index.json",
+  "target_2_2_6_10": {
+    "raw_span": [
+      143602,
+      143604
+    ],
+    "runtime_span": [
+      "0x45b0f2",
+      "0x45b0f4"
+    ]
+  },
+  "classification": "The halfword fills the exact gap between the terminal return and the first referenced word of the word-aligned literal pool across the ten releases.",
+  "limits": "The bounded scan covers selected direct Thumb branch and PC-relative memory encodings in stored Apollo-main bytes and the decoded ITCM initializer, plus exact address words in the stored and three decoded initializer views. Computed references and external inputs remain open. This is a padding candidate for the P1 ledger, pending reconciliation and review.",
+  "releases": {
+    "2.2.6.10": {
+      "runtime_image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+      "listener_entry": "0x45adf4",
+      "terminal_return": "0x45b0ee",
+      "zero_raw_span": [
+        143602,
+        143604
+      ],
+      "zero_wrapped_span": [
+        143634,
+        143636
+      ],
+      "zero_runtime_span": [
+        "0x45b0f2",
+        "0x45b0f4"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x20075024",
+        "0x765790",
+        "0x705fb8"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x45a568",
+          "0x45a570",
+          "0x45a6b8",
+          "0x45a6c4"
+        ],
+        [
+          "0x45a5e8",
+          "0x45a636",
+          "0x45a680"
+        ],
+        [
+          "0x45a5ec",
+          "0x45a63a",
+          "0x45a684",
+          "0x45a6ee",
+          "0x45a75c",
+          "0x45a7cc",
+          "0x45a82e",
+          "0x45a890",
+          "0x45a91e",
+          "0x45a9a6",
+          "0x45aa0a",
+          "0x45aa6c",
+          "0x45aafa",
+          "0x45ab84",
+          "0x45abea",
+          "0x45ac82",
+          "0x45acfc",
+          "0x45ada0",
+          "0x45ae1c",
+          "0x45ae80",
+          "0x45af12",
+          "0x45afa4",
+          "0x45b036",
+          "0x45b0c0"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 87947,
+        "pc_relative_memory_operands_examined_nearby": 385
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x45b0f2": [],
+        "0x45b0f3": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b0f2": [],
+            "0x45b0f3": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 17752,
+          "decoded_sha256": "df1a1fdf7b2792a7c4ef7a2c5cc6d1423bc7833b556fdfcedb8d6d927fbbb743",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b0f2": [],
+            "0x45b0f3": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 769646,
+          "decoded_sha256": "a5be949c41cf1e9a7d4a6b4aa6e3a6cb2f9c9bcb3a04a866d15e49e3976a7d0c",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b0f2": [],
+            "0x45b0f3": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.2.7.14": {
+      "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "listener_entry": "0x45b174",
+      "terminal_return": "0x45b486",
+      "zero_raw_span": [
+        144522,
+        144524
+      ],
+      "zero_wrapped_span": [
+        144554,
+        144556
+      ],
+      "zero_runtime_span": [
+        "0x45b48a",
+        "0x45b48c"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x200758db",
+        "0x7567b0",
+        "0x7207a8"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x45a878",
+          "0x45a880",
+          "0x45a9c8",
+          "0x45a9d4"
+        ],
+        [
+          "0x45a986"
+        ],
+        [
+          "0x45a9b2"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 88956,
+        "pc_relative_memory_operands_examined_nearby": 379
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x45b48a": [],
+        "0x45b48b": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b48a": [],
+            "0x45b48b": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 17781,
+          "decoded_sha256": "3a47794e60a04fb8894a401a0bf15c1c12d4d44888d9d8d6c624082ce918ea79",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b48a": [],
+            "0x45b48b": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 769990,
+          "decoded_sha256": "d672c299871d1129505c3f5c958ef432659170c9df243ffc75e432f9d0270663",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b48a": [],
+            "0x45b48b": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.2.8.4": {
+      "runtime_image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "listener_entry": "0x45b18c",
+      "terminal_return": "0x45b49e",
+      "zero_raw_span": [
+        144546,
+        144548
+      ],
+      "zero_wrapped_span": [
+        144578,
+        144580
+      ],
+      "zero_runtime_span": [
+        "0x45b4a2",
+        "0x45b4a4"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x20075c9b",
+        "0x757598",
+        "0x720adc"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x45a890",
+          "0x45a898",
+          "0x45a9e0",
+          "0x45a9ec"
+        ],
+        [
+          "0x45a99e"
+        ],
+        [
+          "0x45a9ca"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 88964,
+        "pc_relative_memory_operands_examined_nearby": 372
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x45b4a2": [],
+        "0x45b4a3": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b4a2": [],
+            "0x45b4a3": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 18729,
+          "decoded_sha256": "8cbd97d62451cfe12cf842a400c4cf3ac6205e83ecc19be3279041feb4bea024",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b4a2": [],
+            "0x45b4a3": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 769990,
+          "decoded_sha256": "d672c299871d1129505c3f5c958ef432659170c9df243ffc75e432f9d0270663",
+          "absolute_pointer_candidate_offsets": {
+            "0x45b4a2": [],
+            "0x45b4a3": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.2.9.22": {
+      "runtime_image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "listener_entry": "0x45d8d8",
+      "terminal_return": "0x45dbea",
+      "zero_raw_span": [
+        154606,
+        154608
+      ],
+      "zero_wrapped_span": [
+        154638,
+        154640
+      ],
+      "zero_runtime_span": [
+        "0x45dbee",
+        "0x45dbf0"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x200773e3",
+        "0x775940",
+        "0x73aed4"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x45cfdc",
+          "0x45cfe4",
+          "0x45d12c",
+          "0x45d138"
+        ],
+        [
+          "0x45d0ea"
+        ],
+        [
+          "0x45d116"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 93308,
+        "pc_relative_memory_operands_examined_nearby": 377
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x45dbee": [],
+        "0x45dbef": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x45dbee": [],
+            "0x45dbef": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 19869,
+          "decoded_sha256": "e196638bc3a9637abc6a855be35428ce32e0bc220385da4c64d8fc8eae3bb85f",
+          "absolute_pointer_candidate_offsets": {
+            "0x45dbee": [],
+            "0x45dbef": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 741544,
+          "decoded_sha256": "0ee84bb313fe89c44427b39fe68c34665410bd150bf990b61e941e78375f512c",
+          "absolute_pointer_candidate_offsets": {
+            "0x45dbee": [],
+            "0x45dbef": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.2.10.10": {
+      "runtime_image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "listener_entry": "0x45dc58",
+      "terminal_return": "0x45df6a",
+      "zero_raw_span": [
+        155502,
+        155504
+      ],
+      "zero_wrapped_span": [
+        155534,
+        155536
+      ],
+      "zero_runtime_span": [
+        "0x45df6e",
+        "0x45df70"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x20077466",
+        "0x779700",
+        "0x73e450"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x45d35c",
+          "0x45d364",
+          "0x45d4ac",
+          "0x45d4b8"
+        ],
+        [
+          "0x45d46a"
+        ],
+        [
+          "0x45d496"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 93951,
+        "pc_relative_memory_operands_examined_nearby": 381
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x45df6e": [],
+        "0x45df6f": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x45df6e": [],
+            "0x45df6f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 19869,
+          "decoded_sha256": "932d4e5303cca4803bc236a520e791bacd91b006f28139f2ad51b78988a05319",
+          "absolute_pointer_candidate_offsets": {
+            "0x45df6e": [],
+            "0x45df6f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 741544,
+          "decoded_sha256": "0ee84bb313fe89c44427b39fe68c34665410bd150bf990b61e941e78375f512c",
+          "absolute_pointer_candidate_offsets": {
+            "0x45df6e": [],
+            "0x45df6f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.3.0.24": {
+      "runtime_image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "listener_entry": "0x466648",
+      "terminal_return": "0x46695a",
+      "zero_raw_span": [
+        190814,
+        190816
+      ],
+      "zero_wrapped_span": [
+        190846,
+        190848
+      ],
+      "zero_runtime_span": [
+        "0x46695e",
+        "0x466960"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x200784db",
+        "0x781d74",
+        "0x746188"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x465d4c",
+          "0x465d54",
+          "0x465e9c",
+          "0x465ea8"
+        ],
+        [
+          "0x465e5a"
+        ],
+        [
+          "0x465e86"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 94771,
+        "pc_relative_memory_operands_examined_nearby": 367
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x46695e": [],
+        "0x46695f": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x46695e": [],
+            "0x46695f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 21801,
+          "decoded_sha256": "84cf5488c240b1eedd5a2e220fc9e1ce4bd133f69bf322625595845dff519b4a",
+          "absolute_pointer_candidate_offsets": {
+            "0x46695e": [],
+            "0x46695f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 741788,
+          "decoded_sha256": "0681f738ddab0b1f1946a3575182d8c3a57dc8d9ba7a89a37cca3b2265200cf8",
+          "absolute_pointer_candidate_offsets": {
+            "0x46695e": [],
+            "0x46695f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.3.2.14": {
+      "runtime_image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "listener_entry": "0x465ed8",
+      "terminal_return": "0x4661ea",
+      "zero_raw_span": [
+        188910,
+        188912
+      ],
+      "zero_wrapped_span": [
+        188942,
+        188944
+      ],
+      "zero_runtime_span": [
+        "0x4661ee",
+        "0x4661f0"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x200786da",
+        "0x7a507c",
+        "0x76561c"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x4655dc",
+          "0x4655e4",
+          "0x46572c",
+          "0x465738"
+        ],
+        [
+          "0x4656ea"
+        ],
+        [
+          "0x465716"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 100247,
+        "pc_relative_memory_operands_examined_nearby": 369
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x4661ee": [],
+        "0x4661ef": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x4661ee": [],
+            "0x4661ef": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 30538,
+          "decoded_sha256": "678ba7f6178a752b20e8194628abb5033689d68cc9f96207fdd6b13a8edb9fbd",
+          "absolute_pointer_candidate_offsets": {
+            "0x4661ee": [],
+            "0x4661ef": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 609328,
+          "decoded_sha256": "919a4147fabbdbb8e5bdf1e2096765099ea4f3dc358b8b2e8d61f0bd1c4deb55",
+          "absolute_pointer_candidate_offsets": {
+            "0x4661ee": [],
+            "0x4661ef": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.4.0.24": {
+      "runtime_image_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "listener_entry": "0x466358",
+      "terminal_return": "0x46666a",
+      "zero_raw_span": [
+        190062,
+        190064
+      ],
+      "zero_wrapped_span": [
+        190094,
+        190096
+      ],
+      "zero_runtime_span": [
+        "0x46666e",
+        "0x466670"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x20077d6c",
+        "0x76fbcc",
+        "0x72e360"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x465a5c",
+          "0x465a64",
+          "0x465bac",
+          "0x465bb8"
+        ],
+        [
+          "0x465b6a"
+        ],
+        [
+          "0x465b96"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 98806,
+        "pc_relative_memory_operands_examined_nearby": 371
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x46666e": [],
+        "0x46666f": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x46666e": [],
+            "0x46666f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 30855,
+          "decoded_sha256": "1e6d81a59e438171c28a19174febc70935d43c0fd3889802f4c977f8766ae9e2",
+          "absolute_pointer_candidate_offsets": {
+            "0x46666e": [],
+            "0x46666f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 583388,
+          "decoded_sha256": "ee7f30dc49ec3799899c75d588c05768a8d005c0936963d72c32ef65d79f50d6",
+          "absolute_pointer_candidate_offsets": {
+            "0x46666e": [],
+            "0x46666f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.4.1.4": {
+      "runtime_image_sha256": "4a782b7ae2e988c992224c9950f309dc6dacef2b00c288589680d40a30bec265",
+      "listener_entry": "0x466358",
+      "terminal_return": "0x46666a",
+      "zero_raw_span": [
+        190062,
+        190064
+      ],
+      "zero_wrapped_span": [
+        190094,
+        190096
+      ],
+      "zero_runtime_span": [
+        "0x46666e",
+        "0x466670"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x20077dea",
+        "0x773020",
+        "0x731154"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x465a5c",
+          "0x465a64",
+          "0x465bac",
+          "0x465bb8"
+        ],
+        [
+          "0x465b6a"
+        ],
+        [
+          "0x465b96"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 99111,
+        "pc_relative_memory_operands_examined_nearby": 372
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x46666e": [],
+        "0x46666f": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x46666e": [],
+            "0x46666f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 30868,
+          "decoded_sha256": "ca62acef4a83e2d1dea2c2cc0f79535ea6fa3046df279e93b36f09eede313b58",
+          "absolute_pointer_candidate_offsets": {
+            "0x46666e": [],
+            "0x46666f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 583388,
+          "decoded_sha256": "ee7f30dc49ec3799899c75d588c05768a8d005c0936963d72c32ef65d79f50d6",
+          "absolute_pointer_candidate_offsets": {
+            "0x46666e": [],
+            "0x46666f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    },
+    "2.5.0.14": {
+      "runtime_image_sha256": "5cb266685333d6dd69f0ca7c5c60b1a8592fe346a3ee8918e1335b8006e79904",
+      "listener_entry": "0x466a48",
+      "terminal_return": "0x466d5a",
+      "zero_raw_span": [
+        191838,
+        191840
+      ],
+      "zero_wrapped_span": [
+        191870,
+        191872
+      ],
+      "zero_runtime_span": [
+        "0x466d5e",
+        "0x466d60"
+      ],
+      "first_word_aligned_pool_values": [
+        "0x20078d89",
+        "0x787320",
+        "0x74351c"
+      ],
+      "nearby_literal_references": [
+        [
+          "0x46614c",
+          "0x466154",
+          "0x46629c",
+          "0x4662a8"
+        ],
+        [
+          "0x46625a"
+        ],
+        [
+          "0x466286"
+        ]
+      ],
+      "raw_scan_counts": {
+        "direct_branches_examined": 101261,
+        "pc_relative_memory_operands_examined_nearby": 369
+      },
+      "raw_direct_and_pc_relative_candidates": [],
+      "raw_absolute_pointer_candidate_offsets": {
+        "0x466d5e": [],
+        "0x466d5f": []
+      },
+      "decoded_init_reference_scan": [
+        {
+          "load_base": "0x40",
+          "decoded_size": 24,
+          "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+          "absolute_pointer_candidate_offsets": {
+            "0x466d5e": [],
+            "0x466d5f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20000000",
+          "decoded_size": 32021,
+          "decoded_sha256": "5617a5e4f0fc8307db63aa644bf265e491b17d39fa2bf8aec36dd8079159f575",
+          "absolute_pointer_candidate_offsets": {
+            "0x466d5e": [],
+            "0x466d5f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        },
+        {
+          "load_base": "0x20080000",
+          "decoded_size": 586464,
+          "decoded_sha256": "69cc5da6313dbd922dd2d1190a40941c3bdc56b963b4ba260dd32ba03cf2a4ac",
+          "absolute_pointer_candidate_offsets": {
+            "0x466d5e": [],
+            "0x466d5f": []
+          },
+          "direct_and_pc_relative_candidates": []
+        }
+      ]
+    }
+  },
+  "proposed_coverage": {
+    "source": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-semantic-correction-021/001/coverage-v21-candidate.jsonl",
+      "sha256": "6de760ce01542b3cc3051aacca7ee7d95f553347c1a12d4e15e92f7233c2898e"
+    },
+    "candidate_kind": "padding",
+    "changed_row_ids": [
+      "apollo_main:00023112:00023114",
+      "image-coverage:apollo_main:flash:000230f2:000230f4"
+    ],
+    "coverage_rows": 191,
+    "scope_partitions": 40
+  },
+  "manifest_target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "campaign_id": "20261112T092142Z"
+}
