@@ -87,6 +87,21 @@ the result for 2.4.0.24, 2.4.1.4, and 2.5.0.14. Initial relocation matches
 can still share addresses or ranges. Omit the flag to reproduce the earlier
 comparison receipt.
 
+The [split-body audit](../g2/evidence/g2-apollo-expf-split-body.json) accounts
+for 27 of the 37 remaining overlapping rows. In all ten stock releases,
+`iar_expf` owns the disjoint spans `[0x43BA98, 0x43BAF2)` and
+`[0x43BFD0, 0x43C08E)`. Its branch at `0x43BABA` crosses the intervening
+routines. Using the enclosing range as one body produced 21 overlap rows
+across the three later comparisons. The other six are shared code through
+the aligned `__aeabi_memcpy4` entry and the `op_i` return used by `op_n`.
+The three ALS return candidates and seven other overlaps still need
+ownership review.
+
+The stock `iar_expf` routine returned identical bits and set errno in the
+same cases across 151 inputs per release. The linked Apollo Cortex-M55
+candidate matched all 151 results in an isolated Renode test with zero CPU
+fault status. A Cortex-M7 diagnostic build also matched under Unicorn.
+
 ## How a release is carried
 
 1. **Diff.** `g2/tools/apollo_version_diff.py` matches every row of the previous release's symbol

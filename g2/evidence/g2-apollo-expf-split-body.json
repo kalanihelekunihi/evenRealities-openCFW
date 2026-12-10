@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "scope": "Stock Apollo expf body span and isolated floating-point runtime comparison.",
+  "runtime_base": "0x438000",
+  "stock_spans": [
+    [
+      "0x43ba98",
+      "0x43baf2"
+    ],
+    [
+      "0x43bfd0",
+      "0x43c08e"
+    ]
+  ],
+  "out_of_line_errno_helper_span": [
+    "0x439cb2",
+    "0x439cc4"
+  ],
+  "stock_intervening_span": [
+    "0x43baf2",
+    "0x43bfd0"
+  ],
+  "stock_entry_to_continuation_branch": {
+    "address": "0x43baba",
+    "class": "bne.w",
+    "target": "0x43bfd0"
+  },
+  "stock_releases": {
+    "2.2.6.10": {
+      "runtime_image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+      "entry_span_sha256": "ff5aaead8da1ff7e19804765522f2cb19af334824045f5d38aecb57effb0a02e",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x7088a0",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.2.7.14": {
+      "runtime_image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "entry_span_sha256": "7bae36c61b477201c5d7039abe7ba98dfa7346a8405e0aa71e09f007f6cbbcf3",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x70fc30",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.2.8.4": {
+      "runtime_image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "entry_span_sha256": "0c1c19f8ae6aafbf288de2c81cf5bc5229b48b3b273fa1983383b69f18fb37ec",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x70f4ec",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.2.9.22": {
+      "runtime_image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "entry_span_sha256": "693130c9f9ecd73873e1fd672486549bcecdc90279dd0bfcb7548c225c05fa5f",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x72838c",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.2.10.10": {
+      "runtime_image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "entry_span_sha256": "2a72a68964bc175d486adbf620ea573575c17611e2d6c72b2e10037d397c5948",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x72ac24",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.3.0.24": {
+      "runtime_image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "entry_span_sha256": "4b55e8cb0b42750decba58f01aed5bfa7dc26fb3f1b9662c25fe8f8f92fada6d",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x732aa8",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.3.2.14": {
+      "runtime_image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "entry_span_sha256": "08f366a21d0a5e250db1dc161b2b301125726f647ffc82c2027125875e9bd36a",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x7509e8",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.4.0.24": {
+      "runtime_image_sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "entry_span_sha256": "c71a16f5677f954a8430c3f1d1a385a822fa1e9283caa938e700b889951d4c83",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x718544",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.4.1.4": {
+      "runtime_image_sha256": "4a782b7ae2e988c992224c9950f309dc6dacef2b00c288589680d40a30bec265",
+      "entry_span_sha256": "e6254b1d87e93801b42bcd9da71e67ae9900acbf95b250930523d9e63c7bc477",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x71b1c4",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    },
+    "2.5.0.14": {
+      "runtime_image_sha256": "5cb266685333d6dd69f0ca7c5c60b1a8592fe346a3ee8918e1335b8006e79904",
+      "entry_span_sha256": "d8dd210f990bcab05cfbe7705c313616839401a9961c2ed625654c0a41ec8169",
+      "continuation_span_sha256": "6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc",
+      "intervening_span_sha256": "6a80db3f368eeba8ba6de570f87e7cfc93e8127255624d380df92a926995d126",
+      "table_address": "0x72c828",
+      "table_sha256": "1fd5ff62ff24ce03f67dd28097c15a50d8ba240d7ef660230b4c2ca14466e658",
+      "memcpy4_span_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066",
+      "instructions_executed_by_span": [
+        27,
+        57,
+        9
+      ]
+    }
+  },
+  "unicorn_version": [
+    2,
+    1
+  ],
+  "unicorn_cpu": "Cortex-M7, Thumb with VFP enabled",
+  "input_bits": [
+    "0x00000000",
+    "0x00000001",
+    "0x3dcccccd",
+    "0x3eaffbc1",
+    "0x3f800000",
+    "0x40000000",
+    "0x40f7b29e",
+    "0x410ccd8d",
+    "0x4117407c",
+    "0x41200000",
+    "0x416450aa",
+    "0x419d1f4e",
+    "0x41bf40e2",
+    "0x41cd06f4",
+    "0x41ed0a23",
+    "0x41f20b22",
+    "0x42022f34",
+    "0x4209b985",
+    "0x420d8b81",
+    "0x42193534",
+    "0x42199b4c",
+    "0x4221b3c1",
+    "0x42269f41",
+    "0x42464387",
+    "0x4266c2b3",
+    "0x426e4a1f",
+    "0x42832b7e",
+    "0x4283af56",
+    "0x4285625e",
+    "0x42888736",
+    "0x42935e5c",
+    "0x4296f659",
+    "0x429c45ac",
+    "0x42abb08a",
+    "0x42b00000",
+    "0x42b17215",
+    "0x42b17216",
+    "0x42b17217",
+    "0x42b17218",
+    "0x42b17219",
+    "0x42b1721a",
+    "0x42b1721b",
+    "0x42b20000",
+    "0x42cdb238",
+    "0x42d18489",
+    "0x42e3bc9d",
+    "0x42e8988b",
+    "0x42f13fb0",
+    "0x42ff3c25",
+    "0x431602a1",
+    "0x4328a453",
+    "0x4329023a",
+    "0x43296ec7",
+    "0x4338b9b4",
+    "0x4339c11c",
+    "0x4339d450",
+    "0x43482d7c",
+    "0x434e57fe",
+    "0x43510573",
+    "0x4358f17f",
+    "0x4364fffe",
+    "0x4364ffff",
+    "0x43650000",
+    "0x43650001",
+    "0x43650002",
+    "0x43650003",
+    "0x43650004",
+    "0x43660000",
+    "0x447a0000",
+    "0x7f800000",
+    "0x7f812345",
+    "0x7fc12345",
+    "0x80000000",
+    "0x80000001",
+    "0xbdcccccd",
+    "0xbf800000",
+    "0xc0000000",
+    "0xc0e58e3f",
+    "0xc1200000",
+    "0xc151c863",
+    "0xc19ebb65",
+    "0xc1b6e65a",
+    "0xc1dc3af8",
+    "0xc1e15022",
+    "0xc243f957",
+    "0xc25be4ed",
+    "0xc263a549",
+    "0xc2695e3a",
+    "0xc280c622",
+    "0xc28ef11a",
+    "0xc293aea9",
+    "0xc29a0542",
+    "0xc29d6957",
+    "0xc2ab7709",
+    "0xc2ae0000",
+    "0xc2b00000",
+    "0xc2baae64",
+    "0xc2bdbd61",
+    "0xc2c83fe3",
+    "0xc2ce0000",
+    "0xc2cff1b1",
+    "0xc2cff1b2",
+    "0xc2cff1b3",
+    "0xc2cff1b4",
+    "0xc2cff1b5",
+    "0xc2cff1b6",
+    "0xc2cff1b7",
+    "0xc2d00000",
+    "0xc2d17d84",
+    "0xc2d389b5",
+    "0xc2da77a3",
+    "0xc2e2fc82",
+    "0xc2fda37b",
+    "0xc306cf83",
+    "0xc30917bd",
+    "0xc30a26d9",
+    "0xc30a95e5",
+    "0xc30be78f",
+    "0xc30dbfa3",
+    "0xc3111274",
+    "0xc3135471",
+    "0xc31c8306",
+    "0xc31de2f6",
+    "0xc31fd8fa",
+    "0xc3276f35",
+    "0xc3290ab0",
+    "0xc32edb35",
+    "0xc333678f",
+    "0xc33b3f5f",
+    "0xc33d81a0",
+    "0xc33e0cec",
+    "0xc3412708",
+    "0xc34905f4",
+    "0xc34bcfd0",
+    "0xc3532708",
+    "0xc35776ad",
+    "0xc35a2d53",
+    "0xc35a99ce",
+    "0xc35e28ba",
+    "0xc36067c6",
+    "0xc364fffe",
+    "0xc364ffff",
+    "0xc3650000",
+    "0xc3650001",
+    "0xc3650002",
+    "0xc3650003",
+    "0xc3650004",
+    "0xc3660000",
+    "0xc47a0000",
+    "0xff800000",
+    "0xffc12345"
+  ],
+  "stock_result_sha256": "a97cf35acb778baceb942bfe8fe5ce4353f82d19b9dbb9ef7261c63b6b8e1910",
+  "candidate": {
+    "source": "g2/src/apollo-main/runtime/p-02-iar-dlib/iar_expf.c",
+    "source_sha256": "0fd7abafb33960c560c84fdf0dcb8627f9e54dc021ee838fb880fedd57b1ccd4",
+    "m55_elf_sha256": "b47880a8b78e1bda5d457bfcb870997abd6387954391443b5226ff502fa2432d",
+    "m55_replay_limit": {
+      "entry": "0x4be45c",
+      "invalid_instruction_address": "0x4be59c",
+      "input": "0x1",
+      "instruction": "cset"
+    },
+    "m7_diagnostic_elf_sha256": "d4aec0fb1ca2f4a792e114d60a3f49b06580ffd7b802234bf57773a85431e303",
+    "m7_compile_options": "-mcpu=cortex-m7 -mthumb -mfpu=fpv5-d16 -mfloat-abi=hard -ffp-contract=off -O2",
+    "m7_diagnostic_exp_span": [
+      "0x438000",
+      "0x43817c"
+    ],
+    "spans": [
+      [
+        "0x4be45c",
+        "0x4be5e4"
+      ],
+      [
+        "0x4861d4",
+        "0x4861e2"
+      ]
+    ],
+    "output_and_errno_matches": 151,
+    "differences": []
+  },
+  "later_release_overlaps": {
+    "counts": {
+      "memcpy4_shared_entry": 3,
+      "inside_expf_envelope_between_owned_spans": 21,
+      "plural_identity_shared_return": 3,
+      "als_return_ownership_ambiguous": 3,
+      "other_unresolved": 7
+    },
+    "releases": {
+      "2.4.0.24": {
+        "overlap_counts": {
+          "memcpy4_shared_entry": 1,
+          "inside_expf_envelope_between_owned_spans": 7,
+          "plural_identity_shared_return": 1,
+          "als_return_ownership_ambiguous": 1,
+          "other_unresolved": 3
+        },
+        "memcpy4_entry": "0x00439C04",
+        "op_i_entry": "0x45de0c",
+        "op_n_branches_to_shared_return": [
+          "0x45de06",
+          "0x45de0a"
+        ],
+        "als_return_candidate": "0x4cf6a2",
+        "other_unresolved_ranges": [
+          {
+            "start": "0x483982",
+            "end": "0x483cc2",
+            "earlier_starts": [
+              "0x00483868"
+            ]
+          },
+          {
+            "start": "0x4dd628",
+            "end": "0x4dd62a",
+            "earlier_starts": [
+              "0x004DD628"
+            ]
+          },
+          {
+            "start": "0x55d430",
+            "end": "0x55d468",
+            "earlier_starts": [
+              "0x0055D430"
+            ]
+          }
+        ]
+      },
+      "2.4.1.4": {
+        "overlap_counts": {
+          "memcpy4_shared_entry": 1,
+          "inside_expf_envelope_between_owned_spans": 7,
+          "plural_identity_shared_return": 1,
+          "als_return_ownership_ambiguous": 1,
+          "other_unresolved": 1
+        },
+        "memcpy4_entry": "0x00439C04",
+        "op_i_entry": "0x45de0c",
+        "op_n_branches_to_shared_return": [
+          "0x45de06",
+          "0x45de0a"
+        ],
+        "als_return_candidate": "0x4d05de",
+        "other_unresolved_ranges": [
+          {
+            "start": "0x4844c6",
+            "end": "0x484806",
+            "earlier_starts": [
+              "0x004843AC"
+            ]
+          }
+        ]
+      },
+      "2.5.0.14": {
+        "overlap_counts": {
+          "memcpy4_shared_entry": 1,
+          "inside_expf_envelope_between_owned_spans": 7,
+          "plural_identity_shared_return": 1,
+          "als_return_ownership_ambiguous": 1,
+          "other_unresolved": 3
+        },
+        "memcpy4_entry": "0x00439C04",
+        "op_i_entry": "0x45de54",
+        "op_n_branches_to_shared_return": [
+          "0x45de4e",
+          "0x45de52"
+        ],
+        "als_return_candidate": "0x4d1b72",
+        "other_unresolved_ranges": [
+          {
+            "start": "0x484f82",
+            "end": "0x4852c2",
+            "earlier_starts": [
+              "0x00484E68"
+            ]
+          },
+          {
+            "start": "0x574cec",
+            "end": "0x574cf6",
+            "earlier_starts": [
+              "0x00574CEC"
+            ]
+          },
+          {
+            "start": "0x574cf6",
+            "end": "0x574d04",
+            "earlier_starts": [
+              "0x00574CF6"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "renode_m55_candidate": {
+    "scope": "Isolated calls into the previously linked Apollo-main candidate text and errno helper. A Cortex-M55 fixture loaded those bytes at their linked addresses.",
+    "candidate_text_sha256": "fed180ab805a96b2f54c868a02841e613f64258c468f280e0b829a6220ec7678",
+    "harness_sha256": "dd64994f3bf3c8c68a4a1b1af16772f90ba0e3c0f14fd4f92e2bf1cc3635c5c3",
+    "runtime_sha256": "8abfa96c8fefd282ef953b1afb9e136bd19751e6b96dc79a80733e4fe4980133",
+    "emulator_repo_head": "f30527c0b7e6fa6e9be06e7067e49468197fa258",
+    "input_count": 151,
+    "output_and_errno_result_sha256": "a97cf35acb778baceb942bfe8fe5ce4353f82d19b9dbb9ef7261c63b6b8e1910",
+    "cpu_fault_status": {
+      "CFSR": "0x00000000",
+      "HFSR": "0x00000000"
+    }
+  }
+}
