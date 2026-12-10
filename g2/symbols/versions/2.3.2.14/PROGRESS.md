@@ -171,6 +171,31 @@ rule: own commit, own bar, new references; tags v2.2.9.22, v2.2.10.10 and v2.3.0
   strings: 230 6803 -> 6804 sites (+2, 1 corrected), 232 7097 -> 7098 (+2, 1 corrected). The 6 elog calls still
   skipped per image pass a runtime format (a parameter or a stack buffer).
 
+### 2026-12-10 06:25 CST: Calendar_ext_Widget_init fifo-failure log line 1264 (922 / 1010 / 230)
+
+- Found once scratch/ourlog.py resolves pc-literal loads and ip/lr registers (06:30 version; 2.3.0.24 sites resolved
+  1996 -> 2625, 2.3.2.14 1998 -> 2627) and stock tables exist for every version (scratch/stocklogx.py:
+  logs/all610, all714, all84, all922, all1010; all230 / all232 from stocklog.py). Our "calendar_ext_fifo create
+  failed" site used 0x4e8 (1256) in every build; stock is 1256 in 6.10 / 7.14 / 8.4 and 1264 in 922 (0x502d0c),
+  1010 (0x5055b0), 230 (0x507ac4) and 232 (0x509650).
+- Fix (edits/e12.py): ui/a-33-calendar-page/ui_calendar_page_ext.c uses G2_FW_SINCE(2, 2, 9, 22, 1264u, 0x4e8u).
+  8.4 / 7.14 / 6.10 unchanged (they match stock; no old-version list item).
+- Gate: objsha w7 -> w8: only ui_calendar_page_ext.c.o (and the composed g2-apollo-main.o) changed in the 922, 1010,
+  230 and 232 builds. HEAD vs work-tree object (scratch/objgate.py; flags reconstructed, not byte-reproducing this
+  object, so the bin gate decides): one instruction, mov.w r5, #1256 -> #1264, no section size change. Bin gate
+  (scratch/bingate.py vs the previous refs): exactly 1 byte differs in each of 922 / 1010 / 230, the line immediate
+  of Calendar_ext_Widget_init_4ef9a4 (mov.w r0, #1264 at 0x50cb60 / 0x50ee84 / 0x513308).
+- Bar w8 (06:11-06:18 CST, prev w7): 922 CHANGED VS REF w5, 1010 CHANGED VS REF w5, 230 CHANGED VS REF w7 (all
+  expected, gate PASS); 8.4/7.14/6.10 SAME; identdiff 0, 48 NEWEMPTY; all build/link rc=0; 4 paired sims RC=0,
+  DFU_SAME, faults 0.
+- New references from w8 on: v230024/ref922-w8.bin (sha256 5958ef2f175a043f...), v230024/ref1010-w8.bin
+  (sha256 38b22f1932505df7...), v230214/ref230-w8.bin (sha256 9b64d3fabb8e265a...). Earlier refs kept.
+- The same check, per version (scratch/logchk<ver>-k.txt): 922 9 bad, 1010 12, 230 12, 8.4 / 7.14 16, 6.10 13.
+  Explained: vendored Cordio AppHandler / dm_conn.c lines (old-version item 6, Kalani's Dec 9 decision: vendored
+  trees stay pristine); Deinit_Force and even-ai texts in 8.4 and older (items 8, 9); this calendar line (fixed
+  here); AppSlaveProcDmMsg DLE lines in 1010 / 230 (next post-tag fix); two new 7.14 / 8.4-only items (10, 11 in
+  2.2.9.22 PROGRESS.md).
+
 ## Log lines batch 2 (2026-12-10)
 
 - shiftlines pass d (sites in files that define the site's function; 32 rewrites, `shift-e-apply.out`) and pass e

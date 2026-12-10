@@ -518,7 +518,7 @@ int32_t Calendar_ext_Widget_init_4ef9a4(void *parent)
     }
     g2_calendar_ext_fifo_20074b88 = ui_common_api_fn_00509c1c();
     if (g2_calendar_ext_fifo_20074b88 == NULL) {
-        CAL_LOG(1u, fn_init, 0x4e8u, 0x04000000u, fifo_failed, fifo_failed_short);
+        CAL_LOG(1u, fn_init, G2_FW_SINCE(2, 2, 9, 22, 1264u, 0x4e8u), 0x04000000u, fifo_failed, fifo_failed_short);
         return -1;
     }
     g2_calendar_scroll_anim_running_20074b20 = 0;
