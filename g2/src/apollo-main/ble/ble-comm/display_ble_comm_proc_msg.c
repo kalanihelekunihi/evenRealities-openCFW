@@ -80,7 +80,7 @@ void ble_att_agg_tick(void); /* 0x4c7d7a */
 void ble_att_agg_close_conn(uint8_t conn); /* 0x4c8482 */
 extern uint8_t ble_storm_active_4ad1ee(void);
 extern void APP_MasterRingTouchArmOnEncrypt(void); /* 0x4ade00 */
-#define BLE_COMM_WSF_RUNNING_EVT 0xc3u
+#define BLE_COMM_WSF_RUNNING_EVT G2_FW_SINCE(2, 3, 0, 24, 0xc4u, 0xc3u) /* 2.3.0.24 inserts event 0xba, so 0xba..0xcd move up by one */
 #else
 #define BLE_COMM_WSF_RUNNING_EVT 0xbcu
 #endif
@@ -103,7 +103,7 @@ void audio_ble_comm_message_release(void *raw) {
  uint8_t *record;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
  /* 0x4c853a: the ATT aggregation tick (timer event 0xbf) skips the slave state update. */
- if(m[2u]==0xbfu) {
+ if(m[2u]==G2_FW_SINCE(2, 3, 0, 24, 0xc0u, 0xbfu)) {
   ble_att_agg_tick();
   return;
  }

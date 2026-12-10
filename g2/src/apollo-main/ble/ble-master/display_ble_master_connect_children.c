@@ -32,7 +32,7 @@ void audio_ble_master_set_target(const uint8_t *address,const char *name,uint32_
         (void)audio_queue_copy_bytes(audio_ble_master_target_address,address,6u);
 #endif
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 3277u, G2_FW_SINCE(2, 2, 9, 22, 2885u, G2_FW_SINCE(2, 2, 7, 14, 0x51au, 0x478u))),
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3357u, G2_FW_SINCE(2, 2, 10, 10, 3277u, G2_FW_SINCE(2, 2, 9, 22, 2885u, G2_FW_SINCE(2, 2, 7, 14, 0x51au, 0x478u)))),
                 "_g_targetAddr = %02x:%02x:%02x:%02x:%02x:%02x",
                 audio_ble_master_target_address[5],audio_ble_master_target_address[4],
                 audio_ble_master_target_address[3],audio_ble_master_target_address[2],
@@ -49,7 +49,7 @@ void audio_ble_master_set_target(const uint8_t *address,const char *name,uint32_
         audio_uart_buffer_zero(audio_ble_master_target_name,15u,0u);
         (void)audio_queue_copy_bytes(audio_ble_master_target_name,name,name_length);
         if(audio_log_flags()&2u)
-            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 3283u, G2_FW_SINCE(2, 2, 9, 22, 2891u, G2_FW_SINCE(2, 2, 7, 14, 0x520u, 0x47eu))),
+            audio_log_extended(4u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3363u, G2_FW_SINCE(2, 2, 10, 10, 3283u, G2_FW_SINCE(2, 2, 9, 22, 2891u, G2_FW_SINCE(2, 2, 7, 14, 0x520u, 0x47eu)))),
                 "_g_targetName : %s",audio_ble_master_target_name);
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x10400000u,
@@ -75,7 +75,7 @@ void audio_ble_master_schedule_connect(uint32_t delay,uint8_t use_alternate_even
     /* 2.2.9.22 0x4b2c60 / 2.2.10.10 0x4b4b30: an unpaired (all-0xff) target is never scheduled. */
     if(g2_lfs_memcmp(audio_ble_master_target_address,schedule_cleared_target,6u)==0) {
         if(audio_log_flags()&2u)
-            audio_log_extended(2u,module,source,schedule_function,G2_FW_SINCE(2, 2, 10, 10, 3858u, 3300u),
+            audio_log_extended(2u,module,source,schedule_function,G2_FW_SINCE(2, 3, 0, 24, 3941u, G2_FW_SINCE(2, 2, 10, 10, 3858u, 3300u)),
                 "[RECONN] schedule skipped: target cleared (unpaired)");
         if((audio_log_flags()&1u)||(audio_log_flags()&4u))
             (void)compressed_log_output(0x08000000u,

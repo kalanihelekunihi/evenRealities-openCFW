@@ -17,13 +17,13 @@ static const char master_source[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_centra
 /* Stock 0x4A01FC (_masterConnectCancel); 2.2.9.22 0x4AEBE4 */
 void audio_ble_master_disconnect_delayed(uint32_t connection) {
     if(audio_log_flags()&2u)
-      audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 2, 10, 10, 1505u, G2_FW_SINCE(2, 2, 9, 22, 1383u, G2_FW_SINCE(2, 2, 7, 14, 0x1eeu, 0x1c1u))),"_masterConnectCancel");
+      audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 3, 0, 24, 1524u, G2_FW_SINCE(2, 2, 10, 10, 1505u, G2_FW_SINCE(2, 2, 9, 22, 1383u, G2_FW_SINCE(2, 2, 7, 14, 0x1eeu, 0x1c1u)))),"_masterConnectCancel");
     if((audio_log_flags()&1u)||(audio_log_flags()&4u))
       (void)compressed_log_output(0x10000000u,"[ble.master]_masterConnectCancel","[ble.master]_masterConnectCancel");
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(message!=0) {
       if(audio_log_flags()&2u)
-        audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 2, 10, 10, 1508u, G2_FW_SINCE(2, 2, 9, 22, 1386u, G2_FW_SINCE(2, 2, 7, 14, 0x1f1u, 0x1c4u))),
+        audio_log_extended(4u,master_module,master_source,"_masterConnectCancel",G2_FW_SINCE(2, 3, 0, 24, 1527u, G2_FW_SINCE(2, 2, 10, 10, 1508u, G2_FW_SINCE(2, 2, 9, 22, 1386u, G2_FW_SINCE(2, 2, 7, 14, 0x1f1u, 0x1c4u)))),
           "pMsg->hdr.event = EVEN_MASTER_CONNECT_CANCEL_EVT");
       if((audio_log_flags()&1u)||(audio_log_flags()&4u))
         (void)compressed_log_output(0x10000000u,
@@ -45,7 +45,7 @@ void audio_ble_master_disconnect_delayed(uint32_t connection) {
         if (retry < 255u)
             connection = connection + 0x10000u;
         if (audio_log_flags() & 2u)
-            audio_log_extended(2u, master_module, master_source, "_masterConnectCancel", 1529u,
+            audio_log_extended(2u, master_module, master_source, "_masterConnectCancel", G2_FW_SINCE(2, 3, 0, 24, 1548u, 1529u),
                                "[LE] cancel alloc failed, re-post (retry=%lu)", (connection >> 16) & 0xffu);
         if ((audio_log_flags() & 1u) || (audio_log_flags() & 4u))
             (void)compressed_log_output(0x08400000u,
@@ -72,7 +72,7 @@ uint32_t audio_ble_master_success_delayed(uint32_t notification) {
     }
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(message==0) return UINT32_MAX;
-    message[2]=0xbbu;
+    message[2]=G2_FW_SINCE(2, 3, 0, 24, 0xbcu, 0xbbu);
     *(uint16_t *)(void *)message=0u;
     *(uint16_t *)(void *)(message+8u)=(uint16_t)(notification&0xffu);
     audio_wsf_msg_send(controller[0x56u],message);
@@ -94,7 +94,7 @@ int32_t ring_conn_result_relay_deliver_4d1830(uint8_t code) {
     if(controller==0 || controller[0x56u]==0u) return -1;
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(message==0) return -1;
-    message[2]=0xbbu;
+    message[2]=G2_FW_SINCE(2, 3, 0, 24, 0xbcu, 0xbbu);
     *(uint16_t *)(void *)message=1u;
     *(uint16_t *)(void *)(message+8u)=(uint16_t)code;
     audio_wsf_msg_send(controller[0x56u],message);

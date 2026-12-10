@@ -43,7 +43,7 @@ void audio_ble_app_slave_handler_init(uint8_t handler,uint8_t *state,uint8_t *mo
     /* 2.2.9.22 0x473dc0: hold ADV until _bleAdvInit (ble_not_ready), start the 10 s ADV watchdog (0xbe). */
     (void)APP_BleAdvSuppress(4u,0u);
     g2_ble_adv_wd_timer[12]=handler; /* wsfTimer_t handlerId */
-    g2_ble_adv_wd_timer[10]=0xbeu;   /* msg.event */
+    g2_ble_adv_wd_timer[10]=G2_FW_SINCE(2, 3, 0, 24, 0xbfu, 0xbeu);   /* msg.event */
     WsfTimerStartMs(g2_ble_adv_wd_timer,10000u);
 #endif
     audio_ble_msgtx_set_config(handler,state,mode);

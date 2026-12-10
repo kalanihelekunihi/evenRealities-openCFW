@@ -184,9 +184,9 @@ extern void fw_event_loop_push_delayed(void (*fn)(uint32_t), uint32_t param, uin
 
 /* 2.2.10.10: a seventh reason, enc_storm_backoff (RAM 0x2007523c, names ROM 0x7955b4). */
 #define BLE_ADV_SUPPRESS_COUNT G2_FW_SINCE(2, 2, 10, 10, 7u, 6u)
-#define EVEN_SLAVE_ADV_WATCHDOG_EVT 0xc6u
-#define EVEN_SLAVE_EVT_BC 0xbcu
-#define EVEN_SLAVE_EVT_BD 0xbdu
+#define EVEN_SLAVE_ADV_WATCHDOG_EVT G2_FW_SINCE(2, 3, 0, 24, 0xc7u, 0xc6u)
+#define EVEN_SLAVE_EVT_BC G2_FW_SINCE(2, 3, 0, 24, 0xbdu, 0xbcu)
+#define EVEN_SLAVE_EVT_BD G2_FW_SINCE(2, 3, 0, 24, 0xbeu, 0xbdu)
 typedef struct { uint8_t active; uint8_t pad[3]; uint32_t deadline; } g2_ble_adv_suppress_t;
 g2_ble_adv_suppress_t g2_ble_adv_suppress[BLE_ADV_SUPPRESS_COUNT]; /* RAM 0x20075304 */
 /* ADV watchdog WSF timer (event 0xbe): set up and first started by APP_SlaveHanderInit, re-armed for
@@ -268,7 +268,7 @@ void ble_slave_zombie_check_post_47517c(uint32_t unused) {
     (void)unused;
     uint8_t *msg=(uint8_t *)WsfMsgAlloc(12u);
     if(msg!=NULL) {
-        msg[2]=0xcbu;
+        msg[2]=G2_FW_SINCE(2, 3, 0, 24, 0xccu, 0xcbu);
         *(uint16_t *)(void *)msg=audio_ble_profile_connection_context[0x54u];
         *(uint16_t *)(void *)(msg+8)=0u;
         WsfMsgSend(audio_ble_profile_connection_context[0x56u],msg);

@@ -48,8 +48,9 @@ static const uint8_t no_address[8]={0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff};
  if((audio_log_flags()&1u)||(audio_log_flags()&4u)) \
   (void)compressed_log_output(mask,compact,compact,##__VA_ARGS__); \
 } while(0)
+/* 2.3.0.24 0x4b6064 (APP_MasterCleanupRingUnpair): only the app_ble_central.c log lines move. */
 void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {
-    LOG(2u,G2_FW_SINCE(2, 2, 10, 10, 4241u, G2_FW_SINCE(2, 2, 9, 22, 3673u, G2_FW_SINCE(2, 2, 7, 14, 0x65du, 0x5b8u))),0x08400000u,
+    LOG(2u,G2_FW_SINCE(2, 3, 0, 24, 4324u, G2_FW_SINCE(2, 2, 10, 10, 4241u, G2_FW_SINCE(2, 2, 9, 22, 3673u, G2_FW_SINCE(2, 2, 7, 14, 0x65du, 0x5b8u)))),0x08400000u,
         "[RingUnpair] cleanup: clear ring kv, stop all connect/retry state=%s",
         "[ble.master][RingUnpair] cleanup: clear ring kv, stop all connect/retry state=%s",
         audio_ble_ring_link_state_name(audio_ble_ring_link_state));
@@ -89,13 +90,13 @@ void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {
     if(remove_record!=0)removed=audio_ble_remove_pair(1u,remove_record);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
     else
-        LOG(2u,G2_FW_SINCE(2, 2, 10, 10, 4270u, 3702u),0x08000000u,"[RingUnpair] cleanup: no ring addr in unpair ctx, skip bond clear",
+        LOG(2u,G2_FW_SINCE(2, 3, 0, 24, 4353u, G2_FW_SINCE(2, 2, 10, 10, 4270u, 3702u)),0x08000000u,"[RingUnpair] cleanup: no ring addr in unpair ctx, skip bond clear",
             "[ble.master][RingUnpair] cleanup: no ring addr in unpair ctx, skip bond clear");
 #endif
     if(removed!=0u)
         audio_ble_master_security_clear_address();
     else
-        LOG(1u,G2_FW_SINCE(2, 2, 10, 10, 4276u, G2_FW_SINCE(2, 2, 9, 22, 3708u, 0x67bu)),0x04000000u,
+        LOG(1u,G2_FW_SINCE(2, 3, 0, 24, 4359u, G2_FW_SINCE(2, 2, 10, 10, 4276u, G2_FW_SINCE(2, 2, 9, 22, 3708u, 0x67bu))),0x04000000u,
             "[RingUnpair] cleanup: bond clear FAILED (NVM not confirmed) - keeping unpair context for retry",
             "[ble.master][RingUnpair] cleanup: bond clear FAILED (NVM not confirmed) - keeping unpair context for retry");
 #else
@@ -104,7 +105,7 @@ void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {
 #endif
     if(audio_ble_ring_link_state==1u && audio_ble_master_open_connection!=0u) {
         uint8_t connection=audio_ble_master_open_connection;
-        LOG(3u,G2_FW_SINCE(2, 2, 10, 10, 4281u, G2_FW_SINCE(2, 2, 9, 22, 3713u, G2_FW_SINCE(2, 2, 7, 14, 0x680u, 0x5d3u))),0x0c400000u,
+        LOG(3u,G2_FW_SINCE(2, 3, 0, 24, 4364u, G2_FW_SINCE(2, 2, 10, 10, 4281u, G2_FW_SINCE(2, 2, 9, 22, 3713u, G2_FW_SINCE(2, 2, 7, 14, 0x680u, 0x5d3u)))),0x0c400000u,
             "[RingUnpair] cleanup: cancel opening connId=%d",
             "[ble.master][RingUnpair] cleanup: cancel opening connId=%d",connection);
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
@@ -118,7 +119,7 @@ void audio_ble_master_cleanup_ring_unpair_4a2c9c(const uint8_t *remove_record) {
         audio_ble_set_ring_link_state(0u,RING_LINK_REASON(RING_LINK_REASON_UNPAIR_CLEANUP_IDLE, "ring unpair cleanup idle"));
     } else {
         uint8_t connection=audio_ble_master_context[0x55u];
-        LOG(3u,G2_FW_SINCE(2, 2, 10, 10, 4292u, G2_FW_SINCE(2, 2, 9, 22, 3724u, G2_FW_SINCE(2, 2, 7, 14, 0x686u, 0x5d9u))),0x0c400000u,
+        LOG(3u,G2_FW_SINCE(2, 3, 0, 24, 4375u, G2_FW_SINCE(2, 2, 10, 10, 4292u, G2_FW_SINCE(2, 2, 9, 22, 3724u, G2_FW_SINCE(2, 2, 7, 14, 0x686u, 0x5d9u)))),0x0c400000u,
             "[RingUnpair] cleanup: silent disconnect connId=%d",
             "[ble.master][RingUnpair] cleanup: silent disconnect connId=%d",connection);
         audio_ble_set_ring_link_state(4u,RING_LINK_REASON(RING_LINK_REASON_UNPAIR_CLEANUP_DISC, "ring unpair cleanup disconnect"));

@@ -13,10 +13,11 @@ static const char path[]=G2_STOCK_ROOT "\\platform\\ble\\app_ble_central.c";
 static const char fn[]="APP_MasterSetPhyEvent";
 static const char message[]="APP_MasterSetPhyEvent triggered";
 static const char short_message[]="[ble.master]APP_MasterSetPhyEvent triggered";
+/* 2.3.0.24 0x4b4684 (APP_MasterSetPhyEvent): only the app_ble_central.c log lines move. */
 void audio_uart_ring_master_set_phy_event_4a2254(uint32_t unused) {
     (void)unused;
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,module,path,fn,G2_FW_SINCE(2, 2, 10, 10, 3341u, G2_FW_SINCE(2, 2, 9, 22, 2949u, G2_FW_SINCE(2, 2, 7, 14, 1366u, 1204u))),message);
+        audio_log_extended(4u,module,path,fn,G2_FW_SINCE(2, 3, 0, 24, 3421u, G2_FW_SINCE(2, 2, 10, 10, 3341u, G2_FW_SINCE(2, 2, 9, 22, 2949u, G2_FW_SINCE(2, 2, 7, 14, 1366u, 1204u)))),message);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10000000u,short_message,short_message);
     uint8_t *msg=(uint8_t *)audio_wsf_msg_alloc(12u);

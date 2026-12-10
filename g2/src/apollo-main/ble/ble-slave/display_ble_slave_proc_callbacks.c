@@ -49,7 +49,7 @@ void audio_ble_slave_open_followup(uint32_t generation) {
     if(audio_ble_profile_connection_context==0) return;
     uint8_t *message=(uint8_t *)audio_wsf_msg_alloc(12u);
     if(message) {
-        message[2u]=0xc2u;
+        message[2u]=G2_FW_SINCE(2, 3, 0, 24, 0xc3u, 0xc2u);
         message[0u]=(uint8_t)generation;
         message[1u]=(uint8_t)(generation>>8);
         audio_wsf_msg_send(audio_ble_profile_connection_context[0x56u],message);

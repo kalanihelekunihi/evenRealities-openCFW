@@ -1007,6 +1007,77 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   48 NEWEMPTY); 1010 SAME AS REF u30; all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
   (922, 1010, 230).
 
+## 2026-12-09 22:55 CST: BLE central (event ids 0xba..0xcd +1, CPARAM link-open/peer-update logic, app_ble_central.c lines)
+
+- Event ids. 2.3.0.24 inserts one event id at 0xba (the slow fallback WSF timer that p-04 already implements as
+  EVT_SLOW_FALLBACK_TIMER, posted to the slave handler and handled by APP_ConnectParamHandler), so every app event
+  0xba..0xcd moves up by one; 0xb9 and below keep their ids. Checked against stock with a whole-image scan of event
+  posts (movs #imm + strb [msg,#2] / [timer,#10]) and dispatch compares in 2.2.10.10 and 2.3.0.24
+  (scratch/central/evscan2.py, full-*.dis): every 2.2.10.10 post/compare of 0xba..0xcd has a +1 partner in 2.3.0.24
+  apart from the new 0xba itself (timer setup 0x47d69e, compare 0x47d87e in
+  APP_ConnectParamHandler). All posters and receivers move in this commit (edits/e25a.py, e25b.py), each as
+  G2_FW_SINCE(2, 3, 0, 24, old+1, old):
+  - slave handler: ble-slave/display_ble_slave_proc_msg.c cases 0xba SEC_AUTH, 0xbb RING_CONNECT_INFO, 0xbc ADV
+    kick, 0xbd ADV confirm, 0xbe ADV watchdog, 0xc2 encryption timeout, 0xc6 RSSI poll, 0xcb ZOMBIE; posters
+    a-12-ble-peripheral/app_ble_peripheral_a12.c (0xbc, 0xbd, 0xc6, 0xcb), ble-slave/display_ble_slave_handler_init.c
+    (0xbe timer), ble-slave/display_ble_slave_proc_callbacks.c (0xc2), ble-comm/display_ble_comm_recovery_delayed.c
+    (0xba, PB_TxEncodeNotifySecAuth), ble-master/display_ble_master_connect_callbacks.c (0xbb x2).
+  - ble.comm handler: ble-comm/display_ble_comm_proc_msg.c (0xbf ATT aggregation tick, BLE_COMM_WSF_RUNNING_EVT
+    0xc3), ble-comm/display_ble_comm_handler_init.c (0xbf timer), app-ble-startup/app_ble_startup.c (0xc3 poster).
+  - master handler: a-17-ble-central/app_ble_central_proc_msg.c (enum 0xc0/0xc1/0xc4/0xc5/0xc7/0xc8/0xc9, 0xcc,
+    0xcd, case 0xca), a-17-ble-central/app_ble_central_events.c (posters 0xc0, 0xc1, 0xc5, 0xc7, 0xc8; timers
+    0xc4, 0xc9), ble-master/display_ble_master_handler_init.c (0xca timer).
+  Directories checked by name for other users of these ids (targeted greps, no repo-wide run): ble/a-12-ble-peripheral,
+  ble/a-16-ble-central, ble/a-17-ble-central, ble/a-19-app-ble, ble/app-ble-startup, ble/ble-app, ble/ble-comm,
+  ble/ble-master, ble/ble-ring, ble/ble-slave, ble/p-04-connect-params, drivers/peripherals/sensor-hub,
+  drivers/peripherals/hub-calibration, hub-imu, hub-parameter, hub-semantic, drivers/peripherals/ring-*,
+  drivers/peripherals/p-03-ring-service, drivers/peripherals/registry-ring, drivers/display/*,
+  runtime/display-thread, runtime/role-display, ui/a-01-display-thread. Nothing else posts or compares these ids.
+- The "new 0xc0" in the 2.3.0.24 ble.comm dispatcher (the compare before the switch, handler 0x4cadc0) is not a new
+  event: 0x4cadc0 is _attAggBucketTick, our ble_att_agg_tick, whose timer event was 0xbf in 2.2.9.22/2.2.10.10 and is
+  0xc0 in 2.3.0.24. It moves in this commit with its timer (option 1 of the brief, no separate handler needed). The
+  genuinely new id is 0xba; its handler and timer were already ported (p-04, ble-slave service_inits). Before this
+  commit our 2.3.0.24 build also routed a fired 0xba fallback timer into the slave SEC_AUTH case, because the slave
+  handler sees every message the connect-params handler sees; with SEC_AUTH at 0xbb that no longer happens.
+- Objdump checks (our builds, scratch/central/evfn.py, tbl2.py): every poster immediate in the touched functions is
+  old+1 in 2.3.0.24 and unchanged in 2.2.10.10; the three dispatch jump tables (audio_ble_adv_message_preprocess,
+  _masterProcMsg, audio_ble_comm_message_release) map each 2.2.10.10 event e in 0xba..0xcd to the same case at e+1
+  in 2.3.0.24 and leave lower ids alone; in 2.3.0.24 0xba falls to the default in the slave switch and 0xc0 to the
+  default in the master switch, as in stock.
+- CPARAM (2.3.0.24 _masterProcMsg 0x4b18dc): DM_CONN_OPEN_IND stamps the link-open tick (RAM 0x2007759c) and, when
+  the wear hook last reported unworn (new flag RAM 0x200783d9: 1 unworn, 2 worn), re-arms the 30 s idle request
+  (log 2206); the 0xc1 handler skips an idle request within 30 s of link open (log 2953); a connection update with
+  nothing in flight (peer-initiated) reconciles the mode and the fast budget: interval < 25 -> track (acquire budget,
+  log 2352 when over budget, 2354), interval >= 72 -> idle (release, 2360), otherwise log 2364. The wear hook stores
+  the flag before its existing remove/post.
+- Lines: all 201 app_ble_central.c log sites map through the stock format alignment (scratch/central/mkmap.py,
+  map.json; 1010 -> 230 inserts only 2206, 2352-2364, 2953): 184 G2_FW_SINCE wraps (including the drop-limit line
+  989 -> 1008) and 17 bare 2.2.10.10-only lines wrapped. Evaluated at 2.3.0.24, every compiled line value in the
+  19 central files is in the stock 2.3.0.24 set (eval1010.py; its two hits are #else-only 922 lines).
+- Cites: _masterProcMsg 0x4b18dc, and 15 functions whose only change is the line map (1010/230 line consts pair
+  through map.json, no other difference): _masterConnect 0x4b142c, _masterConnectEventRetry 0x4b3ae4,
+  APP_MasterScanEvent 0x4b4578, APP_MasterUnpairDevEvent 0x4b4280, APP_MasterCancelRingConnectRetry 0x4b6300,
+  APP_MasterConnectEvent 0x4b3dd4, APP_MasterSysStartTryConnectRing 0x4b52ec, APP_MasterResetSceneConnectPending
+  0x4b55d0, APP_MasterTryReconnectRingByScene 0x4b65fc, APP_MasterBeginRingConnectFailureNotifyAfterRetry 0x4b37e2,
+  APP_MasterClearRingConnectFailureNotifyAfterRetry 0x4b3850, APP_MasterCleanupRingUnpair 0x4b6064,
+  APP_MasterRingMacIsSet 0x4b644c, APP_MasterSetPhyEvent 0x4b4684, APP_MasterPublishRingLinkReady 0x4b568e.
+- Not cited (wrong or partial pairs, left for review): _masterConnectCancel (the 0x4b0b1c pair does
+  not line up: 1010 lines 1505/1508/1529 vs 230 1612/1667), FUN_004b029c, FUN_004b0036, _bleMasterScanStop, _bleMasterScanReport, FUN_004ae3d8,
+  FUN_004ae7a6, FUN_004b3020/FUN_004b453c (noC), APP_MasterUnpairConnIdEvent, APP_MasterHanderInit (size/const
+  mismatches from boundary splits). Four removed-todo rows became removed-handled only because their files now carry
+  a 2.3.0.24 guard: _bleMasterGetCB (still present in 2.3.0.24, string refs at 0x4b1770/0x4b17b8),
+  APP_BleSceneRetryReset (FUN_004b3f14; still present, ref 0x4b4948): tracker pairing gaps, not real removals,
+  their bodies covered by the line map. FUN_004b3d18 and FUN_004b46ae flipped the same way and are not checked yet.
+- Tracker (track6-al vs track6-aj): changed-done 325 -> 341, changed-todo 146 -> 131, changed-noC 48 -> 47,
+  const-done 87 -> 94 (const-todo 68 -> 61: _SetRingLinkState, _masterMaybeNotifyRingConnectFailure,
+  APP_MasterSetTargetAddrName, FUN_004a3d80 by line pairs; PB_TxEncodeNotifySecAuth 186->187,
+  PB_TxEncodeNotifyRingConnectInfo and FUN_004d1830 187->188 by event pairs), removed-handled 133 -> 137
+  (removed-todo 19 -> 15, see above).
+- Bar u33 (22:43-22:49 CST, log v230024/bar-u33.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)

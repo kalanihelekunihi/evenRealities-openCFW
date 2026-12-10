@@ -40,20 +40,20 @@ void audio_ble_app_master_handler_init(uint8_t handler,uint8_t *state,uint8_t *m
     audio_ble_ring_handler_init(handler,audio_ble_master_payload_slot);
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
     ble_master_adv_starve_timer[12]=handler; /* 2.2.10.10 0x4b329e: ADV-STARVE deadline timer, event 0xca */
-    ble_master_adv_starve_timer[10]=0xcau;
+    ble_master_adv_starve_timer[10]=G2_FW_SINCE(2, 3, 0, 24, 0xcbu, 0xcau);
 #endif
     if(audio_uart_device_role_get()==1u)
         audio_ble_status_reply((uint8_t)audio_uart_ring_mac_ready());
     if(audio_uart_ring_active()!=0u) {
         if(audio_uart_ring_mac_ready()!=0u) {
             if(audio_log_flags()&2u)
-                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 3071u, G2_FW_SINCE(2, 2, 9, 22, 2684u, G2_FW_SINCE(2, 2, 7, 14, 0x493u, 0x3f1u))),connected);
+                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3151u, G2_FW_SINCE(2, 2, 10, 10, 3071u, G2_FW_SINCE(2, 2, 9, 22, 2684u, G2_FW_SINCE(2, 2, 7, 14, 0x493u, 0x3f1u)))),connected);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x0c000000u,connected_short,connected_short);
             audio_event_loop_push_delayed(audio_ble_master_start_try_connect_ring,0u,15000u);
         } else {
             if(audio_log_flags()&2u)
-                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 2, 10, 10, 3074u, G2_FW_SINCE(2, 2, 9, 22, 2687u, G2_FW_SINCE(2, 2, 7, 14, 0x496u, 0x3f4u))),missing);
+                audio_log_extended(3u,module,source,function,G2_FW_SINCE(2, 3, 0, 24, 3154u, G2_FW_SINCE(2, 2, 10, 10, 3074u, G2_FW_SINCE(2, 2, 9, 22, 2687u, G2_FW_SINCE(2, 2, 7, 14, 0x496u, 0x3f4u)))),missing);
             if((audio_log_flags()&1u)||(audio_log_flags()&4u))
                 (void)compressed_log_output(0x0c000000u,missing_short,missing_short);
         }

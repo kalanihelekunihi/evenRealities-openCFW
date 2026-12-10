@@ -680,7 +680,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
 #endif
   }
   break;
- case 0xc6u: /* 2.2.9.22 0x472d84: periodic RSSI poll while the phone link is up */
+ case G2_FW_SINCE(2, 3, 0, 24, 0xc7u, 0xc6u): /* 2.2.9.22 0x472d84: periodic RSSI poll while the phone link is up */
   if(conn_id()!=0u && DmConnRole(conn_id())==1u) {
    DmConnReadRssi(conn_id());
    audio_event_loop_remove_delayed((void (*)(void))ble_adv_watchdog_post_473f82);
@@ -689,7 +689,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
   break;
 #endif
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
- case 0xcbu: /* 2.2.10.10 0x473b30: [ZOMBIE] no CLOSE_IND within the confirm window */
+ case G2_FW_SINCE(2, 3, 0, 24, 0xccu, 0xcbu): /* 2.2.10.10 0x473b30: [ZOMBIE] no CLOSE_IND within the confirm window */
   if(ble_slave_zombie_closing_2007739b==0u || conn_id()==0u ||
      ble_slave_zombie_gen_200772f2!=audio_ble_enc_timeout_gen_20077286) break;
   if(ble_slave_zombie_retry_2007739c<2u) {
@@ -851,7 +851,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
    AppAdvStop();
   }
   break;
- case 0xbcu: /* 2.2.9.22 0x4732c4: ADV kick to the fast tier, param = reason */
+ case G2_FW_SINCE(2, 3, 0, 24, 0xbdu, 0xbcu): /* 2.2.9.22 0x4732c4: ADV kick to the fast tier, param = reason */
  {
   static const char *const reason_name[4]={"wear","box","key","internal"}; /* ROM 0x7ae754 */
   uint8_t r=(uint8_t)half(m);
@@ -902,14 +902,14 @@ void audio_ble_adv_message_preprocess(void *raw) {
    ((void (*)(uint32_t))audio_ble_phone_advertising_restart)(0u);
   break;
  }
- case 0xbeu: /* 2.2.9.22 0x473766: ADV watchdog timer tick, re-armed every 10 s */
+ case G2_FW_SINCE(2, 3, 0, 24, 0xbfu, 0xbeu): /* 2.2.9.22 0x473766: ADV watchdog timer tick, re-armed every 10 s */
   APP_BleAdvWatchdogCheck();
 #if G2_FW_AT_LEAST(2, 2, 10, 10)
   phone_unpair_retry_tick_47219e();
 #endif
   WsfTimerStartMs(g2_ble_adv_wd_timer,10000u);
   break;
- case 0xbdu: /* 2.2.9.22 0x473788: ADV start confirmation, param = generation */
+ case G2_FW_SINCE(2, 3, 0, 24, 0xbeu, 0xbdu): /* 2.2.9.22 0x473788: ADV start confirmation, param = generation */
   if(half(m)!=ble_slave_adv_confirm_gen_20077284) break;
   dm=audio_ble_dm_adv_state(0u);
   if(dm==1u || conn_id()!=0u) {
@@ -986,7 +986,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
     (void *)(uintptr_t)word(m+4u),half(m+8u));
   else TPL_RxPacketTimeoutHandler((void *)(uintptr_t)word(m+4u));
   break;
- case 0xbau:
+ case G2_FW_SINCE(2, 3, 0, 24, 0xbbu, 0xbau):
 #if !G2_FW_AT_LEAST(2, 2, 9, 22)
  case 0xbbu:
 #endif
@@ -1019,7 +1019,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
   }
   break;
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
- case 0xbbu: /* 2.2.9.22 0x473b9c: no connId gate; hdr.param 1 = result relayed from the peer arm */
+ case G2_FW_SINCE(2, 3, 0, 24, 0xbcu, 0xbbu): /* 2.2.9.22 0x473b9c: no connId gate; hdr.param 1 = result relayed from the peer arm */
   id=m[8u];
   LOG(4u,G2_FW_SINCE(2, 2, 10, 10, 1391u, 1066u),0x10400000u,"EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",
    "[ble.Slave]EVEN_SLAVE_NOTIFY_RING_CONNECT_INFO connRet = %d",id);
@@ -1043,7 +1043,7 @@ void audio_ble_adv_message_preprocess(void *raw) {
   break;
 #endif
 #if G2_FW_AT_LEAST(2, 2, 9, 22)
- case 0xc2u: /* 2.2.9.22 0x47352c: encryption timeout (APP_BleSlaveWaitSecurityRequestEvt) */
+ case G2_FW_SINCE(2, 3, 0, 24, 0xc3u, 0xc2u): /* 2.2.9.22 0x47352c: encryption timeout (APP_BleSlaveWaitSecurityRequestEvt) */
  {
   uint16_t gen=half(m);
   uint8_t storm;

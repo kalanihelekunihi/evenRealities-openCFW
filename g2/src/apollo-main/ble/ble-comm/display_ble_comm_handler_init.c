@@ -17,7 +17,7 @@ void audio_ble_comm_handler_init(uint8_t handler) {
     {
         extern uint8_t ble_att_agg_timer[16]; /* RAM 0x20075f04 */
         ble_att_agg_timer[12]=handler; /* wsfTimer_t handlerId */
-        ble_att_agg_timer[10]=0xbfu;   /* msg.event: _attAggBucketTick */
+        ble_att_agg_timer[10]=G2_FW_SINCE(2, 3, 0, 24, 0xc0u, 0xbfu);   /* msg.event: _attAggBucketTick */
     }
 #endif
     audio_ble_comm_registration_slot=audio_ble_comm_registration_table;

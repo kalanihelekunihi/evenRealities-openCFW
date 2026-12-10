@@ -24,7 +24,7 @@ uint32_t audio_ble_comm_recovery_delayed(uint16_t notification)
     }
     uint8_t *message_buffer=WsfMsgAlloc(12u);
     if (!message_buffer) return UINT32_MAX;
-    message_buffer[2u]=0xbau;
+    message_buffer[2u]=G2_FW_SINCE(2, 3, 0, 24, 0xbbu, 0xbau);
     message_buffer[0u]=0u;
     message_buffer[1u]=0u;
     message_buffer[8u]=(uint8_t)notification;
