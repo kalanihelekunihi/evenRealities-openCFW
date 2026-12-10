@@ -1057,3 +1057,22 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 - New 1010 reference from u30 on: v230024/ref1010-u30.bin (sha256 30b386cd04d19c81...). bar.sh now compares 1010
   against it (previous script kept as bar-pre-u30.sh.txt); 922 stays on ref922-u27.bin. Tags are not moved.
 - For Kalani: verified 1010 mismatch fixed under the standing rule; nothing in 8.4 or older needed adding.
+
+### 2026-12-09 22:30 CST: ring-touch drop-limit line in 2.2.10.10 (verified post-tag fix, standing rule)
+
+- The "[Ring Touch] drop limit (%u) reached ..." log in app_ble_central_events.c (touch tick, drop-rounds branch)
+  was a bare 874u inside the 2.2.9.22 block, so our 2.2.10.10 build carried the 2.2.9.22 line. Stock values: 874 in
+  922 (0x4adcb6), 989 in 1010 (0x4af1e6); 8.4, 7.14 and 6.10 have no such log (the format string is absent).
+  Our 922 build already matches stock, so only the 1010 arm changed; 922 needs no new reference.
+- Fix (edits/e24a.py): the line becomes G2_FW_SINCE(2, 2, 10, 10, 989u, 874u). The 2.3.0.24 value is left to the
+  BLE central batch, so this commit holds only the one 1010 immediate.
+- Gate (scratch/touchfix/bdiff4.py, PAIRS {874: 989}; qb-a81 output bdiff1010-qb.out, bar output
+  bdiff1010-u32.out): same size, 1 byte differs, inside 1 instruction: 0x4f214a movw r0,#874 -> #989. No other byte
+  differs. GATE PASS.
+- Bar u32 (22:18-22:25 CST, log v230024/bar-u32.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u27; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
+  48 NEWEMPTY); 1010 CHANGED VS REF u30 (expected, gate PASS); all build/link rc=0 (19 unresolved); paired sims
+  RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+- New 1010 reference from u32 on: v230024/ref1010-u32.bin (sha256 d8f8d76b160a2157...). bar.sh now compares 1010
+  against it (previous script kept as bar-pre-u32.sh.txt); 922 stays on ref922-u27.bin. Tags are not moved.
+- For Kalani: verified 1010 mismatch fixed under the standing rule; nothing in 8.4 or older needed adding.

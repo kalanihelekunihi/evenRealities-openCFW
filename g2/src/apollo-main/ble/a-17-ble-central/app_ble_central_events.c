@@ -930,7 +930,7 @@ void _ringTouchTick(void) {
     (void)compress_log_flush_kick_43d2ca();
     if(g2_ring_touch_drop_rounds>=RING_TOUCH_RETRY_MAX) {
         touch_nagging=1u;
-        MASTER_LOG(1u, fn_touch_tick, 874u, 0x04c00000u,
+        MASTER_LOG(1u, fn_touch_tick, G2_FW_SINCE(2, 2, 10, 10, 989u, 874u), 0x04c00000u,
                    "[Ring Touch] drop limit (%u) reached \xe2\x80\x94 stop closing, fall back to %us nagging on connId=%d",
                    RING_TOUCH_RETRY_MAX, RING_TOUCH_NAG_S, touch_conn_id);
         (void)audio_uart_display_housekeep();
