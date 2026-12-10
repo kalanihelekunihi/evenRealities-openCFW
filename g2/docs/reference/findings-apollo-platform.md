@@ -212,6 +212,11 @@ the corresponding helper in 2.2.7.14 is at
 bytes outside the function rows.
 [2.2.8.4 tracepoint boundary review](../../evidence/g2-apollo-2284-tracepoint-boundary-review.json)
 
+The 2.2.8.4 case-information row combined the setter and the
+eight-byte `box_detect_get_soc` getter. Both separately returning
+functions match their reviewed 2.2.7.14 stock bytes exactly.
+[2.2.8.4 case-information boundary review](../../evidence/g2-apollo-2284-box-case-boundary-review.json)
+
 The four following stock release comparisons also have raw-byte-verified
 symbol-census differences. The historical first two boundaries had 6/7 and 7/1
 generated-only/maintained-only starts. The 2.2.9.22-to-2.2.10.10 and
