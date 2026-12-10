@@ -362,6 +362,7 @@ static void _stormEmitAndFlush_enter(uint16_t fail_rounds, uint32_t tick) {
 
 /* 0x4AD304: rv packs the four reasons, rc their counts (8-bit saturated; slot 3 reads 0xff once
  * reasons overflowed). */
+/* 2.3.0.24 0x4aef7c (_stormEmitSummaryFrom): line 687; the 2.2.10.10 row 0x4ae7a6 also holds _stormEmitAndFlush_enter */
 static void _stormEmitSummaryFrom(const g2_ble_storm_922_t *st) {
     uint32_t rv=(uint32_t)st->reason[0] | ((uint32_t)st->reason[1]<<8) |
                 ((uint32_t)st->reason[2]<<16) | ((uint32_t)st->reason[3]<<24);
@@ -1088,6 +1089,7 @@ void ble_master_target_addr_store_922(const uint8_t *address) {
 /* 922 0x4B1C7C (APP_MasterOnPeerRingUnpairReq, UX peer id 9 on the master arm): queue
  * EVEN_MASTER 0xc7 with the 6-byte ring id copied into the message (+12), status = flag. */
 static const char fn_peer_unpair_req[] = "APP_MasterOnPeerRingUnpairReq";  /* ROM 0x785348 */
+/* 2.3.0.24 0x4b41d0 (APP_MasterOnPeerRingUnpairReq): line 3275, event 0xc8 */
 void APP_MasterOnPeerRingUnpairReq(const uint8_t *ring_id, uint8_t flag) {
     uint8_t *msg;
     if(ring_id==NULL) return;

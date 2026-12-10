@@ -17,6 +17,7 @@ static const char function[] = "HUB_ParameterConfig";
 static const char denied[] = "IMU open role type is left, cannot config";
 static const char denied_short[] = "[sensor_hub]IMU open role type is left, cannot config";
 
+/* 2.3.0.24 0x4bb010 (HUB_ParameterConfig): the left side may configure its compass; line 453 */
 uint32_t audio_hub_parameter_config_4a6e3c(uint32_t type,
                                              const int32_t *params)
 {

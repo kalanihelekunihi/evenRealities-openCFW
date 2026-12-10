@@ -25,6 +25,7 @@ extern void WsfTimerStartMs(void *,uint32_t);                      /* 922 0x4d05
 extern void audio_log_extended(uint8_t,const char *,const char *,const char *,uint32_t,const char *,...);
 extern uint32_t compressed_log_output(uint32_t,const char *,const char *,...);
 /* Stock 0x0046ED94 (APP_SlaveHanderInit) */
+/* 2.3.0.24 0x474a38 (APP_SlaveHanderInit): adv watchdog event 0xbf (2.2.10.10 row starts 2 bytes late, real start 0x474e4c) */
 void audio_ble_app_slave_handler_init(uint8_t handler,uint8_t *state,uint8_t *mode) {
     if(audio_log_flags()&2u)
       audio_log_extended(4u,"ble.Slave",

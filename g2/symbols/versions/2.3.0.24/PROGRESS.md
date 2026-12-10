@@ -1389,6 +1389,31 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   Tags are not moved.
 - With this, the 230 logchk bad lines left are the 13 imu and 4 elog index artifacts explained at 00:47.
 
+## 2026-12-10 01:15 CST: sensor hub, EUS security gate, BLE handler-init and split rows (15 rows)
+
+- Ported: APP_BleEusWriteCb 0x4d6938 (profile_eus.c eusWriteCallback): in 2.3.0.24 a write to handle 0x847 only
+  logs "[SEC] security gate passed, connId = %d" (level 3, line 149, compressed 0x0c400000 with the connId) and
+  returns 0 before the transport path (strings 0x77fde4/0x750334). The rx-state line 155 was already wrapped.
+  Our ELF (qb-a100): movw #2119 compare, line 149, then TPL_ReceivePacket.
+- Cites at real 2.3.0.24 starts of rows that were already ported: HUB_Close 0x4baf80 (sensor_hub.c),
+  HUB_ParameterConfig 0x4bb010 (hub_parameter_config_4a6e3c.c; the tracker row is named HUB_IMUFuncOpenHandler
+  because the 2.2.10.10 split 0x4ba0b6 spans both), APP_MasterOnPeerRingUnpairReq 0x4b41d0 (row FUN_004b1c7c),
+  APP_MasterHanderInit 0x4b3c68, APP_SlaveHanderInit 0x474a38 (2.2.10.10 row starts 2 bytes late at 0x474e4e;
+  the push is at 0x474e4c), _stormEmitSummaryFrom 0x4aef7c (row FUN_004ae7a6; the 2.2.10.10 row also holds
+  _stormEmitAndFlush_enter).
+- reviewed.tsv rows (wrong splits, each with od1010/od230 evidence in the note): teleprompt_ui_deinit 0x573752
+  (1010 row starts inside a bl), hub_thread_entry 0x4ba7ba (that address is hub_state_exit; real start 0x4ba7c4),
+  HUB_IMUCollectionHandler 0x4ba906 (that address is hub_imu_register_write; real start 0x4ba926, line 237),
+  FUN_00560054 0x5633d8 (inside navigation_set_max_map_data, same lines 433/440), FUN_00577b7c 0x59104c (inside
+  set_board_sn_info, already ported at 0x590fa0), dashboard_send_notification_status_to_app 0x4ab142 (real start
+  0x4ab0d0, already ported), ui_Screen1_Deinit 0x50004e (real start 0x500000, same body, line 866),
+  APP_MasterUnpairConnIdEvent 0x4b4348 (real start 0x4b4304, only the line moves, already ported).
+- Tracker (track6-az vs track6-ay): changed-done 456 -> 471, changed-todo 39 -> 24.
+- Bar u43 (01:14-01:20 CST, log v230024/bar-u43.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 SAME AS REF u42; 1010 SAME AS REF u42; 8.4/7.14/6.10 SAME; object ident SAMEDIFF
+  (identdiff empty, 48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0
+  (922, 1010, 230).
+
 ## Post-tag fixes").
 - imu_icm45608.c (our source, g2/src/apollo-main/drivers/peripherals/imu-icm45608/): logchk artifact, no change.
   The stock line index (scratch/evenai/all230.txt) holds only 9 of the "IMU Error: At %s (line %d)" sites, the ones

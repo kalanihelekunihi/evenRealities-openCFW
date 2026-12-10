@@ -30,6 +30,7 @@ static const char missing[]="APP_MasterHanderInit: ring owner side, ringMac is n
 static const char missing_short[]="[ble.master]APP_MasterHanderInit: ring owner side, ringMac is not set, skip try connect ring";
 /* Stock 0x004A19F4 (APP_MasterHanderInit). 2.2.9.22 0x4B1714: reason code 11 (already via RING_LINK_REASON),
  * RAM appMasterCfg_t (already), lines 1171/1174 -> 2684/2687. */
+/* 2.3.0.24 0x4b3c68 (APP_MasterHanderInit): lines 3151/3154, ADV-STARVE event 0xcb */
 void audio_ble_app_master_handler_init(uint8_t handler,uint8_t *state,uint8_t *mode) {
     audio_ble_master_registration_slot=audio_ble_master_registration_table;
     audio_ble_master_state_slot=state;

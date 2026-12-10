@@ -430,6 +430,7 @@ int32_t HUB_Open(uint8_t func_type) {
     return 0;
 }
 
+/* 2.3.0.24 0x4baf80 (HUB_Close): the left side may close its compass; line 440 */
 int32_t HUB_Close(uint8_t func_type) {
     g2_hub_msg_t msg = {0}; /* ROM image 0x78e4ac */
 #if G2_FW_AT_LEAST(2, 3, 0, 24)

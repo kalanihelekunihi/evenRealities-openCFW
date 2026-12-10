@@ -42,6 +42,10 @@ static const char source_file[] =
 static const char write_fn[] = "APP_BleEusWriteCb"; /* ROM 0x7825ec */
 static const char rx_state[] = "eus rx state = %d"; /* ROM 0x782600 */
 static const char rx_state_short[] = "[profile.eus]eus rx state = %d"; /* ROM 0x763b10 */
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+static const char sec_gate[] = "[SEC] security gate passed, connId = %d"; /* 2.3.0.24 ROM 0x77fde4 */
+static const char sec_gate_short[] = "[profile.eus][SEC] security gate passed, connId = %d"; /* 2.3.0.24 ROM 0x750334 */
+#endif
 static const char send_fn[] = "APP_BleEusSendDataMsg"; /* ROM 0x77a7d4 */
 static const char direct_fn[] = "APP_BleEusDirectSendDataMsg"; /* ROM 0x76fc88 */
 static const char ota_busy[] = "OTA is going, eus send data msg failed"; /* ROM 0x74c9a4 */
@@ -59,10 +63,20 @@ static const char alloc_fail_short[] = "[profile.eus]APP_BleEusSendDataMsg WsfMs
 
 /* Cordio attsWriteCback_t: incoming EUS RX write goes to the transport layer
  * (pipe 0); then the connect-timeout check is cancelled. */
+/* 2.3.0.24 0x4d6938 (APP_BleEusWriteCb): a write to handle 0x847 only logs the security gate and returns 0 */
 uint8_t eusWriteCallback(uint8_t conn_id, uint16_t handle, uint8_t operation,
                          uint16_t offset, uint16_t length, uint8_t *value, void *attr)
 {
     (void)conn_id; (void)handle; (void)operation; (void)offset; (void)attr;
+#if G2_FW_AT_LEAST(2, 3, 0, 24)
+    if (handle == 0x847u) {
+        if ((audio_log_flags() & 2u) != 0u)
+            audio_log_extended(3u, module_tag, source_file, write_fn, 149u, sec_gate, (uint32_t)conn_id);
+        if (LOG_COMPACT_ON())
+            (void)compress_log_output(0x0c400000u, sec_gate_short, sec_gate_short, (uint32_t)conn_id);
+        return 0u;
+    }
+#endif
     uint32_t status = TPL_ReceivePacket(0u, value, length);
     if (status != 0u) {
         if ((audio_log_flags() & 2u) != 0u)
