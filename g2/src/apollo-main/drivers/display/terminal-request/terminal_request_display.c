@@ -78,7 +78,7 @@ uint32_t audio_terminal_request_display(uint8_t event,uint32_t value) {
         return 0u;
     }
     if((audio_log_flags()&2u)!=0u)
-        audio_log_extended(4u,sync_module,sync_path,sync_function,121u,
+        audio_log_extended(4u,sync_module,sync_path,sync_function,G2_FW_SINCE(2, 2, 9, 22, 124u, 121u),
                            refresh_message,48u,8u);
     if((audio_log_flags()&1u)!=0u || (audio_log_flags()&4u)!=0u)
         (void)compressed_log_output(0x10800000u,refresh_short,refresh_short,

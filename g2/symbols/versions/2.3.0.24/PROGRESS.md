@@ -1351,6 +1351,38 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
   922 SAME AS REF u27; 1010 SAME AS REF u32; 8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty,
   48 NEWEMPTY); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
 
+## 2026-12-10 00:47 CST: remaining 230 logchk lines (31 bad) explained; one vendored blocker
+
+- The 230 logchk (scratch/logchk-a96.txt) had 31 bad lines in three files: dm_conn.c 14, imu_icm45608.c 13,
+  elog.c 4. The 1010 logchk (scratch/logchk-2.2.10.10-b.txt) had the same three plus one sync_interface_api.c
+  line (fixed as a post-tag fix, see "## Post-tag fixes").
+- imu_icm45608.c (our source, g2/src/apollo-main/drivers/peripherals/imu-icm45608/): logchk artifact, no change.
+  The stock line index (scratch/evenai/all230.txt) holds only 9 of the "IMU Error: At %s (line %d)" sites, the ones
+  whose line is a mov.w modified immediate (516, 544, 564, ...); sites loaded with movw are missing. Reading every
+  site in stock DRV_IMUSetSensorParameters in order (scratch/imuseq.py) gives 516 525 530 544 551 559 564 570 578
+  582 593 620 631 667 677 688 700 729 748 759 781 792 for 230 (0x4b6d98) and 493 502 507 521 528 536 541 547 555
+  559 570 597 608 644 654 665 677 706 725 736 758 769 for 1010 (0x4b6334), which are exactly our 230 and
+  1010/922 arms in imu_icm45608_fp.c. (511/534 are the separate magnetometer log; 350/1400 are not lines.)
+- elog.c (vendored: third-party/upstream/easylogger, generated through g2/src/sources.json): logchk artifact, no
+  change. The "(%s) has assert failed at %s:%ld." line in each stock function is elog_set_fmt 321 (0x43da64),
+  elog_set_filter_lvl 347 (0x43dace), elog_get_filter_tag_lvl 481 (0x43dbd8), get_fmt_enabled 743 (0x43e0a4),
+  the same in stock 922, 1010 and 230 and the same as ours. The stock index only recovered 278/290/572.
+- dm_conn.c: BLOCKER for Kalani (vendored, left pristine). Built from the generated copy of
+  third-party/local-vendor/sources/AmbiqSuite_R3.2.0/third_party/cordio/ble-host/sources/stack/dm/dm_conn.c
+  (g2/src/sources.json "generated" entry, 26 replace pairs). Seven trace lines differ from stock, each used twice
+  (plain + compressed), and stock 922, 1010 and 230 agree on every value:
+  dmConnCcbAlloc "dmConnCcbAlloc %d" ours 187 / stock 190; "dmConnCcbAlloc failed" 193 / 196;
+  dmConnCcbByHandle "not found 0x%04x" 236 / 239; dmConnCcbByBdAddr "dmConnIdByBdAddr not found" 263 / 266;
+  DmConnPeerRpa "Invalid connId" 1683 / 1681; DmConnLocalRpa "Invalid connId" 1705 / 1702;
+  DmConnSetIdle "connId=%d idleMask" 1759 / 1757. (Stock sites 155, 212, 625, 633 are not flagged.)
+  Stock functions: 922 0x4ca030/0x4ca448/0x4ca5c8, 1010 0x4cc394/0x4cc7ac/0x4cc92c, 230 0x4cd2b8/0x4cd6d0/0x4cd850.
+  Suggested override: add replace pairs to the dm_conn.c generated entry in g2/src/sources.json that put a
+  "#line N" directive before each differing trace call (190, 196, 239, 266, 1681, 1702, 1757) and restore the
+  numbering after it, so the vendor file stays untouched. This changes the 922 and older images too, so it needs
+  your decision (and new refs) rather than a 230-only commit.
+- With this, every remaining 230 logchk bad line is explained: 13 imu and 4 elog are index artifacts; the 14
+  dm_conn lines are the vendored blocker above.
+
 ## Post-tag fixes
 
 ### 2026-12-09 20:32 CST: pt log lines in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, item-9 policy)
@@ -1420,3 +1452,23 @@ at +0x1c, every live-settings field at +0x1c and above sits 4 bytes lower.
 - New 1010 reference from u32 on: v230024/ref1010-u32.bin (sha256 d8f8d76b160a2157...). bar.sh now compares 1010
   against it (previous script kept as bar-pre-u32.sh.txt); 922 stays on ref922-u27.bin. Tags are not moved.
 - For Kalani: verified 1010 mismatch fixed under the standing rule; nothing in 8.4 or older needed adding.
+
+### 2026-12-10 00:50 CST: terminal_request_display reflash line in 2.2.9.22 / 2.2.10.10 (verified post-tag fix, standing rule)
+
+- Our pre-2.3.0.24 terminal_request_display (drivers/display/terminal-request/terminal_request_display.c) inlines
+  the RequestDisplayReflash log with line 121. Stock 922 (0x5fba4a) and 1010 (0x5fe73a) call RequestDisplayReflash
+  (922 0x46a422, 1010 0x46aa06), which logs line 124 (922 0x46a448 movs r0,#124; all1010 0x46aa2c 124). Stock 8.4
+  (0x464f92) and 7.14 (0x464f76) also log 124, so our 8.4 and 7.14 builds differ too; they are left unchanged and
+  added to Kalani's list. The 2.3.0.24 path is separate and already matches (line 206/210).
+- Fix (edits/e25a.py): the line becomes G2_FW_SINCE(2, 2, 9, 22, 124u, 121u).
+- Gate (scratch/reqfix/bdiff5.py, PAIRS {121: 124}, narrow movs allowed; outputs scratch/reqfix/bdiff922-u41.out
+  and bdiff1010-u41.out): same size, 1 byte differs in each, inside one instruction: 922 0x490e20 and 1010
+  0x49207c movs r5,#121 -> #124. No other byte differs. GATE PASS for both.
+- Bar u41 (00:48-00:54 CST, log v230024/bar-u41.log, TOOLCHECK line first: tools/build clean at 0059a5613,
+  default build unchanged): 922 CHANGED VS REF u27 and 1010 CHANGED VS REF u32 (expected, gate PASS for both);
+  8.4/7.14/6.10 SAME; object ident SAMEDIFF (identdiff empty, 48 NEWEMPTY); 230 bin unchanged (bin230-u41 =
+  bin230-u40); all build/link rc=0 (19 unresolved); paired sims RC=0, DFU_SAME, faults 0 (922, 1010, 230).
+- New references from u41 on: v230024/ref922-u41.bin (sha256 89cfded32bcbfcce...) and v230024/ref1010-u41.bin
+  (sha256 cf1bbb04872c5b40...). bar.sh now compares against them (previous script kept as bar-pre-u41.sh.txt).
+  Tags are not moved.
+- For Kalani: 8.4 and 7.14 terminal_request_display also log 121 where stock logs 124 (left unchanged).
