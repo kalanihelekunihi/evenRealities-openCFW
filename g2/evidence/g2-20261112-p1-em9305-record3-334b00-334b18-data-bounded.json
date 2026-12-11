@@ -1,0 +1,59 @@
+{
+  "basis": [
+    "Stock ARC state dispatcher reads a 32-bit destination from 0x334b00 and calls it.",
+    "Six reconstructed symbolic destinations equal the locked little-endian table bytes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 24,
+    "pointer_entries": 6
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "The following transition bytes at 0x334b18 remain outside this packet.",
+    "Candidate data only; independent pseudocode review and G1 remain open."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 24,
+      "destinations": [
+        "0x3279d0",
+        "0x3279c4",
+        "0x3279a4",
+        "0x3279b4",
+        "0x327a04",
+        "0x327a3c"
+      ],
+      "layout": "associated_channel_action_pointer_table_6",
+      "record3_span": [
+        206592,
+        206616
+      ],
+      "runtime_span": [
+        "0x334b00",
+        "0x334b18"
+      ],
+      "sha256": "b8690951c30902458fbd744daf2c55c5ee855290523de4487a6707f97a9296e2"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
