@@ -267,6 +267,12 @@ Slots: 5 active (stride 28 B: six scan words + IIR word at +24) and 4 LP (stride
   `0x20000944..0x2000094C`: adjacent RAM fields. Other indirect
   callers and state aliases remain outside this bounded trace.
   [Current-campaign copy bounds](../../evidence/g2-20261112-p1-touch-copy-40a6-bounds.json)
+- On the same direct path, the eight-byte copy at `0x41D0` takes
+  `0x2000094C..0x20000954` to the following field
+  `0x20000954..0x2000095C`. The saved `r9` source pointer is set at
+  `0x40A0` and not rewritten before this copy; the trace assumes
+  intervening callees preserve `r9` under the ARM calling convention.
+  [Second gesture copy bounds](../../evidence/g2-20261112-p1-touch-copy-41d0-bounds.json)
 - `Cy_Flash_WriteRow` 0x8D50: main <0x10000 or SFLASH 0x0FFFF200..0x0FFFF3FF, 128-B aligned; SROM load opcode 4, then with IRQs off backup 0x16, config 0x15, program 5 (main) or 0x18 (SFLASH), restore 0x17; program error precedes restore error. Status decoder 0x8BF4 reads SYSARG once: 0xA… → 0; F0000001 → 0x00520001; F0000003/4 → 0x00520004; F0000005 → 0x00520005; F0000007 → 0; F0000008/9 → 0x00500008/9; F0000011/13/14 → 0x00520021; other F → 0x005200FF; else 0x00500023.
 
 ### 1.11 Power management, clocks, ILO

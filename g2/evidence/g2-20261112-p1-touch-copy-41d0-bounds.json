@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Observed RAM-to-RAM bounds for touch byte-copy callsite 0x41D0",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "caller": {
+    "address": "0x3B5A",
+    "target": "touch_gesture_state_machine at 0x4070",
+    "argument_r0_literal_address": "0x3C68",
+    "argument_r0_value": "0x20000940"
+  },
+  "copy": {
+    "callsite": "0x41D0",
+    "callee": "0xAA2C",
+    "length": 8,
+    "source_runtime_span": [
+      "0x2000094C",
+      "0x20000954"
+    ],
+    "destination_runtime_span": [
+      "0x20000954",
+      "0x2000095C"
+    ],
+    "source_expression": "saved r9 = incoming r0 + 12",
+    "destination_expression": "saved r4 = incoming r0; r4 + 20",
+    "instructions": [
+      {
+        "address": "0x407A",
+        "mnemonic": "movs",
+        "operands": "r4, r0"
+      },
+      {
+        "address": "0x409E",
+        "mnemonic": "mov",
+        "operands": "sb, r3"
+      },
+      {
+        "address": "0x40A0",
+        "mnemonic": "add",
+        "operands": "sb, r4"
+      },
+      {
+        "address": "0x41C2",
+        "mnemonic": "movs",
+        "operands": "r2, #0x4c"
+      },
+      {
+        "address": "0x41C8",
+        "mnemonic": "movs",
+        "operands": "r0, r4"
+      },
+      {
+        "address": "0x41CA",
+        "mnemonic": "adds",
+        "operands": "r0, #0x14"
+      },
+      {
+        "address": "0x41CC",
+        "mnemonic": "subs",
+        "operands": "r2, #0x44"
+      },
+      {
+        "address": "0x41CE",
+        "mnemonic": "mov",
+        "operands": "r1, sb"
+      },
+      {
+        "address": "0x41D0",
+        "mnemonic": "bl",
+        "operands": "#0xaa2c"
+      }
+    ]
+  },
+  "register_review": {
+    "linear_instructions_40a0_to_41d0": 147,
+    "r9_mentions": [
+      {
+        "address": "0x40A0",
+        "mnemonic": "add",
+        "operands": "sb, r4"
+      },
+      {
+        "address": "0x40A4",
+        "mnemonic": "mov",
+        "operands": "r1, sb"
+      },
+      {
+        "address": "0x41CE",
+        "mnemonic": "mov",
+        "operands": "r1, sb"
+      }
+    ],
+    "subroutine_3efc_mentions_r9": 0
+  },
+  "review": [
+    "The report-builder supplies the gesture state address 0x20000940 at its direct 0x3B5A call.",
+    "The state machine saves that input in r4 and sets r9 to r4+12 before the copy at 0x40A6. No later instruction in the decoded path writes r9 before 0x41D0.",
+    "The intervening direct call to 0x3EFC has no r9 reference; other calls are interpreted under the ARM callee-saved r9 convention.",
+    "The observed 0x41D0 transfer copies eight bytes to the immediately following RAM field."
+  ],
+  "limits": [
+    "The r9 continuity uses the calling convention for intervening callees and does not prove all indirect-caller states.",
+    "No global nested-image discovery or G1 admission claim."
+  ]
+}
