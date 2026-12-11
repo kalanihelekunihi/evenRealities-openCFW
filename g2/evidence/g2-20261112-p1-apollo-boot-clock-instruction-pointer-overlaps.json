@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Five unaligned pointer-pattern matches inside decoded Apollo boot clock/state instructions",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "prior_sweep": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "matches": [
+    {"raw_offset": 94361, "word": "0x00428D43", "function": "syspll_min_fvco_427040", "instructions": ["0x00427098 MULS r1, r0, r1", "0x0042709A CMP r5, r1", "0x0042709C BHS #0x4270a0"]},
+    {"raw_offset": 95117, "word": "0x0041C0F3", "function": "syspll_enable_427360", "instructions": ["0x0042738C UBFX r1, r1, #0x13, #1", "0x00427390 CMP r1, #0"]},
+    {"raw_offset": 95127, "word": "0x004180F3", "function": "syspll_enable_427360", "instructions": ["0x00427396 UBFX r1, r1, #0x12, #1", "0x0042739A CMP r1, #0"]},
+    {"raw_offset": 95137, "word": "0x004140F3", "function": "syspll_enable_427360", "instructions": ["0x004273A0 UBFX r1, r1, #0x11, #1", "0x004273A4 CMP r1, #0"]},
+    {"raw_offset": 118301, "word": "0x004180F3", "function": "state_adjust_42cdf8", "instructions": ["0x0042CE1C UBFX r1, r1, #0x12, #1", "0x0042CE20 CMP r1, #0"]}
+  ],
+  "interpretation": "Each four-byte LE32 match starts inside a Thumb instruction and crosses a decoded instruction boundary. On the observed paths these are instruction-byte overlaps, not standalone stored pointer words.",
+  "limits": [
+    "This resolves only the pointer interpretation at the five listed offsets; it does not rule out other references to the matched target values.",
+    "No exhaustive bootloader reference sweep, canonical inventory edit or G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
