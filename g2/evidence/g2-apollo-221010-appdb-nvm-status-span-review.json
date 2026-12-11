@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "2.2.10.10 AppDbShowNvmStatus complete span",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "before": {
+    "start": "0x004855F0",
+    "end": "0x0048578E",
+    "name": "AppDbShowNvmStatus"
+  },
+  "after": {
+    "start": "0x004855F0",
+    "end": "0x004858AC",
+    "name": "AppDbShowNvmStatus",
+    "stock_sha256": "6c4c927e5159205dfeb038bf4b1778b707b22d19513269d9f1b8f366c107f14e"
+  },
+  "review": [
+    "AppDbShowNvmStatus begins at 0x004855F0 with a wide push prologue and reaches a terminal wide pop to PC at 0x0048584C.",
+    "The maintained end 0x0048578E cut off the rest of the body and its return. The heuristic candidate end 0x004858AC reaches the next AppDbHandlePairingFailure prologue and preserves the intervening literal/data tail."
+  ],
+  "limits": [
+    "This range correction does not independently prove function semantics.",
+    "This local review does not establish whole-image function or pseudocode completeness."
+  ]
+}

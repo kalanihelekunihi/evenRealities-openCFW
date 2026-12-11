@@ -1703,7 +1703,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00485340	0x00485418	216	FUN_00485340		Unverified	2.2.10.10: added (new-body)	278d8e9e1b8abe0a135ac4832bb70287561d52ddf522a55a81a0069bee2e155f
 0x00485418	0x00485498	128	AppDbUpdateRecordTimestamp	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x004840E8 sim 0.864	471065d490214f6e3e2c33c55857c33b1ae3542b048927a019324d305eb36413
 0x00485498	0x004855F0	344	AppDbResetAllTimestamps	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x00484168 sim 0.846	ef0ec4b106b2b035f06daeb61f376d82bcd423fbe36b7623d305e2eed08622cf
-0x004855F0	0x0048578E	414	AppDbShowNvmStatus	first-party	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004842C0	adc061c2eea83dc0896071cb7b5a45f3bd20054fa788052a04cb53131d19d94f
+0x004855F0	0x004858AC	700	AppDbShowNvmStatus	first-party	Inferred	2.2.10.10: full AppDb status body, return, and data tail reviewed	6c4c927e5159205dfeb038bf4b1778b707b22d19513269d9f1b8f366c107f14e
 0x004858AC	0x00485BF8	844	AppDbHandlePairingFailure	first-party	Inferred	2.2.10.10: changed from 2.2.9.22 0x0048457C sim 0.968	954d5637acdd329a38f303b18c757fc62966c4c16df0d4ae6d19e862694e71ff
 0x00485BF8	0x00485DD2	474	AppDbClearRecordByConnId	first-party	Inferred	2.2.10.10: changed-const from 2.2.9.22 0x004848C8 sim 0.995	6e62025c2873f694fa4731af5ec320d77e7985e5e67c7e446f56421897c35640
 0x00485DD2	0x00485EF4	290	FUN_0047e604		Unverified	2.2.10.10: moved from 2.2.9.22 0x00484AA2	12a7e8e416d10f73de1e5529f2e632d6c89039724f53b991a2858619d6a73ce1

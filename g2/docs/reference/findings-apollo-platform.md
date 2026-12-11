@@ -571,6 +571,12 @@ at `0x0048278C` after the first return and ends before
 data interval still needs finer classification.
 [2.2.10.10 AppDb neighbor boundary review](../../evidence/g2-apollo-221010-appdb-neighbor-boundary-review.json)
 
+The 2.2.10.10 `AppDbShowNvmStatus` row had ended at
+`0x0048578E`, before its return at `0x0048584C`. Its corrected
+stock-hashed extent reaches the next AppDb handler prologue at
+`0x004858AC`, preserving the data after the return.
+[2.2.10.10 AppDb NVM status span review](../../evidence/g2-apollo-221010-appdb-nvm-status-span-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
