@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Two direct case lookup consumers with bounded indexes in locked Thumb instructions",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_box.raw.bin",
+    "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+  },
+  "consumers": [
+    {
+      "consumer_entry": "0x08005474",
+      "consumer_code_sha256": "97cfc337346c93b13c6c261a3fb670099160dd5fcfd4ee1cc08562c6abb542e5",
+      "pointer_source_runtime_address": "0x08005498",
+      "pointer_word_hex": "0x0800D3E8",
+      "target_runtime_address": "0x0800D3E8",
+      "target_bytes": 32,
+      "target_sha256": "3a60ee17b8d4f5b7d56818719a9b667445d5fb1bb98163825e5c9c119f062a67",
+      "selected_instructions": [
+        {
+          "address": "0x0800547E",
+          "bytes_hex": "4904",
+          "mnemonic": "lsls",
+          "operands": "r1, r1, #0x11"
+        },
+        {
+          "address": "0x08005480",
+          "bytes_hex": "490f",
+          "mnemonic": "lsrs",
+          "operands": "r1, r1, #0x1d"
+        },
+        {
+          "address": "0x08005482",
+          "bytes_hex": "8900",
+          "mnemonic": "lsls",
+          "operands": "r1, r1, #2"
+        },
+        {
+          "address": "0x08005484",
+          "bytes_hex": "515c",
+          "mnemonic": "ldrb",
+          "operands": "r1, [r2, r1]"
+        }
+      ]
+    },
+    {
+      "consumer_entry": "0x0800856C",
+      "consumer_code_sha256": "7472b7ea12afab451b149f77429b662590c88ba5bd92903e64776490d95ec1d9",
+      "pointer_source_runtime_address": "0x080085AC",
+      "pointer_word_hex": "0x0800D3A0",
+      "target_runtime_address": "0x0800D3A0",
+      "target_bytes": 16,
+      "target_sha256": "1a04f01ac34e00f7982b340c8a82c3436f11b817915e49852c6ea46c396d5f3a",
+      "selected_instructions": [
+        {
+          "address": "0x08008580",
+          "bytes_hex": "4d0f",
+          "mnemonic": "lsrs",
+          "operands": "r5, r1, #0x1d"
+        },
+        {
+          "address": "0x08008584",
+          "bytes_hex": "400f",
+          "mnemonic": "lsrs",
+          "operands": "r0, r0, #0x1d"
+        },
+        {
+          "address": "0x08008588",
+          "bytes_hex": "315c",
+          "mnemonic": "ldrb",
+          "operands": "r1, [r6, r0]"
+        },
+        {
+          "address": "0x0800858C",
+          "bytes_hex": "385c",
+          "mnemonic": "ldrb",
+          "operands": "r0, [r7, r0]"
+        },
+        {
+          "address": "0x08008596",
+          "bytes_hex": "785d",
+          "mnemonic": "ldrb",
+          "operands": "r0, [r7, r5]"
+        },
+        {
+          "address": "0x08008598",
+          "bytes_hex": "715d",
+          "mnemonic": "ldrb",
+          "operands": "r1, [r6, r5]"
+        }
+      ]
+    }
+  ],
+  "bounds": [
+    {
+      "consumer": "0x08005474",
+      "derivation": "32-bit value shifted left 17 then right 29 yields 0..7; multiplied by four yields byte offsets 0..28 into eight 32-bit entries at D3E8."
+    },
+    {
+      "consumer": "0x0800856C",
+      "derivation": "Both values shifted right 29 yield 0..7; LDRB reads byte maps at D398..D39F and D3A0..D3A7."
+    }
+  ],
+  "limits": [
+    "These are bounds for the selected direct consumers only; other lookup consumers, indirect routes and whole-case discovery remain open.",
+    "No canonical inventory or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
