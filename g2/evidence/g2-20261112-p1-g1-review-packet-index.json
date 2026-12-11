@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Noncanonical G1 review packet with fixed candidate bytes and reserved review IDs",
+  "artifacts": {
+    "assemble.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-001/001/assemble.py",
+      "sha256": "56ac3a01a7a4f6c55a48c55b48cba44e0e7dc3b0f589a6b797ee2bfe2582f01a"
+    },
+    "images-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-001/001/images-review-draft.jsonl",
+      "sha256": "bf31a6a7a557933a4837c0d08dd66c9bd0476266d771e5848e5cc03a436b3574"
+    },
+    "coverage-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-001/001/coverage-review-draft.jsonl",
+      "sha256": "b9b057c176a8a1d62de14a97627515c051e9ee35d8bd54e1b9eedbd460bfb980"
+    },
+    "discovery-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-001/001/discovery-review-draft.jsonl",
+      "sha256": "7640842c70830a3b95e87ef075099cc7598ffd7b7d7406176bff8272ad6cd512"
+    },
+    "analysis-plan-review-draft.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-001/001/analysis-plan-review-draft.json",
+      "sha256": "8700f2ec49f2068b25c580a3911503af9abf4cd835dc7e5fe73f487253314887"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-001/001/report.json",
+      "sha256": "78235cdb74a14fe854fc5dacf4afc570c58a02604dcd0016d36d497e0ff87ea7"
+    }
+  },
+  "counts": {
+    "image_rows": 33,
+    "coverage_rows": 127,
+    "discovery_rows": 6,
+    "payload_plans": 6,
+    "reserved_unique_review_ids": 214,
+    "candidate_evidence_refs_checked": 690,
+    "plan_top_input_pins_checked": 36,
+    "image_mapping_structural_pass_rows": 33
+  },
+  "limits": [
+    "Reserved IDs are not review records or authenticated reviewer identities.",
+    "No canonical inventory, coordinator registry, out-of-band pin or G1 receipt is created.",
+    "Execution-contract review callbacks were not asserted in the structural image preflight."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
