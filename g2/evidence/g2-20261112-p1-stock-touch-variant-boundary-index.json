@@ -1,0 +1,31 @@
+{
+  "artifacts": {
+    "durable_report": {
+      "path": "g2/evidence/g2-20261112-p1-stock-touch-variant-boundary.json",
+      "sha256": "fc753ff50a898ec9fb2909b20d28ed813319cc9206a68aba75cba4b98b77f43a"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-stock-touch-variant-boundary-001/001/report.json",
+      "sha256": "fc753ff50a898ec9fb2909b20d28ed813319cc9206a68aba75cba4b98b77f43a"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-stock-touch-variant-boundary-001/001/reproduce.py",
+      "sha256": "658237a029b9ffe4aec760cb691488b1212c28e47b513ad07aaec1ab2887f17e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "distinct_touch_payloads": 2,
+    "official_releases": 7
+  },
+  "limits": [
+    "Same-offset equality is not an aligned code/data diff or function correspondence.",
+    "No variant has reviewed pseudocode, source reconstruction, simulator boot or G1 admission."
+  ],
+  "schema_version": 1,
+  "scope": "Official stock touch variant boundary and both CRC checks across seven bundles.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}

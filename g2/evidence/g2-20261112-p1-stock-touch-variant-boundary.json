@@ -1,0 +1,182 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "comparison": {
+    "first_new_variant": "2.2.9.22",
+    "new_length": 34688,
+    "old_length": 34432,
+    "payload_length_delta": 256,
+    "record_crc_note": "The checksum includes the stored footer CRC; equal record CRC values do not imply equal payloads.",
+    "record_crc_same_across_variants": true,
+    "same_offset_equal_bytes_over_old_length": 3234
+  },
+  "input": {
+    "path": "g2/evidence/g2-20261112-p1-stock-cross-release-bundle-slices.json",
+    "sha256": "b34d68cc695479757e8dbca9316184093ce5b015a7c9d7fead99a2dd043e8326"
+  },
+  "limits": [
+    "Same-offset equality is not an aligned code/data diff or function correspondence.",
+    "No variant has reviewed pseudocode, source reconstruction, simulator boot or G1 admission."
+  ],
+  "releases": [
+    {
+      "extracted_path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+      "footer_crc32c": "f75cf6f4",
+      "fwpk_word_04": "0x02020001",
+      "initial_vectors": [
+        "0x20002000",
+        "0x00004675",
+        "0x0000465d",
+        "0x0000465f"
+      ],
+      "package_bytes": 34464,
+      "package_sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+      "programmed_image_bytes": 34428,
+      "programmed_image_sha256": "24e1a2d4ffb5ea72681e1a8ddbfc9110cb896ed0d06f8f84c086472fc7cfff56",
+      "record_crc32c": "48674bc7",
+      "record_payload_bytes": 34432,
+      "record_payload_sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87",
+      "version": "2.2.6.10"
+    },
+    {
+      "extracted_path": "g2/blobs/official/g2-2.2.7.14/firmware_touch.bin",
+      "footer_crc32c": "f75cf6f4",
+      "fwpk_word_04": "0x02020001",
+      "initial_vectors": [
+        "0x20002000",
+        "0x00004675",
+        "0x0000465d",
+        "0x0000465f"
+      ],
+      "package_bytes": 34464,
+      "package_sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+      "programmed_image_bytes": 34428,
+      "programmed_image_sha256": "24e1a2d4ffb5ea72681e1a8ddbfc9110cb896ed0d06f8f84c086472fc7cfff56",
+      "record_crc32c": "48674bc7",
+      "record_payload_bytes": 34432,
+      "record_payload_sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87",
+      "version": "2.2.7.14"
+    },
+    {
+      "extracted_path": "g2/blobs/official/g2-2.2.8.4/firmware_touch.bin",
+      "footer_crc32c": "f75cf6f4",
+      "fwpk_word_04": "0x02020001",
+      "initial_vectors": [
+        "0x20002000",
+        "0x00004675",
+        "0x0000465d",
+        "0x0000465f"
+      ],
+      "package_bytes": 34464,
+      "package_sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+      "programmed_image_bytes": 34428,
+      "programmed_image_sha256": "24e1a2d4ffb5ea72681e1a8ddbfc9110cb896ed0d06f8f84c086472fc7cfff56",
+      "record_crc32c": "48674bc7",
+      "record_payload_bytes": 34432,
+      "record_payload_sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87",
+      "version": "2.2.8.4"
+    },
+    {
+      "extracted_path": "g2/blobs/official/g2-2.2.9.22/firmware_touch.bin",
+      "footer_crc32c": "955b5f5e",
+      "fwpk_word_04": "0x02020900",
+      "initial_vectors": [
+        "0x20002000",
+        "0x00004755",
+        "0x0000473d",
+        "0x0000473f"
+      ],
+      "package_bytes": 34720,
+      "package_sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+      "programmed_image_bytes": 34684,
+      "programmed_image_sha256": "1d26ca10cf8a55e82ce7deef5271ded0c9587380a25953f3e94ca833688fe510",
+      "record_crc32c": "48674bc7",
+      "record_payload_bytes": 34688,
+      "record_payload_sha256": "616f9466e4cb183cffef5170a783760af57c9032812891663e227870491f52ce",
+      "version": "2.2.9.22"
+    },
+    {
+      "extracted_path": "g2/blobs/official/g2-2.2.10.10/firmware_touch.bin",
+      "footer_crc32c": "955b5f5e",
+      "fwpk_word_04": "0x02020900",
+      "initial_vectors": [
+        "0x20002000",
+        "0x00004755",
+        "0x0000473d",
+        "0x0000473f"
+      ],
+      "package_bytes": 34720,
+      "package_sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+      "programmed_image_bytes": 34684,
+      "programmed_image_sha256": "1d26ca10cf8a55e82ce7deef5271ded0c9587380a25953f3e94ca833688fe510",
+      "record_crc32c": "48674bc7",
+      "record_payload_bytes": 34688,
+      "record_payload_sha256": "616f9466e4cb183cffef5170a783760af57c9032812891663e227870491f52ce",
+      "version": "2.2.10.10"
+    },
+    {
+      "extracted_path": "g2/blobs/official/g2-2.3.0.24/firmware_touch.bin",
+      "footer_crc32c": "955b5f5e",
+      "fwpk_word_04": "0x02020900",
+      "initial_vectors": [
+        "0x20002000",
+        "0x00004755",
+        "0x0000473d",
+        "0x0000473f"
+      ],
+      "package_bytes": 34720,
+      "package_sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+      "programmed_image_bytes": 34684,
+      "programmed_image_sha256": "1d26ca10cf8a55e82ce7deef5271ded0c9587380a25953f3e94ca833688fe510",
+      "record_crc32c": "48674bc7",
+      "record_payload_bytes": 34688,
+      "record_payload_sha256": "616f9466e4cb183cffef5170a783760af57c9032812891663e227870491f52ce",
+      "version": "2.3.0.24"
+    },
+    {
+      "extracted_path": "g2/blobs/official/g2-2.3.2.14/firmware_touch.bin",
+      "footer_crc32c": "955b5f5e",
+      "fwpk_word_04": "0x02020900",
+      "initial_vectors": [
+        "0x20002000",
+        "0x00004755",
+        "0x0000473d",
+        "0x0000473f"
+      ],
+      "package_bytes": 34720,
+      "package_sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+      "programmed_image_bytes": 34684,
+      "programmed_image_sha256": "1d26ca10cf8a55e82ce7deef5271ded0c9587380a25953f3e94ca833688fe510",
+      "record_crc32c": "48674bc7",
+      "record_payload_bytes": 34688,
+      "record_payload_sha256": "616f9466e4cb183cffef5170a783760af57c9032812891663e227870491f52ce",
+      "version": "2.3.2.14"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Official stock touch FWPK variant boundary and checksum replay from 2.2.6.10 through 2.3.2.14.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "variant_groups": [
+    {
+      "payload_bytes": 34432,
+      "payload_sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87",
+      "versions": [
+        "2.2.6.10",
+        "2.2.7.14",
+        "2.2.8.4"
+      ]
+    },
+    {
+      "payload_bytes": 34688,
+      "payload_sha256": "616f9466e4cb183cffef5170a783760af57c9032812891663e227870491f52ce",
+      "versions": [
+        "2.2.9.22",
+        "2.2.10.10",
+        "2.3.0.24",
+        "2.3.2.14"
+      ]
+    }
+  ]
+}
