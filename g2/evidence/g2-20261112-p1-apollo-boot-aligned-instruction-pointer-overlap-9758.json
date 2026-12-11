@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Classify an aligned even-valued pointer-pattern hit as decoded instruction bytes",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "instruction_ledger": {
+    "path": "g2/evidence/instructions-current/instruction-ledger.jsonl",
+    "sha256": "e13760f78dab898cdbe4fdded51f0d6f82ef5d9e83484f30db64ebc4b10ceb2c"
+  },
+  "source": {
+    "raw_offset": 38744,
+    "runtime_address": "0x00419758",
+    "bytes_hex": "d0eb4100",
+    "le32_pattern_word": "0x0041EBD0",
+    "instruction": "RSBS R0, R0, R1, LSL #1",
+    "contiguous_context": {"address": "0x00419750", "end_exclusive": "0x00419764", "bytes_hex": "8248016814f00700d0eb41005ff0ff31091aa142", "sha256": "2f08993580908a164f4f332a0a6cb59eae19f51bd05718ceb7e091761b583da3"}
+  },
+  "apparent_target": {
+    "address": "0x0041EBD0",
+    "contiguous_context": {"address": "0x0041EBC8", "end_exclusive": "0x0041EBD8", "bytes_hex": "002a25f0004504dd2046294600f04cfb", "sha256": "afac3618905f254688f33a2c1dbdebee350e200b974b79be9e0735b456ef4a7e"},
+    "observation": "The apparent address falls within a separate Thumb code sequence and has no demonstrated data-pointer relationship to the source instruction."
+  },
+  "classification": "The four source bytes are one M-class RSBS instruction, not a stored LE32 pointer.",
+  "limits": [
+    "This excludes only the raw 0x9758 heuristic window; it does not classify other aligned even-valued windows.",
+    "No canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
