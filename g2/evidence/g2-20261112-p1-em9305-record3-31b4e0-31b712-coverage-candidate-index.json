@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-444/001/receipt.json",
+      "sha256": "2aeaa5b4e8518ce26a0747f71b57acf44f7e609d0bd2caff2483d032993c639d"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-444/001/classify.py",
+      "sha256": "b8769d9ba1d46e140f841833cb66345b6664a37e0ad53cda27a6a6892a61bbe2"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-444/001/coverage-draft.jsonl",
+      "sha256": "0fa2a58ac83e2b68ad9cf29dc6a4667648d5fb0fe9a701428a3718eeda2ad3bf"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-31b4e0-31b712-bounded.json",
+      "sha256": "92903a95e2b79449f1ffd5184b0092016ff5ce98b5a569d538cb023983ef5c31"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-31b4e0-31b712-001/001/reproduce.py",
+      "sha256": "6add9ca354d4ae53225b41b51e4895e669fd6cd91aaf098a25a1191da36a5311"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 5,
+    "new_code_candidate_bytes_per_view": 556,
+    "record3_code_candidate_bytes_total": 89270,
+    "rows": 3825
+  },
+  "limits": [
+    "Candidate extents use contiguous ARC decoding and observed return paths; full pseudocode and runtime paths remain unreviewed.",
+    "The continuation through 0x31b612 is included; padding NOPs at 0x31b646, 0x31b6ae, 0x31b6ca, and 0x31b712 are excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ARC application routines and wrappers from 0x31b4e0 to 0x31b712 with two-view coverage draft 444.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
