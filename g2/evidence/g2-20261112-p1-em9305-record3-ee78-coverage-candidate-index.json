@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "bounded_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-ee78-cluster.json",
+      "sha256": "5bcf9f74562afba981816dca71728668c180a299892bbec0bf0c2cdd0005ff7b"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-034/001/classify.py",
+      "sha256": "c2bbdf5bf26f6c67f99520adf113f7912333989b6bb06ec4cbd847e9a4970791"
+    },
+    "cluster.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-ee78-cluster-001/001/cluster.objdump.txt",
+      "sha256": "ae93c6d7aef783d801d8fd2145150e20b94e1d08f6a760df34c378ec3ea4cdf2"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-034/001/coverage-draft.jsonl",
+      "sha256": "ff4bfde2a17dbebd36fa0ccd6a6dfed6d042cbc52dd26dbd99caa37268a2d077"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-034/001/receipt.json",
+      "sha256": "a5febeed5f502ecb280f4cbebd5763b054962d71b95088d4f6ec4360538264f1"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-ee78-cluster-001/001/reproduce.py",
+      "sha256": "b5cae43b59f7e11fcdde6e69c9d57c5c4bceedabd6ef89e1d565ef19d3adba4c"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 198,
+    "candidate_padding_bytes_per_view": 6,
+    "coverage_rows": 219,
+    "instruction_rows": 70,
+    "printed_direct_edges": 16,
+    "record3_candidate_code_bytes_total": 974
+  },
+  "limits": [
+    "Decoded boundaries are candidates, not complete behavioral pseudocode or live boot proof.",
+    "ROM/local callees, independent classification, complete record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical bounded EM9305 record-3 0x30ee78 operation cluster and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
