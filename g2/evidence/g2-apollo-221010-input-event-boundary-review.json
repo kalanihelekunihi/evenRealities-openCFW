@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "scope": "2.2.10.10 inputEventDataHandler full entry and extent",
+  "image_base": "0x00438000",
+  "old_image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "new_image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "removed_rows": [
+    {
+      "start": "0x0044495E",
+      "end": "0x00444E40",
+      "name": "inputEventDataHandler"
+    },
+    {
+      "start": "0x00444E44",
+      "end": "0x00444E48",
+      "name": "FUN_00444e44"
+    },
+    {
+      "start": "0x004450F0",
+      "end": "0x0044532C",
+      "name": "FUN_00444e40"
+    }
+  ],
+  "corrected": {
+    "start": "0x0044492A",
+    "end": "0x0044532C",
+    "size": 2562,
+    "name": "inputEventDataHandler",
+    "stock_sha256": "b2fb0219d1df258d0d9cac1859d244546d2bf83a923aa11b19d1ef0417dad893"
+  },
+  "review": [
+    "The function begins at 0x0044492A with push {r3,r4,r5,r6,r7,lr} and a 0x28-byte stack allocation. It ends with stack release and pop {r4,r5,r6,r7,pc} at 0x0044532A.",
+    "Sequential Thumb decoding over the 2,562-byte extent finds no intermediate push, pop, or branch-to-register function exit. The former 0x0044495E, 0x00444E44, 0x00444E48 heuristic candidate, and 0x004450F0 starts are interior operations.",
+    "The earlier 2.2.9.22 image has the corresponding prologue at 0x00444902 and return at 0x00444FEC, but its maintained symbol extent still needs correction."
+  ],
+  "limits": [
+    "The function name follows the surrounding display/input symbol lineage and has not been independently established from debug symbols.",
+    "This boundary review does not establish pseudocode or source completeness."
+  ]
+}

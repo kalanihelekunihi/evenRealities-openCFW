@@ -414,9 +414,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00444276	0x00444548	722	ReStartCommandDataHandler	g2-display-thread	Inferred	2.2.10.10: changed from 2.2.9.22 0x00444270 sim 0.996	94cf867a61e4e835b8c906423095b1f9cf091150181809ceb1ce942078464c58
 0x0044454A	0x00444908	958	FUN_0044454a		Unverified	2.2.10.10: changed from 2.2.9.22 0x0044454A sim 0.849	cb00c61cf1043b8a86856dbfa4443ebfbb0f8e7521e2f2c18aa74ced1c9d882a
 0x00444908	0x0044492A	34	display_input_gated	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	2.2.10.10: moved from 2.2.9.22 0x004448E0	f4667ef9d1cb0e408466c7821d55fbac80889c189d9b9381380a5a923fbdce03
-0x0044495E	0x00444E40	1250	inputEventDataHandler	g2-display-thread	Inferred	2.2.10.10: changed from 2.2.9.22 0x0044495E sim 0.670	fb11c6afbfd7b02ee4f090facc474f321f8d89944174e36ee9c132c125187919
-0x00444E44	0x00444E48	4	FUN_00444e44		Unverified	2.2.10.10: added (new-body)	41892e605c2511681d854973af7cce31516d4029dce6be276c538c1158e7b349
-0x004450F0	0x0044532C	572	FUN_00444e40		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00444E40	25bc5727dd113f3178ac79750980140346af5b205685a6531e5f74d22ad9d821
+0x0044492A	0x0044532C	2562	inputEventDataHandler	g2-display-thread	Inferred	2.2.10.10: reviewed full prologue-to-return extent; former rows began inside this body	b2fb0219d1df258d0d9cac1859d244546d2bf83a923aa11b19d1ef0417dad893
 0x0044532C	0x00445332	6	display_startup_state_get	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00444FEE	c68e119fecbf111752c87097e7281a4d3fec5eaf6555a5487f7cdc5567a98453
 0x00445332	0x00445344	18		first-party	Strong	2.2.10.10: moved from 2.2.9.22 0x00444FF8	cd97ba5f843dc35f1dfc527b0ab3e2a80af13061855a3f26ea89bee199a9dc71
 0x00445344	0x00445354	16	display_background_app_running	g2/src/apollo-main/ui/a-01-display-thread/display_thread_helpers.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0044500A	0cfdc984769e58440b469fed34f77eeadead36119f3f2eea6a0de2bfd98262d0
