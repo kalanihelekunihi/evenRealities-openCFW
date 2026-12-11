@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.10.10 Apollo AgingTest common-data function entry",
+  "image_base": "0x00438000",
+  "old_image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "new_image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "before": {
+    "address": "0x0043C408",
+    "end": "0x0043C40C",
+    "name": "heap_free"
+  },
+  "after": {
+    "address": "0x0043C400",
+    "end": "0x0043C450",
+    "name": "AgingTest_common_data_handler",
+    "stock_sha256": "84a02258ea142d769be761c9e8546f66f920f6c71eb5283fcfa7484dad0b7a93"
+  },
+  "review": [
+    "0x0043C400 begins with push {r0,r1,r2,r3,r4,lr}, then calls the output-flags getter. The function returns with pop {r4,pc} at 0x0043C44E.",
+    "0x0043C408 is an lsls instruction after that call, followed by a conditional branch; it is not a heap_free entry.",
+    "The 80-byte span from 0x0043C400 through 0x0043C450 is byte-identical to stock 2.2.9.22, where it has the same name, and the next 2.2.10.10 function begins at 0x0043C450."
+  ],
+  "limits": [
+    "This local correction does not establish whole-image function, pseudocode, or C completeness."
+  ]
+}

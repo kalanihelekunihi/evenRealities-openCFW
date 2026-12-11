@@ -64,7 +64,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043C234	0x0043C24C	24	nrf_fuel_gauge_state_check_valid	nrf-fuel-gauge/libnrf_fuel_gauge.a	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C234	68dba0a8ab512bcf8bf1706a8042ae9e42f3ed48ad8bd3ad9e3d4e77ef4aba5f
 0x0043C24C	0x0043C260	20	nrf_fuel_gauge_state_mark_valid	nrf-fuel-gauge/libnrf_fuel_gauge.a	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C24C	2f8e745a96ec720e7490d8760d53934ec1f02ab4ddd0953a7b471b37274acf18
 0x0043C260	0x0043C36E	270	iar_asin	g2/src/apollo-main/runtime/p-02-iar-dlib/iar_asin.c	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C260	b69e1f84d2bade8702adfb2fd50ac4cb218a8d50af0fbc28a9c8f92d7692b558
-0x0043C408	0x0043C40C	4	heap_free	g2/src/apollo-main/runtime/a-43-heap-wrappers/heap_alloc_checked.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x005256B0	445d6ddb040a3d964cf92d307d1f8be0adb839ea39021a3baab3f89f8e2464c9
+0x0043C400	0x0043C450	80	AgingTest_common_data_handler	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C400; reviewed against stock bytes and prologue	84a02258ea142d769be761c9e8546f66f920f6c71eb5283fcfa7484dad0b7a93
 0x0043C450	0x0043C496	70	aging_test_page_event_handler	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C450	0a134dd333287b40e7710e4cefaa2648d814107780f6df234291ccaaed83d6d8
 0x0043C496	0x0043C5F6	352	AgingTest_ui_event_handler	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C496	859b191a3bdee038900c72b82063d472975217d4f9cd404f56182c1c96fd8482
 0x0043C5F6	0x0043C6CE	216	init_rectangle_system	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C5F6	dbe3c924999290bdfea76d540cdb59115bc7dcd0fabe479fa807452e4233ff68

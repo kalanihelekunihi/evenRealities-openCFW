@@ -407,6 +407,12 @@ These are differences between a heuristic port and maintained tables;
 each affected boundary needs review before changing either table.
 [Following early-release census deltas](../../evidence/g2-apollo-early-release-symbol-census-deltas.json)
 
+At the 2.2.10.10 boundary, `AgingTest_common_data_handler` remains
+byte-identical at `0x0043C400..0x0043C450`. The maintained `heap_free`
+row at `0x0043C408` began at an instruction inside that function and
+has been replaced with the full stock span.
+[2.2.10.10 AgingTest entry review](../../evidence/g2-apollo-221010-agingtest-entry-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
