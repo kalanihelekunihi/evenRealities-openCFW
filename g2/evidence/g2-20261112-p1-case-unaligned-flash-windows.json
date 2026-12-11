@@ -13,7 +13,7 @@
     "path": "g2/research/corpus/case/ghidra/open-2026-09-29/functions-000.jsonl",
     "sha256": "5447649e214aaf10cbe916d3474dcdfbece16a0570d3d243dc9e34e64ed39ab7"
   },
-  "method": "Scan each raw offset with offset modulo four nonzero, decode u32 little-endian, retain 0x08000000 <= value < 0x08000000 + raw length; annotate source membership in historical Ghidra body ranges and the two crossed aligned words.",
+  "method": "Scan each raw offset with offset modulo four nonzero, decode u32 little-endian, retain 0x08000000 <= value < 0x08000000 + raw length; annotate source membership in historical Ghidra body ranges, Thumb instruction-byte coverage within those ranges, and the two crossed aligned words.",
   "rows": [
     {
       "raw_offset": "0x0093D",
@@ -22,6 +22,27 @@
       "value": "0x0800133A",
       "source_historical_body_entries": [
         "08000928"
+      ],
+      "instruction_coverage_bytes": 4,
+      "overlapping_instructions": [
+        {
+          "address": "0x0800093C",
+          "size": 2,
+          "mnemonic": "subs",
+          "operands": "r2, #0xa0"
+        },
+        {
+          "address": "0x0800093E",
+          "size": 2,
+          "mnemonic": "movs",
+          "operands": "r3, r2"
+        },
+        {
+          "address": "0x08000940",
+          "size": 4,
+          "mnemonic": "bl",
+          "operands": "#0x8009190"
+        }
       ],
       "crossed_aligned_words": [
         {
@@ -42,6 +63,15 @@
       "source_historical_body_entries": [
         "08004100"
       ],
+      "instruction_coverage_bytes": 1,
+      "overlapping_instructions": [
+        {
+          "address": "0x08004308",
+          "size": 2,
+          "mnemonic": "b",
+          "operands": "#0x800412c"
+        }
+      ],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x04308",
@@ -59,6 +89,8 @@
       "window_bytes_hex": "00500008",
       "value": "0x08005000",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x04CF0",
@@ -76,6 +108,8 @@
       "window_bytes_hex": "00500008",
       "value": "0x08005000",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x04E84",
@@ -94,6 +128,27 @@
       "value": "0x08008008",
       "source_historical_body_entries": [
         "08005128"
+      ],
+      "instruction_coverage_bytes": 4,
+      "overlapping_instructions": [
+        {
+          "address": "0x080051EE",
+          "size": 2,
+          "mnemonic": "lsrs",
+          "operands": "r0, r0, #2"
+        },
+        {
+          "address": "0x080051F0",
+          "size": 2,
+          "mnemonic": "lsls",
+          "operands": "r0, r0, #2"
+        },
+        {
+          "address": "0x080051F2",
+          "size": 2,
+          "mnemonic": "orrs",
+          "operands": "r0, r1"
+        }
       ],
       "crossed_aligned_words": [
         {
@@ -114,6 +169,27 @@
       "source_historical_body_entries": [
         "08005528"
       ],
+      "instruction_coverage_bytes": 4,
+      "overlapping_instructions": [
+        {
+          "address": "0x0800571A",
+          "size": 2,
+          "mnemonic": "ldr",
+          "operands": "r0, [r5, #0x3c]"
+        },
+        {
+          "address": "0x0800571C",
+          "size": 2,
+          "mnemonic": "lsls",
+          "operands": "r0, r0, #3"
+        },
+        {
+          "address": "0x0800571E",
+          "size": 2,
+          "mnemonic": "bmi",
+          "operands": "#0x8005732"
+        }
+      ],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x05718",
@@ -131,6 +207,8 @@
       "window_bytes_hex": "00400008",
       "value": "0x08004000",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x05C7C",
@@ -148,6 +226,8 @@
       "window_bytes_hex": "00000008",
       "value": "0x08000000",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x06B74",
@@ -165,6 +245,8 @@
       "window_bytes_hex": "420f0008",
       "value": "0x08000F42",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x06C78",
@@ -182,6 +264,8 @@
       "window_bytes_hex": "00400008",
       "value": "0x08004000",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x08540",
@@ -200,6 +284,15 @@
       "value": "0x080000E7",
       "source_historical_body_entries": [
         "0800a358"
+      ],
+      "instruction_coverage_bytes": 1,
+      "overlapping_instructions": [
+        {
+          "address": "0x0800A374",
+          "size": 2,
+          "mnemonic": "b",
+          "operands": "#0x800a368"
+        }
       ],
       "crossed_aligned_words": [
         {
@@ -220,6 +313,27 @@
       "source_historical_body_entries": [
         "0800b0a0"
       ],
+      "instruction_coverage_bytes": 4,
+      "overlapping_instructions": [
+        {
+          "address": "0x0800B0EA",
+          "size": 2,
+          "mnemonic": "lsrs",
+          "operands": "r0, r0, #1"
+        },
+        {
+          "address": "0x0800B0EC",
+          "size": 2,
+          "mnemonic": "lsls",
+          "operands": "r0, r0, #1"
+        },
+        {
+          "address": "0x0800B0EE",
+          "size": 2,
+          "mnemonic": "strb",
+          "operands": "r0, [r1, #8]"
+        }
+      ],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0B0E8",
@@ -239,6 +353,27 @@
       "source_historical_body_entries": [
         "0800b0fc"
       ],
+      "instruction_coverage_bytes": 4,
+      "overlapping_instructions": [
+        {
+          "address": "0x0800B1E0",
+          "size": 2,
+          "mnemonic": "lsrs",
+          "operands": "r0, r0, #1"
+        },
+        {
+          "address": "0x0800B1E2",
+          "size": 2,
+          "mnemonic": "lsls",
+          "operands": "r0, r0, #1"
+        },
+        {
+          "address": "0x0800B1E4",
+          "size": 2,
+          "mnemonic": "strb",
+          "operands": "r0, [r1, #8]"
+        }
+      ],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0B1E0",
@@ -256,6 +391,8 @@
       "window_bytes_hex": "02000008",
       "value": "0x08000002",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0D328",
@@ -273,6 +410,8 @@
       "window_bytes_hex": "00060008",
       "value": "0x08000600",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0D384",
@@ -290,6 +429,8 @@
       "window_bytes_hex": "01000008",
       "value": "0x08000001",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0D39C",
@@ -307,6 +448,8 @@
       "window_bytes_hex": "00000008",
       "value": "0x08000000",
       "source_historical_body_entries": [],
+      "instruction_coverage_bytes": 0,
+      "overlapping_instructions": [],
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0D3DC",
@@ -322,11 +465,13 @@
   "counts": {
     "unaligned_windows": 17,
     "in_historical_body_span": 7,
-    "outside_historical_body_span": 10
+    "outside_historical_body_span": 10,
+    "fully_in_historical_instructions": 5,
+    "historical_body_boundary_mixed": 2
   },
   "limits": [
     "The scan detects only this literal 32-bit encoding and address window; encoded, transformed, computed and external references are outside scope.",
-    "A historical body span is not independent proof that all included bytes are executable; crossed aligned words do not exclude packed data pointers.",
+    "A historical body span and a linear Thumb decode do not independently prove all included bytes are executable; crossed aligned words do not exclude packed data pointers.",
     "No standalone nested program, whole-case discovery closure or G1 admission follows from this bounded sweep."
   ]
 }
