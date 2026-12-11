@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound the aligned Thumb pointer target at 0x0041FD70 before literal data",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "function": {
+    "entry": "0x0041FD70",
+    "end_exclusive": "0x0041FDA8",
+    "size": 56,
+    "bytes_hex": "3eb55ff4e12100220b4c25002800f5f745fc5ff4e1212000f7f75afa074908600748019013200090064b074a07490420f7f795fc00203ebd",
+    "sha256": "e92241da4e692fb1acee34d31103f2aaf6439d88fd192b9ac0abf5f6785f2f2d",
+    "pointer_source": "0x00433458",
+    "pointer_word": "0x0041FD71",
+    "decoded_instruction_count": 23,
+    "first_instruction": "0x0041FD70 PUSH {R1, R2, R3, R4, R5, LR}",
+    "terminal_instruction": "0x0041FDA6 POP {R1, R2, R3, R4, R5, PC}"
+  },
+  "following_literal_data": {
+    "address": "0x0041FDA8",
+    "end_exclusive": "0x0041FDC0",
+    "size": 24,
+    "bytes_hex": "001008208c71022010404300a43c4300c815430044414300",
+    "sha256": "37ce43e7948cf49f74162a9509e41cc23f206b64a12b7e4f038f578d57b6d17b"
+  },
+  "limits": [
+    "This locally bounds a pointer target and its following data; semantic identity and complete caller set remain open.",
+    "Canonical G1 admission is not established."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
