@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch SCB I2C callback-slot initialization, event registration and eight indirect dispatch sites",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "producer_instruction_and_literal_bytes": {
+    "0x00003684": "06f036f9",
+    "0x000036A8": "134b",
+    "0x000036AA": "6364",
+    "0x000036F8": "01370000",
+    "0x00009A84": "0023",
+    "0x00009A94": "5364",
+    "0x00009A96": "9364",
+    "0x00009A98": "d364"
+  },
+  "trace": [
+    "0x3684 calls Cy_SCB_I2C_Init at 0x98F4 with context pointer in r2; 0x9A84 sets r3=0 and 0x9A94/0x9A96/0x9A98 clear context +0x44/+0x48/+0x4C.",
+    "0x36A8 loads literal word 0x3701 at 0x36F8; 0x36AA stores it to context +0x44.",
+    "Five guarded event dispatches read +0x44, one address callback dispatch reads +0x48, and two high-speed dispatches read +0x4C."
+  ],
+  "rows": [
+    {
+      "blx_site": "0x00009358",
+      "slot_load": "0x0000934A",
+      "context_offset": 76,
+      "blx_bytes_hex": "9847",
+      "load_bytes_hex": "cb6c",
+      "bounded_default": "zero_after_init"
+    },
+    {
+      "blx_site": "0x0000939A",
+      "slot_load": "0x0000934A",
+      "context_offset": 76,
+      "blx_bytes_hex": "9847",
+      "load_bytes_hex": "cb6c",
+      "bounded_default": "zero_after_init"
+    },
+    {
+      "blx_site": "0x00009460",
+      "slot_load": "0x0000945A",
+      "context_offset": 68,
+      "blx_bytes_hex": "9847",
+      "load_bytes_hex": "636c",
+      "bounded_default": "registered_0x3701"
+    },
+    {
+      "blx_site": "0x00009528",
+      "slot_load": "0x0000951C",
+      "context_offset": 68,
+      "blx_bytes_hex": "9847",
+      "load_bytes_hex": "4b6c",
+      "bounded_default": "registered_0x3701"
+    },
+    {
+      "blx_site": "0x000095EE",
+      "slot_load": "0x000095E2",
+      "context_offset": 68,
+      "blx_bytes_hex": "9847",
+      "load_bytes_hex": "6b6c",
+      "bounded_default": "registered_0x3701"
+    },
+    {
+      "blx_site": "0x00009698",
+      "slot_load": "0x0000965C",
+      "context_offset": 72,
+      "blx_bytes_hex": "9847",
+      "load_bytes_hex": "8b6c",
+      "bounded_default": "zero_after_init"
+    },
+    {
+      "blx_site": "0x00009818",
+      "slot_load": "0x00009810",
+      "context_offset": 68,
+      "blx_bytes_hex": "9847",
+      "load_bytes_hex": "4b6c",
+      "bounded_default": "registered_0x3701"
+    },
+    {
+      "blx_site": "0x000098E8",
+      "slot_load": "0x000098E0",
+      "context_offset": 68,
+      "blx_bytes_hex": "9847",
+      "load_bytes_hex": "636c",
+      "bounded_default": "registered_0x3701"
+    }
+  ],
+  "counts": {
+    "indirect_sites": 8,
+    "event_slot_sites": 5,
+    "address_slot_sites": 1,
+    "high_speed_slot_sites": 2
+  },
+  "limits": [
+    "The source and consumer offsets match, but per-caller context identity and later writes are not globally closed.",
+    "The +0x48 and +0x4C slots are zero after initialization; external or later registration may change them.",
+    "No global indirect target set or G1 admission follows."
+  ]
+}
