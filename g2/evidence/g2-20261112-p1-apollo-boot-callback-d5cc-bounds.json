@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Four adjacent callback entry points in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "callback_pointer_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-callback-pointer-block-index.json",
+    "sha256": "b7036716d5ecaec97ea61d28cb5138e36d03983083147ac908b43a22e987f418"
+  },
+  "disassembler_mode": "ARM Thumb M-class",
+  "functions": [
+    {"entry": "0x0042D5CC", "end_exclusive": "0x0042D5F8", "size": 44, "pointer_literal": "0x0041D190", "pointer_word": "0x0042D5CD", "bytes_hex": "1cb5eef78df900907a4c2078002805d076480078fff70afc00202070002074490870009880f31088002016bd", "sha256": "921dcb1ed7c3ad303be20b88322f5d8e0cb72a101f33fc27906a4b8a6ee99a31", "terminal_instruction": "0x0042D5F6 POP {R1, R2, R4, PC}", "control_flow": ["0x0042D5CE BL 0x0041B8EC", "0x0042D5DA BEQ 0x0042D5E8", "0x0042D5E0 BL 0x0042CDF8"]},
+    {"entry": "0x0042D5F8", "end_exclusive": "0x0042D61E", "size": 38, "pointer_literal": "0x0041D1A8", "pointer_word": "0x0042D5F9", "bytes_hex": "6948007800280cd084480168082902d30068c01f00e0002073490a6860f309020a6000207047", "sha256": "6d2402dae2b925c74e6376ac9e7d783aacfe6d823f8299d026202df3e30f509d", "terminal_instruction": "0x0042D61C BX LR"},
+    {"entry": "0x0042D61E", "end_exclusive": "0x0042D63A", "size": 28, "pointer_literal": "0x0041D1AC", "pointer_word": "0x0042D61F", "bytes_hex": "72480121026861f30502026074480221026861f3d032026000207047", "sha256": "8ba3e01b253aa983f4b8ccf3e8c0831be516bf2045fda2cf65a63161ffd88937", "terminal_instruction": "0x0042D638 BX LR"},
+    {"entry": "0x0042D63A", "end_exclusive": "0x0042D692", "size": 88, "pointer_literal": "0x0041D194", "pointer_word": "0x0042D63B", "bytes_hex": "7748016831f4f85101604ff47a71026861f31f42026072490a6800220a6071490a684ff448720a6070490a684ff4e1720a606e490a684ff416720a606d490a68fa220a60016831f002010160016849084900016000207047", "sha256": "f2b1e6d2bdacbeb3917a740b15665d1c67356b5bf257bd1be8329f822d0c2acb", "terminal_instruction": "0x0042D690 BX LR", "next_entry": "0x0042D692"}
+  ],
+  "limits": [
+    "Direct callback pointer assignments and exact return boundaries do not prove that the paths execute at runtime.",
+    "Global caller, literal-pool and nested-image inventories remain open. No canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
