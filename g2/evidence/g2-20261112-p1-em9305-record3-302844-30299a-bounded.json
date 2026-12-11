@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "The ARC instructions decode contiguously through bit-serial quotient loops, the divide-by-zero path and the common return; the final branch returns to that common exit.",
+    "Existing C identifies this wide-division helper and records its zero-divisor result."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "candidate_code_bytes_per_view": 342
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_caller": {
+      "path": "g2/src/em9305/application/stock_residual_code.c",
+      "sha256": "1268305a3e016cd5dc6f5f3e6f2ced8fee467d5ae6d61c92c89daa53e5bea173"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/sleep_sync_divide.c",
+      "sha256": "3c21968a87db19e40aa021cfafd3dc4007b48d7dc16a81d62abfe2c963c24996"
+    }
+  },
+  "limits": [
+    "Candidate code only; whole-artifact pseudocode review and C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 342,
+      "following_alignment_nop": "0x30299a",
+      "instruction_count": 102,
+      "record3_span": [
+        1092,
+        1434
+      ],
+      "return_address": "0x302966",
+      "runtime_span": [
+        "0x302844",
+        "0x30299a"
+      ],
+      "sha256": "573a23d3e7cdc1efb1ce89809c6fc1cbf9ddfa06e2ae6d549b53869e49e58790",
+      "zero_divisor_path": "0x30298e"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
