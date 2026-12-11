@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Case D36C numeric record source is copied with fixed length 0x14 at 0x08009ADE",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_box.raw.bin",
+    "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+  },
+  "source_literal": {
+    "runtime_address": "0x08009B68",
+    "word_hex": "0x0800D36C"
+  },
+  "source_span": [
+    "0x0800D36C",
+    "0x0800D380"
+  ],
+  "source_sha256": "2a61430532bc6a48fec0e1e5e5a95cb64dc53532f444217fc90ce5e2cbaba350",
+  "copy_callee": {
+    "entry": "0x080001B4",
+    "end_exclusive": "0x080001D8",
+    "code_sha256": "3e386d94fb88fe5bba1837baa3843199deffe807e9915f72ecd2c412adfb4f1c"
+  },
+  "selected_call_instructions": [
+    {
+      "address": "0x08009ADE",
+      "bytes_hex": "1422",
+      "mnemonic": "movs",
+      "operands": "r2, #0x14"
+    },
+    {
+      "address": "0x08009AE0",
+      "bytes_hex": "2149",
+      "mnemonic": "ldr",
+      "operands": "r1, [pc, #0x84]"
+    },
+    {
+      "address": "0x08009AE2",
+      "bytes_hex": "6846",
+      "mnemonic": "mov",
+      "operands": "r0, sp"
+    },
+    {
+      "address": "0x08009AE4",
+      "bytes_hex": "f6f766fb",
+      "mnemonic": "bl",
+      "operands": "#0x80001b4"
+    }
+  ],
+  "result": "Caller sets r2 to 20, r1 to D36C, r0 to stack, then BL to the 36-byte word/byte copy routine.",
+  "limits": [
+    "This proves the one direct fixed-length copy, not ownership of every D36C record field or all readers.",
+    "The separate D380 halfword lookup and whole-case discovery remain open; no G1 admission."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
