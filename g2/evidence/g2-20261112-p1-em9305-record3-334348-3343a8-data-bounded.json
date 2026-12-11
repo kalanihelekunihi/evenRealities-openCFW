@@ -1,0 +1,59 @@
+{
+  "basis": [
+    "The reconstructed controller initializer copies both arrays to RAM at explicit 32- and 64-byte lengths.",
+    "Both source initializers match the locked image byte for byte."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 96
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    }
+  },
+  "limits": [
+    "Caller behavior and purpose need pseudocode review; these are candidate data extents.",
+    "No canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 32,
+      "record3_span": [
+        204616,
+        204648
+      ],
+      "runtime_span": [
+        "0x334348",
+        "0x334368"
+      ],
+      "sha256": "4be487eeea63e30f43dcd3a704e8edbd98c2b790b699c4f02ac6f4f0a6e8b46c",
+      "source_symbol": "opencfw_em9305_vendor_default_key_334348"
+    },
+    {
+      "candidate_bytes": 64,
+      "record3_span": [
+        204648,
+        204712
+      ],
+      "runtime_span": [
+        "0x334368",
+        "0x3343a8"
+      ],
+      "sha256": "110d44b49c96530f3fa0b2c9f2666fd9ece8e37dfceb676b8302a368ace3ce0b",
+      "source_symbol": "opencfw_em9305_vendor_default_point_334368"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
