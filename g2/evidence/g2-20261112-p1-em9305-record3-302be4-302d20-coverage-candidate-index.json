@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-696/001/receipt.json",
+      "sha256": "6905d559206be77100acdc1b3fbec513decf73d7b98da6abcf3fd4bfc84329ce"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-696/001/classify.py",
+      "sha256": "4b2d68c0ee60b236af622711d1e82e5ab73dc8f3069ce12928fd3e589e0400da"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-696/001/coverage-draft.jsonl",
+      "sha256": "c734bd1ca38a361ed13bc7205ec24367b74622c0619e09cb4fabdc6d915fa455"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-302be4-302d20-bounded.json",
+      "sha256": "c455e9c80c55e765cd77baf6a05e53bc9ec07cdb50b46543a70035ea91e93551"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-302be4-302d20-001/001/reproduce.py",
+      "sha256": "eeea614db793d806604cc6ed5d429817e646154da0d9f346489e46d70852a9d0"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 2,
+    "new_code_candidate_bytes_per_view": 314,
+    "record3_code_candidate_bytes_total": 189478,
+    "rows": 6115
+  },
+  "limits": [
+    "Contiguous ARC decode, lock-update calls and return paths bound the two routines; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 cold and warm controller lower bodies from 0x302be4 to 0x302d20 and two-view coverage draft 696.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
