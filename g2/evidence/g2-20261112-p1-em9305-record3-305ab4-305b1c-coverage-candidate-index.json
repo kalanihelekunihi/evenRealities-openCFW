@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-738/001/receipt.json",
+      "sha256": "ad5fe51d98642a79db787ecd25c91c271786c45143d2421267ebbf94dcc66a94"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-738/001/classify.py",
+      "sha256": "3bf634b1544fe9733ec12e65f51c53baea2457d1be18c1fc83968d51cbe35acb"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-738/001/coverage-draft.jsonl",
+      "sha256": "22b915b89fbed2b2b0743899ff6c06f38c4a10686a4ce9f47fbafaa166fbd76d"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-305ab4-305b1c-bounded.json",
+      "sha256": "868917253da5a0be4068ff09a6deaea7aed368b791f40e6d9050142db77c4834"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-305ab4-305b1c-001/001/reproduce.py",
+      "sha256": "634b5b354be517870f671e1108d42d75caad5b3d4745f213e1da1070ed4dc0f8"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "new_code_candidate_bytes_per_view": 104,
+    "record3_code_candidate_bytes_total": 201038,
+    "rows": 6711
+  },
+  "limits": [
+    "Bounded ARC decode and stock leave identify the routine; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 vendor transmit routine from 0x305ab4 to 0x305b1c and two-view coverage draft 738.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
