@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Bounded argument trace for touch record copy at 0x5B8C",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "route": {
+    "caller": "0x5BBA calls 0x5A94 when the selector byte at incoming context +0x7B is 2 or 3",
+    "callee": "0xAA2C byte-copy helper",
+    "callsite": "0x5B8C",
+    "source_expression": "0x5A94 stack frame SP+8 plus eight times the current loop index r4",
+    "destination_expression": "pointer at *( *(incoming context) + 0x24 ) plus eight times the same loop index",
+    "length": 8,
+    "loop": "r4 is counted down through 0x5AE8..0x5AF8 before this copy loop, then increments at 0x5B90; 0x5B96 compares it with the stack byte at SP+4",
+    "key_instructions": ["0x5A9A sub sp, #0x20", "0x5AAA add r2, sp, #8", "0x5AAC str r2, [sp]", "0x5B7E ldr r1, [sp]", "0x5B80 lsls r3, r4, #3", "0x5B82 adds r1, r1, r3", "0x5B84 ldr r2, [r5]", "0x5B86 ldr r0, [r2, #0x24]", "0x5B88 adds r0, r0, r3", "0x5B8A movs r2, #8", "0x5B8C bl 0xAA2C"]
+  },
+  "limits": [
+    "This is a bounded direct-call trace. Runtime flags, counts, stack record contents and destination pointer class are not fixed by the stock image.",
+    "Other caller paths, aliases, later uses and whole-image nested-program exclusion remain unresolved.",
+    "No canonical inventory admission or G1 claim."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
