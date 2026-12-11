@@ -1,0 +1,59 @@
+{
+  "basis": [
+    "A five-byte event copy and a seven-byte indexed PHY table are identified in reconstructed controller code.",
+    "Both source initializers reproduce their locked bytes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 12
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    }
+  },
+  "limits": [
+    "Intervening and following bytes stay unknown; these two extents alone are candidate data.",
+    "Caller pseudocode, canonical admission, and G1 remain open."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 5,
+      "record3_span": [
+        204916,
+        204921
+      ],
+      "runtime_span": [
+        "0x334474",
+        "0x334479"
+      ],
+      "sha256": "d44dfa9cc45667783c67de2049d395056282f8c2821350169271bc0169270b12",
+      "source_symbol": "opencfw_em9305_radio_event_334474"
+    },
+    {
+      "candidate_bytes": 7,
+      "record3_span": [
+        204936,
+        204943
+      ],
+      "runtime_span": [
+        "0x334488",
+        "0x33448f"
+      ],
+      "sha256": "ff7da7b5b1f30315b2ed4128c2e575ccf2534082ca81073e1001792b9b0a0450",
+      "source_symbol": "opencfw_em9305_radio_phy_values_334488"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
