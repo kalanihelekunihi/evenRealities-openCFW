@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "scope": "Source-backed compress-log semantic labels following 0x43C7CC aggregate boundary review",
+  "source": "g2/src/apollo-main/system/log/p-03-compress-log/compress_log_core.c",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "release": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "rows": [
+        {
+          "address": "0x0043C7CC",
+          "end": "0x0043C872",
+          "old_name": "FUN_0043c7cc",
+          "name": "compress_log_mutex_init",
+          "stock_sha256": "3efdf98133353dae594b556dc48b800a17c993aa2934c4d2860ecbd175e2e356"
+        },
+        {
+          "address": "0x0043C872",
+          "end": "0x0043C9A8",
+          "old_name": "FUN_0043c872",
+          "name": "svc_compress_log_mark_rotate_after_ota",
+          "stock_sha256": "1ece9e04f6fc6487e51edc68784c208dd98f0cb25de1a1508c5455e2e54d681c"
+        },
+        {
+          "address": "0x0043C9A8",
+          "end": "0x0043C9B6",
+          "old_name": "FUN_0043c9a8",
+          "name": "compress_log_ring_distance_43c9a8",
+          "stock_sha256": "a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8"
+        },
+        {
+          "address": "0x0043C9B6",
+          "end": "0x0043CA02",
+          "old_name": "compress_log_mutex_init",
+          "name": "compress_log_ring_consume_43c9b6",
+          "stock_sha256": "daea2bfac56389c7b456caeb1cf2df2cd1d2dae829a0482be848955ab30981e9"
+        },
+        {
+          "address": "0x0043CA02",
+          "end": "0x0043CAC2",
+          "old_name": "compress_log_ring_read_locked",
+          "name": "compress_log_ring_peek_43ca02",
+          "stock_sha256": "215aa92b9c0675a07fb756f6d3bbf21afdfd62bd60572397010f04f58dd8688e"
+        },
+        {
+          "address": "0x0043CAC2",
+          "end": "0x0043CB64",
+          "old_name": "_log_get_all_buffer",
+          "name": "compress_log_ring_peek_any_43cac2",
+          "stock_sha256": "40da296880b5d5e92855aa57d551a739ebdb618c5a7dd47b50c1d295d4898b8b"
+        }
+      ]
+    },
+    {
+      "release": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "rows": [
+        {
+          "address": "0x0043C7CC",
+          "end": "0x0043C872",
+          "old_name": "FUN_0043c7cc",
+          "name": "compress_log_mutex_init",
+          "stock_sha256": "38aaecde59961e7df39bf2c7081ca8911aa6b6370dbb48d67dfca69c4990e038"
+        },
+        {
+          "address": "0x0043C872",
+          "end": "0x0043C9A8",
+          "old_name": "FUN_0043c872",
+          "name": "svc_compress_log_mark_rotate_after_ota",
+          "stock_sha256": "1ece9e04f6fc6487e51edc68784c208dd98f0cb25de1a1508c5455e2e54d681c"
+        },
+        {
+          "address": "0x0043C9A8",
+          "end": "0x0043C9B6",
+          "old_name": "FUN_0043c9a8",
+          "name": "compress_log_ring_distance_43c9a8",
+          "stock_sha256": "a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8"
+        },
+        {
+          "address": "0x0043C9B6",
+          "end": "0x0043CA02",
+          "old_name": "compress_log_mutex_init",
+          "name": "compress_log_ring_consume_43c9b6",
+          "stock_sha256": "daea2bfac56389c7b456caeb1cf2df2cd1d2dae829a0482be848955ab30981e9"
+        },
+        {
+          "address": "0x0043CA02",
+          "end": "0x0043CAC2",
+          "old_name": "compress_log_ring_read_locked",
+          "name": "compress_log_ring_peek_43ca02",
+          "stock_sha256": "215aa92b9c0675a07fb756f6d3bbf21afdfd62bd60572397010f04f58dd8688e"
+        },
+        {
+          "address": "0x0043CAC2",
+          "end": "0x0043CB64",
+          "old_name": "_log_get_all_buffer",
+          "name": "compress_log_ring_peek_any_43cac2",
+          "stock_sha256": "92856665e55346811d334f0ca12613761fb7e15e90a294fc62824f8e50ce1fed"
+        }
+      ]
+    },
+    {
+      "release": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "rows": [
+        {
+          "address": "0x0043C7CC",
+          "end": "0x0043C872",
+          "old_name": "FUN_0043c7cc",
+          "name": "compress_log_mutex_init",
+          "stock_sha256": "85f65e1ba47ae175d9828e96085937bdee48363ea5bfd0db35601b241fd90ad2"
+        },
+        {
+          "address": "0x0043C872",
+          "end": "0x0043C9A8",
+          "old_name": "FUN_0043c872",
+          "name": "svc_compress_log_mark_rotate_after_ota",
+          "stock_sha256": "1ece9e04f6fc6487e51edc68784c208dd98f0cb25de1a1508c5455e2e54d681c"
+        },
+        {
+          "address": "0x0043C9A8",
+          "end": "0x0043C9B6",
+          "old_name": "FUN_0043c9a8",
+          "name": "compress_log_ring_distance_43c9a8",
+          "stock_sha256": "a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8"
+        },
+        {
+          "address": "0x0043C9B6",
+          "end": "0x0043CA02",
+          "old_name": "compress_log_mutex_init",
+          "name": "compress_log_ring_consume_43c9b6",
+          "stock_sha256": "daea2bfac56389c7b456caeb1cf2df2cd1d2dae829a0482be848955ab30981e9"
+        },
+        {
+          "address": "0x0043CA02",
+          "end": "0x0043CAC2",
+          "old_name": "compress_log_ring_read_locked",
+          "name": "compress_log_ring_peek_43ca02",
+          "stock_sha256": "215aa92b9c0675a07fb756f6d3bbf21afdfd62bd60572397010f04f58dd8688e"
+        },
+        {
+          "address": "0x0043CAC2",
+          "end": "0x0043CB64",
+          "old_name": "_log_get_all_buffer",
+          "name": "compress_log_ring_peek_any_43cac2",
+          "stock_sha256": "e26c94be788bb7f7fbf06da41828b9ecc6ad933f427a8f4e642441c64f3c6482"
+        }
+      ]
+    },
+    {
+      "release": "2.3.2.14",
+      "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "rows": [
+        {
+          "address": "0x0043C7CC",
+          "end": "0x0043C872",
+          "old_name": "FUN_0043c7cc",
+          "name": "compress_log_mutex_init",
+          "stock_sha256": "3fbe288550109a8168397db42355fb1ddc3cc5fa3cdcbb99d18ad3a8c251c2fa"
+        },
+        {
+          "address": "0x0043C872",
+          "end": "0x0043C880",
+          "old_name": "FUN_0043c872",
+          "name": "compress_log_ring_distance_43c9a8",
+          "stock_sha256": "a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8"
+        },
+        {
+          "address": "0x0043C880",
+          "end": "0x0043C8CC",
+          "old_name": "compress_log_mutex_init",
+          "name": "compress_log_ring_consume_43c9b6",
+          "stock_sha256": "d650587c66dcec4ddb6f3940b7f04f50b304f8b19de482a507bc9155bddd3ceb"
+        },
+        {
+          "address": "0x0043C8CC",
+          "end": "0x0043C98C",
+          "old_name": "compress_log_ring_read_locked",
+          "name": "compress_log_ring_peek_43ca02",
+          "stock_sha256": "59ce51ffec00e4297c84296f640dcb9134c676755c32bcdd3563cc16c9343bfc"
+        },
+        {
+          "address": "0x0043C98C",
+          "end": "0x0043CA2E",
+          "old_name": "_log_get_all_buffer",
+          "name": "compress_log_ring_peek_any_43cac2",
+          "stock_sha256": "24c5e0e6f88f13c55a77b52473ee4db028bc9665f3afae8493cf9f827a5ad4f2"
+        }
+      ]
+    }
+  ],
+  "basis": [
+    "The first function creates four log synchronization objects and matches compress_log_mutex_init.",
+    "The 310-byte earlier function marks OTA log rotation and calls the documented manager/delay helpers.",
+    "The 14-byte leaf computes ring distance; the following bodies consume, peek, and peek from any context.",
+    "2.3.2.14 retains the init and ring routines but has no mapped OTA-rotation service counterpart."
+  ],
+  "limit": "Source-backed semantic correlation does not prove byte-identical C recompilation."
+}

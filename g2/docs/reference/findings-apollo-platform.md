@@ -552,6 +552,15 @@ their observed code spans. Their semantic names and the middle
 function's 2.3.2.14 fate remain unresolved.
 [Apollo 0x43C7CC aggregate split](../../evidence/g2-apollo-43c7cc-aggregate-split.json)
 
+The separated compress-log bodies can be correlated with the in-tree
+source: synchronization-object initialization, OTA log-rotation marking
+in the three earlier releases, ring distance, consume, and two peek
+paths. The former version-diff labels had shifted `compress_log_mutex_init`
+onto the ring-consume body and the next two ring names onto later
+functions. The corrected names are recorded with stock-hashed spans;
+their C recompilation remains unproven.
+[Compress-log role review](../../evidence/g2-apollo-compress-log-role-review.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
