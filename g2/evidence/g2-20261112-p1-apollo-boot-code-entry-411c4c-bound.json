@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound the previously unclassified Apollo boot code-entry lead at 0x00411C4C",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "function": {
+    "entry": "0x00411C4C",
+    "end_exclusive": "0x00411CAA",
+    "size": 94,
+    "bytes_hex": "f8b584b004000d00160027682800fef7b1ff0100a068fef7d1fb030003936068029070680190306800903a0000213800fef746fd002810d12800fef79bffa168814209d02800fef795ffa168814201d2012000e0022000e0002005b0f0bd",
+    "sha256": "9c8318ff8300a43009eca24b9458489e3a13e2ab713e9170ad9c5ee2abcca24b",
+    "thumb_pointer_sources": ["0x00412780", "0x00415114"],
+    "thumb_pointer_word": "0x00411C4D",
+    "decoded_instruction_count": 42,
+    "first_instruction": "0x00411C4C PUSH {R3, R4, R5, R6, R7, LR}",
+    "terminal_instruction": "0x00411CA8 POP {R4, R5, R6, R7, PC}",
+    "next_entry_first_instruction": "0x00411CAA PUSH.W {R0, R2, R3, R4, R5, R6, R7, R8, SB, SL, FP, LR}",
+    "outbound_calls": ["0x00410BC0", "0x00410408", "0x0041070C"]
+  },
+  "limits": [
+    "This establishes the local code extent and two pointer words, not the routine's semantic identity or all callers.",
+    "The adjacent 0x00411CAA routine and whole-image nested-image discovery remain open; no canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
