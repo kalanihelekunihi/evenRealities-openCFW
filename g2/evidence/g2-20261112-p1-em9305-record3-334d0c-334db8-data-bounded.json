@@ -1,0 +1,195 @@
+{
+  "basis": [
+    "Stock ARC decoder loads a handler pointer at 0x334d0c indexed by opcode below 43.",
+    "All 43 source table symbols resolve to native addresses documented in their source files and exactly match the locked image."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 172,
+    "pointer_entries": 43,
+    "unique_destinations": 35
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Handler pseudocode and opcode semantics require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "source_function_files": [
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlCasePduRejectInd.c",
+      "sha256": "810cf25766675fb652a1cfe70b688357d56064fbc09ad466c71ce8e8ce13cb9e"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlCasePduVersionInd.c",
+      "sha256": "5b919b951e71c5d7588ca55997754c5c9260019ca91d6a083e1c5bf14b827183"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCaseDefault.c",
+      "sha256": "ab7aa8c62c22922982b3eef72adf0ad5011df08b1a73abf11fbe2ee528f4f506"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduChReportingInd.c",
+      "sha256": "5c27133d013923cc34fde92a0a94484f266601302f9a9ae1c8b183e70f98dc1f"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduChStatusInd.c",
+      "sha256": "0430a57fc9b2dee9625353d15ca96abccbdba4b79438145bd8ce65db0bfac0c4"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduChannelMapInd.c",
+      "sha256": "2602851adbe8bfab9ac26446f206cf18fce745ffe061ab073038a3248cabc451"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduCisInd.c",
+      "sha256": "a0870bd139844b35de21c1e7868820b0ee72ef50f061043efc027fc4c5efa605"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduCisReq.c",
+      "sha256": "5faa57d1062d0e199cfd8edfb410a3b0d0c533a6f71efba50578e0fe9bc7b7ba"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduCisRsp.c",
+      "sha256": "d50e0011ecca5abd704b3c2233288b3fdc995b0aed841943a93c8a859df7c3e1"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduCisTermInd.c",
+      "sha256": "b8a8b2ca7295eb9582f3cbbb3c575a9f53325f26271001cbf9fcf4f96718fe22"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduClockAccuracyReq.c",
+      "sha256": "973bbc777915d04f46b5ef7460f502c87397a92e1b8331968f78cb5c49f63b2f"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduClockAccuracyRsp.c",
+      "sha256": "c8d498141ff34893c60423beb2d3e90b1983330ee3213c7244adf253ea8a7de1"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduConnParamReq.c",
+      "sha256": "52a5364c18a686bbe02e67367c028532dc3791c9bd5cfdf55f6538e3430e2e9d"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduConnParamRsp.c",
+      "sha256": "e78886b8bf7a80ca1689e1ee229262948e245746c403179b9ce6f3d8e9dec9ac"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduConnUpdateInd.c",
+      "sha256": "17d3e4c96b737764ef9135e5a1cb2fdb93ed4ee096171d5af887494f566e23f3"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduCteReq.c",
+      "sha256": "3cefe9b991a29f6aca403170fb2d49612bb9386b691da416399ce643b56cf259"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduCteRsp.c",
+      "sha256": "c1a8b1d439dfc73a7b2a46d40eb3b99ff3decdbadb45eb20bec10abacfea2a33"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduFeatureReq.c",
+      "sha256": "96e8c07fd51bf9a49f1bbe657c6fc5948736bc0f67850e7e73c9bc316e10245d"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduFeatureRsp.c",
+      "sha256": "c6a518817ec4e0cd0e36b4691a134e27ea13266c300b31706f8d41bc26a73ff1"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduLengthReqRsp.c",
+      "sha256": "291b93a8089f3de4f5b806bd84b7b54eb7d4cd9d19cb196f888fedadc36d8d9a"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduMinUsedChainInd.c",
+      "sha256": "e813caa05b409db45f790c5a591c08fb67a560aa0446bd7ac4f10e48569bae6d"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPerFeatureReq.c",
+      "sha256": "c0507889f005fc9f5698d77684692f4138175e6328d33fa2b6c58b3508de8919"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPeriodicSyncInd.c",
+      "sha256": "1509fb4c3f25d593bfd736a717c4a428abe3b1d4a86cee1ba095cab6d48f99a7"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPeriodicSyncWrInd.c",
+      "sha256": "1d2abfe8f49173fdfecfbb22b5e10a76e54a748719b87f56580af03f389ce939"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPhyReq.c",
+      "sha256": "7910a40069f76abfc82431f958ba648ac388ff05f9c283e4a20dace39f0c4801"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPhyRsp.c",
+      "sha256": "e327cd3e8d5d088d311287ba1708441fdf1c2d8a68b326a2df0fe6e306804d06"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPhyUpdateInd.c",
+      "sha256": "0f24bdd51ae10813a3687359e9ba6048c797da3ea40e7e38ffd61732c323f061"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPwrChangeInd.c",
+      "sha256": "d021e97f9bdfde405f046637b690f2d1b0cb39bf10500b223e633fd901347afd"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPwrCtrlReq.c",
+      "sha256": "9885450c40309e42498df4e3a4400f7403cd07906f20213e5757188d36406132"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduPwrCtrlRsp.c",
+      "sha256": "556ab90d1741bf76f6deeaa78a50550f29b4d169764d05be8eac33994fd8d920"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduRejectExtInd.c",
+      "sha256": "3dfd975b6fe7b4b51c9a513bd6ad83b49df57d5cff41a9b1b2fb7c8644490a4b"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduSubrateInd.c",
+      "sha256": "825160f135b8c4ee8a74937b306ccaf01b97fcf3c424575d837cb50bf19284ec"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduSubrateReq.c",
+      "sha256": "8b58a06ddceac28546798f6e1173cbf1769082fb1f40b9e1fd3f9a8c3377c1ad"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduTerminateInd.c",
+      "sha256": "4df2760c85dc351d6f9df94e47745b89c205716f0355e7d81c5df4352ce6b1e0"
+    },
+    {
+      "path": "g2/src/em9305/lctr/lctrDecodeCtrlPduCasePduUnknownRsp.c",
+      "sha256": "ceaac3dfc7d3cccc7e40f3cc063708b362573cb870dd4dca51f3dce7ef5b517b"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 172,
+      "layout": "lctr_opcode_dispatch_pointer_43",
+      "record3_span": [
+        207116,
+        207288
+      ],
+      "runtime_span": [
+        "0x334d0c",
+        "0x334db8"
+      ],
+      "sha256": "80f8e4f2e18d8f0fc1790d81aae2b169ab81781db617740eaad6603948eae21a",
+      "unique_destinations": 35
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

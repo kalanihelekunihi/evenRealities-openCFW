@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-664/001/receipt.json",
+      "sha256": "76664544003524b124f303b0e50bd036c2b69b6929c785fbf2cb068448b2f656"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-664/001/classify.py",
+      "sha256": "8ff0c784990ab9aaebb09823e14f93c9b637fe1283458eb441eb792a02ff2fad"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-664/001/coverage-draft.jsonl",
+      "sha256": "5404f47d5be5f95498e8f6e9f9e54e4a9f0c45089726790bf02547490e532a33"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-334d0c-334db8-data-bounded.json",
+      "sha256": "fbea50a0728c54afb8bd05b195d27bc3f437236f92aa8226abe7c5ab1fda7767"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-334d0c-334db8-data-001/001/reproduce.py",
+      "sha256": "68c70a5acd0cd2570e39b1c47fd289888d3b8f6931f6a135b8966611d1209237"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "new_data_candidate_bytes_per_view": 172,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5979
+  },
+  "limits": [
+    "Forty-three LCTR opcode pointers match stock indexed load and source native address comments; handler pseudocode review remains open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 LCTR opcode dispatch table from 0x334d0c to 0x334db8 and two-view coverage draft 664.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
