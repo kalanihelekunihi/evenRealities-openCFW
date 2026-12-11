@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Resolve unaligned Apollo boot pointer-pattern hit at raw 0xD215 inside the delay_us literal pool",
+  "supersedes_limit_in": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-misc-instruction-pointer-overlaps.json",
+    "sha256": "6c1d890cc241a55b7664adffc7a19cb3147121ad23af4fc459e226dfc7d818d0"
+  },
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "prior_sweep": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "result": {
+    "hit_raw_offset": 53781,
+    "hit_runtime_address": "0x0041D215",
+    "matched_unaligned_le32": "0x0042C000",
+    "preceding_function_return": "0x0041D20E POP {r0, pc}",
+    "literal_pool_runtime_span": ["0x0041D210", "0x0041D21C"],
+    "words": [
+      {"runtime_address": "0x0041D210", "value": "0x437A0000", "reference": "0x0041D1EA VLDR s1, [pc, #0x24]"},
+      {"runtime_address": "0x0041D214", "value": "0x42C00000", "reference": "0x0041D1F2 VLDR s1, [pc, #0x20]"},
+      {"runtime_address": "0x0041D218", "value": "0x40021000", "reference": "0x0041D1D2 LDR r1, [pc, #0x44]"}
+    ],
+    "interpretation": "The unaligned LE32 pattern starts at the second byte of the 0x42C00000 float word and ends at the first byte of the next referenced word. It is a cross-literal byte coincidence, not a stored pointer at 0xD215."
+  },
+  "limits": [
+    "This rejects one specific pointer interpretation; it does not resolve other references to 0x0042C000 or close the bootloader image census.",
+    "No canonical inventory edit or G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
