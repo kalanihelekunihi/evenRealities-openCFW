@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact literal pool following locked Apollo bootloader storage routines",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x00421372",
+    "end_exclusive": "0x004213D4",
+    "bytes": 98,
+    "alignment_halfword": {
+      "address": "0x00421372",
+      "bytes_hex": "0000"
+    },
+    "literal_pool": {
+      "start": "0x00421374",
+      "end_exclusive": "0x004213D4",
+      "bytes": 96,
+      "sha256": "2f5bb1edff7d01f183396a1d417ef8d4af59ee274f061b6084c2085ed9910a74",
+      "aligned_words": 24,
+      "direct_load_count": 52,
+      "rows": [
+        {
+          "address": "0x00421374",
+          "value": "0x00433E58",
+          "direct_loads": [
+            "0x004210CE"
+          ]
+        },
+        {
+          "address": "0x00421378",
+          "value": "0x00433934",
+          "direct_loads": [
+            "0x004210E2"
+          ]
+        },
+        {
+          "address": "0x0042137C",
+          "value": "0x00433300",
+          "direct_loads": [
+            "0x004210EA",
+            "0x0042110E",
+            "0x00421158",
+            "0x00421176",
+            "0x00421198"
+          ]
+        },
+        {
+          "address": "0x00421380",
+          "value": "0x00430E60",
+          "direct_loads": [
+            "0x004210EC",
+            "0x00421110",
+            "0x0042115A",
+            "0x00421178",
+            "0x0042119A",
+            "0x004211DE",
+            "0x004211FE",
+            "0x00421244",
+            "0x00421264",
+            "0x004212C8"
+          ]
+        },
+        {
+          "address": "0x00421384",
+          "value": "0x00433FBC",
+          "direct_loads": [
+            "0x004210EE",
+            "0x00421112",
+            "0x0042115C",
+            "0x0042117A",
+            "0x0042119C",
+            "0x004211E0",
+            "0x00421200",
+            "0x00421246",
+            "0x00421266",
+            "0x004212CA"
+          ]
+        },
+        {
+          "address": "0x00421388",
+          "value": "0x0043394C",
+          "direct_loads": [
+            "0x00421106"
+          ]
+        },
+        {
+          "address": "0x0042138C",
+          "value": "0x20026878",
+          "direct_loads": [
+            "0x00421120",
+            "0x004211B4",
+            "0x00421214"
+          ]
+        },
+        {
+          "address": "0x00421390",
+          "value": "0x00433320",
+          "direct_loads": [
+            "0x00421150"
+          ]
+        },
+        {
+          "address": "0x00421394",
+          "value": "0x00432FDC",
+          "direct_loads": [
+            "0x0042116E"
+          ]
+        },
+        {
+          "address": "0x00421398",
+          "value": "0x00433340",
+          "direct_loads": [
+            "0x00421190"
+          ]
+        },
+        {
+          "address": "0x0042139C",
+          "value": "0x00431070",
+          "direct_loads": [
+            "0x004211BC",
+            "0x00421216"
+          ]
+        },
+        {
+          "address": "0x004213A0",
+          "value": "0x00433964",
+          "direct_loads": [
+            "0x004211D4"
+          ]
+        },
+        {
+          "address": "0x004213A4",
+          "value": "0x00433E28",
+          "direct_loads": [
+            "0x004211DC",
+            "0x004211FC"
+          ]
+        },
+        {
+          "address": "0x004213A8",
+          "value": "0x00433000",
+          "direct_loads": [
+            "0x004211F4"
+          ]
+        },
+        {
+          "address": "0x004213AC",
+          "value": "0x0043397C",
+          "direct_loads": [
+            "0x0042123A"
+          ]
+        },
+        {
+          "address": "0x004213B0",
+          "value": "0x00433E38",
+          "direct_loads": [
+            "0x00421242",
+            "0x00421262",
+            "0x004212C6"
+          ]
+        },
+        {
+          "address": "0x004213B4",
+          "value": "0x0043178C",
+          "direct_loads": [
+            "0x0042125A"
+          ]
+        },
+        {
+          "address": "0x004213B8",
+          "value": "0x2002711C",
+          "direct_loads": [
+            "0x00421274"
+          ]
+        },
+        {
+          "address": "0x004213BC",
+          "value": "0x20026C0C",
+          "direct_loads": [
+            "0x0042127C"
+          ]
+        },
+        {
+          "address": "0x004213C0",
+          "value": "0x00433FC8",
+          "direct_loads": [
+            "0x00421282"
+          ]
+        },
+        {
+          "address": "0x004213C4",
+          "value": "0x00433E48",
+          "direct_loads": [
+            "0x004212BE"
+          ]
+        },
+        {
+          "address": "0x004213C8",
+          "value": "0x004317CC",
+          "direct_loads": [
+            "0x00421300"
+          ]
+        },
+        {
+          "address": "0x004213CC",
+          "value": "0x0043180C",
+          "direct_loads": [
+            "0x00421338"
+          ]
+        },
+        {
+          "address": "0x004213D0",
+          "value": "0x00432568",
+          "direct_loads": [
+            "0x00421362"
+          ]
+        }
+      ]
+    }
+  },
+  "cross_reference": "g2/evidence/g2-20261112-p1-apollo-boot-mixed-data-430b3c.json",
+  "limits": [
+    "The word at 0x0042139C points to the zero-heavy structured span at 0x00431070; its full layout and consumer behavior remain open.",
+    "Each aligned pool word has a direct load, but semantic roles and indirect consumers are not closed.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
