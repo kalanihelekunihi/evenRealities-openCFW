@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-443/001/receipt.json",
+      "sha256": "8a6407b53c34c9cc944ba63512149f49d2dda106f88051e16338727e783c1985"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-443/001/classify.py",
+      "sha256": "7a539c18f5e315958d90a1daddc2478395642542acc9ab5158cc2f1cb53bc683"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-443/001/coverage-draft.jsonl",
+      "sha256": "86a1e3f5b889150a2bca5a2889f80c0e3e4423fe6dd12e9fb3208e805e65a853"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-31b32c-31b4de-bounded.json",
+      "sha256": "6742d6d381e30bc4d6dd48ceef8459903483a648b32d6ac909d12b6a66ef8157"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-31b32c-31b4de-001/001/reproduce.py",
+      "sha256": "05a4e55e4caa99a50e287b73a790361847e94cd2f897a6fb54ccd565828acd19"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "new_code_candidate_bytes_per_view": 430,
+    "record3_code_candidate_bytes_total": 88714,
+    "rows": 3807
+  },
+  "limits": [
+    "Candidate extents use contiguous ARC decoding and observed return paths; full pseudocode and runtime paths remain unreviewed.",
+    "The branch continuation through 0x31b4a0 is included; padding NOPs at 0x31b3b6, 0x31b4a2, and 0x31b4de are excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ARC application routines and wrappers from 0x31b32c to 0x31b4de with two-view coverage draft 443.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
