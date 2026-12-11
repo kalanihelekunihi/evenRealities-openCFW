@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-724/001/receipt.json",
+      "sha256": "bba836f3a3719c09387d4ea7d03d02068b1b8b9fbfbb7434c1122bf5076b9efd"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-724/001/classify.py",
+      "sha256": "e019c4f9ee0052f8d26920168e0088ed7cc8f288ce001bbbc0a5426fe055bfad"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-724/001/coverage-draft.jsonl",
+      "sha256": "e2e3479be485fd7251779bfb1b456268ba96b23fa4d3f82ad083900193f8a08d"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-304c0c-304caa-bounded.json",
+      "sha256": "9c60fb7985c9f2b326a5dda0b75919938f1e9fccb15ebd885d623d5db6825205"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-304c0c-304caa-001/001/reproduce.py",
+      "sha256": "2a02f89ad2d08238c4ee1a559ba10f44b58363e890b01892a137ade6a73468fa"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "new_code_candidate_bytes_per_view": 148,
+    "record3_code_candidate_bytes_total": 197388,
+    "rows": 6565
+  },
+  "limits": [
+    "Bounded ARC decode and reconstructed callback roles identify six entries; ROM reset nonreturn behavior and whole-artifact pseudocode review remain open.",
+    "G1 remains not run; rebuilt C byte identity remains open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 EMSG reset commands and callbacks from 0x304c0c to 0x304caa and two-view coverage draft 724.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

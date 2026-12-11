@@ -1,0 +1,125 @@
+{
+  "basis": [
+    "Three EMSG reset commands decode to tail branches and their three callbacks decode to nonreturn reset calls.",
+    "Existing reconstructed C identifies six entry roles within one inferred ledger span; five two-byte NOP gaps are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "candidate_code_bytes_per_view": 148
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 34,
+      "instruction_count": 13,
+      "record3_span": [
+        10252,
+        10286
+      ],
+      "role": "emsys_reset_cmd_304c0c",
+      "runtime_span": [
+        "0x304c0c",
+        "0x304c2e"
+      ],
+      "sha256": "ec0186ef015d1646a4312a5b7b3ca371109f893d89eabcb5fe6ce09de25e1e4a"
+    },
+    {
+      "candidate_bytes": 14,
+      "instruction_count": 4,
+      "record3_span": [
+        10288,
+        10302
+      ],
+      "role": "emsys_reset_cb_304c30",
+      "runtime_span": [
+        "0x304c30",
+        "0x304c3e"
+      ],
+      "sha256": "9e5987f1332144327badc08719f5e9155037e23e4ad55034182b89a97f99b094"
+    },
+    {
+      "candidate_bytes": 34,
+      "instruction_count": 13,
+      "record3_span": [
+        10304,
+        10338
+      ],
+      "role": "emsys_reset_cmd_304c40",
+      "runtime_span": [
+        "0x304c40",
+        "0x304c62"
+      ],
+      "sha256": "b252b9e37b35d98d057f4c1ce2907c80d1d74d188b4c3b1af6261c8ed01fa261"
+    },
+    {
+      "candidate_bytes": 14,
+      "instruction_count": 4,
+      "record3_span": [
+        10340,
+        10354
+      ],
+      "role": "emsys_reset_cb_304c64",
+      "runtime_span": [
+        "0x304c64",
+        "0x304c72"
+      ],
+      "sha256": "96f2b296581512e3db6a64c75eefbe590bafe18a4d7e9db693c9dde03ad1a6a4"
+    },
+    {
+      "candidate_bytes": 34,
+      "instruction_count": 13,
+      "record3_span": [
+        10356,
+        10390
+      ],
+      "role": "emsys_reset_cmd_304c74",
+      "runtime_span": [
+        "0x304c74",
+        "0x304c96"
+      ],
+      "sha256": "5ffaa1df31325533e027fbb000dc79ce57ebfa720094c3a6fde45a8b7935430a"
+    },
+    {
+      "candidate_bytes": 18,
+      "instruction_count": 5,
+      "record3_span": [
+        10392,
+        10410
+      ],
+      "role": "emsys_reset_cb_304c98",
+      "runtime_span": [
+        "0x304c98",
+        "0x304caa"
+      ],
+      "sha256": "fe32eb084b6e50798dd8133dfe53d15f3c4284ea212f77a30349a3702a15be05"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
