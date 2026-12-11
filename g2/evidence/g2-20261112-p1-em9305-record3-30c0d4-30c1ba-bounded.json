@@ -1,0 +1,72 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 228
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return and branch paths; full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 20,
+      "instruction_count": 6,
+      "record3_span": [
+        40148,
+        40168
+      ],
+      "return_address": "0x30c0e6",
+      "runtime_span": [
+        "0x30c0d4",
+        "0x30c0e8"
+      ],
+      "sha256": "0081c00d73d1dd9c060b955b40619f45fb8da68baf3d64d623baec52dcfde92c"
+    },
+    {
+      "candidate_bytes": 102,
+      "instruction_count": 27,
+      "record3_span": [
+        40168,
+        40270
+      ],
+      "return_address": "0x30c14c",
+      "runtime_span": [
+        "0x30c0e8",
+        "0x30c14e"
+      ],
+      "sha256": "04c3c8abafd0343a464726c68680e05ae70299e671ff1dd7a64f38c4174ae29a"
+    },
+    {
+      "candidate_bytes": 106,
+      "instruction_count": 28,
+      "record3_span": [
+        40272,
+        40378
+      ],
+      "return_address": "0x30c1b8",
+      "runtime_span": [
+        "0x30c150",
+        "0x30c1ba"
+      ],
+      "sha256": "2fb7ec2bfb6a03d9f3d40d408ffa1d31b37f2a0150bab07d2f2ff3cdef919699"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
