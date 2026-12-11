@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Register-target Thumb BLX sites inside historical touch function ranges",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300",
+    "raw_bytes": 34432
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/touch/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "a53692ad327c4d96e08047b502fcb18e34731790ae4d6651620de3797fad3330"
+  },
+  "method": "Disassemble every historical range independently in Thumb mode; retain register-target BLX sites, with source bytes and historical owner. This is an inventory, not a call-target solution.",
+  "counts": {
+    "register_target_blx_sites": 41,
+    "bounded_context_annotations": 4,
+    "remaining_sites_requiring_full_producer_or_runtime_route_review": 37
+  },
+  "rows": [
+    {
+      "address": "0x000033F8",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000033E0",
+      "historical_owner_name": "FUN_000033e0"
+    },
+    {
+      "address": "0x00003488",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00003464",
+      "historical_owner_name": "touch_runtime_0164_reset_entry"
+    },
+    {
+      "address": "0x00003490",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00003464",
+      "historical_owner_name": "touch_runtime_0164_reset_entry"
+    },
+    {
+      "address": "0x00005FC2",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00005FBA",
+      "historical_owner_name": "touch_sub_2cba"
+    },
+    {
+      "address": "0x0000616C",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000614C",
+      "historical_owner_name": "touch_sub_2e4c"
+    },
+    {
+      "address": "0x00006758",
+      "bytes_hex": "9047",
+      "instruction": "blx r2",
+      "historical_owner_entry": "0x0000664C",
+      "historical_owner_name": "touch_sub_334c"
+    },
+    {
+      "address": "0x00006D2A",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00006BD4",
+      "historical_owner_name": "touch_sub_38d4"
+    },
+    {
+      "address": "0x00006FB2",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00006D74",
+      "historical_owner_name": "touch_sub_3a74"
+    },
+    {
+      "address": "0x00007232",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000071C8",
+      "historical_owner_name": "touch_sub_3ec8"
+    },
+    {
+      "address": "0x00007E56",
+      "bytes_hex": "b047",
+      "instruction": "blx r6",
+      "historical_owner_entry": "0x00007E44",
+      "historical_owner_name": "touch_eeprom_4b44_read_simple"
+    },
+    {
+      "address": "0x00007EBA",
+      "bytes_hex": "b847",
+      "instruction": "blx r7",
+      "historical_owner_entry": "0x00007EA4",
+      "historical_owner_name": "CheckRanges"
+    },
+    {
+      "address": "0x00007EDC",
+      "bytes_hex": "c047",
+      "instruction": "blx r8",
+      "historical_owner_entry": "0x00007EA4",
+      "historical_owner_name": "CheckRanges"
+    },
+    {
+      "address": "0x00007EEE",
+      "bytes_hex": "a047",
+      "instruction": "blx r4",
+      "historical_owner_entry": "0x00007EA4",
+      "historical_owner_name": "CheckRanges"
+    },
+    {
+      "address": "0x00007F1E",
+      "bytes_hex": "b847",
+      "instruction": "blx r7",
+      "historical_owner_entry": "0x00007F08",
+      "historical_owner_name": "touch_eeprom_4c08_write_range"
+    },
+    {
+      "address": "0x00007F40",
+      "bytes_hex": "c047",
+      "instruction": "blx r8",
+      "historical_owner_entry": "0x00007F08",
+      "historical_owner_name": "touch_eeprom_4c08_write_range"
+    },
+    {
+      "address": "0x00007F52",
+      "bytes_hex": "a047",
+      "instruction": "blx r4",
+      "historical_owner_entry": "0x00007F08",
+      "historical_owner_name": "touch_eeprom_4c08_write_range"
+    },
+    {
+      "address": "0x00008180",
+      "bytes_hex": "b847",
+      "instruction": "blx r7",
+      "historical_owner_entry": "0x0000814C",
+      "historical_owner_name": "CopyHistoricData"
+    },
+    {
+      "address": "0x000081DC",
+      "bytes_hex": "c047",
+      "instruction": "blx r8",
+      "historical_owner_entry": "0x0000814C",
+      "historical_owner_name": "CopyHistoricData"
+    },
+    {
+      "address": "0x0000825E",
+      "bytes_hex": "a847",
+      "instruction": "blx r5",
+      "historical_owner_entry": "0x00008220",
+      "historical_owner_name": "touch_eeprom_4f20_validate"
+    },
+    {
+      "address": "0x00008298",
+      "bytes_hex": "9047",
+      "instruction": "blx r2",
+      "historical_owner_entry": "0x0000828C",
+      "historical_owner_name": "touch_eeprom_4f8c_geometry"
+    },
+    {
+      "address": "0x000083B8",
+      "bytes_hex": "d847",
+      "instruction": "blx fp",
+      "historical_owner_entry": "0x000082E0",
+      "historical_owner_name": "touch_eeprom_4fe0_read_extended"
+    },
+    {
+      "address": "0x00008504",
+      "bytes_hex": "c047",
+      "instruction": "blx r8",
+      "historical_owner_entry": "0x000082E0",
+      "historical_owner_name": "touch_eeprom_4fe0_read_extended"
+    },
+    {
+      "address": "0x00008590",
+      "bytes_hex": "d047",
+      "instruction": "blx sl",
+      "historical_owner_entry": "0x00008554",
+      "historical_owner_name": "em_eeprom_row_read_helper"
+    },
+    {
+      "address": "0x00008660",
+      "bytes_hex": "a047",
+      "instruction": "blx r4",
+      "historical_owner_entry": "0x000085D4",
+      "historical_owner_name": "ReadSimpleMode"
+    },
+    {
+      "address": "0x0000877C",
+      "bytes_hex": "c847",
+      "instruction": "blx sb",
+      "historical_owner_entry": "0x00008680",
+      "historical_owner_name": "em_eeprom_extended_read_row_helper"
+    },
+    {
+      "address": "0x00008948",
+      "bytes_hex": "d047",
+      "instruction": "blx sl",
+      "historical_owner_entry": "0x0000890C",
+      "historical_owner_name": "touch_eeprom_560c_write_row"
+    },
+    {
+      "address": "0x000089BC",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000898C",
+      "historical_owner_name": "touch_eeprom_568c_initialize"
+    },
+    {
+      "address": "0x00009358",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00009344",
+      "historical_owner_name": "SlaveHandleHsMode"
+    },
+    {
+      "address": "0x0000939A",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00009344",
+      "historical_owner_name": "SlaveHandleHsMode"
+    },
+    {
+      "address": "0x00009460",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000093C4",
+      "historical_owner_name": "SlaveHandleStop"
+    },
+    {
+      "address": "0x00009528",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00009510",
+      "historical_owner_name": "SlaveHandleAck"
+    },
+    {
+      "address": "0x000095EE",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000095B8",
+      "historical_owner_name": "SlaveHandleAddress"
+    },
+    {
+      "address": "0x00009698",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000095B8",
+      "historical_owner_name": "SlaveHandleAddress"
+    },
+    {
+      "address": "0x00009818",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000097FC",
+      "historical_owner_name": "SlaveHandleDataTransmit"
+    },
+    {
+      "address": "0x000098E8",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000097FC",
+      "historical_owner_name": "SlaveHandleDataTransmit"
+    },
+    {
+      "address": "0x0000A4BA",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A444",
+      "historical_owner_name": "Cy_SysPm_ExecuteCallback"
+    },
+    {
+      "address": "0x0000A512",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A444",
+      "historical_owner_name": "Cy_SysPm_ExecuteCallback"
+    },
+    {
+      "address": "0x0000A610",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A5F4",
+      "historical_owner_name": "Cy_SysTick_ServiceCallbacks",
+      "bounded_context": "SysTick callback slot; application installs 0x35E5 into slot zero, but other slots and later registration need separate accounting."
+    },
+    {
+      "address": "0x0000A9C4",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A9AC",
+      "historical_owner_name": "exit_wrapper",
+      "bounded_context": "Exit stdio handler pointer in BSS RAM 0x20000F54; reset zeroes the slot, later writes remain outside this bounded check."
+    },
+    {
+      "address": "0x0000AA0C",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A9E4",
+      "historical_owner_name": "__libc_init_array",
+      "bounded_context": "C runtime preinit-array callback route; stock preinit bounds are equal at RAM 0x2000087C, so reset has zero entries to call."
+    },
+    {
+      "address": "0x0000AA16",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A9E4",
+      "historical_owner_name": "__libc_init_array",
+      "bounded_context": "C runtime init-array callback route; stock copied init-array pointer targets frame_dummy at 0x3434. The separate fini-array pointer targets __do_global_dtors_aux."
+    }
+  ],
+  "limits": [
+    "A few bounded contexts are annotated from established touch reference facts, but target sets are not globally closed.",
+    "Computed branches without BLX, vector dispatch, and executable RAM-copy routes are outside this inventory.",
+    "No G1 admission or complete nested-image exclusion follows."
+  ]
+}
