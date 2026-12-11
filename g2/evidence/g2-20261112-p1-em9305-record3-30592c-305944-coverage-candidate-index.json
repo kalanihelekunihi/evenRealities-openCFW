@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-736/001/receipt.json",
+      "sha256": "5acc1ce2665a611f53ef13a41e45d9e2bd8413b3aed5f375841f49928d1c3227"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-736/001/classify.py",
+      "sha256": "01b59fd5f9ba96f1b12591ef30e0ec7dd9193bec4add8a7bc88791ac16592d83"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-736/001/coverage-draft.jsonl",
+      "sha256": "19c969ec96a1003dcba258c4b0dbbf4bfb34296dd771b06fc55abe0618494ca6"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-30592c-305944-bounded.json",
+      "sha256": "3ddb197799e31aec25bdf261b3789f290eb454ff34b0bc4433a99e52b7ea1285"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-30592c-305944-001/001/reproduce.py",
+      "sha256": "6425e464792fa15956fcc243b4a6ef3034ff7242827e4649f4b6fbbf856521ad"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "new_code_candidate_bytes_per_view": 24,
+    "record3_code_candidate_bytes_total": 200568,
+    "rows": 6703
+  },
+  "limits": [
+    "Stock delayed returns identify six entries; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 six weak hooks from 0x30592c to 0x305944 and two-view coverage draft 736.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
