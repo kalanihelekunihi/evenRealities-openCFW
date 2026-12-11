@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact literal and shared-tail Thumb partition of locked Apollo bootloader gap",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x00427588",
+    "end_exclusive": "0x004275EA",
+    "bytes": 98,
+    "literal_pool": {
+      "start": "0x00427588",
+      "end_exclusive": "0x004275C4",
+      "bytes": 60,
+      "sha256": "a04471dd596a285b55bfdf0d5afa4dd2ee599c1cb73c65bfd80ab6a09799c58b",
+      "aligned_words": 15,
+      "rows": [
+        {
+          "address": "0x00427588",
+          "value": "0x00989680",
+          "direct_loads": [
+            "0x0042708A",
+            "0x0042711A"
+          ]
+        },
+        {
+          "address": "0x0042758C",
+          "value": "0x00431E70",
+          "direct_loads": [
+            "0x004270C8"
+          ]
+        },
+        {
+          "address": "0x00427590",
+          "value": "0x000F4240",
+          "direct_loads": [
+            "0x00427120",
+            "0x004271CC",
+            "0x004271FA",
+            "0x00427226",
+            "0x0042724C"
+          ]
+        },
+        {
+          "address": "0x00427594",
+          "value": "0x03938700",
+          "direct_loads": [
+            "0x00427172"
+          ]
+        },
+        {
+          "address": "0x00427598",
+          "value": "0x0E4E1C00",
+          "direct_loads": [
+            "0x0042718E"
+          ]
+        },
+        {
+          "address": "0x0042759C",
+          "value": "0x00433CC8",
+          "direct_loads": [
+            "0x004271C8"
+          ]
+        },
+        {
+          "address": "0x004275A0",
+          "value": "0x00433CB8",
+          "direct_loads": [
+            "0x004271E6"
+          ]
+        },
+        {
+          "address": "0x004275A4",
+          "value": "0x20027010",
+          "direct_loads": [
+            "0x004272C2"
+          ]
+        },
+        {
+          "address": "0x004275A8",
+          "value": "0x00504C30",
+          "direct_loads": [
+            "0x004272EC"
+          ]
+        },
+        {
+          "address": "0x004275AC",
+          "value": "0x01504C30",
+          "direct_loads": [
+            "0x0042731C",
+            "0x0042736A",
+            "0x004273E6",
+            "0x00427418",
+            "0x0042752E"
+          ]
+        },
+        {
+          "address": "0x004275B0",
+          "value": "0x40020060",
+          "direct_loads": [
+            "0x00427386"
+          ]
+        },
+        {
+          "address": "0x004275B4",
+          "value": "0x400204D8",
+          "direct_loads": [
+            "0x004273C4",
+            "0x004273F4",
+            "0x0042747E",
+            "0x0042753A"
+          ]
+        },
+        {
+          "address": "0x004275B8",
+          "value": "0x400204DC",
+          "direct_loads": [
+            "0x004274AC"
+          ]
+        },
+        {
+          "address": "0x004275BC",
+          "value": "0x400204E0",
+          "direct_loads": [
+            "0x004274C0",
+            "0x00427544"
+          ]
+        },
+        {
+          "address": "0x004275C0",
+          "value": "0x400204E4",
+          "direct_loads": [
+            "0x00427580"
+          ]
+        }
+      ]
+    },
+    "shared_tail_code": {
+      "start": "0x004275C4",
+      "end_exclusive": "0x004275E4",
+      "bytes": 32,
+      "sha256": "d2ef53d98f395621f8ca5fbe03c3accd1df7bad386943e0ac213f982e536db13",
+      "entry_candidates": [
+        "0x004275C4",
+        "0x004275D2"
+      ],
+      "first_entry_branch": "0x004275D0 B 0x004275DE",
+      "second_entry_return": "0x004275E2 POP {r0,r1,r2,r3,pc}",
+      "reachability": "open"
+    },
+    "following_literal": {
+      "address": "0x004275E4",
+      "value": "0x20027194",
+      "direct_loads": [
+        "0x004275CC",
+        "0x004275DA"
+      ]
+    },
+    "trailing_bx_lr_halfword": {
+      "address": "0x004275E8",
+      "bytes_hex": "7047",
+      "reachability": "open"
+    }
+  },
+  "limits": [
+    "The first code entry branches into the second entry's tail; no disjoint function symbols are assigned here.",
+    "No incoming direct BL or aligned odd-Thumb pointer to the two code entries was found in the bounded scan. Their reachability remains open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
