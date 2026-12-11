@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "Four stock 2.2.9.22 Apollo BLE diagnostic session-end and radio-update function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x004CC00C",
+      "end": "0x004CC0AA",
+      "name": "ble_diag_session_end",
+      "confidence": "Inferred",
+      "diff_class": "changed",
+      "stock_sha256": "5c71be89445312d8841de1435a0597ee43605809ceeebc29f900a742988f3df7"
+    },
+    {
+      "start": "0x004CC0AA",
+      "end": "0x004CC13E",
+      "name": "FUN_004cc0aa",
+      "confidence": "Unverified",
+      "diff_class": "new candidate",
+      "stock_sha256": "97003a52b8794da39c3c29ccff41108cd605812b8c66e6100eb78ba5f5d50de9"
+    },
+    {
+      "start": "0x004CC13E",
+      "end": "0x004CC1A0",
+      "name": "ble_diag_em9305_update",
+      "confidence": "Strong",
+      "diff_class": "moved",
+      "stock_sha256": "4a4a70bdafd0ebc28441ff3d7a71c796e0c484e488293ef3891b87ab07c8cd9b"
+    },
+    {
+      "start": "0x004CC1A0",
+      "end": "0x004CC1C0",
+      "name": "ble_diag_link_state_set",
+      "confidence": "Strong",
+      "diff_class": "moved",
+      "stock_sha256": "f41a7c28a8e79d109fae22e42833d280b49fee95021dab44640d7c48c418e9ee"
+    }
+  ],
+  "review": [
+    "The maintained row at 0x004CC00C..0x004CC13E contains two separately returning functions, split at a push prologue at 0x004CC0AA.",
+    "The following radio-update and link-state-set functions are moved from reviewed 2.2.8.4 spans and occupy previously omitted gaps.",
+    "The session-end body changed; its name is inferred from adjacent-release pairing. The newly separated 0x004CC0AA helper remains unnamed."
+  ],
+  "limits": [
+    "This local boundary correction is not complete pseudocode or C-source proof.",
+    "Changed function semantics and the new helper name need further review.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

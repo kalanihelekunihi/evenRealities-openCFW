@@ -3245,7 +3245,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CBE16	0x004CBF08	242	ble_diag_hci_error	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: reviewed boundary; semantic name inferred from changed 2.2.8.4 counterpart	a9e0e2fda2cafb300da97bd7e167b0df17802a537566fb27efe9a05ce55278e5
 0x004CBF08	0x004CBFC0	184	ble_diag_reset_begin	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: reviewed boundary; semantic name inferred from changed 2.2.8.4 counterpart	aa64331433b2ab8530ece64020c7de26e19269a640a9752835439609ee71e56e
 0x004CBFC0	0x004CC00C	76	GPIO0_607F_IRQHandler	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC2C0 sim 0.522	265a9ad8b6ba3904223771dadab5a139f0a523a3b4aa1e65214d5f841bb478c9
-0x004CC00C	0x004CC13E	306	FUN_004cc00c		Unverified	2.2.9.22: added (new-body)	65b489c04df81a1a3bf77b4e67350ba264279d9580b3b42bdf8cee7492601c7e
+0x004CC00C	0x004CC0AA	158	ble_diag_session_end	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: reviewed function boundary; name inferred from changed prior-release counterpart	5c71be89445312d8841de1435a0597ee43605809ceeebc29f900a742988f3df7
+0x004CC0AA	0x004CC13E	148	FUN_004cc0aa		Unverified	2.2.9.22: added (new-body)	97003a52b8794da39c3c29ccff41108cd605812b8c66e6100eb78ba5f5d50de9
+0x004CC13E	0x004CC1A0	98	ble_diag_em9305_update	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9D16	4a4a70bdafd0ebc28441ff3d7a71c796e0c484e488293ef3891b87ab07c8cd9b
+0x004CC1A0	0x004CC1C0	32	ble_diag_link_state_set	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9D78	f41a7c28a8e79d109fae22e42833d280b49fee95021dab44640d7c48c418e9ee
 0x004CC1C0	0x004CC214	84	FUN_004cc1c0		Unverified	2.2.9.22: added (new-body)	fde2c1bfd8292850cd0e00848376d7a2b74f548668ba55f06e4f2c38982e4e77
 0x004CC3A6	0x004CC480	218	FUN_004cc3a6		Unverified	2.2.9.22: added (new-body)	20374421a0659cc7c364523cd8ba434183f37abd3e4f22b12b083bc7934ec625
 0x004CC4A0	0x004CC614	372	FUN_004cc4a0		Unverified	2.2.9.22: added (new-body)	577ad339a1c636daeb438ad83995120f6046e770be3781e4a47ace75aa6d409d
