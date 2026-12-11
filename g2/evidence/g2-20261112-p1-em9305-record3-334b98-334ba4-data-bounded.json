@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "Stock ARC code selects a subrate callback from 0x334b98 and a flag byte from 0x334ba0.",
+    "Symbolic source entries and flag bytes match the locked image."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 12,
+    "flag_bytes": 4,
+    "pointer_entries": 2
+  },
+  "inputs": {
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_317f2c.c",
+      "sha256": "d80f876b32aa4733f0b25a5da560719ca2f5f7c8b11ce4f6e76e654074a24ece"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/stock_data_tables.c",
+      "sha256": "02aa64d0e035da462016872ba72e80fda5beca1fc0d0efb42113378f63d45665"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "The callback bodies and caller pseudocode require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 8,
+      "layout": "subrate_action_pointers_2",
+      "record3_span": [
+        206744,
+        206752
+      ],
+      "runtime_span": [
+        "0x334b98",
+        "0x334ba0"
+      ],
+      "sha256": "89d43dcb42cef86500a43cc2951f19d31add07fc29d3b9096c2a41f556f6c5f0"
+    },
+    {
+      "candidate_bytes": 4,
+      "layout": "subrate_selector_flags_4",
+      "record3_span": [
+        206752,
+        206756
+      ],
+      "runtime_span": [
+        "0x334ba0",
+        "0x334ba4"
+      ],
+      "sha256": "b7d1b3a1104cc86b1cea310793cf777002db0517281d135a02de079b0ea87c23"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
