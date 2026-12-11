@@ -1,0 +1,71 @@
+{
+  "basis": [
+    "The remove and local projection ARC entries decode contiguously through returns, with checked memcpy and resolver calls.",
+    "Existing C and the stock symbol ledger identify both routines; the NOP after projection is excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 2,
+    "candidate_code_bytes_per_view": 154
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 60,
+      "instruction_count": 20,
+      "record3_span": [
+        5952,
+        6012
+      ],
+      "return_address": "0x303b7a",
+      "role": "BbBleResListRemove",
+      "runtime_span": [
+        "0x303b40",
+        "0x303b7c"
+      ],
+      "sha256": "33d00ad1f22d406b9c8a7fb4560116d996c50cb0471faeba6eb5ca868dffc280"
+    },
+    {
+      "candidate_bytes": 94,
+      "instruction_count": 39,
+      "record3_span": [
+        6012,
+        6106
+      ],
+      "return_address": "0x303bb6",
+      "role": "BbBleResListResolveLocal",
+      "runtime_span": [
+        "0x303b7c",
+        "0x303bda"
+      ],
+      "sha256": "b2d8340a8b558c77f9a3dfc69b5c733ee2c1412323c97f77afcf60fc1ec10f19"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
