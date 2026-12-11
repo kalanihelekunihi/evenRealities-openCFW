@@ -413,6 +413,13 @@ row at `0x0043C408` began at an instruction inside that function and
 has been replaced with the full stock span.
 [2.2.10.10 AgingTest entry review](../../evidence/g2-apollo-221010-agingtest-entry-review.json)
 
+The 2.2.10.10 `0x0043D0F6..0x0043D534` log-adjacent aggregate
+contains eleven separate Thumb functions. Their prologues and returns
+have been split into contiguous stock-hashed spans, retaining literal
+and alignment data after three returns. The functions remain unnamed
+until their semantics are reviewed.
+[2.2.10.10 log-adjacent boundary review](../../evidence/g2-apollo-221010-log-adjacent-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

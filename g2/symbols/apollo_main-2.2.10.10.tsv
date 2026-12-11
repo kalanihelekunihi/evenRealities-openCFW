@@ -77,7 +77,17 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043CCAA	0x0043CFF4	842	compress_log_encode_record	g2-compress-log-core	Inferred	2.2.10.10: moved from 2.2.9.22 0x0043CCAA	f2e22dbd19fbe4fec31b28e9883935bf72e10362b7fe10e36abeb31865462940
 0x0043CFF4	0x0043D090	156	FUN_0043cff4		Unverified	2.2.10.10: moved from 2.2.9.22 0x0043CFF4	fd9aa9ef3669bc07b7c39a16091ef7581fd71f01691e657c84380d080ad419f1
 0x0043D090	0x0043D0F6	102	compress_log_output	g2-compress-log-core	Inferred	2.2.10.10: unchanged from 2.2.9.22 0x0043D090	6c398777106cbe5e5d323ad8ce5629a9e181e236ddb444cdab491f7d646ae5b9
-0x0043D0F6	0x0043D534	1086	FUN_0043d0f6		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0043D0F6	8e07c9d1e6602333bdedd54d777985c9957207135fe0969f64f4a4ff748acc91
+0x0043D0F6	0x0043D1DA	228	FUN_0043d0f6		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	7ef2434f68073ba28515980f1f527f777b990c8d7f120fde407029454e683ab7
+0x0043D1DA	0x0043D20C	50	FUN_0043d1da		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	c89d621a208d0c242b04f40cac583d5b98627cc6adbf83150d3d2125b1d74c0b
+0x0043D20C	0x0043D228	28	FUN_0043d20c		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	7c93c82dfd681babea116ea4008a4262da8981f0746716327633d55e1d3b045b
+0x0043D228	0x0043D23A	18	FUN_0043d228		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	76898079a570d59b7ee363b7c5d5ac1169419126b624a839fdcd7e027d3d945c
+0x0043D23A	0x0043D2CA	144	FUN_0043d23a		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	087d1fda41b8bf477852cfa038011eec7dd118706cd2f7dd73d6c2b22547b303
+0x0043D2CA	0x0043D2D4	10	FUN_0043d2ca		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	0f05ed9248634723673e1a8865ebf7cdc8e389a4cc4ae2b198de56fa5c7cccd9
+0x0043D2D4	0x0043D2DE	10	FUN_0043d2d4		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	7f6684e6f62eb5b5bf9ad446c48fc543b48784ccfdf9924f887bfb11cc7b8924
+0x0043D2DE	0x0043D360	130	FUN_0043d2de		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	f252ca039f86b356ec801c096a62caad4882327758982ab227542bb03fe784fc
+0x0043D360	0x0043D370	16	FUN_0043d360		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	92736856cf314aed7c57fc9560efea9102081193488a5ff7cb80ece00e88a719
+0x0043D370	0x0043D45C	236	FUN_0043d370		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	5a45d155e08c39da65d497b3c83a25c5469fbc3bbbf423cbc369c8a6341d98e0
+0x0043D45C	0x0043D534	216	FUN_0043d45c		Unverified	2.2.10.10: separated from broad 0x0043D0F6..0x0043D534 at reviewed Thumb prologue/return	a773dffffde98a2758cb8baf54f64ba92cdd64d32ee5c1cc784934872bc1cb2d
 0x0043D534	0x0043D63E	266	svc_compress_log_sync_to_files	g2-compress-log-core	Inferred	2.2.10.10: unchanged from 2.2.9.22 0x0043D534	aec68e2ea7930002ed10996d9b75728406bf1525cd20caeca8f2b80c23bd2a56
 0x0043D63E	0x0043D748	266	svc_compress_log_force_sync_to_files	g2-compress-log-core	Inferred	2.2.10.10: unchanged from 2.2.9.22 0x0043D63E	c8fae0c0fdc269c80743c81f3bf457ab6ee3e4804142a10fefa1a34c26a49b11
 0x0043D748	0x0043D74E	6	compress_log_set_output_flags	g2/src/apollo-main/system/a-01-log-config/compress_log_flags.c	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043D748	b0363d144f7e22e6f8da8357f70432660c186015ea716628e82211d9d9189a15

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scope": "Eleven distinct Thumb functions inside the former 2.2.10.10 Apollo log-adjacent aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x0043D0F6",
+    "end": "0x0043D534",
+    "name": "FUN_0043d0f6",
+    "stock_sha256": "8e07c9d1e6602333bdedd54d777985c9957207135fe0969f64f4a4ff748acc91"
+  },
+  "spans": [
+    {
+      "start": "0x0043D0F6",
+      "end": "0x0043D1DA",
+      "return_at": "0x0043D1D6",
+      "name": "FUN_0043d0f6",
+      "stock_sha256": "7ef2434f68073ba28515980f1f527f777b990c8d7f120fde407029454e683ab7"
+    },
+    {
+      "start": "0x0043D1DA",
+      "end": "0x0043D20C",
+      "return_at": "0x0043D208",
+      "name": "FUN_0043d1da",
+      "stock_sha256": "c89d621a208d0c242b04f40cac583d5b98627cc6adbf83150d3d2125b1d74c0b"
+    },
+    {
+      "start": "0x0043D20C",
+      "end": "0x0043D228",
+      "return_at": "0x0043D226",
+      "name": "FUN_0043d20c",
+      "stock_sha256": "7c93c82dfd681babea116ea4008a4262da8981f0746716327633d55e1d3b045b"
+    },
+    {
+      "start": "0x0043D228",
+      "end": "0x0043D23A",
+      "return_at": "0x0043D238",
+      "name": "FUN_0043d228",
+      "stock_sha256": "76898079a570d59b7ee363b7c5d5ac1169419126b624a839fdcd7e027d3d945c"
+    },
+    {
+      "start": "0x0043D23A",
+      "end": "0x0043D2CA",
+      "return_at": "0x0043D2C8",
+      "name": "FUN_0043d23a",
+      "stock_sha256": "087d1fda41b8bf477852cfa038011eec7dd118706cd2f7dd73d6c2b22547b303"
+    },
+    {
+      "start": "0x0043D2CA",
+      "end": "0x0043D2D4",
+      "return_at": "0x0043D2D2",
+      "name": "FUN_0043d2ca",
+      "stock_sha256": "0f05ed9248634723673e1a8865ebf7cdc8e389a4cc4ae2b198de56fa5c7cccd9"
+    },
+    {
+      "start": "0x0043D2D4",
+      "end": "0x0043D2DE",
+      "return_at": "0x0043D2DC",
+      "name": "FUN_0043d2d4",
+      "stock_sha256": "7f6684e6f62eb5b5bf9ad446c48fc543b48784ccfdf9924f887bfb11cc7b8924"
+    },
+    {
+      "start": "0x0043D2DE",
+      "end": "0x0043D360",
+      "return_at": "0x0043D33E",
+      "name": "FUN_0043d2de",
+      "stock_sha256": "f252ca039f86b356ec801c096a62caad4882327758982ab227542bb03fe784fc"
+    },
+    {
+      "start": "0x0043D360",
+      "end": "0x0043D370",
+      "return_at": "0x0043D36E",
+      "name": "FUN_0043d360",
+      "stock_sha256": "92736856cf314aed7c57fc9560efea9102081193488a5ff7cb80ece00e88a719"
+    },
+    {
+      "start": "0x0043D370",
+      "end": "0x0043D45C",
+      "return_at": "0x0043D43C",
+      "name": "FUN_0043d370",
+      "stock_sha256": "5a45d155e08c39da65d497b3c83a25c5469fbc3bbbf423cbc369c8a6341d98e0"
+    },
+    {
+      "start": "0x0043D45C",
+      "end": "0x0043D534",
+      "return_at": "0x0043D526",
+      "name": "FUN_0043d45c",
+      "stock_sha256": "a773dffffde98a2758cb8baf54f64ba92cdd64d32ee5c1cc784934872bc1cb2d"
+    }
+  ],
+  "review": [
+    "Each new start is a Thumb push prologue; the corresponding body has a terminal pop to PC at the recorded return address.",
+    "The 0x0043D2DE entry is also present in the heuristic port; the other entry points were hidden inside its broad neighbor.",
+    "The 0x0043D33E return is followed by a literal/data tail through 0x0043D360; the 0x0043D43C and 0x0043D526 returns also have data tails through their following starts. The recorded spans preserve these bytes.",
+    "Names remain address-based because this boundary review does not establish semantics."
+  ],
+  "limits": [
+    "Capstone does not decode the privileged MRS instruction at 0x0043D2F4, but the surrounding branch targets and return keep it inside the 0x0043D2DE function.",
+    "This local split does not establish whole-image function completeness, pseudocode coverage, or source reconstruction."
+  ]
+}
