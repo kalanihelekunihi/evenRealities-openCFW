@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "2.2.10.10 PrintSmpDbRecord full boundary and overlapping false row",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "before": {
+    "start": "0x00480A4C",
+    "end": "0x004814BA",
+    "name": "PrintSmpDbRecord",
+    "stock_sha256": "65832de83d84e9db64925e1f8215f90a57d265bf0c28ed231da6f34e51d1637e"
+  },
+  "removed_overlap": {
+    "start": "0x00480B66",
+    "end": "0x00480EA6",
+    "name": "FUN_0047f89c"
+  },
+  "after": {
+    "start": "0x00480A4C",
+    "end": "0x004814EC",
+    "name": "PrintSmpDbRecord",
+    "stock_sha256": "6c6b79f9ab3b9866f041c364d3ae2d67e5d5e976b5ef72f7537e66a3d751ea91"
+  },
+  "review": [
+    "0x00480A4C begins with push {r3,r4,r5,lr} and a 0x20-byte stack frame. The body returns at 0x004814B8 with pop {r4,r5,pc}.",
+    "0x00480B66 is an interior call to the log-flags getter; the heuristic 0x00480F0A candidate begins with an interior arithmetic operation. Neither is a separate entry.",
+    "Words at 0x004814BC..0x004814EC are the aligned literal/data tail; the next function starts with a prologue at 0x004814EC."
+  ],
+  "limits": [
+    "The semantic label follows the prior reviewed stock release mapping.",
+    "This local correction does not establish whole-image function or pseudocode completeness."
+  ]
+}

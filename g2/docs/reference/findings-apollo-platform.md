@@ -469,6 +469,13 @@ positions in the sixth function. Seven stock-hashed spans now follow
 the reviewed prologues, returns, and intervening data.
 [2.2.10.10 UX BLE peer boundary review](../../evidence/g2-apollo-221010-ux-ble-peer-boundary-review.json)
 
+The 2.2.10.10 `PrintSmpDbRecord` entry starts at `0x00480A4C`
+and returns at `0x004814B8`; its literal tail reaches the next
+prologue at `0x004814EC`. The overlapping maintained
+`0x00480B66` row and heuristic `0x00480F0A` start were both
+inside this function. One full stock-hashed row now covers it.
+[2.2.10.10 SMP record boundary review](../../evidence/g2-apollo-221010-smp-record-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
