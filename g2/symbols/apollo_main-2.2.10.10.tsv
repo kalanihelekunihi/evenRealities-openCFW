@@ -1209,7 +1209,12 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00466A94	0x00466A96	2	menu_item_styles_hook	g2/src/apollo-main/ui/a-09-menu-page/menu_page_navigation.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00466714	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x00466A96	0x00466BE8	338	menu_update_item_styles	g2/src/apollo-main/ui/a-09-menu-page/menu_page_navigation.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x00466716	cfc0b22d8eb2fdffd03779c20d03ecdea47b31f55e04d8e3ee4fe0d0181f5eb6
 0x00466BE8	0x00466C6C	132	menu_item_icon_create	g2/src/apollo-main/ui/a-09-menu-page/menu_page_ui.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00466868	d5a4b14483803aef4bb57e6203cc6cab8e7497ed3fefa3c033eda63cda67c20d
-0x00466C6C	0x004671D8	1388	FUN_004668ec		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004668EC	787db1310d8966bffba2926135429c2d3350904f2dc3b9a38ba30c3677f16d0f
+0x00466C6C	0x00466CF0	132	FUN_00466c6c		Unverified	2.2.10.10: split from menu-adjacent aggregate at reviewed Thumb prologue and return	be2fb43fef20ef1c345e768afcdb82c3c463fbc596238128536e4cf495868ec9
+0x00466CF0	0x00466D20	48	FUN_00466cf0		Unverified	2.2.10.10: split from menu-adjacent aggregate at reviewed Thumb prologue and return	9c6052c0ffb7ebb4026e4db9681fb24754c38ebd632a76993a1ffecdb7a2460d
+0x00466D20	0x00466D64	68	FUN_00466d20		Unverified	2.2.10.10: split from menu-adjacent aggregate at reviewed Thumb prologue and return	70632de26e9b324483e1d8872180fcd246e6e60d59f63df7541a6183b6620baa
+0x00466D64	0x00466E44	224	FUN_00466d64		Unverified	2.2.10.10: split from menu-adjacent aggregate at reviewed Thumb prologue and return	f19b939424d43089764a53d726d50e4e9706abaf96619bd6033e2780ad243f29
+0x00466E44	0x0046719A	854	FUN_00466e44		Unverified	2.2.10.10: split from menu-adjacent aggregate at reviewed Thumb prologue and return	3a88b39b51fd3f1b1cb52be17c9af96b0d47ac056a808dcf736ead75910d8ce9
+0x0046719A	0x004671D8	62	FUN_0046719a		Unverified	2.2.10.10: split from menu-adjacent aggregate at reviewed Thumb prologue and return	21398c1df7a1b16885ae784a44b115c3f5842631bbdee4fe33b02c3b41cbaa6a
 0x004671D8	0x0046734C	372	menu_key_event_send	g2/src/apollo-main/ui/a-09-menu-page/menu_page_ui.c	Inferred	2.2.10.10: changed from 2.2.9.22 0x00466E58 sim 0.954	479653c8937224a8166b7ff9aa6c6c24e6a9d9fa8a94771abc82d72521cbe3e9
 0x0046734C	0x0046774A	1022	Menu_ReflashEventHandler	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x00466FCC sim 0.991	29ddff8ae1d670c26c16a24837864160486c2897d3b5261e241910bf03b1ca61
 0x0046774A	0x00467C54	1290	Menu_ui_event_handler	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x004673CA sim 0.983	6c2f75712d81bb188b3f6e97d96c709e606502c1f7702d711d86da9bf54c76ee

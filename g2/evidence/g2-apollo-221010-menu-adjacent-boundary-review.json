@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scope": "Six distinct Thumb functions inside the former 2.2.10.10 menu-adjacent aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x00466C6C",
+    "end": "0x004671D8",
+    "name": "FUN_004668ec",
+    "stock_sha256": "787db1310d8966bffba2926135429c2d3350904f2dc3b9a38ba30c3677f16d0f"
+  },
+  "spans": [
+    {
+      "start": "0x00466C6C",
+      "end": "0x00466CF0",
+      "return_at": "0x00466CE8",
+      "name": "FUN_00466c6c",
+      "stock_sha256": "be2fb43fef20ef1c345e768afcdb82c3c463fbc596238128536e4cf495868ec9"
+    },
+    {
+      "start": "0x00466CF0",
+      "end": "0x00466D20",
+      "return_at": "0x00466D1A",
+      "name": "FUN_00466cf0",
+      "stock_sha256": "9c6052c0ffb7ebb4026e4db9681fb24754c38ebd632a76993a1ffecdb7a2460d"
+    },
+    {
+      "start": "0x00466D20",
+      "end": "0x00466D64",
+      "return_at": "0x00466D5E",
+      "name": "FUN_00466d20",
+      "stock_sha256": "70632de26e9b324483e1d8872180fcd246e6e60d59f63df7541a6183b6620baa"
+    },
+    {
+      "start": "0x00466D64",
+      "end": "0x00466E44",
+      "return_at": "0x00466E18",
+      "name": "FUN_00466d64",
+      "stock_sha256": "f19b939424d43089764a53d726d50e4e9706abaf96619bd6033e2780ad243f29"
+    },
+    {
+      "start": "0x00466E44",
+      "end": "0x0046719A",
+      "return_at": "0x00467196",
+      "name": "FUN_00466e44",
+      "stock_sha256": "3a88b39b51fd3f1b1cb52be17c9af96b0d47ac056a808dcf736ead75910d8ce9"
+    },
+    {
+      "start": "0x0046719A",
+      "end": "0x004671D8",
+      "return_at": "0x004671D2",
+      "name": "FUN_0046719a",
+      "stock_sha256": "21398c1df7a1b16885ae784a44b115c3f5842631bbdee4fe33b02c3b41cbaa6a"
+    }
+  ],
+  "review": [
+    "Each entry begins with a Thumb push prologue, and each body has the recorded terminal pop to PC.",
+    "Bytes after the returns at 0x00466CE8, 0x00466D1A, 0x00466D5E, 0x00466E18, and 0x004671D2 remain in their enclosing spans through the next prologue. The apparent push at 0x00466E3C is in data after the 0x00466E18 return.",
+    "The heuristic 0x00466E44 start identifies a true entry within this aggregate. The earlier heuristic 0x00465444 candidate is a logging instruction inside a different function, not another entry here."
+  ],
+  "limits": [
+    "Address-based names preserve unknown semantics.",
+    "This local split does not prove whole-image function completeness, pseudocode coverage, or source reconstruction."
+  ]
+}

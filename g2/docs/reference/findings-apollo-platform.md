@@ -432,6 +432,12 @@ interior, while the heuristic candidate also started inside it. The
 full `0x0044492A..0x0044532C` span now has one stock-hashed row.
 [2.2.10.10 input-event boundary review](../../evidence/g2-apollo-221010-input-event-boundary-review.json)
 
+The 2.2.10.10 `0x00466C6C..0x004671D8` menu-adjacent row
+contained six distinct functions. Their prologues and returns now
+bound six stock-hashed ranges, with intervening literal data retained
+inside the appropriate ranges. Their semantics remain unverified.
+[2.2.10.10 menu-adjacent boundary review](../../evidence/g2-apollo-221010-menu-adjacent-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
