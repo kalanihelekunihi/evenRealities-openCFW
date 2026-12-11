@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scope": "Nine duplicate-address alias decisions in stock 2.2.9.22 Apollo symbols",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "kept": {
+    "0x0043D74E": "g2_log_output_flags_get_43d0ce",
+    "0x0044BE08": "vTaskDelay",
+    "0x0044C53E": "vTaskPlaceOnEventList",
+    "0x0044CB58": "xTaskGetCurrentTaskHandle",
+    "0x0046F290": "settings_get_config",
+    "0x004FAF08": "tileview_scroll_anim_start",
+    "0x0051DB7E": "ble_hci_radio_mode_state",
+    "0x00560576": "navigation_show_container_B_thunk",
+    "0x005BA6FC": "atAlsScaleReadHandler"
+  },
+  "removed": [
+    {
+      "address": "0x0043D74E",
+      "name": "audio_log_policy_get_43d0da"
+    },
+    {
+      "address": "0x0044BE08",
+      "name": "compress_log_file_exists"
+    },
+    {
+      "address": "0x0044C53E",
+      "name": "compress_log_manager_save"
+    },
+    {
+      "address": "0x0044CB58",
+      "name": "compress_log_export_active"
+    },
+    {
+      "address": "0x0046F290",
+      "name": "settings_get_runtime"
+    },
+    {
+      "address": "0x004FAF08",
+      "name": "ui_onboarding_main_sub_004A8B30"
+    },
+    {
+      "address": "0x0051DB7E",
+      "name": "terminal_host_status_name"
+    },
+    {
+      "address": "0x0051DB7E",
+      "name": "terminal_style_name"
+    },
+    {
+      "address": "0x00560576",
+      "name": "navigation_hide_container_B_thunk"
+    },
+    {
+      "address": "0x005BA6FC",
+      "name": "atBrightnessReadHandler"
+    }
+  ],
+  "adjacent_renamed": {
+    "address": "0x0046F296",
+    "name": "settings_get_runtime"
+  },
+  "review": [
+    "The output-flags setter at 0x0043D748 and getter at 0x0043D74E load the same 0x20004D84 cell; the old audio-policy getter used a different cell.",
+    "The three FreeRTOS bodies at 0x0044BE08, 0x0044C53E, and 0x0044CB58 match prior vTaskDelay, vTaskPlaceOnEventList, and xTaskGetCurrentTaskHandle entries in length, opening instructions, and surrounding task functions. The compress-log aliases match neither those old bodies nor the new region.",
+    "Settings getters at 0x0046F290 and 0x0046F296 load distinct 0x20074C80 and 0x20074CC4 pointers in the same order as the prior configuration/runtime pair.",
+    "The 0x004FAF08 body is between execute_bounce_effect and virtual_scroll_tileview, matching the prior tileview sequence; 0x0051DB7E is between board_hw_version_detect and board_hal_init, matching the prior BLE HCI radio-mode sequence.",
+    "The 0x00560576 thunk calls navigation_show_container_B_with_animation at 0x0055FB06. The 0x005BA6FC AT handler calls als_function_38 at 0x004BFDDA. These direct targets discriminate the competing aliases."
+  ],
+  "limits": [
+    "Removing a false alias at an address does not establish whether that named function is absent or located elsewhere in the release.",
+    "This alias review does not establish complete pseudocode, C source, simulator boot, or hardware behavior."
+  ]
+}

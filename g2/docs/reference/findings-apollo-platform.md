@@ -520,6 +520,12 @@ the maintained table had placed all four names at the first start.
 The first setter gained a logging path and remains inferred.
 [2.2.9.22 semantic state boundary review](../../evidence/g2-apollo-22922-semantic-state-boundary-review.json)
 
+Nine other 2.2.9.22 addresses had competing semantic labels in the
+maintained table. Their surrounding function order, RAM literals, or
+direct call targets select one label at each address. The adjacent
+settings runtime getter at `0x0046F296` is also identified separately.
+[2.2.9.22 duplicate-alias review](../../evidence/g2-apollo-22922-duplicate-alias-review.json)
+
 The next interval, `0x004CD018..0x004CD784`, contains four BLE
 diagnostic functions. Stall-end was omitted from the maintained table;
 the buffer-class, flush, and initialization functions were grouped

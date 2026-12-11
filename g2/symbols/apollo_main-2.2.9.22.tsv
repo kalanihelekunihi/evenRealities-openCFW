@@ -81,7 +81,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043D534	0x0043D63E	266	svc_compress_log_sync_to_files	g2-compress-log-core	Inferred	2.2.9.22: changed from 2.2.8.4 0x0043CF02 sim 0.462	aec68e2ea7930002ed10996d9b75728406bf1525cd20caeca8f2b80c23bd2a56
 0x0043D63E	0x0043D748	266	svc_compress_log_force_sync_to_files	g2-compress-log-core	Inferred	2.2.9.22: changed from 2.2.8.4 0x0043CF8C sim 0.669	c8fae0c0fdc269c80743c81f3bf457ab6ee3e4804142a10fefa1a34c26a49b11
 0x0043D748	0x0043D74E	6	compress_log_set_output_flags	g2/src/apollo-main/system/a-01-log-config/compress_log_flags.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0043D0C8	b0363d144f7e22e6f8da8357f70432660c186015ea716628e82211d9d9189a15
-0x0043D74E	0x0043D754	6	audio_log_policy_get_43d0da	investigation-required-no-evidence	Strong	2.2.9.22: moved from 2.2.8.4 0x0043D0DA	09ea6382a5313264e011bea2af3c70d00a8f6dc50dbafdb69fdc09f54f4ae2c6
 0x0043D74E	0x0043D754	6	g2_log_output_flags_get_43d0ce	investigation-required-no-evidence	Strong	2.2.9.22: moved from 2.2.8.4 0x0043D0CE	09ea6382a5313264e011bea2af3c70d00a8f6dc50dbafdb69fdc09f54f4ae2c6
 0x0043D754	0x0043D86C	280	FUN_0043d754		Unverified	2.2.9.22: added (new-body)	c09cefd5a444f1f4c6d3d6fa4645a2dee8d5e367ab8cc2c53ddabb7f5d912481
 0x0043D86C	0x0043D8C2	86	elog_init	easylogger/easylogger/src/elog.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0043D144	6dbd07dc6171bea950043f80f0edb7937ad52d7dca07da91b444cde9d5bcd6b6
@@ -497,7 +496,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0044BBF4	0x0044BCB8	196	prvInitialiseNewTask	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00454C60	c506e799e0c94fc7c349136c0b7c3f455abed313f17c3a0fa3e3cc554b81af54
 0x0044BCB8	0x0044BD6A	178	prvAddNewTaskToReadyList	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00454D24	685a11144e131f086e11e7f265386789d12d23a737e6428f6c9a113711738c67
 0x0044BD6A	0x0044BE08	158	vTaskDelete	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00454DD6	be219d588e64616a5a621a0375dc59ef6d26f37b756e5605aeb7595d42d465a6
-0x0044BE08	0x0044BE44	60	compress_log_file_exists	g2-compress-log-port	Inferred	2.2.9.22: changed from 2.2.8.4 0x0044A7B0 sim 0.450	78d96c55f7d75ff24cc8004f6a46d6b78f38f15c43ce36bb3ea91e3df77d6b1f
 0x0044BE08	0x0044BE44	60	vTaskDelay	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00454E74	78d96c55f7d75ff24cc8004f6a46d6b78f38f15c43ce36bb3ea91e3df77d6b1f
 0x0044BE44	0x0044BECE	138	eTaskGetState	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00454EB0	ba453e3c4aeea12eb361f018ce9dd84223d41816a0d160c52c45b9ae47b94419
 0x0044BECE	0x0044BFA8	218	vTaskPrioritySet	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00454F3A	3b1b79b3371f3167e6dee29160a1b65b418859310dc6e2f3d20c98e3988c2038
@@ -513,7 +511,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0044C294	0x0044C308	116	vTaskStepTick	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00455300	40f9c90e23f4193233421e210d4a72cab117eef5011a2840613559d333cb6168
 0x0044C308	0x0044C45A	338	xTaskIncrementTick	FreeRTOS V10.5.1	Strong	2.2.9.22: moved from 2.2.8.4 0x00455374	36161f02fc083673d96d79fdf4930ec96179bf5480d748fed65ccff0138087c3
 0x0044C470	0x0044C53E	206	vTaskSwitchContext	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004554DC	4cd5c6d13cdc15286ff16678e7cc98aef154b8b32f968bf765990e8c8cfc847c
-0x0044C53E	0x0044C56A	44	compress_log_manager_save	g2-compress-log-port	Inferred	2.2.9.22: changed from 2.2.8.4 0x0044A908 sim 0.571	958902937e9e227114520055101b4022ec11ea24c67155d3002c0b86c22ad4ae
 0x0044C53E	0x0044C56A	44	vTaskPlaceOnEventList	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004555AA	958902937e9e227114520055101b4022ec11ea24c67155d3002c0b86c22ad4ae
 0x0044C56A	0x0044C5CE	100	vTaskPlaceOnUnorderedEventList	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004555D6	909eb4eb167233efdcfd951e983cde3c8ee096c1b00ebf72ecafe7019231ef9b
 0x0044C5DC	0x0044C62C	80	vTaskPlaceOnEventListRestricted	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00455648	9a0e5516e4f9f3daf59031a962b0fe1ffd49aeab28f3f2d268d3cd7735f45788
@@ -531,7 +528,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0044CADC	0x0044CAF2	22	prvTaskCheckFreeStackSpace	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00455B48	4719035f92eec4dbde4be499b966bb24eead59d609a3b0f362724e7efe616048
 0x0044CAF2	0x0044CB32	64	prvDeleteTCB	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00455B5E	853924f1df4ab966fe6fa69f0b514ba5e8cac6f09e9bfc2d958910f34e6f8ea7
 0x0044CB32	0x0044CB58	38	prvResetNextTaskUnblockTime	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00455B9E	a789916ee424c824c5c5f2302e62e4a861f0fa1289917d9c0e095947bce82598
-0x0044CB58	0x0044CB60	8	compress_log_export_active	g2-compress-log-port	Inferred	2.2.9.22: changed from 2.2.8.4 0x0044ACD6 sim 0.667	c7437c4b802c4991fe9a7bda7e790a1e252276812c72d57ef2b0db2cc18ac661
 0x0044CB58	0x0044CB60	8	xTaskGetCurrentTaskHandle	FreeRTOS V10.5.1	Strong	2.2.9.22: moved from 2.2.8.4 0x00455BC4	c7437c4b802c4991fe9a7bda7e790a1e252276812c72d57ef2b0db2cc18ac661
 0x0044CB60	0x0044CB80	32	xTaskGetSchedulerState	FreeRTOS V10.5.1	Strong	2.2.9.22: moved from 2.2.8.4 0x00455BCC	619a0c1adee43616c7a6e9566fec269cd838c72d14e62358b80cb21fbe76ad53
 0x0044CB88	0x0044CC2A	162	xTaskPriorityInherit	FreeRTOS V10.5.1 tasks.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00455BF4	1dc4a1fcc4e8a788923436a3f4e41034d78abe0f1a344b345598d3df985dd11e
@@ -1296,8 +1292,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0046F136	0x0046F228	242	SVC_Settings_AppLaunchCheck	g2-service-settings	Inferred	2.2.9.22: changed from 2.2.8.4 0x0046B94C sim 0.851	b702dd82641c1c4868cae8ad4079bf3c2a1476ccbf3ba45919c04cfb3914192f
 0x0046F228	0x0046F290	104	SVC_Settings_BatteryCallback	g2-service-settings	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0046B9FC sim 1.000	0f7242faae2cb4fd290297ffeef56609be6f1d35429501a294f511c728503fbd
 0x0046F290	0x0046F296	6	settings_get_config	g2-service-settings	Strong	2.2.9.22: moved from 2.2.8.4 0x0046BA64	9263b7f41383cf0f6e7cc022b167a93d726a29d06781c0a0ee85ea37fef6ebbc
-0x0046F290	0x0046F296	6	settings_get_runtime	g2-service-settings	Strong	2.2.9.22: moved from 2.2.8.4 0x0046BA6A	9263b7f41383cf0f6e7cc022b167a93d726a29d06781c0a0ee85ea37fef6ebbc
-0x0046F296	0x0046F29C	6	FUN_0046f296		Unverified	2.2.9.22: added (new-body)	f9915c4ea050d0109b7e6653aa83ffda55c2d1294949d36b639cf5c7e21efdb6
+0x0046F296	0x0046F29C	6	settings_get_runtime		Strong	2.2.9.22: adjacent settings getter for 0x20074CC4; corresponds to 2.2.8.4 runtime getter	f9915c4ea050d0109b7e6653aa83ffda55c2d1294949d36b639cf5c7e21efdb6
 0x0046F29C	0x0046F74E	1202	SVC_Settings_DumpSettingConfig	g2-service-settings	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0046BA70 sim 0.991	4f193bab831453fed54eb6f95c977fbcb47a4a1b4e6287692105548fa24cff48
 0x0046F74E	0x0046F76C	30	settings_apply_display_levels	g2-service-settings	Inferred	2.2.9.22: moved from 2.2.8.4 0x0046BF2A	1155341161d02ab294a9d8c1b6c6d82df68aa368c551e5d8bd00baa138fb269b
 0x0046F76C	0x0046F7C4	88	settings_send_config_to_peer	g2-service-settings	Inferred	2.2.9.22: moved from 2.2.8.4 0x0046BF48	7068e00ef555466fe75f35f438b53ae6b7154cc0bd45d7d8cb94cdcd61efce82
@@ -4182,7 +4177,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004FACBC	0x004FAD5E	162	bounce_transform_anim_ready_cb	g2-dashboard-main-screen	Strong	2.2.9.22: changed-const from 2.2.8.4 0x004EC548 sim 0.983	d13c619a873e29d48668f7f27bcb7bdf0100e453b2b7e235039d862d5bc66a5e
 0x004FAD5E	0x004FAF08	426	execute_bounce_effect	g2-dashboard-main-screen	Strong	2.2.9.22: changed-const from 2.2.8.4 0x004EC5EA sim 0.981	6f5ff716252b9b24335b1b0f232625e8cc37633ea369ca1ef475fb7263ad1878
 0x004FAF08	0x004FAF68	96	tileview_scroll_anim_start	g2/src/apollo-main/ui/a-30-dashboard-main-screen/ui_dashboard_main_screen.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004EC794	4f6ecd9a87f0d532be8c69d05c70637e393eb6457afad53036f229d29f401162
-0x004FAF08	0x004FAF68	96	ui_onboarding_main_sub_004A8B30	g2-onboarding-main-page	Strong	2.2.9.22: moved from 2.2.8.4 0x004AA868	4f6ecd9a87f0d532be8c69d05c70637e393eb6457afad53036f229d29f401162
 0x004FAF68	0x004FB042	218	virtual_scroll_tileview	g2-dashboard-main-screen	Strong	2.2.9.22: changed-const from 2.2.8.4 0x004EC7F4 sim 0.988	53b4bb3a6b32c8bd620d3d7e98ad6443e99c378573e92fec18d50a7527c4a592
 0x004FB042	0x004FB248	518	jump_to_tile_absolute	g2-dashboard-main-screen	Strong	2.2.9.22: changed-const from 2.2.8.4 0x004EC8CE sim 0.932	9e1d73f7533c67fc68e08df9d577962bd10dd4110cd72ea4e666a39789eb8c37
 0x004FB248	0x004FB330	232	ui_Screen1_Deinit	g2-dashboard-main-screen	Strong	2.2.9.22: changed-const from 2.2.8.4 0x004ECAD4 sim 0.951	b6936343d5211ce21d8faa5316a96ec883f739c519aa627ca94c8d97aa27294a
@@ -4665,8 +4659,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0051D922	0x0051D924	2	board_config_empty_hook	g2/src/apollo-main/app/a-41-board-config/board_config.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0050DDB6	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x0051D924	0x0051DB7E	602	board_hw_version_detect	g2/src/apollo-main/app/a-41-board-config/board_config.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x0050DDB8	80edcd0798298ec7051a5942814b0e83620fd75ab779ad6377fd55c851fc262d
 0x0051DB7E	0x0051DB9C	30	ble_hci_radio_mode_state	g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_mode.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0050E012	23eee6155a3b0e988be0abae17f85c90aaacf59cf608db39b99960745e2d131b
-0x0051DB7E	0x0051DB9C	30	terminal_host_status_name	g2/src/apollo-main/system/a-59-cli-commands/terminal_cli.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00587FC6	23eee6155a3b0e988be0abae17f85c90aaacf59cf608db39b99960745e2d131b
-0x0051DB7E	0x0051DB9C	30	terminal_style_name	g2/src/apollo-main/system/a-59-cli-commands/terminal_cli.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00587FA8	23eee6155a3b0e988be0abae17f85c90aaacf59cf608db39b99960745e2d131b
 0x0051DB9C	0x0051DBC0	36	board_hal_init	first-party	Inferred	2.2.9.22: moved from 2.2.8.4 0x0050E030	3e515596fc9d539d71317cd9ed1f2fa895442dbaf20e8abfec0a5254d1532707
 0x0051DBC4	0x0051DC36	114	power_init	g2-s200-board-config	Strong	2.2.9.22: moved from 2.2.8.4 0x0050E058	e5e44c2dfde2c62080c5c8350f4db7c4e31bd4efd8675ec54f590769bdf55d28
 0x0051DCB0	0x0051DE7C	460	iar_FSin	IAR dlib float math (xxsin/xxatan family)	Strong	2.2.9.22: moved from 2.2.8.4 0x0050E144	ebce905be765316ea3a468444b9c29d0ddba51dd4c614438f6cf322510809eb5
@@ -5964,7 +5956,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005600FA	0x005602FC	514	navigation_container_B_fade_in_complete_cb	g2-navigation-ui	Inferred	2.2.9.22: changed from 2.2.8.4 0x0054DCA8 sim 0.794	be6cc56c187f2139f6148f4a2d336e32d1c8507f801834e18cb61e161522b6d1
 0x005602FC	0x005604C0	452	navigation_container_A_fade_in_complete_cb	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0054DF58 sim 0.964	4d378283afd07247c4d699b5e63a50a6af6d4be4140aa54b4b100f6aaba8a5d8
 0x005604C0	0x00560576	182	navigation_container_B_fade_out_complete_cb	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0054E118 sim 0.986	f515d6bc09902038965b2a555e11b4958122d8fcda62b54f65fc6066c227bd0e
-0x00560576	0x0056057E	8	navigation_hide_container_B_thunk	g2/src/apollo-main/ui/a-49-navigation-ui/navigation_ui_pages.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0054E1D6	568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648
 0x00560576	0x0056057E	8	navigation_show_container_B_thunk	g2/src/apollo-main/ui/a-49-navigation-ui/navigation_ui_pages.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0054E1CE	568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648
 0x0056057E	0x005605FC	126	FUN_0056057e		Unverified	2.2.9.22: added (new-body)	be02e309b748a1f4fe5872124fb5b1468b8bedfd88761a7dd5f515c45293fad5
 0x005605FC	0x00560BD0	1492	navigation_ui_create_location_list_page	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0054E258 sim 0.950	7e5aa19cdd97d86eef2426dd5eec08277cc28891b543a94e37ccc71e4bfb9aae
@@ -7622,7 +7613,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005BA6BA	0x005BA6E0	38	atAlsHandler	g2-eat-core-sensor	Strong	2.2.9.22: moved-ref from 2.2.8.4 0x005ABCAE	bcfdf759a843d5a0940386c09ea3c1184e310dbb45710a75b4c780381911ab4f
 0x005BA6E0	0x005BA6FC	28	atBrightnessHandler	g2-eat-core-sensor	Inferred	2.2.9.22: changed from 2.2.8.4 0x005ABCD4 sim 0.952	1c4f9e40a7f2b5e0dff85ee08c12a5266ae198fca955abe93441dd27a0832ed2
 0x005BA6FC	0x005BA70E	18	atAlsScaleReadHandler	g2-eat-core-sensor	Strong	2.2.9.22: moved from 2.2.8.4 0x005ABCEE	b220998b08aceb4a9ea9b55cd83db6367d1b223953493f1917b046145da3cde3
-0x005BA6FC	0x005BA70E	18	atBrightnessReadHandler	g2-eat-core-sensor	Strong	2.2.9.22: moved from 2.2.8.4 0x005ABD00	b220998b08aceb4a9ea9b55cd83db6367d1b223953493f1917b046145da3cde3
 0x005BA70E	0x005BA744	54	FUN_005ba70e		Unverified	2.2.9.22: added (new-body)	8b412f1f15a7c7062f76505c13a72a37410a1eaa4a190841073abb8a9ee27a27
 0x005BA744	0x005BA756	18	atTpPrintGestureCfg	g2-at-tp	Strong	2.2.9.22: moved from 2.2.8.4 0x005ABD38	e2f98d154e6e34b45a5eef6bf05e4851f74ffcf8b080e596cd1136ea0f4dbccb
 0x005BA758	0x005BAAC8	880	_atTpTest	g2-at-tp	Strong	2.2.9.22: moved from 2.2.8.4 0x005ABD4C	3a4c78136c32a6c5fd57865630aa97713d123cb1df0e91df74828707f3f2267a
