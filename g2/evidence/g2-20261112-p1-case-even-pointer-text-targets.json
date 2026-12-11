@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Twenty-four even case flash pointer words outside historical function entries targeting printable NUL-terminated stock text",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_box.raw.bin",
+    "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+  },
+  "historical_census_sha256": "5447649e214aaf10cbe916d3474dcdfbece16a0570d3d243dc9e34e64ed39ab7",
+  "counts": {
+    "even_non_census_pointer_words": 35,
+    "text_words": 24,
+    "nontext_words_remaining": 11,
+    "distinct_text_targets": 24
+  },
+  "rows": [
+    {
+      "source_raw_offset": 3312,
+      "source_runtime_address": "0x08000CF0",
+      "pointer_word_hex": "0x0800D5A8",
+      "target_raw_offset": 54696,
+      "target_runtime_address": "0x0800D5A8",
+      "text_length": 78,
+      "text_sha256_with_nul": "6434ad215734e112c7f513b2936113c7fcd55ff4b3e0e07c9ac6fd5f4d307de6",
+      "text_preview": "****** B200 vol:%d pct:%d, open:%d, usb:%d, cur:%d, GLS_L:%d, GLS_R:%d temp:%d"
+    },
+    {
+      "source_raw_offset": 3316,
+      "source_runtime_address": "0x08000CF4",
+      "pointer_word_hex": "0x0800D5F8",
+      "target_raw_offset": 54776,
+      "target_runtime_address": "0x0800D5F8",
+      "text_length": 79,
+      "text_sha256_with_nul": "fe863018137db84499e0d53fba408579da02e434d2e8a95879b470c6b75b01ad",
+      "text_preview": "{\"vol\":%d,\"pct\":%d,\"open\":%d,\"usb\":%d,\"cur\":%d,\"GLS_L\":%d,\"GLS_R\":%d,\"temp\":%d}"
+    },
+    {
+      "source_raw_offset": 9144,
+      "source_runtime_address": "0x080023B8",
+      "pointer_word_hex": "0x0800D648",
+      "target_raw_offset": 54856,
+      "target_runtime_address": "0x0800D648",
+      "text_length": 69,
+      "text_sha256_with_nul": "4c97095b77b35364153d6f3401e24831fa2b9cb6713d54582b1204feb7b89ed2",
+      "text_preview": "[OTA_BOX]: new version, cur:1.%d.%d, remote:1.%d.%d, len:%d, crc:0x%x"
+    },
+    {
+      "source_raw_offset": 33220,
+      "source_runtime_address": "0x080081C4",
+      "pointer_word_hex": "0x0800D7B8",
+      "target_raw_offset": 55224,
+      "target_runtime_address": "0x0800D7B8",
+      "text_length": 108,
+      "text_sha256_with_nul": "71dd767bb7e50b0fdf0f26ca5a22e3e7d1c6bafd3f0b361e7b57e0d13a905c51",
+      "text_preview": "****** B200 vol:%d pct:%d, open:%d, usb:%d, cur:%d, GLS_L:%d, GLS_R:%d temp:%d, chEn:%d, aging:%d, o"
+    },
+    {
+      "source_raw_offset": 33224,
+      "source_runtime_address": "0x080081C8",
+      "pointer_word_hex": "0x0800D828",
+      "target_raw_offset": 55336,
+      "target_runtime_address": "0x0800D828",
+      "text_length": 108,
+      "text_sha256_with_nul": "0dad16cef2b077d6242f144f167879cc2900a75745f8a8e1a2952304c15129b0",
+      "text_preview": "xxxxxx B200 vol:%d pct:%d, open:%d, usb:%d, cur:%d, GLS_L:%d, GLS_R:%d temp:%d, chEn:%d, aging:%d, o"
+    },
+    {
+      "source_raw_offset": 36864,
+      "source_runtime_address": "0x08009000",
+      "pointer_word_hex": "0x0800D408",
+      "target_raw_offset": 54280,
+      "target_runtime_address": "0x0800D408",
+      "text_length": 75,
+      "text_sha256_with_nul": "52d7a47bb6da9ad21a71ea5723db27471ff79f7d4cffd6be706dba501a3b5148",
+      "text_preview": "read--00 error_location code==%d,read_bit_error1==%d, read_bit_error2==%d\r\n"
+    },
+    {
+      "source_raw_offset": 37032,
+      "source_runtime_address": "0x080090A8",
+      "pointer_word_hex": "0x0800D454",
+      "target_raw_offset": 54356,
+      "target_runtime_address": "0x0800D454",
+      "text_length": 107,
+      "text_sha256_with_nul": "b88ae8b80b3ab2da3d428e8e6edd0207c1add24ee39d01012634818d5cf4aa6a",
+      "text_preview": "read failed--retry number=%d,error_location_2510 is %d,read_bit_2510_error1==%d, read_bit_2510_error"
+    },
+    {
+      "source_raw_offset": 37124,
+      "source_runtime_address": "0x08009104",
+      "pointer_word_hex": "0x0800D4C0",
+      "target_raw_offset": 54464,
+      "target_runtime_address": "0x0800D4C0",
+      "text_length": 116,
+      "text_sha256_with_nul": "2dcbf104cff42874b5b1abaa07bdc3eda92a893744e07b3bd7b87ef42013a563",
+      "text_preview": "read_for_fuse failed--retry number=%d,error_location_2510 is %d,read_bit_2510_error1==%d, read_bit_2"
+    },
+    {
+      "source_raw_offset": 37224,
+      "source_runtime_address": "0x08009168",
+      "pointer_word_hex": "0x0800D538",
+      "target_raw_offset": 54584,
+      "target_runtime_address": "0x0800D538",
+      "text_length": 108,
+      "text_sha256_with_nul": "66159de3d659e59d5bb9fde72b7771027b58a717a6d38d07a9d2906a534222b1",
+      "text_preview": "write failed--retry number=%d,error_location_2510 is %d,read_bit_2510_error1==%d, read_bit_2510_erro"
+    },
+    {
+      "source_raw_offset": 39396,
+      "source_runtime_address": "0x080099E4",
+      "pointer_word_hex": "0x0800D72C",
+      "target_raw_offset": 55084,
+      "target_runtime_address": "0x0800D72C",
+      "text_length": 65,
+      "text_sha256_with_nul": "1278cfc338b702fbcc5b01f738ad6022b0ec5f0146f4933b3880c854418f2845",
+      "text_preview": "[AGING_ERROR]: Stop aging now, since GLS not ready after 3 hours."
+    },
+    {
+      "source_raw_offset": 47500,
+      "source_runtime_address": "0x0800B98C",
+      "pointer_word_hex": "0x0800D690",
+      "target_raw_offset": 54928,
+      "target_runtime_address": "0x0800D690",
+      "text_length": 69,
+      "text_sha256_with_nul": "e8b7b9d1190010416fb8afaf3b8f16375e7c6224593f6944793752627fcca5f3",
+      "text_preview": "[AGING_RUNNING]: Enter aging mode success. next stage:CHARGING_AGING."
+    },
+    {
+      "source_raw_offset": 47504,
+      "source_runtime_address": "0x0800B990",
+      "pointer_word_hex": "0x0800D6D8",
+      "target_raw_offset": 55000,
+      "target_runtime_address": "0x0800D6D8",
+      "text_length": 82,
+      "text_sha256_with_nul": "580a84b5c0bbc171f9b821d9b147a94d105bb55d1cc76ab2e69cde86534a36cd",
+      "text_preview": "[AGING_RUNNING]: Fail to check aging mode, go to next stage anyway:CHARGING_AGING."
+    },
+    {
+      "source_raw_offset": 48540,
+      "source_runtime_address": "0x0800BD9C",
+      "pointer_word_hex": "0x0800D770",
+      "target_raw_offset": 55152,
+      "target_runtime_address": "0x0800D770",
+      "text_length": 70,
+      "text_sha256_with_nul": "61ec2a57373d26bcf9bfdf2413012547174b3f5f41e7a5c9d8ff0114a3c12f5f",
+      "text_preview": "L & R GLS IN, Charging status(%d%d%d%d) confirmed in 1s. Show led now."
+    },
+    {
+      "source_raw_offset": 53868,
+      "source_runtime_address": "0x0800D26C",
+      "pointer_word_hex": "0x0800D8CC",
+      "target_raw_offset": 55500,
+      "target_runtime_address": "0x0800D8CC",
+      "text_length": 13,
+      "text_sha256_with_nul": "176b3cc70648d21e054106301314f19769be850e397cd011961f43572d5b4eec",
+      "text_preview": "clearLedTimer"
+    },
+    {
+      "source_raw_offset": 53884,
+      "source_runtime_address": "0x0800D27C",
+      "pointer_word_hex": "0x0800D8F0",
+      "target_raw_offset": 55536,
+      "target_runtime_address": "0x0800D8F0",
+      "text_length": 13,
+      "text_sha256_with_nul": "2d673ce831a12f7f24e64c46aed0cf608cb34c9875e367fd42f4c59d8e19f495",
+      "text_preview": "startLedTimer"
+    },
+    {
+      "source_raw_offset": 53900,
+      "source_runtime_address": "0x0800D28C",
+      "pointer_word_hex": "0x0800D8DC",
+      "target_raw_offset": 55516,
+      "target_runtime_address": "0x0800D8DC",
+      "text_length": 17,
+      "text_sha256_with_nul": "fa763a968963d8b49f563c862bcc70cc0533309fbb8797d29a54577911c38979",
+      "text_preview": "showErrorLedTimer"
+    },
+    {
+      "source_raw_offset": 53916,
+      "source_runtime_address": "0x0800D29C",
+      "pointer_word_hex": "0x0800D900",
+      "target_raw_offset": 55552,
+      "target_runtime_address": "0x0800D900",
+      "text_length": 10,
+      "text_sha256_with_nul": "276ff50013bd1e9b33fdf90b6e75cc1d44227834820f1304f651ecd9f85981ab",
+      "text_preview": "agingTimer"
+    },
+    {
+      "source_raw_offset": 53932,
+      "source_runtime_address": "0x0800D2AC",
+      "pointer_word_hex": "0x0800D91C",
+      "target_raw_offset": 55580,
+      "target_runtime_address": "0x0800D91C",
+      "text_length": 19,
+      "text_sha256_with_nul": "ad9cd6668f63900a59811d30d2699eab18a67209544e26480e8ec982ef93d069",
+      "text_preview": "setAgingStatusTimer"
+    },
+    {
+      "source_raw_offset": 53948,
+      "source_runtime_address": "0x0800D2BC",
+      "pointer_word_hex": "0x0800D90C",
+      "target_raw_offset": 55564,
+      "target_runtime_address": "0x0800D90C",
+      "text_length": 12,
+      "text_sha256_with_nul": "52e456e70c7db1dfc1792a2657e86b0856e42253a55265eba81cfbf13819de76",
+      "text_preview": "powerOnTimer"
+    },
+    {
+      "source_raw_offset": 53964,
+      "source_runtime_address": "0x0800D2CC",
+      "pointer_word_hex": "0x0800D8A0",
+      "target_raw_offset": 55456,
+      "target_runtime_address": "0x0800D8A0",
+      "text_length": 14,
+      "text_sha256_with_nul": "e0cc4fc310d625c138182dd9ec1cc8f81971fc9f370043018a33552e8217f418",
+      "text_preview": "pwrManagerTask"
+    },
+    {
+      "source_raw_offset": 54000,
+      "source_runtime_address": "0x0800D2F0",
+      "pointer_word_hex": "0x0800D8C0",
+      "target_raw_offset": 55488,
+      "target_runtime_address": "0x0800D8C0",
+      "text_length": 11,
+      "text_sha256_with_nul": "436dcf6214f9a75ca1de648b0065761463b815a156ee99087f1b7bcc2c3712d1",
+      "text_preview": "defaultTask"
+    },
+    {
+      "source_raw_offset": 54036,
+      "source_runtime_address": "0x0800D314",
+      "pointer_word_hex": "0x0800D898",
+      "target_raw_offset": 55448,
+      "target_runtime_address": "0x0800D898",
+      "text_length": 7,
+      "text_sha256_with_nul": "8c27745bc325cce6501682200bbecab252927176ac6aee173e31d08d4baefb81",
+      "text_preview": "ledTask"
+    },
+    {
+      "source_raw_offset": 54072,
+      "source_runtime_address": "0x0800D338",
+      "pointer_word_hex": "0x0800D8B0",
+      "target_raw_offset": 55472,
+      "target_runtime_address": "0x0800D8B0",
+      "text_length": 13,
+      "text_sha256_with_nul": "d2eb186d481974011f141e17bbd654d08f0ba1997d9aa37eb6777ef406fd3a7f",
+      "text_preview": "glsDetectTask"
+    },
+    {
+      "source_raw_offset": 54108,
+      "source_runtime_address": "0x0800D35C",
+      "pointer_word_hex": "0x0800D930",
+      "target_raw_offset": 55600,
+      "target_runtime_address": "0x0800D930",
+      "text_length": 8,
+      "text_sha256_with_nul": "2b6c640a9f0f19345fcd34f27883c30cfb3e26496852c74d1ea9dea3381a9116",
+      "text_preview": "appEvent"
+    }
+  ],
+  "remaining_nontext_source_raw_offsets": [
+    652,
+    656,
+    21552,
+    21656,
+    27152,
+    34220,
+    36240,
+    39784,
+    55612,
+    55628,
+    55640
+  ],
+  "limits": [
+    "The aligned word, target bytes and NUL terminator identify text targets; source consumers and table ownership remain separate questions.",
+    "The eleven nontext targets and whole-case nested-image/reference sweep remain open.",
+    "No canonical inventory or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
