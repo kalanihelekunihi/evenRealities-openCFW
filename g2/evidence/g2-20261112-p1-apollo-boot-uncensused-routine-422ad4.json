@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Uncensused locked Thumb routine in historical gap 0x00422AD2..0x00422BA8",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "zero_prefix": {
+    "start": "0x00422AD2",
+    "end_exclusive": "0x00422AD4",
+    "bytes_hex": "0000"
+  },
+  "routine": {
+    "address": "0x00422AD4",
+    "end_exclusive": "0x00422BA8",
+    "bytes": 212,
+    "sha256": "e9be5104b2affd8296338018098cf8b3f634e45617cff59c745d52983c3c6f65",
+    "decoded_instructions": 79,
+    "entry": {
+      "bytes_hex": "70b4",
+      "mnemonic": "push",
+      "operands": "{r4, r5, r6}"
+    },
+    "terminal_return": {
+      "address": "0x00422BA6",
+      "bytes_hex": "7047",
+      "mnemonic": "bx",
+      "operands": "lr"
+    }
+  },
+  "boundary": {
+    "preceding_return": "0x00422AD0 POP {r0,pc}",
+    "following_historical_entry": "0x00422BA8"
+  },
+  "limits": [
+    "No incoming direct BL or aligned in-image odd-pointer word was found by the bounded surveys; indirect, computed and external reachability remain open.",
+    "Sequential decoding and return boundary support a code lead, not complete pseudocode or global control flow.",
+    "No G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
