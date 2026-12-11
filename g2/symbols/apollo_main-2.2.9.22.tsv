@@ -5879,7 +5879,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0055B38C	0x0055B42E	162	PB_RxAudControl	g2-pb-service-dev-setting	Strong	2.2.9.22: moved from 2.2.8.4 0x005495AC	f50a049e0206dba2582fc4d02d982978b86c2c02574fad9f8f11749a0c709c14
 0x0055B458	0x0055B5FC	420	PB_TxEncodeAudControl	g2-pb-service-dev-setting	Strong	2.2.9.22: moved from 2.2.8.4 0x00549678	b0b505f5308248c006cd6bb827eceb3a956f71be432cd61629410379d4f7245d
 0x0055B6BC	0x0055B6D0	20	semihost_exit	iar-dlib	Inferred	2.2.9.22: moved from 2.2.8.4 0x0058A8C0	cbd99fee9d2065db78e73644aad3acb3abe404a7a90562a2e88bb41193bf88ab
-0x0055B6D0	0x0055B99C	716	FUN_0055b6d0		Unverified	2.2.9.22: added (new-body)	de711019295000187a54a5d531b5186eab85dee104f57877b24afacf886a1c6f
+0x0055B6D0	0x0055B870	416	FUN_0055b6d0		Unverified	2.2.9.22: reviewed prologue and terminal return in FlashDB-adjacent aggregate	fdb328f25b9bb677fddae27a6e7dda726f5ea8679c02214f4e2e5611652bb17a
+0x0055B870	0x0055B99C	300	FUN_0055b870		Unverified	2.2.9.22: reviewed prologue and terminal return in FlashDB-adjacent aggregate	94c3366bee880ee1518c3bca40f697f1acdf709ae8da45d24d9027270a15a63c
 0x0055B99C	0x0055BA14	120	update_sector_cache	flashdb-2.0.0/src/fdb_kvdb.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x005498DC	f41def4842edcfd2bab261d3858966970c2c54b3170a5590bd808aa729e9df11
 0x0055BA14	0x0055BA40	44	get_sector_from_cache	flashdb/src/fdb_kvdb.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x00549954	0d15a85efe5382c95472f445049055bc2bc4c863c55684c37857445b04581bcc
 0x0055BA40	0x0055BA60	32	update_sector_empty_addr_cache	flashdb/src/fdb_kvdb.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00549980	cb5b4dfacfb7f0fce45de38769c7334656c8892377ee30e2eeaf1efc09339168

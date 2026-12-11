@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "scope": "Two-function FlashDB-adjacent aggregate in stock 2.2.9.22 and 2.2.10.10",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "version": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "former_row": {
+        "start": "0x0055B6D0",
+        "end": "0x0055B99C",
+        "name": "FUN_0055b6d0",
+        "stock_sha256": "de711019295000187a54a5d531b5186eab85dee104f57877b24afacf886a1c6f"
+      },
+      "spans": [
+        {
+          "start": "0x0055B6D0",
+          "end": "0x0055B870",
+          "return_at": "0x0055B868",
+          "stock_sha256": "fdb328f25b9bb677fddae27a6e7dda726f5ea8679c02214f4e2e5611652bb17a"
+        },
+        {
+          "start": "0x0055B870",
+          "end": "0x0055B99C",
+          "return_at": "0x0055B958",
+          "stock_sha256": "94c3366bee880ee1518c3bca40f697f1acdf709ae8da45d24d9027270a15a63c"
+        }
+      ]
+    },
+    {
+      "version": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "former_row": {
+        "start": "0x0055DF78",
+        "end": "0x0055E244",
+        "name": "FUN_0055b6d0",
+        "stock_sha256": "d23f0ab8da44352bb15d696657784df26e572d519e755f7d8bd9ea8aae74c283"
+      },
+      "spans": [
+        {
+          "start": "0x0055DF78",
+          "end": "0x0055E118",
+          "return_at": "0x0055E110",
+          "stock_sha256": "8007105bf661555d59a68ddc5074d1d9e57e3a850063e6c29ec41ba5153b8987"
+        },
+        {
+          "start": "0x0055E118",
+          "end": "0x0055E244",
+          "return_at": "0x0055E200",
+          "stock_sha256": "2e1057a71e6853afd7ee4d7cecc96ba83b06efa7144000ac33f931ca4d26c635"
+        }
+      ]
+    }
+  ],
+  "review": [
+    "Each former aggregate contains two Thumb push prologues and two terminal pops to PC.",
+    "Bytes after the second return through update_sector_cache are retained with the second range.",
+    "Address-based function names do not claim semantics."
+  ],
+  "limits": [
+    "This split does not establish full image or pseudocode coverage."
+  ]
+}

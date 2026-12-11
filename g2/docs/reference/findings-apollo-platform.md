@@ -588,6 +588,11 @@ kernel-start and deinit functions uncatalogued. Thumb prologues and returns
 restore the three boundaries in each release, matching the established
 2.2.8.4 function order. [Thread-manager cross-release boundary review](../../evidence/g2-apollo-22922-221010-thread-manager-boundary-review.json)
 
+A FlashDB-adjacent aggregate in both 2.2.9.22 and 2.2.10.10 contains two
+functions. The second prologue is at `0x0055B870` and `0x0055E118`,
+respectively; both original rows crossed a terminal return and a new
+prologue. [FlashDB neighbor cross-release boundary review](../../evidence/g2-apollo-22922-221010-flashdb-neighbor-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

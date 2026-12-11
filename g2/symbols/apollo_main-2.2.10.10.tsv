@@ -5937,7 +5937,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0055DC34	0x0055DCD6	162	PB_RxAudControl	g2-pb-service-dev-setting	Strong	2.2.10.10: moved from 2.2.9.22 0x0055B38C	0d1a6748eddfec98b26190d085a2acd679872da2bde0b39088176c9bbe43109c
 0x0055DD00	0x0055DEA4	420	PB_TxEncodeAudControl	g2-pb-service-dev-setting	Strong	2.2.10.10: moved from 2.2.9.22 0x0055B458	b9540ab938b36f89a1115de3869014d29fd63c28c364c1e45134c66b3cfcd239
 0x0055DF64	0x0055DF78	20	semihost_exit	iar-dlib	Inferred	2.2.10.10: moved from 2.2.9.22 0x0055B6BC	cbd99fee9d2065db78e73644aad3acb3abe404a7a90562a2e88bb41193bf88ab
-0x0055DF78	0x0055E244	716	FUN_0055b6d0		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0055B6D0	d23f0ab8da44352bb15d696657784df26e572d519e755f7d8bd9ea8aae74c283
+0x0055DF78	0x0055E118	416	FUN_0055df78		Unverified	2.2.10.10: reviewed prologue and terminal return in FlashDB-adjacent aggregate	8007105bf661555d59a68ddc5074d1d9e57e3a850063e6c29ec41ba5153b8987
+0x0055E118	0x0055E244	300	FUN_0055e118		Unverified	2.2.10.10: reviewed prologue and terminal return in FlashDB-adjacent aggregate	2e1057a71e6853afd7ee4d7cecc96ba83b06efa7144000ac33f931ca4d26c635
 0x0055E244	0x0055E2BC	120	update_sector_cache	flashdb-2.0.0/src/fdb_kvdb.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0055B99C	f0edee5f198c027ab4340663871fef3d9121cf8480c4ddfb3af2df2c777c3417
 0x0055E2BC	0x0055E2E8	44	get_sector_from_cache	flashdb/src/fdb_kvdb.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x0055BA14	0d15a85efe5382c95472f445049055bc2bc4c863c55684c37857445b04581bcc
 0x0055E2E8	0x0055E308	32	update_sector_empty_addr_cache	flashdb/src/fdb_kvdb.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0055BA40	cb5b4dfacfb7f0fce45de38769c7334656c8892377ee30e2eeaf1efc09339168
