@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "Stock callback uses 4x4 indices to load callback words at 0x334e80 and next-state bytes at 0x334ec0.",
+    "Symbolic C tables reproduce both consecutive locked-image spans, including zero callbacks."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "callback_entries": 16,
+    "candidate_data_bytes_per_view": 80,
+    "state_entries": 16
+  },
+  "inputs": {
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_callback_31807c.c",
+      "sha256": "5883346dca0836e32e37bd5c51dabe44be2cc79b808280353c7f65c671a4cb9e"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_transition_rom_tables.c",
+      "sha256": "bf9bf7d433859ff87ff5e9598e36ceaf3887c1f067e9e9f38b3fb9e73fa290f8"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Callback ABI and independent pseudocode review remain open.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 64,
+      "layout": "init_callback_pointer_4x4",
+      "record3_span": [
+        207488,
+        207552
+      ],
+      "runtime_span": [
+        "0x334e80",
+        "0x334ec0"
+      ],
+      "sha256": "6a633c17e09150efd5a9558d4fc80b8b58ec2d2e8190f2a4f58da1e27c6066e2"
+    },
+    {
+      "candidate_bytes": 16,
+      "layout": "init_next_state_4x4",
+      "record3_span": [
+        207552,
+        207568
+      ],
+      "runtime_span": [
+        "0x334ec0",
+        "0x334ed0"
+      ],
+      "sha256": "b4917826738916d0eb80c1c30689978d1b019f6edf2f5c43b5fc35381acba2c5"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
