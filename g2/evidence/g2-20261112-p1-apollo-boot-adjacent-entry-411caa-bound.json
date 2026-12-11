@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound the routine immediately following the 0x00411C4C code-entry lead",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "predecessor_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-code-entry-411c4c-bound.json",
+    "sha256": "0d0f3ca845b053228ce5ef8bea9ddad23106ec8a0c6f7159c2cdc15b59bdc0e0"
+  },
+  "function_candidate": {
+    "entry": "0x00411CAA",
+    "end_exclusive": "0x00411E32",
+    "size": 392,
+    "sha256": "203ad405248e4228aed08b6a60bc223fe24e8c03604c86bd12154afa8c1e3093",
+    "decoded_instruction_count": 152,
+    "first_instruction": "0x00411CAA PUSH.W {R0, R2, R3, R4, R5, R6, R7, R8, SB, SL, FP, LR}",
+    "terminal_instruction": "0x00411E2E POP.W {R4, R5, R6, R7, R8, SB, SL, FP, PC}",
+    "following_alignment_halfword": {"address": "0x00411E32", "bytes_hex": "0000"},
+    "internal_exit_target": "0x00411E2C",
+    "outbound_call_targets": ["0x00410BA0", "0x0041581A", "0x004157F8", "0x00415758", "0x00410BB8", "0x004110D0", "0x00410B46", "0x00411670"]
+  },
+  "limits": [
+    "The local extent follows the preceding return and ends before data; direct callers and semantic identity remain unproven.",
+    "The broader bootloader code/data inventory and canonical G1 admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
