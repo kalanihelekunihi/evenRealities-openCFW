@@ -1,0 +1,63 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "record1_disassembly_sha256": "3296b598850bcf91fdb9c4493c8e59a1036416e4047704c248b1ffdd727f2ce6",
+    "record1_sha256": "e3fdf1874d05d7687aeda3b60061dd0f3814fdc0b246d7bfbe2291fa457d645b",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "The bounded direct call and gap-free ARC decode support candidate code, not a proven routine name or full behavior.",
+    "Independent current-campaign classification review, runtime execution, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "direct_caller": {
+      "bytes_hex": "12082000",
+      "from": "0x300474",
+      "to": "0x300484"
+    },
+    "direct_edges": [
+      {
+        "from": "0x30048c",
+        "to": "0x3004a2"
+      },
+      {
+        "from": "0x30048e",
+        "to": "0x3000b0"
+      },
+      {
+        "from": "0x300492",
+        "to": "0x3004a2"
+      },
+      {
+        "from": "0x300496",
+        "to": "0x3000cc"
+      },
+      {
+        "from": "0x30049c",
+        "to": "0x3004a2"
+      }
+    ],
+    "package_span": [
+      480,
+      512
+    ],
+    "printed_instruction_rows": 12,
+    "record1_offsets": [
+      132,
+      164
+    ],
+    "return_address": "0x3004a2",
+    "runtime_span": [
+      "0x300484",
+      "0x3004a4"
+    ],
+    "stock_sha256": "9fb9cd7e7a7d017f6680e85ef8ffdbaa36c8aebaa9c0258f008f44670e290a1a"
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-1 0x300484 helper candidate reached by a byte-checked direct call from 0x300474.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
