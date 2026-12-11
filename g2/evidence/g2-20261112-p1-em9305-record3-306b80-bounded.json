@@ -1,0 +1,51 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "candidate": {
+    "bytes": 196,
+    "checked_branch_targets": {
+      "0x306b90": "0x306b96",
+      "0x306ba0": "0x306c0c",
+      "0x306bb6": "0x306c3c",
+      "0x306bc2": "0x306c40",
+      "0x306bd6": "0x306bac",
+      "0x306bec": "0x306c0a",
+      "0x306c18": "0x306b92",
+      "0x306c3a": "0x306b92",
+      "0x306c3e": "0x306b92",
+      "0x306c42": "0x306b92"
+    },
+    "instructions": 65,
+    "next_instruction": "0x306c44 mov_s r0,0x8056a4",
+    "record3_span": [
+      18304,
+      18500
+    ],
+    "runtime_span": [
+      "0x306b80",
+      "0x306c44"
+    ],
+    "sha256": "67fb5366bbd6306cf244353db230fe894cf550720cbd1a56f6ea7df7813217fe",
+    "shared_return": "0x306b94 leave_s [r13-r20,blink,pcl]"
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "The candidate extent includes branch-entered code after the early return and backward branches to the shared return; it is not authenticated pseudocode.",
+    "The adjacent 0x306c44 routine is excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
