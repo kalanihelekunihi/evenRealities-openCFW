@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Bounded source and destination trace for touch simple-mode row copy at 0x8622",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "route": {
+    "caller": "0x8AC4 calls 0x85D4 when the descriptor byte at +0x0D is nonzero",
+    "callee": "0xAA2C byte-copy helper",
+    "callsite": "0x8622",
+    "source": "incoming r1 buffer, advanced by descriptor word +4 after each successful row iteration",
+    "destination": "0x20000CD4 + current row offset, where the initial offset is row address modulo descriptor word +4",
+    "length": "min(remaining requested length, descriptor word +4 minus current row offset); loop iteration count is derived from the requested range and row size",
+    "subsequent_read": "0x862C calls the paired row adapter 0x8554 using destination base 0x20000CD4",
+    "literal": {"address": "0x867C", "value": "0x20000CD4"},
+    "key_instructions": ["0x8616 ldr r3, [pc, #0x64]", "0x8618 mov fp, r3", "0x861A movs r0, r6", "0x861C add r0, fp", "0x861E movs r2, r4", "0x8620 mov r1, sb", "0x8622 bl 0xAA2C", "0x862C bl 0x8554"]
+  },
+  "limits": [
+    "Descriptor row size, requested length and source buffer are runtime inputs; the fixed RAM destination address does not identify a stock-image source span.",
+    "This trace does not prove callback results, all writers or later uses of the RAM buffer, or whole-image nested-program exclusion.",
+    "No canonical inventory admission or G1 claim."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
