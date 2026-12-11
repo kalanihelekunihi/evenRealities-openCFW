@@ -511,6 +511,13 @@ with `BX LR` before the next push prologue. The maintained table now
 records its stock-hashed range.
 [2.2.10.10 BLE state-flag leaf review](../../evidence/g2-apollo-221010-ble-state-flag-leaf-review.json)
 
+The next 2.2.10.10 BLE state neighbor aggregate,
+`0x004CA5D0..0x004CBB14`, contains nineteen separate functions.
+Their push or leaf entries, terminal returns, and intervening data
+now have nineteen stock-hashed ranges. Semantic names remain
+unverified.
+[2.2.10.10 BLE state neighbor boundary review](../../evidence/g2-apollo-221010-ble-state-neighbor-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

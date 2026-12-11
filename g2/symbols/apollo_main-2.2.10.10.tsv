@@ -3224,7 +3224,25 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CA554	0x004CA57E	42	FUN_004ca554		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	7d0545dcd53fc0c97bc3ee88d0c15073fa2556803195d205ae8f63db582d357f
 0x004CA57E	0x004CA5BE	64	FUN_004ca57e		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	b9da30d18b75aecb37acc7bf98f9d7957c54d1226509f45aa6611eb033846de3
 0x004CA5BE	0x004CA5D0	18	FUN_004ca5be		Unverified	2.2.10.10: standalone state-flag leaf entry before next BLE aggregate	6bcb885ebf6fd6b5830c39b8628c5822571b64fca97aaf994106b88be20050fa
-0x004CA5D0	0x004CBB14	5444	FUN_004c8482		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004C8482	6810ceeabf461067d0ed300621b2b702beb6bdb5cef962ecb1574e146fdf4f8c
+0x004CA5D0	0x004CA688	184	FUN_004ca5d0		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	5adc4eee28171ce3af2becc747a5befa4febb9c5be934e4901cc870832678e42
+0x004CA688	0x004CB2D8	3152	FUN_004ca688		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	fd03915947ec00741ad2e99383ce8a93eb2afe959eea8d5d7469509a4710826e
+0x004CB2D8	0x004CB478	416	FUN_004cb2d8		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	8fed68076b778a5da532cd9a2154f44e51c1abba841e9050871a1b13add735a9
+0x004CB478	0x004CB4EC	116	FUN_004cb478		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	24a050938fca9009078d0aef78c7b458adc1eff0813a42755aa2c9a1d0956ee0
+0x004CB4EC	0x004CB5A4	184	FUN_004cb4ec		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	a99573323356fb358f8b80772eccad1c207909e3802f9e311d2ff009114f63e5
+0x004CB5A4	0x004CB734	400	FUN_004cb5a4		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	f7611596f79cec95b31a604107c1c9c40aafe1d61e6fb6f76d282bec40052aeb
+0x004CB734	0x004CB740	12	FUN_004cb734		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	0c85eb918e2e5df639f8cd2fc98343329bea5b67e17f7d19a2539b61c0df1a1a
+0x004CB740	0x004CB776	54	FUN_004cb740		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	4f3904d94ee8a11ec24ba0db17576506c7da5ad0870940e54a73aa9f87db52cb
+0x004CB776	0x004CB77C	6	FUN_004cb776		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	8c8b6d22afb7edd6bd6da8db34e6b1162aba3edc93eaea60dc24dd6ed51a466d
+0x004CB77C	0x004CB798	28	FUN_004cb77c		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	066f8a000ad720b66160542ed45f36ee5e3cf612d72f7fbe23ea573cbd6cf004
+0x004CB798	0x004CB814	124	FUN_004cb798		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	efc4211d9c4344861031bd74a75b8899d3fe01ce21bd568501450f9df823a997
+0x004CB814	0x004CB85C	72	FUN_004cb814		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	fce5953605e0e5ee7360f35cc9d8f816c230810516b632b6a652a6e603406b4e
+0x004CB85C	0x004CB868	12	FUN_004cb85c		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	052c5f797fa9dcab07d0a99e28640fd6b2a8c2fd5f3f68e397a49219715cf956
+0x004CB868	0x004CB89A	50	FUN_004cb868		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	817882e9455c66d8e2418bf982e70f3519e58dd2b59e8911384f84d1ed689c4c
+0x004CB89A	0x004CB8A8	14	FUN_004cb89a		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	83837b98eed2ce2832e98a7bcfb92303bfeb06001b69eae4e343c0eff6ed131f
+0x004CB8A8	0x004CB8E0	56	FUN_004cb8a8		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	32883ae9cf200a48dc8140da2c436d974cbd275498d44812cd2f139d683253b0
+0x004CB8E0	0x004CB93C	92	FUN_004cb8e0		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	9471dd7372c44abbc351ebcc82edf38695f2bd0111fb1abe51d06cb862ffa1c5
+0x004CB93C	0x004CBA80	324	FUN_004cb93c		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	90465bee068d30a84c8f4319c684c550f6dae4239d57f8fb84b349d74d64709a
+0x004CBA80	0x004CBB14	148	FUN_004cba80		Unverified	2.2.10.10: BLE state neighbor aggregate split at reviewed entry and return	acaa4409bc6ef1d1c9b08a1396f8e3e4a08fd031e1b9f9d6eb9484939ab157be
 0x004CBB14	0x004CBBBA	166	ble_smp_pair_fail_reason_str	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C97B4	b3a5e8f723b5d74c4b4c940739d1aed12c71af1a55941bf7190c35b41ca1a81f
 0x004CBC48	0x004CBEDA	658	ble_hci_status_str	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C98A4	554a4ea5f1b13f01508950d0d0053ea5d146061c949070c82c42c44a70c2de61
 0x004CC0B4	0x004CC112	94	GattDiscover	packetcraft-cordio-gatt-profile	Strong	2.2.10.10: moved from 2.2.9.22 0x004C9D50	3a9e30a23d41bf4177164128408505b6adfd99ebeb115fd3a2433c6f58ebe5dd

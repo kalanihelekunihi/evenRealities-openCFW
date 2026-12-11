@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "scope": "Nineteen functions in the 2.2.10.10 BLE state neighbor aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x004CA5D0",
+    "end": "0x004CBB14",
+    "name": "FUN_004c8482",
+    "stock_sha256": "6810ceeabf461067d0ed300621b2b702beb6bdb5cef962ecb1574e146fdf4f8c"
+  },
+  "spans": [
+    {
+      "start": "0x004CA5D0",
+      "end": "0x004CA688",
+      "return_at": "0x004CA62C",
+      "stock_sha256": "5adc4eee28171ce3af2becc747a5befa4febb9c5be934e4901cc870832678e42"
+    },
+    {
+      "start": "0x004CA688",
+      "end": "0x004CB2D8",
+      "return_at": "0x004CB2A2",
+      "stock_sha256": "fd03915947ec00741ad2e99383ce8a93eb2afe959eea8d5d7469509a4710826e"
+    },
+    {
+      "start": "0x004CB2D8",
+      "end": "0x004CB478",
+      "return_at": "0x004CB46C",
+      "stock_sha256": "8fed68076b778a5da532cd9a2154f44e51c1abba841e9050871a1b13add735a9"
+    },
+    {
+      "start": "0x004CB478",
+      "end": "0x004CB4EC",
+      "return_at": "0x004CB4D2",
+      "stock_sha256": "24a050938fca9009078d0aef78c7b458adc1eff0813a42755aa2c9a1d0956ee0"
+    },
+    {
+      "start": "0x004CB4EC",
+      "end": "0x004CB5A4",
+      "return_at": "0x004CB586",
+      "stock_sha256": "a99573323356fb358f8b80772eccad1c207909e3802f9e311d2ff009114f63e5"
+    },
+    {
+      "start": "0x004CB5A4",
+      "end": "0x004CB734",
+      "return_at": "0x004CB700",
+      "stock_sha256": "f7611596f79cec95b31a604107c1c9c40aafe1d61e6fb6f76d282bec40052aeb"
+    },
+    {
+      "start": "0x004CB734",
+      "end": "0x004CB740",
+      "return_at": "0x004CB738",
+      "stock_sha256": "0c85eb918e2e5df639f8cd2fc98343329bea5b67e17f7d19a2539b61c0df1a1a"
+    },
+    {
+      "start": "0x004CB740",
+      "end": "0x004CB776",
+      "return_at": "0x004CB774",
+      "stock_sha256": "4f3904d94ee8a11ec24ba0db17576506c7da5ad0870940e54a73aa9f87db52cb"
+    },
+    {
+      "start": "0x004CB776",
+      "end": "0x004CB77C",
+      "return_at": "0x004CB77A",
+      "stock_sha256": "8c8b6d22afb7edd6bd6da8db34e6b1162aba3edc93eaea60dc24dd6ed51a466d"
+    },
+    {
+      "start": "0x004CB77C",
+      "end": "0x004CB798",
+      "return_at": "0x004CB782",
+      "stock_sha256": "066f8a000ad720b66160542ed45f36ee5e3cf612d72f7fbe23ea573cbd6cf004"
+    },
+    {
+      "start": "0x004CB798",
+      "end": "0x004CB814",
+      "return_at": "0x004CB808",
+      "stock_sha256": "efc4211d9c4344861031bd74a75b8899d3fe01ce21bd568501450f9df823a997"
+    },
+    {
+      "start": "0x004CB814",
+      "end": "0x004CB85C",
+      "return_at": "0x004CB85A",
+      "stock_sha256": "fce5953605e0e5ee7360f35cc9d8f816c230810516b632b6a652a6e603406b4e"
+    },
+    {
+      "start": "0x004CB85C",
+      "end": "0x004CB868",
+      "return_at": "0x004CB862",
+      "stock_sha256": "052c5f797fa9dcab07d0a99e28640fd6b2a8c2fd5f3f68e397a49219715cf956"
+    },
+    {
+      "start": "0x004CB868",
+      "end": "0x004CB89A",
+      "return_at": "0x004CB898",
+      "stock_sha256": "817882e9455c66d8e2418bf982e70f3519e58dd2b59e8911384f84d1ed689c4c"
+    },
+    {
+      "start": "0x004CB89A",
+      "end": "0x004CB8A8",
+      "return_at": "0x004CB8A2",
+      "stock_sha256": "83837b98eed2ce2832e98a7bcfb92303bfeb06001b69eae4e343c0eff6ed131f"
+    },
+    {
+      "start": "0x004CB8A8",
+      "end": "0x004CB8E0",
+      "return_at": "0x004CB8D6",
+      "stock_sha256": "32883ae9cf200a48dc8140da2c436d974cbd275498d44812cd2f139d683253b0"
+    },
+    {
+      "start": "0x004CB8E0",
+      "end": "0x004CB93C",
+      "return_at": "0x004CB922",
+      "stock_sha256": "9471dd7372c44abbc351ebcc82edf38695f2bd0111fb1abe51d06cb862ffa1c5"
+    },
+    {
+      "start": "0x004CB93C",
+      "end": "0x004CBA80",
+      "return_at": "0x004CBA72",
+      "stock_sha256": "90465bee068d30a84c8f4319c684c550f6dae4239d57f8fb84b349d74d64709a"
+    },
+    {
+      "start": "0x004CBA80",
+      "end": "0x004CBB14",
+      "return_at": "0x004CBB06",
+      "stock_sha256": "acaa4409bc6ef1d1c9b08a1396f8e3e4a08fd031e1b9f9d6eb9484939ab157be"
+    }
+  ],
+  "review": [
+    "The maintained 0x004CA5D0..0x004CBB14 row covered nineteen independent Thumb entry/return bodies. The next maintained function begins at 0x004CBB14.",
+    "0x004CA688 and 0x004CB2D8 match the heuristic candidate starts. The latter is a normal push when decoded from its own address; sequential decoding across preceding data had inherited an IT condition.",
+    "Several short leaf entries at 0x004CB734, 0x004CB776, 0x004CB77C, 0x004CB85C, and 0x004CB89A end with BX LR. Their following data or alignment bytes remain in each range through the next entry.",
+    "The larger push/return bodies at 0x004CB478, 0x004CB4EC, 0x004CB5A4, 0x004CB798, 0x004CB814, 0x004CB868, 0x004CB8A8, 0x004CB8E0, 0x004CB93C, and 0x004CBA80 are separate functions, not branches of one aggregate."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local split does not establish whole-image function or pseudocode completeness."
+  ]
+}
