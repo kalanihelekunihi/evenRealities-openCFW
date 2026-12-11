@@ -1,0 +1,365 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "archives": 2,
+    "exact_islands": 15,
+    "executable_sections": 20
+  },
+  "inputs": {
+    "ar_path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-ar",
+    "ar_sha256": "8393b57c8227bb1954307ab79bf6380ee9e7c82bb81f9651f0acffd0cc7f6a9c",
+    "archives": [
+      {
+        "executable_sections_scanned": 4,
+        "members": 5,
+        "path": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+        "sha256": "77465c1663d6c0d28d2d415b256430ba47e78c4d48852100b85ced3aacc18b19"
+      },
+      {
+        "executable_sections_scanned": 16,
+        "members": 3,
+        "path": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/third_party/printf/lib_printf.a",
+        "sha256": "36bc84582e10415d932307e926bcb712fc428bdda1c4f939eec7151aa115bd15"
+      }
+    ],
+    "record3_path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "The 86-byte .text.NullHandler match is an ISR register-save prefix; the stock routine continues beyond the matched section.",
+    "An exact byte island is not a whole linked-function match; relocation and section-layout differences remain.",
+    "The scan excludes windows shorter than 32 bytes and alignment other than two-byte ARC instruction alignment.",
+    "Vendor archive contents are context, not stock C source or a canonical inventory review."
+  ],
+  "matches": [
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        14108,
+        14194
+      ],
+      "stock_runtime_span": [
+        "0x305b1c",
+        "0x305b72"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        14304,
+        14390
+      ],
+      "stock_runtime_span": [
+        "0x305be0",
+        "0x305c36"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        14724,
+        14810
+      ],
+      "stock_runtime_span": [
+        "0x305d84",
+        "0x305dda"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        15220,
+        15306
+      ],
+      "stock_runtime_span": [
+        "0x305f74",
+        "0x305fca"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        15440,
+        15526
+      ],
+      "stock_runtime_span": [
+        "0x306050",
+        "0x3060a6"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        15644,
+        15730
+      ],
+      "stock_runtime_span": [
+        "0x30611c",
+        "0x306172"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        15844,
+        15930
+      ],
+      "stock_runtime_span": [
+        "0x3061e4",
+        "0x30623a"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        16044,
+        16130
+      ],
+      "stock_runtime_span": [
+        "0x3062ac",
+        "0x306302"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        16260,
+        16346
+      ],
+      "stock_runtime_span": [
+        "0x306384",
+        "0x3063da"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        16448,
+        16534
+      ],
+      "stock_runtime_span": [
+        "0x306440",
+        "0x306496"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        16636,
+        16722
+      ],
+      "stock_runtime_span": [
+        "0x3064fc",
+        "0x306552"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        16908,
+        16994
+      ],
+      "stock_runtime_span": [
+        "0x30660c",
+        "0x306662"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        17128,
+        17214
+      ],
+      "stock_runtime_span": [
+        "0x3066e8",
+        "0x30673e"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 86,
+      "matched_sha256": "499c0fe1bc0da0a9d42317afa2a6129204925672fb7e7f9c46f6cf6684e5b5a8",
+      "member": "isr.c.obj",
+      "section": ".text.NullHandler",
+      "section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f",
+      "section_size": 92,
+      "stock_record3_span": [
+        52592,
+        52678
+      ],
+      "stock_runtime_span": [
+        "0x30f170",
+        "0x30f1c6"
+      ],
+      "vendor_section_span": [
+        0,
+        86
+      ]
+    },
+    {
+      "archive": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "matched_bytes": 32,
+      "matched_sha256": "c96914378534140bbbfd1bc5f9cdf04d672671b411159d5cbc2ed0d942deaa3f",
+      "member": "initcopy.c.obj",
+      "section": ".text.validate",
+      "section_sha256": "c96914378534140bbbfd1bc5f9cdf04d672671b411159d5cbc2ed0d942deaa3f",
+      "section_size": 32,
+      "stock_record3_span": [
+        202788,
+        202820
+      ],
+      "stock_runtime_span": [
+        "0x333c24",
+        "0x333c44"
+      ],
+      "vendor_section_span": [
+        0,
+        32
+      ]
+    }
+  ],
+  "scan": {
+    "extension_step": 2,
+    "seed_bytes": 32,
+    "seed_step": 2,
+    "stock_bytes_scanned": 210888,
+    "stock_runtime_base": "0x302400"
+  },
+  "schema_version": 1,
+  "scope": "Exact 32-byte-seed scan of executable sections in two EM9305 SDK archives against locked record 3.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

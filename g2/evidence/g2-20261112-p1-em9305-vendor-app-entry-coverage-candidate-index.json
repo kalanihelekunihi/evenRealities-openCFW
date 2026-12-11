@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-055/001/classify.py",
+      "sha256": "fdfdd488fa3747b8e7b04ca6b59549ecca94ed7a138c25c76baa50bebbbc7122"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-055/001/coverage-draft.jsonl",
+      "sha256": "fe588b8732d5b02e3123d587df8481c689592c93ed435b46af944b1876de08cb"
+    },
+    "durable_vendor_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-vendor-app-entry-islands.json",
+      "sha256": "02fb459060cd6c9ab107594b4e7003d71385c0256b865bdd12552803d608748f"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-055/001/receipt.json",
+      "sha256": "20c5feb864b2df87501d374e07c9d237b8325ed6bfcfa78f05167fd4b604d65b"
+    },
+    "vendor_scan_report": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-vendor-app-entry-match-001/001/report.json",
+      "sha256": "02fb459060cd6c9ab107594b4e7003d71385c0256b865bdd12552803d608748f"
+    },
+    "vendor_scan_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-vendor-app-entry-match-001/001/scan.py",
+      "sha256": "5b442ca9ec3b03f2330c72d6bd89a3007c4ecce2165a6dbac1b9297680adf7f2"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "archives_scanned": 2,
+    "coverage_rows": 345,
+    "exact_islands": 15,
+    "new_code_candidate_bytes_per_view": 1204,
+    "new_isr_prefix_islands": 14,
+    "record3_code_candidate_bytes_total": 3886
+  },
+  "limits": [
+    "The matched 86-byte ISR save prefixes do not establish complete linked functions.",
+    "Independent classification, runtime route, full record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical exact vendor executable-section island match and two-view EM9305 coverage draft 055.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
