@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-652/001/receipt.json",
+      "sha256": "55866e3ee53ed2d4576a36b2e59bc0125689fd8b3831cb45cd6202f7699f9bff"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-652/001/classify.py",
+      "sha256": "dfa07668b032d61c1bc5c1d4ad04696d4e04b246c9694d571982f868ba8b8a32"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-652/001/coverage-draft.jsonl",
+      "sha256": "f4b02d148cf8a374188b30d246cd5937138ec6ac8098d2390d1d2f78fc4839ab"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-334514-334550-data-bounded.json",
+      "sha256": "9bc5fd304a177e68d34943ee6e513e8ade31b8373152ed411421b76e2fc6112a"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-334514-334550-data-001/001/reproduce.py",
+      "sha256": "ac81a85c08b5b8a66259d2d4fde51752348096ee2ad21f53d47e517c2f3f1662"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 8,
+    "new_data_candidate_bytes_per_view": 60,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5945
+  },
+  "limits": [
+    "Eight NUL-terminated ASCII strings and their 0xff alignment bytes reproduce the locked image; some caller attributions remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 module-name strings from 0x334514 to 0x334550 and two-view coverage draft 652.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

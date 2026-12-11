@@ -1,0 +1,149 @@
+{
+  "basis": [
+    "Eight NUL-terminated ASCII module names occupy exact bounded slots with 0xff alignment bytes.",
+    "Reconstructed application and QP sources identify the names; stock disassembly directly loads MyApp."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 8,
+    "candidate_data_bytes_per_view": 60
+  },
+  "inputs": {
+    "myapp_source": {
+      "path": "g2/src/em9305/application/myapp.c",
+      "sha256": "7d55e26f0ad41b0105fe64fa0fd56f26d02164a65fd6753e94abc6de34e89e3a"
+    },
+    "qp_source": {
+      "path": "g2/src/em9305/qpc-scheduler/qp_module_names.c",
+      "sha256": "05d21b055900ebfe6231e7127707340a252b1c327d617396fdde518be47f9264"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    },
+    "wsf_source": {
+      "path": "g2/src/em9305/qpc-scheduler/wsf_os_ao.c",
+      "sha256": "0741ff336192501305407a6b693c03a6d97086317646046cae1c0a16c9e46d8c"
+    }
+  },
+  "limits": [
+    "Some neighboring QP names have no identified reconstructed caller; complete reference review remains open.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 8,
+      "module_name": "MyApp",
+      "record3_span": [
+        205076,
+        205084
+      ],
+      "runtime_span": [
+        "0x334514",
+        "0x33451c"
+      ],
+      "sha256": "e81aa54b820db1b645850186f8aafc8dd057e9a24878e28f81cb34643c36f3e2"
+    },
+    {
+      "candidate_bytes": 4,
+      "module_name": "qk",
+      "record3_span": [
+        205084,
+        205088
+      ],
+      "runtime_span": [
+        "0x33451c",
+        "0x334520"
+      ],
+      "sha256": "e65dc12a07c255610c32eaea1cd4484a404c6dcf9ac53937080adcd3d7734156"
+    },
+    {
+      "candidate_bytes": 8,
+      "module_name": "qf_dyn",
+      "record3_span": [
+        205088,
+        205096
+      ],
+      "runtime_span": [
+        "0x334520",
+        "0x334528"
+      ],
+      "sha256": "3138ee2b3001e7d4add93d311ce84bc7f60a1eb5a61fc8a7f4c488baee201a01"
+    },
+    {
+      "candidate_bytes": 8,
+      "module_name": "qf_act",
+      "record3_span": [
+        205096,
+        205104
+      ],
+      "runtime_span": [
+        "0x334528",
+        "0x334530"
+      ],
+      "sha256": "5fcb3f55bdf48d8dc402db13063353c13e28eeb266f1799aa853c35eb831f3ed"
+    },
+    {
+      "candidate_bytes": 8,
+      "module_name": "qep_hsm",
+      "record3_span": [
+        205104,
+        205112
+      ],
+      "runtime_span": [
+        "0x334530",
+        "0x334538"
+      ],
+      "sha256": "0656628bdbfb7625d9b11c707419ddfede5fad78124e92a516d213d5236c3ada"
+    },
+    {
+      "candidate_bytes": 8,
+      "module_name": "qf_actq",
+      "record3_span": [
+        205112,
+        205120
+      ],
+      "runtime_span": [
+        "0x334538",
+        "0x334540"
+      ],
+      "sha256": "46af2d1fde9e7c81339f7a6224e6c281a268d70871a6a529b6b8e3fd28397c82"
+    },
+    {
+      "candidate_bytes": 8,
+      "module_name": "qf_mem",
+      "record3_span": [
+        205120,
+        205128
+      ],
+      "runtime_span": [
+        "0x334540",
+        "0x334548"
+      ],
+      "sha256": "c5c6b69d76e352c3025c4686692e8ff8892a45d5da94799ace43228eeba9dda6"
+    },
+    {
+      "candidate_bytes": 8,
+      "module_name": "WsfOs",
+      "record3_span": [
+        205128,
+        205136
+      ],
+      "runtime_span": [
+        "0x334548",
+        "0x334550"
+      ],
+      "sha256": "0fa4a0be8c4bca89bcf8dc18c1ca985b58b522e515966c8e9020ac2ff800a89f"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
