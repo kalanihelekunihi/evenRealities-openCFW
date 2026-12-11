@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.9.22 Apollo GX8002_QueryMicState entry correction",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x005953F4",
+    "end": "0x00595590",
+    "name": "GX8002_QueryMicState",
+    "confidence": "Inferred",
+    "stock_sha256": "124c8ac931036316d3a881faeeb3bf0cd1ee382154bec7dd3bda6182db6d75c7"
+  },
+  "review": [
+    "0x005953F4 begins with a push, 0x2c-byte stack allocation, argument saves, and the null-input branch matching the reviewed 2.2.8.4 entry at 0x00582040.",
+    "The formerly maintained 0x00595448 start begins at a conditional branch inside that body and lacks a function prologue.",
+    "The whole 0x005953F4..0x00595590 stock span is 412 bytes, the same length as the prior-release function, but its raw bytes differ because calls and literals moved."
+  ],
+  "limits": [
+    "This is an entry correction, not proof of byte identity or complete semantic equivalence.",
+    "Complete pseudocode, C source, simulator boot, and hardware behavior are not established."
+  ]
+}

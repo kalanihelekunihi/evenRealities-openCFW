@@ -6872,7 +6872,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00594EC8	0x0059504A	386	GX8002_ReadVersion	g2-service-codec-host	Inferred	2.2.9.22: changed from 2.2.8.4 0x00581B14 sim 0.893	82fa00ea3530d485227f70ece7b9c39452d37f364f95218a45070e5e720cf700
 0x005950A8	0x00595238	400	GX8002_SwitchBFMode	g2-service-codec-host	Inferred	2.2.9.22: moved from 2.2.8.4 0x00581CF4	19938edf522ce8ee44c89e08ca50b8329707e1be2f0c69ad21cc7f44b921623b
 0x00595238	0x005953F4	444	GX8002_SwitchWakeupMode	g2-service-codec-host	Inferred	2.2.9.22: changed from 2.2.8.4 0x00581E84 sim 0.866	b84a3020a48ede17e1d52a847bf5b402a84faa722e51066ca350aa92712c6837
-0x00595448	0x00595590	328	GX8002_QueryMicState	g2-service-codec-host	Inferred	2.2.9.22: changed from 2.2.8.4 0x00582040 sim 0.845	8fde47936351c82d81d8f604c17a4b433f113127ad229468ea705da1d40fb5e1
+0x005953F4	0x00595590	412	GX8002_QueryMicState	g2-service-codec-host	Inferred	2.2.9.22: entry mapped to 2.2.8.4 0x00582040; relocated calls and literals	124c8ac931036316d3a881faeeb3bf0cd1ee382154bec7dd3bda6182db6d75c7
 0x00595590	0x00595724	404	GX8002_SetMicGain	g2-service-codec-host	Inferred	2.2.9.22: changed from 2.2.8.4 0x005821DC sim 0.942	f1ad5a451276c2206ab2a5b1580cc21178f2ade3ceafabbde50cd762b9f30c78
 0x00595724	0x005958E4	448	GX8002_DMICCtrl	g2-service-codec-host	Inferred	2.2.9.22: changed from 2.2.8.4 0x00582370 sim 0.935	38f5632d558274f0484a9c3be11bbed2904448174f7aacbda2b99e42b46b1049
 0x005958E4	0x00595A98	436	GX8002_I2SOutputCtrl	g2-service-codec-host	Inferred	2.2.9.22: changed from 2.2.8.4 0x00582530 sim 0.940	fd8e7389cbb0087a47d7d07b673a1dd2be6364e23d815a8bdd75a1357d0db4ae

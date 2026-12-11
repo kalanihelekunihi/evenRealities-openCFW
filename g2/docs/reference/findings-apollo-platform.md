@@ -464,6 +464,12 @@ into one row. The latter three changed from 2.2.8.4, so their names
 remain inferred pending full semantic review.
 [2.2.9.22 BLE diagnostic flush review](../../evidence/g2-apollo-22922-ble-diag-flush-review.json)
 
+The 2.2.9.22 `GX8002_QueryMicState` function begins at
+`0x005953F4`, with a matching prologue and null-input branch to the
+2.2.8.4 function. The maintained `0x00595448` start is an interior
+branch. Relocated calls and literals keep the mapping inferred.
+[2.2.9.22 GX8002 query entry review](../../evidence/g2-apollo-22922-gx8002-query-entry-review.json)
+
 A two-byte `BX LR` stub at `0x004CE16C` separates the following
 functions. Its purpose remains unverified. The prior release's
 `APP_BleAddressGet` returned a loaded pointer, so that name is not
