@@ -5980,7 +5980,9 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0055FB84	0x0055FB90	12	lv_obj_get_style_opa	LVGL/src/core/lv_obj_style_gen.h	Strong	2.2.10.10: moved from 2.2.9.22 0x0055D2DC	2fed0b086a7f765babcb0e66c2400e815ec8ee17e3bad00cb7df4d74136a74da
 0x0055FB90	0x0055FBC2	50	lv_obj_set_style_pad_all	LVGL/src/core/lv_obj_style.h	Strong	2.2.10.10: moved from 2.2.9.22 0x0055D2E8	22c143c9e301509d0c7e8b21f775c8204f3095bf074afdb0b70cb5e6c2f72a65
 0x0055FBC2	0x0055FBE0	30	lv_obj_set_style_transform_scale	g2/src/apollo-main/ui/a-47-navigation-lv-inlines/navigation_lv_inlines.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0055D31A	157a4f5e48b482c88d8359dafe384b4ba5d47e135f5291d020f380f4a94fabf2
-0x0055FBE0	0x0055FD7E	414	FUN_0055d338		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0055D338	3e92bb692f24caaf7e37ddf2276faf8c8382fdd6de0d1efb95a2f06680520a71
+0x0055FBE0	0x0055FBF2	18	FUN_0055fbe0		Unverified	2.2.10.10: compass-adjacent aggregate split at reviewed leaf/prologue and return	57cf0f1ed7cc7a3298e84fc1405c4fb0aad6e6d3027a4ff4e57829238a91a1b9
+0x0055FBF2	0x0055FC56	100	FUN_0055fbf2		Unverified	2.2.10.10: compass-adjacent aggregate split at reviewed leaf/prologue and return	756cbbbd88e65f032bdec448e0baa4d813d10a05d8299375c4f03761595bcba9
+0x0055FC56	0x0055FD7E	296	FUN_0055fc56		Unverified	2.2.10.10: compass-adjacent aggregate split at reviewed leaf/prologue and return	865e388615b6e2c47f73bcce03c57966841c17507e398414658f1679697e8588
 0x0055FD7E	0x0055FE06	136	StartIMUCompassFunc	g2-navigation-ui	Strong	2.2.10.10: changed-const from 2.2.9.22 0x0055D4D6 sim 0.980	81325070393d8c7e1d78da451da63e5d8d8d2ef656799d5c62dea1566fd5a8b4
 0x0055FE06	0x0055FE70	106	StopIMUCompassFunc	g2-navigation-ui	Strong	2.2.10.10: changed-const from 2.2.9.22 0x0055D55E sim 0.973	b38eaf5ba4ac35aa326f61df38fd83bd589c6a5ba6700132253ce70416caaa15
 0x0055FE70	0x0055FE90	32	color_to_gray	g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_max_map.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0055D5C8	83fb93a3523d3bb00c78aab03e65dbc244702892241b394e8d67bdcc8bac45b2

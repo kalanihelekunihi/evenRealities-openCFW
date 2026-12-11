@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "Three boundaries in 2.2.10.10 compass-adjacent aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x0055FBE0",
+    "end": "0x0055FD7E",
+    "name": "FUN_0055d338",
+    "stock_sha256": "3e92bb692f24caaf7e37ddf2276faf8c8382fdd6de0d1efb95a2f06680520a71"
+  },
+  "spans": [
+    {
+      "start": "0x0055FBE0",
+      "end": "0x0055FBF2",
+      "return_at": "0x0055FBF0",
+      "stock_sha256": "57cf0f1ed7cc7a3298e84fc1405c4fb0aad6e6d3027a4ff4e57829238a91a1b9"
+    },
+    {
+      "start": "0x0055FBF2",
+      "end": "0x0055FC56",
+      "return_at": "0x0055FC54",
+      "stock_sha256": "756cbbbd88e65f032bdec448e0baa4d813d10a05d8299375c4f03761595bcba9"
+    },
+    {
+      "start": "0x0055FC56",
+      "end": "0x0055FD7E",
+      "return_at": "0x0055FD7C",
+      "stock_sha256": "865e388615b6e2c47f73bcce03c57966841c17507e398414658f1679697e8588"
+    }
+  ],
+  "review": [
+    "0x0055FBE0 is a twelve-byte leaf that compares its input with 7 and 4, selects a Boolean, and returns with BX LR at 0x0055FBF0.",
+    "0x0055FBF2 and 0x0055FC56 have independent push prologues and returns at 0x0055FC54 and 0x0055FD7C. The heuristic port recognized both starts; the maintained table grouped all three.",
+    "StartIMUCompassFunc begins at the next entry 0x0055FD7E."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local split does not establish whole-image function or pseudocode completeness."
+  ]
+}

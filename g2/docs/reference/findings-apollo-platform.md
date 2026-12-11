@@ -530,6 +530,12 @@ The heuristic recognized only one internal prologue at `0x005167BE`.
 All seven now have stock-hashed ranges with their data tails retained.
 [2.2.10.10 health/watchface boundary review](../../evidence/g2-apollo-221010-health-watchface-boundary-review.json)
 
+The 2.2.10.10 compass-adjacent row
+`0x0055FBE0..0x0055FD7E` contains a twelve-byte Boolean leaf and
+two push/return functions. Three separate stock-hashed ranges now
+precede `StartIMUCompassFunc`.
+[2.2.10.10 compass-adjacent boundary review](../../evidence/g2-apollo-221010-compass-adjacent-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
