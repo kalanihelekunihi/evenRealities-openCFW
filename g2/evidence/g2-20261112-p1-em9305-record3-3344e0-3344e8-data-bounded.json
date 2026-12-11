@@ -1,0 +1,46 @@
+{
+  "basis": [
+    "The reconstructed table identifies eight level-indexed packet defaults.",
+    "Its initializer reproduces the locked bytes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 8
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_packet_default_table_3344e0.c",
+      "sha256": "53ea610cff78ad2a4a417d586b15afbfd125ed6aadcf73895ce623fdee585743"
+    }
+  },
+  "limits": [
+    "Direct caller indexing is documented in source; computed reachability and caller pseudocode review remain open.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 8,
+      "layout": "packet_default_level_lookup_u8_8",
+      "record3_span": [
+        205024,
+        205032
+      ],
+      "runtime_span": [
+        "0x3344e0",
+        "0x3344e8"
+      ],
+      "sha256": "9f80eeac8bf6c54d19161f08b3130fa99e01c86b67664252161593863ce39121"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
