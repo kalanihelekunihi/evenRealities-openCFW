@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound PCM22 transition 23 and three terminal BX LR halfwords in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x00429F68",
+    "end_exclusive": "0x0042A036",
+    "bytes": 206,
+    "body": {
+      "start": "0x00429F68",
+      "end_exclusive": "0x0042A030",
+      "bytes": 200,
+      "sha256": "53fbe031650f54cf8fe8780a19b8c44a0a09de210cf6429f1bca9f2a63031395",
+      "sequential_thumb_mclass_instructions": 74,
+      "first_instruction": "0x00429F68 push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+      "terminal_instruction": "0x0042A02C pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+      "historical_manual_binding": {
+        "source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_selector23_native/pcm22_sequence23.c",
+        "symbol": "opencfw_spot_pcm22_transition23"
+      }
+    },
+    "trailing_bx_lr_halfwords": [
+      {
+        "address": "0x0042A030",
+        "bytes_hex": "7047",
+        "decode": "BX LR",
+        "reachability": "open"
+      },
+      {
+        "address": "0x0042A032",
+        "bytes_hex": "7047",
+        "decode": "BX LR",
+        "reachability": "open"
+      },
+      {
+        "address": "0x0042A034",
+        "bytes_hex": "7047",
+        "decode": "BX LR",
+        "reachability": "open"
+      }
+    ]
+  },
+  "limits": [
+    "The three trailing halfwords decode as BX LR but have no bounded direct BL or aligned odd-Thumb pointer in the current scans; their role and reachability remain open.",
+    "The historical C binding is candidate context, not a frozen corpus or source byte-equality claim.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
