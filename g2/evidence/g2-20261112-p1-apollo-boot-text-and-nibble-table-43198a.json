@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked Apollo bootloader string-bearing gaps and bounded 50-byte nibble lookup near 0x00431E70",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "string_spans": [
+    {
+      "start": "0x0043198A",
+      "end_exclusive": "0x00431E38",
+      "bytes": 1198,
+      "sha256": "440bff5bdc8c73b59d095d540cd8ee03a0962544cbb772a6b0dac61b6cc8bc57",
+      "nul_bytes": 55,
+      "nonempty_ascii_segments": 21,
+      "first_nonempty_preview": "Error switching to high performance mode. error num = %d\r\n",
+      "last_nonempty_preview": "!block_is_free(block) && \"block already marked as free\""
+    },
+    {
+      "start": "0x00431EA4",
+      "end_exclusive": "0x00432910",
+      "bytes": 2668,
+      "sha256": "bb90e14725f35a18fca7acf3dbbd49972485e3fd50f45f34b50f28c5b9daafc1",
+      "nul_bytes": 131,
+      "nonempty_ascii_segments": 56,
+      "first_nonempty_preview": "Error - reservation of the ADC instance failed.\n",
+      "last_nonempty_preview": "next && \"next physical block can't be null\""
+    }
+  ],
+  "lookup": {
+    "start": "0x00431E70",
+    "end_exclusive": "0x00431EA2",
+    "bytes": 50,
+    "sha256": "eec288afd4c4718fd828dcd3fc872415da36c37a28fc073baec9d5694121a51c",
+    "bytes_hex": "0011213141516171423352626272725344636354547364646455747474656575757575756676767676767677777777777777",
+    "following_zero_bytes": {
+      "start": "0x00431EA2",
+      "end_exclusive": "0x00431EA4",
+      "bytes_hex": "0000"
+    },
+    "reference": {
+      "literal_word": "0x0042758C",
+      "literal_value": "0x00431E70",
+      "load_instruction": "0x004270C8 LDR.W r1,[pc,#0x4c0]",
+      "index_bound": "0x004270C0 CMP r0,#0x32; 0x004270C2 BLO",
+      "byte_lookup": "0x004270CC LDRB.W r8,[r1,r0]",
+      "low_nibble": "0x004270D0 ANDS r5,r8,#0x0f",
+      "high_nibble": "0x004270D8 LSRS.W r8,r8,#4"
+    }
+  },
+  "counts": {
+    "ascii_string_spans": 2,
+    "ascii_or_separator_bytes": 3866,
+    "nonempty_ascii_segments": 77,
+    "lookup_bytes": 50,
+    "zero_fill_bytes": 2
+  },
+  "limits": [
+    "String spans include NUL separators, leading zero bytes and CR/LF; they are not described as uniformly printable.",
+    "The 50-byte table is proven as an indexed nibble source for the bounded local consumer; other consumers and product semantics remain open.",
+    "This is local byte-role evidence, not all bootloader coverage, G1 admission, source C or rebuilt simulator boot."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
