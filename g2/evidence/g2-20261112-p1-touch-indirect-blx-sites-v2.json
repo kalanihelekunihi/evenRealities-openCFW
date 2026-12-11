@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Versioned bounded source-context inventory for all 41 register-target Thumb BLX sites in historical touch function ranges",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300",
+    "raw_bytes": 34432
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/touch/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "a53692ad327c4d96e08047b502fcb18e34731790ae4d6651620de3797fad3330"
+  },
+  "method": "Disassemble every historical range independently in Thumb mode; retain register-target BLX sites, with source bytes and historical owner. This is an inventory, not a call-target solution.",
+  "counts": {
+    "register_target_blx_sites": 41,
+    "sites_with_bounded_source_context": 41,
+    "new_source_contexts_in_this_version": 27,
+    "sites_without_bounded_source_context": 0,
+    "independent_target_set_reviews": 0
+  },
+  "rows": [
+    {
+      "address": "0x000033F8",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000033E0",
+      "historical_owner_name": "FUN_000033e0",
+      "bounded_context": "Guarded weak CRT hook reads zero literal at 0x3404; BLX skipped.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x00003488",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00003464",
+      "historical_owner_name": "touch_runtime_0164_reset_entry",
+      "bounded_context": "Guarded reset weak hook reads zero literal at 0x34BC; BLX skipped.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x00003490",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00003464",
+      "historical_owner_name": "touch_runtime_0164_reset_entry",
+      "bounded_context": "Guarded reset startup hook reads Thumb pointer 0x4669 at 0x34C0; BLX calls existing 0x4668 wrapper.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x00005FC2",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00005FBA",
+      "historical_owner_name": "touch_sub_2cba",
+      "bounded_context": "The 0x7218/0x721A producer installs Thumb pointer 0x6781 into internal context +0x10; 0x5FBE/0x5FC0 load this slot before BLX. See g2-20261112-p1-touch-capsense-isr-slot-route.json.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x0000616C",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000614C",
+      "historical_owner_name": "touch_sub_2e4c",
+      "bounded_context": "Internal context +4 is zeroed in the 0x4C90/0x4C92 initialization path and guarded before this BLX; later writers remain open. See g2-20261112-p1-touch-internal-callback-defaults.json.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x00006758",
+      "bytes_hex": "9047",
+      "instruction": "blx r2",
+      "historical_owner_entry": "0x0000664C",
+      "historical_owner_name": "touch_sub_334c",
+      "bounded_context": "Internal context +0 is zeroed in the 0x4C90/0x4C92 initialization path and guarded before this BLX; later writers remain open. See g2-20261112-p1-touch-internal-callback-defaults.json.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x00006D2A",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00006BD4",
+      "historical_owner_name": "touch_sub_38d4",
+      "bounded_context": "Internal context +0 is zeroed in the 0x4C90/0x4C92 initialization path and guarded before this BLX; later writers remain open. See g2-20261112-p1-touch-internal-callback-defaults.json.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x00006FB2",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00006D74",
+      "historical_owner_name": "touch_sub_3a74",
+      "bounded_context": "Internal context +0 is zeroed by the observed initialization path and checked before this BLX; later writers and context-instance identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-6fb2-callback-default.json"
+    },
+    {
+      "address": "0x00007232",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000071C8",
+      "historical_owner_name": "touch_sub_3ec8",
+      "bounded_context": "Internal context +0x14 is zeroed by the 0x4CBC initialization path and conditionally read before BLX; later writers remain open. See g2-20261112-p1-touch-eoi-callback-default.json.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x00007E56",
+      "bytes_hex": "b047",
+      "instruction": "blx r6",
+      "historical_owner_entry": "0x00007E44",
+      "historical_owner_name": "touch_eeprom_4b44_read_simple",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00007EBA",
+      "bytes_hex": "b847",
+      "instruction": "blx r7",
+      "historical_owner_entry": "0x00007EA4",
+      "historical_owner_name": "CheckRanges",
+      "bounded_context": "EEPROM provider table +0x2C initialized to Thumb pointer 0x000047AB (0x000047AA); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00007EDC",
+      "bytes_hex": "c047",
+      "instruction": "blx r8",
+      "historical_owner_entry": "0x00007EA4",
+      "historical_owner_name": "CheckRanges",
+      "bounded_context": "EEPROM provider table +0x1C initialized to Thumb pointer 0x000047B1 (0x000047B0); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00007EEE",
+      "bytes_hex": "a047",
+      "instruction": "blx r4",
+      "historical_owner_entry": "0x00007EA4",
+      "historical_owner_name": "CheckRanges",
+      "bounded_context": "EEPROM provider table +0x18 initialized to Thumb pointer 0x00004811 (0x00004810); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00007F1E",
+      "bytes_hex": "b847",
+      "instruction": "blx r7",
+      "historical_owner_entry": "0x00007F08",
+      "historical_owner_name": "touch_eeprom_4c08_write_range",
+      "bounded_context": "EEPROM provider table +0x2C initialized to Thumb pointer 0x000047AB (0x000047AA); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00007F40",
+      "bytes_hex": "c047",
+      "instruction": "blx r8",
+      "historical_owner_entry": "0x00007F08",
+      "historical_owner_name": "touch_eeprom_4c08_write_range",
+      "bounded_context": "EEPROM provider table +0x1C initialized to Thumb pointer 0x000047B1 (0x000047B0); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00007F52",
+      "bytes_hex": "a047",
+      "instruction": "blx r4",
+      "historical_owner_entry": "0x00007F08",
+      "historical_owner_name": "touch_eeprom_4c08_write_range",
+      "bounded_context": "EEPROM provider table +0x18 initialized to Thumb pointer 0x00004811 (0x00004810); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00008180",
+      "bytes_hex": "b847",
+      "instruction": "blx r7",
+      "historical_owner_entry": "0x0000814C",
+      "historical_owner_name": "CopyHistoricData",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x000081DC",
+      "bytes_hex": "c047",
+      "instruction": "blx r8",
+      "historical_owner_entry": "0x0000814C",
+      "historical_owner_name": "CopyHistoricData",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x0000825E",
+      "bytes_hex": "a847",
+      "instruction": "blx r5",
+      "historical_owner_entry": "0x00008220",
+      "historical_owner_name": "touch_eeprom_4f20_validate",
+      "bounded_context": "EEPROM provider table +0x28 initialized to Thumb pointer 0x00004791 (0x00004790); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00008298",
+      "bytes_hex": "9047",
+      "instruction": "blx r2",
+      "historical_owner_entry": "0x0000828C",
+      "historical_owner_name": "touch_eeprom_4f8c_geometry",
+      "bounded_context": "EEPROM provider table +0x08 initialized to Thumb pointer 0x00004785 (0x00004784); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x000083B8",
+      "bytes_hex": "d847",
+      "instruction": "blx fp",
+      "historical_owner_entry": "0x000082E0",
+      "historical_owner_name": "touch_eeprom_4fe0_read_extended",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00008504",
+      "bytes_hex": "c047",
+      "instruction": "blx r8",
+      "historical_owner_entry": "0x000082E0",
+      "historical_owner_name": "touch_eeprom_4fe0_read_extended",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00008590",
+      "bytes_hex": "d047",
+      "instruction": "blx sl",
+      "historical_owner_entry": "0x00008554",
+      "historical_owner_name": "em_eeprom_row_read_helper",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00008660",
+      "bytes_hex": "a047",
+      "instruction": "blx r4",
+      "historical_owner_entry": "0x000085D4",
+      "historical_owner_name": "ReadSimpleMode",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x0000877C",
+      "bytes_hex": "c847",
+      "instruction": "blx sb",
+      "historical_owner_entry": "0x00008680",
+      "historical_owner_name": "em_eeprom_extended_read_row_helper",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00008948",
+      "bytes_hex": "d047",
+      "instruction": "blx sl",
+      "historical_owner_entry": "0x0000890C",
+      "historical_owner_name": "touch_eeprom_560c_write_row",
+      "bounded_context": "EEPROM provider table +0x14 initialized to Thumb pointer 0x00004861 (0x00004860); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x000089BC",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000898C",
+      "historical_owner_name": "touch_eeprom_568c_initialize",
+      "bounded_context": "EEPROM provider table +0x0C initialized to Thumb pointer 0x00004789 (0x00004788); later table/context writes and runtime reachability remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json"
+    },
+    {
+      "address": "0x00009358",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00009344",
+      "historical_owner_name": "SlaveHandleHsMode",
+      "bounded_context": "SCB I2C context +0x4C; observed startup state zero_after_init. Later registration/writes and caller context identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json"
+    },
+    {
+      "address": "0x0000939A",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00009344",
+      "historical_owner_name": "SlaveHandleHsMode",
+      "bounded_context": "SCB I2C context +0x4C; observed startup state zero_after_init. Later registration/writes and caller context identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json"
+    },
+    {
+      "address": "0x00009460",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000093C4",
+      "historical_owner_name": "SlaveHandleStop",
+      "bounded_context": "SCB I2C context +0x44; observed startup state registered_0x3701. Later registration/writes and caller context identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json"
+    },
+    {
+      "address": "0x00009528",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x00009510",
+      "historical_owner_name": "SlaveHandleAck",
+      "bounded_context": "SCB I2C context +0x44; observed startup state registered_0x3701. Later registration/writes and caller context identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json"
+    },
+    {
+      "address": "0x000095EE",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000095B8",
+      "historical_owner_name": "SlaveHandleAddress",
+      "bounded_context": "SCB I2C context +0x44; observed startup state registered_0x3701. Later registration/writes and caller context identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json"
+    },
+    {
+      "address": "0x00009698",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000095B8",
+      "historical_owner_name": "SlaveHandleAddress",
+      "bounded_context": "SCB I2C context +0x48; observed startup state zero_after_init. Later registration/writes and caller context identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json"
+    },
+    {
+      "address": "0x00009818",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000097FC",
+      "historical_owner_name": "SlaveHandleDataTransmit",
+      "bounded_context": "SCB I2C context +0x44; observed startup state registered_0x3701. Later registration/writes and caller context identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json"
+    },
+    {
+      "address": "0x000098E8",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x000097FC",
+      "historical_owner_name": "SlaveHandleDataTransmit",
+      "bounded_context": "SCB I2C context +0x44; observed startup state registered_0x3701. Later registration/writes and caller context identity remain open.",
+      "bounded_context_source": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json"
+    },
+    {
+      "address": "0x0000A4BA",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A444",
+      "historical_owner_name": "Cy_SysPm_ExecuteCallback",
+      "bounded_context": "Generic SysPm descriptor dispatch; the registered application descriptor at RAM 0x200004CC has callback Thumb pointer 0x3621 as a possible target. Other descriptors and conditions remain open. See g2-20261112-p1-touch-app-pm-dispatch-route.json.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x0000A512",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A444",
+      "historical_owner_name": "Cy_SysPm_ExecuteCallback",
+      "bounded_context": "Generic SysPm descriptor dispatch; the registered application descriptor at RAM 0x200004CC has callback Thumb pointer 0x3621 as a possible target. Other descriptors and conditions remain open. See g2-20261112-p1-touch-app-pm-dispatch-route.json.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x0000A610",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A5F4",
+      "historical_owner_name": "Cy_SysTick_ServiceCallbacks",
+      "bounded_context": "Stock initialization clears five callback words at RAM 0x20000F40; touch setup installs Thumb pointer 0x35E5 into slot zero, and service indexes the same table before BLX. Later writes and other slots remain open; see g2-20261112-p1-touch-systick-slot0-route.json.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x0000A9C4",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A9AC",
+      "historical_owner_name": "exit_wrapper",
+      "bounded_context": "Exit stdio handler pointer in BSS RAM 0x20000F54; reset zeroes the slot, later writes remain outside this bounded check.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x0000AA0C",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A9E4",
+      "historical_owner_name": "__libc_init_array",
+      "bounded_context": "C runtime preinit-array callback route; stock preinit bounds are equal at RAM 0x2000087C, so reset has zero entries to call.",
+      "bounded_context_source": "predecessor_inventory"
+    },
+    {
+      "address": "0x0000AA16",
+      "bytes_hex": "9847",
+      "instruction": "blx r3",
+      "historical_owner_entry": "0x0000A9E4",
+      "historical_owner_name": "__libc_init_array",
+      "bounded_context": "C runtime init-array callback route; stock copied init-array pointer targets frame_dummy at 0x3434. The separate fini-array pointer targets __do_global_dtors_aux.",
+      "bounded_context_source": "predecessor_inventory"
+    }
+  ],
+  "limits": [
+    "A bounded source context is not a globally closed runtime target set.",
+    "Later writes, caller state, context identity, computed branches and vectors remain open.",
+    "The historical function ranges exclude at least the separately documented 0x33D0 CRT BLX; this is not whole-image indirect-call completeness.",
+    "No G1 or P2 pseudocode-completeness admission follows."
+  ],
+  "known_current_symbol_site_outside_historical_census": {
+    "address": "0x000033D0",
+    "classification": "guarded weak CRT hook reads zero literal at 0x33DC; BLX skipped",
+    "evidence": "g2/evidence/g2-20261112-p1-touch-crt-indirect-literals.json"
+  },
+  "predecessor": {
+    "path": "g2/evidence/g2-20261112-p1-touch-indirect-blx-sites.json",
+    "sha256": "4427cc4ccf1b2846e40e22796dfc11666e53f6652a77d85dab816b6c02d9b949"
+  },
+  "new_route_evidence": {
+    "default": {
+      "path": "g2/evidence/g2-20261112-p1-touch-6fb2-callback-default.json",
+      "sha256": "f01287c41094520629c6f5c26667646cfc0464f206dc60ecbb2bd32a83e56867"
+    },
+    "i2c": {
+      "path": "g2/evidence/g2-20261112-p1-touch-i2c-callback-slot-routes.json",
+      "sha256": "88d1a0cb978bbbd65c64548693e42aa2df28febddd1e0dc26edcf50aa86b6248"
+    },
+    "eeprom": {
+      "path": "g2/evidence/g2-20261112-p1-touch-eeprom-indirect-targets.json",
+      "sha256": "70731a5549e761ecf0724d3048550f0e1cdf6921326fa70d8f840e6154583123"
+    }
+  }
+}
