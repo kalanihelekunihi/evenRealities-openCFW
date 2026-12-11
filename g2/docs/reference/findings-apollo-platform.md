@@ -577,6 +577,13 @@ was mapped. All spans have release-specific stock hashes. The role
 correlation is inferred and does not prove byte-identical C output.
 [Compressed-log flush split](../../evidence/g2-apollo-compress-log-flush-split.json)
 
+The 2.3.2.14 flush region moved to `0x0043CFC2..0x0043D410`.
+Twelve Thumb entries replace four broad candidates and the intervening
+gaps. Eleven follow the prior release's flush routine order; the new
+22-byte entry at `0x0043CFC2` calls the urgent flush kick but has no
+established source role. It remains anonymous.
+[2.3.2.14 compressed-log flush split](../../evidence/g2-apollo-23214-compress-log-flush-split.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

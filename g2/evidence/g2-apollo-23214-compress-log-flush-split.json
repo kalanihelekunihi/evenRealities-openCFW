@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scope": "2.3.2.14 stock Apollo compressed-log flush region",
+  "release": "2.3.2.14",
+  "image_base": "0x00438000",
+  "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+  "source": "g2/src/apollo-main/system/log/p-03-compress-log/compress_log_core.c",
+  "rows": [
+    {
+      "start": "0x0043CFC2",
+      "end": "0x0043CFD8",
+      "return_at": "0x0043CFD6",
+      "name": "FUN_0043cfc2",
+      "stock_sha256": "c3ace6d788f669886061d8c49fd7ce8e5f45f73a1013e659f7abba7fdba7cb8f"
+    },
+    {
+      "start": "0x0043CFD8",
+      "end": "0x0043D0DC",
+      "return_at": "0x0043D0D8",
+      "name": "compress_log_drain_43d0f6",
+      "stock_sha256": "945971433443feed1e399186a225c344636a00360c0a56bd9f500c1fca8fcd7a"
+    },
+    {
+      "start": "0x0043D0DC",
+      "end": "0x0043D10E",
+      "return_at": "0x0043D10A",
+      "name": "compress_log_drain_owned_43d1da",
+      "stock_sha256": "5a97cda4f35612d76e12e6d51802cdcbe459d487cdc594d7f0c5549cd3e99942"
+    },
+    {
+      "start": "0x0043D10E",
+      "end": "0x0043D12C",
+      "return_at": "0x0043D128",
+      "name": "compress_log_flush_timer_kick_43d20c",
+      "stock_sha256": "c302310e3882fb46058a03e28c7328a70ca4177aff4c1750108b808e13751ada"
+    },
+    {
+      "start": "0x0043D12C",
+      "end": "0x0043D13E",
+      "return_at": "0x0043D13C",
+      "name": "compress_log_flush_timer_cb_43d228",
+      "stock_sha256": "f122c2db616a11c39f6dac24c51656a66d9ce17684de3069f6e3031c600a1087"
+    },
+    {
+      "start": "0x0043D13E",
+      "end": "0x0043D1CE",
+      "return_at": "0x0043D1CC",
+      "name": "compress_log_flush_request_43d23a",
+      "stock_sha256": "2dff71cfc1e3089e2b6e16df3f970a89017f1e7687baa8d9c184b314b21d8261"
+    },
+    {
+      "start": "0x0043D1CE",
+      "end": "0x0043D1D8",
+      "return_at": "0x0043D1D6",
+      "name": "compress_log_flush_kick_43d2ca",
+      "stock_sha256": "0f05ed9248634723673e1a8865ebf7cdc8e389a4cc4ae2b198de56fa5c7cccd9"
+    },
+    {
+      "start": "0x0043D1D8",
+      "end": "0x0043D1E2",
+      "return_at": "0x0043D1E0",
+      "name": "compress_log_flush_kick_urgent_43d2d4",
+      "stock_sha256": "7f6684e6f62eb5b5bf9ad446c48fc543b48784ccfdf9924f887bfb11cc7b8924"
+    },
+    {
+      "start": "0x0043D1E2",
+      "end": "0x0043D244",
+      "return_at": "0x0043D242",
+      "name": "compress_log_flush_wait_43d2de",
+      "stock_sha256": "4dbfbbb7f221019ab91e9b02ef9840d99ea34ca3fdca845bf7b4fee6f29d746c"
+    },
+    {
+      "start": "0x0043D244",
+      "end": "0x0043D254",
+      "return_at": "0x0043D252",
+      "name": "compress_log_flush_and_wait_43d360",
+      "stock_sha256": "96069a89be368a8fedf00d2e6f4c8d26c649ea2e9c2ae9fdc3e9d8a6c1f5bd00"
+    },
+    {
+      "start": "0x0043D254",
+      "end": "0x0043D338",
+      "return_at": "0x0043D31E",
+      "name": "compress_log_flush_commit_43d370",
+      "stock_sha256": "0416429b76b5b1aaa3b73e9d19b61642f91f7611b8a5fc66adf810944d8cb8fa"
+    },
+    {
+      "start": "0x0043D338",
+      "end": "0x0043D410",
+      "return_at": "0x0043D402",
+      "name": "compress_log_flush_step_43d45c",
+      "stock_sha256": "d95d61493a172981585b7e2c7ddb3c068c8e43dfcce77573f73e9b7d78d34ee3"
+    }
+  ],
+  "basis": [
+    "Each listed start decodes as a Thumb push prologue and has a pop-to-PC return at the recorded address.",
+    "The eleven entries after 0x0043CFC2 correspond in order and calling shape to the source-backed flush routines in 2.3.0.24.",
+    "The first 22-byte entry calls the urgent flush kick but has no established source role; it retains an anonymous name.",
+    "Literal tails stay within the preceding function span."
+  ],
+  "limit": "Local stock-image boundary and inferred role mapping, not whole-image pseudocode coverage or byte-identical C."
+}
