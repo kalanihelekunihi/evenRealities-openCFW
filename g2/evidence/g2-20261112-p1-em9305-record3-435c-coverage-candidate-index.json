@@ -1,0 +1,46 @@
+{
+  "artifacts": {
+    "bounded_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-435c-bounded.json",
+      "sha256": "3349adb719594838a366f79b4bf87db3d6dd031225c9b6fec31b128281b65c14"
+    },
+    "callee.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-435c-candidate-001/001/callee.objdump.txt",
+      "sha256": "c40aede0697c6277b8ab1443a62d5c118fd83879b1eb27859094d3f869b5a702"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-046/001/classify.py",
+      "sha256": "342c45aeb411ca033bf5e9ca5371f14c3b326d90cf853fec6403aa3974f598e1"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-046/001/coverage-draft.jsonl",
+      "sha256": "1a0e6650365bfc577076d672e454f2a2d58527eff017fc749a64ff0130e7e2a3"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-046/001/receipt.json",
+      "sha256": "4442488f7c8f9495f79a9f7516e0d8cbdb3954ddce032e1c5f4cad55a2d35627"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-435c-candidate-001/001/reproduce.py",
+      "sha256": "1130018b81b13a2194c900e13dcea664d1fa206f7e07f1f075b283b5d6eb3d3e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 20,
+    "coverage_rows": 269,
+    "instruction_rows": 9,
+    "record3_candidate_code_bytes_total": 2000
+  },
+  "limits": [
+    "Forward-copy callee and exact C equivalence remain open.",
+    "Independent classification, complete record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 0x31435c default INI copy callback and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

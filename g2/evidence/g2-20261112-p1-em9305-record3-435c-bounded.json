@@ -1,0 +1,111 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x31435c",
+      "--stop-address=0x314370",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03",
+    "route_evidence_sha256": "64dfc14d7b62218246f9941a4e588bdd47f8b6cae207ebf9d4d4b02fa0c94950"
+  },
+  "limits": [
+    "Forward-copy callee at 0x332fc4 and exact C equivalence remain open.",
+    "Independent classification, runtime selection and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x31435c",
+        "bytes": "e4c2",
+        "instruction": "enter_s\t[r13-r14,blink]"
+      },
+      {
+        "address": "0x31435e",
+        "bytes": "2845",
+        "instruction": "mov_s\tr13,r1"
+      },
+      {
+        "address": "0x314360",
+        "bytes": "0041",
+        "instruction": "mov_s\tr1,r0"
+      },
+      {
+        "address": "0x314362",
+        "bytes": "4040",
+        "instruction": "mov_s\tr0,r2"
+      },
+      {
+        "address": "0x314364",
+        "bytes": "a142",
+        "instruction": "mov_s\tr2,r13"
+      },
+      {
+        "address": "0x314366",
+        "bytes": "620c600f",
+        "instruction": "bl.d\t126048\t;0x332fc4"
+      },
+      {
+        "address": "0x31436a",
+        "bytes": "6846",
+        "instruction": "mov_s\tr14,r3"
+      },
+      {
+        "address": "0x31436c",
+        "bytes": "a0a6",
+        "instruction": "st_s\tr13,[r14,0]"
+      },
+      {
+        "address": "0x31436e",
+        "bytes": "c4c6",
+        "instruction": "leave_s\t[r13-r14,blink,pcl]"
+      }
+    ],
+    "candidate_code_bytes": 20,
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-435c-candidate-001/001/callee.objdump.txt",
+      "sha256": "c40aede0697c6277b8ab1443a62d5c118fd83879b1eb27859094d3f869b5a702"
+    },
+    "indirect_route": {
+      "callback_invoked_at": "0x30effe",
+      "callback_loaded_at": "0x30ef76",
+      "register": "r14"
+    },
+    "instruction_rows": 9,
+    "next_prologue": "0x314370",
+    "package_span": [
+      74624,
+      74644
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x314366",
+        "to": "0x332fc4"
+      }
+    ],
+    "record3_offsets": [
+      73564,
+      73584
+    ],
+    "runtime_span": [
+      "0x31435c",
+      "0x314370"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 0x31435c default INI copy callback.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
