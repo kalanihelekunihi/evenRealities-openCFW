@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "scope": "float_remainder_bits and roundf boundary in five stock G2 releases",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "version": "2.2.6.10",
+      "image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+      "former_row": {
+        "start": "0x00577C4C",
+        "end": "0x00577D08",
+        "size": "212",
+        "stock_sha256": ""
+      },
+      "corrected_span": {
+        "start": "0x00577C4C",
+        "end": "0x00577D08",
+        "return_at": "0x00577D06",
+        "stock_sha256": "ff20237ba9b23265bd26ba43b7f4e8c0cd61a5801f94499a53115c0f3b427a94"
+      },
+      "roundf_entry": "0x00577D08"
+    },
+    {
+      "version": "2.2.7.14",
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "former_row": {
+        "start": "0x0057D018",
+        "end": "0x0057D0EC",
+        "size": "212",
+        "stock_sha256": "399e695bca7725dc01e3a80c63925458d57876d2bcee53fafd465dbda833a1e7"
+      },
+      "corrected_span": {
+        "start": "0x0057D018",
+        "end": "0x0057D0D4",
+        "return_at": "0x0057D0D2",
+        "stock_sha256": "ff20237ba9b23265bd26ba43b7f4e8c0cd61a5801f94499a53115c0f3b427a94"
+      },
+      "roundf_entry": "0x0057D0D4"
+    },
+    {
+      "version": "2.2.8.4",
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "former_row": {
+        "start": "0x0057D03C",
+        "end": "0x0057D110",
+        "size": "212",
+        "stock_sha256": "399e695bca7725dc01e3a80c63925458d57876d2bcee53fafd465dbda833a1e7"
+      },
+      "corrected_span": {
+        "start": "0x0057D03C",
+        "end": "0x0057D0F8",
+        "return_at": "0x0057D0F6",
+        "stock_sha256": "ff20237ba9b23265bd26ba43b7f4e8c0cd61a5801f94499a53115c0f3b427a94"
+      },
+      "roundf_entry": "0x0057D0F8"
+    },
+    {
+      "version": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "former_row": {
+        "start": "0x005903F0",
+        "end": "0x005904C4",
+        "size": "212",
+        "stock_sha256": "399e695bca7725dc01e3a80c63925458d57876d2bcee53fafd465dbda833a1e7"
+      },
+      "corrected_span": {
+        "start": "0x005903F0",
+        "end": "0x005904AC",
+        "return_at": "0x005904AA",
+        "stock_sha256": "ff20237ba9b23265bd26ba43b7f4e8c0cd61a5801f94499a53115c0f3b427a94"
+      },
+      "roundf_entry": "0x005904AC"
+    },
+    {
+      "version": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "former_row": {
+        "start": "0x00592FF4",
+        "end": "0x005930C8",
+        "size": "212",
+        "stock_sha256": "399e695bca7725dc01e3a80c63925458d57876d2bcee53fafd465dbda833a1e7"
+      },
+      "corrected_span": {
+        "start": "0x00592FF4",
+        "end": "0x005930B0",
+        "return_at": "0x005930AE",
+        "stock_sha256": "ff20237ba9b23265bd26ba43b7f4e8c0cd61a5801f94499a53115c0f3b427a94"
+      },
+      "roundf_entry": "0x005930B0"
+    }
+  ],
+  "review": [
+    "float_remainder_bits has a terminal bx lr at the byte immediately before the roundf entry.",
+    "roundf starts with vmov r0, s0, and has its own return; later release rows formerly overlapped it.",
+    "The locked 2.2.6.10 row already ended at the right address but carried a stale copied size."
+  ],
+  "limits": [
+    "This local boundary correction does not establish complete floating-point function coverage."
+  ]
+}

@@ -6790,7 +6790,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0057CEC8	0x0057D000	312	touch_set_base_line	platform/product_test/pt_protocol_procsr.c	Strong	2.2.7.14: changed-const from 2.2.6.10 0x00577AFC sim 0.547	9be8ad2ff1576541e736af77ec5281f8ea3195f13b30a8e93fb4b02392a8ba8f
 0x0057D000	0x0057D008	8	math_errno_domain_set_veneer	IAR linker veneer	Inferred	2.2.7.14: moved from 2.2.6.10 0x00577C34	7ec940b8e7e7fa4e07efb4baa74bd2ad0a2a518bf3c43b657e8c5e861e3a47aa
 0x0057D008	0x0057D018	16	fmodf	IAR dlib float math (xxsin/xxatan family)	Strong	2.2.7.14: moved from 2.2.6.10 0x00577C3C	85ee2ba6a57b18253f0503ab43d1a87345f4afd32574d6c2c51f037847868d38
-0x0057D018	0x0057D0EC	212	float_remainder_bits	g2/src/apollo-main/ui/lvgl/display-lv/display_lv_init_children.c	Strong	2.2.7.14: moved from 2.2.6.10 0x00577C4C	399e695bca7725dc01e3a80c63925458d57876d2bcee53fafd465dbda833a1e7
+0x0057D018	0x0057D0D4	188	float_remainder_bits	g2/src/apollo-main/ui/lvgl/display-lv/display_lv_init_children.c	Strong	2.2.7.14: reviewed terminal BX LR and distinct roundf entry	ff20237ba9b23265bd26ba43b7f4e8c0cd61a5801f94499a53115c0f3b427a94
 0x0057D0D4	0x0057D0E4	16	roundf	IAR runtime	Strong	2.2.7.14: moved from 2.2.6.10 0x00577D08	da866fc4fccf0259dd93fd26bc7447b0f0335ec8275f5cd31b4849a8f6de046b
 0x0057D0E4	0x0057D10C	40	roundf_bits	IAR dlib float math (xxsin/xxatan family)	Strong	2.2.7.14: moved from 2.2.6.10 0x00577D18	aebed9f755ac37e7966dcec1604a58018ee6d52614adba36936aef6cae8dd358
 0x0057D10C	0x0057D11C	16	ceilf	IAR dlib float math (xxsin/xxatan family)	Strong	2.2.7.14: moved from 2.2.6.10 0x00577D40	835331b3678ebbb1f451d5be4f41c76b348cbcabf12bcd1031cf7d774a6c5445

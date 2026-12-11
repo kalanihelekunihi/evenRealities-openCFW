@@ -649,6 +649,12 @@ the thunk with `stoll`, assigned the thunk a copied 166-byte size in two
 releases, or omitted it. All six pairs now have separate stock-hashed rows.
 [Six-release stoll/strtoll boundary review](../../evidence/g2-apollo-six-release-stoll-strtoll-boundary-review.json)
 
+From locked 2.2.6.10 through 2.2.10.10, `float_remainder_bits` ends at
+the `roundf` leaf entry after 188 bytes. Four tables had overlapping
+ends, while the baseline had the correct end with a stale 212-byte size.
+The five corrected rows now match their stock image bytes.
+[Five-release floating-point boundary review](../../evidence/g2-apollo-five-release-float-remainder-roundf-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
