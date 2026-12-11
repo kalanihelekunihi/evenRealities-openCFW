@@ -507,6 +507,13 @@ new `0x004CCC38` body remains unnamed and changed bodies need
 semantic review.
 [2.2.9.22 BLE GATT and stall review](../../evidence/g2-apollo-22922-ble-diag-gatt-stall-review.json)
 
+The 2.2.9.22 semantic state region at
+`0x004B7660..0x004B76F6` contains nine separate getter, setter,
+and flag helpers. Four getters read distinct consecutive RAM cells;
+the maintained table had placed all four names at the first start.
+The first setter gained a logging path and remains inferred.
+[2.2.9.22 semantic state boundary review](../../evidence/g2-apollo-22922-semantic-state-boundary-review.json)
+
 The next interval, `0x004CD018..0x004CD784`, contains four BLE
 diagnostic functions. Stall-end was omitted from the maintained table;
 the buffer-class, flush, and initialization functions were grouped

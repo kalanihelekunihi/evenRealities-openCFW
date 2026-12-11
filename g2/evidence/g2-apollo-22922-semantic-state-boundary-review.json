@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "Nine stock 2.2.9.22 Apollo semantic state and flag helper boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x004B7660",
+      "end": "0x004B7666",
+      "name": "semantic_get_state_20074674",
+      "confidence": "Strong",
+      "stock_sha256": "69a55449146d589bc8d606b8714582e0983e6ffc266665ce881fdc1f54b61f65"
+    },
+    {
+      "start": "0x004B7666",
+      "end": "0x004B766C",
+      "name": "semantic_get_state_20074678",
+      "confidence": "Strong",
+      "stock_sha256": "69a55449146d589bc8d606b8714582e0983e6ffc266665ce881fdc1f54b61f65"
+    },
+    {
+      "start": "0x004B766C",
+      "end": "0x004B7672",
+      "name": "semantic_get_state_2007467c",
+      "confidence": "Strong",
+      "stock_sha256": "2d6fa1b56f61d5382bbff1c8cef72276bc3d7cc0935ad4b140e458f23ae4a0a6"
+    },
+    {
+      "start": "0x004B7672",
+      "end": "0x004B7678",
+      "name": "semantic_get_state_20074680",
+      "confidence": "Strong",
+      "stock_sha256": "2d6fa1b56f61d5382bbff1c8cef72276bc3d7cc0935ad4b140e458f23ae4a0a6"
+    },
+    {
+      "start": "0x004B7678",
+      "end": "0x004B76DE",
+      "name": "semantic_set_state_20074674",
+      "confidence": "Inferred",
+      "stock_sha256": "f4cb3390ecaa4f4acdeb58d9adcd80421e1e7e31eb679f85b5592cc966ea38df"
+    },
+    {
+      "start": "0x004B76DE",
+      "end": "0x004B76E4",
+      "name": "semantic_set_state_20074678",
+      "confidence": "Strong",
+      "stock_sha256": "30e55b64e6957c39952ea49039be511df1f4751a6687508d1e1d25497a60ac24"
+    },
+    {
+      "start": "0x004B76E4",
+      "end": "0x004B76EA",
+      "name": "semantic_set_state_2007467c",
+      "confidence": "Strong",
+      "stock_sha256": "0d27cbde83f0ca6d9c0cb667a0a03f9052227364225c1b1a72b7f1cf584f9394"
+    },
+    {
+      "start": "0x004B76EA",
+      "end": "0x004B76F0",
+      "name": "semantic_get_flag_20074fdc",
+      "confidence": "Strong",
+      "stock_sha256": "af4a9b86630eeac6abf198e048b4e4ab17ee5b2279591033ecb5f6548fbc0d32"
+    },
+    {
+      "start": "0x004B76F0",
+      "end": "0x004B76F6",
+      "name": "semantic_set_state_20074680",
+      "confidence": "Strong",
+      "stock_sha256": "4430233aba487b650a47b77fa1ef7c9e199db092fdd29e60ffaa42876a6132d6"
+    }
+  ],
+  "ram_cells": [
+    "0x2007692C",
+    "0x20076930",
+    "0x20076934",
+    "0x20076938"
+  ],
+  "review": [
+    "Four consecutive six-byte getters at 0x004B7660, 0x004B7666, 0x004B766C, and 0x004B7672 read four distinct contiguous RAM cells. The maintained table duplicated four names at the first address and grouped the other three into a broad row.",
+    "The first setter at 0x004B7678 has a changed logging path and returns at 0x004B76DC. Three six-byte state setters and one flag getter then occupy separate entries through 0x004B76F6.",
+    "The entry order and RAM-cell offsets correspond to the reviewed 2.2.8.4 state/flag helper sequence. Name suffixes retain their earlier reference-cell labels; current physical RAM addresses are listed separately."
+  ],
+  "limits": [
+    "The changed first setter requires complete semantic and pseudocode review.",
+    "This boundary split does not establish complete C source, simulator boot, or hardware behavior."
+  ]
+}
