@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bounded mixed literal and pointer-word span in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x004152BA",
+    "end_exclusive": "0x0041531C",
+    "bytes": 98,
+    "alignment_halfword": {
+      "address": "0x004152BA",
+      "bytes_hex": "0000"
+    },
+    "word_span": {
+      "start": "0x004152BC",
+      "end_exclusive": "0x0041531C",
+      "bytes": 96,
+      "sha256": "d1b2827dfd23e8fce67b1512b0e5bb4eda2d8090905456f4b915bd1b9eeb4839",
+      "aligned_words": 24,
+      "words_with_direct_loads_from_current_symbol_ranges": 18,
+      "direct_load_count": 28,
+      "rows": [
+        {
+          "address": "0x004152BC",
+          "value": "0x20000008",
+          "direct_loads": [
+            "0x004149E8",
+            "0x00414BFA"
+          ]
+        },
+        {
+          "address": "0x004152C0",
+          "value": "0x700FFC00",
+          "direct_loads": [
+            "0x004149F0"
+          ]
+        },
+        {
+          "address": "0x004152C4",
+          "value": "0x00433DF8",
+          "direct_loads": [
+            "0x00414AEC"
+          ]
+        },
+        {
+          "address": "0x004152C8",
+          "value": "0x00433E08",
+          "direct_loads": [
+            "0x00414BBE"
+          ]
+        },
+        {
+          "address": "0x004152CC",
+          "value": "0x00414B65",
+          "direct_loads": [
+            "0x00414BF0"
+          ]
+        },
+        {
+          "address": "0x004152D0",
+          "value": "0x7FF003FF",
+          "direct_loads": [
+            "0x00414C00"
+          ]
+        },
+        {
+          "address": "0x004152D4",
+          "value": "0x00431C78",
+          "direct_loads": [
+            "0x00414C60"
+          ]
+        },
+        {
+          "address": "0x004152D8",
+          "value": "0x00431CB0",
+          "direct_loads": [
+            "0x00414C8A"
+          ]
+        },
+        {
+          "address": "0x004152DC",
+          "value": "0x4FF00000",
+          "direct_loads": [
+            "0x00414CD0",
+            "0x00414E44"
+          ]
+        },
+        {
+          "address": "0x004152E0",
+          "value": "0x00432044",
+          "direct_loads": [
+            "0x00414D40"
+          ]
+        },
+        {
+          "address": "0x004152E4",
+          "value": "0x004340FC",
+          "direct_loads": [
+            "0x00414D7E"
+          ]
+        },
+        {
+          "address": "0x004152E8",
+          "value": "0x00432538",
+          "direct_loads": [
+            "0x00414DEC"
+          ]
+        },
+        {
+          "address": "0x004152EC",
+          "value": "0x00432078",
+          "direct_loads": [
+            "0x00414E08"
+          ]
+        },
+        {
+          "address": "0x004152F0",
+          "value": "0x004332E0",
+          "direct_loads": []
+        },
+        {
+          "address": "0x004152F4",
+          "value": "0x0043170C",
+          "direct_loads": []
+        },
+        {
+          "address": "0x004152F8",
+          "value": "0x004314B0",
+          "direct_loads": []
+        },
+        {
+          "address": "0x004152FC",
+          "value": "0x00433E18",
+          "direct_loads": []
+        },
+        {
+          "address": "0x00415300",
+          "value": "0x004327DC",
+          "direct_loads": []
+        },
+        {
+          "address": "0x00415304",
+          "value": "0x000FFC08",
+          "direct_loads": []
+        },
+        {
+          "address": "0x00415308",
+          "value": "0x004150D9",
+          "direct_loads": [
+            "0x004150EC"
+          ]
+        },
+        {
+          "address": "0x0041530C",
+          "value": "0x0043168C",
+          "direct_loads": [
+            "0x00415162",
+            "0x00415198",
+            "0x004151DC",
+            "0x00415218",
+            "0x0041524E",
+            "0x004152A2"
+          ]
+        },
+        {
+          "address": "0x00415310",
+          "value": "0x00431CE8",
+          "direct_loads": [
+            "0x00415164"
+          ]
+        },
+        {
+          "address": "0x00415314",
+          "value": "0x00431D20",
+          "direct_loads": [
+            "0x0041519A",
+            "0x004151DE",
+            "0x0041521A",
+            "0x00415250"
+          ]
+        },
+        {
+          "address": "0x00415318",
+          "value": "0x00431D58",
+          "direct_loads": [
+            "0x004152A4"
+          ]
+        }
+      ]
+    }
+  },
+  "method": "Decode current bootloader.tsv symbol ranges as Thumb M-class and resolve PC-relative LDR targets as Align(instruction address + 4,4) plus displacement.",
+  "limits": [
+    "Six aligned words lack direct PC-relative loads in the bounded current symbol scan; their byte role and consumers remain open.",
+    "The word at 0x00415308 holds odd Thumb value 0x004150D9 and is directly loaded at 0x004150EC. Its use as an indirect call target is not established here.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
