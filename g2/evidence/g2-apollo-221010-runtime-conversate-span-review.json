@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "Conversate menu event callback heuristic truncation in stock 2.2.10.10",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "reviews": [
+    {
+      "start": "0x005CFF2C",
+      "maintained_end": "0x005D00C0",
+      "heuristic_end": "0x005CFFC2",
+      "return_at": "0x005D004E",
+      "name": "conversate_ui_menu_event_callback",
+      "stock_sha256": "c56e9387903a8269e788803434fabaf2057143c73ddf0ed86738ca4e5a984d67",
+      "finding": "The heuristic end is an lsls within conversate_ui_menu_event_callback; its terminal pop occurs later, before the next maintained function."
+    }
+  ],
+  "limits": [
+    "This review only classifies these local end disagreements."
+  ]
+}

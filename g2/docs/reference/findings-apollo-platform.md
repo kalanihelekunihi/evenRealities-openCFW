@@ -613,6 +613,10 @@ and `TouchUpdateFirmwareCheck` continues beyond `0x0057C410`.
 The maintained rows match their stock bytes.
 [2.2.10.10 heuristic truncation review](../../evidence/g2-apollo-221010-heuristic-truncation-review.json)
 
+The 2.2.10.10 conversate menu event callback likewise continues beyond the
+heuristic end at `0x005CFFC2` to its return at `0x005D004E`.
+[Conversate menu event span review](../../evidence/g2-apollo-221010-runtime-conversate-span-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
