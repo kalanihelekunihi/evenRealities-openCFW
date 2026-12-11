@@ -1,0 +1,44 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-215/001/receipt.json",
+      "sha256": "ad64b3e5c69c82fbbc05271608b51ae22f164ab2b27934b5801e2e22259193d1"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-215/001/classify.py",
+      "sha256": "f74d1bc9d69ba900ac1bfa986d2fef36c1353bf6dc3bd2f0d8eb77519d825346"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-215/001/coverage-draft.jsonl",
+      "sha256": "a115bf99b0113551d732bb2f330b42e869677cb84656ac55074d41f628327680"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-30ea18-30ea90-bounded.json",
+      "sha256": "79398520a8669ff9e744619f05c537ae7d9d6881afb24e99492fc0a1805c5036"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-30ea18-30ea90-001/001/reproduce.py",
+      "sha256": "7296362aaaa76a350bdf364f59517142241b746e04571ad7342a1c5b6c6ede7e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "new_code_candidate_bytes_per_view": 118,
+    "record3_code_candidate_bytes_total": 39040,
+    "rows": 1719
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return and tail branch paths; full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run.",
+    "The conditional path at 0x30ea30 calls out of image; return behavior is unreviewed."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ARC candidates from 0x30ea18 to 0x30ea90 with two-view coverage draft 215.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

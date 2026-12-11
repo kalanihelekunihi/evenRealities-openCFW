@@ -1,0 +1,73 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 118
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return and branch paths; full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "The conditional branch at 0x30ea1c reaches an out-of-image BL at 0x30ea30; its return behavior is unreviewed.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 28,
+      "instruction_count": 10,
+      "record3_span": [
+        50712,
+        50740
+      ],
+      "return_address": "0x30ea2c",
+      "runtime_span": [
+        "0x30ea18",
+        "0x30ea34"
+      ],
+      "sha256": "09ab794b21aa896a9e4990c9dfe414522876dfe862805ccc2380ca51cc634fc2"
+    },
+    {
+      "candidate_bytes": 78,
+      "instruction_count": 28,
+      "record3_span": [
+        50740,
+        50818
+      ],
+      "return_address": "0x30ea80",
+      "runtime_span": [
+        "0x30ea34",
+        "0x30ea82"
+      ],
+      "sha256": "7a1a0c206aae6fc8bda7e9514f3695e9861b3130a6b60fe96c5ad7d9d77380ed"
+    },
+    {
+      "candidate_bytes": 12,
+      "instruction_count": 3,
+      "record3_span": [
+        50820,
+        50832
+      ],
+      "return_address": "0x30ea8c",
+      "runtime_span": [
+        "0x30ea84",
+        "0x30ea90"
+      ],
+      "sha256": "3fb7b623f81425b088596384d9d40537ad5dd9529e30159a68394876983ec38d"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
