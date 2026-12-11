@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "Stock ARC slave connection update dispatcher indexes action pointers at 0x3354c4 and state bytes at 0x335544.",
+    "The 4x8 symbolic source arrays reproduce both locked-image spans."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 160,
+    "pointer_entries": 32,
+    "state_entries": 32
+  },
+  "inputs": {
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_callback_32ae70.c",
+      "sha256": "c2c3b3ea7c5a39e10506927d692b8271c970d9a7f18f84062197489354648c58"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_slave_conn_upd_tables_3354c4.c",
+      "sha256": "e9750ef8f0698e1c745f2b5c4273eb7ddef379a4d8ddab9a03f8dcb0d07dfb05"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Action pseudocode and ABI require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 128,
+      "layout": "slave_conn_update_actions_4x8",
+      "record3_span": [
+        209092,
+        209220
+      ],
+      "runtime_span": [
+        "0x3354c4",
+        "0x335544"
+      ],
+      "sha256": "c1c1c894891cc5526b213264018455e36d127462fa5d65a8a32cb6897a2f3ae3"
+    },
+    {
+      "candidate_bytes": 32,
+      "layout": "slave_conn_update_transitions_4x8",
+      "record3_span": [
+        209220,
+        209252
+      ],
+      "runtime_span": [
+        "0x335544",
+        "0x335564"
+      ],
+      "sha256": "994b68aac40a615ca700940b45d9ab131e657eed047e939c4a04499dd928c313"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
