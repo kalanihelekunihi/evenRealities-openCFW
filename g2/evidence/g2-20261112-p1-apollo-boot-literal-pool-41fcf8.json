@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact 30-word literal pool of SRAM addresses in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x0041FCF6",
+    "end_exclusive": "0x0041FD70",
+    "bytes": 122,
+    "alignment_halfword": {
+      "address": "0x0041FCF6",
+      "bytes_hex": "0000"
+    },
+    "literal_pool": {
+      "start": "0x0041FCF8",
+      "end_exclusive": "0x0041FD70",
+      "bytes": 120,
+      "sha256": "5ed3a14660aafd5a21ff786458020df8fad03924d6e7b719344e8f4e31703ff3",
+      "aligned_words": 30,
+      "direct_load_count": 30,
+      "rows": [
+        {
+          "address": "0x0041FCF8",
+          "value": "0x20000010",
+          "direct_loads": [
+            "0x0041FBE0"
+          ]
+        },
+        {
+          "address": "0x0041FCFC",
+          "value": "0x2000000C",
+          "direct_loads": [
+            "0x0041FBD4"
+          ]
+        },
+        {
+          "address": "0x0041FD00",
+          "value": "0x20000008",
+          "direct_loads": [
+            "0x0041FC04"
+          ]
+        },
+        {
+          "address": "0x0041FD04",
+          "value": "0x20000004",
+          "direct_loads": [
+            "0x0041FBF8"
+          ]
+        },
+        {
+          "address": "0x0041FD08",
+          "value": "0x20000000",
+          "direct_loads": [
+            "0x0041FBEC"
+          ]
+        },
+        {
+          "address": "0x0041FD0C",
+          "value": "0x2000005C",
+          "direct_loads": [
+            "0x0041FCA2"
+          ]
+        },
+        {
+          "address": "0x0041FD10",
+          "value": "0x20000058",
+          "direct_loads": [
+            "0x0041FC96"
+          ]
+        },
+        {
+          "address": "0x0041FD14",
+          "value": "0x20000054",
+          "direct_loads": [
+            "0x0041FCC6"
+          ]
+        },
+        {
+          "address": "0x0041FD18",
+          "value": "0x20000050",
+          "direct_loads": [
+            "0x0041FCBA"
+          ]
+        },
+        {
+          "address": "0x0041FD1C",
+          "value": "0x2000004C",
+          "direct_loads": [
+            "0x0041FCAE"
+          ]
+        },
+        {
+          "address": "0x0041FD20",
+          "value": "0x20000028",
+          "direct_loads": [
+            "0x0041FB38"
+          ]
+        },
+        {
+          "address": "0x0041FD24",
+          "value": "0x2000002C",
+          "direct_loads": [
+            "0x0041FB44"
+          ]
+        },
+        {
+          "address": "0x0041FD28",
+          "value": "0x20000030",
+          "direct_loads": [
+            "0x0041FB50"
+          ]
+        },
+        {
+          "address": "0x0041FD2C",
+          "value": "0x20000034",
+          "direct_loads": [
+            "0x0041FB5C"
+          ]
+        },
+        {
+          "address": "0x0041FD30",
+          "value": "0x20000038",
+          "direct_loads": [
+            "0x0041FB68"
+          ]
+        },
+        {
+          "address": "0x0041FD34",
+          "value": "0x2000003C",
+          "direct_loads": [
+            "0x0041FB74"
+          ]
+        },
+        {
+          "address": "0x0041FD38",
+          "value": "0x20000040",
+          "direct_loads": [
+            "0x0041FB80"
+          ]
+        },
+        {
+          "address": "0x0041FD3C",
+          "value": "0x20000044",
+          "direct_loads": [
+            "0x0041FB8C"
+          ]
+        },
+        {
+          "address": "0x0041FD40",
+          "value": "0x20000048",
+          "direct_loads": [
+            "0x0041FB98"
+          ]
+        },
+        {
+          "address": "0x0041FD44",
+          "value": "0x20000014",
+          "direct_loads": [
+            "0x0041FBA4"
+          ]
+        },
+        {
+          "address": "0x0041FD48",
+          "value": "0x20000018",
+          "direct_loads": [
+            "0x0041FBB0"
+          ]
+        },
+        {
+          "address": "0x0041FD4C",
+          "value": "0x2000001C",
+          "direct_loads": [
+            "0x0041FBBC"
+          ]
+        },
+        {
+          "address": "0x0041FD50",
+          "value": "0x20000020",
+          "direct_loads": [
+            "0x0041FBC8"
+          ]
+        },
+        {
+          "address": "0x0041FD54",
+          "value": "0x20000024",
+          "direct_loads": [
+            "0x0041FC10"
+          ]
+        },
+        {
+          "address": "0x0041FD58",
+          "value": "0x20000060",
+          "direct_loads": [
+            "0x0041FC66"
+          ]
+        },
+        {
+          "address": "0x0041FD5C",
+          "value": "0x20000064",
+          "direct_loads": [
+            "0x0041FC72"
+          ]
+        },
+        {
+          "address": "0x0041FD60",
+          "value": "0x20000068",
+          "direct_loads": [
+            "0x0041FC7E"
+          ]
+        },
+        {
+          "address": "0x0041FD64",
+          "value": "0x2000006C",
+          "direct_loads": [
+            "0x0041FC8A"
+          ]
+        },
+        {
+          "address": "0x0041FD68",
+          "value": "0x20000070",
+          "direct_loads": [
+            "0x0041FCD2"
+          ]
+        },
+        {
+          "address": "0x0041FD6C",
+          "value": "0x20000074",
+          "direct_loads": [
+            "0x0041FCDE"
+          ]
+        }
+      ]
+    }
+  },
+  "method": "Decode current bootloader.tsv symbol ranges as Thumb M-class and resolve PC-relative LDR addresses as Align(instruction address + 4,4) plus displacement.",
+  "limits": [
+    "Each aligned word has one direct load. Their individual state roles and indirect consumers are not established here.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
