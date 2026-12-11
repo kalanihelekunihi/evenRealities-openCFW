@@ -9448,7 +9448,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00609448	0x00609F58	2832	FUN_00606758		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00606758	ecc00686ec877513c0096d47fabb08d5165af60e6b72b048e49b7893c51f01d9
 0x00609F58	0x00609F8A	50	lv_obj_set_style_pad_all_59d380	g2-translate-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00607268	0c19b898d81e7ce30879d48d56cbb30dfe828e1466b7a94b43f084f692a95cc2
 0x00609F8A	0x00609FD8	78	FUN_0060729a		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060729A	6e7798ce96b1c29aa6a4e624165b38fae36cd03aa98646b28d20363e2dc7e51d
-0x00609FD8	0x0060A04E	118	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x006072E8	7d787b267c211afcfa32fd091881fc5ab4ba89ccb3c973e23479fbb70c81a513
+0x00609FD8	0x0060A0E4	268	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Strong	2.2.10.10: six-release reviewed single function; former interior split at 0x0060A04E was movs r1,#7	18489b604654941015896789e3a5a382fd012a3455d7dbc746e51b2f5c2fd468
 0x0060A0E4	0x0060A628	1348	FUN_006073f4		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006073F4	04eabca51ad6ba598bc732e89a61f653400ba27d5e850474947ba6899f80ad8a
 0x0060A66C	0x0060B134	2760	FUN_0060797c		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x0060797C	255f9eff8d0a8e0efb57cc4179c42cf49e065a7f74046ec0eecf22fe3473c5fd
 0x0060B134	0x0060B18E	90	translate_ui_action_exit_prompt_59e11c	g2-translate-ui	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00608444	bf22c2179ba88bcfe8d346102784777f7ea447e0efaca363e5343ce958f6537a

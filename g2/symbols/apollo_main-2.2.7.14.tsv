@@ -7555,8 +7555,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005A36CC	0x005A36FC	48	crc16_ccitt	g2/src/apollo-main/runtime/C3-libc/crc16_ccitt.c	Strong	2.2.7.14: moved from 2.2.6.10 0x0059D350	c0c551a308d44a0233bf4b98b78919b38a5dc23b713db53855a39504119b90c7
 0x005A36FC	0x005A372E	50	lv_obj_set_style_pad_all_59d380	g2-translate-ui	Strong	2.2.7.14: moved from 2.2.6.10 0x0059D380	3c8b734cd55323ead1e3a91b48eefec5f858950e6413a752e81cc5c94f2187e9
 0x005A372E	0x005A377C	78	translate_ui_gif_animation_complete_callback	g2-translate-ui	Strong	2.2.7.14: moved from 2.2.6.10 0x0059D3B2	e511744b42300102767796ac76d6582dcbdcc343dc17a4cb911fd634650af92b
-0x005A377C	0x005A37F2	118	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Strong	2.2.7.14: moved from 2.2.6.10 0x0059D400	bbc61353e1a2c0e5bfcf095414664db98f5fdd2136780ad3a4278d716bdb518b
-0x005A37F2	0x005A3888	150	translate_ui_create_gif_lang_pair_container	g2-translate-ui	Strong	2.2.7.14: moved from 2.2.6.10 0x0059D476	ce7ab2f4ca7ef92de349b0e7ed14b983f13301250c4a4a812b9e3c5177c4211f
+0x005A377C	0x005A3888	268	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Strong	2.2.7.14: six-release reviewed single function; former interior split at 0x005A37F2 was movs r1,#7	c309be558f011339609b856aead41fc9dffa633ecd35449134f26f4c0e70b5d5
 0x005A3888	0x005A3A32	426	translate_ui_create_src_container	g2-translate-ui	Strong	2.2.7.14: moved from 2.2.6.10 0x0059D50C	ea898b23300016d95b21504f3bbd91647c165ec87dff331ae06e7acd33f23e0e
 0x005A3A32	0x005A3BCC	410	translate_ui_create_dst_container	g2-translate-ui	Strong	2.2.7.14: moved from 2.2.6.10 0x0059D6B6	0a4053d7ea4fc6e61ccddcbd07cdb272dafd9daaf372ab7f9c72802c04fd2bff
 0x005A3BCC	0x005A3C66	154	translate_ui_main_page_create	g2-translate-ui	Strong	2.2.7.14: moved from 2.2.6.10 0x0059D850	17cc496ff6b0352d1f805b5f4ab06c7bd98f779458b54b14dc9920fe81cf1d9a

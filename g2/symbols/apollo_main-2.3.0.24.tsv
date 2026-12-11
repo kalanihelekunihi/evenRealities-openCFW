@@ -9293,7 +9293,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0060D9E8	0x0060E500	2840	FUN_00606758		Inferred	2.3.0.24: remap.tsv from 2.2.10.10 0x00609448	7e451fcb9dc024e9f42b403fc56cd77408dbb94ef5f3d466d542fcde05ba7855
 0x0060E500	0x0060E532	50	lv_obj_set_style_pad_all_59d380	g2-translate-ui	Inferred	2.3.0.24: moved from 2.2.10.10 0x00609F58	18a9d98a5337cd60de1b4a7ff22f5e923833641d13fd38dfe48ea8aa153376a4
 0x0060E532	0x0060E580	78	FUN_0060729a		Inferred	2.3.0.24: moved from 2.2.10.10 0x00609F8A	a3471fee49b942f7009811462aacc1c9ff26bd86e70973dbf5fe84cb73eab578
-0x0060E580	0x0060E5F6	118	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Inferred	2.3.0.24: moved from 2.2.10.10 0x00609FD8	edb48f6a7374b63b62124c5a18ff85c58b59214e877b71c41b94ae4aa8d7f489
+0x0060E580	0x0060E68C	268	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Strong	2.3.0.24: six-release reviewed single function; former interior split at 0x0060E5F6 was movs r1,#7	a59f618f569e1f867f402993cea78f1a5bb403874cd3e4c42122755fbff0dc90
 0x0060E68C	0x0060EBD0	1348	FUN_006073f4		Inferred	2.3.0.24: moved from 2.2.10.10 0x0060A0E4	46ce11c8a96efe68fb99dceec71415dd48bd4a856cfc0b8759df92e74007a690
 0x0060EC14	0x0060F6DC	2760	FUN_0060797c		Inferred	2.3.0.24: moved from 2.2.10.10 0x0060A66C	9a23244a58602a29ddc0efd98ab8386e81a586698a243f45cf523030312e515c
 0x0060F6DC	0x0060F736	90	translate_ui_action_exit_prompt_59e11c	g2-translate-ui	Inferred	2.3.0.24: moved from 2.2.10.10 0x0060B134	949993e4fde85b6be4bb1b9d56a6f31e279f7de169f013b7b6547a7e257e8c5f

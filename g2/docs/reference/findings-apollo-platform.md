@@ -636,6 +636,13 @@ The heuristic split of 2.2.10.10 `navigation_data_handler` at
 post-return data that can resemble Thumb instructions when decoded linearly.
 [Navigation data-handler split review](../../evidence/g2-apollo-221010-navigation-data-handler-split-review.json)
 
+Across the locked 2.2.6.10 image and five later genuine stock releases,
+`translate_ui_create_gif_lang_pair_container_59d400` is one 268-byte
+function. Each earlier 118-byte boundary lands on `movs r1, #7` inside
+the body; the actual terminal return is at the end of the combined span.
+The six stock-hashed symbol rows now use that boundary.
+[Six-release translation GIF boundary review](../../evidence/g2-apollo-six-release-translate-gif-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

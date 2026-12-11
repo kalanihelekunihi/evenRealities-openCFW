@@ -9387,7 +9387,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00606758	0x00607268	2832	FUN_00606758		Unverified	2.2.9.22: added (new-body)	c0b3018383155810435e139779b5fc9e67099ed10c9b3c52b71027dd1d033bb3
 0x00607268	0x0060729A	50	lv_obj_set_style_pad_all_59d380	g2-translate-ui	Strong	2.2.9.22: moved from 2.2.8.4 0x005A3734	560b4180cef0f043e4ab8904a993f801045178a7f8945363439471ede4b354e6
 0x0060729A	0x006072E8	78	FUN_0060729a		Unverified	2.2.9.22: added (new-body)	9ae1c5405f9fbd20c7365b01d601bee7f0b25b263024e3fbbbd02f523758df9d
-0x006072E8	0x0060735E	118	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Strong	2.2.9.22: moved from 2.2.8.4 0x005A37B4	cff81cf82774c98b1df136713d932ac8667c77a4bc0df3bdfa08ce772d67df6f
+0x006072E8	0x006073F4	268	translate_ui_create_gif_lang_pair_container_59d400	g2-translate-ui	Strong	2.2.9.22: six-release reviewed single function; former interior split at 0x0060735E was movs r1,#7	8c0f476214255f01c7d7e98597fd3df6334504bb1698e5a2081d63a8c8fcf636
 0x006073F4	0x00607938	1348	FUN_006073f4		Unverified	2.2.9.22: added (new-body)	612a8dd3852c10b086478f405ed1847b7d19471ec80e020ddebc100564464656
 0x0060797C	0x00608444	2760	FUN_0060797c		Unverified	2.2.9.22: added (new-body)	7b3c5b732e0568cd24aa7031d687006294e0662e1d1529b2178038cb62d7a33e
 0x00608444	0x0060849E	90	translate_ui_action_exit_prompt_59e11c	g2-translate-ui	Strong	2.2.9.22: moved from 2.2.8.4 0x005A44D0	3352b0bf356d617c99a727c84e9c88f333f60bc7b422c592f196cc63db908e00

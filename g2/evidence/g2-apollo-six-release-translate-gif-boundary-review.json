@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "scope": "Translation GIF language-pair container function across six genuine stock G2 releases",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "version": "2.2.6.10",
+      "image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+      "former_rows": [
+        {
+          "start": "0x0059D400",
+          "end": "0x0059D476",
+          "name": "translate_ui_create_gif_lang_pair_container_59d400",
+          "stock_sha256": "0ee147979e5f85f1c39b0e762574beaa4190fd3b4984d801d4054ea010e429fc"
+        },
+        {
+          "start": "0x0059D476",
+          "end": "0x0059D50C",
+          "name": "translate_ui_create_gif_lang_pair_container",
+          "stock_sha256": "72c93688a2f4035b670555e73396fb1f82803ac53c3adea95c4c66402ff1303d"
+        }
+      ],
+      "corrected_span": {
+        "start": "0x0059D400",
+        "end": "0x0059D50C",
+        "return_at": "0x0059D50A",
+        "stock_sha256": "67c53fb084b6cce4309126773647e14946b18351ea48446ee195a0a656f90967"
+      }
+    },
+    {
+      "version": "2.2.7.14",
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "former_rows": [
+        {
+          "start": "0x005A377C",
+          "end": "0x005A37F2",
+          "name": "translate_ui_create_gif_lang_pair_container_59d400",
+          "stock_sha256": "bbc61353e1a2c0e5bfcf095414664db98f5fdd2136780ad3a4278d716bdb518b"
+        },
+        {
+          "start": "0x005A37F2",
+          "end": "0x005A3888",
+          "name": "translate_ui_create_gif_lang_pair_container",
+          "stock_sha256": "ce7ab2f4ca7ef92de349b0e7ed14b983f13301250c4a4a812b9e3c5177c4211f"
+        }
+      ],
+      "corrected_span": {
+        "start": "0x005A377C",
+        "end": "0x005A3888",
+        "return_at": "0x005A3886",
+        "stock_sha256": "c309be558f011339609b856aead41fc9dffa633ecd35449134f26f4c0e70b5d5"
+      }
+    },
+    {
+      "version": "2.2.8.4",
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "former_rows": [
+        {
+          "start": "0x005A37B4",
+          "end": "0x005A382A",
+          "name": "translate_ui_create_gif_lang_pair_container_59d400",
+          "stock_sha256": "878537b4f32940439a5d59a9b8b6a612c9bd4ab9667c4426dd5255c06ac6a79e"
+        },
+        {
+          "start": "0x005A382A",
+          "end": "0x005A38C0",
+          "name": "translate_ui_create_gif_lang_pair_container",
+          "stock_sha256": "554b35afe9c362e1fe975f82f48f99f2eaa44b7af4e2bd4ae585aa90035951c0"
+        }
+      ],
+      "corrected_span": {
+        "start": "0x005A37B4",
+        "end": "0x005A38C0",
+        "return_at": "0x005A38BE",
+        "stock_sha256": "f87a66f4994ab2a8db266681bd9161feb2334b2036185eb2f6ee93db3a25606d"
+      }
+    },
+    {
+      "version": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "former_rows": [
+        {
+          "start": "0x006072E8",
+          "end": "0x0060735E",
+          "name": "translate_ui_create_gif_lang_pair_container_59d400",
+          "stock_sha256": "cff81cf82774c98b1df136713d932ac8667c77a4bc0df3bdfa08ce772d67df6f"
+        }
+      ],
+      "corrected_span": {
+        "start": "0x006072E8",
+        "end": "0x006073F4",
+        "return_at": "0x006073F2",
+        "stock_sha256": "8c0f476214255f01c7d7e98597fd3df6334504bb1698e5a2081d63a8c8fcf636"
+      }
+    },
+    {
+      "version": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "former_rows": [
+        {
+          "start": "0x00609FD8",
+          "end": "0x0060A04E",
+          "name": "translate_ui_create_gif_lang_pair_container_59d400",
+          "stock_sha256": "7d787b267c211afcfa32fd091881fc5ab4ba89ccb3c973e23479fbb70c81a513"
+        }
+      ],
+      "corrected_span": {
+        "start": "0x00609FD8",
+        "end": "0x0060A0E4",
+        "return_at": "0x0060A0E2",
+        "stock_sha256": "18489b604654941015896789e3a5a382fd012a3455d7dbc746e51b2f5c2fd468"
+      }
+    },
+    {
+      "version": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "former_rows": [
+        {
+          "start": "0x0060E580",
+          "end": "0x0060E5F6",
+          "name": "translate_ui_create_gif_lang_pair_container_59d400",
+          "stock_sha256": "edb48f6a7374b63b62124c5a18ff85c58b59214e877b71c41b94ae4aa8d7f489"
+        }
+      ],
+      "corrected_span": {
+        "start": "0x0060E580",
+        "end": "0x0060E68C",
+        "return_at": "0x0060E68A",
+        "stock_sha256": "a59f618f569e1f867f402993cea78f1a5bb403874cd3e4c42122755fbff0dc90"
+      }
+    }
+  ],
+  "review": [
+    "The prior 118-byte end at each release is movs r1, #7 inside a function, not a return or new prologue.",
+    "All six stock bodies have an entry push and terminal pop to PC at corrected end minus two bytes.",
+    "The baseline C reconstruction already describes the prior interior label as part of this function."
+  ],
+  "limits": [
+    "This boundary correction is local and does not establish pseudocode or source completeness."
+  ]
+}
