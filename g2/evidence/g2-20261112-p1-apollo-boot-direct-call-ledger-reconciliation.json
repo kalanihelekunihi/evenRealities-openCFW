@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Reconcile all in-image direct BL targets decoded within historical bootloader corpus ranges against the current symbol ledger",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "symbol_snapshot": {
+    "path": "g2/symbols/bootloader.tsv",
+    "sha256": "fbaa8001375379e79157855d731e265ac210132c9e167631f6cc857edab693f7"
+  },
+  "counts": {
+    "decoded_in_image_direct_bl_instructions": 2831,
+    "distinct_direct_bl_targets": 798,
+    "targets_with_symbol_start": 793,
+    "split_historical_body_targets_without_contiguous_symbol": 5,
+    "other_unmatched_targets": 0,
+    "symbol_rows": 860
+  },
+  "split_targets": [
+    {
+      "target": "0x00414E7C",
+      "historical_ranges": [
+        [
+          "00414e7c",
+          "00415011"
+        ],
+        [
+          "00415018",
+          "004150a3"
+        ]
+      ],
+      "call_sites": [
+        "0x00412FA2",
+        "0x004150CC"
+      ]
+    },
+    {
+      "target": "0x0041568C",
+      "historical_ranges": [
+        [
+          "0041568c",
+          "004156ab"
+        ],
+        [
+          "004156ea",
+          "00415731"
+        ]
+      ],
+      "call_sites": [
+        "0x0041059A",
+        "0x0041060E",
+        "0x004109B6",
+        "0x00411140",
+        "0x004111B4",
+        "0x0041394C",
+        "0x0041A4D6",
+        "0x0041A4F8",
+        "0x0041A550",
+        "0x0041EA20",
+        "0x0041EDAE",
+        "0x0041EE38",
+        "0x0041EEDC",
+        "0x0041EF16",
+        "0x0041EF4C",
+        "0x0041FA16",
+        "0x004217B4",
+        "0x004218CA",
+        "0x004219D6",
+        "0x00422428",
+        "0x00423896",
+        "0x004238A0",
+        "0x004238AA",
+        "0x004238F6",
+        "0x00423900",
+        "0x0042390A",
+        "0x00423914",
+        "0x0042394E",
+        "0x00423964",
+        "0x00423B30",
+        "0x00423B3A",
+        "0x00423B44",
+        "0x00430AB6"
+      ]
+    },
+    {
+      "target": "0x00415FF4",
+      "historical_ranges": [
+        [
+          "00415ff4",
+          "00415ff9"
+        ],
+        [
+          "00417c30",
+          "00417c61"
+        ]
+      ],
+      "call_sites": [
+        "0x0041143A",
+        "0x00412DDE",
+        "0x00412EEC",
+        "0x004130E4",
+        "0x00413638",
+        "0x0041F928",
+        "0x00420606",
+        "0x004206C0",
+        "0x00420FA8",
+        "0x00430306"
+      ]
+    },
+    {
+      "target": "0x00422714",
+      "historical_ranges": [
+        [
+          "00422714",
+          "0042274b"
+        ],
+        [
+          "0042274e",
+          "00422803"
+        ],
+        [
+          "004275d2",
+          "004275e3"
+        ]
+      ],
+      "call_sites": [
+        "0x00422708"
+      ]
+    },
+    {
+      "target": "0x0042287C",
+      "historical_ranges": [
+        [
+          "0042287c",
+          "00422aab"
+        ],
+        [
+          "004275e8",
+          "004275e9"
+        ]
+      ],
+      "call_sites": [
+        "0x0041F1D0",
+        "0x0041F1EA",
+        "0x00422E74"
+      ]
+    }
+  ],
+  "limits": [
+    "The scope is only direct BL instructions decoded within historical Ghidra function ranges; it is not all bootloader code or all call mechanisms.",
+    "Symbol starts are bounded inventory leads and do not imply independently reviewed complete pseudocode.",
+    "Five split historical bodies have no contiguous symbol span; their branch relationships are recorded separately and need review.",
+    "No global executable-byte closure, G1 admission, source reconstruction or simulator boot of C is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
