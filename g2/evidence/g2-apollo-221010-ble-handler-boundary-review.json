@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "Four function boundaries in 2.2.10.10 BLE handler aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x004D0F5C",
+    "end": "0x004D1904",
+    "name": "FUN_004cd7c4",
+    "stock_sha256": "595a5875ef422f4e55bfa3800dda4d70803bbd5cb6506efbf6946d76e03ebede"
+  },
+  "spans": [
+    {
+      "start": "0x004D0F5C",
+      "end": "0x004D1214",
+      "return_at": "0x004D1206",
+      "stock_sha256": "83d9e42dcb81d79d9e760ad3e238f2f46331571348edc5574320e2d92013663f"
+    },
+    {
+      "start": "0x004D1214",
+      "end": "0x004D13A4",
+      "return_at": "0x004D1394",
+      "stock_sha256": "1b5884abaef3191ac7f5f7c17aa609768b091701133ab2db877999527a94fdf3"
+    },
+    {
+      "start": "0x004D13A4",
+      "end": "0x004D1660",
+      "return_at": "0x004D1652",
+      "stock_sha256": "5e2310ae7cae3ad374c83cfa0020d7b80aa621fa0f57d0fd906657d463386984"
+    },
+    {
+      "start": "0x004D1660",
+      "end": "0x004D1904",
+      "return_at": "0x004D18EE",
+      "stock_sha256": "a5fffbae44995bf9e86d7613669844951a1c5a5d463e837007df3ffd5205b1a9"
+    }
+  ],
+  "review": [
+    "Four separate Thumb push prologues and terminal pops to PC occur at the recorded addresses within the former 0x004D0F5C..0x004D1904 row.",
+    "The heuristic candidate identified only the final 0x004D1660 start; the first three remained grouped or omitted there.",
+    "Aligned data/literal bytes after each return remain in that function span through the next prologue."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local split does not establish whole-image function or pseudocode completeness."
+  ]
+}

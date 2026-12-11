@@ -3347,7 +3347,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004D0954	0x004D0E78	1316	FUN_004cd154		Unverified	2.2.10.10: changed from 2.2.9.22 0x004CD154 sim 0.888	67e46eff980c807dac14d2739779209a225c3ffc2306e1d047e10f8a2236bcac
 0x004D0E78	0x004D0F1C	164	FUN_004d0e78		Unverified	2.2.10.10: added (new-body)	f0e2c1f9348fef06eb99228084f28e65a95319dd9e2473b0cdac26b94744bfa4
 0x004D0F1C	0x004D0F5C	64	dmAdvConfig	packetcraft-cordio-dm-adv-leg	Strong	2.2.10.10: moved from 2.2.9.22 0x004CD784	3d12d5419bfb261b4d8b2ba416bcee6610f9423ccb9d24328c483590e76fffa0
-0x004D0F5C	0x004D1904	2472	FUN_004cd7c4		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x004CD7C4	595a5875ef422f4e55bfa3800dda4d70803bbd5cb6506efbf6946d76e03ebede
+0x004D0F5C	0x004D1214	696	FUN_004d0f5c		Unverified	2.2.10.10: BLE handler aggregate split at reviewed prologue and return	83d9e42dcb81d79d9e760ad3e238f2f46331571348edc5574320e2d92013663f
+0x004D1214	0x004D13A4	400	FUN_004d1214		Unverified	2.2.10.10: BLE handler aggregate split at reviewed prologue and return	1b5884abaef3191ac7f5f7c17aa609768b091701133ab2db877999527a94fdf3
+0x004D13A4	0x004D1660	700	FUN_004d13a4		Unverified	2.2.10.10: BLE handler aggregate split at reviewed prologue and return	5e2310ae7cae3ad374c83cfa0020d7b80aa621fa0f57d0fd906657d463386984
+0x004D1660	0x004D1904	676	FUN_004d1660		Unverified	2.2.10.10: BLE handler aggregate split at reviewed prologue and return	a5fffbae44995bf9e86d7613669844951a1c5a5d463e837007df3ffd5205b1a9
 0x004D1906	0x004D1908	2	FUN_004bc314		Unverified	2.2.10.10: moved from 2.2.9.22 0x004CE16E	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x004D1908	0x004D190A	2	app_ble_phone_type_get	g2/src/apollo-main/ble/a-19-app-ble/app_ble_accessors.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004CE170	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x004D190A	0x004D1A48	318	APP_BleHwErrorReset	app_ble.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004CE172	93b25e4ac109182948868a84eaa18c3178b28feabe95998416ef3539bade5d31
