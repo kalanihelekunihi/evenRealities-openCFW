@@ -1101,8 +1101,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00460392	0x00460396	4	ja_plural_fn	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Strong	2.2.8.4: moved from 2.2.7.14 0x0046037A	8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40
 0x00460396	0x0046039A	4	ko_plural_fn	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Strong	2.2.8.4: named symbol and reviewed 4-byte return stub	8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40
 0x0046039A	0x0046039E	4	zh_cn_plural_fn	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Strong	2.2.8.4: moved from 2.2.7.14 0x0046037E	8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40
-0x0046039A	0x0046039E	4	zh_hk_plural_fn	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Strong	2.2.8.4: moved from 2.2.7.14 0x00460382	8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40
-0x0046039E	0x004603A2	4	FUN_0046039e		Unverified	2.2.8.4: added (new-body)	8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40
+0x0046039E	0x004603A2	4	zh_hk_plural_fn	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Strong	2.2.8.4: distinct four-byte Chinese plural leaf after zh_cn_plural_fn	8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40
 0x004603A2	0x004603F4	82	lv_i18n_get_singular_by_idx	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Strong	2.2.8.4: moved from 2.2.7.14 0x00460386	c25b362ab4934a20b9b5f315e3720ece46e13cdf999d84dc677117f2b51cd014
 0x004603F4	0x00460428	52	__lv_i18n_get_id	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Strong	2.2.8.4: moved from 2.2.7.14 0x004603D8	409bbcd34aa5c8fcfdb41f62e5a18a0250fa4eacee7f7f032b5a882526e52d54
 0x00460428	0x00460434	12	lv_i18n_get_singular_id	lv_i18n/lv_i18n.c (generated from lv_i18n.template.c)	Strong	2.2.8.4: changed-const from 2.2.7.14 0x0046040C sim 1.000	bc0a9f53cd93a2482072c135b2c5667f52e8439fdabc2b2d150aa1e74dcd3efa
@@ -8288,7 +8287,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005C897C	0x005C898A	14	get_button_width	LVGL/src/widgets/buttonmatrix/lv_buttonmatrix.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005C8944	58486c49ebaff6c13ce257bacc80c4334069321abe35e6cfb9fb6c6ab8b075eb
 0x005C898A	0x005C8994	10	button_is_hidden	LVGL/src/widgets/buttonmatrix/lv_buttonmatrix.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005C8952	90512ab1bb4e4092838b2c74857af0a3f744b42b6c8c6903fc75f00119399b47
 0x005C8994	0x005C899E	10	button_get_checked	LVGL/src/widgets/buttonmatrix/lv_buttonmatrix.c	Strong	2.2.8.4: unchanged from 2.2.7.14 0x005C8994	fcb1db05af404270c37254202aa296a1303c170a08056ec8e486968532f1910a
-0x005C8994	0x005C899E	10	button_is_checked	LVGL/src/widgets/buttonmatrix/lv_buttonmatrix.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005C895C	fcb1db05af404270c37254202aa296a1303c170a08056ec8e486968532f1910a
 0x005C899E	0x005C89A8	10	button_is_repeat_disabled	LVGL/src/widgets/buttonmatrix/lv_buttonmatrix.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005C8966	7eb9cf1248bf8f4b2cb977b16f25f2d3c017e124b797040e9c677333cb333b86
 0x005C89A8	0x005C89B2	10	button_is_inactive	LVGL/src/widgets/buttonmatrix/lv_buttonmatrix.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005C8970	5fe5bbca0036e399f442190e746462a6a456c89c94e8c43d7fbf3e275137b0b7
 0x005C89B2	0x005C89BC	10	button_is_click_trig	LVGL/src/widgets/buttonmatrix/lv_buttonmatrix.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005C897A	a206a606501a710be0d37bbe482bf8c1b0c38909e1c3e47b04100fc08a54deb8

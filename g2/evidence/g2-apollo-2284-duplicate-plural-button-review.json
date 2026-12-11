@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "Two duplicate-start plural/button entries in stock 2.2.8.4",
+  "image_base": "0x00438000",
+  "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+  "review": [
+    "The 0x0046039A and 0x0046039E four-byte plural leaves each execute movs r0,#5; bx lr, matching distinct Chinese locale callbacks in 2.2.7.14.",
+    "The two checked-button names denoted identical ten-byte implementations in the locked baseline and 2.2.7.14, then one stock body in 2.2.8.4. The retained row is button_get_checked, matching later release naming."
+  ],
+  "removed_aliases": [
+    {
+      "start": "0x0046039A",
+      "end": "0x0046039E",
+      "name": "zh_hk_plural_fn",
+      "stock_sha256": "8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40"
+    },
+    {
+      "start": "0x005C8994",
+      "end": "0x005C899E",
+      "name": "button_is_checked",
+      "stock_sha256": "fcb1db05af404270c37254202aa296a1303c170a08056ec8e486968532f1910a"
+    }
+  ],
+  "renamed_rows": [
+    {
+      "former": {
+        "start": "0x0046039E",
+        "end": "0x004603A2",
+        "name": "FUN_0046039e"
+      },
+      "corrected": {
+        "start": "0x0046039E",
+        "end": "0x004603A2",
+        "name": "zh_hk_plural_fn",
+        "stock_sha256": "8efb5bb8f46f7517f9769c4bcdfd309b61b5b2fb3a2ce40e354ddcdb3157bd40"
+      }
+    }
+  ],
+  "limits": [
+    "The removed button_is_checked name can remain a source-level alias; this table records one shipped body."
+  ]
+}

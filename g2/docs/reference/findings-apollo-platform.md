@@ -670,6 +670,13 @@ one stock body in 2.2.7.14. The table now records one row per entry in
 these neighborhoods.
 [2.2.7.14 duplicate-alias review](../../evidence/g2-apollo-22714-duplicate-alias-boundary-review.json)
 
+In 2.2.8.4, the Chinese plural callbacks occupy two adjacent four-byte
+leaves; the Hong Kong row had been attached to the mainland entry. The
+checked-button accessors, which had duplicate identical bodies in prior
+releases, share one shipped body in this release. Its table now keeps one
+entry under `button_get_checked`.
+[2.2.8.4 plural and button duplicate review](../../evidence/g2-apollo-2284-duplicate-plural-button-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
