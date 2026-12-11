@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "Seven function boundaries in the 2.2.10.10 UX BLE peer aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x0047F280",
+    "end": "0x004800F4",
+    "name": "FUN_0047dfe4",
+    "stock_sha256": "f1730cbe869252c693b1bdbcb8e330b8effea75788521f11c889210ee4f95466"
+  },
+  "spans": [
+    {
+      "start": "0x0047F280",
+      "end": "0x0047F3C8",
+      "return_at": "0x0047F3C2",
+      "stock_sha256": "67b3e5845c2a8677b03e47aee8469328bc6ccc95af1f756a8f99ae2b0d2fa79f"
+    },
+    {
+      "start": "0x0047F3C8",
+      "end": "0x0047F430",
+      "return_at": "0x0047F42E",
+      "stock_sha256": "ec5d2a2f3655d3bd1a5570b78a301fe4f39ff9910242349ed3062e5b59f8b93a"
+    },
+    {
+      "start": "0x0047F430",
+      "end": "0x0047F4DC",
+      "return_at": "0x0047F4DA",
+      "stock_sha256": "3f2b0dddea37a139ee5033112f8c193499ec9f80b2dc30a9ee6d76c68e6663b0"
+    },
+    {
+      "start": "0x0047F4DC",
+      "end": "0x0047F5C2",
+      "return_at": "0x0047F5C0",
+      "stock_sha256": "9fe275ca9d0d73e51538dec07b6ec2111f6b479b9fe72fc3a8c72cee1121c3fc"
+    },
+    {
+      "start": "0x0047F5C2",
+      "end": "0x0047F6F8",
+      "return_at": "0x0047F65E",
+      "stock_sha256": "84377a9f11fb7ef08e2aa80a1d49edf5766f0447e5adac03bd9aacac4b9a458b"
+    },
+    {
+      "start": "0x0047F6F8",
+      "end": "0x00480094",
+      "return_at": "0x00480084",
+      "stock_sha256": "95f3d6eeb4fc48468a1ff037fa41d739125772ae183dac501fad69aea9353874"
+    },
+    {
+      "start": "0x00480094",
+      "end": "0x004800F4",
+      "return_at": "0x004800EC",
+      "stock_sha256": "7161e638ae9af692747474011992d458f3923cea6932c734394fb6a898f67645"
+    }
+  ],
+  "review": [
+    "Each accepted start has a Thumb push prologue and each body reaches a terminal pop to PC at the recorded address.",
+    "The heuristic 0x0047F89C candidate is inside the 0x0047F6F8 function; 0x00480046 is inside that same function, rather than the next entry.",
+    "The gap after the 0x0047F65E return through 0x0047F6F8 is data/literals, and the final 0x004800EC return is followed by a data tail through 0x004800F4.",
+    "The next maintained function, UX_SendBLEStatusReply, begins at 0x004800F4."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local split does not establish whole-image function or pseudocode completeness."
+  ]
+}

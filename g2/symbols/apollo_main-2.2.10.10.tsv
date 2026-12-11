@@ -1628,7 +1628,13 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0047F1B0	0x0047F1F6	70	UX_SendBLEStatusToPeer	g2-ux-system	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DF14	23f43c8f0fd57c0ecd0fc3dbf0ed7d62c9c767a5c4c600e66b80f40f494c097b
 0x0047F1F6	0x0047F248	82	UX_SendRingStatusToPeer	g2-ux-system	Inferred	2.2.10.10: moved from 2.2.9.22 0x0047DF5A	5496b1a0083976475b4be3871618e6b0242869962eb67cf6e188534458673472
 0x0047F248	0x0047F280	56	UX_SendRingQueryToPeer	g2-ux-system	Inferred	2.2.10.10: moved from 2.2.9.22 0x0047DFAC	e850a50b9c74d7eab3436908054da78cefc9c4cb13a52ffa9362f5f1df8be4f8
-0x0047F280	0x004800F4	3700	FUN_0047dfe4		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0047DFE4	f1730cbe869252c693b1bdbcb8e330b8effea75788521f11c889210ee4f95466
+0x0047F280	0x0047F3C8	328	FUN_0047f280		Unverified	2.2.10.10: UX BLE peer aggregate split at reviewed prologue and return	67b3e5845c2a8677b03e47aee8469328bc6ccc95af1f756a8f99ae2b0d2fa79f
+0x0047F3C8	0x0047F430	104	FUN_0047f3c8		Unverified	2.2.10.10: UX BLE peer aggregate split at reviewed prologue and return	ec5d2a2f3655d3bd1a5570b78a301fe4f39ff9910242349ed3062e5b59f8b93a
+0x0047F430	0x0047F4DC	172	FUN_0047f430		Unverified	2.2.10.10: UX BLE peer aggregate split at reviewed prologue and return	3f2b0dddea37a139ee5033112f8c193499ec9f80b2dc30a9ee6d76c68e6663b0
+0x0047F4DC	0x0047F5C2	230	FUN_0047f4dc		Unverified	2.2.10.10: UX BLE peer aggregate split at reviewed prologue and return	9fe275ca9d0d73e51538dec07b6ec2111f6b479b9fe72fc3a8c72cee1121c3fc
+0x0047F5C2	0x0047F6F8	310	FUN_0047f5c2		Unverified	2.2.10.10: UX BLE peer aggregate split at reviewed prologue and return	84377a9f11fb7ef08e2aa80a1d49edf5766f0447e5adac03bd9aacac4b9a458b
+0x0047F6F8	0x00480094	2460	FUN_0047f6f8		Unverified	2.2.10.10: UX BLE peer aggregate split at reviewed prologue and return	95f3d6eeb4fc48468a1ff037fa41d739125772ae183dac501fad69aea9353874
+0x00480094	0x004800F4	96	FUN_00480094		Unverified	2.2.10.10: UX BLE peer aggregate split at reviewed prologue and return	7161e638ae9af692747474011992d458f3923cea6932c734394fb6a898f67645
 0x004800F4	0x0048013C	72	UX_SendBLEStatusReply	g2-ux-system	Inferred	2.2.10.10: moved from 2.2.9.22 0x0047EE3C	d10d78d85d80e207d30009badd08ebe3a569374138d2e122bae4a711c5edb037
 0x0048013C	0x00480154	24	FUN_0047ee84		Unverified	2.2.10.10: moved from 2.2.9.22 0x0047EE84	735e02aabd90bc60468ea47f0cdf2dc2fff94f1d2957ff105ecdc36c45066cc6
 0x00480154	0x0048016A	22	UX_GetSystemBLEStatus	g2-ux-system	Strong	2.2.10.10: moved from 2.2.9.22 0x0047EE9C	20fb905dcc59ff1aa3f95f1e0785ca045afecdc4db0b59e45e3be7eb8135104e

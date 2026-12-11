@@ -462,6 +462,13 @@ now has its own stock-hashed range based on an entry prologue and
 terminal return. Their semantic names remain unresolved.
 [2.2.10.10 UX peer-adjacent boundary review](../../evidence/g2-apollo-221010-ux-peer-adjacent-boundary-review.json)
 
+The next 2.2.10.10 UX BLE peer row,
+`0x0047F280..0x004800F4`, held seven separate functions. The
+heuristic starts at `0x0047F89C` and `0x00480046` were interior
+positions in the sixth function. Seven stock-hashed spans now follow
+the reviewed prologues, returns, and intervening data.
+[2.2.10.10 UX BLE peer boundary review](../../evidence/g2-apollo-221010-ux-ble-peer-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
