@@ -1,0 +1,125 @@
+{
+  "basis": [
+    "Six named EMSG address, RSSI, sleep, UART, and measurement entries decode through returns.",
+    "The symbol ledger identifies six entries; three two-byte NOP gaps are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "candidate_code_bytes_per_view": 294
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 40,
+      "instruction_count": 17,
+      "record3_span": [
+        10632,
+        10672
+      ],
+      "role": "EMSG_SetPublicAddress",
+      "runtime_span": [
+        "0x304d88",
+        "0x304db0"
+      ],
+      "sha256": "8b15e4a566a286d75101721211a750d9a2a04dffadf46d2f5331c5d90f488153"
+    },
+    {
+      "candidate_bytes": 42,
+      "instruction_count": 17,
+      "record3_span": [
+        10672,
+        10714
+      ],
+      "role": "EMSG_SetRssiOffset",
+      "runtime_span": [
+        "0x304db0",
+        "0x304dda"
+      ],
+      "sha256": "c19716d76eca4b2595bda56883dc936500db0b2c8ecd3082be08fd46d040378d"
+    },
+    {
+      "candidate_bytes": 50,
+      "instruction_count": 21,
+      "record3_span": [
+        10716,
+        10766
+      ],
+      "role": "EMSG_SetSleepOptions",
+      "runtime_span": [
+        "0x304ddc",
+        "0x304e0e"
+      ],
+      "sha256": "53e48054ab10e2c90bd51dda3ef6a0f94f9479e4e5049e42d19cbd7551cf8e94"
+    },
+    {
+      "candidate_bytes": 60,
+      "instruction_count": 19,
+      "record3_span": [
+        10768,
+        10828
+      ],
+      "role": "EMSG_SetUartBaudRate",
+      "runtime_span": [
+        "0x304e10",
+        "0x304e4c"
+      ],
+      "sha256": "8e8373e74caa2f964ff9ebac1ea196d19996e3f5c8bf9297f3609d177402e8ef"
+    },
+    {
+      "candidate_bytes": 38,
+      "instruction_count": 11,
+      "record3_span": [
+        10828,
+        10866
+      ],
+      "role": "EMSG_SetUartBaudRate_Callback",
+      "runtime_span": [
+        "0x304e4c",
+        "0x304e72"
+      ],
+      "sha256": "8ee21e6f0a2ec9acb6fc1d063b9df312110499696c3944878b8eb6b8f7ef2125"
+    },
+    {
+      "candidate_bytes": 64,
+      "instruction_count": 25,
+      "record3_span": [
+        10868,
+        10932
+      ],
+      "role": "EMSG_SvldMeasurement",
+      "runtime_span": [
+        "0x304e74",
+        "0x304eb4"
+      ],
+      "sha256": "46aea8d4b40a6e1a471c55604bc450e7ea6418e4e835de5f3eac079797b30a6e"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
