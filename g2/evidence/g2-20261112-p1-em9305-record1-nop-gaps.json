@@ -1,0 +1,189 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "direct_reference_census_sha256": "e07ade1c6dbaf7514acfe30dfc6e0b49c882d63ac41784bb16637dfa645bb8f3",
+    "record1_disassembly_sha256": "3296b598850bcf91fdb9c4493c8e59a1036416e4047704c248b1ffdd727f2ce6",
+    "record1_sha256": "e3fdf1874d05d7687aeda3b60061dd0f3814fdc0b246d7bfbe2291fa457d645b",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "No printed direct control reference targets these gaps; indirect or alternate entry paths are not excluded.",
+    "The padding role is a candidate based on position, exact nop_s encoding and neighboring returns; independent classification review is pending.",
+    "No external boot-ROM selection, canonical admission, full pseudocode or G1 pass."
+  ],
+  "result": {
+    "candidate_padding_bytes": 18,
+    "gap_count": 9,
+    "gaps": [
+      {
+        "package_span": [
+          434,
+          436
+        ],
+        "preceding_printed_instruction_address": "0x300454",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          86,
+          88
+        ],
+        "runtime_span": [
+          "0x300456",
+          "0x300458"
+        ],
+        "stock_bytes_hex": "e078"
+      },
+      {
+        "package_span": [
+          478,
+          480
+        ],
+        "preceding_printed_instruction_address": "0x300480",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          130,
+          132
+        ],
+        "runtime_span": [
+          "0x300482",
+          "0x300484"
+        ],
+        "stock_bytes_hex": "e078"
+      },
+      {
+        "package_span": [
+          562,
+          564
+        ],
+        "preceding_printed_instruction_address": "0x3004d4",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          214,
+          216
+        ],
+        "runtime_span": [
+          "0x3004d6",
+          "0x3004d8"
+        ],
+        "stock_bytes_hex": "e078"
+      },
+      {
+        "package_span": [
+          638,
+          640
+        ],
+        "preceding_printed_instruction_address": "0x300520",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          290,
+          292
+        ],
+        "runtime_span": [
+          "0x300522",
+          "0x300524"
+        ],
+        "stock_bytes_hex": "e078"
+      },
+      {
+        "package_span": [
+          654,
+          656
+        ],
+        "preceding_printed_instruction_address": "0x300530",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          306,
+          308
+        ],
+        "runtime_span": [
+          "0x300532",
+          "0x300534"
+        ],
+        "stock_bytes_hex": "e078"
+      },
+      {
+        "package_span": [
+          662,
+          664
+        ],
+        "preceding_printed_instruction_address": "0x300538",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          314,
+          316
+        ],
+        "runtime_span": [
+          "0x30053a",
+          "0x30053c"
+        ],
+        "stock_bytes_hex": "e078"
+      },
+      {
+        "package_span": [
+          714,
+          716
+        ],
+        "preceding_printed_instruction_address": "0x30056c",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          366,
+          368
+        ],
+        "runtime_span": [
+          "0x30056e",
+          "0x300570"
+        ],
+        "stock_bytes_hex": "e078"
+      },
+      {
+        "package_span": [
+          842,
+          844
+        ],
+        "preceding_printed_instruction_address": "0x3005ec",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          494,
+          496
+        ],
+        "runtime_span": [
+          "0x3005ee",
+          "0x3005f0"
+        ],
+        "stock_bytes_hex": "e078"
+      },
+      {
+        "package_span": [
+          934,
+          936
+        ],
+        "preceding_printed_instruction_address": "0x300648",
+        "printed_direct_incoming_refs": [],
+        "printed_mnemonic": "nop_s",
+        "record1_offsets": [
+          586,
+          588
+        ],
+        "runtime_span": [
+          "0x30064a",
+          "0x30064c"
+        ],
+        "stock_bytes_hex": "e078"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Nine exact two-byte nop_s gaps between bounded EM9305 record-1 code candidates and before INI metadata.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

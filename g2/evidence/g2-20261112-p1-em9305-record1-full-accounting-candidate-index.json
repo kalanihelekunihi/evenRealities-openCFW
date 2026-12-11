@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-026/001/classify.py",
+      "sha256": "86cd8a22bc4502bc4429794234c728e85f65f2fe2a1f1bb9eaccf42888804773"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-026/001/coverage-draft.jsonl",
+      "sha256": "2287b66a128283f763cf90a286b67a8b5a0383a70d151fe2607270196cc7bf2c"
+    },
+    "nop_gap_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record1-nop-gaps.json",
+      "sha256": "3392d935b28b7eefa0fd867e73772dd06e9a92f939ce7c331929d06d1da97187"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-026/001/receipt.json",
+      "sha256": "698d7c3a5f95aa90f6e48ac04569fd49097896116908b006e0d1d3eaad3bd1f9"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 172,
+    "record1_code_candidate_bytes": 626,
+    "record1_container_bytes": 12,
+    "record1_padding_candidate_bytes": 18,
+    "record1_unknown_bytes": 0
+  },
+  "limits": [
+    "Code and padding labels are candidates pending independent review.",
+    "Byte accounting is not complete pseudocode, runtime boot proof, canonical admission or G1."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical complete byte accounting candidate for locked EM9305 record 1.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
