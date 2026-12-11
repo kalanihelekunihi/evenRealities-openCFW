@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Apollo bootloader early pointer run cross-checked against the pinned Apollo510 IRQ count and locked VTOR write",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+    "runtime_base": "0x00410000"
+  },
+  "sdk_header": {
+    "path": "third-party/upstream/ambiqhal-apollo510-slice/ambiqhal/CMSIS/AmbiqMicro/Include/apollo510.h",
+    "sha256": "b6ca35dc828ef95825c0a22f06e6ca5ed558a6542dc74310515fdc350051a797",
+    "constant": "MAX_IRQn = 144; IRQ 143 is the last enumerated slot",
+    "model": "16 Cortex-M core entries plus 144 peripheral entries give 160 four-byte vector words, [0x000,0x280)"
+  },
+  "locked_spans": [
+    {"file_offsets": [0, 640], "bytes": 640, "sha256": "e94ec517ebc020174c9a39670875b4ed6435ddcae11bf812b2e94d7e61aa90f3", "role": "SDK-sized vector table candidate"},
+    {"file_offsets": [512, 604], "bytes": 92, "sha256": "0df26b5a1ff761f054964ed60d7bf72bc26a9cde9c9c6fe682ad39c62d0570e8", "role": "23 repeated odd Thumb pointers 0x00432939, corresponding to IRQ 112 through 134"},
+    {"file_offsets": [604, 640], "bytes": 36, "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e", "role": "nine zero words corresponding to IRQ 135 through 143"},
+    {"file_offsets": [640, 1024], "bytes": 384, "sha256": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca", "role": "zero fill after the SDK-sized table through 0x400"}
+  ],
+  "vtor_write": {
+    "evidence": "g2/evidence/g2-20261112-p1-apollo-boot-vtor-base-literal.json",
+    "operation": "0x00432910 loads 0x00410000 and stores it to 0xE000ED08"
+  },
+  "finding": "The 23 repeated pointer words at offsets 0x200..0x25C fit IRQ vector slots under the pinned Apollo510 SDK model. They should not be counted as 23 independent nested-image pointers in that bounded triage.",
+  "limits": [
+    "SDK IRQ count and a stock VTOR write support a bounded vector interpretation; physical interrupt configuration, exact active slot count and later VTOR changes are unobserved.",
+    "The zero-filled tail and this vector partition do not exclude nested images elsewhere or close G1."
+  ]
+}
