@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact literal pool immediately before locked Apollo bootloader record and CRC32 tables",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "literal_pool": {
+    "start": "0x0042F5F0",
+    "end_exclusive": "0x0042F670",
+    "bytes": 128,
+    "sha256": "9d9eff02a09e6cf6cd4ee3c14f4fc11a32d8245b07be23774063b478b5fb7f96",
+    "aligned_words": 32,
+    "words_with_direct_pc_relative_loads_from_symbol_ranges": 32,
+    "direct_load_count_from_symbol_ranges": 74,
+    "rows": [
+      {
+        "address": "0x0042F5F0",
+        "value": "0x40021100",
+        "direct_loads": [
+          "0x0042F1D0",
+          "0x0042F1F6",
+          "0x0042F4BC"
+        ]
+      },
+      {
+        "address": "0x0042F5F4",
+        "value": "0x40021108",
+        "direct_loads": [
+          "0x0042F214",
+          "0x0042F2FC"
+        ]
+      },
+      {
+        "address": "0x0042F5F8",
+        "value": "0x40020080",
+        "direct_loads": [
+          "0x0042F222",
+          "0x0042F26C",
+          "0x0042F31C",
+          "0x0042F36E",
+          "0x0042F3F2"
+        ]
+      },
+      {
+        "address": "0x0042F5FC",
+        "value": "0x20027090",
+        "direct_loads": [
+          "0x0042F22C",
+          "0x0042F31E"
+        ]
+      },
+      {
+        "address": "0x0042F600",
+        "value": "0x40020088",
+        "direct_loads": [
+          "0x0042F23C",
+          "0x0042F30A",
+          "0x0042F400"
+        ]
+      },
+      {
+        "address": "0x0042F604",
+        "value": "0x20027094",
+        "direct_loads": [
+          "0x0042F246",
+          "0x0042F30E"
+        ]
+      },
+      {
+        "address": "0x0042F608",
+        "value": "0x200271A8",
+        "direct_loads": [
+          "0x0042F25C",
+          "0x0042F32C",
+          "0x0042F3DA"
+        ]
+      },
+      {
+        "address": "0x0042F60C",
+        "value": "0x2002704C",
+        "direct_loads": [
+          "0x0042F27A",
+          "0x0042F362"
+        ]
+      },
+      {
+        "address": "0x0042F610",
+        "value": "0x40020044",
+        "direct_loads": [
+          "0x0042F28E",
+          "0x0042F360"
+        ]
+      },
+      {
+        "address": "0x0042F614",
+        "value": "0x400201B0",
+        "direct_loads": [
+          "0x0042F29A",
+          "0x0042F356",
+          "0x0042F40A"
+        ]
+      },
+      {
+        "address": "0x0042F618",
+        "value": "0x20027050",
+        "direct_loads": [
+          "0x0042F2A6",
+          "0x0042F34A"
+        ]
+      },
+      {
+        "address": "0x0042F61C",
+        "value": "0x4002004C",
+        "direct_loads": [
+          "0x0042F2BA",
+          "0x0042F348"
+        ]
+      },
+      {
+        "address": "0x0042F620",
+        "value": "0x40020374",
+        "direct_loads": [
+          "0x0042F2C6",
+          "0x0042F33A"
+        ]
+      },
+      {
+        "address": "0x0042F624",
+        "value": "0x20027054",
+        "direct_loads": [
+          "0x0042F33C"
+        ]
+      },
+      {
+        "address": "0x0042F628",
+        "value": "0x20027058",
+        "direct_loads": [
+          "0x0042F370"
+        ]
+      },
+      {
+        "address": "0x0042F62C",
+        "value": "0xC3888000",
+        "direct_loads": [
+          "0x0042F3C6"
+        ]
+      },
+      {
+        "address": "0x0042F630",
+        "value": "0x447A0000",
+        "direct_loads": [
+          "0x0042F3CA"
+        ]
+      },
+      {
+        "address": "0x0042F634",
+        "value": "0x2002705C",
+        "direct_loads": [
+          "0x0042F3E2"
+        ]
+      },
+      {
+        "address": "0x0042F638",
+        "value": "0x4002000C",
+        "direct_loads": [
+          "0x0042F41A"
+        ]
+      },
+      {
+        "address": "0x0042F63C",
+        "value": "0x20000098",
+        "direct_loads": [
+          "0x0042F426"
+        ]
+      },
+      {
+        "address": "0x0042F640",
+        "value": "0x40020344",
+        "direct_loads": [
+          "0x0042F438",
+          "0x0042F542"
+        ]
+      },
+      {
+        "address": "0x0042F644",
+        "value": "0x20000554",
+        "direct_loads": [
+          "0x0042F442",
+          "0x0042F48C",
+          "0x0042F538",
+          "0x0042F554"
+        ]
+      },
+      {
+        "address": "0x0042F648",
+        "value": "0x20000555",
+        "direct_loads": [
+          "0x0042F44E",
+          "0x0042F492",
+          "0x0042F53E",
+          "0x0042F55A"
+        ]
+      },
+      {
+        "address": "0x0042F64C",
+        "value": "0x40020358",
+        "direct_loads": [
+          "0x0042F452",
+          "0x0042F578"
+        ]
+      },
+      {
+        "address": "0x0042F650",
+        "value": "0x20000558",
+        "direct_loads": [
+          "0x0042F45C",
+          "0x0042F498",
+          "0x0042F56E",
+          "0x0042F58A"
+        ]
+      },
+      {
+        "address": "0x0042F654",
+        "value": "0x40020354",
+        "direct_loads": [
+          "0x0042F460",
+          "0x0042F594"
+        ]
+      },
+      {
+        "address": "0x0042F658",
+        "value": "0x20000559",
+        "direct_loads": [
+          "0x0042F46A",
+          "0x0042F49E",
+          "0x0042F574",
+          "0x0042F590"
+        ]
+      },
+      {
+        "address": "0x0042F65C",
+        "value": "0x4002034C",
+        "direct_loads": [
+          "0x0042F46E",
+          "0x0042F5AE"
+        ]
+      },
+      {
+        "address": "0x0042F660",
+        "value": "0x20000556",
+        "direct_loads": [
+          "0x0042F478",
+          "0x0042F4A4",
+          "0x0042F5A4",
+          "0x0042F5BE"
+        ]
+      },
+      {
+        "address": "0x0042F664",
+        "value": "0x20000557",
+        "direct_loads": [
+          "0x0042F484",
+          "0x0042F4AA",
+          "0x0042F5AA",
+          "0x0042F5C4"
+        ]
+      },
+      {
+        "address": "0x0042F668",
+        "value": "0x00433F20",
+        "direct_loads": [
+          "0x0042F4F6"
+        ]
+      },
+      {
+        "address": "0x0042F66C",
+        "value": "0x40020340",
+        "direct_loads": [
+          "0x0042F526"
+        ]
+      }
+    ]
+  },
+  "method": "Decode current bootloader.tsv symbol ranges as Thumb M-class and resolve PC-relative LDR word addresses as Align(instruction address + 4,4) plus displacement.",
+  "limits": [
+    "The 32 words are directly loaded from code, but their semantic roles and all indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
