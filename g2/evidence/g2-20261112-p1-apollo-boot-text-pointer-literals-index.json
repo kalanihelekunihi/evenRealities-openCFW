@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Bounded classification of aligned Apollo boot pointer-pattern windows with direct loads to locked NUL-terminated text",
+  "artifacts": {
+    "audit_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-text-literal-pointers-001/001/audit.py",
+      "sha256": "05e1207aaeb877bf5736d02b5be42aed402a1ef6452874a1d652cc475082e596"
+    },
+    "audit_report": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-text-literal-pointers-001/001/report.json",
+      "sha256": "af98d3a4a77b7f7d1310f94b1a4170511392ccb514b6847bbb7db9c129604793"
+    },
+    "instruction_ledger": {
+      "path": "g2/evidence/instructions-current/instruction-ledger.jsonl",
+      "sha256": "e13760f78dab898cdbe4fdded51f0d6f82ef5d9e83484f30db64ebc4b10ceb2c"
+    },
+    "prior_pointer_sweep": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+      "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+    }
+  },
+  "counts": {
+    "aligned_non_thumb_windows_examined": 416,
+    "direct_text_pointer_literal_words": 227,
+    "distinct_locked_text_targets": 218,
+    "direct_pc_relative_loads": 571
+  },
+  "interpretation": "Each of the 227 source words is an aligned pointer-pattern hit loaded by a re-decoded Thumb LDR and targets at least four printable bytes followed by a NUL in the locked image. The report pins source and target addresses, string hashes and previews, and every direct load. The previously examined six-word littlefs pool is included in this set.",
+  "limits": [
+    "The historical instruction ledger seeded the reference search; re-decoding verifies the selected loads and PC arithmetic, not exhaustive control flow.",
+    "The other 189 aligned non-Thumb windows, 57 aligned Thumb-bit windows, vector candidates and transformed routes remain outside this classification.",
+    "No canonical pointer accounting edit, complete image discovery or G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
