@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "Stock callback uses 4x5 indices to load callback words at 0x335398 and next-state bytes at 0x3353e8.",
+    "Symbolic C tables reproduce both consecutive locked-image spans, including zero callbacks."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "callback_entries": 20,
+    "candidate_data_bytes_per_view": 100,
+    "state_entries": 20
+  },
+  "inputs": {
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_registered_321608.c",
+      "sha256": "5bced881f546c6d05ff36e4627668ee6d51db0630a425870f3ba856ccf8ffb0e"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_transition_rom_tables.c",
+      "sha256": "bf9bf7d433859ff87ff5e9598e36ceaf3887c1f067e9e9f38b3fb9e73fa290f8"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Two preceding 0xff bytes remain unclassified; callback ABI and independent pseudocode review remain open.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 80,
+      "layout": "init_callback_pointer_4x5",
+      "record3_span": [
+        208792,
+        208872
+      ],
+      "runtime_span": [
+        "0x335398",
+        "0x3353e8"
+      ],
+      "sha256": "563fa7a471bebf18e530b2d595f8bf578f60704c7ef718b262fe3b5aab08c3c1"
+    },
+    {
+      "candidate_bytes": 20,
+      "layout": "init_next_state_4x5",
+      "record3_span": [
+        208872,
+        208892
+      ],
+      "runtime_span": [
+        "0x3353e8",
+        "0x3353fc"
+      ],
+      "sha256": "85ef3bf1d8840a35aac685253280c20bbc82c87f5a8100a16a42992f610cb537"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
