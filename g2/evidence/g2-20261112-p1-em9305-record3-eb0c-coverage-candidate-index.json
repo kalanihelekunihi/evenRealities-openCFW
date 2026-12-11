@@ -1,0 +1,38 @@
+{
+  "artifacts": {
+    "callee_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-eb0c-bounded.json",
+      "sha256": "262388ae175c594c73901f0891343bc7d0557347ac80ef91fee9748c1b7987c9"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-029/001/classify.py",
+      "sha256": "e9fbeb541210e8d11a558e7dfa952f1fdd9e1a92f491fb220f8e725adee549d4"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-029/001/coverage-draft.jsonl",
+      "sha256": "9d1839ef4adc299081682ffa8b15e68f52331b80b881a1fcc2ed5423001311f4"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-029/001/receipt.json",
+      "sha256": "e5c70777428ebc378882876fed521d98562f6a87d429de14565c555bfc373c9f"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 189,
+    "new_candidate_code_bytes": 54,
+    "record3_candidate_code_bytes": 302,
+    "unresolved_extension_bytes": 4
+  },
+  "limits": [
+    "The four-byte extension word remains unknown pending ISA qualification.",
+    "Independent review, runtime boot, full record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 0x30eb0c decoded candidate coverage with unknown extension word.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

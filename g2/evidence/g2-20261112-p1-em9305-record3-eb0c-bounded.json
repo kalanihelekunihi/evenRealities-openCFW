@@ -1,0 +1,84 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x30eb0c",
+      "--stop-address=0x30eb48",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "entry_slice_evidence_sha256": "3c4776420e47bce6cdc0a1bbcb4bc1562bcf5c2b788e65a325a7842586120075",
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "The 0x30eb34 word is in a likely executable path but its exact ARC/APEX instruction identity and semantics are not established; retain it as unknown.",
+    "Decoded spans are bounded code candidates, not complete function behavior or independent classification review.",
+    "External boot-ROM selection, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "decoded_candidate_code_spans": [
+      [
+        "0x30eb0c",
+        "0x30eb34"
+      ],
+      [
+        "0x30eb38",
+        "0x30eb46"
+      ]
+    ],
+    "direct_caller": {
+      "from": "0x30edca",
+      "to": "0x30eb0c"
+    },
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-eb0c-candidate-001/001/callee.objdump.txt",
+      "sha256": "c80dc2d1392af1fe61a9e5b8da584818d6780c686b0f986b6e47ad0d4951cf04"
+    },
+    "following_nop_address": "0x30eb46",
+    "package_span": [
+      52016,
+      52076
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x30eb26",
+        "to": "0x30eb40"
+      },
+      {
+        "from": "0x30eb38",
+        "to": "0x30eb30"
+      }
+    ],
+    "printed_instruction_rows": 17,
+    "record3_offsets": [
+      50956,
+      51016
+    ],
+    "runtime_span": [
+      "0x30eb0c",
+      "0x30eb48"
+    ],
+    "stock_sha256": "9490f4533bac09e8a1b88835ec46c44350f6fabfe381dec47b675ba11cdb5c07",
+    "unresolved_word": {
+      "address": "0x30eb34",
+      "bytes_hex": "103b4303",
+      "printed_word": ".word"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 direct callee at 0x30eb0c with one unresolved extension word.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
