@@ -1,0 +1,72 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 224
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return paths; full pseudocode and runtime paths remain unreviewed.",
+    "The padding NOPs at 0x31a986 and 0x31aa3e are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 6,
+      "instruction_count": 2,
+      "record3_span": [
+        99712,
+        99718
+      ],
+      "return_address": "0x31a980",
+      "runtime_span": [
+        "0x31a980",
+        "0x31a986"
+      ],
+      "sha256": "2bc255232d64dcd49926b2b18c42f157dff8aa7885cb8108394cbd8a6426b7a4"
+    },
+    {
+      "candidate_bytes": 182,
+      "instruction_count": 73,
+      "record3_span": [
+        99720,
+        99902
+      ],
+      "return_address": "0x31aa36",
+      "runtime_span": [
+        "0x31a988",
+        "0x31aa3e"
+      ],
+      "sha256": "b3989b02889ecfcf8d40e499e6348d047f9f1da98142f166d7ba3a405f313353"
+    },
+    {
+      "candidate_bytes": 36,
+      "instruction_count": 12,
+      "record3_span": [
+        99904,
+        99940
+      ],
+      "return_address": "0x31aa60",
+      "runtime_span": [
+        "0x31aa40",
+        "0x31aa64"
+      ],
+      "sha256": "eb39e7f71c33bd573d7ba71c12989cd69d44ea037bea679f149fd30120b4e311"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
