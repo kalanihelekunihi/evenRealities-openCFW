@@ -49,7 +49,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043A5DC	0x0043A690	180		investigation-required-no-evidence	Unverified	2.3.0.24: unchanged from 2.2.10.10 0x0043A5DC	e6c24e45d7b55e023a349aabc2de035c63a1e3b85670e37a7f80e1134b68bc4a
 0x0043A698	0x0043BA6C	5076	nrf_model_process	g2/src/apollo-main/drivers/power/npm1300/battery-model/g2c_fuel_gauge_leaves.c	Strong	2.3.0.24: moved from 2.2.10.10 0x0043A698	c449df5abafc4fd3d425e6699ce443711524f8aac9d229f48564938e8a924b6e
 0x0043BA6C	0x0043BA96	42	sym_K4LLMH52ZZ7TEYPMY3DQEGQAJHZAHZ6JPMVFPGY	nrf-fuel-gauge/libnrf_fuel_gauge.a	Strong	2.3.0.24: unchanged from 2.2.10.10 0x0043BA6C	3790fd9ea5bf31db3c5a55e3c20204e524f621f721d8ce1d3d850079b4aad8a1
-0x0043BA98	0x0043C08E	1526	iar_expf	g2/src/apollo-main/runtime/p-02-iar-dlib/iar_expf.c	Strong	2.3.0.24: moved from 2.2.10.10 0x0043BA98	9249d9c393994f183ca19f2bc120951f8137abd83ea9a29ee3698494ad66795d
+0x0043BA98	0x0043BAF2	90	iar_expf	g2/src/apollo-main/runtime/p-02-iar-dlib/iar_expf.c	Strong	2.3.0.24: entry span; conditional branch at 0x0043BABA reaches out-of-line continuation 0x0043BFD0	4b55e8cb0b42750decba58f01aed5bfa7dc26fb3f1b9662c25fe8f8f92fada6d
 0x0043BAF4	0x0043BB00	12		investigation-required-no-evidence	Unverified	2.3.0.24: unchanged from 2.2.10.10 0x0043BAF4	52ad55cec64f5c1e5b80cecc8ac256e5ee19428ba612eef4c0b8efcbc3c9a573
 0x0043BB00	0x0043BB14	20	memset	IAR DLib libc (string.h)	Strong	2.3.0.24: unchanged from 2.2.10.10 0x0043BB00	da7dc069a9d88cfb2b99c7911d06ce8c9732fa3e5905c0f575145a72094cc661
 0x0043BB14	0x0043BC54	320		investigation-required-no-evidence	Unverified	2.3.0.24: unchanged from 2.2.10.10 0x0043BB14	1b0d4f5522467e1ca48b61051e88750acf15f899c5098653ae773d1f5c1823de
@@ -57,6 +57,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043BC84	0x0043BE14	400	fg_43bc84	investigation-required-no-evidence	Strong	2.3.0.24: unchanged from 2.2.10.10 0x0043BC84	d9aa27adda4dedb70d08720212d85bd8b79ae729fdf5954899d1bb9e1a8a36e0
 0x0043BE18	0x0043BFA8	400	fg_43be18	investigation-required-no-evidence	Strong	2.3.0.24: unchanged from 2.2.10.10 0x0043BE18	a69dca174bcbc6d333582dae100308ef46202d037ea362c7a693bb611a7145c0
 0x0043BFAC	0x0043BFCE	34	fg_43bfac	investigation-required-no-evidence	Strong	2.3.0.24: unchanged from 2.2.10.10 0x0043BFAC	d487d2db8bfc9cc251e1b19c01f67fdb31804395f30093ff939c938cfce5544f
+0x0043BFD0	0x0043C08E	190	iar_expf_continuation	g2/src/apollo-main/runtime/p-02-iar-dlib/iar_expf.c	Strong	2.3.0.24: out-of-line body fragment of iar_expf at 0x0043BA98; not an independent function	6495ca87f6df3fd0f2237e861aace86e65cafedf971fdcee81b9acc10c6e8ffc
 0x0043C0B0	0x0043C0E4	52	__aeabi_cdrcmple	investigation-required-no-evidence	Strong	2.3.0.24: unchanged from 2.2.10.10 0x0043C0B0	f477d157e5470add8ec143ce6102542cd5c77ef7e185f09bbd80f3113d6b813d
 0x0043C0E4	0x0043C0EC	8	__aeabi_memset	IAR runtime	Strong	2.3.0.24: unchanged from 2.2.10.10 0x0043C0E4	d228ee6e554e7763e9cd764cd9f07d3074feac13e9fd05250611ffa1079041fc
 0x0043C0EC	0x0043C14A	94	iar_memset_fill	g2/src/apollo-main/runtime/p-02-iar-dlib/iar_memset_fill.c	Strong	2.3.0.24: unchanged from 2.2.10.10 0x0043C0EC	de6af19826a3eebd3415d6f983375b833af22ec7667f9cbbde6cc35b00c6bf5b

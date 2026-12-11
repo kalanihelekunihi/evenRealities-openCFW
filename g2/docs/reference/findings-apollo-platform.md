@@ -483,6 +483,14 @@ a call inside `PrintSmpDbRecord`, so its overlapping row was removed.
 Both retained ranges match their stock-image bytes.
 [2.3.0.24 overlap span review](../../evidence/g2-apollo-23024-overlap-span-review.json)
 
+The genuine stock 2.3.0.24 `iar_expf` row also covered unrelated
+runtime and fuel-gauge functions. Its entry occupies
+`0x0043BA98..0x0043BAF2`; a branch at `0x0043BABA` reaches its
+out-of-line continuation at `0x0043BFD0..0x0043C08E`. The table now
+records these as two stock-hashed spans of one function, leaving the
+intervening rows distinct.
+[Apollo expf split-body evidence](../../evidence/g2-apollo-expf-split-body.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
