@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "bounded_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-ecf8-bounded.json",
+      "sha256": "26086fa131c29249acc2d4a493a68ee5f365fe6ceb32bf48f993bc928b991b9d"
+    },
+    "callee.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-ecf8-candidate-001/001/callee.objdump.txt",
+      "sha256": "444b9010df53a6fa7f083b85bc5c424134b723f5346030049a11e10891623aea"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-037/001/classify.py",
+      "sha256": "451cd08a6ea7dcf046e056e705cc28b6e6566881ab1feacbdee122f1c86a9774"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-037/001/coverage-draft.jsonl",
+      "sha256": "349128ec6c6bfcb1ecd3d57849ac3d0b13cdecfb12a5446eb11e4779e41865c5"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-037/001/receipt.json",
+      "sha256": "5e00090938ad1c9772f4177c731989682767d967910cd9c471244be1bf8f1c18"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-ecf8-candidate-001/001/reproduce.py",
+      "sha256": "e5b470ebb143187a5f3f986d840128d3e6b7f77cf4cb5387d1ce6bad9a80c1ee"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 136,
+    "coverage_rows": 229,
+    "instruction_rows": 39,
+    "printed_direct_edges": 9,
+    "record3_candidate_code_bytes_total": 1268
+  },
+  "limits": [
+    "Byte-checked decode is not full behavioral pseudocode or live boot proof.",
+    "Independent classification, complete record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical bounded EM9305 record-3 0x30ecf8 initializer and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
