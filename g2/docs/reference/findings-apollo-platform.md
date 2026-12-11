@@ -503,6 +503,14 @@ terminal `BX LR` as their entire body. These are shared instructions,
 not separate-body boundary errors.
 [2.3.0.24 shared-entry review](../../evidence/g2-apollo-23024-shared-entry-review.json)
 
+The maintained 2.2.6.10 table also carried seven oversized analyzer
+envelopes, one spanning over 1.8 MB. Each crossed many separately named
+function starts and was already rejected or unverified. Those seven
+rows were removed from the active symbol table and preserved in the
+evidence record. Its only remaining interval overlap is the shared
+`__aeabi_memcpy4` entry inside `__aeabi_memcpy`.
+[2.2.6.10 oversized-envelope review](../../evidence/g2-apollo-22610-oversized-envelope-review.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

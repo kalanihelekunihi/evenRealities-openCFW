@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "scope": "Reject seven oversized analyzer envelopes from the maintained stock 2.2.6.10 Apollo symbol table",
+  "image_base": "0x00438000",
+  "image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+  "removed_rows": [
+    {
+      "start": "0x00442134",
+      "end": "0x005FA132",
+      "size": "1802238",
+      "name": "FUN_005fa120",
+      "module": "",
+      "stock_sha256": "",
+      "contained_named_start_count": 9249,
+      "contained_named_examples": [
+        {
+          "address": "0x0044215A",
+          "name": "pxPortInitialiseStack"
+        },
+        {
+          "address": "0x004421E2",
+          "name": "xPortStartScheduler"
+        },
+        {
+          "address": "0x00442228",
+          "name": "xPortIsInsideInterrupt"
+        }
+      ],
+      "reason": "Oversized Ghidra/analyzer envelope crosses separately named stock function starts; it is not a single function."
+    },
+    {
+      "start": "0x0047CC60",
+      "end": "0x004D2B9A",
+      "size": "352058",
+      "name": "",
+      "module": "rejected-oversized-envelope",
+      "stock_sha256": "8e583f74d305fb41de16e5d2a940348577f6d0a8276238cb5ba597ad0a52a88b",
+      "contained_named_start_count": 2024,
+      "contained_named_examples": [
+        {
+          "address": "0x0047CE90",
+          "name": "UX_SendBLEStatusToPeer"
+        },
+        {
+          "address": "0x0047CED6",
+          "name": "UX_SendRingStatusToPeer"
+        },
+        {
+          "address": "0x0047CF28",
+          "name": "UX_SendRingQueryToPeer"
+        }
+      ],
+      "reason": "Oversized Ghidra/analyzer envelope crosses separately named stock function starts; it is not a single function."
+    },
+    {
+      "start": "0x0048949C",
+      "end": "0x004D558E",
+      "size": "311538",
+      "name": "",
+      "module": "rejected-oversized-envelope",
+      "stock_sha256": "6da6e179156cff1a40e037c865df33ba4c9a65f21d01a63e10ccc6e26bd35985",
+      "contained_named_start_count": 1902,
+      "contained_named_examples": [
+        {
+          "address": "0x004894A4",
+          "name": "lv_text_is_break_char"
+        },
+        {
+          "address": "0x004894D0",
+          "name": "lv_text_is_a_word"
+        },
+        {
+          "address": "0x00489546",
+          "name": "lv_text_get_size"
+        }
+      ],
+      "reason": "Oversized Ghidra/analyzer envelope crosses separately named stock function starts; it is not a single function."
+    },
+    {
+      "start": "0x00513E2E",
+      "end": "0x0052296A",
+      "size": "60220",
+      "name": "",
+      "module": "rejected-oversized-envelope",
+      "stock_sha256": "ce52c7a91ad5ae023f642da18279874d35b0cce06112514d40c86017e232b53e",
+      "contained_named_start_count": 102,
+      "contained_named_examples": [
+        {
+          "address": "0x00513E4C",
+          "name": "ambiq_color_register_slot3_cond"
+        },
+        {
+          "address": "0x00513ED0",
+          "name": "__NVIC_EnableIRQ"
+        },
+        {
+          "address": "0x00513EEE",
+          "name": "__NVIC_ClearPendingIRQ"
+        }
+      ],
+      "reason": "Oversized Ghidra/analyzer envelope crosses separately named stock function starts; it is not a single function."
+    },
+    {
+      "start": "0x00514F3C",
+      "end": "0x00563954",
+      "size": "322072",
+      "name": "",
+      "module": "rejected-oversized-envelope",
+      "stock_sha256": "bd22050e9e09830e79921f866fcd4d3cd38ed9b081d5feb9a93dc9ccd603b907",
+      "contained_named_start_count": 1554,
+      "contained_named_examples": [
+        {
+          "address": "0x00514F60",
+          "name": "ambiq_vector_shape_matrix"
+        },
+        {
+          "address": "0x00515048",
+          "name": "nema_vg_paint_reset"
+        },
+        {
+          "address": "0x00515096",
+          "name": "nema_vg_paint_create"
+        }
+      ],
+      "reason": "Oversized Ghidra/analyzer envelope crosses separately named stock function starts; it is not a single function."
+    },
+    {
+      "start": "0x00541B74",
+      "end": "0x00585130",
+      "size": "275900",
+      "name": "",
+      "module": "rejected-oversized-envelope",
+      "stock_sha256": "8e8d712dea053383a128fc94d3be334374e7dc1b11f4fd76e115bef0574e61b7",
+      "contained_named_start_count": 1184,
+      "contained_named_examples": [
+        {
+          "address": "0x00541B7C",
+          "name": "nv_program_main2"
+        },
+        {
+          "address": "0x00541BA8",
+          "name": "isalpha"
+        },
+        {
+          "address": "0x00541BBC",
+          "name": "_Stodx_core_regs"
+        }
+      ],
+      "reason": "Oversized Ghidra/analyzer envelope crosses separately named stock function starts; it is not a single function."
+    },
+    {
+      "start": "0x0055F994",
+      "end": "0x0058EAC2",
+      "size": "192814",
+      "name": "",
+      "module": "rejected-oversized-envelope",
+      "stock_sha256": "4d24f4f4cf96b9e81b07052d679a7242476c0adb06af449b4ee9593e92cb7a84",
+      "contained_named_start_count": 822,
+      "contained_named_examples": [
+        {
+          "address": "0x0055F9A0",
+          "name": "nrf_fuel_gauge_ttf_get"
+        },
+        {
+          "address": "0x0055F9E8",
+          "name": "task_trigger"
+        },
+        {
+          "address": "0x0055FA0E",
+          "name": "npmx_buck_get"
+        }
+      ],
+      "reason": "Oversized Ghidra/analyzer envelope crosses separately named stock function starts; it is not a single function."
+    }
+  ],
+  "result": "The invalid envelopes are retained here as evidence, while the symbol table keeps the separately reviewed functions inside them. No C implementation or image bytes changed.",
+  "limits": [
+    "This removes false symbols, but does not establish full function coverage or byte-identical source reconstruction."
+  ]
+}
