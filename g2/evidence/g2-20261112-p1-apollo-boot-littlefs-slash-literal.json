@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Four-byte littlefs path literal after the 0x00410A88 routine",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "span": {
+    "start": "0x00410AB0",
+    "end_exclusive": "0x00410AB4",
+    "bytes_hex": "2f000000",
+    "sha256": "bce941d196c26696f1f5d701d21a8a9e414e81d6e15a48f3663313e3cd7cc4b9",
+    "role": "NUL-terminated slash string followed by two zero bytes"
+  },
+  "source_reference": {
+    "instruction_address": "0x00410A94",
+    "instruction_bytes_hex": "06a1",
+    "decoded": "ADR r1, #0x18",
+    "computed_pc_base": "0x00410A98",
+    "computed_target": "0x00410AB0",
+    "containing_historical_entry": "0x00410A88"
+  },
+  "boundary": {
+    "preceding_instruction": "0x00410AAE POP {r1,r4,r5,pc}",
+    "following_entry": "0x00410AB4 PUSH {r4,lr}"
+  },
+  "limits": [
+    "Byte-role conclusion is local; prior and following function pseudocode remain outside current-campaign review.",
+    "No G1 admission, source C, or full bootloader byte-role closure is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
