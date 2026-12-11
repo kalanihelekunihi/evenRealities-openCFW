@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact eight-word literal pool and three direct-called Thumb leaves in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x0041F4D4",
+    "end_exclusive": "0x0041F558",
+    "bytes": 132,
+    "literal_pool": {
+      "start": "0x0041F4D4",
+      "end_exclusive": "0x0041F4F4",
+      "bytes": 32,
+      "sha256": "11adf2e4765a79f5486476c6a68940e104d491e102b5237924551289cf640d8b",
+      "aligned_words": 8,
+      "direct_load_count": 12,
+      "rows": [
+        {
+          "address": "0x0041F4D4",
+          "value": "0x40008800",
+          "direct_loads": [
+            "0x0041F35E",
+            "0x0041F3FA"
+          ]
+        },
+        {
+          "address": "0x0041F4D8",
+          "value": "0x200271BF",
+          "direct_loads": [
+            "0x0041F3E4",
+            "0x0041F3F0"
+          ]
+        },
+        {
+          "address": "0x0041F4DC",
+          "value": "0x40008820",
+          "direct_loads": [
+            "0x0041F492"
+          ]
+        },
+        {
+          "address": "0x0041F4E0",
+          "value": "0x40008900",
+          "direct_loads": [
+            "0x0041F4AC",
+            "0x0041F4CC"
+          ]
+        },
+        {
+          "address": "0x0041F4E4",
+          "value": "0x40008904",
+          "direct_loads": [
+            "0x0041F4BA",
+            "0x0041F4C2"
+          ]
+        },
+        {
+          "address": "0x0041F4E8",
+          "value": "0x40008908",
+          "direct_loads": [
+            "0x0041F4B6"
+          ]
+        },
+        {
+          "address": "0x0041F4EC",
+          "value": "0x40008804",
+          "direct_loads": [
+            "0x0041F426"
+          ]
+        },
+        {
+          "address": "0x0041F4F0",
+          "value": "0x200001C8",
+          "direct_loads": [
+            "0x0041F45C"
+          ]
+        }
+      ]
+    },
+    "leaf_bodies": [
+      {
+        "start": "0x0041F4F4",
+        "end_exclusive": "0x0041F512",
+        "bytes": 30,
+        "sha256": "42157a35b48269ebb55bda764249bd639d4e039de58c0a768322bf0d89bf96f1",
+        "thumb_instructions": 12,
+        "terminal_instruction": "0x0041F510 BX LR",
+        "incoming_direct_bl_from_current_symbol_ranges": [
+          "0x0041F6E2"
+        ]
+      },
+      {
+        "start": "0x0041F512",
+        "end_exclusive": "0x0041F530",
+        "bytes": 30,
+        "sha256": "6b106b03e6611bed984546bbce98b000726060bb46566873af088feb9d4a588e",
+        "thumb_instructions": 12,
+        "terminal_instruction": "0x0041F52E BX LR",
+        "incoming_direct_bl_from_current_symbol_ranges": [
+          "0x0041F6C0"
+        ]
+      },
+      {
+        "start": "0x0041F530",
+        "end_exclusive": "0x0041F558",
+        "bytes": 40,
+        "sha256": "5fe78be6a9024d3a32c345bbfa5ec4fe7b9bb6251b286511bf4ba314554a0997",
+        "thumb_instructions": 16,
+        "terminal_instruction": "0x0041F556 BX LR",
+        "incoming_direct_bl_from_current_symbol_ranges": [
+          "0x0041F628",
+          "0x0041F6D4"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "All three leaf bodies have direct BL callers in the current bounded symbol scan, complete sequential Thumb decode, and terminal BX LR. This does not establish all callers.",
+    "The eight pool words have direct PC-relative loads; their full semantic roles and indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
