@@ -1,0 +1,54 @@
+{
+  "artifacts": {
+    "analysis-plan-review-draft.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-024/001/analysis-plan-review-draft.json",
+      "sha256": "8700f2ec49f2068b25c580a3911503af9abf4cd835dc7e5fe73f487253314887"
+    },
+    "assemble.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-024/001/assemble.py",
+      "sha256": "c9b6507e0b6d29db8edcb44e7a347494f0ec550d67b42d2745b683c4f4d9ae97"
+    },
+    "coverage-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-024/001/coverage-review-draft.jsonl",
+      "sha256": "4e80cc9dc49ff36672c07f5761375c0b203c8509e65cd247fdf488bf29af85d1"
+    },
+    "discovery-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-024/001/discovery-review-draft.jsonl",
+      "sha256": "0e240de2f09a6e4c196cee34493e5a5da935885893dd06bad25e913e175773e9"
+    },
+    "images-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-024/001/images-review-draft.jsonl",
+      "sha256": "bf31a6a7a557933a4837c0d08dd66c9bd0476266d771e5848e5cc03a436b3574"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-024/001/report.json",
+      "sha256": "be3c3ea2544e647820b138c0c82d92bfb482aadce6826bb1cdf79a883a26e1f6"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_evidence_refs_checked": 1050,
+    "coverage_rows": 235,
+    "discovery_rows": 6,
+    "image_rows": 33,
+    "payload_plans": 6,
+    "plan_top_input_pins_checked": 36,
+    "reserved_unique_review_ids": 322
+  },
+  "invariants": {
+    "image_and_plan_drafts_byte_identical_to_packet_023": true,
+    "record3_candidate_code_bytes_per_view": 1544
+  },
+  "limits": [
+    "Reserved IDs are not independent reviews or authenticated identities.",
+    "Candidate classifications await independent current-campaign review.",
+    "Seven discovery items remain unresolved; no trusted registry, canonical inventory or G1 receipt."
+  ],
+  "schema_version": 1,
+  "scope": "Fixed noncanonical G1 review packet 024 with EM9305 record-3 0x302510 stub.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
