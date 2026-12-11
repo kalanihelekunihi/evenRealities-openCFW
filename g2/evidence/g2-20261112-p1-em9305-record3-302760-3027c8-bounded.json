@@ -1,0 +1,59 @@
+{
+  "basis": [
+    "The ARC instructions decode contiguously through both returns; the signed wrapper calls two unsigned division paths at checked targets.",
+    "Existing C and a receiver-test caller identify the signed division wrapper at 0x302760."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "candidate_code_bytes_per_view": 104
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_caller": {
+      "path": "g2/src/em9305/application/emsrc_receiver_test_end_3054f0.c",
+      "sha256": "0653babaffc466004d2d746be85f4ccddf06d39929db85a0ed3230abbda984d2"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/stock_residual_code.c",
+      "sha256": "1268305a3e016cd5dc6f5f3e6f2ced8fee467d5ae6d61c92c89daa53e5bea173"
+    }
+  },
+  "limits": [
+    "Candidate code only; whole-artifact pseudocode review and C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 104,
+      "division_callees": [
+        "0x3026a8",
+        "0x302844"
+      ],
+      "instruction_count": 38,
+      "record3_span": [
+        864,
+        968
+      ],
+      "return_address": "0x3027c6",
+      "runtime_span": [
+        "0x302760",
+        "0x3027c8"
+      ],
+      "sha256": "6c1e8edb6e03a5431b451ef4dbcbd3e0161fae6759aa838edfc06384d983f148"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
