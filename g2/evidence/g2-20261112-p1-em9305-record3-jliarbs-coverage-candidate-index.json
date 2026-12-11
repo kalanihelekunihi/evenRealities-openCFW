@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "assembler_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-jliarbs-word.json",
+      "sha256": "02a796b6cf18957bbd83817243e3f69b3b1ae4e45d749558015bdd46a559ee7e"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-030/001/classify.py",
+      "sha256": "560f5354b45601c39033288113f103ed5fb3ee4f5954d3d1ed09f9d628e2c23c"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-030/001/coverage-draft.jsonl",
+      "sha256": "75fbc50d1ffacd1a3e311e6aeea5e11dbcabfe6478ab4bd9cec532d61f6228d6"
+    },
+    "matrix.bin": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-jliarbs-word-001/001/matrix.bin",
+      "sha256": "c37474106d5cda1dba3241cbb17bf8dcc005b6a30ba7fc615b8498cda7ff61c0"
+    },
+    "matrix.s": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-jliarbs-word-001/001/matrix.s",
+      "sha256": "d190e49c6d11ad8e48eec04764f6592b84fc6e383179f4d42524cd15f89e17c5"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-030/001/receipt.json",
+      "sha256": "209f925d1241659f399b2c353333d8f7d73834f15eba3ccff74e7b3449a8bd0f"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-jliarbs-word-001/001/reproduce.py",
+      "sha256": "61ba62bfd9aa70772bc8e22375af69b4ba62da8eb59fcd49aae95a6e0f0d2bd3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 189,
+    "new_extension_code_bytes": 4,
+    "record3_candidate_code_bytes": 306
+  },
+  "limits": [
+    "Assembler identity resolves mnemonic and operands, not operation/flags or runtime behavior.",
+    "Independent classification, full record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 jliarbs word and candidate code classification.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

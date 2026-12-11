@@ -1,0 +1,47 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "assembler_sha256": "389ff0858265b113a07567fcfcffc50831d85fd275bc7fffba90f2cfdf2e7a0a",
+    "matrix_binary_sha256": "c37474106d5cda1dba3241cbb17bf8dcc005b6a30ba7fc615b8498cda7ff61c0",
+    "matrix_source_sha256": "d190e49c6d11ad8e48eec04764f6592b84fc6e383179f4d42524cd15f89e17c5",
+    "objcopy_sha256": "1a59950a18ef77b99b26b74d35b9c6041fa9f849fda75eaea08282a5da6dc0da",
+    "prior_bounded_evidence_sha256": "262388ae175c594c73901f0891343bc7d0557347ac80ef91fee9748c1b7987c9",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+    "vendor_declaration_sha256": "d6520b862a46d3a559d6ed72f491f4be5d1123144cf893ade4df68259be8c982"
+  },
+  "limits": [
+    "Assembler identity resolves mnemonic and operands, not jliarbs operational semantics, flags or live execution.",
+    "Independent current-campaign classification review, external boot-ROM selection, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "extension_major": 7,
+    "gnu_extension_lookup_minor": 8,
+    "instruction_word_arc_halfword_order": "0x3b100343",
+    "package_span": [
+      52056,
+      52060
+    ],
+    "raw_bytes": "103b4303",
+    "record3_offsets": [
+      50996,
+      51000
+    ],
+    "registers": [
+      "r3",
+      "r3",
+      "r13"
+    ],
+    "runtime_address": "0x30eb34",
+    "unique_match_in_4096_register_matrix": true,
+    "vendor_assembler_subopcode": 16,
+    "vendor_mnemonic": "jliarbs"
+  },
+  "schema_version": 1,
+  "scope": "Stock EM9305 0x30eb34 four-byte ARC extension encoding matched to vendor jliarbs declaration.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
