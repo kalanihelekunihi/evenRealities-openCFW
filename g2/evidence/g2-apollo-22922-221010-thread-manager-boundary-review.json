@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "scope": "Correct thread-manager functions across stock 2.2.9.22 and 2.2.10.10",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "version": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "removed_spans": [
+        {
+          "start": "0x004DF860",
+          "end": "0x004DF88C"
+        },
+        {
+          "start": "0x004DF88C",
+          "end": "0x004DF89C"
+        },
+        {
+          "start": "0x004DF89C",
+          "end": "0x004DF8BC"
+        }
+      ],
+      "reviewed_spans": [
+        {
+          "start": "0x004DF822",
+          "end": "0x004DF84A",
+          "name": "thread_manager_kernel_start",
+          "stock_sha256": "e7e3299ea9a7e2fb35485b7c277c3c75ed98046af0bd3b5bbdb4d315e4fc8d47",
+          "return_at": "0x004DF848"
+        },
+        {
+          "start": "0x004DF84A",
+          "end": "0x004DF860",
+          "name": "thread_manager_deinit",
+          "stock_sha256": "2df63601f805146c6d176beea88d3f4865b0424ebc0818f9320470e9531be266",
+          "return_at": "0x004DF85E"
+        },
+        {
+          "start": "0x004DF860",
+          "end": "0x004DF8BC",
+          "name": "thread_manager_sysstart_sync",
+          "stock_sha256": "8905cdb39d9f9344d2b378fb0185430a350d14448dba1821670f4fd23962cd66",
+          "return_at": "0x004DF8BA"
+        }
+      ]
+    },
+    {
+      "version": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "removed_spans": [
+        {
+          "start": "0x004E20EC",
+          "end": "0x004E2118"
+        },
+        {
+          "start": "0x004E2118",
+          "end": "0x004E2128"
+        }
+      ],
+      "reviewed_spans": [
+        {
+          "start": "0x004E20AE",
+          "end": "0x004E20D6",
+          "name": "thread_manager_kernel_start",
+          "stock_sha256": "39e0a2fa82e846648563cd9998f4eca9898e16b5ee77c97c4ac03fed86011627",
+          "return_at": "0x004E20D4"
+        },
+        {
+          "start": "0x004E20D6",
+          "end": "0x004E20EC",
+          "name": "thread_manager_deinit",
+          "stock_sha256": "d3aa7bd983f132e18255424926b3fdd4886b3f9cc471af488b015e19f407182d",
+          "return_at": "0x004E20EA"
+        },
+        {
+          "start": "0x004E20EC",
+          "end": "0x004E2148",
+          "name": "thread_manager_sysstart_sync",
+          "stock_sha256": "ce7cb0659c94fab186f2d03b7dff6fc2a56d7a2589d591e674f674e065d0cb13",
+          "return_at": "0x004E2146"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Function boundaries and cross-release semantic names are supported by disassembly; no whole-image completeness claim."
+  ],
+  "review": [
+    "The former deinit starts 0x004DF88C and 0x004E2118 are str instructions inside the sysstart-sync body, not entry prologues.",
+    "The kernel-start, deinit, and sysstart-sync functions each have a distinct Thumb push prologue and terminal pop to PC in both stock images.",
+    "The same three-function order and behavior appear in the 2.2.8.4 symbol table."
+  ]
+}

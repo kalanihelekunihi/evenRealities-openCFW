@@ -582,6 +582,12 @@ contains four separate Thumb functions. Reviewed prologues and returns split it
 at `0x004D1EB8`, `0x004D205C`, and `0x004D21B8`; address-based names remain
 unverified. [2.2.10.10 BLE advertising neighbor boundary review](../../evidence/g2-apollo-221010-ble-adv-neighbor-boundary-review.json)
 
+The 2.2.9.22 and 2.2.10.10 thread-manager tables both split
+`thread_manager_sysstart_sync` at interior instructions and left the adjacent
+kernel-start and deinit functions uncatalogued. Thumb prologues and returns
+restore the three boundaries in each release, matching the established
+2.2.8.4 function order. [Thread-manager cross-release boundary review](../../evidence/g2-apollo-22922-221010-thread-manager-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
