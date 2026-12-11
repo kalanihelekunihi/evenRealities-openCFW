@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch event dispatcher full jump-table body and source symbol boundary correction",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "body": {
+    "entry": "0x00006AC0",
+    "end_exclusive": "0x00006BCA",
+    "bytes": 266,
+    "sha256": "a23e3a5e51a9e09ff72ba298701931212de059c566c48432f7898e2bbcdb3cc5",
+    "thumb_m_class_instruction_count": 123,
+    "terminal": "0x00006BC8 B 0x00006BB8; shared POP PC at 0x00006BC0",
+    "following": "0x00006BCA is a two-byte alignment NOP, followed by the PC-relative table pointer at 0x00006BCC"
+  },
+  "dispatch": {
+    "bound": "0x00006AFA CMP r5,#7; 0x00006AFC BHI 0x00006BC2",
+    "index": "0x00006AFE LSLS r3,r5,#2",
+    "literal_load": "0x00006B00 LDR r2,[pc,#0xC8] loads word at 0x00006BCC",
+    "literal_value": "0x0000B4FC",
+    "indexed_load": "0x00006B02 LDR r3,[r2,r3]",
+    "branch": "0x00006B04 MOV pc,r3",
+    "table_start": "0x0000B4FC",
+    "table_end_exclusive": "0x0000B51C",
+    "table_sha256": "3d07788c90f8b8efe377f0cd406f9f27f0fd27b08f9ff418837ac079cf826071",
+    "case_targets": [
+      "0x00006B96", "0x00006B96", "0x00006B0A", "0x00006B6A",
+      "0x00006BC2", "0x00006B9E", "0x00006BA6", "0x00006BAE"
+    ]
+  },
+  "previous_symbol": {
+    "name": "event_dispatcher",
+    "end_exclusive": "0x00006B1A",
+    "size": 90,
+    "issue": "The historical Ghidra body records entry and a shared tail but omits jump-table arms; the old contiguous symbol ends mid-dispatch."
+  },
+  "limits": [
+    "This establishes locked-byte body and dispatch boundaries, not full pseudocode or source qualification. Any prior 90-byte source qualification for this symbol needs reassessment against the 266-byte body.",
+    "The table is an in-image dispatch table; this result does not settle all indirect callbacks or nested-image discovery.",
+    "No canonical inventory admission, G1 claim or physical execution."
+  ]
+}
