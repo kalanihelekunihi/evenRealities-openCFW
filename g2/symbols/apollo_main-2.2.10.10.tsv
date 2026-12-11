@@ -3209,7 +3209,20 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004C9B62	0x004C9BC6	100	bleDmCback	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C7A32	9887fa9219f549652c59e0ab894fe74667b34f43cf7c252f74936c1aae784e64
 0x004C9BC6	0x004C9C08	66	bleAttCback	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C7A96	a8c733a9c7a35b8b9e9728d9cbeb1d08aee15e598e59369579df02c4455b647d
 0x004C9C08	0x004C9C60	88	bleCccCback	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C7AD8	adb0a91c4d2b2a76d6fb08d4e9d64de6ab6d1cfee03b4e9c559e17e92a624cf6
-0x004C9C60	0x004CA5BE	2398	FUN_004c7b30		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004C7B30	3d28773ab97569842a5c53f29cf46b3417c5d141b9d5a02ce9b641a5a45ec2dc
+0x004C9C60	0x004C9CA4	68	FUN_004c9c60		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	8e103460d3a747787e70b6ff36dda086778c240746879217d60286a89210042d
+0x004C9CA4	0x004C9CBA	22	FUN_004c9ca4		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	730d3712a21e34e10a66732772f370dbd91e778f45219262d57afd18e0b3e3ed
+0x004C9CBA	0x004C9CC4	10	FUN_004c9cba		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	d141c044d92b42ba0c310669930aaf9f3e99f0f9071cc8d851d1e7a0c0afb1ae
+0x004C9CC4	0x004C9CF0	44	FUN_004c9cc4		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	d683c4e8100b0408084967d9bb541105a2cf399493c0a4a5abb746143cea8392
+0x004C9CF0	0x004C9DAE	190	FUN_004c9cf0		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	06e401e632cae23ce06cb64f7c6fd589cc7d8a74c897c424d4321207611e6a6e
+0x004C9DAE	0x004C9E32	132	FUN_004c9dae		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	b50a165c3c10e5acda6222d43d9ca4e14c2b3b347b4587d711ce2c9e3f040c1d
+0x004C9E32	0x004C9E48	22	FUN_004c9e32		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	826ec9a18a504d3a15bc2a946bb828c58864e3e57b70f343ec3f76d956d33887
+0x004C9E48	0x004C9E5A	18	FUN_004c9e48		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	6a68c047ca8647deb3740a1c96661b277af0480ab8fd320764c240c76f2cc73b
+0x004C9E5A	0x004C9EA4	74	FUN_004c9e5a		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	cfd20f630de41a3a3eef5efbf4f497bba4dc0326db4541ace30cd232d614d9ce
+0x004C9EA4	0x004C9ECA	38	FUN_004c9ea4		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	9087a0c72a69b4113eae2a5c82e3034388b2d3d878c05236cc3dc13cd1f42789
+0x004C9ECA	0x004CA46E	1444	FUN_004c9eca		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	d111ab7570293fa39dd550d7a53d7e52cc10aca35985499200b0a6461492aff7
+0x004CA46E	0x004CA554	230	FUN_004ca46e		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	490ffd26d50abbe658ad6e0b7175ef67bfdd39ca23a01072943664ffe77bdab2
+0x004CA554	0x004CA57E	42	FUN_004ca554		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	7d0545dcd53fc0c97bc3ee88d0c15073fa2556803195d205ae8f63db582d357f
+0x004CA57E	0x004CA5BE	64	FUN_004ca57e		Unverified	2.2.10.10: BLE state aggregate split at reviewed entry and return	b9da30d18b75aecb37acc7bf98f9d7957c54d1226509f45aa6611eb033846de3
 0x004CA5D0	0x004CBB14	5444	FUN_004c8482		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004C8482	6810ceeabf461067d0ed300621b2b702beb6bdb5cef962ecb1574e146fdf4f8c
 0x004CBB14	0x004CBBBA	166	ble_smp_pair_fail_reason_str	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C97B4	b3a5e8f723b5d74c4b4c940739d1aed12c71af1a55941bf7190c35b41ca1a81f
 0x004CBC48	0x004CBEDA	658	ble_hci_status_str	g2-app-ble-startup	Strong	2.2.10.10: moved from 2.2.9.22 0x004C98A4	554a4ea5f1b13f01508950d0d0053ea5d146061c949070c82c42c44a70c2de61

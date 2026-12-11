@@ -498,6 +498,13 @@ their reviewed prologues, returns, and data tails; semantic names
 remain unverified.
 [2.2.10.10 BLE central handler boundary review](../../evidence/g2-apollo-221010-ble-central-handler-boundary-review.json)
 
+The adjacent 2.2.10.10 BLE state aggregate
+`0x004C9C60..0x004CA5BE` has fourteen separate entry and return
+bodies, including several short leaf functions. It is now represented
+by fourteen stock-hashed ranges. The following eighteen bytes before
+the next maintained aggregate are outside this review.
+[2.2.10.10 BLE state boundary review](../../evidence/g2-apollo-221010-ble-state-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

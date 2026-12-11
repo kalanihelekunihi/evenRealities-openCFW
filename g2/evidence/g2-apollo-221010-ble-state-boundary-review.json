@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "scope": "Fourteen function boundaries in 2.2.10.10 BLE state aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x004C9C60",
+    "end": "0x004CA5BE",
+    "name": "FUN_004c7b30",
+    "stock_sha256": "3d28773ab97569842a5c53f29cf46b3417c5d141b9d5a02ce9b641a5a45ec2dc"
+  },
+  "spans": [
+    {
+      "start": "0x004C9C60",
+      "end": "0x004C9CA4",
+      "return_at": "0x004C9CA2",
+      "stock_sha256": "8e103460d3a747787e70b6ff36dda086778c240746879217d60286a89210042d"
+    },
+    {
+      "start": "0x004C9CA4",
+      "end": "0x004C9CBA",
+      "return_at": "0x004C9CB8",
+      "stock_sha256": "730d3712a21e34e10a66732772f370dbd91e778f45219262d57afd18e0b3e3ed"
+    },
+    {
+      "start": "0x004C9CBA",
+      "end": "0x004C9CC4",
+      "return_at": "0x004C9CC2",
+      "stock_sha256": "d141c044d92b42ba0c310669930aaf9f3e99f0f9071cc8d851d1e7a0c0afb1ae"
+    },
+    {
+      "start": "0x004C9CC4",
+      "end": "0x004C9CF0",
+      "return_at": "0x004C9CEE",
+      "stock_sha256": "d683c4e8100b0408084967d9bb541105a2cf399493c0a4a5abb746143cea8392"
+    },
+    {
+      "start": "0x004C9CF0",
+      "end": "0x004C9DAE",
+      "return_at": "0x004C9DAA",
+      "stock_sha256": "06e401e632cae23ce06cb64f7c6fd589cc7d8a74c897c424d4321207611e6a6e"
+    },
+    {
+      "start": "0x004C9DAE",
+      "end": "0x004C9E32",
+      "return_at": "0x004C9E30",
+      "stock_sha256": "b50a165c3c10e5acda6222d43d9ca4e14c2b3b347b4587d711ce2c9e3f040c1d"
+    },
+    {
+      "start": "0x004C9E32",
+      "end": "0x004C9E48",
+      "return_at": "0x004C9E46",
+      "stock_sha256": "826ec9a18a504d3a15bc2a946bb828c58864e3e57b70f343ec3f76d956d33887"
+    },
+    {
+      "start": "0x004C9E48",
+      "end": "0x004C9E5A",
+      "return_at": "0x004C9E58",
+      "stock_sha256": "6a68c047ca8647deb3740a1c96661b277af0480ab8fd320764c240c76f2cc73b"
+    },
+    {
+      "start": "0x004C9E5A",
+      "end": "0x004C9EA4",
+      "return_at": "0x004C9EA2",
+      "stock_sha256": "cfd20f630de41a3a3eef5efbf4f497bba4dc0326db4541ace30cd232d614d9ce"
+    },
+    {
+      "start": "0x004C9EA4",
+      "end": "0x004C9ECA",
+      "return_at": "0x004C9EC8",
+      "stock_sha256": "9087a0c72a69b4113eae2a5c82e3034388b2d3d878c05236cc3dc13cd1f42789"
+    },
+    {
+      "start": "0x004C9ECA",
+      "end": "0x004CA46E",
+      "return_at": "0x004CA46A",
+      "stock_sha256": "d111ab7570293fa39dd550d7a53d7e52cc10aca35985499200b0a6461492aff7"
+    },
+    {
+      "start": "0x004CA46E",
+      "end": "0x004CA554",
+      "return_at": "0x004CA550",
+      "stock_sha256": "490ffd26d50abbe658ad6e0b7175ef67bfdd39ca23a01072943664ffe77bdab2"
+    },
+    {
+      "start": "0x004CA554",
+      "end": "0x004CA57E",
+      "return_at": "0x004CA57C",
+      "stock_sha256": "7d0545dcd53fc0c97bc3ee88d0c15073fa2556803195d205ae8f63db582d357f"
+    },
+    {
+      "start": "0x004CA57E",
+      "end": "0x004CA5BE",
+      "return_at": "0x004CA5BC",
+      "stock_sha256": "b9da30d18b75aecb37acc7bf98f9d7957c54d1226509f45aa6611eb033846de3"
+    }
+  ],
+  "review": [
+    "The 0x004C9C60..0x004CA5BE maintained aggregate held fourteen distinct entry/return bodies. Push prologues and leaf entry instructions distinguish them; each range includes its alignment or literal tail through the next entry.",
+    "The heuristic 0x004C9CA4..0x004C9CC4 candidate combined two separate BX LR leaf bodies at 0x004C9CA4 and 0x004C9CBA.",
+    "The 0x004C9E32, 0x004C9E48, and 0x004C9E5A entries are three additional leaf functions ending with BX LR, not one continuation of the 0x004C9DAE function.",
+    "This review stops at 0x004CA5BE; the following eighteen bytes before the next maintained aggregate at 0x004CA5D0 are outside its scope."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local split does not establish whole-image function or pseudocode completeness."
+  ]
+}
