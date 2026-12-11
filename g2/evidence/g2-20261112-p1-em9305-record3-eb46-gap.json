@@ -1,0 +1,36 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "after_evidence_sha256": "523e18355a547e409bc8f084bd667d1f3a0f67e993fe977c5dd99501ce3b01c9",
+    "before_evidence_sha256": "262388ae175c594c73901f0891343bc7d0557347ac80ef91fee9748c1b7987c9",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "No global proof excludes a branch into the NOP; padding classification is a candidate.",
+    "Independent classification, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "bytes_hex": "e078",
+    "candidate_kind": "padding",
+    "decoded_instruction": "nop_s",
+    "package_span": [
+      52074,
+      52076
+    ],
+    "record3_offsets": [
+      51014,
+      51016
+    ],
+    "runtime_span": [
+      "0x30eb46",
+      "0x30eb48"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Two-byte record-3 NOP between independently bounded adjacent code candidates.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
