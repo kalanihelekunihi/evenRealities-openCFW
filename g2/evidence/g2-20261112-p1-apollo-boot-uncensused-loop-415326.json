@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound uncensused Thumb loop body at 0x00415326 in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "routine_candidate": {
+    "start": "0x00415326",
+    "end_exclusive": "0x004153A4",
+    "bytes": 126,
+    "sha256": "41e4a34428bb2c09774785d474f5209201f6551c823f0286eb66063dedc74a9d",
+    "sequential_thumb_mclass_instructions": 49,
+    "first_instruction": "0x00415326 push {r4, r5, r6, r7}",
+    "terminal_instruction": "0x004153A2 bx lr",
+    "observed_operations": [
+      "reads variable-length encoded input bytes",
+      "copies literal bytes forward",
+      "copies bytes from a backward source offset"
+    ],
+    "incoming_direct_bl_from_current_symbol_ranges": [],
+    "aligned_odd_thumb_pointer_words": [],
+    "reachability": "open"
+  },
+  "limits": [
+    "The byte and instruction boundaries are established; the encoded format, complete behavior, and reachability remain unverified.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
