@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Bounded argument trace for the extended-row copy at touch 0x87EC",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "route": {
+    "function": "0x8680 extended row traversal",
+    "caller": "0x88CC calls 0x8680 after staging the incoming buffer at 0x20000CE4",
+    "callee": "0xAA2C byte-copy helper",
+    "callsite": "0x87EC",
+    "branch_condition": "0x875C/0x875E reaches this copy only when the SP+8 flag is nonzero; 0x8798 sets that flag on the final row path",
+    "source_expression": "r6 + 16; r6 is selected earlier from a runtime row pointer or a descriptor-derived row address",
+    "destination_expression": "incoming r0 + ((descriptor halfword +2 >> 3) << 2) + ip; ip is zero or a remainder of a runtime offset divided by descriptor halfword +0x14",
+    "length_expression": "r8, computed from runtime row span and current offset before this call",
+    "key_instructions": ["0x87DA ldr r3, [sp, #0x14]", "0x87DC lsls r0, r3, #2", "0x87DE ldr r3, [sp, #4]", "0x87E0 mov sb, r3", "0x87E2 add r0, sb", "0x87E4 add r0, ip", "0x87E6 adds r1, r6, r1", "0x87E8 adds r1, #0x10", "0x87EA mov r2, r8", "0x87EC bl 0xAA2C"]
+  },
+  "limits": [
+    "All copy pointers and length depend on runtime data; this trace does not identify a fixed stock-image source span.",
+    "The branch and row address analysis is bounded to visible direct control flow. Indirect callbacks, aliases, buffer capacity, later uses and global nested-image exclusion remain open.",
+    "No canonical inventory admission or G1 claim."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
