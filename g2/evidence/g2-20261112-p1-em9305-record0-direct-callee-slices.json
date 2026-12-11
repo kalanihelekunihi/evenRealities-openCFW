@@ -1,0 +1,183 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "record0_disassembly_sha256": "785e94ad341c0b50395bc18b65feaf6e2fd9a11df41f7a2b80755e1541b5353e",
+    "record0_sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee",
+    "record1_disassembly_sha256": "3296b598850bcf91fdb9c4493c8e59a1036416e4047704c248b1ffdd727f2ce6",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "Printed BL targets and linear instruction boundaries establish bounded code candidates, not independent review or runtime execution.",
+    "The span ends use printed return/leave instructions and, where present, delay slots; intervening padding and other record-0 bytes remain unclassified.",
+    "No external boot-ROM record selection, complete control-flow closure, canonical coverage admission, pseudocode completion or G1 pass is claimed."
+  ],
+  "result": {
+    "candidate_code_bytes": 130,
+    "direct_call_count": 11,
+    "distinct_target_count": 5,
+    "slices": [
+      {
+        "bytes_hex": "2f901090e07f29284000",
+        "delay_slot_address": "0x30004a",
+        "package_span": [
+          192,
+          202
+        ],
+        "record0_offsets": [
+          68,
+          78
+        ],
+        "record1_direct_calls": [
+          {
+            "from": "0x300566",
+            "instruction_bytes": "0ae2ffcf",
+            "printed_target": "0x300044"
+          },
+          {
+            "from": "0x30057e",
+            "instruction_bytes": "0acaffcf",
+            "printed_target": "0x300044"
+          },
+          {
+            "from": "0x3005cc",
+            "instruction_bytes": "0a7affcf",
+            "printed_target": "0x300044"
+          },
+          {
+            "from": "0x3005fe",
+            "instruction_bytes": "0a4affcf",
+            "printed_target": "0x300044"
+          },
+          {
+            "from": "0x300642",
+            "instruction_bytes": "0a06ffcf",
+            "printed_target": "0x300044"
+          }
+        ],
+        "return_or_leave_address": "0x300048",
+        "runtime_span": [
+          "0x300044",
+          "0x30004e"
+        ],
+        "sha256": "a0bf12781d3248bb3787c3aee37c5bce2bf38e490dbf04b76512d6a65234aee3"
+      },
+      {
+        "bytes_hex": "eac24c700020810fd0ff000093ba4f0a6400ed776c200d03412a8e014a2000203b0d851f370001e03308112000852b08810f44524648319512952928510022d9720b2000a1400c2100a02c71a1401e71fd7030400847dd65e4f1e140cac6",
+        "delay_slot_address": null,
+        "package_span": [
+          204,
+          298
+        ],
+        "record0_offsets": [
+          80,
+          174
+        ],
+        "record1_direct_calls": [
+          {
+            "from": "0x3004bc",
+            "instruction_bytes": "0b96ffcf",
+            "printed_target": "0x300050"
+          }
+        ],
+        "return_or_leave_address": "0x3000ac",
+        "runtime_span": [
+          "0x300050",
+          "0x3000ae"
+        ],
+        "sha256": "78c1ddfc281c9c5816a20353270d8c64da6faa1d3724f9373f14fb65e2e174ff"
+      },
+      {
+        "bytes_hex": "e07f0680",
+        "delay_slot_address": "0x3000b2",
+        "package_span": [
+          300,
+          304
+        ],
+        "record0_offsets": [
+          176,
+          180
+        ],
+        "record1_direct_calls": [
+          {
+            "from": "0x30048e",
+            "instruction_bytes": "0c26ffcf",
+            "printed_target": "0x3000b0"
+          }
+        ],
+        "return_or_leave_address": "0x3000b0",
+        "runtime_span": [
+          "0x3000b0",
+          "0x3000b4"
+        ],
+        "sha256": "6af0e20b50a5ccaa00699b211529fb7c6e5e2c0ce9fd02e2fbaf101a3bc72d2e"
+      },
+      {
+        "bytes_hex": "e07f0688",
+        "delay_slot_address": "0x3000c6",
+        "package_span": [
+          320,
+          324
+        ],
+        "record0_offsets": [
+          196,
+          200
+        ],
+        "record1_direct_calls": [
+          {
+            "from": "0x30050c",
+            "instruction_bytes": "0bbaffef",
+            "printed_target": "0x3000c4"
+          },
+          {
+            "from": "0x30066e",
+            "instruction_bytes": "0a5affef",
+            "printed_target": "0x3000c4"
+          },
+          {
+            "from": "0x30067a",
+            "instruction_bytes": "0a4effcf",
+            "printed_target": "0x3000c4"
+          }
+        ],
+        "return_or_leave_address": "0x3000c4",
+        "runtime_span": [
+          "0x3000c4",
+          "0x3000c8"
+        ],
+        "sha256": "a3fd49eb42310d243ebf7927471ac10437ad829ad864fdd8eb0f1ffa78459b00"
+      },
+      {
+        "bytes_hex": "e2c2a4802380320b2000028039250010c2c6",
+        "delay_slot_address": null,
+        "package_span": [
+          328,
+          346
+        ],
+        "record0_offsets": [
+          204,
+          222
+        ],
+        "record1_direct_calls": [
+          {
+            "from": "0x300496",
+            "instruction_bytes": "0c3affef",
+            "printed_target": "0x3000cc"
+          }
+        ],
+        "return_or_leave_address": "0x3000dc",
+        "runtime_span": [
+          "0x3000cc",
+          "0x3000de"
+        ],
+        "sha256": "b4ea2d0719995716b85660690e522eee71cf8caf14090a557b2c09aa615aadf8"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Bounded direct-call and byte evidence for five record-0 code candidates reached from locked EM9305 record 1.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
