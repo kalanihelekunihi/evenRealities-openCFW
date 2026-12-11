@@ -1,0 +1,251 @@
+{
+  "basis": [
+    "Fifteen stock ARC entries decode contiguously through returns, covering whitelist removal, BOD dispatch, timing accessors, and baseband initialization.",
+    "The symbol ledger identifies bounded entries, including four unnamed accessors. Eight two-byte NOP gaps are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 15,
+    "candidate_code_bytes_per_view": 366
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 22,
+      "instruction_count": 5,
+      "record3_span": [
+        6712,
+        6734
+      ],
+      "role": "dmPrivReset",
+      "runtime_span": [
+        "0x303e38",
+        "0x303e4e"
+      ],
+      "sha256": "74171f4e26041f4e30eaaf177033c7c76adf18df28329d228f23d647e7a24ca1"
+    },
+    {
+      "candidate_bytes": 10,
+      "instruction_count": 3,
+      "record3_span": [
+        6736,
+        6746
+      ],
+      "role": "unnamed_303e50",
+      "runtime_span": [
+        "0x303e50",
+        "0x303e5a"
+      ],
+      "sha256": "f18bd1cc537de9a74b5aa4627b75f9bd0e683752c468e6b4113214fb1dd08d54"
+    },
+    {
+      "candidate_bytes": 10,
+      "instruction_count": 3,
+      "record3_span": [
+        6748,
+        6758
+      ],
+      "role": "unnamed_303e5c",
+      "runtime_span": [
+        "0x303e5c",
+        "0x303e66"
+      ],
+      "sha256": "fd3959385890e9963ef93dd06b6fbb65f4fbd91c4178119fc7aed6a61c583958"
+    },
+    {
+      "candidate_bytes": 86,
+      "instruction_count": 32,
+      "record3_span": [
+        6760,
+        6846
+      ],
+      "role": "BbBleWhiteListRemove",
+      "runtime_span": [
+        "0x303e68",
+        "0x303ebe"
+      ],
+      "sha256": "b473ccaca083399fc3f5d764b2507e38b642fdffc2cc19a6578cedb437f933d6"
+    },
+    {
+      "candidate_bytes": 12,
+      "instruction_count": 3,
+      "record3_span": [
+        6848,
+        6860
+      ],
+      "role": "BbBleWhiteListRemoveAnonymous",
+      "runtime_span": [
+        "0x303ec0",
+        "0x303ecc"
+      ],
+      "sha256": "e669c815d02160279aa5c788f9f1b327b10354b55848958163d0bbe29f5de3ec"
+    },
+    {
+      "candidate_bytes": 34,
+      "instruction_count": 13,
+      "record3_span": [
+        6860,
+        6894
+      ],
+      "role": "BbCancelBod",
+      "runtime_span": [
+        "0x303ecc",
+        "0x303eee"
+      ],
+      "sha256": "8863a057615b2bdd99a756a7a7031210ec30cf788da5abae89d7bb95398b3831"
+    },
+    {
+      "candidate_bytes": 94,
+      "instruction_count": 30,
+      "record3_span": [
+        6896,
+        6990
+      ],
+      "role": "BbExecuteBod",
+      "runtime_span": [
+        "0x303ef0",
+        "0x303f4e"
+      ],
+      "sha256": "564fc94ba9c49a109c90a1c8e70b927935693aa593ace3d81b7e509fbcdece6f"
+    },
+    {
+      "candidate_bytes": 10,
+      "instruction_count": 3,
+      "record3_span": [
+        6992,
+        7002
+      ],
+      "role": "unnamed_303f50",
+      "runtime_span": [
+        "0x303f50",
+        "0x303f5a"
+      ],
+      "sha256": "8980ae8b46c457511a1acd551265be25d0ed4457161fb69592a6d08b1c860af7"
+    },
+    {
+      "candidate_bytes": 12,
+      "instruction_count": 4,
+      "record3_span": [
+        7004,
+        7016
+      ],
+      "role": "BbGetClockAccuracy",
+      "runtime_span": [
+        "0x303f5c",
+        "0x303f68"
+      ],
+      "sha256": "f448b5c1af93ec6ef9a28e56778f8663c55013c2b76c590c5b5c75a6af3aa772"
+    },
+    {
+      "candidate_bytes": 10,
+      "instruction_count": 3,
+      "record3_span": [
+        7016,
+        7026
+      ],
+      "role": "unnamed_303f68",
+      "runtime_span": [
+        "0x303f68",
+        "0x303f72"
+      ],
+      "sha256": "dde433034095f84cff668b40e9e00b475a79d3ea4e8ebb5c8d5610c9250bb830"
+    },
+    {
+      "candidate_bytes": 12,
+      "instruction_count": 4,
+      "record3_span": [
+        7028,
+        7040
+      ],
+      "role": "BbGetRfSetupDelayUs",
+      "runtime_span": [
+        "0x303f74",
+        "0x303f80"
+      ],
+      "sha256": "92c32bea5230c36e95207ab3c6c85faa164bd066159c4c80e4516e4f1f87cb54"
+    },
+    {
+      "candidate_bytes": 12,
+      "instruction_count": 4,
+      "record3_span": [
+        7040,
+        7052
+      ],
+      "role": "BbGetSchSetupDelayUs",
+      "runtime_span": [
+        "0x303f80",
+        "0x303f8c"
+      ],
+      "sha256": "e4a33fa0a6f85ae5167128e0b39f3b8732ebe079fc6e925e19004e7dc5ea72c7"
+    },
+    {
+      "candidate_bytes": 8,
+      "instruction_count": 3,
+      "record3_span": [
+        7052,
+        7060
+      ],
+      "role": "BbGetTargetTimeDelta",
+      "runtime_span": [
+        "0x303f8c",
+        "0x303f94"
+      ],
+      "sha256": "366084147d931ede48347180d2a0051fe8b086fdb459ca07be8dca06eef46899"
+    },
+    {
+      "candidate_bytes": 24,
+      "instruction_count": 8,
+      "record3_span": [
+        7060,
+        7084
+      ],
+      "role": "BbInit",
+      "runtime_span": [
+        "0x303f94",
+        "0x303fac"
+      ],
+      "sha256": "c33149fd7ccca28579e87d78326f114645af981678ecf583e1405f84f6d9682b"
+    },
+    {
+      "candidate_bytes": 10,
+      "instruction_count": 3,
+      "record3_span": [
+        7084,
+        7094
+      ],
+      "role": "BbInitRunTimeCfg",
+      "runtime_span": [
+        "0x303fac",
+        "0x303fb6"
+      ],
+      "sha256": "5c52be35e7bd2c67bd79ab4b4898784ee7ae74173ea55dd7d45325e50c7389a3"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
