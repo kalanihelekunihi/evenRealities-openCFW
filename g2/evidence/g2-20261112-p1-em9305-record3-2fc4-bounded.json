@@ -1,0 +1,243 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x332fc4",
+      "--stop-address=0x33301c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "existing_c_sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe",
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "Existing C equivalence and overlap semantics remain open.",
+    "Independent classification, runtime selection and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x332fc4",
+        "bytes": "07210300",
+        "instruction": "xor\tr3,r1,r0"
+      },
+      {
+        "address": "0x332fc8",
+        "bytes": "53237e80",
+        "instruction": "bmsk.f\t0,r3,0x1"
+      },
+      {
+        "address": "0x332fcc",
+        "bytes": "0bf2",
+        "instruction": "beq_s\t22\t;0x332fe2"
+      },
+      {
+        "address": "0x332fce",
+        "bytes": "0844",
+        "instruction": "mov_s\tr12,r0"
+      },
+      {
+        "address": "0x332fd0",
+        "bytes": "5470",
+        "instruction": "cmp_s\tr2,0"
+      },
+      {
+        "address": "0x332fd2",
+        "bytes": "e07c",
+        "instruction": "jeq_s\t[blink]"
+      },
+      {
+        "address": "0x332fd4",
+        "bytes": "01118304",
+        "instruction": "ldb.ab\tr3,[r1,1]"
+      },
+      {
+        "address": "0x332fd8",
+        "bytes": "8d22bf0f",
+        "instruction": "dbnz.d\tr2,-4\t;0x332fd4"
+      },
+      {
+        "address": "0x332fdc",
+        "bytes": "011cd210",
+        "instruction": "stb.ab\tr3,[r12,1]"
+      },
+      {
+        "address": "0x332fe0",
+        "bytes": "e07e",
+        "instruction": "j_s\t[blink]"
+      },
+      {
+        "address": "0x332fe2",
+        "bytes": "53207e80",
+        "instruction": "bmsk.f\t0,r0,0x1"
+      },
+      {
+        "address": "0x332fe6",
+        "bytes": "10f2",
+        "instruction": "beq_s\t32\t;0x333004"
+      },
+      {
+        "address": "0x332fe8",
+        "bytes": "6c73",
+        "instruction": "mov_s\tr3,3"
+      },
+      {
+        "address": "0x332fea",
+        "bytes": "067b",
+        "instruction": "bic_s\tr3,r3,r0"
+      },
+      {
+        "address": "0x332fec",
+        "bytes": "0844",
+        "instruction": "mov_s\tr12,r0"
+      },
+      {
+        "address": "0x332fee",
+        "bytes": "6471",
+        "instruction": "add_s\tr3,r3,1"
+      },
+      {
+        "address": "0x332ff0",
+        "bytes": "5470",
+        "instruction": "cmp_s\tr2,0"
+      },
+      {
+        "address": "0x332ff2",
+        "bytes": "e07c",
+        "instruction": "jeq_s\t[blink]"
+      },
+      {
+        "address": "0x332ff4",
+        "bytes": "01118b04",
+        "instruction": "ldb.ab\tr11,[r1,1]"
+      },
+      {
+        "address": "0x332ff8",
+        "bytes": "4477",
+        "instruction": "add_s\tr2,r2,-1"
+      },
+      {
+        "address": "0x332ffa",
+        "bytes": "8d233f0f",
+        "instruction": "dbnz.d\tr3,-8\t;0x332ff0"
+      },
+      {
+        "address": "0x332ffe",
+        "bytes": "011cd212",
+        "instruction": "stb.ab\tr11,[r12,1]"
+      },
+      {
+        "address": "0x333002",
+        "bytes": "04f0",
+        "instruction": "b_s\t8\t;0x333008"
+      },
+      {
+        "address": "0x333004",
+        "bytes": "0a240010",
+        "instruction": "mov\tr12,r0"
+      },
+      {
+        "address": "0x333008",
+        "bytes": "c90a1481",
+        "instruction": "brlo.nt\tr2,0x4,-56\t;0x332fd0"
+      },
+      {
+        "address": "0x33300c",
+        "bytes": "04110304",
+        "instruction": "ld.ab\tr3,[r1,4]"
+      },
+      {
+        "address": "0x333010",
+        "bytes": "64ba",
+        "instruction": "sub_s\tr2,r2,0x4"
+      },
+      {
+        "address": "0x333012",
+        "bytes": "fd0a3581",
+        "instruction": "brhs.d.nt\tr2,0x4,-4\t;0x33300c"
+      },
+      {
+        "address": "0x333016",
+        "bytes": "041cd010",
+        "instruction": "st.ab\tr3,[r12,4]"
+      },
+      {
+        "address": "0x33301a",
+        "bytes": "dcf1",
+        "instruction": "b_s\t-72\t;0x332fd0"
+      }
+    ],
+    "caller": {
+      "from": "0x314366",
+      "to": "0x332fc4"
+    },
+    "candidate_code_bytes": 88,
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-2fc4-candidate-001/001/callee.objdump.txt",
+      "sha256": "6e6110f0eaaac3ac49c44f43b367bb5a4607be93dde1b50ac3cbd6864a5a5600"
+    },
+    "instruction_rows": 30,
+    "next_prologue": "0x33301c",
+    "package_span": [
+      200680,
+      200768
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x332fcc",
+        "to": "0x332fe2"
+      },
+      {
+        "from": "0x332fd8",
+        "to": "0x332fd4"
+      },
+      {
+        "from": "0x332fe6",
+        "to": "0x333004"
+      },
+      {
+        "from": "0x332ffa",
+        "to": "0x332ff0"
+      },
+      {
+        "from": "0x333002",
+        "to": "0x333008"
+      },
+      {
+        "from": "0x333008",
+        "to": "0x332fd0"
+      },
+      {
+        "from": "0x333012",
+        "to": "0x33300c"
+      },
+      {
+        "from": "0x33301a",
+        "to": "0x332fd0"
+      }
+    ],
+    "record3_offsets": [
+      199620,
+      199708
+    ],
+    "runtime_span": [
+      "0x332fc4",
+      "0x33301c"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 0x332fc4 forward-copy callee.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
