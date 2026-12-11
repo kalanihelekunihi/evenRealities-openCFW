@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact 18-word literal pool following locked Apollo bootloader flash routines",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "literal_pool": {
+    "start": "0x0042CDB0",
+    "end_exclusive": "0x0042CDF8",
+    "bytes": 72,
+    "sha256": "e1f7f404278b960ae591f34bf42c2142055461802870dd0bf3055413479c3eba",
+    "aligned_words": 18,
+    "direct_load_count": 31,
+    "rows": [
+      {
+        "address": "0x0042CDB0",
+        "value": "0x01123456",
+        "direct_loads": [
+          "0x0042C548",
+          "0x0042C644",
+          "0x0042C67E",
+          "0x0042C6C0",
+          "0x0042C70E",
+          "0x0042C99A",
+          "0x0042CC48"
+        ]
+      },
+      {
+        "address": "0x0042CDB4",
+        "value": "0x2001455C",
+        "direct_loads": [
+          "0x0042C4DC"
+        ]
+      },
+      {
+        "address": "0x0042CDB8",
+        "value": "0x00123456",
+        "direct_loads": [
+          "0x0042C51C"
+        ]
+      },
+      {
+        "address": "0x0042CDBC",
+        "value": "0x00800040",
+        "direct_loads": [
+          "0x0042C592"
+        ]
+      },
+      {
+        "address": "0x0042CDC0",
+        "value": "0x40050000",
+        "direct_loads": [
+          "0x0042C738",
+          "0x0042C8F4",
+          "0x0042C954",
+          "0x0042CC7A"
+        ]
+      },
+      {
+        "address": "0x0042CDC4",
+        "value": "0xFFFFFBFE",
+        "direct_loads": [
+          "0x0042C800"
+        ]
+      },
+      {
+        "address": "0x0042CDC8",
+        "value": "0x40050000",
+        "direct_loads": [
+          "0x0042C9DC",
+          "0x0042CAF2",
+          "0x0042CB16",
+          "0x0042CBEA"
+        ]
+      },
+      {
+        "address": "0x0042CDCC",
+        "value": "0x02DC6C01",
+        "direct_loads": [
+          "0x0042CC9C"
+        ]
+      },
+      {
+        "address": "0x0042CDD0",
+        "value": "0x000F4240",
+        "direct_loads": [
+          "0x0042CCCE",
+          "0x0042CD1E"
+        ]
+      },
+      {
+        "address": "0x0042CDD4",
+        "value": "0x20080000",
+        "direct_loads": [
+          "0x0042CCFA"
+        ]
+      },
+      {
+        "address": "0x0042CDD8",
+        "value": "0x000186A0",
+        "direct_loads": [
+          "0x0042CD0E"
+        ]
+      },
+      {
+        "address": "0x0042CDDC",
+        "value": "0x00061A80",
+        "direct_loads": [
+          "0x0042CD16"
+        ]
+      },
+      {
+        "address": "0x0042CDE0",
+        "value": "0x773B2301",
+        "direct_loads": [
+          "0x0042CD28"
+        ]
+      },
+      {
+        "address": "0x0042CDE4",
+        "value": "0x0003F070",
+        "direct_loads": [
+          "0x0042CD2C"
+        ]
+      },
+      {
+        "address": "0x0042CDE8",
+        "value": "0x1D0E2301",
+        "direct_loads": [
+          "0x0042CD3A"
+        ]
+      },
+      {
+        "address": "0x0042CDEC",
+        "value": "0x0003F270",
+        "direct_loads": [
+          "0x0042CD3E"
+        ]
+      },
+      {
+        "address": "0x0042CDF0",
+        "value": "0x0B052301",
+        "direct_loads": [
+          "0x0042CD4C"
+        ]
+      },
+      {
+        "address": "0x0042CDF4",
+        "value": "0x00023040",
+        "direct_loads": [
+          "0x0042CD50"
+        ]
+      }
+    ]
+  },
+  "method": "Decode current bootloader.tsv symbol ranges as Thumb M-class and resolve PC-relative LDR targets as Align(instruction address + 4,4) plus displacement.",
+  "limits": [
+    "All 18 words are directly loaded, but constant meanings and indirect consumers are not fully established.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
