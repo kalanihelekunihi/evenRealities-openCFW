@@ -1,0 +1,54 @@
+{
+  "artifacts": {
+    "analysis-plan-review-draft.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-003/001/analysis-plan-review-draft.json",
+      "sha256": "8700f2ec49f2068b25c580a3911503af9abf4cd835dc7e5fe73f487253314887"
+    },
+    "assemble.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-003/001/assemble.py",
+      "sha256": "4c69bee14229c47c43b2e1bab16528be82d2bc8fe9e7f0374d0b1c4bb9efd2b8"
+    },
+    "coverage-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-003/001/coverage-review-draft.jsonl",
+      "sha256": "851e81e8fb6d51841afbb5dac220453f77b462f93b1aae29ab02c1c7cdd04acd"
+    },
+    "discovery-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-003/001/discovery-review-draft.jsonl",
+      "sha256": "8dc97bcc125677ea19a1a0356d94ab61ed390334ce097e5ae2367ee9b2ea564e"
+    },
+    "images-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-003/001/images-review-draft.jsonl",
+      "sha256": "bf31a6a7a557933a4837c0d08dd66c9bd0476266d771e5848e5cc03a436b3574"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-003/001/report.json",
+      "sha256": "0f455ea8346fcfc5f157122e2a49e36718040ed9efe585f52a13a8bdf96e2ffb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_evidence_refs_checked": 715,
+    "coverage_rows": 135,
+    "discovery_rows": 6,
+    "image_rows": 33,
+    "payload_plans": 6,
+    "plan_top_input_pins_checked": 36,
+    "reserved_unique_review_ids": 222
+  },
+  "invariants": {
+    "new_code_bytes_per_payload_and_image_view": 60,
+    "noncoverage_drafts_byte_identical_to_packet_002": true
+  },
+  "limits": [
+    "Reserved review IDs are placeholders, not independent review records or authenticated reviewer identities.",
+    "Record-0 candidate code classification awaits independent current-campaign review.",
+    "No trusted registry, out-of-band pin, canonical inventory or G1 receipt."
+  ],
+  "schema_version": 1,
+  "scope": "Fixed noncanonical G1 review packet 003 with candidate record-0 exact byte coverage.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
