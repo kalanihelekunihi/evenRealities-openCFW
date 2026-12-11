@@ -1,0 +1,56 @@
+{
+  "basis": [
+    "The ARC instructions decode contiguously from entry through return; the overlap branch, backward copy loop and memcpy call have checked targets.",
+    "Existing C and its controller caller identify the stock helper at 0x302664."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "candidate_code_bytes_per_view": 68
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_caller": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_dispatch_child_31d6a4.c",
+      "sha256": "b1393ce334964609bba33eb469a2f6dc20e498540eda49c201eca2e51acbb821"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_dispatch_child_302664.c",
+      "sha256": "4a6316ed719102a454add7b7ae6a7513d9d2f6df38834359a2b17ae6448a0b05"
+    }
+  },
+  "limits": [
+    "Candidate code only; whole-artifact pseudocode review and C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 68,
+      "instruction_count": 23,
+      "memcpy_callee": "0x332fc4",
+      "record3_span": [
+        612,
+        680
+      ],
+      "return_address": "0x3026a6",
+      "runtime_span": [
+        "0x302664",
+        "0x3026a8"
+      ],
+      "sha256": "eb2eb626946bf01af6792561e24b1bf3ad5a311cef5bc41d83706584717be069"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
