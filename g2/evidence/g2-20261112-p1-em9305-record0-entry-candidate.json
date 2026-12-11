@@ -1,0 +1,83 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "record0_disassembly_sha256": "785e94ad341c0b50395bc18b65feaf6e2fd9a11df41f7a2b80755e1541b5353e",
+    "record0_sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+    "vendor_boundary_index_sha256": "86fe8fbde2ee38b65181554d6fa57c6d04950413584a9d88a52594356d3a2f22"
+  },
+  "limits": [
+    "The vendor FUNC boundary, stock linear decode and locked direct call bytes support a bounded entry candidate, not an independent classification review.",
+    "The separate 0x30003e NOP and 0x300040 return are outside the candidate slice; their role and control-flow reachability remain to be reviewed.",
+    "External boot-ROM selection, actual runtime invocation, complete record classification, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "candidate_package_span": [
+      124,
+      186
+    ],
+    "candidate_record0_offsets": [
+      0,
+      62
+    ],
+    "candidate_runtime_span": [
+      "0x300000",
+      "0x30003e"
+    ],
+    "candidate_stock_sha256": "39c858854e0d26096cf6e8f22a107951b6fbe1a7e9735b85dacd8ccae41926bf",
+    "direct_calls": [
+      {
+        "from": "0x300004",
+        "instruction_bytes": "0ca20020",
+        "mnemonic": "bl.d",
+        "target_class": "record1",
+        "to": "0x3004a4"
+      },
+      {
+        "from": "0x300016",
+        "instruction_bytes": "0c460020",
+        "mnemonic": "bl.d",
+        "target_class": "record1",
+        "to": "0x300458"
+      },
+      {
+        "from": "0x30001e",
+        "instruction_bytes": "0cbe0020",
+        "mnemonic": "bl.d",
+        "target_class": "record1",
+        "to": "0x3004d8"
+      },
+      {
+        "from": "0x300024",
+        "instruction_bytes": "0d120020",
+        "mnemonic": "bl.d",
+        "target_class": "record1",
+        "to": "0x300534"
+      },
+      {
+        "from": "0x30002a",
+        "instruction_bytes": "0c220000",
+        "mnemonic": "bl",
+        "target_class": "record1",
+        "to": "0x300448"
+      },
+      {
+        "from": "0x300038",
+        "instruction_bytes": "0ede01ef",
+        "mnemonic": "bl.d",
+        "target_class": "external_resident_rom",
+        "to": "0x103f14"
+      }
+    ],
+    "following_nop_address": "0x30003e",
+    "following_return_address": "0x300040",
+    "vendor_entry_different_bytes": 5
+  },
+  "schema_version": 1,
+  "scope": "Locked stock EM9305 record-0 entry candidate, direct call chain and vendor boundary comparison.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
