@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Four eight-byte callback records addressed by the 0x0041F9F8 boot routine",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "routine_evidence": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-thumb-entry-41f9f0-pair.json",
+    "sha256": "9d9b6355261f60065f36405908487677db4b72a141506e4f2df0e778fe809b0a"
+  },
+  "symbol_table_snapshot": {
+    "path": "g2/symbols/bootloader.tsv",
+    "sha256": "ad281a39d3d1f6e2761a5528ca5d4b2e57142084fff083ccdd689ec9650fe8a1"
+  },
+  "pool_words": [
+    {"source": "0x0041FA40", "word": "0x00433440", "role": "table_start"},
+    {"source": "0x0041FA44", "word": "0x00433460", "role": "table_end_exclusive"},
+    {"source": "0x0041FA48", "word": "0x20022E00", "role": "ram_address_candidate"},
+    {"source": "0x0041FA4C", "word": "0x0041F9F1", "role": "local_leaf_pointer"}
+  ],
+  "table": {
+    "address": "0x00433440",
+    "end_exclusive": "0x00433460",
+    "size": 32,
+    "sha256": "d6ac25efb3f6ea1ff531a3a4b8fb043176be1f14b417a32c46db7a776b01ffe8",
+    "record_stride_bytes": 8,
+    "records": [
+      {"pointer_word": "0x004301D7", "second_word": 1, "target_entry": "0x004301D6", "symbol": "platform_boot_sequence_4301d6"},
+      {"pointer_word": "0x0043194D", "second_word": 1, "target_entry": "0x0043194C", "symbol": "platform_services_init_43194c"},
+      {"pointer_word": "0x00415591", "second_word": 25, "target_entry": "0x00415590", "symbol": "redirect_init"},
+      {"pointer_word": "0x0041FD71", "second_word": 26, "target_entry": "0x0041FD70", "symbol": "boot_function_41fd70"}
+    ]
+  },
+  "routine_observations": [
+    "The 0x0041F9F8 routine loads table start and end from 0x0041FA40/44 and divides their 32-byte difference by eight.",
+    "Its loop reads the first word of each eight-byte record and uses BLX R0 when that word is nonzero."
+  ],
+  "limits": [
+    "This is a static table and loop observation. The intervening copy and sort calls, runtime ordering, and whether every callback executes remain open.",
+    "The table does not close whole-image image discovery or canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
