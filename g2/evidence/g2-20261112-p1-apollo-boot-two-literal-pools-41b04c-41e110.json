@@ -1,0 +1,922 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Two locked Apollo bootloader PC-relative literal pools absent from historical function ranges",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "pools": [
+    {
+      "start": "0x0041B04C",
+      "end_exclusive": "0x0041B0F4",
+      "bytes": 168,
+      "sha256": "1c41d69c63c4cd0722a971cdaa1eacc2da738db2b0cb696fd824ee49b85b2e90",
+      "aligned_words": 42,
+      "pc_relative_loads": 88,
+      "rows": [
+        {
+          "source_word": "0x0041B04C",
+          "raw_bytes_hex": "0ced00e0",
+          "value": "0xE000ED0C",
+          "pc_relative_loads": [
+            "0x0041A704"
+          ]
+        },
+        {
+          "source_word": "0x0041B050",
+          "raw_bytes_hex": "0400fa05",
+          "value": "0x05FA0004",
+          "pc_relative_loads": [
+            "0x0041A70E"
+          ]
+        },
+        {
+          "source_word": "0x0041B054",
+          "raw_bytes_hex": "c1710220",
+          "value": "0x200271C1",
+          "pc_relative_loads": [
+            "0x0041A84C",
+            "0x0041AAE2"
+          ]
+        },
+        {
+          "source_word": "0x0041B058",
+          "raw_bytes_hex": "08110240",
+          "value": "0x40021108",
+          "pc_relative_loads": [
+            "0x0041A76A"
+          ]
+        },
+        {
+          "source_word": "0x0041B05C",
+          "raw_bytes_hex": "08100240",
+          "value": "0x40021008",
+          "pc_relative_loads": [
+            "0x0041A78C",
+            "0x0041A832"
+          ]
+        },
+        {
+          "source_word": "0x0041B060",
+          "raw_bytes_hex": "6c414300",
+          "value": "0x0043416C",
+          "pc_relative_loads": [
+            "0x0041A79C"
+          ]
+        },
+        {
+          "source_word": "0x0041B064",
+          "raw_bytes_hex": "00100240",
+          "value": "0x40021000",
+          "pc_relative_loads": [
+            "0x0041A7D0",
+            "0x0041A878",
+            "0x0041AA7C",
+            "0x0041AA92"
+          ]
+        },
+        {
+          "source_word": "0x0041B068",
+          "raw_bytes_hex": "0c000240",
+          "value": "0x4002000C",
+          "pc_relative_loads": [
+            "0x0041A7F8"
+          ]
+        },
+        {
+          "source_word": "0x0041B06C",
+          "raw_bytes_hex": "98000020",
+          "value": "0x20000098",
+          "pc_relative_loads": [
+            "0x0041A806",
+            "0x0041A81A"
+          ]
+        },
+        {
+          "source_word": "0x0041B070",
+          "raw_bytes_hex": "10100240",
+          "value": "0x40021010",
+          "pc_relative_loads": [
+            "0x0041A824"
+          ]
+        },
+        {
+          "source_word": "0x0041B074",
+          "raw_bytes_hex": "d8040240",
+          "value": "0x400204D8",
+          "pc_relative_loads": [
+            "0x0041A83C",
+            "0x0041AE3C",
+            "0x0041AF56"
+          ]
+        },
+        {
+          "source_word": "0x0041B078",
+          "raw_bytes_hex": "c0710220",
+          "value": "0x200271C0",
+          "pc_relative_loads": [
+            "0x0041A856",
+            "0x0041AAEC"
+          ]
+        },
+        {
+          "source_word": "0x0041B07C",
+          "raw_bytes_hex": "10ed00e0",
+          "value": "0xE000ED10",
+          "pc_relative_loads": [
+            "0x0041A86C",
+            "0x0041A9BE"
+          ]
+        },
+        {
+          "source_word": "0x0041B080",
+          "raw_bytes_hex": "b0710220",
+          "value": "0x200271B0",
+          "pc_relative_loads": [
+            "0x0041A89C",
+            "0x0041A9EE",
+            "0x0041AB02",
+            "0x0041ABD6"
+          ]
+        },
+        {
+          "source_word": "0x0041B084",
+          "raw_bytes_hex": "74030240",
+          "value": "0x40020374",
+          "pc_relative_loads": [
+            "0x0041A8A6",
+            "0x0041A916",
+            "0x0041AA14",
+            "0x0041AA2C",
+            "0x0041AB0C",
+            "0x0041AB46",
+            "0x0041ABB6",
+            "0x0041ABCA"
+          ]
+        },
+        {
+          "source_word": "0x0041B088",
+          "raw_bytes_hex": "a06b0220",
+          "value": "0x20026BA0",
+          "pc_relative_loads": [
+            "0x0041A8AA",
+            "0x0041A924",
+            "0x0041AB10",
+            "0x0041AB60"
+          ]
+        },
+        {
+          "source_word": "0x0041B08C",
+          "raw_bytes_hex": "af710220",
+          "value": "0x200271AF",
+          "pc_relative_loads": [
+            "0x0041A8BA",
+            "0x0041AB20",
+            "0x0041ABE6"
+          ]
+        },
+        {
+          "source_word": "0x0041B090",
+          "raw_bytes_hex": "7c030240",
+          "value": "0x4002037C",
+          "pc_relative_loads": [
+            "0x0041A8C4",
+            "0x0041AA00",
+            "0x0041AB2A",
+            "0x0041ABA2"
+          ]
+        },
+        {
+          "source_word": "0x0041B094",
+          "raw_bytes_hex": "ad710220",
+          "value": "0x200271AD",
+          "pc_relative_loads": [
+            "0x0041A8D8",
+            "0x0041AA42"
+          ]
+        },
+        {
+          "source_word": "0x0041B098",
+          "raw_bytes_hex": "a9710220",
+          "value": "0x200271A9",
+          "pc_relative_loads": [
+            "0x0041A8E8",
+            "0x0041A932",
+            "0x0041AA38"
+          ]
+        },
+        {
+          "source_word": "0x0041B09C",
+          "raw_bytes_hex": "b2710220",
+          "value": "0x200271B2",
+          "pc_relative_loads": [
+            "0x0041A8F8"
+          ]
+        },
+        {
+          "source_word": "0x0041B0A0",
+          "raw_bytes_hex": "b1710220",
+          "value": "0x200271B1",
+          "pc_relative_loads": [
+            "0x0041A90C",
+            "0x0041AA20"
+          ]
+        },
+        {
+          "source_word": "0x0041B0A4",
+          "raw_bytes_hex": "0d60011f",
+          "value": "0x1F01600D",
+          "pc_relative_loads": [
+            "0x0041A92A"
+          ]
+        },
+        {
+          "source_word": "0x0041B0A8",
+          "raw_bytes_hex": "44030240",
+          "value": "0x40020344",
+          "pc_relative_loads": [
+            "0x0041A93C",
+            "0x0041A9E2",
+            "0x0041AB5C",
+            "0x0041AB86"
+          ]
+        },
+        {
+          "source_word": "0x0041B0AC",
+          "raw_bytes_hex": "50100240",
+          "value": "0x40021050",
+          "pc_relative_loads": [
+            "0x0041A968"
+          ]
+        },
+        {
+          "source_word": "0x0041B0B0",
+          "raw_bytes_hex": "0000ff47",
+          "value": "0x47FF0000",
+          "pc_relative_loads": [
+            "0x0041A9CA",
+            "0x0041AB70",
+            "0x0041AD64",
+            "0x0041AE90"
+          ]
+        },
+        {
+          "source_word": "0x0041B0B4",
+          "raw_bytes_hex": "04ed00e0",
+          "value": "0xE000ED04",
+          "pc_relative_loads": [
+            "0x0041AA4E",
+            "0x0041AA64",
+            "0x0041AAA0"
+          ]
+        },
+        {
+          "source_word": "0x0041B0B8",
+          "raw_bytes_hex": "60000240",
+          "value": "0x40020060",
+          "pc_relative_loads": [
+            "0x0041AC10"
+          ]
+        },
+        {
+          "source_word": "0x0041B0BC",
+          "raw_bytes_hex": "00e301e0",
+          "value": "0xE001E300",
+          "pc_relative_loads": [
+            "0x0041AC32"
+          ]
+        },
+        {
+          "source_word": "0x0041B0C0",
+          "raw_bytes_hex": "88ed00e0",
+          "value": "0xE000ED88",
+          "pc_relative_loads": [
+            "0x0041AC44"
+          ]
+        },
+        {
+          "source_word": "0x0041B0C4",
+          "raw_bytes_hex": "34ef00e0",
+          "value": "0xE000EF34",
+          "pc_relative_loads": [
+            "0x0041AC64"
+          ]
+        },
+        {
+          "source_word": "0x0041B0C8",
+          "raw_bytes_hex": "58880040",
+          "value": "0x40008858",
+          "pc_relative_loads": [
+            "0x0041AC9C",
+            "0x0041ACC4",
+            "0x0041ACE2",
+            "0x0041B036"
+          ]
+        },
+        {
+          "source_word": "0x0041B0CC",
+          "raw_bytes_hex": "5c880040",
+          "value": "0x4000885C",
+          "pc_relative_loads": [
+            "0x0041ACB6"
+          ]
+        },
+        {
+          "source_word": "0x0041B0D0",
+          "raw_bytes_hex": "c0000240",
+          "value": "0x400200C0",
+          "pc_relative_loads": [
+            "0x0041AD44",
+            "0x0041B02C"
+          ]
+        },
+        {
+          "source_word": "0x0041B0D4",
+          "raw_bytes_hex": "e8040240",
+          "value": "0x400204E8",
+          "pc_relative_loads": [
+            "0x0041AD56",
+            "0x0041AEEC"
+          ]
+        },
+        {
+          "source_word": "0x0041B0D8",
+          "raw_bytes_hex": "44400040",
+          "value": "0x40004044",
+          "pc_relative_loads": [
+            "0x0041AD78",
+            "0x0041B008"
+          ]
+        },
+        {
+          "source_word": "0x0041B0DC",
+          "raw_bytes_hex": "30400040",
+          "value": "0x40004030",
+          "pc_relative_loads": [
+            "0x0041AD8E"
+          ]
+        },
+        {
+          "source_word": "0x0041B0E0",
+          "raw_bytes_hex": "00102040",
+          "value": "0x40201000",
+          "pc_relative_loads": [
+            "0x0041AE9A"
+          ]
+        },
+        {
+          "source_word": "0x0041B0E4",
+          "raw_bytes_hex": "00812040",
+          "value": "0x40208100",
+          "pc_relative_loads": [
+            "0x0041AEA4"
+          ]
+        },
+        {
+          "source_word": "0x0041B0E8",
+          "raw_bytes_hex": "00912040",
+          "value": "0x40209100",
+          "pc_relative_loads": [
+            "0x0041AEAE"
+          ]
+        },
+        {
+          "source_word": "0x0041B0EC",
+          "raw_bytes_hex": "00200b40",
+          "value": "0x400B2000",
+          "pc_relative_loads": [
+            "0x0041AEBE"
+          ]
+        },
+        {
+          "source_word": "0x0041B0F0",
+          "raw_bytes_hex": "00002140",
+          "value": "0x40210000",
+          "pc_relative_loads": [
+            "0x0041AECE"
+          ]
+        }
+      ]
+    },
+    {
+      "start": "0x0041E110",
+      "end_exclusive": "0x0041E1E8",
+      "bytes": 216,
+      "sha256": "967a09ccc81c1fa228d6a4db32c7560785c3f9ce57cc44dbb706b286aa6b6353",
+      "aligned_words": 54,
+      "pc_relative_loads": 108,
+      "rows": [
+        {
+          "source_word": "0x0041E110",
+          "raw_bytes_hex": "00000140",
+          "value": "0x40010000",
+          "pc_relative_loads": [
+            "0x0041D90E",
+            "0x0041D932"
+          ]
+        },
+        {
+          "source_word": "0x0041E114",
+          "raw_bytes_hex": "60344300",
+          "value": "0x00433460",
+          "pc_relative_loads": [
+            "0x0041D94A"
+          ]
+        },
+        {
+          "source_word": "0x0041E118",
+          "raw_bytes_hex": "7c344300",
+          "value": "0x0043347C",
+          "pc_relative_loads": [
+            "0x0041D95E"
+          ]
+        },
+        {
+          "source_word": "0x0041E11C",
+          "raw_bytes_hex": "00040140",
+          "value": "0x40010400",
+          "pc_relative_loads": [
+            "0x0041D990"
+          ]
+        },
+        {
+          "source_word": "0x0041E120",
+          "raw_bytes_hex": "20040140",
+          "value": "0x40010420",
+          "pc_relative_loads": [
+            "0x0041D9FC"
+          ]
+        },
+        {
+          "source_word": "0x0041E124",
+          "raw_bytes_hex": "74040140",
+          "value": "0x40010474",
+          "pc_relative_loads": [
+            "0x0041DA5A"
+          ]
+        },
+        {
+          "source_word": "0x0041E128",
+          "raw_bytes_hex": "58040140",
+          "value": "0x40010458",
+          "pc_relative_loads": [
+            "0x0041D9C6"
+          ]
+        },
+        {
+          "source_word": "0x0041E12C",
+          "raw_bytes_hex": "3c040140",
+          "value": "0x4001043C",
+          "pc_relative_loads": [
+            "0x0041D9DE"
+          ]
+        },
+        {
+          "source_word": "0x0041E130",
+          "raw_bytes_hex": "ac040140",
+          "value": "0x400104AC",
+          "pc_relative_loads": [
+            "0x0041DA24"
+          ]
+        },
+        {
+          "source_word": "0x0041E134",
+          "raw_bytes_hex": "90040140",
+          "value": "0x40010490",
+          "pc_relative_loads": [
+            "0x0041DA3C"
+          ]
+        },
+        {
+          "source_word": "0x0041E138",
+          "raw_bytes_hex": "30050140",
+          "value": "0x40010530",
+          "pc_relative_loads": [
+            "0x0041DAC8",
+            "0x0041DB3A",
+            "0x0041DC0E",
+            "0x0041DCFE",
+            "0x0041DF88"
+          ]
+        },
+        {
+          "source_word": "0x0041E13C",
+          "raw_bytes_hex": "40050140",
+          "value": "0x40010540",
+          "pc_relative_loads": [
+            "0x0041DB48",
+            "0x0041DC1A",
+            "0x0041DD08"
+          ]
+        },
+        {
+          "source_word": "0x0041E140",
+          "raw_bytes_hex": "50050140",
+          "value": "0x40010550",
+          "pc_relative_loads": [
+            "0x0041DB56",
+            "0x0041DC26",
+            "0x0041DD10"
+          ]
+        },
+        {
+          "source_word": "0x0041E144",
+          "raw_bytes_hex": "60050140",
+          "value": "0x40010560",
+          "pc_relative_loads": [
+            "0x0041DB64",
+            "0x0041DC32",
+            "0x0041DD18"
+          ]
+        },
+        {
+          "source_word": "0x0041E148",
+          "raw_bytes_hex": "70050140",
+          "value": "0x40010570",
+          "pc_relative_loads": [
+            "0x0041DB72",
+            "0x0041DC3E",
+            "0x0041DD20"
+          ]
+        },
+        {
+          "source_word": "0x0041E14C",
+          "raw_bytes_hex": "80050140",
+          "value": "0x40010580",
+          "pc_relative_loads": [
+            "0x0041DB80",
+            "0x0041DC4A",
+            "0x0041DD28"
+          ]
+        },
+        {
+          "source_word": "0x0041E150",
+          "raw_bytes_hex": "90050140",
+          "value": "0x40010590",
+          "pc_relative_loads": [
+            "0x0041DB8E",
+            "0x0041DC56",
+            "0x0041DD30"
+          ]
+        },
+        {
+          "source_word": "0x0041E154",
+          "raw_bytes_hex": "a0050140",
+          "value": "0x400105A0",
+          "pc_relative_loads": [
+            "0x0041DBA2",
+            "0x0041DC68",
+            "0x0041DD9C"
+          ]
+        },
+        {
+          "source_word": "0x0041E158",
+          "raw_bytes_hex": "b0050140",
+          "value": "0x400105B0",
+          "pc_relative_loads": [
+            "0x0041DBB0",
+            "0x0041DC74",
+            "0x0041DDA6"
+          ]
+        },
+        {
+          "source_word": "0x0041E15C",
+          "raw_bytes_hex": "c0050140",
+          "value": "0x400105C0",
+          "pc_relative_loads": [
+            "0x0041DBBE",
+            "0x0041DC80",
+            "0x0041DDAE"
+          ]
+        },
+        {
+          "source_word": "0x0041E160",
+          "raw_bytes_hex": "d0050140",
+          "value": "0x400105D0",
+          "pc_relative_loads": [
+            "0x0041DBCC",
+            "0x0041DC8C",
+            "0x0041DDB6"
+          ]
+        },
+        {
+          "source_word": "0x0041E164",
+          "raw_bytes_hex": "e0050140",
+          "value": "0x400105E0",
+          "pc_relative_loads": [
+            "0x0041DBDA",
+            "0x0041DC98",
+            "0x0041DDBE"
+          ]
+        },
+        {
+          "source_word": "0x0041E168",
+          "raw_bytes_hex": "f0050140",
+          "value": "0x400105F0",
+          "pc_relative_loads": [
+            "0x0041DBE8",
+            "0x0041DCA4",
+            "0x0041DDC6"
+          ]
+        },
+        {
+          "source_word": "0x0041E16C",
+          "raw_bytes_hex": "00060140",
+          "value": "0x40010600",
+          "pc_relative_loads": [
+            "0x0041DBF6",
+            "0x0041DCB0",
+            "0x0041DDCE"
+          ]
+        },
+        {
+          "source_word": "0x0041E170",
+          "raw_bytes_hex": "34050140",
+          "value": "0x40010534",
+          "pc_relative_loads": [
+            "0x0041DD38",
+            "0x0041DF96"
+          ]
+        },
+        {
+          "source_word": "0x0041E174",
+          "raw_bytes_hex": "44050140",
+          "value": "0x40010544",
+          "pc_relative_loads": [
+            "0x0041DD44"
+          ]
+        },
+        {
+          "source_word": "0x0041E178",
+          "raw_bytes_hex": "54050140",
+          "value": "0x40010554",
+          "pc_relative_loads": [
+            "0x0041DD52"
+          ]
+        },
+        {
+          "source_word": "0x0041E17C",
+          "raw_bytes_hex": "64050140",
+          "value": "0x40010564",
+          "pc_relative_loads": [
+            "0x0041DD5E"
+          ]
+        },
+        {
+          "source_word": "0x0041E180",
+          "raw_bytes_hex": "74050140",
+          "value": "0x40010574",
+          "pc_relative_loads": [
+            "0x0041DD6A"
+          ]
+        },
+        {
+          "source_word": "0x0041E184",
+          "raw_bytes_hex": "84050140",
+          "value": "0x40010584",
+          "pc_relative_loads": [
+            "0x0041DD76"
+          ]
+        },
+        {
+          "source_word": "0x0041E188",
+          "raw_bytes_hex": "94050140",
+          "value": "0x40010594",
+          "pc_relative_loads": [
+            "0x0041DD82"
+          ]
+        },
+        {
+          "source_word": "0x0041E18C",
+          "raw_bytes_hex": "a4050140",
+          "value": "0x400105A4",
+          "pc_relative_loads": [
+            "0x0041DDD6"
+          ]
+        },
+        {
+          "source_word": "0x0041E190",
+          "raw_bytes_hex": "b4050140",
+          "value": "0x400105B4",
+          "pc_relative_loads": [
+            "0x0041DDE2"
+          ]
+        },
+        {
+          "source_word": "0x0041E194",
+          "raw_bytes_hex": "c4050140",
+          "value": "0x400105C4",
+          "pc_relative_loads": [
+            "0x0041DDF0"
+          ]
+        },
+        {
+          "source_word": "0x0041E198",
+          "raw_bytes_hex": "d4050140",
+          "value": "0x400105D4",
+          "pc_relative_loads": [
+            "0x0041DDFC"
+          ]
+        },
+        {
+          "source_word": "0x0041E19C",
+          "raw_bytes_hex": "e4050140",
+          "value": "0x400105E4",
+          "pc_relative_loads": [
+            "0x0041DE08"
+          ]
+        },
+        {
+          "source_word": "0x0041E1A0",
+          "raw_bytes_hex": "f4050140",
+          "value": "0x400105F4",
+          "pc_relative_loads": [
+            "0x0041DE14"
+          ]
+        },
+        {
+          "source_word": "0x0041E1A4",
+          "raw_bytes_hex": "04060140",
+          "value": "0x40010604",
+          "pc_relative_loads": [
+            "0x0041DE20",
+            "0x0041DF40"
+          ]
+        },
+        {
+          "source_word": "0x0041E1A8",
+          "raw_bytes_hex": "38050140",
+          "value": "0x40010538",
+          "pc_relative_loads": [
+            "0x0041DE58",
+            "0x0041DED4",
+            "0x0041DFF6"
+          ]
+        },
+        {
+          "source_word": "0x0041E1AC",
+          "raw_bytes_hex": "48050140",
+          "value": "0x40010548",
+          "pc_relative_loads": [
+            "0x0041DE60",
+            "0x0041DEDA"
+          ]
+        },
+        {
+          "source_word": "0x0041E1B0",
+          "raw_bytes_hex": "58050140",
+          "value": "0x40010558",
+          "pc_relative_loads": [
+            "0x0041DE68",
+            "0x0041DEE0"
+          ]
+        },
+        {
+          "source_word": "0x0041E1B4",
+          "raw_bytes_hex": "68050140",
+          "value": "0x40010568",
+          "pc_relative_loads": [
+            "0x0041DE70",
+            "0x0041DEE6"
+          ]
+        },
+        {
+          "source_word": "0x0041E1B8",
+          "raw_bytes_hex": "78050140",
+          "value": "0x40010578",
+          "pc_relative_loads": [
+            "0x0041DE78",
+            "0x0041DEEC"
+          ]
+        },
+        {
+          "source_word": "0x0041E1BC",
+          "raw_bytes_hex": "88050140",
+          "value": "0x40010588",
+          "pc_relative_loads": [
+            "0x0041DE80",
+            "0x0041DEF2"
+          ]
+        },
+        {
+          "source_word": "0x0041E1C0",
+          "raw_bytes_hex": "98050140",
+          "value": "0x40010598",
+          "pc_relative_loads": [
+            "0x0041DE88",
+            "0x0041DEF8"
+          ]
+        },
+        {
+          "source_word": "0x0041E1C4",
+          "raw_bytes_hex": "a8050140",
+          "value": "0x400105A8",
+          "pc_relative_loads": [
+            "0x0041DE90",
+            "0x0041DF12"
+          ]
+        },
+        {
+          "source_word": "0x0041E1C8",
+          "raw_bytes_hex": "b8050140",
+          "value": "0x400105B8",
+          "pc_relative_loads": [
+            "0x0041DE98",
+            "0x0041DF18"
+          ]
+        },
+        {
+          "source_word": "0x0041E1CC",
+          "raw_bytes_hex": "c8050140",
+          "value": "0x400105C8",
+          "pc_relative_loads": [
+            "0x0041DEA0",
+            "0x0041DF1E"
+          ]
+        },
+        {
+          "source_word": "0x0041E1D0",
+          "raw_bytes_hex": "d8050140",
+          "value": "0x400105D8",
+          "pc_relative_loads": [
+            "0x0041DEA6",
+            "0x0041DF24"
+          ]
+        },
+        {
+          "source_word": "0x0041E1D4",
+          "raw_bytes_hex": "e8050140",
+          "value": "0x400105E8",
+          "pc_relative_loads": [
+            "0x0041DEAC",
+            "0x0041DF2A"
+          ]
+        },
+        {
+          "source_word": "0x0041E1D8",
+          "raw_bytes_hex": "f8050140",
+          "value": "0x400105F8",
+          "pc_relative_loads": [
+            "0x0041DEB2",
+            "0x0041DF30"
+          ]
+        },
+        {
+          "source_word": "0x0041E1DC",
+          "raw_bytes_hex": "08060140",
+          "value": "0x40010608",
+          "pc_relative_loads": [
+            "0x0041DEB8",
+            "0x0041DF36"
+          ]
+        },
+        {
+          "source_word": "0x0041E1E0",
+          "raw_bytes_hex": "00360220",
+          "value": "0x20023600",
+          "pc_relative_loads": [
+            "0x0041E010",
+            "0x0041E03A",
+            "0x0041E05E",
+            "0x0041E0EC"
+          ]
+        },
+        {
+          "source_word": "0x0041E1E4",
+          "raw_bytes_hex": "003d0220",
+          "value": "0x20023D00",
+          "pc_relative_loads": [
+            "0x0041E01E",
+            "0x0041E048",
+            "0x0041E06C",
+            "0x0041E0F6"
+          ]
+        }
+      ]
+    }
+  ],
+  "alignment_bytes": {
+    "start": "0x0041E10E",
+    "end_exclusive": "0x0041E110",
+    "bytes_hex": "0000"
+  },
+  "counts": {
+    "pool_words": 96,
+    "words_with_direct_pc_relative_loads": 96,
+    "direct_pc_relative_loads": 196
+  },
+  "limits": [
+    "Each word has a direct PC-relative load within historical function ranges; computed and external references remain outside this survey.",
+    "Individual literal values and the two zero alignment bytes do not receive stronger runtime semantics here.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
