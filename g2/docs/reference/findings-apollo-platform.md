@@ -401,6 +401,13 @@ separated by a return and new prologue at `0x004CC46C`. Their
 behavioral names remain inferred pending complete semantic review.
 [2.2.9.22 BLE connection change review](../../evidence/g2-apollo-22922-ble-diag-connect-change-review.json)
 
+The next BLE diagnostic sequence restores the omitted close-class and
+connection-parameter setter functions. The parameter getter at
+`0x004CC64A` had been mislabeled `APP_BleAddressGet`; its indexed
+load matches the prior release. The intervening changed link-close
+body is mapped with inferred semantics.
+[2.2.9.22 BLE close and parameter review](../../evidence/g2-apollo-22922-ble-diag-close-params-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`

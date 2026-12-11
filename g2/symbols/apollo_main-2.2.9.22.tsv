@@ -3255,8 +3255,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CC334	0x004CC3A6	114	ble_diag_count_fail	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9EF4	267696535eb4e80481d4234a46b29ba1451a3cae3a3fbabbccb8c5555992280b
 0x004CC3A6	0x004CC46C	198	ble_diag_connect_fail_state	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004B9F66 sim 0.861	f950fba42f33bdb2a77219566707115c8ce0b5a39d32695ad059bd0cefb2c165
 0x004CC46C	0x004CC480	20	ble_diag_connect_fail	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA01E sim 0.900	a8fa01d492f4faf44a4a35cd1a3c8eea1c39dfb569fadb2e1e34b938e596f01f
-0x004CC4A0	0x004CC614	372	FUN_004cc4a0		Unverified	2.2.9.22: added (new-body)	577ad339a1c636daeb438ad83995120f6046e770be3781e4a47ace75aa6d409d
-0x004CC64A	0x004CC65A	16	APP_BleAddressGet	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC2EC sim 0.571	a812808eac78b7478e887c43f0760606c4bc765e334f4e249101a28ba884c69f
+0x004CC480	0x004CC4A0	32	ble_diag_close_class	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA036	697306ac10b2ed55883731a67c1e0a4be6ba680da537df2d303efe27e5e5f428
+0x004CC4A0	0x004CC614	372	ble_diag_link_close	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA056 sim 0.970	577ad339a1c636daeb438ad83995120f6046e770be3781e4a47ace75aa6d409d
+0x004CC614	0x004CC64A	54	ble_diag_conn_params_set	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA1DA	e109627ff010fa674348fb7a2b84861ec6c7c95e85836a4e37961a692c983e93
+0x004CC64A	0x004CC65A	16	ble_diag_conn_params_get	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA210	a812808eac78b7478e887c43f0760606c4bc765e334f4e249101a28ba884c69f
 0x004CC65A	0x004CCB24	1226	FUN_004cc65a		Unverified	2.2.9.22: added (new-body)	111596ba8abc27aad8c1c34eb37a13a7c67aa6a498a102ea3f25a40d0281ddb1
 0x004CCB48	0x004CCB7C	52	appBleStart	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC2FC sim 0.513	acdfa611b37a2c2a6f0228f2ed3be263d9affe52d1a2ae91888d7805304ec8a5
 0x004CCB7C	0x004CCE40	708	FUN_004ccb7c		Unverified	2.2.9.22: added (new-body)	7902a97fcb91101820240502139d833c762fd1268956fb89f9014f636ebad4fd

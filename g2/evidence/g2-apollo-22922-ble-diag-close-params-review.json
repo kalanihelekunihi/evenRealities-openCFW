@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "scope": "Four stock 2.2.9.22 Apollo BLE diagnostic close and parameter function mappings",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x004CC480",
+      "end": "0x004CC4A0",
+      "name": "ble_diag_close_class",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA036",
+      "stock_sha256": "697306ac10b2ed55883731a67c1e0a4be6ba680da537df2d303efe27e5e5f428"
+    },
+    {
+      "start": "0x004CC4A0",
+      "end": "0x004CC614",
+      "name": "ble_diag_link_close",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA056 sim 0.970",
+      "stock_sha256": "577ad339a1c636daeb438ad83995120f6046e770be3781e4a47ace75aa6d409d"
+    },
+    {
+      "start": "0x004CC614",
+      "end": "0x004CC64A",
+      "name": "ble_diag_conn_params_set",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA1DA",
+      "stock_sha256": "e109627ff010fa674348fb7a2b84861ec6c7c95e85836a4e37961a692c983e93"
+    },
+    {
+      "start": "0x004CC64A",
+      "end": "0x004CC65A",
+      "name": "ble_diag_conn_params_get",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA210",
+      "stock_sha256": "a812808eac78b7478e887c43f0760606c4bc765e334f4e249101a28ba884c69f"
+    }
+  ],
+  "review": [
+    "The 0x004CC480 close-class function has the same condition and return-class sequence as its 2.2.8.4 counterpart and was absent from the maintained table.",
+    "The 0x004CC4A0 link-close body changed; its opening prologue and indexed state access match the prior release, but its precise behavioral changes remain open.",
+    "The 0x004CC614 connection-parameter setter and 0x004CC64A getter have instruction-for-instruction equivalent arithmetic and indexed store/load patterns to their reviewed 2.2.8.4 counterparts, apart from relocated literals. The setter was omitted; the getter was mislabeled APP_BleAddressGet."
+  ],
+  "limits": [
+    "The changed link-close name is inferred from adjacent-release comparison and needs semantic review.",
+    "This local mapping does not establish complete pseudocode, C source, simulator boot, or hardware behavior."
+  ]
+}
