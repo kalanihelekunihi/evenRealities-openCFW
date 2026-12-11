@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "bounded_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3dcc-bounded.json",
+      "sha256": "00a02af385504dbf9e43385c04fd1013e4734e6de16c1ea6ac896a4b41ba394f"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-052/001/classify.py",
+      "sha256": "ea339642c8d8a3190ecf144be78fcc71971b0896057772726e66a98cf2e5cf25"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-052/001/coverage-draft.jsonl",
+      "sha256": "ea311c615c4e82d286dca622dfa354207d61d146d1985e965dc25cc62953dd69"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-052/001/receipt.json",
+      "sha256": "3e6b34395a5aed26245d144674321f55b8197956e5dd0455401ac72322acbbf4"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3dcc-candidate-001/001/reproduce.py",
+      "sha256": "089dc031ff8988033eba0ac5c36c887df04542d52d7d5238ab99c1f1f1766db0"
+    },
+    "routine.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3dcc-candidate-001/001/routine.objdump.txt",
+      "sha256": "429aad55d2eef0a928de3f854a2a8f0991d7de1e5726678bade172942da80628"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 88,
+    "coverage_rows": 285,
+    "instruction_rows": 29,
+    "printed_direct_edges": 10,
+    "record3_candidate_code_bytes_total": 2564
+  },
+  "limits": [
+    "Indirect routes and independent classification remain open.",
+    "Complete record-3 coverage, canonical admission and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 0x333dcc routine and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
