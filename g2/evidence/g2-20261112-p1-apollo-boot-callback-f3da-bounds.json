@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Three adjacent callback entry points in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "callback_pointer_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-callback-pointer-block-index.json",
+    "sha256": "b7036716d5ecaec97ea61d28cb5138e36d03983083147ac908b43a22e987f418"
+  },
+  "disassembler_mode": "ARM Thumb M-class",
+  "functions": [
+    {"entry": "0x0042F3DA", "end_exclusive": "0x0042F400", "size": 38, "pointer_literal": "0x0041D1A0", "pointer_word": "0x0042F3DB", "bytes_hex": "8b48007800280cd094480168072902d30068801f00e0002081490a6860f309020a6000207047", "sha256": "5dfef156810b50a6c8aec3b3c8963d948ced44ac875cc9ea453e13b4e66620f3", "terminal_instruction": "0x0042F3FE BX LR", "next_entry": "0x0042F400"},
+    {"entry": "0x0042F400", "end_exclusive": "0x0042F41A", "size": 26, "pointer_literal": "0x0041D1A4", "pointer_word": "0x0042F401", "bytes_hex": "7f48016889098901016082480121026861f3d032026000207047", "sha256": "c90ddfd506c8e50435c01a0e3331f9cc3da1b6b836f5d51b31956df029fb6465", "terminal_instruction": "0x0042F418 BX LR", "next_entry": "0x0042F41A"},
+    {"entry": "0x0042F41A", "end_exclusive": "0x0042F4B2", "size": 152, "pointer_literal": "0x0041D1B8", "pointer_word": "0x0042F41B", "bytes_hex": "8749086800f0ff00212803d185480068002804d1086800f0ff00222828d381480168490e11f01f01804a11700068c00a10f01f007e4908707e480068000a10f01f007c4908707c480068400c10f01f007b4908707b480168490e11f01f01794a11700068c00a10f01f007749087011e00e206d4908701f206d49087015206d4908701f206e4908700b206e4908700b206e49087000207047", "sha256": "361bef1aa3174ddd82bf397b080c9acfeb49305f7d3c548da563128c6bf94955", "terminal_instruction": "0x0042F4B0 BX LR", "next_entry": "0x0042F4B2", "internal_branch_targets": ["0x0042F42E", "0x0042F438", "0x0042F48A", "0x0042F4AE"]}
+  ],
+  "limits": [
+    "These extents are code-boundary inventory, not proof that any callback assignment executes at runtime.",
+    "Remaining whole-image roles, nested-image transfer and canonical G1 admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
