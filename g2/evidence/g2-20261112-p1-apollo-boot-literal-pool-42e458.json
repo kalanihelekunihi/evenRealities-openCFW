@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact event service literal pool in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "literal_pool": {
+    "start": "0x0042E458",
+    "end_exclusive": "0x0042E4A0",
+    "bytes": 72,
+    "sha256": "082898f3dbbc685427756ffa41be874a2d5531cef15a656d17dc79a093748c69",
+    "aligned_words": 18,
+    "direct_load_count": 35,
+    "rows": [
+      {
+        "address": "0x0042E458",
+        "value": "0x007FE000",
+        "direct_loads": [
+          "0x0042E226"
+        ]
+      },
+      {
+        "address": "0x0042E45C",
+        "value": "0x00433ED8",
+        "direct_loads": [
+          "0x0042E22E"
+        ]
+      },
+      {
+        "address": "0x0042E460",
+        "value": "0x00433A3C",
+        "direct_loads": [
+          "0x0042E236"
+        ]
+      },
+      {
+        "address": "0x0042E464",
+        "value": "0x00430F70",
+        "direct_loads": [
+          "0x0042E238",
+          "0x0042E2DC",
+          "0x0042E320",
+          "0x0042E34A",
+          "0x0042E406",
+          "0x0042E428"
+        ]
+      },
+      {
+        "address": "0x0042E468",
+        "value": "0x00433EC8",
+        "direct_loads": [
+          "0x0042E23A",
+          "0x0042E2DE",
+          "0x0042E322",
+          "0x0042E34C",
+          "0x0042E408",
+          "0x0042E42A"
+        ]
+      },
+      {
+        "address": "0x0042E46C",
+        "value": "0x200004F4",
+        "direct_loads": [
+          "0x0042E256",
+          "0x0042E2BC",
+          "0x0042E3A2",
+          "0x0042E3CC",
+          "0x0042E43A",
+          "0x0042E44E"
+        ]
+      },
+      {
+        "address": "0x0042E470",
+        "value": "0x200004CC",
+        "direct_loads": [
+          "0x0042E290",
+          "0x0042E2EE"
+        ]
+      },
+      {
+        "address": "0x0042E474",
+        "value": "0x00433090",
+        "direct_loads": [
+          "0x0042E2D2"
+        ]
+      },
+      {
+        "address": "0x0042E478",
+        "value": "0x00433EE8",
+        "direct_loads": [
+          "0x0042E2DA"
+        ]
+      },
+      {
+        "address": "0x0042E47C",
+        "value": "0x00433A54",
+        "direct_loads": [
+          "0x0042E316"
+        ]
+      },
+      {
+        "address": "0x0042E480",
+        "value": "0x00433EF8",
+        "direct_loads": [
+          "0x0042E31E",
+          "0x0042E348"
+        ]
+      },
+      {
+        "address": "0x0042E484",
+        "value": "0x00432C54",
+        "direct_loads": [
+          "0x0042E340"
+        ]
+      },
+      {
+        "address": "0x0042E488",
+        "value": "0x00433024",
+        "direct_loads": [
+          "0x0042E3A4"
+        ]
+      },
+      {
+        "address": "0x0042E48C",
+        "value": "0x0042E2F9",
+        "direct_loads": [
+          "0x0042E3A8"
+        ]
+      },
+      {
+        "address": "0x0042E490",
+        "value": "0x00433A6C",
+        "direct_loads": [
+          "0x0042E3FA"
+        ]
+      },
+      {
+        "address": "0x0042E494",
+        "value": "0x00433400",
+        "direct_loads": [
+          "0x0042E404"
+        ]
+      },
+      {
+        "address": "0x0042E498",
+        "value": "0x00433C90",
+        "direct_loads": [
+          "0x0042E41C"
+        ]
+      },
+      {
+        "address": "0x0042E49C",
+        "value": "0x004330B4",
+        "direct_loads": [
+          "0x0042E426"
+        ]
+      }
+    ]
+  },
+  "method": "Decode current bootloader.tsv symbol ranges as Thumb M-class and resolve PC-relative LDR targets as Align(instruction address + 4,4) plus displacement.",
+  "limits": [
+    "Each word has a direct load; semantic roles and all indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
