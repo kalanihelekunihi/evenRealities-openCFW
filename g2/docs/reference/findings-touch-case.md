@@ -280,6 +280,12 @@ Slots: 5 active (stride 28 B: six scan words + IIR word at +24) and 4 LP (stride
   pool; the former short row also carried a digest that did not match
   the locked bytes and has been replaced with a full-span hash.
   [Current-campaign IRQ span review](../../evidence/g2-20261112-p1-touch-i2c-handler-full-span.json)
+- In the I2C command block at `0x37C8`, the `0x37FC` copy takes exactly
+  two bytes from RAM `0x200009A1..0x200009A3` to `SP+4`, then reads
+  them as a halfword. The earlier local-window trace had left its
+  length and destination dynamic. The physical producer and aliases
+  of that RAM input remain open.
+  [Current-campaign IRQ copy bounds](../../evidence/g2-20261112-p1-touch-copy-37fc-bounds.json)
 - `Cy_Flash_WriteRow` 0x8D50: main <0x10000 or SFLASH 0x0FFFF200..0x0FFFF3FF, 128-B aligned; SROM load opcode 4, then with IRQs off backup 0x16, config 0x15, program 5 (main) or 0x18 (SFLASH), restore 0x17; program error precedes restore error. Status decoder 0x8BF4 reads SYSARG once: 0xA… → 0; F0000001 → 0x00520001; F0000003/4 → 0x00520004; F0000005 → 0x00520005; F0000007 → 0; F0000008/9 → 0x00500008/9; F0000011/13/14 → 0x00520021; other F → 0x005200FF; else 0x00500023.
 
 ### 1.11 Power management, clocks, ILO

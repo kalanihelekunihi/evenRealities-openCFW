@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bounded two-byte copy at 0x37FC inside stock touch I2C IRQ handler",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "entry": {
+    "handler": "0x3700..0x38A0",
+    "dispatch_table": "0xB0C4",
+    "command_entry": "0x37C8",
+    "table_index": 7
+  },
+  "copy": {
+    "callsite": "0x37FC",
+    "callee": "0xAA2C",
+    "source_literal_address": "0x38C8",
+    "source_runtime_span": [
+      "0x200009A1",
+      "0x200009A3"
+    ],
+    "destination": "SP+4",
+    "length": 2
+  },
+  "instructions": [
+    {
+      "address": "0x37C8",
+      "mnemonic": "add",
+      "operands": "r3, sp, #4"
+    },
+    {
+      "address": "0x37CA",
+      "mnemonic": "movs",
+      "operands": "r2, #0"
+    },
+    {
+      "address": "0x37CC",
+      "mnemonic": "strh",
+      "operands": "r2, [r3]"
+    },
+    {
+      "address": "0x37CE",
+      "mnemonic": "cmp",
+      "operands": "r0, #2"
+    },
+    {
+      "address": "0x37D0",
+      "mnemonic": "bhi",
+      "operands": "#0x37f6"
+    },
+    {
+      "address": "0x37F6",
+      "mnemonic": "ldr",
+      "operands": "r1, [pc, #0xd0]"
+    },
+    {
+      "address": "0x37F8",
+      "mnemonic": "adds",
+      "operands": "r2, #2"
+    },
+    {
+      "address": "0x37FA",
+      "mnemonic": "movs",
+      "operands": "r0, r3"
+    },
+    {
+      "address": "0x37FC",
+      "mnemonic": "bl",
+      "operands": "#0xaa2c"
+    },
+    {
+      "address": "0x3800",
+      "mnemonic": "b",
+      "operands": "#0x37d2"
+    }
+  ],
+  "review": [
+    "The stock dispatch table selects command block 0x37C8 at index 7.",
+    "At 0x37CA, r2 is zeroed; r3 is SP+4. The only direct branch to 0x37F6 is 0x37D0, so 0x37F8 increases r2 to two and 0x37FA supplies SP+4 as destination.",
+    "The 0x38C8 literal supplies RAM source address 0x200009A1; the following 0x3800 branch loops to read the copied u16."
+  ],
+  "limits": [
+    "The physical producer and other aliases of RAM 0x200009A1 remain unresolved.",
+    "No global touch nested-image discovery or G1 admission claim."
+  ]
+}
