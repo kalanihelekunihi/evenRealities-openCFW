@@ -3290,6 +3290,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CD6D4	0x004CD784	176	ble_diag_init	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BB196 sim 0.702	7a68c67285b1b1aeb68343a4252f5a30464255853f0348c333130e9ec056c7a8
 0x004CD784	0x004CD7C4	64	dmAdvConfig	packetcraft-cordio-dm-adv-leg	Strong	2.2.9.22: moved from 2.2.8.4 0x004BDC7C	2a11bd35576b295575226911200fe0f3efa0ec58c7ff0dceebc62b7d594d5229
 0x004CD7C4	0x004CE16C	2472	FUN_004cd7c4		Unverified	2.2.9.22: added (new-body)	f0c19b015b960333b70fd6e3b0e15d7d992860d097e8ffcad4735f6c50123445
+0x004CE16C	0x004CE16E	2	FUN_004ce16c		Unverified	2.2.9.22: two-byte BX LR stub; semantic role unverified	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x004CE16E	0x004CE170	2	FUN_004bc314		Unverified	2.2.9.22: changed from 2.2.8.4 0x004BC338 sim 0.667	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x004CE170	0x004CE172	2	app_ble_phone_type_get	g2/src/apollo-main/ble/a-19-app-ble/app_ble_accessors.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC33E sim 0.500	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8
 0x004CE172	0x004CE2B0	318	APP_BleHwErrorReset	app_ble.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC430 sim 0.489	de0fa5d41ba12a0b84533fff6206d888728e6140735a1cd602f72047a8b8534a
