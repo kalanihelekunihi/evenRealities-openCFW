@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound a Thumb pointer target and the immediately following routine before a four-word literal pool",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "functions": [
+    {"entry": "0x0041F9F0", "end_exclusive": "0x0041F9F8", "size": 8, "bytes_hex": "40684968401a7047", "sha256": "c4fc4b65a098dcd475fdd6b5d696b5e7e3957c2af7e722653ea39798d642e3ad", "pointer_source": "0x0041FA4C", "pointer_word": "0x0041F9F1", "decoded_instruction_count": 4, "terminal_instruction": "0x0041F9F6 BX LR", "next_entry": "0x0041F9F8"},
+    {"entry": "0x0041F9F8", "end_exclusive": "0x0041FA40", "size": 72, "bytes_hex": "70b51149114c641ae41040f20110844201d34ff48074e2000d4d2e003000f5f739fe0c4b08222100280004f071f9002607e055f83600002802d055f836008047761ca642f5d370bd", "sha256": "bc69f5a1adfd743601ee6cfc46e0397fa7ab4dfd46176d3d4b626f8361cccf22", "decoded_instruction_count": 30, "terminal_instruction": "0x0041FA3E POP {R4, R5, R6, PC}", "indirect_call_instruction": "0x0041FA36 BLX R0"}
+  ],
+  "following_literal_pool": {
+    "address": "0x0041FA40",
+    "end_exclusive": "0x0041FA50",
+    "words": ["0x00433440", "0x00433460", "0x20022E00", "0x0041F9F1"]
+  },
+  "limits": [
+    "The pointer and local code/data boundaries are verified, but the indirect call's complete target set and runtime path are not.",
+    "Canonical G1 admission remains open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
