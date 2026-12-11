@@ -491,6 +491,11 @@ records these as two stock-hashed spans of one function, leaving the
 intervening rows distinct.
 [Apollo expf split-body evidence](../../evidence/g2-apollo-expf-split-body.json)
 
+The same two spans are now represented separately for stock
+2.2.6.10, 2.2.7.14, 2.2.8.4, 2.2.9.22, and 2.2.10.10. Each release's
+entry bytes and the shared continuation bytes match the hashes in
+the split-body evidence.
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
