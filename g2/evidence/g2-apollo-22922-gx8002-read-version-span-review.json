@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.9.22 Apollo GX8002_ReadVersion full function span",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x00594EC8",
+    "end": "0x005950A8",
+    "name": "GX8002_ReadVersion",
+    "confidence": "Inferred",
+    "stock_sha256": "62a0972f54dbdd3616545ba60f55b6f6842c572a227124978f8ae64aab8328b7"
+  },
+  "review": [
+    "The maintained row ended at 0x0059504A, where a 32-bit literal load begins inside the error-logging path. Control flow continues through 0x00595084 and branches back to the cleanup and return at 0x00595028..0x0059502A.",
+    "The following bytes are a local data tail. The next independent push prologue is GX8002_SwitchBFMode at 0x005950A8.",
+    "The corrected 480-byte span matches the length and opening control-flow shape of the 2.2.8.4 version-query function at 0x00581B14, with relocated calls and literals."
+  ],
+  "limits": [
+    "The full function behavior still needs pseudocode and independent semantic review.",
+    "This span correction does not establish complete C source, simulator boot, or hardware behavior."
+  ]
+}

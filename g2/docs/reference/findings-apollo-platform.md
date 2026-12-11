@@ -508,6 +508,12 @@ The 2.2.9.22 `GX8002_QueryMicState` function begins at
 branch. Relocated calls and literals keep the mapping inferred.
 [2.2.9.22 GX8002 query entry review](../../evidence/g2-apollo-22922-gx8002-query-entry-review.json)
 
+The 2.2.9.22 `GX8002_ReadVersion` span also extends beyond its
+maintained end at `0x0059504A`, which is inside a logging path.
+Its complete span is `0x00594EC8..0x005950A8`, including a data tail
+before `GX8002_SwitchBFMode`.
+[2.2.9.22 GX8002 version-query span review](../../evidence/g2-apollo-22922-gx8002-read-version-span-review.json)
+
 A two-byte `BX LR` stub at `0x004CE16C` separates the following
 functions. Its purpose remains unverified. The prior release's
 `APP_BleAddressGet` returned a loaded pointer, so that name is not

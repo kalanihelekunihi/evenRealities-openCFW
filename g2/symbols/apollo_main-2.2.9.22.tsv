@@ -6866,7 +6866,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00594D3E	0x00594E4C	270	gx8002_send_and_wait_response	g2-service-codec-host	Strong	2.2.9.22: moved from 2.2.8.4 0x0058198A	291931f1f5c41530ea0331db44f1d5bf1191520d4cf4bd6864e647df37c2e9da
 0x00594E4C	0x00594EA4	88	FUN_00581a74		Unverified	2.2.9.22: moved from 2.2.8.4 0x00581A98	25957b238422d0584b970cfbe17eced06f0b84ca8c51f25e7d16b4abc8dcf721
 0x00594EA4	0x00594EC8	36	semantic_gx8002_free_message	g2-service-codec-host	Strong	2.2.9.22: moved from 2.2.8.4 0x00581AF0	5052b79621252c7a0eb8995015ae8d0554ead2821176e40283220b2550a65ded
-0x00594EC8	0x0059504A	386	GX8002_ReadVersion	g2-service-codec-host	Inferred	2.2.9.22: changed from 2.2.8.4 0x00581B14 sim 0.893	82fa00ea3530d485227f70ece7b9c39452d37f364f95218a45070e5e720cf700
+0x00594EC8	0x005950A8	480	GX8002_ReadVersion	g2-service-codec-host	Inferred	2.2.9.22: reviewed full 480-byte span with return at 0x0059502A and later logging branch; maps to 2.2.8.4 0x00581B14	62a0972f54dbdd3616545ba60f55b6f6842c572a227124978f8ae64aab8328b7
 0x005950A8	0x00595238	400	GX8002_SwitchBFMode	g2-service-codec-host	Inferred	2.2.9.22: moved from 2.2.8.4 0x00581CF4	19938edf522ce8ee44c89e08ca50b8329707e1be2f0c69ad21cc7f44b921623b
 0x00595238	0x005953F4	444	GX8002_SwitchWakeupMode	g2-service-codec-host	Inferred	2.2.9.22: changed from 2.2.8.4 0x00581E84 sim 0.866	b84a3020a48ede17e1d52a847bf5b402a84faa722e51066ca350aa92712c6837
 0x005953F4	0x00595590	412	GX8002_QueryMicState	g2-service-codec-host	Inferred	2.2.9.22: entry mapped to 2.2.8.4 0x00582040; relocated calls and literals	124c8ac931036316d3a881faeeb3bf0cd1ee382154bec7dd3bda6182db6d75c7
