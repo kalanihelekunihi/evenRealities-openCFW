@@ -1,0 +1,83 @@
+{
+  "basis": [
+    "Three region ID and NVM read/write helpers decode through returns.",
+    "Existing source units and stock returns split the inferred ledger span; one two-byte NOP gap is excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 366
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 146,
+      "instruction_count": 35,
+      "record3_span": [
+        13636,
+        13782
+      ],
+      "role": "emsmm_region_id_305944",
+      "runtime_span": [
+        "0x305944",
+        "0x3059d6"
+      ],
+      "sha256": "2b7ced3de1171c69a4c6a92509eb7705b253022f8bef3190ce00ae0cfa18ebb9"
+    },
+    {
+      "candidate_bytes": 72,
+      "instruction_count": 28,
+      "record3_span": [
+        13784,
+        13856
+      ],
+      "role": "emsmm_read_memory_3059d8",
+      "runtime_span": [
+        "0x3059d8",
+        "0x305a20"
+      ],
+      "sha256": "e7a2728d5b812fdbb1e8f6c5686ec11a48307a692c0ec252c6099cb9d4c10835"
+    },
+    {
+      "candidate_bytes": 148,
+      "instruction_count": 52,
+      "record3_span": [
+        13856,
+        14004
+      ],
+      "role": "emsmm_write_memory_305a20",
+      "runtime_span": [
+        "0x305a20",
+        "0x305ab4"
+      ],
+      "sha256": "4055810d631c1514f76cc94570f16f383c4cd604a6aa85b714acfc45bbe616b8"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
