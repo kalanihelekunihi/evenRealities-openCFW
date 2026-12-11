@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-448/001/receipt.json",
+      "sha256": "6ca3f70dc459a3c70b4836d0e994b0d7da33fb600f0ac4e1ad92ab6e555c4b7a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-448/001/classify.py",
+      "sha256": "0592c67b367a3ee9aad2b5a96c5f586d9d74760b9e10bc15925c70d5eb504f13"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-448/001/coverage-draft.jsonl",
+      "sha256": "95a13fc6751c6a2ec4cab592b464d361d76e566bcaee6058f418a73076fa9b35"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-31b7fc-31b916-bounded.json",
+      "sha256": "c32e6c40c5cb9a66cdb6ed442c1da34915db96b7a27009cda3fdd1ea116a3fa5"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-31b7fc-31b916-001/001/reproduce.py",
+      "sha256": "1218a80e489d8a6d1287374a3a542f52cfd5af27e981edcc4d9f4769b3b02039"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 2,
+    "new_code_candidate_bytes_per_view": 280,
+    "record3_code_candidate_bytes_total": 89774,
+    "rows": 3859
+  },
+  "limits": [
+    "Candidate extents use contiguous ARC decoding and observed return paths; full pseudocode and runtime paths remain unreviewed.",
+    "The late branches to 0x31b898 and 0x31b8f0 remain within their routines; padding NOPs at 0x31b8a6 and 0x31b916 are excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ARC application routines from 0x31b7fc to 0x31b916 with two-view coverage draft 448.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
