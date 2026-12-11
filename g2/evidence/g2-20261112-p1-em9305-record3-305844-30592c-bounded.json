@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "Two named EMSS encrypt key check and random value entries decode through returns.",
+    "The proven symbol ledger identifies two entries; one two-byte NOP gap is excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 2,
+    "candidate_code_bytes_per_view": 230
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 122,
+      "instruction_count": 46,
+      "record3_span": [
+        13380,
+        13502
+      ],
+      "role": "EMSS_LeEncryptKC",
+      "runtime_span": [
+        "0x305844",
+        "0x3058be"
+      ],
+      "sha256": "f19af5522e7b75fa6fa95d76c0d0c623a0c8f3834f5d41da87f483dbd9657c02"
+    },
+    {
+      "candidate_bytes": 108,
+      "instruction_count": 43,
+      "record3_span": [
+        13504,
+        13612
+      ],
+      "role": "EMSS_LeRand",
+      "runtime_span": [
+        "0x3058c0",
+        "0x30592c"
+      ],
+      "sha256": "fdc45606ecc419e3af1e428807ddcdd7e5ca47cd3602e16326f27f2d35bb9b08"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
