@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Analysis-plan v4 evidence-hash drift review for two changed consolidated references",
+  "historical_revision": "62a158b69677",
+  "rows": [
+    {
+      "path": "docs/tooling.md",
+      "pinned_revision": "62a158b69677",
+      "old_sha256": "debe676f21160ed5c2a58d0078651f69c0d907436de7e20e496ad46d3144138a",
+      "current_sha256": "9eee665cd0f0bdc291604459d3e6596521d5a0f94b964f46915d330845bcbc63",
+      "diff_lines": 13,
+      "change_scope": "Ghidra decoder qualification wording; local processors remain unqualified for exact target ISA"
+    },
+    {
+      "path": "g2/docs/reference/firmware-formats.md",
+      "pinned_revision": "62a158b69677",
+      "old_sha256": "6f860376101cd8185c3bf1085c86f8761c1550b4d4a99762f8745f7a5dc42b83",
+      "current_sha256": "f586c2021078737d221a05f9dd2270e6b46a53bc1e088bcd89bc2db3da597d3b",
+      "diff_lines": 62,
+      "change_scope": "Later stock codec FINT footer section and opening scope statement; locked 2.2.6.10 format description unchanged"
+    }
+  ],
+  "conclusion": "Refresh current evidence pins in a new noncanonical plan candidate and explicitly retain decoder qualification requirements.",
+  "limits": [
+    "This is a local diff review, not an independent G1 review.",
+    "The later stock codec footer is not part of the locked 2.2.6.10 bundle."
+  ]
+}

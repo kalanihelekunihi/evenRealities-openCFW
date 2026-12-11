@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Noncanonical six-payload analysis plan v5 after consolidated reference drift review",
+  "artifacts": {
+    "producer": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-analysis-plan-reference-refresh-005/001/reproduce.py",
+      "sha256": "0ed81752d715bbbd91a3924cd0aa4fbe189ea480db95749563906610a25b47b4"
+    },
+    "mechanical_audit": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-analysis-plan-reference-refresh-005/001/audit.py",
+      "sha256": "7c3100d3302da0a8fffb42550d725c0e7ecdc46f61e51616ea36a0113588fcc3"
+    },
+    "candidate": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-analysis-plan-reference-refresh-005/001/analysis-plan-candidate-005.json",
+      "sha256": "2f566bb242034f80b6773e51d255c8bdf1e5915e03a58480ea64ca3a0d1d0928"
+    },
+    "receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-analysis-plan-reference-refresh-005/001/receipt.json",
+      "sha256": "215088ede2a5695f488e3d77c5b5983b30a7b4689787f673edb0fd4ddc836298"
+    }
+  },
+  "reference_delta": {
+    "path": "g2/evidence/g2-20261112-p1-plan-reference-drift-review.json",
+    "sha256": "efa5d0b81628bbca298f23e59537e5bf04cad7b094428e3d724689b3a5199d99"
+  },
+  "counts": {
+    "plan_rows": 6,
+    "top_input_pins_refreshed": 2,
+    "plan_evidence_pins_refreshed": 12
+  },
+  "limits": [
+    "Mechanical delta audit is not independent review.",
+    "Tool and decoder qualification remains a P2 prerequisite.",
+    "No canonical inventory or G1 promotion."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
