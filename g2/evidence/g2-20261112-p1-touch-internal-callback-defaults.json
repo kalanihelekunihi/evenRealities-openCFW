@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch CapSense internal callback slots +0/+4 zero initialization and three guarded indirect call sites",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "instruction_bytes": {
+    "0x00004C84": "8368",
+    "0x00004C86": "0022",
+    "0x00004C90": "1a60",
+    "0x00004C92": "5a60",
+    "0x00006162": "8368",
+    "0x00006164": "5b68",
+    "0x00006166": "002b",
+    "0x00006168": "01d0",
+    "0x0000616C": "9847",
+    "0x00006652": "9046",
+    "0x00006662": "4346",
+    "0x00006664": "9a68",
+    "0x0000671E": "4346",
+    "0x00006720": "9b68",
+    "0x00006722": "1a68",
+    "0x00006724": "002a",
+    "0x00006754": "4346",
+    "0x00006756": "d869",
+    "0x00006758": "9047",
+    "0x00006BE2": "141e",
+    "0x00006D20": "a368",
+    "0x00006D22": "1b68",
+    "0x00006D24": "002b",
+    "0x00006D2A": "9847"
+  },
+  "trace": [
+    "0x4C84 loads internal context from context+8; 0x4C86 sets r2=0 and 0x4C90/0x4C92 clear internal+0 and internal+4.",
+    "0x6162/0x6164 read internal+4, 0x6166/0x6168 guard, and 0x616C BLX uses the nonzero callback.",
+    "0x6652 saves the context pointer in r8; 0x6720/0x6722 read internal+0, 0x6724 guards, and 0x6758 invokes the same r2 if nonzero.",
+    "0x6BE2 saves its context pointer in r4; 0x6D20/0x6D22 read internal+0, 0x6D24 guards, and 0x6D2A invokes nonzero r3."
+  ],
+  "site_slots": [
+    {
+      "blx": "0x0000616C",
+      "internal_offset": 4
+    },
+    {
+      "blx": "0x00006758",
+      "internal_offset": 0
+    },
+    {
+      "blx": "0x00006D2A",
+      "internal_offset": 0
+    }
+  ],
+  "bounded_default": "The initialization path clears both slots before the three guarded dispatches.",
+  "limits": [
+    "Other code or external input may later install callbacks into these slots.",
+    "No global writer closure, runtime reachability proof, or G1 admission follows."
+  ]
+}

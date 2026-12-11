@@ -16,8 +16,8 @@
   "method": "Disassemble every historical range independently in Thumb mode; retain register-target BLX sites, with source bytes and historical owner. This is an inventory, not a call-target solution.",
   "counts": {
     "register_target_blx_sites": 41,
-    "bounded_context_annotations": 9,
-    "remaining_sites_requiring_full_producer_or_runtime_route_review": 32
+    "bounded_context_annotations": 12,
+    "remaining_sites_requiring_full_producer_or_runtime_route_review": 29
   },
   "rows": [
     {
@@ -57,21 +57,24 @@
       "bytes_hex": "9847",
       "instruction": "blx r3",
       "historical_owner_entry": "0x0000614C",
-      "historical_owner_name": "touch_sub_2e4c"
+      "historical_owner_name": "touch_sub_2e4c",
+      "bounded_context": "Internal context +4 is zeroed in the 0x4C90/0x4C92 initialization path and guarded before this BLX; later writers remain open. See g2-20261112-p1-touch-internal-callback-defaults.json."
     },
     {
       "address": "0x00006758",
       "bytes_hex": "9047",
       "instruction": "blx r2",
       "historical_owner_entry": "0x0000664C",
-      "historical_owner_name": "touch_sub_334c"
+      "historical_owner_name": "touch_sub_334c",
+      "bounded_context": "Internal context +0 is zeroed in the 0x4C90/0x4C92 initialization path and guarded before this BLX; later writers remain open. See g2-20261112-p1-touch-internal-callback-defaults.json."
     },
     {
       "address": "0x00006D2A",
       "bytes_hex": "9847",
       "instruction": "blx r3",
       "historical_owner_entry": "0x00006BD4",
-      "historical_owner_name": "touch_sub_38d4"
+      "historical_owner_name": "touch_sub_38d4",
+      "bounded_context": "Internal context +0 is zeroed in the 0x4C90/0x4C92 initialization path and guarded before this BLX; later writers remain open. See g2-20261112-p1-touch-internal-callback-defaults.json."
     },
     {
       "address": "0x00006FB2",
