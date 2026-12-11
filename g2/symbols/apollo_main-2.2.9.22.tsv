@@ -70,7 +70,9 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043C496	0x0043C5F6	352	AgingTest_ui_event_handler	g2-aging-test	Strong	2.2.9.22: moved from 2.2.8.4 0x0043C496	859b191a3bdee038900c72b82063d472975217d4f9cd404f56182c1c96fd8482
 0x0043C5F6	0x0043C6CE	216	init_rectangle_system	g2-aging-test	Strong	2.2.9.22: moved from 2.2.8.4 0x0043C5F6	dbe3c924999290bdfea76d540cdb59115bc7dcd0fabe479fa807452e4233ff68
 0x0043C6CE	0x0043C758	138	update_rectangle_display	g2-aging-test	Strong	2.2.9.22: moved from 2.2.8.4 0x0043C6CE	76c2398db49a5cf204f1e1a73ace77cf71ab09f13cc1a4b6d7273d42e3e49ffb
-0x0043C7CC	0x0043C9B6	490	FUN_0043c7cc		Unverified	2.2.9.22: added (new-body)	d8e7f03e27c8168625bb1f74d235a725602442e93d8d4b2e07101613d642ed3a
+0x0043C7CC	0x0043C872	166	FUN_0043c7cc	investigation-required-no-evidence	Unverified	2.2.9.22: reviewed distinct entry/return boundary; semantic identity unresolved	3efdf98133353dae594b556dc48b800a17c993aa2934c4d2860ecbd175e2e356
+0x0043C872	0x0043C9A8	310	FUN_0043c872	investigation-required-no-evidence	Unverified	2.2.9.22: reviewed distinct entry/return boundary; semantic identity unresolved	1ece9e04f6fc6487e51edc68784c208dd98f0cb25de1a1508c5455e2e54d681c
+0x0043C9A8	0x0043C9B6	14	FUN_0043c9a8	investigation-required-no-evidence	Unverified	2.2.9.22: reviewed distinct entry/return boundary; semantic identity unresolved (trailing leaf)	a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8
 0x0043C9B6	0x0043CA02	76	compress_log_mutex_init	g2-compress-log-core	Inferred	2.2.9.22: changed from 2.2.8.4 0x0043C7CC sim 0.480	daea2bfac56389c7b456caeb1cf2df2cd1d2dae829a0482be848955ab30981e9
 0x0043CA02	0x0043CAC2	192	compress_log_ring_read_locked	g2-compress-log-core	Inferred	2.2.9.22: changed from 2.2.8.4 0x0043C7FA sim 0.649	215aa92b9c0675a07fb756f6d3bbf21afdfd62bd60572397010f04f58dd8688e
 0x0043CAC2	0x0043CB64	162	_log_get_all_buffer	g2-compress-log-core	Inferred	2.2.9.22: changed from 2.2.8.4 0x0043C8D2 sim 0.540	40da296880b5d5e92855aa57d551a739ebdb618c5a7dd47b50c1d295d4898b8b

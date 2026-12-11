@@ -544,6 +544,14 @@ function's terminal `BX LR`. The exact stock-hashed rows are recorded
 per release.
 [Early-release shared entries](../../evidence/g2-apollo-early-release-shared-entries.json)
 
+The `0x0043C7CC` aggregate in 2.2.9.22, 2.2.10.10, and 2.3.0.24
+contained three separate functions. The 2.3.2.14 candidate already
+bounded the first but omitted a 14-byte leaf immediately after it.
+The reviewed entries and returns now split all four stock tables into
+their observed code spans. Their semantic names and the middle
+function's 2.3.2.14 fate remain unresolved.
+[Apollo 0x43C7CC aggregate split](../../evidence/g2-apollo-43c7cc-aggregate-split.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

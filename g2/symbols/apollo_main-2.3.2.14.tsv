@@ -70,7 +70,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043C496	0x0043C5F6	352	AgingTest_ui_event_handler	g2-aging-test	Strong	2.3.2.14: moved from 2.3.0.24 0x0043C496	26c02738de9a20c26c176e61d0da158e347c56695bd9c4dc4026dc91ea5647cf
 0x0043C5F6	0x0043C6CE	216	init_rectangle_system	g2-aging-test	Strong	2.3.2.14: moved from 2.3.0.24 0x0043C5F6	fa15a166fa39a66b7badd0ee5a1ea779edf76e0c10e82aee015bbe0a5e582a3f
 0x0043C6CE	0x0043C758	138	update_rectangle_display	g2-aging-test	Strong	2.3.2.14: moved from 2.3.0.24 0x0043C6CE	687135b99c1eb37baf7a1a2504a4e339b9d4ecb52c918e9e174803faca7e39bd
-0x0043C7CC	0x0043C872	166	FUN_0043c7cc		Unverified	2.3.2.14: changed from 2.3.0.24 0x0043C7CC sim 0.512	3fbe288550109a8168397db42355fb1ddc3cc5fa3cdcbb99d18ad3a8c251c2fa
+0x0043C7CC	0x0043C872	166	FUN_0043c7cc	investigation-required-no-evidence	Unverified	2.3.2.14: reviewed distinct entry/return boundary; semantic identity unresolved	3fbe288550109a8168397db42355fb1ddc3cc5fa3cdcbb99d18ad3a8c251c2fa
+0x0043C872	0x0043C880	14	FUN_0043c872	investigation-required-no-evidence	Unverified	2.3.2.14: reviewed distinct entry/return boundary; semantic identity unresolved (trailing leaf)	a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8
 0x0043C880	0x0043C8CC	76	compress_log_mutex_init	g2-compress-log-core	Inferred	2.3.2.14: moved from 2.3.0.24 0x0043C9B6	d650587c66dcec4ddb6f3940b7f04f50b304f8b19de482a507bc9155bddd3ceb
 0x0043C8CC	0x0043C98C	192	compress_log_ring_read_locked	g2-compress-log-core	Inferred	2.3.2.14: moved from 2.3.0.24 0x0043CA02	59ce51ffec00e4297c84296f640dcb9134c676755c32bcdd3563cc16c9343bfc
 0x0043C98C	0x0043CA2E	162	_log_get_all_buffer	g2-compress-log-core	Inferred	2.3.2.14: moved from 2.3.0.24 0x0043CAC2	24c5e0e6f88f13c55a77b52473ee4db028bc9665f3afae8493cf9f827a5ad4f2

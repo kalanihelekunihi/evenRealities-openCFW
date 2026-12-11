@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scope": "Split aggregate near 0x0043C7CC in stock Apollo releases",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "release": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "former_end": "0x0043C9B6",
+      "spans": [
+        {
+          "start": "0x0043C7CC",
+          "end": "0x0043C872",
+          "size": 166,
+          "stock_sha256": "3efdf98133353dae594b556dc48b800a17c993aa2934c4d2860ecbd175e2e356"
+        },
+        {
+          "start": "0x0043C872",
+          "end": "0x0043C9A8",
+          "size": 310,
+          "stock_sha256": "1ece9e04f6fc6487e51edc68784c208dd98f0cb25de1a1508c5455e2e54d681c"
+        },
+        {
+          "start": "0x0043C9A8",
+          "end": "0x0043C9B6",
+          "size": 14,
+          "stock_sha256": "a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8"
+        }
+      ]
+    },
+    {
+      "release": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "former_end": "0x0043C9B6",
+      "spans": [
+        {
+          "start": "0x0043C7CC",
+          "end": "0x0043C872",
+          "size": 166,
+          "stock_sha256": "38aaecde59961e7df39bf2c7081ca8911aa6b6370dbb48d67dfca69c4990e038"
+        },
+        {
+          "start": "0x0043C872",
+          "end": "0x0043C9A8",
+          "size": 310,
+          "stock_sha256": "1ece9e04f6fc6487e51edc68784c208dd98f0cb25de1a1508c5455e2e54d681c"
+        },
+        {
+          "start": "0x0043C9A8",
+          "end": "0x0043C9B6",
+          "size": 14,
+          "stock_sha256": "a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8"
+        }
+      ]
+    },
+    {
+      "release": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "former_end": "0x0043C9B6",
+      "spans": [
+        {
+          "start": "0x0043C7CC",
+          "end": "0x0043C872",
+          "size": 166,
+          "stock_sha256": "85f65e1ba47ae175d9828e96085937bdee48363ea5bfd0db35601b241fd90ad2"
+        },
+        {
+          "start": "0x0043C872",
+          "end": "0x0043C9A8",
+          "size": 310,
+          "stock_sha256": "1ece9e04f6fc6487e51edc68784c208dd98f0cb25de1a1508c5455e2e54d681c"
+        },
+        {
+          "start": "0x0043C9A8",
+          "end": "0x0043C9B6",
+          "size": 14,
+          "stock_sha256": "a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8"
+        }
+      ]
+    },
+    {
+      "release": "2.3.2.14",
+      "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "former_end": "0x0043C872",
+      "spans": [
+        {
+          "start": "0x0043C7CC",
+          "end": "0x0043C872",
+          "size": 166,
+          "stock_sha256": "3fbe288550109a8168397db42355fb1ddc3cc5fa3cdcbb99d18ad3a8c251c2fa"
+        },
+        {
+          "start": "0x0043C872",
+          "end": "0x0043C880",
+          "size": 14,
+          "stock_sha256": "a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8"
+        }
+      ]
+    }
+  ],
+  "review": "Three earlier images have returns at 0x0043C870 and 0x0043C9A6, followed by a leaf returning at 0x0043C9B4. The 2.3.2.14 image has the first return at 0x0043C870 and a 14-byte leaf at 0x0043C872..0x0043C880. Each separate span is stock hashed.",
+  "unresolved": [
+    "The semantic identities of these routines remain unverified.",
+    "The 2.3.2.14 counterpart, if any, of the middle 310-byte earlier routine is not located.",
+    "No whole-image or source-completeness claim."
+  ]
+}

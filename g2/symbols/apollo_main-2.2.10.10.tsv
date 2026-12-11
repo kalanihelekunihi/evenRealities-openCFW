@@ -70,7 +70,9 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043C496	0x0043C5F6	352	AgingTest_ui_event_handler	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C496	859b191a3bdee038900c72b82063d472975217d4f9cd404f56182c1c96fd8482
 0x0043C5F6	0x0043C6CE	216	init_rectangle_system	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C5F6	dbe3c924999290bdfea76d540cdb59115bc7dcd0fabe479fa807452e4233ff68
 0x0043C6CE	0x0043C758	138	update_rectangle_display	g2-aging-test	Strong	2.2.10.10: unchanged from 2.2.9.22 0x0043C6CE	76c2398db49a5cf204f1e1a73ace77cf71ab09f13cc1a4b6d7273d42e3e49ffb
-0x0043C7CC	0x0043C9B6	490	FUN_0043c7cc		Unverified	2.2.10.10: moved from 2.2.9.22 0x0043C7CC	128ebb4156de786b1469b3ed70f829d8db33ab5a0eadf406cafb64c6fd14352e
+0x0043C7CC	0x0043C872	166	FUN_0043c7cc	investigation-required-no-evidence	Unverified	2.2.10.10: reviewed distinct entry/return boundary; semantic identity unresolved	38aaecde59961e7df39bf2c7081ca8911aa6b6370dbb48d67dfca69c4990e038
+0x0043C872	0x0043C9A8	310	FUN_0043c872	investigation-required-no-evidence	Unverified	2.2.10.10: reviewed distinct entry/return boundary; semantic identity unresolved	1ece9e04f6fc6487e51edc68784c208dd98f0cb25de1a1508c5455e2e54d681c
+0x0043C9A8	0x0043C9B6	14	FUN_0043c9a8	investigation-required-no-evidence	Unverified	2.2.10.10: reviewed distinct entry/return boundary; semantic identity unresolved (trailing leaf)	a86ed5f7422ee09cbf291cd9df43aa48cadd2ccd1db6fbb67a3eaff0781461d8
 0x0043C9B6	0x0043CA02	76	compress_log_mutex_init	g2-compress-log-core	Inferred	2.2.10.10: unchanged from 2.2.9.22 0x0043C9B6	daea2bfac56389c7b456caeb1cf2df2cd1d2dae829a0482be848955ab30981e9
 0x0043CA02	0x0043CAC2	192	compress_log_ring_read_locked	g2-compress-log-core	Inferred	2.2.10.10: unchanged from 2.2.9.22 0x0043CA02	215aa92b9c0675a07fb756f6d3bbf21afdfd62bd60572397010f04f58dd8688e
 0x0043CAC2	0x0043CB64	162	_log_get_all_buffer	g2-compress-log-core	Inferred	2.2.10.10: moved from 2.2.9.22 0x0043CAC2	92856665e55346811d334f0ca12613761fb7e15e90a294fc62824f8e50ce1fed
