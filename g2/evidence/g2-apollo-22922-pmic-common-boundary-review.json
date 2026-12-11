@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "Three stock 2.2.9.22 Apollo PMIC common math helper boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x005A7EC8",
+      "end": "0x005A7F1E",
+      "name": "npmx_common_round_get",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00594A90",
+      "stock_sha256": "9a8666e0f1f4ab97202718451004e38da6d267f77f9dd8afbc4bacdf10df045d"
+    },
+    {
+      "start": "0x005A7F1E",
+      "end": "0x005A7F34",
+      "name": "npmx_common_fabs_get",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00594AE6",
+      "stock_sha256": "b9922e3c45476592444b0de0d69d28871dc00be71dbb4418fb8b08eb5fde8758"
+    },
+    {
+      "start": "0x005A7F34",
+      "end": "0x005A7F84",
+      "name": "npmx_common_exp_get",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00594AFC",
+      "stock_sha256": "4a2657d407ec33f78b980ac42c7598be5e4a10a277043fe7dc7f460dd58f0281"
+    }
+  ],
+  "review": [
+    "The maintained 0x005A7EC8..0x005A7F84 row groups three separately returning math helpers.",
+    "The first begins with a float-to-int conversion, the second with a floating-point comparison, and the third with a push prologue. Their spans and order match the reviewed 2.2.8.4 PMIC common helpers.",
+    "The fabs span includes two trailing zero alignment bytes after its BX LR return."
+  ],
+  "limits": [
+    "Function names are inferred from adjacent-release mapping and need full semantic review.",
+    "This boundary correction does not establish complete pseudocode, C source, simulator boot, or hardware behavior."
+  ]
+}

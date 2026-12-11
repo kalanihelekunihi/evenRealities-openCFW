@@ -7249,7 +7249,9 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005A7DC6	0x005A7E20	90	lv_animimg_constructor	LVGL/widgets/animimage/lv_animimage.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0059E362	1e4a83f84bc29bf67d34e43d8723213ec6cd809736f4e3cb423c81b4230ee551
 0x005A7E20	0x005A7E8C	108	index_change	LVGL/widgets/animimage/lv_animimage.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0059E3BC	181703becf4964fb9ed2106616bdf40313b2afbee5d4c3ec22f27c24445ef7e3
 0x005A7E8C	0x005A7EC8	60	npmx_common_div_round_closest	npmx/drivers/src/npmx_common.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00594A54	0549b31f6f6ed7366045ad9cf01efd49656703bf8f91847188c68ceb5c8daa7f
-0x005A7EC8	0x005A7F84	188	FUN_00594a58		Unverified	2.2.9.22: moved from 2.2.8.4 0x00594A90	bf689c932f32c4ecb62e70d259afc8dac422250bd66e9da73ba9fc23fe611d56
+0x005A7EC8	0x005A7F1E	86	npmx_common_round_get	third-party/upstream/npmx/drivers/src/npmx_common.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x00594A90	9a8666e0f1f4ab97202718451004e38da6d267f77f9dd8afbc4bacdf10df045d
+0x005A7F1E	0x005A7F34	22	npmx_common_fabs_get	third-party/upstream/npmx/drivers/src/npmx_common.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x00594AE6	b9922e3c45476592444b0de0d69d28871dc00be71dbb4418fb8b08eb5fde8758
+0x005A7F34	0x005A7F84	80	npmx_common_exp_get	third-party/upstream/npmx/drivers/src/npmx_common.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x00594AFC	4a2657d407ec33f78b980ac42c7598be5e4a10a277043fe7dc7f460dd58f0281
 0x005A7F84	0x005A8010	140	npmx_common_ln_get	npmx/drivers/src/npmx_common.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00594B4C	bf666cac3d80b9f772e95f104c607d171ed09ce1ebf7d564dd8f91bcf00c885e
 0x005A8010	0x005A801A	10	npmx_errlog_get	npmx/drivers/src/npmx_errlog.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00594BD8	2cb92605fe4efc4f8e63f28a066300482f873c228c023b41c4fc5e5361149e52
 0x005A801A	0x005A8070	86	npmx_errlog_scratch_set	npmx/drivers/src/npmx_errlog.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00594BE2	727eebf2e1fcab53ce38a4c8dcaa498222fa0ae989eef068d49acb5f2c464559

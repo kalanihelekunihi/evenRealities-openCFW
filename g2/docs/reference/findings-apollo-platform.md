@@ -306,6 +306,11 @@ helpers, each matching its reviewed 2.2.7.14 span shifted by
 `0x38`.
 [2.2.8.4 PMIC common-helper boundary review](../../evidence/g2-apollo-2284-pmic-common-boundary-review.json)
 
+The corresponding 2.2.9.22 aggregate
+`0x005A7EC8..0x005A7F84` likewise contains separate round, fabs,
+and exp helpers. The fabs span includes two zero alignment bytes.
+[2.2.9.22 PMIC common-helper boundary review](../../evidence/g2-apollo-22922-pmic-common-boundary-review.json)
+
 The 2.2.8.4 teleprompt CLI starts at its prologue
 `0x00587AAC`, after six bytes of preceding data, and ends at
 `0x00587E34`. The separate legalregulatory handler runs through
