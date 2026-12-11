@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Ten contiguous historical Apollo bootloader entries absent from current symbol intervals",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+    "runtime_base": "0x00410000"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "method": "Recheck each historical single-range body hash and full Thumb M-class decode against locked bytes; scan current symbol intervals and these ten bodies for direct BL; scan aligned image words for odd entry pointers.",
+  "rows": [
+    {
+      "entry": "0x00416026",
+      "end_exclusive": "0x00416028",
+      "bytes": 2,
+      "body_sha256": "575fc8fa9e92ffe7d57a6aef6f1168f39da04f07d6bcd5b5e17883bff7b33165",
+      "historical_name": "FUN_00416026",
+      "historical_signature": "void FUN_00416026(void);",
+      "terminal": "0x00416026 b #0x416026",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x0041000C",
+        "0x00410010",
+        "0x00410014",
+        "0x00410018",
+        "0x0041001C"
+      ],
+      "outgoing_bl": []
+    },
+    {
+      "entry": "0x00417C2E",
+      "end_exclusive": "0x00417C30",
+      "bytes": 2,
+      "body_sha256": "575fc8fa9e92ffe7d57a6aef6f1168f39da04f07d6bcd5b5e17883bff7b33165",
+      "historical_name": "FUN_00417c2e",
+      "historical_signature": "void FUN_00417c2e(void);",
+      "terminal": "0x00417C2E b #0x417c2e",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x00410008"
+      ],
+      "outgoing_bl": []
+    },
+    {
+      "entry": "0x0041B428",
+      "end_exclusive": "0x0041B448",
+      "bytes": 32,
+      "body_sha256": "7e727ad858438944a941e964b5f82a0c360f5c9df903c1d0dc36605d426155f8",
+      "historical_name": "FUN_0041b428",
+      "historical_signature": "void FUN_0041b428(void);",
+      "terminal": "0x0041B446 pop {r4, pc}",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x0041003C"
+      ],
+      "outgoing_bl": [
+        {
+          "site": "0x0041B42A",
+          "target": "0x0041B2F8"
+        },
+        {
+          "site": "0x0041B430",
+          "target": "0x00418408"
+        },
+        {
+          "site": "0x0041B442",
+          "target": "0x0041B30E"
+        }
+      ]
+    },
+    {
+      "entry": "0x0041B6E2",
+      "end_exclusive": "0x0041B6FA",
+      "bytes": 24,
+      "body_sha256": "f68202569093c72ae82e334c00168ae8503c5e6bc0a28f3c1f18ae14d782cd7f",
+      "historical_name": "FUN_0041b6e2",
+      "historical_signature": "undefined4 FUN_0041b6e2(void);",
+      "terminal": "0x0041B6F8 pop {r0, pc}",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x004100C0"
+      ],
+      "outgoing_bl": [
+        {
+          "site": "0x0041B6E6",
+          "target": "0x0041F4C0"
+        },
+        {
+          "site": "0x0041B6F0",
+          "target": "0x0041F4B6"
+        },
+        {
+          "site": "0x0041B6F4",
+          "target": "0x0041B670"
+        }
+      ]
+    },
+    {
+      "entry": "0x0041F5D0",
+      "end_exclusive": "0x0041F5E6",
+      "bytes": 22,
+      "body_sha256": "8dcaf40f332fa23d5f951a9e491a1b58dc7f8b3c1d356fd37c9c0e487eb83c9b",
+      "historical_name": "FUN_0041f5d0",
+      "historical_signature": "undefined4 FUN_0041f5d0(void);",
+      "terminal": "0x0041F5E4 pop {r0, pc}",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x00410080"
+      ],
+      "outgoing_bl": [
+        {
+          "site": "0x0041F5E0",
+          "target": "0x0041F558"
+        }
+      ]
+    },
+    {
+      "entry": "0x0041F5E6",
+      "end_exclusive": "0x0041F5FC",
+      "bytes": 22,
+      "body_sha256": "2412c220a52b40dda2f23fd0bdd6b38f0b532ea0efcb1eb8be2321679a35126a",
+      "historical_name": "FUN_0041f5e6",
+      "historical_signature": "undefined4 FUN_0041f5e6(void);",
+      "terminal": "0x0041F5FA pop {r0, pc}",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x00410084"
+      ],
+      "outgoing_bl": [
+        {
+          "site": "0x0041F5F6",
+          "target": "0x0041F558"
+        }
+      ]
+    },
+    {
+      "entry": "0x0041F5FC",
+      "end_exclusive": "0x0041F612",
+      "bytes": 22,
+      "body_sha256": "5906f18e65b13071a7bce399cea9b79ab0547782e3ea75e73f81c860ab59d14e",
+      "historical_name": "FUN_0041f5fc",
+      "historical_signature": "undefined4 FUN_0041f5fc(void);",
+      "terminal": "0x0041F610 pop {r0, pc}",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x00410088"
+      ],
+      "outgoing_bl": [
+        {
+          "site": "0x0041F60C",
+          "target": "0x0041F558"
+        }
+      ]
+    },
+    {
+      "entry": "0x0041FE06",
+      "end_exclusive": "0x0041FE28",
+      "bytes": 34,
+      "body_sha256": "35d4b9a6550f30c232ef637ab736df92e1ffca38fc55af1ccdc0da43bffd3236",
+      "historical_name": "FUN_0041fe06",
+      "historical_signature": "undefined8 FUN_0041fe06(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);",
+      "terminal": "0x0041FE26 pop {r0, r1, r4, pc}",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x00410094"
+      ],
+      "outgoing_bl": [
+        {
+          "site": "0x0041FE12",
+          "target": "0x004264BA"
+        },
+        {
+          "site": "0x0041FE1A",
+          "target": "0x00426506"
+        },
+        {
+          "site": "0x0041FE22",
+          "target": "0x00426536"
+        }
+      ]
+    },
+    {
+      "entry": "0x00422ACA",
+      "end_exclusive": "0x00422AD2",
+      "bytes": 8,
+      "body_sha256": "71476a7b2f4e36a5351aca1a4b62c5cbe7f99c4d657bdb42e8932fd47d0041ad",
+      "historical_name": "FUN_00422aca",
+      "historical_signature": "undefined4 FUN_00422aca(void);",
+      "terminal": "0x00422AD0 pop {r0, pc}",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x00410188"
+      ],
+      "outgoing_bl": [
+        {
+          "site": "0x00422ACC",
+          "target": "0x0041CDB8"
+        }
+      ]
+    },
+    {
+      "entry": "0x00432938",
+      "end_exclusive": "0x0043293A",
+      "bytes": 2,
+      "body_sha256": "575fc8fa9e92ffe7d57a6aef6f1168f39da04f07d6bcd5b5e17883bff7b33165",
+      "historical_name": "FUN_00432938",
+      "historical_signature": "void FUN_00432938(void);",
+      "terminal": "0x00432938 b #0x432938",
+      "incoming_bl_in_bounded_scan": [],
+      "early_image_pointer_words": [
+        "0x00410030",
+        "0x00410040",
+        "0x00410044",
+        "0x00410048",
+        "0x0041004C",
+        "0x00410050",
+        "0x00410054",
+        "0x00410058",
+        "0x0041005C",
+        "0x00410060",
+        "0x00410064",
+        "0x0041006C",
+        "0x00410070",
+        "0x00410074",
+        "0x00410078",
+        "0x0041007C",
+        "0x0041008C",
+        "0x00410090",
+        "0x00410098",
+        "0x0041009C",
+        "0x004100A0",
+        "0x004100A4",
+        "0x004100A8",
+        "0x004100AC",
+        "0x004100B0",
+        "0x004100B4",
+        "0x004100B8",
+        "0x004100BC",
+        "0x004100C4",
+        "0x004100C8",
+        "0x004100CC",
+        "0x004100D0",
+        "0x004100D4",
+        "0x004100D8",
+        "0x004100DC",
+        "0x004100E0",
+        "0x004100E4",
+        "0x004100E8",
+        "0x004100EC",
+        "0x004100F0",
+        "0x004100F4",
+        "0x004100F8",
+        "0x004100FC",
+        "0x00410100",
+        "0x00410104",
+        "0x00410108",
+        "0x0041010C",
+        "0x00410110",
+        "0x00410114",
+        "0x00410118",
+        "0x0041011C",
+        "0x0041012C",
+        "0x00410130",
+        "0x00410134",
+        "0x00410138",
+        "0x0041013C",
+        "0x00410140",
+        "0x00410144",
+        "0x00410148",
+        "0x0041014C",
+        "0x00410150",
+        "0x00410154",
+        "0x00410158",
+        "0x0041015C",
+        "0x00410160",
+        "0x00410164",
+        "0x00410168",
+        "0x0041016C",
+        "0x00410170",
+        "0x00410174",
+        "0x00410178",
+        "0x0041017C",
+        "0x00410180",
+        "0x00410184",
+        "0x0041018C",
+        "0x00410190",
+        "0x00410194",
+        "0x00410198",
+        "0x0041019C",
+        "0x004101A0",
+        "0x004101A4",
+        "0x004101A8",
+        "0x004101AC",
+        "0x004101B0",
+        "0x004101B4",
+        "0x004101B8",
+        "0x004101BC",
+        "0x004101C0",
+        "0x004101C4",
+        "0x004101C8",
+        "0x004101CC",
+        "0x004101D0",
+        "0x004101D4",
+        "0x004101D8",
+        "0x004101DC",
+        "0x004101E0",
+        "0x004101E4",
+        "0x004101E8",
+        "0x004101EC",
+        "0x004101F0",
+        "0x004101F4",
+        "0x004101F8",
+        "0x004101FC",
+        "0x00410200",
+        "0x00410204",
+        "0x00410208",
+        "0x0041020C",
+        "0x00410210",
+        "0x00410214",
+        "0x00410218",
+        "0x0041021C",
+        "0x00410220",
+        "0x00410224",
+        "0x00410228",
+        "0x0041022C",
+        "0x00410230",
+        "0x00410234",
+        "0x00410238",
+        "0x0041023C",
+        "0x00410240",
+        "0x00410244",
+        "0x00410248",
+        "0x0041024C",
+        "0x00410250",
+        "0x00410254",
+        "0x00410258"
+      ],
+      "outgoing_bl": []
+    }
+  ],
+  "counts": {
+    "contiguous_entries": 10,
+    "returning_bodies": 7,
+    "self_loops": 3,
+    "early_image_pointer_words": 139
+  },
+  "limits": [
+    "Five other historical entries have noncontiguous body ranges and are outside this bounded unit.",
+    "All ten entries are named by odd Thumb pointers in the first 0x25C image bytes. These are vector-shaped; the exact vector table extent, VTOR mapping, device interrupt occurrence and other indirect entries remain open.",
+    "Historical Ghidra bodies and these symbol bounds do not constitute complete pseudocode, G1 admission, source qualification or simulator boot."
+  ]
+}
