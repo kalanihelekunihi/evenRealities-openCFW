@@ -1,0 +1,58 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 2,
+    "candidate_code_bytes_per_view": 148
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return paths; full pseudocode and runtime paths remain unreviewed.",
+    "The first helper has three return paths; NOPs at 0x317c0e and 0x317c3e are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 102,
+      "instruction_count": 38,
+      "record3_span": [
+        87976,
+        88078
+      ],
+      "return_address": "0x317c0c",
+      "runtime_span": [
+        "0x317ba8",
+        "0x317c0e"
+      ],
+      "sha256": "b9a7215e1ae5da44c855f1f62047b1ded8232216b46a010abb179edf64255dfc"
+    },
+    {
+      "candidate_bytes": 46,
+      "instruction_count": 15,
+      "record3_span": [
+        88080,
+        88126
+      ],
+      "return_address": "0x317c3a",
+      "runtime_span": [
+        "0x317c10",
+        "0x317c3e"
+      ],
+      "sha256": "f31e9d74d7de95b9f832035687bfcffcc243554db827abb46941047fd06650c5"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
