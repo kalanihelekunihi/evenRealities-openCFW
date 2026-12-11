@@ -677,6 +677,20 @@ releases, share one shipped body in this release. Its table now keeps one
 entry under `button_get_checked`.
 [2.2.8.4 plural and button duplicate review](../../evidence/g2-apollo-2284-duplicate-plural-button-review.json)
 
+In genuine stock 2.3.0.24, sensor-hub entry and exit wrappers are
+adjacent ten-byte functions, followed by `hub_thread_entry`. The MSPI
+JBD4010 pair remains at `0x005B1FF4..0x005B2050`, while a distinct A6NG
+termination and expanded initialization pair begins at `0x005D8DBC`.
+The symbol table now records the separate entries; the expanded A6NG
+initialization name remains inferred.
+[2.3.0.24 hub and A6NG alias review](../../evidence/g2-apollo-23024-hub-a6ng-alias-review.json)
+
+The 2.3.0.24 terminal UI also has one shipped body for each of two
+previously duplicated routine pairs: the four-margin/pad-all sequence
+and the initial-image/indicator-offset sequence. The table retains one
+row per body under the query names.
+[2.3.0.24 terminal alias review](../../evidence/g2-apollo-23024-terminal-alias-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

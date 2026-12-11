@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "scope": "Sensor-hub and A6NG/JBD4010 duplicate-start repairs in genuine stock 2.3.0.24",
+  "image_base": "0x00438000",
+  "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+  "removed_aliases": [
+    {
+      "start": "0x004BA7B0",
+      "end": "0x004BA7BA",
+      "name": "hub_state_exit",
+      "stock_sha256": "9cb612df6ea0b418caded592b45dcbdd6c2a2db39a06cf5b5f04cb6939ee4728"
+    },
+    {
+      "start": "0x005B1FF4",
+      "end": "0x005B201C",
+      "name": "am_devices_mspi_a6ng_term",
+      "stock_sha256": "2c5b3f060125e38578b4aa559213e062bf73749bb23d507ef638f181115f08a8"
+    },
+    {
+      "start": "0x005B201C",
+      "end": "0x005B2050",
+      "name": "am_devices_mspi_a6ng_init",
+      "stock_sha256": "0950cb07bb2ac1e098bb9ecdf73962c45a02035d31d8cb503a39cc302477ae86"
+    }
+  ],
+  "corrected_rows": [
+    {
+      "start": "0x004BA7BA",
+      "end": "0x004BA7C4",
+      "name": "hub_state_exit",
+      "stock_sha256": "3a47c8c7030f0828e7a87f7ae360a73895ccc95caf3ea7fc956553b44dfc3edc"
+    },
+    {
+      "start": "0x005D8DBC",
+      "end": "0x005D8DE4",
+      "name": "am_devices_mspi_a6ng_term",
+      "stock_sha256": "b7ec9b69a5e3cd49cb3d9668b14c69620e767edb33bbe4e54b479dce6f54dac3"
+    },
+    {
+      "start": "0x004BA7C4",
+      "end": "0x004BA842",
+      "name": "hub_thread_entry",
+      "stock_sha256": "5219e8544ba5c2e74f6a2fa75e66cd1ace5bdaa0cd717f4dbb47c6380ae04ae3"
+    },
+    {
+      "start": "0x005D8DE4",
+      "end": "0x005D8E8E",
+      "name": "am_devices_mspi_a6ng_init",
+      "stock_sha256": "67a67d77e78650f0346a90c7a8060fd96f9b3a4da897411032e1718ce3453956"
+    }
+  ],
+  "review": [
+    "hub_state_enter and hub_state_exit are adjacent ten-byte wrappers; the latter calls the separate sysstart-sync-end helper before hub_thread_entry begins at 0x004BA7C4.",
+    "The 0x005B1FF4 and 0x005B201C routines have the JBD4010 shape and adjacency.",
+    "A distinct A6NG termination wrapper begins at 0x005D8DBC. The following A6NG initialization routine begins at 0x005D8DE4 and is longer than the older release, with additional diagnostic/error handling."
+  ],
+  "limits": [
+    "The A6NG initialization name is inferred from neighborhood and body correspondence; full semantics remain to review.",
+    "This does not establish whole-release function coverage."
+  ]
+}

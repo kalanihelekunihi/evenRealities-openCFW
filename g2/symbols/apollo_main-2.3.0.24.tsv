@@ -2734,8 +2734,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004BA64A	0x004BA798	334	HUB_ResourceInit	g2-sensor-hub	Strong	2.3.0.24: changed-const from 2.2.10.10 0x004B9772 sim 1.000	d5f771cd69cc5eef7e0d13f74387c2cde37ca1ad666987f0c27661b803b34f6a
 0x004BA798	0x004BA7B0	24	hub_thread_terminate	g2-sensor-hub	Strong	2.3.0.24: moved from 2.2.10.10 0x004B98C0	ce0147f2afac3972cc05215783407c648052f8ed58919e1f518f3bfb6d0656ee
 0x004BA7B0	0x004BA7BA	10	hub_state_enter	g2-sensor-hub	Strong	2.3.0.24: moved from 2.2.10.10 0x004B98D8	9cb612df6ea0b418caded592b45dcbdd6c2a2db39a06cf5b5f04cb6939ee4728
-0x004BA7B0	0x004BA7BA	10	hub_state_exit	g2-sensor-hub	Strong	2.3.0.24: moved from 2.2.10.10 0x004B98E2	9cb612df6ea0b418caded592b45dcbdd6c2a2db39a06cf5b5f04cb6939ee4728
-0x004BA7BA	0x004BA842	136	hub_thread_entry	g2-sensor-hub	Inferred	2.3.0.24: changed from 2.2.10.10 0x004B98EC sim 0.941	153178d0280688ccc1b1529622688dab575688c8d6a58bdfa26deb9b3e047832
+0x004BA7BA	0x004BA7C4	10	hub_state_exit	g2-sensor-hub	Strong	2.3.0.24: reviewed separate ten-byte wrapper and return	3a47c8c7030f0828e7a87f7ae360a73895ccc95caf3ea7fc956553b44dfc3edc
+0x004BA7C4	0x004BA842	126	hub_thread_entry	g2-sensor-hub	Strong	2.3.0.24: entry prologue follows hub_state_exit	5219e8544ba5c2e74f6a2fa75e66cd1ace5bdaa0cd717f4dbb47c6380ae04ae3
 0x004BA842	0x004BA8CC	138	HUB_MessageProcesser	g2-sensor-hub	Inferred	2.3.0.24: changed from 2.2.10.10 0x004B9966 sim 1.000	b5fb8cc22d9c96f85ffbc11fd882a5c11d8e4a18b1dd4fc0765c7885b0f6fc82
 0x004BA8CC	0x004BA8E8	28	hub_msg_send_id8	g2-sensor-hub	Strong	2.3.0.24: moved from 2.2.10.10 0x004B99F0	e54c3f24ef3acf55e59d06cc10263c0266d85106cc0f6198c5482ac25bab9ae5
 0x004BA8E8	0x004BA8F8	16	hub_timer_start	g2-sensor-hub	Strong	2.3.0.24: moved from 2.2.10.10 0x004B9A0C	90cdb972a0cb3edd8312cc5006d79d732e009b8cc52cca296f18aa9e5cbd0903
@@ -7284,9 +7284,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005B1F50	0x005B1F7C	44	am_hal_pdm_interrupt_clear	AmbiqSuite SDK5.1 mcu/apollo510/hal/am_hal_pdm.c	Strong	2.3.0.24: moved from 2.2.10.10 0x005AE8E8	c6660d7c5b572b851bbcd945f399f4bcc0222e426c107c58214792480d91b8a0
 0x005B1F7C	0x005B1FC8	76	am_hal_pdm_interrupt_status_get	AmbiqSuite SDK5.1 mcu/apollo510/hal/am_hal_pdm.c	Strong	2.3.0.24: moved from 2.2.10.10 0x005AE914	5c31cc929966d8b49c16cd6657ea68b5dd2dd0aa934a9e1ca0d483c366e2e14e
 0x005B1FC8	0x005B1FD8	16	am_hal_pdm_dma_get_buffer	AmbiqSuite SDK5.1 mcu/apollo510/hal/am_hal_pdm.c	Strong	2.3.0.24: moved from 2.2.10.10 0x005AE960	f13501c13ef0ebcb116e9a709fb854d41e1df2316242509d7540edf9d9da1f39
-0x005B1FF4	0x005B201C	40	am_devices_mspi_a6ng_term	g2-uled-a6ng	Strong	2.3.0.24: moved from 2.2.10.10 0x005D60DC	2c5b3f060125e38578b4aa559213e062bf73749bb23d507ef638f181115f08a8
 0x005B1FF4	0x005B201C	40	am_devices_mspi_jbd4010_term	g2-uled-jbd4010	Strong	2.3.0.24: moved from 2.2.10.10 0x005AE98C	2c5b3f060125e38578b4aa559213e062bf73749bb23d507ef638f181115f08a8
-0x005B201C	0x005B2050	52	am_devices_mspi_a6ng_init	g2-uled-a6ng	Strong	2.3.0.24: moved-ref from 2.2.10.10 0x005D6104	0950cb07bb2ac1e098bb9ecdf73962c45a02035d31d8cb503a39cc302477ae86
 0x005B201C	0x005B2050	52	am_devices_mspi_jbd4010_init	g2-uled-jbd4010	Strong	2.3.0.24: moved from 2.2.10.10 0x005AE9B4	0950cb07bb2ac1e098bb9ecdf73962c45a02035d31d8cb503a39cc302477ae86
 0x005B2050	0x005B208A	58	jbd4010_vtable_init	g2-uled-jbd4010	Strong	2.3.0.24: moved from 2.2.10.10 0x005AE9E8	a2ff5315ff6b0a4a51af89045299f28bdad2316ffdd47150b0bcf464bdd6dc49
 0x005B208A	0x005B20BA	48	jbd4010_write_command	g2-uled-jbd4010	Strong	2.3.0.24: moved from 2.2.10.10 0x005AEA22	bf024f1020a181302f8848f57e5f52b736da186dd365813843b41f7d1f65a015
@@ -7987,7 +7985,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005D8C74	0x005D8CAE	58	layout4_set_ring_connected	g2/src/apollo-main/ui/a-65-watchface-layout4/dashboard_watchface_layout4.c	Strong	2.3.0.24: moved from 2.2.10.10 0x005D5FD0	04b28ae61da4aaefad4e293482507c9dfa8eabe658dd6607e1c9434a11113e95
 0x005D8CB8	0x005D8CEA	50	layout4_set_ring_battery	g2/src/apollo-main/ui/a-65-watchface-layout4/dashboard_watchface_layout4.c	Strong	2.3.0.24: moved from 2.2.10.10 0x005D6014	cee5117af4c854271367df03054a36eecd2b9d175b2a29d02f7ffe90ffaf7bbb
 0x005D8D70	0x005D8DBC	76	FUN_005d8d70		Unverified	2.3.0.24: added (new-body)	1b346c08e9f67bc799b0bc5da9683e69012ddfd26aef6f6ab023dd39a2a33c10
-0x005D8DE4	0x005D8E8E	170	FUN_005d8de4		Unverified	2.3.0.24: added (new-body)	67a67d77e78650f0346a90c7a8060fd96f9b3a4da897411032e1718ce3453956
+0x005D8DBC	0x005D8DE4	40	am_devices_mspi_a6ng_term	g2-uled-a6ng	Strong	2.3.0.24: reviewed A6NG termination prologue, return, and release neighbor	b7ec9b69a5e3cd49cb3d9668b14c69620e767edb33bbe4e54b479dce6f54dac3
+0x005D8DE4	0x005D8E8E	170	am_devices_mspi_a6ng_init	g2-uled-a6ng	Inferred	2.3.0.24: reviewed A6NG initialization neighbor with extended diagnostics	67a67d77e78650f0346a90c7a8060fd96f9b3a4da897411032e1718ce3453956
 0x005D8E8E	0x005D8EDA	76	am_devices_mspi_hongshi_init	g2-uled-a6ng	Strong	2.3.0.24: moved from 2.2.10.10 0x005D6138	24eb43f3fea968db70d9f7db211d7faf4d9f7851cfbee9f6671d88aab7581002
 0x005D8EDA	0x005D8F28	78	driver_a6ng_write_register	g2-uled-a6ng	Inferred	2.3.0.24: moved from 2.2.10.10 0x005D6184	2f049b7c369dbad75ceed28ca5dc466fab863d1edbb25e2810a472db883a1f66
 0x005D8F28	0x005D8F6A	66	driver_a6ng_read_register	g2-uled-a6ng	Strong	2.3.0.24: moved from 2.2.10.10 0x005D61D2	5c634edea0e820d83719b688e83b41ddc97125f2919fdb24b8a6853f0d93feb0
@@ -9206,9 +9205,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x006092CC	0x006096D8	1036	terminal_fsm_prepare	g2/src/apollo-main/app/C3-terminal-ui/terminal_fsm_prepare_5eae94.c	Inferred	2.3.0.24: changed from 2.2.10.10 0x0060522C sim 0.973	0f02ab97ed461a11b868d934446bb5e75257030c08020853902c69b4c90c3fe1
 0x006096D8	0x006096E2	10	lv_obj_get_style_pad_top	LVGL/src/core/lv_obj_style_gen.h	Inferred	2.3.0.24: moved from 2.2.10.10 0x00605640	c600c43972732fbd7dac339c7f13cbc7fdc0595f9b20e0f23b23e84d26845b09
 0x006096E2	0x006096EC	10	lv_obj_get_style_pad_bottom	LVGL/src/core/lv_obj_style_gen.h	Inferred	2.3.0.24: moved from 2.2.10.10 0x0060564A	3a1f8a5646ee9b907a0e2c0118b619a4c325315bcef1a1131f896e61ea2c034e
-0x006096EC	0x0060971E	50	terminal_pad_all	g2/src/apollo-main/app/C3-terminal-ui/terminal_interrupt_confirm_prepare_5ec446.c	Inferred	2.3.0.24: moved from 2.2.10.10 0x006066A4	61ec476a111fe2e1dcf389b010d5ccdcc44cc91a434a79114dbf1924d048cacb
 0x006096EC	0x0060971E	50	terminal_query_four_margins	g2/src/apollo-main/app/terminal-query/terminal_query_four_margins_5eb2bc.c	Inferred	2.3.0.24: moved from 2.2.10.10 0x00605654	61ec476a111fe2e1dcf389b010d5ccdcc44cc91a434a79114dbf1924d048cacb
-0x0060971E	0x0060973C	30	terminal_initial_image_y	g2/src/apollo-main/app/terminal-reset/terminal_reset_subtree_children_20261016.c	Strong	2.3.0.24: moved from 2.2.10.10 0x0060466C	5096dbcaebb91fec80a80b08f77317a01f8ece8be3dbfccdb2b7f822f2270816
 0x0060971E	0x0060973C	30	terminal_query_indicator_offset	g2/src/apollo-main/app/terminal-query/terminal_query_indicator_5eb322.c	Strong	2.3.0.24: moved from 2.2.10.10 0x00605686	5096dbcaebb91fec80a80b08f77317a01f8ece8be3dbfccdb2b7f822f2270816
 0x0060973C	0x00609752	22	terminal_session_query_count_u8	g2-terminal-ui	Inferred	2.3.0.24: reviewed removed row, found from 2.2.10.10 0x006056A4	671717019709fdcd6f0d49109b591b03cd69e7acbcfc7640df513f2ed0550c2a
 0x006097EC	0x0060985E	114	terminal_query_items_style	g2/src/apollo-main/app/terminal-query/terminal_query_items_style_5eb3c6.c	Inferred	2.3.0.24: changed from 2.2.10.10 0x0060575E sim 1.000	e941d96841d8c4fd6e9f02a9c00d68c1fd9c6513a579f8a059a0ffbe4dcc4b2b

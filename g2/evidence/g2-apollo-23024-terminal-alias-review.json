@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "Terminal UI duplicate-body aliases in genuine stock 2.3.0.24",
+  "image_base": "0x00438000",
+  "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+  "removed_aliases": [
+    {
+      "start": "0x006096EC",
+      "end": "0x0060971E",
+      "name": "terminal_pad_all",
+      "stock_sha256": "61ec476a111fe2e1dcf389b010d5ccdcc44cc91a434a79114dbf1924d048cacb"
+    },
+    {
+      "start": "0x0060971E",
+      "end": "0x0060973C",
+      "name": "terminal_initial_image_y",
+      "stock_sha256": "5096dbcaebb91fec80a80b08f77317a01f8ece8be3dbfccdb2b7f822f2270816"
+    }
+  ],
+  "retained_rows": [
+    {
+      "start": "0x006096EC",
+      "end": "0x0060971E",
+      "name": "terminal_query_four_margins",
+      "stock_sha256": "61ec476a111fe2e1dcf389b010d5ccdcc44cc91a434a79114dbf1924d048cacb"
+    },
+    {
+      "start": "0x0060971E",
+      "end": "0x0060973C",
+      "name": "terminal_query_indicator_offset",
+      "stock_sha256": "5096dbcaebb91fec80a80b08f77317a01f8ece8be3dbfccdb2b7f822f2270816"
+    }
+  ],
+  "review": [
+    "In 2.2.10.10, terminal_pad_all and terminal_query_four_margins have the same instruction and call sequence in separate 50-byte bodies.",
+    "In 2.2.10.10, terminal_initial_image_y and terminal_query_indicator_offset have the same arithmetic/control-flow sequence in separate 30-byte bodies.",
+    "Genuine stock 2.3.0.24 has one body of each size in the query neighborhood; its duplicate symbol rows referenced the exact same start and hash."
+  ],
+  "limits": [
+    "The removed names may remain source-level aliases; this table records one row per shipped body."
+  ]
+}
