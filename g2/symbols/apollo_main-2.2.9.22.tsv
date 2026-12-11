@@ -7196,8 +7196,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005A6050	0x005A609E	78	teleprompt_action_app_resume	g2-teleprompt-fsm	Strong	2.2.9.22: changed-const from 2.2.8.4 0x00592FB2 sim 0.893	1af498fc7900fb2671420a71a67590d3315728d915863282b008659e1162b103
 0x005A609E	0x005A612C	142	FUN_00593008		Unverified	2.2.9.22: changed from 2.2.8.4 0x00593040 sim 0.608	7821e5dceb39a15ad37d4346a4e5da9460647b780c8f130e6b2190a823f1ac46
 0x005A612C	0x005A624A	286	teleprompt_action_file_list	g2-teleprompt-fsm	Inferred	2.2.9.22: changed from 2.2.8.4 0x0059308E sim 0.460	c47c975f00a948af976914b5e1d3e312d9350d2c9b4d501145f89c3ddab57a1c
-0x005A624A	0x005A62F0	166	teleprompt_action_page_data	g2-teleprompt-fsm	Inferred	2.2.9.22: changed from 2.2.8.4 0x005930E8 sim 1.000	e4cc62a38a659112c5849f73b5648c958e49a1aeb232c9e12f021c7209bc096f
-0x005A62F0	0x005A632C	60	FUN_00593156		Unverified	2.2.9.22: moved from 2.2.8.4 0x0059318E	e935a3d64a6040722a820ce86525009387204709ec3f5040d2e6052b23cd61ed
+0x005A624A	0x005A6344	250	teleprompt_action_page_data	g2-teleprompt-fsm	Inferred	2.2.9.22: reviewed whole action span; 0x005A62F0 is an interior arithmetic block	99128ed247b69cbe6f39cd02ee1e7172912b78d8784a3b7071388cb3230e40b8
 0x005A6344	0x005A64D0	396	teleprompt_action_ai_sync	g2-teleprompt-fsm	Inferred	2.2.9.22: changed from 2.2.8.4 0x005931CA sim 0.871	87115ced702da9986fcb119782369447ca8f47484769b394cac4b94f7b6dceaf
 0x005A64D0	0x005A659C	204	teleprompt_action_scroll_sync	g2-teleprompt-fsm	Inferred	2.2.9.22: changed from 2.2.8.4 0x00593338 sim 0.814	7f4326695605f804c07a0bea6019b9d2c1e1d70d638c403ae4636cae47f88ef8
 0x005A659C	0x005A65EC	80	FUN_005a659c		Unverified	2.2.9.22: added (new-body)	f67eb56ee1af6479f9f855ed9b48a4b4b49191d6d09921057b3eb98395a8c1da

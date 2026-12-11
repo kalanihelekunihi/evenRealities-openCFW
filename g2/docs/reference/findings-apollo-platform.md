@@ -331,6 +331,12 @@ The 2.2.8.4 `teleprompt_action_page_data` function spans
 interior arithmetic; the function returns at `0x005931C8`.
 [2.2.8.4 page-data action boundary review](../../evidence/g2-apollo-2284-page-data-action-boundary-review.json)
 
+In 2.2.9.22, the corresponding changed action spans
+`0x005A624A..0x005A6344`. The maintained split at `0x005A62F0`
+was interior arithmetic; the function returns at `0x005A632A`
+before its data tail.
+[2.2.9.22 page-data action span review](../../evidence/g2-apollo-22922-page-data-action-span-review.json)
+
 In 2.2.8.4, `layout1_refresh_kind3_slots` spans
 `0x005BEC06..0x005BEC34`; `layout1_set_ble_connected` then spans
 `0x005BEC34..0x005BEDA4`, including its data tail. The maintained

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.9.22 Apollo teleprompt page-data action full span",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x005A624A",
+    "end": "0x005A6344",
+    "name": "teleprompt_action_page_data",
+    "confidence": "Inferred",
+    "stock_sha256": "99128ed247b69cbe6f39cd02ee1e7172912b78d8784a3b7071388cb3230e40b8"
+  },
+  "review": [
+    "The maintained 0x005A62F0 start is an interior multiplication and range-check block that uses registers and stack state established by the prologue at 0x005A624A.",
+    "The body returns with a pop through pc at 0x005A632A. Bytes from 0x005A632C to the next independent prologue at 0x005A6344 are a data tail and remain within the reviewed stock span.",
+    "The prior 2.2.8.4 teleprompt_action_page_data body starts at 0x005930E8; the new body changed and its behavioral name remains inferred."
+  ],
+  "limits": [
+    "This span correction does not establish complete pseudocode or C source.",
+    "Source-only simulator boot and hardware behavior are not established."
+  ]
+}
