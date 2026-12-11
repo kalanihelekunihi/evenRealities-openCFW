@@ -1,0 +1,72 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 62
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return and branch paths; full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        48352,
+        48356
+      ],
+      "return_address": "0x30e0e0",
+      "runtime_span": [
+        "0x30e0e0",
+        "0x30e0e4"
+      ],
+      "sha256": "61c63fee772f19ed6286f95753e01ac35f1c0666f71adca78712f944857d2932"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        48356,
+        48360
+      ],
+      "return_address": "0x30e0e4",
+      "runtime_span": [
+        "0x30e0e4",
+        "0x30e0e8"
+      ],
+      "sha256": "f37fb3ac4bc76e8f3d9f0075519af0991c40995e1398ec6f01151886244c79ed"
+    },
+    {
+      "candidate_bytes": 54,
+      "instruction_count": 12,
+      "record3_span": [
+        48360,
+        48414
+      ],
+      "return_address": "0x30e11c",
+      "runtime_span": [
+        "0x30e0e8",
+        "0x30e11e"
+      ],
+      "sha256": "61b224499dd854385c985875735c35e7234fef97ebd7a35a21c23da9572746a7"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
