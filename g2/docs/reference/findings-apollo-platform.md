@@ -456,6 +456,12 @@ two were omitted from the maintained table; all three now have
 stock-hashed ranges with their data tails preserved.
 [2.2.10.10 BLE security-neighbor review](../../evidence/g2-apollo-221010-ble-security-neighbor-review.json)
 
+The 2.2.10.10 UX peer-adjacent aggregate
+`0x0047EF50..0x0047F1B0` contained five separate functions. Each
+now has its own stock-hashed range based on an entry prologue and
+terminal return. Their semantic names remain unresolved.
+[2.2.10.10 UX peer-adjacent boundary review](../../evidence/g2-apollo-221010-ux-peer-adjacent-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

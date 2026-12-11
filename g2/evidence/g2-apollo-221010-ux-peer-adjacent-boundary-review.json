@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "scope": "Five function boundaries inside the 2.2.10.10 UX peer-adjacent aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x0047EF50",
+    "end": "0x0047F1B0",
+    "name": "FUN_0047dcb4",
+    "stock_sha256": "791a36722f8e54933859aeb74e931c3a30b2b75f18aeb185ccc920657695f136"
+  },
+  "spans": [
+    {
+      "start": "0x0047EF50",
+      "end": "0x0047EFC8",
+      "return_at": "0x0047EFC6",
+      "stock_sha256": "67c263580022262fbb2ce502253f906bddb9f06247c2aa23f9eb63fdeec7bdf8"
+    },
+    {
+      "start": "0x0047EFC8",
+      "end": "0x0047F000",
+      "return_at": "0x0047EFFE",
+      "stock_sha256": "67b27f77620b7f4d46ff10b9d9737becc056c61f4ca86ec285af710bdfc14b61"
+    },
+    {
+      "start": "0x0047F000",
+      "end": "0x0047F044",
+      "return_at": "0x0047F042",
+      "stock_sha256": "1a016ab40f0f4448b8101dd4ca9c9b904b8d9171b897c1c81e611500e3fe55f4"
+    },
+    {
+      "start": "0x0047F044",
+      "end": "0x0047F108",
+      "return_at": "0x0047F106",
+      "stock_sha256": "f5e778d98c3b597d2eb7384899865a79de5532e3b53a89df8a820f3803217bb4"
+    },
+    {
+      "start": "0x0047F108",
+      "end": "0x0047F1B0",
+      "return_at": "0x0047F1AE",
+      "stock_sha256": "e5564008f289a247ff3d7e38f296536a5367c8622d396438e45b90e98618de1d"
+    }
+  ],
+  "review": [
+    "All five starts have independent Thumb push prologues and terminal pops to PC at the recorded addresses.",
+    "The maintained aggregate 0x0047EF50..0x0047F1B0 covered all five. The heuristic port began only at 0x0047F000 and split again at 0x0047F108, missing the earlier two functions and the 0x0047F044 entry.",
+    "The final function ends immediately before UX_SendBLEStatusToPeer at 0x0047F1B0."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local boundary correction does not establish whole-image function or pseudocode completeness."
+  ]
+}

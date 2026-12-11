@@ -1620,7 +1620,11 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0047ED70	0x0047ED8A	26	Thread_MsgTransport3TxByBle	thread_ble_msgtx.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DAD4	ce53a6022e3d938b8c192f7c2f66c85dc8f5672e9a01757c0208fd2a2f0a047d
 0x0047ED8A	0x0047EDF2	104	Thread_MsgEfsTxByBle	thread_ble_msgtx.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DAEE	190fbe428764df771ac5c808bae93fab3f5dfa4a5b59a04d17a7ad138ec83b86
 0x0047EDFC	0x0047EE64	104	Thread_MsgEfsNotifyByBle	thread_ble_msgtx.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DB60	093bbe45ab1457906831df67637afee95f04c44eb80c3debddb97966c6366a5c
-0x0047EF50	0x0047F1B0	608	FUN_0047dcb4		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0047DCB4	791a36722f8e54933859aeb74e931c3a30b2b75f18aeb185ccc920657695f136
+0x0047EF50	0x0047EFC8	120	FUN_0047ef50		Unverified	2.2.10.10: split UX peer-adjacent aggregate at reviewed prologue and return	67c263580022262fbb2ce502253f906bddb9f06247c2aa23f9eb63fdeec7bdf8
+0x0047EFC8	0x0047F000	56	FUN_0047efc8		Unverified	2.2.10.10: split UX peer-adjacent aggregate at reviewed prologue and return	67b27f77620b7f4d46ff10b9d9737becc056c61f4ca86ec285af710bdfc14b61
+0x0047F000	0x0047F044	68	FUN_0047f000		Unverified	2.2.10.10: split UX peer-adjacent aggregate at reviewed prologue and return	1a016ab40f0f4448b8101dd4ca9c9b904b8d9171b897c1c81e611500e3fe55f4
+0x0047F044	0x0047F108	196	FUN_0047f044		Unverified	2.2.10.10: split UX peer-adjacent aggregate at reviewed prologue and return	f5e778d98c3b597d2eb7384899865a79de5532e3b53a89df8a820f3803217bb4
+0x0047F108	0x0047F1B0	168	FUN_0047f108		Unverified	2.2.10.10: split UX peer-adjacent aggregate at reviewed prologue and return	e5564008f289a247ff3d7e38f296536a5367c8622d396438e45b90e98618de1d
 0x0047F1B0	0x0047F1F6	70	UX_SendBLEStatusToPeer	g2-ux-system	Strong	2.2.10.10: moved from 2.2.9.22 0x0047DF14	23f43c8f0fd57c0ecd0fc3dbf0ed7d62c9c767a5c4c600e66b80f40f494c097b
 0x0047F1F6	0x0047F248	82	UX_SendRingStatusToPeer	g2-ux-system	Inferred	2.2.10.10: moved from 2.2.9.22 0x0047DF5A	5496b1a0083976475b4be3871618e6b0242869962eb67cf6e188534458673472
 0x0047F248	0x0047F280	56	UX_SendRingQueryToPeer	g2-ux-system	Inferred	2.2.10.10: moved from 2.2.9.22 0x0047DFAC	e850a50b9c74d7eab3436908054da78cefc9c4cb13a52ffa9362f5f1df8be4f8
