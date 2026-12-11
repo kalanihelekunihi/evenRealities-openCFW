@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Correct truncated MSPI blocking transfer boundary and account for adjacent literal in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "boundary_correction": {
+    "entry": "0x004262E0",
+    "previous_symbol_end": "0x004263E0",
+    "corrected_end": "0x0042644C",
+    "previous_bytes": 256,
+    "corrected_bytes": 364,
+    "reason": "The previous end is in the active instruction stream; the body continues through 0x00426448 POP.W to PC.",
+    "prior_256_byte_source_qualification": "requires_reassessment"
+  },
+  "routine": {
+    "start": "0x004262E0",
+    "end_exclusive": "0x0042644C",
+    "bytes": 364,
+    "sha256": "91c3b42f59f32e97e91133a7c66234488e6b0076c4dd4362a0ed7dd9d56492e3",
+    "sequential_thumb_mclass_instructions": 130,
+    "first_instruction": "0x004262E0 push.w {r2, r3, r4, r5, r6, r7, r8, lr}",
+    "terminal_instruction": "0x00426448 pop.w {r1, r2, r4, r5, r6, r7, r8, pc}"
+  },
+  "following_literal": {
+    "start": "0x0042644C",
+    "end_exclusive": "0x00426450",
+    "bytes": 4,
+    "bytes_hex": "0000ff1f",
+    "value": "0x1FFF0000",
+    "direct_load": "0x004257BC LDR.W"
+  },
+  "limits": [
+    "The prior source qualification covered only 256 bytes and must be rechecked against the full 364-byte stock body.",
+    "The adjacent word is directly loaded at 0x004257BC; its semantic role and other consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
