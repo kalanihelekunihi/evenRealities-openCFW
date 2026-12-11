@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Correct split historical symbol boundary for locked Apollo bootloader MSPi setup routine",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "corrected_routine": {
+    "start": "0x00420254",
+    "end_exclusive": "0x00420476",
+    "bytes": 546,
+    "sha256": "a3c3fab2d311bebbeb0a655aca6ee81a0afaf790008ca5bd11f23b05802bcb94",
+    "sequential_thumb_mclass_instructions": 191,
+    "first_instruction": "0x00420254 push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+    "terminal_instruction": "0x00420472 pop.w {r4, r5, r6, r7, r8, sb, pc}",
+    "internal_bl_sites": [
+      {
+        "address": "0x0042029A",
+        "bytes_hex": "04f0defb",
+        "instruction": "BL 0x00424A5A",
+        "role": "internal call site, not a standalone routine"
+      },
+      {
+        "address": "0x004202EE",
+        "bytes_hex": "04f0fffb",
+        "instruction": "BL 0x00424AF0",
+        "role": "internal call site, not a standalone routine"
+      },
+      {
+        "address": "0x0042032E",
+        "bytes_hex": "04f059fc",
+        "instruction": "BL 0x00424BE4",
+        "role": "internal call site, not a standalone routine"
+      },
+      {
+        "address": "0x0042033E",
+        "bytes_hex": "04f051fc",
+        "instruction": "BL 0x00424BE4",
+        "role": "internal call site, not a standalone routine"
+      }
+    ]
+  },
+  "prior_symbol_end": "0x0042029A",
+  "historical_ghidra_split": {
+    "census": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "entry_0x00420254_body_end": "0x0042029A",
+    "entry_0x0042029A_is_internal_bl": true
+  },
+  "limits": [
+    "The four internal BL sites are retained in this evidence record; their former four-byte rows are removed from the function symbol table.",
+    "The corrected body boundary does not qualify any source implementation or establish byte-identical rebuilding.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
