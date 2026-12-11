@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "Three separate 2.2.10.10 BLE security-event neighbor functions",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x00475908",
+    "end": "0x00475988",
+    "name": "FUN_00474688"
+  },
+  "spans": [
+    {
+      "start": "0x00475908",
+      "end": "0x00475988",
+      "return_at": "0x00475986",
+      "name": "FUN_00475908",
+      "stock_sha256": "6be6dba61315771cf8823acfc7487ae9dc0daf8abd89f11cf09598b7f44d3d53"
+    },
+    {
+      "start": "0x00475988",
+      "end": "0x0047599C",
+      "return_at": "0x0047598E",
+      "name": "FUN_00475988",
+      "stock_sha256": "31d4bb45755bfe8ef17f884089e082dad948ba7243ea69c73417a8d10d9564a1"
+    },
+    {
+      "start": "0x0047599C",
+      "end": "0x00475A30",
+      "return_at": "0x00475A1C",
+      "name": "FUN_0047599c",
+      "stock_sha256": "16c5c1d60e4d502d4cf53be35f7bb60fbad76f05b92a698c96905107a87126e7"
+    }
+  ],
+  "review": [
+    "0x00475908 has a push prologue and returns at 0x00475986; the old-address-derived name does not establish semantics.",
+    "0x00475988 is a eight-byte leaf setter ending in BX LR at 0x0047598E. Bytes through 0x0047599C are retained as the following data/alignment tail.",
+    "0x0047599C has its own push prologue and return at 0x00475A1C, followed by a data tail through the next handler at 0x00475A30."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local correction does not establish whole-image function or pseudocode completeness."
+  ]
+}

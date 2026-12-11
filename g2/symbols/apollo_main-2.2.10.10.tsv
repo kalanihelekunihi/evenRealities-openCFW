@@ -1420,7 +1420,9 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00475828	0x00475830	8	ble_ota_mode_set	g2-app-ble-peripheral	Strong	2.2.10.10: BLE event/connection region boundary reviewed at prologue or leaf entry and return	1cef1c8ee6d2fb5f4c5149ab4a537f2b77f9cbb77a2b40a62d068d83fd2ffee1
 0x00475830	0x00475848	24	ble_ota_mode_get	g2-app-ble-peripheral	Strong	2.2.10.10: BLE event/connection region boundary reviewed at prologue or leaf entry and return	e46f52a65036b1f1fc53dc710651dcfc11646b3de4da3e899c6d2a1b3f7fd692
 0x00475850	0x00475908	184	APP_SlaveStartSecurityRequestEvent	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x004745F0 sim 0.824	686956d8f8e24cf190467f5514acbcb23be041148328ec7f19be9f112d3b59ce
-0x00475908	0x00475988	128	FUN_00474688		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x00474688	6be6dba61315771cf8823acfc7487ae9dc0daf8abd89f11cf09598b7f44d3d53
+0x00475908	0x00475988	128	FUN_00475908		Unverified	2.2.10.10: reviewed BLE security-event neighbor entry and return	6be6dba61315771cf8823acfc7487ae9dc0daf8abd89f11cf09598b7f44d3d53
+0x00475988	0x0047599C	20	FUN_00475988		Unverified	2.2.10.10: reviewed BLE security-event neighbor entry and return	31d4bb45755bfe8ef17f884089e082dad948ba7243ea69c73417a8d10d9564a1
+0x0047599C	0x00475A30	148	FUN_0047599c		Unverified	2.2.10.10: reviewed BLE security-event neighbor entry and return	16c5c1d60e4d502d4cf53be35f7bb60fbad76f05b92a698c96905107a87126e7
 0x00475A30	0x00475AAC	124	APP_BleSlaveWaitSecurityRequestEvt	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x004747CC sim 0.902	7f863326412ccbb991517038dbcf81e5d6f06a46cbe05ea2cfd1dda6e64c56be
 0x00475AAC	0x00475B38	140	FUN_0047483c		Unverified	2.2.10.10: changed from 2.2.9.22 0x0047483C sim 0.800	3270aa2963ecab105f6b19b99efb447443ec734d320d07c4cd96154627df9e98
 0x00475B38	0x00475BA8	112	APP_BleSlaveDisconnect	g2-app-ble-peripheral	Inferred	2.2.10.10: changed from 2.2.9.22 0x004748C0 sim 0.977	ec665974d00147dc4508ecf1a086d3937c06cde985bf505c4db1ba2dadf5d779

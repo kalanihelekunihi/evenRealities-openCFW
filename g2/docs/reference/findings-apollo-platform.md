@@ -450,6 +450,12 @@ prologues or leaf entries, returns, and intervening data now bound
 seventeen stock-hashed ranges; most names remain address-based.
 [2.2.10.10 BLE event boundary review](../../evidence/g2-apollo-221010-ble-event-boundary-review.json)
 
+The following 2.2.10.10 security-event region has three separate
+entries at `0x00475908`, `0x00475988`, and `0x0047599C`. The latter
+two were omitted from the maintained table; all three now have
+stock-hashed ranges with their data tails preserved.
+[2.2.10.10 BLE security-neighbor review](../../evidence/g2-apollo-221010-ble-security-neighbor-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
