@@ -1,0 +1,60 @@
+{
+  "basis": [
+    "The ARC instructions decode contiguously through the common return and final branch back into the same routine; major internal branch targets are checked.",
+    "The symbol ledger and existing C identify this baseband PDU filter policy routine; the source comment ends eight bytes early."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "candidate_code_bytes_per_view": 588
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_caller": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_pawr_decode_31e84c.c",
+      "sha256": "0489f1be661c8d6874f7d4419893cbc092200377c183e22878f7a51d2af8cfe5"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "Candidate code only; whole-artifact pseudocode review and C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 588,
+      "common_return": "checked_leave_s",
+      "final_branch_target": "0x3035be",
+      "instruction_count": 200,
+      "record3_span": [
+        4100,
+        4688
+      ],
+      "runtime_span": [
+        "0x303404",
+        "0x303650"
+      ],
+      "sha256": "abb8d94494e8776965fdca5f2db5d7bd125f0d05f1650c6809f9273745f030e9"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
