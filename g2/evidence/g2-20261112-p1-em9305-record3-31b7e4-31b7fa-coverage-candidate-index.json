@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-447/001/receipt.json",
+      "sha256": "5fc1f1423131cacebf52738e0bf8dd9b4aa561a100f5503516233b2681a435f3"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-447/001/classify.py",
+      "sha256": "1e0bda797cc624b2b8de7134741b43a7d97370ca58b54df1ac0954bbbb8f2da4"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-447/001/coverage-draft.jsonl",
+      "sha256": "270dcf2d282e4b19fe8dbfac34adf975d5f7348fe2646752ecdd374a60cec84c"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-31b7e4-31b7fa-bounded.json",
+      "sha256": "f0a02389a7e3184d1c7096032f529b5179c8aa3aa414cbf0bab7afde6d11f513"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-31b7e4-31b7fa-001/001/reproduce.py",
+      "sha256": "cba054baaf00ce57801279f326790f90b3019fed2dd0341b079472df178c9acb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "new_code_candidate_bytes_per_view": 22,
+    "record3_code_candidate_bytes_total": 89494,
+    "rows": 3851
+  },
+  "limits": [
+    "Candidate extent uses contiguous ARC decoding and observed terminal indirect transfer; full pseudocode and runtime target remain unreviewed.",
+    "The indirect jump target is read from 0x8027fc at runtime and remains unresolved; the padding NOP at 0x31b7fa is excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ARC application indirect dispatch routine from 0x31b7e4 to 0x31b7fa with two-view coverage draft 447.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
