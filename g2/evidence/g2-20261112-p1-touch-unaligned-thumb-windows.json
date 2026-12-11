@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Non-word-aligned four-byte windows in locked touch raw bytes that resemble odd Thumb pointers into the mapped image",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "raw_bytes": 34432,
+    "runtime_base": "0x00003300",
+    "runtime_end_exclusive": "0x0000B980"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/touch/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "a53692ad327c4d96e08047b502fcb18e34731790ae4d6651620de3797fad3330"
+  },
+  "method": "At every raw byte offset modulo four nonzero, decode little-endian u32; retain odd values within [0x3300,0xB980); annotate historical body-span source membership and exact historical entry targets.",
+  "rows": [
+    {
+      "raw_offset": "0x03853",
+      "runtime_source": "0x00006B53",
+      "window_bytes_hex": "235b0000",
+      "odd_thumb_value": "0x00005B23",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x03850",
+          "bytes_hex": "39d18423"
+        },
+        {
+          "raw_offset": "0x03854",
+          "bytes_hex": "5b000022"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x05143",
+      "runtime_source": "0x00008443",
+      "window_bytes_hex": "e73a0000",
+      "odd_thumb_value": "0x00003AE7",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [
+        "000082e0"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x05140",
+          "bytes_hex": "0093b1e7"
+        },
+        {
+          "raw_offset": "0x05144",
+          "bytes_hex": "3a000021"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x05229",
+      "runtime_source": "0x00008529",
+      "window_bytes_hex": "d1350000",
+      "odd_thumb_value": "0x000035D1",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [
+        "000082e0"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x05228",
+          "bytes_hex": "b5d13500"
+        },
+        {
+          "raw_offset": "0x0522C",
+          "bytes_hex": "0028ead1"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x05423",
+      "runtime_source": "0x00008723",
+      "window_bytes_hex": "43b60000",
+      "odd_thumb_value": "0x0000B643",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [
+        "00008680"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x05420",
+          "bytes_hex": "96085e43"
+        },
+        {
+          "raw_offset": "0x05424",
+          "bytes_hex": "b600009b"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x06BFA",
+      "runtime_source": "0x00009EFA",
+      "window_bytes_hex": "03400000",
+      "odd_thumb_value": "0x00004003",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x06BF8",
+          "bytes_hex": "18000340"
+        },
+        {
+          "raw_offset": "0x06BFC",
+          "bytes_hex": "00000340"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x071D5",
+      "runtime_source": "0x0000A4D5",
+      "window_bytes_hex": "4bad0000",
+      "odd_thumb_value": "0x0000AD4B",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [
+        "0000a444"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x071D4",
+          "bytes_hex": "134bad00"
+        },
+        {
+          "raw_offset": "0x071D8",
+          "bytes_hex": "0022ea50"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x07EF9",
+      "runtime_source": "0x0000B1F9",
+      "window_bytes_hex": "01800000",
+      "odd_thumb_value": "0x00008001",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x07EF8",
+          "bytes_hex": "02018000"
+        },
+        {
+          "raw_offset": "0x07EFC",
+          "bytes_hex": "00600f00"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0812F",
+      "runtime_source": "0x0000B42F",
+      "window_bytes_hex": "87530000",
+      "odd_thumb_value": "0x00005387",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0812C",
+          "bytes_hex": "00010187"
+        },
+        {
+          "raw_offset": "0x08130",
+          "bytes_hex": "53000000"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0814B",
+      "runtime_source": "0x0000B44B",
+      "window_bytes_hex": "87520000",
+      "odd_thumb_value": "0x00005287",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x08148",
+          "bytes_hex": "00000187"
+        },
+        {
+          "raw_offset": "0x0814C",
+          "bytes_hex": "52000000"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x08167",
+      "runtime_source": "0x0000B467",
+      "window_bytes_hex": "87510000",
+      "odd_thumb_value": "0x00005187",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x08164",
+          "bytes_hex": "00000187"
+        },
+        {
+          "raw_offset": "0x08168",
+          "bytes_hex": "51000000"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x08183",
+      "runtime_source": "0x0000B483",
+      "window_bytes_hex": "87530000",
+      "odd_thumb_value": "0x00005387",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x08180",
+          "bytes_hex": "00010187"
+        },
+        {
+          "raw_offset": "0x08184",
+          "bytes_hex": "53000000"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0819F",
+      "runtime_source": "0x0000B49F",
+      "window_bytes_hex": "87520000",
+      "odd_thumb_value": "0x00005287",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0819C",
+          "bytes_hex": "00000187"
+        },
+        {
+          "raw_offset": "0x081A0",
+          "bytes_hex": "52000000"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x081BB",
+      "runtime_source": "0x0000B4BB",
+      "window_bytes_hex": "87510000",
+      "odd_thumb_value": "0x00005187",
+      "target_is_historical_function_entry": false,
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x081B8",
+          "bytes_hex": "00000187"
+        },
+        {
+          "raw_offset": "0x081BC",
+          "bytes_hex": "51000000"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "unaligned_odd_in_image_windows": 13,
+    "historical_function_entry_targets": 0,
+    "source_in_historical_body_span": 4,
+    "six_regular_28_byte_record_windows": 6
+  },
+  "regular_record_observation": {
+    "raw_source_offsets": [
+      "0x0812F",
+      "0x0814B",
+      "0x08167",
+      "0x08183",
+      "0x0819F",
+      "0x081BB"
+    ],
+    "stride_bytes": 28,
+    "repeated_odd_values": [
+      "0x00005387",
+      "0x00005287",
+      "0x00005187"
+    ]
+  },
+  "limits": [
+    "These are candidate windows only; aligned, encoded, computed, transformed and external references are outside this scan.",
+    "Historical function-entry absence does not prove an odd value is not executable code; the six regular records require consumer analysis.",
+    "No nested-image exclusion, transfer-route closure, canonical admission or G1 claim."
+  ]
+}
