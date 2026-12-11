@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Current emulator stock 2.2.6.10 Apollo main application-entry baseline",
+  "locked_ota": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+    "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+  },
+  "application": {
+    "bytes": 3523364,
+    "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+    "initial_sp": "0x2007FB00",
+    "reset_handler": "0x005E4233"
+  },
+  "itcm": {
+    "bytes": 24,
+    "sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+    "extraction": "g2emu.scatter extract-itcm from locked headerless main image"
+  },
+  "simulator": {
+    "repo": "/Users/kalani/Repo/g2-firmware-emulator",
+    "renode_dll_sha256": "8abfa96c8fefd282ef953b1afb9e136bd19751e6b96dc79a80733e4fe4980133",
+    "profile_sha256": {
+      "boot.resc": "c742db437bd62273e621275c888127aa7773070dfa4267417ee5578cf2861b22",
+      "controller.resc": "02d54dd8b99e23b0a0e330d663756d97d39762241c7e4b47ca0e4c6393ddcb90",
+      "display.resc": "72a2731d7311fba14988deb7b6f050a54cfb231b6f230e93335812b943da11af",
+      "run.resc": "48722c7e85e34bc86a5c9465d44ad617b0ed03bb556daddc0a516b5f2c792e5b"
+    },
+    "command": "dotnet Renode.dll --disable-gui --console --plain run.resc; script includes display.resc, emulation RunFor \"3\", CPU PC/SP/ExecutedInstructions, quit",
+    "console_log_sha256": "dbe2bc56f29f14e69ecb2cc1f7d1b44dbab022be9016abf72db5e514c390e9e0"
+  },
+  "observed": {
+    "exit_code": 0,
+    "virtual_seconds": 3,
+    "pc": "0x0044ADFA",
+    "sp": "0x200600E8",
+    "executed_instructions_hex": "0x0000000004ADF343",
+    "ble_advertising_enable_packet": "010A200101",
+    "latched_display_frames": 2,
+    "display_frame_sha256": "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492",
+    "renode_error_lines": 0
+  },
+  "limits": [
+    "The emulator boot profile starts the stock Apollo main application with a decoded ITCM overlay and synthetic peripherals; it does not execute the stock bootloader, secure ROM, or all other payloads.",
+    "The emulator checkout had unrelated dirty changes; this is a current local baseline, not a clean-revision qualification.",
+    "No C source rebuild, whole-bundle boot, canonical G1 admission, or release tag is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
