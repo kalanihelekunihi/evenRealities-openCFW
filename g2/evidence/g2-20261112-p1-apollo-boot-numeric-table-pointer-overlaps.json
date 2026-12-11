@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Eight unaligned pointer-pattern windows crossing a repeated numeric sequence in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "prior_sweep": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "observations": {
+    "raw_numeric_sequence_span": [146776, 146840],
+    "runtime_numeric_sequence_span": ["0x00433D58", "0x00433D98"],
+    "unaligned_hit_offsets": [146783, 146787, 146799, 146803, 146815, 146819, 146831, 146835],
+    "each_matched_le32": "0x00420000",
+    "each_hit_alignment_modulo_4": 3,
+    "aligned_words_hex": ["0x00000019", "0x0000001A", "0x00004200", "0x00004200", "0x00000022", "0x00000023", "0x00004200", "0x00004200", "0x0000002F", "0x00000030", "0x00004200", "0x00004200", "0x00000016", "0x00000017", "0x00004200", "0x00004200"],
+    "nearby_reference": "Inline descriptor word at raw 0xA6E4 is 0x00433D28. At 0x0041A6B4 ADR selects that descriptor at 0x0041A6DC; 0x0041A6B6 sets its length to 28 bytes before 0x0041A6BA calls 0x0041B218.",
+    "interpretation": "All eight matches start at the fourth byte of an aligned numeric word and cross into the next word. The repeated 0x00004200 fields explain the pointer-like LE32 pattern locally; this is a numeric-data candidate, not eight separate stored pointer words."
+  },
+  "limits": [
+    "The nearby descriptor points to 0x00433D28, not directly to the numeric sequence; its consumer and any computed traversal remain unresolved.",
+    "This bounded byte-pattern explanation does not establish the semantic schema of the sequence or complete bootloader nested-image discovery.",
+    "No canonical pointer accounting edit or G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
