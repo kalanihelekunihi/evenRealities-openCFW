@@ -580,9 +580,14 @@ correlation is inferred and does not prove byte-identical C output.
 The 2.3.2.14 flush region moved to `0x0043CFC2..0x0043D410`.
 Twelve Thumb entries replace four broad candidates and the intervening
 gaps. Eleven follow the prior release's flush routine order; the new
-22-byte entry at `0x0043CFC2` calls the urgent flush kick but has no
-established source role. It remains anonymous.
+22-byte entry at `0x0043CFC2` calls the urgent flush kick.
 [2.3.2.14 compressed-log flush split](../../evidence/g2-apollo-23214-compress-log-flush-split.json)
+
+The new entry is a startup one-shot request: `_thread_manager` calls
+it at `0x004DD5E6`; it tests RAM byte `0x20078605`, sets that byte
+once, and calls the urgent flush kick. Its semantic symbol is inferred
+from stock instructions; source C remains unproven.
+[2.3.2.14 initial flush request](../../evidence/g2-apollo-23214-initial-flush-once.json)
 
 In 2.2.6.10 through 2.2.8.4, the nearby apparent gaps at
 `0x0043C758..0x0043C7CC`, `0x0043D0E0..0x0043D144`, and

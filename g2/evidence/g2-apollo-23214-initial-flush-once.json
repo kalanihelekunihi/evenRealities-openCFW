@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "scope": "2.3.2.14 stock Apollo startup one-shot compressed-log flush request",
+  "release": "2.3.2.14",
+  "image_base": "0x00438000",
+  "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+  "function": {
+    "start": "0x0043CFC2",
+    "end": "0x0043CFD8",
+    "name": "compress_log_request_initial_flush_once_43cfc2",
+    "stock_sha256": "c3ace6d788f669886061d8c49fd7ce8e5f45f73a1013e659f7abba7fdba7cb8f",
+    "instructions": [
+      {
+        "address": "0x0043CFC2",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      {
+        "address": "0x0043CFC4",
+        "mnemonic": "ldr.w",
+        "operands": "r1, [pc, #0x710]"
+      },
+      {
+        "address": "0x0043CFC8",
+        "mnemonic": "ldrb",
+        "operands": "r0, [r1]"
+      },
+      {
+        "address": "0x0043CFCA",
+        "mnemonic": "cmp",
+        "operands": "r0, #0"
+      },
+      {
+        "address": "0x0043CFCC",
+        "mnemonic": "bne",
+        "operands": "#0x43cfd6"
+      },
+      {
+        "address": "0x0043CFCE",
+        "mnemonic": "movs",
+        "operands": "r0, #1"
+      },
+      {
+        "address": "0x0043CFD0",
+        "mnemonic": "strb",
+        "operands": "r0, [r1]"
+      },
+      {
+        "address": "0x0043CFD2",
+        "mnemonic": "bl",
+        "operands": "#0x43d1d8"
+      },
+      {
+        "address": "0x0043CFD6",
+        "mnemonic": "pop",
+        "operands": "{r0, pc}"
+      }
+    ]
+  },
+  "state_literal": {
+    "literal_address": "0x0043D6D8",
+    "value": "0x20078605",
+    "occurrences_in_image": 1
+  },
+  "direct_callsite": {
+    "address": "0x004DD5E6",
+    "container": "_thread_manager",
+    "instruction": "bl #0x43cfc2"
+  },
+  "interpretation": "If the state byte is zero, set it to one and call the urgent flush kick at 0x0043D1D8; otherwise return. Called during thread-manager startup.",
+  "limits": [
+    "Semantic name is inferred from the stock instructions; no C source claim.",
+    "A scanned direct BL caller does not close all computed call routes or global image coverage."
+  ]
+}
