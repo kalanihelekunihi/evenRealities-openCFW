@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Missing direct-called Thumb entry before existing 0x0041A65C routine in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "routine": {
+    "start": "0x0041A648",
+    "end_exclusive": "0x0041A65C",
+    "bytes": 20,
+    "sha256": "88fc734f91a9595fff96effb708c9b8e593b6bca403cf1590ec754ecb851c862",
+    "sequential_thumb_mclass_instructions": 9,
+    "first_instruction": "0x0041A648 push {r4, lr}",
+    "terminal_instruction": "0x0041A65A pop {r4, pc}",
+    "incoming_direct_bl": "0x0041A688",
+    "following_existing_symbol": "0x0041A65C"
+  },
+  "limits": [
+    "The entry has a direct BL caller and a complete Thumb body to POP PC. Global call closure and behavior remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
