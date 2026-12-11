@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-172/001/receipt.json",
+      "sha256": "1131ee96e80a117040f53f905f2b74b89f2af519ca0853051e7626d65e7d3e78"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-172/001/classify.py",
+      "sha256": "740f0f592191877fc66fb466f883f7969de886167fce9bc8a7ccbf1540557509"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-172/001/coverage-draft.jsonl",
+      "sha256": "f0249391df3b0e401edbe2150c05e2e5410b1ad3cc41f384fd774c0abeb9262e"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-30c944-30ca1c-bounded.json",
+      "sha256": "9a82541e9c7fe6c0a61e594fb802c8412df038a11025444603c15b29c7e87a16"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-30c944-30ca1c-001/001/reproduce.py",
+      "sha256": "d7e70d4cd7b1ccbe929af5ed4b498234aba968e5063235e4aef54a110b32229d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "new_code_candidate_bytes_per_view": 214,
+    "record3_code_candidate_bytes_total": 30858,
+    "rows": 1359
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return and tail branch paths; full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ARC routines from 0x30c944 to 0x30ca1c with two-view coverage draft 172.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
