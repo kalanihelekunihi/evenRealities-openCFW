@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scope": "Eleven function boundaries in the 2.2.10.10 power and RTC-adjacent region",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x00487E6E",
+    "end": "0x00488342",
+    "name": "FUN_00486b3e",
+    "stock_sha256": "c303db9f08f7b9489698dd5dda48af86da91760c9251fd389e7b2a03c7fe3da3"
+  },
+  "spans": [
+    {
+      "start": "0x00487E6E",
+      "end": "0x00487EDE",
+      "return_at": "0x00487EDC",
+      "name": "FUN_00487e6e",
+      "stock_sha256": "70a85e10be940e3d34ff6fb6e150a626e8a6a3e64cf1fc8a6566407083119aa0"
+    },
+    {
+      "start": "0x00487EDE",
+      "end": "0x00487FB0",
+      "return_at": "0x00487FAE",
+      "name": "FUN_00487ede",
+      "stock_sha256": "657eb0c271416fb8d677697ac534848745811e30893b6e67033eca51ee9f707b"
+    },
+    {
+      "start": "0x00487FB0",
+      "end": "0x004881CC",
+      "return_at": "0x00488138",
+      "name": "FUN_00487fb0",
+      "stock_sha256": "8e2296e5dead0a84d24d81fe5f39b79ba73ba8f20cfd7256fa082f8566907b76"
+    },
+    {
+      "start": "0x004881CC",
+      "end": "0x004881E0",
+      "return_at": "0x004881DE",
+      "name": "audio_uart_registry_callback_46687c",
+      "stock_sha256": "3eb595ae65fb3259ba869211e7323bf62d4f7ad3dd500c5b3631316ccdb06488"
+    },
+    {
+      "start": "0x004881E0",
+      "end": "0x004881F8",
+      "return_at": "0x004881F6",
+      "name": "drv_rtc_init",
+      "stock_sha256": "88c40caf623c0318bba4494f322e39e0c529f26807816d67f965456bc8cbb6fc"
+    },
+    {
+      "start": "0x004881F8",
+      "end": "0x00488290",
+      "return_at": "0x00488278",
+      "name": "DRV_RtcSetTime",
+      "stock_sha256": "e67e7cde848b0f9478e3cf03f72621ec923a56d42cd81fb91cd9be5d2b52ac93"
+    },
+    {
+      "start": "0x00488290",
+      "end": "0x00488298",
+      "return_at": "0x00488296",
+      "name": "service_time_rtc_time_get",
+      "stock_sha256": "35971b4498153c242fd5e8d2a110b9c4955d2639273c8688644f219e27a9551e"
+    },
+    {
+      "start": "0x00488298",
+      "end": "0x004882B0",
+      "return_at": "0x004882A6",
+      "name": "FUN_00488298",
+      "stock_sha256": "7a49240489ef4db0c28fb377260492288a775da9af6bb27b630dc1199cccf994"
+    },
+    {
+      "start": "0x004882B0",
+      "end": "0x004882D0",
+      "return_at": "0x004882CE",
+      "name": "am_get_pwrctrl",
+      "stock_sha256": "fa970986d459eb094e7663329646c5432b7a001d022e17f0bd97e8febb1b8b73"
+    },
+    {
+      "start": "0x004882D0",
+      "end": "0x0048830C",
+      "return_at": "0x0048830A",
+      "name": "TrimVersionGet",
+      "stock_sha256": "6b6774782f6f8de0edd4c25830f720ed62309429669026d9ea310def540f7b86"
+    },
+    {
+      "start": "0x0048830C",
+      "end": "0x00488438",
+      "return_at": "0x00488434",
+      "name": "mcu_hp_lp_switch_sequence",
+      "stock_sha256": "f0cc0c06af86c5328ff8e88c4ebdda6e724de7f8dde03f8ca81332c9e4372231"
+    }
+  ],
+  "review": [
+    "The former 0x00487E6E..0x00488342 aggregate covered multiple separate push/return bodies and omitted the final extent of the 0x0048830C MCU-mode sequence.",
+    "0x00487FB0, 0x004881CC, 0x004881E0, 0x004881F8, 0x00488290, 0x004882B0, 0x004882D0, and 0x0048830C are independent push prologues. The adjacent 0x00488298 leaf writes constants to three output pointers and ends with BX LR at 0x004882A6.",
+    "The 0x00488138 return is followed by a long literal/data tail through 0x004881CC. Bytes 0x0048827A..0x00488290 are data before the short RTC helper. The 0x0048830C function continues across 0x00488342 and returns at 0x00488434, with its final tail ending at 0x00488438.",
+    "The next maintained function begins at 0x00488438."
+  ],
+  "limits": [
+    "Names copied from the heuristic candidate remain subject to semantic review.",
+    "This local boundary correction does not establish whole-image function or pseudocode completeness."
+  ]
+}
