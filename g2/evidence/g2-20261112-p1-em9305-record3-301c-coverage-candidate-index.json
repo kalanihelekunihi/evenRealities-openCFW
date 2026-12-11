@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "bounded_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-301c-bounded.json",
+      "sha256": "4989586a6c85ebdf85a9cce28ae16eb3f27dc047426724811c8f9b5509f950b0"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-045/001/classify.py",
+      "sha256": "968de3dc97817d7eb8ee9cc273009b65998a2dbb0edf3b95b3aacd1b9c70eb71"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-045/001/coverage-draft.jsonl",
+      "sha256": "7df17ef1ebd01eebb3168153572300b0bf6e1867d2e3aabbaa6f510324f3d276"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-045/001/receipt.json",
+      "sha256": "07757a2f9ede00b6e35db72142d378f86a22561b19d12370d70810aa9c004526"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-301c-candidate-001/001/reproduce.py",
+      "sha256": "607c396e38a51cdc5da199ffe88bbaa0dd2be493419137102fe2c1cdcd483f23"
+    },
+    "slice.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-301c-candidate-001/001/slice.objdump.txt",
+      "sha256": "0f590b8885e7191604dc8d28749d2153ca2a58633a88450df76f117a5282052d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 70,
+    "candidate_padding_bytes_per_view": 2,
+    "coverage_rows": 265,
+    "instruction_rows": 26,
+    "printed_direct_edges": 8,
+    "record3_candidate_code_bytes_total": 1980
+  },
+  "limits": [
+    "Existing C equivalence and byte identity are not proven by disassembly.",
+    "Independent classification, complete record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 0x33301c memory fill callee and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,232 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x33301c",
+      "--stop-address=0x333064",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "existing_c_sha256": "c8d62a2c46ad0dca1972647028eed567100bc9379b91444bc843e9d7895411f4",
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "The 0x333062 NOP is candidate padding, not established executable code.",
+    "Existing C is contextual and its exact behavior/byte identity is not established by this decode.",
+    "Runtime selection, independent review and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x33301c",
+        "bytes": "e1c5",
+        "instruction": "push_s\tr13"
+      },
+      {
+        "address": "0x33301e",
+        "bytes": "53207e80",
+        "instruction": "bmsk.f\t0,r0,0x1"
+      },
+      {
+        "address": "0x333022",
+        "bytes": "0df2",
+        "instruction": "beq_s\t26\t;0x33303a"
+      },
+      {
+        "address": "0x333024",
+        "bytes": "6c73",
+        "instruction": "mov_s\tr3,3"
+      },
+      {
+        "address": "0x333026",
+        "bytes": "067b",
+        "instruction": "bic_s\tr3,r3,r0"
+      },
+      {
+        "address": "0x333028",
+        "bytes": "0844",
+        "instruction": "mov_s\tr12,r0"
+      },
+      {
+        "address": "0x33302a",
+        "bytes": "6471",
+        "instruction": "add_s\tr3,r3,1"
+      },
+      {
+        "address": "0x33302c",
+        "bytes": "1aea",
+        "instruction": "breq_s\tr2,0,52\t;0x333060"
+      },
+      {
+        "address": "0x33302e",
+        "bytes": "011c5210",
+        "instruction": "stb.ab\tr1,[r12,1]"
+      },
+      {
+        "address": "0x333032",
+        "bytes": "8d23bf0f",
+        "instruction": "dbnz.d\tr3,-4\t;0x33302c"
+      },
+      {
+        "address": "0x333036",
+        "bytes": "4477",
+        "instruction": "add_s\tr2,r2,-1"
+      },
+      {
+        "address": "0x333038",
+        "bytes": "02f0",
+        "instruction": "b_s\t4\t;0x33303c"
+      },
+      {
+        "address": "0x33303a",
+        "bytes": "0844",
+        "instruction": "mov_s\tr12,r0"
+      },
+      {
+        "address": "0x33303c",
+        "bytes": "1b0a3401",
+        "instruction": "brlo.d.nt\tr2,0x4,26\t;0x333056"
+      },
+      {
+        "address": "0x333040",
+        "bytes": "40290302",
+        "instruction": "asl\tr3,r1,0x8"
+      },
+      {
+        "address": "0x333044",
+        "bytes": "257b",
+        "instruction": "or_s\tr3,r3,r1"
+      },
+      {
+        "address": "0x333046",
+        "bytes": "402b0d04",
+        "instruction": "asl\tr13,r3,0x10"
+      },
+      {
+        "address": "0x33304a",
+        "bytes": "a57b",
+        "instruction": "or_s\tr3,r3,r13"
+      },
+      {
+        "address": "0x33304c",
+        "bytes": "64ba",
+        "instruction": "sub_s\tr2,r2,0x4"
+      },
+      {
+        "address": "0x33304e",
+        "bytes": "010a3501",
+        "instruction": "brhs.d.nt\tr2,0x4,0\t;0x33304c"
+      },
+      {
+        "address": "0x333052",
+        "bytes": "041cd010",
+        "instruction": "st.ab\tr3,[r12,4]"
+      },
+      {
+        "address": "0x333056",
+        "bytes": "06ea",
+        "instruction": "breq_s\tr2,0,12\t;0x333060"
+      },
+      {
+        "address": "0x333058",
+        "bytes": "8d220000",
+        "instruction": "dbnz.d\tr2,0\t;0x333058"
+      },
+      {
+        "address": "0x33305c",
+        "bytes": "011c5210",
+        "instruction": "stb.ab\tr1,[r12,1]"
+      },
+      {
+        "address": "0x333060",
+        "bytes": "c2c4",
+        "instruction": "leave_s\t[r13,pcl]"
+      },
+      {
+        "address": "0x333062",
+        "bytes": "e078",
+        "instruction": "nop_s"
+      }
+    ],
+    "caller": {
+      "from": "0x30f00a",
+      "to": "0x33301c"
+    },
+    "candidate_code_sha256": "6efe1461b63306fd4262d8c1bea5b15dc981140619281f7fc4c45c2ad81076bb",
+    "candidate_code_span": [
+      "0x33301c",
+      "0x333062"
+    ],
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-301c-candidate-001/001/slice.objdump.txt",
+      "sha256": "0f590b8885e7191604dc8d28749d2153ca2a58633a88450df76f117a5282052d"
+    },
+    "instruction_rows": 26,
+    "next_prologue": "0x333064",
+    "package_span": [
+      200768,
+      200840
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x333022",
+        "to": "0x33303a"
+      },
+      {
+        "from": "0x33302c",
+        "to": "0x333060"
+      },
+      {
+        "from": "0x333032",
+        "to": "0x33302c"
+      },
+      {
+        "from": "0x333038",
+        "to": "0x33303c"
+      },
+      {
+        "from": "0x33303c",
+        "to": "0x333056"
+      },
+      {
+        "from": "0x33304e",
+        "to": "0x33304c"
+      },
+      {
+        "from": "0x333056",
+        "to": "0x333060"
+      },
+      {
+        "from": "0x333058",
+        "to": "0x333058"
+      }
+    ],
+    "record3_offsets": [
+      199708,
+      199780
+    ],
+    "runtime_span": [
+      "0x33301c",
+      "0x333064"
+    ],
+    "trailing_nop_candidate_padding": [
+      "0x333062",
+      "0x333064"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 direct callee at 0x33301c; bounded ARC code candidate.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
