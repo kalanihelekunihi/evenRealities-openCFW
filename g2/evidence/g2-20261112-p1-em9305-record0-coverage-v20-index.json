@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-020/001/classify.py",
+      "sha256": "8661723fa15e5316ddc328c3de7275c3183b45faf989d41b40346fba2327360d"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-020/001/coverage-draft.jsonl",
+      "sha256": "3fa5391e3466feea7986db492feca55c6ea8921becca4a9bcc5e54ffe2cf5aec"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-020/001/receipt.json",
+      "sha256": "a7a6ddf6a01e532aef7cb36dc1a388f311b77186dc10b7ff5ed31e7045c10973"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 141,
+    "record0_candidate_code_bytes": 216,
+    "record0_unknown_bytes": 8
+  },
+  "limits": [
+    "Candidate code classifications await independent review and canonical admission.",
+    "External boot-ROM selection, complete pseudocode, source reconstruction and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-0 candidate code accounting with four explicit unknown two-byte gaps.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
