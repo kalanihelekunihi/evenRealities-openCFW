@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "scope": "Distinguish normal and urgent compressed-log output paths in four stock releases",
+  "source": "g2/src/apollo-main/system/log/audio-log/audio-log-entries/compressed.c",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "release": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "rows": [
+        {
+          "address": "0x0043CFF4",
+          "end": "0x0043D090",
+          "name": "compressed_log_output",
+          "old_name": "FUN_0043cff4",
+          "stock_sha256": "d443ed93981356f8594114eb0e01f7edb2a6c167b1ed04a0c51079719779923c"
+        },
+        {
+          "address": "0x0043D090",
+          "end": "0x0043D0F6",
+          "name": "compressed_log_output_urgent_43d090",
+          "old_name": "compress_log_output",
+          "stock_sha256": "6c398777106cbe5e5d323ad8ce5629a9e181e236ddb444cdab491f7d646ae5b9"
+        }
+      ]
+    },
+    {
+      "release": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "rows": [
+        {
+          "address": "0x0043CFF4",
+          "end": "0x0043D090",
+          "name": "compressed_log_output",
+          "old_name": "FUN_0043cff4",
+          "stock_sha256": "fd9aa9ef3669bc07b7c39a16091ef7581fd71f01691e657c84380d080ad419f1"
+        },
+        {
+          "address": "0x0043D090",
+          "end": "0x0043D0F6",
+          "name": "compressed_log_output_urgent_43d090",
+          "old_name": "compress_log_output",
+          "stock_sha256": "6c398777106cbe5e5d323ad8ce5629a9e181e236ddb444cdab491f7d646ae5b9"
+        }
+      ]
+    },
+    {
+      "release": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "rows": [
+        {
+          "address": "0x0043CFF4",
+          "end": "0x0043D090",
+          "name": "compressed_log_output",
+          "old_name": "FUN_0043cff4",
+          "stock_sha256": "5cf7f32d173a491c71f19e29817b1d2d2a23e34de9e18f3468e0491433fb89e7"
+        },
+        {
+          "address": "0x0043D090",
+          "end": "0x0043D0F6",
+          "name": "compressed_log_output_urgent_43d090",
+          "old_name": "compress_log_output",
+          "stock_sha256": "6c398777106cbe5e5d323ad8ce5629a9e181e236ddb444cdab491f7d646ae5b9"
+        }
+      ]
+    },
+    {
+      "release": "2.3.2.14",
+      "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "rows": [
+        {
+          "address": "0x0043CEBE",
+          "end": "0x0043CF5A",
+          "name": "compressed_log_output",
+          "old_name": "FUN_0043cff4",
+          "stock_sha256": "5c93f8fe9b95433838c9052772904d4b595a376e70869cd9f189b91d5a0333e0"
+        },
+        {
+          "address": "0x0043CF5A",
+          "end": "0x0043CFC2",
+          "name": "compressed_log_output_urgent_43d090",
+          "old_name": "compress_log_output",
+          "stock_sha256": "43b6ca27560ec9d5683a6d3519b9ce5501e3f9bfa2ef9b1771e5a21b169a7d54"
+        }
+      ]
+    }
+  ],
+  "basis": [
+    "Normal path checks current task against log drain owner, drops owner output, and conditionally requests a normal flush.",
+    "Urgent path allows the drain owner, requests urgent flush for a queued record, and returns the request sequence.",
+    "The in-tree source explicitly binds 2.2.9.22 normal to 0x0043CFF4 and urgent to 0x0043D090; later stock spans preserve these distinct roles."
+  ],
+  "limit": "Role correlation is not a byte-identical recompilation or whole-image coverage claim."
+}

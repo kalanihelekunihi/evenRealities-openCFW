@@ -561,6 +561,14 @@ functions. The corrected names are recorded with stock-hashed spans;
 their C recompilation remains unproven.
 [Compress-log role review](../../evidence/g2-apollo-compress-log-role-review.json)
 
+The adjacent compressed-log output entries also have distinct roles
+from 2.2.9.22 onward. The normal path suppresses output from the
+draining task and may request a normal flush; the urgent path permits
+that task, requests an urgent flush after queuing, and returns its
+request sequence. The former anonymous/`compress_log_output` labels
+are corrected across four stock releases.
+[Compressed-log output paths](../../evidence/g2-apollo-compress-log-output-paths.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

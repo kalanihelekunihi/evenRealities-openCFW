@@ -77,8 +77,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0043C98C	0x0043CA2E	162	compress_log_ring_peek_any_43cac2	g2/src/apollo-main/system/log/p-03-compress-log/compress_log_core.c	Inferred	2.3.2.14: source-backed compress-log role review after aggregate split; former label _log_get_all_buffer	24c5e0e6f88f13c55a77b52473ee4db028bc9665f3afae8493cf9f827a5ad4f2
 0x0043CA2E	0x0043CB74	326	compress_log_ring_write	g2-compress-log-core	Inferred	2.3.2.14: moved from 2.3.0.24 0x0043CB64	74ed04304f03af6c72e148eaab7f6161555191381a2fdc7c9feb25f651f45f8d
 0x0043CB74	0x0043CEBE	842	compress_log_encode_record	g2-compress-log-core	Inferred	2.3.2.14: moved from 2.3.0.24 0x0043CCAA	02d5e905f08fe87996b9cdf0e4e7d94b9d931e2ecf3a57d9689841e6f04770dc
-0x0043CEBE	0x0043CF5A	156	FUN_0043cff4		Unverified	2.3.2.14: moved from 2.3.0.24 0x0043CFF4	5c93f8fe9b95433838c9052772904d4b595a376e70869cd9f189b91d5a0333e0
-0x0043CF5A	0x0043CFC2	104	compress_log_output	g2-compress-log-core	Inferred	2.3.2.14: moved from 2.3.0.24 0x0043D090 sim 0.977	43b6ca27560ec9d5683a6d3519b9ce5501e3f9bfa2ef9b1771e5a21b169a7d54
+0x0043CEBE	0x0043CF5A	156	compressed_log_output	g2/src/apollo-main/system/log/audio-log/audio-log-entries/compressed.c	Inferred	2.3.2.14: two distinct compressed-log output paths; source role review, former label FUN_0043cff4	5c93f8fe9b95433838c9052772904d4b595a376e70869cd9f189b91d5a0333e0
+0x0043CF5A	0x0043CFC2	104	compressed_log_output_urgent_43d090	g2/src/apollo-main/system/log/audio-log/audio-log-entries/compressed.c	Inferred	2.3.2.14: two distinct compressed-log output paths; source role review, former label compress_log_output	43b6ca27560ec9d5683a6d3519b9ce5501e3f9bfa2ef9b1771e5a21b169a7d54
 0x0043CFC2	0x0043D0DC	282	FUN_0043cfc2		Unverified	2.3.2.14: added (new-body)	d687ae5ac81d8d3b265775f620ff08811560e4d8903fb37a80aa2af4d4532aab
 0x0043D10E	0x0043D13E	48	FUN_0043d10e		Unverified	2.3.2.14: added (new-body)	fc7408303ebef3921053682233ca3cedc50f4d76688a4055f54fb2089a9c3c0b
 0x0043D1CE	0x0043D1E2	20	FUN_0043d1ce		Unverified	2.3.2.14: added (new-body)	7171ca538a0f11f3248840d58dee608bbda91faed1c98b5976606f5d0a1cab1a
