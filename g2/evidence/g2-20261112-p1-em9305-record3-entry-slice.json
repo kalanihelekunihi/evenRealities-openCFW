@@ -1,0 +1,180 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x30ed80",
+      "--stop-address=0x30ee78",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "Gap-free ARC decode and the locked FHDR entry justify a bounded code candidate, not complete function behavior or boot execution.",
+    "Register-indirect calls and resident-ROM targets remain unresolved.",
+    "External boot-ROM acceptance, independent classification review, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-entry-candidate-001/001/entry.objdump.txt",
+      "sha256": "cdb50b7e35cb242195582b5989010dc5c439e36c4fa8a5776a7b134e58a872d3"
+    },
+    "final_loop_back": {
+      "from": "0x30ee76",
+      "to": "0x30edca"
+    },
+    "next_prologue": "0x30ee78",
+    "package_span": [
+      52644,
+      52892
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x30ed82",
+        "to": "0x103180"
+      },
+      {
+        "from": "0x30ed86",
+        "to": "0x30ed8e"
+      },
+      {
+        "from": "0x30ed88",
+        "to": "0x104ce4"
+      },
+      {
+        "from": "0x30edaa",
+        "to": "0x103678"
+      },
+      {
+        "from": "0x30edbc",
+        "to": "0x30edc6"
+      },
+      {
+        "from": "0x30edbe",
+        "to": "0x10361c"
+      },
+      {
+        "from": "0x30edc2",
+        "to": "0x30ee62"
+      },
+      {
+        "from": "0x30edca",
+        "to": "0x30eb0c"
+      },
+      {
+        "from": "0x30edce",
+        "to": "0x103678"
+      },
+      {
+        "from": "0x30edd8",
+        "to": "0x30ede0"
+      },
+      {
+        "from": "0x30edda",
+        "to": "0x10361c"
+      },
+      {
+        "from": "0x30ede8",
+        "to": "0x30ef44"
+      },
+      {
+        "from": "0x30edee",
+        "to": "0x103678"
+      },
+      {
+        "from": "0x30edf6",
+        "to": "0x30edfe"
+      },
+      {
+        "from": "0x30edf8",
+        "to": "0x10361c"
+      },
+      {
+        "from": "0x30edfc",
+        "to": "0x30ee1e"
+      },
+      {
+        "from": "0x30ee1a",
+        "to": "0x1030f8"
+      },
+      {
+        "from": "0x30ee1e",
+        "to": "0x103678"
+      },
+      {
+        "from": "0x30ee26",
+        "to": "0x30ee2e"
+      },
+      {
+        "from": "0x30ee28",
+        "to": "0x10361c"
+      },
+      {
+        "from": "0x30ee2c",
+        "to": "0x30ee3e"
+      },
+      {
+        "from": "0x30ee46",
+        "to": "0x30ee4a"
+      },
+      {
+        "from": "0x30ee4a",
+        "to": "0x302ae8"
+      },
+      {
+        "from": "0x30ee56",
+        "to": "0x30ee5a"
+      },
+      {
+        "from": "0x30ee5a",
+        "to": "0x30f720"
+      },
+      {
+        "from": "0x30ee5e",
+        "to": "0x103f14"
+      },
+      {
+        "from": "0x30ee6e",
+        "to": "0x30edca"
+      },
+      {
+        "from": "0x30ee70",
+        "to": "0x103b20"
+      },
+      {
+        "from": "0x30ee76",
+        "to": "0x30edca"
+      }
+    ],
+    "printed_instruction_rows": 67,
+    "record3_offsets": [
+      51584,
+      51832
+    ],
+    "register_indirect_calls": [
+      "0x30ee48",
+      "0x30ee58"
+    ],
+    "runtime_span": [
+      "0x30ed80",
+      "0x30ee78"
+    ],
+    "stock_sha256": "f8b7dc897ad6d288314c3690f8939491a2474e8374e5be855b43552642335e1d"
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 entry slice from FHDR branch target through loop-back before next prologue.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

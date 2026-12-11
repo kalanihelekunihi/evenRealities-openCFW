@@ -1,0 +1,36 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-028/001/classify.py",
+      "sha256": "3bd2e56ce896ed056fa4e87525e7c02f927bcf09b9c3413b8837716eeba5b361"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-028/001/coverage-draft.jsonl",
+      "sha256": "ddc592c1c0b0efd2e76b98615a102d6ca87d6fa7322f92b3b1f200303041dc50"
+    },
+    "entry_slice_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-entry-slice.json",
+      "sha256": "3c4776420e47bce6cdc0a1bbcb4bc1562bcf5c2b788e65a325a7842586120075"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-028/001/receipt.json",
+      "sha256": "c36d08c866234f5e355f61d57badb11c228115976a33ebdf7e56070b1ca997af"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 181,
+    "record3_entry_candidate_code_bytes": 248
+  },
+  "limits": [
+    "Indirect calls and resident-ROM semantics remain unresolved.",
+    "Independent classification review, runtime boot, full record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 entry code candidate at 0x30ed80.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
