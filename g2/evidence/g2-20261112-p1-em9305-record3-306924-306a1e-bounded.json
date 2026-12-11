@@ -1,0 +1,86 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "candidate_code_bytes_per_view": 246
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These return-bounded extents are candidate code from contiguous ARC decoding; function identities and runtime routes remain unreviewed.",
+    "Intervening and trailing NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 68,
+      "instruction_count": 21,
+      "record3_span": [
+        17700,
+        17768
+      ],
+      "runtime_span": [
+        "0x306924",
+        "0x306968"
+      ],
+      "sha256": "743798c6edce5f6b105c2b27628121ad2938077f2c13ee2f9975456feaad1645",
+      "terminal_instruction": "j_s\t[blink]"
+    },
+    {
+      "candidate_bytes": 78,
+      "instruction_count": 23,
+      "record3_span": [
+        17768,
+        17846
+      ],
+      "runtime_span": [
+        "0x306968",
+        "0x3069b6"
+      ],
+      "sha256": "60f62c1c6df75714035ddd805a3357dd54ef02eb13ae50f82545943c5ec2c60d",
+      "terminal_instruction": "j_s\t[blink]"
+    },
+    {
+      "candidate_bytes": 10,
+      "instruction_count": 3,
+      "record3_span": [
+        17848,
+        17858
+      ],
+      "runtime_span": [
+        "0x3069b8",
+        "0x3069c2"
+      ],
+      "sha256": "23b873ad14c0a36f7037590d7dca004ec470d0f6aa37b3d478875f13d4d34793",
+      "terminal_instruction": "st_s\tr0,[r1,0]"
+    },
+    {
+      "candidate_bytes": 90,
+      "instruction_count": 27,
+      "record3_span": [
+        17860,
+        17950
+      ],
+      "runtime_span": [
+        "0x3069c4",
+        "0x306a1e"
+      ],
+      "sha256": "7a1c50648ed864478a61be4084631dfdbdfa40a6031ef25c0b40399c48d548d0",
+      "terminal_instruction": "leave_s\t[r13,pcl]"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
