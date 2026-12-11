@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-021/001/classify.py",
+      "sha256": "7b2963b3131a57db3ab59dc72a9369dbae21f82d2dfb5bbee2e8acea8aed00e6"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-021/001/coverage-draft.jsonl",
+      "sha256": "5fca849302e52f5d0a32ba615a30be97c4b272f46d3f803b438bdaf3a76895d6"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-021/001/receipt.json",
+      "sha256": "1f1b3f536bdda9f1ca22640bed6a220cca2c5d6496aa1dab1461a06a07357d34"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 142,
+    "new_crc_candidate_code_bytes": 72,
+    "record1_candidate_code_bytes": 250
+  },
+  "limits": [
+    "Candidate classification awaits independent review and canonical admission.",
+    "External boot-ROM selection, full record coverage, complete pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-1 stock CRC routine candidate coverage for later independent review.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
