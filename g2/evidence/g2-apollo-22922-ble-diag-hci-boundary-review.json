@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "scope": "Four stock 2.2.9.22 Apollo BLE diagnostic HCI and reset function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x004CBD56",
+      "end": "0x004CBE0A",
+      "name": "ble_diag_hci_cmd_timeout",
+      "confidence": "Inferred",
+      "diff_class": "changed",
+      "similarity": "0.654",
+      "stock_sha256": "c446b529171acd7b8a39c645a0c62c0699a9826b4926057ceeeb6a50e204c259"
+    },
+    {
+      "start": "0x004CBE0A",
+      "end": "0x004CBE16",
+      "name": "ble_diag_hci_recover",
+      "confidence": "Strong",
+      "diff_class": "moved",
+      "similarity": "",
+      "stock_sha256": "b88e4e506c2a382125033dc51071536ab1335fbbb1ec26c3731e020ac44ba020"
+    },
+    {
+      "start": "0x004CBE16",
+      "end": "0x004CBF08",
+      "name": "ble_diag_hci_error",
+      "confidence": "Inferred",
+      "diff_class": "changed",
+      "similarity": "0.523",
+      "stock_sha256": "a9e0e2fda2cafb300da97bd7e167b0df17802a537566fb27efe9a05ce55278e5"
+    },
+    {
+      "start": "0x004CBF08",
+      "end": "0x004CBFC0",
+      "name": "ble_diag_reset_begin",
+      "confidence": "Inferred",
+      "diff_class": "changed",
+      "similarity": "0.679",
+      "stock_sha256": "aa64331433b2ab8530ece64020c7de26e19269a640a9752835439609ee71e56e"
+    }
+  ],
+  "terminal_returns": [
+    "0x004CBE08",
+    "0x004CBE14",
+    "0x004CBF04",
+    "0x004CBFBE"
+  ],
+  "review": [
+    "The broad maintained row contains four separate push prologues and four corresponding returns; its true boundaries are contiguous.",
+    "One helper maps as moved. Three bodies changed; their names are inferred from adjacent-release pairing and their precise semantics require separate review.",
+    "Every new span has a SHA-256 matching the extracted 2.2.9.22 stock image."
+  ],
+  "limits": [
+    "This boundary split does not establish complete pseudocode or C-source coverage.",
+    "Changed function names and behavior are not independently frozen.",
+    "No source-only simulator boot or hardware verification is claimed."
+  ]
+}

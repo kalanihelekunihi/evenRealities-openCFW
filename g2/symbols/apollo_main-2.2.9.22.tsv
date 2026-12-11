@@ -3240,7 +3240,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CBC7E	0x004CBCBC	62	ble_diag_session_begin	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: exact stock span of moved reviewed BLE diagnostic session-begin function	d5c6b8d4989f63f72347372996e84a90d7d0b7f891ddaa8b690acd62afe2b38a
 0x004CBCBC	0x004CBCE6	42	ble_diag_session_mark	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9AB4	4a3af13daed89280d44ca4efa9f80f5fb0cf96715bd65aa0f58f2daf7f26acc7
 0x004CBCE6	0x004CBD56	112	ble_diag_session_report	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9ADE	97b6a718130c9034f142a39ca01fb8a45f3b5e2f2038814badd150c66b14dbaa
-0x004CBD56	0x004CBFC0	618	FUN_004cbd56		Unverified	2.2.9.22: added (new-body)	d52a88804de7115f4e40e03a52b5f6bfa0ed6f7bac80cdbe0c50da84c385f254
+0x004CBD56	0x004CBE0A	180	ble_diag_hci_cmd_timeout	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: reviewed boundary; semantic name inferred from changed 2.2.8.4 counterpart	c446b529171acd7b8a39c645a0c62c0699a9826b4926057ceeeb6a50e204c259
+0x004CBE0A	0x004CBE16	12	ble_diag_hci_recover	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9BA6	b88e4e506c2a382125033dc51071536ab1335fbbb1ec26c3731e020ac44ba020
+0x004CBE16	0x004CBF08	242	ble_diag_hci_error	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: reviewed boundary; semantic name inferred from changed 2.2.8.4 counterpart	a9e0e2fda2cafb300da97bd7e167b0df17802a537566fb27efe9a05ce55278e5
+0x004CBF08	0x004CBFC0	184	ble_diag_reset_begin	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: reviewed boundary; semantic name inferred from changed 2.2.8.4 counterpart	aa64331433b2ab8530ece64020c7de26e19269a640a9752835439609ee71e56e
 0x004CBFC0	0x004CC00C	76	GPIO0_607F_IRQHandler	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC2C0 sim 0.522	265a9ad8b6ba3904223771dadab5a139f0a523a3b4aa1e65214d5f841bb478c9
 0x004CC00C	0x004CC13E	306	FUN_004cc00c		Unverified	2.2.9.22: added (new-body)	65b489c04df81a1a3bf77b4e67350ba264279d9580b3b42bdf8cee7492601c7e
 0x004CC1C0	0x004CC214	84	FUN_004cc1c0		Unverified	2.2.9.22: added (new-body)	fde2c1bfd8292850cd0e00848376d7a2b74f548668ba55f06e4f2c38982e4e77
