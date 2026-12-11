@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Nine bootloader symbol starts reclassified as interior BL instructions inside existing parent routines",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "counts": {
+    "removed_false_standalone_entries": 9,
+    "symbol_rows_after": 319
+  },
+  "rows": [
+    {
+      "former_symbol_address": "0x004240D2",
+      "former_symbol_name": "sched_hiprio_call",
+      "parent_symbol_address": "0x004240AA",
+      "parent_symbol_end_exclusive": "0x00424120",
+      "instruction_triplet": [
+        {
+          "address": "0x004240D0",
+          "bytes_hex": "3000",
+          "mnemonic": "movs",
+          "operands": "r0, r6"
+        },
+        {
+          "address": "0x004240D2",
+          "bytes_hex": "fff771ff",
+          "mnemonic": "bl",
+          "operands": "#0x423fb8"
+        },
+        {
+          "address": "0x004240D6",
+          "bytes_hex": "0028",
+          "mnemonic": "cmp",
+          "operands": "r0, #0"
+        }
+      ]
+    },
+    {
+      "former_symbol_address": "0x0042410E",
+      "former_symbol_name": "sched_hiprio_call",
+      "parent_symbol_address": "0x004240AA",
+      "parent_symbol_end_exclusive": "0x00424120",
+      "instruction_triplet": [
+        {
+          "address": "0x0042410C",
+          "bytes_hex": "3000",
+          "mnemonic": "movs",
+          "operands": "r0, r6"
+        },
+        {
+          "address": "0x0042410E",
+          "bytes_hex": "fff796ff",
+          "mnemonic": "bl",
+          "operands": "#0x42403e"
+        },
+        {
+          "address": "0x00424112",
+          "bytes_hex": "0500",
+          "mnemonic": "movs",
+          "operands": "r5, r0"
+        }
+      ]
+    },
+    {
+      "former_symbol_address": "0x00425012",
+      "former_symbol_name": "device_configure_init_call",
+      "parent_symbol_address": "0x00424BE4",
+      "parent_symbol_end_exclusive": "0x00425066",
+      "instruction_triplet": [
+        {
+          "address": "0x00425010",
+          "bytes_hex": "2800",
+          "mnemonic": "movs",
+          "operands": "r0, r5"
+        },
+        {
+          "address": "0x00425012",
+          "bytes_hex": "fff785f8",
+          "mnemonic": "bl",
+          "operands": "#0x424120"
+        },
+        {
+          "address": "0x00425016",
+          "bytes_hex": "0020",
+          "mnemonic": "movs",
+          "operands": "r0, #0"
+        }
+      ]
+    },
+    {
+      "former_symbol_address": "0x004258B8",
+      "former_symbol_name": "piomixed_configure_call",
+      "parent_symbol_address": "0x004251C0",
+      "parent_symbol_end_exclusive": "0x004262E0",
+      "instruction_triplet": [
+        {
+          "address": "0x004258B6",
+          "bytes_hex": "2800",
+          "mnemonic": "movs",
+          "operands": "r0, r5"
+        },
+        {
+          "address": "0x004258B8",
+          "bytes_hex": "fef7e9ff",
+          "mnemonic": "bl",
+          "operands": "#0x42488e"
+        },
+        {
+          "address": "0x004258BC",
+          "bytes_hex": "0020",
+          "mnemonic": "movs",
+          "operands": "r0, #0"
+        }
+      ]
+    },
+    {
+      "former_symbol_address": "0x004258E4",
+      "former_symbol_name": "device_configure_public_call",
+      "parent_symbol_address": "0x004251C0",
+      "parent_symbol_end_exclusive": "0x004262E0",
+      "instruction_triplet": [
+        {
+          "address": "0x004258E2",
+          "bytes_hex": "2800",
+          "mnemonic": "movs",
+          "operands": "r0, r5"
+        },
+        {
+          "address": "0x004258E4",
+          "bytes_hex": "fef71cfc",
+          "mnemonic": "bl",
+          "operands": "#0x424120"
+        },
+        {
+          "address": "0x004258E8",
+          "bytes_hex": "0020",
+          "mnemonic": "movs",
+          "operands": "r0, #0"
+        }
+      ]
+    },
+    {
+      "former_symbol_address": "0x00425C60",
+      "former_symbol_name": "blocking_transfer_call",
+      "parent_symbol_address": "0x004251C0",
+      "parent_symbol_end_exclusive": "0x004262E0",
+      "instruction_triplet": [
+        {
+          "address": "0x00425C5E",
+          "bytes_hex": "2800",
+          "mnemonic": "movs",
+          "operands": "r0, r5"
+        },
+        {
+          "address": "0x00425C60",
+          "bytes_hex": "fef7aaf9",
+          "mnemonic": "bl",
+          "operands": "#0x423fb8"
+        },
+        {
+          "address": "0x00425C64",
+          "bytes_hex": "0400",
+          "mnemonic": "movs",
+          "operands": "r4, r0"
+        }
+      ]
+    },
+    {
+      "former_symbol_address": "0x00425CC8",
+      "former_symbol_name": "nonblocking_transfer_call",
+      "parent_symbol_address": "0x004251C0",
+      "parent_symbol_end_exclusive": "0x004262E0",
+      "instruction_triplet": [
+        {
+          "address": "0x00425CC6",
+          "bytes_hex": "2800",
+          "mnemonic": "movs",
+          "operands": "r0, r5"
+        },
+        {
+          "address": "0x00425CC8",
+          "bytes_hex": "fef776f9",
+          "mnemonic": "bl",
+          "operands": "#0x423fb8"
+        },
+        {
+          "address": "0x00425CCC",
+          "bytes_hex": "0400",
+          "mnemonic": "movs",
+          "operands": "r4, r0"
+        }
+      ]
+    },
+    {
+      "former_symbol_address": "0x00425F92",
+      "former_symbol_name": "queue_transaction_call",
+      "parent_symbol_address": "0x004251C0",
+      "parent_symbol_end_exclusive": "0x004262E0",
+      "instruction_triplet": [
+        {
+          "address": "0x00425F90",
+          "bytes_hex": "2800",
+          "mnemonic": "movs",
+          "operands": "r0, r5"
+        },
+        {
+          "address": "0x00425F92",
+          "bytes_hex": "fef78af8",
+          "mnemonic": "bl",
+          "operands": "#0x4240aa"
+        },
+        {
+          "address": "0x00425F96",
+          "bytes_hex": "0400",
+          "mnemonic": "movs",
+          "operands": "r4, r0"
+        }
+      ]
+    },
+    {
+      "former_symbol_address": "0x00426620",
+      "former_symbol_name": "interrupt_service_call",
+      "parent_symbol_address": "0x00426536",
+      "parent_symbol_end_exclusive": "0x004267FE",
+      "instruction_triplet": [
+        {
+          "address": "0x0042661E",
+          "bytes_hex": "2000",
+          "mnemonic": "movs",
+          "operands": "r0, r4"
+        },
+        {
+          "address": "0x00426620",
+          "bytes_hex": "fdf70dfd",
+          "mnemonic": "bl",
+          "operands": "#0x42403e"
+        },
+        {
+          "address": "0x00426624",
+          "bytes_hex": "0020",
+          "mnemonic": "movs",
+          "operands": "r0, #0"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Each selected BL has a preceding fallthrough instruction and a following instruction within its parent aggregate span; this local correction does not independently prove all parent control-flow or literal/data subranges.",
+    "Historical Ghidra split body ranges remain useful evidence but should not be treated as four separate source functions.",
+    "No whole-bootloader byte-role closure or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
