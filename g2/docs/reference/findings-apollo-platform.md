@@ -606,6 +606,13 @@ prologue at `0x005653AC` and `0x00567E5C`, respectively; the 2.2.9.22
 `0x00565342` row was an interior fragment.
 [Navigation motion-handler cross-release span review](../../evidence/g2-apollo-22922-221010-navigation-motion-handler-span-review.json)
 
+Three remaining 2.2.10.10 heuristic end disagreements are truncations:
+`menu_inject_event` continues past `0x00465444` to its return,
+`getstr` retains trailing diagnostic strings before the next prologue,
+and `TouchUpdateFirmwareCheck` continues beyond `0x0057C410`.
+The maintained rows match their stock bytes.
+[2.2.10.10 heuristic truncation review](../../evidence/g2-apollo-221010-heuristic-truncation-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

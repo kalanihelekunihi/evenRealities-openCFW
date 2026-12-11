@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "Three heuristic end disagreements in stock 2.2.10.10",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "reviews": [
+    {
+      "start": "0x00464F1C",
+      "maintained_end": "0x004661BC",
+      "heuristic_end": "0x00465444",
+      "return_at": "0x004661B8",
+      "name": "menu_inject_event",
+      "stock_sha256": "034046359f7222571d08728b0ceb60bed9e98f17efb442cb2e3bee91c7ca023c",
+      "finding": "Heuristic end is an lsls instruction inside menu_inject_event; maintained row reaches the terminal return."
+    },
+    {
+      "start": "0x004E4D30",
+      "maintained_end": "0x004E4F3C",
+      "heuristic_end": "0x004E4E4E",
+      "return_at": "0x004E4ED0",
+      "name": "getstr",
+      "stock_sha256": "ff7f091a4bcc02e8c8e5c1d90145949f9c30a4da75f2ba5cc004fc7cea551db7",
+      "finding": "getstr returns before its trailing string literals; the next prologue begins at the maintained end."
+    },
+    {
+      "start": "0x0057C0E0",
+      "maintained_end": "0x0057C8A4",
+      "heuristic_end": "0x0057C410",
+      "return_at": "0x0057C792",
+      "name": "TouchUpdateFirmwareCheck",
+      "stock_sha256": "5601b8a29e435f94ed5887c5a141f5e54134f32adf75d4747d2ce8d95a0bbd59",
+      "finding": "Heuristic split is interior to TouchUpdateFirmwareCheck; only one entry prologue and terminal return were found before the next maintained entry."
+    }
+  ],
+  "limits": [
+    "These local checks do not prove all maintained boundaries or complete pseudocode coverage."
+  ]
+}
