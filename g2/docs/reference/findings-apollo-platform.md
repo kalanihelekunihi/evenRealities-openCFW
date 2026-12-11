@@ -543,6 +543,13 @@ stock-hashed range extends through its return and data tail to
 `0x00562C04`.
 [2.2.10.10 navigation fade entry review](../../evidence/g2-apollo-221010-navigation-fade-entry-review.json)
 
+Seven 2.2.10.10 navigation helpers at
+`0x0056452C..0x00564CCC` were absent from the maintained table.
+Their leaf or push entries and returns now have seven stock-hashed
+ranges. The following reflash handler already starts at
+`0x00564CCC`; the heuristic `0x00565342` start is inside it.
+[2.2.10.10 navigation helpers boundary review](../../evidence/g2-apollo-221010-navigation-helpers-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

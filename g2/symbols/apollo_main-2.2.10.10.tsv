@@ -6016,6 +6016,13 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00563F10	0x0056408C	380	navigation_ui_sync_navigation_info	g2/src/apollo-main/ui/a-49-navigation-ui/navigation_ui_pages.c	Inferred	2.2.10.10: changed from 2.2.9.22 0x00561604 sim 0.842	de861da000e95069a16f0ae00ba52560fa73036f67201d79fa641bb232aaaa45
 0x0056408C	0x00564318	652	store_mini_map_data	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x00561764 sim 0.964	f9305ccf25528d7ef2a2b07dc9b1c2af5cc94df47f8977b24988a66df21ff7ea
 0x00564318	0x0056452C	532	store_max_map_data	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x005619F8 sim 0.952	3387d3038ff48c4e7cea0847202f729bb05b412b2c06f5ae56e7c4f7bc771e2d
+0x0056452C	0x00564548	28	FUN_0056452c		Unverified	2.2.10.10: omitted navigation helper reviewed at leaf/prologue and return	0bf38cb192b23d891818e760d949c206bf9a41a01ad2c8518ad62572f22eb28c
+0x00564548	0x0056478C	580	FUN_00564548		Unverified	2.2.10.10: omitted navigation helper reviewed at leaf/prologue and return	fb0cb87952fd38245111bfbca1a94279ab4f80a5f13c99405aed070be8c1c34e
+0x0056478C	0x00564940	436	FUN_0056478c		Unverified	2.2.10.10: omitted navigation helper reviewed at leaf/prologue and return	50ccbad4bba81add872f360df37289b4bea712d2906c53a859998f98bd75ce8c
+0x00564940	0x00564AA6	358	FUN_00564940		Unverified	2.2.10.10: omitted navigation helper reviewed at leaf/prologue and return	ef3146f6bd2f7d896ad75fd980354b966a1d4e8968aa2b1b9304eb833d04ba76
+0x00564AA6	0x00564ABC	22	FUN_00564aa6		Unverified	2.2.10.10: omitted navigation helper reviewed at leaf/prologue and return	96d8b57e11be70b8d17349ae83bdd98ffa75366265afdcc035c84e7a2a083f06
+0x00564ABC	0x00564B18	92	FUN_00564abc		Unverified	2.2.10.10: omitted navigation helper reviewed at leaf/prologue and return	816743c5de6a01867714d4b975d6b5bd3dfa42ff5ae31daacc61ce203cf98596
+0x00564B18	0x00564CCC	436	FUN_00564b18		Unverified	2.2.10.10: omitted navigation helper reviewed at leaf/prologue and return	c267fb121de61a11467a92d9dc8f8af2cbcb7b1a7c37a6185b54046240f1da42
 0x00564CCC	0x00567AF4	11816	navigation_ui_reflash_page_handler	g2-navigation-ui	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x005623A0	26c4acb794a55fe576aa73b49ec2432e5566217083c1242dd36c9259324d8248
 0x00567AF4	0x00567C8C	408	navigation_ui_exit_page_handler	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x00565054 sim 0.904	f7ea7347ce3cb41b95d6d06d6e5aef5d4ea44fcd0c60446a8def9bb7747a6787
 0x00567C8C	0x00567C92	6	navigation_location_item_y	g2/src/apollo-main/ui/a-51-navigation-ui/navigation_ui_select.c	Strong	2.2.10.10: moved from 2.2.9.22 0x005651E4	6b600134ef2dae6d4cf249dce890d454ffb43155cd454c5fdcba78369fd49181

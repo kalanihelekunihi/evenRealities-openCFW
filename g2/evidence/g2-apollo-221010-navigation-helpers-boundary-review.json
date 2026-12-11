@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scope": "Seven omitted 2.2.10.10 navigation helpers before reflash handler",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "new_spans": [
+    {
+      "start": "0x0056452C",
+      "end": "0x00564548",
+      "return_at": "0x00564532",
+      "stock_sha256": "0bf38cb192b23d891818e760d949c206bf9a41a01ad2c8518ad62572f22eb28c"
+    },
+    {
+      "start": "0x00564548",
+      "end": "0x0056478C",
+      "return_at": "0x00564774",
+      "stock_sha256": "fb0cb87952fd38245111bfbca1a94279ab4f80a5f13c99405aed070be8c1c34e"
+    },
+    {
+      "start": "0x0056478C",
+      "end": "0x00564940",
+      "return_at": "0x00564900",
+      "stock_sha256": "50ccbad4bba81add872f360df37289b4bea712d2906c53a859998f98bd75ce8c"
+    },
+    {
+      "start": "0x00564940",
+      "end": "0x00564AA6",
+      "return_at": "0x00564AA4",
+      "stock_sha256": "ef3146f6bd2f7d896ad75fd980354b966a1d4e8968aa2b1b9304eb833d04ba76"
+    },
+    {
+      "start": "0x00564AA6",
+      "end": "0x00564ABC",
+      "return_at": "0x00564AB2",
+      "stock_sha256": "96d8b57e11be70b8d17349ae83bdd98ffa75366265afdcc035c84e7a2a083f06"
+    },
+    {
+      "start": "0x00564ABC",
+      "end": "0x00564B18",
+      "return_at": "0x00564B00",
+      "stock_sha256": "816743c5de6a01867714d4b975d6b5bd3dfa42ff5ae31daacc61ce203cf98596"
+    },
+    {
+      "start": "0x00564B18",
+      "end": "0x00564CCC",
+      "return_at": "0x00564BD8",
+      "stock_sha256": "c267fb121de61a11467a92d9dc8f8af2cbcb7b1a7c37a6185b54046240f1da42"
+    }
+  ],
+  "following_existing": {
+    "start": "0x00564CCC",
+    "end": "0x00567AF4",
+    "name": "navigation_ui_reflash_page_handler",
+    "stock_sha256": "26c4acb794a55fe576aa73b49ec2432e5566217083c1242dd36c9259324d8248"
+  },
+  "review": [
+    "The 0x0056452C and 0x00564AA6 entries are short leaf functions ending in BX LR. Five other entries begin with Thumb push prologues and have terminal pops to PC at the recorded addresses.",
+    "The seven ranges fill the previously unlisted 0x0056452C..0x00564CCC interval while retaining alignment/literal bytes through each following entry.",
+    "The maintained navigation_ui_reflash_page_handler starts at 0x00564CCC and returns at 0x00567AB0. The heuristic start 0x00565342 begins within that handler rather than at its prologue."
+  ],
+  "limits": [
+    "Address-based names for the seven helpers remain unverified.",
+    "This local addition does not establish whole-image function or pseudocode completeness."
+  ]
+}
