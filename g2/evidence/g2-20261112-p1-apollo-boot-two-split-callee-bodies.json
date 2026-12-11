@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Two directly called bootloader entries with noncontiguous historical bodies excluded from single-range symbol batches",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "rows": [
+    {
+      "entry": "0x00414E7C",
+      "historical_body_bytes": 546,
+      "historical_body_sha256": "ee68035a596e163ce9961f594511366e50bd78b04815846ed15e96c354ab450e",
+      "address_order_concat_sha256": "c50d6f667cddb55311ac0968a4a4dae35dd00081bd22941e6908f614cd15b5ba",
+      "address_order_concat_matches_historical": false,
+      "ranges": [
+        {
+          "start": "0x00414E7C",
+          "end_exclusive": "0x00415012",
+          "bytes": 406,
+          "sha256": "9d8d3ccbfbaf445c80b5bce92d728c121f537afd4148d5fcee9131f84226d940",
+          "first_instruction": {
+            "address": "0x00414E7C",
+            "mnemonic": "push.w",
+            "operands": "{r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}"
+          },
+          "last_instruction": {
+            "address": "0x00415010",
+            "mnemonic": "b",
+            "operands": "#0x415018"
+          }
+        },
+        {
+          "start": "0x00415018",
+          "end_exclusive": "0x004150A4",
+          "bytes": 140,
+          "sha256": "0ed43ac6932dce18c9042ec402067e097676c164bbfaf2f56993a9ff6cac5e84",
+          "first_instruction": {
+            "address": "0x00415018",
+            "mnemonic": "bl",
+            "operands": "#0x415fae"
+          },
+          "last_instruction": {
+            "address": "0x004150A0",
+            "mnemonic": "pop.w",
+            "operands": "{r4, r5, r6, r7, r8, sb, sl, fp, pc}"
+          }
+        }
+      ]
+    },
+    {
+      "entry": "0x0041568C",
+      "historical_body_bytes": 104,
+      "historical_body_sha256": "8e696e1fb54917a436f850e562f74e8cc8734c259fdaac9f767a3c264ff427cd",
+      "address_order_concat_sha256": "f9131d437adf46e50c1705f7b28e33d7671cde732e46d799106da7d6f9438d79",
+      "address_order_concat_matches_historical": false,
+      "ranges": [
+        {
+          "start": "0x0041568C",
+          "end_exclusive": "0x004156AC",
+          "bytes": 32,
+          "sha256": "e0294160ea267d7f79540d517dc72e5a084496cbd167c0d301640609f78a810f",
+          "first_instruction": {
+            "address": "0x0041568C",
+            "mnemonic": "cbz",
+            "operands": "r2, #0x4156e8"
+          },
+          "last_instruction": {
+            "address": "0x004156AA",
+            "mnemonic": "nop",
+            "operands": ""
+          }
+        },
+        {
+          "start": "0x004156EA",
+          "end_exclusive": "0x00415732",
+          "bytes": 72,
+          "sha256": "ee33a3e128227062a45d81ed52e12b4deac629749f7092bb0f0572a8ffef9949",
+          "first_instruction": {
+            "address": "0x004156EA",
+            "mnemonic": "subs",
+            "operands": "r2, r2, #4"
+          },
+          "last_instruction": {
+            "address": "0x00415730",
+            "mnemonic": "bx",
+            "operands": "lr"
+          }
+        }
+      ]
+    }
+  ],
+  "branch_edges": [
+    {
+      "source": "0x00415010",
+      "instruction_bytes_hex": "02e0",
+      "target": "0x00415018",
+      "intervening_bytes_hex": "00bf00000000"
+    },
+    {
+      "source": "0x004156A6",
+      "instruction_bytes_hex": "40f02080",
+      "target": "0x004156EA",
+      "intervening_entry": "0x004156AC",
+      "intervening_return": "0x004156E8"
+    }
+  ],
+  "limits": [
+    "The first branch skips a NOP and four zero bytes; precise byte roles beyond this local branch remain to be reviewed.",
+    "The second entry appears to share a tail after a separate copy routine; shared code ownership and complete control flow require independent review.",
+    "The historical body hashes do not equal simple address-order concatenation of the listed locked ranges; each range is pinned separately.",
+    "No contiguous symbol bound, G1 admission, or source C is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
