@@ -2673,7 +2673,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004AF614	0x004AF63C	40	FUN_004af614		Unverified	2.2.10.10: added (new-body)	3a76e0cb465a10c9a7409d8e3ab65090ebdac9a5e50d2becd8607f6a363d7111
 0x004AF63C	0x004AF654	24	ring_master_reconnect	g2-app-ble-central	Strong	2.2.10.10: moved from 2.2.9.22 0x004AE114	48e724a197c5e6715917439a694eee0eccfeef5c2c05ed4a7f2a972450c84e27
 0x004AF688	0x004AF778	240	FUN_004ae154		Unverified	2.2.10.10: changed from 2.2.9.22 0x004AE154 sim 0.848	08cc243f954249b9cd5fec5438a83bb1dcae2d5a28df4a74c16640ddce3449a8
-0x004AF778	0x004AFA28	688	_bleMasterScanStop	g2-app-ble-central	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004AE254	7391dcb14ba7276bf768f4e8312639df71db0395a5064f9b6ffe561abb9d3e0f
+0x004AF778	0x004AF99C	548	_bleMasterScanStop	g2-app-ble-central	Inferred	2.2.10.10: BLE central scan prologue, return, and data tail reviewed	f239597880a2094d236b173490d392333a508cf5389d218bed335698c0e906fa
+0x004AF99C	0x004AFBBC	544	_masterScan	g2-app-ble-central	Inferred	2.2.10.10: BLE central scan prologue, return, and data tail reviewed	e5c9d7c951b47425497d6813b0da002ad551a72fc080e8f775e6536e2c117ea6
 0x004AFBBC	0x004B0036	1146	_bleMasterScanReport	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004AE644 sim 0.887	ecec1a93d007590b6e23fe041bb1c7358f4cd018c941b1c19c333e957a3a4221
 0x004B0036	0x004B0170	314	FUN_004b0036		Unverified	2.2.10.10: added (new-body)	f634842340f08dd10a9a316d13bdea7d3435e4462ab01bba07641c89631d8471
 0x004B0170	0x004B029C	300	_masterConnectCancel	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004AEBE4 sim 0.598	8ad2461ceabd82b50bfca37e5e85fff6b28caf1539742b7355b0f8077926ddce

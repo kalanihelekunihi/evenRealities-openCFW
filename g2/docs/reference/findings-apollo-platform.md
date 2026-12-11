@@ -483,6 +483,13 @@ The former aggregate stopped inside the final MCU-mode function.
 All eleven ranges now match their stock bytes.
 [2.2.10.10 power and RTC boundary review](../../evidence/g2-apollo-221010-power-rtc-boundary-review.json)
 
+The 2.2.10.10 BLE master scan stop and scan functions begin at
+`0x004AF778` and `0x004AF99C`. The maintained row had run through
+the second function, and the heuristic starts were inside the two
+bodies. Both now have separate stock-hashed extents through their
+data tails; their semantic names remain inferred.
+[2.2.10.10 BLE master scan boundary review](../../evidence/g2-apollo-221010-ble-master-scan-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

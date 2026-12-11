@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "Two BLE central scan functions in stock 2.2.10.10",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x004AF778",
+    "end": "0x004AFA28",
+    "name": "_bleMasterScanStop"
+  },
+  "spans": [
+    {
+      "start": "0x004AF778",
+      "end": "0x004AF99C",
+      "return_at": "0x004AF968",
+      "name": "_bleMasterScanStop",
+      "stock_sha256": "f239597880a2094d236b173490d392333a508cf5389d218bed335698c0e906fa"
+    },
+    {
+      "start": "0x004AF99C",
+      "end": "0x004AFBBC",
+      "return_at": "0x004AFB4C",
+      "name": "_masterScan",
+      "stock_sha256": "e5c9d7c951b47425497d6813b0da002ad551a72fc080e8f775e6536e2c117ea6"
+    }
+  ],
+  "review": [
+    "0x004AF778 begins with a push and returns at 0x004AF968; bytes through 0x004AF99C are its aligned data/literal tail. The heuristic 0x004AF8A0 candidate is inside this body.",
+    "0x004AF99C begins with a separate push and returns at 0x004AFB4C; the former maintained row ended at 0x004AFA28 inside it. The heuristic _masterScan start at 0x004AF9B6 is an interior instruction.",
+    "The next maintained BLE central report function begins at 0x004AFBBC."
+  ],
+  "limits": [
+    "Both semantic names are inferred from adjacent-release BLE central lineage.",
+    "This local correction does not establish whole-image function or pseudocode completeness."
+  ]
+}
