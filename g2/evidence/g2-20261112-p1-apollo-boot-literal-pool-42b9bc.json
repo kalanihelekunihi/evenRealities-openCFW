@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact literal pool after spot manager routines in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x0042B9BA",
+    "end_exclusive": "0x0042BA00",
+    "bytes": 70,
+    "alignment_halfword": {
+      "address": "0x0042B9BA",
+      "bytes_hex": "0000"
+    },
+    "literal_pool": {
+      "start": "0x0042B9BC",
+      "end_exclusive": "0x0042BA00",
+      "bytes": 68,
+      "sha256": "0181857223c08ae586c2cc3d235cf3c11961bcfada85733e53439ed87a135d44",
+      "aligned_words": 17,
+      "direct_load_count": 40,
+      "rows": [
+        {
+          "address": "0x0042B9BC",
+          "value": "0x200270A4",
+          "direct_loads": [
+            "0x0042ADFC",
+            "0x0042AE06",
+            "0x0042AE12",
+            "0x0042AE58",
+            "0x0042B3C0",
+            "0x0042B3CA",
+            "0x0042B3D2",
+            "0x0042B566",
+            "0x0042B570",
+            "0x0042B578"
+          ]
+        },
+        {
+          "address": "0x0042B9C0",
+          "value": "0x4002004C",
+          "direct_loads": [
+            "0x0042AE88",
+            "0x0042B464",
+            "0x0042B494",
+            "0x0042B5F8"
+          ]
+        },
+        {
+          "address": "0x0042B9C4",
+          "value": "0x200270AC",
+          "direct_loads": [
+            "0x0042AE8C",
+            "0x0042B358",
+            "0x0042B618"
+          ]
+        },
+        {
+          "address": "0x0042B9C8",
+          "value": "0x200271B2",
+          "direct_loads": [
+            "0x0042AEA8",
+            "0x0042B024",
+            "0x0042B060",
+            "0x0042B4F4"
+          ]
+        },
+        {
+          "address": "0x0042B9CC",
+          "value": "0x20000144",
+          "direct_loads": [
+            "0x0042AEB2"
+          ]
+        },
+        {
+          "address": "0x0042B9D0",
+          "value": "0x4002037C",
+          "direct_loads": [
+            "0x0042AEC2",
+            "0x0042B042",
+            "0x0042B4E6"
+          ]
+        },
+        {
+          "address": "0x0042B9D4",
+          "value": "0x400204D8",
+          "direct_loads": [
+            "0x0042AF08"
+          ]
+        },
+        {
+          "address": "0x0042B9D8",
+          "value": "0x200271C0",
+          "direct_loads": [
+            "0x0042AF18",
+            "0x0042AF42",
+            "0x0042AFFE",
+            "0x0042B008"
+          ]
+        },
+        {
+          "address": "0x0042B9DC",
+          "value": "0x40008800",
+          "direct_loads": [
+            "0x0042AF28"
+          ]
+        },
+        {
+          "address": "0x0042B9E0",
+          "value": "0x40008000",
+          "direct_loads": [
+            "0x0042AF54"
+          ]
+        },
+        {
+          "address": "0x0042B9E4",
+          "value": "0x40008010",
+          "direct_loads": [
+            "0x0042AF64"
+          ]
+        },
+        {
+          "address": "0x0042B9E8",
+          "value": "0x200271B0",
+          "direct_loads": [
+            "0x0042B030"
+          ]
+        },
+        {
+          "address": "0x0042B9EC",
+          "value": "0x40020380",
+          "direct_loads": [
+            "0x0042B0E6"
+          ]
+        },
+        {
+          "address": "0x0042B9F0",
+          "value": "0x40020344",
+          "direct_loads": [
+            "0x0042B1AC",
+            "0x0042B216"
+          ]
+        },
+        {
+          "address": "0x0042B9F4",
+          "value": "0x40020354",
+          "direct_loads": [
+            "0x0042B1B6"
+          ]
+        },
+        {
+          "address": "0x0042B9F8",
+          "value": "0x40020358",
+          "direct_loads": [
+            "0x0042B222"
+          ]
+        },
+        {
+          "address": "0x0042B9FC",
+          "value": "0x20000148",
+          "direct_loads": [
+            "0x0042B2B0"
+          ]
+        }
+      ]
+    }
+  },
+  "method": "Decode current bootloader.tsv symbol ranges as Thumb M-class and resolve PC-relative LDR targets as Align(instruction address + 4,4) plus displacement.",
+  "limits": [
+    "Each aligned word has a direct load; semantic roles and indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
