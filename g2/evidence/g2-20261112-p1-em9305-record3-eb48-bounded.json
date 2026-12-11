@@ -1,0 +1,167 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x30eb48",
+      "--stop-address=0x30eb8c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "The 0x30eb8a NOP is candidate padding, not established executable code.",
+    "Decoded span is not a complete behavioral pseudocode review.",
+    "ARC loop semantics, runtime selection, independent review and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x30eb48",
+        "bytes": "4a248074",
+        "instruction": "mov\tlp_count,0x12"
+      },
+      {
+        "address": "0x30eb4c",
+        "bytes": "0a23800ff0000c08",
+        "instruction": "mov\tr3,0xf0080c"
+      },
+      {
+        "address": "0x30eb54",
+        "bytes": "a8208001",
+        "instruction": "lp\t12\t;0x30eb60"
+      },
+      {
+        "address": "0x30eb58",
+        "bytes": "04100c04",
+        "instruction": "ld.ab\tr12,[r0,4]"
+      },
+      {
+        "address": "0x30eb5c",
+        "bytes": "241b1003",
+        "instruction": "st.ab\tr12,[r3,36]"
+      },
+      {
+        "address": "0x30eb60",
+        "bytes": "4a244071",
+        "instruction": "mov\tlp_count,0x5"
+      },
+      {
+        "address": "0x30eb64",
+        "bytes": "4a200000",
+        "instruction": "mov\tr0,0"
+      },
+      {
+        "address": "0x30eb68",
+        "bytes": "a820c002",
+        "instruction": "lp\t22\t;0x30eb7e"
+      },
+      {
+        "address": "0x30eb6c",
+        "bytes": "40200304",
+        "instruction": "add\tr3,r0,0x10"
+      },
+      {
+        "address": "0x30eb70",
+        "bytes": "ab23d002",
+        "instruction": "sr\tr3,[1035]"
+      },
+      {
+        "address": "0x30eb74",
+        "bytes": "0471",
+        "instruction": "add_s\tr0,r0,1"
+      },
+      {
+        "address": "0x30eb76",
+        "bytes": "01118304",
+        "instruction": "ldb.ab\tr3,[r1,1]"
+      },
+      {
+        "address": "0x30eb7a",
+        "bytes": "ab231003",
+        "instruction": "sr\tr3,[1036]"
+      },
+      {
+        "address": "0x30eb7e",
+        "bytes": "33d8",
+        "instruction": "mov_s\tr0,0x33"
+      },
+      {
+        "address": "0x30eb80",
+        "bytes": "ab20d002",
+        "instruction": "sr\tr0,[1035]"
+      },
+      {
+        "address": "0x30eb84",
+        "bytes": "e07f",
+        "instruction": "j_s.d\t[blink]"
+      },
+      {
+        "address": "0x30eb86",
+        "bytes": "ab228801",
+        "instruction": "sr\tr2,[irq_priority]"
+      },
+      {
+        "address": "0x30eb8a",
+        "bytes": "e078",
+        "instruction": "nop_s"
+      }
+    ],
+    "caller": {
+      "from": "0x30eee8",
+      "to": "0x30eb48"
+    },
+    "candidate_code_sha256": "7a0473029a20174fe7b15afe0050addd910c2b475b73f832d73491eca0bf947d",
+    "candidate_code_span": [
+      "0x30eb48",
+      "0x30eb8a"
+    ],
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-eb48-candidate-001/001/slice.objdump.txt",
+      "sha256": "93f93588e814d5475b0aedbb885b023dc1d0b0473c5233a8fdfe5df6418d4748"
+    },
+    "instruction_rows": 18,
+    "next_prologue": "0x30eb8c",
+    "package_span": [
+      52076,
+      52144
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x30eb54",
+        "to": "0x30eb60"
+      },
+      {
+        "from": "0x30eb68",
+        "to": "0x30eb7e"
+      }
+    ],
+    "record3_offsets": [
+      51016,
+      51084
+    ],
+    "runtime_span": [
+      "0x30eb48",
+      "0x30eb8c"
+    ],
+    "trailing_nop_candidate_padding": [
+      "0x30eb8a",
+      "0x30eb8c"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 direct callee at 0x30eb48; bounded ARC code candidate.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
