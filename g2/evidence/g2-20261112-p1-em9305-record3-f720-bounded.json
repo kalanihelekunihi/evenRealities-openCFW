@@ -1,0 +1,103 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x30f720",
+      "--stop-address=0x30f730",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "The 0x30f72e NOP is candidate padding, not established executable code.",
+    "Decoded span is not a complete behavioral pseudocode review.",
+    "Runtime selection, independent review and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x30f720",
+        "bytes": "c340f0003004",
+        "instruction": "mov_s\tr0,0xf00430"
+      },
+      {
+        "address": "0x30f726",
+        "bytes": "2080",
+        "instruction": "ld_s\tr1,[r0,0]"
+      },
+      {
+        "address": "0x30f728",
+        "bytes": "97b9",
+        "instruction": "bset_s\tr1,r1,0x17"
+      },
+      {
+        "address": "0x30f72a",
+        "bytes": "e07f",
+        "instruction": "j_s.d\t[blink]"
+      },
+      {
+        "address": "0x30f72c",
+        "bytes": "20a0",
+        "instruction": "st_s\tr1,[r0,0]"
+      },
+      {
+        "address": "0x30f72e",
+        "bytes": "e078",
+        "instruction": "nop_s"
+      }
+    ],
+    "caller": {
+      "from": "0x30ee5a",
+      "to": "0x30f720"
+    },
+    "candidate_code_sha256": "562c7e6e4c5f3abf11d39caea8bfde83f1a771690a4e3750875d0b8a38b75bcc",
+    "candidate_code_span": [
+      "0x30f720",
+      "0x30f72e"
+    ],
+    "candidate_effect": "Read 32 bits at 0xf00430, set bit 23, write back in the delayed return slot.",
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-f720-candidate-001/001/slice.objdump.txt",
+      "sha256": "19b4c54fa3065e4c4bc5e4ade52048a90ba36aba70575118b1acc24abee726f8"
+    },
+    "identical_prior_helper_span": [
+      "0x30f710",
+      "0x30f71e"
+    ],
+    "instruction_rows": 6,
+    "next_prologue": "0x30f730",
+    "package_span": [
+      55108,
+      55124
+    ],
+    "printed_direct_edges": [],
+    "record3_offsets": [
+      54048,
+      54064
+    ],
+    "runtime_span": [
+      "0x30f720",
+      "0x30f730"
+    ],
+    "trailing_nop_candidate_padding": [
+      "0x30f72e",
+      "0x30f730"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 direct callee at 0x30f720; bounded ARC code candidate.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
