@@ -13,6 +13,14 @@
     "path": "g2/research/corpus/case/ghidra/open-2026-09-29/functions-000.jsonl",
     "sha256": "5447649e214aaf10cbe916d3474dcdfbece16a0570d3d243dc9e34e64ed39ab7"
   },
+  "reviewed_case_tail": {
+    "path": "g2/evidence/g2-20261112-p1-case-descriptor-tail-index.json",
+    "sha256": "4fd0dc65951e23d2e6847dfefb81147e44e489a47f417c622f6927e3e000fa20",
+    "raw_span": [
+      "0xD26C",
+      "0xD406"
+    ]
+  },
   "method": "Scan each raw offset with offset modulo four nonzero, decode u32 little-endian, retain 0x08000000 <= value < 0x08000000 + raw length; annotate historical body membership, Thumb instruction-byte coverage and direct PC-relative LDR/VLDR loads of the two crossed aligned words.",
   "rows": [
     {
@@ -55,7 +63,8 @@
           "bytes_hex": "08f026fc",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "historical_instruction_bytes"
     },
     {
       "raw_offset": "0x04309",
@@ -88,7 +97,8 @@
             "0x080042DA"
           ]
         }
-      ]
+      ],
+      "source_context": "branch_tail_zero_halfword_and_loaded_literal"
     },
     {
       "raw_offset": "0x04CF2",
@@ -113,7 +123,8 @@
             "0x08004C5A"
           ]
         }
-      ]
+      ],
+      "source_context": "crossed_direct_literal_words"
     },
     {
       "raw_offset": "0x04E86",
@@ -138,7 +149,8 @@
             "0x08004E08"
           ]
         }
-      ]
+      ],
+      "source_context": "crossed_direct_literal_words"
     },
     {
       "raw_offset": "0x051EF",
@@ -180,7 +192,8 @@
           "bytes_hex": "80000843",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "historical_instruction_bytes"
     },
     {
       "raw_offset": "0x0571B",
@@ -222,7 +235,8 @@
           "bytes_hex": "c00008d4",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "historical_instruction_bytes"
     },
     {
       "raw_offset": "0x05C7E",
@@ -247,7 +261,8 @@
             "0x08005C52"
           ]
         }
-      ]
+      ],
+      "source_context": "crossed_direct_literal_words"
     },
     {
       "raw_offset": "0x06B76",
@@ -272,7 +287,8 @@
             "0x08006A9A"
           ]
         }
-      ]
+      ],
+      "source_context": "crossed_direct_literal_words"
     },
     {
       "raw_offset": "0x06C79",
@@ -297,7 +313,8 @@
             "0x08006C64"
           ]
         }
-      ]
+      ],
+      "source_context": "crossed_direct_literal_words"
     },
     {
       "raw_offset": "0x08542",
@@ -322,7 +339,8 @@
             "0x080084C8"
           ]
         }
-      ]
+      ],
+      "source_context": "crossed_direct_literal_words"
     },
     {
       "raw_offset": "0x0A375",
@@ -354,7 +372,8 @@
             "0x0800A358"
           ]
         }
-      ]
+      ],
+      "source_context": "branch_tail_zero_halfword_and_loaded_literal"
     },
     {
       "raw_offset": "0x0B0EB",
@@ -396,7 +415,8 @@
           "bytes_hex": "40000872",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "historical_instruction_bytes"
     },
     {
       "raw_offset": "0x0B1E1",
@@ -438,7 +458,8 @@
           "bytes_hex": "08720022",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "historical_instruction_bytes"
     },
     {
       "raw_offset": "0x0D329",
@@ -459,7 +480,8 @@
           "bytes_hex": "08000000",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "reviewed_case_tail_data_span"
     },
     {
       "raw_offset": "0x0D385",
@@ -480,7 +502,8 @@
           "bytes_hex": "08000a00",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "reviewed_case_tail_data_span"
     },
     {
       "raw_offset": "0x0D39D",
@@ -501,7 +524,8 @@
           "bytes_hex": "08040204",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "reviewed_case_tail_data_span"
     },
     {
       "raw_offset": "0x0D3DD",
@@ -522,7 +546,8 @@
           "bytes_hex": "08000000",
           "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "reviewed_case_tail_data_span"
     }
   ],
   "counts": {
@@ -531,11 +556,17 @@
     "outside_historical_body_span": 10,
     "fully_in_historical_instructions": 5,
     "historical_body_boundary_mixed": 2,
-    "outside_body_with_both_aligned_words_directly_loaded": 6
+    "outside_body_with_both_aligned_words_directly_loaded": 6,
+    "source_contexts": {
+      "branch_tail_zero_halfword_and_loaded_literal": 2,
+      "crossed_direct_literal_words": 6,
+      "historical_instruction_bytes": 5,
+      "reviewed_case_tail_data_span": 4
+    }
   },
   "limits": [
     "The scan detects only this literal 32-bit encoding and address window; encoded, transformed, computed and external references are outside scope.",
-    "A historical body span and a linear Thumb decode do not independently prove all included bytes are executable; crossed aligned words do not exclude packed data pointers.",
+    "Source contexts explain why these shifted windows arise but do not prove that every byte has no other consumer or packed interpretation.",
     "No standalone nested program, whole-case discovery closure or G1 admission follows from this bounded sweep."
   ]
 }
