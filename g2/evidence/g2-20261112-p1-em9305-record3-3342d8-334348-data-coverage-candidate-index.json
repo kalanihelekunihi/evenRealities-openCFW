@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-642/001/receipt.json",
+      "sha256": "26fd651f8ec9d54ab2cba741e9e8fd4d4282c0c1e0cbdcd1afa277178a0a13b1"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-642/001/classify.py",
+      "sha256": "d2f3169ac043ae385b6e4f92f1fe763d2f4d1182f3e69b862398f4573aa2abbb"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-642/001/coverage-draft.jsonl",
+      "sha256": "35e60eab2fb3de9975c38f53b0febd780cca4b83a6ff50186ef07ddca145d0f9"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3342d8-334348-data-bounded.json",
+      "sha256": "d8e4c7ac84a9457b4a3a3f2acc07bbba98af89b77894a856a9ca437f60a07672"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3342d8-334348-data-001/001/reproduce.py",
+      "sha256": "e89229d78d8ca746d0e94833e5b836a45994d65da0cea90ab0f262e50d70ceb5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "new_data_candidate_bytes_per_view": 112,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5861
+  },
+  "limits": [
+    "The typed initializer reproduces the 112 locked bytes; full consumer review remains open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 IRQ priority and UART baud table from 0x3342d8 to 0x334348 and two-view coverage draft 642.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

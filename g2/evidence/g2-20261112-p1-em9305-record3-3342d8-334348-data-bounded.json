@@ -1,0 +1,50 @@
+{
+  "basis": [
+    "Stock IRQ priority and UART baud readers are identified in the prior table review.",
+    "The typed source initializer packs byte for byte to the locked image."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 112
+  },
+  "inputs": {
+    "prior_table_review": {
+      "path": "g2/evidence/g2-20261123-em9305-tailshim-aux-mmio-typed-rodata-paired-sims.json",
+      "sha256": "62460197b8c3a7e53cc00be391125212a6a208f58b30ac856bbffe00c4430140"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    }
+  },
+  "limits": [
+    "Candidate data only; full call-path and ROM consumer review remain open.",
+    "No canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 112,
+      "layout": "irq_priority_u8_50_ff_pad_2_uart_baud_u32_15",
+      "record3_span": [
+        204504,
+        204616
+      ],
+      "runtime_span": [
+        "0x3342d8",
+        "0x334348"
+      ],
+      "sha256": "42439becab94d9cd67df6adfa207f26080de7ba1fb333087b6687cb74dca5bc8"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
