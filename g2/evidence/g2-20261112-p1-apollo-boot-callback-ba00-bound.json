@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound the callback target at 0x0042BA00 in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "callback_pointer_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-callback-pointer-block-index.json",
+    "sha256": "b7036716d5ecaec97ea61d28cb5138e36d03983083147ac908b43a22e987f418"
+  },
+  "function": {
+    "entry": "0x0042BA00",
+    "end_exclusive": "0x0042BD8C",
+    "size": 908,
+    "sha256": "1a5659a51222d91d03686766dd6caf89fcb4a813088e80095f61d554cc575450",
+    "pointer_literal": "0x0041D168",
+    "pointer_word": "0x0042BA01",
+    "load_runtime_address": "0x0041D00C",
+    "store_runtime_address": "0x0041D00E",
+    "first_instruction": "0x0042BA00 PUSH.W {R4, R5, R6, R7, R8, SB, SL, LR}",
+    "terminal_instruction": "0x0042BD88 POP.W {R4, R5, R6, R7, R8, SB, SL, PC}",
+    "decoded_instruction_count": 368,
+    "internal_exit_branches": ["0x0042BA86 BNE.W 0x0042BD7E", "0x0042BACA B 0x0042BD86", "0x0042BACE B 0x0042BD86"],
+    "next_entry": "0x0042BD8C"
+  },
+  "limits": [
+    "This is an exact local code extent with a direct callback assignment, not proof of runtime execution or complete caller and data-flow coverage.",
+    "The other callback targets and canonical G1 admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
