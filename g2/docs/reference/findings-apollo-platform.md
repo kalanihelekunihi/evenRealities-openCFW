@@ -577,6 +577,11 @@ stock-hashed extent reaches the next AppDb handler prologue at
 `0x004858AC`, preserving the data after the return.
 [2.2.10.10 AppDb NVM status span review](../../evidence/g2-apollo-221010-appdb-nvm-status-span-review.json)
 
+The 2.2.10.10 BLE advertising neighbor aggregate at `0x004D1D00..0x004D2308`
+contains four separate Thumb functions. Reviewed prologues and returns split it
+at `0x004D1EB8`, `0x004D205C`, and `0x004D21B8`; address-based names remain
+unverified. [2.2.10.10 BLE advertising neighbor boundary review](../../evidence/g2-apollo-221010-ble-adv-neighbor-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

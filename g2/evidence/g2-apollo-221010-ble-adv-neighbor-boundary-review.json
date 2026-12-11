@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "Four function boundaries in 2.2.10.10 BLE advertising neighbor aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x004D1D00",
+    "end": "0x004D2308",
+    "name": "FUN_004ce568",
+    "stock_sha256": "a0c757cf97883a271979e83332754cde16a29503586c9420a96589d284a9074c"
+  },
+  "spans": [
+    {
+      "start": "0x004D1D00",
+      "end": "0x004D1EB8",
+      "return_at": "0x004D1E9E",
+      "stock_sha256": "0d9e7df2e0121ea7f44cdb924bf82445b9d730bf7d298385e86cc3f8314b6635"
+    },
+    {
+      "start": "0x004D1EB8",
+      "end": "0x004D205C",
+      "return_at": "0x004D2046",
+      "stock_sha256": "362dd9ea1e6553c663473ed6ad1170460a59f6a9abc96402285ca303658ab22d"
+    },
+    {
+      "start": "0x004D205C",
+      "end": "0x004D21B8",
+      "return_at": "0x004D21AC",
+      "stock_sha256": "cb2b8c2540a5156911ce825426872d968bcd97265a443c10172ef196b6c40fb5"
+    },
+    {
+      "start": "0x004D21B8",
+      "end": "0x004D2308",
+      "return_at": "0x004D2302",
+      "stock_sha256": "4e0bf92f32cf1f4fa81e38931c9aee7de4c24752b1bfbbd33d4429af9d5b78f3"
+    }
+  ],
+  "review": [
+    "Four distinct Thumb push prologues and terminal pops to PC occur within the former 0x004D1D00..0x004D2308 row.",
+    "The heuristic candidate ended the first function at 0x004D1EB8 but did not include the later starts at 0x004D205C and 0x004D21B8.",
+    "Each range retains post-return alignment/literal bytes through the next prologue. DmAdvInit begins at 0x004D2308."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local split does not establish whole-image function or pseudocode completeness."
+  ]
+}

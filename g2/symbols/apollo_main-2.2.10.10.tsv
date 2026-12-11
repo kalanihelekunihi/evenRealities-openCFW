@@ -3358,7 +3358,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004D1A48	0x004D1AA4	92	FUN_004d1a48		Unverified	2.2.10.10: added (new-body)	caf0bf613d85c09cf2ef5661e238ef3ab74720608d9f3ad3fcf7ae979378e3c2
 0x004D1AA4	0x004D1CD2	558	FUN_004ce2b0		Unverified	2.2.10.10: changed from 2.2.9.22 0x004CE2B0 sim 0.918	1cd26507d3790030da7516e21d348f334bab373fea0b28e32c5b268de910a605
 0x004D1CD2	0x004D1CE6	20	dmAdvMsgHandler	packetcraft-cordio-dm-adv-leg	Strong	2.2.10.10: moved from 2.2.9.22 0x004CE53A	7da44b81b540def661789d31a850c988087d2d7528f65b9e67aa4f526098f595
-0x004D1D00	0x004D2308	1544	FUN_004ce568		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x004CE568	a0c757cf97883a271979e83332754cde16a29503586c9420a96589d284a9074c
+0x004D1D00	0x004D1EB8	440	FUN_004d1d00		Unverified	2.2.10.10: BLE advertising neighbor aggregate split at reviewed prologue and return	0d9e7df2e0121ea7f44cdb924bf82445b9d730bf7d298385e86cc3f8314b6635
+0x004D1EB8	0x004D205C	420	FUN_004d1eb8		Unverified	2.2.10.10: BLE advertising neighbor aggregate split at reviewed prologue and return	362dd9ea1e6553c663473ed6ad1170460a59f6a9abc96402285ca303658ab22d
+0x004D205C	0x004D21B8	348	FUN_004d205c		Unverified	2.2.10.10: BLE advertising neighbor aggregate split at reviewed prologue and return	cb2b8c2540a5156911ce825426872d968bcd97265a443c10172ef196b6c40fb5
+0x004D21B8	0x004D2308	336	FUN_004d21b8		Unverified	2.2.10.10: BLE advertising neighbor aggregate split at reviewed prologue and return	4e0bf92f32cf1f4fa81e38931c9aee7de4c24752b1bfbbd33d4429af9d5b78f3
 0x004D2308	0x004D232A	34	DmAdvInit	packetcraft-cordio-dm-adv-leg	Strong	2.2.10.10: moved from 2.2.9.22 0x004CEB70	4089026efdbd9320e3d3125a860e42bc8da1b30a3fb46f4a716508066a1f667c
 0x004D232A	0x004D2340	22		cordio	Unverified	2.2.10.10: moved from 2.2.9.22 0x004CEB92	939d91236540477fb9c89c5e3da073254115829762deb682ec24bceabfd8fc45
 0x004D23A0	0x004D23C8	40	appProcMsg	cordio/ble-profiles/sources/af/app_main.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x004CFD5C	210641a33e3381a7c7ab181c9608b12f92e1a349ce7320f9355c1d0a0f4d2592
