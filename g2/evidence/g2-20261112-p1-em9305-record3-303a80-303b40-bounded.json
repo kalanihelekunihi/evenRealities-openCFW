@@ -1,0 +1,79 @@
+{
+  "basis": [
+    "Both ARC list walkers decode contiguously through their returns, with checked backward loops and two key-generation calls each.",
+    "The symbol ledger, C source and caller identify the full and selective refresh entries."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 2,
+    "candidate_code_bytes_per_view": 192
+  },
+  "inputs": {
+    "full_refresh_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_303a80.c",
+      "sha256": "58ff8ab99e6b636b9928b2b3d8262ce01dd42def424bc7e94b6ee475c8396957"
+    },
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "selective_refresh_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_303ad8.c",
+      "sha256": "a652fd23263ac65aaac206a55adc77d164b9078adb1799fe5a3a93968ace6385"
+    },
+    "source_caller": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_callback_324dd4.c",
+      "sha256": "d7e6c1e6bf20289f4885eed2b00acb7d5eec9d353638fa2ee6ca92080a62394e"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 88,
+      "instruction_count": 31,
+      "loop_target": "0x303a84",
+      "record3_span": [
+        5760,
+        5848
+      ],
+      "role": "BbBleResListRefreshEntries",
+      "runtime_span": [
+        "0x303a80",
+        "0x303ad8"
+      ],
+      "sha256": "aa4f0c63f1bd22a3084154ac356f955c2919946cb5fc6459caeea8b3fc036cf4"
+    },
+    {
+      "candidate_bytes": 104,
+      "instruction_count": 37,
+      "loop_target": "0x303ae4",
+      "record3_span": [
+        5848,
+        5952
+      ],
+      "role": "BbBleResListRefreshEntry",
+      "runtime_span": [
+        "0x303ad8",
+        "0x303b40"
+      ],
+      "sha256": "2bdd57b5ab0b4d253b2be7b70a5b7d9ab6b7f2c8a7b8664e14b7c2c68c063ace"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
