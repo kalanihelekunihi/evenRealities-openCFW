@@ -4792,7 +4792,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005255BC	0x005255E0	36	lv_tileview_tile_constructor	LVGL/widgets/tileview/lv_tileview.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00514C2C	3ca42d59087ac67961ecbec1f34d13b7613c267a7a14bb925563a27720bcebb1
 0x005255E0	0x0052569E	190	tileview_event_cb	LVGL/widgets/tileview/lv_tileview.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00514C50	3f317d3dc2979c08a6c05ffff6648d072133fdc081adb973cf6351d1fe056b2b
 0x005256A0	0x005256FC	92	CALLBACK_MGR_CreateNode	g2-callback-manager	Strong	2.2.9.22: moved from 2.2.8.4 0x00514D24	6bc365ffa2220d1b827152eafb43902efa22edb8ca42a132bb2a03665eb4f2f4
-0x005256B0	0x005256B4	4	heap_free	g2/src/apollo-main/runtime/a-43-heap-wrappers/heap_alloc_checked.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00514D20	03ce40721ec52e5bd3eb572a00a1b1ddb9c3c7bca1ffd1d477af34d501e114c2
 0x005256FC	0x00525708	12	callback_mgr_delete_node	g2-callback-manager	Strong	2.2.9.22: moved from 2.2.8.4 0x00514D80	26126dd9970815f993a5cee612a654fdb6b27b5ecad4bf3e25145dfaba5897ac
 0x00525708	0x005257AE	166	CALLBACK_MGR_Init	g2-callback-manager	Strong	2.2.9.22: moved from 2.2.8.4 0x00514D8C	982b613a97675a8aff1576371e46144436f258c8a02648b5adb6b1dfe821561d
 0x005257AE	0x00525818	106	CALLBACK_MGR_Deinit	g2-callback-manager	Strong	2.2.9.22: moved from 2.2.8.4 0x00514E32	db40c4f648ad0642215712a68ff3295bd8b56bbe1f65e8855de8a2e196860408

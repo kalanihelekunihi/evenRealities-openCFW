@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scope": "False heap_free remap inside 2.2.9.22 CALLBACK_MGR_CreateNode",
+  "image_base": "0x00438000",
+  "old_release": "2.2.8.4",
+  "old_heap_free": {
+    "start": "0x00514D20",
+    "end": "0x00514D24",
+    "bytes": "60f7dbbe",
+    "description": "B.W thunk to 0x00475ADA"
+  },
+  "new_release": "2.2.9.22",
+  "new_image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "removed_candidate": {
+    "address": "0x005256B0",
+    "end": "0x005256B4",
+    "size": "4",
+    "name": "heap_free",
+    "module": "g2/src/apollo-main/runtime/a-43-heap-wrappers/heap_alloc_checked.c",
+    "confidence": "Strong",
+    "evidence": "2.2.9.22: moved from 2.2.8.4 0x00514D20",
+    "stock_sha256": "03ce40721ec52e5bd3eb572a00a1b1ddb9c3c7bca1ffd1d477af34d501e114c2"
+  },
+  "actual_containing_function": {
+    "start": "0x005256A0",
+    "end": "0x005256FC",
+    "name": "CALLBACK_MGR_CreateNode",
+    "bl_at": "0x005256AE",
+    "bl_target": "0x0043D74E",
+    "candidate_offset": "0x005256B0",
+    "instruction_at_candidate": "second halfword of BL"
+  },
+  "result": "The candidate was a branch halfword inside the callback-manager body and is removed from the symbol table. The old heap_free thunk has no validated counterpart in this release.",
+  "limit": "No claim of whole-image heap coverage."
+}

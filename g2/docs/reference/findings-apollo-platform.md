@@ -530,6 +530,12 @@ former was misnamed in two releases. Both stock-hashed boundaries
 and their callee targets are now recorded.
 [Navigation container thunk review](../../evidence/g2-apollo-navigation-container-thunks-review.json)
 
+The 2.2.9.22 `heap_free` candidate at `0x005256B0` began in the
+second halfword of a `BL` inside `CALLBACK_MGR_CreateNode`. It was a
+false remap from the 2.2.8.4 thunk and is removed. A corresponding
+2.2.9.22 heap wrapper has not been located.
+[2.2.9.22 false heap-free remap](../../evidence/g2-apollo-22922-false-heap-free-remap.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
