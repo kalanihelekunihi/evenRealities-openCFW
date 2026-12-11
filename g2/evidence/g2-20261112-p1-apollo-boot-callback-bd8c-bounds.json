@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Three adjacent callback entry points in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "callback_pointer_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-callback-pointer-block-index.json",
+    "sha256": "b7036716d5ecaec97ea61d28cb5138e36d03983083147ac908b43a22e987f418"
+  },
+  "functions": [
+    {"entry": "0x0042BD8C", "end_exclusive": "0x0042BD9C", "size": 16, "pointer_literal": "0x0041D170", "pointer_word": "0x0042BD8D", "bytes_hex": "15480621026861f35d62026000207047", "sha256": "be4eee4794c9782d543005a82ac0e4e56dfe436069af6c275ce44403ed968e49", "terminal_instruction": "0x0042BD9A BX LR", "following_data": {"address": "0x0042BD9C", "word": "0x200000A4"}},
+    {"entry": "0x0042BDA0", "end_exclusive": "0x0042BDBC", "size": 28, "pointer_literal": "0x0041D174", "pointer_word": "0x0042BDA1", "bytes_hex": "8a4801688a4a914206d19d49006ac0090a6860f309020a6000207047", "sha256": "5b778e55e31d125b0010a2f28e87be6a4a7c8a424afcce5f2651318f33959762", "conditional_branch": "0x0042BDA8 BNE 0x0042BDB8", "terminal_instruction": "0x0042BDBA BX LR", "pc_relative_literal_words": ["0x0042BFCC", "0x0042BFD0", "0x0042C020"]},
+    {"entry": "0x0042BDBC", "end_exclusive": "0x0042BDE4", "size": 40, "pointer_literal": "0x0041D178", "pointer_word": "0x0042BDBD", "bytes_hex": "83480168834a91420cd19749826e92080b6862f305030b609449806e0a6860f3d0320a6000207047", "sha256": "052fa599a17346e2f42d30db543e5c1c5ddf7036e6e2fddd254e21ce41963c9d", "conditional_branch": "0x0042BDC4 BNE 0x0042BDE0", "terminal_instruction": "0x0042BDE2 BX LR", "pc_relative_literal_words": ["0x0042BFCC", "0x0042BFD0", "0x0042C024", "0x0042C028"], "following_data": {"address": "0x0042BDE4", "words": ["0x4002034C", "0x200000F4", "0x400083E0"]}}
+  ],
+  "limits": [
+    "These bounds identify code spans and direct Thumb pointer literals; they do not prove runtime execution or the behavior of callers.",
+    "The literal pools and remaining callback targets are separate inventory work. No canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
