@@ -1,0 +1,67 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "candidate_code_bytes_per_view": 26
+  },
+  "inputs": {
+    "assembler": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-as",
+      "sha256": "389ff0858265b113a07567fcfcffc50831d85fd275bc7fffba90f2cfdf2e7a0a"
+    },
+    "assembler_probe": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-bswp8-312344-001/001/probe.bin",
+      "sha256": "12a012b7a463ee8a8cfa2aba0a92682ea21fe07cc35d5ce9d53869ab01f8e47e"
+    },
+    "assembler_probe_source": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-bswp8-312344-001/001/probe.s",
+      "sha256": "fffa4bbe0365803b74d479255840cb89b35440bcde2cf9c165055493c27df4c5"
+    },
+    "objcopy": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objcopy",
+      "sha256": "1a59950a18ef77b99b26b74d35b9c6041fa9f849fda75eaea08282a5da6dc0da"
+    },
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return and branch paths; Vendor log2p1 identity follows the SDK declaration; zero-input semantics, full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 26,
+      "instruction_count": 7,
+      "record3_span": [
+        65348,
+        65374
+      ],
+      "return_address": "0x312358",
+      "runtime_span": [
+        "0x312344",
+        "0x31235e"
+      ],
+      "sha256": "1a3c2dbfee48c3eaf38958367a558cb05781ed67680e31aef38b9245e6c29bfc"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "vendor_extension": {
+    "declaration": "g2/docs/reference/findings-codec-em9305.md",
+    "mnemonic": "bswp8 r0,r0",
+    "operational_behavior": "unverified",
+    "runtime_address": "0x312344",
+    "word": "0x382f000e"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "assembler_probe_binary": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-bswp8-312344-001/001/probe.bin",
+      "sha256": "12a012b7a463ee8a8cfa2aba0a92682ea21fe07cc35d5ce9d53869ab01f8e47e"
+    },
+    "assembler_probe_source": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-bswp8-312344-001/001/probe.s",
+      "sha256": "fffa4bbe0365803b74d479255840cb89b35440bcde2cf9c165055493c27df4c5"
+    },
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-285/001/receipt.json",
+      "sha256": "cae489388423c7484b82fed8343c82819a8ec96e820183afc254964d43aa40f6"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-285/001/classify.py",
+      "sha256": "97c2d037662d473709b07a0515846bcf3625eda02b1b87727cff7de309c0d9ec"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-285/001/coverage-draft.jsonl",
+      "sha256": "b03858f520e19633befb01c62a7d508f4236d755cc7423023cb2df3e07b14d61"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-312344-31235e-bounded.json",
+      "sha256": "971a97f1bdc7a2da7acd8583c59e273eaa78d9b91b5eee3d1363d0e5373ab994"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-312344-31235e-001/001/reproduce.py",
+      "sha256": "29be3b46d27edd9c592f6ed488fcfa0e5ff7acb895becd62a9faa690a9a4c732"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "new_code_candidate_bytes_per_view": 26,
+    "record3_code_candidate_bytes_total": 51940,
+    "rows": 2427
+  },
+  "limits": [
+    "Vendor bswp8 encoding was reassembled and byte matched; complete operational semantics, full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ARC whitening-seed routine from 0x312344 to 0x31235e with two-view coverage draft 285.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
