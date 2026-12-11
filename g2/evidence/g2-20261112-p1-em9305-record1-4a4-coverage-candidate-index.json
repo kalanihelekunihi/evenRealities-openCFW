@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-024/001/classify.py",
+      "sha256": "fb51e7e1e5220fb0968bf460d1b1f6128040db01039ce46159d7778a0ac0d30d"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-024/001/coverage-draft.jsonl",
+      "sha256": "9c6dc8fe68e0a6e1eef7b425f81e70010f358f3d74ffb2febf3aa281e7865eb3"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-024/001/receipt.json",
+      "sha256": "19a85985bbfeb5ea47bef3fe9f34a08f5df37f0923bbaaa041964a1af092b451"
+    },
+    "stock_boundary_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record1-4a4-candidate.json",
+      "sha256": "40239ca2fab11bdb3111a862edcce0209710337f830e74f7a92dd7490133c5b9"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 152,
+    "new_candidate_code_bytes": 50,
+    "record1_candidate_code_bytes": 374
+  },
+  "limits": [
+    "Candidate classification awaits independent review and canonical admission.",
+    "External boot-ROM selection, full pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical stock EM9305 0x3004a4 code coverage candidate.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

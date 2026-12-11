@@ -1,0 +1,76 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "record0_disassembly_sha256": "785e94ad341c0b50395bc18b65feaf6e2fd9a11df41f7a2b80755e1541b5353e",
+    "record0_sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee",
+    "record1_disassembly_sha256": "3296b598850bcf91fdb9c4493c8e59a1036416e4047704c248b1ffdd727f2ce6",
+    "record1_sha256": "e3fdf1874d05d7687aeda3b60061dd0f3814fdc0b246d7bfbe2291fa457d645b",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "Vendor getAllHeaderEntries starts eight bytes later and cannot supply this stock routine boundary.",
+    "The locked call and gap-free ARC decode support candidate code, not complete behavior or runtime execution.",
+    "Independent classification review, canonical admission, external boot-ROM selection and G1 remain open."
+  ],
+  "result": {
+    "direct_caller": {
+      "bytes_hex": "a20c2000",
+      "from": "0x300004",
+      "to": "0x3004a4"
+    },
+    "direct_edges": [
+      {
+        "from": "0x3004a6",
+        "to": "0x300524"
+      },
+      {
+        "from": "0x3004b4",
+        "to": "0x3004d4"
+      },
+      {
+        "from": "0x3004ba",
+        "to": "0x3004d4"
+      },
+      {
+        "from": "0x3004bc",
+        "to": "0x300050"
+      },
+      {
+        "from": "0x3004c4",
+        "to": "0x300664"
+      },
+      {
+        "from": "0x3004ca",
+        "to": "0x300504"
+      },
+      {
+        "from": "0x3004d2",
+        "to": "0x3004b4"
+      }
+    ],
+    "following_nop": "0x3004d6",
+    "package_span": [
+      512,
+      562
+    ],
+    "printed_instruction_rows": 18,
+    "record1_offsets": [
+      164,
+      214
+    ],
+    "return_address": "0x3004d4",
+    "runtime_span": [
+      "0x3004a4",
+      "0x3004d6"
+    ],
+    "stock_sha256": "5e819a6b89cf508a2badda43fbfac4d141ee6178dafdfb31c8641da772ad526b",
+    "vendor_getAllHeaderEntries_start": "0x3004ac"
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-1 0x3004a4 routine candidate reached from record-0 entry.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
