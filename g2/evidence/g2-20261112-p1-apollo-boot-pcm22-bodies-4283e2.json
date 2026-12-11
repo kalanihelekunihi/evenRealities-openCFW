@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Four bounded Thumb bodies in locked Apollo bootloader PCM22 transition gap",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x004283E2",
+    "end_exclusive": "0x00428920",
+    "bytes": 1342,
+    "body_bytes": 1340,
+    "alignment_bytes": 2,
+    "bodies": [
+      {
+        "selector": 3,
+        "start": "0x004283E2",
+        "end_exclusive": "0x00428506",
+        "bytes": 292,
+        "sha256": "f87a46ff367ce309a8fbd0ce1c0ae0097f00de2b4c898858d966df1da688f7c7",
+        "sequential_thumb_mclass_instructions": 101,
+        "first_instruction": "0x004283E2 push.w {r2, r3, r4, r5, r6, r7, r8, sb, sl, lr}",
+        "terminal_instruction": "0x00428502 pop.w {r0, r1, r4, r5, r6, r7, r8, sb, sl, pc}",
+        "manual_binding_source": "g2/src/apollo-bootloader/initializer-callbacks/startup_pcm22_sequence3.c",
+        "manual_binding_symbol": "opencfw_spot_pcm22_transition3"
+      },
+      {
+        "selector": 4,
+        "start": "0x00428506",
+        "end_exclusive": "0x0042863E",
+        "bytes": 312,
+        "sha256": "cd801faef0531043621aeddbdfc3ab7659b492bdab75fe384a6ebfd81ca71a9d",
+        "sequential_thumb_mclass_instructions": 109,
+        "first_instruction": "0x00428506 push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+        "terminal_instruction": "0x0042863A pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+        "manual_binding_source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_remaining_native/pcm22_remaining.c",
+        "manual_binding_symbol": "opencfw_spot_pcm22_transition4"
+      },
+      {
+        "selector": 5,
+        "start": "0x0042863E",
+        "end_exclusive": "0x00428840",
+        "bytes": 514,
+        "sha256": "1ca4dc237d5a62982dd4361eb54a7b76308d0a822e5e26c9ce78ed0ef5120547",
+        "sequential_thumb_mclass_instructions": 183,
+        "first_instruction": "0x0042863E push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+        "terminal_instruction": "0x0042883C pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+        "manual_binding_source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_hot_native/pcm22_sequence5.c",
+        "manual_binding_symbol": "opencfw_spot_pcm22_transition5"
+      },
+      {
+        "selector": 6,
+        "start": "0x00428840",
+        "end_exclusive": "0x0042891E",
+        "bytes": 222,
+        "sha256": "fc89fc0dea111bfc856d5bfc6768e1366ce28ec23119b3612d003cfc993e92f5",
+        "sequential_thumb_mclass_instructions": 80,
+        "first_instruction": "0x00428840 push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+        "terminal_instruction": "0x0042891A pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+        "manual_binding_source": "g2/src/apollo-bootloader/initializer-callbacks/pcm21_selector6/pcm22_sequence6.c",
+        "manual_binding_symbol": "opencfw_spot_pcm22_transition6"
+      }
+    ],
+    "trailing_alignment_halfword": {
+      "address": "0x0042891E",
+      "bytes_hex": "0000"
+    }
+  },
+  "historical_binding_evidence": "g2/evidence/bootloader-manual-body-bindings.json",
+  "limits": [
+    "The four bodies have exact contiguous Thumb M-class decode and terminal returns; the historical manual bindings identify candidate source implementations, not frozen corpus or byte-identical source rebuilds.",
+    "No incoming-call or complete reachability claim is made here.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
