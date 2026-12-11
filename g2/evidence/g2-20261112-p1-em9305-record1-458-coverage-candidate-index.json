@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-022/001/classify.py",
+      "sha256": "a12b10cb4b59fb839a8f5b7d714562e1d403ae332030863588d48a8897cf03a6"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-022/001/coverage-draft.jsonl",
+      "sha256": "90a42bea12e8bb86a687af23d9eaa604ee0cb97b22fe8173a3e628a89d5997c6"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-022/001/receipt.json",
+      "sha256": "c587ba4f9852a3b8d9eaa8438d93482f1a9e5dd7536653b8a483e24db6bb2ce5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 146,
+    "new_stock_routine_candidate_code_bytes": 42,
+    "record1_candidate_code_bytes": 292
+  },
+  "limits": [
+    "Independent review and canonical classification remain pending.",
+    "External boot-ROM selection, full pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical stock EM9305 record-1 0x300458 routine coverage candidate.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
