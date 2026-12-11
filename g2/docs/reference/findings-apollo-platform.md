@@ -496,6 +496,13 @@ The same two spans are now represented separately for stock
 entry bytes and the shared continuation bytes match the hashes in
 the split-body evidence.
 
+Four 2.3.0.24 overlaps remain by design: the general `__aeabi_memcpy`
+path shares its aligned `__aeabi_memcpy4` entry, while `op_i`,
+`cf2_hintmap_dump`, and `Ins_SANGW` each use the preceding function's
+terminal `BX LR` as their entire body. These are shared instructions,
+not separate-body boundary errors.
+[2.3.0.24 shared-entry review](../../evidence/g2-apollo-23024-shared-entry-review.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

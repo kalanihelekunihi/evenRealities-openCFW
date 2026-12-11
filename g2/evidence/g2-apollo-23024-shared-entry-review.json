@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scope": "Remaining overlapping named stock spans in genuine 2.3.0.24 Apollo main after separate-body repairs",
+  "image_base": "0x00438000",
+  "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+  "cases": [
+    {
+      "classification": "shared_aligned_memcpy_entry",
+      "outer": {
+        "start": "0x00439BE4",
+        "end": "0x00439C8A",
+        "name": "__aeabi_memcpy",
+        "stock_sha256": "8e696e1fb54917a436f850e562f74e8cc8734c259fdaac9f767a3c264ff427cd"
+      },
+      "inner_entry": {
+        "start": "0x00439C04",
+        "end": "0x00439C42",
+        "name": "__aeabi_memcpy4",
+        "stock_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066"
+      },
+      "review_window": [
+        {
+          "address": "0x00439BF8",
+          "mnemonic": "lsls",
+          "operands": "r3, r1, #0x1e"
+        },
+        {
+          "address": "0x00439BFA",
+          "mnemonic": "bne",
+          "operands": "#0x439bea"
+        },
+        {
+          "address": "0x00439BFC",
+          "mnemonic": "lsls",
+          "operands": "r3, r0, #0x1e"
+        },
+        {
+          "address": "0x00439BFE",
+          "mnemonic": "bne.w",
+          "operands": "#0x439c42"
+        },
+        {
+          "address": "0x00439C02",
+          "mnemonic": "nop",
+          "operands": ""
+        },
+        {
+          "address": "0x00439C04",
+          "mnemonic": "subs",
+          "operands": "r2, #0x10"
+        },
+        {
+          "address": "0x00439C06",
+          "mnemonic": "blo",
+          "operands": "#0x439c18"
+        },
+        {
+          "address": "0x00439C08",
+          "mnemonic": "push",
+          "operands": "{r4, r5}"
+        }
+      ],
+      "reason": "The general byte-copy path reaches the word-aligned memcpy4 entry at 0x00439C04 and also branches to the shifted-word path at 0x00439C42."
+    },
+    {
+      "classification": "shared_return",
+      "outer": {
+        "start": "0x0045E494",
+        "end": "0x0045E49E",
+        "name": "op_n",
+        "stock_sha256": "d3e98844ac00422b055117cd745123b1d09e5afcb2fe75946d55879034c28b2c"
+      },
+      "inner_entry": {
+        "start": "0x0045E49C",
+        "end": "0x0045E49E",
+        "name": "op_i",
+        "stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+      },
+      "review_window": [
+        {
+          "address": "0x0045E494",
+          "mnemonic": "cmp",
+          "operands": "r0, #0"
+        },
+        {
+          "address": "0x0045E496",
+          "mnemonic": "bpl",
+          "operands": "#0x45e49c"
+        },
+        {
+          "address": "0x0045E498",
+          "mnemonic": "rsbs",
+          "operands": "r0, r0, #0"
+        },
+        {
+          "address": "0x0045E49A",
+          "mnemonic": "b",
+          "operands": "#0x45e49c"
+        },
+        {
+          "address": "0x0045E49C",
+          "mnemonic": "bx",
+          "operands": "lr"
+        }
+      ],
+      "reason": "op_n branches to the BX LR instruction used as the entire op_i body."
+    },
+    {
+      "classification": "shared_return",
+      "outer": {
+        "start": "0x005F10B2",
+        "end": "0x005F10BC",
+        "name": "cf2_hint_lock",
+        "stock_sha256": "ebb68c344cbfb1058ac72de2597c13dd15abad6c45c81765ff453c08b6c60308"
+      },
+      "inner_entry": {
+        "start": "0x005F10BA",
+        "end": "0x005F10BC",
+        "name": "cf2_hintmap_dump",
+        "stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+      },
+      "review_window": [
+        {
+          "address": "0x005F10B2",
+          "mnemonic": "ldr",
+          "operands": "r1, [r0]"
+        },
+        {
+          "address": "0x005F10B4",
+          "mnemonic": "orrs",
+          "operands": "r1, r1, #0x10"
+        },
+        {
+          "address": "0x005F10B8",
+          "mnemonic": "str",
+          "operands": "r1, [r0]"
+        },
+        {
+          "address": "0x005F10BA",
+          "mnemonic": "bx",
+          "operands": "lr"
+        }
+      ],
+      "reason": "cf2_hint_lock writes the flag then falls into the BX LR instruction used as the entire no-op cf2_hintmap_dump body."
+    },
+    {
+      "classification": "shared_return",
+      "outer": {
+        "start": "0x00617470",
+        "end": "0x00617478",
+        "name": "Ins_SMD",
+        "stock_sha256": "4bbb42e47151ed9222f645ed244f6bb8b4001711b15557c68bbe07a52ff56889"
+      },
+      "inner_entry": {
+        "start": "0x00617476",
+        "end": "0x00617478",
+        "name": "Ins_SANGW",
+        "stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+      },
+      "review_window": [
+        {
+          "address": "0x00617470",
+          "mnemonic": "ldr",
+          "operands": "r1, [r1]"
+        },
+        {
+          "address": "0x00617472",
+          "mnemonic": "str.w",
+          "operands": "r1, [r0, #0x138]"
+        },
+        {
+          "address": "0x00617476",
+          "mnemonic": "bx",
+          "operands": "lr"
+        }
+      ],
+      "reason": "Ins_SMD stores the distance then falls into the BX LR instruction used as the entire no-op Ins_SANGW body."
+    }
+  ],
+  "result": "All four overlaps are shared code or return instructions, so both names and overlapping byte ranges remain in the symbol table. They are not independent disjoint function bodies.",
+  "limits": [
+    "This classification does not establish whole-image function coverage or source rebuild identity."
+  ]
+}
