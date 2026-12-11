@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "discovery-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/064/discovery-draft.jsonl",
+      "sha256": "84dd75558209600be3e19ae58cb033a26a964302035098f39477b6d48c62f73e"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/064/receipt.json",
+      "sha256": "38f9f602cdd091756586607125c6ca1f34ecdbf8e8e39c4f6b3487b43d933245"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/064/reproduce.py",
+      "sha256": "a900753cd290f1b8b5d563037c763df2ab9087a9d8e25bc5ae3482411088a9ff"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "new_ble_evidence_pins": 4,
+    "payload_rows": 6,
+    "unresolved_items": 7
+  },
+  "limits": [
+    "Mechanical audit is not independent review.",
+    "No complete record-3 coverage, canonical discovery reconciliation or G1 receipt."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical discovery draft 064 pins five adjacent EM9305 ARC candidate routines.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
