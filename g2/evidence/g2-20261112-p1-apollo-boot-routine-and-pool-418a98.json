@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound direct-called Thumb routine and five-word literal pool in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x00418A98",
+    "end_exclusive": "0x00418AE8",
+    "bytes": 80,
+    "routine": {
+      "start": "0x00418A98",
+      "end_exclusive": "0x00418AD4",
+      "bytes": 60,
+      "sha256": "ff8698752afd2cb15d2109ceee45aed0a2044a5ef11f4f19dcd30a9b9ed90f23",
+      "sequential_thumb_mclass_instructions": 23,
+      "first_instruction": "0x00418A98 push {r3, r4, r5, lr}",
+      "terminal_instruction": "0x00418AD2 pop {r0, r4, r5, pc}",
+      "incoming_direct_bl": "0x004189C0"
+    },
+    "literal_pool": {
+      "start": "0x00418AD4",
+      "end_exclusive": "0x00418AE8",
+      "bytes": 20,
+      "sha256": "d0e6dd15987be549da1fdea1a4316cc74c19421f23f9b2e37a2b1ec1818b27d2",
+      "aligned_words": 5,
+      "direct_load_count": 14,
+      "rows": [
+        {
+          "address": "0x00418AD4",
+          "value": "0x20027168",
+          "direct_loads": [
+            "0x0041815E"
+          ]
+        },
+        {
+          "address": "0x00418AD8",
+          "value": "0x0043412C",
+          "direct_loads": [
+            "0x00418172"
+          ]
+        },
+        {
+          "address": "0x00418ADC",
+          "value": "0x20027164",
+          "direct_loads": [
+            "0x004181A0",
+            "0x00418398",
+            "0x0041845A",
+            "0x004189DE"
+          ]
+        },
+        {
+          "address": "0x00418AE0",
+          "value": "0x20026F5C",
+          "direct_loads": [
+            "0x0041830C",
+            "0x004187E2",
+            "0x00418A04",
+            "0x00418A74"
+          ]
+        },
+        {
+          "address": "0x00418AE4",
+          "value": "0x20027148",
+          "direct_loads": [
+            "0x0041835A",
+            "0x00418364",
+            "0x0041891A",
+            "0x00418950"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": [
+    "The direct caller and complete Thumb return establish a bounded code entry; full semantics and call closure remain open.",
+    "All five words have direct PC-relative loads in current symbol ranges, but their indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
