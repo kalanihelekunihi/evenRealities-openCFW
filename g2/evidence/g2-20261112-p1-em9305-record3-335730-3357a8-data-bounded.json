@@ -1,0 +1,73 @@
+{
+  "basis": [
+    "Stock ARC secondary initialization indexes callback pointers at 0x335730 and state bytes at 0x335790.",
+    "The symbolic callback and state arrays reproduce both locked-image spans."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 120,
+    "pointer_entries": 24,
+    "state_entries": 24
+  },
+  "inputs": {
+    "callbacks_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_transition_rom_tables.c",
+      "sha256": "bf9bf7d433859ff87ff5e9598e36ceaf3887c1f067e9e9f38b3fb9e73fa290f8"
+    },
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_registered_322d68.c",
+      "sha256": "3f6e1eccdc6f938b9abcb444e9842c1fc728c2a2236344b8b1fc516477fbb6de"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "states_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Two preceding 0xff bytes remain unknown.",
+    "Callback pseudocode and ABI require independent review; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 96,
+      "layout": "secondary_init_callbacks_4x6",
+      "record3_span": [
+        209712,
+        209808
+      ],
+      "runtime_span": [
+        "0x335730",
+        "0x335790"
+      ],
+      "sha256": "3900df637093e94c270fd4df3e8dca41d42944192e5de27e0430967039c9cfdf"
+    },
+    {
+      "candidate_bytes": 24,
+      "layout": "secondary_init_states_4x6",
+      "record3_span": [
+        209808,
+        209832
+      ],
+      "runtime_span": [
+        "0x335790",
+        "0x3357a8"
+      ],
+      "sha256": "8fa5884be40ff60e81f3410c853bb811f8c0fce19e267a6e3f343a75c3811272"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
