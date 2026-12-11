@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Local source-target classification of all 97 aligned in-flash case pointer words from the pinned case challenge",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_box.raw.bin",
+    "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+  },
+  "historical_function_census": {
+    "path": "g2/research/corpus/case/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "5447649e214aaf10cbe916d3474dcdfbece16a0570d3d243dc9e34e64ed39ab7"
+  },
+  "supporting_evidence": [
+    {
+      "path": "g2/evidence/g2-20261112-p1-case-odd-pointer-code-leads.json",
+      "sha256": "13096ea5ec0687697f08d62dabc530ee0af3721df8aacafdc4de8e08027bbdb4"
+    },
+    {
+      "path": "g2/evidence/g2-20261112-p1-case-even-pointer-text-targets.json",
+      "sha256": "f3c04fe778c9203d58d6b797e52c65a4942fefc701dd8d5fd9090b186f9331cb"
+    },
+    {
+      "path": "g2/evidence/g2-20261112-p1-case-even-pointer-nontext-targets.json",
+      "sha256": "46f90763042d3cc220ed859e3a304ec4d7ba90982245475a6105045cef757f3f"
+    }
+  ],
+  "counts": {
+    "aligned_in_flash_pointer_words": 97,
+    "historical_function_entry_targets": 54,
+    "new_thumb_code_leads": 8,
+    "text_targets": 24,
+    "binary_targets": 11,
+    "unassigned_within_this_scan": 0
+  },
+  "limits": [
+    "The four classes partition only aligned 32-bit in-flash pointer words in the locked raw case image. Unaligned, encoded, computed, transformed and runtime-generated references remain outside this scan.",
+    "Historical function-entry matches are targets in an older census, not proof of complete code/data coverage or execution.",
+    "No whole-case discovery closure, canonical admission, or G1 claim."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
