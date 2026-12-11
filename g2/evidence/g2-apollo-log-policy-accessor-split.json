@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "scope": "Compact-log output-mask and level-policy byte accessors in four stock Apollo images",
+  "image_base": "0x00438000",
+  "source": "g2/src/apollo-main/system/a-01-log-config/compress_log_flags.c",
+  "releases": [
+    {
+      "release": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "literals": [
+        "0x20004D84",
+        "0x20004D85"
+      ],
+      "rows": [
+        {
+          "start": "0x0043D748",
+          "end": "0x0043D74E",
+          "name": "compress_log_set_output_flags",
+          "stock_sha256": "b0363d144f7e22e6f8da8357f70432660c186015ea716628e82211d9d9189a15"
+        },
+        {
+          "start": "0x0043D74E",
+          "end": "0x0043D754",
+          "name": "g2_log_output_flags_get_43d0ce",
+          "stock_sha256": "09ea6382a5313264e011bea2af3c70d00a8f6dc50dbafdb69fdc09f54f4ae2c6"
+        },
+        {
+          "start": "0x0043D754",
+          "end": "0x0043D75A",
+          "name": "compress_log_set_level_43d0d4",
+          "stock_sha256": "0b503a4a2649baae5df9c59eace6374931971a390cd532536dfa8ae38ec22cec"
+        },
+        {
+          "start": "0x0043D75A",
+          "end": "0x0043D760",
+          "name": "audio_log_policy_get_43d0da",
+          "stock_sha256": "f83fd49a9fbbb3999ba7843ad28222e9aad26b76de97ebc8e0477bdd5d5e9f89"
+        }
+      ],
+      "rate_limiter_start": "0x0043D760",
+      "rate_limiter_end": "0x0043D86C",
+      "rate_limiter_name": "compress_log_rate_allow_43d760",
+      "rate_limiter_stock_sha256": "9276d40bbf45f3560735a2856ade30b28ade5fc5e749d0dce046560db0e56769"
+    },
+    {
+      "release": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "literals": [
+        "0x20004D84",
+        "0x20004D85"
+      ],
+      "rows": [
+        {
+          "start": "0x0043D748",
+          "end": "0x0043D74E",
+          "name": "compress_log_set_output_flags",
+          "stock_sha256": "b0363d144f7e22e6f8da8357f70432660c186015ea716628e82211d9d9189a15"
+        },
+        {
+          "start": "0x0043D74E",
+          "end": "0x0043D754",
+          "name": "g2_log_output_flags_get_43d0ce",
+          "stock_sha256": "09ea6382a5313264e011bea2af3c70d00a8f6dc50dbafdb69fdc09f54f4ae2c6"
+        },
+        {
+          "start": "0x0043D754",
+          "end": "0x0043D75A",
+          "name": "compress_log_set_level_43d0d4",
+          "stock_sha256": "0b503a4a2649baae5df9c59eace6374931971a390cd532536dfa8ae38ec22cec"
+        },
+        {
+          "start": "0x0043D75A",
+          "end": "0x0043D760",
+          "name": "audio_log_policy_get_43d0da",
+          "stock_sha256": "f83fd49a9fbbb3999ba7843ad28222e9aad26b76de97ebc8e0477bdd5d5e9f89"
+        }
+      ],
+      "rate_limiter_start": "0x0043D760",
+      "rate_limiter_end": "0x0043D86C",
+      "rate_limiter_name": "compress_log_rate_allow_43d760",
+      "rate_limiter_stock_sha256": "db391148b0cf8a0e264b982e50c5ab86e27a9af05bf5590ddb93c50dce439e57"
+    },
+    {
+      "release": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "literals": [
+        "0x20005510",
+        "0x20005511"
+      ],
+      "rows": [
+        {
+          "start": "0x0043D748",
+          "end": "0x0043D74E",
+          "name": "compress_log_set_output_flags",
+          "stock_sha256": "b0363d144f7e22e6f8da8357f70432660c186015ea716628e82211d9d9189a15"
+        },
+        {
+          "start": "0x0043D74E",
+          "end": "0x0043D754",
+          "name": "g2_log_output_flags_get_43d0ce",
+          "stock_sha256": "09ea6382a5313264e011bea2af3c70d00a8f6dc50dbafdb69fdc09f54f4ae2c6"
+        },
+        {
+          "start": "0x0043D754",
+          "end": "0x0043D75A",
+          "name": "compress_log_set_level_43d0d4",
+          "stock_sha256": "0b503a4a2649baae5df9c59eace6374931971a390cd532536dfa8ae38ec22cec"
+        },
+        {
+          "start": "0x0043D75A",
+          "end": "0x0043D760",
+          "name": "audio_log_policy_get_43d0da",
+          "stock_sha256": "f83fd49a9fbbb3999ba7843ad28222e9aad26b76de97ebc8e0477bdd5d5e9f89"
+        }
+      ],
+      "rate_limiter_start": "0x0043D760",
+      "rate_limiter_end": "0x0043D86C",
+      "rate_limiter_name": "compress_log_rate_allow_43d760",
+      "rate_limiter_stock_sha256": "4aa8e7ceeccb1993f3dba952de049ed2928819b4cf2df7700263ca3da2c4bec0"
+    },
+    {
+      "release": "2.3.2.14",
+      "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "literals": [
+        "0x2000772D",
+        "0x2000772E"
+      ],
+      "rows": [
+        {
+          "start": "0x0043D624",
+          "end": "0x0043D62A",
+          "name": "compress_log_set_output_flags",
+          "stock_sha256": "b0363d144f7e22e6f8da8357f70432660c186015ea716628e82211d9d9189a15"
+        },
+        {
+          "start": "0x0043D62A",
+          "end": "0x0043D630",
+          "name": "g2_log_output_flags_get_43d0ce",
+          "stock_sha256": "09ea6382a5313264e011bea2af3c70d00a8f6dc50dbafdb69fdc09f54f4ae2c6"
+        },
+        {
+          "start": "0x0043D630",
+          "end": "0x0043D636",
+          "name": "compress_log_set_level_43d0d4",
+          "stock_sha256": "0b503a4a2649baae5df9c59eace6374931971a390cd532536dfa8ae38ec22cec"
+        },
+        {
+          "start": "0x0043D636",
+          "end": "0x0043D63C",
+          "name": "audio_log_policy_get_43d0da",
+          "stock_sha256": "f83fd49a9fbbb3999ba7843ad28222e9aad26b76de97ebc8e0477bdd5d5e9f89"
+        }
+      ],
+      "rate_limiter_start": "0x0043D63C",
+      "rate_limiter_end": "0x0043D748",
+      "rate_limiter_name": "compress_log_rate_allow_43d760",
+      "rate_limiter_stock_sha256": "8850642deca812ec143abdcd8d7ce7ab9f4f3759d1da3514ca78ddb0ee08139d"
+    }
+  ],
+  "basis": [
+    "Each setter is ldr of a shared literal, strb r0, bx lr; each getter is ldr of the same literal, ldrb r0, bx lr.",
+    "The first shared literal is the output-mask RAM byte; the immediately following RAM byte is the level policy. Addresses vary by release.",
+    "The following function starts with a Thumb push prologue."
+  ],
+  "limit": "Local accessor identity and boundaries do not establish whole-image source completeness."
+}

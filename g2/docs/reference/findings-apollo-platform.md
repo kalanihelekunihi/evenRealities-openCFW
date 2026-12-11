@@ -592,6 +592,16 @@ contains five small scalar words. They remain outside the function
 tables, with hashes pinned for each stock release.
 [Early Apollo log data gaps](../../evidence/g2-apollo-early-log-data-gaps.json)
 
+From 2.2.9.22 through 2.3.2.14, the compact-log output-mask
+getter and the adjacent level-policy setter/getter are distinct
+six-byte functions. The first two releases had folded the latter
+pair into a 280-byte aggregate; the two later tables omitted them.
+Their shared RAM literals show two consecutive bytes, with addresses
+that change between releases. The following rate limiter remains a
+separate function. The prior 2.2.10.10 and later getter label had
+incorrectly assigned the level-policy role to the output-mask getter.
+[Apollo log policy accessor split](../../evidence/g2-apollo-log-policy-accessor-split.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
