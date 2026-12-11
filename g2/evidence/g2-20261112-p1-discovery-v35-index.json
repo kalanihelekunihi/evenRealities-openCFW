@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Noncanonical discovery draft 035 incorporating bounded touch pointer and control-flow evidence",
+  "artifacts": {
+    "producer": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/035/reproduce.py",
+      "sha256": "64f70bc9300f3b848a91b7398d36f42a3c22b388d1b0fa6bd566a382db667a80"
+    },
+    "mechanical_audit": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/035/audit.py",
+      "sha256": "07b8f134267db80affb866bdb56a18f7c58933413685f50bec2ded05510dc21e"
+    },
+    "candidate": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/035/discovery-draft.jsonl",
+      "sha256": "a08622a1c856ac7d98bdd0549771eba64a36b4662ed3616e1b70517c11b2c3b5"
+    },
+    "receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/035/receipt.json",
+      "sha256": "9ab6715c9c464f9fa492a98a84441f5fb448d271deb0d7a7bd4de64daa10fc65"
+    }
+  },
+  "counts": {
+    "payload_rows": 6,
+    "unresolved_items": 7,
+    "new_touch_evidence_pins": 4,
+    "non_touch_rows_unchanged_except_revision_and_predecessor": 5
+  },
+  "limits": [
+    "The mechanical audit is not an independent reviewer or authenticated coordinator registry entry.",
+    "Touch indirect callback routes and global nested-image exclusion remain open.",
+    "The workflow state does not select this candidate as canonical."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
