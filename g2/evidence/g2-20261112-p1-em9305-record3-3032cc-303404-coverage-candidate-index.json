@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-703/001/receipt.json",
+      "sha256": "a9c6571609bb0a297496bb1a62e0ea15d35a059d2cdb890b498505743a8e002c"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-703/001/classify.py",
+      "sha256": "ceec1fe1d93d6bfa7c697af5cf3fbfe96c0dc7dc39963f0c5e3699e7d35420a2"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-703/001/coverage-draft.jsonl",
+      "sha256": "c7f24b135c48e7897bb26870bb608db3795342948e4fca394caa6963c8f563da"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3032cc-303404-bounded.json",
+      "sha256": "31b5d6992b245953828d182e17ce197d9ff245d1deb771843a203b55346b1013"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3032cc-303404-001/001/reproduce.py",
+      "sha256": "cd5c82b837492eb46fdc370d72d32d4875785ee174daf2550fb58f9f61c9bd7e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "new_code_candidate_bytes_per_view": 308,
+    "record3_code_candidate_bytes_total": 191208,
+    "rows": 6219
+  },
+  "limits": [
+    "Contiguous ARC decode and checked return/allocator paths bound four routines; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 BLE baseband and list initializers from 0x3032cc to 0x303404 and two-view coverage draft 703.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

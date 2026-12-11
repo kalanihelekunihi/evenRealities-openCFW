@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "Four stock ARC entries decode contiguously through returns. Baseband initialization registers three providers and clears state; list initializers call the common allocator.",
+    "Symbol ledger and existing C identify all four entries. The NOP after BbBleInit is excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "candidate_code_bytes_per_view": 308
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 114,
+      "instruction_count": 29,
+      "record3_span": [
+        3788,
+        3902
+      ],
+      "role": "BbBleInit",
+      "runtime_span": [
+        "0x3032cc",
+        "0x30333e"
+      ],
+      "sha256": "e9926d993cf745f50d6fc9dc7983ebe0aae7cf7e91909065950b1a35c4235250"
+    },
+    {
+      "candidate_bytes": 62,
+      "instruction_count": 21,
+      "record3_span": [
+        3904,
+        3966
+      ],
+      "role": "BbBleInitPeriodicList",
+      "runtime_span": [
+        "0x303340",
+        "0x30337e"
+      ],
+      "sha256": "6db521df6bc5dc7a035b22d1bd100ab1ac40ff56cf60e8f3218bd1e6835c2eab"
+    },
+    {
+      "candidate_bytes": 64,
+      "instruction_count": 22,
+      "record3_span": [
+        3968,
+        4032
+      ],
+      "role": "BbBleInitResolvingList",
+      "runtime_span": [
+        "0x303380",
+        "0x3033c0"
+      ],
+      "sha256": "817c09ac98d56c1ef7f08ef400784bb2768656dd351035b7ce3dd6ef9b936c9a"
+    },
+    {
+      "candidate_bytes": 68,
+      "instruction_count": 22,
+      "record3_span": [
+        4032,
+        4100
+      ],
+      "role": "BbBleInitWhiteList",
+      "runtime_span": [
+        "0x3033c0",
+        "0x303404"
+      ],
+      "sha256": "6bf0ac86a233aa5c591bbd0f3be04f7a15c0804f6326ee8be1b07dba4fa4c994"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
