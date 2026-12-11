@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "Disambiguate adjacent 2.2.10.10 fade animation opacity thunks",
+  "image_base": "0x00438000",
+  "old_image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "new_image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "entries": [
+    {
+      "address": "0x00469CD0",
+      "name": "fade_in_anim_set_opa",
+      "end": "0x00469CDC"
+    },
+    {
+      "address": "0x00469D2A",
+      "name": "fade_out_anim_set_opa",
+      "end": "0x00469D36"
+    }
+  ],
+  "removed_alias": {
+    "address": "0x00469CD0",
+    "name": "fade_out_anim_set_opa"
+  },
+  "review": [
+    "Both thunks have the same 12-byte instruction pattern (the relative BL encodings differ): push, zero third argument, zero-extend second argument, call the LVGL animation opacity setter, and pop to PC.",
+    "The first thunk precedes page_fade_in_anim_start. The second follows that function and precedes _fade_out_anim_ready_cb. This is the same relative order as 2.2.9.22 0x0046993A and 0x0046998E.",
+    "The maintained 0x00469D2A generic row already covered the second thunk with a matching stock hash; only its semantic label needed replacement."
+  ],
+  "limits": [
+    "Names rely on relative function order because the two thunk bodies have the same instruction pattern.",
+    "This does not establish pseudocode or source completeness."
+  ]
+}

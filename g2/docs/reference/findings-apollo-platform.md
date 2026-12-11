@@ -420,6 +420,12 @@ and alignment data after three returns. The functions remain unnamed
 until their semantics are reviewed.
 [2.2.10.10 log-adjacent boundary review](../../evidence/g2-apollo-221010-log-adjacent-boundary-review.json)
 
+The 2.2.10.10 fade-in opacity thunk is at `0x00469CD0`; the matching
+fade-out thunk is at `0x00469D2A`, after the fade-in starter and before
+the fade-out callback. The duplicate fade-out label at the first thunk
+was removed, leaving one symbol per entry.
+[2.2.10.10 fade-thunk alias review](../../evidence/g2-apollo-221010-fade-thunk-alias-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

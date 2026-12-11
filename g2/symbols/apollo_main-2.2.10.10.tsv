@@ -1234,9 +1234,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00469BD0	0x00469C88	184	generic_animation_next_frame	g2/src/apollo-main/ui/a-10-generic-animation/generic_animation.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00469844	73ca9d8ee108c2965e121c397c54110214bd7f1a7760e912f2a63d9fe151eec2
 0x00469C88	0x00469CD0	72	fade_in_anim_ready_cb	g2-generic-animation	Strong	2.2.10.10: moved from 2.2.9.22 0x004698FC sim 0.792	d30f9bce379c3962c3c16b2b24db7b70da0b8490318da1dc3945b9fcf5566bef
 0x00469CD0	0x00469CDC	12	fade_in_anim_set_opa	g2/src/apollo-main/ui/a-10-generic-animation/generic_animation.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0046993A	61316faccaf5c7a469d71d80f8d76f1df32da422532b1bfefdc89d481dac864d
-0x00469CD0	0x00469CDC	12	fade_out_anim_set_opa	g2/src/apollo-main/ui/a-10-generic-animation/generic_animation.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0046998E	61316faccaf5c7a469d71d80f8d76f1df32da422532b1bfefdc89d481dac864d
 0x00469CDC	0x00469D2A	78	page_fade_in_anim_start	g2/src/apollo-main/ui/a-10-generic-animation/generic_animation.c	Inferred	2.2.10.10: moved from 2.2.9.22 0x00469946 sim 0.909	2dd7eee1beec6319f995d88c55a18f824b30ac87d5b1ed54ee7eb7d28ecaf53c
-0x00469D2A	0x00469D36	12	FUN_00469d2a		Unverified	2.2.10.10: added (new-body)	879e62609c73f8c68d4267e20bfc039ce47074ff8f17cf8f7dab8f5a3e28a289
+0x00469D2A	0x00469D36	12	fade_out_anim_set_opa	g2/src/apollo-main/ui/a-10-generic-animation/generic_animation.c	Strong	2.2.10.10: adjacent fade-out thunk corresponding to 2.2.9.22 0x0046998E	879e62609c73f8c68d4267e20bfc039ce47074ff8f17cf8f7dab8f5a3e28a289
 0x00469D36	0x00469D98	98	_fade_out_anim_ready_cb	g2-generic-animation	Strong	2.2.10.10: moved from 2.2.9.22 0x0046999A sim 0.857	0aacb13883ebbbe1f6e22c888ca2b647e8965a20208c08e78e0f4251b1b8e4db
 0x00469D98	0x00469E28	144	Common_Fadeout_Anim_Start	g2-generic-animation	Strong	2.2.10.10: moved from 2.2.9.22 0x004699F2 sim 0.967	57b1dab7dd53ac7e3da33240807ba996d3b9516f4309d9749cb794c8d98abda5
 0x00469E28	0x00469EA4	124	dispThread_Fadeout_Anim_Start	g2-generic-animation	Strong	2.2.10.10: moved from 2.2.9.22 0x00469A7E	5f75315cc0093d8332babbad1c8085c498accc3cf426f2e86935d982aa49fd96
