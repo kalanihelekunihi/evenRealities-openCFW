@@ -1,0 +1,86 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "candidate_code_bytes_per_view": 150
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate extents from contiguous ARC decoding, internal branch targets and terminal returns or a tail branch; no authenticated pseudocode or runtime path is claimed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 18,
+      "instruction_count": 6,
+      "last_decoded_instruction": "b\t6228\t;0x3082dc",
+      "record3_span": [
+        18044,
+        18062
+      ],
+      "runtime_span": [
+        "0x306a7c",
+        "0x306a8e"
+      ],
+      "sha256": "19207e25455d95e06f8e913cdd688053afca5e8954a8559e1562e19d79998d59"
+    },
+    {
+      "candidate_bytes": 12,
+      "instruction_count": 4,
+      "last_decoded_instruction": "mov_s\tr0,0",
+      "record3_span": [
+        18064,
+        18076
+      ],
+      "runtime_span": [
+        "0x306a90",
+        "0x306a9c"
+      ],
+      "sha256": "1db797282b04510196fc3ae53730e4b0629c6c663cdb7dc1ea7132ee903f22d5"
+    },
+    {
+      "candidate_bytes": 24,
+      "instruction_count": 10,
+      "last_decoded_instruction": "bxor\tr0,r12,0",
+      "record3_span": [
+        18076,
+        18100
+      ],
+      "runtime_span": [
+        "0x306a9c",
+        "0x306ab4"
+      ],
+      "sha256": "158375999eb24531176965217c4a8d5cb7c0be6c9fb463f31c9615569d136678"
+    },
+    {
+      "candidate_bytes": 96,
+      "instruction_count": 32,
+      "last_decoded_instruction": "mov_s\tr0,0xc",
+      "record3_span": [
+        18100,
+        18196
+      ],
+      "runtime_span": [
+        "0x306ab4",
+        "0x306b14"
+      ],
+      "sha256": "4f8fdd21238ee605b4238ec027dd587d4023a49a0a5998cee2d159a4298d5cf6"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
