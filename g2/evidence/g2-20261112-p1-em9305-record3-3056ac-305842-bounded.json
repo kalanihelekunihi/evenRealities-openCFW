@@ -1,0 +1,83 @@
+{
+  "basis": [
+    "Three named EMSS decrypt and encrypt entries decode through returns.",
+    "The proven symbol ledger identifies three entries; two two-byte NOP gaps are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 402
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 142,
+      "instruction_count": 51,
+      "record3_span": [
+        12972,
+        13114
+      ],
+      "role": "EMSS_LeDecrypt",
+      "runtime_span": [
+        "0x3056ac",
+        "0x30573a"
+      ],
+      "sha256": "2dd965b0ace74581454780ab18a78e60ea94f23dc754e7730b7b8bad3966510d"
+    },
+    {
+      "candidate_bytes": 122,
+      "instruction_count": 46,
+      "record3_span": [
+        13116,
+        13238
+      ],
+      "role": "EMSS_LeDecryptKC",
+      "runtime_span": [
+        "0x30573c",
+        "0x3057b6"
+      ],
+      "sha256": "d7266be86d4e73dbd30c762366f6adbb944f11d3cf716fd6d9ea3b1bfd8c0373"
+    },
+    {
+      "candidate_bytes": 138,
+      "instruction_count": 50,
+      "record3_span": [
+        13240,
+        13378
+      ],
+      "role": "EMSS_LeEncrypt",
+      "runtime_span": [
+        "0x3057b8",
+        "0x305842"
+      ],
+      "sha256": "a042aa2ce4566d3f1b349a394730f1d6477ea9e1e4e7ce6653317d8a0e538614"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
