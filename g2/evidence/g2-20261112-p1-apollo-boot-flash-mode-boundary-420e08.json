@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Correct split historical function boundary in locked Apollo bootloader flash mode routine",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "corrected_routine": {
+    "start": "0x00420E08",
+    "end_exclusive": "0x00420E8C",
+    "bytes": 132,
+    "sha256": "575026ee48ade40393f0bf4f6bcaaf005966b05d97246e9170ae8201f15ec61c",
+    "sequential_thumb_mclass_instructions": 56,
+    "first_instruction": "0x00420E08 push {r1, r2, r3, r4, r5, lr}",
+    "terminal_instruction": "0x00420E8A pop {r1, r2, r3, r4, r5, pc}"
+  },
+  "historical_split": {
+    "previous_symbol_end": "0x00420E36",
+    "internal_bl_callsite": {
+      "address": "0x00420E36",
+      "bytes_hex": "03f0d5fe",
+      "instruction": "BL 0x00424BE4",
+      "role": "inside the 0x00420E08 routine, not a standalone function"
+    },
+    "prior_46_byte_symbol_boundary": "incorrect"
+  },
+  "limits": [
+    "The previous 46-byte symbol boundary truncated the routine at an internal BL. The retained caller source claim for that four-byte site remains callsite evidence, not a separate function qualification.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
