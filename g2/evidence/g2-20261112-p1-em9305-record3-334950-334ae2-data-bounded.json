@@ -1,0 +1,77 @@
+{
+  "basis": [
+    "Stock caller evidence loads three HCI count fields and the third table address.",
+    "33 twelve-byte handler records match source guard, opcode, and pad fields."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 3,
+    "candidate_data_bytes_per_view": 402,
+    "descriptor_records": 33
+  },
+  "inputs": {
+    "caller_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-eb8c-bounded.json",
+      "sha256": "f0610474fd5fd31cc4dcef2dc6b7e50ecb442d96b508559f293870a02939f5c0"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/em9305_hci_cmd_tables.c",
+      "sha256": "d24621b6274ca52ba1975e28bc222bcc3185b2464cb9ecc51dd6d300139e1c09"
+    }
+  },
+  "limits": [
+    "The following two 0xff bytes are unclassified; complete dispatch semantics need pseudocode review.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 4,
+      "layout": "registered_counts_12_11",
+      "record3_span": [
+        206160,
+        206164
+      ],
+      "runtime_span": [
+        "0x334950",
+        "0x334954"
+      ],
+      "sha256": "cd063a9ae322c30b2959ac2eaabce5c68b550f8ee81af3f85771be19ee9b9f2e"
+    },
+    {
+      "candidate_bytes": 396,
+      "layout": "hci_command_entries_33",
+      "record3_span": [
+        206164,
+        206560
+      ],
+      "runtime_span": [
+        "0x334954",
+        "0x334ae0"
+      ],
+      "sha256": "66eabab1b3bdb5ce2ca630ec8853e742e9d94aea9c426ac393e2e51b4cc55c38"
+    },
+    {
+      "candidate_bytes": 2,
+      "layout": "registered_count_33",
+      "record3_span": [
+        206560,
+        206562
+      ],
+      "runtime_span": [
+        "0x334ae0",
+        "0x334ae2"
+      ],
+      "sha256": "8f67d6297ed1da42e485a7330c18cac5f4bf223d85ddccb1dded039a40571849"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
