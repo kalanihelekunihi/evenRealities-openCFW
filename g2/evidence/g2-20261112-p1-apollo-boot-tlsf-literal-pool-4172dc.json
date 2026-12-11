@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked bootloader TLSF diagnostic literal pool after routine ending at 0x004172D8",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "alignment_bytes": {
+    "start": "0x004172DA",
+    "end_exclusive": "0x004172DC",
+    "bytes_hex": "0000"
+  },
+  "pool": {
+    "start": "0x004172DC",
+    "end_exclusive": "0x0041733C",
+    "bytes": 96,
+    "sha256": "204c415a542ea2786a62cd627c09dc4d1dcbe7514277b83c8b2603c5b763a74b"
+  },
+  "rows": [
+    {
+      "source_word": "0x004172DC",
+      "raw_bytes_hex": "b8414300",
+      "target": "0x004341B8",
+      "target_role": "pointer_to_numeric_words",
+      "target_preview": "0c000000",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416BE4",
+          "bytes_hex": "dff8f416",
+          "census_entry": "0x00416BCE"
+        },
+        {
+          "instruction": "0x00416EEE",
+          "bytes_hex": "dff8ec13",
+          "census_entry": "0x00416E60"
+        },
+        {
+          "instruction": "0x0041718C",
+          "bytes_hex": "5348",
+          "census_entry": "0x0041715C"
+        }
+      ]
+    },
+    {
+      "source_word": "0x004172E0",
+      "raw_bytes_hex": "401a4300",
+      "target": "0x00431A40",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "sl_map && \"internal error - second level bitmap is null\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416CA2",
+          "bytes_hex": "dff83c06",
+          "census_entry": "0x00416C4E"
+        }
+      ]
+    },
+    {
+      "source_word": "0x004172E4",
+      "raw_bytes_hex": "60284300",
+      "target": "0x00432860",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "prev && \"prev_free field can not be null\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416CE6",
+          "bytes_hex": "dff8fc05",
+          "census_entry": "0x00416CC6"
+        }
+      ]
+    },
+    {
+      "source_word": "0x004172E8",
+      "raw_bytes_hex": "98254300",
+      "target": "0x00432598",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "current && \"free list cannot have a null entry\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416D7E",
+          "bytes_hex": "dff86805",
+          "census_entry": "0x00416D5C"
+        }
+      ]
+    },
+    {
+      "source_word": "0x004172EC",
+      "raw_bytes_hex": "7c1a4300",
+      "target": "0x00431A7C",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "block && \"cannot insert a null entry into the free list\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416D96",
+          "bytes_hex": "dff85405",
+          "census_entry": "0x00416D5C"
+        }
+      ]
+    },
+    {
+      "source_word": "0x004172F0",
+      "raw_bytes_hex": "8c284300",
+      "target": "0x0043288C",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "next && \"next_free field can not be null\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416CFE",
+          "bytes_hex": "dff8f005",
+          "census_entry": "0x00416CC6"
+        }
+      ]
+    },
+    {
+      "source_word": "0x004172F4",
+      "raw_bytes_hex": "3c0d4300",
+      "target": "0x00430D3C",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "block_to_ptr(block) == align_ptr(block_to_ptr(block), ALIGN_SIZE) && \"block not ",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416DC8",
+          "bytes_hex": "dff82805",
+          "census_entry": "0x00416D5C"
+        }
+      ]
+    },
+    {
+      "source_word": "0x004172F8",
+      "raw_bytes_hex": "c80c4300",
+      "target": "0x00430CC8",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "block_to_ptr(remaining) == align_ptr(block_to_ptr(remaining), ALIGN_SIZE) && \"re",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416EAE",
+          "bytes_hex": "dff84804",
+          "census_entry": "0x00416E60"
+        }
+      ]
+    },
+    {
+      "source_word": "0x004172FC",
+      "raw_bytes_hex": "cc184300",
+      "target": "0x004318CC",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "block_size(block) == remain_size + size + block_header_overhead",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416ED4",
+          "bytes_hex": "dff82404",
+          "census_entry": "0x00416E60"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417300",
+      "raw_bytes_hex": "8c134300",
+      "target": "0x0043138C",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "block_size(remaining) >= block_size_min && \"block split with invalid size\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416F00",
+          "bytes_hex": "dff8fc03",
+          "census_entry": "0x00416E60"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417304",
+      "raw_bytes_hex": "901d4300",
+      "target": "0x00431D90",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "!block_is_last(prev) && \"previous block can't be last\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416F38",
+          "bytes_hex": "dff8c803",
+          "census_entry": "0x00416F20"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417308",
+      "raw_bytes_hex": "b0414300",
+      "target": "0x004341B0",
+      "target_role": "pointer_to_numeric_words",
+      "target_preview": "04000000",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416F4E",
+          "bytes_hex": "dff8b813",
+          "census_entry": "0x00416F20"
+        },
+        {
+          "instruction": "0x0041714C",
+          "bytes_hex": "dff8b801",
+          "census_entry": "0x0041714C"
+        },
+        {
+          "instruction": "0x004171B4",
+          "bytes_hex": "dff85001",
+          "census_entry": "0x0041715C"
+        }
+      ]
+    },
+    {
+      "source_word": "0x0041730C",
+      "raw_bytes_hex": "b8284300",
+      "target": "0x004328B8",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "prev && \"prev physical block can't be null\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416F86",
+          "bytes_hex": "dff88403",
+          "census_entry": "0x00416F62"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417310",
+      "raw_bytes_hex": "f8144300",
+      "target": "0x004314F8",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "block_is_free(prev) && \"prev block is not free though marked as such\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416FA4",
+          "bytes_hex": "dff86803",
+          "census_entry": "0x00416F62"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417314",
+      "raw_bytes_hex": "e4284300",
+      "target": "0x004328E4",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "next && \"next physical block can't be null\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00416FE0",
+          "bytes_hex": "dff83003",
+          "census_entry": "0x00416FC6"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417318",
+      "raw_bytes_hex": "c81d4300",
+      "target": "0x00431DC8",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "!block_is_last(block) && \"previous block can't be last\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00417008",
+          "bytes_hex": "dff80c03",
+          "census_entry": "0x00416FC6"
+        }
+      ]
+    },
+    {
+      "source_word": "0x0041731C",
+      "raw_bytes_hex": "c8254300",
+      "target": "0x004325C8",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "block_is_free(block) && \"block must be free\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00417044",
+          "bytes_hex": "dff8d402",
+          "census_entry": "0x0041702A"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417320",
+      "raw_bytes_hex": "38374300",
+      "target": "0x00433738",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "block_size(block) >= size",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x004170C2",
+          "bytes_hex": "dff85c02",
+          "census_entry": "0x0041707C"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417324",
+      "raw_bytes_hex": "20344300",
+      "target": "0x00433420",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "size && \"size must be non-zero\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x004170F8",
+          "bytes_hex": "dff82802",
+          "census_entry": "0x004170DE"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417328",
+      "raw_bytes_hex": "e0204300",
+      "target": "0x004320E0",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "tlsf_add_pool: Memory must be aligned by %u bytes.\n",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00417180",
+          "bytes_hex": "dff8a401",
+          "census_entry": "0x0041715C"
+        }
+      ]
+    },
+    {
+      "source_word": "0x0041732C",
+      "raw_bytes_hex": "0c194300",
+      "target": "0x0043190C",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "tlsf_add_pool: Memory size must be between %u and %u bytes.\n",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x004171A8",
+          "bytes_hex": "dff88001",
+          "census_entry": "0x0041715C"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417330",
+      "raw_bytes_hex": "041a4300",
+      "target": "0x00431A04",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "D:\\01_workspace\\s200_ap510b_iar_git\\third_party\\tlsf\\tlsf.c",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x004172AE",
+          "bytes_hex": "2049",
+          "census_entry": "0x00417290"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417334",
+      "raw_bytes_hex": "14214300",
+      "target": "0x00432114",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "tlsf_create: Memory must be aligned to %u bytes.\n",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x00417216",
+          "bytes_hex": "4748",
+          "census_entry": "0x00417208"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00417338",
+      "raw_bytes_hex": "001e4300",
+      "target": "0x00431E00",
+      "target_role": "pointer_to_nul_terminated_ascii_text",
+      "target_preview": "!block_is_free(block) && \"block already marked as free\"",
+      "pc_relative_loads": [
+        {
+          "instruction": "0x004172B0",
+          "bytes_hex": "2148",
+          "census_entry": "0x00417290"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "aligned_words": 24,
+    "ascii_text_targets": 22,
+    "numeric_word_targets": 2,
+    "direct_pc_relative_loads": 28
+  },
+  "boundary": {
+    "prior_return": "0x004172D8 POP {r0,r4,r5,pc}",
+    "next_thumb_entry": "0x0041733C PUSH {r3,r4,r5,lr}"
+  },
+  "limits": [
+    "All 24 words have direct PC-relative loads inside the historical corpus; computed and external references are outside this check.",
+    "The two numeric targets at 0x004341B0 and 0x004341B8 are words in a local sequence, with broader semantics unresolved.",
+    "This byte-role result does not establish G1 admission, complete bootloader coverage, or source C."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
