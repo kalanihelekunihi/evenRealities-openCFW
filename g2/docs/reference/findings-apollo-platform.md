@@ -609,6 +609,13 @@ complete span is `0x0043C400..0x0043C450`. The handler has been
 restored in both stock tables.
 [2.3.x false heap-free aging handler](../../evidence/g2-apollo-23x-false-heap-free-aging-handler.json)
 
+The preceding `0x0043C36E..0x0043C400` gap is two zero bytes
+followed by eighteen little-endian double constants. It sits between
+`iar_asin` and the aging-test handler, and its bytes are identical in
+all seven stock Apollo releases reviewed here. This is a data span,
+not an omitted function.
+[Apollo asin constant table](../../evidence/g2-apollo-asin-constant-table.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

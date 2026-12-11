@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "scope": "The data gap following iar_asin in seven genuine stock Apollo images",
+  "image_base": "0x00438000",
+  "region": {
+    "start": "0x0043C36E",
+    "end": "0x0043C400",
+    "bytes": 146,
+    "leading_zero_bytes": 2,
+    "double_count": 18,
+    "stock_sha256": "f8bb78881b6a3bdd97b2d45a1d135ec3a54cb3f64fd6db586f840d9c65f2254d",
+    "constants": [
+      "0.26794919243112275",
+      "1",
+      "1.7320508075688772",
+      "0.063831989500036157",
+      "0.6365876669047934",
+      "1.5156275965691033",
+      "0.0050666613825698075",
+      "0.1878662719730893",
+      "1.0529079768725262",
+      "1.8489609299024357",
+      "0",
+      "0.52359877559829893",
+      "1.5707963267948966",
+      "1.0471975511965979",
+      "1.5707963267948966",
+      "2.0943951023931957",
+      "3.1415926535897931",
+      "2.6179938779914944"
+    ]
+  },
+  "releases": [
+    {
+      "release": "2.2.6.10",
+      "image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+      "region_sha256": "f8bb78881b6a3bdd97b2d45a1d135ec3a54cb3f64fd6db586f840d9c65f2254d"
+    },
+    {
+      "release": "2.2.7.14",
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "region_sha256": "f8bb78881b6a3bdd97b2d45a1d135ec3a54cb3f64fd6db586f840d9c65f2254d"
+    },
+    {
+      "release": "2.2.8.4",
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "region_sha256": "f8bb78881b6a3bdd97b2d45a1d135ec3a54cb3f64fd6db586f840d9c65f2254d"
+    },
+    {
+      "release": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "region_sha256": "f8bb78881b6a3bdd97b2d45a1d135ec3a54cb3f64fd6db586f840d9c65f2254d"
+    },
+    {
+      "release": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "region_sha256": "f8bb78881b6a3bdd97b2d45a1d135ec3a54cb3f64fd6db586f840d9c65f2254d"
+    },
+    {
+      "release": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "region_sha256": "f8bb78881b6a3bdd97b2d45a1d135ec3a54cb3f64fd6db586f840d9c65f2254d"
+    },
+    {
+      "release": "2.3.2.14",
+      "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "region_sha256": "f8bb78881b6a3bdd97b2d45a1d135ec3a54cb3f64fd6db586f840d9c65f2254d"
+    }
+  ],
+  "basis": [
+    "0x0043C370..0x0043C400 parses as eighteen little-endian IEEE-754 binary64 constants, all finite.",
+    "Values include 1/sqrt(3), sqrt(3), pi/6, pi/2, pi/3, 2*pi/3 and pi; the table follows the iar_asin function and precedes the aging-test handler.",
+    "The complete 146-byte span is byte-identical across all seven selected stock releases."
+  ],
+  "limit": "Constant-table classification does not establish every reference or global code/data completeness."
+}
