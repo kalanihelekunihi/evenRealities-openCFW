@@ -1,0 +1,1037 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Raw unaligned four-byte pointer-pattern windows in the Apollo bootloader P1 sweep",
+  "inputs": {
+    "locked_payload_sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+    "pointer_sweep_sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1",
+    "instruction_ledger_sha256": "e13760f78dab898cdbe4fdded51f0d6f82ef5d9e83484f30db64ebc4b10ceb2c"
+  },
+  "counts": {
+    "total": 112,
+    "compressed_initialization_source": 28,
+    "instruction_ledger_full_overlap": 55,
+    "instruction_ledger_partial_overlap": 1,
+    "outside_current_instruction_ledger": 28
+  },
+  "windows": [
+    {
+      "source_raw_offset": 1023,
+      "source_runtime_address": "0x004103FF",
+      "window_bytes_hex": "00814200",
+      "pointer_word_hex": "0x00428100",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 3,
+      "category": "instruction_ledger_partial_overlap"
+    },
+    {
+      "source_raw_offset": 1031,
+      "source_runtime_address": "0x00410407",
+      "window_bytes_hex": "47884200",
+      "pointer_word_hex": "0x00428847",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 9205,
+      "source_runtime_address": "0x004123F5",
+      "window_bytes_hex": "b2404200",
+      "pointer_word_hex": "0x004240b2",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 23453,
+      "source_runtime_address": "0x00415B9D",
+      "window_bytes_hex": "1eb54200",
+      "pointer_word_hex": "0x0042b51e",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 25961,
+      "source_runtime_address": "0x00416569",
+      "window_bytes_hex": "fa054300",
+      "pointer_word_hex": "0x004305fa",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 32401,
+      "source_runtime_address": "0x00417E91",
+      "window_bytes_hex": "6a884200",
+      "pointer_word_hex": "0x0042886a",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 32963,
+      "source_runtime_address": "0x004180C3",
+      "window_bytes_hex": "68854200",
+      "pointer_word_hex": "0x00428568",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 32975,
+      "source_runtime_address": "0x004180CF",
+      "window_bytes_hex": "6a914200",
+      "pointer_word_hex": "0x0042916a",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 34063,
+      "source_runtime_address": "0x0041850F",
+      "window_bytes_hex": "6a904200",
+      "pointer_word_hex": "0x0042906a",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 35385,
+      "source_runtime_address": "0x00418A39",
+      "window_bytes_hex": "1a914200",
+      "pointer_word_hex": "0x0042911a",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 35859,
+      "source_runtime_address": "0x00418C13",
+      "window_bytes_hex": "6a904200",
+      "pointer_word_hex": "0x0042906a",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 36075,
+      "source_runtime_address": "0x00418CEB",
+      "window_bytes_hex": "6e884200",
+      "pointer_word_hex": "0x0042886e",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 37363,
+      "source_runtime_address": "0x004191F3",
+      "window_bytes_hex": "688d4200",
+      "pointer_word_hex": "0x00428d68",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 39245,
+      "source_runtime_address": "0x0041994D",
+      "window_bytes_hex": "60824200",
+      "pointer_word_hex": "0x00428260",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 39881,
+      "source_runtime_address": "0x00419BC9",
+      "window_bytes_hex": "408b4200",
+      "pointer_word_hex": "0x00428b40",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 46941,
+      "source_runtime_address": "0x0041B75D",
+      "window_bytes_hex": "68a14200",
+      "pointer_word_hex": "0x0042a168",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 47947,
+      "source_runtime_address": "0x0041BB4B",
+      "window_bytes_hex": "78914200",
+      "pointer_word_hex": "0x00429178",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 49413,
+      "source_runtime_address": "0x0041C105",
+      "window_bytes_hex": "99084200",
+      "pointer_word_hex": "0x00420899",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 49437,
+      "source_runtime_address": "0x0041C11D",
+      "window_bytes_hex": "99084200",
+      "pointer_word_hex": "0x00420899",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 49461,
+      "source_runtime_address": "0x0041C135",
+      "window_bytes_hex": "99084200",
+      "pointer_word_hex": "0x00420899",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 49485,
+      "source_runtime_address": "0x0041C14D",
+      "window_bytes_hex": "99084200",
+      "pointer_word_hex": "0x00420899",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 49511,
+      "source_runtime_address": "0x0041C167",
+      "window_bytes_hex": "99084200",
+      "pointer_word_hex": "0x00420899",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 52035,
+      "source_runtime_address": "0x0041CB43",
+      "window_bytes_hex": "00204100",
+      "pointer_word_hex": "0x00412000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 53781,
+      "source_runtime_address": "0x0041D215",
+      "window_bytes_hex": "00c04200",
+      "pointer_word_hex": "0x0042c000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 54403,
+      "source_runtime_address": "0x0041D483",
+      "window_bytes_hex": "04024300",
+      "pointer_word_hex": "0x00430204",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 54561,
+      "source_runtime_address": "0x0041D521",
+      "window_bytes_hex": "03024300",
+      "pointer_word_hex": "0x00430203",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 54795,
+      "source_runtime_address": "0x0041D60B",
+      "window_bytes_hex": "f4e04100",
+      "pointer_word_hex": "0x0041e0f4",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 54809,
+      "source_runtime_address": "0x0041D619",
+      "window_bytes_hex": "42114300",
+      "pointer_word_hex": "0x00431142",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 54833,
+      "source_runtime_address": "0x0041D631",
+      "window_bytes_hex": "f4e04100",
+      "pointer_word_hex": "0x0041e0f4",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 54841,
+      "source_runtime_address": "0x0041D639",
+      "window_bytes_hex": "f4804100",
+      "pointer_word_hex": "0x004180f4",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 59702,
+      "source_runtime_address": "0x0041E936",
+      "window_bytes_hex": "9df84200",
+      "pointer_word_hex": "0x0042f89d",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 60377,
+      "source_runtime_address": "0x0041EBD9",
+      "window_bytes_hex": "e0524200",
+      "pointer_word_hex": "0x004252e0",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 61033,
+      "source_runtime_address": "0x0041EE69",
+      "window_bytes_hex": "1c6d4200",
+      "pointer_word_hex": "0x00426d1c",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 61474,
+      "source_runtime_address": "0x0041F022",
+      "window_bytes_hex": "9df84200",
+      "pointer_word_hex": "0x0042f89d",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 62145,
+      "source_runtime_address": "0x0041F2C1",
+      "window_bytes_hex": "d7974100",
+      "pointer_word_hex": "0x004197d7",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 62995,
+      "source_runtime_address": "0x0041F613",
+      "window_bytes_hex": "e9fc4100",
+      "pointer_word_hex": "0x0041fce9",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 63071,
+      "source_runtime_address": "0x0041F65F",
+      "window_bytes_hex": "f9054300",
+      "pointer_word_hex": "0x004305f9",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 63111,
+      "source_runtime_address": "0x0041F687",
+      "window_bytes_hex": "fd054300",
+      "pointer_word_hex": "0x004305fd",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 71033,
+      "source_runtime_address": "0x00421579",
+      "window_bytes_hex": "40004200",
+      "pointer_word_hex": "0x00420040",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 71037,
+      "source_runtime_address": "0x0042157D",
+      "window_bytes_hex": "60004200",
+      "pointer_word_hex": "0x00420060",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 75602,
+      "source_runtime_address": "0x00422752",
+      "window_bytes_hex": "50ea4100",
+      "pointer_word_hex": "0x0041ea50",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 75633,
+      "source_runtime_address": "0x00422771",
+      "window_bytes_hex": "f0fe4100",
+      "pointer_word_hex": "0x0041fef0",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 75722,
+      "source_runtime_address": "0x004227CA",
+      "window_bytes_hex": "50ea4100",
+      "pointer_word_hex": "0x0041ea50",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 77445,
+      "source_runtime_address": "0x00422E85",
+      "window_bytes_hex": "1a994100",
+      "pointer_word_hex": "0x0041991a",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 80515,
+      "source_runtime_address": "0x00423A83",
+      "window_bytes_hex": "44404200",
+      "pointer_word_hex": "0x00424044",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 86439,
+      "source_runtime_address": "0x004251A7",
+      "window_bytes_hex": "40104100",
+      "pointer_word_hex": "0x00411040",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 94361,
+      "source_runtime_address": "0x00427099",
+      "window_bytes_hex": "438d4200",
+      "pointer_word_hex": "0x00428d43",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 94541,
+      "source_runtime_address": "0x0042714D",
+      "window_bytes_hex": "007c4200",
+      "pointer_word_hex": "0x00427c00",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 94553,
+      "source_runtime_address": "0x00427159",
+      "window_bytes_hex": "00c04200",
+      "pointer_word_hex": "0x0042c000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 95117,
+      "source_runtime_address": "0x0042738D",
+      "window_bytes_hex": "f3c04100",
+      "pointer_word_hex": "0x0041c0f3",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 95127,
+      "source_runtime_address": "0x00427397",
+      "window_bytes_hex": "f3804100",
+      "pointer_word_hex": "0x004180f3",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 95137,
+      "source_runtime_address": "0x004273A1",
+      "window_bytes_hex": "f3404100",
+      "pointer_word_hex": "0x004140f3",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 98401,
+      "source_runtime_address": "0x00428061",
+      "window_bytes_hex": "00484200",
+      "pointer_word_hex": "0x00424800",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 108257,
+      "source_runtime_address": "0x0042A6E1",
+      "window_bytes_hex": "00844200",
+      "pointer_word_hex": "0x00428400",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 108275,
+      "source_runtime_address": "0x0042A6F3",
+      "window_bytes_hex": "00844200",
+      "pointer_word_hex": "0x00428400",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 108309,
+      "source_runtime_address": "0x0042A715",
+      "window_bytes_hex": "05844200",
+      "pointer_word_hex": "0x00428405",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 108327,
+      "source_runtime_address": "0x0042A727",
+      "window_bytes_hex": "05844200",
+      "pointer_word_hex": "0x00428405",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 108949,
+      "source_runtime_address": "0x0042A995",
+      "window_bytes_hex": "68014300",
+      "pointer_word_hex": "0x00430168",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 109845,
+      "source_runtime_address": "0x0042AD15",
+      "window_bytes_hex": "00484200",
+      "pointer_word_hex": "0x00424800",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 109849,
+      "source_runtime_address": "0x0042AD19",
+      "window_bytes_hex": "00404200",
+      "pointer_word_hex": "0x00424000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 111313,
+      "source_runtime_address": "0x0042B2D1",
+      "window_bytes_hex": "d1984200",
+      "pointer_word_hex": "0x004298d1",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 112701,
+      "source_runtime_address": "0x0042B83D",
+      "window_bytes_hex": "00844200",
+      "pointer_word_hex": "0x00428400",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 112719,
+      "source_runtime_address": "0x0042B84F",
+      "window_bytes_hex": "00844200",
+      "pointer_word_hex": "0x00428400",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 112753,
+      "source_runtime_address": "0x0042B871",
+      "window_bytes_hex": "07844200",
+      "pointer_word_hex": "0x00428407",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 112771,
+      "source_runtime_address": "0x0042B883",
+      "window_bytes_hex": "07844200",
+      "pointer_word_hex": "0x00428407",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 114689,
+      "source_runtime_address": "0x0042C001",
+      "window_bytes_hex": "00484200",
+      "pointer_word_hex": "0x00424800",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 114693,
+      "source_runtime_address": "0x0042C005",
+      "window_bytes_hex": "00404200",
+      "pointer_word_hex": "0x00424000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 115307,
+      "source_runtime_address": "0x0042C26B",
+      "window_bytes_hex": "e9fc4100",
+      "pointer_word_hex": "0x0041fce9",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 118301,
+      "source_runtime_address": "0x0042CE1D",
+      "window_bytes_hex": "f3804100",
+      "pointer_word_hex": "0x004180f3",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 4,
+      "category": "instruction_ledger_full_overlap"
+    },
+    {
+      "source_raw_offset": 119029,
+      "source_runtime_address": "0x0042D0F5",
+      "window_bytes_hex": "000c4200",
+      "pointer_word_hex": "0x00420c00",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 119037,
+      "source_runtime_address": "0x0042D0FD",
+      "window_bytes_hex": "00484200",
+      "pointer_word_hex": "0x00424800",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 120781,
+      "source_runtime_address": "0x0042D7CD",
+      "window_bytes_hex": "00044200",
+      "pointer_word_hex": "0x00420400",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 120785,
+      "source_runtime_address": "0x0042D7D1",
+      "window_bytes_hex": "00404200",
+      "pointer_word_hex": "0x00424000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 129262,
+      "source_runtime_address": "0x0042F8EE",
+      "window_bytes_hex": "00004100",
+      "pointer_word_hex": "0x00410000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 129274,
+      "source_runtime_address": "0x0042F8FA",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 129286,
+      "source_runtime_address": "0x0042F906",
+      "window_bytes_hex": "00004300",
+      "pointer_word_hex": "0x00430000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 146783,
+      "source_runtime_address": "0x00433D5F",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 146787,
+      "source_runtime_address": "0x00433D63",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 146799,
+      "source_runtime_address": "0x00433D6F",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 146803,
+      "source_runtime_address": "0x00433D73",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 146815,
+      "source_runtime_address": "0x00433D7F",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 146819,
+      "source_runtime_address": "0x00433D83",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 146831,
+      "source_runtime_address": "0x00433D8F",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 146835,
+      "source_runtime_address": "0x00433D93",
+      "window_bytes_hex": "00004200",
+      "pointer_word_hex": "0x00420000",
+      "source_partition_class": "unknown_code_data_or_literals",
+      "ledger_covered_bytes": 0,
+      "category": "outside_current_instruction_ledger"
+    },
+    {
+      "source_raw_offset": 148015,
+      "source_runtime_address": "0x0043422F",
+      "window_bytes_hex": "857e4200",
+      "pointer_word_hex": "0x00427e85",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148019,
+      "source_runtime_address": "0x00434233",
+      "window_bytes_hex": "69804200",
+      "pointer_word_hex": "0x00428069",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148023,
+      "source_runtime_address": "0x00434237",
+      "window_bytes_hex": "41824200",
+      "pointer_word_hex": "0x00428241",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148027,
+      "source_runtime_address": "0x0043423B",
+      "window_bytes_hex": "e3834200",
+      "pointer_word_hex": "0x004283e3",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148031,
+      "source_runtime_address": "0x0043423F",
+      "window_bytes_hex": "07854200",
+      "pointer_word_hex": "0x00428507",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148039,
+      "source_runtime_address": "0x00434247",
+      "window_bytes_hex": "3f884200",
+      "pointer_word_hex": "0x0042883f",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148043,
+      "source_runtime_address": "0x0043424B",
+      "window_bytes_hex": "21894200",
+      "pointer_word_hex": "0x00428921",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148047,
+      "source_runtime_address": "0x0043424F",
+      "window_bytes_hex": "b18b4200",
+      "pointer_word_hex": "0x00428bb1",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148051,
+      "source_runtime_address": "0x00434253",
+      "window_bytes_hex": "a58c4200",
+      "pointer_word_hex": "0x00428ca5",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148055,
+      "source_runtime_address": "0x00434257",
+      "window_bytes_hex": "918d4200",
+      "pointer_word_hex": "0x00428d91",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148059,
+      "source_runtime_address": "0x0043425B",
+      "window_bytes_hex": "6b8e4200",
+      "pointer_word_hex": "0x00428e6b",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148063,
+      "source_runtime_address": "0x0043425F",
+      "window_bytes_hex": "a3904200",
+      "pointer_word_hex": "0x004290a3",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148067,
+      "source_runtime_address": "0x00434263",
+      "window_bytes_hex": "ed914200",
+      "pointer_word_hex": "0x004291ed",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148071,
+      "source_runtime_address": "0x00434267",
+      "window_bytes_hex": "4b944200",
+      "pointer_word_hex": "0x0042944b",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148075,
+      "source_runtime_address": "0x0043426B",
+      "window_bytes_hex": "25954200",
+      "pointer_word_hex": "0x00429525",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148079,
+      "source_runtime_address": "0x0043426F",
+      "window_bytes_hex": "2d964200",
+      "pointer_word_hex": "0x0042962d",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148083,
+      "source_runtime_address": "0x00434273",
+      "window_bytes_hex": "19974200",
+      "pointer_word_hex": "0x00429719",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148087,
+      "source_runtime_address": "0x00434277",
+      "window_bytes_hex": "4f984200",
+      "pointer_word_hex": "0x0042984f",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148091,
+      "source_runtime_address": "0x0043427B",
+      "window_bytes_hex": "319a4200",
+      "pointer_word_hex": "0x00429a31",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148095,
+      "source_runtime_address": "0x0043427F",
+      "window_bytes_hex": "4d9b4200",
+      "pointer_word_hex": "0x00429b4d",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148099,
+      "source_runtime_address": "0x00434283",
+      "window_bytes_hex": "479c4200",
+      "pointer_word_hex": "0x00429c47",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148110,
+      "source_runtime_address": "0x0043428E",
+      "window_bytes_hex": "02a04200",
+      "pointer_word_hex": "0x0042a002",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148138,
+      "source_runtime_address": "0x004342AA",
+      "window_bytes_hex": "9d0a4300",
+      "pointer_word_hex": "0x00430a9d",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148290,
+      "source_runtime_address": "0x00434342",
+      "window_bytes_hex": "78414300",
+      "pointer_word_hex": "0x00434178",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148310,
+      "source_runtime_address": "0x00434356",
+      "window_bytes_hex": "3c404300",
+      "pointer_word_hex": "0x0043403c",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148478,
+      "source_runtime_address": "0x004343FE",
+      "window_bytes_hex": "afdd4200",
+      "pointer_word_hex": "0x0042ddaf",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148482,
+      "source_runtime_address": "0x00434402",
+      "window_bytes_hex": "dbdd4200",
+      "pointer_word_hex": "0x0042dddb",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    },
+    {
+      "source_raw_offset": 148494,
+      "source_runtime_address": "0x0043440E",
+      "window_bytes_hex": "9de34200",
+      "pointer_word_hex": "0x0042e39d",
+      "source_partition_class": "compressed_initialization_source",
+      "ledger_covered_bytes": 0,
+      "category": "compressed_initialization_source"
+    }
+  ],
+  "limits": [
+    "The sweep is a heuristic four-byte sliding-window scan; an unaligned match alone does not establish an encoded pointer or a false positive.",
+    "Instruction overlap describes current ledger intervals only. Compressed-source classification follows the sweep partition and does not decode its contents.",
+    "Twenty-eight windows outside current instruction intervals and one partial overlap remain candidate data or code requiring independent boundary work.",
+    "No nested-image closure or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
