@@ -1,0 +1,56 @@
+{
+  "basis": [
+    "The stock ARC instructions decode contiguously from entry to return, with a ROM call at 0x102b00 and checked conditional and loop targets.",
+    "The symbol ledger and reconstructed C identify AOAD_Init at 0x30299c. The following alignment NOP is excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "candidate_code_bytes_per_view": 126
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/AOAD_Init.c",
+      "sha256": "171b42689afb8fb0807fc3ab8546ca2261b8a5b7ec6cd0337838bcba885dd532"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "This is a noncanonical candidate code extent, not an independently reviewed pseudocode implementation or byte-identical C rebuild.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 126,
+      "following_alignment_nop": "0x302a1a",
+      "instruction_count": 36,
+      "record3_span": [
+        1436,
+        1562
+      ],
+      "return_address": "0x302a18",
+      "runtime_span": [
+        "0x30299c",
+        "0x302a1a"
+      ],
+      "sha256": "15603f450d7a40ee6b2540b3480090f3ac80521bf354369dda7aa410afa7cf48"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
