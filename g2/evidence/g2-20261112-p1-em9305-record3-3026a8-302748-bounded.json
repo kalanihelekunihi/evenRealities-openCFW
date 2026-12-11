@@ -1,0 +1,55 @@
+{
+  "basis": [
+    "The ARC instructions decode contiguously from entry through return; divu and macdu quotient steps and correction loops have checked targets.",
+    "The adjacent wide-division entry at 0x302748 branches to this helper; existing C describes its arithmetic role."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "candidate_code_bytes_per_view": 160
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_caller": {
+      "path": "g2/src/em9305/qpc-scheduler/sleep_sync_divide.c",
+      "sha256": "3c21968a87db19e40aa021cfafd3dc4007b48d7dc16a81d62abfe2c963c24996"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/stock_residual_code.c",
+      "sha256": "1268305a3e016cd5dc6f5f3e6f2ced8fee467d5ae6d61c92c89daa53e5bea173"
+    }
+  },
+  "limits": [
+    "Candidate code only; whole-artifact pseudocode review and C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 160,
+      "instruction_count": 48,
+      "record3_span": [
+        680,
+        840
+      ],
+      "return_address": "0x302746",
+      "runtime_span": [
+        "0x3026a8",
+        "0x302748"
+      ],
+      "sha256": "e608221fd47778c3f3d9692977c861c125c0cb76179e81d13a520bf6ecef49c1"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
