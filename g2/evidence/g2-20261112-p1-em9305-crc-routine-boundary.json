@@ -1,0 +1,90 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "apex_correction_index_sha256": "ba4dd5e2449311eb2e8e71b0720b8bd45d333c21ef0880e545e562590cdcbb03",
+    "package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+    "record0_sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee",
+    "record1_disassembly_sha256": "3296b598850bcf91fdb9c4493c8e59a1036416e4047704c248b1ffdd727f2ce6",
+    "record1_sha256": "e3fdf1874d05d7687aeda3b60061dd0f3814fdc0b246d7bfbe2291fa457d645b",
+    "vendor_boundary_report_sha256": "2b1c2e910e80623297a3f8c7af731524e4e9948d2f3de2e27ea64a5fea7f0cbf"
+  },
+  "limits": [
+    "The two divergent vendor bytes require stock-specific interpretation; vendor behavior is not imported.",
+    "ARC linear decode plus direct callers support candidate code only, pending independent classification review.",
+    "External boot-ROM selection, full record coverage, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "apex_instruction_addresses": [
+      "0x30041c",
+      "0x30042e",
+      "0x30043c",
+      "0x300440"
+    ],
+    "delay_slot_address": "0x300446",
+    "intra_span_branches": [
+      {
+        "from": "0x300406",
+        "to": "0x300420"
+      },
+      {
+        "from": "0x300410",
+        "to": "0x300440"
+      },
+      {
+        "from": "0x300418",
+        "to": "0x300410"
+      },
+      {
+        "from": "0x300420",
+        "to": "0x300432"
+      },
+      {
+        "from": "0x30042a",
+        "to": "0x300424"
+      },
+      {
+        "from": "0x300432",
+        "to": "0x300440"
+      },
+      {
+        "from": "0x300438",
+        "to": "0x300434"
+      }
+    ],
+    "package_span": [
+      348,
+      420
+    ],
+    "record0_direct_calls": [
+      {
+        "bytes_hex": "720b2000",
+        "from": "0x300090",
+        "to": "0x300400"
+      },
+      {
+        "bytes_hex": "320b2000",
+        "from": "0x3000d2",
+        "to": "0x300400"
+      }
+    ],
+    "record1_offsets": [
+      0,
+      72
+    ],
+    "return_address": "0x300444",
+    "runtime_span": [
+      "0x300400",
+      "0x300448"
+    ],
+    "stock_sha256": "4072d56794f5a600857a0a2da7bc75c46aa89b40bc9cc86cca93bb3dc74eb515",
+    "vendor_different_bytes": 2,
+    "vendor_symbol_lead": "COMMON_hw_crc32"
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-1 CRC routine candidate bounded by direct callers, ARC decode, APEX encoding correction and vendor function size.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
