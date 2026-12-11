@@ -1,0 +1,72 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 390
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return paths; full pseudocode and runtime paths remain unreviewed.",
+    "The NOP at 0x315bc6 is excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 104,
+      "instruction_count": 44,
+      "record3_span": [
+        79492,
+        79596
+      ],
+      "return_address": "0x315aea",
+      "runtime_span": [
+        "0x315a84",
+        "0x315aec"
+      ],
+      "sha256": "bf75f2c699181c06d664669dec483f90b6337b66cf11f01c0559f5c61a5b68e8"
+    },
+    {
+      "candidate_bytes": 218,
+      "instruction_count": 80,
+      "record3_span": [
+        79596,
+        79814
+      ],
+      "return_address": "0x315bae",
+      "runtime_span": [
+        "0x315aec",
+        "0x315bc6"
+      ],
+      "sha256": "8347b342758e3d851c59e86edd68747f93357d1b0d2fc97ed08d22bd518d0edf"
+    },
+    {
+      "candidate_bytes": 68,
+      "instruction_count": 23,
+      "record3_span": [
+        79816,
+        79884
+      ],
+      "return_address": "0x315c0a",
+      "runtime_span": [
+        "0x315bc8",
+        "0x315c0c"
+      ],
+      "sha256": "215dd8c572096eb70302a0e13c7c36695cd7c1f5b8f036c77a09b86cb5eda2fe"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
