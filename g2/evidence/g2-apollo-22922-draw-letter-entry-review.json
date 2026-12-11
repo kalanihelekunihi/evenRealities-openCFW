@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.9.22 Apollo draw_letter_cb entry correction",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x00557000",
+    "end": "0x00557360",
+    "name": "draw_letter_cb",
+    "confidence": "Inferred",
+    "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00545810",
+    "stock_sha256": "89649c0720322175d8da6aa074e1417bff023538990e63c62c6ec84db37091e8"
+  },
+  "review": [
+    "0x00557000 has the callback prologue and 0x9c-byte stack allocation matching the reviewed 2.2.8.4 draw_letter_cb entry at 0x00545810.",
+    "The former maintained start at 0x00557034 begins with movs r0, #2 and a call inside the body; it does not establish a separate function.",
+    "The span ends at the already recorded lv_area_copy entry at 0x00557360, including the callback data tail."
+  ],
+  "limits": [
+    "The entry correction does not establish complete pseudocode or C source.",
+    "Source-only simulator boot and hardware behavior are not established."
+  ]
+}

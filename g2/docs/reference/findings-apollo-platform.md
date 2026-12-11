@@ -325,6 +325,11 @@ The 2.2.8.4 `draw_letter_cb` begins at
 `0x00545810`, after two alignment bytes, and runs through
 `0x00545B70` including its data tail. Both `0x00545844` and
 `0x00545868` were interior candidate starts.
+
+The corresponding 2.2.9.22 callback begins at `0x00557000` and
+runs through `0x00557360`. Its maintained `0x00557034` start was
+another interior instruction.
+[2.2.9.22 draw-letter entry review](../../evidence/g2-apollo-22922-draw-letter-entry-review.json)
 [2.2.8.4 draw-letter boundary review](../../evidence/g2-apollo-2284-draw-letter-boundary-review.json)
 
 The four following stock release comparisons also have raw-byte-verified

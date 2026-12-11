@@ -5821,7 +5821,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00556DE2	0x00556DF6	20	lv_draw_ambiq_label	ambiq-lvgl/src/draw/ambiq/lv_draw_ambiq_letter.c	Strong	2.2.9.22: moved from 2.2.8.4 0x005455F2	36eab5ada657e13199685ac0a99e35785b4041febb0090a5d5666376d2d612ef
 0x00556DF6	0x00556E54	94	is_width_aligned	ambiq-lvgl/src/draw/ambiq/lv_draw_ambiq_letter.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00545606	56fdcbdeb5fdc393d107352a103f7db60da125f8ac95eac23bf081d682dfa266
 0x00556E54	0x00556FFE	426	draw_raw_bitmap_internal	ambiq-lvgl/src/draw/ambiq/lv_draw_ambiq_letter.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00545664	fe4b044ff10dc4b3325914a8004d71c297313086182a3ef61935fe6efd7a1e1f
-0x00557034	0x00557360	812	FUN_00545844		Unverified	2.2.9.22: moved from 2.2.8.4 0x00545844	47c2566d60d29086716dd52fbb37695103cff55327d8c61e6e2f6f171268779a
+0x00557000	0x00557360	864	draw_letter_cb	g2/src/apollo-main/graphics/ambiq-buffer-handlers/label_pixel.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x00545810	89649c0720322175d8da6aa074e1417bff023538990e63c62c6ec84db37091e8
 0x00557360	0x00557372	18	lv_area_copy	LVGL/src/misc/lv_area.h	Strong	2.2.9.22: moved from 2.2.8.4 0x00545B70	f73e45d66d1de715a1cb3942d89782eb1b96f870340fc063782c50ee367fc9a6
 0x00557372	0x00557D00	2446	lv_draw_ambiq_box_shadow	ambiq-lvgl/src/draw/ambiq/lv_draw_ambiq_box_shadow.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00545B82	1c0b3c9a1b12f4ebac9303756933ff2d34e462418f87cefd342c374c9706adbc
 0x00557D18	0x00557D2A	18	lv_area_copy	LVGL/src/misc/lv_area.h	Strong	2.2.9.22: moved from 2.2.8.4 0x00546528	f73e45d66d1de715a1cb3942d89782eb1b96f870340fc063782c50ee367fc9a6
