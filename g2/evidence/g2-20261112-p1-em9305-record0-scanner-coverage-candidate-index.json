@@ -1,0 +1,34 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-019/001/classify.py",
+      "sha256": "cf186f58d6dc4bff27ccf71826aec10d4a4cad02a153a7a8099499a92d51bc95"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-019/001/coverage-draft.jsonl",
+      "sha256": "79aa6f782162abe14f037ecce9860df00538f66adc361e9554d2f9fe79ec886a"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-019/001/receipt.json",
+      "sha256": "31b8df31ad23740d053aff165b0ea4217b151bb15b675b1094c8324a32e6322c"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 139,
+    "new_scanner_candidate_code_bytes": 94,
+    "record0_candidate_code_bytes": 154
+  },
+  "limits": [
+    "A direct call and bounded decode support a code candidate, not independent classification review or runtime execution.",
+    "Vendor scanner bytes differ; its function behavior is not transplanted.",
+    "No canonical admission, complete pseudocode, external boot-ROM selection or G1 receipt."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical stock EM9305 record-0 scanner candidate code coverage for independent review.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
