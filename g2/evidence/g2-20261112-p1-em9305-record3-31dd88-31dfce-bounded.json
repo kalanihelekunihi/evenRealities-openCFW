@@ -1,0 +1,72 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 578
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return paths; full pseudocode and runtime paths remain unreviewed.",
+    "The second routine has two conditional returns and a delayed final return; the third loops over devices.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 482,
+      "instruction_count": 138,
+      "record3_span": [
+        113032,
+        113514
+      ],
+      "return_address": "0x31df68",
+      "runtime_span": [
+        "0x31dd88",
+        "0x31df6a"
+      ],
+      "sha256": "8f367f581025f494a209a1e621a0676708ca22b8981968f562152865bd613e9c"
+    },
+    {
+      "candidate_bytes": 30,
+      "instruction_count": 12,
+      "record3_span": [
+        113516,
+        113546
+      ],
+      "return_address": "0x31df84",
+      "runtime_span": [
+        "0x31df6c",
+        "0x31df8a"
+      ],
+      "sha256": "e9ace3d6ade8105d643803e3a1ec1d7d3902b1dd63ce5b53f4053a636150e5da"
+    },
+    {
+      "candidate_bytes": 66,
+      "instruction_count": 22,
+      "record3_span": [
+        113548,
+        113614
+      ],
+      "return_address": "0x31dfa6",
+      "runtime_span": [
+        "0x31df8c",
+        "0x31dfce"
+      ],
+      "sha256": "fbb07bec0c9a5f56412329a9212369f148a68b823c732311e67d3b1ddce1f5fc"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
