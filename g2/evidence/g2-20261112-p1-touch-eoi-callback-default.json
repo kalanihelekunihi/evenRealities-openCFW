@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch internal end-of-interrupt callback default and conditional dispatch",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "instruction_bytes": {
+    "0x00004C84": "8368",
+    "0x00004C86": "0022",
+    "0x00004CBC": "5a61",
+    "0x00007228": "a368",
+    "0x0000722A": "5b69",
+    "0x0000722C": "002b",
+    "0x0000722E": "01d0",
+    "0x00007230": "2000",
+    "0x00007232": "9847"
+  },
+  "trace": [
+    "0x4C84 loads internal context pointer from context+8 into r3.",
+    "0x4C86 sets r2 to zero; 0x4CBC stores r2 at internal+0x14.",
+    "0x7228 loads internal context pointer from context+8; 0x722A reads internal+0x14.",
+    "0x722C/0x722E skip if the callback is zero; 0x7230 passes context and 0x7232 BLX invokes a nonzero callback."
+  ],
+  "bounded_default": "The initialization path clears this callback slot.",
+  "limits": [
+    "No global proof is made that later code or external input cannot install a nonzero callback.",
+    "No runtime call observation, whole-image writer closure, or G1 admission follows."
+  ]
+}
