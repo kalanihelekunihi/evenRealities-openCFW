@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Read-only current G1 candidate and blocker snapshot using noncanonical discovery draft 036",
+  "artifacts": {
+    "producer": {
+      "path": "build/g2_p1_g1_current_probe_v7.py",
+      "sha256": "b0415e1ad508c88ee0e4be5875288ae41be6fba8a028271301c5df34df068324"
+    },
+    "report": {
+      "path": "build/g2-stock-baseline.UxdkOR/g1-npu-refresh/g1-current-probe-v7.json",
+      "sha256": "ab24f4aa3f7878d243c4a5c169a67e22420667bec6320e87a7f97ee365227dab"
+    }
+  },
+  "result": {
+    "g1": {
+      "receipt": null,
+      "status": "not_run"
+    },
+    "review_registry": null,
+    "canonical_inventory_files_present": {
+      "analysis-plan.json": false,
+      "coverage.jsonl": false,
+      "discovery-reconciliation.jsonl": false,
+      "images.jsonl": false,
+      "reviews.jsonl": false
+    },
+    "image_rows": 33,
+    "image_mapping_preflight_pass_rows": 33,
+    "image_stale_evidence_refs": 0,
+    "image_accounting_review_ids_null": 33,
+    "coverage_rows": 127,
+    "coverage_review_ids_null": 127,
+    "discovery_rows": 6,
+    "discovery_unresolved_items": 7,
+    "payload_plans": 6,
+    "plan_review_id": null
+  },
+  "limits": [
+    "The image mapping preflight omits independent execution-contract review.",
+    "This snapshot does not authenticate reviewers, promote canonical inventory, or advance G1."
+  ]
+}
