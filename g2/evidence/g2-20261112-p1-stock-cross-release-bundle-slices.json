@@ -1,0 +1,863 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "component_slices": 42,
+    "distinct_component_identities": {
+      "firmware/ble_em9305.bin": 1,
+      "firmware/box.bin": 1,
+      "firmware/codec.bin": 1,
+      "firmware/touch.bin": 2,
+      "ota/s200_bootloader.bin": 7,
+      "ota/s200_firmware_ota.bin": 7
+    },
+    "official_bundles": 7
+  },
+  "limits": [
+    "This proves local bundle and extracted-payload identity, not firmware source reconstruction or executable-region coverage.",
+    "Official provenance is taken from the pinned local metadata and checksum files; CDN authenticity is not independently re-established.",
+    "No simulator boot, physical boot, release tag or G1 admission is inferred."
+  ],
+  "releases": [
+    {
+      "bundle_path": "g2/blobs/official/g2-2.2.6.10/e28738432d7b612d625331b00383149b.bin",
+      "bundle_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+      "bundle_size": 4301227,
+      "checksum_manifest_path": "g2/blobs/official/g2-2.2.6.10/SHA256SUMS",
+      "checksum_manifest_sha256": "9c9683f6f3fb4219659b608d10da5c07fe64d42641e66ac8d7efecd27c140c45",
+      "components": [
+        {
+          "bytes": 326092,
+          "crc32c_msb": "bdcfeeac",
+          "entry_id": 1,
+          "entry_span": [
+            176,
+            326396
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.6.10/firmware_codec.bin",
+          "name": "firmware/codec.bin",
+          "payload_span": [
+            304,
+            326396
+          ],
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+          "type_id": 4
+        },
+        {
+          "bytes": 211948,
+          "crc32c_msb": "c074baf7",
+          "entry_id": 2,
+          "entry_span": [
+            326396,
+            538472
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.6.10/firmware_ble_em9305.bin",
+          "name": "firmware/ble_em9305.bin",
+          "payload_span": [
+            326524,
+            538472
+          ],
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+          "type_id": 5
+        },
+        {
+          "bytes": 34464,
+          "crc32c_msb": "ba63bc61",
+          "entry_id": 3,
+          "entry_span": [
+            538472,
+            573064
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+          "name": "firmware/touch.bin",
+          "payload_span": [
+            538600,
+            573064
+          ],
+          "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+          "type_id": 3
+        },
+        {
+          "bytes": 55784,
+          "crc32c_msb": "7d443be0",
+          "entry_id": 4,
+          "entry_span": [
+            573064,
+            628976
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.6.10/firmware_box.bin",
+          "name": "firmware/box.bin",
+          "payload_span": [
+            573192,
+            628976
+          ],
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+          "type_id": 6
+        },
+        {
+          "bytes": 148599,
+          "crc32c_msb": "27d2eb10",
+          "entry_id": 5,
+          "entry_span": [
+            628976,
+            777703
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+          "name": "ota/s200_bootloader.bin",
+          "payload_span": [
+            629104,
+            777703
+          ],
+          "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+          "type_id": 1
+        },
+        {
+          "bytes": 3523396,
+          "crc32c_msb": "b10fbec1",
+          "entry_id": 6,
+          "entry_span": [
+            777703,
+            4301227
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+          "name": "ota/s200_firmware_ota.bin",
+          "payload_span": [
+            777831,
+            4301227
+          ],
+          "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863",
+          "type_id": 0
+        }
+      ],
+      "header": {
+        "build_date": "2026-07-06",
+        "build_time": "21:39:36",
+        "version": "s200_v2.2.6.10"
+      },
+      "metadata_path": "g2/blobs/official/g2-2.2.6.10/metadata.json",
+      "metadata_sha256": "9b1d94266f990eacca1fec3ac59968a8da9ce16b62c91041bedb364a45f0bf06",
+      "version": "2.2.6.10"
+    },
+    {
+      "bundle_path": "g2/blobs/official/g2-2.2.7.14/ededa3729ef16cb2948fa54c44e1dd09.bin",
+      "bundle_sha256": "0fced0aebcc6c88db6f76dba34f91b805d842a5fc297bfd7fa6d6a34ec83cecb",
+      "bundle_size": 4335715,
+      "checksum_manifest_path": "g2/blobs/official/g2-2.2.7.14/SHA256SUMS",
+      "checksum_manifest_sha256": "fb15b2c3a5fba22b248e4f3c2dc8df150c3d5dcc333e1af97b9e7862e9afc1fd",
+      "components": [
+        {
+          "bytes": 326092,
+          "crc32c_msb": "bdcfeeac",
+          "entry_id": 1,
+          "entry_span": [
+            176,
+            326396
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.7.14/firmware_codec.bin",
+          "name": "firmware/codec.bin",
+          "payload_span": [
+            304,
+            326396
+          ],
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+          "type_id": 4
+        },
+        {
+          "bytes": 211948,
+          "crc32c_msb": "c074baf7",
+          "entry_id": 2,
+          "entry_span": [
+            326396,
+            538472
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.7.14/firmware_ble_em9305.bin",
+          "name": "firmware/ble_em9305.bin",
+          "payload_span": [
+            326524,
+            538472
+          ],
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+          "type_id": 5
+        },
+        {
+          "bytes": 34464,
+          "crc32c_msb": "ba63bc61",
+          "entry_id": 3,
+          "entry_span": [
+            538472,
+            573064
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.7.14/firmware_touch.bin",
+          "name": "firmware/touch.bin",
+          "payload_span": [
+            538600,
+            573064
+          ],
+          "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+          "type_id": 3
+        },
+        {
+          "bytes": 55784,
+          "crc32c_msb": "7d443be0",
+          "entry_id": 4,
+          "entry_span": [
+            573064,
+            628976
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.7.14/firmware_box.bin",
+          "name": "firmware/box.bin",
+          "payload_span": [
+            573192,
+            628976
+          ],
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+          "type_id": 6
+        },
+        {
+          "bytes": 148599,
+          "crc32c_msb": "3529e0e2",
+          "entry_id": 5,
+          "entry_span": [
+            628976,
+            777703
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.7.14/ota_s200_bootloader.bin",
+          "name": "ota/s200_bootloader.bin",
+          "payload_span": [
+            629104,
+            777703
+          ],
+          "sha256": "45e87ebf66f4836087e97a942f4e5e63be8378e78ad052fee6c7204db39ff633",
+          "type_id": 1
+        },
+        {
+          "bytes": 3557884,
+          "crc32c_msb": "68582516",
+          "entry_id": 6,
+          "entry_span": [
+            777703,
+            4335715
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.7.14/ota_s200_firmware_ota.bin",
+          "name": "ota/s200_firmware_ota.bin",
+          "payload_span": [
+            777831,
+            4335715
+          ],
+          "sha256": "8e25fcdadac1efadf8ef97e35086487b673d079f5fd229e56443ac42a5d55c31",
+          "type_id": 0
+        }
+      ],
+      "header": {
+        "build_date": "2026-07-28",
+        "build_time": "18:49:48",
+        "version": "s200_v2.2.7.14"
+      },
+      "metadata_path": "g2/blobs/official/g2-2.2.7.14/metadata.json",
+      "metadata_sha256": "005bfd2f96589a46c18f7ccccd7ee368be26abb44d9dfc11e3bef8cba453b3d7",
+      "version": "2.2.7.14"
+    },
+    {
+      "bundle_path": "g2/blobs/official/g2-2.2.8.4/d495a1dffb919795e95135e144345f04.bin",
+      "bundle_sha256": "df7b8bd18727765eba73be5ab836e0ee4cfd17b5e680046003b8d608d2fbfda7",
+      "bundle_size": 4342507,
+      "checksum_manifest_path": "g2/blobs/official/g2-2.2.8.4/SHA256SUMS",
+      "checksum_manifest_sha256": "06b2711a179dce46863a92b3e2fa720cb7ccd7304be55036181a8e0d7c7f08d4",
+      "components": [
+        {
+          "bytes": 326092,
+          "crc32c_msb": "bdcfeeac",
+          "entry_id": 1,
+          "entry_span": [
+            176,
+            326396
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.8.4/firmware_codec.bin",
+          "name": "firmware/codec.bin",
+          "payload_span": [
+            304,
+            326396
+          ],
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+          "type_id": 4
+        },
+        {
+          "bytes": 211948,
+          "crc32c_msb": "c074baf7",
+          "entry_id": 2,
+          "entry_span": [
+            326396,
+            538472
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.8.4/firmware_ble_em9305.bin",
+          "name": "firmware/ble_em9305.bin",
+          "payload_span": [
+            326524,
+            538472
+          ],
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+          "type_id": 5
+        },
+        {
+          "bytes": 34464,
+          "crc32c_msb": "ba63bc61",
+          "entry_id": 3,
+          "entry_span": [
+            538472,
+            573064
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.8.4/firmware_touch.bin",
+          "name": "firmware/touch.bin",
+          "payload_span": [
+            538600,
+            573064
+          ],
+          "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+          "type_id": 3
+        },
+        {
+          "bytes": 55784,
+          "crc32c_msb": "7d443be0",
+          "entry_id": 4,
+          "entry_span": [
+            573064,
+            628976
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.8.4/firmware_box.bin",
+          "name": "firmware/box.bin",
+          "payload_span": [
+            573192,
+            628976
+          ],
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+          "type_id": 6
+        },
+        {
+          "bytes": 148547,
+          "crc32c_msb": "bd2d9692",
+          "entry_id": 5,
+          "entry_span": [
+            628976,
+            777651
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.8.4/ota_s200_bootloader.bin",
+          "name": "ota/s200_bootloader.bin",
+          "payload_span": [
+            629104,
+            777651
+          ],
+          "sha256": "89689821273fcea31659d0b38983be78ffd7b7877bbe651a3722656d55d934aa",
+          "type_id": 1
+        },
+        {
+          "bytes": 3564728,
+          "crc32c_msb": "5f4357de",
+          "entry_id": 6,
+          "entry_span": [
+            777651,
+            4342507
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.8.4/ota_s200_firmware_ota.bin",
+          "name": "ota/s200_firmware_ota.bin",
+          "payload_span": [
+            777779,
+            4342507
+          ],
+          "sha256": "776fb77e508955ef7c56cb48945cf96bd30f937c3bb36d916d41e3ebad203a26",
+          "type_id": 0
+        }
+      ],
+      "header": {
+        "build_date": "2026-08-07",
+        "build_time": "11:40:31",
+        "version": "s200_v2.2.8.4"
+      },
+      "metadata_path": "g2/blobs/official/g2-2.2.8.4/metadata.json",
+      "metadata_sha256": "98228f0b07a0b2343e9e293af6609f5dd86a02dba6359657b5170ccc2548a660",
+      "version": "2.2.8.4"
+    },
+    {
+      "bundle_path": "g2/blobs/official/g2-2.2.9.22/fc250b05e98a9ff998b4b68f5f99f994.bin",
+      "bundle_sha256": "a03fbea9f68a9de6bc271daabb9f3a41c59053d1086622c76a4e990f829cc561",
+      "bundle_size": 4476518,
+      "checksum_manifest_path": "g2/blobs/official/g2-2.2.9.22/SHA256SUMS",
+      "checksum_manifest_sha256": "029a699017c579d5459c09bd6176eeeb5d21eec7c81f3ac4b7a961ec41bb24c7",
+      "components": [
+        {
+          "bytes": 326092,
+          "crc32c_msb": "bdcfeeac",
+          "entry_id": 1,
+          "entry_span": [
+            176,
+            326396
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.9.22/firmware_codec.bin",
+          "name": "firmware/codec.bin",
+          "payload_span": [
+            304,
+            326396
+          ],
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+          "type_id": 4
+        },
+        {
+          "bytes": 211948,
+          "crc32c_msb": "c074baf7",
+          "entry_id": 2,
+          "entry_span": [
+            326396,
+            538472
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.9.22/firmware_ble_em9305.bin",
+          "name": "firmware/ble_em9305.bin",
+          "payload_span": [
+            326524,
+            538472
+          ],
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+          "type_id": 5
+        },
+        {
+          "bytes": 34720,
+          "crc32c_msb": "903ca49a",
+          "entry_id": 3,
+          "entry_span": [
+            538472,
+            573320
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.9.22/firmware_touch.bin",
+          "name": "firmware/touch.bin",
+          "payload_span": [
+            538600,
+            573320
+          ],
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+          "type_id": 3
+        },
+        {
+          "bytes": 55784,
+          "crc32c_msb": "7d443be0",
+          "entry_id": 4,
+          "entry_span": [
+            573320,
+            629232
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.9.22/firmware_box.bin",
+          "name": "firmware/box.bin",
+          "payload_span": [
+            573448,
+            629232
+          ],
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+          "type_id": 6
+        },
+        {
+          "bytes": 149746,
+          "crc32c_msb": "1b91e2b5",
+          "entry_id": 5,
+          "entry_span": [
+            629232,
+            779106
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.9.22/ota_s200_bootloader.bin",
+          "name": "ota/s200_bootloader.bin",
+          "payload_span": [
+            629360,
+            779106
+          ],
+          "sha256": "0d6837c3eb3153303e408ec02bc7f67ecbe77095c4f12e80bf9b45cabd3cf11e",
+          "type_id": 1
+        },
+        {
+          "bytes": 3697284,
+          "crc32c_msb": "e42e29ed",
+          "entry_id": 6,
+          "entry_span": [
+            779106,
+            4476518
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.9.22/ota_s200_firmware_ota.bin",
+          "name": "ota/s200_firmware_ota.bin",
+          "payload_span": [
+            779234,
+            4476518
+          ],
+          "sha256": "35844c95c6ffe62baca961d396c870225cdc91372f253abaece40c3e99a1c3d2",
+          "type_id": 0
+        }
+      ],
+      "header": {
+        "build_date": "2026-08-18",
+        "build_time": "15:32:38",
+        "version": "s200_v2.2.9.22"
+      },
+      "metadata_path": "g2/blobs/official/g2-2.2.9.22/metadata.json",
+      "metadata_sha256": "d1844ae4325d8954574a81313924a76807ddf790310e70218afaf7f3867123ef",
+      "version": "2.2.9.22"
+    },
+    {
+      "bundle_path": "g2/blobs/official/g2-2.2.10.10/5d2abaf086ad7cc4709cad679b7b24d1.bin",
+      "bundle_sha256": "927879057685a4147c6ba1fe33e5f3740d3cc48f87141a9039204d94516e65b8",
+      "bundle_size": 4493065,
+      "checksum_manifest_path": "g2/blobs/official/g2-2.2.10.10/SHA256SUMS",
+      "checksum_manifest_sha256": "8961c0b92e1537852c1bcdeecca31e5f5b0f7b68bb641a998f3f3c31bcdc869f",
+      "components": [
+        {
+          "bytes": 326092,
+          "crc32c_msb": "bdcfeeac",
+          "entry_id": 1,
+          "entry_span": [
+            176,
+            326396
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.10.10/firmware_codec.bin",
+          "name": "firmware/codec.bin",
+          "payload_span": [
+            304,
+            326396
+          ],
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+          "type_id": 4
+        },
+        {
+          "bytes": 211948,
+          "crc32c_msb": "c074baf7",
+          "entry_id": 2,
+          "entry_span": [
+            326396,
+            538472
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.10.10/firmware_ble_em9305.bin",
+          "name": "firmware/ble_em9305.bin",
+          "payload_span": [
+            326524,
+            538472
+          ],
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+          "type_id": 5
+        },
+        {
+          "bytes": 34720,
+          "crc32c_msb": "903ca49a",
+          "entry_id": 3,
+          "entry_span": [
+            538472,
+            573320
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.10.10/firmware_touch.bin",
+          "name": "firmware/touch.bin",
+          "payload_span": [
+            538600,
+            573320
+          ],
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+          "type_id": 3
+        },
+        {
+          "bytes": 55784,
+          "crc32c_msb": "7d443be0",
+          "entry_id": 4,
+          "entry_span": [
+            573320,
+            629232
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.10.10/firmware_box.bin",
+          "name": "firmware/box.bin",
+          "payload_span": [
+            573448,
+            629232
+          ],
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+          "type_id": 6
+        },
+        {
+          "bytes": 149693,
+          "crc32c_msb": "99852b7d",
+          "entry_id": 5,
+          "entry_span": [
+            629232,
+            779053
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.10.10/ota_s200_bootloader.bin",
+          "name": "ota/s200_bootloader.bin",
+          "payload_span": [
+            629360,
+            779053
+          ],
+          "sha256": "423c23ce481f1690e4d0028126e495a319726efe26c36f9037105fed68791a93",
+          "type_id": 1
+        },
+        {
+          "bytes": 3713884,
+          "crc32c_msb": "32576939",
+          "entry_id": 6,
+          "entry_span": [
+            779053,
+            4493065
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.2.10.10/ota_s200_firmware_ota.bin",
+          "name": "ota/s200_firmware_ota.bin",
+          "payload_span": [
+            779181,
+            4493065
+          ],
+          "sha256": "6ff47ca0cf9efa222e4e96bff85a87921a0e2fff657d7b51aab7a1a8da7d847b",
+          "type_id": 0
+        }
+      ],
+      "header": {
+        "build_date": "2026-09-01",
+        "build_time": "15:03:55",
+        "version": "s200_v2.2.10.10"
+      },
+      "metadata_path": "g2/blobs/official/g2-2.2.10.10/metadata.json",
+      "metadata_sha256": "fbd1bdfc410a3a9509426c5c51adc089d2b34e3cbe5434c80f219823d2ea6205",
+      "version": "2.2.10.10"
+    },
+    {
+      "bundle_path": "g2/blobs/official/g2-2.3.0.24/1dbdf37b03a1169c384945e94d671371.bin",
+      "bundle_sha256": "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979",
+      "bundle_size": 4537963,
+      "checksum_manifest_path": "g2/blobs/official/g2-2.3.0.24/SHA256SUMS",
+      "checksum_manifest_sha256": "5defd052aee92fac312cc859442b8cf562f3acffa875e088bcc18fb3ed39ffbc",
+      "components": [
+        {
+          "bytes": 326092,
+          "crc32c_msb": "bdcfeeac",
+          "entry_id": 1,
+          "entry_span": [
+            176,
+            326396
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.0.24/firmware_codec.bin",
+          "name": "firmware/codec.bin",
+          "payload_span": [
+            304,
+            326396
+          ],
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+          "type_id": 4
+        },
+        {
+          "bytes": 211948,
+          "crc32c_msb": "c074baf7",
+          "entry_id": 2,
+          "entry_span": [
+            326396,
+            538472
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.0.24/firmware_ble_em9305.bin",
+          "name": "firmware/ble_em9305.bin",
+          "payload_span": [
+            326524,
+            538472
+          ],
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+          "type_id": 5
+        },
+        {
+          "bytes": 34720,
+          "crc32c_msb": "903ca49a",
+          "entry_id": 3,
+          "entry_span": [
+            538472,
+            573320
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.0.24/firmware_touch.bin",
+          "name": "firmware/touch.bin",
+          "payload_span": [
+            538600,
+            573320
+          ],
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+          "type_id": 3
+        },
+        {
+          "bytes": 55784,
+          "crc32c_msb": "7d443be0",
+          "entry_id": 4,
+          "entry_span": [
+            573320,
+            629232
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.0.24/firmware_box.bin",
+          "name": "firmware/box.bin",
+          "payload_span": [
+            573448,
+            629232
+          ],
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+          "type_id": 6
+        },
+        {
+          "bytes": 149755,
+          "crc32c_msb": "04b60910",
+          "entry_id": 5,
+          "entry_span": [
+            629232,
+            779115
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.0.24/ota_s200_bootloader.bin",
+          "name": "ota/s200_bootloader.bin",
+          "payload_span": [
+            629360,
+            779115
+          ],
+          "sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+          "type_id": 1
+        },
+        {
+          "bytes": 3758720,
+          "crc32c_msb": "2a32c6c0",
+          "entry_id": 6,
+          "entry_span": [
+            779115,
+            4537963
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.0.24/ota_s200_firmware_ota.bin",
+          "name": "ota/s200_firmware_ota.bin",
+          "payload_span": [
+            779243,
+            4537963
+          ],
+          "sha256": "c07813ceaf7ed16502e94406c957eb8cf9d6e8a94ac4ba9bafaefa50ebc9ff46",
+          "type_id": 0
+        }
+      ],
+      "header": {
+        "build_date": "2026-09-09",
+        "build_time": "17:13:52",
+        "version": "s200_v2.3.0.24"
+      },
+      "metadata_path": "g2/blobs/official/g2-2.3.0.24/metadata.json",
+      "metadata_sha256": "69909f43bfbb975d4bd62d55df734ca541dac2e3a1784b008ad50f359b9c6772",
+      "version": "2.3.0.24"
+    },
+    {
+      "bundle_path": "g2/blobs/official/g2-2.3.2.14/7892790e40cffbae6db8a635b335e17f.bin",
+      "bundle_sha256": "26b6067665a441b779c47f6b95427b8b4bb5f502aaf527466dadce628aeb00b2",
+      "bundle_size": 4701884,
+      "checksum_manifest_path": "g2/blobs/official/g2-2.3.2.14/SHA256SUMS",
+      "checksum_manifest_sha256": "4a151d5f377cecd4284491f911c0a753b5076c7be6c7a2ff3d0f358dff79ad54",
+      "components": [
+        {
+          "bytes": 326092,
+          "crc32c_msb": "bdcfeeac",
+          "entry_id": 1,
+          "entry_span": [
+            176,
+            326396
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.2.14/firmware_codec.bin",
+          "name": "firmware/codec.bin",
+          "payload_span": [
+            304,
+            326396
+          ],
+          "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+          "type_id": 4
+        },
+        {
+          "bytes": 211948,
+          "crc32c_msb": "c074baf7",
+          "entry_id": 2,
+          "entry_span": [
+            326396,
+            538472
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.2.14/firmware_ble_em9305.bin",
+          "name": "firmware/ble_em9305.bin",
+          "payload_span": [
+            326524,
+            538472
+          ],
+          "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+          "type_id": 5
+        },
+        {
+          "bytes": 34720,
+          "crc32c_msb": "903ca49a",
+          "entry_id": 3,
+          "entry_span": [
+            538472,
+            573320
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.2.14/firmware_touch.bin",
+          "name": "firmware/touch.bin",
+          "payload_span": [
+            538600,
+            573320
+          ],
+          "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+          "type_id": 3
+        },
+        {
+          "bytes": 55784,
+          "crc32c_msb": "7d443be0",
+          "entry_id": 4,
+          "entry_span": [
+            573320,
+            629232
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.2.14/firmware_box.bin",
+          "name": "firmware/box.bin",
+          "payload_span": [
+            573448,
+            629232
+          ],
+          "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+          "type_id": 6
+        },
+        {
+          "bytes": 149760,
+          "crc32c_msb": "cb153beb",
+          "entry_id": 5,
+          "entry_span": [
+            629232,
+            779120
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.2.14/ota_s200_bootloader.bin",
+          "name": "ota/s200_bootloader.bin",
+          "payload_span": [
+            629360,
+            779120
+          ],
+          "sha256": "22a2b98e606b4d296e957a3a8b600a2158497638d79485c817c2025536329ba7",
+          "type_id": 1
+        },
+        {
+          "bytes": 3922636,
+          "crc32c_msb": "fbdb3e67",
+          "entry_id": 6,
+          "entry_span": [
+            779120,
+            4701884
+          ],
+          "extracted_path": "g2/blobs/official/g2-2.3.2.14/ota_s200_firmware_ota.bin",
+          "name": "ota/s200_firmware_ota.bin",
+          "payload_span": [
+            779248,
+            4701884
+          ],
+          "sha256": "d6d29ec6a6d7d3f7e0abb260c54493e2e5dd0ed978346dc41061ee6522d40fc6",
+          "type_id": 0
+        }
+      ],
+      "header": {
+        "build_date": "2026-09-29",
+        "build_time": "10:19:20",
+        "version": "s200_v2.3.2.14"
+      },
+      "metadata_path": "g2/blobs/official/g2-2.3.2.14/metadata.json",
+      "metadata_sha256": "70505f4b0e67158fb87ee944beb787ce719b33a78601b6b506a6b5da5947fc46",
+      "version": "2.3.2.14"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Independent structural and byte-identity replay of seven locally archived official G2 EVENOTA releases from 2.2.6.10 onward.",
+  "source_evidence": "g2/evidence/g2-stock-release-component-identities.json",
+  "source_evidence_sha256": "73b16af08edb8e11560290518adb862417cac866e6199f67a473382f5304a94a",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}

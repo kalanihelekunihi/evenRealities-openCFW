@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "durable_report": {
+      "path": "g2/evidence/g2-20261112-p1-stock-cross-release-bundle-slices.json",
+      "sha256": "b34d68cc695479757e8dbca9316184093ce5b015a7c9d7fead99a2dd043e8326"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-stock-cross-release-bundle-identity-001/001/report.json",
+      "sha256": "b34d68cc695479757e8dbca9316184093ce5b015a7c9d7fead99a2dd043e8326"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-stock-cross-release-bundle-identity-001/001/reproduce.py",
+      "sha256": "21c83631d8dba2bcdb5166fc3496bdb79aa5f9fd4bcc05d4991a3f7ce58c09de"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "component_slices": 42,
+    "distinct_component_identities": {
+      "firmware/ble_em9305.bin": 1,
+      "firmware/box.bin": 1,
+      "firmware/codec.bin": 1,
+      "firmware/touch.bin": 2,
+      "ota/s200_bootloader.bin": 7,
+      "ota/s200_firmware_ota.bin": 7
+    },
+    "official_bundles": 7
+  },
+  "limits": [
+    "This proves local bundle and extracted-payload identity, not firmware source reconstruction or executable-region coverage.",
+    "Official provenance is taken from the pinned local metadata and checksum files; CDN authenticity is not independently re-established.",
+    "No simulator boot, physical boot, release tag or G1 admission is inferred."
+  ],
+  "schema_version": 1,
+  "scope": "Independent local EVENOTA parse and payload identity replay for seven official stock releases from 2.2.6.10 onward.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
