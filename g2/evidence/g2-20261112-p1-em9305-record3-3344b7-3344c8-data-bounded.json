@@ -1,0 +1,63 @@
+{
+  "basis": [
+    "Exact stock bytes match the separate in-tree C arrays at 0x3344b7 and 0x3344c5.",
+    "The switch table has an indexed caller; the residual three-byte array remains semantically untyped."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_data_candidates": 2,
+    "candidate_data_bytes_per_view": 12
+  },
+  "data": [
+    {
+      "candidate_bytes": 9,
+      "record3_span": [
+        204983,
+        204992
+      ],
+      "role": "encryption switch table",
+      "runtime_span": [
+        "0x3344b7",
+        "0x3344c0"
+      ],
+      "sha256": "86070fca1c3deb572b7612c3e86a799d3d83cfcb4ad7b2ce36f56bd0dbfc6e17"
+    },
+    {
+      "candidate_bytes": 3,
+      "record3_span": [
+        204997,
+        205000
+      ],
+      "role": "residual bytes",
+      "runtime_span": [
+        "0x3344c5",
+        "0x3344c8"
+      ],
+      "sha256": "5ae7e6a42304dc6e4176210b83c43024f99a0bce9a870c3b6d2c95fc8ebfb74c"
+    }
+  ],
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "residual_source": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    },
+    "switch_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_enc_tables_335564.c",
+      "sha256": "03cf368e160c4515dca40b01583f5141361d9f80078b4d1d12e7ffa41232e161"
+    }
+  },
+  "limits": [
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
