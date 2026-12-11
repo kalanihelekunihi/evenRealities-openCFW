@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exhaustive non-word-aligned little-endian four-byte windows in the locked case raw image whose values fall inside its flash address span",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_box.bin",
+    "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+    "wrapper_bytes": 32,
+    "raw_bytes": 55752,
+    "runtime_base": "0x08000000"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/case/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "5447649e214aaf10cbe916d3474dcdfbece16a0570d3d243dc9e34e64ed39ab7"
+  },
+  "method": "Scan each raw offset with offset modulo four nonzero, decode u32 little-endian, retain 0x08000000 <= value < 0x08000000 + raw length; annotate source membership in historical Ghidra body ranges and the two crossed aligned words.",
+  "rows": [
+    {
+      "raw_offset": "0x0093D",
+      "package_offset": "0x0095D",
+      "window_bytes_hex": "3a130008",
+      "value": "0x0800133A",
+      "source_historical_body_entries": [
+        "08000928"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0093C",
+          "bytes_hex": "a03a1300"
+        },
+        {
+          "raw_offset": "0x00940",
+          "bytes_hex": "08f026fc"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x04309",
+      "package_offset": "0x04329",
+      "window_bytes_hex": "e7000008",
+      "value": "0x080000E7",
+      "source_historical_body_entries": [
+        "08004100"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x04308",
+          "bytes_hex": "10e70000"
+        },
+        {
+          "raw_offset": "0x0430C",
+          "bytes_hex": "08270140"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x04CF2",
+      "package_offset": "0x04D12",
+      "window_bytes_hex": "00500008",
+      "value": "0x08005000",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x04CF0",
+          "bytes_hex": "00040050"
+        },
+        {
+          "raw_offset": "0x04CF4",
+          "bytes_hex": "00080050"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x04E86",
+      "package_offset": "0x04EA6",
+      "window_bytes_hex": "00500008",
+      "value": "0x08005000",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x04E84",
+          "bytes_hex": "00040050"
+        },
+        {
+          "raw_offset": "0x04E88",
+          "bytes_hex": "00080050"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x051EF",
+      "package_offset": "0x0520F",
+      "window_bytes_hex": "08800008",
+      "value": "0x08008008",
+      "source_historical_body_entries": [
+        "08005128"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x051EC",
+          "bytes_hex": "61688008"
+        },
+        {
+          "raw_offset": "0x051F0",
+          "bytes_hex": "80000843"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0571B",
+      "package_offset": "0x0573B",
+      "window_bytes_hex": "6bc00008",
+      "value": "0x0800C06B",
+      "source_historical_body_entries": [
+        "08005528"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x05718",
+          "bytes_hex": "18d0e86b"
+        },
+        {
+          "raw_offset": "0x0571C",
+          "bytes_hex": "c00008d4"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x05C7E",
+      "package_offset": "0x05C9E",
+      "window_bytes_hex": "00400008",
+      "value": "0x08004000",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x05C7C",
+          "bytes_hex": "00040040"
+        },
+        {
+          "raw_offset": "0x05C80",
+          "bytes_hex": "00080040"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x06B76",
+      "package_offset": "0x06B96",
+      "window_bytes_hex": "00000008",
+      "value": "0x08000000",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x06B74",
+          "bytes_hex": "40c00000"
+        },
+        {
+          "raw_offset": "0x06B78",
+          "bytes_hex": "00080050"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x06C79",
+      "package_offset": "0x06C99",
+      "window_bytes_hex": "420f0008",
+      "value": "0x08000F42",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x06C78",
+          "bytes_hex": "40420f00"
+        },
+        {
+          "raw_offset": "0x06C7C",
+          "bytes_hex": "08010020"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x08542",
+      "package_offset": "0x08562",
+      "window_bytes_hex": "00400008",
+      "value": "0x08004000",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x08540",
+          "bytes_hex": "00040040"
+        },
+        {
+          "raw_offset": "0x08544",
+          "bytes_hex": "00080040"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0A375",
+      "package_offset": "0x0A395",
+      "window_bytes_hex": "e7000008",
+      "value": "0x080000E7",
+      "source_historical_body_entries": [
+        "0800a358"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0A374",
+          "bytes_hex": "f8e70000"
+        },
+        {
+          "raw_offset": "0x0A378",
+          "bytes_hex": "08010020"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0B0EB",
+      "package_offset": "0x0B10B",
+      "window_bytes_hex": "08400008",
+      "value": "0x08004008",
+      "source_historical_body_entries": [
+        "0800b0a0"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0B0E8",
+          "bytes_hex": "fee74008"
+        },
+        {
+          "raw_offset": "0x0B0EC",
+          "bytes_hex": "40000872"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0B1E1",
+      "package_offset": "0x0B201",
+      "window_bytes_hex": "08400008",
+      "value": "0x08004008",
+      "source_historical_body_entries": [
+        "0800b0fc"
+      ],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0B1E0",
+          "bytes_hex": "40084000"
+        },
+        {
+          "raw_offset": "0x0B1E4",
+          "bytes_hex": "08720022"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0D329",
+      "package_offset": "0x0D349",
+      "window_bytes_hex": "02000008",
+      "value": "0x08000002",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0D328",
+          "bytes_hex": "00020000"
+        },
+        {
+          "raw_offset": "0x0D32C",
+          "bytes_hex": "08000000"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0D385",
+      "package_offset": "0x0D3A5",
+      "window_bytes_hex": "00060008",
+      "value": "0x08000600",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0D384",
+          "bytes_hex": "04000600"
+        },
+        {
+          "raw_offset": "0x0D388",
+          "bytes_hex": "08000a00"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0D39D",
+      "package_offset": "0x0D3BD",
+      "window_bytes_hex": "01000008",
+      "value": "0x08000001",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0D39C",
+          "bytes_hex": "07010000"
+        },
+        {
+          "raw_offset": "0x0D3A0",
+          "bytes_hex": "08040204"
+        }
+      ]
+    },
+    {
+      "raw_offset": "0x0D3DD",
+      "package_offset": "0x0D3FD",
+      "window_bytes_hex": "00000008",
+      "value": "0x08000000",
+      "source_historical_body_entries": [],
+      "crossed_aligned_words": [
+        {
+          "raw_offset": "0x0D3DC",
+          "bytes_hex": "07000000"
+        },
+        {
+          "raw_offset": "0x0D3E0",
+          "bytes_hex": "08000000"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "unaligned_windows": 17,
+    "in_historical_body_span": 7,
+    "outside_historical_body_span": 10
+  },
+  "limits": [
+    "The scan detects only this literal 32-bit encoding and address window; encoded, transformed, computed and external references are outside scope.",
+    "A historical body span is not independent proof that all included bytes are executable; crossed aligned words do not exclude packed data pointers.",
+    "No standalone nested program, whole-case discovery closure or G1 admission follows from this bounded sweep."
+  ]
+}
