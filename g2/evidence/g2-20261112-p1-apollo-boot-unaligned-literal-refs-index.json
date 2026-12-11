@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Bounded direct literal-reference replay for twelve Apollo boot unaligned pointer-pattern windows",
+  "artifacts": {
+    "audit_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-unaligned-literal-refs-001/001/audit.py",
+      "sha256": "f29f570a669fd241f6a7f33504cbf4fbef719cdba171b6e474327ae72d03f759"
+    },
+    "audit_report": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-unaligned-literal-refs-001/001/report.json",
+      "sha256": "f2916e8cb861613e5eea17ebdbbcbc3e112bc86f3985c9aa4b68e3115234aee0"
+    },
+    "instruction_ledger": {
+      "path": "g2/evidence/instructions-current/instruction-ledger.jsonl",
+      "sha256": "e13760f78dab898cdbe4fdded51f0d6f82ef5d9e83484f30db64ebc4b10ceb2c"
+    },
+    "prior_pointer_sweep": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+      "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+    }
+  },
+  "counts": {"unaligned_windows": 12, "distinct_aligned_words": 21, "direct_pc_relative_refs": 29},
+  "interpretation": "Each matched four-byte span crosses two aligned words, and each word has at least one directly decoded PC-relative load in the locked bootloader. The row-level bytes, words and references are pinned in the report. This supports literal-data overlap as the local explanation for these twelve heuristic matches.",
+  "limits": [
+    "The instruction ledger seeded the reference search; replayed decoding and PC arithmetic do not establish global control-flow or all byte uses.",
+    "The remaining unaligned windows, aligned pointer windows and other nested-image routes remain open.",
+    "No canonical pointer accounting edit or G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
