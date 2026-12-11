@@ -110,7 +110,7 @@
       "bytes_hex": "21360000",
       "odd_thumb_value": "0x00003621",
       "classification": "ram_initializer_callback",
-      "note": "Reset copy source B58C maps this word to RAM 0x200004CC; 0x3621 targets the newly bounded four-byte return-zero stub."
+      "note": "Reset copy source B58C maps this word to RAM 0x200004CC. The stock 0x3CA4 wrapper loads that RAM descriptor address and calls Cy_SysPm_RegisterCallback at 0xA3B0; its callback pointer 0x3621 targets the four-byte return-zero stub."
     },
     {
       "runtime_source": "0x0000B91C",
@@ -150,7 +150,9 @@
     "incoming_pointer_value": "0x00003621",
     "copied_ram_pointer_address": "0x200004CC",
     "historical_exact_function_entry": false,
-    "functional_role": "Return-zero callback; precise consumer semantics remain open."
+    "functional_role": "Application DeepSleep PM callback returning zero; the 0x3CA4 registration wrapper loads descriptor RAM 0x200004CC and calls Cy_SysPm_RegisterCallback at 0xA3B0.",
+    "registration_wrapper": "0x00003CA4",
+    "registration_callee": "0x0000A3B0"
   },
   "limits": [
     "Pointer-shaped values do not alone establish execution.",
