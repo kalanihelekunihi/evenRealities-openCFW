@@ -408,6 +408,13 @@ load matches the prior release. The intervening changed link-close
 body is mapped with inferred semantics.
 [2.2.9.22 BLE close and parameter review](../../evidence/g2-apollo-22922-ble-diag-close-params-review.json)
 
+The broad `0x004CC65A..0x004CCB24` row contains twelve separate
+link, watch, security, and bond diagnostic functions. Ten map as
+moved from 2.2.8.4; the changed watch-fire and watch-arm bodies keep
+inferred names. Short inter-function bytes are excluded from these
+spans and remain unclassified.
+[2.2.9.22 BLE link, watch, and security review](../../evidence/g2-apollo-22922-ble-diag-link-watch-security-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`

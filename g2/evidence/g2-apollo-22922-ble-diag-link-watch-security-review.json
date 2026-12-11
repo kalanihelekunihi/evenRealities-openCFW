@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "scope": "Twelve stock 2.2.9.22 Apollo BLE diagnostic link, watch, security, and bond function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "superseded_aggregate": {
+    "start": "0x004CC65A",
+    "end": "0x004CCB24"
+  },
+  "functions": [
+    {
+      "start": "0x004CC65A",
+      "end": "0x004CC6E4",
+      "name": "ble_diag_rssi_sample",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA220 sim 0.982",
+      "stock_sha256": "25b9a094c2a4d922c760a80b3c13fcf910001a42180353c3c46cf99367dd41ba"
+    },
+    {
+      "start": "0x004CC6E4",
+      "end": "0x004CC71E",
+      "name": "ble_diag_link_event",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA2AC",
+      "stock_sha256": "490a55b67e8c5d9a6f33a0836703e3031fa44269ca0507a16fb40098ff5ddfb0"
+    },
+    {
+      "start": "0x004CC724",
+      "end": "0x004CC7FA",
+      "name": "ble_diag_watch_fire",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA2E6 sim 0.727",
+      "stock_sha256": "0488fe7de5be9f539cd3bc401a79dcb1744a940896cb74a4bd7b0636993a1d2c"
+    },
+    {
+      "start": "0x004CC7FA",
+      "end": "0x004CC868",
+      "name": "ble_diag_watch_arm",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA358 sim 0.952",
+      "stock_sha256": "31caaed227452f23bf5064a440c2667638eb96cbc3b5edca7b2e2c13851170fb"
+    },
+    {
+      "start": "0x004CC868",
+      "end": "0x004CC8C4",
+      "name": "ble_diag_watch_disarm",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA3BE sim 0.919",
+      "stock_sha256": "a2841c989b70376104e227e97b9e47e6f1747290dc7b0500c24015f7788377ef"
+    },
+    {
+      "start": "0x004CC8C4",
+      "end": "0x004CC96C",
+      "name": "ble_diag_sec_fail",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA410",
+      "stock_sha256": "324f554ac09151b2c70851d0d00728d10a9f3410d336531e1c7f65ff2a9c3249"
+    },
+    {
+      "start": "0x004CC970",
+      "end": "0x004CC99C",
+      "name": "ble_diag_sec_start",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA4B8",
+      "stock_sha256": "9eb357eb757feab0325b9e2e5efa7bc561056937cd0802d15c56a4ca4c45f202"
+    },
+    {
+      "start": "0x004CC9A4",
+      "end": "0x004CCA18",
+      "name": "ble_diag_sec_mic_fail",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA4E4",
+      "stock_sha256": "4c85122c8fd2fd2dae5e5bc21099653087c744bc9e7c7bbd43376b1a7a3cac3a"
+    },
+    {
+      "start": "0x004CCA1C",
+      "end": "0x004CCA62",
+      "name": "ble_diag_sec_encrypted",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA558",
+      "stock_sha256": "bcba94826e3dd3a2bcfe59b7ca0f55b0dd8981fa3de48408ab2aa48f35c88c1a"
+    },
+    {
+      "start": "0x004CCA68",
+      "end": "0x004CCA96",
+      "name": "ble_diag_bond_cleared",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA59E",
+      "stock_sha256": "4b5ef060061a17d2df2460b65f11d367c9d9707e2c2bd6633b955fd0e74cb3e8"
+    },
+    {
+      "start": "0x004CCAA0",
+      "end": "0x004CCAFE",
+      "name": "ble_diag_bond_nvm_fail",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA5CC",
+      "stock_sha256": "91100b91dfc9c5e0c607260edb45b58cf698f09b4ebfcef06f9a434388ae1049"
+    },
+    {
+      "start": "0x004CCB08",
+      "end": "0x004CCB20",
+      "name": "ble_diag_bond_nvm_write",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA62A",
+      "stock_sha256": "10ee3dc0673e61bad4d78f3df84e88c8f7df383316f364075658a34aff640569"
+    }
+  ],
+  "inter_function_gaps": [
+    {
+      "start": "0x004CC71E",
+      "end": "0x004CC724"
+    },
+    {
+      "start": "0x004CC96C",
+      "end": "0x004CC970"
+    },
+    {
+      "start": "0x004CC99C",
+      "end": "0x004CC9A4"
+    },
+    {
+      "start": "0x004CCA18",
+      "end": "0x004CCA1C"
+    },
+    {
+      "start": "0x004CCA62",
+      "end": "0x004CCA68"
+    },
+    {
+      "start": "0x004CCA96",
+      "end": "0x004CCAA0"
+    },
+    {
+      "start": "0x004CCAFE",
+      "end": "0x004CCB08"
+    },
+    {
+      "start": "0x004CCB20",
+      "end": "0x004CCB24"
+    }
+  ],
+  "review": [
+    "The maintained row covered multiple independently returning functions rather than one body. Each replacement start has its own prologue or distinct entry sequence and an adjacent-release match.",
+    "Ten functions map as moved; the watch-fire and watch-arm bodies changed and retain inferred names.",
+    "Short bytes between selected functions were excluded from the function spans; their precise data or alignment role is not established here."
+  ],
+  "limits": [
+    "Changed watch function semantics require full review.",
+    "Inter-function bytes remain unclassified.",
+    "This boundary split does not establish complete pseudocode, C source, simulator boot, or hardware behavior."
+  ]
+}

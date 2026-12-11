@@ -3259,7 +3259,18 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CC4A0	0x004CC614	372	ble_diag_link_close	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA056 sim 0.970	577ad339a1c636daeb438ad83995120f6046e770be3781e4a47ace75aa6d409d
 0x004CC614	0x004CC64A	54	ble_diag_conn_params_set	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA1DA	e109627ff010fa674348fb7a2b84861ec6c7c95e85836a4e37961a692c983e93
 0x004CC64A	0x004CC65A	16	ble_diag_conn_params_get	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA210	a812808eac78b7478e887c43f0760606c4bc765e334f4e249101a28ba884c69f
-0x004CC65A	0x004CCB24	1226	FUN_004cc65a		Unverified	2.2.9.22: added (new-body)	111596ba8abc27aad8c1c34eb37a13a7c67aa6a498a102ea3f25a40d0281ddb1
+0x004CC65A	0x004CC6E4	138	ble_diag_rssi_sample	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA220 sim 0.982	25b9a094c2a4d922c760a80b3c13fcf910001a42180353c3c46cf99367dd41ba
+0x004CC6E4	0x004CC71E	58	ble_diag_link_event	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA2AC	490a55b67e8c5d9a6f33a0836703e3031fa44269ca0507a16fb40098ff5ddfb0
+0x004CC724	0x004CC7FA	214	ble_diag_watch_fire	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA2E6 sim 0.727	0488fe7de5be9f539cd3bc401a79dcb1744a940896cb74a4bd7b0636993a1d2c
+0x004CC7FA	0x004CC868	110	ble_diag_watch_arm	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA358 sim 0.952	31caaed227452f23bf5064a440c2667638eb96cbc3b5edca7b2e2c13851170fb
+0x004CC868	0x004CC8C4	92	ble_diag_watch_disarm	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA3BE sim 0.919	a2841c989b70376104e227e97b9e47e6f1747290dc7b0500c24015f7788377ef
+0x004CC8C4	0x004CC96C	168	ble_diag_sec_fail	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA410	324f554ac09151b2c70851d0d00728d10a9f3410d336531e1c7f65ff2a9c3249
+0x004CC970	0x004CC99C	44	ble_diag_sec_start	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA4B8	9eb357eb757feab0325b9e2e5efa7bc561056937cd0802d15c56a4ca4c45f202
+0x004CC9A4	0x004CCA18	116	ble_diag_sec_mic_fail	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA4E4	4c85122c8fd2fd2dae5e5bc21099653087c744bc9e7c7bbd43376b1a7a3cac3a
+0x004CCA1C	0x004CCA62	70	ble_diag_sec_encrypted	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA558	bcba94826e3dd3a2bcfe59b7ca0f55b0dd8981fa3de48408ab2aa48f35c88c1a
+0x004CCA68	0x004CCA96	46	ble_diag_bond_cleared	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA59E	4b5ef060061a17d2df2460b65f11d367c9d9707e2c2bd6633b955fd0e74cb3e8
+0x004CCAA0	0x004CCAFE	94	ble_diag_bond_nvm_fail	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA5CC	91100b91dfc9c5e0c607260edb45b58cf698f09b4ebfcef06f9a434388ae1049
+0x004CCB08	0x004CCB20	24	ble_diag_bond_nvm_write	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA62A	10ee3dc0673e61bad4d78f3df84e88c8f7df383316f364075658a34aff640569
 0x004CCB48	0x004CCB7C	52	appBleStart	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC2FC sim 0.513	acdfa611b37a2c2a6f0228f2ed3be263d9affe52d1a2ae91888d7805304ec8a5
 0x004CCB7C	0x004CCE40	708	FUN_004ccb7c		Unverified	2.2.9.22: added (new-body)	7902a97fcb91101820240502139d833c762fd1268956fb89f9014f636ebad4fd
 0x004CCE5E	0x004CD018	442	FUN_004cce5e		Unverified	2.2.9.22: added (new-body)	6c270d6c8ef41180d565e62d37712eaf2a95af07a938cc8cbf65ef1c942c8079
