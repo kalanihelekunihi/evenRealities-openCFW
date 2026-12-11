@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-647/001/receipt.json",
+      "sha256": "3fc88c303ec9b798c60beeab7f926979325251358ce53d7247ae6d94615a638a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-647/001/classify.py",
+      "sha256": "84d5d4565f0e405b45f1d3c1a954071182d63493b0f8646844d71029e36078b8"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-647/001/coverage-draft.jsonl",
+      "sha256": "661729146e765e01c6e75be6fb56b02bd2ab428597cabb7a0d1bb89cf1950225"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-334479-3344a4-data-bounded.json",
+      "sha256": "8b7b4433ce04c29347747890bffcdd8e72fb8b377071a44b9b88cdbaf511251b"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-334479-3344a4-data-001/001/reproduce.py",
+      "sha256": "944a2897e88911a7bf459730caf92bc62954f575094a2f47f4dd8eb90cfccd2c"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 4,
+    "new_data_candidate_bytes_per_view": 36,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5909
+  },
+  "limits": [
+    "Four byte-matched lookup islands have attributed source consumers; the separate 0x334488 table remains distinct.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 indexed lookup islands from 0x334479 to 0x3344a4 and two-view coverage draft 647.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

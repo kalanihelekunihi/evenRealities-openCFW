@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "Stock source reconstructions identify indexed consumers for each lookup island.",
+    "All four source initializers reproduce their locked bytes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 4,
+    "candidate_data_bytes_per_view": 36
+  },
+  "inputs": {
+    "controller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "pending_table_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_proc_pending_table_334479.c",
+      "sha256": "1b397a5c5d3bea3ae6be8c97969de9e174729be03e848628b3bb7029a8d847af"
+    },
+    "phy_mode_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_phy_mode_table_33448f.c",
+      "sha256": "7de354307fade4c8aa6d9dedeca469438ffd2457520a3a808a32fc5fb804f72b"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "The intervening 0x334488..0x33448f table was classified separately; caller pseudocode review remains open.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 15,
+      "record3_span": [
+        204921,
+        204936
+      ],
+      "runtime_span": [
+        "0x334479",
+        "0x334488"
+      ],
+      "sha256": "18bd200458980241cf590d308fbc195d47971f8cb7ab7fa19b873d5e612ae380",
+      "source_symbol": "opencfw_em9305_proc_pending_334479"
+    },
+    {
+      "candidate_bytes": 7,
+      "record3_span": [
+        204943,
+        204950
+      ],
+      "runtime_span": [
+        "0x33448f",
+        "0x334496"
+      ],
+      "sha256": "ff7da7b5b1f30315b2ed4128c2e575ccf2534082ca81073e1001792b9b0a0450",
+      "source_symbol": "opencfw_em9305_phy_mode_table_33448f"
+    },
+    {
+      "candidate_bytes": 7,
+      "record3_span": [
+        204950,
+        204957
+      ],
+      "runtime_span": [
+        "0x334496",
+        "0x33449d"
+      ],
+      "sha256": "ff7da7b5b1f30315b2ed4128c2e575ccf2534082ca81073e1001792b9b0a0450",
+      "source_symbol": "opencfw_em9305_init_response_types_334496"
+    },
+    {
+      "candidate_bytes": 7,
+      "record3_span": [
+        204957,
+        204964
+      ],
+      "runtime_span": [
+        "0x33449d",
+        "0x3344a4"
+      ],
+      "sha256": "ff7da7b5b1f30315b2ed4128c2e575ccf2534082ca81073e1001792b9b0a0450",
+      "source_symbol": "opencfw_em9305_config_phy_values_33449d"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
