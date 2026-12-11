@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact three IRQ wrapper bodies and adjacent literal words in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x004303DE",
+    "end_exclusive": "0x00430470",
+    "bytes": 146,
+    "body_bytes": 114,
+    "zero_bytes": 4,
+    "literal_bytes": 28,
+    "bodies": [
+      {
+        "irq": 0,
+        "start": "0x004303DE",
+        "end_exclusive": "0x00430404",
+        "bytes": 38,
+        "sha256": "bb72fffe1411b825006344a528768b0c958a5f5d3583eb11978867005fb86488",
+        "sequential_thumb_mclass_instructions": 13,
+        "first_instruction": "0x004303DE push {r2, r3, r4, lr}",
+        "terminal_instruction": "0x00430402 pop {r0, r1, r4, pc}"
+      },
+      {
+        "irq": 1,
+        "start": "0x00430404",
+        "end_exclusive": "0x0043042A",
+        "bytes": 38,
+        "sha256": "9cf1e929d91a94c3d58e03da96e652946f6691897289a2b909fe5e9c4fbc5365",
+        "sequential_thumb_mclass_instructions": 13,
+        "first_instruction": "0x00430404 push {r2, r3, r4, lr}",
+        "terminal_instruction": "0x00430428 pop {r0, r1, r4, pc}"
+      },
+      {
+        "irq": 2,
+        "start": "0x0043042A",
+        "end_exclusive": "0x00430450",
+        "bytes": 38,
+        "sha256": "b4305c4db762d2ee5da1294392cc7bdb311fb8a059e99c41dfde7ae1112bf98c",
+        "sequential_thumb_mclass_instructions": 13,
+        "first_instruction": "0x0043042A push {r2, r3, r4, lr}",
+        "terminal_instruction": "0x0043044E pop {r0, r1, r4, pc}"
+      }
+    ],
+    "zero_word": {
+      "address": "0x00430450",
+      "bytes_hex": "00000000",
+      "direct_pc_relative_loads": 0
+    },
+    "literal_pool": {
+      "start": "0x00430454",
+      "end_exclusive": "0x00430470",
+      "bytes": 28,
+      "sha256": "532448db1b005cee87697470158b15700054244ed1041f8744f5e803e1f66886",
+      "aligned_words": 7,
+      "direct_load_count": 10,
+      "rows": [
+        {
+          "address": "0x00430454",
+          "value": "0xE000E100",
+          "direct_loads": [
+            "0x00430250"
+          ]
+        },
+        {
+          "address": "0x00430458",
+          "value": "0xE000E400",
+          "direct_loads": [
+            "0x00430266"
+          ]
+        },
+        {
+          "address": "0x0043045C",
+          "value": "0xE000ED18",
+          "direct_loads": [
+            "0x00430270"
+          ]
+        },
+        {
+          "address": "0x00430460",
+          "value": "0x00434198",
+          "direct_loads": [
+            "0x004302A8"
+          ]
+        },
+        {
+          "address": "0x00430464",
+          "value": "0x00434194",
+          "direct_loads": [
+            "0x004302C4"
+          ]
+        },
+        {
+          "address": "0x00430468",
+          "value": "0x0043409C",
+          "direct_loads": [
+            "0x0043034C",
+            "0x004303E0",
+            "0x00430406",
+            "0x0043042C"
+          ]
+        },
+        {
+          "address": "0x0043046C",
+          "value": "0x00434190",
+          "direct_loads": [
+            "0x00430386"
+          ]
+        }
+      ]
+    }
+  },
+  "historical_manual_binding": "g2/src/apollo-bootloader/initializer-callbacks/external_irq_wrappers.c",
+  "limits": [
+    "The three wrappers are bounded code by full sequential decode and terminal return. The historical C binding is candidate context, not frozen corpus or byte-identical source rebuild evidence.",
+    "The zero word has no direct PC-relative load from the bounded current symbol ranges; its final role remains open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
