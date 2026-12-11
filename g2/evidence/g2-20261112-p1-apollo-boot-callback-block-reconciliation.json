@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Local reconciliation of the 29-pointer Apollo boot callback assignment block",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "callback_pointer_report": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-callback-literal-block-001/001/report.json",
+    "sha256": "ddbc1f8d844e1ed980a7deb19e69509e4db95b34f2e72405e171d3967d14b225"
+  },
+  "symbol_table_snapshot": {
+    "path": "g2/symbols/bootloader.tsv",
+    "sha256": "fb9272de11b2608b6ba00857aaa0872b733a0ba7c700d7131a32c98a6df5d4f8"
+  },
+  "counts": {
+    "direct_thumb_pointer_words": 29,
+    "direct_load_then_store_assignments": 31,
+    "targets_with_bounded_symbol_rows": 29,
+    "targets_missing_symbol_rows": 0,
+    "targets_with_open_ended_symbol_rows": 0,
+    "targets_with_stock_span_hash_match": 29,
+    "historical_entries_absent_before_callback_pass": 14,
+    "historical_entries_present_but_symbol_rows_absent_before_callback_pass": 3,
+    "existing_open_ended_marker_bounded_in_callback_pass": 1
+  },
+  "checks": [
+    "Every pointer word equals its target entry plus the Thumb bit in the locked payload.",
+    "Every direct load and store assignment instruction matches its recorded stock bytes.",
+    "Every target has one bounded symbol row whose size and SHA-256 match the locked payload span."
+  ],
+  "limits": [
+    "This closes only the 29-pointer callback assignment block, not the complete bootloader pointer inventory or runtime call graph.",
+    "Nested-image discovery, transfer and memory-address mapping remain open; no canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
