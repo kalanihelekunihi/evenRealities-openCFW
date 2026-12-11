@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "bounded_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3e9a-table-pointers.json",
+      "sha256": "7807efe16d91f13c4736274193cee9f401d06a51bdeba991c4d0ddbe09a4ac86"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3e9a-table-001/001/report.json",
+      "sha256": "7807efe16d91f13c4736274193cee9f401d06a51bdeba991c4d0ddbe09a4ac86"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3e9a-table-001/001/reproduce.py",
+      "sha256": "4b252ec31bebe29627671e4c3b6b41d5828107589ec3d331e9f1fcbea5c70db2"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "aligned_pointer_hits": 3,
+    "candidate_bytes_sampled": 164
+  },
+  "limits": [
+    "Table extent, schema, consumers and ffff role remain unresolved.",
+    "No canonical admission or G1 claim."
+  ],
+  "schema_version": 1,
+  "scope": "Bounded record-3 post-return table pointer evidence; classification unchanged.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

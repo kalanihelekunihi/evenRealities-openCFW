@@ -1,0 +1,84 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "aligned_pointer_scan_span": [
+      "0x302400",
+      "0x335bc5"
+    ],
+    "aligned_pointer_scan_stride": 4,
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "Aligned absolute-pointer search misses unaligned, relative, computed and transformed references.",
+    "The ffff halfword is unclassified, not proven padding.",
+    "No full table boundary, consumer semantics, canonical admission or G1 claim."
+  ],
+  "result": {
+    "aligned_pointer_hits_into_0x333e9a_0x334040": 3,
+    "aligned_pointer_rows": [
+      {
+        "source_bytes_hex": "f83e3300",
+        "source_record3_offset": 210652,
+        "source_runtime": "0x335adc",
+        "target_record3_offset": 203512,
+        "target_runtime": "0x333ef8"
+      },
+      {
+        "source_bytes_hex": "a83e3300",
+        "source_record3_offset": 210660,
+        "source_runtime": "0x335ae4",
+        "target_record3_offset": 203432,
+        "target_runtime": "0x333ea8"
+      },
+      {
+        "source_bytes_hex": "9c3e3300",
+        "source_record3_offset": 210664,
+        "source_runtime": "0x335ae8",
+        "target_record3_offset": 203420,
+        "target_runtime": "0x333e9c"
+      }
+    ],
+    "candidate_bytes": {
+      "first_16_bytes_hex": "480073fe1cff3c005dffc6ff36003700",
+      "record3_offsets": [
+        203420,
+        203584
+      ],
+      "runtime_span": [
+        "0x333e9c",
+        "0x333f40"
+      ],
+      "sha256": "2c371e491bb8f39faeac292a0fd55749f1486c2a5370e360574992552430c7ef"
+    },
+    "candidate_interpretation": "Three aligned little-endian words in a separate descriptor-like region point into the post-return byte range; table extent and record grammar remain unknown.",
+    "descriptor_bytes": {
+      "bytes_hex": "2c1d31004812800000000000f83e330028000000a83e33009c3e3300",
+      "runtime_span": [
+        "0x335ad0",
+        "0x335aec"
+      ],
+      "sha256": "1b8b548dc98ed7ce5675b4d919c9914139f1702a67fa2276614a6e5f7ef8a10b"
+    },
+    "preceding_return": {
+      "bytes_hex": "c4c7",
+      "runtime_span": [
+        "0x333e98",
+        "0x333e9a"
+      ]
+    },
+    "unclassified_gap": {
+      "bytes_hex": "ffff",
+      "runtime_span": [
+        "0x333e9a",
+        "0x333e9c"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "scope": "Bounded record-3 aligned pointer sweep into post-0x333e9a table candidate.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
