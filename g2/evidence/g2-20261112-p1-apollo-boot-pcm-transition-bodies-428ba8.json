@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact bounded partition of large locked Apollo bootloader PCM transition gap",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x00428BA8",
+    "end_exclusive": "0x00429DA4",
+    "bytes": 4604,
+    "sha256": "45cad719f475b8bac8a2b3adca3c69554715bec61e5568b193357e7292e2e62e",
+    "body_count": 14,
+    "body_bytes": 4488,
+    "inter_body_gap_count": 8,
+    "gap_bytes": 116,
+    "bodies": [
+      {
+        "start": "0x00428BB0",
+        "end_exclusive": "0x00428C84",
+        "bytes": 212,
+        "sha256": "d9e0e211f67a4dc69a908cea437e3f1bf2e80120511dc3c82a1dc286c2dbcf83",
+        "thumb_instructions": 74,
+        "first_instruction": "0x00428BB0 push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+        "terminal_instruction": "0x00428C80 pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/glue/event_a_sequence8_timer.c",
+          "symbol": "event_a_transition_sequence_8_timer_native"
+        }
+      },
+      {
+        "start": "0x00428CA4",
+        "end_exclusive": "0x00428D90",
+        "bytes": 236,
+        "sha256": "dfc6a869da1b531d02c9134baf05cd333d5077d3611a271587c07f38a692ac5d",
+        "thumb_instructions": 80,
+        "first_instruction": "0x00428CA4 push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+        "terminal_instruction": "0x00428D8C pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_selector9_native/pcm22_sequence9.c",
+          "symbol": "opencfw_spot_pcm22_transition9"
+        }
+      },
+      {
+        "start": "0x00428D90",
+        "end_exclusive": "0x00428E6A",
+        "bytes": 218,
+        "sha256": "00a1d0224d3cb171a89c20dd937ebbd2a6cacdc82f63ce4472ada18801dd2ca0",
+        "thumb_instructions": 74,
+        "first_instruction": "0x00428D90 push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+        "terminal_instruction": "0x00428E66 pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_selector10_native/pcm22_sequence10.c",
+          "symbol": "opencfw_spot_pcm22_transition10"
+        }
+      },
+      {
+        "start": "0x00428E6A",
+        "end_exclusive": "0x004290A2",
+        "bytes": 568,
+        "sha256": "727a2c0543d59142084a0dbc59c05a25d7228f811cc09c9018fee2297bce78d4",
+        "thumb_instructions": 198,
+        "first_instruction": "0x00428E6A push.w {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x0042909E pop.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_hot_native/pcm22_hot_transitions.c",
+          "symbol": "opencfw_spot_pcm22_transition11"
+        }
+      },
+      {
+        "start": "0x004290A2",
+        "end_exclusive": "0x004291E0",
+        "bytes": 318,
+        "sha256": "320aa5d5df19b97d90c2ce6ee04ef8c4e231c8ec1094d863a25bbcf43da7b73e",
+        "thumb_instructions": 111,
+        "first_instruction": "0x004290A2 push.w {r2, r3, r4, r5, r6, r7, r8, sb, sl, lr}",
+        "terminal_instruction": "0x004291DC pop.w {r0, r1, r4, r5, r6, r7, r8, sb, sl, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_hot_native/pcm22_hot_transitions.c",
+          "symbol": "opencfw_spot_pcm22_transition12"
+        }
+      },
+      {
+        "start": "0x004291EC",
+        "end_exclusive": "0x0042944A",
+        "bytes": 606,
+        "sha256": "70d1c64d8b91f5e1d95f0b898d33f85faf45b83b7b61529f9d700bd2682b7a92",
+        "thumb_instructions": 215,
+        "first_instruction": "0x004291EC push.w {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x00429446 pop.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_selector13_native/pcm22_sequence13.c",
+          "symbol": "opencfw_spot_pcm22_transition13"
+        }
+      },
+      {
+        "start": "0x0042944A",
+        "end_exclusive": "0x0042951C",
+        "bytes": 210,
+        "sha256": "7c3fc667225097109aae57cd92a34f6858a8bdfff93e2fb6d9a700d042ce3760",
+        "thumb_instructions": 77,
+        "first_instruction": "0x0042944A push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+        "terminal_instruction": "0x00429518 pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/glue/pcm22_transition14_18.c",
+          "symbol": "opencfw_spot_pcm22_transition14"
+        }
+      },
+      {
+        "start": "0x00429524",
+        "end_exclusive": "0x00429624",
+        "bytes": 256,
+        "sha256": "b9c0d1de31402701d130b56442cb955fe92c59ce4973cfc4a79652df8a6e23be",
+        "thumb_instructions": 94,
+        "first_instruction": "0x00429524 push.w {r2, r3, r4, r5, r6, r7, r8, sb, sl, lr}",
+        "terminal_instruction": "0x00429620 pop.w {r0, r1, r4, r5, r6, r7, r8, sb, sl, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/glue/pcm22_transition15.c",
+          "symbol": "opencfw_spot_pcm22_transition15"
+        }
+      },
+      {
+        "start": "0x0042962C",
+        "end_exclusive": "0x00429700",
+        "bytes": 212,
+        "sha256": "2b4c090e8bf6f3a2913292d2a4c7b9e1c8ef90ea746d0575bdca6c8153cdca17",
+        "thumb_instructions": 75,
+        "first_instruction": "0x0042962C push.w {r2, r3, r4, r5, r6, r7, r8, sb, sl, lr}",
+        "terminal_instruction": "0x004296FC pop.w {r0, r1, r4, r5, r6, r7, r8, sb, sl, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/glue/pcm22_transition16.c",
+          "symbol": "opencfw_spot_pcm22_transition16"
+        }
+      },
+      {
+        "start": "0x00429718",
+        "end_exclusive": "0x0042984E",
+        "bytes": 310,
+        "sha256": "1800926f5cd512a3f3b45b77aa8f9edc1969de9c3a658341aa6a23650c6e6480",
+        "thumb_instructions": 107,
+        "first_instruction": "0x00429718 push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x0042984A pop.w {r0, r4, r5, r6, r7, r8, sb, sl, fp, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/startup_pcm22_sequence17.c",
+          "symbol": "opencfw_spot_pcm22_transition17"
+        }
+      },
+      {
+        "start": "0x0042984E",
+        "end_exclusive": "0x00429A1E",
+        "bytes": 464,
+        "sha256": "ebb8217a646d3261e01b47fa26f9ca9195377c11a6eefe3e47970b5b0dc77651",
+        "thumb_instructions": 169,
+        "first_instruction": "0x0042984E push.w {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x00429A1A pop.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/glue/pcm22_transition14_18.c",
+          "symbol": "opencfw_spot_pcm22_transition18"
+        }
+      },
+      {
+        "start": "0x00429A30",
+        "end_exclusive": "0x00429B4C",
+        "bytes": 284,
+        "sha256": "fef081b848d958957b54bcdacfb435602765c472cbeef5f3fc100e940f0dce1b",
+        "thumb_instructions": 96,
+        "first_instruction": "0x00429A30 push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x00429B48 pop.w {r0, r4, r5, r6, r7, r8, sb, sl, fp, pc}"
+      },
+      {
+        "start": "0x00429B4C",
+        "end_exclusive": "0x00429C46",
+        "bytes": 250,
+        "sha256": "291e465a99bfa988f888524d1de3d093f6bf1b115aefacfb8bb8025284f23492",
+        "thumb_instructions": 86,
+        "first_instruction": "0x00429B4C push.w {r3, r4, r5, r6, r7, r8, sb, lr}",
+        "terminal_instruction": "0x00429C42 pop.w {r0, r4, r5, r6, r7, r8, sb, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_fp_native/pcm22_sequence20.c",
+          "symbol": "opencfw_spot_pcm22_transition20"
+        }
+      },
+      {
+        "start": "0x00429C46",
+        "end_exclusive": "0x00429D9E",
+        "bytes": 344,
+        "sha256": "846627b1f8b071b4cc86024dfedbe1e5e1e585a0b2f9891186d3d2b84d94f3be",
+        "thumb_instructions": 123,
+        "first_instruction": "0x00429C46 push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x00429D9A pop.w {r0, r4, r5, r6, r7, r8, sb, sl, fp, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/pcm22_hot_native/pcm22_hot_transitions.c",
+          "symbol": "opencfw_spot_pcm22_transition21"
+        }
+      }
+    ],
+    "gaps": [
+      {
+        "start": "0x00428BA8",
+        "end_exclusive": "0x00428BB0",
+        "bytes": 8,
+        "sha256": "d6686462c8a83f56f33ac2ade0ad306b6aaea138f6ec97c9cb91aa3feb336407",
+        "bytes_hex": "4c00024014ed00e0",
+        "aligned_words": [
+          {
+            "address": "0x00428BA8",
+            "value": "0x4002004C",
+            "direct_loads": [
+              "0x004283C6",
+              "0x004284CE",
+              "0x004284DC",
+              "0x004284F0",
+              "0x00428604",
+              "0x00428902",
+              "0x00428A12",
+              "0x00428A1E",
+              "0x00428AC6"
+            ]
+          },
+          {
+            "address": "0x00428BAC",
+            "value": "0xE000ED14",
+            "direct_loads": []
+          }
+        ]
+      },
+      {
+        "start": "0x00428C84",
+        "end_exclusive": "0x00428CA4",
+        "bytes": 32,
+        "sha256": "19623c93725b61fb165ab30b0eb2ea59e4f99c9d02d5009179e039356b0fe755",
+        "bytes_hex": "440002405a0500206666663fb8700220bc700220b07002207c03024080000240",
+        "aligned_words": [
+          {
+            "address": "0x00428C84",
+            "value": "0x40020044",
+            "direct_loads": [
+              "0x0042837A",
+              "0x004285F6",
+              "0x004286C8",
+              "0x0042882E",
+              "0x00428A4A",
+              "0x00428A56",
+              "0x00428A98"
+            ]
+          },
+          {
+            "address": "0x00428C88",
+            "value": "0x2000055A",
+            "direct_loads": [
+              "0x004283DA",
+              "0x004286DC",
+              "0x00428A70",
+              "0x00428BA2"
+            ]
+          },
+          {
+            "address": "0x00428C8C",
+            "value": "0x3F666666",
+            "direct_loads": []
+          },
+          {
+            "address": "0x00428C90",
+            "value": "0x200270B8",
+            "direct_loads": [
+              "0x0042839E",
+              "0x00428492",
+              "0x004285B4",
+              "0x00428720",
+              "0x004288E4",
+              "0x004289C6",
+              "0x00428AB4",
+              "0x00428C5E"
+            ]
+          },
+          {
+            "address": "0x00428C94",
+            "value": "0x200270BC",
+            "direct_loads": [
+              "0x00428390",
+              "0x0042849E",
+              "0x004285C0",
+              "0x0042872C",
+              "0x004288F0",
+              "0x004289D0",
+              "0x00428AA8",
+              "0x00428C68"
+            ]
+          },
+          {
+            "address": "0x00428C98",
+            "value": "0x200270B0",
+            "direct_loads": [
+              "0x0042837E",
+              "0x004284A4",
+              "0x004285C6",
+              "0x00428732",
+              "0x004288F6",
+              "0x004289D4",
+              "0x00428A9A",
+              "0x00428C6C"
+            ]
+          },
+          {
+            "address": "0x00428C9C",
+            "value": "0x4002037C",
+            "direct_loads": [
+              "0x004283B2",
+              "0x0042861E",
+              "0x0042876E",
+              "0x00428B0E"
+            ]
+          },
+          {
+            "address": "0x00428CA0",
+            "value": "0x40020080",
+            "direct_loads": [
+              "0x0042838C",
+              "0x004285DA",
+              "0x00428812",
+              "0x00428AA6"
+            ]
+          }
+        ]
+      },
+      {
+        "start": "0x004291E0",
+        "end_exclusive": "0x004291EC",
+        "bytes": 12,
+        "sha256": "4f93b68b3ba5e388238cdef6da4b6e57fe40a898ed8be5f8a6abf7fbcb382d84",
+        "bytes_hex": "001002404440004030400040",
+        "aligned_words": [
+          {
+            "address": "0x004291E0",
+            "value": "0x40021000",
+            "direct_loads": [
+              "0x00428746",
+              "0x00428AD6",
+              "0x00428F44"
+            ]
+          },
+          {
+            "address": "0x004291E4",
+            "value": "0x40004044",
+            "direct_loads": [
+              "0x0042878C",
+              "0x00428B30",
+              "0x00428F98"
+            ]
+          },
+          {
+            "address": "0x004291E8",
+            "value": "0x40004030",
+            "direct_loads": [
+              "0x004287B6",
+              "0x004287C2",
+              "0x00428B54",
+              "0x00428B60",
+              "0x00428FC2",
+              "0x00428FCE"
+            ]
+          }
+        ]
+      },
+      {
+        "start": "0x0042951C",
+        "end_exclusive": "0x00429524",
+        "bytes": 8,
+        "sha256": "ae92ed03a30f40c3180aa9755ac1e4388de785fde475723bc36d0547d3c7a744",
+        "bytes_hex": "6666663fb4700220",
+        "aligned_words": [
+          {
+            "address": "0x0042951C",
+            "value": "0x3F666666",
+            "direct_loads": []
+          },
+          {
+            "address": "0x00429520",
+            "value": "0x200270B4",
+            "direct_loads": [
+              "0x00428AC8",
+              "0x00428C70",
+              "0x00428D6A",
+              "0x00428E56",
+              "0x00428F3E",
+              "0x0042916A",
+              "0x004292B6",
+              "0x00429500"
+            ]
+          }
+        ]
+      },
+      {
+        "start": "0x00429624",
+        "end_exclusive": "0x0042962C",
+        "bytes": 8,
+        "sha256": "a210a360bba6a041e325ac99386f458f1f332e9f733294a7a52a34f8bd3ac0bd",
+        "bytes_hex": "a06b0220e0830040",
+        "aligned_words": [
+          {
+            "address": "0x00429624",
+            "value": "0x20026BA0",
+            "direct_loads": [
+              "0x00428BBA",
+              "0x00428CAE",
+              "0x00428D9A",
+              "0x00428E74",
+              "0x004290AC",
+              "0x004291F6",
+              "0x00429454",
+              "0x0042952E"
+            ]
+          },
+          {
+            "address": "0x00429628",
+            "value": "0x400083E0",
+            "direct_loads": [
+              "0x00428C1E",
+              "0x00428D12",
+              "0x00428DFE",
+              "0x00428EDC",
+              "0x00429110",
+              "0x0042925A",
+              "0x004294B6",
+              "0x00429592"
+            ]
+          }
+        ]
+      },
+      {
+        "start": "0x00429700",
+        "end_exclusive": "0x00429718",
+        "bytes": 24,
+        "sha256": "726c0ef16448807662e3a565efd0649e2ae5d114e4faad5a343f258e069bedf1",
+        "bytes_hex": "64800040c0700220c4700220b8700220bc700220b0700220",
+        "aligned_words": [
+          {
+            "address": "0x00429700",
+            "value": "0x40008064",
+            "direct_loads": [
+              "0x00428C3E",
+              "0x00428D32",
+              "0x00428E1E",
+              "0x00428EFC",
+              "0x00429130",
+              "0x0042927A",
+              "0x004294D4",
+              "0x004295B0",
+              "0x004296BC"
+            ]
+          },
+          {
+            "address": "0x00429704",
+            "value": "0x200270C0",
+            "direct_loads": [
+              "0x00428C4C",
+              "0x00428D40",
+              "0x00428E2C",
+              "0x00428F10",
+              "0x0042913E",
+              "0x0042928A",
+              "0x004294E0",
+              "0x004295BC",
+              "0x004296C8"
+            ]
+          },
+          {
+            "address": "0x00429708",
+            "value": "0x200270C4",
+            "direct_loads": [
+              "0x00428C52",
+              "0x00428D46",
+              "0x00428E32",
+              "0x00428F16",
+              "0x00429144",
+              "0x00429290",
+              "0x004294E4",
+              "0x004295C0",
+              "0x004296CC"
+            ]
+          },
+          {
+            "address": "0x0042970C",
+            "value": "0x200270B8",
+            "direct_loads": [
+              "0x00428D52",
+              "0x00428E3E",
+              "0x00428F24",
+              "0x00429150",
+              "0x0042929C",
+              "0x004294EE",
+              "0x004295CA",
+              "0x004296D6"
+            ]
+          },
+          {
+            "address": "0x00429710",
+            "value": "0x200270BC",
+            "direct_loads": [
+              "0x00428D5E",
+              "0x00428E4A",
+              "0x00428F32",
+              "0x0042915C",
+              "0x004292A8",
+              "0x004294F8",
+              "0x004295D4",
+              "0x004296E0"
+            ]
+          },
+          {
+            "address": "0x00429714",
+            "value": "0x200270B0",
+            "direct_loads": [
+              "0x00428D64",
+              "0x00428E50",
+              "0x00428F38",
+              "0x00429162",
+              "0x004292AE",
+              "0x004294FC",
+              "0x004295D8",
+              "0x004296E4"
+            ]
+          }
+        ]
+      },
+      {
+        "start": "0x00429A1E",
+        "end_exclusive": "0x00429A30",
+        "bytes": 18,
+        "sha256": "8edf71e79e30b7505045d56cdf2b979ccd4d6148f7fd2ea93be1172e9569283d",
+        "bytes_hex": "00004c0002407c0302408000024044000240",
+        "aligned_words": [
+          {
+            "address": "0x00429A20",
+            "value": "0x4002004C",
+            "direct_loads": [
+              "0x00428D72",
+              "0x004292EE",
+              "0x004292FC",
+              "0x0042937E",
+              "0x00429976",
+              "0x00429982",
+              "0x004299FC"
+            ]
+          },
+          {
+            "address": "0x00429A24",
+            "value": "0x4002037C",
+            "direct_loads": [
+              "0x00428F78",
+              "0x004293B8"
+            ]
+          },
+          {
+            "address": "0x00429A28",
+            "value": "0x40020080",
+            "direct_loads": [
+              "0x00429028",
+              "0x004291A8",
+              "0x0042935C",
+              "0x004295F6",
+              "0x00429824",
+              "0x004299DA"
+            ]
+          },
+          {
+            "address": "0x00429A2C",
+            "value": "0x40020044",
+            "direct_loads": [
+              "0x00429046",
+              "0x00429322",
+              "0x00429330",
+              "0x00429344",
+              "0x00429612",
+              "0x004299A4",
+              "0x004299B0",
+              "0x004299C2"
+            ]
+          }
+        ]
+      },
+      {
+        "start": "0x00429D9E",
+        "end_exclusive": "0x00429DA4",
+        "bytes": 6,
+        "sha256": "ab0fad11b5a567281276ed9a581afb7959f3ac3ec24df9475cf2a825bb1f6901",
+        "bytes_hex": "00004c000240",
+        "aligned_words": [
+          {
+            "address": "0x00429DA0",
+            "value": "0x4002004C",
+            "direct_loads": [
+              "0x00429066",
+              "0x00429074",
+              "0x00429088",
+              "0x00429186",
+              "0x00429194",
+              "0x004291CA",
+              "0x00429506",
+              "0x00429D38",
+              "0x00429D44",
+              "0x00429D56"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "historical_binding_evidence": "g2/evidence/bootloader-manual-body-bindings.json",
+  "method": "Decode the entire span as Thumb M-class, bound each PUSH through a terminal POP PC, then map direct PC-relative LDR targets from current symbol ranges plus these bodies to aligned gap words.",
+  "limits": [
+    "The 14 bodies are bounded code by full sequential decode and returns; historical manual C bindings are candidate context, not frozen pseudocode or exact source rebuild evidence.",
+    "Some gap words have no direct PC-relative load in the bounded ranges; their meaning and full consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
