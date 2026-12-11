@@ -246,6 +246,13 @@ and `0x00516308`. Each boundary is `0x24` later in 2.2.8.4;
 the names remain generic pending semantic review.
 [PMIC callback boundary review](../../evidence/g2-apollo-pmic-callback-boundary-review.json)
 
+In 2.2.9.22, the corresponding unnamed PMIC-adjacent functions start
+at `0x00526A62`, `0x00526ADC`, `0x00526B9A`, `0x00526BE8`, and
+`0x00526C84`. Four were omitted from the maintained table; the fifth
+had an old generic address as its name. Two-byte gaps remain outside
+the function spans, and all five semantic roles are unverified.
+[2.2.9.22 unnamed PMIC boundary review](../../evidence/g2-apollo-22922-pmic-unnamed-boundary-review.json)
+
 The 2.2.8.4 FlashDB trace aggregate
 `0x00546A1C..0x00546ACA` contains three separately returning
 helpers. Their boundaries and order match the reviewed 2.2.7.14

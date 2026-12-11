@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scope": "Five unnamed stock 2.2.9.22 Apollo PMIC-adjacent function spans",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x00526A62",
+      "end": "0x00526ADC",
+      "name": "FUN_00526a62",
+      "confidence": "Unverified",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005160E6",
+      "stock_sha256": "28d9820c82da38aa34b082118cca12e3f73d055e28790846d44e2e5e78e2e951"
+    },
+    {
+      "start": "0x00526ADC",
+      "end": "0x00526B9A",
+      "name": "FUN_00526adc",
+      "confidence": "Unverified",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00516160",
+      "stock_sha256": "89bab20cb881067f7c7317457e3453f327e2ddac44d4e6fd2dcd9031b394e22b"
+    },
+    {
+      "start": "0x00526B9A",
+      "end": "0x00526BE6",
+      "name": "FUN_00526b9a",
+      "confidence": "Unverified",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0051621E",
+      "stock_sha256": "9ea5217b8c2b3753e154863fc26c8ec6ba2a53ca096d59ea47bd63513bd6290d"
+    },
+    {
+      "start": "0x00526BE8",
+      "end": "0x00526C82",
+      "name": "FUN_00526be8",
+      "confidence": "Unverified",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0051626C",
+      "stock_sha256": "38037bac8e4cad32e5491b76bce1b4b674435d8b178aa81aa77b82af5238299a"
+    },
+    {
+      "start": "0x00526C84",
+      "end": "0x00526E38",
+      "name": "FUN_00526c84",
+      "confidence": "Unverified",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x00516308 sim 0.795",
+      "stock_sha256": "91798b33b489f57de41bd657b2a85ca86600a0affd55fbf2f500d1105704b584"
+    }
+  ],
+  "review": [
+    "Four function spans immediately after vbusin_voltage_callback were absent from the maintained table. The fifth was labeled with an old generic address and is now named for its current start.",
+    "All five starts correspond to entries in the 2.2.8.4 PMIC-adjacent sequence. The first four map as moved; the fifth body changed. Their semantic roles remain unverified.",
+    "The two-byte 00 00 gaps at 0x00526BE6 and 0x00526C82 are excluded from function spans."
+  ],
+  "limits": [
+    "These are boundary records, not semantic names or complete pseudocode.",
+    "C source, simulator boot, and hardware behavior are not established."
+  ]
+}
