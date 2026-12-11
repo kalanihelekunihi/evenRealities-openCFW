@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound three aligned Thumb pointer targets in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "functions": [
+    {"entry": "0x0041639A", "end_exclusive": "0x004163B2", "size": 24, "bytes_hex": "80b503f091f9010049084900002902d048680968884701bd", "sha256": "17d06f6db0e1d0bded2fd9f0bb6742fbb1a933eb67061eb9c4cb7079545f596b", "pointer_source": "0x004169A0", "pointer_word": "0x0041639B", "decoded_instruction_count": 11, "terminal_instruction": "0x004163B0 POP {R0, PC}", "next_existing_entry": "0x004163B2"},
+    {"entry": "0x00419BAE", "end_exclusive": "0x00419BB6", "size": 8, "bytes_hex": "80b5fff7a9ff01bd", "sha256": "3497dc0fa15f3c8bf59fea82f558007401ba0b03fc81a0fb1c3087ce1a9b6a73", "pointer_source": "0x00419BE4", "pointer_word": "0x00419BAF", "decoded_instruction_count": 3, "terminal_instruction": "0x00419BB4 POP {R0, PC}", "following_alignment_halfword": {"address": "0x00419BB6", "bytes_hex": "0000"}},
+    {"entry": "0x0041B390", "end_exclusive": "0x0041B3BA", "size": 42, "bytes_hex": "80b5002000906348006810f1010f06d0fff7aaff00205ff0ff310860fee7fff7a3ff00980028fcd001bd", "sha256": "ef30f378b13ff720b5a7b5b2b8b7da724fa5da4f28e9bd10522feaeabb6a54c6", "pointer_source": "0x0041B534", "pointer_word": "0x0041B391", "decoded_instruction_count": 17, "terminal_instruction": "0x0041B3B8 POP {R0, PC}", "self_loop_instruction": "0x0041B3AC B 0x0041B3AC", "next_entry": "0x0041B3BA"}
+  ],
+  "limits": [
+    "The 0x0041639A descriptive marker retains its previous inferred semantic label despite its now bounded code extent.",
+    "Direct pointers and local returns do not establish runtime use, exhaustive callers, or canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
