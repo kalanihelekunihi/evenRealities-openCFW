@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Direct Thumb control-flow target coverage within historical locked-touch function ranges",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300",
+    "raw_bytes": 34432
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/touch/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "a53692ad327c4d96e08047b502fcb18e34731790ae4d6651620de3797fad3330",
+    "function_rows": 308,
+    "distinct_ranges": 313
+  },
+  "method": "Disassemble each distinct historical range from its first byte in Thumb mode; collect immediate BL/BLX and B-family destinations, then compare direct calls to exact historical entries and in-image branches to the union of historical ranges.",
+  "result": {
+    "decoded_instructions": 13253,
+    "direct_call_sites": 604,
+    "distinct_direct_call_targets": 268,
+    "direct_call_targets_absent_from_historical_entries": [],
+    "direct_branch_sites": 1761,
+    "distinct_direct_branch_targets": 1335,
+    "in_image_branch_targets": 1334,
+    "in_image_branch_targets_outside_historical_ranges": [],
+    "direct_call_target_set_sha256": "7ab5fb74a4b40062c6a6184ee4d00211db0b2179fe48b95f91d257e03324e2d9",
+    "in_image_branch_target_set_sha256": "7b8773f68cb21cc6302ef5e144cc3105a4032a11f471b971b3cc87f96231ac3c"
+  },
+  "limits": [
+    "Historical ranges are the scan boundary; unlisted executable bytes are not tested.",
+    "Indirect calls, callback tables, computed branches, vector entry selection, and runtime copies are outside this check.",
+    "A direct-flow closure does not establish global image discovery, independent review, or G1 admission."
+  ]
+}
