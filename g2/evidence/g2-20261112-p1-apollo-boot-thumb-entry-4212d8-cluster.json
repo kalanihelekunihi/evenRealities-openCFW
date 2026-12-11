@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound four aligned Thumb pointer targets in a bootloader callback table and an adjacent return stub",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "callback_pointer_table": {
+    "address": "0x00431074",
+    "end_exclusive": "0x00431084",
+    "bytes_hex": "d91242001113420049134200d5134200"
+  },
+  "functions": [
+    {"entry": "0x004212D8", "end_exclusive": "0x00421310", "size": 56, "bytes_hex": "feb50c001500089e15eb043717f1a077320019003800fff73ffe00280ad00190009733002a0021003148f4f754fe7ff0040000e00020febd", "sha256": "26e2b4b9fe7f3389d15261fe01621eb3b37bfc4b9923ebfac70609216ac92a90", "pointer_source": "0x00431074", "pointer_word": "0x004212D9", "decoded_instruction_count": 23, "terminal_instruction": "0x0042130E POP {R1, R2, R3, R4, R5, R6, R7, PC}"},
+    {"entry": "0x00421310", "end_exclusive": "0x00421348", "size": 56, "bytes_hex": "feb50c001500089e15eb043717f1a077320019003800fff7f1fb00280ad00190009733002a0021002448f4f738fe7ff0040000e00020febd", "sha256": "6d46e88d2df85850b8ec35b4f55e5e0522884210c8bf5a3419e328599ffebf60", "pointer_source": "0x00431078", "pointer_word": "0x00421311", "decoded_instruction_count": 23, "terminal_instruction": "0x00421346 POP {R1, R2, R3, R4, R5, R6, R7, PC}"},
+    {"entry": "0x00421348", "end_exclusive": "0x00421372", "size": 42, "bytes_hex": "38b50c00250315f1a0752800fff758fb002808d003002a0021001b48f4f723fe7ff0040000e0002032bd", "sha256": "df1788d1db60223b7af5050ab14307a3bf27f30fc6d61917adee77f679b3b872", "pointer_source": "0x0043107C", "pointer_word": "0x00421349", "decoded_instruction_count": 17, "terminal_instruction": "0x00421370 POP {R1, R4, R5, PC}"},
+    {"entry": "0x004213D4", "end_exclusive": "0x004213D8", "size": 4, "bytes_hex": "00207047", "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4", "pointer_source": "0x00431080", "pointer_word": "0x004213D5", "decoded_instruction_count": 2, "terminal_instruction": "0x004213D6 BX LR"},
+    {"entry": "0x004213D8", "end_exclusive": "0x004213DA", "size": 2, "bytes_hex": "7047", "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8", "decoded_instruction_count": 1, "terminal_instruction": "0x004213D8 BX LR"}
+  ],
+  "intervening_data": {
+    "address": "0x00421372",
+    "end_exclusive": "0x004213D4",
+    "size": 98,
+    "sha256": "69c23d9c23df577cb63407fd0899c61afc102f15fc1a38f710fde8d829b71d2b"
+  },
+  "limits": [
+    "The four table pointers and bounded functions are local observations; the adjacent 0x004213D8 return is inferred as a separate stub without a direct pointer in this table.",
+    "The intervening data's full ownership and canonical G1 admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
