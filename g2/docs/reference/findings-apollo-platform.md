@@ -294,6 +294,12 @@ reviewed 2.2.7.14 starts and ends shifted by `0x38`. Seven data
 gaps, including the trailing region, remain outside those rows.
 [2.2.8.4 line-cache boundary review](../../evidence/g2-apollo-2284-line-cache-boundary-review.json)
 
+The 2.2.9.22 line-cache aggregate at `0x005A452E..0x005A5954`
+also contains eighteen functions in the reviewed order. Seven short
+inter-function or trailing regions remain outside the new function
+spans.
+[2.2.9.22 line-cache boundary review](../../evidence/g2-apollo-22922-line-cache-boundary-review.json)
+
 The 2.2.8.4 PMIC common-helper aggregate
 `0x00594A90..0x00594B4C` resolves into the round, fabs, and exp
 helpers, each matching its reviewed 2.2.7.14 span shifted by

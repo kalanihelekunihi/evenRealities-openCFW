@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "scope": "Eighteen stock 2.2.9.22 Apollo teleprompt line-cache function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "superseded_aggregate": {
+    "start": "0x005A452E",
+    "end": "0x005A5954",
+    "name": "FUN_0059137a"
+  },
+  "functions": [
+    {
+      "start": "0x005A452E",
+      "end": "0x005A4558",
+      "name": "line_cache_slot_loaded",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005913B2",
+      "stock_sha256": "8b067452ff41ea433f158b86787604cffb2402e35f3a2716e2ac68d146be3868"
+    },
+    {
+      "start": "0x005A4558",
+      "end": "0x005A45BE",
+      "name": "line_cache_ensure_range",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005913DC",
+      "stock_sha256": "838cb3b21461877152738657c04c845bddfc832c62cca5d8515259d79134077c"
+    },
+    {
+      "start": "0x005A45BE",
+      "end": "0x005A490E",
+      "name": "request_page_data_locked",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591442",
+      "stock_sha256": "43e844f0bf895ef46c003bf1b2e8baf02b8a08b9815b2141800cc36c8a7e7f77"
+    },
+    {
+      "start": "0x005A490E",
+      "end": "0x005A49CE",
+      "name": "teleprompt_request_page_data",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591792",
+      "stock_sha256": "1d8c46261603c4d85764d741a047955bcac2aec1f8d19535679e0250ef9cc733"
+    },
+    {
+      "start": "0x005A49CE",
+      "end": "0x005A4A02",
+      "name": "line_cache_range_ready",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591852",
+      "stock_sha256": "52115a5b598f5d560ed9e060111fcd8fc80ab70e918e56f6c2d3016bb0d09d99"
+    },
+    {
+      "start": "0x005A4A02",
+      "end": "0x005A4A6E",
+      "name": "line_cache_take_ready_range",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591886",
+      "stock_sha256": "8678cabb57e0bfff5d5d6810abc822bf7e19d2ae659d4a6b9587dfd1021bdc07"
+    },
+    {
+      "start": "0x005A4A6E",
+      "end": "0x005A4ACE",
+      "name": "ready_range_notify_app",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005918F2",
+      "stock_sha256": "66b3aeddecb69fa1c857d02c9a2bad4beb23ec931ca96ef5e80d6c07c8f4191d"
+    },
+    {
+      "start": "0x005A4ACE",
+      "end": "0x005A4B1A",
+      "name": "line_cache_loading_timed_out",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591952",
+      "stock_sha256": "d897609a2c7be8e42b2bd774b5e6132743c56d3ecd50ee855502c9db61a7c833"
+    },
+    {
+      "start": "0x005A4B1A",
+      "end": "0x005A4B80",
+      "name": "line_cache_find_requestable",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0059199E",
+      "stock_sha256": "388b335a2b9a4789a7653df407fa73451f955a3a98e57fbca78472c6c53c349e"
+    },
+    {
+      "start": "0x005A4B80",
+      "end": "0x005A4BBC",
+      "name": "line_cache_find_next_request",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591A04",
+      "stock_sha256": "7410477fcd7259d0b51ca9c7c9a12fa38a6d34efb2e56e5c20d6f8eacfdcdd58"
+    },
+    {
+      "start": "0x005A4BBC",
+      "end": "0x005A4D32",
+      "name": "line_cache_preload_timer_callback",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591A40",
+      "stock_sha256": "192a42f3f8e4095ee1b45d6224cb45bb544bde6e99138fc9820dee85fab99bf6"
+    },
+    {
+      "start": "0x005A4D32",
+      "end": "0x005A4D46",
+      "name": "line_cache_preload_timer_stop",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591BB6",
+      "stock_sha256": "592d2b410f6d19798cc28a39656910b43fe3cbfce25ba10ee793f580f12bb518"
+    },
+    {
+      "start": "0x005A4D58",
+      "end": "0x005A4F1C",
+      "name": "teleprompt_line_cache_init",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591BDC",
+      "stock_sha256": "4ee879a6a135efd53f3d77f0a0cad772fe865fdae95cb7fe377712ca27cc9ece"
+    },
+    {
+      "start": "0x005A4F40",
+      "end": "0x005A50F8",
+      "name": "teleprompt_line_cache_deinit",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591DC4",
+      "stock_sha256": "baf541d62fe968e0a3e09c938d4a74ae3dec7864c772be38519b64bfa166229d"
+    },
+    {
+      "start": "0x005A514C",
+      "end": "0x005A552C",
+      "name": "teleprompt_line_cache_on_page_data",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00591FD0",
+      "stock_sha256": "075cbdbe284f90d271dd3c0fcb4033d2479e42f363b4132ab514d96a75f6e41a"
+    },
+    {
+      "start": "0x005A5534",
+      "end": "0x005A55D6",
+      "name": "teleprompt_line_cache_get_line",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005923B8",
+      "stock_sha256": "3f421c0d712d228f37baedad2528819accf77911a99dcdfb7b8d1fef2687a238"
+    },
+    {
+      "start": "0x005A55DC",
+      "end": "0x005A561C",
+      "name": "teleprompt_line_cache_page_loaded",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00592460",
+      "stock_sha256": "45089314e2f7ab772de504df5e2f63cd2b1da413885fcc878d62815176f6c875"
+    },
+    {
+      "start": "0x005A5644",
+      "end": "0x005A5894",
+      "name": "teleprompt_line_cache_set_focus",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005924C8",
+      "stock_sha256": "7771aac196eac609b8c0336c52fcc8a6a7cb9724302188c8bf75a21b673bb54a"
+    }
+  ],
+  "inter_function_and_trailing_gaps": [
+    {
+      "start": "0x005A4D46",
+      "end": "0x005A4D58"
+    },
+    {
+      "start": "0x005A4F1C",
+      "end": "0x005A4F40"
+    },
+    {
+      "start": "0x005A50F8",
+      "end": "0x005A514C"
+    },
+    {
+      "start": "0x005A552C",
+      "end": "0x005A5534"
+    },
+    {
+      "start": "0x005A55D6",
+      "end": "0x005A55DC"
+    },
+    {
+      "start": "0x005A561C",
+      "end": "0x005A5644"
+    },
+    {
+      "start": "0x005A5894",
+      "end": "0x005A5954"
+    }
+  ],
+  "review": [
+    "The maintained row grouped eighteen separately entered line-cache functions into one large span. Each new start has a distinct Thumb entry sequence and maps to the previously reviewed 2.2.8.4 line-cache order.",
+    "Seven short inter-function or trailing regions are excluded from the function spans; their exact data roles are not established by this boundary pass."
+  ],
+  "limits": [
+    "Comparative function mapping does not establish complete pseudocode or byte-identical C source.",
+    "Source-only simulator boot and hardware behavior are not established."
+  ]
+}
