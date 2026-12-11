@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-655/001/receipt.json",
+      "sha256": "7b61c3d0d1ec50728f0b3891f83db89dbe769035261d77e6c89ea910465c3613"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-655/001/classify.py",
+      "sha256": "5b36660911b901674321ec355de6ad6789252e2cead57f26e591333e86a79f5b"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-655/001/coverage-draft.jsonl",
+      "sha256": "6d29e70eddbc788848fad7d0f5026f457252ba81b9f5f7fae41b846033ad3ce6"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-334ae4-334b00-data-bounded.json",
+      "sha256": "3819cce856b8f8676033b67563fbe7ff8b41ae5b989623ae2d185cee6995cd74"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-334ae4-334b00-data-001/001/reproduce.py",
+      "sha256": "2e14518d6dbdfde3d587fedd6291c8ed0d74d1ec03caff3ebd708f774c0b92cc"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "new_data_candidate_bytes_per_view": 28,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5957
+  },
+  "limits": [
+    "Seven structured WSF pool descriptors have stock and source caller references; preceding two 0xff bytes remain unknown.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 WSF pool descriptors from 0x334ae4 to 0x334b00 and two-view coverage draft 655.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

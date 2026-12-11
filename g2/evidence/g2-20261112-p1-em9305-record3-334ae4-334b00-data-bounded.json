@@ -1,0 +1,55 @@
+{
+  "basis": [
+    "Stock ARC code loads the descriptor address and reconstructed controller code passes seven records to WSF init.",
+    "Seven {u16 length,u8 count,u8 pad} records match the locked image."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 28,
+    "descriptor_records": 7
+  },
+  "inputs": {
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/stock_data_tables.c",
+      "sha256": "02aa64d0e035da462016872ba72e80fda5beca1fc0d0efb42113378f63d45665"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "The preceding two 0xff bytes stay unclassified; WSF init pseudocode review remains open.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 28,
+      "layout": "wsf_pool_descriptor_hbb_7",
+      "record3_span": [
+        206564,
+        206592
+      ],
+      "runtime_span": [
+        "0x334ae4",
+        "0x334b00"
+      ],
+      "sha256": "6a4a07d5d3c4bee0ec7796bb174174e53f47bd65eb03d9080c21d6bcb3c873ee"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
