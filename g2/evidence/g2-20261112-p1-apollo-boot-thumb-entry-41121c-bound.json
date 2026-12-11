@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound an aligned Thumb pointer target at 0x0041121C in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "function": {
+    "entry": "0x0041121C",
+    "end_exclusive": "0x0041129A",
+    "size": 126,
+    "sha256": "6ff6705ab952fcc078e10a0678854d1bd5b01f07a8299b56f1eec28ce6504e68",
+    "pointer_source": "0x00411E58",
+    "pointer_word": "0x0041121D",
+    "decoded_instruction_count": 50,
+    "first_instruction": "0x0041121C PUSH {R4, R5, R6, LR}",
+    "terminal_instruction": "0x00411298 POP {R4, R5, R6, PC}",
+    "following_alignment_and_literal_bytes": {"address": "0x0041129A", "end_exclusive": "0x004112B4", "bytes_hex": "00008c164300f8224300803f4300282f4300981b43004c2f4300"},
+    "next_entry_first_instruction": "0x004112B4 PUSH.W {R0, R1, R3, R4, R5, R6, R7, R8, SB, SL, FP, LR}"
+  },
+  "limits": [
+    "The pointer word and code span are locally verified; semantics, complete callers and literal-pool ownership remain open.",
+    "No canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
