@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-060/001/receipt.json",
+      "sha256": "4110caa004e378f1056eb78883064c38594a3445d8294194b1e08c7ec9de8997"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-060/001/classify.py",
+      "sha256": "7c60cf501cdeba1c92d03fe5bb28fb45c4ab33b16f57a2d9c38861b2c772b8fd"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-060/001/coverage-draft.jsonl",
+      "sha256": "230c02961649efa13162bfd0ae7d016d400207c25997c128a696a2c6d770f434"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-306894-bounded.json",
+      "sha256": "e763a84b84a67592581b88d8ae5f0afd207b9cacf5c5b19b315cfc1f0019b266"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-306894-001/001/reproduce.py",
+      "sha256": "991a49e3ba8ead8ac1ed81bd021224cb7042d542f1c313218ada587cf57b6e72"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "new_code_candidate_bytes_per_view": 50,
+    "record3_code_candidate_bytes_total": 6254,
+    "rows": 375
+  },
+  "limits": [
+    "Contiguous disassembly and bounded returns support candidate code classification; no authenticated function identity or runtime path is claimed.",
+    "The adjacent NOP and following function are excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 bounded routine at 0x306894 and two-view coverage draft 060.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
