@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Read-only G1 blocker snapshot using the latest locally pinned 33-image mapping candidate and six-payload plan candidate",
+  "probe": {
+    "path": "build/g2_p1_g1_current_probe.py",
+    "sha256": "dea32bd8ffbafd63e083956d051d73c8ce77cf40644f86dcfc81550322a24ffa"
+  },
+  "report": {
+    "path": "build/g2-stock-baseline.UxdkOR/g1-npu-refresh/g1-current-probe-v6.json",
+    "sha256": "e9e69855e05c1d9d4fa323181af69c319c65892debda168c11507eb5260d8b7a"
+  },
+  "candidate_counts": {
+    "image_rows": 33,
+    "stale_image_evidence_refs": 0,
+    "image_accounting_review_ids_null": 33,
+    "structural_mapping_preflight_pass_rows": 33,
+    "coverage_rows": 127,
+    "coverage_review_ids_null": 127,
+    "analysis_plan_payloads": 6,
+    "analysis_plan_review_id": null,
+    "discovery_rows": 6,
+    "discovery_unresolved_items": 7
+  },
+  "gate": "G1_TARGET_AND_INVENTORY not_run; no canonical v2 inventory records or authenticated review registry",
+  "limits": [
+    "This probe counts candidates and references; it is not an independent review or validator admission.",
+    "Discovery draft v33 has not incorporated all newer bounded codec and bootloader evidence; its seven unresolved items remain open until reviewed reconciliation.",
+    "The simulator-only boundary leaves physical NOR contents, active address aliases and device execution unobserved."
+  ]
+}
