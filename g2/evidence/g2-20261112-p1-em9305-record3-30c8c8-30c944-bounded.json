@@ -1,0 +1,156 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 9,
+    "candidate_code_bytes_per_view": 122
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return and branch paths; full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 80,
+      "instruction_count": 27,
+      "record3_span": [
+        42184,
+        42264
+      ],
+      "return_address": "0x30c916",
+      "runtime_span": [
+        "0x30c8c8",
+        "0x30c918"
+      ],
+      "sha256": "2253c10142bb21efd054f2c25ec2b4d811ee826142e8d5b2ae333d67121804b1"
+    },
+    {
+      "candidate_bytes": 14,
+      "instruction_count": 6,
+      "record3_span": [
+        42264,
+        42278
+      ],
+      "return_address": "0x30c924",
+      "runtime_span": [
+        "0x30c918",
+        "0x30c926"
+      ],
+      "sha256": "6992763cce0cb155203b494ad0d6dd1dca8c8c2c9b5df169f3f9ae3577a4af67"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        42280,
+        42284
+      ],
+      "return_address": "0x30c928",
+      "runtime_span": [
+        "0x30c928",
+        "0x30c92c"
+      ],
+      "sha256": "0207ba93a75c9eb2a276f6925ee7595d6a937db245aa4d07da626f0d294085ea"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        42284,
+        42288
+      ],
+      "return_address": "0x30c92c",
+      "runtime_span": [
+        "0x30c92c",
+        "0x30c930"
+      ],
+      "sha256": "f47c75d935a09dde885505907399483dacfb91907996cc4e591c55a1f7975c32"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        42288,
+        42292
+      ],
+      "return_address": "0x30c930",
+      "runtime_span": [
+        "0x30c930",
+        "0x30c934"
+      ],
+      "sha256": "0089afdcb0f593b8b3db775c80d8bca6fa75bf16e488884da9ae337045538a84"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        42292,
+        42296
+      ],
+      "return_address": "0x30c934",
+      "runtime_span": [
+        "0x30c934",
+        "0x30c938"
+      ],
+      "sha256": "5e015ccb1f10b5aa5f4f8829ccf9739e545391f14f34602426bbf1daebfe1b2b"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        42296,
+        42300
+      ],
+      "return_address": "0x30c938",
+      "runtime_span": [
+        "0x30c938",
+        "0x30c93c"
+      ],
+      "sha256": "52e086b257014b49e769570357a5008b6822a4f7562389f7c3cf3170d8709a08"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        42300,
+        42304
+      ],
+      "return_address": "0x30c93c",
+      "runtime_span": [
+        "0x30c93c",
+        "0x30c940"
+      ],
+      "sha256": "50f841460e94ab8330848af73573d18761f9c1b32cbfe67f2207d7446cb4745e"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        42304,
+        42308
+      ],
+      "return_address": "0x30c940",
+      "runtime_span": [
+        "0x30c940",
+        "0x30c944"
+      ],
+      "sha256": "83645ef68a92f962ac945dc6196a3f64197f1091959bd75f1b907ed1fc876849"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
