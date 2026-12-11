@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound two aligned Thumb pointer targets and the adjacent directly called helper",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "functions": [
+    {"entry": "0x00412282", "end_exclusive": "0x00412296", "size": 20, "bytes_hex": "10b504000800fef79dfc216840182060002010bd", "sha256": "40301e1178aaaf83e3ec9ee0df83407ad265bf5449f39fab6e1aa82404844a8b", "pointer_source": "0x00413214", "pointer_word": "0x00412283", "decoded_instruction_count": 9, "terminal_instruction": "0x00412294 POP {R4, PC}"},
+    {"entry": "0x00412296", "end_exclusive": "0x004122A6", "size": 16, "bytes_hex": "80b513000a0041680068fff7fcfd02bd", "sha256": "95dce92df31a6e5b3737e3447cad1a8ebd3cdd335b7ac303394aeb6edcf9af97", "pointer_source": "0x00412F80", "pointer_word": "0x00412297", "decoded_instruction_count": 7, "terminal_instruction": "0x004122A4 POP {R1, PC}"},
+    {"entry": "0x004122A6", "end_exclusive": "0x004122D2", "size": 44, "bytes_hex": "826e526a012a0edb8968491c806e406a401c50f00100b1fbf0f200fb1211002901d1012000e00020c0b27047", "sha256": "da5155a6660bb7027b2018c8fe84a8ca04a4c2a041757dcdb878e89cd088ad57", "direct_call_site": "0x004122EC", "decoded_instruction_count": 19, "terminal_instruction": "0x004122D0 BX LR", "next_entry": "0x004122D2"}
+  ],
+  "limits": [
+    "These are local code extents and direct pointer/call observations; semantic identities and whole-image caller coverage remain open.",
+    "No canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
