@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Correct truncated float classifier boundary and account for three adjacent PCM22 transition bodies in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "boundary_correction": {
+    "entry": "0x00427E0C",
+    "previous_symbol_end": "0x00427E54",
+    "corrected_end": "0x00427E84",
+    "reason": "The previous end splits the active VCMP/VMRS/branch sequence; the same routine continues through 0x00427E82 BX LR.",
+    "prior_72_byte_source_qualification": "requires_reassessment"
+  },
+  "partition": {
+    "start": "0x00427E0C",
+    "end_exclusive": "0x00428378",
+    "bytes": 1388,
+    "body_bytes": 1374,
+    "data_bytes": 14,
+    "bodies": [
+      {
+        "start": "0x00427E0C",
+        "end_exclusive": "0x00427E84",
+        "bytes": 120,
+        "sha256": "1330559f27095db52bb9417d2d0512f1ff54c22aea029a6ec5985a9a82184e7b",
+        "sequential_thumb_mclass_instructions": 39,
+        "first_instruction": "0x00427E0C vmov.f32 s1, #-2.000000e+01",
+        "terminal_instruction": "0x00427E82 bx lr"
+      },
+      {
+        "start": "0x00427E84",
+        "end_exclusive": "0x0042805A",
+        "bytes": 470,
+        "sha256": "1a259e009f8dfe9641a5c1062b41e1cc32eab8b34c6f919a19485e7897a37310",
+        "sequential_thumb_mclass_instructions": 160,
+        "first_instruction": "0x00427E84 push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x00428056 pop.w {r0, r4, r5, r6, r7, r8, sb, sl, fp, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/glue/event_a_sequences_0_2.c",
+          "symbol": "event_a_pcm22_transition_sequence_0"
+        }
+      },
+      {
+        "start": "0x00428068",
+        "end_exclusive": "0x00428240",
+        "bytes": 472,
+        "sha256": "7828372b3a4b3704f7d9202a325edc738dcf1af81ad60af87d11495e284388ad",
+        "sequential_thumb_mclass_instructions": 170,
+        "first_instruction": "0x00428068 push.w {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x0042823C pop.w {r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/initializer-callbacks/startup_pcm22_sequence1.c",
+          "symbol": "opencfw_spot_pcm22_transition1"
+        }
+      },
+      {
+        "start": "0x00428240",
+        "end_exclusive": "0x00428378",
+        "bytes": 312,
+        "sha256": "aed159d19382e0b72478d67e5204326070f9f6f27e1f426a3716cd97cbf41289",
+        "sequential_thumb_mclass_instructions": 105,
+        "first_instruction": "0x00428240 push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}",
+        "terminal_instruction": "0x00428374 pop.w {r0, r4, r5, r6, r7, r8, sb, sl, fp, pc}",
+        "historical_manual_binding": {
+          "source": "g2/src/apollo-bootloader/glue/event_a_sequences_0_2.c",
+          "symbol": "event_a_pcm22_transition_sequence_2"
+        }
+      }
+    ],
+    "data_gap": {
+      "start": "0x0042805A",
+      "end_exclusive": "0x00428068",
+      "bytes": 14,
+      "sha256": "5fd7a2efa57bf3b922573d4aa784e63f4fc4fea27b559aaebbb67abf139b0767",
+      "leading_zero_halfword": "0000",
+      "aligned_words": [
+        {
+          "address": "0x0042805C",
+          "value": "0xC3888000",
+          "direct_loads": [],
+          "direct_vldr_loads": [
+            "0x00427E1A"
+          ]
+        },
+        {
+          "address": "0x00428060",
+          "value": "0x42480000",
+          "direct_loads": [],
+          "direct_vldr_loads": [
+            "0x00427E4E",
+            "0x00427E60"
+          ]
+        },
+        {
+          "address": "0x00428064",
+          "value": "0x447A0000",
+          "direct_loads": [],
+          "direct_vldr_loads": [
+            "0x00427E6E"
+          ]
+        }
+      ]
+    }
+  },
+  "historical_binding_evidence": "g2/evidence/bootloader-manual-body-bindings.json",
+  "limits": [
+    "The corrected classifier span is byte-bounded to its terminal BX LR. The earlier 72-byte source qualification must be rechecked against the full 120-byte body.",
+    "The PCM22 body boundaries and terminal returns are established; historical source bindings are candidate context, not frozen corpus or byte-identical source rebuilds.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "method": "Decode the four bounded bodies as Thumb M-class and resolve the classifier PC-relative VLDR addresses as Align(instruction address + 4,4) plus displacement."
+}
