@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact zero and mixed LDR/VLDR literal words before locked Apollo bootloader records",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x004301F4",
+    "end_exclusive": "0x00430240",
+    "bytes": 76,
+    "zero_word": {
+      "address": "0x004301F4",
+      "bytes_hex": "00000000",
+      "direct_pc_relative_loads": 0
+    },
+    "literal_pool": {
+      "start": "0x004301F8",
+      "end_exclusive": "0x00430240",
+      "bytes": 72,
+      "sha256": "69224c526dd196689badba4a6e7086e412830952c2ea55d7eecc184125dd05f4",
+      "aligned_words": 18,
+      "direct_load_count": 22,
+      "rows": [
+        {
+          "address": "0x004301F8",
+          "value": "0x00000000",
+          "direct_loads": [
+            {
+              "instruction": "0x00430024",
+              "kind": "vldr"
+            }
+          ]
+        },
+        {
+          "address": "0x004301FC",
+          "value": "0x44610001",
+          "direct_loads": [
+            {
+              "instruction": "0x0043016C",
+              "kind": "vldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430200",
+          "value": "0x447A0000",
+          "direct_loads": [
+            {
+              "instruction": "0x0043017A",
+              "kind": "vldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430204",
+          "value": "0x200270D0",
+          "direct_loads": [
+            {
+              "instruction": "0x0042FF92",
+              "kind": "ldr"
+            },
+            {
+              "instruction": "0x0042FFA8",
+              "kind": "ldr"
+            },
+            {
+              "instruction": "0x0042FFB8",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430208",
+          "value": "0x00434170",
+          "direct_loads": [
+            {
+              "instruction": "0x00430004",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x0043020C",
+          "value": "0x00431EA4",
+          "direct_loads": [
+            {
+              "instruction": "0x0043001E",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430210",
+          "value": "0xC2F6E979",
+          "direct_loads": [
+            {
+              "instruction": "0x00430036",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430214",
+          "value": "0x004325F8",
+          "direct_loads": [
+            {
+              "instruction": "0x0043005C",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430218",
+          "value": "0x00433140",
+          "direct_loads": [
+            {
+              "instruction": "0x00430070",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x0043021C",
+          "value": "0x0043402C",
+          "direct_loads": [
+            {
+              "instruction": "0x00430076",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430220",
+          "value": "0x00432C7C",
+          "direct_loads": [
+            {
+              "instruction": "0x004300BE",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430224",
+          "value": "0x004329D4",
+          "direct_loads": [
+            {
+              "instruction": "0x004300F4",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430228",
+          "value": "0x00433160",
+          "direct_loads": [
+            {
+              "instruction": "0x00430104",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x0043022C",
+          "value": "0x20027018",
+          "direct_loads": [
+            {
+              "instruction": "0x0043011A",
+              "kind": "ldr"
+            },
+            {
+              "instruction": "0x00430188",
+              "kind": "ldr"
+            },
+            {
+              "instruction": "0x0043019A",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430230",
+          "value": "0x40038038",
+          "direct_loads": [
+            {
+              "instruction": "0x00430126",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430234",
+          "value": "0x00431AB8",
+          "direct_loads": [
+            {
+              "instruction": "0x004301A8",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x00430238",
+          "value": "0x00434174",
+          "direct_loads": [
+            {
+              "instruction": "0x004301C8",
+              "kind": "ldr"
+            }
+          ]
+        },
+        {
+          "address": "0x0043023C",
+          "value": "0x0042F674",
+          "direct_loads": [
+            {
+              "instruction": "0x004301DA",
+              "kind": "ldr"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cross_references": [
+    "g2/evidence/g2-20261112-p1-apollo-boot-records-and-crc32-42f674.json",
+    "g2/evidence/g2-20261112-p1-apollo-boot-text-and-nibble-table-43198a.json"
+  ],
+  "limits": [
+    "The leading zero word has no direct load in current symbol ranges. The next zero word is loaded by VLDR, so it is retained as a literal value.",
+    "All 18 following words have direct PC-relative loads; semantic roles and indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
