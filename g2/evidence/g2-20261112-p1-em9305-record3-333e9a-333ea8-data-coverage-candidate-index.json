@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-739/001/receipt.json",
+      "sha256": "3126d9a6699eca6f6a526b3a38500c81989f245df48ca422a28f312cbe32645a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-739/001/classify.py",
+      "sha256": "9728480ed13f2bd9209fbba27fd59a70baf38a9953c974bde52df8ea56f2afdf"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-739/001/coverage-draft.jsonl",
+      "sha256": "05784f8eb446f4b489e3f834af06505765585d5b6c47c6a7854e1713668c50f0"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-333e9a-333ea8-data-bounded.json",
+      "sha256": "5e3fe43aa1cc69cce869a8650c8564b84af5b1073ed7da48f2d5a7bd33c608fb"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-333e9a-333ea8-data-001/001/reproduce.py",
+      "sha256": "f39c62b87b7689e8b67030438c91e69506990c66815f9c90aece9f93034dd414"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_data_candidates": 1,
+    "new_data_candidate_bytes_per_view": 14,
+    "record3_code_candidate_bytes_total": 201038,
+    "rows": 6711
+  },
+  "limits": [
+    "Exact bytes and C arrays support data classification; table semantics, whole-artifact pseudocode review, and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 verbatim radio table data from 0x333e9a to 0x333ea8 and two-view coverage draft 739.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,46 @@
+{
+  "basis": [
+    "Exact stock bytes agree with two adjacent C byte arrays in stock_residual_data.c.",
+    "The previous function returns at 0x333e98; linear disassembly of this region is not code evidence."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_data_candidates": 1,
+    "candidate_data_bytes_per_view": 14
+  },
+  "data": [
+    {
+      "candidate_bytes": 14,
+      "record3_span": [
+        203418,
+        203432
+      ],
+      "role": "two verbatim radio tables",
+      "runtime_span": [
+        "0x333e9a",
+        "0x333ea8"
+      ],
+      "sha256": "17b5351e44ad4990eff83f77f827ccd5b7f714a826ca60f28e20e8a48aee8fb2"
+    }
+  ],
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    }
+  },
+  "limits": [
+    "The in-tree source leaves the radio table semantics untyped; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
