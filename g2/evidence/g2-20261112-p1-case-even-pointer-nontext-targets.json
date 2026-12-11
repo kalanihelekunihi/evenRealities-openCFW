@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Eleven nontext even case flash pointer words outside historical function entries",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_box.raw.bin",
+    "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+  },
+  "supporting_evidence": [
+    {
+      "path": "g2/evidence/g2-20261112-p1-case-descriptor-tail-index.json",
+      "sha256": "4fd0dc65951e23d2e6847dfefb81147e44e489a47f417c622f6927e3e000fa20"
+    },
+    {
+      "path": "g2/evidence/g2-20261112-p1-case-transform-review.json",
+      "sha256": "7be5112e91c13348911c86e2a9e62a07afd4a76809dff7d7b8be08d487a7ef55"
+    },
+    {
+      "path": "g2/evidence/g2-20261112-p1-case-even-pointer-text-targets.json",
+      "sha256": "f3c04fe778c9203d58d6b797e52c65a4942fefc701dd8d5fd9090b186f9331cb"
+    }
+  ],
+  "counts": {
+    "nontext_words": 11,
+    "startup_transform_descriptor": 1,
+    "compressed_initializer_source": 2,
+    "numeric_lookup_data": 5,
+    "timer_and_task_records": 1,
+    "terminal_ff_sentinel": 1,
+    "zero_fill_handler_code": 1
+  },
+  "rows": [
+    {
+      "source_raw_offset": 652,
+      "source_runtime_address": "0x0800028C",
+      "pointer_word_hex": "0x0800D93C",
+      "target_raw_offset": 55612,
+      "target_role": "startup_transform_descriptor",
+      "target_prefix_bytes": 16,
+      "target_prefix_hex": "5cd9000800000020a4010000d6020008",
+      "target_prefix_sha256": "b509d3b28d9c98abc512d042c065be1dd9a3bb06196c0ce0ad7623a4cdf7b8c8"
+    },
+    {
+      "source_raw_offset": 656,
+      "source_runtime_address": "0x08000290",
+      "pointer_word_hex": "0x0800D95C",
+      "target_raw_offset": 55644,
+      "target_role": "compressed_initializer_source",
+      "target_prefix_bytes": 104,
+      "target_prefix_hex": "011542048201a20382324038bbc2bbafa09aeae1d9bfa28562574c443d3a367c74d232d8d0c8cdc9b8bbb4b0b3b47836539dc2bbaaacb1bcc89ffb702000ab1000a151a56412b0760227a042088201021203023d0192030313010142019204037624f455aaaaaaaa",
+      "target_prefix_sha256": "472083284ba94332c5783c720a938429b0b1cd2863b25371e6b9ba945633f809"
+    },
+    {
+      "source_raw_offset": 21552,
+      "source_runtime_address": "0x08005430",
+      "pointer_word_hex": "0x0800D3A8",
+      "target_raw_offset": 54184,
+      "target_role": "numeric_lookup_data",
+      "target_prefix_bytes": 16,
+      "target_prefix_hex": "00000000000000000000000000000000",
+      "target_prefix_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "source_raw_offset": 21656,
+      "source_runtime_address": "0x08005498",
+      "pointer_word_hex": "0x0800D3E8",
+      "target_raw_offset": 54248,
+      "target_role": "numeric_lookup_data",
+      "target_prefix_bytes": 16,
+      "target_prefix_hex": "00000000000000000000000000000000",
+      "target_prefix_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "source_raw_offset": 27152,
+      "source_runtime_address": "0x08006A10",
+      "pointer_word_hex": "0x0800D26C",
+      "target_raw_offset": 53868,
+      "target_role": "timer_and_task_records",
+      "target_prefix_bytes": 16,
+      "target_prefix_hex": "ccd80008000000000000000000000000",
+      "target_prefix_sha256": "86be2e49d6f12f0e4d21cb2ae01cbf6ba6dc3842c128ed227572f55e1683b93a"
+    },
+    {
+      "source_raw_offset": 34220,
+      "source_runtime_address": "0x080085AC",
+      "pointer_word_hex": "0x0800D3A0",
+      "target_raw_offset": 54176,
+      "target_role": "numeric_lookup_data",
+      "target_prefix_bytes": 16,
+      "target_prefix_hex": "08040204080101010000000000000000",
+      "target_prefix_sha256": "1a04f01ac34e00f7982b340c8a82c3436f11b817915e49852c6ea46c396d5f3a"
+    },
+    {
+      "source_raw_offset": 36240,
+      "source_runtime_address": "0x08008D90",
+      "pointer_word_hex": "0x0800D380",
+      "target_raw_offset": 54144,
+      "target_role": "numeric_lookup_data",
+      "target_prefix_bytes": 16,
+      "target_prefix_hex": "010002000400060008000a000c001000",
+      "target_prefix_sha256": "3b6fd3bf6603d18dbaa5cdbbfda1a681bd1c08d33974e6dbe3f0cbba349e9660"
+    },
+    {
+      "source_raw_offset": 39784,
+      "source_runtime_address": "0x08009B68",
+      "pointer_word_hex": "0x0800D36C",
+      "target_raw_offset": 54124,
+      "target_role": "numeric_lookup_data",
+      "target_prefix_bytes": 16,
+      "target_prefix_hex": "00020000010000000000000003000000",
+      "target_prefix_sha256": "5d8d001e55b34ae789f778a07cd03c2f34aa1b2e60ee99cc4017200278887842"
+    },
+    {
+      "source_raw_offset": 55612,
+      "source_runtime_address": "0x0800D93C",
+      "pointer_word_hex": "0x0800D95C",
+      "target_raw_offset": 55644,
+      "target_role": "compressed_initializer_source",
+      "target_prefix_bytes": 104,
+      "target_prefix_hex": "011542048201a20382324038bbc2bbafa09aeae1d9bfa28562574c443d3a367c74d232d8d0c8cdc9b8bbb4b0b3b47836539dc2bbaaacb1bcc89ffb702000ab1000a151a56412b0760227a042088201021203023d0192030313010142019204037624f455aaaaaaaa",
+      "target_prefix_sha256": "472083284ba94332c5783c720a938429b0b1cd2863b25371e6b9ba945633f809"
+    },
+    {
+      "source_raw_offset": 55628,
+      "source_runtime_address": "0x0800D94C",
+      "pointer_word_hex": "0x0800D9C4",
+      "target_raw_offset": 55748,
+      "target_role": "terminal_ff_sentinel",
+      "target_prefix_bytes": 4,
+      "target_prefix_hex": "ffffffff",
+      "target_prefix_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+    },
+    {
+      "source_raw_offset": 55640,
+      "source_runtime_address": "0x0800D958",
+      "pointer_word_hex": "0x08009200",
+      "target_raw_offset": 37376,
+      "target_role": "zero_fill_handler_code",
+      "target_prefix_bytes": 14,
+      "target_prefix_hex": "002001e001c1121f002afbd17047",
+      "target_prefix_sha256": "baea69e4316891e894db4e11467b58813f6b8b2faba57c3f56b707c9a7461698"
+    }
+  ],
+  "limits": [
+    "Target roles are bounded by locked bytes and cited prior case evidence. This does not establish every table consumer, computed reference, or runtime execution of the zero-fill handler.",
+    "The pointer sweep is aligned-word only and does not close case nested-image discovery.",
+    "No canonical inventory or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
