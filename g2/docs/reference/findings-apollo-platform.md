@@ -584,6 +584,14 @@ gaps. Eleven follow the prior release's flush routine order; the new
 established source role. It remains anonymous.
 [2.3.2.14 compressed-log flush split](../../evidence/g2-apollo-23214-compress-log-flush-split.json)
 
+In 2.2.6.10 through 2.2.8.4, the nearby apparent gaps at
+`0x0043C758..0x0043C7CC`, `0x0043D0E0..0x0043D144`, and
+`0x0043DA60..0x0043DACC` are pointer-rich data. Every aligned word
+in the first two ranges is a flash or RAM address; the third also
+contains five small scalar words. They remain outside the function
+tables, with hashes pinned for each stock release.
+[Early Apollo log data gaps](../../evidence/g2-apollo-early-log-data-gaps.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

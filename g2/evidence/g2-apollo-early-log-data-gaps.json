@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "scope": "Pointer-rich data gaps adjacent to early stock Apollo log functions",
+  "image_base": "0x00438000",
+  "classification": "data, not function bodies",
+  "rule": "4-byte little-endian words counted as RAM addresses in [0x20000000,0x20100000), flash addresses in [0x00600000,0x00800000), or small scalars otherwise",
+  "releases": [
+    {
+      "release": "2.2.6.10",
+      "image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+      "regions": [
+        {
+          "start": "0x0043C758",
+          "end": "0x0043C7CC",
+          "bytes": 116,
+          "stock_sha256": "752734bb4b9d6211bbba20caba201451e98cd4318b7d74d56c2cfa85ca710972",
+          "word_count": 29,
+          "ram_address_words": 6,
+          "flash_address_words": 23,
+          "scalar_words": []
+        },
+        {
+          "start": "0x0043D0E0",
+          "end": "0x0043D144",
+          "bytes": 100,
+          "stock_sha256": "92e99184a130f94ef24b4cf5d6be1f4f4e5343a9e45e2544101bc6809e4a6f46",
+          "word_count": 25,
+          "ram_address_words": 8,
+          "flash_address_words": 17,
+          "scalar_words": []
+        },
+        {
+          "start": "0x0043DA60",
+          "end": "0x0043DACC",
+          "bytes": 108,
+          "stock_sha256": "c85dc254c9b7c65e8c0705f8daa45bf6dca17808ec815b10b77080c855984af1",
+          "word_count": 27,
+          "ram_address_words": 3,
+          "flash_address_words": 19,
+          "scalar_words": [
+            "0x0000205D",
+            "0x00000028",
+            "0x0000003A",
+            "0x00000029",
+            "0x0000000A"
+          ]
+        }
+      ]
+    },
+    {
+      "release": "2.2.7.14",
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "regions": [
+        {
+          "start": "0x0043C758",
+          "end": "0x0043C7CC",
+          "bytes": 116,
+          "stock_sha256": "eaae7b37323dc23ad7fbe6d108a9280383a498e4745e94c78ff5388fdae0d5cd",
+          "word_count": 29,
+          "ram_address_words": 6,
+          "flash_address_words": 23,
+          "scalar_words": []
+        },
+        {
+          "start": "0x0043D0E0",
+          "end": "0x0043D144",
+          "bytes": 100,
+          "stock_sha256": "38dc72f6c17f363210b529a7706759b1723b186d58cf0202f7fe22132220da39",
+          "word_count": 25,
+          "ram_address_words": 8,
+          "flash_address_words": 17,
+          "scalar_words": []
+        },
+        {
+          "start": "0x0043DA60",
+          "end": "0x0043DACC",
+          "bytes": 108,
+          "stock_sha256": "e384702155c5d1950ae426aab0f1c35efedddbe0e1fcbeee352f8e0213b9b3d0",
+          "word_count": 27,
+          "ram_address_words": 3,
+          "flash_address_words": 19,
+          "scalar_words": [
+            "0x0000205D",
+            "0x00000028",
+            "0x0000003A",
+            "0x00000029",
+            "0x0000000A"
+          ]
+        }
+      ]
+    },
+    {
+      "release": "2.2.8.4",
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "regions": [
+        {
+          "start": "0x0043C758",
+          "end": "0x0043C7CC",
+          "bytes": 116,
+          "stock_sha256": "78026d904da8188e63acb6bee93b92888d949c98e3a6ac343b2293cc9aeef8ac",
+          "word_count": 29,
+          "ram_address_words": 6,
+          "flash_address_words": 23,
+          "scalar_words": []
+        },
+        {
+          "start": "0x0043D0E0",
+          "end": "0x0043D144",
+          "bytes": 100,
+          "stock_sha256": "9abb492c70314a812c21cf9ca02f2d28a9601f69b78f994b9f651550bde9c235",
+          "word_count": 25,
+          "ram_address_words": 8,
+          "flash_address_words": 17,
+          "scalar_words": []
+        },
+        {
+          "start": "0x0043DA60",
+          "end": "0x0043DACC",
+          "bytes": 108,
+          "stock_sha256": "7a127119407f965dae73f2e2ee2cbc59990fe0d06d953064a84ff672ef6abcfe",
+          "word_count": 27,
+          "ram_address_words": 3,
+          "flash_address_words": 19,
+          "scalar_words": [
+            "0x0000205D",
+            "0x00000028",
+            "0x0000003A",
+            "0x00000029",
+            "0x0000000A"
+          ]
+        }
+      ]
+    }
+  ],
+  "limit": "Local data classification does not prove global code/data coverage or identify every pointer target."
+}
