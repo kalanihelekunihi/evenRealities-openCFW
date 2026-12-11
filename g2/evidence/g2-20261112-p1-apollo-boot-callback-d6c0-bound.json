@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound the existing 0x0042D6C0 callback marker in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "callback_pointer_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-callback-pointer-block-index.json",
+    "sha256": "b7036716d5ecaec97ea61d28cb5138e36d03983083147ac908b43a22e987f418"
+  },
+  "function": {
+    "entry": "0x0042D6C0",
+    "end_exclusive": "0x0042D79E",
+    "size": 222,
+    "sha256": "39812d745910a1fa17f8df9bcbc3e4633f99d79d8a4722a50d80fa241f37325b",
+    "pointer_literal": "0x0041D180",
+    "pointer_word": "0x0042D6C1",
+    "decoded_instruction_count": 101,
+    "first_instruction": "0x0042D6C0 MOVS R0, #0",
+    "terminal_instruction": "0x0042D79C BX LR",
+    "following_alignment_halfword": {"address": "0x0042D79E", "bytes_hex": "0000"},
+    "following_data_first_words": ["0x200271A8", "0x40021108", "0x40021004"],
+    "next_callback_entry": "0x0042D848"
+  },
+  "limits": [
+    "The existing descriptive marker is now a local code span; this does not independently establish the marker's semantic label or runtime execution.",
+    "The following data and whole-image admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
