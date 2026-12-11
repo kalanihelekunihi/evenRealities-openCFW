@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Even-valued pointer-pattern words to locked NUL-terminated text beyond the direct PC-relative literal audits",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_report": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "prior_direct_text_reports": [
+    {"path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-text-literal-pointers-001/001/report.json", "sha256": "af98d3a4a77b7f7d1310f94b1a4170511392ccb514b6847bbb7db9c129604793"},
+    {"path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-text-literal-pointers-002/001/report.json", "sha256": "8d2328547279e835649396cb465459fcf2b393df68196cb9c8e071a470afbc32"}
+  ],
+  "source_words": [
+    ["0x00432F04", "0x00433F68"], ["0x00433024", "0x00434134"],
+    ["0x004338A4", "0x00433B3C"], ["0x00433928", "0x00433F8C"],
+    ["0x00433CF8", "0x00433F2C"], ["0x00433D28", "0x00433F50"],
+    ["0x00433D38", "0x00433B50"], ["0x00433D48", "0x00433B50"],
+    ["0x00433E58", "0x00433FB0"], ["0x00433E5C", "0x00434104"],
+    ["0x00433E60", "0x0043410C"], ["0x00433E64", "0x00434114"],
+    ["0x00433FA8", "0x00433F8C"]
+  ],
+  "text_targets": [
+    {"address": "0x00433F68", "text": "evt_loop", "sha256_with_nul": "6c0d8ed182a09dfaa22e9c9b1b71d0c8f96dc148dfba82a943485fec58bf0799"},
+    {"address": "0x00434134", "text": "manager", "sha256_with_nul": "22835a65866ce18944007db024d01ad9b0fba9985494f3f71755c4d5b25778b5"},
+    {"address": "0x00433B3C", "text": "fw_evt_loop_mesq", "sha256_with_nul": "da618e4e1f9ff522b39ce08b93ba28ed2d2debf38da3b3ef3a9bada642686298"},
+    {"address": "0x00433F8C", "text": "littlefs", "sha256_with_nul": "d3fc0f843607442cb2a36c63ddff3127c1ef5f1602b342ecd31008da99562ea1"},
+    {"address": "0x00433F2C", "text": "flash_mutex", "sha256_with_nul": "408695ffbee81206a43792269aee713d933f3eb14d6768202a772ddee478bdef"},
+    {"address": "0x00433F50", "text": "elogMutex", "sha256_with_nul": "2b2f872885adb76a729ebb22841b19ca659e326781b8c2efbdd1d717b9eae575"},
+    {"address": "0x00433B50", "text": "fw_evt_loop_mutex", "sha256_with_nul": "a856efceeec5c6aa8130779566ef942f3e867cc430e04a60150b7e41924f38bc"},
+    {"address": "0x00433FB0", "text": "/firmware", "sha256_with_nul": "fb695393fa07cea2a6f9209abbf677780c0d4cc6ea2cbfea8b1b74dd864364d3"},
+    {"address": "0x00434104", "text": "/ota", "sha256_with_nul": "a8013ef0a3ca1d7789823e787c83532083670b2f871f12ec8549ad6338d58dd9"},
+    {"address": "0x0043410C", "text": "/user", "sha256_with_nul": "7b434ba48749fe5e1043e6af3bda6db66bd60e25e40bc55689b203d1b85183cb"},
+    {"address": "0x00434114", "text": "/log", "sha256_with_nul": "cb0cc480d7dd90c512676ec51e816b4a406ca9b2a8ffc8b9d9ad222d5446457f"}
+  ],
+  "counts": {"source_words": 13, "distinct_text_targets": 11},
+  "limits": [
+    "These are exact data-word and string-byte matches; their table owners, consumers and runtime use remain unproven.",
+    "Other even-valued pointer windows and canonical G1 admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
