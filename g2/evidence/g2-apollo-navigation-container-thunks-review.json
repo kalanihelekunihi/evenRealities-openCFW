@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scope": "Navigation show/hide container-B thunks in three genuine stock releases",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "release": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "show": {
+        "start": "0x00560576",
+        "end": "0x0056057E",
+        "callee": "0x0055FB06",
+        "stock_sha256": "568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648"
+      },
+      "hide": {
+        "start": "0x0056057E",
+        "end": "0x00560586",
+        "callee": "0x0055FDFC",
+        "stock_sha256": "9fafbfadc099f18bee20687fb052526b98059be2f900e3990456452a7602f95d"
+      },
+      "former_rows": [
+        {
+          "address": "0x00560576",
+          "old_end": "0x0056057E",
+          "old_name": "navigation_show_container_B_thunk",
+          "old_sha256": "568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648"
+        },
+        {
+          "address": "0x0056057E",
+          "old_end": "0x005605FC",
+          "old_name": "FUN_0056057e",
+          "old_sha256": "be02e309b748a1f4fe5872124fb5b1468b8bedfd88761a7dd5f515c45293fad5"
+        }
+      ]
+    },
+    {
+      "release": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "show": {
+        "start": "0x00562E7E",
+        "end": "0x00562E86",
+        "callee": "0x0056240E",
+        "stock_sha256": "568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648"
+      },
+      "hide": {
+        "start": "0x00562E86",
+        "end": "0x00562E8E",
+        "callee": "0x00562704",
+        "stock_sha256": "9fafbfadc099f18bee20687fb052526b98059be2f900e3990456452a7602f95d"
+      },
+      "former_rows": [
+        {
+          "address": "0x00562E7E",
+          "old_end": "0x00562E86",
+          "old_name": "navigation_hide_container_B_thunk",
+          "old_sha256": "568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648"
+        },
+        {
+          "address": "0x00562E86",
+          "old_end": "0x00562F04",
+          "old_name": "FUN_0056057e",
+          "old_sha256": "f4f012620a862b3d353a2b8dc4d177ef5f0489764480decd0f51c1e7ebefe985"
+        }
+      ]
+    },
+    {
+      "release": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "show": {
+        "start": "0x0056621A",
+        "end": "0x00566222",
+        "callee": "0x005657AA",
+        "stock_sha256": "568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648"
+      },
+      "hide": {
+        "start": "0x00566222",
+        "end": "0x0056622A",
+        "callee": "0x00565AA0",
+        "stock_sha256": "9fafbfadc099f18bee20687fb052526b98059be2f900e3990456452a7602f95d"
+      },
+      "former_rows": [
+        {
+          "address": "0x0056621A",
+          "old_end": "0x00566222",
+          "old_name": "navigation_hide_container_B_thunk",
+          "old_sha256": "568fad70b5d2800bf1dc9d73e530387b75283e4aa87ef927c06eb8b1c2799648"
+        },
+        {
+          "address": "0x00566222",
+          "old_end": "0x005662A0",
+          "old_name": "FUN_0056057e",
+          "old_sha256": "21747ff836ab480a45b0b64c390f4d7a70def19b0f0cbe397d98c1c51bf2619f"
+        }
+      ]
+    }
+  ],
+  "method": "Each eight-byte body has push {r7,lr}, a BL to the separately named show or hide animation function, and pop to PC. The former 126-byte FUN row ran into following data.",
+  "limit": "This review does not establish navigation UI coverage or source rebuild identity."
+}

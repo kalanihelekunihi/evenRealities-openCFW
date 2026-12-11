@@ -522,6 +522,14 @@ mapping candidate, with heuristic starts and names requiring further
 review.
 [2.3.2.14 initial symbol review](../../evidence/g2-apollo-23214-initial-symbol-review.json)
 
+The navigation container-B thunks in 2.2.9.22, 2.2.10.10, and
+2.3.0.24 are two separate eight-byte functions: one calls the show
+animation, the other calls the hide animation. The latter had been
+grouped with following data as a 126-byte anonymous row, and the
+former was misnamed in two releases. Both stock-hashed boundaries
+and their callee targets are now recorded.
+[Navigation container thunk review](../../evidence/g2-apollo-navigation-container-thunks-review.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
