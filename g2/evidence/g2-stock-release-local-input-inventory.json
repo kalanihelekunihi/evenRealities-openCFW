@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "scope": "Locally archived stock G2 release inputs from 2.2.6.10 onward, excluding custom SybilSight builds",
+  "release_count": 10,
+  "versions": [
+    "2.2.6.10",
+    "2.2.7.14",
+    "2.2.8.4",
+    "2.2.9.22",
+    "2.2.10.10",
+    "2.3.0.24",
+    "2.3.2.14",
+    "2.4.0.24",
+    "2.4.1.4",
+    "2.5.0.14"
+  ],
+  "releases": [
+    {
+      "version": "2.2.6.10",
+      "archive_dir": "g2/blobs/official/g2-2.2.6.10",
+      "metadata_sha256": "9b1d94266f990eacca1fec3ac59968a8da9ce16b62c91041bedb364a45f0bf06",
+      "sha256sums_sha256": "9c9683f6f3fb4219659b608d10da5c07fe64d42641e66ac8d7efecd27c140c45",
+      "source_file": "e28738432d7b612d625331b00383149b.bin",
+      "source_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+      "source_bytes": 4301227,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+        "ota_s200_firmware_ota.bin": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "firmware_touch.bin": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/e28738432d7b612d625331b00383149b.bin",
+      "metadata_archived_from": "Even Realities CDN"
+    },
+    {
+      "version": "2.2.7.14",
+      "archive_dir": "g2/blobs/official/g2-2.2.7.14",
+      "metadata_sha256": "005bfd2f96589a46c18f7ccccd7ee368be26abb44d9dfc11e3bef8cba453b3d7",
+      "sha256sums_sha256": "fb15b2c3a5fba22b248e4f3c2dc8df150c3d5dcc333e1af97b9e7862e9afc1fd",
+      "source_file": "ededa3729ef16cb2948fa54c44e1dd09.bin",
+      "source_sha256": "0fced0aebcc6c88db6f76dba34f91b805d842a5fc297bfd7fa6d6a34ec83cecb",
+      "source_bytes": 4335715,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "45e87ebf66f4836087e97a942f4e5e63be8378e78ad052fee6c7204db39ff633",
+        "ota_s200_firmware_ota.bin": "8e25fcdadac1efadf8ef97e35086487b673d079f5fd229e56443ac42a5d55c31",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "firmware_touch.bin": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/ededa3729ef16cb2948fa54c44e1dd09.bin",
+      "metadata_archived_from": "Even Realities CDN"
+    },
+    {
+      "version": "2.2.8.4",
+      "archive_dir": "g2/blobs/official/g2-2.2.8.4",
+      "metadata_sha256": "98228f0b07a0b2343e9e293af6609f5dd86a02dba6359657b5170ccc2548a660",
+      "sha256sums_sha256": "06b2711a179dce46863a92b3e2fa720cb7ccd7304be55036181a8e0d7c7f08d4",
+      "source_file": "d495a1dffb919795e95135e144345f04.bin",
+      "source_sha256": "df7b8bd18727765eba73be5ab836e0ee4cfd17b5e680046003b8d608d2fbfda7",
+      "source_bytes": 4342507,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "89689821273fcea31659d0b38983be78ffd7b7877bbe651a3722656d55d934aa",
+        "ota_s200_firmware_ota.bin": "776fb77e508955ef7c56cb48945cf96bd30f937c3bb36d916d41e3ebad203a26",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "firmware_touch.bin": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/d495a1dffb919795e95135e144345f04.bin",
+      "metadata_archived_from": "Even Realities CDN"
+    },
+    {
+      "version": "2.2.9.22",
+      "archive_dir": "g2/blobs/official/g2-2.2.9.22",
+      "metadata_sha256": "d1844ae4325d8954574a81313924a76807ddf790310e70218afaf7f3867123ef",
+      "sha256sums_sha256": "029a699017c579d5459c09bd6176eeeb5d21eec7c81f3ac4b7a961ec41bb24c7",
+      "source_file": "fc250b05e98a9ff998b4b68f5f99f994.bin",
+      "source_sha256": "a03fbea9f68a9de6bc271daabb9f3a41c59053d1086622c76a4e990f829cc561",
+      "source_bytes": 4476518,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "0d6837c3eb3153303e408ec02bc7f67ecbe77095c4f12e80bf9b45cabd3cf11e",
+        "ota_s200_firmware_ota.bin": "35844c95c6ffe62baca961d396c870225cdc91372f253abaece40c3e99a1c3d2",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "firmware_touch.bin": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/fc250b05e98a9ff998b4b68f5f99f994.bin",
+      "metadata_archived_from": "Even Realities CDN"
+    },
+    {
+      "version": "2.2.10.10",
+      "archive_dir": "g2/blobs/official/g2-2.2.10.10",
+      "metadata_sha256": "fbd1bdfc410a3a9509426c5c51adc089d2b34e3cbe5434c80f219823d2ea6205",
+      "sha256sums_sha256": "8961c0b92e1537852c1bcdeecca31e5f5b0f7b68bb641a998f3f3c31bcdc869f",
+      "source_file": "5d2abaf086ad7cc4709cad679b7b24d1.bin",
+      "source_sha256": "927879057685a4147c6ba1fe33e5f3740d3cc48f87141a9039204d94516e65b8",
+      "source_bytes": 4493065,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "423c23ce481f1690e4d0028126e495a319726efe26c36f9037105fed68791a93",
+        "ota_s200_firmware_ota.bin": "6ff47ca0cf9efa222e4e96bff85a87921a0e2fff657d7b51aab7a1a8da7d847b",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "firmware_touch.bin": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/5d2abaf086ad7cc4709cad679b7b24d1.bin",
+      "metadata_archived_from": "Even Realities CDN"
+    },
+    {
+      "version": "2.3.0.24",
+      "archive_dir": "g2/blobs/official/g2-2.3.0.24",
+      "metadata_sha256": "69909f43bfbb975d4bd62d55df734ca541dac2e3a1784b008ad50f359b9c6772",
+      "sha256sums_sha256": "5defd052aee92fac312cc859442b8cf562f3acffa875e088bcc18fb3ed39ffbc",
+      "source_file": "1dbdf37b03a1169c384945e94d671371.bin",
+      "source_sha256": "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979",
+      "source_bytes": 4537963,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+        "ota_s200_firmware_ota.bin": "c07813ceaf7ed16502e94406c957eb8cf9d6e8a94ac4ba9bafaefa50ebc9ff46",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "firmware_touch.bin": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/1dbdf37b03a1169c384945e94d671371.bin",
+      "metadata_archived_from": "Even Realities CDN"
+    },
+    {
+      "version": "2.3.2.14",
+      "archive_dir": "g2/blobs/official/g2-2.3.2.14",
+      "metadata_sha256": "70505f4b0e67158fb87ee944beb787ce719b33a78601b6b506a6b5da5947fc46",
+      "sha256sums_sha256": "4a151d5f377cecd4284491f911c0a753b5076c7be6c7a2ff3d0f358dff79ad54",
+      "source_file": "7892790e40cffbae6db8a635b335e17f.bin",
+      "source_sha256": "26b6067665a441b779c47f6b95427b8b4bb5f502aaf527466dadce628aeb00b2",
+      "source_bytes": 4701884,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "22a2b98e606b4d296e957a3a8b600a2158497638d79485c817c2025536329ba7",
+        "ota_s200_firmware_ota.bin": "d6d29ec6a6d7d3f7e0abb260c54493e2e5dd0ed978346dc41061ee6522d40fc6",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "firmware_touch.bin": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/7892790e40cffbae6db8a635b335e17f.bin",
+      "metadata_archived_from": "Even Realities CDN"
+    },
+    {
+      "version": "2.4.0.24",
+      "archive_dir": "/Users/kalani/Repo/evenRealities-webflasher/public/firmware-updates/g2/2.4.0.24",
+      "metadata_sha256": "9d2eb6eb242307b2de620257d255407e30dd4582a7cc13d053aa4b92e114271c",
+      "sha256sums_sha256": "b11912811536dfe59acf332823e37fe88d99ee75757d6e82e9764d849c19efe1",
+      "source_file": "a0d486afe862a9121657477b98667c95.bin",
+      "source_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+      "source_bytes": 4482361,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "ota_s200_firmware_ota.bin": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e",
+        "firmware_touch.bin": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/a0d486afe862a9121657477b98667c95.bin",
+      "metadata_archived_from": "Repository firmware archive"
+    },
+    {
+      "version": "2.4.1.4",
+      "archive_dir": "/Users/kalani/Repo/evenRealities-webflasher/public/firmware-updates/g2/2.4.1.4",
+      "metadata_sha256": "9a67f06a93f9f739960e52d0465d6cdbe478bf18106b808a0bf241d6eca23b60",
+      "sha256sums_sha256": "836b147898fd339131466c6e8a48cb75198bb09264f3fae4e78d6e85556289f7",
+      "source_file": "25574db9f32a7b111cf5e93b1a366c46.bin",
+      "source_sha256": "1706cf2fecf787a101a97e0abeb7646b55a5964cbcf1cb1c2015564d48bbe306",
+      "source_bytes": 4497309,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "ota_s200_firmware_ota.bin": "2c158cad4ebf494bde29d142ce7f3c0e2158a41a333156fbd55726851d6274dc",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "657e349272a7e509973701c6bc48e2a3f9cd25ad93d38018c06e71a2e092a4f1",
+        "firmware_touch.bin": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/25574db9f32a7b111cf5e93b1a366c46.bin",
+      "metadata_archived_from": "Repository firmware archive"
+    },
+    {
+      "version": "2.5.0.14",
+      "archive_dir": "/Users/kalani/Repo/evenRealities-webflasher/public/firmware-updates/g2/2.5.0.14",
+      "metadata_sha256": "0f9e3ae75f428b28955e5fdac8298955ba0407dab76340d21faee13de0dd747e",
+      "sha256sums_sha256": "3373e77824a5c21f69d642f451803c80b84033a6a20b282b641bd7b42ba163b5",
+      "source_file": "c012331bc3a6f6842c0a999cf7df27c5.bin",
+      "source_sha256": "f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e",
+      "source_bytes": 4591169,
+      "component_sha256": {
+        "ota_s200_bootloader.bin": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "ota_s200_firmware_ota.bin": "9cdff7b287143c97ab47defa8f39a13b9aa5899c0b2847420770861d28ebffd9",
+        "firmware_ble_em9305.bin": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "firmware_codec.bin": "e5991247f9119b3f18d79af71f38c7ec744b323adea8ae01853fe3debaa0d4eb",
+        "firmware_touch.bin": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+        "firmware_box.bin": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "firmware_box.raw.bin": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+      },
+      "metadata_source_url": "https://cdn.evenreal.co/firmware/c012331bc3a6f6842c0a999cf7df27c5.bin",
+      "metadata_archived_from": "Repository firmware archive"
+    }
+  ],
+  "selection": "channel=official and trust=official-pinned in archived metadata; each listed SHA256SUMS entry matches local bytes. The CDN-sourced official 2.3.0.24 bundle is included; a custom SybilSight build with that version is outside this inventory.",
+  "limits": [
+    "This is the set visible in the checked local archives, not proof that no other stock release exists.",
+    "Archive metadata provenance claims were read locally; this check did not reauthenticate CDN delivery or hardware behavior.",
+    "No source rebuild, simulator boot, release tag, or G1 gate is claimed."
+  ]
+}
