@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bounded direct BL ledger over current nonoverlapping locked Apollo bootloader symbol ranges",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "survey": {
+    "symbol_ranges": 911,
+    "in_image_direct_bl_instructions": 2867,
+    "distinct_in_image_targets": 812,
+    "targets_with_symbol_starts": 807,
+    "targets_without_symbol_starts": 5,
+    "unmatched": [
+      {
+        "target": "0x00414E7C",
+        "direct_call_count": 2,
+        "sample_call_sites": [
+          "0x00412FA2",
+          "0x004150CC"
+        ],
+        "status": "previously documented noncontiguous historical body; no contiguous function symbol assigned"
+      },
+      {
+        "target": "0x0041568C",
+        "direct_call_count": 33,
+        "sample_call_sites": [
+          "0x0041059A",
+          "0x0041060E",
+          "0x004109B6",
+          "0x00411140",
+          "0x004111B4",
+          "0x0041394C",
+          "0x0041A4D6",
+          "0x0041A4F8"
+        ],
+        "status": "previously documented noncontiguous historical body; no contiguous function symbol assigned"
+      },
+      {
+        "target": "0x00415FF4",
+        "direct_call_count": 10,
+        "sample_call_sites": [
+          "0x0041143A",
+          "0x00412DDE",
+          "0x00412EEC",
+          "0x004130E4",
+          "0x00413638",
+          "0x0041F928",
+          "0x00420606",
+          "0x004206C0"
+        ],
+        "status": "previously documented noncontiguous historical body; no contiguous function symbol assigned"
+      },
+      {
+        "target": "0x00422714",
+        "direct_call_count": 1,
+        "sample_call_sites": [
+          "0x00422708"
+        ],
+        "status": "previously documented noncontiguous historical body; no contiguous function symbol assigned"
+      },
+      {
+        "target": "0x0042287C",
+        "direct_call_count": 3,
+        "sample_call_sites": [
+          "0x0041F1D0",
+          "0x0041F1EA",
+          "0x00422E74"
+        ],
+        "status": "previously documented noncontiguous historical body; no contiguous function symbol assigned"
+      }
+    ]
+  },
+  "prior_split_evidence": [
+    "g2/evidence/g2-20261112-p1-apollo-boot-two-split-callee-bodies.json",
+    "g2/evidence/g2-20261112-p1-apollo-boot-split-census-body-correction.json"
+  ],
+  "method": "Decode each current bootloader.tsv interval once as Thumb M-class and collect direct BL immediate destinations within the locked image. Compare target addresses to current symbol starts.",
+  "limits": [
+    "This is a direct BL survey over current symbol intervals. It does not prove global code discovery, indirect-call closure, correct splitting of all historical bodies, or whole-image byte-role closure.",
+    "The five unmatched targets are retained as split-body evidence and must be resolved before corpus freeze.",
+    "No G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
