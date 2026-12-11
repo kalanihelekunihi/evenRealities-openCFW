@@ -1,0 +1,46 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-044/001/classify.py",
+      "sha256": "0b22634186f186ed04e115091bbec28972f9e0b3d2d0649cf734572768e74d33"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-044/001/coverage-draft.jsonl",
+      "sha256": "293a102c19462a8c7338d348d1d16a8707c26621b8a7cbad37797197820b4c56"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-044/001/receipt.json",
+      "sha256": "3fa61174a068df0a447644af7539dc850b24bf9d35dd1886fa532f5986c5f703"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3c24-candidate-001/001/reproduce.py",
+      "sha256": "f6e3b7bf1741fa7fe1645053087b988c35526c7a0b2a5ea3149c5dca76debcd3"
+    },
+    "validator.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3c24-candidate-001/001/validator.objdump.txt",
+      "sha256": "200686012b19633712d7e8be5589a490031cda5a1696a09eee5ad25f7493caf1"
+    },
+    "validator_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3c24-validator.json",
+      "sha256": "56592752ff3ca65af90d160ae4901aaca798aa0d5e0381f551ede2f35a54b9bb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 32,
+    "coverage_rows": 259,
+    "instruction_rows": 15,
+    "record3_candidate_code_bytes_total": 1910
+  },
+  "limits": [
+    "Decoded pseudocode is not independent authenticated review or live boot proof.",
+    "Independent classification, complete record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 0x333c24 INI validator and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

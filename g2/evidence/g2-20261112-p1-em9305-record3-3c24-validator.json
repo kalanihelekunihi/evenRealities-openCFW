@@ -1,0 +1,136 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x333c24",
+      "--stop-address=0x333c44",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "existing_c_sha256": "c47d1dd90e3f67d5371d602d2600f0e584c1fa41c9c8b96bc176a58ed946df3a",
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "Pseudocode follows decoded branches and agrees with existing C, but is not an independent authenticated review.",
+    "Runtime selection, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x333c24",
+        "bytes": "0042",
+        "instruction": "mov_s\tr2,r0"
+      },
+      {
+        "address": "0x333c26",
+        "bytes": "0088",
+        "instruction": "ldb_s\tr0,[r0,0]"
+      },
+      {
+        "address": "0x333c28",
+        "bytes": "c9e0",
+        "instruction": "cmp_s\tr0,0x49"
+      },
+      {
+        "address": "0x333c2a",
+        "bytes": "0c71",
+        "instruction": "mov_s\tr0,1"
+      },
+      {
+        "address": "0x333c2c",
+        "bytes": "e07d",
+        "instruction": "jne_s\t[blink]"
+      },
+      {
+        "address": "0x333c2e",
+        "bytes": "218a",
+        "instruction": "ldb_s\tr1,[r2,0x1]"
+      },
+      {
+        "address": "0x333c30",
+        "bytes": "cee1",
+        "instruction": "cmp_s\tr1,0x4e"
+      },
+      {
+        "address": "0x333c32",
+        "bytes": "e07d",
+        "instruction": "jne_s\t[blink]"
+      },
+      {
+        "address": "0x333c34",
+        "bytes": "228a",
+        "instruction": "ldb_s\tr1,[r2,0x2]"
+      },
+      {
+        "address": "0x333c36",
+        "bytes": "c9e1",
+        "instruction": "cmp_s\tr1,0x49"
+      },
+      {
+        "address": "0x333c38",
+        "bytes": "e07d",
+        "instruction": "jne_s\t[blink]"
+      },
+      {
+        "address": "0x333c3a",
+        "bytes": "038a",
+        "instruction": "ldb_s\tr0,[r2,0x3]"
+      },
+      {
+        "address": "0x333c3c",
+        "bytes": "7d200001",
+        "instruction": "seths\tr0,r0,0x4"
+      },
+      {
+        "address": "0x333c40",
+        "bytes": "e07f",
+        "instruction": "j_s.d\t[blink]"
+      },
+      {
+        "address": "0x333c42",
+        "bytes": "1b78",
+        "instruction": "asl_s\tr0,r0"
+      }
+    ],
+    "candidate_code_bytes": 32,
+    "candidate_pseudocode": "if record[0..2] != \"INI\": return 1; return record[3] >= 4 ? 2 : 0;",
+    "direct_caller": {
+      "from": "0x30ef5a",
+      "to": "0x333c24"
+    },
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3c24-candidate-001/001/validator.objdump.txt",
+      "sha256": "200686012b19633712d7e8be5589a490031cda5a1696a09eee5ad25f7493caf1"
+    },
+    "instruction_rows": 15,
+    "next_prologue": "0x333c44",
+    "package_span": [
+      203848,
+      203880
+    ],
+    "record3_offsets": [
+      202788,
+      202820
+    ],
+    "runtime_span": [
+      "0x333c24",
+      "0x333c44"
+    ],
+    "stock_sha256": "c96914378534140bbbfd1bc5f9cdf04d672671b411159d5cbc2ed0d942deaa3f"
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 0x333c24 INI header validator.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
