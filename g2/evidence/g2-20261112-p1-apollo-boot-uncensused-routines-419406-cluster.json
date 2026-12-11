@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Three uncensused locked bootloader routines in historical gaps around 0x00419406 and 0x00419546",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "rows": [
+    {
+      "address": "0x00419406",
+      "end_exclusive": "0x00419508",
+      "bytes": 258,
+      "sha256": "f697a4c6b3992ea78bc36a36ed812eba7b9347e71f3d1aa95e5784e4451e18ea",
+      "decoded_instructions": 108,
+      "entry": {
+        "bytes_hex": "70b5",
+        "mnemonic": "push",
+        "operands": "{r4, r5, r6, lr}"
+      },
+      "terminal_return": {
+        "address": "0x00419506",
+        "bytes_hex": "70bd",
+        "mnemonic": "pop",
+        "operands": "{r4, r5, r6, pc}"
+      }
+    },
+    {
+      "address": "0x00419546",
+      "end_exclusive": "0x0041965C",
+      "bytes": 278,
+      "sha256": "07b9684f8c3af4da0a4e09b7f0b44fe8603b676250e505307b623148d38feba8",
+      "decoded_instructions": 113,
+      "entry": {
+        "bytes_hex": "30b5",
+        "mnemonic": "push",
+        "operands": "{r4, r5, lr}"
+      },
+      "terminal_return": {
+        "address": "0x0041965A",
+        "bytes_hex": "30bd",
+        "mnemonic": "pop",
+        "operands": "{r4, r5, pc}"
+      }
+    },
+    {
+      "address": "0x0041965C",
+      "end_exclusive": "0x00419684",
+      "bytes": 40,
+      "sha256": "73dfaffcae66eb30a9cb1ddac90c5a2f310265191e8aa24645b163872764f36c",
+      "decoded_instructions": 18,
+      "entry": {
+        "bytes_hex": "80b5",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      "terminal_return": {
+        "address": "0x00419682",
+        "bytes_hex": "01bd",
+        "mnemonic": "pop",
+        "operands": "{r0, pc}"
+      }
+    }
+  ],
+  "newly_visible_direct_calls": [
+    {
+      "source": "0x004194F4",
+      "target": "0x0041965C",
+      "bytes_hex": "00f0b2f8"
+    },
+    {
+      "source": "0x0041966A",
+      "target": "0x00419406",
+      "bytes_hex": "fff7ccfe"
+    }
+  ],
+  "limits": [
+    "The direct edges are decoded from these newly recognized code spans and were absent from the historical-census-only BL survey.",
+    "Sequential disassembly and return boundaries support bounded code leads but do not establish complete control flow or runtime reachability.",
+    "Adjacent literal/data spans are outside this record; G1 admission and source C remain open."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
