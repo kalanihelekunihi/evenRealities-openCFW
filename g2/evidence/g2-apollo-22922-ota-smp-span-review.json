@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.9.22 Apollo OTA boot flag and SMP record function spans",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x0047F626",
+      "end": "0x0047F784",
+      "name": "OTA_FileSystemSetBootloaderFlag",
+      "confidence": "Inferred",
+      "stock_sha256": "8fc74fcf464f190653f4eaafa99a16048658c2a9ee7837b191f56748c5e732e2"
+    },
+    {
+      "start": "0x0047F784",
+      "end": "0x00480220",
+      "name": "PrintSmpDbRecord",
+      "confidence": "Inferred",
+      "stock_sha256": "04ea10b1827761b1cd2f428c121557ff03597534a225cef3fd2ef95946821e0c"
+    }
+  ],
+  "review": [
+    "The first body at 0x0047F626 has the same push, stack allocation, input save, and logging branch as 2.2.8.4 OTA_FileSystemSetBootloaderFlag at 0x00479720.",
+    "The second body at 0x0047F784 has the same push, stack allocation, indexed record lookup, and early branch as 2.2.8.4 PrintSmpDbRecord at 0x00479884. Its span reaches the next independently prologued function at 0x00480220.",
+    "The former start 0x0047F89C falls in the middle of a 32-bit BL at 0x0047F89A. 0x0047FBDA is an interior stack store, and 0x00480046 is the second halfword of a 32-bit load at 0x00480044. These are not independent function entries."
+  ],
+  "limits": [
+    "The function bodies changed and need complete semantic and pseudocode review.",
+    "This boundary correction does not establish complete C source, simulator boot, or hardware behavior."
+  ]
+}

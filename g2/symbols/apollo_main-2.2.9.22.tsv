@@ -1604,11 +1604,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0047F514	0x0047F518	4	littlefs_block_sync	g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004772C0	a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4
 0x0047F518	0x0047F56A	82	FUN_004795d0		Unverified	2.2.9.22: changed from 2.2.8.4 0x004795F4 sim 0.634	9b67aa1491cca49ee5b7aee4f193e15625f5573b29e76362a597b47ad73c87a4
 0x0047F56A	0x0047F626	188	_evenEraseAllBondInfo	first-party	Strong	2.2.9.22: changed-const from 2.2.8.4 0x00479664 sim 1.000	e49e8310c8e1b4d634d8ba9ae8b741b0337d58e2a23fd3248a29109cb5f50d4c
-0x0047F626	0x0047F784	350	FUN_0047978a		Unverified	2.2.9.22: changed from 2.2.8.4 0x0047978A sim 0.708	8fc74fcf464f190653f4eaafa99a16048658c2a9ee7837b191f56748c5e732e2
-0x0047F784	0x0047F89C	280	FUN_00479766		Unverified	2.2.9.22: changed from 2.2.8.4 0x00479884 sim 0.618	21fd2bb1cebf51536660578e0875f6e8cd8da7482f53c12cb0acb42354a17f73
-0x0047F89C	0x0047FBDA	830	FUN_0047f89c		Unverified	2.2.9.22: added (new-body)	36b8f50f71e1600c11be580cb02be4cb877cbbc3f07e530ab30553e531acfd2c
-0x0047FBDA	0x00480046	1132	PrintSmpDbRecord	first-party	Inferred	2.2.9.22: changed from 2.2.8.4 0x00479B12 sim 0.667	4746a1db38e37e7d56bd7f8864ca7ceade32f528fa9824177ff0da188e7f6c6c
-0x00480046	0x00480220	474	FUN_00480046		Unverified	2.2.9.22: added (new-body)	6cb0071bd78d7579965e7875080da74c6eae1e7064452398656c0e3eb413dd03
+0x0047F626	0x0047F784	350	OTA_FileSystemSetBootloaderFlag		Inferred	2.2.9.22: reviewed entry and adjacent-release control-flow match; internal false starts removed	8fc74fcf464f190653f4eaafa99a16048658c2a9ee7837b191f56748c5e732e2
+0x0047F784	0x00480220	2716	PrintSmpDbRecord		Inferred	2.2.9.22: reviewed entry and adjacent-release control-flow match; internal false starts removed	04ea10b1827761b1cd2f428c121557ff03597534a225cef3fd2ef95946821e0c
 0x00480220	0x004803B8	408	AppLoadResList	first-party	Inferred	2.2.9.22: changed from 2.2.8.4 0x0047A30C sim 0.851	9c13f487065a842e5ce5aee6ba8a4e71e9cb057e6658184895f443faccff0390
 0x004803B8	0x00480694	732	FUN_004803b8		Unverified	2.2.9.22: added (new-body)	5fb45f7a71a647ad51c4d6c32e7bc6eb9e7c60b9f3c4d73898c9ebb77e6441ba
 0x00480694	0x00480D00	1644	_CopyRecListFromNvmToRam	first-party	Inferred	2.2.9.22: changed from 2.2.8.4 0x0047A4F4 sim 0.850	7e5d25be37759eb74be236f396eff360e4ad5bc5d85244ce1a4f55555f8bd54d

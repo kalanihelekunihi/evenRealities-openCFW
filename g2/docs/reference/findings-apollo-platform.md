@@ -238,6 +238,13 @@ spans are `0x00479720..0x00479884` and
 earlier. Each includes its stock data tail up to the next prologue.
 [OTA and bond-record boundary review](../../evidence/g2-apollo-ota-bond-record-boundary-review.json)
 
+In 2.2.9.22, `OTA_FileSystemSetBootloaderFlag` begins at
+`0x0047F626` and `PrintSmpDbRecord` begins at `0x0047F784`.
+The latter runs through `0x00480220`; three intervening maintained
+starts were interior instructions, including two second halfwords
+of 32-bit Thumb instructions. Both semantic names remain inferred.
+[2.2.9.22 OTA and SMP span review](../../evidence/g2-apollo-22922-ota-smp-span-review.json)
+
 The broad PMIC callback region beginning at `0x005160C2` in
 2.2.7.14 resolves into five functions separated by two alignment
 gaps. The corresponding 2.2.8.4 starts are
