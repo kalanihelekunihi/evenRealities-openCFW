@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Bounded argument trace for the paired touch row-adapter byte copies at 0x85A6 and 0x895E",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "shared_shape": {
+    "callee": "0xAA2C byte-copy helper",
+    "entry_arguments": "r0 is a row address, r1 is the caller's buffer, r2 is a descriptor",
+    "guard": "descriptor byte +0x0D is zero and descriptor word +4 exceeds descriptor halfword +2",
+    "callback": "Load descriptor+0x1C, then call its +0x14 function pointer with r0=*(descriptor+0x1C), r1=row address minus its remainder modulo descriptor word +4, r2=descriptor word +4, r3=SP. The callback may write the 512-byte stack frame.",
+    "copy_source": "SP + (row address mod descriptor word +4), rounded down to a four-byte boundary",
+    "copy_destination": "incoming r1",
+    "copy_length": "unsigned descriptor halfword +2",
+    "stack_allocation_bytes": 512
+  },
+  "sites": [
+    {
+      "function": "0x8554 read row adapter",
+      "callsite": "0x85A6",
+      "callback_callsite": "0x8590",
+      "copy_instructions": ["0x8592 ldr r1, [r4, #4]", "0x8596 bl 0xA7CC", "0x859A movs r3, #3", "0x859C bics r1, r3", "0x859E ldrh r2, [r4, #2]", "0x85A0 add r1, r8", "0x85A2 movs r0, r1", "0x85A4 movs r1, r6", "0x85A6 bl 0xAA2C"],
+      "continuation": "0x85B0 calls 0x7EA4 with the stack frame"
+    },
+    {
+      "function": "0x890C write row adapter",
+      "callsite": "0x895E",
+      "callback_callsite": "0x8948",
+      "copy_instructions": ["0x894A ldr r1, [r4, #4]", "0x894E bl 0xA7CC", "0x8952 movs r3, #3", "0x8954 bics r1, r3", "0x8956 ldrh r2, [r4, #2]", "0x8958 add r1, r8", "0x895A movs r0, r1", "0x895C movs r1, r6", "0x895E bl 0xAA2C"],
+      "continuation": "0x8968 calls 0x7F08 with the stack frame"
+    }
+  ],
+  "limits": [
+    "The descriptor and its callback are runtime supplied; this trace does not fix a source interval in the stock image or prove callback behavior.",
+    "The observed instructions do not alone prove the descriptor halfword length and aligned offset fit inside the 512-byte stack frame.",
+    "Other callers, aliases, later uses, and nested-image exclusion remain unresolved. No canonical G1 admission is claimed."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
