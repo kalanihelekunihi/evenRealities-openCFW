@@ -1,0 +1,312 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "readelf_sha256": "99b3be92582bf77485f14dded3576773c558849455d46ac66a1816b1a642a80c",
+    "record0_sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee",
+    "stock_package_path": "g2/blobs/official/g2-2.2.6.10/firmware_ble_em9305.bin",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+    "vendor_elf_path": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/nvm_bootloader/nvm_bootloader_base_di04.elf",
+    "vendor_elf_sha256": "286ca30052bf25e0e869e72ee9e626e4ba4818c1506892c4a7ee08c5ffdad376"
+  },
+  "limits": [
+    "Vendor symbol names and executable section flags are identification leads; matching stock bytes support bounded code identity for ten slices only.",
+    "The stock entry and header scanner differ from the vendor ELF and cannot inherit its behavior or boundaries without stock-specific review.",
+    "The two-byte stock tail is outside the vendor executable section; a linear ARC decoder prints it as an instruction, but its role is not established by that decode.",
+    "No external boot-ROM selection, canonical classification review, full pseudocode, source completion or G1 pass is claimed."
+  ],
+  "result": {
+    "byte_identical_function_bytes": 60,
+    "byte_identical_rows": 10,
+    "different_bytes_in_named_functions": 83,
+    "divergent_rows": 2,
+    "functions": [
+      {
+        "byte_identical": false,
+        "different_bytes": 5,
+        "first_difference_relative": 4,
+        "runtime_span": [
+          "0x300000",
+          "0x30003e"
+        ],
+        "size": 62,
+        "stock_package_span": [
+          124,
+          186
+        ],
+        "stock_record_offsets": [
+          0,
+          62
+        ],
+        "stock_sha256": "39c858854e0d26096cf6e8f22a107951b6fbe1a7e9735b85dacd8ccae41926bf",
+        "vendor_sha256": "25692a47289a2d9178cb12b9c1acae9e5adeaf773a54c8497c3cb764494632fb",
+        "vendor_symbol": "nvm_bootloader"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x300040",
+          "0x300044"
+        ],
+        "size": 4,
+        "stock_package_span": [
+          188,
+          192
+        ],
+        "stock_record_offsets": [
+          64,
+          68
+        ],
+        "stock_sha256": "2a61f5a3daad6ebfe5cb9753262468d9f1f8a0c134965f75602e20a4b6d1dfd2",
+        "vendor_sha256": "2a61f5a3daad6ebfe5cb9753262468d9f1f8a0c134965f75602e20a4b6d1dfd2",
+        "vendor_symbol": "nvmbl_getEmHdr_EMCoreCRC"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x300044",
+          "0x30004e"
+        ],
+        "size": 10,
+        "stock_package_span": [
+          192,
+          202
+        ],
+        "stock_record_offsets": [
+          68,
+          78
+        ],
+        "stock_sha256": "a0bf12781d3248bb3787c3aee37c5bce2bf38e490dbf04b76512d6a65234aee3",
+        "vendor_sha256": "a0bf12781d3248bb3787c3aee37c5bce2bf38e490dbf04b76512d6a65234aee3",
+        "vendor_symbol": "nvmbl_getEmHdr_ExeAddress"
+      },
+      {
+        "byte_identical": false,
+        "different_bytes": 78,
+        "first_difference_relative": 2,
+        "runtime_span": [
+          "0x300050",
+          "0x3000b0"
+        ],
+        "size": 96,
+        "stock_package_span": [
+          204,
+          300
+        ],
+        "stock_record_offsets": [
+          80,
+          176
+        ],
+        "stock_sha256": "a6e093fabc19697059153dd35b7343b3a7576d0f44ee331d28f8b03146d039d1",
+        "vendor_sha256": "84954f62cb72bc0c900e82d2a2ea98da56f12b99a7812dbc443f7dbf1e1d6669",
+        "vendor_symbol": "nvmbl_getEmHdr_FindHdr"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x3000b0",
+          "0x3000b4"
+        ],
+        "size": 4,
+        "stock_package_span": [
+          300,
+          304
+        ],
+        "stock_record_offsets": [
+          176,
+          180
+        ],
+        "stock_sha256": "6af0e20b50a5ccaa00699b211529fb7c6e5e2c0ce9fd02e2fbaf101a3bc72d2e",
+        "vendor_sha256": "6af0e20b50a5ccaa00699b211529fb7c6e5e2c0ce9fd02e2fbaf101a3bc72d2e",
+        "vendor_symbol": "nvmbl_getEmHdr_FirmwareOptions"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x3000b4",
+          "0x3000b8"
+        ],
+        "size": 4,
+        "stock_package_span": [
+          304,
+          308
+        ],
+        "stock_record_offsets": [
+          180,
+          184
+        ],
+        "stock_sha256": "5ee1c0f8219fc7fd6d692675dd3e71e1e2c3dc2cf4d46c3c1f458b64682b3fb5",
+        "vendor_sha256": "5ee1c0f8219fc7fd6d692675dd3e71e1e2c3dc2cf4d46c3c1f458b64682b3fb5",
+        "vendor_symbol": "nvmbl_getEmHdr_FirmwareSize"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x3000b8",
+          "0x3000bc"
+        ],
+        "size": 4,
+        "stock_package_span": [
+          308,
+          312
+        ],
+        "stock_record_offsets": [
+          184,
+          188
+        ],
+        "stock_sha256": "c799b1a72589b834b486f863ef10751b641cc2910c428a4acad83da18043b9f7",
+        "vendor_sha256": "c799b1a72589b834b486f863ef10751b641cc2910c428a4acad83da18043b9f7",
+        "vendor_symbol": "nvmbl_getEmHdr_FirmwareVersion"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x3000bc",
+          "0x3000c0"
+        ],
+        "size": 4,
+        "stock_package_span": [
+          312,
+          316
+        ],
+        "stock_record_offsets": [
+          188,
+          192
+        ],
+        "stock_sha256": "2f3aa5ad6060586be3005399bb20065b578c16c6a2ce9623984bbbcb1932416e",
+        "vendor_sha256": "2f3aa5ad6060586be3005399bb20065b578c16c6a2ce9623984bbbcb1932416e",
+        "vendor_symbol": "nvmbl_getEmHdr_HdrVersion"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x3000c0",
+          "0x3000c4"
+        ],
+        "size": 4,
+        "stock_package_span": [
+          316,
+          320
+        ],
+        "stock_record_offsets": [
+          192,
+          196
+        ],
+        "stock_sha256": "6c3c058a0bfe5561dabbe1dc3830dd9e47075bfbad514502d66db528ac704628",
+        "vendor_sha256": "6c3c058a0bfe5561dabbe1dc3830dd9e47075bfbad514502d66db528ac704628",
+        "vendor_symbol": "nvmbl_getEmHdr_HdrVersionSize"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x3000c4",
+          "0x3000c8"
+        ],
+        "size": 4,
+        "stock_package_span": [
+          320,
+          324
+        ],
+        "stock_record_offsets": [
+          196,
+          200
+        ],
+        "stock_sha256": "a3fd49eb42310d243ebf7927471ac10437ad829ad864fdd8eb0f1ffa78459b00",
+        "vendor_sha256": "a3fd49eb42310d243ebf7927471ac10437ad829ad864fdd8eb0f1ffa78459b00",
+        "vendor_symbol": "nvmbl_getEmHdr_SectionCode"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x3000c8",
+          "0x3000cc"
+        ],
+        "size": 4,
+        "stock_package_span": [
+          324,
+          328
+        ],
+        "stock_record_offsets": [
+          200,
+          204
+        ],
+        "stock_sha256": "82e3de6d2eeac7626160915e02c66a995d420116cdc78e4cfd3d80623f20f0c7",
+        "vendor_sha256": "82e3de6d2eeac7626160915e02c66a995d420116cdc78e4cfd3d80623f20f0c7",
+        "vendor_symbol": "nvmbl_getEmHdr_SupportedVersion"
+      },
+      {
+        "byte_identical": true,
+        "different_bytes": 0,
+        "first_difference_relative": null,
+        "runtime_span": [
+          "0x3000cc",
+          "0x3000de"
+        ],
+        "size": 18,
+        "stock_package_span": [
+          328,
+          346
+        ],
+        "stock_record_offsets": [
+          204,
+          222
+        ],
+        "stock_sha256": "b4ea2d0719995716b85660690e522eee71cf8caf14090a557b2c09aa615aadf8",
+        "vendor_sha256": "b4ea2d0719995716b85660690e522eee71cf8caf14090a557b2c09aa615aadf8",
+        "vendor_symbol": "nvmbl_getEmHdr_VerifyFirmwarePayload"
+      }
+    ],
+    "vendor_function_rows": 12
+  },
+  "schema_version": 1,
+  "scope": "Address-aligned vendor DI04 ELF executable .nvm_bootloader symbols compared with locked stock EM9305 record 0.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "stock_record": {
+    "package_span": [
+      124,
+      348
+    ],
+    "runtime_span": [
+      "0x300000",
+      "0x3000e0"
+    ],
+    "sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee",
+    "size": 224,
+    "trailing_bytes": "ffff"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "vendor_section": {
+    "elf_file_span": [
+      212,
+      434
+    ],
+    "flags": "AX",
+    "name": ".nvm_bootloader",
+    "runtime_span": [
+      "0x300000",
+      "0x3000de"
+    ],
+    "sha256": "445b1fd8dd851b22e007d5d9e029f13e53473445f5cdd3e1f641ca225b6b473d",
+    "size": 222
+  }
+}
