@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Local source-context reconciliation of 731 Apollo bootloader heuristic pointer-pattern windows",
+  "locked_payload_sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+  "pointer_sweep": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "supporting_evidence": [
+    {
+      "path": "g2/evidence/g2-20261112-p1-apollo-boot-aligned-odd-window-reconciliation.json",
+      "sha256": "eb4f7b2ca41ad638d3eec7bcac0dd0d2d1ce8da8a3f1db5339b5c1f68e8fb65d"
+    },
+    {
+      "path": "g2/evidence/g2-20261112-p1-apollo-boot-even-residual-loads.json",
+      "sha256": "d34a7a2e0266082f2a5e1876ac03892bbc968db71b96bd8539d65bdbf406763b"
+    },
+    {
+      "path": "g2/evidence/g2-20261112-p1-apollo-boot-unaligned-window-partition.json",
+      "sha256": "ecbe1b2069039777b5267ba7ebe2d3f3bfbd60d63d1394433d44170fe4049b43"
+    },
+    {
+      "path": "g2/evidence/g2-20261112-p1-apollo-boot-unaligned-aligned-word-overlaps.json",
+      "sha256": "a4ce109ed1ee1cdf8ea0097ee6f6c63ed4c778d7959714441f12ab76e825e0d1"
+    },
+    {
+      "path": "g2/evidence/g2-20261112-p1-apollo-boot-window-3ff-overlap.json",
+      "sha256": "9a08b647f3cf94f7b4264bca82f0a26bb53b601adca5b996598d28a3492c996c"
+    }
+  ],
+  "prior_direct_text_reports": [
+    {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-text-literal-pointers-001/001/report.json",
+      "sha256": "af98d3a4a77b7f7d1310f94b1a4170511392ccb514b6847bbb7db9c129604793"
+    },
+    {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-text-literal-pointers-002/001/report.json",
+      "sha256": "8d2328547279e835649396cb465459fcf2b393df68196cb9c8e071a470afbc32"
+    }
+  ],
+  "counts": {
+    "total_windows": 731,
+    "aligned_odd": 203,
+    "aligned_even": 416,
+    "unaligned": 112,
+    "aligned_even_direct_text_literals": 317,
+    "aligned_even_other_direct_loaded_literals": 80,
+    "aligned_even_prior_special_words": 5,
+    "aligned_even_data_text_words": 13,
+    "aligned_even_dfu_data_word": 1,
+    "unaligned_instruction_ledger_full_overlap": 55,
+    "unaligned_compressed_initialization_source": 28,
+    "unaligned_cross_aligned_word_views": 28,
+    "unaligned_instruction_boundary_overlap": 1
+  },
+  "limits": [
+    "This partitions only the 731 candidates in the pinned heuristic sweep, not all pointer encodings or every byte of the image.",
+    "Source context does not settle target semantics, indirect consumers, nested executable transfers, or all remaining inventory items.",
+    "The instruction ledger and compressed-source partition are noncanonical inputs; no independent review or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
