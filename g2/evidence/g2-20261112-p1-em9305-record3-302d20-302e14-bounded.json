@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "Each stock ARC extent decodes contiguously to a return; the IRQ action callback and enter-mode lock call have checked targets.",
+    "Existing C source identifies the lock, IRQ, state query and mode entries. Three alignment NOPs are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "candidate_code_bytes_per_view": 238
+  },
+  "inputs": {
+    "controller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "query_source": {
+      "path": "g2/src/em9305/qpc-scheduler/sleep_queries.c",
+      "sha256": "102ac3b401c556c73c446497d4ab9185db6c3789ecbdd372c0e690a62411246e"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "sleep_mode_source": {
+      "path": "g2/src/em9305/qpc-scheduler/sleep_enter_mode.c",
+      "sha256": "20d12bb553ff321f500b2ded46eca9b19d463f5fd8fc1278fa6ba37a5f178f47"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 30,
+      "instruction_count": 11,
+      "record3_span": [
+        2336,
+        2366
+      ],
+      "role": "lock_update",
+      "runtime_span": [
+        "0x302d20",
+        "0x302d3e"
+      ],
+      "sha256": "1daa04e1d9772da5953acd27ea4155004e76e05c6276d637e81fc59fca000571"
+    },
+    {
+      "candidate_bytes": 64,
+      "instruction_count": 20,
+      "record3_span": [
+        2368,
+        2432
+      ],
+      "role": "cold_start_irq",
+      "runtime_span": [
+        "0x302d40",
+        "0x302d80"
+      ],
+      "sha256": "2fb4a0c61d78e789507ab67b57f51ee042d642799c2106ee3545edcd5c6e6786"
+    },
+    {
+      "candidate_bytes": 2,
+      "instruction_count": 1,
+      "record3_span": [
+        2432,
+        2434
+      ],
+      "role": "empty_return",
+      "runtime_span": [
+        "0x302d80",
+        "0x302d82"
+      ],
+      "sha256": "5c36fa627b751f9f87419f9e6ed40beb9a3bab13ac1b5ec7506a34d0eb630bc4"
+    },
+    {
+      "candidate_bytes": 96,
+      "instruction_count": 31,
+      "record3_span": [
+        2436,
+        2532
+      ],
+      "role": "irq_action",
+      "runtime_span": [
+        "0x302d84",
+        "0x302de4"
+      ],
+      "sha256": "89ed3c3a27bfbd67bcbaeab9a6813cef8557385e8e1279d7ce3ad4f8798ee213"
+    },
+    {
+      "candidate_bytes": 14,
+      "instruction_count": 4,
+      "record3_span": [
+        2532,
+        2546
+      ],
+      "role": "state_query",
+      "runtime_span": [
+        "0x302de4",
+        "0x302df2"
+      ],
+      "sha256": "f3e4698ec192f313f2483428b8070fecb1d2d3698d39595bf044041d0c8fde71"
+    },
+    {
+      "candidate_bytes": 32,
+      "instruction_count": 11,
+      "record3_span": [
+        2548,
+        2580
+      ],
+      "role": "enter_mode",
+      "runtime_span": [
+        "0x302df4",
+        "0x302e14"
+      ],
+      "sha256": "001650f286fb8b57068386edbb59bc0b3a80549bf854f66bae54a6bd784fbd5a"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
