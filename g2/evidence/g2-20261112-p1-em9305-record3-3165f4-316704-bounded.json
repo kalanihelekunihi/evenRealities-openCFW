@@ -1,0 +1,128 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 7,
+    "candidate_code_bytes_per_view": 266
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return paths; full pseudocode and runtime paths remain unreviewed.",
+    "Return and branch-tail paths are checked; inter-routine NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 28,
+      "instruction_count": 10,
+      "record3_span": [
+        82420,
+        82448
+      ],
+      "return_address": "0x31660e",
+      "runtime_span": [
+        "0x3165f4",
+        "0x316610"
+      ],
+      "sha256": "0a38d49e6a0935ebff92aecb1744966799fbde6e155c8399630cbddd1179c62d"
+    },
+    {
+      "candidate_bytes": 136,
+      "instruction_count": 47,
+      "record3_span": [
+        82448,
+        82584
+      ],
+      "return_address": "0x316660",
+      "runtime_span": [
+        "0x316610",
+        "0x316698"
+      ],
+      "sha256": "96d19483ff8b2f0501268f18e7939a78e694e6f42a1c1004dd55d5dfd7b98d4d"
+    },
+    {
+      "candidate_bytes": 6,
+      "instruction_count": 2,
+      "record3_span": [
+        82584,
+        82590
+      ],
+      "return_address": "0x316698",
+      "runtime_span": [
+        "0x316698",
+        "0x31669e"
+      ],
+      "sha256": "071d7d54335f19e8bff95fc57cb2b777a337b914cec9f8e466fc225ec6a8fef2"
+    },
+    {
+      "candidate_bytes": 26,
+      "instruction_count": 9,
+      "record3_span": [
+        82592,
+        82618
+      ],
+      "return_address": "0x3166b8",
+      "runtime_span": [
+        "0x3166a0",
+        "0x3166ba"
+      ],
+      "sha256": "7123ba15f9d4697b5f9324f2ff402b4f21e108bbb8faea93819e2680c1dd4a1e"
+    },
+    {
+      "candidate_bytes": 6,
+      "instruction_count": 2,
+      "record3_span": [
+        82620,
+        82626
+      ],
+      "return_address": "0x3166bc",
+      "runtime_span": [
+        "0x3166bc",
+        "0x3166c2"
+      ],
+      "sha256": "bb84f97f67e47d10ddf8cdfd41c1e331799cce392a6f95058f5f65a22931e8ae"
+    },
+    {
+      "candidate_bytes": 20,
+      "instruction_count": 7,
+      "record3_span": [
+        82628,
+        82648
+      ],
+      "return_address": "0x3166d6",
+      "runtime_span": [
+        "0x3166c4",
+        "0x3166d8"
+      ],
+      "sha256": "1e1635def25a54feef37898f1392ddcde8d1e9c90f36c87071736317fb283cb1"
+    },
+    {
+      "candidate_bytes": 44,
+      "instruction_count": 13,
+      "record3_span": [
+        82648,
+        82692
+      ],
+      "return_address": "0x316702",
+      "runtime_span": [
+        "0x3166d8",
+        "0x316704"
+      ],
+      "sha256": "1a107cd3dbd6e4969364542a669ce166dda03563841b44fd2966006f896cac83"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
