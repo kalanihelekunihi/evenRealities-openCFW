@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound direct-called Thumb routine missing from historical census in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "routine": {
+    "start": "0x00422DC6",
+    "end_exclusive": "0x00422E28",
+    "bytes": 98,
+    "sha256": "a8cfef03c32750c788e9226d7ed587f8c6e04a3a7202970f613c5737eb7a755a",
+    "sequential_thumb_mclass_instructions": 39,
+    "first_instruction": "0x00422DC6 push {r3, r4, r5, lr}",
+    "terminal_instruction": "0x00422E26 pop {r1, r4, r5, pc}",
+    "incoming_direct_bl_from_current_symbol_ranges": [
+      "0x0041F6AC"
+    ]
+  },
+  "limits": [
+    "The direct caller and exact body establish a bounded code entry; semantics and global call closure remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
