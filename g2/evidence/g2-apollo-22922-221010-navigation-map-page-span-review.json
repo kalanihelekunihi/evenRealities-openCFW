@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "Navigation map page function extent in stock 2.2.9.22 and 2.2.10.10",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "version": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "former_end": "0x0055F20E",
+      "map_page": {
+        "start": "0x0055E85C",
+        "end": "0x0055F640",
+        "return_at": "0x0055F622",
+        "stock_sha256": "39f4e0d1c70c69e55d0e744f916208d58733260dc0acc5f58d994afc0f58570e"
+      },
+      "next_entry": "0x0055F640"
+    },
+    {
+      "version": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "former_end": "0x00561B16",
+      "map_page": {
+        "start": "0x00561164",
+        "end": "0x00561F48",
+        "return_at": "0x00561F2A",
+        "stock_sha256": "8f8b0021d95615892a6ea243a7e9d17de7b212d7ce19ea694079b2943e589124"
+      },
+      "next_entry": "0x00561F48"
+    }
+  ],
+  "review": [
+    "The earlier maintained ends occur on ordinary movs instructions within the same map-page function.",
+    "A terminal pop to PC precedes the next Thumb push prologue, which defines the full function span.",
+    "The cross-release function extent is 3556 bytes in both releases."
+  ],
+  "limits": [
+    "Boundary correction does not imply complete function or pseudocode coverage."
+  ]
+}

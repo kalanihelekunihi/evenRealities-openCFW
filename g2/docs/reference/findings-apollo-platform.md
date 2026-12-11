@@ -593,6 +593,13 @@ functions. The second prologue is at `0x0055B870` and `0x0055E118`,
 respectively; both original rows crossed a terminal return and a new
 prologue. [FlashDB neighbor cross-release boundary review](../../evidence/g2-apollo-22922-221010-flashdb-neighbor-boundary-review.json)
 
+The navigation map-page function in both releases continues past its previous
+maintained end to a terminal return immediately before the next function.
+The corrected map-page span is 3,556 bytes in each stock image; the
+2.2.9.22 row that began at `0x0055F20E` was an interior entry and is now
+placed at its prologue, `0x0055F640`.
+[Navigation map-page cross-release span review](../../evidence/g2-apollo-22922-221010-navigation-map-page-span-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

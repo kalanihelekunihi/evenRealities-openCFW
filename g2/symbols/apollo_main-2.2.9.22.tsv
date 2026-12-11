@@ -5940,8 +5940,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0055E3E8	0x0055E538	336	navigation_ui_update_map_texts	g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_pages.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0054C14C	983cf4886c586f3210bbc7d5ee7f903633a07313c8d1d9a8af1ac81746e5d181
 0x0055E54C	0x0055E710	452	navigation_ui_create_calibrate_compass_page	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0054C2B4 sim 0.974	505d33831b64627ca98955b5ce995abd260c0303d00494627bf0fdfcf5e02088
 0x0055E710	0x0055E85C	332	FUN_0055e710		Unverified	2.2.9.22: added (new-body)	a3356f157dc4f2e91c863f09d49ea3aa6e5846bbd554327cf0b38c847ec636f4
-0x0055E85C	0x0055F20E	2482	navigation_ui_create_map_page	g2-navigation-ui	Inferred	2.2.9.22: changed from 2.2.8.4 0x0054C5C0 sim 0.826	d2cbf7a052bfc99cf5246dede699e41e4757fad6e91387f8936483bdd0d5a55a
-0x0055F20E	0x0055F704	1270	FUN_0055f20e		Unverified	2.2.9.22: added (new-body)	34d2aae8a3947661d641ad7ca404f628567042b160cdf406627ac0b9fb26f83c
+0x0055E85C	0x0055F640	3556	navigation_ui_create_map_page	g2-navigation-ui	Strong	2.2.9.22: reviewed full map-page body through terminal return and next prologue	39f4e0d1c70c69e55d0e744f916208d58733260dc0acc5f58d994afc0f58570e
+0x0055F640	0x0055F704	196	FUN_0055f640		Unverified	2.2.9.22: next function starts at reviewed Thumb prologue	f6b8e3ec06c8ab45354bc702edb2d07beb7e6d6d9e000fc313c7c54fea8b2b58
 0x0055F704	0x0055F7BC	184	navigation_ui_create_break_exit_page	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0054D378 sim 0.878	458d3dd3ced19c43d0fab005797d9fbfe8993d62e78e9a7cf5821132f9596192
 0x0055F7BC	0x0055F880	196	navigation_ui_create_none_location_list_page	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0054D440 sim 0.948	2193b19424f48ae532d140db5d1e40164bad65397622f341f2362294e3ae8ae4
 0x0055F880	0x0055F898	24	FUN_0055f880		Unverified	2.2.9.22: added (new-body)	878289a9b90cec8f888d1c942673a20d41b3c206e3297e5953d904c4a74de95c

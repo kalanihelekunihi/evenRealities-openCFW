@@ -6001,7 +6001,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00560CB0	0x00560E40	400	navigation_ui_update_map_texts	g2/src/apollo-main/ui/a-48-navigation-ui/navigation_ui_pages.c	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055E3E8 sim 0.900	36fa01eaa4429436e0435951b83d30bcedf572263baeec4f0e95fc566e55388c
 0x00560E40	0x00560FB8	376	navigation_ui_create_calibrate_compass_page	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055E54C sim 0.907	a6074a06488560202e3a85319b720f194e2cf44ee1f41150ade7ddda5ac40508
 0x00560FB8	0x00561164	428	FUN_0055e710		Unverified	2.2.10.10: changed from 2.2.9.22 0x0055E710 sim 0.778	af793c166c442ea84ffa684dc2f4ef15d1593c4edd99f7d5b144658ae9c8c9fb
-0x00561164	0x00561B16	2482	navigation_ui_create_map_page	g2-navigation-ui	Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x0055E85C	fc9f6f43020ea40820195a891efe29ce37562a30d487ab196424b86fb3cde923
+0x00561164	0x00561F48	3556	navigation_ui_create_map_page	g2-navigation-ui	Strong	2.2.10.10: reviewed full map-page body through terminal return and next prologue	8f8b0021d95615892a6ea243a7e9d17de7b212d7ce19ea694079b2943e589124
 0x00561F48	0x0056200C	196	FUN_00561f48		Unverified	2.2.10.10: added (new-body)	d5a37b67e1f102de3e87ac7ba903f007719fc714ddf5a24fbccfffd41fb9ee8d
 0x0056200C	0x005620C4	184	navigation_ui_create_break_exit_page	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055F704 sim 1.000	580464b4a98e3e2c3fe5edfc74216b07b955d38f93d2efb5fe3f72a9ae81dfa6
 0x005620C4	0x005621A0	220	navigation_ui_create_none_location_list_page	g2-navigation-ui	Inferred	2.2.10.10: changed from 2.2.9.22 0x0055F7BC sim 0.907	58c2cc16209b55f7bc1442c756d3d15834eb1a64f44d4678d7d1bc027f570b69
