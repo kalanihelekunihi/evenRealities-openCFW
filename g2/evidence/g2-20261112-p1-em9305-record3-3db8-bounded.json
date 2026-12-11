@@ -1,0 +1,102 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x333db8",
+      "--stop-address=0x333dcc",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "Calling convention and runtime selection are not independently reviewed.",
+    "Complete record-3 coverage, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x333db8",
+        "bytes": "0818800f3300443c",
+        "instruction": "st\t0x333c44,[r0,8]"
+      },
+      {
+        "address": "0x333dc0",
+        "bytes": "e07f",
+        "instruction": "j_s.d\t[blink]"
+      },
+      {
+        "address": "0x333dc2",
+        "bytes": "08d8",
+        "instruction": "mov_s\tr0,0x8"
+      },
+      {
+        "address": "0x333dc4",
+        "bytes": "0c70",
+        "instruction": "mov_s\tr0,0"
+      },
+      {
+        "address": "0x333dc6",
+        "bytes": "95042ff0",
+        "instruction": "b.d\t-129900\t;0x314258"
+      },
+      {
+        "address": "0x333dca",
+        "bytes": "2c72",
+        "instruction": "mov_s\tr1,2"
+      }
+    ],
+    "candidate_code_bytes": 20,
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3db8-candidate-001/001/veneers.objdump.txt",
+      "sha256": "df838b74dfc0c5b8d3158df0b142edb489a4a21524e690d9eed31e9084740bc6"
+    },
+    "instruction_rows": 6,
+    "package_span": [
+      204252,
+      204272
+    ],
+    "record3_offsets": [
+      203192,
+      203212
+    ],
+    "runtime_span": [
+      "0x333db8",
+      "0x333dcc"
+    ],
+    "stock_sha256": "191407cdd4b1c3a044a21e3fd46e989dc50762c045c72f128466e6f584d33947",
+    "subspans": [
+      {
+        "candidate_code_bytes": 12,
+        "observation": "Store callback address 0x333c44 at argument+8; return 8 in delay slot.",
+        "runtime_span": [
+          "0x333db8",
+          "0x333dc4"
+        ]
+      },
+      {
+        "candidate_code_bytes": 8,
+        "observation": "Set first argument to zero and branch with second argument 2 to 0x314258.",
+        "runtime_span": [
+          "0x333dc4",
+          "0x333dcc"
+        ]
+      }
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 adjacent 0x333db8 callback setter and 0x333dc4 forwarding veneer.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

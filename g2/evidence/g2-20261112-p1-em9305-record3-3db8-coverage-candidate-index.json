@@ -1,0 +1,46 @@
+{
+  "artifacts": {
+    "bounded_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3db8-bounded.json",
+      "sha256": "3daf531ad18c65ad692e605488217713d12d04ea9c39f9f0f65a46b11c1dfb58"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-051/001/classify.py",
+      "sha256": "291eef235c31b26e4a0f357cde1ba4cda8b240efad6f3ca54a641e70dd9352ae"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-051/001/coverage-draft.jsonl",
+      "sha256": "8cce65ea97781d8b746f138ee0317f1d167dad6eec70d2619f5d23a8a1723b5b"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-051/001/receipt.json",
+      "sha256": "94d2fa26d8c1dd73ec641ca71ee2ddf4fca4b795c5e86797e30c825f5ebfaea0"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3db8-candidate-001/001/reproduce.py",
+      "sha256": "555b5d6923a75ac579bf1d1c37d428554ec612d1e8768f40332c779651ff2ccf"
+    },
+    "veneers.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3db8-candidate-001/001/veneers.objdump.txt",
+      "sha256": "df838b74dfc0c5b8d3158df0b142edb489a4a21524e690d9eed31e9084740bc6"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 20,
+    "coverage_rows": 283,
+    "instruction_rows": 6,
+    "record3_candidate_code_bytes_total": 2476
+  },
+  "limits": [
+    "Calling convention, runtime selection and independent classification remain open.",
+    "Complete record-3 coverage, canonical admission and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 0x333db8 two veneers and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
