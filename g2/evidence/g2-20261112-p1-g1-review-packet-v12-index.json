@@ -1,0 +1,57 @@
+{
+  "artifacts": {
+    "analysis-plan-review-draft.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-012/001/analysis-plan-review-draft.json",
+      "sha256": "8700f2ec49f2068b25c580a3911503af9abf4cd835dc7e5fe73f487253314887"
+    },
+    "assemble.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-012/001/assemble.py",
+      "sha256": "39e1b720abe695edba6c28394ce691a909382076ce19d67319c14852d75cfec2"
+    },
+    "coverage-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-012/001/coverage-review-draft.jsonl",
+      "sha256": "62293b63ba7f239c4a8c7dc0ecba61d7b7f6a864965be5185ece7cb6b46c1a6b"
+    },
+    "discovery-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-012/001/discovery-review-draft.jsonl",
+      "sha256": "a8fc42b0f078c6ee787508ffca9a5dee92fc1b4040350c5e6d628afdb44dd11c"
+    },
+    "images-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-012/001/images-review-draft.jsonl",
+      "sha256": "bf31a6a7a557933a4837c0d08dd66c9bd0476266d771e5848e5cc03a436b3574"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-012/001/report.json",
+      "sha256": "c99e65a618b951bd34776f5a696773736e6f4978021a7ce9eeddc6256d2676b5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_evidence_refs_checked": 858,
+    "coverage_rows": 177,
+    "discovery_rows": 6,
+    "image_rows": 33,
+    "payload_plans": 6,
+    "plan_top_input_pins_checked": 36,
+    "reserved_unique_review_ids": 264
+  },
+  "invariants": {
+    "image_and_plan_drafts_byte_identical_to_packet_011": true,
+    "record1_candidate_code_bytes_per_view": 626,
+    "record1_candidate_padding_bytes_per_view": 18,
+    "record1_container_bytes_per_view": 12,
+    "record2_candidate_partition_bytes": 56
+  },
+  "limits": [
+    "Reserved IDs are not independent reviews or authenticated identities.",
+    "Candidate classifications await independent current-campaign review.",
+    "Seven discovery items remain unresolved; no trusted registry, canonical inventory or G1 receipt."
+  ],
+  "schema_version": 1,
+  "scope": "Fixed noncanonical G1 review packet 012 with EM9305 record-2 FHDR and entry partition.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
