@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Classify the aligned even-valued 0x00410000 literal as the bootloader vector-base write",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "function": {
+    "entry": "0x00432910",
+    "end_exclusive": "0x0043291A",
+    "bytes_hex": "06480749086001207047",
+    "sha256": "bee8bcf07546d7e7b549b10cfe4fc3c6519a6a49dc357d32179df469f5a8e36c",
+    "symbol": "vector_table_relocate_432910",
+    "instructions": [
+      {"address": "0x00432910", "operation": "LDR R0, [PC, #0x18]", "literal_address": "0x0043292C", "literal_word": "0x00410000"},
+      {"address": "0x00432912", "operation": "LDR R1, [PC, #0x1C]", "literal_address": "0x00432930", "literal_word": "0xE000ED08"},
+      {"address": "0x00432914", "operation": "STR R0, [R1]"}
+    ]
+  },
+  "literal_pair": {
+    "address": "0x0043292C",
+    "end_exclusive": "0x00432934",
+    "bytes_hex": "0000410008ed00e0",
+    "sha256": "b5f764d2b9f69c9fd59481ded2d9978f9f95160247c90cdb26414dd6d2645c48"
+  },
+  "interpretation": "The routine writes the bootloader image base 0x00410000 to register 0xE000ED08 (VTOR); this pointer-pattern hit names a vector base, not an additional image.",
+  "limits": [
+    "The static write does not establish every later vector-base change or complete nested-image discovery.",
+    "No canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
