@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Eight aligned odd case flash pointers to stock Thumb code starts absent from the historical function-entry census",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_box.raw.bin",
+    "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/case/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "5447649e214aaf10cbe916d3474dcdfbece16a0570d3d243dc9e34e64ed39ab7"
+  },
+  "rows": [
+    {
+      "pointer_source_raw_offset": 348,
+      "pointer_source_runtime_address": "0x0800015C",
+      "pointer_word_hex": "0x080000B9",
+      "code_start": "0x080000B8",
+      "code_end_exclusive": "0x080000C0",
+      "code_bytes": 8,
+      "code_sha256": "12cc396322f89fdafb8570c0c654be1627bf8d06cd63deaeb16027390020a21b",
+      "boundary_kind": "startup_prefix_falls_into_existing_c0",
+      "first_instruction": {
+        "bytes_hex": "0348",
+        "mnemonic": "ldr",
+        "operands": "r0, [pc, #0xc]"
+      },
+      "last_instruction": {
+        "address": "0x080000BC",
+        "bytes_hex": "00f0d8f8",
+        "mnemonic": "bl",
+        "operands": "#0x8000270"
+      }
+    },
+    {
+      "pointer_source_raw_offset": 43756,
+      "pointer_source_runtime_address": "0x0800AAEC",
+      "pointer_word_hex": "0x08008559",
+      "code_start": "0x08008558",
+      "code_end_exclusive": "0x0800856C",
+      "code_bytes": 20,
+      "code_sha256": "dd0885282ed03a1bc6aeda377fb159c7a9747127315963f671d9a43ed62eac6a",
+      "boundary_kind": "return",
+      "first_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "last_instruction": {
+        "address": "0x0800856A",
+        "bytes_hex": "10bd",
+        "mnemonic": "pop",
+        "operands": "{r4, pc}"
+      }
+    },
+    {
+      "pointer_source_raw_offset": 37256,
+      "pointer_source_runtime_address": "0x08009188",
+      "pointer_word_hex": "0x0800A381",
+      "code_start": "0x0800A380",
+      "code_end_exclusive": "0x0800A392",
+      "code_bytes": 18,
+      "code_sha256": "0c76734c017dc3fc940ee6766a27ee396321f04291b7a647c2e4f0d83966533a",
+      "boundary_kind": "return_before_literal_pool",
+      "first_instruction": {
+        "bytes_hex": "13b5",
+        "mnemonic": "push",
+        "operands": "{r0, r1, r4, lr}"
+      },
+      "last_instruction": {
+        "address": "0x0800A390",
+        "bytes_hex": "1cbd",
+        "mnemonic": "pop",
+        "operands": "{r2, r3, r4, pc}"
+      }
+    },
+    {
+      "pointer_source_raw_offset": 49904,
+      "pointer_source_runtime_address": "0x0800C2F0",
+      "pointer_word_hex": "0x0800AE5D",
+      "code_start": "0x0800AE5C",
+      "code_end_exclusive": "0x0800AE6E",
+      "code_bytes": 18,
+      "code_sha256": "ccc0f9d866609428d8168d62c40f47c87e237948d257b32f071fc1004bb419ac",
+      "boundary_kind": "backward_loop_before_data",
+      "first_instruction": {
+        "bytes_hex": "044c",
+        "mnemonic": "ldr",
+        "operands": "r4, [pc, #0x10]"
+      },
+      "last_instruction": {
+        "address": "0x0800AE6C",
+        "bytes_hex": "f7e7",
+        "mnemonic": "b",
+        "operands": "#0x800ae5e"
+      }
+    },
+    {
+      "pointer_source_raw_offset": 46300,
+      "pointer_source_runtime_address": "0x0800B4DC",
+      "pointer_word_hex": "0x0800B31D",
+      "code_start": "0x0800B31C",
+      "code_end_exclusive": "0x0800B32C",
+      "code_bytes": 16,
+      "code_sha256": "c6f2dc43f5859a55a680ef35cbef5e78e1e0fbfb82ea33566912ba6ee7680cea",
+      "boundary_kind": "branching_terminal_loops_before_literal",
+      "first_instruction": {
+        "bytes_hex": "0348",
+        "mnemonic": "ldr",
+        "operands": "r0, [pc, #0xc]"
+      },
+      "last_instruction": {
+        "address": "0x0800B32A",
+        "bytes_hex": "fee7",
+        "mnemonic": "b",
+        "operands": "#0x800b32a"
+      }
+    },
+    {
+      "pointer_source_raw_offset": 52604,
+      "pointer_source_runtime_address": "0x0800CD7C",
+      "pointer_word_hex": "0x0800B361",
+      "code_start": "0x0800B360",
+      "code_end_exclusive": "0x0800B374",
+      "code_bytes": 20,
+      "code_sha256": "4b209db84783edeedfede4f42f3d2b9410d7eac3db8d4dc766cae9cebc44f131",
+      "boundary_kind": "backward_loop",
+      "first_instruction": {
+        "bytes_hex": "82b0",
+        "mnemonic": "sub",
+        "operands": "sp, #8"
+      },
+      "last_instruction": {
+        "address": "0x0800B372",
+        "bytes_hex": "f6e7",
+        "mnemonic": "b",
+        "operands": "#0x800b362"
+      }
+    },
+    {
+      "pointer_source_raw_offset": 50312,
+      "pointer_source_runtime_address": "0x0800C488",
+      "pointer_word_hex": "0x0800BF85",
+      "code_start": "0x0800BF84",
+      "code_end_exclusive": "0x0800BF8C",
+      "code_bytes": 8,
+      "code_sha256": "38baa74ce2a5a44e6bc4a7a27965487b6688f357aa20c988a1478ead5081d511",
+      "boundary_kind": "return",
+      "first_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "last_instruction": {
+        "address": "0x0800BF8A",
+        "bytes_hex": "10bd",
+        "mnemonic": "pop",
+        "operands": "{r4, pc}"
+      }
+    },
+    {
+      "pointer_source_raw_offset": 50552,
+      "pointer_source_runtime_address": "0x0800C578",
+      "pointer_word_hex": "0x0800BF8D",
+      "code_start": "0x0800BF8C",
+      "code_end_exclusive": "0x0800BF94",
+      "code_bytes": 8,
+      "code_sha256": "06aa7c9d61770d1d5178b852307a42d0779e30cb82c2cbc8dea77581ffe72dea",
+      "boundary_kind": "return",
+      "first_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "last_instruction": {
+        "address": "0x0800BF92",
+        "bytes_hex": "10bd",
+        "mnemonic": "pop",
+        "operands": "{r4, pc}"
+      }
+    }
+  ],
+  "counts": {
+    "pointer_code_starts": 8,
+    "standalone_bounded_regions": 7,
+    "startup_prefix_into_existing_c0": 1
+  },
+  "limits": [
+    "The startup prefix at 0x080000B8 falls into the existing 0x080000C0 census entry and is not a separate complete function.",
+    "Loop and return boundaries are stock-byte local bounds. Callers, global dataflow and executable-image discovery remain incomplete.",
+    "No canonical census or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
