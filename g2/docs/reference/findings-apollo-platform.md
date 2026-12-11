@@ -415,6 +415,14 @@ inferred names. Short inter-function bytes are excluded from these
 spans and remain unclassified.
 [2.2.9.22 BLE link, watch, and security review](../../evidence/g2-apollo-22922-ble-diag-link-watch-security-review.json)
 
+Thirteen distinct GATT, ring-scan, and stall functions occupy
+`0x004CCB24..0x004CD018`. The maintained table omitted three,
+mislabeled the GATT discovery start as `appBleStart`, and grouped
+others into broad rows. Twelve map to prior-release functions; the
+new `0x004CCC38` body remains unnamed and changed bodies need
+semantic review.
+[2.2.9.22 BLE GATT and stall review](../../evidence/g2-apollo-22922-ble-diag-gatt-stall-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`

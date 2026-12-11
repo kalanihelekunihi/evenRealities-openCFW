@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "scope": "Thirteen stock 2.2.9.22 Apollo BLE diagnostic GATT, ring-scan, and stall function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "superseded_rows": [
+    {
+      "start": "0x004CCB48",
+      "end": "0x004CCB7C",
+      "name": "appBleStart"
+    },
+    {
+      "start": "0x004CCB7C",
+      "end": "0x004CCE40",
+      "name": "FUN_004ccb7c"
+    },
+    {
+      "start": "0x004CCE5E",
+      "end": "0x004CD018",
+      "name": "FUN_004cce5e"
+    }
+  ],
+  "functions": [
+    {
+      "start": "0x004CCB24",
+      "end": "0x004CCB48",
+      "name": "ble_diag_slave_event",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA642",
+      "stock_sha256": "607ce491757ba6193e8b787478d1ae6431693e88c4ef87ca35e6f8434849ee3e"
+    },
+    {
+      "start": "0x004CCB48",
+      "end": "0x004CCB7C",
+      "name": "ble_diag_gatt_disc_start",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: changed-const from 2.2.8.4 0x004BA666 sim 0.889",
+      "stock_sha256": "acdfa611b37a2c2a6f0228f2ed3be263d9affe52d1a2ae91888d7805304ec8a5"
+    },
+    {
+      "start": "0x004CCB7C",
+      "end": "0x004CCBFC",
+      "name": "ble_diag_gatt_disc_fail",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: changed-const from 2.2.8.4 0x004BA692 sim 0.948",
+      "stock_sha256": "465e9cd42dfe1c4459e5265bd01e0399aff511acc414cb384f84033e1aec96ce"
+    },
+    {
+      "start": "0x004CCBFC",
+      "end": "0x004CCC38",
+      "name": "ble_diag_gatt_cccd_write",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA708 sim 0.913",
+      "stock_sha256": "b0cb4a92631e820107c5995baee20e1aebe918cbb3ac628859eef5493ce3a581"
+    },
+    {
+      "start": "0x004CCC38",
+      "end": "0x004CCC66",
+      "name": "FUN_004ccc38",
+      "confidence": "Unverified",
+      "adjacent_release_match": "2.2.9.22: added (new-body)",
+      "stock_sha256": "d0e064cd96d507834da7a8f6f4be23d776e2436ebabea0e64b2e4084a12c7d91"
+    },
+    {
+      "start": "0x004CCC66",
+      "end": "0x004CCCB8",
+      "name": "ble_diag_gatt_rx",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA74C sim 0.852",
+      "stock_sha256": "190efb1f6c3130b0dd4d5c02431d6f9cb0bbebc9063d5ed8e758a7f94def1351"
+    },
+    {
+      "start": "0x004CCCB8",
+      "end": "0x004CCD50",
+      "name": "ble_diag_gatt_error",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: changed-const from 2.2.8.4 0x004BA79C sim 0.975",
+      "stock_sha256": "1ee7cfb28bb82f49dacb1382ae5e5f969297722872b2b676198fd35f3248c7ff"
+    },
+    {
+      "start": "0x004CCD50",
+      "end": "0x004CCD84",
+      "name": "ble_diag_ring_scan_start",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA82E sim 0.735",
+      "stock_sha256": "444db953e2c0c4b17cfec7f1e5570233a1b4632ed160befe13aecb8125427099"
+    },
+    {
+      "start": "0x004CCD84",
+      "end": "0x004CCE40",
+      "name": "ble_diag_ring_scan_stop",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA864 sim 0.973",
+      "stock_sha256": "1bb2aaed93da4bc8ae4882ea95acd2f37afbd6754a4c0ef712f06772065c4135"
+    },
+    {
+      "start": "0x004CCE40",
+      "end": "0x004CCE50",
+      "name": "ble_diag_stall_pack",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA924",
+      "stock_sha256": "5253485c728919595e5a0b78b2354dbb964f271d59b7e1832be3765298a982ce"
+    },
+    {
+      "start": "0x004CCE50",
+      "end": "0x004CCE5E",
+      "name": "ble_diag_stall_tag",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BA934",
+      "stock_sha256": "a89f1414680225245b956e961b3ddad8f442a653b99e57d9853397b48423c327"
+    },
+    {
+      "start": "0x004CCE5E",
+      "end": "0x004CCE9C",
+      "name": "ble_diag_stall_count",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA942 sim 0.821",
+      "stock_sha256": "e2095e89e3250bc40524c5eba11c193dc5a04cc3009b415cd99648aaaa1b7f25"
+    },
+    {
+      "start": "0x004CCE9C",
+      "end": "0x004CD018",
+      "name": "ble_diag_stall_begin",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA98C sim 0.994",
+      "stock_sha256": "e9f085eac93fb07951498b107c7740d04b79153e5cfd4cc87d1f7b4079038f4b"
+    }
+  ],
+  "review": [
+    "The maintained table omitted the slave-event and two short stall helpers, mislabeled the GATT discovery start as appBleStart, and grouped other distinct functions into two broad rows.",
+    "Version-diff mapping aligns twelve functions with prior-release spans; the new 0x004CCC38 body remains unnamed. Several mapped bodies changed and retain inferred semantics.",
+    "The replacement spans are contiguous from 0x004CCB24 through 0x004CD018; their individual stock digests are recorded."
+  ],
+  "limits": [
+    "Changed GATT, ring-scan, and stall function behavior and the new helper need full semantic review.",
+    "This boundary correction does not establish complete pseudocode, C source, simulator boot, or hardware behavior."
+  ]
+}

@@ -3271,9 +3271,19 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CCA68	0x004CCA96	46	ble_diag_bond_cleared	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA59E	4b5ef060061a17d2df2460b65f11d367c9d9707e2c2bd6633b955fd0e74cb3e8
 0x004CCAA0	0x004CCAFE	94	ble_diag_bond_nvm_fail	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA5CC	91100b91dfc9c5e0c607260edb45b58cf698f09b4ebfcef06f9a434388ae1049
 0x004CCB08	0x004CCB20	24	ble_diag_bond_nvm_write	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA62A	10ee3dc0673e61bad4d78f3df84e88c8f7df383316f364075658a34aff640569
-0x004CCB48	0x004CCB7C	52	appBleStart	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC2FC sim 0.513	acdfa611b37a2c2a6f0228f2ed3be263d9affe52d1a2ae91888d7805304ec8a5
-0x004CCB7C	0x004CCE40	708	FUN_004ccb7c		Unverified	2.2.9.22: added (new-body)	7902a97fcb91101820240502139d833c762fd1268956fb89f9014f636ebad4fd
-0x004CCE5E	0x004CD018	442	FUN_004cce5e		Unverified	2.2.9.22: added (new-body)	6c270d6c8ef41180d565e62d37712eaf2a95af07a938cc8cbf65ef1c942c8079
+0x004CCB24	0x004CCB48	36	ble_diag_slave_event	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA642	607ce491757ba6193e8b787478d1ae6431693e88c4ef87ca35e6f8434849ee3e
+0x004CCB48	0x004CCB7C	52	ble_diag_gatt_disc_start	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: changed-const from 2.2.8.4 0x004BA666 sim 0.889	acdfa611b37a2c2a6f0228f2ed3be263d9affe52d1a2ae91888d7805304ec8a5
+0x004CCB7C	0x004CCBFC	128	ble_diag_gatt_disc_fail	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: changed-const from 2.2.8.4 0x004BA692 sim 0.948	465e9cd42dfe1c4459e5265bd01e0399aff511acc414cb384f84033e1aec96ce
+0x004CCBFC	0x004CCC38	60	ble_diag_gatt_cccd_write	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA708 sim 0.913	b0cb4a92631e820107c5995baee20e1aebe918cbb3ac628859eef5493ce3a581
+0x004CCC38	0x004CCC66	46	FUN_004ccc38		Unverified	2.2.9.22: added (new-body)	d0e064cd96d507834da7a8f6f4be23d776e2436ebabea0e64b2e4084a12c7d91
+0x004CCC66	0x004CCCB8	82	ble_diag_gatt_rx	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA74C sim 0.852	190efb1f6c3130b0dd4d5c02431d6f9cb0bbebc9063d5ed8e758a7f94def1351
+0x004CCCB8	0x004CCD50	152	ble_diag_gatt_error	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: changed-const from 2.2.8.4 0x004BA79C sim 0.975	1ee7cfb28bb82f49dacb1382ae5e5f969297722872b2b676198fd35f3248c7ff
+0x004CCD50	0x004CCD84	52	ble_diag_ring_scan_start	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA82E sim 0.735	444db953e2c0c4b17cfec7f1e5570233a1b4632ed160befe13aecb8125427099
+0x004CCD84	0x004CCE40	188	ble_diag_ring_scan_stop	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA864 sim 0.973	1bb2aaed93da4bc8ae4882ea95acd2f37afbd6754a4c0ef712f06772065c4135
+0x004CCE40	0x004CCE50	16	ble_diag_stall_pack	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA924	5253485c728919595e5a0b78b2354dbb964f271d59b7e1832be3765298a982ce
+0x004CCE50	0x004CCE5E	14	ble_diag_stall_tag	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA934	a89f1414680225245b956e961b3ddad8f442a653b99e57d9853397b48423c327
+0x004CCE5E	0x004CCE9C	62	ble_diag_stall_count	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA942 sim 0.821	e2095e89e3250bc40524c5eba11c193dc5a04cc3009b415cd99648aaaa1b7f25
+0x004CCE9C	0x004CD018	380	ble_diag_stall_begin	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA98C sim 0.994	e9f085eac93fb07951498b107c7740d04b79153e5cfd4cc87d1f7b4079038f4b
 0x004CD154	0x004CD784	1584	FUN_004cd154		Unverified	2.2.9.22: added (new-body)	cc903885ab81b20fca8d502077dc138325b37b26bae09b8677124a409c27beaa
 0x004CD784	0x004CD7C4	64	dmAdvConfig	packetcraft-cordio-dm-adv-leg	Strong	2.2.9.22: moved from 2.2.8.4 0x004BDC7C	2a11bd35576b295575226911200fe0f3efa0ec58c7ff0dceebc62b7d594d5229
 0x004CD7C4	0x004CE16C	2472	FUN_004cd7c4		Unverified	2.2.9.22: added (new-body)	f0c19b015b960333b70fd6e3b0e15d7d992860d097e8ffcad4735f6c50123445
