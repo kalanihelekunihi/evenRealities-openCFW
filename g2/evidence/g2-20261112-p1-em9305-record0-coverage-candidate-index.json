@@ -1,0 +1,38 @@
+{
+  "artifacts": {
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-018/001/coverage-draft.jsonl",
+      "sha256": "0510a3f66c1f4559cdd1d1c26ea6713f4f7283dcad853802e25fe108223ea151"
+    },
+    "producer_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-018/001/receipt.json",
+      "sha256": "d2445d5c2d4a3ec85502fc66df129b3fbf4c64af5acb0b710f93471b98a113f1"
+    },
+    "producer_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-018/001/classify.py",
+      "sha256": "0452407919a50a4e28b07f8064ece76e7fe3424f45c6373e6466d616ff79ab71"
+    },
+    "vendor_boundary": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record0-vendor-boundary.json",
+      "sha256": "86fe8fbde2ee38b65181554d6fa57c6d04950413584a9d88a52594356d3a2f22"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 135,
+    "new_code_bytes_per_view": 60,
+    "unknown_image_bytes": 5671305,
+    "unknown_payload_bytes": 4176655
+  },
+  "limits": [
+    "Classification review pending; G1 packet 002 remains pinned to prior 127-row draft.",
+    "No canonical admission, external boot-ROM execution claim, complete pseudocode, or C implementation."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-0 exact vendor-byte coverage draft for later independent classification review.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
