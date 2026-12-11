@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Thirteen unaligned boot pointer-pattern windows that cross aligned 32-bit data words",
+  "locked_payload_sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+  "pointer_sweep_sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1",
+  "groups": {
+    "mmio_literal_words": 2,
+    "descriptor_numeric_records": 3,
+    "aligned_numeric_pairs": 8
+  },
+  "rows": [
+    {
+      "source_raw_offset": 71033,
+      "window_runtime_address": "0x00421579",
+      "group": "mmio_literal_words",
+      "heuristic_pointer_word_hex": "0x00420040",
+      "aligned_left_address": "0x00421578",
+      "aligned_left_word_hex": "0x42004000",
+      "aligned_right_address": "0x0042157C",
+      "aligned_right_word_hex": "0x42006000",
+      "overlap_bytes_hex": "40004200"
+    },
+    {
+      "source_raw_offset": 71037,
+      "window_runtime_address": "0x0042157D",
+      "group": "mmio_literal_words",
+      "heuristic_pointer_word_hex": "0x00420060",
+      "aligned_left_address": "0x0042157C",
+      "aligned_left_word_hex": "0x42006000",
+      "aligned_right_address": "0x00421580",
+      "aligned_right_word_hex": "0x42002000",
+      "overlap_bytes_hex": "60004200"
+    },
+    {
+      "source_raw_offset": 129262,
+      "window_runtime_address": "0x0042F8EE",
+      "group": "descriptor_numeric_records",
+      "heuristic_pointer_word_hex": "0x00410000",
+      "aligned_left_address": "0x0042F8EC",
+      "aligned_left_word_hex": "0x00000000",
+      "aligned_right_address": "0x0042F8F0",
+      "aligned_right_word_hex": "0x00000041",
+      "overlap_bytes_hex": "00004100"
+    },
+    {
+      "source_raw_offset": 129274,
+      "window_runtime_address": "0x0042F8FA",
+      "group": "descriptor_numeric_records",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x0042F8F8",
+      "aligned_left_word_hex": "0x00000000",
+      "aligned_right_address": "0x0042F8FC",
+      "aligned_right_word_hex": "0x00000042",
+      "overlap_bytes_hex": "00004200"
+    },
+    {
+      "source_raw_offset": 129286,
+      "window_runtime_address": "0x0042F906",
+      "group": "descriptor_numeric_records",
+      "heuristic_pointer_word_hex": "0x00430000",
+      "aligned_left_address": "0x0042F904",
+      "aligned_left_word_hex": "0x00000000",
+      "aligned_right_address": "0x0042F908",
+      "aligned_right_word_hex": "0x00000043",
+      "overlap_bytes_hex": "00004300"
+    },
+    {
+      "source_raw_offset": 146783,
+      "window_runtime_address": "0x00433D5F",
+      "group": "aligned_numeric_pairs",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x00433D5C",
+      "aligned_left_word_hex": "0x0000001A",
+      "aligned_right_address": "0x00433D60",
+      "aligned_right_word_hex": "0x00004200",
+      "overlap_bytes_hex": "00004200"
+    },
+    {
+      "source_raw_offset": 146787,
+      "window_runtime_address": "0x00433D63",
+      "group": "aligned_numeric_pairs",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x00433D60",
+      "aligned_left_word_hex": "0x00004200",
+      "aligned_right_address": "0x00433D64",
+      "aligned_right_word_hex": "0x00004200",
+      "overlap_bytes_hex": "00004200"
+    },
+    {
+      "source_raw_offset": 146799,
+      "window_runtime_address": "0x00433D6F",
+      "group": "aligned_numeric_pairs",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x00433D6C",
+      "aligned_left_word_hex": "0x00000023",
+      "aligned_right_address": "0x00433D70",
+      "aligned_right_word_hex": "0x00004200",
+      "overlap_bytes_hex": "00004200"
+    },
+    {
+      "source_raw_offset": 146803,
+      "window_runtime_address": "0x00433D73",
+      "group": "aligned_numeric_pairs",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x00433D70",
+      "aligned_left_word_hex": "0x00004200",
+      "aligned_right_address": "0x00433D74",
+      "aligned_right_word_hex": "0x00004200",
+      "overlap_bytes_hex": "00004200"
+    },
+    {
+      "source_raw_offset": 146815,
+      "window_runtime_address": "0x00433D7F",
+      "group": "aligned_numeric_pairs",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x00433D7C",
+      "aligned_left_word_hex": "0x00000030",
+      "aligned_right_address": "0x00433D80",
+      "aligned_right_word_hex": "0x00004200",
+      "overlap_bytes_hex": "00004200"
+    },
+    {
+      "source_raw_offset": 146819,
+      "window_runtime_address": "0x00433D83",
+      "group": "aligned_numeric_pairs",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x00433D80",
+      "aligned_left_word_hex": "0x00004200",
+      "aligned_right_address": "0x00433D84",
+      "aligned_right_word_hex": "0x00004200",
+      "overlap_bytes_hex": "00004200"
+    },
+    {
+      "source_raw_offset": 146831,
+      "window_runtime_address": "0x00433D8F",
+      "group": "aligned_numeric_pairs",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x00433D8C",
+      "aligned_left_word_hex": "0x00000017",
+      "aligned_right_address": "0x00433D90",
+      "aligned_right_word_hex": "0x00004200",
+      "overlap_bytes_hex": "00004200"
+    },
+    {
+      "source_raw_offset": 146835,
+      "window_runtime_address": "0x00433D93",
+      "group": "aligned_numeric_pairs",
+      "heuristic_pointer_word_hex": "0x00420000",
+      "aligned_left_address": "0x00433D90",
+      "aligned_left_word_hex": "0x00004200",
+      "aligned_right_address": "0x00433D94",
+      "aligned_right_word_hex": "0x00004200",
+      "overlap_bytes_hex": "00004200"
+    }
+  ],
+  "limits": [
+    "These are exact byte overlaps across aligned words. MMIO and numeric-record labels describe adjacent byte patterns and prior local evidence; they do not prove every runtime consumer.",
+    "Other unaligned windows and global nested-image discovery remain open."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
