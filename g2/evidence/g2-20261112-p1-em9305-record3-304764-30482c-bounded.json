@@ -1,0 +1,125 @@
+{
+  "basis": [
+    "Six ARC CHCI transport and RF power entries decode contiguously through returns or a tail branch.",
+    "The symbol ledger identifies the named extents and one unnamed accessor; four two-byte NOP gaps are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "candidate_code_bytes_per_view": 192
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 76,
+      "instruction_count": 24,
+      "record3_span": [
+        9060,
+        9136
+      ],
+      "role": "ChciTrHandlerInit",
+      "runtime_span": [
+        "0x304764",
+        "0x3047b0"
+      ],
+      "sha256": "ee154c594040d78855b41dfb998dc1efe9210afac8ce23374214256a587b5b06"
+    },
+    {
+      "candidate_bytes": 14,
+      "instruction_count": 4,
+      "record3_span": [
+        9136,
+        9150
+      ],
+      "role": "unnamed_3047b0",
+      "runtime_span": [
+        "0x3047b0",
+        "0x3047be"
+      ],
+      "sha256": "dd355f9ea943bdb20f653513223a897ffce99fe5fb4831803483e427f5517392"
+    },
+    {
+      "candidate_bytes": 18,
+      "instruction_count": 6,
+      "record3_span": [
+        9152,
+        9170
+      ],
+      "role": "ChciTrNeedsService",
+      "runtime_span": [
+        "0x3047c0",
+        "0x3047d2"
+      ],
+      "sha256": "f8ae745389974a102d47fcba76abd4f3e86ac54bb0713192308b94f815ac7f9b"
+    },
+    {
+      "candidate_bytes": 26,
+      "instruction_count": 9,
+      "record3_span": [
+        9172,
+        9198
+      ],
+      "role": "ChciTrSetCbacks",
+      "runtime_span": [
+        "0x3047d4",
+        "0x3047ee"
+      ],
+      "sha256": "7a62e69f81ab6feb0ea7798c684f57134ae5fc5fc5a1ca931e50f58f19339d78"
+    },
+    {
+      "candidate_bytes": 10,
+      "instruction_count": 3,
+      "record3_span": [
+        9200,
+        9210
+      ],
+      "role": "ChciTrSetSendHwErrorCback",
+      "runtime_span": [
+        "0x3047f0",
+        "0x3047fa"
+      ],
+      "sha256": "e434ca78c0ea651b3362e44029adde102f80a12d4f7ba7471fbc94f81cefd1ee"
+    },
+    {
+      "candidate_bytes": 48,
+      "instruction_count": 17,
+      "record3_span": [
+        9212,
+        9260
+      ],
+      "role": "EMBBSP_GetMaxOutputRfPower",
+      "runtime_span": [
+        "0x3047fc",
+        "0x30482c"
+      ],
+      "sha256": "bb197302fde8acdebf1e3a8c80a52d3cb54de0682ebd9d74b6b7483ed3f52f8d"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-718/001/receipt.json",
+      "sha256": "4dbe67979c493c3ee535edeea598c9cf4798b72e56aa40d0746d05d2cab83397"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-718/001/classify.py",
+      "sha256": "4859fa41829e230b86f2dbd790b4dfc5a17a783cf66b41d1f3899eec3df2e1aa"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-718/001/coverage-draft.jsonl",
+      "sha256": "5c4e1aee03afbb2304dfec6e1d49941744663a74bf0945a2a6731dc162b4db09"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-304764-30482c-bounded.json",
+      "sha256": "31f2ea7917722f0269552ef7b016344e23f12a3e7a1fcbc42b6ef9bde982c98a"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-304764-30482c-001/001/reproduce.py",
+      "sha256": "1b810472510981885fbe1df712222831116edba83e95c68503c2aec53790b682"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "new_code_candidate_bytes_per_view": 192,
+    "record3_code_candidate_bytes_total": 196274,
+    "rows": 6483
+  },
+  "limits": [
+    "Bounded ARC decode and returns or tail branch identify six entries; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 CHCI transport and RF power entries from 0x304764 to 0x30482c and two-view coverage draft 718.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
