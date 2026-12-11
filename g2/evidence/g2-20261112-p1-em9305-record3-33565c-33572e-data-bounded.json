@@ -1,0 +1,65 @@
+{
+  "basis": [
+    "Stock ARC slave PHY state machine indexes action pointers at 0x33565c and state bytes at 0x335704.",
+    "The 6x7 symbolic source arrays reproduce both locked-image spans."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 210,
+    "pointer_entries": 42,
+    "state_entries": 42
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Three preceding and two following 0xff bytes remain unknown.",
+    "Action pseudocode and ABI require independent review; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 168,
+      "layout": "slave_phy_actions_6x7",
+      "record3_span": [
+        209500,
+        209668
+      ],
+      "runtime_span": [
+        "0x33565c",
+        "0x335704"
+      ],
+      "sha256": "d0d9c9d6c7faac9ff9934730fc73079be2f78ad7cc47256e33881cc644b3ac06"
+    },
+    {
+      "candidate_bytes": 42,
+      "layout": "slave_phy_transitions_6x7",
+      "record3_span": [
+        209668,
+        209710
+      ],
+      "runtime_span": [
+        "0x335704",
+        "0x33572e"
+      ],
+      "sha256": "06ac414036c034578139bd7d7dda064cd6ba0d248ef4559bf7d73c19f9a97215"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
