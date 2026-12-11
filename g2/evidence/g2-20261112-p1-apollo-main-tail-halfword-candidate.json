@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Apollo main raw [143602,143604) return-to-literal-pool alignment candidate",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+    "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863",
+    "headerless_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+  },
+  "source_evidence": {
+    "path": "g2/evidence/g2-apollo-main-tail-alignment-by-release.json",
+    "sha256": "f9b8f632f47c290a805511f6ad8c89a83732aadc832280771f0daec4015a45a3"
+  },
+  "locked_span": {
+    "raw": [
+      143602,
+      143604
+    ],
+    "wrapped": [
+      143634,
+      143636
+    ],
+    "runtime": [
+      "0x0045B0F2",
+      "0x0045B0F4"
+    ],
+    "bytes_hex": "0000"
+  },
+  "preceding_terminal_return": {
+    "runtime_address": "0x0045B0EE",
+    "bytes_hex": "bde8f081",
+    "mnemonic": "pop.w",
+    "operands": "{r4, r5, r6, r7, r8, pc}"
+  },
+  "following_aligned_literal_words": [
+    "0x20075024",
+    "0x00765790",
+    "0x00705FB8"
+  ],
+  "stock_release_pattern_from_prior_evidence": [
+    "2.2.6.10",
+    "2.2.7.14",
+    "2.2.8.4",
+    "2.2.9.22",
+    "2.2.10.10",
+    "2.3.2.14",
+    "2.4.0.24",
+    "2.4.1.4",
+    "2.5.0.14"
+  ],
+  "classification": "padding_candidate",
+  "limits": [
+    "The locked bytes and terminal instruction were rechecked directly; the nine-release comparison uses prior bounded evidence and excludes the custom 2.3.0.24 entry.",
+    "The prior scan covers selected direct branches, PC-relative forms and stored absolute words. Computed references and external inputs are not excluded.",
+    "No canonical coverage update, independent review, or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
