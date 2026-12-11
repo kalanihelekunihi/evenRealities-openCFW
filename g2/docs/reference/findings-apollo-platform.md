@@ -662,6 +662,14 @@ LittleFS NOR adapters. The first calls `norflash_quad_read` and is
 misnamed the first; 2.2.7.14 also duplicated the first start.
 [Five-release LittleFS adapter review](../../evidence/g2-apollo-five-release-littlefs-adapter-boundary-review.json)
 
+The 2.2.7.14 table also carried four duplicate-start aliases. The box
+state getter and BLE state getter have separate reviewed entries, and the
+two CRC loops occupy adjacent bodies in the same order as 2.2.6.10.
+The tracepoint file-size duplicate in the baseline was consolidated to
+one stock body in 2.2.7.14. The table now records one row per entry in
+these neighborhoods.
+[2.2.7.14 duplicate-alias review](../../evidence/g2-apollo-22714-duplicate-alias-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

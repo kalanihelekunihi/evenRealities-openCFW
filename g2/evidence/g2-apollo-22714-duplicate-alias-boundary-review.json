@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "scope": "Four duplicate-start aliases and two misplaced names in stock 2.2.7.14 Apollo main",
+  "image_base": "0x00438000",
+  "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+  "removed_aliases": [
+    {
+      "start": "0x004AE3E2",
+      "end": "0x004AE3EA",
+      "name": "box_detect_get_soc",
+      "stock_sha256": "ac67b9b1b1543be790415ab4e64b70da3a49ab10c93d30b5f932c3ddb2af9123"
+    },
+    {
+      "start": "0x004BC2C8",
+      "end": "0x004BC2CE",
+      "name": "app_ble_comm_state_get",
+      "stock_sha256": "79fa505f7154b1aa6f2cc0bb997475cfaae37dc742005536455154b1a1a73127"
+    },
+    {
+      "start": "0x004D73D0",
+      "end": "0x004D7404",
+      "name": "ble_radio_crc_local",
+      "stock_sha256": "a992ca64ea956dfae439a145023cf4f9fbad71d62d5e32ac1193d6114e8624d7"
+    },
+    {
+      "start": "0x005F3CC8",
+      "end": "0x005F3D02",
+      "name": "tracepoint_get_file_size",
+      "stock_sha256": "2cb32007745172f2df070ed6aeceb311a6a8a629cbdad547cbd3fc3b50402ec2"
+    }
+  ],
+  "renamed_rows": [
+    {
+      "former": {
+        "start": "0x004BC314",
+        "end": "0x004BC31A",
+        "name": "FUN_004bc314",
+        "stock_sha256": "733219168e49c54fd94f24f50d2d93c6a9790f60b8d6345b81d971ea0c6e0262"
+      },
+      "corrected": {
+        "start": "0x004BC314",
+        "end": "0x004BC31A",
+        "name": "app_ble_comm_state_get",
+        "stock_sha256": "733219168e49c54fd94f24f50d2d93c6a9790f60b8d6345b81d971ea0c6e0262"
+      }
+    },
+    {
+      "former": {
+        "start": "0x004D7404",
+        "end": "0x004D7440",
+        "name": "FUN_004d7404",
+        "stock_sha256": "6afccc8343912febfbcd64d3e0edd7364cf5020003694ec59a5762517f94e858"
+      },
+      "corrected": {
+        "start": "0x004D7404",
+        "end": "0x004D7440",
+        "name": "ble_radio_crc_local",
+        "stock_sha256": "6afccc8343912febfbcd64d3e0edd7364cf5020003694ec59a5762517f94e858"
+      }
+    }
+  ],
+  "review": [
+    "box_detect_get_soc is already separately catalogued at 0x004AE4E8; 0x004AE3E2 is the force-out-box getter.",
+    "app_ble_comm_state_get matches the separate 0x004BC314 leaf, while 0x004BC2C8 is APP_BleAddressGet.",
+    "The two adjacent CRC routines follow the locked baseline ordering: codec_crc32 then ble_radio_crc_local.",
+    "The locked baseline has two code-equivalent 58-byte tracepoint size bodies; 2.2.7.14 has one. The retained canonical row is tracepoint_file_size."
+  ],
+  "limits": [
+    "Missing later-release alias names are not proof of missing behavior.",
+    "This bounded name/boundary repair does not establish complete function inventory."
+  ]
+}
