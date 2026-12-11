@@ -13,7 +13,7 @@
     "path": "g2/research/corpus/case/ghidra/open-2026-09-29/functions-000.jsonl",
     "sha256": "5447649e214aaf10cbe916d3474dcdfbece16a0570d3d243dc9e34e64ed39ab7"
   },
-  "method": "Scan each raw offset with offset modulo four nonzero, decode u32 little-endian, retain 0x08000000 <= value < 0x08000000 + raw length; annotate source membership in historical Ghidra body ranges, Thumb instruction-byte coverage within those ranges, and the two crossed aligned words.",
+  "method": "Scan each raw offset with offset modulo four nonzero, decode u32 little-endian, retain 0x08000000 <= value < 0x08000000 + raw length; annotate historical body membership, Thumb instruction-byte coverage and direct PC-relative LDR/VLDR loads of the two crossed aligned words.",
   "rows": [
     {
       "raw_offset": "0x0093D",
@@ -47,11 +47,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0093C",
-          "bytes_hex": "a03a1300"
+          "bytes_hex": "a03a1300",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x00940",
-          "bytes_hex": "08f026fc"
+          "bytes_hex": "08f026fc",
+          "direct_pc_relative_loads": []
         }
       ]
     },
@@ -75,11 +77,16 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x04308",
-          "bytes_hex": "10e70000"
+          "bytes_hex": "10e70000",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0430C",
-          "bytes_hex": "08270140"
+          "bytes_hex": "08270140",
+          "direct_pc_relative_loads": [
+            "0x0800425E",
+            "0x080042DA"
+          ]
         }
       ]
     },
@@ -94,11 +101,17 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x04CF0",
-          "bytes_hex": "00040050"
+          "bytes_hex": "00040050",
+          "direct_pc_relative_loads": [
+            "0x08004C50"
+          ]
         },
         {
           "raw_offset": "0x04CF4",
-          "bytes_hex": "00080050"
+          "bytes_hex": "00080050",
+          "direct_pc_relative_loads": [
+            "0x08004C5A"
+          ]
         }
       ]
     },
@@ -113,11 +126,17 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x04E84",
-          "bytes_hex": "00040050"
+          "bytes_hex": "00040050",
+          "direct_pc_relative_loads": [
+            "0x08004DFE"
+          ]
         },
         {
           "raw_offset": "0x04E88",
-          "bytes_hex": "00080050"
+          "bytes_hex": "00080050",
+          "direct_pc_relative_loads": [
+            "0x08004E08"
+          ]
         }
       ]
     },
@@ -153,11 +172,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x051EC",
-          "bytes_hex": "61688008"
+          "bytes_hex": "61688008",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x051F0",
-          "bytes_hex": "80000843"
+          "bytes_hex": "80000843",
+          "direct_pc_relative_loads": []
         }
       ]
     },
@@ -193,11 +214,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x05718",
-          "bytes_hex": "18d0e86b"
+          "bytes_hex": "18d0e86b",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0571C",
-          "bytes_hex": "c00008d4"
+          "bytes_hex": "c00008d4",
+          "direct_pc_relative_loads": []
         }
       ]
     },
@@ -212,11 +235,17 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x05C7C",
-          "bytes_hex": "00040040"
+          "bytes_hex": "00040040",
+          "direct_pc_relative_loads": [
+            "0x08005C4C"
+          ]
         },
         {
           "raw_offset": "0x05C80",
-          "bytes_hex": "00080040"
+          "bytes_hex": "00080040",
+          "direct_pc_relative_loads": [
+            "0x08005C52"
+          ]
         }
       ]
     },
@@ -231,11 +260,17 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x06B74",
-          "bytes_hex": "40c00000"
+          "bytes_hex": "40c00000",
+          "direct_pc_relative_loads": [
+            "0x08006A8C"
+          ]
         },
         {
           "raw_offset": "0x06B78",
-          "bytes_hex": "00080050"
+          "bytes_hex": "00080050",
+          "direct_pc_relative_loads": [
+            "0x08006A9A"
+          ]
         }
       ]
     },
@@ -250,11 +285,17 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x06C78",
-          "bytes_hex": "40420f00"
+          "bytes_hex": "40420f00",
+          "direct_pc_relative_loads": [
+            "0x08006C08"
+          ]
         },
         {
           "raw_offset": "0x06C7C",
-          "bytes_hex": "08010020"
+          "bytes_hex": "08010020",
+          "direct_pc_relative_loads": [
+            "0x08006C64"
+          ]
         }
       ]
     },
@@ -269,11 +310,17 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x08540",
-          "bytes_hex": "00040040"
+          "bytes_hex": "00040040",
+          "direct_pc_relative_loads": [
+            "0x080084C6"
+          ]
         },
         {
           "raw_offset": "0x08544",
-          "bytes_hex": "00080040"
+          "bytes_hex": "00080040",
+          "direct_pc_relative_loads": [
+            "0x080084C8"
+          ]
         }
       ]
     },
@@ -297,11 +344,15 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0A374",
-          "bytes_hex": "f8e70000"
+          "bytes_hex": "f8e70000",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0A378",
-          "bytes_hex": "08010020"
+          "bytes_hex": "08010020",
+          "direct_pc_relative_loads": [
+            "0x0800A358"
+          ]
         }
       ]
     },
@@ -337,11 +388,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0B0E8",
-          "bytes_hex": "fee74008"
+          "bytes_hex": "fee74008",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0B0EC",
-          "bytes_hex": "40000872"
+          "bytes_hex": "40000872",
+          "direct_pc_relative_loads": []
         }
       ]
     },
@@ -377,11 +430,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0B1E0",
-          "bytes_hex": "40084000"
+          "bytes_hex": "40084000",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0B1E4",
-          "bytes_hex": "08720022"
+          "bytes_hex": "08720022",
+          "direct_pc_relative_loads": []
         }
       ]
     },
@@ -396,11 +451,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0D328",
-          "bytes_hex": "00020000"
+          "bytes_hex": "00020000",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0D32C",
-          "bytes_hex": "08000000"
+          "bytes_hex": "08000000",
+          "direct_pc_relative_loads": []
         }
       ]
     },
@@ -415,11 +472,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0D384",
-          "bytes_hex": "04000600"
+          "bytes_hex": "04000600",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0D388",
-          "bytes_hex": "08000a00"
+          "bytes_hex": "08000a00",
+          "direct_pc_relative_loads": []
         }
       ]
     },
@@ -434,11 +493,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0D39C",
-          "bytes_hex": "07010000"
+          "bytes_hex": "07010000",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0D3A0",
-          "bytes_hex": "08040204"
+          "bytes_hex": "08040204",
+          "direct_pc_relative_loads": []
         }
       ]
     },
@@ -453,11 +514,13 @@
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0D3DC",
-          "bytes_hex": "07000000"
+          "bytes_hex": "07000000",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0D3E0",
-          "bytes_hex": "08000000"
+          "bytes_hex": "08000000",
+          "direct_pc_relative_loads": []
         }
       ]
     }
@@ -467,7 +530,8 @@
     "in_historical_body_span": 7,
     "outside_historical_body_span": 10,
     "fully_in_historical_instructions": 5,
-    "historical_body_boundary_mixed": 2
+    "historical_body_boundary_mixed": 2,
+    "outside_body_with_both_aligned_words_directly_loaded": 6
   },
   "limits": [
     "The scan detects only this literal 32-bit encoding and address window; encoded, transformed, computed and external references are outside scope.",
