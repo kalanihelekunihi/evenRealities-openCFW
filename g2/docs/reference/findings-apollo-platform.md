@@ -536,6 +536,14 @@ false remap from the 2.2.8.4 thunk and is removed. A corresponding
 2.2.9.22 heap wrapper has not been located.
 [2.2.9.22 false heap-free remap](../../evidence/g2-apollo-22922-false-heap-free-remap.json)
 
+After these boundary repairs, the remaining symbol interval overlaps
+from 2.2.6.10 through 2.2.10.10 are shared instructions: the aligned
+`__aeabi_memcpy4` entry lies inside the general copier, and later
+`op_i`, `cf2_hintmap_dump`, and `Ins_SANGW` bodies share a preceding
+function's terminal `BX LR`. The exact stock-hashed rows are recorded
+per release.
+[Early-release shared entries](../../evidence/g2-apollo-early-release-shared-entries.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

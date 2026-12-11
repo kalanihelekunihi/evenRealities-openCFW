@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scope": "Remaining named Apollo symbol interval overlaps in stock 2.2.6.10 through 2.2.10.10",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "release": "2.2.6.10",
+      "image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+      "overlaps": [
+        {
+          "outer_start": "0x00439BE4",
+          "outer_end": "0x00439C8A",
+          "outer_name": "__aeabi_memcpy",
+          "inner_start": "0x00439C04",
+          "inner_end": "0x00439C42",
+          "inner_name": "__aeabi_memcpy4",
+          "classification": "shared_aligned_entry",
+          "outer_stock_sha256": "8e696e1fb54917a436f850e562f74e8cc8734c259fdaac9f767a3c264ff427cd",
+          "inner_stock_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066"
+        }
+      ]
+    },
+    {
+      "release": "2.2.7.14",
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "overlaps": [
+        {
+          "outer_start": "0x00439BE4",
+          "outer_end": "0x00439C8A",
+          "outer_name": "__aeabi_memcpy",
+          "inner_start": "0x00439C04",
+          "inner_end": "0x00439C42",
+          "inner_name": "__aeabi_memcpy4",
+          "classification": "shared_aligned_entry",
+          "outer_stock_sha256": "8e696e1fb54917a436f850e562f74e8cc8734c259fdaac9f767a3c264ff427cd",
+          "inner_stock_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066"
+        }
+      ]
+    },
+    {
+      "release": "2.2.8.4",
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "overlaps": [
+        {
+          "outer_start": "0x00439BE4",
+          "outer_end": "0x00439C8A",
+          "outer_name": "__aeabi_memcpy",
+          "inner_start": "0x00439C04",
+          "inner_end": "0x00439C42",
+          "inner_name": "__aeabi_memcpy4",
+          "classification": "shared_aligned_entry",
+          "outer_stock_sha256": "8e696e1fb54917a436f850e562f74e8cc8734c259fdaac9f767a3c264ff427cd",
+          "inner_stock_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066"
+        },
+        {
+          "outer_start": "0x005D9A62",
+          "outer_end": "0x005D9A6C",
+          "outer_name": "cf2_hint_lock",
+          "inner_start": "0x005D9A6A",
+          "inner_end": "0x005D9A6C",
+          "inner_name": "cf2_hintmap_dump",
+          "classification": "shared_terminal_return",
+          "outer_stock_sha256": "ebb68c344cbfb1058ac72de2597c13dd15abad6c45c81765ff453c08b6c60308",
+          "inner_stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+        },
+        {
+          "outer_start": "0x005FBC10",
+          "outer_end": "0x005FBC18",
+          "outer_name": "Ins_SMD",
+          "inner_start": "0x005FBC16",
+          "inner_end": "0x005FBC18",
+          "inner_name": "Ins_SANGW",
+          "classification": "shared_terminal_return",
+          "outer_stock_sha256": "4bbb42e47151ed9222f645ed244f6bb8b4001711b15557c68bbe07a52ff56889",
+          "inner_stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+        }
+      ]
+    },
+    {
+      "release": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "overlaps": [
+        {
+          "outer_start": "0x00439BE4",
+          "outer_end": "0x00439C8A",
+          "outer_name": "__aeabi_memcpy",
+          "inner_start": "0x00439C04",
+          "inner_end": "0x00439C42",
+          "inner_name": "__aeabi_memcpy4",
+          "classification": "shared_aligned_entry",
+          "outer_stock_sha256": "8e696e1fb54917a436f850e562f74e8cc8734c259fdaac9f767a3c264ff427cd",
+          "inner_stock_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066"
+        },
+        {
+          "outer_start": "0x004628A0",
+          "outer_end": "0x004628AA",
+          "outer_name": "op_n",
+          "inner_start": "0x004628A8",
+          "inner_end": "0x004628AA",
+          "inner_name": "op_i",
+          "classification": "shared_terminal_return",
+          "outer_stock_sha256": "d3e98844ac00422b055117cd745123b1d09e5afcb2fe75946d55879034c28b2c",
+          "inner_stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+        },
+        {
+          "outer_start": "0x005EAF1E",
+          "outer_end": "0x005EAF28",
+          "outer_name": "cf2_hint_lock",
+          "inner_start": "0x005EAF26",
+          "inner_end": "0x005EAF28",
+          "inner_name": "cf2_hintmap_dump",
+          "classification": "shared_terminal_return",
+          "outer_stock_sha256": "ebb68c344cbfb1058ac72de2597c13dd15abad6c45c81765ff453c08b6c60308",
+          "inner_stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+        },
+        {
+          "outer_start": "0x006101D8",
+          "outer_end": "0x006101E0",
+          "outer_name": "Ins_SMD",
+          "inner_start": "0x006101DE",
+          "inner_end": "0x006101E0",
+          "inner_name": "Ins_SANGW",
+          "classification": "shared_terminal_return",
+          "outer_stock_sha256": "4bbb42e47151ed9222f645ed244f6bb8b4001711b15557c68bbe07a52ff56889",
+          "inner_stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+        }
+      ]
+    },
+    {
+      "release": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "overlaps": [
+        {
+          "outer_start": "0x00439BE4",
+          "outer_end": "0x00439C8A",
+          "outer_name": "__aeabi_memcpy",
+          "inner_start": "0x00439C04",
+          "inner_end": "0x00439C42",
+          "inner_name": "__aeabi_memcpy4",
+          "classification": "shared_aligned_entry",
+          "outer_stock_sha256": "8e696e1fb54917a436f850e562f74e8cc8734c259fdaac9f767a3c264ff427cd",
+          "inner_stock_sha256": "93fe60b21ffd21da08623ef0d387fcf0e96d3b41267cd10e4e5a487c85c26066"
+        },
+        {
+          "outer_start": "0x00462C20",
+          "outer_end": "0x00462C2A",
+          "outer_name": "op_n",
+          "inner_start": "0x00462C28",
+          "inner_end": "0x00462C2A",
+          "inner_name": "op_i",
+          "classification": "shared_terminal_return",
+          "outer_stock_sha256": "d3e98844ac00422b055117cd745123b1d09e5afcb2fe75946d55879034c28b2c",
+          "inner_stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+        },
+        {
+          "outer_start": "0x005EDC0E",
+          "outer_end": "0x005EDC18",
+          "outer_name": "cf2_hint_lock",
+          "inner_start": "0x005EDC16",
+          "inner_end": "0x005EDC18",
+          "inner_name": "cf2_hintmap_dump",
+          "classification": "shared_terminal_return",
+          "outer_stock_sha256": "ebb68c344cbfb1058ac72de2597c13dd15abad6c45c81765ff453c08b6c60308",
+          "inner_stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+        },
+        {
+          "outer_start": "0x00612EC8",
+          "outer_end": "0x00612ED0",
+          "outer_name": "Ins_SMD",
+          "inner_start": "0x00612ECE",
+          "inner_end": "0x00612ED0",
+          "inner_name": "Ins_SANGW",
+          "classification": "shared_terminal_return",
+          "outer_stock_sha256": "4bbb42e47151ed9222f645ed244f6bb8b4001711b15557c68bbe07a52ff56889",
+          "inner_stock_sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+        }
+      ]
+    }
+  ],
+  "result": "Every remaining overlap is an aligned memcpy entry shared with the general copier or a two-byte terminal BX LR shared with an empty function. These are intentionally overlapping symbol byte ranges.",
+  "limits": [
+    "No claim of whole-image function coverage or byte-identical source build."
+  ]
+}
