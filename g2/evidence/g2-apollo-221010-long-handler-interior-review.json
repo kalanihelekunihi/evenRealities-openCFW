@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Two long stock 2.2.10.10 function spans with heuristic interior candidates",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "reviews": [
+    {
+      "start": "0x004EEB74",
+      "end": "0x004F054C",
+      "name": "evenhub_data_parser",
+      "return_at": "0x004EF6B0",
+      "heuristic_interior_candidates": [
+        "0x004EF10C",
+        "0x004EF8A0",
+        "0x004EFDDE",
+        "0x004F0048"
+      ],
+      "stock_sha256": "6613ecc5f83a888ac2498b7471a453c007088dd26126ced3d8840fc255b63dc3",
+      "finding": "The parser has a single entry prologue and reaches a pop to PC at 0x004EF6B0. Candidate 0x004EF10C is before that return; the other listed candidates lie in its post-return data region. The next maintained entry is at 0x004F054C."
+    },
+    {
+      "start": "0x00564CCC",
+      "end": "0x00567AF4",
+      "name": "navigation_ui_reflash_page_handler",
+      "return_at": "0x00567AB0",
+      "heuristic_interior_candidates": [
+        "0x00565342"
+      ],
+      "stock_sha256": "26c4acb794a55fe576aa73b49ec2432e5566217083c1242dd36c9259324d8248",
+      "finding": "The candidate 0x00565342 follows a call and begins with movs inside the reflash-page handler. The handler returns at 0x00567AB0; the next prologue is 0x00567AF4."
+    }
+  ],
+  "limits": [
+    "Post-return bytes are kept in the maintained envelope; this record does not fully type their contents.",
+    "This bounded review does not prove whole-image function completeness."
+  ]
+}

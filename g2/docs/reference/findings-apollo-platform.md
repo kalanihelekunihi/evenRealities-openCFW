@@ -624,6 +624,12 @@ are recorded without treating the heuristic candidate as an independent
 function. Further boundary review remains necessary.
 [2.2.10.10 heuristic-only candidate check](../../evidence/g2-apollo-221010-heuristic-only-candidate-check.json)
 
+The large 2.2.10.10 `evenhub_data_parser` and navigation reflash-page
+handler rows retain their established entry and return. Five heuristic-only
+addresses in those spans are interior code or post-return data positions;
+the latter bytes still need full data typing.
+[Long handler interior-candidate review](../../evidence/g2-apollo-221010-long-handler-interior-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
