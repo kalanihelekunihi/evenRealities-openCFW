@@ -476,6 +476,13 @@ prologue at `0x004814EC`. The overlapping maintained
 inside this function. One full stock-hashed row now covers it.
 [2.2.10.10 SMP record boundary review](../../evidence/g2-apollo-221010-smp-record-boundary-review.json)
 
+In genuine stock 2.3.0.24, `SyncScheduleManagerInit` returns before
+the separate UART semaphore callback at `0x00468870`; its former
+range included that callback. The `0x00480FCE` candidate begins on
+a call inside `PrintSmpDbRecord`, so its overlapping row was removed.
+Both retained ranges match their stock-image bytes.
+[2.3.0.24 overlap span review](../../evidence/g2-apollo-23024-overlap-span-review.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.

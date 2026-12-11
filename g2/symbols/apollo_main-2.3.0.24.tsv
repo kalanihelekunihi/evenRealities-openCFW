@@ -1228,7 +1228,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004674F0	0x004676B8	456	DispStartBlockingEn	g2-sync-framework	Strong	2.3.0.24: moved from 2.2.10.10 0x0045EB10	eaef20d832b595dc70fb5e657561e400954ceb23a54b3a6332bde96199fc2fc9
 0x004676B8	0x004678A4	492	DispStartBlockingCancel	g2-sync-framework	Strong	2.3.0.24: moved from 2.2.10.10 0x0045ECD8	9088ebd12f3a47925e88ca34d6651956c2e963e011b2924df7effe046b008d9d
 0x004678A4	0x004685E4	3392	_SyncScheduleManagerThreadHandler	g2-sync-framework	Inferred	2.3.0.24: reviewed removed row, found from 2.2.10.10 0x0045EEC4	e9d83430f0260358d33ea9c13c046199a20d67a34c0f3fcf483ef99e0949d2ed
-0x00468754	0x004688B8	356	SyncScheduleManagerInit	g2-sync-framework	Inferred	2.3.0.24: remap.tsv from 2.2.10.10 0x0045FF38	f6b6f2696a1db42479b42b7de23073793fc892a9a8949ff06c606a2084502549
+0x00468754	0x00468870	284	SyncScheduleManagerInit	g2-sync-framework	Strong	2.3.0.24: reviewed terminal return before separate UART semaphore callback; preserve alignment/data tail	a09e0c359839cb5dcee5ce1d73dd77d63c021f51872ead52a7a30256f799fa6d
 0x00468870	0x00468890	32	uart_sync_sem_release_notify_45d302	g2-sync-framework	Inferred	2.3.0.24: reviewed removed row, found from 2.2.10.10 0x00460054	e3c0f53c2290eb58f4d0f6809c3addc40cade6c97ac0f7c62dd21e68a69395e8
 0x004688B8	0x00468A24	364	SyncTimeoutDetectionThreadStartup	g2-sync-framework	Inferred	2.3.0.24: remap.tsv from 2.2.10.10 0x0046009C	c90515fd7f736c336a06e4f66440e683b031752ac0172ef5c87e7f58a11b5a1d
 0x00468A4C	0x00468AC4	120	SyncModuleReceivedDataHandler	g2-sync-framework	Inferred	2.3.0.24: reviewed removed row, found from 2.2.10.10 0x0046022C	b084b25b65548a57e75514f23007a7ef3b35e3f89c20c0f58c4149ba8fae114d
@@ -1615,7 +1615,6 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x00480C8A	0x00480D54	202	_evenEraseAllBondInfo	first-party	Inferred	2.3.0.24: moved from 2.2.10.10 0x00480822	abef50c0755f4c71522d7efa3512dc086b88ff61052d0895a54798695cfc48c6
 0x00480D54	0x00480EB4	352	FUN_0047978a		Unverified	2.3.0.24: changed from 2.2.10.10 0x004808EC sim 0.796	20efc770f2bc32447fdbcb9f5f6092c98a87ab46c9494c339fa490635592505d
 0x00480EB4	0x00481922	2670	PrintSmpDbRecord		Inferred	2.3.0.24: moved from 2.2.10.10 0x00480A4C	cc806aa36cfdd253101a295b964387061c9b8f39c64e0294c92fd158678a496d
-0x00480FCE	0x0048130E	832	FUN_0047f89c		Inferred	2.3.0.24: moved from 2.2.10.10 0x00480B66	e17285964d2bb288a4959a5d2a0ffb24c3792a9be6728f2a0841339b0fd4e374
 0x00481954	0x00481AEC	408	AppLoadResList	first-party	Inferred	2.3.0.24: moved from 2.2.10.10 0x004814EC	69b27c3c86c43ecaf8b3debbd01acc61bca5840c767c74c0455ffedd83db7ac3
 0x00481AEC	0x00481DC8	732	FUN_004803b8		Unverified	2.3.0.24: moved from 2.2.10.10 0x00481684	ad23b9609e0da88befadf39d44f64161a593ce039d30d283d5bd8a7def09f039
 0x00481DC8	0x00482434	1644	_CopyRecListFromNvmToRam	first-party	Inferred	2.3.0.24: moved from 2.2.10.10 0x00481960	b8fc5737e3e691c18a905e9f90075ff9869ea06335c3e7a101e906ad5d8cb483

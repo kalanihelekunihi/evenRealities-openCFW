@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "Two overlapping symbol envelopes in genuine stock 2.3.0.24",
+  "image_base": "0x00438000",
+  "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+  "sync_schedule": {
+    "former": {
+      "start": "0x00468754",
+      "end": "0x004688B8",
+      "name": "SyncScheduleManagerInit",
+      "stock_sha256": "f6b6f2696a1db42479b42b7de23073793fc892a9a8949ff06c606a2084502549"
+    },
+    "corrected": {
+      "start": "0x00468754",
+      "end": "0x00468870",
+      "return_at": "0x00468868",
+      "stock_sha256": "a09e0c359839cb5dcee5ce1d73dd77d63c021f51872ead52a7a30256f799fa6d"
+    },
+    "next_function": {
+      "start": "0x00468870",
+      "name": "uart_sync_sem_release_notify_45d302"
+    }
+  },
+  "smp_record": {
+    "retained": {
+      "start": "0x00480EB4",
+      "end": "0x00481922",
+      "name": "PrintSmpDbRecord",
+      "return_at": "0x00481920",
+      "stock_sha256": "cc806aa36cfdd253101a295b964387061c9b8f39c64e0294c92fd158678a496d"
+    },
+    "removed_interior": {
+      "start": "0x00480FCE",
+      "end": "0x0048130E",
+      "name": "FUN_0047f89c",
+      "stock_sha256": "e17285964d2bb288a4959a5d2a0ffb24c3792a9be6728f2a0841339b0fd4e374"
+    },
+    "candidate_first_instruction": "bl #0x43D74E"
+  },
+  "review": [
+    "SyncScheduleManagerInit has a terminal pop to PC at 0x00468868; the UART callback begins at a distinct prologue at 0x00468870.",
+    "PrintSmpDbRecord has one entry prologue and terminal pop to PC at 0x00481920. The removed row began on a BL inside that body."
+  ],
+  "limits": [
+    "Post-return bytes between callback and next function remain part of the local data interval, not typed here.",
+    "These two repairs do not imply full release coverage."
+  ]
+}
