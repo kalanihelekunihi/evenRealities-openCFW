@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed start-set and shared-end differences between heuristic port and maintained stock Apollo 2.2.9.22 symbols",
+  "image_base": "0x00438000",
+  "input_pins": {
+    "old_image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+    "new_image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+    "old_symbols_sha256": "249041dbb321b285a3882d65e6d81493872d7e2eb4649d50b68434dc7b9e5265",
+    "maintained_symbols_sha256": "f741b3ee1641fc94f4de533beb0e47f5b09d9dec9acb1f81826ca9c1c146c640",
+    "ported_candidate_sha256": "7c252e2e27d87fa2f0bf05a4ec6f6e507b12004106164a1071dd09246f12fcbf"
+  },
+  "counts": {
+    "maintained_rows": 9677,
+    "ported_rows": 9690,
+    "ported_unique_starts": 9676,
+    "ported_only_starts": 7,
+    "maintained_only_starts": 8,
+    "shared_starts_different_ends": 4,
+    "maintained_stock_hash_failures": 0
+  },
+  "ported_only": [
+    {
+      "address": "0x0047FBDA",
+      "candidate_name": "PrintSmpDbRecord",
+      "classification": "interior stack store within PrintSmpDbRecord"
+    },
+    {
+      "address": "0x00480046",
+      "candidate_name": "FUN_00480046",
+      "classification": "second halfword of 32-bit load within PrintSmpDbRecord"
+    },
+    {
+      "address": "0x0049BBE8",
+      "candidate_name": "_otaRxNextPacketTimeout",
+      "classification": "interior logging setup within OTA timeout handler"
+    },
+    {
+      "address": "0x004E1F88",
+      "candidate_name": "FUN_004e1f88",
+      "classification": "interior stack access within _Scanf"
+    },
+    {
+      "address": "0x00595448",
+      "candidate_name": "GX8002_QueryMicState",
+      "classification": "conditional branch inside GX8002 query"
+    },
+    {
+      "address": "0x005E1284",
+      "candidate_name": "FUN_005e1284",
+      "classification": "data prefix before unnamed LVGL function"
+    },
+    {
+      "address": "0x005E12BA",
+      "candidate_name": "FUN_005d002a",
+      "classification": "data prefix before unnamed LVGL function"
+    }
+  ],
+  "maintained_only": [
+    {
+      "address": "0x0049BBD8",
+      "maintained_name": "_otaRxNextPacketTimeout",
+      "classification": "OTA timeout handler prologue"
+    },
+    {
+      "address": "0x004B766C",
+      "maintained_name": "semantic_get_state_2007467c",
+      "classification": "separate RAM-cell getter"
+    },
+    {
+      "address": "0x004B7672",
+      "maintained_name": "semantic_get_state_20074680",
+      "classification": "separate RAM-cell getter"
+    },
+    {
+      "address": "0x004B7678",
+      "maintained_name": "semantic_set_state_20074674",
+      "classification": "separate RAM-cell setter"
+    },
+    {
+      "address": "0x004B76DE",
+      "maintained_name": "semantic_set_state_20074678",
+      "classification": "separate RAM-cell setter"
+    },
+    {
+      "address": "0x004B76E4",
+      "maintained_name": "semantic_set_state_2007467c",
+      "classification": "separate RAM-cell setter"
+    },
+    {
+      "address": "0x004B76EA",
+      "maintained_name": "semantic_get_flag_20074fdc",
+      "classification": "separate RAM-cell flag getter"
+    },
+    {
+      "address": "0x005E12C8",
+      "maintained_name": "FUN_005e12c8",
+      "classification": "unnamed LVGL function prologue"
+    }
+  ],
+  "shared_start_different_end": [
+    {
+      "address": "0x0047F784",
+      "ported_end": "0x0047FBDA",
+      "maintained_end": "0x00480220",
+      "classification": "heuristic truncates PrintSmpDbRecord at interior stack store"
+    },
+    {
+      "address": "0x004B7666",
+      "ported_end": "0x004B76F0",
+      "maintained_end": "0x004B766C",
+      "classification": "heuristic aggregates distinct six-byte RAM-cell helpers"
+    },
+    {
+      "address": "0x004E197C",
+      "ported_end": "0x004E1F88",
+      "maintained_end": "0x004E2456",
+      "classification": "heuristic truncates _Scanf at interior stack access"
+    },
+    {
+      "address": "0x005CFF24",
+      "ported_end": "0x005CFFC2",
+      "maintained_end": "0x005D0094",
+      "classification": "heuristic truncates BLE-connected layout handler before data tail"
+    }
+  ],
+  "interpretation": "Every start-set and shared-end difference in this heuristic comparison has a local classification. It does not prove whole-image function completeness.",
+  "limits": [
+    "The ported candidate has duplicate starts and stale named overrides; it is only a comparison artifact.",
+    "The 2.2.9.22 symbol table still needs independent whole-image code and data review under the G2 workflow gates.",
+    "No complete pseudocode, source-only simulator boot, or hardware verification is claimed."
+  ]
+}
