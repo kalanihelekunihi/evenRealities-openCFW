@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Correct broad historical code bound into five distinct Thumb entries in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "previous_bound": {
+    "start": "0x00419406",
+    "end_exclusive": "0x00419508",
+    "evidence": "g2/evidence/g2-20261112-p1-apollo-boot-uncensused-routines-419406-cluster.json",
+    "correction": "The previous contiguous code span contains four returning entries and one self-loop entry; BL instructions target three interior starts."
+  },
+  "partition": {
+    "start": "0x00419406",
+    "end_exclusive": "0x00419508",
+    "bytes": 258,
+    "body_count": 5,
+    "body_bytes": 258,
+    "bodies": [
+      {
+        "start": "0x00419406",
+        "end_exclusive": "0x00419444",
+        "bytes": 62,
+        "sha256": "98129c991462051f3b3a4ef010ab8f4f7f5a616f5c67f6e09dc36fb613f2f5d2",
+        "thumb_instructions": 24,
+        "first_instruction": "0x00419406 push {r4, r5, r6, lr}",
+        "terminal_instruction": "0x00419442 pop {r4, r5, r6, pc}",
+        "incoming_direct_bl_from_current_symbol_ranges": [
+          "0x00419480",
+          "0x0041966A"
+        ],
+        "entry_reachability": "direct_bl_observed"
+      },
+      {
+        "start": "0x00419444",
+        "end_exclusive": "0x00419458",
+        "bytes": 20,
+        "sha256": "9a7fd60775e97786baeb1ea1871423c63c5d744b5b8e1ce0c8176e8bb80d377a",
+        "thumb_instructions": 7,
+        "first_instruction": "0x00419444 push {r7, lr}",
+        "terminal_instruction": "0x00419456 b #0x419446",
+        "incoming_direct_bl_from_current_symbol_ranges": [],
+        "entry_reachability": "open"
+      },
+      {
+        "start": "0x00419458",
+        "end_exclusive": "0x004194BE",
+        "bytes": 102,
+        "sha256": "1de869310cdc6ca6df8361f39f00c71a56a5b081c947d7fd1459679e38e27bd9",
+        "thumb_instructions": 42,
+        "first_instruction": "0x00419458 push {r2, r3, r4, r5, r6, lr}",
+        "terminal_instruction": "0x004194BC pop {r0, r1, r4, r5, r6, pc}",
+        "incoming_direct_bl_from_current_symbol_ranges": [
+          "0x0041944E"
+        ],
+        "entry_reachability": "direct_bl_observed"
+      },
+      {
+        "start": "0x004194BE",
+        "end_exclusive": "0x004194E2",
+        "bytes": 36,
+        "sha256": "b9c3761323f58cc46b5ab06aa996e748c0a4d3edaf0e26b3aae3e888f5c4e951",
+        "thumb_instructions": 18,
+        "first_instruction": "0x004194BE ldr r2, [pc, #0x254]",
+        "terminal_instruction": "0x004194E0 bx lr",
+        "incoming_direct_bl_from_current_symbol_ranges": [
+          "0x00419448"
+        ],
+        "entry_reachability": "direct_bl_observed"
+      },
+      {
+        "start": "0x004194E2",
+        "end_exclusive": "0x00419508",
+        "bytes": 38,
+        "sha256": "5f3d53df743b8c6fbce9afb16b6412a238cfe468e76499f6df3445ecc65135ce",
+        "thumb_instructions": 17,
+        "first_instruction": "0x004194E2 push {r4, r5, r6, lr}",
+        "terminal_instruction": "0x00419506 pop {r4, r5, r6, pc}",
+        "incoming_direct_bl_from_current_symbol_ranges": [
+          "0x00419464",
+          "0x00419594"
+        ],
+        "entry_reachability": "direct_bl_observed"
+      }
+    ]
+  },
+  "limits": [
+    "The 0x00419444 entry has a distinct PUSH and terminal branch back into itself; no incoming direct BL or aligned odd-Thumb pointer was observed in the bounded scan.",
+    "Each returning entry has direct BL evidence; global call closure and behavior remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
