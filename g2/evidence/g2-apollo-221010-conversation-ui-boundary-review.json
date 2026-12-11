@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "scope": "Twenty-six reviewed function boundaries in 2.2.10.10 conversation UI aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x005C9DEC",
+    "end": "0x005CAB28",
+    "name": "FUN_005c71b0",
+    "stock_sha256": "ca3de8ba74311e538c878feb9be20946adad975be4f5235c6811919e87a85ce9"
+  },
+  "spans": [
+    {
+      "start": "0x005C9DEC",
+      "end": "0x005C9E58",
+      "return_at": "0x005C9E3A",
+      "stock_sha256": "1348e81ba96dbf6909094f1fc54dfd4168a770168ef09be566d07040264722a6"
+    },
+    {
+      "start": "0x005C9E58",
+      "end": "0x005C9E8E",
+      "return_at": "0x005C9E8C",
+      "stock_sha256": "3771c649ef7d7185e6d319958c239a777972477425d9cff804d896744826fdae"
+    },
+    {
+      "start": "0x005C9E8E",
+      "end": "0x005C9FFC",
+      "return_at": "0x005C9FEC",
+      "stock_sha256": "fd90d9f2eb0af9ef990c57ab1817336f0862fd042b98f323dcbcadc69efdc616"
+    },
+    {
+      "start": "0x005C9FFC",
+      "end": "0x005CA018",
+      "return_at": "0x005CA016",
+      "stock_sha256": "7c3b17554b9b40dd4ca4509137d2d172add6c2b1b772179fe8d0788b5b034507"
+    },
+    {
+      "start": "0x005CA018",
+      "end": "0x005CA032",
+      "return_at": "0x005CA030",
+      "stock_sha256": "024e3cd4c4c619d4b8d63e2dc5e1305992a186c6cdc5cc50110e5094cb8cae2b"
+    },
+    {
+      "start": "0x005CA032",
+      "end": "0x005CA0B4",
+      "return_at": "0x005CA0A0",
+      "stock_sha256": "022a3f0627f21354e074c9eb433d1bd11f77480290ee649b824b841a96668740"
+    },
+    {
+      "start": "0x005CA0B4",
+      "end": "0x005CA134",
+      "return_at": "0x005CA12E",
+      "stock_sha256": "d8199fed99632c6a2a963912b7bdd80e17e347e6b6df20cc25caae67a9add3b7"
+    },
+    {
+      "start": "0x005CA134",
+      "end": "0x005CA13E",
+      "return_at": "0x005CA13C",
+      "stock_sha256": "0cf83d42437a0faac4cee77bfdb606ae552e53f8e3f37e4ae0bc9838cb6867f4"
+    },
+    {
+      "start": "0x005CA13E",
+      "end": "0x005CA160",
+      "return_at": "0x005CA15E",
+      "stock_sha256": "2758287d1b3aa3e52c0c4955bd66004cf5a1c02e488c7295f4850049c561b09f"
+    },
+    {
+      "start": "0x005CA160",
+      "end": "0x005CA1C0",
+      "return_at": "0x005CA1BA",
+      "stock_sha256": "d14adcb5c84090f065e4a329bce779b03c55afd51271f2adadf513a7cde0a82a"
+    },
+    {
+      "start": "0x005CA1C0",
+      "end": "0x005CA1F4",
+      "return_at": "0x005CA1E0",
+      "stock_sha256": "f05ca2f3e0f14894a3b7215c8d4bd46073c9d1c9577259ce02668ffc905777bb"
+    },
+    {
+      "start": "0x005CA1F4",
+      "end": "0x005CA280",
+      "return_at": "0x005CA25E",
+      "stock_sha256": "09254a739fa046a0604e808879f39ff5080793d1bc85ab88fd1a607e185b4e04"
+    },
+    {
+      "start": "0x005CA280",
+      "end": "0x005CA288",
+      "return_at": "0x005CA286",
+      "stock_sha256": "e914be7746266a89cad2e362a4f3b56a227493c8bbf11a84198a201a2d0cdcca"
+    },
+    {
+      "start": "0x005CA288",
+      "end": "0x005CA2A0",
+      "return_at": "0x005CA29E",
+      "stock_sha256": "fa0994491933046cfa49ec917d83cb6e976505520a50874b790c7878956e464f"
+    },
+    {
+      "start": "0x005CA2A0",
+      "end": "0x005CA2C4",
+      "return_at": "0x005CA2B6",
+      "stock_sha256": "45e54934d8c2209f1d36b57571dcffd0b6fbe7bf7ae6a707938e14b2b08ae494"
+    },
+    {
+      "start": "0x005CA2C4",
+      "end": "0x005CA2F4",
+      "return_at": "0x005CA2E0",
+      "stock_sha256": "1248a01bf1b1981be12af8a0731f8ee3dc76d0b148163d80c2f714da05aeac91"
+    },
+    {
+      "start": "0x005CA2F4",
+      "end": "0x005CA314",
+      "return_at": "0x005CA312",
+      "stock_sha256": "d7492712a98ecd3ae35b7218a63ed93e5f33cdb08f88e252dde25c9b675afe1d"
+    },
+    {
+      "start": "0x005CA314",
+      "end": "0x005CA324",
+      "return_at": "0x005CA322",
+      "stock_sha256": "bdc8027eca4a9629ad1369dc7840e26d0df96abe52dfb7d00e7012063db39739"
+    },
+    {
+      "start": "0x005CA324",
+      "end": "0x005CA380",
+      "return_at": "0x005CA36C",
+      "stock_sha256": "653c8103471f1b49d4330f5415e2b6f117d210285df4ce7f15ba7e8868645b26"
+    },
+    {
+      "start": "0x005CA380",
+      "end": "0x005CA418",
+      "return_at": "0x005CA400",
+      "stock_sha256": "70cfc20eb4bfc8d838ee3e43cf1ed247c94c03775243bfb7a93fa34ec102a0d9"
+    },
+    {
+      "start": "0x005CA418",
+      "end": "0x005CA4CC",
+      "return_at": "0x005CA498",
+      "stock_sha256": "259b23cb6342e80cf4ec2b86f5f0c4686cea2742aec87d56e7bca7bab1e1f7d2"
+    },
+    {
+      "start": "0x005CA4CC",
+      "end": "0x005CA670",
+      "return_at": "0x005CA64C",
+      "stock_sha256": "ee0c361b3d7235ed224ae0d44bb4d0da9199e297508f9f4413ed530293676b1d"
+    },
+    {
+      "start": "0x005CA670",
+      "end": "0x005CA86C",
+      "return_at": "0x005CA856",
+      "stock_sha256": "91bbe9d84e262d0b9e851f65e419fb1ba642a4bdd79a97a5bdcff421ab5071ab"
+    },
+    {
+      "start": "0x005CA86C",
+      "end": "0x005CA954",
+      "return_at": "0x005CA938",
+      "stock_sha256": "efd3afb8522ab0ca97fe42dd9ec54944424749d45fd841405f9203512cd5dec9"
+    },
+    {
+      "start": "0x005CA954",
+      "end": "0x005CA970",
+      "return_at": "0x005CA96E",
+      "stock_sha256": "434c4cd05a7299312272449869fa9bf8d2829f82bb6669225154074e251d6c52"
+    },
+    {
+      "start": "0x005CA970",
+      "end": "0x005CAB28",
+      "return_at": "0x005CAA60",
+      "stock_sha256": "9ff9a2f28b138cd4257f1b01e1d1bd543965716b519fed5b831f916fac25538b"
+    }
+  ],
+  "review": [
+    "Twenty-five accepted entries have Thumb push prologues and terminal pops to PC. The 0x005CA2C4 leaf has its own branch path and returns with BX LR at 0x005CA2E0; the following function calls it.",
+    "The heuristic candidate recognized the 0x005CA670 prologue but grouped the surrounding functions.",
+    "Bytes after returns through the next reviewed entry remain in their respective stock-hashed spans. The 0x005CAA60 return is followed by a large literal/data tail through the next maintained function at 0x005CAB28."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This boundary pass does not rule out further callable leaf entries in data-like intervals without additional cross-reference review.",
+    "This local split does not establish whole-image function or pseudocode completeness."
+  ]
+}

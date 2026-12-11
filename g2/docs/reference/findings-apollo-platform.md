@@ -550,6 +550,13 @@ ranges. The following reflash handler already starts at
 `0x00564CCC`; the heuristic `0x00565342` start is inside it.
 [2.2.10.10 navigation helpers boundary review](../../evidence/g2-apollo-221010-navigation-helpers-boundary-review.json)
 
+The 2.2.10.10 conversation UI aggregate
+`0x005C9DEC..0x005CAB28` has twenty-six reviewed function entries,
+including a callable leaf at `0x005CA2C4`. Each now has a separate
+stock-hashed span through the next reviewed entry. Additional leaf
+discovery still requires cross-reference review.
+[2.2.10.10 conversation UI boundary review](../../evidence/g2-apollo-221010-conversation-ui-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

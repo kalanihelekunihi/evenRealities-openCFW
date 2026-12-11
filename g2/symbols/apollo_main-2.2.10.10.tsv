@@ -7873,7 +7873,32 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005C9B50	0x005C9C0C	188	conversate_ui_exit_prompt_show	g2-conversate-ui	Inferred	2.2.10.10: moved from 2.2.9.22 0x005C6F14	7ec3b3d270bf556d44ae1d9f13fc810cb3db3aa7d5092c049df29bc7e0fe4c41
 0x005C9C0C	0x005C9D64	344	FUN_005c6fd0		Unverified	2.2.10.10: moved from 2.2.9.22 0x005C6FD0	69f7245e4e3ab0458a998d9164eeb215646c20a8144cafc4383e718d634816d0
 0x005C9D64	0x005C9DEC	136	conversate_ui_network_error_prompt_show	g2-conversate-ui	Inferred	2.2.10.10: moved from 2.2.9.22 0x005C7128	a6404f22aa2f8ed999b1404c40c381580efa6834889476371ccaf99adacc0efe
-0x005C9DEC	0x005CAB28	3388	FUN_005c71b0		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x005C71B0	ca3de8ba74311e538c878feb9be20946adad975be4f5235c6811919e87a85ce9
+0x005C9DEC	0x005C9E58	108	FUN_005c9dec		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	1348e81ba96dbf6909094f1fc54dfd4168a770168ef09be566d07040264722a6
+0x005C9E58	0x005C9E8E	54	FUN_005c9e58		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	3771c649ef7d7185e6d319958c239a777972477425d9cff804d896744826fdae
+0x005C9E8E	0x005C9FFC	366	FUN_005c9e8e		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	fd90d9f2eb0af9ef990c57ab1817336f0862fd042b98f323dcbcadc69efdc616
+0x005C9FFC	0x005CA018	28	FUN_005c9ffc		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	7c3b17554b9b40dd4ca4509137d2d172add6c2b1b772179fe8d0788b5b034507
+0x005CA018	0x005CA032	26	FUN_005ca018		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	024e3cd4c4c619d4b8d63e2dc5e1305992a186c6cdc5cc50110e5094cb8cae2b
+0x005CA032	0x005CA0B4	130	FUN_005ca032		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	022a3f0627f21354e074c9eb433d1bd11f77480290ee649b824b841a96668740
+0x005CA0B4	0x005CA134	128	FUN_005ca0b4		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	d8199fed99632c6a2a963912b7bdd80e17e347e6b6df20cc25caae67a9add3b7
+0x005CA134	0x005CA13E	10	FUN_005ca134		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	0cf83d42437a0faac4cee77bfdb606ae552e53f8e3f37e4ae0bc9838cb6867f4
+0x005CA13E	0x005CA160	34	FUN_005ca13e		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	2758287d1b3aa3e52c0c4955bd66004cf5a1c02e488c7295f4850049c561b09f
+0x005CA160	0x005CA1C0	96	FUN_005ca160		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	d14adcb5c84090f065e4a329bce779b03c55afd51271f2adadf513a7cde0a82a
+0x005CA1C0	0x005CA1F4	52	FUN_005ca1c0		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	f05ca2f3e0f14894a3b7215c8d4bd46073c9d1c9577259ce02668ffc905777bb
+0x005CA1F4	0x005CA280	140	FUN_005ca1f4		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	09254a739fa046a0604e808879f39ff5080793d1bc85ab88fd1a607e185b4e04
+0x005CA280	0x005CA288	8	FUN_005ca280		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	e914be7746266a89cad2e362a4f3b56a227493c8bbf11a84198a201a2d0cdcca
+0x005CA288	0x005CA2A0	24	FUN_005ca288		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	fa0994491933046cfa49ec917d83cb6e976505520a50874b790c7878956e464f
+0x005CA2A0	0x005CA2C4	36	FUN_005ca2a0		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	45e54934d8c2209f1d36b57571dcffd0b6fbe7bf7ae6a707938e14b2b08ae494
+0x005CA2C4	0x005CA2F4	48	FUN_005ca2c4		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	1248a01bf1b1981be12af8a0731f8ee3dc76d0b148163d80c2f714da05aeac91
+0x005CA2F4	0x005CA314	32	FUN_005ca2f4		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	d7492712a98ecd3ae35b7218a63ed93e5f33cdb08f88e252dde25c9b675afe1d
+0x005CA314	0x005CA324	16	FUN_005ca314		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	bdc8027eca4a9629ad1369dc7840e26d0df96abe52dfb7d00e7012063db39739
+0x005CA324	0x005CA380	92	FUN_005ca324		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	653c8103471f1b49d4330f5415e2b6f117d210285df4ce7f15ba7e8868645b26
+0x005CA380	0x005CA418	152	FUN_005ca380		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	70cfc20eb4bfc8d838ee3e43cf1ed247c94c03775243bfb7a93fa34ec102a0d9
+0x005CA418	0x005CA4CC	180	FUN_005ca418		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	259b23cb6342e80cf4ec2b86f5f0c4686cea2742aec87d56e7bca7bab1e1f7d2
+0x005CA4CC	0x005CA670	420	FUN_005ca4cc		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	ee0c361b3d7235ed224ae0d44bb4d0da9199e297508f9f4413ed530293676b1d
+0x005CA670	0x005CA86C	508	FUN_005ca670		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	91bbe9d84e262d0b9e851f65e419fb1ba642a4bdd79a97a5bdcff421ab5071ab
+0x005CA86C	0x005CA954	232	FUN_005ca86c		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	efd3afb8522ab0ca97fe42dd9ec54944424749d45fd841405f9203512cd5dec9
+0x005CA954	0x005CA970	28	FUN_005ca954		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	434c4cd05a7299312272449869fa9bf8d2829f82bb6669225154074e251d6c52
+0x005CA970	0x005CAB28	440	FUN_005ca970		Unverified	2.2.10.10: conversation UI aggregate split at reviewed entry and return	9ff9a2f28b138cd4257f1b01e1d1bd543965716b519fed5b831f916fac25538b
 0x005CAB28	0x005CAD06	478	APP_PbConversateRxFrameDataProcess	g2-pb-service-conversate	Strong	2.2.10.10: moved from 2.2.9.22 0x005C7EEC	65327a6a1c8f94451101344da70ed457dcfd15423e2753cb21371ccf2d84b1fb
 0x005CAD06	0x005CAE2E	296	APP_PbConversateTxEncodeNotify	g2-pb-service-conversate	Strong	2.2.10.10: moved from 2.2.9.22 0x005C80CA	be1399ab03dca0fac1da9503deb8c7a91c8aa72b51e974bf0277cade1ea03bbb
 0x005CAE2E	0x005CAF0A	220	APP_PbConversateTxEncodePrepNoteListRequest	g2-pb-service-conversate	Strong	2.2.10.10: moved from 2.2.9.22 0x005C81F2	32bc6fc0eee31e19dc23e46ee00e4a2f9fc9a352f5352a43c35afc840e52c928
