@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Resolve touch copy-helper callsite 0x4864 as an indirect provider callback wrapper",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "function": {
+    "start": "0x4860",
+    "end": "0x486C",
+    "stock_sha256": "1a586e27e01bb88464842bfddca5cbffebd1eb098f9d717133855e73ce132a95",
+    "instructions": [
+      {
+        "address": "0x4860",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      {
+        "address": "0x4862",
+        "mnemonic": "movs",
+        "operands": "r0, r3"
+      },
+      {
+        "address": "0x4864",
+        "mnemonic": "bl",
+        "operands": "#0xaa2c"
+      },
+      {
+        "address": "0x4868",
+        "mnemonic": "movs",
+        "operands": "r0, #0"
+      },
+      {
+        "address": "0x486A",
+        "mnemonic": "pop",
+        "operands": "{r4, pc}"
+      }
+    ],
+    "semantic": "Copies incoming r2 bytes from incoming r1 to incoming r3 via helper 0xAA2C, then returns zero."
+  },
+  "indirect_provider_reference": {
+    "word_address": "0x48A4",
+    "thumb_entry_value": "0x4861",
+    "occurrences_of_value_in_flash": 1
+  },
+  "source_correlation": "g2/src/touch/eeprom/providers.c touch_storage_copy; existing touch.tsv maps 0x4860..0x486C as touch_flash_1560_copy_callback",
+  "review": [
+    "Function entry is a push at 0x4860 and return is a pop at 0x486A; 0x4864 is an interior BL, not a separate entry.",
+    "The argument transfer movs r0,r3 establishes destination from incoming r3. r1 and r2 pass through to the copy helper.",
+    "The stock flash contains a Thumb function pointer 0x4861 at 0x48A4, consistent with indirect provider dispatch."
+  ],
+  "limits": [
+    "Source and destination buffers are caller-controlled; this local classification cannot exclude executable copies.",
+    "No global indirect caller or nested-image discovery closure.",
+    "G1 remains not_run."
+  ]
+}

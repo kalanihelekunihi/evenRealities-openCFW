@@ -254,6 +254,13 @@ Slots: 5 active (stride 28 B: six scan words + IIR word at +24) and 4 LP (stride
 - Write dispatcher 0x8AAC: reject size 0, `(addr+size) mod 2^32 > capacity`, null; simple (context byte 13) vs extended; reject 0x093E0000. EEPROM context (32 B): logical rows u16+0, physical row u16+2, sector u32+4, capacity +8, wear +12, simple +13, redundant +14, program mode +15, base +16, historic cap u16+20, payload cap u16+22, last row +24, provider +28 [touch-extended-rows-2026-10-08], [touch-read-closure-2026-10-08].
 - Row: checksum u32+0, sequence +4, logical address +8, length +12, payload +16, historic half +64. Row CRC **0x7F6C: CRC-8 (seed 0xFF, poly 0x31, MSB-first) over bytes 1..124** (excludes byte 0 and 125..127). DefineLast picks strictly greater unsigned sequence with valid CRC (main wins ties; 0xFFFFFFFF outranks wrapped small). Redundant copy at +rows·wear·rowsize. Erase API writes a versioned empty row into every main/mirror row (not all-zero) [touch-history-closure-2026-10-08].
 - Provider 0x20000ED4 (creator 0x486C): slot5 copy 0x4861 (returns 0), slot6 program rows 0x4811, slot7 zero rows 0x47B1, slot11 is-erase-required 0x47AB → 0. Row adapters iterate 128-B rows and **discard every `Cy_Flash_WriteRow` status, returning 0** [touch-flash-provider-2026-10-08].
+- The current campaign's stock flash replay confirms that the copy at
+  `0x4864` is inside the `0x4860..0x486C` provider callback. It passes
+  incoming `r3` as destination, `r1` as source, and `r2` as length to
+  the byte-copy helper, then returns zero. The Thumb pointer `0x4861`
+  occurs in the provider table at `0x48A4`. The caller controls the
+  copied region, so this does not close the nested-code discovery sweep.
+  [Current-campaign callback review](../../evidence/g2-20261112-p1-touch-copy-callback-4860.json)
 - `Cy_Flash_WriteRow` 0x8D50: main <0x10000 or SFLASH 0x0FFFF200..0x0FFFF3FF, 128-B aligned; SROM load opcode 4, then with IRQs off backup 0x16, config 0x15, program 5 (main) or 0x18 (SFLASH), restore 0x17; program error precedes restore error. Status decoder 0x8BF4 reads SYSARG once: 0xA… → 0; F0000001 → 0x00520001; F0000003/4 → 0x00520004; F0000005 → 0x00520005; F0000007 → 0; F0000008/9 → 0x00500008/9; F0000011/13/14 → 0x00520021; other F → 0x005200FF; else 0x00500023.
 
 ### 1.11 Power management, clocks, ILO
