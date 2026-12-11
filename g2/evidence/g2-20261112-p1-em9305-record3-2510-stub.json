@@ -1,0 +1,65 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x302510",
+      "--stop-address=0x302516",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "The adjacent ffff word is unclassified despite objdump rendering it as bl_s.",
+    "Execution path, independent classification, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "bytes_hex": "f1c0d1c0e07e",
+    "candidate_code_bytes": 6,
+    "decoded_operations": [
+      "push_s blink",
+      "pop_s blink",
+      "j_s [blink]"
+    ],
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-2510-candidate-001/001/stub.objdump.txt",
+      "sha256": "b405f9396b29d3176e43a9d3e978cd9c0003dad87c3a96b203186f9b0b9b07b8"
+    },
+    "following_erased_word": {
+      "address": "0x302516",
+      "bytes_hex": "ffff",
+      "role": "unknown"
+    },
+    "identical_prior_stub_span": [
+      "0x302508",
+      "0x30250e"
+    ],
+    "package_span": [
+      1332,
+      1338
+    ],
+    "record3_offsets": [
+      272,
+      278
+    ],
+    "runtime_span": [
+      "0x302510",
+      "0x302516"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Stock EM9305 record-3 six-byte return stub at 0x302510.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
