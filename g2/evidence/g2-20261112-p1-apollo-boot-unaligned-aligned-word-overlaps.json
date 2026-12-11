@@ -1,15 +1,49 @@
 {
   "schema_version": 1,
   "campaign_id": "20261112T092142Z",
-  "scope": "Thirteen unaligned boot pointer-pattern windows that cross aligned 32-bit data words",
+  "scope": "Twenty-eight unaligned boot pointer-pattern windows outside current instruction-ledger intervals that cross aligned 32-bit words",
   "locked_payload_sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
   "pointer_sweep_sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1",
   "groups": {
     "mmio_literal_words": 2,
     "descriptor_numeric_records": 3,
-    "aligned_numeric_pairs": 8
+    "aligned_numeric_pairs": 8,
+    "other_aligned_word_views": 15
   },
   "rows": [
+    {
+      "source_raw_offset": 52035,
+      "window_runtime_address": "0x0041CB43",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00412000",
+      "aligned_left_address": "0x0041CB40",
+      "aligned_left_word_hex": "0x0003BFC0",
+      "aligned_right_address": "0x0041CB44",
+      "aligned_right_word_hex": "0x40004120",
+      "overlap_bytes_hex": "00204100"
+    },
+    {
+      "source_raw_offset": 53781,
+      "window_runtime_address": "0x0041D215",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x0042c000",
+      "aligned_left_address": "0x0041D214",
+      "aligned_left_word_hex": "0x42C00000",
+      "aligned_right_address": "0x0041D218",
+      "aligned_right_word_hex": "0x40021000",
+      "overlap_bytes_hex": "00c04200"
+    },
+    {
+      "source_raw_offset": 62145,
+      "window_runtime_address": "0x0041F2C1",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x004197d7",
+      "aligned_left_address": "0x0041F2C0",
+      "aligned_left_word_hex": "0x4197D784",
+      "aligned_right_address": "0x0041F2C4",
+      "aligned_right_word_hex": "0x40240000",
+      "overlap_bytes_hex": "d7974100"
+    },
     {
       "source_raw_offset": 71033,
       "window_runtime_address": "0x00421579",
@@ -31,6 +65,138 @@
       "aligned_right_address": "0x00421580",
       "aligned_right_word_hex": "0x42002000",
       "overlap_bytes_hex": "60004200"
+    },
+    {
+      "source_raw_offset": 86439,
+      "window_runtime_address": "0x004251A7",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00411040",
+      "aligned_left_address": "0x004251A4",
+      "aligned_left_word_hex": "0x40060000",
+      "aligned_right_address": "0x004251A8",
+      "aligned_right_word_hex": "0x40004110",
+      "overlap_bytes_hex": "40104100"
+    },
+    {
+      "source_raw_offset": 94541,
+      "window_runtime_address": "0x0042714D",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00427c00",
+      "aligned_left_address": "0x0042714C",
+      "aligned_left_word_hex": "0x427C0001",
+      "aligned_right_address": "0x00427150",
+      "aligned_right_word_hex": "0x00000000",
+      "overlap_bytes_hex": "007c4200"
+    },
+    {
+      "source_raw_offset": 94553,
+      "window_runtime_address": "0x00427159",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x0042c000",
+      "aligned_left_address": "0x00427158",
+      "aligned_left_word_hex": "0x42C00001",
+      "aligned_right_address": "0x0042715C",
+      "aligned_right_word_hex": "0x42700000",
+      "overlap_bytes_hex": "00c04200"
+    },
+    {
+      "source_raw_offset": 98401,
+      "window_runtime_address": "0x00428061",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00424800",
+      "aligned_left_address": "0x00428060",
+      "aligned_left_word_hex": "0x42480000",
+      "aligned_right_address": "0x00428064",
+      "aligned_right_word_hex": "0x447A0000",
+      "overlap_bytes_hex": "00484200"
+    },
+    {
+      "source_raw_offset": 109845,
+      "window_runtime_address": "0x0042AD15",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00424800",
+      "aligned_left_address": "0x0042AD14",
+      "aligned_left_word_hex": "0x42480000",
+      "aligned_right_address": "0x0042AD18",
+      "aligned_right_word_hex": "0x42400000",
+      "overlap_bytes_hex": "00484200"
+    },
+    {
+      "source_raw_offset": 109849,
+      "window_runtime_address": "0x0042AD19",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00424000",
+      "aligned_left_address": "0x0042AD18",
+      "aligned_left_word_hex": "0x42400000",
+      "aligned_right_address": "0x0042AD1C",
+      "aligned_right_word_hex": "0x447A0000",
+      "overlap_bytes_hex": "00404200"
+    },
+    {
+      "source_raw_offset": 114689,
+      "window_runtime_address": "0x0042C001",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00424800",
+      "aligned_left_address": "0x0042C000",
+      "aligned_left_word_hex": "0x42480000",
+      "aligned_right_address": "0x0042C004",
+      "aligned_right_word_hex": "0x42400000",
+      "overlap_bytes_hex": "00484200"
+    },
+    {
+      "source_raw_offset": 114693,
+      "window_runtime_address": "0x0042C005",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00424000",
+      "aligned_left_address": "0x0042C004",
+      "aligned_left_word_hex": "0x42400000",
+      "aligned_right_address": "0x0042C008",
+      "aligned_right_word_hex": "0x447A0000",
+      "overlap_bytes_hex": "00404200"
+    },
+    {
+      "source_raw_offset": 119029,
+      "window_runtime_address": "0x0042D0F5",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00420c00",
+      "aligned_left_address": "0x0042D0F4",
+      "aligned_left_word_hex": "0x420C0000",
+      "aligned_right_address": "0x0042D0F8",
+      "aligned_right_word_hex": "0xC3888000",
+      "overlap_bytes_hex": "000c4200"
+    },
+    {
+      "source_raw_offset": 119037,
+      "window_runtime_address": "0x0042D0FD",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00424800",
+      "aligned_left_address": "0x0042D0FC",
+      "aligned_left_word_hex": "0x42480000",
+      "aligned_right_address": "0x0042D100",
+      "aligned_right_word_hex": "0x447A0000",
+      "overlap_bytes_hex": "00484200"
+    },
+    {
+      "source_raw_offset": 120781,
+      "window_runtime_address": "0x0042D7CD",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00420400",
+      "aligned_left_address": "0x0042D7CC",
+      "aligned_left_word_hex": "0x42040000",
+      "aligned_right_address": "0x0042D7D0",
+      "aligned_right_word_hex": "0x42400000",
+      "overlap_bytes_hex": "00044200"
+    },
+    {
+      "source_raw_offset": 120785,
+      "window_runtime_address": "0x0042D7D1",
+      "group": "other_aligned_word_views",
+      "heuristic_pointer_word_hex": "0x00424000",
+      "aligned_left_address": "0x0042D7D0",
+      "aligned_left_word_hex": "0x42400000",
+      "aligned_right_address": "0x0042D7D4",
+      "aligned_right_word_hex": "0x40008800",
+      "overlap_bytes_hex": "00404200"
     },
     {
       "source_raw_offset": 129262,
@@ -155,8 +321,9 @@
     }
   ],
   "limits": [
-    "These are exact byte overlaps across aligned words. MMIO and numeric-record labels describe adjacent byte patterns and prior local evidence; they do not prove every runtime consumer.",
-    "Other unaligned windows and global nested-image discovery remain open."
+    "All 28 windows are exact shifted byte views across adjacent aligned 32-bit words. The alignment and adjacent values support an overlap interpretation; complete table ownership and runtime consumers remain open.",
+    "The one partially instruction-ledger-covered unaligned window at raw 0x3FF remains separately unresolved.",
+    "Other global nested-image discovery remains open."
   ],
   "status": {
     "canonical_admission": "none",
