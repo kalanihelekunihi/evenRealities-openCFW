@@ -1,0 +1,71 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "record0_disassembly_sha256": "785e94ad341c0b50395bc18b65feaf6e2fd9a11df41f7a2b80755e1541b5353e",
+    "record0_sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee",
+    "record1_disassembly_sha256": "3296b598850bcf91fdb9c4493c8e59a1036416e4047704c248b1ffdd727f2ce6",
+    "record1_sha256": "e3fdf1874d05d7687aeda3b60061dd0f3814fdc0b246d7bfbe2291fa457d645b",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "The vendor checkCRC boundary extends past the stock return and cannot be inherited as a stock function boundary.",
+    "The locked direct caller and gap-free decode support candidate code; helper targets and routine behavior require separate review.",
+    "No external boot-ROM selection, independent classification review, canonical admission or G1 pass."
+  ],
+  "result": {
+    "candidate_package_span": [
+      436,
+      478
+    ],
+    "candidate_record1_offsets": [
+      88,
+      130
+    ],
+    "candidate_runtime_span": [
+      "0x300458",
+      "0x300482"
+    ],
+    "candidate_stock_sha256": "2944b9dff395d7889d31d4bfb6504056c8dba8d117c4c023b3a493293dad877d",
+    "direct_edges": [
+      {
+        "from": "0x30045c",
+        "target_role": "helper_or_other",
+        "to": "0x30064c"
+      },
+      {
+        "from": "0x300462",
+        "target_role": "same_slice",
+        "to": "0x300480"
+      },
+      {
+        "from": "0x300474",
+        "target_role": "helper_or_other",
+        "to": "0x300484"
+      },
+      {
+        "from": "0x30047a",
+        "target_role": "same_slice",
+        "to": "0x300474"
+      }
+    ],
+    "following_nop": "0x300482",
+    "printed_instruction_rows": 15,
+    "record0_direct_caller": {
+      "bytes_hex": "460c2000",
+      "from": "0x300016",
+      "to": "0x300458"
+    },
+    "return_address": "0x300480",
+    "vendor_checkCRC_boundary": [
+      "0x300458",
+      "0x30048a"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Stock EM9305 record-1 routine at 0x300458 bounded by locked record-0 caller, gap-free ARC decode and leave instruction.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
