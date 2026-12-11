@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "Changed stock 2.2.9.22 Apollo BLE diagnostic link emission function mapping",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x004CBACC",
+    "end": "0x004CBB2C",
+    "name": "ble_diag_emit_link",
+    "confidence": "Inferred",
+    "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004B9A20 sim 0.515",
+    "stock_sha256": "85079134a5263f055334614095b5e11163c0c77df542bc67765270cb3dc466a0"
+  },
+  "review": [
+    "The changed body indexes the BLE diagnostic record by r1 & 3, reads its two leading fields, forwards stacked arguments and the indexed fields to the local BLE diagnostic emission routine at 0x004CBA72, then returns.",
+    "The 2.2.8.4 counterpart at 0x004B9A20 performs the same record lookup and forwarding pattern into 0x004B99C6. Additional logic in the new body means the behavioral name remains inferred."
+  ],
+  "limits": [
+    "Capstone does not decode the instruction at 0x004CBAF8 in this local host toolchain; the adjacent control and data flow remains visible.",
+    "Changed function semantics need full pseudocode and independent review.",
+    "This mapping does not establish complete C source, simulator boot, or hardware behavior."
+  ]
+}

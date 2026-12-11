@@ -3234,7 +3234,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CBA46	0x004CBA56	16	ble_diag_inc32	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B999A	39a9cc871b40f76b6e70fc23c8c789308b13949bad2a8505c2c29f9c74fed950
 0x004CBA56	0x004CBA72	28	ble_diag_role_of	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B99AA	ac6b47a318839849047fe4b8a045a1f0eeef253595907f2bb896c3b99cfeeb9f
 0x004CBA72	0x004CBACC	90	ble_diag_emit	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B99C6	e50336e7965725f2b6dea9660178007ae6daeecd3892152e70885fcc9fcabd63
-0x004CBACC	0x004CBB2C	96	FUN_004cbacc		Unverified	2.2.9.22: added (new-body)	85079134a5263f055334614095b5e11163c0c77df542bc67765270cb3dc466a0
+0x004CBACC	0x004CBB2C	96	ble_diag_emit_link	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004B9A20 sim 0.515	85079134a5263f055334614095b5e11163c0c77df542bc67765270cb3dc466a0
 0x004CBB2C	0x004CBB3E	18	ble_diag_link_state	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9A64	ad0c2561089ce8a366c7b301037a03f611c0169caac355fdfc25e3e886997b1c
 0x004CBB3E	0x004CBC7E	320	FUN_004cbb3e		Unverified	2.2.9.22: added (new-body)	58507e28191577890bbb65811769364237eaa3384d13690cc36a4c5602973310
 0x004CBC7E	0x004CBCBC	62	ble_diag_session_begin	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: exact stock span of moved reviewed BLE diagnostic session-begin function	d5c6b8d4989f63f72347372996e84a90d7d0b7f891ddaa8b690acd62afe2b38a

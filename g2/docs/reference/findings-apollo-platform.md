@@ -365,6 +365,12 @@ from maintained symbol gaps. The changed function starting at
 `0x004CBACC` remains unnamed pending review.
 [2.2.9.22 BLE diagnostic prefix review](../../evidence/g2-apollo-22922-ble-diag-prefix-review.json)
 
+The adjacent changed `0x004CBACC..0x004CBB2C` function indexes the
+BLE diagnostic record and forwards its fields to the local emission
+routine, matching the prior release's link-emission call pattern.
+Its semantic name is inferred because the body also changed.
+[2.2.9.22 BLE link-emission review](../../evidence/g2-apollo-22922-ble-diag-emit-link-review.json)
+
 Four more 2.2.9.22 BLE diagnostic functions have reviewed moved
 spans: `ble_diag_link_state` at `0x004CBB2C`, then
 `ble_diag_session_begin`, `ble_diag_session_mark`, and
