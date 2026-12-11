@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "Six ARC entries decode contiguously through returns or tail branches; callback calls target 0x314538 and BSP writes and syncs its control register.",
+    "Existing C source identifies each entry. Five alignment NOPs are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 6,
+    "candidate_code_bytes_per_view": 146
+  },
+  "inputs": {
+    "bsp_source": {
+      "path": "g2/src/em9305/application/em9305_link_closure.c",
+      "sha256": "78ebef92e34280497f22b0c7b541ba3137e1fb8db138760f0a0be1a2b2170fe2"
+    },
+    "controller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "mask_source": {
+      "path": "g2/src/em9305/qpc-scheduler/sleep_queries.c",
+      "sha256": "102ac3b401c556c73c446497d4ab9185db6c3789ecbdd372c0e690a62411246e"
+    },
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 28,
+      "instruction_count": 10,
+      "record3_span": [
+        2660,
+        2688
+      ],
+      "role": "mask_update",
+      "runtime_span": [
+        "0x302e64",
+        "0x302e80"
+      ],
+      "sha256": "7aaf5bda2b98172054f360a95dd0bbaab7be707e7d0ae607770ba5c87955705c"
+    },
+    {
+      "candidate_bytes": 14,
+      "instruction_count": 3,
+      "record3_span": [
+        2688,
+        2702
+      ],
+      "role": "bsp_init",
+      "runtime_span": [
+        "0x302e80",
+        "0x302e8e"
+      ],
+      "sha256": "603d7625823b10f1135cba6f7340bebea6f41fd66064c8e43da4604843e369b5"
+    },
+    {
+      "candidate_bytes": 18,
+      "instruction_count": 4,
+      "record3_span": [
+        2704,
+        2722
+      ],
+      "role": "callback_slot3",
+      "runtime_span": [
+        "0x302e90",
+        "0x302ea2"
+      ],
+      "sha256": "fc7713ea2c88151d1783e2f4df600f4dfe8c29090f7870ab27f0ef98c8e7fae7"
+    },
+    {
+      "candidate_bytes": 34,
+      "instruction_count": 11,
+      "record3_span": [
+        2724,
+        2758
+      ],
+      "role": "callback_slots7_8",
+      "runtime_span": [
+        "0x302ea4",
+        "0x302ec6"
+      ],
+      "sha256": "7d84c8a5d91327c1781f7e70ca6942d3bb29ff739760835cfaa9386e3bb28f4e"
+    },
+    {
+      "candidate_bytes": 14,
+      "instruction_count": 4,
+      "record3_span": [
+        2760,
+        2774
+      ],
+      "role": "callback_slot6",
+      "runtime_span": [
+        "0x302ec8",
+        "0x302ed6"
+      ],
+      "sha256": "3119eabb756166eec9234d02aebd2dbda1e63f4a865006b55e9c8866ce20055c"
+    },
+    {
+      "candidate_bytes": 38,
+      "instruction_count": 11,
+      "record3_span": [
+        2776,
+        2814
+      ],
+      "role": "callback_slot12_and_clear",
+      "runtime_span": [
+        "0x302ed8",
+        "0x302efe"
+      ],
+      "sha256": "e8aa1aa3aa98587c10559584cf18577b56844ad16321d7733014ad3e38ec4fc9"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
