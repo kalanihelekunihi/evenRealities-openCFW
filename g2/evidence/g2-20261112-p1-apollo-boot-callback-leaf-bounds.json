@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Four bounded Apollo boot callback targets promoted from pointer candidates to exact short function spans",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "callback_pointer_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-callback-pointer-block-index.json",
+    "sha256": "b7036716d5ecaec97ea61d28cb5138e36d03983083147ac908b43a22e987f418"
+  },
+  "functions": [
+    {"entry": "0x0042D5C2", "end_exclusive": "0x0042D5CC", "size": 10, "pointer_literal": "0x0041D18C", "bytes_hex": "01207d49087000207047", "sha256": "25ecf9ae2286c9e2a088491125d73344390d883b7e889f4e480429ed557eaea5", "terminal_instruction": "0x0042D5CA BX LR", "next_entry": "0x0042D5CC"},
+    {"entry": "0x0042D692", "end_exclusive": "0x0042D6A6", "size": 20, "pointer_literal": "0x0041D198", "bytes_hex": "6148016851f00301016001206449087000207047", "sha256": "3b333cb5bf6987caae18a3c3e272c286410f2799228a448ebff2604aa4d39035", "terminal_instruction": "0x0042D6A4 BX LR", "next_entry": "0x0042D6A6"},
+    {"entry": "0x0042D6A6", "end_exclusive": "0x0042D6C0", "size": 26, "pointer_literal": "0x0041D19C", "bytes_hex": "62490878002806d05a4802689208920002600020087000207047", "sha256": "91ded6f9e1cf5752f96528944986774aa26f111293f66fc7fe31ac405e739f43", "terminal_instruction": "0x0042D6BE BX LR", "next_entry": "0x0042D6C0"},
+    {"entry": "0x0042D848", "end_exclusive": "0x0042D84C", "size": 4, "pointer_literal": "0x0041D188", "bytes_hex": "00207047", "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4", "terminal_instruction": "0x0042D84A BX LR", "next_entry": "0x0042D84C"}
+  ],
+  "limits": [
+    "These four exact function extents and direct pointer literals do not prove that every conditional assignment or indirect call occurs at runtime.",
+    "Other callback targets and bootloader nested-image discovery remain open. No canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
