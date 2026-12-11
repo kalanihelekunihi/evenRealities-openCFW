@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound uncensused Thumb body and following nine-word literal pool in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x0041B752",
+    "end_exclusive": "0x0041B83C",
+    "bytes": 234,
+    "leading_alignment_halfword": {
+      "address": "0x0041B752",
+      "bytes_hex": "0000"
+    },
+    "routine": {
+      "start": "0x0041B754",
+      "end_exclusive": "0x0041B818",
+      "bytes": 196,
+      "sha256": "c3edd5f6f6586521c7b1ab6e9a5b2d3f8a4cd58ebd369b9417f4c2474e0d3735",
+      "sequential_thumb_mclass_instructions": 77,
+      "first_instruction": "0x0041B754 push.w {r4, r5, r6, r7, r8, lr}",
+      "terminal_instruction": "0x0041B814 pop.w {r4, r5, r6, r7, r8, pc}",
+      "reachability": "open"
+    },
+    "literal_pool": {
+      "start": "0x0041B818",
+      "end_exclusive": "0x0041B83C",
+      "bytes": 36,
+      "sha256": "ad59af3d486eae40b9c86b5874dd4d5056766f43542d53e0b3a4482fd5a85604",
+      "aligned_words": 9,
+      "direct_load_count": 14,
+      "rows": [
+        {
+          "address": "0x0041B818",
+          "value": "0xE000E100",
+          "direct_loads": [
+            "0x0041B624"
+          ]
+        },
+        {
+          "address": "0x0041B81C",
+          "value": "0xE000E280",
+          "direct_loads": [
+            "0x0041B640"
+          ]
+        },
+        {
+          "address": "0x0041B820",
+          "value": "0xE000E400",
+          "direct_loads": [
+            "0x0041B656"
+          ]
+        },
+        {
+          "address": "0x0041B824",
+          "value": "0xE000ED18",
+          "direct_loads": [
+            "0x0041B660"
+          ]
+        },
+        {
+          "address": "0x0041B828",
+          "value": "0x20027120",
+          "direct_loads": [
+            "0x0041B67A",
+            "0x0041B734",
+            "0x0041B77E"
+          ]
+        },
+        {
+          "address": "0x0041B82C",
+          "value": "0x20027124",
+          "direct_loads": [
+            "0x0041B692",
+            "0x0041B6FC",
+            "0x0041B796"
+          ]
+        },
+        {
+          "address": "0x0041B830",
+          "value": "0xE000ED04",
+          "direct_loads": [
+            "0x0041B6D6"
+          ]
+        },
+        {
+          "address": "0x0041B834",
+          "value": "0x20027128",
+          "direct_loads": [
+            "0x0041B70E",
+            "0x0041B75A"
+          ]
+        },
+        {
+          "address": "0x0041B838",
+          "value": "0x7FFFFFF0",
+          "direct_loads": [
+            "0x0041B740"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": [
+    "The routine is bounded by full Thumb decode and terminal POP PC; no incoming entry has been established here.",
+    "All nine pool words have direct PC-relative loads from bounded symbol/body ranges; semantic roles and indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
