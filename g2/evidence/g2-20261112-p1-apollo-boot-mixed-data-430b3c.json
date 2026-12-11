@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact bounded partition of locked Apollo bootloader gap 0x00430B3C..0x0043194C",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x00430B3C",
+    "end_exclusive": "0x0043194C",
+    "total_bytes": 3600,
+    "section_bytes": 3600,
+    "sections": [
+      {
+        "name": "marker_word",
+        "start": "0x00430B3C",
+        "end_exclusive": "0x00430B40",
+        "bytes": 4,
+        "sha256": "98f924c6ca2743a0d625b8bbb72613cfd483c90a437a7c143fe36bbedfc2d256"
+      },
+      {
+        "name": "text_1",
+        "start": "0x00430B40",
+        "end_exclusive": "0x0043101C",
+        "bytes": 1244,
+        "sha256": "541eefa5fead29bb9250ab5df78cbc57e0919d5bf526ec3dcb9c939ae46552f2",
+        "nonempty_nul_separated_segments": 12,
+        "nul_bytes": 29,
+        "byte_class": "ASCII printable, CR, LF, or NUL only"
+      },
+      {
+        "name": "structured_words",
+        "start": "0x0043101C",
+        "end_exclusive": "0x004310C4",
+        "bytes": 168,
+        "sha256": "6cdeca31d8dc2fc3303cf8e539c076a57ffc66399f7fdc23db81022570a54714"
+      },
+      {
+        "name": "text_2",
+        "start": "0x004310C4",
+        "end_exclusive": "0x00431750",
+        "bytes": 1676,
+        "sha256": "8821ae8af52c7e44be7adb0e861a011ec164dc71a31ccc68bf8981be3e86e045",
+        "nonempty_nul_separated_segments": 23,
+        "nul_bytes": 72,
+        "byte_class": "ASCII printable, CR, LF, or NUL only"
+      },
+      {
+        "name": "crc32_stride16_values",
+        "start": "0x00431750",
+        "end_exclusive": "0x0043178C",
+        "bytes": 60,
+        "sha256": "751585b39a2d0ad63ffdd959971492f42d661c79c1332aed3c98b62df65d377e"
+      },
+      {
+        "name": "text_3",
+        "start": "0x0043178C",
+        "end_exclusive": "0x0043194C",
+        "bytes": 448,
+        "sha256": "57b8e0b93d12c9dfa0ad96a4afbd4856fa78bb45fc20efed16f395453f69a3e6",
+        "nonempty_nul_separated_segments": 7,
+        "nul_bytes": 21,
+        "byte_class": "ASCII printable, CR, LF, or NUL only"
+      }
+    ]
+  },
+  "observations": {
+    "marker_word_le": "0x12344321",
+    "structured_word_span": {
+      "nonzero_aligned_words": [
+        {
+          "address": "0x0043104C",
+          "word": "0x00000001"
+        },
+        {
+          "address": "0x00431074",
+          "word": "0x004212D9"
+        },
+        {
+          "address": "0x00431078",
+          "word": "0x00421311"
+        },
+        {
+          "address": "0x0043107C",
+          "word": "0x00421349"
+        },
+        {
+          "address": "0x00431080",
+          "word": "0x004213D5"
+        },
+        {
+          "address": "0x00431084",
+          "word": "0x00000010"
+        },
+        {
+          "address": "0x00431088",
+          "word": "0x00000100"
+        },
+        {
+          "address": "0x0043108C",
+          "word": "0x00001000"
+        },
+        {
+          "address": "0x00431090",
+          "word": "0x00000BC0"
+        },
+        {
+          "address": "0x00431094",
+          "word": "0x000001F4"
+        },
+        {
+          "address": "0x00431098",
+          "word": "0x00001000"
+        },
+        {
+          "address": "0x0043109C",
+          "word": "0x00000100"
+        }
+      ],
+      "zero_bytes": 146,
+      "odd_thumb_pointers": [
+        "0x004212D9",
+        "0x00421311",
+        "0x00421349",
+        "0x004213D5"
+      ],
+      "pointer_to_inner_0x00431070_at": "0x0042139C"
+    },
+    "crc32_sparse_sequence": {
+      "polynomial_reflected": "0xEDB88320",
+      "algorithm": "For each index i, repeat 8 times: c=(c>>1) XOR polynomial if low bit set, else c>>1.",
+      "indices": [
+        16,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144,
+        160,
+        176,
+        192,
+        208,
+        224,
+        240
+      ],
+      "values": [
+        "0x1DB71064",
+        "0x3B6E20C8",
+        "0x26D930AC",
+        "0x76DC4190",
+        "0x6B6B51F4",
+        "0x4DB26158",
+        "0x5005713C",
+        "0xEDB88320",
+        "0xF00F9344",
+        "0xD6D6A3E8",
+        "0xCB61B38C",
+        "0x9B64C2B0",
+        "0x86D3D2D4",
+        "0xA00AE278",
+        "0xBDBDF21C"
+      ],
+      "exact_match": true
+    },
+    "aligned_pointer_words_to_section_starts": {
+      "0x00430B40": [
+        "0x004150A4"
+      ],
+      "0x0043101C": [
+        "0x00413FEC"
+      ],
+      "0x004310C4": [
+        "0x0042E114"
+      ],
+      "0x0043178C": [
+        "0x004213B4"
+      ]
+    }
+  },
+  "limits": [
+    "The marker word meaning and complete layout and consumers of the zero-heavy structured span are not established.",
+    "The 60-byte CRC32 sequence exactly matches every sixteenth table entry from indices 16 through 240; its runtime consumer is not established here.",
+    "Text segment byte class and boundaries are established, but this record does not claim every string consumer or semantics.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
