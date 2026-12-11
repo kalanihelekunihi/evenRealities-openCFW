@@ -1,0 +1,151 @@
+{
+  "basis": [
+    "Seven stock ARC entries decode contiguously through return or tail branches; radio and callback calls have checked targets.",
+    "Existing C source identifies the entries. Six padding NOPs are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 7,
+    "candidate_code_bytes_per_view": 272
+  },
+  "inputs": {
+    "bis_source": {
+      "path": "g2/src/em9305/application/stock_residual_code.c",
+      "sha256": "1268305a3e016cd5dc6f5f3e6f2ced8fee467d5ae6d61c92c89daa53e5bea173"
+    },
+    "controller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "radio_bind_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_dispatch_child_302f70.c",
+      "sha256": "8f24557fd24d9e4e400647671a659ee0c68cbde9300ab6cd6f79a35b19db5b5c"
+    },
+    "radio_dispatch_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_dispatch_child_302f4c.c",
+      "sha256": "9a9df624b355c5ee8fa6c291df2543e0d339b051df8fc8f41a3bfc80c59c81af"
+    },
+    "radio_request_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_dispatch_child_302f00.c",
+      "sha256": "7ff1f2047d51014db3673cc2bb262de7a8be21f4a9ddcad7efaf12cc24a4d873"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 76,
+      "instruction_count": 27,
+      "record3_span": [
+        2816,
+        2892
+      ],
+      "role": "radio_request",
+      "runtime_span": [
+        "0x302f00",
+        "0x302f4c"
+      ],
+      "sha256": "397aa17773b68984bde37ea8a9dc26ac291daeb995158a43ea89cd97e747805b"
+    },
+    {
+      "candidate_bytes": 34,
+      "instruction_count": 12,
+      "record3_span": [
+        2892,
+        2926
+      ],
+      "role": "radio_dispatch",
+      "runtime_span": [
+        "0x302f4c",
+        "0x302f6e"
+      ],
+      "sha256": "b0bf03bcec56d799f5fc69bd4cd0e1b67fe3b80a7d977a2109c3a77f3f8cfcfa"
+    },
+    {
+      "candidate_bytes": 14,
+      "instruction_count": 4,
+      "record3_span": [
+        2928,
+        2942
+      ],
+      "role": "radio_bind",
+      "runtime_span": [
+        "0x302f70",
+        "0x302f7e"
+      ],
+      "sha256": "dad9e7afa879185887b4e2436437864466c6e473ca9370c24a5ff501bbd7b9a4"
+    },
+    {
+      "candidate_bytes": 38,
+      "instruction_count": 11,
+      "record3_span": [
+        2944,
+        2982
+      ],
+      "role": "callback_slot13_and_clear",
+      "runtime_span": [
+        "0x302f80",
+        "0x302fa6"
+      ],
+      "sha256": "1a991c9f7b93d278688ca8e5ed47fd62bf19b06b87a26ad9b2c576f1beebf825"
+    },
+    {
+      "candidate_bytes": 74,
+      "instruction_count": 28,
+      "record3_span": [
+        2984,
+        3058
+      ],
+      "role": "bis_transmit",
+      "runtime_span": [
+        "0x302fa8",
+        "0x302ff2"
+      ],
+      "sha256": "9c39494847e75fa3351eb4d7f574bafa99bc16d031ab9a94b0ef1ff26c37f65b"
+    },
+    {
+      "candidate_bytes": 18,
+      "instruction_count": 4,
+      "record3_span": [
+        3060,
+        3078
+      ],
+      "role": "callback_slot4",
+      "runtime_span": [
+        "0x302ff4",
+        "0x303006"
+      ],
+      "sha256": "4c1a12d94d9fe1bb45acab4faba298fc52cb6a70ad13288a82d701c9b24ebf51"
+    },
+    {
+      "candidate_bytes": 18,
+      "instruction_count": 4,
+      "record3_span": [
+        3080,
+        3098
+      ],
+      "role": "callback_slot5",
+      "runtime_span": [
+        "0x303008",
+        "0x30301a"
+      ],
+      "sha256": "99f5f143996e34d5f3938cc908f61b93a6b0071ef9cc98121c469d5a64d2e2d1"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
