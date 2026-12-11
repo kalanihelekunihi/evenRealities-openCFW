@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Four locked-byte Thumb routines absent from historical bootloader entry census",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "rows": [
+    {
+      "address": "0x0041733C",
+      "end_exclusive": "0x00417392",
+      "bytes": 86,
+      "sha256": "3d6da1a7bb77911823a8999d787e232aaf5134a06301a6566a1c6988f91ed13e",
+      "entry_instruction": {
+        "bytes_hex": "38b5",
+        "mnemonic": "push",
+        "operands": "{r3, r4, r5, lr}"
+      },
+      "terminal_return": {
+        "address": "0x00417390",
+        "bytes_hex": "32bd",
+        "mnemonic": "pop",
+        "operands": "{r1, r4, r5, pc}"
+      },
+      "direct_bl_callers": [
+        {
+          "address": "0x0043194E",
+          "bytes_hex": "e5f7f5fc"
+        }
+      ]
+    },
+    {
+      "address": "0x00417392",
+      "end_exclusive": "0x004173CA",
+      "bytes": 56,
+      "sha256": "68431e6fc495d8a35461500b6fdea63ecd39f98410a5a58a84fd6b988117604f",
+      "entry_instruction": {
+        "bytes_hex": "e0b5",
+        "mnemonic": "push",
+        "operands": "{r5, r6, r7, lr}"
+      },
+      "terminal_return": {
+        "address": "0x004173C8",
+        "bytes_hex": "07bd",
+        "mnemonic": "pop",
+        "operands": "{r0, r1, r2, pc}"
+      },
+      "direct_bl_callers": [
+        {
+          "address": "0x00431982",
+          "bytes_hex": "e5f706fd"
+        }
+      ]
+    },
+    {
+      "address": "0x004173CA",
+      "end_exclusive": "0x00417438",
+      "bytes": 110,
+      "sha256": "337a2732ea67532c2f52e83af3905e873d942b8fe36058f2f3c2b34f00a734d8",
+      "entry_instruction": {
+        "bytes_hex": "18b5",
+        "mnemonic": "push",
+        "operands": "{r3, r4, lr}"
+      },
+      "terminal_return": {
+        "address": "0x00417436",
+        "bytes_hex": "10bd",
+        "mnemonic": "pop",
+        "operands": "{r4, pc}"
+      },
+      "direct_bl_callers": [
+        {
+          "address": "0x004173A2",
+          "bytes_hex": "00f012f8"
+        }
+      ]
+    },
+    {
+      "address": "0x0041F612",
+      "end_exclusive": "0x0041F776",
+      "bytes": 356,
+      "sha256": "d792de4d22e41bd8aa61105e496cc553db9e0aea14e07f8f0ae5ad08c0d3ab31",
+      "entry_instruction": {
+        "bytes_hex": "2de9fc41",
+        "mnemonic": "push.w",
+        "operands": "{r2, r3, r4, r5, r6, r7, r8, lr}"
+      },
+      "terminal_return": {
+        "address": "0x0041F772",
+        "bytes_hex": "bde8f681",
+        "mnemonic": "pop.w",
+        "operands": "{r1, r2, r4, r5, r6, r7, r8, pc}"
+      },
+      "direct_bl_callers": [
+        {
+          "address": "0x004301E8",
+          "bytes_hex": "eff713fa"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "These bounds follow direct BL references, entry instructions and terminal returns; complete control-flow and pseudocode remain for independent review.",
+    "The routine at 0x004173CA was found by decoding the newly bounded 0x00417392 routine; the earlier historical-census-only BL sweep cannot see its callsite.",
+    "No global code census, G1 admission, or source C claim."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
