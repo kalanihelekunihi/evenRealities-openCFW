@@ -1,0 +1,46 @@
+{
+  "basis": [
+    "A reconstructed controller path copies exactly 24 bytes from the default record.",
+    "Six source words pack byte for byte to the locked image."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 24
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    }
+  },
+  "limits": [
+    "The preceding three 0xff bytes stay unknown; caller pseudocode review remains open.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 24,
+      "layout": "default_record_u32_6",
+      "record3_span": [
+        205000,
+        205024
+      ],
+      "runtime_span": [
+        "0x3344c8",
+        "0x3344e0"
+      ],
+      "sha256": "0758815a2908dda2fd2757d3db13b1066fb9b3dbed8c2d975ae8ce57cb984c48"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
