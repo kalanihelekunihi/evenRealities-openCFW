@@ -1,0 +1,63 @@
+{
+  "basis": [
+    "Stock callers common_calibrate_311ffc, RF_InitHw, radio_finish_apply_3122c0 and radio_measured_level_311a40 read these table addresses, as recorded in the prior table review.",
+    "Reconstructed typed initializers pack byte for byte to the locked image."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 532
+  },
+  "inputs": {
+    "prior_table_review": {
+      "path": "g2/evidence/g2-20261123-em9305-tailshim-aux-mmio-typed-rodata-paired-sims.json",
+      "sha256": "62460197b8c3a7e53cc00be391125212a6a208f58b30ac856bbffe00c4430140"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    }
+  },
+  "limits": [
+    "Only two referenced tables are classified. The preceding 0xffff halfword and 12-byte pointer target, later data, and semantic unknowns remain unresolved.",
+    "This is candidate data coverage, not canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 80,
+      "layout": "calibration_u16_40",
+      "record3_span": [
+        203432,
+        203512
+      ],
+      "runtime_span": [
+        "0x333ea8",
+        "0x333ef8"
+      ],
+      "sha256": "cc8da21e9d790f11480f193976dd64516bf8c8c279465d138172ad8fcee5cc76"
+    },
+    {
+      "candidate_bytes": 452,
+      "layout": "rf_init_and_apply_table",
+      "record3_span": [
+        203512,
+        203964
+      ],
+      "runtime_span": [
+        "0x333ef8",
+        "0x3340bc"
+      ],
+      "sha256": "8b76177c2dd2a693b379369835e7724b5817d060b6e24ce9af245a649aff3daf"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
