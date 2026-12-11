@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "2.2.9.22 inputEventDataHandler full entry and extent",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "removed_rows": [
+    {
+      "start": "0x0044494E",
+      "end": "0x0044495E",
+      "name": "FUN_0044494e"
+    },
+    {
+      "start": "0x0044495E",
+      "end": "0x00444E40",
+      "name": "inputEventDataHandler"
+    },
+    {
+      "start": "0x00444E40",
+      "end": "0x00444FEE",
+      "name": "FUN_00444e40"
+    }
+  ],
+  "corrected": {
+    "start": "0x00444902",
+    "end": "0x00444FEE",
+    "size": 1772,
+    "name": "inputEventDataHandler",
+    "stock_sha256": "211e459e65b84067610704cd6efbefc2bcc73cd035101c1a724be71ba299832a"
+  },
+  "review": [
+    "The function begins at 0x00444902 with push {r3,r4,r5,r6,r7,lr} and ends at 0x00444FEC with pop {r4,r5,r6,r7,pc}.",
+    "Sequential Thumb decoding over the extent finds no intermediate push, pop, or branch-to-register exit. The former 0x0044494E, 0x0044495E, and 0x00444E40 starts are interior instructions.",
+    "The next release has the corresponding function at 0x0044492A..0x0044532C, independently reviewed in its boundary receipt."
+  ],
+  "limits": [
+    "The semantic name is inferred from display/input lineage, not debug symbols.",
+    "This local correction does not establish whole-image function or pseudocode completeness."
+  ]
+}

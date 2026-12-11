@@ -6,19 +6,34 @@
     "old_image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
     "new_image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
     "old_symbols_sha256": "249041dbb321b285a3882d65e6d81493872d7e2eb4649d50b68434dc7b9e5265",
-    "maintained_symbols_sha256": "f741b3ee1641fc94f4de533beb0e47f5b09d9dec9acb1f81826ca9c1c146c640",
+    "maintained_symbols_sha256": "11273cfa922231c0a1c3f7ff9a19e855a2526880aeec1e8c8dfd73f198cd0c2b",
     "ported_candidate_sha256": "7c252e2e27d87fa2f0bf05a4ec6f6e507b12004106164a1071dd09246f12fcbf"
   },
   "counts": {
-    "maintained_rows": 9677,
+    "maintained_rows": 9675,
     "ported_rows": 9690,
     "ported_unique_starts": 9676,
-    "ported_only_starts": 7,
-    "maintained_only_starts": 8,
+    "ported_only_starts": 10,
+    "maintained_only_starts": 9,
     "shared_starts_different_ends": 4,
     "maintained_stock_hash_failures": 0
   },
   "ported_only": [
+    {
+      "address": "0x0044494E",
+      "candidate_name": "FUN_0044494e",
+      "classification": "interior input handler instructions"
+    },
+    {
+      "address": "0x0044495E",
+      "candidate_name": "inputEventDataHandler",
+      "classification": "interior input handler instructions; inherited semantic label begins late"
+    },
+    {
+      "address": "0x00444E40",
+      "candidate_name": "FUN_00444e40",
+      "classification": "interior input handler logging call"
+    },
     {
       "address": "0x0047FBDA",
       "candidate_name": "PrintSmpDbRecord",
@@ -56,6 +71,11 @@
     }
   ],
   "maintained_only": [
+    {
+      "address": "0x00444902",
+      "maintained_name": "inputEventDataHandler",
+      "classification": "full input handler prologue"
+    },
     {
       "address": "0x0049BBD8",
       "maintained_name": "_otaRxNextPacketTimeout",
@@ -123,7 +143,7 @@
       "classification": "heuristic truncates BLE-connected layout handler before data tail"
     }
   ],
-  "interpretation": "Every start-set and shared-end difference in this heuristic comparison has a local classification. It does not prove whole-image function completeness.",
+  "interpretation": "Every start-set and shared-end difference in this heuristic comparison has a local classification. A cross-release review also corrected an input handler boundary that the original candidate and maintained table both misplaced. This does not prove whole-image function completeness.",
   "limits": [
     "The ported candidate has duplicate starts and stale named overrides; it is only a comparison artifact.",
     "The 2.2.9.22 symbol table still needs independent whole-image code and data review under the G2 workflow gates.",

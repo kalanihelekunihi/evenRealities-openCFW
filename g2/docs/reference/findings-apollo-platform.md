@@ -551,13 +551,19 @@ direct call targets select one label at each address. The adjacent
 settings runtime getter at `0x0046F296` is also identified separately.
 [2.2.9.22 duplicate-alias review](../../evidence/g2-apollo-22922-duplicate-alias-review.json)
 
-The reviewed 2.2.9.22 heuristic-port comparison now has seven
-ported-only starts, eight maintained-only starts, and four shared starts
+The reviewed 2.2.9.22 heuristic-port comparison now has ten
+ported-only starts, nine maintained-only starts, and four shared starts
 with different ends. Each difference is classified against the local
-instruction or data boundary; all 9,677 maintained ranges match the
+instruction or data boundary; all 9,675 maintained ranges match the
 locked stock bytes. This closes that comparison, not the whole-image
 code/data review or pseudocode gate.
 [Reviewed 2.2.9.22 symbol census](../../evidence/g2-apollo-22922-reviewed-symbol-census-delta.json)
+
+The same display input handler split found in 2.2.10.10 was also
+present in 2.2.9.22. Its true span is `0x00444902..0x00444FEE`;
+the maintained and heuristic tables had both started it inside the
+body. The 2.2.9.22 table and census receipt now include this correction.
+[2.2.9.22 input-event boundary review](../../evidence/g2-apollo-22922-input-event-boundary-review.json)
 
 The next interval, `0x004CD018..0x004CD784`, contains four BLE
 diagnostic functions. Stall-end was omitted from the maintained table;
