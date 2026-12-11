@@ -1,0 +1,86 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "candidate_code_bytes_per_view": 194
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return and branch paths; full pseudocode and runtime paths remain unreviewed.",
+    "Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 52,
+      "instruction_count": 18,
+      "record3_span": [
+        50396,
+        50448
+      ],
+      "return_address": "0x30e90e",
+      "runtime_span": [
+        "0x30e8dc",
+        "0x30e910"
+      ],
+      "sha256": "1f4edbf7121b1433ade0f6c6e4c2567228d2e1b8d84c95bf089048398744f420"
+    },
+    {
+      "candidate_bytes": 22,
+      "instruction_count": 8,
+      "record3_span": [
+        50448,
+        50470
+      ],
+      "return_address": "0x30e924",
+      "runtime_span": [
+        "0x30e910",
+        "0x30e926"
+      ],
+      "sha256": "71b3d86338a0750c1ed789ddc96dea342ac58c3d35cdfc730b631bd0665f7579"
+    },
+    {
+      "candidate_bytes": 94,
+      "instruction_count": 33,
+      "record3_span": [
+        50472,
+        50566
+      ],
+      "return_address": "0x30e984",
+      "runtime_span": [
+        "0x30e928",
+        "0x30e986"
+      ],
+      "sha256": "510451211819e119f78ab82ae1c30bb0e9e2d38d7726191e45758b1d25afbee9"
+    },
+    {
+      "candidate_bytes": 26,
+      "instruction_count": 9,
+      "record3_span": [
+        50568,
+        50594
+      ],
+      "return_address": "0x30e9a0",
+      "runtime_span": [
+        "0x30e988",
+        "0x30e9a2"
+      ],
+      "sha256": "ac0c958c8476d5b7cdceb62dad1866ff2cac7f9f641a88b7c47b9831d9af1715"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
