@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound Thumb task loop and adjacent literal in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x004189AC",
+    "end_exclusive": "0x00418A00",
+    "bytes": 84,
+    "code_candidate": {
+      "start": "0x004189AC",
+      "end_exclusive": "0x004189FA",
+      "bytes": 78,
+      "sha256": "e48025ff684ed9c4eb03e08718a4bafd6d588df1904d0331d7160cb440e6b803",
+      "sequential_thumb_mclass_instructions": 28,
+      "first_instruction": "0x004189AC push {r7, lr}",
+      "terminal_self_branch": "0x004189F8 B 0x004189F8",
+      "incoming_direct_bl_from_current_symbol_ranges": [],
+      "aligned_odd_thumb_pointer_words": [],
+      "reachability": "open"
+    },
+    "alignment_halfword": {
+      "address": "0x004189FA",
+      "bytes_hex": "0000"
+    },
+    "literal_word": {
+      "address": "0x004189FC",
+      "value": "0x2002716C",
+      "direct_load": "0x0041883A LDR"
+    }
+  },
+  "limits": [
+    "The candidate has a PUSH prologue, complete Thumb decode and a terminal self-branch. No bounded direct BL or aligned odd-Thumb pointer identifies its entry; reachability remains open.",
+    "The literal word has a direct load at 0x0041883A; its full semantic role and other consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
