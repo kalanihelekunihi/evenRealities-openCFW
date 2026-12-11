@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Four missing direct BL targets with complete Thumb bodies in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "routines": [
+    {
+      "start": "0x004181E4",
+      "end_exclusive": "0x00418228",
+      "bytes": 68,
+      "sha256": "4712a58d475b61c9bb6dcb02dc987def0abeba7189b109556fe179144bc9a60b",
+      "sequential_thumb_mclass_instructions": 29,
+      "first_instruction": "0x004181E4 movs r1, #0",
+      "terminal_instruction": "0x00418226 bx lr",
+      "incoming_direct_bl_from_current_symbol_ranges": [
+        "0x004189B0",
+        "0x004189D2"
+      ]
+    },
+    {
+      "start": "0x004193DE",
+      "end_exclusive": "0x00419406",
+      "bytes": 40,
+      "sha256": "1b60b47c1229f8613d7b65051d7915718a88fefceea6f23bb6726ff3f09657ff",
+      "sequential_thumb_mclass_instructions": 19,
+      "first_instruction": "0x004193DE push {r4, r5, r6, lr}",
+      "terminal_instruction": "0x00419404 pop {r4, r5, r6, pc}",
+      "incoming_direct_bl_from_current_symbol_ranges": [
+        "0x0041942A",
+        "0x004195EE"
+      ]
+    },
+    {
+      "start": "0x0041A684",
+      "end_exclusive": "0x0041A692",
+      "bytes": 14,
+      "sha256": "f0eefbc1594e2e86a7268d2ec186bf619fe4651b65e54a3d86b6b2c0bc3e1a30",
+      "sequential_thumb_mclass_instructions": 6,
+      "first_instruction": "0x0041A684 push {r4, lr}",
+      "terminal_instruction": "0x0041A690 pop {r4, pc}",
+      "incoming_direct_bl_from_current_symbol_ranges": [
+        "0x00417350"
+      ]
+    },
+    {
+      "start": "0x004236CE",
+      "end_exclusive": "0x004236FA",
+      "bytes": 44,
+      "sha256": "8d9b9730cd66a1de3b8886d2a29f71dc72f72bb61a252a10a45227dc309756b7",
+      "sequential_thumb_mclass_instructions": 19,
+      "first_instruction": "0x004236CE movs r2, r0",
+      "terminal_instruction": "0x004236F8 bx lr",
+      "incoming_direct_bl_from_current_symbol_ranges": [
+        "0x0041F6F2"
+      ]
+    }
+  ],
+  "post_0x004236CE_data": {
+    "alignment_halfword": {
+      "address": "0x004236FA",
+      "bytes_hex": "0000"
+    },
+    "literal_word": {
+      "address": "0x004236FC",
+      "value": "0x002DC6C0",
+      "direct_load": "0x00422EB0 LDR"
+    }
+  },
+  "limits": [
+    "Each entry has a direct BL caller and a complete sequential Thumb body to a return. Global call closure and behavior remain open.",
+    "The 0x004236FC word is directly loaded; its semantic role and other consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
