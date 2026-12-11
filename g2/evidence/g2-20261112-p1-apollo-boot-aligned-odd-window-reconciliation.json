@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Local partition of aligned odd-word pointer-pattern windows in the locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_report": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "symbol_table_snapshot": {
+    "path": "g2/symbols/bootloader.tsv",
+    "sha256": "ad281a39d3d1f6e2761a5528ca5d4b2e57142084fff083ccdd689ec9650fe8a1"
+  },
+  "supporting_evidence": [
+    {"path": "g2/evidence/g2-20261112-p1-apollo-boot-vector-run-0200.json", "sha256": "40225b63243fa2cf9df3873c0bf3f59bb42fb85ddb47d0dc0d76cfd475bacad7"},
+    {"path": "g2/evidence/g2-20261112-p1-apollo-boot-thumb-pattern-numeric-records.json", "sha256": "d4717f038c1ecf1ec799ed94f22e1cb8a2ab181586d24eedf2439458550a04a9"}
+  ],
+  "counts": {
+    "aligned_odd_word_windows": 203,
+    "primary_vector_source_below_0x200": 123,
+    "secondary_repeated_handler_source_0x200_to_0x25c": 23,
+    "bounded_symbol_target_outside_vectors": 53,
+    "numeric_record_target_outside_vectors": 4,
+    "residual_in_this_local_partition": 0
+  },
+  "method": "Partition aligned odd-word heuristic windows by known vector source intervals, then by current bounded symbol target spans, then by two numeric-record target fields.",
+  "limits": [
+    "This is a classification of one heuristic subset of the original 731 overlapping windows; it does not independently prove all vector entries, callback execution, or image transfer.",
+    "The aligned even-valued and unaligned window classes and the whole-image byte-role ledger remain separate work; no canonical G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
