@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-043/001/classify.py",
+      "sha256": "b492f1bedf3d278f05ab1d88dade5a4d931f0c7bb022867f850c90c9b0f71126"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-043/001/coverage-draft.jsonl",
+      "sha256": "28bd1f834dd4af9082f66ce65238b4f1f655d642998546dbdf07b3a53da7a434"
+    },
+    "qk_port.s.obj": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/qk_port.s.obj",
+      "sha256": "4fd674c69cd45029c637d2bf4b60755c26144e88ba10fda7575eb99b7da5411d"
+    },
+    "qk_port.text.bin": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/qk_port.text.bin",
+      "sha256": "04ef94a523b8848d7f265d0bfb0fb5a5ddcd5a5eaa95b7c9d22f9f379afb92ac"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-043/001/receipt.json",
+      "sha256": "860d87760d176e072f071528e47ff7f6e2b5890f792e3249f671b94e9737d481"
+    },
+    "relocations.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/relocations.txt",
+      "sha256": "a66597cba2a22ba73512e5107c77e0fc7dbb6fa1d88c9f1d876b32e244d56efb"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/reproduce.py",
+      "sha256": "d7a379872916515abab4bd3cf4b33635c712c95e758d9cb8b309f05f2083409a"
+    },
+    "symbols.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/symbols.txt",
+      "sha256": "ebe7612229eae5df1c98bbd297a8d0b9d7e33df7ea6af2874337df32b9d95eab"
+    },
+    "vendor_match": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-qk-vendor-object-match.json",
+      "sha256": "e871be4c701231429a7a938991f312a1e153bc02d1b8bf4d1a68f154fce8e423"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 255,
+    "link_relocations": 7,
+    "new_candidate_code_bytes_per_view": 276,
+    "new_candidate_padding_bytes_per_view": 4,
+    "record3_candidate_code_bytes_total": 1878,
+    "vendor_function_symbols": 5,
+    "vendor_object_bytes": 332
+  },
+  "limits": [
+    "Vendor object remains assembly; full C pseudocode and source-built boot remain open.",
+    "Independent classification, complete record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical exact vendor QPC port object match and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

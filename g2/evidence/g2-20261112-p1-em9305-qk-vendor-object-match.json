@@ -1,0 +1,144 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "archive_sha256": "cb180f0ac762146a27c502727230278e482a3fca21ece3e3edfc1d62c44ff2e9",
+    "member_sha256": "4fd674c69cd45029c637d2bf4b60755c26144e88ba10fda7575eb99b7da5411d",
+    "objcopy_sha256": "1a59950a18ef77b99b26b74d35b9c6041fa9f849fda75eaea08282a5da6dc0da",
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "Exact vendor object identity establishes bytes and symbol boundaries, not complete C pseudocode or live boot.",
+    "The vendor .text is assembly; source-built all-C replacement remains open.",
+    "Independent classification, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "artifacts": {
+      "qk_port.s.obj": {
+        "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/qk_port.s.obj",
+        "sha256": "4fd674c69cd45029c637d2bf4b60755c26144e88ba10fda7575eb99b7da5411d"
+      },
+      "qk_port.text.bin": {
+        "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/qk_port.text.bin",
+        "sha256": "04ef94a523b8848d7f265d0bfb0fb5a5ddcd5a5eaa95b7c9d22f9f379afb92ac"
+      },
+      "relocations.txt": {
+        "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/relocations.txt",
+        "sha256": "a66597cba2a22ba73512e5107c77e0fc7dbb6fa1d88c9f1d876b32e244d56efb"
+      },
+      "symbols.txt": {
+        "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-qk-vendor-match-001/001/symbols.txt",
+        "sha256": "ebe7612229eae5df1c98bbd297a8d0b9d7e33df7ea6af2874337df32b9d95eab"
+      }
+    },
+    "different_byte_count_before_relocation": 21,
+    "function_symbols": [
+      {
+        "name": "qkPortDummy",
+        "size": 4,
+        "stock_address": "0x302518",
+        "vendor_offset": 0
+      },
+      {
+        "name": "IRQHandler_SWI0",
+        "size": 178,
+        "stock_address": "0x30251c",
+        "vendor_offset": 4
+      },
+      {
+        "name": "QK_noPreemption",
+        "size": 12,
+        "stock_address": "0x3025d0",
+        "vendor_offset": 184
+      },
+      {
+        "name": "QK_restoreContext",
+        "size": 26,
+        "stock_address": "0x3025dc",
+        "vendor_offset": 196
+      },
+      {
+        "name": "IRQHandler_SWI1",
+        "size": 108,
+        "stock_address": "0x3025f8",
+        "vendor_offset": 224
+      }
+    ],
+    "package_span": [
+      1340,
+      1672
+    ],
+    "patched_vendor_text_sha256": "176b59324b400252aee4955eebb6e7cc8f5899a98592fe41010478170178a3e9",
+    "record3_offsets": [
+      280,
+      612
+    ],
+    "relocations": [
+      {
+        "offset": 24,
+        "stock_raw_bytes": "80009413",
+        "stock_value": "0x801394",
+        "symbol": "QK_attr_"
+      },
+      {
+        "offset": 36,
+        "stock_raw_bytes": "80009413",
+        "stock_value": "0x801394",
+        "symbol": "QK_attr_"
+      },
+      {
+        "offset": 48,
+        "stock_raw_bytes": "80009413",
+        "stock_value": "0x801394",
+        "symbol": "QK_attr_"
+      },
+      {
+        "offset": 60,
+        "stock_raw_bytes": "80009413",
+        "stock_value": "0x801394",
+        "symbol": "QK_attr_"
+      },
+      {
+        "offset": 146,
+        "stock_raw_bytes": "3000dc25",
+        "stock_value": "0x3025dc",
+        "symbol": "QK_restoreContext"
+      },
+      {
+        "offset": 168,
+        "stock_raw_bytes": "31005415",
+        "stock_value": "0x311554",
+        "symbol": "QK_activate_"
+      },
+      {
+        "offset": 214,
+        "stock_raw_bytes": "3000ea25",
+        "stock_value": "0x3025ea",
+        "symbol": "SWI1WaitForInterrupt"
+      }
+    ],
+    "runtime_span": [
+      "0x302518",
+      "0x302664"
+    ],
+    "stock_sha256": "176b59324b400252aee4955eebb6e7cc8f5899a98592fe41010478170178a3e9",
+    "vendor_symbol_gaps": [
+      [
+        "0x3025ce",
+        "0x3025d0"
+      ],
+      [
+        "0x3025f6",
+        "0x3025f8"
+      ]
+    ],
+    "vendor_text_sha256": "04ef94a523b8848d7f265d0bfb0fb5a5ddcd5a5eaa95b7c9d22f9f379afb92ac"
+  },
+  "schema_version": 1,
+  "scope": "Vendor QPC qk_port.s.obj full .text exact match to stock EM9305 record-3 after seven link relocations.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
