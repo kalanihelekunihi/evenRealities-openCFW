@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch CRT weak and reset startup indirect BLX literal routes",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "method": "For four fixed startup BLX sites, trace the preceding PC-relative LDR to an exact locked literal word and the local nonzero guard. The 0x33D0 site is outside the historical Ghidra function census but inside the current 0x33C0..0x33E0 symbol.",
+  "rows": [
+    {
+      "blx_site": "0x000033D0",
+      "blx_bytes_hex": "9847",
+      "literal_load": "0x000033CA",
+      "literal_load_bytes_hex": "044b",
+      "literal_address": "0x000033DC",
+      "literal_bytes_hex": "00000000",
+      "literal_value": "0x00000000",
+      "bounded_result": "skipped_zero",
+      "note": "deregister_tm_clones weak hook; current symbol, absent from historical Ghidra function rows"
+    },
+    {
+      "blx_site": "0x000033F8",
+      "blx_bytes_hex": "9847",
+      "literal_load": "0x000033F2",
+      "literal_load_bytes_hex": "044b",
+      "literal_address": "0x00003404",
+      "literal_bytes_hex": "00000000",
+      "literal_value": "0x00000000",
+      "bounded_result": "skipped_zero",
+      "note": "register_tm_clones weak hook"
+    },
+    {
+      "blx_site": "0x00003488",
+      "blx_bytes_hex": "9847",
+      "literal_load": "0x00003482",
+      "literal_load_bytes_hex": "0e4b",
+      "literal_address": "0x000034BC",
+      "literal_bytes_hex": "00000000",
+      "literal_value": "0x00000000",
+      "bounded_result": "skipped_zero",
+      "note": "reset weak preinit hook"
+    },
+    {
+      "blx_site": "0x00003490",
+      "blx_bytes_hex": "9847",
+      "literal_load": "0x0000348A",
+      "literal_load_bytes_hex": "0d4b",
+      "literal_address": "0x000034C0",
+      "literal_bytes_hex": "69460000",
+      "literal_value": "0x00004669",
+      "bounded_result": "calls_0x00004668",
+      "note": "reset startup wrapper"
+    }
+  ],
+  "counts": {
+    "sites": 4,
+    "zero_guard_skips": 3,
+    "fixed_thumb_target_calls": 1,
+    "sites_outside_historical_function_census": 1
+  },
+  "limits": [
+    "This is bounded to four fixed-literal startup sites; later runtime callback writes and other indirect calls remain open.",
+    "It does not establish whole-image control flow or G1 admission."
+  ]
+}

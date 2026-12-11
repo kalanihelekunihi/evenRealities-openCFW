@@ -16,8 +16,8 @@
   "method": "Disassemble every historical range independently in Thumb mode; retain register-target BLX sites, with source bytes and historical owner. This is an inventory, not a call-target solution.",
   "counts": {
     "register_target_blx_sites": 41,
-    "bounded_context_annotations": 5,
-    "remaining_sites_requiring_full_producer_or_runtime_route_review": 36
+    "bounded_context_annotations": 8,
+    "remaining_sites_requiring_full_producer_or_runtime_route_review": 33
   },
   "rows": [
     {
@@ -25,21 +25,24 @@
       "bytes_hex": "9847",
       "instruction": "blx r3",
       "historical_owner_entry": "0x000033E0",
-      "historical_owner_name": "FUN_000033e0"
+      "historical_owner_name": "FUN_000033e0",
+      "bounded_context": "Guarded weak CRT hook reads zero literal at 0x3404; BLX skipped."
     },
     {
       "address": "0x00003488",
       "bytes_hex": "9847",
       "instruction": "blx r3",
       "historical_owner_entry": "0x00003464",
-      "historical_owner_name": "touch_runtime_0164_reset_entry"
+      "historical_owner_name": "touch_runtime_0164_reset_entry",
+      "bounded_context": "Guarded reset weak hook reads zero literal at 0x34BC; BLX skipped."
     },
     {
       "address": "0x00003490",
       "bytes_hex": "9847",
       "instruction": "blx r3",
       "historical_owner_entry": "0x00003464",
-      "historical_owner_name": "touch_runtime_0164_reset_entry"
+      "historical_owner_name": "touch_runtime_0164_reset_entry",
+      "bounded_context": "Guarded reset startup hook reads Thumb pointer 0x4669 at 0x34C0; BLX calls existing 0x4668 wrapper."
     },
     {
       "address": "0x00005FC2",
@@ -317,5 +320,10 @@
     "A few bounded contexts are annotated from established touch reference facts, but target sets are not globally closed.",
     "Computed branches without BLX, vector dispatch, and executable RAM-copy routes are outside this inventory.",
     "No G1 admission or complete nested-image exclusion follows."
-  ]
+  ],
+  "known_current_symbol_site_outside_historical_census": {
+    "address": "0x000033D0",
+    "classification": "guarded weak CRT hook reads zero literal at 0x33DC; BLX skipped",
+    "evidence": "g2/evidence/g2-20261112-p1-touch-crt-indirect-literals.json"
+  }
 }
