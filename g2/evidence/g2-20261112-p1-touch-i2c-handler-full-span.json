@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Correct truncated touch i2c_irq_handler code span across computed jump table",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "former_symbol_row": {
+    "start": "0x3700",
+    "end": "0x00003786",
+    "size": 134,
+    "recorded_sha256": "bbd9d49b223280d85fe623ab19336d1c5c06d49249b3f9e23944cd325ba99ec0",
+    "actual_stock_sha256": "6233ae7ab54106e3a6887e956ab9c215b646dd718ed4ac90989497d31806578f"
+  },
+  "corrected_symbol_row": {
+    "start": "0x3700",
+    "end": "0x38A0",
+    "size": 416,
+    "stock_sha256": "d8911073cd4696cc8e93bf1d15bda36ec7fe5f654837b3421b49ac58ca088076"
+  },
+  "dispatch": {
+    "pc_write": "0x3744",
+    "table_address": "0xB0C4",
+    "targets": [
+      "0x370E",
+      "0x3746",
+      "0x382C",
+      "0x370E",
+      "0x384C",
+      "0x37A0",
+      "0x3766",
+      "0x37C8",
+      "0x3780"
+    ],
+    "targets_beyond_former_end": [
+      "0x382C",
+      "0x384C",
+      "0x37A0",
+      "0x37C8"
+    ]
+  },
+  "observed_interior_copy": "0x37FC",
+  "tail": {
+    "last_branch": "0x389E",
+    "literal_pool_start": "0x38A0",
+    "literal_pool_end": "0x38E0",
+    "literal_pool_sha256": "37520b3ef86a9e4f25fbdce26f3ab1274d30eb2afaf1ccdd2fb936fee5ffaf14",
+    "next_function_start": "0x38E0"
+  },
+  "review": [
+    "The handler entry is a Thumb push at 0x3700; return at 0x3722 is reached by branches from later blocks.",
+    "The nine table targets are stock words and include blocks beyond the former 0x3786 row end.",
+    "0x37FC is an interior copy call in the same handler, not a separate function.",
+    "The last code branch at 0x389E precedes a 64-byte literal pool; the next function begins at 0x38E0.",
+    "The former row recorded a digest that also disagreed with its own short stock span; the corrected row is hashed from the locked decoded flash."
+  ],
+  "limits": [
+    "The dispatch table explains this local function boundary, not every indirect target in the touch image.",
+    "The interior copy source and destination still require separate path analysis; no G1 admission claim."
+  ]
+}
