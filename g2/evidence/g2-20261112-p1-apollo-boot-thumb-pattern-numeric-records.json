@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Four aligned odd-word pointer-pattern hits whose normalized targets are numeric record fields",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "source_words": [
+    {"source": "0x0041E5CC", "word": "0x0042F88D", "normalized_target": "0x0042F88C"},
+    {"source": "0x0041E5D0", "word": "0x0042F89D", "normalized_target": "0x0042F89C"},
+    {"source": "0x0041E830", "word": "0x0042F89D", "normalized_target": "0x0042F89C"},
+    {"source": "0x0041EF8C", "word": "0x0042F89D", "normalized_target": "0x0042F89C"}
+  ],
+  "numeric_record_run": {
+    "address": "0x0042F860",
+    "end_exclusive": "0x0042F8C0",
+    "size": 96,
+    "sha256": "697daf1f4d96f0fb0b406c8a5c3ed86e6e5643e7954191a555863d093b94d160",
+    "record_stride_bytes": 12,
+    "records_as_le32_triplets": [[42, 3, 0], [43, 4, 0], [44, 3, 0], [45, 4, 0], [46, 4, 0], [47, 3, 0], [48, 3, 0], [49, 3, 0]],
+    "target_field_positions": [
+      {"target": "0x0042F88C", "record_index": 3, "field_index": 2, "value": 0},
+      {"target": "0x0042F89C", "record_index": 5, "field_index": 0, "value": 47}
+    ]
+  },
+  "classification": "The four heuristic odd-word hits land in repeated numeric data, not at demonstrated code entries.",
+  "limits": [
+    "This local classification does not determine why the source words contain odd addresses or establish full table ownership.",
+    "The remaining whole-image pointer and nested-image inventory and canonical G1 admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
