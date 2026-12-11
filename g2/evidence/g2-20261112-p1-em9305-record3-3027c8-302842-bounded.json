@@ -1,0 +1,90 @@
+{
+  "basis": [
+    "The two shift helpers decode continuously through conditional and delayed returns; the stack guard returns in range and traps out of range.",
+    "Existing C source identifies each stock entry; padding NOPs are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 118
+  },
+  "inputs": {
+    "left_shift_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_3027c8.c",
+      "sha256": "c9564d32ffadebf7340356205b30a9379e0c67df20a2f4e531bf2acbd48b6c2c"
+    },
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "right_shift_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_3027f4.c",
+      "sha256": "467e2ed86040cf6deec24fd296252cacfdf9cabadf48a05170d21825bbaecc3c"
+    },
+    "stack_guard_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 42,
+      "following_alignment_nop": "0x3027f2",
+      "instruction_count": 13,
+      "record3_span": [
+        968,
+        1010
+      ],
+      "role": "wide_left_shift",
+      "runtime_span": [
+        "0x3027c8",
+        "0x3027f2"
+      ],
+      "sha256": "d1580f73b26654ff70bf808bbc627cc6c62a5eeaa10a25e6e2f67119b81a95c2"
+    },
+    {
+      "candidate_bytes": 42,
+      "following_alignment_nop": "0x30281e",
+      "instruction_count": 13,
+      "record3_span": [
+        1012,
+        1054
+      ],
+      "role": "wide_right_shift",
+      "runtime_span": [
+        "0x3027f4",
+        "0x30281e"
+      ],
+      "sha256": "6966275da9c6155dca79967a2a3d767572b8583992f7f9f1f803410de0a04a6f"
+    },
+    {
+      "candidate_bytes": 34,
+      "following_alignment_nop": "0x302842",
+      "instruction_count": 8,
+      "record3_span": [
+        1056,
+        1090
+      ],
+      "role": "stack_range_guard",
+      "runtime_span": [
+        "0x302820",
+        "0x302842"
+      ],
+      "sha256": "5139ece8f73e4c85ba7838699da822b265eab6fdc6bd9d812ff790c5b4a79f06"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
