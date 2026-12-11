@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Read-only current G1 blocker snapshot after discovery draft 037 and fixed packet 002",
+  "artifacts": {
+    "producer": {
+      "path": "build/g2_p1_g1_current_probe_v9.py",
+      "sha256": "6e39decb1a319ec7bf54dda09ecb8fe9754d0ebfe41b61bba352e93d7c0db0aa"
+    },
+    "report": {
+      "path": "build/g2-stock-baseline.UxdkOR/g1-npu-refresh/g1-current-probe-v9.json",
+      "sha256": "7fc30909babc91ee184ff77f95cb840f3f06a797fc2908c963ee8f8e0bdd7e29"
+    },
+    "review_packet_index": {
+      "path": "g2/evidence/g2-20261112-p1-g1-review-packet-v2-index.json",
+      "sha256": "2f24ffb8c6aa226689e3d76df10c8439d5dd81e3bad8a66723812f4e6041fd78"
+    }
+  },
+  "result": {
+    "g1": {
+      "receipt": null,
+      "status": "not_run"
+    },
+    "review_registry": null,
+    "canonical_inventory_files_present": {
+      "analysis-plan.json": false,
+      "coverage.jsonl": false,
+      "discovery-reconciliation.jsonl": false,
+      "images.jsonl": false,
+      "reviews.jsonl": false
+    },
+    "image_rows": 33,
+    "image_mapping_preflight_pass_rows": 33,
+    "image_stale_evidence_refs": 0,
+    "coverage_rows": 127,
+    "discovery_rows": 6,
+    "discovery_unresolved_items": 7,
+    "payload_plans": 6,
+    "reserved_review_ids_in_packet": 214
+  },
+  "limits": [
+    "Reserved review IDs are not independent decisions.",
+    "Mapping preflight omits execution-contract review.",
+    "No canonical inventory or G1 advancement."
+  ]
+}

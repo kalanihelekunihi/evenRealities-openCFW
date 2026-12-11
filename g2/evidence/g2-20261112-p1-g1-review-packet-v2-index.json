@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Fixed noncanonical G1 review packet 002 with current touch source-context evidence",
+  "artifacts": {
+    "assemble.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-002/001/assemble.py",
+      "sha256": "e721fada62eb1d0d0f79757807c4f7f570fd9c2981c0ff7db09b4a665fd996fe"
+    },
+    "images-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-002/001/images-review-draft.jsonl",
+      "sha256": "bf31a6a7a557933a4837c0d08dd66c9bd0476266d771e5848e5cc03a436b3574"
+    },
+    "coverage-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-002/001/coverage-review-draft.jsonl",
+      "sha256": "b9b057c176a8a1d62de14a97627515c051e9ee35d8bd54e1b9eedbd460bfb980"
+    },
+    "discovery-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-002/001/discovery-review-draft.jsonl",
+      "sha256": "8dc97bcc125677ea19a1a0356d94ab61ed390334ce097e5ae2367ee9b2ea564e"
+    },
+    "analysis-plan-review-draft.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-002/001/analysis-plan-review-draft.json",
+      "sha256": "8700f2ec49f2068b25c580a3911503af9abf4cd835dc7e5fe73f487253314887"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-002/001/report.json",
+      "sha256": "fbf107169fc1bf4d0f3e2aee5cf48e2a113aca489a01a855cc5202be48118563"
+    }
+  },
+  "counts": {
+    "image_rows": 33,
+    "coverage_rows": 127,
+    "discovery_rows": 6,
+    "payload_plans": 6,
+    "reserved_unique_review_ids": 214,
+    "candidate_evidence_refs_checked": 695,
+    "plan_top_input_pins_checked": 36,
+    "image_mapping_structural_pass_rows": 33
+  },
+  "limits": [
+    "Reserved IDs are not independent review records or authenticated reviewer identities.",
+    "Execution-contract review callbacks were not asserted in the structural mapping preflight.",
+    "No canonical inventory, trusted registry or G1 receipt."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}

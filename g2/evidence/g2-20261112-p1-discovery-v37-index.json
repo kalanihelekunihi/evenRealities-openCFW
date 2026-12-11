@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Noncanonical discovery draft 037 with bounded touch indirect-call source contexts",
+  "artifacts": {
+    "producer": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/037/reproduce.py",
+      "sha256": "b897f8725d8dad0927852fe74eca406ad364435a283f503f47d7b967bea81890"
+    },
+    "mechanical_audit": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/037/audit.py",
+      "sha256": "ddb9544e75ccd5f5d81ccd5d5c07e4fcd08749cff94f1f8e231234f09ff73fc6"
+    },
+    "candidate": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/037/discovery-draft.jsonl",
+      "sha256": "34662a180abb44399aaad905fb36332308cab336553a7f06cfdb7fe645fdd7e2"
+    },
+    "receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/037/receipt.json",
+      "sha256": "83314adf80508857cdc5ac3924db613a71cfe8a95a4d671db6df18e351b9f4bc"
+    }
+  },
+  "counts": {
+    "payload_rows": 6,
+    "unresolved_items": 7,
+    "new_touch_evidence_pins": 5
+  },
+  "limits": [
+    "Mechanical audit is not independent G1 review.",
+    "Target sets, later writes and nested-image discovery remain open.",
+    "No canonical admission or G1 promotion."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
