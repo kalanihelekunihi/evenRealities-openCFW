@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Adjacent descriptor records and CRC-32 table reached by two aligned even-valued pointer words",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "descriptor_source": {
+    "pointer_literal": "0x0043023C",
+    "pointer_word": "0x0042F674",
+    "caller_entry": "0x004301D6",
+    "count_instruction": "0x004301D8 MOVS R1, #0x61",
+    "load_instruction": "0x004301DA LDR R0, [PC, #0x60]",
+    "call_instruction": "0x004301DC BL 0x00430280",
+    "register_routine_entry": "0x00430280",
+    "register_routine_stride_instruction": "0x00430378 MOVS R7, #0xC",
+    "register_routine_count_compare": "0x00430374 CMP R6, R5"
+  },
+  "descriptor_records": {
+    "address": "0x0042F674",
+    "end_exclusive": "0x0042FB00",
+    "size": 1164,
+    "record_stride_bytes": 12,
+    "record_count": 97,
+    "sha256": "6fc9fa7cc921845e12cd3e0dfdb151730a39112e1cf692cc528a30e058222576",
+    "first_record_le32": [0, 3, 0],
+    "last_record_le32": [200, 4, 0],
+    "distinct_first_fields": 97,
+    "second_field_counts": {"1": 11, "2": 6, "3": 39, "4": 41},
+    "zero_third_fields": 97
+  },
+  "crc_source": {
+    "pointer_literal": "0x0042E220",
+    "pointer_word": "0x0042FB00",
+    "routine_entry": "0x0042E1EC",
+    "load_instruction": "0x0042E202 LDR R2, [PC, #0x1C]",
+    "lookup_instruction": "0x0042E20C LDR.W R2, [R2, R5, LSL #2]"
+  },
+  "crc_table": {
+    "address": "0x0042FB00",
+    "end_exclusive": "0x0042FF00",
+    "size": 1024,
+    "entries": 256,
+    "sha256": "12f3e0576d447eb37b36d82ba0c1c5481b8f0d12fdc70347ce4a076b229d4c86",
+    "reflected_polynomial": "0xEDB88320",
+    "all_entries_match_reflected_crc32_generation": true
+  },
+  "limits": [
+    "The record count, stride and CRC table identity are locked-byte facts; they do not prove every descriptor path runs at boot.",
+    "The other even-valued pointer windows, nested-image transfer and canonical G1 admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
