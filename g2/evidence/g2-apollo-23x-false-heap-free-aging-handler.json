@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "scope": "False heap_free interior row in the 2.3.x stock Apollo aging-test handler",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "release": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "former_row": {
+        "start": "0x0043C408",
+        "end": "0x0043C40C",
+        "name": "heap_free",
+        "stock_sha256": "445d6ddb040a3d964cf92d307d1f8be0adb839ea39021a3baab3f89f8e2464c9"
+      },
+      "corrected_row": {
+        "start": "0x0043C400",
+        "end": "0x0043C450",
+        "name": "AgingTest_common_data_handler",
+        "stock_sha256": "84a02258ea142d769be761c9e8546f66f920f6c71eb5283fcfa7484dad0b7a93"
+      }
+    },
+    {
+      "release": "2.3.2.14",
+      "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+      "former_row": {
+        "start": "0x0043C408",
+        "end": "0x0043C40C",
+        "name": "heap_free",
+        "stock_sha256": "445d6ddb040a3d964cf92d307d1f8be0adb839ea39021a3baab3f89f8e2464c9"
+      },
+      "corrected_row": {
+        "start": "0x0043C400",
+        "end": "0x0043C450",
+        "name": "AgingTest_common_data_handler",
+        "stock_sha256": "c0b51355732c1db6322dbfb19a3fd514af3586f416fe21a8696c8d3cab08d55f"
+      }
+    }
+  ],
+  "basis": [
+    "0x0043C400 is a Thumb push prologue; 0x0043C44E is pop to PC.",
+    "The four bytes formerly called heap_free at 0x0043C408 are lsls r0,#30 and a conditional branch to 0x0043C42A inside this function.",
+    "2.3.0.24 handler bytes are identical to 2.2.10.10; 2.3.2.14 preserves the handler structure with changed call displacements."
+  ],
+  "limit": "Local boundary and semantic correction, not whole-image coverage."
+}

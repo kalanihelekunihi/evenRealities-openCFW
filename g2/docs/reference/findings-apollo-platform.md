@@ -602,6 +602,13 @@ separate function. The prior 2.2.10.10 and later getter label had
 incorrectly assigned the level-policy role to the output-mask getter.
 [Apollo log policy accessor split](../../evidence/g2-apollo-log-policy-accessor-split.json)
 
+The 2.3.0.24 and 2.3.2.14 tables also contained a false four-byte
+`heap_free` row at `0x0043C408`. Those bytes are an instruction and
+conditional branch inside `AgingTest_common_data_handler`, whose
+complete span is `0x0043C400..0x0043C450`. The handler has been
+restored in both stock tables.
+[2.3.x false heap-free aging handler](../../evidence/g2-apollo-23x-false-heap-free-aging-handler.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
