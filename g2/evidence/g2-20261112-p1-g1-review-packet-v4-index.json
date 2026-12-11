@@ -1,0 +1,53 @@
+{
+  "artifacts": {
+    "analysis-plan-review-draft.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-004/001/analysis-plan-review-draft.json",
+      "sha256": "8700f2ec49f2068b25c580a3911503af9abf4cd835dc7e5fe73f487253314887"
+    },
+    "assemble.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-004/001/assemble.py",
+      "sha256": "a3129b2f49dade388ca9ef2ceb7c4fe6df469c6f5cf78e2d16f79355643f5d06"
+    },
+    "coverage-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-004/001/coverage-review-draft.jsonl",
+      "sha256": "851e81e8fb6d51841afbb5dac220453f77b462f93b1aae29ab02c1c7cdd04acd"
+    },
+    "discovery-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-004/001/discovery-review-draft.jsonl",
+      "sha256": "1374891eff8d7b574b77a9b88f31788733bf90c2d4f16480b0da66ee19b7e842"
+    },
+    "images-review-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-004/001/images-review-draft.jsonl",
+      "sha256": "bf31a6a7a557933a4837c0d08dd66c9bd0476266d771e5848e5cc03a436b3574"
+    },
+    "report.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-g1-review-packet-004/001/report.json",
+      "sha256": "950759e2b95bbbf6f0bdc7315a8f33a9dfd407dcd83199f692ccd0a7e5c9215b"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_evidence_refs_checked": 718,
+    "coverage_rows": 135,
+    "discovery_rows": 6,
+    "image_rows": 33,
+    "payload_plans": 6,
+    "plan_top_input_pins_checked": 36,
+    "reserved_unique_review_ids": 222
+  },
+  "invariants": {
+    "non_discovery_drafts_byte_identical_to_packet_003": true
+  },
+  "limits": [
+    "Reserved review IDs are placeholders, not independent review records or authenticated identities.",
+    "Seven discovery items remain unresolved; record-0 coverage classification awaits independent review.",
+    "No trusted registry, out-of-band pin, canonical inventory or G1 receipt."
+  ],
+  "schema_version": 1,
+  "scope": "Fixed noncanonical G1 review packet 004 including EM9305 record-0 discovery evidence.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
