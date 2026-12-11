@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Three bounded direct-called Thumb routines absent from historical Apollo bootloader symbol coverage",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "routines": [
+    {
+      "start": "0x00417510",
+      "end_exclusive": "0x00417570",
+      "bytes": 96,
+      "sha256": "35b3f3bb54bfab028302318966661d8e748ca1c27f46e3a164a105d105d8d205",
+      "sequential_thumb_mclass_instructions": 35,
+      "first_instruction": "0x00417510 push {r3, r4, lr}",
+      "terminal_instruction": "0x0041756E pop {r4, pc}",
+      "incoming_direct_bl": "0x0041737E"
+    },
+    {
+      "start": "0x004175B4",
+      "end_exclusive": "0x0041760A",
+      "bytes": 86,
+      "sha256": "cc5f546238ab928d2487cf2fb564adbbfc0ba3d8bdda72d224ff74a888b68224",
+      "sequential_thumb_mclass_instructions": 35,
+      "first_instruction": "0x004175B4 push {r4, r5, r6, lr}",
+      "terminal_instruction": "0x00417608 pop {r4, r5, r6, pc}",
+      "incoming_direct_bl": "0x00417382"
+    },
+    {
+      "start": "0x0041A5FE",
+      "end_exclusive": "0x0041A65C",
+      "bytes": 94,
+      "sha256": "fb5cf1075bdc0e5fbeab3633238369621cfca38003fafb7b1a2c548a6ed7559a",
+      "sequential_thumb_mclass_instructions": 35,
+      "first_instruction": "0x0041A5FE push {r4, r5, r6, lr}",
+      "terminal_instruction": "0x0041A65A pop {r4, pc}",
+      "incoming_direct_bl": "0x004194A6"
+    }
+  ],
+  "limits": [
+    "Each body has a direct BL caller in an already bounded current symbol range, full sequential Thumb decode, and a terminal POP PC. Global call closure and semantics remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
