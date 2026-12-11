@@ -1,0 +1,60 @@
+{
+  "basis": [
+    "The ARC instructions decode contiguously through the common return and final branch back into the same routine; major internal branch targets are checked.",
+    "The symbol ledger and existing C identify this extended advertising filter policy routine; the source comment ends eight bytes early."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "candidate_code_bytes_per_view": 570
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_caller": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_31f538.c",
+      "sha256": "e20a506c23e5ba8269599d49309fbcaffcd386760cdafa3546f6d212447f08ac"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_30301c.c",
+      "sha256": "a10099889ef44a670f9d1e0beb10cd6d73f281c9ad686300c23b16c8e2d498ca"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "Candidate code only; whole-artifact pseudocode review and C byte identity remain open.",
+    "The source comment claims an end at 0x30324e, eight bytes short of the stock branch and symbol-ledger end at 0x303256; G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 570,
+      "final_branch_target": "0x3031c4",
+      "instruction_count": 196,
+      "record3_span": [
+        3100,
+        3670
+      ],
+      "return_address": "0x303182",
+      "runtime_span": [
+        "0x30301c",
+        "0x303256"
+      ],
+      "sha256": "4ec9187a57c2d42995036ed6c195b69c5d27abf4bbafd4960fbd5e489040556c"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

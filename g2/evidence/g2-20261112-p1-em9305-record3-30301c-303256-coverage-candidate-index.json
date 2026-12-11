@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-701/001/receipt.json",
+      "sha256": "f1ae5891246624805c31ca5cb47e76b4514f4466d5d81734bc4f200ecf190e57"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-701/001/classify.py",
+      "sha256": "da97dadec6fc8502444be589b627919f0540c8945dc9e3aae842d1182f8ac90e"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-701/001/coverage-draft.jsonl",
+      "sha256": "f5c6d37aa63db465d42671333321c3e344eed483e87d1b62d8ad0765cec288c2"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-30301c-303256-bounded.json",
+      "sha256": "03792aab20a2d52818fc0eb1995cbc54b18bfafcc290a1da20159e0405ece167"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-30301c-303256-001/001/reproduce.py",
+      "sha256": "9b7c8f4f9eae7879be78dd993e1e3bcb749127617a19eba6287b8dc0f45e2791"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 1,
+    "new_code_candidate_bytes_per_view": 570,
+    "record3_code_candidate_bytes_total": 190784,
+    "rows": 6185
+  },
+  "limits": [
+    "Contiguous ARC decode, common return and backward branch bound the routine; the source extent comment is eight bytes short. Whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 extended advertising filter policy from 0x30301c to 0x303256 and two-view coverage draft 701.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
