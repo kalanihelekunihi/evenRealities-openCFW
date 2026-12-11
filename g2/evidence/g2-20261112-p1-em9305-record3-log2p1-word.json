@@ -1,0 +1,41 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "assembler_sha256": "389ff0858265b113a07567fcfcffc50831d85fd275bc7fffba90f2cfdf2e7a0a",
+    "matrix_binary_sha256": "570fbe248b5ab4c4f949f80788c40c711983d34eb9082d184a06f0431d88b807",
+    "matrix_source_sha256": "fe1ed22465e2e060184c569d75178f058d026e548b6e6d458de7b05af971f29d",
+    "objcopy_sha256": "1a59950a18ef77b99b26b74d35b9c6041fa9f849fda75eaea08282a5da6dc0da",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+    "vendor_declaration_sha256": "d6520b862a46d3a559d6ed72f491f4be5d1123144cf893ade4df68259be8c982"
+  },
+  "limits": [
+    "Assembler identity resolves mnemonic and operands, not its complete operational/flag semantics or live execution.",
+    "Independent classification, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "package_span": [
+      1368,
+      1372
+    ],
+    "raw_bytes": "2f380000",
+    "record3_offsets": [
+      308,
+      312
+    ],
+    "registers": [
+      "r0",
+      "r0"
+    ],
+    "runtime_address": "0x302534",
+    "unique_match_in_256_register_matrix": true,
+    "vendor_mnemonic": "log2p1"
+  },
+  "schema_version": 1,
+  "scope": "Stock EM9305 0x302534 ARC extension encoding matched to vendor log2p1 declaration.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

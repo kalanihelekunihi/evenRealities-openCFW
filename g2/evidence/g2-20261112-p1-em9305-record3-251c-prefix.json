@@ -1,0 +1,118 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x30251c",
+      "--stop-address=0x302550",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "log2p1_evidence_sha256": "9d14d732b17ade0968cdb63bf6115c73847c048e90e63ba239d88e27bfd52328",
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "The 0x302550 word and remaining handler are outside this bounded prefix.",
+    "Independent classification, complete behavioral pseudocode, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x30251c",
+        "bytes": "6f273f00",
+        "instruction": "clri\t0"
+      },
+      {
+        "address": "0x302520",
+        "bytes": "001e4170f000840a",
+        "instruction": "st\t1,[0xf00a84]"
+      },
+      {
+        "address": "0x302528",
+        "bytes": "e1c0",
+        "instruction": "push_s\tr0"
+      },
+      {
+        "address": "0x30252a",
+        "bytes": "e1c1",
+        "instruction": "push_s\tr1"
+      },
+      {
+        "address": "0x30252c",
+        "bytes": "0616007180009413",
+        "instruction": "ldh\tr0,[0x801394,6]"
+      },
+      {
+        "address": "0x302534",
+        "bytes": "2f380000",
+        "instruction": "log2p1 r0,r0 [vendor assembler match]"
+      },
+      {
+        "address": "0x302538",
+        "bytes": "0016817080009413",
+        "instruction": "ldb\tr1,[0x801394]"
+      },
+      {
+        "address": "0x302540",
+        "bytes": "91090300",
+        "instruction": "brge.nt\tr1,r0,144\t;0x3025d0"
+      },
+      {
+        "address": "0x302544",
+        "bytes": "0216817080009413",
+        "instruction": "ldb\tr1,[0x801394,2]"
+      },
+      {
+        "address": "0x30254c",
+        "bytes": "85090300",
+        "instruction": "brge.nt\tr1,r0,132\t;0x3025d0"
+      }
+    ],
+    "candidate_code_bytes": 52,
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-251c-prefix-001/001/prefix.objdump.txt",
+      "sha256": "f69a5a00234e3f7b045251669ee01fe65a1c7e68b2f9fb4f6675596144754216"
+    },
+    "instruction_rows": 10,
+    "next_unresolved_word": {
+      "address": "0x302550",
+      "bytes_hex": "011e0270"
+    },
+    "package_span": [
+      1344,
+      1396
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x302540",
+        "to": "0x3025d0"
+      },
+      {
+        "from": "0x30254c",
+        "to": "0x3025d0"
+      }
+    ],
+    "record3_offsets": [
+      284,
+      336
+    ],
+    "runtime_span": [
+      "0x30251c",
+      "0x302550"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 SWI0 entry prefix through 0x302550.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
