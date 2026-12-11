@@ -1,0 +1,80 @@
+{
+  "basis": [
+    "Three indexed lookup arrays have attributed uses in reconstructed source.",
+    "Their source initializers reproduce the locked bytes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 3,
+    "candidate_data_bytes_per_view": 24
+  },
+  "inputs": {
+    "controller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "event_source": {
+      "path": "g2/src/em9305/qpc-scheduler/stock_data_tables.c",
+      "sha256": "02aa64d0e035da462016872ba72e80fda5beca1fc0d0efb42113378f63d45665"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "stock_data_source": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    }
+  },
+  "limits": [
+    "The 0x3344b7..0x3344c0 gap stays unknown; caller pseudocode review remains open.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 12,
+      "layout": "associated_channel_kind_action",
+      "record3_span": [
+        204964,
+        204976
+      ],
+      "runtime_span": [
+        "0x3344a4",
+        "0x3344b0"
+      ],
+      "sha256": "f06e2a7724ddcb88ada8754cdc4ca56e659f81993a52794217aff7dbc9ff576f"
+    },
+    {
+      "candidate_bytes": 7,
+      "layout": "event_map",
+      "record3_span": [
+        204976,
+        204983
+      ],
+      "runtime_span": [
+        "0x3344b0",
+        "0x3344b7"
+      ],
+      "sha256": "ff7da7b5b1f30315b2ed4128c2e575ccf2534082ca81073e1001792b9b0a0450"
+    },
+    {
+      "candidate_bytes": 5,
+      "layout": "radio_status",
+      "record3_span": [
+        204992,
+        204997
+      ],
+      "runtime_span": [
+        "0x3344c0",
+        "0x3344c5"
+      ],
+      "sha256": "c8aacbf0027e1e5df94e04c73c13ba078aa4e3d5ffe96706d22d9aeaebc39ea1"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
