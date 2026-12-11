@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact literal pool following locked Apollo bootloader spot transition routines",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "literal_pool": {
+    "start": "0x0042BFA4",
+    "end_exclusive": "0x0042C034",
+    "bytes": 144,
+    "sha256": "8ed839d64c9de442eeee6138844364e60c9436c331a832573d15ac9ffc3059a2",
+    "aligned_words": 36,
+    "words_with_direct_pc_relative_loads_from_symbol_ranges": 36,
+    "direct_load_count_from_symbol_ranges": 60,
+    "rows": [
+      {
+        "address": "0x0042BFA4",
+        "value": "0xC2200000",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BF76",
+            "kind": "vldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFA8",
+        "value": "0x00434164",
+        "direct_loads": [
+          {
+            "instruction": "0x0042B6BA",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFAC",
+        "value": "0x40021000",
+        "direct_loads": [
+          {
+            "instruction": "0x0042B6E4",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFB0",
+        "value": "0x00F00FFF",
+        "direct_loads": [
+          {
+            "instruction": "0x0042B776",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFB4",
+        "value": "0x000FFCFF",
+        "direct_loads": [
+          {
+            "instruction": "0x0042B7D8",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFB8",
+        "value": "0x2002708C",
+        "direct_loads": [
+          {
+            "instruction": "0x0042B80E",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042B896",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042B8AC",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042B8C2",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042B8F0",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042B906",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042B91C",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042B932",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042B97C",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BC6C",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFBC",
+        "value": "0x000FF00F",
+        "direct_loads": [
+          {
+            "instruction": "0x0042B822",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFC0",
+        "value": "0x00011001",
+        "direct_loads": [
+          {
+            "instruction": "0x0042B86E",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFC4",
+        "value": "0x00012001",
+        "direct_loads": [
+          {
+            "instruction": "0x0042B880",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFC8",
+        "value": "0x40021108",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BA1C",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFCC",
+        "value": "0x20026BA0",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BA2A",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BDA0",
+            "kind": "ldr"
+          },
+          {
+            "instruction": "0x0042BDBC",
+            "kind": "ldr"
+          },
+          {
+            "instruction": "0x0042BE1E",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFD0",
+        "value": "0x1F01600D",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BA30",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BDA4",
+            "kind": "ldr"
+          },
+          {
+            "instruction": "0x0042BDC0",
+            "kind": "ldr"
+          },
+          {
+            "instruction": "0x0042BF40",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFD4",
+        "value": "0x200271BB",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BA54",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BADA",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFD8",
+        "value": "0x40021008",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BA8A",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BE00",
+            "kind": "ldr"
+          },
+          {
+            "instruction": "0x0042BF56",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFDC",
+        "value": "0x40021010",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BA92",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BF5E",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFE0",
+        "value": "0x40021018",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BA9A",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFE4",
+        "value": "0x40021028",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BAA2",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFE8",
+        "value": "0x200271BA",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BAAA",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFEC",
+        "value": "0x200271A5",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BABA",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFF0",
+        "value": "0x20000553",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BB7E",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BB88",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFF4",
+        "value": "0xC3888000",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BBA2",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFF8",
+        "value": "0xC1A00000",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BBA8",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042BFFC",
+        "value": "0xC1B00000",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BBB0",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C000",
+        "value": "0x42480000",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BBC2",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C004",
+        "value": "0x42400000",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BBCA",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C008",
+        "value": "0x447A0000",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BBD0",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C00C",
+        "value": "0x20000144",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BC0C",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BCF6",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C010",
+        "value": "0x200271AF",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BC1E",
+            "kind": "ldr.w"
+          },
+          {
+            "instruction": "0x0042BC28",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C014",
+        "value": "0x200271B1",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BC98",
+            "kind": "ldr.w"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C018",
+        "value": "0x2000014C",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BD02",
+            "kind": "ldr"
+          },
+          {
+            "instruction": "0x0042BD0A",
+            "kind": "ldr"
+          },
+          {
+            "instruction": "0x0042BD7A",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C01C",
+        "value": "0x4002037C",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BD62",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C020",
+        "value": "0x40020080",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BDAA",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C024",
+        "value": "0x40020088",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BDC6",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C028",
+        "value": "0x400201B0",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BDD4",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C02C",
+        "value": "0x400201BC",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BDF4",
+            "kind": "ldr"
+          }
+        ]
+      },
+      {
+        "address": "0x0042C030",
+        "value": "0x400083E0",
+        "direct_loads": [
+          {
+            "instruction": "0x0042BF86",
+            "kind": "ldr"
+          }
+        ]
+      }
+    ]
+  },
+  "method": "Decode current bootloader.tsv symbol ranges as Thumb M-class; resolve PC-relative LDR and VLDR words as Align(instruction address + 4,4) plus displacement.",
+  "limits": [
+    "The first word 0xC2200000 is loaded by VLDR at 0x0042BF76; the other 35 have LDR loads. Semantic roles and all indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
