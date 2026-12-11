@@ -337,6 +337,14 @@ still unnamed function occupies `0x005D29B0..0x005D2A60`.
 The 2.2.7.14 pair starts `0x38` earlier.
 [Spinbox boundary review](../../evidence/g2-apollo-spinbox-boundary-review.json)
 
+Another unnamed LVGL-adjacent function occupies exactly 256 bytes
+in each of 2.2.7.14, 2.2.8.4, and 2.2.9.22. Its starts are
+`0x005D0000`, `0x005D0038`, and `0x005E12C8`, respectively.
+The first was omitted; the other maintained starts fell in the
+preceding data prefix. All three have a complete prologue-to-return
+decode, but their semantic role is still unknown.
+[LVGL unnamed entry boundary review](../../evidence/g2-apollo-lvgl-unnamed-entry-boundary-review.json)
+
 `_Scanf` starts with a full prologue at `0x004D5D90` in 2.2.7.14
 and `0x004D5DB4` in 2.2.8.4, immediately after two alignment
 bytes. The previously maintained entries at `0x004D5E48` and

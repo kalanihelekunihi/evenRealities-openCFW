@@ -8493,7 +8493,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005CFF06	0x005CFF28	34	lv_menu_cont_constructor	LVGL/widgets/menu/lv_menu.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005CFECE	9a485bd281fac260fc894f7c4d62a21a1372df1d7c6bbc47d6c7fe11717e500c
 0x005CFF28	0x005CFF3E	22	lv_menu_section_constructor	LVGL/widgets/menu/lv_menu.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005CFEF0	4cd8ed566822e9527180ca021aa6addab2014e80d8bd2c77c1b49d0e50f9cd69
 0x005CFF3E	0x005CFFF4	182	lv_menu_refr_main_header_mode	LVGL/src/widgets/menu/lv_menu.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005CFF06	9bcc4277d50d7881d73cd89bc1540343f91da8543f2125df4e769758a17b3b0c
-0x005D002A	0x005D0138	270	FUN_005d002a		Unverified	2.2.8.4: added (new-body)	43c2e0b6129c9efe64793f887f63e005781aebd804ca40d49ef41677ce987c80
+0x005D0038	0x005D0138	256	FUN_005d0038		Unverified	2.2.8.4: reviewed 256-byte function entry and return; semantic role unknown	8cd0873a5f73435dbacc89d64dbb6879c3ebfeaddb191c514ac818f8ef95a1de
 0x005D0138	0x005D0142	10	lv_obj_get_style_length	LVGL/src/core/lv_obj_style_gen.h	Strong	2.2.8.4: moved from 2.2.7.14 0x005D0100	5d601e061d7b2556cf4f66ced9200876657c4fdc3265d77160985ca1bba453e5
 0x005D0142	0x005D014C	10	lv_obj_get_style_translate_x	LVGL/src/core/lv_obj_style_gen.h	Strong	2.2.8.4: moved from 2.2.7.14 0x005D010A	cd16345a9705d1890a6427a49caaf7e951479cf58172a2750b4fdfe37ba25c08
 0x005D014C	0x005D0156	10	lv_obj_get_style_translate_y	LVGL/src/core/lv_obj_style_gen.h	Strong	2.2.8.4: moved from 2.2.7.14 0x005D0114	ccfd92cdaf8ced371844e8f68e0c37a446017b9420574b5e0cd0e039d9da15bb

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "LVGL-adjacent 256-byte function entries across stock G2 2.2.7.14, 2.2.8.4, and 2.2.9.22",
+  "image_base": "0x00438000",
+  "functions": [
+    {
+      "release": "2.2.7.14",
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "start": "0x005D0000",
+      "end": "0x005D0100",
+      "name": "FUN_005d0000",
+      "confidence": "Unverified",
+      "stock_sha256": "e01dc8ff26be25f8cde844263886b9292f9065e2dfbaf647a49e333c4d3d4308"
+    },
+    {
+      "release": "2.2.8.4",
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "start": "0x005D0038",
+      "end": "0x005D0138",
+      "name": "FUN_005d0038",
+      "confidence": "Unverified",
+      "stock_sha256": "8cd0873a5f73435dbacc89d64dbb6879c3ebfeaddb191c514ac818f8ef95a1de"
+    },
+    {
+      "release": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "start": "0x005E12C8",
+      "end": "0x005E13C8",
+      "name": "FUN_005e12c8",
+      "confidence": "Unverified",
+      "stock_sha256": "3a8f41cc16614cb7afd63fb438808ee4ba6c67db6362e9b68dadf4106506a16f"
+    }
+  ],
+  "review": [
+    "Each of the three spans begins with a push {r3,r4,r5,r6,r7,lr} prologue and ends with a pop returning through pc. Capstone decodes 104 instructions from each entry through the next known LVGL getter start.",
+    "The 2.2.7.14 function was absent. The 2.2.8.4 and 2.2.9.22 maintained starts landed in preceding data or literal bytes; the ported 2.2.9.22 candidate at 0x005E12BA also lies in that prefix.",
+    "The 256-byte bodies preserve the same control-flow shape with relocated call targets; the semantic role remains unknown."
+  ],
+  "limits": [
+    "Preceding bytes are excluded from these function spans and are not fully classified here.",
+    "This boundary correction does not establish complete pseudocode, C source, simulator boot, or hardware behavior."
+  ]
+}
