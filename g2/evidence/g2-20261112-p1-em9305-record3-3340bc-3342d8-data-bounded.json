@@ -1,0 +1,115 @@
+{
+  "basis": [
+    "Caller evidence loads both table addresses and a command count.",
+    "Locked bytes partition into 45 12-byte handler, guard, opcode, pad records; guard, opcode, and pad fields match the existing source table definitions."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 540,
+    "descriptor_records": 45
+  },
+  "inputs": {
+    "caller_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-eb8c-bounded.json",
+      "sha256": "f0610474fd5fd31cc4dcef2dc6b7e50ecb442d96b508559f293870a02939f5c0"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/em9305_hci_cmd_tables.c",
+      "sha256": "d24621b6274ca52ba1975e28bc222bcc3185b2464cb9ecc51dd6d300139e1c09"
+    }
+  },
+  "limits": [
+    "Only the 12-entry and 11-entry registered prefixes have identified stock caller counts; the other 22 contiguous entries need consumer review.",
+    "Candidate data classification does not establish complete semantics, canonical admission, or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 408,
+      "handler_addresses": [
+        "0x304cdc",
+        "0x304e10",
+        "0x304ddc",
+        "0x304e74",
+        "0x304c74",
+        "0x304bb4",
+        "0x305548",
+        "0x304db0",
+        "0x3051a0",
+        "0x30516c",
+        "0x305138",
+        "0x305104",
+        "0x1014bc",
+        "0x304c40",
+        "0x304ddc",
+        "0x304c74",
+        "0x101454",
+        "0x304cac",
+        "0x304cf0",
+        "0x304c0c",
+        "0x3058c0",
+        "0x3057b8",
+        "0x305844",
+        "0x3056ac",
+        "0x30573c",
+        "0x305358",
+        "0x3053b4",
+        "0x30523c",
+        "0x305284",
+        "0x305328",
+        "0x3052dc",
+        "0x3051d4",
+        "0x304fa4",
+        "0x305020"
+      ],
+      "record3_span": [
+        203964,
+        204372
+      ],
+      "record_count": 34,
+      "record_stride": 12,
+      "runtime_span": [
+        "0x3340bc",
+        "0x334254"
+      ],
+      "sha256": "78d7b0374e2aea203f7b128cd449d93249c8fcee9aee2651b84f49c98cbc1fe9"
+    },
+    {
+      "candidate_bytes": 132,
+      "handler_addresses": [
+        "0x304d88",
+        "0x3055ac",
+        "0x3055f8",
+        "0x30555c",
+        "0x305448",
+        "0x3054f0",
+        "0x3055ac",
+        "0x3055ac",
+        "0x305448",
+        "0x305448",
+        "0x305658"
+      ],
+      "record3_span": [
+        204372,
+        204504
+      ],
+      "record_count": 11,
+      "record_stride": 12,
+      "runtime_span": [
+        "0x334254",
+        "0x3342d8"
+      ],
+      "sha256": "883e4bbc31672000209f52369050e0aa628e1f550681f01db00b50277b5470c3"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

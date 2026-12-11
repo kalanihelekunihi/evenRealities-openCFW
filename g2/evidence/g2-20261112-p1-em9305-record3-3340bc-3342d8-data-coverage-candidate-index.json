@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-641/001/receipt.json",
+      "sha256": "c30dce336faa67d9ab17619681e94fbc10c5bcfadbb50e62b95313504cfa23aa"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-641/001/classify.py",
+      "sha256": "90da151a78dcfa805c3b3d450590f705d4e9ca24d8eb18993fc9e5039ba97be3"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-641/001/coverage-draft.jsonl",
+      "sha256": "b555dc9717e77b451aedf4c00413274289a31dbfce18425e03f419b642479923"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3340bc-3342d8-data-bounded.json",
+      "sha256": "f4a615d275fa773c60b337ad679be95d080ec3178378ae5b1ad97e7da4870e2a"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3340bc-3342d8-data-001/001/reproduce.py",
+      "sha256": "e66d040fbf8df9d820bcc0038f582be8ecbf1c0a500e38a5b8c8bb42cd72edad"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "new_data_candidate_bytes_per_view": 540,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5859
+  },
+  "limits": [
+    "45 structured 12-byte handler records are candidate data; only 23 registered records have identified caller counts.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 HCI command tables from 0x3340bc to 0x3342d8 and two-view coverage draft 641.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
