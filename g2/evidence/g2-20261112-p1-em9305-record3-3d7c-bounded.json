@@ -1,0 +1,212 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x333d7c",
+      "--stop-address=0x333db8",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "Branch and call targets are disassembler observations, not independently reviewed behavior.",
+    "Indirect callback target and candidate function semantics remain unresolved.",
+    "The trailing NOP is candidate padding, not included in candidate code bytes.",
+    "Runtime selection, canonical admission, and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x333d7c",
+        "bytes": "e8c2",
+        "instruction": "enter_s\t[r13-r16,blink]"
+      },
+      {
+        "address": "0x333d7e",
+        "bytes": "cb4580006060",
+        "instruction": "mov_s\tr13,0x806060"
+      },
+      {
+        "address": "0x333d84",
+        "bytes": "0d8d",
+        "instruction": "ldb_s\tr0,[r13,0xd]"
+      },
+      {
+        "address": "0x333d86",
+        "bytes": "ed70",
+        "instruction": "mov_s\tr15,0"
+      },
+      {
+        "address": "0x333d88",
+        "bytes": "15e8",
+        "instruction": "breq_s\tr0,0,42\t;0x333db2"
+      },
+      {
+        "address": "0x333d8a",
+        "bytes": "2c8d",
+        "instruction": "ldb_s\tr1,[r13,0xc]"
+      },
+      {
+        "address": "0x333d8c",
+        "bytes": "0fe9",
+        "instruction": "breq_s\tr1,0,30\t;0x333daa"
+      },
+      {
+        "address": "0x333d8e",
+        "bytes": "b140",
+        "instruction": "mov_s\tr16,r13"
+      },
+      {
+        "address": "0x333d90",
+        "bytes": "4a260010",
+        "instruction": "mov\tr14,0"
+      },
+      {
+        "address": "0x333d94",
+        "bytes": "04100024",
+        "instruction": "ld.ab\tr0,[r16,4]"
+      },
+      {
+        "address": "0x333d98",
+        "bytes": "05e8",
+        "instruction": "breq_s\tr0,0,10\t;0x333da2"
+      },
+      {
+        "address": "0x333d9a",
+        "bytes": "4078",
+        "instruction": "jl_s\t[r0]"
+      },
+      {
+        "address": "0x333d9c",
+        "bytes": "2c8d",
+        "instruction": "ldb_s\tr1,[r13,0xc]"
+      },
+      {
+        "address": "0x333d9e",
+        "bytes": "c0be",
+        "instruction": "bmsk_s\tr14,r14,0"
+      },
+      {
+        "address": "0x333da0",
+        "bytes": "057e",
+        "instruction": "or_s\tr14,r14,r0"
+      },
+      {
+        "address": "0x333da2",
+        "bytes": "e571",
+        "instruction": "add_s\tr15,r15,1"
+      },
+      {
+        "address": "0x333da4",
+        "bytes": "f10f4490",
+        "instruction": "brlo.nt\tr15,r1,-16\t;0x333d94"
+      },
+      {
+        "address": "0x333da8",
+        "bytes": "02f0",
+        "instruction": "b_s\t4\t;0x333dac"
+      },
+      {
+        "address": "0x333daa",
+        "bytes": "cd70",
+        "instruction": "mov_s\tr14,0"
+      },
+      {
+        "address": "0x333dac",
+        "bytes": "44264f10",
+        "instruction": "and\tr15,r14,0x1"
+      },
+      {
+        "address": "0x333db0",
+        "bytes": "edad",
+        "instruction": "stb_s\tr15,[r13,0xd]"
+      },
+      {
+        "address": "0x333db2",
+        "bytes": "e140",
+        "instruction": "mov_s\tr0,r15"
+      },
+      {
+        "address": "0x333db4",
+        "bytes": "c8c6",
+        "instruction": "leave_s\t[r13-r16,blink,pcl]"
+      },
+      {
+        "address": "0x333db6",
+        "bytes": "e078",
+        "instruction": "nop_s"
+      }
+    ],
+    "candidate_code_bytes": 58,
+    "candidate_padding_bytes": 2,
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3d7c-candidate-001/001/routine.objdump.txt",
+      "sha256": "8a3f2e75b7ca4e43a9870b302ef8a57e1b39081c7ff4799ac170d26f8556fea7"
+    },
+    "instruction_rows": 24,
+    "neighboring_code": {
+      "next_prologue": "0x333db8",
+      "previous_routine_end": "0x333d7c",
+      "trailing_nop_span": [
+        "0x333db6",
+        "0x333db8"
+      ]
+    },
+    "package_span": [
+      204192,
+      204252
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x333d88",
+        "to": "0x333db2",
+        "within_candidate": true
+      },
+      {
+        "from": "0x333d8c",
+        "to": "0x333daa",
+        "within_candidate": true
+      },
+      {
+        "from": "0x333d98",
+        "to": "0x333da2",
+        "within_candidate": true
+      },
+      {
+        "from": "0x333da4",
+        "to": "0x333d94",
+        "within_candidate": true
+      },
+      {
+        "from": "0x333da8",
+        "to": "0x333dac",
+        "within_candidate": true
+      }
+    ],
+    "record3_offsets": [
+      203132,
+      203192
+    ],
+    "runtime_span": [
+      "0x333d7c",
+      "0x333db8"
+    ],
+    "stock_sha256": "ee0b102e1c0a4b8e811cc02fadccbfa6a7766466e608a1233f595e8f5bb9c529"
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 0x333d7c routine immediately after INI header validator.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
