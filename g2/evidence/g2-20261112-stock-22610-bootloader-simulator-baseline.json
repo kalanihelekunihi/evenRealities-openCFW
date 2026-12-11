@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Current emulator stock 2.2.6.10 post-mask-ROM bootloader-entry and application handoff baseline",
+  "locked_bundle": {
+    "path": "g2/blobs/official/g2-2.2.6.10/e28738432d7b612d625331b00383149b.bin",
+    "sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+  },
+  "prepared_board": {
+    "path": "g2/build/sim-boot-22610-20261210/board.json",
+    "sha256": "06435ed1caed926843944b80fa8aa4f9395f119c52a495b4f0e5afac583d0108",
+    "boot_mode": "bootloader-entry",
+    "bootloader_sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+    "application_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+    "itcm_preloaded": false
+  },
+  "simulator": {
+    "repo": "/Users/kalani/Repo/g2-firmware-emulator",
+    "renode_dll_sha256": "8abfa96c8fefd282ef953b1afb9e136bd19751e6b96dc79a80733e4fe4980133",
+    "boot_profile_sha256": "97b1b97e27436902d3d8ebceffe8195c7f16a97928eb03fc5c96050b15bdd623",
+    "platform_sha256": "bd96a61b57077423450245ea60f43110c6156f8701d8ed1118dafbf3c8171ff4"
+  },
+  "runs": [
+    {
+      "virtual_seconds": 3,
+      "script_sha256": "c5c39da5fa900516f677ce1275803b249b57698ab9d6a147080c6a9c1e8c368d",
+      "console_sha256": "2d31a8288941fd6aecd1a857dc166dadd02147536bc8f7c4b9459da53e918fb3",
+      "exit_code": 0,
+      "observed_pc": "0x0052A3DC",
+      "observed_main_handoff": true
+    },
+    {
+      "virtual_seconds": 20,
+      "script_sha256": "1f00b0a140bde6c4ee777c2c557d3a72a41e1eefb0213c57c02ad8a867a2725b",
+      "console_sha256": "e393b68b717bf81c196cff357e2d80ecc749911dae6beda16fdd5e50e799ad45",
+      "exit_code": 0,
+      "observed_pc": "0x0044ADFA",
+      "observed_ble_advertising_enable_packet": "010A200101",
+      "latched_display_frames": 2,
+      "display_frame_sha256": "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+    }
+  ],
+  "limits": [
+    "The profile enters the stock bootloader after the unavailable Apollo mask ROM; it uses synthetic peripherals and models only bootloader/main execution.",
+    "This is stock binary behavior in the current dirty emulator checkout, not a C rebuild or device boot proof.",
+    "No canonical G1 admission, full-bundle source equality, or release tag is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
