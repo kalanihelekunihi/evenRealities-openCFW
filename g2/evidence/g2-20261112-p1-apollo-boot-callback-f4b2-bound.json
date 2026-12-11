@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound the callback target at 0x0042F4B2 before the following literal pool",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "callback_pointer_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-callback-pointer-block-index.json",
+    "sha256": "b7036716d5ecaec97ea61d28cb5138e36d03983083147ac908b43a22e987f418"
+  },
+  "function": {
+    "entry": "0x0042F4B2",
+    "end_exclusive": "0x0042F5F0",
+    "size": 318,
+    "sha256": "9e68669010b7015aebdcdbccca4c9905d7d494f2ec1999d3160ce886302bdf6a",
+    "pointer_literal": "0x0041D1BC",
+    "pointer_word": "0x0042F4B3",
+    "decoded_instruction_count": 140,
+    "first_instruction": "0x0042F4B2 PUSH.W {R4, R5, R6, R7, R8, LR}",
+    "terminal_instruction": "0x0042F5EC POP.W {R4, R5, R6, R7, R8, PC}",
+    "following_data": {"address": "0x0042F5F0", "first_words": ["0x40021100", "0x40021108", "0x40020080"]},
+    "outbound_calls": ["0x0042F4CE BL 0x0041C838", "0x0042F4D4 BL 0x0041D1C0", "0x0042F5E0 BL 0x0041D1C0", "0x0042F5E6 BL 0x0041C838"]
+  },
+  "limits": [
+    "The direct callback pointer and bounded code span do not prove runtime execution or all data dependencies.",
+    "Following literal data, other callback targets and canonical G1 admission remain separate work."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
