@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "scope": "Heuristic-only candidate starts relative to maintained 2.2.10.10 rows",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "candidate": "0x0044495E",
+      "candidate_name": "inputEventDataHandler",
+      "first_instruction": "orrs.w r0, r0, r1, lsl #24",
+      "containing_start": "0x0044492A",
+      "containing_end": "0x0044532C",
+      "containing_name": "inputEventDataHandler",
+      "containing_stock_sha256": "b2fb0219d1df258d0d9cac1859d244546d2bf83a923aa11b19d1ef0417dad893"
+    },
+    {
+      "candidate": "0x00444E44",
+      "candidate_name": "FUN_00444e44",
+      "first_instruction": "lsls r0, r0, #0x1f",
+      "containing_start": "0x0044492A",
+      "containing_end": "0x0044532C",
+      "containing_name": "inputEventDataHandler",
+      "containing_stock_sha256": "b2fb0219d1df258d0d9cac1859d244546d2bf83a923aa11b19d1ef0417dad893"
+    },
+    {
+      "candidate": "0x00444E48",
+      "candidate_name": "FUN_00444e40",
+      "first_instruction": "bl #0x43d74e",
+      "containing_start": "0x0044492A",
+      "containing_end": "0x0044532C",
+      "containing_name": "inputEventDataHandler",
+      "containing_stock_sha256": "b2fb0219d1df258d0d9cac1859d244546d2bf83a923aa11b19d1ef0417dad893"
+    },
+    {
+      "candidate": "0x00465444",
+      "candidate_name": "FUN_00465444",
+      "first_instruction": "lsls r0, r0, #0x1f",
+      "containing_start": "0x00464F1C",
+      "containing_end": "0x004661BC",
+      "containing_name": "menu_inject_event",
+      "containing_stock_sha256": "034046359f7222571d08728b0ceb60bed9e98f17efb442cb2e3bee91c7ca023c"
+    },
+    {
+      "candidate": "0x0047F89C",
+      "candidate_name": "FUN_0047dfe4",
+      "first_instruction": "bpl #0x47f8da",
+      "containing_start": "0x0047F6F8",
+      "containing_end": "0x00480094",
+      "containing_name": "FUN_0047f6f8",
+      "containing_stock_sha256": "95f3d6eeb4fc48468a1ff037fa41d739125772ae183dac501fad69aea9353874"
+    },
+    {
+      "candidate": "0x00480046",
+      "candidate_name": "FUN_00480046",
+      "first_instruction": "ldr r1, [pc, #0x150]",
+      "containing_start": "0x0047F6F8",
+      "containing_end": "0x00480094",
+      "containing_name": "FUN_0047f6f8",
+      "containing_stock_sha256": "95f3d6eeb4fc48468a1ff037fa41d739125772ae183dac501fad69aea9353874"
+    },
+    {
+      "candidate": "0x00480F0A",
+      "candidate_name": "PrintSmpDbRecord",
+      "first_instruction": "adds r7, #0x34",
+      "containing_start": "0x00480A4C",
+      "containing_end": "0x004814EC",
+      "containing_name": "PrintSmpDbRecord",
+      "containing_stock_sha256": "6c6b79f9ab3b9866f041c364d3ae2d67e5d5e976b5ef72f7537e66a3d751ea91"
+    },
+    {
+      "candidate": "0x004AF8A0",
+      "candidate_name": "FUN_004af8a0",
+      "first_instruction": "subs r2, #0xd8",
+      "containing_start": "0x004AF778",
+      "containing_end": "0x004AF99C",
+      "containing_name": "_bleMasterScanStop",
+      "containing_stock_sha256": "f239597880a2094d236b173490d392333a508cf5389d218bed335698c0e906fa"
+    },
+    {
+      "candidate": "0x004AF9B6",
+      "candidate_name": "_masterScan",
+      "first_instruction": "str r7, [r2, r0]",
+      "containing_start": "0x004AF99C",
+      "containing_end": "0x004AFBBC",
+      "containing_name": "_masterScan",
+      "containing_stock_sha256": "e5c9d7c951b47425497d6813b0da002ad551a72fc080e8f775e6536e2c117ea6"
+    },
+    {
+      "candidate": "0x004B4F5E",
+      "candidate_name": "FUN_004b4f5e",
+      "first_instruction": "strb r4, [r1, #3]",
+      "containing_start": "0x004B4F2C",
+      "containing_end": "0x004B4FC0",
+      "containing_name": "FUN_004b4f2c",
+      "containing_stock_sha256": "deec0948e8349b80446368930fafee68662cdc88c61073ff40e947e90b82a5ee"
+    },
+    {
+      "candidate": "0x004B5248",
+      "candidate_name": "APP_MasterOnDominantHandChangedEx",
+      "first_instruction": "asrs r4, r5, #0xd",
+      "containing_start": "0x004B5140",
+      "containing_end": "0x004B55E0",
+      "containing_name": "FUN_004b5140",
+      "containing_stock_sha256": "4be7ab37c3fb4af3b5ab42b8cde036a8e4171b2020ed1540afde0f5ec5f28b03"
+    },
+    {
+      "candidate": "0x004E2118",
+      "candidate_name": "thread_manager_sysstart_sync",
+      "first_instruction": "str r0, [sp]",
+      "containing_start": "0x004E20EC",
+      "containing_end": "0x004E2148",
+      "containing_name": "thread_manager_sysstart_sync",
+      "containing_stock_sha256": "ce7cb0659c94fab186f2d03b7dff6fc2a56d7a2589d591e674f674e065d0cb13"
+    },
+    {
+      "candidate": "0x004EF10C",
+      "candidate_name": "FUN_004ec2e0",
+      "first_instruction": "movs r0, #3",
+      "containing_start": "0x004EEB74",
+      "containing_end": "0x004F054C",
+      "containing_name": "evenhub_data_parser",
+      "containing_stock_sha256": "6613ecc5f83a888ac2498b7471a453c007088dd26126ced3d8840fc255b63dc3"
+    },
+    {
+      "candidate": "0x004EF8A0",
+      "candidate_name": "FUN_004ef8a0",
+      "first_instruction": "vabd.u16 q8, q11, q0",
+      "containing_start": "0x004EEB74",
+      "containing_end": "0x004F054C",
+      "containing_name": "evenhub_data_parser",
+      "containing_stock_sha256": "6613ecc5f83a888ac2498b7471a453c007088dd26126ced3d8840fc255b63dc3"
+    },
+    {
+      "candidate": "0x004EFDDE",
+      "candidate_name": "FUN_004efdde",
+      "first_instruction": "ldr.w r3, [pc, #0x6a0]",
+      "containing_start": "0x004EEB74",
+      "containing_end": "0x004F054C",
+      "containing_name": "evenhub_data_parser",
+      "containing_stock_sha256": "6613ecc5f83a888ac2498b7471a453c007088dd26126ced3d8840fc255b63dc3"
+    },
+    {
+      "candidate": "0x004F0048",
+      "candidate_name": "FUN_004f0048",
+      "first_instruction": "ldr r3, [r4, #0x20]",
+      "containing_start": "0x004EEB74",
+      "containing_end": "0x004F054C",
+      "containing_name": "evenhub_data_parser",
+      "containing_stock_sha256": "6613ecc5f83a888ac2498b7471a453c007088dd26126ced3d8840fc255b63dc3"
+    },
+    {
+      "candidate": "0x00565342",
+      "candidate_name": "navigation_ui_reflash_page_handler",
+      "first_instruction": "movs r0, #1",
+      "containing_start": "0x00564CCC",
+      "containing_end": "0x00567AF4",
+      "containing_name": "navigation_ui_reflash_page_handler",
+      "containing_stock_sha256": "26c4acb794a55fe576aa73b49ec2432e5566217083c1242dd36c9259324d8248"
+    },
+    {
+      "candidate": "0x0057C410",
+      "candidate_name": "TouchUpdateFirmwareCheck",
+      "first_instruction": "asrs r0, r5, #0x10",
+      "containing_start": "0x0057C0E0",
+      "containing_end": "0x0057C8A4",
+      "containing_name": "TouchUpdateFirmwareCheck",
+      "containing_stock_sha256": "5601b8a29e435f94ed5887c5a141f5e54134f32adf75d4747d2ce8d95a0bbd59"
+    },
+    {
+      "candidate": "0x005A27A4",
+      "candidate_name": "navigation_data_handler",
+      "first_instruction": "bl #0x45d364",
+      "containing_start": "0x005A2348",
+      "containing_end": "0x005A3580",
+      "containing_name": "navigation_data_handler",
+      "containing_stock_sha256": "390f92e0356bd446a1e26d0f5697e374a31a31e3be0bea66dbce45d8cead642d"
+    },
+    {
+      "candidate": "0x005CFFC2",
+      "candidate_name": "FUN_005cffc2",
+      "first_instruction": "lsls r0, r0, #0x1f",
+      "containing_start": "0x005CFF2C",
+      "containing_end": "0x005D00C0",
+      "containing_name": "conversate_ui_menu_event_callback",
+      "containing_stock_sha256": "c56e9387903a8269e788803434fabaf2057143c73ddf0ed86738ca4e5a984d67"
+    }
+  ],
+  "interpretation": "Each heuristic-only address is inside an existing stock-hashed maintained span. The listed instruction at each address is a local check; an interior address alone does not prove the containing boundary is correct or that the candidate is not a function entry.",
+  "limits": [
+    "This is a bounded comparison, not a complete independent function review.",
+    "The heuristic port is not the authoritative stock function inventory."
+  ]
+}

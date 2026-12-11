@@ -617,6 +617,13 @@ The 2.2.10.10 conversate menu event callback likewise continues beyond the
 heuristic end at `0x005CFFC2` to its return at `0x005D004E`.
 [Conversate menu event span review](../../evidence/g2-apollo-221010-runtime-conversate-span-review.json)
 
+After the boundary corrections above, the 2.2.10.10 heuristic port has
+20 candidate starts absent from the maintained table. Each falls within a
+stock-hashed maintained span; the local instruction and containing range
+are recorded without treating the heuristic candidate as an independent
+function. Further boundary review remains necessary.
+[2.2.10.10 heuristic-only candidate check](../../evidence/g2-apollo-221010-heuristic-only-candidate-check.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
