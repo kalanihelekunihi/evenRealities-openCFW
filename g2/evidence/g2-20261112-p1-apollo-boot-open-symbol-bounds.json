@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked-byte replay of 20 previously open bootloader symbol bounds and correction of one overlapping predecessor extent",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "counts": {
+    "open_rows_before": 20,
+    "bounded_rows": 20,
+    "open_rows_after": 0
+  },
+  "rows": [
+    {
+      "address": "0x00415672",
+      "end": "0x0041568C",
+      "bytes": 26,
+      "stock_sha256": "e4d1a37e747c2fbecff8857afc606938f61b5d3b20f17a9b4ac78eac26550bfc",
+      "historical_census_name": "bl_bounded_sink"
+    },
+    {
+      "address": "0x004160FE",
+      "end": "0x004161C6",
+      "bytes": 200,
+      "stock_sha256": "ee5d5e11a21632f16c94cfe5ae2ae6251386e1387ae3e4c090031b7695ed944f",
+      "historical_census_name": "bl_runtime_dispatch"
+    },
+    {
+      "address": "0x004161C6",
+      "end": "0x004161CE",
+      "bytes": 8,
+      "stock_sha256": "8bca4189bfd5992611480a59010d921df4ced8b191396b455f3223c270f19f66",
+      "historical_census_name": "bl_runtime_value"
+    },
+    {
+      "address": "0x004161CE",
+      "end": "0x00416200",
+      "bytes": 50,
+      "stock_sha256": "e57752e75553f8e047c24eefdd649e5d9f1b2941234488ec1868197557986a55",
+      "historical_census_name": "bl_runtime_call"
+    },
+    {
+      "address": "0x00416200",
+      "end": "0x0041623A",
+      "bytes": 58,
+      "stock_sha256": "e4c78725081eb02641d1918a3879468520998e6bc55183b1115b2f130a39bf28",
+      "historical_census_name": "bl_runtime_action"
+    },
+    {
+      "address": "0x0041623A",
+      "end": "0x004162C4",
+      "bytes": 138,
+      "stock_sha256": "b30ed83bcec2f4c12f8987b6d05abe0138d2a8791063900e3c7664f45e7b3058",
+      "historical_census_name": "bl_runtime_transfer"
+    },
+    {
+      "address": "0x004162C4",
+      "end": "0x00416378",
+      "bytes": 180,
+      "stock_sha256": "48f58a21c85b21ba530c63f1bc88a6bc17c080da9f2c370f6c2cfc3a3430f42d",
+      "historical_census_name": "bl_runtime_wait"
+    },
+    {
+      "address": "0x00416378",
+      "end": "0x0041639A",
+      "bytes": 34,
+      "stock_sha256": "8a3050543e3c959ae1b5ef53792a3aa9a192000c0c82567df806bc1cdc7e51be",
+      "historical_census_name": "bl_runtime_notify"
+    },
+    {
+      "address": "0x004163B2",
+      "end": "0x0041649A",
+      "bytes": 232,
+      "stock_sha256": "3d816e28d9db37c7ac113ab48791bf1b0d790e7b6d04e3dc0eaef95b37a601f1",
+      "historical_census_name": "bl_runtime_register"
+    },
+    {
+      "address": "0x0041649A",
+      "end": "0x004164DA",
+      "bytes": 64,
+      "stock_sha256": "3da32489b13b78370fde01b22ef77515363ac2866a8baa24e444d03ae87ec0e9",
+      "historical_census_name": "bl_runtime_submit"
+    },
+    {
+      "address": "0x004164DA",
+      "end": "0x0041652E",
+      "bytes": 84,
+      "stock_sha256": "d2c1ca8cb76c2a512d9e0c4cd0575b7f83a787b4309ac5962328749877134890",
+      "historical_census_name": "bl_runtime_create"
+    },
+    {
+      "address": "0x0041652E",
+      "end": "0x0041658C",
+      "bytes": 94,
+      "stock_sha256": "46e258aaf8b560d3617e4570d332ac2d274eb0aa1f1a4b40d4dd2756ff0cf005",
+      "historical_census_name": "bl_runtime_flags_set"
+    },
+    {
+      "address": "0x00416590",
+      "end": "0x00416610",
+      "bytes": 128,
+      "stock_sha256": "df03eb8655d29e3f5b6a64d2dc42f56c716c83f56f6c6689afd419f7e824d6db",
+      "historical_census_name": "bl_runtime_flags_wait"
+    },
+    {
+      "address": "0x00416610",
+      "end": "0x004166AA",
+      "bytes": 154,
+      "stock_sha256": "b41ac55ec65b009015e3839d778bf3b9ea73e9280457e348428591bb7ccea77d",
+      "historical_census_name": "bl_runtime_flags_create"
+    },
+    {
+      "address": "0x00416762",
+      "end": "0x00416816",
+      "bytes": 180,
+      "stock_sha256": "48c3940e6f762adfbdbef5d40813bfcc043edd10947ad93982c1b8c1051a410f",
+      "historical_census_name": "bl_runtime_semaphore_create"
+    },
+    {
+      "address": "0x00416816",
+      "end": "0x004168A2",
+      "bytes": 140,
+      "stock_sha256": "0529769ef0cd634c8a643a7c412f804d9c530fcc2e5b54a87b532b8ec3fb583a",
+      "historical_census_name": "bl_runtime_queue_create"
+    },
+    {
+      "address": "0x0041D21C",
+      "end": "0x0041D246",
+      "bytes": 42,
+      "stock_sha256": "6420c4ecc4fd66dab58e4de017013ce982e42299b5e4557d15a59007ea2a0ad2",
+      "historical_census_name": "delay_status_change"
+    },
+    {
+      "address": "0x00422364",
+      "end": "0x004223D8",
+      "bytes": 116,
+      "stock_sha256": "6a131868a276083764d4714178857124ccb4209a5f3e7552d874aba7f7c1a54e",
+      "historical_census_name": "clock_release"
+    },
+    {
+      "address": "0x00427160",
+      "end": "0x004272AC",
+      "bytes": 332,
+      "stock_sha256": "7f3f9f3bbe5797d7db00b7ec229994ebd4a5e96e8a37889214e1d058de50558f",
+      "historical_census_name": "bl_syspll_postdiv"
+    },
+    {
+      "address": "0x004272AC",
+      "end": "0x00427308",
+      "bytes": 92,
+      "stock_sha256": "3284295a51640dd35e9518837d69df3369ff537705ef07e88586fb2a0f8a1414",
+      "historical_census_name": "bl_syspll_initialize"
+    }
+  ],
+  "limits": [
+    "These are hash-verified historical corpus body extents, not independently recovered complete control-flow or pseudocode. Some spans may contain literal data.",
+    "No global bootloader byte-role closure, canonical G1 admission, or source C claim.",
+    "Four other preexisting symbol-range overlaps remain outside this correction."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "correction": {
+    "address": "0x004222F0",
+    "prior_end_exclusive": "0x004223CE",
+    "corrected_end_exclusive": "0x00422364",
+    "corrected_bytes": 116,
+    "stock_sha256": "53cfb358989e68ae979d2814964a3e779ae0f0eba76836f99d409393d0e78d51",
+    "adjacent_entry": "0x00422364",
+    "reason": "Historical corpus has two adjacent separately hashed 116-byte entries; prior symbol extent overlapped the second."
+  }
+}
