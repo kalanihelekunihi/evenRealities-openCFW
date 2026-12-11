@@ -1592,7 +1592,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0047F000	0x0047F1EC	492	check_and_create_directories	first-party (log tag file_system)	Strong	2.2.9.22: moved from 2.2.8.4 0x00476DAC	ff13818c79a82e87b484778718afd4475b68b2522f604354515cde7babd0bb2e
 0x0047F1EC	0x0047F298	172	littlefs_format	first-party (log tag file_system)	Strong	2.2.9.22: moved from 2.2.8.4 0x00476F98	2868489816923e97fe4c96c55dbb4e654ae87f7f1d44edc6e6cc7b86937047aa
 0x0047F298	0x0047F3EC	340	littlefs_init	first-party (log tag file_system)	Inferred	2.2.9.22: moved from 2.2.8.4 0x00477044	bc894f522cf8cc04ee412e2ed199aa037bd1969937d6303ff6dd2931f2c32f39
-0x0047F3EC	0x0047F424	56	littlefs_block_prog	g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00477198	247551c7125af83ec2bdefa0e1c4567fcd27719806a0bd85c41da2a27da86518
+0x0047F3EC	0x0047F424	56	littlefs_block_read	g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c	Strong	2.2.9.22: reviewed NOR norflash_quad_read call and distinct adapter prologue/return	247551c7125af83ec2bdefa0e1c4567fcd27719806a0bd85c41da2a27da86518
+0x0047F424	0x0047F45C	56	littlefs_block_prog	g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c	Strong	2.2.9.22: reviewed NOR g2_norflash_write_lower call and distinct adapter prologue/return	9a4550e667df29b7d41ccb403ef360d94039f4e9da7c4e25e052890aeb3a1711
 0x0047F45C	0x0047F514	184	FUN_0047f45c		Unverified	2.2.9.22: added (new-body)	df0500cda72c4bd4b424b55dd3d6cfc0d717a58ff53b069cc45c88c529753c0d
 0x0047F514	0x0047F518	4	littlefs_block_sync	g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004772C0	a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4
 0x0047F518	0x0047F56A	82	FUN_004795d0		Unverified	2.2.9.22: changed from 2.2.8.4 0x004795F4 sim 0.634	9b67aa1491cca49ee5b7aee4f193e15625f5573b29e76362a597b47ad73c87a4

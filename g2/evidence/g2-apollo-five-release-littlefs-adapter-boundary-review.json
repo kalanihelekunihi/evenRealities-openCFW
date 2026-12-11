@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "scope": "LittleFS read/program NOR adapters in five later genuine stock releases",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "version": "2.2.7.14",
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "former_rows": [
+        {
+          "start": "0x00477174",
+          "end": "0x004771AC",
+          "name": "littlefs_block_prog",
+          "stock_sha256": "9084cbaf5031e4b77b8bcedfc14dc984fb496121e69ee0992fd02a5bb7d43dff"
+        },
+        {
+          "start": "0x00477174",
+          "end": "0x004771AC",
+          "name": "littlefs_block_read",
+          "stock_sha256": "9084cbaf5031e4b77b8bcedfc14dc984fb496121e69ee0992fd02a5bb7d43dff"
+        }
+      ],
+      "corrected_rows": [
+        {
+          "address": "0x00477174",
+          "end": "0x004771AC",
+          "size": "56",
+          "name": "littlefs_block_read",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.2.7.14: reviewed NOR norflash_quad_read call and distinct adapter prologue/return",
+          "stock_sha256": "9084cbaf5031e4b77b8bcedfc14dc984fb496121e69ee0992fd02a5bb7d43dff"
+        },
+        {
+          "address": "0x004771AC",
+          "end": "0x004771E4",
+          "size": "56",
+          "name": "littlefs_block_prog",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.2.7.14: reviewed NOR g2_norflash_write_lower call and distinct adapter prologue/return",
+          "stock_sha256": "960ebf5df7fde4d29c06cfe884bb5be6c7825a98ceea168fd6f51eb8bf10ae48"
+        }
+      ],
+      "distinguishing_calls": [
+        {
+          "address": "0x0047718A",
+          "target": "0x00471780",
+          "target_name": "norflash_quad_read"
+        },
+        {
+          "address": "0x004771C2",
+          "target": "0x00471008",
+          "target_name": "g2_norflash_write_lower"
+        }
+      ]
+    },
+    {
+      "version": "2.2.8.4",
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "former_rows": [
+        {
+          "start": "0x00477198",
+          "end": "0x004771D0",
+          "name": "littlefs_block_prog",
+          "stock_sha256": "5b966348963c80296b095c28f6d70a0955722174cb16c133827bdb8da801d7d5"
+        }
+      ],
+      "corrected_rows": [
+        {
+          "address": "0x00477198",
+          "end": "0x004771D0",
+          "size": "56",
+          "name": "littlefs_block_read",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.2.8.4: reviewed NOR norflash_quad_read call and distinct adapter prologue/return",
+          "stock_sha256": "5b966348963c80296b095c28f6d70a0955722174cb16c133827bdb8da801d7d5"
+        },
+        {
+          "address": "0x004771D0",
+          "end": "0x00477208",
+          "size": "56",
+          "name": "littlefs_block_prog",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.2.8.4: reviewed NOR g2_norflash_write_lower call and distinct adapter prologue/return",
+          "stock_sha256": "69382d92635326893c2e7ab5565e490313c76d40da4821cc1c10f963315e6ce1"
+        }
+      ],
+      "distinguishing_calls": [
+        {
+          "address": "0x004771AE",
+          "target": "0x0047179C",
+          "target_name": "norflash_quad_read"
+        },
+        {
+          "address": "0x004771E6",
+          "target": "0x00471024",
+          "target_name": "g2_norflash_write_lower"
+        }
+      ]
+    },
+    {
+      "version": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "former_rows": [
+        {
+          "start": "0x0047F3EC",
+          "end": "0x0047F424",
+          "name": "littlefs_block_prog",
+          "stock_sha256": "247551c7125af83ec2bdefa0e1c4567fcd27719806a0bd85c41da2a27da86518"
+        }
+      ],
+      "corrected_rows": [
+        {
+          "address": "0x0047F3EC",
+          "end": "0x0047F424",
+          "size": "56",
+          "name": "littlefs_block_read",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.2.9.22: reviewed NOR norflash_quad_read call and distinct adapter prologue/return",
+          "stock_sha256": "247551c7125af83ec2bdefa0e1c4567fcd27719806a0bd85c41da2a27da86518"
+        },
+        {
+          "address": "0x0047F424",
+          "end": "0x0047F45C",
+          "size": "56",
+          "name": "littlefs_block_prog",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.2.9.22: reviewed NOR g2_norflash_write_lower call and distinct adapter prologue/return",
+          "stock_sha256": "9a4550e667df29b7d41ccb403ef360d94039f4e9da7c4e25e052890aeb3a1711"
+        }
+      ],
+      "distinguishing_calls": [
+        {
+          "address": "0x0047F402",
+          "target": "0x00476C14",
+          "target_name": "norflash_quad_read"
+        },
+        {
+          "address": "0x0047F43A",
+          "target": "0x00476250",
+          "target_name": "g2_norflash_write_lower"
+        }
+      ]
+    },
+    {
+      "version": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "former_rows": [
+        {
+          "start": "0x004806A4",
+          "end": "0x004806DC",
+          "name": "littlefs_block_prog",
+          "stock_sha256": "8775f87d9bbff3bd91e9644c4e6264ea0a4886ccaa5432adf7648d227dcbae71"
+        }
+      ],
+      "corrected_rows": [
+        {
+          "address": "0x004806A4",
+          "end": "0x004806DC",
+          "size": "56",
+          "name": "littlefs_block_read",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.2.10.10: reviewed NOR norflash_quad_read call and distinct adapter prologue/return",
+          "stock_sha256": "8775f87d9bbff3bd91e9644c4e6264ea0a4886ccaa5432adf7648d227dcbae71"
+        },
+        {
+          "address": "0x004806DC",
+          "end": "0x00480714",
+          "size": "56",
+          "name": "littlefs_block_prog",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.2.10.10: reviewed NOR g2_norflash_write_lower call and distinct adapter prologue/return",
+          "stock_sha256": "245f6d34e145761222bfeff18e33dbf6d400e6bff20e4656e68938853bd3fa96"
+        }
+      ],
+      "distinguishing_calls": [
+        {
+          "address": "0x004806BA",
+          "target": "0x00477EA8",
+          "target_name": "norflash_quad_read"
+        },
+        {
+          "address": "0x004806F2",
+          "target": "0x004774E4",
+          "target_name": "g2_norflash_write_lower"
+        }
+      ]
+    },
+    {
+      "version": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "former_rows": [
+        {
+          "start": "0x00480B0C",
+          "end": "0x00480B44",
+          "name": "littlefs_block_prog",
+          "stock_sha256": "18d43c3c7e01cc5541a35a0a17e5dffefa18d2ded28053199369316601c841f7"
+        }
+      ],
+      "corrected_rows": [
+        {
+          "address": "0x00480B0C",
+          "end": "0x00480B44",
+          "size": "56",
+          "name": "littlefs_block_read",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.3.0.24: reviewed NOR norflash_quad_read call and distinct adapter prologue/return",
+          "stock_sha256": "18d43c3c7e01cc5541a35a0a17e5dffefa18d2ded28053199369316601c841f7"
+        },
+        {
+          "address": "0x00480B44",
+          "end": "0x00480B7C",
+          "size": "56",
+          "name": "littlefs_block_prog",
+          "module": "g2/src/apollo-main/storage/p-04-littlefs-port/littlefs_port.c",
+          "confidence": "Strong",
+          "evidence": "2.3.0.24: reviewed NOR g2_norflash_write_lower call and distinct adapter prologue/return",
+          "stock_sha256": "68634977896fe35759f1fdf9936111e389be69492d78786e731b53c72d25ea51"
+        }
+      ],
+      "distinguishing_calls": [
+        {
+          "address": "0x00480B22",
+          "target": "0x00477A94",
+          "target_name": "norflash_quad_read"
+        },
+        {
+          "address": "0x00480B5A",
+          "target": "0x004770D0",
+          "target_name": "g2_norflash_write_lower"
+        }
+      ]
+    }
+  ],
+  "review": [
+    "Each 56-byte adapter has a distinct Thumb push prologue and terminal pop to PC.",
+    "The first adapter calls norflash_quad_read and is littlefs_block_read; the second calls g2_norflash_write_lower and is littlefs_block_prog.",
+    "Locked 2.2.6.10 already records the same adapter ordering."
+  ],
+  "limits": [
+    "This correction covers the two adapter functions, not full LittleFS semantics or whole-image coverage."
+  ]
+}

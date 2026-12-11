@@ -655,6 +655,13 @@ ends, while the baseline had the correct end with a stale 212-byte size.
 The five corrected rows now match their stock image bytes.
 [Five-release floating-point boundary review](../../evidence/g2-apollo-five-release-float-remainder-roundf-boundary-review.json)
 
+The five stock releases after 2.2.6.10 each have adjacent 56-byte
+LittleFS NOR adapters. The first calls `norflash_quad_read` and is
+`littlefs_block_read`; the second calls `g2_norflash_write_lower` and is
+`littlefs_block_prog`. Their tables had omitted the second adapter and
+misnamed the first; 2.2.7.14 also duplicated the first start.
+[Five-release LittleFS adapter review](../../evidence/g2-apollo-five-release-littlefs-adapter-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
