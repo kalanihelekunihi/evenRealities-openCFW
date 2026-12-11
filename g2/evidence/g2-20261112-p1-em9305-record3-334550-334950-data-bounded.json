@@ -1,0 +1,51 @@
+{
+  "basis": [
+    "Stock ARC code loads a word from 0x334550 with a scaled byte index.",
+    "All 256 words match both the source initializer and the reflected CRC-32 recurrence."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 1024
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "CRC caller semantics still need pseudocode review.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 1024,
+      "layout": "reflected_crc32_table_u32_256",
+      "polynomial": "0xedb88320",
+      "record3_span": [
+        205136,
+        206160
+      ],
+      "runtime_span": [
+        "0x334550",
+        "0x334950"
+      ],
+      "sha256": "12f3e0576d447eb37b36d82ba0c1c5481b8f0d12fdc70347ce4a076b229d4c86"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
