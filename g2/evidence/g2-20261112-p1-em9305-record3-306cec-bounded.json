@@ -1,0 +1,44 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "candidate": {
+    "bytes": 144,
+    "checked_branch_targets": {
+      "0x306cf8": "0x306d76",
+      "0x306d48": "0x306d78",
+      "0x306d74": "0x306d78"
+    },
+    "instructions": 51,
+    "next_instruction": "0x306d7c push_s blink",
+    "record3_span": [
+      18668,
+      18812
+    ],
+    "runtime_span": [
+      "0x306cec",
+      "0x306d7c"
+    ],
+    "sha256": "db2d167f9c7d76f1bcf185ce7885fa51717f591bd21261743e62af318e0d1e73",
+    "shared_return": "0x306d7a leave_s [r13-r16,blink,pcl]"
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "This return-bounded extent is candidate code from contiguous ARC decoding and checked branch targets; full pseudocode and runtime path remain unreviewed.",
+    "The adjacent 0x306d7c routine is excluded.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
