@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "Missing stock 2.2.9.22 Apollo LVGL spinbox-adjacent function boundary",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x005E3C40",
+    "end": "0x005E3CF0",
+    "name": "FUN_005e3c40",
+    "confidence": "Unverified",
+    "prior_release_start": "0x005D29B0",
+    "stock_sha256": "e0dad53c7c05f3a64c26a73a74fa1a803493d596bfdcca3a2070f0a3c19eee56"
+  },
+  "review": [
+    "The new function begins with the same push and 0x64-byte stack allocation as the 2.2.8.4 unnamed function at 0x005D29B0.",
+    "The code returns at 0x005E3CE2; the span includes a short literal/data tail through the next lv_spinner_constructor entry at 0x005E3CF0.",
+    "Its 176-byte stock span was absent between lv_spinbox_updatevalue and lv_spinner_constructor in the maintained table."
+  ],
+  "limits": [
+    "The semantic role is unverified.",
+    "This boundary record does not establish complete pseudocode, C source, simulator boot, or hardware behavior."
+  ]
+}

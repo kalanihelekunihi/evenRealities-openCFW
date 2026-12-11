@@ -337,6 +337,12 @@ still unnamed function occupies `0x005D29B0..0x005D2A60`.
 The 2.2.7.14 pair starts `0x38` earlier.
 [Spinbox boundary review](../../evidence/g2-apollo-spinbox-boundary-review.json)
 
+The 2.2.9.22 unnamed function following `lv_spinbox_updatevalue`
+occupies `0x005E3C40..0x005E3CF0`. Its code returns at
+`0x005E3CE2`; the remaining bytes are a data tail before
+`lv_spinner_constructor`.
+[2.2.9.22 spinbox-adjacent boundary review](../../evidence/g2-apollo-22922-spinbox-adjacent-boundary-review.json)
+
 Another unnamed LVGL-adjacent function occupies exactly 256 bytes
 in each of 2.2.7.14, 2.2.8.4, and 2.2.9.22. Its starts are
 `0x005D0000`, `0x005D0038`, and `0x005E12C8`, respectively.

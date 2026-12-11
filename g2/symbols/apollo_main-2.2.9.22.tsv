@@ -8500,6 +8500,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005E38B2	0x005E391A	104	lv_spinbox_constructor	LVGL/widgets/spinbox/lv_spinbox.c	Strong	2.2.9.22: moved from 2.2.8.4 0x005D2622	dfd5d06959e65f003f884596bfdce6dee95b71de3d1f18c1118b13d289d2f069
 0x005E391A	0x005E3AEA	464	lv_spinbox_event	LVGL/widgets/spinbox/lv_spinbox.c	Strong	2.2.9.22: moved from 2.2.8.4 0x005D268A	57767c6d649e202ef408d095a841eafb95ab5d396ef5d1362e81c65fb3a43a8d
 0x005E3AEA	0x005E3C40	342	lv_spinbox_updatevalue	LVGL/src/widgets/spinbox/lv_spinbox.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x005D285A sim 0.969	56b3cdd350958785470b38c563c4d8a137db7a8400d98a810707e0f8ebc87072
+0x005E3C40	0x005E3CF0	176	FUN_005e3c40		Unverified	2.2.9.22: moved from unnamed 2.2.8.4 function at 0x005D29B0; semantic role unknown	e0dad53c7c05f3a64c26a73a74fa1a803493d596bfdcca3a2070f0a3c19eee56
 0x005E3CF0	0x005E3D1C	44	lv_spinner_constructor	LVGL/widgets/spinner/lv_spinner.c	Strong	2.2.9.22: moved from 2.2.8.4 0x005D2A60	b3fcf2b3cf467b31a2ea2d1a401e45d380724c70f0f7975c18b3eabaaf9fa804
 0x005E3D1C	0x005E3D2C	16	arc_anim_end_angle	LVGL/src/widgets/spinner/lv_spinner.c	Strong	2.2.9.22: moved from 2.2.8.4 0x005D2A8C	af449a08b331848585d85b36a20dbb5b0937935dc63d848c25f60e491c9c9761
 0x005E3D2C	0x005E3D3E	18	lv_area_copy	LVGL/src/misc/lv_area.h	Strong	2.2.9.22: moved from 2.2.8.4 0x005D2A9C	f73e45d66d1de715a1cb3942d89782eb1b96f870340fc063782c50ee367fc9a6
