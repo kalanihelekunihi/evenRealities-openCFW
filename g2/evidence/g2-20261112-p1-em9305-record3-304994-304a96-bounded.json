@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Five unnamed ARC ISO controller entries decode contiguously through returns.",
+    "A single inferred ledger span is split at stock return boundaries; two two-byte NOP gaps are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 5,
+    "candidate_code_bytes_per_view": 254
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 24,
+      "instruction_count": 7,
+      "record3_span": [
+        9620,
+        9644
+      ],
+      "role": "unnamed_accessor_304994",
+      "runtime_span": [
+        "0x304994",
+        "0x3049ac"
+      ],
+      "sha256": "5623cedd7cd1c9a32651c67ccbd8ab55b84f37571bd22c9b5c896a686d63c881"
+    },
+    {
+      "candidate_bytes": 30,
+      "instruction_count": 10,
+      "record3_span": [
+        9644,
+        9674
+      ],
+      "role": "unnamed_setter_3049ac",
+      "runtime_span": [
+        "0x3049ac",
+        "0x3049ca"
+      ],
+      "sha256": "e4fd15bf3473b664941699471ad44440f9211b58ecae8bb8bcde28a270a30125"
+    },
+    {
+      "candidate_bytes": 52,
+      "instruction_count": 16,
+      "record3_span": [
+        9676,
+        9728
+      ],
+      "role": "unnamed_init_3049cc",
+      "runtime_span": [
+        "0x3049cc",
+        "0x304a00"
+      ],
+      "sha256": "d96d5f8aa6a81adbca28645be129bc979c41350d9bde463d32f1a391e63b2673"
+    },
+    {
+      "candidate_bytes": 98,
+      "instruction_count": 36,
+      "record3_span": [
+        9728,
+        9826
+      ],
+      "role": "unnamed_query_304a00",
+      "runtime_span": [
+        "0x304a00",
+        "0x304a62"
+      ],
+      "sha256": "f3dc6cb9602b34e66e3d2e4e21bb4d4636cb7cb75e20342a6ca1fcee70818ee0"
+    },
+    {
+      "candidate_bytes": 50,
+      "instruction_count": 17,
+      "record3_span": [
+        9828,
+        9878
+      ],
+      "role": "unnamed_release_304a64",
+      "runtime_span": [
+        "0x304a64",
+        "0x304a96"
+      ],
+      "sha256": "324b37c14ac7ece6b155eb4423904ebaf74bd764ce01176df5e7a7978ff57293"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
