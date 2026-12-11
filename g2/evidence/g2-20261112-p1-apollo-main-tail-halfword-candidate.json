@@ -43,6 +43,7 @@
     "2.2.8.4",
     "2.2.9.22",
     "2.2.10.10",
+    "2.3.0.24",
     "2.3.2.14",
     "2.4.0.24",
     "2.4.1.4",
@@ -50,12 +51,13 @@
   ],
   "classification": "padding_candidate",
   "limits": [
-    "The locked bytes and terminal instruction were rechecked directly; the nine-release comparison uses prior bounded evidence and excludes the custom 2.3.0.24 entry.",
+    "The locked bytes and terminal instruction were rechecked directly; the ten-release comparison uses prior bounded evidence. The 2.3.0.24 row matches the CDN-sourced official archive, not a custom SybilSight build.",
     "The prior scan covers selected direct branches, PC-relative forms and stored absolute words. Computed references and external inputs are not excluded.",
     "No canonical coverage update, independent review, or G1 admission is claimed."
   ],
   "status": {
     "canonical_admission": "none",
     "g1": "not_run"
-  }
+  },
+  "official_2_3_0_24_headerless_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5"
 }
