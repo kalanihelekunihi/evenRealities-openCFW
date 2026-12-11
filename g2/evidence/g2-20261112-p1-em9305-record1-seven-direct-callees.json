@@ -1,0 +1,292 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "record0_disassembly_sha256": "785e94ad341c0b50395bc18b65feaf6e2fd9a11df41f7a2b80755e1541b5353e",
+    "record0_sha256": "137944c2c57f7114638d16c3be1c95a54afb9a4be600bc42a2b543add11571ee",
+    "record1_disassembly_sha256": "3296b598850bcf91fdb9c4493c8e59a1036416e4047704c248b1ffdd727f2ce6",
+    "record1_sha256": "e3fdf1874d05d7687aeda3b60061dd0f3814fdc0b246d7bfbe2291fa457d645b",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "This is a bounded direct-call and printed-instruction census, not complete recursive control-flow or independent classification review.",
+    "Adjacent alignment NOPs and INI metadata remain outside these candidate spans.",
+    "External boot-ROM selection, canonical admission, complete pseudocode and G1 remain open."
+  ],
+  "result": {
+    "candidate_bytes": 252,
+    "candidate_count": 7,
+    "candidates": [
+      {
+        "direct_caller": {
+          "bytes_hex": "be0c2000",
+          "from": "0x30001e",
+          "to": "0x3004d8"
+        },
+        "direct_edges": [
+          {
+            "from": "0x3004dc",
+            "to": "0x30053c"
+          },
+          {
+            "from": "0x3004e4",
+            "to": "0x300620"
+          },
+          {
+            "from": "0x3004ec",
+            "to": "0x300570"
+          },
+          {
+            "from": "0x3004f4",
+            "to": "0x3005b4"
+          },
+          {
+            "from": "0x3004fc",
+            "to": "0x3005f0"
+          }
+        ],
+        "package_span": [
+          564,
+          608
+        ],
+        "printed_instruction_rows": 17,
+        "record1_offsets": [
+          216,
+          260
+        ],
+        "runtime_span": [
+          "0x3004d8",
+          "0x300504"
+        ],
+        "stock_sha256": "070614eb21d36caf5407cc82d03893aea321a42be5edb98f1e08bb82ddc02983",
+        "terminal_address": "0x300502"
+      },
+      {
+        "direct_caller": {
+          "bytes_hex": "3e082000",
+          "from": "0x3004ca",
+          "to": "0x300504"
+        },
+        "direct_edges": [
+          {
+            "from": "0x30050a",
+            "to": "0x30051c"
+          },
+          {
+            "from": "0x30050c",
+            "to": "0x3000c4"
+          },
+          {
+            "from": "0x300512",
+            "to": "0x30051e"
+          },
+          {
+            "from": "0x30051a",
+            "to": "0x30051e"
+          }
+        ],
+        "package_span": [
+          608,
+          638
+        ],
+        "printed_instruction_rows": 12,
+        "record1_offsets": [
+          260,
+          290
+        ],
+        "runtime_span": [
+          "0x300504",
+          "0x300522"
+        ],
+        "stock_sha256": "806e898c658f0f162e436b3db11e614f8073e7e1fa913215c15116199ae2f008",
+        "terminal_address": "0x300520"
+      },
+      {
+        "direct_caller": {
+          "bytes_hex": "82082000",
+          "from": "0x3004a6",
+          "to": "0x300524"
+        },
+        "direct_edges": [
+          {
+            "from": "0x300528",
+            "to": "0x300530"
+          }
+        ],
+        "package_span": [
+          640,
+          654
+        ],
+        "printed_instruction_rows": 4,
+        "record1_offsets": [
+          292,
+          306
+        ],
+        "runtime_span": [
+          "0x300524",
+          "0x300532"
+        ],
+        "stock_sha256": "731a062fd6449b3c58a1f2de5f2a67cdbffc7686b88b68aa88f7b7a3b74e63ad",
+        "terminal_address": "0x300530"
+      },
+      {
+        "direct_caller": {
+          "bytes_hex": "62082000",
+          "from": "0x3004dc",
+          "to": "0x30053c"
+        },
+        "direct_edges": [
+          {
+            "from": "0x30054c",
+            "to": "0x30056c"
+          },
+          {
+            "from": "0x300556",
+            "to": "0x30056c"
+          },
+          {
+            "from": "0x30055e",
+            "to": "0x300566"
+          },
+          {
+            "from": "0x300564",
+            "to": "0x30056c"
+          },
+          {
+            "from": "0x300566",
+            "to": "0x300044"
+          }
+        ],
+        "package_span": [
+          664,
+          714
+        ],
+        "printed_instruction_rows": 20,
+        "record1_offsets": [
+          316,
+          366
+        ],
+        "runtime_span": [
+          "0x30053c",
+          "0x30056e"
+        ],
+        "stock_sha256": "8bdf64ba020183d62939f3432eadd1b906d2ff7163a5141c5199b9898d091b17",
+        "terminal_address": "0x30056c"
+      },
+      {
+        "direct_caller": {
+          "bytes_hex": "c2082000",
+          "from": "0x3004f4",
+          "to": "0x3005b4"
+        },
+        "direct_edges": [
+          {
+            "from": "0x3005ba",
+            "to": "0x3005be"
+          },
+          {
+            "from": "0x3005c4",
+            "to": "0x3005cc"
+          },
+          {
+            "from": "0x3005ca",
+            "to": "0x3005bc"
+          },
+          {
+            "from": "0x3005cc",
+            "to": "0x300044"
+          }
+        ],
+        "package_span": [
+          784,
+          842
+        ],
+        "printed_instruction_rows": 26,
+        "record1_offsets": [
+          436,
+          494
+        ],
+        "runtime_span": [
+          "0x3005b4",
+          "0x3005ee"
+        ],
+        "stock_sha256": "291c2020cadc5f17f8f6c6ff94c25c37e3d6f6dc1b1fe0086a5fe2a9b4da8c6b",
+        "terminal_address": "0x3005ec"
+      },
+      {
+        "direct_caller": {
+          "bytes_hex": "f2092000",
+          "from": "0x30045c",
+          "to": "0x30064c"
+        },
+        "direct_edges": [
+          {
+            "from": "0x300650",
+            "to": "0x300660"
+          }
+        ],
+        "package_span": [
+          936,
+          960
+        ],
+        "printed_instruction_rows": 7,
+        "record1_offsets": [
+          588,
+          612
+        ],
+        "runtime_span": [
+          "0x30064c",
+          "0x300664"
+        ],
+        "stock_sha256": "e7c41ca609f94b8a25ca3a498f763bc15ce8a46ac4326d44f89578b0f3fbb3fa",
+        "terminal_address": "0x300662"
+      },
+      {
+        "direct_caller": {
+          "bytes_hex": "a2092000",
+          "from": "0x3004c4",
+          "to": "0x300664"
+        },
+        "direct_edges": [
+          {
+            "from": "0x30066c",
+            "to": "0x300682"
+          },
+          {
+            "from": "0x30066e",
+            "to": "0x3000c4"
+          },
+          {
+            "from": "0x300674",
+            "to": "0x300682"
+          },
+          {
+            "from": "0x30067a",
+            "to": "0x3000c4"
+          }
+        ],
+        "package_span": [
+          960,
+          992
+        ],
+        "printed_instruction_rows": 13,
+        "record1_offsets": [
+          612,
+          644
+        ],
+        "runtime_span": [
+          "0x300664",
+          "0x300684"
+        ],
+        "stock_sha256": "3349df3223b2cb301c162972ba2daf2c8833aa2a058cf46580820a401395edea",
+        "terminal_address": "0x300682"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Seven bounded stock EM9305 record-1 direct-call entry candidates with exact ARC instruction byte roundtrip.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
