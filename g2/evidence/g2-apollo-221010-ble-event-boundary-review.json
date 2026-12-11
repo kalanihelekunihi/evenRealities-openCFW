@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "scope": "Seventeen BLE event and connection helpers in 2.2.10.10 Apollo main",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x00475138",
+    "end": "0x00475848",
+    "name": "FUN_00473f82",
+    "stock_sha256": "b0a39aed8a911181dbb0e9ef9c592750fd2e772d9887d20c2e58f1fdbb6b871d"
+  },
+  "spans": [
+    {
+      "start": "0x00475100",
+      "end": "0x00475138",
+      "return_at": "0x00475132",
+      "name": "FUN_00475100",
+      "stock_sha256": "de2b79c5e7e57da0e5922f8972a200d0c4f59b6f5286c611d1bc924b9f6b6a21"
+    },
+    {
+      "start": "0x00475138",
+      "end": "0x0047517C",
+      "return_at": "0x00475174",
+      "name": "FUN_00475138",
+      "stock_sha256": "2b3734e5f699f51540eade08048d933b70579d43385e639581919edde4cc9b66"
+    },
+    {
+      "start": "0x0047517C",
+      "end": "0x004751D8",
+      "return_at": "0x004751B8",
+      "name": "FUN_0047517c",
+      "stock_sha256": "ff4873259cb70903df17f07a7c28c7f0bd84b0fbd20184d86c8af6b1687893af"
+    },
+    {
+      "start": "0x004751D8",
+      "end": "0x00475284",
+      "return_at": "0x00475276",
+      "name": "FUN_004751d8",
+      "stock_sha256": "29d8fafa4ff44c8e561ad81ed6d8e5dfac8713369fab37834d146af7919d9530"
+    },
+    {
+      "start": "0x00475284",
+      "end": "0x00475312",
+      "return_at": "0x00475310",
+      "name": "FUN_00475284",
+      "stock_sha256": "bd347163056f2279f14bc2ba502db3fce4095a6811a0c8f50c847177afd5f73c"
+    },
+    {
+      "start": "0x00475312",
+      "end": "0x00475374",
+      "return_at": "0x00475336",
+      "name": "FUN_00475312",
+      "stock_sha256": "1fe0181a9a559127b09ca7d9420a3b573b482461fa5f4c8584445b04bfe40127"
+    },
+    {
+      "start": "0x00475374",
+      "end": "0x00475618",
+      "return_at": "0x00475600",
+      "name": "FUN_00475374",
+      "stock_sha256": "e0215745920f6cb332e2a7abcc297bfd68b05b0c6e5fdd5fa3fa5697941b718c"
+    },
+    {
+      "start": "0x00475618",
+      "end": "0x004756B8",
+      "return_at": "0x004756B0",
+      "name": "FUN_00475618",
+      "stock_sha256": "b564c6a66ec2a84df330ca6b59e4c3724331145e8303ed3d5b64a2b4c9a19c57"
+    },
+    {
+      "start": "0x004756B8",
+      "end": "0x00475708",
+      "return_at": "0x00475700",
+      "name": "FUN_004756b8",
+      "stock_sha256": "4c93946028b14cfc251dca8ee5b4204c7704bf3b5d5da3d7d7ec82fa3ac98567"
+    },
+    {
+      "start": "0x00475708",
+      "end": "0x00475744",
+      "return_at": "0x00475732",
+      "name": "FUN_00475708",
+      "stock_sha256": "06882add0ff46f1809c881998f776f9247193ff88b68e29fc374178a44144d14"
+    },
+    {
+      "start": "0x00475744",
+      "end": "0x004757B4",
+      "return_at": "0x004757B2",
+      "name": "FUN_00475744",
+      "stock_sha256": "e5cccfb5879c928a64f70316394cf6f827a82886de649c38d08253dea49e1e0a"
+    },
+    {
+      "start": "0x004757B4",
+      "end": "0x004757BC",
+      "return_at": "0x004757BA",
+      "name": "dmConnGetAdvState",
+      "stock_sha256": "d2d2d52f642cb38a92b77e284c30b93f40b804df2e2c72bec4103c97fea18f9b"
+    },
+    {
+      "start": "0x004757BC",
+      "end": "0x00475814",
+      "return_at": "0x00475812",
+      "name": "dmConnSmEventDispatch",
+      "stock_sha256": "4fe6857f223fbb95569727de5d678b12a706d7f77ef910f31d634162b124bba8"
+    },
+    {
+      "start": "0x00475814",
+      "end": "0x0047581C",
+      "return_at": "0x0047581A",
+      "name": "dmGetConnParamPtr",
+      "stock_sha256": "08df7ab7ba56ff82fec9da49416d2fc04abb9f0c50f45bb3e1d22766ccb84480"
+    },
+    {
+      "start": "0x0047581C",
+      "end": "0x00475828",
+      "return_at": "0x00475826",
+      "name": "profile_get_conn_state_byte",
+      "stock_sha256": "294b87f8f709dc44c04b2f1b342e0715f7aa3cd83d232f610e7e31188eaf40cf"
+    },
+    {
+      "start": "0x00475828",
+      "end": "0x00475830",
+      "return_at": "0x0047582E",
+      "name": "ble_ota_mode_set",
+      "stock_sha256": "1cef1c8ee6d2fb5f4c5149ab4a537f2b77f9cbb77a2b40a62d068d83fd2ffee1"
+    },
+    {
+      "start": "0x00475830",
+      "end": "0x00475848",
+      "return_at": "0x00475836",
+      "name": "ble_ota_mode_get",
+      "stock_sha256": "e46f52a65036b1f1fc53dc710651dcfc11646b3de4da3e899c6d2a1b3f7fd692"
+    }
+  ],
+  "review": [
+    "0x00475100 begins with a push and returns at 0x00475132; the former maintained 0x00475138 entry is also a separate push/return function, not the start of the whole block.",
+    "The function at 0x00475312 is a leaf loop with a BX LR at 0x00475336; its data tail runs through 0x00475374. The apparent instructions in the data tails after several other returns are not accepted as entries.",
+    "The final six leaf or short connection-state helpers at 0x004757B4..0x00475838 match the candidate names; the bytes 0x00475838..0x00475848 are retained as a data tail before the next handler.",
+    "All seventeen recorded ranges independently hash to the stock 2.2.10.10 image."
+  ],
+  "limits": [
+    "The short helper semantic names follow the heuristic port and prior-release lineage; this boundary pass does not independently prove their semantics.",
+    "This local inventory does not prove whole-image function or pseudocode completeness."
+  ]
+}

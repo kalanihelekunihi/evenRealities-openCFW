@@ -443,6 +443,13 @@ two functions. The second starts at `0x00467EB4`; both now have
 separate stock-hashed spans that retain their trailing data.
 [2.2.10.10 second menu boundary review](../../evidence/g2-apollo-221010-menu-second-boundary-review.json)
 
+The 2.2.10.10 BLE event/connection region from `0x00475100` through
+`0x00475848` contains seventeen short functions. The maintained table
+had started at the second function and grouped the rest. Reviewed
+prologues or leaf entries, returns, and intervening data now bound
+seventeen stock-hashed ranges; most names remain address-based.
+[2.2.10.10 BLE event boundary review](../../evidence/g2-apollo-221010-ble-event-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
