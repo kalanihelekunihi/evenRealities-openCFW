@@ -1,0 +1,86 @@
+{
+  "basis": [
+    "Three stock ARC routines decode contiguously through their returns; the add and resolution paths have checked resident calls.",
+    "The symbol ledger and existing C identify all three entries. Trailing NOPs are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 384
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 186,
+      "instruction_count": 65,
+      "record3_span": [
+        5000,
+        5186
+      ],
+      "return_address": "0x303840",
+      "role": "BbBleResListAdd",
+      "runtime_span": [
+        "0x303788",
+        "0x303842"
+      ],
+      "sha256": "b34aa69c5c59ec5ee10d9c6f706a4da60fc82d60bdee15ae26159a98ced01724"
+    },
+    {
+      "candidate_bytes": 76,
+      "instruction_count": 31,
+      "record3_span": [
+        5188,
+        5264
+      ],
+      "return_address": "0x303866",
+      "role": "BbBleResListCheckResolveLocal",
+      "runtime_span": [
+        "0x303844",
+        "0x303890"
+      ],
+      "sha256": "b2cbdb757c7041f89405da3d3afca4027f8896f5907c7de464441c3dd1870982"
+    },
+    {
+      "candidate_bytes": 122,
+      "instruction_count": 42,
+      "record3_span": [
+        5264,
+        5386
+      ],
+      "return_address": "0x3038f6",
+      "role": "BbBleResListCheckResolvePeer",
+      "runtime_span": [
+        "0x303890",
+        "0x30390a"
+      ],
+      "sha256": "dd3055a5e65094f90bdc59ae97da66577ab6d5a336eef577c4ca8d7f809c5451"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
