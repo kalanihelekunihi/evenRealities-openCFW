@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "Four EMSRC transmitter and receiver test entries decode through returns or a tail branch.",
+    "The symbol ledger and existing source identify four entries; two two-byte NOP gaps are excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "candidate_code_bytes_per_view": 418
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 146,
+      "instruction_count": 53,
+      "record3_span": [
+        12212,
+        12358
+      ],
+      "role": "EMSRC_EmCoreTransmitterTestEnd",
+      "runtime_span": [
+        "0x3053b4",
+        "0x305446"
+      ],
+      "sha256": "6a92dbc7bb13477c8c7747ddd4545a9e656fc035f8c9725a2a1b6a26f365c101"
+    },
+    {
+      "candidate_bytes": 168,
+      "instruction_count": 61,
+      "record3_span": [
+        12360,
+        12528
+      ],
+      "role": "EMSRC_ReceiverTest",
+      "runtime_span": [
+        "0x305448",
+        "0x3054f0"
+      ],
+      "sha256": "5a30cf497ad9c7f27767e364329a1802ce64124159791fde55cd3d445d1c11ca"
+    },
+    {
+      "candidate_bytes": 86,
+      "instruction_count": 37,
+      "record3_span": [
+        12528,
+        12614
+      ],
+      "role": "emsrc_receiver_test_end_3054f0",
+      "runtime_span": [
+        "0x3054f0",
+        "0x305546"
+      ],
+      "sha256": "35e28405a6f8f4fe7527506cde4c0bdff75f3f89fe0961eaac82f5746a2ea1c9"
+    },
+    {
+      "candidate_bytes": 18,
+      "instruction_count": 7,
+      "record3_span": [
+        12616,
+        12634
+      ],
+      "role": "emsrc_status1_reply_305548",
+      "runtime_span": [
+        "0x305548",
+        "0x30555a"
+      ],
+      "sha256": "c0a1792f16b2aa5669e04b1e516cd96c7137a3fb3b349867499be77484bde8ef"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
