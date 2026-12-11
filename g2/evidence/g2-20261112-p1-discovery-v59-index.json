@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "audit.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/059/audit.py",
+      "sha256": "d50f044bfae2924caebe2b093a76d4f63a1a67501bfeac92d641faa6ba6fee66"
+    },
+    "discovery-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/059/discovery-draft.jsonl",
+      "sha256": "c1ac7e96dfa924824ef84c574a3d0121867b82b712d3ad13d9921ceffc7e1eab"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/059/receipt.json",
+      "sha256": "de8f08bd34dfe536b513faffc47942d602386b40b938e8df5e09b14196f31f87"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/059/reproduce.py",
+      "sha256": "2a7e0be82219c61d037cd666c7b0f1f9300dc0d2f8f2dfeb26b4cfeeb2953ec3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "new_ble_evidence_pins": 2,
+    "payload_rows": 6,
+    "unresolved_items": 7
+  },
+  "limits": [
+    "Mechanical audit is not independent review.",
+    "No complete record-3 coverage, canonical discovery reconciliation or G1 receipt."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical discovery draft 059 pins EM9305 forward-copy callee.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
