@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact vector-referenced exception code and literals in locked Apollo bootloader",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "partition": {
+    "start": "0x0041B31C",
+    "end_exclusive": "0x0041B390",
+    "bytes": 116,
+    "entries": [
+      {
+        "name": "pendsv_context_switch",
+        "vector_word": "0x00410038",
+        "vector_value": "0x0041B31D",
+        "start": "0x0041B31C",
+        "end_exclusive": "0x0041B374",
+        "bytes": 88,
+        "sha256": "faf31b9ca8b71cb5cb2692610c54729146430728e671d62d2e209d3da3e3fe63",
+        "thumb_instructions": 27,
+        "terminal_instruction": "0x0041B372 BX r3"
+      },
+      {
+        "name": "svcall_branch_shim",
+        "vector_word": "0x0041002C",
+        "vector_value": "0x0041B375",
+        "start": "0x0041B374",
+        "end_exclusive": "0x0041B386",
+        "bytes": 18,
+        "sha256": "28247e0c63db0a39cbe904a69df4920cb0f9c3d0b739952e9d997a6df6cbe62c",
+        "thumb_instructions": 5,
+        "terminal_instruction": "0x0041B382 B.W 0x0041B448"
+      }
+    ],
+    "alignment_halfword": {
+      "address": "0x0041B386",
+      "bytes_hex": "0000"
+    },
+    "literal_words": [
+      {
+        "address": "0x0041B388",
+        "value": "0x20027134",
+        "direct_loads": [
+          "0x0041B2AC",
+          "0x0041B334",
+          "0x0041B356"
+        ]
+      },
+      {
+        "address": "0x0041B38C",
+        "value": "0xE000ED08",
+        "direct_loads": [
+          "0x0041B2E0"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "The vector pointers and bounded instruction streams establish these entries. Full exception behavior, stack state contract, and downstream branch target semantics remain open.",
+    "The two words have direct loads in current bounded code, but indirect consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
