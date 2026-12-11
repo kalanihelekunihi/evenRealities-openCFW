@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-644/001/receipt.json",
+      "sha256": "49ccd5fbce87a10b0ff1765c9955c95aea855dace7fd4d5e1676e2dc61b485ce"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-644/001/classify.py",
+      "sha256": "1bc18340cfce1fe3ebb12122d7e0a8ae3f5e1342b32a7eb69a648a610e86ad9b"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-644/001/coverage-draft.jsonl",
+      "sha256": "d08c900c4422aa6def7e6a6b647a0786ab5dd1b6a8950985e361ad9f865756a8"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3343a8-334448-data-bounded.json",
+      "sha256": "7d81e9b854a73824c7b43ff7415a2a4842ad253e8b3802f041d6643f2380f7fa"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3343a8-334448-data-001/001/reproduce.py",
+      "sha256": "041c045c3b7d981dbc175f19baca68872630457b1ade124a78c770978b2e2c00"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 8,
+    "new_data_candidate_bytes_per_view": 160,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5881
+  },
+  "limits": [
+    "Eight 20-byte typed initializers reproduce the locked bytes and have copy sites; native copy boundary review remains open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 copied controller templates from 0x3343a8 to 0x334448 and two-view coverage draft 644.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

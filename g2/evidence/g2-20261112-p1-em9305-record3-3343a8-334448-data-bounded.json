@@ -1,0 +1,137 @@
+{
+  "basis": [
+    "Eight consecutive 20-byte templates have explicit reconstructed copy sites.",
+    "All eight typed initializers reproduce the locked image bytes."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 8,
+    "candidate_data_bytes_per_view": 160
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    }
+  },
+  "limits": [
+    "Native copy boundaries and caller semantics still need pseudocode review.",
+    "Candidate data coverage; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 20,
+      "record3_span": [
+        204712,
+        204732
+      ],
+      "runtime_span": [
+        "0x3343a8",
+        "0x3343bc"
+      ],
+      "sha256": "21fc3f955c14305ed66b2f6064de082e8447f29048da3ab7c5c01090c1b722ab",
+      "source_symbol": "opencfw_em9305_radio_template_3343a8"
+    },
+    {
+      "candidate_bytes": 20,
+      "record3_span": [
+        204732,
+        204752
+      ],
+      "runtime_span": [
+        "0x3343bc",
+        "0x3343d0"
+      ],
+      "sha256": "21fc3f955c14305ed66b2f6064de082e8447f29048da3ab7c5c01090c1b722ab",
+      "source_symbol": "opencfw_em9305_radio_template_3343bc"
+    },
+    {
+      "candidate_bytes": 20,
+      "record3_span": [
+        204752,
+        204772
+      ],
+      "runtime_span": [
+        "0x3343d0",
+        "0x3343e4"
+      ],
+      "sha256": "21fc3f955c14305ed66b2f6064de082e8447f29048da3ab7c5c01090c1b722ab",
+      "source_symbol": "opencfw_em9305_radio_template_3343d0"
+    },
+    {
+      "candidate_bytes": 20,
+      "record3_span": [
+        204772,
+        204792
+      ],
+      "runtime_span": [
+        "0x3343e4",
+        "0x3343f8"
+      ],
+      "sha256": "21fc3f955c14305ed66b2f6064de082e8447f29048da3ab7c5c01090c1b722ab",
+      "source_symbol": "opencfw_em9305_radio_template_3343e4"
+    },
+    {
+      "candidate_bytes": 20,
+      "record3_span": [
+        204792,
+        204812
+      ],
+      "runtime_span": [
+        "0x3343f8",
+        "0x33440c"
+      ],
+      "sha256": "21fc3f955c14305ed66b2f6064de082e8447f29048da3ab7c5c01090c1b722ab",
+      "source_symbol": "opencfw_em9305_radio_template_3343f8"
+    },
+    {
+      "candidate_bytes": 20,
+      "record3_span": [
+        204812,
+        204832
+      ],
+      "runtime_span": [
+        "0x33440c",
+        "0x334420"
+      ],
+      "sha256": "21fc3f955c14305ed66b2f6064de082e8447f29048da3ab7c5c01090c1b722ab",
+      "source_symbol": "opencfw_em9305_radio_template_33440c"
+    },
+    {
+      "candidate_bytes": 20,
+      "record3_span": [
+        204832,
+        204852
+      ],
+      "runtime_span": [
+        "0x334420",
+        "0x334434"
+      ],
+      "sha256": "21fc3f955c14305ed66b2f6064de082e8447f29048da3ab7c5c01090c1b722ab",
+      "source_symbol": "opencfw_em9305_radio_template_334420"
+    },
+    {
+      "candidate_bytes": 20,
+      "record3_span": [
+        204852,
+        204872
+      ],
+      "runtime_span": [
+        "0x334434",
+        "0x334448"
+      ],
+      "sha256": "39fe4a43b6be3739483d258fc078a00068fa9b3186c6dfb17c9314eaf0262c96",
+      "source_symbol": "opencfw_em9305_radio_template_334434"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
