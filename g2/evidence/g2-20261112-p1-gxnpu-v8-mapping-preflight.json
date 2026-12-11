@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Current structural mapping preflight for the 33-row G1 image candidate with refreshed GXNPU command and weight contracts",
+  "candidate": {
+    "path": "build/g2-stock-baseline.UxdkOR/g1-npu-refresh/images-draft-v8.jsonl",
+    "sha256": "04df4e8a8cdda9e99499d378b6a3edbabbf027ef1756d6b6b8470824c832ca08"
+  },
+  "preflight": {
+    "path": "build/g2-stock-baseline.UxdkOR/g1-npu-refresh/preflight-v8.json",
+    "sha256": "e28e3881e257d23751e12e3f9c08df3032b9b54b91db2c45d306a21442354214",
+    "image_rows_passed": 33
+  },
+  "validator": {
+    "path": "g2/workflow/tools/validate_inventory_v2.py",
+    "sha256": "9fa25320e269db13960bdc9e15119d3d8c9d16295fb97fe4f1837a7a9d412c0b"
+  },
+  "candidate_origin": {
+    "path": "g2/evidence/g2-codec-npu-g1-mapping-candidate-refresh.json",
+    "sha256": "dd2156edf0cc7d6748a4880ea6d9af42b74326c8619f7f685c79999e6f1244d8"
+  },
+  "result": "All 33 candidate image mapping models passed the validator's structural preflight with the execution-contract review callback omitted.",
+  "limits": [
+    "This is not an independent mapping review or a canonical image accounting review.",
+    "The authenticated review registry and out-of-band pin are absent; discovery reconciliation remains unresolved and G1 is not_run.",
+    "Physical NOR contents, completed reads, alias behavior and GXNPU execution remain unverified."
+  ]
+}
