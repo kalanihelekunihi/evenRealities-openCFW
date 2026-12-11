@@ -3284,7 +3284,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CCE50	0x004CCE5E	14	ble_diag_stall_tag	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BA934	a89f1414680225245b956e961b3ddad8f442a653b99e57d9853397b48423c327
 0x004CCE5E	0x004CCE9C	62	ble_diag_stall_count	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA942 sim 0.821	e2095e89e3250bc40524c5eba11c193dc5a04cc3009b415cd99648aaaa1b7f25
 0x004CCE9C	0x004CD018	380	ble_diag_stall_begin	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BA98C sim 0.994	e9f085eac93fb07951498b107c7740d04b79153e5cfd4cc87d1f7b4079038f4b
-0x004CD154	0x004CD784	1584	FUN_004cd154		Unverified	2.2.9.22: added (new-body)	cc903885ab81b20fca8d502077dc138325b37b26bae09b8677124a409c27beaa
+0x004CD018	0x004CD154	316	ble_diag_stall_end	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004BAB0C	0904c81a310b2e6009e2e3584078d5b4ea2853ee442d0ee5c7b8ddf1a979a61c
+0x004CD154	0x004CD1B0	92	ble_diag_buf_class	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BAC48 sim 0.704	4f19aab9bcf307a5239f09fd4c96352b323ac48cf1939b8be7bbe71d5a6a242c
+0x004CD1B0	0x004CD6D4	1316	ble_diag_flush	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BAC90 sim 0.964	b5dbb2bd31baed3e923d656d72e7607f49a7d95699ff8e5bb1b5d4be0baeef4e
+0x004CD6D4	0x004CD784	176	ble_diag_init	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BB196 sim 0.702	7a68c67285b1b1aeb68343a4252f5a30464255853f0348c333130e9ec056c7a8
 0x004CD784	0x004CD7C4	64	dmAdvConfig	packetcraft-cordio-dm-adv-leg	Strong	2.2.9.22: moved from 2.2.8.4 0x004BDC7C	2a11bd35576b295575226911200fe0f3efa0ec58c7ff0dceebc62b7d594d5229
 0x004CD7C4	0x004CE16C	2472	FUN_004cd7c4		Unverified	2.2.9.22: added (new-body)	f0c19b015b960333b70fd6e3b0e15d7d992860d097e8ffcad4735f6c50123445
 0x004CE16E	0x004CE170	2	FUN_004bc314		Unverified	2.2.9.22: changed from 2.2.8.4 0x004BC338 sim 0.667	c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8

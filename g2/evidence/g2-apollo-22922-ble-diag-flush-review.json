@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "scope": "Four stock 2.2.9.22 Apollo BLE diagnostic stall-end, buffer-class, flush, and initialization function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x004CD018",
+      "end": "0x004CD154",
+      "name": "ble_diag_stall_end",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x004BAB0C",
+      "stock_sha256": "0904c81a310b2e6009e2e3584078d5b4ea2853ee442d0ee5c7b8ddf1a979a61c"
+    },
+    {
+      "start": "0x004CD154",
+      "end": "0x004CD1B0",
+      "name": "ble_diag_buf_class",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BAC48 sim 0.704",
+      "stock_sha256": "4f19aab9bcf307a5239f09fd4c96352b323ac48cf1939b8be7bbe71d5a6a242c"
+    },
+    {
+      "start": "0x004CD1B0",
+      "end": "0x004CD6D4",
+      "name": "ble_diag_flush",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BAC90 sim 0.964",
+      "stock_sha256": "b5dbb2bd31baed3e923d656d72e7607f49a7d95699ff8e5bb1b5d4be0baeef4e"
+    },
+    {
+      "start": "0x004CD6D4",
+      "end": "0x004CD784",
+      "name": "ble_diag_init",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BB196 sim 0.702",
+      "stock_sha256": "7a68c67285b1b1aeb68343a4252f5a30464255853f0348c333130e9ec056c7a8"
+    }
+  ],
+  "review": [
+    "The maintained table omitted 0x004CD018..0x004CD154 and treated 0x004CD154..0x004CD784 as one function; four separately mapped entries occupy the complete interval.",
+    "Stall-end maps as moved from 2.2.8.4. Buffer-class, flush, and initialization changed, and their names are inferred from adjacent-release comparison.",
+    "All four starts have distinct Thumb entry sequences and individually hashed stock spans."
+  ],
+  "limits": [
+    "Changed bodies need complete semantic review and independent pseudocode review.",
+    "This local boundary correction does not establish complete C source, simulator boot, or hardware behavior."
+  ]
+}

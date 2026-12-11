@@ -423,6 +423,13 @@ new `0x004CCC38` body remains unnamed and changed bodies need
 semantic review.
 [2.2.9.22 BLE GATT and stall review](../../evidence/g2-apollo-22922-ble-diag-gatt-stall-review.json)
 
+The next interval, `0x004CD018..0x004CD784`, contains four BLE
+diagnostic functions. Stall-end was omitted from the maintained table;
+the buffer-class, flush, and initialization functions were grouped
+into one row. The latter three changed from 2.2.8.4, so their names
+remain inferred pending full semantic review.
+[2.2.9.22 BLE diagnostic flush review](../../evidence/g2-apollo-22922-ble-diag-flush-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`
