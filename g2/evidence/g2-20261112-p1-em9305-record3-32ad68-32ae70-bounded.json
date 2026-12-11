@@ -1,0 +1,72 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 260
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return paths; full pseudocode and runtime paths remain unreviewed.",
+    "All three routines have observed returns; alignment NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 210,
+      "instruction_count": 73,
+      "record3_span": [
+        166248,
+        166458
+      ],
+      "return_address": "0x32ae38",
+      "runtime_span": [
+        "0x32ad68",
+        "0x32ae3a"
+      ],
+      "sha256": "316bad545695be9870725d2a7ec2cc4ae7cafc1c90d1a58f3d3b8f42fd75e0d9"
+    },
+    {
+      "candidate_bytes": 18,
+      "instruction_count": 6,
+      "record3_span": [
+        166460,
+        166478
+      ],
+      "return_address": "0x32ae4c",
+      "runtime_span": [
+        "0x32ae3c",
+        "0x32ae4e"
+      ],
+      "sha256": "5308af578c747e4e21b0d0dd16f1a281d4ab4200781c1d2862914851e11d0f5d"
+    },
+    {
+      "candidate_bytes": 32,
+      "instruction_count": 9,
+      "record3_span": [
+        166480,
+        166512
+      ],
+      "return_address": "0x32ae6c",
+      "runtime_span": [
+        "0x32ae50",
+        "0x32ae70"
+      ],
+      "sha256": "40634cb2552395588aa8c67f02157d0473fc234ef3ab164daf3c11e171fe2bd5"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
