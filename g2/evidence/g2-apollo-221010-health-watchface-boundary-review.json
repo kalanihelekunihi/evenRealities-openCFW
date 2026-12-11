@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "Seven boundaries in 2.2.10.10 health/watchface-adjacent aggregate",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x00516260",
+    "end": "0x00516F68",
+    "name": "FUN_005139b0",
+    "stock_sha256": "119cef1fcc6bcb8175bc3ee041a62cdb8b0e8da118539876a26543152fdc89b5"
+  },
+  "spans": [
+    {
+      "start": "0x00516260",
+      "end": "0x00516308",
+      "return_at": "0x005162FC",
+      "stock_sha256": "9ccc40bbbadc9a97a2bedf51d87ee7543c82dbbf43f33658f8b24516da92c428"
+    },
+    {
+      "start": "0x00516308",
+      "end": "0x0051650E",
+      "return_at": "0x0051650C",
+      "stock_sha256": "b3b0a34d70d3e73b1dc9a4eea8ff34b299e22199c262d7288fafc19530c1ed09"
+    },
+    {
+      "start": "0x0051650E",
+      "end": "0x005167BE",
+      "return_at": "0x005167BC",
+      "stock_sha256": "183c6663bfdde992a6cfbffc614cb2d6106d81e72d05c026ae3a97c9bfc6a448"
+    },
+    {
+      "start": "0x005167BE",
+      "end": "0x00516860",
+      "return_at": "0x00516836",
+      "stock_sha256": "3629235098c764b8e27b2b3ef974a0a8a03d7f2e5d6c76d9d778b73a050117ae"
+    },
+    {
+      "start": "0x00516860",
+      "end": "0x00516AAC",
+      "return_at": "0x00516A68",
+      "stock_sha256": "798dc68356601d2f6105e1defffff248685200352f06d9a64540a31856721b4f"
+    },
+    {
+      "start": "0x00516AAC",
+      "end": "0x00516E58",
+      "return_at": "0x00516E18",
+      "stock_sha256": "47ddd76f4e50e251f6ed7ba38e067a62bf4783e1b6e6ddb9d1f46dceec26e00b"
+    },
+    {
+      "start": "0x00516E58",
+      "end": "0x00516F68",
+      "return_at": "0x00516ED6",
+      "stock_sha256": "28a83963f86c43e84a62eccda2c45ebb779f817953956302e58636c0225e736a"
+    }
+  ],
+  "review": [
+    "Seven separate Thumb push prologues and terminal pops to PC occur in the former 0x00516260..0x00516F68 aggregate.",
+    "The heuristic candidate recognized the 0x005167BE prologue but omitted the other internal function boundaries.",
+    "Bytes after the returns at 0x00516836, 0x00516A68, 0x00516E18, and 0x00516ED6 remain in their respective spans through the next prologue.",
+    "The next maintained function, watchface_ops_for_kind, begins at 0x00516F68."
+  ],
+  "limits": [
+    "Address-based names remain unverified.",
+    "This local split does not establish whole-image function or pseudocode completeness."
+  ]
+}

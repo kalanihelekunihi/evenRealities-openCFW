@@ -524,6 +524,12 @@ functions. Their boundaries and data tails now have four
 stock-hashed ranges. Semantic names remain unverified.
 [2.2.10.10 BLE handler boundary review](../../evidence/g2-apollo-221010-ble-handler-boundary-review.json)
 
+The 2.2.10.10 health/watchface-adjacent aggregate
+`0x00516260..0x00516F68` has seven separate push/return functions.
+The heuristic recognized only one internal prologue at `0x005167BE`.
+All seven now have stock-hashed ranges with their data tails retained.
+[2.2.10.10 health/watchface boundary review](../../evidence/g2-apollo-221010-health-watchface-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

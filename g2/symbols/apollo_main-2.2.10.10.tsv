@@ -4504,7 +4504,13 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0051618C	0x005161D2	70	health_data_type_to_index	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	2.2.10.10: moved from 2.2.9.22 0x005138DC	e61e24c0d6faf9ff4fb93f4168399305ac7179e354f1b4762b46d7e95e162241
 0x005161D2	0x005161F0	30	health_data_slot_get	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00513922	358596971b1d2e4bf36020c9f25ee08ba70a02083ee114942e80c645512478da
 0x0051624A	0x00516260	22	health_data_reset	g2/src/apollo-main/ui/a-55-health-data-manager/health_data_manager.c	Strong	2.2.10.10: moved from 2.2.9.22 0x0051399A	b197cc9555fe13d508c151a7a4bdfacc4080d165c9c0224853293a559e6261ee
-0x00516260	0x00516F68	3336	FUN_005139b0		Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x005139B0	119cef1fcc6bcb8175bc3ee041a62cdb8b0e8da118539876a26543152fdc89b5
+0x00516260	0x00516308	168	FUN_00516260		Unverified	2.2.10.10: health/watchface-adjacent aggregate split at reviewed entry and return	9ccc40bbbadc9a97a2bedf51d87ee7543c82dbbf43f33658f8b24516da92c428
+0x00516308	0x0051650E	518	FUN_00516308		Unverified	2.2.10.10: health/watchface-adjacent aggregate split at reviewed entry and return	b3b0a34d70d3e73b1dc9a4eea8ff34b299e22199c262d7288fafc19530c1ed09
+0x0051650E	0x005167BE	688	FUN_0051650e		Unverified	2.2.10.10: health/watchface-adjacent aggregate split at reviewed entry and return	183c6663bfdde992a6cfbffc614cb2d6106d81e72d05c026ae3a97c9bfc6a448
+0x005167BE	0x00516860	162	FUN_005167be		Unverified	2.2.10.10: health/watchface-adjacent aggregate split at reviewed entry and return	3629235098c764b8e27b2b3ef974a0a8a03d7f2e5d6c76d9d778b73a050117ae
+0x00516860	0x00516AAC	588	FUN_00516860		Unverified	2.2.10.10: health/watchface-adjacent aggregate split at reviewed entry and return	798dc68356601d2f6105e1defffff248685200352f06d9a64540a31856721b4f
+0x00516AAC	0x00516E58	940	FUN_00516aac		Unverified	2.2.10.10: health/watchface-adjacent aggregate split at reviewed entry and return	47ddd76f4e50e251f6ed7ba38e067a62bf4783e1b6e6ddb9d1f46dceec26e00b
+0x00516E58	0x00516F68	272	FUN_00516e58		Unverified	2.2.10.10: health/watchface-adjacent aggregate split at reviewed entry and return	28a83963f86c43e84a62eccda2c45ebb779f817953956302e58636c0225e736a
 0x00516F68	0x00516F98	48	watchface_ops_for_kind	g2-dashboard-watchface-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x005146B8	06d68b80c7015444ecb78027650b143dc3c4555078b843fb90872557e438fd67
 0x00516F98	0x0051700A	114	try_create	g2-dashboard-watchface-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x005146E8	19f17f5d9036cc6f1613bbf3909189abef977c24e41891529b10d6a7fda2853b
 0x0051700A	0x00517166	348	dashboard_watchface_manager_init	g2-dashboard-watchface-manager	Strong	2.2.10.10: moved from 2.2.9.22 0x0051475A	612795b3bb98d0b25ebdd536ac917922c98c6068f38a046e73d4f4acf66471b0
