@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-041/001/classify.py",
+      "sha256": "4e3fb4769c6fa2bfe1c3cac9aeb5133a33e209defcb9dfa4d1fb4abfbb293b29"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-041/001/coverage-draft.jsonl",
+      "sha256": "d24a3a52c0580cdffeb60d9dee64d7e91cd92db460e4fdeb6c4f2fbd2f1f8dd2"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-041/001/receipt.json",
+      "sha256": "2357fde5c66c780aa4c9be8d2702a38402e1677d7fed4de54048fd87853436f3"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-2508-candidate-001/001/reproduce.py",
+      "sha256": "d5d52291ff093f49269c0ff71f97eb2b9547400be0b011700e9624d0fd435b67"
+    },
+    "stub.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-2508-candidate-001/001/stub.objdump.txt",
+      "sha256": "084e8ae73860708684d5f89f8b814372fb0dac42061f944b603acecc7df27225"
+    },
+    "stub_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-2508-stub.json",
+      "sha256": "9688ee6574f5d3cbbd01f6813d0bacb755b089ce6b0e9ab05b5621d4403ca546"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 6,
+    "coverage_rows": 239,
+    "record3_candidate_code_bytes_total": 1550
+  },
+  "limits": [
+    "Following ffff word remains unknown despite objdump rendering.",
+    "Independent classification, complete record-3 coverage and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 0x302508 return stub and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
