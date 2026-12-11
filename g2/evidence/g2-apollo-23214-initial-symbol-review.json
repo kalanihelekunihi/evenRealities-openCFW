@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "scope": "Initial Apollo-main symbol candidate for genuine stock 2.3.2.14, ported from reviewed 2.3.0.24 table",
+  "official_ota": "g2/blobs/official/g2-2.3.2.14/ota_s200_firmware_ota.bin",
+  "image_base": "0x00438000",
+  "image_sha256": "69f9ef63997c9bb53e5b97f83cc330e93651577ab1595ac57dcb481c3e513b9c",
+  "candidate_tool": "g2/tools/apollo_version_diff.py",
+  "input_symbol_sha256": "81208df10ea8179f583dda5d1f3702359830c1aa41a9eb1a875765ca5ac7841a",
+  "raw_candidate_sha256": "7b6e4a336e802adfc655a54dc97d629f63aff40f09132d5058151072199bc9a0",
+  "reviewed_symbol_sha256": "9f4e796669727a025037bc5b7d86679fd4aec1f29b45584eadcf76b3f1ae8686",
+  "rows": 9629,
+  "duplicate_starts": 0,
+  "collision_reviews": [
+    {
+      "old_starts": [
+        "0x004A6308",
+        "0x004A6326",
+        "0x004A6344"
+      ],
+      "new_starts": [
+        "0x004A0DC0",
+        "0x004A0DDE",
+        "0x004A0DFC"
+      ],
+      "basis": "Three distinct wrappers call the respectively mapped EvenAICtrl, EvenAIVADInfo, and EvenAIEvent protobuf encoders."
+    },
+    {
+      "old_starts": [
+        "0x004BCE24",
+        "0x004BCE48"
+      ],
+      "new_starts": [
+        "0x004B98B4",
+        "0x004B98DC"
+      ],
+      "basis": "Two separate onboarding wrappers retain the same instruction sequence at distinct prologues; the second was labeled an added FUN by the heuristic."
+    },
+    {
+      "old_starts": [
+        "0x004FA0D4",
+        "0x004FA2B6"
+      ],
+      "new_starts": [
+        "0x004FB592",
+        "0x004FB79E"
+      ],
+      "basis": "Common timer check lies between common stop and process; heartbeat check lies between heartbeat stop and process."
+    },
+    {
+      "old_starts": [
+        "0x0056621A",
+        "0x00566222",
+        "0x0056B5F0"
+      ],
+      "new_starts": [
+        "0x0056B3B6",
+        "0x0056B3BE"
+      ],
+      "basis": "First new thunk calls show-container at 0x0056A946; second calls hide-container at 0x0056AC3C and returns at 0x0056B3C4. The former navigation animation callback candidate was a false remap."
+    },
+    {
+      "old_starts": [
+        "0x0056F3B2",
+        "0x0056F3BA"
+      ],
+      "new_starts": [
+        "0x0057486E",
+        "0x00574876"
+      ],
+      "basis": "First wrapper calls the set-y helper at 0x0043F762; second calls bounce-back helper at 0x00574696."
+    },
+    {
+      "old_starts": [
+        "0x005BA00C",
+        "0x005B4E58"
+      ],
+      "new_starts": [
+        "0x005CA854"
+      ],
+      "basis": "New body calls ring_buffer_queue_byte at 0x005CA828 and matches old ring_buffer_queue_arr; it is not crc16_ccitt."
+    }
+  ],
+  "unresolved": [
+    "The 2.3.2.14 counterpart of old crc16_ccitt is not located.",
+    "The 2.3.2.14 counterpart of old navigation_anim_set_y_exec_cb is not located.",
+    "Heuristic porting and added-body discovery remain candidates, not a whole-image pseudocode or source-completeness claim."
+  ],
+  "gate_effect": "none; active P1 and G1-G6 remain unchanged"
+}

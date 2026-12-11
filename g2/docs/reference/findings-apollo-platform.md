@@ -511,6 +511,17 @@ evidence record. Its only remaining interval overlap is the shared
 `__aeabi_memcpy4` entry inside `__aeabi_memcpy`.
 [2.2.6.10 oversized-envelope review](../../evidence/g2-apollo-22610-oversized-envelope-review.json)
 
+The genuine stock 2.3.2.14 Apollo image now has an initial
+9,629-row symbol table. Six duplicate-start groups from the version
+diff were resolved by checking stock callee targets, neighboring
+functions, and returns. Every retained row matches the new image
+bytes. The two old candidates for `crc16_ccitt` and
+`navigation_anim_set_y_exec_cb` mapped onto unrelated new functions;
+their 2.3.2.14 counterparts remain unresolved. The table remains a
+mapping candidate, with heuristic starts and names requiring further
+review.
+[2.3.2.14 initial symbol review](../../evidence/g2-apollo-23214-initial-symbol-review.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
