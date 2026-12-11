@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Bound two aligned Thumb pointer targets and the adjacent short routine at 0x004150E2",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "pointer_triage_index": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-pointer-triage-bounded-index.json",
+    "sha256": "45b1b4867b4ffdbfcb6a75de52287df1611c1d1cf8d5f1f40aac5c22aa88478a"
+  },
+  "functions": [
+    {"entry": "0x00414B64", "end_exclusive": "0x00414BAA", "size": 70, "bytes_hex": "10b586b0040020680821039104a902915168019111680091816ecb69020010f11001fbf7ddfc00280bd104a8fbf7d9ff211d04a8fbf7abff002801d1002000e0012006b010bd", "sha256": "92358fb6f44ff7962f9ce37720680f759a901e4cbd32600c7c90b439a3dc8c93", "pointer_source": "0x004152CC", "pointer_word": "0x00414B65", "decoded_instruction_count": 31, "terminal_instruction": "0x00414BA8 POP {R4, PC}", "next_entry": "0x00414BAA"},
+    {"entry": "0x004150D8", "end_exclusive": "0x004150E2", "size": 10, "bytes_hex": "0168491c016000207047", "sha256": "478849d5c7e4c0b5aace8a8637f6c447d4fdee82468ae981e45d52efe678cac7", "pointer_source": "0x00415308", "pointer_word": "0x004150D9", "decoded_instruction_count": 5, "terminal_instruction": "0x004150E0 BX LR", "next_entry": "0x004150E2"},
+    {"entry": "0x004150E2", "end_exclusive": "0x004150FC", "size": 26, "bytes_hex": "80b50021009100236a46dff81812fff730fc002800d1009802bd", "sha256": "76ab7e9af57a24c94182a601a0d375c9f7e7fd1ad2013a1bf29f6dd6eaad5021", "decoded_instruction_count": 11, "terminal_instruction": "0x004150FA POP {R1, PC}", "following_data": {"address": "0x004150FC", "first_word": "0x0043168C"}}
+  ],
+  "limits": [
+    "The first two entries have direct aligned Thumb pointer words; the adjacent 0x004150E2 span is locally entry-shaped but lacks a direct pointer in this triage.",
+    "Semantic identity, exhaustive callers and canonical G1 admission remain open."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
