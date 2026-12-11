@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked Apollo bootloader code/data boundary at 0x00430610..0x0043063C",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+    "runtime_base": "0x00410000"
+  },
+  "routine": {
+    "start": "0x00430610",
+    "end_exclusive": "0x0043063C",
+    "size": 44,
+    "sha256": "e86d5fd014697cf1e1816f931f8b9224116bf9a9e40b6757ad58523eb21c3c92",
+    "entry": "PUSH {r2,r3,r4,lr}",
+    "terminal": "0x0043063A POP {r0,r1,r4,pc}",
+    "literal_load": {
+      "instruction": "0x00430612 LDR.W r4,[pc,#0x2c]",
+      "word_address": "0x00430640",
+      "word_value": "0x20000374"
+    },
+    "direct_calls": [
+      {"site": "0x0043061C", "target": "0x0042C672"},
+      {"site": "0x0043062E", "target": "0x0042C6B6"},
+      {"site": "0x00430636", "target": "0x0042C6F8"}
+    ],
+    "bounded_incoming_bl": []
+  },
+  "adjacent": {
+    "preceding_symbol": "platform_finish_430502 ends at 0x00430610",
+    "following_data": "0x0043063C..0x00430660 is the reviewed nine-word literal pool",
+    "following_evidence": "g2/evidence/g2-20261112-p1-apollo-boot-config-tables-43063c.json"
+  },
+  "method": "Thumb M-class disassembly of the exact 44 locked bytes; incoming BL scan over current bootloader symbol ranges",
+  "limits": [
+    "No incoming direct BL was found in the bounded symbol-range scan; indirect entry and reachability remain open.",
+    "This boundary result is not pseudocode completion, source qualification, G1 admission, or a simulator boot."
+  ]
+}
