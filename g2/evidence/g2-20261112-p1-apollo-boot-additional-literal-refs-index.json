@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Four more Apollo boot unaligned pointer-pattern windows crossing directly referenced literal words",
+  "extends": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-unaligned-literal-refs-index.json",
+    "sha256": "0aedba3b49a2db7cfb91f7c477e7d291bb5e4d42229bec907f667d1856b82059"
+  },
+  "artifacts": {
+    "audit_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-unaligned-literal-refs-002/001/audit.py",
+      "sha256": "5746fd09ccd7579b29e2c12634f268795987f5fef0703634b1f5e7ae0ce87fa2"
+    },
+    "audit_report": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-unaligned-literal-refs-002/001/report.json",
+      "sha256": "b938100271dc004cf1eed074deb998f14bac6cdf092a5a4821a8ce34f5ff84cc"
+    },
+    "instruction_ledger": {
+      "path": "g2/evidence/instructions-current/instruction-ledger.jsonl",
+      "sha256": "e13760f78dab898cdbe4fdded51f0d6f82ef5d9e83484f30db64ebc4b10ceb2c"
+    }
+  },
+  "counts": {"unaligned_windows": 4, "distinct_aligned_words": 7, "direct_pc_relative_refs": 26},
+  "result": {
+    "raw_offsets": [52035, 71033, 71037, 86439],
+    "interpretation": "Each heuristic four-byte match crosses two directly referenced aligned words; their exact bytes and PC-relative loads are pinned in the report. This supports a local literal-data overlap explanation."
+  },
+  "limits": [
+    "The instruction ledger seeded the reference search; complete control flow and other uses of the bytes remain open.",
+    "The three unaligned matches in the numeric table at raw 0x1F8EE, 0x1F8FA and 0x1F906 still lack direct PC-relative references in this sweep.",
+    "No canonical pointer accounting edit or G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
