@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact three-part data partition of locked Apollo bootloader gap 0x0043063C..0x00430A60",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "literal_pool": {
+    "start": "0x0043063C",
+    "end_exclusive": "0x00430660",
+    "bytes": 36,
+    "sha256": "05f1531b04235590f6135ee447b400a7708861dc3fd412e29130f1ac1cdc2c9d",
+    "aligned_words": 9,
+    "direct_pc_relative_loads": 13,
+    "rows": [
+      {
+        "address": "0x0043063C",
+        "bytes_hex": "00e100e0",
+        "value": "0xE000E100",
+        "direct_loads": [
+          "0x00430480"
+        ]
+      },
+      {
+        "address": "0x00430640",
+        "bytes_hex": "74030020",
+        "value": "0x20000374",
+        "direct_loads": [
+          "0x0043049C",
+          "0x004304DE",
+          "0x00430580",
+          "0x004305C6",
+          "0x00430612"
+        ]
+      },
+      {
+        "address": "0x00430644",
+        "bytes_hex": "58414300",
+        "value": "0x00434158",
+        "direct_loads": [
+          "0x004304A0"
+        ]
+      },
+      {
+        "address": "0x00430648",
+        "bytes_hex": "d86e0220",
+        "value": "0x20026ED8",
+        "direct_loads": [
+          "0x0043059A"
+        ]
+      },
+      {
+        "address": "0x0043064C",
+        "bytes_hex": "04710220",
+        "value": "0x20027104",
+        "direct_loads": [
+          "0x004305D6"
+        ]
+      },
+      {
+        "address": "0x00430650",
+        "bytes_hex": "c8224300",
+        "value": "0x004322C8",
+        "direct_loads": [
+          "0x004305EC"
+        ]
+      },
+      {
+        "address": "0x00430654",
+        "bytes_hex": "743f4300",
+        "value": "0x00433F74",
+        "direct_loads": [
+          "0x004305F8"
+        ]
+      },
+      {
+        "address": "0x00430658",
+        "bytes_hex": "4c164300",
+        "value": "0x0043164C",
+        "direct_loads": [
+          "0x004305FC"
+        ]
+      },
+      {
+        "address": "0x0043065C",
+        "bytes_hex": "a4404300",
+        "value": "0x004340A4",
+        "direct_loads": [
+          "0x00430600"
+        ]
+      }
+    ]
+  },
+  "table_16_byte": {
+    "start": "0x00430660",
+    "end_exclusive": "0x00430880",
+    "bytes": 544,
+    "sha256": "6883e99ca3d6bcc6ab1914d77fe857be7af7f67189c2bf81159b94345cede9e0",
+    "record_stride": 16,
+    "record_count_from_span": 34,
+    "first_record_words": [
+      "0x40021004",
+      "0x00000001",
+      "0x40021008",
+      "0x30000001"
+    ],
+    "last_record_words": [
+      "0x4002100C",
+      "0x00000400",
+      "0x40021010",
+      "0x00000400"
+    ],
+    "reference": {
+      "literal_word": "0x0041C310",
+      "literal_value": "0x00430660",
+      "load": "0x0041B906 LDR.W r2,[pc,#0xa08]",
+      "index_bound": "0x0041B8FE CMP r1,#0x22; 0x0041B900 BLO",
+      "stride": "0x0041B90A LSLS r1,r1,#4",
+      "copy_size": "0x0041B90E MOVS r2,#0x10; 0x0041B910 BL 0x004156AC"
+    }
+  },
+  "table_40_byte": {
+    "start": "0x00430880",
+    "end_exclusive": "0x00430A60",
+    "bytes": 480,
+    "sha256": "1ed1fa3682f9c16c403ee0e6cee7761b70ca610656a2b6e56de3f0b05cee7fea",
+    "record_stride": 40,
+    "record_count_from_span": 12,
+    "first_record_words": [
+      "0x40050228",
+      "0x4005022C",
+      "0x40050240",
+      "0x40050244",
+      "0x4005023C",
+      "0x00008000",
+      "0x40050230",
+      "0x00000001",
+      "0x00000004",
+      "0x00000002"
+    ],
+    "last_record_words": [
+      "0x400632A0",
+      "0x400632A8",
+      "0x400632C0",
+      "0x400632C4",
+      "0x400632B8",
+      "0x00004000",
+      "0x400632AC",
+      "0x00000001",
+      "0x00000004",
+      "0x00000008"
+    ],
+    "reference": {
+      "literal_word": "0x00427C84",
+      "literal_value": "0x00430880",
+      "load": "0x00427820 LDR.W r5,[pc,#0x460]",
+      "stride": "0x00427826 MOVS r0,#0x28; 0x00427828 MULS r3,r0,r3",
+      "record_pointer": "0x0042782A ADD.W r0,r5,r3"
+    }
+  },
+  "partition": {
+    "start": "0x0043063C",
+    "end_exclusive": "0x00430A60",
+    "total_bytes": 1060,
+    "section_bytes": 1060
+  },
+  "limits": [
+    "The first consumer bounds its index below 34. The second consumer uses a byte-sized index; its upstream bound and selection are not established here.",
+    "The table rows are structured data by layout and observed consumers; individual field meanings and all alternate consumers remain open.",
+    "No whole-image byte-role closure, G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
