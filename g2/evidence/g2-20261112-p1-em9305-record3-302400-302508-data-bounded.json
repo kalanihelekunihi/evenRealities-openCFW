@@ -1,0 +1,58 @@
+{
+  "basis": [
+    "The locked image has 66 aligned little-endian vector words followed by code at 0x302508.",
+    "The C declaration has exactly 66 numbered slots; literal values match stock, repeated named handlers retain identical targets, and all named IRQ targets lie in the image.",
+    "The symbol ledger anchors all named IRQ targets except the candidate ProtocolTimerOutCmp2 handler at 0x30611c."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 264,
+    "image_targets": 58,
+    "rom_targets": 8,
+    "vector_entries": 66
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "This is a noncanonical data classification, not a byte-identical C link result.",
+    "The ProtocolTimerOutCmp2 symbol mapping and whole-artifact pseudocode review remain open; G1 has not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 264,
+      "entry_count": 66,
+      "image_targets": 58,
+      "layout": "arc_interrupt_vectors_66_words",
+      "record3_span": [
+        0,
+        264
+      ],
+      "rom_targets": 8,
+      "runtime_span": [
+        "0x302400",
+        "0x302508"
+      ],
+      "sha256": "8a75d411f79f380a21da285778a62241d3b2acc236244ac46c51bbd814d82779",
+      "unique_irq_source_names": 16
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

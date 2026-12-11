@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-687/001/receipt.json",
+      "sha256": "e070fa593b6da0d3fcfd9f38d9655ea7b53a72ef69c1a91529c7ea5f0a16f921"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-687/001/classify.py",
+      "sha256": "9e4417b4dc0d7270702145193f1334a4174ec64c602404fa708e0e108e9d8705"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-687/001/coverage-draft.jsonl",
+      "sha256": "2ba9d03bdf38528afe7792c75af22b49c45fc13bac7f52767450d226eb79b6e0"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-302400-302508-data-bounded.json",
+      "sha256": "dad94f2fbab2835c1b3acc9c4342961b79978b8125c5d2fb452fc5311c432e60"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-302400-302508-data-001/001/reproduce.py",
+      "sha256": "2cc11fe6caf4bce2ee81758b52c929363865b7ae818ee31663ef0e7d21040059"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "new_data_candidate_bytes_per_view": 264,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 6073
+  },
+  "limits": [
+    "Stock 66-word vector layout agrees with source slots, but rebuilt C byte identity and whole-artifact pseudocode review remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ARC interrupt vector table from 0x302400 to 0x302508 and two-view coverage draft 687.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
