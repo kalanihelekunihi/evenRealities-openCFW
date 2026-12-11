@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch CapSense internal ISR slot producer and indirect dispatch at 0x5FC2",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "instructions": {
+    "0x00005FBE": "8b68",
+    "0x00005FC0": "1b69",
+    "0x00005FC2": "9847",
+    "0x00007216": "a368",
+    "0x00007218": "1a4a",
+    "0x0000721A": "1a61",
+    "0x00007284": "81670000"
+  },
+  "trace": [
+    "0x7216: ldr r3, [r4, #8] selects internal context pointer.",
+    "0x7218: ldr r2, [pc, #0x68] loads literal word at 0x7284 = 0x00006781.",
+    "0x721A: str r2, [r3, #0x10] installs Thumb entry 0x6780 in internal context ISR slot.",
+    "0x5FBE: ldr r3, [r1, #8] selects the internal context pointer.",
+    "0x5FC0: ldr r3, [r3, #0x10] loads the ISR slot.",
+    "0x5FC2: blx r3 dispatches through that slot."
+  ],
+  "target": {
+    "thumb_pointer": "0x00006781",
+    "code_entry": "0x00006780"
+  },
+  "limits": [
+    "The producer and consumer use equivalent field offsets, but this static trace does not prove every caller passes the same context instance.",
+    "Other writes to the internal ISR slot and runtime paths remain to be audited.",
+    "This does not close the full touch indirect-call inventory or G1."
+  ]
+}

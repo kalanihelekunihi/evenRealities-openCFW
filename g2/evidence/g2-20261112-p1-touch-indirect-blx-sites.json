@@ -16,8 +16,8 @@
   "method": "Disassemble every historical range independently in Thumb mode; retain register-target BLX sites, with source bytes and historical owner. This is an inventory, not a call-target solution.",
   "counts": {
     "register_target_blx_sites": 41,
-    "bounded_context_annotations": 4,
-    "remaining_sites_requiring_full_producer_or_runtime_route_review": 37
+    "bounded_context_annotations": 5,
+    "remaining_sites_requiring_full_producer_or_runtime_route_review": 36
   },
   "rows": [
     {
@@ -46,7 +46,8 @@
       "bytes_hex": "9847",
       "instruction": "blx r3",
       "historical_owner_entry": "0x00005FBA",
-      "historical_owner_name": "touch_sub_2cba"
+      "historical_owner_name": "touch_sub_2cba",
+      "bounded_context": "The 0x7218/0x721A producer installs Thumb pointer 0x6781 into internal context +0x10; 0x5FBE/0x5FC0 load this slot before BLX. See g2-20261112-p1-touch-capsense-isr-slot-route.json."
     },
     {
       "address": "0x0000616C",
