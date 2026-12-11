@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "scope": "Byte-identical component reuse groups among ten locally archived stock G2 releases",
+  "input_inventory": {
+    "path": "g2/evidence/g2-stock-release-local-input-inventory.json",
+    "sha256": "d581a7e258f091231a8b9862c299abef66d4079696dd1be9f1faff27e2cbb5e4"
+  },
+  "versions": [
+    "2.2.6.10",
+    "2.2.7.14",
+    "2.2.8.4",
+    "2.2.9.22",
+    "2.2.10.10",
+    "2.3.0.24",
+    "2.3.2.14",
+    "2.4.0.24",
+    "2.4.1.4",
+    "2.5.0.14"
+  ],
+  "unique_payload_hashes_by_component": {
+    "ota_s200_bootloader.bin": 8,
+    "ota_s200_firmware_ota.bin": 10,
+    "firmware_ble_em9305.bin": 1,
+    "firmware_codec.bin": 4,
+    "firmware_touch.bin": 2,
+    "firmware_box.bin": 1,
+    "firmware_box.raw.bin": 1
+  },
+  "reuse_groups": {
+    "ota_s200_bootloader.bin": [
+      {
+        "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+        "versions": [
+          "2.2.6.10"
+        ]
+      },
+      {
+        "sha256": "45e87ebf66f4836087e97a942f4e5e63be8378e78ad052fee6c7204db39ff633",
+        "versions": [
+          "2.2.7.14"
+        ]
+      },
+      {
+        "sha256": "89689821273fcea31659d0b38983be78ffd7b7877bbe651a3722656d55d934aa",
+        "versions": [
+          "2.2.8.4"
+        ]
+      },
+      {
+        "sha256": "0d6837c3eb3153303e408ec02bc7f67ecbe77095c4f12e80bf9b45cabd3cf11e",
+        "versions": [
+          "2.2.9.22"
+        ]
+      },
+      {
+        "sha256": "423c23ce481f1690e4d0028126e495a319726efe26c36f9037105fed68791a93",
+        "versions": [
+          "2.2.10.10"
+        ]
+      },
+      {
+        "sha256": "52ed1c4d043f278f9011d2f2e6555b668ef2ff1e312695f5c28fa7986523b75b",
+        "versions": [
+          "2.3.0.24"
+        ]
+      },
+      {
+        "sha256": "22a2b98e606b4d296e957a3a8b600a2158497638d79485c817c2025536329ba7",
+        "versions": [
+          "2.3.2.14"
+        ]
+      },
+      {
+        "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+        "versions": [
+          "2.4.0.24",
+          "2.4.1.4",
+          "2.5.0.14"
+        ]
+      }
+    ],
+    "ota_s200_firmware_ota.bin": [
+      {
+        "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863",
+        "versions": [
+          "2.2.6.10"
+        ]
+      },
+      {
+        "sha256": "8e25fcdadac1efadf8ef97e35086487b673d079f5fd229e56443ac42a5d55c31",
+        "versions": [
+          "2.2.7.14"
+        ]
+      },
+      {
+        "sha256": "776fb77e508955ef7c56cb48945cf96bd30f937c3bb36d916d41e3ebad203a26",
+        "versions": [
+          "2.2.8.4"
+        ]
+      },
+      {
+        "sha256": "35844c95c6ffe62baca961d396c870225cdc91372f253abaece40c3e99a1c3d2",
+        "versions": [
+          "2.2.9.22"
+        ]
+      },
+      {
+        "sha256": "6ff47ca0cf9efa222e4e96bff85a87921a0e2fff657d7b51aab7a1a8da7d847b",
+        "versions": [
+          "2.2.10.10"
+        ]
+      },
+      {
+        "sha256": "c07813ceaf7ed16502e94406c957eb8cf9d6e8a94ac4ba9bafaefa50ebc9ff46",
+        "versions": [
+          "2.3.0.24"
+        ]
+      },
+      {
+        "sha256": "d6d29ec6a6d7d3f7e0abb260c54493e2e5dd0ed978346dc41061ee6522d40fc6",
+        "versions": [
+          "2.3.2.14"
+        ]
+      },
+      {
+        "sha256": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298",
+        "versions": [
+          "2.4.0.24"
+        ]
+      },
+      {
+        "sha256": "2c158cad4ebf494bde29d142ce7f3c0e2158a41a333156fbd55726851d6274dc",
+        "versions": [
+          "2.4.1.4"
+        ]
+      },
+      {
+        "sha256": "9cdff7b287143c97ab47defa8f39a13b9aa5899c0b2847420770861d28ebffd9",
+        "versions": [
+          "2.5.0.14"
+        ]
+      }
+    ],
+    "firmware_ble_em9305.bin": [
+      {
+        "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9",
+        "versions": [
+          "2.2.6.10",
+          "2.2.7.14",
+          "2.2.8.4",
+          "2.2.9.22",
+          "2.2.10.10",
+          "2.3.0.24",
+          "2.3.2.14",
+          "2.4.0.24",
+          "2.4.1.4",
+          "2.5.0.14"
+        ]
+      }
+    ],
+    "firmware_codec.bin": [
+      {
+        "sha256": "b06dfef7faa2f1e52d2aacd07958d4b96ffc36dca5077ac9149e48f19fc9c4d0",
+        "versions": [
+          "2.2.6.10",
+          "2.2.7.14",
+          "2.2.8.4",
+          "2.2.9.22",
+          "2.2.10.10",
+          "2.3.0.24",
+          "2.3.2.14"
+        ]
+      },
+      {
+        "sha256": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e",
+        "versions": [
+          "2.4.0.24"
+        ]
+      },
+      {
+        "sha256": "657e349272a7e509973701c6bc48e2a3f9cd25ad93d38018c06e71a2e092a4f1",
+        "versions": [
+          "2.4.1.4"
+        ]
+      },
+      {
+        "sha256": "e5991247f9119b3f18d79af71f38c7ec744b323adea8ae01853fe3debaa0d4eb",
+        "versions": [
+          "2.5.0.14"
+        ]
+      }
+    ],
+    "firmware_touch.bin": [
+      {
+        "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+        "versions": [
+          "2.2.6.10",
+          "2.2.7.14",
+          "2.2.8.4"
+        ]
+      },
+      {
+        "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2",
+        "versions": [
+          "2.2.9.22",
+          "2.2.10.10",
+          "2.3.0.24",
+          "2.3.2.14",
+          "2.4.0.24",
+          "2.4.1.4",
+          "2.5.0.14"
+        ]
+      }
+    ],
+    "firmware_box.bin": [
+      {
+        "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374",
+        "versions": [
+          "2.2.6.10",
+          "2.2.7.14",
+          "2.2.8.4",
+          "2.2.9.22",
+          "2.2.10.10",
+          "2.3.0.24",
+          "2.3.2.14",
+          "2.4.0.24",
+          "2.4.1.4",
+          "2.5.0.14"
+        ]
+      }
+    ],
+    "firmware_box.raw.bin": [
+      {
+        "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677",
+        "versions": [
+          "2.2.6.10",
+          "2.2.7.14",
+          "2.2.8.4",
+          "2.2.9.22",
+          "2.2.10.10",
+          "2.3.0.24",
+          "2.3.2.14",
+          "2.4.0.24",
+          "2.4.1.4",
+          "2.5.0.14"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Equal component hashes prove byte identity of the local files only; they do not prove source completeness, build reproducibility, or simulator boot.",
+    "The group set follows the local inventory and may change if additional stock releases are authenticated."
+  ]
+}
