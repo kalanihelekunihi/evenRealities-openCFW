@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "The stock ARC NVM write and continuation entries decode contiguously through returns and retry backedges.",
+    "Proven ledger spans identify both NVM write entries; intervening NOP is excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 2,
+    "candidate_code_bytes_per_view": 224
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 122,
+      "instruction_count": 44,
+      "record3_span": [
+        11296,
+        11418
+      ],
+      "role": "EMSMM_WriteAtAddress",
+      "runtime_span": [
+        "0x305020",
+        "0x30509a"
+      ],
+      "sha256": "44666c6d48745b3b69e0d785095e49a352e205604e6ecb67eeae48dccc437530"
+    },
+    {
+      "candidate_bytes": 102,
+      "instruction_count": 33,
+      "record3_span": [
+        11420,
+        11522
+      ],
+      "role": "EMSMM_WriteContinue",
+      "runtime_span": [
+        "0x30509c",
+        "0x305102"
+      ],
+      "sha256": "c832b8d5a4e6899f2baa317e128789bbc06649b4fd6f5762ca9ca7fbc4efd720"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
