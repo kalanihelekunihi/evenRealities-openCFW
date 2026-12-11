@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-662/001/receipt.json",
+      "sha256": "442d087e00f02b093493b9b62a00fb0c8d613293f6be1a5e0d512680d92c6876"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-662/001/classify.py",
+      "sha256": "1f31cefb2ef1be4693526744b02470158c7a5643b7ef3a3343e9371ba4265b01"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-662/001/coverage-draft.jsonl",
+      "sha256": "a4d6bfc189378a56a6d594b49292d2635f0372340f397e737c27dd8b650a408e"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-334c6c-334cac-data-bounded.json",
+      "sha256": "bc2981b5222dde1eb815320b45396dd354409546fd30651b76cce6c1bd3411e6"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-334c6c-334cac-data-001/001/reproduce.py",
+      "sha256": "fd1b69ebccfa1ed5993f1d383f15d358ccd0e59d111ad8618754c85a923ed218"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "new_data_candidate_bytes_per_view": 64,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5975
+  },
+  "limits": [
+    "Two access projection halves match stock loads and source candidate; independent radio access pseudocode review remains open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 access projection bytes from 0x334c6c to 0x334cac and two-view coverage draft 662.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
