@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch application DeepSleep PM descriptor registration and potential callback dispatch",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "instruction_and_data_bytes": {
+    "0x00003CA6": "0248",
+    "0x00003CA8": "06f082fb",
+    "0x00003CB0": "cc040020",
+    "0x0000A3BC": "0368",
+    "0x0000A3BE": "002b",
+    "0x0000A4B6": "2368",
+    "0x0000A4BA": "9847",
+    "0x0000A50E": "2b68",
+    "0x0000A512": "9847",
+    "0x0000B598": "21360000",
+    "0x0000B5A4": "c0090020"
+  },
+  "trace": [
+    "Reset copies source 0xB58C to RAM 0x200004C0; source 0xB598 maps to descriptor RAM 0x200004CC and contains Thumb pointer 0x3621.",
+    "0x3CA6 loads descriptor address 0x200004CC from literal 0x3CB0, then 0x3CA8 calls Cy_SysPm_RegisterCallback at 0xA3B0.",
+    "The registration routine checks descriptor+0 for a nonzero callback and descriptor+0x0C for nonzero params before linking it.",
+    "Cy_SysPm_ExecuteCallback at 0xA4B6/0xA4BA and 0xA50E/0xA512 reads descriptor word zero and BLX dispatches it under its state/mask conditions."
+  ],
+  "descriptor": {
+    "ram_address": "0x200004CC",
+    "callback_thumb_pointer": "0x00003621",
+    "callback_entry": "0x00003620",
+    "params_pointer": "0x200009C0"
+  },
+  "blx_sites": [
+    "0x0000A4BA",
+    "0x0000A512"
+  ],
+  "limits": [
+    "This establishes a possible target for the two generic PM dispatch sites, not that both sites always invoke this descriptor.",
+    "Other registered descriptors, state/mask conditions, later writes, and runtime execution remain open.",
+    "No G1 admission follows."
+  ]
+}
