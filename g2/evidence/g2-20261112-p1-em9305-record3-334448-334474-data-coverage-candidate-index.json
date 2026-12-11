@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-645/001/receipt.json",
+      "sha256": "7437b43e1d5e3d0040b7c213937eb17ebdc8fd9c756a5d916bed8d6c94f30e4e"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-645/001/classify.py",
+      "sha256": "17c8151079299c17a7437cbd355d3a8d1c371b9f1bcea52d5eaf62d58ade52b1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-645/001/coverage-draft.jsonl",
+      "sha256": "bf223a6dc0d8a3b916ecc2698745e954d50db77123483b66446b8d0e2e85a157"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-334448-334474-data-bounded.json",
+      "sha256": "96649cfc1061ce556926f6b64ffbb176fd2ba998adc7cf85c06760af49a9a56f"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-334448-334474-data-001/001/reproduce.py",
+      "sha256": "85ae7ba65096b91235069fff10f48dccc09f983ddbf1c30670b17f188f8474f9"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 8,
+    "new_data_candidate_bytes_per_view": 44,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 5897
+  },
+  "limits": [
+    "Eight small table values reproduce the locked bytes with attributed source uses; caller semantics require pseudocode review.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 timer and event templates from 0x334448 to 0x334474 and two-view coverage draft 645.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

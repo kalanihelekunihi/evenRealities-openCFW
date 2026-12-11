@@ -1,0 +1,149 @@
+{
+  "basis": [
+    "Eight adjacent small tables and templates have attributed caller or copy uses in reconstructed source.",
+    "Their explicit values match the locked image byte for byte."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 8,
+    "candidate_data_bytes_per_view": 44
+  },
+  "inputs": {
+    "controller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "event_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_ext_init_events_33444c.c",
+      "sha256": "a7dd1aafaa523c7136f9d53318cf1daf7c8c16d257dce3a55dbfd6caa93f6ada"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "stock_data_source": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    },
+    "timer_source": {
+      "path": "g2/src/em9305/qpc-scheduler/stock_data_tables.c",
+      "sha256": "02aa64d0e035da462016872ba72e80fda5beca1fc0d0efb42113378f63d45665"
+    }
+  },
+  "limits": [
+    "These are candidate data extents; source caller semantics require pseudocode review.",
+    "No canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 4,
+      "layout": "timer_channel_list",
+      "record3_span": [
+        204872,
+        204876
+      ],
+      "runtime_span": [
+        "0x334448",
+        "0x33444c"
+      ],
+      "sha256": "f1b7b27ead7a1985c4ba2fea85fcb281544632c4a852bbd41a2b3455596eda4a"
+    },
+    {
+      "candidate_bytes": 6,
+      "layout": "ext_init_event_a",
+      "record3_span": [
+        204876,
+        204882
+      ],
+      "runtime_span": [
+        "0x33444c",
+        "0x334452"
+      ],
+      "sha256": "c6a82b45a2ac951f8cd59a75a0530ee9bb9c7a63afbcfce1a3715560a1012916"
+    },
+    {
+      "candidate_bytes": 6,
+      "layout": "ext_init_event_b",
+      "record3_span": [
+        204882,
+        204888
+      ],
+      "runtime_span": [
+        "0x334452",
+        "0x334458"
+      ],
+      "sha256": "b6c7f2e286a45a282c57afd3cd262892c85458006b3c6c79b8d32a59aa8aba09"
+    },
+    {
+      "candidate_bytes": 6,
+      "layout": "state_status_event_a",
+      "record3_span": [
+        204888,
+        204894
+      ],
+      "runtime_span": [
+        "0x334458",
+        "0x33445e"
+      ],
+      "sha256": "c6a82b45a2ac951f8cd59a75a0530ee9bb9c7a63afbcfce1a3715560a1012916"
+    },
+    {
+      "candidate_bytes": 6,
+      "layout": "state_status_event_b",
+      "record3_span": [
+        204894,
+        204900
+      ],
+      "runtime_span": [
+        "0x33445e",
+        "0x334464"
+      ],
+      "sha256": "b6c7f2e286a45a282c57afd3cd262892c85458006b3c6c79b8d32a59aa8aba09"
+    },
+    {
+      "candidate_bytes": 8,
+      "layout": "prepare_template",
+      "record3_span": [
+        204900,
+        204908
+      ],
+      "runtime_span": [
+        "0x334464",
+        "0x33446c"
+      ],
+      "sha256": "8479f8c66163594600b7681ec3361fb3d63c4f1041b3488a300f76449d5f7d2d"
+    },
+    {
+      "candidate_bytes": 4,
+      "layout": "stream_header_a",
+      "record3_span": [
+        204908,
+        204912
+      ],
+      "runtime_span": [
+        "0x33446c",
+        "0x334470"
+      ],
+      "sha256": "3a1863deda495cf6bdefda6059e7ad0af4fcff6f48996eafae54be23ba74d572"
+    },
+    {
+      "candidate_bytes": 4,
+      "layout": "stream_header_b",
+      "record3_span": [
+        204912,
+        204916
+      ],
+      "runtime_span": [
+        "0x334470",
+        "0x334474"
+      ],
+      "sha256": "b6db583453f7c1547ae2cc692fe633d60e651c5b5f12d9b3a82d9eb82347d8c3"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
