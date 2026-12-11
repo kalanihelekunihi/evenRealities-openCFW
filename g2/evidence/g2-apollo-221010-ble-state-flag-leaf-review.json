@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "Omitted 18-byte BLE state-flag leaf at 0x004CA5BE in 2.2.10.10",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "entry": {
+    "start": "0x004CA5BE",
+    "end": "0x004CA5D0",
+    "name": "FUN_004ca5be",
+    "stock_sha256": "6bcb885ebf6fd6b5830c39b8628c5822571b64fca97aaf994106b88be20050fa"
+  },
+  "review": [
+    "The leaf starts with a PC-relative load, reads a byte, branches on zero, selects a Boolean value, zero-extends it, and returns with BX LR at 0x004CA5CE.",
+    "It begins immediately after the prior function return at 0x004CA5BC and ends at the next push prologue at 0x004CA5D0. The heuristic port identified this start, but the maintained table omitted it."
+  ],
+  "limits": [
+    "The semantic name remains unverified.",
+    "This local addition does not establish whole-image function or pseudocode completeness."
+  ]
+}

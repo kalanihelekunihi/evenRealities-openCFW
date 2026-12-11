@@ -505,6 +505,12 @@ by fourteen stock-hashed ranges. The following eighteen bytes before
 the next maintained aggregate are outside this review.
 [2.2.10.10 BLE state boundary review](../../evidence/g2-apollo-221010-ble-state-boundary-review.json)
 
+The eighteen bytes at `0x004CA5BE..0x004CA5D0` form a separate
+BLE state-flag leaf. It reads a byte, returns a Boolean, and ends
+with `BX LR` before the next push prologue. The maintained table now
+records its stock-hashed range.
+[2.2.10.10 BLE state-flag leaf review](../../evidence/g2-apollo-221010-ble-state-flag-leaf-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
