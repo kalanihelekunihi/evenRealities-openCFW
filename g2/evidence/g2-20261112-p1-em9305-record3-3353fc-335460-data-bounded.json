@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "Stock ARC scan dispatcher indexes callbacks at 0x3353fc and state bytes at 0x33544c.",
+    "The 4x5 symbolic source arrays reproduce both locked-image spans."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 100,
+    "pointer_entries": 20,
+    "state_entries": 20
+  },
+  "inputs": {
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_scan_dispatch_3228a8.c",
+      "sha256": "5daee981f84d0a84df3a9aefe60069e56cdda05eac1a36dc5cf6932054d2f052"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_scan_tables_3353fc.c",
+      "sha256": "acf7f4c5ea605abee691e98b2b9bcb2a814e19fc52e1cb65e51de439aa5d0279"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Callback pseudocode and ABI require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 80,
+      "layout": "scan_callbacks_4x5",
+      "record3_span": [
+        208892,
+        208972
+      ],
+      "runtime_span": [
+        "0x3353fc",
+        "0x33544c"
+      ],
+      "sha256": "774e426480a73d47345e6bfc1aad1ce949661be119978b12e1894cb961795bc4"
+    },
+    {
+      "candidate_bytes": 20,
+      "layout": "scan_transitions_4x5",
+      "record3_span": [
+        208972,
+        208992
+      ],
+      "runtime_span": [
+        "0x33544c",
+        "0x335460"
+      ],
+      "sha256": "741cbc2f5ece5781ca0395d3aee29eb8d2080cc142356d6fcf467eb0b6d83523"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
