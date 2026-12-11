@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Aligned odd in-image touch words whose targets are absent from the historical Ghidra function-entry census",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "raw_bytes": 34432,
+    "runtime_base": "0x00003300"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/touch/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "a53692ad327c4d96e08047b502fcb18e34731790ae4d6651620de3797fad3330"
+  },
+  "reference": {
+    "path": "g2/docs/reference/findings-touch-case.md",
+    "sha256": "0185ef9a7643a431dde6a92ba03caafff0d0b32a2cf13c5d6434fe84c15f3ab3"
+  },
+  "method": "Scan each four-byte-aligned word in the raw image; retain odd values whose low-bit-cleared address lies in the mapped image; subtract exact historical Ghidra function entry targets; classify every remaining source using locked bytes and the consolidated touch reference.",
+  "counts": {
+    "aligned_odd_in_image_words": 49,
+    "historical_exact_entry_targets": 35,
+    "residuals_classified": 14
+  },
+  "rows": [
+    {
+      "runtime_source": "0x00003ECC",
+      "raw_offset": "0x00BCC",
+      "bytes_hex": "eb790000",
+      "odd_thumb_value": "0x000079EB",
+      "classification": "literal_pool_thumb_entry",
+      "note": "0x79EA is an instruction entry within the already recorded overlapping vector-entry bodies; no new body is inferred."
+    },
+    {
+      "runtime_source": "0x00007048",
+      "raw_offset": "0x03D48",
+      "bytes_hex": "ff3f0000",
+      "odd_thumb_value": "0x00003FFF",
+      "classification": "numeric_mask",
+      "note": "0x00003FFF lies in the 0x702C..0x7050 constant pool, alongside other bit masks."
+    },
+    {
+      "runtime_source": "0x0000B428",
+      "raw_offset": "0x08128",
+      "bytes_hex": "01400000",
+      "odd_thumb_value": "0x00004001",
+      "classification": "capsense_base_frame_word",
+      "note": "Inside the ROM 0xB41C CapSense base frame or its 28-byte slot/mode records; odd numeric configuration word, not treated as a code reference."
+    },
+    {
+      "runtime_source": "0x0000B444",
+      "raw_offset": "0x08144",
+      "bytes_hex": "01400000",
+      "odd_thumb_value": "0x00004001",
+      "classification": "capsense_base_frame_word",
+      "note": "Inside the ROM 0xB41C CapSense base frame or its 28-byte slot/mode records; odd numeric configuration word, not treated as a code reference."
+    },
+    {
+      "runtime_source": "0x0000B450",
+      "raw_offset": "0x08150",
+      "bytes_hex": "05500000",
+      "odd_thumb_value": "0x00005005",
+      "classification": "capsense_base_frame_word",
+      "note": "Inside the ROM 0xB41C CapSense base frame or its 28-byte slot/mode records; odd numeric configuration word, not treated as a code reference."
+    },
+    {
+      "runtime_source": "0x0000B460",
+      "raw_offset": "0x08160",
+      "bytes_hex": "01400000",
+      "odd_thumb_value": "0x00004001",
+      "classification": "capsense_base_frame_word",
+      "note": "Inside the ROM 0xB41C CapSense base frame or its 28-byte slot/mode records; odd numeric configuration word, not treated as a code reference."
+    },
+    {
+      "runtime_source": "0x0000B47C",
+      "raw_offset": "0x0817C",
+      "bytes_hex": "01400000",
+      "odd_thumb_value": "0x00004001",
+      "classification": "capsense_base_frame_word",
+      "note": "Inside the ROM 0xB41C CapSense base frame or its 28-byte slot/mode records; odd numeric configuration word, not treated as a code reference."
+    },
+    {
+      "runtime_source": "0x0000B498",
+      "raw_offset": "0x08198",
+      "bytes_hex": "01400000",
+      "odd_thumb_value": "0x00004001",
+      "classification": "capsense_base_frame_word",
+      "note": "Inside the ROM 0xB41C CapSense base frame or its 28-byte slot/mode records; odd numeric configuration word, not treated as a code reference."
+    },
+    {
+      "runtime_source": "0x0000B4A4",
+      "raw_offset": "0x081A4",
+      "bytes_hex": "05500000",
+      "odd_thumb_value": "0x00005005",
+      "classification": "capsense_base_frame_word",
+      "note": "Inside the ROM 0xB41C CapSense base frame or its 28-byte slot/mode records; odd numeric configuration word, not treated as a code reference."
+    },
+    {
+      "runtime_source": "0x0000B4B4",
+      "raw_offset": "0x081B4",
+      "bytes_hex": "01400000",
+      "odd_thumb_value": "0x00004001",
+      "classification": "capsense_base_frame_word",
+      "note": "Inside the ROM 0xB41C CapSense base frame or its 28-byte slot/mode records; odd numeric configuration word, not treated as a code reference."
+    },
+    {
+      "runtime_source": "0x0000B598",
+      "raw_offset": "0x08298",
+      "bytes_hex": "21360000",
+      "odd_thumb_value": "0x00003621",
+      "classification": "ram_initializer_callback",
+      "note": "Reset copy source B58C maps this word to RAM 0x200004CC; 0x3621 targets the newly bounded four-byte return-zero stub."
+    },
+    {
+      "runtime_source": "0x0000B91C",
+      "raw_offset": "0x0861C",
+      "bytes_hex": "c1a10000",
+      "odd_thumb_value": "0x0000A1C1",
+      "classification": "ram_initializer_callback",
+      "note": "DeepSleep PM descriptor callback 0xA1C1, as documented in the touch reference."
+    },
+    {
+      "runtime_source": "0x0000B948",
+      "raw_offset": "0x08648",
+      "bytes_hex": "35340000",
+      "odd_thumb_value": "0x00003435",
+      "classification": "ram_initializer_callback",
+      "note": "Init-array entry copied to RAM 0x2000087C, targeting frame_dummy at 0x3434."
+    },
+    {
+      "runtime_source": "0x0000B94C",
+      "raw_offset": "0x0864C",
+      "bytes_hex": "09340000",
+      "odd_thumb_value": "0x00003409",
+      "classification": "ram_initializer_callback",
+      "note": "Fini-array entry copied to RAM 0x20000880, targeting __do_global_dtors_aux at 0x3408."
+    }
+  ],
+  "new_bounded_body": {
+    "start": "0x00003620",
+    "end_exclusive": "0x00003624",
+    "bytes_hex": "00207047",
+    "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4",
+    "thumb_instructions": [
+      "movs r0, #0",
+      "bx lr"
+    ],
+    "incoming_pointer_source": "0x0000B598",
+    "incoming_pointer_value": "0x00003621",
+    "copied_ram_pointer_address": "0x200004CC",
+    "historical_exact_function_entry": false,
+    "functional_role": "Return-zero callback; precise consumer semantics remain open."
+  },
+  "limits": [
+    "Pointer-shaped values do not alone establish execution.",
+    "This scan does not certify global executable discovery or advance G1."
+  ]
+}
