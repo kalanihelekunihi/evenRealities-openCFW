@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Two small literal-word gaps in the locked bootloader filesystem region",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "spans": [
+    {
+      "start": "0x00413978",
+      "end_exclusive": "0x0041397C",
+      "sha256": "0aa19c1f7cd2044bd445a6d09471bd22b803ba537ecb02535ee3367633ba6b83",
+      "preceding_return": "0x00413976 POP {r4,r5,r6,pc}",
+      "following_entry": "0x0041397C PUSH {r3,r4,r5,lr}"
+    },
+    {
+      "start": "0x00413AB0",
+      "end_exclusive": "0x00413AC4",
+      "sha256": "08c941370343b6a6b4eae6e14612baf59e0a24420fb591bb7cbdac858e6de445",
+      "preceding_return": "0x00413AAE POP {r4,r5,r6,pc}",
+      "following_entry": "0x00413AC4 historical entry"
+    }
+  ],
+  "rows": [
+    {
+      "source_word": "0x00413978",
+      "raw_bytes_hex": "b42b4300",
+      "value": "0x00432BB4",
+      "role": "pointer_to_ascii_assertion",
+      "direct_pc_relative_loads": [
+        {
+          "address": "0x00412E66",
+          "bytes_hex": "dff8100b"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00413AB0",
+      "raw_bytes_hex": "00000000",
+      "value": "0x00000000",
+      "role": "unreferenced_zero_word",
+      "direct_pc_relative_loads": []
+    },
+    {
+      "source_word": "0x00413AB4",
+      "raw_bytes_hex": "e4404300",
+      "value": "0x004340E4",
+      "role": "pointer_to_other_flash_data",
+      "direct_pc_relative_loads": [
+        {
+          "address": "0x00413040",
+          "bytes_hex": "dff8701a"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00413AB8",
+      "raw_bytes_hex": "ec404300",
+      "value": "0x004340EC",
+      "role": "pointer_to_other_flash_data",
+      "direct_pc_relative_loads": [
+        {
+          "address": "0x00413098",
+          "bytes_hex": "dff81c1a"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00413ABC",
+      "raw_bytes_hex": "00001040",
+      "value": "0x40100000",
+      "role": "external_address_literal",
+      "direct_pc_relative_loads": [
+        {
+          "address": "0x004130EC",
+          "bytes_hex": "dff8cc19"
+        },
+        {
+          "address": "0x0041363E",
+          "bytes_hex": "dff87c14"
+        }
+      ]
+    },
+    {
+      "source_word": "0x00413AC0",
+      "raw_bytes_hex": "08000020",
+      "value": "0x20000008",
+      "role": "ram_address_literal",
+      "direct_pc_relative_loads": [
+        {
+          "address": "0x0041310E",
+          "bytes_hex": "dff8b029"
+        },
+        {
+          "address": "0x004131B0",
+          "bytes_hex": "dff80c39"
+        },
+        {
+          "address": "0x004136C6",
+          "bytes_hex": "dff8f833"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "words": 6,
+    "pc_relative_loads": 8,
+    "unreferenced_zero_words": 1
+  },
+  "limits": [
+    "The zero word at 0x00413AB0 has no PC-relative load in the historical census; its exact role remains open.",
+    "The flash data targets at 0x004340E4 and 0x004340EC are not classified by this local record.",
+    "Direct PC-relative loads do not exclude computed, indirect or external references.",
+    "No G1 admission or full byte-role closure is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
