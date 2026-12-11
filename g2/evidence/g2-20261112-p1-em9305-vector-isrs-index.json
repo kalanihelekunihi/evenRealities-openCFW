@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-058/001/receipt.json",
+      "sha256": "30f7687e800dbbc8ada1cafae0b878684af725697830113c98ebbda450829135"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-058/001/classify.py",
+      "sha256": "397123d34a0447570d699fc40301d49e9633815dc637a57c4c6251d2f4bfab66"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-058/001/coverage-draft.jsonl",
+      "sha256": "d00d94e4f8686bdf812c40b67419143b1fd7a1033605a13ad3efd34f361a281a"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-vector-isrs.json",
+      "sha256": "291be2618f1cde7fea211b3b8df7981edbeb9abd3e77a474c0718229ea3da22c"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-vector-isrs-001/001/reproduce.py",
+      "sha256": "137e6044eca28caf88265d009e3ffe3d3d5543c34c2cf4937a848390063bca40"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "new_code_candidate_bytes_per_view": 490,
+    "record3_code_candidate_bytes_total": 5984,
+    "rows": 369,
+    "vector_isr_candidates": 2
+  },
+  "limits": [
+    "Vector-table pointer identity, contiguous ARC decoding and terminal rtie support candidate code classification; they do not establish complete pseudocode or runtime behavior.",
+    "Alignment bytes after rtie are excluded.",
+    "No canonical classification review or G1 gate is claimed."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 vector-table ISR candidate evidence and two-view coverage draft 058.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

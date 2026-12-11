@@ -1,0 +1,62 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 490,
+    "vector_isr_candidates": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "isrs": [
+    {
+      "candidate_bytes": 224,
+      "candidate_sha256": "1636d709f2244c9002bf54ce0cf9a4b1d78eab74da739de084631acea831ee2a",
+      "instruction_count": 70,
+      "next_8_bytes": "a81c08b041c142c2",
+      "record3_span": [
+        14500,
+        14724
+      ],
+      "runtime_span": [
+        "0x305ca4",
+        "0x305d84"
+      ],
+      "vector_record3_offset": 168,
+      "vector_value": "0x305ca4"
+    },
+    {
+      "candidate_bytes": 266,
+      "candidate_sha256": "5d2a7c8a7e234feaa5b1fa8d686acbde24628a59c25d66d6a992624f9ac98502",
+      "instruction_count": 81,
+      "next_8_bytes": "e078a81c08b041c1",
+      "record3_span": [
+        14952,
+        15218
+      ],
+      "runtime_span": [
+        "0x305e68",
+        "0x305f72"
+      ],
+      "vector_record3_offset": 196,
+      "vector_value": "0x305e68"
+    }
+  ],
+  "limits": [
+    "Vector-table pointer identity, contiguous ARC decoding and terminal rtie support candidate code classification; they do not establish complete pseudocode or runtime behavior.",
+    "Alignment bytes after rtie are excluded.",
+    "No canonical classification review or G1 gate is claimed."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
