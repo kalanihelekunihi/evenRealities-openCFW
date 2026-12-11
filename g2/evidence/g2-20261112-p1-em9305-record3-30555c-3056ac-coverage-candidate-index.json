@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-733/001/receipt.json",
+      "sha256": "3cc8edeb283ebcfa63831a854b3ae2ed36f5efc67ccc7adeb9a87ee253f1ba9b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-733/001/classify.py",
+      "sha256": "9e47ee8aaeccd697921e4907afc8e4305480637c285e469d1c0a0d2b0e5fea1c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-733/001/coverage-draft.jsonl",
+      "sha256": "a27c7890fce5f4f5b348ef0af7f5afac946dd0094ce49be178fcb349ddf1487d"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-30555c-3056ac-bounded.json",
+      "sha256": "ce36e532d6e1880714e3b69accda7cee600bec2a90f3d9e5526a66362a5646bb"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-30555c-3056ac-001/001/reproduce.py",
+      "sha256": "85f110664c10e61d1b4e8242cbf1086197c9c40dbfbd8585e63429ed379c85bb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "new_code_candidate_bytes_per_view": 334,
+    "record3_code_candidate_bytes_total": 199912,
+    "rows": 6673
+  },
+  "limits": [
+    "Bounded ARC decode and returns identify four entries; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 RF power, transmitter test, and AOAD CTE entries from 0x30555c to 0x3056ac and two-view coverage draft 733.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
