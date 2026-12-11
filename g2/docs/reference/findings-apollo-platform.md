@@ -270,6 +270,12 @@ separate push and return pairs, matching reviewed 2.2.7.14
 functions shifted by `0x24`.
 [2.2.8.4 PMIC setters boundary review](../../evidence/g2-apollo-2284-pmic-setters-boundary-review.json)
 
+The corresponding 2.2.9.22 charger-temperature aggregate has four
+setters at `0x005773F6..0x00577436`; the ADC measurement-interval
+aggregate has two setters at `0x00577A00..0x00577AB0`. Each has its
+own prologue and return, with names inferred from the prior release.
+[2.2.9.22 PMIC setters boundary review](../../evidence/g2-apollo-22922-pmic-setters-boundary-review.json)
+
 The broad 2.2.8.4 line-view row
 `0x005901D0..0x005907B4` contains ten functions matching the
 reviewed 2.2.7.14 boundaries shifted by `0x38`. A four-byte gap and

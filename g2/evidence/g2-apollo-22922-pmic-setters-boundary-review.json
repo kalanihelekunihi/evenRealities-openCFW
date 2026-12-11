@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scope": "Six stock 2.2.9.22 Apollo PMIC charger-temperature and ADC measurement-interval setter boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x005773F6",
+      "end": "0x00577406",
+      "name": "npmx_charger_cold_temperature_set",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0056435A",
+      "stock_sha256": "efb0e0eb53cbb664146907017cd4dd803f6f00167feee2e864c96a2efa4e5ba7"
+    },
+    {
+      "start": "0x00577406",
+      "end": "0x00577416",
+      "name": "npmx_charger_cool_temperature_set",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0056436A",
+      "stock_sha256": "3c0210118b18be6baf4fb444d575aad9042f32343d08534024baa5140da8f8b5"
+    },
+    {
+      "start": "0x00577416",
+      "end": "0x00577426",
+      "name": "npmx_charger_warm_temperature_set",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0056437A",
+      "stock_sha256": "2582f7c95d5ac0ed099bef19ef719b81dd0c9daa017d287e20faa46717950461"
+    },
+    {
+      "start": "0x00577426",
+      "end": "0x00577436",
+      "name": "npmx_charger_hot_temperature_set",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0056438A",
+      "stock_sha256": "1deda6c7abddc28ad9cc5c5d73090b6a7c29734e017ba722edc0b08c792e269f"
+    },
+    {
+      "start": "0x00577A00",
+      "end": "0x00577A54",
+      "name": "npmx_adc_ntc_meas_interval_set",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00564964",
+      "stock_sha256": "968718520de5609ab410ff3b92526a600073a53208637ecd7d32ca6474b01477"
+    },
+    {
+      "start": "0x00577A54",
+      "end": "0x00577AB0",
+      "name": "npmx_adc_die_temp_meas_interval_set",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005649B8",
+      "stock_sha256": "b23799236b2fe093ba38f5bdca3a4b87a76f33c6fe1bcfba979c609a62fc96fb"
+    }
+  ],
+  "review": [
+    "The maintained charger-temperature aggregate has four independent push/return pairs at 0x005773F6, 0x00577406, 0x00577416, and 0x00577426.",
+    "The maintained ADC interval aggregate has two independent push/return pairs at 0x00577A00 and 0x00577A54.",
+    "Both groups preserve the order and lengths of the reviewed 2.2.8.4 PMIC setter sequence; the names are inferred from adjacent-release mapping."
+  ],
+  "limits": [
+    "Parameter semantics require complete pseudocode review.",
+    "This boundary split does not establish complete C source, simulator boot, or hardware behavior."
+  ]
+}

@@ -6372,7 +6372,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0057737A	0x005773BE	68	npmx_charger_discharging_current_get	npmx/drivers/src/npmx_charger.c	Strong	2.2.9.22: moved from 2.2.8.4 0x005642DE	08ec183e0d7314b687c653f791b7a6545863c0b973d825c66f20fb2234dc7bf9
 0x005773BE	0x005773DA	28	npmx_charger_termination_normal_voltage_set	g2-npmx	Strong	2.2.9.22: moved from 2.2.8.4 0x00564322	97c65580d8cf66349f4a61031805463de6dccd9bee8d4c630fec657432816a3e
 0x005773DA	0x005773F6	28	npmx_charger_termination_warm_voltage_set	g2-npmx	Strong	2.2.9.22: moved from 2.2.8.4 0x0056433E	28fcda8b7aa177a841bb0d385eeec78c7d9f7ca08211517435f523a18d44ecac
-0x005773F6	0x00577436	64	FUN_00564336		Unverified	2.2.9.22: moved from 2.2.8.4 0x0056435A	d7a1f2dba3d4f8f637fd8e6ee97460c418ad00c276ce388d3279c83fe6bc22c1
+0x005773F6	0x00577406	16	npmx_charger_cold_temperature_set	third-party/upstream/npmx/drivers/src/npmx_charger.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x0056435A	efb0e0eb53cbb664146907017cd4dd803f6f00167feee2e864c96a2efa4e5ba7
+0x00577406	0x00577416	16	npmx_charger_cool_temperature_set	third-party/upstream/npmx/drivers/src/npmx_charger.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x0056436A	3c0210118b18be6baf4fb444d575aad9042f32343d08534024baa5140da8f8b5
+0x00577416	0x00577426	16	npmx_charger_warm_temperature_set	third-party/upstream/npmx/drivers/src/npmx_charger.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x0056437A	2582f7c95d5ac0ed099bef19ef719b81dd0c9daa017d287e20faa46717950461
+0x00577426	0x00577436	16	npmx_charger_hot_temperature_set	third-party/upstream/npmx/drivers/src/npmx_charger.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x0056438A	1deda6c7abddc28ad9cc5c5d73090b6a7c29734e017ba722edc0b08c792e269f
 0x00577436	0x0057744A	20	npmx_charger_status_get	g2-npmx	Strong	2.2.9.22: moved from 2.2.8.4 0x0056439A	ce2f42c2d7175571d2391515603679adbbe4bb0a5aa912c2ac56873968822dfe
 0x0057744A	0x00577520	214	FUN_0056438a		Unverified	2.2.9.22: moved from 2.2.8.4 0x005643AE	e2427e6526b43aad96dfb7578fcaf783ce2c67c46b0a1f0f5b0491372cb7e66c
 0x00577520	0x0057753C	28	task_trigger	npmx/drivers/src/npmx_timer.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00564484	ad24325f8402b6be1ea6927fa52ab1917e7505f77e1a44186c4a9b69c5a187b9
@@ -6402,7 +6405,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0057789A	0x0057790E	116	npmx_adc_ntc_config_set	g2-npmx	Strong	2.2.9.22: moved from 2.2.8.4 0x005647FE	4302dbbcf70368420ddae09c453089a939ec97de6390a5188f7c5df48b20fcb7
 0x0057790E	0x00577964	86	npmx_adc_ntc_config_get	npmx/drivers/src/npmx_adc.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00564872	e815a1cef98c48adf6685809321d04f7700a411a5ea2fdd4e512c014d6751188
 0x00577964	0x00577A00	156	npmx_adc_meas_all_get	g2-npmx	Strong	2.2.9.22: moved from 2.2.8.4 0x005648C8	f0f0bf10ca8dd806dbda560437ce442564977d191bdcffcec2eb93430ca778d1
-0x00577A00	0x00577AB0	176	FUN_00564940		Unverified	2.2.9.22: moved from 2.2.8.4 0x00564964	82df746f88358470eb8e347d69c8511eef3022ad2c0b4f6e8ba849c6e0cd2409
+0x00577A00	0x00577A54	84	npmx_adc_ntc_meas_interval_set	third-party/upstream/npmx/drivers/src/npmx_adc.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x00564964	968718520de5609ab410ff3b92526a600073a53208637ecd7d32ca6474b01477
+0x00577A54	0x00577AB0	92	npmx_adc_die_temp_meas_interval_set	third-party/upstream/npmx/drivers/src/npmx_adc.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x005649B8	b23799236b2fe093ba38f5bdca3a4b87a76f33c6fe1bcfba979c609a62fc96fb
 0x00577AB0	0x00577AD8	40	npmx_adc_ibat_meas_enable_set	g2-npmx	Strong	2.2.9.22: moved from 2.2.8.4 0x00564A14	5209b264077e98285cf48fb0085a156d4105f37bc450df5ec2c31ac9b51da287
 0x00577B0C	0x00577C02	246	nrf_fuel_gauge_ext_state_update	g2/src/apollo-main/drivers/power/npm1300/battery-model/g2c_nrf_fuel_gauge_shim.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00564A70	834b76758125fd0e1786b3fecf6b6cf7277bd8d607982a0b6d07fdeac732010a
 0x00577C08	0x00577D34	300	nrf_fuel_gauge_process	g2/src/apollo-main/drivers/power/npm1300/battery-model/g2c_nrf_fuel_gauge_shim.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x00564B6C	5abccbc7954f3d086e3134c518878088a4fac9e04570afb2279f6fb2c797766c
