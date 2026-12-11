@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-684/001/receipt.json",
+      "sha256": "9e7a414d599219bf940cbfc82270b400bc7bd09a8c2f618251436803b46fafc2"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-684/001/classify.py",
+      "sha256": "ed49c31fa5df12aefa756f39d223c20330aa85a85e3eeaf1fa9bd99b85f18e8f"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-684/001/coverage-draft.jsonl",
+      "sha256": "bd141c011c18cf375f396593c17f8f6b3e1dcad00f888a66ac37afba30e9ee53"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3357a8-3357c0-data-bounded.json",
+      "sha256": "30953a9717bce80179328575d7b5b09749ea1155fdfc31b8a838004f2af67335"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3357a8-3357c0-data-001/001/reproduce.py",
+      "sha256": "e7ae4d1fd526c3b5464a5ab9f45c5ea84dddb495ab81dcd7ebd3dada97172760"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "new_data_candidate_bytes_per_view": 24,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 6065
+  },
+  "limits": [
+    "Two runtime record pointer tables match stock loads and typed RAM objects; record initialization and lifetime remain open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 runtime record pointer tables from 0x3357a8 to 0x3357c0 and two-view coverage draft 684.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

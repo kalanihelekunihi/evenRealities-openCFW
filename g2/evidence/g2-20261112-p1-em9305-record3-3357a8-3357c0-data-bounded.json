@@ -1,0 +1,78 @@
+{
+  "basis": [
+    "Stock ARC code indexes the two three-word tables at 0x3357a8 and 0x3357b4.",
+    "Typed C objects and 704-byte RAM record stride reproduce the locked pointer values."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 24,
+    "pointer_entries": 6
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "scan_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_stream_contexts_3357b4.c",
+      "sha256": "ba77b6624625c6b387f19d0619fb613846f4f1ba223f6316e9869c596d52cfc5"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    },
+    "stream_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_ext_init_records_3357a8.c",
+      "sha256": "908d715d39f62944a64412c9a734ece853b3f5b2db9fb726369b754038fa7e1a"
+    }
+  },
+  "limits": [
+    "Runtime record initialization and lifetime require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 12,
+      "destinations": [
+        "0x802d20",
+        "0x802fe0",
+        "0x8032a0"
+      ],
+      "layout": "ext_init_record_ram_pointers_3",
+      "record3_span": [
+        209832,
+        209844
+      ],
+      "runtime_span": [
+        "0x3357a8",
+        "0x3357b4"
+      ],
+      "sha256": "8668273d19ef623e964655be8724f238a4f470e9bde24df0d06827b3a3b0b52d"
+    },
+    {
+      "candidate_bytes": 12,
+      "destinations": [
+        "0x8035dc",
+        "0x802a60",
+        "0x80389c"
+      ],
+      "layout": "scan_context_ram_pointers_3",
+      "record3_span": [
+        209844,
+        209856
+      ],
+      "runtime_span": [
+        "0x3357b4",
+        "0x3357c0"
+      ],
+      "sha256": "cba2475e3c40abfcfb147fb2ce63a881c92a5323caf0340fef99c3179c990016"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
