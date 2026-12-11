@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "Four BLE central handler boundaries in stock 2.2.10.10",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x004B4ED8",
+    "end": "0x004B52CE",
+    "name": "FUN_004b3020"
+  },
+  "spans": [
+    {
+      "start": "0x004B4ED8",
+      "end": "0x004B4F2C",
+      "return_at": "0x004B4F28",
+      "stock_sha256": "5e46282427736da14b255e4c0a8bc34603c0430a19ee08551865b161afa1ac48"
+    },
+    {
+      "start": "0x004B4F2C",
+      "end": "0x004B4FC0",
+      "return_at": "0x004B4FA6",
+      "stock_sha256": "deec0948e8349b80446368930fafee68662cdc88c61073ff40e947e90b82a5ee"
+    },
+    {
+      "start": "0x004B4FC0",
+      "end": "0x004B5140",
+      "return_at": "0x004B50E6",
+      "stock_sha256": "a1d3b1ed946d0718725ef42043ddc070af9ad7900aa98ea049166d3ce3ce642e"
+    },
+    {
+      "start": "0x004B5140",
+      "end": "0x004B55E0",
+      "return_at": "0x004B5572",
+      "stock_sha256": "4be7ab37c3fb4af3b5ab42b8cde036a8e4171b2020ed1540afde0f5ec5f28b03"
+    }
+  ],
+  "review": [
+    "All four starts have independent Thumb push prologues and terminal pops to PC at the recorded addresses.",
+    "The maintained 0x004B4ED8..0x004B52CE aggregate hid the first three internal boundaries and stopped inside the fourth body. The next maintained entry begins at 0x004B55E0.",
+    "The heuristic 0x004B4F5E and 0x004B5248 starts are interior blocks. Its 0x004B4FC0 and 0x004B5140 starts match the reviewed prologues.",
+    "Each span retains the data/literal bytes after its return through the following entry."
+  ],
+  "limits": [
+    "Address-based names remain unverified; the heuristic APP_MasterOnDominantHandChangedEx label begins inside the fourth body and is not independently established here.",
+    "This local correction does not establish whole-image function or pseudocode completeness."
+  ]
+}

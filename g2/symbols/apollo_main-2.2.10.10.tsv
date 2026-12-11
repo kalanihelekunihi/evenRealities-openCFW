@@ -2717,7 +2717,10 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004B4DD0	0x004B4E2C	92	FUN_004b2f10		Unverified	2.2.10.10: changed from 2.2.9.22 0x004B2F10 sim 0.829	d5eb7fcec9a59b68f69702647457a0fd6d9897b92c668d266fed4208cc6b9a0b
 0x004B4E2C	0x004B4EA0	116	central_master_link_matches_target_004a2864	g2-app-ble-central	Inferred	2.2.10.10: moved from 2.2.9.22 0x004B2F78	7eb93dc8c8424228d8e86d3fbf427029fc190948e0a1cb6105cac8d0e89204ee
 0x004B4EA4	0x004B4ED8	52	central_is_ring_owner_side_004a2914	g2-app-ble-central	Inferred	2.2.10.10: moved from 2.2.9.22 0x004B2FEC	a94e8d1bab14751ad5e27588f5c9df2ae38b9d6887c55d1eab32559d4a6bbf62
-0x004B4ED8	0x004B52CE	1014	FUN_004b3020		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004B3020	bb4026893cf1a63443fec3ffcd4f8372b07da1a8fe118d57460ed620c5748d47
+0x004B4ED8	0x004B4F2C	84	FUN_004b4ed8		Unverified	2.2.10.10: BLE central handler boundary reviewed at prologue and return	5e46282427736da14b255e4c0a8bc34603c0430a19ee08551865b161afa1ac48
+0x004B4F2C	0x004B4FC0	148	FUN_004b4f2c		Unverified	2.2.10.10: BLE central handler boundary reviewed at prologue and return	deec0948e8349b80446368930fafee68662cdc88c61073ff40e947e90b82a5ee
+0x004B4FC0	0x004B5140	384	FUN_004b4fc0		Unverified	2.2.10.10: BLE central handler boundary reviewed at prologue and return	a1d3b1ed946d0718725ef42043ddc070af9ad7900aa98ea049166d3ce3ce642e
+0x004B5140	0x004B55E0	1184	FUN_004b5140		Unverified	2.2.10.10: BLE central handler boundary reviewed at prologue and return	4be7ab37c3fb4af3b5ab42b8cde036a8e4171b2020ed1540afde0f5ec5f28b03
 0x004B55E0	0x004B5648	104	FUN_004b3718		Unverified	2.2.10.10: moved from 2.2.9.22 0x004B3718	7ed38ab1c58a38e87f10e948f67c74cffe97db909c2a34eeba4c5fc14c5010e1
 0x004B5648	0x004B58E4	668	APP_MasterCleanupRingUnpair	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004B3780 sim 0.980	a6cee1356fd39b7e0a61e419d28a558e588e3fa394d7ec7ede317305f5d3f73d
 0x004B58E4	0x004B5A30	332	APP_MasterCancelRingConnectRetry	g2-app-ble-central	Inferred	2.2.10.10: changed from 2.2.9.22 0x004B3A14 sim 0.827	19907181962161e6b71a6273ef7ab9eb7b488132e72b7874eaa1c9c5a7c62a9c

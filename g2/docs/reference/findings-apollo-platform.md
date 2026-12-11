@@ -490,6 +490,14 @@ bodies. Both now have separate stock-hashed extents through their
 data tails; their semantic names remain inferred.
 [2.2.10.10 BLE master scan boundary review](../../evidence/g2-apollo-221010-ble-master-scan-boundary-review.json)
 
+The 2.2.10.10 BLE central handler aggregate
+`0x004B4ED8..0x004B52CE` covered four functions and ended inside
+the fourth. The last function runs through `0x004B55E0`, where the
+next maintained entry begins. Four stock-hashed spans now follow
+their reviewed prologues, returns, and data tails; semantic names
+remain unverified.
+[2.2.10.10 BLE central handler boundary review](../../evidence/g2-apollo-221010-ble-central-handler-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
