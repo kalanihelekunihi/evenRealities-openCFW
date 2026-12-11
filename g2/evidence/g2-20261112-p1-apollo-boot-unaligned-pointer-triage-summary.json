@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Disjoint bounded triage accounting for all 84 unaligned pointer-pattern windows in the existing Apollo boot sweep after raw 0x25C",
+  "source_sweep": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "categories": [
+    {"kind": "historical instruction spans redecoded against locked bytes", "count": 55, "path": "g2/evidence/g2-20261112-p1-apollo-boot-unaligned-ledger-replay-index.json", "sha256": "b193f77e1e57b25db90781aaf682065b0c21eace98757a4cadd25b8351aa9282"},
+    {"kind": "two directly referenced aligned literal words per hit", "count": 12, "path": "g2/evidence/g2-20261112-p1-apollo-boot-unaligned-literal-refs-index.json", "sha256": "0aedba3b49a2db7cfb91f7c477e7d291bb5e4d42229bec907f667d1856b82059"},
+    {"kind": "additional directly referenced literal pairs", "count": 4, "path": "g2/evidence/g2-20261112-p1-apollo-boot-additional-literal-refs-index.json", "sha256": "d71d48a6dcbe2907743cf45d5cf3403eadf315fc045628142571b540947a0586"},
+    {"kind": "repeated numeric sequence", "count": 8, "path": "g2/evidence/g2-20261112-p1-apollo-boot-numeric-table-pointer-overlaps.json", "sha256": "5f6c691be8d7020287d511db9afd63c60669dd0c98f8c22c2e2a5c61c52e6491"},
+    {"kind": "12-byte numeric record sequence", "count": 3, "path": "g2/evidence/g2-20261112-p1-apollo-boot-triple-table-pointer-overlaps.json", "sha256": "014200934ff1411583c666e0d99ea80aaa2884249389173d5c34d1f57afb4428"},
+    {"kind": "instruction boundary overlap at raw 0x3FF", "count": 1, "raw_offsets": [1023], "path": "g2/evidence/g2-20261112-p1-apollo-boot-unaligned-pointer-false-hits.json", "sha256": "8afa086d6c0c9e2219b1bbc09b9bede6fc916a777b1b6d8cecd1fb0785f65696"},
+    {"kind": "delay_us literal-pool overlap at raw 0xD215", "count": 1, "raw_offsets": [53781], "path": "g2/evidence/g2-20261112-p1-apollo-boot-delay-literal-pointer-overlap.json", "sha256": "9b9d3b6d7e56d653e4468e3e8b1dbc0c45edc5679e7b1e155f39ce3efa6bdc84"}
+  ],
+  "counts": {"unaligned_windows_in_scope": 84, "triaged_with_distinct_offset_ownership": 84, "untriaged_unaligned_windows_in_scope": 0, "aligned_or_vector_partition_windows_outside_scope": 647},
+  "limits": [
+    "This reconciles heuristic-window offsets, not all pointer references, all bytes, or runtime execution. Candidate data and instruction explanations retain their stated local limits.",
+    "The prior sweep has 731 overlapping windows; 647 are outside this unaligned subset. Its partition labels and formal G1 discovery are unchanged.",
+    "No canonical admission or G1 claim."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
