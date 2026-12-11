@@ -1,0 +1,58 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 2,
+    "candidate_code_bytes_per_view": 172
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return, indirect tail and loop paths; Full pseudocode and runtime paths remain unreviewed.",
+    "The computed BIH branch at 0x312458 and its dynamic target remain unreviewed. Intervening NOPs are excluded.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 32,
+      "instruction_count": 8,
+      "record3_span": [
+        65552,
+        65584
+      ],
+      "return_address": "0x31242a",
+      "runtime_span": [
+        "0x312410",
+        "0x312430"
+      ],
+      "sha256": "b76c323e98f31ff54283d5ea4a6ef46593c78495e1da4c6d4249f8aff692abc7"
+    },
+    {
+      "candidate_bytes": 140,
+      "instruction_count": 50,
+      "record3_span": [
+        65584,
+        65724
+      ],
+      "return_address": "0x3124b8",
+      "runtime_span": [
+        "0x312430",
+        "0x3124bc"
+      ],
+      "sha256": "1b021ade5807027294827c75a848d6577b791f97fef83c04c7e1be2ef82c1af7"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
