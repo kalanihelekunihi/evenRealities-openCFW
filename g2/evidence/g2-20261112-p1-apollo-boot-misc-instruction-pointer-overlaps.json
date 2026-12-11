@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Four unaligned pointer-pattern matches within named Apollo boot function instruction windows",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "prior_sweep": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "matches": [
+    {"raw_offset": 80515, "word": "0x00424044", "function": "qsort_introsort_core", "instructions": ["0x00423A82 ADD fp, sl", "0x00423A84 RSBS r0, r0, #0", "0x00423A86 STR r6, [sp]"]},
+    {"raw_offset": 108949, "word": "0x00430168", "function": "spotmgr_power_state_update_42a878", "instructions": ["0x0042A994 LDR r0, [r4]", "0x0042A996 ORRS r1, r0", "0x0042A998 STR r1, [sp]"]},
+    {"raw_offset": 111313, "word": "0x004298D1", "function": "spotmgr_state_transition_42b294", "instructions": ["0x0042B2D0 BNE #0x42b2e0", "0x0042B2D2 CMP r0, r3", "0x0042B2D4 BEQ.W #0x42b698"]},
+    {"raw_offset": 115307, "word": "0x0041FCE9", "function": "hw_clock_encode_42c26a", "instructions": ["0x0042C26A PUSH.W {r2, r3, r4, r5, r6, r7, r8, lr}", "0x0042C26E CMP r0, #0"]}
+  ],
+  "interpretation": "These four unaligned LE32 matches straddle decoded Thumb instructions and are instruction-byte overlaps on the observed function paths.",
+  "limits": [
+    "The hit at raw 53781 inside the delay_us symbol is left unresolved because a linear decode there may cross embedded data; it is not included in this interpretation.",
+    "No global pointer-reference closure, canonical inventory edit or G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
