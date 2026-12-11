@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-672/001/receipt.json",
+      "sha256": "f31903556774abf9bbf1bcd14334957cbbbee44bee63a3815b58a64672748451"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-672/001/classify.py",
+      "sha256": "6f1e995f8b114ff4531dc612aff937e849ffb7ec88d4de1a74cc3daf58779f71"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-672/001/coverage-draft.jsonl",
+      "sha256": "112ca05fa6d1dbe205d87fe0d17b07a3898e25b55ddcb73225a0d643e068701a"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-335114-33522c-data-bounded.json",
+      "sha256": "68bca4f0ea486189f4e0a053ce06f1369cbd4f700390100578d97f99df822a2d"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-335114-33522c-data-001/001/reproduce.py",
+      "sha256": "ff23cdc6f641736d29ef258c4e3e5cd94bdeed1d4cd8aad18b7829f8c99035df"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "new_data_candidate_bytes_per_view": 280,
+    "record3_code_candidate_bytes_total": 188022,
+    "rows": 6011
+  },
+  "limits": [
+    "Master encryption action pointers and transition bytes match stock loads and source candidate; action pseudocode review remains open.",
+    "G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 master encryption action and transition tables from 0x335114 to 0x33522c and two-view coverage draft 672.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

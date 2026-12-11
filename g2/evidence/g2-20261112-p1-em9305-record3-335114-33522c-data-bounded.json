@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "Stock ARC master encryption dispatcher indexes callback pointers at 0x335114 and state bytes at 0x3351f4.",
+    "Eight-by-seven symbolic source arrays reproduce both locked-image spans."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 280,
+    "pointer_entries": 56,
+    "state_entries": 56
+  },
+  "inputs": {
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_31fa10.c",
+      "sha256": "20c65550ed25b1096791873920f369f1883193f98502611be9de30ba1e4bfff2"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_mst_enc_tables_335114.c",
+      "sha256": "720f88df226d3e946fdf9a31317e5ef0987a4797b2aacb46d3e93ba6374354a2"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Callback ABI and pseudocode require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 224,
+      "layout": "mst_enc_actions_8x7",
+      "record3_span": [
+        208148,
+        208372
+      ],
+      "runtime_span": [
+        "0x335114",
+        "0x3351f4"
+      ],
+      "sha256": "5cd03c62fb5e0621c818475af7a57f7dd3c15c7b1143e4c9438f88238c2bcbb3"
+    },
+    {
+      "candidate_bytes": 56,
+      "layout": "mst_enc_transitions_8x7",
+      "record3_span": [
+        208372,
+        208428
+      ],
+      "runtime_span": [
+        "0x3351f4",
+        "0x33522c"
+      ],
+      "sha256": "fbd40e5d8957bcc2ad95f1d4a981cb5dd535020fe0cff90446f1092942268b29"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
