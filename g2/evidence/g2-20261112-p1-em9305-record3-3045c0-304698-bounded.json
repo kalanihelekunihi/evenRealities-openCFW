@@ -1,0 +1,153 @@
+{
+  "basis": [
+    "Eight ARC entries decode contiguously through returns or tail branches, covering BOD termination, byte-stream conversion, CRC, and three unnamed thunks.",
+    "The symbol ledger identifies the named extents and one inferred span; a two-byte NOP between unnamed thunks is excluded."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 8,
+    "candidate_code_bytes_per_view": 214
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 40,
+      "instruction_count": 15,
+      "record3_span": [
+        8640,
+        8680
+      ],
+      "role": "BbTerminateBod",
+      "runtime_span": [
+        "0x3045c0",
+        "0x3045e8"
+      ],
+      "sha256": "52d06c2b5eff5263473ad9eb569557c749a17775513f77394ce6150291f491cd"
+    },
+    {
+      "candidate_bytes": 28,
+      "instruction_count": 11,
+      "record3_span": [
+        8680,
+        8708
+      ],
+      "role": "Bda64ToBstream",
+      "runtime_span": [
+        "0x3045e8",
+        "0x304604"
+      ],
+      "sha256": "84bffe987f01872f87356608753e5c42534f52f9e27575cfcfbf4f0a9da89d3a"
+    },
+    {
+      "candidate_bytes": 6,
+      "instruction_count": 2,
+      "record3_span": [
+        8708,
+        8714
+      ],
+      "role": "unnamed_tail_304604",
+      "runtime_span": [
+        "0x304604",
+        "0x30460a"
+      ],
+      "sha256": "a84484cefcc9e0de424cc7a1380bd5fb5fae70dc1c92d71fb0db3470fcef16f8"
+    },
+    {
+      "candidate_bytes": 4,
+      "instruction_count": 1,
+      "record3_span": [
+        8716,
+        8720
+      ],
+      "role": "unnamed_tail_30460c",
+      "runtime_span": [
+        "0x30460c",
+        "0x304610"
+      ],
+      "sha256": "c27e43933bbd47b45f45b0ba9ed1b2c623ed66155897c52ccd8add39d03c916e"
+    },
+    {
+      "candidate_bytes": 20,
+      "instruction_count": 6,
+      "record3_span": [
+        8720,
+        8740
+      ],
+      "role": "unnamed_304610",
+      "runtime_span": [
+        "0x304610",
+        "0x304624"
+      ],
+      "sha256": "1f2b93fe8d39ede603940fe85f14f04c5b844493189d33c2b533b400dac67f12"
+    },
+    {
+      "candidate_bytes": 36,
+      "instruction_count": 16,
+      "record3_span": [
+        8740,
+        8776
+      ],
+      "role": "BstreamToBda64",
+      "runtime_span": [
+        "0x304624",
+        "0x304648"
+      ],
+      "sha256": "29c089875787a3df68fc0f14322b1c647afe170e0041e4ab551af50f4d2a4257"
+    },
+    {
+      "candidate_bytes": 48,
+      "instruction_count": 22,
+      "record3_span": [
+        8776,
+        8824
+      ],
+      "role": "BstreamToUint64",
+      "runtime_span": [
+        "0x304648",
+        "0x304678"
+      ],
+      "sha256": "8049ed9fc082f4c6581553a94a44e555292c4e5c6db2bfe59a728c5172690ae8"
+    },
+    {
+      "candidate_bytes": 32,
+      "instruction_count": 11,
+      "record3_span": [
+        8824,
+        8856
+      ],
+      "role": "CalcCrc32",
+      "runtime_span": [
+        "0x304678",
+        "0x304698"
+      ],
+      "sha256": "9854a91f9d1592b5f26af0638f6ca928f9740459287b49f0188e14e792e27a1d"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
