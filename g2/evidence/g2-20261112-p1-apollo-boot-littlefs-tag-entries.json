@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Twenty directly called locked bootloader littlefs helper entries between 0x00410B7C and 0x00410D8A",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "rows": [
+    {
+      "address": "0x00410B7C",
+      "end_exclusive": "0x00410B90",
+      "bytes": 20,
+      "body_sha256": "340a15e9f2e2383792ce4444f6c70d427381d5ec95145e9cf7ee8d4187afdd78",
+      "historical_signature": "bool FUN_00410b7c(int param_1);",
+      "entry_instruction": {
+        "bytes_hex": "8005",
+        "mnemonic": "lsls",
+        "operands": "r0, r0, #0x16"
+      },
+      "direct_bl_callers": [
+        "0x00410BCC",
+        "0x00411054",
+        "0x0041123E",
+        "0x004146DA"
+      ]
+    },
+    {
+      "address": "0x00410B98",
+      "end_exclusive": "0x00410BA0",
+      "bytes": 8,
+      "body_sha256": "a017094f8fc58d202d8c5a588f66dd319248578fa39e0f392ba3c7857d3500ef",
+      "historical_signature": "uint FUN_00410b98(uint param_1);",
+      "entry_instruction": {
+        "bytes_hex": "000d",
+        "mnemonic": "lsrs",
+        "operands": "r0, r0, #0x14"
+      },
+      "direct_bl_callers": [
+        "0x0041182E",
+        "0x00411940"
+      ]
+    },
+    {
+      "address": "0x00410BAE",
+      "end_exclusive": "0x00410BB8",
+      "bytes": 10,
+      "body_sha256": "aa13213dae3840c175b9b8739d8bc5f8e151d0207b46a5681d3e7244e496f3f6",
+      "historical_signature": "undefined8 FUN_00410bae(void);",
+      "entry_instruction": {
+        "bytes_hex": "80b5",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00411030",
+        "0x00411288",
+        "0x004119CE",
+        "0x00411A0E"
+      ]
+    },
+    {
+      "address": "0x00410BC0",
+      "end_exclusive": "0x00410BC6",
+      "bytes": 6,
+      "body_sha256": "8596106584e598a657aea7fdd2e1156a748158d2d63d9c121c92587fabbdf8ca",
+      "historical_signature": "uint FUN_00410bc0(uint param_1);",
+      "entry_instruction": {
+        "bytes_hex": "8005",
+        "mnemonic": "lsls",
+        "operands": "r0, r0, #0x16"
+      },
+      "direct_bl_callers": [
+        "0x00410BD4",
+        "0x00410C18",
+        "0x00410C2E",
+        "0x00410C50",
+        "0x00411070",
+        "0x004110DC",
+        "0x00411486",
+        "0x004114E2",
+        "0x004137AC",
+        "0x00414C48",
+        "0x00414C6E"
+      ]
+    },
+    {
+      "address": "0x00410BC6",
+      "end_exclusive": "0x00410BDC",
+      "bytes": 22,
+      "body_sha256": "603be191873cb435a86b2ceabb26673ea5aa46f51ffd9aa4790fb504a52e0de8",
+      "historical_signature": "int FUN_00410bc6(int param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00410FA6",
+        "0x00410FB4",
+        "0x00411318",
+        "0x00411328",
+        "0x0041181A",
+        "0x0041188A",
+        "0x004118AC",
+        "0x0041196A",
+        "0x00411EAC",
+        "0x00412288"
+      ]
+    },
+    {
+      "address": "0x00410BDC",
+      "end_exclusive": "0x00410BFA",
+      "bytes": 30,
+      "body_sha256": "b4f688f26c744b6f0f99917b9dac2e51793927ecc11c9408cac81f666d772242",
+      "historical_signature": "void FUN_00410bdc(int param_1,int param_2);",
+      "entry_instruction": {
+        "bytes_hex": "10b4",
+        "mnemonic": "push",
+        "operands": "{r4}"
+      },
+      "direct_bl_callers": [
+        "0x00411C30",
+        "0x0041249A",
+        "0x004124A4",
+        "0x004124AE",
+        "0x0041295A",
+        "0x00412964",
+        "0x0041296E"
+      ]
+    },
+    {
+      "address": "0x00410BFA",
+      "end_exclusive": "0x00410C14",
+      "bytes": 26,
+      "body_sha256": "ae032de5888f5cb077e99f4e470bdd7a67c699f1ffc08702e17d199120e61251",
+      "historical_signature": "undefined4 FUN_00410bfa(int param_1);",
+      "entry_instruction": {
+        "bytes_hex": "0022",
+        "mnemonic": "movs",
+        "operands": "r2, #0"
+      },
+      "direct_bl_callers": [
+        "0x004124CC",
+        "0x0041297C",
+        "0x004148E0"
+      ]
+    },
+    {
+      "address": "0x00410C14",
+      "end_exclusive": "0x00410C2A",
+      "bytes": 22,
+      "body_sha256": "9ca5dbb4b6451c0a086673b686e61cfff4c06bf2b572fef90d10139efa2aeae8",
+      "historical_signature": "undefined8 FUN_00410c14(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "80b5",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00412E7C",
+        "0x00414CA2",
+        "0x00414E8A"
+      ]
+    },
+    {
+      "address": "0x00410C2A",
+      "end_exclusive": "0x00410C36",
+      "bytes": 12,
+      "body_sha256": "445811df88069bcb087e28e7b71390ed06f9d5b27e0a5c660aab0b1469322e4c",
+      "historical_signature": "undefined8 FUN_00410c2a(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "80b5",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      "direct_bl_callers": [
+        "0x0041508C"
+      ]
+    },
+    {
+      "address": "0x00410C36",
+      "end_exclusive": "0x00410C4C",
+      "bytes": 22,
+      "body_sha256": "79ff1797cf5df045dfca5dccafd813eb43caa9e4da920b4f41b2e2eabe8781b3",
+      "historical_signature": "undefined8 FUN_00410c36(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "80b5",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00414DC2"
+      ]
+    },
+    {
+      "address": "0x00410C4C",
+      "end_exclusive": "0x00410C64",
+      "bytes": 24,
+      "body_sha256": "e542da21ede375d63c013fa9b2350782273cd2cc9f5de0ed39f20a28e97d1fb2",
+      "historical_signature": "undefined8 FUN_00410c4c(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "80b5",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00414D22"
+      ]
+    },
+    {
+      "address": "0x00410C64",
+      "end_exclusive": "0x00410C8A",
+      "bytes": 38,
+      "body_sha256": "8030449a47be00de5604b66272da24c6843174873624eb735e53d8e978146623",
+      "historical_signature": "undefined8 FUN_00410c64(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);",
+      "entry_instruction": {
+        "bytes_hex": "38b5",
+        "mnemonic": "push",
+        "operands": "{r3, r4, r5, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00410F60",
+        "0x00411B38",
+        "0x00412D7E",
+        "0x00412EA2",
+        "0x00414F5A"
+      ]
+    },
+    {
+      "address": "0x00410C8A",
+      "end_exclusive": "0x00410CA8",
+      "bytes": 30,
+      "body_sha256": "bed6f438734e66afaf1eb7f374c12af00631fa0a40b4956cf2e85b069af42a1a",
+      "historical_signature": "void FUN_00410c8a(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00411C28"
+      ]
+    },
+    {
+      "address": "0x00410CA8",
+      "end_exclusive": "0x00410CC6",
+      "bytes": 30,
+      "body_sha256": "c683654db2bd9494ca6dcc6748a77cf1a9bc9ad476e6b2f370ee342fbe78e807",
+      "historical_signature": "void FUN_00410ca8(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x004124D6",
+        "0x00412996"
+      ]
+    },
+    {
+      "address": "0x00410CC6",
+      "end_exclusive": "0x00410CDC",
+      "bytes": 22,
+      "body_sha256": "e9a1332234e231ccc98a44310978ba630e7178169a51fa6582bebc13b1c9d014",
+      "historical_signature": "void FUN_00410cc6(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00411A9E"
+      ]
+    },
+    {
+      "address": "0x00410CDC",
+      "end_exclusive": "0x00410CF2",
+      "bytes": 22,
+      "body_sha256": "ad4f8b65de141bdaf8ac0fa39f855a2e935825a3874532bceb87db9344afd1c6",
+      "historical_signature": "void FUN_00410cdc(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x0041202A"
+      ]
+    },
+    {
+      "address": "0x00410CF2",
+      "end_exclusive": "0x00410D08",
+      "bytes": 22,
+      "body_sha256": "4ebb8787de91ee6cf00ed8ebfe71318a8a01c30d7b92e2369bd035aa5ddfccc3",
+      "historical_signature": "void FUN_00410cf2(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x004136EC",
+        "0x00414A10"
+      ]
+    },
+    {
+      "address": "0x00410D08",
+      "end_exclusive": "0x00410D1E",
+      "bytes": 22,
+      "body_sha256": "d08e04584134671b8710f1bc00863addf926ca99ee3679010239237d8c2d10d7",
+      "historical_signature": "void FUN_00410d08(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00413B38"
+      ]
+    },
+    {
+      "address": "0x00410D1E",
+      "end_exclusive": "0x00410D54",
+      "bytes": 54,
+      "body_sha256": "f709a8055cc21835e65d356167452806f65a916824850e48c83885ad0fae9341",
+      "historical_signature": "void FUN_00410d1e(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00414704"
+      ]
+    },
+    {
+      "address": "0x00410D54",
+      "end_exclusive": "0x00410D8A",
+      "bytes": 54,
+      "body_sha256": "7b1288cbd4d8a3a8fca35f54224a0ceee81c3dc272c9e3f617e720ced7bba033",
+      "historical_signature": "void FUN_00410d54(undefined4 *param_1);",
+      "entry_instruction": {
+        "bytes_hex": "10b5",
+        "mnemonic": "push",
+        "operands": "{r4, lr}"
+      },
+      "direct_bl_callers": [
+        "0x00414596",
+        "0x00414D78"
+      ]
+    }
+  ],
+  "limits": [
+    "Hash-matching historical body bounds are inventory leads; complete control flow and pseudocode still require current-campaign review.",
+    "Direct callers were decoded inside historical census ranges, not across all possible code.",
+    "The symbol ledger does not close all intervening bytes or G1."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "counts": {
+    "new_symbol_rows": 20,
+    "direct_bl_call_sites": 63,
+    "symbol_rows_after": 359
+  }
+}
