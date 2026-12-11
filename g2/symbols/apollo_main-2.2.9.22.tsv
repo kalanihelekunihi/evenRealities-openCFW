@@ -3674,7 +3674,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004E192C	0x004E193E	18	scan_get_counted	g2/src/apollo-main/runtime/a-24-iar-dlib/iar_dlib_a24.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004D5D64	523b56a46842457e9195baea9b8f765242c6c38b2ca341e9750782a7826e8c1e
 0x004E193E	0x004E1960	34	scan_get_char	g2/src/apollo-main/runtime/a-24-iar-dlib/iar_dlib_a24.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004D5D76	766dd5551d97bc0247cf2a3c6425c8c447bd0bdc4a8d3d9d5c1046f47d1d5809
 0x004E1960	0x004E197A	26	scan_unget_char	g2/src/apollo-main/runtime/a-24-iar-dlib/iar_dlib_a24.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x004D5D98	01c31a0debb5238adc3228cb46179632b653a25087127624b3d7d61a94448818
-0x004E1F88	0x004E2456	1230	_Scanf	iar-dlib	Inferred	2.2.9.22: changed from 2.2.8.4 0x004D5E80 sim 0.658	8ff58d628fd83813e5acde3bd1a758bd493fec9cf2e5eaa82bd4ea9e437568ac
+0x004E197C	0x004E2456	2778	_Scanf	iar-dlib	Inferred	2.2.9.22: _Scanf prologue at 0x004E197C; 0x004E1F88 is an interior loop block	84e8b1c9b3df99e8cf3962ecf9a6bcc44ee034c1f1be7bdc0b4f7ee549badf07
 0x004E2456	0x004E249C	70	scan_set_contains	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x004D688E	154d24d2cf8f15fed12b16d091a734a70d216ceda6fabb0978cadb522139a2c2
 0x004E249C	0x004E26A8	524	getstr	g2/src/apollo-main/runtime/iar-dlib-gaps/iar_scanf.c	Inferred	2.2.9.22: moved from 2.2.8.4 0x004D68D4 sim 0.993	96c9ab5ee271e2a61c404712635c78a9667d9889fab61ab177076664a29e6fbe
 0x004E26A8	0x004E2784	220	dmSecHciHandler	packetcraft-cordio-dm-sec	Strong	2.2.9.22: moved from 2.2.8.4 0x004D6AE0	88b7d7fa2d5f6298cd8687db8f59d747872c29526d8272c678eba87500cff197

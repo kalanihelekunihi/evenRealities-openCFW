@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.9.22 Apollo _Scanf entry and interior-block correction",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x004E197C",
+    "end": "0x004E2456",
+    "name": "_Scanf",
+    "confidence": "Inferred",
+    "stock_sha256": "84e8b1c9b3df99e8cf3962ecf9a6bcc44ee034c1f1be7bdc0b4f7ee549badf07"
+  },
+  "review": [
+    "0x004E197C begins with the same push.w register set, 0x68-byte stack allocation, and scanner-state setup as the reviewed 2.2.8.4 _Scanf entry at 0x004D5DB4.",
+    "The formerly recorded 0x004E1F88 start begins with stack-frame access, not a function prologue; its branch at 0x004E1F90 targets 0x004E1F4A inside the same scanner body.",
+    "The function span ends at the existing 0x004E2456 next-function boundary. The interstitial 0x004E197A..0x004E197C bytes remain outside the function."
+  ],
+  "limits": [
+    "This is an entry and span correction, not full scanner pseudocode or C source.",
+    "Source-only simulator boot and hardware behavior are not established."
+  ]
+}

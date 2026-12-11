@@ -309,6 +309,11 @@ bytes. The previously maintained entries at `0x004D5E48` and
 `0x004D5E6C` candidate was interior too.
 [_Scanf entry boundary review](../../evidence/g2-apollo-scanf-entry-boundary-review.json)
 
+In 2.2.9.22, `_Scanf` starts at the matching prologue at
+`0x004E197C` and runs through `0x004E2456`. The formerly maintained
+`0x004E1F88` start is an interior loop block that branches backward.
+[2.2.9.22 `_Scanf` entry review](../../evidence/g2-apollo-22922-scanf-entry-review.json)
+
 The 2.2.8.4 `draw_letter_cb` begins at
 `0x00545810`, after two alignment bytes, and runs through
 `0x00545B70` including its data tail. Both `0x00545844` and
