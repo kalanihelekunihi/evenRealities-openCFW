@@ -1,0 +1,65 @@
+{
+  "basis": [
+    "Stock ARC associated state machine indexes action pointers at 0x335328 and state bytes at 0x335368.",
+    "The 4x4 symbolic source arrays reproduce both locked-image spans."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 80,
+    "pointer_entries": 16,
+    "state_entries": 16
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Action pseudocode and ABI require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 64,
+      "layout": "associated_actions_4x4",
+      "record3_span": [
+        208680,
+        208744
+      ],
+      "runtime_span": [
+        "0x335328",
+        "0x335368"
+      ],
+      "sha256": "7961dc7bae2724159710d12c1aa396d0faaf14150373bb687e590e245db4c06e"
+    },
+    {
+      "candidate_bytes": 16,
+      "layout": "associated_transitions_4x4",
+      "record3_span": [
+        208744,
+        208760
+      ],
+      "runtime_span": [
+        "0x335368",
+        "0x335378"
+      ],
+      "sha256": "fd0bab8b59d25d827fc6951ba4500f1980c2395d44d194b6c04b3b5c6780ab35"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
