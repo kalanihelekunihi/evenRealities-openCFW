@@ -1,0 +1,53 @@
+{
+  "basis": [
+    "Stock ARC code loads mode callbacks from 0x334ba4.",
+    "The 10x5 symbolic source table exactly reproduces all fifty locked-image words."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 200,
+    "nonzero_entries": 38,
+    "pointer_entries": 50
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_mode_callback_table.c",
+      "sha256": "6b2800c2b865feddd40efdebc2985cbf624ad69d7237b7fda04ac840f82ba95b"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Callback bodies and mode-dispatch pseudocode require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 200,
+      "layout": "mode_callback_pointer_10x5",
+      "nonzero_entries": 38,
+      "record3_span": [
+        206756,
+        206956
+      ],
+      "runtime_span": [
+        "0x334ba4",
+        "0x334c6c"
+      ],
+      "sha256": "2c6b60d33eb582c58235017c4fd690d89a2d6ad3ddf2d7561a9c17575e359459"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
