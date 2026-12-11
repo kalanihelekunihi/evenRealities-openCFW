@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Noncanonical discovery draft 034 clarifying Apollo boot pointer windows and later bounded codec model routes",
+  "artifacts": {
+    "producer": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/034/reproduce.py",
+      "sha256": "96a2821be1d1933060edff2a259fadd73ed5855abec1bbad03d2fe00b37109d0"
+    },
+    "mechanical_audit": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/034/audit.py",
+      "sha256": "f6d1c94432e87370b7d5f5fad6aad5720462474f6513eda90a0757b9aa200a4f"
+    },
+    "candidate": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/034/discovery-draft.jsonl",
+      "sha256": "fa9fae859c75074892f4217ba84ab72aec319ce822f84fbe79e80e4237affa5e"
+    },
+    "receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/034/receipt.json",
+      "sha256": "281ca940909489bae97bbfe49ac137894f2776192a61b775d849b7144a3a10e5"
+    }
+  },
+  "counts": {
+    "payload_rows": 6,
+    "unresolved_items": 7,
+    "new_evidence_pins": 7,
+    "non_target_payload_rows_unchanged_except_revision_and_predecessor": 4
+  },
+  "limits": [
+    "The mechanical audit is not an independent reviewer or authenticated coordinator registry entry.",
+    "The revision clarifies stale wording but does not close nested image discovery, physical routes or G1.",
+    "The workflow state does not select this candidate as canonical."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
