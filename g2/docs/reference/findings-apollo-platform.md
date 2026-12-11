@@ -564,6 +564,13 @@ In the 2.2.10.10 FreeType hdmx pair,
 The maintained table now has two disjoint stock-hashed ranges.
 [2.2.10.10 FreeType hdmx boundary review](../../evidence/g2-apollo-221010-freetype-hdmx-boundary-review.json)
 
+The 2.2.10.10 AppDb neighbor row
+`0x00482684..0x004828D8` contains two functions. The second starts
+at `0x0048278C` after the first return and ends before
+`_AppDbUpdateNVM`. Both ranges match stock bytes; the long trailing
+data interval still needs finer classification.
+[2.2.10.10 AppDb neighbor boundary review](../../evidence/g2-apollo-221010-appdb-neighbor-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
