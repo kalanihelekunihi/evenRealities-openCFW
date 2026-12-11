@@ -1,0 +1,72 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 3,
+    "candidate_code_bytes_per_view": 390
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    }
+  },
+  "limits": [
+    "These are candidate code extents from contiguous ARC decoding and checked return paths; full pseudocode and runtime paths remain unreviewed.",
+    "All three routines contain checked returns; the first also returns at 0x314d44 and 0x314d80.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 122,
+      "instruction_count": 46,
+      "record3_span": [
+        76056,
+        76178
+      ],
+      "return_address": "0x314d5c",
+      "runtime_span": [
+        "0x314d18",
+        "0x314d92"
+      ],
+      "sha256": "e0a1b915f4651d9f9257f0c9524ad78cf0f19ec60050c9784560f7408759e226"
+    },
+    {
+      "candidate_bytes": 34,
+      "instruction_count": 11,
+      "record3_span": [
+        76180,
+        76214
+      ],
+      "return_address": "0x314db4",
+      "runtime_span": [
+        "0x314d94",
+        "0x314db6"
+      ],
+      "sha256": "5d84c4fca4bb04f16114ec6be83988fe87447a0aa85bd8844a0e8d1fe06a458f"
+    },
+    {
+      "candidate_bytes": 234,
+      "instruction_count": 86,
+      "record3_span": [
+        76216,
+        76450
+      ],
+      "return_address": "0x314ea0",
+      "runtime_span": [
+        "0x314db8",
+        "0x314ea2"
+      ],
+      "sha256": "50051f14285291fd5d78ac026d28ecb5fd180f72bd1496fb7b6b7eeab4ec9e0d"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
