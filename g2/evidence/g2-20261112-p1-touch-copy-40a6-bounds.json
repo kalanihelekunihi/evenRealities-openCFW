@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Observed RAM-to-RAM bounds for touch byte-copy callsite 0x40A6",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "flash_image": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+    "base": "0x3300",
+    "bytes": 34432,
+    "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+  },
+  "caller": {
+    "address": "0x3B5A",
+    "target": "touch_gesture_state_machine at 0x4070",
+    "argument_r0_literal_address": "0x3C68",
+    "argument_r0_value": "0x20000940",
+    "instruction": {
+      "address": "0x3B5A",
+      "mnemonic": "bl",
+      "operands": "#0x4070"
+    }
+  },
+  "copy": {
+    "callsite": "0x40A6",
+    "callee": "0xAA2C",
+    "length": 8,
+    "source_runtime_span": [
+      "0x2000094C",
+      "0x20000954"
+    ],
+    "destination_runtime_span": [
+      "0x20000944",
+      "0x2000094C"
+    ],
+    "source_expression": "incoming r0 + 12",
+    "destination_expression": "incoming r0 + 4",
+    "instructions": [
+      {
+        "address": "0x407A",
+        "mnemonic": "movs",
+        "operands": "r4, r0"
+      },
+      {
+        "address": "0x409A",
+        "mnemonic": "adds",
+        "operands": "r0, r4, #4"
+      },
+      {
+        "address": "0x409C",
+        "mnemonic": "movs",
+        "operands": "r3, #0xc"
+      },
+      {
+        "address": "0x409E",
+        "mnemonic": "mov",
+        "operands": "sb, r3"
+      },
+      {
+        "address": "0x40A0",
+        "mnemonic": "add",
+        "operands": "sb, r4"
+      },
+      {
+        "address": "0x40A2",
+        "mnemonic": "movs",
+        "operands": "r2, #8"
+      },
+      {
+        "address": "0x40A4",
+        "mnemonic": "mov",
+        "operands": "r1, sb"
+      },
+      {
+        "address": "0x40A6",
+        "mnemonic": "bl",
+        "operands": "#0xaa2c"
+      }
+    ]
+  },
+  "review": [
+    "The report-builder literal at 0x3C68 supplies the state-machine r0 value on the direct call at 0x3B5A.",
+    "The state machine saves r0 in r4 after a null check; the copy uses r4+12 as source, r4+4 as destination, and constant length eight.",
+    "The resolved source and destination are adjacent non-overlapping RAM intervals on this path."
+  ],
+  "limits": [
+    "This is a bounded direct-caller path; other indirect callers and state aliases are not excluded.",
+    "No whole-touch nested-image discovery or G1 admission claim."
+  ]
+}
