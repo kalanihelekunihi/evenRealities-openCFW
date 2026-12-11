@@ -9713,7 +9713,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x006167AC	0x006167F0	68	tt_face_load_fpgm	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613ABC	b4b0ca194950cd22c406844270f71fb2a9ed1c8ad4bb47bf91a0d9d87c9dc54d
 0x006167F4	0x00616838	68	tt_face_load_prep	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613B04	1f7e03a2e2861c7726e74bb349609d157d20df1773d1a2af323f9376d79e7369
 0x00616838	0x0061693C	260	tt_face_load_hdmx	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613B48	25b061e4b30ffa9354640f562701f409df72429f92c34f9774067176096108dc
-0x0061697E	0x006169A0	34	tt_face_free_hdmx	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: noc1010 normalized-equal from 2.2.9.22 0x00613C8C	9fdd6d75828e15f4d119389997623943e5f406d4943f719c18fffe3bb501fd02
+0x0061697E	0x0061699E	32	tt_face_free_hdmx	FreeType 2.9.1 ttpload.c	Inferred	2.2.10.10: corrected through pop return before device-metrics prologue	7ca20dd248577d835b9873c18f6c8bf6c95fa012fc62fcead99f4fefdb2e377f
+0x0061699E	0x006169DC	62	tt_face_get_device_metrics	FreeType 2.9.1 ttpload.c	Strong	2.2.10.10: reviewed separate device-metrics entry, BX LR, and alignment tail	edf3b9d0049b0f25981e118425726ef4ebd1a047eb04ebac9dd3f15880865e0f
 0x006169DC	0x00616D20	836	UX_BatterySyncHandler	g2-ux-battery-sync	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00613CEC	e814874fffaa2e0ff91209f8a79165e5ed2fbb09784833a3caad59da2bbd6705
 0x00616D74	0x006170DC	872	UX_LocalProductionSyncHandler	g2-ux-production	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x00614084	335392eb996c1d18206c9c211fa7010932b027e1e6f0b28e3da32296f07c5e24
 0x006170DC	0x00617130	84	UX_SettingsCommonDataHandler	g2-ux-settings	Inferred	2.2.10.10: reviewed removed row, found from 2.2.9.22 0x006143EC	35232edbb9825f5a496ffbef86159777f7126a26a409c8dc5daf65432a573d20

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "Disjoint FreeType hdmx release and device-metrics entries in stock 2.2.10.10",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "before": {
+    "start": "0x0061697E",
+    "end": "0x006169A0",
+    "name": "tt_face_free_hdmx"
+  },
+  "after": [
+    {
+      "start": "0x0061697E",
+      "end": "0x0061699E",
+      "name": "tt_face_free_hdmx",
+      "stock_sha256": "7ca20dd248577d835b9873c18f6c8bf6c95fa012fc62fcead99f4fefdb2e377f"
+    },
+    {
+      "start": "0x0061699E",
+      "end": "0x006169DC",
+      "name": "tt_face_get_device_metrics",
+      "stock_sha256": "edf3b9d0049b0f25981e118425726ef4ebd1a047eb04ebac9dd3f15880865e0f"
+    }
+  ],
+  "review": [
+    "tt_face_free_hdmx returns with pop {r0,r4,r5,pc} at 0x0061699C and ends at 0x0061699E. The former maintained end at 0x006169A0 included the first two bytes of the next push.",
+    "tt_face_get_device_metrics begins at 0x0061699E with push {r4,r5,r6,r7}; it scans per-device metrics and returns with BX LR at 0x006169D8.",
+    "Two alignment bytes at 0x006169DA..0x006169DC precede the next maintained function."
+  ],
+  "limits": [
+    "Function names follow FreeType 2.9.1 lineage and the prior-release mapping.",
+    "This local correction does not establish whole-image function or pseudocode completeness."
+  ]
+}

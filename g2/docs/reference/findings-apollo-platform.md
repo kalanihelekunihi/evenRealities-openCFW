@@ -557,6 +557,13 @@ stock-hashed span through the next reviewed entry. Additional leaf
 discovery still requires cross-reference review.
 [2.2.10.10 conversation UI boundary review](../../evidence/g2-apollo-221010-conversation-ui-boundary-review.json)
 
+In the 2.2.10.10 FreeType hdmx pair,
+`tt_face_free_hdmx` ends at `0x0061699E` after its pop return.
+`tt_face_get_device_metrics` starts there, returns at
+`0x006169D8`, and has two alignment bytes before the next function.
+The maintained table now has two disjoint stock-hashed ranges.
+[2.2.10.10 FreeType hdmx boundary review](../../evidence/g2-apollo-221010-freetype-hdmx-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
