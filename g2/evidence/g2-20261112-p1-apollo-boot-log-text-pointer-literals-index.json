@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Additional aligned Apollo boot literal pointers to locked NUL-terminated text containing control characters",
+  "extends": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-text-pointer-literals-index.json",
+    "sha256": "c6f5705822351870c2d0b84f3b3b2894da2a540b8d8e0f40cf5a50016d948da9"
+  },
+  "artifacts": {
+    "audit_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-text-literal-pointers-002/001/audit.py",
+      "sha256": "99c702fc45af30571aff738fb070633fdf68f1e1a251049a4aa117eea8f4f56c"
+    },
+    "audit_report": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-text-literal-pointers-002/001/report.json",
+      "sha256": "8d2328547279e835649396cb465459fcf2b393df68196cb9c8e071a470afbc32"
+    }
+  },
+  "counts": {
+    "remaining_aligned_non_thumb_windows_examined": 189,
+    "additional_text_pointer_literal_words": 90,
+    "distinct_locked_text_targets": 88,
+    "direct_pc_relative_loads": 95,
+    "aligned_non_thumb_windows_still_unclassified_by_text_audits": 99
+  },
+  "interpretation": "The 90 additional source words are re-decoded direct Thumb LDR literals targeting NUL-terminated ASCII text with newline, tab or carriage return. The report pins the exact source, target, string hash, preview and load references. Most examples are littlefs log format strings.",
+  "limits": [
+    "The historical instruction ledger seeded the load search. Re-decoding does not establish all runtime paths or other uses of the target bytes.",
+    "Ninety-nine aligned even-valued windows, 57 aligned Thumb-bit windows and vector or transformed candidates remain outside these text audits.",
+    "No canonical pointer accounting edit, complete image discovery or G1 admission."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
