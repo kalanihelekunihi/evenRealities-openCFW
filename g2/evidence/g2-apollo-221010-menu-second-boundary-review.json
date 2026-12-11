@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "Two function boundaries within the 2.2.10.10 menu row 0x00467C54..0x00468304",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "former_row": {
+    "start": "0x00467C54",
+    "end": "0x00468304",
+    "name": "FUN_004678d4"
+  },
+  "spans": [
+    {
+      "start": "0x00467C54",
+      "end": "0x00467EB4",
+      "return_at": "0x00467E76",
+      "stock_sha256": "d257fbac95521c1b7a00ab0671d00b0734051687e649b1075450932baff75650"
+    },
+    {
+      "start": "0x00467EB4",
+      "end": "0x00468304",
+      "return_at": "0x004682FA",
+      "stock_sha256": "3014670f8f5cd57725203704aadfe2dee98f8eca71176e7da4cc0bcbd95b8f29"
+    }
+  ],
+  "review": [
+    "0x00467C54 begins with a multi-register push and returns at 0x00467E76. Bytes through 0x00467EB4 include its following aligned literal/data tail.",
+    "0x00467EB4 begins with its own multi-register push and stack allocation and returns at 0x004682FA. The bytes through the next prologue at 0x00468304 remain in its span.",
+    "The heuristic port identified 0x00467EB4 as a start, but the old-address-derived FUN_004678d4 label does not establish its semantics."
+  ],
+  "limits": [
+    "Address-derived names remain unverified.",
+    "This local boundary correction does not establish whole-image function or pseudocode completeness."
+  ]
+}

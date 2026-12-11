@@ -438,6 +438,11 @@ bound six stock-hashed ranges, with intervening literal data retained
 inside the appropriate ranges. Their semantics remain unverified.
 [2.2.10.10 menu-adjacent boundary review](../../evidence/g2-apollo-221010-menu-adjacent-boundary-review.json)
 
+Another 2.2.10.10 menu row at `0x00467C54..0x00468304` contained
+two functions. The second starts at `0x00467EB4`; both now have
+separate stock-hashed spans that retain their trailing data.
+[2.2.10.10 second menu boundary review](../../evidence/g2-apollo-221010-menu-second-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

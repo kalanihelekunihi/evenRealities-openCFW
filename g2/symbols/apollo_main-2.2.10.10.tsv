@@ -1218,7 +1218,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004671D8	0x0046734C	372	menu_key_event_send	g2/src/apollo-main/ui/a-09-menu-page/menu_page_ui.c	Inferred	2.2.10.10: changed from 2.2.9.22 0x00466E58 sim 0.954	479653c8937224a8166b7ff9aa6c6c24e6a9d9fa8a94771abc82d72521cbe3e9
 0x0046734C	0x0046774A	1022	Menu_ReflashEventHandler	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x00466FCC sim 0.991	29ddff8ae1d670c26c16a24837864160486c2897d3b5261e241910bf03b1ca61
 0x0046774A	0x00467C54	1290	Menu_ui_event_handler	g2-menu-page	Inferred	2.2.10.10: changed from 2.2.9.22 0x004673CA sim 0.983	6c2f75712d81bb188b3f6e97d96c709e606502c1f7702d711d86da9bf54c76ee
-0x00467C54	0x00468304	1712	FUN_004678d4		Inferred	2.2.10.10: remap.tsv from 2.2.9.22 0x004678D4	7e563b8d33c152c9a7d114933bb0903039d9cefa309e0eb2471c0f8402c79925
+0x00467C54	0x00467EB4	608	FUN_00467c54		Unverified	2.2.10.10: separate menu function prologue and return reviewed; data tail retained	d257fbac95521c1b7a00ab0671d00b0734051687e649b1075450932baff75650
+0x00467EB4	0x00468304	1104	FUN_00467eb4		Unverified	2.2.10.10: separate menu function prologue and return reviewed; data tail retained	3014670f8f5cd57725203704aadfe2dee98f8eca71176e7da4cc0bcbd95b8f29
 0x00468304	0x0046830C	8	menu_rubber_band_anim_exec_cb	g2/src/apollo-main/ui/a-08-menu-page/menu_page.c	Strong	2.2.10.10: moved from 2.2.9.22 0x00467F84	774ec8e85055e22e1e23b7959a83d67c84b6c5a39fa7552b44fbb2c8a58195ec
 0x00468414	0x0046892C	1304	FUN_00468414		Unverified	2.2.10.10: added (new-body)	8c71855f1cb534208da8b09366f0eb0b752d7ca793804c806e8177979667b949
 0x0046894E	0x00468C0C	702	FUN_0046894e		Unverified	2.2.10.10: added (new-body)	842e30283a1a379582e4ae4d098c8e46e3cdf69213273a614f68a82859f1a3be
