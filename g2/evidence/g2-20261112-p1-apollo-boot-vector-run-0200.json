@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa",
+  "scope": "Bounded triage of 23 Apollo bootloader pointer-pattern windows immediately after the pointer sweep's vector partition",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "bytes": 148599,
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "observations": {
+    "raw_span": [512, 604],
+    "word_count": 23,
+    "each_word": "0x00432939",
+    "thumb_target": "0x00432938",
+    "preceding_words_at_0x1F0_0x1F4_0x1F8_0x1FC": "0x00432939",
+    "first_following_word_at_0x25C": "0x00000000",
+    "following_zero_span": [604, 1024],
+    "prior_sweep_windows": 23,
+    "prior_sweep_source_partition": "unknown_code_data_or_literals",
+    "interpretation": "These 23 windows are a contiguous repeated-handler run adjoining vector-shaped words, not 23 independent embedded-image leads. The raw pattern alone does not prove the exact vector table extent or runtime VTOR mapping."
+  },
+  "prior_sweep": {
+    "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-apollo-boot-nested-image-pointer-triage-001/002/report.json",
+    "sha256": "fdea276f2c2b85fbc84be6ff74737256ab1ef1ea6d81f35e931bafeb25a3b5a1"
+  },
+  "limits": [
+    "No canonical pointer-window reclassification or complete bootloader reference sweep is made here.",
+    "A repeated valid Thumb pointer is not by itself proof of an active vector slot; computed references, aliases and other nested programs remain unresolved.",
+    "G1 remains not_run."
+  ],
+  "status": {"canonical_admission": "none", "g1": "not_run"}
+}
