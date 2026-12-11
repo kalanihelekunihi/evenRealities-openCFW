@@ -630,6 +630,12 @@ addresses in those spans are interior code or post-return data positions;
 the latter bytes still need full data typing.
 [Long handler interior-candidate review](../../evidence/g2-apollo-221010-long-handler-interior-review.json)
 
+The heuristic split of 2.2.10.10 `navigation_data_handler` at
+`0x005A27A4` lands on a call inside the handler. Its return is at
+`0x005A34E6`; the next maintained leaf entry is `0x005A3580` after
+post-return data that can resemble Thumb instructions when decoded linearly.
+[Navigation data-handler split review](../../evidence/g2-apollo-221010-navigation-data-handler-split-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

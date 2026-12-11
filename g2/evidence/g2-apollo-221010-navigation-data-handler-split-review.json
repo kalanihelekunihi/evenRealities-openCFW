@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "scope": "Navigation data-handler heuristic split in stock 2.2.10.10",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "maintained_row": {
+    "start": "0x005A2348",
+    "end": "0x005A3580",
+    "name": "navigation_data_handler",
+    "stock_sha256": "390f92e0356bd446a1e26d0f5697e374a31a31e3be0bea66dbce45d8cead642d"
+  },
+  "heuristic_candidate": "0x005A27A4",
+  "candidate_instruction": "bl #0x45D364",
+  "reviewed_terminal_return": "0x005A34E6",
+  "next_maintained_row": {
+    "start": "0x005A3580",
+    "end": "0x005A367E",
+    "name": "navigation_icon_name_for_code",
+    "stock_sha256": "5d7f69d0d0aa28ecb7b6a33a5461d8f674403c92cecd5e6340194a32aa78728e"
+  },
+  "finding": "The heuristic split at 0x005A27A4 is on a call inside the navigation handler, before its terminal pop to PC. The maintained end at 0x005A3580 is the next identified leaf entry (cmp r0, #1). Bytes between the return and next entry include data that decodes to plausible but spurious Thumb instructions, so linear push detection is insufficient to subdivide this interval.",
+  "limits": [
+    "The complete post-return table/data structure is not typed here.",
+    "Name and full function semantics remain inferred; this review only rejects the heuristic interior split."
+  ]
+}
