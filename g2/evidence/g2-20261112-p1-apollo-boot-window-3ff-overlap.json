@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Raw 0x3FF unaligned pointer-pattern hit across zero prefix and Thumb instruction bytes",
+  "locked_payload_sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5",
+  "source_raw_offset": 1023,
+  "source_runtime_address": "0x004103FF",
+  "heuristic_word_hex": "0x00428100",
+  "window_bytes_hex": "00814200",
+  "prefix_bytes_hex": "00000000",
+  "instructions": [
+    {
+      "address": "0x00410400",
+      "bytes_hex": "8142",
+      "mnemonic": "cmp",
+      "operands": "r1, r0"
+    },
+    {
+      "address": "0x00410402",
+      "bytes_hex": "00d3",
+      "mnemonic": "blo",
+      "operands": "#0x410406"
+    }
+  ],
+  "limits": [
+    "The four-byte sliding-window value is a cross-boundary overlap, not an aligned pointer word at raw 0x3FF.",
+    "This local classification does not resolve other bootloader byte roles or nested-image discovery."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
