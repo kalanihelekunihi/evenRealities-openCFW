@@ -245,6 +245,12 @@ starts were interior instructions, including two second halfwords
 of 32-bit Thumb instructions. Both semantic names remain inferred.
 [2.2.9.22 OTA and SMP span review](../../evidence/g2-apollo-22922-ota-smp-span-review.json)
 
+The 2.2.9.22 `_otaRxNextPacketTimeout` callback begins at its push
+prologue at `0x0049BBD8` and ends at `0x0049BC40`. The maintained
+`0x0049BBE8` start was interior logging setup, also falsely matched
+to a two-byte `atoi` candidate.
+[2.2.9.22 OTA timeout entry review](../../evidence/g2-apollo-22922-ota-timeout-entry-review.json)
+
 The broad PMIC callback region beginning at `0x005160C2` in
 2.2.7.14 resolves into five functions separated by two alignment
 gaps. The corresponding 2.2.8.4 starts are

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "Stock 2.2.9.22 Apollo OTA next-packet timeout callback entry",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "function": {
+    "start": "0x0049BBD8",
+    "end": "0x0049BC40",
+    "name": "_otaRxNextPacketTimeout",
+    "confidence": "Inferred",
+    "stock_sha256": "d521c309a4ef0217efcf841a2fb3a33ef9893b901a402e4d6bfd8bedb23bbf41"
+  },
+  "review": [
+    "0x0049BBD8 begins with the push and logging branch pattern of the 2.2.8.4 _otaRxNextPacketTimeout callback at 0x0048F494. The new body returns at 0x0049BC3E.",
+    "The maintained 0x0049BBE8 start is a movs and stack store inside the logging setup. A duplicate two-byte atoi candidate there was false.",
+    "Two alignment bytes at 0x0049BBD6..0x0049BBD8 remain outside the callback span."
+  ],
+  "limits": [
+    "The changed callback body requires complete semantic and pseudocode review.",
+    "This boundary correction does not establish complete C source, simulator boot, or hardware behavior."
+  ]
+}

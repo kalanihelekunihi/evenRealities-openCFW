@@ -2296,8 +2296,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0049BA80	0x0049BBC4	324	iar_stoulx	g2/src/apollo-main/runtime/a-12-iar-dlib/iar_dlib_a12.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0048F33C sim 0.992	15b29f626b3d12a4cceb7570b8555c5822f88e9efde39ba72542618c225e0f37
 0x0049BBC8	0x0049BBCE	6	atol_48d86c	investigation-required-no-evidence	Strong	2.2.9.22: moved from 2.2.8.4 0x0048F484	981b0622a350564b79dab0ac9722736711c2847e975be4a310ada260be645064
 0x0049BBD0	0x0049BBD6	6	ring_parse_uint	g2/src/apollo-main/drivers/peripherals/ring-unsigned/display_ring_unsigned_parser.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0048F48C	4bad8679f03f5018d4316731eb6873f5c6f69ba6b0ad55cbe1b167a5993aca48
-0x0049BBE8	0x0049BBEA	2	atoi_48d868	investigation-required-no-evidence	Strong	2.2.9.22: moved-ref from 2.2.8.4 0x0048F480	f705d7dda431c792f308e8fe73a5aa4123965d538d6e9645819fbc4009e619f4
-0x0049BBE8	0x0049BC40	88	_otaRxNextPacketTimeout	ota_transport.c	Inferred	2.2.9.22: changed from 2.2.8.4 0x0048F494 sim 0.839	4513fd74efd0659884af0284591a94780c393313ebd95d4fc3966a8964289308
+0x0049BBD8	0x0049BC40	104	_otaRxNextPacketTimeout	ota_transport.c	Inferred	2.2.9.22: reviewed timeout prologue at 0x0049BBD8; 0x0049BBE8 is interior logging setup	d521c309a4ef0217efcf841a2fb3a33ef9893b901a402e4d6bfd8bedb23bbf41
 0x0049BC40	0x0049BD66	294	FUN_0049bc40		Unverified	2.2.9.22: added (new-body)	244091c1f51691cba50d872ea69d290fd2e37b624e85c044cfbd432febc925c8
 0x0049BD66	0x0049C1B8	1106	OTA_ReceivePacket	g2-ota-transport	Inferred	2.2.9.22: changed from 2.2.8.4 0x0048F4F0 sim 0.870	401c551b0f083790a471463e5330fedd86b0d870bab23c8ae801f172cc74e79e
 0x0049C1B8	0x0049C422	618	OTA_SendPacket	g2-ota-transport	Strong	2.2.9.22: changed-const from 2.2.8.4 0x0048FA58 sim 0.992	2ed493e3cf8208a0660f558de34939e7f9161b67dc7aca1896dbd2b32a177339
