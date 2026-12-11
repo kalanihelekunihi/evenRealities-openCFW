@@ -393,6 +393,14 @@ The previously omitted connection-state span at
 recorded separately; adjacent changed functions still need review.
 [2.2.9.22 BLE connection gap review](../../evidence/g2-apollo-22922-ble-diag-connection-gap-review.json)
 
+The adjacent changed reset-report and connection-start bodies retain
+their prior BLE diagnostic call and state-update patterns. The former
+had been mislabeled as a GPIO interrupt. The connection-failure
+aggregate at `0x004CC3A6..0x004CC480` contains two functions,
+separated by a return and new prologue at `0x004CC46C`. Their
+behavioral names remain inferred pending complete semantic review.
+[2.2.9.22 BLE connection change review](../../evidence/g2-apollo-22922-ble-diag-connect-change-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`

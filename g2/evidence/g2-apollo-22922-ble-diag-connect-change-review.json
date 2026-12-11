@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "scope": "Four changed stock 2.2.9.22 BLE diagnostic reset and connection functions",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x004CBFC0",
+      "end": "0x004CC00C",
+      "name": "ble_diag_reset_report",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004B9C76 sim 0.486",
+      "stock_sha256": "265a9ad8b6ba3904223771dadab5a139f0a523a3b4aa1e65214d5f841bb478c9"
+    },
+    {
+      "start": "0x004CC1C0",
+      "end": "0x004CC214",
+      "name": "ble_diag_connect_start",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004B9D98 sim 0.814",
+      "stock_sha256": "fde2c1bfd8292850cd0e00848376d7a2b74f548668ba55f06e4f2c38982e4e77"
+    },
+    {
+      "start": "0x004CC3A6",
+      "end": "0x004CC46C",
+      "name": "ble_diag_connect_fail_state",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004B9F66 sim 0.861",
+      "stock_sha256": "f950fba42f33bdb2a77219566707115c8ce0b5a39d32695ad059bd0cefb2c165"
+    },
+    {
+      "start": "0x004CC46C",
+      "end": "0x004CC480",
+      "name": "ble_diag_connect_fail",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x004BA01E sim 0.900",
+      "stock_sha256": "a8fa01d492f4faf44a4a35cd1a3c8eea1c39dfb569fadb2e1e34b938e596f01f"
+    }
+  ],
+  "review": [
+    "The row at 0x004CBFC0 was labeled GPIO0_607F_IRQHandler, but disassembly begins with the same two BLE diagnostic call arguments as the 2.2.8.4 reset-report function, then adds further reporting logic. Its semantic name remains inferred.",
+    "The changed connection-start function at 0x004CC1C0 retains the same indexed state updates as its 2.2.8.4 counterpart and adds a conditional call to 0x004CC3A6.",
+    "The maintained 0x004CC3A6..0x004CC480 aggregate contains two functions: the first returns at 0x004CC468 and the second has a new push prologue at 0x004CC46C, calls the first, and returns at 0x004CC47E."
+  ],
+  "limits": [
+    "Names of changed bodies are inferred from adjacent-release control flow and require complete semantic review.",
+    "This boundary correction does not establish complete pseudocode or C source, source-only simulator boot, or hardware behavior."
+  ]
+}
