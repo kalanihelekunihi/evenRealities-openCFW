@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "discovery-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/060/discovery-draft.jsonl",
+      "sha256": "440616e356aa31bc31b6a5fc54cc0212c644a1aa7dd90e88be50d686395ec192"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/060/receipt.json",
+      "sha256": "567aa031d0fb169e23945e5d725621a094ccbf6a7317094bc68c29a744708bbc"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-discovery-draft-001/060/reproduce.py",
+      "sha256": "9addd004245f89d3c25a77bb66bf0ed3c63a0589dd26e0933351e04257c9bc20"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "new_ble_evidence_pins": 16,
+    "payload_rows": 6,
+    "unresolved_items": 7
+  },
+  "limits": [
+    "Mechanical audit is not independent review.",
+    "No complete record-3 coverage, canonical discovery reconciliation or G1 receipt."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical discovery draft 060 pins seven EM9305 code candidate units and bounded table pointers.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
