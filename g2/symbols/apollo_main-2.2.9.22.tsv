@@ -3250,6 +3250,9 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x004CC13E	0x004CC1A0	98	ble_diag_em9305_update	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9D16	4a4a70bdafd0ebc28441ff3d7a71c796e0c484e488293ef3891b87ab07c8cd9b
 0x004CC1A0	0x004CC1C0	32	ble_diag_link_state_set	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9D78	f41a7c28a8e79d109fae22e42833d280b49fee95021dab44640d7c48c418e9ee
 0x004CC1C0	0x004CC214	84	FUN_004cc1c0		Unverified	2.2.9.22: added (new-body)	fde2c1bfd8292850cd0e00848376d7a2b74f548668ba55f06e4f2c38982e4e77
+0x004CC214	0x004CC254	64	ble_diag_link_open	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9DD4	d635df9ecf74f308feb56ad436af7e62aa74b47c36c055276f9ef353898ec8b5
+0x004CC254	0x004CC334	224	ble_diag_link_ready	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9E14	78d63f70d8eb35ff38535820f45ea3e9e84a30f6d581ea7e9503db42afb352e0
+0x004CC334	0x004CC3A6	114	ble_diag_count_fail	g2/src/apollo-main/ble/ble-diag/ble_diag_stats.c	Strong	2.2.9.22: moved from 2.2.8.4 0x004B9EF4	267696535eb4e80481d4234a46b29ba1451a3cae3a3fbabbccb8c5555992280b
 0x004CC3A6	0x004CC480	218	FUN_004cc3a6		Unverified	2.2.9.22: added (new-body)	20374421a0659cc7c364523cd8ba434183f37abd3e4f22b12b083bc7934ec625
 0x004CC4A0	0x004CC614	372	FUN_004cc4a0		Unverified	2.2.9.22: added (new-body)	577ad339a1c636daeb438ad83995120f6046e770be3781e4a47ace75aa6d409d
 0x004CC64A	0x004CC65A	16	APP_BleAddressGet	g2-app-ble-startup	Inferred	2.2.9.22: changed from 2.2.8.4 0x004BC2EC sim 0.571	a812808eac78b7478e887c43f0760606c4bc765e334f4e249101a28ba884c69f

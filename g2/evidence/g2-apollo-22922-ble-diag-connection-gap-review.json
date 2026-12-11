@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "Three omitted stock 2.2.9.22 Apollo BLE diagnostic connection-state function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x004CC214",
+      "end": "0x004CC254",
+      "name": "ble_diag_link_open",
+      "confidence": "Strong",
+      "prior_release_start": "0x004B9DD4",
+      "stock_sha256": "d635df9ecf74f308feb56ad436af7e62aa74b47c36c055276f9ef353898ec8b5"
+    },
+    {
+      "start": "0x004CC254",
+      "end": "0x004CC334",
+      "name": "ble_diag_link_ready",
+      "confidence": "Strong",
+      "prior_release_start": "0x004B9E14",
+      "stock_sha256": "78d63f70d8eb35ff38535820f45ea3e9e84a30f6d581ea7e9503db42afb352e0"
+    },
+    {
+      "start": "0x004CC334",
+      "end": "0x004CC3A6",
+      "name": "ble_diag_count_fail",
+      "confidence": "Strong",
+      "prior_release_start": "0x004B9EF4",
+      "stock_sha256": "267696535eb4e80481d4234a46b29ba1451a3cae3a3fbabbccb8c5555992280b"
+    }
+  ],
+  "review": [
+    "The maintained 2.2.9.22 symbol table omitted the contiguous 0x004CC214..0x004CC3A6 span.",
+    "Version-diff matching associates the three starts with separately reviewed 2.2.8.4 connection-state functions. The new stock spans and SHA-256 digests are recorded individually."
+  ],
+  "limits": [
+    "Moved is a comparative classification, not byte identity; relocated call and literal addresses differ.",
+    "The adjacent changed connection-start and connection-failure functions require semantic review.",
+    "This does not establish complete pseudocode, C-source coverage, simulator boot, or hardware behavior."
+  ]
+}

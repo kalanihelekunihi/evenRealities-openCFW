@@ -386,6 +386,13 @@ radio and link-state helpers occupy the adjacent omitted gaps through
 `0x004CC1C0`.
 [2.2.9.22 BLE radio boundary review](../../evidence/g2-apollo-22922-ble-diag-radio-boundary-review.json)
 
+The previously omitted connection-state span at
+`0x004CC214..0x004CC3A6` holds three functions mapped from
+2.2.8.4: `ble_diag_link_open`, `ble_diag_link_ready`, and
+`ble_diag_count_fail`. Their new stock spans and digests are
+recorded separately; adjacent changed functions still need review.
+[2.2.9.22 BLE connection gap review](../../evidence/g2-apollo-22922-ble-diag-connection-gap-review.json)
+
 ### 1.2 IAR runtime leaves and toolchain evidence
 
 - **Assert ABI.** IAR 10.10.2 `arm/inc/c/assert.h` calls `__aeabi_assert(expression,file,line)` when `__ICCARM__` is defined. The stock three-argument assert provider (TLSF uses `0x4D09B4`) is therefore consistent with the ordinary IAR header and needs no custom override. The GNU `__assert_func` path takes four arguments. `pre-consolidation:g2/analysis/application-iar-input-search-20261010-implementation/REPORT.md`
