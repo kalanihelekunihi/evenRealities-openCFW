@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-057/001/receipt.json",
+      "sha256": "af9eacbe196db8a7d76b0533204dacc60d1f0e8703dd279233db5d4c49ba68ac"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-057/001/classify.py",
+      "sha256": "2e98ff386675f606f3ab0c3f399b5daf684bb46b1b49dd0d128b0f2e949b9a43"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-057/001/coverage-draft.jsonl",
+      "sha256": "c838bdee8bffe457eb2cc9befc4e0be454638fe7f3a96869b5f64d774ce34267"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-nullhandler-tail.json",
+      "sha256": "2f791d5b0d8cc259d75a3133e8069089515653412e7ef716874c3a5f8b4c05e5"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-nullhandler-tail-001/001/reproduce.py",
+      "sha256": "d2635553312a857071f60be316218c2837ed79341405562ab78ff118d54db59f"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "new_code_candidate_bytes_per_view": 6,
+    "nullhandler_tail_candidates": 1,
+    "record3_code_candidate_bytes_total": 5494,
+    "rows": 365
+  },
+  "limits": [
+    "The exact prefix and relocation-aware terminal call bound a candidate NullHandler section, but do not prove the ResetCPU target implementation or device execution.",
+    "The adjacent 0x30f1cc instruction is outside this candidate section.",
+    "No canonical function review or G1 gate is claimed."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 NullHandler tail candidate evidence and two-view coverage draft 057.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,52 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "candidate": {
+    "matched_prefix_bytes": 86,
+    "name": "NullHandler",
+    "next_decoded_instruction": "0x30f1cc mov_s r3,0x80fb8c",
+    "record3_span": [
+      52592,
+      52684
+    ],
+    "relocated_tail_bytes": 6,
+    "runtime_span": [
+      "0x30f170",
+      "0x30f1cc"
+    ],
+    "stock_branch_target": "0x103f14",
+    "stock_sha256": "459c97a716b41d40d35687e43d48c0130f1937d07bcc8924ee6024e1bfb87169",
+    "tail_hex": "520d6efa55c0",
+    "vendor_relocation": {
+      "offset": "0x56",
+      "symbol": "ResetCPU",
+      "type": "R_ARC_S25W_PCREL"
+    }
+  },
+  "inputs": {
+    "prefix_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-vendor-app-entry-islands.json",
+      "sha256": "02fb459060cd6c9ab107594b4e7003d71385c0256b865bdd12552803d608748f"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "vendor_archive": {
+      "path": "third-party/local-vendor/sources/em9305-v4.6/EM9305_SDK/EM9305_EM_BLEU_SDK_v4.6/libs/app_entry/lib_app_entry.a",
+      "sha256": "77465c1663d6c0d28d2d415b256430ba47e78c4d48852100b85ced3aacc18b19"
+    },
+    "vendor_member_sha256": "d1a5cd1e24d9e7acd14cfd0dc47350b958801ff8fbd1ca73df41e511c543523a",
+    "vendor_section_sha256": "1db571658679a0fc89bcf5d6d63b3c8ea02f286b1ad6c495b5c89a3172cc674f"
+  },
+  "limits": [
+    "The exact prefix and relocation-aware terminal call bound a candidate NullHandler section, but do not prove the ResetCPU target implementation or device execution.",
+    "The adjacent 0x30f1cc instruction is outside this candidate section.",
+    "No canonical function review or G1 gate is claimed."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
