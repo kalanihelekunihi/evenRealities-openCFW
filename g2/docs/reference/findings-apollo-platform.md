@@ -569,6 +569,14 @@ request sequence. The former anonymous/`compress_log_output` labels
 are corrected across four stock releases.
 [Compressed-log output paths](../../evidence/g2-apollo-compress-log-output-paths.json)
 
+The following `0x0043D0F6..0x0043D534` region contains eleven flush
+functions in 2.2.9.22, 2.2.10.10, and genuine stock 2.3.0.24. The
+first release's aggregate was split, the second release's anonymous
+entries were given source-backed roles, and the third release's gap
+was mapped. All spans have release-specific stock hashes. The role
+correlation is inferred and does not prove byte-identical C output.
+[Compressed-log flush split](../../evidence/g2-apollo-compress-log-flush-split.json)
+
 The 2.2.10.10 power and RTC region
 `0x00487E6E..0x00488438` contains eleven separately bounded
 functions, including a small register-writing leaf at `0x00488298`.
