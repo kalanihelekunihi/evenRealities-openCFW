@@ -14,7 +14,12 @@
     "path": "g2/research/corpus/touch/ghidra/open-2026-09-29/functions-000.jsonl",
     "sha256": "a53692ad327c4d96e08047b502fcb18e34731790ae4d6651620de3797fad3330"
   },
-  "method": "At every raw byte offset modulo four nonzero, decode little-endian u32; retain odd values within [0x3300,0xB980); annotate historical body-span source membership and exact historical entry targets.",
+  "consolidated_touch_reference": {
+    "path": "g2/docs/reference/findings-touch-case.md",
+    "sha256": "0185ef9a7643a431dde6a92ba03caafff0d0b32a2cf13c5d6434fe84c15f3ab3",
+    "relevant_facts": "Runtime base 0x3300; slider config 0xB188 with word 0x00800102; base frame at ROM 0xB41C and 28-byte slot records"
+  },
+  "method": "At every raw byte offset modulo four nonzero, decode little-endian u32; retain odd values within [0x3300,0xB980); annotate historical and current symbol source membership, current Thumb instruction-byte coverage, direct PC-relative loads of crossed aligned words, and exact historical entry targets.",
   "rows": [
     {
       "raw_offset": "0x03853",
@@ -23,16 +28,23 @@
       "odd_thumb_value": "0x00005B23",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [
+        "event_dispatcher"
+      ],
+      "current_instruction_coverage_bytes": 4,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x03850",
-          "bytes_hex": "39d18423"
+          "bytes_hex": "39d18423",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x03854",
-          "bytes_hex": "5b000022"
+          "bytes_hex": "5b000022",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "current_symbol_instruction_bytes"
     },
     {
       "raw_offset": "0x05143",
@@ -43,16 +55,23 @@
       "source_historical_body_entries": [
         "000082e0"
       ],
+      "source_current_symbols": [
+        "touch_eeprom_4fe0_read_extended"
+      ],
+      "current_instruction_coverage_bytes": 4,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x05140",
-          "bytes_hex": "0093b1e7"
+          "bytes_hex": "0093b1e7",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x05144",
-          "bytes_hex": "3a000021"
+          "bytes_hex": "3a000021",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "current_symbol_instruction_bytes"
     },
     {
       "raw_offset": "0x05229",
@@ -63,16 +82,23 @@
       "source_historical_body_entries": [
         "000082e0"
       ],
+      "source_current_symbols": [
+        "touch_eeprom_4fe0_read_extended"
+      ],
+      "current_instruction_coverage_bytes": 4,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x05228",
-          "bytes_hex": "b5d13500"
+          "bytes_hex": "b5d13500",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0522C",
-          "bytes_hex": "0028ead1"
+          "bytes_hex": "0028ead1",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "current_symbol_instruction_bytes"
     },
     {
       "raw_offset": "0x05423",
@@ -83,16 +109,23 @@
       "source_historical_body_entries": [
         "00008680"
       ],
+      "source_current_symbols": [
+        "em_eeprom_extended_read_row_helper"
+      ],
+      "current_instruction_coverage_bytes": 4,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x05420",
-          "bytes_hex": "96085e43"
+          "bytes_hex": "96085e43",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x05424",
-          "bytes_hex": "b600009b"
+          "bytes_hex": "b600009b",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "current_symbol_instruction_bytes"
     },
     {
       "raw_offset": "0x06BFA",
@@ -101,16 +134,25 @@
       "odd_thumb_value": "0x00004003",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [],
+      "current_instruction_coverage_bytes": 0,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x06BF8",
-          "bytes_hex": "18000340"
+          "bytes_hex": "18000340",
+          "direct_pc_relative_loads": [
+            "0x00009E2A"
+          ]
         },
         {
           "raw_offset": "0x06BFC",
-          "bytes_hex": "00000340"
+          "bytes_hex": "00000340",
+          "direct_pc_relative_loads": [
+            "0x00009E2E"
+          ]
         }
-      ]
+      ],
+      "source_context": "crossed_direct_literal_words"
     },
     {
       "raw_offset": "0x071D5",
@@ -121,16 +163,23 @@
       "source_historical_body_entries": [
         "0000a444"
       ],
+      "source_current_symbols": [
+        "Cy_SysPm_ExecuteCallback"
+      ],
+      "current_instruction_coverage_bytes": 4,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x071D4",
-          "bytes_hex": "134bad00"
+          "bytes_hex": "134bad00",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x071D8",
-          "bytes_hex": "0022ea50"
+          "bytes_hex": "0022ea50",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "current_symbol_instruction_bytes"
     },
     {
       "raw_offset": "0x07EF9",
@@ -139,16 +188,21 @@
       "odd_thumb_value": "0x00008001",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [],
+      "current_instruction_coverage_bytes": 0,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x07EF8",
-          "bytes_hex": "02018000"
+          "bytes_hex": "02018000",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x07EFC",
-          "bytes_hex": "00600f00"
+          "bytes_hex": "00600f00",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "capsense_slider_config_word_boundary"
     },
     {
       "raw_offset": "0x0812F",
@@ -157,16 +211,21 @@
       "odd_thumb_value": "0x00005387",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [],
+      "current_instruction_coverage_bytes": 0,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0812C",
-          "bytes_hex": "00010187"
+          "bytes_hex": "00010187",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x08130",
-          "bytes_hex": "53000000"
+          "bytes_hex": "53000000",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "capsense_base_frame_28_byte_records"
     },
     {
       "raw_offset": "0x0814B",
@@ -175,16 +234,21 @@
       "odd_thumb_value": "0x00005287",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [],
+      "current_instruction_coverage_bytes": 0,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x08148",
-          "bytes_hex": "00000187"
+          "bytes_hex": "00000187",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x0814C",
-          "bytes_hex": "52000000"
+          "bytes_hex": "52000000",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "capsense_base_frame_28_byte_records"
     },
     {
       "raw_offset": "0x08167",
@@ -193,16 +257,21 @@
       "odd_thumb_value": "0x00005187",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [],
+      "current_instruction_coverage_bytes": 0,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x08164",
-          "bytes_hex": "00000187"
+          "bytes_hex": "00000187",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x08168",
-          "bytes_hex": "51000000"
+          "bytes_hex": "51000000",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "capsense_base_frame_28_byte_records"
     },
     {
       "raw_offset": "0x08183",
@@ -211,16 +280,21 @@
       "odd_thumb_value": "0x00005387",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [],
+      "current_instruction_coverage_bytes": 0,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x08180",
-          "bytes_hex": "00010187"
+          "bytes_hex": "00010187",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x08184",
-          "bytes_hex": "53000000"
+          "bytes_hex": "53000000",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "capsense_base_frame_28_byte_records"
     },
     {
       "raw_offset": "0x0819F",
@@ -229,16 +303,21 @@
       "odd_thumb_value": "0x00005287",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [],
+      "current_instruction_coverage_bytes": 0,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x0819C",
-          "bytes_hex": "00000187"
+          "bytes_hex": "00000187",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x081A0",
-          "bytes_hex": "52000000"
+          "bytes_hex": "52000000",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "capsense_base_frame_28_byte_records"
     },
     {
       "raw_offset": "0x081BB",
@@ -247,23 +326,34 @@
       "odd_thumb_value": "0x00005187",
       "target_is_historical_function_entry": false,
       "source_historical_body_entries": [],
+      "source_current_symbols": [],
+      "current_instruction_coverage_bytes": 0,
       "crossed_aligned_words": [
         {
           "raw_offset": "0x081B8",
-          "bytes_hex": "00000187"
+          "bytes_hex": "00000187",
+          "direct_pc_relative_loads": []
         },
         {
           "raw_offset": "0x081BC",
-          "bytes_hex": "51000000"
+          "bytes_hex": "51000000",
+          "direct_pc_relative_loads": []
         }
-      ]
+      ],
+      "source_context": "capsense_base_frame_28_byte_records"
     }
   ],
   "counts": {
     "unaligned_odd_in_image_windows": 13,
     "historical_function_entry_targets": 0,
     "source_in_historical_body_span": 4,
-    "six_regular_28_byte_record_windows": 6
+    "six_regular_28_byte_record_windows": 6,
+    "source_contexts": {
+      "capsense_base_frame_28_byte_records": 6,
+      "capsense_slider_config_word_boundary": 1,
+      "crossed_direct_literal_words": 1,
+      "current_symbol_instruction_bytes": 5
+    }
   },
   "regular_record_observation": {
     "raw_source_offsets": [
@@ -283,7 +373,7 @@
   },
   "limits": [
     "These are candidate windows only; aligned, encoded, computed, transformed and external references are outside this scan.",
-    "Historical function-entry absence does not prove an odd value is not executable code; the six regular records require consumer analysis.",
+    "Source contexts explain these shifted values but do not prove absence of other consumers; the frame-record consumer bounds remain open.",
     "No nested-image exclusion, transfer-route closure, canonical admission or G1 claim."
   ]
 }
