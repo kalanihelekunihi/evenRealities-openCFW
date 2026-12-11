@@ -1,0 +1,219 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "-M",
+      "dsp",
+      "--adjust-vma=0x302400",
+      "--start-address=0x333e4c",
+      "--stop-address=0x333e9a",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "Branch and call targets are disassembler observations, not independently reviewed behavior.",
+    "DSP opcode class resolves the decoder warning at 0x333e86 but does not establish full behavioral semantics.",
+    "Indirect callback targets and candidate function semantics remain unresolved.",
+    "Runtime selection, canonical admission, and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x333e4c",
+        "bytes": "e4c3",
+        "instruction": "enter_s\t[r13-r14,fp,blink]"
+      },
+      {
+        "address": "0x333e4e",
+        "bytes": "ba0a2fee",
+        "instruction": "bl.d\t-146760\t;0x310104"
+      },
+      {
+        "address": "0x333e52",
+        "bytes": "a1c1",
+        "instruction": "sub_s\tsp,sp,0x4"
+      },
+      {
+        "address": "0x333e54",
+        "bytes": "cb458000f419",
+        "instruction": "mov_s\tr13,0x8019f4"
+      },
+      {
+        "address": "0x333e5a",
+        "bytes": "9a0a2fee",
+        "instruction": "bl.d\t-146792\t;0x3100f0"
+      },
+      {
+        "address": "0x333e5e",
+        "bytes": "2085",
+        "instruction": "ld_s\tr1,[r13,0]"
+      },
+      {
+        "address": "0x333e60",
+        "bytes": "1d08d402",
+        "instruction": "brlo.nt\tr0,0xb,28\t;0x333e7c"
+      },
+      {
+        "address": "0x333e64",
+        "bytes": "45288e02",
+        "instruction": "divu\tr14,r0,0xa"
+      },
+      {
+        "address": "0x333e68",
+        "bytes": "520b2fee",
+        "instruction": "bl.d\t-146608\t;0x3101b8"
+      },
+      {
+        "address": "0x333e6c",
+        "bytes": "5a268012",
+        "instruction": "mpy\tr0,r14,0xa"
+      },
+      {
+        "address": "0x333e70",
+        "bytes": "2085",
+        "instruction": "ld_s\tr1,[r13,0]"
+      },
+      {
+        "address": "0x333e72",
+        "bytes": "3860",
+        "instruction": "add_s\tr0,r0,r1"
+      },
+      {
+        "address": "0x333e74",
+        "bytes": "00a5",
+        "instruction": "st_s\tr0,[r13,0]"
+      },
+      {
+        "address": "0x333e76",
+        "bytes": "b60c2ff0",
+        "instruction": "bl.d\t-129868\t;0x314328"
+      },
+      {
+        "address": "0x333e7a",
+        "bytes": "c140",
+        "instruction": "mov_s\tr0,r14"
+      },
+      {
+        "address": "0x333e7c",
+        "bytes": "260c2ff0",
+        "instruction": "bl.d\t-130012\t;0x3142a0"
+      },
+      {
+        "address": "0x333e80",
+        "bytes": "4024c030",
+        "instruction": "add\tr0,sp,0x3"
+      },
+      {
+        "address": "0x333e84",
+        "bytes": "0ae8",
+        "instruction": "breq_s\tr0,0,20\t;0x333e98"
+      },
+      {
+        "address": "0x333e86",
+        "bytes": "1c30800f00001027",
+        "instruction": "mpywhl\tr0,r0,0x2710"
+      },
+      {
+        "address": "0x333e8e",
+        "bytes": "c3413300c43d",
+        "instruction": "mov_s\tr1,0x333dc4"
+      },
+      {
+        "address": "0x333e94",
+        "bytes": "2e0b0fee",
+        "instruction": "bl\t-146644\t;0x3101c0"
+      },
+      {
+        "address": "0x333e98",
+        "bytes": "c4c7",
+        "instruction": "leave_s\t[r13-r14,fp,blink,pcl]"
+      }
+    ],
+    "candidate_code_bytes": 78,
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3e4c-candidate-001/001/routine.objdump.txt",
+      "sha256": "99008cd78d144dabf92cecef2c9ca6a0d877d0a4a5d2dade89efaf6ccbee7a83"
+    },
+    "instruction_rows": 22,
+    "neighboring_code": {
+      "next_prologue": "0x333e9a",
+      "previous_routine_end": "0x333e4c"
+    },
+    "opcode_class_evidence": {
+      "address": "0x333e86",
+      "instruction": "mpywhl r0,r0,0x2710",
+      "selected_objdump_class": "dsp"
+    },
+    "package_span": [
+      204400,
+      204478
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x333e4e",
+        "to": "0x310104",
+        "within_candidate": false
+      },
+      {
+        "from": "0x333e5a",
+        "to": "0x3100f0",
+        "within_candidate": false
+      },
+      {
+        "from": "0x333e60",
+        "to": "0x333e7c",
+        "within_candidate": true
+      },
+      {
+        "from": "0x333e68",
+        "to": "0x3101b8",
+        "within_candidate": false
+      },
+      {
+        "from": "0x333e76",
+        "to": "0x314328",
+        "within_candidate": false
+      },
+      {
+        "from": "0x333e7c",
+        "to": "0x3142a0",
+        "within_candidate": false
+      },
+      {
+        "from": "0x333e84",
+        "to": "0x333e98",
+        "within_candidate": true
+      },
+      {
+        "from": "0x333e94",
+        "to": "0x3101c0",
+        "within_candidate": false
+      }
+    ],
+    "record3_offsets": [
+      203340,
+      203418
+    ],
+    "runtime_span": [
+      "0x333e4c",
+      "0x333e9a"
+    ],
+    "stock_sha256": "73ab5101287e19f96b22f5cf49f8d3a02e4e86fd635c54529bb9db5ec282d384"
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 0x333e4c routine immediately after INI header validator.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
