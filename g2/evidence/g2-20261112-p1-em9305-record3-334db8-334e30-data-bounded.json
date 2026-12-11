@@ -1,0 +1,69 @@
+{
+  "basis": [
+    "Stock ARC extended-advertising state machine indexes 4x6 action and state tables.",
+    "Symbolic source destinations and state bytes match both locked-image spans."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 2,
+    "candidate_data_bytes_per_view": 120,
+    "pointer_entries": 24,
+    "state_entries": 24
+  },
+  "inputs": {
+    "caller_source": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_child_32ad38.c",
+      "sha256": "f9a87a6541e919343276792f012f8901635c37b3b68502788e08f5777dc68a0e"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/initializer_lowers/init_native_ext_adv_tables_334db8.c",
+      "sha256": "4b38bc8284fe74af6274d7a7ff7697ee37500d3d57b164c737deff1870f0503b"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Action ABI and pseudocode require independent review.",
+    "Candidate data only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 96,
+      "layout": "ext_adv_actions_4x6",
+      "record3_span": [
+        207288,
+        207384
+      ],
+      "runtime_span": [
+        "0x334db8",
+        "0x334e18"
+      ],
+      "sha256": "e795487cf51ded2b9ccac4014c762bec445333546183476c196b8cbc74a466c3"
+    },
+    {
+      "candidate_bytes": 24,
+      "layout": "ext_adv_next_states_4x6",
+      "record3_span": [
+        207384,
+        207408
+      ],
+      "runtime_span": [
+        "0x334e18",
+        "0x334e30"
+      ],
+      "sha256": "37c3b4b2f89d179ae04c6c9c326210894ce69b55be26321e876422b82dba2e20"
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
