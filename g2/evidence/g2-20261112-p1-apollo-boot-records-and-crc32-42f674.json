@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Exact data partition of locked Apollo bootloader historical-code gap 0x0042F674..0x0042FF00",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "record_table": {
+    "start": "0x0042F674",
+    "end_exclusive": "0x0042FB00",
+    "bytes": 1164,
+    "sha256": "6fc9fa7cc921845e12cd3e0dfdb151730a39112e1cf692cc528a30e058222576",
+    "record_count": 97,
+    "record_stride": 12,
+    "first_word_unique": 97,
+    "first_word_min": 0,
+    "first_word_max": 200,
+    "second_word_counts": {
+      "1": 11,
+      "2": 6,
+      "3": 39,
+      "4": 41
+    },
+    "third_word_zero_count": 97,
+    "first_record": [
+      0,
+      3,
+      0
+    ],
+    "last_record": [
+      200,
+      4,
+      0
+    ],
+    "reference": {
+      "literal_word": "0x0043023C",
+      "literal_value": "0x0042F674",
+      "load_instruction": "0x004301DA LDR r0, [pc,#0x60]",
+      "count_instruction": "0x004301D8 MOVS r1,#0x61",
+      "call_instruction": "0x004301DC BL 0x00430280",
+      "consumer_stride_instruction": "0x00430378 MOVS r7,#0x0C",
+      "consumer_field_instruction": "0x00430380 LDRB r0,[r0,#4]"
+    }
+  },
+  "crc32_table": {
+    "start": "0x0042FB00",
+    "end_exclusive": "0x0042FF00",
+    "bytes": 1024,
+    "sha256": "12f3e0576d447eb37b36d82ba0c1c5481b8f0d12fdc70347ce4a076b229d4c86",
+    "word_count": 256,
+    "polynomial_reflected": "0xEDB88320",
+    "all_words_match_generated_standard_table": true,
+    "first_words": [
+      "0x00000000",
+      "0x77073096",
+      "0xEE0E612C",
+      "0x990951BA"
+    ],
+    "last_word": "0x2D02EF8D",
+    "reference": {
+      "literal_word": "0x0042E220",
+      "literal_value": "0x0042FB00",
+      "load_instruction": "0x0042E202 LDR r2,[pc,#0x1c]",
+      "index_instruction": "0x0042E208 AND r5,r5,#0xff",
+      "lookup_instruction": "0x0042E20C LDR.W r2,[r2,r5,lsl#2]",
+      "update_instruction": "0x0042E210 EORS.W r0,r2,r0,lsr#8"
+    }
+  },
+  "partition": {
+    "gap_start": "0x0042F674",
+    "gap_end_exclusive": "0x0042FF00",
+    "total_bytes": 2188,
+    "sum_of_sections": 2188
+  },
+  "limits": [
+    "The 97 records have confirmed 12-byte layout and bounded consumer fields; their domain meaning and all possible consumers remain open.",
+    "The CRC table matches the standard reflected 32-bit polynomial exactly; the decoded loop shows its use, not global runtime reachability.",
+    "This partition does not establish all bootloader bytes, G1 admission, source C, or rebuilt simulator boot."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
