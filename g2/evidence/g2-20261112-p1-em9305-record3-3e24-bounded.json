@@ -1,0 +1,146 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "argv": [
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "-D",
+      "-b",
+      "binary",
+      "-m",
+      "arc:em",
+      "-EL",
+      "--adjust-vma=0x302400",
+      "--start-address=0x333e24",
+      "--stop-address=0x333e4c",
+      "/Users/kalani/Repo/evenRealities-openCFW/g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin"
+    ],
+    "objdump_sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3",
+    "record3_sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+  },
+  "limits": [
+    "Branch and call targets are disassembler observations, not independently reviewed behavior.",
+    "Indirect callback targets and candidate function semantics remain unresolved.",
+    "Runtime selection, canonical admission, and G1 remain open."
+  ],
+  "result": {
+    "byte_checked_rows": [
+      {
+        "address": "0x333e24",
+        "bytes": "e2c2",
+        "instruction": "enter_s\t[r13,blink]"
+      },
+      {
+        "address": "0x333e26",
+        "bytes": "0845",
+        "instruction": "mov_s\tr13,r0"
+      },
+      {
+        "address": "0x333e28",
+        "bytes": "c34080007860",
+        "instruction": "mov_s\tr0,0x806078"
+      },
+      {
+        "address": "0x333e2e",
+        "bytes": "6c70",
+        "instruction": "mov_s\tr3,0"
+      },
+      {
+        "address": "0x333e30",
+        "bytes": "0a210000",
+        "instruction": "mov\tr1,r0"
+      },
+      {
+        "address": "0x333e34",
+        "bytes": "2081",
+        "instruction": "ld_s\tr1,[r1,0]"
+      },
+      {
+        "address": "0x333e36",
+        "bytes": "6042",
+        "instruction": "mov_s\tr2,r3"
+      },
+      {
+        "address": "0x333e38",
+        "bytes": "09e9",
+        "instruction": "breq_s\tr1,0,18\t;0x333e4a"
+      },
+      {
+        "address": "0x333e3a",
+        "bytes": "fd096183",
+        "instruction": "brne.d.nt\tr1,r13,-4\t;0x333e34"
+      },
+      {
+        "address": "0x333e3e",
+        "bytes": "2043",
+        "instruction": "mov_s\tr3,r1"
+      },
+      {
+        "address": "0x333e40",
+        "bytes": "a60b2ff0",
+        "instruction": "bl.d\t-130140\t;0x3141e4"
+      },
+      {
+        "address": "0x333e44",
+        "bytes": "a141",
+        "instruction": "mov_s\tr1,r13"
+      },
+      {
+        "address": "0x333e46",
+        "bytes": "0d1d0310",
+        "instruction": "stb\t0,[r13,13]"
+      },
+      {
+        "address": "0x333e4a",
+        "bytes": "c2c6",
+        "instruction": "leave_s\t[r13,blink,pcl]"
+      }
+    ],
+    "candidate_code_bytes": 40,
+    "disassembly": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3e24-candidate-001/001/routine.objdump.txt",
+      "sha256": "2e4579074e854e3991bcf00fffcd1b434a68b19db4e1e5ca2f88dd3cd4415eda"
+    },
+    "instruction_rows": 14,
+    "neighboring_code": {
+      "next_prologue": "0x333e4c",
+      "previous_routine_end": "0x333e24"
+    },
+    "package_span": [
+      204360,
+      204400
+    ],
+    "printed_direct_edges": [
+      {
+        "from": "0x333e38",
+        "to": "0x333e4a",
+        "within_candidate": true
+      },
+      {
+        "from": "0x333e3a",
+        "to": "0x333e34",
+        "within_candidate": true
+      },
+      {
+        "from": "0x333e40",
+        "to": "0x3141e4",
+        "within_candidate": false
+      }
+    ],
+    "record3_offsets": [
+      203300,
+      203340
+    ],
+    "runtime_span": [
+      "0x333e24",
+      "0x333e4c"
+    ],
+    "stock_sha256": "20981104dd67b4b8132616175461f28c60309aa219d853db1af41f5b32d23f90"
+  },
+  "schema_version": 1,
+  "scope": "Locked EM9305 record-3 0x333e24 routine immediately after INI header validator.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

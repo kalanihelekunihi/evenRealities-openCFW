@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "bounded_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record3-3e24-bounded.json",
+      "sha256": "9783866bf928cc314251a3f78067e833816d2ed98bb97accb29acc9def966840"
+    },
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-053/001/classify.py",
+      "sha256": "394174182707f57238dae6d246a20eb4b79bef24893a02a7008b679865c4c363"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-053/001/coverage-draft.jsonl",
+      "sha256": "dc87b6d7ca3831b3aa32d77b13b59d6e4756f5eadc47bbee407aeb251f6acbbc"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-053/001/receipt.json",
+      "sha256": "4ac37ce0ffb0a8bcafbf6873cb390006fb60cf2b0c72537137962db50514b874"
+    },
+    "reproduce.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3e24-candidate-001/001/reproduce.py",
+      "sha256": "b6f7e0e0349fc4c0cde3ae972fe9820b27c9ebae6700f088ba20b4eb9880cb7d"
+    },
+    "routine.objdump.txt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-record3-3e24-candidate-001/001/routine.objdump.txt",
+      "sha256": "2e4579074e854e3991bcf00fffcd1b434a68b19db4e1e5ca2f88dd3cd4415eda"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "candidate_code_bytes_per_view": 40,
+    "coverage_rows": 287,
+    "instruction_rows": 14,
+    "printed_direct_edges": 3,
+    "record3_candidate_code_bytes_total": 2604
+  },
+  "limits": [
+    "Semantics and independent classification remain open.",
+    "Complete record-3 coverage, canonical admission and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 record-3 0x333e24 routine and two-view coverage draft.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
