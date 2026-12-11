@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "Four acknowledgment commands decode contiguously to separate stock returns.",
+    "One strong ledger span is split using existing source units and stock return boundaries; no padding gaps occur."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_routine_candidates": 4,
+    "candidate_code_bytes_per_view": 208
+  },
+  "inputs": {
+    "objdump": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/tools/arc-binutils-001/prefix/bin/arc-elf32-objdump",
+      "sha256": "72e6b6472976159e135ea363dee4a1580b0921699ead22357e24503eddb0fdf3"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/qpc-scheduler/controller_init.c",
+      "sha256": "a176cb49ee611870f84e40dc379318ffc59f275146fe7536ae253293e7f74cfe"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/ble_em9305.tsv",
+      "sha256": "1b943e63bed7589b618814fd3ce8eaf8cf6f5988255e21ca169d0efdce2a3391"
+    }
+  },
+  "limits": [
+    "These are noncanonical candidate extents; whole-artifact pseudocode review and rebuilt C byte identity remain open.",
+    "G1 remains not run."
+  ],
+  "routines": [
+    {
+      "candidate_bytes": 52,
+      "instruction_count": 16,
+      "record3_span": [
+        11524,
+        11576
+      ],
+      "role": "emsys_ack_if_unlocked_cmd_305104",
+      "runtime_span": [
+        "0x305104",
+        "0x305138"
+      ],
+      "sha256": "a3e99052f76836fd3a03889a741549bbb4c22cc64aeae4aeafb4bf488c39c4cc"
+    },
+    {
+      "candidate_bytes": 52,
+      "instruction_count": 16,
+      "record3_span": [
+        11576,
+        11628
+      ],
+      "role": "emsys_ack_if_unlocked_cmd_305138",
+      "runtime_span": [
+        "0x305138",
+        "0x30516c"
+      ],
+      "sha256": "0fcbead0d487f438f26d2520fde127c272cae076c5fa3b14e89b0e20554ac254"
+    },
+    {
+      "candidate_bytes": 52,
+      "instruction_count": 16,
+      "record3_span": [
+        11628,
+        11680
+      ],
+      "role": "emsys_ack_if_unlocked_cmd_30516c",
+      "runtime_span": [
+        "0x30516c",
+        "0x3051a0"
+      ],
+      "sha256": "8a99c544c348bc604a4225170effd1428bc67488f0e0d28d1cb9f5482327955e"
+    },
+    {
+      "candidate_bytes": 52,
+      "instruction_count": 16,
+      "record3_span": [
+        11680,
+        11732
+      ],
+      "role": "emsys_ack_if_unlocked_cmd_3051a0",
+      "runtime_span": [
+        "0x3051a0",
+        "0x3051d4"
+      ],
+      "sha256": "52071d73e7bcd69ddd733e08f0f1deb98e18323a3c49f05f54c5cf00ad5228f7"
+    }
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
