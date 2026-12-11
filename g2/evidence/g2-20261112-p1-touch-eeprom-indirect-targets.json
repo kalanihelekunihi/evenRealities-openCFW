@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch EEPROM indirect BLX sites mapped to initialized provider table slots",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "provider_table_evidence": {
+    "path": "g2/evidence/g2-20261112-p1-touch-eeprom-provider-table.json",
+    "sha256": "4a621e7e60814d8f9d6628941322d74219c5a58013f2bc7e7fd0f89f7335f1c5"
+  },
+  "method": "For each historical EEPROM BLX site, identify the preceding provider-field load; bind provider pointer from EEPROM context+0x1C on the startup setup path, then read the initialized table slot from locked literal stores.",
+  "rows": [
+    {
+      "blx_site": "0x00007E56",
+      "provider_field_load": "0x00007E4A",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "b047",
+      "field_load_bytes_hex": "4e69"
+    },
+    {
+      "blx_site": "0x00007EBA",
+      "provider_field_load": "0x00007EB2",
+      "provider_offset": 44,
+      "initialized_thumb_pointer": "0x000047AB",
+      "target_entry": "0x000047AA",
+      "current_symbol_names": [
+        "touch_leaf_14aa_constant_0"
+      ],
+      "blx_bytes_hex": "b847",
+      "field_load_bytes_hex": "df6a"
+    },
+    {
+      "blx_site": "0x00007EDC",
+      "provider_field_load": "0x00007ED2",
+      "provider_offset": 28,
+      "initialized_thumb_pointer": "0x000047B1",
+      "target_entry": "0x000047B0",
+      "current_symbol_names": [
+        "touch_flash_14b0_zero_rows"
+      ],
+      "blx_bytes_hex": "c047",
+      "field_load_bytes_hex": "da69"
+    },
+    {
+      "blx_site": "0x00007EEE",
+      "provider_field_load": "0x00007EE4",
+      "provider_offset": 24,
+      "initialized_thumb_pointer": "0x00004811",
+      "target_entry": "0x00004810",
+      "current_symbol_names": [
+        "touch_flash_1510_copy_rows"
+      ],
+      "blx_bytes_hex": "a047",
+      "field_load_bytes_hex": "9c69"
+    },
+    {
+      "blx_site": "0x00007F1E",
+      "provider_field_load": "0x00007F16",
+      "provider_offset": 44,
+      "initialized_thumb_pointer": "0x000047AB",
+      "target_entry": "0x000047AA",
+      "current_symbol_names": [
+        "touch_leaf_14aa_constant_0"
+      ],
+      "blx_bytes_hex": "b847",
+      "field_load_bytes_hex": "df6a"
+    },
+    {
+      "blx_site": "0x00007F40",
+      "provider_field_load": "0x00007F36",
+      "provider_offset": 28,
+      "initialized_thumb_pointer": "0x000047B1",
+      "target_entry": "0x000047B0",
+      "current_symbol_names": [
+        "touch_flash_14b0_zero_rows"
+      ],
+      "blx_bytes_hex": "c047",
+      "field_load_bytes_hex": "da69"
+    },
+    {
+      "blx_site": "0x00007F52",
+      "provider_field_load": "0x00007F48",
+      "provider_offset": 24,
+      "initialized_thumb_pointer": "0x00004811",
+      "target_entry": "0x00004810",
+      "current_symbol_names": [
+        "touch_flash_1510_copy_rows"
+      ],
+      "blx_bytes_hex": "a047",
+      "field_load_bytes_hex": "9c69"
+    },
+    {
+      "blx_site": "0x00008180",
+      "provider_field_load": "0x00008172",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "b847",
+      "field_load_bytes_hex": "5f69"
+    },
+    {
+      "blx_site": "0x000081DC",
+      "provider_field_load": "0x000081CC",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "c047",
+      "field_load_bytes_hex": "5a69"
+    },
+    {
+      "blx_site": "0x0000825E",
+      "provider_field_load": "0x00008258",
+      "provider_offset": 40,
+      "initialized_thumb_pointer": "0x00004791",
+      "target_entry": "0x00004790",
+      "current_symbol_names": [
+        "touch_leaf_1490_bounded_sum"
+      ],
+      "blx_bytes_hex": "a847",
+      "field_load_bytes_hex": "9d6a"
+    },
+    {
+      "blx_site": "0x00008298",
+      "provider_field_load": "0x00008292",
+      "provider_offset": 8,
+      "initialized_thumb_pointer": "0x00004785",
+      "target_entry": "0x00004784",
+      "current_symbol_names": [
+        "touch_leaf_1484_constant_128"
+      ],
+      "blx_bytes_hex": "9047",
+      "field_load_bytes_hex": "9a68"
+    },
+    {
+      "blx_site": "0x000083B8",
+      "provider_field_load": "0x000083AA",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "d847",
+      "field_load_bytes_hex": "5a69"
+    },
+    {
+      "blx_site": "0x00008504",
+      "provider_field_load": "0x000084F2",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "c047",
+      "field_load_bytes_hex": "4869"
+    },
+    {
+      "blx_site": "0x00008590",
+      "provider_field_load": "0x00008582",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "d047",
+      "field_load_bytes_hex": "5a69"
+    },
+    {
+      "blx_site": "0x00008660",
+      "provider_field_load": "0x00008656",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "a047",
+      "field_load_bytes_hex": "5c69"
+    },
+    {
+      "blx_site": "0x0000877C",
+      "provider_field_load": "0x00008764",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "c847",
+      "field_load_bytes_hex": "5a69"
+    },
+    {
+      "blx_site": "0x00008948",
+      "provider_field_load": "0x0000893A",
+      "provider_offset": 20,
+      "initialized_thumb_pointer": "0x00004861",
+      "target_entry": "0x00004860",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ],
+      "blx_bytes_hex": "d047",
+      "field_load_bytes_hex": "5a69"
+    },
+    {
+      "blx_site": "0x000089BC",
+      "provider_field_load": "0x000089B8",
+      "provider_offset": 12,
+      "initialized_thumb_pointer": "0x00004789",
+      "target_entry": "0x00004788",
+      "current_symbol_names": [
+        "touch_leaf_1488_constant_128"
+      ],
+      "blx_bytes_hex": "9847",
+      "field_load_bytes_hex": "eb68"
+    }
+  ],
+  "counts": {
+    "blx_sites": 18,
+    "distinct_provider_offsets": 7,
+    "distinct_initialized_targets": 7,
+    "copy_callback_sites": 9
+  },
+  "limits": [
+    "This map is conditional on the observed startup context binding and absence of later provider/table writes.",
+    "Some calls pass runtime state, buffers or addresses to these targets; the map does not prove their full semantics or runtime reachability.",
+    "It does not close all touch indirect routes, nested-image discovery, or G1."
+  ]
+}
