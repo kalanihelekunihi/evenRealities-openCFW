@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "scope": "Three stock 2.2.9.22 Apollo FlashDB trace helper boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x0055820C",
+      "end": "0x00558240",
+      "name": "flashdb_trace_window_take",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00546A1C",
+      "stock_sha256": "df33333aa2d4deaa3a8509b972e64a89d8609522f24e892c9e071de1af47ced0"
+    },
+    {
+      "start": "0x00558240",
+      "end": "0x00558284",
+      "name": "flashdb_trace_op_error",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00546A50",
+      "stock_sha256": "75d218a092d7991b3c3744cdbd90f8ec2403bca04fb00aa302c5073380cce22a"
+    },
+    {
+      "start": "0x00558284",
+      "end": "0x005582BA",
+      "name": "flashdb_trace_kv_error",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00546A94",
+      "stock_sha256": "147473972a19f10b7e08941f5802be99c42ce81ea9f6cba488f822afb73fcf35"
+    }
+  ],
+  "review": [
+    "The maintained 0x0055820C..0x005582BA row contained three distinct push prologues and matching returns at the boundaries 0x00558240 and 0x00558284.",
+    "The helper order and function lengths match the reviewed 2.2.8.4 FlashDB trace sequence, with relocated calls and literals."
+  ],
+  "limits": [
+    "This boundary correction does not establish complete pseudocode or C source.",
+    "Source-only simulator boot and hardware behavior are not established."
+  ]
+}

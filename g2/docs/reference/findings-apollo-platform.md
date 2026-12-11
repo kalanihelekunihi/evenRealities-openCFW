@@ -259,6 +259,11 @@ helpers. Their boundaries and order match the reviewed 2.2.7.14
 helpers shifted by `0x24`.
 [2.2.8.4 FlashDB boundary review](../../evidence/g2-apollo-2284-flashdb-boundary-review.json)
 
+The corresponding 2.2.9.22 FlashDB trace interval
+`0x0055820C..0x005582BA` also contains three separately returning
+helpers, at `0x0055820C`, `0x00558240`, and `0x00558284`.
+[2.2.9.22 FlashDB trace boundary review](../../evidence/g2-apollo-22922-flashdb-trace-boundary-review.json)
+
 Two 2.2.8.4 PMIC aggregates contained four charger temperature
 setters and two ADC measurement interval setters. All six have
 separate push and return pairs, matching reviewed 2.2.7.14
