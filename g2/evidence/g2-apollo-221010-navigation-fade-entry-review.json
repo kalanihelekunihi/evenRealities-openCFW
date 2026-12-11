@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "scope": "Correct 2.2.10.10 navigation container B fade-in callback entry",
+  "image_base": "0x00438000",
+  "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+  "before": {
+    "start": "0x00562A02",
+    "end": "0x00562C04",
+    "name": "navigation_container_B_fade_in_complete_cb"
+  },
+  "after": {
+    "start": "0x00562958",
+    "end": "0x00562C04",
+    "name": "navigation_container_B_fade_in_complete_cb",
+    "stock_sha256": "4e044cb4463fe088e9a22dc5f5d1d8f5ec1453ef080a290ec0f973b9601dd655"
+  },
+  "review": [
+    "0x00562958 begins with push {r3,r4,r5,lr} and a 0x10-byte stack frame, immediately after the preceding container A fade-out callback.",
+    "0x00562A02 begins with argument moves and a logging call inside the B fade-in callback, not a function prologue.",
+    "The callback returns at 0x00562BD8; its aligned data tail continues through the next callback prologue at 0x00562C04."
+  ],
+  "limits": [
+    "The callback semantic label follows surrounding navigation lineage.",
+    "This local boundary correction does not establish whole-image function or pseudocode completeness."
+  ]
+}

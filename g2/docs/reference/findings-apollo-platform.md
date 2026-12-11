@@ -536,6 +536,13 @@ two push/return functions. Three separate stock-hashed ranges now
 precede `StartIMUCompassFunc`.
 [2.2.10.10 compass-adjacent boundary review](../../evidence/g2-apollo-221010-compass-adjacent-boundary-review.json)
 
+The 2.2.10.10 navigation container B fade-in callback begins at
+`0x00562958`, after the preceding fade-out callback. The maintained
+`0x00562A02` start was inside its logging path. The corrected
+stock-hashed range extends through its return and data tail to
+`0x00562C04`.
+[2.2.10.10 navigation fade entry review](../../evidence/g2-apollo-221010-navigation-fade-entry-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data
