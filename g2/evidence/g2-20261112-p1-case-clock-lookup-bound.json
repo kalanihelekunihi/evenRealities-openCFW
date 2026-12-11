@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Case clock path direct lookup at D3A8 with masked index",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_box.raw.bin",
+    "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+  },
+  "consumer_code_span": [
+    "0x080052E4",
+    "0x08005422"
+  ],
+  "consumer_code_sha256": "ee30a871f376066fafc98b8f843c3963c9d975eff9e095998ec2d8cf809e5241",
+  "pointer_source_runtime_address": "0x08005430",
+  "pointer_word_hex": "0x0800D3A8",
+  "table_runtime_span": [
+    "0x0800D3A8",
+    "0x0800D3E8"
+  ],
+  "table_sha256": "4d7a8db4fdd1d963c5bb98b3bf78bdd4b0e9387adb516db0a345127296d0b6ea",
+  "selected_instructions": [
+    {
+      "address": "0x08005402",
+      "bytes_hex": "a168",
+      "mnemonic": "ldr",
+      "operands": "r1, [r4, #8]"
+    },
+    {
+      "address": "0x08005404",
+      "bytes_hex": "3c22",
+      "mnemonic": "movs",
+      "operands": "r2, #0x3c"
+    },
+    {
+      "address": "0x08005406",
+      "bytes_hex": "8909",
+      "mnemonic": "lsrs",
+      "operands": "r1, r1, #6"
+    },
+    {
+      "address": "0x08005408",
+      "bytes_hex": "1140",
+      "mnemonic": "ands",
+      "operands": "r1, r2"
+    },
+    {
+      "address": "0x0800540A",
+      "bytes_hex": "094a",
+      "mnemonic": "ldr",
+      "operands": "r2, [pc, #0x24]"
+    },
+    {
+      "address": "0x0800540C",
+      "bytes_hex": "515c",
+      "mnemonic": "ldrb",
+      "operands": "r1, [r2, r1]"
+    }
+  ],
+  "index_derivation": "(register >> 6) & 0x3C yields aligned offsets 0..60 into 64 bytes; LDRB reads the first byte of one of sixteen 32-bit entries.",
+  "limits": [
+    "This bounds the selected direct lookup only; other consumers, register provenance, and whole-case discovery remain open.",
+    "No canonical inventory or G1 admission is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
