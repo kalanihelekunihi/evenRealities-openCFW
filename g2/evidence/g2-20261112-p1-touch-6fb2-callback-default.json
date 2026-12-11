@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch 0x6FB2 internal-context callback slot-zero default path",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "instruction_bytes": {
+    "0x00004C84": "8368",
+    "0x00004C86": "0022",
+    "0x00004C90": "1a60",
+    "0x00006D84": "1500",
+    "0x00006DCE": "ab68",
+    "0x00006DD0": "9a46",
+    "0x00006FA8": "5346",
+    "0x00006FAA": "1b68",
+    "0x00006FAC": "002b",
+    "0x00006FAE": "01d0",
+    "0x00006FB0": "e869",
+    "0x00006FB2": "9847"
+  },
+  "trace": [
+    "0x4C84 loads the internal context from context+8; 0x4C86 sets r2=0 and 0x4C90 stores zero to internal+0.",
+    "0x6D84 saves the call-context pointer in r5; 0x6DCE loads its internal context from r5+8 and 0x6DD0 keeps that pointer in sl.",
+    "0x6FA8/0x6FAA load internal+0 through sl; 0x6FAC/0x6FAE skip when zero; 0x6FB0 passes a context field and 0x6FB2 invokes a nonzero callback."
+  ],
+  "blx_site": "0x00006FB2",
+  "bounded_default": "The observed initialization path zeroes the slot read by this guarded indirect call.",
+  "limits": [
+    "The producer and consumer use equivalent context offsets, but this static trace does not prove every caller uses the same instance.",
+    "Later writers and runtime selection remain open.",
+    "No G1 admission or global indirect-target closure follows."
+  ]
+}
