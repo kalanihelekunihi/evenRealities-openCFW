@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Two uncensused code candidates in the locked Apollo bootloader after terminal returns and before literal words",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "rows": [
+    {
+      "address": "0x00428920",
+      "end_exclusive": "0x00428A78",
+      "bytes": 344,
+      "sha256": "852a295b0650321492f6fbb7b9b503c6d20fdb12a19186bb2b04b1d1322fb0ee",
+      "decoded_instruction_count": 124,
+      "entry": {
+        "bytes_hex": "2de9fe4f",
+        "mnemonic": "push.w",
+        "operands": "{r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}"
+      },
+      "terminal_return": {
+        "address": "0x00428A74",
+        "bytes_hex": "bde8f78f",
+        "mnemonic": "pop.w",
+        "operands": "{r0, r1, r2, r4, r5, r6, r7, r8, sb, sl, fp, pc}"
+      }
+    },
+    {
+      "address": "0x00429E00",
+      "end_exclusive": "0x00429F68",
+      "bytes": 360,
+      "sha256": "c8da6d473cfbd8edb11a14c65ce9d532da1371e58c86d06343d58ddd0a18a4c2",
+      "decoded_instruction_count": 129,
+      "entry": {
+        "bytes_hex": "2de9fc47",
+        "mnemonic": "push.w",
+        "operands": "{r2, r3, r4, r5, r6, r7, r8, sb, sl, lr}"
+      },
+      "terminal_return": {
+        "address": "0x00429F64",
+        "bytes_hex": "bde8f387",
+        "mnemonic": "pop.w",
+        "operands": "{r0, r1, r4, r5, r6, r7, r8, sb, sl, pc}"
+      }
+    }
+  ],
+  "boundary_context": [
+    {
+      "preceding_return": "0x0042891A",
+      "alignment_bytes": {
+        "start": "0x0042891E",
+        "end_exclusive": "0x00428920",
+        "bytes_hex": "0000"
+      },
+      "following_word_span": [
+        "0x00428A78",
+        "0x00428A94"
+      ]
+    },
+    {
+      "preceding_return": "0x00429DF4",
+      "intervening_bytes": {
+        "start": "0x00429DF6",
+        "end_exclusive": "0x00429E00",
+        "bytes_hex": "00000010024044400040"
+      },
+      "following_historical_entry": "0x00429F68"
+    }
+  ],
+  "limits": [
+    "The historical corpus has no entry for either routine, and its decoded direct branches supply no incoming edge; runtime reachability, indirect callers and pointer encodings remain open.",
+    "Sequential Thumb decoding and return boundaries support these bounded code candidates but do not replace independent pseudocode review.",
+    "The adjacent literal/data words are not fully classified by this record.",
+    "No G1 admission, source C, or rebuilt simulator boot is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
