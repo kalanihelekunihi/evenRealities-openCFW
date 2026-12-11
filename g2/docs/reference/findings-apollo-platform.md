@@ -643,6 +643,12 @@ the body; the actual terminal return is at the end of the combined span.
 The six stock-hashed symbol rows now use that boundary.
 [Six-release translation GIF boundary review](../../evidence/g2-apollo-six-release-translate-gif-boundary-review.json)
 
+The same six stock images each contain a 160-byte `stoll` body followed
+by a distinct six-byte `strtoll` branch thunk. Earlier tables overlapped
+the thunk with `stoll`, assigned the thunk a copied 166-byte size in two
+releases, or omitted it. All six pairs now have separate stock-hashed rows.
+[Six-release stoll/strtoll boundary review](../../evidence/g2-apollo-six-release-stoll-strtoll-boundary-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

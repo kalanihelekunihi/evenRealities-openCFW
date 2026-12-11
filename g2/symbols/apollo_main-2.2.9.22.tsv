@@ -5852,7 +5852,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0055979A	0x005597A8	14	double_to_float	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_dtento_a47.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0054785E	0568c0ead9a5d5eb73b73c2c16f19f657f1bd9d24fc9b1186be4ba048ef8d169
 0x005597A8	0x00559954	428	stoull	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.9.22: moved from 2.2.8.4 0x0054786C sim 0.994	fbace3c97372bd3bea59ec617cdfc33d1f9ea805dd44df8b26ccbdda4415651c
 0x00559954	0x0055995A	6	strtoull	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00547A18	103c7e7ad9f0ae414ba7d032c309cd0993384ca4601d1369c080d9248d9c56bd
-0x0055995C	0x00559A02	166	stoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00547A20	387260e99c0cd648b4e3ad9b73dd27c5fe678b3f73cdfaf00dc9a9ee1e8e2b84
+0x0055995C	0x005599FC	160	stoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.9.22: reviewed stoll return and strtoll branch-thunk boundary	bea9562aa4ab42f80b73ac4d7a433c60091aef9b6d307614a670d847c9d36ff1
+0x005599FC	0x00559A02	6	strtoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.9.22: reviewed stoll return and strtoll branch-thunk boundary	20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b
 0x00559A04	0x00559A20	28	smpDbStartServiceTimer	packetcraft-cordio-smp-db	Strong	2.2.9.22: moved from 2.2.8.4 0x00547AC8	0f6fe03d0f1412ee5e5b01f175cfa428081bba9824000d88fc5138b4965ccb48
 0x00559A20	0x00559A42	34	smpDbRecordInUse	packetcraft-cordio-smp-db	Strong	2.2.9.22: moved from 2.2.8.4 0x00547AE4	59c1b23356e3a794b34b59d680fa15bf83a5f8b21a71ed6de528dc889cebe6fb
 0x00559A42	0x00559BB0	366	smpDbAddDevice	packetcraft-cordio-smp-db	Inferred	2.2.9.22: changed from 2.2.8.4 0x00547B06 sim 0.946	100087ee1b56461871160c35e8a14c343897a99bbaa5f9863d0ba88adc62eba7

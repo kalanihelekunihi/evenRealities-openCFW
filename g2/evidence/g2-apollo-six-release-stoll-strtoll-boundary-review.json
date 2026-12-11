@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "scope": "stoll body and strtoll branch thunk across six genuine stock releases",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "version": "2.2.6.10",
+      "image_sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701",
+      "former_stoll": {
+        "start": "0x00541D8C",
+        "end": "0x00541E32",
+        "size": "166",
+        "stock_sha256": "35423c078dae0670fcf2f0ad1cf5e4044d0a7ab3baf24df5432e2ebc5e8aee29"
+      },
+      "former_strtoll": {
+        "start": "0x00541E2C",
+        "end": "0x00541E32",
+        "size": "166",
+        "stock_sha256": ""
+      },
+      "corrected_rows": [
+        {
+          "address": "0x00541D8C",
+          "end": "0x00541E2C",
+          "size": "160",
+          "name": "stoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.6.10: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "91c24a39189afe07717fc216479405670e33c763ac6b304a4ac99f1ef49dc53d"
+        },
+        {
+          "address": "0x00541E2C",
+          "end": "0x00541E32",
+          "size": "6",
+          "name": "strtoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.6.10: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b"
+        }
+      ],
+      "stoll_return_at": "0x00541E28",
+      "strtoll_branch_at": "0x00541E30"
+    },
+    {
+      "version": "2.2.7.14",
+      "image_sha256": "9732b98fedaf8cccd9b56636b9012205aa6a7ccef013a58c03a170822bf905b6",
+      "former_stoll": {
+        "start": "0x005479FC",
+        "end": "0x00547AA2",
+        "size": "166",
+        "stock_sha256": "4835f76fa4438f4f9c5bc8d3bf547670ad457ad6abef4f96640690e3801c0bf8"
+      },
+      "former_strtoll": {
+        "start": "0x00547A9C",
+        "end": "0x00547B42",
+        "size": "166",
+        "stock_sha256": "59c54608ae434ac558edd6fe03c859f77c123f5387a2b6120aae513dbac8f53d"
+      },
+      "corrected_rows": [
+        {
+          "address": "0x005479FC",
+          "end": "0x00547A9C",
+          "size": "160",
+          "name": "stoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.7.14: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "c7306e5475cb7c86326cb1e226b07a43f42a45d19b55068fe0c48a6e820c4e1c"
+        },
+        {
+          "address": "0x00547A9C",
+          "end": "0x00547AA2",
+          "size": "6",
+          "name": "strtoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.7.14: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b"
+        }
+      ],
+      "stoll_return_at": "0x00547A98",
+      "strtoll_branch_at": "0x00547AA0"
+    },
+    {
+      "version": "2.2.8.4",
+      "image_sha256": "77bb2c9f64ec04c9ccf387c99849afcc11f8a6fefd5b0fa050d8bd9182b3b780",
+      "former_stoll": {
+        "start": "0x00547A20",
+        "end": "0x00547AC6",
+        "size": "166",
+        "stock_sha256": "3a58aab0c762386d0caf9bb16b9f87ed44f048cb9d40167fff8e954d21b961f2"
+      },
+      "former_strtoll": {
+        "start": "0x00547AC0",
+        "end": "0x00547B66",
+        "size": "166",
+        "stock_sha256": "9753f2ab6a6a3f14471b474ad7844e4572fb0244abfb405d41f0fb509b29cc29"
+      },
+      "corrected_rows": [
+        {
+          "address": "0x00547A20",
+          "end": "0x00547AC0",
+          "size": "160",
+          "name": "stoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.8.4: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "f3d757262d7877900d738d01726e25a39dc27c6709f9f57e2a105f5cd106ac55"
+        },
+        {
+          "address": "0x00547AC0",
+          "end": "0x00547AC6",
+          "size": "6",
+          "name": "strtoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.8.4: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b"
+        }
+      ],
+      "stoll_return_at": "0x00547ABC",
+      "strtoll_branch_at": "0x00547AC4"
+    },
+    {
+      "version": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "former_stoll": {
+        "start": "0x0055995C",
+        "end": "0x00559A02",
+        "size": "166",
+        "stock_sha256": "387260e99c0cd648b4e3ad9b73dd27c5fe678b3f73cdfaf00dc9a9ee1e8e2b84"
+      },
+      "former_strtoll": null,
+      "corrected_rows": [
+        {
+          "address": "0x0055995C",
+          "end": "0x005599FC",
+          "size": "160",
+          "name": "stoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.9.22: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "bea9562aa4ab42f80b73ac4d7a433c60091aef9b6d307614a670d847c9d36ff1"
+        },
+        {
+          "address": "0x005599FC",
+          "end": "0x00559A02",
+          "size": "6",
+          "name": "strtoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.9.22: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b"
+        }
+      ],
+      "stoll_return_at": "0x005599F8",
+      "strtoll_branch_at": "0x00559A00"
+    },
+    {
+      "version": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "former_stoll": {
+        "start": "0x0055C204",
+        "end": "0x0055C2AA",
+        "size": "166",
+        "stock_sha256": "75b3270825fdcf7cb20ee8a4d5e1123872fa0559c3cb5520f2d55f2db2e5d5b8"
+      },
+      "former_strtoll": null,
+      "corrected_rows": [
+        {
+          "address": "0x0055C204",
+          "end": "0x0055C2A4",
+          "size": "160",
+          "name": "stoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.10.10: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "96604699c829abe33bad5b551c48b4e1e4bac98559318cbbb1ee39647c0d673d"
+        },
+        {
+          "address": "0x0055C2A4",
+          "end": "0x0055C2AA",
+          "size": "6",
+          "name": "strtoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.2.10.10: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b"
+        }
+      ],
+      "stoll_return_at": "0x0055C2A0",
+      "strtoll_branch_at": "0x0055C2A8"
+    },
+    {
+      "version": "2.3.0.24",
+      "image_sha256": "fffbf74b3439bf0e4752fb620a7990d0a133898c54f6fb08005ea6b7029655c5",
+      "former_stoll": {
+        "start": "0x0055F5A0",
+        "end": "0x0055F646",
+        "size": "166",
+        "stock_sha256": "fe0f2e541040584e0a4b26ec60dc44764304919c41fc029d3d8c4d413b22dd01"
+      },
+      "former_strtoll": null,
+      "corrected_rows": [
+        {
+          "address": "0x0055F5A0",
+          "end": "0x0055F640",
+          "size": "160",
+          "name": "stoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.3.0.24: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "fe0b5f2e3a74de479d7ae4d6e07a3bac856d7613560a8c994d37e4f34657dfef"
+        },
+        {
+          "address": "0x0055F640",
+          "end": "0x0055F646",
+          "size": "6",
+          "name": "strtoll",
+          "module": "g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c",
+          "confidence": "Strong",
+          "evidence": "2.3.0.24: reviewed stoll return and strtoll branch-thunk boundary",
+          "stock_sha256": "20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b"
+        }
+      ],
+      "stoll_return_at": "0x0055F63C",
+      "strtoll_branch_at": "0x0055F644"
+    }
+  ],
+  "review": [
+    "stoll returns via pop to PC at start plus 156 bytes; the six-byte strtoll thunk begins at start plus 160.",
+    "strtoll executes nop, movs r3,#0, then branches to stoll; the next two bytes are alignment before the following service timer function.",
+    "Earlier 166-byte stoll rows overlapped the thunk. The 2.2.7.14 and 2.2.8.4 strtoll rows had a copied 166-byte size/end; the later release tables omitted the thunk."
+  ],
+  "limits": [
+    "This local correction does not establish full symbol coverage or pseudocode completeness."
+  ]
+}

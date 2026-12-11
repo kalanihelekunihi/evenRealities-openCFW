@@ -5857,8 +5857,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0054783A	0x00547848	14	double_to_float	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_dtento_a47.c	Strong	2.2.7.14: moved from 2.2.6.10 0x00541BCA	0568c0ead9a5d5eb73b73c2c16f19f657f1bd9d24fc9b1186be4ba048ef8d169
 0x00547848	0x005479F4	428	stoull	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.7.14: moved from 2.2.6.10 0x00541BD8 sim 0.991	d169676b1179fd53cfd67be2bceecfe2ccee273145889a6926e19e32811e6c94
 0x005479F4	0x005479FA	6	strtoull	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.7.14: moved from 2.2.6.10 0x00541D84	103c7e7ad9f0ae414ba7d032c309cd0993384ca4601d1369c080d9248d9c56bd
-0x005479FC	0x00547AA2	166	stoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.7.14: moved from 2.2.6.10 0x00541D8C	4835f76fa4438f4f9c5bc8d3bf547670ad457ad6abef4f96640690e3801c0bf8
-0x00547A9C	0x00547B42	166	strtoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.7.14: moved from 2.2.6.10 0x00541E2C	59c54608ae434ac558edd6fe03c859f77c123f5387a2b6120aae513dbac8f53d
+0x005479FC	0x00547A9C	160	stoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.7.14: reviewed stoll return and strtoll branch-thunk boundary	c7306e5475cb7c86326cb1e226b07a43f42a45d19b55068fe0c48a6e820c4e1c
+0x00547A9C	0x00547AA2	6	strtoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.7.14: reviewed stoll return and strtoll branch-thunk boundary	20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b
 0x00547AA4	0x00547AC0	28	smpDbStartServiceTimer	packetcraft-cordio-smp-db	Strong	2.2.7.14: moved from 2.2.6.10 0x00541E34	6d916004cf20649b7cc2b300af801c9cf42448ea4be14b92cb2dd78035ecc851
 0x00547AC0	0x00547AE2	34	smpDbRecordInUse	packetcraft-cordio-smp-db	Strong	2.2.7.14: moved from 2.2.6.10 0x00541E50	59c1b23356e3a794b34b59d680fa15bf83a5f8b21a71ed6de528dc889cebe6fb
 0x00547AE2	0x00547C28	326	smpDbAddDevice	packetcraft-cordio-smp-db	Strong	2.2.7.14: moved from 2.2.6.10 0x00541E72	060dacd2eb9265c74829744acbb0d50ef5a2275aad1e5a551865b743f27bef39

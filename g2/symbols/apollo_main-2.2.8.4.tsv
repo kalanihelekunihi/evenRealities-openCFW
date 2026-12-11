@@ -5851,8 +5851,8 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x0054785E	0x0054786C	14	double_to_float	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_dtento_a47.c	Strong	2.2.8.4: moved from 2.2.7.14 0x0054783A	0568c0ead9a5d5eb73b73c2c16f19f657f1bd9d24fc9b1186be4ba048ef8d169
 0x0054786C	0x00547A18	428	stoull	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00547848 sim 0.994	4f26643c3c6c4150c45279f25d1feeb369b3f2b3b5ed0d702440bce3b3a6126e
 0x00547A18	0x00547A1E	6	strtoull	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005479F4	103c7e7ad9f0ae414ba7d032c309cd0993384ca4601d1369c080d9248d9c56bd
-0x00547A20	0x00547AC6	166	stoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.8.4: moved from 2.2.7.14 0x005479FC	3a58aab0c762386d0caf9bb16b9f87ed44f048cb9d40167fff8e954d21b961f2
-0x00547AC0	0x00547B66	166	strtoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.8.4: moved from 2.2.7.14 0x00547A9C	9753f2ab6a6a3f14471b474ad7844e4572fb0244abfb405d41f0fb509b29cc29
+0x00547A20	0x00547AC0	160	stoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.8.4: reviewed stoll return and strtoll branch-thunk boundary	f3d757262d7877900d738d01726e25a39dc27c6709f9f57e2a105f5cd106ac55
+0x00547AC0	0x00547AC6	6	strtoll	g2/src/apollo-main/runtime/a-47-iar-dlib/iar_stoll_a47.c	Strong	2.2.8.4: reviewed stoll return and strtoll branch-thunk boundary	20c6f9e2bb386a2f6df76f95fc44800563dd6b48fd67eb1f64e53b5f7865673b
 0x00547AC8	0x00547AE4	28	smpDbStartServiceTimer	packetcraft-cordio-smp-db	Strong	2.2.8.4: moved from 2.2.7.14 0x00547AA4	6d916004cf20649b7cc2b300af801c9cf42448ea4be14b92cb2dd78035ecc851
 0x00547AE4	0x00547B06	34	smpDbRecordInUse	packetcraft-cordio-smp-db	Strong	2.2.8.4: moved from 2.2.7.14 0x00547AC0	59c1b23356e3a794b34b59d680fa15bf83a5f8b21a71ed6de528dc889cebe6fb
 0x00547B06	0x00547C4C	326	smpDbAddDevice	packetcraft-cordio-smp-db	Strong	2.2.8.4: moved from 2.2.7.14 0x00547AE2	324e926b60be43c059e996ff634376e6ac70c414498e034738c93bd2a6e0c1a2
