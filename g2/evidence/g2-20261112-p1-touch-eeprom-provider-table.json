@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch EEPROM provider table initialization and binding into the EEPROM context",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "provider_table_ram_base": "0x20000ED4",
+  "provider_table_bytes": 48,
+  "rows": [
+    {
+      "provider_offset": 0,
+      "ram_slot": "0x20000ED4",
+      "initialized_value": "0x00000000",
+      "store_instruction": "0x0000489A",
+      "store_bytes_hex": "0360",
+      "literal_address": null,
+      "literal_bytes_hex": null,
+      "current_symbol_names": []
+    },
+    {
+      "provider_offset": 4,
+      "ram_slot": "0x20000ED8",
+      "initialized_value": "0x00004781",
+      "store_instruction": "0x00004882",
+      "store_bytes_hex": "0b4a",
+      "literal_address": "0x000048B0",
+      "literal_bytes_hex": "81470000",
+      "current_symbol_names": [
+        "touch_leaf_1480_constant_1"
+      ]
+    },
+    {
+      "provider_offset": 8,
+      "ram_slot": "0x20000EDC",
+      "initialized_value": "0x00004785",
+      "store_instruction": "0x00004886",
+      "store_bytes_hex": "0b4a",
+      "literal_address": "0x000048B4",
+      "literal_bytes_hex": "85470000",
+      "current_symbol_names": [
+        "touch_leaf_1484_constant_128"
+      ]
+    },
+    {
+      "provider_offset": 12,
+      "ram_slot": "0x20000EE0",
+      "initialized_value": "0x00004789",
+      "store_instruction": "0x0000488A",
+      "store_bytes_hex": "0b4a",
+      "literal_address": "0x000048B8",
+      "literal_bytes_hex": "89470000",
+      "current_symbol_names": [
+        "touch_leaf_1488_constant_128"
+      ]
+    },
+    {
+      "provider_offset": 16,
+      "ram_slot": "0x20000EE4",
+      "initialized_value": "0x0000478D",
+      "store_instruction": "0x0000488E",
+      "store_bytes_hex": "0b4a",
+      "literal_address": "0x000048BC",
+      "literal_bytes_hex": "8d470000",
+      "current_symbol_names": [
+        "touch_leaf_148c_constant_0"
+      ]
+    },
+    {
+      "provider_offset": 20,
+      "ram_slot": "0x20000EE8",
+      "initialized_value": "0x00004861",
+      "store_instruction": "0x00004870",
+      "store_bytes_hex": "0c4b",
+      "literal_address": "0x000048A4",
+      "literal_bytes_hex": "61480000",
+      "current_symbol_names": [
+        "touch_flash_1560_copy_callback"
+      ]
+    },
+    {
+      "provider_offset": 24,
+      "ram_slot": "0x20000EEC",
+      "initialized_value": "0x00004811",
+      "store_instruction": "0x00004874",
+      "store_bytes_hex": "0c4b",
+      "literal_address": "0x000048A8",
+      "literal_bytes_hex": "11480000",
+      "current_symbol_names": [
+        "touch_flash_1510_copy_rows"
+      ]
+    },
+    {
+      "provider_offset": 28,
+      "ram_slot": "0x20000EF0",
+      "initialized_value": "0x000047B1",
+      "store_instruction": "0x00004878",
+      "store_bytes_hex": "0c4b",
+      "literal_address": "0x000048AC",
+      "literal_bytes_hex": "b1470000",
+      "current_symbol_names": [
+        "touch_flash_14b0_zero_rows"
+      ]
+    },
+    {
+      "provider_offset": 32,
+      "ram_slot": "0x20000EF4",
+      "initialized_value": "0x00000000",
+      "store_instruction": "0x0000487E",
+      "store_bytes_hex": "0362",
+      "literal_address": null,
+      "literal_bytes_hex": null,
+      "current_symbol_names": []
+    },
+    {
+      "provider_offset": 36,
+      "ram_slot": "0x20000EF8",
+      "initialized_value": "0x00000000",
+      "store_instruction": "0x00004880",
+      "store_bytes_hex": "4362",
+      "literal_address": null,
+      "literal_bytes_hex": null,
+      "current_symbol_names": []
+    },
+    {
+      "provider_offset": 40,
+      "ram_slot": "0x20000EFC",
+      "initialized_value": "0x00004791",
+      "store_instruction": "0x00004892",
+      "store_bytes_hex": "0b4a",
+      "literal_address": "0x000048C0",
+      "literal_bytes_hex": "91470000",
+      "current_symbol_names": [
+        "touch_leaf_1490_bounded_sum"
+      ]
+    },
+    {
+      "provider_offset": 44,
+      "ram_slot": "0x20000F00",
+      "initialized_value": "0x000047AB",
+      "store_instruction": "0x00004896",
+      "store_bytes_hex": "0b4a",
+      "literal_address": "0x000048C4",
+      "literal_bytes_hex": "ab470000",
+      "current_symbol_names": [
+        "touch_leaf_14aa_constant_0"
+      ]
+    }
+  ],
+  "binding_instruction_and_literal_bytes": {
+    "0x000034E8": "0a48",
+    "0x000034EE": "05f0a3fa",
+    "0x00008A40": "0c48fbf7",
+    "0x00008A42": "fbf713ff",
+    "0x00008A6A": "024a",
+    "0x00008A6E": "fff78dff",
+    "0x0000898C": "70b5",
+    "0x00008992": "1500",
+    "0x000089AA": "e561",
+    "0x00008A74": "d40e0020"
+  },
+  "trace": [
+    "0x34EE calls Cy_Em_EEPROM_Init at 0x8A38 after setting the EEPROM context argument to RAM 0x200008C8.",
+    "0x8A40 loads provider RAM base 0x20000ED4 from literal 0x8A74 and 0x8A42 calls table initializer 0x486C.",
+    "0x486C stores the 12 provider slots listed above, with zero at +0/+0x20/+0x24 and nine fixed Thumb pointers.",
+    "0x8A6A loads provider base 0x20000ED4 and 0x8A6E calls 0x898C, whose 0x89AA store binds it at EEPROM context +0x1C."
+  ],
+  "limits": [
+    "This proves the static table initialization and context field write on the observed setup path, not that all later calls use the same context instance.",
+    "Later writes to the table or EEPROM context and the reachability/behavior of each indirect call remain to be checked.",
+    "No G1 admission or global target-set closure follows."
+  ]
+}
