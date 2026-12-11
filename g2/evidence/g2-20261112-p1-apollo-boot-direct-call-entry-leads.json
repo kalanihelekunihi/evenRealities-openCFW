@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Five direct-BL bootloader entry leads in previously unsymbolized littlefs-adjacent region",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "rows": [
+    {
+      "address": "0x00410512",
+      "end_exclusive": "0x0041051A",
+      "bytes": 8,
+      "name": "bl_lfs_entry_410512",
+      "body_sha256": "41d5cc45f2ec9db1d4f3760fd052e96c1869b40597e0f9a44e2518f46719e626",
+      "historical_signature": "void FUN_00410512(void);",
+      "entry_instruction": {
+        "bytes_hex": "80b5",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      "direct_bl_callers": [
+        {
+          "source": "0x00413802",
+          "source_census_entry": "0x00413586"
+        },
+        {
+          "source": "0x004143EE",
+          "source_census_entry": "0x00413FF8"
+        },
+        {
+          "source": "0x0041440E",
+          "source_census_entry": "0x00413FF8"
+        },
+        {
+          "source": "0x00414426",
+          "source_census_entry": "0x00413FF8"
+        }
+      ]
+    },
+    {
+      "address": "0x0041051A",
+      "end_exclusive": "0x00410522",
+      "bytes": 8,
+      "name": "bl_lfs_entry_41051a",
+      "body_sha256": "43ac78e1aa981e1d2a94c2fb7341c6f2c5b09d7bd7eb15fc2f4e697063dbf707",
+      "historical_signature": "undefined4 FUN_0041051a(void);",
+      "entry_instruction": {
+        "bytes_hex": "80b5",
+        "mnemonic": "push",
+        "operands": "{r7, lr}"
+      },
+      "direct_bl_callers": [
+        {
+          "source": "0x00413856",
+          "source_census_entry": "0x00413834"
+        },
+        {
+          "source": "0x004144EA",
+          "source_census_entry": "0x004144DC"
+        },
+        {
+          "source": "0x004144F8",
+          "source_census_entry": "0x004144DC"
+        },
+        {
+          "source": "0x00414506",
+          "source_census_entry": "0x004144DC"
+        }
+      ]
+    },
+    {
+      "address": "0x00410522",
+      "end_exclusive": "0x0041052A",
+      "bytes": 8,
+      "name": "bl_lfs_entry_410522",
+      "body_sha256": "49148f3118d54fdd3a5f9146f41d509e4e23c184f6408e4f48c71a48c8305a4a",
+      "historical_signature": "void FUN_00410522(undefined4 param_1,undefined4 *param_2);",
+      "entry_instruction": {
+        "bytes_hex": "5ff0ff30",
+        "mnemonic": "movs.w",
+        "operands": "r0, #-1"
+      },
+      "direct_bl_callers": [
+        {
+          "source": "0x00410886",
+          "source_census_entry": "0x00410802"
+        },
+        {
+          "source": "0x004108D2",
+          "source_census_entry": "0x004108C4"
+        },
+        {
+          "source": "0x00412324",
+          "source_census_entry": "0x004122D2"
+        },
+        {
+          "source": "0x0041291E",
+          "source_census_entry": "0x00412784"
+        },
+        {
+          "source": "0x00413352",
+          "source_census_entry": "0x00413322"
+        },
+        {
+          "source": "0x00413884",
+          "source_census_entry": "0x0041385E"
+        },
+        {
+          "source": "0x004139BE",
+          "source_census_entry": "0x004139A4"
+        },
+        {
+          "source": "0x004139FE",
+          "source_census_entry": "0x004139A4"
+        },
+        {
+          "source": "0x00413A10",
+          "source_census_entry": "0x004139A4"
+        },
+        {
+          "source": "0x00413A18",
+          "source_census_entry": "0x004139A4"
+        }
+      ]
+    },
+    {
+      "address": "0x0041052A",
+      "end_exclusive": "0x00410544",
+      "bytes": 26,
+      "name": "bl_lfs_entry_41052a",
+      "body_sha256": "59af5c4ebc545f3c5c5c8528dce08a431e113372e90f7d8f3735f59d12aec055",
+      "historical_signature": "undefined4 FUN_0041052a(int param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4);",
+      "entry_instruction": {
+        "bytes_hex": "38b5",
+        "mnemonic": "push",
+        "operands": "{r3, r4, r5, lr}"
+      },
+      "direct_bl_callers": [
+        {
+          "source": "0x004108B8",
+          "source_census_entry": "0x00410802"
+        },
+        {
+          "source": "0x00413796",
+          "source_census_entry": "0x00413586"
+        },
+        {
+          "source": "0x00413962",
+          "source_census_entry": "0x0041385E"
+        },
+        {
+          "source": "0x00413DA0",
+          "source_census_entry": "0x00413CF0"
+        },
+        {
+          "source": "0x004142A4",
+          "source_census_entry": "0x00413FF8"
+        },
+        {
+          "source": "0x004142AE",
+          "source_census_entry": "0x00413FF8"
+        }
+      ]
+    },
+    {
+      "address": "0x00410544",
+      "end_exclusive": "0x0041070C",
+      "bytes": 456,
+      "name": "bl_lfs_entry_410544",
+      "body_sha256": "8aec1bca3156e0300c9cf4307eba0425a76707116a3c74a1ecb915ccf7e36ed8",
+      "historical_signature": "undefined8 FUN_00410544(int param_1,uint *param_2,uint *param_3,uint param_4,uint param_5,uint param_6,int param_7,uint param_8);",
+      "entry_instruction": {
+        "bytes_hex": "2de9fe4f",
+        "mnemonic": "push.w",
+        "operands": "{r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}"
+      },
+      "direct_bl_callers": [
+        {
+          "source": "0x00410772",
+          "source_census_entry": "0x0041070C"
+        },
+        {
+          "source": "0x004107F0",
+          "source_census_entry": "0x00410790"
+        },
+        {
+          "source": "0x00410FD6",
+          "source_census_entry": "0x00410F42"
+        },
+        {
+          "source": "0x0041109C",
+          "source_census_entry": "0x00410F42"
+        },
+        {
+          "source": "0x00411346",
+          "source_census_entry": "0x004112B4"
+        },
+        {
+          "source": "0x00411706",
+          "source_census_entry": "0x00411670"
+        },
+        {
+          "source": "0x00411854",
+          "source_census_entry": "0x00411670"
+        },
+        {
+          "source": "0x004118CA",
+          "source_census_entry": "0x00411670"
+        },
+        {
+          "source": "0x00411A4A",
+          "source_census_entry": "0x00411670"
+        },
+        {
+          "source": "0x00411A8C",
+          "source_census_entry": "0x00411670"
+        },
+        {
+          "source": "0x00411F38",
+          "source_census_entry": "0x00411E9C"
+        },
+        {
+          "source": "0x00411FDC",
+          "source_census_entry": "0x00411F52"
+        },
+        {
+          "source": "0x004121AC",
+          "source_census_entry": "0x00412162"
+        },
+        {
+          "source": "0x004132FC",
+          "source_census_entry": "0x00413278"
+        },
+        {
+          "source": "0x004133F0",
+          "source_census_entry": "0x00413322"
+        },
+        {
+          "source": "0x0041344A",
+          "source_census_entry": "0x00413322"
+        },
+        {
+          "source": "0x00413534",
+          "source_census_entry": "0x004134C4"
+        },
+        {
+          "source": "0x00413930",
+          "source_census_entry": "0x0041385E"
+        },
+        {
+          "source": "0x00413C92",
+          "source_census_entry": "0x00413B92"
+        },
+        {
+          "source": "0x00414B86",
+          "source_census_entry": "0x00414B64"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Body extents and signatures come from a hash-matching historical Ghidra census; full control flow and pseudocode require current-campaign review.",
+    "Direct callers are decoded inside historical census ranges; this is a bounded caller survey, not global call closure.",
+    "No G1 admission, canonical pseudocode, source C, or simulator rebuild is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "counts": {
+    "new_symbol_rows": 5,
+    "direct_bl_call_sites": 44,
+    "symbol_rows_after": 324
+  }
+}
