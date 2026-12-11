@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Correct convex-hull overlap interpretation for three direct-call targets with discontiguous historical body ranges",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_bootloader.bin",
+    "sha256": "f89a4c4657537cec6bfc572bdb8318866309b90a5d180c4307680d39824167b5"
+  },
+  "historical_census": {
+    "path": "g2/research/corpus/apollo-bootloader/ghidra/open-2026-09-29/functions-000.jsonl",
+    "sha256": "d39fd796806841458f65b24310eb0ac591f9e996394a87cc70064ff03b16ebe4"
+  },
+  "prior_partition": {
+    "path": "g2/evidence/g2-20261112-p1-apollo-boot-direct-call-target-partition.json",
+    "sha256": "ae913bb355412c81a3f7350faa1aa4399be1434ae3916194bd3d8167ef3c761d"
+  },
+  "rows": [
+    {
+      "entry": "0x00415FF4",
+      "historical_body_bytes": 56,
+      "historical_body_sha256": "b355e36a17322cfc29a3c3f1a622721dd42301f735543589dfd5508f3c43c180",
+      "concatenated_range_sha256": "e6055dba3126cacc29fb1885f2662f330a8a45a9c5889d4ea9239cf0efb11710",
+      "concatenated_hash_matches_historical": false,
+      "actual_range_symbol_overlaps": 0,
+      "ranges": [
+        {
+          "start": "0x00415FF4",
+          "end_exclusive": "0x00415FFA",
+          "bytes": 6,
+          "sha256": "6131dafc089adfc17bb22e1377b2f85da9393e066315c5e87b08729e7dc92c6b",
+          "first_instruction": {
+            "address": "0x00415FF4",
+            "mnemonic": "movs",
+            "operands": "r2, #0"
+          },
+          "last_instruction": {
+            "address": "0x00415FF6",
+            "mnemonic": "b.w",
+            "operands": "#0x417c30"
+          }
+        },
+        {
+          "start": "0x00417C30",
+          "end_exclusive": "0x00417C62",
+          "bytes": 50,
+          "sha256": "e006fd463df037973dddca646791c3e5dc05134051e690a7c5c54d585f41472b",
+          "first_instruction": {
+            "address": "0x00417C30",
+            "mnemonic": "push",
+            "operands": "{lr}"
+          },
+          "last_instruction": {
+            "address": "0x00417C60",
+            "mnemonic": "pop",
+            "operands": "{pc}"
+          }
+        }
+      ]
+    },
+    {
+      "entry": "0x00422714",
+      "historical_body_bytes": 256,
+      "historical_body_sha256": "e4ea534acdd86d10f916917a35f745b1ae96107f430a069029d747278ecbd60b",
+      "concatenated_range_sha256": "b6c8f9e0e54f6746a5d17cddc56c1dba3597556686cd8736667989c244cb5760",
+      "concatenated_hash_matches_historical": false,
+      "actual_range_symbol_overlaps": 0,
+      "ranges": [
+        {
+          "start": "0x00422714",
+          "end_exclusive": "0x0042274C",
+          "bytes": 56,
+          "sha256": "23eb856cbd3f999854f37187877ed9d7d2d4a84c7d83ea8b8553cf1400b3615d",
+          "first_instruction": {
+            "address": "0x00422714",
+            "mnemonic": "movs",
+            "operands": "r2, r0"
+          },
+          "last_instruction": {
+            "address": "0x00422748",
+            "mnemonic": "b.w",
+            "operands": "#0x4275d2"
+          }
+        },
+        {
+          "start": "0x0042274E",
+          "end_exclusive": "0x00422804",
+          "bytes": 182,
+          "sha256": "072e520a7fd4883b9563d66c436b516ca5e3e8dd4e524def7bf2791ea468ace9",
+          "first_instruction": {
+            "address": "0x0042274E",
+            "mnemonic": "vmov.32",
+            "operands": "r0, d0[0]"
+          },
+          "last_instruction": {
+            "address": "0x00422802",
+            "mnemonic": "bx",
+            "operands": "lr"
+          }
+        },
+        {
+          "start": "0x004275D2",
+          "end_exclusive": "0x004275E4",
+          "bytes": 18,
+          "sha256": "5e134e4cc9fa43b1c5f87e5d050a934169bc3c0987612ce9b198d572298f8e38",
+          "first_instruction": {
+            "address": "0x004275D2",
+            "mnemonic": "push",
+            "operands": "{r0, r1, r2, r3, lr}"
+          },
+          "last_instruction": {
+            "address": "0x004275E2",
+            "mnemonic": "pop",
+            "operands": "{r0, r1, r2, r3, pc}"
+          }
+        }
+      ]
+    },
+    {
+      "entry": "0x0042287C",
+      "historical_body_bytes": 562,
+      "historical_body_sha256": "d558720e8b24e4f17d49ac10f2f11ddbf40bec2ae644fbf3836deaad02f86c1f",
+      "concatenated_range_sha256": "eaac0e7ae2a3a38a3939e2e4c84c19304f266ee2a6ac2fba67249fc1245aed60",
+      "concatenated_hash_matches_historical": false,
+      "actual_range_symbol_overlaps": 0,
+      "ranges": [
+        {
+          "start": "0x0042287C",
+          "end_exclusive": "0x00422AAC",
+          "bytes": 560,
+          "sha256": "76998e68a31e9f88c2e09a1c163b60f5b03f4d879dc135483c81f8b10edfe720",
+          "first_instruction": {
+            "address": "0x0042287C",
+            "mnemonic": "cbnz",
+            "operands": "r3, #0x4228ee"
+          },
+          "last_instruction": {
+            "address": "0x00422AAA",
+            "mnemonic": "bx",
+            "operands": "lr"
+          }
+        },
+        {
+          "start": "0x004275E8",
+          "end_exclusive": "0x004275EA",
+          "bytes": 2,
+          "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8",
+          "first_instruction": {
+            "address": "0x004275E8",
+            "mnemonic": "bx",
+            "operands": "lr"
+          },
+          "last_instruction": {
+            "address": "0x004275E8",
+            "mnemonic": "bx",
+            "operands": "lr"
+          }
+        }
+      ]
+    }
+  ],
+  "finding": "The earlier census_entry_overlap category uses each historical body convex hull. No listed historical range actually overlaps an existing symbol. These are split-body leads requiring separate control-flow review; no contiguous symbol bound is assigned.",
+  "limits": [
+    "The archived Ghidra body SHA does not match simple address-order concatenation for these three split bodies; each actual locked range is pinned separately.",
+    "Disassembly and bounds here do not prove all ranges belong to a single complete function; current-campaign pseudocode review is pending.",
+    "No G1 admission, source C, or simulator rebuild is claimed."
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  }
+}
