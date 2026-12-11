@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261112T092142Z",
+  "scope": "Locked touch SysTick callback slot-zero setup and service dispatch",
+  "locked_payload": {
+    "path": "g2/blobs/official/g2-2.2.6.10/firmware_touch.bin",
+    "sha256": "0d13d8bb1337bf22989dc16143e3d5eca29a31cc1ed753ff624668750ea9470d",
+    "wrapper_bytes": 32,
+    "runtime_base": "0x00003300"
+  },
+  "instruction_and_literal_bytes": {
+    "0x00003642": "07f005f8",
+    "0x00003646": "0349",
+    "0x00003648": "0020",
+    "0x0000364A": "07f02df8",
+    "0x00003654": "e5350000",
+    "0x0000A662": "0d4a",
+    "0x0000A668": "a550",
+    "0x0000A698": "400f0020",
+    "0x0000A606": "054b",
+    "0x0000A60A": "d358",
+    "0x0000A610": "9847",
+    "0x0000A61C": "400f0020",
+    "0x0000A6AC": "034a",
+    "0x0000A6B2": "9950",
+    "0x0000A6BC": "400f0020"
+  },
+  "trace": [
+    "0xA662..0xA66E clears five callback words at RAM 0x20000F40..0x20000F54.",
+    "0x3642 calls Cy_SysTick_Init at 0xA650, then 0x3646 loads Thumb callback 0x35E5 from literal 0x3654.",
+    "0x3648 sets callback index 0 and 0x364A calls Cy_SysTick_SetCallback at 0xA6A8; 0xA6B2 stores the pointer in table slot zero.",
+    "0xA606 loads callback table base 0x20000F40; 0xA60A selects indexed slot, and 0xA610 BLX dispatches nonzero callback pointers."
+  ],
+  "bounded_slot_zero": {
+    "table_base": "0x20000F40",
+    "index": 0,
+    "thumb_pointer": "0x000035E5",
+    "code_entry": "0x000035E4"
+  },
+  "limits": [
+    "The service iterates five slots; later registrations or writes can change their contents.",
+    "The trace is a static setup and dispatch path, not a runtime interrupt observation or global indirect-route closure.",
+    "No G1 admission follows."
+  ]
+}

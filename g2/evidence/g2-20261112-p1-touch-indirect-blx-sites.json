@@ -289,7 +289,7 @@
       "instruction": "blx r3",
       "historical_owner_entry": "0x0000A5F4",
       "historical_owner_name": "Cy_SysTick_ServiceCallbacks",
-      "bounded_context": "SysTick callback slot; application installs 0x35E5 into slot zero, but other slots and later registration need separate accounting."
+      "bounded_context": "Stock initialization clears five callback words at RAM 0x20000F40; touch setup installs Thumb pointer 0x35E5 into slot zero, and service indexes the same table before BLX. Later writes and other slots remain open; see g2-20261112-p1-touch-systick-slot0-route.json."
     },
     {
       "address": "0x0000A9C4",
