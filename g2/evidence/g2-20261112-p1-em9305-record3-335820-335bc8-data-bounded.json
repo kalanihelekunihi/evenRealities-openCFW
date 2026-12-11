@@ -1,0 +1,66 @@
+{
+  "basis": [
+    "The stock INI-v2 walker and independent startup review bound descriptors through the zero sentinel at record-3 EOF.",
+    "The locked image contains three positive copy rows, one negative-size zero-fill row and the terminal pair; source declares the same 936-byte record layout."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 1,
+    "candidate_data_bytes_per_view": 936,
+    "positive_copy_rows": 3,
+    "zero_fill_rows": 1
+  },
+  "inputs": {
+    "boot_caller": {
+      "path": "g2/src/em9305/application/application_boot.c",
+      "sha256": "be417cd6c021c8c234bd635462cdfb78d35e388081dc451c318c7bae1c369182"
+    },
+    "independent_startup_review": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-startup-review-001/001/review-v2.json",
+      "sha256": "576231f710857c55af256ee6ff14d1a6c127a22f1c25749d9c30fe3f8478ac80"
+    },
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "source_candidate": {
+      "path": "g2/src/em9305/application/stock_residual_data.c",
+      "sha256": "8f32b8b702e8e8d238a2b0928e1df71cb9820ac9e49d74f226546b328c2a9da1"
+    },
+    "startup_report": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-startup-table-001/002/report.json",
+      "sha256": "17656ab9c2028691ad2ba3d23997a45d8d115bc326d19502e5d5d03d1ba015a6"
+    }
+  },
+  "limits": [
+    "This verifies stock record structure and extent, not byte identity of the rebuilt relocatable C object.",
+    "External NVM activation, independent whole-artifact pseudocode review and G1 remain open."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 936,
+      "copy_lengths": [
+        69,
+        776,
+        44
+      ],
+      "layout": "ini_v2_copy_down_record",
+      "record3_span": [
+        209952,
+        210888
+      ],
+      "runtime_span": [
+        "0x335820",
+        "0x335bc8"
+      ],
+      "sha256": "817f6eb4ab2b9eaa262970ee41afdb6ae81a751aa6ccdb5cf6aeb2672bdb69f0",
+      "zero_length": 19840
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
