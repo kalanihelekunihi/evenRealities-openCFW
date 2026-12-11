@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Two stock 2.2.9.22 Apollo layout-slot and BLE-connection function spans",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x005CFEF6",
+      "end": "0x005CFF24",
+      "name": "layout1_refresh_kind3_slots",
+      "confidence": "Inferred",
+      "stock_sha256": "ad47ed7b50a35ea4143de82141423cf7149bcf8148c63dcf9a74ce9edcb0e4ae"
+    },
+    {
+      "start": "0x005CFF24",
+      "end": "0x005D0094",
+      "name": "layout1_set_ble_connected",
+      "confidence": "Inferred",
+      "stock_sha256": "9cfbcfd8c6f01c960ffd2c1500819c271d9b6f57c851dd50f640a0112d9dc0c7"
+    }
+  ],
+  "review": [
+    "0x005CFEF6..0x005CFF24 has the same 46-byte function shape as 2.2.8.4 layout1_refresh_kind3_slots at 0x005BEC06..0x005BEC34.",
+    "0x005CFF24 begins with the same push and state-check path as the prior layout1_set_ble_connected function at 0x005BEC34. The code returns at 0x005D0028; bytes through 0x005D0094 are its data tail.",
+    "The former 0x005CFFC2 start is the second halfword of a 32-bit BL at 0x005CFFC0. The former 0x005D002A start lies in the data tail. The maintained 0x005CFFB8 end cut through the code."
+  ],
+  "limits": [
+    "Changed bodies need complete semantic and pseudocode review.",
+    "This correction does not establish complete C source, simulator boot, or hardware behavior."
+  ]
+}

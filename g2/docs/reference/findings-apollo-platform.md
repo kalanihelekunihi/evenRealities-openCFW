@@ -343,6 +343,12 @@ In 2.2.8.4, `layout1_refresh_kind3_slots` spans
 starts at `0x005BECC8` and `0x005BED5E` were interior fragments.
 [2.2.8.4 layout slots boundary review](../../evidence/g2-apollo-2284-layout-slots-boundary-review.json)
 
+In 2.2.9.22, the two corresponding functions span
+`0x005CFEF6..0x005CFF24` and `0x005CFF24..0x005D0094`.
+The latter returns at `0x005D0028` before its data tail. Two
+maintained starts inside it were not function entries.
+[2.2.9.22 layout-slot span review](../../evidence/g2-apollo-22922-layout-slot-span-review.json)
+
 The LVGL spinbox region contains two functions in both adjacent
 releases. In 2.2.8.4, `lv_spinbox_updatevalue` occupies
 `0x005D285A..0x005D29B0` including its data tail; a separate,
