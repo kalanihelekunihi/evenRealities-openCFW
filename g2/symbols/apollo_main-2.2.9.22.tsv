@@ -5967,8 +5967,7 @@ address	end	size	name	module	confidence	evidence	stock_sha256
 0x005623A0	0x00565054	11444	navigation_ui_reflash_page_handler	g2-navigation-ui	Inferred	2.2.9.22: changed from 2.2.8.4 0x0054F8B8 sim 0.758	417c9f203725123cca1b42c77c34ce9e46dd720e56a32aea3bcfe9525c011ba8
 0x00565054	0x005651E4	400	navigation_ui_exit_page_handler	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x00551EFC sim 0.897	78e3ee1dd98e8e526fd7aeda365c131c9bac323f18dd445fc1259b1d8f2b0103
 0x005651E4	0x005651EA	6	navigation_location_item_y	g2/src/apollo-main/ui/a-51-navigation-ui/navigation_ui_select.c	Strong	2.2.9.22: moved from 2.2.8.4 0x00552080	6b600134ef2dae6d4cf249dce890d454ffb43155cd454c5fdcba78369fd49181
-0x005651EA	0x00565342	344	navigation_location_list_select_page_motion_fifo_handler	g2-navigation-ui	Inferred	2.2.9.22: changed from 2.2.8.4 0x00552086 sim 0.930	7d73a974d9089db9b602eb8bd16551cd17f5becefc205bc711b10a85a38dc6f2
-0x00565342	0x005653AC	106	FUN_00565342		Unverified	2.2.9.22: added (new-body)	92f3acfa7f5184834699c9d30960fb578c4ff594b4d3e9540a5a57fbee7a3bf2
+0x005651EA	0x005653AC	450	navigation_location_list_select_page_motion_fifo_handler	g2-navigation-ui	Strong	2.2.9.22: reviewed motion handler return and next function prologue	f9c06c1ea0a0c6f47c601a587f06fa1ab750aaaa83b1e8ba76542ae2c6656382
 0x005653AC	0x00565650	676	navigation_rubber_band_anim_complete_cb	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x00552244 sim 0.891	f8f18ae38a6fcfdbc28eb5e51931fb8d785f7ea7bfc374e83c6a11ca5e3f17c6
 0x00565650	0x00565658	8	navigation_anim_set_y_exec_cb	g2/src/apollo-main/ui/a-51-navigation-ui/navigation_ui_select.c	Strong	2.2.9.22: moved from 2.2.8.4 0x005524D0	a740df511e178bd6c952b706013d1b3b93dc8693c4155b78b4159716ae5af30d
 0x00565658	0x0056596A	786	trigger_navigation_rubber_band_effect	g2-navigation-ui	Strong	2.2.9.22: changed-const from 2.2.8.4 0x005524D8 sim 1.000	b603915ca67fad2258d7a74db530351a010a71064557b4cd88f4738aa4e3cc71

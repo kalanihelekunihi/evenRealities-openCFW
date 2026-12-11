@@ -600,6 +600,12 @@ The corrected map-page span is 3,556 bytes in each stock image; the
 placed at its prologue, `0x0055F640`.
 [Navigation map-page cross-release span review](../../evidence/g2-apollo-22922-221010-navigation-map-page-span-review.json)
 
+The navigation selection motion handler in both releases also continued
+past its maintained end. Its terminal return precedes the next callback
+prologue at `0x005653AC` and `0x00567E5C`, respectively; the 2.2.9.22
+`0x00565342` row was an interior fragment.
+[Navigation motion-handler cross-release span review](../../evidence/g2-apollo-22922-221010-navigation-motion-handler-span-review.json)
+
 After the 2.2.7.14 and 2.2.8.4 corrections above, a fresh
 adjacent-release comparison has nine generated-only starts and ten
 maintained-only starts. All nineteen are classified as interior/data

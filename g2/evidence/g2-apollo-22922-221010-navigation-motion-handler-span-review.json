@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Navigation selection motion handler span in stock 2.2.9.22 and 2.2.10.10",
+  "image_base": "0x00438000",
+  "releases": [
+    {
+      "version": "2.2.9.22",
+      "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+      "former_end": "0x00565342",
+      "corrected_span": {
+        "start": "0x005651EA",
+        "end": "0x005653AC",
+        "return_at": "0x0056536E",
+        "stock_sha256": "f9c06c1ea0a0c6f47c601a587f06fa1ab750aaaa83b1e8ba76542ae2c6656382"
+      }
+    },
+    {
+      "version": "2.2.10.10",
+      "image_sha256": "b540cdaf7b56db1a898c764189088d46c8a7e602fd41af0ef4377f782c220e90",
+      "former_end": "0x00567DEA",
+      "corrected_span": {
+        "start": "0x00567C92",
+        "end": "0x00567E5C",
+        "return_at": "0x00567E16",
+        "stock_sha256": "6e0e7ed305028cd175c4fe260a04f88e2d2e43b7e4794a441366593ea7776035"
+      }
+    }
+  ],
+  "review": [
+    "Both maintained ends are ordinary instructions inside the motion handler, preceding its terminal pop to PC.",
+    "The following navigation_rubber_band_anim_complete_cb has a distinct Thumb push prologue at each corrected end.",
+    "The 2.2.9.22 address-based row at 0x00565342 was an interior fragment, not another function."
+  ],
+  "limits": [
+    "This local boundary correction does not establish whole-image completeness."
+  ]
+}
