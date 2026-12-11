@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scope": "Ten stock 2.2.9.22 Apollo teleprompt line-view function boundaries",
+  "image_base": "0x00438000",
+  "image_sha256": "c9634919597c54815d0ce3176047add940a8827b68c5faf869864018d73d9a9d",
+  "functions": [
+    {
+      "start": "0x005A325C",
+      "end": "0x005A3298",
+      "name": "line_view_find",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005901D0",
+      "stock_sha256": "f94857f1931a665cd63f6368039320e4bbd678db8a1a79e522dc2f38c9287938"
+    },
+    {
+      "start": "0x005A3298",
+      "end": "0x005A32C4",
+      "name": "line_view_alloc",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0059020C",
+      "stock_sha256": "e615a3b1573c7e41340c4fb50494dde6cfcca55652016dc8761e34508e98e32b"
+    },
+    {
+      "start": "0x005A32C4",
+      "end": "0x005A3346",
+      "name": "line_view_apply_highlight",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x00590238 sim 1.000",
+      "stock_sha256": "80aeee7b1a6d665b7597077df92fdfd9cc9bb557344f8b6a87634074e9e611b2"
+    },
+    {
+      "start": "0x005A3346",
+      "end": "0x005A3374",
+      "name": "line_view_load",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005902BA",
+      "stock_sha256": "6cb14e689f0cf951a5b1b562b4b91ef33fee8edc3f61cc3308e6540b620b8b63"
+    },
+    {
+      "start": "0x005A3374",
+      "end": "0x005A3518",
+      "name": "teleprompt_line_view_create",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005902E8",
+      "stock_sha256": "512fc09bb95a8c73c46d3ac9caa2f863ad52c297500223f1b191cae46c865031"
+    },
+    {
+      "start": "0x005A3518",
+      "end": "0x005A35AC",
+      "name": "teleprompt_line_view_set_total",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x0059048C sim 0.984",
+      "stock_sha256": "285b46339c7098752b5a993aa119a66838bf27595cdf0dd9e7208a1232b7043a"
+    },
+    {
+      "start": "0x005A35AC",
+      "end": "0x005A3752",
+      "name": "teleprompt_line_view_rebalance",
+      "confidence": "Inferred",
+      "adjacent_release_match": "2.2.9.22: changed from 2.2.8.4 0x00590520 sim 1.000",
+      "stock_sha256": "b72a34b8955c39c7a5d3e718ea479a4b575c51d0630721a564b21bfc31c4fd40"
+    },
+    {
+      "start": "0x005A3752",
+      "end": "0x005A3798",
+      "name": "teleprompt_line_view_on_page_loaded",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x005906C6",
+      "stock_sha256": "7e38b5266b1adabc4bcc6389ff103733a3deaa7b7db1b0d56dcfc513b5a8a267"
+    },
+    {
+      "start": "0x005A3798",
+      "end": "0x005A37CC",
+      "name": "teleprompt_line_view_refresh_highlight",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x0059070C",
+      "stock_sha256": "1030edcf41af489bcc1e330f01bf916480ab53e5a01d3ae5b6e746d8c9b23bf9"
+    },
+    {
+      "start": "0x005A37CC",
+      "end": "0x005A37EA",
+      "name": "teleprompt_line_view_is_near",
+      "confidence": "Strong",
+      "adjacent_release_match": "2.2.9.22: moved from 2.2.8.4 0x00590740",
+      "stock_sha256": "f949925b32d6c528aac0856f7cc87b65e32dfa7738cdb3d420d146e13d328bef"
+    }
+  ],
+  "review": [
+    "The maintained table omitted line_view_find, line_view_alloc, line_view_load, teleprompt_line_view_create, teleprompt_line_view_on_page_loaded, teleprompt_line_view_refresh_highlight, and teleprompt_line_view_is_near.",
+    "The 0x005A3518..0x005A3752 aggregate contains teleprompt_line_view_set_total and teleprompt_line_view_rebalance as separate functions. The 0x005A32C4 body was generic despite a prior-release match.",
+    "All ten replacement starts have separate entry sequences and individually hashed stock spans; the block is contiguous through 0x005A37EA."
+  ],
+  "limits": [
+    "Names of changed bodies are inferred from adjacent-release matching and need full semantic review.",
+    "This boundary review does not establish complete pseudocode, C source, simulator boot, or hardware behavior."
+  ]
+}

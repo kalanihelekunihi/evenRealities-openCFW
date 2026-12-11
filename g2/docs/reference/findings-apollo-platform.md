@@ -282,6 +282,12 @@ reviewed 2.2.7.14 boundaries shifted by `0x38`. A four-byte gap and
 the trailing data region remain outside their function rows.
 [2.2.8.4 line-view boundary review](../../evidence/g2-apollo-2284-line-view-boundary-review.json)
 
+The 2.2.9.22 line-view block at `0x005A325C..0x005A37EA`
+contains ten functions. The maintained table omitted eight starts,
+grouped two functions into one row, and left the highlight helper
+generic. Changed-body names remain inferred.
+[2.2.9.22 line-view boundary review](../../evidence/g2-apollo-22922-line-view-boundary-review.json)
+
 The 2.2.8.4 line-cache aggregate
 `0x005913B2..0x005927D8` contains eighteen functions matching the
 reviewed 2.2.7.14 starts and ends shifted by `0x38`. Seven data
