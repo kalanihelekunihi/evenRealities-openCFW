@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-056/001/receipt.json",
+      "sha256": "934cde5369dea9261e25f2750d6e26666d779ffca36ddda8ce5efc86678b6639"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-056/001/classify.py",
+      "sha256": "04df080fa16888d4fb211b496a9b8ce901527695f7d0decc8a1d0143e637ea77"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-056/001/coverage-draft.jsonl",
+      "sha256": "b828f715ab8d4fc38e96da8af1845f390416415447122f512fc9b3760363d9bc"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-isr-continuations.json",
+      "sha256": "e2b7751d2485dd4e870db3f303f1a542436ff122c0343f35931176a390b07fd1"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-isr-continuations-001/001/reproduce.py",
+      "sha256": "eed9af21ece0ec7ff83f7b66a9cd27e5409357dd675d66b64137f4d128efa7bf"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_candidate_isrs": 13,
+    "coverage_rows": 363,
+    "matched_prefixes": 14,
+    "new_continuation_candidate_bytes_per_view": 1602,
+    "record3_code_candidate_bytes_total": 5488,
+    "unresolved_prefixes": 1
+  },
+  "limits": [
+    "The 13 extents are candidate code from contiguous instruction decoding and terminal rtie, not authenticated function reviews or full control-flow proofs.",
+    "The 0x30f170 match remains prefix-only; no full function boundary is inferred.",
+    "Bytes following each rtie are excluded, including possible alignment NOPs."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical EM9305 ISR continuation candidate evidence and two-view coverage draft 056.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
