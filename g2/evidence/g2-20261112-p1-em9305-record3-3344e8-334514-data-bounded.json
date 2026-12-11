@@ -1,0 +1,89 @@
+{
+  "basis": [
+    "Five stock ARC instructions load or store these table addresses.",
+    "The bytes form two exact function-pointer lists and a 0,1,2,3 word table."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_table_candidates": 3,
+    "candidate_data_bytes_per_view": 44
+  },
+  "inputs": {
+    "record3": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-em9305-image-materialization-001/001/ble_em9305-record-3.bin",
+      "sha256": "0de6e945a56ec886a92e44d4eaefe02fbca6db11f8747876e30bffb45cffce03"
+    },
+    "stock_disassembly": {
+      "path": "g2/research/corpus/em9305/objdump/open-2026-09-29/em9305-0x302400-0x335BC8.s",
+      "sha256": "ddb5f97e1159d8448992dd856a0bee397873017891028a036cf2ff1c367493df"
+    }
+  },
+  "limits": [
+    "Individual table use and any indirect dispatch require pseudocode review.",
+    "Candidate data only; no canonical admission or G1 completion."
+  ],
+  "schema_version": 1,
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "tables": [
+    {
+      "candidate_bytes": 20,
+      "layout": "qp_function_table_a",
+      "record3_span": [
+        205032,
+        205052
+      ],
+      "runtime_span": [
+        "0x3344e8",
+        "0x3344fc"
+      ],
+      "sha256": "f5af8c593a2381335f61a03986cefc580f56c076b7b13857c715b4fe30f07e67",
+      "word_values": [
+        "0x311490",
+        "0x311274",
+        "0x310ee4",
+        "0x310e28",
+        "0x310da0"
+      ]
+    },
+    {
+      "candidate_bytes": 16,
+      "layout": "qp_index_table",
+      "record3_span": [
+        205052,
+        205068
+      ],
+      "runtime_span": [
+        "0x3344fc",
+        "0x33450c"
+      ],
+      "sha256": "baed642339816affb3fe8719792d0e4ce82f12db72b7373d244eaa65445800fe",
+      "word_values": [
+        "0x0",
+        "0x1",
+        "0x2",
+        "0x3"
+      ]
+    },
+    {
+      "candidate_bytes": 8,
+      "layout": "qp_function_table_b",
+      "record3_span": [
+        205068,
+        205076
+      ],
+      "runtime_span": [
+        "0x33450c",
+        "0x334514"
+      ],
+      "sha256": "3c98dbec3bd02f064005c97d19e4e02dba485f13188c079161910c4bfc18416c",
+      "word_values": [
+        "0x311490",
+        "0x311274"
+      ]
+    }
+  ],
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
