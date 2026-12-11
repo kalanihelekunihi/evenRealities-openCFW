@@ -1,0 +1,77 @@
+{
+  "campaign_id": "20261112T092142Z",
+  "inputs": {
+    "entry_hop_index_sha256": "9f1deadb6dae046f1b125cfb8bfb4befb1324f8f08ef1e087d53e709937c6cb4",
+    "fhdr_replay_index_sha256": "4762b30618f8fd483fc6b802daaac7d35110e63c7462299b6bae418d580ea472",
+    "record2_sha256": "fd94baffbf73433a951033ca0c44a5c60c3771af503eeb455a1b4941519d4f6f",
+    "stock_package_sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+  },
+  "limits": [
+    "Header and entry roles reuse bounded earlier reviews; six trailing 0xff bytes are a padding candidate awaiting independent classification.",
+    "External boot-ROM acceptance and execution, full record-3 coverage, canonical admission and G1 remain open."
+  ],
+  "result": {
+    "entry_branch_target": "0x30ed80",
+    "partition": [
+      {
+        "bytes_hex": "464844520028030028203000a03b0300f3f4b7ceffffffff00000000000028203000943b30870000",
+        "package_span": [
+          1004,
+          1044
+        ],
+        "record2_offsets": [
+          0,
+          40
+        ],
+        "role": "container_header",
+        "runtime_span": [
+          "0x302000",
+          "0x302028"
+        ],
+        "sha256": "d6285323fe15311ed8e0ac1c8201eb43ea310d25a9cc780dc57f79bc3712a756"
+      },
+      {
+        "bytes_hex": "db44800078f955054006",
+        "package_span": [
+          1044,
+          1054
+        ],
+        "record2_offsets": [
+          40,
+          50
+        ],
+        "role": "entry_code_candidate",
+        "runtime_span": [
+          "0x302028",
+          "0x302032"
+        ],
+        "sha256": "f0d6ac1b1cebeae743a105d83c753f8f531c32f691db1ab5e461f91f7140b169"
+      },
+      {
+        "bytes_hex": "ffffffffffff",
+        "package_span": [
+          1054,
+          1060
+        ],
+        "record2_offsets": [
+          50,
+          56
+        ],
+        "role": "erased_padding_candidate",
+        "runtime_span": [
+          "0x302032",
+          "0x302038"
+        ],
+        "sha256": "ce8bee525d6736e9825261b19a9b51719f9dc4bb728e95cf7067a2142b03b362"
+      }
+    ],
+    "record2_size": 56
+  },
+  "schema_version": 1,
+  "scope": "Exact 56-byte EM9305 record-2 partition into FHDR, reviewed entry hop and erased tail candidate.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classify.py": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-027/001/classify.py",
+      "sha256": "c061b058a04aaad58d60152b95fabfdc0cf1c331fb919b789f40c2e644782f76"
+    },
+    "coverage-draft.jsonl": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-027/001/coverage-draft.jsonl",
+      "sha256": "cebccede5f68d0c037002775adb08d35598c1dfcfb67e562eead8564b9462df3"
+    },
+    "receipt.json": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-027/001/receipt.json",
+      "sha256": "31e967233b760b130b5292fc623dda4ad37b2973f077e1498c32aa0c478c5918"
+    },
+    "record2_partition_evidence": {
+      "path": "g2/evidence/g2-20261112-p1-em9305-record2-byte-partition.json",
+      "sha256": "746c46813d360a79db9f39797748f625a2d7ea341b6a52f031cc31b252e2c034"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "coverage_rows": 177,
+    "record2_code_candidate_bytes": 10,
+    "record2_container_bytes": 40,
+    "record2_padding_candidate_bytes": 6,
+    "record2_unknown_bytes": 0
+  },
+  "limits": [
+    "Candidate roles await independent review.",
+    "External boot-ROM acceptance, record-3 application coverage, full pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical complete byte partition candidate for locked EM9305 record 2.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
