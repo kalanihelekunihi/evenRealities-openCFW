@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1252/001/receipt.json",
+      "sha256": "4ddcc2e5f059b0b727d5e174765af333c38699039fcc71015dfe1b1d183a0a6e"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1252/001/classify.py",
+      "sha256": "9b3e71a33a3e7a4dd6fdc7b9161588806391d021bfdf8425f1ed108e7c8c6acd"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1252/001/coverage-draft.jsonl",
+      "sha256": "f4f4724d0dae12062cc978d5315a542cc2fa9c052ff15d09ee109bb6d4bf42ab"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c478-c48c-bounded.json",
+      "sha256": "eb6c6098f5d6197f9393d2779a4ae1a834eec9959d87b1c28b3541c8efba6886"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 16,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9723
+  },
+  "limits": [
+    "The RTOS wait forwarder behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical RTOS wait forwarder at image offset 0xc478-0xc48c, coverage draft 1252.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
