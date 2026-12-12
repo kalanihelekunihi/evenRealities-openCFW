@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1087/001/receipt.json",
+      "sha256": "b946fa6a43c813c2500f57208d23fd23a247ddde1198239d37aca7a17f59a3e2"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1087/001/classify.py",
+      "sha256": "94724b14495f255617c4375966171011c1be54ce77eff0d304d4a0933adb8f6b"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1087/001/coverage-draft.jsonl",
+      "sha256": "b11176bae03de479d88d8a1f46ee731eec64153525da7aaf70c79ef3126883a4"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-86e0-86f4-bounded.json",
+      "sha256": "31ed9f876f2b9f4fdaf8fe74ae402a7dd160d6532125649dc8c62007983e5ece"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 20,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8975
+  },
+  "limits": [
+    "The controller timer field reset behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller timer field reset at image offset 0x86e0-0x86f4, coverage draft 1087.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
