@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1214/001/receipt.json",
+      "sha256": "2d1ae337619ff4dc02533fa050c7e02861acd7e1d3d3a9272185d96b4c57f3b5"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1214/001/classify.py",
+      "sha256": "ca689a5b5ec6f7e432a1c25512d7ddacfa5c6f95a49b508b7347af0982362a8d"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1214/001/coverage-draft.jsonl",
+      "sha256": "fb1ef001b0849968178d18215006bcc5b51807601edcdfd96ecf064b5ae1e2a7"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-bb74-bb90-bounded.json",
+      "sha256": "23d739ae31464d738d6a69cdaf8d0fec30ed5f7d883ccbb49fcd74b5cba05f35"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 22,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9581
+  },
+  "limits": [
+    "The sensor retry timer reset behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor retry timer reset at image offset 0xbb74-0xbb90, coverage draft 1214.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
