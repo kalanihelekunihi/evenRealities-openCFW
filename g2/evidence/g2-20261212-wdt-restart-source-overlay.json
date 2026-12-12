@@ -1,0 +1,59 @@
+{
+  "candidate_bundle_sha256": "9de77d9bccb646223364fd7f652b0b03f6a3d4f59f5ad49dd5f21cc25312a08d",
+  "candidate_payload_sha256": "3791756c3f7675e4aa92678990bc05135ec9ed3b060616cab09b9e65f4d977bd",
+  "candidate_report_sha256": "369d462414ac0a0e11d5ff83cdc793e70f5ec3c8a9ef29d56632c6b992c915e7",
+  "compile_mode": "GNU pure code without PC-relative literals",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main watchdog HAL restart source overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868426,
+    "apollo_main_source_built_bytes": 1100
+  },
+  "prior_provider_bytes_preserved": 426,
+  "provider_address": "0x52A3DA",
+  "schema_version": 1,
+  "simulator": {
+    "advertising_enable_packets": 1,
+    "candidate_log_sha256": "eba3c765f6cb40dc7d93d1b6fc5755f2b7a6a9f80f66b844b89908bff84e3e09",
+    "candidate_wdt_restart_entry_count": 15824,
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "entry_count_note": "Call counts differ over fixed virtual time; this does not establish cycle-level equivalence.",
+    "hci_packet_count": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_log_sha256": "bab7bd58de81fd6a9b5ba13897e3c63f186ab764635330588c89799f75c0d7cb",
+    "stock_register_log_sha256": "91f01b4724f4bad8492114e4188e5dba56bdf264cffcc9ba75b5b3bf4d26ffff",
+    "stock_wdt_restart_entry_count": 14954,
+    "virtual_seconds": 4,
+    "watchdog_registers_after_boot": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    },
+    "watchdog_registers_match_stock": true
+  },
+  "source": "third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_wdt.c",
+  "source_provider_bytes": 20,
+  "source_region_sha256": "47a5815a315587b92a2202c72d8c0fc1c0c5d81f8cd35bd175e85e62d2d9e15a",
+  "source_sha256": "89bdac3560afebea8cb92f8d455e8ae6a1e3956c43da1a71ad3e17e5d7616c74",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 20,
+  "validation": {
+    "core_test": "pass",
+    "overlay_build": "pass",
+    "seven_prior_overlay_regressions": "pass",
+    "sources_check": "pass"
+  }
+}

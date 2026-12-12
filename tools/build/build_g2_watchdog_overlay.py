@@ -45,6 +45,8 @@ WDT_START_ADDRESS = 0x52A32C
 WDT_START_PROVIDER_SIZE = 72
 WDT_STOP_ADDRESS = 0x52A38A
 WDT_STOP_PROVIDER_SIZE = 66
+WDT_RESTART_ADDRESS = 0x52A3DA
+WDT_RESTART_PROVIDER_SIZE = 20
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -70,7 +72,7 @@ def load_packager():
 def build(baseline: Path, output: Path, with_icache: bool = False,
           with_boot_delay: bool = False, with_reset_status: bool = False,
           with_wdt_config: bool = False, with_wdt_start: bool = False,
-          with_wdt_stop: bool = False) -> None:
+          with_wdt_stop: bool = False, with_wdt_restart: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -81,6 +83,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("watchdog start overlay requires the preceding configuration overlay")
     if with_wdt_stop and not with_wdt_start:
         raise ValueError("watchdog stop overlay requires the preceding start overlay")
+    if with_wdt_restart and not with_wdt_stop:
+        raise ValueError("watchdog restart overlay requires the preceding stop overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -381,6 +385,54 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                 "stock_sha256": digest(stock[stop_offset:stop_offset + WDT_STOP_PROVIDER_SIZE]),
                                 "source_region_sha256": digest(stop_provider),
                                 "compile_command": pure_command, "link_command": stop_link}
+        wdt_restart_receipt = None
+        if with_wdt_restart:
+            restart_offset = WRAPPER_SIZE + WDT_RESTART_ADDRESS - LOAD_ADDRESS
+            restart_owner = next((region for region in main_accounting["regions"]
+                                  if region["start"] <= restart_offset and
+                                  restart_offset + WDT_RESTART_PROVIDER_SIZE <= region["end"]), None)
+            if restart_owner is None or restart_owner["owner"] != "binary-pull-through":
+                raise ValueError("watchdog HAL restart region is not stock-backed in baseline")
+            restart_matches = [item for item in functions(pure_obj)
+                               if item["symbol"] == "am_hal_wdt_restart"]
+            if (len(restart_matches) != 1 or
+                    restart_matches[0]["size"] != WDT_RESTART_PROVIDER_SIZE or
+                    restart_matches[0]["relocation_records"]):
+                raise ValueError("watchdog HAL restart is not a bounded relocation-free 20-byte function")
+            restart_disassembly = subprocess.run(["arm-none-eabi-objdump", "-d",
+                                                 "--section=.text.am_hal_wdt_restart", str(pure_obj)],
+                                                check=True, capture_output=True, text=True).stdout
+            if "[pc," in restart_disassembly or "\tadr" in restart_disassembly:
+                raise ValueError("watchdog HAL restart contains a PC-relative literal")
+            restart_link_dir = stage / "wdt-restart-linked"
+            restart_link_dir.mkdir()
+            restart_script = restart_link_dir / "layout.ld"
+            restart_script.write_text(f"SECTIONS {{ .provider 0x{WDT_RESTART_ADDRESS:x} : SUBALIGN(2) "
+                                      "{ *(.text.am_hal_wdt_restart) }\n/DISCARD/ : { *(*) } }\n")
+            restart_elf = restart_link_dir / "provider.elf"
+            restart_link = ["arm-none-eabi-ld", "-T", str(restart_script), "-o", str(restart_elf),
+                            str(pure_obj)]
+            linked = subprocess.run(restart_link, capture_output=True, text=True)
+            (restart_link_dir / "link.log").write_text(linked.stdout + linked.stderr)
+            if linked.returncode:
+                raise ValueError("watchdog HAL restart pure-code link failed")
+            linked_matches = [item for item in functions(restart_elf)
+                              if item["symbol"] == "am_hal_wdt_restart"]
+            if (len(linked_matches) != 1 or
+                    linked_matches[0]["address"] != WDT_RESTART_ADDRESS or
+                    linked_matches[0]["size"] != WDT_RESTART_PROVIDER_SIZE or
+                    linked_matches[0]["relocations"]):
+                raise ValueError("watchdog HAL restart linked shape changed")
+            restart_provider = linked_matches[0]["data"]
+            image[restart_offset:restart_offset + WDT_RESTART_PROVIDER_SIZE] = restart_provider
+            providers.append((restart_offset, WDT_RESTART_PROVIDER_SIZE))
+            (stage / "wdt-restart-provider.bin").write_bytes(restart_provider)
+            wdt_restart_receipt = {"source": str(WDT_SOURCE),
+                                   "source_sha256": digest((ROOT / WDT_SOURCE).read_bytes()),
+                                   "address": hex(WDT_RESTART_ADDRESS), "bytes": WDT_RESTART_PROVIDER_SIZE,
+                                   "stock_sha256": digest(stock[restart_offset:restart_offset + WDT_RESTART_PROVIDER_SIZE]),
+                                   "source_region_sha256": digest(restart_provider),
+                                   "compile_command": pure_command, "link_command": restart_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -429,6 +481,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "wdt_config_provider": wdt_config_receipt,
             "wdt_start_provider": wdt_start_receipt,
             "wdt_stop_provider": wdt_stop_receipt,
+            "wdt_restart_provider": wdt_restart_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -455,7 +508,9 @@ if __name__ == "__main__":
                         help="also replace the 72-byte watchdog HAL start function")
     parser.add_argument("--with-wdt-stop", action="store_true",
                         help="also replace the 66-byte watchdog HAL stop function")
+    parser.add_argument("--with-wdt-restart", action="store_true",
+                        help="also replace the 20-byte watchdog HAL restart function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
-          args.with_wdt_stop)
+          args.with_wdt_stop, args.with_wdt_restart)
