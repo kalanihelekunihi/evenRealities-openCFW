@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "The routine configures platform pin routes, clock fields, and multiple interrupt priorities and enables.",
+    "Clock and pin port pointers plus route constants follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 298,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1053/001/coverage-draft.jsonl",
+      "sha256": "a0eea0b5c7089788c23100c87ab78042a225be4118f5e5c94ce81ce4497fb36d"
+    }
+  },
+  "limits": [
+    "The platform route behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 298,
+      "candidate_kind": "code",
+      "flash_span": [
+        27200,
+        27498
+      ],
+      "payload_span": [
+        27232,
+        27530
+      ],
+      "role": "platform pin clock and interrupt route configuration",
+      "runtime_span": [
+        "0x8006a40",
+        "0x8006b6a"
+      ],
+      "sha256": "7aef064e38dc6e49b1725c221ae4244fc9b68d9c7ff7fbeac540fe1c2048fea6"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        27498,
+        27500
+      ],
+      "payload_span": [
+        27530,
+        27532
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8006b6a",
+        "0x8006b6c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27500,
+        27504
+      ],
+      "payload_span": [
+        27532,
+        27536
+      ],
+      "role": "clock controller base",
+      "runtime_span": [
+        "0x8006b6c",
+        "0x8006b70"
+      ],
+      "sha256": "11fbabbe6be3e74f2236fda45d47641a112597779350c19179397c8f4c7135be"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27504,
+        27508
+      ],
+      "payload_span": [
+        27536,
+        27540
+      ],
+      "role": "pin port base one",
+      "runtime_span": [
+        "0x8006b70",
+        "0x8006b74"
+      ],
+      "sha256": "e8fd0a95676f1fea3218b0f40d9d2283c13de74d5e9700087251abce2c1d7054"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27508,
+        27512
+      ],
+      "payload_span": [
+        27540,
+        27544
+      ],
+      "role": "route configuration constant",
+      "runtime_span": [
+        "0x8006b74",
+        "0x8006b78"
+      ],
+      "sha256": "a5e8de5881aa7c5ffc854942df98cfa54c4a6feca2d06d352c66680cd335f7a3"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27512,
+        27516
+      ],
+      "payload_span": [
+        27544,
+        27548
+      ],
+      "role": "pin port base two",
+      "runtime_span": [
+        "0x8006b78",
+        "0x8006b7c"
+      ],
+      "sha256": "f92c1073f990bd4a430f72d70605d67ac0e33908d61f162e71b9e1d81d3663a5"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        27516,
+        27520
+      ],
+      "payload_span": [
+        27548,
+        27552
+      ],
+      "role": "route configuration constant",
+      "runtime_span": [
+        "0x8006b7c",
+        "0x8006b80"
+      ],
+      "sha256": "0c7a6b797256a9a5704007a69433a7bc20f45fda58980226082eca5474b6b07d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
