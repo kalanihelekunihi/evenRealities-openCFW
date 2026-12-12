@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-905/001/receipt.json",
+      "sha256": "8858792348017565dff520485b5a8283e6f85b44a4e13aee8ed1fe9fe3bc1ccf"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-905/001/classify.py",
+      "sha256": "5f6d7a09818e9937025e19f66353d6174a9be54ee42958642453e04bc98d9fef"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-905/001/coverage-draft.jsonl",
+      "sha256": "16b93f8e506512539a0a0a8efdbe7a765f59e208c2858bc0d1b82560a3ad3c84"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-085c-0928-bounded.json",
+      "sha256": "912b1a8be7c102bdcbb4568a23fc69958b1990bd816f700e0a393cf3f44a1e89"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 192,
+    "new_data_candidate_bytes_per_view": 12,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7919
+  },
+  "limits": [
+    "Receive parser behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case receive parser at image offset 0x85c-0x928, coverage draft 905.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
