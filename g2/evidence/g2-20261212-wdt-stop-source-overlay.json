@@ -1,0 +1,59 @@
+{
+  "adjacent_stock_bytes_preserved": 14,
+  "candidate_bundle_sha256": "fe92b36818e38b1cfcfb75ff3fef02ee7032649e381f77cb2574effa8adcea1d",
+  "candidate_payload_sha256": "889c4f69df166d637629bb54f4092f87c3471978af4ae1bd80dd29a9fd77be18",
+  "candidate_report_sha256": "efebf417bac22a915c5b8aba3e6b5abf396e35d72455aa0f85843b9f216e41f0",
+  "clock_release_binding": "0x4C4530",
+  "compile_mode": "GNU pure code without PC-relative literals",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main watchdog HAL stop source overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868446,
+    "apollo_main_source_built_bytes": 1080
+  },
+  "prior_provider_bytes_preserved": 360,
+  "provider_address": "0x52A38A",
+  "schema_version": 1,
+  "simulator": {
+    "advertising_enable_packets": 1,
+    "candidate_log_sha256": "6ae366f476c419a29cd815e8d73d1371be21657ad0e6467f2e95e45c63dfdb01",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packet_count": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_log_sha256": "221666491e2fa9cc0ceaf438f119a70d66b9f4d7e3b2d4305963b69e738d8f7b",
+    "stock_register_log_sha256": "91f01b4724f4bad8492114e4188e5dba56bdf264cffcc9ba75b5b3bf4d26ffff",
+    "virtual_seconds": 4,
+    "watchdog_registers_after_boot": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    },
+    "watchdog_registers_match_stock": true,
+    "wdt_stop_entry_count": 2
+  },
+  "source": "third-party/upstream/ambiqhal-apollo510/mcu/apollo510/hal/am_hal_wdt.c",
+  "source_provider_bytes": 66,
+  "source_region_sha256": "16d2714e8393473ac0b04a6ff0c17c0293dc5fd9a1c308764dea448362ac32f3",
+  "source_sha256": "89bdac3560afebea8cb92f8d455e8ae6a1e3956c43da1a71ad3e17e5d7616c74",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 80,
+  "validation": {
+    "core_test": "pass",
+    "overlay_build": "pass",
+    "six_prior_overlay_regressions": "pass",
+    "sources_check": "pass"
+  }
+}

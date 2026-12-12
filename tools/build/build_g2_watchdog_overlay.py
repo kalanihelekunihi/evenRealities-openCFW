@@ -43,6 +43,8 @@ WDT_CONFIG_ADDRESS = 0x52A2D8
 WDT_CONFIG_PROVIDER_SIZE = 80
 WDT_START_ADDRESS = 0x52A32C
 WDT_START_PROVIDER_SIZE = 72
+WDT_STOP_ADDRESS = 0x52A38A
+WDT_STOP_PROVIDER_SIZE = 66
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -67,7 +69,8 @@ def load_packager():
 
 def build(baseline: Path, output: Path, with_icache: bool = False,
           with_boot_delay: bool = False, with_reset_status: bool = False,
-          with_wdt_config: bool = False, with_wdt_start: bool = False) -> None:
+          with_wdt_config: bool = False, with_wdt_start: bool = False,
+          with_wdt_stop: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -76,6 +79,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("watchdog configuration overlay requires the preceding reset status overlay")
     if with_wdt_start and not with_wdt_config:
         raise ValueError("watchdog start overlay requires the preceding configuration overlay")
+    if with_wdt_stop and not with_wdt_start:
+        raise ValueError("watchdog stop overlay requires the preceding start overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -317,6 +322,65 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                  "stock_sha256": digest(stock[start_offset:start_offset + WDT_START_PROVIDER_SIZE]),
                                  "source_region_sha256": digest(start_provider),
                                  "link_command": start_link}
+        wdt_stop_receipt = None
+        if with_wdt_stop:
+            stop_offset = WRAPPER_SIZE + WDT_STOP_ADDRESS - LOAD_ADDRESS
+            stop_owner = next((region for region in main_accounting["regions"]
+                               if region["start"] <= stop_offset and
+                               stop_offset + WDT_STOP_PROVIDER_SIZE <= region["end"]), None)
+            if stop_owner is None or stop_owner["owner"] != "binary-pull-through":
+                raise ValueError("watchdog HAL stop region is not stock-backed in baseline")
+            receipt = json.loads((wdt_qualification / "compilation/0000/receipt.json").read_text())
+            pure_obj = stage / "wdt-stop-pure.o"
+            dependency_file = stage / "wdt-stop-pure.d"
+            pure_command = receipt["argv"].copy()
+            pure_command.insert(pure_command.index("--") + 1, "-mpure-code")
+            pure_command[pure_command.index("-MF") + 1] = str(dependency_file)
+            pure_command[pure_command.index("-o") + 1] = str(pure_obj)
+            with (stage / "wdt-stop-compile.log").open("w") as log:
+                subprocess.run(pure_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            stop_matches = [item for item in functions(pure_obj)
+                            if item["symbol"] == "am_hal_wdt_stop"]
+            if len(stop_matches) != 1 or stop_matches[0]["size"] != WDT_STOP_PROVIDER_SIZE:
+                raise ValueError("watchdog HAL pure-code stop is not a bounded 66-byte function")
+            if {item["symbol"] for item in stop_matches[0]["relocation_records"]} != {
+                    "am_hal_clkmgr_clock_release"}:
+                raise ValueError("watchdog HAL stop clock binding changed")
+            disassembly = subprocess.run(["arm-none-eabi-objdump", "-d",
+                                          "--section=.text.am_hal_wdt_stop", str(pure_obj)],
+                                         check=True, capture_output=True, text=True).stdout
+            if "[pc," in disassembly or "\tadr" in disassembly:
+                raise ValueError("watchdog HAL stop contains a PC-relative literal")
+            stop_link_dir = stage / "wdt-stop-linked"
+            stop_link_dir.mkdir()
+            stop_script = stop_link_dir / "layout.ld"
+            stop_script.write_text(f"SECTIONS {{ .provider 0x{WDT_STOP_ADDRESS:x} : SUBALIGN(2) "
+                                   "{ *(.text.am_hal_wdt_stop) }\n/DISCARD/ : { *(*) } }\n")
+            stop_elf = stop_link_dir / "provider.elf"
+            stop_link = ["arm-none-eabi-ld", "-T", str(stop_script), "-o", str(stop_elf),
+                         str(pure_obj), "--defsym=am_hal_clkmgr_clock_release=0x4c4530"]
+            linked = subprocess.run(stop_link, capture_output=True, text=True)
+            (stop_link_dir / "link.log").write_text(linked.stdout + linked.stderr)
+            if linked.returncode:
+                raise ValueError("watchdog HAL stop pure-code link failed")
+            linked_matches = [item for item in functions(stop_elf)
+                              if item["symbol"] == "am_hal_wdt_stop"]
+            if (len(linked_matches) != 1 or
+                    linked_matches[0]["address"] != WDT_STOP_ADDRESS or
+                    linked_matches[0]["size"] != WDT_STOP_PROVIDER_SIZE or
+                    linked_matches[0]["relocations"]):
+                raise ValueError("watchdog HAL stop linked shape changed")
+            stop_provider = linked_matches[0]["data"]
+            image[stop_offset:stop_offset + WDT_STOP_PROVIDER_SIZE] = stop_provider
+            providers.append((stop_offset, WDT_STOP_PROVIDER_SIZE))
+            (stage / "wdt-stop-provider.bin").write_bytes(stop_provider)
+            wdt_stop_receipt = {"source": str(WDT_SOURCE),
+                                "source_sha256": digest((ROOT / WDT_SOURCE).read_bytes()),
+                                "address": hex(WDT_STOP_ADDRESS), "bytes": WDT_STOP_PROVIDER_SIZE,
+                                "stock_sha256": digest(stock[stop_offset:stop_offset + WDT_STOP_PROVIDER_SIZE]),
+                                "source_region_sha256": digest(stop_provider),
+                                "compile_command": pure_command, "link_command": stop_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -364,6 +428,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "reset_status_provider": reset_receipt,
             "wdt_config_provider": wdt_config_receipt,
             "wdt_start_provider": wdt_start_receipt,
+            "wdt_stop_provider": wdt_stop_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -388,6 +453,9 @@ if __name__ == "__main__":
                         help="also replace the 80-byte watchdog HAL configuration function")
     parser.add_argument("--with-wdt-start", action="store_true",
                         help="also replace the 72-byte watchdog HAL start function")
+    parser.add_argument("--with-wdt-stop", action="store_true",
+                        help="also replace the 66-byte watchdog HAL stop function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
-          args.with_reset_status, args.with_wdt_config, args.with_wdt_start)
+          args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
+          args.with_wdt_stop)

@@ -24,6 +24,9 @@ preserving the adjacent four bytes of its stock span.
 With `--with-wdt-start`, it links the matching Ambiq HAL C watchdog start
 function at `0x52A32C`, binding its clock request to the recovered stock
 callee. This replaces 72 bytes of the 94-byte stock span.
+With `--with-wdt-stop`, it compiles that pinned C with GNU pure-code placement
+and replaces 66 bytes at the halfword-aligned `0x52A38A`, binding the clock
+release callee and preserving the remaining 14 bytes of the stock span.
 These source bodies differ from stock bytes; the rest of
 the baseline retains its existing ownership. These candidates are for
 simulator comparison and do not establish source completeness or device
