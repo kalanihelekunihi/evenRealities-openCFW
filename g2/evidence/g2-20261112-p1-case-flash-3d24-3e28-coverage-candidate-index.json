@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-981/001/receipt.json",
+      "sha256": "b33d5cf25499a08bec0db1065f77486549f724e4daa605ad256eb112e69eb0f0"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-981/001/classify.py",
+      "sha256": "275391f057418c933f4283c41864c7099af55e4c1ea3d044df286adea641ec33"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-981/001/coverage-draft.jsonl",
+      "sha256": "7d45b4b666549d065f1fa027603a71cdef4d47966c50530b3806aec4749a7b83"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3d24-3e28-bounded.json",
+      "sha256": "8500b9e410b5674531bfeaa2f060a383e8b9b55e9d427c713a9613da5459d9d0"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 258,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8195
+  },
+  "limits": [
+    "The case USB and charge state update behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case case USB and charge state update at image offset 0x3d24-0x3e28, coverage draft 981.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
