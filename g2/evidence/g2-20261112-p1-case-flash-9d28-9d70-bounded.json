@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Two state pointers and two inbox error log strings follow the GLS status polling guard.",
+    "The next timer callback begins at 0x9d70."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 72,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1121/001/coverage-draft.jsonl",
+      "sha256": "1b67db4d62ba4d118da8c7d10a2a3a4fe20a82d31654fac8d944e7d09156e739"
+    }
+  },
+  "limits": [
+    "The GLS inbox error literal data behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        40232,
+        40240
+      ],
+      "payload_span": [
+        40264,
+        40272
+      ],
+      "role": "GLS inbox state pointers",
+      "runtime_span": [
+        "0x8009d28",
+        "0x8009d30"
+      ],
+      "sha256": "7588cd7aa0a45ed4a19c4177ef80a1c0ef9fdff544dee557f70533d459cbb111"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        40240,
+        40268
+      ],
+      "payload_span": [
+        40272,
+        40300
+      ],
+      "role": "GLS inbox error count log string",
+      "runtime_span": [
+        "0x8009d30",
+        "0x8009d4c"
+      ],
+      "sha256": "664293ddeaa4dfa2f5962b6208060cb554905541aae67db4b7398883e09fd2c9"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        40268,
+        40272
+      ],
+      "payload_span": [
+        40300,
+        40304
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x8009d4c",
+        "0x8009d50"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "data",
+      "flash_span": [
+        40272,
+        40304
+      ],
+      "payload_span": [
+        40304,
+        40336
+      ],
+      "role": "GLS inbox error log string",
+      "runtime_span": [
+        "0x8009d50",
+        "0x8009d70"
+      ],
+      "sha256": "be7053abe31eaf1654845ae7c0bf73f82c2eb462d1752278afb5ea1ea84c1077"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

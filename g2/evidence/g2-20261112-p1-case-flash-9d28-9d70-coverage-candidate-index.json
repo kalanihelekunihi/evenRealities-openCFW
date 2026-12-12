@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1122/001/receipt.json",
+      "sha256": "8d69ed02308ce5d23f38f913cdf072565b43e48685ffd895d585e6626aded4a5"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1122/001/classify.py",
+      "sha256": "5b9980c3e727c1a4768fd03ba1cea5bdb25b73747d97049f77b6e3ae48f0482f"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1122/001/coverage-draft.jsonl",
+      "sha256": "1f0d3dfe43a726c7b278c761827f79894866067cf05e6cf3dce0e40e7212a642"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9d28-9d70-bounded.json",
+      "sha256": "e7319a6e8f66d964844a1295cdc6c0ee5530b4f7012846ec1a868ef03356eaf6"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 72,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9155
+  },
+  "limits": [
+    "The GLS inbox error literal data behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical GLS inbox error log pool at image offset 0x9d28-0x9d70, coverage draft 1122.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
