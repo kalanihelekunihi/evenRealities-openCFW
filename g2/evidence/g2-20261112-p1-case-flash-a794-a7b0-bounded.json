@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Two identical fourteen-byte busy wait loops count to the caller value with a NOP body.",
+    "Each loop has its own entry and return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 28,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1154/001/coverage-draft.jsonl",
+      "sha256": "28547ea5d45a6afaf63769baf7f93a9459115973ed3a840c318769d869520a5e"
+    }
+  },
+  "limits": [
+    "The paired busy delay loops behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 14,
+      "candidate_kind": "code",
+      "flash_span": [
+        42900,
+        42914
+      ],
+      "payload_span": [
+        42932,
+        42946
+      ],
+      "role": "left busy delay loop",
+      "runtime_span": [
+        "0x800a794",
+        "0x800a7a2"
+      ],
+      "sha256": "ba9af254a9ad99b2e1deb621bff84a9b5916a89a5dd9c7879f77d7284ea478fb"
+    },
+    {
+      "candidate_bytes": 14,
+      "candidate_kind": "code",
+      "flash_span": [
+        42914,
+        42928
+      ],
+      "payload_span": [
+        42946,
+        42960
+      ],
+      "role": "right busy delay loop",
+      "runtime_span": [
+        "0x800a7a2",
+        "0x800a7b0"
+      ],
+      "sha256": "ba9af254a9ad99b2e1deb621bff84a9b5916a89a5dd9c7879f77d7284ea478fb"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
