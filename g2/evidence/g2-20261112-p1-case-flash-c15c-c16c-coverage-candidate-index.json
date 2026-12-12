@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1238/001/receipt.json",
+      "sha256": "019896a6d57f18c10210723f790f6df5a8da2ab457d03804970a1a6488b8529c"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1238/001/classify.py",
+      "sha256": "378b0c63ca7a6fbcc46b75f26271b1b255c4699be6f5d1b4b4b59cbf9d0fce88"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1238/001/coverage-draft.jsonl",
+      "sha256": "e85191f1c0993b5927ac89f6e0d7be7845452746b38b931fc5f2435bff1e6780"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c15c-c16c-bounded.json",
+      "sha256": "22573fc6a33f9c06542b93d53278d750d2f1493f7948406f10b4f38cde59a132"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 12,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9661
+  },
+  "limits": [
+    "The scheduler context copy behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler context copy at image offset 0xc15c-0xc16c, coverage draft 1238.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
