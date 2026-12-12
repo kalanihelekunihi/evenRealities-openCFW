@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Three ledgered Thumb routines have bounded entries, exits, and locked byte hashes.",
+    "The integrity checker reads two PC-relative status literals following its body."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 236,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-829/001/coverage-draft.jsonl",
+      "sha256": "ded9acccac15e44d9ef2cfa668c992ea27bd3bae6981693808943c84a8ac10e0"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Row integrity and pointer semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 172,
+      "candidate_kind": "code",
+      "flash_span": [
+        19800,
+        19972
+      ],
+      "payload_span": [
+        19832,
+        20004
+      ],
+      "role": "EEPROM last written row integrity check",
+      "runtime_span": [
+        "0x8058",
+        "0x8104"
+      ],
+      "sha256": "6dbf099a9836e5e4c9657f00059dac5d552088f64dc5d28b31fe5c57a7b6a0e1"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        19972,
+        19980
+      ],
+      "payload_span": [
+        20004,
+        20012
+      ],
+      "role": "row integrity status literals",
+      "runtime_span": [
+        "0x8104",
+        "0x810c"
+      ],
+      "sha256": "5189c81aef27df9edcd664c1fc04099c845c9077baa0e449de535790f323d33d"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        19980,
+        20010
+      ],
+      "payload_span": [
+        20012,
+        20042
+      ],
+      "role": "EEPROM next row pointer",
+      "runtime_span": [
+        "0x810c",
+        "0x812a"
+      ],
+      "sha256": "00fc76e2fad394e1198eef32b50b40daf7bdade26f76e741737ad0a423dca912"
+    },
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        20010,
+        20044
+      ],
+      "payload_span": [
+        20042,
+        20076
+      ],
+      "role": "EEPROM read row pointer",
+      "runtime_span": [
+        "0x812a",
+        "0x814c"
+      ],
+      "sha256": "d64fbb674f6948beae83020c28b3e983d4766f4f055f2f87b5ca48d29ba20f8f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
