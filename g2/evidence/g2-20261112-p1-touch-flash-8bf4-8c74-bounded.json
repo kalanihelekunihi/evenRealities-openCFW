@@ -1,0 +1,94 @@
+{
+  "basis": [
+    "Status handler includes additional computed-dispatch arms after the narrower ledger span; branch targets and return are present through 0x8c46.",
+    "The ledger hash for its narrower span differs from this locked artifact, so the candidate uses the locked bytes and records the disagreement.",
+    "The word pool begins at 0x8c48 and is PC-relative data, including the dispatch table pointer at 0x8c54."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 82,
+    "data_candidate_bytes_per_view": 44,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-835/001/coverage-draft.jsonl",
+      "sha256": "14316895953ff24112c3a4996c63fa4156e7dfdbf87468d673111b52475fc7d9"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Computed dispatch target table requires independent review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 82,
+      "candidate_kind": "code",
+      "flash_span": [
+        22772,
+        22854
+      ],
+      "payload_span": [
+        22804,
+        22886
+      ],
+      "role": "flash status handler with computed dispatch",
+      "runtime_span": [
+        "0x8bf4",
+        "0x8c46"
+      ],
+      "sha256": "e6c7aeccd7e4d673fbda29f4cff209ea48398c6683bfbedbc36b9405f5c5e1f2"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        22854,
+        22856
+      ],
+      "payload_span": [
+        22886,
+        22888
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x8c46",
+        "0x8c48"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "data",
+      "flash_span": [
+        22856,
+        22900
+      ],
+      "payload_span": [
+        22888,
+        22932
+      ],
+      "role": "flash status and dispatch literal pool",
+      "runtime_span": [
+        "0x8c48",
+        "0x8c74"
+      ],
+      "sha256": "1d565493b01a5a5661a4298dff082e5a242d16ab6dc4e924814120ef95ca53b0"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

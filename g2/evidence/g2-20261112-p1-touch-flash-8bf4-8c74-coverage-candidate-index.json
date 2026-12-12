@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-836/001/receipt.json",
+      "sha256": "7622e6ab0ca1fef18240e8020ff970c67c95cee01e1a28760270b73444e22bd6"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-836/001/classify.py",
+      "sha256": "1b145957dc6cbcf6b1c0484b58bd1bde53a865c750ec25c98b55f3180aae2055"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-836/001/coverage-draft.jsonl",
+      "sha256": "ba2eb9ed139f00a8d0215b0aa3fc22ad5392ec610f6e145e87e540091edd54e0"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-8bf4-8c74-bounded.json",
+      "sha256": "b55088545abac40742c2e5ae1b5392560bdcf675cd36e620ada7e5cb4d6804a3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 82,
+    "new_data_candidate_bytes_per_view": 44,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7467
+  },
+  "limits": [
+    "Flash status semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical flash status code at 0x8bf4-0x8c74, coverage draft 836.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
