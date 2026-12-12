@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The controller wait routine tests register flags and returns on bounded success or failure paths.",
+    "Its PC-relative load at 0x6ee targets the trailing 0x7fffffe8 bound word."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 92,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-901/001/coverage-draft.jsonl",
+      "sha256": "7407966ef5e1122899114aea598cea33f8bce3c82c7e09c5da24d7a13f436b87"
+    }
+  },
+  "limits": [
+    "Controller wait behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 92,
+      "candidate_kind": "code",
+      "flash_span": [
+        1748,
+        1840
+      ],
+      "payload_span": [
+        1780,
+        1872
+      ],
+      "role": "controller flag wait",
+      "runtime_span": [
+        "0x6d4",
+        "0x730"
+      ],
+      "sha256": "0cece80f6b94f0348d7eeb80f5d3ad07ad1ccdbb52e53beed45718864b22b8bb"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        1840,
+        1844
+      ],
+      "payload_span": [
+        1872,
+        1876
+      ],
+      "role": "wait bound literal",
+      "runtime_span": [
+        "0x730",
+        "0x734"
+      ],
+      "sha256": "e551b4f5f864aa7294793a6b9876c1da8a7159d7fcad48e5c8ac91df2183af35"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

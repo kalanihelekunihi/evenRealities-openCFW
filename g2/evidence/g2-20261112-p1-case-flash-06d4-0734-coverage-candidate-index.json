@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-902/001/receipt.json",
+      "sha256": "a52512f6493101bae5bd28ef8bcda0ec0459c98178d24db714897d4acddacf74"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-902/001/classify.py",
+      "sha256": "afaab4a096b06bd276ed45d8e5db3aabf3d37299269d4ff2d632635cf63cfacc"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-902/001/coverage-draft.jsonl",
+      "sha256": "eaa04bba8edc4dc582c1e593ed8f19aa46c94fa9e939c3ed88e02f5a3b213a1d"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-06d4-0734-bounded.json",
+      "sha256": "e6638dd958f3c34fe1fa18d740a5c9c6cd49b90bb80034965ec9fcf4a55318bb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 92,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7903
+  },
+  "limits": [
+    "Controller wait behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case flag wait at image offset 0x6d4-0x734, coverage draft 902.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
