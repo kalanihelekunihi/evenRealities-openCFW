@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-903/001/coverage-draft.jsonl",
-      "sha256": "46c826d991f79d69ac004bb347280a8e95d2812083458050ec9e53188e9a9e1f"
+      "sha256": "574504c9ffe75370c856baa6a844320a7f1d78dc09abc011317d88737a383871"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "peripheral startup",
       "runtime_span": [
-        "0x7a8",
-        "0x84a"
+        "0x80007a8",
+        "0x800084a"
       ],
       "sha256": "e80a57f4551a88af7841b023e2bb5f9ffee5c36ee4fefc860327bb999849dc31"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "alignment",
       "runtime_span": [
-        "0x84a",
-        "0x84c"
+        "0x800084a",
+        "0x800084c"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "peripheral literal pool",
       "runtime_span": [
-        "0x84c",
-        "0x85c"
+        "0x800084c",
+        "0x800085c"
       ],
       "sha256": "02838e1ea645b1ad958d8c36436b5df7afde80d6b2c3e56835906b54a04abb95"
     }

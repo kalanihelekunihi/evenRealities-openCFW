@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-937/001/coverage-draft.jsonl",
-      "sha256": "8bf34816aba266ea31e2d2ffde2dfbecd158456b810c443581ae407826887975"
+      "sha256": "6b08f9f3895e91c7d046b5119cf56d695a92557e452392ec766b0684964b6adb"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "serial write pair 70",
       "runtime_span": [
-        "0x2a00",
-        "0x2a58"
+        "0x8002a00",
+        "0x8002a58"
       ],
       "sha256": "5a0ee6537e10cc82fc9919562d0c553081b6b974e2f8e2d1897b936cb6fd9e0c"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "serial buffer literal",
       "runtime_span": [
-        "0x2a58",
-        "0x2a5c"
+        "0x8002a58",
+        "0x8002a5c"
       ],
       "sha256": "363bdfbf7f970524b2d8b195067ab9d31f9a95df8404ac9f1a415ac649e6ba39"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "byte three reader",
       "runtime_span": [
-        "0x2a5c",
-        "0x2a62"
+        "0x8002a5c",
+        "0x8002a62"
       ],
       "sha256": "20b7429ad4a2738d10a7e021499fe6fbd4639a76beaaf5ed8b3606a713b8de36"
     },
@@ -97,8 +97,8 @@
       ],
       "role": "alignment",
       "runtime_span": [
-        "0x2a62",
-        "0x2a64"
+        "0x8002a62",
+        "0x8002a64"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     },
@@ -115,8 +115,8 @@
       ],
       "role": "byte reader pointer literal",
       "runtime_span": [
-        "0x2a64",
-        "0x2a68"
+        "0x8002a64",
+        "0x8002a68"
       ],
       "sha256": "a126fa3d70e4eb3f162a97e42ba00d0c29bf54aa2debbb568a4fae40f8a5e519"
     }

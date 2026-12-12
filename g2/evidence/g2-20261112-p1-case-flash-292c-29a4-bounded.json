@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-935/001/coverage-draft.jsonl",
-      "sha256": "e18800b4428f2a5b49d3a76670914a3e2e1ad0d8a1a0a2adb33c88393e35bdb0"
+      "sha256": "61f29fd6d739d88c3ed19a4c51aea9ad2abdeb06a13b8b7cb2d00fcacb3a753a"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "serial read 70",
       "runtime_span": [
-        "0x292c",
-        "0x299e"
+        "0x800292c",
+        "0x800299e"
       ],
       "sha256": "d83acd2a7f2e817ff14dd8b3c575054abbcb6e8d13aada6b485e05e0a2095815"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "alignment",
       "runtime_span": [
-        "0x299e",
-        "0x29a0"
+        "0x800299e",
+        "0x80029a0"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "serial buffer literal",
       "runtime_span": [
-        "0x29a0",
-        "0x29a4"
+        "0x80029a0",
+        "0x80029a4"
       ],
       "sha256": "363bdfbf7f970524b2d8b195067ab9d31f9a95df8404ac9f1a415ac649e6ba39"
     }

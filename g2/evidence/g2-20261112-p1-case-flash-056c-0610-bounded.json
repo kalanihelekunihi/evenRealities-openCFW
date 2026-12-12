@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-899/001/coverage-draft.jsonl",
-      "sha256": "24295502a99dc6a6ac8df9c6e4d9795ba7757bb63a03432f4adc9ecbdbf8f5a4"
+      "sha256": "44f324b5c6a14954551caed64551c58ab695c98186dd95fb5aea206dec13c784"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "wire transfer",
       "runtime_span": [
-        "0x56c",
-        "0x60a"
+        "0x800056c",
+        "0x800060a"
       ],
       "sha256": "99a0cdb7f10167bfbf7c8b215874f19630946595d7cde0beb7097ce539a350da"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "alignment",
       "runtime_span": [
-        "0x60a",
-        "0x60c"
+        "0x800060a",
+        "0x800060c"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "controller base literal",
       "runtime_span": [
-        "0x60c",
-        "0x610"
+        "0x800060c",
+        "0x8000610"
       ],
       "sha256": "2de44621c76edf2debbc2df62ccb52c5036b1919dca3af0c0a886cc48dbfaeba"
     }

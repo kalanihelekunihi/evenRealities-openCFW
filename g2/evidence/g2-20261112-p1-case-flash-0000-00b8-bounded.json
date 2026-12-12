@@ -43,8 +43,8 @@
       ],
       "role": "STM32 case vector table",
       "runtime_span": [
-        "0x0",
-        "0xb8"
+        "0x8000000",
+        "0x80000b8"
       ],
       "sha256": "019fe11fc35e0b86be9ec3c189ba57c9cd0f7fbe0f281701639f110fd7a1f3be"
     }

@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-894/001/coverage-draft.jsonl",
-      "sha256": "6116562231db566dac40ac274633f17d632f9226688b88cdfcc0ba6a1775da1b"
+      "sha256": "392f0020b489bb8b759322e302a2b32f028ab2231e5a04cb55fd5f02e146abcc"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "wide division helper",
       "runtime_span": [
-        "0x210",
-        "0x270"
+        "0x8000210",
+        "0x8000270"
       ],
       "sha256": "aa226c7d67cba26a3a920bc2fe62ea2d83cb10e27dc487478ffb344d80bfe583"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "case startup initializer",
       "runtime_span": [
-        "0x270",
-        "0x28c"
+        "0x8000270",
+        "0x800028c"
       ],
       "sha256": "1e8389efc3791f8f3d1f71418b61993aae2df2d0edd9e4a7aa4f4909e0e25cd4"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "initializer table bounds",
       "runtime_span": [
-        "0x28c",
-        "0x294"
+        "0x800028c",
+        "0x8000294"
       ],
       "sha256": "6bc703db8fa87ae0febab97f0d9c867ac3eadda0854f79898421b5043b1fcf14"
     }

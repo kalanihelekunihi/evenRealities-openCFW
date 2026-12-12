@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-908/001/coverage-draft.jsonl",
-      "sha256": "d1efad708399afef4b2a89fc0509e693eb7f9b04ad4fa5c52c73023612a4c881"
+      "sha256": "728ee0eb866e2fdbe130e2c0bbef455346531faa0cbdaa4a579db86343d8e9b5"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "case command handling routine",
       "runtime_span": [
-        "0xe1c",
-        "0x117e"
+        "0x8000e1c",
+        "0x800117e"
       ],
       "sha256": "cba77f9e155e00f6f79a7d5511ee00c8b1adf6eb5a68be9478f15e8980082dc1"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "literal alignment",
       "runtime_span": [
-        "0x117e",
-        "0x1180"
+        "0x800117e",
+        "0x8001180"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     }

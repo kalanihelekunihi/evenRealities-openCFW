@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-910/001/coverage-draft.jsonl",
-      "sha256": "85176259291610676fd628c21606cbac8bbc9f52972fd83c33b062c627ad4f3d"
+      "sha256": "85c11e878679804301e8ae6bd41d9f5f6a98eff70d6770d8d41e49d5258b7c67"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "aging LED clear",
       "runtime_span": [
-        "0x12e4",
-        "0x1314"
+        "0x80012e4",
+        "0x8001314"
       ],
       "sha256": "37908d09b01ac5b80f5f3a46bb786958964a110a3bd60cabb841d6fb729475c2"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "aging LED literals and diagnostic",
       "runtime_span": [
-        "0x1314",
-        "0x1334"
+        "0x8001314",
+        "0x8001334"
       ],
       "sha256": "5435f0aec885e00d7ef5495e69ff4e2d67eb3587eefc6fe38b73e7a1cd77abf8"
     }

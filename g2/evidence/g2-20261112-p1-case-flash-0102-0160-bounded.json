@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-892/001/coverage-draft.jsonl",
-      "sha256": "d0c5d023474068a99fcb9d74d128e797358e3af59c82713cce233891538a48ff"
+      "sha256": "ebbee594b9d675e549c7aa18b08d82f05ee035cc5043671d1c784d65103690da"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "scheduler context save and restore",
       "runtime_span": [
-        "0x102",
-        "0x140"
+        "0x8000102",
+        "0x8000140"
       ],
       "sha256": "6093899cb710c7c4528991e47a9fd21cc8e4099f36f51ecaebadcc5f6998309c"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "scheduler state pointer literal",
       "runtime_span": [
-        "0x140",
-        "0x144"
+        "0x8000140",
+        "0x8000144"
       ],
       "sha256": "8b21c33cfee0449829e17428cb4b9f354e5960933c8bbf20c0fd17611ca5e882"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "reset wrapper and default handlers",
       "runtime_span": [
-        "0x144",
-        "0x158"
+        "0x8000144",
+        "0x8000158"
       ],
       "sha256": "298016abe73d12adf42fdcc1ffd4932e6767cf4ceda4556c271663d9f53b2597"
     },
@@ -97,8 +97,8 @@
       ],
       "role": "reset target literals",
       "runtime_span": [
-        "0x158",
-        "0x160"
+        "0x8000158",
+        "0x8000160"
       ],
       "sha256": "d1dd59c8b0435e511dbb2d0ed1b3064408025ca2374e1f113c80a56c2ccbd4b8"
     }

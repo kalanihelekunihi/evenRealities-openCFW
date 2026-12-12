@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-900/001/coverage-draft.jsonl",
-      "sha256": "2f12efbb537bb054e38a3cf775fbfe93136c57d85497633d6ce22119865ad85c"
+      "sha256": "415a216d5162231e1fc785a2c711ba7f0c07cb686c6bd2628ec503669a163cd1"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "wire register write",
       "runtime_span": [
-        "0x610",
-        "0x6be"
+        "0x8000610",
+        "0x80006be"
       ],
       "sha256": "4edcb69facf78728167aafc9f3b6061061110a1c0c935f81d7c11b303eae1bc7"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "alignment",
       "runtime_span": [
-        "0x6be",
-        "0x6c0"
+        "0x80006be",
+        "0x80006c0"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "wire state literal",
       "runtime_span": [
-        "0x6c0",
-        "0x6c4"
+        "0x80006c0",
+        "0x80006c4"
       ],
       "sha256": "00a3747c927edd7b387da1f544c3d6c56dfd9f53698563327a5e028dc5e715e1"
     },
@@ -97,8 +97,8 @@
       ],
       "role": "resource forwarder",
       "runtime_span": [
-        "0x6c4",
-        "0x6ce"
+        "0x80006c4",
+        "0x80006ce"
       ],
       "sha256": "9e4bbf68eeea3e149e8cb97bda79dad3dbe5c7aa9d363be5bb536ad28074e4c1"
     },
@@ -115,8 +115,8 @@
       ],
       "role": "alignment",
       "runtime_span": [
-        "0x6ce",
-        "0x6d0"
+        "0x80006ce",
+        "0x80006d0"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     },
@@ -133,8 +133,8 @@
       ],
       "role": "resource pointer literal",
       "runtime_span": [
-        "0x6d0",
-        "0x6d4"
+        "0x80006d0",
+        "0x80006d4"
       ],
       "sha256": "10ba876900c1bf2eaebf113aa3eae3aa220708042d461ccd40f4d49eea398087"
     }

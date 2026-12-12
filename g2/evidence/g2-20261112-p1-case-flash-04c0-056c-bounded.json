@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-898/001/coverage-draft.jsonl",
-      "sha256": "1883d8429202fb00bd43bb34a1e61ceb6081371754f3e40dbf863d49ea0a4186"
+      "sha256": "5225621f845e1a7d948d6f4a20449a6ce065f8111fbe8d6792e5aa5da93b99be"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "wire register read",
       "runtime_span": [
-        "0x4c0",
-        "0x568"
+        "0x80004c0",
+        "0x8000568"
       ],
       "sha256": "afac8417e62c80722cf3f2b317b579f402c05e6e5ccc47110ae6ea08eda53484"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "wire state literal",
       "runtime_span": [
-        "0x568",
-        "0x56c"
+        "0x8000568",
+        "0x800056c"
       ],
       "sha256": "00a3747c927edd7b387da1f544c3d6c56dfd9f53698563327a5e028dc5e715e1"
     }

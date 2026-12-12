@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-893/001/coverage-draft.jsonl",
-      "sha256": "99548f1d7e655ebff1873d39bd713ea84f843300d9903daa7bafb08df5cef7fa"
+      "sha256": "ef254c249067fafa77f650b44bad7aa23fcdada7edbfab6c53557decc48dc6dd"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "unsigned division",
       "runtime_span": [
-        "0x160",
-        "0x18c"
+        "0x8000160",
+        "0x800018c"
       ],
       "sha256": "07cc1d5fec74f23dcbc258c5f37c5463333c99745fffb84bfa8fd112e0bd1673"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "signed division",
       "runtime_span": [
-        "0x18c",
-        "0x1b4"
+        "0x800018c",
+        "0x80001b4"
       ],
       "sha256": "c6975b12538fdffae39a034cbf26f0e6eef75de74099b4de4a511ccb49cbfd22"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "memcpy",
       "runtime_span": [
-        "0x1b4",
-        "0x1d8"
+        "0x80001b4",
+        "0x80001d8"
       ],
       "sha256": "3e386d94fb88fe5bba1837baa3843199deffe807e9915f72ecd2c412adfb4f1c"
     },
@@ -97,8 +97,8 @@
       ],
       "role": "byte fill",
       "runtime_span": [
-        "0x1d8",
-        "0x1e6"
+        "0x80001d8",
+        "0x80001e6"
       ],
       "sha256": "bca4e0f0d24f15ee0817eaf500098f163159d5e9e516d76847626e0078a32242"
     },
@@ -115,8 +115,8 @@
       ],
       "role": "zero fill wrapper",
       "runtime_span": [
-        "0x1e6",
-        "0x1ea"
+        "0x80001e6",
+        "0x80001ea"
       ],
       "sha256": "1311de2487040df90bfe306b77da90b01f0de5bc31960465f22203511ec4111d"
     },
@@ -133,8 +133,8 @@
       ],
       "role": "fill wrapper",
       "runtime_span": [
-        "0x1ea",
-        "0x1fc"
+        "0x80001ea",
+        "0x80001fc"
       ],
       "sha256": "665bf06b5ba37891038600df33666087e647629d0113039c9a37552393fb4c53"
     },
@@ -151,8 +151,8 @@
       ],
       "role": "big endian word load",
       "runtime_span": [
-        "0x1fc",
-        "0x210"
+        "0x80001fc",
+        "0x8000210"
       ],
       "sha256": "375627a5aa09c7e5e2526fac8497e137d4296578e6a52c62cb7976f0ac603f4f"
     }

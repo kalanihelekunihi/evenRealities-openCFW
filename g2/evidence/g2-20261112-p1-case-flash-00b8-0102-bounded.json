@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-891/001/coverage-draft.jsonl",
-      "sha256": "6dc1588c62d6802339353b05a9e410b053ef4a8ab2cba9877f6ae22fc99e9c7a"
+      "sha256": "829b43297de5b593bdab70f9d48a9524de74efb2b22f44bbc9bc85093bf6c732"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "startup prefix",
       "runtime_span": [
-        "0xb8",
-        "0xc4"
+        "0x80000b8",
+        "0x80000c4"
       ],
       "sha256": "99bad947bdf008a9edb996c8d5791c48f5cd17a9e8eceb5fb4ebf2594fdc9256"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "startup address literals",
       "runtime_span": [
-        "0xc4",
-        "0xcc"
+        "0x80000c4",
+        "0x80000cc"
       ],
       "sha256": "53509fecea0d6f07ef505ad899ac2bf545177e7a8401bed35b4ed07ae24e53ec"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "first task context restore",
       "runtime_span": [
-        "0xcc",
-        "0xee"
+        "0x80000cc",
+        "0x80000ee"
       ],
       "sha256": "f49d8f8446de83a1745ce951d6c4acb16a4272d3a1a549fbc083b5806add6397"
     },
@@ -97,8 +97,8 @@
       ],
       "role": "alignment",
       "runtime_span": [
-        "0xee",
-        "0xf0"
+        "0x80000ee",
+        "0x80000f0"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     },
@@ -115,8 +115,8 @@
       ],
       "role": "task state pointer literal",
       "runtime_span": [
-        "0xf0",
-        "0xf4"
+        "0x80000f0",
+        "0x80000f4"
       ],
       "sha256": "8b21c33cfee0449829e17428cb4b9f354e5960933c8bbf20c0fd17611ca5e882"
     },
@@ -133,8 +133,8 @@
       ],
       "role": "interrupt mask getter",
       "runtime_span": [
-        "0xf4",
-        "0xfc"
+        "0x80000f4",
+        "0x80000fc"
       ],
       "sha256": "720733fcf19a5635fcab0791fcc2b007294712bb27536443ff79490821c168cf"
     },
@@ -151,8 +151,8 @@
       ],
       "role": "interrupt mask setter",
       "runtime_span": [
-        "0xfc",
-        "0x102"
+        "0x80000fc",
+        "0x8000102"
       ],
       "sha256": "379ef840451b3bf5f9903b215cd3fe49e26244e0b6b8afe47b9e5c37a1ee1ca2"
     }

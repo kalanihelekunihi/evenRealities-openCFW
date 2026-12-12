@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-901/001/coverage-draft.jsonl",
-      "sha256": "7407966ef5e1122899114aea598cea33f8bce3c82c7e09c5da24d7a13f436b87"
+      "sha256": "6f2367827345b9a5723fb4bb45196dbabb2943ea2c3185639daabd0e82d8db4e"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "controller flag wait",
       "runtime_span": [
-        "0x6d4",
-        "0x730"
+        "0x80006d4",
+        "0x8000730"
       ],
       "sha256": "0cece80f6b94f0348d7eeb80f5d3ad07ad1ccdbb52e53beed45718864b22b8bb"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "wait bound literal",
       "runtime_span": [
-        "0x730",
-        "0x734"
+        "0x8000730",
+        "0x8000734"
       ],
       "sha256": "e551b4f5f864aa7294793a6b9876c1da8a7159d7fcad48e5c8ac91df2183af35"
     }

@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-904/001/coverage-draft.jsonl",
-      "sha256": "2713df06358d1952ff483d7aafd36ae95e203edc96bcfd5a5068aa38e0396c11"
+      "sha256": "0e685e99fa503b23e22f90096537f4f19736b0a2d1af05b4995aa099d1bdb502"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "receive buffer parser",
       "runtime_span": [
-        "0x85c",
-        "0x91c"
+        "0x800085c",
+        "0x800091c"
       ],
       "sha256": "76d648755d3db91d561f18465361cc86d6903f4f394c7d61e0dcb079fb409059"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "parser RAM literals",
       "runtime_span": [
-        "0x91c",
-        "0x928"
+        "0x800091c",
+        "0x8000928"
       ],
       "sha256": "28a787a0f8898918694e2045323034468a7e93ef773a233e8e49a78a5d37e189"
     }

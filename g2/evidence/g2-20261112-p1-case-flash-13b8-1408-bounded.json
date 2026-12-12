@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-912/001/coverage-draft.jsonl",
-      "sha256": "757d0f418a86da543b569b3abb234de02ef2908d77ba1f09698886189e48a30f"
+      "sha256": "975109db8d32441b80283b5fe5b881f6ac09fb929c38218f8a02188c05c1411a"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "idle mode exit",
       "runtime_span": [
-        "0x13b8",
-        "0x13ea"
+        "0x80013b8",
+        "0x80013ea"
       ],
       "sha256": "885331387981ef65416cffef7d043e9269b75d15f300f0346b8662c37695e696"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "alignment",
       "runtime_span": [
-        "0x13ea",
-        "0x13ec"
+        "0x80013ea",
+        "0x80013ec"
       ],
       "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "idle mode literals and diagnostics",
       "runtime_span": [
-        "0x13ec",
-        "0x1408"
+        "0x80013ec",
+        "0x8001408"
       ],
       "sha256": "cf43f1fe9393eab11d97a80de076d75de096f430d1c8a0641fda76ff709ff6fe"
     }

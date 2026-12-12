@@ -21,7 +21,7 @@
     },
     "previous_draft": {
       "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-895/001/coverage-draft.jsonl",
-      "sha256": "b4ee7d677834de9335a7b5a143e45c66c9f25f9c5e08ab2fb13c9ad29a851752"
+      "sha256": "a19dad3be467c528a0b70a7ed782643b766103b84bca233ba426b609a96d6ecf"
     }
   },
   "limits": [
@@ -43,8 +43,8 @@
       ],
       "role": "wide left shift",
       "runtime_span": [
-        "0x294",
-        "0x2b4"
+        "0x8000294",
+        "0x80002b4"
       ],
       "sha256": "903f3bc68dbe13c349444a3c1d639bbe2bed70e5ad42f57412ec952fb03339cd"
     },
@@ -61,8 +61,8 @@
       ],
       "role": "wide right shift",
       "runtime_span": [
-        "0x2b4",
-        "0x2d6"
+        "0x80002b4",
+        "0x80002d6"
       ],
       "sha256": "a17868e5884e24c692e1c7b94176c1c1d7ef68c802de5a7af36026a9f1eff4dd"
     },
@@ -79,8 +79,8 @@
       ],
       "role": "run expansion",
       "runtime_span": [
-        "0x2d6",
-        "0x310"
+        "0x80002d6",
+        "0x8000310"
       ],
       "sha256": "69fe36d77bb8c738e666160d85769990680fe1f0522b7fda0e3f31bd81b02dca"
     }
