@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "Two named MSCLP routines and an unledgered scan register reset helper have bounded entries and exits in the locked image.",
+    "Their PC-relative reads identify three literal pools, with a separate alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 282,
+    "data_candidate_bytes_per_view": 36,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-813/001/coverage-draft.jsonl",
+      "sha256": "f9252db01858415e5aec71e9fba0321ed59d8d8ec0389cfcb07578281365be7e"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "The unledgered helper and all routine semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 58,
+      "candidate_kind": "code",
+      "flash_span": [
+        13952,
+        14010
+      ],
+      "payload_span": [
+        13984,
+        14042
+      ],
+      "role": "MSCLP scan start and wait",
+      "runtime_span": [
+        "0x6980",
+        "0x69ba"
+      ],
+      "sha256": "efc45b679e7db7afcb07360a4238f0f38e38bc79c77bc4a42d7ecf294a7b6eb3"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        14010,
+        14012
+      ],
+      "payload_span": [
+        14042,
+        14044
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x69ba",
+        "0x69bc"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        14012,
+        14020
+      ],
+      "payload_span": [
+        14044,
+        14052
+      ],
+      "role": "scan wait literals",
+      "runtime_span": [
+        "0x69bc",
+        "0x69c4"
+      ],
+      "sha256": "fa0d53fb19553311ab07f01d5aa5560e27a4eddf08294298d7601032155362eb"
+    },
+    {
+      "candidate_bytes": 168,
+      "candidate_kind": "code",
+      "flash_span": [
+        14020,
+        14188
+      ],
+      "payload_span": [
+        14052,
+        14220
+      ],
+      "role": "MSC sensing loop",
+      "runtime_span": [
+        "0x69c4",
+        "0x6a6c"
+      ],
+      "sha256": "5cee0e3336b8a6e052adc77ba845ff2d03d1dd5c9f4926588d523217aa7a13bc"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        14188,
+        14208
+      ],
+      "payload_span": [
+        14220,
+        14240
+      ],
+      "role": "sensing loop mask and register literals",
+      "runtime_span": [
+        "0x6a6c",
+        "0x6a80"
+      ],
+      "sha256": "da76b49314a9d049cf9da19b78eb4d35e8e4f4c6d98f72900811ea841dfa20d8"
+    },
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "code",
+      "flash_span": [
+        14208,
+        14264
+      ],
+      "payload_span": [
+        14240,
+        14296
+      ],
+      "role": "unledgered scan register reset helper",
+      "runtime_span": [
+        "0x6a80",
+        "0x6ab8"
+      ],
+      "sha256": "318395b95f9c2dff6d367d51dcbfa54546af55a3825f0b677728a6762dc5e809"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        14264,
+        14272
+      ],
+      "payload_span": [
+        14296,
+        14304
+      ],
+      "role": "scan reset register literals",
+      "runtime_span": [
+        "0x6ab8",
+        "0x6ac0"
+      ],
+      "sha256": "201c2fe698fb0a04b3102cc4fcc0ffc1e3081cb21179a0245baf9ac3cb14fd4f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
