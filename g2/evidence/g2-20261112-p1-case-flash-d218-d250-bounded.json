@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "Disassembly anchors bound sensor register dump kickoff in this candidate image.",
+    "Candidate roles derive from entries, returns, calls, and literal references where present."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 26,
+    "data_candidate_bytes_per_view": 28,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1284/001/coverage-draft.jsonl",
+      "sha256": "cb7dcf16b80e9d6a5a26d925f16dbae05561cf99cb6289d4c714f86097b400fd"
+    }
+  },
+  "limits": [
+    "The sensor register dump kickoff behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 26,
+      "candidate_kind": "code",
+      "flash_span": [
+        53784,
+        53810
+      ],
+      "payload_span": [
+        53816,
+        53842
+      ],
+      "role": "sensor register dump kickoff",
+      "runtime_span": [
+        "0x800d218",
+        "0x800d232"
+      ],
+      "sha256": "5dfd5d455fd0b72848ee974c529d5dd0a05b7c08de98a2ec5c33eaed64a5213c"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        53810,
+        53812
+      ],
+      "payload_span": [
+        53842,
+        53844
+      ],
+      "role": "dump kickoff alignment",
+      "runtime_span": [
+        "0x800d232",
+        "0x800d234"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        53812,
+        53840
+      ],
+      "payload_span": [
+        53844,
+        53872
+      ],
+      "role": "register dump format and buffer literals",
+      "runtime_span": [
+        "0x800d234",
+        "0x800d250"
+      ],
+      "sha256": "ba011b58a196805c44ff2d248f033cb7f0f7e208538788a25b871840747fe9ad"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

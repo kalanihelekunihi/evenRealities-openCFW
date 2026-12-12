@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1285/001/receipt.json",
+      "sha256": "a80dc9ea42b0e884b8ad00998baa1e6d673d17a31684ab5077e4d662bd47b48d"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1285/001/classify.py",
+      "sha256": "7bbb179bc1a2826c0a2e85ddb2aed1d843e9e0d7e17764331e2dc1793d8ae891"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1285/001/coverage-draft.jsonl",
+      "sha256": "a0e0ea43b877b04b6c873dea0a41bb99eb7e603a02fd468b30549100d066b770"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-d218-d250-bounded.json",
+      "sha256": "ce470ab40f4db312aaa648681e8d0e1797c43f98a765e592265f741ac42df296"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 26,
+    "new_data_candidate_bytes_per_view": 28,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9839
+  },
+  "limits": [
+    "The sensor register dump kickoff behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical sensor register dump kickoff at image offset 0xd218-0xd250, coverage draft 1285.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
