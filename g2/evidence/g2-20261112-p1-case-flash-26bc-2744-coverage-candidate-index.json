@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-931/001/receipt.json",
+      "sha256": "09ae061f8d3529f1f135a52f9cd543741dd4d1add08332f80e771eaea2fc90fa"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-931/001/classify.py",
+      "sha256": "2b19902fe4e0b1190574dc4e7af92a40767f72c2f38c76427f4260dc7b7a3c28"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-931/001/coverage-draft.jsonl",
+      "sha256": "ec6c2886fa72c0e827b792d01fafe849988592c44fff97f2a25b2f730c139d93"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-26bc-2744-bounded.json",
+      "sha256": "800b72b0899743c1a455936636686713f24b75aeec57183f48172b5e35071238"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 0,
+    "new_data_candidate_bytes_per_view": 136,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7987
+  },
+  "limits": [
+    "UART data references need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case UART timeout data at image offset 0x26bc-0x2744, coverage draft 931.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
