@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The routine reads a clock counter and selects a shift count from a table indexed by a controller register field.",
+    "Clock counter, controller register, and lookup table pointers follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 26,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1019/001/coverage-draft.jsonl",
+      "sha256": "2fd538d319d02317592e9e4ccb0082b0b96a7a6c18c6a1ba85539faab583c4d9"
+    }
+  },
+  "limits": [
+    "The clock value lookup behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 26,
+      "candidate_kind": "code",
+      "flash_span": [
+        21620,
+        21646
+      ],
+      "payload_span": [
+        21652,
+        21678
+      ],
+      "role": "clock value lookup and shift",
+      "runtime_span": [
+        "0x8005474",
+        "0x800548e"
+      ],
+      "sha256": "97cfc337346c93b13c6c261a3fb670099160dd5fcfd4ee1cc08562c6abb542e5"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        21646,
+        21648
+      ],
+      "payload_span": [
+        21678,
+        21680
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x800548e",
+        "0x8005490"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21648,
+        21652
+      ],
+      "payload_span": [
+        21680,
+        21684
+      ],
+      "role": "clock counter pointer",
+      "runtime_span": [
+        "0x8005490",
+        "0x8005494"
+      ],
+      "sha256": "8e2a782cbf03d677b7917e8cfd252056cb59ca481980ab0d9e3a83734ab538c3"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21652,
+        21656
+      ],
+      "payload_span": [
+        21684,
+        21688
+      ],
+      "role": "RCC register base",
+      "runtime_span": [
+        "0x8005494",
+        "0x8005498"
+      ],
+      "sha256": "11fbabbe6be3e74f2236fda45d47641a112597779350c19179397c8f4c7135be"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        21656,
+        21660
+      ],
+      "payload_span": [
+        21688,
+        21692
+      ],
+      "role": "clock lookup table pointer",
+      "runtime_span": [
+        "0x8005498",
+        "0x800549c"
+      ],
+      "sha256": "1099de07df495bba8fd9bc6993c9449813239cd54dbc8d3bb347482b639780ac"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
