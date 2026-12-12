@@ -1,0 +1,51 @@
+{
+  "adjacent_stock_bytes_preserved": 74,
+  "candidate_bundle_sha256": "e901a9bf2d351bb94210d2a3f9f7bc7ce6340e616cb384aefdb5c494a3e1a89d",
+  "candidate_payload_sha256": "66cd8ed7fc3f6302fa465055d99a06f448c4372078b302daf0eaaeee0e4f9cb2",
+  "candidate_report_sha256": "4fae64e5f037505a40be4c7ce9bdd2399f04faa2a240f6ce233df3a14e5c08e1",
+  "limits": [
+    "G1 remains not run.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main reset-status source overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868664,
+    "apollo_main_source_built_bytes": 862
+  },
+  "prior_provider_bytes_preserved": 112,
+  "provider_address": "0x4D3554",
+  "schema_version": 1,
+  "simulator": {
+    "advertising_enable_packets": 1,
+    "candidate_log_sha256": "785dadc4e3b0c5d1088d4841a35ce979398a76f3245356d4dae5fc5a4a72b982",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "hci_packet_count": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "reset_status_entry_count": 3,
+    "stock_log_sha256": "221666491e2fa9cc0ceaf438f119a70d66b9f4d7e3b2d4305963b69e738d8f7b",
+    "virtual_seconds": 4
+  },
+  "source": "g2/src/apollo-main/drivers/peripherals/ring-rtc/display_ring_rtc_snapshot.c",
+  "source_provider_bytes": 96,
+  "source_region_sha256": "a3b67912591d478c2c6a53c7f20604e1384d0d5d1d0cf91f2cbfc781d78d9baf",
+  "source_sha256": "2ea6b0c3b6894792a4e0096ba374c5958bf0d0316fb31a39c5c13c65ec8b7917",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 170,
+  "validation": {
+    "core_test": "pass",
+    "overlay_build": "pass",
+    "sources_check": "pass",
+    "watchdog_icache_boot_delay_overlay_regressions": "pass"
+  }
+}

@@ -16,7 +16,9 @@ and replaces its 68-byte stock-backed prefix while leaving the two adjacent
 stock bytes intact. With `--with-boot-delay`, it additionally replaces the
 12-byte prefix of the 14-byte `am_util_delay_ms` stock routine at `0x4910F4`
 with the consolidated C millisecond-to-microsecond wrapper; its stock return
-instruction remains adjacent. These source bodies differ from stock bytes; the rest of
+instruction remains adjacent. With `--with-reset-status`, the builder adds
+the 96-byte C reset-status capture described in the ring RTC source directory.
+These source bodies differ from stock bytes; the rest of
 the baseline retains its existing ownership. These candidates are for
 simulator comparison and do not establish source completeness or device
 behavior.

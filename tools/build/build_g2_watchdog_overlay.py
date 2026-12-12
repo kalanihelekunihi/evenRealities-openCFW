@@ -35,6 +35,9 @@ ICACHE_PROVIDER_SIZE = 68
 DELAY_SOURCE = Path("g2/src/apollo-main/ble/ble-hci/display_ble_hci_radio_context_children.c")
 DELAY_ADDRESS = 0x4910F4
 DELAY_PROVIDER_SIZE = 12
+RESET_SOURCE = Path("g2/src/apollo-main/drivers/peripherals/ring-rtc/display_ring_rtc_snapshot.c")
+RESET_ADDRESS = 0x4D3554
+RESET_PROVIDER_SIZE = 96
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -58,9 +61,11 @@ def load_packager():
 
 
 def build(baseline: Path, output: Path, with_icache: bool = False,
-          with_boot_delay: bool = False) -> None:
+          with_boot_delay: bool = False, with_reset_status: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
+    if with_reset_status and not with_boot_delay:
+        raise ValueError("reset status overlay requires the preceding boot delay overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -191,6 +196,48 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                              "stock_sha256": digest(stock[delay_offset:delay_offset + DELAY_PROVIDER_SIZE]),
                              "source_region_sha256": digest(delay_provider),
                              "link_command": delay_link}
+        reset_receipt = None
+        if with_reset_status:
+            reset_offset = WRAPPER_SIZE + RESET_ADDRESS - LOAD_ADDRESS
+            reset_owner = next((region for region in main_accounting["regions"]
+                                if region["start"] <= reset_offset and
+                                reset_offset + RESET_PROVIDER_SIZE <= region["end"]), None)
+            if reset_owner is None or reset_owner["owner"] != "binary-pull-through":
+                raise ValueError("reset status region is not stock-backed in baseline")
+            reset_qualification = stage / "reset-qualification"
+            reset_command = [sys.executable, str(ROOT / "tools/build/qualify_sources.py"),
+                             "--out", str(reset_qualification), "--source", str(RESET_SOURCE),
+                             "--payload", "g2-apollo-main", "--profile", "g2-gcc",
+                             "--link-functions", "--match-functions"]
+            with (stage / "reset-compile.log").open("w") as log:
+                subprocess.run(reset_command, cwd=ROOT, check=True, stdout=log,
+                               stderr=subprocess.STDOUT)
+            reset_report = json.loads((reset_qualification / "qualification.json").read_text())
+            if reset_report.get("candidate_units") != 1 or reset_report.get("compiled_units") != 1:
+                raise ValueError("reset status source did not compile as one unit")
+            reset_obj = reset_qualification / "compilation/0000/unit.o"
+            reset_matches = [item for item in functions(reset_obj)
+                             if item["symbol"] == "audio_uart_ring_rtc_snapshot_4d3554"]
+            if len(reset_matches) != 1 or reset_matches[0]["size"] != RESET_PROVIDER_SIZE:
+                raise ValueError("reset status provider is not a bounded 96-byte function")
+            if {item["symbol"] for item in reset_matches[0]["relocation_records"]} != {
+                    "audio_uart_ring_rtc_shadow_200742ac"}:
+                raise ValueError("reset status RAM binding changed")
+            reset_provider, reset_link = link_function(reset_obj, reset_matches[0],
+                                                       RESET_ADDRESS,
+                                                       {"audio_uart_ring_rtc_shadow_200742ac": 0x200742AC},
+                                                       stage / "reset-linked")
+            if len(reset_provider) != RESET_PROVIDER_SIZE:
+                raise ValueError("reset status linked body changed size")
+            image[reset_offset:reset_offset + RESET_PROVIDER_SIZE] = reset_provider
+            providers.append((reset_offset, RESET_PROVIDER_SIZE))
+            (stage / "reset-provider.bin").write_bytes(reset_provider)
+            reset_receipt = {"source": str(RESET_SOURCE),
+                             "source_sha256": digest((ROOT / RESET_SOURCE).read_bytes()),
+                             "address": hex(RESET_ADDRESS), "bytes": RESET_PROVIDER_SIZE,
+                             "stock_sha256": digest(stock[reset_offset:reset_offset + RESET_PROVIDER_SIZE]),
+                             "source_region_sha256": digest(reset_provider),
+                             "link_command": reset_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -235,6 +282,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "apollo_main_source_built_bytes": main_accounting["totals"]["source-built"] + sum(size for _, size in providers),
             "icache_provider": icache_receipt,
             "boot_delay_provider": delay_receipt,
+            "reset_status_provider": reset_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -253,5 +301,8 @@ if __name__ == "__main__":
                         help="also replace the 68-byte instruction-cache enable function")
     parser.add_argument("--with-boot-delay", action="store_true",
                         help="also replace the 12-byte pre-scheduler millisecond delay function")
+    parser.add_argument("--with-reset-status", action="store_true",
+                        help="also replace the 96-byte reset-status capture function")
     args = parser.parse_args()
-    build(args.baseline, args.out, args.with_icache, args.with_boot_delay)
+    build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
+          args.with_reset_status)
