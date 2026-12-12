@@ -1,0 +1,56 @@
+{
+  "basis": [
+    "The helper queries one sensor selector, returns its low byte, and reports an error on failed read."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 32,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1127/001/coverage-draft.jsonl",
+      "sha256": "0cca621e3b4bc8bd4debd23aaef595c2a1856c05ef62181b6f81a89a30749db7"
+    }
+  },
+  "limits": [
+    "The sensor low byte query behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "code",
+      "flash_span": [
+        40696,
+        40728
+      ],
+      "payload_span": [
+        40728,
+        40760
+      ],
+      "role": "sensor low byte query and state transition",
+      "runtime_span": [
+        "0x8009ef8",
+        "0x8009f18"
+      ],
+      "sha256": "05da8cb680939c1332145ec0343c8d099270b4d2eba9b0d7c5b3880cc9fa53d8"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
