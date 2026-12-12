@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1359/001/receipt.json",
+      "sha256": "925de194af85ac3b8e56133c4e6fc044ad8485571e9f742c1e174540d5ca6b98"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1359/001/classify.py",
+      "sha256": "b39f2efe23acea0d912d96e4cb9b934d444dcb284566c1e6b2c3b1680c870e95"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1359/001/coverage-draft.jsonl",
+      "sha256": "fff673d299cdf65026aba7553d3ef4d8707be24bb6991c6995b8f66ad6939b75"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-276ec-27706-bounded.json",
+      "sha256": "30bee4750645df56212dd33a61ca03ae9dd712e8652f55af250dad71484af22b"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 26,
+    "rows": 10008
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main audio UART stop top raw [161516,161542) and wrapped [161548,161574) candidate; draft 1359.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
