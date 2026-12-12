@@ -1,0 +1,201 @@
+{
+  "basis": [
+    "Startup state literals and option-byte and wake-source log strings follow the nonreturning service entry.",
+    "The next busy delay helper begins at 0xa794."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 9,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 188,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1153/001/coverage-draft.jsonl",
+      "sha256": "69bada547bab687e551cb37378f1697606a00a5b134132f5e35101f87a6a32bf"
+    }
+  },
+  "limits": [
+    "The case startup literal data behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        42712,
+        42716
+      ],
+      "payload_span": [
+        42744,
+        42748
+      ],
+      "role": "startup state pointer",
+      "runtime_span": [
+        "0x800a6d8",
+        "0x800a6dc"
+      ],
+      "sha256": "397dc61912e6836246fe3c733f9c0c21e9da1429bdf13dc06bed0091d2472607"
+    },
+    {
+      "candidate_bytes": 48,
+      "candidate_kind": "data",
+      "flash_span": [
+        42716,
+        42764
+      ],
+      "payload_span": [
+        42748,
+        42796
+      ],
+      "role": "option bytes failure log string",
+      "runtime_span": [
+        "0x800a6dc",
+        "0x800a70c"
+      ],
+      "sha256": "871ab826de1ad9230f8c60a52233ec01aa5d7e78e4e9c9cab0b025b5e6245c97"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        42764,
+        42768
+      ],
+      "payload_span": [
+        42796,
+        42800
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x800a70c",
+        "0x800a710"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    },
+    {
+      "candidate_bytes": 44,
+      "candidate_kind": "data",
+      "flash_span": [
+        42768,
+        42812
+      ],
+      "payload_span": [
+        42800,
+        42844
+      ],
+      "role": "option bytes success log string",
+      "runtime_span": [
+        "0x800a710",
+        "0x800a73c"
+      ],
+      "sha256": "a69b76db2e1b9129d4faabfbbba1537838b2469d3b7548821545165db6c714fc"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "data",
+      "flash_span": [
+        42812,
+        42828
+      ],
+      "payload_span": [
+        42844,
+        42860
+      ],
+      "role": "startup register and state constants",
+      "runtime_span": [
+        "0x800a73c",
+        "0x800a74c"
+      ],
+      "sha256": "84aa7d9d27883ff0d1b6fb31ae55cbc1157294c5d449dc83ab8ff14ec63cd8ff"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        42828,
+        42848
+      ],
+      "payload_span": [
+        42860,
+        42880
+      ],
+      "role": "hall wake log string",
+      "runtime_span": [
+        "0x800a74c",
+        "0x800a760"
+      ],
+      "sha256": "fa45df955af9045a70fcff3f31f44d62b08c60284e3397eee98a6f8f178f1ad6"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        42848,
+        42868
+      ],
+      "payload_span": [
+        42880,
+        42900
+      ],
+      "role": "USB wake log string",
+      "runtime_span": [
+        "0x800a760",
+        "0x800a774"
+      ],
+      "sha256": "82d3c32f10a289e6bf597ed30211a1b626f4825eb5915da50b3bbf3c818712b9"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        42868,
+        42888
+      ],
+      "payload_span": [
+        42900,
+        42920
+      ],
+      "role": "RTC wake log string",
+      "runtime_span": [
+        "0x800a774",
+        "0x800a788"
+      ],
+      "sha256": "1a94788f44dde938ca64dbd0e13792be081e6e9eb23359da02e641f27195fb73"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        42888,
+        42900
+      ],
+      "payload_span": [
+        42920,
+        42932
+      ],
+      "role": "power up log string",
+      "runtime_span": [
+        "0x800a788",
+        "0x800a794"
+      ],
+      "sha256": "b6f4bfc8259f2378ef8789d40d54aff0a45bb4210a4f308e2c698983de902903"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
