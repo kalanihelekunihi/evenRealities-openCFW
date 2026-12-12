@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1039/001/receipt.json",
+      "sha256": "ecefbe3000c83e4565c3edf3c33223793386519bfd6b8544bc176e338d71a48e"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1039/001/classify.py",
+      "sha256": "9ffbf5c548b17002479c20312f8693bade4de7bf07bd5dd1dce061e18297fdee"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1039/001/coverage-draft.jsonl",
+      "sha256": "216dea285a33c91850f02135f654d8fb8c90608fb2e7247864d8c14c00bb1344"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-5f50-6240-bounded.json",
+      "sha256": "54e6e74203296af7e421272fcef77b35e5a4c9b2fb76d5e893267a2d4c1a30a5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "new_code_candidate_bytes_per_view": 734,
+    "new_data_candidate_bytes_per_view": 16,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8647
+  },
+  "limits": [
+    "The UART interrupt handler behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case UART interrupt handler and literals at image offset 0x5f50-0x6240, coverage draft 1039.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

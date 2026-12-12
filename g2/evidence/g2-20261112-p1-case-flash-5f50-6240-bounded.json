@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "The UART interrupt handler tests interrupt and control bits, updates error and transfer state, and invokes completion callbacks.",
+    "The symbol map ends at 0x622c, but a final POP at 0x622c extends code to 0x622e; four literals follow."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 734,
+    "data_candidate_bytes_per_view": 16,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1038/001/coverage-draft.jsonl",
+      "sha256": "023a3601720b3324ca32da873c311b1ecc3a36782783153256b33551dee6821e"
+    }
+  },
+  "limits": [
+    "The UART interrupt handler behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 734,
+      "candidate_kind": "code",
+      "flash_span": [
+        24400,
+        25134
+      ],
+      "payload_span": [
+        24432,
+        25166
+      ],
+      "role": "UART interrupt status and callback dispatch",
+      "runtime_span": [
+        "0x8005f50",
+        "0x800622e"
+      ],
+      "sha256": "f77259889773af8f3ec1e7cf0034d1b35fbe1787115c906ae4b1b3dab7175581"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        25134,
+        25136
+      ],
+      "payload_span": [
+        25166,
+        25168
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x800622e",
+        "0x8006230"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25136,
+        25140
+      ],
+      "payload_span": [
+        25168,
+        25172
+      ],
+      "role": "UART interrupt status mask",
+      "runtime_span": [
+        "0x8006230",
+        "0x8006234"
+      ],
+      "sha256": "ff551c1536180a1497e3cf1caf48f1d2e60a0cd8810d9134155cf6a9692cc584"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25140,
+        25144
+      ],
+      "payload_span": [
+        25172,
+        25176
+      ],
+      "role": "UART control mask",
+      "runtime_span": [
+        "0x8006234",
+        "0x8006238"
+      ],
+      "sha256": "aa9c4f2142e5d435cf04a3abaf674cb54fec6eb83a1592e448b6e2be28e49d7f"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25144,
+        25148
+      ],
+      "payload_span": [
+        25176,
+        25180
+      ],
+      "role": "UART control mask",
+      "runtime_span": [
+        "0x8006238",
+        "0x800623c"
+      ],
+      "sha256": "6df5003a282dc9e6c01ea614e8a3a754fbf80d287274d1580a395f06872f5493"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        25148,
+        25152
+      ],
+      "payload_span": [
+        25180,
+        25184
+      ],
+      "role": "Thumb callback pointer",
+      "runtime_span": [
+        "0x800623c",
+        "0x8006240"
+      ],
+      "sha256": "724d4b940e9258654d49ff7025b5e9dd17896100a0182a605e6b8144fe12a323"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
