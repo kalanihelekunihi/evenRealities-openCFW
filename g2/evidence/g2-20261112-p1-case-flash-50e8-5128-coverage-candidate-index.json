@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1016/001/receipt.json",
+      "sha256": "27bc78f26b97a90926f01edd87091fdcf2ed7216c4745fc05cef895991ec3473"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1016/001/classify.py",
+      "sha256": "b3deafbbc5e614baece2af2ea87f9aee72f3485cf818fc5f2bac34991a0fad73"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1016/001/coverage-draft.jsonl",
+      "sha256": "ecb1aaeca574201a57da642a3d9050f005c1e1d4f15bd93f1a0b699f5e07a290"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-50e8-5128-bounded.json",
+      "sha256": "87327b0b6f29744bd8975b7335cf809aa15a41bed7ebaac31b633d017caa258f"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 54,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8467
+  },
+  "limits": [
+    "The event wait and wake behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case event wait and wake control at image offset 0x50e8-0x5128, coverage draft 1016.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
