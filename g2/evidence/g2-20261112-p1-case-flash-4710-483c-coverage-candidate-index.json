@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-999/001/receipt.json",
+      "sha256": "9eeaea5a7bd3cacb880b73f94a0b38ff901f1d3564e6c9548d160b4db9d1df1d"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-999/001/classify.py",
+      "sha256": "a25981ce3f5357144419bd81c54e661d0b51cc9039301967434bf9eb4e037612"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-999/001/coverage-draft.jsonl",
+      "sha256": "502e3728089c89e890c3b870f1221b834406a269c2d8e95ad75cbc6c5bc1a9c1"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-4710-483c-bounded.json",
+      "sha256": "685a23b86ccc00da07bc81aa042566f92957e0dc559e31353450113466f6033a"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 290,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8285
+  },
+  "limits": [
+    "The peripheral wait and state transition behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case peripheral wait and state transition at image offset 0x4710-0x483c, coverage draft 999.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

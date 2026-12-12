@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "The first routine waits for peripheral completion, while the second applies a guarded state transition.",
+    "Status mask literals follow the second routine."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 290,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-998/001/coverage-draft.jsonl",
+      "sha256": "9ffd1d38b069f4e78ba0b86d43242f43fb1f3b4174769856ac1261d37dd314cf"
+    }
+  },
+  "limits": [
+    "The peripheral wait and state transition behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 196,
+      "candidate_kind": "code",
+      "flash_span": [
+        18192,
+        18388
+      ],
+      "payload_span": [
+        18224,
+        18420
+      ],
+      "role": "peripheral completion wait",
+      "runtime_span": [
+        "0x8004710",
+        "0x80047d4"
+      ],
+      "sha256": "3a5caa28158344c155da673f7d809fc8f8d440cbdaeb779e833adb509548aea1"
+    },
+    {
+      "candidate_bytes": 94,
+      "candidate_kind": "code",
+      "flash_span": [
+        18388,
+        18482
+      ],
+      "payload_span": [
+        18420,
+        18514
+      ],
+      "role": "peripheral state transition",
+      "runtime_span": [
+        "0x80047d4",
+        "0x8004832"
+      ],
+      "sha256": "7ddebc862333558a2d0dcab0030bf880c51b516c10c695034250c89c19b53985"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        18482,
+        18484
+      ],
+      "payload_span": [
+        18514,
+        18516
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004832",
+        "0x8004834"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        18484,
+        18492
+      ],
+      "payload_span": [
+        18516,
+        18524
+      ],
+      "role": "peripheral status masks",
+      "runtime_span": [
+        "0x8004834",
+        "0x800483c"
+      ],
+      "sha256": "24dec2c9e8e0a1c9dd8fe7240ad98fe0e21d7188085bde012c54a254b0bddb6f"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
