@@ -1,0 +1,132 @@
+{
+  "basis": [
+    "All 15 aligned words point within the locked image to printable NUL-terminated display blocking messages.",
+    "The locked raw flash image and wrapped payload bytes agree exactly."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "data_candidate_bytes_per_view": 60
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1309/001/coverage-draft.jsonl",
+      "sha256": "91e5410e6d59817f2ffd0be394d85b835424db77fed2bf1f3ca01a26cb245aaf"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "Indirect references and string use sites require later review.",
+    "Noncanonical data candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 60,
+      "candidate_kind": "data",
+      "flash_span": [
+        147484,
+        147544
+      ],
+      "payload_span": [
+        147516,
+        147576
+      ],
+      "role": "15-word display blocking string pointer pool",
+      "runtime_span": [
+        "0x0045c01c",
+        "0x0045c058"
+      ],
+      "sha256": "96a1008fbfcf3d6983207998145bbde530a2e62af082be25cd41dca4dc37345d",
+      "string_pointer_words": {
+        "0x45c01c": {
+          "string": "DispStartBlockingEn: timer/mutex not ready",
+          "string_sha256": "ccbf842981077822ac5c513b63e2c495145b0c1fd5224a7641f8fea886d0bf78",
+          "value": "0x743f3c"
+        },
+        "0x45c020": {
+          "string": "[sync.module.framework]DispStartBlockingEn: timer/mutex not ready",
+          "string_sha256": "41a5166b5d53667c34529006dcdd4bf9a0e6fe1a7fe709994165772ee973d394",
+          "value": "0x706150"
+        },
+        "0x45c024": {
+          "string": "DispStartBlockingEn: mutex acquire failed",
+          "string_sha256": "6d0b49bd28a1aa1c03d49394b5b73724874df72ebfe08f64ac09dbd19d440070",
+          "value": "0x743f68"
+        },
+        "0x45c028": {
+          "string": "[sync.module.framework]DispStartBlockingEn: mutex acquire failed",
+          "string_sha256": "61fcdc94ddae467714a622db9877d98a01b45efa0f1e6b5e719ad23c8c1acb2c",
+          "value": "0x706194"
+        },
+        "0x45c02c": {
+          "string": "DispStartBlockingEn: osTimerStart failed, st=%d",
+          "string_sha256": "e6f6f55062a287baeebeb37729cd7e73c01195f4c76dae248813bbf1eb38a673",
+          "value": "0x738ce4"
+        },
+        "0x45c030": {
+          "string": "[sync.module.framework]DispStartBlockingEn: osTimerStart failed, st=%d",
+          "string_sha256": "f2f1b1b612f5d0a109185fdcbca0fd1024de5e0d6a81ace708d373dc86308582",
+          "value": "0x6fd4b4"
+        },
+        "0x45c034": {
+          "string": "DispStartBlockingEn: timeout=%u ms",
+          "string_sha256": "b9a3a5350db58f92290e6630c043929a440c65ef97cf4c4c08bc783ab6bc1779",
+          "value": "0x75a65c"
+        },
+        "0x45c038": {
+          "string": "[sync.module.framework]DispStartBlockingEn: timeout=%u ms",
+          "string_sha256": "598f730623e55c0d14d8b8ed77caeab0fe731981d14370cea2a1931a744fd549",
+          "value": "0x718ff4"
+        },
+        "0x45c03c": {
+          "string": "slave role don't need to cancel block",
+          "string_sha256": "4352fed4002e81e811969c878cdb4a2e699b0b6750236343b49694871b311790",
+          "value": "0x74eb3c"
+        },
+        "0x45c040": {
+          "string": "DispStartBlockingCancel",
+          "string_sha256": "49a3887383489750ce6e285f7124d22bc812b730fe64994388aa3f22eef8b0aa",
+          "value": "0x77c0f4"
+        },
+        "0x45c044": {
+          "string": "[sync.module.framework]slave role don't need to cancel block",
+          "string_sha256": "2f401afa791258f98c2f3f1788a74194e29260f1780a314f235c4e51bc95a091",
+          "value": "0x70f664"
+        },
+        "0x45c048": {
+          "string": "DispStartBlockingCancel: mutex acquire failed",
+          "string_sha256": "1b19945d3ca35118f010775d7f2bbcc0896abc793e71fe9cc6c4815886fd18cc",
+          "value": "0x738d14"
+        },
+        "0x45c04c": {
+          "string": "[sync.module.framework]DispStartBlockingCancel: mutex acquire failed",
+          "string_sha256": "736e01b9657604534f8a03502aed697ca59ea2f33a25913483e7478e6a264929",
+          "value": "0x6fd4fc"
+        },
+        "0x45c050": {
+          "string": "DispStartBlockingCancel: flag cleared, timer stopped",
+          "string_sha256": "4370fd1bdfe4c4ed25ef8e3186bc754f2c83785523d6de065f2c3d3457b19b58",
+          "value": "0x7236c8"
+        },
+        "0x45c054": {
+          "string": "[sync.module.framework]DispStartBlockingCancel: flag cleared, timer stopped",
+          "string_sha256": "af4e2d0c3184c2a38334341ba0a13a1c5acbb9fb0b4374923ed6ef6069b5a782",
+          "value": "0x6f6614"
+        }
+      }
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
