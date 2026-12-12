@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1290/001/receipt.json",
+      "sha256": "a29a59f0236069f0c1aa9168e8553312b5a562670a31fc484476e1a3b696ee60"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1290/001/classify.py",
+      "sha256": "7846f386716fa24830009e01beb2b92ed0053d7ef7ca2f909dff33b7073f1311"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1290/001/coverage-draft.jsonl",
+      "sha256": "1acf6d322a4ddf250dea69a8f5f22cb64f51bad0922449d5a0090a4103ffbd8c"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-boot-decoded-20000000-2000055b-bounded.json",
+      "sha256": "cd5c3f7ebb7c61084f70e90b2346e7534271976865dbf7a373fa2dc1c625ff7b"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes": 0,
+    "new_data_candidate_bytes": 1371,
+    "new_padding_candidate_bytes": 0,
+    "rows": 9844
+  },
+  "limits": [
+    "Initialized data field semantics and whole-artifact pseudocode need independent review.",
+    "Noncanonical candidate classification only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical decoded Apollo bootloader SRAM image [0,1371), runtime 0x20000000-0x2000055b, coverage draft 1290.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

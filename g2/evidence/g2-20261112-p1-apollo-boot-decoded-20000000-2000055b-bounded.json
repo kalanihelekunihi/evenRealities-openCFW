@@ -1,0 +1,53 @@
+{
+  "basis": [
+    "The reviewed Apollo bootloader startup transform writes exactly this 1371-byte SRAM span.",
+    "Two prestates yielded the same decoded bytes and exact destination write extents; this span is initialized runtime data."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes": 0,
+    "data_candidate_bytes": 1371,
+    "padding_candidate_bytes": 0
+  },
+  "inputs": {
+    "decoded_image": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/attempts/P1-boot-canonical-replay-015/001/decoded-20000000.bin",
+      "sha256": "e3bea7ccd46bc324829152b5b5a9069aecce5db243876273084d29bd7d47b843"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1289/001/coverage-draft.jsonl",
+      "sha256": "4ac778394bb99ba26b1240455c880193d85185a07ed3292039dc2c50cbe06f87"
+    },
+    "transform_review": {
+      "path": "g2/evidence/g2-20261112-p1-boot-transform-review.json",
+      "sha256": "550dd528298f9c6a8ebdf935ecb0e42e564067c2943b07c7b468e02a3664945b"
+    }
+  },
+  "limits": [
+    "Initialized data field semantics and whole-artifact pseudocode need independent review.",
+    "Noncanonical candidate classification only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 1371,
+      "candidate_kind": "data",
+      "image_span": [
+        0,
+        1371
+      ],
+      "role": "initialized Apollo bootloader SRAM output from reviewed startup transform",
+      "runtime_span": [
+        "0x20000000",
+        "0x2000055b"
+      ],
+      "sha256": "e3bea7ccd46bc324829152b5b5a9069aecce5db243876273084d29bd7d47b843"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
