@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1711/001/receipt.json",
+      "sha256": "3ffe6480464bb25701a347f23e2627309e92cf539bc0d39d19d7a53d60034c9f"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1711/001/classify.py",
+      "sha256": "8c0d76a709e435c223e53e5aa2df541c673b2faa62cd2e4da2fed8a461b5e8b4"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1711/001/coverage-draft.jsonl",
+      "sha256": "025c9c50dd326ae0b62f0c2f057799b903f0a988ae83a1ac12c5b23e344c3339"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-3a2d8-3a362-bounded.json",
+      "sha256": "e1809942377e8c05e052f5e23ae982060d076cda0f5cd362e41d5816804f9b34"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 138,
+    "rows": 10940
+  },
+  "limits": [
+    "The historical symbol name and body semantics require current-campaign independent pseudocode review.",
+    "The instruction stream is bounded as a noncanonical code candidate only; nested-image discovery and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main ring service RING TouchAlgoReportTimeProcess raw [238296,238434) and wrapped [238328,238466) candidate; draft 1711.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
