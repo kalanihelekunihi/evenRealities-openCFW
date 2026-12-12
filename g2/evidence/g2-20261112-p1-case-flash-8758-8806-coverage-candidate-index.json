@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1090/001/receipt.json",
+      "sha256": "84d7ded57d6c9d07dc81c06c2832036b620970a97c80df2c8d1365abd734e32f"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1090/001/classify.py",
+      "sha256": "008b5fcb56a9a5a46a47f4eb3d7323f32b2c6f5107e008db2a1ef3a9cb46e63f"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1090/001/coverage-draft.jsonl",
+      "sha256": "dd0e0340981da3073ebaf56a91bd0c5d59c8f2c2b7e833debe0089189172cf23"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-8758-8806-bounded.json",
+      "sha256": "359a377c2bb0030f5a7fafab6f781acdb34f00de48270f28cf9f218211f6f8b6"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 174,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8981
+  },
+  "limits": [
+    "The controller receive word action behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller receive word action at image offset 0x8758-0x8806, coverage draft 1090.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
