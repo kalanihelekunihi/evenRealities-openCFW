@@ -1,0 +1,129 @@
+{
+  "basis": [
+    "The PMIC boost checker branches on the register result, tracks retries, and calls reset handling after repeated mismatch.",
+    "The trailing pool contains four pointers and two diagnostic strings."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 5,
+    "code_candidate_bytes_per_view": 140,
+    "data_candidate_bytes_per_view": 73,
+    "padding_candidate_bytes_per_view": 3
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-938/001/coverage-draft.jsonl",
+      "sha256": "fa24b16894be818277386d6acb872d9327afc75db4fed1747d076a0dfe508e2b"
+    }
+  },
+  "limits": [
+    "PMIC boost status behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 140,
+      "candidate_kind": "code",
+      "flash_span": [
+        10856,
+        10996
+      ],
+      "payload_span": [
+        10888,
+        11028
+      ],
+      "role": "PMIC boost status check",
+      "runtime_span": [
+        "0x8002a68",
+        "0x8002af4"
+      ],
+      "sha256": "fd2111cce63b73701839a66ff7fcee69a0424cb81456a6c464c7339b310ad24c"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "data",
+      "flash_span": [
+        10996,
+        11012
+      ],
+      "payload_span": [
+        11028,
+        11044
+      ],
+      "role": "PMIC and state pointer literals",
+      "runtime_span": [
+        "0x8002af4",
+        "0x8002b04"
+      ],
+      "sha256": "33475fa239102bbbeb1fc8da010f33fa5117817313e9bb4351d8219f5d478f88"
+    },
+    {
+      "candidate_bytes": 53,
+      "candidate_kind": "data",
+      "flash_span": [
+        11012,
+        11065
+      ],
+      "payload_span": [
+        11044,
+        11097
+      ],
+      "role": "PMIC boost failure message",
+      "runtime_span": [
+        "0x8002b04",
+        "0x8002b39"
+      ],
+      "sha256": "1bf3b690e5b7d5e4cd1efca1102acf0b88ffb8767cc499125c116b385f37caaa"
+    },
+    {
+      "candidate_bytes": 3,
+      "candidate_kind": "padding",
+      "flash_span": [
+        11065,
+        11068
+      ],
+      "payload_span": [
+        11097,
+        11100
+      ],
+      "role": "message alignment",
+      "runtime_span": [
+        "0x8002b39",
+        "0x8002b3c"
+      ],
+      "sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        11068,
+        11072
+      ],
+      "payload_span": [
+        11100,
+        11104
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x8002b3c",
+        "0x8002b40"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
