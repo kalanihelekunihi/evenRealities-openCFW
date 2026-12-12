@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "GPIO pin initializer matches its locked ledger hash and calls the four preceding GPIO helpers.",
+    "Three trailing words are used as PC-relative literals after alignment."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 174,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-839/001/coverage-draft.jsonl",
+      "sha256": "6e40798e9a595735c075b5fa4ef0c787cc6cd161be18f20e268f3a6b75710f03"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "GPIO pin initialization semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 174,
+      "candidate_kind": "code",
+      "flash_span": [
+        23524,
+        23698
+      ],
+      "payload_span": [
+        23556,
+        23730
+      ],
+      "role": "GPIO pin initializer with validation breakpoints",
+      "runtime_span": [
+        "0x8ee4",
+        "0x8f92"
+      ],
+      "sha256": "0af5183384c1ae4eff359f651a41e2a32e12561dc1587b269f96778745cedc96"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        23698,
+        23700
+      ],
+      "payload_span": [
+        23730,
+        23732
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x8f92",
+        "0x8f94"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        23700,
+        23712
+      ],
+      "payload_span": [
+        23732,
+        23744
+      ],
+      "role": "GPIO pin initialization literals",
+      "runtime_span": [
+        "0x8f94",
+        "0x8fa0"
+      ],
+      "sha256": "6f7a44eea7b085647701bc4a09bb0193fd12d4f0871ba6bf5e49f9d1c9ba575c"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
