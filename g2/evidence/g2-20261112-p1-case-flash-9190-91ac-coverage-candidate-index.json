@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1104/001/receipt.json",
+      "sha256": "b219beb973953d8fe06c14eb95905d2f233953ae9538b02e25c766f35a76df14"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1104/001/classify.py",
+      "sha256": "b1614770e92dd5a4bb709b7def6158a6da0559de6e5f76a79131a2acfe8ddc25"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1104/001/coverage-draft.jsonl",
+      "sha256": "d9ebcc987a8d8027ae158dab4b1263fcb9071de76832194fdf0e8f2b2b49b3b0"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9190-91ac-bounded.json",
+      "sha256": "8c6a18cad310a34759020e3028502b475b44adddbbe66f7ddd9d4f9d368a611f"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 26,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9051
+  },
+  "limits": [
+    "The Thumb switch offset dispatch requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Thumb switch offset dispatch at image offset 0x9190-0x91ac, coverage draft 1104.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
