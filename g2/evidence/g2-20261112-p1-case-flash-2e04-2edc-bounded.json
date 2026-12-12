@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "The routine programs OTA data in eight-byte groups and handles a failed program call.",
+    "The trailing pool holds state and image pointers plus a program failure string."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 172,
+    "data_candidate_bytes_per_view": 44,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-946/001/coverage-draft.jsonl",
+      "sha256": "054efca6607d9e40e324f722412ba08ecd4e8becf68f5e625e1c1d90dc1a7fb5"
+    }
+  },
+  "limits": [
+    "OTA page programming behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 172,
+      "candidate_kind": "code",
+      "flash_span": [
+        11780,
+        11952
+      ],
+      "payload_span": [
+        11812,
+        11984
+      ],
+      "role": "OTA page programming",
+      "runtime_span": [
+        "0x8002e04",
+        "0x8002eb0"
+      ],
+      "sha256": "479d2c34294ad6b68cefc9ce4ad4354cf5cf190298aa6d1e925bb14e5106da73"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        11952,
+        11964
+      ],
+      "payload_span": [
+        11984,
+        11996
+      ],
+      "role": "programming state and image pointer literals",
+      "runtime_span": [
+        "0x8002eb0",
+        "0x8002ebc"
+      ],
+      "sha256": "a6426010a2c50d5ba71800ed1579ac42d525b367d363928045a10a00ea189cf0"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        11964,
+        11992
+      ],
+      "payload_span": [
+        11996,
+        12024
+      ],
+      "role": "OTA program failure diagnostic",
+      "runtime_span": [
+        "0x8002ebc",
+        "0x8002ed8"
+      ],
+      "sha256": "1b135029b964c3933b29e26fc7506b2b07b4785fceb91eeb95f48ed97238d9a9"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        11992,
+        11996
+      ],
+      "payload_span": [
+        12024,
+        12028
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x8002ed8",
+        "0x8002edc"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
