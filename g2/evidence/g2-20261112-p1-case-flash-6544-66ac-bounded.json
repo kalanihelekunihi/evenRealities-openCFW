@@ -1,0 +1,165 @@
+{
+  "basis": [
+    "The routine accumulates framed bytes, checks length and markers, and dispatches completed or invalid frames to helpers.",
+    "Peripheral and frame state pointers follow the backward branch at the end of the routine."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 7,
+    "code_candidate_bytes_per_view": 338,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1044/001/coverage-draft.jsonl",
+      "sha256": "ed37d44f704f10d6b268c97be92b70459ebb2e1dfdd1de3765c8b17b2fd58d94"
+    }
+  },
+  "limits": [
+    "The frame byte processing behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 338,
+      "candidate_kind": "code",
+      "flash_span": [
+        25924,
+        26262
+      ],
+      "payload_span": [
+        25956,
+        26294
+      ],
+      "role": "frame byte accumulation validation and dispatch",
+      "runtime_span": [
+        "0x8006544",
+        "0x8006696"
+      ],
+      "sha256": "2a44a16ffc3fd241572e71b43c2e8e0e3c3911783bb660be7ae9596adafb7b98"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        26262,
+        26264
+      ],
+      "payload_span": [
+        26294,
+        26296
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8006696",
+        "0x8006698"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26264,
+        26268
+      ],
+      "payload_span": [
+        26296,
+        26300
+      ],
+      "role": "peripheral instance pointer",
+      "runtime_span": [
+        "0x8006698",
+        "0x800669c"
+      ],
+      "sha256": "5f9f36ca53ee2db981294b177ac919738d6959a4891c28ab67fb7feb2dda4889"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26268,
+        26272
+      ],
+      "payload_span": [
+        26300,
+        26304
+      ],
+      "role": "frame state pointer",
+      "runtime_span": [
+        "0x800669c",
+        "0x80066a0"
+      ],
+      "sha256": "f82d1fb5bb48094e685bfd5f634aa80ca5891130e3b85d575c221c7274bb66cf"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26272,
+        26276
+      ],
+      "payload_span": [
+        26304,
+        26308
+      ],
+      "role": "frame buffer pointer",
+      "runtime_span": [
+        "0x80066a0",
+        "0x80066a4"
+      ],
+      "sha256": "50b5447243fd6a295ffe4c3df8279e3d12a1744e1023706ae8534cfea259477c"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26276,
+        26280
+      ],
+      "payload_span": [
+        26308,
+        26312
+      ],
+      "role": "frame context pointer",
+      "runtime_span": [
+        "0x80066a4",
+        "0x80066a8"
+      ],
+      "sha256": "b8abcbed4ba8861be582a7697c782aff5719c49fe03d639c192c278017f348f8"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        26280,
+        26284
+      ],
+      "payload_span": [
+        26312,
+        26316
+      ],
+      "role": "frame dispatch pointer",
+      "runtime_span": [
+        "0x80066a8",
+        "0x80066ac"
+      ],
+      "sha256": "4e00ac6b77e99c948bc4f4b56d7054e046bf5231878edc19ce63872aac17acdd"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
