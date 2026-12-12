@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-813/001/receipt.json",
+      "sha256": "d0de037ad936767ea9494bc4f932a683a6f346635afbd8825768dbc08735ef1c"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-813/001/classify.py",
+      "sha256": "6d9c16905be8ab600a2f7b04f57a39633a3346133e7fd61f8a2fe2ac0009c2a1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-813/001/coverage-draft.jsonl",
+      "sha256": "f9252db01858415e5aec71e9fba0321ed59d8d8ec0389cfcb07578281365be7e"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-68ec-6980-bounded.json",
+      "sha256": "4ddea57089fd9048b5faa6f8a1577249ae7c5295973d59b2235099a82c1e1068"
+    },
+    "reproduce_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-touch-flash-68ec-6980-001/001/reproduce.py",
+      "sha256": "2555371759f3ed0842db68bbcbd25f35b20f88e58d8021e0efba22ab31c0d00e"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 134,
+    "new_data_candidate_bytes_per_view": 12,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7253
+  },
+  "limits": [
+    "The 0x6924 callback symbol overlaps a branch continuation; independent review must resolve the alias.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical touch scan completion and register preparation at 0x68ec-0x6980, coverage draft 813.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,113 @@
+{
+  "basis": [
+    "The scan completion wrapper returns at 0x6922, then branches into its 0x6924 continuation on nonzero status.",
+    "The symbol ledger names 0x6924-0x692c as a callback entry overlapping this continuation and the next routine; this candidate classification records the disassembly boundary without resolving that alias.",
+    "The register-preparation routine has three PC-relative literal reads and a separate alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 134,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-812/001/coverage-draft.jsonl",
+      "sha256": "b6282e1364fabc42d39b7ffba09d6d70a2aee9d824baf417dbda23270c832d52"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "The overlapping callback symbol needs independent review; do not treat it as a distinct strong function.",
+    "Routine semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 60,
+      "candidate_kind": "code",
+      "flash_span": [
+        13804,
+        13864
+      ],
+      "payload_span": [
+        13836,
+        13896
+      ],
+      "role": "touch scan completion wrapper with 0x6924 branch target",
+      "runtime_span": [
+        "0x68ec",
+        "0x6928"
+      ],
+      "sha256": "8cfbcb9b3d8bee0323c6569ca5b880c2b2af5fbf24648028f2e5ecae12fc4de1"
+    },
+    {
+      "candidate_bytes": 74,
+      "candidate_kind": "code",
+      "flash_span": [
+        13864,
+        13938
+      ],
+      "payload_span": [
+        13896,
+        13970
+      ],
+      "role": "MSCLP scan register preparation",
+      "runtime_span": [
+        "0x6928",
+        "0x6972"
+      ],
+      "sha256": "f003f478bd6b5d2d908a318db06042021f3407c297463e0ab70437efa15de0e3"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        13938,
+        13940
+      ],
+      "payload_span": [
+        13970,
+        13972
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x6972",
+        "0x6974"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        13940,
+        13952
+      ],
+      "payload_span": [
+        13972,
+        13984
+      ],
+      "role": "MSCLP scan register literals",
+      "runtime_span": [
+        "0x6974",
+        "0x6980"
+      ],
+      "sha256": "d5ebbfab39ebdaca5fc0dbc418a64ad056f277771e38eb803e82a35f53ecf278"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
