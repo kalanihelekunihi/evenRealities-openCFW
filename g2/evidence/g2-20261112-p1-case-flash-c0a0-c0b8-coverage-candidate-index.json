@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1234/001/receipt.json",
+      "sha256": "0a6c52579d0ee4dc363a8a2a131dbcf807e321d6bdcc790c99a077060deb923e"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1234/001/classify.py",
+      "sha256": "1a62832d72e4a9cf020ae362eba39e2b002d70e8139ca1371420cb31fc645547"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1234/001/coverage-draft.jsonl",
+      "sha256": "c2dd9d0cde715ec3144a19a1fe08bd26b1fe22a54607ece2da1dd6283b7ffb98"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c0a0-c0b8-bounded.json",
+      "sha256": "54b5a2732b3aea84afa846fe83bfddb05fd6f8828c66916bfce325830bd48085"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 18,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9645
+  },
+  "limits": [
+    "The scheduler pend switch behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler pend switch at image offset 0xc0a0-0xc0b8, coverage draft 1234.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
