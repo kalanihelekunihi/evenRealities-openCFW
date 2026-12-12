@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "The 0xa21c and 0xa24a PC-relative loads target these words, respectively.",
+    "The values 0xe000e100 and 0xe000ed00 are system register base addresses; disassembly as branches is a data decoding artifact."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-889/001/coverage-draft.jsonl",
+      "sha256": "fa4fa7833616fab6eb7b9ea7f993f6e68f2f4445f867264ab3001d7396f02720"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "NVIC priority behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28524,
+        28528
+      ],
+      "payload_span": [
+        28556,
+        28560
+      ],
+      "role": "NVIC priority base literal",
+      "runtime_span": [
+        "0xa26c",
+        "0xa270"
+      ],
+      "sha256": "99a22127f6afbab18f1ad431ba755c6ecad2ad8850ef2752535e867d65ce25fa"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        28528,
+        28532
+      ],
+      "payload_span": [
+        28560,
+        28564
+      ],
+      "role": "SCB priority base literal",
+      "runtime_span": [
+        "0xa270",
+        "0xa274"
+      ],
+      "sha256": "f004d977d16f7132b378d280885c668c6848632556f7cb720ef82983bc8fb674"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
