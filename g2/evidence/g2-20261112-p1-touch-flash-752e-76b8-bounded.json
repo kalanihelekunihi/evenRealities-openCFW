@@ -1,0 +1,147 @@
+{
+  "basis": [
+    "Four ledgered Thumb routines have bounded entries and exits with distinct locked byte hashes.",
+    "The approximator reads a trailing PC-relative literal; a zero halfword before it is alignment."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 6,
+    "code_candidate_bytes_per_view": 388,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-820/001/coverage-draft.jsonl",
+      "sha256": "27aecc09016a0673207014ee943847703aac46a833abf4ea67f845f3adaf89a2"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "CDAC approximation semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 80,
+      "candidate_kind": "code",
+      "flash_span": [
+        16942,
+        17022
+      ],
+      "payload_span": [
+        16974,
+        17054
+      ],
+      "role": "touch CDAC calibration lane wrapper",
+      "runtime_span": [
+        "0x752e",
+        "0x757e"
+      ],
+      "sha256": "1f0d6699cc97a68e4b61206c34f9e70ff1630270e7304b1ba2e77cacd04f0935"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        17022,
+        17024
+      ],
+      "payload_span": [
+        17054,
+        17056
+      ],
+      "role": "alignment zero word",
+      "runtime_span": [
+        "0x757e",
+        "0x7580"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 248,
+      "candidate_kind": "code",
+      "flash_span": [
+        17024,
+        17272
+      ],
+      "payload_span": [
+        17056,
+        17304
+      ],
+      "role": "CapSense CDAC successive approximation",
+      "runtime_span": [
+        "0x7580",
+        "0x7678"
+      ],
+      "sha256": "62b3f1acc65d230f3ccb8de1c727722a36f1bc0a85c4c4939204af409420b689"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        17272,
+        17276
+      ],
+      "payload_span": [
+        17304,
+        17308
+      ],
+      "role": "CDAC approximation literal",
+      "runtime_span": [
+        "0x7678",
+        "0x767c"
+      ],
+      "sha256": "08efea1c0957a5a1fe019e6edb21fdc9fbe5de2213487eab7a05e06eca1c9784"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        17276,
+        17306
+      ],
+      "payload_span": [
+        17308,
+        17338
+      ],
+      "role": "CapSense reference CDAC wrapper",
+      "runtime_span": [
+        "0x767c",
+        "0x769a"
+      ],
+      "sha256": "fda13a607b12b94ea8b40ffec8e5fba777f0385e84d76f54275aba6503c9b9ca"
+    },
+    {
+      "candidate_bytes": 30,
+      "candidate_kind": "code",
+      "flash_span": [
+        17306,
+        17336
+      ],
+      "payload_span": [
+        17338,
+        17368
+      ],
+      "role": "CapSense fine CDAC wrapper",
+      "runtime_span": [
+        "0x769a",
+        "0x76b8"
+      ],
+      "sha256": "ebee1c053cd5e3e8b813e69a69f978b1e99c13533ae4dcef2b7fbb4929c55654"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
