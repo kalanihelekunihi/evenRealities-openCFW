@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "The routine updates a power controller word and an SCB control word before WFI, then returns.",
+    "Power controller and SCB base pointers follow the return instruction."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 26,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1014/001/coverage-draft.jsonl",
+      "sha256": "c1a3878979f886d604031e99337461e57ac301790e1af80186b0374a50c8a42c"
+    }
+  },
+  "limits": [
+    "The sleep entry behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 26,
+      "candidate_kind": "code",
+      "flash_span": [
+        20676,
+        20702
+      ],
+      "payload_span": [
+        20708,
+        20734
+      ],
+      "role": "sleep control update and WFI",
+      "runtime_span": [
+        "0x80050c4",
+        "0x80050de"
+      ],
+      "sha256": "3adc5d73ae8b3e609edeb0db454a2eb1ededd33cee06cb723985e34a7095242b"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        20702,
+        20704
+      ],
+      "payload_span": [
+        20734,
+        20736
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x80050de",
+        "0x80050e0"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20704,
+        20708
+      ],
+      "payload_span": [
+        20736,
+        20740
+      ],
+      "role": "power controller register base",
+      "runtime_span": [
+        "0x80050e0",
+        "0x80050e4"
+      ],
+      "sha256": "9c8e929abd8460ec3e3b7672350765d937111e55a4a3dce3b5ce99d1cd514b3d"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        20708,
+        20712
+      ],
+      "payload_span": [
+        20740,
+        20744
+      ],
+      "role": "SCB register base",
+      "runtime_span": [
+        "0x80050e4",
+        "0x80050e8"
+      ],
+      "sha256": "f004d977d16f7132b378d280885c668c6848632556f7cb720ef82983bc8fb674"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

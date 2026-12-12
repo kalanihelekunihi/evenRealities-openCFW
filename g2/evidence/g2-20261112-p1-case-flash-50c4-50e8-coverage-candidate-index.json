@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1015/001/receipt.json",
+      "sha256": "2c2b7bbd72c21a6ed5e3c8a987ee0de5d8d487c9e53493f46a82124e60088082"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1015/001/classify.py",
+      "sha256": "682cf46f8bb026ff47d6a0b8a91f84d525d3c4c476da4ad8cb0a36b9b5228e7c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1015/001/coverage-draft.jsonl",
+      "sha256": "38172e5dc81166fd9e465e119aee2809c4e3193b7ce4358623e813d0e08e22ac"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-50c4-50e8-bounded.json",
+      "sha256": "62ed298ab9fcaccee08c02a096bf04202981016f659b5ef1ed09c5ddccb7d09d"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 26,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 8459
+  },
+  "limits": [
+    "The sleep entry behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case sleep entry and control literals at image offset 0x50c4-0x50e8, coverage draft 1015.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
