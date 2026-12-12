@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1317/001/receipt.json",
+      "sha256": "87e59741b61decfd25fa343f6caac0b2a9db218443a46922a3173ea40e58b49a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1317/001/classify.py",
+      "sha256": "37bb48a0d10bcfd102db1baa7d9db3335156bd5e94b857cca43b0785196f8e06"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1317/001/coverage-draft.jsonl",
+      "sha256": "52f3fd24e86876f347988f57d6c98a45f8844db3adf53be647afb50c533c0784"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-25322-25324-bounded.json",
+      "sha256": "5cb2caeae2be3e91e380fc5b337d2bd0eeeb22a84a58073b44e45898a9d061c3"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9908
+  },
+  "limits": [
+    "Computed or externally supplied references to this halfword have not been globally excluded.",
+    "Noncanonical padding candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main alignment raw [152354,152356) and wrapped [152386,152388); draft 1317.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
