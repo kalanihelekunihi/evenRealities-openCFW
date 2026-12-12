@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine sets up the flash controller through bounded status and wait paths.",
+    "Two trailing register pointers and alignment are separate from code."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 170,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1001/001/coverage-draft.jsonl",
+      "sha256": "2282e3c8ccdd8063698731d972c6082a4a1fa1168a73f62f187ff17e0bd5e05e"
+    }
+  },
+  "limits": [
+    "The flash controller setup behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 170,
+      "candidate_kind": "code",
+      "flash_span": [
+        19052,
+        19222
+      ],
+      "payload_span": [
+        19084,
+        19254
+      ],
+      "role": "flash controller setup",
+      "runtime_span": [
+        "0x8004a6c",
+        "0x8004b16"
+      ],
+      "sha256": "28f134b2e33551cc4c3888c1b508a6a092d40555004c97eff4bcdb4dca2dba15"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        19222,
+        19224
+      ],
+      "payload_span": [
+        19254,
+        19256
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004b16",
+        "0x8004b18"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        19224,
+        19232
+      ],
+      "payload_span": [
+        19256,
+        19264
+      ],
+      "role": "controller and flash register pointers",
+      "runtime_span": [
+        "0x8004b18",
+        "0x8004b20"
+      ],
+      "sha256": "14926792cc48f09875b2dd89067336c97350f8439e7d2629e5e287fc0959a3f1"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
