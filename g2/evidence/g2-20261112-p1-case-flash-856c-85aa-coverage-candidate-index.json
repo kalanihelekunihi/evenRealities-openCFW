@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1082/001/receipt.json",
+      "sha256": "33a4fbe2dd75fb1481d6d0a179dd8aacfcff1766df1b8e37d67ba948230a56f2"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1082/001/classify.py",
+      "sha256": "85580582993ea8eb5cdb11075563068fac8142269159c243ba32e0c69569ae7c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1082/001/coverage-draft.jsonl",
+      "sha256": "166a4be4059fecb0b53ca58f2dbe38d30e83b4f889a87bc063e441f5361a06c7"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-856c-85aa-bounded.json",
+      "sha256": "5c12e8fc5cbf6513c91fdfcb3de171a1d8f51a716f31dea5ef54e829e53748a7"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 62,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8961
+  },
+  "limits": [
+    "The controller option timing behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller option timing calculation at image offset 0x856c-0x85aa, coverage draft 1082.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
