@@ -1,0 +1,53 @@
+{
+  "candidate_bundle_sha256": "8f9e9f092eabcada760c834d0dcb1969c4abf7f9e40de54a846748b9467da590",
+  "candidate_payload_sha256": "d94b48af20e60b0965c9c1f9f7ec6d955f25d66bda78a525dc93db74b0f970e9",
+  "candidate_report": "build/g2-watchdog-hybrid-validated-20261212/overlay-report.json",
+  "candidate_report_sha256": "def5b687cb93dc28c5ec7d8fb3ab1e4c7bde20e87505f0a0923b75564b308a67",
+  "limits": [
+    "Noncanonical P1 evidence does not advance G1.",
+    "Hybrid candidate retains stock-backed executable regions.",
+    "The simulator uses synthetic peripherals and cannot establish physical device behavior.",
+    "No source-complete or byte-identical release claim."
+  ],
+  "milestone": "2.2.6.10 Apollo main watchdog start source overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2868840,
+    "apollo_main_source_built_bytes": 686
+  },
+  "provider_address": "0x4B29D8",
+  "provider_bytes": 32,
+  "schema_version": 1,
+  "simulator": {
+    "advertising_enable_packets": 1,
+    "baseline_hook_log_sha256": "6ef3f0a17e1873d19b94084f3186fd7e42a8a37f8123a93adcaf552b8ca033fc",
+    "baseline_log_sha256": "221666491e2fa9cc0ceaf438f119a70d66b9f4d7e3b2d4305963b69e738d8f7b",
+    "candidate_hook_log_sha256": "4c852d3cf4d5364346b28a5b379b39faa69a625e4eb87cc3b1b4dea413103308",
+    "candidate_log_sha256": "7c60ac8a092b9fc198da280834a6f4f05426e7c46a3d8d565251c09819b14656",
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "entry_trace_virtual_seconds": 1,
+    "hci_packet_count": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "virtual_seconds": 4,
+    "watchdog_entry_count_each": 1
+  },
+  "source": "g2/src/apollo-main/drivers/x-03-watchdog/watchdog_start.c",
+  "source_region_sha256": "2c0aa4e664e0be58bb0e993b221d1619405dfeba2f5577075ecec0d48e9e7577",
+  "source_sha256": "ce7b1b53b798891c70758e841e6fa3533c594431be7c23993f9f440790a45460",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_payload_sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863",
+  "validation": {
+    "baseline_build": "pass",
+    "core_test": "pass",
+    "overlay_build": "pass",
+    "sources_check": "pass"
+  }
+}
