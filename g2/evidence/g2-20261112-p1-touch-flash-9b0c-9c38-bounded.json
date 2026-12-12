@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "SCB I2C slave interrupt handler matches its locked ledger hash and calls the slave transfer helpers.",
+    "Six following words are PC-relative register constants."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 276,
+    "data_candidate_bytes_per_view": 24,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-852/001/coverage-draft.jsonl",
+      "sha256": "c8e596cebde7938b85742ad996b157ec9857be05819c3ce5eddf672db74d0eaf"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "SCB I2C interrupt semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 276,
+      "candidate_kind": "code",
+      "flash_span": [
+        26636,
+        26912
+      ],
+      "payload_span": [
+        26668,
+        26944
+      ],
+      "role": "SCB I2C slave interrupt handler",
+      "runtime_span": [
+        "0x9b0c",
+        "0x9c20"
+      ],
+      "sha256": "96573e6cbe0218cd9c079700f977c510894c48114babf0cf05e8c17ee9711ac8"
+    },
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "data",
+      "flash_span": [
+        26912,
+        26936
+      ],
+      "payload_span": [
+        26944,
+        26968
+      ],
+      "role": "SCB interrupt register literals",
+      "runtime_span": [
+        "0x9c20",
+        "0x9c38"
+      ],
+      "sha256": "3a81548ac603df22f80e88d5d773e7887b49c699d41574c35bb99dd6fd4d2d39"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
