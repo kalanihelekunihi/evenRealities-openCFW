@@ -1,0 +1,99 @@
+{
+  "basis": [
+    "Reviewed transform writes these exact 24 ITCM bytes at runtime 0x40-0x58.",
+    "Thumb disassembly has a bounded decrement loop, two return stubs, and a bounded word copy loop."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes": 24,
+    "data_candidate_bytes": 0,
+    "padding_candidate_bytes": 0
+  },
+  "inputs": {
+    "decoded_image": {
+      "path": "g2/build/pseudocode-first/20260930T190500Z/attempts/P1-apollo-itcm-canonical-replay-011/001/decoded-00000040.bin",
+      "sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1288/001/coverage-draft.jsonl",
+      "sha256": "19ae7c5c4a726923dfcdacbec35a26b42dcb1952d6f7ae8444e881521c2b5825"
+    },
+    "transform_review": {
+      "path": "g2/evidence/g2-20261112-p1-main-itcm-transform-review.json",
+      "sha256": "fc1d6a5cf496e7dc2f2b343eda81adee8fdbc2441a8c4297966b6b65f2866ff9"
+    }
+  },
+  "limits": [
+    "Function roles and return stub entry status require independent pseudocode review.",
+    "Noncanonical candidate classification only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 6,
+      "candidate_kind": "code",
+      "image_span": [
+        0,
+        6
+      ],
+      "role": "decrementing delay helper",
+      "runtime_span": [
+        "0x40",
+        "0x46"
+      ],
+      "sha256": "c5c855e6f7cfc08b58f586a46b44b895bc33bda66242061d73357d9f93e76471"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "image_span": [
+        6,
+        8
+      ],
+      "role": "return stub after delay helper",
+      "runtime_span": [
+        "0x46",
+        "0x48"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    },
+    {
+      "candidate_bytes": 14,
+      "candidate_kind": "code",
+      "image_span": [
+        8,
+        22
+      ],
+      "role": "word copy loop",
+      "runtime_span": [
+        "0x48",
+        "0x56"
+      ],
+      "sha256": "a43cc70b23b0feb090910cfac6314ac781b42f36c16ea22e96952aa8100b882c"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "code",
+      "image_span": [
+        22,
+        24
+      ],
+      "role": "return stub after word copy loop",
+      "runtime_span": [
+        "0x56",
+        "0x58"
+      ],
+      "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
