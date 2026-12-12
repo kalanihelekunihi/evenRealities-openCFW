@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1003/001/receipt.json",
+      "sha256": "877702307f2b40600fe540210b44b61db999d8a053532175ac5dde6bfaf8f60a"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1003/001/classify.py",
+      "sha256": "94e56eefcb01de54c504bfa4daf68a55c55cac36efb6485aff74abd08c97f9d8"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1003/001/coverage-draft.jsonl",
+      "sha256": "e1cfc885b3587f8fad76bef40168bbdcba49390c0692036e4b2492f0b85155ed"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-4b20-4b94-bounded.json",
+      "sha256": "09c30883095731da776ec02531316c0f21d46ccc3b9c31751e9f775954f6e676"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 10,
+    "new_code_candidate_bytes_per_view": 88,
+    "new_data_candidate_bytes_per_view": 24,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 8333
+  },
+  "limits": [
+    "The flash flag policies and option unlock behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case flash flag policies and option unlock at image offset 0x4b20-0x4b94, coverage draft 1003.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

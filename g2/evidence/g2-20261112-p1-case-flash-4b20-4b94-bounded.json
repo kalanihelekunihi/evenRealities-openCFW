@@ -1,0 +1,219 @@
+{
+  "basis": [
+    "Three flash flag policies precede the option byte unlock routine and its key literals.",
+    "The unlock key pair at 0x4b8c and 0x4b90 distinguishes the option byte path."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 10,
+    "code_candidate_bytes_per_view": 88,
+    "data_candidate_bytes_per_view": 24,
+    "padding_candidate_bytes_per_view": 4
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1002/001/coverage-draft.jsonl",
+      "sha256": "e04b7e1e6a9c2803035efd55582743865b66426b531197ef719e88a084ad3266"
+    }
+  },
+  "limits": [
+    "The flash flag policies and option unlock behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 22,
+      "candidate_kind": "code",
+      "flash_span": [
+        19232,
+        19254
+      ],
+      "payload_span": [
+        19264,
+        19286
+      ],
+      "role": "flash flag31 policy",
+      "runtime_span": [
+        "0x8004b20",
+        "0x8004b36"
+      ],
+      "sha256": "8ffaebc5d978ec530921d231282a2fac6ed292a17590bab6a3c50f97ed18563e"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        19254,
+        19256
+      ],
+      "payload_span": [
+        19286,
+        19288
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004b36",
+        "0x8004b38"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        19256,
+        19260
+      ],
+      "payload_span": [
+        19288,
+        19292
+      ],
+      "role": "flash register pointer",
+      "runtime_span": [
+        "0x8004b38",
+        "0x8004b3c"
+      ],
+      "sha256": "bbcb7ace04dd7a4debc3df9d84e1e69c84366d013e6efd71e08c5c389cd73df8"
+    },
+    {
+      "candidate_bytes": 16,
+      "candidate_kind": "code",
+      "flash_span": [
+        19260,
+        19276
+      ],
+      "payload_span": [
+        19292,
+        19308
+      ],
+      "role": "flash flag27 policy",
+      "runtime_span": [
+        "0x8004b3c",
+        "0x8004b4c"
+      ],
+      "sha256": "255dcc7be0c4303a942b9bae389e3c45f6d77e03ca298f5daae118a083ccf732"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        19276,
+        19280
+      ],
+      "payload_span": [
+        19308,
+        19312
+      ],
+      "role": "flash register pointer",
+      "runtime_span": [
+        "0x8004b4c",
+        "0x8004b50"
+      ],
+      "sha256": "bbcb7ace04dd7a4debc3df9d84e1e69c84366d013e6efd71e08c5c389cd73df8"
+    },
+    {
+      "candidate_bytes": 22,
+      "candidate_kind": "code",
+      "flash_span": [
+        19280,
+        19302
+      ],
+      "payload_span": [
+        19312,
+        19334
+      ],
+      "role": "flash flag30 policy",
+      "runtime_span": [
+        "0x8004b50",
+        "0x8004b66"
+      ],
+      "sha256": "d6f7f2f984a99e96501c2e924d5e359d6a6eaa497bb3ea9d6eabac09eacd8b81"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        19302,
+        19304
+      ],
+      "payload_span": [
+        19334,
+        19336
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8004b66",
+        "0x8004b68"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        19304,
+        19308
+      ],
+      "payload_span": [
+        19336,
+        19340
+      ],
+      "role": "flash register pointer",
+      "runtime_span": [
+        "0x8004b68",
+        "0x8004b6c"
+      ],
+      "sha256": "bbcb7ace04dd7a4debc3df9d84e1e69c84366d013e6efd71e08c5c389cd73df8"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "code",
+      "flash_span": [
+        19308,
+        19336
+      ],
+      "payload_span": [
+        19340,
+        19368
+      ],
+      "role": "flash option byte unlock",
+      "runtime_span": [
+        "0x8004b6c",
+        "0x8004b88"
+      ],
+      "sha256": "f4d0ceef9dfae59e459eb5baba2e6e9e8990f5750b993f9ff75af8b9030afd60"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        19336,
+        19348
+      ],
+      "payload_span": [
+        19368,
+        19380
+      ],
+      "role": "option unlock register and keys",
+      "runtime_span": [
+        "0x8004b88",
+        "0x8004b94"
+      ],
+      "sha256": "9057dc71b687ff735809d8008e81baef669356055d767205f42ff6dd850f5038"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
