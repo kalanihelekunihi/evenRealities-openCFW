@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-843/001/receipt.json",
+      "sha256": "84c9231b6e64ea4e7a6aff067aba58adf6ce635dd0af6579450e713a4b8b5a7b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-843/001/classify.py",
+      "sha256": "32ed16a4375446f1310b9caefde782633ad7a88987bdd45e469aad61205a39bd"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-843/001/coverage-draft.jsonl",
+      "sha256": "14232aa2ca6a11a645c685b35ae496c62afeee9064276fe7440259bb4cd80e2c"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-9178-9218-bounded.json",
+      "sha256": "49058793d19721c3135f1231e9f266e5cc3014e8721fbd497e1f9ed3474a7184"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 120,
+    "new_data_candidate_bytes_per_view": 40,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7523
+  },
+  "limits": [
+    "MSCLP register mapping semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical MSCLP register config writer at 0x9178-0x9218, coverage draft 843.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
