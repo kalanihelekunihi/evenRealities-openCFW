@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "The applicator compares a register base against a set of controller addresses, merges profile bit fields, and writes configuration registers.",
+    "The return is at 0x8538; alignment and register literals follow."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 122,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1078/001/coverage-draft.jsonl",
+      "sha256": "940650881f82961ffa712159edbd4f0a9ae54e8c9f5243bc9dbd260ae5762605"
+    }
+  },
+  "limits": [
+    "The controller profile register behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 122,
+      "candidate_kind": "code",
+      "flash_span": [
+        33984,
+        34106
+      ],
+      "payload_span": [
+        34016,
+        34138
+      ],
+      "role": "controller profile register applicator and state transition",
+      "runtime_span": [
+        "0x80084c0",
+        "0x800853a"
+      ],
+      "sha256": "4cad39867e6e87cb292cf08e64d8a8d89ba5a5407fada8f19f2c1b7963d44c85"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
