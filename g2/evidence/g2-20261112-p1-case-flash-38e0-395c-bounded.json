@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "The option byte bank swap span is bounded by adjacent Thumb code and literal addresses.",
+    "The identified behavior remains subject to independent pseudocode review."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 124,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-965/001/coverage-draft.jsonl",
+      "sha256": "7e2f4ccafade52e4303a225225e88791adca0958fae5523d797bef66e5bfaf87"
+    }
+  },
+  "limits": [
+    "The option byte bank swap behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 124,
+      "candidate_kind": "code",
+      "flash_span": [
+        14560,
+        14684
+      ],
+      "payload_span": [
+        14592,
+        14716
+      ],
+      "role": "option byte bank swap",
+      "runtime_span": [
+        "0x80038e0",
+        "0x800395c"
+      ],
+      "sha256": "15ecabc9744da2849552c7bb3135393142d84f1c71796239a1e6de65bb5cfcae"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
