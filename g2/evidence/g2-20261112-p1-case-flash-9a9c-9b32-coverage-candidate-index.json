@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1115/001/receipt.json",
+      "sha256": "58fa936ca4d5cd9c30f86cca58b1b27f89b0c4e8c1cbb259d634317799cb675e"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1115/001/classify.py",
+      "sha256": "7ef00789a206e915806edd4ca9bdf52eed8104bd03fbd206131f1593e512e1f1"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1115/001/coverage-draft.jsonl",
+      "sha256": "27fc17c62c134f6d0e1cc3bb6809bf01664009c8ea0b4d7dcb16ed094a9f9cd7"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9a9c-9b32-bounded.json",
+      "sha256": "d68f7dffe090f65f9b5820b089d50174a39232861004adc568407416c94c3a2b"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 150,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9113
+  },
+  "limits": [
+    "The GLS two side reset behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical GLS two side reset at image offset 0x9a9c-0x9b32, coverage draft 1115.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
