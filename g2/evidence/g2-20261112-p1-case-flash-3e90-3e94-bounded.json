@@ -1,0 +1,57 @@
+{
+  "basis": [
+    "The case fail stop has bounded Thumb instructions and explicit return or loop.",
+    "Any trailing pointer or alignment is separate from code."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes_per_view": 4,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-982/001/coverage-draft.jsonl",
+      "sha256": "be57b06eeab2b0af7c3c86fc1ce0beca2440d84b6ef1c5f0774d2563585d6540"
+    }
+  },
+  "limits": [
+    "The case fail stop behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        16016,
+        16020
+      ],
+      "payload_span": [
+        16048,
+        16052
+      ],
+      "role": "case fail stop",
+      "runtime_span": [
+        "0x8003e90",
+        "0x8003e94"
+      ],
+      "sha256": "ba2d718b92d01eb1f8e40143481f113f9b1c1dcb94b78e076cbb2fd1f4096b82"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
