@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Three I2C descriptor helpers match their locked ledger hashes; the arm routines include argument breakpoints.",
+    "Two zero bytes align the next interrupt routine."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 50,
+    "data_candidate_bytes_per_view": 0,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-851/001/coverage-draft.jsonl",
+      "sha256": "28afcc49768e9b97d5d7613c6c60dc7062cd17801709950dfc7d8cb4ef35e723"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "I2C descriptor semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 24,
+      "candidate_kind": "code",
+      "flash_span": [
+        26584,
+        26608
+      ],
+      "payload_span": [
+        26616,
+        26640
+      ],
+      "role": "I2C TX descriptor arm",
+      "runtime_span": [
+        "0x9ad8",
+        "0x9af0"
+      ],
+      "sha256": "b1bac11cbac9f66b1fa321e6f30efb2dbd04b9b4aea0fc84c9e263e70f5b3cc5"
+    },
+    {
+      "candidate_bytes": 22,
+      "candidate_kind": "code",
+      "flash_span": [
+        26608,
+        26630
+      ],
+      "payload_span": [
+        26640,
+        26662
+      ],
+      "role": "I2C RX descriptor arm",
+      "runtime_span": [
+        "0x9af0",
+        "0x9b06"
+      ],
+      "sha256": "732b21bb04976f6848a23c5fc2e6678dacc6987d6be924070d83b6f31b91452c"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "code",
+      "flash_span": [
+        26630,
+        26634
+      ],
+      "payload_span": [
+        26662,
+        26666
+      ],
+      "role": "I2C RX position getter",
+      "runtime_span": [
+        "0x9b06",
+        "0x9b0a"
+      ],
+      "sha256": "12ca797b75e86be944eed1f21b5b0f642c54ade811872e0d255ac736091efe2a"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        26634,
+        26636
+      ],
+      "payload_span": [
+        26666,
+        26668
+      ],
+      "role": "alignment halfword",
+      "runtime_span": [
+        "0x9b0a",
+        "0x9b0c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

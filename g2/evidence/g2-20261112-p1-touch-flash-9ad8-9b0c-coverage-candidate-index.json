@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-852/001/receipt.json",
+      "sha256": "104b90f21d03426d87006b3ca6bbebae2ade00dc12038dde17bfecf6457714ed"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-852/001/classify.py",
+      "sha256": "8eb6402f8814e3ae1ffdb7b680376caf72757df3eb346f963c00d34de047b771"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-852/001/coverage-draft.jsonl",
+      "sha256": "c8e596cebde7938b85742ad996b157ec9857be05819c3ce5eddf672db74d0eaf"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-9ad8-9b0c-bounded.json",
+      "sha256": "76c7fc0a6500ba812566d13569cf92401cf3b296610aa3a610f15740f3cae709"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 50,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 7579
+  },
+  "limits": [
+    "I2C descriptor semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical I2C descriptor helpers at 0x9ad8-0x9b0c, coverage draft 852.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
