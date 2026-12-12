@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Disassembly anchors bound scheduler event queue dispatch in this candidate image.",
+    "Candidate roles derive from entries, returns, calls, and literal references where present."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 242,
+    "data_candidate_bytes_per_view": 14,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1183/001/coverage-draft.jsonl",
+      "sha256": "892630b5f1b0e7ce1353c45f7394cd42ce4166e05de3bd49c799dcae509a3a15"
+    }
+  },
+  "limits": [
+    "The scheduler event queue dispatch behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 78,
+      "candidate_kind": "code",
+      "flash_span": [
+        45308,
+        45386
+      ],
+      "payload_span": [
+        45340,
+        45418
+      ],
+      "role": "scheduler event queue dispatch prologue",
+      "runtime_span": [
+        "0x800b0fc",
+        "0x800b14a"
+      ],
+      "sha256": "2b0652edbabcc09550de12e2cabc75bba8e74a1ed9728311ce6be24464fa0b3a"
+    },
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "data",
+      "flash_span": [
+        45386,
+        45396
+      ],
+      "payload_span": [
+        45418,
+        45428
+      ],
+      "role": "scheduler event jump table",
+      "runtime_span": [
+        "0x800b14a",
+        "0x800b154"
+      ],
+      "sha256": "984105b35c049b46cd1554fae8fc249b94eedb389deb5ff3e81b695062703c5e"
+    },
+    {
+      "candidate_bytes": 164,
+      "candidate_kind": "code",
+      "flash_span": [
+        45396,
+        45560
+      ],
+      "payload_span": [
+        45428,
+        45592
+      ],
+      "role": "scheduler event handlers",
+      "runtime_span": [
+        "0x800b154",
+        "0x800b1f8"
+      ],
+      "sha256": "6c1e5a045859b02ff8e6a8ec9dc874acf8e24aabf681601e38056253e90d0a5e"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        45560,
+        45564
+      ],
+      "payload_span": [
+        45592,
+        45596
+      ],
+      "role": "scheduler queue pointer literal",
+      "runtime_span": [
+        "0x800b1f8",
+        "0x800b1fc"
+      ],
+      "sha256": "c6730dbb271b36104d70b4a4fe27f9285bb078e01ff2c3f52a1052da05bdcff6"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
