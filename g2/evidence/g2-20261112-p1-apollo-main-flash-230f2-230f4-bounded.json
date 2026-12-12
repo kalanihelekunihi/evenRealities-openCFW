@@ -1,0 +1,59 @@
+{
+  "basis": [
+    "Locked raw and wrapped bytes agree on the two zero bytes; the preceding Thumb instruction returns through PC.",
+    "The next three aligned words are reviewed literal data and the pattern recurs across stock releases."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1292/001/coverage-draft.jsonl",
+      "sha256": "94a44bc9fb9c44acad0b7722bbc4295157537b73a2d7855e83b0b43fa32ac1fd"
+    },
+    "tail_review": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-tail-halfword-candidate.json",
+      "sha256": "bbbb8d818cdea29fa219a162face401973a6aca950d0b6cb2fc35354bac86030"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "Computed or externally supplied references to this halfword have not been globally excluded.",
+    "Padding is a noncanonical candidate only; independent whole-artifact review and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        143602,
+        143604
+      ],
+      "payload_span": [
+        143634,
+        143636
+      ],
+      "role": "two-byte zero alignment between terminal return and aligned literal pool",
+      "runtime_span": [
+        "0x0045b0f2",
+        "0x0045b0f4"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1293/001/receipt.json",
+      "sha256": "47bff7244b51a0798cbddd94c915032d405b7417ff86810ef045623544fed160"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1293/001/classify.py",
+      "sha256": "7cdd9793677299a7d2c19c701167fcbfd87500f4fefc539f20b1bb247c40cd72"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1293/001/coverage-draft.jsonl",
+      "sha256": "e179ec682d6419728058777c92466f631de2e79adec68940844069fd5202d616"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-230f2-230f4-bounded.json",
+      "sha256": "df807d7b425d72df98c7196ac68930d68f220f496aa794f30841380d1734c072"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9844
+  },
+  "limits": [
+    "Computed or externally supplied references to this halfword have not been globally excluded.",
+    "Padding is a noncanonical candidate only; independent whole-artifact review and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main raw [143602,143604) and wrapped [143634,143636) alignment candidate; draft 1293.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
