@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-984/001/receipt.json",
+      "sha256": "a74f9415376d20786216b790fafb5305f1277a6d87921c800ea76a7affb8cda5"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-984/001/classify.py",
+      "sha256": "9b22d87e87305b805dd500cf419252d2b196ac97cce7bf665bfe49836f7091ab"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-984/001/coverage-draft.jsonl",
+      "sha256": "875e14ad88313c50fffb920b23ce0529f10c5f0addc82f6acdeb0e85099b7101"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-3e94-3ea8-bounded.json",
+      "sha256": "a83822cd5bb4a9735ca8a3cbd071204c6959f5275089c98a857d0d04462112de"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 16,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8203
+  },
+  "limits": [
+    "The control word five set behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case control word five set at image offset 0x3e94-0x3ea8, coverage draft 984.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
