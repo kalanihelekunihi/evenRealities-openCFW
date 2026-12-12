@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The Thumb timeout helper returns after two direct calls and references three adjacent literals.",
+    "A 0x46c0 alignment NOP separates returned code and literal words."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 26,
+    "data_candidate_bytes_per_view": 12,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-761/001/coverage-draft.jsonl",
+      "sha256": "b486557cb789cb5261d98ee02cc74097b931e178276c8e922518cc75b2ea5d6c"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Called helper semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 26,
+      "candidate_kind": "code",
+      "flash_span": [
+        2044,
+        2070
+      ],
+      "payload_span": [
+        2076,
+        2102
+      ],
+      "role": "attention release timeout rearm",
+      "runtime_span": [
+        "0x3afc",
+        "0x3b16"
+      ],
+      "sha256": "e9689a44d2e4adb88b6e5b4638a1f0474a3f1110cfdf4816a95f7a1bed3a1157"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        2070,
+        2072
+      ],
+      "payload_span": [
+        2102,
+        2104
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x3b16",
+        "0x3b18"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        2072,
+        2084
+      ],
+      "payload_span": [
+        2104,
+        2116
+      ],
+      "role": "rearm three-word literal pool",
+      "runtime_span": [
+        "0x3b18",
+        "0x3b24"
+      ],
+      "sha256": "a71ce4c5eae9f2309fc8c0f8ab9a52f0ac1223a9a1df3be34542a5f31a8d547e"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
