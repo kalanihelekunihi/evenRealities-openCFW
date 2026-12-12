@@ -1,0 +1,97 @@
+{
+  "basis": [
+    "The clock calibration Thumb span matches its locked stock symbol hash.",
+    "The routine references five literal words following an alignment NOP."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 54,
+    "data_candidate_bytes_per_view": 20,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-772/001/coverage-draft.jsonl",
+      "sha256": "c7f38fe331b0ce5ffa1f2e1161b93f2d3988dc4903fb294bc6a77f243fa2f9cd"
+    },
+    "symbol_ledger": {
+      "path": "g2/symbols/touch.tsv",
+      "sha256": "adc3ec9dec5d20425df588b67f508fa2a35f571a2d10bf6e0bf138f055da0fc7"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Routine semantics and remaining touch flash require full pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 54,
+      "candidate_kind": "code",
+      "flash_span": [
+        5172,
+        5226
+      ],
+      "payload_span": [
+        5204,
+        5258
+      ],
+      "role": "clock calibration",
+      "runtime_span": [
+        "0x4734",
+        "0x476a"
+      ],
+      "sha256": "e3c02f828122f2ea8e8aba24d13d49abbd5705d8a97dedaa03aa0e5eee5531fd"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        5226,
+        5228
+      ],
+      "payload_span": [
+        5258,
+        5260
+      ],
+      "role": "alignment NOP",
+      "runtime_span": [
+        "0x476a",
+        "0x476c"
+      ],
+      "sha256": "3e39ed78e50103716c788d4147df413950e5eba73c6e33acd923f15865795676"
+    },
+    {
+      "candidate_bytes": 20,
+      "candidate_kind": "data",
+      "flash_span": [
+        5228,
+        5248
+      ],
+      "payload_span": [
+        5260,
+        5280
+      ],
+      "role": "five clock calibration literals",
+      "runtime_span": [
+        "0x476c",
+        "0x4780"
+      ],
+      "sha256": "d59a104d8e043e646f6e90efa2ef074d4a7fbef32d550e1ddf3b144a0bcbbf4d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
