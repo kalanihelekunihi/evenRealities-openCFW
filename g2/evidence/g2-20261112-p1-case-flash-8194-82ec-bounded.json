@@ -1,0 +1,255 @@
+{
+  "basis": [
+    "Task entry two literal pointers, time thresholds, battery and aging log strings occupy the 0x8194-0x82ec data island.",
+    "The next task entry begins at 0x82ec."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 12,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 344,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1071/001/coverage-draft.jsonl",
+      "sha256": "3158c823ac99bba994b1ed163a0276156b692d8363ba256d44c622b95cb8f5ff"
+    }
+  },
+  "limits": [
+    "The case task entry two literal data behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        33172,
+        33184
+      ],
+      "payload_span": [
+        33204,
+        33216
+      ],
+      "role": "task state pointers and timing constant",
+      "runtime_span": [
+        "0x8008194",
+        "0x80081a0"
+      ],
+      "sha256": "138b9b261ac3e53d39baf565c7dec26eb7bfd4291bc496ac2aa5bbb67802035a"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "data",
+      "flash_span": [
+        33184,
+        33216
+      ],
+      "payload_span": [
+        33216,
+        33248
+      ],
+      "role": "stuck battery change log string",
+      "runtime_span": [
+        "0x80081a0",
+        "0x80081c0"
+      ],
+      "sha256": "b8c0944a9fe24147401a91ca7a4d20978f6f00b6ecb08cd5461c55d3989d914e"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        33216,
+        33220
+      ],
+      "payload_span": [
+        33248,
+        33252
+      ],
+      "role": "line ending string",
+      "runtime_span": [
+        "0x80081c0",
+        "0x80081c4"
+      ],
+      "sha256": "ea30c4d3c48e475875e4913e721abc8ed559bb580b9f5127c4d83ba0f5767959"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        33220,
+        33228
+      ],
+      "payload_span": [
+        33252,
+        33260
+      ],
+      "role": "two log format pointers",
+      "runtime_span": [
+        "0x80081c4",
+        "0x80081cc"
+      ],
+      "sha256": "f558342c8148eb63d16e8eb4a5b80726f0bce3b83a8d824d44667c100f51811f"
+    },
+    {
+      "candidate_bytes": 40,
+      "candidate_kind": "data",
+      "flash_span": [
+        33228,
+        33268
+      ],
+      "payload_span": [
+        33260,
+        33300
+      ],
+      "role": "over temperature charging log string",
+      "runtime_span": [
+        "0x80081cc",
+        "0x80081f4"
+      ],
+      "sha256": "7e370f06e6ee949b832f6c839a745b72a9e190a43c3d69b5910c311942eaca54"
+    },
+    {
+      "candidate_bytes": 52,
+      "candidate_kind": "data",
+      "flash_span": [
+        33268,
+        33320
+      ],
+      "payload_span": [
+        33300,
+        33352
+      ],
+      "role": "normal temperature charging log string",
+      "runtime_span": [
+        "0x80081f4",
+        "0x8008228"
+      ],
+      "sha256": "8af4cb57abd4e4c9534753838780a739018deb8b8b95fc9ade95e1833170a0e8"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        33320,
+        33324
+      ],
+      "payload_span": [
+        33352,
+        33356
+      ],
+      "role": "task time threshold",
+      "runtime_span": [
+        "0x8008228",
+        "0x800822c"
+      ],
+      "sha256": "87623c532ad6a385f55bddf0d24a10b483685cbe64fb2195fa0c182c0d7ac422"
+    },
+    {
+      "candidate_bytes": 28,
+      "candidate_kind": "data",
+      "flash_span": [
+        33324,
+        33352
+      ],
+      "payload_span": [
+        33356,
+        33384
+      ],
+      "role": "low battery standby log string",
+      "runtime_span": [
+        "0x800822c",
+        "0x8008248"
+      ],
+      "sha256": "3813c6543d8eba11592933c9aac3b8ac0f162049efa361f548b32359a6a6fe91"
+    },
+    {
+      "candidate_bytes": 12,
+      "candidate_kind": "data",
+      "flash_span": [
+        33352,
+        33364
+      ],
+      "payload_span": [
+        33384,
+        33396
+      ],
+      "role": "standby policy constants",
+      "runtime_span": [
+        "0x8008248",
+        "0x8008254"
+      ],
+      "sha256": "a3396b71af7e9ae80d4c9e24b01edbe61f1e2ac9fde9b9e36f0ecca3637cb3cf"
+    },
+    {
+      "candidate_bytes": 32,
+      "candidate_kind": "data",
+      "flash_span": [
+        33364,
+        33396
+      ],
+      "payload_span": [
+        33396,
+        33428
+      ],
+      "role": "aging LED log string",
+      "runtime_span": [
+        "0x8008254",
+        "0x8008274"
+      ],
+      "sha256": "5e03c3b76cab95f7958e02b08941bf328b52415161c96126bf852ae2f5eb5dcc"
+    },
+    {
+      "candidate_bytes": 64,
+      "candidate_kind": "data",
+      "flash_span": [
+        33396,
+        33460
+      ],
+      "payload_span": [
+        33428,
+        33492
+      ],
+      "role": "aging fallback log string",
+      "runtime_span": [
+        "0x8008274",
+        "0x80082b4"
+      ],
+      "sha256": "35b268d2f7fb5ade98a671268d2e727dacecbfcbe250e8c95dbff1ceb84d36be"
+    },
+    {
+      "candidate_bytes": 56,
+      "candidate_kind": "data",
+      "flash_span": [
+        33460,
+        33516
+      ],
+      "payload_span": [
+        33492,
+        33548
+      ],
+      "role": "aging channel count log string",
+      "runtime_span": [
+        "0x80082b4",
+        "0x80082ec"
+      ],
+      "sha256": "e71bc6616ed4d7bc015f7d5f8e649c57fe43df6c30983531268adcd1a28de1fc"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
