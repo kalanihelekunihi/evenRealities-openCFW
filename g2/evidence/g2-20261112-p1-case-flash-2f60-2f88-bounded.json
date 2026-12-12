@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The serial eight byte record fill copies record bytes from a fixed source pointer.",
+    "The pointer literal is outside the return instruction."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 34,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-950/001/coverage-draft.jsonl",
+      "sha256": "1f4ede38d6a0b87860ff7b44e2ae217350ef8a590e3ce968d76b03dda207c48b"
+    }
+  },
+  "limits": [
+    "The serial eight byte record fill behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 34,
+      "candidate_kind": "code",
+      "flash_span": [
+        12128,
+        12162
+      ],
+      "payload_span": [
+        12160,
+        12194
+      ],
+      "role": "serial eight byte record fill",
+      "runtime_span": [
+        "0x8002f60",
+        "0x8002f82"
+      ],
+      "sha256": "a7eacadabe87dcab2b4a309c1610dc16a447a077a056062cf2a17a7cc7b64dcf"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        12162,
+        12164
+      ],
+      "payload_span": [
+        12194,
+        12196
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8002f82",
+        "0x8002f84"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        12164,
+        12168
+      ],
+      "payload_span": [
+        12196,
+        12200
+      ],
+      "role": "serial record pointer literal",
+      "runtime_span": [
+        "0x8002f84",
+        "0x8002f88"
+      ],
+      "sha256": "96bb857e1a44758671bca2ed6390c853b29c8025caaa96927b46edde54594f01"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
