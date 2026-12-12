@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The flash masked status has bounded Thumb instructions and a return.",
+    "Its pointer, mask, or alignment is separate from code."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 10,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-985/001/coverage-draft.jsonl",
+      "sha256": "69444aec88fe283fa5322a475d66d6339f9939a4ef2ebceea0c25253a70bd827"
+    }
+  },
+  "limits": [
+    "The flash masked status behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 10,
+      "candidate_kind": "code",
+      "flash_span": [
+        16064,
+        16074
+      ],
+      "payload_span": [
+        16096,
+        16106
+      ],
+      "role": "flash masked status",
+      "runtime_span": [
+        "0x8003ec0",
+        "0x8003eca"
+      ],
+      "sha256": "aa05e4fdd78fcb7adc2ab80a2034cc34e1af95280fe398b5b77e25bf725d3191"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        16074,
+        16076
+      ],
+      "payload_span": [
+        16106,
+        16108
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x8003eca",
+        "0x8003ecc"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        16076,
+        16084
+      ],
+      "payload_span": [
+        16108,
+        16116
+      ],
+      "role": "flash status pointer and mask literals",
+      "runtime_span": [
+        "0x8003ecc",
+        "0x8003ed4"
+      ],
+      "sha256": "17868a28f5b2bbd56dc1116c3bac62e5ba426db04b6eb928f94da54faf5f0e82"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
