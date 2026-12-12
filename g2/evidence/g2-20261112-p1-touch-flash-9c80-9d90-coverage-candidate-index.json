@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-855/001/receipt.json",
+      "sha256": "09ae9eb9bdaddb92f11908e39aeffafc202079ce739d8f2bb39a41f06f7acca4"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-855/001/classify.py",
+      "sha256": "a4d7bb97f35a1e12315e72e75102e2a3b023b95d2f1c62082d7e519e5f341a61"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-855/001/coverage-draft.jsonl",
+      "sha256": "d6449eb173d8e42c4aac734b805514486d61ebb71b423d2d4d3406accb84a00a"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-touch-flash-9c80-9d90-bounded.json",
+      "sha256": "4d3c0d7c6100f90aff0a6e1e42b50a1616c99341f69e124201634db17ec8acf5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 204,
+    "new_data_candidate_bytes_per_view": 68,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7599
+  },
+  "limits": [
+    "system clock semantics need independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical IMO clock setter at 0x9c80-0x9d90, coverage draft 855.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
