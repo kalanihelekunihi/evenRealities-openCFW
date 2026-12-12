@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1223/001/receipt.json",
+      "sha256": "3cde700d3d2a5d5f600f9485cb37f6893f41bfca21f502f24f3e51d3afb40770"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1223/001/classify.py",
+      "sha256": "fb37df984b343d6c4f7b3b6c23794a68068201ba991d6e7f266fad25f3cbe16c"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1223/001/coverage-draft.jsonl",
+      "sha256": "281aca6b93c32757e88e4bfc3bbfb17953a0ff67772679dc4a31cc9cec4ec1e4"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-bf54-bf6c-bounded.json",
+      "sha256": "a52f6304c531f9ca15b8aa6fc8a937b408a9c8525cbac0a9fa424a6c0a3091a0"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 14,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 2,
+    "rows": 9605
+  },
+  "limits": [
+    "The scheduler memory limit setup behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler memory limit setup at image offset 0xbf54-0xbf6c, coverage draft 1223.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
