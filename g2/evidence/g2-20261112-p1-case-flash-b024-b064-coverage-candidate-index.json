@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1180/001/receipt.json",
+      "sha256": "b52c8f6618fbb219caf50e250ce63a5b58704d7636a61146b9ac1f8265c97245"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1180/001/classify.py",
+      "sha256": "9614667a9f2ae6481cd6523384ef29b01d40dc6b65a93ab1ec041b83ff4a68a8"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1180/001/coverage-draft.jsonl",
+      "sha256": "01a99310fc163ba18c3c6d5c334d2d97589e3a4073260584dca50cf9b0566855"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-b024-b064-bounded.json",
+      "sha256": "96803b81f6509bf571a84828e32503f00404256d20004e45d077330d1ccdb757"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "new_code_candidate_bytes_per_view": 60,
+    "new_data_candidate_bytes_per_view": 4,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9427
+  },
+  "limits": [
+    "The scheduler pointer range guard behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler pointer range guard at image offset 0xb024-0xb064, coverage draft 1180.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
