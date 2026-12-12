@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-932/001/receipt.json",
+      "sha256": "51cced07bdc297dab732b13682852ad5a94ee859a3b130f3885551f30e0b3dcf"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-932/001/classify.py",
+      "sha256": "4903f682900953cca6b01b06566e730c3b4d8fdfe2b5af62b234eb18a0f82bf5"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-932/001/coverage-draft.jsonl",
+      "sha256": "66b9c31ebd4759327916644f03142e39692732c95ade6cf5017ead4959f3a4d8"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-2744-282c-bounded.json",
+      "sha256": "0790330ad4ee43d9aa1b0784b06a52bcc3db26fca40536285dbb878e5f9e5fc5"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 232,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 7989
+  },
+  "limits": [
+    "Uncontrolled UART transfer behavior needs independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case uncontrolled UART transfer at image offset 0x2744-0x282c, coverage draft 932.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
