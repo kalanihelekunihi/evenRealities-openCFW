@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine handles controller event state transitions and calls the hook veneers.",
+    "The return and trailing literal are separated from the next function."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 330,
+    "data_candidate_bytes_per_view": 4,
+    "padding_candidate_bytes_per_view": 2
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-995/001/coverage-draft.jsonl",
+      "sha256": "ac27c7a10e565ab29a3ba1c33040e5258ffcaccaa0b23ed49aaee55bc1b36f51"
+    }
+  },
+  "limits": [
+    "The controller event and state handler behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 330,
+      "candidate_kind": "code",
+      "flash_span": [
+        17200,
+        17530
+      ],
+      "payload_span": [
+        17232,
+        17562
+      ],
+      "role": "controller event and state handler",
+      "runtime_span": [
+        "0x8004330",
+        "0x800447a"
+      ],
+      "sha256": "528582405c6eb79c38df430702f0b7717ec70a9621817273c8cddb12e7120212"
+    },
+    {
+      "candidate_bytes": 2,
+      "candidate_kind": "padding",
+      "flash_span": [
+        17530,
+        17532
+      ],
+      "payload_span": [
+        17562,
+        17564
+      ],
+      "role": "literal alignment",
+      "runtime_span": [
+        "0x800447a",
+        "0x800447c"
+      ],
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        17532,
+        17536
+      ],
+      "payload_span": [
+        17564,
+        17568
+      ],
+      "role": "controller state literal",
+      "runtime_span": [
+        "0x800447c",
+        "0x8004480"
+      ],
+      "sha256": "bf5e8ffa51a9e748985800c1d3d7f1a2a6ae7435136593ca8d9637e3f87c699c"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
