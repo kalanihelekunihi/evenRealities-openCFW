@@ -1,0 +1,111 @@
+{
+  "basis": [
+    "Two ledgered Thumb routines occupy distinct addresses but have byte-identical 96-byte bodies in the locked image.",
+    "Each body reads its own trailing PC-relative status literal, separated from code."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "code_candidate_bytes_per_view": 192,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-827/001/coverage-draft.jsonl",
+      "sha256": "72ceca7a052f3d20d19321265afef2232c360698b089f78a6149944e4a41def3"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "The duplicate body roles and semantics need independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 96,
+      "candidate_kind": "code",
+      "flash_span": [
+        19364,
+        19460
+      ],
+      "payload_span": [
+        19396,
+        19492
+      ],
+      "role": "EEPROM range checker",
+      "runtime_span": [
+        "0x7ea4",
+        "0x7f04"
+      ],
+      "sha256": "4d7cce66f8a0cdcc41f454fd23cadbb17ba7310de9e474fd99a1c7b14c614cbf"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        19460,
+        19464
+      ],
+      "payload_span": [
+        19492,
+        19496
+      ],
+      "role": "range check failure literal",
+      "runtime_span": [
+        "0x7f04",
+        "0x7f08"
+      ],
+      "sha256": "c63dcd0bcd9d1d69dafa93a3d7db53c93db70c203784d41d78e68836b83dca5a"
+    },
+    {
+      "candidate_bytes": 96,
+      "candidate_kind": "code",
+      "flash_span": [
+        19464,
+        19560
+      ],
+      "payload_span": [
+        19496,
+        19592
+      ],
+      "role": "EEPROM write range wrapper",
+      "runtime_span": [
+        "0x7f08",
+        "0x7f68"
+      ],
+      "sha256": "4d7cce66f8a0cdcc41f454fd23cadbb17ba7310de9e474fd99a1c7b14c614cbf"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        19560,
+        19564
+      ],
+      "payload_span": [
+        19592,
+        19596
+      ],
+      "role": "write range failure literal",
+      "runtime_span": [
+        "0x7f68",
+        "0x7f6c"
+      ],
+      "sha256": "c63dcd0bcd9d1d69dafa93a3d7db53c93db70c203784d41d78e68836b83dca5a"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
