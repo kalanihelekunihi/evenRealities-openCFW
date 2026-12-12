@@ -138,6 +138,11 @@ HF2ADJ_DISABLE_SOURCE = HFADJ_DISABLE_SOURCE
 HF2ADJ_DISABLE_ADDRESS = 0x4C46B4
 HF2ADJ_DISABLE_PROVIDER_SIZE = 8
 HF2ADJ_DISABLE_BINDINGS = {"audio_hfrc2_config": 0x4C399E}
+HFADJ_APPLY_SOURCE = HFADJ_DISABLE_SOURCE
+HFADJ_APPLY_ADDRESS = 0x4C45FC
+HFADJ_APPLY_PROVIDER_SIZE = 84
+HFADJ_APPLY_BINDINGS = {"g2_stock_ram_200001c8": 0x200001C8,
+                        "audio_hfrc_config": 0x4C38A0}
 BINDINGS = {
     "am_hal_wdt_stop_52a38a": 0x52A38A,
     "am_hal_wdt_config_52a2d8": 0x52A2D8,
@@ -172,7 +177,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
           with_xtal_request: bool = False,
           with_clock_counter_wait: bool = False,
           with_hfadj_disable: bool = False,
-          with_hf2adj_disable: bool = False) -> None:
+          with_hf2adj_disable: bool = False,
+          with_hfadj_apply: bool = False) -> None:
     if with_boot_delay and not with_icache:
         raise ValueError("boot delay overlay requires the preceding instruction-cache overlay")
     if with_reset_status and not with_boot_delay:
@@ -213,6 +219,8 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
         raise ValueError("HFADJ disable overlay requires the preceding counter wait overlay")
     if with_hf2adj_disable and not with_hfadj_disable:
         raise ValueError("HF2ADJ disable overlay requires the preceding HFADJ disable overlay")
+    if with_hfadj_apply and not with_hf2adj_disable:
+        raise ValueError("HFADJ apply overlay requires the preceding HF2ADJ disable overlay")
     baseline = baseline.resolve()
     output = output.resolve()
     if output.exists():
@@ -1053,6 +1061,39 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
                                       "source_region_sha256": digest(hf2adj_provider),
                                       "bindings": {name: hex(value) for name, value in HF2ADJ_DISABLE_BINDINGS.items()},
                                       "link_command": hf2adj_link}
+        hfadj_apply_receipt = None
+        if with_hfadj_apply:
+            hfadj_apply_offset = WRAPPER_SIZE + HFADJ_APPLY_ADDRESS - LOAD_ADDRESS
+            hfadj_apply_owner = next((region for region in main_accounting["regions"]
+                                      if region["start"] <= hfadj_apply_offset and
+                                      hfadj_apply_offset + HFADJ_APPLY_PROVIDER_SIZE <= region["end"]), None)
+            if hfadj_apply_owner is None or hfadj_apply_owner["owner"] != "binary-pull-through":
+                raise ValueError("HFADJ apply region is not stock-backed in baseline")
+            hfadj_apply_matches = [item for item in functions(release_all_obj)
+                                   if item["symbol"] == "am_hal_clkmgr_private_clkgen_hfadj_apply"]
+            if len(hfadj_apply_matches) != 1 or hfadj_apply_matches[0]["size"] != HFADJ_APPLY_PROVIDER_SIZE:
+                raise ValueError("HFADJ apply is not a bounded 84-byte function")
+            if hfadj_apply_matches[0]["content_ranges"] != [
+                    {"start": 0, "end": 76, "kind": "code"},
+                    {"start": 76, "end": 84, "kind": "data"}]:
+                raise ValueError("HFADJ apply code/data layout changed")
+            if {item["symbol"] for item in hfadj_apply_matches[0]["relocation_records"]} != set(HFADJ_APPLY_BINDINGS):
+                raise ValueError("HFADJ apply stock binding set changed")
+            hfadj_apply_provider, hfadj_apply_link = link_function(
+                release_all_obj, hfadj_apply_matches[0], HFADJ_APPLY_ADDRESS,
+                HFADJ_APPLY_BINDINGS, stage / "hfadj-apply-linked")
+            if len(hfadj_apply_provider) != HFADJ_APPLY_PROVIDER_SIZE:
+                raise ValueError("HFADJ apply linked body changed size")
+            image[hfadj_apply_offset:hfadj_apply_offset + HFADJ_APPLY_PROVIDER_SIZE] = hfadj_apply_provider
+            providers.append((hfadj_apply_offset, HFADJ_APPLY_PROVIDER_SIZE))
+            (stage / "hfadj-apply-provider.bin").write_bytes(hfadj_apply_provider)
+            hfadj_apply_receipt = {"source": str(HFADJ_APPLY_SOURCE),
+                                   "source_sha256": digest((ROOT / HFADJ_APPLY_SOURCE).read_bytes()),
+                                   "address": hex(HFADJ_APPLY_ADDRESS), "bytes": HFADJ_APPLY_PROVIDER_SIZE,
+                                   "stock_sha256": digest(stock[hfadj_apply_offset:hfadj_apply_offset + HFADJ_APPLY_PROVIDER_SIZE]),
+                                   "source_region_sha256": digest(hfadj_apply_provider),
+                                   "bindings": {name: hex(value) for name, value in HFADJ_APPLY_BINDINGS.items()},
+                                   "link_command": hfadj_apply_link}
         struct.pack_into("<I", image, 4, zlib.crc32(image[8:]) & 0xFFFFFFFF)
         if zlib.crc32(image[8:]) & 0xFFFFFFFF != struct.unpack_from("<I", image, 4)[0]:
             raise ValueError("application wrapper CRC mismatch")
@@ -1116,6 +1157,7 @@ def build(baseline: Path, output: Path, with_icache: bool = False,
             "clock_counter_wait_provider": clock_counter_wait_receipt,
             "hfadj_disable_provider": hfadj_disable_receipt,
             "hf2adj_disable_provider": hf2adj_disable_receipt,
+            "hfadj_apply_provider": hfadj_apply_receipt,
             "limits": ["Only the named bounded functions are replaced by source providers.",
                        "The remaining payload bytes retain stock or other baseline ownership.",
                        "Simulator execution and hardware behavior require separate verification."],
@@ -1172,6 +1214,8 @@ if __name__ == "__main__":
                         help="also replace the 8-byte HFADJ disable function")
     parser.add_argument("--with-hf2adj-disable", action="store_true",
                         help="also replace the 8-byte HF2ADJ disable function")
+    parser.add_argument("--with-hfadj-apply", action="store_true",
+                        help="also replace the 84-byte HFADJ apply function")
     args = parser.parse_args()
     build(args.baseline, args.out, args.with_icache, args.with_boot_delay,
           args.with_reset_status, args.with_wdt_config, args.with_wdt_start,
@@ -1180,4 +1224,4 @@ if __name__ == "__main__":
           args.with_clock_set, args.with_clock_bit_count, args.with_clock_any,
           args.with_clock_count, args.with_xtal_status, args.with_xtal_release,
           args.with_xtal_request, args.with_clock_counter_wait, args.with_hfadj_disable,
-          args.with_hf2adj_disable)
+          args.with_hf2adj_disable, args.with_hfadj_apply)

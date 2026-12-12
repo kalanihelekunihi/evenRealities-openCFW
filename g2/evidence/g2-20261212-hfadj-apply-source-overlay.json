@@ -1,0 +1,115 @@
+{
+  "bindings": {
+    "audio_hfrc_config": "0x4c38a0",
+    "g2_stock_ram_200001c8": "0x200001c8"
+  },
+  "candidate_bundle_sha256": "f7bd9dc10c9731eb7aad37d6145fec92c27d7e8890a28c4913833d53e743d79b",
+  "candidate_payload_sha256": "2ce0ce6300c55af19d9f1f0f31d6afd6336a425a6e299acd07ef0d47c4605710",
+  "candidate_report_sha256": "2ffd3fd2fba06e393a9a84449401e82a6d76c99e69c52b4e2834d2f0a399d352",
+  "content_layout": {
+    "code_bytes": 76,
+    "constant_data_bytes": 8,
+    "remaining_stock_bytes_in_span": 12
+  },
+  "limits": [
+    "G1 remains not run.",
+    "The final 12 bytes of the 96-byte stock function span remain binary pull-through; they are not reached from the C entry path in the tested cases.",
+    "Most Apollo main executable bytes remain stock-backed.",
+    "The direct tests compare the missing-board return and the arguments passed to the common stock HFRC routine.",
+    "The simulator uses synthetic peripherals; physical device behavior is unverified.",
+    "The candidate is not a source-complete or byte-identical release."
+  ],
+  "milestone": "2.2.6.10 Apollo main HFADJ apply consolidated C overlay",
+  "ownership": {
+    "apollo_main_binary_pull_through_bytes": 2867520,
+    "apollo_main_source_built_bytes": 2006
+  },
+  "provider_address": "0x4c45fc",
+  "schema_version": 1,
+  "simulator": {
+    "candidate_boot_log_sha256": "c01ee44e0265a16c89e1212d327612898933c7d03834f6b489120ba63952c3e7",
+    "candidate_cases_log_sha256": "10327e24a81f7101751b2424ab06067c2e041bbc5d29863dcf5c0ab6e90ad97c",
+    "direct_cases": [
+      {
+        "boundary": "return",
+        "candidate_r0": 7,
+        "case": "missing_board",
+        "stock_r0": 7
+      },
+      {
+        "boundary": "call",
+        "candidate_r0": 48000000,
+        "candidate_r1": 0,
+        "case": "null_args",
+        "stock_r0": 48000000,
+        "stock_r1": 0
+      },
+      {
+        "boundary": "call",
+        "candidate_r0": 48000000,
+        "candidate_r1": 537393664,
+        "case": "low_snap",
+        "stock_r0": 48000000,
+        "stock_r1": 537393664
+      },
+      {
+        "boundary": "call",
+        "candidate_r0": 48000000,
+        "candidate_r1": 537393664,
+        "case": "high_snap",
+        "stock_r0": 48000000,
+        "stock_r1": 537393664
+      },
+      {
+        "boundary": "call",
+        "candidate_r0": 47939584,
+        "candidate_r1": 537393664,
+        "case": "low_unsnapped",
+        "stock_r0": 47939584,
+        "stock_r1": 537393664
+      },
+      {
+        "boundary": "call",
+        "candidate_r0": 48037888,
+        "candidate_r1": 537393664,
+        "case": "high_unsnapped",
+        "stock_r0": 48037888,
+        "stock_r1": 537393664
+      }
+    ],
+    "display_frames": [
+      [
+        "1",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ],
+      [
+        "2",
+        "0c5cc90b079d0d9c1ded1376357d23a9782a704a83e01731f50ccd162e246492"
+      ]
+    ],
+    "display_matches_prior": true,
+    "hci_matches_prior": true,
+    "hci_packets": 56,
+    "hci_sequence_sha256": "f383d75bf5a214ac3dab57729a91acc61ea7fa0a8a3d8e60c93001a7aa85fbe2",
+    "stock_cases_log_sha256": "9f1a6df202c9c212b334d8e3c5cc397002beb35690c9c7eb928ab0d444744602",
+    "stock_high_unsnapped_fresh_log_sha256": "08f38950cbdf74891caab638b911cb1ae3f93ec4158b8b5d702a917c783c012c",
+    "virtual_seconds": 4,
+    "watchdog_registers": {
+      "config": "0x020CE005",
+      "reload": "0x00000000"
+    }
+  },
+  "source": "g2/src/apollo-main/hal/clkmgr-g2c/am_hal_clkmgr_g2.c",
+  "source_provider_bytes": 84,
+  "source_region_sha256": "6c306e76ec054862286c2dabd61c6adf260c89109088a12fc0ce636b1a39a8cb",
+  "status": "simulator_verified_hybrid_candidate",
+  "stock_function_span_bytes": 96,
+  "validation": {
+    "core_test": "pass from unchanged C sources in preceding milestone",
+    "cumulative_overlay_build": "pass",
+    "diff_check": "pass",
+    "prior_hf2adj_disable_overlay_regression": "exact recorded bundle SHA256",
+    "python_compile": "pass",
+    "sources_check": "pass"
+  }
+}
