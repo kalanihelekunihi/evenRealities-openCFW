@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Two adjacent records begin with paired RAM pointers and a touch-flash pointer.",
+    "Repeated field constants and a 0x40 bound support descriptor data classification."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 0,
+    "data_candidate_bytes_per_view": 300,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-883/001/coverage-draft.jsonl",
+      "sha256": "b1300b4dcb48fdda072dfe5387da43a9deee937f6ed90054495cdc9f021c63d9"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Descriptor field semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 144,
+      "candidate_kind": "data",
+      "flash_span": [
+        32248,
+        32392
+      ],
+      "payload_span": [
+        32280,
+        32424
+      ],
+      "role": "first touch descriptor record",
+      "runtime_span": [
+        "0xb0f8",
+        "0xb188"
+      ],
+      "sha256": "d396f1d5cfe27b2fce4a6b958105cb63b9c919e3bff213bab7b8319074fd965f"
+    },
+    {
+      "candidate_bytes": 156,
+      "candidate_kind": "data",
+      "flash_span": [
+        32392,
+        32548
+      ],
+      "payload_span": [
+        32424,
+        32580
+      ],
+      "role": "second touch descriptor record",
+      "runtime_span": [
+        "0xb188",
+        "0xb224"
+      ],
+      "sha256": "2560a050cb68b95bb08cd283fd0103b79ec24a5ad675f42d71dc606ce8ea99bc"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
