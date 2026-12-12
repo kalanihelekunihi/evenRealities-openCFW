@@ -1,0 +1,53 @@
+{
+  "basis": [
+    "The reviewed Apollo main startup transform writes exactly this 769646-byte SSRAM span.",
+    "The span is an initialized .data image that includes logger buffers and diagnostic audio configuration; the next zero-fill region begins at 0x2013be70."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "code_candidate_bytes": 0,
+    "data_candidate_bytes": 769646,
+    "padding_candidate_bytes": 0
+  },
+  "inputs": {
+    "decoded_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-main-ram-transform-replay-001/001/decoded-20080000.bin",
+      "sha256": "a5be949c41cf1e9a7d4a6b4aa6e3a6cb2f9c9bcb3a04a866d15e49e3976a7d0c"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1291/001/coverage-draft.jsonl",
+      "sha256": "9f8287abe4cccd46193daed3f5700319d82f8284368d88950d1fd650f9ab20d1"
+    },
+    "transform_review": {
+      "path": "g2/evidence/g2-20261112-p1-main-ram-transform-review.json",
+      "sha256": "71effb6dab9986a1038ad7bc5e5485d9199a63c9a81c5588461ba0cac3951385"
+    }
+  },
+  "limits": [
+    "Initialized data field semantics and whole-artifact pseudocode need independent review.",
+    "Noncanonical candidate classification only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 769646,
+      "candidate_kind": "data",
+      "image_span": [
+        0,
+        769646
+      ],
+      "role": "initialized Apollo main SSRAM data output from reviewed startup transform",
+      "runtime_span": [
+        "0x20080000",
+        "0x2013be6e"
+      ],
+      "sha256": "a5be949c41cf1e9a7d4a6b4aa6e3a6cb2f9c9bcb3a04a866d15e49e3976a7d0c"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

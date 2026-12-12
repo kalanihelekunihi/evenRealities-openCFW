@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1292/001/receipt.json",
+      "sha256": "d3eb1f72969832a8b0cbc635232574d025629cc730fcdfea3472a47eaa0ff327"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1292/001/classify.py",
+      "sha256": "8514d2c395dee7a9d5f4d60f1dee6ac168d1b384be9f22bcd923a6348e425e6e"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1292/001/coverage-draft.jsonl",
+      "sha256": "94a44bc9fb9c44acad0b7722bbc4295157537b73a2d7855e83b0b43fa32ac1fd"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-decoded-20080000-2013be6e-bounded.json",
+      "sha256": "da4bdc791cbb99a63dc9d69c5d0fff3c3f3608d911d685cb2c93beec3c0f04ad"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes": 0,
+    "new_data_candidate_bytes": 769646,
+    "new_padding_candidate_bytes": 0,
+    "rows": 9844
+  },
+  "limits": [
+    "Initialized data field semantics and whole-artifact pseudocode need independent review.",
+    "Noncanonical candidate classification only; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical decoded Apollo main SSRAM image [0,769646), runtime 0x20080000-0x2013be6e, coverage draft 1292.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
