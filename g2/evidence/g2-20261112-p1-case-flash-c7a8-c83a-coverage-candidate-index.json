@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1263/001/receipt.json",
+      "sha256": "09356153de0423867941aec937935a36f14bf231a553bf778469bb408666a915"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1263/001/classify.py",
+      "sha256": "ed26a58e86f145e4b3c1f12d8ef47e93bc1b48a63935d226e46f8267f3b25633"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1263/001/coverage-draft.jsonl",
+      "sha256": "5f8001ae91cbfef4bf0b2d1aa84b6e76cff0fec54cb8458cffced727c260e36e"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-c7a8-c83a-bounded.json",
+      "sha256": "2a70c67331dae98ea57e15f822d381109b06bdb3617d7e25ab013fd58ac4948c"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 146,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9751
+  },
+  "limits": [
+    "The scheduler queue send from interrupt behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical scheduler queue send from interrupt at image offset 0xc7a8-0xc83a, coverage draft 1263.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
