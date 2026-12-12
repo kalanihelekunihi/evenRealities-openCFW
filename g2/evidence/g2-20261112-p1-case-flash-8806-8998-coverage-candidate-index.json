@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1091/001/receipt.json",
+      "sha256": "ea9bca22ca06de798db4b6dcc14a2fd53561680ab6c75deed5884e57b4d36798"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1091/001/classify.py",
+      "sha256": "6fc407661841a493d25fb482ecab7776a723fe907b43615f602fa1fbbc875205"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1091/001/coverage-draft.jsonl",
+      "sha256": "aa39f1276029f6e7236c8c4681368cdc5fa2fe52778d2c105b043e416b7e84ef"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-8806-8998-bounded.json",
+      "sha256": "878c2462f8ce70e148758f8dd56bef811660c93e7e77532476cc4ba099831fb9"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 4,
+    "new_code_candidate_bytes_per_view": 390,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 4,
+    "rows": 8989
+  },
+  "limits": [
+    "The controller receive word drain requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical controller receive word drain at image offset 0x8806-0x8998, coverage draft 1091.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
