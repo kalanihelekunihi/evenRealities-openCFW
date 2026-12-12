@@ -1,0 +1,121 @@
+{
+  "basis": [
+    "Every aligned word is loaded by at least one direct Thumb PC relative LDR from the preceding bounded menu functions.",
+    "The locked raw flash image and wrapped payload bytes agree exactly."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "data_candidate_bytes_per_view": 36
+  },
+  "inputs": {
+    "flash_image": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/00-apollo_main-flash.bin",
+      "sha256": "19044a72bdfeb04c6b1b104d87da7b98e13cc18928528d84d999b6bcc0ba9701"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1407/001/coverage-draft.jsonl",
+      "sha256": "e12ca2a0c1116cae4eddc126aba85a97b93dd9fc3fe5a4cbaede79f53b36f086"
+    },
+    "wrapped_payload": {
+      "path": "g2/blobs/official/g2-2.2.6.10/ota_s200_firmware_ota.bin",
+      "sha256": "36c5b0e499a68ac2493a497bdab9740fd3e7027730c26a9094eca47268a27863"
+    }
+  },
+  "limits": [
+    "The nine constant and pointer semantics require later review.",
+    "Noncanonical data candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "data",
+      "disassembly_sha256": "fcf638f6302de9db088c0423adc408ae87d830459552f2af75cba5efe815f255",
+      "flash_span": [
+        167424,
+        167460
+      ],
+      "literal_words": {
+        "0x460e00": {
+          "direct_ldr_instruction_addresses": [
+            "0x46022a"
+          ],
+          "value": "0x73ff4c"
+        },
+        "0x460e04": {
+          "direct_ldr_instruction_addresses": [
+            "0x460256",
+            "0x4602b6",
+            "0x4602de",
+            "0x460346"
+          ],
+          "value": "0x2006ffd8"
+        },
+        "0x460e08": {
+          "direct_ldr_instruction_addresses": [
+            "0x46036c",
+            "0x4603c2"
+          ],
+          "value": "0x20002ca8"
+        },
+        "0x460e0c": {
+          "direct_ldr_instruction_addresses": [
+            "0x4603c8"
+          ],
+          "value": "0x200744d0"
+        },
+        "0x460e10": {
+          "direct_ldr_instruction_addresses": [
+            "0x4603ea"
+          ],
+          "value": "0x74b25c"
+        },
+        "0x460e14": {
+          "direct_ldr_instruction_addresses": [
+            "0x4604d2"
+          ],
+          "value": "0x2037ad1c"
+        },
+        "0x460e18": {
+          "direct_ldr_instruction_addresses": [
+            "0x4604e6"
+          ],
+          "value": "0x20378540"
+        },
+        "0x460e1c": {
+          "direct_ldr_instruction_addresses": [
+            "0x460516",
+            "0x4607bc"
+          ],
+          "value": "0x779694"
+        },
+        "0x460e20": {
+          "direct_ldr_instruction_addresses": [
+            "0x46052c"
+          ],
+          "value": "0x73ff78"
+        }
+      },
+      "payload_span": [
+        167456,
+        167492
+      ],
+      "role": "nine-word menu scroll mixed literal pool",
+      "runtime_span": [
+        "0x00460e00",
+        "0x00460e24"
+      ],
+      "sha256": "5a8f52d12c082b370d937106625d512bf46659e46d8c4b9f1d3738534a187884"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1408/001/receipt.json",
+      "sha256": "3ae69cdd3cf6937b80896231c102191fe85f15d50223a2d07f15c34211ca364b"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1408/001/classify.py",
+      "sha256": "8a386671543df2cfd7ee1a60bf240337b45551a9c391a5618b22dfda09dc4a3e"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1408/001/coverage-draft.jsonl",
+      "sha256": "c3a7523e28ac2cee7483e5b188876f81a344ad4fde701ba631674e39c07d9835"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-apollo-main-flash-28e00-28e24-bounded.json",
+      "sha256": "c0638e2ca36c3e8d4c0f6c8852e3476892a409d3d6521f17d10de21c8d6f7c73"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_data_candidate_bytes_per_view": 36,
+    "rows": 10116
+  },
+  "limits": [
+    "The nine constant and pointer semantics require later review.",
+    "Noncanonical data candidate only; whole-artifact pseudocode and G1 remain open."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical Apollo main menu scroll mixed literal pool raw [167424,167460) and wrapped [167456,167492); draft 1408.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
