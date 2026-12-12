@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Disassembly anchors bound scheduler task deletion in this candidate image.",
+    "Candidate roles derive from entries, returns, calls, and literal references where present."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 128,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1244/001/coverage-draft.jsonl",
+      "sha256": "149467613badc144c9d279f6d920728e00410734fc12a7511074e6aa63119dee"
+    }
+  },
+  "limits": [
+    "The scheduler task deletion behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 128,
+      "candidate_kind": "code",
+      "flash_span": [
+        49912,
+        50040
+      ],
+      "payload_span": [
+        49944,
+        50072
+      ],
+      "role": "scheduler task deletion",
+      "runtime_span": [
+        "0x800c2f8",
+        "0x800c378"
+      ],
+      "sha256": "b4918c48c9a379d4848fe3003d5e03b786e49b49603c10e8e25552f47c144fe7"
+    },
+    {
+      "candidate_bytes": 8,
+      "candidate_kind": "data",
+      "flash_span": [
+        50040,
+        50048
+      ],
+      "payload_span": [
+        50072,
+        50080
+      ],
+      "role": "scheduler deletion state literals",
+      "runtime_span": [
+        "0x800c378",
+        "0x800c380"
+      ],
+      "sha256": "79b6b18fc45b2a0c944c6045fea760543f9fbe047e7bc9581782c1a3916d1202"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
