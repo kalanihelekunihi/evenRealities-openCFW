@@ -1,0 +1,75 @@
+{
+  "basis": [
+    "Flash row writer matches the locked ledger hash through its alternate status branch.",
+    "Ten subsequent words are PC-relative constants used by the flash row writer."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 2,
+    "code_candidate_bytes_per_view": 180,
+    "data_candidate_bytes_per_view": 36,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-837/001/coverage-draft.jsonl",
+      "sha256": "bd0b248120acac0121f9f2dac5c3fb18c678712d080c4ae90b9ec8d16c400bf9"
+    },
+    "touch_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/02-touch-flash.bin",
+      "sha256": "371d8a61b659a33b4cad4a7d892e144aba8263ae59497b4f658afc5b0c430f87"
+    }
+  },
+  "limits": [
+    "Flash row write semantics require independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 180,
+      "candidate_kind": "code",
+      "flash_span": [
+        23120,
+        23300
+      ],
+      "payload_span": [
+        23152,
+        23332
+      ],
+      "role": "flash row writer",
+      "runtime_span": [
+        "0x8d50",
+        "0x8e04"
+      ],
+      "sha256": "39fce21dfafb0c7897186835dda1c574712fcc73672c9ed3aec53c20a6686303"
+    },
+    {
+      "candidate_bytes": 36,
+      "candidate_kind": "data",
+      "flash_span": [
+        23300,
+        23336
+      ],
+      "payload_span": [
+        23332,
+        23368
+      ],
+      "role": "flash row writer literal pool",
+      "runtime_span": [
+        "0x8e04",
+        "0x8e28"
+      ],
+      "sha256": "483f9d0bf5bc5516e57252160ad0cf10ecc62a712ff923864adb14eef11d2f88"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
