@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1109/001/receipt.json",
+      "sha256": "5cdb4736cc97c556739c9c20602d44a75ea40d511be44f0ff9ad555208d160f1"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1109/001/classify.py",
+      "sha256": "1c19f04bc53a84f6c123794004ed70ea5ece4e31a6e9f3e3bdaa97a4351b25b3"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1109/001/coverage-draft.jsonl",
+      "sha256": "c45cfdf1d692307f15794c690a91442f83a4ec920feeb675880c76a3e9670cb0"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-9638-9658-bounded.json",
+      "sha256": "602c9c445c020c7dbf63e53faa6a8448aa8e8b17d874be78a720c2eab8baaeba"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 1,
+    "new_code_candidate_bytes_per_view": 32,
+    "new_data_candidate_bytes_per_view": 0,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 9069
+  },
+  "limits": [
+    "The formatter left padding behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical formatter left padding at image offset 0x9638-0x9658, coverage draft 1109.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
