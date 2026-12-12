@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "classification_receipt": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1027/001/receipt.json",
+      "sha256": "9351e163ea39c2850fd9ba3aaf894f40107dc30f46fe5202d93cfefec6e9ba99"
+    },
+    "classification_script": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1027/001/classify.py",
+      "sha256": "584f11658b3152c4276dc1bcec4ae5957ad5a20cfedaad1f47755aaf0d616311"
+    },
+    "coverage_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1027/001/coverage-draft.jsonl",
+      "sha256": "5032091ba88ecb4b030b0180c0c4ddc62b5270529cbc2621553a5f1897d10e1c"
+    },
+    "evidence": {
+      "path": "g2/evidence/g2-20261112-p1-case-flash-5b24-5b8c-bounded.json",
+      "sha256": "fdc596430cc372161733b8160f3ea2f0ce7c747d4635947c08c499abab5341eb"
+    }
+  },
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "new_code_candidate_bytes_per_view": 96,
+    "new_data_candidate_bytes_per_view": 8,
+    "new_padding_candidate_bytes_per_view": 0,
+    "rows": 8567
+  },
+  "limits": [
+    "The controller IRQ configuration behavior requires independent pseudocode review.",
+    "Whole-artifact pseudocode review and rebuilt C byte identity remain open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "scope": "Noncanonical case controller IRQ configuration at image offset 0x5b24-0x5b8c, coverage draft 1027.",
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}

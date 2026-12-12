@@ -1,0 +1,93 @@
+{
+  "basis": [
+    "The routine initializes a controller IRQ profile, enables a peripheral clock, and invokes two NVIC adapter routines.",
+    "Controller peripheral and clock enable pointers follow the return."
+  ],
+  "campaign_id": "20261112T092142Z",
+  "counts": {
+    "bounded_segments": 3,
+    "code_candidate_bytes_per_view": 96,
+    "data_candidate_bytes_per_view": 8,
+    "padding_candidate_bytes_per_view": 0
+  },
+  "inputs": {
+    "case_flash": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-other-identity-materialization-001/001/03-case-flash.bin",
+      "sha256": "773b6d4cfdaf0a5a74a557e3babe8222a0ae813436b76a7437c1096d2c60d677"
+    },
+    "objdump": {
+      "path": "/opt/homebrew/bin/arm-none-eabi-objdump",
+      "sha256": "3843c00e27aca1a9c283d1e4cddf3b5db895a6ff6b2500e86f08d0d1126cd500"
+    },
+    "previous_draft": {
+      "path": "g2/build/pseudocode-first/20261112T092142Z/attempts/P1-coverage-classification-1026/001/coverage-draft.jsonl",
+      "sha256": "eb90246f894aca59fb330772e1d11783390a3a7582d5643938dcccec6c44f24a"
+    }
+  },
+  "limits": [
+    "The controller IRQ configuration behavior requires independent pseudocode review.",
+    "Noncanonical candidate extents only; source byte identity remains open; G1 remains not run."
+  ],
+  "schema_version": 1,
+  "segments": [
+    {
+      "candidate_bytes": 96,
+      "candidate_kind": "code",
+      "flash_span": [
+        23332,
+        23428
+      ],
+      "payload_span": [
+        23364,
+        23460
+      ],
+      "role": "controller IRQ profile configuration",
+      "runtime_span": [
+        "0x8005b24",
+        "0x8005b84"
+      ],
+      "sha256": "54d76304a964ef80ce3323ff8c8ef0ec069652484d394e7adb078a0c3f40710c"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23428,
+        23432
+      ],
+      "payload_span": [
+        23460,
+        23464
+      ],
+      "role": "controller peripheral base pointer",
+      "runtime_span": [
+        "0x8005b84",
+        "0x8005b88"
+      ],
+      "sha256": "c1589732216856b8cdd61660b57f115864de1c06d6bc98f2a52a5bb1f8c48f5f"
+    },
+    {
+      "candidate_bytes": 4,
+      "candidate_kind": "data",
+      "flash_span": [
+        23432,
+        23436
+      ],
+      "payload_span": [
+        23464,
+        23468
+      ],
+      "role": "clock enable register pointer",
+      "runtime_span": [
+        "0x8005b88",
+        "0x8005b8c"
+      ],
+      "sha256": "8f98e3a2ed50c77ca99b75f79332c4ebeb6ed262fc4bfd07d0147de6c0d9467d"
+    }
+  ],
+  "status": {
+    "canonical_admission": "none",
+    "g1": "not_run"
+  },
+  "target_sha256": "f4dfb0b49ad3de3c2daf17f8a27a157c3dc98411d6a0d3ab2cfd0918f41b9afa"
+}
